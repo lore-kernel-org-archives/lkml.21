@@ -1,86 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445865;
-	b=F0Xn4+aay7SUPel85be/mb2s/bLkuv5CGFKOXb9ceNlSzjGx0HhlDZ+eEdnU0w1jIRTy
-	 PxjjKbO+laPZ+WjlBu4gsdPcdgmc7fOdNksZC2M9jJes1ovTDLBGLT9YjmtlSZY0rcHpl
-	 FupXHCU8yU/DQAb63pRrfnpvOEqvlTaHm7jV1evQivpYmneyiGKTNvAC765ORbcSbRN1I
-	 YIP8xtWhgrigsbYmxPWUOtCyYGLKbsiSbVpWxhmkHlzMJKNEk2hLelIQFpuMVN5/sN6Eh
-	 kwjscdO04ihf0KIgOysNZ1oBr/ueaEuGJIpUFpFq554/Nyq1+ezWrFRegffbnex/D8w==
+	t=1797445907;
+	b=0jFBWYYpg1R38EvxozT6bik/QxTsD41PCFO3UGCwPgqsiWC3GeruP8mZFx1B9NGCYs4Y
+	 P5//bHhgEb0tDLIlp5wJmhrVfWhQQ5poeElUq/po42fJ79iQeETNmi0Dw0awfmQrbf0UB
+	 g0SE7TuFAgDaiL5IvQcguEJtoPjwSQkoh7DLlsRw7OW9g1ReO1aZrLbGJ9aimmDNYBnJZ
+	 IkAGY4Lq8Q2cB1br59ngwqVciFOlV116koYSYmF+jWH7Gv3aQ5e4APqRt2I08Xy/FjcyY
+	 u0F3fBygGHjj/DBbO6E+e3orHludL5IKsAIYzHFkcJwDMt074tFtqWnPHnfcRxqdXGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445907;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
-	b=sYNShzBm0CTiqXFx/LTAab92zuvW0gdLkMMnUPNawi2+ncl+E/dRAAb6cQypljh+JomR
-	 /UfiGH9r8V4nO1xyP653MmVGVlz41Zeb3PdRv0uQp217TAu4xZMRMgNQjpkCfXeA62pZw
-	 ymrn6mdP4gL+sYfJXWEozQ8747g7Uwa7K9JjdbAkCHE01WJcDLjXQEpn6u52rv9VXK9Nl
-	 64FpdgaFs7y46h5CzbrP8/NZgn4WVu4v57URxYM6axv+cWmiyHSovleAe7G2ZjoDf8Kym
-	 SpY3KqnYxjQ4kwLZs015DMnovv6gsS/LxwX462Frlg/pHnxtkIKpc7Ei9dxp98vbmZw==
+	bh=ATOUTePkcs/+CmiqVhUVN3YbadCMpvF3e/3Z8w9yjLA=;
+	b=28jZ+ZHpezWb9XK/FXGgqVj3QO8Vvbm4v+k0KRUcur3nL8dQM9Qlm3tQ87CL7KXwRZdj
+	 5UEaEGDHMlmHL796j5tpM2ohQBO7P3hFRSHSwiBeI3u2PE6SYJIc6OZ/OgjCj+LMyD5w5
+	 fL/N0TJ0TN6x/y84OceDYSiY4UA7Rt32juga/xG1BQgmXlqtW/aheDQU1PDK1lZEkvCvt
+	 JBetU+aYWsuJLX6qpKbSM0/WEyjYNLzIwlKEhZ8QtxdQwu8Vuo4utsHXyUw5guB2jRtrK
+	 h9KNmSjL2y+6zkb4TRKcWtSQ8ExRo6jleqqtrElraPaWvU8DJsfj1wWSd8yLnugz+bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEC0nX9T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6E15606A33B;
-	Wed, 16 Dec 2026 18:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0214E606A31D;
+	Wed, 16 Dec 2026 18:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ADA0A1F00936;
-	Wed, 16 Dec 2026 18:31:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEC0nX9T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3661F01562;
+	Wed, 16 Dec 2026 18:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445865;
-	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
+	s=k20260515; t=1797445906;
+	bh=ATOUTePkcs/+CmiqVhUVN3YbadCMpvF3e/3Z8w9yjLA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f15cgY7+YrCAGwvS9V2vNNnuNPNip29+bjpSfbAQMkjoFsdg7l3vg/ob1KsTmzIhF
-	 r4rv8R1ziwVDGU95PREhqyc1Bry6j47Pa46qUbviaNdZ25XwKTFFR7FX47i8oJT3Ft
-	 PuUbEKPVkGY60ltVboS+5RZRbm37wi5kCzOWW4YIuXw6KBVreEXBbqXCjae58xTKlo
-	 8amUcHKo7J52bXt+n8kA6xz0gJPa2aURHBgaj/fkgdN8ZyK+HntIcxaf8mdeKGq2KS
-	 KRWhhKOJUBbt0JolDfi8EV/Yx7jq7Oieu2fNqylv/oNwbw6IJ6OpwcvXcjyGAeBY8l
-	 QaFXX03ZRHVRg==
-Date: Wed, 16 Dec 2026 20:31:01 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ayLY5T6-leJFjD6x@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
- <ax3ZG8D_fQjmP_ui@kernel.org>
- <ax8M1BdQYIepnxeh@kernel.org>
+	b=kEC0nX9T2K7iFRqjfk4IAU3vzRspJWqd0IFcWRQoOgUaJKI9HxnTBeY18sb577ytB
+	 PAIuTLFiuaQilnUQmiQ8axuqtVOYgUmrqWI4eEko9VtSZMTorllX1z/pB/wr1lxvDy
+	 jgvTbi2hUnS0hWZLc3ygLtgkS6/s8G/5r31Ib7WJKVymuFe7UtRoC3elha/Nj1fUYm
+	 p/686eRcDU+cYhxyIZ0rvXm6VmNaRxqzz0ZSNzxw6JEmt7Quykgg+rORPODcRf+BH9
+	 QutclxgRjt0gTMp7fDmZ30p7N9xWYlEOfzeA9229fJ5Qg3AuaZtOfHL0qlaBXxehbP
+	 EfVUGtzqhCY6w==
+Date: Wed, 16 Dec 2026 18:31:41 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+Cc: biju.das.jz@bp.renesas.com, daniel.lezcano@kernel.org, tglx@kernel.org,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	geert+renesas@glider.be, magnus.damm@gmail.com, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+	cosmin-gabriel.tanislav.xa@renesas.com,
+	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: timer: renesas,rz-mtu3: Document RZ/G3L
+ SoC
+Message-ID: <20261216-phonebook-gibberish-b4af0c54fbf2@spud>
+References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
+ <20261216143034.135345-2-ramesh.shanmugasundaram.vt@renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,54 +64,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="8ZKqtYOz5mNfXWHq"
+Content-Disposition: inline
+In-Reply-To: <20261216143034.135345-2-ramesh.shanmugasundaram.vt@renesas.com>
+
+--8ZKqtYOz5mNfXWHq
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax8M1BdQYIepnxeh@kernel.org>
 
-On Sun, Dec 13, 2026 at 11:23:32PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> > > When an LKM unregisters a key type, the garbage collector makes multiple
-> > > passes over the serial tree for collecting live keys of that type, changes
-> > > their type to key_type_dead and destroy the payloads.
-> > > 
-> > > Let  keys and keyring restrictions pin the module that provides their key
-> > > type until the garbage collector releases them. This removes the need for
-> > > key_type_dead and its multi-pass teardown. The user-visible change is that
-> > > rmmod fails while keys or restrictions still pin to the module.
-> > > 
-> > > Subsystems caching their keys need to release them before module unload.
-> > > For keys that can outlive their users, move the key type into a disjoint
-> > > LKM so that the keys do not pin the client module. Reviews of the
-> > > individual subsystem changes would be particularly helpful.
-> > 
-> > I went through Sashiko issues and they are mostly. I'll update this
-> > probably couple of weeks from now.
-> > 
-> > No need for separate review better to fix those issues first. It's
-> > important this is now rebased and they are visible (and totally
-> > fixable).
-> 
-> I got the issues fixed I think. Surpsingly much had happened since last
-> rebase and this caused many mishaps but there were also mistakes of my
-> very own. I think I'll send an update after I have cross-checked the
-> issues one more time.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Please ignore this version. I got all the post-rebase issues covered.
+--8ZKqtYOz5mNfXWHq
+Content-Type: application/pgp-signature; name=signature.asc
 
-As part of TPMKey policy series I've developed an errata-driven test
-suite for trusted keys. I think I go through this series and cherry-pick
-the most relevant reviewer- and Sashiko-reported issues and use the same
-test suite validate that the issues have been addressed.
+-----BEGIN PGP SIGNATURE-----
 
-This will greatly reduce the risk of this being an unsafe landing once
-the patches reach the upstream.
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLZDAAKCRB4tDGHoIJi
+0h9kAQC3kDNB05LFEImo3wroknU0OaX0zGrawur/2wgG+lrlbwEArLWezqAndROi
+XVZAomfcm23XCNSJeUK1DrzNHyXicgY=
+=cyrU
+-----END PGP SIGNATURE-----
 
-I see this a bit more risky change than assoc_array drop and have been
-thinking how to have some "QA guarantees", and this what I've ended up
-with.
-
-The suite already in the TPMKey series includes also LKM life-cycle
-related tests, which I would add more for this series.
-
-Br, Jarkko
+--8ZKqtYOz5mNfXWHq--
