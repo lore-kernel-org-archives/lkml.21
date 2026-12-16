@@ -1,86 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425129;
-	b=KXg0YP34oiKMpqv9aI9kANEW0ef8XddI8DPfU8MGdstbtmoI85PuHidzHu/HmIaHGAuo
-	 4cTjyekJWX7XPxLJVjRDke9LgBFimJDryZygmg8IWvK8pVy8L0tujCd+edC1BA4SvFpvF
-	 A8wPiC4BlES8FUSb35L6hNdAi9adCgE5qf3TpZgVoFD6jQj64CumkXM3WLiqDVg0zyKVk
-	 2sVkUTvgn4+XJS049ninnOhi9l+XwwdH8i6SZnhev6buEOVdiYkP9zVTRtGHjk35gCqvr
-	 0PZnujyQDZ3A4/nssOiRhRQrMVgjz215r7hw99+MwvpRX5T5RLFD0aN1EqxyJa4mu3g==
+	t=1797425141;
+	b=4Wm0xVB5if9AVQV4+i+s5StPzvJMWJkmxF9oMUucZ9m2oDVF46FsGAGb7s1cUyPArtTH
+	 mzemZlsFwXeCuiU/Q457bJb4TtLF3llPDbAlELXcj18TC6AvmqS49gNLWktFpH4JRNQo5
+	 7zBCSmiWbW52+K7h3bWPKL87CxUJDxVI3XbWmgBMgC+tgMa4+x0mv/d5wFoX7Eo6KLUGX
+	 jFpMLmz72R6BKQ7+c/0XfQbfpZ14StfIyRodnoMC4ugf19PfHfWtR8tEPKscJlNULAhY0
+	 tXE7l4OlznOqnvkjy6XEbVNUmPeH84poKE9i3l+EH8AmqErLRX7YDpHOly2n0Jo7Rbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425129;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=ZeSNwTbrsBZeRv8m1xb9YYkyeJfpKgqhpa3WZJI4IiE=;
-	b=OvSwoayL4s7tY9i8VPy49r84/bHidWLaS2cL5Zhm5IEF4+2GkfmXoK6YwotKgM/JvDje
-	 CHcz5byxEiH57r73ZcbSaM9OKpS0kSyDBlq+d1Hk9GJtBUmedgf5Yjpf/mS4oLHs6G91Z
-	 ux5vY7LUDkdWm5gQwzbmiUpshdO4r6ziPOGnbpMnoJxhjHD8cXwUlMVhbNC+eflpRcYAf
-	 1Lr0+BPqhOiWTYqkSXUFDEN4HzlX5RSmlxN9aUtkodmPUiQyhScfcUCKRj6mmA+3sG4QS
-	 +YFZNGQ+kN0NJ51RSDh5PL6FM75GzKpPYwdXZKGbCF3Jisqmy8AQlVZuM6c+0lC6vOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425141;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZI4JsXR9kFFJJScbzXwvKGF2g7OqkA94slbD3CKzj0o=;
+	b=zZRJQqWtBSRkStyepTDpq0ZUCU4r125qLwF7nwHL7/f/5M7ckb8cx1Zkz9euxKqBBQnK
+	 fr6VjJtiUxnHiRRLXUOs6DdeuiJxM4mEFBpimnDzbiJI+jOs22RkuKlmEZAurN69CdZ2D
+	 T2p+7BbDHT4Lrcb3y8RM9LU4R8y8g48/yQh2K27e/Rz4KSzI9cCaCv0TX4xhkgnr0YZVx
+	 2I/WGUU1IFwYE866cIwU0jZZQsCSdrk190xHmtYRddPVUrAPraXCX/avCcMgO4rpQCGtS
+	 sWTLmaShdUV9Bdii3wmqKG6GR2yl1CBoUZnbCVScZHguX+HPC1Hkx2wozL8l0Rxw8kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B5YhuPRD;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgD03Ndp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93D7606A322;
-	Wed, 16 Dec 2026 12:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93D7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AC4606A31D;
+	Wed, 16 Dec 2026 12:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B5YhuPRD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797425129; x=1828961129;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ZeSNwTbrsBZeRv8m1xb9YYkyeJfpKgqhpa3WZJI4IiE=;
-  b=B5YhuPRDNkHq0Tnh92eNhVkqxbgwtOGlwV/BChQjFU3QdldBRYTGoYpR
-   3ETu/56QVeHvSoU6JxAnyhdDeX2SZlIT33PhYr7Q/2tbsw2KJVjqYfssD
-   V6Fhiw33RzAH4ZC+F4F7h174/8ueEsbj6n3r8j85/RSFG32O/u9x2lUfh
-   Hsc7MQZ9Z56IJ12tUL/ZYp66gTaR80x52esoAEgI3q33UfWbhGRrgubLg
-   tW43NuP4NPs5hygnYew8ZiaJMAjurVcIAyaTbDAivFwnTsILdozvGTfuA
-   HG1DmVgcNDliPas4EuVnDKEOz/SH0FPcBD1SLanUIccJuVlMx7WVFxq3u
-   g==;
-X-CSE-ConnectionGUID: iQGMi3DURmeVFEJ9gbnmGg==
-X-CSE-MsgGUID: +9qYHE6ATU64xCju4+u/ow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6640824"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6640824"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:45:28 -0800
-X-CSE-ConnectionGUID: kWTXe4EtTGycrA5CSZtung==
-X-CSE-MsgGUID: s31shc4nRu2XdDWqHDG0Rw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17281644"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 04:45:25 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1003)
-	id CCBD399; Wed, 16 Dec 2026 13:45:23 +0100 (CET)
-Date: Wed, 16 Dec 2026 13:45:23 +0100
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Yuanhe Shu <xiangzao@linux.alibaba.com>
-Cc: "Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcu: Drop the rcu_node lock before dumping
- blocked-reader stacks
-Message-ID: <ayKH47BJ9Q3KSAo9@black.igk.intel.com>
-References: <20261215113009.2258889-1-xiangzao@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgD03Ndp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7CE11F00936;
+	Wed, 16 Dec 2026 12:45:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797425141;
+	bh=ZI4JsXR9kFFJJScbzXwvKGF2g7OqkA94slbD3CKzj0o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZgD03Ndp4zuD8tgWJy2x5utyo+VeoR8H0d1s1oelE/XkFYm47A3epHG6epdiBurPA
+	 1yC78yUf+2zm+QN5BDPJ4H27pgFVqwbkVKQWYXua9GYzrnNZzS5w9wYzouKbr5Tune
+	 9TXla2+6w1fbbAVh2mFeVY9O1Zudp8CCzCYxlIX/UD/UzAFyKevOLk/U4kASzEn7Hc
+	 nUftxJUvSjus9JBW85ICxNKzcjz41iGs8S3RX9m3yoJWvROIOPLk+nTKqG5CDJiKnC
+	 umOVo/vCMMmVF/jxftQN841EbHqfGPq7eXbrMfDkQswQB9OHb/C7phJBHPBJr/fZfm
+	 FzpgM+5h/zcIA==
+Date: Wed, 16 Dec 2026 12:45:35 +0000
+From: Lee Jones <lee@kernel.org>
+To: aiyengar1990@gmail.com
+Cc: Mark Brown <broonie@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	driver-core@lists.linux.dev, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 1/2] regmap: Add an optional lockdep class to struct
+ regmap_config
+Message-ID: <20261216124535.GM87716@kernel.org>
+References: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
+ <20261128-syscon-lockdep-v3-1-2c786aa075bf@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,67 +66,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215113009.2258889-1-xiangzao@linux.alibaba.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7, 02160 Espoo
+In-Reply-To: <20261128-syscon-lockdep-v3-1-2c786aa075bf@gmail.com>
 
-On Tue, Dec 15, 2026 at 07:30:09PM +0800, Yuanhe Shu wrote:
-> rcu_print_detail_task_stall_rnp() holds the leaf rcu_node lock across
-> sched_show_task() for every task blocking the current grace period.
-> On a slow console, another CPU trying to acquire the same lock, for
-> example in rcu_note_context_switch(), can spin with interrupts disabled
-> long enough to trigger a hard lockup warning.
-> 
-> A crash on a 6.6 kernel shows the two sides.  The same failure mode was
-> reproduced on v7.4-rc6, with the waiting CPU spinning in
-> rcu_preempt_deferred_qs_irqrestore().  The printing CPU holds rnp->lock
-> with interrupts disabled while blocked on the serial console:
-> 
->   io_serial_in
->   serial8250_console_write
->   console_unlock
->   vprintk_emit
->   sched_show_task
->   rcu_print_detail_task_stall_rnp
->   print_other_cpu_stall
->   check_cpu_stall
->   rcu_sched_clock_irq
-> 
-> Another CPU of the same rcu_node, preempted inside an RCU read-side
-> critical section, spins on the same lock with interrupts disabled and
-> trips its hard lockup detector:
-> 
->   native_queued_spin_lock_slowpath
->   _raw_spin_lock
->   rcu_note_context_switch
->   __schedule
->   preempt_schedule_irq
->   avc_has_perm
->   security_file_lock
->   fcntl_setlk
->   __x64_sys_fcntl
-> 
-> Commit 3caa973b7a26 ("rcu: Call touch_nmi_watchdog() while printing
-> stall warnings") touches the watchdog on the printing CPU.  This does
-> not help CPUs waiting for the lock.  The report linked below illustrates
-> this problem in a related path, print_cpu_stall_info().
-> 
-> As in rcu_print_task_stall(), take task references under the lock and
-> drop it before printing.  Use the same eight-task limit per leaf
-> rcu_node as rcu_print_task_stall(), which snapshots the same blkd_tasks
-> list.  Stop at the first additional task and report truncation instead
-> of walking the rest of the list under the lock.
-> 
-> A reader might leave its critical section or exit before the dump.
-> sched_show_task() skips tasks whose stacks are already gone.
+Needs a Regmap review.
 
-You may also review and test this series
-
-https://lore.kernel.org/printk/cover.1796617059.git.chris@chrisdown.name/
-
-that targets slow consoles.
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> The lockdep class of regmap's own lock is per regmap_init_*() call site.
+> Maps made at one call site, such as all syscons, share it, so lockdep
+> mixes up their unrelated lock chains.
+> 
+> Let the caller give each map its own class with config->lock_key.
+> 
+> Suggested-by: Lee Jones <lee@kernel.org>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+>  drivers/base/regmap/regmap.c | 3 +++
+>  include/linux/regmap.h       | 3 +++
+>  2 files changed, 6 insertions(+)
+> 
+> diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
+> index 0ba82fcc55bf..3534d27909a0 100644
+> --- a/drivers/base/regmap/regmap.c
+> +++ b/drivers/base/regmap/regmap.c
+> @@ -720,6 +720,9 @@ static int regmap_set_lock(struct regmap *map, const struct regmap_config *confi
+>  		return 0;
+>  	}
+>  
+> +	if (config->lock_key)
+> +		lock_key = config->lock_key;
+> +
+>  	if (fast_io) {
+>  		if (config->use_raw_spinlock) {
+>  			raw_spin_lock_init(&map->raw_spinlock);
+> diff --git a/include/linux/regmap.h b/include/linux/regmap.h
+> index 6194948ff9ed..872de9b3dcd5 100644
+> --- a/include/linux/regmap.h
+> +++ b/include/linux/regmap.h
+> @@ -347,6 +347,8 @@ typedef void (*regmap_unlock)(void *);
+>   * @lock_arg:	  This field is passed as the only argument of lock/unlock
+>   *		  functions (ignored in case regular lock/unlock functions
+>   *		  are not overridden).
+> + * @lock_key:	  Optional lockdep class for regmap's own lock, instead of
+> + *		  one per call site. Must stay registered while the map exists.
+>   * @max_register: Optional, specifies the maximum valid register address.
+>   * @max_register_is_0: Optional, specifies that zero value in @max_register
+>   *                     should be taken into account. This is a workaround to
+> @@ -445,6 +447,7 @@ struct regmap_config {
+>  	regmap_lock lock;
+>  	regmap_unlock unlock;
+>  	void *lock_arg;
+> +	struct lock_class_key *lock_key;
+>  
+>  	unsigned int max_register;
+>  	bool max_register_is_0;
+> 
+> -- 
+> 2.55.0
+> 
+> 
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Lee Jones
