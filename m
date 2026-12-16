@@ -1,72 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386594;
-	b=5FUfV97ox53LMyvjx+a31RPBB8e3Najse4x4o4ep82kfoJf1xO2296qhe7x9Do3Y81Cj
-	 rVJiOUE7Dm6ma1v5W9nWHr4lIgo9RQdSUJPK5Sba8qKnsN4GQSbFUxa6B/d8T3LSw159X
-	 jbOyq1EYXsbGeVaJoeLXqUekGPQJrHOIAUc8K4ujYZ1Qp4HoJdj5TVzmVefkr7tTbYADC
-	 a2NPUP4rovDULkQfx/VCMeF3ojOoz3Shy34EfNwW+EGHikTauMT0/S/ZCC9yC+cOWIlDl
-	 beTvb2YFIDmqzGIpLb2nyTZw4C4tWfbqEXH/gmS1Lc6yxHqfzQr6G5UiukLniGk0N3Q==
+	t=1797386669;
+	b=zGQsKxSVfLg9Tc6Pd6Vy3c8lWberoAoOn/cCf6g5J5XM3hZWtoQgZ9NHG1X55KvvwBrp
+	 9xqnmxwgyTqER+xxUIPi8H2qji0z45fnVj23JJVFhxm+sxHZwXQ15m7ZfOi8iiC0vaYw/
+	 lDUZMuoNS79Gt0AYOfjzhnbOLqS/CTWaUiGxL/F3nwPHZOXvoxN6eV3YrPkNQz4uV+pSY
+	 wKutB8FUZNXtE95hofbKHsTTT0K5YYp41PQvppCtfRLBPK7lTwoZCf/CIkqGJr1+W7kxg
+	 FuX9vBCRyQKHAEmA+cH5fWcitShwE2NESc4zrL5vfICY4YasQOXSzs5HvnuE2lktoJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386594;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=e6yvHAXRcnzzoEYOKBKeQeVUdr/FkzRtmgqv6QgLxsA=;
-	b=LIXbbbNFYSnZAbS7DAtH31jtH7tJYnFZQm9hXWr5WaVRoqQaxLnoWKf1ZN7sBR9MZa8z
-	 HRtmr4uIGIKtWlIPk+lkA2d/v06d3c1YLWCiTvEJT5Lmbci1UFtoEfP1/al+tgew5TERT
-	 3WzAqBMLTZvpUkF3Bkl6GSxi7nwG+n685dUVUofHoXORA4WCXj9mOed+2tD2HVjTmhm0C
-	 n4KMt2V+b1ginFB6ZZeqfgIr6qRW1t+Ddraa96buqKfzeYtJ1NR8TnoNEgeZAikv4074U
-	 DQ7YqGtc3oTYfAwm2YbgNoVEWBxvbQJPXtkzQFEJ8IB/aBSoCE5/9MhoibEGSYHWd7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386669;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=DZyp+eF025i+3LrFsBIP9TRzcxul+lhcruZdeWCv+t0=;
+	b=nN/vZ8eBUXzKjO2vlMccpzbzj388UntMtRKlGsn/k1+K9MOkq1loetgnUWNSkW+Q+GdE
+	 iEj/1Ln8xmZcB7/aWMgYAVzXns3WiHKKF1BnXRuVmAeazAYLnBix83UmAPj+ltK/eU8aY
+	 VpyzvY9CpNp8rA5wBkFFw/SbL0V5nqskIZg01RWzrLQfJ5GRgDdIPrVHwf/Aj9Ml3Btwn
+	 2WXrSpPWUU7L0dbtZP7L9mOUbaZ+e9Xzc9XSTUwAGOPEAJX+8I3eH5mWrP6HGx7N3DyWd
+	 evhuVohO4gTCzlLkBiZso1tdsrnS+HpgWps4ig/+3eXv002q+nb6aESqeYeUDVNFK4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doU762PS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=M3QCVOk+;
+	arc=none smtp.remote-ip=160.236.53.153
+Received: from mail-m16023653153.xmail.ntesmail.com (mail-m16023653153.xmail.ntesmail.com [160.236.53.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB02606A31D;
-	Wed, 16 Dec 2026 02:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B549606A31D;
+	Wed, 16 Dec 2026 02:04:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B549606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doU762PS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEDD01F00936;
-	Wed, 16 Dec 2026 02:03:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386594;
-	bh=e6yvHAXRcnzzoEYOKBKeQeVUdr/FkzRtmgqv6QgLxsA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=doU762PSDpJ1RPrsznSq01goh0i9vYYT+DhDtJP2qMFDMx7+HL7kwk4d2/YtVqAT3
-	 0mUU0pQdo3mKHBeowmsGHf3aaNDsfYMr6UAZfeEyPaZP8fIm4w2+O8iU7E77m/Wc8n
-	 w+vE/bgSEx5T5+DRun1dMmfy4npwU9h2za13f4iinSwhX+IwsD302oWO0TB1xD4dC1
-	 NxsvPAeFh32EUCX48fxzj2ftfLa64Z/egjYeqLp4uqi+ObuUaQ399IMXYh3Tx8dRgH
-	 5zn6oY8etr+va872OqB1apVd7rjDJDPB9RxQ0raLC8CFO4yFh0e7w4WpRxBVVplwSE
-	 8LhuB0zc1/ExA==
-Received: by venus (Postfix, from userid 1000)
-	id 98748DBA30F; Wed, 16 Dec 2026 03:03:11 +0100 (CET)
-Date: Wed, 16 Dec 2026 03:03:11 +0100
-From: Sebastian Reichel <sre@kernel.org>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>, 
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, akpm@linux-foundation.org, 
-	Faruque Ansari <faruque.ansari@oss.qualcomm.com>, Benson Leung <bleung@chromium.org>, 
-	Tzung-Bi Shih <tzungbi@kernel.org>, Guenter Roeck <groeck@chromium.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Matti Vaittinen <mazziesaccount@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	chrome-platform@lists.linux.dev, avaneesh.dwivedi@oss.qualcomm.com, 
-	Umang Chheda <umang.chheda@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>, kernel test robot <lkp@intel.com>, 
-	Francesco Valla <francesco@valla.it>
-Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
- Reasons Recording (PSCRR) framework
-Message-ID: <ayHt_maLIjz7onaH@saturn>
-References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com>
- <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com>
- <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org>
- <ax-ygsVKYVAGFGU-@pengutronix.de>
- <CAPx+jO_D+RwSHBFpKGYqzctLQa7nDktZ5ecWG8c1qv_ucFZSpw@mail.gmail.com>
- <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com>
- <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=M3QCVOk+
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 711368943;
+	Wed, 16 Dec 2026 10:04:15 +0800 (GMT+08:00)
+Message-ID: <f1ebcf51-8b76-473d-8a75-16c5bbad7079@rock-chips.com>
+Date: Wed, 16 Dec 2026 10:04:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,106 +48,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p7cu62vyxig6r57q"
-Content-Disposition: inline
-In-Reply-To: <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
-
-
---p7cu62vyxig6r57q
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
- Reasons Recording (PSCRR) framework
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/15] RK3568 NPU support for the rocket accelerator (RFC
+ v5)
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
+ ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-1-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27c97d67603a7kunm9941a2ed8c2c6b
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSx1IVh8fSB8aTBpDGkMaTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=M3QCVOk+NMLZu2WZ2w17dR3QfgnGS+++mrhCuL7e9FMzFKQ9W7xRUmGMPqn3o3CuMY8sISvfeA42RVVaCRKK1xlaKgNE++3IOwKfQW/wpjQ/V31Stxj/JPRqQNBUuHRODqU9ePUIlRT9dCyyZXzBH8rGqlokJEKNXYwiejPj32I=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=DZyp+eF025i+3LrFsBIP9TRzcxul+lhcruZdeWCv+t0=;
+	h=date:mime-version:subject:message-id:from;
 
 Hi,
 
-On Tue, Dec 15, 2026 at 04:31:18PM +0000, Bradley Morgan wrote:
-> On 15 December 2026 15:55:31 GMT, Daniel Lezcano
-> <daniel.lezcano@oss.qualcomm.com> wrote:
-> >
-> >
-> >Le 15/12/2026 =C3=A0 16:24, Ulf Hansson a =C3=A9crit=C2=A0:
-> >> On Mon, Dec 14, 2026 at 10:10=E2=80=AFAM Oleksij Rempel
-> ><o.rempel@pengutronix.de> wrote:
-> >>>=20
-> >>> Hi Greg, Andrew,
-> >>>=20
-> >>> On Thu, Nov 05, 2026 at 06:25:29PM +0000, Bradley Morgan wrote:
-> >>>> On 5 November 2026 18:22:07 GMT, Faruque Ansari
-> >>>> <faruque.ansari@oss.qualcomm.com> wrote:
-> >>>>> Hi everyone,
-> >>>>>=20
-> >>>>> I believe I took into account all the comments and got the different
-> >>>>> reviewed-by tags from the different maintainers for the changes
-> >touching
-> >>>>> the files out of the scope of the 'reset' area. Is it possible to
-> >consider
-> >>>>> this series for merging ?
-> >>>>=20
-> >>>> This series looks sane enough to me. I recommend this for merging to=
-o.
-> >>>>=20
-> >>>> Let's give akpm a try because he does loads of merging.
-> >>>=20
-> >>> could you please merge the PSCRR series through your tree? I wrote it
-> >>> originally and asked Faruque to take it over, so neither of us has a
-> >>> tree for it.
-> >>>=20
-> >>> The series spans several trees, which is why it has not landed in one.
-> >>=20
-> >> I was expecting this to be routed via Sebastian's tree, any reasons
-> >> for not doing that?
-> >
-> >The series is posted since Oct 19th, Sebastian is unresponsive to the
-> >different pings from Nov 2nd and Nov 5th. He must be very busy.
-> >
-> >Bradley suggested to ask Andrew to pick the series as the changes touch
-> >different subsystems.
->=20
-> yeah, but he's seemingly busy too.. hmm..
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
+> 
+> RFC v5: RK3568 support for the mainline rocket accel driver, on top of
+> v7.4-rc4. Tested on a Radxa ROCK 3B (RK3568, 8 GiB) with Mesa Teflon
+> (gahingwoo's rk356x-teflon branch): conv2d-cal int8 matches CPU with
+> maxdiff=1 (stable across runs) and MobileNetV1 int8 classifies cat.bmp
+> with top1 match, maxdiff=1, exact=99.2%.
+> 
+> Patches 1-5 are the generic teardown fixes (also posted separately as
+> Arun Iyengar's accel/rocket v4 series). 6-8 add the DT nodes, 9-10 are
+> Jiaxing Hu's two fixes (command-stream scale=1, no probe-time 1 GHz
+> clock kick) with his Co-developed-by. 11-12 fix the NPU MMU compatible
+> and power the NPU power domain on ROCK 3B. 13-14 are the 8 GiB fixes
+> found while testing on the 8 GiB ROCK 3B: the RK3568 NPU AXI master and
+> MMU page walker are 32-bit, so both GEM pages and IOMMU page tables
+> must stay below 4 GiB. Patch 15 is Jiaxing Hu's submit error
+> propagation (from Armbian build PR #11860), kept with him as author;
+> his rate-change quiesce patch from the same PR targets rocket_devfreq,
+> which does not exist in the v7.4-rc4 base, so it is not included.
+> 
+> Known issue: a WARN_ON in rk_iommu_domain_free fires from
+> rocket_postclose when the last file closes with the domain still
+> attached (harmless, output unaffected).
+> 
+> Tooling disclosure (per Documentation/process/generated-content.rst):
+> portions of this series authored by the submitter (notably the code and
+> changelogs of patches 1-8 and 11-14) were drafted with AI assistance
+> (Mistral Vibe), then reviewed, modified and verified by the author
+> on a ROCK 3B board as described above; patches 9, 10 and 15
+> are Jiaxing Hu's own work. All Signed-off-by tags are the human
+> authors'. Testing: conv2d-cal int8 maxdiff=1 (3/3 runs) and
+> MobileNetV1 int8 top1 match on the board; series builds clean on
+> v7.4-rc4 (aarch64).
+> 
+> Jiaxing Hu (1):
+>   accel: rocket: Return the error when a job of a submit fails
+> 
+> Midgy BALON (14):
+>   accel: rocket: Introduce per-SoC rocket_soc_data
+>   accel: rocket: Derive DMA width and core count
+>   accel: rocket: Add RK3568 SoC support
+>   accel: rocket: Reset the NPU before detaching
+>   accel: rocket: Keep the IOMMU domain attached across jobs
+>   dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+>   arm64: dts: rockchip: rk356x: Add the NPU and
+>   arm64: dts: rockchip: rk3568-rock-3b: Enable the
+>   accel: rocket: Count the RK3568 command stream in single entries
+>   accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe
+>   arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the
+>     NPU MMU
+>   arm64: dts: rockchip: rk3568-rock-3b: power the NPU power domain
+>   accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+>   iommu: rockchip: Use a 32-bit DMA mask for RK3568 v2 IOMMUs
 
-Sorry, in AI times I receive patches faster than I can review. This
-series has unresponded Sashiko feedback, which looks correct to me:
+It appears that these titles are corrupted...
 
-https://sashiko.dev/#/patchset/20261019-pscrr-framework-v17-0-69ea6cdf4731%=
-40oss.qualcomm.com?part=3D6
+Additionally, please consider ordering and splitting your patches
+appropriately so that people from multiple subsystems can review them.
 
-Considering how much core code is touched, I don't think this series
-is stuff to be merged after rc7 before everyone leaves to holiday.
+> 
+>  .../npu/rockchip,rk3588-rknn-core.yaml        | 27 +++++++++-
+>  .../boot/dts/rockchip/rk3568-rock-3b.dts      | 24 ++++++++-
+>  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 38 +++++++++++++
+>  drivers/accel/rocket/rocket_core.c            | 20 ++++++-
+>  drivers/accel/rocket/rocket_core.h            | 20 +++++++
+>  drivers/accel/rocket/rocket_device.c          | 16 ++----
+>  drivers/accel/rocket/rocket_device.h          |  3 +-
+>  drivers/accel/rocket/rocket_drv.c             | 28 +++++++++-
+>  drivers/accel/rocket/rocket_gem.c             | 17 ++++++
+>  drivers/accel/rocket/rocket_job.c             | 53 +++++++++++++++----
+>  drivers/iommu/rockchip-iommu.c                | 25 +++++++++
+>  11 files changed, 242 insertions(+), 29 deletions(-)
+> 
 
-Assuming the Sashiko bug report needs a new revision anyways, please
-update the timestamps in the ABI Documentation (and possibly the
-copyrights) to Jan 2027 and I will handle it in January after rc1
-is tagged.
-
-(FWIW if somebody else wants to merge this I surely don't mind, but
-I guess everyone is quite busy...)
-
-Greetings,
-
--- Sebastian
-
---p7cu62vyxig6r57q
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsh8VQACgkQ2O7X88g7
-+ppsrw/9HuJdfaf08rn9o3NYwwjt2P/HnEnzGBIemx5Pw7gXBXLxV2+vqDRyrJBD
-F04BKVfwN80EL4U0T0iSh0s4Q/oKR/B3MX/rwCmCVCSga3jgzg6dQUYaLNA8VY9D
-FvzD1JNzLRLZAmJoUD3LeLAF/zmjykvog2WeqOAelyJDlWQEeokPbqb1i6mhXG6q
-v5eb4a/jkLFhQdT/jP5VGrkOuAWqISv4q63I40UIo2lvxrZmjQDHMNRS7AeI1MEX
-WsNNUR3YZY8+2RC8P/1lO4u/UBpDra8Ezhu+lVSLVEnIxBwmTWcaA5+3yxJ8Fxq9
-lBYYppUVyiyBTEEyNVnq1t+fFMGICK2KRDCw5+BrXGb9Bx/+kPdUIkWqGBSz1Ihh
-a/nXcNTqNCRRrujQ67mYG86uYBd7BYl8axXl16D+pLWEctCBSNgKrLmaPAsOvmBV
-5FNXdFgPT+JPwdnlriDsMqa4VDGUuL2sS0BtAz0q5jlj96SQ+d9ub8xeEHYOkFPG
-J46Y2Cex6xPtfvaNuqyK9cVBDzLcMaaAw++c2DYg0Pb8GuLbw5fpIYL3oF2i4Plh
-N2FJJsXfsvg76eS+a3z/WLl6GkWpzXOVdmvtFC1iPl3SehWDrMfGdtXecL0VFDPU
-oSlvNBsXllmwdQt46pV/+eE33x4dMV8/LYZKXkv2SPT0Ta62Kpg=
-=LLNN
------END PGP SIGNATURE-----
-
---p7cu62vyxig6r57q--
+-- 
+Best, 
+Chaoyi
