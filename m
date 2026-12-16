@@ -1,96 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452482;
-	b=g9/ewGLXOSiCrv5aBtNj72LS+AgHgdS+57hVhsXQznV+uyobVlmtoGGqaMfrO15vbqRv
-	 WBIfQjC0FpdCmGJvBIrEOJB38m9qISU7dfy9LXA17OLGDQBXMqn7mRih81l+hnaRRv56B
-	 UE9k7so/LUPg2hlYzQOA+VtsMm0Nnur3JBgxeGoC5kMdd0hR9fOiLwdTUuQjEz0PlscCF
-	 w08rTX4V6kpaA8Hua5bRNgQl0NBp3Ujf1TfXb5yhmixruimE4IImYdiIa6L4Pw4kK0/NE
-	 I16URuCBvQUUfsOuyERbAh1/T8IMcszlDd8d3KmoXPs4H77S9qKmNRjiF0oIf8J+9Pw==
+	t=1797452479;
+	b=Nw84RPPYiuyQtSebmBDL6HgmFHC+WdTfuMt68VoSzLbOgAGhe558Am/j/nIRcc+i4+pi
+	 qFJ73W8SKvcu86H343y3g9J+iTb4kyFAZ7UIyHwU0uuqL+NHr5ew7sJQ1Twm24/7FrONh
+	 woBLevlOrvfGOOgYN64PXyaN0qWR+uIGf/Se2uqOEZ6CPv53Z2SaIpbaxSkr42GWbNfF0
+	 v9QmQyCkZ68kHSMZykOyDTBkQd+WPUUqatSo4dzDhLVN5qmUWQUkGI+GK//vlyAbdXzdf
+	 4nSA0CwKYXjlJPDzZq164DomOKkzCEiLZay98NLm8AGkiNl3floiTHtdt9SGL2mRt9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452482;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
-	b=iwKz4BtxYelQ+nLxL5/Ggdfyv++oRoq0UefhAxXM/ZUQXaMyU4DxlcSoillaSpAAb9W1
-	 RmXTb5GIlMff5mkwncB+GqSAxqvKzVm1WdrAasUWis4Cn37KWDI+n4fLsYqHmmKP+9Kj3
-	 fnTpHm1Lad6VUS9NNSCm0jd2MQpUHGUGAY+j/joVfvCJ7dxWi3ntLSNTwuj2aBD1s7WTU
-	 CVreriajpd3ZW9ThA4bHxYHs3JmYq0GTTngO6hl4SqdVkWvMsyB/GYBYk3Eeu++3nacEH
-	 IVyo1kuAGOcKWOBX3hqq2GlrDpQAj20Abahxa2aTxNKpKajkgrDEC3Aw6PDFLajQ2sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452479;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=qTcl3pynuYubhqOmKMQl819V+3NTLg0pEU8VDkmmbyM=;
+	b=cMs6LmAKM5XV3GDj+VopkKELCvODlCqr55nfAEOsT6NEv9cTeyHzRMemcHpMZdbft+fv
+	 8aQoUuSjejP8viGv3/7s29jOVAJuH7NXmMcg9tJUghmvTTUFpcRJmlgcd212Gfb6Z8fke
+	 lAJStOinoiR3Vapw7ZFVfyGOZPAg3qYSxppsgoBGXKYM+8KjXFHYdetVjXyp4OOce2o1O
+	 P5OpIQ/Y83z6ZxJBrNf/ALjxU1aHDdTwFwpLmQsSZaSddZeOqVhkQFPNa7/bMpzFBi/Yq
+	 /bUL4LyrKPWBNsOdGPUH4g2BvCJA9F9t0elVu8/dheZFuKygmGXoJMPiEMPUt0WLiQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=PtguY15a;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nbgGzndL;
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051A060A380B;
-	Wed, 16 Dec 2026 20:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051A060A380B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D455960A6F4F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D455960A6F4F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797452479; x=1828988479;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
-  b=OBIzrrkKaMOhyfYzjbsEGJXYt8dxzm5xkZZqo2PX8X/TJMv2TI113nj3
-   HYxb4V8NTVYfEu3aI5loIwduCEhDr+OX5652rheEPGeOSP+7PeGUfvlJM
-   uVPGw3Jxu+W76aDcwYKFSuoe7BwXJFe2J61fjRY3XfYjIJ3X1NvKm72Qe
-   bm3oNOicLptGSDEyfPSCd6MLBzFa+QozCyOONvvwwVWIEt+Ho4Y2sfnhT
-   u8PxPysvhiD9S4uALTaa+ze+8xCdBMTbK2DGoVhk12dwo7U4ybm3r8oku
-   HYP92lvG+/WjHI/eLu+PN9s853lMwuevF3gfs0a9hmODEjr8+zt9qoLh+
-   g==;
-X-CSE-ConnectionGUID: S+DDfVCVS8K92HMPMisc0Q==
-X-CSE-MsgGUID: 0ffodIcyQ5yKDHfA0OjUNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464428"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6464428"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:21:17 -0800
-X-CSE-ConnectionGUID: CTvy6T20RkuY2luKxXAGtw==
-X-CSE-MsgGUID: STxtqlmLTC+0MenSMka6Zg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17407042"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 12:21:10 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdvUo-00000000Lop-3bdS;
-	Wed, 16 Dec 2026 20:21:06 +0000
-Date: Thu, 17 Dec 2026 04:21:02 +0800
-From: kernel test robot <lkp@intel.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Dave Hansen <dave.hansen@intel.com>,
-	David Hildenbrand <david@redhat.com>,
-	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
-	Luiz Capitulino <lcapitulino@redhat.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Nitesh Narayan Lal <nitesh@redhat.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Pankaj Gupta <pagupta@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
-	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
-Message-ID: <20261217040829.uiu4UWBL-lkp@intel.com>
-References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=PtguY15a;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nbgGzndL
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 645FA1300738
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:21:16 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:21:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452471;
+	 x=1797456071; bh=qTcl3pynuYubhqOmKMQl819V+3NTLg0pEU8VDkmmbyM=; b=
+	PtguY15a7OjPH8AvhwNkrgkZJNiXAmlsk0ndfS70U/5kJ8YJ3LDP55MYYnJojm1f
+	nCzbBxlvBsdlSYoVL5nJHU6lPvSWiStXA85oAsYEVbZKvEt5htp1PuxolDqEEz8b
+	JxRkvjPK7uwJqasm+MV0jE5uhbPYpcU+jQiBpd3GUgOgh0DMhhpJrp3NuOAIBBhz
+	3xrm2VqifcXuBHx419QOAer3s/dFTadBQuVRVuazt7SNo9yef4AnEkdNT9UPVGTB
+	saWgoubZJqWjLmfc8jEjSAYoPXx3a1pKYup19Jmq1N9LKFlFqdCBb4SJqEO4XcxI
+	Z3vnF8TpErPlrrz3cJh1Tg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452471; x=
+	1797456071; bh=qTcl3pynuYubhqOmKMQl819V+3NTLg0pEU8VDkmmbyM=; b=n
+	bgGzndLtXghNdhzDzbeniKTYk/kLn7lrX8tUUqpdEiGiLIylv/IEDj1jiu/k9+6Y
+	l7CFSa98qj0HWI4a7untwfRmEczepYRnvi4SejaCXAmBSf+ftATidJZas0uyIMqm
+	vZSKzzBRsOmfegqJRbMdxxqpX7G1MYRTs4Q6Cl3rGuv/aGisFt7MSBTyHBkkdBmM
+	W57IYeJSAQWVMMzlX2FZn8NWuvbiVjwkP+zvgOYUJp+jjtUDK/ryd3Sr71ETPsE3
+	S8NYcTE/hzDgeHp4Jp0vgjeI5G1y9Ir0/5T//Akh7G1ZkMrey8Kgke51K5Xc8QTY
+	lf2gR0eu4+y1s5s1er/hw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797452471; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:O+E4w50207cHzd1XIPtGv4DgvJyfwfw3x9BY0QWBTl5PV4S
+	wJ+WNxGn4jsgcAn9xOQz/ZDOmLOhBooCA0tOuplQvjBcH3WhzuFT3j60YlQgS3DL
+	M+yzZQqQTmH1H76yh0VJiGRf1d/p0AqPDSlEgOzJzp0cHQMZai0eIWAui6ZpU/hi
+	MU44oGatUDPfnBDBASukk/JKbWB1oRdQbWvyvmwtpIqd2eEY9vvktNe0TPSBRf7H
+	Jcrh9BvBC7adl1vzrTtKvMSgKMVU+l0OIZ2L453oVbYsOkuXFLSrTnBba3ujKlc7
+	U39OnncY6qWvWEjx5L4X7WT6K1wrOPSheFSnA9w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:pzlF+PVGBl7oExix/ttU6WpyYvSu4vwNIc5uhY+Bccg=:srNZVOCDmmshpja3/e2asyf0fkPZKAsZ0/JmmhmCUtw=;
+X-ME-Sender: <xms:t_IiaxcvWmHhMn6FBaWPSil5a3Pvo1Kq7AJUy29R6Gxqzm_BiM0yiA>
+    <xme:t_Iia6CKd7DLkXJJ1r5x6_YNMgdGRkbtOokSn3jSxp387naXOQQHDZydPpP4c5DBt
+    pVEDLBgPo4b8PXaSKcns-exTDkBe3uGz1G8cOTjJXwVz4Fbv_CWDMM>
+X-ME-Proxy-Cause: dmFkZTF48OHAgFsv0O7NnsLRb5eTonwVDiHdAIlNrjldLIlavu3L1+/ATIHi6DWHh1hwRZ
+    A+9iTlvEkO2XmxCjeIQYk/VON7siVMSzOouIZEl2IizY1IiRZ5ZhiItg5Q4rRYt+tn23vW
+    Cxutugie3ZWDIS2h7YpH+h6wPuJVlUjUvIi92vIUAlg/uLpissuUAQJQ2PcJ+ZjWuzDyu0
+    tosZp5dyophfqqIqc3GQJU2AWaAgfFEuiYKZhfYWqKoIMRr8cQlRstIzFCr6roUv7HeL8T
+    H02Xz2iBZ/kBwizro86Gjq/O7xccDH0RzE5a9wWwh/I63wHKLrQITcSfRa+j0EKYGwJ2de
+    KI49huDOiNLNsleh/PYbhl8xOvhEXtYQbU/3ofk2AhNX4DLbruingTvqJay0L7dVz3+bpe
+    pMu27jRO1Cu3GghmEFqZz6UKdRJ/IIqaagugLQ195+3MHoZoD1QmLQ1S//nKzf3+ZuYuDi
+    T9lBW3AFXa8NsbvvmcHbxzfDOTdouTJUJqcChwjchCyV5e93SnA3C3Ko7hvYMy7dolY6ui
+    YfcbWvuXu/PyPv4rG/6vsPZ+sctKYJhcCO5O/mw6bCYTJi0JmNDiZpzrqdF/a0oeXssu9A
+    7gqdIMtDmPrmv/40NNUUGVo9HkTyIGvd9yv5Q41cLmSIo3XFWfbcq2DH6B8A
+X-ME-Proxy: <xmx:t_Iia0rkVFFN391-kxEix3_iuSDOf8dXLDcYPzkcf58-LT264adkgw>
+    <xmx:t_Iia2DOtqSlCyhsDnYM8HAcqm2ma_c6KSaAonvOh_OgpiFIQ6Bcfg>
+    <xmx:t_IiayklcQyFIZhZAFHrTGPkeO0HeJqCppLIqZg8cuCPtN9wepPx2g>
+    <xmx:t_Iiazrwxjb7c9v1ukbuC-Ai-1tr6Ke2jRyJ-DM-o465aJ9N9FSDIg>
+    <xmx:t_Iia1zZcdlInCIRbADPsRVBObGF4W1fsdfe3MPkVS3DkWftHuU4i_TV>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 12DB5B6006E; Wed, 16 Dec 2026 15:21:11 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,109 +115,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
+X-ThreadId: Ag91wvT7BWfZ
+Date: Wed, 16 Dec 2026 15:20:50 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
+ "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ "Andy Lutomirski" <luto@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
+ "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
+ "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261216-b4-ofd-seals-v2-9-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+Subject: [PATCH RFC v2 09/15] net: add F_OFD_SEAL_ADDR
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Michael,
+A task that gets a socket can use it to talk to somebody else.  It can bind
+or connect it, or pass an address to sendto().  That's also possible with a
+connected TCP socket, because connect() with AF_UNSPEC disconnects it.
 
-kernel test robot noticed the following build errors:
+Add F_OFD_SEAL_ADDR, which makes bind(), connect(), listen() and sending to
+an address fail with EPERM.  So does shutdown() on a listening socket,
+because it would stop listening for everybody.
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc7 next-20261215]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+The sockets that accept() returns get the seal too, otherwise they could be
+disconnected and connected to something else.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
-base:   linus/master
-patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
-patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
-config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/reproduce)
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ fs/ofd_seals.c             |  3 +++
+ include/uapi/linux/fcntl.h |  1 +
+ net/socket.c               | 38 ++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 40 insertions(+), 2 deletions(-)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040829.uiu4UWBL-lkp@intel.com/
+diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
+index cc26857873d8d..37e1ae22d6969 100644
+--- a/fs/ofd_seals.c
++++ b/fs/ofd_seals.c
+@@ -26,11 +26,14 @@
+ 				 F_OFD_SEAL_IOCTL | F_OFD_SEAL_META)
+ #define OFD_SEALS_DIR		(F_OFD_SEAL_FLAGS | F_OFD_SEAL_IOCTL | \
+ 				 F_OFD_SEAL_BENEATH)
++#define OFD_SEALS_SOCK		(OFD_SEALS_FILE | F_OFD_SEAL_ADDR)
+ 
+ static unsigned int ofd_seals_known(const struct file *file)
+ {
+ 	if (d_is_dir(file->f_path.dentry))
+ 		return OFD_SEALS_DIR;
++	if (S_ISSOCK(file_inode(file)->i_mode))
++		return OFD_SEALS_SOCK;
+ 	return OFD_SEALS_FILE;
+ }
+ 
+diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
+index 42ba9f403416d..01c306a1050ed 100644
+--- a/include/uapi/linux/fcntl.h
++++ b/include/uapi/linux/fcntl.h
+@@ -103,6 +103,7 @@ struct delegation {
+ #define F_OFD_SEAL_META		0x0008	/* prevent changes of the inode */
+ #define F_OFD_SEAL_IOCTL	0x0010	/* prevent most ioctls */
+ #define F_OFD_SEAL_BENEATH	0x0020	/* prevent leaving the directory */
++#define F_OFD_SEAL_ADDR		0x0040	/* prevent bind() and connect() */
+ 
+ /*
+  * Types of directory notifications that may be requested.
+diff --git a/net/socket.c b/net/socket.c
+index 8691e9e83f4bf..ce15f75497498 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -671,6 +671,14 @@ static ssize_t sockfs_listxattr(struct dentry *dentry, char *buffer,
+ 	return used;
+ }
+ 
++/* sock->file is NULL for the kernel's own sockets */
++static bool sock_sealed(const struct socket *sock, unsigned int seals)
++{
++	const struct file *file = READ_ONCE(sock->file);
++
++	return file && file_sealed(file, seals);
++}
++
+ static int sockfs_setattr(const struct mnt_idmap *idmap,
+ 			  struct dentry *dentry, struct iattr *iattr)
+ {
+@@ -813,8 +821,13 @@ static inline int sock_sendmsg_nosec(struct socket *sock, struct msghdr *msg)
+ 
+ static int __sock_sendmsg(struct socket *sock, struct msghdr *msg)
+ {
+-	int err = security_socket_sendmsg(sock, msg,
+-					  msg_data_left(msg));
++	int err;
++
++	if (msg->msg_name && msg->msg_namelen &&
++	    sock_sealed(sock, F_OFD_SEAL_ADDR))
++		return -EPERM;
++
++	err = security_socket_sendmsg(sock, msg, msg_data_left(msg));
+ 
+ 	return err ?: sock_sendmsg_nosec(sock, msg);
+ }
+@@ -1945,6 +1958,9 @@ int __sys_bind_socket(struct socket *sock, struct sockaddr_storage *address,
+ {
+ 	int err;
+ 
++	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
++		return -EPERM;
++
+ 	err = security_socket_bind(sock, (struct sockaddr *)address,
+ 				   addrlen);
+ 	if (!err)
+@@ -1996,6 +2012,9 @@ int __sys_listen_socket(struct socket *sock, int backlog)
+ {
+ 	int somaxconn, err;
+ 
++	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
++		return -EPERM;
++
+ 	somaxconn = READ_ONCE(sock_net(sock->sk)->core.sysctl_somaxconn);
+ 	if ((unsigned int)backlog > somaxconn)
+ 		backlog = somaxconn;
+@@ -2066,6 +2085,13 @@ struct file *do_accept(struct file *file, struct proto_accept_arg *arg,
+ 	if (err < 0)
+ 		goto out_fd;
+ 
++	/* Or it could be disconnected and connected to something else. */
++	if (file_sealed(file, F_OFD_SEAL_ADDR)) {
++		err = file_add_seals(newfile, F_OFD_SEAL_ADDR);
++		if (err)
++			goto out_fd;
++	}
++
+ 	if (upeer_sockaddr) {
+ 		len = ops->getname(newsock, (struct sockaddr *)&address, 2);
+ 		if (len < 0) {
+@@ -2139,6 +2165,9 @@ int connect_socket(struct socket *sock, struct sockaddr_storage *address,
+ {
+ 	int err;
+ 
++	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
++		return -EPERM;
++
+ 	err = security_socket_connect(sock, (struct sockaddr *)address,
+ 				      addrlen);
+ 	if (err)
+@@ -2555,6 +2584,11 @@ int __sys_shutdown_sock(struct socket *sock, int how)
+ {
+ 	int err;
+ 
++	/* This would make the socket stop listening for everybody. */
++	if (sock_sealed(sock, F_OFD_SEAL_ADDR) &&
++	    READ_ONCE(sock->sk->sk_state) == TCP_LISTEN)
++		return -EPERM;
++
+ 	err = security_socket_shutdown(sock, how);
+ 	if (!err)
+ 		err = READ_ONCE(sock->ops)->shutdown(sock, how);
 
-All errors (new ones prefixed by >>):
-
->> kernel/power/snapshot.c:1280:4: error: call to undeclared function 'ClearPageReported'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    1280 |                         ClearPageReported(page);
-         |                         ^
-   kernel/power/snapshot.c:1280:4: note: did you mean '__ClearPageReported'?
-   include/linux/page-flags.h:687:1: note: '__ClearPageReported' declared here
-     687 | __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
-         | ^
-   include/linux/page-flags.h:481:2: note: expanded from macro '__PAGEFLAG'
-     481 |         __CLEARPAGEFLAG(uname, lname, policy)
-         |         ^
-   include/linux/page-flags.h:460:29: note: expanded from macro '__CLEARPAGEFLAG'
-     460 | static __always_inline void __ClearPage##uname(struct page *page)       \
-         |                             ^
-   <scratch space>:105:1: note: expanded from here
-     105 | __ClearPageReported
-         | ^
-   1 error generated.
-
-
-vim +/ClearPageReported +1280 kernel/power/snapshot.c
-
-  1243	
-  1244	static void mark_free_pages(struct zone *zone)
-  1245	{
-  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
-  1247		struct list_head *free_list;
-  1248		unsigned long flags;
-  1249		unsigned int order;
-  1250		struct page *page;
-  1251	
-  1252		if (zone_is_empty(zone))
-  1253			return;
-  1254	
-  1255		spin_lock_irqsave(&zone->lock, flags);
-  1256	
-  1257		max_zone_pfn = zone_end_pfn(zone);
-  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
-  1259			page = pfn_to_page(pfn);
-  1260	
-  1261			if (!--page_count) {
-  1262				touch_nmi_watchdog();
-  1263				page_count = WD_PAGE_COUNT;
-  1264			}
-  1265	
-  1266			if (page_zone(page) != zone)
-  1267				continue;
-  1268	
-  1269			if (!swsusp_page_is_forbidden(page))
-  1270				swsusp_unset_page_free(page);
-  1271		}
-  1272	
-  1273		for_each_free_list(free_list, zone, order) {
-  1274			list_for_each_entry(page, free_list, buddy_list) {
-  1275				unsigned long i;
-  1276	
-  1277				/*
-  1278				 * Free page contents are not preserved across hibernation.
-  1279				 */
-> 1280				ClearPageReported(page);
-  1281	
-  1282				pfn = page_to_pfn(page);
-  1283				for (i = 0; i < (1UL << order); i++) {
-  1284					if (!--page_count) {
-  1285						touch_nmi_watchdog();
-  1286						page_count = WD_PAGE_COUNT;
-  1287					}
-  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
-  1289				}
-  1290			}
-  1291		}
-  1292		spin_unlock_irqrestore(&zone->lock, flags);
-  1293	}
-  1294	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
