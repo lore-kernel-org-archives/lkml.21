@@ -1,106 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.80
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797430251;
-	b=WG7fIeBIqexNQYiQTI+I+mJYk2XWzzHWegzWlVCmstvift+exghKGwG2F1wfYBWgIJEh
-	 nYSNoeivcGMYyXdK4G78bYn8OdjINKKyXCe3JNagxmeQYmq3QWtS9oS1sZ3Y3+g5UY1dH
-	 lm0lGVccNMt45SYK/vZ77X4WAs5f1HW6S1Qnkm95nO0DxcqRjWkVoPJp/UoQLJD/Slcbi
-	 t0KqWvfiEVvjmyslnD1HlHx5QDm0ZAt+BZ1RnDES+mBjPzrd0YIyR5R5whCkdZNM3mOey
-	 /1cNR+rFGTfwNLWq8lHEqjmbHsqvvu9Cyklb3HwflBlW7hOsoF+nTfraINtDKEwjIwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430251;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iAPR99FQbp6JK8Sqv3dC4K/MKWg/pTt0FvK9LzrjK5A=;
-	b=32qq186yJvknnOeQTHD5+ZDu/eMeVBP+Q6weBJ/CgxfDAAXIAfMpgIBNU4FSy/fX8/Ki
-	 kiLfXvQWJOMpZFU0dyG9y3oBlyR2dqTQQtuh5wlIfXW3KuFjdsjgU0kbikzKM73J27UKe
-	 ciMkKGSwb9OqIJyjkd4EfWWrxy9YP+F25/hn+WlI3DdnIWtS0wzDUfvRa92aWcgdP+mi1
-	 sTOx4HTugmuHHOsaE69oC1Wm2moOrA4rvdrS1UmdJBiSMrRKjwm/OZT6JBhN/Qu8FvQcQ
-	 kBajimYmnp4BKvsVRNBGvDG1VJd/ZqUyH0rW13kNba+J94yo0q+owxEYNRLMJMPTUPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=ND3tz4Pm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.80
-Received: from YT5PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11021080.outbound.protection.outlook.com [40.107.192.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797430273;
+	b=iwEF6t2ACXV6H02BMccDDlQ0F62BJXEq/ltQ1nLKlMR6iuYvy9YjNAIHAYS7I7tHo9Pw
+	 RsDYAEkFJ0iQX1ZL75yiiYwy58kaCMXjR6KMcBqVoL0NmdvsvKu+Q3Cdiq4D2t37ovMfS
+	 9dBLdygt/HN+6XeOlnjpP/tla8yEReukZokHx6cU9tK2K6ZGeB7lFJoLE/t8p0qbrXu+z
+	 IkNFkbEQcS+25wQjKecxhHb7h46lip06zTq5eIJ2VMf3p3umnr2y/NyHMZxGMCSp2MYtc
+	 SMH8M9gK/03hc4XTLP0lIM+yFU9/ORxFaxJDChUvAiE+FbNHpQItt6UUZogKyKyE7yQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430273;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=eztMn3XdZkrG8WnBFXRg43TlIDI17Bf8wyhHcr+7Si4=;
+	b=OW55vxHmoM9fFbd5dqVFGsE40UUxxnHi/63rdHdBdlWo0AJinyEEfsNElPBArBgL+8Ck
+	 A79fh6GNuA/bxZh7Uf4jhG3Fk3BrTX9XJEKz4P3h7Ky7O1ubJ4CevzwjVqobQAjt3VaMV
+	 YPUIIdTr9iQlBWmbjj2a/BkpSQgW4Q2ktXCzOEucdj5kIqtnt5jSLvjhoMr6jS83bxpKh
+	 ++Tdmun8/L51w5w/cQBM+Ql0pimLUh4VT6IdN5x536rDtg0TrrDZq0icv29VUmGg7L4Y1
+	 ghESIPIg9yuH1DMmZoulv5dFGPoJEVqNSWt2zAo7Hi31jgF3dacW1ZTKuf4YEBIc2tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yhrb/6xH";
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B41606A31D;
-	Wed, 16 Dec 2026 14:10:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B41606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD29606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:11:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD29606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=ND3tz4Pm
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=j5U9hmdvEbm8aNCjjbDlUIjnRXOTE6RUdbCzQOxqbiZULi0eY88BcCNXFip+QYJiLMXSilzcwFpy1CyN3NSt0JIZCGwZAzD1YeqfgPzvjuM90taj4VdwjWvwQyBVytg+37AMx87F+GHhhXCxKUhjgziyr1KoRxduv5gV+L8O9S3TpwKmVPgbowXbvqjpJIvaSOsAsyI6cB/nRw7zFKnYoM437qU7IowdCq1IfVudG5jr/5/m/ipokUuUVUI58nUPHKRumlut72ZFwUSu5X0dsOdbisPE+aAZCSYlTSVhSgLgg+tIn+5WqQGeMS6FT/YzAAOmxeLSE35VdqddTol5/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iAPR99FQbp6JK8Sqv3dC4K/MKWg/pTt0FvK9LzrjK5A=;
- b=RklAAavgTp9fhuHlgPZUxvs+HBlJeETG8FXFReo4FDC78BjCcTIgTZeF/u9UaM2b1TTt2PaFp7fKIdUUN7/Oic65biS9ySQuGhNPWqhNspjTeY92YOkU0nl8G/x3vn4koC+pRY6Kvvm3DqHDOX4HWNfnTRZD3r22oyAILiHqoCABcbfi93Is5kHdHNruZGhTnxZsmasg5RBuwfHLDSyGKzNF2dYQ8jzITsbfSigSOLZlucUSa7yfxZOiiGGqResC5vP3FZmEfgei5R85aen6ubXkIV75NfBtWHQ/vyRSONBqYWnu9lYdo9WG9wZlEitdIL5w2AFxBYl808H/h7V+bA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iAPR99FQbp6JK8Sqv3dC4K/MKWg/pTt0FvK9LzrjK5A=;
- b=ND3tz4Pmkez2w+H6htyFZIekgAuHbO0iIHNxdyRJJs811xUvWC7whPaUhFRYiiVBDFxHTD7DvdiBKeaIc5i6hiAoK7luvnhzlUDTNXldCIAewe3/ahpfZrDZxKClpGQJYp/H3tmJ8ei0qCiAcM7UIDrmOw7PmFZPtOZbpi99/mUCfyKVDSYtMMxVOTINXmLQ9Van16CPiGQPvzRdVTqgawVlaqeOKMVztYB3MOkUJOE1nJePQkINcsm3GEXK1Z6SRmzE/f+11CM4Hb6wgnYJPXpw0ODGKf49LVjTRI6WxU+3+m1c1J3cuVWdqtXX8jtc7JQ5vbXEkBVhYeA1CMeGAg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YQXPR01MB6464.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:4c::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Wed, 16 Dec
- 2026 14:10:47 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0709.009; Wed, 16 Dec 2026
- 14:10:47 +0000
-Message-ID: <075ed31b-9b33-4f15-9bdc-5eace91034c8@efficios.com>
-Date: Wed, 16 Dec 2026 09:10:45 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 09/58] sched/deadline: Keep the deadline of a departed
- constrained task
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
- will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
- ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
- weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <9bc3e33d5f205d12642c5f5ee30e646e8a80ef6b.1797258820.git.mathieu.desnoyers@efficios.com>
- <ayKXK7pWudfW_tlR@jlelli-thinkpadt14gen4.remote.csb>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <ayKXK7pWudfW_tlR@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4PR01CA0037.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:fe::10) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yhrb/6xH
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1350662f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:11:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797430271; x=1798035071; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eztMn3XdZkrG8WnBFXRg43TlIDI17Bf8wyhHcr+7Si4=;
+        b=yhrb/6xH2xdSayyMziRg2/CnrrcbOgVOhxYe8y7hqShk+cHguTZs1NLii4R1QzPufk
+         oAdc6z6HFqiw0VgPHcFRjd2PNNtbcVp9KpZEr92bFlwNBtbB3G/VOjt3LTbCE84S3CDg
+         zIH1lqADiGBiiMOPJsEe80Pj7eXn2axF+Vy9+wKgwKvOL4nkg7HGJpmOPTS9uLM1Dwrf
+         H3fPQaOrivDW0JfUb6Fapm0yxhrtWF2zwwSCyDfvhsdknJ2SU2kAidorcGxPy0jMBr2h
+         MTHbH87Jf44wpLtBvyoRDTIRuQbFgY7u5JRzKwsA2IisFGn8z/J4okrTe13+XI3Ye3wm
+         2t5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430271; x=1798035071;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=eztMn3XdZkrG8WnBFXRg43TlIDI17Bf8wyhHcr+7Si4=;
+        b=KcjI2QiAdspM0aBBKrahm2VzBLvRt0RjShP/RhAhEL8cRDqPH08H1+DJZOdWV06AQ+
+         SrujXqo8qga0zY6ag8100IjFG6g4j7Bqb0qgS4b5Y65YJhWPBTwCvUFIOEaezwOQlx+2
+         xInkAscIrc3uFTlOzwK2u54+WGX4rAgC9oj1OojK/0wyA+uMsA2v1lUooS5LOI4dfr9A
+         FizqpguWcUgTAdFTYskOPolKEonclKSZnUodfZNRUbEgtandAdJv0kR4WONl9G2l02K7
+         +2+I60JipIj4rgEAJs95msYCMBeoqzL30FHbjK0266hwWSFxMhtcr8O6NEHzVTdoB+of
+         QtEQ==
+X-Forwarded-Encrypted: i=1; AL+hErE+wf7z9Wbk/IxrLK0+RSvZm5t6WwpYHlBhy+GPHclWF39+Mmqqy2vJmJTKmUM8hKTZLL9DfT1AY7legGs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFR55OtvHz/XCf/5+mYp76c9Dqpylv40ixC5UzUBq67i2EcMdf1
+	bfaESKwUgWAW7tyYHHl0TC/kzOU2UGFRne/+8TvRY2bnMS+hq0XYCn5k
+X-Gm-Gg: AZFdTZcyqNkegUvXIBYU0+e+7PqXCOHILH/i8wVo8Jfss2Azr2p7OYwUSND3P88b6Rw
+	YZefk+9SJq0FExGQWHQza41HaA/1rhRWSawOeQjUl/ChrJb0TXRutV64fsq3s5SQ4syuKZieQKD
+	0V2Uy/KJ2d/PLZ5kkjsn9V6l6wgph2jjrqg2bEorw2Op6hu/aOtK/lja25OY896l/hdY65wVAwd
+	koi+OHV/h/91hhhaMG3z2Yg0+3wX3QSerJ/ELkh0nW8cUguaE98o9gYwCQOMfXWd6dzB0+Pl1cA
+	B8eKvuaQUSemPqJ+VvZV7tveh+WkJ14N4iVojbUviGkMWbxFziuPnDQR6b/lvr4Bnmv8nu0T8qD
+	mfTOAjOlzlqtYy9J3dJwPjjzU8dcqsDSNsGc2DJi3+/o9hqZWFkUl4RMpx8UYqxu2c7nE+DC1UH
+	WNVqJx69FDM9lPvrAip/A/xtpfTUXnf299Cf6sch3ofoIun2ZVdq4SFYVkNYNsaZSV7JZYl0xpA
+	hiTWTijbcddro/3qvZFW+mRwb6x2gdFV2c+fqTb0gkhNMBltaGWCtDKP3e4ZSjk95TMcIFy6FDt
+	jSN+o5XsLgSPvPrgxhk5bNHgU8jOzWi0+4awDkg6a99H5JM+IO9h1tdYxXPn5WM77CsPbGt5Rln
+	b+iIyQ62XBMdOcfeeKfJIKUMczKZ/fYeHL5Zxuu7Pg+gmDPU1QFYnE7k=
+X-Received: by 2002:a05:6000:2c08:b0:4eb:3bdb:4421 with SMTP id ffacd0b85a97d-4eb3bdb4606mr1725250f8f.39.1797430271374;
+        Wed, 16 Dec 2026 06:11:11 -0800 (PST)
+Received: from RDEALENC-L01.ad.analog.com (24.206.116.131.netskope-rdns.com. [24.206.116.131])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm6117945f8f.40.2026.12.16.06.11.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:11:10 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:11:05 +0000
+From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
+To: Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, 
+	George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+	Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, 
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <xp4oxvrr4cqw3oclphzvjlhnttk6nrrehx6wbylxkenoxr6mkv@fl4fnsk2hggs>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+ <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+ <20261214183126.d5b222dc3a747a44@analog.com>
+ <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+ <20261215113012.50ff92155b256a65@analog.com>
+ <20261216004707.59454aeb@jic23-hlaptop>
+ <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+ <j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
+ <20261216134814.48df5f564e1c8178@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,119 +112,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQXPR01MB6464:EE_
-X-MS-Office365-Filtering-Correlation-Id: 254fd7e8-0a40-4ba3-ceec-08df5b7e616d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|7416014|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|4143699003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	sE+Ldf8bXHY0LZ6D12UGWFdBdSUxJmMN2dmwHmIIS6+W3tR94ZwJftQjiT+KF9B/RFu5aPSZk42FZG7tAAnwyLkiWDKkoXcd4gOQ2LSWN8iR+zV5z/sdGgfIo1kDuTZlkxaHZ6J2oq68LrekeQcelU8pprEkYHH35MVfXAOoibZR3gqMjS1UeSJiT5lWUg7rIYXUNRSburv+pCoP7ZDEYrbWgCBWCgDRGoiO/H32VUUG9so5Goq19owGFT9sw6oWKnNmuzb8iSmc6UUNLU0Btl20iHD4I8zpQ6+AUgxA/eUzfJWjoGwRMxlNsfL0cA6r+zzZh8DoSA4cnaZtU7g8bo7GNBNjp6r+9KY9lnwS7qXtYIMpCoG0QmA2QQiITGJoWH0sLtFFHJbJ5Dm+vyFsp8kw035w4cw/OWuZHmbYweRWrV84HIW8elEcDLMUKSiFK9XHN7jQffvGDLSBOT2ZOngeqlcf8m5kqrhuB36GcZlpCcw1Q+3tzyxve4aU0dQMMJf5RxXxrtlBQm7De3fzYAK1RajreszcLicHr16OyP9d//Kd1ccMm2Z8OGZ6X+WBh6onYSgGMtEMXvqn+eKMHj5VqI1jdAcsySqr6n5zVK4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(7416014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eTR6ZWx5dVJRRlpXbTZUNmhvclFLeTdwNGNRT1JIYWlrbDZrNGRxMCtCSk5V?=
- =?utf-8?B?amtiZ2s0OGdjdkdIamRWLzk5UHNMWXk3OVk4cjhTbnlPbFJvbFJTWTl2RTZr?=
- =?utf-8?B?cFVMQnBRbzdhaS9zTkRCVUQ1cGVHTXVCYkU3MEdIeFZ6VVNTYVdNOWcwaEdl?=
- =?utf-8?B?Ly9leU9pSFk0VVJqTFB6UGxrZ09TUFZjT1JpUG5EQmV1WFpyY1l2RXltMXdy?=
- =?utf-8?B?SXg0QUVmb2pvZHY0YnNCTUhhNjNOR3B5RkVBWVkva2g3WWc3RDdGMFRuZWZa?=
- =?utf-8?B?dTVQdGw3bGJvYUtpaEdkUnR2TUhFZkhKZHpISUY0VGZrOS9SbC9JNzFRU0JM?=
- =?utf-8?B?VjU5MlNZYVREb0lpVlZIeXJFNElXaVRJQ3dGOXJzNkFMbGsvN2ZUcVo5Y0t0?=
- =?utf-8?B?bHZxZlRiaFVzU3JIbFR4aXZMOFV3eVdtWlpjY0lEVUdCcEl3OCtva0tIdlk4?=
- =?utf-8?B?UDVDNzdDYmVyWkJEaHN4VXN2UWN3ZFZLejdyeVVRV1NVMWJLRlc3NzBjampL?=
- =?utf-8?B?ZTN6YWc4K0E5ekRWVkxuOXh1ejc0bHZaNDhiTkNYK3pMYit3TzR0c3V2M3Zt?=
- =?utf-8?B?ME44UExhQURPS0RvdU1ZQ3ovWkJlUUtyNTJnRzQ4aG5RNTVCMlVTaG05LzRE?=
- =?utf-8?B?YURvYmFLWEg0MCtsWWk5Y3ZVTnhhbUVHUDJrZ2tlNmhic3ZzSFEzUmVHbkdh?=
- =?utf-8?B?NysrRlo0bjI3MmdSa3RqKzMyTXpIV2lxaGNlcElONlhudTY3SGtodFRSMGh1?=
- =?utf-8?B?SlFWN25tbTVURkhYdVZDQzJPZ1dVWEp1RkJyTEZnVmpsVTNJK0lrTjFKWGNm?=
- =?utf-8?B?MzRKclE2VVM0OXA0cVVJelhHS0pYUVhsQTJyWjVBcW1LRTJNTXR2RWdIS3cx?=
- =?utf-8?B?RTFUZ1BteDU1ck42RHplcytXdXdJR0tySDRvOU1SdEoydVRZY2tKbFVtWVo1?=
- =?utf-8?B?SUxrb0xTTXllb1kxN2o1STZoWk1CZzFCVkZpekhLQVdCWGxrRUtqTk5IeGVO?=
- =?utf-8?B?bHVVaGd2YytJMDR2RHZ6UFFHdVZRWUlJWC9BdkRuOEtNUGcwR0RCVGxiRWFZ?=
- =?utf-8?B?K2NWMXgySmlEQ0t2NTNpSTlmNDRnc1E5Z0xRSHl6MjNQSFNKdlQ4ZUxLNmIw?=
- =?utf-8?B?RFlld0ZCTUNBZlRRcFdOaE9yMnlRbWFGMTFSd0NORllHeW5yVExodWpMSlF6?=
- =?utf-8?B?T29adEFGb2I4VXdZUDdQZnZpM0JFdFFMUkhQUWF4MVZYbFlOVk4wOUFsbnJG?=
- =?utf-8?B?SVRYd3RqZUJhOXhSeGh2QXo0NWwrb2Y2YjBWblJURjI0WVoweEVvU0Qza01v?=
- =?utf-8?B?N0l4VFArM29id2tXWnk2MGt4WnlpOFQwMnFFcS9xY3g2eStWZ2t6ejB1MURG?=
- =?utf-8?B?N1Fnb2ozbmIrSWVVR2JpMi90aDcyb01Ca2lPa1doSG9KMytsRDA2TVdXTlBl?=
- =?utf-8?B?TmtxY2pGZk01YkZsdy9aZi9MUUJWd1dJZi9hYjRNWUZINzhCYUc3L0hPVTFK?=
- =?utf-8?B?ZGdVelJTVHRPUGVTN2EvWnR0UFMyL0JOMmlvZDN6L2xIU1JrdlZJb0V5SGJQ?=
- =?utf-8?B?WWJkdWF2QkZSanVnZ2JJK3ZJeFRid3MwdEJLaDVnVUZ4NllialpmTjRESXh3?=
- =?utf-8?B?SDZGdHJudnlnejhwR1dLUkpBeThrMzlLRjF0SnRCSmFwc1dOaElJOHd1Vi82?=
- =?utf-8?B?Z0syTnBzZ0NTdlI5K2h6NlVSekRQMHNMS3VtMkVrVEQzeDl5RS9Qek9VR2Zj?=
- =?utf-8?B?MFBUQm1qWllXM1dSVnlaVXZ1T2dQeGZKVmZZbGRURzMwYm8rL3RqUlpTY2sr?=
- =?utf-8?B?WUFZWUZWSlRicm5oZGEydlFEaHdoZHUwSExxTUlvWTRUWCszU2lvN29kSVQy?=
- =?utf-8?B?NmFNZVJ4RFc5K2NURDdMeWxzT2xnYVVjVFVBYVU0QUdvT09CNVhvYUR6RVlD?=
- =?utf-8?B?eE5xUVJ2VUZrWFRtZm0rMlpVeitTYUdSQ3A1QWgrVTNERVovNGgwbEhLL01B?=
- =?utf-8?B?NjByZHd4TldMN2ZvY3Q4SS9NaHZpeC94VlJ1ZTRvTTh5Mnp3NGdmNkMyRjUy?=
- =?utf-8?B?V21mWUtxNW11dXREMURyeXo2RllYS1NodVRPdFFOUGQ0bFlmYVB3dDEraUkx?=
- =?utf-8?B?bmorS1I0RVAveDA0UHhRWTdnVXE2YWxha1pQSHNGUWEvdFM5dzhZSytweDNz?=
- =?utf-8?B?WXhLdFBaOHgxWHVyTTJzeTI1Ry9aSWp6YXNZWGR1NlBsUm5qVlZIRHdRL08v?=
- =?utf-8?B?a0VTbXhESGJFNVNaUVVaOUMxYlJtVldIYkt0cUhvSUhSQThobW0xSmdkd05u?=
- =?utf-8?B?SHd1eVhvYnFUbWkrSHk5MGlCck5rYjIvdWxBcDNOUkM1aUtacWhobS84TWds?=
- =?utf-8?Q?tXtbDZ+TuYHGwoI4=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 254fd7e8-0a40-4ba3-ceec-08df5b7e616d
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 14:10:46.9563
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nrAe99LzeHV1isfH8gF7PRIufpNLJzWTigkmfNW9eqE2jZ19guGRE3HYBhxAhRTsxyyCGJvbhXWxEQL+utepdLdi0Fv7sbh5LEde2r6O3LM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQXPR01MB6464
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216134814.48df5f564e1c8178@analog.com>
 
-Hi Juri,
+On 16/12/26 13:48, Nuno Sá wrote:
+> On Wed, 16 Dec 2026 12:59:12 +0000, Rodrigo Alencar wrote:
+> > On 16/12/26 09:51, Rodrigo Alencar wrote:
+> > > On 16/12/26 00:47, Jonathan Cameron wrote:
+> > > > 
+> > > > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
+> > > > > > > > +	{
+> > > > > > > > +		.name = "calibphase",  
+> > > > > > > 
+> > > > > > > We already have calibbias and caliboffset so maybe this can be supported
+> > > > > > > though the "usual" mechanics? I can see Jonathan wanting at least a
+> > > > > > > second user of it though...  
+> > > > > >
+> > > > > > admv1013 also has a calibphase attr, but in a differential channel.
+> > > > > > Then, maybe I could have it documented under:
+> > > > > >
+> > > > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
+> > > > > 
+> > > > > Also meant that maybe it's time to move it to a normal channel attr
+> > > > > mask. Up to Jonathan though.
+> > > > 
+> > > > This one is 'natural' enough that I think that is a good idea.
+> > > > However I think we just ran out of space.
+> > > > So we'd need to add a new set of info_mask_* and the available
+> > > > counter parts.
+> > > > 
+> > > > I don't have a particularly clean solution for that.
+> > > > 
+> > > > Can either go u64 for each of them and have to bounce
+> > > > them through bitmap_from_u64() to use the iterators or
+> > > > add more unsigned longs.  I guess the first 32 lasted us
+> > > > quite a while so another 32 bits should take us through
+> > > > a few years.  After that we'll have to just add additional
+> > > > elements and have some.  So my preference is use u64 and
+> > > > have slightly more complex core code and set with BIT_ULL()
+> > > > for the upper bits.
+> > > > 
+> > > > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
+> > > > no impact on 64 bit systems.
+> > > > 
+> > > > Whilst I have been assuming we'd need to do that sooner or later
+> > > > it feels a bit mean to make it Rodrigo's problem.
+> > > 
+> > > I would not bother. However, read_raw() and write_raw() callbacks use:
+> > > 
+> > > 	long mask
+> > > 
+> > > as parameter. That would be a massive refactoring, unless new callbacks
+> > > are introduced and the old ones deprecated. Maybe that would require a
+> > > separate patch series. And I suppose it would need to be done carefully,
+> > > for instance, instead of using val and val2, I would have an "union iio_val"
+> > > to cover multiple formats in a single type, rather than having this integer
+> > > breakdown.
+> > > 
+> > > With all the above, that might be too much for now.
+> >
+> > You can ignore my overthinking.
+> 
+> Which led to my own overthinking in the previous reply :). long info is
+> not really an issue
 
-> On your cover letter question (a boost that starts while the departed
-> task sleeps): yes, I think its wakeup should start a new period from
-> the donor's parameters.
-[...]
-> So I'd drop the kept deadline when a boost starts on a task with no
-> parameters of its own, sleeping or runnable. Then both cases behave
-> the same, as for a task that never had a deadline. Fine as a
-> follow-up, I don't think it needs to hold this patch.
+That’s true; I led you into an error, just as I myself was led into error
+by the parameter name.
 
-Thanks for the answer. The next version keeps the boost behaviour as
-is. The comment above dl_release_params() lists the sleeping case.
+> 
+> >
+> > I could not help but give it a thought. I suppose that the following scales
+> > better:
+> >
+> > /*
+> >  * struct that covers both standard and extended attrs
+> >  * (we dont need read/write func pointers for each attr)
+> >  */
+> > struct iio_chan_attr_info {
+> > 	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, not NULL for ext_info 
+> > 	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext_info private value
+> 
+> If I'm not missing nothing the above could be a bit tricky. We would
+> need to make sure ext_info private value to not clash with typical INFO
+> stuff. Or do you mean having combined_attr_info making the distinction?
+> If so, not sure it's much better than the dedicated callbacks for
+> ext_info attrs.
 
-> Nit: I got a bit lost in the list of limits in the changelog.
-[...]
-> Maybe keep one line in the changelog, and put
-> the ones about the kept deadline in the comment above
-> dl_release_params(), where whoever touches this next will look?
+In fact, 'name' would indicate if it is an extend attr or not.
+That might not look nice indeed.
 
-Done in the next version, with your comment as you wrote it. The
-changelog keeps one line that points to it. It also lists two limits.
-One is new: a task that leaves asleep, comes back and leaves again
-before it runs holds its bandwidth until its kept next period. The
-other is the stalled inactive timer handler, which you asked to
-list.
+> > 	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VAL_INT_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
+> > 	enum iio_shared_by shared;
+> > 	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NONE = 0 to skip available attr)
+> > };
+> >
+> > struct iio_chan_spec {
+> > 	/* ... */
+> > 	union {
+> > 	        const struct iio_chan_attr_info *attr_info; // new pointer     
+> > 	        const struct iio_chan_spec_ext_info *ext_info;
+> > 	}
+> > 	/* ... */
+> > 	unsigned int combined_attr_info:1; // choose between attr_info or ext_info
+> > };
+> >
+> > union iio_val {
+> > 	s64 integer64;
+> > 	s64 decimal64;
+> > 	struct {
+> > 		s32 integer;
+> > 		s32 fract;
+> > 	};
+> > 	struct {
+> > 		s32 numerator;
+> > 		s32 denominator;
+> > 	} fractional;
+> > 	struct {
+> > 		s32 numerator;
+> > 		s32 exponent;
+> > 	} fractional_log2;
+> > 	char character;
+> > };
+> 
+> I do like the above union. But this is kind of a big refactor that is
+> not strictly needed for having >= 32 masks so not sure if it should
+> depend on it.
 
-> Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+You're right, I only went into it because I told myself new read/write
+callbacks were needed. =(
 
-Thanks! The code of this patch changed since v16. A task with an
-implicit deadline now keeps its deadline too. Otherwise a constrained
-task could come back as an implicit task while asleep, then leave
-again. That second release would clear the deadline, and a return as a
-constrained task would start a new period at once. The Sashiko AI review
-of v16 found this. The title drops "constrained", and
-dl_release_params() now keeps the deadline in every case:
+That makes Jonathan's proposal the easiest option forward to support
+>= 32 masks.
 
-    __dl_clear_params(dl_se);
-    dl_se->deadline = deadline;
-
-Could you tell me if your tag still holds?
-
-Thanks,
-
-Mathieu
-
+> - Nuno Sá
+> 
+> >
+> > struct iio_info {
+> > 	/* ... */
+> > 	int (*read_chan_attr)(struct iio_dev *indio_dev,
+> > 			      struct iio_chan_spec const *chan,
+> > 			      struct iio_chan_attr_info const *info,
+> > 			      union iio_val *val);
+> >         int (*read_chan_attr_avail)(struct iio_dev *indio_dev,
+> > 				    struct iio_chan_spec const *chan,
+> > 				    struct iio_chan_attr_info const *info,
+> > 				    const union iio_val **vals,
+> > 				    size_t *length);
+> > 	int (*write_chan_attr)(struct iio_dev *indio_dev,
+> > 			       struct iio_chan_spec const *chan,
+> > 			       struct iio_chan_attr_info const *info,
+> > 			       union iio_val const *val);
+> > 	/* ... */
+> > };
+> >
+> > There are trade-offs involved, but all of that should cover every attribute
+> > we may have at the moment, plus, it works as an extension without driver
+> > refactoring.
 
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+Kind regards,
+
+Rodrigo Alencar
