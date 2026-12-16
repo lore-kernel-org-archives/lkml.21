@@ -1,69 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797449532;
-	b=yl6O832J8XC7aaKwItG7Mr6Wh/VgLgJsIUG23re022bw3gWeJvEAF4jjQiekZGxxggZQ
-	 gmxmAI6AYl5wXcgx/upJPO1FppO5YVXN0Mqza6L9t9ibTqqNeT9N/jOhv4e1+xnoQ7nup
-	 hJZz9m3PNgwxYtjXS0lyVNdsfUdr+L3f3MUqsV/80/KdiXTJjEyfBoV8/XSUCWw06rJcg
-	 ruXTd57MtCG1roHcmMRl2j7ufGIYZDkGU1WzGJF54wUrAIP5JzJWIEySEpBzL2poBhYXr
-	 5s2vPTK6drfRAYJaRjLg1c7tLg58EqMA5MwAT+hArvbef6vhLYozx44oLU7D/xKETbQ==
+	t=1797449540;
+	b=3rUI1X7h1f0XCw3R1JuTv6bhpaaGduIL9iMLCzHbT7voJWfwgJuKR2oBnjUQcI5kj7JT
+	 FwJ4bZj6g0ejXLSH8up7nEjQt24pK5gx5es+FTtxsuZu05RZ2N2CaxFgzCRu57cAYD0+V
+	 rGxs5HRwE/mrlVv3O1XNzd/wTAjx5BjIuGGCaDtJ7Kntt/jH3alw+B9a3lQVFxs1XU17K
+	 FsCjNLmyvxHSyaEy/6UEyu9/INBPSYDmAQkKurFZRkmm/YrlA0Gn9Rl1tDo51z0N0WX3T
+	 lo3Zqc/z+9q0kWpdkd5/+/SiP7tI8dv6u4/M1c5L+wyc43SQozVx+t9RmyTbLyiWVIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449532;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4FfOyh6APlx/USliQPwxoMu/HJL7Ak1BDVDJE+G8xAw=;
-	b=ijlSxx1imov0uW6ORMQ/nuWlHe3zkyYR1NfSK09DDWC5AXy3Rfc6Eoq5d2BsbCtw6SrX
-	 ICJmqq+3gyJU+HvR2tnA7sxaq5r7lYvk3BebW3vTnxjE6t9FvHxG3aY6cG7DjI66AJWTA
-	 i7byhQFOrarzYFe8oeOOZRmF4MQUro1+l4yhoB3ADFB4tOjOsrW9/exTsxLirDnhIX+2V
-	 jS18eaPhMm0jsMB8VWySJvgslrR4uQwbYjAM9007sSYo4TJDjoiHe+QkD/rQ6VNVvmxg2
-	 krulA3WIrCfy3RyDWGdsdHyQjxk4Xh9yr/oVH1cJdyo+IpmKpDWy3e8g97ypb7QdEuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449540;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=HJG1w9FldETACNg+O5hWHM7SalHri1Qob/BdJfunr1M=;
+	b=3FgFIZPb0hklzVBt0q/OAGEnTia0lpgyzf8QljOTeZROM9IAwL6rhJh7drEiEEacaJ1X
+	 KFD51cvJLmANFqEfyrHHbiN/fo6OZwN17uVS9uqYhwkjXTpPrn+KRDi06KB2QnEenHJ2V
+	 7zDz+/8QONTHO4dPDWHyWya8/l3krqcu4/O5SXCoNiDP4tbzsxUBA8NQj/aabzufe1QEU
+	 HPjebFiL2rpL+mD1DSGg0+bHHjoZSrEuqn+rlmJV3ESuwazR9rMpFtfd0ZyYod5GgPtD/
+	 qwyHXRTO+eEjjyYOUK4AiPR3fP8qRT1deM5yrMmozloqeTr34lRSUM7N0Qt26lqOXoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mRtISzEG;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC56F606A334;
-	Wed, 16 Dec 2026 19:32:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC56F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=TFNaX590;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60BDC606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60BDC606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mRtISzEG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797449532; x=1828985532;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=4FfOyh6APlx/USliQPwxoMu/HJL7Ak1BDVDJE+G8xAw=;
-  b=mRtISzEGF/pccF9ZQBgs4xleBDncBNse1ccLooGUDIPL7UNYbdIf7841
-   CHWxujF1gYYpmCkBc7AxPW/czi7bkoSED1zQHsNZt1jgvmR8c1jNQ6TOE
-   TOvPPt9N/YebLOQWDaaNRaF+nzAjpg1YOpwFnz1Ug/fomdn+HaYYN0pbf
-   P1X1EhgM6CLnyNf/C694jhBJA/j+ofjAr77vJLm9daFUZRpn2hoLx4BJL
-   0qFC8Sq7dZ/mjKTHyrvfsu57x3mqU7KtIP1pf0aQb6GxM8pXw/gYPs/GV
-   z4OADnWizWoXwD45pDUgF16hpLFMRbD2r83E/LQBz+bcQ8t0tk3I/yqPE
-   Q==;
-X-CSE-ConnectionGUID: 9nf5JjjcRdqk/pmBGpWhfA==
-X-CSE-MsgGUID: f6ggckr5TcWubGqJPuxSSg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6511559"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6511559"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:32:11 -0800
-X-CSE-ConnectionGUID: elg4l/eARCaNza0IX+Iurw==
-X-CSE-MsgGUID: ZIWGWr+7Q9OTGoUewdwrnQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17520900"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:32:08 -0800
-Message-ID: <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
-Date: Wed, 16 Dec 2026 11:32:05 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=TFNaX590
+Received: from UbuntuVM-22.efytirfs5hsengjwslc1ligxab.xx.internal.cloudapp.net (unknown [20.112.67.58])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 5071420B716D;
+	Wed, 16 Dec 2026 11:32:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 5071420B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797449533;
+	bh=HJG1w9FldETACNg+O5hWHM7SalHri1Qob/BdJfunr1M=;
+	h=From:To:Cc:Subject:Date:From;
+	b=TFNaX590bc02fF0+iCwthWpLQZDbdSutd1vxOyFaSyyxQE+xhx8aukoku7J1RYiSD
+	 T36NLhPROh2ij3vIEiIjAj5TjeQtYcy75iNQ3PxlI6z2WK3fgFtUHsdAyL303OUW3w
+	 MI/B8wWxqBk96KjDfycIXHn7RzWQQiVlmKbKt/7E=
+From: Hardik Garg <hargar@linux.microsoft.com>
+To: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org
+Cc: hpa@zytor.com,
+	baoquan.he@linux.dev,
+	rppt@kernel.org,
+	pasha.tatashin@soleen.com,
+	pratyush@kernel.org,
+	akpm@linux-foundation.org,
+	vgoyal@redhat.com,
+	kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] x86/kexec: don't write before an omitted command line
+Date: Wed, 16 Dec 2026 19:31:54 +0000
+Message-Id: <20261216193154.43677-1-hargar@linux.microsoft.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,105 +69,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-To: Sean Christopherson <seanjc@google.com>
-Cc: David Woodhouse <dwmw2@infradead.org>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
- Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com>
- <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
- <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 11:11, Sean Christopherson wrote:
->> So, how about this: As long as somebody who knows their stuff in this
->> area, like:
->>
->> 	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
->> 	M:      John Stultz <jstultz@google.com>
->> 	M:      Thomas Gleixner <tglx@kernel.org>
->>
->> gives a broad thumbs up on this (not a detailed review), we can start
->> peeling off the cleanups or other independent, reviewed pieces of this.
-> I think that's going to fail miserably.  This series is bisection-friendly and so
-> can be taken in chunks, but in my experience, decomposing this into multiple
-> independent series is a fool's errand.
+kexec_file_load() accepts a zero cmdline_len, in which case the command
+line buffer is NULL. setup_cmdline() still passes it to memcpy() and
+then terminates the string at cmdline_ptr[cmdline_len - 1], which for a
+normal kexec image is cmdline_ptr[-1]: the last byte of the boot_params
+structure that precedes the command line in the same buffer.
 
-What I had in mind was, for example, trying to take the first 10 patches
-of this and applying them so that you have 41 to deal with instead of 51.
+That byte is padding and the buffer is zeroed, so the result is still an
+empty command line, but the code writes outside the command line and
+calls memcpy() with a NULL source.
 
-Are you thinking that would be a fool's errand?
+When no command line is supplied or reused, the x86-64 bzImage loader
+in kexec-tools passes a single NUL byte (cmdline_len == 1). By contrast,
+u-root's kexec command passes a length of zero to kexec_file_load().
 
-I honestly can't think of another way forward. Maybe Thomas or Boris has
-some other ideas.
+Only copy a command line that was supplied, and terminate the result
+only when it is not empty. A crash kernel's command line still has the
+trailing space of its prefix replaced by the terminator.
+
+Fixes: 27f48d3e633b ("kexec-bzImage64: support for loading bzImage using 64bit entry")
+Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
+---
+ arch/x86/kernel/kexec-bzimage64.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/arch/x86/kernel/kexec-bzimage64.c b/arch/x86/kernel/kexec-bzimage64.c
+index 3aa77006adab..af5d957cd4e9 100644
+--- a/arch/x86/kernel/kexec-bzimage64.c
++++ b/arch/x86/kernel/kexec-bzimage64.c
+@@ -86,10 +86,14 @@ static int setup_cmdline(struct kimage *image, struct boot_params *params,
+ 			len += sprintf(cmdline_ptr + len,
+ 					"dmcryptkeys=0x%lx ", image->dm_crypt_keys_addr);
+ 	}
+-	memcpy(cmdline_ptr + len, cmdline, cmdline_len);
+-	cmdline_len += len;
++	if (cmdline_len) {
++		memcpy(cmdline_ptr + len, cmdline, cmdline_len);
++		len += cmdline_len;
++	}
+ 
+-	cmdline_ptr[cmdline_len - 1] = '\0';
++	/* Terminate the line, replacing the trailing space of a lone prefix. */
++	if (len)
++		cmdline_ptr[len - 1] = '\0';
+ 
+ 	kexec_dprintk("Final command line is: %s\n", cmdline_ptr);
+ 	cmdline_ptr_phys = bootparams_load_addr + cmdline_offset;
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+-- 
+2.34.1
+
