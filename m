@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797405492;
-	b=uA1idNvYqhgd/ZGahwE7uHxOjGXhHmXN78afDdImcz7MpvmFYu6yqIli2cFTcgZQvVbO
-	 ev1gBBZgFPsQYnDdK+KHOyVKnw+G+iAw6tmjWJITMi7R7x4n0g/5bDLjbYnnhJelUGJam
-	 dbU76sk1gbIgVjA4icb7VVLubyXFaE8dSW71w7OuICNBuT2xVxCmLjcBH3ho0wER9WEwH
-	 mGHU8XiPM5irCpbxLKxv2T73mLE0f0ohcbpjkZvqCohoH7uxTrP5GfGYaiScz8LSgCl8I
-	 i9Dviyin2mFGEx7SByuzehIILZ/4cx3zT4WTqzK7xCAi66f1hHfxdiAnW3PzGYU3jBg==
+	b=v5VOnVskxcrLeM0Tp0oEydtVu1riqSPdRZ0FHlkMNpzndiSwSSMtV82Fps3gqARsg7Wk
+	 eRRaKIOXGrenS9qHEkj3QGGhINrTrZDps2gyZum0iAiEIwl0oWjzAK1/W0Lk0rbu3leKe
+	 2CHXU4PvS+93Odd1pksLyrA2/2KpPEmQCHxoa/d6vDODFJB6i5EB59pa0yNIKQdL8QqRc
+	 5Q+UNqGKKMvr1G71MXFqobCbkJ6AZWEWZkZcL2YB++u2D77oy6NuxXW1nZozZsD2mHA6V
+	 BCVJZcYb64nWyxcdpKy0r673ZxJ7R7tgAv3sWW40lMEVmqrMsj1ejuNjWRbtBoapy7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797405492;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
@@ -25,101 +25,101 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=TtVvi511se+NZUD8ONxJH1Nu7er+szgjQJnbccTmKw8=;
-	b=QUEV9QvpRf2soNIsFORbwpBhbZYTCATFogG4cpxsnczUOq2tzTSC8YkpRKhEOOoEMVSM
-	 D6VwPBNBItXbXhewGayFWjI4tchU9UzsDQVZyCkRycIlj2hzofaCDR+NG+bnSysgBtMD3
-	 Vg+ht50ERyosM1sAKvmcXjxf+tn5hcrYNNTPY4CumhJv4QK+3j+mHMq8XkOp6UGADL9QH
-	 qDT5HFd4+ZwqDmrk9MSgF12cBTuBgFLIZ+K0rUIbKVlyXWQQWPz/pV9ARSXy9Xm4xyH+F
-	 ZXkYriS4CY8FnO/MIMLLW2V8gm2s40rYDh35ON4XQ107PYjd4X2QODV13d0JjaKSyCw==
+	bh=cBSYGRAvjhYq2fE6CzYd+7tb5+Dp62W5cYPDI7xsXdY=;
+	b=XpvKoq2jslPJ14y1VHzToPu7KADqjOHPeFpDvHMWnKctac2Rx2ysASVCuOsC/BImRgh6
+	 e0U23wjL4jEaw/GXtyntVHxPeomelK9Rt4awkx3JXnHHOfCBPZUfy4c4AbNA2lMXkxLs8
+	 pWVvZ3s6p14ih01VtysTlOxRVcWFu94aky4SZ+QyOi7KbZDS7dBJxdhL86IgB4g0GDUih
+	 6QmxVZr2kblssz+T52zQIAPV3Rm/NLbsUEzoo9GOmbglzY/NQ7d5aLnwY8b0NRRT2m4JC
+	 ueGk3P2DXN7ckmrPrSYOGUesUjBnW7YZV23UTWWdBzxq192jy0Hd73rZkdYsO5J/Xbw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=EeVjbKTY;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=ef6jEXmW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=d2qG0wAP;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=UP+Xlj3m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75445606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4D8606A6A1
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75445606A69E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C4D8606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=EeVjbKTY;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=ef6jEXmW
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BG6r48D1681654;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=d2qG0wAP;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=UP+Xlj3m
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG6rJsk2848595;
 	Wed, 16 Dec 2026 01:17:48 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=TtVvi511se+NZUD8ONxJH1Nu7er+szgjQJnbccTmK
-	w8=; b=EeVjbKTYx8wvONO0BsM25CMTwTxivWA+c9OIoT4J2FCMKF9oizjgHol9l
-	qhd16wBSTqBHsoM1/MSHp97Ys+svSAWfIlkD92yBswB9p0orxb4rKEwxjLwfAMPZ
-	zkYpTiZdiuhzKk+q9zL6HtpOvOdKFLjfJfW04uV+JD7Vhco+LAZ92XU1jI/cIviD
-	GfBkeHfI8/Ow1p8c2RVdbMQa9fPW+4AqiYYzMRxrZCdmAHY8nY/ug7FmDXH1/rHS
-	2FV9COg3IftmG1eNBKBisj0yPBpEYAXboiGcMV4UDHtVp1f4uTjq5alkVoeXMUMn
-	eB3fVBASeqS58Oh7U4amX6Saq6LSA==
-Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazon11012009.outbound.protection.outlook.com [40.93.195.9])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jkgq39r6s-1
+	proofpoint-05-2026; bh=cBSYGRAvjhYq2fE6CzYd+7tb5+Dp62W5cYPDI7xsX
+	dY=; b=d2qG0wAP13OudPX8zh23bJpUUsaBzjaLOB8WYLDtIe5lNP+0IcgoYBe2v
+	P86eUgKHJUGtnxm35Atm/xWIi7rLAyOj0tNVG5WU3RW83iUTi8e9NHNDtXsVsBBt
+	S4sMp8WhQK+mqkAFq/SvAPV2j3vBBDz9E+lDzvdjLv9UfxMFBI0NjpiCnC9zIWXK
+	drt/MDNg9HE/wocnAicO4bV90OyQ2kps2IGZOBwX54LZ+wugf8zh9ASViLvmYTjq
+	YOD0HSHFgmqKRnM9r7xl1XFCfMne7w5yWC+Kve3bcCaiDDEtF382YwmKOO7jq/J5
+	pUDbfHUkStpngEzVLKAJ9t5l7RQ7A==
+Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11010071.outbound.protection.outlook.com [52.101.201.71])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jkgqu1puu-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 01:17:48 -0600 (CST)
+	Wed, 16 Dec 2026 01:17:47 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rmnbQA56jV3iW3bv6ZZwUlmSMAquQTrCQMIGuUrTPmmDHy/GP2CfhV/AD/pmX4AmaLjAtIBV4hO+sO/7+om9ogHjrcOBiwBf1GmDDeIRT2NIoiEypdDisKLLMJicwGH/OUTLbyQekzS6YQM2mDiIO+GYWuyd/oGWIYA4Dhuuk2PFYZpAITvKo2HRZXL0GZ0RKRQacHH7KAPo/8TbzP4bebQtZh6K4H7izV7kDMAFlEtDYLW04+nFIL6o0kz9rZTBwfjYF8h9ve7fueElkMcM89kA4GBvr1w6wjzWDr45W4Is5XEchRerhW160G7k+QrSIq8AJeGLXxRd7mikLQgeHQ==
+ b=BG3v3MIZCft3LwvJLEAauCx8exZ2kX1vGt2O2a0xQlcYltSCf0UNkvpeSK08pgHnOxmJW4WRV1V+l+My73FJEZhCOQLjTqgQRXkLhIiu2fOVqRka1FeJLbROMg/hJz5+r9anXgK9S3/sVDDF8/wbO3W9NWn95rUvRnAd2ZzTkpBkNixVdCAXa2xBH0U3fVextGhrg7bz6a7l26iy8VlApXFxyXghLy0ugIkPyfl8uHAoHjC5jXjAeUd9hXr4J1oXT1vHxAwCOOpK8cx0CkBoe2JdNbdjJpx9Df1qFoueSJH6zkWdpxrcTLYhsukbwNj36ZYFiYRAG/qQEhWPEx9S8w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TtVvi511se+NZUD8ONxJH1Nu7er+szgjQJnbccTmKw8=;
- b=ULyozGAvfphxW00OhdKVw20zqNaAxRw4JQyh9SyPAySO0d1BDw34WCHvGLNZOl1MzitqYSgEUaW/UPLubaaa597UoZ9uvz4/xrU0W1SRN5bMC2aWbQa7Qp0eVI1zUDKb54pEa5jF+yDrXvxgQAL64+AR/8nOhylYOpcFT+OBLImyTycl6is6wK1RnHaraE30r0su/GjGxb6Uc9XXmGf59Ac8ZD6lRazyRIlqy2jvRhqG1XEwwOvEzK0LYIcMySUoXbQFSnFV1pJWE75reGEmixlZ0Pj1j+M4jy54ytlV27e0TCK8UukLuWBX1Utl/eOrvUO0k3Ed4s96lxMKQ+ZQCw==
+ bh=cBSYGRAvjhYq2fE6CzYd+7tb5+Dp62W5cYPDI7xsXdY=;
+ b=pqwwLRjy8DJ3yrCudSdjmwFAX/Tl1MZ7hR5fIyOuy5MBKbMWguNTtGcHuvyM018BzjJJbn8epGcmjdsDAVmwn4NEfQv2yORHtJ+EBjn0d6bS7ErW0fQICdWX4atapoIveh5crV3KU+M87FaGG3EooZpdBQ+nMBfyzaY+b/G8lrDX+iTcqtw0iXo54Evcp9mQSJbZnvownLqhdML+pqpUJtBFIvbdV+2683gDCeXL0GcroAxiREiBmuSu8RGJ57tZz6B87IFd8FgtnPZMyZXuCsX1SfxOD+t5wP+te5fFa2et1frsCXuEDuaw6rTNt7ZytgGXi+IkuMyufuX2L3ocRA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.195) smtp.rcpttodomain=phytec.de smtp.mailfrom=ti.com; dmarc=pass
+ 198.47.21.194) smtp.rcpttodomain=phytec.de smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
  (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TtVvi511se+NZUD8ONxJH1Nu7er+szgjQJnbccTmKw8=;
- b=ef6jEXmWi+Kbz6LSDP1CdkU0AZdfZqaOvq8C82GFeQpwWPHGxEIckoTCzsRp2npjUyG2uCGacwwyczeuerJBrd7B55wTefusWXy6nHLzkW6HXlOY8sPwcdAnAXJXXJ8g/KLItxe8Q25x2SzzSo082paSegWyK1ZCHE47KTneIVA=
-Received: from MN0P222CA0029.NAMP222.PROD.OUTLOOK.COM (2603:10b6:208:531::34)
- by DS0PR10MB7405.namprd10.prod.outlook.com (2603:10b6:8:15e::19) with
+ bh=cBSYGRAvjhYq2fE6CzYd+7tb5+Dp62W5cYPDI7xsXdY=;
+ b=UP+Xlj3m2AwoUkIU1GOqdmWfQj6nicW0PBkFTdmufEcqf+L0Ug5b6ixIgKLD0D1XnXVwm6LEmWZsgxtBMB8mNDR474oCeha/FoUo2vIYubAPg+sFnTJO+j/2atNuuWt/GNv6PZ+to5p5ulUlhafPcso3x5+aYVBmuZFGtwwvhPw=
+Received: from PH7P222CA0025.NAMP222.PROD.OUTLOOK.COM (2603:10b6:510:33a::19)
+ by PH8PR10MB6597.namprd10.prod.outlook.com (2603:10b6:510:226::20) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 07:17:43 +0000
-Received: from IA0PEPF0000003A.namprd03.prod.outlook.com
- (2603:10b6:208:531:cafe::37) by MN0P222CA0029.outlook.office365.com
- (2603:10b6:208:531::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 07:17:41 +0000
+Received: from PH2PEPF00048917.namprd05.prod.outlook.com
+ (2603:10b6:510:33a:cafe::52) by PH7P222CA0025.outlook.office365.com
+ (2603:10b6:510:33a::19) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 07:17:43 +0000
+ 16 Dec 2026 07:17:41 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
-Received: from flwvzet201.ext.ti.com (198.47.21.195) by
- IA0PEPF0000003A.mail.protection.outlook.com (10.167.249.71) with Microsoft
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ PH2PEPF00048917.mail.protection.outlook.com (10.167.243.73) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 07:17:42 +0000
-Received: from DFLE207.ent.ti.com (10.64.6.65) by flwvzet201.ext.ti.com
- (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 07:17:40 +0000
+Received: from DFLE208.ent.ti.com (10.64.6.66) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
  2026 01:17:03 -0600
-Received: from DFLE205.ent.ti.com (10.64.6.63) by DFLE207.ent.ti.com
- (10.64.6.65) with Microsoft SMTP Server (version=TLS1_2,
+Received: from DFLE200.ent.ti.com (10.64.6.58) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
  2026 01:17:03 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE205.ent.ti.com
- (10.64.6.63) with Microsoft SMTP Server (version=TLS1_2,
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE200.ent.ti.com
+ (10.64.6.58) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
  Transport; Wed, 16 Dec 2026 01:17:03 -0600
 Received: from localhost (mz02jj9v.dhcp.ti.com [128.247.75.230])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BG7H3tr3099404;
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BG7H3s94011571;
 	Wed, 16 Dec 2026 01:17:03 -0600
 From: Sen Wang <sen@ti.com>
 To: <dri-devel@lists.freedesktop.org>
@@ -141,9 +141,9 @@ CC: Sen Wang <sen@ti.com>, <linux-kernel@vger.kernel.org>,
         Wadim Egorov <w.egorov@phytec.de>,
         "Devarsh
  Thakkar" <devarsht@ti.com>
-Subject: [PATCH v3 10/10] drm/bridge: sii902x: Enter D3 while unplugged or in system sleep
-Date: Wed, 16 Dec 2026 01:15:54 -0600
-Message-ID: <20261216071555.3538537-11-sen@ti.com>
+Subject: [PATCH v3 04/10] drm/bridge: sii902x: Extract helpers for power state, interrupts and audio
+Date: Wed, 16 Dec 2026 01:15:48 -0600
+Message-ID: <20261216071555.3538537-5-sen@ti.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216071555.3538537-1-sen@ti.com>
 References: <20261216071555.3538537-1-sen@ti.com>
@@ -160,463 +160,235 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF0000003A:EE_|DS0PR10MB7405:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7a035a02-d35f-4228-791b-08df5b44acce
+X-MS-TrafficTypeDiagnostic: PH2PEPF00048917:EE_|PH8PR10MB6597:EE_
+X-MS-Office365-Filtering-Correlation-Id: e5276885-368f-4844-8b58-08df5b44ab8d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|36860700016|82310400026|23010399003|22082099003|18002099003|261022105027099003|261021123027099003|10067099003|261026121527099003|261102123227099003|261028144727099003|261022075727099003|261021121427099003|261026140227099003|261009221227099003|261009223027099003|6133799003|56012099006|3023799007;
+	BCL:0;ARA:13230040|36860700016|1800799024|7416014|23010399003|82310400026|376014|56012099006|261009223027099003|261009221227099003|6133799003|3023799007|18002099003|22082099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261021123027099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	GUZe5siU+9ihfBrwEGQzrkoST/cauO8kG8HDiWAJeUZ/oSh8H5Ff5ecTPEtua/X+64ZuNWUH5vgb+iPzEJOPe1W27G1YxzhdADzQlo3gst0yiq8XovdBkpimsCiXwWLxGs5gnS1F3dJ5lqt1Eit7ixEYMGSir/GJ0GPNC9NShwin9QHMiOhoe29j8lwj8xKeWlLG7glMAsgWT/jU3p0urXuHtarI3m9TgiiWopu5MDizEaS0TFaPiwBqAm1UJiDzKHadzViEjkVX0V0itx1ct1xSKEPCA7CLDajAOqhxTfl2sNxrPx2t475yEyNCk6DTB8h0HCy7tKPBpqQItWPSsHpaGl9VrrnU0U+NhvZ/WRkg6LJcvP2FWX21/b7SoAYMbPb3pxISeU/bgytGW0y5KJZ4MF+OtN1mx4RY20ErslPJMPHqxOUj4KVLYFuU5rl1QWQA9WPw3Oo8nNgP92crekm7cBqUltF9BHHyRp0cN+JHNWq84u1JlS1Yq0YD6RqRqvdSKKd0JMISEwH+aPBp5RnEFTG0SJvRZfSLg627H53XeV8nvE3pbc61xozmzEm/TB96LTCGnf9AetjkCqW9kjhzcIcNX9dLnc6a2BLG06Fw82dD8EinPAb6X1zOb/luF2KDZSFqH4FHtEAuBxO3yEFA9dt6YDU55lImVH+qBAJCcxZ6ghg4plMJWHX4J1GJKn0lJmcNesEkkyfJiJZ5Xg==
+	+rfQXNon7AsUbUN+v24SSSOScyY03uAO3d24CNmHSHnO1UkY1ScQRTvH1AwvVAgUveeTdcDlJYfL2o/6WHcxuHUcrukbdy7AsnuFCsbTdxmi5I5XkATA/icBGZwbnXnPvr8he3ZhgoL9QQpa8zxUNyqFgwZXFrVeu9mPjPC6Ryd97bNmqRv2jrgOZ512m+JPNG2VFZtx/bqbN/SgHwLpTYcwzSCb+PpXPquUIodnkUU+h4OW1pKaMfo7uxURGUcsmeTjfwc5L+gtDVAZ2esm6iuF4Lk1c5Wr5xntxoXDh4dq5rzO6TIOl5fnC9/OHg1vA5onv4imTs/XC1ZAzK9gzvSDOHfEJB2X5HubnSkTz1VLOtFNQUsyTH9xduAF2BwRMx8KsMxfoCOvONhux5i4toL6PCWnq8eD2ccSU7NlFtpIDylOWGYiXlH+1DAy9jg68ISxac4XLaPT2P/h1+or4RMYW5bQAgfC6FRSYpHU6x3Srnj1oj1mj5qpyiOtUo1h3+XMkFUjjYeAX59QP0vrgVS89I8C7Ka8bkk0C9V3pXTrS1kPVXm1Z/L5BRyWFrE8U3N/2H+9v9QCS0ObFMjU7bgrekCwId8sepl0Qd7PvqXvxyB5PQUFqgHRvAfsGCJz9JrKvQ9vG1J6bJrpe8kIaQKPFtodoig8Vv+99hf1usUaayvOKwwiTyMOBU2vyQw5hHj/6jtfy1i4Gh7C/ldsng==
 X-Forefront-Antispam-Report:
-	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(36860700016)(82310400026)(23010399003)(22082099003)(18002099003)(261022105027099003)(261021123027099003)(10067099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261026140227099003)(261009221227099003)(261009223027099003)(6133799003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(7416014)(23010399003)(82310400026)(376014)(56012099006)(261009223027099003)(261009221227099003)(6133799003)(3023799007)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	U3Ibpr3x54niDA4zy/xRKwCCzI6VFkARevVqdAKGYBlrfCA4/7XT/6X/V1i1xrnXly5VLr0ZSAePRGQ7e+nFLfx0EgD8gdUUHz7MOQSUFkKwWsOO5x3uBJYwOyWgNIek8N5MYpWXftt5CG8fml/n+YKHXHYLtURTA1db5084OxsuYXreFRF6+NSMnQImH6wBBR1llyNE04TMjsSYrd7XnUvlEuwemC8YQI0YsM75WZgq3yqAVsEVE4KFK+nbDi4f2ZV0XoKjsAWl9w+pxTTgVINQlMeO+rY3yipWXcvHmyLzyWQv5usyb73o+nrr32FAo9s3N5g+I8QeqkorqwXAqzWriYs3pDqjYTLGaIA6xq30STZxmtF+TA9d0ZGsdQ3u2Ze2w8WqB75Dr5nabRHzAjQL1FZHs19f9yewD0+KxX748+5d0eUyaVDnLxsYi+ll
+	Zh5wAScEc8kqDYyCuM9m5r0jgIHXjD/rZdrtiAD/yVEG9n7Spo+3ALRvCAAyjAvrX0rEo+8qVb5S+Iy3jIoVnQUpYkkiK7VZAfvqUknIrns7Ic9fCm6YMl+mK8VTYpi4ZxO40Qj3a3DMxhTd3D+88rFonvuppHL7JddjGYvq8HmtxVCGqBzPd2JWaxj/1QEsKcY32kQ0ggFxpSUSIFcijteljKjn1sTypcq2DOHDhApmURO8nCt1kLqRYqJaRe7/u6DZlyQAyBgyDTPbBLLPKL0YKEQDSN/4e7d4C+IPZuIOM8f4QUCOME1QlORCEb0wdaGZmQeutEQTyN0cqK0xx8i0FsCKTQIY0YVUNj07cZ3X3Phb9mfdpIehx9TB+sLVUClDQmZD6EE2ggA5zecTpTc03gpHZ0Bi1H7zg0aiiA+V+FXkyXRM+/tHk8Q0bMhq
 X-Exchange-RoutingPolicyChecked:
-	VqNUvq/T7FZ5z96Fg3NYPQ9Mj3Tb/55V0wHCwdQE59QFd3NTvquzgETnQlJpvMtHI6lSFn5De3kH/tsKqHDl7tSVwcG+IBiRNOdlZj4Ol1mZz5lu3WANR6iKYQ/kurq1WKnNRtxKv/Io44cOKTNeNe3JLLqxdr8o65LOqp0irx/76cF+NB76zWktYwSSo0/YwDltyG8V/0FWvMuxEb6uVJL1arkmhyQsru9Vq2AeWxzWFROJ3wPfGW3mOxjJxrR5HqYRwYoV2qNj6TbT350YDQbsEAyasNMUVAAhra6iEA6ayKCjDRP3dlTwlJPv2VZafZ+yieAm/cuj5FPIv62fww==
+	VSnXxeixi+uzracjeHMmK4BFsFfIcr2I5lTdRxrHRtgWlNd3Dva3Cd6Mn8R0UJwTsnj2ORxuarKF8y1YdY1vfxFi/W3JnQ2nncOGXLKisiuasaqPumGvnnnu5xJx5TChkTmsyKa3owiMR5/EKfXnTgE5A38se8byx7suPFggCuyDTWwzBROIfTN/4P5WuXENpq7H++N/xufMBNEveDzo2TVXcEHS3c72UykK56cuSaOIVXydE50R6KTNeM7y92/EuPD2gDEdY/nWtnILBqB4rL5odb79D+Pw4J+T3apDuEG0rPjdy2AiFSRIR8Sf17KMUWxkE9/Exwh7BkBtrGJO0Q==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 07:17:42.3845
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 07:17:40.2966
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7a035a02-d35f-4228-791b-08df5b44acce
+X-MS-Exchange-CrossTenant-Network-Message-Id: e5276885-368f-4844-8b58-08df5b44ab8d
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF0000003A.namprd03.prod.outlook.com
+	PH2PEPF00048917.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB7405
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfX+BANdEh2awbp
- F+HYZ4usxRBEjU78rVpa+IaR8EPZKwG8GJ57rO0uRJdp7TdWwv/Pyt52U6l6HdB9TiPzn7xJCzB
- WbwYssH5nMvXc2eTQhT2QN2LZ1gzf20595Syn5BOrZHVZVkW6FumQfdSOzlhjhckhzFlCzHcvQ3
- qFnUd88YYpaK/rD/qqnyJr7zjTr9mutazZ6cbjCTvOK+t9nsy2sQuOLBK/99fOBpXRGzdIsyx0w
- JQXyjcGsaEpCmX+kbIrrrGsVCXnnz3RDNXhj7I3AMjgWMNJf/TOcEpTzzd6SEm0EkFRqVMvh1S1
- SF6a5fYoqRjSx2AmwuiORa9pyLMlrJ9CKaLoxV3TGAOPhcfXHh5WU/7ep0JT+wv49z93Q9rfS/Z
- afIl4WXWXpEEi10PAS2CXlcRoqMXUJSEYaOdbGcxrsT6k8CorZ7nkRpYpJvCAtVwWgEovmGWmQd
- nRA/HLJntjQo9yVwA0Q==
-X-Proofpoint-ORIG-GUID: NushvsuPMUSf1VAv0FuP8Hw56VvZRIOL
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfX35+aD4Oc1kvL
- veKKg63+C7TASRVYl39DctB+AkGrjFfp2BRzV0gFWK5ifQV5/6u9Y68RW+ksM7/JjLKc7Hm+1Rp
- G8DJ+nTKv1eIdnzm7bJwNGt9BRORgkQ=
-X-Authority-Analysis: v=2.4 cv=eLaGH3p1 c=1 sm=1 tr=0 ts=6b223b1c cx=c_pps
- a=BFxEMT9/7ApEM+sm6hv7VQ==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR10MB6597
+X-Proofpoint-GUID: HgRuSKZTodiZyoMkWwE34ubUFvB9JPQy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfX3zHBfbCN1Zco
+ MuYofOxpEyFkdleupBCilvzrDCiH16XuwoOtf1WRmpqG8fepgehMESdLYkTB9G5fi/psGxEtFEM
+ BGH+pJNmcVrK6DyKaE5MJ9S21p9EvHUMAr37ZA6rwBgItLAMTQwyfO2ZUGTpFM70ORWQKHB89JE
+ HRlxN7bobUnJ0aIJnDIqgBDAWpTb/NNIdT03fSiqLhgblqA2Y68YBBSv8fnA/jZC2Za4ir+V4VM
+ hT/CPL/vE6DgFdsnXB4dRRnM1gPQ7IcwUR4mqozA2Gw0ZjWIjaHLiSc6JNaBqkVqFpuhFHfAaAN
+ Avm4WKGCeVMbnmxb96kNNyEqN/ZBZon2923gXrocI6WsfxOmdesDZsglG601avgS6jbuELa/VeL
+ BNxUik9XeFXjKFlcJbaCtusdSH4DBXoqI5xY8LDeZ1caw2qJDK2P359u8v6YsjMj/jtbCuk7OGv
+ oSFU/XCaXjUCaGn51qQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfXyEWc383WQL9B
+ 66ukr/1k4DFqNMr/ivhOU7kn6os8VPGTqunwZDtrDt4rdrT1j8lrKPx2e5Fcj9+gbkLyUAsjypH
+ i9JzY/fWdcKaY41FTG3DO0okeYxlBpU=
+X-Proofpoint-ORIG-GUID: HgRuSKZTodiZyoMkWwE34ubUFvB9JPQy
+X-Authority-Analysis: v=2.4 cv=e9GT2qp/ c=1 sm=1 tr=0 ts=6b223b1b cx=c_pps
+ a=zi9RuwRnjJAIHZVcFFhnlA==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
- a=sozttTNsAAAA:8 a=p8CSDD9D4LgsclQuqNoA:9
-X-Proofpoint-GUID: NushvsuPMUSf1VAv0FuP8Hw56VvZRIOL
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22
+ a=sozttTNsAAAA:8 a=n3j7UlXqhBFLthlrhKwA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 suspectscore=0 clxscore=1015
- impostorscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0 adultscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160028
+ clxscore=1015 suspectscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160028
 
-The chip stays in D0 or D2 whenever it is powered. The Sii902x
-also offers a lower power state, in two variants:
+Add few helpers to clean up the code and of which will be used in the
+subsequent patches of this series.
 
-- D3 Hot, which can wake on receiver sense or hotplug
-- D3 Cold, the lowest power state, wake on hotplug only
-
-In both cases the I2C is off and only a hardware reset brings the chip
-back. A sink plugged in while in D3 raises the hotplug interrupt, as
-long as no sink was connected when the state was entered.
-
-Therefore, when a reset GPIO and an interrupt are wired, enter D3 cold when
-no sink is connected, and the bridge is disabled, and no audio stream is
-open and hotplug detection is enabled. Conversely, exit D3 with a
-reset if any aforementioned event happens.
-
-Boards without a reset GPIO are unaffected.
+The helper functions are:
+- sii902x_set_power_state()
+- sii902x_clear_interrupts()
+- sii902x_audio_decode_l0()
+- sii902x_audio_get_config()
 
 Signed-off-by: Sen Wang <sen@ti.com>
 ---
- drivers/gpu/drm/bridge/sii902x.c | 192 +++++++++++++++++++++++++++++--
- 1 file changed, 185 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/bridge/sii902x.c | 92 +++++++++++++++++++++++---------
+ 1 file changed, 66 insertions(+), 26 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/sii902x.c b/drivers/gpu/drm/bridge/sii902x.c
-index 5e9f088b02d8..3022f23ce9f1 100644
+index 52111dae16be..949efca64fe7 100644
 --- a/drivers/gpu/drm/bridge/sii902x.c
 +++ b/drivers/gpu/drm/bridge/sii902x.c
-@@ -71,6 +71,7 @@
- #define SII902X_PWR_STATE_CTRL			0x1e
- #define SII902X_AVI_POWER_STATE_MSK		GENMASK(1, 0)
- #define SII902X_AVI_POWER_STATE_D(l)		((l) & SII902X_AVI_POWER_STATE_MSK)
-+#define SII902X_AVI_POWER_STATE_COLD		BIT(2)
+@@ -321,6 +321,39 @@ static const struct drm_connector_helper_funcs sii902x_connector_helper_funcs =
+ 	.get_modes = sii902x_get_modes,
+ };
  
- /* Audio  */
- #define SII902X_TPI_I2S_ENABLE_MAPPING_REG	0x1f
-@@ -182,6 +183,8 @@ struct sii902x {
- 	struct device_link *link;
- 	enum drm_connector_status hpd_status;
- 	bool hpd_enabled;
-+	bool enabled;
-+	bool d3;
- 	struct work_struct hpd_work;
- 	u32 bus_width;
- 
-@@ -194,6 +197,7 @@ struct sii902x {
- 		struct platform_device *pdev;
- 		struct clk *mclk;
- 		u32 i2s_fifo_sequence[4];
-+		bool open;
- 		/* Stream configuration, rewritten on system resume */
- 		bool active;
- 		u8 config_byte2;
-@@ -274,6 +278,12 @@ static enum drm_connector_status sii902x_detect(struct sii902x *sii902x)
- 
- 	mutex_lock(&sii902x->mutex);
- 
-+	/* The chip does not answer in D3 */
-+	if (sii902x->d3) {
-+		mutex_unlock(&sii902x->mutex);
-+		return connector_status_disconnected;
-+	}
++static int sii902x_set_power_state(struct sii902x *sii902x, unsigned int d_state)
++{
++	return regmap_update_bits(sii902x->regmap, SII902X_PWR_STATE_CTRL,
++				  SII902X_AVI_POWER_STATE_MSK,
++				  SII902X_AVI_POWER_STATE_D(d_state));
++}
 +
- 	regmap_read(sii902x->regmap, SII902X_INT_STATUS, &status);
- 
- 	mutex_unlock(&sii902x->mutex);
-@@ -373,6 +383,80 @@ static int sii902x_enable_tpi(struct sii902x *sii902x)
- 	return sii902x_hpd_int_enable(sii902x);
- }
- 
-+/* Only a reset brings the chip out of D3 */
-+static int sii902x_enter_d3(struct sii902x *sii902x, bool wakeup)
++static unsigned int sii902x_clear_interrupts(struct sii902x *sii902x)
 +{
 +	unsigned int status;
++
++	if (regmap_read(sii902x->regmap, SII902X_INT_STATUS, &status))
++		return 0;
++
++	regmap_write(sii902x->regmap, SII902X_INT_STATUS, status);
++	return status;
++}
++
++static int sii902x_audio_decode_l0(struct sii902x *sii902x)
++{
 +	int ret;
 +
-+	sii902x_reset(sii902x);
-+
-+	ret = sii902x_enable_tpi(sii902x);
-+	if (ret) {
-+		/* Leave the chip to sii902x_exit_d3(), which resets it again */
-+		sii902x->d3 = true;
-+		return ret;
-+	}
-+
-+	/* The D3 Cold sequence clears pending interrupts after setting the source */
-+	sii902x_clear_interrupts(sii902x);
-+
-+	/* A sink plugged in before the interrupt was cleared would not wake the chip */
-+	if (wakeup) {
-+		ret = regmap_read(sii902x->regmap, SII902X_INT_STATUS, &status);
-+		if (ret)
-+			return ret;
-+
-+		if (status & SII902X_PLUGGED_STATUS) {
-+			schedule_work(&sii902x->hpd_work);
-+			return 0;
-+		}
-+	}
-+
-+	ret = regmap_write(sii902x->regmap, SII902X_PWR_STATE_CTRL,
-+			   SII902X_AVI_POWER_STATE_COLD);
++	ret = regmap_write(sii902x->regmap, SII902X_IND_SET_PAGE, 0x02);
 +	if (ret)
 +		return ret;
 +
-+	/* The chip stops answering on I2C as it enters D3, so the write is NACKed */
-+	regmap_write(sii902x->regmap, SII902X_PWR_STATE_CTRL,
-+		     SII902X_AVI_POWER_STATE_COLD | SII902X_AVI_POWER_STATE_D(3));
-+	sii902x->d3 = true;
++	ret = regmap_write(sii902x->regmap, SII902X_IND_OFFSET, 0x24);
++	if (ret)
++		return ret;
++
++	return regmap_write(sii902x->regmap, SII902X_IND_VALUE, 0x02);
++}
++
+ static void sii902x_bridge_atomic_disable(struct drm_bridge *bridge,
+ 					  struct drm_atomic_commit *state)
+ {
+@@ -350,9 +383,7 @@ static void sii902x_bridge_atomic_enable(struct drm_bridge *bridge,
+ 
+ 	regmap_update_bits(sii902x->regmap, SII902X_SYS_CTRL_DATA,
+ 			   SII902X_SYS_CTRL_OUTPUT_MODE, output_mode);
+-	regmap_update_bits(sii902x->regmap, SII902X_PWR_STATE_CTRL,
+-			   SII902X_AVI_POWER_STATE_MSK,
+-			   SII902X_AVI_POWER_STATE_D(0));
++	sii902x_set_power_state(sii902x, 0);
+ 	regmap_update_bits(sii902x->regmap, SII902X_SYS_CTRL_DATA,
+ 			   SII902X_SYS_CTRL_PWR_DWN, 0);
+ 
+@@ -607,19 +638,18 @@ static const struct sii902x_sample_freq {
+ 	{ .freq = 192000,	.val = SII902X_TPI_AUDIO_FREQ_192KHZ },
+ };
+ 
+-static int sii902x_audio_hw_params(struct device *dev, void *data,
+-				   struct hdmi_codec_daifmt *daifmt,
+-				   struct hdmi_codec_params *params)
++static int sii902x_audio_get_config(struct device *dev,
++				    const struct hdmi_codec_daifmt *daifmt,
++				    const struct hdmi_codec_params *params,
++				    u8 *i2s_config, u8 *config_byte2,
++				    u8 *config_byte3)
+ {
+-	struct sii902x *sii902x = dev_get_drvdata(dev);
+ 	u8 i2s_config_reg = SII902X_TPI_I2S_SD_DIRECTION_MSB_FIRST;
+ 	u8 config_byte2_reg = (SII902X_TPI_AUDIO_INTERFACE_I2S |
+ 			       SII902X_TPI_AUDIO_MUTE_ENABLE |
+ 			       SII902X_TPI_AUDIO_CODING_PCM);
+ 	u8 config_byte3_reg = 0;
+-	u8 infoframe_buf[HDMI_INFOFRAME_SIZE(AUDIO)];
+-	unsigned long mclk_rate;
+-	int i, ret;
++	int i;
+ 
+ 	if (daifmt->bit_clk_provider || daifmt->frame_clk_provider) {
+ 		dev_dbg(dev, "%s: I2S clock provider mode not supported\n",
+@@ -683,6 +713,28 @@ static int sii902x_audio_hw_params(struct device *dev, void *data,
+ 		}
+ 	}
+ 
++	*i2s_config = i2s_config_reg;
++	*config_byte2 = config_byte2_reg;
++	*config_byte3 = config_byte3_reg;
 +
 +	return 0;
 +}
 +
-+static int sii902x_exit_d3(struct sii902x *sii902x)
++static int sii902x_audio_hw_params(struct device *dev, void *data,
++				   struct hdmi_codec_daifmt *daifmt,
++				   struct hdmi_codec_params *params)
 +{
-+	int ret;
++	struct sii902x *sii902x = dev_get_drvdata(dev);
++	u8 i2s_config_reg, config_byte2_reg, config_byte3_reg;
++	u8 infoframe_buf[HDMI_INFOFRAME_SIZE(AUDIO)];
++	unsigned long mclk_rate;
++	int i, ret;
 +
-+	if (!sii902x->d3)
-+		return 0;
-+
-+	sii902x_reset(sii902x);
-+	ret = sii902x_enable_tpi(sii902x);
-+	if (!ret)
-+		sii902x->d3 = false;
-+
-+	return ret;
-+}
-+
-+/* Enter D3 while unplugged and idle, a hotplug interrupt wakes the chip */
-+static void sii902x_idle(struct sii902x *sii902x)
-+{
-+	int ret;
-+
-+	if (sii902x->d3 || !sii902x->reset_gpio ||
-+	    sii902x->i2c->irq <= 0 || !sii902x->hpd_enabled ||
-+	    sii902x->enabled || sii902x->audio.open ||
-+	    sii902x->hpd_status != connector_status_disconnected)
-+		return;
-+
-+	ret = sii902x_enter_d3(sii902x, true);
++	ret = sii902x_audio_get_config(dev, daifmt, params, &i2s_config_reg,
++				       &config_byte2_reg, &config_byte3_reg);
 +	if (ret)
-+		dev_err(&sii902x->i2c->dev, "failed to enter D3: %d\n", ret);
-+}
-+
- static int sii902x_audio_decode_l0(struct sii902x *sii902x)
- {
- 	int ret;
-@@ -398,6 +482,8 @@ static void sii902x_bridge_atomic_disable(struct drm_bridge *bridge,
- 	regmap_update_bits(sii902x->regmap, SII902X_SYS_CTRL_DATA,
- 			   SII902X_SYS_CTRL_PWR_DWN,
- 			   SII902X_SYS_CTRL_PWR_DWN);
-+	sii902x->enabled = false;
-+	sii902x_idle(sii902x);
- 
- 	mutex_unlock(&sii902x->mutex);
- }
-@@ -480,6 +566,12 @@ static void sii902x_bridge_atomic_enable(struct drm_bridge *bridge,
- 	if (connector->display_info.is_hdmi)
- 		output_mode = SII902X_SYS_CTRL_OUTPUT_HDMI;
- 
-+	mutex_lock(&sii902x->mutex);
-+	if (sii902x_exit_d3(sii902x))
-+		dev_err(&sii902x->i2c->dev, "failed to exit D3\n");
-+	sii902x->enabled = true;
-+	mutex_unlock(&sii902x->mutex);
-+
- 	sii902x_set_video_mode(sii902x, &crtc_state->adjusted_mode);
- 
- 	if (connector->hdmi.funcs)
-@@ -557,6 +649,8 @@ static int sii902x_bridge_attach(struct drm_bridge *bridge,
- 		mutex_lock(&sii902x->mutex);
- 		sii902x->hpd_enabled = true;
- 		ret = sii902x_hpd_int_enable(sii902x);
-+		if (!ret)
-+			sii902x_idle(sii902x);
- 		mutex_unlock(&sii902x->mutex);
- 		if (ret)
- 			return ret;
-@@ -580,6 +674,13 @@ static void sii902x_bridge_detach(struct drm_bridge *bridge)
- {
- 	struct sii902x *sii902x = bridge_to_sii902x(bridge);
- 
-+	mutex_lock(&sii902x->mutex);
-+	sii902x->hpd_enabled = false;
-+	/* sii902x_bridge_attach() writes the interrupt enable register */
-+	if (sii902x_exit_d3(sii902x))
-+		dev_err(&sii902x->i2c->dev, "failed to exit D3\n");
-+	mutex_unlock(&sii902x->mutex);
-+
- 	if (sii902x->link) {
- 		device_link_del(sii902x->link);
- 		sii902x->link = NULL;
-@@ -591,18 +692,27 @@ sii902x_bridge_detect(struct drm_bridge *bridge, struct drm_connector *connector
- {
- 	struct sii902x *sii902x = bridge_to_sii902x(bridge);
- 
-+	/* Without the hotplug interrupt a plug in D3 is seen only by waking the chip */
-+	mutex_lock(&sii902x->mutex);
-+	if (!sii902x->hpd_enabled && sii902x_exit_d3(sii902x))
-+		dev_err(&sii902x->i2c->dev, "failed to exit D3\n");
-+	mutex_unlock(&sii902x->mutex);
-+
- 	return sii902x_detect(sii902x);
- }
- 
- static void sii902x_bridge_hpd_enable(struct drm_bridge *bridge)
- {
- 	struct sii902x *sii902x = bridge_to_sii902x(bridge);
--	int ret;
-+	int ret = 0;
- 
- 	mutex_lock(&sii902x->mutex);
--	sii902x_clear_interrupts(sii902x);
- 	sii902x->hpd_enabled = true;
--	ret = sii902x_hpd_int_enable(sii902x);
-+	/* D3 is entered with the hotplug interrupt enabled */
-+	if (!sii902x->d3) {
-+		sii902x_clear_interrupts(sii902x);
-+		ret = sii902x_hpd_int_enable(sii902x);
-+	}
- 	mutex_unlock(&sii902x->mutex);
- 
- 	if (ret)
-@@ -614,11 +724,13 @@ static void sii902x_bridge_hpd_enable(struct drm_bridge *bridge)
- static void sii902x_bridge_hpd_disable(struct drm_bridge *bridge)
- {
- 	struct sii902x *sii902x = bridge_to_sii902x(bridge);
--	int ret;
-+	int ret = 0;
- 
- 	mutex_lock(&sii902x->mutex);
- 	sii902x->hpd_enabled = false;
--	ret = sii902x_hpd_int_enable(sii902x);
-+	/* In D3 the chip does not answer, sii902x_bridge_detect() wakes it */
-+	if (!sii902x->d3)
-+		ret = sii902x_hpd_int_enable(sii902x);
- 	mutex_unlock(&sii902x->mutex);
- 
- 	if (ret)
-@@ -919,6 +1031,11 @@ static int sii902x_audio_hw_params(struct device *dev, void *data,
- 
- 	mutex_lock(&sii902x->mutex);
- 
-+	ret = sii902x_exit_d3(sii902x);
-+	if (ret)
-+		goto out;
-+	sii902x->audio.open = true;
-+
- 	ret = hdmi_audio_infoframe_pack(&params->cea, sii902x->audio.infoframe,
- 					sizeof(sii902x->audio.infoframe));
- 	if (ret < 0) {
-@@ -961,6 +1078,8 @@ static void sii902x_audio_shutdown(struct device *dev, void *data)
- 	sii902x->audio.active = false;
- 	regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE2_REG,
- 		     SII902X_TPI_AUDIO_INTERFACE_DISABLE);
-+	sii902x->audio.open = false;
-+	sii902x_idle(sii902x);
- 
- 	mutex_unlock(&sii902x->mutex);
- 
-@@ -1203,6 +1322,14 @@ static int sii902x_hdmi_audio_startup(struct drm_bridge *bridge,
- 
- 	mutex_lock(&sii902x->mutex);
- 
-+	ret = sii902x_exit_d3(sii902x);
-+	if (ret) {
-+		mutex_unlock(&sii902x->mutex);
-+		clk_disable_unprepare(sii902x->audio.mclk);
 +		return ret;
-+	}
-+	sii902x->audio.open = true;
 +
- 	for (i = 0; i < ARRAY_SIZE(sii902x->audio.i2s_fifo_sequence) &&
- 	     sii902x->audio.i2s_fifo_sequence[i]; i++)
- 		regmap_write(sii902x->regmap,
-@@ -1269,6 +1396,8 @@ static void sii902x_hdmi_audio_shutdown(struct drm_bridge *bridge,
- 	sii902x->audio.active = false;
- 	regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE2_REG,
- 		     SII902X_TPI_AUDIO_INTERFACE_DISABLE);
-+	sii902x->audio.open = false;
-+	sii902x_idle(sii902x);
- 	mutex_unlock(&sii902x->mutex);
+ 	ret = clk_prepare_enable(sii902x->audio.mclk);
+ 	if (ret) {
+ 		dev_err(dev, "Enabling mclk failed: %d\n", ret);
+@@ -744,16 +796,7 @@ static int sii902x_audio_hw_params(struct device *dev, void *data,
+ 	if (ret)
+ 		goto out;
  
- 	clk_disable_unprepare(sii902x->audio.mclk);
-@@ -1356,16 +1485,30 @@ static irqreturn_t sii902x_interrupt(int irq, void *data)
+-	/* Decode Level 0 Packets */
+-	ret = regmap_write(sii902x->regmap, SII902X_IND_SET_PAGE, 0x02);
+-	if (ret)
+-		goto out;
+-
+-	ret = regmap_write(sii902x->regmap, SII902X_IND_OFFSET, 0x24);
+-	if (ret)
+-		goto out;
+-
+-	ret = regmap_write(sii902x->regmap, SII902X_IND_VALUE, 0x02);
++	ret = sii902x_audio_decode_l0(sii902x);
+ 	if (ret)
+ 		goto out;
+ 
+@@ -958,13 +1001,12 @@ static irqreturn_t sii902x_interrupt(int irq, void *data)
+ {
  	struct sii902x *sii902x = data;
  	enum drm_connector_status hpd;
- 	unsigned int status;
--	bool changed;
-+	bool changed, woken;
- 
- 	mutex_lock(&sii902x->mutex);
- 
-+	woken = sii902x->d3;
-+	if (woken && sii902x_exit_d3(sii902x)) {
-+		mutex_unlock(&sii902x->mutex);
-+		dev_err(&sii902x->i2c->dev, "failed to exit D3\n");
-+		return IRQ_HANDLED;
-+	}
-+
- 	status = sii902x_clear_interrupts(sii902x);
- 	hpd = sii902x_hpd_status(status);
--	changed = (status & SII902X_HOTPLUG_EVENT) && hpd != sii902x->hpd_status;
-+	/* While hotplug detection is disabled, hpd_enable() checks the status */
-+	changed = sii902x->hpd_enabled &&
-+		  (woken || (status & SII902X_HOTPLUG_EVENT)) &&
-+		  hpd != sii902x->hpd_status;
- 	if (changed)
- 		sii902x->hpd_status = hpd;
- 
-+	/* Stay out of D3 after a wakeup, so a stuck INT# cannot loop */
-+	if (!woken)
-+		sii902x_idle(sii902x);
-+
- 	mutex_unlock(&sii902x->mutex);
- 
- 	if (changed)
-@@ -1383,11 +1526,18 @@ static void sii902x_hpd_work(struct work_struct *work)
+-	unsigned int status = 0;
++	unsigned int status;
  	bool changed;
  
  	mutex_lock(&sii902x->mutex);
-+	/* The hotplug interrupt reports changes while in D3 */
-+	if (sii902x->d3) {
-+		mutex_unlock(&sii902x->mutex);
-+		return;
-+	}
-+
- 	changed = !regmap_read(sii902x->regmap, SII902X_INT_STATUS, &status);
+ 
+-	regmap_read(sii902x->regmap, SII902X_INT_STATUS, &status);
+-	regmap_write(sii902x->regmap, SII902X_INT_STATUS, status);
++	status = sii902x_clear_interrupts(sii902x);
  	hpd = sii902x_hpd_status(status);
- 	changed = changed && hpd != sii902x->hpd_status;
+ 	changed = (status & SII902X_HOTPLUG_EVENT) && hpd != sii902x->hpd_status;
  	if (changed)
- 		sii902x->hpd_status = hpd;
-+	sii902x_idle(sii902x);
- 	mutex_unlock(&sii902x->mutex);
- 
- 	if (changed)
-@@ -1669,6 +1819,8 @@ static void sii902x_remove(struct i2c_client *client)
+@@ -1102,7 +1144,6 @@ static const struct drm_bridge_timings default_sii902x_timings = {
+ static int sii902x_init(struct sii902x *sii902x)
  {
- 	struct sii902x *sii902x = i2c_get_clientdata(client);
+ 	struct device *dev = &sii902x->i2c->dev;
+-	unsigned int status = 0;
+ 	u8 chipid[4];
+ 	int ret;
  
-+	if (sii902x->i2c->irq > 0)
-+		disable_irq(sii902x->i2c->irq);
- 	cancel_work_sync(&sii902x->hpd_work);
- 	drm_bridge_remove(&sii902x->bridge);
- 	i2c_mux_del_adapters(sii902x->i2cmux);
-@@ -1677,9 +1829,24 @@ static void sii902x_remove(struct i2c_client *client)
- 		platform_device_unregister(sii902x->audio.pdev);
- }
- 
-+/* Leave D3, so that whatever runs next finds the chip on I2C */
-+static void sii902x_shutdown(struct i2c_client *client)
-+{
-+	struct sii902x *sii902x = i2c_get_clientdata(client);
-+
-+	if (sii902x->i2c->irq > 0)
-+		disable_irq(sii902x->i2c->irq);
-+	cancel_work_sync(&sii902x->hpd_work);
-+
-+	mutex_lock(&sii902x->mutex);
-+	sii902x_exit_d3(sii902x);
-+	mutex_unlock(&sii902x->mutex);
-+}
-+
- static int sii902x_suspend(struct device *dev)
- {
- 	struct sii902x *sii902x = dev_get_drvdata(dev);
-+	int ret;
- 
- 	if (sii902x->i2c->irq > 0)
- 		disable_irq(sii902x->i2c->irq);
-@@ -1689,6 +1856,13 @@ static int sii902x_suspend(struct device *dev)
- 	mutex_lock(&sii902x->mutex);
- 	if (sii902x->audio.active)
- 		clk_disable_unprepare(sii902x->audio.mclk);
-+
-+	/* Resume resets the chip, so no hotplug wakeup is needed */
-+	if (sii902x->reset_gpio && !sii902x->enabled && !sii902x->d3) {
-+		ret = sii902x_enter_d3(sii902x, false);
-+		if (ret)
-+			dev_err(dev, "failed to enter D3: %d\n", ret);
-+	}
- 	mutex_unlock(&sii902x->mutex);
- 
- 	return 0;
-@@ -1701,9 +1875,12 @@ static int sii902x_resume(struct device *dev)
- 
- 	/* The chip may have lost power during system sleep */
- 	mutex_lock(&sii902x->mutex);
-+	sii902x->d3 = false;
- 	sii902x_reset(sii902x);
- 	ret = sii902x_enable_tpi(sii902x);
- 	if (ret) {
-+		/* With a reset GPIO, the next sii902x_exit_d3() resets it again */
-+		sii902x->d3 = !!sii902x->reset_gpio;
- 		dev_err(dev, "failed to restore TPI mode: %d\n", ret);
- 		goto out;
+@@ -1131,8 +1172,7 @@ static int sii902x_init(struct sii902x *sii902x)
  	}
-@@ -1751,6 +1928,7 @@ MODULE_DEVICE_TABLE(i2c, sii902x_i2c_ids);
- static struct i2c_driver sii902x_driver = {
- 	.probe = sii902x_probe,
- 	.remove = sii902x_remove,
-+	.shutdown = sii902x_shutdown,
- 	.driver = {
- 		.name = "sii902x",
- 		.of_match_table = sii902x_dt_ids,
+ 
+ 	/* Clear all pending interrupts */
+-	regmap_read(sii902x->regmap, SII902X_INT_STATUS, &status);
+-	regmap_write(sii902x->regmap, SII902X_INT_STATUS, status);
++	sii902x_clear_interrupts(sii902x);
+ 
+ 	if (sii902x->i2c->irq > 0) {
+ 		regmap_write(sii902x->regmap, SII902X_INT_ENABLE,
 -- 
 2.43.0
 
