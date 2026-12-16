@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433898;
-	b=3hhO8qAgOJI3UT0us/9QC81NtCtKtXWp6WdBJGq3vwsgr/eD9nUJDNnuNC6/w5B6CQRR
-	 tk2EaEbwNtyAs7Bm7jG51oBBi364gUIFVM6zvXda8HU0QsCNqtCdBfYXlaRMhoqDgxgEH
-	 QepjCFC1mUXkZOfQw/cPYVqusznYgMNAGtbpOOSg+lOzr+GPWzzdIZrUzGGMgisRqULWG
-	 yEPHPx7BWW07P515Iz95K8G6zR2COP877IrsAVjao+jURioPqI0nPtxG7oHXGsMnlrrN7
-	 /H/0IRP3Yf+SqYWYuHu5PygKl+WCqDsdlETt3SiSe5s8bFkAmCjthpr0MnCzaj/m+/w==
+	t=1797433939;
+	b=pP8plka+sQlA29DHW+FrCH3ifjaPwmBBRTX0+hT8lROjI3qShGOY1wCnPtS6sVcVj2a8
+	 A2YI6hOSOx73WEKfG4bOtuaUKsCz6yZpkLlD65ytqsSyXwibYYM//XyHZocqGODGu8HgX
+	 cBeKTB602PJvk9oJXY1dp15GPZCao9lSHIhB8zxif3un88sxp0D/VnecqZ/LvfU/WeIUk
+	 nB6m1klSxk5P1F1eNKcbd0tMnrFpmf1RX+HBihgDnJbNevzHQk5ILbMoP287ywvytCbN3
+	 vZCsCC7XmAMPgHwBLZPmSRdTCX89srwdP5027nno9ptBiQHzZv9JWaARblTO69YKAcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433939;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=1jlBJRvUshDU5CUY3+o2URJfkIj67jS7u8MBYzj37oM=;
-	b=hXHecSZbyes1Tfm8Fuu5OfVOqNxVYQ+xz1NvTqVpVMfya/36TwDEAmv5oufCP1GuI2EC
-	 1G3lo7wrzs9J9vSLLGoeqiOeYldIJDE2sesZH0YSOSmSUOLrnyO+CrY4f5FF5KGoDwLg6
-	 ycKkNove3s0ahL2/AvWqCFGj8yKxXCEbLMN/m1CS/m5uuP19wYctQcwOhR1uUZt5wo3sI
-	 /7fmb8MitJogYJAovfDIsXA9IpGkvWC2cnshnw1ehSbLwKhLMqwFc05Gxh7s/cr3196Mv
-	 1aEIHn/QdQIwdLtJaDzUd66VyA7SQTEX9IS1sxJil/yKx76FXEAqekMx6Sj5/ZiXGDQ==
+	bh=hqB0b0rY3NrPJGCAMnZ6ic7EAWTUbeJwwJpXxptCQ5I=;
+	b=2RSyb/i4arNv2Pqcm8VREW5HbCzgN4Eyve92q6KZaJSnvLr4j99Cq7M24hfbCsBhE50i
+	 tHNCVXlFjOYZZ2l/eJvCjy8GaIfPI8uMZgtlze4+4E6zIEg3h+tS1Rzmh6SwyYdbo0jt4
+	 BVmMP8lPpKSS0HtJWWU7G0ftYhzU3Lv4/RQzU/fpGEpoEt70MvqzdA8AUAElglZIg2ume
+	 R70Xd6I4pmQH4hi+4ZC7Mc+Za2UIdno3TSjvb1+xem1cYeBirv5IQQc6+EFsgrvd0xW0J
+	 UBffeS9AtQlCMiqbg4IPdD761nR0lbMl9yvGnjN/21Dr1SUr3iAouube9RDEehMQ8RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHUbM8rm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuGcOmhG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBD7606A327;
-	Wed, 16 Dec 2026 15:11:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EAD606A31D;
+	Wed, 16 Dec 2026 15:12:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHUbM8rm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61FF1F00936;
-	Wed, 16 Dec 2026 15:11:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuGcOmhG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2011F00936;
+	Wed, 16 Dec 2026 15:12:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433897;
-	bh=1jlBJRvUshDU5CUY3+o2URJfkIj67jS7u8MBYzj37oM=;
+	s=k20260515; t=1797433939;
+	bh=hqB0b0rY3NrPJGCAMnZ6ic7EAWTUbeJwwJpXxptCQ5I=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=aHUbM8rm0COoAZ4x45EwgOLaECRwoPVfzTTCzoDwoES/yk4oO2mkZGbPryFPEQebs
-	 a0qZy9ZeLU3gTf+uBB7JHqFMgEjp2UI4SdIvPVk/Wx3CV9ckzYDZAgqBP334V4sOu/
-	 rDmF6nnlp21BdhLBULovkw4mH0nRPTWQu+Dxp9uPKYm3AZUGtLMMzUoJZkJRoyxa7R
-	 VA3O6pPQBSj54FXQjgMIlge3l8ax6+ClLVk3Zi51TK82bKSkrKv7OYFai3nQvNChEO
-	 v+PJ3Jb/0sXFYamMJedhmSImgtLhpGuf1QJh3vJZMwylgXuTn8lr6Luv1bUDTjplnE
-	 PEHx+5o+Dl0pQ==
+	b=UuGcOmhGTREKcULImdvh33yaki3QNsNqSxXIb3pE2QZ0wSISqyWBvtHOwSb62ZJr2
+	 ilmDmCNCtfXrZYB++nY3jCEbsM1UAM0Gg/hFwmc7VE4XnNOl/VJaTG+7ydzw1r1AJr
+	 jyaaYNdeiqKk334itU4g1ajFLa5CFeG6gg0wx7MaIz/EN0CS1EIKdzCYm72Ml4cJu6
+	 W0LE3z3vVzx0dElyDaHUXb8ji9ujDK+6M6isMsvRMai4L1nkeizp+cbwdnfxU2WSTQ
+	 lpfaJzpcNW2lhKyHYl0FcNMbxyBUDcNXuM37JL+c6khJWvieHiiLXS+RlxUJVHOr6f
+	 vDKxdewzpFg4w==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,45 +51,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/7] arm64: dts: qcom: Split IdeaCentre Mini into a
- common DTSI
+Subject: Re: [PATCH v3 1/3] dt-bindings: phy: qcom,dsi-phy-7nm: Add SC8180X
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+To: Roman Linev <admin@mswin.me>
+Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
  linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Mostafa Saleh <smostafa@google.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ linux-kernel@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, 
+ mani@kernel.org, linux-phy@lists.infradead.org, jonathan@marek.ca, 
+ lumag@kernel.org, freedreno@lists.freedesktop.org, 
+ robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org, 
+ abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run, 
+ marijn.suijten@somainline.org, maarten.lankhorst@linux.intel.com, 
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
  Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-2-83980f537640@oldschoolsolutions.biz>
-References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
- <20261216-x1-ideacentre-mini-prettify-v2-2-83980f537640@oldschoolsolutions.biz>
-Date: Wed, 16 Dec 2026 16:11:33 +0100
-Message-Id: <179743389364.49586.2633323502247315388.b4-reply@b4>
+In-Reply-To: <20261216103243.345527-2-admin@mswin.me>
+References: <20261216103243.345527-1-admin@mswin.me>
+ <20261216103243.345527-2-admin@mswin.me>
+Date: Wed, 16 Dec 2026 16:12:15 +0100
+Message-Id: <179743393573.49586.8934098290361681192.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-16 12:23 +0100, Jens Glathe wrote:
- -};
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "hamoa.dtsi"
-> +#include "x1-lenovo-ideacentre-mini-01q8x10.dtsi"
-> +
-> +/ {
-> +	model = "Lenovo IdeaCentre Mini 01Q8X10 (Hamoa)";
-> +	compatible = "lenovo,hamoa-ideacentre-mini-01q8x10",
+On 2026-12-16 13:32 +0300, Roman Linev wrote:
+> SC8180X has two 7 nm DSI PHYs. The downstream SDMshrike device tree
+> identifies both as v4.0, the same revision as on SM8150. Using the
+> SM8150 PHY configuration restored readable output on the Huawei
+> MateBook E Go LTE.
+> 
+> Document the SC8180X compatible with qcom,dsi-phy-7nm-8150 as its
+> fallback.
+> 
+> Suggested-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
+> Signed-off-by: Roman Linev <admin@mswin.me>
+> ---
+> New in v3. An OpenAI coding assistant compared the PHY descriptions,
+> prepared this patch and message, and ran the host checks.
 
-I did ack the bindings, but now I reminded myself that we do not use
-hamoa in upstream compatibles at all. Please do not introduce it.
-
-Same for purwa - does not exist upstream.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
