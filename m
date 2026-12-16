@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453083;
-	b=PDKRxvMyynPsOvWMNqGVFJImzM1joTV7bV0gMkPnQerdrH/JZSqZTSnr4KRBreDDwsrd
-	 qc2JUp5sos/DvT1inZpIVvkcIpcq9occeceu2I90YNSVJj/HQeJoFU55lfX4ujoL7JR4f
-	 SlR8olPYEp8M1MQRbFtVl6eso9Wg3gugpzuV7PukqyiYT1xDl37do0Zu0nXlYRaud+Uzq
-	 XD9PNJ1pRTFDVPex9wNBEfeQDUUXjx6ssnuOzkzBSOsD+l9vE5W5QKe2Bk/UxmA0eaAH7
-	 +lFBZyFDMCz+pjGnTP+sfabR3tjPYUk0BZVQq1D3X0gnYdYsJSDqcbZpHnnKAar+h0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453083;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NG/OdPed+Ebj3V6LTSV/e+ATGa6cEPcPPiyHgNdvVHc=;
-	b=RUTncsMq0l7PLsg/pF5abwUdW29OZKcm23Pts5hCwYrh+40Kjr4479uwx92nflQhBNvC
-	 W5fu6dKE3A7ePsPd9VaZKTOtd2XYISvlpWkMcumx38G1z5AuwDmSUbGoOUcEmjXxJqmTk
-	 0GcgVbPEuBwzSkHqGV/jQfpkrphtfdG6muyMTHaOSPo4Tw9mSczofaBRGTm3MKaV9G601
-	 zZDemR4/GUCk++wGpq2p1zeWiXoXgcg9sIbSgP8oThhtFS0wvqf2w+sryqNtoHugH6jdU
-	 FB4jZhi9eopXlKKiapnALFT5qdhCESMwWfeQNtMmtevI7krQNBTkGSDurS4umnSUNVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DG9Q+hMa;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797453092;
+	b=z2ajzpAwu/wW7WfGFkupdR/Zr263MN4CXmlyylSKQ/nTJ0w1mMqaS7uF/1k4GLSCXeYr
+	 2gy1fMV81YAt0A8hn1EFDRkTCAcHM7ygnu/lEOwPwrJ6wy3sImPDYwUYlj6fn+sSdA+q4
+	 LlOEiKWCxC/fRkM00GgUNnM5IvoOgYvkxl989Y+5ofMat7L//6iBi0twfITrMPKKKWpqU
+	 B2WSanhR5vqu1fhnTiwc5dROJKXhn8JnMPSuylPMKNrzO1tKyqDFfPZikBs1InRJ4eluq
+	 2vZIZ8sMev6q1/4tbco2KTftkj093n75bdlsdfu2xlnfRGVnfXh5G23NpaZX7GDtgUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453092;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EG1jXRW0TWRYzEwDg6KOBfsPXlZujbND/jqxPhpHTkQ=;
+	b=qFrx64cvpdPB8c2x3ZoF9QuSzmZKztRqgVUx1Akl3ajn/INM6jMAu0QXnjkMaDuVPtRZ
+	 n+/OyUJQabKihLw0DJgFh2D8NFC2MwrvKgHZpF0nSsFTsVaIUdWzKshZBBag92Q07HR4M
+	 uzuWO1rqjY73Ktfo65Ncj8q66VOifyE1y9At61Vw6Cq1DtAKLZ26Kc9gOsBweMBqU5sKi
+	 LFLqMrr2BrI8tk9+K0ixdcJMOibzDsL2dMQALCTzT1GFD3C3hKXDiwhS04gVslItOP9PO
+	 bqdIrqC5RcrcpqBPfgHqJ6D4asmKDqO+o98DAnNruY9lc+iks2C/oyQGerOiREM1zsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=An0HWNJk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65735606A690
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:31:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF40B606A33E;
+	Wed, 16 Dec 2026 20:31:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DG9Q+hMa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A0A1F0156A
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:31:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=An0HWNJk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797453092;
+	b=aJ6qTtEut0Fa9LT1Msr1oIfvgNRNmPWN+icsmoR5NF7iRLwdu8MBszJNHpQ4/FaIng07
+	 g5THzFMVbOwZ62L4bZ+iP2BVLo7YK2yVvcO9X2zwZq0qmK8IzBtRtSPaaND1TOPWN+4NQ
+	 cD9vMlpZpL8aqZa+R4wcYIoyAp8J3KJ2eNmB6+4khOyEPK044t5SC9JQMRVGhuY3pGU4e
+	 jHT8YMdLliXlfFgFX79GkgKJWX8NbpZoBfo+BMU50ZIDDSzxtdsXcE9YckEP4Oh7f0trN
+	 eloOgwFCBze2DHZRvgyDcKUPowH7iN+a3kb+8GqlFIX9zR9yqHPyOsLBN/PPaWBX40w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797453092;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EG1jXRW0TWRYzEwDg6KOBfsPXlZujbND/jqxPhpHTkQ=;
+	b=1XI3Lja+LJpXYW8viKNyjnrZNBYMjjo/kNJd2XeI+3bC0ca9T4TrsXFTJcxZ1x8NYpIA
+	 E9vfQLjKS1lr85xrzQTHp5d7N+yC0r/T5DJw31QkyfAJDMMK4r14Pk0hDjBCJ/DWrvo/2
+	 see/7gE40ua9jatjqkYaCKsCzhNiavDrGlilnxL7qyX0pJY/ujT8xnd0DLzYxfQoj383t
+	 3zpIzOt7H/qQEM9xsvviY5N67sQsXmvdDlneGs9viu+GG5lp6VBy1tmKD/CexzlB7r1G9
+	 og4N5vbC5yDn9XJuQ0MEQpXXoR7ENn7FbsXd2E+PLcqHADxotVR0/dZEejp9+EzHb0A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 281BA1F01567;
+	Wed, 16 Dec 2026 20:31:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453083;
-	bh=NG/OdPed+Ebj3V6LTSV/e+ATGa6cEPcPPiyHgNdvVHc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DG9Q+hMayDkFYRJHRG2cUPoBA1XcudbdfoV5k1YvrvpBUUSigF3RgE+AW/Vl+uSl7
-	 pvjgjGzYQRJvrHHKtBDSByYZUf/MeyOkZqezrx6Y07ItPXBlGbe7BQw4QX/J3qY80c
-	 GruHvul7bh9/NjgiAAjr8IdFgyOUSEQ0yBGGhxerfKD/MbJ+4+KTmdWeYpeXvZPRl0
-	 pCMOIpxecJh6Hiq4vw2iG2mMMCL62SsFXGgq87JTM9sTxRCG37AtP70eNEQOzp7sw6
-	 lpDmAsGEs95ynmX3NEf8li2dC3npD22HVg+tqJMJ7o6jljFHmyPrvr3SGKeFWZdbp1
-	 3D8MUgGqdCaDA==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3aff917a861so468911fa.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:31:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErETlud7pz/2GynxIQXpkjhavXA58aeJVUXXKWeDoWzJ673X/rwYTguM2TcxVVIUkFINmNvj8d2vDulhEL0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2Yg14wDiV1p9VYEy/D0b70KlGCNgEuIeLst/YWHn1eixbkJ7C
-	E3JYUOQ7sSGxM9XnIt2lNNWzaJPVQAylRQJRdMEC1QXQqNBJd1FIVMLk1oNwls560bpfcic7RFh
-	Cpgt9Sk7wdN/ykCQo/BSHAfwjT2bqRxJE3I3EvcuW
-X-Received: by 2002:a05:6512:a8e:b0:5c3:a7d4:392 with SMTP id
- 2adb3069b0e04-5c54bff6da3mr1177699e87.51.1797453080886; Wed, 16 Dec 2026
- 12:31:20 -0800 (PST)
+	s=k20260515; t=1797453092;
+	bh=EG1jXRW0TWRYzEwDg6KOBfsPXlZujbND/jqxPhpHTkQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=An0HWNJkXryVAlisr29lXmNOr/HB/x/vWiYx1y0GYjE637J/ddO3UF9ctxu8GzJTw
+	 /e5UzwvyXcWGpCACe5uNQP9GM8LQwiD4UVjw2aGCvVvZhjy9pNNz2bCamGstDQJimH
+	 urQ89qjr74ihsngRVb30Cn0jAyn2A/mEMxY2/LwuWtVJCHFAJ0DatMSbflKXREmojL
+	 RCrsRRWUW8EHsjRQrQk2kr0ib1H/9OjFIwhdceBbAfa26EbLV7IqUQpTxg2EvHNq67
+	 dZEF3Q6OiPt34amYtc1XzBRr/jwCxmZTkgGOlV4+jMdLe5KVtMzlN9bmeAlxuP/dIi
+	 ARlg1jOj4QsZg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A71B6548DF;
+	Wed, 16 Dec 2026 20:31:31 +0000 (UTC)
+From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 22:31:12 +0200
+Subject: [PATCH 1/3] dt-bindings: mfd: mediatek,mt8195-scpsys: add mt6768
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,65 +82,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 12:31:08 -0800
-X-Gmail-Original-Message-ID: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
-X-Gm-Features: Aa3M54r9gfFGmUKrAPdBxfxisZGvneWi8PGWb6pMUR26PnO3XeX8-fzJJb8TRuo
-Message-ID: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-6768-pd-v1-1-290fc3556bfb@protonmail.com>
+References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
+In-Reply-To: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Matthias Brugger <mbrugger@suse.com>, 
+ linux-pm@vger.kernel.org, Roman Vivchar <rva333@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797453089; l=789;
+ i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
+ bh=VNUXTb2zQQpa31fAV80eMHUGXyHl7Yek5FfsOQ36Rc4=;
+ b=viPZbvfZEiXpu9daNvyfvsMEkUZWK2CpJsPxBLCqFxVxwCQtinJb4vNJvtj3DattrriGqt0NM
+ JTBnTC9z9YmDjnhBwM5bzHC9G9MKyuz5Ex//6w+fSQOgua8O8XHiqrF
+X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
+ pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
+X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
+ auth_id=777
+X-Original-From: Roman Vivchar <rva333@protonmail.com>
+Reply-To: rva333@protonmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote=
-:
->
-> v1: https://lore.kernel.org/all/20261214-b4-ofd-seals-v1-0-568b92b95aa7@b=
-acik.io/
->
-> v1->v2:
-> - Added F_OFD_ADD_SEALS and F_OFD_GET_SEALS instead of using F_ADD_SEALS,=
- as
->   Jeff suggested.
-> - Kept F_OFD_SEAL_ALL, but in a patch of its own, and F_OFD_GET_SEALS doe=
-sn't
->   return it anymore.  Jeff and G=C3=BCnther would rather not have it, but=
- a container
->   manager that passes files to something it doesn't trust should get new =
-seals
->   without having to be updated.
+From: Roman Vivchar <rva333@protonmail.com>
 
-And if someone adds F_OFD_SEAL_READ?  I don't see how this can work
-well in practice without causing obnoxious breakage.
+Add a compatible string for the mt6768 SoC.
 
-> - Only the process that opened a file can seal it now, instead of everybo=
-dy
->   with the same uid.  Otherwise a child could use it against its parent
->   (G=C3=BCnther).
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+---
+ Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-I continue to think that this is problematic.  And I still kind of
-think the best solution is to make sealing be an open/reopen-time
-operation instead of something that one does to an existing OFD.
+diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
+index 9f073d0c28ef..1b0305feaa76 100644
+--- a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
++++ b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
+@@ -19,6 +19,7 @@ properties:
+   compatible:
+     items:
+       - enum:
++          - mediatek,mt6768-scpsys
+           - mediatek,mt6795-scpsys
+           - mediatek,mt6893-scpsys
+           - mediatek,mt8167-scpsys
 
-A middle ground might be to only allow sealing an OFD if the refcount is 1.
+-- 
+2.56.1
 
---Andy
+
