@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453172;
-	b=a2TbHvUUXgPYAQuKa0VXuDIGeoBhMlveRQ9+NELgpT7B6oMRSGBZHiRsmIuIk22ilj4Z
-	 CL+lvnm/vC3Y96Cb2/s2MOO6DDs0oMcYmNBbkLH/mLGjgzcnJXN4hUCSg+d4cb643c+I3
-	 zUPOzVzhpSI3ee3HBVbOD7QnzZFn/RrVOi0xEJcMrUMjSSPJbF6bXcPQZTLW3ypE6k0+K
-	 NWF4G5D5KptvX6yxABxKTX9YnYPAWMuU+w6sWEGyZcToah4ZLkusioG2LF4u+R7KEpXVw
-	 wux1PHeKqoPqPGXUx5SkUzxp2d7ian/ZF3ZOhnxH3WvpN8dtKL/mss9TTx0GrkmvyoA==
+	t=1797453166;
+	b=J0fxezyVqQegkXO1uHiBrXQsACtBuCrG+AyrfyslVhPlMbWflbIh/EHdhsN4zuZOnwqP
+	 avR7kjl5BDw3LEAbVBNBOQL4BT8hZgYemukKezoEkSvoxdRLJKCqWBJ/nwIQIQcaa9WSG
+	 quffh4f27wGyBN4r2rBghe6Vsik2I6TxzrY2tupb+3EtLAZd0EbLRrsBJqOoAWcLVcJZX
+	 MXTDraUg+aD08+qw4g86O+aXjH0cwKniVI0P3LoJhVw9ppE8YHURulbFiITSyo3KZ33fh
+	 5L8sFlupwpTqhlSaKVIkgLtNofooCfLjv02EWdCdK95ns4KiZLfWCGPGJh0zn/0nSBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453166;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=q87wXxqsctyuaxoJfPq4HlX0cSdGCYO9ektv16hwP48=;
-	b=L36LbPmlGZsTDlPqof1FqxPPbk6Vg1IoEc+5JA//vV37TTdV/QAGHj8YyfGYnB1l5z/R
-	 68kxf6jko/nHIX5DvZABRfQ8ZRl2PE9tXjQs4sGXVv7zARn+8in8uPi45S7OU7nJIsCfJ
-	 HEDV8Boy+PEq9PDURjXgJ0acOI2eXivd1UFe2nnxGcwjvCdvtRIVTTK9ID8GFnLPki2sc
-	 IYX7GxtkL1HjHYO+rYGwQkqb5F0bQCaCA1ARHTuY3xHQ0vv0SyaixTvkv8vtj75i3OIHa
-	 BTmH8Fk+RAgm5yF+eNbjhNlIld86SHQ0C30ADkhlXW6hJ9tQCA4zIvtSlcJLFXYDfIA==
+	bh=fdgbXf4bSi34GvKnaXLuj0EqDXHJUFOkXaJZGJ0vHAo=;
+	b=ltZQ0DGSwxTCK90BPAUOLt1OFlpxQBfu+sVWPqGFuobL+kZaFQ0s5xDC57PSXIFUU4uc
+	 GWMoxt66uBfo6lQNjI2kO1Kj0GOyGGk+Hq7rFXnlc1jNBAKrc8EdlRB8pxfl638hdCi9p
+	 L0fiC2QHbdjU6R3jK/jTUg4B34ZjxG5UG/js1Q4cJOZSLiu6KQqIs7hltdIK2/4KJsL13
+	 xwM+CyMRKOdhjOWTCgWdP+mDECgj2gwwiWJ6ozmPkQv8EApxtanyRagdk8NPKdoKjZuX/
+	 AFAtg5qaZFsZPPL8Ek+T2uFEqRQeqwyqGaOuCJWdnhJH1FY9jBo0gHGSrQk7UFSRAPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCYpbEba;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmsFLIPX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1908560A2616;
-	Wed, 16 Dec 2026 20:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F49260A2618;
+	Wed, 16 Dec 2026 20:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCYpbEba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C209D1F01D63;
-	Wed, 16 Dec 2026 20:32:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmsFLIPX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AB0C1F0156A;
+	Wed, 16 Dec 2026 20:32:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453171;
-	bh=q87wXxqsctyuaxoJfPq4HlX0cSdGCYO9ektv16hwP48=;
+	s=k20260515; t=1797453166;
+	bh=fdgbXf4bSi34GvKnaXLuj0EqDXHJUFOkXaJZGJ0vHAo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GCYpbEbaO6f0nUqYoc7TKGtO/EW2Obj2O0ZGxJHT9siPwxuj/VQuWQ79i9o9bNCGx
-	 3r1P46muexUjzYFfnKiYbFuRqU1rLsNtpt2DKASjw50Ek72AYFd9AziW9ucVHiDy89
-	 qIqf7EAfnbZjEsopp8YqJn1p7q9Bp8JP4Scjw1hzho1rqklBiTM4fsd7fzme5Kpgwi
-	 AN5ufUMSL22zwESqXESVUSluTIyUQxYWOmvo0kmeqJx9NA2L9WaaTiOGylkJK9Yxw7
-	 lFQTBJh29Mo3VyFaA71wp19RoHj3UOkWwVNoduJqUEggEurHVwJ1DvKZ5U6JV9/gnU
-	 Z3FMV9i9ZJbqg==
+	b=PmsFLIPXrA5OCuyigI10iI0UgX96DF/UhSiV4l/5TPq9ZWGDMZlWbP1rcLuqAR5zg
+	 TwzrJAl7oM9oQBM4K0WFtBEojV+7WZZp7anHD46JsjZk1/92vioszDWaqF1joXb7oH
+	 j53bRWl0Qb+Xqp68G5oGps/gK08lpHkntPbVs0FyLjF3CS5I+HHruvjNXGiOK/meDC
+	 G0Rarr5kSyGy31eYIks/9qfPxZliBKW8vxQbqTE87NUP9trFFZ8rXSwbAixe49NAU2
+	 X/x6H0yOBTvnAh65L6RvmlxJZS5zz0OFKQMn5WVdXtuXIRKeMhsQc1iFeOFuQBskT/
+	 +MTz6cn4a+Cdg==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Wed, 16 Dec 2026 15:32:22 -0500
-Subject: [PATCH 7/7] selftests/nfsd: test timestamp delegations as a local
- process sees them
+Date: Wed, 16 Dec 2026 15:32:17 -0500
+Subject: [PATCH 2/7] nfsd: don't requeue a callback that rpc_call_async()
+ has released
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-delegts-wt-v1-7-8651807cda2b@kernel.org>
+Message-Id: <20261216-delegts-wt-v1-2-8651807cda2b@kernel.org>
 References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
 In-Reply-To: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,391 +64,149 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14298; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=iTLHzRpIr1wMtbI3yELwDCeXh+P8Q11lr8b2FsnLNMs=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrIvVqpFCS1MGEEow8V/q5eFwqYqVuDsBxorCJB
- yx//H2O4CeJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayL1agAKCRAADmhBGVaC
- FRQaD/sFYgCtqnlx5A3a+3bqiykhP0dLkFc8ebTXF4I9lJBXqrxPMCReSxLjP32x5Ity021K0XN
- 5VQvfVOXitcj67GiE5u+W7I8+omuR6TUFYZ0g3jMX4/Knf/OFeC32oWH/WUK8fcb7vKjBnR7S/u
- /gPpjGbmBRykbfUt+5wVSy/gnKQaSeawMKdnD5axNUwojl5zNjpoosz0AjN7fDd0nluqCQnUOHR
- bXQ0o8M/8Flw+nOYla2OkFQzkvW1q4H0c7x+BP9CLMLle2sDSGU0TrhirCuBFgbYsjotIcHBb9f
- ExMq5udLnCw/WfEI8bGzy6f3zajQLrdzBeP2uyntBCpvK5s+cEbfnRlmxX2ETiiQPset1pY+QcU
- S3xRGDnc1ChhQ/pxFNy85Bnmr/yONwsPLXikbTlRGvHfb6akRI1/vEUtwerFVPPTPCDk9zDkR5c
- BrV104Xy6dRqvdt8cWbkofH+8pgX9pyT2pTVX/aZSBjL6uIFMeNXXfQ/gcryQH1BYsjTkqFTHf0
- 4kAwsw7Enbd+NTOUQGnrOZgSzSJ/C5TG8AhTbMZ5YsygBXGeCXJ2DIdGJSTdestO2+BU1p8gg/6
- O+UT1QLzUJBflNBrgv8nEceKfk4pM5ZvbyIT2Zg6VCdZUYZvUrF6102sEkPpVGL/gc5BdrLkTOc
- QdANc1ue2FFvD4g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5570; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=P9w4oqKzJ8krizz89s3VxeHdeBUeAITqVRNm+AbQXTk=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrIvVode5tBS+IMpM4Ztm40LxBNUAVkwcy7oyNC
+ EKuYmnz16WJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayL1aAAKCRAADmhBGVaC
+ FYs1EACKBL3EPE5fd2WAzVPLK1e7/YKbL4lmdLS5MhiQVWWzRhwzRNeXSOm11YJXU3uOhz8a3MG
+ GkJGqmzBOTPeab5YhNXHQhyy4Ejk4qZ7GlKF4nzjQEI0RZyOG1asIGAZKZnx6ANFVBNpSYI4pXF
+ FMrToOqJV9JSmU3V9j60ychsiRcn5i6VWYJqBgC8PmMffJQl4TbjSEXw0PyNJlrfUdPICAJdD0D
+ 3ZxmnBt2+Pxw3M/Fd4ttDRfJqrcDYEII85a4y6Rbn/Jn+nPbVC5tpyJZaSw9kl48yM3JIT0qhQO
+ y3A52EquaaWq2tjkerGe7LUniSyPySsN9YOT+0NqP7MAIA1OQxrkP77KBfoq4xikroATZBk+zEG
+ d2WztJjDRaSAAJnAq4h9FRX5KDT/X3qFvV3i9DRrc7y4HQfZFtGcTnnlcCxBydXc/E8656DspxW
+ sTrdRhUlWcihwIEffwBqwx0evv2oPQpTIp7hI5QRCtGqU6zcDufjcDK4hCzCaOK3nyrZMpeHxgP
+ 7YFPZrMpKLOCPXZgody2UlBSDSAwub78bXVuH67ZGmkPTcsLQjX/Jwqp58vB06iAdIxvkiq3Oor
+ VR7WKMt3FRYAY4XYdl4IdvMBK9VnALeI/nnaLuhlRL+X7rmP0mhBKN4mqScWozIzjgRgapZ/mbk
+ if5n5sdhX46kkTg==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-In a private network and mount namespace, start an NFSv4-only nfsd that
-exports a tmpfs, mount it with the kernel's NFSv4.2 client over
-loopback, write files under OPEN_DELEGATE_WRITE_ATTRS_DELEG delegations,
-break the delegations with a local open, and stat the exported files
-directly:
+When rpc_call_async() fails, nfsd4_run_cb_work() sets
+NFSD4_CALLBACK_REQUEUE and queues the callback to run again. The only
+way rpc_call_async() can fail, though, is when rpc_new_task() can't
+allocate an rpc_task, and rpc_new_task() calls the ->rpc_release op
+before it returns. That allocation can really fail: in a workqueue
+worker it is made with __GFP_NORETRY, and the mempool fallback uses
+GFP_NOWAIT.
 
-- flushed write: while the client holds the delegation, its flushed
-  WRITE doesn't move the file's mtime, and once the delegation is
-  returned, the file's mtime is the one the client gave its write. So
-  mtime never goes back below what a local process saw.
-- newer client time: a time the client sets past the server's mtime is
-  applied when the delegation is returned. Fails if the delegation was
-  returned before the recall.
+For a normal callback, ->rpc_release is nfsd4_cb_release(). It finds
+REQUEUE clear, so it destroys the callback: it releases the slot,
+clears NFSD4_CALLBACK_RUNNING and calls cb_ops->release(), which for
+most callbacks puts the reference that kept the owning object (such as
+the delegation) alive. nfsd4_run_cb_work() then queues the callback
+again anyway. It runs again without RUNNING and without that
+reference, which can be a use-after-free and a second ->release(), and
+because RUNNING is clear, a new callback of the same kind can start
+while the old one still runs. For the CB_NULL probe,
+nfsd4_cb_probe_release() puts the cl_cb_inflight count, and the
+requeued probe puts it again when it completes. The count is then off
+by one, so nfsd4_shutdown_callback() can stop waiting too early or
+wait forever.
 
-The server, its exports, mountd and its lease and grace settings go away
-with the namespaces. nfs-utils runs there with empty configuration, so
-that the host's can't put the export table outside the private state
-directories or move the server's port or its lease and grace times. The
-run inside the namespaces checks that they are new, and that it holds
-the instance lock, before it touches anything. LOCALIO can only be
-turned off host-wide: the test turns it off while it runs, restores it
-first thing in its cleanup, and takes a lock so that only one instance
-runs at a time. The cleanup ignores TERM, which the kselftest runner
-doesn't follow with KILL, so it bounds the unmount itself. The test
-needs root, unshare, ip, flock and nfs-utils, and skips when leases are
-disabled, when it can't create the namespaces or mount nfsd in them, or
-when nfsd or the client lacks NFSv4 or NFSv4.2 support.
+Add an NFSD4_CALLBACK_NO_TASK flag. nfsd4_run_cb_work() sets it before
+it calls rpc_call_async(), and the ->rpc_call_done ops clear it. A task
+that rpc_call_async() creates always runs ->rpc_call_done before
+->rpc_release, so NO_TASK is still set at release time only if no task
+was created. In that case nfsd4_cb_release() sets REQUEUE and queues
+the callback, which keeps RUNNING and the reference and skips
+->prepare on the next run, as the requeue was meant to do. Other
+completion and restart paths do not change, because ->rpc_call_done
+clears NO_TASK before it does anything else.
 
+The probe can't use the flag: RUNNING keeps every other callback to one
+instance at a time, but more than one probe can be in flight on
+cl_cb_null, and an older probe's release could take a newer one's flag.
+The probe's release does nothing but put the inflight count, though, so
+when rpc_call_async() fails for a probe, nfsd4_run_cb_work() sends it
+again with nfsd4_run_cb(), under a new count.
+
+Fixes: ff383e8f94402 ("nfsd: handle errors from rpc_call_async()")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- tools/testing/selftests/nfsd/Makefile            |   3 +
- tools/testing/selftests/nfsd/config              |   5 +
- tools/testing/selftests/nfsd/nfsd_deleg_times.sh | 299 +++++++++++++++++++++++
- 3 files changed, 307 insertions(+)
+ fs/nfsd/nfs4callback.c | 35 +++++++++++++++++++++++++++++------
+ fs/nfsd/state.h        |  1 +
+ 2 files changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/nfsd/Makefile b/tools/testing/selftests/nfsd/Makefile
-index 25c9346954be..d671db3b330d 100644
---- a/tools/testing/selftests/nfsd/Makefile
-+++ b/tools/testing/selftests/nfsd/Makefile
-@@ -7,4 +7,7 @@ TEST_GEN_PROGS += nfsd_lockd_netlink
- TEST_GEN_PROGS += nfsd_netns_isolation
- TEST_GEN_PROGS += nfsd_netns_stress
+diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
+index ac65ba4c4b7d..24e89c3c2c6a 100644
+--- a/fs/nfsd/nfs4callback.c
++++ b/fs/nfsd/nfs4callback.c
+@@ -1687,6 +1687,7 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
+ 	struct nfs4_client *clp = cb->cb_clp;
  
-+TEST_PROGS := nfsd_deleg_times.sh
-+TEST_INCLUDES := ../kselftest/ktap_helpers.sh
-+
- include ../lib.mk
-diff --git a/tools/testing/selftests/nfsd/config b/tools/testing/selftests/nfsd/config
-index c6407806b58b..2ef032cabcd5 100644
---- a/tools/testing/selftests/nfsd/config
-+++ b/tools/testing/selftests/nfsd/config
-@@ -12,6 +12,11 @@ CONFIG_INOTIFY_USER=y
- CONFIG_SUNRPC=y
- CONFIG_NFSD=y
- CONFIG_NFSD_V4=y
-+# nfsd_deleg_times.sh mounts the export with the kernel client, all in
-+# its own network namespace
-+CONFIG_NFS_FS=y
-+CONFIG_NFS_V4=y
-+CONFIG_NFS_V4_2=y
+ 	trace_nfsd_cb_rpc_done(clp);
++	clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
  
- # nfsd_netns_stress leans on lockdep to find anything; without these the
- # soak still runs but proves very little.
-diff --git a/tools/testing/selftests/nfsd/nfsd_deleg_times.sh b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
-new file mode 100755
-index 000000000000..76deb8f4a841
---- /dev/null
-+++ b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
-@@ -0,0 +1,299 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Timestamp delegations (RFC 9754) as a local process on the server sees
-+# them. An NFSv4.2 client mounts a tmpfs exported by an nfsd running in a
-+# private network and mount namespace, over loopback, and writes files
-+# under OPEN_DELEGATE_WRITE_ATTRS_DELEG delegations. A local process
-+# stats the exported files directly.
-+#
-+# - The client is the authority for the file's times while it holds the
-+#   delegation: its flushed WRITE doesn't move mtime, and when it returns
-+#   the delegation, the mtime the client gave its write is the file's
-+#   mtime. mtime never goes back below what a local process saw.
-+# - A time the client sets past the server's mtime is applied when the
-+#   delegation is returned.
-+#
-+# The server, its exports, mountd and its lease and grace settings live
-+# and die with the namespaces. LOCALIO, which would bypass nfsd for the
-+# client's I/O, can only be turned off for the whole host: it is off
-+# while the test runs, and restored afterwards.
-+#
-+# Needs root, unshare, ip, and nfs-utils (rpc.nfsd, rpc.mountd, exportfs,
-+# mount.nfs4).
-+
-+DIR="$(dirname "$(readlink -f "$0")")"
-+source "${DIR}"/../kselftest/ktap_helpers.sh
-+
-+NFSD=/proc/fs/nfsd
-+LOCALIO=/sys/module/nfs/parameters/localio_enabled
-+LOCK=/run/nfsd_deleg_times.lock
-+NS_ARG=--in-private-namespaces
-+WORK=
-+MOUNTD_PID=
-+NFSD_STARTED=
-+SAVED_LOCALIO=
-+DELEG=
-+
-+skip_all() {
-+	ktap_skip_all "$*"
-+	exit "$KSFT_SKIP"
-+}
-+
-+# Outside the namespaces: check what's needed, then run in new ones. An
-+# argument marks the run inside them, which an inherited environment
-+# can't do, and the run inside checks that they are new.
-+if [ "$1" != "$NS_ARG" ]; then
-+	ktap_print_header
-+	[ "$(id -u)" -eq 0 ] || skip_all "must be run as root"
-+	for cmd in unshare ip flock rpc.nfsd rpc.mountd exportfs mount.nfs4 \
-+		   stat timeout touch; do
-+		command -v $cmd > /dev/null || skip_all "$cmd not found"
-+	done
-+	# nfsd grants delegations only if leases are enabled
-+	[ "$(cat /proc/sys/fs/leases-enable 2> /dev/null)" != 0 ] ||
-+		skip_all "leases are disabled (fs.leases-enable)"
-+	unshare --net --mount true 2> /dev/null ||
-+		skip_all "can't create network and mount namespaces"
-+	# One instance at a time: LOCALIO is shared by the whole host
-+	exec 9> "$LOCK" || skip_all "can't create $LOCK"
-+	flock -n 9 || skip_all "another instance is running"
-+	exec unshare --net --mount --propagation private "$0" "$NS_ARG"
-+fi
-+
-+# setup() overlays /run, /var/lib/nfs and the NFS configuration, and
-+# starts nfsd: do that only in namespaces of this test's own, whatever
-+# the argument says,
-+for ns in net mnt; do
-+	self=$(readlink /proc/self/ns/$ns) && init=$(readlink /proc/1/ns/$ns) &&
-+		[ "$self" != "$init" ] ||
-+		skip_all "$NS_ARG given outside new namespaces"
-+done
-+# and only with the instance lock, which the run outside passes on fd 9
-+flock -n 9 2> /dev/null || skip_all "$NS_ARG given without the instance lock"
-+
-+cleanup() {
-+	# Restore LOCALIO first, and even if the runner's timeout fires
-+	# now, so that a stuck unmount can't leave it off host-wide
-+	trap '' HUP INT TERM
-+	[ -n "$SAVED_LOCALIO" ] && echo "$SAVED_LOCALIO" > "$LOCALIO"
-+	exec 3>&- 2>/dev/null
-+	if [ -n "$WORK" ]; then
-+		# A plain unmount lets the client's last RPCs, such as a
-+		# delayed CLOSE, finish while nfsd still answers them. TERM
-+		# is ignored here and the runner doesn't follow it with
-+		# KILL, so bound it, or a stuck one would hang the runner.
-+		timeout -s KILL 60 umount "$WORK/mnt" 2>/dev/null ||
-+			umount -f -l "$WORK/mnt" 2>/dev/null
-+		exportfs -u "127.0.0.1:$WORK/export" 2>/dev/null
-+	fi
-+	# All in this test's own network namespace
-+	[ -n "$NFSD_STARTED" ] && rpc.nfsd 0 2>/dev/null
-+	# mountd ignores TERM while it starts, and has nothing to save
-+	[ -n "$MOUNTD_PID" ] && kill -KILL "$MOUNTD_PID" 2>/dev/null &&
-+		wait "$MOUNTD_PID" 2>/dev/null
-+	if [ -n "$WORK" ]; then
-+		umount "$WORK/export" 2>/dev/null
-+		rm -rf "$WORK"
-+	fi
-+}
-+
-+# A file's mtime in nanoseconds, as stat(2) reports it
-+mtime_ns() {
-+	local t
-+
-+	t=$(stat -c %.9Y "$1") || return 1
-+	echo $(( ${t%.*} * 1000000000 + 10#${t#*.} ))
-+}
-+
-+ns_to_ts() {
-+	printf '%d.%09d' $(( $1 / 1000000000 )) $(( $1 % 1000000000 ))
-+}
-+
-+deleg_state() {
-+	grep -h "type: deleg" $NFSD/clients/*/states 2>/dev/null | grep "\"/$1\""
-+}
-+
-+# Open $1 on the client as fd 3 until the open gets a write delegation,
-+# and set DELEG to its state line. Grace has to end first. Not run in a
-+# subshell, which would close fd 3.
-+open_with_deleg() {
-+	for _ in $(seq 1 60); do
-+		exec 3<>"$WORK/mnt/$1"
-+		DELEG=$(deleg_state "$1")
-+		[ -n "$DELEG" ] && return 0
-+		exec 3>&-
-+		sleep 1
-+	done
-+	return 1
-+}
-+
-+# Break the client's delegation on $1 with a local open, which waits for
-+# the client to return it, then wait until nfsd no longer lists it.
-+return_deleg() {
-+	timeout 60 cat "$WORK/export/$1" > /dev/null || return 1
-+	for _ in $(seq 1 30); do
-+		[ -z "$(deleg_state "$1")" ] && return 0
-+		sleep 1
-+	done
-+	return 1
-+}
-+
-+# Open $1 with a timestamp delegation, or report why the test can't
-+# run. Returns 1 for a failure, 2 for a skip, after reporting either.
-+open_with_ts_deleg() {
-+	local name=$1 what=$2
-+
-+	if ! open_with_deleg "$name"; then
-+		ktap_test_fail "$what: no write delegation"
-+		return 1
-+	fi
-+	case "$DELEG" in
-+	*"access: wa"*) return 0 ;;
-+	esac
-+	exec 3>&-
-+	ktap_test_skip "$what: client didn't get a timestamp delegation"
-+	return 2
-+}
-+
-+setup() {
-+	local err
-+
-+	ip link set lo up || return 1
-+	# Private copies of the state nfs-utils keeps in files
-+	mount -t tmpfs tmpfs /run || return 1
-+	mount -t tmpfs tmpfs /var/lib/nfs || return 1
-+	mkdir -p /var/lib/nfs/v4recovery
-+	touch /var/lib/nfs/etab /var/lib/nfs/rmtab
-+	# And empty configuration: the host's could put that state outside
-+	# the masks (state-directory-path), reapply its own lease and grace
-+	# times, or move the server or the mount off what this test expects
-+	: > /run/empty.conf || return 1
-+	for conf in /etc/nfs.conf /etc/nfsmount.conf; do
-+		if [ -e "$conf" ]; then
-+			mount --bind /run/empty.conf "$conf" || return 1
-+		fi
-+		if [ -d "$conf.d" ]; then
-+			mount -t tmpfs tmpfs "$conf.d" || return 1
-+		fi
-+	done
-+
-+	modprobe nfsd 2> /dev/null
-+	# Without a mount of its own, $NFSD would be the host's
-+	mount -t nfsd nfsd $NFSD 2> /dev/null || skip_all "can't mount nfsd"
-+	[ -e $NFSD/threads ] || skip_all "nfsd not available"
-+	[ -e $NFSD/versions ] && grep -q "+4" $NFSD/versions ||
-+		skip_all "nfsd has no NFSv4 support"
-+	modprobe nfsv4 2> /dev/null
-+	grep -qw nfs4 /proc/filesystems || skip_all "no NFSv4 client"
-+
-+	if [ -e "$LOCALIO" ]; then
-+		SAVED_LOCALIO=$(cat "$LOCALIO") || return 1
-+		echo N > "$LOCALIO" || skip_all "can't turn LOCALIO off"
-+	fi
-+
-+	WORK=$(mktemp -d) || return 1
-+	mkdir "$WORK/export" "$WORK/mnt" || return 1
-+	mount -t tmpfs -o size=64M tmpfs "$WORK/export" || return 1
-+
-+	echo 10 > $NFSD/nfsv4leasetime || return 1
-+	echo 10 > $NFSD/nfsv4gracetime || return 1
-+	exportfs -o rw,no_root_squash,fsid=0,insecure,no_subtree_check \
-+		"127.0.0.1:$WORK/export" || return 1
-+	# NFSv4 only: no rpcbind, no MOUNT protocol, no lockd. Without the
-+	# instance lock, so that a mountd left behind can't hold it.
-+	rpc.mountd -F -N 2 -N 3 9>&- &
-+	MOUNTD_PID=$!
-+	rpc.nfsd -N 2 -N 3 4 2> /dev/null || rpc.nfsd -N 3 4 || return 1
-+	NFSD_STARTED=1
-+
-+	if ! err=$(mount -t nfs4 -o vers=4.2 127.0.0.1:/ "$WORK/mnt" 2>&1); then
-+		case "$err" in
-+		*"not supported"*) skip_all "no NFSv4.2 client: $err" ;;
-+		esac
-+		ktap_print_msg "$err"
-+		return 1
-+	fi
-+}
-+
-+# While the client holds the delegation, its flushed WRITE doesn't move
-+# the file's mtime. Once the delegation is returned, the mtime the client
-+# gave its write is the file's mtime, so mtime doesn't go back below
-+# anything a local process saw.
-+test_flushed_write() {
-+	local what="flushed write" before client during after
-+
-+	open_with_ts_deleg f1 "$what" || return
-+	before=$(mtime_ns "$WORK/export/f1") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	# A stamp of the WRITE would differ from the mtime at create
-+	sleep 0.1
-+	printf 'data' >&3 || { ktap_test_fail "$what: write failed"; return; }
-+	sync "$WORK/mnt/f1" || { ktap_test_fail "$what: sync failed"; return; }
-+	client=$(mtime_ns "$WORK/mnt/f1") &&
-+		during=$(mtime_ns "$WORK/export/f1") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+
-+	return_deleg f1 ||
-+		{ ktap_test_fail "$what: delegation not returned"; return; }
-+	after=$(mtime_ns "$WORK/export/f1") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	exec 3>&-
-+
-+	ktap_print_msg "local mtime at open $(ns_to_ts "$before")," \
-+		"after the flushed write $(ns_to_ts "$during")," \
-+		"client mtime $(ns_to_ts "$client")," \
-+		"after return $(ns_to_ts "$after")"
-+	if [ "$during" -ne "$before" ]; then
-+		ktap_test_fail "$what: mtime moved while the client held the delegation"
-+	elif [ "$after" -ne "$client" ]; then
-+		ktap_test_fail "$what: client's mtime not applied on return"
-+	else
-+		ktap_test_pass "$what: client's mtime applied on return"
-+	fi
-+}
-+
-+# A time the client sets past the server's mtime is applied on return.
-+test_newer_client_time() {
-+	local what="newer client time" server want before after
-+
-+	open_with_ts_deleg f2 "$what" || return
-+	printf 'data' >&3 || { ktap_test_fail "$what: write failed"; return; }
-+	sync "$WORK/mnt/f2" || { ktap_test_fail "$what: sync failed"; return; }
-+	server=$(mtime_ns "$WORK/export/f2") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	# Half a second past the server's mtime, and in the past by the return
-+	want=$(( server + 500000000 ))
-+	sleep 1
-+	touch -m -d "@$(ns_to_ts "$want")" "$WORK/mnt/f2" ||
-+		{ ktap_test_fail "$what: touch failed"; return; }
-+
-+	# The time must still be the client's alone, under its delegation
-+	before=$(mtime_ns "$WORK/export/f2") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	if [ -z "$(deleg_state f2)" ] || [ "$before" -eq "$want" ]; then
-+		ktap_test_fail "$what: delegation returned before the recall"
-+		return
-+	fi
-+
-+	return_deleg f2 ||
-+		{ ktap_test_fail "$what: delegation not returned"; return; }
-+	after=$(mtime_ns "$WORK/export/f2") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	exec 3>&-
-+
-+	ktap_print_msg "server mtime $(ns_to_ts "$server")," \
-+		"client set $(ns_to_ts "$want"), after return $(ns_to_ts "$after")"
-+	if [ "$after" -eq "$want" ]; then
-+		ktap_test_pass "$what: applied on return"
-+	else
-+		ktap_test_fail "$what: applied on return"
-+	fi
-+}
-+
-+trap cleanup EXIT
-+setup || ktap_exit_fail_msg "setting up the NFS export failed"
-+ktap_set_plan 2
-+test_flushed_write
-+test_newer_client_time
-+ktap_finished
+ 	if (!clp->cl_minorversion) {
+ 		/*
+@@ -1735,6 +1736,9 @@ static void nfsd4_cb_release(void *calldata)
+ 
+ 	trace_nfsd_cb_rpc_release(cb->cb_clp);
+ 
++	/* No task was created, so ->prepare has run but nothing was sent */
++	if (test_and_clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags))
++		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
+ 	if (test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
+ 		nfsd4_queue_cb(cb);
+ 	else
+@@ -1859,7 +1863,7 @@ nfsd4_run_cb_work(struct work_struct *work)
+ 		container_of(work, struct nfsd4_callback, cb_work);
+ 	struct nfs4_client *clp = cb->cb_clp;
+ 	struct rpc_clnt *clnt;
+-	int flags, ret;
++	int flags;
+ 
+ 	trace_nfsd_cb_start(clp);
+ 
+@@ -1895,12 +1899,31 @@ nfsd4_run_cb_work(struct work_struct *work)
+ 
+ 	cb->cb_msg.rpc_cred = clp->cl_cb_cred;
+ 	flags = clp->cl_minorversion ? RPC_TASK_NOCONNECT : RPC_TASK_SOFTCONN;
+-	ret = rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
+-			     cb->cb_ops ? &nfsd4_cb_ops : &nfsd4_cb_probe_ops, cb);
+-	if (ret != 0) {
+-		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
+-		nfsd4_queue_cb(cb);
++	/*
++	 * rpc_call_async() fails only when it can't allocate an rpc_task,
++	 * and it calls ->rpc_release before it returns.
++	 *
++	 * The probe's ->rpc_release only ends its inflight count, so send
++	 * the probe again under a new one. More than one probe can be in
++	 * flight on cl_cb_null, so it can't use NO_TASK: an older probe's
++	 * release could take a newer probe's flag.
++	 */
++	if (!cb->cb_ops) {
++		if (rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
++				   &nfsd4_cb_probe_ops, cb))
++			nfsd4_run_cb(cb);
++		return;
+ 	}
++	/*
++	 * Every task that is created runs ->rpc_call_done before
++	 * ->rpc_release, and that clears NO_TASK. A release that still
++	 * sees NO_TASK requeues the callback, so there's nothing left to
++	 * do here when the call fails. RUNNING keeps a callback with ops
++	 * to one instance at a time, so its flag is its own.
++	 */
++	set_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
++	rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
++		       &nfsd4_cb_ops, cb);
+ }
+ 
+ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index 9eb6db65d9cc..0025f34e5224 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -107,6 +107,7 @@ struct nfsd4_callback {
+ #define NFSD4_CALLBACK_RUNNING		(0)
+ #define NFSD4_CALLBACK_WAKE		(1)
+ #define NFSD4_CALLBACK_REQUEUE		(2)
++#define NFSD4_CALLBACK_NO_TASK		(3)
+ 	unsigned long cb_flags;
+ 	const struct nfsd4_callback_ops *cb_ops;
+ 	struct work_struct cb_work;
 
 -- 
 2.56.1
