@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797438073;
-	b=4tp/fwC3972iI3K4IVvnBSEJvpu3g5OXrBA/gHaiI/qyKP5rCSBWyVC/zVpgZZ5szpZO
-	 lkrO2EwGDBrFpKpKphr0XYOMucQnsl0nkB1uFigaRz8g5+n3y8jPGyNVhZqKfUAcrHDZX
-	 Tp4PR/ekE6NdunxjRXTQKeqZ5m1kKZkh4MU7xpQLMbVNhLcd4VtyUZh9nZKsS84VC3UxK
-	 DizkKYjsgVcqJ9knvlCv5OpZi1JpeiHKYaRDTpt5zirhZ7nOmFcECIHsvg4YcbLW35GAX
-	 subatL/K+m+uD1705VpOXmwQr27LqRXsrOKzM72+yLe/FURH3UqxPO+CwVJpvjKGRHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438073;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IOZ6Kf90xZliisGiHiDl8102GDPQn/E+frMZE6VjxCk=;
-	b=zVvgisyQ4IG2az1KQj4RKrBLVTeSRVj4tHjA+VAcAIuf0poCA/UBIy+TMHzX1ByLFhpg
-	 wWnzy4rwQLH1e015zfFFQ1f/45RaT6lzoLQxWuOWXlP3uEdnFF5NP8lIpdgDhjs+7QPGg
-	 1b7Yx/J5YnZYWMZzkaPGDNDiZVhGahTFCZZ+mea/Gz50FauX00q2PkfGda8dxLqHnxIi/
-	 LMQ+3ynW5WIa7uYGaZQpKdG11yP6uuO2XBe5+BQ/dxYhr0AjiWnPicB7i83LmFSxtceTj
-	 b4pXANJ1ww8SJJKjgMOv330kjluZYvcC6fCyAvXaAXaJi5RidUCJ2NGdIxKlRICJBHA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="ivB4Z3b/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.227
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797438077;
+	b=UVYWBHb7NJyVsuYhSDwsBjfrOfcBFh6BeRp9wItuYpyqgeX6llGu9mbv9Blsrk2Uhh2v
+	 5CRfFmqKFsG6VyFIl3luFNKTB/aapQB0gphJ4bejfJXZDlR5jgRcShjAcIFTn0jaBSqdL
+	 iL+6AePZNCrU+csI59eEt9E+c5oQIkv2ZculegprCTXJMSDLPaT8EZlOX23sOdoIH5tzP
+	 SZLbf+gl9XfCBYoNzpvRkYYA/mU2Ek38vGrGH2IAieEd8OYRkSiycV3eNoVAD+1B9ceG2
+	 J5U/e28CMJGNwOT4ccrN21y8KOUecU5NfWwUBOEHGZo7tp/VwB2XjPAB3S+D6QPtdxw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438077;
+	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
+	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=ZeYus9+IjjuwLJOqg2kg4fjsVkWafOisqjT0pezz+/k=;
+	b=TTH9OMjQ3r01K0Rnmbkudf5MOiAv/IucR26SQW5tFLy9gwuNL85gp7W1YLNGnKon13Df
+	 XYhL8PwInfkwCpLK5z0rIrVEZ2lD+3KwQM/xw1Hc7zwpiw+D4iACs4DCwbqhyQlOhuKLH
+	 uER/Z6fsSaKrTGDZwYu17n0Lf804vuPy8K45t9hzgAVhQyWAAYI8jCy43dEZlwSt/z4yn
+	 dBjV5bhw09NFwtn1oK77HF7kiHCX1tDfum6zllni1RE4StqH9fN+IBRMqMwEYYe+KwfCv
+	 tKzGG8ofg9l8oqeAeREY+jSNt+FPuvxOEs0S8cU7DmOye93XX2RcvYuGB1rHoPqjPiw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mowerk.net;
+	spf=none smtp.mailfrom=mowerk.net;
+	arc=none smtp.remote-ip=92.204.71.227
+Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.227])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E05606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:21:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E05606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ivB4Z3b/
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so370563a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:21:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797438071; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QRmMdloJZgrvyDPwCHMqyaTKwAoONsUtoUF4SHY0rqCeRsI2HN96HnpJZ/mMxJVteg
-         pPEVqPJqAD6eeUdba9g9aZDOkuh1j0GixTCCMfmOExRCk9EAjlNQoWq9I51KKe3WzTw3
-         TcRFg6oLuF02KSXnK9mLjlnfvCcyK8HI5NVLhsFDn+UlRA8jgjoI592ZJviCzkd1Zeia
-         Mm+DDUG9XERa2gmLG1U/vOXU8t62V6iu62IVH4XUnxnCW8rPnfjcIt+WvPS90DQ2RVIU
-         LqKu3GXUCOQ88SVSUXjcuBAFesqakS5r5bbr/oETqo5HQyQ1xDO1xPWkzpqOU1qQz08h
-         E7Vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IOZ6Kf90xZliisGiHiDl8102GDPQn/E+frMZE6VjxCk=;
-        fh=xzHOzZuz1W3MB49T51v2imObo2LbbKVlOCDli0OejkQ=;
-        b=mrI9vldo89QaSADdlddwZPGNS/myEABhcuPGgO1AFO/2jMyBjVsHoq0fY4iH1EdADZ
-         Gg8OL797Ch5mPN8hMNQ8zzGbZYmgaACuJCRkG3jtDiaA6/C5/W7FUYcrTngP9wVQc3Ex
-         htFEipsyBqJ6gIXEnYga1M54Q32QIwQgB6Vp0cGwCXaXtHCN8gIB4vHJ8SgDcbcerJOv
-         vIdVO7N2e0MhUbtxNE6tIhQNiS9RBxYHVqlh38NaSpDwclmYrbVoh29GoQE6WUZfhEWh
-         X9SnHP7kPQE4+EUnDJojSXizN+/kXrs2y61Ar4vJtehslI1zFH56vK6YULWtnNoh3bWG
-         R/YQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797438071; x=1798042871; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IOZ6Kf90xZliisGiHiDl8102GDPQn/E+frMZE6VjxCk=;
-        b=ivB4Z3b/lgmJCuQ6GEiKC2Xtc2/KfyriwnI6zb7KkM9UsndoAGcdSh5sYD3aNTXaLq
-         uOilyYZVW1jfUJeFb1AOS7Q0/rVxywrExw++7rJfV/FPTU1aB2LpVXOHwiFcJf1c3U9K
-         SEZIOoe5pASlnXt18BBM5M+e9LJl+13WvJxVQinlugDcc/9Vx/nOa+ndnoN0FoL3KfAz
-         BMBb6d4pMDs/erhUaOUYov1VnR6ORWLBIfipXq5TC1jBtgjGbEYtdm6xilXX9xJMUxzv
-         sOUBvSrXBGpWcQoNZN1yRAx7F4+nhXAy8rveqR5U5h/j+mU5/n5cfmH0JHE4fdNHWu86
-         qrIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438071; x=1798042871;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IOZ6Kf90xZliisGiHiDl8102GDPQn/E+frMZE6VjxCk=;
-        b=krsr7LtpK4Cn9ZPRN0GaxjHpjK8FaN92gC/Zn+O/ywd3CV8pXV9mz8MGCYiW4tqFjm
-         BTatBULjM7WhCoq+B/GrqbXQVJ/xOqomWveq5xk//aJBK4iolIUhukKdRbSmzgD9bLrf
-         umDcJx4kuSJ5VORkCecnzb12G3eoHQDHklQkjwjAE61VygewZ3bAFwfPHe7kcSQ4GW3G
-         r4aSOfU+xmuuJgO/OPgKMsNzjWtam3ELM5qicbI+foiw4PBd5ovPrd2Ko/kArfjNMnM+
-         yyvhLgk038JHcppDEBmz0drrrYGe4crSWI74knEIXDmnn2q0yxBvpL9podUvIcXLrBnX
-         wvPg==
-X-Forwarded-Encrypted: i=1; AL+hErFh6yQVaWX7p+3dcPpQIMhNYn/ndG+TOe0zPzUNPO0MnAQo0ldlwGa1Co7fTOLt/Piqac7JA6DksVAhmjo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGynr+KpWYz6XDojniX/s3qJji3qvGFOurTGROWUDi8mwN/Y1ju
-	+d9NAm1dlRqoVS0Qljy2tevYmf/NLDriB1iHmD4HcW3ICNMfvD2nxX8Uaaj1Ku6JwZzLNyozZCf
-	MHlW9pLkwzIx/g9QO2g4UU8mkB0P2FNY2D3la6lBp7w==
-X-Gm-Gg: AZFdTZfDS5JnT3Ugv+Ri/UklnzjVzEgO7FeIkV1f5ByvISozS1yGRd/80xANlYW8ZRj
-	o3S4Ths5twETA6AuB3EadmD6uYGtkiHy0B6Xun4M0MuhnjrCS8fWUGoA+ErthpKFgBcs9wrTG9c
-	5/IXbshKeeWcgRK1rS76EnzsNXuPLNha8gz7VQ5fwiOIv1dJsh+ZntJo0cISfgCUJqQhQaOGayu
-	h29RhyEMe2lpBg7qlL4EIssjwe475cYwFfq73vGNBE4GTXnITfiGfewehvvoPyZwwczwf8gzzp5
-	KlTG2Ay9CmK2HgYHEDcUMHhSXVz5KTaYE15CwdmKQf7w29JFJV/wqtHcFzpebaP7T74ISsg57Ng
-	NA4+mGyNYmQ1ThAxXQNF0f3BgPvmlhiQqGc0EgjNn5AYipYlH97UyHQJ5fM/MZAjfMhn5z8sNml
-	Qh8vJAaFYMNDzRi9jvjoHdundEtLpD+ReLKEgFSg==
-X-Received: by 2002:a05:6402:438b:b0:6c8:2c89:5c1a with SMTP id
- 4fb4d7f45d1cf-6ca905b89f9mr329126a12.5.1797438071274; Wed, 16 Dec 2026
- 08:21:11 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5A8606A32F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5A8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
+Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
+	by : HOSTING RELAY : with ESMTPS
+	id drjcxKYZT8Rljdrjcxxt66; Wed, 16 Dec 2026 16:20:08 +0000
+X-SECURESERVER-ACCT: 92.205.189.64
+X-CMAE-Analysis: v=2.4 cv=b7UncdGx c=1 sm=1 tr=0 ts=6b22ba38
+ a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
+ a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=KC6JrDkLZIO7BTRTntEA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
+Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
+	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id F080FA25;
+	Wed, 16 Dec 2026 16:20:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
+	s=default; t=1797438008;
+	bh=ZeYus9+IjjuwLJOqg2kg4fjsVkWafOisqjT0pezz+/k=; h=From:To:Subject;
+	b=NkONdRo1JQrya8zlpKpSjzFH040QBxUwbziW9LKfVSUDj6i7qJ6CcdlZMEEtQqkdf
+	 EyU7hlhPjXXg3NdUbNUD5NWpUGnfCG4jZe0m6cLixk+edNcUXN8WfPASHvoKS/voya
+	 PSf3oPs7QVhxKqwCgLpUa+sbqMYzs9kqc0n81nZUFRUR3pr6VTjBzddlKCGoIlDSfD
+	 hnB/c8TBFerfRTEaEePXVuG//A5KUJieY8cDBeu1AP4A+/MLVxOObeaCt+CQzAnR1G
+	 I0CGIUvDnrany2pgAyFUwAqWOg8DxRPdOjNZVOdzEDx3SC6GBLXo6gQNUHgSKVwBky
+	 Sh1GO4IfyB9vw==
+Authentication-Results: 64.189.205.92.host.secureserver.net;
+	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
+Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
+From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Joonhoe Kim <26rote@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ASoC: codecs: wcd937x: keep the SoundWire port switch state per channel
+Date: Wed, 16 Dec 2026 17:19:51 +0100
+Message-ID: <20261216161951.3631257-1-mo@mowerk.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,136 +78,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-sec-acpm-fixes-v2-0-6f20d64def7a@linaro.org> <20261216-sec-acpm-fixes-v2-2-6f20d64def7a@linaro.org>
-In-Reply-To: <20261216-sec-acpm-fixes-v2-2-6f20d64def7a@linaro.org>
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Wed, 16 Dec 2026 16:20:58 +0000
-X-Gm-Features: Aa3M54otGvCyfw6MJrINRuEwIXfkpyqPlV20bgp6XhSQ44vS4zva9Om88SXKtSs
-Message-ID: <CADrjBPoKcYCFZBodi=cf-MM+6YeZOpDONJKXXKgc=0m2PCOUnA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] mfd: sec: Use REGCACHE_FLAT_S for s2mpg1x regmaps
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfHQHHSDCoH0Wmv/C4MR+ozGYLVCAG5easLvt2NXYETLl6JPHN0NjncSFlf5ZveWqtvfQv/cYdRgEFx01Nk2DujXhWKMtiF89gmfHgDuZ5bGzoG3VDtii
+ 6nzeSqE2Yu+0bU+HdjLJWS2H4u2rAb88ByzBga470QZB37ZdYOa504YALo+AIQm0wcYTujQ/eY+S+K9WF5hD69l99GH9dJcnjtWp4EMwuMRF/BqeCuo2KKqQ
+ huPwaN56dpoI4cG3MdTouaqvcw/BvhRMRtd+j1oAiK35aiqUGTE4c9jAf/TPKYwqjI9IVAsNFd2WC0uzfuzRTY1CGusD0+z02nVirwk7DBJBpgI/mfdLftmt
+ J+moSvc1/FTFESHNkJXaPI//tb+In/8VLw/3smEYDVnCQonENosV/dY7eesR1TJQZqF0E9nmDoTsTXr8HowH28mOcnuDxcnE3kKxerAkEYoX47+AsY4=
 
-On Wed, 16 Dec 2026 at 14:17, Andr=C3=A9 Draszik <andre.draszik@linaro.org>=
- wrote:
->
-> All S2MPG10 and S2MPG11 regmaps in sec-acpm use REGCACHE_FLAT with
-> .num_reg_defaults_raw. This causes two problems:
->
->   * REGCACHE_FLAT does not implement .drop, so when an ACPM write to a
->     non-volatile register fails, regmap cannot invalidate the cached
->     entry and subsequent reads return the failed write's value instead
->     of hardware state.
->   * The common and meter regmaps on both PMICs, as well as the S2MPG11
->     PMIC regmap, have unreadable register gaps left invalid in the cache
->     bitmap by regcache_hw_init(). When debugfs inspects those gaps,
->     regcache_flat_read() warns about a zero-initialized flat cache and
->     returns 0.
->
-> Switch all seven s2mpg1x regmap configs to REGCACHE_FLAT_S so failed
-> writes drop their cache entry and unpopulated entries return -ENOENT.
-> Also drop .num_reg_defaults_raw so cacheable registers are populated
-> from hardware on demand instead of triggering eager probe-time ACPM
-> reads.
->
-> Fixes: 5338709089b7 ("mfd: sec: Add support for S2MPG10 PMIC")
-> Fixes: 3a17ba6557e2 ("mfd: sec: Add support for S2MPG11 PMIC via ACPM")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
+The "HPHL/HPHR", "ADCn" and "DMICn" switches are channels of shared
+SoundWire ports, but wcd937x_get_swr_port() reports a per-port flag.
+Once one channel of a port is switched on, its sibling reads back as on
+too:
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+  amixer cset name='DMIC0 Switch' on   -> DMIC0 and DMIC1 Switch read "on"
 
->  drivers/mfd/sec-acpm.c | 21 +++++++--------------
->  1 file changed, 7 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/mfd/sec-acpm.c b/drivers/mfd/sec-acpm.c
-> index b62372235a88..dbf0fa7bd2df 100644
-> --- a/drivers/mfd/sec-acpm.c
-> +++ b/drivers/mfd/sec-acpm.c
-> @@ -89,8 +89,7 @@ static const struct regmap_config s2mpg10_regmap_config=
-_common =3D {
->         .rd_table =3D &s2mpg10_common_rd_table,
->         .volatile_table =3D &s2mpg10_common_volatile_table,
->         .precious_table =3D &s2mpg10_common_precious_table,
-> -       .num_reg_defaults_raw =3D S2MPG10_COMMON_SPD_DEBUG4 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg10_pmic_registers[] =3D {
-> @@ -142,8 +141,7 @@ static const struct regmap_config s2mpg10_regmap_conf=
-ig_pmic =3D {
->         .rd_table =3D &s2mpg10_pmic_rd_table,
->         .volatile_table =3D &s2mpg10_pmic_volatile_table,
->         .precious_table =3D &s2mpg10_pmic_precious_table,
-> -       .num_reg_defaults_raw =3D S2MPG10_PMIC_LDO_SENSE4 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg10_rtc_registers[] =3D {
-> @@ -172,8 +170,7 @@ static const struct regmap_config s2mpg10_regmap_conf=
-ig_rtc =3D {
->         .max_register =3D S2MPG10_RTC_OSC_CTRL,
->         .rd_table =3D &s2mpg10_rtc_rd_table,
->         .volatile_table =3D &s2mpg10_rtc_volatile_table,
-> -       .num_reg_defaults_raw =3D S2MPG10_RTC_OSC_CTRL + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg10_meter_registers[] =3D {
-> @@ -217,8 +214,7 @@ static const struct regmap_config s2mpg10_regmap_conf=
-ig_meter =3D {
->         .wr_table =3D &s2mpg10_meter_wr_table,
->         .rd_table =3D &s2mpg10_meter_rd_table,
->         .volatile_table =3D &s2mpg10_meter_volatile_table,
-> -       .num_reg_defaults_raw =3D S2MPG10_METER_BUCK_METER_TRIM3 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg11_common_registers[] =3D {
-> @@ -273,8 +269,7 @@ static const struct regmap_config s2mpg11_regmap_conf=
-ig_common =3D {
->         .rd_table =3D &s2mpg11_common_rd_table,
->         .volatile_table =3D &s2mpg11_common_volatile_table,
->         .precious_table =3D &s2mpg11_common_precious_table,
-> -       .num_reg_defaults_raw =3D S2MPG11_COMMON_SPD_DEBUG4 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg11_pmic_registers[] =3D {
-> @@ -327,8 +322,7 @@ static const struct regmap_config s2mpg11_regmap_conf=
-ig_pmic =3D {
->         .rd_table =3D &s2mpg11_pmic_rd_table,
->         .volatile_table =3D &s2mpg11_pmic_volatile_table,
->         .precious_table =3D &s2mpg11_pmic_precious_table,
-> -       .num_reg_defaults_raw =3D S2MPG11_PMIC_LDO_SENSE2 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg11_meter_registers[] =3D {
-> @@ -371,8 +365,7 @@ static const struct regmap_config s2mpg11_regmap_conf=
-ig_meter =3D {
->         .wr_table =3D &s2mpg11_meter_wr_table,
->         .rd_table =3D &s2mpg11_meter_rd_table,
->         .volatile_table =3D &s2mpg11_meter_volatile_table,
-> -       .num_reg_defaults_raw =3D S2MPG11_METER_LPF_DATA_NTC7_2 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  struct sec_pmic_acpm_shared_bus_context {
->
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+Setting the other one then looks like a no-op to userspace, and
+"alsactl store" saves both as on.
+
+Keep the switch state per channel instead and return 0 from the put
+handler when the switch does not change.
+
+Some channels share a bit: ADC2 and ADC3 use the same slave channel,
+and so do MBHC and DMIC2, while the board's channel mapping can put
+them on different master channels (or two channels of different slave
+ports on one master channel). When a channel is switched off, only
+clear the slave and master channel bits that no other enabled channel
+still uses.
+
+Fixes: 82be8c62a38c ("ASoC: codecs: wcd937x: add basic controls")
+Signed-off-by: Timo Könnecke <mo@mowerk.net>
+---
+
+Notes:
+    Changes in v2:
+    - Keep the switch state per channel instead of reading the slave
+      channel mask: ADC2/ADC3 and MBHC/DMIC2 share a slave channel, so v1
+      skipped wcd937x_connect_port() for the second of them and lost or
+      leaked its master channel bit (Sashiko review).
+    - On switch off, keep the slave and master channel bits another enabled
+      channel still uses.
+    - New subject, as the patch no longer reads the channel mask.
+    - Link to v1: https://lore.kernel.org/all/20261216153011.3599287-1-mo@mowerk.net/
+    
+    The problem was found and the fix written with an AI coding assistant
+    (Claude).
+    
+    Tested on a F(x)tec Pro1-X (SM6115, WCD9370), 7.4-rc5 based, with
+    qcom,tx-port-mapping = <1 1 2 3> and the tx channel mapping of
+    qcm6490-idp:
+    
+    - For each pair of switches on one port (HPHL/HPHR, ADC1/ADC2,
+      ADC2/ADC3, DMIC0/DMIC1, MBHC/DMIC2, DMIC2/DMIC3, DMIC4/DMIC5): both
+      off, A on, B on, A off. Each switch reads back its own state.
+    - With a test-only print of the masks: ADC2 on, ADC3 on gives master
+      channel map 0x3 (v1: 0x2). Switching either of ADC2/ADC3, ADC1/ADC3
+      or MBHC/DMIC2 off, in both orders, keeps the shared slave and master
+      bits until the last of the pair is off.
+
+ sound/soc/codecs/wcd937x.c | 38 +++++++++++++++++++++++++++-----------
+ sound/soc/codecs/wcd937x.h |  2 +-
+ 2 files changed, 28 insertions(+), 12 deletions(-)
+
+diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
+index 2ae226fbc5d4..9a36d5d6aa46 100644
+--- a/sound/soc/codecs/wcd937x.c
++++ b/sound/soc/codecs/wcd937x.c
+@@ -1217,20 +1217,41 @@ static int wcd937x_connect_port(struct wcd937x_sdw_priv *wcd, u8 port_idx, u8 ch
+ 	u8 ch_mask = ch_info->ch_mask;
+ 	u8 mstr_port_num, mstr_ch_mask;
+ 	struct sdw_slave *sdev = wcd->sdev;
++	int i;
+ 
+ 	port_config->num = port_num;
+ 
+ 	mstr_port_num = sdev->m_port_map[port_num];
+ 	mstr_ch_mask = ch_info->master_ch_mask;
+ 
++	wcd->ch_enable[ch_id] = enable;
++
+ 	if (enable) {
+ 		port_config->ch_mask |= ch_mask;
+ 		wcd->master_channel_map[mstr_port_num] |= mstr_ch_mask;
+-	} else {
+-		port_config->ch_mask &= ~ch_mask;
+-		wcd->master_channel_map[mstr_port_num] &= ~mstr_ch_mask;
++		return 0;
++	}
++
++	/*
++	 * Some channels share a slave channel (ADC2/ADC3, MBHC/DMIC2) or a
++	 * master channel; keep the bits that another enabled channel uses.
++	 */
++	for (i = 0; i < WCD937X_MAX_SWR_CH_IDS; i++) {
++		const struct wcd_sdw_ch_info *other;
++
++		if (!wcd->ch_enable[i])
++			continue;
++
++		other = &wcd->ch_info[i];
++		if (other->port_num == port_num)
++			ch_mask &= ~other->ch_mask;
++		if (sdev->m_port_map[other->port_num] == mstr_port_num)
++			mstr_ch_mask &= ~other->master_ch_mask;
+ 	}
+ 
++	port_config->ch_mask &= ~ch_mask;
++	wcd->master_channel_map[mstr_port_num] &= ~mstr_ch_mask;
++
+ 	return 0;
+ }
+ 
+@@ -1337,12 +1358,10 @@ static int wcd937x_get_swr_port(struct snd_kcontrol *kcontrol,
+ 	struct wcd937x_sdw_priv *wcd;
+ 	int dai_id = mixer->shift;
+ 	int ch_idx = mixer->reg;
+-	int portidx;
+ 
+ 	wcd = wcd937x->sdw_priv[dai_id];
+-	portidx = wcd->ch_info[ch_idx].port_num;
+ 
+-	ucontrol->value.integer.value[0] = wcd->port_enable[portidx];
++	ucontrol->value.integer.value[0] = wcd->ch_enable[ch_idx];
+ 
+ 	return 0;
+ }
+@@ -1363,14 +1382,11 @@ static int wcd937x_set_swr_port(struct snd_kcontrol *kcontrol,
+ 
+ 	portidx = wcd->ch_info[ch_idx].port_num;
+ 
+-	enable = ucontrol->value.integer.value[0];
++	enable = !!ucontrol->value.integer.value[0];
+ 
+-	if (enable == wcd->port_enable[portidx]) {
+-		wcd937x_connect_port(wcd, portidx, ch_idx, enable);
++	if (enable == wcd->ch_enable[ch_idx])
+ 		return 0;
+-	}
+ 
+-	wcd->port_enable[portidx] = enable;
+ 	wcd937x_connect_port(wcd, portidx, ch_idx, enable);
+ 
+ 	return 1;
+diff --git a/sound/soc/codecs/wcd937x.h b/sound/soc/codecs/wcd937x.h
+index af217eae493e..ba1080eea81d 100644
+--- a/sound/soc/codecs/wcd937x.h
++++ b/sound/soc/codecs/wcd937x.h
+@@ -515,7 +515,7 @@ struct wcd937x_sdw_priv {
+ 	struct sdw_stream_runtime *sruntime;
+ 	struct sdw_port_config port_config[WCD937X_MAX_SWR_PORTS];
+ 	struct wcd_sdw_ch_info *ch_info;
+-	bool port_enable[WCD937X_MAX_SWR_CH_IDS];
++	bool ch_enable[WCD937X_MAX_SWR_CH_IDS];
+ 	unsigned int master_channel_map[SDW_MAX_PORTS];
+ 	int active_ports;
+ 	int num_ports;
+-- 
+2.56.1
+
