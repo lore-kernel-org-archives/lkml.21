@@ -1,74 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391185;
-	b=r1O6tszKhiTQtYbBqV5PbPn0spUR7xP7hqKVy/l+QZLIvF6Cbe2GHUTv/wOfJrsDcuwz
-	 6y6llKzkDeCMHlgfsn3HxMlvHRqIvang5a9NbMwIMs1wGfsilfpPBWFScviZbTM/YTN0W
-	 3Ez9zk0RrCir34SkVRCotbs8sAgrf6YWKbvxF7YWvLWsY/sB/rBCjpm/9tB1lj4hI4bXo
-	 mKQd4fWWBlmEgfWjFGC+5MfbwurXkbkfUukczk2Qxmn+fvTiLw7kf6X9YUCuxp1/Ercj8
-	 kTCo2tf38+M+jDAHwL5LNCntsD+vf8378PQG2SbtWMOal8yRsahbmUcpTG9CeubfAKw==
+	t=1797391441;
+	b=rQhjquYehSVFWfoqmlwPE5TdQ4hGv9O3KeGIZdZ+kf7Onlygn1KMBDSxRo5iXANNyKJM
+	 gHuVCIPduWS3mwyNn47v4MFK6dRHH+Z+wOh8yKoElQr+xOsZCntax/tirsApRwoHvxUxJ
+	 j/BDNd3FLjmbq4o6fkVxzrZUjgiYGwuubSHMxn7Dthlgm/a1tQX6Mk35L5FinwNx6XLey
+	 a56Msm42l7vQMWSYo1zN9MRKFqM2kn1kCAONAroHclHs+otpRE6eKtcxexQk3edd4B9od
+	 Pc4PFK3cvjqEab9lp6opDAL2VKuNm4fugV0NjHfMwWC8zxBqtSxub///+mS8ETNGuwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391185;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=aB8OOcl5gxxdGtdykKfCbVCbeZKSUoc+4xVqG6nM8yc=;
-	b=PfPWRdrl8j5ci4Dp47IMp3wjIUPW0aNL9ppr0fS4Lm4fxdhHLclIBJDdzV9qqBwlOiRv
-	 WanppeT1niAayrdGFuOJqsi6WkCve3v45TVbweNfRs2KCDRGQkutl328gUJnRpMJUokuV
-	 vujhtIm9+8O/Q/dsfWpUk0rJEUF0XrubRYr7r/EqmiJAlaenTS6PrjmNTODYo7Pz1AdMM
-	 G6DLFc/Xs4uCzEiwJ2CxE6oNsWbB/h5O5IfqF1YsOqHfxiiBqA85opfvH/BkVncVt6p+s
-	 Z1evdBLe0/pwlPIlX46lO6nBkBqEDUFM+SMbAHo+Vzuu7N1DV89u3lw3xMH8JX1hjtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391441;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Yxwy6ho4l24w4u+UvWUg1NvGJaySg0BBqWQFhYLhj8Y=;
+	b=tCB+JQ5e3cRQBlTrwO7o1vrMwDceDzNtcTw0EVt5J3TkvNKdsKA7HCdW17OI+hm6puYw
+	 yHeAvtoRKFvV2mgAwryDWmMnTB8mVcNDn4irBsoea5U8QdNljcp9n08+3wxTwjbagvgOJ
+	 GhVU2dMnpkRcME1r+EkIt7htKwbEtUTddqWZI5hnlxa6WIG2MyHS2ibyeKYaoq+65X8KP
+	 EwG0/Ht7y3KiSeaLGb4pnluarpMZkFcpegP6NKjdydGSqwhk/mZ9aMUqG2KIMNpuwxTZF
+	 P2bQRIREQQagjKiVUMYzQShdmIj+GZ6FJJ73PNx6s6cSSZQ9XRD9Or5bV6UwpSjztNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bW4MYN05;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FfyiA3NT;
+	arc=none smtp.remote-ip=115.124.28.99
+Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9E0606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA9E0606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A330B606A31D;
+	Wed, 16 Dec 2026 03:23:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A330B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bW4MYN05
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-949dc497896so200134085a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:19:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797391184; x=1797995984; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aB8OOcl5gxxdGtdykKfCbVCbeZKSUoc+4xVqG6nM8yc=;
-        b=bW4MYN05iNqYls8usI96bg85qPBv5TkyQ1pabScOH79fPUoZc+O5qQDaK2/aHKLXgs
-         RCbYtR+7dhHQHrOB8447z1SzsnYfdFfqdx8xJUkGsg55+LxEYScckI47r3Mll0toTPbv
-         CDFNiRBaD6/zQijl+eixDMgIJo9rORwAeqz+COk5FBGQwZhXv7Fesj5nFfC6VvAJJRIS
-         lcl8j+uMOoJDx9z9x2S/aTrtXgrbcaJ2Deu5GUduApb959FH+nYfC7IMeW2fUMUfr+Ld
-         dZBuolq8vKv70J4dIiKg93AdhuhSklXaEtaibCMLSYViXNztuMHca6NuFsAbKcTObdix
-         RU+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797391184; x=1797995984;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aB8OOcl5gxxdGtdykKfCbVCbeZKSUoc+4xVqG6nM8yc=;
-        b=ruWQSPdqFvHR2wtJTFziXPjBn8eYPwWocgqlHA7Rpy0Z9oNRiRqokfTrrerkWFxqNy
-         ACh8FdhaFDb8DuSLaEPXIfIMmF0qQnhwF0jTL8ShJeAXdQ2g7E9tRJP2JAjfq9s6bUQr
-         rC+GjyJPy/M4zv51s3Ln7kmNnJrd1rSWdZhl84j25ld88sOFGvbAvosnnXM6QHhy5ssf
-         /arjt940hOZKYV+dnoMGzyitGVgqL4AOls4U8csCj62Lh9/6gexXY0wAM5outQNqvXii
-         1Kk6s5tBbbkHcPKqoUcG8b52NKSPw9QFsPuc7/x9Ta0kCEFg6AHDd/vVDfnXWDhQ9oMB
-         Etig==
-X-Forwarded-Encrypted: i=1; AL+hErHohNGHgStCf41TCxWj3eprNe9VLhmpKR4wMevVgWBSqhrFg1gqetsfmUivRYVSysbW8jGUCN0XjocCesI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtUGV3oCofFwuawZSuvAkf2oVvN+S+2uar5qejMosYEr80+zpf
-	q4tT39ZSlr0n7MSFOvmUA2ieso45i0ML/lucWKPHPNYm5tu0VwYmOHT4577M58cSUuqYL5jfOKg
-	DCCGgEL271A==
-X-Received: from qkbg7.prod.google.com ([2002:a05:620a:a347:b0:94b:d007:5eb8])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1995:b0:949:7893:397d
- with SMTP id af79cd13be357-94d7fb64673mr142556085a.23.1797391183462; Tue, 15
- Dec 2026 19:19:43 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:19:42 -0500
-In-Reply-To: <20261209090759.1214-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FfyiA3NT
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797391428; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Yxwy6ho4l24w4u+UvWUg1NvGJaySg0BBqWQFhYLhj8Y=;
+	b=FfyiA3NTvxevkeI/UQNW5VbtmHcZlqCmvyuAll0WNvwMNFZw/11BgbKUWo9ehtk4z+rss5Bhti7E3NvnGIq/VZrcutUS+yVoN8Qb1LIeyIQHlb94h1z+1Te3RrJ78/tcwv15kVSlueYJeYPkoiQfl00nlIZs6MdACNBHc7RY458=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1537074|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_news_journal|0.0172383-0.000739397-0.982022;FP=3305605372590618448|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kOvSM.0_1797391426;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kOvSM.0_1797391426 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 11:23:47 +0800
+From: Weibin Liu <liuwb@xiaopeng.com>
+To: Mimi Zohar <zohar@linux.ibm.com>,
+	linux-integrity@vger.kernel.org
+Cc: Roberto Sassu <roberto.sassu@huaweicloud.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Zhu Guanglei <zhugl3@xiaopeng.com>,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: Re: [PATCH v4] ima: fix races when deleting measurement list records
+Date: Wed, 16 Dec 2026 11:23:46 +0800
+Message-ID: <20261216032346.289431-1-liuwb@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
+References: <20261113145610.1826692-1-liuwb@xiaopeng.com> <09e4d8ab77804ed42709f0c59778f988e450656a.camel@linux.ibm.com> <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com> <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,53 +66,13 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209090759.1214-1-chenaibing@cmss.chinamobile.com>
-Message-ID: <willemb.373cf8fe91856@google.com>
-Subject: Re: [PATCH net v9] net/rds: check the loopback address directly
-From: Willem de Bruijn <willemb@google.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>, 
-	Allison Henderson <achender@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Aibing Chen wrote:
-> __rds_conn_create() decides whether a connection is loopback by calling
-> rds_trans_get_preferred() with the destination address.  That runs from
-> the rdma_cm handler path, where cma_ib_req_handler() already holds
-> handler_mutex, so the check ends up locking the probe id's own
-> handler_mutex, a different instance of the lock class that is already
-> held, or takes rds_trans_sem under handler_mutex.  Lockdep reports these
-> as recursive and circular locking, but neither is a real deadlock since
-> the probe id is private.
+Hi Mimi,
 
-Since this is a false positive lockdep warning only and given the stable
-backport warning below the --- this is more suitable for net-next esp.
-this late in the cycle. Applying it there.
- 
-> All the decision needs is whether the destination is a local address, so
-> check that directly instead of probing every transport: compare against
-> the loopback network for IPv4-mapped addresses, inet_addr_type() for
-> IPv4 and ipv6_chk_addr() for IPv6.
-> 
-> This is the same answer rds_tcp_laddr_check() gives, without taking any
-> transport lock in the rdma_cm handler context.
-> 
-> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
-> Suggested-by: Allison Henderson <achender@kernel.org>
-> Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
-> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Allison Henderson <achender@kernel.org>
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-> ---
-> v9:
-> - describe the handler mutex accurately (the probe id has its own
->   instance of the same lock class; neither report is a real deadlock).
-> - update the helper comment and the loopback check comment.
-> - move the helper above the comment that documents __rds_conn_create().
-> - use ipv4_is_loopback() instead of casting the address.
-> ---
-> Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
-> can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
+thanks for cleaning this up. Your version says everything the original
+did in half the space, so please go with it.
+
+Thanks,
+Weibin
