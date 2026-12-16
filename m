@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440634;
-	b=N87ForktvRSMabczb5WNAcfN69Nyt6cqO5HcODb9pQGHl2w0Dkrp9V62jmUVPmtRecaD
-	 peTQkn9kJ64AYZ4Yv9boWMI2UCDQ3nnryJ831l6StgiQu/YUcdDIi4evuPiq16Y91mMJP
-	 oL4FABe1CqVq2eLSR/WW9rSTzXjDadGwxLdOtz5dfXGQ4s0cHlndyK7CnamwGqnH5IRcy
-	 zXv6A0EbME81IS0jTSko53O9i3Zj0PFPWlqEkboA9bvlRKSsr8ZSi1FP9JiQa9rFq8UAF
-	 P9OgRvVTBCHix6E7B+2VsXLe2HgCDBwxsIkmGxR/hCcSp4DEUseUnR6mfMBEnKdr7CQ==
+	t=1797440644;
+	b=DRunHQnduMiWLGxKxIzbjZ1xdY/HcyictbN/9yDx9DhZBdh0KGB+sNowhUNXL4ZXNseV
+	 4fB/1OAPOxvRFxLUhT2vYCME6A1ePsQhMkeWC5O6T3Tet7eIlT9jUBPV8ZsJVMxiytSUH
+	 endIaTmD5+hCahElGCbuCkWcWCSqkgFCJ1zgTukTOfC+Pd9J0NZrNV0N2AhaVDY5Y7+5p
+	 rpcJwJXC9MLZZYlR1LjWpseos7Rd8cbrPDKIkOLcdAuM+eQDAVIZM2tCcnSkbOTDTMxZj
+	 0dwFVrsUoYvcbfra9dlbTPJ7Dg7n9ymVRi2krK3DdmETfE6WRBSfdg9xfFtcDQx09UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440634;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
-	b=b6DMP8W7YeqnWGCBLuzCLbsC6oyxl4FKntne9hz9/yNqaIPk755hrkiABFf6GQqQwFeW
-	 jivSED81mGnNKd1NSeJji3KjV2uOxg3LGieJqFN5R4xKtBkarFKl7Z7vdgPNvSU6+7aQt
-	 I94pbIYvla2hB3P2kzmy9OouFc8ZEyuYCUbvy6Di75jlZLlzq92dsRhll01/FHWkRhPwv
-	 D2E7NL73TlGgghqxqSHWex4oPQu9Ht0e88TbitRXUHa5bJMq9ZNKHqmhZfbHluvMKx+Um
-	 T3EfnzY87m3Ccm66ckoPRPZEQFp9KMr2r4amUr9E79MRRHP3qFki4T7cWSz6IujS4aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440644;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=foBPgX3QkVX7EzLbKPPQuMmJ5GtKi6B9Tz/C0t3pwAc=;
+	b=EAUiZqRLe8eM1a8Do4FeolE31laRtb+jXWPlQtwyr6vyV/UJEsr4GoNB40g/5xtO4Bqt
+	 KyFSRLlqcFu1jtZvXXfjAk/TmMlti+5/ugz3V0AWShraGG2rq9RKor8gdnrqkbVj9royG
+	 4wc3j75ucip5uOtPs8pxHuQe7BFH5q7MAfllVSz7gQ1p2EOxO1HDRsvqZpb3/iwpF0EIP
+	 Ory5tpVwmyzRw85l9buCNlH1Yli7mrKNoC4QT+egkD1bRCK4KTO2kZOlnf3aiMxbVRrpg
+	 AFifKSnQA75/JaE20MxddL6IpYtIacA7CFvIh4sMkB47PflEo1KZoXG18WW0dutzRvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Yy9w5V;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="NF/65EGF";
+	arc=none smtp.remote-ip=91.218.175.125
+Received: from mta0.migadu.com (out-125.mta0.migadu.com [91.218.175.125])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F185606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:03:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F185606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D49606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:04:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D49606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Yy9w5V
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f47a86637fso13018645ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:03:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440633; x=1798045433; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
-        b=f5Yy9w5VidrmOipdcN0K8dIroq/YSGjlZgic7TORkaeNySjXBf5ckffJ607x4GUhzo
-         Jt9ob2DuQ2U1FGSf4Jh/7/NsFEju1VjijcTyDgrOVPlHFdu9qo3UaLwKXzUADDkVSg/p
-         ITD3cfONsDb0TrmQyFAJeDqo3fUAhZ1rxIkZDo/HqECOP3zqaRn6wR5fI8f+Y+aA4kSB
-         1W6Y/fGm0Itunk+AQ31Ye4EcJuNG8oq2FmJaBZyplaPK6o8XDgq3rdX2pC4yUDHgoTZP
-         b+enz6AEyUn4VmFQ6OETAyiSvk6nhCjlL1cHNJGqESCjx0mOuXIMGnffCRl6XfQAX0NR
-         w9kQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440633; x=1798045433;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
-        b=KQ5MegEN2bFHtxba8GTB8uRWVaMcsNsbP6x+GRFHQ+AKLqiruPtoJX5jtmtze3UPIl
-         EYFctM65Jt0DD++cEJXz7dOvGjdZlNASvyn6ja2vyBLXEYEMyX9Uxyvk6mdGxNG+9jrB
-         gfjgr4+7xyHiL3h/+Pr7lMVvEwe+oUUwfiauVdwbSRpswFRWgfn8/+uLXndb8SyXvoCL
-         yNmVikqqq5h3zA6wwftL5uaAWOMKZdRWgRKhlemKoiwJGQZzTk31Qck/SWLsIA2x3uTB
-         Ikyb1JqhYYUzTy3hgBT8RYD8EMGnpye1ESvy5mVdqlzpB3bPDnVcDyFBW6ve3FNN8rjy
-         9eQg==
-X-Forwarded-Encrypted: i=1; AL+hErFLOzn5YtncXAMCs0E9A4jsgNHiRRkZ0FCNOpfHTAdWjUukdoBKgMMwXMPTvS4c/OcvkDpherxjC4CdmgU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxzxMipoPuZM1eKNvBN3s7NZbmQFgSGgTBH7GsDJ5rh9CMgdN2
-	Uhw+m+eQP69YRSa1/qW04v46bKEHDntbj6Oe5bjAC1MbJ8QCJmxo6r+P
-X-Gm-Gg: AZFdTZdF5ifEadrY09KzBiUhd1FnokFAUBDa9kj9QeppEUjbIM6Kk+7jQhbcNzz5mta
-	9sEoGIM18KcFvWZfSLA8CDqEQiKkRJyvBj1x2Bo2dLAm2cU9VBsTg/4DoFnAkhlE8xkxhE0Unaa
-	YJ5+w6UhGp2ZhA/5WYhL+duA54zGGwz7lzGHFGTqhPkmbd338fzftYOA6RyzMJVkQ4p1bsTQNKf
-	yQDspMzeUQOmY7+8GSfxQ/JVe5cV5pfRGsGE9FZtnD5wBEWHm+59JJ/z4RNWMnfJAXLk/NF7zce
-	JMhgZdWIAzD4OalNS8TgvhpKa5AvyY+/v5HB5Ppbp+C+6wZ71boLw73pKoh4wW/nvwdCyaeZ4dV
-	smkX8hNYLxUkYt7l+wfzcjVHgvSRmzGddqSzY/t3dO+JfI8O15eQMqhsMoBq/mtu7QswbmTjFWu
-	hGcDKihWGpIrDCh8GCgon3bXt9B4U7dn+g6hvMcenBAw/aMNw7jqeQ50tATtn1KIhtEyFoTjhs1
-	Seuv2oeTmQFW4D873BKeKrmGZFu90KUrNm1u4eNNCF4b8kYto9a0CF9Fs1bAxG12kiZlUGBhyA2
-	IwWSydO5mtNjtHpIN0u+q8hvjNJC+x/nCBmK/t6OwTe7nBo=
-X-Received: by 2002:a17:903:3203:b0:2f0:2ff0:12c6 with SMTP id d9443c01a7336-2f51f635f32mr27885945ad.33.1797440633456;
-        Wed, 16 Dec 2026 09:03:53 -0800 (PST)
-Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf9fafsm51033545ad.70.2026.12.16.09.03.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:03:52 -0800 (PST)
-Date: Thu, 17 Dec 2026 01:03:41 +0800
-From: Jiayu Du <duge1256@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
-	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
-	srini@kernel.org
-Subject: Re: [RFC PATCH 2/3] thermal/drivers/spacemit/k3: Add temperature
- sensor support
-Message-ID: <efkrvkxggvernkvvmhn4ussj6iju55kgygxvnsp6ss24m77pah@4zwyxhhcsk75>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-3-duge1256@gmail.com>
- <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NF/65EGF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=x6MOwwerdHEBhMw9Ti2PiNtFvfmNv7u8SsCDwwEOKAk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797440642; v=1; x=1798045442;
+ b=NF/65EGF9ok57zAZfDv3TXfzfTscxp1mMMO9mcL32tTohyVteOIwDrMnRPyVcPn/kDLLD/d4
+ fU+zrHHnKp6VwLw+mFdTYAel89inVHaDviEce83v4v7pizNmypupbpW7w5lj1HOB+nin5dBa9Nb
+ WYybtuRC72a7ZffJavWvZBBg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 750eeaa1cd64d1db;
+	Wed, 16 Dec 2026 17:04:01 +0000
+X-Mizu-Trace-ID: 750eeaa1cd64d1db
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 09:04:00 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Vlastimil Babka <vbabka@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Meta kernel team <kernel-team@meta.com>, syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
+	Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in
+ __remove_mapping()
+Message-ID: <ayLEDoS37zHr3qJ6@linux.dev>
+References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+ <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,44 +72,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
 
-Hi Iker,
-
-On Sun, Dec 13, 2026 at 06:55:45PM +0100, Iker Pedrosa wrote:
-> On 4/12/26 15:23, Jiayu Du wrote:
-> > +static void k3_tsensor_init(struct k3_tsensor *ts, u8 trim)
-> > +{
-> > +	u32 val;
-> > +
-> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
-> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_CLR_REG);
+On Wed, Dec 16, 2026 at 08:37:33AM -0800, Yosry Ahmed wrote:
+> On Wed, Dec 16, 2026 at 7:45 AM Shakeel Butt <shakeel.butt@linux.dev> wrote:
+> >
+> > syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
+> > disabled, __remove_mapping() can free swap entries through
+> > __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> > zswap_invalidate(). When that drops the last reference to an old zswap
+> > pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
+> > warns because IRQs are disabled.
+> >
+> > __remove_mapping() takes the swap cluster lock with IRQs disabled when
+> > it removes a swap cache folio. The lock itself doesn't need this, as it
+> > is never taken from IRQ context. The only reason is __memcg1_swapout(),
+> > which requires its caller to disable IRQs.
+> >
+> > Only one part of __memcg1_swapout() needs IRQs disabled: the update of
+> > the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
+> > memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
+> > and the uncharge path can update the same counters from IRQ context.
+> > The rest of the function is safe with IRQs enabled.
+> >
+> > So disable IRQs around these updates inside __memcg1_swapout(), as
+> > memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
+> > replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
+> > where spin_lock_irq() does not disable IRQs, and
+> > VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
+> >
+> > Then take the swap cluster lock in __remove_mapping() without disabling
+> > IRQs, and drop the IRQ requirement from the comments of
+> > __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
+> > lock needs IRQs disabled. workingset_eviction() only does atomic
+> > updates, the swap cache stats use the IRQ-safe helpers, and
+> > swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
+> > enabled. Reclaim now removes a swap cache folio with IRQs enabled,
+> > apart from the cgroup v1 event counter update.
+> >
+> > VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
+> > CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
+> >
+> > Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize layer")
+> > Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> > Closes: https://syzkaller.appspot.com/bug?extid=8c0d16449ca24f4c9d82
+> > Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> > Tested-by: Masaharu Noguchi <nogunix@gmail.com>
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 > 
-> Writing all-ones to K3_TSENSOR_INT_EN_REG looks a bit ambiguous at first
-> glance, as it reads like enabling all 32 interrupt sources rather than
-> masking them.
+> LGTM, thanks:
 > 
-> Could you clarify the intended behaviour of this register, or perhaps
-> add a brief comment explaining its polarity? If the hardware behaviour
-> is not fully confirmed yet, it might also be worth checking alongside
-> CFG bits 25/26 with SpacemiT.
+> Reviewed-by: Yosry Ahmed <yosry@kernel.org>
 
-The intent is to mask all TSEN interrupts while polling. The
-downstream driver also writes 0xffffffff to INT_ENB [1].
-
-I've asked SpacemiT about the polarity and am waiting for a reply.
-
-Troy, could you or someone else at SpacemiT confirm on this thread
-whether writing a 1 masks the corresponding interrupt?
-
-[1] https://github.com/spacemit-com/linux-6.18/blob/7d17e358c660f1046eb1f27f26eea33955813afd/drivers/thermal/k3-thermal.c#L46-L48
-
-Thanks,
-Jiayu Du
+Thanks.
 
 > 
-> -- 
-> Best regards,
-> Iker Pedrosa
+> Aside: I also wonder if shmem_replace_folio() should be disabling IRQs
+> while locking the swap cluster.
+
+Yes, shmem_replace_folio don't need IRQ disabling and even
+__folio_migrate_mapping can be converted to not need IRQ disabling. Let's do
+this cleanup after 7.5-rc1.
