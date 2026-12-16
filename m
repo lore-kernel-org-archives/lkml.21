@@ -1,108 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414270;
-	b=gcWT7nJLfoKLvxd3prbPlk4JXMuDMm5btj2HK2/R3BNJ733HXiMV1KU2WSXnowqY0g7y
-	 s8Xy7EvHfFPhja244qvFLTAfm4IS935Yfew6v9z1fVCePpyJNuRYmFO9I39f5L4Qp2PZU
-	 Cej+L2EahNzPE4Vbnvw5DqbniK9eQvNwDMNjSK/3qxQnOmt5ZokYz+T6p8iPk250puEmN
-	 dkOyNLVpG7nSlBaKxco+xXReCkxBFUh0DSIGn2hMhuj8brloMwStWtih576Sw/fyotsMH
-	 KfKNUrbNaPb31PJvy+EtcIWWRIKEyi55w7Jc4JmRmaqo50H8uKdErljGD0WPssgEXbg==
+	t=1797414284;
+	b=BBe3bqxg3w9qJraobukWcvA9I5IZT2ysWDebupcH+YdjGXq6SzJ3wHvnw73+f8V4YJm0
+	 Zs+NGHQC2V37ZeBFJ7iVa/TyvGO8o45ay86UMKS1LiYuja4pEhmEKzDkIWh5SNo1gIKJs
+	 8Kxs725u0fNEkub+sgBVUpvAxVW0Bs3YIO6Gr08+5vfC2c2ELFuEmTKQ3VMM3VtijfHr1
+	 N25GyVowRRyy8PYHn7wJmQsZskykdpknnQbAMNAig5zt+TkTugTvHXHH5lyLpa7awt4rS
+	 iI5HtDnOzhTDXRxAtJOusDr4jEttGJl4JkswZdS4HLhZYC70tx2ljdRnjQ18XJL7Ahg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414270;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3X0p1kWJ/gwz3FkfjpnIauhxfBlSmrrboLdRDtdMzyk=;
-	b=ImIVsMPkfFTZmKzEf30wTgjzUPsUC9ET80J9Q8wD6D81J8IH0zRrdm1TkvsMuawvs8qk
-	 gqf0ME1DmGz+bdfg5kWPolBvOUWjgRR3nlB5tPt91ssQcVX+k9LEw8loEXzhuwDjKJx78
-	 4dK9wn8VfT+qlJMK9h2WCq+/MJ+07Fw8xasvyxwA3FjI4ZiT6wCBlyUNUbhjcktdH4e9Z
-	 H7ndCwhDNkn19DjwbkkGP1AgepkJm3/qC/tkwtxUA7XD9x6uf5otQkJ1to9gJZEF+JaF6
-	 mvEXXi7kKL0oa8CiPMr4rIYGO28nDwb8r+DToZJlzCR0wHeL3NlKD2d6gKnrvQecKvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414284;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1wwAns/EUQgq1TLaxrNRaI4ll52h8HJ9VuMIavV1lNQ=;
+	b=FKJXQXzI5HDUw5j5s0WJvnmMZO7/icJS/84LKhnGFSM9dr4jhKWmrZo/ZLTEVbkNZtd6
+	 4a2EB6wl8c5v1+M8S64kwBu0bviQB1G/kHffxiB5mBaUEUAoqvXeI+2/bCCyFLazqgc1f
+	 K4CYIMrBt/DKV2u0Pf/hZDkvHEWGE3N2vLh4JEaf2KnjtVf0RlMNzjaqACMCnB5quHE3b
+	 LkJZ/Q/Tb3XXQ0OfCDxBzFnS7e07l1dVaoUKXht0Bka+IdRGrQKzArKFavFKjrMrHKZfG
+	 oiU0eoorz/U4+4Lv2V7SbiNdyH/SVTz3yX9wjbLSCB/QLu1OVSeruskHkef7Nj1+i6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPLQQdTx;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4g1GYkb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E2C606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E2C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E23E606A329;
+	Wed, 16 Dec 2026 09:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPLQQdTx
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0621eec70so15807565ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:44:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797414270; x=1798019070; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3X0p1kWJ/gwz3FkfjpnIauhxfBlSmrrboLdRDtdMzyk=;
-        b=xPLQQdTxqmIvR3J0COrjC+dp6lwzwxI1G93736UrxOT+p3lQ3tYG8yVafP6GjhCvQY
-         ergatz9fqHhlxHKGBlVDmhjas/cwXZWcDtDPFI7r6YyNTKdmOdSf8p6K2TtpLErfw2eU
-         MVEYHKcbpFszhanDF5yEDWgCwNKBl6OoBoCatBIaZZuu0ksFD8Vvgcd8A1IS3r362jwq
-         3+xEDqqp+UcshdUCw5oGfj/f/23r/uNwJGw9W8iigqEcVbZshVjjGkZjSj12ROgagpkn
-         04nOj+vJ+oS5cYnLigymBcaxfg+xJQ+gIm3kaEe9BZqJ+Eg3Iba88a/JlYZMWedTZeWP
-         x4qQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414270; x=1798019070;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3X0p1kWJ/gwz3FkfjpnIauhxfBlSmrrboLdRDtdMzyk=;
-        b=rH6gZ/D1ZkvavTBoiUKu/AvYm6/wADOi5PtYQnh7uKchtAoPMSmVLxW4eVmXFKzMq3
-         R2jw1ZWy147zLpKXT7ICdM3g+tABww/x3c3O/gOIsru2ZAbBINLu4tMDkDf0oXL4pMnh
-         Y5Ym5I//Kcv/hNcYFP/D5yxPhm0acA3t1k/GfAIx9u8zZYyfuroUMuItJ97Wn5cG6baO
-         gGm/IbZ1PuFtUB5VcbR+VnqUyMCu3d3r3QIIeUalBwrfl2cBwi8ci3YP+EJrAC4wWvKt
-         qP7AzywCIKZ0Qh/Anr5XUI9rbaya0d90K6VZC5urdJK9lgMOZlm6CWxFU7js4oL4Z5dP
-         UyCw==
-X-Forwarded-Encrypted: i=1; AL+hErFHQd+t2ukjQOHPEu1Mw77eYoLmv99aahIUmPpyb6XuQ8Zgo9JTkRTsnH9iXeYTocrTdQ2kQvsYQ8/V778=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+vdXFSQ5UFyWJSwP/569W3RJOjicdisZG+nhP9lZIPZueuMRv
-	tL0gI3RSD+xw/xzXoPJT9mL2Fj/fO8V4AtKeo4HQPvBsgi1DI7HUeewN
-X-Gm-Gg: AZFdTZcK/60Zf8oksRNsKOVbpS5dvt7Td4OVsehdjdnalAdctmXMW3s8LRi3gutyX2k
-	ZIpxBUfXp05Rrioq22galiNvF8260+7mBVdHnH8313WGdPWTtPqxD0h0k+jqEEhS+405R4hf/Z7
-	F0edh/rGy7ZahgPDCXflOxQZow7OE4fep2brBjduWF/WPyw1Ysjg6z/8spaY02R7ikcI+FLMsrr
-	aQJe0nhGehZWTVulewTayuSOOngqG6ePom9YnHC6f8UCBTB17izznxeRRSD3UnBNj6/xJWz1IXT
-	9OEMD1xO5ttI99+Oyja9ZEl8qD38oIQFtA6HVL5FPGxGMjeAhCw4NwE+94IRaEiG+eWCXcgKsa8
-	CR48gq7fkD4UliR6Va6NFqroBxkeLLGYR7kYe2fc7aSRqFymXPC2/jiWxPrmJW6AAOr5xOwe7m6
-	f5hNX0HuGCbWatbXZS5FNO6UFLj8HJlHVz0M+my2zHyw7xHZ4m9+xBfWqNypmXqg+2z5PUpWoGe
-	MhafHki4ehlQlJZAA5Dae4tj/Z5N0cQ8aDfMD0PMcksdpH/rIl0wv0GhufsHAGV0B2BUvwMMYta
-	ry70KxI9Jref0ZLBmLurA12p1UDKIaHCaqzO0mml8pqyJlwm6UdgVG8BtRmhWA==
-X-Received: by 2002:a17:903:37cc:b0:2ee:1f51:32ea with SMTP id d9443c01a7336-2f51ff750a7mr17346625ad.25.1797414269602;
-        Wed, 16 Dec 2026 01:44:29 -0800 (PST)
-Received: from shan-YTG-XXX.. ([209.33.166.175])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9b4bbsm42539625ad.44.2026.12.16.01.44.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:44:29 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Cristian Birsan <cristian.birsan@microchip.com>,
-	Joshua Henderson <joshua.henderson@microchip.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	Andrei Pistirica <andrei.pistirica@microchip.com>,
-	Alan Cox <alan@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v3 1/3] irqchip/irq-pic32-evic: Set IRQCHIP_EOI_THREADED for level IRQs
-Date: Wed, 16 Dec 2026 17:43:50 +0800
-Message-ID: <20261216094352.137749-2-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216094352.137749-1-shanshanzhang711@gmail.com>
-References: <20261216094352.137749-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4g1GYkb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D48DC1F00936;
+	Wed, 16 Dec 2026 09:44:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797414283;
+	bh=1wwAns/EUQgq1TLaxrNRaI4ll52h8HJ9VuMIavV1lNQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=e4g1GYkbebGrfqLhkTXJIo3kt+0Orn99rsSSmlRrCZqec9aQGUa5IbeH4XlaQGoo+
+	 HtZ2VfC6cENXD1pKRyX7i8535SGVbkBYMqnfi0uDbuqInIR39QIhEr0rlPupcby9bU
+	 K3kjOafnxD8yXuKoSe/FsyqxNCPoapCVDx45ONTi11FdbBL2+H1TGepuUVyLMS3QtX
+	 hp5B/0Ow5ycc7ujtC5Vu8ITKGH7eQDWcRgdOO4ZoEerUtd34mb5GFKm3uhecznk+b4
+	 IIj8uJfGhH6FW07N763nbl4g8Gish/NPzUZrERDmK40s4WG4wE83pRMjAZv1q186bI
+	 I3WzZNtHbRVZA==
+Subject: Re: [PATCH net-next V5 2/5] net/mlx5: nodnic: Implement data path
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, cjubran@nvidia.com, gal@nvidia.com,
+ linux-kernel@vger.kernel.org, shshitrit@nvidia.com, horms@kernel.org,
+ mbloch@nvidia.com, saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com
+Date: Wed, 16 Dec 2026 09:44:42 +0000
+Message-ID: <179741428238.3136.12859882341126375529@kernel.org>
+In-Reply-To: <20261214094222.264902-3-tariqt@nvidia.com>
+References: <20261214094222.264902-3-tariqt@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,53 +64,857 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-PIC32 EVIC level/persistent interrupts require the peripheral condition
-to be cleared before the IFS bit can be acked.  The ->irq_eoi callback
-writes IFSCLR for that purpose.
+Thank you for your contribution! Sashiko AI review found 10 potential
+issue(s) to consider.
 
-When such an interrupt is handled by a threaded handler,
-handle_fasteoi_irq() masks the interrupt and wakes the thread.  Without
-IRQCHIP_EOI_THREADED, cond_unmask_eoi_irq() calls ->irq_eoi before the
-threaded handler has cleared the peripheral condition.  Unmasking the
-interrupt after the thread completes can therefore retrigger the same
-level interrupt.
+Critical: 0 · High: 0 · Medium: 7 · Low: 3
 
-Set IRQCHIP_EOI_THREADED so ->irq_eoi is deferred to
-unmask_threaded_irq() and is issued after the threaded handler has
-completed.  Non-threaded handlers still get the same immediate EOI via
-handle_fasteoi_irq().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This is a prerequisite for threading the persistent RX/TX interrupts of
-the PIC32 UART driver.
+- [Medium] Error CQEs are only logged.
+- [Medium] mlx5_nodnic_handle_recv_cqe() (rx.c:131-151) reads byte_count
+  from cqe->byte_cnt and passes it unchecked to…
+- [Medium] If mlx5_nodnic_quiesce_port() cannot disable the port, it only
+  calls pci_clear_master() (en_cfg.c:747-754).
+- [Medium] net/mlx5: nodnic: unsynchronized CQ arming race in
+  activate_queues()
+- [Medium] net/mlx5: nodnic: full-page RX buffers bloat memory and
+  truesize on 64K pages
+- [Medium] net/mlx5: nodnic: head-of-line RX CQE stalls TX reclaim during
+  netpoll
+- [Medium] net/mlx5: nodnic: unchecked rq->pages[ci] and wqe_counter in
+  RX CQE handling
+- [Low] The commit message only covers the TX/RX/NAPI data path and
+  wiring up ndo_start_xmit/ndo_features_check.
+- [Low] net/mlx5: nodnic: duplicate dma_wmb() on TX path in
+  mlx5_nodnic_xmit()
+- [Low] net/mlx5: nodnic: missing skb_tx_timestamp() call in
+  mlx5_nodnic_xmit()
 
-Fixes: aaa8666ada78 ("IRQCHIP: irq-pic32-evic: Add support for PIC32 interrupt controller")
-Link: https://lore.kernel.org/all/sashiko-outbox-266387@kernel.org/
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Changes in v2:
-- New prerequisite patch: set IRQCHIP_EOI_THREADED on the EVIC level
-  chip so a threaded handler completes before the level interrupt is
-  acked and unmasked (Sashiko).
+--
 
- drivers/irqchip/irq-pic32-evic.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+net/mlx5: nodnic: Implement data path
 
-diff --git a/drivers/irqchip/irq-pic32-evic.c b/drivers/irqchip/irq-pic32-evic.c
-index 3c48288c9e6c..01a18e57d555 100644
---- a/drivers/irqchip/irq-pic32-evic.c
-+++ b/drivers/irqchip/irq-pic32-evic.c
-@@ -280,7 +280,8 @@ static int __init pic32_of_init(struct device_node *node,
- 		gc->chip_types[0].chip.irq_eoi		= irq_gc_ack_set_bit;
- 		gc->chip_types[0].chip.irq_mask		= irq_gc_mask_clr_bit;
- 		gc->chip_types[0].chip.irq_unmask	= irq_gc_mask_set_bit;
--		gc->chip_types[0].chip.flags		= IRQCHIP_SKIP_SET_WAKE;
-+		gc->chip_types[0].chip.flags		= IRQCHIP_EOI_THREADED |
-+							  IRQCHIP_SKIP_SET_WAKE;
- 
- 		/* Edge interrupts */
- 		gc->chip_types[1].type			= IRQ_TYPE_EDGE_BOTH;
+This commit adds the TX and RX data paths for the mlx5_nodnic driver. It
+covers WQE posting, page pool backed receive buffers and a shared CQ
+serviced by NAPI. It also wires up ndo_start_xmit and ndo_features_check
+and enables TX/RX checksum offload.
+
+> Implement NAPI polling and CQE dispatch for TX and RX completions,
+> including RX WQE reposting and CQ re-arming.
+> Wire up ndo_start_xmit and ndo_features_check, and enable TX/RX
+> checksum offload support.
+
+[Severity: Low]
+This isn't a bug, but the commit message only describes the data path.
+The patch also changes the open/stop lifecycle and the PCI state
+handling:
+
+  - ndo_open now calls mlx5_nodnic_enable_port() through
+    mlx5_nodnic_activate_queues(). That sets data/event_msix_en,
+    network_en and dma_en and calls pci_set_master(). In the parent
+    commit, mlx5_nodnic_enable_port() and mlx5_nodnic_disable_port()
+    had no callers.
+
+  - ndo_open now requests a data MSI-X IRQ.
+
+  - ndo_stop now disables the port through mlx5_nodnic_quiesce_port().
+    If the VSC acquire or the disable fails, that function falls back
+    to pci_clear_master().
+
+  - mlx5_nodnic_disable_port() now returns int instead of void.
+
+Could the commit message mention these changes?
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+> new file mode 100644
+> index 0000000000000..edb30a1b80b50
+> --- /dev/null
+> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+
+[ ... ]
+
+> +static void mlx5_nodnic_handle_err_cqe(struct mlx5_nodnic_cq *cq,
+> +				       struct mlx5_cqe64 *cqe64,
+> +				       int napi_budget)
+> +{
+
+[ ... ]
+
+> +	if (opcode == OPCODE_CQ_SEND_ERR) {
+> +		struct mlx5_nodnic_sq *sq = &priv->sq;
+> +		u16 sq_pi = mlx5_nodnic_sq_get_pi(sq, wqe_counter);
+> +
+> +		mlx5_nodnic_complete_send_wqe(sq, &sq->wqe_info[sq_pi],
+> +					      napi_budget);
+> +	} else {
+> +		struct mlx5_nodnic_rq *rq = &priv->rq;
+> +		u16 ci = wqe_counter & (rq->ring.num_entries - 1);
+> +
+> +		mlx5_nodnic_release_rx_wqe(rq, ci);
+> +	}
+> +}
+
+[Severity: Medium]
+What happens to the SQ or RQ after an error CQE? This code logs the
+error, releases the one WQE named by wqe_counter and then carries on as
+normal.
+
+Nothing marks the queue as failed, stops the txq, resets the port or
+schedules recovery. There is also no ndo_tx_timeout in
+mlx5_nodnic_netdev_ops.
+
+The driver uses mlx5 CQE semantics, including the MLX5_CQE_SYNDROME_*
+values and WR_FLUSH_ERR. On mlx5 hardware, syndromes such as
+LOCAL_QP_OP_ERR, LOCAL_PROT_ERR and WR_FLUSH_ERR mean the queue is in the
+error state. mlx5e queues SQ/RQ recovery for them through
+cqe_syndrome_needs_recover().
+
+If NODNIC queues behave the same way, the RX side goes through this
+path on every poll:
+
+mlx5_nodnic_napi_poll()
+    mlx5_nodnic_handle_cqe()
+        mlx5_nodnic_handle_err_cqe()
+            mlx5_nodnic_release_rx_wqe()   /* rq->cc++ */
+    mlx5_nodnic_rq_post_wqes()             /* reposts into errored RQ */
+
+Could the errored RQ flush each reposted WQE right away? NAPI would then
+keep returning budget and spin in softirq while printing rate-limited
+errors. If the firmware doesn't flush reposted WQEs, RX would stall
+instead.
+
+On TX, mlx5_nodnic_xmit() keeps posting WQEs and ringing the BlueFlame
+doorbell on the errored SQ. Would every packet then complete with a
+flush error and be dropped silently?
+
+If no flush CQEs arrive, would the SQ fill up and the txq stay stopped,
+with no ndo_tx_timeout to recover it?
+
+As far as I can tell, only ifdown/ifup recovers. The later patches in
+the series (statistics, ethtool drvinfo, health polling) don't add
+queue error recovery, and the health poller only watches firmware
+health.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
+> index a4634c069049a..9a89d04efa4e8 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
+
+[ ... ]
+
+> +/* If the port can't be disabled, stop the device from mastering the bus,
+> + * so it can't DMA into the buffers that are about to be freed.
+> + * Bus mastering is restored on the next open.
+> + */
+> +static void mlx5_nodnic_quiesce_port(struct mlx5_nodnic_core_dev *dev)
+> +{
+> +	int err;
+> +
+> +	err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
+> +	if (!err) {
+> +		err = mlx5_nodnic_disable_port(dev);
+> +		mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
+> +	}
+> +
+> +	if (err)
+> +		pci_clear_master(dev->pdev);
+> +}
+
+[Severity: Medium]
+If the disable fails here, is the port left active while its buffers
+are freed?
+
+This can happen if the VSC acquire fails, for example with -EBUSY from
+mlx5_nodnic_vsc_gw_lock() after VSC_MAX_RETRIES when another agent holds
+the semaphore. It can also happen if the disable read or write fails.
+
+In that case network_en, dma_en and data/event_msix_en stay set and only
+bus mastering is cleared. Close then frees the rings, DBRs, working
+buffer and RX pages.
+
+On the next ndo_open, the order is:
+
+mlx5_nodnic_open_locked()
+    mlx5_nodnic_open_queues()        /* reprograms ring/DBR/CQ/working
+                                        buffer addresses, port active */
+    mlx5_nodnic_activate_queues()
+        mlx5_nodnic_enable_port()    /* first write deactivates port,
+                                        then pci_set_master(), dma_en=1 */
+
+mlx5_nodnic_disable_port() notes that some port fields can't be changed
+while the port is active. Suppose the firmware ignores, or only partly
+applies, the address writes made in this state.
+
+Could the device then resume DMA into the previous session's buffers
+once pci_set_master() runs? Those buffers were already released with
+dma_free_coherent() and page_pool_destroy().
+
+The updated comment in mlx5_nodnic_enable_port() covers clearing a stale
+dma_en. It doesn't cover the queue reprogramming that happens before
+that.
+
+Would clearing network_en and dma_en before mlx5_nodnic_open_queues()
+close this window?
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+> new file mode 100644
+> index 0000000000000..7736a1f24ea5b
+> --- /dev/null
+> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+
+[ ... ]
+
+> +void mlx5_nodnic_handle_recv_cqe(struct mlx5_nodnic_cq *cq,
+> +				 struct mlx5_cqe64 *cqe)
+> +{
+> +	struct mlx5_nodnic_priv *priv = container_of(cq,
+> +						     struct mlx5_nodnic_priv,
+> +						     cq);
+> +	u32 byte_count = be32_to_cpu(cqe->byte_cnt);
+
+[ ... ]
+
+> +	page_pool_dma_sync_for_cpu(rq->page_pool, page, 0, byte_count);
+> +
+> +	skb = napi_build_skb(page_address(page), PAGE_SIZE);
+> +	if (unlikely(!skb))
+> +		goto err_recycle;
+> +
+> +	skb_mark_for_recycle(skb);
+> +	rq->pages[ci] = NULL;
+> +
+> +	skb_reserve(skb, MLX5_NODNIC_SKB_HEADROOM_BYTES);
+> +	skb_put(skb, byte_count);
+> +	skb->protocol = eth_type_trans(skb, priv->netdev);
+
+[Severity: Medium]
+What happens if a CQE's wqe_counter doesn't name a posted WQE?
+
+ci comes straight from the CQE and indexes rq->pages[] unchecked. Some
+slots are legitimately NULL:
+
+  - Consumed slots are set to NULL here and in
+    mlx5_nodnic_release_rx_wqe().
+
+  - A slot whose refill failed in mlx5_nodnic_rq_post_one() also
+    stays NULL.
+
+A duplicate, stale or malformed wqe_counter would pass a NULL page to
+page_pool_dma_sync_for_cpu() and page_address(). On the error path
+through mlx5_nodnic_handle_err_cqe(), it would reach
+page_pool_put_full_page() instead.
+
+Both paths also do rq->cc++ without comparing wqe_counter with
+rq->cc:
+
+  - If rq->cc moves past rq->pc, (u16)(rq->pc - rq->cc) wraps. avail
+    in mlx5_nodnic_rq_post_wqes() then underflows to almost 4G, so
+    NAPI spins in the refill loop.
+
+  - If completions come back out of order, the slot at rq->pc can
+    still hold a page that hasn't completed yet.
+    mlx5_nodnic_rq_post_one() sees a non-NULL rq->pages[pi] and posts
+    the same page into a second WQE, so it gets freed twice once both
+    completions arrive.
+
+With conforming firmware none of this happens, since every slot in
+[rq->cc, rq->pc) holds a page.
+
+Does the device guarantee in-order RQ completions? If so, could the
+handlers check wqe_counter against rq->cc? Or could they at least drop
+the CQE with a rate-limited warning when rq->pages[ci] is NULL?
+
+[Severity: Medium]
+Is a whole page per RX WQE intended here?
+
+The page pool is created with .order = 0 and
+.max_len = MLX5_NODNIC_HW_MTU. mlx5_nodnic_rq_alloc_pages() and
+mlx5_nodnic_rq_post_one() use one full page per WQE, and the skb is
+built here with a frag_size of PAGE_SIZE.
+
+On 4K page kernels that is about 2x overhead for a 1522 byte frame.
+
+On 64K page kernels it is much worse. BlueField-4 hosts commonly run
+ARM64 with CONFIG_ARM64_64K_PAGES. There each RX slot pins 64K of DMA
+mapped memory, so a 1024 entry ring pins 64 MiB. Every received packet
+is also charged roughly 66K of truesize, whatever its length.
+
+The truesize inflation hurts socket accounting as well:
+
+  - TCP's scaling_ratio collapses to a few percent. That clamps the
+    window and pushes the receive queue into tcp_prune_queue() and
+    tcp_collapse().
+
+  - A UDP socket with the default rcvbuf would start dropping after
+    about three queued frames.
+
+Would page_pool_dev_alloc_frag() or page_pool_dev_alloc() work here?
+The buffer would be sized for MLX5_NODNIC_SKB_HEADROOM_BYTES +
+MLX5_NODNIC_HW_MTU plus SKB_DATA_ALIGN(sizeof(struct skb_shared_info)),
+with a matching frag_size passed to napi_build_skb().
+
+[Severity: Medium]
+Should byte_count be validated before it reaches skb_put()? It comes
+straight from cqe->byte_cnt and goes to page_pool_dma_sync_for_cpu(),
+skb_put() and eth_type_trans() unchecked.
+
+It is never compared with MLX5_NODNIC_HW_MTU (1522), which is the size
+mlx5_nodnic_rq_post_one() posts in wqe->byte_count. It is not compared
+with ETH_HLEN either.
+
+The skb is built with napi_build_skb(..., PAGE_SIZE) and then reserves
+NET_SKB_PAD + NET_IP_ALIGN, so the tailroom on 4K pages is about 3.7KB:
+
+  - If byte_count is larger than the tailroom, skb_put() calls
+    skb_over_panic().
+
+  - If byte_count is between 1522 and the tailroom, bytes the device
+    never wrote are passed up the stack. These are stale contents of
+    recycled page pool pages from earlier packets, and they can be seen
+    through AF_PACKET or by the application.
+
+  - If byte_count is below ETH_HLEN, a runt frame is passed to
+    eth_type_trans().
+
+mlx5e drops these packets in its MPWRQ and XSK paths when
+cqe_bcnt > rq->hw_mtu.
+
+Would it make sense to drop the packet and recycle the page when
+byte_count > MLX5_NODNIC_HW_MTU or byte_count < ETH_HLEN?
+
+[ ... ]
+
+> @@ -581,6 +651,153 @@ void mlx5_nodnic_refresh_carrier(struct mlx5_nodnic_priv *priv)
+>  	mutex_unlock(&priv->state_lock);
+>  }
+>  
+> +static int mlx5_nodnic_activate_rq(struct mlx5_nodnic_core_dev *dev)
+> +{
+> +	struct mlx5_nodnic_priv *priv = dev->priv;
+> +	struct net_device *netdev = priv->netdev;
+> +	struct mlx5_nodnic_rq *rq = &priv->rq;
+> +	struct page_pool_params pp_params = {
+> +		.flags    = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV,
+> +		.order    = 0,
+> +		.pool_size = rq->ring.num_entries,
+> +		.nid      = dev_to_node(dev->device),
+> +		.dev      = dev->device,
+> +		.napi     = &priv->cq.napi,
+> +		.netdev   = netdev,
+> +		.dma_dir  = DMA_FROM_DEVICE,
+> +		.offset   = MLX5_NODNIC_SKB_HEADROOM_BYTES,
+> +		.max_len  = MLX5_NODNIC_HW_MTU,
+> +	};
+> +	int err;
+> +
+> +	rq->page_pool = page_pool_create(&pp_params);
+> +	if (IS_ERR(rq->page_pool)) {
+> +		err = PTR_ERR(rq->page_pool);
+> +		return err;
+> +	}
+> +
+> +	err = mlx5_nodnic_rq_alloc_pages(rq);
+> +	if (err) {
+> +		netdev_err(netdev, "failed to alloc RX pages, err=%d\n", err);
+> +		goto err_destroy_page_pool;
+> +	}
+> +
+> +	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_RX, &priv->cq.napi);
+> +
+> +	return 0;
+> +
+> +err_destroy_page_pool:
+> +	page_pool_destroy(rq->page_pool);
+> +
+> +	return err;
+> +}
+> +
+> +static void mlx5_nodnic_deactivate_rq(struct mlx5_nodnic_core_dev *dev)
+> +{
+> +	struct net_device *netdev = dev->priv->netdev;
+> +	struct mlx5_nodnic_rq *rq = &dev->priv->rq;
+> +
+> +	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
+> +
+> +	mlx5_nodnic_rq_free_pages(rq);
+> +	page_pool_destroy(rq->page_pool);
+> +}
+> +
+> +static void mlx5_nodnic_tx_disable_queue(struct netdev_queue *txq)
+> +{
+> +	__netif_tx_lock_bh(txq);
+> +	netif_tx_stop_queue(txq);
+> +	__netif_tx_unlock_bh(txq);
+> +}
+> +
+> +static void mlx5_nodnic_activate_sq(struct mlx5_nodnic_core_dev *dev)
+> +{
+> +	struct mlx5_nodnic_priv *priv = dev->priv;
+> +	struct mlx5_nodnic_sq *sq = &priv->sq;
+> +
+> +	sq->txq = netdev_get_tx_queue(priv->netdev, 0);
+> +	netdev_tx_reset_queue(sq->txq);
+> +	netif_tx_start_queue(sq->txq);
+> +	netif_queue_set_napi(sq->netdev, 0, NETDEV_QUEUE_TYPE_TX,
+> +			     &priv->cq.napi);
+> +}
+> +
+> +static void mlx5_nodnic_deactivate_sq(struct mlx5_nodnic_sq *sq)
+> +{
+> +	netif_queue_set_napi(sq->netdev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
+> +	mlx5_nodnic_tx_disable_queue(sq->txq);
+> +}
+> +
+> +static void mlx5_nodnic_init_cqes_ownership(struct mlx5_nodnic_cq *cq)
+> +{
+> +	struct mlx5_cqe64 *cqes = cq->ring.wq;
+> +
+> +	for (u32 i = 0; i < cq->num_entries; i++)
+> +		cqes[i].op_own = 0xf1;
+> +}
+> +
+> +/* If the port can't be disabled, stop the device from mastering the bus,
+> + * so it can't DMA into the buffers that are about to be freed.
+> + * Bus mastering is restored on the next open.
+> + */
+> +static void mlx5_nodnic_quiesce_port(struct mlx5_nodnic_core_dev *dev)
+> +{
+> +	int err;
+> +
+> +	err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
+> +	if (!err) {
+> +		err = mlx5_nodnic_disable_port(dev);
+> +		mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
+> +	}
+> +
+> +	if (err)
+> +		pci_clear_master(dev->pdev);
+> +}
+> +
+> +static int mlx5_nodnic_activate_queues(struct mlx5_nodnic_core_dev *dev)
+> +{
+> +	struct mlx5_nodnic_cq *cq = &dev->priv->cq;
+> +	int err;
+> +
+> +	mlx5_nodnic_init_cqes_ownership(cq);
+> +
+> +	err = mlx5_nodnic_activate_rq(dev);
+> +	if (err)
+> +		return err;
+> +
+> +	err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
+> +	if (err)
+> +		goto err_rq;
+> +
+> +	err = mlx5_nodnic_enable_port(dev);
+> +	mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
+> +	if (err)
+> +		goto err_port;
+> +
+> +	mlx5_nodnic_activate_sq(dev);
+> +
+> +	napi_enable_locked(&cq->napi);
+> +	mlx5_nodnic_arm_cq(cq);
+> +	napi_schedule(&cq->napi);
+> +
+> +	return 0;
+> +
+> +err_port:
+> +	mlx5_nodnic_quiesce_port(dev);
+> +err_rq:
+> +	mlx5_nodnic_deactivate_rq(dev);
+> +
+> +	return err;
+> +}
+> +
+> +static void mlx5_nodnic_deactivate_queues(struct mlx5_nodnic_core_dev *dev)
+> +{
+> +	napi_disable_locked(&dev->priv->cq.napi);
+> +	mlx5_nodnic_deactivate_sq(&dev->priv->sq);
+> +	mlx5_nodnic_quiesce_port(dev);
+> +	mlx5_nodnic_deactivate_rq(dev);
+> +}
+> +
+>  int mlx5_nodnic_enable_port(struct mlx5_nodnic_core_dev *dev)
+>  {
+>  	struct mlx5_nodnic_vsc_ctx *vsc_ctx = dev->vsc_ctx;
+
+[Severity: Medium]
+Is there a race between this arm and the one at the end of
+mlx5_nodnic_napi_poll()?
+
+cq->arm_sn, cq->cc, cq->dbr.db[1] and the MLX5_CQ_DOORBELL write are
+all done without locking. That relies on the CQ staying disarmed while
+NAPI owns it, with exactly one re-arm after napi_complete_done().
+
+Here the CQ is armed from process context after napi_enable_locked().
+The napi_schedule() that follows runs a first poll, which also arms it
+on completion. So the CQ is armed while that first poll is still
+running.
+
+For example:
+
+  - The first poll posts RX WQEs while the CQ is armed and the SQ is
+    already active.
+
+  - A completion arrives, and mlx5_nodnic_cq_irq_handler() fires on
+    another CPU for the arm done in mlx5_nodnic_activate_queues().
+
+  - The first poll calls napi_complete_done(), which clears
+    NAPI_STATE_SCHED, and then enters mlx5_nodnic_arm_cq().
+
+  - The IRQ handler does cq->arm_sn++ and napi_schedule_irqoff(). The
+    second poll consumes the CQE and arms with sn=1, ci=1.
+
+  - The first poll then writes its stale sn=0, ci=0 into dbr.db[1] and
+    the doorbell.
+
+Could the stale arm violate the arm sequence number protocol and lose
+the next completion event, leaving RX and TX stalled?
+
+A busy polling socket could hit the same race. Because
+netif_napi_add_config_locked() keeps the napi_id across close and
+reopen, mlx5_nodnic_napi_poll() can run on another CPU as soon as
+napi_enable_locked() returns. That poll can then arm concurrently with
+this mlx5_nodnic_arm_cq() call.
+
+On 32-bit, mlx5_write64() is two __raw_writel() stores, so two
+concurrent arms can also interleave on MLX5_CQ_DOORBELL.
+
+Would it be enough to drop this mlx5_nodnic_arm_cq() call and let the
+napi_schedule() right after it do the initial arm via
+napi_complete_done()?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
+> --- /dev/null
+> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
+> @@ -0,0 +1,252 @@
+> +// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
+> +// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+> +
+> +#include <linux/dma-mapping.h>
+> +#include <linux/errno.h>
+> +#include <linux/kernel.h>
+> +#include <linux/mlx5/doorbell.h>
+> +#include <linux/net.h>
+> +#include <linux/netdevice.h>
+> +#include <linux/skbuff.h>
+> +#include <linux/types.h>
+> +#include <net/netdev_queues.h>
+> +
+> +#include "en.h"
+> +#include "nodnic.h"
+> +#include "tx.h"
+> +
+> +#define MLX5_NODNIC_OPCODE_SEND		0x0a
+> +#define MLX5_NODNIC_DS_COUNT		3
+> +#define MLX5_NODNIC_CE_ALWAYS		0x2
+> +#define MLX5_NODNIC_SQ_STOP_ROOM	1
+> +
+> +static void mlx5_nodnic_tx_build_wqe_eseg(struct sk_buff *skb,
+> +					  struct mlx5_nodnic_wqe_eth_seg *eseg)
+> +{
+> +	u8 flags = 0;
+> +
+> +	if (likely(skb->ip_summed == CHECKSUM_PARTIAL))
+> +		flags |= MLX5_NODNIC_ETH_WQE_L3_CSUM |
+> +			 MLX5_NODNIC_ETH_WQE_L4_CSUM;
+> +
+> +	eseg->cs_flags_mss = cpu_to_be32((u32)flags << 24);
+> +	eseg->inline_hdr_sz = 0;
+> +}
+> +
+> +static void
+> +mlx5_nodnic_tx_build_wqe_ctrl(struct mlx5_nodnic_sq *sq,
+> +			      struct mlx5_nodnic_wqe_ctrl_seg *ctrl)
+> +{
+> +	ctrl->opmod_idx_opcode = cpu_to_be32((sq->pc << 8) |
+> +				 MLX5_NODNIC_OPCODE_SEND);
+> +	ctrl->qpn_ds = cpu_to_be32((sq->ring.qn << 8) | MLX5_NODNIC_DS_COUNT);
+> +	ctrl->fm_ce_se = cpu_to_be32(MLX5_NODNIC_CE_ALWAYS << 2);
+> +	ctrl->general_id = 0;
+> +}
+> +
+> +static void mlx5_nodnic_tx_fill_wqe_info(struct mlx5_nodnic_sq *sq,
+> +					 struct sk_buff *skb,
+> +					 dma_addr_t dma_addr)
+> +{
+> +	u16 pi = mlx5_nodnic_sq_get_pi(sq, sq->pc);
+> +
+> +	sq->wqe_info[pi].skb = skb;
+> +	sq->wqe_info[pi].num_bytes = skb->len;
+> +	sq->wqe_info[pi].dma = dma_addr;
+> +}
+> +
+> +static int
+> +mlx5_nodnic_tx_build_wqe_ds(struct mlx5_nodnic_sq *sq, struct sk_buff *skb,
+> +			    struct mlx5_nodnic_wqe_data_seg *dseg)
+> +{
+> +	dma_addr_t dma_addr = 0;
+> +
+> +	dseg->byte_count = cpu_to_be32(skb->len & 0x7FFFFFFF);
+> +	dseg->lkey = cpu_to_be32(sq->ring.lkey);
+> +	dma_addr = dma_map_single(sq->device, skb->data, skb->len,
+> +				  DMA_TO_DEVICE);
+> +	if (unlikely(dma_mapping_error(sq->device, dma_addr)))
+> +		return -ENOMEM;
+> +
+> +	dseg->addr = cpu_to_be64(dma_addr);
+> +
+> +	mlx5_nodnic_tx_fill_wqe_info(sq, skb, dma_addr);
+> +
+> +	return 0;
+> +}
+> +
+> +static __always_inline int
+> +mlx5_nodnic_tx_write_wqe(struct mlx5_nodnic_sq *sq, struct sk_buff *skb,
+> +			 struct mlx5_nodnic_tx_wqe *wqe)
+> +{
+> +	int err;
+> +
+> +	memset(wqe, 0, MLX5_NODNIC_SQ_WQEBB_B);
+> +	mlx5_nodnic_tx_build_wqe_ctrl(sq, &wqe->ctrl);
+> +	mlx5_nodnic_tx_build_wqe_eseg(skb, &wqe->eth);
+> +	err = mlx5_nodnic_tx_build_wqe_ds(sq, skb, &wqe->data);
+> +	if (err)
+> +		return err;
+> +
+> +	/* Ensure WQE stores are visible to the device before ringing the db */
+> +	dma_wmb();
+
+[Severity: Medium]
+Can this break leave TX completions stuck under netpoll?
+
+TX and RX completions share one in-order CQ. Netpoll calls
+mlx5_nodnic_napi_poll() with budget == 0. If the CQE at cq->cc is an
+RX completion, the loop breaks without advancing cq->cc.
+
+Every later netpoll poll finds the same RX CQE at the head and stops
+there, so the TX CQEs behind it are never reached:
+
+netpoll_poll_dev()
+    poll_napi()
+        poll_one_napi()
+            mlx5_nodnic_napi_poll(napi, 0)
+                head CQE is RX, break
+                mlx5_nodnic_sq_publish_cc()  /* nothing pending */
+
+Normally the next softirq poll drains it. During a panic or oops,
+though, softirq NAPI can't run. A single inbound frame arriving at the
+wrong time, such as a broadcast ARP, then keeps sq->cc frozen. Once
+the SQ or BQL fills, the txq stays stopped and the remaining
+netconsole output is dropped.
+
+mlx5_nodnic_build_netdev() doesn't set IFF_DISABLE_NETPOLL, so
+netconsole can attach to this device.
+
+If netpoll isn't meant to be supported, should that flag be set?
+Otherwise, could RX CQEs be consumed at budget 0 by recycling the page
+without building an skb? In that case the page would have to go back
+with allow_direct false, unlike mlx5_nodnic_release_rx_wqe() today.
+
+> +
+> +	return 0;
+> +}
+> +
+> +/* pc is written by xmit and cc by NAPI, see the barriers in
+> + * netif_txq_maybe_stop() and netif_txq_completed_wake().
+> + */
+> +static u16 mlx5_nodnic_sq_room(struct mlx5_nodnic_sq *sq)
+> +{
+> +	return sq->ring.num_entries -
+> +	       (u16)(READ_ONCE(sq->pc) - READ_ONCE(sq->cc));
+> +}
+> +
+> +static int mlx5_nodnic_tx_get_next_sq_offset(struct mlx5_nodnic_sq *sq)
+> +{
+> +	u16 pi;
+> +
+> +	pi = mlx5_nodnic_sq_get_pi(sq, sq->pc);
+> +	return pi * MLX5_NODNIC_SQ_WQEBB_B;
+> +}
+> +
+> +static void mlx5_nodnic_tx_notify_hw(struct mlx5_nodnic_priv *priv,
+> +				     void __iomem *uar_base, u16 pc,
+> +				     struct mlx5_nodnic_wqe_ctrl_seg *ctrl)
+> +{
+> +	/* ensure wqe is visible to device before updating doorbell record */
+> +	dma_wmb();
+> +
+> +	priv->dbr.db[MLX5_NODNIC_SND_DBR] = cpu_to_be32(pc);
+> +
+> +	/* ensure doorbell record is visible to device before ringing the
+> +	 * doorbell
+> +	 */
+> +	wmb();
+> +
+> +	mlx5_write64((__be32 *)ctrl, uar_base + MLX5_BF_OFFSET);
+> +}
+> +
+> +netdev_tx_t mlx5_nodnic_xmit(struct sk_buff *skb, struct net_device *netdev)
+> +{
+> +	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
+> +	struct mlx5_nodnic_core_dev *dev = priv->core_dev;
+> +	struct mlx5_nodnic_sq *sq = &priv->sq;
+> +	struct mlx5_nodnic_tx_wqe *wqe;
+> +	u16 next_offset;
+> +	int err;
+> +
+> +	/* netif_txq_completed_wake can falsely wake while the ring is full, so
+> +	 * check for room before touching the next descriptor.
+> +	 */
+> +	if (unlikely(!netif_txq_maybe_stop(sq->txq, mlx5_nodnic_sq_room(sq),
+> +					   MLX5_NODNIC_SQ_STOP_ROOM,
+> +					   MLX5_NODNIC_SQ_STOP_ROOM)))
+> +		return NETDEV_TX_BUSY;
+> +
+> +	next_offset = mlx5_nodnic_tx_get_next_sq_offset(sq);
+> +
+> +	wqe = (struct mlx5_nodnic_tx_wqe *)((u8 *)sq->ring.wq + next_offset);
+> +
+> +	err = mlx5_nodnic_tx_write_wqe(sq, skb, wqe);
+> +	if (err) {
+> +		dev_kfree_skb_any(skb);
+> +
+> +		return NETDEV_TX_OK;
+> +	}
+> +
+> +	WRITE_ONCE(sq->pc, sq->pc + 1);
+> +
+> +	netdev_tx_sent_queue(sq->txq, skb->len);
+
+[Severity: Low]
+Should mlx5_nodnic_xmit() call skb_tx_timestamp(skb) before ringing
+the doorbell?
+
+The driver doesn't implement ethtool get_ts_info, even after the
+ethtool ops added later in this series. The core therefore falls back
+to ethtool_op_get_ts_info(), which advertises
+SOF_TIMESTAMPING_TX_SOFTWARE.
+
+Applications that request software TX timestamps through
+SO_TIMESTAMPING, or BPF TX timestamps, will never get one on this
+interface.
+
+The skbuff.h documentation asks Ethernet drivers to call it in
+ndo_start_xmit right before handing the skb to the hardware. Here that
+would be before mlx5_nodnic_tx_notify_hw(). Once the doorbell is rung,
+the completion can free the skb through napi_consume_skb().
+
+> +
+> +	mlx5_nodnic_tx_notify_hw(priv, dev->uar_base, sq->pc, &wqe->ctrl);
+> +
+> +	netif_txq_maybe_stop(sq->txq, mlx5_nodnic_sq_room(sq),
+> +			     MLX5_NODNIC_SQ_STOP_ROOM,
+> +			     MLX5_NODNIC_SQ_STOP_ROOM);
+> +
+> +	return NETDEV_TX_OK;
+> +}
+> +
+> +u16 mlx5_nodnic_sq_get_pi(struct mlx5_nodnic_sq *sq, u16 pc)
+> +{
+> +	return pc & (sq->ring.num_entries - 1);
+> +}
+> +
+> +void mlx5_nodnic_handle_send_cqe(struct mlx5_nodnic_cq *cq,
+> +				 struct mlx5_cqe64 *cqe, int napi_budget)
+> +{
+> +	struct mlx5_nodnic_priv *priv = container_of(cq,
+> +						     struct mlx5_nodnic_priv,
+> +						     cq);
+> +	struct mlx5_nodnic_sq *sq = &priv->sq;
+> +	struct mlx5_nodnic_tx_wqe_info *wi;
+> +	u16 pi;
+> +
+> +	pi = mlx5_nodnic_sq_get_pi(sq, be16_to_cpu(cqe->wqe_counter));
+> +	wi = &sq->wqe_info[pi];
+> +
+> +	mlx5_nodnic_complete_send_wqe(sq, wi, napi_budget);
+> +}
+> +
+> +void mlx5_nodnic_complete_send_wqe(struct mlx5_nodnic_sq *sq,
+> +				   struct mlx5_nodnic_tx_wqe_info *wi,
+> +				   int napi_budget)
+> +{
+> +	u32 num_bytes = wi->num_bytes;
+> +
+> +	dma_unmap_single(sq->device, wi->dma, num_bytes, DMA_TO_DEVICE);
+> +	napi_consume_skb(wi->skb, napi_budget);
+> +
+> +	/* The slot is handed back to xmit by mlx5_nodnic_sq_publish_cc(),
+> +	 * after the CQ consumer index has reached the device.
+> +	 */
+> +	sq->cc_pending_pkts++;
+> +	sq->cc_pending_bytes += num_bytes;
+> +}
+> +
+> +void mlx5_nodnic_sq_publish_cc(struct mlx5_nodnic_sq *sq)
+> +{
+> +	if (!sq->cc_pending_pkts)
+> +		return;
+> +
+> +	WRITE_ONCE(sq->cc, sq->cc + sq->cc_pending_pkts);
+> +
+> +	netif_txq_completed_wake(sq->txq, sq->cc_pending_pkts,
+> +				 sq->cc_pending_bytes,
+> +				 mlx5_nodnic_sq_room(sq),
+> +				 MLX5_NODNIC_SQ_STOP_ROOM);
+> +
+> +	sq->cc_pending_pkts = 0;
+> +	sq->cc_pending_bytes = 0;
+> +}
+> +
+> +void mlx5_nodnic_sq_free_pending(struct mlx5_nodnic_sq *sq)
+> +{
+> +	struct mlx5_nodnic_tx_wqe_info *wi;
+> +	unsigned int completed_bytes = 0;
+> +	unsigned int completed_pkts = 0;
+> +	u16 sqcc = sq->cc;
+> +	u16 ci;
+> +
+> +	while (sqcc != sq->pc) {
+> +		ci = mlx5_nodnic_sq_get_pi(sq, sqcc);
+> +		wi = &sq->wqe_info[ci];
+> +
+> +		dma_unmap_single(sq->device, wi->dma,
+> +				 wi->num_bytes, DMA_TO_DEVICE);
+> +
+> +		completed_pkts++;
+> +		completed_bytes += wi->num_bytes;
+> +
+> +		dev_kfree_skb_any(wi->skb);
+> +
+> +		sqcc++;
+> +	}
+> +
+> +	if (completed_pkts)
+> +		netdev_tx_completed_queue(sq->txq, completed_pkts,
+> +					  completed_bytes);
+> +	sq->cc = sqcc;
+> +}
+
+[Severity: Low]
+This isn't a bug, but is this dma_wmb() needed?
+
+mlx5_nodnic_tx_write_wqe() has a single caller, mlx5_nodnic_xmit().
+After it returns, only two things run before mlx5_nodnic_tx_notify_hw():
+WRITE_ONCE(sq->pc, ...) and netdev_tx_sent_queue(). Neither of them
+writes device-visible memory.
+
+mlx5_nodnic_tx_notify_hw() then starts with its own dma_wmb() for the
+same WQE before doorbell record ordering.
+
+Could this barrier be dropped and the one in
+mlx5_nodnic_tx_notify_hw() kept? That would save a store barrier per
+transmitted packet, for example a dmb oshst on ARM64.
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214094222.264902-1-tariqt%40nvidia.com
