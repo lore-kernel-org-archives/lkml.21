@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410074;
-	b=ajWRpFCcakl0Rc/kXQLw68/a1QaFIjLwPBuJJUrguD+Nz2iKfAOsnu+qskFwB82BI/oI
-	 nV4uzd4FlRKa8WpA/fYtHK7ix2yXypKekMtUyLwLSiWNZ19ajzPnm0slcnVZuEFRMWWWp
-	 f6IaRro5J+/4XLZGGLLhaIbWzrFvthk3f8Nsr+3vEEhpN4uedrsesqrGck4i9gXUa+eVd
-	 m06g/PyQk16OeT8ktKIY6fLXKLyN1TXnLP5BfD1uRVowx9PDblC02SVme2LA6whmZ14C6
-	 MIg2A7939O6nAMO1gd/VhQYw3L21Nq3w6FIcFIsXoCR1F0NOQDBt49WlBdGpuqxioRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410074;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ENSU72EL3rVBcOyhCYWxYezF1drzGmqZSD/DfJQkONA=;
-	b=OVZX2AS9suqab5zcrd8xP/amldxou2ZKUthKtJinVZYBqdtkmPQ7RKlOT8amIy0SWtfo
-	 jFX0xOWVHocj/ZbUy6Ad+P0DS2NaL3Uypf391AoJovRffKRfG+vHe1S0PbOBye8RWahQr
-	 w5XqZTPQTHztv1vJyGwe14z5W9pyw6Yniq85nAsA5oj/SHm9TAPktXVBU9je7zS5XPkMR
-	 wi9oqkyUtXMSpULCu8+2ELyVaZmQnGlvhfiizlGEM0Qs2R7FCDL3ZmAwNbSVJ9GG3QCbv
-	 Fpa84nP2gdQ7Xlx2/74iaN2Wzd2vYpLuMyqe9bKSrcyDi3HqUPqkJdSKrexNcpkwkvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gapPLcmY;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797410238;
+	b=U/t1EWOHxvFFwujd4ts/74tha+z3TVi80MSO8csmdd+LHsWwcIAHprNtu6vTI5lbZ+Bz
+	 SVIOWfjifyPAFE+/FpRChvEUmny35FnmLZ0B5+P/SzQY1mUyV9/7lN0vn0F/iEI+bty3B
+	 JsNkl5TonOxWPX3/3bpmZoFdVSs5XG5m8Nq/T6lzsER860B1wjS+kCocYtH8HGWyGOeDu
+	 nhQZ6lPeCysg8O7k/mDHqe3QMT/OE0Z/OXjvYgZeBfES5+kOC8okkBpu55CITzHF0O3Hn
+	 6a3IZIVz0y4YMMbHEZLoJ85QRPokUScnmTkiVSXAsqmlwtITqU6shCVdEHqZrxDQxyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410238;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=gZaQrQxDOK/OXQKFor/qgi5akfe8Nnfcl+R89uWpeZk=;
+	b=5s9lRnj2c7JBjj5WV8PWlBMMdjIPozATqaNfvZkDdfn81EDnOK8NyZyU8WFZfQEaI3iz
+	 5HMt5z3xIlAgV5GVV/IfUOrpwrR2/4J00yu03NfWy8J07hMu9qkxTicQ0NnPIi4IWIPoz
+	 rQKZBEh4P5iBcZTuVMH+yGiYyvmuFXN1i9Isnk99XeGP1YXjRALvPDGn3UA0qzBM83da7
+	 +/w+0lrcLSsorgL82jqnEDA+P7E04fiyx2eMRAh6P5U0tW1/JUoGfkRO2tsrHEjzQblln
+	 AfQtcUdbBLD7JvFxXAAXOJeUXXXp+h4dYUxX6fAPnf5czZcxVAQLQGcHkddopAZteYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjvR2lXf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB489606A321;
-	Wed, 16 Dec 2026 08:34:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5789E606A31F;
+	Wed, 16 Dec 2026 08:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gapPLcmY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DF681F01565;
-	Wed, 16 Dec 2026 08:34:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjvR2lXf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797410238;
+	b=zx7Qde6RTC2y8bHTRO6eNEEhHUHyDsdoILgbmmmwD/xEq9UJs30xwyP8FDRyP2tN8wQs
+	 aiEwTExcCXWx0gx0vDfvHR/Llqup5LupyEZO32DTVDA/NLQN3BiLSO78GXeTeLh7MBRWE
+	 EkkYQgoG/uy9IcYqLRxbIeMsyzDkszdsArZBNMbPExFK5FzJUoPtqX0ugtey5A+eNe5cl
+	 FF8+gzTddYKtg4q6roK1FF4dBgOGrVKBrt+s73TZ32hyoZAvjToEaaf4+DX95ZyTNdW9t
+	 oJYrcn73D/aBqmOrIArxw7hKUUR4OWJtv891mfASVuSecZLuNkI+Bjk4Br4+cPoaNdA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797410238;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gZaQrQxDOK/OXQKFor/qgi5akfe8Nnfcl+R89uWpeZk=;
+	b=m5jc7btsBrX338EIwUKCr5CuzqVeoChPzoLt3gr4WxhIz6StytPk3d2Vh0czrghGThN2
+	 EKniTC0PDu6RR5nWiUcqtVNuYQXM7k48C7OBnpvKpDz51IjH/xl8ulF7/N5sNGSuCNshd
+	 teoV2TKdixqU3CetHCEuuZSXilW7P2NcgQKOK+UCEpjKoQOFxWye0rNczGEFDG+rhaV1A
+	 Mmien1m3CeOCS4a9O4Q+CPDwsehiR0pNwicofbtDXWasXt/TxGmX2ltVj5fmczLfu55dX
+	 Nonvd10gZl461VCcuPx7MNAaXCIkggJffVSiOcAFR6jfZtN+Ix6tUEsSaoxtabUmTCg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 731551F00936;
+	Wed, 16 Dec 2026 08:37:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410074;
-	bh=ENSU72EL3rVBcOyhCYWxYezF1drzGmqZSD/DfJQkONA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gapPLcmYeVLE4k8LkJPJUhPZNFBWWlohnKjmror7bbLG2Ay8UWTvNAYJiufto4tic
-	 5xvOYSMvQUupGuMA1qrEJZsDvOOsIdJIHCXt+sUrWS+0xbpb3q/qizURSCYUxj//4/
-	 aLg7EUkn3EW+zam1RlOwApNhyo6L9yE8k4Nfk8FakkxrghpBhLfrsinroStxOAgqC3
-	 hxibzqENfOw2OOC5OyD7IkVSkck5jF+/hdYe2c8DDjp+/uhrRLDwQ3GsQ9TeABiali
-	 hydp9OBFkCz2SYURV08999BP58VBccZrlu24qJuNbyRburdLYdtOPDFjQZL7lXPM5M
-	 d65HLmrAF/Tfg==
-Message-ID: <94a186ba-748e-4956-b60d-fc0c552148f5@kernel.org>
-Date: Wed, 16 Dec 2026 09:34:28 +0100
+	s=k20260515; t=1797410237;
+	bh=gZaQrQxDOK/OXQKFor/qgi5akfe8Nnfcl+R89uWpeZk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=gjvR2lXfOwD4fu1zwyYf+qCKFoQVvX8FlZ9Mov8gDXBx8KWK3phonjbX+lsAP6wY9
+	 SpV94iya8QZCdOqZrA+rtO1aChdNLSst0yCWNGlqivJr1VySfywt0psq4DZ2Mg04sV
+	 kDNpLHzrBLZNPBQpb1/3/bdpkfzxabWYtBgoBFd4KwlwleqUHmCyhXO1m2DAvQ2Zn9
+	 t0+0xMEMY4OaGoi0apFMrsBoFAMZRnmseLsjKFCWdr4qxX0VAGfXCtdmHmp7XJLJGe
+	 3IU251WNQyXY9CasVVseHgmImqAZlX2f16fA2b0SaYq8L6lar0YspEZIwroSn1SBUI
+	 Q55y4ErWA1KGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C55CE5458E;
+	Wed, 16 Dec 2026 08:37:16 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH v3 0/4] ceph: don't block the monitor dispatch on s_mutex
+ in check_new_map()
+Date: Wed, 16 Dec 2026 09:36:50 +0100
+Message-Id: <20261216-ceph-mdsmap-dispatch-stall-v3-0-d0769f2d0cb1@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,105 +84,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for "AD"
- SKUs
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43Nuw6CQBCF4VchWzuGWRDEyvcwFrvDrKzhFgaJh
+ PDuAjZUxvJPTr4zKeHOs6hLMKmOBy++qZeIDoGiwtQPBp8vrXSoE9ThGYjbAqpcKtNC7qU1PRU
+ gvSlLSDl2TPaUZNqqBWg7dv694bf7t+Vln0z9Kq6LwkvfdOP2PuC6++toQEAwGp0lZ1EbulI5S
+ nOkplLr0aB3FOJPSkMIUWzCNIsyjI3bU/M8fwBBlV2tIQEAAA==
+X-Change-ID: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410233; l=2526;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=3n9+iYAhB30AwvTZ3FcdvBCdD4uh4NCM+VetqVZlV+A=;
+ b=HvPNX1ZGf20inu9ZW0JMUKKbQh7+R7c7U4jaoGPikBYkYrqVqW2PGZgnbuwfnp/W9cyaJIN2+
+ NRgUqhpQNaXAEGKtuI9txUI6yBbIS7FhY2VwaL4SMlSw0rVAH+oKDfS
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-On 11/12/2026 08:43, Shawn Guo wrote:
-> +/dts-v1/;
-> +/plugin/;
-> +
-> +&remoteproc_adsp {
-> +	iommus = <&apps_smmu_0 0x09e0 0x0>;
-> +};
-> +
-> +&remoteproc_cdsp0 {
-> +	iommus = <&apps_smmu_2 0x0360 0x0>;
-> +};
-> +
-> +&remoteproc_cdsp1 {
-> +	iommus = <&apps_smmu_2 0x0760 0x0>;
-> +};
+check_new_map() takes s_mutex from the monitor client's dispatch; a
+long s_mutex holder then stalls every monitor message, and the client
+can miss the up:reconnect map and get blocklisted (tracker 84003).
+Patch 4 moves that work to a per-session work.  Patch 1 lets it drop
+messages from a connection closed for a reconnect.  Patches 2 and 3
+fix older bugs found on the way; patch 2 is for stable.
 
-I don't understand what does this overlay represent.
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+Changes in v3:
+- Don't retry a reconnect with too many realms (-ENOSPC) on every tick
+- Link to v2: https://patch.msgid.link/20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
-> new file mode 100644
-> index 000000000000..be1048f90379
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
-> @@ -0,0 +1,7 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include "nord-rrd.dts"
-> +#include "nord-lite.dtsi"
-> diff --git a/arch/arm64/boot/dts/qcom/nord-lite.dtsi b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
-> new file mode 100644
-> index 000000000000..72988aad5fb9
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
+Changes in v2:
+- Track an owed reconnect with a NEED_RECONNECT bit under mdsc->mutex
+  instead of s_state, so a stale OPEN can't cancel it; drop messages
+  received on the closed connection (patch 1) (Alex)
+- Keep deferring the reconnect while the rank is in up:replay (Alex)
+- Retry a failed reconnect build for maps that came in meanwhile, and
+  from delayed_work() while the rank is in up:reconnect (Alex)
+- Wake session caps with s_mutex held in the work (Alex)
+- Clean up a stopped rank in the work; requests and cap exports to it
+  wait until that is done
+- Reconnect, rather than open, an export target in up:reconnect
+- Don't let a REJECT in flight override a reconnect a newer map asked for
+- Don't queue work once ceph_mdsc_destroy() starts; flush it at umount
+- New patches 1-3
+- Link to v1: https://patch.msgid.link/20261208-ceph-mdsmap-dispatch-stall-v1-1-a21fbcfb12ac@clyso.com
 
-So this is rather nord-sku-ad.dtsi, not nord-lite. IIUC, there is no
-such thing as nord lite, thus if this is accepted, next commit will be
-"nord-lighter" or "nord-lite-but-differently".
+---
+Xiubo Li (4):
+      libceph: let a dispatcher tell whether its connection was closed since
+      ceph: don't read the mdsmap without mdsc->mutex on an MDS peer reset
+      ceph: don't bounce an async request back once it was submitted
+      ceph: don't block the monitor dispatch on s_mutex in check_new_map()
+
+ fs/ceph/caps.c                 |  46 ++-
+ fs/ceph/file.c                 |   4 +-
+ fs/ceph/mds_client.c           | 833 +++++++++++++++++++++++++++++++++++------
+ fs/ceph/mds_client.h           |  32 ++
+ fs/ceph/super.c                |  13 +-
+ include/linux/ceph/messenger.h |  19 +
+ net/ceph/messenger.c           |   2 +
+ net/ceph/messenger_v1.c        |   1 +
+ net/ceph/messenger_v2.c        |   1 +
+ 9 files changed, 836 insertions(+), 115 deletions(-)
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
 
 Best regards,
-Krzysztof
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
+
