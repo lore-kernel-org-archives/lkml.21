@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411908;
-	b=XF6Q8HzQYcLjdhUM6BTaNWF8oicCeBScu3XfpRzgKQ3obivu/FinqfFys6CSkLgR4A3F
-	 UJULpULqdZTIpbHeNPzO8EW6NAyZgeGFRwnYKn+EW39whu71VoYVGigdyc89m/aLg9UCL
-	 N8px+c/VY31GdVB+uo8f5tD8cKV3u89P4dIVOqjkBnmXtw7oA6hnEIdd2PHVNOOtYDLMb
-	 acG6NSQ25EcYFgXn3edPaiD82NK3lZY5KLYmo+wsXcwAJDiFXqnP9eoJVSXtxLytOev1s
-	 cFDlmMbgRAmlIPUnOrLJ1dT1ywmMrBZZck0eZM2AeARK8qjCPY4wsSQG3QLx09X7oWQ==
+	t=1797411910;
+	b=4R5ploqFL4xWqfhRnT4xB2ObVda7xPnUV8eB7MeLMtXJQBgCHsjBz8nrQYryYYyNXqsO
+	 zZNj10EAOLwBmdtH8hy8+zLrsp1aUYG1gBfJ2oMbpOArpD9QS8zchIlbJ2yWvQf5/CIYP
+	 1D14HSWCOEIXxtkueyPnUAH8iK9DOONdycz8g/BwTHJSfEcmb9VxZQ+PvOhkQhahJhvvc
+	 jPi72nqFlzlj8MkQYn6+Ioqz/SrDP56VD/eyEe+IaQGfloK5O+icIRyDDj0HJdNNsMjuP
+	 gwhZuDqBiEQCawAxLZIBbhO2LlrfFViDlabE8SgVGLd4MfYGydZVMkHRJqUw9sgBuPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411910;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=x1AwWGOF4gULa2GM+y9oR/h72xr+rYn0AyVXoT7eBuo=;
-	b=h2d3C47lSqTnQtA0hIGpmhJ+jcZvH+kE5tUc7XelUbZUKNxidmy5Yign9AjjXujmZ0y4
-	 acyPYFk5rISNHr+FT19iwwdNljhbHEg64HnQglKfKT4psZ6Dg0yMuCZg53i9biwcS1fm1
-	 YCd1n+/gIh7y8DIcAVgEX+8BurZDDwjRaVQZTUe506LsP2jfV+Om1L7S7wA9cHlM2tIZd
-	 sSYgKHfysfia+vt9xIScFzAEdAbpVpXGRvK24nS39q3ha1WLJInS0fQpQo3Jw53AkRCqF
-	 48UJfHWvgJAnVDuFx6TDb8VGbeij2DP3BimknirFLFmlFUzbh24Yz+IA+Y/sk1EXvWA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oOZaCyOXlEfMD7mFlz8J5vqRBduFVqg1O71RFwwjFHQ=;
+	b=Uoy3FuXptck7bbCuoc7A+PG8kxYu8oHyDgzLUnjKIRN9pH6O7sBQca49ilRkpCHyJbRS
+	 jfJYGTkJrkYDqZrd39lo+2tQTB4REs0EoaFKnt1wxaD1FkhwO6JkNSY0QMD1kjCU8J2L9
+	 pZZGQgYjbNJENQtF5yUDIPV1tgMjTg0ZNDSl2TLyA7escRJDe76efP/Tpq1RRe0nBhs7d
+	 O2rRyLl/wVjNXbQ/GuYRtyNPiJULy0Au4IRBsdBIN9jv5G8tsCgC9jhbDcQ6DEjFfb0Rv
+	 INR3FllCx31HW/m5txPc1eXjZcInlWlLuq2e97axWOUjgZFD2sjmnNVIfjs8MqIegKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IixoFZtA;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ6Dh21y;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC2A606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC2A606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0313606A32D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0313606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IixoFZtA
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so2346600a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:05:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ6Dh21y
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso1174568e87.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:05:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797411907; x=1798016707; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x1AwWGOF4gULa2GM+y9oR/h72xr+rYn0AyVXoT7eBuo=;
-        b=IixoFZtAn7NrF5g4o1i8lY18j4ufJTXdDKOsEa8zUT7oTjjCeEAtlDBZKDFQiW+AAS
-         RoYZrntnpTfID5NHMunkoT/GU8olD58xyn2NsAWLmFr8I9ocE3nuu3wYiG4F/wveDTRU
-         o789OVnsbyzzA894mX1TFCowa7HjuzCpbZyUlQmV9XT6XHVYAVVv9PbHd8FK8aDwGMxj
-         l0QZKBehSHnm+o9/xOBmmSXs+uGbFBEvJAKhCuaM87CUbd1EomqAQlBIqsV9p6B969wl
-         pcBgyYxB07Sha75Yp1qEiJz+op/6gCe4xz3nvy1qLBwQpC/YOKzZqI/CZ2b3BUPhTSF0
-         8VyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797411907; x=1798016707;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797411908; x=1798016708; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x1AwWGOF4gULa2GM+y9oR/h72xr+rYn0AyVXoT7eBuo=;
-        b=NJ69cSWdO/6EEsHhyWvSfxD+71WZ9y2UNvzeDXrW5ItuytooGJVcCmmLdvnNc1OOBJ
-         R4wFxHxmQtoviYsWwiIPUvE3zSqUulhku58HwQa8ms3hy0Pfiq6tm/M0kzEpzhXok6UZ
-         gTaEJG30b+IwLnktrvLKJFjrfyB91eGybRUYRMBWqRiqJ8MrYmBNSjXQ4qJS+9So87nV
-         im2pE/hUJfW4Mdvm4HFYaciZP4j+lLWU+6EtKHfgfOtj+1LT6dyp+c9pZ5Dpt+KbMAeT
-         WhRSFCqoH/MRMN2v1+5ImQU8m3SbJ7tMEWVk3pZ6A1TvEE4yuUT1wG5CKC4pBSOHyjQc
-         CLYg==
-X-Forwarded-Encrypted: i=1; AL+hErGkBQeylML5tygTfko+BXHAsxDk/ckgMdDGNC8p0kK1A5YzTObtP3LlZgOOgrwTLi6hQ19pFMl8OmV6ZtQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWN8CYo0QSOsFksYVLxFT+N9D0CqS3pHLCKpA/EC254GhnYZkB
-	NnF2JwQRfxqoSiFaw/KWYMG1DRojCsvYFqD9RhJrtAOCK5bYRmGAY1VC
-X-Gm-Gg: AZFdTZerL6zQqe4/NANJ8q/OChyL+FOwgGVgdvR+Z2mDp4ASrWfOVa7rEpLjyoiZa8b
-	2WksdIxQTh80B81sLxU5nwFRqRBC5YPl85n4VMsRS7Qa/zpU+p/YoB7+9HghWLOf7kOeqAYquk6
-	6vvXvMF/vYWvM0fO+nq5QH5AWAe7o6VpI0WHVQjehvVVhmZf0VxqMRVtMVqZEqRsVRlRuhx3kz0
-	4yw+LbMFxAhhprM2vLxc5xuiVkYTmVu7t+TRMOICPuTW0fb3DZm2FbMz7bBKcZvEE61JJQff4dO
-	rd0U8OVM/g61qtuGZERan8hMviZedBg0acJHL43tfSwSrl0CTs2HQLTpNqJzrlb/igfkRI4KSkh
-	zvYMirGZkWJiOXIQS4k0fzqBeba7YVecK2o0HGB4VVBiuboqyEceh0WfroooHqoG9mI5JCvxII+
-	ZOiJT4MHZCPeb/laSNHrQsSi8Dyu7XLiTSLGR5qcrR6K5ANPGYi+fVmNCkdrfzG3QvpUwoeU77h
-	RAkAWnadTADdXI5NJt4rw6pSctALjI2g6p+VdGIZLgqsZq3V4oAOZQ7qyzYtI0U/P9yVG3v8H20
-	siIeqZPInKJFyhEN1ac5SUQTftG9CTTLSdyuyUmZPKmhffrznoBUdBAC0RXf3c5PHvzv4CW7dvg
+        bh=oOZaCyOXlEfMD7mFlz8J5vqRBduFVqg1O71RFwwjFHQ=;
+        b=FZ6Dh21ydBajsw9yOuO1YaYSTAkPnPrVhZHkw4SFtajdtCnlwX3U/0IuH0vyaqERdI
+         T0ncVfdiomXKzbBRJJDKQJyAhkyhSQFjKVLbsdeQrS5rdJpM9ptLw9yQ0RS4yV6BHqVg
+         UdaWqQVBt2EsKTtKzkovuO0tuz29XgZNyBBiHGuZqiWOP18gmKSE5oJnID6/JxXvVTvq
+         i24re1WBVHCaI27boUoVOHeafaHR9Y2zskS0QLDH93XQD2EVNfsxg/TmsXFAvkKvK46L
+         +fD27Rw/JJbmAX1JwR4q4F0H7u6C2Bvg9TykW2CURHR3f6BIotRGZGfrBmi8OF9vwPWa
+         DC6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797411908; x=1798016708;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oOZaCyOXlEfMD7mFlz8J5vqRBduFVqg1O71RFwwjFHQ=;
+        b=xd2lw2XQznpUpyjsV8N1PzmEr+8gTYKgBiodOo7FY147SVI7HULP0yzelMvQ9C4yC1
+         doaWRijvxomyffN7QupU4aFRjXYR71MxdwXl1KjBo3kiDPRqz/Lmz1DevZ/GjA8S+qA0
+         oRlBsO7SDtApen1cSy27EP7EZpeGyz2TZzU4Y+lKMEsRajorNX7iRU6VrJlLFLfy9T9G
+         GcdqqLN/uuNk+dVFs3a2fPlGrVzpIi85E2O6b45Cb2ekT0U2Lidr+ofyE4AMnuqxuvVf
+         9Fo5jwbaQ2aK8XvenL9O7tnK4et+S+PHJdPRgajbgIj0UTO+iX6AEIkCOtQYZ0sisirS
+         Tj8g==
+X-Forwarded-Encrypted: i=1; AL+hErGGHyzuJz6lcpVKj5FhYeT8bAVnw8JDAyPUdBUyxxRwMVO4ww6r9yQjsEokzSuO927grbtzd8gGW57yms0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2UUIgogilBcEK0a3nDbPtcQ5zxOTlOXkwjl0F1JbBBcjf9HvX
+	vv56jv+kGXLB7HrMNeeP4i9vAb1r6FubgitJsUt8DoU3gkDtt9OzyRGi
+X-Gm-Gg: AZFdTZcCfrbCJUeJvFm8eUddM2VKuqfXox7sXL/M9OclzZB61ptL8AGePijxQkuvVSi
+	xcm32RHgMkCTEAcBaqOYweoRwC6aGbw8QiWvLyQmKUl7HEzlnJnTNRe8GeWMPdMICsBphhJld/8
+	A6blalbqodJl/E9+6lcCU0ozKdzAYR/R7REydvw4BJNt3xbuKjHfWozebv/bd1Y49rpBGSdTOk6
+	kbMHAYBH3Noa3Vbb95OcQWSpWEVu6i2chuCjAhsZ2qC/Z9obuSxx0SxkFlasH9gTx0MqBNaGt5c
+	x+LkN5onACWqlb3LUZ2SZaTVyWzURMzyvy6bVAe/gkb9/E2zU3athYT4o9lLhSvY4JCKmtQQd8X
+	OVQHFo635NQICf5Jr3HYgyZ4t7ubxWWf/Nmp+T+1hdfj4PxXmHRRGac88gCiNU9MXewR8D+Ngzt
+	Fl6FIGxQ6vjqfUhBaIMWs1Hl9s3HkTsJr0Cn5EP9MnNYRahHilwSZsN4gUBcauMHNsmiR0FrHtj
+	2+oj/8P9BQxr9f19c9dU6w0tKfJghl9FpP8IMahYCZkNTsAbuCe/WOaaxF2jDN6peSfVYJhQNQU
+	p294/GP8J4WNbdbtOHwJmn7tycam69mS5a4MFpAgy9kYMzjsMSsm8mULL6XBZ652SrJ2unGYO7s
 	=
-X-Received: by 2002:a05:6402:4416:b0:6b7:1d67:eeec with SMTP id 4fb4d7f45d1cf-6c9615e164bmr1018131a12.14.1797411906283;
-        Wed, 16 Dec 2026 01:05:06 -0800 (PST)
+X-Received: by 2002:a05:6512:220c:b0:5c3:b83e:c55f with SMTP id 2adb3069b0e04-5c54dd34912mr447331e87.35.1797411907561;
+        Wed, 16 Dec 2026 01:05:07 -0800 (PST)
 Received: from angelo-Precision-7550 ([45.139.101.255])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm4013218f8f.48.2026.12.16.01.05.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm4013218f8f.48.2026.12.16.01.05.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:05:05 -0800 (PST)
+        Wed, 16 Dec 2026 01:05:07 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
@@ -87,10 +88,12 @@ Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH 0/4] spi: msc313-qspi: Fixes for the FSP and the window
-Date: Wed, 16 Dec 2026 10:04:59 +0100
-Message-ID: <20261216090503.1033030-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH 1/4] spi: msc313-qspi: Stop the FSP command on timeout
+Date: Wed, 16 Dec 2026 10:05:00 +0100
+Message-ID: <20261216090503.1033030-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216090503.1033030-1-angelo.compagnucci@gmail.com>
+References: <20261216090503.1033030-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,38 +105,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patches 1 to 3 fix three problems I found in the MStar/SigmaStar SPI
-flash controller driver after it was applied. They were in my local
-tree, but not in the version that went in. Patch 4 drops an include that
-the driver does not need, as Uwe suggested.
+When an FSP command times out, the driver clears the done flag and
+returns, but the command keeps running. If it ends later, it sets the
+done flag again, and the poll of the next command returns at once: the
+driver then reads the read buffer before that command has run.
 
-Patch 1 resets the FSP when a command times out, so that it cannot end
-later and make the next command return before it has run. Patch 2
-reads back the window setup before reading the window. Patch 3 makes
-supports_op() refuse dual and quad reads that the window cannot do, so
-that the core picks a single line read op at probe instead of failing
-reads later.
+Reset the FSP on timeout, so that the command cannot end later, and
+clear the done flag before each command too.
 
-I tested patches 1 to 3 on a Purple Pi R1 (SSD202D) with a Foresee
-FS35ND02G SPI NAND. With the full 16 MiB window, the driver reads the
-NAND as before, and UBI attaches. With a 1 KiB window in the DT, reads
-fail with -EOPNOTSUPP before patch 3, and give the same data as the
-full window after it. With a test hook that reports a timeout right
-after the trigger, the done flag is set when the next command starts
-before patch 1, and clear after it. I could not reproduce the problem
-of patch 2. Patch 4 is build-tested only.
+Fixes: 5e184658110a ("spi: Add MStar/SigmaStar SPI flash controller driver")
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+ drivers/spi/spi-msc313-qspi.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Angelo Compagnucci (4):
-  spi: msc313-qspi: Stop the FSP command on timeout
-  spi: msc313-qspi: Read back the window setup before using the window
-  spi: msc313-qspi: Refuse dual and quad reads the window cannot do
-  spi: msc313-qspi: Drop the include of mod_devicetable.h
-
- drivers/spi/spi-msc313-qspi.c | 54 ++++++++++++++++++++++++++---------
- 1 file changed, 41 insertions(+), 13 deletions(-)
-
-
-base-commit: ee56c7448f7b745bfb97eedd199f10e0db95154a
+diff --git a/drivers/spi/spi-msc313-qspi.c b/drivers/spi/spi-msc313-qspi.c
+index 57f9297e2b9c6..eec3a90b471d9 100644
+--- a/drivers/spi/spi-msc313-qspi.c
++++ b/drivers/spi/spi-msc313-qspi.c
+@@ -147,14 +147,21 @@ static int msc313_qspi_fsp_exec(struct msc313_qspi *qspi,
+ 	msc313_qspi_fsp_set_wbuf(qspi, buf, wlen);
+ 	writew(wlen, qspi->base + FSP_WSIZE);
+ 	writew(rlen, qspi->base + FSP_RSIZE);
++	writew(FSP_CLEAR_DONE, qspi->base + FSP_CLEAR);
+ 	writew(FSP_TRIGGER_GO, qspi->base + FSP_TRIGGER);
+ 
+ 	ret = readw_poll_timeout(qspi->base + FSP_DONE, val,
+ 				 val & FSP_DONE_FLAG, 0,
+ 				 MSC313_QSPI_TIMEOUT_US);
+-	writew(FSP_CLEAR_DONE, qspi->base + FSP_CLEAR);
+-	if (ret)
++	if (ret) {
++		/* Stop the command, so that it cannot end later */
++		writew(FSP_CTRL_EN, qspi->base + FSP_CTRL);
++		writew(FSP_CTRL_EN | FSP_CTRL_NRESET, qspi->base + FSP_CTRL);
++		writew(FSP_CLEAR_DONE, qspi->base + FSP_CLEAR);
+ 		return ret;
++	}
++
++	writew(FSP_CLEAR_DONE, qspi->base + FSP_CLEAR);
+ 
+ 	if (rlen)
+ 		msc313_qspi_fsp_get_rbuf(qspi, op->data.buf.in, rlen);
 -- 
 2.53.0
 
