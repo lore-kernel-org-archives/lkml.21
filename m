@@ -1,90 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797390644;
-	b=WXQ7nj4qhSE6762C2ZuVBUU2cSnCo9H0sgJovmnhdozSzCW+iVAJhtEsntNPfxDz/SEn
-	 bn2I0zVHlJR4uOZupeV51gJwYOeA/GL4IkPXQyjAXcn4WoZq1zgdJ5fQeO27KD9dntk12
-	 YUuD+F0ylCofoV59fbCAKB805QxHaMMt4TCu9SaydYDS4coI4A0+lOwny144ygdfZyv75
-	 nzWRlpEJgusje3hcSTAKhN3NcMeL71vz+Hv6h7HNIVYrcY4b082ssi7oD8WBL1z9xozq6
-	 Byza0ICHn8cA+oAOW8IJ2LiKj2+WrWcad2NJF7Yd/F4vl4I7KEy01T0NGUCxZjVXiCg==
+	t=1797390642;
+	b=2uhH1NPn4QlbMBFRoUZmdWEqAWIkVsLPNDKZxvvpl98oWk9RVuGhbBEfih1EZDk4xUck
+	 UjPDCumhJTLvoOIZ6zo6WgAavYQVxcJj7/t41SocKAnwaykiQhG0/L4CHksf0BC1SqkU2
+	 41EaBl5E++UkF472SB5YTh1x8kY2Pl+04OFUHX73pfmxTq+gx1zjJqwbtINUsMd2Hm0fE
+	 khtvWsKaxe/MybXfBQ336Ex/4cepWwxQBgNbVLADsyeXwWwwa70iO9lJSNCHJ6EdPdXvU
+	 WmBJRpQczmhdxM6V3c3lKXyJBcvukNcw0NGAGSz1m8JxmuCSn9xr9uROfIXE9OYQ7bQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390644;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IjKf93onQJvHB5kfai1DP9DoGXHpnOu7wCDql91s3wA=;
-	b=bra4Injmg9LaD/jk6inrAWKvunD7gtWbbeXHkEff+P1hpgWqOLna0pqOrXeqO9MfXc54
-	 bKI1jbLEkHlGooseMqIvc8nNaQMKYGRDL4aDNhqUytyJLZ3QEcTmvDloZPNJ1EeHybc0E
-	 0eOAHbiz5gDJzhzNmmR7nBSOp4T531go4ESnCiGwSkhjdKP3l9iaqorfabRg1crkO4SBu
-	 ol/2dsxNa+niqxD1B9PfZgEVdURPO6Dd8d77WK3lG3246i5ad6M/6v1kuaE5buykE7ujm
-	 bb84iY9EVy/+ZBOU3HZiOr9UYAXYsHtgnt4Vy3qnYqEcxpfnwoOOvH25wJ+FRxMARkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390642;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:Reply-To:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=r8sKXGSF1vYjobdsiRRa63l+1LIWlmse39u8qFA9VQA=;
+	b=xULuuclreHXm7+52uFI+8ytoLkRYFIfwuwJALvMaGjXlQtXZowaDErpw+fLd5NelYX16
+	 64csGtUTT4Hq7a1tJXwklR6ms+hHR9bSWvNhvDcLn5bbcX/5Q9n67lxbpk9OKTg01x5sX
+	 COq+c+Sw72BRtmcJMXUwNWGgGnVHn7PZ4LZeg1yt7PGOLazbBs+/DmBeiqDcD167jZOET
+	 DzLZCWnfrUafK0ixlmBZxEHGOmQlolDxRw3A6IiH7V/41jpk9jF16Cm3pHvDVtTUQgPM0
+	 4UYERvANI+Jx5nuU0L/SC96zVniDdOmnHK5lib1GnlohDrwynw84C2CGk471aLSv/3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+1XBS7m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BD1606A33C;
-	Wed, 16 Dec 2026 03:10:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+1XBS7m
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797390644;
-	b=mhdw47BoVdFLV7i6gbpEXyEkmdznElxegaAsh6n+mKsM+yyzbqc/0wEr65xOPwItsiKt
-	 blY6KTeDupxoNMu8x3w4nm9zU8gAbSB5cgGTFZtkbLGbscI8VJfJfImYtqVzkMTSPlmzF
-	 Xm8uhFPob81bLSx38e6E4Aw2jR7nrBAcPdz8CulXDOgaK8aeAnNs695v/cx0VzfwqOGRX
-	 fDXSPZTI8fQ9aZ2DhkMt3GYfALuuXVen53J/WyIed/zGlAC0/RSe0qEgeEgDj0UZj0F69
-	 KKIgSreFVgYk4BrqyBwoKTyxDu7lFicIV8dnjaP19Ld6ttQXbtTbIPmQMmVqqvLxgDw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797390644;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IjKf93onQJvHB5kfai1DP9DoGXHpnOu7wCDql91s3wA=;
-	b=sejXHni/snax6pg0v43IYNOXPi4bVLd6e9zvsL6NW51ViWvsyq1bOEC/TC0nZ7nBq2i2
-	 b6r0hIonmhfaRdVGSi5XTSHEM2oFiVQ3i94kowGWml+Lp9ki9GKXpwb0fTtSyHU1Gteym
-	 hFq562JsP6UJ8gYX9ddx4PZ5Do0JjByszay0dYSLdeHNreJaSJvinOFxGbMSWHfpR+Iqm
-	 gXA++tO6AOrJetYqaelWYXnAcxUoTr3lGc1E10XDbfEylZr66QQI4U4BcPzDn9YQh60QE
-	 M+nEyv6V22S9HBk1z/9i4t+TI589No8dm60dRmDw/EHzaXHg558wUrz4jCtRoMv5z1g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R9Yafhj1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dvhZE++i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4CED51F01569;
-	Wed, 16 Dec 2026 03:10:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797390644;
-	bh=IjKf93onQJvHB5kfai1DP9DoGXHpnOu7wCDql91s3wA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=k+1XBS7mgxlKkJAxSdXM4ERc/pSBRQkTEicrLCL9xnWzm0KzAuX3RKWMXvLIpps4E
-	 4Qx+qXUmM4VR7+AxY7gBfmWq7QsS+b/eRAbyDdOVB1QVVaTXAjzmFb5RNiPG7HjEwZ
-	 1ttNnNn8aOo4N2HofOr+2Lns3CYCHsuzW9TSiZ0Qc+qApxMG483eMLuWxH1BVKGHM9
-	 OSu/HL/PXzIzneUEIFdAhBsM58kdfku6Snoxnc/mKKCH0h2OFQlI9DgX5FyixQYHJG
-	 c0PaXwNFMfCuWbuLcVi4K+YAtaem6H+k0DoSeiQZvJ4Ul6f+sdCsnxiC2jeCU0vFfG
-	 7HxN7U0kJ4m2g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D210F54497;
-	Wed, 16 Dec 2026 03:10:42 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Heidelberg <david@ixit.cz>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v5 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write
- queue teardown
-Date: Wed, 16 Dec 2026 11:10:40 +0800
-Message-ID: <20261216031039.478-2-luob87709@gmail.com>
-In-Reply-To: <20261216031039.478-1-luob87709@gmail.com>
-References: <20261216031039.478-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D887C606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D887C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R9Yafhj1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dvhZE++i
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1b2lZ2939539
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:10:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:to; s=
+	qcppdkim1; bh=r8sKXGSF1vYjobdsiRRa63l+1LIWlmse39u8qFA9VQA=; b=R9
+	Yafhj1VCYNpFjA+LcjUNiCMhS49FwA5v5cxa2UXMhU9ae96C+BG4LvhXRf1P1xIX
+	k2aRW2JVKpHZ5dfZGkaaCxdnXZRPFoTsjd9igZDjiUOcbPUu0bJy0e78ykw2/MpH
+	H8pcisLrkhaZ27yNrYwUcsSfUAlLDjnRtsOptY20Y8JIrfiVKXz1O1fwLD0fXhIo
+	U1pZ1UVXITr9OjEqWMBbJVEl1fU1G+m2cO8J7SJK7EtMACihhNV/Zyyyz4+XfBYC
+	r5Ayt4xBLKaajQO1Hukibhk+1vv+5IopFucl8qvVUqWQB/5EkH87V6ExyaAKCNwb
+	FQK6W5Rqiw2wS7X820HA==
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkb1f1n30-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:10:40 +0000 (GMT)
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4c89a0f0972so767349fac.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:10:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797390639; cv=none;
+        d=google.com; s=arc-20260327;
+        b=logfYu2J5aI4/OFauuOybSOJLFD5rHd09H7ekv/yAs1dd5Om7dPUYmRGo0MUxS2tSB
+         snAFOlz7MnAGKcolIHRIU/rPuXaLFLPq465USYr/a5rcryF5TWg1UKfGHGgyHqzEvpsj
+         G/hZ/27P01ZA4x5Tg88d4FHBKaHhg8J6iDlEoExIXLYbKLXw3DrBquwZU/4KQQ0CSLD6
+         r6JFyv+p1VzQ3e2e5MGgcXKh60PO5/AO4UZY5I9F1Hc4LWZ5ItgoBFKTLi8bsxstcuF/
+         oeXuzuPTN9p9EQRvozCZYycVdKIeZy2gSbupMoxhuw6DFXMQzSbcyZbVr3w0jqD7SUYL
+         RiCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :reply-to:in-reply-to:references:mime-version:dkim-signature;
+        bh=r8sKXGSF1vYjobdsiRRa63l+1LIWlmse39u8qFA9VQA=;
+        fh=xUcU1UeHeLiyQdf4ZgMC9qZG1EnOCQmGDDshX1K+P+I=;
+        b=lOwmjvfspvomw8ukogR7+aW3bvYAtuYUE5S96+cYnfF40lgsn9CbuaZqif7sHo+VhD
+         T0cdAXRYtFHVX4iaVE8G5qO4+ZERuTe/qk1J8BxE/s1s1KPPEuFk5Hlp4+QhS6b8095A
+         ao1KZI6NO+oZzCgFg3FWA7JYwCRWQVyFK/U77jrhQ1lPlRByfrNoDtIXkbSC+vZ2yyyV
+         WAmB9Jezflq2S5R7YgTvfPI5EJNnY52C2fAsDtX88b94P73GMMMC5gfMrn0h7GoEEtJ6
+         4XjQbxJ3IhrNqwU7Uq2t1D6h4yZH5yEuArws8sT/xhf24rMQ9ENHcRnr0dXawU9x1vJo
+         v/HA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797390639; x=1797995439; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=r8sKXGSF1vYjobdsiRRa63l+1LIWlmse39u8qFA9VQA=;
+        b=dvhZE++ihqyQ0Sp2GQEmdhWpsprdEI9KLUkFWROEwJsN771GYmFrUDmOu6PYb3VO/I
+         fl7Tig4njHKelkv9hjy7TBSpXppLuRyr/ghAePI1xge6G4jMDZm7W+HEPmXYr4mC0xgf
+         KLjRO1CINpfYrb26QufWqPkdZuiNd+oiaj6k4AoJUgynHEXm0AQ6zUwRSczjZL1KtQPs
+         hsc7vm9ipZFfmywjPnSy5FhwIofeMlloz6gy49ErpPbXDv4K1Qtns84umniRcd5SPAjH
+         tVxdP4QcN+9zYFQc1sMt7bBdzFoMviMXlBuilSOu7NKUKlI2TBntHE3HpQHYY+r2J3+n
+         /l+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797390639; x=1797995439;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r8sKXGSF1vYjobdsiRRa63l+1LIWlmse39u8qFA9VQA=;
+        b=OKaPVWka2mBQMxwa0mTDou8M2aCFJMHe7x19efbNNB02nqJBER9oUoPpXKWl1M9seh
+         A2a72YtnOxOfpblT5xhwUYksdGoo4YOUQDPjzzm5RzFYU0gRaOEqHcxXFSaNQ3tIERAE
+         oZDsqv345AzmgaDBOQkZYTEIMWN9WnxmAkLua0HJI1bKsVMPLPLHTVIi5fJrVjrkZouU
+         6jlGvAS8csVH+IXXFpxRCp9BSm8bfQtGAvOj+4xCN4YS+PtcCBef6lft/j1KDtDr+WZs
+         BZ6t8tW3gcTT5t3tCgVr7eQxZ40af+iuN01mz0G6LNB3u4ewVxyn3vnxvv/7x9syoOKY
+         CLzA==
+X-Forwarded-Encrypted: i=1; AL+hErGrGb0OKQSVML6XRnjLIEDuwfhIYrxIdRHSLcVMGjYWyA8UMJhxdx/xzS7UW+KXd3eNnu4O1N6JDmfkim0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgX+Zuk+JT8glfUfuhfw6lBto4ifnLmOjlW4ZC3gVBziKigbtZ
+	eJsRgsGvVgt5PQHWKLgdqVekXrBNP6cyldDH+Cu5Flp7whRQUYKdlYHJA8qXbxFJkFjIdAufHZ3
+	Yd+iKLzGWOJ/xOX5Vvh3y660dxBM4rlUYg51KEZ17yvcI2dgoYGynz7/E1trVj7WMO2CKG1D/fv
+	rgoZ730D/IkhHC4fsUzJw4TR5KCfc88gQfFUxGr2XOPg==
+X-Gm-Gg: AZFdTZf0xSpjOZLy9/xzilJDtelHHIBJIsaWoxVeBEG4ZLxguygPldTvIwH56HdlOMc
+	OQ9GnCPVIT39FlNGaTmvTbus4rBIngWOd7g+tC9nGUfTCSnRaSE1u+bQBYqmwuCbFb6AQ3EGVQU
+	9kF820eikf3LFExdSBqI+djTPzFQFOnLOM6mWtrPmrdTBEpQlBMi4x+QNRrfPr1iUv16ITimBqB
+	rr27YPy4rD80hQNwRVUSdhpNd5+nWVI
+X-Received: by 2002:a05:6870:1d08:b0:48f:e137:dc80 with SMTP id 586e51a60fabf-50928abf04cmr997938fac.57.1797390639102;
+        Tue, 15 Dec 2026 19:10:39 -0800 (PST)
+X-Received: by 2002:a05:6870:1d08:b0:48f:e137:dc80 with SMTP id
+ 586e51a60fabf-50928abf04cmr997915fac.57.1797390638556; Tue, 15 Dec 2026
+ 19:10:38 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,194 +128,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390639; l=6675;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=M2urvC5U1IPYhidfrassTujHfuvyDUypIhKhMAJHld0=;
- b=plEKs0DxVXHmNhHgwRMu6uMrq2pQFR8rJmw2+lcYSjW3AvcQ26l0cR73jmCtNZYNwnglrehef
- dcvRYh9qc0DA4zEklj5GTLQ/HEKYmrzLgp2IwkOAP0LskhfMKNefiIb
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+References: <20261215223743.233144-8-robin.clark@oss.qualcomm.com> <20261216014705.759-1-arpe1618@gmail.com>
+In-Reply-To: <20261216014705.759-1-arpe1618@gmail.com>
+Reply-To: rob.clark@oss.qualcomm.com
+From: Rob Clark <rob.clark@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 19:10:27 -0800
+X-Gm-Features: Aa3M54oixZ4C3QMBPVnKrcsHDhfRhZMXDMj2iEBni9vaErmk9S7st3-TfyFdDNo
+Message-ID: <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
+Subject: Re: [PATCH 7/7] drm/msm/gem: Add VMA map_fence
+To: Jiwoo Kim <arpe1618@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+        freedreno@lists.freedesktop.org, Connor Abbott <cwabbott0@gmail.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Sumit Semwal <sumit.semwal@linaro.org>,
+        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>, linux-kernel@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: a1V7uuLZ-7T1CVNLz21fKBSK62Qpaek-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMiBTYWx0ZWRfX6NR6fkEnDxlf
+ mTy9+hQIrV/wij967YQtCIQc3Twwvdxfr+gHn62h0yvsWmyxdE93HS3TGvSm6Z2a9Y3DO2i7Mfq
+ i1mG4+YqAwRJyUhCK2kgK+bbfDrosh2ZnMZr+dQlPPlx6nXAu8NPG0b1Cgop3ubaaplevV7H2ya
+ rrgqk7Rosr0vv6pzTp2xYF5xYEfrKG5Q2UQ/cKo5NYDvtiY6cNMYD4O6qkZ0UZIQmyrf4R+HTp7
+ q10zoksZCAx4V3yvbXpnN4k3V7vtdrUxvVdS+zMUOqZvqRM7DJamLkueBxhaGVDBdEOaPiy1mRn
+ ZVUMpx84og9Sg9WdzQspRdDFS7bIlvuc+AL4LTA7PkRM/eby8F7DuC7eqjXCdeiWTAXagHIqk8T
+ XirfeCXVk+HmU7mlX92B6iabFDf3QK6a3o/g7+YC+gx6xAyIda4aP3EgAi5rKy2YVfAvtPrXfK2
+ t7zAhfxDR1ibema3WAw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMiBTYWx0ZWRfX2l/QGjDi/Sb+
+ GdleB+77cSoHUbJdNPFJ8XeoDlUN4Y1tsrndRLV2gju7F5/2AZoUHUYW4g0L0Z4B/I6jJVccLv7
+ 13K2NdDncelafyjMn4LudPv7i5Yulmg=
+X-Authority-Analysis: v=2.4 cv=HvbjiETS c=1 sm=1 tr=0 ts=6b220131 cx=c_pps
+ a=CWtnpBpaoqyeOyNyJ5EW7Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=eoimf2acIAo5FJnRuUoq:22 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
+ a=fiujXig0rViN_rf3DEEA:9 a=QEXdDO2ut3YA:10 a=vh23qwtRXIYOdz9xvnmn:22
+X-Proofpoint-GUID: a1V7uuLZ-7T1CVNLz21fKBSK62Qpaek-
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 adultscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ clxscore=1015 malwarescore=0 phishscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160012
 
-From: Bin Luo <luob87709@gmail.com>
+On Tue, Dec 15, 2026 at 5:47=E2=80=AFPM Jiwoo Kim <arpe1618@gmail.com> wrot=
+e:
+>
+> On Tue, Dec 15, 2026 at 2:37 PM Rob Clark <robin.clark@oss.qualcomm.com> =
+wrote:
+> > Use the existing job fence to detect if an unmap on a different queue
+> > races ahead of a map job.  This way, any failed unmap is legitimately
+> > a kernel bug.
+>
+> [...]
+>
+> > @@ -1471,6 +1517,16 @@ vm_bind_job_attach_fences(struct msm_vm_bind_job=
+ *job)
+> >               dma_resv_add_fence(obj->resv, job->fence,
+> >                                  DMA_RESV_USAGE_KERNEL);
+> >       }
+> > +
+> > +     list_for_each_entry (vma, &job->vma_list, vm_bind_link) {
+> > +             /*
+> > +              * A VMA created by a remap step splitting an existing VM=
+A
+> > +              * will already hold a fence from the original VMA
+> > +              */
+> > +             if (vma->map_fence)
+> > +                     continue;
+> > +             vma->map_fence =3D dma_fence_get(job->fence);
+> > +     }
+> >  }
+>
+> The original VMA only holds a fence until the job that created it is
+> freed, as msm_vma_job_free() clears map_fence then. After that, the
+> prev/next VMAs of a remap start with a NULL map_fence and get the
+> remap job's fence here, although that job does not map them: their
+> pages were mapped by the earlier job.
+>
+> For example, with V mapped by a job that has since been freed: J1 on
+> queue 1 unmaps the middle of V and waits for an in-fence, then J2 on
+> queue 2 unmaps the prev VMA that J1 left. The two do not overlap, but
+> J2's unmap op takes J1's fence as its map_fence, so if J2 runs first,
+> it fails with "out of order unmap!" and the VM is marked unusable. The
+> same happens when a map on one queue replaces part of V, and the rest
+> of V is unmapped on another queue.
+>
+> Maybe prev/next could take over the original VMA's map_fence as it is,
+> NULL or not, and only get the job's fence when the original VMA was
+> created by the same job?
 
-Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
-teardown") set SEND_SHUTDOWN and called cancel_work_sync(&tx_work)
-before rawsock_write_queue_purge() in rawsock_release().
+It would be kinda nice to have a singleton "already signaled fence"
+that we could plug in here instead of using NULL as an "already
+signaled" value..
 
-However, a teardown race remains on tx_work and sk_write_queue:
+We could keep the remap prev/next VMAs out of vma_list, but that also
+means their fences wouldn't get cleared.. which is maybe not the end
+of the world.  I guess we could just keep a pointer to the job that
+"originally" created the VMA.. or just a flag that it is a clone of
+(part of) an earlier VMA.  Hmm..
 
-rawsock_release() sets SEND_SHUTDOWN without holding sk_write_queue.lock
-and purges sk_write_queue only after cancel_work_sync().  Meanwhile,
-rawsock_data_exchange_complete() checks whether sk_write_queue is
-non-empty without checking SEND_SHUTDOWN and schedules tx_work without
-holding a socket reference.  If an in-flight completion runs between
-cancel_work_sync() and rawsock_write_queue_purge(), it reschedules
-tx_work while rawsock_release() proceeds to drop the final socket
-reference, leaving tx_work queued on a freed sock.
+> This is from reading the code; I haven't reproduced it.
 
-In addition, as defensive hardening, rawsock_tx_work() currently checks
-SEND_SHUTDOWN outside sk_write_queue.lock and passes skb =
-skb_dequeue(&sk->sk_write_queue) directly to skb_get_kcov_handle(skb)
-and nfc_data_exchange() without checking for NULL.
+thanks, I appreciate the analysis
 
-Serialize SEND_SHUTDOWN updates/checks, write-queue purging, and
-tx_work scheduling under sk->sk_write_queue.lock:
-
-- In rawsock_release(), set SEND_SHUTDOWN and purge sk_write_queue
-  under sk_write_queue.lock before calling cancel_work_sync().
-- In rawsock_data_exchange_complete() and rawsock_sendmsg(), refuse to
-  enqueue or schedule tx_work once SEND_SHUTDOWN is set, returning any
-  pending sock_error(sk) (or -EPIPE) in rawsock_sendmsg().
-- In rawsock_tx_work(), check SEND_SHUTDOWN and dequeue skb under
-  sk_write_queue.lock, returning cleanly if the queue is empty.
-- In rawsock_report_error(), record sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so any waiters woken by sock_wfree()
-  during queue purging observe the NFC error rather than -EPIPE, then
-  call sk_error_report() after unlocking.
-
-Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
-Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v5:
-- In rawsock_sendmsg(), return sock_error(sk) ? : -EPIPE when
-  SEND_SHUTDOWN is set so pending NFC driver errors are not masked.
-- Clarify in the commit message that the locked __skb_dequeue() and NULL
-  check in rawsock_tx_work() are defensive hardening.
-
-Changes in v4:
-- Resend with 8bit transfer encoding; v3 failed to apply because
-  quoted-printable mangled '==' into '='. No code changes from v3.
-
-Changes in v3:
-- In rawsock_report_error(), write sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so waiters woken by sock_wfree() during
-  write-queue purging see the NFC error instead of -EPIPE.
-- Drop the inaccurate rawsock_release() mention from the race 2
-  description and fix the second Fixes tag to 23b7869c0fd0.
-- Normalize From:/Signed-off-by: author metadata.
-
-Changes in v2:
-- Resend cleanly via b4 web relay and include both dependent rawsock
-  patches as a threaded series.
- net/nfc/rawsock.c | 46 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 31 insertions(+), 15 deletions(-)
-
-diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-index f7d7a59..cd855e0 100644
---- a/net/nfc/rawsock.c
-+++ b/net/nfc/rawsock.c
-@@ -34,25 +34,25 @@ static void nfc_sock_unlink(struct nfc_sock_list *l, struct sock *sk)
- 	write_unlock(&l->lock);
- }
- 
--static void rawsock_write_queue_purge(struct sock *sk)
-+static void __rawsock_write_queue_purge(struct sock *sk)
- {
- 	pr_debug("sk=%p\n", sk);
- 
--	spin_lock_bh(&sk->sk_write_queue.lock);
- 	__skb_queue_purge(&sk->sk_write_queue);
- 	nfc_rawsock(sk)->tx_work_scheduled = false;
--	spin_unlock_bh(&sk->sk_write_queue.lock);
- }
- 
- static void rawsock_report_error(struct sock *sk, int err)
- {
- 	pr_debug("sk=%p err=%d\n", sk, err);
- 
-+	WRITE_ONCE(sk->sk_err, -err);
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	sk->sk_shutdown = SHUTDOWN_MASK;
--	sk->sk_err = -err;
--	sk_error_report(sk);
-+	__rawsock_write_queue_purge(sk);
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	rawsock_write_queue_purge(sk);
-+	sk_error_report(sk);
- }
- 
- static int rawsock_release(struct socket *sock)
-@@ -73,9 +73,11 @@ static int rawsock_release(struct socket *sock)
- 		 * before the socket is orphaned to avoid a race where
- 		 * rawsock_tx_work runs after the NCI device has been freed.
- 		 */
-+		spin_lock_bh(&sk->sk_write_queue.lock);
- 		sk->sk_shutdown |= SEND_SHUTDOWN;
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
--		rawsock_write_queue_purge(sk);
- 	}
- 
- 	sock_orphan(sk);
-@@ -168,7 +170,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
- 		goto error_skb;
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	if (!skb_queue_empty(&sk->sk_write_queue))
-+	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
-+	    !skb_queue_empty(&sk->sk_write_queue))
- 		schedule_work(&nfc_rawsock(sk)->tx_work);
- 	else
- 		nfc_rawsock(sk)->tx_work_scheduled = false;
-@@ -195,12 +198,20 @@ static void rawsock_tx_work(struct work_struct *work)
- 
- 	pr_debug("sk=%p target_idx=%u\n", sk, target_idx);
- 
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	if (sk->sk_shutdown & SEND_SHUTDOWN) {
--		rawsock_write_queue_purge(sk);
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		return;
- 	}
- 
--	skb = skb_dequeue(&sk->sk_write_queue);
-+	skb = __skb_dequeue(&sk->sk_write_queue);
-+	if (!skb) {
-+		nfc_rawsock(sk)->tx_work_scheduled = false;
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
-+		return;
-+	}
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 	kcov_remote_start_common(skb_get_kcov_handle(skb));
- 
- 	sock_hold(sk);
-@@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	}
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	__skb_queue_tail(&sk->sk_write_queue, skb);
--	if (!nfc_rawsock(sk)->tx_work_scheduled) {
--		schedule_work(&nfc_rawsock(sk)->tx_work);
--		nfc_rawsock(sk)->tx_work_scheduled = true;
-+	if (sk->sk_shutdown & SEND_SHUTDOWN) {
-+		rc = sock_error(sk) ? : -EPIPE;
-+		kfree_skb(skb);
-+	} else {
-+		__skb_queue_tail(&sk->sk_write_queue, skb);
-+		if (!nfc_rawsock(sk)->tx_work_scheduled) {
-+			schedule_work(&nfc_rawsock(sk)->tx_work);
-+			nfc_rawsock(sk)->tx_work_scheduled = true;
-+		}
- 	}
- 	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	return len;
-+	return rc ? : len;
- }
- 
- static int rawsock_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
--- 
-2.43.0
-
-
-
+BR,
+-R
