@@ -1,120 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797446655;
-	b=XC2xVzAAFbgyKlD/Ij+0lt5/YoHItEecUFwwPSk+834FPP7ZkRbzaf7jZwqoVrP7EB6S
-	 JkM1Qg+Ew9p7j8Y1l0U76qWft+Dy4VhesQMOLa5ibTKPcoXusBlUUWkVIbfKtxPisZOG5
-	 qipNO0q31+deSQFXdbCTiMwHZOadgBV5oj6brFx0Cw3r0q/MauPahzAdUO/r0H97j6yhi
-	 k/pIAML3dIuG31aMN+0oRdsSwUX2vdFfo57pdkHqN5CkcR/A2nAccBXwk0umVdM3tIvmt
-	 0IIG/5jLqeWp8p/fd3KS5NSMQg92G3nSF84Q006L7xEGRa60lh5xfy86tE10J3Gn27Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446655;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=u9E9TsMnNLrnGnwfI3WxWexb+C6DtfQMEmofQZbtru0=;
-	b=fY7gTDWrbwgxDA9qCn4xAh0BgrXYba2Kjrcw6DaeUoyZX1DZLa1QtRcpU3YuIU+ybrug
-	 vyHRuEIFkMNuDe35vHwgUSlf91D9KO+rLsBchWXEFcGXtSIWc7IGztKpNAw2TMmVozt75
-	 5tFH5EQmTKMQqGfTusaPY45oW89mV+iaCNN7QLorm/MHhtzeh/OhTWJggIzHqEbFcok+5
-	 FlJxxG2XDrPJEJp+spuqC3AtBOM6ec69AbzZBba19ErNjbY6kHOeDmfhPr3+LPtuBadal
-	 U5IOMUV7HOMG5b89RwSbAetTKuynhY3F/2Icxfs2VROtLon+AgjPj3hayNpKGDtH5HQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="MRzn/WPV";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.33
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010033.outbound.protection.outlook.com [52.101.56.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797446651;
+	b=o9jStSr2muglVce6EGsjtFXMX4JtDvB+UTDoh7FLbqMYYrwo205QkFNtO5gWtArm0UG1
+	 749ZC0KjfkcPrtjslEqTBXN6lM5l1Yl8PoJuCM9xj5ohxAkbqV1ivLt5NafGsomsf1KrE
+	 hjKJN/hTT2GbwYYbuxORABNtJCJI86s6xtltwP/TiyGEjCMzuIToGqdhPj6bxa0RSP+t9
+	 ej1IyJEOGHcVvnz4nWSHsuO0qTaqvpmN+Mw7+w9lEtrkp0jGRTHPGRQOydNk5eR119P3k
+	 oel8jPWlvT6f+aJyq8gyCGgepwZKIDnw9zVkwgswSheZknFPChS70Yh+mm2kVXLLA2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446651;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xDiqyJlJ0g36XG2k0TDrJLuURQ8U00ZKaRqd2X9QswY=;
+	b=b4FfxS0I8xjRaN7/Sw34PBsrdC/aUK/daiiEPSB61HX15zGnH25+oEg1xIkrfl6ZraId
+	 4vYbqdDlLNS38oLQIdoHE1VzJfQ5SI6xeWBZI7Eb/CH1to/eCUQO0YMBcpZ2X77cB6UKX
+	 u3Wkvz7JHa6r+nrB/NwZ6CDYU0fnIMewdkF8dIFrSOBzlpLNr5k31K1ur/nMBfBLA5vCg
+	 OFs9mKSb1pO2k9o50kNwg6r+hVkMSPNLVs/NbYS44oHE43oTEQMl7eTOs/g/+4FYZ6gDo
+	 YjV9ID027nNnVb63y3ILA/W+sXRxZdBgAE4gSATd62L75b/Co/rXmZzzCSFhx9ssc7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X83wUEPW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A73606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:44:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A73606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276CF606A31D;
+	Wed, 16 Dec 2026 18:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MRzn/WPV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DCuTahm5wuIDB4VvcCRZCTSsRC9m7Vt7q+fWQQmEicrCStsi+VTLfuTRkuLSD8vo7dALs5X21JQa3el5L2bzAb4FHertiFH/eBIn46FNmmshN8fI+DvPj1OE6U3wHNGzDEkujQOQDTcK4X51eufuAvJDixKTcpH0CObjtvhcUQDn/N5h0yNFhcp0dXr0Rb54b5dgV3FG3qOHNMPnUxkKilNiarVS0oFDv31JYJJq5ZC9CVcmnpnfY9FcPDbN3IeMFuSD2sbNoMUStz2TbSddwFgIYdPXewbNllZy6xsWk8as7iM8XMmWUWSAma7IIeo+LadZ8FDqm9CncKtw67qNXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=u9E9TsMnNLrnGnwfI3WxWexb+C6DtfQMEmofQZbtru0=;
- b=VgwngNLc8PHii+RhzM6o1ZOE4IaNDmfHYmZyngu7PNQkZmpa/jyMPPg5FBdKwm4hqIYFxzwjl/JmIRYcgTVtmckDmeZGgoNt/5YM/0mCLSV+SzaMpPckGNwLv4dDn9F4PqIdJqAcytcuozVchWv3CVGQ0/WWZW4ROJ2IIcoYLjoB3ciI35ftXzyzLRpqFHzeAqCCSrE8OlLgdkOx6ufMR5gTIKyvdAl17q6e9nUhZnpY2LFkMGpZ9w7VOgxCmms+ZvnxkbLM3WhBiRMSTE843kSMip/gvueXu39lEjXfXnrwFGtOcXQoI6Si8zyH2CUy2pR3N4WHx4XSiPoOI4DBMA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.232) smtp.rcpttodomain=google.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=u9E9TsMnNLrnGnwfI3WxWexb+C6DtfQMEmofQZbtru0=;
- b=MRzn/WPVAy+949iXABxr+TxYpC4mGVV/2yArPg7GpTNMsXyMa+n3EWRJutm3hCDVIbpKle3LXwbFfV1ESmGnKvlm30Pjfbot/oIpeb/3nkC+/wkVXMUGm7JR20ew46yF8fDjx7VygumLRGI33AS/n9CWhU7Aad0LpxXJ1dyRVdqzccjvm0GhEhEG7E3XnsfN3x7yKNmDaw0fLHEzWgoyAC8wi8metP1sye7vKUHwb+mUS5pbKajeDL6SLq9w6Wyx3GuNP4wgTSby7GyxQNzmM0OltqEGmPOwHk26YgIGdWboBqflhuqFGCJH/YXyCgblfZdZiex8fgysDPPUR0VUEg==
-Received: from DM6PR07CA0121.namprd07.prod.outlook.com (2603:10b6:5:330::33)
- by SA5PPF5D41D38AD.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8cb) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
- 2026 18:44:07 +0000
-Received: from DS8PEPF000000DE.namprd05.prod.outlook.com
- (2603:10b6:5:330:cafe::12) by DM6PR07CA0121.outlook.office365.com
- (2603:10b6:5:330::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 18:44:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.232 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.232) by
- DS8PEPF000000DE.mail.protection.outlook.com (10.167.23.199) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:44:07 +0000
-Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
- (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
- 2026 10:43:35 -0800
-Received: from drhqmail201.nvidia.com (10.126.190.180) by
- drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 10:43:34 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.126.190.180)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Wed, 16 Dec 2026 10:43:32 -0800
-Date: Wed, 16 Dec 2026 10:43:30 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: Mostafa Saleh <smostafa@google.com>
-CC: Jason Gunthorpe <jgg@nvidia.com>, <joro@8bytes.org>, Will Deacon
-	<will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, Catalin Marinas
-	<catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	<rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
-	<johan@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
-	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
- Shrivastava" <praan@google.com>, <linux-kernel@vger.kernel.org>,
-	<iommu@lists.linux.dev>, <driver-core@lists.linux.dev>, Sonang Patel
-	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
-	<shameerali.kolothum.thodi@huawei.com>
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <ayLb0nMus7Nw6dHx@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
- <ayLIW_pfXCMyldTX@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X83wUEPW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C640A1F00936;
+	Wed, 16 Dec 2026 18:44:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797446650;
+	bh=xDiqyJlJ0g36XG2k0TDrJLuURQ8U00ZKaRqd2X9QswY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X83wUEPWUFw1QoG6kIRtoWo9FaXAkB+rm/hA2RBhkSFlgXyeztPDSipkZTBEqXt6N
+	 +cYTNhO2jXWydiuPn9CAhR5IR/vYCZmX8wMqZrrGwBOzluNarbhcDEpWchEYiY0xhE
+	 TqnMCfiQv5dPU57Q3i3RPFFA4kmtKY7J6vFvI5S1PkC03yDo9iuF0LH5SPoRJIcNV6
+	 axWeQeDgRhhWJ5/l9o8j458ClHZrUK6w1K30KfrmF4W+xVFWo2CIE40XIUwgvz4sY5
+	 ZOHidm4N46ajkd4d8KkoRoEWQS4Q1CLkJcaOXSHHQwQswNyPHPg7WBdFOKl+WA5mgn
+	 Uf7ln1kLJ0Tow==
+Date: Wed, 16 Dec 2026 18:44:05 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+	Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add YourLand
+Message-ID: <20261216-scotch-richness-b5003fe6564e@spud>
+References: <20261216135757.2179563-1-weihong.guan@gmail.com>
+ <20261216135757.2179563-2-weihong.guan@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,69 +66,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="HXdlDyRLI9sOBM2H"
 Content-Disposition: inline
-In-Reply-To: <ayLIW_pfXCMyldTX@google.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS8PEPF000000DE:EE_|SA5PPF5D41D38AD:EE_
-X-MS-Office365-Filtering-Correlation-Id: c540e20b-fe24-46aa-b3dc-08df5ba490c9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|376014|7416014|36860700016|1800799024|11063799006|4143699003|56012099006|22082099003|18002099003|261102123227099003|261021121427099003|261021135927099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	u9c3h/+6TyWDmHokaEqzBrvi2ouUQjtIQXtHm5oBNJmZKaHgKylpK0luUZM4JY/2NK9VDciPeAWLkOBkOAR1pUOFasl0c3Pd/i4jVFVFVSs2WqpPZN6XgqkYmCPZmFW/5KNn3xniRGtlkMzTZmvqLoKs/wC3o60C/YTX+N5HMuta7jg3V8ubwBTN/KHp7Mz0DJ2VEzFrJuY5DM+Hlz9+XmuR2ITeuwIh+0vnuj0TiyCsdpM2YMI7jyVXO5pYYmmn86GaKC6uPlDFqiEn6TdzhoXjVfwgOA8KyCkJsVfS9l1yAgrdU0rAt6llQ5hGiBzFHg15fr7oXnB28uiUL0lZGKanWFO2G12/adxug4HUupPUoUbi6LxlwCljN6m57Itwwj2lImEqKK8L/S36c1ar/CMpe5FFfqir8W2mNxDQcUDjPFppGiIP2qoXGadO4wq+m+HyqUr8h6rJIBXAsM8apQnKPJLISMMINrsck6XcqwEIMw7lkF1kDCiNjSGj2IXqEVYrHoLxgWk6ChDbJwBIkJYa6FbMKUthE/bzrW/dh8sA310k2XpdMhX1NFOBGVoaEpZnBp7MizbNMLlEoTSZUdOGRknN7wXhPMsLTXW9LTKD2Vq7D6UfAXy0UL8kH92rGj+a2DoDotycub2wwHkJ84ODOjIYHnEbht9JY7gGAoZMbTWWe8jI0gmxWFAAyJqoUCdNfCL20P8rKxgZnQH2fA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(7416014)(36860700016)(1800799024)(11063799006)(4143699003)(56012099006)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	DzAVFOJaMV+0XCJqDhssywVM9Ne/+gcgCaYQpd60ZUMASaRIpUmtamivQ3DqF+PrjhyaByQumOURsgYCZXkDThE2au+ndDNKKcVNZ91CjmGfrEx5ZhUPMGrGrVK5iuMktO+kNOdxbBIygsW7dfPAeYiWwGAiClja56QEDVHlV5iXu5bTU5F7KQDPzQ6QvuttRG2mw9FlYIAmEaavPLushGVe9BeGO2Tpr3WI/vKMl4E4jfb0cq8TE+5s8EUa9N5lLy9cD62mjfmzRlbqkiWbRSNKETMlAftmzNEZ9/1Uencsj/q+wCnoAIEIWmwn4BLF48M27qe2VWwcqX2zx9miJGU2onhQ6Z6bUO7KcCMCacPUg6tPjsdbZZC+LCA+E8dy7hAt0j7GzWiRSG908vAbE122kfWX04DVTooGQWuXf8HPO5CG0BsZZWjqb/+OYGKP
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:44:07.0436
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c540e20b-fe24-46aa-b3dc-08df5ba490c9
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS8PEPF000000DE.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPF5D41D38AD
+In-Reply-To: <20261216135757.2179563-2-weihong.guan@gmail.com>
 
-On Wed, Dec 16, 2026 at 05:20:27PM +0000, Mostafa Saleh wrote:
-> On Mon, Nov 30, 2026 at 11:33:58PM -0800, Nicolin Chen wrote:
-> > @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
-> >  	struct platform_device *pdev;
-> >  	struct device_node *np;
-> >  
-> > +	/*
-> > +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
-> > +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
-> > +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
-> > +	 * standard SMMU for now.
-> > +	 */
-> > +	if (is_realm_world())
-> > +		return;
-> > +
-> 
-> This seems like the wrong place to have such checks. Shouldn't the RMM
-> or the guest bootloader enforce that and not the driver code (i.e
-> there is no handle for it and this function will return anyway in the
-> next line?)
-> 
-> For example in pKVM, pvmfw will check the DTB to reject any silly
-> configs from the untrusted host.
+--HXdlDyRLI9sOBM2H
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-But CMDQV is not a "silly" config. The SMMU HW supports CMDQV in
-both T=0 and T=1 world. Rejecting in the firmware would be wrong.
+On Wed, Dec 16, 2026 at 01:57:54PM +0000, Weihong Guan wrote:
+> GEDU Tech (https://www.nanocode.cn) of Shanghai makes the YourLand
+> CodeBook, a laptop built around the Rockchip RK3588. YourLand is its
+> brand.
 
-> I'd expect that CCA to have something similar or it can attest
-> it from RSI?
+Compatibles should be for the company, not the brand.
+Company appears to be called "Gedu Information Technology (Shanghai)"
+not GEDU Tech.
+We typically use the website url for compatibles in these kinds of
+situations, so this would become "nanoland,.*"
 
-That's the missing piece. RMM spec needs to define the RSI first.
-We'll have our CCA team working on this. So, until the kernel can
-attest via RSI, it has to avoid enabling the feature like this.
+pw-bot: changes-requested
 
-Nicolin
+Thanks,
+Conor.
+
+>=20
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
+umentation/devicetree/bindings/vendor-prefixes.yaml
+> index 20a3b24319..aacef48553 100644
+> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> @@ -1981,6 +1981,8 @@ patternProperties:
+>      description: YSH & ATIL
+>    "^yones-toptech,.*":
+>      description: Yones Toptech Co., Ltd.
+> +  "^yourland,.*":
+> +    description: GEDU Tech (YourLand)
+>    "^youyeetoo,.*":
+>      description: Hong Kong Cybodev Tech Limited (youyeetoo)
+>    "^ys,.*":
+> --=20
+> 2.47.3
+>=20
+
+--HXdlDyRLI9sOBM2H
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLb9QAKCRB4tDGHoIJi
+0pW7AQCmxri8c46OPIRRd7/zvR+UoJalwCLbPntFci3QW1mmlwEA/T0sFXPPpaGE
+F1a4onQCLUJlu6paWHhQDeW8eBAukQE=
+=mWJi
+-----END PGP SIGNATURE-----
+
+--HXdlDyRLI9sOBM2H--
