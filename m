@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400428;
-	b=N9SSyLO8Ki/efg+4LyBQ5L3F8xPKRTMw8XP+Iqc3LdnEYVxOasHkwJXV2UNNSo1VBFkw
-	 VH7e8vk+V5JCwzbZHT5/myKRDeX2Qmr7I6n0gJVW++CYNJPDs2z0G1s/Zo4mpg347xOkK
-	 aagIXTMKiqi4NBqxO1bNegGZw2+PeD6M0vQx2Gav28zEf6zVzbkHeE5caYEG7w/leIhgH
-	 8slErPBte1PO3aiQWVFnLBInODnr1T7IBGFAdpLHxAr3NGihzSrCEMsyfUNJml4KrCGvn
-	 HyS6oWieERnY75aTTsQXxdRwtLj999PaDZNGhUflleVp2cqq+iMZMRoxge7PJZhsKdg==
+	t=1797400431;
+	b=hhjZqmD0t1cZoV/acBRQ4WBgrgIXj/r/kXTbZiDCk0iWkop4PE6jniN6pJKVh4s80Xzu
+	 MBL9yzjfxforUHl2/z6u3jCqGCgVzRQiNs9Ln4PS1s95tP5GDRN15MbMeoW22P/EbzyoF
+	 yXhFEmjColPZWCr/usNFQkFKGoESLQWHC4NatOfaqd0HUcHwabYJclnPLPy9gK5S2jUpJ
+	 rV9IgcQp9LjeLUuuAxMERc7aF0UQR4bAzqx5AcP+4MwoPHXnNfzrFiryjr84vU2UI6UQ8
+	 pibMFWSHFiqIo1z5A2mckocIlODptOXPHEdecbt/mqq7kYlWQkslb2BrjbhQCNxJVFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400431;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=6xxpRl0ZHxDctQHP7Pv/onYhEuqDIuz+qTB9DnJAHkc=;
-	b=ix68V+ZfPZ4rFXbWQRSOyD/MeTH9CsHcnfIbqhSq7NyeTJ6hrjUGG5z2R5CvwHgL/JBp
-	 LfvRrrGQUDFq8nuPH3mDwhzRoKk0mV41VjavL0V9eiL737jqk3llPAFFfT/VvpeVbGAzl
-	 4ocwqhnwv+wohDaCUWIoUh2iljeXuIjGEKXTJtXmQL1LCf+u/ymvznui8XzLodeEu79ge
-	 61h3/5D5aUwsk4F4/khycMgtkvpW/FZ/rahjEKZPt6601Hf9GGvFZNVSr8ancYfepmX4L
-	 I66+bmXtJdwKpPMv9tfEKJc6RtbalQTHy7BFGIi37IKb2aTlk/UvjuRcn/JuQg0JOhg==
+	bh=BT/CIbGA4MxusLQR3W5Tb/j+JaAQdFNbknVEu2Qy0Uc=;
+	b=aMvORFek3IU6wFBUWmEtOj9/d9684thijuImnT+KG2OTlOW2Gtw2aGTAGTJg7C7xg85z
+	 nqgvQTuqmMBxB5FDufus/rTtlhvdkPbiJkQ/WujLBLGMlXP7v25q4IZLKcn1ia3gTz2Es
+	 lT7OzarL4yrLLC1f746BWR7hvWW/nlJ6sXabOiMSeK5uhBg2fJCfuxNX5qW0wG0Ys3VEc
+	 M8GVIo3qxl0b0AX1kTg9iTX3y+qElcrleCKsbrCXaIM5TbfnW+j2vr882OLt6CODWkmzT
+	 /aGA7HHIQMlMnSyV4t44JaNPDyG0CIHZLh4SdiyslHkJ1Isk+OyftWsDBBxMVJwiFXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EFQDcqEI;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Enc5bDAj;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEB0606A33D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:53:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FEB0606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C73E606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:53:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C73E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EFQDcqEI
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4f327bb8235so1756989fac.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:53:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Enc5bDAj
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86442dd436dso1700802a34.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:53:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400427; x=1798005227; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400430; x=1798005230; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6xxpRl0ZHxDctQHP7Pv/onYhEuqDIuz+qTB9DnJAHkc=;
-        b=EFQDcqEI5EXdqhv10fAtYm0yw0DOuBSW180xEi+9cDC3bK1YCEyYlnIWWbSBZt0vvU
-         b+P+XJmKYWdWbABqS/MhuWx1pTEGXmcizbnYcQKPSi0VZ1X+hTzQ5WHVPpszLuLkoB+P
-         cZUzpLoFO71VuPIkkR/s/pTnStsQXWg3rlLO6sHgBd/hNzes62s7yTZMnyrSccOnEglL
-         gP2MK/Kc06sfDvkMqv57rowzmD1Y+Ik7HCX0LfuJ/1Qq6ZgVXRWelNzC+gklKiYGgE7m
-         Smsf7N51GqHzMaJMd+OPktLUEjhE3vcdgPMdO0JaD+mkmeN9T+y8YGZrAEnlrVmBRM0p
-         e1sg==
+        bh=BT/CIbGA4MxusLQR3W5Tb/j+JaAQdFNbknVEu2Qy0Uc=;
+        b=Enc5bDAjpiDpXFhb5XxxmOG4fQDJeQ54dZMcYcQsOI67f7k8PC99imU8P9Fw9/BAQE
+         gaJqdDzr8lDW6orYQr7qQM8xf+4LBuztnbIXzsLPFHC+nSrsZ/b6UkA4VeaSlrxy4l+6
+         jVtAlY8IG6ciLU4mh8F8iovT6U+wItBfcGIFAL/VlDtfMX+Jazfbfq4r+tJ6hOzg/adm
+         zhBPTZ5QuKUxrUuExnXR8jr+LAisvrMxUPL6cRm5dFwexf9+yHUsgTDjeLtBEDpdM2bm
+         jlFjBmEPR/Kub33NX0tAiaiE6uoNl1Jmt8VVxxuV83dw6Uer4jfVvIRDyGbttEQfWgWD
+         /hfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400427; x=1798005227;
+        d=1e100.net; s=20260707; t=1797400430; x=1798005230;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6xxpRl0ZHxDctQHP7Pv/onYhEuqDIuz+qTB9DnJAHkc=;
-        b=VZmRRA6VwR5GjzdC6uBeZBbmoweqiwIDVC97EmSGtmh8KCT14uV2SWkTEf18xpKtKL
-         wXatsmiJ3jYGsR7T8RCQT7eiCBhzHxomyY6G7HOvBUC1/KPNCxp51dBoAYRSnSVwjpmD
-         ui/P6Z9NH6zYillkhd8znfC/ksssKt/D1818kTgVHrCMuIKJTvtzrIxvUZtmojm4a0ET
-         gLExpUz+RIfrcuyUNq7RXUHbaG1mYetSg7KycCgm2SAVEUUw9Ein6wgmzTDTL4ZJBIfP
-         aWLZo9E6OAYqtsO26euuftgF1nJiMYtZqL3lQPcy1oGxoKSmMXfWdWSe+VeS4xoQw45/
-         yzYA==
-X-Forwarded-Encrypted: i=1; AL+hErFkoCGeVUP2EgIUX2tm4ew5vFLEhpYBAzzGhQJXglT//iZMZi5MQWNMPpRn+/8+h2KefJtMOzeJ3Lpsw/c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNZP3VSmihUE+ig0Yksb4cQcUFfokn/0A9WSjVE8tzKdIWc+j7
-	y9hMu0M2WyzKpWChKOWq9CKS43mAkq4Zi3Q2TuiC0JwEpGpSynaMdfOVAsbCsrYwAmHEVFhJgd6
-	bfMPrx4PT2w==
-X-Received: from oafa32.prod.google.com ([2002:a05:6870:a1a0:b0:4a6:d38f:a0b2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:c2b3:b0:4a7:c737:5a13
- with SMTP id 586e51a60fabf-5091d3589b4mr1460513fac.4.1797400427008; Tue, 15
- Dec 2026 21:53:47 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:00 -0800
+        bh=BT/CIbGA4MxusLQR3W5Tb/j+JaAQdFNbknVEu2Qy0Uc=;
+        b=VUxhA0j76F/81hurU29hgm0FycRXUkDD1idGZsTm07N0UeZqx0Be+ZuynBSvgCmChu
+         A77rDmwd/7pOG4GzSOjP/CNKwHlfd7KgjOw6fha2/WB86ESD2BuN/UehrCbNkxkE56F4
+         kP1DCK9A0+cF47f/5qHlBtVda+E5nSJgHUo7ZxhYD9El9LpXMAhB/oR5mfFdm+HOBqe8
+         14pf63Xr+oKMOrtrUvl883o5k7aYRCbz4RTn4zNYtfy/SQCJP0D2eAJJiTbiY7reeBei
+         5LbO+ZwDmZbPlm2Rmo9Ant4rcUKyK+PXQUqNnH/WLHaNm0zbJmPsf5jUmG2QOCHUwrCe
+         Smjw==
+X-Forwarded-Encrypted: i=1; AL+hErECmFLCzN+OqGWSJpcnS/XpXrPno1B2ge7Neol/FoEANVuSuC/aIFs6OLHH96mNi3lKwrMQP3ynFKb9SMw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQ6oTnupG4u+Vn8V0ZJpp+PX404ADpTkOq4RpK17WUJbqExovG
+	iyLITMlXa61o3WPxpDP8BUkpfEqpXjVcAOqd+o3zKS02Armbg9fqN+zDKuXu+QBHAD9fmxu8i4y
+	GZB+WzgzU/w==
+X-Received: from otfu23.prod.google.com ([2002:a05:6830:2357:b0:866:11ae:5052])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:3d8f:b0:862:a9cc:75cb
+ with SMTP id 46e09a7af769-8661cf64950mr733348a34.34.1797400430083; Tue, 15
+ Dec 2026 21:53:50 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:01 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-12-irogers@google.com>
-Subject: [PATCH v14 11/24] perf config: Add core.lazy-load-symbols config and
- CLI options
+Message-ID: <20261216055313.281856-13-irogers@google.com>
+Subject: [PATCH v14 12/24] perf dso: Synchronize dso_cache access with dso->data.cache_lock
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -94,297 +93,271 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Previously only perf report, perf script, and perf top exposed
---lazy-load-symbols, and perfconfig had no knob to toggle
-symbol_conf.lazy_load_symbols for other subcommands.
+Add down_write_trylock() to rwsem and introduce a dedicated rw_semaphore
+(dso->data.cache_lock) to synchronize dso->data.cache instead of
+overloading dso__lock(dso). This preserves the perf_singlethreaded fast
+path on hot dso_cache_io() callers (such as Intel PT and CoreSight
+instruction decoding), allows concurrent multi-threaded cache reads, and
+avoids stalling cache hits behind dso__load() or addr2line subprocesses.
 
-Add:
-- core.lazy-load-symbols in tools/perf/util/config.c (documented in
-  perf-config.txt) so any perf subcommand can enable or disable lazy
-  symbol loading via perfconfig or PERF_CONFIG.
-- --[no-]lazy-load-symbols to perf annotate, perf c2c report, perf
-  diff, perf probe, perf trace, and perf bench internals symbols
-  (along with documentation in perf-{annotate,c2c,diff,probe,trace,
-  bench}.txt).
+Split __dso_cache__free() and __dso_cache__insert() with
+__must_hold(dso__cache_lock(dso)), returning the populated node from
+dso_cache__populate() so dso_cache_io() holds cache_lock across insert
+and dso_cache__memcpy() without an unlocked gap or retry loop.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/Documentation/perf-annotate.txt | 5 +++++
- tools/perf/Documentation/perf-bench.txt    | 2 ++
- tools/perf/Documentation/perf-c2c.txt      | 5 +++++
- tools/perf/Documentation/perf-config.txt   | 6 ++++++
- tools/perf/Documentation/perf-diff.txt     | 5 +++++
- tools/perf/Documentation/perf-probe.txt    | 5 +++++
- tools/perf/Documentation/perf-trace.txt    | 5 +++++
- tools/perf/bench/symbols.c                 | 9 ++++++++-
- tools/perf/builtin-annotate.c              | 2 ++
- tools/perf/builtin-c2c.c                   | 2 ++
- tools/perf/builtin-diff.c                  | 2 ++
- tools/perf/builtin-probe.c                 | 2 ++
- tools/perf/builtin-trace.c                 | 2 ++
- tools/perf/tests/builtin-test.c            | 7 ++++---
- tools/perf/util/config.c                   | 3 +++
- 15 files changed, 58 insertions(+), 4 deletions(-)
+ tools/perf/util/dso.c   | 82 ++++++++++++++++++++++++-----------------
+ tools/perf/util/dso.h   |  8 ++++
+ tools/perf/util/rwsem.c | 10 +++++
+ tools/perf/util/rwsem.h |  2 +
+ 4 files changed, 69 insertions(+), 33 deletions(-)
 
-diff --git a/tools/perf/Documentation/perf-annotate.txt b/tools/perf/Documentation/perf-annotate.txt
-index d27eff28ba4f..48251acf66d3 100644
---- a/tools/perf/Documentation/perf-annotate.txt
-+++ b/tools/perf/Documentation/perf-annotate.txt
-@@ -147,6 +147,11 @@ include::itrace.txt[]
- --demangle-kernel::
- 	Demangle kernel symbol names to human readable form (for C++ kernels).
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 56fac827e0d4..2246cdd541d7 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -1096,12 +1096,12 @@ static int bpf_size(struct dso *dso)
+ #endif // HAVE_LIBBPF_SUPPORT
  
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
+ static void
+-dso_cache__free(struct dso *dso)
++__dso_cache__free(struct dso *dso)
++	__must_hold(dso__cache_lock(dso))
+ {
+ 	struct rb_root *root = &dso__data(dso)->cache;
+ 	struct rb_node *next = rb_first(root);
+ 
+-	mutex_lock(dso__lock(dso));
+ 	while (next) {
+ 		struct dso_cache *cache;
+ 
+@@ -1110,10 +1110,18 @@ dso_cache__free(struct dso *dso)
+ 		rb_erase(&cache->rb_node, root);
+ 		free(cache);
+ 	}
+-	mutex_unlock(dso__lock(dso));
++}
 +
- --percent-type::
- 	Set annotation percent type from following choices:
- 	  global-period, local-period, global-hits, local-hits
-diff --git a/tools/perf/Documentation/perf-bench.txt b/tools/perf/Documentation/perf-bench.txt
-index ca53d6de2851..9d4056f6eb83 100644
---- a/tools/perf/Documentation/perf-bench.txt
-+++ b/tools/perf/Documentation/perf-bench.txt
-@@ -355,6 +355,8 @@ Suite for evaluating perf's event synthesis performance. The
++static void
++dso_cache__free(struct dso *dso)
++{
++	down_write(dso__cache_lock(dso));
++	__dso_cache__free(dso);
++	up_write(dso__cache_lock(dso));
+ }
  
- *symbols*::
- Suite for evaluating ELF symbol loading, sorting, and lookup performance.
-+The --[no-]lazy-load-symbols option controls whether symbol names are read
-+lazily from the binary only when needed.
+ static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
++	__must_hold_shared(dso__cache_lock(dso))
+ {
+ 	const struct rb_root *root = &dso__data(dso)->cache;
+ 	struct rb_node * const *p = &root->rb_node;
+@@ -1139,7 +1147,8 @@ static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
+ }
  
- *maps*::
- Suite for evaluating maps insertion, sorting, and lookup performance.
-diff --git a/tools/perf/Documentation/perf-c2c.txt b/tools/perf/Documentation/perf-c2c.txt
-index 7a0cf31be7ed..c6ac619618c2 100644
---- a/tools/perf/Documentation/perf-c2c.txt
-+++ b/tools/perf/Documentation/perf-c2c.txt
-@@ -154,6 +154,11 @@ REPORT OPTIONS
- --objdump=<path>::
-         Path to objdump binary.
+ static struct dso_cache *
+-dso_cache__insert(struct dso *dso, struct dso_cache *new)
++__dso_cache__insert(struct dso *dso, struct dso_cache *new)
++	__must_hold(dso__cache_lock(dso))
+ {
+ 	struct rb_root *root = &dso__data(dso)->cache;
+ 	struct rb_node **p = &root->rb_node;
+@@ -1147,7 +1156,6 @@ dso_cache__insert(struct dso *dso, struct dso_cache *new)
+ 	struct dso_cache *cache;
+ 	u64 offset = new->offset;
  
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- C2C RECORD
- ----------
- The perf c2c record command setup options related to HITM cacheline analysis
-diff --git a/tools/perf/Documentation/perf-config.txt b/tools/perf/Documentation/perf-config.txt
-index e68d6bfa32c3..9d1e0a8a85f8 100644
---- a/tools/perf/Documentation/perf-config.txt
-+++ b/tools/perf/Documentation/perf-config.txt
-@@ -222,6 +222,12 @@ core.*::
- 	addr2line-timeout::
- 		Sets a timeout (in milliseconds) for parsing 'addr2line'
- 		output.  The default timeout is 5s.
-+	lazy-load-symbols::
-+		Read and demangle userspace ELF symbol names only when perf
-+		needs them, reducing memory use when samples reference only a
-+		small fraction of a binary's symbols. Defaults to 'false'. Can
-+		be overridden by --[no-]lazy-load-symbols on supported
-+		subcommands.
+-	mutex_lock(dso__lock(dso));
+ 	while (*p != NULL) {
+ 		u64 end;
  
- 	hybrid-merge::
- 		Merge matching events from all hybrid core PMUs into one display
-diff --git a/tools/perf/Documentation/perf-diff.txt b/tools/perf/Documentation/perf-diff.txt
-index 8e4a3f093135..688da8a3ea82 100644
---- a/tools/perf/Documentation/perf-diff.txt
-+++ b/tools/perf/Documentation/perf-diff.txt
-@@ -189,6 +189,11 @@ OPTIONS
- 	Enable hot streams comparison. Stream can be a callchain which is
- 	aggregated by the branch records from samples.
- 
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- COMPARISON
- ----------
- The comparison is governed by the baseline file. The baseline perf.data
-diff --git a/tools/perf/Documentation/perf-probe.txt b/tools/perf/Documentation/perf-probe.txt
-index 2e5790325430..aa47b487f21b 100644
---- a/tools/perf/Documentation/perf-probe.txt
-+++ b/tools/perf/Documentation/perf-probe.txt
-@@ -154,6 +154,11 @@ OPTIONS
- 	Demangle kernel symbols. --no-demangle-kernel is also available
- 	for disabling kernel demangling.
- 
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- In absence of -m/-x options, perf probe checks if the first argument after
- the options is an absolute path name. If its an absolute path, perf probe
- uses it as a target module/target user space binary to probe.
-diff --git a/tools/perf/Documentation/perf-trace.txt b/tools/perf/Documentation/perf-trace.txt
-index fabb37258751..92a5b584a626 100644
---- a/tools/perf/Documentation/perf-trace.txt
-+++ b/tools/perf/Documentation/perf-trace.txt
-@@ -237,6 +237,11 @@ the thread executes on the designated CPUs. Default is to monitor all CPUs.
- 	because the file may be huge. A time out is needed in such cases.
- 	This option sets the time out limit. The default value is 500 ms.
- 
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- --sort-events::
- 	Do sorting on batches of events, use when noticing out of order events that
- 	may happen, for instance, when a thread gets migrated to a different CPU
-diff --git a/tools/perf/bench/symbols.c b/tools/perf/bench/symbols.c
-index c5043fc08198..0dcdd0976211 100644
---- a/tools/perf/bench/symbols.c
-+++ b/tools/perf/bench/symbols.c
-@@ -41,6 +41,8 @@ static const struct option options[] = {
- 		     "Number of incremental symbol appends per iteration (default: 200)"),
- 	OPT_BOOLEAN(0, "no-demangle", &no_demangle,
- 		    "Disable symbol demangling during ELF load"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_END()
- };
- 
-@@ -238,17 +240,21 @@ int bench_symbols(int argc, const char **argv)
- 	char exe_buf[PATH_MAX];
- 	const char *path;
- 	bool orig_demangle;
-+	bool orig_lazy = symbol_conf.lazy_load_symbols;
- 	bool skipped = false;
- 	int err;
- 
- 	argc = parse_options(argc, argv, options, bench_usage, 0);
- 	if (argc) {
- 		usage_with_options(bench_usage, options);
-+		symbol_conf.lazy_load_symbols = orig_lazy;
- 		exit(EXIT_FAILURE);
+@@ -1160,16 +1168,12 @@ dso_cache__insert(struct dso *dso, struct dso_cache *new)
+ 		else if (offset >= end)
+ 			p = &(*p)->rb_right;
+ 		else
+-			goto out;
++			return cache;
  	}
  
--	if (symbol__init(NULL) < 0)
-+	if (symbol__init(NULL) < 0) {
-+		symbol_conf.lazy_load_symbols = orig_lazy;
- 		return -1;
-+	}
- 
- 	orig_demangle = symbol_conf.demangle;
- 	if (no_demangle)
-@@ -268,6 +274,7 @@ int bench_symbols(int argc, const char **argv)
- 		err = do_synthetic_symbols_bench();
- 
- 	symbol_conf.demangle = orig_demangle;
-+	symbol_conf.lazy_load_symbols = orig_lazy;
- 	symbol__exit();
- 	return err;
+ 	rb_link_node(&new->rb_node, parent, p);
+ 	rb_insert_color(&new->rb_node, root);
+-
+-	cache = NULL;
+-out:
+-	mutex_unlock(dso__lock(dso));
+-	return cache;
++	return NULL;
  }
-diff --git a/tools/perf/builtin-annotate.c b/tools/perf/builtin-annotate.c
-index bbac3d391082..068fac3c6cd6 100644
---- a/tools/perf/builtin-annotate.c
-+++ b/tools/perf/builtin-annotate.c
-@@ -799,6 +799,8 @@ int cmd_annotate(int argc, const char **argv)
- 		    "Enable symbol demangling"),
- 	OPT_BOOLEAN(0, "demangle-kernel", &symbol_conf.demangle_kernel,
- 		    "Enable kernel symbol demangling"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_BOOLEAN(0, "show-total-period", &symbol_conf.show_total_period,
- 		    "Show a column with the sum of periods"),
- 	OPT_BOOLEAN('n', "show-nr-samples", &symbol_conf.show_nr_samples,
-diff --git a/tools/perf/builtin-c2c.c b/tools/perf/builtin-c2c.c
-index 403cdf06db49..9b57178513aa 100644
---- a/tools/perf/builtin-c2c.c
-+++ b/tools/perf/builtin-c2c.c
-@@ -3324,6 +3324,8 @@ static int perf_c2c__report(int argc, const char **argv)
- 		   "Specify disassembler style (e.g. -M intel for intel syntax)"),
- 	OPT_STRING(0, "objdump", &objdump_path, "path",
- 		   "objdump binary to use for disassembly and annotations"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_PARENT(c2c_options),
- 	OPT_END()
- 	};
-diff --git a/tools/perf/builtin-diff.c b/tools/perf/builtin-diff.c
-index 9fa8e900637b..3a75b30e5221 100644
---- a/tools/perf/builtin-diff.c
-+++ b/tools/perf/builtin-diff.c
-@@ -1296,6 +1296,8 @@ static const struct option options[] = {
- 		   "only consider symbols in these tids"),
- 	OPT_BOOLEAN(0, "stream", &pdiff.stream,
- 		    "Enable hot streams comparison."),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_END()
+ 
+ static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
+@@ -1229,7 +1233,6 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
+ {
+ 	u64 cache_offset = offset & DSO__DATA_CACHE_MASK;
+ 	struct dso_cache *cache;
+-	struct dso_cache *old;
+ 
+ 	cache = zalloc(sizeof(*cache) + DSO__DATA_CACHE_SIZE);
+ 	if (!cache) {
+@@ -1253,38 +1256,49 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
+ 
+ 	cache->offset = cache_offset;
+ 	cache->size   = *ret;
+-
+-	old = dso_cache__insert(dso, cache);
+-	if (old) {
+-		/* we lose the race */
+-		free(cache);
+-		cache = old;
+-	}
+-
+ 	return cache;
+ }
+ 
+-static struct dso_cache *dso_cache__find(struct dso *dso,
+-					 struct machine *machine,
+-					 u64 offset,
+-					 ssize_t *ret)
+-{
+-	struct dso_cache *cache = __dso_cache__find(dso, offset);
+-
+-	return cache ? cache : dso_cache__populate(dso, machine, offset, ret);
+-}
+-
+ static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
+ 			    u64 offset, u8 *data, ssize_t size, bool out)
+ {
+-	struct dso_cache *cache;
++	struct dso_cache *cache, *old;
+ 	ssize_t ret = 0;
+ 
+-	cache = dso_cache__find(dso, machine, offset, &ret);
++	if (out) {
++		down_read(dso__cache_lock(dso));
++		cache = __dso_cache__find(dso, offset);
++		if (cache) {
++			ret = dso_cache__memcpy(cache, offset, data, size, true);
++			up_read(dso__cache_lock(dso));
++			return ret;
++		}
++		up_read(dso__cache_lock(dso));
++	} else {
++		down_write(dso__cache_lock(dso));
++		cache = __dso_cache__find(dso, offset);
++		if (cache) {
++			ret = dso_cache__memcpy(cache, offset, data, size, false);
++			up_write(dso__cache_lock(dso));
++			return ret;
++		}
++		up_write(dso__cache_lock(dso));
++	}
++
++	cache = dso_cache__populate(dso, machine, offset, &ret);
+ 	if (!cache)
+ 		return ret;
+ 
+-	return dso_cache__memcpy(cache, offset, data, size, out);
++	down_write(dso__cache_lock(dso));
++	old = __dso_cache__insert(dso, cache);
++	if (old) {
++		/* we lose the race */
++		free(cache);
++		cache = old;
++	}
++	ret = dso_cache__memcpy(cache, offset, data, size, out);
++	up_write(dso__cache_lock(dso));
++	return ret;
+ }
+ 
+ /*
+@@ -1892,6 +1906,7 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
+ 		mutex_init(&dso->lock);
+ 		refcount_set(&dso->refcnt, 1);
+ 		data = &dso->data;
++		init_rwsem(&data->cache_lock);
+ 		data->cache = RB_ROOT;
+ 		data->fd = -1;
+ 		data->status = DSO_DATA_STATUS_UNKNOWN;
+@@ -1930,6 +1945,7 @@ void dso__delete(struct dso *dso)
+ 	dso__data_close(dso);
+ 	auxtrace_cache__free(RC_CHK_ACCESS(dso)->auxtrace_cache);
+ 	dso_cache__free(dso);
++	exit_rwsem(dso__cache_lock(dso));
+ 	dso__free_a2l(dso);
+ 	dso__free_a2l_libbfd(dso);
+ 	dso__free_libdw(dso);
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 75483598e093..bbdf3318e8db 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -13,6 +13,7 @@
+ #include "build-id.h"
+ #include "debuginfo.h"
+ #include "mutex.h"
++#include "rwsem.h"
+ #include "symbol.h"
+ #include <internal/rc_check.h>
+ 
+@@ -303,6 +304,7 @@ struct dso_cache {
  };
  
-diff --git a/tools/perf/builtin-probe.c b/tools/perf/builtin-probe.c
-index a67b565278ae..66b70392bc33 100644
---- a/tools/perf/builtin-probe.c
-+++ b/tools/perf/builtin-probe.c
-@@ -596,6 +596,8 @@ __cmd_probe(int argc, const char **argv)
- 		    "Enable symbol demangling"),
- 	OPT_BOOLEAN(0, "demangle-kernel", &symbol_conf.demangle_kernel,
- 		    "Enable kernel symbol demangling"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_BOOLEAN(0, "cache", &probe_conf.cache, "Manipulate probe cache"),
- 	OPT_CALLBACK(0, "symfs", NULL, "directory[,layout]", SYMFS_HELP,
- 		     symbol__config_symfs),
-diff --git a/tools/perf/builtin-trace.c b/tools/perf/builtin-trace.c
-index 101511c79c63..56f231afc59a 100644
---- a/tools/perf/builtin-trace.c
-+++ b/tools/perf/builtin-trace.c
-@@ -5883,6 +5883,8 @@ int cmd_trace(int argc, const char **argv)
- 			"print the PERF_RECORD_SAMPLE PERF_SAMPLE_ info, for debugging"),
- 	OPT_UINTEGER(0, "proc-map-timeout", &proc_map_timeout,
- 			"per thread proc mmap processing timeout in ms"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_CALLBACK('G', "cgroup", &trace, "name", "monitor event in cgroup name only",
- 		     trace__parse_cgroups),
- 	OPT_INTEGER('D', "delay", &trace.opts.target.initial_delay,
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index 26e608167d9f..c88e96988a99 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -2468,17 +2468,18 @@ int cmd_test(int argc, const char **argv)
+ struct dso_data {
++	struct rw_semaphore cache_lock;
+ 	struct rb_root	 cache;
+ 	struct list_head open_entry;
+ 	int		 fd;
+@@ -663,6 +665,12 @@ static inline struct mutex *dso__lock(struct dso *dso)
+ 	return &RC_CHK_ACCESS(dso)->lock;
+ }
  
- 	/*
- 	 * Isolate the test suite from the user's ~/.perfconfig to ensure
--	 * behavior isn't impacted by custom variables (e.g. core.hybrid-merge).
-+	 * behavior isn't impacted by custom variables (e.g. core.hybrid-merge
-+	 * or core.lazy-load-symbols).
- 	 * Setting PERF_CONFIG isolates the perf commands run by the shell
- 	 * tests, config_exclusive_filename does the same for this process.
--	 * Config values already read by main's perf_config are reset here, so
--	 * far only the hybrid-merge value is known to alter test output.
-+	 * Config values already read by main's perf_config are reset here.
- 	 */
- 	if (setenv("PERF_CONFIG", "/dev/null", 1) < 0)
- 		return -1;
- 	config_exclusive_filename = "/dev/null";
- 	perf_config__exit();
- 	symbol_conf.hybrid_merge = false;
-+	symbol_conf.lazy_load_symbols = false;
- 
- 	/* Unbuffered output */
- 	setvbuf(stdout, NULL, _IONBF, 0);
-diff --git a/tools/perf/util/config.c b/tools/perf/util/config.c
-index 83963e607506..214f3a331b55 100644
---- a/tools/perf/util/config.c
-+++ b/tools/perf/util/config.c
-@@ -493,6 +493,9 @@ static int perf_default_core_config(const char *var, const char *value)
- 	if (!strcmp(var, "core.addr2line-disable-warn"))
- 		symbol_conf.addr2line_disable_warn = perf_config_bool(var, value);
- 
-+	if (!strcmp(var, "core.lazy-load-symbols"))
-+		symbol_conf.lazy_load_symbols = perf_config_bool(var, value);
++static inline struct rw_semaphore *dso__cache_lock(struct dso *dso)
++	__returns_ctx_lock(&RC_CHK_ACCESS(dso)->data.cache_lock)
++{
++	return &RC_CHK_ACCESS(dso)->data.cache_lock;
++}
 +
- 	if (!strcmp(var, "core.hybrid-merge")) {
- 		/*
- 		 * Note, this is for sampling tools like perf report and top.
+ static inline const char *dso__long_name(const struct dso *dso)
+ {
+ 	return RC_CHK_ACCESS(dso)->long_name;
+diff --git a/tools/perf/util/rwsem.c b/tools/perf/util/rwsem.c
+index cc720b482333..ee0af897d135 100644
+--- a/tools/perf/util/rwsem.c
++++ b/tools/perf/util/rwsem.c
+@@ -59,6 +59,16 @@ int down_write(struct rw_semaphore *sem)
+ #endif
+ }
+ 
++bool down_write_trylock(struct rw_semaphore *sem)
++	__no_context_analysis
++{
++#if RWS_ERRORCHECK
++	return mutex_trylock(&sem->mtx);
++#else
++	return perf_singlethreaded ? true : (pthread_rwlock_trywrlock(&sem->lock) == 0);
++#endif
++}
++
+ int up_write(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
+diff --git a/tools/perf/util/rwsem.h b/tools/perf/util/rwsem.h
+index 235bb63c92d0..e8b9e2c1f3c8 100644
+--- a/tools/perf/util/rwsem.h
++++ b/tools/perf/util/rwsem.h
+@@ -2,6 +2,7 @@
+ #define _PERF_RWSEM_H
+ 
+ #include <pthread.h>
++#include <stdbool.h>
+ #include "mutex.h"
+ 
+ /*
+@@ -25,6 +26,7 @@ int down_read(struct rw_semaphore *sem) __acquires_shared(sem);
+ int up_read(struct rw_semaphore *sem) __releases_shared(sem);
+ 
+ int down_write(struct rw_semaphore *sem) __acquires(sem);
++bool down_write_trylock(struct rw_semaphore *sem) __cond_acquires(true, sem);
+ int up_write(struct rw_semaphore *sem) __releases(sem);
+ 
+ #endif /* _PERF_RWSEM_H */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
