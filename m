@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415042;
-	b=d8KemSHVqWTQPmHXQii5enLRAkNihEvIPCB5nC/g9DLjyNTnGqF4lIuo/59sKDc5M484
-	 KlqbUNmvQ7TmC91SP82LoIqOTZgh8MuZWOSM2dfYHeGDfsPJ29iHrvk2e99HzLoVH8TnO
-	 ax57WJ+8jxxh09cMp9eria9VsTXk5b0o9w2wOZoASwqaTt0hW0pmwCihvZsq2Z5+na690
-	 LN8LGi+XkhSfjdQJun1BxNMCHm3MPncbBBTVHcdf/xlJY2p4w17jZZySsuRJUXI97D5Mz
-	 Uo/pZm+MjzZJAoT6twAmS/0qY3W88ljIlex1plkScSwhdQ8Ee+oBWf+K9INUNAmsWvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415042;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=so4CFhPk/YgVwy++hlEwDcXZOgR9ZUK4NpAGA2rc1/w=;
-	b=FDejSPJbhPem62PvEFvnUax85VW02oCxcoclXu1wIY5tKmGBFVw4Okg7tjQf+C5CZtWC
-	 DVzGzV39pWOB6accX2icQZPEm2gLt6k/ke2PcCeIzh6jXSy/WbEoV/gpC9rtuWW+/oNCy
-	 qWQg6cVRgHOgxrCiITYW9jXU8f+Zb0VrbQ/WVbdmgbfQlexqEIgiJ9foiVWds9TJR1R2N
-	 z8EOV38KrNGYPHYtU9mfZt6HxHDRDVR66h3twicW3E8PPp7/F0aF41kTfUC70+1OC9BzC
-	 /3u9osgWaMuT6FqRLRGAwZ3VO2zVW1kCjzEgF6G4WuksRcOJWKpixUBoziA9kUM37wg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=PRrn9l2K;
-	arc=none smtp.remote-ip=35.162.73.231
-Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797415038;
+	b=ou2l/dZvY3daQGXRjwV0Mm5m4kube5TjrkAfXkf94J9C8GJcpQVHJKwjJupm0UUHQ1As
+	 Y8YD7w3I9+tk4qki4g30pfqRGMoteTJZHjuoX6JKqToeIbYc9T53b6EPHSZEn7GupPOPx
+	 gYPT5j1FeDOkPHh9stclxF3Zq7IiCG95CjrZnuMs9FYvQu3szqwWup4DgsLJeevkFQnA5
+	 jIyxPkmwUmJ2GftKeUQmSLhsQdyOuKyiZiiLa4l6v1gxw6xRoPmpxHx44j/99x7iI2/W6
+	 afRgCWQPeDY46x3W7mBT0Y/LGRaWg+vClbpW9lk94nzHmLNZBf+wm2qBwIz148Y8J4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415038;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=UMoKKBe6gGZPHN/TJl6pDVEBDKjvs1ugWfZQyQ/qVkc=;
+	b=jxXRMhDDhfNycEeoN09Ssy2OW0pGr0TZcQgM1aM0Em0ZiS4rDSKVd9l1S3bBbUfJaO4l
+	 r6GhBZY5JLFbnk9QVj5zdUq2C9EdLsddBTbE+PLZKnTKj+DSMYND0ZmKBf/7BcKi3vuqV
+	 F9ogaCaZwvtWbQpxx1Pqkty5pV8QVatWuiV80xIZvqsvGNTw0EzqmbEB2we1jKD21JH7B
+	 IV/1gkEZ6KC+VOSXRVYDIANcWo3RNOAQ3gpzhghEnrrK011BfbxAAOsIFYCj6Yj/f/AhN
+	 7CcOZkMp0qPNeZUYdvUaAHgt/dQJkTv6nPULGalvBCsnAsEbXhJ8pCT6/Qdaw1zuI9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N08L9uAi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.65
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012065.outbound.protection.outlook.com [52.101.53.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268A1606A32D;
-	Wed, 16 Dec 2026 09:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 268A1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6D0606A320;
+	Wed, 16 Dec 2026 09:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6D0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=PRrn9l2K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415041; x=1828951041;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=so4CFhPk/YgVwy++hlEwDcXZOgR9ZUK4NpAGA2rc1/w=;
-  b=PRrn9l2Ks+KpOb209V+IZy51JKylv4LNdz+NikaXHwFgAUn0VTLcu6xj
-   m+iPr7KSvn9suS10hH/2lgbZYtmdJkFrZcSxFFxzJffQq67eaTHXyz/+w
-   4PCmtw5cqvtwj7nZRV5+GR6BA7mFqnMNN7Wty/AGca0zzuOMDKQt652sB
-   fNqUCrTMbdZARAOAxJPTOtHUxqV0W0g966JeRet0MlFzMp0CvE3+fj/Wj
-   Jz29r4Z4qCVbt5jG4bdbq+Qip6dtRk6sEpvndSEQMi9un3uj3dFQvjFV7
-   i3LuXWrf5QVPJaGJQqTwZx1QJ7PjazSvGWkigpj5gEaCWQncXSSNLTmjF
-   Q==;
-X-CSE-ConnectionGUID: lUeGxotIQXqkg/TA/9M4cg==
-X-CSE-MsgGUID: wPn38u4sRDK3tHLOPDkTWQ==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36971415"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:57:18 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:29366]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
- id 9a8b4710-ad29-4d74-bb64-33a19eac0e38; Wed, 16 Dec 2026 09:57:18 +0000 (UTC)
-X-Farcaster-Flow-ID: 9a8b4710-ad29-4d74-bb64-33a19eac0e38
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 09:57:17 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 09:57:11 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 03/40] nitro_enclaves: Expose CPU pool state under sysfs
-Date: Wed, 16 Dec 2026 09:54:39 +0000
-Message-ID: <90aa834f0e569140aac257883ffb60226c27b98a.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N08L9uAi
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tGLRLXpF0mD1l5N+h55IqgB0Y3ypNlGKrQlJCEOtrX3RCM/4AWZraDiO8G8j1b2oIxKTh8+nne7Y553dd4E/M8XPMlq0Yto0NcFWHx82kDjTvEWaQz4ynFkQ6jqs3aYgVXjjaJwgwUlCkfqmrAEzpIwkp2bzwgsGSyZfJD2AtfLDOFONEk5j+NfJaA2/b8bWgYY5Js986cQAzl1CU9nsV4zfpIbUQRbicgyeKfjrY6xLHLTi2VF1QAWXiSs0AWneIPF9IoJnXI24/QdoD7oRr6XRaRLMfgmpMvrJAuJtlmG+vEOfpU+CjN1WhInItLOgDxND9mb8jYsCgcOLelpjxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UMoKKBe6gGZPHN/TJl6pDVEBDKjvs1ugWfZQyQ/qVkc=;
+ b=bpjbMah1zAd+qYQnocg5HvAry3EsynZBruRdpLK9M99U+wRilAGxgpm/lDDSWmdREF9VtRfB54Y0R5ReBeaRboTGQcx5j7LTi1WY1S0kKut20Rs3inks3Ifl6gRyD/fC3LelXr7N1C4YVHO8j06+ohBHl/kkldecn6/2Yf37hhvZJIMWRonLQKLU2nA1EAhiWRTGObdux/lN2dfNFYYTmbnsY1qAUwK9p5S9o1nC38v9ByMnpe/b3p4JjYEMawU9R9iClG/GQJZVPISO3VJBhBIJJvOpz/18sDV+hJqm7LyPafjwj6ab1+wNY/88uYgR6EW39RsxdoD6dXocIy2fJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UMoKKBe6gGZPHN/TJl6pDVEBDKjvs1ugWfZQyQ/qVkc=;
+ b=N08L9uAiQAcRhepbj0H3dVpzIkyuuaSPI8pKz7kD32lDjSNDBppOwHJK9iyHWbVUVOKvcXpHGdKpLH6NsenK3lGpyxUbniBaE493Pp4EVMEyhlt5sSzv71/qiWxYAaZKyMlksOmJIgGwLOym+hyWbNgxrSAjhI90hetAH8BrUlA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS7PR12MB5934.namprd12.prod.outlook.com (2603:10b6:8:7d::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 09:57:14 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
+ 09:57:14 +0000
+Message-ID: <8e6efc73-9f17-455c-9323-df8823199e2f@amd.com>
+Date: Wed, 16 Dec 2026 10:57:07 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/7] dma-buf/dma-fence: Add cleanup helper
+To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
+Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ Jiwoo Kim <arpe1618@gmail.com>, Connor Abbott <cwabbott0@gmail.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ "open list:DMA BUFFER SHARING FRAMEWORK" <linux-media@vger.kernel.org>,
+ "moderated list:DMA BUFFER SHARING FRAMEWORK"
+ <linaro-mm-sig@lists.linaro.org>, open list <linux-kernel@vger.kernel.org>
+References: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
+ <20261215223743.233144-2-robin.clark@oss.qualcomm.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261215223743.233144-2-robin.clark@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BL1PR13CA0135.namprd13.prod.outlook.com
+ (2603:10b6:208:2bb::20) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,830 +101,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS7PR12MB5934:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1a9d4076-8061-443e-83f0-08df5b5af5e8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	yi6Gk/JMUMmJCRayZUW+xgDBqhxfmFW0R0Hr+pjk6I11g6Lqnzne1ZSjA8Bp2BloYcA+TARF3U9FlAG5M+Dyv4RlQLaaiOdIRF+fzU5OTuoDa7N96eeMe4X6tFyt0KfRGp7MRdHJh2pT7GQfxX9/z+DIZ3QvF3JBfgagwQQuK51b/YgocIcVZ6AwhbSlHs4U4RRI3Umjn81H0ue4LhzHPK0y1n4Jgoalj0+9MUNOY5V4cDdNsUsbYupoNZp6WFI0LgpmPrHYdJQw6r7PTPvnQ5OIatjWVBOqH0qN7fb8nGnOnWxYlVbGFdXuKzSzshk3uOrfBq73acWgEQFmXQCvGsQQeeaYXJWZ9VqjYK4t2eBlygOVOh78SBVGJRyEaew8NXPzeVaKdvYDWrhIIat5SyCxGgzDJgG8wkqxp1jTSzSxvlllMsiV10FM+CpE2z3IbT7Et0OVsM14pPJZOfQghEsJ9iwv0sGCqidzFKwJypo+Y87Kuq75ff30aie+qTE3uoOCrHXvRP9pXxBvB8Hj7kGagh1hvODLDgTgOQ1DIg+cgPmTyNtVvHHVk+8r7odLbXcDoto3VBLQ1sny3PHauYeRZ75fdRCXjmuI/Vg3YRVAeHfIwkx3N1iuctTXhYTkLjG5ZU6BxFSOU/JdsXjzClNY8Hqcu4jnH6v5eXPZlu4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OXovS1JEdFlaejJRYkJrMUFYWVQ3MmpXNXYvNXp4bHJxTUdIQTg1VkE2NkVP?=
+ =?utf-8?B?Yk1DTTJ6U0ovQUdjNFN3VngrUjI4VVY4OUxEV09GeGFtdEhKQWRBRWxIaEVJ?=
+ =?utf-8?B?My9FL0ovWFdoVTJwYjk3ZDlPSkZnY0RmUlpEWlpLU0Y5SDNLeTVqYWJwZ08y?=
+ =?utf-8?B?d2ozZnFpM0NqVzFSdDVpL0kvaFk2Y2dzSHorbklLdzdJdWFkUTZYbmRiOFdi?=
+ =?utf-8?B?REZvNUJnSXluYTF1MTUvcXlkNXRtR01aVUdDc1Ewa1hJSUEwS3gwV3BZTU8x?=
+ =?utf-8?B?ZFFyK2xtOGtzcE5DUDdIRG1tMGQ1aFg5SlNPbVQ5dmRHYkVKdnVjQkxMTENn?=
+ =?utf-8?B?aTYwMnB0QStRWkM0blhMMXNKeGdxdXN5WkdyUUc4bWtaSHllWEJWY2d6NE5s?=
+ =?utf-8?B?Rkt3OWNYRFkrNmFFcnd3aTA2NXpwcmhYbWR2cjBTd2Roa0liMktrek9NdFhj?=
+ =?utf-8?B?UWRvT28rM1hQMXhlL3Q0U21FY21ZMUtHaUJPNXNRK1JPcXJ6TnAyeW1TOXFt?=
+ =?utf-8?B?QlZPTmRiWVpGWmlDaHArT01hbjgzaDNwYmtUZ2MvbjU5TWxwMkJnamNUUFh4?=
+ =?utf-8?B?UHExcXBhOGZIVUdSTTVWdmNIL0NMWTY0Z25iZW11QmczdUlCK0JLQjBqcjVD?=
+ =?utf-8?B?dGd5TDNST3RyTllDY21KY2NlRzF4R1FjYkQ5SjBHUFFkUDZwekJVMng5SU1O?=
+ =?utf-8?B?dGJXSnFBdFl0UVlIZi90R21BeDRvdGlqYm5nakpKR2dJbW1TQlRKU2podWo5?=
+ =?utf-8?B?NkR6TS9tY1VXYys0MTc4QUVndmRDVGI5VnVBTUd6cGk0Qy84T05uMGoxN2Jj?=
+ =?utf-8?B?dGZxQnFtSU5INUJJMy96OVRCUWRVYkt6WXp6dWZkRkhGOTdWUFBVQXRQTkM1?=
+ =?utf-8?B?cWNmSVpBZFF4clVYQlNpWk15TnpKSjBnVndLODNUTWRyRkkzWW92YnY2RXJO?=
+ =?utf-8?B?b0tndGk3QWNZNGJuZTI3Y2ZaS3EreEJmV2ltRkdUVCsyZUNxbEsydjMwSGkz?=
+ =?utf-8?B?Y2FobzZxbkdMWS9kRTU2WXdzSGRDTDViNytvYW1FU2preHlRb1oxbmZEVlMr?=
+ =?utf-8?B?L3AyVi93d0c2TFlUQUVMekR4SUkrWEtKd09TWHZzMVNaY2IzSTZ3bXNjcURR?=
+ =?utf-8?B?TWh4TmtvbmlEWnRlYXJIcmhjODlWYUJjaG1DMzRBdENSa014YVhKNFdzVTlP?=
+ =?utf-8?B?WGNsRjdsOGExUlFrT0xEaVltblN5czdGemFGZmo3cDdiSGIvWUkvTTc2WEdy?=
+ =?utf-8?B?SElXdFRiRDZHdXh5L0RUOVE4cTlsb2w4NzB1TEIxWkVPM2V5dGtOc2hOVG5j?=
+ =?utf-8?B?RzNMZEVnN1lsYTJPWVJJTG5EMWhMbmVCWWJkK043ZnRSSkY0SFFOODFrK1dW?=
+ =?utf-8?B?bEpMMkl0OW55UE4rVkxzcElqWEdJbzE2SjJrRHBlQkREZG9DMnpQRjBTQzg4?=
+ =?utf-8?B?aDdCQUNYOE9SSTlIR3hoZERxa21iY3NKNCtvbFpFaWR4RUwySW0xNHlYakl2?=
+ =?utf-8?B?SVhXZVM3VGpzM2pqbXJrMXBsbEVzTC9BZWNmTXZjNnU5TTA5SjJlamtPd1pj?=
+ =?utf-8?B?eVdoakQvUHlRZFdIU240bUpDcVlTMmI5QkdqQW5vOFkzQ3RWc2o5UUFTbnBQ?=
+ =?utf-8?B?WmpWSldQTjlkQ3FiK0RkNWpqNTNtaWJkMWtqU24ySkxoNmluZldyWVBQbGh5?=
+ =?utf-8?B?YVFNU2tORUxnZFhQZnN1RStFRloyVDJ4Y2NHdzVua3RWZGZFZlI0cWxJUUFF?=
+ =?utf-8?B?eHFZSEVEaWNOakJ3OUhaY0xtTVB4ZXFUQ2RiVzM1QWR0djFXQWZYVVVrWWN2?=
+ =?utf-8?B?ckUwYnpsRG1IL2ZpSUswQm9Gb1pEUUhITXlRY0pPdUova2oxeUJOZ1d1MWFG?=
+ =?utf-8?B?RWk5R0NCdk1SQ3NXUWg2L2JpWGpsVXZoZHhtVnBSeitzNjVkWmJFbDV6YXdr?=
+ =?utf-8?B?ZFlCK213djZXNVl4c1JsenFwQnVQaWkxM3E1dWZFMkpuWjlMa2dMa25WNXpi?=
+ =?utf-8?B?YWx0ZTVINmNjOXJDcnc1TmxJVEM1UTdnSk91dEhRb0JoNFlrZW1YTTVMdzlv?=
+ =?utf-8?B?SC8wV3ppakVaaDMybTYxQzlqdGVlT0R3d0VYQkoxZHBkc2FwZnJrenR4M1J2?=
+ =?utf-8?B?VEs2Z3FSbkEyaCtWZ3RZOGFucmtWZ2EzaHlRNlcrSXdEVjF0VVFub2tTek9X?=
+ =?utf-8?B?NVd1dzJ3YThwOHEvMTJ4ZmdmTGZTR1BjS0hOV0dSVXlqRVpNSnpBSmJDdkMx?=
+ =?utf-8?B?OFVXNlpWbm5qN3RUSUQvdHVBekNEdWJvUTNJUjAxcnZoMmpEbEQ3NTVuOFhn?=
+ =?utf-8?Q?XpHGavUb9lkC2qUht8?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1a9d4076-8061-443e-83f0-08df5b5af5e8
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:57:14.4636
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: T3azJtFKvq2i676ZbNeLTxt4HLn2nWzZfuysISIlKj8MW39/N+ibsHvl8rEkmJCb
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5934
 
-When using the dedicated CPU pool, orchestrators need to know whether
-there is actually capacity left to spawn a new enclave or sandbox on
-a given target NUMA node. The easiest place to expose that is sysfs.
+On 12/15/26 23:37, Rob Clark wrote:
+> Make error handling vs refcnting paths easier by allowing a dma_fence to
+> be annotated with __free(dma_fence).
+> 
+> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 
-Report the pool under
-/sys/devices/virtual/misc/nitro_enclaves/cpu_pool/: total, used and
-avail, once as total and once in a nodeN subdirectory per node.
-The files are binary attributes, because a CPU list can outgrow the one
-page a device attribute gets.
+Reviewed-by: Christian König <christian.koenig@amd.com>
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
-v1 -> v2:
+Feel free to merge through drm-misc-next.
 
-  - Adapt to the CPU pool fixes that build the pool before publishing it
-  - Set the sysfs CPU masks at publish and clear them on detach
+Thanks,
+Christian.
 
- .../sysfs-devices-virtual-misc-nitro_enclaves |  75 ++++
- MAINTAINERS                                   |   1 +
- drivers/virt/nitro_enclaves/ne_misc_dev.c     | 421 ++++++++++++++++--
- drivers/virt/nitro_enclaves/ne_misc_dev.h     |   3 +
- drivers/virt/nitro_enclaves/ne_pci_dev.c      |  16 +
- 5 files changed, 489 insertions(+), 27 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
-
-diff --git a/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves b/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
-new file mode 100644
-index 0000000000000..596054b75e0cf
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
-@@ -0,0 +1,75 @@
-+What:		/sys/devices/virtual/misc/nitro_enclaves/cpu_pool/total
-+What:		/sys/devices/virtual/misc/nitro_enclaves/cpu_pool/used
-+What:		/sys/devices/virtual/misc/nitro_enclaves/cpu_pool/avail
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	aws-nitro-enclaves-devel@amazon.com
-+Description:
-+		Read-only. CPU-list strings describing the Nitro Enclaves CPU
-+		pool. The pool is handed out a whole core at a time, so these
-+		files name threads but move in units of a core:
-+
-+		total
-+			every CPU thread dedicated to the pool
-+
-+		used
-+			every thread of every core an enclave holds, including
-+			the ones it has not made vCPUs of yet
-+
-+		avail
-+			every thread of every core no enclave holds, so the set
-+			a new enclave can draw from
-+
-+		A thread leaves used when the enclave holding it is freed.
-+		A release that fails part way through keeps the thread in
-+		used. total changes when the pool is reconfigured, which
-+		requires that no enclave exists.
-+
-+		A read longer than one page is served in parts, and each part
-+		renders the pool as it stands when that part is read. A thread
-+		that changes hands during such a read can be missing from every
-+		part, and the parts joined together can fail to parse as a CPU
-+		list at all - see the warning in the kerneldoc of
-+		bitmap_print_bitmask_to_buf() in lib/bitmap-str.c, which
-+		bitmap_print_list_to_buf() refers to.
-+
-+		NE_ADD_VCPU auto-pick and NE_ADD_ANY_VCPU each look for a free
-+		thread of a core the enclave already holds before taking a
-+		core out of avail, so the thread either returns can be one
-+		avail does not list.
-+
-+		A read takes the pool lock, so it can wait for a write to
-+		ne_cpus to finish.
-+
-+What:		/sys/devices/virtual/misc/nitro_enclaves/cpu_pool/nodeX/total
-+What:		/sys/devices/virtual/misc/nitro_enclaves/cpu_pool/nodeX/used
-+What:		/sys/devices/virtual/misc/nitro_enclaves/cpu_pool/nodeX/avail
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	aws-nitro-enclaves-devel@amazon.com
-+Description:
-+		Read-only. The cpu_pool files of the same name, over the
-+		threads of NUMA node X alone. There is a nodeX directory for
-+		each node that was online when the device was probed, and its
-+		files read empty for a node the pool holds no thread of.
-+
-+		A thread appears under exactly one node, the one its core was
-+		on while that core was still online. The driver offlines the
-+		threads it takes into the pool, so
-+		/sys/devices/system/node/nodeX/cpulist stops listing them and
-+		is not what these files are cut from.
-+
-+		nodeX/used and nodeX/avail are cut out of nodeX/total the way
-+		used and avail are cut out of total, so a node file and its
-+		pool-wide counterpart cannot disagree, and the nodeX/total of
-+		every node join to total.
-+
-+		NE_ADD_ANY_VCPU takes a core from the node it names, so
-+		nodeX/avail is what a request for that node can draw on. What
-+		is written above about a read longer than one page, and about
-+		the free thread of a held core that avail does not list,
-+		holds for these files as well.
-+
-+		The directories appear once the device has been probed and the
-+		misc device registered, so a reader that opens the misc device
-+		the moment it appears can find cpu_pool empty.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6362229368c09..687b46e7d067a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19913,6 +19913,7 @@ R:	The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>
- L:	linux-kernel@vger.kernel.org
- S:	Supported
- W:	https://aws.amazon.com/ec2/nitro/nitro-enclaves/
-+F:	Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
- F:	Documentation/virt/ne_overview.rst
- F:	drivers/virt/nitro_enclaves/
- F:	include/linux/nitro_enclaves.h
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 8c3e8d0354e51..7ab89f36dd024 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -12,11 +12,14 @@
- #include <linux/build_bug.h>
- #include <linux/capability.h>
- #include <linux/cpu.h>
-+#include <linux/cpumask.h>
- #include <linux/device.h>
- #include <linux/file.h>
- #include <linux/hugetlb.h>
- #include <linux/ioctl.h>
- #include <linux/kernel.h>
-+#include <linux/kobject.h>
-+#include <linux/kstrtox.h>
- #include <linux/limits.h>
- #include <linux/list.h>
- #include <linux/miscdevice.h>
-@@ -33,6 +36,8 @@
- #include <linux/range.h>
- #include <linux/slab.h>
- #include <linux/stddef.h>
-+#include <linux/string.h>
-+#include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/uaccess.h>
- #include <uapi/linux/vm_sockets.h>
-@@ -95,18 +100,6 @@ static const struct file_operations ne_fops = {
- 	.compat_ioctl	= compat_ptr_ioctl,
- };
- 
--static struct miscdevice ne_misc_dev = {
--	.minor	= MISC_DYNAMIC_MINOR,
--	.name	= "nitro_enclaves",
--	.fops	= &ne_fops,
--	.mode	= 0660,
--};
--
--struct ne_devs ne_devs = {
--	.ne_misc_dev	= &ne_misc_dev,
--	.lock		= __RWSEM_INITIALIZER(ne_devs.lock),
--};
--
- /*
-  * TODO: Update logic to create new sysfs entries instead of using
-  * a kernel parameter e.g. if multiple sysfs files needed.
-@@ -165,6 +158,19 @@ static const struct kernel_param *ne_cpus_kp;
-  *				ne_setup_cpu_pool() offlines them, because
-  *				cpu_to_node() is not documented to answer for an
-  *				offline CPU.
-+ * @node_cpus:			The threads of the pool on each NUMA node, indexed
-+ *				by node id and sized by nr_node_ids. It partitions
-+ *				@total_cpus: a thread sits in the entry of the node
-+ *				its core was on while that core was still online,
-+ *				which is the node @core_nid records for the same
-+ *				core. NULL if no pool is set up.
-+ * @total_cpus:			Every CPU thread in the pool, as parsed from
-+ *				ne_cpus. Empty if no pool is set up.
-+ * @used_cpus:			The subset of @total_cpus that enclaves hold.
-+ *				A whole core enters when an enclave takes it
-+ *				and leaves when the enclave is freed, in
-+ *				the same two places that move the core out of
-+ *				and back into @avail_threads_per_core.
-  */
- struct ne_cpu_pool {
- 	cpumask_var_t	*avail_threads_per_core;
-@@ -172,12 +178,330 @@ struct ne_cpu_pool {
- 	unsigned int	nr_parent_vm_cores;
- 	int		numa_node;
- 	int		*core_nid;
-+	cpumask_var_t	*node_cpus;
-+	struct cpumask	total_cpus;
-+	struct cpumask	used_cpus;
- };
- 
- static struct ne_cpu_pool ne_cpu_pool = {
- 	.mutex = __MUTEX_INITIALIZER(ne_cpu_pool.mutex),
- };
- 
-+/*
-+ * cpu_pool/ sysfs group on the Nitro Enclaves misc device: report the CPU
-+ * pool occupancy.
-+ *
-+ *   /sys/devices/virtual/misc/nitro_enclaves/cpu_pool/{total,used,avail}
-+ *
-+ * The three files are CPU-list strings rendered from the pool masks under the
-+ * pool mutex. avail is what is left of total once used is taken out of it, so
-+ * a read has nothing to work out that the allocator has not already decided.
-+ * They are binary attributes sized the way the per-node CPU lists under
-+ * /sys/devices/system/node are, because a CPU list naming every thread of a
-+ * large pool does not fit in the single page a device attribute is handed.
-+ */
-+
-+static ssize_t total_read(struct file *file, struct kobject *kobj,
-+			  const struct bin_attribute *attr, char *buf,
-+			  loff_t off, size_t count)
-+{
-+	ssize_t n;
-+
-+	mutex_lock(&ne_cpu_pool.mutex);
-+	n = cpumap_print_list_to_buf(buf, &ne_cpu_pool.total_cpus, off, count);
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+
-+	return n;
-+}
-+
-+static const BIN_ATTR_RO(total, CPULIST_FILE_MAX_BYTES);
-+
-+static ssize_t used_read(struct file *file, struct kobject *kobj,
-+			 const struct bin_attribute *attr, char *buf,
-+			 loff_t off, size_t count)
-+{
-+	ssize_t n;
-+
-+	mutex_lock(&ne_cpu_pool.mutex);
-+	n = cpumap_print_list_to_buf(buf, &ne_cpu_pool.used_cpus, off, count);
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+
-+	return n;
-+}
-+
-+static const BIN_ATTR_RO(used, CPULIST_FILE_MAX_BYTES);
-+
-+static ssize_t avail_read(struct file *file, struct kobject *kobj,
-+			  const struct bin_attribute *attr, char *buf,
-+			  loff_t off, size_t count)
-+{
-+	cpumask_var_t avail;
-+	ssize_t n;
-+
-+	if (!alloc_cpumask_var(&avail, GFP_KERNEL))
-+		return -ENOMEM;
-+
-+	mutex_lock(&ne_cpu_pool.mutex);
-+	cpumask_andnot(avail, &ne_cpu_pool.total_cpus, &ne_cpu_pool.used_cpus);
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+
-+	n = cpumap_print_list_to_buf(buf, avail, off, count);
-+
-+	free_cpumask_var(avail);
-+
-+	return n;
-+}
-+
-+static const BIN_ATTR_RO(avail, CPULIST_FILE_MAX_BYTES);
-+
-+static const struct bin_attribute *const ne_cpu_pool_bin_attrs[] = {
-+	&bin_attr_total,
-+	&bin_attr_used,
-+	&bin_attr_avail,
-+	NULL,
-+};
-+
-+static const struct attribute_group ne_cpu_pool_group = {
-+	.bin_attrs	= ne_cpu_pool_bin_attrs,
-+};
-+
-+/*
-+ * cpu_pool/nodeX/ sysfs groups on the Nitro Enclaves misc device: the three
-+ * files above, over the threads of one NUMA node.
-+ *
-+ *   /sys/devices/virtual/misc/nitro_enclaves/cpu_pool/nodeX/{total,used,avail}
-+ *
-+ * One directory per node that was online when the device was probed, each
-+ * holding the same three attributes. The node id is in the directory's name
-+ * and is read back out of it, so the three attributes are shared rather than
-+ * made per node. A node the pool holds nothing on reads empty in all three.
-+ */
-+
-+/**
-+ * enum ne_cpu_pool_view - Which view of a node's pool threads to render.
-+ * @NE_CPU_POOL_TOTAL:	Every pool thread of the node.
-+ * @NE_CPU_POOL_USED:	The ones enclaves hold.
-+ * @NE_CPU_POOL_AVAIL:	The rest.
-+ */
-+enum ne_cpu_pool_view {
-+	NE_CPU_POOL_TOTAL,
-+	NE_CPU_POOL_USED,
-+	NE_CPU_POOL_AVAIL,
-+};
-+
-+/**
-+ * ne_cpu_pool_node_read() - Render one view of one node's pool threads.
-+ * @kobj:	The nodeX directory the read came through.
-+ * @view:	Which of the three views to render.
-+ * @buf:	Buffer to render the CPU list into.
-+ * @off:	Offset into the CPU list to render from.
-+ * @count:	Bytes of the CPU list to render.
-+ *
-+ * The node's threads come from the partition of the pool recorded while the
-+ * pool's CPUs were online, so this answers for CPUs the driver has offlined.
-+ *
-+ * Context: Process context.
-+ * Return:
-+ * * Number of bytes rendered.
-+ * * Negative return value on failure.
-+ */
-+static ssize_t ne_cpu_pool_node_read(struct kobject *kobj,
-+				     enum ne_cpu_pool_view view, char *buf,
-+				     loff_t off, size_t count)
-+{
-+	cpumask_var_t threads;
-+	ssize_t n;
-+	int nid = 0;
-+
-+	if (kstrtoint(kobject_name(kobj) + strlen("node"), 10, &nid))
-+		return -EINVAL;
-+
-+	if (nid < 0 || (unsigned int)nid >= nr_node_ids)
-+		return -EINVAL;
-+
-+	if (!alloc_cpumask_var(&threads, GFP_KERNEL))
-+		return -ENOMEM;
-+
-+	mutex_lock(&ne_cpu_pool.mutex);
-+
-+	if (!ne_cpu_pool.node_cpus) {
-+		cpumask_clear(threads);
-+	} else {
-+		cpumask_copy(threads, ne_cpu_pool.node_cpus[nid]);
-+
-+		if (view == NE_CPU_POOL_USED)
-+			cpumask_and(threads, threads, &ne_cpu_pool.used_cpus);
-+		else if (view == NE_CPU_POOL_AVAIL)
-+			cpumask_andnot(threads, threads,
-+				       &ne_cpu_pool.used_cpus);
-+	}
-+
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+
-+	n = cpumap_print_list_to_buf(buf, threads, off, count);
-+
-+	free_cpumask_var(threads);
-+
-+	return n;
-+}
-+
-+static ssize_t node_total_read(struct file *file, struct kobject *kobj,
-+			       const struct bin_attribute *attr, char *buf,
-+			       loff_t off, size_t count)
-+{
-+	return ne_cpu_pool_node_read(kobj, NE_CPU_POOL_TOTAL, buf, off, count);
-+}
-+
-+static const struct bin_attribute bin_attr_node_total =
-+	__BIN_ATTR(total, 0444, node_total_read, NULL, CPULIST_FILE_MAX_BYTES);
-+
-+static ssize_t node_used_read(struct file *file, struct kobject *kobj,
-+			      const struct bin_attribute *attr, char *buf,
-+			      loff_t off, size_t count)
-+{
-+	return ne_cpu_pool_node_read(kobj, NE_CPU_POOL_USED, buf, off, count);
-+}
-+
-+static const struct bin_attribute bin_attr_node_used =
-+	__BIN_ATTR(used, 0444, node_used_read, NULL, CPULIST_FILE_MAX_BYTES);
-+
-+static ssize_t node_avail_read(struct file *file, struct kobject *kobj,
-+			       const struct bin_attribute *attr, char *buf,
-+			       loff_t off, size_t count)
-+{
-+	return ne_cpu_pool_node_read(kobj, NE_CPU_POOL_AVAIL, buf, off, count);
-+}
-+
-+static const struct bin_attribute bin_attr_node_avail =
-+	__BIN_ATTR(avail, 0444, node_avail_read, NULL, CPULIST_FILE_MAX_BYTES);
-+
-+static const struct bin_attribute *const ne_cpu_pool_node_bin_attrs[] = {
-+	&bin_attr_node_total,
-+	&bin_attr_node_used,
-+	&bin_attr_node_avail,
-+	NULL,
-+};
-+
-+static const struct attribute_group ne_cpu_pool_node_group = {
-+	.bin_attrs	= ne_cpu_pool_node_bin_attrs,
-+};
-+
-+static struct kobject *ne_cpu_pool_kobj;
-+static struct kobject **ne_cpu_pool_node_kobj;
-+
-+static struct miscdevice ne_misc_dev = {
-+	.minor	= MISC_DYNAMIC_MINOR,
-+	.name	= "nitro_enclaves",
-+	.fops	= &ne_fops,
-+	.mode	= 0660,
-+};
-+
-+struct ne_devs ne_devs = {
-+	.ne_misc_dev	= &ne_misc_dev,
-+	.lock		= __RWSEM_INITIALIZER(ne_devs.lock),
-+};
-+
-+/**
-+ * ne_cpu_pool_sysfs_exit() - Take down the cpu_pool sysfs tree.
-+ * @void:	No parameters provided.
-+ *
-+ * Idempotent, so the setup path can call it on a tree it built part of.
-+ *
-+ * Context: Process context.
-+ */
-+void ne_cpu_pool_sysfs_exit(void)
-+{
-+	unsigned int nid = 0;
-+
-+	if (ne_cpu_pool_node_kobj) {
-+		for (nid = 0; nid < nr_node_ids; nid++) {
-+			if (!ne_cpu_pool_node_kobj[nid])
-+				continue;
-+
-+			sysfs_remove_group(ne_cpu_pool_node_kobj[nid],
-+					   &ne_cpu_pool_node_group);
-+			kobject_put(ne_cpu_pool_node_kobj[nid]);
-+			ne_cpu_pool_node_kobj[nid] = NULL;
-+		}
-+
-+		kfree(ne_cpu_pool_node_kobj);
-+		ne_cpu_pool_node_kobj = NULL;
-+	}
-+
-+	if (ne_cpu_pool_kobj) {
-+		sysfs_remove_group(ne_cpu_pool_kobj, &ne_cpu_pool_group);
-+		kobject_put(ne_cpu_pool_kobj);
-+		ne_cpu_pool_kobj = NULL;
-+	}
-+}
-+
-+/**
-+ * ne_cpu_pool_sysfs_init() - Build the cpu_pool sysfs tree.
-+ * @void:	No parameters provided.
-+ *
-+ * The pool-wide files hang on a kobject of their own rather than on a named
-+ * attribute group of the misc device, because the per-node directories are
-+ * kobjects and a kobject takes a kobject as its parent. So this runs once the
-+ * misc device is registered and its kobject exists.
-+ *
-+ * A directory is made for each node that is online now. A node that comes
-+ * online later has no directory, and the pool cannot take a thread of it
-+ * either: ne_setup_cpu_pool() refuses a CPU that is offline.
-+ *
-+ * Context: Process context.
-+ * Return:
-+ * * 0 on success.
-+ * * Negative return value on failure.
-+ */
-+int ne_cpu_pool_sysfs_init(void)
-+{
-+	unsigned int nid = 0;
-+	int rc = -ENOMEM;
-+
-+	ne_cpu_pool_kobj = kobject_create_and_add("cpu_pool",
-+						  &ne_misc_dev.this_device->kobj);
-+	if (!ne_cpu_pool_kobj)
-+		return -ENOMEM;
-+
-+	rc = sysfs_create_group(ne_cpu_pool_kobj, &ne_cpu_pool_group);
-+	if (rc < 0)
-+		goto sysfs_exit;
-+
-+	ne_cpu_pool_node_kobj = kzalloc_objs(*ne_cpu_pool_node_kobj,
-+					     nr_node_ids);
-+	if (!ne_cpu_pool_node_kobj) {
-+		rc = -ENOMEM;
-+
-+		goto sysfs_exit;
-+	}
-+
-+	for_each_online_node(nid) {
-+		char name[16];
-+
-+		snprintf(name, sizeof(name), "node%u", nid);
-+
-+		ne_cpu_pool_node_kobj[nid] =
-+			kobject_create_and_add(name, ne_cpu_pool_kobj);
-+		if (!ne_cpu_pool_node_kobj[nid]) {
-+			rc = -ENOMEM;
-+
-+			goto sysfs_exit;
-+		}
-+
-+		rc = sysfs_create_group(ne_cpu_pool_node_kobj[nid],
-+					&ne_cpu_pool_node_group);
-+		if (rc < 0)
-+			goto sysfs_exit;
-+	}
-+
-+	return 0;
-+
-+sysfs_exit:
-+	ne_cpu_pool_sysfs_exit();
-+
-+	return rc;
-+}
-+
- /**
-  * struct ne_phys_contig_mem_regions - Contiguous physical memory regions.
-  * @num:	The number of regions that currently has.
-@@ -193,14 +517,17 @@ struct ne_phys_contig_mem_regions {
-  *			  full CPU cores.
-  * @threads_per_core:	The array with one cpumask per full CPU core.
-  * @core_nid:		The array with the NUMA node of each core slot.
-- * @nr_cores:		The size of the arrays.
-+ * @node_cpus:		The array with the pool threads of each NUMA node, sized
-+ *			by nr_node_ids.
-+ * @nr_cores:		The size of the first two arrays.
-  *
-  * Context: Process context.
-  */
- static void ne_free_core_slots(cpumask_var_t *threads_per_core, int *core_nid,
--			       unsigned int nr_cores)
-+			       cpumask_var_t *node_cpus, unsigned int nr_cores)
- {
- 	unsigned int i = 0;
-+	unsigned int nid = 0;
- 
- 	if (threads_per_core) {
- 		for (i = 0; i < nr_cores; i++)
-@@ -209,6 +536,13 @@ static void ne_free_core_slots(cpumask_var_t *threads_per_core, int *core_nid,
- 		kfree(threads_per_core);
- 	}
- 
-+	if (node_cpus) {
-+		for (nid = 0; nid < nr_node_ids; nid++)
-+			free_cpumask_var(node_cpus[nid]);
-+
-+		kfree(node_cpus);
-+	}
-+
- 	kfree(core_nid);
- }
- 
-@@ -239,7 +573,8 @@ static void ne_online_core_slots(cpumask_var_t *threads_per_core, unsigned int n
-  * ne_detach_cpu_pool() - Take the CPU pool out of the driver's view.
-  * @threads_per_core:	Returns the array with one cpumask per core of the pool.
-  * @core_nid:		Returns the array with the NUMA node of each core slot.
-- * @nr_cores:		Returns the size of both arrays.
-+ * @node_cpus:		Returns the array with the pool threads of each NUMA node.
-+ * @nr_cores:		Returns the size of the first two arrays.
-  *
-  * The caller owns the returned arrays: it onlines the CPUs and frees the
-  * arrays once no reader can see the pool anymore.
-@@ -247,18 +582,22 @@ static void ne_online_core_slots(cpumask_var_t *threads_per_core, unsigned int n
-  * Context: Process context.
-  */
- static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, int **core_nid,
--			       unsigned int *nr_cores)
-+			       cpumask_var_t **node_cpus, unsigned int *nr_cores)
- {
- 	mutex_lock(&ne_cpu_pool.mutex);
- 
- 	*threads_per_core = ne_cpu_pool.avail_threads_per_core;
- 	*core_nid = ne_cpu_pool.core_nid;
-+	*node_cpus = ne_cpu_pool.node_cpus;
- 	*nr_cores = ne_cpu_pool.nr_parent_vm_cores;
- 
- 	ne_cpu_pool.avail_threads_per_core = NULL;
- 	ne_cpu_pool.core_nid = NULL;
-+	ne_cpu_pool.node_cpus = NULL;
- 	ne_cpu_pool.nr_parent_vm_cores = 0;
- 	ne_cpu_pool.numa_node = NUMA_NO_NODE;
-+	cpumask_clear(&ne_cpu_pool.total_cpus);
-+	cpumask_clear(&ne_cpu_pool.used_cpus);
- 
- 	mutex_unlock(&ne_cpu_pool.mutex);
- }
-@@ -269,7 +608,8 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, int **core_nid,
-  * @cpu_pool:	The CPU pool as parsed out of the ne_cpus parameter.
-  * @slots:	Returns the array with one cpumask per core of the pool.
-  * @nids:	Returns the array with the NUMA node of each core slot.
-- * @nr_cores:	Returns the size of both arrays.
-+ * @nodes:	Returns the array with the pool threads of each NUMA node.
-+ * @nr_cores:	Returns the size of the first two arrays.
-  *
-  * The slots preserve the CPU topology of the pool once its CPUs are offlined.
-  * topology_core_id() is package-local on x86, so two cores in different
-@@ -287,16 +627,19 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, int **core_nid,
-  */
- static int ne_build_core_slots(const struct cpumask *cpu_pool,
- 			       cpumask_var_t **slots, int **nids,
--			       unsigned int *nr_cores)
-+			       cpumask_var_t **nodes, unsigned int *nr_cores)
- {
- 	unsigned int cpu = 0;
- 	unsigned int cpu_sibling = 0;
- 	unsigned int i = 0;
- 	unsigned int next_core_idx = 0;
-+	unsigned int nid = 0;
- 	unsigned int nr = 0;
- 	cpumask_var_t *threads_per_core = NULL;
- 	int *core_nid = NULL;
-+	cpumask_var_t *node_cpus = NULL;
- 	cpumask_var_t processed;
-+	int core_node = 0;
- 	int rc = -ENOMEM;
- 
- 	if (!zalloc_cpumask_var(&processed, GFP_KERNEL))
-@@ -319,6 +662,14 @@ static int ne_build_core_slots(const struct cpumask *cpu_pool,
- 	if (!core_nid)
- 		goto free_slots;
- 
-+	node_cpus = kzalloc_objs(*node_cpus, nr_node_ids);
-+	if (!node_cpus)
-+		goto free_slots;
-+
-+	for (nid = 0; nid < nr_node_ids; nid++)
-+		if (!zalloc_cpumask_var(&node_cpus[nid], GFP_KERNEL))
-+			goto free_slots;
-+
- 	for (i = 0; i < nr; i++)
- 		if (!zalloc_cpumask_var(&threads_per_core[i], GFP_KERNEL))
- 			goto free_slots;
-@@ -337,7 +688,11 @@ static int ne_build_core_slots(const struct cpumask *cpu_pool,
- 			cpumask_set_cpu(cpu_sibling, processed);
- 		}
- 
--		core_nid[next_core_idx] = cpu_to_node(cpu);
-+		core_node = cpu_to_node(cpu);
-+
-+		core_nid[next_core_idx] = core_node;
-+		cpumask_or(node_cpus[core_node], node_cpus[core_node],
-+			   threads_per_core[next_core_idx]);
- 
- 		next_core_idx++;
- 	}
-@@ -346,12 +701,13 @@ static int ne_build_core_slots(const struct cpumask *cpu_pool,
- 
- 	*slots = threads_per_core;
- 	*nids = core_nid;
-+	*nodes = node_cpus;
- 	*nr_cores = nr;
- 
- 	return 0;
- 
- free_slots:
--	ne_free_core_slots(threads_per_core, core_nid, nr);
-+	ne_free_core_slots(threads_per_core, core_nid, node_cpus, nr);
- free_processed:
- 	free_cpumask_var(processed);
- 
-@@ -389,6 +745,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 	int rc = -EINVAL;
- 	cpumask_var_t *threads_per_core = NULL;
- 	int *core_nid = NULL;
-+	cpumask_var_t *node_cpus = NULL;
- 
- 	cpus_read_lock();
- 
-@@ -488,7 +845,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 	}
- 
- 	rc = ne_build_core_slots(cpu_pool, &threads_per_core, &core_nid,
--				 &nr_parent_vm_cores);
-+				 &node_cpus, &nr_parent_vm_cores);
- 	if (rc < 0)
- 		goto unlock_hotplug;
- 
-@@ -521,7 +878,10 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 	ne_cpu_pool.avail_threads_per_core = threads_per_core;
- 	ne_cpu_pool.core_nid = core_nid;
-+	ne_cpu_pool.node_cpus = node_cpus;
- 	ne_cpu_pool.nr_parent_vm_cores = nr_parent_vm_cores;
-+	cpumask_copy(&ne_cpu_pool.total_cpus, cpu_pool);
-+	cpumask_clear(&ne_cpu_pool.used_cpus);
- 	ne_cpu_pool.numa_node = numa_node;
- 
- 	mutex_unlock(&ne_cpu_pool.mutex);
-@@ -531,7 +891,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- online_cpus:
- 	for_each_cpu(cpu, cpu_pool)
- 		add_cpu(cpu);
--	ne_free_core_slots(threads_per_core, core_nid, nr_parent_vm_cores);
-+	ne_free_core_slots(threads_per_core, core_nid, node_cpus, nr_parent_vm_cores);
- 
- 	return rc;
- 
-@@ -553,16 +913,17 @@ static void ne_teardown_cpu_pool(void)
- {
- 	cpumask_var_t *threads_per_core = NULL;
- 	int *core_nid = NULL;
-+	cpumask_var_t *node_cpus = NULL;
- 	unsigned int nr_cores = 0;
- 
--	ne_detach_cpu_pool(&threads_per_core, &core_nid, &nr_cores);
-+	ne_detach_cpu_pool(&threads_per_core, &core_nid, &node_cpus, &nr_cores);
- 
- 	if (!threads_per_core)
- 		return;
- 
- 	ne_online_core_slots(threads_per_core, nr_cores);
- 
--	ne_free_core_slots(threads_per_core, core_nid, nr_cores);
-+	ne_free_core_slots(threads_per_core, core_nid, node_cpus, nr_cores);
- }
- 
- /**
-@@ -601,6 +962,7 @@ static int ne_replace_cpu_pool(const char *val, const struct kernel_param *kp)
- 	struct ne_pci_dev *ne_pci_dev = NULL;
- 	cpumask_var_t *threads_per_core = NULL;
- 	int *core_nid = NULL;
-+	cpumask_var_t *node_cpus = NULL;
- 	unsigned int nr_cores = 0;
- 	int rc = -EINVAL;
- 
-@@ -675,7 +1037,7 @@ static int ne_replace_cpu_pool(const char *val, const struct kernel_param *kp)
- 	 */
- 	ne_snapshot_cpu_pool(old_pool);
- 
--	ne_detach_cpu_pool(&threads_per_core, &core_nid, &nr_cores);
-+	ne_detach_cpu_pool(&threads_per_core, &core_nid, &node_cpus, &nr_cores);
- 
- 	if (ne_pci_dev)
- 		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-@@ -685,7 +1047,7 @@ static int ne_replace_cpu_pool(const char *val, const struct kernel_param *kp)
- 	if (threads_per_core) {
- 		ne_online_core_slots(threads_per_core, nr_cores);
- 
--		ne_free_core_slots(threads_per_core, core_nid, nr_cores);
-+		ne_free_core_slots(threads_per_core, core_nid, node_cpus, nr_cores);
- 	}
- 
- 	rc = ne_setup_cpu_pool(cpu_pool);
-@@ -868,6 +1230,9 @@ static int ne_set_enclave_threads_per_core(struct ne_enclave *ne_enclave,
- 	for_each_cpu(cpu, ne_cpu_pool.avail_threads_per_core[core_id])
- 		cpumask_set_cpu(cpu, ne_enclave->threads_per_core[core_id]);
- 
-+	cpumask_or(&ne_cpu_pool.used_cpus, &ne_cpu_pool.used_cpus,
-+		   ne_cpu_pool.avail_threads_per_core[core_id]);
-+
- 	cpumask_clear(ne_cpu_pool.avail_threads_per_core[core_id]);
- 
- 	return 0;
-@@ -1887,9 +2252,11 @@ static void ne_enclave_remove_all_vcpu_id_entries(struct ne_enclave *ne_enclave)
- 		       ne_cpu_pool.nr_parent_vm_cores);
- 
- 	for (i = 0; i < nr_cores; i++)
--		for_each_cpu(cpu, ne_enclave->threads_per_core[i])
-+		for_each_cpu(cpu, ne_enclave->threads_per_core[i]) {
- 			/* Update the available NE CPU pool. */
- 			cpumask_set_cpu(cpu, ne_cpu_pool.avail_threads_per_core[i]);
-+			cpumask_clear_cpu(cpu, &ne_cpu_pool.used_cpus);
-+		}
- 
- 	for (i = 0; i < ne_enclave->nr_parent_vm_cores; i++)
- 		free_cpumask_var(ne_enclave->threads_per_core[i]);
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-index 23a783bab3d2f..483037061eafe 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-@@ -115,4 +115,7 @@ struct ne_devs {
- /* Nitro Enclaves (NE) data structure for keeping refs to the NE misc and PCI devices. */
- extern struct ne_devs ne_devs;
- 
-+int ne_cpu_pool_sysfs_init(void);
-+void ne_cpu_pool_sysfs_exit(void);
-+
- #endif /* _NE_MISC_DEV_H_ */
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 2ccc1bb1bf40e..e494e426972d3 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -699,8 +699,20 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 
- 	up_write(&ne_devs.lock);
- 
-+	rc = ne_cpu_pool_sysfs_init();
-+	if (rc < 0) {
-+		dev_err(&pdev->dev, "Error in cpu pool sysfs init [rc=%d]\n",
-+			rc);
-+
-+		goto deregister_misc_dev;
-+	}
-+
- 	return 0;
- 
-+deregister_misc_dev:
-+	down_write(&ne_devs.lock);
-+	ne_pci_dev_detach_enclaves(ne_pci_dev);
-+	misc_deregister(ne_devs.ne_misc_dev);
- disable_ne_pci_dev:
- 	ne_devs.ne_pci_dev = NULL;
- unlock_ne_devs:
-@@ -731,6 +743,8 @@ static void ne_pci_remove(struct pci_dev *pdev)
- {
- 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
- 
-+	ne_cpu_pool_sysfs_exit();
-+
- 	down_write(&ne_devs.lock);
- 
- 	ne_pci_dev_detach_enclaves(ne_pci_dev);
-@@ -769,6 +783,8 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
- 	if (!ne_pci_dev)
- 		return;
- 
-+	ne_cpu_pool_sysfs_exit();
-+
- 	down_write(&ne_devs.lock);
- 
- 	ne_pci_dev_detach_enclaves(ne_pci_dev);
--- 
-2.47.1
+> ---
+>  include/linux/dma-fence.h | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
+> index dd07d128adc3..93c04555495c 100644
+> --- a/include/linux/dma-fence.h
+> +++ b/include/linux/dma-fence.h
+> @@ -311,6 +311,8 @@ static inline void dma_fence_put(struct dma_fence *fence)
+>  		kref_put(&fence->refcount, dma_fence_release);
+>  }
+>  
+> +DEFINE_FREE(dma_fence, struct dma_fence *, if (!IS_ERR_OR_NULL(_T)) dma_fence_put(_T))
+> +
+>  /**
+>   * dma_fence_get - increases refcount of the fence
+>   * @fence: fence to increase refcount of
 
