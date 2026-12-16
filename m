@@ -1,86 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446590;
-	b=H+bgnY58tgJahes4aNc5edBshTWb42PRww9h2UlQzInG9XuttglKIWWS4Y41X0zLZN0z
-	 z0xYQ0qYjbCwAD+YXCgrxQNFl5INzym719k974XjYUsRH5+ZknSziCJIm7XW/idSXGZ3T
-	 oH/xI+rCFDBUXFFb1zF8omiFXA+ZaUMrGpVnTQZdoBsMC09Dt0vJ/lQLqe1IzmJ6fZKSK
-	 VzFuKsJnDQK2v8lIViuNVpAFv9UFiPTuEMcrIgImjIlB3ufywtGezY2cd974AcwZBLsuT
-	 7GENiLBAuJDN/jx9If/ngLLUGe/O+SCPlo2AyLqlxYzRavVOUHLRe5ax5QXxbVfSxQQ==
+	t=1797446601;
+	b=ukwbqtp2+8kEt9zxejGd3rJ5IkNhQNdbtDW6h3UdCFhPZGST2hyFyRxq5grvREscwrTy
+	 185YSDIaiACtPNOQ0jgFlcwyiT3CoIrjKN0loV+rQiFyhPEM7ohJlVjdlSkv6N/EhluTL
+	 6Zi4845ZjgV88l+kWPwytONQ3GAi5ByOD12v1ERivIN3s0vnmooASuDzc11ABrU3zVelY
+	 YM3wssbZ1L21hkxVBFNE3S+tn+MwlYmOGrm55uIMKrd1yl1Qd8ydXLf6N+ZS9Lgv5cFCU
+	 5bezDcRVb9WVdxhQYB77ruhwb8FFhfyq2v1UfoQnMDOv9fWTu5IQAcQ6PFTgaxYMesQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446601;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=5DuFTTAvBJIfvD2IDg7XM1Jtfl+SfODGwf5R1EaS7wI=;
-	b=zAiA1oHN/1Fo0HuhQ8ma67yWvr+HbEZ53yNalY8+9F3VEYzbWtMegkaA+j15NeNMZVs2
-	 JtjNCgX1un0G/4SbVp5CIorx4PJE8NGb/3az704xnqxLa1ZBR1fVT4aeq7xG/wZugDquq
-	 GPyqq0FKY3vxNxe5HGMV1Hq/10YhGqamqZfVvjHngg6+Biu9/1gyQlUx7e5Gj4NVMAtHR
-	 acyQhbH/OBCOGvSXW30vmveqihhMxNkUH01nCtu3kbwH7bK1yrB/1hl0lU0v17cckd5iU
-	 sLy8OqylsuzCs7QQ3dZdA8w35fKwI6FFeAEVDzAAI3infMVesgQMhQ1B29AcrvBd1xQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=;
+	b=oyAG0/wcDMPlLU+M6YMHyavU6eYgZQJxxTzySLJ/bh2iuL9TJy+Y9tAywkQQWdFF5UsX
+	 w/CQ4MLSW2H7Ao+Q/O21dpsAl+b1EsUplp7yXHlOqru7VCnQC4wWBRdmWAXj7O/WVijCK
+	 wIvV4PxSnCV3cAqhL5G4q7fCPXOrE9rU/40YWBD00Zr0PxDK3Uil12YwXs8MuF5cMoO6p
+	 1xX1deq/b2Ea8qRfwkHhwAx3cvzRJff4SqWqI8LK79A6P1FFvWbXYxVTsPJRh5Ed6DHZc
+	 X3awDpSdeMqhptdfhjWa9BnMzSLjW0z+Cfyr5sS8M3o5lnxkZGEWMO3QxDRfty8J9Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Y9jCAMif;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lePFy9QZ;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A31606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:43:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A31606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F05F606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:43:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F05F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Y9jCAMif
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921d253bb28so19872246d6.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:43:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lePFy9QZ
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b9136bc02fso256651a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:43:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797446589; x=1798051389; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5DuFTTAvBJIfvD2IDg7XM1Jtfl+SfODGwf5R1EaS7wI=;
-        b=Y9jCAMifL5OAWESgdZTWpCM64UpPaWQRSEwK6OksqdJOqyItm80f5op3kDbroAtDe7
-         f7ZABktcxNLYS1vkhGA5TTfJ1LH1Rncy3FxrWIB+0f4o2vlHqIuBm/jeWEI1h9dmAA45
-         4N2q/2NCNuoPk3U7V05mDGzwy0gFZWSQBt4Q2xLvBVreAtdGwDfLW3pdmFAAUdZCPnJ7
-         u6ax+Sb5xn18zVWgE0oIU7WojN4IOMhKLoMSvqLWJqL+uHnse+u9f8eVwoKmVqMc2sDD
-         yvk9J9RkrbNTxJMX5rxt+BXod6R8W/2c6+ACGcm1VhWHW1A1Cc7awktGtzyrCZroEvi3
-         LZKQ==
+        d=google.com; s=20260707; t=1797446600; x=1798051400; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=;
+        b=lePFy9QZFzx0tC3TN2pca8OTyqo4bWOkqBmnJWXv9YXT9luDuwh+8+wbZkFVtFQc9u
+         Hm6lISAcsJJ7yqWJnH5fcJwIDcEAdtnghBj9sCVxN0c1VTdT8eB8oRU64KrB5IWm84BE
+         jLu14mrBbpaPPWuICIBA+CDru43PNMjweBEI44UnOoYY73JynZYSAo3PwxC6REUswVW3
+         CGl0rsaD1X25LTKQY7Mjj/YXuAYOXcIymAnfhsTZguRxJdRrhDo4uzih/9Cg+7PphypU
+         bcYkuxbYwnjSxnWasnBW3t5A7aAIxWq+b3fllUsSwMvPAgRLoAms6EBt3e03KnEd78q+
+         eByw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446589; x=1798051389;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797446600; x=1798051400;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5DuFTTAvBJIfvD2IDg7XM1Jtfl+SfODGwf5R1EaS7wI=;
-        b=JksdiBBDvW7SSRYQDyCWeHCzfbq9s711uhoLbv1lfVOoGzjWJN9bT0uh7rGUo/St0C
-         iYBASIfbE/+IlYTAILcrHcvDRc4dcWK/YEdlkQvELMHZcaNWrpGDL42RQhmVcGL6FCPD
-         t27cRA3iwFY53AhgWrVascl4PJQzSVEtCAku5DP2mZjmI4NZ3weO/+SkXzG14XYDI9yj
-         lXmaj1V94LSKcQLhKlYqqVcEWxoNXICnTXjY8+QWQJ04hiyGsBN8lLcn+oPenLwVUk9P
-         5OKja9xH7uLGoYc6+vxFzHvEXYvC2rlPo0B7N6bjWJFoVMK72emRV+sjvMbIF8c/Xarb
-         uolQ==
-X-Forwarded-Encrypted: i=1; AL+hErEawt8C4F5fHRsr0FjMXaL0rrIavBJoqmeJCG5tdqYCJjmkRQ4xY53ASUrMQ2/9vw/IV2Tx6gFb/9gyzsQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFB5keqNkWyecNNaE9MKZzSiVb6afd+Sw3zdFzC5dAqPXSqJFpe
-	jNFe61k4jw/xxT9wFdf0EkWOa5ybHvIqym58E2dZrQJZIJpgcpRooHP5ttP7KU+0Tkimt5d3ImC
-	YG5fx
-X-Gm-Gg: AZFdTZcNxTSpGUwxp7q1i/J8kke9k50VMYIEudsHQatTp6nMabswbgmaK1kPdbiFohs
-	qdrxeFztohhYB5VKl26e3EgeHsDp+DEFQ+KjgGWgLnehlGsVPpLtbrUJ1yQhFOMF80CTn6eHqZw
-	cVr04MCTFMsSxGhH1cZqE+mkAy6O0PhIJBS9BHRgbm7ueUUt4l3l1NtmeK1KUbmJ9bxFOsimtGH
-	MTPrdQuj6Aryohpz0waGVRfz5tDROJ05a5aaYJh9OXGLXBhas8TdurTh6LU+4KaYFnO/Y2wpKRT
-	FkaP9zMO1Z8Xt1y102cfiVN2oZ425ffGqlMDmz3CuA4c30Y53EKJ+uJXlVb0UJ8SpLLH7MXDtjg
-	DZNQwt3J/s7pr7zxvlZ7CODR91pZnB+BDWy+cq/rnarBNm/eGzjZRp0Sb+8cy/U7lzAlpfXZX3S
-	bY2l2mGElOTow0XI3QiYE17SYoHG0Wr1VB5t3+ayr9LY+FhluT//ZSk/VyDEIcEzXtZUR6pchqP
-	wm5y+8wuDv2OE/zkcnZFwexM2oxPLVx8UjAR+nY29NHs4qVMbi80+uHgqXXYemZSxvGsg0MqCrC
-	+kGHqx1Sw9DfAHTth7Y49GsOMVQvRCQNOLDU6NjYJ/osc+SSTisglJA2PM6BIUUcRCP5E0iRNBz
-	BwhUrhQqnqkdzD/TZhEqyC/xyBRe0
-X-Received: by 2002:a05:6214:c8f:b0:924:3fe6:f0bf with SMTP id 6a1803df08f44-9243fe6f346mr31533916d6.26.1797446588946;
-        Wed, 16 Dec 2026 10:43:08 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9244a083dbcsm2489446d6.27.2026.12.16.10.43.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:43:08 -0800 (PST)
+        bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=;
+        b=xQv3mpnA/sU65KcPQhJwsJe6L0xdW0bD9vk8+t4jNol7M+DsMqQDLYD5MXCZSNa39N
+         u3y831rFkig2fQe72YBC8hUwqUcIs4Isl+Td0uwxsPaB6QU8kf8pRMNpSa+SZPyBgms7
+         mZyCZnCdOIZBhXPPqUyLJAH9zq9clNd7pFDdPG1erTEksWodtgx+uNFqIyaSEXXMVkXs
+         2IL44oCk/r2tPDMK+e/FV37/zsF0bu9GvZxOaQ/0zvOvOVBD9z1+tPeivHqN1sg0jewB
+         eGLWUYPvlcD4Wkx43hKWgvGHAu3VlgPfbQo77Wy1+boYarn0kSeJartB7lj13pts1LVo
+         kOHg==
+X-Forwarded-Encrypted: i=1; AL+hErHF4OuT7XeJpC60MJdiLTa3sPpe7wlBfT+lQYaqNK7c6kAwjajWgJ6Tw9M5KGosZsVKzyucY4JRrzYTxlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSmpMfW5/8YXtp29aJFMx8Duzq6z9m3bwua638IZR8FALSMH15
+	R79Jevr/Ig/0Fd4sF61r7D0KOGXjEmus6thPcduEo/kw4ABRibiuUiVv/SKOW8ZDnQ4Ll1GPbK2
+	m1eKf3HoZ7kuUO7Q9bOQ1XQ==
+X-Received: from pfbkx28.prod.google.com ([2002:a05:6a00:6f1c:b0:8db:11e4:b73])
+ (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3809:b0:3a7:d9bc:d204 with SMTP id 98e67ed59e1d1-3b95e47f000mr629239a91.17.1797446600051;
+ Wed, 16 Dec 2026 10:43:20 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:43:18 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,43 +75,113 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9] mm/migrate: don't batch the TLB flush when there is
- nothing to batch
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Zhiteng Qiu <qiuzhiteng@hygon.cn>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>, 
- Xin Hao <xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>, 
- Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>, 
- Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209100651.3001415-1-qiuzhiteng@hygon.cn>
-References: <20261209100651.3001415-1-qiuzhiteng@hygon.cn>
-Date: Wed, 16 Dec 2026 13:43:07 -0500
-Message-Id: <179744658784.1830275.14457948888165346776.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216184318.704174-1-ericchancf@google.com>
+Subject: [PATCH] coresight: catu: Avoid calling tmc_etr_get_buffer() under raw_spinlock
+From: Eric Chan <ericchancf@google.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yabin Cui <yabinc@google.com>, 
+	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Eric Chan <ericchancf@google.com>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-09 18:06 +0800, Zhiteng Qiu wrote:
-> With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
-> across the three seeds.  With balancing off, the changes were +0.5%,
-> +1.8% and -0.8%.  The last two columns divide the system-wide increase
-> in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
-> in numa_pages_migrated in /proc/vmstat over the same run.
-> 
-> Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
-> Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+Commit a03a0a08c6fe ("coresight: catu: Introduce refcount and spinlock
+for enabling/disabling") wrapped catu_enable_hw() in
+guard(raw_spinlock_irqsave)(&catu_drvdata->spinlock). However, since
+commit 6148652807ba ("coresight: Enable and disable helper devices
+adjacent to the path"), catu_enable_hw() calls tmc_etr_get_buffer().
 
-Very nice results
+In CS_MODE_SYSFS, tmc_etr_get_sysfs_buffer() allocates and frees ETR
+buffers with GFP_KERNEL (which may sleep, e.g. via cma_alloc() in flat
+mode) and takes the ETR spinlock. Calling it under
+catu_drvdata->spinlock triggers "BUG: scheduling while atomic" and nests
+the two spinlocks.
 
-Reviewed-by: Gregory Price (Meta) <gourry
+Move coresight_find_input_type() and tmc_etr_get_buffer() into
+catu_enable() before acquiring catu_drvdata->spinlock and pass etr_buf
+to catu_enable_hw(), matching how tmc_enable_etr_sink_sysfs() prepares
+its buffer before entering the spinlock critical section. In
+CS_MODE_PERF, tmc_etr_get_buffer() only does an atomic pointer lookup on
+the pre-allocated perf buffer. This also avoids leaking the claim tag
+when tmc_etr_get_buffer() fails, as the error path now returns before
+coresight_claim_device_unlocked().
 
+Fixes: a03a0a08c6fe ("coresight: catu: Introduce refcount and spinlock for enabling/disabling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Chan <ericchancf@google.com>
+---
+ drivers/hwtracing/coresight/coresight-catu.c | 31 ++++++++++----------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/hwtracing/coresight/coresight-catu.c b/drivers/hwtracing/coresight/coresight-catu.c
+index d1f9c89dfeee..15934913a64d 100644
+--- a/drivers/hwtracing/coresight/coresight-catu.c
++++ b/drivers/hwtracing/coresight/coresight-catu.c
+@@ -394,18 +394,12 @@ static int catu_wait_for_ready(struct catu_drvdata *drvdata)
+ 	return coresight_timeout(csa, CATU_STATUS, CATU_STATUS_READY, 1);
+ }
+ 
+-static int catu_enable_hw(struct catu_drvdata *drvdata, enum cs_mode cs_mode,
+-			  struct coresight_path *path)
++static int catu_enable_hw(struct catu_drvdata *drvdata, struct etr_buf *etr_buf)
+ {
+ 	int rc;
+ 	u32 control, mode;
+-	struct etr_buf *etr_buf = NULL;
+ 	struct device *dev = &drvdata->csdev->dev;
+ 	struct coresight_device *csdev = drvdata->csdev;
+-	struct coresight_device *etrdev;
+-	union coresight_dev_subtype etr_subtype = {
+-		.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM
+-	};
+ 
+ 	if (catu_wait_for_ready(drvdata))
+ 		dev_warn(dev, "Timeout while waiting for READY\n");
+@@ -420,13 +414,6 @@ static int catu_enable_hw(struct catu_drvdata *drvdata, enum cs_mode cs_mode,
+ 	if (rc)
+ 		return rc;
+ 
+-	etrdev = coresight_find_input_type(
+-		csdev->pdata, CORESIGHT_DEV_TYPE_SINK, etr_subtype);
+-	if (etrdev) {
+-		etr_buf = tmc_etr_get_buffer(etrdev, cs_mode, path);
+-		if (IS_ERR(etr_buf))
+-			return PTR_ERR(etr_buf);
+-	}
+ 	control |= BIT(CATU_CONTROL_ENABLE);
+ 
+ 	if (etr_buf && etr_buf->mode == ETR_MODE_CATU) {
+@@ -456,12 +443,26 @@ static int catu_enable(struct coresight_device *csdev, enum cs_mode mode,
+ 		       struct coresight_path *path)
+ {
+ 	int rc = 0;
++	struct etr_buf *etr_buf = NULL;
++	struct coresight_device *etrdev;
+ 	struct catu_drvdata *catu_drvdata = csdev_to_catu_drvdata(csdev);
++	union coresight_dev_subtype etr_subtype = {
++		.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM
++	};
++
++	etrdev = coresight_find_input_type(csdev->pdata,
++					   CORESIGHT_DEV_TYPE_SINK,
++					   etr_subtype);
++	if (etrdev) {
++		etr_buf = tmc_etr_get_buffer(etrdev, mode, path);
++		if (IS_ERR(etr_buf))
++			return PTR_ERR(etr_buf);
++	}
+ 
+ 	guard(raw_spinlock_irqsave)(&catu_drvdata->spinlock);
+ 	if (csdev->refcnt == 0) {
+ 		CS_UNLOCK(catu_drvdata->base);
+-		rc = catu_enable_hw(catu_drvdata, mode, path);
++		rc = catu_enable_hw(catu_drvdata, etr_buf);
+ 		CS_LOCK(catu_drvdata->base);
+ 	}
+ 	if (!rc)
 -- 
-Gregory Price (Meta) <gourry@gourry.net>
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
