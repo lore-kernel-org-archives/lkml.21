@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411328;
-	b=mDh+D45kZdnOl9QlgUzpiA1A9qIHqhDCh2hVTQ4CcV46sPbXxpzBBbHVvmiUhm58gdNu
-	 0L7vWHhwUQqT4lLfc0vliK0P6HVlY7QH/u5qmUZFzNTWTrQ5ut1gDGkpqx2DMouGCv4so
-	 bNiVb9cOtTYFmZj/R5A96qoqqQA0+RkLFDyv4XxSmPutz9/z8l7U8s6dHebNm9QkqArhL
-	 HWr1H3F7wuyZLIJR5CnIb03KpI17mC3+iuxR3ny/PkGOg+lff3VqnclGjPNCrjly6H+ie
-	 Q200vhcgVnI/SsnhHNwUCacNTGzv7WF850Tt8VE5pCzV8ygZ0XTYYgfwUDd/kpHPRSA==
+	t=1797411468;
+	b=bmwtbjBKeXC3+TH/Y6MBMMrWX+4Emq8QfKmpDsGIgfSSgZIgsRSjM1zRsdjh8mSLIMFb
+	 +0Z0TFMNMPzE+ypKxvjyQ0JFvMVhY93PhDy43KIPcLVeXw7+n80dwXZ4MwGF11PWvFvPz
+	 9t1FuylfpS47GwcJezKeZwLVo7XiGkY5XBVjkUHzus4nr2oMyxuOWso35dtvDR8Pw/I36
+	 mdEsFgy1vEeQyIPMvfTk6X7+JArMqgRS53jq0/pxvTDuW0PV9RiTi0cRE/wSacSR9fC2X
+	 P+a9w4b6EpX8W6vxla1lE7OI3YDOUPeqkELZ8AsKmRA9H1JVaal9Hze5hnoKgQ05gPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411328;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=x5vcKfSyU8S2Iufe7EXRMRD6paRMpMyxQ9nLr4m67e4=;
-	b=kwxlf0z9tWQuLfjUdcG7YaxqOsJwaCEoqyM0+j528Fz9asQKWv53cP6y/AAzz/a0txzA
-	 zUIzUrBlm7IcGQLuiDLw1apUqLCOKPhrWZNtbMXtGvdZ3y6hXBSQF6snZYxMtBorzhuSM
-	 74J4kx60rp8se8QZkpW+HPd4ebVBSSgGLE3z0nnAxtMcrnqqxy8TFg4K2EjcNRAc4QCvp
-	 E/dbBy+4VHgq6j3g109KXXkUsEyDEqPiz0OicgBsRosgW4R8G18OpEw6DnowC+o4xGNCD
-	 VNjspDAdayq2SxVGybrw8+4cDpNrRGi8YXzHWA2qqovsN+rgYQOgcuH2F1GGdx1IfrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411468;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xgM3+MxZIvV9K/v9PmhGZyQkSjEFT/E7l0G+zZHPd/s=;
+	b=X6DE02OirWM2x3DPIXqcI3CFrPphiK7aysW+WazOgstpzKhwASArBM0DRZvGM5g1JSRF
+	 ujyej3SpUAxvXsPT76f6PpRZlxHYjtjuW/ed4LV9qL1Syecp8+Z8O0xILR1hhCiRovfBm
+	 oBV6UKlTnGlzRbjKG43x8ZSYlY15QpHPYWi2lWpk9ZF4cJ1hCdjBSU1fkItJoYNhdQQM7
+	 Wt5bmlsJegU1Y6ZAGcirBy26R6+/E1vzrsNqKp8SbBEwnJtKUPHx0OHSQzXWxyc4Yf9WA
+	 8w3ZYfjYE96692xtLnt/wH3lr8HNWxDTtIb/8KIwplBL3wIRe+9lqLgLuulqKvPUWYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOHsBXqk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LF/nIIZ1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576E9606A31F;
-	Wed, 16 Dec 2026 08:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5F9606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOHsBXqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13C1B1F00936;
-	Wed, 16 Dec 2026 08:55:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LF/nIIZ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75E691F0156D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:57:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411328;
-	bh=x5vcKfSyU8S2Iufe7EXRMRD6paRMpMyxQ9nLr4m67e4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZOHsBXqkiEkfE/msj/0VY1GKRlT/wzVxy6nPo9d/T1tZ+rymq16cURFsrSbJf038r
-	 1y07WhwPR3cEgMx+TQSqWVcjUumhZZ7cVbY+Bu+INEYS0e+RJmd7aN5USi2LPh8K/r
-	 te1yg6bZ9O10TAiZxexzh2LK2t3hbnCOtc+UMo/uTDNTvrvovilzNSEyza6dj4DF95
-	 Hyqv03pipxFy+qMTxAkb233fv+WL4WCuMAiK/QTsIrYIZB0/3SdkKd+hZufW9lCdC4
-	 wWSv61Q+SWDeiTnsixQs0brQ94y6dE5vvokOgRcTokgghri7If8AKyfIg6pzin3zok
-	 81Acb8OMqXheQ==
-Date: Wed, 16 Dec 2026 09:55:24 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Roman Linev <admin@mswin.me>
-Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	lumag@kernel.org, jonathan@marek.ca, freedreno@lists.freedesktop.org, 
-	robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org, abhinav.kumar@linux.dev, 
-	jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org, 
-	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
-	simona@ffwll.ch
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: Select the v4.0 DSI
- PHYs
-Message-ID: <20261216-sassy-delectable-griffin-f9c09a@quoll>
-References: <20261213102549.870390-1-admin@mswin.me>
- <20261215115827.1302369-1-admin@mswin.me>
- <20261215115827.1302369-3-admin@mswin.me>
+	s=k20260515; t=1797411468;
+	bh=xgM3+MxZIvV9K/v9PmhGZyQkSjEFT/E7l0G+zZHPd/s=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LF/nIIZ1++5b6zL4bsJyhycpUTNb4g2lmkmbH6svpagEVLkthwdO/3A8Bi0hN0WUr
+	 Zphy+l21FAu9gv1qqnu5oznJzKS43gH+VROj7CZoMhcJBifHwva8ENeAq+gQzXq586
+	 Xmg0sq33qFOKV3jZ217IG4E5GAOgKgOMLGfAu1vESIw2I7IMqIBlNfz9OjIwyfil95
+	 9nI5EENylbWLKAEO+SHjxEauDHmuPNJlw8ObdXc7oaOyGpALPFf91BXsO/eUHBTq6y
+	 jYSKjk5mfJT3V/iVa5NgXVn9LCME0ogUmjJ2J9P/Ml9UohegHfrGVRvOhW2wVxb3u4
+	 mw9meXyJWCoYQ==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so1108108e87.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:57:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHxZ8dlmt9pjxII1Z6Gpltw3ymbp80vYafQoeDeXaspEQoYOnkRN//aQgbdciFMGUpUHlis7lnpNvwe6Nc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdmiX7jC5hdjUkze6VnmEde/DAOCrDVmQ40SS22JzFmfEo7rT9
+	o4M3L4pd70qefUlK767+cVIS9APq7YYFUQ9M2YV2mfKNcr1JMOHyUCB1Q/PB3fuTmiwgDGfB5f6
+	pZuRKQpPsJKCGjrZl2+uuHAA5gj66mNY=
+X-Received: by 2002:a05:6512:3b1e:b0:5bf:e540:85e6 with SMTP id
+ 2adb3069b0e04-5c54bfd9e76mr627525e87.24.1797411467223; Wed, 16 Dec 2026
+ 00:57:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,56 +59,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215115827.1302369-3-admin@mswin.me>
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
+In-Reply-To: <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 09:57:33 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkugvNnPN-8QRN5h6nTSrKJjKruXeTG54kafLAVYaGERA@mail.gmail.com>
+X-Gm-Features: Aa3M54rtI4XZSXFhZmycQuFRFuVFXbeoidX0-s0Mh27_5ytvrYb9ac0Cv9sL8Bw
+Message-ID: <CAD++jLkugvNnPN-8QRN5h6nTSrKJjKruXeTG54kafLAVYaGERA@mail.gmail.com>
+Subject: Re: [PATCH v2 4/5] gpio: fxl6408: Add pull-up and pull-down bias configuration
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Michael Walle <mwalle@kernel.org>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, Francesco Dolcini <francesco@dolcini.it>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 02:58:27PM +0300, Roman Linev wrote:
-> Describe both SC8180X DSI PHYs as v4.0, as identified by the
-> downstream SDMshrike device tree.
-> 
-> The generic qcom,dsi-phy-7nm compatible selects the v4.1
-> configuration in the MSM DSI PHY driver. On the Huawei MateBook E
-> Go LTE (gaokun2), this results in a noisy image despite both DSI
-> hosts binding and the CRTC being active.
-> 
-> Use qcom,dsi-phy-7nm-8150 for both PHYs to select the existing
-> v4.0 configuration. This restores readable display output at
-> 1600x2560 at 60 Hz.
-> 
-> Fixes: 494dec9b6f54 ("arm64: dts: qcom: sc8180x: Add display and gpu nodes")
-> Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
-> Signed-off-by: Roman Linev <admin@mswin.me>
-> ---
-> An OpenAI coding assistant compared the sources, prepared this patch
-> and message, and ran the automated follow-up test.
-> 
-> The visual comparison used an out-of-tree board DT on v7.4-rc3.
-> A follow-up RAM boot used this patch unchanged on linux-qclaptops
-> b46f2b89ca3d with both board PHY overrides removed. Both PHY nodes
-> matched the patched Qualcomm tree byte for byte. The live DT showed
-> qcom,dsi-phy-7nm-8150 on both PHYs and DRM reported DSI-1 connected
-> and enabled at 1600x2560, 60 Hz. The second run did not independently
-> verify the image on the panel.
-> 
-> A probe-time PLL lock warning remained during the visual comparison.
-> 
->  arch/arm64/boot/dts/qcom/sc8180x.dtsi | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> @@ -3183,7 +3183,7 @@
->  			};
->  
->  			mdss_dsi0_phy: phy@ae94400 {
-> -				compatible = "qcom,dsi-phy-7nm";
-> +				compatible = "qcom,dsi-phy-7nm-8150";
+Hi Gianfranco,
 
-So this should rather be qcom,sc8180x-dsi-phy-7nm + qcom,dsi-phy-7nm-8150
+thanks for your patch!
 
+On Mon, Dec 14, 2026 at 6:06=E2=80=AFPM Gianfranco Mariotti
+<gianfranco.mariotti94@gmail.com> wrote:
 
-Best regards,
-Krzysztof
+> The FXL6408 and PI4IOE5V6408 GPIO expanders provide per-pin programmable
+> pull-up / pull-down resistor selection (register 0x0d) and enable
+> control (register 0x0b).
+>
+> Expose both registers in the regmap access tables and wire up the
+> gpio-regmap .set_config callback to support PIN_CONFIG_BIAS_DISABLE,
+> PIN_CONFIG_BIAS_PULL_UP, and PIN_CONFIG_BIAS_PULL_DOWN.
+>
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+(...)
 
+> @@ -51,6 +59,8 @@ static const struct regmap_range rd_range[] =3D {
+>         { FXL6408_REG_IO_DIR, FXL6408_REG_IO_DIR },
+>         { FXL6408_REG_OUTPUT, FXL6408_REG_OUTPUT },
+>         { FXL6408_REG_OUTPUT_HIGH_Z, FXL6408_REG_OUTPUT_HIGH_Z },
+> +       { FXL6408_REG_PULL_ENABLE, FXL6408_REG_PULL_ENABLE },
+> +       { FXL6408_REG_PULL_UP, FXL6408_REG_PULL_UP },
+>         { FXL6408_REG_INPUT_STATUS, FXL6408_REG_INPUT_STATUS },
+>  };
+>
+> @@ -59,6 +69,8 @@ static const struct regmap_range wr_range[] =3D {
+>         { FXL6408_REG_IO_DIR, FXL6408_REG_IO_DIR },
+>         { FXL6408_REG_OUTPUT, FXL6408_REG_OUTPUT },
+>         { FXL6408_REG_OUTPUT_HIGH_Z, FXL6408_REG_OUTPUT_HIGH_Z },
+> +       { FXL6408_REG_PULL_ENABLE, FXL6408_REG_PULL_ENABLE },
+> +       { FXL6408_REG_PULL_UP, FXL6408_REG_PULL_UP },
+>  };
+
+But you clearly also have HIGH_Z also known as
+PIN_CONFIG_BIAS_HIGH_IMPEDANCE.
+
+> +static int fxl6408_gpio_set_config(struct gpio_regmap *gpio,
+> +                                  struct gpio_chip *chip,
+> +                                  unsigned int offset, unsigned long con=
+fig)
+> +{
+> +       struct regmap *regmap =3D gpio_regmap_get_drvdata(gpio);
+> +       unsigned int mask =3D BIT(offset);
+> +       unsigned int enable =3D 0, pullup =3D 0;
+> +       int ret;
+> +
+> +       switch (pinconf_to_config_param(config)) {
+> +       case PIN_CONFIG_BIAS_DISABLE:
+> +               break;
+> +       case PIN_CONFIG_BIAS_PULL_UP:
+> +               enable =3D mask;
+> +               pullup =3D mask;
+> +               break;
+> +       case PIN_CONFIG_BIAS_PULL_DOWN:
+> +               enable =3D mask;
+> +               break;
+
+So what about
+case PIN_CONFIG_BIAS_HIGH_IMPEDANCE:
+
+and
+case PIN_CONFIG_BIAS_DISABLE:
+for disabling the same.
+
+while you're at it?
+
+Rename the patch subject to something about implementing
+line config.
+
+Yours,
+Linus Walleij
