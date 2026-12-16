@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433867;
-	b=ZSIIu292PeALSbZOho1FpJoZeVObvCAFt/8hzUiJ/tGAmoX08GvFMOBZ1SIFvrPEDsoV
-	 Cl4C7JruI8X+cJL64CWyRvh8RZ3nGSQDiLXrfHoFaNjPoMLZXZAhU/h/cmvV4bJb117eL
-	 ZcMSOfLb/8p8C0ChsN3eJk0wDagXztjmPd6db+7mCrwzf6t3eu2ajWcg3yYlYdA8dAibS
-	 0QAz1z/oWbv0NDPgBuAwaisqslGo18eF4LHIsKEkNG4OZ9s+c2qMd5JIbT4zwDNFT9odY
-	 n7NtokSuJs1G1iypzEhdRhulyfoXhkDAiRXveouiKJexpMmuozDYqNuyDkX5nS0mWFQ==
+	t=1797433897;
+	b=ff2faQzkbzdoTk8jZVSWe5N4lAsmxzpNGeWxKaLSEm5KmAEei/A+o71+ECL4eCLT67GT
+	 SbaQnZBMSODc4x/24DiPbZnUbKlD8YzKuyynDUvbfPR6PrjZPqkf4OB5YIHrrc1PjCZ15
+	 ko7NLt+XOh1tRqj5hGXyeMllP3ao2tshKyefR5OFn6XnklR2hjIsYM/qgVRccdC1eHuGf
+	 QBl/7Lt7GvxdLAZcSQz2vbCvrQCI102qrYNCqdPq1gEtQ8EutIHj9t1wqwXNUNSWKpsC5
+	 jk4RfCzBJdjyZlC1/LNyGdy+lH3YdbZ8LZCIc5tIVAdT8R2yo+N58sS28c261CjcuOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433867;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=qmpexwlj8au19BGtokNxyRSxoTWEecSzr8UFvKtyDks=;
-	b=o/eXArlFSWBQtHTDVC8F4yBb02OOBFg8OwQdsPwaMSU4FuwM/HwERZnhsxLKYH7Coipy
-	 H+/CVqrisxbcExuDV9P/96ctklbHm+KwowlqI9KPGQ64fQQzn6i8w2Y9h/cD4Hhxv41/6
-	 LMKe42qQ9XWb/KBrdFGIKt9XUQBrAx231JJbcpri1lpGfbTT4rkO1OBH1pNGM/a8VbzhW
-	 1Z3nQaxpq2RoqehvZ4eJiKSFi5nC53WmXul5J73ExJLAfnPdworieln5ikUdlM0emq6jv
-	 nFgv43/60r8jykusC3cTpfQXz77U+/RVt7qd08fbGKv9jLIO12LZNvjjO8QVxk+bU/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433897;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=OA6ACVkbT8sU9yYLHRj/Nf/0VN+eJzcLFBurdyim9gk=;
+	b=wgRwB1K0u0rDXB67nI6wey/9BNjbUzkOm+vaVwM6j0nxE63A3riHx5/ErWhEcdNSmaaX
+	 lm3SWr++qAdyuKTM4dyz9h88xZl6D4GsSeom2S4We0vKKroQnFUTt23kLVVVUTBGAzo4s
+	 Ad2j8r32aQh0UvR2dCAcJqBDaqtcR81TB7Ps6gmqf0P00n7krU4SQZwwHPX6sLMeu0LJL
+	 hQcvQKmVlfB9qC/o/Yi6oFVAlwCjENi4Mx2WN19DW3i09VjBhJqL/Lpt0YqrUS939IC5W
+	 +konTtOTLTP+PHoYH5g3T2odE40BZISvWks6eVjSdnwvK1TJidOLb2wJckgq6oH78qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lS6C374v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bmjwt+Ht;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE43606A321;
-	Wed, 16 Dec 2026 15:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1E5606A31D;
+	Wed, 16 Dec 2026 15:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lS6C374v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F021F01562;
-	Wed, 16 Dec 2026 15:11:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433866;
-	bh=qmpexwlj8au19BGtokNxyRSxoTWEecSzr8UFvKtyDks=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=lS6C374v3IyRySY2EDI/C7e7/43khPdtgJZxPX1HmLy6ATUZ4WUG5r5+NB94R5Tmx
-	 M2MPtIr4ngT/Wc1XSMDEYUZ0voFu/WmCbA0NPjSI1R8mnC1u4MXiZgQkEb7cl56Yoe
-	 Lorlxp9BF0d46KanuRQsP/ZpPz29ccGhkk8Q7anFpnpqalp6NwOxmU/p5Y4iO6nY/M
-	 I7K62sHxM4y9jYBR1EYmZqD7PMX5a7krVA3qGZUoGrx+qzA8Wgf/0RPF5oxk9UYnGV
-	 qRP70O5EkRqp4MuD2MPWHFXMgoA+921QzwowZLQv8TqIXdY5BVg2JskkuJ3gy2maYp
-	 /rD84lNDN8DBA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, mfd@lists.linux.dev, shao.mingyin@zte.com.cn
-Cc: tony@atomide.com, linux-omap@vger.kernel.org, 
- support.opensource@diasemi.com, patches@opensource.cirrus.com, 
- ckeepax@opensource.cirrus.com, alexander.sverdlin@siemens.com, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
-References: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
-Subject: Re: [PATCH v3 0/3] mfd: Fix an out-of-bounds IRQ map and
- error-path bugs
-Message-Id: <179743386303.82518.2515858021618991772.b4-ty@b4>
-Date: Wed, 16 Dec 2026 15:11:03 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bmjwt+Ht
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B45904E419E4;
+	Wed, 16 Dec 2026 15:11:35 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 674BD60887;
+	Wed, 16 Dec 2026 15:11:35 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7E42C103C1EFA;
+	Wed, 16 Dec 2026 16:11:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797433890; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=OA6ACVkbT8sU9yYLHRj/Nf/0VN+eJzcLFBurdyim9gk=;
+	b=Bmjwt+Ht8cO7F8IZSJ0J8zR19CmPqKgtcdNQ4AjZHp2gFNlPcZ9rxmIsTOxhqKY2b6+V9Z
+	zlVg9pzB+OhE3aiNfih8htf77HSPMFiYJQmFdfvglu4XjB0Ssy7oAPPE+wiy5j6RMcOFMZ
+	xD75iQqF2BiLkoWdvtfxV+582ULO1IyOO3oisHf5txsCxJZVsR0U+8s+0puKQEf0zcSGuO
+	qUu5Bj8ossdyWnS2bKzb/OQbD316IA0zoPqChb3pvlAPNBJWZ/RhBROwE56bU2CEhjHHiA
+	7uUy4/smlgFjz6WC7AFFOuKa1yB7r63H4AbRnUVnqkhVGw36cAVTcBcI3RKlEQ==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tony Ambardar <tony.ambardar@gmail.com>,
+	bjorn@kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	matttbe@kernel.org
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	paul@crapouillou.net,
+	thomas.petazzoni@bootlin.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-mips@vger.kernel.org
+Subject: [PATCH net-next] selftests: net: Add missing system defines for mips to bpf.mk
+Date: Wed, 16 Dec 2026 16:11:01 +0100
+Message-ID: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,31 +84,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 10 Dec 2026 19:09:17 +0800, shao.mingyin@zte.com.cn wrote:
-> This is the third revision of three fixes from the [PATCH 0/5] mfd
-> series posted on November 7.  The 2/5 twl6030 change was not commented
-> on and is not resent; the 5/5 gateworks-gsc change was applied as v4.
-> 
-> Shao Mingyin (3):
->   mfd: tps65219: Fix the TPS65214 main IRQ bit mapping
->   mfd: arizona: Free only registered diagnostic IRQs
->   mfd: da9052: Balance the parent IRQ wake reference
-> 
-> [...]
+Trying to compile programs such as nk_forward.bpf.c for a MIPS platform
+fails, as get_sys_includes is missing some MIPS definitions and fails
+with:
 
-Applied, thanks!
+ In file included from nk_forward.bpf.c:5:
+ In file included from usr/include/linux/ipv6.h:9:
+ usr/include/asm/byteorder.h:17:3: error: "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+    17 | # error "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+       |   ^
+ In file included from nk_forward.bpf.c:5:
+ usr/include/linux/ipv6.h:126:2: error:  "Please fix <asm/byteorder.h>"
+   126 | #error  "Please fix <asm/byteorder.h>"
+       |  ^
+ 2 errors generated.
 
-[1/3] mfd: tps65219: Fix the TPS65214 main IRQ bit mapping
-      https://git.kernel.org/lee/mfd/c/85efe7f7ee3e
-[2/3] mfd: arizona: Free only registered diagnostic IRQs
-      https://git.kernel.org/lee/mfd/c/fd4fe8de6693
-[3/3] mfd: da9052: Balance the parent IRQ wake reference
-      https://git.kernel.org/lee/mfd/c/5a05cba5d4d4
+This is the same issue that's been addressed for the bpf selftests in
+commit c7ad90736763 ("selftests/bpf: Add missing system defines for mips")
 
---
-Lee Jones [李琼斯]
+Re-use the exact same logic as in the above commit.
+
+This was found when trying to get the net kselftests running on an
+Ingenic X1000 platform for the stmmac runner of the Netdev CI.
+
+The bpf-related network kselftest never built properly for MIPS before,
+at least the ones that require the IP headers, so this patch doesn't carry
+a fixes tag.
+
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+---
+ tools/testing/selftests/net/bpf.mk | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/net/bpf.mk b/tools/testing/selftests/net/bpf.mk
+index e0e10cf44af3..1f0248e2812d 100644
+--- a/tools/testing/selftests/net/bpf.mk
++++ b/tools/testing/selftests/net/bpf.mk
+@@ -27,7 +27,8 @@ $(MAKE_DIRS):
+ define get_sys_includes
+ $(shell $(1) $(2) -v -E - </dev/null 2>&1 \
+ 	| sed -n '/<...> search starts here:/,/End of search list./{ s| \(/.*\)|-idirafter \1|p }') \
+-$(shell $(1) $(2) -dM -E - </dev/null | grep '__riscv_xlen ' | awk '{printf("-D__riscv_xlen=%d -D__BITS_PER_LONG=%d", $$3, $$3)}')
++$(shell $(1) $(2) -dM -E - </dev/null | grep '__riscv_xlen ' | awk '{printf("-D__riscv_xlen=%d -D__BITS_PER_LONG=%d", $$3, $$3)}') \
++$(shell $(1) $(2) -dM -E - </dev/null | grep -E 'MIPS(EL|EB)|_MIPS_SZ(PTR|LONG) |_MIPS_SIM |_ABI(O32|N32|64) ' | awk '{printf("-D%s=%s ", $$2, $$3)}')
+ endef
+ 
+ ifneq ($(CROSS_COMPILE),)
+-- 
+2.56.1
 
