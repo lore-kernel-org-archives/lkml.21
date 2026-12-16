@@ -1,105 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431295;
-	b=SisAGcNfZJDuVHfOILk1byfvwFw9oaEJMZkTKSB1tt12HRhlnR1OTkZ4jA1VgjIp2bP9
-	 O2Est0llsII+4uVLjB8ZjFsN65O0r+8aLUIZcNv8HlSCzoWKuEC0IPyLT5yzxkCwjlb3O
-	 eIeUdFJLWp2OM9CNMXQKGbLbQiTQP2WQZTVavz9dXcZY7nxB8jYrpwz8zbrbQkne0UDvY
-	 /3lDPZHbBH1FzIe8t1sZqwN0dZ6iLZkYR2mD8LDMj0ilh8c+VI8w0JTQR0D5O3u0o+YJN
-	 jAP10MU3yS57tQ4Ulffep3cjc7kdL2ZzrKBpwpjVeSIj+LpktnQGutIrP+2QpnVCHoQ==
+	t=1797431298;
+	b=c3KWBxjjwbo7FLzPmCcHGL12ai3vNAIsiOu4O1iq+x3pWpUHM6OSSjBnffXR3rK1VVbK
+	 gdeAUsKpq0S+Zthg3dCQm0G+fBzicgH5X0MDQI1iKNOhHrp+Jj6OxrOftjGCzbILCMGr9
+	 6sDIW4xnuhrJnPyxIK5AI77CulPn3fyfBSaoSXQ7ueujAQ97uMdb0mNdNnhq9lOn2eyzQ
+	 EII0fxcYufCQgI7UUrjYAA5guyPJ0Fw3y8G2+YiYbKzAjbYDevYOCj2BS1LKlTNkGZimM
+	 WgsBgu5fMHWn/ohnQgUDfMwOQBud6ggqm9Ql0WQhU/HFnkHMRf15e3e/CpDOA5Bzw9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431295;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
-	b=AMQ/pyQFRk/LQnQE+7OYN+oTgMXg3U/Fb00naUW3gJunv0poNCBhNMN2FthAiS1go2yc
-	 M+6lo2AUszvpq9prB09tTCBIhC71HH9T2H9UxB+i/As0KXmmUGc6VCZR8U8wVy2DlcKJn
-	 ywIFtf/pKDpR191q24EuqaihPJBUOqc7pjrELORny9Mr0OYtemwp92iHHEUg3EVLruhtQ
-	 Wqn0NdxZdZcZsRFYAzGDF6dZpNf0ffIlndKNond/GD6XdNTa1t68YU14q3hnkBnlzapK+
-	 ZrtHWBZMfFOgnoMZzNOAvDpxb3ga05iCxPVjazhm0po+XOnL5W3uPkx9IU6JxU7hgTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431298;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
+	b=YkyOxwqd8z72gza/mCr+Q7yBeM3EcPYgQtwsi1bcLWZQIBfbVTnBFpwqoNtMtqb0FcOg
+	 rzgfQIHn4CiP0cxDIhn7BFJykzuKxvt7WEPLOIeQGEsNbNuHuGiWvJ5o3/gKYhxknYbpP
+	 2qxQYOYcCqQBhsPhakCmtOZ7RjG4nhp48kgyg67Tqpyzu+pllPcRdzrxWLIXuiEgZ6rOU
+	 E2QgT01kG0oCURrRxUVgXiPSnANuOOjuqNunwHCx1DGEkuME2vh6irAFgaLVdxNvEXJsg
+	 YnvdXK+dv3SN6ocR8MjDQEcKy87DsqWv0aPghS2oPTj++v3ZKNeT4bf+o6jz9ex/qoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ky0780+a;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CbZrXLBQ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ea0KGst8;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1BA606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1BA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39672606A689
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:28:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39672606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ky0780+a
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2efe591a1f6so8474405ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:28:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CbZrXLBQ;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ea0KGst8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797431296;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
+	b=CbZrXLBQ7OcwrQoi4xkQTfuGkl8Q2ad1db072CIDYJTYrJwhILdzi4M7dp2mR06ni+sFCq
+	cVdhsLxwsD9jXzjE6RHuRw/W9ipCpc6EDoAlf4TK5qb5ePZF7SS7bHIUhBikumWUr+UeeI
+	ok94JUpLx3bbmGBgi5blhsO86Zaqx5E=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-572-VBViyKeNOUO8z2LjosD3QA-1; Wed, 16 Dec 2026 14:28:14 +0000
+X-MC-Unique: VBViyKeNOUO8z2LjosD3QA-1
+X-Mimecast-MFC-AGG-ID: VBViyKeNOUO8z2LjosD3QA_1797431293
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so16744455e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:28:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797431295; x=1798036095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
-        b=ky0780+aZiOiWQLYKiQdo4XcAZsZeXLjcULVbdaN21u6mruhANj0eoCjlC8bXtIr5O
-         H8DnLjiaUvM1Rnh61dLAbxgytHsvHaYvCXMVI8xrrbPLCz4JhjyNJFgdnzdySbF5SDh9
-         /BqZcs+aqjOWEAM10/GPHPiBFdAqxFp2LCkOzZgdGFLwVlyAmQlUfGJOMPQniRsXJM5e
-         hZHpbr4OoJR3+K8FyACjPnFxZy5hPezboS/kTglej7FAHd3D0t6WKhty043Ccdn/zFcM
-         Hg9HcfDcWeZlByp42gW9qlGsl9X9f0RbjJhvf7rjnApcsuPPWCbtdrirZhCXPWIfZX8X
-         WbRg==
+        d=redhat.com; s=google; t=1797431293; x=1798036093; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
+        b=ea0KGst8MabY3+GZ8vA1SHdaAFQDewKQgYBs1AeUB74tkeszRn+WNZg5QN6XPDncqE
+         peo2VRpFviLWXQTt9FQ0jLZ9IsPSVaLdUeMkCe7t6Q4TLB7pafIe80ZHFILcNzehR5m0
+         J4J5duai1cSzZxV9kWLoa7/05r0fMbVRvChdHK8mE7OT26XBk+sg7dAcmcmq4E35cJGX
+         Kr8NXg+5kRbpGEb9LtsqLn/jxRNJlQ4T+sIRI2E2YFKOqwHlZN0H4d0n1zVGR8SSK7cv
+         RChJJadNSmkpZbIbN1dV0L1TkPGKqrFVUAp08RfMhJ4tFVJbTszTXYapwDMx1Aqx6Pt3
+         gX1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797431295; x=1798036095;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
-        b=xx7WkWii//5COAqx507do9DXrqrtK7IUJKFs0QpzB8vRIpwhySSqWP+ypG/LKMR6Wy
-         LF8R3SyxdGJTxwfTVR7P+lQwVk4HtgjDTFWL2mI33ndozH3dIaFt9Utp429X7FGDj20+
-         7/rllyeNWG2UIu5EyyEn4l3YzkVkDD4XgmsJbOKpP3bqzJYGtpKY0qD5CaJbGs2L0WS6
-         oMjmRmczqCdqxX93EmiSiyIy2YH47oTugScqiogtKOUEtvrIUiF6L+FoEa9UHwBMkC4r
-         YzureQPMKTi4hrVw/Y3eoebklwxgUCTVl9yM2QQNq/6XwCqxaw+7ey3U9q6l1j9FqgIp
-         B5hQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/ttsQLcF4lpeR0sGLRJvGo89qhCUGH7qTrVzV49y1hgTjPQTkcApLGXJioJXvtwEOMLn72RfzX2gaeNw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHV24A+8WQ/E1osBOfcSo1PmUSP3YRGowSdNIaqNjdbiPtiSH/I
-	YXtN7XkZtsdELKlrkllI0ahCMY3Vj1tQpe9mQG//QmUy7VATGlTkOVsN
-X-Gm-Gg: AZFdTZe1EMRPe1OP9V49GuCtPu7PHmsT/YfX0oQz8nun3BXBL8xT2vU7sTD2DWxXKOn
-	Kc64I7NGY6lL1MVs4R5XhtsEvdvtKSVy0ONN0S0R5Bjwo3TYg7nv6WdL+1ZfBQV6lBSgbF9br5l
-	syXF2CGwwjVDx3ycZZ+TWIMHE3yJ8K60TZbgHg7ua+qtXv9M61SMEoHhGKOYZfViiFZfPZ+Sk4H
-	ANOpqyUbJGF7v86WAZRvc9E2hCJYpac56+/fUJj2YpDvR02gzD3N+dusRbk34PnbezVzQPzMrg8
-	ejf3d7S/Z9henU6YUd7/TI+GqyytrjZzot0msiGR7/0MTrh77BJEmcIHk82ja3iPY6JGEuwTXMe
-	V528a1UfCKU9aq1ZdcbB2tJklkwBRbjTBpblTVqrK2qhuUJxuDW9NTQ8DiAd6inSi9KLYrPFV6U
-	wukRqr2U/xWWe/3HegJKUJ67rD9/iFfTOIfAn7cZXLYxQdO7WN5y/W5HlyCkk53VhMhmnJJMOJz
-	qzzylb6f//4+KgIEuErtrIn6Up8IF3R2M6OwXiaFXJ1IlRaIyp5dovP8WN7npm3y6zyU4U9bZet
-	nnfpwadTyYnbA4TCtuyCWxAgsbrFfLzjHaHKgzB4zccEFL6FGl2DEuG4mY8NjU8saUWs1uIhDqJ
-	Gt5lfAw==
-X-Received: by 2002:a17:902:ef01:b0:2ef:e864:e0fd with SMTP id d9443c01a7336-2f5211daba8mr24280975ad.5.1797431294345;
-        Wed, 16 Dec 2026 06:28:14 -0800 (PST)
-Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:8842:f437:1e12:8a3c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28b30sm50071985ad.13.2026.12.16.06.28.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        d=1e100.net; s=20260707; t=1797431293; x=1798036093;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
+        b=nJTPW/+WWBHG8sVC2lML/+f8ZWJEnm1L/bxJ5PhCbOCRA8b+UEmNprGY42DCPHlnk/
+         Ramzb69EK4SXucIZOmvouJk6vfkEz5TCl9zkIBzP+Y/bQfgWWKwgFBr+Rx6ekwRyPkez
+         hHAvY5aGs5r+XWxUqU8raC8iy8z7LDqXHtrgmnGfTtyPimO9DhZ88mCiDChJNsTI5TBE
+         NhvDehvsSJcSqPKWYrHuXFncUormFjHzcnjmGiOY8D/w9qEU7LB34p3oYIdKVMi2WWaC
+         BADAFTT/3lpxZ6uS1+PGBacmttftbSeHQCCiv6jJN1WfBRw84NGIXmpe26UUKY8y61/e
+         7ZDA==
+X-Forwarded-Encrypted: i=1; AL+hErFZHPa2cm3CptIuKlyhsP4+bx11/Uazs5EK6NlbcEaSi07Qkd3Q8vbA2+ue6SjykLPecuYVGh9Pzjf/0qQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvDjVxnRi01tfymfSAGz2OcFP73y2rFuNZox5wsWVS9cJglKhd
+	Deg1fWMDczhtGiEBPMvoIQtOIzf3/LJuxWIgHEe8pkGbWeZy8RBD4CoFJ2a4l9bFZBHLu0XSNa4
+	vZIN1v5HjsIBBFlJ0K5m/MZCOSxZ2TeYrJ63xYS9ifG10T5ag4tZSJS8jLbqtefSvZQ==
+X-Gm-Gg: AZFdTZdf+X3CMZ/RtWaLqP5CqmSUc+B88OPwCFZip58+tduM4un3rjG7uWOowGqavCE
+	KpUIMPoGMx5pAKzFpkOOVAL6P/w4/6haf5ThN7ZEaT3YUeU/i3/R3Q5RpFWFBpcvrfPSOs+VvDO
+	73JOEpAL7ciAANzSKwnx11ARWJbVCgAJ/mh+eCjIUxuVwolGnx+Wm5GuhITECfq3WBCZhGDaH7f
+	nQz4yTWMis/JQ/vjNu0BbR+Ty3NS1CBUX7qhphDzEIJ0j0L8l63RW4FTufVuKfWVvcUZq4tYpiv
+	PqSuhEZarx/C8i8EpF3Nw4jTlMGrBnPl6aS/TwXLTVoKt0xI1kknM2b/9SBqsh8Q3nI9bbzgBdQ
+	kEzBCdgUZlapcqUJP4Ao1IzzzlZefncsU497tJAyErcvI4VVFyzjCUFapWZwycl4qnQceIFq2av
+	EkjrMJTzdK0T8gRw==
+X-Received: by 2002:a05:600c:4e54:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bd936c1cc2mr50733555e9.30.1797431293068;
         Wed, 16 Dec 2026 06:28:13 -0800 (PST)
-From: Shigeaki Asai <asai.6265@gmail.com>
-To: ramonjesusmiranda@gmail.com
-Cc: abhinav.kumar@linux.dev,
-	bod@kernel.org,
-	dikshita.agarwal@oss.qualcomm.com,
-	dmitry.baryshkov@oss.qualcomm.com,
-	hverkuil@kernel.org,
-	konrad.dybcio@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	mchehab@kernel.org,
-	stable@vger.kernel.org,
-	vikash.garodia@oss.qualcomm.com,
-	Shigeaki Asai <asai.6265@gmail.com>
-Subject: Re: [PATCH 1/7] media: iris: return pre-queued buffers as QUEUED when the instance is in error
-Date: Wed, 16 Dec 2026 23:27:53 +0900
-Message-ID: <20261216142753.59936-1-asai.6265@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208184253.3579777-2-ramonjesusmiranda@gmail.com>
-References: <20261208184253.3579777-2-ramonjesusmiranda@gmail.com>
+X-Received: by 2002:a05:600c:4e54:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bd936c1cc2mr50732805e9.30.1797431292549;
+        Wed, 16 Dec 2026 06:28:12 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm6396795f8f.36.2026.12.16.06.28.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:28:12 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:28:09 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 09/58] sched/deadline: Keep the deadline of a
+ departed constrained task
+Message-ID: <ayKf-d1IUUd_-VR_@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <9bc3e33d5f205d12642c5f5ee30e646e8a80ef6b.1797258820.git.mathieu.desnoyers@efficios.com>
+ <ayKXK7pWudfW_tlR@jlelli-thinkpadt14gen4.remote.csb>
+ <075ed31b-9b33-4f15-9bdc-5eace91034c8@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,41 +131,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <075ed31b-9b33-4f15-9bdc-5eace91034c8@efficios.com>
 
-On 12/8/26 18:42, Ramon Jesus Miranda wrote:
-> Give the buffer back as QUEUED when streaming has not been started.
+On 16/12/26 09:10, Mathieu Desnoyers wrote:
+> Hi Juri,
+> 
+> > On your cover letter question (a boost that starts while the departed
+> > task sleeps): yes, I think its wakeup should start a new period from
+> > the donor's parameters.
+> [...]
+> > So I'd drop the kept deadline when a boost starts on a task with no
+> > parameters of its own, sleeping or runnable. Then both cases behave
+> > the same, as for a task that never had a deadline. Fine as a
+> > follow-up, I don't think it needs to hold this patch.
+> 
+> Thanks for the answer. The next version keeps the boost behaviour as
+> is. The comment above dl_release_params() lists the sleeping case.
+> 
+> > Nit: I got a bit lost in the list of limits in the changelog.
+> [...]
+> > Maybe keep one line in the changelog, and put
+> > the ones about the kept deadline in the comment above
+> > dl_release_params(), where whoever touches this next will look?
+> 
+> Done in the next version, with your comment as you wrote it. The
+> changelog keeps one line that points to it. It also lists two limits.
+> One is new: a task that leaves asleep, comes back and leaves again
+> before it runs holds its bandwidth until its kept next period. The
+> other is the stalled inactive timer handler, which you asked to
+> list.
+> 
+> > Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+> 
+> Thanks! The code of this patch changed since v16. A task with an
+> implicit deadline now keeps its deadline too. Otherwise a constrained
+> task could come back as an implicit task while asleep, then leave
+> again. That second release would clear the deadline, and a return as a
+> constrained task would start a new period at once. The Sashiko AI review
+> of v16 found this. The title drops "constrained", and
+> dl_release_params() now keeps the deadline in every case:
+> 
+>     __dl_clear_params(dl_se);
+>     dl_se->deadline = deadline;
+> 
+> Could you tell me if your tag still holds?
 
-Tested on a Radxa Dragon Q6A (QCS6490), kernel 7.4-rc6 + the Radxa Dragon
-Q6A DTS series v3, BOOT.MXF.1.0.1-00549-KODIAKWP-1 version boot firmware.
-Video firmware: qcom/vpu/vpu20_p1_gen2_s6.mbn (Gen2),
-                QC_IMAGE_VERSION_STRING=vfw-3.4:rel0059-6b205d3781e0dbd192a3ba6fb1ef00733bac58a8
-Also applied: Vishnu Reddy's "media: iris: Fix issues exposed during
-decoder seek" v3.
-
-- Without this patch:
-  When interlaced H.264 (MBAFF) content was passed to iris, iris
-  reported "unsupported content" and the session went into the error
-  state; meanwhile, each time Kodi (via FFmpeg) attempted to re-issue
-  the STREAMON command, a large number of "WARNING" messages from
-  vb2_start_streaming were triggered.
-- With this patch:
-  - Following the same procedure, no WARNINGs related to
-    vb2_start_streaming appeared.
-  - Since iris remains in an error state, Kodi does not switch to
-    the playback screen and instead remains waiting. However, it was
-    possible to return to the menu by selecting "Back."
-- Note:
-  - For this test, I removed a patch from the Kodi build in LibreELEC
-    that forces interlaced H.264 content to be processed via software
-    (normally, such content is not passed to the iris component).
-  - With this patch applied and the Kodi patch restored, there are no
-    issues with the playback, seeking, or full-length playback of
-    standard H.264, VP9, or 10-bit HEVC content.
-
-I used Claude (AI) to help check my English.
-
-Tested-by: Shigeaki Asai <asai.6265@gmail.com>
+Since the code changed, I'd rather look at it again in v17 than answer
+now :).
 
 Thanks,
-Shigeaki
+Juri
