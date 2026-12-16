@@ -1,70 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429662;
-	b=aNuJG00fVzFHaxB9S/x8M9TDSTpVeQhDtnEZ+XEn8oJ9MrEPAeIWJxQPtlTPm7sv3Ido
-	 uwEdOxt7qWbifOciwQj5Q7VdBxAXfo2qnM+/oztTeMeTSq63+VCCa8UoeOf9RrEOK5jEH
-	 p1+l41+xP+yhsMJZBDf7Ar4E/2FVojn/ASNzTI607YChZiP2jKfjbZJU1n/SN//jllwLv
-	 Bwkof11cpx6N/YcffV7O104Nv7qQ7QwFq4qUOu0LNN8g0pxq6p4JgenunZ+8R6VH1f9Lu
-	 mJpZXxsE3aTIsZx5rMZ1J8wtIV0TtU0qfAOidK0R8q6v6XgNSi2kDWnfXotrrMg6p1g==
+	t=1797429707;
+	b=IPpPgdDk0mvWdcMhz3SegxdTp8gslZSOvzsBEIZPS6HUaf1UAREKIZlChDBSaNP4GWvp
+	 07XaYvbXkIGi4uEWD8iXY82loubiqRAfYHPKMYqHXbv55qEBOphC+wt39EshJ0EhsteJ5
+	 1t1urZNSH9tkiFSrt0falmMWZoR93Xxum8YPFwPBrvIwAtdJfjGqBvyO9zl4BkGjAZHdx
+	 2CeXiXUvpWFOE4sLxfa6uKgTZ16U1SEd9ndLls89M6Do6rgFtNfRHhiK+Z8RBYzku7qcH
+	 r1UxkDlmVJ1+uF69/b+wf3kos1DdIcpXmNAEM3i/QUE31sKgarbn+22SfRPNYoJjcMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429662;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=McENchM1Q0KG9RMCsCIvhXGAiL/tNS1zQjxoU8fQdNI=;
-	b=s3sc4KWgofBxiV5i5CKz03HP385wzNXX4DNnJg2r7hPQ9Um6RX24WWGKXTy1jdlwesAj
-	 0MmnRc3wOhnIv9H7GcKHWsZ6D5ed8NslmUOk1EKF4O1p1k7pr0BdC+udBDuiCNLi/jRhX
-	 kccIYD8ttyGJvLezhTN9IzxA8xDWrKqP2cX4KKlLzqgOA4oj+n1spT9szm7diwPTmyEeD
-	 rQ/4S3Nt5DwZnhZOzpzNICXzZjRqOSgq/M2q+9LU3S1CxaJEG7MqJiV9SjzJk9qjk7l32
-	 uO/AmLs/yYiP9MDolroTDnYczCvWEIMK+h0VIfkaUuNCBg1EXWJiWU2c1LgEc01lFwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429707;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EKq6ZD8CEchhiw1FaThwBR/W3KR+EvmhT/wxWiTeCuQ=;
+	b=X5jwE34lbbNyr6lup6PRBlXTnD635SbZ4/BBx2EVHC7GrsHEUWEeU55H2l5yDrsfisjC
+	 GS0fTGse+oFPoJSH0US+v90d1ug8xJG9esd0oMoG23U9nGwwd4onfvWzQljUrFClk2oMZ
+	 DNlQktXYY7GfuM4Kj53f8VFYxAX0UbcCNXExrJXNPUneu50PSzR9Q6U01yUo8o+99MfYu
+	 27o1EdPU9imoxuYXyTig0FSI/oQNDPOAZ8irxR+ZmVrAlonZBXBEge45s3LmBK+489HAc
+	 mcT0qQnsktc/s2fxlFz/USh7jrWP3pfVh4Hvv469xxxWbjvYcLLIybDjr2qV0XZQscw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eT9EWbdO;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=khMSrTjy;
+	arc=none smtp.remote-ip=109.224.244.27
+Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3332D606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:01:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3332D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4690F606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:01:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4690F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eT9EWbdO
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E8361C0728F;
-	Wed, 16 Dec 2026 14:01:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C5A0C60887;
-	Wed, 16 Dec 2026 14:01:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1791103C1BB7;
-	Wed, 16 Dec 2026 15:00:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429655; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=McENchM1Q0KG9RMCsCIvhXGAiL/tNS1zQjxoU8fQdNI=;
-	b=eT9EWbdOTYqUDmytSF7qKTeH0f36Us7UtG7VyJLqO7RQ6Bvfv02NJKFkhyevEBbsbyuitE
-	dt7AGdNtKhPFMnzJeCeLPMY5aT+Urm03MyMiMpWp2Pith1FJaEhVHtZRHr9aD3j93TNi8s
-	TnpscbsKw1ogoY4ZIPvt6sSyjVC2+Mcth/cGipusY6dfnGMeDw7YnwkyzpQATrxVtl0JXQ
-	lp7cej6Lzu58ENdUnzkKaWFiegY2fxBUFXxIQN6/81Uo04CHZx0KyNS0aEmpE8LYLYNp1p
-	GLreoLSMfEjfXP4DTkc6Yseqp5HVrZgRlnAdyRzuBU/RZixRAkcsgtd8svIy4g==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Cc: alex.aring@gmail.com,  shyckless@gmail.com,  linux-wpan@vger.kernel.org,
-  pabeni@redhat.com,  edumazet@kernel.org,  andrew+netdev@lunn.ch,
-  davem@davemloft.net,  linux-kernel@vger.kernel.org,
-  michael.hennerich@analog.com,  horms@kernel.org,  netdev@vger.kernel.org,
-  kuba@kernel.org
-Subject: Re: [PATCH wpan v2 2/3] mac802154: Fix the cleanup after a failed
- start
-In-Reply-To: <20261214-wpan-v2-2-c4688fefa57a@gmail.com> (Suyuan Wang via's
-	message of "Mon, 14 Dec 2026 17:26:02 +0000")
-References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
-	<20261214-wpan-v2-2-c4688fefa57a@gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 15:00:52 +0100
-Message-ID: <877bh9ba0b.fsf@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=khMSrTjy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797429695; x=1797688895;
+	bh=EKq6ZD8CEchhiw1FaThwBR/W3KR+EvmhT/wxWiTeCuQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=khMSrTjy9gMtZ0oi8pIk1JrpxBzMFUQ1UD64drppjb/Ofkt7CSrPUreRa/em9cUQf
+	 KQEF8KR1/3UPOHgo2pXNa8MjRC11wQcMEjY2pWOaoOjkiZfCymSWtkGWy+r9300/I0
+	 xtHp/ZObBLrWRWMBwtYGUk7SwmDcflVmQ7aZPqB9qprFV2FOdeeOl2lNX8j8DRS6xo
+	 7Qa+sot/SDj85pa9Vkd1uxdmTn/0AmtoQAwDQywBLAgSDeJ+Yt7SD5MEm9w+GuN50g
+	 US8Xl93Z46mudlrnZSEMc4lNDz9qgDx0QgHSh0v03QHuwr5opPazLu5iI1TD3a6srO
+	 dVX+L++qQCzXw==
+Date: Wed, 16 Dec 2026 14:01:31 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>
+From: Minwoo Choi <binast.c@proton.me>
+Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, Shunli Wang <shunli.wang@mediatek.com>
+Subject: [PATCH] ASoC: mediatek: mt8183-mt6358: Release optional headset OF node
+Message-ID: <11YKocYijlsci1Cnp7Tfn9ctX2TSgpbnDD23riINNvR2L6J_41H7Erzu6jZ2flkWUU52IGqRUy44dQeR0ADCQXwetQvnwy8zARObwhKhbJY=@proton.me>
+Feedback-ID: 240701770:user:proton
+X-Pm-Message-ID: b87c8350655577cbe46370defe8cf456c19d3133
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,48 +61,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 14/12/2026 at 17:26:02 GMT, Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org> wrote:
+The optional headset codec node is stored in a static DAI link, but the
+existing cleanup handles only the platform, EC codec, and HDMI codec
+nodes. The headset reference survives both failure and device removal.
 
-> From: Suyuan Wang <stevewong@hust.edu.cn>
->
-> at86rf230_start(), adf7242_start() and mcr20a_start() enable the
-> interrupt and then do more work that can fail. They return the error
-> with the interrupt still enabled. adf7242 also leaves its RX calibration
-> work queued.
->
-> mac802154 does not handle a failed start() the same way everywhere. When
-> the interface is opened, it returns the error and does not call stop().
-> The interrupt stays enabled, and the next start() enables it again. When
-> the scan worker restarts the device, the scan cleanup calls stop() after
-> the failed start().
->
-> Let start() clean up after itself when it fails, as atusb_start()
-> already does, and do not call stop() for it:
->
->  - Clear local->started in drv_start() if start() fails, so that
->    drv_stop() returns early.
->  - Disable the interrupt on the error paths of the three drivers, and
->    cancel the calibration work in adf7242.
->
-> Both parts are in one patch, because each of them alone would leave the
-> interrupt unbalanced when a restart fails during a scan.
->
-> Calling stop() from drv_start() instead would not be safe for at86rf230.
-> When its state change times out, at86rf230_start() returns while an
-> asynchronous recovery still uses lp->state, and at86rf230_stop() would
-> use the same object again right away.
->
-> Found with a static analysis tool and checked by hand.
->
-> Fixes: e6f7ed9dc116 ("at86rf230: add support for sleep state")
-> Fixes: 7302b9d90117 ("ieee802154/adf7242: Driver for ADF7242 MAC IEEE802154")
-> Fixes: 22e8860cf8f7 ("net: ieee802154: fix missing checks for regmap_update_bits")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Register managed cleanup when the headset node exists, and clear the
+static pointer after card teardown. A QEMU KUnit test checks the optional-
+node path.
 
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+OpenAI Codex assisted with source analysis, code and commit-message
+drafting, and KUnit test preparation. KUnit was run in QEMU.
+
+Fixes: 11c0269017b2 ("ASoC: Mediatek: MT8183: Add machine driver with TS3A2=
+27")
+
+Signed-off-by: Minwoo Choi <binast.c@proton.me>
+---
+ .../mt8183/mt8183-mt6358-ts3a227-max98357.c        | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c b/s=
+ound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c
+index e46f832cd60c1632b8c9cfdd459517557eec7314..b460e5d9e7232b37875de9422bb=
+6db865eb60c69 100644
+--- a/sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c
++++ b/sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c
+@@ -695,6 +695,16 @@ static struct snd_soc_aux_dev mt8183_mt6358_ts3a227_ma=
+x98357_headset_dev =3D {
+ =09.init =3D mt8183_mt6358_ts3a227_max98357_headset_init,
+ };
+=20
++static void mt8183_ts3a227_put_headset_node(void *data)
++{
++=09struct snd_soc_card *card =3D data;
++
++=09of_node_put(mt8183_mt6358_ts3a227_max98357_headset_dev.dlc.of_node);
++=09mt8183_mt6358_ts3a227_max98357_headset_dev.dlc.of_node =3D NULL;
++=09card->aux_dev =3D NULL;
++=09card->num_aux_devs =3D 0;
++}
++
+ static int
+ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
+ {
+@@ -801,6 +811,10 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platfo=
+rm_device *pdev)
+ =09if (mt8183_mt6358_ts3a227_max98357_headset_dev.dlc.of_node) {
+ =09=09card->aux_dev =3D &mt8183_mt6358_ts3a227_max98357_headset_dev;
+ =09=09card->num_aux_devs =3D 1;
++=09=09ret =3D devm_add_action_or_reset(&pdev->dev,
++=09=09=09=09=09mt8183_ts3a227_put_headset_node, card);
++=09=09if (ret)
++=09=09=09goto out;
+ =09}
+=20
+ =09priv =3D devm_kzalloc_obj(&pdev->dev, *priv);
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+--=20
+2.54.0 (Apple Git-157)
+
+
