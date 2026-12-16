@@ -1,44 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.87.157.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390946;
-	b=lAIkK3gZmVGpWwEpH0yotxHvBc2gayOO28/fR6pZcZu9GFbhvdRu2gZTiQ6NrYo93QMo
-	 gWWwRiiVNQtpZqGBfAHXXBh0Rm8VpjhZKuU4uSOBloFWC5cO87C/gJBTAvHUIk6PwGOZB
-	 YoCvtndXED8AWa1YgSPq0+1BvpPgstX2tyXzPwTojiqbiVt00z/cOzXKpAXiK4NCdK7/v
-	 g5XbV0ASvmhqblmnVcWfM3W//MnZ+GIMtb9IaTx6CkLQN8GNzXWD07SZp/njyzs8RBcbB
-	 cYvusYjhf66i1JJOpLbBcq5CSkGnWLLPlSp6K+q2OtRbeGg2THFOovlc2Pjbxyrk2Sg==
+	t=1797391027;
+	b=snX76r+yXYe1qZTZJSpnbTG8MKlP1D+E4FaXaM3iVKB2zEYtgHba27tiBl4K9d5pidit
+	 OHjXzi2Idlg9yMQ8A6XwwQfx/565mhimSYTOeU+C3VYaxP5aa+r2om7jnDuoe0etBelPn
+	 ua/j0N3w7LK5MwRIxUB6X5ayKlkIEfHlOmarg9Slo8plpjMCZ6xt9cxzY6oFGjVGrAWWA
+	 9PXhScSY8Ousd89/t7BfNlGa7yq0bqD68+tNpjWJfZCNmyBO+VcFNt/QXG9lj7tb8EZS1
+	 +JLLc6CQlMuJXol6FZwtGyGHy4c4bBFRfOz1PXAfLJdpBAkCW6WTLLgtpzTh3H0NVSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390946;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=k/4BIm5hsmKS5UWdXXvGZXqrl9ryuF7/s4jryjORbPs=;
-	b=LfPmEnEJdr/olbgCZY0lXg0nNvuR+lNaVTkjbzcMY/J+rHG+2dR6qXhkrd4SqxUWhKZ2
-	 pqiFk+tnT33FJrv8zrZGBEXw3gtP83zWXIVtbx+XVHD7qVk1bVvqhVaiEZm9kPmrX8W4B
-	 6kt6LOm+QPVgvjfZYvpe9ZzqQghfoLBO/FFmpprSYFAfDJSuXbQrR+hYDDMIH9+uV7v1i
-	 RtQ1Bj/iOf08aK5E8KmacKHVv4y5YoCbSzJoOnd+oaVs235ZLKgZhdnmzNaFCCsISjsIu
-	 Lo29KenOVBd7b7Hbj27FcXQjPj7pwcLlOa1Ve6oDNNVLY6MGQskU5f8sBcq+Z3im0zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391027;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-MAIL;
+	bh=3Aj2oHgvCZCX8BFbpSONpM/4ZRkNVaUsydFoZlBJh64=;
+	b=w4qOFAZV2ZMH5Q9grsuhV3NLfUUVbSDZvTpX63ItW+XXn/tSenMTt11cdp8NXuQFftSo
+	 +DZSYJ8tFTvDYInT8A4fw/iwMi9qAgxifCLmUQfbweXRHrWD99p0JMnMEHl6MR0RtogEW
+	 KB7/5b/UksAulXFIi0uK6j0rJEs/o4fMBQvAZqDOx3JoerHjfNAKPhETROEADay0URPVv
+	 q6EqNQskvqfX7XRI22JxrYcWEKHM3LpFO8WwaotBZgrljvNL6hN8DU+y011/j0YG9+JPs
+	 CMQXVPpoz+Z7HqH1ar/WrmhqqB6j8OohvFuFQCufryjx1nuPFYQp5J5v9N1K64EiV4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="EQLp/DjE";
-	arc=none smtp.remote-ip=156.224.83.104
-Received: from mail-m83104.xmail.ntesmail.com (mail-m83104.xmail.ntesmail.com [156.224.83.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ite.com.tw;
+	spf=pass smtp.mailfrom=ite.com.tw;
+	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=EaS0CM5Y;
+	arc=none smtp.remote-ip=219.87.157.213
+Received: from ironport.ite.com.tw (unknown [219.87.157.213])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6617E606A32F;
-	Wed, 16 Dec 2026 03:15:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6617E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E97B606A329;
+	Wed, 16 Dec 2026 03:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E97B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=EQLp/DjE
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71166b994;
-	Wed, 16 Dec 2026 11:15:33 +0800 (GMT+08:00)
-Message-ID: <52910b9b-4eb8-4da8-ab4b-dd5870b81399@rock-chips.com>
-Date: Wed, 16 Dec 2026 11:15:31 +0800
+	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=EaS0CM5Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=ite.com.tw; s=dkim;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=3Aj2oHgvCZCX8BFbpSONpM/4ZRkNVaUsydFoZlBJh64=;
+  b=EaS0CM5Ym06ud+6AgXK5+KzfZcUBSpFwCKSUIdclVtb63YCwIsp2aB6r
+   prF17gt8DenypeUOIve/NGidrVgVD/O3AN8Svfu+yyk8+lbFQVqEuZ+YJ
+   gWiP2seXUDKDLIqa7u26PdVhhA6g/QDzua10zJPuhBSTkRhqZyYrLPGtf
+   EGiAtQpEpI4DkAyW3Wh8lNQj9Yu0bOwGF8HuxN/Z0gVTDkZcnpqy3xTO2
+   PUe06/4gjcSBjsS13oapFSTQNF6P3jJ/IEO+m4Qe72TYtlLW7GWVMLEOA
+   pPO1l7Hc4kIuswnJlX0QWsn47EWXZq/GNAcSVd7UgtMB8QsYSsRPDLkDB
+   A==;
+X-CSE-ConnectionGUID: DE+kkzxoS9mZi45m0ETvHA==
+X-CSE-MsgGUID: knmGizKqRNygCmoSTkfX+w==
+Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
+  by ironport.ite.com.tw with ESMTP; 16 Dec 2026 11:16:56 +0800
+Received: from jiraproxy.ite.com.tw (jira.internal.ite.com.tw [192.168.35.200])
+	by mse.ite.com.tw with ESMTP id 6BG3Gqne011696;
+	Wed, 16 Dec 2026 11:16:52 +0800 (+08)
+	(envelope-from ite_pd@ite.com.tw)
+Received: from [127.0.1.1] (ITE01791W10.internal.ite.com.tw [192.168.37.107])
+	by jiraproxy.ite.com.tw (Postfix) with ESMTP id 3E1492F13;
+	Wed, 16 Dec 2026 11:16:52 +0800 (CST)
+From: Amber Kao <ite_pd@ite.com.tw>
+Date: Wed, 16 Dec 2026 11:17:41 +0800
+Subject: [PATCH v5 2/2] usb: typec: ucsi: itepd: Update descriptions for
+ IT885x and IT527x series
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,171 +69,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/15] accel: rocket: Keep the IOMMU domain attached
- across jobs
-To: MidG971 <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
- ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org
-References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-6-midgy971@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261215104332.1959585-6-midgy971@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa27cd91ed403a7kunm83c951008d5e3d
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUwZVkkdGE0aTR1OHk5NTFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=EQLp/DjE6Mj2NEcGklgK2Ni36wB1hK6HCWf3UZ7dLKJ4C8wdOkbvwl7GFb+scVzPZN9z2OKalxqFstAkNVA1t9V90F0kRAXyPrmYCLgCu95oDHbj5mnvSIpNaTevzr2SdVVGBUFwFnZdplPvmrfGjzsCAt1bvBNpEzSwWEMqcUU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=k/4BIm5hsmKS5UWdXXvGZXqrl9ryuF7/s4jryjORbPs=;
-	h=date:mime-version:subject:message-id:from;
+Message-Id: <20261216-ucsi-itepd-it527x-v5-2-e6f5b04d4556@ite.com.tw>
+References: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
+In-Reply-To: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
+To: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
+        Yaode Fang <Yaode.Fang@ite.com.tw>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-MAIL:mse.ite.com.tw 6BG3Gqne011696
 
-Hi,
+From: Amber Kao <amber.kao@ite.com.tw>
 
-On 12/15/2026 6:43 PM, MidG971 wrote:
-> From: Midgy BALON <midgy971@gmail.com>
-> 
-> Attach the job's IOMMU domain only when it differs from the one already
-> attached. Re-attaching per job toggles the rk_iommu stall/reset
-> handshake on an idle NPU MMU, which is slow and noisy; keep the domain
-> attached across jobs instead. On reset, drop the attached domain to
-> force the next job to re-attach and reprogram the page-table base.
-> 
-> Adapted to v7.4-rc4's job->vm->domain (struct iommu_domain *) instead
-> of v4's rocket_iommu_domain wrapper.
-> 
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/accel/rocket/rocket_core.c | 13 ++++++++++++-
->  drivers/accel/rocket/rocket_core.h |  1 +
->  drivers/accel/rocket/rocket_job.c  | 30 +++++++++++++++++++++++++-----
->  3 files changed, 38 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
-> index 336354524..c8cbb96e0 100644
-> --- a/drivers/accel/rocket/rocket_core.c
-> +++ b/drivers/accel/rocket/rocket_core.c
-> @@ -13,6 +13,7 @@
->  #include <linux/reset.h>
->  
->  #include "rocket_core.h"
-> +#include "rocket_drv.h"
->  #include "rocket_job.h"
->  
->  int rocket_core_init(struct rocket_core *core)
-> @@ -116,9 +117,19 @@ void rocket_core_fini(struct rocket_core *core)
->  {
->  	pm_runtime_dont_use_autosuspend(core->dev);
->  	pm_runtime_disable(core->dev);
-> +
-> +	/*
-> +	 * Stop the scheduler before tearing down the IOMMU so an in-flight
-> +	 * job can no longer touch the (about to be detached) domain.
-> +	 */
-> +	rocket_job_fini(core);
-> +
-> +	if (core->attached_domain) {
-> +		iommu_detach_group(NULL, core->iommu_group);
-> +		core->attached_domain = NULL;
-> +	}
->  	iommu_group_put(core->iommu_group);
->  	core->iommu_group = NULL;
-> -	rocket_job_fini(core);
->  }
->  
->  void rocket_core_reset(struct rocket_core *core)
-> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-> index db5f9a8a0..5a600bec2 100644
-> --- a/drivers/accel/rocket/rocket_core.h
-> +++ b/drivers/accel/rocket/rocket_core.h
-> @@ -68,6 +68,7 @@ struct rocket_core {
->  	struct reset_control_bulk_data resets[2];
->  
->  	struct iommu_group *iommu_group;
-> +	struct iommu_domain *attached_domain;
->  
->  	struct mutex job_lock;
->  	struct rocket_job *in_flight_job;
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-> index 10ed89725..ccd46ad59 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-> @@ -11,6 +11,7 @@
->  #include <linux/interrupt.h>
->  #include <linux/overflow.h>
->  #include <linux/iommu.h>
-> +#include <linux/kref.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
->  
-> @@ -349,9 +350,22 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
->  	if (ret < 0)
->  		goto err_put_fences;
->  
-> -	ret = iommu_attach_group(job->vm->domain, core->iommu_group);
-> -	if (ret < 0)
-> -		goto err_put_pm;
-> +	/*
-> +	 * Attach the job's IOMMU domain only when it differs from the one
-> +	 * already attached. Re-attaching per job toggles the rk_iommu
-> +	 * stall/reset handshake on an idle NPU MMU, which is slow and
-> +	 * noisy; keep the domain attached across jobs instead.
-> +	 */
+The IT527x series and the IT8855, IT8856 and IT8857 run the same UCSI
+firmware codebase as the IT8851 and are handled by this driver through
+the "ite,it8851" fallback compatible. Update the Kconfig prompt, help
+text and module description to cover the IT885x and IT527x series.
 
-Drop this comment.
+Signed-off-by: Amber Kao <amber.kao@ite.com.tw>
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+---
+ drivers/usb/typec/ucsi/Kconfig      | 8 ++++----
+ drivers/usb/typec/ucsi/ucsi_itepd.c | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-> +	if (core->attached_domain != job->vm->domain) {
-> +		if (core->attached_domain)
-> +			iommu_detach_group(NULL, core->iommu_group);
-> +
-> +		ret = iommu_attach_group(job->vm->domain, core->iommu_group);
-> +		if (ret < 0)
-> +			goto err_put_pm;
-
-I think you should set core->attached_domain to NULL in error path.
-
-> +
-> +		core->attached_domain = job->vm->domain;
-> +	}
->  
->  	scoped_guard(mutex, &core->job_lock) {
->  		core->in_flight_job = job;
-> @@ -388,7 +402,6 @@ static void rocket_job_handle_irq(struct rocket_core *core)
->  				return;
->  			}
->  
-> -			iommu_detach_group(NULL, core->iommu_group);
->  			dma_fence_signal(core->in_flight_job->done_fence);
->  			pm_runtime_put_autosuspend(core->dev);
->  			core->in_flight_job = NULL;
-> @@ -436,7 +449,14 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
->  	 */
->  	rocket_core_reset(core);
->  
-> -	iommu_detach_group(NULL, core->iommu_group);
-> +	/*
-> +	 * The reset wipes the IOMMU page-table base, so drop the attached
-> +	 * domain to force the next job to re-attach and reprogram it.
-> +	 */
-
-Drop this comment.
-
-> +	if (core->attached_domain) {
-> +		iommu_detach_group(NULL, core->iommu_group);
-> +		core->attached_domain = NULL;
-> +	}
->  
->  	if (put_job_ref)
->  		pm_runtime_put_autosuspend(core->dev);
+diff --git a/drivers/usb/typec/ucsi/Kconfig b/drivers/usb/typec/ucsi/Kconfig
+index 7c42f59a07ca..e116d2b137e1 100644
+--- a/drivers/usb/typec/ucsi/Kconfig
++++ b/drivers/usb/typec/ucsi/Kconfig
+@@ -105,15 +105,15 @@ config UCSI_HUAWEI_GAOKUN
+ 	  called ucsi_huawei_gaokun.
+ 
+ config UCSI_ITEPD
+-	tristate "UCSI Interface Driver for ITE IT8851/IT8853"
++	tristate "UCSI Interface Driver for ITE IT885x and IT527x series"
+ 	depends on I2C
+ 	depends on DRM || !DRM
+ 	select DRM_AUX_HPD_BRIDGE if DRM_BRIDGE && OF
+ 	help
+ 	  This driver enables UCSI support on platforms that expose an
+-	  ITE IT8851/IT8853 Type-C Power Delivery controller over an I2C
+-	  interface.  It also supports DisplayPort alternate mode, including
+-	  HPD notification through the DRM bridge.
++	  ITE IT885x or IT527x series Type-C Power Delivery controller
++	  over an I2C interface.  It also supports DisplayPort alternate
++	  mode, including HPD notification through the DRM bridge.
+ 
+ 	  To compile the driver as a module, choose M here: the module
+ 	  will be called ucsi_itepd.
+diff --git a/drivers/usb/typec/ucsi/ucsi_itepd.c b/drivers/usb/typec/ucsi/ucsi_itepd.c
+index 9778d1fb156d..d3938e7c3cbd 100644
+--- a/drivers/usb/typec/ucsi/ucsi_itepd.c
++++ b/drivers/usb/typec/ucsi/ucsi_itepd.c
+@@ -763,5 +763,5 @@ static struct i2c_driver itepd_driver = {
+ module_i2c_driver(itepd_driver);
+ 
+ MODULE_AUTHOR("Jeson Yang <jeson.yang@ite.com.tw>");
+-MODULE_DESCRIPTION("UCSI driver for ITE IT8851 and IT8853 Type-C PD controllers");
++MODULE_DESCRIPTION("UCSI driver for ITE IT885x/IT527x Type-C PD controllers");
+ MODULE_LICENSE("GPL");
 
 -- 
-Best, 
-Chaoyi
+2.53.0
+
