@@ -1,44 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412722;
-	b=3NIiSPbKSV1zqkLBIb95U1T4YeXjM6DCer746XB+HT4pmSkDDjP5xwDy9SCTlMNjShHl
-	 8iCYu2vSeQ/P3YJL87xXA6VUvxL9v2KZwX8yRnUUe2yFPEbYPKhDA6TyYvnvprnPIoqLf
-	 7fBpiLpLxFLgeK0PMa7tVKGuaNE6AIITm86WFCBKXy+/BmiYfEjAGV26iu2CQxQLjdMVt
-	 VutKkF7zYQWs9pBoY8J6Ij8bPceDVkFiPv8KJEJFRH/R7U9AVGYXrnkmKWqK3PLofWgbb
-	 I+LrJ1lTa5Q097t3+9OjjXqknPLMJAb2ktsH7nf/qThmkm0LVnkdzU28OeH583xvx+Q==
+	t=1797412732;
+	b=1PVgR8emovKP4cegHPTyqEFn+LrHtNuwSFxUaGBFGqVSfuXjU7KeWM0PO9AtqgBNXx67
+	 9g/6QDclLT2uETPk+yjGAnXBXCwUiuHX+2ZbXgopzPZw4r7kngoQY4B7m7EMVUidHmp33
+	 +iWiPlbS+g8YxKnSucnqjczvIbRgViDgWbFSbX1eDd3Mo5z8GNDkspRlEIRSlxSyaA+UQ
+	 eOA8avcBoRIOQ9ytAqGBB87SEjrBdSeO3O6ilimGOrAKuSlXw2C/mP6hILciy4ovNC/Pk
+	 XSxL9PD5Mlk1a4Gf53IMfLLZemJBBHz3Ieu5FTu6Z1uAkHgsPlBoxe1Safq9tg2Zqjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412722;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=mo8+rNQrvQo/l2qujX97Iv5OIjkp7Cso6EFbsg5jLII=;
-	b=W60wMNTMZ/CLLb9+jgcDSIdsGfC1648CHrnhfEZbtCM7qjULKbyRKlhSs5Up4LOdmH1Y
-	 VQyxXl2EOw7WBiGXQohR1QXgXaSW7PwDGlvVjxQWYCV5FkUUzSEg8GGBu3cuLI+XwV5Ei
-	 OXWee7/iFpjCzXci77pR3Iml8xoS2dDnaKkHX2KQ/q0tt/rO4Q3xBTWxgfFf1CPvYW2OC
-	 0N8s7OSEHZZEFEuaz2A2/postJoz4r7sVcQjggLlgNYd3pQ6SrsCgZrjnkbT9QnHcCKvL
-	 0s+Y0NNKnbfxTMXBayatYa7bat1WsgVNcSZOY2m3S69J4VkpKZdauSNMft2HgVsbPhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412732;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=sYQaism1A0TaYdDEstsid5jkoyso+6UmNIR70pvWVTA=;
+	b=YYpZEX32cXwKPEG70G5gF1TlT4O80k0LEi9a2zy+uNUjbvh2OBvSYT0PjBebWQmFWAuD
+	 TmG5n/SSsqAoHCW4qBi6poSXC1RYFbUdRbU7OvWz+XtaEiq6MtDt/ja/GTJUAHQsrUWxt
+	 tdKmoGqmXJhltfCsbLHW7V2lZwOS2eGgGGIzF6i+HSdSMtiXqz7hJLl0CtrqI7ohIyxJs
+	 lGKmwzvVDXigOMnnK8Wb4l59jH9ruWulcPfL5ZcK7leCgxb3Szwmt88RfOX9Zs0i++GV5
+	 XfLuJgOhtHVyLgHSxkoVgXnTDYeHovTdwAhYAjEbbv6+zDrrTAH2b6wcSzqgFfsky4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CFru4WEx;
-	arc=none smtp.remote-ip=160.236.53.30
-Received: from mail-m1602365330.xmail.ntesmail.com (mail-m1602365330.xmail.ntesmail.com [160.236.53.30])
+	dmarc=pass header.from=posteo.net;
+	spf=pass smtp.mailfrom=posteo.net;
+	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=dGKkiD8R;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8C8606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:18:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8C8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA17606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:18:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA17606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CFru4WEx
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71244feef;
-	Wed, 16 Dec 2026 17:18:28 +0800 (GMT+08:00)
-Message-ID: <76c21597-ddf8-4b0f-bd97-1d2d3d662c07@rock-chips.com>
-Date: Wed, 16 Dec 2026 17:18:27 +0800
+	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=dGKkiD8R
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 6D39F240103
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:18:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
+	s=1984.8680eb; t=1797412723;
+	bh=sYQaism1A0TaYdDEstsid5jkoyso+6UmNIR70pvWVTA=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=dGKkiD8RZ62JqtGJMEOFTt3J5L1IfMAlJTfpKnzVCUcoR/Xz0tUsNQ9A9OSKxj27u
+	 h33K2fER40tdAMuGua0Tes56LvulBCWHnyCx6DqnBSZIqJOTRuTKUQGV3XevwJlzdl
+	 OuVJx4hj8S1k90SzGvf+pccoR1dzuD8SGIdQ9R2dWyCGDjjBWXfv+3lAe2CVFVEEgW
+	 0l5gFyvXwbK1g941Aqdp96z8gwngKpilIazkaOzOLGT0JciLOuWUQsrxO5u8o4a83m
+	 xBDtItpFhazsWQWmuAMKwidn0oLPe8QGhdtm2oZ95bOFA4pkdoS5UySd+QatB9U4xM
+	 oqUWxFTfybuiw==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jq7dG3wZTz6txs;
+	Wed, 16 Dec 2026 10:18:42 +0100 (CET)
+From: Joscha Loos <j.loos@posteo.net>
+To: linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Joscha Loos <j.loos@posteo.net>
+Subject: [PATCH] iio: buffer-dma: reset next_dequeue when buffer is enabled
+Date: Wed, 16 Dec 2026 09:18:43 +0000
+Message-ID: <20261216091838.1713731-1-j.loos@posteo.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,129 +69,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Chaoyi Chen <kernel@airkyi.com>, Sandy Huang <hjc@rock-chips.com>,
- =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
- <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
- <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com>
- <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com>
- <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
- <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27e255ee403a7kunmc220c0c5930046
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT04YVklLQ0JNS0sfShhPTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=CFru4WExhDitRmnQLhR0PKhVD4GjfCb8DW2T5E4KADnfzbdNXsdcSsARD/KQ7zw5Dpqe4FCxjs4BWGnyqPPFCrJNFc5AWGmsKY1KIRSOlqQPOtHA9HquTK5pLJjarT72Z8coQ/g+l+hUJXnJFDScwHKD9qXZbVUzlPdXFlAh8mY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=mo8+rNQrvQo/l2qujX97Iv5OIjkp7Cso6EFbsg5jLII=;
-	h=date:mime-version:subject:message-id:from;
 
-On 12/16/2026 4:55 PM, Chaoyi Chen wrote:
-> On 12/16/2026 4:41 PM, Alexey Charkov wrote:
->> On Wed, Dec 16, 2026 at 12:32 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
->>>
->>> Hi Alexey,
->>>
->>> On 12/16/2026 4:24 PM, Alexey Charkov wrote:
->>>> Hi Chaoyi,
->>>>
->>>> On Tue, Dec 15, 2026 at 3:44 PM Chaoyi Chen <kernel@airkyi.com> wrote:
->>>>>
->>>>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>>>>
->>>>> HDMI and DP generally require an accurate pixel clock, otherwise it
->>>>> may cause display glitches.
->>>>>
->>>>> Let's check it in vop2_crtc_atomic_check().
->>>>>
->>>>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>>>> ---
->>>>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 29 ++++++++++++++++++++++++++++
->>>>>  1 file changed, 29 insertions(+)
->>>>>
->>>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> index 76d151b8bc52..16c0e4ae24d1 100644
->>>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> @@ -2053,6 +2053,31 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
->>>>>         return 0;
->>>>>  }
->>>>>
->>>>> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
->>>>> +                                       struct drm_crtc *crtc,
->>>>> +                                       struct drm_atomic_commit *state,
->>>>> +                                       struct drm_crtc_state *crtc_state)
->>>>> +{
->>>>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
->>>>> +       unsigned long request_rate, round_rate;
->>>>> +
->>>>> +       if (crtc_state->active &&
->>>>> +           drm_atomic_crtc_needs_modeset(crtc_state) &&
->>>>> +           (vcstate->output_type == DRM_MODE_CONNECTOR_HDMIA ||
->>>>> +            vcstate->output_type == DRM_MODE_CONNECTOR_DisplayPort)) {
->>>>> +               request_rate = crtc_state->mode.clock;
->>>>> +               round_rate = clk_round_rate(vp->dclk, request_rate * 1000) / 1000;
->>>>> +               if (round_rate != request_rate) {
->>>>
->>>> This looks overly strict. I'm pretty sure the VESA spec allows for a
->>>> ~0.5% tolerance around the requested rate, so this check will fail on
->>>> perfectly workable pixel clocks for weird display modes (i.e. not 594,
->>>> not 1188 but some obscure non-round rate - I've run into a lot of
->>>> those when sampling a dozen of different monitors my colleagues had
->>>> access to).
->>>>
->>>> Should the check be on a range around the requested rate instead? In
->>>> my testing, up to ~0.2% deviation worked fine, but not necessarily
->>>> 0.5%. This is important because we only use a table lookup for PLL
->>>> rates in Linux, lacking the automatic parameter calculation that the
->>>> vendor kernel and U-Boot use. We cannot realistically anticipate the
->>>> parameters for every single obscure dclk rate that every display
->>>> vendor decided to include in their EDID.
->>>>
->>>
->>> Yes, the current implementation is still quite rough. The main reason
->>> I did this is that the HDMI PLL can basically generate any frequencies
->>> we want . I will relax the requirements in the next version.
->>
->> HDMI yes, but DP less so, as it relies on a system PLL for its dclk
->> sourcing. Furthermore, our current defaults leave the dclk parents at
->> a shared system PLL rather than a dedicated fractional PLL, which
->> further complicates things for DP. In my local Flipper tree I'm
->> reparenting RK3576 VP0/VP1 dclks onto VPLL. This has been working fine
->> for some months in our testing, so I'll probably send patches for that
->> after the merge window (though I can't vouch for other SoCs).
->>
-> 
-> What patch are you referring to? Do you mean adding some special
-> frequency points to the PLL table?
-> 
->> For HDMI I would expect that this check always passes anyway - doesn't it?
->>
-> 
-> Basically yes. More generally, it depends on whether the parent clock can be
-> assigned to the HDMI PLL.
-> 
+When a DMA buffer is enabled, queue->fileio.next_dequeue indicates
+which of the fileio blocks will be read next. The DMA controller on
+the other side (e.g. an FPGA DMAC), however, always (re-)starts
+writing into the first allocated block whenever it is reinitialized.
 
-And no.. If pixel clock > 600MHz，the HDMI PLL will be used by FRL,
-so in that case we have to use the CRU like VPLL.
+If userspace has previously done an odd number of refill() calls on
+the buffer, queue->fileio.next_dequeue is left pointing at the second
+block. If the IIO buffer is then destroyed and recreated -- which
+reinitializes the DMA controller but not queue->fileio, since the
+queue itself persists -- fileio ends up reading starting from the
+second block while the DMA controller starts writing into the first
+one. Userspace then reads stale/incorrect samples with no indication
+anything went wrong.
 
+Reproduce:
+ 1. Open an IIO buffer, call refill() an odd number of times
+    (e.g. 5), then close the buffer without an even-numbered refill.
+ 2. Recreate the IIO buffer. This reinitializes the DMA controller,
+    which starts writing to block 0 again, but queue->fileio.next_dequeue
+    is still 1 from the previous session.
+ 3. Read from the buffer: fileio returns block 1 first, which the DMA
+    controller has not yet written for this session -- buffers are
+    effectively swapped.
+
+Fix this by resetting queue->fileio.next_dequeue to 0 in
+iio_dma_buffer_enable(), matching the DMA controller's own behavior
+of always starting at the first block.
+
+Fixes: ee9ec4904695 ("iio: buffer-dma: Get rid of outgoing queue")
+Signed-off-by: Joscha Loos <j.loos@posteo.net>
+---
+ drivers/iio/buffer/industrialio-buffer-dma.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/iio/buffer/industrialio-buffer-dma.c b/drivers/iio/buffer/industrialio-buffer-dma.c
+index 1daac23087a7..d634251268bd 100644
+--- a/drivers/iio/buffer/industrialio-buffer-dma.c
++++ b/drivers/iio/buffer/industrialio-buffer-dma.c
+@@ -486,6 +486,14 @@ int iio_dma_buffer_enable(struct iio_buffer *buffer, struct iio_dev *indio_dev)
+ 
+ 	guard(mutex)(&queue->lock);
+ 	queue->active = true;
++
++	/*
++	 * The DMA controller always (re-)starts writing into the first
++	 * block, so make sure fileio starts reading from there as well,
++	 * even if it was left pointing elsewhere by a previous session.
++	 */
++	queue->fileio.next_dequeue = 0;
++
+ 	list_for_each_entry_safe(block, _block, &queue->incoming, head) {
+ 		list_del(&block->head);
+ 		iio_dma_buffer_submit_block(queue, block);
 -- 
-Best, 
-Chaoyi
+2.54.0
 
