@@ -1,94 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448089;
-	b=zYhPVgAQKm8IqqUXBwp1nUdVlg4EtQsGdCwj0QTC1zQv0GvifQ4M6kCQTIWldtvcePTq
-	 eldlhxSI6ApWi7BmgkRGCyfFKsO6h7eG6A303gYndVqY5sq9w0fWXz6wmxdJAOF7yAwyL
-	 4G8xYwqM/6jFf0lamBSy3gut+1dhrDM5HRlrstJuLqk9pwdoCHvFmyXOJitFnPg5xC7Hp
-	 qxIflF1A4+ie3qm+83lABEAcosmqbKVEZnwSNez3bG34f/mnVb81B+1/Rm0Cx/FHGyfIG
-	 N6EujPpJpM1ItwYizqjMpu+WLLhvj7GLbF8I2QFtsCUTb0VDO/Rl/zk7aYBvcA4HScQ==
+	t=1797448092;
+	b=wC6v7a12VzMOjSeTmugaEhbfMvzHHoE4hhSWut0p1+fWYMSCZdnyeIZtjcBVqhr80uPW
+	 4pMxALXNW1YYyOoeZU1fsRZZao6wES1133lPkzxXQVdxFgbLPToh7NP+okc3JgqRd8XOi
+	 Y1NS5Mm7HdKNTYKvdersqMGorQIBWKouqJiOE6p8HYolZ/aBnvyeWNILTEQ1KuMYE/ERs
+	 fGlGE33tcX8bH/NpPe95glX05u8DCowFmkIOHSz4nihIAHpBj24t2L322zOpp1gekBmpC
+	 qtoAfLQCnErCIRqLGGZTgCGhZoT3OgTaWBzLdgIMZ6oXAEcBHNhxYxfk6ItaMOxwDLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448092;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=A/qBQI2BUgRKTQYLky58hqLtwy7fDWFyGdTDAk4de/o=;
-	b=S3eQEdE88D6zlhjutxomgQmmLRywuVx+Q0wK384ERUtbghgak3gjWMlOMcnL9tirTQRy
-	 5ZUkuAIIvUIXVcs4GwcFaVFUiiRIl3HN88gwncVf1uYpkftlWg2REMksSVYl86MDRq9XY
-	 yf/WaHIuJU2ACKq7tNjiSUAHcBXP96/5UdDIEwIA7TliOP2N2AUH2p/3epSqSerGY11aS
-	 8mQiIGtFhdBmgyzZ6xfeGmmnDPcWVNaZ7hR9ElEkM2uJfIjOPbYFMsgJAmY/cpCK8yh6I
-	 w7G7DeKMfjLeo6bhl/j7joXu3Z6CJZsdye0F0fYSwkXvgixfcc6L50ocu6sSbhkW3qw==
+	bh=yNJfKiQa9e8HM3MW5pqlOZA91aHlBJH9OvcAjZCOMjY=;
+	b=PbZSUBnn8V7w9TmiiWjuszKydou0xqjKUAvwRYsjwIfmH0hq14J2cg1ERB5uajKOUXsG
+	 kgud+8XX7U6ckdEXPnqtbLwgZYh7n5jLMmPGqu1ImHCKcWXzbYwJZaTwCitQVG6Ztz2k4
+	 7H3gnw4ZAvQfAYuWwuK5QltqnQQ3QRoEQ76/UVvB4MThxoHor6I6zE5SBR8aoaR4SKxxG
+	 0kD9Qq9Y2B6ostqZRkY9oBP2/1R8LyOE5UEcnrDZuY07IZHoZsdHhITNXvW9VQlyPgF+V
+	 ndnN3c1sp0j/M84kj6rRvsn7njW9UuTwkB0cx5oUKL5NYKwJ+BrrQdZ16yApcrPqVsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IjSa9SB2;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c5VsOEIN;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44675606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:08:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44675606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F6C606A32E;
+	Wed, 16 Dec 2026 19:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31F6C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IjSa9SB2
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso88628a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:08:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c5VsOEIN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797448088; x=1798052888; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A/qBQI2BUgRKTQYLky58hqLtwy7fDWFyGdTDAk4de/o=;
-        b=IjSa9SB20dq7KG47j6PKdCE1ude/EqmKGfipkhmVHyP93UhFFZ9+uII6dYdJCwc9YV
-         JjanpIVr1p3xtPton16QJEjcG4ChEU2GqMTnWOwPrLy6r+FVUgkTYZIpnXkIDJ7oxY2Y
-         S5TbdPGyqrw7f0GQpNiLSoBNB4MjbC+xQS5gLAq4NRH8keCtVs8vuqmD8nAvOk0ul5yc
-         sNhDmLnJuONVhDgJ8WyTcULenjfc/uMUXPXrQMgeFiXWVCioNY5o0c8LMthSUZowBnK5
-         YVkppWlF+wUfhCpv80WBWHxr9SRmo6kYxC3nKYHRR29jxUqac9fdWQV0hgMt8DyP7cTG
-         f2qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797448088; x=1798052888;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A/qBQI2BUgRKTQYLky58hqLtwy7fDWFyGdTDAk4de/o=;
-        b=Mdx+D+1VDPBght01eIoF9CcJOaRvbJ20nalAeiPVEoGvF2GbljhNRtYRlV+C9jBoZf
-         shqS9IUoeN2dggvBGUglsRHtg12g9D+vnLU4ThC5tvB+MhqzgVPWY+7eJ/gPUeyQO4NC
-         VCsEIicB+rOVv36h/IDVkR0ze1aVJKt9f4OQKcZeSrN/lpDVoIq1OF2kpiLun1SIrq7x
-         W4W7tnL6ghxRrB3aInVcDokVTWdl0Mgw8iCQ2GP4JKq9WyrvNL0M9X3J/giJjC36d6iw
-         DAtYOCG7849gRYLe+m9XH7pMRjoUFc5uMC2J/SBv8EBCSstwngoXExy7nfbQJaLFTZjG
-         kfng==
-X-Forwarded-Encrypted: i=1; AL+hErH19ynWxl2HqexD4Y7mHnA7LDj8R32d5BKz9k+r/NdtWtWbI8bDJ0+M+vYaeuRJvOxI9rAYrUKn48QCgcI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsCozN4yjj4GaWwvLObdlpXO3rZYa4nLBvrCtgnAXLQErwJQ6+
-	PDYAS0v8tEe8FZjhuOWQKaFvfoADrhK6aUjec0U0V2HDoF8EOWFXQXs=
-X-Gm-Gg: AZFdTZeJ5lKYTJ8SzM10EbDb8p21JZAZe9mk+XfUhbsAKokINAhGs5Wf4cKiHq6TPJf
-	/Atf3FyR+cw0XhLatATraXy11u8xKIOZKd7gB2NJnO7kl+SkEnNHclKkVMAUv8x7SM2SsVugtDJ
-	ZxUW9PSaMeobJq7SD51Y8o7JcR9lEhxSz+e9Kvi/0k53wa947UwfogfWfwSEy/aTc74TPv1D+m+
-	C9caOigmGT3xEK61grlNBDpaTamFxizZCoIBtg13+fjFQhekxE6hh1i5ux9SeJJvMWh7SVzcpiW
-	ClT7WQiL8hUiuBRSTnSEQ7YYfoow4s+tc9k62NAcYlzZDyoOpfs4ghQBb29Qi4p43S7W49tHD83
-	Nk1E0cc0vbExBaM6zOtIAf8cUjlyaRVpNeFt1janzE8xPHzEosBu9TSQrUpFtn41KRN1Q3yAatE
-	4FWoKkIeuR4VyYkWmmyJB3iGw2EJbJp9pYf9TfpWLmWWjB3YguRGIpPmO9v142ZSyd76XfpdW1z
-	GyBIgJxCmEfBoxwpRqNJWgV2jvrifdj/x8Hf0Q/THq21NRm7pnxnwPnlzeWB8Lz7zQz5gRvjxqb
-	RctWrX9rebXeKe+Uex6gHz48RFOA2CyAFbIGZgQksYpIL7mZaQkcLDH94v5GTryvCzSUJPbOMRS
-	FNJjGZQyga+QLsw==
-X-Received: by 2002:a17:90b:4b0f:b0:3b3:fe22:273d with SMTP id 98e67ed59e1d1-3b94c958bbamr2946611a91.41.1797448088458;
-        Wed, 16 Dec 2026 11:08:08 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm11948525a91.1.2026.12.16.11.08.06
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 11:08:08 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: bttv: delete I2C adapter on control handler error in probe
-Date: Thu, 17 Dec 2026 03:08:03 +0800
-Message-ID: <rc-900-20261212-vc-444-858cf1e82718@gmail.com>
-X-Mailer: git-send-email 2.50.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797448092; x=1828984092;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=yNJfKiQa9e8HM3MW5pqlOZA91aHlBJH9OvcAjZCOMjY=;
+  b=c5VsOEIN2Va7o4gBC4uUk2JCJ+UX1lEHQTVZ2WMt/AoCGFMWkymsHX9p
+   mgngBt94Z+Ix+0at4Qc7fcHOymzavcySzvug1rT9A9oMMERvWlOMqOqGq
+   fNfpecpdt5y5G1TRcBr/TsJTH9NnfS75A9q5QJXBZD5wKo9yBZYvIzscW
+   yhOAWB1LYpAEKDrEFFOgIZWgO2/7QUXDfOJV1nUoi1hnOl2vWLLygm8gM
+   I34/e79NLx6QNI00HEiUudpylbwKs6ow+lZ+272ylGg+mOL1RiJ98fzW1
+   BBjVyDYwuLos6PTjDsgFxkDbJSHq9/ExnGGM+UpMoUafK/53E6PCNU1qI
+   A==;
+X-CSE-ConnectionGUID: xBX7SuD2S4KzYOSw+xnzAA==
+X-CSE-MsgGUID: glaBljvjQc+TzugGPA83sA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6428697"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6428697"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:08:11 -0800
+X-CSE-ConnectionGUID: p1SDvqSFQ+yzVExVM/dlCw==
+X-CSE-MsgGUID: fL/iwwXnSxe1dumiIMGJBA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17293173"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:08:09 -0800
+Message-ID: <17e4a8d3-a25e-4939-b3cc-9ac82bce9aa1@intel.com>
+Date: Wed, 16 Dec 2026 11:08:06 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,86 +73,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 10/51] x86/tdx: Force TSC frequency with CPUID-based
+ info provided by the TDX-Module
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-11-seanjc@google.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20260806233609.212337-11-seanjc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-bttv_probe() registers the I2C adapter embedded in struct bttv with
-init_bttv_i2c(), but the two later exits taken when the control
-handlers report an error go to fail2, which never calls
-fini_bttv_i2c() and ends with kfree(btv). The adapter stays registered
-on the I2C bus with its struct device in freed memory, so registering
-any I2C driver, which walks the bus, or reading the adapter's sysfs
-name uses freed memory. The RISC buffer allocated by
-bttv_risc_init_main() is leaked on the same exits. Root takes this
-path by loading bttv with an out-of-range control option such as
-coring=4; an allocation failure while setting up the controls also
-does.
+On 8/6/26 16:35, Sean Christopherson wrote:
+> +unsigned int __init tdx_tsc_init(void)
+> +{
+> +	struct cpuid_tsc_info info;
+> +
+> +	if (WARN_ON_ONCE(cpuid_get_tsc_info(&info) || !info.crystal_khz))
+> +		return 0;
+> +
+> +	apic_set_timer_frequency_khz(info.crystal_khz, "TDX-Module via CPUID");
+> +
+> +	/* TSC is the only reliable clock in TDX guest */
+> +	setup_force_cpu_cap(X86_FEATURE_TSC_RELIABLE);
+> +	setup_force_cpu_cap(X86_FEATURE_TSC_KNOWN_FREQ);
+> +
+> +	return info.crystal_khz * info.numerator / info.denominator;
+> +}
 
-Add a fail3 label for these exits that calls fini_bttv_i2c() while the
-IRQ is still installed. These are also the only exits that reach
-free_irq() after init_irqreg() has unmasked the chip's interrupts, so
-an interrupt the card raises afterwards can leave a shared interrupt
-line asserted with no handler. Mask and acknowledge the interrupts in
-fail2 before free_irq(), as bttv_remove() does, but after
-fini_bttv_i2c(), because transfers in hardware I2C mode wait for the
-I2CDONE interrupt. Free the RISC buffer after free_irq(), so the
-interrupt handler cannot touch it. On the earlier exit to fail2 the
-mask is still clear and btcx_riscmem_free() ignores a buffer that was
-never allocated. The RISC engine is never started and btv->timeout is
-never armed before these exits.
+Never hide critical actions inside conditionals. Remember, critical code
+flow belongs at the lowest level of indentation. There better be a
+really good for it not to be there.
 
-Fixes: 01df530c2791 ("[media] bttv: convert to the control framework")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Yaohan Li's patch [1] addresses bttv_remove(). This patch fixes
-the error exits in bttv_probe() and can be applied independently.
+It's more lines of code, but I massively prefer this style:
 
-[1] https://lore.kernel.org/r/20261203085257.2392387-1-shunsheng1218@gmail.com
+	err = cpuid_get_tsc_info(&info);
 
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_VIDEO_BT848=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: root loads bttv with an out-of-range control option (e.g. coring=4) on a machine with a Bt848/Bt878 card; an allocation failure during control setup takes the same exits.
-Found by our LLM-integrated static analysis tool under development.
+	if (err || !info.crystal_khz) {
+		WARN_ON_ONCE(1);
+		return 0;
+	}
 
- drivers/media/pci/bt8xx/bttv-driver.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/pci/bt8xx/bttv-driver.c b/drivers/media/pci/bt8xx/bttv-driver.c
-index 8b9ca59f9434..9004e49f95ed 100644
---- a/drivers/media/pci/bt8xx/bttv-driver.c
-+++ b/drivers/media/pci/bt8xx/bttv-driver.c
-@@ -3397,7 +3397,7 @@ static int bttv_probe(struct pci_dev *dev, const struct pci_device_id *pci_id)
- 		v4l2_ctrl_handler_setup(hdl);
- 	if (hdl->error) {
- 		result = hdl->error;
--		goto fail2;
-+		goto fail3;
- 	}
- 	/* mute device */
- 	audio_mute(btv, 1);
-@@ -3408,7 +3408,7 @@ static int bttv_probe(struct pci_dev *dev, const struct pci_device_id *pci_id)
- 				v4l2_ctrl_radio_filter, false);
- 		if (btv->radio_ctrl_handler.error) {
- 			result = btv->radio_ctrl_handler.error;
--			goto fail2;
-+			goto fail3;
- 		}
- 		set_input(btv, btv->input, btv->tvnorm);
- 		bttv_crop_reset(&btv->crop[0], btv->tvnorm);
-@@ -3433,8 +3433,14 @@ static int bttv_probe(struct pci_dev *dev, const struct pci_device_id *pci_id)
- 	bttv_num++;
- 	return 0;
- 
-+fail3:
-+	fini_bttv_i2c(btv);
-+
- fail2:
-+	btwrite(0, BT848_INT_MASK);
-+	btwrite(~0x0, BT848_INT_STAT);
- 	free_irq(btv->c.pci->irq,btv);
-+	btcx_riscmem_free(btv->c.pci, &btv->main);
- 
- fail1:
- 	v4l2_ctrl_handler_free(&btv->ctrl_handler);
-
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+I'll also freely admit I'm resorting to bikeshedding because I don't
+deeply understand the claims in the changelog here. I need to spend some
+more quality time with it.
