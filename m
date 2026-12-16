@@ -1,45 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412209;
-	b=So7iMd+yuzq9M1OzP43xsJLKMfUyq6TBYuCTzQsJm4cqFwsnO/EKNt61WwZ+/ABS3ixX
-	 V0xsWpaI1s4+FdxYIGHvJWz+azYOxRyTacO3hky+gh7egRQ2ewicguVVvrA7R3MI6eNJa
-	 oVcmkHUKBRhUYwIeGYfhiOA3g2eIoRYX9C8yh496pR4xpj0Foiypfc+fW9mgDCc9tn7rU
-	 +he5wbpd6NsUvIxltIlsUy4L+FQ54oyIROZ0MaOjnSKRvyA8uW/y4Ta1dvPDvhmzFeJs6
-	 ruhoS/3yfE1it+2Q8dK+sfumvfCwcAo3m0t6BgJTla9ewkRMsSBBsK/qvBK5ha5jdug==
+	t=1797412214;
+	b=YsLA26cIhsIZfbMb5zcyK5YQ0HkYcXdoFvLEBDxRumOlRFPO0joMHUaz091SMqCuXAPl
+	 uOmsnuxtvfGubhcBpwKNngd86KoaNS8153w5xhtZxAca8TRALf+7wjAPb1Zk2NfLnKO66
+	 nPsxwT/CObsLCKP6HCvqGyh3QAkFXNeoYn/wEgO8QO9lag0UF29rIHG63jKAhhbH8Olur
+	 SS0YNqJn1UyjYukRim7D1uB4moIC1WUe0z2WE5Rf/w9fE8OIEO7KiG9QU2ODbPib6o/go
+	 6Pn+Rv3FhBYIq63+l7gPiloj36D2BcLlrVXp2xVzYX+mqFGGimM6lOhjOLktsHESRsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412209;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=hBi/5ZAhzcaF71d/88OG3m+llUXpp4Yg4Qs/5yOepRg=;
-	b=W3hTnFm/eKMn/V0ipdMYZ5CFEoYn79LVQ80ltX2MTYYAKZKr354EArTJmhDRUp3olp84
-	 STDw04ZpnRVozLhptjuk0L5mVb5lWz43aKxX8OARv1mrKwCjl4kcjoxoFgkXbCqhQvVJz
-	 /noqck570VKJkh8nBdOnloVyxzQQ6xGQfRQi9KOYEAMBF5D/O6mjO7g5uDsBzhDNrYL47
-	 SUXpe9SLIjk9vJgr686q1dsD11MvAYfBOokGAfsgnLuhF688lCZtxzBTpF36+L0Gep6eb
-	 W68WVJfDaw/V0J0tN1WAKuVVMS0iYqaSlTFQ7Yd8PI8wf1r0HDJBGHNVkBdvm6KNVbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412214;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KX2wOp6QCcVNUfcz6Qu5bHNoakGEJzoYfnZz1Lu0YMw=;
+	b=p5CnmM6tyMEIC4XhrqBoOATE2EpKco2vqtRGW3P9P+YpWzwaaBlPTLLitdYBVr9eizyY
+	 xgh7BHaAV94Bq6bMxu7/XEGDYh378ALsBIoYwo7q4DyGd6WatlA8Jpv4fX7zQlzdvR21d
+	 UHXMZ4mwDcs5+B9QvqTss0tCIQV8kT62BFlQ8YfHv/fd+vmuM0kXyx8KRmOAC7yeHFtyc
+	 5nee3vOavFb1cYWh9KxyWLZxyDpZn4J/6MBEr42ueK/g6yEXeEIAnnas9JahN1efv7qR6
+	 OCU8IePA681VHcQKjCOY3MzXZPx1xWQxKZrb15gVm3EQQeEskoJP/XxqwrTMdJ0qKuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XC6suH6V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxdzGsP3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720EF606A326;
-	Wed, 16 Dec 2026 09:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C2F606A31F;
+	Wed, 16 Dec 2026 09:10:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XC6suH6V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 483A21F01562;
-	Wed, 16 Dec 2026 09:10:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxdzGsP3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B4F1F01565;
+	Wed, 16 Dec 2026 09:10:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412209;
-	bh=hBi/5ZAhzcaF71d/88OG3m+llUXpp4Yg4Qs/5yOepRg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=XC6suH6VD8JDVbMcXysGD6+fLw9MTDFtxpX48BfheFDZt4trtsEc2eabx3AnUrxfs
-	 TvF4PXG1oaJBh0lt48ux91XibMvLjwgPAykogZnldGpwZrrZNbc6EWP/Jc3PeD1SWw
-	 6TWBkaBh+MuAXrpu3fMR+qrB6Vc7QwWowS5sX7a017CtDE0tJGE0RkfAsh0BJX397p
-	 CovQcqQEzwlOT0SDpIndd6a819CiOSFyhxJyFRSmTzrK1bv2y9OSjhwzz8zYAxdpLO
-	 2C+88mzEufQyPj7W0MHwO2lOAo6mTss9oFg8tpP0Vy49bsGQcHP2Tt3YZTAUBcS7QK
-	 bkDXQ7jMM4lqg==
+	s=k20260515; t=1797412214;
+	bh=KX2wOp6QCcVNUfcz6Qu5bHNoakGEJzoYfnZz1Lu0YMw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jxdzGsP3dv3S+BDOiOJlkal4al1EIzPC09H9QQziJMZEvHMXYnV0djA0D1jsc7db+
+	 bHbw83FEOFCh86l2DoRqd4NEdYeENTOuY7HVPAteSKspqTM0tSOLmbvrNuJaKvN18z
+	 tiUewt2Q3J9EjIjEmNYXIhzjazKVW6+EO5qK/A+2cJVeWz7t2zDUIavctIZOhw8+yC
+	 MKdn5xDjB+zMMMtrVTaTA1UqBl+9O4FIP8knZlfBHx6OxiKY8e0LzfxcW5ptf2ud1E
+	 JTw+glXOilNzZF54uYf9CaLHixzuRBejl3WYb102ebC5Hu9JfmRFsHlhIIsqagJMXV
+	 xjoU+322b2ioA==
+Date: Wed, 16 Dec 2026 09:10:08 +0000
+From: Lee Jones <lee@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Chrispine Tinega <dev@chrispinetinega.com>,
+	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Jerome Neanne <jerome.neanne@baylibre.com>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-omap@vger.kernel.org, mfd@lists.linux.dev,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 2/3] regulator: dt-bindings: ti,tps65219: Add
+ ti,no-warm-shutdown
+Message-ID: <20261216091008.GI87716@kernel.org>
+References: <20261202172935.1641341-1-dev@chrispinetinega.com>
+ <20261202172935.1641341-3-dev@chrispinetinega.com>
+ <20261215122308.GZ4353@kernel.org>
+ <9e5794bf-c795-4449-b723-4e375472135f@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,47 +71,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 1/3] dt-bindings: arm: bcmbca: Add BCM6755 and ASUS
- RT-AX56U
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- William Zhang <william.zhang@broadcom.com>, 
- Anand Gore <anand.gore@broadcom.com>, 
- Kursad Oney <kursad.oney@broadcom.com>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Ray Jui <ray.jui@broadcom.com>, 
- Scott Branden <scott.branden@broadcom.com>, 
- Russell King <linux@armlinux.org.uk>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261215224738.191955-2-wafgo01@gmail.com>
-References: <20261215224738.191955-1-wafgo01@gmail.com>
- <20261215224738.191955-2-wafgo01@gmail.com>
-Date: Wed, 16 Dec 2026 10:10:05 +0100
-Message-Id: <179741220561.18224.11148795585802648288.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9e5794bf-c795-4449-b723-4e375472135f@sirena.org.uk>
 
-On 2026-12-15 23:47 +0100, Wadim Mueller wrote:
-> BCM6755 is a SoC of the BCM47622 family. Add an own entry for BCM6755
-> based boards, like for the other BCMBCA SoCs, and add the ASUS RT-AX56U
-> to it.
+On Tue, 15 Dec 2026, Mark Brown wrote:
+
+> On Tue, Dec 15, 2026 at 12:23:08PM +0000, Lee Jones wrote:
+> > Mark,
+> > 
+> > Can I just take this with no PR?
 > 
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
->  Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml | 7 +++++++
->  1 file changed, 7 insertions(+)
+> Sure.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
+Sweet, thanks.
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Lee Jones
