@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408523;
-	b=j8Un9YSBOPcqaM4ChH0jbvzJJmwyZbpodn+Mu7++VM7Xtc8r7QZnp03FJMytgiO41hXU
-	 cNMbEK2JbAWMlojJMOy0ZS/+7fcnm0WLpPMAwQ3zEBz8YEBvjSreU0sVD0Cax/lOpcSB1
-	 TSSX73NB0Faw+6+flSEsRlmtAEfydo32d/6cfHjjgoWmw+1kXUE1u/zzBCQc3not52P0z
-	 PIbPBLAWAM12GE0z9VpdbQOsAx0zyCP1ahpPRh5wfUhazN2TuxyPfZDZJct3voiJUdFdu
-	 ZQInPA7fMSKq5iRkcGVZ8wI1ltWk8SfD6ZkFT/ph6KxMtVW4WezhDfQgYiy27AJ6uMQ==
+	t=1797408522;
+	b=AyIO9NXixYQpt2evZcEYci9ixXoW4X0y67HWM7eVA5t04S9RMu0vQ4IohdhI+GA+szm9
+	 KMQGv8uKYpFCLmovu+KAJIe4izKqWbmDfMm9m0oRA8i0BXWSvQI0R78snV6rn8iAwWTjk
+	 hRzielQ2PjVRA7nQKTaNK9Z8sAR3I6poSiAo64qCnE+N6myjLzh4aYXkISsO0LzFhvraD
+	 0B3lj41uxv+lYwM5p5i0FrDvkm7/CK2qbF/QQmE2joizP7u3En36Cwalr/zmkyQqBKzWU
+	 hIV9yBTkRBUxgp0F9/DMj5rXciu8nzte77KBfLUgcjSN1LgBWWmTpgTe7YUPwColynA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408522;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EQt3WkCuzRg9rV9lSlm1jXfLNbVoZs55a/NtPa8qmfI=;
-	b=AFXcCtGOFNB5STaCj6JrpCghNH8UHxpXTuwB1ksyobwpAbyDSbH4kJswM0j7olMqs3UN
-	 sJGgo8TdL8hgzluFHGbataAIMEbziH3UMcc4ED8ZetSPMOeAUn/49eVgC23ej8wr90B3M
-	 xFQYe5hgyhPNKtoBZAc0CmJ7SSH86BGzBywNDJxFRgDb0UgYTwoISgoAdQXtZGvmDs1XA
-	 i2x8J7XLsD6i0PGA8JNQDPhYty5C6664AGWHtzerh7D8tZEo9J04qBKmx+pIPmabCu05S
-	 d4vnLt1RG06qBdUIt0u0vt5uJHdbKqF6Voxt0bmfKywjJtUaWb62OHtIExnbhV3316g==
+	bh=F1ww5m58dzAw8AQVqf2FXMhvhE4wO0WziC1vR0nuH+o=;
+	b=PzasBbVGhOEv+tif8XMInmOC8PjRQOqzQZ2v+MIXFQjdYXSnCMLIJjok/Ea9pEmTPf90
+	 jRw9SBGLhGN+wONX06Aoje74ipk7tz1GXoMsqq3Nz7+65JyhMniB0PLb8cOfnufUF+vkK
+	 PWTVYAQ6T6HqsaVsuO60onyBeoxubYo4kAkr5twbbpHo8eF1yAALijL4HjSZttHwYRZ5v
+	 Gi72YB9ACZOA9KDeqeev/z5DQ5gKGq7jMNA1/Mdyhab935qOitIOysTJgCCt1dRmvWGD/
+	 I3DC49r3+yF0JV8IHwHuAFbTi36FFy8AMNZZj6ivORbaP1ga0AxdOpdaVWL8N5Gr4FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JkBevVRf;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AdWnMxH2;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F27606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D16606A326
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:08:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8F27606A331
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D16606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JkBevVRf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AdWnMxH2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797408523; x=1828944523;
+  t=1797408522; x=1828944522;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=EQt3WkCuzRg9rV9lSlm1jXfLNbVoZs55a/NtPa8qmfI=;
-  b=JkBevVRfffEEe/LVWxQJOINGzg9PtE5WlFlMAQLbOH7TYLijraBKQJpo
-   TcX1e5sBzZcNptn5hk02JmWnqckJ4VHzwl0m+MpFZY/1crb1IoZtpj7Zw
-   RuJU3JvRBDV7XonXaqFmzgW1pCaICOdSkQT/wRh0dktjbJFFeXC3AtNhI
-   ug8Acsf8T64m8avFe5EUDsIFtitKC+W36uk4Ojx3FTR1Sz9unMS7pFS8e
-   8USvsvRNcR8jUphcFDDEpBnwMCOtIPxpnV2/lUyyFUzTGWu0fsXoBErNh
-   JjpOd/6xB9r5h4yKYCETmhJr+c1x1ciSFGBNjE28Y6BUfdAU2EHzef30f
-   g==;
-X-CSE-ConnectionGUID: 1/zEGRxOTduzm6MFSbPB1w==
-X-CSE-MsgGUID: rmj1Ah/AS+q2pSTrf44OWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440733"
+  bh=F1ww5m58dzAw8AQVqf2FXMhvhE4wO0WziC1vR0nuH+o=;
+  b=AdWnMxH2U98JPkcnDN41zu5M9aUQ8KcGImiBn3KIojWqtSNjTwb2TUcA
+   jqBv3xo2gtkRE85UVjyBrYTSeySkQ9iVUQCyYQeJQT0SCh2ebXqKJDlXP
+   FH2PlrevkpsXG4jfPDhfdPUTqXUhrQ23824Xja0QnGDA4jX8qqAParCHg
+   BTyp0+TLynCXozUTsPS5dkGUaNewi04BORV2wTKEj6mChM4cN1gb49oaM
+   lWwN+ec7fxUVMjhFEDc0SZS6I5ZFC0fSil81+CRU9LhYz3Y5/eB8Oyh0/
+   +zOjxYusmhhFyURFDJyjRTA/T4mLcdRG4978uyVgI1QchpXlm1AbnhhRp
+   Q==;
+X-CSE-ConnectionGUID: 1xo0oM3RRHW2eON3cD0/qg==
+X-CSE-MsgGUID: lErcq8n+RdOPaw1lU48TRg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440717"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6440733"
+   d="scan'208";a="6440717"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:08:40 -0800
-X-CSE-ConnectionGUID: NcNV6tiaRvWKMTVyHWZnWw==
-X-CSE-MsgGUID: kZgy7c9MS/alOx6C8VZlng==
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:08:38 -0800
+X-CSE-ConnectionGUID: 2ckIY5B/TIKSvhnlkH18Ew==
+X-CSE-MsgGUID: UuY1k94aTMOC8rHzt9GAFQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17178652"
+   d="scan'208";a="17178649"
 Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by orviesa003.jf.intel.com with ESMTP; 16 Dec 2026 00:08:38 -0800
+  by orviesa003.jf.intel.com with ESMTP; 16 Dec 2026 00:08:37 -0800
 From: Lu Baolu <baolu.lu@linux.intel.com>
 To: Joerg Roedel <joro@8bytes.org>
 Cc: Peter Nouza <pe3cek@gmail.com>,
@@ -68,9 +68,9 @@ Cc: Peter Nouza <pe3cek@gmail.com>,
 	Laurence Oberman <loberman@redhat.com>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] iommu/vt-d: Don't unassign cache tags for real DMA subdevices
-Date: Wed, 16 Dec 2026 15:55:23 +0800
-Message-ID: <20261216075524.2117895-4-baolu.lu@linux.intel.com>
+Subject: [PATCH 2/3] iommu/vt-d: Share RMRRs among functions of a root-bus PCI device
+Date: Wed, 16 Dec 2026 15:55:22 +0800
+Message-ID: <20261216075524.2117895-3-baolu.lu@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216075524.2117895-1-baolu.lu@linux.intel.com>
 References: <20261216075524.2117895-1-baolu.lu@linux.intel.com>
@@ -85,86 +85,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Laurence Oberman <loberman@redhat.com>
+On an HP ProLiant MicroServer Gen8, slot 00:1f is a multi-function
+device on the root bus with only two functions, both conventional PCI
+functions without a PCIe or ACS capability:
 
-Devices behind Intel VMD are real DMA subdevices: their DMA carries the
-requester ID of the VMD endpoint, so they share the VMD endpoint's
-context entry and domain ID. dmar_domain_attach_device() returns early
-for them, before context and PASID setup. Since commit 041be2717b19
-("iommu/vt-d: Fix missed device TLB cache tag") moved
-cache_tag_assign_domain() after ATS enabling, the assignment also sits
-after that early return, so a subdevice never holds a cache tag
-reference of its own.
+  pci 0000:00:1f.0: [8086:1c54] type 00 class 0x060100 conventional PCI endpoint
+  pci 0000:00:1f.2: [8086:1c02] type 00 class 0x010601 conventional PCI endpoint
+  pci 0000:00:1f.0: Adding to iommu group 10
+  pci 0000:00:1f.2: Adding to iommu group 10
 
-device_block_translation() however calls cache_tag_unassign_domain()
-for every device, subdevices included. IOTLB cache tags are matched on
-domain ID, IOMMU and PASID only, not on the device. When a VMD subdevice
-is detached, for example on hot-remove where the blocking release domain
-is attached, the unassign matches the IOTLB tag taken by the VMD endpoint
-and drops its only reference. The tag is freed, and from then on
-cache_tag_flush_range() finds no tag for the domain: no IOTLB or
-paging-structure cache invalidation is issued for any unmap in the
-domain shared by every device behind the VMD. Re-adding the device does
-not restore the tag, since attach again returns before assigning one.
+The ISA bridge (00:1f.0) and the AHCI controller (00:1f.2) are therefore
+not isolated from each other and share IOMMU group 10 and its default
+DMA domain. The firmware declares an RMRR (0xf1f7e000-0xf1f94fff) whose
+device scope lists only 00:1f.2.
 
-The devices behind the VMD then DMA through stale translations. Reads
-silently return wrong data, and DMA writes land in pages that have been
-unmapped and reused, corrupting host memory. When a stale
-paging-structure entry is hit instead, the result is a remapping fault
-and a failed controller probe:
+The default DMA domain is initialized by iommu_dma_init_domain() for
+the first device of the group, 00:1f.0, and only that device's reserved
+regions are carved out of the IOVA space. As a result, the RMRR range
+stays allocatable although it is identity mapped in the domain. AHCI
+then gets IOVAs inside the RMRR, which shows up as
 
-  DMAR: [DMA Read NO_PASID] Request device [20:05.5] fault addr 0xee7a6000
-        [fault reason 0x06] PTE Read access is not set
-  nvme nvme1: I/O tag 28 (001c) QID 0 timeout, disable controller
-  nvme nvme1: Identify Controller failed (-4)
+  DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
 
-iommu.strict=1 does not help, as there is no tag left to flush.
-iommu=pt avoids the problem.
+on older kernels, and as failed FPDMA commands with "Emask 0x40
+(internal error)" on newer ones, with silent data corruption under
+write load in both cases.
 
-Reproduced on an HP Z6 G4 (Xeon Gold 6154, VT-d legacy mode) with four
-NVMe drives behind VMD 0000:20:05.5, using a software remove and rescan
-of one drive. After a single cycle, reads from all four drives returned
-wrong data, including the three that were never removed. With the
-intel_iommu tracepoints enabled, the remove shows:
+intel_iommu_get_resv_regions() already reports RMRRs for every device
+downstream of a PCI bridge. Do the same for the functions of a
+multi-function device on the root bus that share an IOMMU group, and
+hence the default domain, so that whichever function initializes the
+domain reserves the RMRR. Compare the IOMMU groups rather than test
+ACS as pci_device_group() does, since ACS quirks may sleep and the RMRR
+scopes are walked under rcu_read_lock().
 
-  cache_tag_unassign: dmar1/dmar1 type iotlb did 2 pasid 0 ref 1
+This covers devices present at boot, where bus_iommu_probe() adds all
+group members before setting up the default domain. Handling
+late-joining devices dynamically attaching to an already initialized
+domain will be addressed separately in the core.
 
-with no cache_tag_assign at rescan, and cache_tag_flush_range events for
-did 2 drop from 20005 before the unassign to 0 after it.
-
-Skip the unassign for real DMA subdevices, mirroring the attach path.
-With this change the same test passes repeated remove/rescan cycles on
-all four drives, no cache_tag_unassign is traced, and flushes for the
-shared domain continue (44136 over three cycles).
-
-An LLM was used to assist with troubleshooting and patch validation.
-
-Fixes: 041be2717b19 ("iommu/vt-d: Fix missed device TLB cache tag")
-Cc: stable@vger.kernel.org # v6.10+
-Signed-off-by: Laurence Oberman <loberman@redhat.com>
+Fixes: c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu ops")
+Cc: stable@vger.kernel.org
+Reported-by: Peter Nouza <pe3cek@gmail.com>
+Closes: https://lore.kernel.org/r/CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221713
+Tested-by: Peter Nouza <pe3cek@gmail.com>
+Suggested-by: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- drivers/iommu/intel/iommu.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/iommu/intel/iommu.c | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 86525d0f2052..e4bfa1a4ad36 100644
+index 46c468254756..86525d0f2052 100644
 --- a/drivers/iommu/intel/iommu.c
 +++ b/drivers/iommu/intel/iommu.c
-@@ -2892,7 +2892,12 @@ void device_block_translation(struct device *dev)
- 	if (!info->domain_attached)
- 		return;
+@@ -410,6 +410,29 @@ is_downstream_to_pci_bridge(struct device *dev, struct device *bridge)
+ 	return false;
+ }
  
--	if (info->domain)
++static bool is_root_bus_func_sibling(struct device *dev, struct device *rmrr_dev)
++{
++	struct pci_dev *pdev, *rmrr_pdev;
++
++	if (!dev_is_pci(dev) || !dev_is_pci(rmrr_dev))
++		return false;
++
++	pdev = to_pci_dev(dev);
++	rmrr_pdev = to_pci_dev(rmrr_dev);
++
++	if (!pci_is_root_bus(pdev->bus) || pdev->bus != rmrr_pdev->bus ||
++	    PCI_SLOT(pdev->devfn) != PCI_SLOT(rmrr_pdev->devfn))
++		return false;
++
 +	/*
-+	 * Real DMA subdevices take no cache tag of their own on attach (see
-+	 * dmar_domain_attach_device()). Unassigning one here would drop the
-+	 * real DMA device's IOTLB tag, which the subdevices share.
++	 * Compare groups rather than test ACS, as ACS quirks may sleep under
++	 * rcu_read_lock(). At boot, all group members are probed before the
++	 * default domain is set up.
 +	 */
-+	if (info->domain && !dev_is_real_dma_subdevice(dev))
- 		cache_tag_unassign_domain(info->domain, dev, IOMMU_NO_PASID);
++	return dev->iommu_group &&
++	       dev->iommu_group == READ_ONCE(rmrr_dev->iommu_group);
++}
++
+ static bool quirk_ioat_snb_local_iommu(struct pci_dev *pdev)
+ {
+ 	struct dmar_drhd_unit *drhd;
+@@ -3534,17 +3557,21 @@ static void intel_iommu_get_resv_regions(struct device *device,
+ 	for_each_rmrr_units(rmrr) {
+ 		for_each_active_dev_scope(rmrr->devices, rmrr->devices_cnt,
+ 					  i, i_dev) {
++			struct device *type_dev = device;
+ 			struct iommu_resv_region *resv;
+ 			enum iommu_resv_type type;
+ 			size_t length;
  
- 	if (!dev_is_real_dma_subdevice(dev)) {
+ 			if (i_dev != device &&
+-			    !is_downstream_to_pci_bridge(device, i_dev))
+-				continue;
++			    !is_downstream_to_pci_bridge(device, i_dev)) {
++				if (!is_root_bus_func_sibling(device, i_dev))
++					continue;
++				type_dev = i_dev;
++			}
+ 
+ 			length = rmrr->end_address - rmrr->base_address + 1;
+ 
+-			type = device_rmrr_is_relaxable(device) ?
++			type = device_rmrr_is_relaxable(type_dev) ?
+ 				IOMMU_RESV_DIRECT_RELAXABLE : IOMMU_RESV_DIRECT;
+ 
+ 			resv = iommu_alloc_resv_region(rmrr->base_address,
 -- 
 2.53.0
 
