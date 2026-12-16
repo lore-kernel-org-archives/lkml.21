@@ -1,59 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459157;
-	b=P5QdTPcDza+3aEfbHvmIi3bDEXnMOKywzz99EM5vDZa+WksLSVn6dAT4OHihJ/eUukDW
-	 qOwjUv2sU+I4lUl357L+f6qy6PHXm4/nLOgwDak9nLKQAzB0kEY9Q0Y8FbEnO23j3urXb
-	 ZdjEEBZCFH9Aczq+0wkGJH8LOEznygYh4WhW8AP94ExLTK9NXISCRidsV+1smfLksN5c9
-	 DWlJlpdzF3fhsNEJoemCnYlxVno0vlPm0CJp5uZp78pcjncqbWnu6y4LZh6r/ooKpSGW3
-	 cJAZGlwuFQ5Ew1V6AAhvGeZqHJmQ6O2bGZx4ZeVGgcFo+Qmf1kBkMrMlQRwjoo1LGqQ==
+	t=1797459179;
+	b=bgsVVEEt2rsCEgHcuhCJXmRuJqE5IyjeoiLUSGzs6zkzlNKiwGrhsb8kbrNBXzAdHusN
+	 9mlZtLwmXHxrN5MapC/AllIk/INO06AvaYrkE3uXplEmEWDdKU4x4aGWkzp58NGKzpzRN
+	 wauviceV8bCUH4dLT/mgTwkPd0ekyc/xvBvsGwjILlqCxXor7sBW8YdXWwiOJQl2wpTQJ
+	 OMQKCRH2RWx2OOHj2wYZar2otnAW2vNAwWi4Hv3uhKSCLrBp8JFDYjWF9b7TrJNjEo0IK
+	 LpO6Evj8uVBn2xcjrnrCabe/fcYIBpkGFPoFYiRuouVnImg58k1SEnuI5F91iYYhtXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459157;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+cdkgO7srGyPJpqOHPo+nuOBEkMaxf2kh6FjZeUfB1A=;
-	b=CyiYr6F4ZmTQoqy9aiH4jHj7ugbquGOSISTbH4GoC4xzM7xXgu+BR5O7OL3IN3Os9J13
-	 LJXWQX2WDG2wbAUhvA3AngmHYdOXR3kN94FOK4P1dvKajzSIYr1ntapyde39BgKUSfJ41
-	 1BimDw+r3oibOgl+0d5Q29KKyu+WbYBhKzIUGE9OENmoHzNx8CdsKU+Z0Y33K30ESWtSQ
-	 lY/S9q0eJSRbsPUNxMWz7BKXDqZEJK3bcDToZEQSnKr/NHKe3YY7OcgamekB85YsCqIE6
-	 TIHWy65pj0IusOuwtEvCpvuKRRWZwlUXjiT8R/uQHI5YxJyXQpNzqO0Mi11FKjTOe/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459179;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=m0+ffiFUhtGwcs83zu9mYPM8xqoI8t2QAbSV0+hHeRs=;
+	b=EJlF7p4PmtlzheSkKzv4ujx8nGFdIPmo9nKyOPqLRlX9ZXXyNYy/0LTY0mRJmzLvvyv9
+	 9bwW44wpbEOZx3sTe6jkm1PttWzy2zLLf4vI9KAa+JE7xMpu4QEsvOK6zDEMDDSENhRD0
+	 ZvoGXQMm3OaB2UPuwoQip26yQLV7bo//g+oaQ8QHLSwGrtrCfVmeajyhZa/4kLeVSuA1d
+	 C8Qq3ZrSqP/WqDYwTohMc5WveU2RUMqaQDdBm/JBUOk7Fm5beh6HfxHePlOTtTvCCHHFm
+	 n6KRVQFW2ceq4ZeCBAk5pPb9rWzovJ1bzTKZn/ys9y0PAsbwC66b1mbRjms1nJyn1TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCtcWjhR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWb3UqbQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B7A606A322;
-	Wed, 16 Dec 2026 22:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C26D606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:12:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCtcWjhR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7BD01F01562;
-	Wed, 16 Dec 2026 22:12:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWb3UqbQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9391F00936;
+	Wed, 16 Dec 2026 22:12:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797459157;
-	bh=+cdkgO7srGyPJpqOHPo+nuOBEkMaxf2kh6FjZeUfB1A=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TCtcWjhR2UQhwmzbxz1mru3qADUGEpbsRckKBIOFf12HsX9diRoCaXiZTJ6fcKNeJ
-	 nXuktAYFHVmPJGqeQOuzuMwwwWujzflAlHg6AiR31MlQYVtm+ud/Y8e5GPVbodP59A
-	 qfHiuBeuaOrkH11YUPdL9dayIofP71DaLikr2Zf/6eTPAg34rwesV3HmQjGawQyDMJ
-	 W+2qrbHapWUWCIYh4VIR+my2GCOqWMuOAJWGCoaBXIVR9QgWaaNz5vCzuAV9qcdiAU
-	 vdyKhsi5bksn5VVWxufc/Qh4uY2IxqkZiuL/2v2pUx8xSkMUF2+3WQ78sAq1nG5nAk
-	 C0OhLdgf4bJvQ==
-Subject: Re: [PATCH net-next v4] ip_tunnel: handle a tunnel MTU below
- IPV6_MIN_MTU like sit
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
-Date: Wed, 16 Dec 2026 22:12:36 +0000
-Message-ID: <179745915629.3136.11038766464975953021@kernel.org>
-In-Reply-To: <20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d@jamessawyer.co.uk>
-References: <20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d@jamessawyer.co.uk>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797459179;
+	bh=m0+ffiFUhtGwcs83zu9mYPM8xqoI8t2QAbSV0+hHeRs=;
+	h=Date:From:To:Subject:References:In-Reply-To;
+	b=dWb3UqbQHtwhi3IXOtUeyIWwGZ5ClF8X27/qRFw/v4O2OgENtG5yExO8qtYj1M/9N
+	 17/pAiuVo13srTaN+vIzgpH5Pj1/wDQY5yasssEw1KN+x+2sxgxWVBfQLWV6V7zde0
+	 8Q7q+BjS3K6cZ8Cc5NAMdkX/uiYvUeimFv0qlVvYqWrjETOwh8LNz3OJWsZIgvgzTT
+	 cA6Iu9mOKsdUu9Vba4VWikP0QM1iYjdh9txF4OyBVfSzW5ubSiwaH5pxTq4sKicIv2
+	 XVh7E4UUykxFavpcJomxkteUSSsZEmy+mtixRFBYmfnJQuvhWt69xyHB0bl6zViU3y
+	 eujJ4djECy3aQ==
+Date: Wed, 16 Dec 2026 22:12:57 +0000
+From: Jaegeuk Kim <jaegeuk@kernel.org>
+To: linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [PATCH 2/2 v2] f2fs: flush dirty nodes on FG_GC -ENODATA when
+ free sections are low
+Message-ID: <ayMM6U7FasDOUp09@google.com>
+References: <20261215041936.1504826-1-jaegeuk@kernel.org>
+ <20261215041936.1504826-2-jaegeuk@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,130 +56,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215041936.1504826-2-jaegeuk@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On small F2FS volumes under heavy small-file creation (such as xfstests
+generic/204 on 16KB-page / 4KB-block configs with compression or
+encryption where small files are not inline), f2fs_write_checkpoint()
+can hit f2fs_bug_on(sbi, !pinning) in get_new_segment() during umount
+or sync:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+1. Creating ~8,145 non-inline files fills user_block_count with ~8,146
+   inodes and ~8,144 delayed-allocated data blocks.
+2. An initial checkpoint (via background balance or kill_f2fs_super())
+   flushes all ~8,146 inodes into checkpointed CURSEG_WARM_NODE
+   segments while leaving the data blocks dirty. At this point
+   dirty_segments(sbi) == 0 and prefree_segments(sbi) == 0.
+3. Subsequent data writeback (e.g. sync_inodes_sb() during umount or
+   sync) allocates physical data segments, shrinking free_sections(sbi)
+   while updating i_addr[] and re-dirtying all ~8,144 inodes in the
+   node cache.
+4. Once free_sections(sbi) drops below reserved_sections(sbi) +
+   __get_secs_required(sbi), f2fs_balance_fs() invokes f2fs_gc() in
+   FG_GC mode. However, prefree_segments(sbi) is 0 (so the entry
+   checkpoint is skipped) and dirty_segments(sbi) is 0 (the old
+   checkpointed node segments still appear 100% valid until the
+   re-dirtied nodes are flushed), so __get_victim() returns -ENODATA
+   and f2fs_gc() exits without reclaiming anything.
+5. Data writeback continues consuming free sections until
+   f2fs_sync_fs() calls f2fs_write_checkpoint(), which tries to flush
+   all ~8,144 dirty nodes (needing ~16 sections) with fewer free
+   sections remaining. The old checkpointed node segments become
+   prefree during the checkpoint and cannot be reused until the
+   checkpoint finishes, exhausting all free sections and triggering
+   f2fs_bug_on(sbi, !pinning) in get_new_segment().
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Commit 8fd5a37efa0b ("f2fs: avoid frequent checkpoint during f2fs_gc")
+gated the FG_GC entry checkpoint on prefree_segments(sbi), assuming
+dirty segments would otherwise be available for GC. When all obsolete
+blocks are still masked by dirty checkpointable metadata caches, both
+prefree_segments(sbi) and dirty_segments(sbi) can be zero.
 
-- [Medium] The commit message says that raising the tunnel MTU to
-  IPV6_MIN_MTU makes "the existing paths behave as in sit".
+Add has_not_enough_free_secs_for_cp() (excluding F2FS_DIRTY_DATA so LFS
+mode with large dirty data does not trigger unnecessary checkpoints,
+and requiring cp_secs > 0 so dirty blocks that fit in open current
+segments do not trigger checkpoints when free_sections <
+reserved_sections). When FG_GC gets -ENODATA from __get_victim() after
+unpinning any pinned sections, with segno == NULL_SEGNO, checkpoint
+enabled, and has_not_enough_free_secs_for_cp(sbi) true, write a
+checkpoint once per GC progress cycle (tracked via a local checkpointed
+flag) to flush dirty metadata caches under normal checkpoint locking
+and reclaim or dirty obsolete segments. If free sections are still
+insufficient (or GC still needs to make progress for err_gc_skipped /
+nr_free_secs), loop back to go_gc_more so newly dirtied segments can be
+collected immediately.
 
---
+Root-cause analysis, patch drafting, and testing were assisted by an AI
+coding assistant (Jetski). Verified with W=1 compilation and an arm64
+16KB-page / 4KB-block QEMU reproducer matching xfstests generic/204
+(115 MiB image, 15,361 34-byte files) across 10 mount configurations
+(compression, LZ4, encryption, LFS, active_logs=2/4, gc_merge, default)
+plus sync-without-umount and scattered-overwrite stress runs (16/16
+passing with clean fsck.f2fs). The full xfstests suite on GCE was not
+run directly.
 
-ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+Cc: stable@vger.kernel.org
+Fixes: 8fd5a37efa0b ("f2fs: avoid frequent checkpoint during f2fs_gc")
+Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+---
+ fs/f2fs/gc.c      | 31 +++++++++++++++++++++++++++++++
+ fs/f2fs/segment.h | 24 ++++++++++++++++++++++--
+ 2 files changed, 53 insertions(+), 2 deletions(-)
 
-This patch changes tnl_update_pmtu() for IPv6 payloads on tunnels that
-are not collect-md. When the underlay route MTU is not locked and leaves
-less than IPV6_MIN_MTU, the computed MTU is raised to 1280 and the outer
-DF is cleared, as sit does in ipip6_tunnel_xmit(). To allow this,
-tnl_update_pmtu() now takes df by reference.
-
-> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
-> index c73a53df07dce..4f0aafac6a802 100644
-> --- a/net/ipv4/ip_tunnel.c
-> +++ b/net/ipv4/ip_tunnel.c
-
-[ ... ]
-
-> @@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
->  	pkt_size = skb->len - tunnel_hlen;
->  	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
->  
-> -	if (df) {
-> +	if (*df) {
->  		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
->  		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
-> +		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
-> +		    mtu < IPV6_MIN_MTU && !ip_mtu_locked(&rt->dst)) {
-> +			mtu = IPV6_MIN_MTU;
-> +			*df = 0;
-> +		}
-
-[Severity: Medium]
-The commit message says raising the MTU here makes "the existing paths
-behave as in sit". Does that hold for the rt6 metric update further down
-in tnl_update_pmtu()?
-
-Before this patch, an underlay PMTU of 552 to 1303 (plain GRE) left mtu
-below IPV6_MIN_MTU, so this branch never ran:
-
-net/ipv4/ip_tunnel.c:tnl_update_pmtu() {
-    ...
-	if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
-		   mtu >= IPV6_MIN_MTU) {
-		if ((daddr && !ipv4_is_multicast(daddr)) ||
-		    rt6->rt6i_dst.plen == 128) {
-			rt6->rt6i_flags |= RTF_MODIFIED;
-			dst_metric_set(skb_dst(skb), RTAX_MTU, mtu);
-		}
-	}
-    ...
-}
-
-Now mtu is set to 1280. skb_dst_update_pmtu_no_confirm() creates an
-RTF_CACHE exception that expires, but skb_dst(skb) does not change. So
-dst_mtu(skb_dst(skb)) is still the tunnel device MTU, for example 1476.
-
-On a point-to-point tunnel, or for a /128 route, will this now write
-RTAX_MTU=1280 onto the per-cpu copy of the fib6 route?
-
-That write never calls rt6_update_expires(). The clamp would therefore
-outlive the IPv4 PMTU exception, and "ip -6 route flush cache" would not
-remove it.
-
-When the underlay PMTU recovers, mtu goes back above the stored 1280.
-The mtu < dst_mtu(...) test is then false, so nothing raises the metric
-again. Without the patch, traffic in this range returned to the full MTU
-once the IPv4 exception expired.
-
-sit stores only the expiring exception:
-
-net/ipv6/sit.c:ipip6_tunnel_xmit() {
-    ...
-		if (mtu < IPV6_MIN_MTU) {
-			mtu = IPV6_MIN_MTU;
-			df = 0;
-		}
-
-		if (parms->iph.daddr)
-			skb_dst_update_pmtu_no_confirm(skb, mtu);
-    ...
-}
-
-The notes below the --- line mention this metric write and a planned
-follow-up to remove it. Those notes will not end up in git history,
-though.
-
-The new code also differs from sit in a second way. sit applies the
-clamp without checking for a lock. Here, routes where
-ip_mtu_locked(&rt->dst) is true are skipped. That looks reasonable,
-because iptunnel_xmit() already clears DF for locked routes:
-
-net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
-    ...
-	iph->frag_off	=	ip_mtu_locked(&rt->dst) ? 0 : df;
-    ...
-}
-
-However, the commit body only hints at this ("values below 552 are
-stored locked").
-
-Could the commit message describe both differences from sit? Or could
-the metric write be handled in this patch, so the 1280 clamp on the
-inner route does not persist?
-
->  	} else {
->  		mtu = skb_valid_dst(skb) ? dst_mtu(skb_dst(skb)) : dev->mtu;
->  	}
-
-[ ... ]
-
+diff --git a/fs/f2fs/gc.c b/fs/f2fs/gc.c
+index d52175bca702..2d2d26eb6079 100644
+--- a/fs/f2fs/gc.c
++++ b/fs/f2fs/gc.c
+@@ -2076,6 +2076,7 @@ int f2fs_gc(struct f2fs_sb_info *sbi, struct f2fs_gc_control *gc_control)
+ 	};
+ 	unsigned int skipped_round = 0, round = 0;
+ 	unsigned int upper_secs;
++	bool checkpointed = false;
+ 
+ 	trace_f2fs_gc_begin(sbi->sb, gc_type, gc_control->no_bg_gc,
+ 				gc_control->nr_free_secs,
+@@ -2116,6 +2117,7 @@ int f2fs_gc(struct f2fs_sb_info *sbi, struct f2fs_gc_control *gc_control)
+ 				goto stop;
+ 			/* Reset due to checkpoint */
+ 			sec_freed = 0;
++			checkpointed = true;
+ 		}
+ 	}
+ 
+@@ -2137,6 +2139,31 @@ int f2fs_gc(struct f2fs_sb_info *sbi, struct f2fs_gc_control *gc_control)
+ 			f2fs_unpin_all_sections(sbi, false);
+ 			goto retry;
+ 		}
++		/*
++		 * If no collectable dirty segment is available for FG_GC while
++		 * dirty checkpointable metadata blocks are holding up free
++		 * sections, write a checkpoint to flush them and reclaim or
++		 * dirty obsolete segments before giving up.
++		 */
++		if (ret == -ENODATA && gc_type == FG_GC &&
++		    segno == NULL_SEGNO &&
++		    !is_sbi_flag_set(sbi, SBI_CP_DISABLED) &&
++		    !checkpointed &&
++		    has_not_enough_free_secs_for_cp(sbi)) {
++			stat_inc_cp_call_count(sbi, TOTAL_CALL);
++			ret = f2fs_write_checkpoint(sbi, &cpc);
++			if (ret)
++				goto stop;
++			/* Reset due to checkpoint */
++			sec_freed = 0;
++			checkpointed = true;
++			if (has_enough_free_secs(sbi, 0, 0) &&
++			    !gc_control->err_gc_skipped &&
++			    (gc_control->no_bg_gc ||
++			     total_sec_freed >= gc_control->nr_free_secs))
++				goto stop;
++			goto go_gc_more;
++		}
+ 		goto stop;
+ 	}
+ 
+@@ -2146,6 +2173,9 @@ int f2fs_gc(struct f2fs_sb_info *sbi, struct f2fs_gc_control *gc_control)
+ 	if (seg_freed < 0)
+ 		goto stop;
+ 
++	if (seg_freed)
++		checkpointed = false;
++
+ 	total_freed += seg_freed;
+ 
+ 	if (seg_freed == f2fs_usable_segs_in_sec(sbi)) {
+@@ -2192,6 +2222,7 @@ int f2fs_gc(struct f2fs_sb_info *sbi, struct f2fs_gc_control *gc_control)
+ 			goto stop;
+ 		/* Reset due to checkpoint */
+ 		sec_freed = 0;
++		checkpointed = true;
+ 	}
+ go_gc_more:
+ 	segno = NULL_SEGNO;
+diff --git a/fs/f2fs/segment.h b/fs/f2fs/segment.h
+index 47335a47d9ba..7b0af9cf6552 100644
+--- a/fs/f2fs/segment.h
++++ b/fs/f2fs/segment.h
+@@ -665,7 +665,8 @@ static inline void get_additional_blocks_required(struct f2fs_sb_info *sbi,
+  * needs to account dirty data as well in lfs mode when checkpoint
+  * is disabled.
+  */
+-static inline int __get_secs_required(struct f2fs_sb_info *sbi)
++static inline unsigned int __get_secs_required_blocks(struct f2fs_sb_info *sbi,
++						      bool include_data)
+ {
+ 	unsigned int total_node_blocks = get_nr_caches(sbi, F2FS_DIRTY_NODES) +
+ 					get_nr_caches(sbi, F2FS_DIRTY_DENTS) +
+@@ -674,7 +675,7 @@ static inline int __get_secs_required(struct f2fs_sb_info *sbi)
+ 	unsigned int total_data_blocks = 0;
+ 	bool separate_dent = true;
+ 
+-	if (f2fs_lfs_mode(sbi))
++	if (include_data)
+ 		total_data_blocks = get_nr_caches(sbi, F2FS_DIRTY_DATA);
+ 
+ 	/*
+@@ -696,6 +697,25 @@ static inline int __get_secs_required(struct f2fs_sb_info *sbi)
+ 			DIV_ROUND_UP(total_data_blocks, CAP_BLKS_PER_SEC(sbi));
+ }
+ 
++static inline int __get_secs_required(struct f2fs_sb_info *sbi)
++{
++	return __get_secs_required_blocks(sbi, f2fs_lfs_mode(sbi));
++}
++
++static inline bool has_not_enough_free_secs_for_cp(struct f2fs_sb_info *sbi)
++{
++	unsigned int cp_secs;
++
++	if (unlikely(is_sbi_flag_set(sbi, SBI_POR_DOING)))
++		return false;
++
++	cp_secs = __get_secs_required_blocks(sbi, false);
++	if (!cp_secs)
++		return false;
++
++	return free_sections(sbi) < reserved_sections(sbi) + cp_secs;
++}
++
+ static inline bool has_not_enough_free_secs(struct f2fs_sb_info *sbi,
+ 					int freed, int needed)
+ {
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d%40jamessawyer.co.uk
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
