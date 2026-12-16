@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419820;
-	b=REpKO/3KhLe8Sw3fy7CNclpqcm4n3eMT/GTSqyd94hKxmVOwoYyKgM7cP5NsovXKFCRb
-	 iLzm9Y09/QrLwR5hr1k5QgTQCWHWNyFljIYgzMB74P7cd3sq8IL9qkKa9CIiEfxYJIetE
-	 bs43xh67TPgx36zTwf1eOHgsHUm6wYgC1OHbV2zn0bC8LCOyhpHXzFx8MV/vpYtEYPwq4
-	 kxFKrxqpSNz+Hj+wDjOrKT1Tc1TUy8AxyJs/v1GRgNJwxtLTn3scfqcIt54MOBDhVuebU
-	 zsT842WeQeHYW8sUIcDVzj5kqQn/aAnrhX+XlLOXuShPZGIu8NYc8k3UCJBqZZKpVXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419820;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZCYBuo9dfKD9FKTTmsDOgDa5NmMqpHQYnSVGfFvhsEw=;
-	b=GT7hrnzl8tu+sEI2psvtSpF3mQuAh/eseqYIpxuafKcV1Kqvh6H1lTHoMfh1qjwTr9Ag
-	 PzYYZlS3441o6L9fOl7DmfWR40SpA0G1dIlc5tfFuT4sLAWPM6tuHeVr2h+mAgTm5cgQ/
-	 lU6efTyg6RIvXqFIWv/+sIdnAaC3oze3U8rlCbcEfh3w90C+3lKiwkzT2r0uDCPmvlXtQ
-	 DLr+czHD3uj51wP0vjx9sNAECvCpRp7sb+oSRnVBgsqbpHigeh+G//5vHBrddcEn7f9Rb
-	 AUhySF34PxtRGOek1PZm2Qs+EB7Ncf1RyOmeDyQl/ga5Yj+aQbCrVgI/s6roxiGEpng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="yYtH/kfS";
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797419953;
+	b=QHokSHd3uZYCeDMr285YBHFuB8rl348AvxS6BK6dNnY8+qdRkxA6Fecyv1AAgJ1aIX08
+	 /u27t0Ap3LSNPz4ytXz1RrTtLEJzOexWByvR4zwz8k++f5XBS80znhajUNqBamzQll1JC
+	 Xz6jgpRm5r8Z8kwQey8Hm7rvU9DPbOZBmDa0oMFIXir0aBJkwLwQlTql/fV4qqDcK3vp9
+	 Z1tnCdVj2tzbuNqWIG895Anj5DS7GvguLIzDl8GkAyTbZ5UhbML+JPOURVfSddX8hJuBO
+	 vn4Z5uvmvlfG+0zKkWaB5GPvlILaFTLFr0H92100q9UbHwkeLb92CaWYHwMTZYN8KIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419953;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=apclZP1dPqTSs3Xf8qP0754Glk0RaxhhimDxWG7J6Qg=;
+	b=q4roREhhx5Y5ODI8Bw+FUyjLSPXtlpIE2QIYp5zevVhraamk9PhhvIBGJ12RDJSt82lj
+	 i7iBWx4BcLTZOc5NnVGJKcppReGcEtIWQTmwhi8pWthGe1gMwSU/iOoizOA8YdYOJi9aR
+	 Rfxb2Zb8F8Av5B60MlUW2TD5dZfNY+VSjEU4XMJfYuMij0pMDB1aaZNQ+m1JjGHe1d41X
+	 Fomcoj9tOBt1dHAQnFXKq6H90/jEfxsGlCpP8p9seitCAXSa/IoCm2r1AKY+xP2LQOLUX
+	 cgI+2Bc/czadHz28UyKjMldMklgKaxX5C/gJmC+znQDepWdGC2yP9VPMVYh7uaGDNuw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FBJaTztV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.0
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010000.outbound.protection.outlook.com [52.101.46.0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F3A606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:17:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F3A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1036606A31D;
+	Wed, 16 Dec 2026 11:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1036606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yYtH/kfS
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so18485575e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:17:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797419819; x=1798024619; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZCYBuo9dfKD9FKTTmsDOgDa5NmMqpHQYnSVGfFvhsEw=;
-        b=yYtH/kfS9vNVgT6yqJpoHG5CjAqM7X7SH4zca9RUz2JgKiAd+zBTQe2C7zirwQGvio
-         UC7hYo7Fp6Zqhw1XBQ+Wmy42400m+tfpEsiRBxv//avDveMyAvcp+v0PiSMPMP4BGePf
-         hPRARBKg7pEwqXR/Np++fMAuJZ/MVsJkVXbYnRQJWCd7ByG1PxMwf9CfEQObyu4TPPih
-         JYRGICY7G7hopFvqPnwMewK/L/bjSZiAxCpqOsPww1fVlpHh0Jg5a9zRNiKCAWagDhRL
-         jK0NYFpTy2UlEw9r1f1JYwYf8QPikk30Fvpz6fOPwqVM4KbDKXH/UQEAJlmumwtOVoxP
-         IoYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419819; x=1798024619;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZCYBuo9dfKD9FKTTmsDOgDa5NmMqpHQYnSVGfFvhsEw=;
-        b=V7DBoCCt3/9gM7yVMsmmO5NsC3RDblZio42CQ38hd+SCp+ATfuQV5NKCBawaaJL0Nx
-         S0TPPmprYxLWDbYBOsW9dHGGf1SjBXyI6sTqEFE7mWtFulYOcUNm+tttRjvqb/zThL3Y
-         cCCYqz/AX47dhZWOgNHhlly+uaeS+POpZ/wTpqJZ+w3WwQ+CjpC6JxSKIKOdeAF6x4Ez
-         xjxp7uQOKTq4V/xQ3I/okrkm0gBS6e4QyAzut+MR4oo+SUoVKEkwFIb2FyxC2jSb6+jU
-         WIhvgA2RQ/tRz3RiHF/JUTZ7aDhAE3zxZrSkXwmF4b1/3brvkTZSsDw2nHZet5JHIgOi
-         HyVw==
-X-Forwarded-Encrypted: i=1; AL+hErHJpWPKTTK9nh2vY39x34iErU8MRX2u0eLuL4WVRxof1RgYBLYJZIUH8bKtJ0nz4RI6nnBITrZqo/rTXdA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSju8VQeN+rBV+6UWZ4snZA2KZK5iUCB3wBPMYAqih2EgqLZTY
-	2OqnY00/OTygUoUv7YyVy7fO6EiqGP0u6020seDSfsZQziVG22mQV0C4xNSWbiJpA5U=
-X-Gm-Gg: AZFdTZdhRUrFWeT8yuIvrPfGBlleZgy2yp2pWVsEt35viLiU8OOROEXCEns1BhPh0Lo
-	ER7qg+fHWOcw/tKRMMpkSAKyaGolvR9ZfLheX2xF8uxui78zK6zimwOh+MNvG0p5vaeV7sA5Vnj
-	Ah+LGmG6xpROkUCZSpKbN9x2nG/sXtakgNR41e3DgsYqugBUSkWY4q10CQWjnQDmgB7IVopUDcV
-	F5BRP/JNirrVu0hAvZlHQ2Rc+EOd/i5rhBLD/CqTVVzrmxGYXNOZ1azIKRot8mPz/AhKmx90hct
-	93RfBGL5vHTHTCL2SgFh6wf/sRd+Le2KULZ0EM2Eo1jRaCUY+iqvls6mVhBHV6s1IGJiO6DxCvO
-	eSsmkduN149SVBOwCH5wZ4iiySw8YNdDT67r9KSM4CukMxPWKki79YrlNji+Ath/KHASqKJO3Zj
-	uXedvvGAVXchdVJd7hN37T76ZP67HLScsX5IPwpwPA1u285acXkbXvsijftnLRaX48zO+a4jnR7
-	F4usCPfAKwYZM8ftYF+6llxODlknRlvVaD152kFlkSVuVINe0q8dPRn3dAhiTg+aqVrcMBjGUtL
-	Lbeui+bNeFwlrycGuzBt6QZQwLbQf6JOQJf+uUPBu0UR1dRibfBY6XLGGGwQ
-X-Received: by 2002:a05:600c:628c:b0:4bb:aa4f:c01d with SMTP id 5b1f17b1804b1-4bd9348e6b8mr36546535e9.1.1797419818630;
-        Wed, 16 Dec 2026 03:16:58 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm108700965e9.4.2026.12.16.03.16.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:16:58 -0800 (PST)
-Message-ID: <5cd93d0d-4d3f-4ece-be36-63a83aa4883c@linaro.org>
-Date: Wed, 16 Dec 2026 13:16:54 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FBJaTztV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dARJhE6gnK+P7sCrMRQE9dUdPv/LAZRpO2/I8q2BmmpkBPmcblG/UNv4gLfGksBz2yJ4ZDuszYq1gAsGO9khO8V+QLHJnyK4F/WTExZUXfhunDrLhSLVbVWD0ftlbyttpvHw4xFhmVNZudCCeIiNh52oUBgQWBxtr3G0pkAgykzy67fPgKhA2ldg861cNdU7vZ+lIsGrXTVm7R9dkrguDYwsmCv+PDYwM50rQYHkMW8y5h3k7pOLz3QHRbOcuHUGXxs7cDDmp5cySKRah4Xgm27vDqHNaKHBCtbzcLUH1c0rdYXUnabc3hvvK7emncpgQBWCPNvJGBEfRtRO471tlQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=apclZP1dPqTSs3Xf8qP0754Glk0RaxhhimDxWG7J6Qg=;
+ b=fzR9my6WkP/AKQxb40WJCyF+3L07aZK3eFzylo5x0TM6AilidAozPqlEkXhS+u7Nw7IswOMvbsFKOiK07iN3qnpwJYutgAN4iqEDmdlixaTmCNmuSXG9wiM7z31iEzO3MKCOX7pxWE3C1U0/gqptouunLI+/GrtasDguPOuWEl6xABCCODcULOxhDf1iWGu+l5E/7FTvcAY5Rx2TW5ZLRffP2qK1gler2PtwZUlcOwm0Rt1qpG3Oxk+FCMB5zXCa+de2p32hKGNq+LLvlpBlJAQeqOf5Kxs368EGFxuBqvVaWDNbpFnJUtaaXB5aa9zrPHD5WgOpdLTEXT9QCexFvg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=apclZP1dPqTSs3Xf8qP0754Glk0RaxhhimDxWG7J6Qg=;
+ b=FBJaTztVBz6BHYv0E5EIqNA3yDUloTmua6mdtweZ+UnSeHW4ChM4bCUtXUnc/Qpy9ly09HHMKzi+t2/aPNGSHvf2lYQn/F8jPnPX0j1VLxSRniLX5zTh7VO6XNCdIXSe59LiWydhbtBJC9Liph1uvzwDWwAJtGOF8QkEEB4ewgY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SN7PR12MB6837.namprd12.prod.outlook.com (2603:10b6:806:267::10)
+ by CH9PR12MB822637.namprd12.prod.outlook.com (2603:10b6:610:310::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 11:19:07 +0000
+Received: from SN7PR12MB6837.namprd12.prod.outlook.com
+ ([fe80::42e1:d1c1:d50d:b2d0]) by SN7PR12MB6837.namprd12.prod.outlook.com
+ ([fe80::42e1:d1c1:d50d:b2d0%6]) with mapi id 15.21.0688.018; Wed, 16 Dec 2026
+ 11:19:07 +0000
+Date: Wed, 16 Dec 2026 11:18:54 +0000
+From: Ankit Soni <Ankit.Soni@amd.com>
+To: Samiullah Khawaja <skhawaja@google.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	David Woodhouse <dwmw2@infradead.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, 
+	Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Pranjal Shrivastava <praan@google.com>, 
+	Vipin Sharma <vipinsh@google.com>, Nicolin Chen <nicolinc@nvidia.com>, 
+	John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v9 13/18] iommu: Restore and reattach preserved domains
+ to devices
+Message-ID: <gcvvsh6pecwxrtreg7aohbm5dvryrpceepsh5eo6oggu5gusau@67fcmkaslplr>
+References: <20261214011648.1324877-1-skhawaja@google.com>
+ <20261214011648.1324877-14-skhawaja@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214011648.1324877-14-skhawaja@google.com>
+X-ClientProxiedBy: MA5P287CA0141.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d2::6) To SN7PR12MB6837.namprd12.prod.outlook.com
+ (2603:10b6:806:267::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,57 +104,579 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/7] thermal/drivers/samsung: acpm-tmu: add
- .get_trend()
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-4-46402d9fa4d8@linaro.org>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-4-46402d9fa4d8@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR12MB6837:EE_|CH9PR12MB822637:EE_
+X-MS-Office365-Filtering-Correlation-Id: f746af24-abbe-4cda-179a-08df5b66666a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|7416014|11063799006|56012099006|4143699003|261009223027099003|261009221227099003|261009221727099003|261009223327099003|6133799003|261009220027099003|18002099003|22082099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003|261021135927099003|261022113327099003|261026140227099003|261021123027099003|261102130727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	p22X1hjds1huNM/+qm+DtA1L1PY/DRWi6cg2ezx5SvUG0tpRuSDeaXh6ky1gdCrhB2v+uZtrQInn/hiaRfRlYjp65MQGnHGgoLNtqIaZ4HmkOzniBvJPoiUPjSHNKtpk/6iG+NSnNsn+csqAZxgvcjYyraoP46QkD8zn4C8qybM1wjhlL+gQn+GP0+WOjxDc4zzGgt/Rg1VsOfxL8DIav6wsG9s//DdmW6a2NMSnmvJzJUMU66yfOl+RtjXNN8EtPiS4gEmnwL4Ywq1W4uw49+uV7/Qj2d76r73rzJDQvQt1Qrz6JcyPYpJSRvjxDvgRUFoVezX/TAOkhjYVgLpCww/IsQVdtGta+n1uU845QuZ81djT2Bg7+WVrO+iMsShLbIg8ZkqKgRlxjWjny5ExqoPjgpv9bmU1yN+XHpB+wq+JGq9Nl8zMba3AOvwNxq8VIzQ2hM3s3VSoEkX+Hdu0SDkI7iOtqCdkIb7JPujEY+QJ1EJGBec+MLeKt1OfKmFhFLWUPIEkP6KLlG4iWBSHtoW7dChcVv6cKoSoJY3PCopN05oR4TF7wP4IFWDjWwkeFCxfdHjnL6Ba++JIgtjNwJ79W+YpqzOx/zxn26NQAkrrQ3ALF1X2Jz7mI5FTKG22POt8TBd4caNOO91Za7Htwr1w03pdFLaUf+ijmZPVY5g=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB6837.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(7416014)(11063799006)(56012099006)(4143699003)(261009223027099003)(261009221227099003)(261009221727099003)(261009223327099003)(6133799003)(261009220027099003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003)(261021135927099003)(261022113327099003)(261026140227099003)(261021123027099003)(261102130727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?qUL1UIAtskVdd6+lGZbcyBjq92BA0TKwJ740s9VY/sWeoMMR246+aSefg/Uj?=
+ =?us-ascii?Q?+2d8V8i/g6zWq8GOMc4hKphmqHVvwE4jIBz4S0lccwbNAKO/ydaFFAxq8AvY?=
+ =?us-ascii?Q?U1WYBq36e3MI9VK+iFxAWrfNrclAIb0YVbAdoKn5O1eoWnptM8PlXeptOAku?=
+ =?us-ascii?Q?ksggMI6AAxcwUaCfWRJeFbK28AjQ5WOGZ+eQdjfA6UCWPyO+IuN1JVMO//aK?=
+ =?us-ascii?Q?yZPtklk/XI9k0LKPJjS3c2+qone7C/iBba5HYDfPzBV/e7CxDbaz+2CtCBLc?=
+ =?us-ascii?Q?kXOol1cRAmZCZ2wOfyehlMtEy9xTy/QYhKLZAGhmHSQsas9tKJEniURtcfWM?=
+ =?us-ascii?Q?iDAcPJr1tW/oa0UrSOcb0jMv8Vbh0587r4MUbC6PvzaJSrVsJoQAP8XT4i+q?=
+ =?us-ascii?Q?JwLuh9OA8sWSn5bFyTn1Bdcj26gqdxytOMV7YRwIq1WG3qUGraEuP4fyim3A?=
+ =?us-ascii?Q?E7GSirZSjHFcds2XnIb8OpP0oKIcoIYQmZgNR6h+4ty1H1JOmVLHK8QWfFbv?=
+ =?us-ascii?Q?pdolRd7LemMWPxLqaHxdDDP/kOQZu8Mp6++dEwki/UXgvT9dMfOxnxMPnGki?=
+ =?us-ascii?Q?8mvhhgH7WB37gRIAac9nRlOaz7qfs1xalWyY2LCiqT9umfeNI6fIIjnymCGj?=
+ =?us-ascii?Q?Y0M8ATo4IghQr3zi+CzW4MLI7s6DSeTcuV0vD3M3p65uveCAS3+ZT6VWpRWN?=
+ =?us-ascii?Q?ldGwBOwwiy2aQHD4wyMNgtgacOVpTaMruifOhzArqqL9llh7fXhwPM43/u7E?=
+ =?us-ascii?Q?r/BQnUNjsBuqIdUFj7HLrotzwDD6DzSiGHsQNfw+Vn6AhTKlpXLStgdETMxE?=
+ =?us-ascii?Q?ZsHmA9ykp+qpkJzi4vwTLLs/LO9CTTsU07B5OkebHorCfyVt+Zk/XtQjPDVc?=
+ =?us-ascii?Q?VRC+MX37dhDwpuIDV80BjHzSR9BUpSFyQ0CnH3u8pAElAIn3uqNKDD166w+N?=
+ =?us-ascii?Q?cvfB4lVphqDjff/0eeobPIy6E3GcrMxY+R7WcYJLtSy5n/GZ9NV8030T65AD?=
+ =?us-ascii?Q?qNhbFx87N0PxzVDrg36QCthOreusT6TNIwmbBT3q18JsVTrwZe5TfZpEg/cg?=
+ =?us-ascii?Q?WFIIcNK4VY2tTg8rSf4wMMf7waH809d432ujZrBemzaDgO4v4RsfgOGVtjTW?=
+ =?us-ascii?Q?W6MMX5ZZnINfhsou3PFUf6qs6o9qkcrwZjsSKPSCP2fQMJorblCEW1WfMTC+?=
+ =?us-ascii?Q?8Ng0+/kivwOwLmJ3oGYD51kON1FvdO5REOwk7qe+RhIea4MuJGlih333AyLW?=
+ =?us-ascii?Q?pcvvQBNjlUSOp8dsiVGAhvr/MsCOOUBmM3O2PkmrZiu2j5mzHTR1RtCGWjBQ?=
+ =?us-ascii?Q?jzRbeVQurGYWs5otOyEyzj3Q+BLZHbtgGcQltP07QzeIa0rxDDul1k14epue?=
+ =?us-ascii?Q?EJFz1354bTxiM8kIgB90UBmaPXb9B1h2cw6mLeXFU0ymRn3VRjhlkAg0+f21?=
+ =?us-ascii?Q?Gla+l+pj1n2voQoFm7zZ9VJeVCaed3cB/NAlzr5+OViMh1h3Lr3B/BKF3v8t?=
+ =?us-ascii?Q?Ubn76EisemV0VE0nfNxDqymGGR7xV/W6Vu8bcEqrjx4qTlAYpzZdW5ynYGKI?=
+ =?us-ascii?Q?BMieaDSC9jbuQRz/b5zJPXkhaGtMxmthnXpWXXYFIQg3MYlnIMkPVexDLN5f?=
+ =?us-ascii?Q?FS1v6UhnrssPiVWbbTRSd1mglnOqHJE7/1JR7uOyj8KRwlUfN3zY41NM2IGZ?=
+ =?us-ascii?Q?lWl7X2deHqtMlFgyuOChTZi/OdR7wEIJOD0xWSx0WBLHAx9K?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f746af24-abbe-4cda-179a-08df5b66666a
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB6837.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:19:07.6319
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xE0EfnhLvm+fFh1+uE0EnBBErpzXpOPPkOqHyb+hg3nn2wYihsO63vg7ssy88HY2o6+5BlSibqspyx0FWaFeoA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR12MB822637
 
-
-> +	bool enabled;
-
-nit: unrelated change
-
->  struct acpm_tmu_priv {
-> @@ -230,6 +231,30 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
->  		return ret;
+On Mon, Dec 14, 2026 at 01:16:43AM +0000, Samiullah Khawaja wrote:
+> During default domain setup, restore the preserved domains by restoring
+> the page tables using restore() iommupt op. Associated the restored
+> domain with the iommu group of the preserved device, and reattach the
+> domain to the device.
+> 
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> ---
+>  drivers/iommu/iommu.c            | 181 ++++++++++++++++++++++++++++---
+>  drivers/iommu/liveupdate.c       | 116 ++++++++++++++++++++
+>  include/linux/iommu-liveupdate.h |  19 ++++
+>  3 files changed, 303 insertions(+), 13 deletions(-)
+> 
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b1c9fe854ac9..76d677221d7e 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -163,6 +163,8 @@ static void __iommu_group_set_domain_nofail(struct iommu_group *group,
+>  		group, new_domain, IOMMU_SET_DOMAIN_MUST_SUCCEED));
+>  }
 >  
->  	*temp = acpm_temp * MILLIDEGREE_PER_DEGREE;
-> +	sensor->temp = *temp;
+> +static int __iommu_group_alloc_blocking_domain(struct iommu_group *group);
 > +
+>  static int iommu_setup_default_domain(struct iommu_group *group,
+>  				      int target_type);
+>  static int iommu_create_device_direct_mappings(struct iommu_domain *domain,
+> @@ -513,6 +515,10 @@ static int iommu_init_device(struct device *dev)
+>  		goto err_free;
+>  	}
+>  
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	iommu_init_device_restored_data(dev);
+> +#endif
+> +
+>  	iommu_dev = ops->probe_device(dev);
+>  	if (IS_ERR(iommu_dev)) {
+>  		ret = PTR_ERR(iommu_dev);
+> @@ -577,7 +583,8 @@ static void iommu_deinit_device(struct device *dev)
+>  	 * Regardless, if a delayed attach never occurred, then the release
+>  	 * should still avoid touching any hardware configuration either.
+>  	 */
+> -	if (!dev->iommu->attach_deferred && ops->release_domain) {
+> +	if (!dev->iommu->attach_deferred && ops->release_domain &&
+> +	    !dev_iommu_restored_state(dev)) {
+>  		struct iommu_domain *release_domain = ops->release_domain;
+>  
+>  		/*
+> @@ -635,11 +642,39 @@ static bool iommu_group_liveupdate_reserved(struct iommu_group *group)
+>  	lockdep_assert_held(&group->mutex);
+>  	return group->liveupdate_reserved;
+>  }
+> +
+> +static int __iommu_group_reserve_liveupdate(struct iommu_group *group)
+> +{
+> +	lockdep_assert_held(&group->mutex);
+> +	if (group->liveupdate_reserved)
+> +		return -EBUSY;
+> +
+> +	if (!list_is_singular(&group->devices))
+> +		return -EOPNOTSUPP;
+> +
+> +	group->liveupdate_reserved = true;
 > +	return 0;
 > +}
 > +
-> +static int acpm_tmu_get_trend(struct thermal_zone_device *tz,
-> +			      const struct thermal_trip *trip,
-> +			      enum thermal_trend *trend)
+> +static void __iommu_group_unreserve_liveupdate(struct iommu_group *group)
 > +{
-> +	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
+> +	lockdep_assert_held(&group->mutex);
+> +	group->liveupdate_reserved = false;
+> +}
+>  #else
+>  static inline bool iommu_group_liveupdate_reserved(struct iommu_group *group)
+>  {
+>  	return false;
+>  }
 > +
-> +	if (sensor->temp == THERMAL_TEMP_INVALID)
-> +		return -EINVAL;
-nit: the THERMAL_TEMP_INVALID check can't trigger, since step_wise only
-runs after a successful .get_temp() in the same tz->lock section. Fine
-to keep as a guard.
+> +static inline int __iommu_group_reserve_liveupdate(struct iommu_group *group)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void __iommu_group_unreserve_liveupdate(struct iommu_group *group)
+> +{
+> +}
+>  #endif
+>  
+>  static int __iommu_probe_device(struct device *dev, struct list_head *group_list)
+> @@ -679,6 +714,16 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+>  		goto err_put_group;
+>  	}
+>  
+> +	/*
+> +	 * A restored device keeps doing DMA through its preserved translation,
+> +	 * so it can't join an existing group: attaching the group's domain would
+> +	 * replace that translation, and failing the probe would leave it without
+> +	 * a group, so any driver could bind to it.
+> +	 */
+> +	if (dev_iommu_restored_state(dev) && group->default_domain)
+> +		panic("%s: restored device added to a group in use\n",
+> +		      dev_name(dev));
+> +
+>  	if (iommu_group_liveupdate_reserved(group)) {
+>  		ret = -EBUSY;
+>  		goto err_free_gdev;
+> @@ -723,6 +768,9 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+>  err_free_gdev:
+>  	__iommu_group_free_device(group, gdev);
+>  err_put_group:
+> +	/* Without a group, any driver could bind to a restored device */
+> +	if (dev_iommu_restored_state(dev))
+> +		panic("%s: failed to probe restored device\n", dev_name(dev));
 
-Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+Hi,
+
+If iommu_init_device() fails after the restored state is looked up, it
+frees dev->iommu and returns early, so this panic is not reached. But a
+later failure, such as -ENOMEM from iommu_group_alloc_device(), does
+reach it.
+
+At boot, the intel driver still catches this. But if the device is
+removed and rescanned before userspace takes it over, a failed re-probe
+seems to leave the restored device without a group.
+
+If above case holds, then same check in the iommu_init_device() error path 
+would cover it:
+
+err_module_put:
+	if (dev_iommu_restored_state(dev))
+		panic("%s: failed to probe restored device\n", dev_name(dev));
+	module_put(ops->owner);
+
+-Ankit
+
+>  	iommu_deinit_device(dev);
+>  	mutex_unlock(&group->mutex);
+>  	iommu_group_put(group);
+> @@ -748,6 +796,25 @@ int iommu_probe_device(struct device *dev)
+>  	return 0;
+>  }
+>  
+> +static void __iommu_group_remove_restored_device(struct iommu_group *group,
+> +						 struct device *dev)
+> +{
+> +	struct iommu_device_ser *device_ser;
+> +
+> +	lockdep_assert_held(&group->mutex);
+> +	device_ser = dev_iommu_restored_state(dev);
+> +	if (!device_ser)
+> +		return;
+> +
+> +	__iommu_group_unreserve_liveupdate(group);
+> +
+> +	if (!group->owner_cnt || group->owner != device_ser)
+> +		return;
+> +
+> +	group->owner_cnt = 0;
+> +	group->owner = NULL;
+> +}
+> +
+>  static void __iommu_group_free_device(struct iommu_group *group,
+>  				      struct group_device *grp_dev)
+>  {
+> @@ -759,13 +826,16 @@ static void __iommu_group_free_device(struct iommu_group *group,
+>  	trace_remove_device_from_group(group->id, dev);
+>  
+>  	/*
+> -	 * If the group has become empty then ownership must have been
+> -	 * released, and the current domain must be set back to NULL or
+> -	 * the default domain.
+> +	 * If the group has become empty then ownership must have been released,
+> +	 * and the current domain must be set back to NULL or the default
+> +	 * domain. A restored domain remains attached to the restored device on
+> +	 * removal.
+>  	 */
+>  	if (list_empty(&group->devices))
+>  		WARN_ON(group->owner_cnt ||
+> -			group->domain != group->default_domain);
+> +			(group->domain &&
+> +			 group->domain != group->default_domain &&
+> +			 !iommu_domain_restored_state(group->domain)));
+>  
+>  	kfree(grp_dev->name);
+>  	kfree(grp_dev);
+> @@ -778,6 +848,7 @@ static void __iommu_group_remove_device(struct device *dev)
+>  	struct group_device *device;
+>  
+>  	mutex_lock(&group->mutex);
+> +	__iommu_group_remove_restored_device(group, dev);
+>  	for_each_group_device(group, device) {
+>  		if (device->dev != dev)
+>  			continue;
+> @@ -3201,6 +3272,66 @@ int iommu_fwspec_add_ids(struct device *dev, const u32 *ids, int num_ids)
+>  }
+>  EXPORT_SYMBOL_GPL(iommu_fwspec_add_ids);
+>  
+> +static struct device *__iommu_group_restored_device(struct iommu_group *group)
+> +{
+> +	struct group_device *gdev;
+> +
+> +	for_each_group_device(group, gdev) {
+> +		if (dev_is_pci(gdev->dev) && dev_iommu_restored_state(gdev->dev))
+> +			return gdev->dev;
+> +	}
+> +
+> +	return NULL;
+> +}
+> +
+> +static int __iommu_device_restore_domain(struct device *dev)
+> +{
+> +	struct iommu_group *group = dev->iommu_group;
+> +	struct iommu_device_ser *device_ser;
+> +	struct iommu_domain *domain;
+> +	int ret;
+> +
+> +	lockdep_assert_held(&group->mutex);
+> +	if (group->domain)
+> +		return -EBUSY;
+> +
+> +	device_ser = dev_iommu_restored_state(dev);
+> +	if (!device_ser)
+> +		return -ENOENT;
+> +
+> +	/*
+> +	 * Ownership of groups with preserved devices is set during boot. These
+> +	 * will be reclaimed later by the entity (iommufd) that preserved them.
+> +	 * Claim ownership first so that even if the domain restoration fails,
+> +	 * no driver can bind to the device using default_domain.
+> +	 */
+> +	WARN_ON(group->owner);
+> +	group->owner = device_ser;
+> +	group->owner_cnt = 1;
+> +
+> +	/* A restored device must be the only device in its group */
+> +	ret = __iommu_group_reserve_liveupdate(group);
+> +	if (ret)
+> +		panic("%s: restored device shares its IOMMU group\n",
+> +		      dev_name(dev));
+> +
+> +	ret = __iommu_group_alloc_blocking_domain(group);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * If attaching the restored domain fails below, the domain is not
+> +	 * leaked; it remains cached in domain_ser->restored_domain and will be
+> +	 * reused if the device is rescanned.
+> +	 */
+> +	domain = iommu_restore_domain(dev, device_ser);
+> +	if (IS_ERR(domain))
+> +		return PTR_ERR(domain);
+> +
+> +	/* The restored domain is attached with the restored device. */
+> +	return __iommu_group_set_domain(group, domain);
+> +}
+> +
+>  /**
+>   * iommu_setup_default_domain - Set the default_domain for the group
+>   * @group: Group to change
+> @@ -3217,9 +3348,10 @@ static int iommu_setup_default_domain(struct iommu_group *group,
+>  	struct iommu_domain *old_dom = group->default_domain;
+>  	struct group_device *gdev;
+>  	struct iommu_domain *dom;
+> +	struct device *dev;
+>  	bool direct_failed;
+>  	int req_type;
+> -	int ret;
+> +	int ret = 0;
+>  
+>  	lockdep_assert_held(&group->mutex);
+>  
+> @@ -3259,6 +3391,18 @@ static int iommu_setup_default_domain(struct iommu_group *group,
+>  
+>  	/* We must set default_domain early for __iommu_device_set_domain */
+>  	group->default_domain = dom;
+> +
+> +	/*
+> +	 * Preserved devices need to be attached to the restored domain. If the
+> +	 * restore fails, the group stays owned, so the default_domain is never
+> +	 * attached or used.
+> +	 */
+> +	dev = __iommu_group_restored_device(group);
+> +	if (dev) {
+> +		WARN_ON(__iommu_device_restore_domain(dev));
+> +		goto out_free_old;
+> +	}
+> +
+>  	if (!group->domain) {
+>  		/*
+>  		 * Drivers are not allowed to fail the first domain attach.
+> @@ -3629,14 +3773,10 @@ int iommu_group_reserve_liveupdate(struct iommu_group *group,
+>  	if (!group->owner_cnt || group->domain != domain)
+>  		return -EINVAL;
+>  
+> -	if (group->liveupdate_reserved || group->recovery_cnt)
+> +	if (group->recovery_cnt)
+>  		return -EBUSY;
+>  
+> -	if (!list_is_singular(&group->devices))
+> -		return -EOPNOTSUPP;
+> -
+> -	group->liveupdate_reserved = true;
+> -	return 0;
+> +	return __iommu_group_reserve_liveupdate(group);
+>  }
+>  
+>  /**
+> @@ -3646,7 +3786,7 @@ int iommu_group_reserve_liveupdate(struct iommu_group *group,
+>  void iommu_group_unreserve_liveupdate(struct iommu_group *group)
+>  {
+>  	guard(mutex)(&group->mutex);
+> -	group->liveupdate_reserved = false;
+> +	__iommu_group_unreserve_liveupdate(group);
+>  }
+>  #endif
+>  
+> @@ -4189,6 +4329,18 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+>  
+>  	guard(mutex)(&group->mutex);
+>  
+> +	/*
+> +	 * A restored device keeps its preserved translation across the reset.
+> +	 * ATS is never enabled on a preserved device, so there is no device
+> +	 * TLB to protect, and the restored state doesn't change while the
+> +	 * device is present, so pci_dev_reset_iommu_done() skips it as well.
+> +	 *
+> +	 * This is checked under the group mutex because the state of a
+> +	 * preserved device is only freed after its group is unreserved.
+> +	 */
+> +	if (dev_iommu_restored_state(&pdev->dev))
+> +		return 0;
+> +
+>  	/* A preserved device must keep its translation until the kexec */
+>  	if (iommu_group_liveupdate_reserved(group))
+>  		return -EBUSY;
+> @@ -4304,6 +4456,9 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+>  
+>  	guard(mutex)(&group->mutex);
+>  
+> +	if (dev_iommu_restored_state(&pdev->dev))
+> +		return;
+> +
+>  	gdev = __dev_to_gdev(&pdev->dev);
+>  	if (WARN_ON(!gdev))
+>  		return;
+> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+> index 22a42f5abe96..df14c5ab7af6 100644
+> --- a/drivers/iommu/liveupdate.c
+> +++ b/drivers/iommu/liveupdate.c
+> @@ -680,3 +680,119 @@ void iommu_unpreserve_device(struct device *dev)
+>  		iommu_group_unreserve_liveupdate(dev->iommu_group);
+>  }
+>  EXPORT_SYMBOL_GPL(iommu_unpreserve_device);
+> +
+> +static inline bool match_device_ser(struct iommu_device_ser *match,
+> +				    struct pci_dev *pdev)
+> +{
+> +	return match->devid == pci_dev_id(pdev) && match->pci_domain_nr == pci_domain_nr(pdev->bus);
+> +}
+> +
+> +/**
+> + * iommu_init_device_restored_data() - Initialize restored state for device
+> + * @dev: Target device
+> + *
+> + * Looks up incoming Live Update state for @dev and attaches it to the device if
+> + * found.
+> + */
+> +void iommu_init_device_restored_data(struct device *dev)
+> +{
+> +	struct iommu_device_ser *device_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct kho_block_set_it it;
+> +	int ret;
+> +
+> +	if (!dev_is_pci(dev))
+> +		return;
+> +
+> +	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
+> +	if (ret)
+> +		return;
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
+> +		if (match_device_ser(device_ser, to_pci_dev(dev))) {
+> +			device_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
+> +			/*
+> +			 * The incoming FLB data is only freed when the live
+> +			 * update session finishes, which iommufd does not
+> +			 * allow, so device_ser stays valid.
+> +			 */
+> +			WRITE_ONCE(dev->iommu->device_ser, device_ser);
+> +			break;
+> +		}
+> +	}
+> +
+> +	mutex_unlock(&flb_obj->lock);
+> +	liveupdate_flb_put_incoming(&iommu_flb);
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_init_device_restored_data);
+> +
+> +/**
+> + * iommu_restore_domain() - Restore a preserved domain for a device
+> + * @dev: Target device
+> + * @ser: Serialized device state
+> + *
+> + * Restores or reuses a restored preserved domain for @dev from serialized state
+> + * @ser.
+> + *
+> + * Return: Restored iommu_domain pointer, or ERR_PTR.
+> + */
+> +struct iommu_domain *iommu_restore_domain(struct device *dev,
+> +					  struct iommu_device_ser *ser)
+> +{
+> +	struct iommu_domain_ser *domain_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct iommu_domain *domain;
+> +	struct pt_iommu *pt;
+> +	int ret;
+> +
+> +	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
+> +	if (ret)
+> +		return ERR_PTR(ret);
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +
+> +	/* Preserved device should have a preserved domain */
+> +	if (!ser->attachment.domain_phys) {
+> +		domain = ERR_PTR(-EINVAL);
+> +		goto out;
+> +	}
+> +
+> +	domain_ser = phys_to_virt(ser->attachment.domain_phys);
+> +	if (domain_ser->restored_domain) {
+> +		domain = domain_ser->restored_domain;
+> +		goto out;
+> +	}
+> +
+> +	domain_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
+> +	domain = iommu_paging_domain_alloc_flags(dev, IOMMU_ALLOC_LIVEUPDATE_RESTORE);
+> +	if (IS_ERR(domain))
+> +		goto out;
+> +
+> +	pt = iommupt_from_domain(domain);
+> +	if (!pt) {
+> +		iommu_domain_free(domain);
+> +		domain = ERR_PTR(-EOPNOTSUPP);
+> +		goto out;
+> +	}
+> +
+> +	ret = pt->ops->restore(pt, domain_ser);
+> +	if (ret) {
+> +		iommu_domain_free(domain);
+> +		domain = ERR_PTR(ret);
+> +		goto out;
+> +	}
+> +
+> +	WRITE_ONCE(domain->domain_ser, domain_ser);
+> +	/*
+> +	 * The incoming FLB data is only freed when the live update session
+> +	 * finishes, and iommufd does not allow its preserved files to finish,
+> +	 * so domain_ser and the cached restored domain stay valid.
+> +	 */
+> +	domain_ser->restored_domain = domain;
+> +
+> +out:
+> +	mutex_unlock(&flb_obj->lock);
+> +	liveupdate_flb_put_incoming(&iommu_flb);
+> +	return domain;
+> +}
+> diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
+> index e79c92245e9c..8b5ec686fa82 100644
+> --- a/include/linux/iommu-liveupdate.h
+> +++ b/include/linux/iommu-liveupdate.h
+> @@ -13,6 +13,12 @@
+>  #include <linux/liveupdate.h>
+>  #include <linux/kho/abi/iommu.h>
+>  
+> +/*
+> + * Internal domain_alloc_paging_flags() flag to allocate the restored domain of
+> + * a device preserved across live update.
+> + */
+> +#define IOMMU_ALLOC_LIVEUPDATE_RESTORE	(1U << 31)
+> +
+>  /**
+>   * typedef iommu_restored_device_iter_fn - Callback for iterating restored devices
+>   * @ser: Pointer to serialized device state
+> @@ -85,8 +91,11 @@ static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *d
+>  	return NULL;
+>  }
+>  
+> +struct iommu_domain *iommu_restore_domain(struct device *dev,
+> +					  struct iommu_device_ser *ser);
+>  int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
+>  				   void *arg);
+> +void iommu_init_device_restored_data(struct device *dev);
+>  struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type);
+>  int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
+>  void iommu_unpreserve_domain(struct iommu_domain *domain);
+> @@ -130,11 +139,21 @@ iommu_domain_restored_state(struct iommu_domain *domain)
+>  	return NULL;
+>  }
+>  
+> +static inline struct iommu_domain *iommu_restore_domain(struct device *dev,
+> +							struct iommu_device_ser *ser)
+> +{
+> +	return ERR_PTR(-EOPNOTSUPP);
+> +}
+> +
+>  static inline int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn, void *arg)
+>  {
+>  	return -EOPNOTSUPP;
+>  }
+>  
+> +static inline void iommu_init_device_restored_data(struct device *dev)
+> +{
+> +}
+> +
+>  static inline struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
+>  {
+>  	return NULL;
+> -- 
+> 2.56.1.987.g2ec0ab4260-goog
+> 
