@@ -1,102 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797448287;
-	b=soVklaFFR5cqVaS0kjABv+JtNZ2oBG0RRbXf2PCAmUtkpQyV0oqNo5UBBV0xsWQAaSXq
-	 C1pEk82s9fkboqzUbKJ201MAerLT72sff6Wa2lNcFhVKcFlIriNu3c/P8QoWj4rIs1Gwv
-	 1Ej6+tVYmI8mifomhULi5wdy1FhAcl9WSR+iiw3AfcNnd81Imvkq7oxl0aF1zdUyRUtD1
-	 rqknM6p+CxjIWa0H2LVMnu8nIDnD8tB/FpiVD0sJFfYis3f5dsn2dRQSXRy0i6K2g67sb
-	 s25lk7prigGct08luFsZYYrBvz/hJ89xzbBSC2mvoKVHWhO12v7aYq1nsUJhCLJ7ZOA==
+	b=weGBseXy5/HOsw0q5JYMra0zk+TUauMiu+51P+vviWgZBdoZYfYobDhIQeCVWHEFK/N6
+	 0tNQHzWDTa9gy9pXTxbzKs73ZJzimDFRNW7ENCQDVYm8jHXnz2CW3iVGrjWf25vVm89BA
+	 ldzsneqIh+XUZfd4TpBJ8ZewHfLHneFxQet5wWmBOdioBGUAX9AhOUkth222AOyQ68mWs
+	 d0hick7qURqDTXFKd7qPzo6Xg2byzBrgdjuVDFRB6ygZv6whsYXwon1bUq4dolY1u1X/S
+	 dJ2s2DeEN+TsqBoBVR4wRT84Ih1ugV7CtH0uTDnPc+1QFtInHCRSKWin56G2v69o4tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797448287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
-	b=zPq/B+8rqX4EP8A5oFTLChhUCf8nlr+JHzybt2/6ay/29/wV/cTcMeJFuEN+uJLrxY2T
-	 dxyS9CdCFY2YfNiAuPWBZVkJixR4P4yJJaDXyKnR04pP73bw8v159KONiWyhOMNrngwT1
-	 1z0f3lvK/hSyYODUz6jsuk/ae6ipUPEkpIUlWlUjCtdkntehnHf8Xa3muI6dcThnZXnUI
-	 yIPgfMkWjpQvuX05yGT5Zc5Z/3O3gIigBCf4sCbdzBPjAUHToUK67Jb9J6H9vU3beIdj3
-	 scI2vUQIPVvykPrDMHalhHSPM2XDqh+fwYYcBowJ7xkSMEpfD/qqkdGPIsUg8Qy9Mdg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=iwiGrftU1nEEUshb4GTCGaQQKvYYEpX0hhH+2nj+lTE=;
+	b=XETjvKQwPSbjAhe11zbfePsv7nKWZ4pKVqSc8eBdI2hGOXPq43128CxAqDLTyeGJ10VS
+	 DgF/nhkFB1ftSGJkqFZ9sGWR74vh8ADOGzx6bIyffxgFaxgkUUq13LVbebOokLIj/3DtR
+	 k8wFOKG0wT2mA0STJwXRhmeY6h4gS1/Iu/90amYeevSDaechN7WA3zeWKE0QvTgW+6sct
+	 pZcXgZMrU105NADTTNZezZWP9jwd92CGqz3HBxdQfPnfIIArJyEg/c8GGaRiCl4YF+tbj
+	 IpCImTyw02eViaORyNlmW5OKUZ2EdXrpeBkufzINOULIJCjyaBTZKjfenLZ7ANdYRVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaMuz2qV;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EIAMyxhe;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A00606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1A00606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F00F606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:11:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F00F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaMuz2qV
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f037bc348dso17309705ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:11:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EIAMyxhe
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b7f8421792so1779953a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:11:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797448285; x=1798053085; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
-        b=KaMuz2qV2tGLiZz8eHcH4v4uwmE0b2/KmHtnsc5cvQC8MdLOTHZuL6Iqx8X+Xp3K4E
-         vx1mTilrgqJ/kopvhx+qNPhhEtEZodjAbrA5xEV3FeWgrGbgDY50j3xzLsGqQUfe8/+b
-         eFJUx2axHP0Ju9M92JjD4M3jJdDoqdYHo2bE4Us/68J5BW0FSfc60VtLEXPRuwiWjYEd
-         GothAYa4vjokJQtFqLv9Y6QyoSgDAQmn7LFaSNvMHChE9wUINriPA6stareQqPi54B/l
-         e6OeUbBfg49j2QI878qGM/DqozXeH3h1PADj1KQtJ2P/RXLi+7Gc8F9zROwDAdzNOc1Y
-         8pEQ==
+        d=google.com; s=20260707; t=1797448287; x=1798053087; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iwiGrftU1nEEUshb4GTCGaQQKvYYEpX0hhH+2nj+lTE=;
+        b=EIAMyxhehNfxu/4Xvv2VXYSL5HrUQQloK34od12/TqkP7iT+I37aiqhW3Z4ayqdwuz
+         Io9WNqmqBDaH45ZrI2ECZgpVpIDSX+YmGilidCE4WlTsAZL+zYIlE8IAd1lIqP1f5kW5
+         Z41DWsjM0L4dXiApp503afrPeHGRp6Bgvr+Qw9MZwXkOvSRALipbFtp6jtg9kCxXQDrV
+         lW+gOHf/EAvPY7cKEqTpYZ/DsDfHMQJKKk65WKqwdwpPjRqXcGlkGo+Hi2fOtat8qfpr
+         F+m9d6WwhrtguW0rvOPo2kPnjzoxJGaLhVwjKWGZctCiAJMgGujfC6DaXNYXnUPviEZM
+         cv7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797448285; x=1798053085;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797448287; x=1798053087;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
-        b=CM6ZMG2vefLcAJG95xdD9v8iStnsoxImp0czCS8ZYK/+JczX9ihwLoo6hZRB5448WM
-         EvFXTDBKk5r8Ke/CAnutex6eBRc8DTtWHwFNhOIJiFmRp+LatmTuD8RFPtlSyHlW3xMN
-         YFGPe5axTHlPTmk979o5qx+KyYmiR03XHC8pWIhmTBSLvhCfJtSZ6M/VdSOpWFcRQ825
-         gHvUvtKLgE28LcwbT2CtzYKfaGYNJ2qEyGbQSgtxrc+ySPUwk+9Bbd2F8Prdz4nBJpo/
-         PEOQnQPuMTC/ZXzLmLN2+YgRcraiT1bC+xoE13jALVDUrDk0JI4nsRY627MLCzzRy46w
-         pSjg==
-X-Forwarded-Encrypted: i=1; AL+hErFfhIGiS6sL0G44kFRsZSQaHXQ8XGvMDVt7C30aIVjHTChfu4PI2HNEuWY1vQxw6Hc+qN8olQT5WgqUjYI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1BVdCWqHEj9LXhE0r0kcNFy2Cv35Cy8pjP4deRbj1cIlDoRfb
-	Sh3K2bFVX0UGCkAyMrB2mgHU7OIe6lp6Kab3PvQCtBpdglsFye1tER4=
-X-Gm-Gg: AZFdTZequ9CKrOAX+nJbnusBQ861+8w9C8Wjan7FxHvWXagwPphE5LgEoU7kQUhpYpk
-	w+LXaX3xYFAjn3k82tubE37FbX9sdGqI9bsXrqMhoOu6Bwk9j4AXTVzQkK4rKHgdS0eIP/AMoEC
-	6iWeJ8NRi3qwc3g44LDYWWryPlA1mESnvEHTtAAM+R3viGtkFkPe52go7WuUgkPOebGZRSVAV2l
-	4/ADmHMlAvZTrvk8NlS6dnrRAIlXA4UBD7cUIriSYABa43tVsYdd2WvpvJ0dQxZaRL4zdTFys2V
-	Xx8sq8l74RVtVK0UMrFqdspqiZy9cCtMlMo9jju7+lKpXXvmE+P7w27uUl2lXXApakug2wmZIVg
-	DFf73fySxwD9lZbNyoy3O84X3mx6uNDYaLF3odsFCLHFw7YioTxmdBeict+WpXpClb5PLipSqId
-	ebR2+anlMvEeyfc8FlmbrgvzAKi3MWoim8mca/a7eS3KzWAHMwmuJXxLpteXBR3y/4w7MPXy5UY
-	Psb0JHRXNOg7Y0J8tZFhW7epzhZ68YrqeUWY7t+6B6mtx5oUozDPQ2ZDEhVbYA7jI3eq/Ol1AAn
-	TVkQIhTdFKoSSEzHTzJq78UAwhoSYHU7tBziJixHgJ/g7Qpgo5R30EinsvcEKaRfP4sxuksS4DQ
-	rnknQUiPK7LmzwQQWWmKV53bXK2Vf/nSY2R4=
-X-Received: by 2002:a17:902:f645:b0:2ed:edf:4e7b with SMTP id d9443c01a7336-2f51ff8d21fmr36677525ad.38.1797448285063;
-        Wed, 16 Dec 2026 11:11:25 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm55784375ad.9.2026.12.16.11.11.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 11:11:24 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/exynos: g2d: fix GEM object leak on repeated buffer register
-Date: Thu, 17 Dec 2026 03:11:17 +0800
-Message-ID: <rc-300c-20261202-vc-245-ee4c8ef8d715@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=iwiGrftU1nEEUshb4GTCGaQQKvYYEpX0hhH+2nj+lTE=;
+        b=OHemiZ7NyAH0NEWIaVqrF6+lDfr2lWpiDZe6GLAk4faRwHVZ2rNLhITw0Az1RXcP9M
+         MQBM9FvFYKafLHYW1XkJt3BLUqsNg0gSstBU8txZzvPwXI6AtoRYBtOtP/VUnWf2zQdC
+         kX2YpAupc5fuqmxKH6yivBhSpylnlPCWEki15tqacn1Ns+H7OVy5ZjLPy44XIqfDdwST
+         P8/GjGOlaqh4mGc2meAIvraISBg4S1KAiwzibnKvZK99sHKNeGWIgHm9pGQHYUzhtucU
+         tcsgtN0YhZk8L/9UeKQliZukeQfcXrGr5i591XKNoBbrd+jc17wq2AAF3KQU2kLpYJ0O
+         kJSg==
+X-Forwarded-Encrypted: i=1; AL+hErHS0PNaBr8ozWmmcKfLX9hoTxprA1LH54tKIybOV345b0LwQ9f2Pg2A/W+98vgWSLugOgZ62GhKY0Nd+wU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjO7I2chMwe1Oh44afbIIqQpgxotRGTxkVGxOj9i205MXvyHJX
+	nNId6aBrapzxYv33Ar76izJBiChcn7EaPgeaUI/KbAmBMJQzdv6hu6QRpCjGeUBQpPVYilcDLSr
+	9XeMz+g==
+X-Received: from pgam7.prod.google.com ([2002:a05:6a02:2b47:b0:ce1:65c3:4e06])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:530b:b0:3b3:ba43:54bf
+ with SMTP id 98e67ed59e1d1-3b94c9a2c09mr2983126a91.27.1797448286721; Wed, 16
+ Dec 2026 11:11:26 -0800 (PST)
+Date: Wed, 16 Dec 2026 11:11:25 -0800
+In-Reply-To: <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,63 +77,86 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20260806233609.212337-1-seanjc@google.com> <aqLv9GwBNymyHs8q@google.com>
+ <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
+ <auuJjiowddGlysWI@google.com> <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
+Message-ID: <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
+From: Sean Christopherson <seanjc@google.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: David Woodhouse <dwmw2@infradead.org>, Kiryl Shutsemau <kas@kernel.org>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	"K. Y. Srinivasan" <kys@microsoft.com>, Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+	Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>, 
+	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
+	Jan Kiszka <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Juergen Gross <jgross@suse.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	John Stultz <jstultz@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, linux-coco@lists.linux.dev, 
+	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>, 
+	Thomas Gleixner <tglx@linutronix.de>
+Content-Type: text/plain; charset="us-ascii"
 
-g2d_check_reg_offset() lets a cmdlist set the same buffer register,
-e.g. G2D_PAT_BASE_ADDR, more than once. g2d_map_cmdlist_gem() takes a
-GEM reference for each entry but stores it in buf_info->obj[reg_type],
-so each repeat overwrites the reference stored before it, and
-g2d_unmap_cmdlist_gem() puts only the one stored last. The overwritten
-objects keep their reference and are never freed, even after their
-handles and the DRM file are closed. Any user who can open the render
-node can repeat this with DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST and leak GEM
-buffers without bound. The Sashiko AI review bot reported this leak in
-July 2026, in reply to Pengpeng Hou's patch that bounds cmd_buf_nr by
-MAX_REG_TYPE_NR; that bound alone still accepts repeated entries.
+On Wed, Dec 16, 2026, Dave Hansen wrote:
+> On 11/4/26 11:37, Sean Christopherson wrote:
+> > Note, this also provides meaningful hardening for SNP and TDX.  /me stares intently
+> > in the direction of Dave and Boris.
+> 
+> We've got to find a way to do this that doesn't involve applying 51
+> patches to tip in one go. Keep me honest here, but I _suspect_ you've
+> never pulled 51 of someone else's patches into your tree at once,
+> either. I'm a bit surprised you'd expect tip to do that.
 
-Reject a buffer register that is already set in the same cmdlist,
-before any reference is taken. The kernel appends the only
-G2D_BITBLT_START after all buffer entries, so a repeated buffer
-register has no use. This also limits the buffer entries to
-MAX_REG_TYPE_NR, which keeps buf_info->reg_types[] in bounds.
+I don't care if it takes multiple rounds, but I've been working on this for nearly
+two years, and have heard little more than crickets.  And I put a *lot* of effort
+into ordering the patches such that the more urgent stuff is earlier in the series
+and can be grabbed in stages.
 
-Fixes: 9963cb6ef9e6 ("drm/exynos: Deal with g2d buffer info more efficiently")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20260722040832.80135-1-pengpeng@iscas.ac.cn/
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM=y CONFIG_DRM_EXYNOS=y CONFIG_DRM_EXYNOS_G2D=y (object only, no new warnings).
-Not runtime-tested.
-Trigger: any process that can open the Exynos DRM render node (kernel built with CONFIG_DRM_EXYNOS_G2D=y, on a board whose G2D is bound, e.g. Exynos4412) calls DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST with the same buffer register twice, e.g. two G2D_PAT_BASE_ADDR entries.
-Found by our LLM-integrated static analysis tool under development.
+> That said, there does appear to be some good material here, including
+> some no-brainers, like 02/51 and 05/51.
+> 
+> I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
+> potentially bogus host PV clock. Timekeeping also isn't my strong suit.
 
- drivers/gpu/drm/exynos/exynos_drm_g2d.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+There are multiple affected clocks in the kernel: sched_clock, wall time, and
+the clocksources used for core timekeeping.
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-index 280c1a41342a..df7081597260 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-@@ -1026,6 +1026,7 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
- 				int nr, bool for_addr)
- {
- 	struct g2d_cmdlist *cmdlist = node->cmdlist;
-+	unsigned long buf_mask = 0;
- 	int reg_offset;
- 	int index;
- 	int i;
-@@ -1056,6 +1057,11 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
- 
- 			reg_type = g2d_get_reg_type(g2d, reg_offset);
- 
-+			/* each buffer register can be set only once */
-+			if (buf_mask & BIT(reg_type))
-+				goto err;
-+			buf_mask |= BIT(reg_type);
-+
- 			/* check userptr buffer type. */
- 			if ((cmdlist->data[index] & ~0x7fffffff) >> 31) {
- 				buf_info->types[reg_type] = BUF_TYPE_USERPTR;
+Each of those clocks has interactions with PV behavior, multiplied by each supported
+hypervisor having different capabilities, behaviors, and bugs.
 
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+The crux of the problem is that no one has actively maintained the resulting mess
+for the 10+ years that we've been piling PV hacks on top, probably precisely because
+trying to properly fix anything requires touching three different types of clocks,
+gory TSC quirks, and code for half a dozen hypervisors.
+
+E.g. the whole thing that kicked off my interest in this was a hack to force the
+kernel to use SNP's secure TSC for sched_clock[*].  We've collectively been piling
+on those types of hacks for *years*, all over the place.  So yeah, disentangling
+that in a way that is remotely reviewable and doesn't break existing setups for
+one hypervisor or another takes a ton of patches.
+
+[*] https://lore.kernel.org/all/20250106124633.1418972-13-nikunj@amd.com
+
+> So, how about this: As long as somebody who knows their stuff in this
+> area, like:
+> 
+> 	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
+> 	M:      John Stultz <jstultz@google.com>
+> 	M:      Thomas Gleixner <tglx@kernel.org>
+> 
+> gives a broad thumbs up on this (not a detailed review), we can start
+> peeling off the cleanups or other independent, reviewed pieces of this.
+
+I think that's going to fail miserably.  This series is bisection-friendly and so
+can be taken in chunks, but in my experience, decomposing this into multiple
+independent series is a fool's errand.
+
+E.g. patch 1 came about based on Sashiko feedback to patch 36/38 of v2 (which is
+now patch 51).
