@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440473;
-	b=rBCfaoxtTXKeHOzvEfzyZyS8cyOELXmrPub2met7UC9l7++5xgR4ZOQ5JbZLp2yTWEsT
-	 LHQKXC9C0W82zkiTdQjxtZr55OZUGnk4MS3+/GvNsyRb6YB1g6TWhUKKCWcLTIhlkjT8q
-	 w+iOyhmx0Qq47/ELhQITsMU7G81+Fkib8KN95HYHwKjw1Rc2MZg2yqAsv9JpAVDARvbA0
-	 Lmja+Hn7FuazPmRSv95THqVgN5rczDmjRBdze7a9J5nkMGxIvAisIWkxW77JgxTeSVAM3
-	 uUC5mSdlb3UUXB/j23yCL15869t++BYCruwJMPdMdHATJ/VDytWDYfftnB3vSQhJdUg==
+	t=1797440475;
+	b=HOKPSaOBimwFs70v6eFCoxTk8cLLHxoue0mrALLAHLUDxRp9qrS6WczAT48zRH/WdGY6
+	 5vHnEqk1h3EaIcMHk0Z/IPnuDcrkfgjoeBp9vWGeyi9CD65MRYgDMEEV/UEUKULVONSIv
+	 KzUhn3uNBn5WGUeyOzte2wCzuc1lUwfc4+NjPYMgV/GdlvF9TXsYNCqNNi6+lqOPHlkdH
+	 Z3q29wGVw24reROH6yFQFeLVB0rFqhysG5g34/bjqOXGhKTnlxNn83WcffNje182ob9L5
+	 tv+HwlCb9HlfB5dzTQX48q0oCZt7noVUFaqj75qQRlZ0uTQolKSWV7+7ZXwyD01kvsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440473;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
-	 X-Spamd-Result:X-Spam-Level;
-	bh=LQdfaGG+Kh4QeBSh4NjZDuY14/DkPee79GH7DFUUfsc=;
-	b=fFjncFOWOo8kL5aevJcmbjzzCzrYtu3tCaADaOCRCBqKuw3yC7UiR1YCKBoPxfvkJBYD
-	 G3GpUrpyrvsNGpvJzy4qsFeu/qsjAyPwEYJSVhzK/9z9CBzUmsooOVrHjCfU93UtmqSlf
-	 v8jEGgt8+s0/JTCe+i6xw+WDN4qKBGzDZbxN7LBPdR/0jliGXs0G1gxbXV7htR8/BQ+/4
-	 vY8GccHuSHRlP2Ho2wMSgYELxg92DJHU1KzRIyaHVCwIhe5wEoHKch+uV0C2KJ1WDEqd4
-	 0iwOjrGdpLeokCNoxwd0nuBe04RsxSLjwJ6GCeKXPdOCOdIk3bNT6bpeNFHh0gAVyTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440475;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ecKwxlY9tPe0Nef/5PDWQoB/cWI6YufcR995ZO4Gx50=;
+	b=DnN2GARMc+bp+lgd5BSDT+We+upJzmo9DpNcI4bPgiw5onhwsNUhA3R8TnqTgcehs03i
+	 84NTBmIYfUuE9NwOAjjYyZTiwt4sowFu0i/11eqoI+39xbT4Bg7cTjXnM/EFEjRqlX2Wc
+	 hR8L+Gg4LYtcZqIXtMP2XSkozn1vwGuO/DktQvVs7IKhSft3EeEMkNxDOfn/ZrDDkI5Dg
+	 lOvQCgu+qASWIgHDiZx2GOsrVZq097VGs8w44YgZarKdzywhpb4X4FtKWOmDYX2mUyR7M
+	 66xx92U8v5cwpO7y1J/geigKVeT5a3PvciZPSUVluO+3HpXv8f0C8YnBJpoWsaCe5Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=uFkHpTGa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xIW91Fv1;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5DrvUv4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z8f6uXlO;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lgwZU4Pc;
+	arc=none smtp.remote-ip=95.215.58.117
+Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBEB606A31D;
-	Wed, 16 Dec 2026 17:01:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBEB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C353606A331
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:01:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C353606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=uFkHpTGa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xIW91Fv1;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5DrvUv4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z8f6uXlO
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 361D51FB50;
-	Wed, 16 Dec 2026 17:01:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797440471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LQdfaGG+Kh4QeBSh4NjZDuY14/DkPee79GH7DFUUfsc=;
-	b=uFkHpTGajp0S1L005Pg4AczRQQT5CJSM3FQ1OLgBJG69pbcbAkL5kWYvh3O/C0nkP/5ylV
-	SQZufIZzeiz7WopAHQZgJI/ZBAU7CsHF3Li0mZz0t+W3BIhcp1TCQ3tkCfaTyzpYrMx0cK
-	KyGrqs3llwam92dmpV/1TlO+uSsGuog=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797440471;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LQdfaGG+Kh4QeBSh4NjZDuY14/DkPee79GH7DFUUfsc=;
-	b=xIW91Fv1qrzwfLgeeqfLQu+7hpFE9JKLhtE5G7SofkHgOlfRG8AXEOSxzEW7N7ZLMQFH8I
-	m+gpya7lesC/ufDA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797440470; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LQdfaGG+Kh4QeBSh4NjZDuY14/DkPee79GH7DFUUfsc=;
-	b=q5DrvUv4nG8688IorHDUTXKtQY4KD2HQPptEMB7moFVUvquBnG/xKDqe8KlTQGbAG3HrPG
-	Lgnbq+BT/QcJEM+F3ndQWvkudRB0QVuYyVwaQI3lMUszpDL0alqecVE+X8yNhNJnw9yTaE
-	dlhI/3j4utSKN42Ab0XHRZKbeXEsDCc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797440470;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LQdfaGG+Kh4QeBSh4NjZDuY14/DkPee79GH7DFUUfsc=;
-	b=z8f6uXlOwpGSdZBsrJY81/UYhHvdfFM9EQETEIk8RdxGzpfhyoa+3tNZeYwRjsVQryemXE
-	Ag1qy3mjAk4H+yAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7CD9413505;
-	Wed, 16 Dec 2026 17:01:09 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id gvGLGtXDImvfQQAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 17:01:09 +0000
-Message-ID: <a7b866c0-9b8d-4174-b8b4-0465d7b62986@suse.de>
-Date: Wed, 16 Dec 2026 18:01:04 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lgwZU4Pc
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Wb5kodaGkPYUpKoYyagYYv000io6fyANiwzCaWTG4/0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797440470; v=1; x=1798045270;
+ b=lgwZU4PclLkGsmfw67F4n3soiiJRQIIwYR/WF6269xPhTrdgwqi7CkvvYkvppQwpnWjT+1gm
+ 4omD2B33taaYhdJeTURuKQAKl9w54Ts2drNrAhUGxjL6q092zKO4W98mRNzzWbLOdJbGWiSsUwr
+ Kxa6XwQ/UVfQglg0cvEFDnTI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8e61c88ca609ed6b;
+	Wed, 16 Dec 2026 17:01:10 +0000
+X-Mizu-Trace-ID: 8e61c88ca609ed6b
+X-Migadu-Flow: FLOW_OUT
+From: Ze Huang <huang.ze@linux.dev>
+Date: Thu, 17 Dec 2026 00:59:49 +0800
+Subject: [PATCH v2 2/4] pinctrl: k230: Enable the IOMUX APB clock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,98 +59,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next v2 4/4] handshake: perform TLS 1.3 KeyUpdate
-To: martin.nvme.dev@gmail.com, Sabrina Dubroca <sd@queasysnail.net>,
- John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
- Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Hannes Reinecke <hare@kernel.org>,
- =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
- Alistair Francis <alistair.francis@wdc.com>,
- David Laight <david.laight.linux@gmail.com>, netdev@vger.kernel.org,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
- Martin Belanger <martin.belanger@dell.com>
-References: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
- <20261216-keyupdate-handshake-rfc-v2-4-02e4ea588eca@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261216-keyupdate-handshake-rfc-v2-4-02e4ea588eca@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.79
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[26];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[gmail.com,queasysnail.net,kernel.org,davemloft.net,redhat.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[google.com,gmail.com,fiberby.net,kernel.org,linbit.com,zx2c4.com,gondor.apana.org.au,wdc.com,vger.kernel.org,lists.linux.dev,lists.infradead.org,dell.com];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-2-c22810a91272@linux.dev>
+References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
+In-Reply-To: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Ze Huang <18771902331@163.com>, 
+ Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Xukai Wang <kingxukai@zohomail.com>, 
+ Troy Mitchell <TroyMitchell988@gmail.com>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ Ze Huang <huang.ze@linux.dev>, Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440410; l=1461;
+ i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
+ bh=Wb5kodaGkPYUpKoYyagYYv000io6fyANiwzCaWTG4/0=;
+ b=a/fwQ5A0I9BNhS28CBvBov13WKSluK/PLOTaekjDOqF3K8B4C/0fxUM3qGx0ciQU3zKAkqBYg
+ AcQYqZ9kGqECIhF3mNuZIRJj2S4XIBjfa/9v7xDAO089WQZGjFbuRij
+X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
+ pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 
-On 12/16/26 2:23 PM, Martin Belanger via B4 Relay wrote:
-> From: Martin Belanger <martin.belanger@dell.com>
-> 
-> When the agent passed the traffic secrets, attach a tls_handshake_ops
-> handler to the socket. It sends a KeyUpdate when the TX key reaches its
-> record limit, answers a KeyUpdate with update_requested, ends the
-> connection if the peer sends more than 8 KeyUpdates per second, and
-> derives the next keys with HKDF-Expand-Label.
-> 
-> The record limit is 2^24 for AES-GCM (RFC 9846 section 5.5 allows
-> 2^24.5) and 2^23 - 1 for AES-128-CCM. RFC 9846 has no limit for AES-CCM;
-> RFC 9147 section 4.5.3 allows 2^23 records. ChaCha20-Poly1305 has no
-> limit. The module parameter keyupdate_records can lower the limit.
-> 
-> The secret length must match the cipher. The SM4 ciphers are not
-> supported: they need HKDF with SM3.
-> 
-> The module parameter keyupdate_request is for tests only and needs
-> CONFIG_DEBUG_KERNEL. It sets update_requested in each KeyUpdate sent.
-> 
-> Signed-off-by: Martin Belanger <martin.belanger@dell.com>
-> ---
->   Documentation/admin-guide/kernel-parameters.txt |  15 ++
->   net/Kconfig                                     |   2 +
->   net/handshake/Makefile                          |   2 +-
->   net/handshake/handshake.h                       |   2 +
->   net/handshake/keyupdate.c                       | 311 ++++++++++++++++++++++++
->   net/handshake/tlshd.c                           |  29 ++-
->   6 files changed, 359 insertions(+), 2 deletions(-)
-> 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Keep the IOMUX APB clock enabled for register access. Allow older DTBs
+to omit the clock and propagate failures for a supplied clock.
 
-Cheers,
+Signed-off-by: Ze Huang <huang.ze@linux.dev>
+---
+ drivers/pinctrl/pinctrl-k230.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Hannes
+diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k230.c
+index 668bb3c4dfbd..aa9c57c42dba 100644
+--- a/drivers/pinctrl/pinctrl-k230.c
++++ b/drivers/pinctrl/pinctrl-k230.c
+@@ -3,6 +3,7 @@
+  * Copyright (C) 2024 Canaan Bright Sight Co. Ltd
+  * Copyright (C) 2024 Ze Huang <18771902331@163.com>
+  */
++#include <linux/clk.h>
+ #include <linux/module.h>
+ #include <linux/device.h>
+ #include <linux/of.h>
+@@ -587,6 +588,7 @@ static int k230_pinctrl_probe(struct platform_device *pdev)
+ 	struct device *dev = &pdev->dev;
+ 	struct k230_pinctrl *info;
+ 	struct pinctrl_desc *pctl;
++	struct clk *clk;
+ 	int ret;
+ 
+ 	info = devm_kzalloc_obj(dev, *info);
+@@ -609,6 +611,12 @@ static int k230_pinctrl_probe(struct platform_device *pdev)
+ 	if (IS_ERR(info->base))
+ 		return PTR_ERR(info->base);
+ 
++	/* Older DTBs do not describe the IOMUX clock. */
++	clk = devm_clk_get_optional_enabled(dev, NULL);
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk),
++				     "failed to enable IOMUX APB clock\n");
++
+ 	info->regmap_base = devm_regmap_init_mmio(dev, info->base,
+ 						  &k230_regmap_config);
+ 	if (IS_ERR(info->regmap_base))
+
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.56.1
+
