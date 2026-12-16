@@ -1,88 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414932;
-	b=NGGpEfaj0IRgM4mqNeU5RmnzQgT8I4gjgvILNFYSOlv6EKXJIoG/MhiAZ/WUTPLSMXD4
-	 4DXmsrr2JbGJAcMY/pZS1bfiCTYBvFjbwj0Kiz4y9GFT7Q1NTMKOc6CDNlLxH+Zf9cKCh
-	 7b6uDjbekhrPHaNCXKCj89FFLLBo6vJV06JQNMi6p3oeY8s3zPUl1Va/kJzN3OnK69KuK
-	 3rKto/+jfMnL3uWyBLilRlU7o6Sec07iG5Fm3rGNGI6KV4JDhSpHXPjNP7exhVtSOnRPR
-	 obiPFOWPT++J68IK330ISElqpXKeD9lYqP4iQTqChw1lqXiNXTdYWt3KKlVY30VcMnw==
+	t=1797414937;
+	b=fr5nxK1cGsznxiGJehkreFqX/kDlxMEB0F1AzxQBp0lCcggVqieFoZeLiymkkspATmJ/
+	 9AeJ9iWBBCP5rRQ9Mcrzf3MT/XOu0f/Ajf4ZR/V45IH9bSlXxZez5YZrmPes7PPijc7mG
+	 86uyUBb+sm2vWzOnIpTg/JLIXJHDd1Kjs/jZl38caFZdKLASpIF/yfwdI8Wh3oGK6i7wM
+	 RBwZEER0RzbBQWdQ+a2MIYRjJxtYgKmE8p4cZVF8Z1/SeBwYwdeDOdGnek1RDShBVslcu
+	 o9jI7tCJAFPhR3fSmKhtQYtDzE6PBI38qcGomvLgh+tHYNp/hnki9J8jep4ZYvPsrDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414932;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=c7QocI3XKCp3fN5AtAozsxMTvbQKTiWKP5Zp8UHGfEY=;
-	b=A3vg7NcMcZwQLd2b+A6zQAGECtTi0VIhIT5kmY2okHRlxDqTOtoB//bczv2qjcdTi0yh
-	 7LprNJhXf273GDMY3C7IHD43H69ddWqQbSuLvS8rRwGhjuC20x4REGdXyvYYKwXGc2fBI
-	 mt74CGFpywvczTqHsj4uCGDPrGF30bzrNdbH2S4olFXpB7X1djbF9Z/Nt3ZQnN4zqBc+z
-	 IgFiEYp9e6ON+5XVrDzB/woTiZCEpRE4A2IwEzIx1aCVbbp7ka48zJHYftFDJEHwY49nZ
-	 f956dTLFDhSZ7eh6Px963Dhc9MK92NhCj72VdZ1wEz9ZO8YUIPIr0/x/M7iUewdqiug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414937;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9sPw1vFkZtU4dKtQLpL7i1nA1lUGU/JXP3cFkyIF8kk=;
+	b=CbPALmqgnh48UQUkxpz0p3gW2ZLhcw1dC2M3ZA94wRiUwxHB5TJ4MIiOqzkXREYc/HUK
+	 8ZbAs0mtCwPH1WLn52oum0s3h/QlZSw3BXGHw3LV4mV4NQ3HWomw/3SAZFV8kN3utNAjq
+	 H9Yd8FvwcxLgY7NRtObSPWhaZ4T4J5FGn9qaVxZInxx5BE0JP05QLFgIsdUdHvqlKTD/V
+	 b2qUrNxah9ehNTw6aJ2wBtdf73EYaV+V0PxMiYY+9+VsqZJWOo9MZjAVTVJcS3Z8bXG+C
+	 ZFL3JOBwK+HnznSIa3GiVb2+E38RfpPEsEfGYYPVZl7gC5M6rJ1k0tYRL8/E7Lf+tHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=U7fXuPUv;
-	arc=none smtp.remote-ip=34.218.115.239
-Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="L/IW5ZlU";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MlbCcgMX;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CAD606A326;
-	Wed, 16 Dec 2026 09:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6CAD606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1B5606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:55:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE1B5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=U7fXuPUv
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L/IW5ZlU;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MlbCcgMX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797414935;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9sPw1vFkZtU4dKtQLpL7i1nA1lUGU/JXP3cFkyIF8kk=;
+	b=L/IW5ZlUABWrv6ig2BsSEwEOdNyGB12eBYRsLcsPfaZpu8/qM3aRr4d4kzKBiVSz1xaO4I
+	g84/nofk9CA7lHo8KeYERvZx4KdRGsQwfw00PuIGWw2SFSWG4roS21c9O2cDQEXhy6iJsp
+	boCPw4gsCJ4MxxNrK7hbeo5zn8Bs0O0=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-255-1SXE5syMMeqtE3kaE9GemQ-1; Wed, 16 Dec 2026 09:55:34 +0000
+X-MC-Unique: 1SXE5syMMeqtE3kaE9GemQ-1
+X-Mimecast-MFC-AGG-ID: 1SXE5syMMeqtE3kaE9GemQ_1797414933
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4dddb4066baso1227378f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:55:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797414931; x=1828950931;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=c7QocI3XKCp3fN5AtAozsxMTvbQKTiWKP5Zp8UHGfEY=;
-  b=U7fXuPUv1JhZQtbVDRdJkqxBqDMtkM8FSf2JpyZwoKsmcni1Gg+Ca1oT
-   BdM47yqKAMCAM/YxjgHiLiZb4Kf7Pmm17ZzXFLMxWi3nfSsEoTkDPeC1q
-   tsMZWgIhDdvnrGslpnXxXQxfTOrCK2JyHOmKQuLJXZMEc0/ecFQDEY4y0
-   t/xrSQvNrjlCOIuXGlGCy1inG8pVyvDe7OnSmBgtqtBk542YhJvixnAOD
-   LXtVSTW55QJepKG/owcheCda8ZsUvVd/OfwaT0lfHgctSb5ZP4AMcIXZ+
-   McT4dZICF7VaIQwdzcbNWvO25/wcWlec4i5UrmAKhUF7ZM98yov6WAeOM
-   g==;
-X-CSE-ConnectionGUID: tpTI2r//SBaT3gfHYxq2zg==
-X-CSE-MsgGUID: Uh/e016HTjSdVhxn93IzDw==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36949746"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:55:29 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:22612]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
- id 3aef8c6a-9114-4bdf-b73e-ad1e7f0e39f1; Wed, 16 Dec 2026 09:55:28 +0000 (UTC)
-X-Farcaster-Flow-ID: 3aef8c6a-9114-4bdf-b73e-ad1e7f0e39f1
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 09:55:28 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 09:55:24 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 00/40] nitro_enclaves: Add support for Nitro Sandboxes
-Date: Wed, 16 Dec 2026 09:54:36 +0000
-Message-ID: <cover.1797062402.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
+        d=redhat.com; s=google; t=1797414933; x=1798019733; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9sPw1vFkZtU4dKtQLpL7i1nA1lUGU/JXP3cFkyIF8kk=;
+        b=MlbCcgMXA2f7HBEUKV0tmNXQxH1oO/AVCdVWiNrjb0aU8x9YJrNS/bo4MQAj2S7wRN
+         RqYPADLVzg1x8ZM3MJJePpFzOANsN0VkqJI011FY4GGOHrxvt3JtPC4RQnW3hSmdvAn+
+         DeqECLKMnFMkGo5+r+udqxcsejGv5TZ86gxW14lxFg6/SygU2Ly6Wwdy9sNxEa03nPf2
+         mqoUL1+TMKptC5NCZSPcNB4bYcf5xRsPZXIpAdpY/5GbSi/xVv7HyEYT59yqyiausigQ
+         TnXDWnh9fSHl7CrDRrs/ekRt58BxvC//mbRj7oHZSiGRV7yZAzRW8lySz7lk+6PB2HUb
+         NRMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414933; x=1798019733;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9sPw1vFkZtU4dKtQLpL7i1nA1lUGU/JXP3cFkyIF8kk=;
+        b=vwUsAnx6LkIIQTjLc4toO0GV2L+F+T/wUHj3JiIMm2Pz8QcpF1eImiW8VePQbwzzzs
+         V3oiDHhXvzfUdyECjKkDd1ORm/TAWbLeiJ12r7rT8s8QHfPTXSaA2EezacMneQVHTUYS
+         CW8QvVQfiDmPylLdBJ34rZ8Zmb1Aenhe1NA/VtFmDNz6mqyRWWVvJ/nEypO28UyfB4N+
+         mvDXabY45312uMOobvXO0tKt1xuNQuGbxTZBDtv9zFNmDImWtl/Z/XO0wp2rSV3PUCet
+         wKwMKGLk6jaitdNpx96AdUN/QF3gYuFML0SIgW7N16U2z+dIWzwXz/loEFNKaPFpm90c
+         dcAw==
+X-Forwarded-Encrypted: i=1; AL+hErFUMTZkqf71Ua2U+N332u+RY9XwhmwYf5VuK/H0FVPCM1huMQVvSvXH234nURBiBBQmH+JD9rwEXpOXFd8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGi7jD9FsEZKBMGJUPsXe55p62NIqZ3miNzsR3xWVsTvBqkhLlg
+	tPQuEVFen3JxebhHlHKcVuB9B2YPXhWn1eUHupI017S0M4x0oA1EXtW3akX4ekUB4i2o+1lfUtz
+	dLu2mTvZPXg2o9+bGiVR8PHOpPF6c6F6w9c2SbgYo5mBiA+XLduJ6+F37vodGWExw+Q==
+X-Gm-Gg: AZFdTZcTQl7lVojsaqxXrtUFstH2EWhTEDiYlg1wjN4aeoHuA1E7D8x6Gp9DBD7Dbka
+	sHm4Kv1krvDPi50Cc8+Z89IPNeo+NjSDXLavdM4oQuTaYQKoS99CWAexOjlxbk47ckZtL8ubyq3
+	9RjjjzgS+Vmn4KoTgCeV3NIe555vIcz+TSWx1ppDdbKQqkBhMFdN7Rqjc7ZlNv88tHTANdXQCTy
+	kzrCWq00KoOWdVFj7VWK+hYleFmIbo25wGLxCgH1u+NIbwnuBL/JGr/rYAzlvlCpFkDcciBoSDd
+	dYpOKn58UnahSvdiXmvRt/E30UURYMU9wjFTyrILsKUmX02iX6hwZ1RFdlcjE5Yw9OjMdLWKRXV
+	yTDxX3sGDkR0Py+TaT90B34WtIfYjMS8hjC44l4CzBr7fhZE/eHuADqIvW2F8wEdwIL/8ThPi71
+	3ditk2dV30E1t6ZQ==
+X-Received: by 2002:a05:600c:8b2b:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd93a094d9mr35175245e9.4.1797414932604;
+        Wed, 16 Dec 2026 01:55:32 -0800 (PST)
+X-Received: by 2002:a05:600c:8b2b:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd93a094d9mr35174525e9.4.1797414931822;
+        Wed, 16 Dec 2026 01:55:31 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb891csm110316685e9.3.2026.12.16.01.55.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:55:31 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:55:28 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Tejun Heo <tj@kernel.org>, luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>, bsegall@google.com,
+	cgroups@vger.kernel.org, dietmar.eggemann@arm.com,
+	hannes@cmpxchg.org, kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org, mgorman@suse.de, mingo@redhat.com,
+	mkoutny@suse.com, rostedt@goodmis.org, vincent.guittot@linaro.org,
+	vschneid@redhat.com, yuri.andriaccio@santannapisa.it,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Subject: Re: [RFC PATCH v7 00/29] Hierarchical Constant Bandwidth Server
+Message-ID: <ayJgEA5IxvxB0KM5@jlelli-thinkpadt14gen4.remote.csb>
+References: <20261120120659.2e902463@linux.fritz.box>
+ <6fef47e08a37079c08806b3c57994778@kernel.org>
+ <20261120212418.10221f2e@linux.fritz.box>
+ <06f4c157677f99fc5386dba4c9d68cd2@kernel.org>
+ <20261123084345.4e24e3ca@luca64>
+ <awQTy09VbrDn9RpA@jlelli-thinkpadt14gen4.remote.csb>
+ <20261127114828.GS49833@noisy.programming.kicks-ass.net>
+ <awmVSkc4T0AuFntw@jlelli-thinkpadt14gen4.remote.csb>
+ <4f3afbc84c522f9477d62a35ad01d5a5@kernel.org>
+ <20261130133822.GE2668564@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,170 +130,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130133822.GE2668564@noisy.programming.kicks-ass.net>
 
-Nitro Sandboxes [1] are a new EC2 feature that build on top of the
-technical foundations of Nitro Enclaves - an EC2 feature that allows
-you to spawn a virtio-vsock-only VM sibling constructed out of resources
-donated by the VM you execute in.
+Hello,
 
-Nitro Sandboxes build on that concept and the same hypervisor interface,
-but add the ability to implement virtio devices in the parent, run vCPUs
-oversubscribed, add device hotplug support and allow to spawn a sandbox
-without attestation, but shared memory. They also boot a full EC2-like VM
-that runs with a UEFI stack and executes the EIF-wrapped kernel as UEFI
-executable.
+On 30/11/26 14:38, Peter Zijlstra wrote:
+> On Fri, Nov 27, 2026 at 09:22:27PM -1000, Tejun Heo wrote:
+> > Hello, Juri.
+> > 
+> > On Fri, Nov 27, 2026 at 03:35:54PM +0100, Juri Lelli wrote:
+> > ...
+> > > Either the entry's bandwidth
+> > > stays claimed while its CPU is unreachable, so cpuset changes never
+> > > fail but that bandwidth sits unused, or it's released and claimed again
+> > > when the CPU becomes reachable, which means growing a cpuset can fail
+> > > because of the cpu controller. Tejun, Peter, does either work for both
+> > > of you?
+> > 
+> > My preference is the former. I'd like to avoid intertwining the two
+> > controllers as much as possible, so an entry would keep its bandwidth
+> > claimed whatever cpuset says and a cpuset change wouldn't fail because
+> > of cpu.rt.max.
+> 
+> I don't see how we can avoid failing extending the cpumask. At all times
+> the bandwidth allocated must be less or equal to 1.
+> 
+> If we have 4 CPUs, and 2 disjoint cpusets: A, B; then both A and B can
+> claim up to full bandwidth for each of their CPUs. The moment we want to
+> extend the cpumask of either group to overlap with the other, we must
+> guarantee the bandwidth allocation remains valid.
+> 
+> Example; let A have cpus 0,1 and B 2,3. Have them all have 0.8 bandwidth
+> for all CPUs. Then if we try and extend A to include CPU 2, that CPU
+> would end up with 1.6, which is not valid and must therefore be
+> rejected.
 
-In combination, Nitro Sandboxes provide a way to create a confidential
-compute VM for almost all workloads, but without the biggest gaps that
-other confidential compute offerings have: The parent has no timing
-control and the parent also has no control over the base device model,
-such as timers, PCIe, UART, etc. All base devices are implemented in
-Nitro.
+The thread has grown long (apologies for adding another long reply), but
+Yuri and Luca are waiting to know what to implement for v8, and I'll
+have forgotten all of this after the Xmas break :), so let me try to sum
+up where I think we are. Please correct me where I got you wrong.
 
-This series adds parent-side support for Nitro Sandboxes to the
-nitro_enclaves driver.
+I think the example above shows that the two of you are working from
+two different models, and that this is most of the disagreement.
 
-This supports adds a few non-obvious technical foundations:
+ - Peter: the CPUs a cgroup has bandwidth on come from its cpuset.
+   Growing the cpuset adds demand, so it has to be checked and may
+   fail.
 
-guest_memfd like CMA allocator - With Nitro Enclaves, memory came from
-hugetlbfs and user space maintained visibility into it. That led to a
-few problems. With this new enablement, we add a guest_memfd like
-allocator that seeds from CMA, allows the parent to seed the EIF before
-hand-over and then loses any mechanism to access donated memory. Thanks
-to CMA, it also provides much larger contiguous chunks than 2M huge pages.
+ - Tejun: the CPUs come from cpu.rt.max alone. An entry claims its
+   bandwidth whether or not the CPU is in the cpuset. In the example,
+   A having 0.8 on CPU2 would be refused when cpu.rt.max is written,
+   since B already has 0.8 there. Growing A's cpuset to CPU2 later adds
+   no demand, because the demand was already admitted, so it has
+   nothing to fail on.
 
-Virtio notifications - To implement virtio in the parent, we need to
-handle notifications in both directions. Parent to sandbox goes through
-a BAR write; sandbox to parent through multiplexed IRQs. We provide
-eventfd support in both directions, which also enables vhost support.
+Either way no CPU ever ends up above 1. What changes is which write
+fails: the cpu.rt.max write (Tejun) or the cpuset write (Peter).
 
-NUMA - With Nitro Sandboxes, NUMA became a first class citizen and all
-APIs now support NUMA targeting.
+What I think everybody already agrees on:
 
-Memory Donations - Every sandbox requires hypervisor memory. To allow
-for a larger scale of sandboxes you can run, we add a way to donate
-memory from the parent to the hypervisor. The user visible effect of
-that is that there is a slot limit sysfs file which you can increase.
-On write, we allocate physically contiguous CMA memory and donate it.
+ - per-CPU admission. Cgroup servers are added to total_bw like the
+   fair/ext servers, with a check on each CPU that what is pinned there
+   fits, i.e. Peter's "give each CPU 100%, subtract the per-cpu demands
+   and hand out the rest to the global pool";
+ - no bandwidth set aside for cgroups up front. The root defaults to
+   "max", and budgets are admitted against the DL bandwidth directly;
+ - zero is a regular value, meaning no RT on that CPU;
+ - "max" exists: a cgroup with no constraint is served by its nearest
+   constrained ancestor;
+ - unprivileged FIFO/RR in cgroups is dropped;
+ - for now, switching between "max" and a budget while RT tasks are
+   present is refused.
 
-This series depends on v3 of "nitro_enclaves: Fix enclave release, command
-retries and the CPU pool", which I posted earlier at
-https://lore.kernel.org/r/cover.1797062400.git.graf@amazon.com
+The open questions:
 
-I used Kiro, an AI coding assistant running Claude Opus and GPT models,
-to draft the initial code and patch descritptions.
+1. Can a single cgroup have a budget on some CPUs and be "max" on the
+   others?
 
-I validated all new functionality on x86_64 and arm64 as well as ensured
-that Nitro Enclaves are still fully functional after this patch series.
+   Tejun called this "a fundamental part of the interface" [1], and his
+   S/P/Q example [2] depends on it. Peter called it "lunacy" [3]. Luca
+   is also against it: a task migrating between CPUs would move between
+   reservations (or out of any) without anybody asking for it.
 
-[1] https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html
+   Tejun, could you live with a cgroup being either "max" on all CPUs
+   or carrying an entry (possibly zero) for every CPU?
 
-Alex
+   Peter, what [2] needs is a cap: the admin limits what a delegated
+   subtree can reserve, on some CPUs only, while RT threads elsewhere
+   keep running as they do today. Do you see a way to support that
+   without the mix, or do you think it isn't a use case worth
+   supporting?
 
-Changes in v2:
+2. Does the bandwidth follow cpuset, or only cpu.rt.max?
 
-  - Rebase onto v7.4-rc6
-  - Allow NE_ALLOC_MEMORY on a running enclave
-  - Say "flags" instead of "flag word" in the uapi header
-  - Rebase onto the reworked CPU pool fixes (Sashiko)
-  - Say the slot pool granule size in the donation patch
-  - Charge NE_ALLOC_MEMORY to the user instead of to the mm
-  - Copy from user space before taking a lock the event worker waits for
-  - Show slot_pool only on a device with a slot pool, and make limit root
-    only
-  - Refuse NE_SET_INFO_PAGE, NE_ADD_DEVICE and NE_UPDATE_DEVICE_CONFIG on a
-    slot without NE_ENCLAVE_PCIE_MODE
+   Tejun's argument is that cpuset is not only about RT tasks: in [2]
+   the normal threads of the container run on 0-10 while the RT budget
+   is on 4-10 only, so the two masks can legitimately differ. Peter's
+   argument is that keeping both is duplication and error prone.
+   Keeping the entries independent of cpuset, with the bandwidth always
+   claimed, avoids cross-controller failures. The cost is that the
+   admin states the CPUs explicitly.
 
-v1: https://lore.kernel.org/r/cover.1794300002.git.graf@amazon.com
+On a related note, Peter wrote in the thread for Sebastian's RT
+throttling cleanup series [4] that he wants to hold the sysfs
+interfaces for the global DL knobs and the fair_server parameters
+until this is sorted, so that all servers use the same format, and
+that ideally the global knob goes away. So whatever cpu.rt.max ends up
+looking like is likely the template for the fair/ext servers too,
+which have no hierarchy and are inherently per CPU. Something like
+(file name made up):
 
-Alexander Graf (40):
-  nitro_enclaves: Allow the CPU pool to span NUMA nodes
-  nitro_enclaves: Add NE_ADD_ANY_VCPU
-  nitro_enclaves: Expose CPU pool state under sysfs
-  nitro_enclaves: Document multi-NUMA CPU pools
-  dma-contiguous: add dma_get_numa_cma_area() accessor
-  nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
-  nitro_enclaves: Add NE_MEMORY_SHARED
-  nitro_enclaves: Add NE_ADD_MEMORY_REGION
-  nitro_enclaves: Document the memory pool
-  nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
-  nitro_enclaves: Add NE_ENCLAVE_PCIE_MODE launch flag
-  nitro_enclaves: Name the device's error codes in the UAPI header
-  nitro_enclaves: Log a reached device limit at info level
-  nitro_enclaves: Add NE_SET_INFO_PAGE
-  nitro_enclaves: Document the info page in the memory pool
-  nitro_enclaves: Turn the command reply into a per-command union
-  nitro_enclaves: Add the slot pool donation commands
-  nitro_enclaves: Donate memory for the slot pool
-  nitro_enclaves: Add the slot pool growth commands
-  nitro_enclaves: Add a helper to grow the slot pool
-  nitro_enclaves: Document the slot pool
-  nitro_enclaves: Expose slot pool state under sysfs
-  nitro_enclaves: Add the device add command
-  nitro_enclaves: Add NE_ADD_DEVICE
-  nitro_enclaves: Read the interrupt multiplexer geometry at probe
-  nitro_enclaves: Donate a bitmap page per multiplexed vector
-  nitro_enclaves: Dispatch multiplexed interrupts to per-queue bindings
-  nitro_enclaves: Add NE_SET_NOTIFY_EVENTFD
-  nitro_enclaves: Report the device's info notification
-  nitro_enclaves: Count multiplexed interrupts under debugfs
-  nitro_enclaves: Map the doorbell window at probe
-  nitro_enclaves: Add NE_SET_VRING_CALL
-  nitro_enclaves: Assert the layout of the ioctl argument structs
-  nitro_enclaves: Pass on the Nitro Sandbox launch flags
-  nitro_enclaves: Add NE_ENCLAVE_DIRECT_MODE
-  nitro_enclaves: Add NE_ENCLAVE_PCIE_HOTPLUG_MODE
-  nitro_enclaves: Add NE_ENCLAVE_CPU_OVERCOMMIT_MODE
-  nitro_enclaves: Add NE_GET_CAPS
-  nitro_enclaves: Add NE_UPDATE_DEVICE_CONFIG
-  nitro_enclaves: Document the driver side of Nitro Sandboxes
+  # cat /sys/kernel/sched/fair_server
+  0-3,8-127 runtime=50000 period=1000000
+  4-7 runtime=0 period=1000000
 
- .../sysfs-devices-virtual-misc-nitro_enclaves |  235 +
- Documentation/virt/ne_overview.rst            |  256 +-
- MAINTAINERS                                   |    1 +
- drivers/virt/nitro_enclaves/Kconfig           |    3 +
- drivers/virt/nitro_enclaves/ne_misc_dev.c     | 5071 +++++++++++++++--
- drivers/virt/nitro_enclaves/ne_misc_dev.h     |  206 +-
- .../virt/nitro_enclaves/ne_misc_dev_test.c    |   22 +
- drivers/virt/nitro_enclaves/ne_pci_dev.c      | 1600 +++++-
- drivers/virt/nitro_enclaves/ne_pci_dev.h      |  599 +-
- include/linux/dma-map-ops.h                   |    7 +
- include/linux/sched/user.h                    |    2 +-
- include/uapi/linux/nitro_enclaves.h           | 1184 +++-
- kernel/dma/contiguous.c                       |   36 +
- samples/nitro_enclaves/ne_ioctl_sample.c      |   10 +-
- 14 files changed, 8546 insertions(+), 686 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
+where a write without CPUs ("runtime=50000 period=1000000") can only
+mean the same value on every CPU: there is no cpuset to divide over.
+That seems to me one more argument for per-CPU entries being the
+primary form, with a global write as shorthand for all CPUs.
 
+Peter, when you say "granular (read per-cpu) or global things", what
+does a global write mean for you: the same value on every CPU, or the
+runtime/nr_cpus over the cpuset's effective CPUs you suggested
+earlier? The latter only makes sense if the bandwidth follows cpuset,
+so it ties back to question 2.
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-prerequisite-patch-id: 258b8c18168db49aacbda5156e33978b539666ab
-prerequisite-patch-id: 542b3d78fda912095b75a49becd1b93109befdbc
-prerequisite-patch-id: d7dba80cf6cdbf80d26679dffff1d65cfb3792ac
-prerequisite-patch-id: 318368e966c1925652b7976948f435d42b87c72f
-prerequisite-patch-id: eb35b5d713e7f50f6d1d02310c9afe10b1628fc6
-prerequisite-patch-id: 39a95bffd55d3e0bd5a182da5693a56feb3458de
-prerequisite-patch-id: 3e5dd7616829c0abbb67e96bb0a85e70d2ffa595
-prerequisite-patch-id: 759b5920f842d70e675770608d9088639c10559e
-prerequisite-patch-id: 99c6606e7b7703701a4eb6f3143d5594e148ec62
-prerequisite-patch-id: 9ddb5b971ed5bc15b8d3299b2d8a1be6a02e8263
-prerequisite-patch-id: e9cc48b0a3df828a115fbca1614cb9e0db1739ea
-prerequisite-patch-id: cd88e7e7f3fc9f53d05c980425b3a4495bf2a4be
-prerequisite-patch-id: a0c3a56907acac2297c800209faa2849a8df0e48
-prerequisite-patch-id: 5b5b5f137ac6385c24e6fe7e4a3a0aafe2194e19
-prerequisite-patch-id: ddda591788e29d6e811920b733ff00e7064bb806
-prerequisite-patch-id: b94dfc8bb1039740d88a30535445bb7b3dd1fe74
-prerequisite-patch-id: 35f5f0582930d62f9976cfc2dbb093e98d99b632
-prerequisite-patch-id: 883f545a287b207705785ae2b7043dc17c6b83ab
-prerequisite-patch-id: 9085d4b799e82556e746b9804f2cb6330edc6953
-prerequisite-patch-id: ea86014bb784ac8a8e69a1ccc60cbbcbdb412f13
-prerequisite-patch-id: 63dff43da52934a6e6f5e65c3e235a7114b6b4dc
-prerequisite-patch-id: 6474ee2f62b79962a32f166348518d172cfcb938
-prerequisite-patch-id: f53ee22764b5f13708cacd3e48a59a82d71a270c
--- 
-2.47.1
+Once these two are settled, I think Yuri and Luca have everything they
+need for v8.
 
+Thanks,
+Juri
+
+1 - https://lore.kernel.org/all/58cb2cbaf82c0f671213eaca46465cd5@kernel.org/
+2 - https://lore.kernel.org/all/c9eeab238a98617755772b8030109a31@kernel.org/
+3 - https://lore.kernel.org/all/20261130134522.GF2668564@noisy.programming.kicks-ass.net/
+4 - https://lore.kernel.org/all/20261216075633.GE2160990@noisy.programming.kicks-ass.net/
