@@ -1,109 +1,109 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452298;
-	b=4nNK0tebncM1B+d+DAFTFfB70/7e7aQcSC1w5DcIH/rOmG57IBys/ZA4f3TnwKxERIZu
-	 IiUW0E6B3Fl1ugP1vULRX3d+qIBneKyfL74PIx/zfhJN6kALrhWUtfWCc5ywZbACaTaFE
-	 P46djsq3ooIas+yj2NeE6/TxSzJ1UI94apafwMATCOPtJhik9thXSsYcfqWMex6hzO2TB
-	 +c5gNiekMe8mFsegGc9YHHHKMq2Q5HlZQTYW1FSEIjQ4g4zjK58C2Sh4rKex6+sIpT6TB
-	 2CrciY5iahOdf8xh5AtdO3uVp4ZuSSIBAK73W/vwmKomMrwd/79be5Jm6GDi810ehIg==
+	t=1797452303;
+	b=diRvGs1v/WEPURlYrGKAsLy/AfoZaEeJOL9zvRqpynVkprQ62sJR+ChbGUnVVYxyvkUl
+	 70hVC5vqWd66Idyv6pyUYlMxro0zN89u/q7QsHrM9+EVW1NZmxwhilxI3peSQPykpgo9X
+	 fj5z5RrwzKnz+Dah+IA9/CxAT2RrbknPEjKRF6C8fwI3STfVvDDkGVkvKvVgXmWl1t//G
+	 0oQpgL5t/makCCoec8Kd8P0T207xbLBfttyHwKQ2B6gz8OprLdI6sJfopIYvcd88g3PEW
+	 hWmCSG467GV5GOI9WaDElvGQxJWkPxcMdyUz89SmJ329FrTK5my8TJJwMJnQctwh0iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452303;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PsCHNl6p1iFPgJujP4FAS5+UL4BRGDQyC/5C9FRM9UE=;
-	b=Y7cjjcRAiyIny7dFPQSslXEJ+fvF6yfP3ZbB3PgVCo+MxJ/1BS4me8J9y3Us1wCWgyPo
-	 bqm+INcqJ++LKC7UdMOrXRHGYbjtLGji594uRIeV0KqdzDkYbSj118X/gw7fVGLoKrq91
-	 dWB3409U6kCQEgIUO33tr8A9FxIgFmA+qnQUbh5zZRwAD+ItXsmGHmdvhJFzyIwpLV6MW
-	 Kfjyq69hjZprbpW0XCISX70pT6eW5IqeZWp/Bmzdtc++bWbKgaZSq3utq5E4xIoTrART0
-	 fyCGAPdMLIcEAvQ/asGC6XCruDuByvz/buDr47kck1RIV6XNY9QY2znAIuVuweiHdOQ==
+	bh=pXHKRhBk7Lz28scWBD5r6TGxxNyF+qO3J2GSSpERqp8=;
+	b=4+fmhJZhNP+rHzihmWMTWES75EmEgSnkjdhnujSGwdq2ZU38POM8UlQSnkSxDs2bf7zJ
+	 ujWQSCJ5adhrQo9zu8cagmVbRhT2bT2zIAz9+fvzJb/xyS9VzD3mFiROsg5tACyy6vJB1
+	 ALTra2n/KUwJkK8G2ptr5lJccFQozbLwio962GWNPwrrqgFC/XIAcgyqrH1wfyRjEty/Q
+	 PIe9Q7p/sokSB2HU8JxgvYGpqv52vxLDe3AIYEJvceRgX2TO60cMLsuBz9XlCvXe1/unS
+	 VDOvsg26vRCjtZoWyswLwmVtMBqotsWi/Xwy820Meqh0ftGXnjZhJvKQ3EogJEbmYng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=AtfPzVTo;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="AKPXwg/8";
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="ZS7/3pyu";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G3MXLi5I;
 	arc=none smtp.remote-ip=202.12.124.143
 Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFC3606A688
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:18:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFC3606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253E6606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 253E6606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=AtfPzVTo;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AKPXwg/8
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZS7/3pyu;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G3MXLi5I
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 9E28E1300188
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:18:15 -0500 (EST)
+	by mailflow.stl.internal (Postfix) with ESMTP id A9B5A130018F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:18:16 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:18:15 -0500
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:18:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797452294; x=1797455894; bh=Ps
-	CHNl6p1iFPgJujP4FAS5+UL4BRGDQyC/5C9FRM9UE=; b=AtfPzVTo5311U26MBw
-	GgkaFNlneirtsLd3iWlRO2ZJSd9h1bj/0GyMvjf7MGaPvpknHK0zeFVeU/KRUK2j
-	6nGGCiNcvkINhUjc91GxCv//ZszWDMNPsZ/9W4fbinekgR3vChL1UGYxtTRK8XQU
-	M8j2PjIB5ouzNcISxq47CDA+u6D+4EZVuIZ8vM/+OnlnR4lAzM3KzL0VYOyq3u9O
-	Zh6eL08zprLNLWO1I6Dxc3nt58RtEiP0kYO9edB2iu7zj+xOF1tsmN/WEyBjffzB
-	T9xLimbuvVoCX/49mrmC7U3+EEr0knb8JVVx4gmjAoAyMU8fxv7cJeZSX3rVGXkf
-	AAUw==
+	:subject:subject:to:to; s=fm1; t=1797452295; x=1797455895; bh=pX
+	HKRhBk7Lz28scWBD5r6TGxxNyF+qO3J2GSSpERqp8=; b=ZS7/3pyuygLqJEGrSO
+	edqw8I4Uz+3Q6sEUBafym/UsJOdQmT9q1FzLy+VPwd/uyXYasN/Rp0RBd+7mdUfh
+	N2TjUFofPeujmNcSd6e/4EPGkPIdmaM0ksZv95MvikUyKbu7R5Qbo0OlJRAHeVsk
+	QviDou5AZblPj6ZlsEg6J27SgZNWPRMC0As2EK92OZ1w9t2bvsj4TYJG0FyVj1Rm
+	wZUFF4tz5xVsssAT+Nh8elVzxg46RdlE2luKbPKZ1VawCO5YQ2EidO2hxfhMbFB2
+	DMb0sXfZdKfS1SOc702Lb8G7ggu5JMCSEDjoQ3bU/SGRg8bMTPtvzbCrrxeAdM1D
+	F5cg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
 	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797452294; x=1797455894; bh=PsCHNl6p1iFPgJujP4FAS5+UL4BR
-	GDQyC/5C9FRM9UE=; b=AKPXwg/8CbzBKKSLVe4yQsf+W3zpBEhuRBOwdLhUOHAu
-	0CQxRLWLFI4mL6CA7NqlclUX3SwiMU7oCMkzKuBvXLQJmVBfAeBG6bAj9pox4sjr
-	cV1Sa+QX2YFNdI+SqoQFtOGXnCOC2VP5LATO40v0aiKpcxZLCocZFZgirBMM34/Z
-	ZZmTgqGnJe6dhKvUekz/xW2d8NXOxwdLcnXmktMlqDlVARJGDpPT6RtDJwLezzFh
-	lwyeVLNMw5Y5765kJRo7kLR7APfWQozmZWcGtuRU5yWFr3jtarllhM5BJADulgH1
-	pdZZ245d+osRDdvh+4napAB9sYg5QaN3Fe5jYSEyuA==
+	fm1; t=1797452295; x=1797455895; bh=pXHKRhBk7Lz28scWBD5r6TGxxNyF
+	+qO3J2GSSpERqp8=; b=G3MXLi5IeJy1r5CgaZrtCZ4ny1S5SazwOOc1eMojWJwY
+	IaxUqKgeC9xxbhCKbfww9MkEc5zbsvqTOarbIu/sCbxe5DVyP4CfEF9s6C6Tvslq
+	yDJV8AtC7SS6ugvaPK6f622MfscM8qYJ7afw9Cwg7H/x3exMQlXP/B8553L22tVF
+	H0eOi1X/k+QVNLsLtpZ2DblAQULHYRioiOKfEKkf5PQAHEax7YE9F02O+oJwQo05
+	rSp9g0wznSapgRFV6qVNN9nLL7dd4TxQjOTtudreqBYC166dcaV48CNCaR13yv6J
+	Ged0uCVhFNyYnAI5DazQc4ieFTK6HEPvPeSYWBnBTg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452294; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797452295; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:X0cnxmrag9RJzIk3ChjQhfXWnlC5yw93aQsN1XJqOaIDBEi
-	u3qqBcI1NgiCHNPFDOlGLO4p18Db1xf/VdqkskxAvdp781w/epf4O7yiHijpziNM
-	B1+xxO9Wzrs4BPJSiHpoHhqwijcgBQEysZl9r00euK6KY+yWD2TJu6PNqUgDZSGr
-	PwO66oIIFX+DHR0eRI+bongqktVJ6kwZXD8Fi1c/1yIdMoNSAgou1qwp5wiRyHwr
-	jvqb86SaCn9eyhgJvjCFZSGyPEByvjoh/6fxaC1ndfnQOvoYmL0GVDP6TRpccpoa
-	93kHBQoaBNVxkv1ERhLp9ScSZnyiePI17FsrXKQ==;
+	s=fm1:rsa-sha256:evMu0+k/oFG+2u0JpEcnLCh38osqJpLh/nYgOES3EDO8nmn
+	o/9myJpo8tXXHFT59zfmbxc7NVeFyiNXBYI3wbE2bJeEShBI7lI6G5mXkI8HWD79
+	LAp9Xu2MjWDNMN57+Tclt6Lln1goRZm9DtC37VLAG0/qjV2EiT83Z03UVfAgmcNb
+	g9hhdqS8Iichx43fEC4+oBEf+ANxUsZWb3wDj1WIcUAT9R8HzCQyb2bzF5iXvAH+
+	AXY7vhfVF+t+w4ks2oO183dtQnz8ugU8ZzlEqlG4goO13IWz/Cc9XZOfyCgoWrGO
+	tLqMd9RsceE2OzzqbjvTitcP12P/Ntmg2Lp0zDg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=10;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:651QeRkyJHQaLdE//8eWHXiWRuw1kCnHO+oN9HTL6mM=:rMK7lntAU4pgmU7NivkRl+TzHurXRfD3j3KF8fivq5A=;
-X-ME-Sender: <xms:BvIia_2hVS6Af4tO2HXhbdgTap-L2SjV8jm2ICuVjo0E4P046Eugmw>
-    <xme:BvIia44aykDJAxp9R5gk8wvUID376e886LlBuXZrgpBWtDJoJEwH-lZzBMUl0oLS_
-    wY4XCd_VtTYCB_sSyQtol0qBUqHYmfaCWFVqOFDRBfo1TRZGla6Aq8>
-X-ME-Proxy-Cause: dmFkZTExQOI8v/oa1Y+pRlz/xhpMPgx5h5v8Yk6Ca6QwJLCHcAcBsyDFTR/9xtc6h1r++i
-    aGAnOy2dSa4KbRUHSZ13G3qLs2dvfd0Q4m5iOdVf+mLFgU75TMrn4QuR2nKIv2Cxs5zunj
-    6NlRm5YctzutBOPyALwx4wjDb9MxEOgazv4OHrK//ogzY+C9j76fjnlqGlBhSQOJ3h4g7X
-    2kcNXeOB6knltgkPR6N+gIt9Z7BfKdtBUgCreMNTtOnmu8xe/BU7MJyN10VQCCEfZTs9Oz
-    e4bHaUwMoMxvOk7uq+qFoAfUeyMTR3x+he1fRXd9mlXfFVw6EpTsnJAARfITgC/vpQz8nf
-    4sM1Z6RZ0ldd/IzqSs6hEaQk5HljC87yozRbA3KC1Pc/5liFxnXXB8FIYDOlTlU64b2GzD
-    X2wtcEii1nvdI+q2UFfUDQC1OntBMfDCJPPfUhvTNL8RnBEvW3e8Sd9ex7V2OBLcyk45cQ
-    ztMhItAEHQh+2oU83CGe1r4NTFJP9GBZNGPviAGfZ3wwP4i+iuQDPiTPm+sq7W69EWIuQm
-    5OuVPrmHJOsaA3KnvivnsAzRNT147odW++WgjT/6DRSy0kjNYhp2F+6rmzBLR5aUNmZnoN
-    3+1DMjhfstNueGHgF4Kzg03+qQAThcicnit3wEAXgtGl+EW4JFF+RxMePLRQ
-X-ME-Proxy: <xmx:BvIia8PAPvnubPlggoFUkM7AMSSWSr38BTCb3ksQn0xFPdZveA9_FA>
-    <xmx:BvIiazqzWt0JBsKOIksEq2Qk0msUIUg1Nq8h_Hzq3iP5JRjZNZjJvg>
-    <xmx:BvIiaxdA0YnaMAc1KuzVdtsyqVm8A5CgRr8lhVVzCAmSSHRT01cJrQ>
-    <xmx:BvIia5RTLge1VOPFQqD4tODfvrL-L0W6FywFCa7Vdbtn4dyjo8_NqA>
-    <xmx:BvIia4S86fki9Vjr7kceKHV47F9liEzOo5xRHJr_LZvVLKCfcHmhpjQw>
+Message-Instance: m=1; h=sha256:DBRI8stxkvJVO80OyfK4w1ifazLPYerrbnwu9zRuaW4=:TN+BO122/pQAV35eFh7w/nokF+Oa6xSwEaF8+Vh62LA=;
+X-ME-Sender: <xms:BvIia77IgbVtY-6J0dzNV7vJgG1D7o-cWKo3Wy5MWX3X0KGsEeOZ0w>
+    <xme:BvIia7sAVJFdFm3D5uvO-jLzwqiuxtNvLxxSR6gP8rDo3Vr31nhkxDIURcIoCEgjD
+    fqRMpHbZG7pwOMouPC8V4zWFWHis0-XtBB57kLMsmK-Vit8WqlUJw>
+X-ME-Proxy-Cause: dmFkZTGEXO8kGc6Br29jGUdZZ+q0IPYVTJ31O4kjtf0Z1AAX9nSdoai0mtEINa+FM/Ipmn
+    nAFgQyQsDO9EXKm9QDdEQIL+NYViKjjvilA1iTNniWM7imGvnNgNOn6JIkHlUJhdjWNL1n
+    4mEfbo6CT5az9TPWXPykeYt3xyxKsD2/Vkbo/uPZhvqHrqlUT/EqEc05oiKNYzYHO+SHI/
+    CD7DFwff9kWdAXuvGw787l6J88MdOoywATq7+YE4iz9Z9ilm9m1ie+YYn3b8Xr+adlmED/
+    xuc0Qf/Gx1lIMUDcMXbrwqoPsipys53q+ow70usurB7s2iY6w52iUrygXSNCwNreJb1CVP
+    MWMm0Prkhya05dQ0sHbv9ifBsxf5bFGUe2z+EUGhBrlmGirWEKvocEHJgojMF9tF0HDdCf
+    ZVqJdynn9WZRMIzGNCo8jGOaeU9b1bQCdP6zzwh5bROlLcaExpq3o7XCM6X/hgylgvcCKN
+    ScnfO5ZfXs03Ipnl+7j1lLXEkbNcFMUdrHQY8snvy1eCr6fs4SiG140EuXJzoUgWQI3VxW
+    ACGzgEi2oumuzQWZGVuJmcXv4b8Pn08kPlGVRFSQELGMm8W9cUJsIxFSyVjGP+WPft30BR
+    MUQRKbb2PVk6i8z1ldPI4XyacWDhgf/xa8BFre9ozQDQDP1/igHn2CENP4lw
+X-ME-Proxy: <xmx:BvIia6ptDQm6ra0F4tFXO2jVQAnJ9lSSx4Y2Fv8IctrjeaYsXOMkQw>
+    <xmx:BvIia7NNqqLW9TESvLht0lrLGuIjLwjQlQ54MfP4zfH9JcCp2Oc1tA>
+    <xmx:BvIiay28c6Z6Met0YzkiShUNOFk0q8nTRhsEyUwC7G9GUG7fPesL3w>
+    <xmx:BvIia6BCYGdQky5L3Q6Z-eMkCUeOIcKAqh5zaEbtCFA066FOWnDUMA>
+    <xmx:B_Iia_KVusurCuUeFM7y3tuLribebi_VMF7Jmo6XEEYbrfTuijNfyHI0>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 381B1B6006F; Wed, 16 Dec 2026 15:18:14 -0500 (EST)
+	id 0E2EEB6006E; Wed, 16 Dec 2026 15:18:14 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -114,43 +114,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AJST1b0Z9ldR
-Date: Wed, 16 Dec 2026 15:17:53 -0500
+X-ThreadId: AiYjveeDp0sN
+Date: Wed, 16 Dec 2026 15:17:46 -0500
 From: "Josef Bacik" <josef@bacik.io>
-To: "Andrew Morton" <akpm@linux-foundation.org>,
- "Michal Hocko" <mhocko@suse.com>
-Cc: "David Rientjes" <rientjes@google.com>,
- "Shakeel Butt" <shakeel.butt@linux.dev>,
- "Alexander Mikhalitsyn" <alex@amutable.com>, linux-mm@kvack.org,
+To: "Joseph Qi" <joseph.qi@linux.alibaba.com>,
+ "Mark Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>
+Cc: "Heming Zhao" <heming.zhao@suse.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Mikhalitsyn" <alex@amutable.com>, ocfs2-devel@lists.linux.dev,
  linux-kernel@vger.kernel.org
-Message-Id: <20261215-b4-oom-trace-uid-v1-1-848fe92db73e@bacik.io>
-Subject: [PATCH] mm/oom_kill: don't trace the raw value of a kuid_t
+Message-Id: <20261215-b4-ocfs2-acl-size-v1-1-e80723f82779@bacik.io>
+Subject: [PATCH] ocfs2: use the on-disk size of an ACL entry
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-The mark_victim tracepoint has the raw value of a kuid_t, which only
-happens to be the uid in the initial user namespace.
+ocfs2_acl_from_xattr() and ocfs2_acl_to_xattr() use sizeof(struct
+posix_acl_entry) for the entries in the xattr, but that's the in-memory
+struct.  It only works because both are 8 bytes, and breaks if somebody
+makes kuid_t bigger.
 
-Use from_kuid() instead, like the rest of the file.  No functional change.
+Use struct ocfs2_acl_entry instead.  No functional change.
 
 Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- mm/oom_kill.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ocfs2/acl.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index 5d48bd862c27b..55804b3aa2d2e 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -764,7 +764,7 @@ static void mark_oom_victim(struct task_struct *tsk)
- 	thaw_process(tsk);
- 	atomic_inc(&oom_victims);
- 	cred = get_task_cred(tsk);
--	trace_mark_victim(tsk, cred->uid.val);
-+	trace_mark_victim(tsk, from_kuid(&init_user_ns, cred->uid));
- 	put_cred(cred);
- }
+diff --git a/fs/ocfs2/acl.c b/fs/ocfs2/acl.c
+index 801a2f56ad08c..95bae30a3c30b 100644
+--- a/fs/ocfs2/acl.c
++++ b/fs/ocfs2/acl.c
+@@ -38,10 +38,10 @@ static struct posix_acl *ocfs2_acl_from_xattr(const void *value, size_t size)
  
+ 	if (!value)
+ 		return NULL;
+-	if (size < sizeof(struct posix_acl_entry))
++	if (size < sizeof(struct ocfs2_acl_entry))
+ 		return ERR_PTR(-EINVAL);
+ 
+-	count = size / sizeof(struct posix_acl_entry);
++	count = size / sizeof(struct ocfs2_acl_entry);
+ 
+ 	acl = posix_acl_alloc(count, GFP_NOFS);
+ 	if (!acl)
+@@ -66,7 +66,7 @@ static struct posix_acl *ocfs2_acl_from_xattr(const void *value, size_t size)
+ 		default:
+ 			break;
+ 		}
+-		value += sizeof(struct posix_acl_entry);
++		value += sizeof(struct ocfs2_acl_entry);
+ 
+ 	}
+ 	return acl;
+@@ -81,7 +81,7 @@ static void *ocfs2_acl_to_xattr(const struct posix_acl *acl, size_t *size)
+ 	char *ocfs2_acl;
+ 	size_t n;
+ 
+-	*size = acl->a_count * sizeof(struct posix_acl_entry);
++	*size = acl->a_count * sizeof(struct ocfs2_acl_entry);
+ 
+ 	ocfs2_acl = kmalloc(*size, GFP_NOFS);
+ 	if (!ocfs2_acl)
 ---
 base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261215-b4-oom-trace-uid-f7d694a2038e
+change-id: 20261215-b4-ocfs2-acl-size-1c9b1ed8084c
