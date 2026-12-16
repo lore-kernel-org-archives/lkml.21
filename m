@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410789;
-	b=heuPM4LuZlBGNIWvyzv0KYLlZk16x6005r5wJbgdwv1ErNGmqQxI+FFBNgkocRjmeclb
-	 bRRJ9tOxmr9JP4aiqGlJ/5TSkzXz1GBepR3Dg2T+hHWDlPGXJVAt1BEZ3PTFag5BkA/qL
-	 /WoE1SCYxJvEYqWDHBTA5YT9xuG8wsRtIn+s+Ii46+fUkwqgOzpjDYua1Ns8ev0GHiin+
-	 mEJaE1at04xldAKnzS/q3rmtCCI5gfYfJDX0w3eJ+4L9JLTIPukKr37f8uoQUQ3l2oepr
-	 E/Dh6/kHnWFqqohrEPp8i0RS9xb2rAC4ujHkYL9gSmXwZBAs1Do9JSMnAfxh0IxmRaQ==
+	t=1797410790;
+	b=2j0cOq6JYWJC0Cs3YkKPegmAtbBXjvfg6ZzSydwr8Dsj5zuvyKboJO/GMX1rFqJMCvHJ
+	 8rGpWY9okBUyXg3vSmv9IcctHW/yQP/tUWhihyBECOVQHptFB0y3VgN9WE3Qf16oOtISW
+	 zaCx740TbJ49Cl0wfsQGNLtNWR3WR8HXxQYGEFnQzpZVbmn6ViTm1GOGfFzU01P4bxkJL
+	 Zez9gaakA9BwTwFaz6WrtzPSV0y3FbriiCtb4BlNkm3/uPp4AkpxwIJB9HTEt2wZIgTE0
+	 tPMmTDtMjBypdpcG96UtOcibjcf2fTIaK4S/GtTFpoVIoAoo3ZVWBeVQOY7mJXzJthg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410790;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=E5RFiZF93B6anVbPFj1hbNDcN878vBdcVIYhTOcghrs=;
-	b=H4/7PAioZE5w7OMCEtLG9v1DVrklWyoan1alkaWbXxRfLTfjXGXVlRZsGZnc0hJpS2yx
-	 5JId5u5htobOwuBTvUtJQtIJssSx7u7PFqKpmAdHu7cErWZ7ynWO9EeC2A86iqUGaz9Ny
-	 mowHgAFZ8vKSsXESCMLfq57P6Km9547v+ZJua4Vyxa6o/NI4Z2q+2qy9D2pslUEwHLhVE
-	 uPHlGtq2snq9S2eSr6sGf/p+VtpRyqDmS2SBJuwrYA3kHxBp713ZPh822K1msaVtGloa2
-	 1pdYdGl2p/BFMeq0/FZ9J6NZn5GrmSbVriKd/CaBBPTvAUktp8abDZaxBpKn56gZ7uw==
+	bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
+	b=40KXsC+ujdSLjpqgxZkONokAP4gWNzrBwCcv5GFs+IEDwdEkJ2IsJNUsSLCoH8ZMV1tS
+	 5xzbfyTfR5pA4c7xkjLBjkkpLibS4DUcrVlwHkSsVdN2haYAhhfsCCUNSMpFDX35D/NBW
+	 IeK27ucbskkHkIuoqG4AndQDJOA1QVvDsSPNZs0eD6SF8WhY3Cw/B6HzJV6wj2aiM7hA6
+	 QcvZWyiEni4NdUbWE4P3gXYuzoNW3WBCF2VLKsgBxng60eFtwx+7wnrnyWaAjeHv4ne02
+	 jANQRF65jC5IVHhkiYOtAmfQIg1AP0BJQcG3pvbBpNSjHCJNcz7vNcMMXBMaPsEUzHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QNFp+A6O;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=jnLMm6tk;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12FC8606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:46:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12FC8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4557606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4557606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QNFp+A6O
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso829455a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:46:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=jnLMm6tk
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so14955395e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:46:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797410787; x=1798015587; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E5RFiZF93B6anVbPFj1hbNDcN878vBdcVIYhTOcghrs=;
-        b=QNFp+A6OGEvPEEimo5oGLMho5wJl4s+QnAfuA3MdpbFk5elzm+hsdG/u4d0jeTd8xE
-         qNd80ShMs5PB2QGhaxuMNTnygtCGEnBOCmsEnMoJzugm3ecnE1o85sqUnqcHBLc5CCI6
-         Cdv7GYp948A7vAw4kckdkUrrXLxGW6JACH07I=
+        d=clyso.com; s=google; t=1797410788; x=1798015588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
+        b=jnLMm6tkxP3KAFYr+fFv90sHr1Jyg9ihSX4BxemNix8r417VooK/iXaWF+cU7tK33o
+         H51dJ/YpHHrTOqlIQ6tYj80B3ytaaJwt8SoZExnNXL0J515de9DtVvUQUmaxKR9Ww7IV
+         ZCRHZp7bTQ1lAZG5j2FKOMnucoGlRbB02HTF/mpT/W8+6VXkkdnEQnDxMQV+y+RuNzoY
+         QjtgqNK9EC5K+B0EfHU3u1W6xmwuGmj16hnKuf6uKgNWAGBfCEJwWqLJ84ms4bBgqNOX
+         eVZBTN1hQtIlN5dRj9JYIBI3kp6R/calRLkahWHLP8qNAff56fSJRlqPW31nfDF80qaP
+         mxaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797410787; x=1798015587;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797410788; x=1798015588;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E5RFiZF93B6anVbPFj1hbNDcN878vBdcVIYhTOcghrs=;
-        b=baxJTuF25sprcgUCrq0myPv73hPEjR73KiraZU0XJzwISLgrUtSnPVqJLccCQ/tUuK
-         Wae6xLAcYHBCLk6a2WuHGj21GLxX1Fqhnp81ErcKCArd60S/btLtD4Mbmc7UGaPXhhnS
-         02Bfc9LxOBnaJy1erVJkTccH36sxa2BJLPdQpu9zravOLC6WHvuXsHPs5ABDWGn2AGCm
-         NFFIVbKKzOCmD+R+GNkR/CubKLG3xc/b7A/vZwT0JGO5O0GDykdLmHdvb297NeXcInDm
-         y+tI+HF+Up4NrcMvwr61KVv0QmVMlQY1288acqujPNDlZOWe21rm+gRHeHhhMvMyQ1n2
-         qJfw==
-X-Forwarded-Encrypted: i=1; AL+hErG0lAqPfWFYKzxArhl2IG4EyW8BKHtGfZPmLkbQrCfwnwO9poIWIhJwL5fI9ANMyiMwdoI+7kmQvCijxxQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvqiFl0UdHieQpehWzpEhX2rkbClbKvEtTdjqWrxfsc92drUNY
-	78PB+dXJjlMonVsUMAHIj8sfMS0AAZQOFJH6roHBTfLdkvAMTyPIZX2Ixoc/8es7xA==
-X-Gm-Gg: AZFdTZe0l/LdjIEWvJ44sZSdN2tiIcCDjLz60FKf2g41SrLLhh+zGqaK0TdSBVZnZMs
-	yG/wp6nGUuAL28RmdEyb4JEUPR+874A9AIHVizZgyLj+2eSjB514TgpkGolHDOJIHscruvkPTIX
-	HFKPFZk91/rYGUa+U0J75jWhxJPQMAmCJJ0VejyLAu0mX5yVcEqkdU3+f+pC6dyXNT/gQw5hp3W
-	ZcLdepBEpA64v+rEBm77+fgObv4a5NxKWbIRgM0ub75PtbWH76c5cYeoHDZUWaEfCQ5hmlxVwKY
-	Qesww81IQA3yKH2diHehOlrfEgUu67RxIBrbgs+d9SzeD8L2WSnUy1iBO4/41GPJJ/JI0mcRJg3
-	okOThejv4DTCSkC25H2vQZi1rwxtAnFFAnF/mr/D/yIdE477kaePT1NVgF+GbpYf68hhxUlHNQQ
-	eWHNXxSCrQwjChfVyOQrmC0pyQNv/C57OVIwkGBaoBGvc3TIizg8ZT1H701HarG39mQq9E6BecN
-	FlMVuwfV1kZ9RZQzLf+qSAdTB9vO6SDvkDgdU3EfuXISUuGWW4tnpunD86Mq/V75nT7BkqAA2Qd
-	zxZwzyQTENce8/sB1jGm948agIxEeqUIfyfyb5GWiYNtckk8tdQCA/GAdJ/n/MW2HPwyNKmHNXX
-	+LYVyXQ==
-X-Received: by 2002:a17:90b:39c5:b0:3b5:35eb:5e89 with SMTP id 98e67ed59e1d1-3b94c96d42bmr1145681a91.37.1797410787102;
+        bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
+        b=GJqklAxdGRqskzXjkS2VBAFfvCy8lUw3hd53gx0CjlDktAMWttYvpSE0B/Oii77XBO
+         N/G3ObtcbFq5nL8HarGo+tdr42GpjC2Ys4i4ypBD9s1oqIrzfugxwfcPyq/HKVzAXgZF
+         Y9I6znH1xDL0mH7+h2lf5kcRANEL8Zjj0EzHHIz0BlYNGO8pe5lKw3JtkMHPI8R5djcw
+         CuYt9+3SmBsQCf6TZT7VMiR1ktGQtqVFtz1dUMvwgsQL1GFfYKJkS3vwCJBbN806KGD5
+         XgUs1d2zlcS/HYQxRMECPKhU8JYDBH7nrtILUsdQaggkyHlFUO6kvgG/ajbiTWG/UrI+
+         OVaA==
+X-Forwarded-Encrypted: i=1; AL+hErH2pCtmJpLAbhkEi4UdxhlW54gzDdxCHw/w/jANAbF8TwNVq+h6v3yKRttfQ+obIySt6Jfx6hnmc7YreM4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERHas9zK9eyMciHEDHsPJqCY+2XbkQ9yzda3LrsCrEENzByiq1
+	/6sYhE+y8Xf5EkM0YQQYonqt7GeS3rFuE04s/sGhVOghToDjfJVKoxSNYIe/h8ZbpA0=
+X-Gm-Gg: AZFdTZcQx6d6KgEjzHVTbQBOraB3NIl4kPSud9/t5WIFukvlXX/MX3WzEuKBkhYsNK4
+	S6pB3AfxTNuV018LPqGj70oj0oO0bn9QCxpT6q4WN2MVmHa/J+8A+AFzBbVR76UeareE2e7BgpE
+	QerOKgW4hAOjIlEvoOINOFeK+zpNtcTnaEfEbHKcFw1qyRWajpNqrITX2XhWNyVUEu4fzIp3+lj
+	cwoOogy0bGdNqTowEnLq1Qb9Ho66yDHPhjzutdEHFKgCYZOmDOrhhf+B3DpUELw2SR7W8iIV2Sq
+	liqNqgI22dDC0+xX4CmoMdHa+nJXWbZhMro6+Afv1d6olilygitbqSvenNnJScXon2d8gxMXWRz
+	U294G4BAXNaF3UIIzz3l+Qdnx+lALt8E5VsBmhnz9EKmFYWj2+Iu4otPkaAhnOEc+D+s79wbDV/
+	arHwCoCuWPJnu7PIkNI6fX1Z2qcfJTS8nO3r8Xd+ab0DCNJOwwprKm6PFHNQ7U4gR79yhhq6KeJ
+	UiUksyqB4dyXiazLYElmqBhNCZe+HH9PtLDPyuCePGZ2tcPHr60lGGZBFZhtp8b10PP9CEwn7mF
+	wMESJEJGm8Fm98A2D9eNhXAH1pma+G26R2oy9iOCW3b6y7kUXZ8QOIpzb1gArdkF0qY9efpCA4o
+	BlRntz2+3wlm2Opp+TcR4Uj7NP4BIhCUKcYLusDt7+/KibE3vl4KRBOPJHWfUTUR8hLwNEpFCb5
+	CXCTS5WzM=
+X-Received: by 2002:a05:600c:468f:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bd934885e2mr30633265e9.1.1797410787944;
         Wed, 16 Dec 2026 00:46:27 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:c7f7:bb47:1ee2:f28c])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b94aee8acdsm1589287a91.2.2026.12.16.00.46.24
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8c3e9sm1905337a12.24.2026.12.16.00.46.23
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 00:46:26 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/3] drm/exynos: Fix interlaced VP scanout validation
-Date: Wed, 16 Dec 2026 16:46:17 +0800
-Message-ID: <20261216084621.861491-1-wenst@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+        Wed, 16 Dec 2026 00:46:27 -0800 (PST)
+Message-ID: <1358c6f7-f1af-415a-9570-92fcc9f276ee@clyso.com>
+Date: Wed, 16 Dec 2026 09:46:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,78 +94,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] ceph: don't block the monitor dispatch on s_mutex
+ in check_new_map()
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
+ <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
+ <20261215134443.3658249-1-amarkuze@redhat.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261215134443.3658249-1-amarkuze@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi everyone,
+On Tue, 15 Dec 2026 13:44:43 +0000, Alex Markuze wrote:
+ > Please address the reply ordering and export target retry in the next
+ > spin of the series.
 
-This is v2 of the series fixing interlaced VP scanout validation in
-Exynos DRM.
+Hi Alex,
 
-Changes since v1:
-- Moved hdmi_mode_valid() to exynos_hdmi_encoder_helper_funcs and
-  dropped the broken connector->modes fallback loop in Patch 1 to avoid
-  desyncing the HDMI PHY from Mixer and to eliminate the unlocked
-  connector->modes traversal (Sashiko AI review).
-- Updated Patch 2's commit message to drop the reference to the removed
-  hdmi_atomic_check() fallback and the inaccurate claim that exynos_drm
-  does not call drm_crtc_vblank_reset().
-- Tightened Patch 3's mixer_atomic_check() to require fb->height to be a
-  non-zero multiple of 2 * fb->format->vsub (catching 4k + 2 heights
-  with odd chroma scanline counts) and dropped the drm_gem_fb_create()
-  description from Patch 3's commit body (Sashiko AI review).
-- Link to v1:
-  https://lore.kernel.org/all/20261215072415.2975393-1-wenst@chromium.org/
+Thanks, I reproduced both.  They are also there on the tree before
+this series (the reply race gives the same cap_id WARN in
+ceph_add_cap(), a failed target reconnect gets the client evicted),
+but the fixes build on it, so I've posted them as a separate series
+[1] on top of v3 [2].
 
-This short series fixes an out-of-bounds DMA read in Exynos Mixer's
-Video Processor (VP) interlaced scanout path, reported by Sashiko AI
-review on "[PATCH] drm/exynos: Switch to drm_gem_fb_create()" [1], along
-with two prerequisite atomic state-handling fixes that prevent the new
-validation from being bypassed:
+ > Please mark a reply in flight under mdsc->mutex before changing the
+ > request state and clear it after trace processing and result handling,
+ > including error exits. Have reconnect defer to an accepted reply,
+ > dropping both locks before waiting and rechecking the session and map
+ > on retry. If reconnect wins, close the old connection before dropping
+ > mdsc->mutex after the in-flight check so an old reply can't pass the
+ > generation check.
 
-- Patch 1 moves hdmi_mode_valid() to exynos_hdmi_encoder_helper_funcs so
-  both mode probing and atomic modesets validate the HDMI PHY pixel
-  clock and reject unsupported modes cleanly, and replaces
-  hdmi_mode_fixup() (and its legacy connector->encoder scan and broken
-  connector->modes fallback) with a minimal hdmi_atomic_check() that
-  only updates crtcinfo on actual modesets.
-- Patch 2 moves the MXR_BIT_INTERLACE flag update out of
-  mixer_mode_fixup() back into mixer_commit() using adjusted_mode->flags
-  and atomic bitops, and switches MXR_BIT_VSYNC in
-  mixer_enable_vblank()/mixer_disable_vblank() to atomic bitops as well
-  so all runtime updates to ctx->flags are atomic and MXR_BIT_INTERLACE
-  stays in sync with adjusted_mode.
-- Patch 3 adds mixer_atomic_check() to reject interlaced modes when the
-  VP plane framebuffer height is smaller than, or not a multiple of,
-  2 * fb->format->vsub, keeping both top- and bottom-field DMA accesses
-  within validated buffer bounds.
+Done that way in patch 2/2, except that the count is taken in
+mds_dispatch() for every session message: snap, lease and quota have
+the same gap, and it covers every exit of every handler.  With an
+OPEN reply held across a failover, the reply is now applied before
+the reconnect and the WARN is gone.
 
-This series has no dependency on [1] and should ideally be applied
-before it so that the drm_gem_fb_create() conversion does not widen the
-out-of-bounds read window.
+ > Please track the outstanding target reconnect separately from the
+ > queued work bit. Set it when scheduling the target, retain it across
+ > build failures and have delayed_work() retry while the rank is in
+ > up:reconnect regardless of s_nr_caps. Clear it on success or when
+ > the target reconnect no longer applies, preserving the open fallback
+ > once the rank moves past up:reconnect.
 
-Note: mixer_mode_fixup() also mutates ctx->scan_value during atomic
-check; that pre-existing issue is orthogonal to interlaced VP scanout
-and is left out of scope for this series.
+Done in patch 1/2 (NEED_TARGET_RECONNECT); a deferred export's target
+that couldn't be opened stays on pending_targets, which delayed_work()
+retries too.  With the build failing after EImportStart, the client is
+no longer evicted and reconnects within the timeout.
 
-These fixes and commit messages were identified and drafted with an AI
-coding assistant (Antigravity / Gemini 4 Neon) following the Sashiko AI
-review reports on [1] and v1. All patches were compile-tested for arm64
-with LLVM=1 W=1, and have not been runtime-tested on Exynos hardware.
+[1] 
+https://lore.kernel.org/ceph-devel/20261216-wip-mdsmap-reconnect-fixes-v1-0-5b3f8291a6af@clyso.com/
+[2] 
+https://lore.kernel.org/ceph-devel/20261216-ceph-mdsmap-dispatch-stall-v3-0-d0769f2d0cb1@clyso.com/
 
-[1] https://lore.kernel.org/all/20261209092741.3169037-1-wenst@chromium.org/
-
-Thanks
-Chen-Yu
-
-Chen-Yu Tsai (3):
-  drm/exynos: hdmi: Move mode_valid to encoder and replace mode_fixup
-  drm/exynos: mixer: Update MXR_BIT_INTERLACE in mixer_commit()
-  drm/exynos: mixer: Validate VP framebuffer height in interlaced mode
-
- drivers/gpu/drm/exynos/exynos_hdmi.c  | 65 +++++----------------------
- drivers/gpu/drm/exynos/exynos_mixer.c | 56 ++++++++++++++++++++---
- 2 files changed, 60 insertions(+), 61 deletions(-)
-
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Xiubo
