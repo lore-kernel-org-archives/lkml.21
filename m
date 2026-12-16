@@ -1,45 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412299;
-	b=3A++L85y5hVwiGp7RCRuuCsh8DrK2EFjMqfxxgMuFkGziCQ7Yhci+5Z01iaII8JK6RpI
-	 aiokYS2VuwtI7DavDmbpP3avdogPnA7jYdV70ZhehAsTppMhfbsE29IEHT66YkXZ8sw/O
-	 fmYYp9ofJgQ863NzyJUjf10qJtk////OjziPRGPP5Jq9WXrGivklGC38NVRd/MPzrKA0+
-	 FS1spmvezNOl1JuT7Gk91ePHNWxzwiY/PuFk03k4bpkcu1mIKEsKxJxLaioJI2nIYAOWt
-	 5jM46j0f8YgmMwVeOXiW2mETV32OQhWmZK0eVGbSxZHdVXlSSuAoaKlcs3UCnuYZMew==
+	t=1797412303;
+	b=bcFJUkioXnT9VKWrueTSMSI7Qd6WwnOvdZU/cQrHE9I3mT2VOZCZDWGyoVazvT7PkB2v
+	 9n/qCusdoEyqnH0UXLcQBqQ5J7adlglonUtYx8Cs4GfeySdhBXJOGq7EGRUsC5OH/93Fi
+	 8BeDkb9Ou+KAVeOocRSk2oB0fXu68AegFOqt0Wk5XFHDpt6Ncfhb1GIO0Q5IRPUl2exUo
+	 tRK1cXfuXAwpCIVKE7zvUx8kfzTG7jUAnllHnFrGN33eD81qsHh+xkWVr6GHV0Cbn7A5m
+	 mhYj0KypTgOvd9eDKLym0kL9lJao1riux209iBZmxKxixi6Yhw6awur9JxUIB36aUOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412299;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=iIXADxsFQMesCzdnMOkg19M+IESPYudB3KalMTmpiM4=;
-	b=seZtN+awNPlLE0uL6pj1NcvUdQkngNQvPG0ys0r5sz243MtOjusLSMceAEFSGSw4EZ8p
-	 8kfeDCMpcYjUSn4xJPf4UXvo7k72m844CScJpXYwUz12N1J6aWFIG7rQTqzlc7joxyizt
-	 NxMmwFwxG30uf6UvobZatIODZJPUf03badxysOoZT0z1MREiEdjamqYWEGNpag8PLylXp
-	 gV3C6aM+rCXVTiQz/zvcwLvmJjt79P9ApiI+TAPEn7xWwhSGKsthN0Xmy7xljyOz4yFY1
-	 jzTeP+yyQLOGfXNwSX5ozZVUyudn/J1kteg+OQ9DVctPmQhkjPhk9cZHcq0Td4P+FsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412303;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=yYJw9HwA/jfMZthMzM4YrsLhDD4hvM2Eu3HOvJG//W8=;
+	b=RmJVyETowImJhuXUor6zZwmX6hJM7+tW9bjnClsla/AAGUZfUcKvenuNVsX6W1VKtjln
+	 em5VUoWL1xH7a11dSUbVTIdb4seNwrMdfYOYAfcIJGO0bLkFWdTVJuHyYeio8mgMYR4cY
+	 NfyMsvtqMIeR4GBcs1W21AcRtBvwNQxoj1EWSFCjolZua8ApSLuGgAKfbuji16crUMd/6
+	 JHEDJNpT2N6RCRBEF2z/h0lKY8TtwD76oPnprOQUowyQxgnlyMsU7DhqegWHsf0sK2RE5
+	 k5Z7H7hOfbbouFuv7yOYI2KIEV0GpN5tbjYIbOkTik5ZhfyREZbJ/X07ykwfA+AterQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMnOkenx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nncaov1Y;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA03E606A31F;
-	Wed, 16 Dec 2026 09:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9F6606A320;
+	Wed, 16 Dec 2026 09:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D9F6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMnOkenx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECF821F00936;
-	Wed, 16 Dec 2026 09:11:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412299;
-	bh=iIXADxsFQMesCzdnMOkg19M+IESPYudB3KalMTmpiM4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=IMnOkenxHbsMUczo/RyQBUHKKle5D3uZlfwIK+OyPJ5vTHpDcTqDqkwFjB0kV3GJU
-	 jDmotzSuj3fxq4zHTzPQ4EKEQ0uueV3lJlkgHeMNdM+AHhaW8ibZoVfd5Hdp2wH/I/
-	 /XG7/3gPUK3mM2S4Bt7It8yjR0HgKFzjUtQKFXKZtNbHzWLFijXMcCO1H5QMpCc0TB
-	 zlaOHEat4tS5qeeYSYBGZgDoejlUaYQKXKQa1KO3N6DSqxo/LLAt18rBe4giTDJKsO
-	 16IPFOcGove0ejC1+DtyEUUgKl2Mt2t2Sx41ucuUL43mv0XOSaggWSGXiO9L6xaV4u
-	 rB5M/v4OOLhJA==
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nncaov1Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797412304; x=1828948304;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=yYJw9HwA/jfMZthMzM4YrsLhDD4hvM2Eu3HOvJG//W8=;
+  b=Nncaov1YDqHalSTPRKMRyPp7cDCHI4LnpRg5zSxe8NztLzdqggzPxi66
+   icabpoKczHc/pEOYJ485OAJv0UO0TUChvi8LMlHiOqfvAuV0frm2oyRhJ
+   pcqOvUOLViZTDXMAlNcbiSrKTXCKnWKKxOE2j4jvo5R/j53b5KBHkukRv
+   503J/L49CtAukae0STucssrMnb9nm3ztCdWm8LQQd9khEATDHc5hNKhHw
+   l4PWWoZQRPTbrvPzaPs+74PeCSme5JOOInyR4hsf5lTwiBR6lSB7FsbL8
+   q7UzjaWhtYPgvgvZFikAfLizvfw2kcgowZ2iOUsxDkj55Ax4jdcR3+C/t
+   g==;
+X-CSE-ConnectionGUID: tfdaanzqQiyeuO7PG3uVDg==
+X-CSE-MsgGUID: l0hwwIOLR2Sguvv0/0BD/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6513838"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6513838"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:11:43 -0800
+X-CSE-ConnectionGUID: g6hxKizsSti4rJQlS+fsTA==
+X-CSE-MsgGUID: SGNDLPp7RYunOlreAwG4XA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19015279"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:11:41 -0800
+Date: Wed, 16 Dec 2026 11:11:38 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Mateus Seiboth <mateusseiboth@gmail.com>,
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO
+ lines on resume
+Message-ID: <ayJVyh3hQh7zn3bw@ashevche-desk.local>
+References: <20261215120511.776619-1-mateusseiboth@gmail.com>
+ <179733787572.3430835.14218687571985779973.b4-ty@b4>
+ <20261216015820.1486865-1-sashal@kernel.org>
+ <ayJN1rymEvSgVUMK@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,56 +86,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/3] dt-bindings: power: brcm,bcm-pmb: Add BCM47622
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, linux-pm@vger.kernel.org, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
- William Zhang <william.zhang@broadcom.com>, 
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261215223856.177803-3-wafgo01@gmail.com>
-References: <20261215223856.177803-1-wafgo01@gmail.com>
- <20261215223856.177803-3-wafgo01@gmail.com>
-Date: Wed, 16 Dec 2026 10:11:36 +0100
-Message-Id: <179741229644.18224.2793119029176274983.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayJN1rymEvSgVUMK@ashevche-desk.local>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 2026-12-15 23:38 +0100, Wadim Mueller wrote:
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: brcm,bcm47622-pmb
-> +    then:
-> +      properties:
-> +        big-endian: false
-> +
->  additionalProperties: false
->  
->  examples:
-> diff --git a/include/dt-bindings/soc/bcm-pmb.h b/include/dt-bindings/soc/bcm-pmb.h
-> index 385884468007..dc21b84f89bf 100644
-> --- a/include/dt-bindings/soc/bcm-pmb.h
-> +++ b/include/dt-bindings/soc/bcm-pmb.h
-> @@ -8,5 +8,7 @@
->  #define BCM_PMB_PCIE2				0x03
->  #define BCM_PMB_HOST_USB			0x04
->  #define BCM_PMB_SATA				0x05
-> +#define BCM_PMB_WLAN0				0x06
-> +#define BCM_PMB_WLAN1				0x07
+On Wed, Dec 16, 2026 at 10:37:42AM +0200, Andy Shevchenko wrote:
+> On Tue, Dec 15, 2026 at 08:58:20PM -0500, Sasha Levin wrote:
+> > On Tue, Dec 15, 2026 at 01:31:15PM +0100, Andy Shevchenko wrote:
+> > >[1/1] pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lines on resume
+> > >      commit: 94849e2fd360d626f7f95358cbc062bbc59ce321
+> > 
+> > This one doesn't build. The applied version drops the "unsigned int i"
+> > declaration and declares i in the new loop instead, but
+> > for_each_requested_gpio_in_range() right above it still needs it:
+> > 
+> > ../drivers/pinctrl/intel/pinctrl-intel.c: In function ‘intel_restore_hostown’:
+> > ../drivers/pinctrl/intel/pinctrl-intel.c:1886:56: error: ‘i’ undeclared (first use in this function)
+> >  1886 |         for_each_requested_gpio_in_range(&pctrl->chip, i, padgrp->gpio_base, padgrp->size, dummy)
+> >       |                                                        ^
+> > 
+> > 
+> > You need something like:
+> 
+> Right, sorry for that.
 
-You should rather have different header, matching compatible or explain
-in commit msg why existing devices get WLAN0/1.
-
-Best regards,
-Krzysztof
+Now fixed, thanks for catching this!
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+With Best Regards,
+Andy Shevchenko
+
+
