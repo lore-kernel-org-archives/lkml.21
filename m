@@ -1,49 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385209;
-	b=B+13zUcsH+lfkTSEmxlUjMLp0jeQFR3BPYGGZgGr1Hnu4JRGkNy7k80H4RkK7Vlr2UHu
-	 2wAwtl70veMbDA+qk1+OH7Gu+MKd9gp3Gl6Vic9bY9WNhkcxP8iYKu8O5wK2uUX4YEuCt
-	 eLDNsJg+t5yydr248XqytPmihaD5uJZjXhTYSMpEhfWjfGJKhOqblK2of2Pj6lXBf870Q
-	 qpqknCLbmH7CQt2bDZH8zojVO3KXl/ICXvmD1FuW/62ZrkAqUaAdqeeA9ky1tWYue3IyU
-	 fFSUVN5tmHXPQMGCcRBf53dgEQiJ14up5CklKSL0KdLinXtEUYoXlJrFPJLWAL1jYVA==
+	t=1797385225;
+	b=GW7N1U+CPPBtxA4UkKZp6DwkB6141r7KsHvyO5B2VVxjvxRqMgDHoctj00MQTtwsGYk7
+	 0LvsUH8oYgWSgr9/RP/UfIkP5o5jkldZ8yiabKA0EQZwc5SolNvv7weWtLU7pncglrpHH
+	 U6LJV2Oldx3QP1HbNqQ8pRVN/cDkpMuGPIRViyRr+/yPtO2GTAw6+0lJlahkmkbjMrtYZ
+	 yEIYcDd6E1v4p/KPl2eDV+eWM9vZIzmL+xXsGfnFNyJ9MxAxvhWxLzQEHl5OPoXJIHfk5
+	 5O5b+mPgduIt2uT9NBTsPdvSC1lDyQac8QtDRhZxnenP21OFbTl8yK/hfX//IyKv0GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385209;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=sPaG1xlFj23hmptHX0qx9TXB0/UuTp2IeGT7OxziYnc=;
-	b=mEuU/Wsf9iQTkgEKEcnnbDEeI073vbwpMvhD0wpbQLvIHotyJ4QBCFw0xVQjAimexl+L
-	 jV8eXi2MFc3d6wIVVODv+fBWGZHki+O3B/tSODb/lY+gaEhCyTV8prKoGibXEn66VuAZd
-	 pyIjzF8R3eNQp7ERcl45n0Mjj1uTBzRMFC5tPnah/pqsvxyA+CctTuLHAB0Ocgv8FnVmT
-	 siYPy+POAM9x+e9kJVPN2/Ijz2xIWwBKChX1d17I12/drW525dzq7UNSi3EjVcacDxiAk
-	 bzs9f34R4/DG+GN7YYma14m2QcsuFwO3SNU/bXwdYgOKJ1B1NqDI9ukbJJ2TIkWoneg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385225;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=A3LEGrjbVH7gyJHbrwIsnh8tGsL8ghPx4SC6PCXUiNA=;
+	b=Ejd6dnWBJczB59TPnZJZKMnkhp1oW395ah+btmsmadEm3M+ED5E/sgUf6Z1Qx7eYEvgC
+	 xtPkv7RHBurdkyeMiq4xUcbgPr2XVkZnilYj+cTOtr1aclTihDIfWPil7DfxcAlVPG/Ru
+	 +6Zit+z0/v+aWbZtwI6Ew4vkt8IV9xPrXkWIj+/Q6sfO6YRTIEZhXpn3EO35OErmckB99
+	 vigQpLUUD5RezefB6DFga+o/ZoELfk95AtBFrTu8kZ2Zvo6Vlq9WG7oFFuqCncgj5wqwE
+	 oPlcD5dS3BH5yzlPQU7hQ7T1M4WH2geRevzZKxM0NOQCd6p/arAkDJeu25izvVXCV3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNEm+qjK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5huus92;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB82606A329;
-	Wed, 16 Dec 2026 01:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F665606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNEm+qjK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCAC61F00936;
-	Wed, 16 Dec 2026 01:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5huus92
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2AE81F01562;
+	Wed, 16 Dec 2026 01:40:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385208;
-	bh=sPaG1xlFj23hmptHX0qx9TXB0/UuTp2IeGT7OxziYnc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UNEm+qjKhszG0nDTXm+tH8e6FbdDsyLUu8O+o+XqQPqfiiQjrkxDntZZEdDHFsgEN
-	 TM4WerTaZZ6RkclIzkKxkYjMvDzdHGdob+xDdKWig7K1KvSrr2wX+KY6NIMfQXY68V
-	 tZc3jpteJgphFb6jLHzhBhUMAPB9LPp1W+OA4WK7OS1TQ32IFdubZO8bCRH0U4PeF0
-	 GCiq0Db1F92Wz5gluigdiNpydJMktmvHKgEgdCqz8hs/L1D8aE+BhZ4wXR0IVP9Ozn
-	 tvqyrZSAdUsLBhxFgDpHJu3MHOn+S5c5FwbvJuxlv0rSwEkplSmtWiOKKR5DR7GNGQ
-	 KQnrhOBlbFjnA==
+	s=k20260515; t=1797385224;
+	bh=A3LEGrjbVH7gyJHbrwIsnh8tGsL8ghPx4SC6PCXUiNA=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=U5huus92BmHc1fsR5MDowdQ/WD9PHjwA9P56GYZRAL4cdJ7jQQRtI08Vb1McIYf+U
+	 qAd3mti+Ee9+4nff3JekhkvBmlR8gtY/2UKZYe0tvpkAnUDEbVFwT82+LrWxTDiwg1
+	 kp25ZY0Mz9e44BOhVh+Fj3jf5DiniZmo/ad/8dH8A4fQQMUvipsabGuG46Y3yLzrjt
+	 N5MV+WY6NKI5c4j9yh07i82ty6ruEeNu6iaO6HlnmC10I0WLddYvVdWfJKYwdk+Srx
+	 +AxFsi6Nse6DU+wZoIesZgRZPCZpLLxtKIgwQGqRW1hgz1iFARz4Eo4lCe3UASOClm
+	 tkLOMSDHfxDng==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B41392ED32;
-	Wed, 16 Dec 2026 01:40:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96CE9392ED32;
+	Wed, 16 Dec 2026 01:40:24 +0000 (UTC)
+Subject: Re: [git pull] drm nouveau urgent fixes
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <CAPM=9tx04yjZnQTceRKEwH8O=MBWs_-j9--xYSphp5Z4xbMFCA@mail.gmail.com>
+References: <CAPM=9tx04yjZnQTceRKEwH8O=MBWs_-j9--xYSphp5Z4xbMFCA@mail.gmail.com>
+X-PR-Tracked-List-Id: Direct Rendering Infrastructure - Development
+ <dri-devel.lists.freedesktop.org>
+X-PR-Tracked-Message-Id: <CAPM=9tx04yjZnQTceRKEwH8O=MBWs_-j9--xYSphp5Z4xbMFCA@mail.gmail.com>
+X-PR-Tracked-Remote: https://gitlab.freedesktop.org/drm/kernel.git tags/drm-fixes-2026-12-16
+X-PR-Tracked-Commit-Id: 41f000256e9545e9a06aa412cc62e796953ce694
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: d74658b96e25068f71203c4be3d2c2c827f8b10c
+Message-Id: <179738522328.786279.5577824587115842201.pr-tracker-bot@kernel.org>
+Date: Wed, 16 Dec 2026 01:40:23 +0000
+To: Dave Airlie <airlied@gmail.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>, dri-devel <dri-devel@lists.freedesktop.org>, LKML <linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,44 +68,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tls: fix length underflow in tls_enc_record()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179738520740.786282.3942983334618192914.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 01:40:07 +0000
-References: <20261209193735.17030-1-mason@kernel.org>
-In-Reply-To: <20261209193735.17030-1-mason@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: john.fastabend@gmail.com, kuba@kernel.org, sd@queasysnail.net,
- netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- rjethwani@purestorage.com, linux-kernel@vger.kernel.org
 
-Hello:
+The pull request you sent on Wed, 16 Dec 2026 11:34:17 +1000:
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+> https://gitlab.freedesktop.org/drm/kernel.git tags/drm-fixes-2026-12-16
 
-On Wed, 09 Dec 2026 14:42:27 -0500 you wrote:
-> The software fallback for TLS offload can panic the host if a record is
-> too short for its IV and tag.
-> 
-> tls_enc_record() subtracts their sizes from the record length without
-> checking that they fit.  A length of 20, for example, becomes 65532, and
-> the cipher runs past the end of the packet.  Lengths that are too long
-> are already trimmed to the packet.
-> 
-> [...]
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/d74658b96e25068f71203c4be3d2c2c827f8b10c
 
-Here is the summary with links:
-  - [net] tls: fix length underflow in tls_enc_record()
-    https://git.kernel.org/netdev/net/c/4ad0bfe9eb2d
+Thank you!
 
-You are awesome, thank you!
 -- 
 Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+https://korg.docs.kernel.org/prtracker.html
