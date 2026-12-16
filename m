@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434293;
-	b=bqpBiFfdfJ5FeRWPU4fpxAghuDfWBW9G3Dwhlphw4WJ5ctWQg/yyDCU6XiEXy1z1rNuj
-	 TixWjngn6SiU7c3wvSzZN2cRQVytSenPN6Ot3lPwMrhrlg7SAJYtND60sVBofNp5/cShu
-	 k6gtAtXTtLQMFflmh+PZlTILjs5QF/lcxNqfUp1SMYXOcwdMsxh00pJDuWfH3RpgOt2g4
-	 h93zJb/3aKH1WVC780jO8PwH6vKgLi3OSCr300ywUTscJD0f/y+Xqtu6hyNhlCoVUEDt8
-	 LGgQVUEPI3/mLhXE2MbYDqKCJB1uYA+cqrE2nbVrC+vH4o3mvULUiP01YscYC8CHM7w==
+	t=1797434295;
+	b=jVlXfDIlX1gxU4s+WhHXGc8xVDKBT4ddffuPsHcEBsFYMZLTziMpFchhhP1hXD7hGnGy
+	 /lRIkw9YtQbrnZRCWmX6qXTWwITn8ohtNjuKst+9TYiAhbUIg0zZmZMmsAF2+mKTEcfzV
+	 PTRJ2dC/5z0XIfvgsvBEkkndi4auzRSske0gw7LnG6w3aRY7tn6Jbe2shkuoJLH1Jk9eA
+	 EgQxfAHCs/+frwaJBvbHykxZeYXJX1XI+5PNYtu6Iqya+NDbUg/vH/OvQWD0jpaelPSEK
+	 2XORptsiPSIjCfO8xbHxKISvd9poTaOCgi3ixmeV22vhTJ7raDjUALtuOa8xrIWE27g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434295;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J3RxVLj4QkOpwvNrj+sntnGmOLlSyDZoxHltaUpkWGM=;
-	b=e450lWe2O2IEgeBLTvd14J7IUvVpf21UkasbXOdVz1rNcKusqCeCfsAgyJDpoxjDuZSa
-	 BxmoNACifKdLyhrYAFYaniUmeY+M//LrfU0+23T+jnL3uJ/UE28w4e0p4vGIzfP6UT6i3
-	 0o0CRpbHIUrgYcXjwezPm9KlFFhddRsTjDQP8+10IfbXJcg6MHggi5VQ48JGunPVZZus+
-	 L0bNM8ckNh1Fy/t4zrLJ10VYS6IR78GQE82/sxUqtsTVHKMUKjhnAa7Fmpj7DeZYGGPfK
-	 S6Nv16yLXM+LX/u7nABuTK+HEj0Sm068B9j0uBbzr05Mm0hFbkrtEvKvtltpuejmBKw==
+	bh=Yz6RLlSFfOAUA7E+R0OrmseWh78E2kb+o9oWpkk7nso=;
+	b=FV/8anLPChti/tPlkLcYNa31QSUajJNtfISFNs1unjWyHP+1/80cTq3O0ODifRwkEWrr
+	 NCp24GgpBcoHlrLk07CNW8mCEGbrIfBfKMr8IhRZYRqdSu1GaR/3cSsgHmdNCZIp9Gvn/
+	 DyL96V2tmKLQHluCCkFcnJMgFZrJ5nzzVU6lmtbwzglBH5lwB2oGGHg3ufJPC5dIRFm/B
+	 SWltnkH+aDTARdtpb1KA/kuTHZOL5I071QDRK3qPm1v1RTjKG5AW+d7qrykO0eVRdly5g
+	 WcmLPWKSKwkdKoVbIJY1h73/wj2t92uPJvYleAM4id2KEQ3wwM6wSfQKc1bMY4OoDcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0pGndckN;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z8lALF3U;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB20B606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB20B606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25C4606A327
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F25C4606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0pGndckN
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso1174099a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:18:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z8lALF3U
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso1006456a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:18:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797434292; x=1798039092; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797434294; x=1798039094; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J3RxVLj4QkOpwvNrj+sntnGmOLlSyDZoxHltaUpkWGM=;
-        b=0pGndckNrdR2EEG3vn73I3R16/2CncOzJFTp/iHaw5v64n4LApCjsMxrjq0wQtq4nj
-         MuSM2mxd3kzDvAhq1nBSYoWG9PN42PpI43cPrLtKC2XY6eGFqD2AGG3bhBYs62Us+Jev
-         hnp8EL7mNUH+ygBGuG2ZtbkSgJ5l9TabzMIrZ47DwzCaFXjKL986r703IhhdnR8waQoW
-         1ts8/cFju4bc5Y19AdzU9PkqnaJOLd+uqpGvrPzn0TCWVOzcuE/N7/0wxHcCrVQ92zUc
-         VkfKQPzMtMHychuUrQ4RhJ5ceG9zA0bC22k59pSykNZEalBK7Cy7mTcUD/nfAqomcgEI
-         B/4Q==
+        bh=Yz6RLlSFfOAUA7E+R0OrmseWh78E2kb+o9oWpkk7nso=;
+        b=Z8lALF3UluOYdV28TgZuyzxsd04p9kcKXJBHjyaHFycG1YUSSLYEeahqqX+vEeRvmg
+         1fGHwCWw8kmRx+t4Gy+OPi6vJBFWybs1nIb6glAIlkz/zhC6Bs9a9QnKlUv9PGI5KbPM
+         DqWQsp4uLkJ67J2MizwumYthzoieUEAaCL2nl2UAD7azVs3cANHuMCZ6+n0C8SPt3+FY
+         qzi+aUCzlPD/fGO5Ws/OJiwyM0GZqY4/KTaj5uthESWH8KaKV9oSUrkU53u8SgoUzJKh
+         ZHhZ21EI0Ev7zOVGuN8HJvjv1KChxyeZ0PNrwM1Y+7rv+SaHtD57aH40l/FmmfbBhyps
+         xp9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434292; x=1798039092;
+        d=1e100.net; s=20260707; t=1797434294; x=1798039094;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J3RxVLj4QkOpwvNrj+sntnGmOLlSyDZoxHltaUpkWGM=;
-        b=qIwnnAxqbph2yvH+FXle6p9maRYC3alQ/4jHVRHHzOSkJgxo3GsWTw2rMY0A0fSoRS
-         YP+OCRjPPHIwWBQc8UqmhYo9hyjG1Z3vvSTEw3vO83X4HiI/FngqbcgKIlyBRfQdDsRj
-         FdIWqyfRDEvBllfhffNyId4Nb4HJb4SjjpRvumamBA845nPAHWc/NH6VS9N8ZBfZnuTm
-         Pzlk2SBpVJkHj5yqaWDXeC/ZBYBuh//pQBSweVNSKJjYNu5J2ZlWPFie9y2T4ZFLmcBJ
-         Ga3PN0QDY+zVKu/PKc/EEwomAP43+XEsgmxGXYnqE/mCtbjT5Z+K81soHeNmzmsprt26
-         nXgg==
-X-Forwarded-Encrypted: i=1; AL+hErHJOUA7f8Bhl9jbCS2USVFjVaKjvHdreAikN85lZuTvVUh2mQWrLMsusZ6yuGH+dJZd1MeR/2U3b962rS4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaHujHPO+rtIEs4gKqZbb6saS02ueN3IfolMm8RlR6EVRh05SA
-	k8dIuJ+oyvOkAVRlwjVPdKuTyflnbHdwHpLr9zdB+OficwDcxXUf2oKk
-X-Gm-Gg: AZFdTZfYBX9R5e7mCV2qfkungkmEi98hhPaBEeiwEQ+PWXs953IbtrRhdgcr8ZdB0dL
-	g10eClKMceyEPBYtjHGV+TC8u7QNcedEg9g0D97AGNX8hQfZbCJxyLOlAca6mT7o8wI4RL1QpI4
-	BYuVCt01eycuK3fIb9fFTy+o1XoIaMzNHTjFfLx0Qw+zzzWqVuPK2O1YY54mr27DafbbyPkiQ/z
-	TSoR+06l/RoHdQX8qV+HNaaYHCk9EVo9adn0D01ci6exGgXI5CkCNnBJiQ/Xd8OrzTlgZrSVfAa
-	kxSLTpMzy5rVM3C1nBjmlYXJuapkGuxYvoM/wKyFkXoUdpYvUriD86Lhohmlh6bMPgdoPv39fZi
-	VHwkI7AianNMQt8Vh67sYXCZMMGjZrgGQye9SRqCrTw6WmW+/0CzK0ie+CAgTmwEaWJquA82p47
-	lKtHWnsD+WWiQt8wq8t46agpRGrCL/v9/hGt8B6ucxkPKKEi9a4LDrpw+VDrHvOkaRfK7IB1tst
-	lnW6mBMy10IGgy7hV+uyzkfrHnzsYsa1EiHuwa9FkscMYUmsIv83xSWgM+X94BB3/HhJ38ZGIqU
-	V3oDYEkjKNDOMq4bllG/0glKv8tSaoBFx4/QPLcQT9/RkQ/7tWWQ9/9rqksuTGvqgbiRLwME0rI
-	L2hTtPi+u0kHg5+l5WR8ZwYsiAMzk0jmKiqs=
-X-Received: by 2002:a05:6a20:a10c:b0:425:32e2:3572 with SMTP id adf61e73a8af0-4282fb04ac3mr3403969637.21.1797434291971;
-        Wed, 16 Dec 2026 07:18:11 -0800 (PST)
+        bh=Yz6RLlSFfOAUA7E+R0OrmseWh78E2kb+o9oWpkk7nso=;
+        b=eT2uGTRDaZMYh2Mo/uoe/KQf+1qPDz3H+Di0DQiXG9Bo+0GMmp+m/1auPwSw8tv9zS
+         70JVBVCv5JcsIZJE0Qz7RcS1HnZjkR7gXHFLakGMyqAaLTH09ZOycS169c0Y2vAyLvaj
+         4oj41b8c6Rtc4f55GlSjiFsPcSXmchWgugbfVYZ0wrzfB22qEwkDwl3ciRnhJpZY90JB
+         Tf55nFuC6plpsNLDOO7EgfKoGTA/B12SNaMX4wM72exFbrTBiTs10XEMjs9NPyHHxVym
+         GxC4+ge23tkY4aC4YHF/eQTjVm7NshlB2X7ueWeJEZV7BqDWRxLdji9ipjmnfFYrsM78
+         4B9w==
+X-Forwarded-Encrypted: i=1; AL+hErFdzNroRKz04oUEmk4JJoiPmcV6R1EsXJhINg+psE5p6MhfygN/FLL3lOwt9Z/XzkbAATDjYyUhmLuNJGo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4DMgs0QiIX4pMNRpx44O5OVBC8HIjbX30mZ0W97y62FrtsAg3
+	2s2b3xfEQiCM+2vL19R0cO9Dld1YVQDdT5UcaCxLETIcELlyz+ykSNb+
+X-Gm-Gg: AZFdTZeBs6MmtOkOZXxIVhimyuCAwTHeO+rvPKsc5sJWtfQ/KqnSXU6/WSaOk076wRt
+	gQjN4Nt01RcHXeExuHHeebFxvUjpAXVpoAyP6fjg2xNSm1ciSJRc93wDKCtv3plFrR69JD/4oyq
+	ou6gBok+akH73Af0M5vEyVku+CMvt5NRbR0JeTebE6dsP8FI+ArYevgPffiIIDUOxIkC16v77rP
+	Q4B5+iQVIdKfog7BxXIBSpVHYGj4R3mTXBrWlE4hem0KIfV7bfYMRkaDzmXg/SIxOINW4ZsXpin
+	QkAadx/g6XgTF+ZXimZojcZNLPBSmcjDNzC986LuRiwB8pIAGPdjGi8oB1LBT2yeFxnqgrr56Uz
+	Y7OMSHgmHEr8VQIt0ivy3smawvKwPdCWKVSt2Gixr9q2szQPLQ7l1ToVb3fTtfM/synLosq7Afc
+	r/AmT9Ey0LGbPCE5C3u8U1tKP3tij5mBRi4D8wJlbshd8Tqc3Gb2lnF05LKsKOelWYts0GeIqY+
+	gFN8UgXzDLX4LEqFHpeKkSsZ/XXYLRPqmdcpni2V4c/vIrBjmYmZmxcDYmx2k6p9lI9BUdpcgz8
+	5kFl1YD8jfslb5jrWx/NYml0JDzwbtwvPlTgdoHlyhnt3wxRv/hyrn1W6GTablEs3D9f2YGAi54
+	U5gjX3/INuiak22okSknS6R/EzkY4GjtD9YetR4VYsNvk6bTcT8qEHdM=
+X-Received: by 2002:a05:6a21:6116:b0:424:2b5a:92ba with SMTP id adf61e73a8af0-4285b5f4685mr2952690637.8.1797434294087;
+        Wed, 16 Dec 2026 07:18:14 -0800 (PST)
 Received: from ubuntu ([110.9.142.4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3e6d66eabsm1609663a12.15.2026.12.16.07.18.10
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3e6d66eabsm1609663a12.15.2026.12.16.07.18.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:18:11 -0800 (PST)
+        Wed, 16 Dec 2026 07:18:13 -0800 (PST)
 From: Sang-Heon Jeon <ekffu200098@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>,
 	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
@@ -88,9 +88,9 @@ To: Alex Deucher <alexander.deucher@amd.com>,
 Cc: amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] drm/amdgpu: remove unused doorbell_ida
-Date: Thu, 17 Dec 2026 00:17:57 +0900
-Message-ID: <20261216151801.418652-2-ekffu200098@gmail.com>
+Subject: [PATCH 2/2] drm/amdgpu/mes: remove unused queue_id_lock
+Date: Thu, 17 Dec 2026 00:17:58 +0900
+Message-ID: <20261216151801.418652-3-ekffu200098@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216151801.418652-1-ekffu200098@gmail.com>
 References: <20261216151801.418652-1-ekffu200098@gmail.com>
@@ -105,106 +105,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 664c3b03f9ca ("drm/amdgpu: cleanup MES process level
-doorbells") and commit 2105a15a2046 ("drm/amdgpu: use doorbell mgr for kfd
-process doorbells"), doorbell_ida and max_doorbell_slices in struct
-amdgpu_mes and struct kfd_dev are unused.
+Since commit f7e06786512e ("drm/amdgpu/mes: Remove idr leftovers v2"),
+queue_id_lock is initialized but never used.
 
-So remove them.
+So remove it.
 
 No functional change.
 
 Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 3 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h | 3 ---
- drivers/gpu/drm/amd/amdkfd/kfd_device.c | 2 --
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h   | 3 ---
- 4 files changed, 11 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 1 -
+ drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h | 2 --
+ 2 files changed, 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-index 9ff3c1dd4842..f9379029d9a1 100644
+index f9379029d9a1..6b84c1f70d31 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
 @@ -144,7 +144,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
  
  	adev->mes.adev = adev;
  
--	ida_init(&adev->mes.doorbell_ida);
- 	spin_lock_init(&adev->mes.queue_id_lock);
+-	spin_lock_init(&adev->mes.queue_id_lock);
  	mutex_init(&adev->mes.mutex_hidden);
  	mutex_init(&adev->mes.dbgext_lock);
-@@ -302,7 +301,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
- 				      &adev->mes.hung_queue_db_array_gpu_addr,
- 				      &adev->mes.hung_queue_db_array_cpu_addr);
- 
--	ida_destroy(&adev->mes.doorbell_ida);
- 	mutex_destroy(&adev->mes.mutex_hidden);
- 	return r;
- }
-@@ -338,7 +336,6 @@ void amdgpu_mes_fini(struct amdgpu_device *adev)
- 	if (adev->mes.use_rs64mem)
- 		amdgpu_mes_rs64mem_fini(&adev->mes);
- 
--	ida_destroy(&adev->mes.doorbell_ida);
- 	mutex_destroy(&adev->mes.mutex_hidden);
- 	mutex_destroy(&adev->mes.dbgext_lock);
- 	mutex_destroy(&adev->mes.dbgext_drain_lock);
+ 	mutex_init(&adev->mes.dbgext_drain_lock);
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-index b29633ede051..d87315f6a153 100644
+index d87315f6a153..328c979513c4 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
 @@ -79,8 +79,6 @@ struct amdgpu_mes {
  
  	struct mutex                    mutex_hidden;
  
--	struct ida                      doorbell_ida;
+-	spinlock_t                      queue_id_lock;
 -
- 	spinlock_t                      queue_id_lock;
- 
  	uint32_t			sched_version;
-@@ -89,7 +87,6 @@ struct amdgpu_mes {
- 	bool                            enable_legacy_queue_map;
- 
- 	uint32_t                        total_max_queue;
--	uint32_t                        max_doorbell_slices;
- 
- 	/* GFX11 usermode queue oversubscription notify timer */
- 	atomic_t                        userq_hw_queue_count;
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-index 2200f5c7c38d..b418c2f3c65c 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -515,7 +515,6 @@ struct kfd_dev *kgd2kfd_probe(struct amdgpu_device *adev, bool vf)
- 
- 	mutex_init(&kfd->doorbell_mutex);
- 
--	ida_init(&kfd->doorbell_ida);
- 	atomic_set(&kfd->kfd_processes_count, 0);
- 
- 	return kfd;
-@@ -1008,7 +1007,6 @@ void kgd2kfd_device_fini(struct kfd_dev *kfd)
- 		kfd_cleanup_nodes(kfd, kfd->num_nodes);
- 		/* Cleanup common/shared resources */
- 		kfd_doorbell_fini(kfd);
--		ida_destroy(&kfd->doorbell_ida);
- 		kfd_gtt_sa_fini(kfd);
- 		amdgpu_amdkfd_free_kernel_mem(kfd->adev, &kfd->gtt_mem);
- 		mutex_destroy(&kfd->profiler_lock);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 4950a8b9d162..59a67a35870f 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -371,9 +371,6 @@ struct kfd_dev {
- 	/* Compute Profile ref. count */
- 	atomic_t compute_profile;
- 
--	struct ida doorbell_ida;
--	unsigned int max_doorbell_slices;
--
- 	int noretry;
- 
- 	struct kfd_node *nodes[MAX_KFD_NODES];
+ 	uint32_t			kiq_version;
+ 	uint32_t			fw_version[AMDGPU_MAX_MES_PIPES];
 -- 
 2.53.0
 
