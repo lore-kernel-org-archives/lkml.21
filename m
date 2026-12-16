@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797460003;
-	b=B0Tm6v79/leaKSIxZr9YxIb/M3MbYFVGV6V5cvCib/mIpNP82iSD/LNLUlSdM2Q80PXf
-	 ZEOyKPFGIZq3bz0JI+sGIPzj1QItRLgPJXrt2UL8n2CN5V9s32SQNpO8kllIVHzt/Zg/f
-	 pjeKS5QezZIhqyWiicMELblK6fMQwtl6TProqsxSY1Zs+Dc0dxn6IaEDwXc2sCp5xnULp
-	 uTrTQr8ENIhM4DSS+D9HfgEaxIDBBpv8wTKPmY+Ea6Kne1JqxGf4y+UhNjdMMUm5/N25M
-	 14EVuny+PzH12zggx9ZAikP2aDlfRFbVbNTQ0eQqnukX364DifmJWyGds+WpJJ3xA+Q==
+	b=bMP9xzUMZTSUZVROBCokXNh+ETmvBxvkHi+rnFNQuxN9PtXgHmup27Edn33DJ5HYmxec
+	 c06tLrvhTSBFf/TYERIXcq+pTuEtI6Uql4DdNvJGvicEVk++rZFhmyZ72gcrdthQaSwTI
+	 y+AR3B7Vf7hKaqROKvCHkzK9K1+YxSL3pwMm8cLI/PsJydJXhDGws5DXUd/oV3t6YGWTk
+	 j4810tCWEZWOYNc40KW9cCFxbykZht4WPEJM5Ldo+/olJYbMJ+KJNbjdHlykHorJ1v3v+
+	 iXMaGjxeHZML/WHX5pGPFNhBCGQTBILySxCOwNt9ugnCaCZImGQZaKEQ2i4znVt6q2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797460003;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3nNB3VJi7noVszlONSMbOV0g5uOlxiOXKZoqYN1cJhk=;
-	b=RYe3X8+zrgC4VNKMqHgfLzjAKWZsPI52fQ7RVcZtBaGCLbDtdh5i5ySXtU7iZE6Q2JSN
-	 43pyyUKf6n+uakS0fx66HPGX9ceTKuSG2+asnQAJp1jE7yGRd4+S7i4sloqZQmJ42BYeM
-	 Qh+k4TAP+VQhqvQss/4Lw5FOjGmdT0ZxrIWhxgH7EpVvRLiPRCRRn2jW+mAw5izsPNKfJ
-	 /AmKl6rFDyUbwvtbsAq5+BHQ843OGaR0vDD9cLStdAtxa6S03FRYpDkEy2LoQ4PbU/yBy
-	 lp2S95sRHad6+4S7C4cNua2Uo/sX/MG8VW9PaVMJEW93AsQByg5wO0nvrrJnHaKjAFw==
+	bh=Tfqth0U2P/Fr5R2kcFjwFTaSMHBplCojtkMRc27rRHA=;
+	b=nVG4pLu79AAVtf312IHevFu0naf0ml+Oki4+hVmmox7ACg6l6UazHVdJ/9NBxnGO9ZEH
+	 zGrfWtD4gB1et/NQ83YPhVYoLV0ztcxsIswbuIEkk+2PcuPd0d7xe5qAqNfMKwcBdNkg7
+	 sxW8GPYr97bOb0dz8VMjPO21QDWusIrINksn5KscYsch+4la9GmButNBCJqS433+zTyFm
+	 QVqtNoD5HfbRRZLmWn3ge8gdX2dcbvKxXiPmyRuaGLoxf7py4jObkjZy3Isb5scjEdEZr
+	 gT0TxtRw6myh0HGTh3NlDJ029YlnSUa+tEMi2wcoJlznqRj8ebyH4M+HaV+Lp8G0r3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=AxzYxJWz;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hNISt1iO;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E5FE606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E5FE606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAA0606A697
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAA0606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=AxzYxJWz
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hNISt1iO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797459995;
-	bh=3nNB3VJi7noVszlONSMbOV0g5uOlxiOXKZoqYN1cJhk=;
+	bh=Tfqth0U2P/Fr5R2kcFjwFTaSMHBplCojtkMRc27rRHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=AxzYxJWzJ6svTrFuIXdcLuzojOlgxCwXTHzXoQe0Z/Bcfmp2d1exV/miC3BmrHpcn
-	 JAdwG5PPNY+rrWR+sXtXCkjgel3YnDeXl8sL59Dn4gkHiOGaC3hZIKDnKqHruGKnqi
-	 VIfmBkTjEYsxN8D82g+uQ7JZC7hB2Jo67IC+/KZ3+r9Tjkd6TK/MgYOmKi086ehIGI
-	 6LwNnjqqGNrkgZmuOEgwdRk96ouN4x2WQf3tmBQHfijqWOqEl/qdbCrj8eFhHvbgSM
-	 5a2UlQSgMgrM/XLj4ppufsFoHaLzEaM1GjpqpWPe6UyoWbSTpFiVB6xfWd3e34hqJm
-	 lWm4Cx7Bq45aA==
+	b=hNISt1iOpEXOPCB4s8E00uyB/wFWIcEF2XwfTDWmIvvPyoUmTJIB9NCEnq/biSAD2
+	 m+T3WlnCdeiq3xShYR7VnR2DbWEkKFY9kGD4anR1S/FY/ptY/MX/kPuN+EIqFj4yb7
+	 BJfU7BbWlLN+3sw5W6z4AVYMoDuGeaq0gvX0Zs3TjlcrwGrzQbTGRNjaRiibCeM++i
+	 YWm8lQhSXkxdEHFPzArw6QvaFt3o5G5MSF7N7gJJAANIEMjxr0+qevQiMHCmzFL/Zg
+	 Uz0yqzk24AG62GpOUNhYx7Czl9SKyb/wU35YHRm41lDLXQDX+UeheKNbz1dGBy9ig+
+	 ptW9vt3eVJSug==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6M29jszgqw;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6M0gHGzgqt;
 	Wed, 16 Dec 2026 17:26:35 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 29/58] selftests/sched: Test cpuset moves in deadline_bw_test
-Date: Wed, 16 Dec 2026 17:26:09 -0500
-Message-ID: <20261216222630.904622-15-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 26/58] sched: Make sched_setaffinity() wait for a cpuset attach
+Date: Wed, 16 Dec 2026 17:26:07 -0500
+Message-ID: <20261216222630.904622-13-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-268970@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <44849476d460686bb9978e4185db4cba50287744.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268970@kernel.org>
+In-Reply-To: <sashiko-outbox-268963@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <4da338c9f2a2ea16395a85a4cc84e96743701963.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268963@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,77 +71,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can move_vs_rebuild() mask bandwidth-accounting corruption as
-> KSFT_SKIP when rebuilder() hits -EBUSY?
+> Can task_has_dl_policy(p) here and dl_policy(READ_ONCE(p->policy)) in
+> sched_setaffinity() miss a PI-boosted deadline task that still holds
+> deadline bandwidth?
 
-Yes. Rewriting sched_rt_runtime_us with its own value fails with EBUSY
-only if a root domain counts more than its capacity. That is the error
-the case looks for. Since v16, rebuilder() exits with 1 on any write
-error, and the case reports it as a skip. In the next version,
-rebuilder() will exit with 2 on EBUSY, and the case will fail then.
-Other errors still skip.
+Yes. A task that left SCHED_DEADLINE and was boosted back before its
+0-lag time does not wait for the attach. Its mask can then change
+between the reservation and the move. The cover letter lists it under
+Known limits.
 
-> Can became_deadline() silently invert the with-room and no-room
-> variants under non-default bandwidth settings?
+> Can jumping back to retry: apply a stale pre-deadline user_mask to a
+> newly-deadline task without admission control?
 
-Each branch checks the right rule for the room that P has. With the
-default limits, the two variants take their own branch. With a larger
-fair server or another sched_rt_runtime_us, both can take the same
-branch, and one rule is then not tested, with no message. The cover
-letter lists the default limits as an assumption of the selftests, under
-Known limits. The next version keeps it.
+No. After the first call, ctx->user_mask holds the previous
+user_cpus_ptr. The second call restores it on purpose: that is the
+rollback of tip, which also clears SCA_DL_CHECK there. The retry only
+adds a wait for the attach and a new read of the cpuset mask. So the
+mask stays within the cpuset that the attach set. A deadline task that
+loses this race on tip takes the same path. Its bandwidth leaves its
+root domain only if the new mask holds none of its CPUs. It then moves
+with no test for room: the cover letter lists that under Known limits.
 
-> Should move_affinity_changed() and move_affinity_became_deadline()
-> wait for the 0-lag time and check bandwidth recovery after reap(pid)?
+> Does the lockless READ_ONCE(p->policy) here create a KCSAN data race
+> with writers that update p->policy without WRITE_ONCE()?
 
-They check their rule during the case. In a run that passes, the thread
-is asleep when the reap kills it, after two periods or more of sleep.
-The kill wakes it in a new period with its full runtime, so its 0-lag
-time is about its exit. The next case, move_died(), probes P first, and
-that probe waits three of its periods before the probe of the root
-cgroup. The next version keeps it.
+With the default KCSAN options, a marked read against a plain aligned
+write is not reported. tip already reads p->policy with no lock, in
+sched_getscheduler() and at the start of __sched_setscheduler(). Marking
+the writes would be a change of its own. The next version keeps it.
 
-> Can dl_sleeper_tid() miss the SIGUSR1 wakeup from late_killer() in
-> move_died()?
+> Should cpuset_mutex be held across the entire __sched_setaffinity()
+> call, including GFP_KERNEL allocations and affine_move_task() waits?
 
-The window exists, but it is a few instructions long. move_died() waits
-1ms before it releases late_killer(). The thread is a deadline task with
-its full runtime, so only a task of higher priority on its CPU could
-hold it there that long. If it happens, that try does not test the death
-during the move. The reap kills the thread later, and the check of the
-bandwidth still holds. The next version keeps it.
-
-> Can the repeated probe(root) loops and 2,048-thread spawns push
-> deadline_bw_test past the 600s kselftest timeout on large systems?
-
-The reply to this question on v15 still holds: probe() costs more with
-more CPUs, and the run time was not measured on hosts of 128 CPUs or
-more. The next version keeps it.
-
-> Can early exits in frozen_moved_switched(), move_back_cpu_offline(),
-> and move_isolated() pollute the next test case with lingering 0-lag
-> bandwidth?
-
-Each of these returns follows a FAIL, except the skip when cgroup.freeze
-cannot be written. The header comment of the test states that a case
-that fails can leave bandwidth counted. A later failure can then come
-from the first one. The next version keeps it.
-
-> Can reap(pid) immediately after w->stop = 1 drop an error count on the
-> final server_put() in server_write_vs_rebuild()?
-
-No false result. A lost count needs the only failing write to be the
-last one. The bug that the case tests makes total_bw grow at each
-rebuild, so once a write fails, the later ones fail too. w->writes == 0
-needs the writer to never run during 300 rebuilds.
-
-> Does the path-length check in affinity_moved_asleep() skip silently
-> without printing a reason?
-
-That path cannot be taken. run_p_cases() already built cg_p, a name of
-the same length under root, in a buffer of the same size. Each case of P
-skips if that failed. The computation of bw duplicates bw_of(): style
-only. The next version keeps it.
+The hold is real, for a deadline task only. tip already holds
+cpuset_mutex across affine_move_task(): cpuset_attach() and
+cpuset_update_tasks_cpumask() call set_cpus_allowed_ptr() under it. A
+migrate_disable() section is a kernel section, so it bounds the wait. On
+tip, sched_setattr() of a deadline task holds the same mutex. The next
+version keeps it.
 
 Thanks,
 
