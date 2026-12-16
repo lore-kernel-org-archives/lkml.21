@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797436382;
-	b=tIoCrRO5Pw1JLnPmq7XkihMpHyUxJyoClN6oHhbmONeN3eZqw36kHFRJmRTMAlFvD34q
-	 6X0CQLZTY/TtUtgy2qu/0NElgjMBBJXm/Xw5dVxPpuUuMrD4z+ke5TNxixoFYLE5/V9Fk
-	 oqmEsMsgnmnpiqQQNxOJQxgfdLBArW9FhWNTBUL5pXHa0mA/acuBO7rMNdSgVCZLbSGwW
-	 qwyrNiXsy5TLcUJzKTiPZBI+1d3lp32/z3JjtmPdz2Jm1I61f1sRlBwSCm3jBYUse5TGp
-	 LPubnamGff2SjYYMYLW60JB5bX+MiHkANZIAcOJvCnZsYsftd+8khIenCpaSqMjFL1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436382;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=RXM3S9mMWpjPRpy7ogc58U5lzFd3tOUSN870OPU9S94=;
-	b=rGQ/01pGR1K/d/bYLrMatfjeOr3uzfwhc5tQLggxNb/wt3DcWNuF2RqiQXEvFnJumBwL
-	 wyMBg7MnCN8rBJmfFXyLljUwffuMqEvPTyn4U5z9WabtJISYgphViSWpfzsOOUDSsv/P0
-	 c1ztABy0MV0W1HZUD9FLn1KVm7fmCae01IjS2zH0i9bRR7ZYOUjSRpP9X5nP/rzgeOUyX
-	 Ylr6fMP/iG/l2Un3fdwWNEDWuLmIdMGfYIH9VNQZP7T5vvbd0gmva/wAyaW/T+f5lt4bY
-	 Z9m1QvC+Yu0R7emoZftIoCMMDjyFovkI/33OFu7K7G+NNEnvBshc43NTlOpq+EULrmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gORKkgsr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797436421;
+	b=xejC0zIylBvjQuE3jQkHZ0ILud0x/MR0zOQuYKax0s30QBZX/8Ew0qZ0q9p1WMZHWaw7
+	 Hqr4zztwC5m3aVcwALmdoed8zyoivcL2P9Wd+FA59rltfkBXRmvjncXsekACzcX8aWJiu
+	 uuCxH2dAtmBsI5lXBnJZY03bUOd2obA5G5HIvAdzer3n9l+7k45y3G6WFa+Q6omMCTlpn
+	 acMrt8PTcWcw5hjdTowFk0vSWMcn/oDuRel8WDtbexfdHu1vKbRG7Sffx0qKReUaDiCFc
+	 MGUvsIueJuLEsUVVbmLkzukXu3lNAUSmZVAIa4lwLctS7Mh695sIXJgPtvxf3mkUudg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436421;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bXtOtUc8auy3csgtv1uYxvY/+V2ma9maJkHfyeWhzNg=;
+	b=hrK1WxHeZbubfdGqfUD1PtjZTjGW7SH4ShIAtgZMdvKqTEalcwxMe8qIgQT1mV3Wg5PI
+	 DazawJLg7UntO4iqFyZaSA0Szg76zJY4UF9bEpbwo3TrThKAD3xwgXHYOR7JgBLFUAY0x
+	 80UPmNxpMg8kqB3miPZzaMnwvll5pS3dVspp4amqU6FKcw6aBEeta5XVFvzIY7Pi2bqFW
+	 cTuW/wxzSsXb3Z7UTjloWPhjKXlTeahBi4zixuh4laQVTGkHaGQSp6a1LK0j1MHre0ZSA
+	 +MkJen3fhXr5nP9SrGmn0wXloxwYtupE2TqJLavtQgM2yYTN6S6/S6SnhMxvNrEx0xQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4jfNS8y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976B8606A320;
-	Wed, 16 Dec 2026 15:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 976B8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9233B606A32C;
+	Wed, 16 Dec 2026 15:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gORKkgsr
-ARC-Seal: i=1; a=rsa-sha256; t=1797436349; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Ew+WEX4u8sgbGcc/ZZdu9FAFGy1VANQ9i69zLI5JKivDkNyXSPEIkqFY0umP8NyVo1pXoCz88Y1OhvC+gYwyBLmGPS1p3N2AWWqxG4N/MPADayRchLzV/VrZ79svVmprMYnlR6nK8r7i0Rs2Se70cUZAnv7+IagsLMwnJhG2NOg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797436349; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=RXM3S9mMWpjPRpy7ogc58U5lzFd3tOUSN870OPU9S94=; 
-	b=Ws8w2dJcg822q+rVtptlBBzAV3uyBr+mLbJJANUNF41xKAuAghzsfBvYMH2ofAH/LXJ9Gi2NI6Xl9GAQw/sLwy5amG/6oBS2Vp3wV30FnSN0/N9NWnTofLi4JrQN1ctOhh4icMUNx4y+TiwxeIGGd1pzhe8Hn2ngTUHGLouKnmA=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=gORKkgsr05ctj6VBsbHdw9YT5wEXC9M9lrRkZeOeUz1YtSh57ZPWChF0bUBTnZ8TBbcmhInh0VXs/LCd7DKiseIHu1Nd/Kg/udbYHfMQ1B5PRrKQks0BogS3K9B46P0n4rnnxqY8vSMJjcUyUPZOLqjOIJycoo68IgKeNOF2GNU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=RXM3S9mMWpjPRpy7ogc58U5lzFd3tOUSN870OPU9S94=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797436348473745.8537368871908;
-	Wed, 16 Dec 2026 07:52:28 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Date: Wed, 16 Dec 2026 16:51:56 +0100
-Subject: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
- teardown
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4jfNS8y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360AA1F01562;
+	Wed, 16 Dec 2026 15:53:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436421;
+	bh=bXtOtUc8auy3csgtv1uYxvY/+V2ma9maJkHfyeWhzNg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=b4jfNS8ybbHs4dWDuZRy8bSRRjMvZFexzhehop2u9ZTzE+ptlP8zoF0bvr9cGFqTb
+	 Wnkjjt7YuLU0EYj+PNGiYsxTBfsXg0Ja8jd8vfGXC0yfZUzZUoaebhFIaPGfnokF+V
+	 mqryVF01sB1jtzvAJN1XuzfNBh7639X/Kibei5tlq/OGSfMFDQcJNgq7EObtDWE47o
+	 xvuc+1Q59MSSAmQ8N7NUrwVNKWsDCGsLskRxlOsiU0JEMs8lOiEwjsZ3Ti14bJy/4Y
+	 z87NLoADNao2lEMM7PJOujMM/usi1d7hl1lhykp4Y8LoyaGR78CdTldu4BDteheWip
+	 zjJAsNpL/GfiA==
+From: Sasha Levin <sashal@kernel.org>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Imre Kaloz <kaloz@kernel.org>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>
+Subject: Re: [PATCH v1] ARM: orion5x: convert to pci_assign_unassigned_bus_resources()
+Date: Wed, 16 Dec 2026 10:53:39 -0500
+Message-ID: <20261216155339.894391-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216003517.GA2634852@bhelgaas>
+References: <14fb7101-30f7-4791-ad26-4d365e66541f@sirena.org.uk> <20261212003227.2324216-1-bhelgaas@google.com> <20261212162121.2244507-1-sashal@kernel.org> <20261216003517.GA2634852@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,255 +67,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
-References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
-In-Reply-To: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
-To: Matthew Brost <matthew.brost@intel.com>, 
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- kernel@collabora.com, intel-xe@lists.freedesktop.org, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-drm_sched_wqueue_stop attempts to use WRITE_ONCE/READ_ONCE to
-communicate the scheduler's paused state. Even if WRITE_ONCE and
-READ_ONCE were safe to use in this way on SMP systems, which they're
-not, a single atomic register does not a mutual exclusion primitive
-make.
+On Tue, Dec 15, 2026 at 06:35:17PM -0600, Bjorn Helgaas wrote:
+> I think the safest path would be for me to drop this patch:
+>
+>   2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()")
+>
+> from the PCI tree and fix the remaining users in the next cycle.
+> Any objections to that?
 
-The effect of this is that work_run_job and work_free_job could re-queue
-each other. More pressingly, work_tdr could restart the wqueue entirely,
-as it might trigger a drm scheduler reset. This means that during
-drm_sched_fini, a late running timeout job could re-start the work
-queue, queue jobs, and cause a null pointer dereference on sched_rq in
-the work function.
-
-To fix this, use SRCU as a handy way to define a critical section during
-wqueue_start which teardown can synchronise with. pause_submit is
-replaced with a "running" atomic, which can emulate both the old (but
-busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
-teardown flag during drm_sched_fini.
-
-To initialise the SRCU, the drm_sched_init function is lightly
-refactored. Doing a debug print during -ENOMEM is generally agreed to be
-not very useful as the print itself will also be unable to allocate, so
-it's removed altogether.
-
-As a race-free way to ensure works don't get re-queued during
-stopping/starting even outside the teardown case, the work items are
-disabled instead of cancelled.
-
-Fixes: a6149f039369 ("drm/sched: Convert drm scheduler to use a work queue rather than kthread")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
----
- drivers/gpu/drm/scheduler/sched_main.c | 58 +++++++++++++++++++++++-----------
- include/drm/gpu_scheduler.h            |  6 ++--
- 2 files changed, 44 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index 1a40a3549d7a..60bdc687dccf 100644
---- a/drivers/gpu/drm/scheduler/sched_main.c
-+++ b/drivers/gpu/drm/scheduler/sched_main.c
-@@ -69,6 +69,7 @@
- #include <linux/export.h>
- #include <linux/wait.h>
- #include <linux/sched.h>
-+#include <linux/srcu.h>
- #include <linux/completion.h>
- #include <linux/dma-resv.h>
- #include <uapi/linux/sched/types.h>
-@@ -138,8 +139,7 @@ bool drm_sched_can_queue(struct drm_gpu_scheduler *sched,
-  */
- static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
- {
--	if (!drm_sched_is_stopped(sched))
--		queue_work(sched->submit_wq, &sched->work_run_job);
-+	queue_work(sched->submit_wq, &sched->work_run_job);
- }
- 
- /**
-@@ -148,8 +148,7 @@ static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
-  */
- static void drm_sched_run_free_queue(struct drm_gpu_scheduler *sched)
- {
--	if (!drm_sched_is_stopped(sched))
--		queue_work(sched->submit_wq, &sched->work_free_job);
-+	queue_work(sched->submit_wq, &sched->work_free_job);
- }
- 
- /**
-@@ -1110,7 +1109,7 @@ static struct workqueue_struct *drm_sched_alloc_wq(const char *name)
-  */
- int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_args *args)
- {
--	int i;
-+	int i, ret;
- 
- 	sched->ops = args->ops;
- 	sched->credit_limit = args->credit_limit;
-@@ -1151,26 +1150,34 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
- 	sched->num_rqs = drm_sched_policy != DRM_SCHED_POLICY_FAIR ?
- 			 args->num_rqs : 1;
- 	sched->sched_rq = kzalloc_objs(*sched->sched_rq, args->num_rqs);
--	if (!sched->sched_rq)
-+	if (!sched->sched_rq) {
-+		ret = -ENOMEM;
- 		goto Out_check_own;
-+	}
- 
- 	for (i = DRM_SCHED_PRIORITY_KERNEL; i < sched->num_rqs; i++) {
- 		sched->sched_rq[i] = kzalloc_obj(*sched->sched_rq[i]);
--		if (!sched->sched_rq[i])
-+		if (!sched->sched_rq[i]) {
-+			ret = -ENOMEM;
- 			goto Out_unroll;
-+		}
- 		drm_sched_rq_init(sched, sched->sched_rq[i]);
- 	}
- 
-+	ret = init_srcu_struct(&sched->srcu);
-+	if (ret)
-+		goto Out_unroll;
-+
- 	init_waitqueue_head(&sched->job_scheduled);
- 	INIT_LIST_HEAD(&sched->pending_list);
- 	spin_lock_init(&sched->job_list_lock);
- 	atomic_set(&sched->credit_count, 0);
-+	atomic_set(&sched->running, 1);
- 	INIT_DELAYED_WORK(&sched->work_tdr, drm_sched_job_timedout);
- 	INIT_WORK(&sched->work_run_job, drm_sched_run_job_work);
- 	INIT_WORK(&sched->work_free_job, drm_sched_free_job_work);
- 	atomic_set(&sched->_score, 0);
- 	atomic64_set(&sched->job_id_count, 0);
--	sched->pause_submit = false;
- 	ewma_drm_sched_avgtime_init(&sched->avg_job_us);
- 
- 	sched->ready = true;
-@@ -1184,8 +1191,8 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
- Out_check_own:
- 	if (sched->own_submit_wq)
- 		destroy_workqueue(sched->submit_wq);
--	dev_err(sched->dev, "%s: Failed to setup GPU scheduler--out of memory\n", __func__);
--	return -ENOMEM;
-+
-+	return ret;
- }
- EXPORT_SYMBOL(drm_sched_init);
- 
-@@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
- {
- 	int i;
- 
-+	atomic_set(&sched->running, -1);
-+	/* Wait for all concurrent starts that haven't seen the teardown flag */
-+	synchronize_srcu(&sched->srcu);
-+
- 	drm_sched_wqueue_stop(sched);
- 
- 	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler */
- 	wake_up_all(&sched->job_scheduled);
- 
- 	/* Confirm no work left behind accessing device structures */
--	cancel_delayed_work_sync(&sched->work_tdr);
-+	disable_delayed_work_sync(&sched->work_tdr);
- 
- 	/* Avoid memory leaks if supported by the driver. */
- 	if (sched->ops->cancel_job)
-@@ -1244,6 +1255,8 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
- 	kfree(sched->sched_rq);
- 	sched->sched_rq = NULL;
- 
-+	cleanup_srcu_struct(&sched->srcu);
-+
- 	if (!list_empty(&sched->pending_list))
- 		dev_warn(sched->dev, "Tearing down scheduler while jobs are pending!\n");
- }
-@@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
-  */
- void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
- {
--	WRITE_ONCE(sched->pause_submit, true);
--	cancel_work_sync(&sched->work_run_job);
--	cancel_work_sync(&sched->work_free_job);
-+	int ret;
-+
-+	ret = atomic_cmpxchg(&sched->running, 1, 0);
-+	if (!ret)
-+		return;
-+
-+	disable_work_sync(&sched->work_run_job);
-+	disable_work_sync(&sched->work_free_job);
- }
- EXPORT_SYMBOL(drm_sched_wqueue_stop);
- 
-@@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
-  */
- void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
- {
--	WRITE_ONCE(sched->pause_submit, false);
--	queue_work(sched->submit_wq, &sched->work_run_job);
--	queue_work(sched->submit_wq, &sched->work_free_job);
-+	guard(srcu)(&sched->srcu);
-+
-+	if (atomic_cmpxchg(&sched->running, 0, 1))
-+		return;
-+
-+	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
-+	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
- }
- EXPORT_SYMBOL(drm_sched_wqueue_start);
- 
-@@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
-  */
- bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
- {
--	return READ_ONCE(sched->pause_submit);
-+	return !atomic_read(&sched->running);
- }
- EXPORT_SYMBOL(drm_sched_is_stopped);
- 
-diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-index 3b0978fa8cf0..4a20fd571551 100644
---- a/include/drm/gpu_scheduler.h
-+++ b/include/drm/gpu_scheduler.h
-@@ -593,10 +593,11 @@ struct drm_sched_backend_ops {
-  *              guilty and it will no longer be considered for scheduling.
-  * @score: score to help loadbalancer pick a idle sched
-  * @_score: score used when the driver doesn't provide one
-+ * @running: 1 if scheduler is running, 0 if paused, negative if tearing down
-  * @ready: marks if the underlying HW is ready to work
-  * @free_guilty: A hit to time out handler to free the guilty job.
-- * @pause_submit: pause queuing of @work_run_job on @submit_wq
-  * @own_submit_wq: scheduler owns allocation of @submit_wq
-+ * @srcu: SRCU for guaranteeing exclusion between teardown and wqueue_start
-  * @dev: system &struct device
-  *
-  * One scheduler is implemented for each hardware ring.
-@@ -623,10 +624,11 @@ struct drm_gpu_scheduler {
- 	int				hang_limit;
- 	atomic_t                        *score;
- 	atomic_t                        _score;
-+	atomic_t			running;
- 	bool				ready;
- 	bool				free_guilty;
--	bool				pause_submit;
- 	bool				own_submit_wq;
-+	struct srcu_struct		srcu;
- 	struct device			*dev;
- };
- 
+No objection, that works for me.
 
 -- 
-2.56.1
-
+Thanks,
+Sasha
