@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438975;
-	b=YPlKODV8ZK1TuZo1fFGjWkhZr4/KVHRqBvUSa7yk1CT1DLbON01dNL1HQkBoSdvVUCIB
-	 CxvjDBXhQRVnfEN8eLOEOXVlwiG+fIaIq3nZ5pCatcrnhEbjX6Oe7Pc10BH2Y6fKNCu7Q
-	 6ydGjh0PvrvLKP+vm3c+Yv4C+M2/7UtwBlvioaVbdJ0B+0LN8csHx6OGQJ6/InM7lSWsC
-	 eiWa3UrtApKiZQUqzByWjzV9K75H88AEiNWXFLiUxDGoxpO0hsGbQlnW8WICf9sP8SQL5
-	 t48A2E0tyPDkwVRAMtJrauLTnIv+fiYjfaNO1I9J+EkWmC5nAW8SvOCjgwuLS+GGiYw==
+	t=1797438980;
+	b=ZL6591+bfjEBmcwbdJtHtOtu2QQIUOjgB8j5Noz5hAQSlVv6iJR/6gXzN2wzhzuj6tl1
+	 aimqEM80SCh/5ZcaQ7b+5yrUiavr0vUIFJ2GCN1pe9WfPoP/r1DWLv6+GSrvzx2qvViVg
+	 cKS/xjMfdt8ITLsmpyiozisxCRkeERnazU4svjCaGy4ebuQvulDf8mJv6VMd+MAVFoO/n
+	 FjnZkVKgQucJ2DSpTkZnmdNaOY7XwxLpY1LN+PyXRntGAn9Z3AVV2qplewWGrbtsKqC64
+	 mEA8JfbimPNWowBOGhkShyy06KO9fvfTszDDsmWHkH8bGTUW2tWhFhyeb2nMIiUQeRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438975;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
-	b=KHQVGMbECzabFJ49YjmcZKlwKhQhe6LLOgQ6hXqZnwk6GWny6CZvoLB/um1LLditvtn5
-	 ZalKRSsiPMtj1MMbmTReZVBKZ79Mrh8HQ0oHfF5ZGqwGnhV4R984YrV4oHC7nO4HbIZqa
-	 kAHDMM+nnrnkGN/+cWHc6S/rEKnrmJdxncYSxG0s70h0TEF7UQjibtF2CELqfeMy4MVpu
-	 kqzTm/hyPb9SW0kR9vx/re9dQupDqpNxWPhedIoWcgvplEc4UgIaIVZNZ32W4Od2PZfi6
-	 E5oEqEdF3NDyQey2rhKy3ZPW+N0seALFQ1VkFZnTc78GIfMTJcW2aYTgy+inRJoPByQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438980;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BGyjDDFpXYFp4h9GA5VDZYzdsHbObCETXafle4/8puU=;
+	b=uhHdtogt6mdcMa8psz7PHCpTV+zccWLqpDKONnpwvqjU4bVv6/TuJHmQUu8H08ohs0L/
+	 15hem42iBqlnv1eP0gg/ase29aqiXE/dlwXftGTjYFnL43fM0P+ZOsIdXnTYue8zWPfhd
+	 ObUYzqXcm7WYxibmjWc46e/JCCWrPwnSsgSB7hhAX1x/pgwYBQtrm0Oz82t3UFmaYh5It
+	 gOL4IfQKuB1uSrX5mbg8BIVVmYiY5R+dloeZT4daBbXh8jZIDhmxDrHYT8T23qfJvJqU1
+	 +FxftKAuJg4I/WrxwkI5nLTxLGYSEEf8iDpCSeHUncDqNZD3qaPWbShsnMpMGQy8acQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jv9MXsj6;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=T4a1C3Bz;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC37606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:36:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC37606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E396606A31D;
+	Wed, 16 Dec 2026 16:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E396606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jv9MXsj6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797438973;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
-	b=Jv9MXsj6FlcgDj+tzeZuK5nKdLMo7jv1S0G2up4pRWEXe9O0JrmAbM5svPqDk1amSzY7K3
-	FhzXb5YY2l9sY8vk2QYEKIuxJ8AKB6cjEQGClorhBUI7e+HNrlMQtRvnUQoBOgnKvAjXFP
-	f46178YQdfgkSSqYs6vWpgEuM4fC8/g=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-362-ndHPNNpTOzGY0Dsx4Vpnyg-1; Wed,
- 16 Dec 2026 16:36:08 +0000
-X-MC-Unique: ndHPNNpTOzGY0Dsx4Vpnyg-1
-X-Mimecast-MFC-AGG-ID: ndHPNNpTOzGY0Dsx4Vpnyg_1797438965
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=T4a1C3Bz
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqKLC73hTzlfhPm;
+	Wed, 16 Dec 2026 16:36:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797438977; x=1800030978; bh=BGyjDDFpXYFp4h9GA5VDZYzd
+	sHbObCETXafle4/8puU=; b=T4a1C3BzNdEKBIxYzmHTMCrZdr898SLh13AIWvMe
+	s6/tCMatkCBQL2LuykkKdQvE3AXJbx7VjpHV92hPfH1Z7idXsJHslLD/yapDB/yN
+	cVW/nwnjVfdqRCAjabAAwsEQgs0w0U1w1D8EvjhsYqhPft56iYV9FFXuuNmntzbr
+	Iq7+d2YzsA2ONCIOelHNqHUPL88TZ/jmLlDMea4cwzLrga0Xm/m/V9ULUvIMhKA2
+	7mYipab2V22vjpYkCkFEZQzAEt/mwTJJ9Qb0p5Xk0yCVyDl2sAjjZvHtp2UcW4Ec
+	MhHgXcPXddFC0PE/7/dDnLUt5EzFeu4CHTDrdLmknIEFtw==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id PCl9AIBqIl9A; Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
+Received: from [100.71.29.13] (unknown [104.133.198.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E4041800546;
-	Wed, 16 Dec 2026 16:36:04 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7F3321800BFA;
-	Wed, 16 Dec 2026 16:35:57 +0000 (UTC)
-Message-ID: <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
-Date: Wed, 16 Dec 2026 17:35:56 +0100
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqKL93Gdpzlfvq0;
+	Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
+Message-ID: <70fb71cb-1822-46eb-92bb-e84375702e87@acm.org>
+Date: Wed, 16 Dec 2026 08:36:16 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,159 +71,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
- <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Donald Hunter <donald.hunter@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
- Karol Kolacinski <karol.kolacinski@intel.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- "Oros, Petr" <poros@redhat.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
- <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
- <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
- <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
- <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+Subject: Re: [PATCH] scsi: scsi_debug: Fix UAF in target fail_reset debugfs
+To: luob87709@gmail.com,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Douglas Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261216064515.380-1-luob87709@gmail.com>
 Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-Autocrypt: addr=ivecera@redhat.com; keydata=
- xsFNBFjnl6EBEAC8nDtfqcBeUo307TelgbpVlt1W+i2MEZwc1adH4AO71WIw9fZvzzi+1SEX
- Q8dWcC9Rqh+49ErFUIvBN2tfl106O+OEPsl1XOIbsyTzWBPlpLr+ReStaz3sH1r1+GWFH/9h
- mU8XNnkvtC+URiqkBwkiz0OM5Pk3qnjt8wC5JI8cGvtpOoTnNmHqyg03trxvelbkQrmFCDFP
- MbIpCYO3xnlQ5UtHg8IekQ6FVE2T1MxPaAbSJLWeoOm2q0aR9Q9vQsoQ7F8UApZI01g2sKPk
- f/sv3WKdi7MhKZ0+p73l8QdeU89BwUdK0PSMZUkrpW996ENH2yqrB73H+S94o6DTDCXZ4oOM
- DsFWSjcg6kxA0g10t2CbVejR69Ikbc1yuVkDIHxTNvJiI5Sa/ZJ+QJoC9+LBW5kW7Vp+tG5U
- VCNddkFSga1/aAvtAzna5eOg0hCwtpeLZSMkZHAqYHoZy913hHPv0uteHoLhE83xIkK0ebZf
- MbOfWQqCksdr5Atpdn819j06eUZeJ0kbdUFm76c6B2F8qNMNgiNZwCGNX68ANDJ0coCGn3vD
- wY/iuzxPWKu/CkGso3IEDFTZxbm49xr6PCXgzfjFvSmnAWL0Dq3x5Un8M7Jj6ICBSS5JXL6v
- H5pduN/dt1HDL0N4UBoRRDz5frI4JuFaJDYwv3QVa0hRqSCQDwARAQABzSBJdmFuIFZlY2Vy
- YSA8aXZlY2VyYUByZWRoYXQuY29tPsLBjgQTAQgAOBYhBKExHEzYn9we2k1R62ABTK5pUoCZ
- BQJY55ehAhsDBQsJCAcCBhUICQoLAgQWAgMBAh4BAheAAAoJEGABTK5pUoCZ/G0QALdnWeJg
- XzgoEN08v+aMD5n4KX6qiE28eORuU+O3QrIKFO/gGqeQZO+zYdtEdDeAG5PFviDxqGHC9CAO
- NdnK8bfFCySBtZmfuC6VjRG9VYQgsI/gJTRcU2TC/vgNn7zAF4m1KX2xonWSf201V+XF6nCA
- 8KZKZYaoNWTM2TmxRN4NXe8nd1hz7fXfsLHJ5jncDVv6KI0KlzgYyte/x+8rXSpc+UfwOYh1
- cXyDVicrd3Kt5Sez6IRTumwKDUDZt7ihq8SIUigRdI5jTOR4z6rBgLlZl/9Zr1L9NqFt4fCC
- PJL5O3DOJhrO8R5nVhIktU843EjjP5Be9xEe14P0YI3j9W3G4btpIeS7PJkImY5ICiTO7Q7D
- qcYIhu4sy6EtVB2EyYRWUOypWzd6CBPJvctDLHh4km/qc3urZ2P95dWs+GpODrdP/nsTABs+
- NOfijIc259+m6WnvPM5glGE0pZBSipvRE2mz7Lj/ziDPsU5/emoB4X8W+XUjHZNAd0eNSobT
- Vs7Xi/0vePhgpkP403C2S+fgeYb5ApEYU6t9v2/0Q1eODmqyydKnTUezqxvb8CtB1hQNVLQ/
- k0/gVrK9MpDMquM4iOeVxqRgUV1wd77kqXiWlJlrqC5HEvHIwUw3W32b8VpE+kQaQycTCziP
- n0Sz5iBZgJsofQmNdx+z6OrA4Y6JzsFNBFjnl6EBEADI8eaL+4JYzc51s2MC+MXpac2sNA0V
- aFDscBsH1nbZJcTlQ20ky2WV1M+gW0CcG6WFclE1pbX1PofCUWo3n0X7bYOzW+wd78h/zhlT
- t4/fO2f3+kXAjfSdgQNRACEOY+E43sRl70LFNHLHbmIp6vPepjODd+PlMjEAd1OxwTQYhJ8N
- GWWoFtsMlps7Kuh7gZQTxYNaLAGzWEM/4XIpmHpaBWiRo/Q76z3YQm+4R4xqClnoHBYMBBbW
- o5F8sEk51NdQQIDpdeppp73PU9UwnpipWqASnn07XHbaxDsjTqqhS4SsbkhVRE9UjwKZBMu8
- bDM7iwQUR4oeB3HSlxq8jXKW4IX6L7eQPZzAVqqxdVL4Epiby54CSVg/Xo4rw6Bj+6IbR/Eo
- +G23YGiwa0GIuTXVrHwRL7gvld1DQHXUZaDTmesUFXQCp+mP3cHMPDGnwjjUmdQvQou0h+HA
- 8iOwwY71RXsXgdntOpiWdrEiz4yvvKTbtfBGz1+yOZOUOdafONJCWS2v18UNDy10KUuPGdGk
- MLmk8e7EKIuuftQRUBMhBaRj5JpIYCHsr0Gkrce77IVjdpPYybJKi/tMIKQknPhxQQvuWw/t
- 1sMOT3KY705/RAPEcdK6OUWTckwhQ7zGcwzjkDtudOwQKKOq74v4aMk0ZqmK6/BQiklJf7N7
- VWVtOQARAQABwsF2BBgBCAAgFiEEoTEcTNif3B7aTVHrYAFMrmlSgJkFAljnl6ECGwwACgkQ
- YAFMrmlSgJnCQRAAgTQbmg+dZy4XlzowcXOrLYQxJRJNvmwG0Rwsi9CrWKP5aLFiS6JHhQ8a
- 7hVagP1VM2nT1a5pdD+d5qa++uhV/8T/1ARLqPPy77gOmDQE9QuQcSin1IKy8aghmkeGz9K0
- ImbvOAUlbjJYDOULBjohFI75TvKVNQnUewVk+It6eUiBEskTBXu8qwELsYmPPL2gFZNXbQUV
- o42OlFQ4OIRUGktrcXLeTou2m5lAUHUDf/qow+rABJxQKcaGI2lzV6n734siRYwcg+u4pgZA
- e7avX7deoIOEo/wrfw3aDPVKl5scNNO1kEyrrGVoM2UDVRHybv4AO9q9IQHlBf/5Lwh1dRLa
- h7R83+q//isFMrgFqu1gwW5uP6rjkgNSRuRYV4R65iRsawSrX3CjlsyxttJpkP6blA1K76kf
- v49V0y4QCiy6uGTcJxpq2JA5m9S1wHRrwfGF8kl+N+lF1kFWaebmMPgS/iMGHB/lYeCFPapZ
- fAwoRK94g9NGxhBWornH401LNmWr7bfX1+Kyu+Vgs4T4EkPgAvEbZzBIVby6rxaTMj4yh0Yq
- pgtTyJ9i+RxmUz8fVAL77staEWMss8jDjw2uQqzomgnYTPn2rjPL2YmbaEOGnQMnZeQNmlpl
- fgQWLVA0n71yBxhjUGaWmF9HdAIy4SlFm04+hcrPQJXU1sEnJUI=
-In-Reply-To: <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261216064515.380-1-luob87709@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On 12/16/26 12:32, Kubalewski, Arkadiusz wrote:
->> From: Ivan Vecera <ivecera@redhat.com>
->> Sent: Friday, December 11, 2026 12:32 PM
->>
->> [...]
- >>
->> Fair enough. The zl3073x channels of one type differ only in the index
->> the driver passes to dpll_device_get(), and netlink does not report
->> it. And yes, I meant the mux devices. The series brings the same gap
->> to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
->> simply get different clock-ids: a port pin is registered with both, so
->> both must be of its owner.
->>
->> So I would rather close the gap in the core, for all drivers. Two
->> options for discussion:
->>
->> 1. Device index: report the index the driver passes to
->>     dpll_device_get() as a new attribute, and accept it as a key in
->>     device-id-get. It is simple and needs no driver change, but the
->>     number means something else in each driver.
->>
->> 2. Device label: an optional label set by the driver, like the board
->>     label of a pin, reported by device-get and accepted as a key by
->>     device-id-get. ice would name the muxes after their outputs (RCLK0,
->>     RCLK1), zl3073x could read the names from a new property next to
->>     dpll-types. It needs a small addition to the driver API, but the
->>     name tells the user what the device is.
->>
->> Either would be a separate series, as it is not tied to the links.
->> Any preference, or other ideas?
-> 
-> We need input from Vadim and Jiri or others interested in this.
+On Wed, Dec 16, 2026 at 06:45:15AM +0000, Bin Luo wrote:
+ > Pass targetip directly as inode->i_private instead of starget, and use
+ > READ_ONCE()/WRITE_ONCE() for targetip->reset_fail.  Because
+ > sdebug_tartget_cleanup_async() removes targetip->debugfs_entry via
+ > debugfs_remove() before kfree(targetip), debugfs waits for all active
+ > fail_reset readers and writers to finish before targetip is freed, and
+ > the debugfs handlers no longer dereference starget.
 
-Agreed.
+This fix looks good to me: passing targetip directly avoids any
+use-after-free on starget after scsi_target_destroy() drops host_lock
+and frees starget, debugfs_remove() drains active fail_reset readers
+and writers before targetip is freed, and READ_ONCE()/WRITE_ONCE()
+closes the concurrent access race on targetip->reset_fail.
 
-> For the idea '1' the user with id passed by a driver would still
-> need a way to determine which is which by looking into the driver
-> code?
-> 
-> AFAIR label is not good way to go here, as this would tend to create
-> multiple labels for the same issue, where userspace would not be
-> deterministic on this.
+ > @@ -1275,17 +1272,16 @@ static int 
+sdebug_target_reset_fail_open(struct inode *inode, struct file *file)
+[...]
+ >  static const struct file_operations sdebug_target_reset_fail_fops = {
 
-Fair points, both options have that weakness.
-
-> For the TX clk we use generic dpll type and user needs to find those
-> through the associated pf clock id and the links between pins, so
-> similar to your previous idea. After all, maybe a way to go here?
-> Nevertheless a kind of magic is still there for one pf which would
-> register 2 generic type dpll devices and they would differ in the pin
-> connections, where user needs to find out the purpose based on pin
-> connection.
-> 
-> But if such is already netdev-approved, then not sure if we want to
-> look for a new one.
-I would go that way too. The muxes need no new key, they are found
-through their pins like TXC: the netdev gives its port pin, the port
-pin lists both muxes as parents, and each mux has one output pin,
-RCLK0 or RCLK1 by its board label, linked with the zl3073x input it
-drives. A user tells the zl3073x inputs apart the same way, by their
-labels.
-
-Devices with the same module, clock-id and type are not new either:
-zl3073x registers all its channels as PPS when the firmware has no
-dpll-types.
-
-So I would keep the series as it is and leave a device-id-get key for
-later, when Vadim, Jiri or a user ask for one.
-
-Vadim, Jiri, is finding the muxes through their pins fine with you?
-
-Unless Vadim or Jiri object, I'll send v1 with the 'link' nest renamed
-to 'linked-pin'.
+sdebug_target_reset_fail_fops does not set .owner = THIS_MODULE, nor do
+sdebug_error_fops or sdebug_corrupt_fops. How about converting this
+patch into a two-patch series and including a fix for that issue too?
 
 Thanks,
-Ivan
 
+Bart.
