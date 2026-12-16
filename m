@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797415990;
-	b=zAFZ8FmMWfDwMnqS4g6LegmBuajJ2Ai+Ptg/NDMyMOjSXC39b/lWt4BrSwtuC19kClsT
-	 hXLgaCPiqmQwZG1BoutZO3PqTyabsuTgazlu3RFu4+nYOOWXIly/yHRo5EKWP2mOa/sRk
-	 LEUnF0BXSDUxydmM/c83sjRTymGSa2B9MRe4lZfoOjBmLAcbZWKCIXmEpYk6b6ZCLG/lY
-	 SEa4T0thK9VsE84eXVFc+1lgvwEW9nV4GeG4PTxJMur/oAMQCvxTp4Kjsza8kK54iw/I2
-	 HoRDgKMlG4ErUTnBVo/rFArUZr0zk2GSg17t/D+dsTQ2PWeMW3K5HCeaor0iI/YMeVA==
+	b=uXPf7rC82UOn0YN6Q9XMW4MT5GK6PswNqUYBzJnQlFovu0Lhf/DL1GVSI7V8hqIc0xHr
+	 RpEQaJ80X6kYKstXdAsCXAVuSH2bwrZ12EKXYv7n9WWYF9fLJFB1uhUygcfkKD3XOtBXT
+	 EE0B9PV4QcwCKWd1FxeHyVzSi+3/Sht1bkiZqCVA6Q1jdITV/VePvxIjcNHgyYcjKO69Y
+	 UAzLERPpVBgOLJlsCmRPnO120A6c9kJqF8w/tFZKjY4m8cRgWTSZ5hjWtGL3WFwa0jwg+
+	 QQ4U47qZeFEkd13cr3MB/RQ/FP+itGIHachxouMmM/H0X8UGDYf2aiezBNcQzIIKh3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797415990;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=qqSUDz7ZV95iPxsk/LGnXNtzpcboVyRpNlQp/t/VnCw=;
-	b=IpMAk7vT2XtO8fv3PMZPCwDYt+VvfCER4UWFH40oz5UbKvXkRrPgBY9Yd4yPVxXO4AFF
-	 yM1FSeE8pHQVgWQKkTSbzGuKQG/p7gxzO3gPR0ZJJX3kqRKUNFEYz7b51STelVlNPNN2w
-	 MqUqTu2L8WLBxeb7Ynied5bLoag7DTUhAeaNWuzgJOHnWl5YYeGBAVZEWN9nLXsoHQDju
-	 lESJ5EVtM40f7lhKhOfYdkCW6qW1WPp45zyZK89n7FqYA3NxH4NNe4rygPlC9DFio2oVN
-	 te7Zvobxxf4BUMROwxcxVKgDlySC1J4MXOWITHEN1eShqRwZLzQ50Hf/CHvahmezURw==
+	bh=BNGVvCox7gv81XmrzVvqqk3qdTnUkwfWnFgrxaIsQms=;
+	b=aClYC8g8JnfPF+WsvnoFkyfOJ0nu4uDjsP7d+TsCqvD/57Q7FeIuDdknTBOCSDbPtoCb
+	 kSecSgXn7A8kNJaBhv/OOjCHT6u5rAI3xwrTwdMsblv7fQ5gasRPRi9m7gpGQjmYMe3Ts
+	 ahTesJ7z0VScjfKH6Vy10+zNgVONimwralP5O6YzM18JEK5O/Wt2hkyWohd7tiW+uLPq9
+	 17fQMRGwhHkjqLYFRO+dF4ifYJ4uTAjGva4GbMBN9jaYouLtYmKG9UzM+wCSlotBaxV4a
+	 FXhcOEdWsgimeRye45stPeNlp6m20yYbnYK2wh1Z9TH4g7gmDDrZZue0hVEecbMUdRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=YRzXQS8G;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=lLG5zeRu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="wzdQ/sc/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bOCourfH;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6ABB60A2618;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA47606A327;
 	Wed, 16 Dec 2026 10:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6ABB60A2618
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA47606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=YRzXQS8G;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=lLG5zeRu
-Date: Wed, 16 Dec 2026 10:13:06 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wzdQ/sc/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bOCourfH
+Date: Wed, 16 Dec 2026 10:13:07 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
 	s=2020; t=1797415987;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
@@ -43,12 +43,12 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qqSUDz7ZV95iPxsk/LGnXNtzpcboVyRpNlQp/t/VnCw=;
-	b=YRzXQS8GURas+6G32TyrKxKqPki3qtOMhi/ZU+qkmypm1pYXYjuyv2GQPn/mMH26Stuadb
-	2ci59lMq8iNZ/PZ7EkvS8iFPEC0yE4IzJkiHN+mremeVMH+cUj492rS0SjOeEuk8Wsc2rE
-	rFIuKfnD8/qsL2MAgHSQ8eLl4bzKBi/BMN6vJk5AdBX/oG8N6XhvIQrRRqgArKLKm4z72O
-	DdITlZ3wLC5EfmOpiWwxgaIrvUPv/oGcKNvZ9qj4nFrtASc0VuzVtYg70giueKOXrZegId
-	aM2Kor4xZDsFIO1S8aU38kVWxDvdW5X1hPutBQ8qFX33YVDZzKq3x7UVV86eGA==
+	bh=BNGVvCox7gv81XmrzVvqqk3qdTnUkwfWnFgrxaIsQms=;
+	b=wzdQ/sc/LiplRP/4PZ7s+sPMjGaJO4BjeFyjVseZ1z6rMkQcb5CtGa25X4w7cuDPnEfkt8
+	zwHL9i4npg2KAOAie3Y1odrWxdQya2OF3xpPY/kDmC/iVgCs8GZc3vd3XBOOxifg7lqZT7
+	VB9fFlrun9tgQrNy6o7e0fkrbEyPY3U/xlnG/wAfseeKn6jEkskBU9qWlRL9BqIlOBUQlF
+	p9fIdCK0jnqC7miDuAjMyRNMgYyPBhyBEslJogcEqAgYZuieN5Oi/wBQefxU/B1S3m1+fi
+	4PVdcb3tfUCfpOf/xfEkfRCnrPyjhO2h/6jzv4B1gQWDPt95eOH7Tn4wpJB0gw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
 	s=2020e; t=1797415987;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
@@ -56,21 +56,21 @@ DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qqSUDz7ZV95iPxsk/LGnXNtzpcboVyRpNlQp/t/VnCw=;
-	b=lLG5zeRuQb598g+rp5wglx2B/IK3JFX0cpyb0DmoX0Q3MVDPuxl7DERJ7g+nvWXbzUNSqO
-	U2bvi5wagllhQRDg==
+	bh=BNGVvCox7gv81XmrzVvqqk3qdTnUkwfWnFgrxaIsQms=;
+	b=bOCourfHqEsdYHOgAOoFEGE+W569sIfzEi1omOOEnQh11vXKwb5Y6qFZZvFgb+mulQHa7c
+	+PKBiOZJUjQNgKAw==
 From: "tip-bot2 for Zide Chen" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: perf/core] perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and
- HBM event formats
+Subject:
+ [tip: perf/core] perf/x86/intel/uncore: Fix DMR MMIO counter control stride
 Cc: Zide Chen <zide.chen@intel.com>,
  "Peter Zijlstra (Intel)" <peterz@infradead.org>,
  Dapeng Mi <dapeng1.mi@linux.intel.com>, x86@kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261215193523.985078-8-zide.chen@intel.com>
-References: <20261215193523.985078-8-zide.chen@intel.com>
+In-Reply-To: <20261215193523.985078-6-zide.chen@intel.com>
+References: <20261215193523.985078-6-zide.chen@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,7 +80,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179741598650.3929465.9639414366322049087.tip-bot2@tip-bot2>
+Message-ID: <179741598715.3929465.5183120265898392137.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,79 +90,70 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the perf/core branch of tip:
 
-Commit-ID:     5c895a552469ff2eae177fe70aad41e670dc0b50
-Gitweb:        https://git.kernel.org/tip/5c895a552469ff2eae177fe70aad41e670d=
-c0b50
+Commit-ID:     ca691072f9d2b4f8a3c7dd53d3c02250ffe32a01
+Gitweb:        https://git.kernel.org/tip/ca691072f9d2b4f8a3c7dd53d3c02250ffe=
+32a01
 Author:        Zide Chen <zide.chen@intel.com>
-AuthorDate:    Tue, 15 Dec 2026 12:35:16 -07:00
+AuthorDate:    Tue, 15 Dec 2026 12:35:14 -07:00
 Committer:     Peter Zijlstra <peterz@infradead.org>
 CommitterDate: Wed, 16 Dec 2026 09:55:36 +01:00
 
-perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and HBM event formats
+perf/x86/intel/uncore: Fix DMR MMIO counter control stride
 
-IMC on SPR/EMR/GNR/SRF and HBM on SPR have only 32-bit counter control
-registers. However, their types inherited SPR_UNCORE_COMMON_FORMAT() or
-SPR_UNCORE_MMIO_COMMON_FORMAT(), erroneously setting event_mask_ext and
-exposing non-existent extended umask bits 32-55 in sysfs.
+Unlike Sapphire Rapids and Granite Rapids, where MMIO counter control
+registers are a mix of 32-bit (4-byte stride, e.g. IMC) and 64-bit
+(8-byte stride, e.g. CXL) layouts, all Diamond Rapids MMIO uncore units
+use 64-bit counter control registers spaced 8 bytes apart.
 
-The generic discovery defaults (event_mask, ops, and format_group) are
-already suitable for these uncore types. Let them inherit the defaults
-with event_mask_ext left zeroed, assign .attr_update directly and drop
-the now-redundant SPR_UNCORE_MMIO_COMMON_FORMAT().
+Because DMR MMIO types do not set ctl_offs8, uncore_pci_event_ctl()
+addresses counter control registers with a 4-byte stride instead of 8.
+As a result, counter 1's configuration is written to the upper 32 bits
+of counter 0's control register, leaving counter 1 unprogrammed and
+corrupting counter 0.
 
-This narrows the sysfs umask attribute from "config:8-15,32-55" to
-"config:8-15" to match hardware specs.
+Rather than defining dozens of static intel_uncore_type structures
+solely to set .ctl_offs8 =3D 1, introduce uncore_types_set_ctl_offs8()
+to set the flag across an uncore type array.
 
-Fixes: 85f2e30f987e ("perf/x86/intel/uncore: Add Sapphire Rapids server IMC s=
-upport")
-Fixes: f8a86a9bb5f7 ("perf/x86/intel/uncore: Support HBM and CXL PMON counter=
-s")
+Fixes: 6daf2c35b835 ("perf/x86/intel/uncore: Add IMH PMON support for Diamond=
+ Rapids")
+Fixes: 66e2075426f3 ("perf/x86/intel/uncore: Add CBB PMON support for Diamond=
+ Rapids")
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-Link: https://patch.msgid.link/20261215193523.985078-8-zide.chen@intel.com
+Link: https://patch.msgid.link/20261215193523.985078-6-zide.chen@intel.com
 ---
- arch/x86/events/intel/uncore_snbep.c |  9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ arch/x86/events/intel/uncore_snbep.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/unc=
 ore_snbep.c
-index 48ee74b..6f02bed 100644
+index 755876b..c543228 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -5929,12 +5929,9 @@ static struct uncore_event_desc spr_uncore_imc_events[=
-] =3D {
- 	{ /* end: all zeroes */ },
- };
+@@ -7071,6 +7071,15 @@ int dmr_uncore_pci_init(void)
+ 	return 0;
+ }
 =20
--#define SPR_UNCORE_MMIO_COMMON_FORMAT()				\
--	SPR_UNCORE_COMMON_FORMAT()
--
- static struct intel_uncore_type spr_uncore_imc =3D {
--	SPR_UNCORE_MMIO_COMMON_FORMAT(),
- 	.name			=3D "imc",
-+	.attr_update		=3D uncore_alias_groups,
- 	.fixed_ctr_bits		=3D 48,
- 	.fixed_ctr		=3D SNR_IMC_MMIO_PMON_FIXED_CTR,
- 	.fixed_ctl		=3D SNR_IMC_MMIO_PMON_FIXED_CTL,
-@@ -6027,8 +6024,8 @@ static struct intel_uncore_type spr_uncore_cxldp =3D {
- };
++static void uncore_types_set_ctl_offs8(struct intel_uncore_type **types)
++{
++	if (!types)
++		return;
++
++	for (; *types; types++)
++		(*types)->ctl_offs8 =3D 1;
++}
++
+ void dmr_uncore_mmio_init(void)
+ {
+ 	uncore_mmio_uncores =3D uncore_get_uncores(UNCORE_ACCESS_MMIO,
+@@ -7079,6 +7088,8 @@ void dmr_uncore_mmio_init(void)
+ 						UNCORE_DMR_NUM_UNCORE_TYPES,
+ 						dmr_uncores);
 =20
- static struct intel_uncore_type spr_uncore_hbm =3D {
--	SPR_UNCORE_COMMON_FORMAT(),
- 	.name			=3D "hbm",
-+	.attr_update		=3D uncore_alias_groups,
- };
-=20
- #define UNCORE_SPR_NUM_UNCORE_TYPES		15
-@@ -6513,8 +6510,8 @@ static struct uncore_event_desc gnr_uncore_imc_events[]=
- =3D {
- };
-=20
- static struct intel_uncore_type gnr_uncore_imc =3D {
--	SPR_UNCORE_MMIO_COMMON_FORMAT(),
- 	.name			=3D "imc",
-+	.attr_update		=3D uncore_alias_groups,
- 	.fixed_ctr_bits		=3D 48,
- 	.fixed_ctr		=3D SNR_IMC_MMIO_PMON_FIXED_CTR,
- 	.fixed_ctl		=3D SNR_IMC_MMIO_PMON_FIXED_CTL,
++	uncore_types_set_ctl_offs8(uncore_mmio_uncores);
++
+ 	dmr_uncore_iio_free_running.num_boxes =3D
+ 		uncore_type_max_boxes(uncore_mmio_uncores, UNCORE_DMR_ITC);
+ }
