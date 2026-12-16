@@ -1,83 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423896;
-	b=gLk0vkymNDSUFca8n+sNDVO9hQwmsFm5wo1dETRRVrPF8II/Y8yncNVXsUOEBbjoa8JT
-	 /o9WTmib0MD9fnKLejB6R97Hrx/B7uOrIY0dY3X++zIro+29rUDsgve/TMXpE68zAFIHQ
-	 f4iarIPAGItWxrzm6OEP5D+a4tz2tdlUko4F8fEvBeRC7cV5fetaWlgjJ9x/C3MJ30X1a
-	 eboltYfgj6rKkd7DBkiY9BGwNMeqidrqKTvnnh3pgkykJDfodmZVfhbnxP7bZzibK1p64
-	 /4jLKXsXS9XQHvkboxMVJtolu/andXKdWQi5HVa+ioXfbYNMUYHIcEBX4TD/ld9vylA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423896;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=HUQiEuWXuyAi2w8PjmU9zK6R+v/10a3r+R+2L3hNDXA=;
-	b=NU+ZzNrwa1ai5Tja9UllfJl2XNpraSLumRV6g7DbaSHL8bLBopBNVxO4WNOV90xV1xu6
-	 ZwaOY62A+zMN4YI4MlpDfRJCMiw5Hq8TdZ1mLlpJxc/aImr/o9vyNmh4vCxAPa0VYUmGX
-	 DtHoS5TQDQZgAMotOMjEo0TiKAuYE/PLnyW1Tdp6XNpuLWgjfBK/JLp2TBvliCuOGif4N
-	 MngQrHuioyomm+KDD5P9Ukd3pptwkh9uuO27UI6UWDEgUUi9jMon8NiVHQDNbHR0rO9lh
-	 xmrkeFVWSe2KgkIdTCnX5ZNbT9zFmuRJ9BJb68iJ49xVyxv6AERcALfiByMXJH8yEYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fktu8FFV;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797423911;
+	b=elk0a1qV1aM3W3Xw+y93iOp0sCTXte8P/6dvJa4IHGPYUzc8v1FgitHixLDuDMJxeD28
+	 UgSY/e6Q1oLvX0rpat7QBQrT30FveZ545af81h+JPgy13xYACF/VXBa/Vh+6qU+YVb5E1
+	 ny8mnlhL0v28Ii07L9ogApBysLOb82Y58VzOM4ez8/axqKAC1bG6A/0omuGKuc6qRB1DC
+	 ftl51Q0gzOgVKX8fQMc1INSIzjvAN5J/+VEb+L9chn36rsecJeWrMOodH6N+Urbo2jI4t
+	 RDA8HgekumazktmyRsSaOHFJ9p3ek/0dTPt9AkpB/zwQvWzNmZXeQegjWFeNc57BdjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423911;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ei5nQF55i4FkUSEc/vz82sadsmG9p2XsbcAKT5DPclc=;
+	b=Bs1u4LzzE8pJDCDHsorOooBUu3SYbMJuzp5eoxDOUUYRhLcT3Dej3QKMLj39gQyDu4wg
+	 mB8GhbiKpBUQVA0zWem0G9k4hq84Ki8tjIPMNuq2s469hot7J9Sq13pKHnSyia530A5ro
+	 iNM+HXLDZbG/qMm8aBcEfkfoDg1PqbiLsh1pyErfhwpDscz+zU8hjOWGDxOqb6fJVlfB1
+	 pRn3bWc4Af0njetVG/7Sf2JtEv6NsWJcIPq1PgdTuoOYP0JafeeTbc+QeZMkTNDcFVDaw
+	 cozEXH59gmFvZt/MGvoVtXZHBS0Vob/6aU19i7IG/LS0AS4FSezs5m4yGEXDFOrb6Hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=I+kJoZu4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.69
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010069.outbound.protection.outlook.com [52.101.201.69])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EDD606A31D;
-	Wed, 16 Dec 2026 12:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4EDD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87921606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:25:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87921606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fktu8FFV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797423897; x=1828959897;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=HUQiEuWXuyAi2w8PjmU9zK6R+v/10a3r+R+2L3hNDXA=;
-  b=fktu8FFVbxlmfpHd9HNCfCgu/iNC19qnwENgkEbtYDyWj1+hT4L7ZnWo
-   468FtAMoo36XvH9fWZ39BVu/DMx2OMDZ75wm7IkHlXrl/AOagwxf/o8QT
-   bPINXFWRSf49trtHPsjbeYBh67HJ0hSjaOvx7T59fdKL2kfhnftKynDLR
-   7RLRhNre/TDver9sNonQQSeqqqEPZajuhulAnSqfABiq8GXj5oaMvjB+W
-   P0si5fOi1D9oc4AMfu7x1WFCX7CNPIYdwHJ6c3Mda1jnupAOtT2TyJIMT
-   ht1Xvq+kf+/JBT2hIp0hnBaBpdpJDq+QIhgosEVffjyn5skgRq66gsflJ
-   g==;
-X-CSE-ConnectionGUID: X6pej16SSGWEyPH9C8N99Q==
-X-CSE-MsgGUID: 1Sks1wInTHi0XouKklEINA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6509188"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6509188"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:24:56 -0800
-X-CSE-ConnectionGUID: 7G1CVeZjTLyoN6QWDcpRhw==
-X-CSE-MsgGUID: xyOcusDTS1yEQ6cMg+RPBA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17178540"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:24:52 -0800
-Date: Wed, 16 Dec 2026 14:24:49 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v3 0/9] iio: adc: ad7793: drop platform data and add
- firmware support
-Message-ID: <ayKDEUYenMyJFyMD@ashevche-desk.local>
-References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
- <ayKCc4tuDE_2JWjg@ashevche-desk.local>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=I+kJoZu4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YUZd7BjhiDDewVfCKX32Shf1gEFPg5kPnCBe/Hzz3wNtNIuFShHpLGvV2Y6lRSY5MgL7Ve3RjxC/folxx96EtJzSz9XrxzU0jImypsDW3PozSR/bNBV94gAzpcvOfUIUbj2dOPEzYLsdJfDSCil58ybLAc6kUjD0tHI28WpJ27x2nWXUOFf0TnOrmyZp0K0s+h6K7z9BDoM0fo7RPqnYs0EdeoGzj2kT9nWqH8A1saavnvQgmBgJAgy/LszZzM9/Yhcdft1rNUbOcISquNIOMnpsQPzPoamJltRDLFBUEdi7XgRy7seP/6mOCHmt2qghZoHEPIHoDQDQM23qo2rLxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ei5nQF55i4FkUSEc/vz82sadsmG9p2XsbcAKT5DPclc=;
+ b=RDvgxwnuPzJLChZ40gzMVNo6GcDEJ7/e804Ikz3oqOzOIklhw6xtRjGprmtkKtZIVkQbfQlfgjSMw4RbPzf/zmKekJ4IrcW+bI36/4MCz6L/RFX43Bx4stjulftmu1c+UQ8xypQT//jkCGqz1g4DB8hS4gMjxA7+/Ld4VOkKAKzUC8BxTqE41HuqQGUn5BizCsu1hjoH6DrRGUPw0u+xapr1dtkgJUcxZSxW3+LklrqGtIlwfx6G1HzagWxage4YAfkEinxSvbD/rg3mu62LGA2+HdbwiAefQwQfJfqfJZx5/4T0X+Xzx2mcePf/+2ifujofNhuVq3kHsK5vYjO+dg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ei5nQF55i4FkUSEc/vz82sadsmG9p2XsbcAKT5DPclc=;
+ b=I+kJoZu4wZ8yOz4kKFjy3nTSyrMl/zB+/WpwotbE++XXCdZtllodHjWz1/xU0kbbPLc0y8+2Zx88oCRvq/COuObn+IJDlZnES7f9fFhVv7pk0HV+oVcudwABueec6t55lfg456r/uSoZzumyt88kQefFWKjnIvMGeGg18iVO8TY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS0PR12MB999311.namprd12.prod.outlook.com (2603:10b6:8:42c::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 12:25:08 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
+ 12:25:08 +0000
+Message-ID: <3cd7bef0-4ad2-4283-b4fa-a5277e476511@amd.com>
+Date: Wed, 16 Dec 2026 13:25:04 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/amdgpu: don't unload MP1 at shutdown on PowerNV
+ before SMU 13
+To: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>, amd-gfx@lists.freedesktop.org
+Cc: Alex Deucher <alexander.deucher@amd.com>,
+ dri-devel@lists.freedesktop.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org
+References: <20261215233933.51378-1-8@tle.id.au>
+ <20261216092600.76067-1-8@tle.id.au>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261216092600.76067-1-8@tle.id.au>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: IA4P220CA0005.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:208:558::9) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,38 +99,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayKCc4tuDE_2JWjg@ashevche-desk.local>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB999311:EE_
+X-MS-Office365-Filtering-Correlation-Id: ee6abd5a-e2e4-418d-41cb-08df5b6f9f06
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|5023799004|56012099006|11063799006|4143699003|261009223027099003|22082099003|18002099003|261026121527099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	In5Wj33lYkOfCubOa6I3uyDOVrOOHTIdSpMAn0yNpYPDnLw6j27oiQesL6MmsHFM/8/osHnjR1fBkPQ7sF2HS5vkfgLfK1Gxh7MPnBMA6XU5tTqEs4dXv8JHTdEUNy3grGNYBOoOeaTfiFV2Vaeydz9OOtjXFNehzz5wS6q7CTMbO8dc2CRADu8EtDRP7p9pgBBqORs9WnyM1heo266C9vtNAWlAQzkhunX5sAf+nhuQes0hl0eZT9aQGGfgT01Nn5LtafB6SmVdfQR5Wj6eALvTZFO8RGHJnk58grJBpcQQnv+eU++aZXebiQJpvOKAeq1wLMTqBHbanMlA8a0iIVSNO6IZB+P+aZnSQk1gXqAMVQ/1p/wCwzRUfw8e9NuHJOvmkK7AjLZ99yG+Qr5Ii3Wb0OHUbvHYrRDnNQJBIXSWMwHsb5FKUhUONDVVPmkrQO2barkMKKpQVuq1sIxIKXckOqYVIo3BW5AWU6fjFI9lmL+JmHPzE7VYv42mwvuommGfGvumqAca3oJvM7JrBSFEd0HPWvqQp11XlCm7mxXMintEb+4mFV1r+higTeTdvzAZERC6fBkmiwU8IS93cjXg1dHTVNHNWhKBPyDmbrPSNYqzl17PoLs1FGmWh4PdWESABobb+k9W5e7HwqZ0lJx2vm8+C2+DGQN9pUWaGI4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(5023799004)(56012099006)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261026121527099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TmNOeVZGbU15bmtNdjNNYWM1dERXKzVLdVJLdHJYQUlnUHcxR0VVWWlPbkoz?=
+ =?utf-8?B?YXVEWnBhN25XTFNsNGQ0Q2NLK085ZFZ1Y2ZlUFR6c2IwRGJIUWZxdFFrbXQx?=
+ =?utf-8?B?ZWZvb29HQnpyMHQvL28zcmN6RGZXbkJjNkJIM0YxMThYeW13dlRjZ21Xck5s?=
+ =?utf-8?B?N0RpbGJsbEdSdlFZWXJGUTlNcDJVNnFKZTJFaDRHcTU1ZXdZbGhMTW5HMDhQ?=
+ =?utf-8?B?ek5UMG1FcXFEUzZ1a3RYWHErZ3A3M2dkNGpmQ2RiaWhRZkt4TnFNaFc3NUE1?=
+ =?utf-8?B?ZXFYc0hjWDk4VGUvRFZiTXRPWkFnRmw5a3BSc1kzZ3JEdFNIT1JTc3FieXdv?=
+ =?utf-8?B?WlBPZEpoREJnZm1yN05NNThibHdtenNGOVZpR3BmeVo2ZXh4a290V2xPV0M2?=
+ =?utf-8?B?TmM2L3oyeFpickFaUHpoYktvdUk5aSszVlpjT2kzTjFFVzJidmxZanZwUm56?=
+ =?utf-8?B?c1NyMkowOXJZTk9VbFRKcktHaE1vK21YdnZnbS9LVmJxMUk0eEFSOWlHY3NI?=
+ =?utf-8?B?NkhWQTVoRWhHSElVeitmL25DcDRFdVRNdlJVVDAxTjhoVlI4YXdUOEU1c0lJ?=
+ =?utf-8?B?c2RvbEpuTjVUa3ZzQjNCWDFoSytIUk9oQUNibkhtQXp2TCtuRS9wY2dLaUFK?=
+ =?utf-8?B?WFlTd1BRbW1ScFZjZjlNSEtSdTcrUk8wc05nSjJCUjh4Q2hETms5WTFwbE1n?=
+ =?utf-8?B?MTBIRGZ0bEJuMk9oeTh4MkFnRmtmNUF0UEI4RXU1dWtRNHJieW1mN0hVY0tj?=
+ =?utf-8?B?ZjlBWHlMVmpibCtKM2lCeDd5S3FYczVuQXAwbE16YVlNNXVNSXBJZVVQc1pZ?=
+ =?utf-8?B?ZE9CY2dYN3NaVlljWlpPb00zMHdLSW1GMFVJdEhEK2gxZVJlYXRRWkxHZXJi?=
+ =?utf-8?B?UWJnSTh1UmFOUnpmaXFiNG90OE9pMzlsSXFJYnZsbnFsUFFsRWQvZFg2eG00?=
+ =?utf-8?B?VzhvL1NJSTVkU0FLM3R4S2ZUT0hLeU9kb20xdW1wd3JMSUxaSGhTbFVqVGdJ?=
+ =?utf-8?B?L3pZSUtvU0xEWDlqWktEYjZtdGdjK0VOZktkRlZtTXBFZ0Qxd2kyMUVYZnND?=
+ =?utf-8?B?WXBOR3k2aTdBc1RGRk5oUnZtWUgxNXA4ZEN6UUtSKzAyV2tvU2Z5N0Q5RUls?=
+ =?utf-8?B?dUllS1A0UEswY0lLdmhBZHhncDhkejhCQVJnZXMzNWtWU2FsQVhXajd6VGM4?=
+ =?utf-8?B?N0RtbGZ4b25uWlQ5Vy85bzgyUE44ekVhT1N0WTRsKzRJQlhYQ2YxTkdHeCt1?=
+ =?utf-8?B?WEV0cHlrQXM4eEk5WEpJbDM4RE40d2ZqNkd0enlkV1VFQnY5bUJZN2RJdUg3?=
+ =?utf-8?B?aXFJWDJkK0REaHR4SGQzRlRybWhMSjZZMkk0MEpuRHRoYk5zbk9xZjVLUUFJ?=
+ =?utf-8?B?aHptNUpScjFsUWZHRi9vTjZiV1drdTJlLzQ1ZVhpdkJXNXErY3lpYjhGbzZL?=
+ =?utf-8?B?emYzSW9EZFJpdVd3SGpYV01aN2RqYjlqZnFKdVc5M3k3eXVUWjQyaENyaEp1?=
+ =?utf-8?B?MUNJNENHNnVuOWZOYWtPMFZvS3lOZGRNSGVVeG1NYUk1WUxJTk5JWDdSVy9m?=
+ =?utf-8?B?OTJWOTdoQU4wVHFURzU2UUs5ejV3aEIvVGRFcVhMNUxXZjBjREVwYmhjOVd4?=
+ =?utf-8?B?Wmd0ZUZHNFIrMmVWVk5nY3pWR2x2UTFIRm8zelBVZ3dSbEViTGxlWnB3Y0t2?=
+ =?utf-8?B?b3VjazNKL0Nnb1g2MExLNW5LRit6R2dtbWJ6R3dhbVJFWW4ydXF3WTN5VTlx?=
+ =?utf-8?B?clZHRUFkK3NIdmZGVnZvWHBtZzZPckU2OXNlQlBjQ2NINDlrWDJ5M1RnRjIw?=
+ =?utf-8?B?dHFwQ2hWa1dlSkdYRDR5WEpiUE1vcG5yWWlxVjAyS0JZMWgvVXozVStoSkFP?=
+ =?utf-8?B?bTJCcFMzNGtxVWo2amVRZzBva3pReWdSMGR1TlZKWlNHV2ZUcEJzYVZWMVJk?=
+ =?utf-8?B?WFNiR2w2UDI5aUoxMUd1VHpYYXJZenJJQ3NKWjJjRUZQd0tYcDFXUmp3ZGll?=
+ =?utf-8?B?bjR0cXJnUTh2OUQxdC81L1g2bm5iRlRxVGwzbUhVMklkTS8weXE3SFQvZHpP?=
+ =?utf-8?B?SnhjNjNZaTFZQS9WeU5rRUJsTjJDK2NFSmphbm1EVlJkQXZYZTNtdFRmYmMr?=
+ =?utf-8?B?eGY0N1YzZkk0N0R5MW5ocUZMNlZtWUg4NnZSS20vSi9HdUh0ZnVVeEhWNVQx?=
+ =?utf-8?B?QTRaSS9LekJDWEJGaTlvdXJzVzFEMEFiU1FpR2ZVZGR3ai9waTdXY0Erb1pn?=
+ =?utf-8?B?bWRvUCtOYWo4U2p6TGVYWkJ1VVlUVzcxQXR2VmxZZm84M3pzSGh6ZUlGUjFo?=
+ =?utf-8?Q?TgwdEDpbWFbQe3NEZ8?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ee6abd5a-e2e4-418d-41cb-08df5b6f9f06
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:25:07.9131
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: A4Xtx9O5EjGyoud2bng8EwJ+gUymrZemRYGjLNGx+s/n0sN9ZOe71LoAFQKieO1E
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB999311
 
-On Wed, Dec 16, 2026 at 02:22:17PM +0200, Andy Shevchenko wrote:
-> On Wed, Dec 16, 2026 at 12:01:43PM +0000, Nuno Sá wrote:
-> > The ad7793 driver can still only be configured through platform data,
-> > which nothing in tree provides anymore, and it refuses to probe without
-> > it. That leaves the driver unusable on any modern system. This series
-> > drops the platform data and adds a binding and firmware properties
-> > instead.
-> > 
-> > The ad7266, ad7887 and ad7791 patches from previous revisions were
-> > already applied, so only the ad7793 ones are left.
-> > 
-> > I want to keep the changes to a minimum and not end up with a big
-> > refactor.
-> > 
-> > This series was also prepared with the help of AI tools.
+On 12/16/26 10:26, Trung LÃª wrote:
+> A new data point, which qualifies one statement in the commit message:
 > 
-> Wait a bit, really. This series has same issues in the first patch I just
-> pointed in the previous round a twenty minutes or so ago.
+>> Resetting the slot afterwards is not an alternative. With the GPU in the
+>> failed state, an EEH recovery of its slot completes, but the reset on
+>> init then fails with the SMU not responding at all.
+> 
+> That holds for a reset done after the failed probe. A reset done before
+> the next kernel's driver touches the GPU does recover it.
 
-Ah, it's even worse, it looks like a dup of
-https://lore.kernel.org/linux-iio/20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com/
-But there is no nothing to explain why it was sent!
+Yeah I was about to write the same. The approach in this patch here is clearly a no-go.
 
--- 
-With Best Regards,
-Andy Shevchenko
+What the driver should do on re-load is to cleanly reset the ASIC before doing anything else.
 
+If that doesn't work we can look into it, but not apply a hack like not telling the HW to stop processing things.
+
+Regards,
+Christian.
+
+> 
+> Tested on the same machine and card, stock 7.3.8, bare metal:
+> 
+>  - Normal reboot with amdgpu bound, so PrepareMp1ForUnload is sent.
+>  - Next boot with rd.driver.blacklist=amdgpu modprobe.blacklist=amdgpu.
+>    The GPU still has the previous kernel's state (command register 0544,
+>    BAR 0 at 8GB), so nothing has reset it.
+>  - Reset the bus below the card's downstream port:
+>      echo 1 > /sys/bus/pci/devices/0000:02:00.0/reset_subordinate
+>  - modprobe amdgpu:
+> 
+>   amdgpu 0000:03:00.0: enabling device (0544 -> 0546)
+>   amdgpu 0000:03:00.0: GPU posting now...
+>   amdgpu 0000:03:00.0: SMU is initialized successfully!
+>   [drm] Initialized amdgpu 3.64.0 for 0000:03:00.0 on minor 1
+> 
+> (0544 here is only the PCI core restoring the saved config space after
+> the reset.) The driver posts the card and does not attempt a MODE1
+> reset. The same sequence without the bus reset gives the failure in the
+> commit message: I reproduced that again earlier the same evening.
+> 
+> So the difference from my earlier EEH test is the order: there the driver
+> had already tried MODE1 and PSP resets on the unloaded SMU before the
+> slot was reset.
+> 
+> I first noticed this with the card passed through to a KVM guest with
+> vfio-pci, where a guest reboot works because VFIO resets the bus between
+> the two kernels.
+> 
+> This suggests a second way to fix it: have the platform reset the GPU
+> before the next kernel probes it, at shutdown or early in boot on
+> PowerNV, and leave amdgpu_pci_shutdown() alone. I have only done the
+> reset by hand, as above.
+> 
+> I can pursue either. Skipping the unload is small and contained in the
+> driver. A platform reset would not depend on the SMU version, and would
+> cover kexec too. I would be grateful for a steer on which you prefer
+> before I send a v3. If it is this patch, v3 will leave the unload in
+> place for only MP1 13.0.0, 13.0.7, 13.0.10, 14.0.2 and 14.0.3, as the
+> Sashiko review of v2 asked.
 
