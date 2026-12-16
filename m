@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385772;
-	b=zB+0mI+YStbVl7gQNuVCs/AECmhs2hGrLoOKTzvavkqadazu1FPtU7kypduGEexZJEMH
-	 cHcCF/KCTuKjAxQ8Ipq/DEdfZrFnAo2NLAu6F1+lwB93EwqZkEpYs9ek9nrmcx6s481yX
-	 Tifv5ypaWkxoH32BLHIJSvlvCDpOMoz+oCO+jMfF6FFWG3gVtWuejAc8bM0ZhJ3mRxwdq
-	 EJHCFbQXPcWIulSHKmZ0ltSw6SYbXvMsjioQnGBC3jDgvkfOmI4jIA6uWccwmf53I28JK
-	 daf2vObKK7B+KvQDF4gdbFzZIHw//LZOelMBGtW4jTCpi5yPNmkBf3/tKX+e/UAoYyw==
+	t=1797385846;
+	b=wfCv5TsleCPe0+54ZgNF8rWB8M65yOUEnvi4LNUGRtkn3iI2dku5+3LvRHNe2Mw5CSz4
+	 H0xhYrtDn1M2NrjhC5GporZj69+MytA+/Y7ktb6yg4Fx3rjw5d4gK7r6M7buQQZ85AELZ
+	 0BbO1WW07g8+TEM+/mgnotO/U65L4eEfpYdyYcg9oS6Kq8PDb3RF0yHoNwfWP+dfUkW3J
+	 n2Cw91AHMCcbdR4SLJqVKJrzYSjEv1dI9PvMY8AatCfj0KUGXNtktZzBaypTqkAmm3+5u
+	 riPkd1bE2wdrrPJIjpcspDkJutJIvgabomMJczBOuJkKqOkojgIwiiZ3W4SycYmy3cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385772;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0GnTjfyrlqqNWkSuOh6kkhS88+fIThMOGabsRUD9ULM=;
-	b=Pby9u6+ZJPWS4sWt/Wnz0sfII/wJkteNKzjWZvoi6pmUsNJwXHXTWG03KmVNETz+SoNo
-	 1JWjoPl2+cEYCCref3X4OC9kaXN4Vyfamotai41PD0X7OBW6rtbKRa+bJCOX9OTf+GU5f
-	 Nx6gyebEhu2djOdskBQxleRhBjaoOZ+WnVjJo6frXfSjyJ/0+ygd66DNuAuU91OsB5NS4
-	 3OFffNjaWaE6dLEBhD9Wi2pCm3cYGrwKBy6vQ7+Gq4gAUBPegx91hOziGYMPmjU6XLNcb
-	 tFdnxFNhkXTxgMDwg9rPMj3cbDzwSHxfgNtbs4LgYOMLvLl5IIt9MLTviKs0+7ynviw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Zcdv0IS9jadve02piT7eOtnmsj47YdP/ZPishEG/D6s=;
+	b=CadvHlUD7W2Xg9u/X0ABXsIDRscIN7JDXI/aER70pmLyntxT/b4w83tcz7ccK5W71q5s
+	 nCCULgLxsciEd7t1ID/ekAuO4w0X9UsPs5lR32t4BvKQA7lnxk3BihdU6EucdUYJ2WFkB
+	 jHtAvHPecnquV/6HYmxt8yMBN5j+EVTTY74tVWdX0GsRzc7+cL0SznFjXPk3HJsPm06VH
+	 YFXHhK18+ha8SAllj7iK8xRyPor2/WsIphlB87AzqSw8BWxu+66s2EI5q08lheTRHc5rG
+	 Jm82cXZpr687RokkZ91QKNaC8zBt6AXOh8u9Pt/EyMio7qCmQXPIV8XFBp1uJG2x/EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j7UpICoK;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="EjmGrq/E";
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CF1606A33C;
-	Wed, 16 Dec 2026 01:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CF1606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D70606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D70606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j7UpICoK
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EjmGrq/E
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9496ff065bcso188028585a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:50:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797385772; x=1828921772;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=0GnTjfyrlqqNWkSuOh6kkhS88+fIThMOGabsRUD9ULM=;
-  b=j7UpICoKfI0opIwaxVftHqse6if0aY22XuYVTqrrRiaogM/64OgvMfxu
-   uje1D550M8Pa4nZjOypvH2Rslbpn+thm/ePS6znghRcBL3bg3QhJxTjCy
-   6eWPImln/AoRa6y5K5Ukmo3M/h1k2Ng3ZlkcoRFmvbljIF8g+xoK9Qanb
-   hY5mQPPXllxa7GkDHKQcqYQS+/fqwTront8KRPJQOiKBi14FB54fUj3ws
-   1ma+s9JLbsuE6Kl+F7Xxgf33XVLcwZokNtXvy1A/4EJ/0Vc5IsXePQek6
-   GHmBEd/HbbQIu58o1it70QfnjU/Cr5SzW+cZUiSEryRln9tIQPq7wZujS
-   w==;
-X-CSE-ConnectionGUID: qus7IuuCTduaSXyDxEgwiA==
-X-CSE-MsgGUID: ranz587CSByQ+zwh+2F6Vg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6350934"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6350934"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:49:31 -0800
-X-CSE-ConnectionGUID: +CbTPZQoRl6URa02xL4plA==
-X-CSE-MsgGUID: E71R1ddsQGKkC2jHj1d6Ww==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17398442"
-Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:49:31 -0800
-Received: from [10.238.144.109] (unknown [10.238.144.109])
-	by linux.intel.com (Postfix) with ESMTP id 4B71620B8CD1;
-	Tue, 15 Dec 2026 17:49:28 -0800 (PST)
-Message-ID: <0089c4a1-225d-4c03-98c2-4075074e0d02@linux.intel.com>
-Date: Wed, 16 Dec 2026 09:49:27 +0800
+        d=google.com; s=20260707; t=1797385845; x=1797990645; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zcdv0IS9jadve02piT7eOtnmsj47YdP/ZPishEG/D6s=;
+        b=EjmGrq/EpjEFLeyfRChL0D67Lre8NKVd/a80Rx0Jl5pRrtTZSH4/TGZlby1uJD6iZ4
+         YBhX+i79id6U3fglmU7jvwMeHVu6BWZRctm7W6ZDYY6JCPtpUwI6f8Msf3nHesmJNR0Y
+         CLY1n7mcjIu/XCiur4qm/2F/Rl17E7PdL/3tCTmQ/hpTBR2U/ukbEDyr4PMs8IS0O0c8
+         BcjF8kXRj5mCbgRE6RTnp7KsQb6Pl43JTHgUmgec/ESy9UEkSggPUIDXplU6w59/0AxL
+         qqM9ndEosvp4p/CjdORWibf5QEzZ5kKH3aMFq3CaIAWcWnQaloOTH2MC9ip3sPlTtcdB
+         PIBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797385845; x=1797990645;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Zcdv0IS9jadve02piT7eOtnmsj47YdP/ZPishEG/D6s=;
+        b=Sqpor7UT2S/FdHYLU+Ej3Z8FVveHIqEUxC7BjnTCtRp/26+W4OktomA/b+QU5E9U0s
+         miDn0QwOcYahfAATIurv2TK6PLUzRVMZASmVxhoeZTex1sdMwZ+kxnH4offfv8vfyLM3
+         SO9W5/JEwOi2Jn4AWkJ4Kd+kxvQzV6uyMGf9xVU5HMs6DdTfkau8YLMKMFphnYTC1aey
+         uB/GrBRpNtngueeCFC6epHOVPRq80X7N6/x9Q+ogsjQ8Kvz7NTA4iSozS5IP3O0vl7X1
+         mBV1QIxWv6+SV+TXmALSHcIE8KT556ADLaNMygYDy+r8sQHUjpcZNsFhgLonJszBJDVv
+         azCw==
+X-Forwarded-Encrypted: i=1; AL+hErEkiCh8ljiGowAWL0cpYZezrMYaYaAZ+Wb9WEgQSoPeAAgH+zyOLAg6CJHDergCwP/N599de2R01L7tWJM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNSMnV+/wvg24Ex3OB8r7tb+6TQfQwh4E9roOzeYpSGRt+D1B5
+	IV7aEJBFfsB3rVn99TyGSCh2Xm5J2p9iuOU78BHRAEFyHHgmoSZz1VNMuAtpS53hnUgR+Up3Rzg
+	xdXZmSlro+Q==
+X-Received: from qkg54.prod.google.com ([2002:a05:620a:9536:b0:949:3aea:7041])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:294d:b0:93f:18ba:bf78
+ with SMTP id af79cd13be357-94d48c758camr223666985a.69.1797385844442; Tue, 15
+ Dec 2026 17:50:44 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:50:43 -0500
+In-Reply-To: <20261208064041.21819-4-zhaogongyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,84 +77,67 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] bonding: fix use-after-free in
- slave_kobj_release()
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- jamie.iles@oss.qualcomm.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Jiayuan Chen <jiayuan.chen@linux.dev>,
- Simon Horman <horms@kernel.org>
-References: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
- <2026121146-daredevil-snowboard-ce22@gregkh>
-Content-Language: en-US
-From: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
-In-Reply-To: <2026121146-daredevil-snowboard-ce22@gregkh>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261208064041.21819-1-zhaogongyi@bytedance.com> <20261208064041.21819-4-zhaogongyi@bytedance.com>
+Message-ID: <willemb.2a642f9c61714@google.com>
+Subject: Re: [PATCH net v2 3/3] net/packet: reject oversized skb head allocations
+From: Willem de Bruijn <willemb@google.com>
+To: Zhao Gongyi <zhaogongyi@bytedance.com>, netdev@vger.kernel.org
+Cc: Willem de Bruijn <willemb@google.com>, Jason Wang <jasowangio@gmail.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Haishuang Yan <yanhaishuang@cmss.chinamobile.com>, 
+	Narcisa Vasile <narcisav.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+
+Zhao Gongyi wrote:
+> packet_alloc_skb() moves payload beyond the page-fragment capacity into
+> the linear head. If the resulting allocation exceeds KMALLOC_MAX_SIZE,
+> the retry in kmalloc_reserve() for pfmemalloc reserves can warn.
+> 
+> Check the final aligned head size, including device headroom, tailroom
+> and skb_shared_info, before calling sock_alloc_send_pskb(). Return
+> -EMSGSIZE through the existing error path for oversized heads.
+> 
+> Fixes: ae6db08f8b56 ("net/packet: change packet_alloc_skb() to allow bigger paged allocations")
+> Suggested-by: Willem de Bruijn <willemb@google.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+> ---
+>  net/packet/af_packet.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+> index e0ebd0627509f7636289f1624ad29749e1457ac1..7adbfb36b569df2f3a42431cff9103ea8abddf9b 100644
+> --- a/net/packet/af_packet.c
+> +++ b/net/packet/af_packet.c
+> @@ -3020,6 +3020,11 @@ static struct sk_buff *packet_alloc_skb(struct sock *sk, size_t prepad,
+>  
+>  	if (len - linear > MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER))
+>  		linear = len - MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER);
+> +	if (unlikely(SKB_HEAD_ALIGN(prepad + linear) > KMALLOC_MAX_SIZE)) {
+> +		*err = -EMSGSIZE;
+> +		return NULL;
+> +	}
+> +
+>  	skb = sock_alloc_send_pskb(sk, prepad + linear, len - linear, noblock,
+>  				   err, PAGE_ALLOC_COSTLY_ORDER);
+
+Instead of three fixes, can you move the test into alloc_skb_with_frags itself?
+
+It is a necessary and safe precondition for all callers and indeed will cover a
+few more callers that do not set explicit limits themselves.
+
+Also agreed with the sashiko finding that this goes further back and is should
+cover older LTS releases too. A single fix backports cleanly. A single fixes
+tag too:
+
+Fixes: 2e4e44107176 ("net: add alloc_skb_with_frags() helper")
+
+pw-bot: cr
+
+>  	if (!skb)
+> -- 
+> 2.39.5 (Apple Git-154)
 
 
-On 12/11/2026 6:04 PM, Greg KH wrote:
-> On Fri, Dec 11, 2026 at 08:33:02AM +0800, Baoli Zhang wrote:
->> slave_kobj_release() dereferences slave->bond to check for 802.3ad mode
->> before freeing ad_info. The slave kobject's parent is the slave device,
->> not the bond, so the bond may already be gone when the release runs.
->>
->> Normally the last reference is put while the bond is still alive, but
->> with CONFIG_DEBUG_KOBJECT_RELEASE the release is deferred and the bond
->> can be freed first:
->>
->>    BUG: KASAN: slab-use-after-free in slave_kobj_release+0xe8/0x100 [bonding]
->>    Read of size 4 at addr ffff888112c99118 by task kworker/9:1/60681
->>    Workqueue: events kobject_delayed_cleanup
->>    ...
->>    Freed by task 60681:
->>     kvfree+0x31/0x40
->>     netdev_release+0x8b/0xc0
->>     device_release+0xdf/0x2a0
->>     kobject_delayed_cleanup+0x148/0x520
->>
->> ad_info is only allocated in 802.3ad mode and is NULL otherwise, since
->> the slave is allocated with kzalloc(), and the mode cannot be changed
->> while the bond has slaves. Drop the mode check and free ad_info
->> unconditionally.
->>
->> Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
->> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
->> Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
->> Reviewed-by: Simon Horman <horms@kernel.org>
->> ---
->> v2:
->>    - Collect Reviewed-by tags from Jiayuan Chen and Simon Horman
->>    - Cc Greg Kroah-Hartman, who reviewed the commit named in Fixes
->>    - No code change
->> v1: https://lore.kernel.org/netdev/20261120130814.2131659-1-baoli.zhang@linux.intel.com/
->>
->>   drivers/net/bonding/bond_main.c | 5 ++---
->>   1 file changed, 2 insertions(+), 3 deletions(-)
->>
->> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
->> index 042d7c75548fa..ef4b024fa8611 100644
->> --- a/drivers/net/bonding/bond_main.c
->> +++ b/drivers/net/bonding/bond_main.c
->> @@ -1732,11 +1732,10 @@ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
->>   static void slave_kobj_release(struct kobject *kobj)
->>   {
->>   	struct slave *slave = to_slave(kobj);
->> -	struct bonding *bond = bond_get_bond_by_slave(slave);
->>   
->>   	cancel_delayed_work_sync(&slave->notify_work);
->> -	if (BOND_MODE(bond) == BOND_MODE_8023AD)
->> -		kfree(SLAVE_AD_INFO(slave));
->> +	/* ad_info is only allocated in 802.3ad mode, NULL otherwise */
-> I don't understand this comment, why is it needed, and what does it
-> mean?  Who is that going to help in the future?
-
-It was meat to say why the mode check is no longer needed before the 
-kfree().  I will drop it in v3.  Thanks Greg.
-
-> thanks,
->
-> greg k-h
