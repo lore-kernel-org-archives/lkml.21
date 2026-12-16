@@ -1,115 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444723;
-	b=ykZmgbZYWDBDWvxFTY7PEJIECC2MLJKXzT2jqn4sMSWor+BOok7tIQ3dsri0bj4HNTzz
-	 Y20IJ6rKnRuEZPtfejEH7kSrhzD1r8/SHVlqm1W+sT+j6i8DUp89yCoEPdiJD/dtAmBDj
-	 Xr8iZ8kzH3enkFnuVrtVBaI/xNMjLAxLSsjjWgC+bvsuzhr2bbkh8+xgq/DEvveYUP8mP
-	 fQ5LHrH5WJiaBwWVPW63oKXY50VPMUQbgDsclNs3w6XUSkVzhA6AlnFLpsW/fq6hiPBsh
-	 Z8S8QE9DSIYsB7+GEQeqj6RGruhvGU1VtQ5K4mb2/cZCfTaG2KFelv8xOdeJBKHSnJw==
+	t=1797444836;
+	b=ojk+N2QYO11cv83SEjMl9K4fHXIU1UUvyg2+n0C8j83zUCWYEscyn2cySOVVkAAClLLI
+	 ibk+vZZwpwX+mo4EN5Ff3Ltb5rpfS0rcMwazm69Z+6KtaeMXKhhH+7CmQnv5DLE8/aFbq
+	 dROAYP2hI0HAw2S/M1SQ+t1DVlcKRKX8O0cz1bvDP80EYPQLibjkC4gLYTeQ7RIbt2FXJ
+	 eD2UnXMDEExYaHHuBROSKrIV49sBNRDJrQJ10swYZW4Ayiqd/DC3+pwpPJkGM8G917GbH
+	 YSbOMLZ4LPCxdfCGcUZgArfXRPJPyNWOPW3Yx0O4NbMs1BHTK5aWrOTWx/bE8gW++ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
-	b=SakyqJbhRv5c9/NgooInQr5JObwr8rGXwpKam/DbsHG7FiE02NTgYpmKnhwiUZuaNyc4
-	 AkeQhpqlPj3BL67oSAlFoctZtrCnhg3ldBCJgEfoOcQBnWgZViAlY5QwQACvb+5gBH53U
-	 tHhAxsnYucQE/qzFfb6Mphoteyjqqc60LlnLoA6sbCpE+BDrcvCU3iPkwMS/L6jii/TIS
-	 5frGCQncbitJ1hdLoDiFBP9hG5Nt/BhEoER84qn6jlQ9CF76iCgO8bKwJ5cYYAVX5/loX
-	 kHP1tyX7XGOCE4SGAbr52jhoc/yXNzg2Y0QSj/vwuXu2b9GrBHylIQpDBo0iNNQ2tzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444836;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=b0EWmbgCvP5RHEzTQZ3gcRKMLaKUutXMALgs0uDeiJY=;
+	b=AD6WlKIUnNTagsHJ/lxUjBaCXpSovMD8gpZ6t7IvEjxeM9lvwzdSE70qBS7+CxRIakhR
+	 SP21tqeNHDNF3Eg1Hiv6oXig2xytGvNbamGS6/vobbK6v01EAulrKuOmRAkbZVlEfNSsw
+	 OJXBf2Wk4S7QxzgWXd4sDBDK3RTlaWyfxxtIi0J6RYu5PQ1d1DGj3NukHPGJl+OETAcgn
+	 IiCUd9amzIMuhLJkF9O6iklt7XlcqCN9Ur2UWQDEA2gZ7LiBPn6ty5IreQu37oRvbvgvb
+	 Kgbbil8Cit974kwyFXLXxJpHv79PB7LRdqFudmdYlQ2WD1aV8PjV3r0kydXk/NlWzzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3+eAfkN;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGawJ65C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F5B606A6A6
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:11:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F5B606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6900A606A337;
+	Wed, 16 Dec 2026 18:13:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3+eAfkN
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1486749a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:11:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797444717; x=1798049517; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
-        b=k3+eAfkNXB/gXgcxEQKYc6XfZd7R6kqd2SNcbc3W1sWb4YQOs77bDPiuysCvkwRata
-         aYcsp+nU2guLo46aObqQhR4mEiVbCi9ytn6gAv7Cz6Xv2YcHhKMHJtqYM4mW8tHxDy4j
-         GEXja+SwXjsw5j7Urv2yf4yNYpxT8M3nENMhB2F97h+wydFcyAmrYvfsobUt2NujgULe
-         jRPjw12u2BLZKchlpDIydVtJRsbcOggXLa0AnJsPupEZjtjSUixdNjsTjTIjpNMeh4rg
-         leNUAqjKZAb3u2YOYVVzHiyXAKCYC/ba5/7h/9bUrjUqxksQmJ3bo6tqpu35bH+Brzub
-         Fh+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797444717; x=1798049517;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
-        b=l4XwPnUjtou+nc5JvF49I81cBQ+7PaKjjAQ/ZTeFjnSE7wKo95AclyGTAfjAGQ7JFr
-         BkEKzkTiBLhvGiBbFBiq0fhoHcZcM9w98CxCkBug3R13Pbrrfwz54H4MbrRQ5piWPBxi
-         RlYCAZvVvwOkHmONuVe+y7ewUuyJ53T/nm7/6fD8qXaNFvHvMX07etzYRKpGrK7REs4y
-         KkYE7t8hS0fIZ9BoejxiBznIs1J+CAv4b0ogBmeonIasGcTLxy+wnsaNjRWWQ7Y2fnci
-         3a2FHOhtelnszDGtedUFURnTiDQ9cxJWJkHU5F2JhGf469jnPlUPxX6/WlR8GJJWCV67
-         8DBA==
-X-Forwarded-Encrypted: i=1; AL+hErGlCeWR5xezwjycmothNthKJCDS6j8iobJccAntVeAfHQHBNYz9IWY84oD/4fxYLMpzHNagzPl9zkfBbdk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3Qw9EZlAWC4B4MKnEV/nirhpSP3NKJgCEmocRIS5paCuQrebQ
-	0/WrnzHY7F1g1hn//rJHZ74iXYqru5U6V354IAPiqa4IzrHrZaqt6k8M
-X-Gm-Gg: AZFdTZeNlpJWKp4gMNVVHK0Y/s3irtD8ocF4USYaPpakABu6Jtqx1JfRpWV9vHkcCad
-	GLC3dfEGC/wRtQC/f7vp5ym3zXBnyETtLKbD27PnzbZQJxNPuEt8KXcrht5lLMWlkmeaQBH2/oG
-	HHR2HQyKIjxCtsz0wZs6KP2CP7K5RasZwG9t1FSbEooPAFe2dXshH1Mgg0JRn4ocM1D5FstALGp
-	5f4qfufdsgzl/jnIzpBrYIxcERrlNG0R0GhT2Nf39Eod+Jc/RE9sWXmlJUDMbOpvjyYfUozKYVq
-	3g/wrbRt/rl6xiXUZP0p6BYQ2dOy7147ENWzpq1x0hej5EQAg0jD/ePA2x1Y8haAQpa6w2+V/6g
-	+GpD1XHCwqiwFai24goGyOXS7ncWNgobAdn002ijEcUk/vUUkZ40ynSO2+UIr4AalitNhjn3p4C
-	ITIZwgcUnHjtY1kRyuevX2ns0l8JKv7Sd93EcGnYCBCIX692jFErxXG9ef3+BUVmA2dzH6PgERN
-	RO3TZBtVL0lQoXt2qZcDa2N/E8T5NgwbOENIg/yWF+I9aqVYvrQK6Y1+U8RQyRNa4kjcTMhnhjp
-	bj9PMesLspyWN5yja8T0+UHYcb2C4pX4RijKht4SiRaJHUpf
-X-Received: by 2002:a17:90b:1c07:b0:3b5:c67f:1aad with SMTP id 98e67ed59e1d1-3b94c96d77bmr2798874a91.21.1797444716492;
-        Wed, 16 Dec 2026 10:11:56 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:25cd::3c4:16])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef7e7sm11611360a91.13.2026.12.16.10.11.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 10:11:56 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
-	Keenan Dong <keenanat2000@gmail.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Peter Xu <peterx@redhat.com>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-mm@kvack.org,
-	iommu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
-Date: Thu, 17 Dec 2026 02:11:36 +0800
-Message-ID: <20261216181137.9736-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGawJ65C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1A611F00936;
+	Wed, 16 Dec 2026 18:13:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444836;
+	bh=b0EWmbgCvP5RHEzTQZ3gcRKMLaKUutXMALgs0uDeiJY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QGawJ65CApKmNwJo9Jx9KIvIEZeRRlZ4UJvdmCb0cff1N9j8c8Jkh7ezRHcj4LdqE
+	 9b1EJORuy/Z58eov4UxO8nM0uRu2opiHr+Ez3kORTOL0Xpbndmv3isMaa4FIf4kqxD
+	 +ryytIflxWDCDrT0kqEHdeFCNJUsu/nSm3kByfYSG1lQDTPCB6myS6NPjb0z01jaaA
+	 50vb79+QU9Pj7xkQq+VW7AC4uaAL5/f8muq/Rdpf4D5jOBNs8hzj3iD3IL4yYiczB5
+	 gRnmZT1tu8DNI7xmiGAgguRr9VyFpaM5OEZaHHYI+DMFKPJoGwRgOFxpeKjcaTrAGD
+	 7L9nH27FFAYHQ==
+Date: Wed, 16 Dec 2026 10:13:54 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Falcon <thomas.falcon@intel.com>,
+	Chun-Tse Shao <ctshao@google.com>,
+	Perry Taylor <perry.taylor@intel.com>,
+	Dapeng Mi <dapeng1.mi@intel.com>,
+	Sandipan Das <sandipan.das@amd.com>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 00/16] perf parse-events: Add core, cluster, die, socket,
+ and node topology modifiers
+Message-ID: <ayLU4siZtE4vUEzw@google.com>
+References: <20261216074458.971558-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,158 +66,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216074458.971558-1-irogers@google.com>
 
-memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
-checking that its caller may write to them. udmabuf and a writable
-IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
-checks that the file is open for writing, and iommufd ignores the write
-seals.
+Hi Ian,
 
-Treat every pin as a write and apply the checks of a new shared writable
-mapping: EACCES if the file is not open for reading and writing or is
-append-only, EPERM if it is sealed against writing. i_mmap_writable
-stays raised for the duration of the call, so F_SEAL_WRITE cannot be
-added before the folios are pinned. After that, memfd_add_seals() sees
-the pins.
+On Tue, Dec 15, 2026 at 11:44:41PM -0800, Ian Rogers wrote:
+> This series adds CPU topology event modifiers (core, cluster, die,
+> socket, and node) modeled on the existing cpu= modifier, together with
+> the supporting group-splitting, x86 topdown slots, perf stat metric
+> display, and unit test changes needed to use them safely in event
+> groups and metrics.
+> 
+> Each new modifier accepts a numeric ID or range/list (for example
+> amd_df/config=0x7,socket=0/, instructions/socket=0,core=0/, or
+> cycles/node=0-1/) and filters the CPUs an event is opened on by
+> matching core_id, cluster_id, die_id, physical_package_id, or NUMA
+> node. Repeated modifiers of the same dimension are unioned, while
+> distinct dimensions are intersected with each other and with the PMU's
+> CPU mask (or any cpu= modifier). If a PMU defines its own sysfs format
+> attribute or event alias with the same name (such as hv_24x7's "core"
+> format and "core=?" parameterized aliases, arm-ccn's "node" format, or
+> legacy "cpu/node/"), the PMU's definition takes precedence so existing
+> events and modifiers are never shadowed or replaced.
 
-udmabuf exports a dma-buf that its importers may write, and already
-refuses write-sealed memfds. For iommufd, a read-only
-IOMMU_IOAS_MAP_FILE of a file that is not open for writing, is
-append-only or is write-sealed now fails too.
+Can you please share some examples with full command line and output?
+That'd be helpful to understand what is going on.  I think any user
+visible changes should come with examples. :)
 
-memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
-its own references to hand the contents to the next kernel and never
-writes through them.
+Thanks,
+Namhyung
 
-Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
-there, where Jason Gunthorpe asked for the check to live in
-memfd_pin_folios(). David Hildenbrand and Christian König asked for
-every pin to count as a write.
-
-The udmabuf case was found with the AI coding assistant Claude, which
-was also used to write the patch and this text.
-
-Fixes: fbb0de795078 ("Add udmabuf misc device")
-Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-Reported-by: Yiming Qian <yimingqian591@gmail.com>
-Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-Reported-by: Keenan Dong <keenanat2000@gmail.com>
-Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-Suggested-by: David Hildenbrand <david@kernel.org>
-Suggested-by: Christian König <christian.koenig@amd.com>
-Cc: stable@vger.kernel.org # 6.11.x
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
----
-v3:
-- no flag: every pin is checked as a write, so udmabuf, iommufd and
-  include/linux/mm.h are unchanged (Christian, David)
-- EACCES for an append-only file (Sashiko) and, as in do_mmap(), for a
-  file not open for reading
-- argument checks run first (Sashiko)
-- v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
-- v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
-
-Jason, this means a read-only IOMMU_IOAS_MAP_FILE fails for a file that
-is not open for writing, is append-only or is write-sealed. QEMU's
-iommufd backend maps every shared, fd-backed RAM block with
-IOMMU_IOAS_MAP_FILE, readable only for read-only sections, so a guest
-with memory-backend-file,share=on,readonly=on on tmpfs or hugetlbfs
-would fail to map its devices. If that has to keep working, I'll bring
-back v2's flag.
-
-Based on next-20261211 and tested in QEMU. The udmabuf and iommufd
-selftests give the same results with and without the patch: udmabuf
-passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
-236 tests, every file mapping test among them, and fails 5
-(area_auto_iova in four variants and reserved_overflow).
-
-I have more tests, which I can send privately. udmabuf refuses a file
-not open for reading, a file not open for writing and an append-only
-memfd with EACCES. iommufd refuses a read-only file with EACCES and a
-file sealed with F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM, and
-F_SEAL_WRITE fails with EBUSY while a mapping pins the file. All pass
-with the patch. Without it, the udmabuf cases and the read-only iommufd
-case fail.
-
-The check runs at pin time, so on an IOAS without a domain
-IOMMU_IOAS_MAP_FILE still succeeds for a read-only file, and the error
-comes when a domain is attached. An error from the ioctl itself would
-need a separate check in iommufd.
-
-Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
-different fix there.
-
- mm/gup.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/mm/gup.c b/mm/gup.c
-index ace9e68..6b920da 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
- }
- EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
- 
-+/*
-+ * Applies the access and seal checks of a new shared writable mapping of
-+ * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot be
-+ * added until the caller lowers it with mapping_unmap_writable(). After that,
-+ * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
-+ */
-+static int memfd_pin_writable(struct file *memfd)
-+{
-+	int seals = memfd_get_seals(memfd);
-+
-+	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
-+	    IS_APPEND(file_inode(memfd)))
-+		return -EACCES;
-+	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-+		return -EPERM;
-+	return mapping_map_writable(memfd->f_mapping);
-+}
-+
- /**
-  * memfd_pin_folios() - pin folios associated with a memfd
-  * @memfd:      the memfd whose folios are to be pinned
-@@ -3620,6 +3638,11 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
-  * would be controlled by the userspace. This behavior is effectively the
-  * same as using FOLL_LONGTERM with other GUP APIs.
-  *
-+ * The folios are pinned for writing, so the rules of a new shared writable
-+ * mapping apply: the call fails with -EACCES if @memfd is not open for reading
-+ * and writing or is append-only, and with -EPERM if it is sealed against
-+ * writing.
-+ *
-  * Returns number of folios pinned, which could be less than @max_folios
-  * as it depends on the folio sizes that cover the range [start, end].
-  * If no folios were pinned, it returns -errno.
-@@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 	if (end >= i_size_read(file_inode(memfd)))
- 		return -EINVAL;
- 
-+	ret = memfd_pin_writable(memfd);
-+	if (ret)
-+		return ret;
-+
- 	if (is_file_hugepages(memfd)) {
- 		h = hstate_file(memfd);
- 		pgshift = huge_page_shift(h);
-@@ -3746,10 +3773,12 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 	} while (ret == -EAGAIN);
- 
- 	memalloc_pin_restore(flags);
-+	mapping_unmap_writable(memfd->f_mapping);
- 	return ret ? ret : nr_folios;
- err:
- 	memalloc_pin_restore(flags);
- 	unpin_folios(folios, nr_folios);
-+	mapping_unmap_writable(memfd->f_mapping);
- 
- 	return ret;
- }
--- 
-2.56.1
-
+> 
+> Overview of the patches:
+> 
+> - Patches 1-2 (cpumap helpers):
+>   Add cpu_map__filter() for predicate-based CPU map filtering, and make
+>   cpu__setup_cpunode_map() idempotent and lazily initialized from
+>   cpu__get_node() so event parsing can query NUMA nodes without prior
+>   explicit setup.
+> 
+> - Patches 3-6 (per-event CPU maps, group splitting, and topdown slots):
+>   Intersect user_cpus with non-uncore pmu_cpus in __add_event() so
+>   parse-time passes see effective CPUs; ensure
+>   __perf_evlist__propagate_maps() initializes empty pmu_cpus even when
+>   evsel->cpus is already set; track group_cpus so hardware groups split
+>   when event CPUs differ; and insert x86 topdown slots events per PMU
+>   and CPU map.
+> 
+> - Patches 7-10 (parse-events plumbing and topology modifiers):
+>   Isolate parse errors across multi-PMU probing; support cpu= on
+>   breakpoints and reject missing values; support PE_TERM values and
+>   fallback term names in PMU config; and implement core, cluster, die,
+>   socket, and node modifiers with PMU format/event precedence and
+>   perf-list.txt documentation.
+> 
+> - Patches 11-12 (perf stat display for split-CPU metrics):
+>   Gate the NMI watchdog hint on counters actually monitoring the queried
+>   aggr_cpu_id, and cache per-evsel monitored aggregation bitmaps on
+>   struct perf_stat_evsel so should_skip_zero_counter() preserves a
+>   metric's primary display counter when constituent metric events
+>   monitored the queried bucket without repeated evlist scans.
+> 
+> - Patches 13-16 (tests):
+>   Add unit tests for CPU-based group splitting, topology modifier
+>   parsing, synthetic-sysfs PMU modifier precedence, and split-CPU
+>   metric display.
+> 
+> Testing:
+> - Verified with normal and ASAN WERROR=1 builds, per-commit bisect
+>   builds, checkpatch.pl, kernel-doc -none, ASAN/LSAN unit tests, and
+>   perf test as root on a single-socket hybrid x86 machine (cpu_core +
+>   cpu_atom).
+> - Live multi-socket hardware (e.g. perf stat -a --per-socket on a 2P+
+>   system) was not directly tested; multi-socket metric display behavior
+>   is covered via synthetic aggregation unit tests in
+>   tools/perf/tests/parse-metric.c.
+> 
+> Tool-assisted development (Documentation/process/generated-content.rst):
+> - Drafted and iterated with an AI coding assistant across the
+>   implementation, kernel-doc comments, unit tests, and cover letter,
+>   following design review and testing by the author.
+> 
+> Ian Rogers (16):
+>   perf cpumap: Add cpu_map__filter()
+>   perf cpumap: Make cpu__setup_cpunode_map() idempotent and call lazily
+>   perf parse-events: Intersect user CPUs with non-uncore PMU CPUs in
+>     __add_event()
+>   libperf evlist: Populate empty pmu_cpus even when evsel->cpus is set
+>   perf parse-events: Split hardware groups when event CPUs differ
+>   perf x86 evlist: Insert topdown slots per PMU and CPU map
+>   perf parse-events: Isolate parse errors across multi-PMU probing
+>   perf parse-events: Support cpu= on breakpoints and check missing
+>     values
+>   perf parse-events: Support PE_TERM values and fallback term names in
+>     PMU config
+>   perf parse-events: Add core, cluster, die, socket, and node modifiers
+>   perf stat: Gate NMI watchdog hint on counter matching aggr id
+>   perf stat: Check metric constituent events in
+>     should_skip_zero_counter()
+>   perf tests parse-events: Add tests for CPU-based group splitting
+>   perf tests parse-events: Add tests for topology modifiers
+>   perf tests pmu: Add tests for PMU topology modifier precedence
+>   perf tests parse-metric: Test metric display with split-CPU events
+> 
+>  tools/lib/perf/evlist.c                |  15 +-
+>  tools/perf/Documentation/perf-list.txt |  20 +
+>  tools/perf/arch/x86/util/evlist.c      |  64 ++-
+>  tools/perf/tests/parse-events.c        | 547 ++++++++++++++++++
+>  tools/perf/tests/parse-metric.c        | 220 ++++++++
+>  tools/perf/tests/pmu.c                 | 308 +++++++++-
+>  tools/perf/util/cpumap.c               |  85 ++-
+>  tools/perf/util/cpumap.h               |   3 +
+>  tools/perf/util/evsel.c                |   4 +
+>  tools/perf/util/evsel.h                |   2 +
+>  tools/perf/util/parse-events.c         | 754 ++++++++++++++++++++++---
+>  tools/perf/util/parse-events.h         |   6 +
+>  tools/perf/util/parse-events.l         |   5 +
+>  tools/perf/util/parse-events.y         |  19 +
+>  tools/perf/util/pmu.c                  |  26 +-
+>  tools/perf/util/stat-display.c         | 339 ++++++++++-
+>  tools/perf/util/stat.c                 |   8 +
+>  tools/perf/util/stat.h                 |  32 +-
+>  18 files changed, 2302 insertions(+), 155 deletions(-)
+> 
+> 
+> base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
+> -- 
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+> 
