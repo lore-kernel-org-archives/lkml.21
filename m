@@ -1,89 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797400134;
-	b=ZcTD7Q/1bca5rGh+P1DO9E0FAFwurStDmPldb1oXJIgZ9UAtlUlu7ONS4K46181rmKGO
-	 ZuQOx+pokvNV9gWcb5YcdeRF2xVJZWZ406zfZwHoDIr7Anr/RJq07lq51DXSzYS5fXBy6
-	 YJoip7N3kEu7DNLRwscehwIEnsZfNJEVzMx8K3PC+A0tKYpIpZQvsZAnbaCCjxOKCwBCU
-	 Zgzr8ocvlHlulA+dmgZI8V0ppeQongPQUag2ZLsaS5dlRr/8F1V+rx6szkqT0lpPMJLM7
-	 ZSXWgR88y2ySBs2YhnTytruiYlZKPfNxZGSyj23lYPKNncw9nxfo3DUvhinDLK1Q5vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400134;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OWwdtDwIcdgDAs6AVkVZDgs/ASru/dEiStOR8QH3htw=;
-	b=jaQuZINf1kBIeNXsLvoG6PsrQCNZ1NpyynyR93y3NAAbhfq4v+M2tMAg98HYcg4DISP+
-	 /YzR7tWhBa7yiEQFg+th+KpI6HeOhYyBD1x55/Zz9VcdaagBkG9zLNp4CiCFv3yMSoAbf
-	 5wDlH+wmygaCqvjqgJ6fGXo+8E9TDxX8IkSxoihQLJxQU1qffvP2V9fLnWdiOfnqKUaZ/
-	 1vL4yvwFWwLyirlFu18sWfzFm46RQXEFcsq3l8IMSL6CuER5WNi69LV4roG6ejV+b9szJ
-	 8iinkBOriLWf1D6Ey9mtHxPqHxh5rOU3KRPYbHcyR/izsa/FpUx0x7MlPVJZ0Taofjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2116.outbound.protection.partner.outlook.cn [139.219.17.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797400138;
+	b=KeKKlkZgGirDD3bFm7s1pZxxgtghCqjG+SaiYfuhl5xHpDL5X/chWY2CaD8n1LFiYLNc
+	 B/duxnar7l3q579cvmJALCaqCyyQMpXM21vjdSXSCRexjMzUYM6gKUBfpdCwValHoCi7U
+	 wuse/q+4TElIs8R0SPe9AtJv17ft0nNGn2trDtcXzQRWrdh6gtiMXL0rHiYHwVkLghEar
+	 UUVZgw3Rk2ZCCDff9Vak3FYuakeEyhDz+weufPR28yT6haJ8zSpFswOehgBsyuLf/I/Xl
+	 lSsgKN3nzx/FM26Lv1BqPi2vxXCKVLVfZRnUoE56P8EECrG8Z7bx3GhGHrkcNYo3Fyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400138;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=O33g25qtSJUVw+rvAQvj8jBxrhSe0iuHUMjaPVZAVVU=;
+	b=rHFZVDvACLnqukdP0+UXWRW90CmN0xGOeBgYkXBbSb575VE9kTtkp+aG94IYXH2SFkED
+	 2hLYHIrBWQysdLdO7nop3dz0sXBsmxLTf0PLjqPsxYjRoW72Rj0Ft05v4+b17SHTlZ816
+	 yO242zhCpvlZmLfsDRZI4MiWAx1xq6rpYtP7IbEGaxCnNa4KCejdnQHhz3y8tR0mGZVow
+	 TQWAGaQOPvQ5hSd1hHSAmdbvcRpvM07TgzD6+xltmxR4UZnPjvwAMeLQetO/aCSCna5h+
+	 zqm2eKYxdEZlTgDw+zANYccrkDQ7E2uwcIaqti7+rGDxeNT9CHddCzizMbaE+MTvPxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=OKpiGGJa;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFB6606A339;
-	Wed, 16 Dec 2026 05:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFB6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=IFVWJtaGLd8WftLH3BrjD8YQQtH4AmXzlUhONxFptFx3HTVYTXP48ViRTTsR77GjmCVDswu0O7S/CkjoqmYWivfS+UkyzaCd+edn1OdWVWWXcOKnbwH+PogyRWXwnlqiHV/6VT5i0SzJAZvtI5EPqcfduWbKyDDZ8xjCHbQ/2TrH4xnExOrR+80OE7u07VRHWrxGVNRTb/rcOxaWjtlruCZu2e41p60NzDzf0weNrPkT0Mr0ArcVvlLNFIFW/f639G24IOCOWoor9sXy/A+HQFahFZPBP++0w+Mxk7n6lCXj7Du6R+/0HSvGngkmtFLPr4evNK980OAibjOMLj+N/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OWwdtDwIcdgDAs6AVkVZDgs/ASru/dEiStOR8QH3htw=;
- b=jRF4xkWSpxo5sJZ37/PeyKTwf5XlQ9SIqC5Leq3TmPWAhU53efylxJrV4F2F89y29+dXGKpQ4ld1RXesqAjm2ff7y8E63fG/mqfLIvwll1DT8EQ5bERSr9wJRWcnvUpQ/+68XgYc33eyPuSBf+lhVobIC1ZJQJilj5IOfWBYI92s/n9Gt0NAKK5LXMusgNa/Sq7FBdqJ642VCPqGBdrJyXJcU6vw1e0gUhfxsCxwcSwdTlGd4TjR9L5X+5nU/N9jHIJh09wPjVVIcSeRbXbj/jSe5TMzuAB0cdzPp+iXggUOY1St0kWc41OZhw+9JoSXWfj2nS5J7FrZ2tNi3jOZ1w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12) by BJSPR01MB0708.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1e::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 05:48:39 +0000
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- ([fe80::c362:8d6f:de71:524d]) by
- BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:39 +0000
-From: Mason Huo <mason.huo@starfivetech.com>
-To: Lee Jones <lee@kernel.org>,
-	Corey Minyard <corey@minyard.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v3 2/3] mfd: Add StarFive JHB100 SuperIO driver
-Date: Wed, 16 Dec 2026 13:48:28 +0800
-Message-ID: <20261216054829.2287291-3-mason.huo@starfivetech.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-References: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHXPR01CA0011.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c311:1b::20) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE068606A332
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE068606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=OKpiGGJa
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id B6AFC3FCD6
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:48:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797400136;
+	bh=O33g25qtSJUVw+rvAQvj8jBxrhSe0iuHUMjaPVZAVVU=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version;
+	b=OKpiGGJafSg7deDduRl9u2KPX0ZgGbs/77nD5gZVJtPBK8Np4j79G6FyVcFp4PkQp
+	 SQDI0wHd9yhez3W4QG1PPr7hDfjyqNNnLNJ0fJg1cT3FY1igMWfZLyIS9I08MpSSKf
+	 So1wV6DiRPELK+QOxdTboBD4JwkQT/fxw/mDi6Lt6TAniWyhLXAle767PmQWh7mqZ8
+	 e+wzsnHsPvJuuKxqEfGB+jcLS1DPNNvj4m6Iuw76PbTRDngxSqYLRrDCJmescFIgd8
+	 qvGSi6SpI5ONssev1Zjrl2/zLyx7LuW4PQdUqGpIK5mB6YBsmJvWT3yFXZteietLa/
+	 U6grl5+sdvff0KXrWjJq7+Q2UGYFCS70/+rBhMMYLD5WGLz/YyL5B/MzfPKLKIIyYf
+	 4P7lEuzWo00bLhQSvFqPC+wknDq8DH+Wq0O1SbpnUbRfaDamHqxtrEaSOO9Sf6p1+y
+	 z9yByL/Q6wuUJD+gHVXAvrzBmV8i+6ud/y9O5C2UjBLs8h3xZoQSE1bi/TOqpji8n3
+	 zg5w/9S8GgztLxS1I3nUiokhpc9mz69AqREFcwVCln229RbJLHiXMQfQEyXmOCiLYp
+	 gonACvMcxvrMDoodBrvWkZsyhd+SVvHNQ2YfkiWiCB/JJXwN60SpUhGuHs7icTRKmD
+	 O+nEnz46AiHZvpsWq7J7N4WE=
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0651873abso20305585ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:48:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797400135; x=1798004935;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O33g25qtSJUVw+rvAQvj8jBxrhSe0iuHUMjaPVZAVVU=;
+        b=znIbaJRozuFSqfbX8pV9Dn+DDUOvtRtoKG8kQJL0iuEtqSSP8N+GYWEfjrdJA2714i
+         9+GhXLNsOmKS5oi3F9slnNj6Z6/ZdEvn3TfczpGyhnNFU6vzHcDrfmH4HfXrzapMTpQM
+         G6SkmJHUEzLvAa8YhvwCZ/Dw5BqcbfgpCw9wBb2FR5jsDSxR/bT6lz1cXSdf3q9vEPdf
+         We++EmfiYcsBJZHKp6E9dt5YOp30CgTX7yqx7v9SufoFnMmrx+6gKAUTjwLiHyno3V2p
+         GyhKKAHf77zDrYmk58g3YJFVzH5HoeQtmJVSkncvsG0AFMNpKZ7f4NEJ1NEcVEal9RLC
+         U03A==
+X-Gm-Message-State: AB4q+uEmmtV7kTcqClSmliZxIgqOdhSsoeB+TRVXe7+S9JtbSgGiHKB8
+	m1opZdnHiBV3DkBjkuhjPAW5zjUDWcxuzAiHjgS1AVpom+2ibhFN7eL6nqSoRnGohChxGf1uPkE
+	nbBick7gOOhY7QGlZ9o2338NNDp1I6yzcnxqZollbdXAR9gsQP6SAE66sE8xx4Y6bm+1+Th9Ur9
+	gCr2/Qfg==
+X-Gm-Gg: AZFdTZdUIWqqe86djbM+NIYuazro8dCvcezWT6AXuFq6D9VsgnG2jgtwcMfABBmF7N6
+	Iom/FM43avuVh5fZLk0A1Y9V7y27hfSl2Pe8a4dk0NNP15OOUIDq4a6vFJIstvnP07muXvknQK6
+	v3fEKX66gEtJuuYArU+fTzkQY+c9g35eKuhyOK1lSkSAeQwC1XDPdVUePiPMG5hXCTmm3zVjkHc
+	lOTy/tB4MpVaHSesIaf3GBHXQeaMZ2z1w3o/2cVV1BEWzLAjar3KBCpaTvwLbRrOrlkdsBxaNv0
+	VqkYNz+gfyf2M9L8dYxZEHg9Iqd/RsT2xFQApasokDisOawfnhQHVXFS3A+2CVM4NifzfnF98zp
+	LtgxsA5mQqSBtJ5BR31pF6z8QCtyScsBJbLHDpcb7vEYQJoYHdvBTtugLoUyUFWkFbSTI/ZIWbD
+	X45nrVjPmLxETUaIso/619VqvsAKMx
+X-Received: by 2002:a17:902:cf4c:b0:2f0:436d:bdc1 with SMTP id d9443c01a7336-2f51f2945e9mr13072055ad.33.1797400135171;
+        Tue, 15 Dec 2026 21:48:55 -0800 (PST)
+X-Received: by 2002:a17:902:cf4c:b0:2f0:436d:bdc1 with SMTP id d9443c01a7336-2f51f2945e9mr13071875ad.33.1797400134513;
+        Tue, 15 Dec 2026 21:48:54 -0800 (PST)
+Received: from localhost.localdomain ([2001:67c:1560:8007::aac:c1a2])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f51ba87aa0sm13409145ad.76.2026.12.15.21.48.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 21:48:54 -0800 (PST)
+From: Chris Chiu <chris.chiu@canonical.com>
+To: lee@kernel.org,
+	pavel@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>
+Subject: [PATCH v4 2/3] ASoC: rt712-sdca: set the GPIO output level before the direction
+Date: Wed, 16 Dec 2026 13:47:11 +0800
+Message-ID: <20261216054712.178992-3-chris.chiu@canonical.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216054712.178992-1-chris.chiu@canonical.com>
+References: <20261216054712.178992-1-chris.chiu@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,309 +110,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
-X-MS-Office365-Filtering-Correlation-Id: 618f1f86-95a3-4380-9c23-08df5b383b86
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|260925021911599003|260925021311599003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261022075727099003|261102123227099003|260925022911599003|6133799003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	X15hRDOg4a824n2HWy3/Cno1QIE1LN51eaPZh+uhy/ZaxJEaN7jwKWu0M8+PUUrrLqsSnTWX5+ubJe7igV2UG1izg8qCm6zcQI5cpMVyYaLV6DgTZkklnTv5US4Hvu9nZlxmgTgCWud2q4ANg6EtpmoPl9ok9dHBid7WquucAALIZJtOUwR2ZD34eopCBcUc+2aKIVcyl+T4PiUkvNcuFqBOWQT0wJGJVZf9L9ggiQjSi9I6w3rIfPvOjnedljVMd1UXmnthcE9EyxkbFVCQo++xXqZy2AmxSxJBbhrFwKwk9VvvRGWhQ3ngFIZRIxOsZaVkGR52vhOzqr797TjUMcL545j6szeWLUdI00GG8330bEQRJm2XlXi22iDZWNaSzsj4rn087GTuJy1CIpbuwuShox/PdjZIzhXb4L8zoGf3ISCMME9tqg4TZtdpkAmsFhBkCl0jWMLXIa90i5ekGb4h08yz62/RRbArZwmRGdax8XPxXwLoedRRLdyyz9urAYPHbVxFkGsdVZ7oM9WAuZYr1cZBYiCb1lb7vgMQcP5EjxqFJXVS/bmE7JCgMD4p
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(260925021911599003)(260925021311599003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261022075727099003)(261102123227099003)(260925022911599003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rpxec+Lcn2RYzLQz+XQ97J0ZV54HnTZ8pQVkKc0x0uQEW9x/uGEk3csLH+EK?=
- =?us-ascii?Q?FJJYso+Km9HoiaY8+XEsBvQdFPpRxKYH7G4CQgyb58P1mfElO83IUK+a1lCJ?=
- =?us-ascii?Q?jXs6W6l7vrx0DgSfUKtMmGsgK+ozqK8vtG2FJQvL9pGGI5nEw27AYMCCosvP?=
- =?us-ascii?Q?G/o0GHkQP5WPq9BrLugtq+B/at82yHGSCdI3CC+MYP30oJBDQP+tlfgZBHQy?=
- =?us-ascii?Q?u+gb0MEYoGqcbszz3YiuGpYXWs57Otyy9feOBmWHj7PvPsa812sqqz2MRgpN?=
- =?us-ascii?Q?yp3NwRUOyeG1xmy+Aqf+t4GyN8WPHHDXdQEX2XUZEYC6v/TFlXTdZ+wocBrr?=
- =?us-ascii?Q?grkTwe/EKCEFfHKs5YTai3KY5NcbRBBI3Egz/HxN/9ZoMW+w47wwsDmf3+HU?=
- =?us-ascii?Q?6Q/Cl/X+jFttboIGqapx8ihwoIPPgr1AnKmbwBzhh77Y2sAMKjgJP2MpM9mF?=
- =?us-ascii?Q?BEZS4hTu79QYsEDgtZ0x0+9VVqou+Mz1+4MlHVJpissPVbXZ74i2qkvD0W4X?=
- =?us-ascii?Q?uBxQFm/UM+gvMRhq4062sv5tRmv4dbMcQBwX9pyQAItNRd7d+u+GieqyiwAf?=
- =?us-ascii?Q?gRnNSY8IFRdbaEJ2EkHHL+vPa9pPcV1Is549Ntk1YDQO8HhQzMB1psp6pkkL?=
- =?us-ascii?Q?z0k6sF1Sw7tGprqEwtKDm39f696eE1ryZBXvNcTCeENR+s3NL8HNO0y/kzkG?=
- =?us-ascii?Q?+UYIESz+mBojzLjf1NmtgFuh7/roClmEORo5TvyiylfjdyhE2d41AjjJ8lsf?=
- =?us-ascii?Q?BDg5GcA1aqMF8kpNvOjfCpI6wn+rEDQwtxLF+kRHaXPG00J/7YeKHBdblIWT?=
- =?us-ascii?Q?iIHwC0lp8mNqCBczlgRMZS24QmJIsMx1/wiLwnMqmYz4CwUZtaeNFVNnvPFo?=
- =?us-ascii?Q?0HqeaW66C6eRTCxHxniO+88U52oJ5CFVKwK3ATVNtnImNA+BbWA232YSwSLl?=
- =?us-ascii?Q?WTGYgZTKRKVXfP2En6MJbR3rPNsFnz2jw2NiJmmfoXexEwBM/oJVWitnAuTT?=
- =?us-ascii?Q?lKIHf/4stYFdBoGcx0n9uEL4M9EKiG4SwQMPLwRNDyorgkwvwxF27Ub2eoAK?=
- =?us-ascii?Q?S35KR/yYWzorvwNfqypT/9B4RjcfpUFjChxI/1FKIuYGNr53ZbEopRwacWqm?=
- =?us-ascii?Q?ZRUpMG5XXgZZ51qBQLJRjjtIsRwJDM/B5UlRKvJJM7QJizAquMTNuOHKOsMm?=
- =?us-ascii?Q?nbEYLlV11MBNkNVyPDdXLCtA/iCOP9vEq4piA/5ThMmzwiqMYEWuk7uv3mFs?=
- =?us-ascii?Q?NksL+UpU0tUfSpFHfdXN5HwavrOyRq3n4Q0ZmErchxcrQdg2O3BoWuT9qjik?=
- =?us-ascii?Q?74Uxc8v+0enziV+qUAkB+pjE+XOsI8Wl3HJBndXl9fhfYvtjeFwvRPUh6Bqv?=
- =?us-ascii?Q?IFkonpU/rCNVyAAdtgxgWXR4V7gpGoZWYwaCPjyNYHb3Vmty04f5bagEvfHp?=
- =?us-ascii?Q?ZaOHbBqtvaz0QAJFH6N/FfgTGBDS2Blt5mSeQX3h8oDIT68WeduMIffB9gQO?=
- =?us-ascii?Q?H05GtduMUfuqdEQeL402hBbKQIFGaZIPTrQALC6aCkr7PLIfXr2yVHgBb9Ml?=
- =?us-ascii?Q?G262vphRZ3oePbRZPGSIwmrd9ib4b3QfXdajR0mzqW6DVJeJ6Bx21KqFm7vl?=
- =?us-ascii?Q?lMmvHKKU1dSKZ7p4LxIoWNXo6iBXaO1bDHVZzYfCFbFJ4/IPfUj8d7ge5ect?=
- =?us-ascii?Q?zehWFp2TNALmKXY2jJKptOBJ7lfJVf3m2jpXcuCgxDCNO5J0uiNPKBJyGd5S?=
- =?us-ascii?Q?uZdYbHsJOUiWuEt61Dh0kXiXJ30xLgw=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 618f1f86-95a3-4380-9c23-08df5b383b86
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:38.6017
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Xr5q4gA9+14R2PWP8Q9TJAQzm0bWzhcy2HOhgNysbWj1+ca3KX7kvw7+ubPRlzZAKuPhfl1ILK9TFAxwXo0u1VDmK2tbj9VUP26vBC6YEL8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
+Content-Transfer-Encoding: 8bit
 
-Add a driver for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
-It registers the functions of a block as MFD cells, for now the four
-IPMI KCS channels.
+rt712_sdca_gpio_request() enables the pin and switches it to an output
+before the caller has chosen the output level, and
+rt712_sdca_gpio_direction_out() does the same before writing the level.
+After a reset the level register is 0, so a pin driving an active-low
+load is briefly driven low (load on) while it is being set up.
 
-Every instance of a function occupies a 0x100 byte register window of
-the block. Each cell gets its window as a memory resource, which its
-driver maps. The cells carry no interrupt resources, the driver of a
-function looks up its interrupts in the SIO node by name. The functions
-are described by a table, so adding the remaining ones only takes their
-cells and an entry each.
+The chip only supports outputs, so a pin is only useful once
+direction_output() has been called. Drop the request() callback and do
+the pin setup there instead, in an order that never drives an unset
+level: program the output level first, then enable the pin and make it
+an output last.
 
-The instances of a function in all SIO blocks are numbered
-consecutively, so the platform device id of a KCS cell is its channel
-number. The index of an SIO block follows from its address.
+Since the pins are inputs after a reset, also implement get_direction()
+so that gpiolib knows the real direction of a line that is requested
+without setting it. It does not access the codec before it is
+initialized, where the pins are inputs.
 
-Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
+Fixes: e845b86c58e8 ("ASoC: rt712: add GPIOs for LED control")
+Signed-off-by: Chris Chiu <chris.chiu@canonical.com>
 ---
- MAINTAINERS                       |   6 ++
- drivers/mfd/Kconfig               |  13 +++
- drivers/mfd/Makefile              |   1 +
- drivers/mfd/starfive-jhb100-sio.c | 166 ++++++++++++++++++++++++++++++
- 4 files changed, 186 insertions(+)
- create mode 100644 drivers/mfd/starfive-jhb100-sio.c
+v3 -> v4:
+ - Add the Fixes tag
+ - Drop request() and enable the pin in direction_output()
+ - Add get_direction(); it does not access the codec before it is
+   initialized
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 67ed5e45b61d..53ee9b601dcb 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -26834,6 +26834,12 @@ M:	Changhuang Liang <changhuang.liang@starfivetech.com>
- S:	Maintained
- F:	drivers/soc/starfive/socinfo/jhb100-socinfo.c
+v3:
+ - New patch, split out of the LED patch
+
+ sound/soc/codecs/rt712-sdca.c | 75 ++++++++++++++++-------------------
+ 1 file changed, 34 insertions(+), 41 deletions(-)
+
+diff --git a/sound/soc/codecs/rt712-sdca.c b/sound/soc/codecs/rt712-sdca.c
+index e3b5c4fd503a..cc96d554deb4 100644
+--- a/sound/soc/codecs/rt712-sdca.c
++++ b/sound/soc/codecs/rt712-sdca.c
+@@ -113,50 +113,25 @@ static void rt712_sdca_clk_patch2(struct rt712_sdca_priv *rt712)
+ 	rt712_sdca_index_write(rt712, RT712_VENDOR_REG, 0x65, 0x0000);
+ }
  
-+STARFIVE JHB100 SUPERIO DRIVER
-+M:	Mason Huo <mason.huo@starfivetech.com>
-+S:	Supported
-+F:	Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
-+F:	drivers/mfd/starfive-jhb100-sio.c
-+
- STATIC BRANCH/CALL
- M:	Peter Zijlstra <peterz@infradead.org>
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 0a2778052519..3ffa1c2ed81e 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1633,6 +1633,19 @@ config STMPE_SPI
- 	  This is used to enable SPI interface of STMPE
- endmenu
+-static int rt712_sdca_gpio_request(struct gpio_chip *chip, unsigned int offset)
++static int rt712_sdca_gpio_set(struct gpio_chip *chip, unsigned int offset,
++			   int value)
+ {
+ 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
+ 	struct device *dev = &rt712->slave->dev;
+ 	unsigned int gpio_pin = offset + 3;
+ 	int ret, pm;
  
-+config MFD_STARFIVE_JHB100_SIO
-+	tristate "StarFive JHB100 SuperIO"
-+	depends on ARCH_STARFIVE || COMPILE_TEST
-+	select MFD_CORE
-+	help
-+	  Support for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
-+	  The host accesses them over the eSPI bus. This driver registers the
-+	  functions of each block, e.g. the IPMI KCS channels, which are
-+	  handled by their own drivers.
-+
-+	  This support is also available as a module. If so, the module
-+	  will be called starfive-jhb100-sio.
-+
- config MFD_SUN6I_PRCM
- 	bool "Allwinner A31/A23/A33 PRCM controller"
- 	depends on ARCH_SUNXI || COMPILE_TEST
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index 72d3944b0ad8..d4a680fe0e51 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -267,6 +267,7 @@ obj-$(CONFIG_MFD_ALTERA_A10SR)	+= altera-a10sr.o
- obj-$(CONFIG_MFD_ALTERA_SYSMGR) += altera-sysmgr.o
- obj-$(CONFIG_MFD_STPMIC1)	+= stpmic1.o
- obj-$(CONFIG_MFD_SUN4I_GPADC)	+= sun4i-gpadc.o
-+obj-$(CONFIG_MFD_STARFIVE_JHB100_SIO)	+= starfive-jhb100-sio.o
+-	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d\n", __func__, gpio_pin);
++	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d, value=%d\n", __func__, gpio_pin, value);
  
- obj-$(CONFIG_MFD_STM32_LPTIMER)	+= stm32-lptimer.o
- obj-$(CONFIG_MFD_STM32_TIMERS) 	+= stm32-timers.o
-diff --git a/drivers/mfd/starfive-jhb100-sio.c b/drivers/mfd/starfive-jhb100-sio.c
-new file mode 100644
-index 000000000000..8c8be4a773ae
---- /dev/null
-+++ b/drivers/mfd/starfive-jhb100-sio.c
-@@ -0,0 +1,166 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * StarFive JHB100 SuperIO (SIO) driver
-+ *
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
-+ */
+-	/*
+-	 * Resume before taking gc_lock so that the lock is never held across
+-	 * a runtime PM transition, which can wait for the codec initialization.
+-	 */
+ 	pm = pm_runtime_resume_and_get(dev);
+ 	if (pm < 0 && pm != -EACCES)
+ 		return pm;
+ 
+ 	mutex_lock(&rt712->gc_lock);
+ 
+-	/*
+-	 * Only support GPIO3 and GPIO4 for now
+-	 */
+-	switch (gpio_pin) {
+-	case 3:
+-		break;
+-	case 4:
+-		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-			RT712_HDA_LEGACY_CONFIG_CTL0, 0x000c, 0x0004);
+-		if (ret < 0)
+-			goto unlock;
+-		break;
+-	default:
+-		ret = -EINVAL;
+-		goto unlock;
+-	}
+-
+ 	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-		RT712_HDA_GPIO_EN_CTL, (1 << gpio_pin), (1 << gpio_pin));
+-	if (ret < 0)
+-		goto unlock;
+-	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-		RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
++			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
+ 
+-unlock:
+ 	mutex_unlock(&rt712->gc_lock);
+ 
+ 	if (!pm) {
+@@ -167,25 +142,25 @@ static int rt712_sdca_gpio_request(struct gpio_chip *chip, unsigned int offset)
+ 	return ret;
+ }
+ 
+-static int rt712_sdca_gpio_set(struct gpio_chip *chip, unsigned int offset,
+-			   int value)
++static int rt712_sdca_gpio_get_direction(struct gpio_chip *chip, unsigned int offset)
+ {
+ 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
+ 	struct device *dev = &rt712->slave->dev;
+ 	unsigned int gpio_pin = offset + 3;
++	unsigned int val;
+ 	int ret, pm;
+ 
+-	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d, value=%d\n", __func__, gpio_pin, value);
++	/* The pins are inputs after a reset, and the codec is not accessible before it */
++	if (!READ_ONCE(rt712->hw_init))
++		return GPIO_LINE_DIRECTION_IN;
+ 
+ 	pm = pm_runtime_resume_and_get(dev);
+ 	if (pm < 0 && pm != -EACCES)
+ 		return pm;
+ 
+ 	mutex_lock(&rt712->gc_lock);
+-
+-	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
+-
++	ret = rt712_sdca_index_read(rt712, RT712_VENDOR_HDA_CTL,
++				    RT712_HDA_GPIO_DIRECTION_CTL, &val);
+ 	mutex_unlock(&rt712->gc_lock);
+ 
+ 	if (!pm) {
+@@ -193,7 +168,10 @@ static int rt712_sdca_gpio_set(struct gpio_chip *chip, unsigned int offset,
+ 		pm_runtime_put_autosuspend(dev);
+ 	}
+ 
+-	return ret;
++	if (ret < 0)
++		return ret;
 +
-+#include <linux/array_size.h>
-+#include <linux/err.h>
-+#include <linux/ioport.h>
-+#include <linux/mfd/core.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+
-+#define JHB100_SIO_SIZE		0x1000
-+
-+/* Every instance of a function occupies a register window of this size */
-+#define JHB100_SIO_FUNC_SIZE	0x100
-+
-+/*
-+ * The cells only carry the register window of their instance. The interrupts
-+ * are those of the SIO node, the driver of a function looks them up there by
-+ * name: its own one, followed by the id of the cell if the block has more than
-+ * one instance of the function, and "espi", the eSPI bus reset interrupt, which
-+ * all functions of the block share.
-+ */
-+static const struct resource jhb100_sio_kcs0_resources[] = {
-+	DEFINE_RES_MEM(0x200, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct resource jhb100_sio_kcs1_resources[] = {
-+	DEFINE_RES_MEM(0x300, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct resource jhb100_sio_kcs2_resources[] = {
-+	DEFINE_RES_MEM(0x400, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct resource jhb100_sio_kcs3_resources[] = {
-+	DEFINE_RES_MEM(0x500, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct mfd_cell jhb100_sio_kcs_cells[] = {
-+	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs0_resources, NULL, 0, 0),
-+	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs1_resources, NULL, 0, 1),
-+	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs2_resources, NULL, 0, 2),
-+	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs3_resources, NULL, 0, 3),
-+};
-+
-+/**
-+ * struct jhb100_sio_func - a function of the SIO block
-+ * @cells: MFD cells of the instances of the function in an SIO block
-+ * @num_cells: number of entries in @cells
-+ *
-+ * The instances of a function in all SIO blocks are numbered consecutively,
-+ * so the platform device id of a cell is the system wide instance number,
-+ * e.g. the KCS channel number.
-+ */
-+struct jhb100_sio_func {
-+	const struct mfd_cell *cells;
-+	unsigned int num_cells;
-+};
-+
-+/* Only the KCS channels are supported so far */
-+static const struct jhb100_sio_func jhb100_sio_funcs[] = {
-+	{ jhb100_sio_kcs_cells, ARRAY_SIZE(jhb100_sio_kcs_cells) },
-+};
-+
-+/**
-+ * struct jhb100_sio_soc_data - SoC specific description of the SIO blocks
-+ * @bases: base addresses of the SIO blocks of the SoC
-+ * @num_bases: number of entries in @bases
-+ */
-+struct jhb100_sio_soc_data {
-+	const resource_size_t *bases;
-+	unsigned int num_bases;
-+};
-+
-+/*
-+ * The index of an SIO block is not described in the devicetree, it follows
-+ * from the address of the block.
-+ */
-+static int jhb100_sio_get_index(struct device *dev, resource_size_t start,
-+				unsigned int *index)
-+{
-+	const struct jhb100_sio_soc_data *data;
-+	unsigned int i;
-+
-+	data = device_get_match_data(dev);
-+	if (!data)
-+		return -ENODEV;
-+
-+	for (i = 0; i < data->num_bases; i++) {
-+		if (data->bases[i] == start) {
-+			*index = i;
-+			return 0;
-+		}
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int jhb100_sio_probe(struct platform_device *pdev)
-+{
-+	const struct jhb100_sio_func *func;
-+	struct device *dev = &pdev->dev;
-+	unsigned int index, i;
-+	struct resource *mem;
-+	int rc;
-+
++	return (val & BIT(gpio_pin)) ? GPIO_LINE_DIRECTION_OUT : GPIO_LINE_DIRECTION_IN;
+ }
+ 
+ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
+@@ -212,21 +190,36 @@ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
+ 
+ 	mutex_lock(&rt712->gc_lock);
+ 
 +	/*
-+	 * The registers are not mapped here, the driver of each function maps
-+	 * the register window of its instance.
++	 * Only support GPIO3 and GPIO4 for now. Program the output level
++	 * first and make the pin an output last, so that the level is
++	 * already valid when the pin starts driving the load.
 +	 */
-+	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!mem || resource_size(mem) < JHB100_SIO_SIZE)
-+		return dev_err_probe(dev, -EINVAL, "Invalid register window\n");
+ 	switch (gpio_pin) {
+ 	case 3:
++		break;
+ 	case 4:
+ 		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-			RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
++			RT712_HDA_LEGACY_CONFIG_CTL0, 0x000c, 0x0004);
+ 		if (ret < 0)
+ 			goto unlock;
+-		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
+ 		break;
+ 	default:
+ 		ret = -EINVAL;
+ 		goto unlock;
+ 	}
+ 
++	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
++		RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
++	if (ret < 0)
++		goto unlock;
++	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
++		RT712_HDA_GPIO_EN_CTL, (1 << gpio_pin), (1 << gpio_pin));
++	if (ret < 0)
++		goto unlock;
++	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
++		RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
 +
-+	rc = jhb100_sio_get_index(dev, mem->start, &index);
-+	if (rc)
-+		return dev_err_probe(dev, rc, "Unknown SIO block %pR\n", mem);
-+
-+	for (i = 0; i < ARRAY_SIZE(jhb100_sio_funcs); i++) {
-+		func = &jhb100_sio_funcs[i];
-+
-+		rc = devm_mfd_add_devices(dev, index * func->num_cells,
-+					  func->cells, func->num_cells, mem, 0,
-+					  NULL);
-+		if (rc)
-+			return dev_err_probe(dev, rc, "Failed to add %s devices\n",
-+					     func->cells->name);
-+	}
-+
-+	return 0;
-+}
-+
-+static const resource_size_t jhb100_sio_bases[] = {
-+	0x10582000,
-+	0x10d82000,
-+};
-+
-+static const struct jhb100_sio_soc_data jhb100_sio_soc_data = {
-+	.bases = jhb100_sio_bases,
-+	.num_bases = ARRAY_SIZE(jhb100_sio_bases),
-+};
-+
-+static const struct of_device_id jhb100_sio_match[] = {
-+	{ .compatible = "starfive,jhb100-sio", .data = &jhb100_sio_soc_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, jhb100_sio_match);
-+
-+static struct platform_driver jhb100_sio_driver = {
-+	.driver = {
-+		.name = "starfive-jhb100-sio",
-+		.of_match_table = jhb100_sio_match,
-+		.suppress_bind_attrs = true,
-+	},
-+	.probe = jhb100_sio_probe,
-+};
-+module_platform_driver(jhb100_sio_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Mason Huo <mason.huo@starfivetech.com>");
-+MODULE_DESCRIPTION("StarFive JHB100 SuperIO driver");
+ unlock:
+ 	mutex_unlock(&rt712->gc_lock);
+ 
+@@ -241,7 +234,7 @@ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
+ static const struct gpio_chip rt712_sdca_template_chip = {
+ 	.label = "rt712-sdca",
+ 	.owner = THIS_MODULE,
+-	.request = rt712_sdca_gpio_request,
++	.get_direction = rt712_sdca_gpio_get_direction,
+ 	.direction_output = rt712_sdca_gpio_direction_out,
+ 	.set = rt712_sdca_gpio_set,
+ 	.ngpio = 2,
 -- 
-2.50.1
+2.43.0
 
