@@ -1,73 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403686;
-	b=Ky1PuNtf1Fcr25JoPXYyx1wJZ65kjs0ZL/vOFaSXJ/iUK9iGdlPBgHWtTLHYd3Zd3L+C
-	 m+9jU68Hsc6fHNDIGanEX4H0C56RAzbuPmYYEb5wLU19QFgp3+OjhhsDASd3DyfeVJpkp
-	 sCpWCa+bW2p9OG9lOEN6zeH5jlVX60MJVilQgHcGMgq0O8EWwQU4e1ylwXZZI4iox2nIJ
-	 HIQD8kUD9FmNoGElkq6WDGUHh0a5NEC6degtpoPsC0GuxEmU8KL/LtSxoJ/xk2c/hEvCE
-	 /KqO+nNUQ4QnMjekWn+8WkjEYH0Z0GzFCDXj5od8jLGNaFCIrta5Rw/sNuSGVlD75Lw==
+	t=1797403711;
+	b=yvSiPBqSTx23aQLtxi6JOv3eliYDYXhGecWIrsOKR+PKLV6vbMWlPy36a7OtihrrnTvR
+	 rAfIdj6y9vZiGy1Vbh1LLLn/K1TLkpqxFuU5K2w75p9tHlud1nHKUlrYnQsiDo0a//m9U
+	 ZGkH8sQf3CMotIW48eVi25vrMGBTRiyoGZTVUv0htD7d0RC8suZ3qm1EVZuXfsZqV77av
+	 UvJXnqkxQT2FJbmUzG8dsr+f9hkN5YbbpKnIVM4ScOyGuD8rju4up43LH7v27rOPkwxqW
+	 rzGKRgpfAjrulcFC3mXoHIjg65UEHqz2/1p1nglXNgTvuGDvaXbYQGXwCb6h5u3t1NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403686;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=2D3Aa0jCsyJeRsLkmWU1zqrWpCjf0HR/FJWrUhYvc34=;
-	b=DEt2ZXB3gP9ZBRZRakUHQ+1OmCZZUrOU9CoaTASLSgMMCSddXMs2TeTbT/ixX6oXZimi
-	 MlsKHANA+nP/SHLkB75RJ0hHlpOXNBBHxs4d/d5CVgw+mYmBRVhAR3JX/P1ve59BmBoVe
-	 9cH4d2WiEiz6Ih6zcf4ftECwtlEVdEtwHHwOPqPO/dDiSwymIcFFLc1O+AgI3XfRQ4/cP
-	 gIWdraxfPdcdbYWxUMe5aMGwE148NTc6Bi7YCbwl3C0txvnXnKvLEgUjeEetwPcE/5wrl
-	 VcANc52SGYUXGe6dUa9mK+geLAjDUVIaAtn99WcN6QHfV/Bp5c13Fvvqykt732AvAPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403711;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9rIz2ZxrjwUZcQRPGwbSikWEsLXbMzitriZkf6UxJOw=;
+	b=mI/i8/VDYDsO9KAdu/Xj/7pc7oQCgNnCDbnz/voFvPfL1sBWx+iW/wJxk3e6LX3ZhMVs
+	 Rd6rbCbO3FrdoTEu6kmdGipbbpCsPe3HCY+HQt4si/Ipa5JuzP4tIeYpmP1zSru9omcyj
+	 zD2uXukJAjdxDBAHxnLach1eK/hmSriiuMcfR6kyn1eF5kRaC+t1RZmwAewNRyGlw9jtK
+	 c+jCLg6CJFXiAkriPTO4iLIejcbeRus/AWT3RCRO4TaPUcMGbHY8ggpvyDlVo9rwjqhJf
+	 2ikkBviLLmUokAT9v0iQVcixIgX+wmHCXNnCrs0PavqFTisn9BsczL9q0wA2MM4vlNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mit.edu;
-	spf=pass smtp.mailfrom=mit.edu;
-	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b="jmt/jk6h";
-	arc=none smtp.remote-ip=18.9.28.11
-Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ft3xYWfA;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B808606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B808606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B872606A31D;
+	Wed, 16 Dec 2026 06:48:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B872606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=jmt/jk6h
-Received: from macsyma.thunk.org (pool-173-48-116-102.bstnma.fios.verizon.net [173.48.116.102])
-	(authenticated bits=0)
-        (User authenticated as tytso@ATHENA.MIT.EDU)
-	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6BG6kfuD027290
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 01:46:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
-	t=1797403605; bh=2D3Aa0jCsyJeRsLkmWU1zqrWpCjf0HR/FJWrUhYvc34=;
-	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
-	b=jmt/jk6hDVDsalEV8pFnkKFpFvlz4d/0vVxLmmQr/ffkYnyhe684djFziIWdO0fjt
-	 niJG1pa5hI39BHQwv1CCzVEuUIj+FMu4GP0Uqr3uuJBMRdbnRnUv6OQgUEBxoAWnMl
-	 XyR8cnJ070zZynGEQJsWWZtNF+l4olZp44NHmFodPNse/tegwDKS+FyaErsOxqWL+y
-	 hZrXvfeXw8XLYeVr1E0gZJrU0x6tIbObUREClaYodeGbcbbS0Beu2WDfBpTZT9v7MM
-	 IAlkReUgnc6yBR/5uKcYYniC9c7Oa+VnvoKnmEeFB8iezuiq3vca+OAPc5xAqWzb0B
-	 yz0quDmF/vkSg==
-Received: by macsyma.thunk.org (Postfix, from userid 15806)
-	id EABEC2D19A59; Wed, 16 Dec 2026 01:45:40 -0500 (EST)
-Date: Wed, 16 Dec 2026 01:45:40 -0500
-From: "Theodore Tso" <tytso@mit.edu>
-To: Jan Kara <jack@suse.cz>
-Cc: Lingxing Guo <lingxing.guo@linux.dev>,
-        Andreas Dilger <adilger.kernel@dilger.ca>,
-        Baokun Li <libaokun@linux.alibaba.com>,
-        Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>,
-        Masami Hiramatsu <mhiramat@kernel.org>,
-        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-        Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
-        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
-Message-ID: <ayIt9YfJQh8igazl@mit.edu>
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261210085302.1836366-1-lingxing.guo@linux.dev>
- <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ft3xYWfA
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20BSI2335055;
+	Wed, 16 Dec 2026 06:48:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=9rIz2Z
+	xrjwUZcQRPGwbSikWEsLXbMzitriZkf6UxJOw=; b=ft3xYWfAHBuqEoYgE7lHnX
+	I2QkpnDgQicX1sQ89hdA077b99edP+Z7TK7AAOEgRCiXeAEeA+/S60BI9fkwixUV
+	AAnIrfB0BDk7+yPXFYwXKqLf7NqY7pRqPjURkXDgkO96L/nWZfAC2OzJ7dBsHoml
+	x3NPBzfBD2D//McyUyLTmAztDPVYfWVXSr9FZDgGpbHAriESF98vDXp/W3T8YreC
+	tmb7v0j6JWSIqAbe+phw8ZFSpYFJzcysgQrlF+2z+X931c+2vxiq60ARo1OcnxZ1
+	FEwSs7b2G3RLB0g28Jr7HmJq8HgLlUtnOh0cHdM5w7jrif+KBh4zfYogeWK8ourQ
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwcg8a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 06:48:15 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1nHHP2257220;
+	Wed, 16 Dec 2026 06:48:15 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb9my2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 06:48:14 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG6mCpL58523946
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 06:48:13 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C96BD5806A;
+	Wed, 16 Dec 2026 06:48:12 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B652058062;
+	Wed, 16 Dec 2026 06:48:07 +0000 (GMT)
+Received: from [9.123.0.66] (unknown [9.123.0.66])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 06:48:07 +0000 (GMT)
+Message-ID: <0a4309a9-2ab4-4706-83d5-159821f694b4@linux.ibm.com>
+Date: Wed, 16 Dec 2026 12:18:06 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,2524 +86,683 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="me2s4zkt5yqhwdvr"
-Content-Disposition: inline
-In-Reply-To: <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 2/4] powerpc/pseries/eeh: Implement RTAS-based EEH
+ error injection
+To: Sourabh Jain <sourabhjain@linux.ibm.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        "Oliver O'Halloran" <oohall@gmail.com>,
+        Timothy Pearson <tpearson@raptorengineering.com>,
+        Alex Williamson <alex@shazbot.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin
+ <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org, sbhat@linux.ibm.com,
+        harshpb@linux.ibm.com
+References: <20261123102237.95860-6-nnmlinux@linux.ibm.com>
+ <20261123102237.95860-8-nnmlinux@linux.ibm.com>
+ <d9a9c743-ed90-442f-9ce2-a91d901fa081@linux.ibm.com>
+ <3d1493e0-6586-44f9-81b0-d1a800df90ee@linux.ibm.com>
+Content-Language: en-US
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+In-Reply-To: <3d1493e0-6586-44f9-81b0-d1a800df90ee@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b223430 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=A1FhPXyyCZjK2r4nyNgA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=O8hF6Hzn-FEA:10
+X-Proofpoint-ORIG-GUID: wvM0fvz14PpI2eq-0r3Czpx-BRqgTSag
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyNSBTYWx0ZWRfX2S5uZLWVhnac
+ FaBE6Eu9CytQXm9FFIz9I+RZMyym96bQNhp19gwDzQadQGDpCAYUabvnrL3mETDD3l7jMfZ5g11
+ rTInxDbybXLBWdeTDrX6v0NIkuXsFrw=
+X-Proofpoint-GUID: u6XJp5sS6Sz4VTUbT0z_8BbHuxKIkXSJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyNSBTYWx0ZWRfXwm1eCcJlD9lk
+ e+jTaoElY9FT64fuTHjOd3UMJHcNwI305+95z8AQpeaRgNaPnnGI6wnYzQmwmRU9qH2QI0rKyyI
+ hwNaYxz75Kd3pWqZeABlpVAS/QA8eVYacxjWnu7LxS3nqfH+tZpvsaxVwN0MiI+HPu28+jKgla4
+ akjx5y1ef+Z+drsxfe1edP3ZaTcmYy7R5by/G0E0+89lTGFlysZ2J+/Tyocn56/R8cL25rOWWTs
+ bdhXHJarthdq0IddnP86AIRqxfe51CinTpUukc+soUN0QSwY9gtx3rvuVPoqjz/pYwIZH364uD8
+ wVRx9Qf48796sygktKCjxbEZ/zfLoIPY3DnjmAjef7nCTLxa6xJtQJJtxGsXQ3EH1/EL6kV8tP7
+ xz0rkBbiPjoqyJHGdKN2lOCAQjwN/ljCWsR5pkJBT01bYehcAMtHd/YYgAGaEfLA44MVUJ/F8l+
+ +mn9rNQ9UCpxyLL/LLA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160025
 
+Hi Sourabh,
 
---me2s4zkt5yqhwdvr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Thanks for the review.
 
-On Tue, Dec 15, 2026 at 03:00:52PM -0500, Jan Kara wrote:
-> > Add the NON_EXTENT reason and report the missing counters in the fast
-> > commit statistics tracepoint. Extend KUnit coverage for directory
-> > formats, create-only updates, whiteouts and ineligible TID tracking.
+On 16/12/26 10:42 AM, Sourabh Jain wrote:
+> Hello Narayana,
 > 
-> Adding tests is good but:
-> 1) The functionality that's easy to test from shell / with xfs_io etc.
-> should go to fstests.
+> On 15/12/26 20:19, Sourabh Jain wrote:
+>>
+>>
+>> On 23/11/26 15:52, Narayana Murty N wrote:
+>>> pseries_eeh_err_inject() only emulates MMIO errors in software and
+>>> ignores the address and mask.  Use the PAPR RTAS services
+>>> ibm,open-errinjct, ibm,errinjct and ibm,close-errinjct instead, so the
+>>> platform raises the error for a given IOA bus address.
+>>>
+>>> EEH_ERR_TYPE_32 and EEH_ERR_TYPE_64 select the ioa-bus-error and
+>>> ioa-bus-error-64 classes and the matching parameter buffer layout.  The
+>>> class token is read from the "ibm,errinjct-tokens" property of /rtas; if
+>>> the class is not advertised the request fails with -EOPNOTSUPP. The
+>>> buffer comes from the RTAS work area allocator, and the session is 
+>>> closed
+>>> on every exit path after a successful open.  A mutex serializes sessions
+>>> started through this backend.  Statuses specific to these services, such
+>>> as "already open", are mapped to errno locally; rtas_error_rc() is
+>>> unchanged.
+>>>
+>>> For memory and I/O load/store functions the address must be a PCI bus
+>>> address within an assigned standard BAR (BAR0-BAR5) of the matching 
+>>> type,
+>>> memory or I/O, of a device in the PE.  pci_lock_rescan_remove() protects
+>>> the PE device list walk and snapshots the PE address and BUID before
+>>> releasing the lock and opening the RTAS session.  Config-space and DMA
+>>> functions, and requests with address and mask both zero, are not 
+>>> checked.
+>>> The mask is passed to firmware unchanged.
+>>>
+>>> Remove eeh_pe_inject_mmio_error().  eeh_break_device() is now used 
+>>> only by
+>>> debugfs, so build it only with CONFIG_DEBUG_FS.
+>> [...]
+>>> Firmware without the ERRINJCT services or class token no longer gets the
+>>> software-emulated injection; the request fails with -ENODEV or
+>>> -EOPNOTSUPP.
+>>>
+>>> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+>>> ---
+>>>   arch/powerpc/include/asm/eeh.h               |  26 +-
+>>>   arch/powerpc/kernel/eeh.c                    |  10 +-
+>>>   arch/powerpc/platforms/pseries/eeh_pseries.c | 334 +++++++++++++++++--
+>>>   3 files changed, 338 insertions(+), 32 deletions(-)
+>>>
+>>> diff --git a/arch/powerpc/include/asm/eeh.h b/arch/powerpc/include/ 
+>>> asm/eeh.h
+>>> index b7ebb4ac2c71..f7743dcf75a4 100644
+>>> --- a/arch/powerpc/include/asm/eeh.h
+>>> +++ b/arch/powerpc/include/asm/eeh.h
+>>> @@ -9,6 +9,7 @@
+>>>   #ifdef __KERNEL__
+>>>     #include <linux/init.h>
+>>> +#include <linux/ioport.h>
+>>>   #include <linux/list.h>
+>>>   #include <linux/string.h>
+>>>   #include <linux/time.h>
+>>> @@ -310,7 +311,30 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, 
+>>> bool include_passed);
+>>>   int eeh_pe_configure(struct eeh_pe *pe);
+>>>   int eeh_pe_inject_err(struct eeh_pe *pe, int type, int func,
+>>>                 unsigned long addr, unsigned long mask);
+>>> -int eeh_pe_inject_mmio_error(struct pci_dev *pdev);
+>>> +
+>>> +/*
+>>> + * Return the resource type (IORESOURCE_MEM or IORESOURCE_IO) of the 
+>>> BAR that
+>>> + * error function @func addresses, or 0 if it does not take a BAR 
+>>> address.
+>>> + * Config-space functions take a config register offset and DMA 
+>>> functions
+>>> + * take a DMA address.
+>>> + */
+>>> +static inline unsigned long eeh_err_func_to_res_type(int func)
+>>> +{
+>>> +    switch (func) {
+>>> +    case EEH_ERR_FUNC_LD_MEM_ADDR:
+>>> +    case EEH_ERR_FUNC_LD_MEM_DATA:
+>>> +    case EEH_ERR_FUNC_ST_MEM_ADDR:
+>>> +    case EEH_ERR_FUNC_ST_MEM_DATA:
+>>> +        return IORESOURCE_MEM;
+>>> +    case EEH_ERR_FUNC_LD_IO_ADDR:
+>>> +    case EEH_ERR_FUNC_LD_IO_DATA:
+>>> +    case EEH_ERR_FUNC_ST_IO_ADDR:
+>>> +    case EEH_ERR_FUNC_ST_IO_DATA:
+>>> +        return IORESOURCE_IO;
+>>> +    default:
+>>> +        return 0;
+>>> +    }
+>>> +}
+>> [...]
+>>>     /**
+>>>    * EEH_POSSIBLE_ERROR() -- test for possible MMIO failure.
+>>> diff --git a/arch/powerpc/kernel/eeh.c b/arch/powerpc/kernel/eeh.c
+>>> index 2d7898ef6b8c..d4c018849787 100644
+>>> --- a/arch/powerpc/kernel/eeh.c
+>>> +++ b/arch/powerpc/kernel/eeh.c
+>>> @@ -1571,6 +1571,8 @@ static int proc_eeh_show(struct seq_file *m, 
+>>> void *v)
+>>>   }
+>>>   #endif /* CONFIG_PROC_FS */
+>>>   +#ifdef CONFIG_DEBUG_FS
+>>> +
+>>>   static int eeh_break_device(struct pci_dev *pdev)
+>>>   {
+>>>       struct resource *bar = NULL;
+>>> @@ -1664,14 +1666,6 @@ static int eeh_break_device(struct pci_dev *pdev)
+>>>       return 0;
+>>>   }
+>>>   -int eeh_pe_inject_mmio_error(struct pci_dev *pdev)
+>>> -{
+>>> -    return eeh_break_device(pdev);
+>>> -}
+>>> -
+>>> -#ifdef CONFIG_DEBUG_FS
+>>> -
+>>> -
+>>>   static struct pci_dev *eeh_debug_lookup_pdev(struct file *filp,
+>>>                            const char __user *user_buf,
+>>>                            size_t count, loff_t *ppos)
+>>> diff --git a/arch/powerpc/platforms/pseries/eeh_pseries.c b/arch/ 
+>>> powerpc/platforms/pseries/eeh_pseries.c
+>>> index b12ef382fec7..c8466017d1e4 100644
+>>> --- a/arch/powerpc/platforms/pseries/eeh_pseries.c
+>>> +++ b/arch/powerpc/platforms/pseries/eeh_pseries.c
+>>> @@ -17,13 +17,17 @@
+>>>   #include <linux/export.h>
+>>>   #include <linux/init.h>
+>>>   #include <linux/list.h>
+>>> +#include <linux/mutex.h>
+>>>   #include <linux/of.h>
+>>>   #include <linux/pci.h>
+>>>   #include <linux/proc_fs.h>
+>>>   #include <linux/rbtree.h>
+>>>   #include <linux/sched.h>
+>>>   #include <linux/seq_file.h>
+>>> +#include <linux/sizes.h>
+>>>   #include <linux/spinlock.h>
+>> [...]
+>>> +#include <linux/string.h>
+>>> +#include <linux/unaligned.h>
+>>>   #include <linux/crash_dump.h>
+>>>     #include <asm/eeh.h>
+>>> @@ -32,6 +36,7 @@
+>>>   #include <asm/machdep.h>
+>>>   #include <asm/ppc-pci.h>
+>>>   #include <asm/rtas.h>
+>>> +#include <asm/rtas-work-area.h>
+>>>     /* RTAS tokens */
+>>>   static int ibm_set_eeh_option;
+>>> @@ -786,41 +791,324 @@ static int pseries_notify_resume(struct 
+>>> eeh_dev *edev)
+>>>   }
+>>>   #endif
+>>>   +/* Size of the ibm,errinjct work buffer */
+>>> +#define RTAS_ERRINJCT_BUF_SIZE            SZ_1K
+>>> +
+>>> +/*
+>>> + * Look up the ibm,errinjct class token for a generic EEH error type 
+>>> in the
+>>> + * "ibm,errinjct-tokens" property of the /rtas node.  The property is a
+>>> + * packed list of (NUL-terminated class name, big-endian 32-bit token)
+>>> + * entries, so tokens are not necessarily aligned.
+>>> + *
+>>> + * rtas.dev holds a reference on the /rtas node for the life of the 
+>>> system,
+>>> + * so none is taken here.
+>>> + *
+>>> + * Return: 0 and *@token set on success, -EINVAL for an unsupported 
+>>> @type,
+>>> + * -EOPNOTSUPP if fixrmware does not advertise the class, -EIO if the
+>>> + * property is malformed.
+>>> + */
+>>> +static int pseries_eeh_get_errinjct_token(int type, u32 *token)
+>>
+>> Should we use rtas_token() instead?
 > 
-> 2) Tests should be a separate commit not to clutter this patch with kernel
-> functional changes.
+> Is there a specific reason for reading the token from the device tree 
+> instead of
+> using rtas_function_token()?
+> 
+Yes. The token being looked up here is an error injection class
+token, not an RTAS function token.
+
+The "ioa-bus-error" and "ioa-bus-error-64" class tokens are
+advertised as packed name/token pairs in the "ibm,errinjct-tokens"
+property of the /rtas node, rather than as individual RTAS
+function properties.
+
+Neither rtas_token() nor rtas_function_token() provides a lookup
+for these class tokens.
+
+The function tokens for ibm,open-errinjct, ibm,errinjct and
+ibm,close-errinjct are already obtained using
+rtas_function_token() in pseries_eeh_err_inject().
+
+Hence, the separate helper is needed for the class-token lookup.
+>>
+>>> +{
+>>> +    const char *name, *p;
+>>> +    size_t namelen, remaining;
+>>> +    int len;
+>>> +
+>>> +    switch (type) {
+>>> +    case EEH_ERR_TYPE_32:
+>>> +        name = "ioa-bus-error";
+>>> +        break;
+>>> +    case EEH_ERR_TYPE_64:
+>>> +        name = "ioa-bus-error-64";
+>>> +        break;
+>>> +    default:
+>>> +        return -EINVAL;
+>>> +    }
+>>> +
+>>> +    p = of_get_property(rtas.dev, "ibm,errinjct-tokens", &len);
+>>> +    if (!p)
+>>> +        return -EOPNOTSUPP;
+>>> +
+>>> +    for (remaining = len; remaining; ) {
+>>> +        namelen = strnlen(p, remaining);
+>>> +
+>>> +        /* Need the NUL terminator and a whole token after it. */
+>>> +        if (namelen == remaining ||
+>>> +            remaining - namelen - 1 < sizeof(u32)) {
+>>> +            pr_warn_once("EEH: malformed ibm,errinjct-tokens\n");
+>>> +            return -EIO;
+>>> +        }
+>>> +
+>>> +        if (!strcmp(p, name)) {
+>>> +            *token = get_unaligned_be32(p + namelen + 1);
+>>> +            return 0;
+>>> +        }
+>>> +
+>>> +        namelen += 1 + sizeof(u32);
+>>> +        p += namelen;
+>>> +        remaining -= namelen;
+>>> +    }
+>>> +
+>>> +    return -EOPNOTSUPP;
+>>> +}
+>> [...]
+>>> +
+>>> +/*
+>>> + * Return true if @addr, a PCI bus address, lies within an assigned, 
+>>> enabled
+>>> + * standard BAR (BAR0-BAR5) of @pdev whose resource type is @res_type.
+>>> + * Expansion ROM, SR-IOV resources and bridge windows are not 
+>>> supported.
+>>> + *
+>>> + * On pseries, unassigned BARs are zero-based and flagged 
+>>> IORESOURCE_UNSET,
+>>> + * so they would otherwise translate to a bus range starting at zero.
+>>> + */
+>>> +static bool addr_in_pdev_bars(struct pci_dev *pdev, unsigned long 
+>>> res_type,
+>>> +                  unsigned long addr)
+>>> +{
+>>> +    struct pci_bus_region region;
+>>> +    struct resource *res;
+>>> +    resource_size_t len;
+>>> +    int bar;
+>>> +
+>>> +    for (bar = 0; bar < PCI_STD_NUM_BARS; bar++) {
+>>> +        res = &pdev->resource[bar];
+>>> +
+>>> +        if (resource_type(res) != res_type)
+>>> +            continue;
+>>> +
+>>> +        if (res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED))
+>>> +            continue;
+>>> +
+>>> +        len = pci_resource_len(pdev, bar);
+>>> +        if (!len)
+>>> +            continue;
+>>
+>>
+>> IIRC you mentioned pcibios_resource_to_bus() is not needed in v6 and 
+>> region.start and region.end is good enough. So I would recommend the 
+>> below check to be something like:
+>> if (in_range(addr, region.start, resource_size(region)))
+>>     return true;
+>>
+
+>>
+>> - Sourabh Jain
+>>
+>>> +
+>>> +        pcibios_resource_to_bus(pdev->bus, &region, res);
+>>> +        if (addr >= region.start && addr - region.start < len)
+>>> +            return true;
+>>> +    }
+>>> +
+>>> +    return false;
+>>> +}
+>>> +
+>>> +/*
+>>> + * Check that @addr, a PCI bus address, lies within a standard BAR 
+>>> of type
+>>> + * @res_type of a device in @pe. Must be called with 
+>>> pci_lock_rescan_remove()
+>>> + * held to protect PE device list traversal and PCI resource 
+>>> consistency.
+>>> + */
+>>> +static int validate_addr_in_pe(struct eeh_pe *pe, unsigned long 
+>>> res_type,
+>>> +                   unsigned long addr)
+>>> +{
+>>> +    struct eeh_dev *edev, *tmp;
+>>> +    struct pci_dev *pdev;
+>>> +
+>>> +    eeh_pe_for_each_dev(pe, edev, tmp) {
+>>> +        pdev = eeh_dev_to_pci_dev(edev);
+>>> +        if (pdev && addr_in_pdev_bars(pdev, res_type, addr))
+>>> +            return 0;
+>>> +    }
+>>> +
+>>> +    pr_debug("EEH: addr 0x%lx is not within any matching BAR of the 
+>>> PE\n",
+>>> +         addr);
+>>> +    return -EINVAL;
+>>> +}
+>>> +
+>>> +/*
+>>> + * Fill the ibm,errinjct work buffer.  The layout depends on the 
+>>> generic EEH
+>>> + * error type, not on the firmware class token.  @addr is a PCI bus 
+>>> address
+>>> + * and @mask is passed to firmware unchanged.  Word layouts are 
+>>> defined by
+>>> + * PAPR for ioa-bus-error and ioa-bus-error-64.
+>>> + */
+>>> +static void prepare_errinjct_buffer(void *buf, u32 pe_addr, u64 
+>>> buid, int type,
+>>> +                    int func, unsigned long addr,
+>>> +                    unsigned long mask)
+>>> +{
+>>> +    __be64 *buf64 = buf;
+>>> +    __be32 *buf32 = buf;
+>>> +
+>>> +    memset(buf, 0, RTAS_ERRINJCT_BUF_SIZE);
+>>> +
+>>> +    switch (type) {
+>>> +    case EEH_ERR_TYPE_32:
+>>> +        buf32[0] = cpu_to_be32((u32)addr);
+>>> +        buf32[1] = cpu_to_be32((u32)mask);
+>>> +        buf32[2] = cpu_to_be32(pe_addr);
+>>> +        buf32[3] = cpu_to_be32(BUID_HI(buid));
+>>> +        buf32[4] = cpu_to_be32(BUID_LO(buid));
+>>> +        buf32[5] = cpu_to_be32(func);
+>>> +        break;
+>>> +    case EEH_ERR_TYPE_64:
+>>> +        buf64[0] = cpu_to_be64(addr);
+>>> +        buf64[1] = cpu_to_be64(mask);
+>>> +        buf32[4] = cpu_to_be32(pe_addr);
+>>> +        buf32[5] = cpu_to_be32(BUID_HI(buid));
+>>> +        buf32[6] = cpu_to_be32(BUID_LO(buid));
+>>> +        buf32[7] = cpu_to_be32(func);
+>>> +        break;
+>>> +    }
+>>> +
+>>> +    pr_debug("EEH: errinjct buffer: type=%d func=%d addr=0x%lx 
+>>> mask=0x%lx\n",
+>>> +         type, func, addr, mask);
+>>> +}
+>>> +
+>>> +/*
+>>> + * PAPR allows only one open ERRINJCT session: while one is open,
+>>> + * ibm,open-errinjct returns -4 ("already open") to any other 
+>>> caller.  Hold
+>>> + * this mutex across open/inject/close so concurrent requests 
+>>> through this
+>>> + * backend run one after another instead of failing.  It does not 
+>>> exclude
+>>> + * direct sys_rtas() users of the same facility, who still get the 
+>>> firmware
+>>> + * status.
+>>> + */
+>>> +static DEFINE_MUTEX(errinjct_mutex);
+>>> +
+>>> +/*
+>>> + * Map an ibm,{open,errinjct,close}-errinjct status to an errno. 
+>>> rtas_error_rc()
+>>> + * does not know the statuses specific to these services, so the 
+>>> mapping is
+>>> + * local.  A -1 may be a firmware hardware error or a kernel 
+>>> lockdown denial,
+>>> + * which rtas_call() does not distinguish, so it is reported as -EIO.
+>>> + */
+>>> +static int pseries_errinjct_errno(const char *op, int rc, bool is_open)
+>>> +{
+>>> +    pr_debug("EEH: %s failed: status=%d\n", op, rc);
+>>> +
+>>> +    switch (rc) {
+>>> +    case RTAS_HARDWARE_ERROR:
+>>> +        return -EIO;
+>>> +    case RTAS_INVALID_PARAMETER:
+>>> +        return -EINVAL;
+>>> +    case -4:
+>>> +        /* open: already open; others: not the opener, or not open */
+>>> +        return is_open ? -EBUSY : -EIO;
+>>> +    case -5:
+>>> +        /* open: PCI error injection is not available */
+>>> +        if (is_open)
+>>> +            return -EOPNOTSUPP;
+>>> +        fallthrough;
+>>> +    default:
+>>> +        pr_warn_ratelimited("EEH: %s failed: unexpected status %d\n",
+>>> +                    op, rc);
+>>> +        return -ERANGE;
+>>> +    }
+>>> +}
+>>> +
+>>>   /**
+>>>    * pseries_eeh_err_inject - Inject specified error to the indicated PE
+>>>    * @pe: the indicated PE
+>>> - * @type: error type
+>>> - * @func: specific error type
+>>> - * @addr: address
+>>> - * @mask: address mask
+>>> - * The routine is called to inject specified error, which is
+>>> - * determined by @type and @func, to the indicated PE
+>>> + * @type: generic EEH error type (EEH_ERR_TYPE_32 or EEH_ERR_TYPE_64)
+>>> + * @func: error function (EEH_ERR_FUNC_*)
+>>> + * @addr: address; its meaning depends on @func
+>>> + * @mask: address mask, passed to firmware unchanged
+>>> + *
+>>> + * Inject the error using the RTAS ibm,open-errinjct, ibm,errinjct and
+>>> + * ibm,close-errinjct sequence, with the ibm,errinjct class token 
+>>> taken from
+>>> + * the "ibm,errinjct-tokens" property.
+>>> + *
+>>> + * For memory and I/O load/store functions @addr is a PCI bus 
+>>> address within
+>>> + * a standard BAR (BAR0-BAR5) of the matching resource type (memory 
+>>> or I/O)
+>>> + * of a device in the PE; otherwise -EINVAL is returned. Expansion ROM,
+>>> + * SR-IOV resources and bridge windows are not supported. This 
+>>> includes @addr
+>>> + * of zero with a non-zero @mask. Config-space and DMA functions 
+>>> pass @addr
+>>> + * through unchanged. A request with @addr and @mask both zero 
+>>> carries no
+>>> + * address and is passed through. EEH_ERR_TYPE_32 uses 32-bit 
+>>> address and
+>>> + * mask words and EEH_ERR_TYPE_64 uses 64-bit ones.
+>>> + *
+>>> + * pci_lock_rescan_remove() is held while validating device BARs and
+>>> + * snapshotting PE configuration parameters, but is released before
+>>> + * acquiring errinjct_mutex and entering RTAS to avoid holding the 
+>>> global
+>>> + * rescan/remove lock across firmware latency.
+>>> + *
+>>> + * Return: 0 on success, negative errno on failure.
+>>>    */
+>>>   static int pseries_eeh_err_inject(struct eeh_pe *pe, int type, int 
+>>> func,
+>>>                     unsigned long addr, unsigned long mask)
+>>>   {
+>>> -    struct    eeh_dev    *pdev;
+>>> +    int open_token, errinjct_token, close_token;
+>>> +    struct rtas_work_area *area;
+>>> +    unsigned long res_type;
+>>> +    int session_token;
+>>> +    u32 class_token;
+>>> +    u32 pe_addr;
+>>> +    u64 buid;
+>>> +    int close_rc;
+>>> +    int rc;
+>>>   -    /* Check on PCI error type */
+>>> -    if (type != EEH_ERR_TYPE_32 && type != EEH_ERR_TYPE_64)
+>>> +    if (!pe || !pe->phb)
+>>>           return -EINVAL; 
+> [...]
+>>>   -    switch (func) {
+>>> -    case EEH_ERR_FUNC_LD_MEM_ADDR:
+>>> -    case EEH_ERR_FUNC_LD_MEM_DATA:
+>>> -    case EEH_ERR_FUNC_ST_MEM_ADDR:
+>>> -    case EEH_ERR_FUNC_ST_MEM_DATA:
+>>> -        /* injects a MMIO error for all pdev's belonging to PE */
+>>> -        pci_lock_rescan_remove();
+>>> -        list_for_each_entry(pdev, &pe->edevs, entry)
+>>> -            eeh_pe_inject_mmio_error(pdev->pdev);
+>>> -        pci_unlock_rescan_remove();
+>>> -        break;
+>>> -    default:
+>>> -        return -ERANGE;
+>>> +    if (func < EEH_ERR_FUNC_MIN || func > EEH_ERR_FUNC_MAX)
+>>> +        return -EINVAL;
+>>> +
+>>> +    rc = pseries_eeh_get_errinjct_token(type, &class_token);
+>>> +    if (rc)
+>>> +        return rc;
+>>> +
+>>> +    /* The 32-bit buffer format carries 32-bit address and mask 
+>>> words. */
+>>> +    if (type == EEH_ERR_TYPE_32 &&
+>>> +        (upper_32_bits(addr) || upper_32_bits(mask)))
+>>> +        return -EINVAL;
+>>> +
+>>> +    res_type = eeh_err_func_to_res_type(func);
+>>> +
+>>> +    pci_lock_rescan_remove();
+>>> +    if (res_type && (addr || mask)) {
+>>> +        rc = validate_addr_in_pe(pe, res_type, addr);
+>>> +        if (rc) {
+>>> +            pci_unlock_rescan_remove();
+>>> +            return rc;
+>>> +        }
+>>>       }
+>>>   -    return 0;
+>>> +    pe_addr = pe->addr;
+>>> +    buid = pe->phb->buid;
+>>> +    pci_unlock_rescan_remove();
+>>> +
+>>> +    open_token = rtas_function_token(RTAS_FN_IBM_OPEN_ERRINJCT);
+>>> +    errinjct_token = rtas_function_token(RTAS_FN_IBM_ERRINJCT);
+>>> +    close_token = rtas_function_token(RTAS_FN_IBM_CLOSE_ERRINJCT);
+>>> +
+>>> +    if (open_token == RTAS_UNKNOWN_SERVICE ||
+>>> +        errinjct_token == RTAS_UNKNOWN_SERVICE ||
+>>> +        close_token == RTAS_UNKNOWN_SERVICE)
+>>> +        return -ENODEV;
+>>> +
+>>> +    mutex_lock(&errinjct_mutex);
+> 
+> Instead of defining a new lock for errinjct, could we use the
+> rtas_function lock mechanism? Pointing the .lock of open-errinjct,
+> errinjct and close-errinjct at one shared mutex would serialize them.
+> 
+> Using the rtas_function lock keeps serialization in one place (the table),
+> so sys_rtas and in-kernel callers share the same lock automatically, with
+> no separate lock. It also protects an in-kernel errinject sequence from
+> interleaving with sys_rtas calls from userspace.
+> 
+> Refer to the commit below for more details on per-RTAS-function locking:
+> adf7a019e5f8 ("powerpc/rtas: Facilitate high-level call sequences")
+> 
+As discussed in v6 [2][3], the intention of errinjct_mutex is to
+serialize the complete open/inject/close sequence, since PAPR
+allows only one ERRINJCT session to be open at a time.
+
+Using the existing per-RTAS-function locking mechanism makes
+sense here. We can use a shared mutex for all three RTAS
+functions and explicitly hold it across the complete sequence
+in pseries_eeh_err_inject().
+
+This would also prevent individual sys_rtas() calls from
+interleaving with an active in-kernel error injection sequence.
+
+One thing to note is that sys_rtas() acquires and releases the
+function mutex for each individual call. Therefore, a userspace
+ERRINJCT session opened before the kernel acquires the mutex
+can still cause the kernel's ibm,open-errinjct call to return -4.
+
+So the existing -4 handling in pseries_errinjct_errno() is
+still required, as discussed in [3].
+
+I'll adopt the shared RTAS mutex in v8, retaining the existing
+session scope and firmware error handling.
+
+[2] 
+https://lore.kernel.org/all/55a6ca4a-d58e-4203-a806-c6eac3849aeb@linux.ibm.com/
+
+[3] 
+https://lore.kernel.org/all/7a841990-f4f5-44f9-b49b-30183a85368d@linux.ibm.com/
+
+Thanks,
+Narayana Murty.
+
+> - Sourabh Jain
+> 
+>>> +
+>>> +    do {
+>>> +        rc = rtas_call(open_token, 0, 2, &session_token);
+>>> +    } while (rtas_busy_delay(rc));
+>>> +
+>>> +    if (rc) {
+>>> +        rc = pseries_errinjct_errno("ibm,open-errinjct", rc, true);
+>>> +        goto out_unlock;
+>>> +    }
+>>> +
+>>> +    /* ibm,errinjct takes the physical address of a 1KB work buffer. */
+>>> +    area = rtas_work_area_alloc(RTAS_ERRINJCT_BUF_SIZE);
+>>> +    prepare_errinjct_buffer(rtas_work_area_raw_buf(area), pe_addr, 
+>>> buid,
+>>> +                type, func, addr, mask);
+>>> +
+>>> +    do {
+>>> +        rc = rtas_call(errinjct_token, 3, 1, NULL, class_token,
+>>> +                   session_token, rtas_work_area_phys(area));
+>>> +    } while (rtas_busy_delay(rc));
+>>> +
+>>> +    if (rc)
+>>> +        rc = pseries_errinjct_errno("ibm,errinjct", rc, false);
+>>> +
+>>> +    rtas_work_area_free(area);
+>>> +
+>>> +    /* Always close the session; keep the injection status if it 
+>>> failed. */
+>>> +    do {
+>>> +        close_rc = rtas_call(close_token, 1, 1, NULL, session_token);
+>>> +    } while (rtas_busy_delay(close_rc));
+>>> +
+>>> +    if (close_rc) {
+>>> +        close_rc = pseries_errinjct_errno("ibm,close-errinjct",
+>>> +                          close_rc, false);
+>>> +        if (!rc)
+>>> +            rc = close_rc;
+>>> +    }
+>>> +
+>>> +out_unlock:
+>>> +    mutex_unlock(&errinjct_mutex);
+>>> +    return rc;
+>>>   }
+>>>     static struct eeh_ops pseries_eeh_ops = {
+>>
+> 
 
-So there are tradeoffs here.  KUnit tests are much faster to run that
-xfstests --- it's one of the reasons why for things which can be
-tested easily using unit tests.  Even if your LLM (with the
-appropriate agentic skills / instructions) can automatically build
-S390 kernels and run them under qemu to catch big-endian bugs, or run
-kvm-xfstests[1], it's *slow* compared to KUnit tests.  (And the AI
-Slop patches coming from security labs don't seem to care about
-correctness or verification.  Sigh...)
-
-[1] https://github.com/tytso/teds-kernel-skills/blob/main/skills/kvm-xfstests/SKILL.md
-
-It is true that the KUnit tests are are much harder to review.  The
-way I've been dealing with it is a do first pass I filter out the test
-code, using a script like mbox_filterdiff.py (see attached).  One of
-the reasons why I've been keeping the fix+test in the same patch is
-makes it easier to cherry pick or reorder patches, and it also reduces
-the sheer *number* of commits.
-
-For example, in the course of generating KUnit tests for jbd2, the
-incidental bugs found while the LLM wrote the KUnit tests, resulted 30
-bug fix commits, and then when I ran that 30 patch series against
-Sashiko, it found another 11 pre-existing issues which I also fixed
-up, for a total of 41 bug fix commits to jbd2.  So the bug fixes found
-in the course of agentically creating the KUnit test was nearly 3
-times as many as the commits for the needed to implment the KUnit
-tests.
-
-I'm still in the process of validating those bug fixes commits and
-deduping them against the patches that have come in recently, and I'll
-look at trying to split up the bug fixes themes which can go in
-separate a few patch series.  But doubling the number of patches (and
-hence e-mails to linux-ext4) isn't necessarily a feature...
-
-      	      	 	     	   	       	 - Ted
-
-
---me2s4zkt5yqhwdvr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment; filename="mbox_filterdiff.py"
-
-#!/usr/bin/env python3
-"""Filter file diffs out of Unix mbox files (e.g. `git format-patch --stdout`).
-
-Designed for first-pass code review of patch series (such as agentically
-generated patches) where you want to hide test diffs or other noisy files
-while preserving email headers, commit messages, diffstats, and mbox framing.
-"""
-
-from __future__ import annotations
-
-import argparse
-import base64
-import dataclasses
-import os
-import quopri
-import re
-import stat
-import sys
-import tempfile
-from typing import Optional, Sequence
-
-# Built-in exclude presets.
-PRESETS: dict[str, tuple[str, list[str]]] = {
-    "e2fsprogs": (
-        "e2fsprogs regression and unit tests",
-        ["tests/*", "lib/ext2fs/tst_*"],
-    ),
-    "kernel": (
-        "Linux kernel ext4/jbd2 KUnit test files",
-        ["fs/{ext4,jbd2}/*-test.c"],
-    ),
-    "kunit": (
-        "General Linux kernel KUnit test files",
-        ["*-test.c", "*_kunit.c", "*_test.c", "*-kunit.c"],
-    ),
-    "all": (
-        "Combined e2fsprogs + kernel (ext4/jbd2) test patterns",
-        ["tests/*", "lib/ext2fs/tst_*", "fs/{ext4,jbd2}/*-test.c"],
-    ),
-}
-
-PRESET_ALIASES: dict[str, str] = {
-    "linux": "kernel",
-    "ext4": "kernel",
-}
-
-GIT_PREFIX_PAIRS = {
-    ("a/", "b/"),
-    ("i/", "w/"),
-    ("c/", "w/"),
-    ("c/", "i/"),
-    ("o/", "w/"),
-}
-
-GIT_OLD_PREFIXES = ("a/", "i/", "c/", "o/")
-GIT_NEW_PREFIXES = ("b/", "w/", "i/")
-
-# Mbox envelope separator: "From <sender-or-sha> <ctime-date>"
-_MBOX_FROM_RE = re.compile(
-    r'^From (?:(?:"[^"\r\n]*"|\S+)[ \t]+|[ \t]+)'
-    r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \t]+"
-    r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \t]+"
-    r"\d{1,2}[ \t]+\d{1,2}:\d{2}(?::\d{2})?"
-    r"(?:[ \t]+[A-Za-z0-9_+-]+)?[ \t]+\d{4}"
-    r"(?:[ \t]+(?:[A-Za-z0-9_+-]+|remote from \S+))?[ \t]*\r?\n?$"
-)
-_RFC2822_HEADER_RE = re.compile(r"^([A-Za-z][A-Za-z0-9-]*):(?:[ \t]|\r?\n|$)")
-# Core email headers distinguishing genuine RFC 2822 header blocks from kernel
-# trailers like `Fixes:`, `Signed-off-by:`, `Link:`, or `Cc:`.
-_CORE_EMAIL_HEADERS = frozenset(
-    {
-        "from",
-        "subject",
-        "date",
-        "message-id",
-        "received",
-        "return-path",
-        "delivered-to",
-        "to",
-        "sender",
-        "mime-version",
-        "content-type",
-        "in-reply-to",
-        "references",
-        "resent-from",
-        "list-id",
-    }
-)
-
-# `git log -p` / `git show` commit boundary and headers.
-_GIT_LOG_COMMIT_RE = re.compile(r"^commit [0-9a-f]{40,64}(?: \(.*\))?\r?\n?$")
-_GIT_LOG_HEADER_RE = re.compile(
-    r"^(?:(?:Merge|Author|AuthorDate|Commit|CommitDate|Date|Reflog|Reflog message|gpg):"
-    r"|(?:tree |parent |author |committer |gpgsig |encoding | ))"
-)
-_GIT_LOG_CORE_HEADER_RE = re.compile(
-    r"^(?:(?:Author|Merge|Commit|Date):|(?:tree |author ))"
-)
-
-# Unified diff hunk header: @@ -old_start[,old_count] +new_start[,new_count] @@
-_UNIFIED_HUNK_RE = re.compile(
-    r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@"
-)
-
-# Combined diff hunk header: @@@ -a[,b] -c[,d] +e[,f] @@@ (3 or more '@')
-_COMBINED_HUNK_RE = re.compile(
-    r"^(@{3,}) ((?:-\d+(?:,\d+)? )+)\+(\d+)(?:,(\d+))? \1"
-)
-
-# Classic context diff hunk headers.
-_CTX_STARS_RE = re.compile(r"^\*{15}(?: .*)?\r?\n?$")
-_CTX_OLD_RANGE_RE = re.compile(r"^\*\*\* (\d+)(?:,(\d+))? \*\*\*\*\r?\n?$")
-_CTX_NEW_RANGE_RE = re.compile(r"^--- (\d+)(?:,(\d+))? ----\r?\n?$")
-
-# Git extended headers inside `diff --git` / `diff --cc` / `diff --combined`.
-_GIT_EXT_SIMPLE_RE = re.compile(
-    r"^(?:old mode \d+|new mode \d+|deleted file mode \d+(?:,\d+)*|new file mode \d+"
-    r"|similarity index \d+%|dissimilarity index \d+%"
-    r"|index [0-9a-fA-F]+\.\.[0-9a-fA-F]+(?: \d+)?"
-    r"|index [0-9a-fA-F]+(?:,[0-9a-fA-F]+)+\.\.[0-9a-fA-F]+"
-    r"|mode \d+(?:,\d+)+\.\.\d+)\r?\n?$"
-)
-_GIT_BINARY_DIFF_RE = re.compile(
-    r"^(?:Binary files|Files) .+ and .+ differ\r?\n?$"
-)
-_GIT_BINARY_PATCH_HEADER_RE = re.compile(r"^(?:literal|delta) \d+\r?\n?$")
-
-# Diffstat line patterns (git format-patch / git log --stat).
-_STAT_FILE_RE = re.compile(
-    r"^ (.+?)\s+\|\s+(?:\d+(?:\s+[+-]+)?|Bin\b.*|Unmerged\b.*)\r?\n?$"
-)
-_STAT_SUMMARY_RE = re.compile(
-    r"^ (\d+) files? changed"
-    r"(?:, \d+ insertions?\(\+\))?"
-    r"(?:, \d+ deletions?\(-\))?"
-    r"\r?\n?$"
-)
-_STAT_MODE_RE = re.compile(
-    r"^ (?:(?:create|delete) mode \d+|mode change \d+ => \d+) (.+?)\r?\n?$"
-)
-_STAT_MODE_BARE_RE = re.compile(r"^ mode change \d+ => \d+\r?\n?$")
-_STAT_RENAME_COPY_RE = re.compile(
-    r"^ (?:rename|copy|rewrite) (.+) \(\d+%\)\r?\n?$"
-)
-
-MAX_BRACE_EXPANSIONS = 10000
-
-
-def _split_lines_lf(text: str) -> list[str]:
-    """Split text strictly on '\\n', preserving '\\r\\n', bare '\\r', '\\x0c', etc."""
-    if not text:
-        return []
-    parts = text.split("\n")
-    lines = [p + "\n" for p in parts[:-1]]
-    if parts[-1]:
-        lines.append(parts[-1])
-    return lines
-
-
-def _strip_eol(line: str) -> str:
-    """Strip a single trailing '\\r\\n' or '\\n' without touching bare '\\r'."""
-    if line.endswith("\r\n"):
-        return line[:-2]
-    if line.endswith("\n"):
-        return line[:-1]
-    return line
-
-
-# ---------------------------------------------------------------------------
-# Pattern expansion & matching
-# ---------------------------------------------------------------------------
-
-
-def expand_braces(pattern: str, max_results: int = MAX_BRACE_EXPANSIONS) -> list[str]:
-    """Expand bash-style {a,b} brace expressions (including nested braces).
-
-    Braces without a top-level comma (e.g. `{foo}`) or unmatched braces are
-    left literal. Backslash escapes `\\{`, `\\}`, `\\,` are respected.
-    """
-    results = _expand_braces_inner(pattern, max_results)
-    # Unescape brace-specific escapes while leaving other backslashes intact.
-    return results
-
-
-def _find_matching_brace(s: str, start: int) -> tuple[int, list[str]]:
-    """Given s[start] == '{', find matching '}' and top-level comma parts.
-
-    Returns (-1, []) if unmatched or if there is no top-level comma.
-    """
-    depth = 0
-    parts: list[str] = []
-    cur: list[str] = []
-    i = start + 1
-    n = len(s)
-    while i < n:
-        ch = s[i]
-        if ch == "\\" and i + 1 < n:
-            cur.append(ch)
-            cur.append(s[i + 1])
-            i += 2
-            continue
-        if ch == "{":
-            depth += 1
-            cur.append(ch)
-        elif ch == "}":
-            if depth == 0:
-                parts.append("".join(cur))
-                if len(parts) < 2:
-                    return -1, []
-                return i, parts
-            depth -= 1
-            cur.append(ch)
-        elif ch == "," and depth == 0:
-            parts.append("".join(cur))
-            cur = []
-        else:
-            cur.append(ch)
-        i += 1
-    return -1, []
-
-
-def _expand_braces_inner(s: str, max_results: int) -> list[str]:
-    i = 0
-    n = len(s)
-    prefix: list[str] = []
-    while i < n:
-        ch = s[i]
-        if ch == "\\" and i + 1 < n:
-            if s[i + 1] in "{},":
-                prefix.append(s[i + 1])
-            else:
-                prefix.append(ch)
-                prefix.append(s[i + 1])
-            i += 2
-            continue
-        if ch == "{":
-            end, parts = _find_matching_brace(s, i)
-            if end != -1:
-                pre = "".join(prefix)
-                suffixes = _expand_braces_inner(s[end + 1 :], max_results)
-                out: list[str] = []
-                for part in parts:
-                    expanded_parts = _expand_braces_inner(part, max_results)
-                    for ep in expanded_parts:
-                        for suf in suffixes:
-                            out.append(pre + ep + suf)
-                            if len(out) > max_results:
-                                raise ValueError(
-                                    f"Brace expansion exceeded {max_results} "
-                                    f"patterns for: {s!r}"
-                                )
-                return out
-        prefix.append(ch)
-        i += 1
-    return ["".join(prefix)]
-
-
-def glob_to_regex(pattern: str, ignore_case: bool = False) -> re.Pattern[str]:
-    """Compile a shell/git-style glob pattern to a full-string regex.
-
-    Semantics:
-    - `*` matches any sequence of characters including `/` (matching `fnmatch`
-      and git pathspec behavior, so `tests/*` matches `tests/f_foo/script`).
-    - `**/` matches zero or more directory segments (`(?:.*/)?`).
-    - Trailing `/` (e.g. `tests/`) is treated as `tests/*`.
-    - `?` matches any single character.
-    - `[...]` character classes support leading `!` or `^` for negation.
-    """
-    pat = pattern
-    while pat.startswith("./"):
-        pat = pat[2:]
-    if pat.endswith("/") and pat != "/":
-        pat = pat + "*"
-
-    out: list[str] = [r"\A"]
-    i = 0
-    n = len(pat)
-    while i < n:
-        ch = pat[i]
-        if ch == "\\" and i + 1 < n:
-            out.append(re.escape(pat[i + 1]))
-            i += 2
-            continue
-        if ch == "*":
-            if i + 1 < n and pat[i + 1] == "*":
-                # Collapse consecutive '*'
-                j = i + 2
-                while j < n and pat[j] == "*":
-                    j += 1
-                at_seg_start = i == 0 or pat[i - 1] == "/"
-                if at_seg_start and j < n and pat[j] == "/":
-                    out.append("(?:.*/)?")
-                    i = j + 1
-                else:
-                    out.append(".*")
-                    i = j
-            else:
-                out.append(".*")
-                i += 1
-        elif ch == "?":
-            out.append(".")
-            i += 1
-        elif ch == "[":
-            j = i + 1
-            if j < n and pat[j] in ("!", "^"):
-                j += 1
-            if j < n and pat[j] == "]":
-                j += 1
-            while j < n and pat[j] != "]":
-                j += 1
-            if j >= n:
-                out.append(r"\[")
-                i += 1
-            else:
-                stuff = pat[i + 1 : j]
-                neg = False
-                if stuff and stuff[0] in ("!", "^"):
-                    neg = True
-                    stuff = stuff[1:]
-                # Escape backslashes, '[', and set-op chars inside character class
-                stuff = stuff.replace("\\", r"\\")
-                stuff = re.sub(r"([\[&~|])", r"\\\1", stuff)
-                if neg:
-                    out.append(f"[^{stuff}]")
-                else:
-                    out.append(f"[{stuff}]")
-                i = j + 1
-        else:
-            out.append(re.escape(ch))
-            i += 1
-
-    out.append(r"\Z")
-    flags = re.DOTALL | (re.IGNORECASE if ignore_case else 0)
-    return re.compile("".join(out), flags)
-
-
-class PathMatcher:
-    """Evaluates include/exclude/keep/invert rules against file diff paths."""
-
-    def __init__(
-        self,
-        excludes: Sequence[str] = (),
-        includes: Sequence[str] = (),
-        keeps: Sequence[str] = (),
-        *,
-        use_regex: bool = False,
-        ignore_case: bool = False,
-        invert: bool = False,
-    ) -> None:
-        self.invert = invert
-        self.exclude_res = self._compile_list(excludes, use_regex, ignore_case)
-        self.include_res = self._compile_list(includes, use_regex, ignore_case)
-        self.keep_res = self._compile_list(keeps, use_regex, ignore_case)
-
-    @staticmethod
-    def _compile_list(
-        patterns: Sequence[str], use_regex: bool, ignore_case: bool
-    ) -> list[re.Pattern[str]]:
-        compiled: list[re.Pattern[str]] = []
-        flags = re.IGNORECASE if ignore_case else 0
-        for pat in patterns:
-            if use_regex:
-                compiled.append(re.compile(pat, flags))
-            else:
-                for expanded in expand_braces(pat):
-                    compiled.append(glob_to_regex(expanded, ignore_case=ignore_case))
-        return compiled
-
-    def _matches_any(self, path: str, regexes: Sequence[re.Pattern[str]]) -> bool:
-        return any(rx.search(path) is not None for rx in regexes)
-
-    def path_kept(self, path: str) -> bool:
-        """Whether a single normalized path passes the base (uninverted) filter."""
-        if self.keep_res and self._matches_any(path, self.keep_res):
-            return True
-        if self.include_res and not self._matches_any(path, self.include_res):
-            return False
-        if self.exclude_res and self._matches_any(path, self.exclude_res):
-            return False
-        return True
-
-    def diff_kept(self, paths: Sequence[str]) -> bool:
-        """Whether a file diff touching `paths` should be kept.
-
-        A diff touching multiple non-null paths (e.g. a rename from a non-test
-        file to a test file) is kept by the base filter if ANY of its paths is
-        kept, so non-test changes are never silently hidden. `--invert` flips
-        the final per-diff decision so normal and inverted passes form an exact
-        partition of all file diffs.
-        """
-        if not paths:
-            base = True
-        else:
-            base = any(self.path_kept(p) for p in paths)
-        return (not base) if self.invert else base
-
-
-# ---------------------------------------------------------------------------
-# Path unquoting & prefix normalization
-# ---------------------------------------------------------------------------
-
-
-_C_ESCAPES = {
-    "a": b"\a",
-    "b": b"\b",
-    "f": b"\f",
-    "n": b"\n",
-    "r": b"\r",
-    "t": b"\t",
-    "v": b"\v",
-    "\\": b"\\",
-    '"': b'"',
-}
-
-
-def unquote_git_path(raw: str) -> str:
-    """Unquote a C-style quoted git path, or return `raw` unchanged."""
-    if len(raw) < 2 or not (raw.startswith('"') and raw.endswith('"')):
-        return raw
-    inner = raw[1:-1]
-    buf = bytearray()
-    i = 0
-    n = len(inner)
-    while i < n:
-        ch = inner[i]
-        if ch == "\\" and i + 1 < n:
-            nxt = inner[i + 1]
-            if nxt in _C_ESCAPES:
-                buf.extend(_C_ESCAPES[nxt])
-                i += 2
-                continue
-            if "0" <= nxt <= "7":
-                oct_digits = nxt
-                j = i + 2
-                while j < n and len(oct_digits) < 3 and "0" <= inner[j] <= "7":
-                    oct_digits += inner[j]
-                    j += 1
-                buf.append(int(oct_digits, 8) & 0xFF)
-                i = j
-                continue
-        buf.extend(ch.encode("utf-8", "surrogateescape"))
-        i += 1
-    return buf.decode("utf-8", "surrogateescape")
-
-
-def _extract_c_quoted(s: str, start: int) -> tuple[str, int]:
-    """Read a C-quoted token starting at s[start] == '"'. Returns (token, next_idx)."""
-    i = start + 1
-    n = len(s)
-    while i < n:
-        if s[i] == "\\" and i + 1 < n:
-            i += 2
-            continue
-        if s[i] == '"':
-            return s[start : i + 1], i + 1
-        i += 1
-    return s[start:], n
-
-
-def parse_diff_git_paths(line: str) -> tuple[str, str]:
-    """Extract raw (old_path, new_path) from a `diff --git ...` header line."""
-    rest = line[len("diff --git ") :].rstrip("\r\n")
-    if not rest:
-        return "", ""
-
-    if rest.startswith('"'):
-        tok_a, pos = _extract_c_quoted(rest, 0)
-        rem = rest[pos:].lstrip(" ")
-        if rem.startswith('"'):
-            tok_b, _ = _extract_c_quoted(rem, 0)
-        else:
-            tok_b = rem
-        return unquote_git_path(tok_a), unquote_git_path(tok_b)
-
-    if rest.endswith('"'):
-        # Unquoted first path cannot contain '"', so ' "' begins second path.
-        idx = rest.find(' "')
-        if idx != -1:
-            return rest[:idx], unquote_git_path(rest[idx + 1 :])
-
-    # Neither path is quoted. First check the common case where both halves
-    # have equal length (same path with a/b, mnemonic prefixes, or noprefix).
-    if len(rest) % 2 == 1:
-        mid = len(rest) // 2
-        if rest[mid] == " ":
-            left = rest[:mid]
-            right = rest[mid + 1 :]
-            if left == right or (
-                (left[:2], right[:2]) in GIT_PREFIX_PAIRS and left[2:] == right[2:]
-            ):
-                return left, right
-
-    # Look for a known prefix transition for renames with spaces.
-    for old_pfx, new_pfx in GIT_PREFIX_PAIRS:
-        if rest.startswith(old_pfx):
-            needle = " " + new_pfx
-            idx = rest.find(needle)
-            if idx != -1 and rest.find(needle, idx + 1) == -1:
-                return rest[:idx], rest[idx + 1 :]
-
-    parts = rest.split(" ", 1)
-    if len(parts) == 2:
-        return parts[0], parts[1]
-    return rest, rest
-
-
-def parse_header_path(line: str, prefix: str) -> str:
-    """Extract path from `--- `, `+++ `, or `*** ` diff header line."""
-    rest = line[len(prefix) :].rstrip("\r\n")
-    if not rest:
-        return ""
-    if rest.startswith('"'):
-        tok, _ = _extract_c_quoted(rest, 0)
-        return unquote_git_path(tok)
-    # Diff timestamps (and git's space-in-filename marker) follow a tab.
-    if "\t" in rest:
-        rest = rest.split("\t", 1)[0]
-    return rest
-
-
-def _strip_components(path: str, count: int) -> str:
-    if count <= 0:
-        return path
-    parts = path.split("/")
-    if len(parts) > count:
-        return "/".join(parts[count:])
-    return parts[-1]
-
-
-def normalize_diff_paths(
-    old_path: Optional[str],
-    new_path: Optional[str],
-    *,
-    already_stripped: bool = False,
-    auto_strip_git_prefix: Optional[bool] = None,
-    strip_level: Optional[int] = None,
-) -> list[str]:
-    """Normalize (old_path, new_path) into deduplicated repo-relative path(s)."""
-    old_p = None if (not old_path or old_path == "/dev/null") else old_path
-    new_p = None if (not new_path or new_path == "/dev/null") else new_path
-    auto_strip = (
-        (not already_stripped)
-        if auto_strip_git_prefix is None
-        else auto_strip_git_prefix
-    )
-
-    if strip_level is not None:
-        eff_strip = max(0, strip_level - 1) if already_stripped else strip_level
-        if old_p is not None:
-            old_p = _strip_components(old_p, eff_strip)
-        if new_p is not None:
-            new_p = _strip_components(new_p, eff_strip)
-    elif auto_strip:
-        if old_p is not None and new_p is not None:
-            if (old_p[:2], new_p[:2]) in GIT_PREFIX_PAIRS:
-                old_p = old_p[2:]
-                new_p = new_p[2:]
-        elif old_p is not None and old_p.startswith(GIT_OLD_PREFIXES):
-            old_p = old_p[2:]
-        elif new_p is not None and new_p.startswith(GIT_NEW_PREFIXES):
-            new_p = new_p[2:]
-
-    result: list[str] = []
-    for p in (old_p, new_p):
-        if p is None:
-            continue
-        while p.startswith("./"):
-            p = p[2:]
-        if p and p not in result:
-            result.append(p)
-    return result
-
-
-# ---------------------------------------------------------------------------
-# Diff parser (git extended, combined, plain unified, classic context)
-# ---------------------------------------------------------------------------
-
-
-@dataclasses.dataclass
-class TextSegment:
-    lines: list[str]
-
-
-@dataclasses.dataclass
-class FileDiff:
-    lines: list[str]
-    old_path: Optional[str]
-    new_path: Optional[str]
-    already_stripped: bool = False
-    auto_strip_git_prefix: bool = True
-    repo_old_path: Optional[str] = None
-    repo_new_path: Optional[str] = None
-    adds: int = 0
-    dels: int = 0
-    kind: str = "git"
-
-    def normalized_paths(self, strip_level: Optional[int] = None) -> list[str]:
-        if strip_level is None and (
-            self.repo_old_path is not None or self.repo_new_path is not None
-        ):
-            return normalize_diff_paths(
-                self.repo_old_path,
-                self.repo_new_path,
-                auto_strip_git_prefix=False,
-                strip_level=None,
-            )
-        return normalize_diff_paths(
-            self.old_path,
-            self.new_path,
-            already_stripped=self.already_stripped,
-            auto_strip_git_prefix=self.auto_strip_git_prefix,
-            strip_level=strip_level,
-        )
-
-    def display_name(self, strip_level: Optional[int] = None) -> str:
-        paths = self.normalized_paths(strip_level)
-        if len(paths) == 2:
-            return f"{paths[0]} -> {paths[1]}"
-        if paths:
-            return paths[0]
-        return "<unknown>"
-
-
-Segment = TextSegment | FileDiff
-
-
-def _consume_unified_hunks(lines: Sequence[str], start: int) -> tuple[int, int, int]:
-    """Consume consecutive unified diff hunks starting at `start`.
-
-    Returns (end_index, added_lines, deleted_lines).
-    """
-    j = start
-    n = len(lines)
-    adds = 0
-    dels = 0
-    while j < n:
-        m = _UNIFIED_HUNK_RE.match(lines[j])
-        if not m:
-            break
-        old_rem = int(m.group(2)) if m.group(2) is not None else 1
-        new_rem = int(m.group(4)) if m.group(4) is not None else 1
-        j += 1
-        while j < n and (old_rem > 0 or new_rem > 0):
-            ln = lines[j]
-            if ln.startswith(" "):
-                old_rem -= 1
-                new_rem -= 1
-                j += 1
-            elif ln.startswith("-"):
-                old_rem -= 1
-                dels += 1
-                j += 1
-            elif ln.startswith("+"):
-                new_rem -= 1
-                adds += 1
-                j += 1
-            elif ln.startswith("\\"):
-                j += 1
-            elif ln in ("\n", "\r\n", ""):
-                # Mailers sometimes strip trailing space on blank context lines.
-                if old_rem > 0 and new_rem > 0:
-                    old_rem -= 1
-                    new_rem -= 1
-                    j += 1
-                else:
-                    break
-            else:
-                # Truncated or malformed hunk: stop cleanly.
-                break
-        # Consume trailing "\ No newline at end of file" after final hunk line.
-        while j < n and lines[j].startswith("\\"):
-            j += 1
-    return j, adds, dels
-
-
-def _consume_combined_hunks(lines: Sequence[str], start: int) -> tuple[int, int, int]:
-    """Consume consecutive git combined diff hunks (`@@@ ... @@@`).
-
-    Returns (end_index, added_lines, deleted_lines).
-    """
-    j = start
-    n = len(lines)
-    adds = 0
-    dels = 0
-    while j < n:
-        m = _COMBINED_HUNK_RE.match(lines[j])
-        if not m:
-            break
-        num_parents = len(m.group(1)) - 1
-        parent_rems: list[int] = []
-        for tok in m.group(2).strip().split():
-            if "," in tok:
-                parent_rems.append(int(tok.split(",", 1)[1]))
-            else:
-                parent_rems.append(1)
-        if len(parent_rems) != num_parents:
-            break
-        new_rem = int(m.group(4)) if m.group(4) is not None else 1
-        j += 1
-        while j < n and (new_rem > 0 or any(r > 0 for r in parent_rems)):
-            ln = lines[j]
-            body = _strip_eol(ln)
-            if body.startswith("\\"):
-                j += 1
-                continue
-            if body == "" or (len(body) < num_parents and body.strip(" ") == ""):
-                if new_rem > 0 and all(r > 0 for r in parent_rems):
-                    new_rem -= 1
-                    parent_rems = [r - 1 for r in parent_rems]
-                    j += 1
-                    continue
-                break
-            if len(body) < num_parents:
-                # Mailers sometimes strip trailing spaces from blank combined-diff lines
-                # (e.g. "+ \n" -> "+\n" or "- \n" -> "-\n").
-                if any(c not in " +-" for c in body):
-                    break
-                pfx = body.ljust(num_parents)
-            else:
-                pfx = body[:num_parents]
-                if any(c not in " +-" for c in pfx):
-                    break
-            if "-" in pfx and "+" in pfx:
-                break
-            if "-" in pfx:
-                dels += 1
-                for idx, c in enumerate(pfx):
-                    if c == "-":
-                        parent_rems[idx] -= 1
-            elif "+" in pfx:
-                adds += 1
-                new_rem -= 1
-                for idx, c in enumerate(pfx):
-                    if c == " ":
-                        parent_rems[idx] -= 1
-            else:
-                new_rem -= 1
-                parent_rems = [r - 1 for r in parent_rems]
-            j += 1
-        while j < n and lines[j].startswith("\\"):
-            j += 1
-    return j, adds, dels
-
-
-def _consume_context_hunks(lines: Sequence[str], start: int) -> tuple[int, int, int]:
-    """Consume consecutive classic context diff hunks (`***************`).
-
-    Returns (end_index, added_lines, deleted_lines).
-    """
-    j = start
-    n = len(lines)
-    adds = 0
-    dels = 0
-    while j < n and _CTX_STARS_RE.match(lines[j]):
-        j += 1
-        # Old section: *** start[,end] ****
-        if j >= n:
-            break
-        m_old = _CTX_OLD_RANGE_RE.match(lines[j])
-        if not m_old:
-            break
-        old_start = int(m_old.group(1))
-        old_end = int(m_old.group(2)) if m_old.group(2) is not None else old_start
-        old_count = 0 if (old_end == 0 and old_start == 0) else max(0, old_end - old_start + 1)
-        j += 1
-
-        old_omitted = j < n and bool(_CTX_NEW_RANGE_RE.match(lines[j]))
-        old_had_change = False
-        # Old lines may be omitted completely when the hunk only inserts lines.
-        if not old_omitted:
-            consumed = 0
-            while j < n and consumed < old_count:
-                body = _strip_eol(lines[j])
-                if body.startswith("\\"):
-                    j += 1
-                elif body.startswith(("  ", "- ", "! ")) or body in ("", " ", "-", "!"):
-                    if body.startswith("- ") or body == "-":
-                        dels += 1
-                    elif body.startswith("! ") or body == "!":
-                        dels += 1
-                        old_had_change = True
-                    consumed += 1
-                    j += 1
-                else:
-                    break
-            while j < n and lines[j].startswith("\\"):
-                j += 1
-
-        # New section: --- start[,end] ----
-        if j < n:
-            m_new = _CTX_NEW_RANGE_RE.match(lines[j])
-            if m_new:
-                new_start = int(m_new.group(1))
-                new_end = (
-                    int(m_new.group(2)) if m_new.group(2) is not None else new_start
-                )
-                new_count = (
-                    0
-                    if (new_end == 0 and new_start == 0)
-                    else max(0, new_end - new_start + 1)
-                )
-                j += 1
-                scan_j = j
-                consumed = 0
-                saw_new_change = False
-                new_adds = 0
-                while scan_j < n and consumed < new_count:
-                    body = _strip_eol(lines[scan_j])
-                    if body.startswith("\\"):
-                        scan_j += 1
-                    elif body.startswith(("  ", "+ ", "! ")) or body in ("", " ", "+", "!"):
-                        if body.startswith(("+ ", "! ")) or body in ("+", "!"):
-                            saw_new_change = True
-                            new_adds += 1
-                        consumed += 1
-                        scan_j += 1
-                    else:
-                        break
-                while scan_j < n and lines[scan_j].startswith("\\"):
-                    scan_j += 1
-                # In a pure-deletion hunk, `diff -c` omits the new-section body
-                # lines even though `new_count > 0`. Commit the scan only when
-                # the new section must exist (pure insertion / change hunk) or
-                # actually contained a `+`/`!` line; otherwise leave trailing
-                # blank separator lines untouched.
-                if old_omitted or old_had_change or saw_new_change:
-                    j = scan_j
-                    adds += new_adds
-    return j, adds, dels
-
-
-def _recover_rename_raw_paths(
-    diff_git_line: str,
-    repo_old: str,
-    repo_new: str,
-    fallback_old: str,
-    fallback_new: str,
-) -> tuple[str, str]:
-    """Recover prefixed raw (old, new) paths from `diff --git` using exact rename paths."""
-    rest = _strip_eol(diff_git_line[len("diff --git ") :])
-    if rest.startswith('"') or rest.endswith('"'):
-        if fallback_old.endswith(repo_old) and fallback_new.endswith(repo_new):
-            return fallback_old, fallback_new
-    else:
-        needle = repo_old + " "
-        search_from = 0
-        while True:
-            idx = rest.find(needle, search_from)
-            if idx == -1:
-                break
-            src_pfx = rest[:idx]
-            after_space = rest[idx + len(needle) :]
-            if after_space.endswith(repo_new):
-                dst_pfx = after_space[: len(after_space) - len(repo_new)]
-                if (src_pfx == "" or src_pfx.endswith("/")) and (
-                    dst_pfx == "" or dst_pfx.endswith("/")
-                ):
-                    return src_pfx + repo_old, dst_pfx + repo_new
-            search_from = idx + 1
-    return fallback_old, fallback_new
-
-
-def _parse_git_file_diff(
-    lines: Sequence[str], start: int
-) -> Optional[tuple[FileDiff, int]]:
-    """Parse a single `diff --git` file block starting at `start`."""
-    n = len(lines)
-    raw_git_old, raw_git_new = parse_diff_git_paths(lines[start])
-    git_hdr_has_prefix = (raw_git_old[:2], raw_git_new[:2]) in GIT_PREFIX_PAIRS
-    old_path: Optional[str] = raw_git_old
-    new_path: Optional[str] = raw_git_new
-    repo_old: Optional[str] = None
-    repo_new: Optional[str] = None
-    saw_hdr_paths = False
-    has_ext_header = False
-    has_body = False
-    is_new = False
-    is_deleted = False
-    adds = 0
-    dels = 0
-    j = start + 1
-
-    while j < n:
-        ln = lines[j]
-        if ln.startswith("new file mode "):
-            is_new = True
-            has_ext_header = True
-            j += 1
-        elif ln.startswith("deleted file mode "):
-            is_deleted = True
-            has_ext_header = True
-            j += 1
-        elif ln.startswith("rename from "):
-            repo_old = unquote_git_path(_strip_eol(ln[len("rename from ") :]))
-            has_ext_header = True
-            j += 1
-        elif ln.startswith("rename to "):
-            repo_new = unquote_git_path(_strip_eol(ln[len("rename to ") :]))
-            has_ext_header = True
-            j += 1
-        elif ln.startswith("copy from "):
-            repo_old = unquote_git_path(_strip_eol(ln[len("copy from ") :]))
-            has_ext_header = True
-            j += 1
-        elif ln.startswith("copy to "):
-            repo_new = unquote_git_path(_strip_eol(ln[len("copy to ") :]))
-            has_ext_header = True
-            j += 1
-        elif _GIT_EXT_SIMPLE_RE.match(ln):
-            has_ext_header = True
-            j += 1
-        elif _GIT_BINARY_DIFF_RE.match(ln):
-            has_body = True
-            j += 1
-            break
-        elif _strip_eol(ln) == "GIT binary patch":
-            scan_j = j + 1
-            saw_patch_block = False
-            while scan_j < n and _GIT_BINARY_PATCH_HEADER_RE.match(lines[scan_j]):
-                saw_patch_block = True
-                scan_j += 1
-                while scan_j < n and _strip_eol(lines[scan_j]) != "":
-                    scan_j += 1
-                if scan_j < n and _strip_eol(lines[scan_j]) == "":
-                    scan_j += 1
-            if saw_patch_block or has_ext_header:
-                j = scan_j
-                has_body = True
-            break
-        elif ln.startswith("--- ") and j + 1 < n and lines[j + 1].startswith("+++ "):
-            hunk_end, h_adds, h_dels = _consume_unified_hunks(lines, j + 2)
-            if hunk_end == j + 2 and not has_ext_header:
-                break
-            hdr_old = parse_header_path(ln, "--- ")
-            hdr_new = parse_header_path(lines[j + 1], "+++ ")
-            old_path = hdr_old
-            new_path = hdr_new
-            saw_hdr_paths = True
-            if hdr_old == "/dev/null":
-                repo_old = None
-            if hdr_new == "/dev/null":
-                repo_new = None
-            adds = h_adds
-            dels = h_dels
-            j = hunk_end
-            has_body = True
-            break
-        else:
-            break
-
-    if not (has_ext_header or has_body):
-        return None
-
-    if (repo_old is not None or repo_new is not None) and not saw_hdr_paths:
-        old_path, new_path = _recover_rename_raw_paths(
-            lines[start],
-            repo_old if repo_old is not None else raw_git_old,
-            repo_new if repo_new is not None else raw_git_new,
-            raw_git_old,
-            raw_git_new,
-        )
-
-    if is_new:
-        old_path = None
-        repo_old = None
-    if is_deleted:
-        new_path = None
-        repo_new = None
-
-    return (
-        FileDiff(
-            lines=list(lines[start:j]),
-            old_path=old_path,
-            new_path=new_path,
-            already_stripped=False,
-            auto_strip_git_prefix=git_hdr_has_prefix,
-            repo_old_path=repo_old,
-            repo_new_path=repo_new,
-            adds=adds,
-            dels=dels,
-            kind="git",
-        ),
-        j,
-    )
-
-
-def _parse_git_combined_diff(
-    lines: Sequence[str], start: int
-) -> Optional[tuple[FileDiff, int]]:
-    """Parse a `diff --cc` or `diff --combined` block starting at `start`."""
-    n = len(lines)
-    ln0 = lines[start]
-    if ln0.startswith("diff --cc "):
-        raw_path = _strip_eol(ln0[len("diff --cc ") :])
-    else:
-        raw_path = _strip_eol(ln0[len("diff --combined ") :])
-    path = unquote_git_path(raw_path)
-    has_ext_header = False
-    has_body = False
-    raw_old: Optional[str] = None
-    raw_new: Optional[str] = None
-    adds = 0
-    dels = 0
-    j = start + 1
-    while j < n:
-        ln = lines[j]
-        if _GIT_EXT_SIMPLE_RE.match(ln):
-            has_ext_header = True
-            j += 1
-        elif _GIT_BINARY_DIFF_RE.match(ln):
-            has_body = True
-            j += 1
-            break
-        elif ln.startswith("--- ") and j + 1 < n and lines[j + 1].startswith("+++ "):
-            hunk_end, h_adds, h_dels = _consume_combined_hunks(lines, j + 2)
-            if hunk_end == j + 2 and not has_ext_header:
-                break
-            raw_old = parse_header_path(ln, "--- ")
-            raw_new = parse_header_path(lines[j + 1], "+++ ")
-            adds = h_adds
-            dels = h_dels
-            j = hunk_end
-            has_body = True
-            break
-        else:
-            break
-
-    if not (has_ext_header or has_body):
-        return None
-
-    has_raw_hdr = raw_old is not None or raw_new is not None
-    return (
-        FileDiff(
-            lines=list(lines[start:j]),
-            old_path=raw_old if has_raw_hdr else path,
-            new_path=raw_new if has_raw_hdr else path,
-            already_stripped=not has_raw_hdr,
-            auto_strip_git_prefix=False,
-            repo_old_path=path,
-            repo_new_path=path,
-            adds=adds,
-            dels=dels,
-            kind="git-combined",
-        ),
-        j,
-    )
-
-
-def _try_parse_plain_diff(lines: Sequence[str], start: int) -> Optional[tuple[FileDiff, int]]:
-    """Try to parse a non-git unified/context diff or `Index:`-prefixed diff at `start`."""
-    n = len(lines)
-    j = start
-
-    # Optional `Index: <path>` + `====...` preamble (quilt/svn/cvs)
-    if lines[j].startswith("Index: "):
-        if j + 1 < n and lines[j + 1].startswith("=========="):
-            j += 2
-        else:
-            return None
-
-    # Handle `Index:` + `====` immediately preceding `diff --git` / `--cc` / `--combined`.
-    if j > start and j < n:
-        if lines[j].startswith("diff --git "):
-            parsed = _parse_git_file_diff(lines, j)
-            if parsed is not None:
-                fdiff, end = parsed
-                fdiff.lines = list(lines[start:j]) + fdiff.lines
-                return fdiff, end
-            return None
-        if lines[j].startswith(("diff --cc ", "diff --combined ")):
-            parsed = _parse_git_combined_diff(lines, j)
-            if parsed is not None:
-                fdiff, end = parsed
-                fdiff.lines = list(lines[start:j]) + fdiff.lines
-                return fdiff, end
-            return None
-
-    # Optional plain `diff ...` command line (not `diff --git`/`--cc`/`--combined`)
-    if j < n and lines[j].startswith("diff ") and not lines[j].startswith(
-        ("diff --git ", "diff --cc ", "diff --combined ")
-    ):
-        # Peek ahead to ensure it actually introduces a diff.
-        if j + 1 < n and (
-            lines[j + 1].startswith(("--- ", "*** "))
-            or _GIT_BINARY_DIFF_RE.match(lines[j + 1])
-        ):
-            j += 1
-            if _GIT_BINARY_DIFF_RE.match(lines[j]):
-                # Binary diff under plain `diff` header
-                m = re.match(
-                    r"^(?:Binary files|Files) (.+) and (.+) differ\r?\n?$",
-                    lines[j],
-                )
-                old_p = m.group(1) if m else ""
-                new_p = m.group(2) if m else ""
-                return (
-                    FileDiff(
-                        lines=list(lines[start : j + 1]),
-                        old_path=old_p,
-                        new_path=new_p,
-                        kind="binary",
-                    ),
-                    j + 1,
-                )
-        elif j > start:
-            # Had Index: ====, keep checking below
-            pass
-        else:
-            return None
-
-    # Plain unified diff: --- <old>\n+++ <new>\n@@ ... @@
-    if (
-        j + 2 < n
-        and lines[j].startswith("--- ")
-        and lines[j + 1].startswith("+++ ")
-        and _UNIFIED_HUNK_RE.match(lines[j + 2])
-    ):
-        old_p = parse_header_path(lines[j], "--- ")
-        new_p = parse_header_path(lines[j + 1], "+++ ")
-        end, adds, dels = _consume_unified_hunks(lines, j + 2)
-        return (
-            FileDiff(
-                lines=list(lines[start:end]),
-                old_path=old_p,
-                new_path=new_p,
-                adds=adds,
-                dels=dels,
-                kind="unified",
-            ),
-            end,
-        )
-
-    # Classic context diff: *** <old>\n--- <new>\n***************
-    if (
-        j + 2 < n
-        and lines[j].startswith("*** ")
-        and lines[j + 1].startswith("--- ")
-        and _CTX_STARS_RE.match(lines[j + 2])
-    ):
-        old_p = parse_header_path(lines[j], "*** ")
-        new_p = parse_header_path(lines[j + 1], "--- ")
-        end, adds, dels = _consume_context_hunks(lines, j + 2)
-        return (
-            FileDiff(
-                lines=list(lines[start:end]),
-                old_path=old_p,
-                new_path=new_p,
-                adds=adds,
-                dels=dels,
-                kind="context",
-            ),
-            end,
-        )
-
-    return None
-
-
-def parse_body_segments(lines: Sequence[str]) -> list[Segment]:
-    """Split a message body into alternating TextSegment and FileDiff blocks."""
-    segments: list[Segment] = []
-    text_buf: list[str] = []
-    i = 0
-    n = len(lines)
-
-    def flush_text() -> None:
-        if text_buf:
-            segments.append(TextSegment(list(text_buf)))
-            text_buf.clear()
-
-    while i < n:
-        ln = lines[i]
-        if ln.startswith("diff --git "):
-            parsed = _parse_git_file_diff(lines, i)
-            if parsed is not None:
-                flush_text()
-                fdiff, i = parsed
-                segments.append(fdiff)
-                continue
-        elif ln.startswith(("diff --cc ", "diff --combined ")):
-            parsed = _parse_git_combined_diff(lines, i)
-            if parsed is not None:
-                flush_text()
-                fdiff, i = parsed
-                segments.append(fdiff)
-                continue
-        elif ln.startswith(("Index: ", "diff ", "--- ", "*** ")):
-            parsed = _try_parse_plain_diff(lines, i)
-            if parsed is not None:
-                flush_text()
-                fdiff, i = parsed
-                segments.append(fdiff)
-                continue
-        text_buf.append(ln)
-        i += 1
-
-    flush_text()
-    return segments
-
-
-# ---------------------------------------------------------------------------
-# Diffstat filtering & omission notes
-# ---------------------------------------------------------------------------
-
-
-def _expand_stat_rename(expr: str) -> list[str]:
-    """Expand git diffstat rename expressions like `a/{old => new}/b` or `old => new`."""
-    if " => " not in expr:
-        return [expr]
-    m = re.match(r"^(.*)\{([^{}]*?) => ([^{}]*?)\}(.*)$", expr)
-    if m:
-        pre, old_mid, new_mid, suf = m.groups()
-        p1 = (pre + old_mid + suf).replace("//", "/").strip("/")
-        p2 = (pre + new_mid + suf).replace("//", "/").strip("/")
-        return [p for p in (p1, p2) if p]
-    parts = expr.split(" => ", 1)
-    return [p.strip() for p in parts if p.strip()]
-
-
-def _stat_candidate_matches_paths(candidate: str, paths: Sequence[str]) -> bool:
-    """Return True if a single (possibly `...`-truncated) diffstat path matches `paths`."""
-    if candidate.startswith(".../"):
-        suffix = candidate[3:]  # keep leading '/'
-        bare = suffix[1:]
-        return any(p.endswith(suffix) or p == bare for p in paths)
-    if candidate.startswith("..."):
-        suffix = candidate[3:]
-        return bool(suffix) and any(p.endswith(suffix) for p in paths)
-    return candidate in paths
-
-
-def _stat_expr_matches_paths(expr: str, paths: Sequence[str]) -> bool:
-    """Return True if a diffstat file expression corresponds to a FileDiff's paths."""
-    stripped = expr.strip()
-    expanded = [unquote_git_path(c) for c in _expand_stat_rename(stripped)]
-    if not expanded:
-        return False
-    if all(_stat_candidate_matches_paths(c, paths) for c in expanded):
-        return True
-    # Git can truncate a `{old => new}` rename mid-brace (`...old => new}/tail`),
-    # leaving an unmatched `}`. Accept when the untruncated suffix matches.
-    if stripped.startswith("...") and " => " in stripped and "{" not in stripped and "}" in stripped:
-        rhs = stripped.split(" => ", 1)[1].replace("}", "")
-        if rhs and any(p.endswith(rhs) for p in paths):
-            return True
-    return False
-
-
-def _stat_expr_is_omitted(
-    expr: str,
-    removed_paths: set[str],
-    kept_paths: set[str],
-    matcher: PathMatcher,
-) -> bool:
-    """Decide if a diffstat file expression corresponds to an omitted file."""
-    expanded = [unquote_git_path(c) for c in _expand_stat_rename(expr.strip())]
-    if not expanded:
-        return False
-
-    # First try exact or suffix match against actual removed/kept diff paths.
-    matched_removed = False
-    matched_kept = False
-    for candidate in expanded:
-        if _stat_candidate_matches_paths(candidate, kept_paths):
-            matched_kept = True
-        if _stat_candidate_matches_paths(candidate, removed_paths):
-            matched_removed = True
-
-    if matched_kept:
-        return False
-    if matched_removed:
-        return True
-
-    # Fallback: evaluate matcher directly if not truncated.
-    if all(not c.startswith("...") for c in expanded):
-        return not matcher.diff_kept(expanded)
-    return False
-
-
-def _format_stat_summary(files: int, adds: int, dels: int) -> str:
-    """Format a git-style diffstat summary line for the remaining files."""
-    fnoun = "file" if files == 1 else "files"
-    s = f" {files} {fnoun} changed"
-    if files == 0:
-        return s
-    if adds or not dels:
-        inoun = "insertion" if adds == 1 else "insertions"
-        s += f", {adds} {inoun}(+)"
-    if dels or not adds:
-        dnoun = "deletion" if dels == 1 else "deletions"
-        s += f", {dels} {dnoun}(-)"
-    return s
-
-
-def _filter_diffstat_in_preamble(
-    preamble: list[str],
-    removed_paths: set[str],
-    kept_paths: set[str],
-    removed_count: int,
-    total_count: int,
-    matcher: PathMatcher,
-    *,
-    file_diffs: Sequence[FileDiff] = (),
-    kept_flags: Sequence[bool] = (),
-) -> list[str]:
-    """Filter omitted files out of the git diffstat block in a preamble."""
-    if not preamble or removed_count == 0:
-        return preamble
-
-    # Find the last `---` separator line in the preamble (if any).
-    sep_idx = -1
-    for idx in range(len(preamble) - 1, -1, -1):
-        if _strip_eol(preamble[idx]).rstrip(" \t") == "---":
-            sep_idx = idx
-            break
-
-    start_idx = sep_idx + 1 if sep_idx != -1 else 0
-    tail = preamble[start_idx:]
-
-    # Collect diffstat file lines and check for 1-to-1 positional alignment with
-    # `file_diffs` (which handles mid-component truncation and colliding suffixes).
-    stat_file_entries: list[tuple[int, str]] = []
-    for rel_idx, ln in enumerate(tail):
-        m_file = _STAT_FILE_RE.match(ln)
-        if m_file:
-            stat_file_entries.append((rel_idx, m_file.group(1)))
-
-    positional_drop: Optional[set[int]] = None
-    if (
-        file_diffs
-        and len(stat_file_entries) == len(file_diffs)
-        and len(kept_flags) == len(file_diffs)
-    ):
-        if all(
-            _stat_expr_matches_paths(expr, fdiff.normalized_paths(strip_level=None))
-            for (_, expr), fdiff in zip(stat_file_entries, file_diffs)
-        ):
-            positional_drop = {
-                rel_idx
-                for (rel_idx, _), keep in zip(stat_file_entries, kept_flags)
-                if not keep
-            }
-
-    kept_diffs = [fd for fd, keep in zip(file_diffs, kept_flags) if keep]
-    can_recompute_totals = bool(file_diffs) and len(kept_flags) == len(file_diffs)
-
-    out = list(preamble[:start_idx])
-    in_summary_tail = False
-    last_summary_item_omitted = False
-    for rel_idx, ln in enumerate(tail):
-        m_file = _STAT_FILE_RE.match(ln)
-        if m_file:
-            in_summary_tail = False
-            last_summary_item_omitted = False
-            if positional_drop is not None:
-                if rel_idx in positional_drop:
-                    continue
-            elif _stat_expr_is_omitted(
-                m_file.group(1), removed_paths, kept_paths, matcher
-            ):
-                continue
-            out.append(ln)
-            continue
-
-        m_summary = _STAT_SUMMARY_RE.match(ln)
-        if m_summary:
-            in_summary_tail = True
-            last_summary_item_omitted = False
-            nl = "\r\n" if ln.endswith("\r\n") else ("\n" if ln.endswith("\n") else "")
-            orig_files = int(m_summary.group(1))
-            if can_recompute_totals and (
-                positional_drop is not None or orig_files == total_count
-            ):
-                body = _format_stat_summary(
-                    len(kept_diffs),
-                    sum(fd.adds for fd in kept_diffs),
-                    sum(fd.dels for fd in kept_diffs),
-                )
-            else:
-                body = ln[: len(ln) - len(nl)]
-            noun = "file" if total_count == 1 else "files"
-            out.append(f"{body} [filtered: {removed_count} of {total_count} {noun} omitted]{nl}")
-            continue
-
-        if in_summary_tail:
-            m_mode = _STAT_MODE_RE.match(ln)
-            if m_mode:
-                last_summary_item_omitted = _stat_expr_is_omitted(
-                    m_mode.group(1), removed_paths, kept_paths, matcher
-                )
-                if last_summary_item_omitted:
-                    continue
-                out.append(ln)
-                continue
-            if _STAT_MODE_BARE_RE.match(ln):
-                # Continuation line attached to a preceding `rename`/`copy`/`rewrite`
-                # line (e.g. ` mode change 100644 => 100755` without repeating the path).
-                if last_summary_item_omitted:
-                    continue
-                out.append(ln)
-                continue
-            m_ren = _STAT_RENAME_COPY_RE.match(ln)
-            if m_ren:
-                last_summary_item_omitted = _stat_expr_is_omitted(
-                    m_ren.group(1), removed_paths, kept_paths, matcher
-                )
-                if last_summary_item_omitted:
-                    continue
-                out.append(ln)
-                continue
-            if _strip_eol(ln) == "":
-                in_summary_tail = False
-                last_summary_item_omitted = False
-
-        out.append(ln)
-    return out
-
-
-def _format_omitted_note(removed_names: Sequence[str], newline: str) -> list[str]:
-    """Format a compact summary note of filtered-out file diffs."""
-    count = len(removed_names)
-    noun = "file diff" if count == 1 else "file diffs"
-    max_inline = 5
-    if count <= max_inline:
-        listed = ", ".join(removed_names)
-    else:
-        listed = ", ".join(removed_names[:max_inline]) + f", ... (+{count - max_inline} more)"
-    return [f"[Filtered out {count} {noun}: {listed}]{newline}"]
-
-
-def _insert_note_in_preamble(
-    preamble: list[str],
-    note_lines: list[str],
-    has_following_diff: bool,
-    *,
-    next_starts_blank: bool = False,
-) -> list[str]:
-    """Insert omission note right after diffstat (before first diff or `-- `)."""
-    nl = "\r\n" if (preamble and preamble[-1].endswith("\r\n")) else "\n"
-    out = list(preamble)
-    # Trim trailing blank lines, insert note, then restore a separating blank line.
-    trailing_blanks: list[str] = []
-    while out and _strip_eol(out[-1]) == "":
-        trailing_blanks.append(out.pop())
-    if out:
-        out.append(nl)
-    out.extend(note_lines)
-    if has_following_diff or (trailing_blanks and not next_starts_blank):
-        out.append(nl)
-    return out
-
-
-# ---------------------------------------------------------------------------
-# Mbox & git log splitting, email message handling
-# ---------------------------------------------------------------------------
-
-
-@dataclasses.dataclass
-class RawMessage:
-    envelope: Optional[str]  # Optional leading "From ..." line
-    headers: list[str]       # RFC 2822 header lines (excluding blank separator)
-    header_sep: str          # Blank line separating headers and body ("" if no headers)
-    body_lines: list[str]    # Raw body lines
-    is_git_log_commit: bool = False
-
-
-def _has_valid_header_block(
-    lines: Sequence[str], start: int, *, require_sep: bool = False
-) -> bool:
-    """Return True if lines[start:] starts with a genuine RFC 2822 header block."""
-    n = len(lines)
-    if start >= n:
-        return False
-    m0 = _RFC2822_HEADER_RE.match(lines[start])
-    if m0 is None:
-        return False
-
-    saw_core = m0.group(1).lower() in _CORE_EMAIL_HEADERS
-    scan = start + 1
-    found_sep = False
-    while scan < n:
-        ln = lines[scan]
-        if _strip_eol(ln) == "":
-            found_sep = True
-            break
-        m = _RFC2822_HEADER_RE.match(ln)
-        if m is not None:
-            if m.group(1).lower() in _CORE_EMAIL_HEADERS:
-                saw_core = True
-            scan += 1
-        elif ln.startswith((" ", "\t")):
-            scan += 1
-        else:
-            return False
-
-    if require_sep and not found_sep:
-        return False
-    return saw_core
-
-
-def _is_git_log_commit_at(lines: Sequence[str], start: int) -> bool:
-    """Return True if lines[start:] begins a `git log -p` / `git show` commit."""
-    n = len(lines)
-    if start >= n or _GIT_LOG_COMMIT_RE.match(lines[start]) is None:
-        return False
-    scan = start + 1
-    saw_core = False
-    while scan < n:
-        ln = lines[scan]
-        if _strip_eol(ln) == "":
-            break
-        if _GIT_LOG_CORE_HEADER_RE.match(ln):
-            saw_core = True
-            scan += 1
-        elif _GIT_LOG_HEADER_RE.match(ln):
-            scan += 1
-        else:
-            return False
-    return saw_core
-
-
-def split_mbox(lines: Sequence[str]) -> list[RawMessage]:
-    """Split a stream of lines into mbox messages, `git log -p` commits, or a raw diff."""
-    if not lines:
-        return []
-
-    msg_starts: list[int] = [0]
-    in_unified_old = 0
-    in_unified_new = 0
-
-    for idx, ln in enumerate(lines):
-        if idx == 0:
-            continue
-        # Track unified hunk state lightly so `From ` inside a hunk never splits
-        # (valid unified hunks prefix lines with ' ', '+', '-', so this is belt
-        # and suspenders).
-        if in_unified_old > 0 or in_unified_new > 0:
-            if ln.startswith(" "):
-                in_unified_old -= 1
-                in_unified_new -= 1
-                continue
-            if ln.startswith("-"):
-                in_unified_old -= 1
-                continue
-            if ln.startswith("+"):
-                in_unified_new -= 1
-                continue
-            if ln.startswith("\\"):
-                continue
-            in_unified_old = 0
-            in_unified_new = 0
-
-        m_hunk = _UNIFIED_HUNK_RE.match(ln)
-        if m_hunk:
-            in_unified_old = int(m_hunk.group(2)) if m_hunk.group(2) is not None else 1
-            in_unified_new = int(m_hunk.group(4)) if m_hunk.group(4) is not None else 1
-            continue
-
-        if ln.startswith("From ") and _MBOX_FROM_RE.match(ln):
-            # Require the next lines to form a genuine RFC 2822 header block
-            # (or another mbox From_ envelope).
-            if idx + 1 < len(lines) and (
-                _MBOX_FROM_RE.match(lines[idx + 1])
-                or _has_valid_header_block(lines, idx + 1)
-            ):
-                msg_starts.append(idx)
-
-    is_mbox = len(msg_starts) > 1 or (
-        lines[0].startswith("From ") and _MBOX_FROM_RE.match(lines[0]) is not None
-    )
-    if is_mbox:
-        messages: list[RawMessage] = []
-        for k, start in enumerate(msg_starts):
-            end = msg_starts[k + 1] if k + 1 < len(msg_starts) else len(lines)
-            messages.append(_parse_raw_message(lines[start:end]))
-        return messages
-
-    # Single RFC 2822 email (`.eml` without mbox `From ` envelope): do not split
-    # on `commit <sha>` lines that may appear in prose.
-    if _has_valid_header_block(lines, 0, require_sep=True):
-        return [_parse_raw_message(lines)]
-
-    # Check for `git log -p` / `git show` commit stream.
-    commit_starts: list[int] = []
-    in_unified_old = 0
-    in_unified_new = 0
-    for idx, ln in enumerate(lines):
-        if in_unified_old > 0 or in_unified_new > 0:
-            if ln.startswith(" "):
-                in_unified_old -= 1
-                in_unified_new -= 1
-                continue
-            if ln.startswith("-"):
-                in_unified_old -= 1
-                continue
-            if ln.startswith("+"):
-                in_unified_new -= 1
-                continue
-            if ln.startswith("\\"):
-                continue
-            in_unified_old = 0
-            in_unified_new = 0
-
-        m_hunk = _UNIFIED_HUNK_RE.match(ln)
-        if m_hunk:
-            in_unified_old = int(m_hunk.group(2)) if m_hunk.group(2) is not None else 1
-            in_unified_new = int(m_hunk.group(4)) if m_hunk.group(4) is not None else 1
-            continue
-
-        if ln.startswith("commit ") and _is_git_log_commit_at(lines, idx):
-            commit_starts.append(idx)
-
-    if commit_starts:
-        messages = []
-        if commit_starts[0] != 0:
-            messages.append(RawMessage(None, [], "", list(lines[: commit_starts[0]])))
-        for k, start in enumerate(commit_starts):
-            end = commit_starts[k + 1] if k + 1 < len(commit_starts) else len(lines)
-            messages.append(
-                RawMessage(
-                    None,
-                    [],
-                    "",
-                    list(lines[start:end]),
-                    is_git_log_commit=True,
-                )
-            )
-        return messages
-
-    return [_parse_raw_message(lines)]
-
-
-def _parse_raw_message(lines: Sequence[str]) -> RawMessage:
-    if not lines:
-        return RawMessage(None, [], "", [])
-
-    idx = 0
-    envelope: Optional[str] = None
-    if lines[0].startswith("From ") and _MBOX_FROM_RE.match(lines[0]):
-        envelope = lines[0]
-        idx = 1
-
-    # Verify that what follows is genuinely an RFC 2822 header block rather
-    # than a raw patch starting with e.g. `Index: foo\n====...`.
-    if idx >= len(lines) or not _has_valid_header_block(
-        lines, idx, require_sep=(envelope is None)
-    ):
-        return RawMessage(envelope, [], "", list(lines[idx:]))
-
-    if envelope is None and lines[idx].startswith("Index: "):
-        return RawMessage(None, [], "", list(lines))
-
-    scan = idx
-    found_sep = False
-    while scan < len(lines):
-        ln = lines[scan]
-        if _strip_eol(ln) == "":
-            found_sep = True
-            break
-        if _RFC2822_HEADER_RE.match(ln) or (scan > idx and ln.startswith((" ", "\t"))):
-            scan += 1
-        else:
-            # Encountered a non-header line before any blank separator:
-            # this is not an RFC 2822 header block.
-            return RawMessage(envelope, [], "", list(lines[idx:]))
-
-    if envelope is None and not found_sep:
-        return RawMessage(None, [], "", list(lines))
-
-    headers = list(lines[idx:scan])
-    if found_sep:
-        return RawMessage(envelope, headers, lines[scan], list(lines[scan + 1 :]))
-    return RawMessage(envelope, headers, "", [])
-
-
-def _get_header_value(headers: Sequence[str], name: str) -> Optional[str]:
-    """Return unfolded value of the first matching RFC 2822 header."""
-    target = name.lower() + ":"
-    collecting = False
-    parts: list[str] = []
-    for ln in headers:
-        if collecting:
-            if ln.startswith((" ", "\t")):
-                parts.append(ln.strip())
-                continue
-            break
-        if ln.lower().startswith(target):
-            collecting = True
-            parts.append(ln[len(target) :].strip())
-    return " ".join(parts) if collecting else None
-
-
-def _rewrite_headers_after_body_change(
-    headers: Sequence[str],
-    new_body_lines: Sequence[str],
-    *,
-    force_8bit_cte: bool = False,
-) -> list[str]:
-    """Update Content-Length / Lines and optionally Content-Transfer-Encoding."""
-    new_body_bytes = "".join(new_body_lines).encode("utf-8", "surrogateescape")
-    new_len = len(new_body_bytes)
-    new_line_count = len(new_body_lines)
-
-    out: list[str] = []
-    skip_continuation = False
-    for ln in headers:
-        if skip_continuation:
-            if ln.startswith((" ", "\t")):
-                continue
-            skip_continuation = False
-
-        lower = ln.lower()
-        nl = "\r\n" if ln.endswith("\r\n") else "\n"
-        if lower.startswith("content-length:"):
-            out.append(f"Content-Length: {new_len}{nl}")
-            skip_continuation = True
-        elif lower.startswith("lines:"):
-            out.append(f"Lines: {new_line_count}{nl}")
-            skip_continuation = True
-        elif force_8bit_cte and lower.startswith("content-transfer-encoding:"):
-            out.append(f"Content-Transfer-Encoding: 8bit{nl}")
-            skip_continuation = True
-        else:
-            out.append(ln)
-    return out
-
-
-def _maybe_decode_body(
-    headers: Sequence[str], body_lines: list[str]
-) -> tuple[list[str], bool]:
-    """Decode single-part text/* quoted-printable or base64 bodies if needed.
-
-    Returns (decoded_lines, was_decoded).
-    """
-    if not headers:
-        return body_lines, False
-
-    ctype = (_get_header_value(headers, "Content-Type") or "text/plain").lower()
-    if ctype.startswith("multipart/"):
-        return body_lines, False
-    if not (ctype.startswith("text/") or ctype == ""):
-        return body_lines, False
-
-    cte = (_get_header_value(headers, "Content-Transfer-Encoding") or "").strip().lower()
-    if cte not in ("quoted-printable", "base64"):
-        return body_lines, False
-
-    raw_bytes = "".join(body_lines).encode("utf-8", "surrogateescape")
-    try:
-        if cte == "quoted-printable":
-            decoded = quopri.decodestring(raw_bytes)
-        else:
-            decoded = base64.b64decode(raw_bytes)
-    except Exception:
-        return body_lines, False
-
-    text = decoded.decode("utf-8", "surrogateescape")
-    return _split_lines_lf(text), True
-
-
-# ---------------------------------------------------------------------------
-# Message filtering pipeline
-# ---------------------------------------------------------------------------
-
-
-def _apply_email_separator(segments: list[Segment]) -> tuple[list[Segment], bool]:
-    """Demote quoted diffs appearing before an email's `---` separator.
-
-    Returns (adjusted_segments, has_patch_sep).
-    """
-    last_diff_idx = -1
-    for idx, seg in enumerate(segments):
-        if isinstance(seg, FileDiff):
-            last_diff_idx = idx
-    if last_diff_idx == -1:
-        return segments, False
-
-    # Find the last TextSegment containing a standalone `---` line that has at
-    # least one FileDiff after it (ignoring mailing-list footer `---` lines
-    # after the final diff).
-    sep_seg_idx = -1
-    for idx in range(last_diff_idx - 1, -1, -1):
-        seg = segments[idx]
-        if isinstance(seg, TextSegment) and any(
-            _strip_eol(ln).rstrip(" \t") == "---" for ln in seg.lines
-        ):
-            sep_seg_idx = idx
-            break
-
-    if sep_seg_idx != -1:
-        if sep_seg_idx == 0:
-            return segments, True
-        merged: list[str] = []
-        for seg in segments[: sep_seg_idx + 1]:
-            merged.extend(seg.lines)
-        return [TextSegment(merged)] + segments[sep_seg_idx + 1 :], True
-
-    # Cover-letter fallback: if no `---` preceded a FileDiff, check whether a
-    # `---` after the last FileDiff is followed by a git diffstat summary.
-    for idx in range(last_diff_idx + 1, len(segments)):
-        seg = segments[idx]
-        if not isinstance(seg, TextSegment):
-            continue
-        saw_sep = False
-        for ln in seg.lines:
-            if _strip_eol(ln).rstrip(" \t") == "---":
-                saw_sep = True
-            elif saw_sep and _STAT_SUMMARY_RE.match(ln):
-                merged_all: list[str] = []
-                for s in segments:
-                    merged_all.extend(s.lines)
-                return [TextSegment(merged_all)], False
-
-    return segments, False
-
-
-@dataclasses.dataclass
-class FilterStats:
-    messages_in: int = 0
-    messages_out: int = 0
-    messages_dropped_empty: int = 0
-    messages_dropped_no_diff: int = 0
-    diffs_kept: int = 0
-    diffs_removed: int = 0
-    messages_all_filtered: int = 0
-
-
-def filter_message(
-    msg: RawMessage,
-    matcher: PathMatcher,
-    *,
-    strip_level: Optional[int] = None,
-    drop_empty: bool = False,
-    drop_no_diff: bool = False,
-    filter_stat: bool = True,
-    add_notes: bool = True,
-    stats: Optional[FilterStats] = None,
-) -> Optional[list[str]]:
-    """Filter a single message. Returns output lines, or None if dropped."""
-    if stats is not None:
-        stats.messages_in += 1
-
-    body_lines, was_decoded = _maybe_decode_body(msg.headers, msg.body_lines)
-    segments = parse_body_segments(body_lines)
-
-    is_email = bool(msg.envelope or msg.headers)
-    has_patch_sep = False
-    if is_email:
-        segments, has_patch_sep = _apply_email_separator(segments)
-
-    file_diffs = [seg for seg in segments if isinstance(seg, FileDiff)]
-    total_diffs = len(file_diffs)
-
-    if total_diffs == 0:
-        if drop_no_diff:
-            if stats is not None:
-                stats.messages_dropped_no_diff += 1
-            return None
-        if stats is not None:
-            stats.messages_out += 1
-        return _serialize_message(msg.envelope, msg.headers, msg.header_sep, msg.body_lines)
-
-    kept_flags: list[bool] = []
-    kept_stat_paths: set[str] = set()
-    removed_stat_paths: set[str] = set()
-    removed_names: list[str] = []
-
-    for fdiff in file_diffs:
-        norm_paths = fdiff.normalized_paths(strip_level)
-        stat_paths = fdiff.normalized_paths(strip_level=None)
-        keep = matcher.diff_kept(norm_paths)
-        kept_flags.append(keep)
-        if keep:
-            kept_stat_paths.update(stat_paths)
-        else:
-            removed_stat_paths.update(stat_paths)
-            removed_names.append(fdiff.display_name(strip_level))
-
-    kept_count = sum(1 for k in kept_flags if k)
-    removed_count = total_diffs - kept_count
-
-    if stats is not None:
-        stats.diffs_kept += kept_count
-        stats.diffs_removed += removed_count
-        if removed_count == total_diffs:
-            stats.messages_all_filtered += 1
-
-    # No diffs removed: preserve original message verbatim (even if QP/base64).
-    if removed_count == 0:
-        if stats is not None:
-            stats.messages_out += 1
-        return _serialize_message(msg.envelope, msg.headers, msg.header_sep, msg.body_lines)
-
-    # All diffs removed and --drop-empty requested.
-    if kept_count == 0 and drop_empty:
-        if stats is not None:
-            stats.messages_dropped_empty += 1
-        return None
-
-    # Reassemble body from kept segments.
-    # For email messages, only inject notes when a `---` patch separator exists
-    # so commit messages are never polluted. `git log -p` commits are for review
-    # rather than `git am`, so notes are always allowed there.
-    can_add_notes = add_notes and ((is_email and has_patch_sep) or msg.is_git_log_commit)
-    first_diff_seg_idx = next(
-        idx for idx, seg in enumerate(segments) if isinstance(seg, FileDiff)
-    )
-
-    new_body: list[str] = []
-    diff_cursor = 0
-    note_inserted = False
-
-    # Prepare preamble (text segment immediately before the first diff, if any).
-    has_preamble = first_diff_seg_idx > 0 and isinstance(
-        segments[first_diff_seg_idx - 1], TextSegment
-    )
-
-    # Check whether the first kept segment after the preamble starts with a blank
-    # line (e.g. commit separator blank line in `git log -p` when all diffs drop).
-    next_starts_blank = False
-    if kept_count == 0:
-        for seg in segments[first_diff_seg_idx + 1 :]:
-            if isinstance(seg, TextSegment) and seg.lines:
-                next_starts_blank = _strip_eol(seg.lines[0]) == ""
-                break
-
-    for idx, seg in enumerate(segments):
-        if isinstance(seg, TextSegment):
-            seg_lines = list(seg.lines)
-            if has_preamble and idx == first_diff_seg_idx - 1:
-                if filter_stat:
-                    seg_lines = _filter_diffstat_in_preamble(
-                        seg_lines,
-                        removed_stat_paths,
-                        kept_stat_paths,
-                        removed_count,
-                        total_diffs,
-                        matcher,
-                        file_diffs=file_diffs,
-                        kept_flags=kept_flags,
-                    )
-                if can_add_notes:
-                    nl = "\r\n" if (seg_lines and seg_lines[-1].endswith("\r\n")) else "\n"
-                    note = _format_omitted_note(removed_names, nl)
-                    seg_lines = _insert_note_in_preamble(
-                        seg_lines,
-                        note,
-                        has_following_diff=(kept_count > 0),
-                        next_starts_blank=next_starts_blank,
-                    )
-                    note_inserted = True
-            new_body.extend(seg_lines)
-        else:
-            if kept_flags[diff_cursor]:
-                new_body.extend(seg.lines)
-            diff_cursor += 1
-
-    if can_add_notes and not note_inserted:
-        nl = "\r\n" if (new_body and new_body[0].endswith("\r\n")) else "\n"
-        note = _format_omitted_note(removed_names, nl)
-        new_body = note + [nl] + new_body
-
-    if was_decoded and msg.envelope is not None:
-        # Prevent decoded QP/base64 body lines starting with "From " from
-        # breaking mbox framing when rewritten as 8bit.
-        new_body = [
-            (">" + ln) if ln.startswith("From ") else ln for ln in new_body
-        ]
-
-    # Ensure modified mbox messages end with a newline so a subsequent `From `
-    # envelope is never concatenated onto the last body line.
-    if msg.envelope is not None and new_body and not new_body[-1].endswith("\n"):
-        nl = "\r\n" if msg.envelope.endswith("\r\n") else "\n"
-        new_body[-1] = new_body[-1] + nl
-
-    new_headers = _rewrite_headers_after_body_change(
-        msg.headers, new_body, force_8bit_cte=was_decoded
-    )
-    if stats is not None:
-        stats.messages_out += 1
-    return _serialize_message(msg.envelope, new_headers, msg.header_sep, new_body)
-
-
-def _serialize_message(
-    envelope: Optional[str],
-    headers: Sequence[str],
-    header_sep: str,
-    body_lines: Sequence[str],
-) -> list[str]:
-    out: list[str] = []
-    if envelope is not None:
-        out.append(envelope)
-    out.extend(headers)
-    if header_sep:
-        out.append(header_sep)
-    out.extend(body_lines)
-    return out
-
-
-def filter_stream(
-    lines: Sequence[str],
-    matcher: PathMatcher,
-    *,
-    strip_level: Optional[int] = None,
-    drop_empty: bool = False,
-    drop_no_diff: bool = False,
-    filter_stat: bool = True,
-    add_notes: bool = True,
-) -> tuple[list[str], FilterStats]:
-    """Filter an entire mbox, `git log -p`, or diff stream. Returns (output_lines, stats)."""
-    stats = FilterStats()
-    messages = split_mbox(lines)
-    out_lines: list[str] = []
-    for msg in messages:
-        res = filter_message(
-            msg,
-            matcher,
-            strip_level=strip_level,
-            drop_empty=drop_empty,
-            drop_no_diff=drop_no_diff,
-            filter_stat=filter_stat,
-            add_notes=add_notes,
-            stats=stats,
-        )
-        if res:
-            if out_lines and not out_lines[-1].endswith("\n"):
-                nl = "\r\n" if res[0].endswith("\r\n") else "\n"
-                out_lines[-1] = out_lines[-1] + nl
-            out_lines.extend(res)
-    return out_lines, stats
-
-
-# ---------------------------------------------------------------------------
-# CLI
-# ---------------------------------------------------------------------------
-
-
-def _load_patterns_file(path: str) -> list[str]:
-    patterns: list[str] = []
-    with open(path, "r", encoding="utf-8") as f:
-        for raw in f:
-            line = raw.strip()
-            if not line or line.startswith("#"):
-                continue
-            patterns.append(line)
-    return patterns
-
-
-def _resolve_preset(name: str) -> list[str]:
-    key = name.lower()
-    key = PRESET_ALIASES.get(key, key)
-    if key not in PRESETS:
-        valid = ", ".join(sorted(list(PRESETS.keys()) + list(PRESET_ALIASES.keys())))
-        raise ValueError(f"Unknown preset {name!r}. Available presets: {valid}")
-    return list(PRESETS[key][1])
-
-
-def build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog=os.path.basename(sys.argv[0]) or "mbox_filterdiff.py",
-        description=(
-            "Remove file diffs matching glob or regex patterns from a Unix mbox "
-            "file (such as `git format-patch --stdout`), `git log -p`, or raw diff stream."
-        ),
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog=(
-            "Examples:\n"
-            "  # Default first-pass review (defaults to -P all: e2fsprogs + ext4/jbd2 tests):\n"
-            "  git format-patch --stdout origin/dev..HEAD | %(prog)s > code.mbox\n\n"
-            "  # First-pass review of e2fsprogs patches (hide tests/* and lib/ext2fs/tst_*):\n"
-            "  %(prog)s -P e2fsprogs patches.mbox > code.mbox\n\n"
-            "  # Second-pass review showing ONLY the excluded test diffs:\n"
-            "  %(prog)s --invert -D patches.mbox > tests.mbox\n\n"
-            "  # Custom patterns (quote shell globs/braces):\n"
-            "  %(prog)s -x 'tests/*' -x 'lib/ext2fs/tst_*' patches.mbox\n"
-        ),
-    )
-    parser.add_argument(
-        "inputs",
-        nargs="*",
-        metavar="INPUT",
-        help="Input mbox or patch file(s) (default: stdin; use '-' for stdin).",
-    )
-
-    pat_group = parser.add_argument_group("Pattern selection")
-    pat_group.add_argument(
-        "-P",
-        "--preset",
-        action="append",
-        default=[],
-        metavar="NAME",
-        help=(
-            "Apply a built-in exclude preset (repeatable): "
-            "e2fsprogs, kernel (aliases: linux, ext4), kunit, all. "
-            "Defaults to 'all' if none of -P, -x, -X, or -i is specified."
-        ),
-    )
-    pat_group.add_argument(
-        "-x",
-        "--exclude",
-        action="append",
-        default=[],
-        metavar="PATTERN",
-        help=(
-            "Exclude diffs for files matching PATTERN (repeatable). "
-            "Supports {a,b} brace expansion, *, **, ?, and [...]."
-        ),
-    )
-    pat_group.add_argument(
-        "-X",
-        "--exclude-from",
-        action="append",
-        default=[],
-        metavar="FILE",
-        help="Read exclude patterns from FILE (one per line; '#' comments ignored).",
-    )
-    pat_group.add_argument(
-        "-i",
-        "--include",
-        action="append",
-        default=[],
-        metavar="PATTERN",
-        help="Keep ONLY diffs matching PATTERN (repeatable; evaluated before -x).",
-    )
-    pat_group.add_argument(
-        "-k",
-        "--keep",
-        action="append",
-        default=[],
-        metavar="PATTERN",
-        help="Always keep diffs matching PATTERN, overriding -P/-x (repeatable).",
-    )
-    pat_group.add_argument(
-        "-E",
-        "--regex",
-        action="store_true",
-        help="Interpret -x/-X/-i/-k patterns as Python regular expressions.",
-    )
-    pat_group.add_argument(
-        "-v",
-        "--invert",
-        action="store_true",
-        help="Invert selection: keep ONLY the diffs that would have been removed.",
-    )
-    pat_group.add_argument(
-        "-p",
-        "--strip",
-        type=int,
-        default=None,
-        metavar="N",
-        help=(
-            "Strip N leading path components before matching "
-            "(default: auto-strip git a/b and mnemonic prefixes)."
-        ),
-    )
-    pat_group.add_argument(
-        "--ignore-case",
-        action="store_true",
-        help="Match patterns case-insensitively.",
-    )
-    pat_group.add_argument(
-        "--list-presets",
-        action="store_true",
-        help="Print built-in presets and their patterns, then exit.",
-    )
-
-    out_group = parser.add_argument_group("Output and mbox options")
-    out_group.add_argument(
-        "-o",
-        "--output",
-        metavar="FILE",
-        help="Write filtered output to FILE instead of stdout.",
-    )
-    out_group.add_argument(
-        "-D",
-        "--drop-empty",
-        action="store_true",
-        help=(
-            "Drop messages where every file diff was filtered out "
-            "(cover letters and messages without diffs are kept)."
-        ),
-    )
-    out_group.add_argument(
-        "--drop-no-diff",
-        action="store_true",
-        help="Also drop messages that originally contained no diffs (e.g. cover letters).",
-    )
-    out_group.add_argument(
-        "--no-filter-stat",
-        action="store_true",
-        help=(
-            "Do not modify each patch's git diffstat "
-            "(by default omitted files are removed and totals recomputed)."
-        ),
-    )
-    out_group.add_argument(
-        "--no-notes",
-        action="store_true",
-        help="Do not insert '[Filtered out ...]' summary lines into patch preambles.",
-    )
-    out_group.add_argument(
-        "-s",
-        "--stats",
-        action="store_true",
-        help="Print filtering summary statistics to stderr.",
-    )
-    return parser
-
-
-def _print_presets() -> None:
-    aliases_by_target: dict[str, list[str]] = {}
-    for alias, target in PRESET_ALIASES.items():
-        aliases_by_target.setdefault(target, []).append(alias)
-    for name, (desc, pats) in PRESETS.items():
-        alias_list = aliases_by_target.get(name, [])
-        alias_str = f" (aliases: {', '.join(alias_list)})" if alias_list else ""
-        print(f"{name}{alias_str}: {desc}")
-        for pat in pats:
-            print(f"    {pat}")
-
-
-def _read_input_lines(inputs: Sequence[str]) -> list[str]:
-    all_lines: list[str] = []
-    if not inputs:
-        inputs = ["-"]
-    for src in inputs:
-        if src == "-":
-            raw = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
-        else:
-            with open(src, "rb") as f:
-                raw = f.read().decode("utf-8", "surrogateescape")
-        src_lines = _split_lines_lf(raw)
-        if not src_lines:
-            continue
-        if all_lines and not all_lines[-1].endswith("\n"):
-            nl = "\r\n" if src_lines[0].endswith("\r\n") else "\n"
-            all_lines[-1] = all_lines[-1] + nl
-        all_lines.extend(src_lines)
-    return all_lines
-
-
-def _write_output_lines(lines: Sequence[str], output_path: Optional[str]) -> None:
-    payload = "".join(lines).encode("utf-8", "surrogateescape")
-    if output_path is None or output_path == "-":
-        sys.stdout.buffer.write(payload)
-        sys.stdout.buffer.flush()
-        return
-
-    # Write directly to non-regular files such as `/dev/null` or FIFOs.
-    existing_st: Optional[os.stat_result] = None
-    try:
-        existing_st = os.stat(output_path)
-    except FileNotFoundError:
-        existing_st = None
-
-    if existing_st is not None and not stat.S_ISREG(existing_st.st_mode):
-        with open(output_path, "wb") as f:
-            f.write(payload)
-        return
-
-    # Preserve symlinks by atomically replacing the symlink target instead of
-    # overwriting the symlink itself.
-    dest_path = os.path.realpath(output_path) if os.path.islink(output_path) else output_path
-    dest_dir = os.path.dirname(os.path.abspath(dest_path)) or "."
-    fd, tmp_path = tempfile.mkstemp(prefix=".mbox_filterdiff.", dir=dest_dir)
-    try:
-        with os.fdopen(fd, "wb") as f:
-            f.write(payload)
-        if existing_st is not None:
-            mode = stat.S_IMODE(existing_st.st_mode)
-        else:
-            cur_umask = os.umask(0o077)
-            os.umask(cur_umask)
-            mode = 0o666 & ~cur_umask
-        os.chmod(tmp_path, mode)
-        os.replace(tmp_path, dest_path)
-    except BaseException:
-        try:
-            os.unlink(tmp_path)
-        except OSError:
-            pass
-        raise
-
-
-_PATTERN_FLAG_MAP = {
-    "-x": "--exclude",
-    "--exclude": "--exclude",
-    "-i": "--include",
-    "--include": "--include",
-    "-k": "--keep",
-    "--keep": "--keep",
-}
-
-
-def _normalize_pattern_argv(
-    argv: Sequence[str], parser: Optional[argparse.ArgumentParser] = None
-) -> list[str]:
-    """Allow `-x/-i/-k` pattern values starting with '-' (e.g. `-x '-test\\.c$'`).
-
-    Known CLI flags (e.g. `-D`, `-v`, `--invert`, `-Dv`, `--`) are NOT rewritten
-    so forgetting a pattern argument still produces an argparse usage error.
-    """
-    if parser is None:
-        parser = build_arg_parser()
-
-    actions = parser._option_string_actions
-    long_opts = {opt for opt in actions if opt.startswith("--")}
-    short_chars = {opt[1] for opt in actions if len(opt) == 2 and opt.startswith("-")}
-    bool_short_chars = {
-        opt[1]
-        for opt, act in actions.items()
-        if len(opt) == 2 and opt.startswith("-") and act.nargs == 0
-    }
-    non_pattern_value_opts = {
-        opt
-        for opt, act in actions.items()
-        if act.nargs != 0 and opt not in _PATTERN_FLAG_MAP
-    }
-
-    def is_known_option(tok: str) -> bool:
-        if tok == "--":
-            return True
-        if tok.startswith("--"):
-            opt_name = tok.split("=", 1)[0]
-            if opt_name in long_opts:
-                return True
-            if len(opt_name) >= 3 and any(o.startswith(opt_name) for o in long_opts):
-                return True
-            return False
-        if len(tok) == 2 and tok[1] in short_chars:
-            return True
-        if len(tok) > 2 and all(ch in bool_short_chars for ch in tok[1:]):
-            return True
-        return False
-
-    out: list[str] = []
-    i = 0
-    n = len(argv)
-    while i < n:
-        tok = argv[i]
-        if tok == "--":
-            out.extend(argv[i:])
-            break
-        if tok in non_pattern_value_opts and i + 1 < n and not argv[i + 1].startswith("-"):
-            out.append(tok)
-            out.append(argv[i + 1])
-            i += 2
-            continue
-        long_opt = _PATTERN_FLAG_MAP.get(tok)
-        if (
-            long_opt is not None
-            and i + 1 < n
-            and argv[i + 1].startswith("-")
-            and not is_known_option(argv[i + 1])
-        ):
-            out.append(f"{long_opt}={argv[i + 1]}")
-            i += 2
-            continue
-        out.append(tok)
-        i += 1
-    return out
-
-
-def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = build_arg_parser()
-    raw_argv = list(sys.argv[1:] if argv is None else argv)
-    args = parser.parse_args(_normalize_pattern_argv(raw_argv, parser))
-
-    if args.list_presets:
-        _print_presets()
-        return 0
-
-    if args.strip is not None and args.strip < 0:
-        parser.error("--strip must be >= 0")
-
-    excludes: list[str] = []
-    # Presets are always glob-based even if -E is passed for custom patterns.
-    preset_globs: list[str] = []
-    for preset_name in args.preset:
-        try:
-            preset_globs.extend(_resolve_preset(preset_name))
-        except ValueError as e:
-            parser.error(str(e))
-
-    for pat_file in args.exclude_from:
-        try:
-            excludes.extend(_load_patterns_file(pat_file))
-        except OSError as e:
-            parser.error(f"Cannot read --exclude-from file {pat_file!r}: {e}")
-
-    excludes.extend(args.exclude)
-    includes: list[str] = list(args.include)
-    keeps: list[str] = list(args.keep)
-
-    if not (args.preset or args.exclude or args.exclude_from or args.include):
-        preset_globs.extend(_resolve_preset("all"))
-
-    try:
-        matcher = PathMatcher(
-            excludes=excludes,
-            includes=includes,
-            keeps=keeps,
-            use_regex=args.regex,
-            ignore_case=args.ignore_case,
-            invert=args.invert,
-        )
-        # Always compile preset patterns as globs so `-P ... -E -x ...` works cleanly.
-        if preset_globs:
-            preset_res = PathMatcher._compile_list(
-                preset_globs, use_regex=False, ignore_case=args.ignore_case
-            )
-            matcher.exclude_res = preset_res + matcher.exclude_res
-    except (re.error, ValueError) as e:
-        parser.error(f"Invalid pattern: {e}")
-
-    try:
-        input_lines = _read_input_lines(args.inputs)
-    except OSError as e:
-        print(f"Error reading input: {e}", file=sys.stderr)
-        return 1
-
-    out_lines, stats = filter_stream(
-        input_lines,
-        matcher,
-        strip_level=args.strip,
-        drop_empty=args.drop_empty,
-        drop_no_diff=args.drop_no_diff,
-        filter_stat=not args.no_filter_stat,
-        add_notes=not args.no_notes,
-    )
-
-    try:
-        _write_output_lines(out_lines, args.output)
-    except BrokenPipeError:
-        try:
-            devnull = os.open(os.devnull, os.O_WRONLY)
-            os.dup2(devnull, sys.stdout.fileno())
-            os.close(devnull)
-        except OSError:
-            pass
-        return 1
-    except OSError as e:
-        print(f"Error writing output: {e}", file=sys.stderr)
-        return 1
-
-    if args.stats:
-        dropped_total = stats.messages_dropped_empty + stats.messages_dropped_no_diff
-        print(
-            f"Messages: {stats.messages_in} read, {stats.messages_out} written"
-            f" ({dropped_total} dropped, {stats.messages_all_filtered} had all diffs removed)\n"
-            f"File diffs: {stats.diffs_kept} kept, {stats.diffs_removed} removed",
-            file=sys.stderr,
-        )
-
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-
---me2s4zkt5yqhwdvr--
