@@ -1,66 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420314;
-	b=bidEGnXAoHXoGlbV19SSY5tDK9a+7UCoQazi3KGRr8wUMTOubTZMevMzz6nA9ME8b/HO
-	 FQLptZn4yF3L0IR0y3cP3pihQOvwSFQ3DGgw2Ji0xvUcJBEz4acp9UJqRN0x3BL1wflA/
-	 2yhNbiPruuzhOPvjqS6F7EnOfNRnRHf2QKFJ5rBaU0xpOPHxD+GQle0yKSXQVWlDywHgG
-	 JlZZH3FkkT5bgXVzvKcIek7VX0d2rPfxG0HjcH9LVe7kvVLN0dM5P3JAXU5eAJg+bIrpn
-	 65DfOTGZi0HmE9l8tqk51pUAI/6s6AUeWToJKsRD7XNAQr4g6gFGQPlvC9NdlRypH7Q==
+	t=1797420372;
+	b=Qk+ie7TOcXt0XHjwtc/EJCbMxv+OyOi6zKEQNJrUlnwia8z/gcndeZS/QUuQirsCxdEJ
+	 KwAYjSFQ/DQ/GYgjDnrLgc0EJhOaVWFwKnAoku5NY9LL5e6JY3OoACblwHuPjSCoBKxLU
+	 vzQvJVhyunUDg+ZSE1DkY2csErYFGExAFq8Ms32zIic8ZcoF04/M+MXEmNj9S8be7YpW/
+	 pzT6d5LSZwUPv3wxit4NweAW01DIQ1r5EyW5WFMXoZ3JTzmym+mMOxbyShykSB5W2984g
+	 oiYtGuM/85h/TxeYwJDecbhqvNk1ZHocXqzaHpueLPFx3GI+E0HOwPHPv0Y/jGiPSvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420314;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=bWoBoOQaznLBGp1cVz++xNKpcOpT3n39ApdfE2UXdJc=;
-	b=SXrVdo123Oj+p69ECgfXg7Fi6phRcBz942QRTLWKEudoa8qcpUweoy6LMQ4KhThASxIg
-	 DthZbTo0QPdVOUgO4oNFoVQvBivn5kDnvayh45BgwNlwVyMGgdByERtRubaXsdJAFnKHi
-	 9lFoEbrqU06f1/cNr0yUjfTPdLJyI4GWlFFhDqC4Fuesfjlg0fS4SBOmGrQxjlPjtgu3O
-	 gHA6KgvPbtV/utysAxzgcKgWVFBo4/CYKvcJZfCawDVosq+7YUcW/XCclPiEjBX74kWne
-	 CG+L5GRCyXyK2orOU+7ZZxyCGUtAquB04j6KgMyddlS9CFA6a1dENW7ZcMSdfGk6zkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420372;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
+	b=C3arLzQAzBXkv3Le9X8Id0CpUrZ5blx6y6J7FzZB6PsAZVLJXc4XH3q8TA/RpFqfqI2M
+	 s3pogLuta3KrwRl6BpghJfW5p0IyUhUf9WProfXPlcokmR+ueo96V/a3cuBXG3dGd6hFe
+	 m1K0p2ZgfA8uT5kCgQuXYxYrG7PyjgAlGB1ciwaBSdixqdmlHe+5WMjsnOYjRfiLQBiQL
+	 hPk260pPwhjtbvGcYsUE0wUdNXdxNc12DPQhWHGiFBOtsmLXbbLge8fGzdw6RP3gEwG4U
+	 CTPTSdTE2O+8jFhF6+bLplFJfSL4AfVQ+VfD4lmCfEjZZ8pqbVyHc/aHKACfd+zC4Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="bYNk/7uk";
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OTF3YbSr;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F57606A31D;
-	Wed, 16 Dec 2026 11:25:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F57606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50ABE606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50ABE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bYNk/7uk
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jqBR20CPbz5B1Jc;
-	Wed, 16 Dec 2026 19:25:02 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797420302;
-	bh=PVY4kqPLy10jZlOL9ojCWv8QPkyLPelVlGHRwc3sl3o=;
-	h=Date:From:To:Cc:Subject;
-	b=bYNk/7ukxXxYJoB5Jt81dhgdxFfzWQPUolN4TDgqLEgy4Dl2PFGiAkQu42DiKvIFN
-	 RooDXbSadygWCHyoif8JPb+1F6mWE8ev7bmhxPAZSDCOfE5nvEbJ+zYF2+slGkVdBO
-	 ul0Lh4e+niH1PNQr/LpRkJoBh7IlibnvDQUrAx6g0sDoGZBkouCBDJZAlhAlcnWxmF
-	 CO9+RTnjqLI4akTZa2xq3FxThoHn84DA2QX+MuGlILD2bW4bPW9Muh4JQQXSEukm3+
-	 qqUJBrj4iFQTIsDcCj4sW3MfNYJ8brETgBLz86qoZ9eOL81KwUNveiQlkFVCH5O4W/
-	 3UnHtccApM5dw==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6BGBOvVI016125;
-	Wed, 16 Dec 2026 19:24:57 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Wed, 16 Dec 2026 19:24:59 +0800 (CST)
-X-Zmail-TransId: 2afc6b22750ba22-35d35
-X-Mailer: Zmail v1.0
-Message-ID: <20261216192459908wGDJ2aNYdERp5r7GmcsGG@zte.com.cn>
-Date: Wed, 16 Dec 2026 19:24:59 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OTF3YbSr
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so11118965e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:26:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797420371; x=1798025171; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
+        b=OTF3YbSrRyklI0gQKoWk9yvEq5ItPuVM0JTBpGQxchUqIQYKnhYZz/qNxGfRCQibN3
+         Cei4CyrWMDukbnrFrFBwexRF82F+dujUyF5CigjYDvCuIYG+PL+A1NmiVYdIsIYkpIvU
+         ePeTcCPaKqxB0TVoUHeyDez7HZytsX3bSkN/iNY/Niy44ai2igtAy6UMKbFcPZAocuvS
+         Mljzz+jI4AP7k3meyglFgrz+Kr4S9mv93phpxTG8AXUxlUi+ev0igNlHRpHCpC2tKaB2
+         Ib0yuNbjjtYWZFURbPAkJJwT+2R9GdQSZXBi53S+2CE+1ZGmWEWk6LaEhDaaAMbSPGsJ
+         zTLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797420371; x=1798025171;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
+        b=IqYIO9rJ4tXfFqeFzosylGdVVXyeFIsbFA/RdL3no+jFAKfkm4WJLgCpMKbm2Ctr8u
+         4u4ptHxbbeWpiYeKjls9jxtKV0l5XWSMHPEqx29n8SdboIQftTwTVZANYzA4pOFvS0GS
+         yyYk030Pac66MNqGBmLCpBpsNfvI2m972tyIahQFrBwK6c4T+fsJLpz+5AHt+brJJlYk
+         CyCweYEZwfx36qdyuJslDqEVdKxXPCznp/N/VZG0wRTw4er8G4p9ecJVPN9KZK6gDjId
+         uiCmSfPSNVuo/ZvI8T5tgedojc913UFXTa+Xu5s92wyuiPt2IK+tx6bjsZDdYces295d
+         rbcQ==
+X-Forwarded-Encrypted: i=1; AL+hErHMINbAB9C9sT3YGYXKVSU7YT13jkK5GnLomy0wJ4ymQ4NsabLj/3TRoSB4wVjR/yMyRo4M20Ctmbcj8uw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIgnaJxc79Xk73LkNz0FYlfAUZr7parYuJ76gkzgzTh+5dko9f
+	zAPbM8K7IEAomTfSWGbr7PhJhIUEVlT9gg77nEAQ8Y9XSa2XuekAiP+JUeOuyP0xdLw=
+X-Gm-Gg: AZFdTZdK2/LDb3tkTfVimzJLSnhp5yhlW7XNRXZ6ND8n6DKhDUVvUrYM+zlqnrkgCDs
+	HyhHxeW6P2q6RrjUXHO1/IvhvO1Or3DzRWqoSrHcG98mB7laSheYjCK7Ph694DXf7sGb71hyoUF
+	Q2eO6G8522w9GMXMtJeaFEwsB0Ww7FGut8EgUCAVbe6UyExBD4NoZiRPh8CTpnmE2feaijnVbQU
+	QulM+vkK95AzREYvmpgirDDFdw4g2hiZo672amBPRBF5OAtlmcCoxdF1iQ1E7gmu72pStGizhSM
+	LYkvmIcgAepPonykc42L0CVk4lWJ4WhclOFqhbdGC1/ptK0dnB1w0Ndtxhgy35kaMxOA3E3XW83
+	CCB8PtfCUJ1U8tqygRjY51bDecuhNgSaBX9mTo3JgNP46ATQo2OJQXFpWES222ibjKPykHZLua5
+	2oEnqNZ/jDAKEqjMbW4W9dKRaMmRayvgvvJG9FUzfRq6P4rllRbQ1a9cbPcs23Y/N93HlgSBI/p
+	3YY95OV86mnYMTV1FmTqMhc4uu6sedFL8nL5RK/q/hm82sa8GHUIimYAsPqdSOlVhOUM3w2yqh9
+	qnKRRv+1s9RUGIGxT5u0fFpOSBBl67WzM2lnwnC83H6VUsGIFhVJgYI=
+X-Received: by 2002:a05:600c:8b11:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bd936b2593mr39756865e9.23.1797420368667;
+        Wed, 16 Dec 2026 03:26:08 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm4995740f8f.33.2026.12.16.03.26.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:26:08 -0800 (PST)
+Message-ID: <1abe0e70-e690-4d63-862c-dfeccaa4d009@linaro.org>
+Date: Wed, 16 Dec 2026 11:26:07 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,114 +89,125 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
-Cc: <bvanassche@acm.org>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyXSBibG9jazogcGFydGl0aW9uczogYXZvaWQgb3ZlcmZsb3cgaW4gdGhlIGVuZC1vZi1kaXNrIGNoZWNr?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BGBOvVI016125
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Wed, 16 Dec 2026 19:25:02 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B22750E.000/4jqBR20CPbz5B1Jc
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
+From: James Clark <james.clark@linaro.org>
+To: Namhyung Kim <namhyung@kernel.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ Leo Yan <leo.yan@arm.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ coresight@lists.linaro.org
+References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
+ <ayHHX0tHyEpvAlb7@google.com>
+ <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
+ <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
+Content-Language: en-US
+In-Reply-To: <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-blk_add_partition() limits a partition to the end of the disk, but the
-check computes the sum of the partition start and size in sector_t. A
-parser that reports a sector count close to the end of the address
-space can make that sum wrap, which skips the limit.
 
-For example, the EESOX parser derives each partition size from the
-difference to the next table entry, so descending starts underflow to a
-huge count. The partition is then created with that count, and
-bdev_set_nr_sectors() stores the shifted value in a signed i_size that
-turns negative. Reads on the partition return EOF, writes fail with
--ENOSPC and lseek fails with -EINVAL.
+On 16/12/2026 10:33, James Clark wrote:
+> 
+> 
+> On 16/12/2026 10:18, James Clark wrote:
+>>
+>>
+>> On 15/12/2026 23:03, Namhyung Kim wrote:
+>>> On Mon, Dec 14, 2026 at 03:01:33PM +0000, James Clark wrote:
+>>>> The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
+>>>> re-orders timestamps to come before context packets. This is needed in
+>>>> Perf because the context must be processed after the Perf events for
+>>>> that process.
+>>>>
+>>>> There is also the new API to clear the program image cache which we 
+>>>> will
+>>>> use in a later commit.
+>>>
+>>> It seems opencsd 1.9.0 was released this month.  Isn't it a too tight
+>>> requirement?  Many users may lose the support with this change.  Are you
+>>> really ok with that?
+>>>
+>>> Thanks,
+>>> Namhyung
+>>>
+>>
+>> I think no distro is compiling with OpenCSD, people are only making 
+>> their own builds of Perf, so they should be able to pull and build the 
+>> new version pretty easily. If it was in distros, I agree we'd have to 
+>> wait for the OpenCSD package to be updated there first. Unless there 
+>> is one distro or Perf release that I'm not aware of doing it?
+>>
+>> We did discuss a fallback for old versions, but after the refactor it 
+>> would basically be broken. The only way to fix it would be to have 
+>> both refactored and old versions of the decoder in Perf at the same time.
+>>
+>> It might be an annoyance but this is a one off big change, and it's 
+>> worth the temporary pain IMO.
+>>
+> 
+> Sorry Debian does link with it. We might have to add a fallback.
+> 
 
-Compare the size with the capacity remaining after the partition start
-instead. The preceding check rejects a start beyond the end of the disk,
-so the subtraction cannot underflow, and the existing warning and
-truncation still apply. A parser check would cover EESOX only; the
-end-of-disk limit should not depend on every parser validating its
-input.
+So the fallback is not as bad as I thought. With the old version of 
+OpenCSD, it only mis-decodes the first few ranges before a timestamp, 
+and after that it corrects. That's the same as the old behavior that 
+we're fixing so it's no worse. I'll remove the version bump, put some 
+#ifdefs around the new features and add a warning that a newer OpenCSD 
+will give better results.
 
-Read the capacity once and use it for the start check, the size check
-and the truncation, so that a concurrent capacity change cannot make the
-subtraction underflow.
+Thanks for bringing this up.
 
-Fixes: ac0d86f58095 ("block: sanitize invalid partition table entries")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Changes in v2:
-- Read the disk capacity once instead of calling get_capacity() for the
-  start check, the size check and the truncation.
+>>>>
+>>>> Signed-off-by: James Clark <james.clark@linaro.org>
+>>>> ---
+>>>>   tools/build/feature/test-libopencsd.c | 4 ++--
+>>>>   tools/perf/Makefile.config            | 2 +-
+>>>>   2 files changed, 3 insertions(+), 3 deletions(-)
+>>>>
+>>>> diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/ 
+>>>> feature/test-libopencsd.c
+>>>> index 4cfcef9da3e4..cf4f086960f3 100644
+>>>> --- a/tools/build/feature/test-libopencsd.c
+>>>> +++ b/tools/build/feature/test-libopencsd.c
+>>>> @@ -4,9 +4,9 @@
+>>>>   /*
+>>>>    * Check OpenCSD library version is sufficient to provide required 
+>>>> features
+>>>>    */
+>>>> -#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
+>>>> +#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
+>>>>   #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
+>>>> -#error "OpenCSD >= 1.2.1 is required"
+>>>> +#error "OpenCSD >= 1.9.0 is required"
+>>>>   #endif
+>>>>   int main(void)
+>>>> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+>>>> index 576afb8ebfb6..45f6d54197b5 100644
+>>>> --- a/tools/perf/Makefile.config
+>>>> +++ b/tools/perf/Makefile.config
+>>>> @@ -534,7 +534,7 @@ ifdef CORESIGHT
+>>>>         endif
+>>>>       endif
+>>>>     else
+>>>> -    $(error Error: No libopencsd library found or the version is 
+>>>> not up-to-date. Please install recent libopencsd to build with 
+>>>> CORESIGHT=1)
+>>>> +    $(error Error: No libopencsd library found or the version is 
+>>>> not up-to-date. Please install libopencsd >= 1.9.0 to build with 
+>>>> CORESIGHT=1)
+>>>>     endif
+>>>>   endif
+>>>>
+>>>> -- 
+>>>> 2.43.0
+>>>>
+>>
+> 
 
-v1: https://lore.kernel.org/all/20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn/
-
-Tested on 7.4.0-rc5-next-20261130 (253f86660c1f) with an x86_64 QEMU
-guest and CONFIG_ACORN_PARTITION_EESOX=y.  The 8 MiB virtio-blk image
-has an XOR-encoded EESOX table at sector 7; its first entry starts at
-sector 4096 and the second at 1024, so the size of the first partition
-underflows.  The unpatched and patched kernels are separate builds of
-the same commit and configuration, use the same initramfs, and differ
-only by this diff.  A static probe opens /dev/vda1, reads 512 bytes at
-offset 0, seeks to offset 512, and writes 512 bytes.
-
-                            unpatched              patched
-  vda1 size (sectors)       18446744073709548544   12288
-  read 512 B (bytes)        0                      512
-  lseek to 512 (offset)     -1 (EINVAL)            512
-  write 512 B (bytes)       -1 (ENOSPC)            512
-  vda2 size (sectors)       15360                  15360
-
-The patched kernel logs "vda: p1 size 18446744073709548544 extends
-beyond EOD, truncated"; neither kernel oopses or hangs.
----
- block/partitions/core.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/block/partitions/core.c b/block/partitions/core.c
-index b5c59b79ca7c..8dd97cb3d64c 100644
---- a/block/partitions/core.c
-+++ b/block/partitions/core.c
-@@ -533,12 +533,13 @@ static bool blk_add_partition(struct gendisk *disk,
- {
- 	sector_t size = state->parts[p].size;
- 	sector_t from = state->parts[p].from;
-+	sector_t capacity = get_capacity(disk);
- 	struct block_device *part;
- 
- 	if (!size)
- 		return true;
- 
--	if (from >= get_capacity(disk)) {
-+	if (from >= capacity) {
- 		printk(KERN_WARNING
- 		       "%s: p%d start %llu is beyond EOD, ",
- 		       disk->disk_name, p, (unsigned long long) from);
-@@ -547,7 +548,7 @@ static bool blk_add_partition(struct gendisk *disk,
- 		return true;
- 	}
- 
--	if (from + size > get_capacity(disk)) {
-+	if (size > capacity - from) {
- 		printk(KERN_WARNING
- 		       "%s: p%d size %llu extends beyond EOD, ",
- 		       disk->disk_name, p, (unsigned long long) size);
-@@ -560,7 +561,7 @@ static bool blk_add_partition(struct gendisk *disk,
- 		 * example camera firmware, but we limit them to the end of the
- 		 * disk to avoid creating invalid block devices.
- 		 */
--		size = get_capacity(disk) - from;
-+		size = capacity - from;
- 	}
- 
- 	part = add_partition(disk, p, from, size, state->parts[p].flags,
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
--- 
-2.27.0
