@@ -1,108 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797402999;
-	b=Zbzax+tUe/Q4Y1IXjwrYjGWN242RFwcQGjeH586nigvTV4McHJsXSvFH7I3OBfaexBtb
-	 QmRJcH1X9sgBYQNHlPBtSlF9u4mbMxj9Coh3WXWqiKvTUIuDhCpW3MHhJ82DGyxuARaCK
-	 /OaB/MYHp94DvZbq4eOZtiY9OAvIAlNXa02TFMbW1i/lebUuqpSDXm9TfXuWFaRocTobb
-	 q2KcZscznvDBniHJ6X5DpGztdx8/b9lkF+6Jwz1bd7KWZUnkf/ilzoNc4Vs/kVnWREJqh
-	 vprToFO+eYWYhaTBiZXAOEuO5xCYhLndb8zlDXxPFA2KkUsmAQB1uhtIsJXjuYJvOpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402999;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MInEeJfAwqRrB8mrqzE3sm7YmF5A9truDF/eZuRl6bI=;
-	b=r8s0iWnfiuXZDYCAdn1T2KokRcGeUc0VH4Ghr9wSyZj6vrjMGgL1DlQTDDXHLT+xG41R
-	 0GSQ5YjGpw0yZhrDgVQeFqHfHtr9AqqXjvaz1zKLtYFfgjU1uu3JBo+FBapFu7hquS1sX
-	 tGHm5hmSOU5+F+PqsNsUkDqN68lvUeLZ57mKPlrryTeRKfbqpqfcUuA5FktkqA3mKzMaX
-	 l8RJvATtGJi+jrCFLsodximBRXl+4TI7innQi+xy3LgqfnbDevDPf1S4Jdembm+zjHRMh
-	 PGzAhSbc3Wwze/hj/w1VyQzIYOs+MXeFddCVHwKoDx3EMU6iZ95XKOZzzgJF0S7S4bg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Cce8S2CH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.60
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011060.outbound.protection.outlook.com [52.101.57.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797403016;
+	b=o6Ea6NKK4zTpJgwkhDGbHl5zDFVb/iuPZhHUUqyxzNnL3d6yG3+OMsE9JaeMVlp662tf
+	 encwdHuTpXWFu83LKYEqh3DVNpavf1sD1AIV8n6anxpPwn34vo4yIlOV4l12/t/1Dx9g+
+	 kENxAWXtbPUk0MWtghu//IU7B6E1CFvk1wceclwo6Bocb4TdgNJBRIWUql/tPMdWYLr+g
+	 pJvSlk8nG/Ac2GAUE5eoPjIdLDNVPCaCD5weAXuIVkAJO+m/Qh4JwV4yW2snFO/gvntlZ
+	 m5Wsd89O3QOC8YQtMAEEbI0E20WUpFxeKoG7LyybiPZI//cGIEpwUwgEDDUArBJHPmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403016;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=jf6SR7R1RhxGVf0whnHzuiPmG6rD1aFtNYrG8Z4v0dM=;
+	b=U+TMRf7VuGb57WNryx0GHn9JCfaDzr0noLvfhtAK8Kcex0+VChsRHe+a7JQXmYKHaKGj
+	 /+hW3ERfrLUUZ1Ss8J3bRf+m4x2nZYkcyN8lEbWK8l8HzRq9IEJvq0bhkYKM5gRM1Q9gq
+	 3HT8eWN56mZ5t34H8Z3vKCbwCY6J4kPBDVScyyNSeC5fRSyoJMZATgBq6DoTotjzTyeAm
+	 ZOT1/NtkabkP+fbz0RZooQ8TDKohJRIoVaBa6eBFVslGFLHPE4FrK9PDnd0Q8krSsW1ij
+	 FQDc4G2jSFBpn9AO65nKG9xS8kcI6hGmcw3iir/pcU30esKHm9lgka4ibXZuiFEQxCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrU6Zz2f;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0546606A31D;
-	Wed, 16 Dec 2026 06:36:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0546606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45539606A326;
+	Wed, 16 Dec 2026 06:36:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45539606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Cce8S2CH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q2xEPZpu8u1ZCSknViAJyU2++L7N+KyXEnQQMpfYFsolkI8tiIXIrEWc9RV+zMWpQGRBAwl4w/O9D6bhcD3qDgI6TuIrW/9jlskU4CeM0H6WQdpQ83SOuPVeLrC4KnqpQsyQn4Pv5HLDl11TVHQ8JeJlvMUIvDj26YvwaQrQlsvnajIU3zrhdDPGnBTP3p6P2tszeSrs33MDVwEgrM7aI+O2nQdopdLEtoh0Jz+nxQk/rVh4gNmKsv5/B3LkGTTfI2RNuumKq86fZO2bSlVw1RMgJ5uRouCxh+KO5x5VDrWlAwc07ZIM+yMMtgvDx7A/4Hs6DZ6L9W32BCR7aZNq/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MInEeJfAwqRrB8mrqzE3sm7YmF5A9truDF/eZuRl6bI=;
- b=nAESQk52CgBHwFj5y7C3Dm+UYTttOUcJ48FPp+uSCXVRLQU28apuR0QYDITzVCLNABxUEriFqL/R2RekKXuAMzH35cdSnmRmJtQZPz/TBO3+14kiENxYcG7eFQ/QqpAmqbhJy3Ff9xICrjc9X9pIZ6bn1eZC26B4cpAVxBgl/LgUfwmLV3cqTlEySIHO0pvnfO0mz0wwKcoy9TNfsec9XJ/Yghg3L/G9TTfeWuWVWjMs6alOBhLVC8Rq3nDsP16FrRk7BzpDs3bds1oohBHuXaq5sm7EjBrNNhPxTp08hwDoydoJGalQcgdht+2IJbRZQrDCCCWWw0GLqZLuxBYJ4A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MInEeJfAwqRrB8mrqzE3sm7YmF5A9truDF/eZuRl6bI=;
- b=Cce8S2CH0dUiiis5m2LVN9+0/4iJijPzAPdVOqNskSi7IMETs/0oMYgT9YUFu5YEP1TKJBGs1HiHyeKgV+vxVgrdQdbNgGmV76lxnoy9PJ7+3G+c+eskghernwEcRMZoXvo1E6jLrkOFzv86WY4n8hOCxhH7iuMAzKzwLbq01QhjuAT0nWru1bCKnDAk5uYOjek2xl7cebqPGy8RNvQWsaJhAD7RY/5YID37KakoET4hrvHtXyuu3QLAHSFy6hDbJqMfoO5VOOMtIKdiFY4CM8HKgKL09el0D0XHMOncF4FGqJrkBO34/JGLQw6L77YnE0TLzQwxVH5VGV5iB69aCw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by DM4PR12MB6591.namprd12.prod.outlook.com (2603:10b6:8:8e::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 06:36:32 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 06:36:32 +0000
-Message-ID: <e4b1ac82-1031-4108-83ab-b38872411aba@nvidia.com>
-Date: Tue, 15 Dec 2026 22:36:30 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
- transmute::FromBytes
-To: Adam Elkerkouri <adamelkerkouri@protonmail.com>
-Cc: Gary Guo <gary@garyguo.net>, Danilo Krummrich <dakr@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, nova-gpu@lists.linux.dev,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- rust-for-linux@vger.kernel.org
-References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
- <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com>
- <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net>
- <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
- <H0Of-0Sv6GAj8d6UmFSpRx3nRq5fjIXEM5DU1ItT7sjDX43-qfBmDi09JVkpOLwvjOGaGMx1NKsHqEfs5UceBPAQm9JhX4VEuQZn5minogg=@protonmail.com>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <H0Of-0Sv6GAj8d6UmFSpRx3nRq5fjIXEM5DU1ItT7sjDX43-qfBmDi09JVkpOLwvjOGaGMx1NKsHqEfs5UceBPAQm9JhX4VEuQZn5minogg=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0166.namprd03.prod.outlook.com
- (2603:10b6:a03:338::21) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrU6Zz2f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797403016; x=1828939016;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=jf6SR7R1RhxGVf0whnHzuiPmG6rD1aFtNYrG8Z4v0dM=;
+  b=LrU6Zz2fHIas2X++7QpRzwpD/704hculoUcceNPJefZrxdk+4P45Sm2I
+   zFPAr93m9MVp2Nhyhq/x/7z4Anlxx/sv2uuf3oTZKoLORSe5FnUkeYdSJ
+   tphbAaV+EdApN7aUFQ8A+PACljC4YfhrVuj94xnDUtyCYdrxEwdgaSgtr
+   yQeuzKyMHB2U1753GfgcDl3//EGQc+CVwYQKlO1libhI9pRYCwJ3F+Ojk
+   hv6WFEoO7kqZbpNS48HoBMBop7xrYOGajR77wagT4aiN/xPrvbQbiwjvx
+   s5givMcL9kSJzBAL44TCjp010is5JnK1FBR65u6PVsb9rkf/1o278PrKK
+   A==;
+X-CSE-ConnectionGUID: 3HIJtiJ6TISFbqiARHPn8g==
+X-CSE-MsgGUID: W/FvegtPToyeUp5mQt0btw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6431257"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6431257"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 22:36:55 -0800
+X-CSE-ConnectionGUID: Qs5bVpEyQV6ptRXDAGpGCQ==
+X-CSE-MsgGUID: al9lnEmHT5yUopB6rEt3mg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17089987"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa008.jf.intel.com with ESMTP; 15 Dec 2026 22:36:49 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 8337C99; Wed, 16 Dec 2026 07:36:48 +0100 (CET)
+Date: Wed, 16 Dec 2026 07:36:48 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+Subject: Re: [PATCH RFC DNM 13/15] thunderbolt: Introduce Qualcomm USB4
+ router driver
+Message-ID: <20261216063648.GH210128@black.igk.intel.com>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
+ <20261201083618.GV953667@black.igk.intel.com>
+ <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,93 +101,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|DM4PR12MB6591:EE_
-X-MS-Office365-Filtering-Correlation-Id: 65360469-1808-488d-c9ab-08df5b3eec35
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|10070799003|4143699003|11063799006|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	uDKiZrUabEANyhCEV16EXmc/vjJD4vLrmYTdkABOe5WF5cFR4GWdL3VXbIaO6EtZ3xAExMvDKwTKUaaM0znmfmbQ/BOPdRlb/Jqe3zbmQYqiKLyyFzWk35Y4e7YCKGQYgh6es/g0/Juzqd6eypKfidt3n6alI13tVOk5AlveLKdvmsepAWH9qwzMmtAQQbQl6WYI6D8RNeGpdRvXrrF2Ps5SAEm1SdHfk3wCrNIHhhlo0PWS8mrBzMg5YwSDOgfPq83gHoaNlzF3ArH8aiHEzlSg5HcEpBz9+ptIbef9aMkKwfwmzVPeoPwGfoimfiPjsof18SVaofTGstx0CQ59Q0jicjsXYjKTss0TPCv5b2vNJBaUkckr/y88wzjiNEN/97YsnXednRr6TEYScqC5oHDGouBEQAPK6N/kMqVITA7f98z8bAUjQb5fWf4Dk27JqAMv8ElIWu2CeIEsJPdSqKCeuPlLWXNwH4BRKqVqB3AoLlem8H7Ekkv9dppI2UrD88sORi4Yb7Ry8LqcHGzb2GQVdpivvERRU8Z8EQUbeLiznwQFDAR+wP7uSUrReIgl0Sq2ZCd+jukkA1pWDHu4XQ7Ox3zFPWjARlRMxPXXpR3Ll2z2H4WUIGh2QyzH8I6DcWbPZe5HIqzfNjT7Ki4nvrxSi2IiBgH7E2268xYbuAU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(10070799003)(4143699003)(11063799006)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VWJaQWRkQkc5Mno3eTNYNmRYWTc4WGF5YlBhS3RKZC96UUJDYVR6Vzl2WEhl?=
- =?utf-8?B?ZGx2VDhaUU5OYkw2U2h2TlhyZFRRQm0rb3p4SUg4bVlaZlkxdVE1REFIOFZK?=
- =?utf-8?B?bS8wYytuQ2JJWlBIcVovVTFLWW1waVhMWXNaT1IzSTdsZEI3azlCc2RMb2ZZ?=
- =?utf-8?B?QXJ0Z0IzQThYUk4zMVMzR0VtTHNVTS9vRDhsNGtMZThONUU1TXZtS1VoTzlz?=
- =?utf-8?B?Qml1UFNYeVVqcXIwTVR6NDFJaHpUV3R2QTJqdEo4SUVtK2lqU21GVWxLanFZ?=
- =?utf-8?B?TER6Q2NvZWdKTWtQNkIvVnVYSDFvYWRqRlNMOXhpR1BlZFdmb0R4QU84WVRz?=
- =?utf-8?B?QnVVZkphS2ZxR3FoZUV3alZGTC9yZWVrMTJIcXB0ZE9xckZYYXIrVkFNQUg5?=
- =?utf-8?B?ZjFCOHVqUG8zRWw0dkh1a1RnZEdnMm54ZEcrMUp6eGpjVDFlNUhwR2JxNFVW?=
- =?utf-8?B?THI0bjRiTlcvMGphVkNWeEdJeVdBZG1uWVYvczlQV3lwOXBrWTJ2a1JhV1kz?=
- =?utf-8?B?d3JnZzJMNTZiNDJxd3NNemtnSTBzdDJmSmtJZHU2cUFwRUs2RkIrMnlSVDNL?=
- =?utf-8?B?eXlrY21wbEJMUFdYS1RVUThsL1hIQjdPNGhDb1ErWUtPMzdrdERERHg4UWpV?=
- =?utf-8?B?T0pjUlVleU9PTTdDQm1HVDJaSStLaU1aVVRGNTk1WHkxT0ZXWkFXK3ZGTDcv?=
- =?utf-8?B?OEhET3kzalVpWkk3d0RIbGZzQ2V3RExCODIrcmRmWk0zVE9OVXBxcE1kWkZR?=
- =?utf-8?B?NmZ1T2EwbTJqSDRldUd6Rk1YSkFoNnE4R1N6enpESVZqSTNFYTZxSlJVLzdK?=
- =?utf-8?B?eThBTWVQQmVaZ2lzRlJ4QzBwU002NnBFVDVXK1JWUk0ySFBWUmNoNGVKc1Y4?=
- =?utf-8?B?L1RVNHVNKy8zMzRRM2RYanR5MUJyTUt3RjJjaW9pcDh3ZkkwTHJSbXdNaWtq?=
- =?utf-8?B?c0huTXd1dCtYaEVDUy95SkRqSDhHdExmVGJ0MjdpcU9oais4RXp3dzlIeG5T?=
- =?utf-8?B?eCtEdnhpakxuOVpjaEQ0a2FxZXE1VkxLc0FDWUV0K3dFUTc1U3YrY0dmTXNF?=
- =?utf-8?B?UEVjUmtTWFdBMGppNjQxZmRCNXpReUsyQlYrTk1NeTYzLzg0NjE5N3JnakFm?=
- =?utf-8?B?ZUNUSyttdURVWFR0enhieVV0emJMUERJZTVOLytxS3gxUFViVXA1RXZTZXFH?=
- =?utf-8?B?VWE5dE5xOUlMMHBrcWlLWlBIL2w5MTZ6WVVWeFVlZDlBQzhreFVmK0NGeFBD?=
- =?utf-8?B?Ui80cHpjSzFuN0hwNjB2RVhYamt2YnF0VjRXbmJhVUY1WU0rSjEyUzBScHVr?=
- =?utf-8?B?WDhBN1JpWmtYNDBaR2NOWVRGWTdjNjVaRVJPamk0T3ExK3RsaHVKS1FKQVdX?=
- =?utf-8?B?MTRoRUxab0NqN1JiWVlLQ255RGp5RTNkcHJLYmU5MmhMOWFtZnpMdVNpTkhF?=
- =?utf-8?B?Q1BibmJIQ2JPNTB4ajZNbkRjYTdOWTdYYWt0VWNDVFcwUHA3TEllTDNzNFk0?=
- =?utf-8?B?bk9FeXAvb0gzWDkyaThlWkhPRHNvUjZSQ3dGSTg5OEJWZEVuVmFhMlRsWkZQ?=
- =?utf-8?B?OFRlMXVIdmF5ZXlvR2U2cTM5ZmdMdCtaemN3K09DNHNpYWI5c0RrK3JsL3N1?=
- =?utf-8?B?NjkzU1FscVBKRHhWb0hjWjdMd3RIT3BCZFNpMDZGanVsMFFQdDJPZVdTYklV?=
- =?utf-8?B?R1Q0TGNSTEJrR25COExrUWROMzNXRUt4MEkwUUo2a1lDVnNwb1FncnI3aEUw?=
- =?utf-8?B?dmVVNUsrOUU3SWMxVFMreDBPU1Y0TC94L3I3dVpScHdZUzNLbXlJMmpaUEZQ?=
- =?utf-8?B?RktpV05wN0FlTWJ6aTJKT0h2a21KVUgxZVQwbUxobUY0S01YajVhRHc0ekIx?=
- =?utf-8?B?ZDYyTmFzSkc2QTFOUW1EZkRYcjZlbHBqQzQzR2RuR2hFWSsrM2ZFZUthY2pE?=
- =?utf-8?B?OFBSRmgrbnhqSGJacko2TXBFMGpOUTR6Z0dHaTVmUUdrdzg1SFprNTR6U1Z5?=
- =?utf-8?B?WWlZdTVvQ01ONFlOUEQ1b0tZWnJSSXRDaHh4d2RxSVhuR3YyMjYweVBiVDZB?=
- =?utf-8?B?MWdEd2FQTzJZNHFmNzNPcVhTaTdrcm41ZnBKVS9mN0xpdk0xbnZ4MlNCblFB?=
- =?utf-8?B?S0RXUTlYLzNSQ3d2elkraTM5czZEcWdrRHQxM25Sc1g3Y0M1V0NGczFIWWl6?=
- =?utf-8?B?WkVNR0JjSWNXTkw4U3doREZZdlVSNHRtd2FVR2FiaUhFRVhKbXk5WEYvZmFi?=
- =?utf-8?B?OFlvUTNPV1lvbmNrSS80Y2ZGa0Y5eVpoeWtMd3hJZzc0VVR1ZW1tQndxK3pV?=
- =?utf-8?B?OTYyZnUya3lNbk1HSVFUUnRVWDcwOGd1MFQ0Y2ZHR0psUFFMM3hIVWw3WDRW?=
- =?utf-8?Q?RVz1A04hNBxXYkU8=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 65360469-1808-488d-c9ab-08df5b3eec35
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:36:32.0149
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M6Cwnto9/P/SYRNj+i/qtnZDq6aIDfav/giBB9KIQkWdZNUIHnDl9J7hNsNvdx/m9Ek9KXDVoj0iVI4DDW04lg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6591
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
 
-On 12/15/26 8:49 PM, Adam Elkerkouri wrote:
-> Hi all,
+Hi,
+
+On Tue, Dec 15, 2026 at 06:27:32PM +0100, Konrad Dybcio wrote:
+> On 12/1/26 9:36 AM, Mika Westerberg wrote:
+> > Hi,
+> > 
+> > On Tue, Nov 24, 2026 at 09:01:42PM +0100, Konrad Dybcio wrote:
+> >> Introduce a driver for the in-house Qualcomm USB4 router driver.
+> >> It consists of resource enablement, uC firmware loading and
+> >> communication, Type-C infrastructure and power state handling.
+> >>
+> >> Unlike many other implementations, the power state of both the router
+> >> and the native protocol controllers has to be manually coordinated,
+> >> which much of this driver ends up doing.
+> >>
+> >> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> >> ---
 > 
-> Thank you both for your responses, I really appreciate it. I understand
-> the concern around AI-generated code, especially since nobody here knows
-> me. I never try to send anything that is purely AI-written, I always
-> review, and I am honest about any usage. I'll be sure to introduce
-> myself on Zulip and check before sending patches in the future.
+> [...]
 > 
-> I did want to test this, however the only GPU I have access to at this
-> very moment is an RTX 50 series card, which does not boot through
+> 
+> >> +/* ROUTER_CS registers */
+> >> +#define ROUTER_CS_CS_1			0x4
+> >> +#define ROUTER_CS_CS_5			0x14
+> > 
+> > CS_CS? And we do have ROUTER_CS alread in tb_regs.h. If these are not the
+> > same perhaps prefix them QCOM_ or so to avoid confusion?
+> 
+> I know, I know.. The router has >20 register regions, some mixing
+> either backdoor-access or shadow copies of standard registers with
+> proprietary tunables and I tried to make *any* sense out of it.
+> 
+> "router_cs" is the name of the region that houses the spec
+> registers as they are (with the correct r/w semantics etc.)
+> 
+> I named it like this to say "register CS_1 in the ROUTER_CS
+> space" lacking better ideas.
+> 
+> [...]
+> 
+> 
+> >> +/* ROUTER_CONFIG registers */
+> >> +#define ROUTER_CONFIG_CS_6		0x18
+> >> + #define CS_6_ROUTER_READY		BIT(24)
+> >> +#define ROUTER_CONFIG_CS_7		0x1c
+> >> +#define ROUTER_CONFIG_CS_8		0x20
+> > 
+> > Also ROUTER_CONFIG_CS and ROUTER_CS_CS? Its fine if these match the
+> > datasheet but if you invented them then I suggest rethink the naming so
+> > that it's not that confusing ;-)
+> 
+> "router_config" is the set of proprietary registers housing a
+> couple of backdoors to a subset of the spec registers in
+> router_cs and some impl-specific tunables.
+> 
+> The precise name of this region is ROUTER_CONFIG_PROP, should we
+> go that route? (pun not indended ;))
 
-aha, I see. Yes, at the moment booting that card is so intricate that
-I can see why you wouldn't be readily able to test on it. We are in
-an awkward state with both firmware and patches, for that.
+I would use the datasheet names, so ROUTER_CONFIG_PROP_ or or some
+abreviation that is then easy to match and makes sense to you.
 
-> FWSEC. I do have an Ampere card somewhere that I can hook up later for
-> future use and to test this patch if that is still wanted.
+> 
+> [...]
+> 
+> >> +	/* The router alone can't differentiate between physical and logical disconnects */
+> >> +	FW_CMD_PHYS_DISCONNECT = 0x6,
+> >> +
+> >> +	FW_CMD_DEPRECATED	= 0x7,
+> > 
+> > This is not used anywhere so drop it (also ditto similar if there are).
+> 
+> This is the only public place where the commands are enumerated,
+> so I thought it would be good to plug the holes. I can drop it
+> if you prefer.
 
-Gary says no need, for this particular patch, so that's fine as-is.
+Yes, let's drop all the lines that are not used.
 
-thanks,
--- 
-John Hubbard
+> [...]
+> 
+> 
+> >> +	/* The uC is either down, or about to be */
+> >> +	if (!qcusb4->uc_online) {
+> >> +		dev_warn_ratelimited(qcusb4->nhi.dev,
+> >> +				     "Dropping cmd=0x%x arg=0x%x, the uC is not running\n",
+> >> +				     msg, args);
+> > 
+> > Does this happen how often? Is ratelimited needed? Maybe this can be debug
+> > instead or drop completely?
+> 
+> This is mostly a defense against the system being in a messed
+> up state.. I'll drop the ratelimit but keep the warn, as I
+> foresee the PM flows breaking a nonzero amount of times in the
+> future..
 
+Okay.
+
+(While there try to be consistent with the log messages that match the rest
+of the driver).
