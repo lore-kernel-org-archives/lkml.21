@@ -1,95 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797423911;
-	b=elk0a1qV1aM3W3Xw+y93iOp0sCTXte8P/6dvJa4IHGPYUzc8v1FgitHixLDuDMJxeD28
-	 UgSY/e6Q1oLvX0rpat7QBQrT30FveZ545af81h+JPgy13xYACF/VXBa/Vh+6qU+YVb5E1
-	 ny8mnlhL0v28Ii07L9ogApBysLOb82Y58VzOM4ez8/axqKAC1bG6A/0omuGKuc6qRB1DC
-	 ftl51Q0gzOgVKX8fQMc1INSIzjvAN5J/+VEb+L9chn36rsecJeWrMOodH6N+Urbo2jI4t
-	 RDA8HgekumazktmyRsSaOHFJ9p3ek/0dTPt9AkpB/zwQvWzNmZXeQegjWFeNc57BdjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423911;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ei5nQF55i4FkUSEc/vz82sadsmG9p2XsbcAKT5DPclc=;
-	b=Bs1u4LzzE8pJDCDHsorOooBUu3SYbMJuzp5eoxDOUUYRhLcT3Dej3QKMLj39gQyDu4wg
-	 mB8GhbiKpBUQVA0zWem0G9k4hq84Ki8tjIPMNuq2s469hot7J9Sq13pKHnSyia530A5ro
-	 iNM+HXLDZbG/qMm8aBcEfkfoDg1PqbiLsh1pyErfhwpDscz+zU8hjOWGDxOqb6fJVlfB1
-	 pRn3bWc4Af0njetVG/7Sf2JtEv6NsWJcIPq1PgdTuoOYP0JafeeTbc+QeZMkTNDcFVDaw
-	 cozEXH59gmFvZt/MGvoVtXZHBS0Vob/6aU19i7IG/LS0AS4FSezs5m4yGEXDFOrb6Hw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=I+kJoZu4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.69
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010069.outbound.protection.outlook.com [52.101.201.69])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797423951;
+	b=GqTE2JJPautqT7RamQIH0BmtiOiunEPR3fxyRqVToH03eiBCc81zHDHi7KnVLiOfpeda
+	 W4O4+Ot6am2pTRGucf9DhyBwKlLRnNpi/dXBHXD0RbPiaSwWVpRx/K7dFwau6c8wqS9sU
+	 vwDkG8KjYycN+AQmGv/dyAMNDH10GD6QeJs2sFjKkFlqoqRsYgjKLr8xCHo9Oy4GYb5ak
+	 cotrk68W7UJEB3lJGjAGdfYhH8KWVAq0tcmgN6TwlxuJaWb91Y3OScyrP/LoiyCCmcmTM
+	 i4w0l0zXYyK/p90KdQt4R2hYbHvGmWYbtpTLtkLWuGoUG08RXV0yM50UmGdaLHEU+GA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423951;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=HbUTNGkwrl8Kq9EgIH2/KVKnKSsXYUt5Jb1ZRj25D3Y=;
+	b=ZxOGnYSSDkD45VBgmebu3eVSG36seaLqBSdFsDcrO+As7j+fmM9UUN6J/V8H626eCso1
+	 sYtq4BWiQbsZ9yKmo8WFD8hrGabSTDT9/U8rnWNH0S/rJMiZrtjBq8NwP6lc0RpO+tPjq
+	 TuehDBjMmaq6/5XM9VLJNI+YnfGH9rTjWsW71S6nbsvFKnuTVLSF810O0jlpi8DpgbbSf
+	 gA9C0bHAI4C1aWM+Wjjm6erMdItIvnTjOtYFbw6NiaCh41mzrNWDkHn+4etLkTVADKr2l
+	 RR0sdqKrYBeNthx0bFO3eiuVQJW+qpud1LEAzZwZdIu6nHa8GZ/5TZkZoSBwb35XqCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYLiJMpk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N2NK40dW;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87921606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87921606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337C0606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337C0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=I+kJoZu4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YUZd7BjhiDDewVfCKX32Shf1gEFPg5kPnCBe/Hzz3wNtNIuFShHpLGvV2Y6lRSY5MgL7Ve3RjxC/folxx96EtJzSz9XrxzU0jImypsDW3PozSR/bNBV94gAzpcvOfUIUbj2dOPEzYLsdJfDSCil58ybLAc6kUjD0tHI28WpJ27x2nWXUOFf0TnOrmyZp0K0s+h6K7z9BDoM0fo7RPqnYs0EdeoGzj2kT9nWqH8A1saavnvQgmBgJAgy/LszZzM9/Yhcdft1rNUbOcISquNIOMnpsQPzPoamJltRDLFBUEdi7XgRy7seP/6mOCHmt2qghZoHEPIHoDQDQM23qo2rLxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ei5nQF55i4FkUSEc/vz82sadsmG9p2XsbcAKT5DPclc=;
- b=RDvgxwnuPzJLChZ40gzMVNo6GcDEJ7/e804Ikz3oqOzOIklhw6xtRjGprmtkKtZIVkQbfQlfgjSMw4RbPzf/zmKekJ4IrcW+bI36/4MCz6L/RFX43Bx4stjulftmu1c+UQ8xypQT//jkCGqz1g4DB8hS4gMjxA7+/Ld4VOkKAKzUC8BxTqE41HuqQGUn5BizCsu1hjoH6DrRGUPw0u+xapr1dtkgJUcxZSxW3+LklrqGtIlwfx6G1HzagWxage4YAfkEinxSvbD/rg3mu62LGA2+HdbwiAefQwQfJfqfJZx5/4T0X+Xzx2mcePf/+2ifujofNhuVq3kHsK5vYjO+dg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ei5nQF55i4FkUSEc/vz82sadsmG9p2XsbcAKT5DPclc=;
- b=I+kJoZu4wZ8yOz4kKFjy3nTSyrMl/zB+/WpwotbE++XXCdZtllodHjWz1/xU0kbbPLc0y8+2Zx88oCRvq/COuObn+IJDlZnES7f9fFhVv7pk0HV+oVcudwABueec6t55lfg456r/uSoZzumyt88kQefFWKjnIvMGeGg18iVO8TY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS0PR12MB999311.namprd12.prod.outlook.com (2603:10b6:8:42c::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 12:25:08 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 12:25:08 +0000
-Message-ID: <3cd7bef0-4ad2-4283-b4fa-a5277e476511@amd.com>
-Date: Wed, 16 Dec 2026 13:25:04 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/amdgpu: don't unload MP1 at shutdown on PowerNV
- before SMU 13
-To: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>, amd-gfx@lists.freedesktop.org
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- dri-devel@lists.freedesktop.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-References: <20261215233933.51378-1-8@tle.id.au>
- <20261216092600.76067-1-8@tle.id.au>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261216092600.76067-1-8@tle.id.au>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: IA4P220CA0005.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:208:558::9) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYLiJMpk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N2NK40dW
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbR9Y259161
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:25:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=HbUTNGkwrl8Kq9EgIH2/KV
+	KnKSsXYUt5Jb1ZRj25D3Y=; b=mYLiJMpkpef10XAf/cCWxyB6csRIx0HJWTwzrN
+	WsMSBe25SQjv0CHhjXu3gN1TGZyNfZOL/k6WrLCj9QZkTE0ocuyZfAMc5/yHVf6u
+	eCRJrnvc9p5R0YiHkWgmFWeLK0RFnHtEGRIqHSm15XZOwBlYbd0fwACktO/JyZ/R
+	Bj1jPDDzEViN/PRUC4ClZdc1TanpBm5ov4f8aOVLv6TmmZYucApPNO1Wz+bMB5yI
+	5TX4LoUNh1+snjhBoiy5cOPxK83z4ltz1QET7JQYgAYh8lsb39CFD6g9n6a/RnDT
+	5iDVjTtEVPZE5YqnABA2hvYCBd1TtT/ZUmImgO0lHIwAot9w==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0gpj6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:25:49 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1426c0ee8so28175455ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:25:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797423948; x=1798028748; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=HbUTNGkwrl8Kq9EgIH2/KVKnKSsXYUt5Jb1ZRj25D3Y=;
+        b=N2NK40dWgxpevesgW1fvMhgF+vrhfWsWudJNQkrz0PdUNsJO3/nyJapHzO04g5zC5p
+         xz8oZURCAL2bA8TY4k4V4IFT66UqJqnY4krWqFPKdmYMyrZ9GH/cDYI+3kJAvYFsKwh7
+         4G4CAVBDO6dNh9WX8kcPlLF9/nEelvxy/ZC1ctIGQz4UCZcSwL5mFbYu8K2AOob+DLVG
+         XKvc+6Ehsyv0RQpZPDFOehpwal0uNAl4RQkjSO/T9CTUFGVInON4IsuuuzE/wDmubdel
+         Yr98pacGxdoONH7JqcqH1Un4pYSzpxVn76k5vlFtsXh+iX+oOuTcsoOOe+CCmrKQyDAE
+         XqnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797423948; x=1798028748;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HbUTNGkwrl8Kq9EgIH2/KVKnKSsXYUt5Jb1ZRj25D3Y=;
+        b=A+eelVPHLUlaATc2ODB+ZFswPRlsVde0U9kbWqLRAZyYCKr255y9uyI1z6HQdxdlxb
+         hlCJNS7IY83+Wsb0ra3cH9S69sOtJfJTZwH14lwp0KkAsNKWHB4rOCNdokRgByBeAn74
+         b+Ul1qC3fYZzzaNgchUJ1lFVA40Q1MYLnXd/WS8YXSIw/euZAAMbc8kE56opTCqTxxka
+         cLVP76jsXuUuNn8Qg4miiAFSQwXwWJKNCuPPsxm1ZDlm5MTnpkzea0tPAx6VgShezew5
+         W+SYvpefGOHY3XRPfrSb6WLeu330sR12gRcJGldjT2Mj5o+Q0la+d0tD+fqFrPMiTmEc
+         jYTA==
+X-Forwarded-Encrypted: i=1; AL+hErHRUHNIgWok/f4sQD0HXc/1D/FGpx1CXEtiQ9tfxX1m0qDek2Sn4ubvId4mE2bvWWer0M0YYYBznMuc+1E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkfWiE1XJYic6tnsdPaJ3IWA65IA4B7syblj/04xGZYqoQcUoQ
+	FznlLZxoN4RPBr1rszIWDPnRAbSq5cQsiBk/vSGI4+eam1zCvBwtNQAFH9bvSh0qMsWclYD95qg
+	6/NKRNOF0nUsAFMeXffap7oaD9WTFRDFtOjOeHBplxa0qlewkoFHp2LcRONfXBzFPmxY=
+X-Gm-Gg: AZFdTZe6uJyWXufQr7JmGEPH2p26ZGNJ6k0rB/HduKyt1r9hulHYBmCTOcip8E9wo66
+	YvPCrOWTLhy/3I1cJJ3fMnU3HRXMQvgCgRJUPB4QsaKD6fa/q28B44xCS9MSbkUV9ZbHODKulp2
+	kWJrvj7JMm6Q6W5bwFoM1e+nlvgqPFhY5+PdEC9seiarcYZS5PncViUajXMyf3pqCNzhZ8/zz73
+	X/xTUzDvyh+hhOD83PShToqY9SEhH0nBCtwxAeZqw3d4hUTx/2vqAM70sVBAjCEQlfB5iFTU1Y8
+	ix0vhQh7wRyG1l1/L9xGu3UH7VL6MYu9jzEg5E1ois7M3vizaD8ElBb8yxFgss3yA3L3HssWbwr
+	X6vdW+AC8nSw2ZLmHN/iFw5R4tmjAqLYrOQQ3IHGHRhzHFVe6pjiKxcGeVCyTdpp8pFvaLx0NcD
+	4vDtGj7kMNWUCqzHk=
+X-Received: by 2002:a17:90b:33c3:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b94c973c7fmr1766288a91.14.1797423947905;
+        Wed, 16 Dec 2026 04:25:47 -0800 (PST)
+X-Received: by 2002:a17:90b:33c3:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b94c973c7fmr1766254a91.14.1797423947418;
+        Wed, 16 Dec 2026 04:25:47 -0800 (PST)
+Received: from hu-imrashai-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b935319f81sm10253467a91.16.2026.12.16.04.25.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:25:47 -0800 (PST)
+From: Imran Shaik <imran.shaik@oss.qualcomm.com>
+Subject: [PATCH v3 00/10] Add support for Qualcomm TSCSS hardware
+Date: Wed, 16 Dec 2026 17:55:35 +0530
+Message-Id: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,127 +114,192 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB999311:EE_
-X-MS-Office365-Filtering-Correlation-Id: ee6abd5a-e2e4-418d-41cb-08df5b6f9f06
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|5023799004|56012099006|11063799006|4143699003|261009223027099003|22082099003|18002099003|261026121527099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	In5Wj33lYkOfCubOa6I3uyDOVrOOHTIdSpMAn0yNpYPDnLw6j27oiQesL6MmsHFM/8/osHnjR1fBkPQ7sF2HS5vkfgLfK1Gxh7MPnBMA6XU5tTqEs4dXv8JHTdEUNy3grGNYBOoOeaTfiFV2Vaeydz9OOtjXFNehzz5wS6q7CTMbO8dc2CRADu8EtDRP7p9pgBBqORs9WnyM1heo266C9vtNAWlAQzkhunX5sAf+nhuQes0hl0eZT9aQGGfgT01Nn5LtafB6SmVdfQR5Wj6eALvTZFO8RGHJnk58grJBpcQQnv+eU++aZXebiQJpvOKAeq1wLMTqBHbanMlA8a0iIVSNO6IZB+P+aZnSQk1gXqAMVQ/1p/wCwzRUfw8e9NuHJOvmkK7AjLZ99yG+Qr5Ii3Wb0OHUbvHYrRDnNQJBIXSWMwHsb5FKUhUONDVVPmkrQO2barkMKKpQVuq1sIxIKXckOqYVIo3BW5AWU6fjFI9lmL+JmHPzE7VYv42mwvuommGfGvumqAca3oJvM7JrBSFEd0HPWvqQp11XlCm7mxXMintEb+4mFV1r+higTeTdvzAZERC6fBkmiwU8IS93cjXg1dHTVNHNWhKBPyDmbrPSNYqzl17PoLs1FGmWh4PdWESABobb+k9W5e7HwqZ0lJx2vm8+C2+DGQN9pUWaGI4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(5023799004)(56012099006)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261026121527099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TmNOeVZGbU15bmtNdjNNYWM1dERXKzVLdVJLdHJYQUlnUHcxR0VVWWlPbkoz?=
- =?utf-8?B?YXVEWnBhN25XTFNsNGQ0Q2NLK085ZFZ1Y2ZlUFR6c2IwRGJIUWZxdFFrbXQx?=
- =?utf-8?B?ZWZvb29HQnpyMHQvL28zcmN6RGZXbkJjNkJIM0YxMThYeW13dlRjZ21Xck5s?=
- =?utf-8?B?N0RpbGJsbEdSdlFZWXJGUTlNcDJVNnFKZTJFaDRHcTU1ZXdZbGhMTW5HMDhQ?=
- =?utf-8?B?ek5UMG1FcXFEUzZ1a3RYWHErZ3A3M2dkNGpmQ2RiaWhRZkt4TnFNaFc3NUE1?=
- =?utf-8?B?ZXFYc0hjWDk4VGUvRFZiTXRPWkFnRmw5a3BSc1kzZ3JEdFNIT1JTc3FieXdv?=
- =?utf-8?B?WlBPZEpoREJnZm1yN05NNThibHdtenNGOVZpR3BmeVo2ZXh4a290V2xPV0M2?=
- =?utf-8?B?TmM2L3oyeFpickFaUHpoYktvdUk5aSszVlpjT2kzTjFFVzJidmxZanZwUm56?=
- =?utf-8?B?c1NyMkowOXJZTk9VbFRKcktHaE1vK21YdnZnbS9LVmJxMUk0eEFSOWlHY3NI?=
- =?utf-8?B?NkhWQTVoRWhHSElVeitmL25DcDRFdVRNdlJVVDAxTjhoVlI4YXdUOEU1c0lJ?=
- =?utf-8?B?c2RvbEpuTjVUa3ZzQjNCWDFoSytIUk9oQUNibkhtQXp2TCtuRS9wY2dLaUFK?=
- =?utf-8?B?WFlTd1BRbW1ScFZjZjlNSEtSdTcrUk8wc05nSjJCUjh4Q2hETms5WTFwbE1n?=
- =?utf-8?B?MTBIRGZ0bEJuMk9oeTh4MkFnRmtmNUF0UEI4RXU1dWtRNHJieW1mN0hVY0tj?=
- =?utf-8?B?ZjlBWHlMVmpibCtKM2lCeDd5S3FYczVuQXAwbE16YVlNNXVNSXBJZVVQc1pZ?=
- =?utf-8?B?ZE9CY2dYN3NaVlljWlpPb00zMHdLSW1GMFVJdEhEK2gxZVJlYXRRWkxHZXJi?=
- =?utf-8?B?UWJnSTh1UmFOUnpmaXFiNG90OE9pMzlsSXFJYnZsbnFsUFFsRWQvZFg2eG00?=
- =?utf-8?B?VzhvL1NJSTVkU0FLM3R4S2ZUT0hLeU9kb20xdW1wd3JMSUxaSGhTbFVqVGdJ?=
- =?utf-8?B?L3pZSUtvU0xEWDlqWktEYjZtdGdjK0VOZktkRlZtTXBFZ0Qxd2kyMUVYZnND?=
- =?utf-8?B?WXBOR3k2aTdBc1RGRk5oUnZtWUgxNXA4ZEN6UUtSKzAyV2tvU2Z5N0Q5RUls?=
- =?utf-8?B?dUllS1A0UEswY0lLdmhBZHhncDhkejhCQVJnZXMzNWtWU2FsQVhXajd6VGM4?=
- =?utf-8?B?N0RtbGZ4b25uWlQ5Vy85bzgyUE44ekVhT1N0WTRsKzRJQlhYQ2YxTkdHeCt1?=
- =?utf-8?B?WEV0cHlrQXM4eEk5WEpJbDM4RE40d2ZqNkd0enlkV1VFQnY5bUJZN2RJdUg3?=
- =?utf-8?B?aXFJWDJkK0REaHR4SGQzRlRybWhMSjZZMkk0MEpuRHRoYk5zbk9xZjVLUUFJ?=
- =?utf-8?B?aHptNUpScjFsUWZHRi9vTjZiV1drdTJlLzQ1ZVhpdkJXNXErY3lpYjhGbzZL?=
- =?utf-8?B?emYzSW9EZFJpdVd3SGpYV01aN2RqYjlqZnFKdVc5M3k3eXVUWjQyaENyaEp1?=
- =?utf-8?B?MUNJNENHNnVuOWZOYWtPMFZvS3lOZGRNSGVVeG1NYUk1WUxJTk5JWDdSVy9m?=
- =?utf-8?B?OTJWOTdoQU4wVHFURzU2UUs5ejV3aEIvVGRFcVhMNUxXZjBjREVwYmhjOVd4?=
- =?utf-8?B?Wmd0ZUZHNFIrMmVWVk5nY3pWR2x2UTFIRm8zelBVZ3dSbEViTGxlWnB3Y0t2?=
- =?utf-8?B?b3VjazNKL0Nnb1g2MExLNW5LRit6R2dtbWJ6R3dhbVJFWW4ydXF3WTN5VTlx?=
- =?utf-8?B?clZHRUFkK3NIdmZGVnZvWHBtZzZPckU2OXNlQlBjQ2NINDlrWDJ5M1RnRjIw?=
- =?utf-8?B?dHFwQ2hWa1dlSkdYRDR5WEpiUE1vcG5yWWlxVjAyS0JZMWgvVXozVStoSkFP?=
- =?utf-8?B?bTJCcFMzNGtxVWo2amVRZzBva3pReWdSMGR1TlZKWlNHV2ZUcEJzYVZWMVJk?=
- =?utf-8?B?WFNiR2w2UDI5aUoxMUd1VHpYYXJZenJJQ3NKWjJjRUZQd0tYcDFXUmp3ZGll?=
- =?utf-8?B?bjR0cXJnUTh2OUQxdC81L1g2bm5iRlRxVGwzbUhVMklkTS8weXE3SFQvZHpP?=
- =?utf-8?B?SnhjNjNZaTFZQS9WeU5rRUJsTjJDK2NFSmphbm1EVlJkQXZYZTNtdFRmYmMr?=
- =?utf-8?B?eGY0N1YzZkk0N0R5MW5ocUZMNlZtWUg4NnZSS20vSi9HdUh0ZnVVeEhWNVQx?=
- =?utf-8?B?QTRaSS9LekJDWEJGaTlvdXJzVzFEMEFiU1FpR2ZVZGR3ai9waTdXY0Erb1pn?=
- =?utf-8?B?bWRvUCtOYWo4U2p6TGVYWkJ1VVlUVzcxQXR2VmxZZm84M3pzSGh6ZUlGUjFo?=
- =?utf-8?Q?TgwdEDpbWFbQe3NEZ8?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ee6abd5a-e2e4-418d-41cb-08df5b6f9f06
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:25:07.9131
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: A4Xtx9O5EjGyoud2bng8EwJ+gUymrZemRYGjLNGx+s/n0sN9ZOe71LoAFQKieO1E
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB999311
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAD+DImsC/22PQQ6CMBBFr0K6tqRTW0tceQ/jAttBmghIBxoN4
+ e4WRFduJvmTeS9/JkYYPBI7ZhMLGD35rk1hv8uYrcv2hty7lJkU8iCM0HwgS8SVAlcoZQHRsHT
+ 7CFj55+o5X1KuPQ1deK3aCMt2M0izGSJwwa+IDhQaqUGcOqK8H8u77ZomT4Mtoih/MIAovrBMs
+ NOVNlqAUNL8gedPrYD9mL4atm7z/AaU1ST28wAAAA==
+X-Change-ID: 20260705-tscss-441d844c1ee7
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Proofpoint-ORIG-GUID: QFdub-pNa2Rh1Z0UNtXqyGes8M1lvsyL
+X-Proofpoint-GUID: QFdub-pNa2Rh1Z0UNtXqyGes8M1lvsyL
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b22834d cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
+ a=J1Y8HTJGAAAA:8 a=20KFwNOVAAAA:8 a=CLs3rlwnB2RECI_rIAYA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22 a=FO4_E8m0qiDe52t0p3_H:22 a=y1Q9-5lHfBjTkpIzbSAN:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfXyL0gbnow0ciP
+ zuw9fIvSMABz/Ge/PQ9JlGG54CE3/WytJTBoTdqi6LKGknl4h3X1mwDUToMI11ctiQ2fUaH0k/V
+ 2HzBSfOB4wq8kpt8NQGdO9/hpuNqxhg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX10GNiDZdsTVm
+ bs/ib0y5mpI9U/RXQsB5zz4/7dajxhu9enUXGLvILsx9/M0Vx40CKHGNhpAcdGNVL9QDS6vaOJn
+ 1YthforhXPthu6pmrbt/pcHQFprQ4Tjvw+Vs8xaiRlv5zYmFwwT55UVENqi0TJK+ct20OfC3Lcy
+ XbZcolt6I9pQhcwEQnPR2lLn2ijcSLdlU7CUZYr1jPB1pKsB/WtrvQJiyS1YjaITvOtdgqBZLhO
+ 5yVhBj2srBsLluTQfrCOy+0CfKmJIOQHyPbj0UN8B/Piditg2Y8Ojt5KKPhpO9EhH387znU8hMc
+ KzGDKK7jlz3nZYeBNgGihA5wg4TjKVCFQtfeDgdD0aCvnps+MnhZfdrbt+tjfbj0qOMotLYE5Se
+ LfzM/PBBYd64D1DjIl7bM+VjI4q2rKmv+zkuyRBxFltlf9g7BRlqdHBmrVjWyiG2lqhfLGsdLEY
+ kmm2wHOnX4dDlmB/V3w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160049
 
-On 12/16/26 10:26, Trung Lê wrote:
-> A new data point, which qualifies one statement in the commit message:
-> 
->> Resetting the slot afterwards is not an alternative. With the GPU in the
->> failed state, an EEH recovery of its slot completes, but the reset on
->> init then fails with the SMU not responding at all.
-> 
-> That holds for a reset done after the failed probe. A reset done before
-> the next kernel's driver touches the GPU does recover it.
+This series introduces support for the Qualcomm Timestamp Counter Subsystem
+(TSCSS) hardware, a time synchronization subsystem present on Qualcomm
+Lemans, Monaco and QDU1000 SoCs.
 
-Yeah I was about to write the same. The approach in this patch here is clearly a no-go.
+TSCSS is composed of two main hardware blocks:
+ - Timestamp Counter (TSC): a free-running hardware counter that provides
+   continuous timekeeping for the SoC, and is functional with a GCC TSC AHB
+   config clock and a global counter clock. The TSC counter resolution and
+   supported functionalities vary across SoC variants.
 
-What the driver should do on re-load is to cleanly reset the ASIC before doing anything else.
+ - Event Timestamp Unit (ETU): It captures TSC counter timestamps against
+   external hardware events. Each ETU slice binds a slice identifier to
+   an external event selector, and the ETU additionally requires its own
+   clock, pinctrl along with either a per-slice interrupt (QDU1000) or
+   a single summary interrupt across all ETU slices (Lemans and Monaco).
 
-If that doesn't work we can look into it, but not apply a hack like not telling the HW to stop processing things.
+ +------------------------------------------------+  +------------------+
+ | Global clock controller - TSC AHB/CNTR/ETU CLK |  |  EVENT_IN[0:15]  |
+ +------------------------------------------------+  +------------------+
+                          |                                  |
+                          v                                  v
+ +----------------------------------------------------------------------+
+ |               Timestamp Counter Subsystem (TSCSS)                    |
+ |                                                                      |
+ |                   +----------------------------------------------+   |
+ |  +------------+   |         Event Timestamp Unit (ETU)           |   |
+ |  | Timestamp  |   |           0x01C90000-0x01C9FFFF              |   |
+ |  |  Counter   |   | +------------------------------------------+ |   |
+ |  |   (TSC)    |   | |               ETU Slices                 | |   |
+ |  |            |   | | [Slice 0]  [Slice 1]   [...]  [Slice 15] | |   |
+ |  | 0x1C80000  |   | | 0x1C90000  0x1C91000          0x1C9F000  | |   |
+ |  +------------+   | |                                          | |   |
+ |                   | +-----------+------------------------------+ |   |
+ |                   +-------------|--------------------+-----------+   |
+ |                                 |                    |               |
+ +---------------------------------|--------------------|---------------+
+                                   |                    |
+                                   v                    v
+                         +----------------------------------------+
+                         |    per-slice IRQ  (OR)  summary IRQ    |
+                         |      (QDU1000)            (Lemans)     |
+                         +----------------------------------------+
+                                             |
+                                             v
+                              +-----------------------------+
+                              |   Interrupt Controller      |
+                              +-----------------------------+
 
-Regards,
-Christian.
+The address offsets shown in the diagram above are specific to Qualcomm
+Lemans SoC.
 
-> 
-> Tested on the same machine and card, stock 7.3.8, bare metal:
-> 
->  - Normal reboot with amdgpu bound, so PrepareMp1ForUnload is sent.
->  - Next boot with rd.driver.blacklist=amdgpu modprobe.blacklist=amdgpu.
->    The GPU still has the previous kernel's state (command register 0544,
->    BAR 0 at 8GB), so nothing has reset it.
->  - Reset the bus below the card's downstream port:
->      echo 1 > /sys/bus/pci/devices/0000:02:00.0/reset_subordinate
->  - modprobe amdgpu:
-> 
->   amdgpu 0000:03:00.0: enabling device (0544 -> 0546)
->   amdgpu 0000:03:00.0: GPU posting now...
->   amdgpu 0000:03:00.0: SMU is initialized successfully!
->   [drm] Initialized amdgpu 3.64.0 for 0000:03:00.0 on minor 1
-> 
-> (0544 here is only the PCI core restoring the saved config space after
-> the reset.) The driver posts the card and does not attempt a MODE1
-> reset. The same sequence without the bus reset gives the failure in the
-> commit message: I reproduced that again earlier the same evening.
-> 
-> So the difference from my earlier EEH test is the order: there the driver
-> had already tried MODE1 and PSP resets on the unloaded SMU before the
-> slot was reset.
-> 
-> I first noticed this with the card passed through to a KVM guest with
-> vfio-pci, where a guest reboot works because VFIO resets the bus between
-> the two kernels.
-> 
-> This suggests a second way to fix it: have the platform reset the GPU
-> before the next kernel probes it, at shutdown or early in boot on
-> PowerNV, and leave amdgpu_pci_shutdown() alone. I have only done the
-> reset by hand, as above.
-> 
-> I can pursue either. Skipping the unload is small and contained in the
-> driver. A platform reset would not depend on the SMU version, and would
-> cover kexec too. I would be grateful for a steer on which you prefer
-> before I send a v3. If it is this patch, v3 will leave the unload in
-> place for only MP1 13.0.0, 13.0.7, 13.0.10, 14.0.2 and 14.0.3, as the
-> Sashiko review of v2 asked.
+The Qualcomm Nord SoC additionally has a timer register region used to
+generate a periodic pulse in sync with the TSC counter.
+
+This series currently covers only the TSC block driver functionality; ETU
+driver support will follow in a later series.
+
+Signed-off-by: Imran Shaik <imran.shaik@oss.qualcomm.com>
+---
+Changes in v3:
+- Introduced common qcom,tscss.yaml ($ref'd from each per-SoC schema) [Krzysztof]
+- Updated reg handling to keep all the supported devices by default [Krzysztof]
+- Dropped TSC specific example and kept only the full example.
+- Moved ptp node to nord.dtsi and updated nord-embedded.dtsi with clock
+  resources [Shawn]
+- Rebased onto next-20261214
+- Link to v2: https://patch.msgid.link/20261108-tscss-v2-0-d5f575010427@oss.qualcomm.com
+
+Changes in v2:
+- Fixed SoC names, and updated bindings as per review comments on v1 [Krzysztof]
+- Added ARCH_QCOM in Kconfig, fixed the probe() and remove() order, and
+  used dev_err_probe [Krzysztof]
+- Dropped the unnecessary "inline" keyword [Jakub]
+- Added support for Nord and Shikra SoCs, which support continuous dynamic
+  dynamic drift correction.
+- Updated the clocks handling.
+- Link to v1: https://lore.kernel.org/r/20260727-tscss-v1-0-beed14e72510@oss.qualcomm.com
+
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Richard Cochran <richardcochran@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>
+Cc: Imran Shaik <imran.shaik@oss.qualcomm.com>
+Cc: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: netdev@vger.kernel.org
+
+---
+Imran Shaik (10):
+      dt-bindings: ptp: Document the TSCSS on Qualcomm SA8775P and QCS8300 SoCs
+      dt-bindings: ptp: Document TSCSS hardware on Qualcomm QDU1000 SoC
+      dt-bindings: ptp: Document TSCSS hardware on Qualcomm Nord and Shikra SoCs
+      ptp: qcom: Add PTP driver for the Qualcomm TSC hardware
+      arm64: defconfig: Enable Qualcomm TSC driver
+      arm64: dts: qcom: lemans: Add support for TSCSS node
+      arm64: dts: qcom: monaco: Add support for TSCSS node
+      arm64: dts: qcom: qdu1000: Add support for TSCSS node
+      arm64: dts: qcom: shikra: Add support for TSCSS node
+      arm64: dts: qcom: nord: Add support for TSCSS node
+
+ .../devicetree/bindings/ptp/qcom,nord-tscss.yaml   | 120 +++++
+ .../bindings/ptp/qcom,qdu1000-tscss.yaml           |  99 ++++
+ .../bindings/ptp/qcom,sa8775p-tscss.yaml           |  97 ++++
+ .../devicetree/bindings/ptp/qcom,tscss.yaml        |  78 +++
+ arch/arm64/boot/dts/qcom/lemans-embedded.dtsi      |   9 +
+ arch/arm64/boot/dts/qcom/lemans.dtsi               |   9 +
+ arch/arm64/boot/dts/qcom/monaco.dtsi               |  13 +
+ arch/arm64/boot/dts/qcom/nord-embedded.dtsi        |   9 +
+ arch/arm64/boot/dts/qcom/nord.dtsi                 |  10 +
+ arch/arm64/boot/dts/qcom/qdu1000.dtsi              |  14 +
+ arch/arm64/boot/dts/qcom/shikra.dtsi               |  13 +
+ arch/arm64/configs/defconfig                       |   1 +
+ drivers/ptp/Kconfig                                |  11 +
+ drivers/ptp/Makefile                               |   1 +
+ drivers/ptp/ptp_qcom_tsc.c                         | 598 +++++++++++++++++++++
+ 15 files changed, 1082 insertions(+)
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20260705-tscss-441d844c1ee7
+
+Best regards,
+--  
+Imran Shaik <imran.shaik@oss.qualcomm.com>
 
