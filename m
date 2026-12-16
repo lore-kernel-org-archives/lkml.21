@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418237;
-	b=H/WKU/pemf+igsXDB6PIpbwZRkERnZAnrTB+MOBKpjlpnRCkhcvGAJiJuF8D6PU6sJA+
-	 imPBaKyDVQiuVgh1ttaLICzFxDaxlseMrTQG2GPHWoaGxyXOqLqPxExmQLGGKCpXZ9Mqe
-	 W3FMbhDCeVG56mEnBcqDd7VKB8Rum9iODj9di22AUzF4rjEpZFSS+YzZMe5CYAOUqGC3X
-	 XzqIFMSeaOBeWoANCLxUZu/Zjm5qPeisvPjpsgQ6TR5rh2EAFExU8Ktz+6hN54b1TUDW6
-	 B9dRSxiPwrI3KUpspHNwsRnCPf5/lRixl3c8e8vanNU1oSFQPHzNGc0aSD5jODW/lhA==
+	t=1797418233;
+	b=vmewyBgqeLYf8DcvjLwf8uL0GpDrWX6tzjosKHI1ISr4H0w04SvjmvAHCH0jnNs+1ZOz
+	 BsZtX9iCRyvRI7/OJpULY32QLKdTtxCsST/Vt8eu7SSKfCbrAEGtNQT8rXSoOO6ENGgfx
+	 e/hIaChDaGAStDsIJi7UgoFhs3tIk8IIdVuTd9BHJXxMC3dFSaEZdxTSfxZHx3Wh31sDz
+	 NG1uMj4TbmSogPQcWDP0fw5VpYy/Z6RKCKFr5DVk4IQX6kVQf42OUS5ff6gQfxX8wypg7
+	 RbJRPioFJqPrjxzTMnq4lHufVKq07lbfEJBKRHdAlGDRRYFO4CWH/W3HVEcfeakVtMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418233;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Zcy/tgOyhwPO48BidjYj3SgHanIj6iRl0YchL/J+Tp4=;
-	b=vPaG/WBY5nL3FlwUFm0pvCzP8WJfkOwE2Gpke1zDU5xhl0EemMUo2O9WosTPTeGgfrzm
-	 fHdzD1LfUqUwFev0zEOB6s4V3rks7yPP4S7LrDeD64HIj2jwcfBDYGnnuDqhBDWxljl8c
-	 dCJs98tOfNcIDiQC/aQHbi/mJcpxq1P+9Ta9TXYLtt6TB/0g6aN/wseQUw0fxT+iydC5v
-	 lbnBsjmnPaWl2FVPFVy1QDtOrWu4aZ4UvpEzGFe8gk0ErTeVwDn98bCXwJNydrctGl395
-	 Zg9o19m1u0DMuBzOO2gMH/fYJFtCMxf+ZKuiNY4nW/jw8k888MWjnqRECWxrmTcfpRg==
+	bh=ME0Jmhbj7ilTgugsjFnElXvMnQD1Y+NT+nbnsOWHmK0=;
+	b=fzqxLcd7HiGj2IOz1dIU/r/WuqUaZuK90Kud7F5GB8Lmvl3qgXKnjIQHvBXhUgcg97Xj
+	 p0hXZfylsfzLk9woilK7ntNwxTB6CGSMtLPGLDHKb/iZ7lfTG6gOfIFVScxaMV+2LMgpj
+	 LnOBE62fWlKuiown4ffxP5xLGijiJI11ffbyWU4i3TkHUSSQiA1sTBWtRQWTM3dxSLYYF
+	 ZBgfdy67NgVtMWVdMTlr3VYvLONDCxsHdv7ItwMXyHgVPzpMhUcsOliAZ8io+wRVh8VRm
+	 V0Kg6ac+32JWLyRd7ZDVjSs2CHFeyNGt7yGt1xcOboZQFU40fYXfDpTdAUGzVVFypXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FrmsmjhJ;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RcQPhw6w;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB290606A322;
-	Wed, 16 Dec 2026 10:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB290606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A42A1606A31F;
+	Wed, 16 Dec 2026 10:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A42A1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FrmsmjhJ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RcQPhw6w
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 626221A1ADD;
-	Wed, 16 Dec 2026 10:50:35 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id BD012C0728F;
+	Wed, 16 Dec 2026 10:50:47 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 313F560887;
-	Wed, 16 Dec 2026 10:50:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 59029103C0FE9;
-	Wed, 16 Dec 2026 11:50:29 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A7A9960887;
+	Wed, 16 Dec 2026 10:50:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 09DC0103C1EBD;
+	Wed, 16 Dec 2026 11:50:16 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797418233; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Zcy/tgOyhwPO48BidjYj3SgHanIj6iRl0YchL/J+Tp4=;
-	b=FrmsmjhJtpUsYyf1EaQa4cRP899nuullrS7uqMlNoQH4jqzGXizY2/ynJ5SrPeTiS2ij7u
-	f12SuYHv04NbXaazqWe42wnm+weXsVdJNRv7+Ut1NT0uKpyTYCik1jEErWiEgsIciTWZHw
-	oMG3kCee6EbobaehiMJDE/du3mCydZhbGGoD8O4GqnIJIn2sA5+LofnjrQDupmsqiU316z
-	tgDjVS8sDc4bGcAywdO94GoaEx+jusnHt1dQCMFpNDEYFPTOnCcwPh2j+N9qi36EDhsz9a
-	MNjq4xWI8IC1eG8Bwu7cgI855ZazoLxxl8eGgkEe2cvV5BVAs9V72Lh86l81Bg==
+	t=1797418224; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=ME0Jmhbj7ilTgugsjFnElXvMnQD1Y+NT+nbnsOWHmK0=;
+	b=RcQPhw6wt+EPZGAb3znLQVx+5TdUVv6kinHWXspryPWAI8zO328tFgYaSY5sJ55v8NvqCv
+	fmc0KtrgUodaF7qK1AaV63oVlBppmJEgmOUwlchPpF/xlf5gV/RfAxzHhegn/Q4osFXcfD
+	j6H5PdRcCChURwgjdnE+KcJs3lLeToFI6TnUyH2Q4xXuA1zrtWRC+NbTL2pcrHKVyTThRe
+	3/3ysDtY6y7H0S//HAbU7dNUXBIq3prmOK8d/G0dvvxe+S8FkUsbH6IAv5Gg2ks4Dvthsu
+	fRQVRK7BuUx8sdShaRBpo3mEYEdGckVOuw+kB2q+9Xy+knqCF7hm2b+DNrLWgg==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: theo.lebrun@bootlin.com,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -76,12 +75,10 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	alexis.lothore@bootlin.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next 1/5] net: mvneta: Don't set the carrier state off when stopping the MAC
-Date: Wed, 16 Dec 2026 11:50:10 +0100
-Message-ID: <20261216105015.599270-2-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 0/5] net: drop un-necessary carrier off for phylink users
+Date: Wed, 16 Dec 2026 11:50:09 +0100
+Message-ID: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
-References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,29 +91,45 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-mvneta uses phylink, which takes care of managing the link state.
+Hi,
 
-Remove the leftover "netif_carrier_off" upon stopping the device, this
-should have zero impact on the behaviour.
+This is a low-prio cleanup series for various drivers that use phylink.
 
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
----
- drivers/net/ethernet/marvell/mvneta.c | 2 --
- 1 file changed, 2 deletions(-)
+It removes redundant calls to netif_carrier_off() in places where
+phylink already does it.
 
-diff --git a/drivers/net/ethernet/marvell/mvneta.c b/drivers/net/ethernet/marvell/mvneta.c
-index ef6465ce78a2..5ee8776d6817 100644
---- a/drivers/net/ethernet/marvell/mvneta.c
-+++ b/drivers/net/ethernet/marvell/mvneta.c
-@@ -3861,8 +3861,6 @@ static void mvneta_stop_dev(struct mvneta_port *pp)
- 		napi_disable(&pp->napi);
- 	}
- 
--	netif_carrier_off(pp->dev);
--
- 	mvneta_port_down(pp);
- 	netif_tx_stop_all_queues(pp->dev);
- 
+This isn't a exhaustive cleanup, some phylink users still call carrier
+management functions but the remaining ones need more caution when
+handling that, as it has real consequences. For that we may have to
+resurect the "phylink_carrier_block" series from Russell [1], but this
+is a problem for a later year :)
+
+All these patches should have zero visible effect, we're merely removing
+something that phylink does by itself either shortly before or shortly
+after the call is removed.
+
+Feel free to defer this really, no rush with this one.
+
+Thanks,
+
+Maxime
+
+[1]: https://lore.kernel.org/netdev/E1uAqY7-002D3e-R3@rmk-PC.armlinux.org.uk/
+
+Maxime Chevallier (5):
+  net: mvneta: Don't set the carrier state off when stopping the MAC
+  net: macb: Let phylink manage the carrier state
+  net: dpaa: Let phylink manage the carrier state
+  net: dsa: Let phylink manage the carrier state for user ports
+  eth: fbnic: Let phylink manage the carrier state
+
+ drivers/net/ethernet/cadence/macb_main.c       | 3 ---
+ drivers/net/ethernet/freescale/dpaa/dpaa_eth.c | 3 ---
+ drivers/net/ethernet/marvell/mvneta.c          | 2 --
+ drivers/net/ethernet/meta/fbnic/fbnic_netdev.c | 2 --
+ net/dsa/user.c                                 | 2 --
+ 5 files changed, 12 deletions(-)
+
 -- 
 2.56.1
 
