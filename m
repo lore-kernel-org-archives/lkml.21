@@ -1,63 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416811;
-	b=ZyKQtDsbFYY/cv+fJ0KRh65VHAhVgmxl/aL4I10p5gHqHBbnxRNiyrsBhn1pDeAiTykj
-	 8iH9be8npcLDfZnMqsm+cCNBR/3useqQFfg4O8blXaabPP8ypZft8kxYykCQK3kxbsWm2
-	 9mfcG5J+yJSgi/v5UCYxwjkc0zV4nH50ynRc3Zqz9f36MnyxNh9crgvJauGdb+tfVJQhi
-	 1TAyIxawqr29M4zdTvBoH33xA6JYYgm8uDViLIcjLPK9YEGKTeHW1+Y/FOa82Xza6S8FF
-	 zSt3F/GoO7W1Y+K352yC1cm4+or2qsmaJ29JUu84zsQbfrbQHm33Ls1Kyd9fvgu7wkg==
+	t=1797416846;
+	b=dhWCP8UIfiE3y8A9wZKLKpu/OB9RsdHFEujYG8YYOiJx337IcL3mkYbj/IkNiax0Npts
+	 gPCs7vLaKPVrUNodoxYF19LA8dqwK6qOufHQ8Xo9HeAoyj9cz6IJXcxcQ4UC1QXcSJD6y
+	 JGA6iMY9BJiavE8FyBFNSIzgCBsZ3L+KqaIa7vT4jjWtobb3IK0KwX5zCmtVy1anabGi4
+	 Jn8lbv1kitdRk0bPIvtbeqynY/exXv42KnNOjJfQd/MLQIDErRTIlGyHTC3xstsevsy4K
+	 kcYQOW+Vj1O1me5/nkpDcNVgUG9tTfcAF0dexMiqti88xynX/B97VNLuM3oL+k7amyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416811;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7qb3HjMiB1SHmsbwNqgM2M40q6tO5UcvnsFYGi1JjXQ=;
-	b=22+OPxheqQAZ69IFXis7mhOU1khNYjnXLVoIwUWMN26N2dPVr226pSMwMPQIg6bzeN3X
-	 9r171gQLQ6J9n90XRua2AsWtrX7YdUwJXLMT0wSheMjwb43rOHb0IiWCX8DNJZE+1hz/a
-	 P7M5DepYM85fT6yq9yQinHD5ljwF/bylHs/N6Q1Ks98OGVuF04Hn18Gk2o4+MHvS9oOIR
-	 GEDQXhpcggXmbZqMxffoNr3AQ/klnoXx+f7VuOOTWUYzs8+82S7sDlGDrkcv7MS6dFNJu
-	 HG7EKS6GI0UEpeNjMqyxGAX5Wyo0Ks3t8O0BxJpjvM15cmn/Eph0tqpYyVhKZjt4dDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416846;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=aW6VFn4FuUPfXA7gehdZENZTECYpE7qWsL4c/WcLyoA=;
+	b=hqr4MeCt3SG5C+HVgyHkoMx+RjI5fUoiS2v8fwUZ7vRVvwy0maLmzwMtrsDH6Dp8yz+t
+	 ONgf1sQMOEj20ziJFJCYX9343vjuBq1YxDd7x74uHFz83JLUco2zDvfVblgp8atGHMhaQ
+	 7rdL6tpNuylHAbaPrwAUwUL5d2GccUT0RBdIuwwEbYrOWpwMkXovlVtO99NjAK/4TAca6
+	 CcNpCnWtYYAXABsjEwpnk6LGd5xXTGRzO6Bw+Um5A2xU6+NQDuSXotAbB73FEVnhJnRd5
+	 Zl2ox58Z9hPlBJmxK4/5w5J5zJqZaiu9BYlVBMgGdJQwIRzI727/OlBdEEb+Z8D0cqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6ysnhSt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DygJTRCP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0664606A321;
-	Wed, 16 Dec 2026 10:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4140606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6ysnhSt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AC551F01562;
-	Wed, 16 Dec 2026 10:26:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DygJTRCP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440661F00936;
+	Wed, 16 Dec 2026 10:27:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416811;
-	bh=7qb3HjMiB1SHmsbwNqgM2M40q6tO5UcvnsFYGi1JjXQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=P6ysnhStY7my8O3vj0Q8w5ue7+GFwhFhLz1k1BfuZoPC2Y+iLxaxvr+YBYBCYZmmd
-	 GfpzQgzYZDXARbPqDwwu4fawhe2/5dNK15P0oJwKSeVgo/24BZ7tL7OUC8KVoDlHVi
-	 387nVKAPQ1mVsR4lD5xfEB32ugFB0WrEUt6b8iXVJd/VRmWWXA6zRkm+nt+g6Id/51
-	 pw4K2cHdgICIcjTLf0bzddMjjJ6tCaF6IVwCZlPlYFK335blIaKaQ2gUFRLayiXji/
-	 teVMiWubTo0XjtrMDsuvYOfHhCmJC3y7upx2+nBHBxvau2ZWsPuW65MkEbbUh/IPZG
-	 xqCSvgqa1IhEw==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Daniel Baluta <daniel.baluta@nxp.com>, XinCheng Wang <guomin16600@163.com>
-Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
- stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Bin Yu <byu@xidian.edu.cn>, Shuo Qin <23159100078@stu.xidian.edu.cn>
-In-Reply-To: <20261214014852.27651-1-guomin16600@163.com>
-References: <20261214014852.27651-1-guomin16600@163.com>
-Subject: Re: [PATCH] ASoC: SOF: Intel: Pair platform ops initialization
- with cleanup
-Message-Id: <179735555150.5619.11510198907421244250.b4-ty@b4>
-Date: Tue, 15 Dec 2026 17:25:51 +0000
+	s=k20260515; t=1797416846;
+	bh=aW6VFn4FuUPfXA7gehdZENZTECYpE7qWsL4c/WcLyoA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DygJTRCPzb1A3WtPDgNNaraHymn59DVLF7Id21lyai7Fn3+XbaHgcJP0oX/on9DF0
+	 P//mwZGQAQwKix12isP+y/kVgrgus7IX+PIASpg8nMBQ60RuKXZ/zMFuScaqTN6SjI
+	 tQrdUz74QkUFfs4JkvgzcVGJrTSIxzJpwNv802rYZRjQvvSFluHoT5S9gx1X4+7Qoi
+	 Lc677qenWot0tYH27+vs6sfB8DinzamtPN0VZjaM4WfcBuIHeLULoZrxqCJpYkmcdf
+	 Oc+a/avFi5CeLCZigKRzu/yRIrIMdm6Dr4Ujba3Z1RW+eHcoZsm0YEjnVBUBNS7BuE
+	 Fc93rySDIw9Gg==
+Date: Wed, 16 Dec 2026 11:27:20 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: daejun7.park@samsung.com
+Cc: Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
+	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] erofs: allocate file-backed mount requests from a
+ bio_sety
+Message-ID: <ayJnV3-Nr7TqhkCw@MacBookPro.fritz.box>
+Mail-Followup-To: daejun7.park@samsung.com, Gao Xiang <xiang@kernel.org>,
+	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>,
+	Jingbo Xu <jefflexu@163.com>, Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+References: <20261103-erofs-fileio-bioset-v2-0-5b91af423f72@samsung.com>
+ <20261103-erofs-fileio-bioset-v2-3-5b91af423f72@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,46 +69,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1145; i=broonie@kernel.org;
- h=from:subject:message-id; bh=xRBbVT7wbk5/gHq0zhjDgIu/W6WfkcGtgzYRb/1hlUM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV0tNu/9C2ULZ5Fs949f3+rJwVP+QaVS+qhD1xWm9+Y
- 3Lxhu7ijlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwk7RMjwz2zT6yZh+YFbPI8
- ezCV5c/7EvfmjGu573zDfvwPlZzo9YuR4fjmOIWQTvOr3Uvm31SRE3n52jvKep53F//Ui2LZPY+
- j2QE=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261103-erofs-fileio-bioset-v2-3-5b91af423f72@samsung.com>
 
-On Mon, 14 Dec 2026 09:48:52 +0800, XinCheng Wang wrote:
-> ASoC: SOF: Intel: Pair platform ops initialization with cleanup
+On Tue, Nov 03, 2026 at 03:29:33PM +0900, Daejun Park via B4 Relay wrote:
+> From: Daejun Park <daejun7.park@samsung.com>
+> 
+> Since commit 9f74ae8c9ac9 ("erofs: shorten bvecs[] for file-backed
+> mounts"), a file-backed request holds at most 16 bvecs. A 1 MiB
+> readahead window of order-0 folios then takes several backing reads.
+> 
+> Allocate requests from a bio_set, using the mempool that commit
+> considered. Each path submits its request before it allocates the
+> next one.
+> 
+> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 
-Applied to
-
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
-
-Thanks!
-
-[1/1] ASoC: SOF: Intel: Pair platform ops initialization with cleanup
-      https://git.kernel.org/broonie/sound/c/fb79f7e11a77
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Reviewed-by: Gao Xiang <xiang@kernel.org>
 
 Thanks,
-Mark
+Gao Xiang
+
+I also applied the following diff to simplify a bit:
+
+diff --git a/fs/erofs/fileio.c b/fs/erofs/fileio.c
+index a0f745f0c172..1aa6324b3ff8 100644
+--- a/fs/erofs/fileio.c
++++ b/fs/erofs/fileio.c
+@@ -10,10 +10,7 @@ struct erofs_fileio_rq {
+ 	struct kiocb iocb;
+ 	struct super_block *sb;
+ 	refcount_t ref;
+-	/*
+-	 * must be last: the fields above are the front_pad of
+-	 * erofs_fileio_bioset, and inline bvecs follow the bio
+-	 */
++	/* must be last: inline bvecs follow the bio */
+ 	struct bio bio;
+ };
+ 
+@@ -116,14 +113,13 @@ static int erofs_fileio_iomap_read_folio_range(const struct iomap_iter *iter,
+ 			   offset_in_folio(folio, iter->pos))) {
+ 		struct super_block *sb = iter_ctx->realinode->i_sb;
+ 		struct erofs_device_info *dif = iter->iomap.private;
+-		unsigned short nr_vecs;
++		unsigned int nr_vecs = DIV_ROUND_UP(iomap_length(iter),
++						    PAGE_SIZE);
+ 
+ 		/* submit the existing range if there was one. */
+ 		if (ctx->read_ctx)
+ 			erofs_fileio_iomap_submit_read(iter, ctx);
+-		nr_vecs = bio_max_segs(DIV_ROUND_UP(iomap_length(iter),
+-						    PAGE_SIZE));
+-		rq = erofs_fileio_rq_alloc(sb, dif->file, nr_vecs);
++		rq = erofs_fileio_rq_alloc(sb, dif->file, bio_max_segs(nr_vecs));
+ 		rq->bio.bi_iter.bi_sector = sector;
+ 		bio_add_folio_nofail(&rq->bio, folio, plen,
+ 				offset_in_folio(folio, iter->pos));
 
