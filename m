@@ -1,104 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446223;
-	b=Yri8DD5xoqcGtt694RoP5SnRgAg4IL5Gf6UrLWHxMrE/yVbpvrHl9W/7VYfbBEY/y0zB
-	 sFXkBgqgO0/iiuNEEpPCI6STMY5l2GntB5TUJsHOplnuyIC3xvt4s8eZaGpVP4nUN+nh6
-	 5LV1gbJWV5AmtQtkaPn8cqCzev24wBXjvYLlFKNXY6v7Mex7meLDFjSV3QHoX5hlKTF3l
-	 wIQNbO5bB0vOFqCmnXheJq3H9TgzcqYOJu4wh64klc56ThhBSXkHGeDnWlMkGj9P7k7EU
-	 IINWiPf4uIivem1f0XW1PC7yNPkVJfb6Gn1Tb+UPeAB0uUqMDlIa6S0et55MYbz1RUQ==
+	t=1797446252;
+	b=PMkBKbjuzT/sL8Lqgtd8VOwD1wPUw48li0r8wVbldjlt3VBshlQmYx3cgaQNNdDWJw0a
+	 kqthdxt4tYJetKBrq9rf2Xcfm8BBL7PAZN5a+DB6wBUTAfwEhiGI6N405BeYjhhJVWJi/
+	 nxUm4fqyGR18SyT+uWDjl3giJUmgyOyE8Y+xlbPjEXNYg5mBDX+WQG9MiaO1iBrSMU943
+	 RdhGP/MrAXXpu2M1oxwTrHCmmhTrjThQpobHbKWhlMc+PKNQaOL+N+O8veaTEU2AaGdjl
+	 63lPAokYWSuP+/RUqarleMbbyqiLbqBFituwPyDp9oY5DqXh04kdZC6lOHObjR7VdDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446223;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JxCleyticfxpwLIAvxO3CgAyCrwV0QrlPf9rJbKVgHI=;
-	b=N06aGP5S08HgBlmcWaISOKcsX9BNnDb/F9JanCE7DkgKFtoy3xHWE0siq+ftLF2Pnp2S
-	 injwuVcjJwZ/uPGpJYFQsnFVc0upKCZaTmASjMrFd1g6uBSjfFYruW0UuHNl8yo762KnM
-	 L8ZcEaWWrd3WuPBkIYXOrDwc+c/0OPNbhRxcm1cxECZ8nzf385ae3hs6XRtZj/r5UqJdC
-	 m5RWP9k/+Op8IpJ48ZU45W/Tm1k/z+bVfjoXFDxCYXGWCJPpq0vqAFSOXwMXRRwNCKh4j
-	 3TiFi1itCHVpcg1lmmoPgY3jlMhzMi6PWNfscnXjlI6t/9kXWL0kJ7ZYWS8+TeZheVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446252;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9d7JEZ51Uz5dY3eDWzN2h4k3n+K4bwGSrsOnnVN0zic=;
+	b=z636odXzFAQzGpETPbrJozB2eMSKYxUZE1uXq1GXxEDsbyby5/5kzNg5jnrhSqLWGSe/
+	 ECLUqTprIPv7yCy1jzwhjZNRIpIdb/K0icDh5z6bRlJAVGtRsnJgvyodtBtTRbTaRUT4W
+	 BKdUT8gzE4IgZE6DlYHpMs8KUWwdrFgtDDd510CeEb/ryrxsX+HMsu76XyFnk5tzFcTR8
+	 0hDBMVOhGYJjHJsZv+bbfe19cBBFeYudiqaDP+Nz2aYD3SWH3WoNhmZ3zjLMPjbk1QE1i
+	 jmEYL8rKyMZFzYAUm+T3wXHjiX46QprOhMAwTWlp3mxO4j6LqHh2szXW/GrSU4kUUoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V8mgpJRB;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lSsOAK9l;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B423C606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B423C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F202606A320;
+	Wed, 16 Dec 2026 18:37:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F202606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V8mgpJRB
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f048bc09d7so15395ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:37:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lSsOAK9l
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797446222; x=1798051022; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JxCleyticfxpwLIAvxO3CgAyCrwV0QrlPf9rJbKVgHI=;
-        b=V8mgpJRB1yZkdELddzCInTLxq6bOKnqX7mUpMQT1ur54M6w3oHAdHoclGqkHbwNjON
-         8rkMeDLq9kvHgLiCqZxNZOhGJbe/JbTnPt8EbnOdrmqnMo0IONraMpsCTFjRiRYiXCTD
-         loyAujK0Qw9MCxi3xgvRCiJmugQmLRKmtX+0kTYYva6qI4a9/hRzC1A0Pgvnm/vdLoQX
-         RNxZQmUAh+RGszr+zSMElIbqQsViZW9Dq3cWYzqaMrdAIWb1HwrQqLnJxrDaTjZw1l8a
-         FTYbk3knBnDWTknC+FcuXCOeiHe62lb2TWKr1HoW9MhuCOG1QzNoPd4kJXrkr9ZtRGia
-         XmGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446222; x=1798051022;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JxCleyticfxpwLIAvxO3CgAyCrwV0QrlPf9rJbKVgHI=;
-        b=jJorpzXSmPJJWp8BvHNt3041ZY2Ns58DfEJFwg3gu9MASjKQsFNCS+C/htF9lvZKtC
-         w9Uz0GAeuOSKsBJyunA+F4PMEQXBEpJrGbZ4URzEQrmg67AsARSqf9Wt26pMSG407W/J
-         w8EzaiTzLzBFz5JVtJeLbci0iAxVPKmi8Lp7i+xKNFPBZfih3TY59K2F8UGWlkC+Vwza
-         hUqGvbHM2IyyiyLBgOtYjMhUy/p+JAT2F9HuSqpoH30TDo155SIq7+GYZ6tYp2r6eLsG
-         utPavwyFI0HtW9nGti3+JCV9e0klt+auZ0nhcZtwu6vM0aoJM7ozfgp3Yi8UMvifGrhr
-         5Qpw==
-X-Forwarded-Encrypted: i=1; AL+hErGVPehhW0mbVZ2VNEw8dK2mpBZTkUrLq3oaKoO2uIxL8RyF3UAR4+njFI5+zfGJHAJ6o7p45xvr/I7i0vM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbtZI24xn/Ow0xvpfYqwktlu1nF8lnOzftEajTZoE90pYSVwQs
-	p/uW59YWZW2YcXHn9DQahEAToW5ss97WIiLuCggtam3FM4MrAQq8ysRHDF5rGFhQFg==
-X-Gm-Gg: AZFdTZeaRG5zVGOgUBLNRz852/ZNkMmSAb/O64J6KzHpC7e0sGk79h4Jy145qO+XMoo
-	ZxsIOmpiq2hH4f7CdFaPr8xo8naIdLLM8O/uHtxGl6YLloJUyLosDFkskqb/MnJ4DwsWVge10y7
-	dvjSvXwE2JtTMHRVhkPXJ/URJJESWgTX+c9Y85WsRLX+uv5fCWbWdS2/j20hn+00ns2wMW5PeVY
-	rEBKKOr9pjc14MjQ8DmfplV3Ml1GM3mpzi38V46Dx9bcCJjc04qRa5T2wBiD4aY6HTZ4VI6L5eJ
-	TZP7OQUmpk2ckJhLq1HiLiRFMmoe7HXdH1gHd1vXN3sfXIGZ0GJMMPetPvrW9Rv/Y9qRYBGbngJ
-	Z3yP47EoqWZb1PYQ+sNVNF+GkqI7GdiGL6MCufT1Wdi7OjkLYj+BrDfWtmY/tzmvfLeO83rXxkQ
-	DNTAUh6/id5bcmptnjXo+LVvzF9e1Az+HqIg0hiIVvYWAqRrt3REW5tEeGAX4at+yx5fN0b5z4F
-	hOiz2QQojJwDf4kdeXS37h34WuV6hbkIKcFh9JigtuhALGrIKr/Eaad+dU7lZOjsBie3eextt3E
-	BxugPAWxNO1iDKZFwCvpzgVvszyEUjIdNfvsnwouSuhop2Z2fGfNq1WMddU7r3pypPvFGcpW1RV
-	ZJQQIKZbGFpk3WA1ypFmo61Mok+fsUXH1hlb4riMfFVT0VKVXRLLMvAxv9KzwGo1/FIL4V7PT9s
-	uqOjso7FCgaTvHItkcxgn0jjXn50rrgpbtB+Wg3+OD6RQbLR4OFvp7Em07w0TH8E1TQglB3fIQk
-	CGSE2TJ3g7HeA/CZh4xmYiHdNY6UTICy/STjoEv
-X-Received: by 2002:a17:903:b45:b0:2ef:ff51:d7de with SMTP id d9443c01a7336-2f53ddb7e1amr442035ad.10.1797446221546;
-        Wed, 16 Dec 2026 10:37:01 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b935319f81sm11795749a91.16.2026.12.16.10.37.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:37:01 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:36:56 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	Matt Gilbride <mattgilbride@google.com>,
-	Paul Moore <paul@paul-moore.com>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] rust_binder: report death notification allocation
- failure via BR_ERROR
-Message-ID: <ayLaSM4JYrTLNTqY@google.com>
-References: <20261212-binder-batch3-1-functional-v1-20261212-v1-0-4b0c320f9aec@gmail.com>
- <20261212-binder-batch3-1-functional-v1-20261212-v1-1-4b0c320f9aec@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797446251; x=1828982251;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=9d7JEZ51Uz5dY3eDWzN2h4k3n+K4bwGSrsOnnVN0zic=;
+  b=lSsOAK9lAsP8EdSghFkkQed86bBkSngZjwbbCrDZUsmVBbEcpQYbda8E
+   GkaUp1nzySQejaqR+CIJb8VOmcnjggWElgS+6To+fgaf5j9C0VKhuEKoO
+   PA98DTxw5T0OqdNG6iZocB7Y0iOceBagmjEZAZ8ZWgRSXw6pvIGbFFFCo
+   QUQxnJsyDACJoBSnOQUzrBIJ/TnafsmKdENkM1Sy++DxwT3ET8+Waw8i0
+   1/rA66NgZ09F4rcNKMiA18htQY8T0IZgsXLjN9dzsnfRROFTUXCw7DZ/6
+   hWkvXBau9Gx0iH6riMhkFXGHAOQSfNYw8YWWVs4F8K9iy3LSTDHP7tmZ/
+   g==;
+X-CSE-ConnectionGUID: Kxxy1LVTQES1oUGJbbpj6Q==
+X-CSE-MsgGUID: JNzZirLtSE2vICkyqUZ6tQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6571042"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6571042"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:37:30 -0800
+X-CSE-ConnectionGUID: utvnOo9/SVeZGFW7smdTGg==
+X-CSE-MsgGUID: 3tXAH+M/QHGFFG31S1CfHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17490601"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:37:29 -0800
+Message-ID: <ac8af8bf-7106-4bb6-9fda-9396c382fbc3@intel.com>
+Date: Wed, 16 Dec 2026 10:37:25 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,30 +73,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-binder-batch3-1-functional-v1-20261212-v1-1-4b0c320f9aec@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 01/51] x86/apic: Provide helpers to set local APIC
+ timer frequency in hz and khz
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-2-seanjc@google.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20260806233609.212337-2-seanjc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 12, 2026 at 10:42:45PM +0800, Shengqiang Zeng wrote:
-> request_death() queues BR_ERROR if allocating the death notification
-> fails, then propagates the allocation error to BINDER_WRITE_READ. This
-> reports the same failure through both the Binder protocol and the ioctl
-> return value, and prevents the read phase from delivering the queued
-> error in that call.
+On 8/6/26 16:35, Sean Christopherson wrote:
+> Add and use APIs to set the local APIC timer period (given a frequency)
+> instead of open coding the subtle HZ math in all external callers, and
+> make lapic_timer_period local to apic.c.  Provide APIs to specify the
+> frequency in both hertz and kilohertz so that Hyper-V and VMware code
+> aren't forced to lose precision.
 > 
-> Return success after queuing BR_ERROR so the error is delivered through
-> the Binder protocol, matching the C driver's command handling. Failures
-> to read the command arguments still return their user access error.
+> Opportunistically take the frequency as a u64 to harden against the
+> possibility that the frequency (in Khz) is greater than 4294967, i.e. if
+> the APIC timer runs at ~4.29 GHz.  As pointed out by Sashiko,
+> 4294968 * 1000 == 0x1_000002c0, and thus a Khz period of 4294968 would
+> silently overflow the 32-bit unsigned integer used by most callers.
 > 
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> 
+> Print out who set the period to maintain equivalent Hyper-V and VMware
+> functionality, and in general to make it easier to triage/debug issues.
 
-nit: please drop this emtpy line between tags.
+Yeah, wrapping up the div_u64() seems sane to me. I can see plenty of
+ways this could go wrong. Also, I guess if someone uses the _hz vs. _khz
+variant wrongly they'll find out pretty quickly.
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
-> ---
-
-The change itself LGTM, so feel free to add for v2:
-
-Acked-by: Carlos Llamas <cmllamas@google.com>
+Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
