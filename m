@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.38
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797397191;
-	b=qkO6UgpmuP3skXB7u9ioMCEcgT3ROwb3YmEiT117AlpgguovB1bKSFvZnTMDN5vWoma/
-	 A/QQbiRizEu764Xi+Q8iAUgLiPY657Ffgfi+LkWm/qhknhmgNC6MV4n9jjoNok21pYmfZ
-	 dQimeGSe+JZ5Zp+bTtwUe0DHDh/UEMAf5AqcLZD19+BvsQQBSP/PcPKbxwFDlOli7bCZv
-	 LZSqCpy1Srk/lgW+cmsXUpyzVvCpKEslWgY2rwQuzvPu2KeSsSnkqU5zkKBFnaixAhD2Y
-	 R74mITYOtjhf3+7pYi6yFkd55AFo0WNGO6PnXTla2+VZ5kJtPJxXgVIzPMFoaza3DqA==
+	t=1797397195;
+	b=SpndyrVejoaPff5k3xG2XTTBNCnDProeYrn8BHE+HegV02lG7jb4ziqTONrn1VzXbF+x
+	 6iDv2k2H8Eb9ChWJVpfI/iy7MzvTOiWryCUmD15vEKE5ftzSM2RFp9Xx7L+/47LEt31kS
+	 p8qm7V4sSjBr/xgFJJJyHElIhWnsMMmAHm1XMwXSHB4Md7u3xxysgqo+RkxBYcVuAMcDq
+	 sYjZ2urq+1uB7m2id3wHl1pESGT35pFktJ023/VBFw5LzhRPL/jLCdMOx5Lw/Vv7TEWm4
+	 L9xlzdtF1neYxrw7Rj+G2dMK1+UlotSq2SlrW9aRyN70lLzPAidrUc3bvq5NrXFNWow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397191;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OJJJXJBNriCHTZXgk97Xi4Fk1ehv9JBtnVm2jBl8qEQ=;
-	b=xuhHL0stvAGs4abHXF5LhN+AnlVEYepRGvWDC7Y4uN3vZFn7TcfG/0QyGZvCC21VHpcb
-	 ekcMY9SAPDz+VodYRoFrE/KnW0SYPR3dKECZljirYsrjDOeDSthRgavi6x4x+CANMPXgG
-	 Ssu+BJw5qm+GOFDEPF5OP4raOw1VuldgF8OcXwvir2+REZSlZKVjsKV/G5Zp7y5VntQ+/
-	 lEPXu+C35We46qQJMiqplIrrDTVjJlHFmZYNmpvulWA7qYlJRG2Ti0mhpWYeETI2bCr61
-	 Ada//NfzcrnWJt73hVCQzJmNFMcg5/wcnIY/iUw9A8PpP3DD6/VaDFWo+OdPbA3EjNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397195;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 CC:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=uXzjj0IJYDcwuC8jjwEiK+nZgSaZWD2a2YvSkq3ZkCU=;
+	b=r5BQKHNuIckKqGKEsOCAmymJ5SE5bQk7NLPwmL+OE0qI8eSsJv1M9GH8pRVfJSojUKJU
+	 eHadxsr6oTDolJrPtCnwE//L7y59HKed9IoOkvtIY3iknL1KZWxNxXvUa8GY/x8bCXTys
+	 CL8OwQP+92QTX04LLF/7ALZrqlNiqQVwHPNRGceFYKEA+iA3wCSelF5+kgnqRJPmDbPmD
+	 f1+WMOBlaMGn4jvN6VQbTA76Kp+d7CkkGudPBGtBCPSp9R5kJc/P/ONLfc5ljR/opsXQu
+	 15i2+peS3fzFJlqtsTUmHd8hxiCc4F2FlgyklU2NeC+ZqI5MNnZhrBtDujPEbC0be0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWQda5cn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hngGGT02;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.38
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010038.outbound.protection.outlook.com [52.101.201.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083A3606A31D;
-	Wed, 16 Dec 2026 04:59:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE566606A321;
+	Wed, 16 Dec 2026 04:59:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE566606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWQda5cn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797397190;
-	b=a7oEtQyNkBev1u37cJZg60jAbx5dp+HYqMtp0mmX67SxpKAOQeObDsjXCZsfWNGToySp
-	 eBeY1b0hrIVvSLsOl+uT+v9LlwPSahKM9P1y902GUsyG2N+zDWo3ZGQ9+rMV+c9xouUsE
-	 Ei7VaiIG+YaQpJFT49wAp7quUWmm2gBndJUtwu6h0Neo80eTonjj1Dh+QkfcHtOIYvlSm
-	 LpECBGxnFwuWRkxrtnQ04WeLDJStAAwsLrUcRJxpnYglEgkMDX30blYthhGbSoPCZ0Bx4
-	 pXDDNo0AKsKWvUvoZHxpc0N/bDpB2p/MljqWfeeLR05rlW7yUwOQCzZao9SkdH+IQVw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797397190;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OJJJXJBNriCHTZXgk97Xi4Fk1ehv9JBtnVm2jBl8qEQ=;
-	b=LNzeq9qlpxeEaEQ83X4IXX9hBeDQ3KkJ9P7mir+P6VIL0FIhcOk4v+CoIZpfakUPR61Z
-	 xLgFl6SbjF6sB0t6+/tZTfnpDKDUa3Rai0+yfDgV/WmouoZ4gYEh6TQj6OR3qL/lqUulB
-	 11gp6aFS/uX6ppSRjJUXyV22ljMPqWfyvSQJKvhUNnZXG1Uk6YnzoAZlY9u3dzUuMVS8T
-	 yCC3rSBn7Ra/1ph8AWfDM3kzkGKuxCso7MJCmVJ0jwdhZ6GpkqPq2sDAiZCpTNgcR+/Tu
-	 PuhbNNZosDr1suvvRDqtcM+F7JORbgYg54CfezXv5tvbYlAbYpLfNGcPQqR/OUi/A6A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 501D51F00936;
-	Wed, 16 Dec 2026 04:59:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797397190;
-	bh=OJJJXJBNriCHTZXgk97Xi4Fk1ehv9JBtnVm2jBl8qEQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iWQda5cn6oZQTqxmMGIieWJJHVtwWfc9+8+nGAWFbynp/xHkcHYOPV+yDVkWLMuHJ
-	 Na1wc1FRmvTHl147hSnPm07LivuOEksjHXPHgPLFS3QK2rxLvapWzBaftZFLW21v8X
-	 5fWFhBY8CZpRbnf4bQhlCC6JLihGtPyj4acgHtg8j6zuWI6wAlvyjcTRM2SlgF+f4l
-	 LoeK+7o5gR/PJ10Q85t6IU9gGZ06hnMQO7Hb1nbsO5R17CUBLqopWpam90/fNyM35e
-	 3zUPiWhs3udM+7cMilWw+GdMspq1PSQIZuGl2YUA4v3oHXffLB8abdjjoJwY/zEidg
-	 0443RX5AvVHjQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A388A544E9;
-	Wed, 16 Dec 2026 04:59:49 +0000 (UTC)
-From: Ted Vanderfeen via B4 Relay <devnull+ted.vanderfeen.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 14:59:49 +1000
-Subject: [PATCH] media: cec: core: enable monitor modes on an already
- enabled adapter
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hngGGT02
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cQl/9EFTLTxU1Xj3UVJHQ7uLEI5kh4QOnDKHmpjhLUiRBAf0ciAlaNXG7pnpbQmPh9KlCCtTteUU0MOqYo/wiw4/xT++U7I0eEnybn5PH+ohQg2NXNnRjbLgG79OKRLyXZNpjQb4WDYjax4KlXEAqqgtXk17zIiOA2WcnFZlWKKZASsK+K0irUWFX7pA4VKqJoHAzHzoeuud6MVbxCXjZC+irWhJ4af7Of3RF0Wd6WLkse+dDK4/1DweBwI9x+GOlTjJFBLy9o5GMolDTdLqTxFQkl28UeXNyRkud570nmbD3gIO0K9k9nYXNrf6J+Snl/Pfno6R61ui9IpEoeLGaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uXzjj0IJYDcwuC8jjwEiK+nZgSaZWD2a2YvSkq3ZkCU=;
+ b=tI9al0UDvuQExCoIJOLvWIe+9oDUzg6Q4T/ADpAEpCWK4OKGk9cBpl+PCUeEHXXGIKzu63MCShMxcnraa2ghlthNccCMJUqGK/Mg5xxrhmDGUZGUK15sKbXISFETLEYc46GbDbYzIbthEs2aN16N5Fky2nPeEVDzAgavUq39WYNjvYBZ1FOp990anfz+/2Tb0i/0XOAH3jm7xcfx2iRWNY+eCf+jr3/IqQnFIzJ0RjY2dZiFc7R1zyjbGwHV08trtERANKiZUmcDQwD148eZqZ9oA0asXbuV/SMx9HRr5MC/BWYRLhzb88YdahTP4M0Cay4qweBXcofW1iOsiNaqpg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uXzjj0IJYDcwuC8jjwEiK+nZgSaZWD2a2YvSkq3ZkCU=;
+ b=hngGGT020ucYh/QlreDdBwxxuQ9aEzdGdmOE1Pmm6dnPDek+KPfQWyhAZd3bRRJU5mS5hkQzE/F86F3lxxLlYRpKpeMo01LtuJxjDFg+/t2DYDpXqBeNCZ5asxXlpT6V8TPKuJuJL3uvxunhBJ+LiCHyoRI9B2/RoXvVS2jeQt0=
+Received: from CY5PR17CA0002.namprd17.prod.outlook.com (2603:10b6:930:17::22)
+ by CH4PR12MB780039.namprd12.prod.outlook.com (2603:10b6:610:516::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 04:59:51 +0000
+Received: from CY5PEPF00000E79.namprd02.prod.outlook.com
+ (2603:10b6:930:17:cafe::2f) by CY5PR17CA0002.outlook.office365.com
+ (2603:10b6:930:17::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 04:59:51 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CY5PEPF00000E79.mail.protection.outlook.com (10.167.247.41) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 04:59:51 +0000
+Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
+ 2026 22:59:49 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
+ (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Tue, 15 Dec
+ 2026 20:59:37 -0800
+Received: from [192.168.88.3] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 15 Dec 2026 22:59:30 -0600
+Message-ID: <2159576d-fd59-40e8-a51c-0ae203a1a98e@amd.com>
+Date: Wed, 16 Dec 2026 10:29:24 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,139 +105,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-cec-monitor-all-fix-v1-1-5d41269e7a74@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAxFf2Xk2eC6wRB/RXxoY7ZFZippJ4Oxf
- 7fVx3O49+yQ2IQTXJsdjD+SJGoBd2qAZq8TozwKQ9d2g+vcgMSEr6iSo6FfFhxlQ6KxD6Gni/M
- tlOfbuOhf9Xb/c1rDkynXVF0EnxiDeaW5qmgyiZ6VtwzH8QWufBEYlQAAAA==
-X-Change-ID: 20261216-cec-monitor-all-fix-ccf3bb3c81a0
-To: Hans Verkuil <hverkuil@kernel.org>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Ted Vanderfeen <ted.vanderfeen@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797397189; l=4245;
- i=ted.vanderfeen@gmail.com; s=20261216; h=from:subject:message-id;
- bh=Nc3CufqLLmucZPJTKQNGqhM/kAGxLw1RLCe1uXONk+Y=;
- b=CKh8I1q3AEb+5T8DP1oB3jZ5nY38rEPwWledjbPSLqysHut3dbWdHUHxmrO2B6BP587IAuje7
- 8eMwdYGSJgVBTT6i6iRMH0PyL5m79oSX1OS4Aq5ofucGixFBMCE96K9
-X-Developer-Key: i=ted.vanderfeen@gmail.com; a=ed25519;
- pk=fvoGozrfo0a7B0aHSK0BaRLzkdOoHlmdukNjBMJugqQ=
-X-Endpoint-Received: by B4 Relay for ted.vanderfeen@gmail.com/20261216 with
- auth_id=1895
-X-Original-From: Ted Vanderfeen <ted.vanderfeen@gmail.com>
-Reply-To: ted.vanderfeen@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] x86/sev: Scan each core's own RMPOPT window
+To: K Prateek Nayak <kprateek.nayak@amd.com>, Ashish Kalra
+	<Ashish.Kalra@amd.com>, <tglx@kernel.org>, <mingo@redhat.com>,
+	<bp@alien8.de>, <dave.hansen@linux.intel.com>, <x86@kernel.org>,
+	<hpa@zytor.com>, <seanjc@google.com>, <peterz@infradead.org>,
+	<thomas.lendacky@amd.com>, <herbert@gondor.apana.org.au>,
+	<davem@davemloft.net>, <ardb@kernel.org>
+CC: <pbonzini@redhat.com>, <aik@amd.com>, <Michael.Roth@amd.com>,
+	<Tycho.Andersen@amd.com>, <Nathan.Fontenot@amd.com>,
+	<ackerleytng@google.com>, <jackyli@google.com>, <pgonda@google.com>,
+	<rientjes@google.com>, <jacobhxu@google.com>, <linux-kernel@vger.kernel.org>,
+	<kvm@vger.kernel.org>, <linux-coco@lists.linux.dev>
+References: <cover.1796076281.git.ashish.kalra@amd.com>
+ <8e63328cd188132425770c0626a33c5946e438ec.1796076281.git.ashish.kalra@amd.com>
+ <6952a004-a188-4ca5-85e8-f6d636047644@amd.com>
+Content-Language: en-US
+From: "Nikunj A. Dadhania" <nikunj@amd.com>
+In-Reply-To: <6952a004-a188-4ca5-85e8-f6d636047644@amd.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E79:EE_|CH4PR12MB780039:EE_
+X-MS-Office365-Filtering-Correlation-Id: e197ca94-5575-4a74-fe33-08df5b316ac3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|82310400026|376014|7416014|1800799024|22082099003|18002099003|921020|10067099003|261021135927099003|261026121527099003|261009223027099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	1Lajx/WxRYPhS709LbJKKSoutaxeov+MCZqGouDr9tJyQ3qFi5aB0ytqjZcRXpYcquaSDlEG14vmxb3i1kTPYhyMbJ5D7J+EEzw/vjzzy05x1BDPA5hM10SsJzNdIZmvzL04fe++Y8rSQFw+waSUA0HwUmGfW0pbpgrQrMaiAxkPmuuXFxkkyS01H6LRAjRP5bLzfBEpbs2G5uPOBLEaix4FTm3GRy9nu6ChQ1AvfkCs308gFYaiPok1XqVDPQgStxae61lokS/4L5dhsWwXvc5xvKDjKg+AYVeUAFjNl/cHsmEaPzMHjFdc8P8YyQ+MJ300nnnpqw3NqMjxzV3NEII+SiZdmxZvzIeShkO97fYAF9wLoh1xGzT0EG3vTZ3FhjaUfUq68DrEZ8D5zK9lj0Vu1x1asD0eWRKvxjitCpOU+Xyj7hkt75O8Us+lXEgqWYjEndsg6HvEHwinp6UskhZqItEppUtEU6SwbXesP88K3mUzFbontotwtmqJ/DXPwjXc3E8yotMCoh9hkutn/5K4YJY6P+vfdRHKNsBgJO9Thga5Ngb9ElrmQRrCb0wSOGL8xz48aYBfzMdhq6iQiWGv4c46rB3JbC8MI3Phjhos8Apfasu4RZRj/QIrCLKldkocIa+lNodIXnYh0t1k7Q8V/NVR8BSvlFjCP+EOoBcxF3YILQvXh5+WOWVY86cMXJatOijbfw6S3BgTI04hxH5XQoLfuf1ldxfieVCmGCfEmNTc2s71wsW+DpxhMJJv
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(82310400026)(376014)(7416014)(1800799024)(22082099003)(18002099003)(921020)(10067099003)(261021135927099003)(261026121527099003)(261009223027099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	B9ASgvuR1DlpsnXlxMDLYp+GJdd0zVwRzSvbZlKlfK4SxwBoI6nlb6K4FHK+6vYRFYBA/bYrgtS8FrIhg5yIRemGxVTfWy3kXoqxH9Yvnl/AJVwKyRZ/esfmKYE8fNJRdjy2jZPsILWl49N7o2caeShy0B0j7r4HDlBxeAQsLSkMgCAzl6LXULMQ9xol0C85pZNJdEXxeJTURdEe26jRzufyKq/DsS2BsiU+tHpecj6q6hAY9RdstF2R66/F9zLj3yRfM9VHEOK4jTDIcYTgdX7Emp5oFbONwy6H8Csnyok8qy7TySr8L749ZL2AegrLI6aYOI4wIGqMIIPZ7D/XR5J+WIBA+9DQg3sW6aEg6sXaTAcGovBFWOmiKn4SKm71DdT/Pk10Mhby1mAPxrsT/JaT+EBvhabx07zaSVAlpNeKaQQZ22wI8IlAAjNgfNmO
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 04:59:51.2023
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e197ca94-5575-4a74-fe33-08df5b316ac3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY5PEPF00000E79.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB780039
 
-From: Ted Vanderfeen <ted.vanderfeen@gmail.com>
 
-Since commit f9222f8ca18b ("media: cec-adap.c: drop activate_cnt, use
-state info instead"), cec_monitor_all_cnt_inc() only calls
-cec_adap_enable(), which calls adap_monitor_all_enable(true) only when
-the adapter goes from disabled to enabled. So if the adapter is already
-enabled, e.g. because it has claimed a logical address, the first
-CEC_MODE_MONITOR_ALL filehandle never turns on monitor-all mode in the
-driver, and messages between other devices stay invisible until the
-adapter is disabled and enabled again, such as by an HPD toggle.
-cec_monitor_pin_cnt_inc() has the same problem.
 
-Conversely, the decrement paths call adap_monitor_all/pin_enable(false)
-even when the adapter is disabled. In that state monitoring is either
-not active or was already disabled by cec_adap_enable(), and for
-CEC_CAP_NEEDS_HPD adapters the driver may touch unpowered hardware.
+On 12/16/2026 9:42 AM, K Prateek Nayak wrote:
+> Hello Ashish,
+> 
+> On 12/1/2026 4:20 AM, Ashish Kalra wrote:
+>> +/* A core can only RMPOPT within its own window, [base, base + size). */
+>>  static void rmpopt_scan_range(void *arg)
+>>  {
+>> -	u64 pa;
+>> +	u64 msr, base, end, pa;
+>> +	unsigned int size_gb;
+>> +
+>> +	msr = rdmsrq(MSR_AMD64_RMPOPT_BASE);
+>> +	base = msr & MSR_AMD64_RMPOPT_BASE_ADDR;
+> 
+> Nice touch that base naturally aligns itself to SZ_1G after masking.
+> 
+>> +	size_gb = FIELD_GET(MSR_AMD64_RMPOPT_TABLE_SIZE, msr);
+>> +	end = min_t(u64, base + (u64)size_gb * SZ_1G, ALIGN(PFN_PHYS(max_pfn), SZ_1G));
+> 
+>                                  ^^^
+> nit. Can't the size_gb be directly defined as u64 to skip the cast here?
 
-In-tree hardware drivers implementing adap_monitor_all_enable
-(drm_dp_cec, tegra_cec, tc358743) are affected.
+And size_gb isn't used anywhere below, so we can derive the size in
+bytes directly. Something like below, roughly:
 
-Fix this by calling the op directly when the adapter is already
-enabled, and by calling it with false only while the adapter is
-enabled.
+        u64 size;
 
-Claude (an AI coding assistant) found the bug, wrote the fix and the
-QEMU tests, and drafted this changelog. I saw the bug on my own
-hardware and reviewed the patch and the test results.
+        size = FIELD_GET(MSR_AMD64_RMPOPT_TABLE_SIZE, msr) * SZ_1G;
+        end = min_t(u64, base + size, ALIGN(PFN_PHYS(max_pfn), SZ_1G));
 
-Fixes: f9222f8ca18b ("media: cec-adap.c: drop activate_cnt, use state info instead")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ted Vanderfeen <ted.vanderfeen@gmail.com>
----
-Reproduce: cec-ctl --playback on a drm_dp_cec adapter (or tegra,
-tc358743), then cec-ctl -M. Without this patch DP_CEC_TUNNELING_CONTROL
-(0x3001) never gets DP_CEC_SNOOPING_ENABLE; with it, it does. Closing
-the monitor while HPD is low no longer reads 0x3001 from the absent
-sink.
+Regards,
+Nikunj
 
-Originally observed on a CH7218 DP-to-HDMI adapter with an out-of-tree
-DP CEC tunneling driver on 7.2.15. Tested in QEMU on 6.12.117 and 7.3.7
-with the in-tree drm_dp_cec.c driven through an emulated DPCD, and with
-that driver (also on 7.3.7 with KASAN and lockdep); all fail without
-the patch and pass with it. Build-tested with W=1 on media next
-(7.4-rc1). Not tested with the patch on real hardware, tegra or
-tc358743; no in-tree driver implements adap_monitor_pin_enable, so that
-half is untested.
----
- drivers/media/cec/core/cec-adap.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/cec/core/cec-adap.c b/drivers/media/cec/core/cec-adap.c
-index fec7a58aff65..5d936c848033 100644
---- a/drivers/media/cec/core/cec-adap.c
-+++ b/drivers/media/cec/core/cec-adap.c
-@@ -2319,7 +2319,14 @@ int cec_monitor_all_cnt_inc(struct cec_adapter *adap)
- 	if (adap->monitor_all_cnt++)
- 		return 0;
- 
--	ret = cec_adap_enable(adap);
-+	/*
-+	 * An enabled adapter is not enabled again, so cec_adap_enable()
-+	 * would not turn on monitor-all mode: do it here.
-+	 */
-+	if (adap->is_enabled)
-+		ret = call_op(adap, adap_monitor_all_enable, true);
-+	else
-+		ret = cec_adap_enable(adap);
- 	if (ret)
- 		adap->monitor_all_cnt--;
- 	return ret;
-@@ -2331,7 +2338,8 @@ void cec_monitor_all_cnt_dec(struct cec_adapter *adap)
- 		return;
- 	if (--adap->monitor_all_cnt)
- 		return;
--	WARN_ON(call_op(adap, adap_monitor_all_enable, false));
-+	if (adap->is_enabled)
-+		WARN_ON(call_op(adap, adap_monitor_all_enable, false));
- 	cec_adap_enable(adap);
- }
- 
-@@ -2347,7 +2355,10 @@ int cec_monitor_pin_cnt_inc(struct cec_adapter *adap)
- 	if (adap->monitor_pin_cnt++)
- 		return 0;
- 
--	ret = cec_adap_enable(adap);
-+	if (adap->is_enabled)
-+		ret = call_op(adap, adap_monitor_pin_enable, true);
-+	else
-+		ret = cec_adap_enable(adap);
- 	if (ret)
- 		adap->monitor_pin_cnt--;
- 	return ret;
-@@ -2359,7 +2370,8 @@ void cec_monitor_pin_cnt_dec(struct cec_adapter *adap)
- 		return;
- 	if (--adap->monitor_pin_cnt)
- 		return;
--	WARN_ON(call_op(adap, adap_monitor_pin_enable, false));
-+	if (adap->is_enabled)
-+		WARN_ON(call_op(adap, adap_monitor_pin_enable, false));
- 	cec_adap_enable(adap);
- }
- 
-
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261216-cec-monitor-all-fix-ccf3bb3c81a0
-
-Best regards,
---  
-Ted Vanderfeen <ted.vanderfeen@gmail.com>
-
+> Either ways, feel free to include:
+> 
+> Reviewed-by: K Prateek Nayak <kprateek.nayak@amd.com>
+> 
+>>  
+>> -	for (pa = rmpopt_pa_start; pa < rmpopt_pa_end; pa += SZ_1G)
+>> +	for (pa = base; pa < end; pa += SZ_1G)
+>>  		rmpopt(pa);
+>>  }
+> 
 
