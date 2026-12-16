@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412136;
-	b=Si14chpBYl1ASV6wkgZSYS9Th8MQJKTYo2WA7wsbJYzglpCjoBFU33yPAppGeoH5Tdw0
-	 6lLbh6PpaJ/jBHUajb4JCccT2q/r6jpedQVzX5Zar2q2BO5Tr3DJe4W3jblUb4d9J9mHA
-	 MYCy3kdIysEQNqhPCltW/QBFBBUrYeJaqxzKe2HC5RUZ8xLNyLRpZJd6zYsbEuBblmrbJ
-	 ULizZL8AmRJXsVI3+Je8YZXCd/PgZ0zfW8SN9WmAlLZmcLV6y3BIwC6GL/xo0drcuPXPy
-	 yyfx3gwBObNwEnDUM6XIcRmmtoM8weD0/y7AoV7tBzm+O2YoON5fD73b7KOWI7N8IVw==
+	t=1797412150;
+	b=R7KUeEDWfOpD7L175TaE10vIf2AD0yAt6YjekLMgbkPWuPGJTfZGUz2X0U6j7fZWoNVC
+	 DK/raEnNYwiSPKAd7fK2ShUWyu87wv5t8pS8ud02djWSjLZx3F5j36Q7tyI9hBQTNWGSX
+	 rt2oZiy6UM7aiRaefC/J9aIcSBIVS38o9Hp1K2KTPdK8PvAp+fxFqwabaiY+q4MtbW63s
+	 V7l7obQqGekSm8n+uOnJ+ssEuQBmGo+DSKv8JDTtum73Z9UyA2oUBHpxOyiOElrr7vJ/d
+	 22vIkpmR6eKZki+rJrBNInlyfT/rBeAF459UB4tjphnSAO2wpFMnfFox9TbsmK4G9CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412136;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=T+w8YWtjFonWi1o605jMp1rxZlthVNmRt+ClcSjeEJQ=;
-	b=GEJbfHiARofmED5Rq7w74faf/XMET8O+rDfbQe6noohj5wp7VfQrT1uGy5U/tBSrrdfL
-	 J8ClVS5XczdcI8br26ujcTIP5VFgt+XUNMpAXoh1hPYHtWFuwe9flgooBS+Zr3nw5zrfF
-	 j7sUkj6ezTt2VINi4lbJcdB4+ovbvOU056E9JF3BX3xDKt79WjPidhcW+lBk+BBMmpPOd
-	 gegGsj+9OG6lF37Hv0tJmYF7Tk349yNdMXXAtcsfMSQy81PHAkZaAUgEL3bV9CoyEFtJN
-	 +bpbOxT9mE/rUmQSPGl+cMLlNfxHE9/rtukzJuaBpX9j2Bzdg86gIbnj8kGxQ6gD+lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412150;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=w+W17zlRasiFpdQbLlLBc02sLHHmWp3jnJ3JnRRfGOg=;
+	b=JPJuqiOE9sO5ynZWHg2Cx3HMBcw96aeRfJq2sa9MlnhF9DUwb+UqJlrP2Ev8lWut4MjZ
+	 C1Bap8vo71t3Pj66goBc5UTggP5Kwhd0XEnUjlgUsy7ODs5clh73btC9zM3Pgw1OKtsja
+	 d+tiS/Q5hQ6AVkZpd+3Y3hqGnbk6oPBiPQbHYz1MwkeC3LsfAUC4dzbYMgJ3NQaZTihm1
+	 o9dNt84SojH5axpaTTnRfjULV81OtTnOjnKi6AoR6nZ5AJmVw+YR+aP/nRRIxJ1fT7vLJ
+	 Ucgmx4pE5TBgQngq0FoBD+rUAxonos5x9KbkgZO7bQTmDBebZwcvSvnldj8JmzhxEPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlfazVQo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBqhe3wx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626C9606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB026606A320;
+	Wed, 16 Dec 2026 09:09:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlfazVQo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F8B1F00936;
-	Wed, 16 Dec 2026 09:08:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBqhe3wx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90681F00936;
+	Wed, 16 Dec 2026 09:09:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412136;
-	bh=T+w8YWtjFonWi1o605jMp1rxZlthVNmRt+ClcSjeEJQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KlfazVQolODSgQVaOG3iviujKJXplS/1+QbPyLqN46NLYrdtJxNAIeemnYc49yrbW
-	 HR3OPsnN091vfAbMo6dYWcyr1e3SRmixnprNFS/zNBYU4Tc1BGB38cX3/c2iSi10bl
-	 TdFXbH+jjXK4HpKygs64SQbG+2QfMuSp9rCx3VWeaa/hA66leqDD5nM9cyaVW0NJ/+
-	 B0NfJV6SP9IvFmGvQvjwoQvgnATETXnjIantmpvT8hgG2OEXNQCjokZTDCa+HU/3NL
-	 x8UlGwQwff4nlGBZzNv1d3YMIDj1i9Uq0ooYk7T9eZgCgaqvb4gRvSRgU7BRoTh+BD
-	 l814keDOME1SA==
-Date: Wed, 16 Dec 2026 09:08:52 +0000
-From: Lee Jones <lee@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Esteban Blanc <eblanc@baylibre.com>,
-	Jerome Neanne <jneanne@baylibre.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mal Nadar <m.nirmaladevi@ltts.com>
-Subject: Re: [PATCH v3 0/2] regulator: tps6594-regulator: Fix external IRQ
- handler and devres binding
-Message-ID: <20261216090852.GH87716@kernel.org>
-References: <20261213173630.3569645-1-lee@kernel.org>
- <179733589657.5619.17326323757772805152.b4-ty@b4>
+	s=k20260515; t=1797412150;
+	bh=w+W17zlRasiFpdQbLlLBc02sLHHmWp3jnJ3JnRRfGOg=;
+	h=From:To:Cc:Subject:Date;
+	b=KBqhe3wxkWixbdM1TVywlICzQv/8WIU4Iwq1EBhvwt5ThiKqxu1Lk/PtoBfYIoVvC
+	 +tk2lW6DRJMlG3wfV6LRR6ZPSMZ6C/ytZ7O7IudXRE3qy2bFUyFOTiBzk6D57hzRqm
+	 MxdlHS04QgxKb5Kfj7bKQju9v534jDS+s8bE2B0BPUE3e7Rt9yFSS0IoNXMxXfz+e9
+	 JdqCyz/9rkaicBTKlexcstqIwrntnq2wjb6EDYMXID239VxBTZWuCeGeMmRSgoV+Vq
+	 tXwQga55FeIX+T3kTrNbZXW4kb4n4M0ZnrP9SuBJtZFk8SbKC5jFw9G2Favi5AF1dq
+	 BmmbaDc0ASREg==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: "Martin K . Petersen" <mkp@kernel.org>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	John Garry <john.garry@linux.dev>,
+	Hannes Reinecke <hare@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [PATCH] lib: Make LIBMULTIPATH invisible
+Date: Wed, 16 Dec 2026 10:09:05 +0100
+Message-ID: <1e0a30d0d022221b407e7befd6b27bfdd7735ef1.1797412016.git.geert+renesas@glider.be>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,31 +61,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179733589657.5619.17326323757772805152.b4-ty@b4>
+Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026, Mark Brown wrote:
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-> On Sun, 13 Dec 2026 17:36:17 +0000, Lee Jones wrote:
-> > regulator: tps6594-regulator: Fix external IRQ handler and devres binding
-> > 
-> > These issues were reported by Sashiko.
-> > 
-> > This 2-patch series fixes external regulator IRQ handler type confusion
-> > and child platform device devres lifetime in tps6594-regulator, split
-> > out from the earlier batch 2 series into a per-driver submission as
-> > requested.
-> > 
-> > [...]
-> 
-> Applied to
-> 
->    https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
-> 
-> Thanks!
+The multipath block driver library is used by SCSI multipath support.
+It is already auto-enabled when needed, so there is no need to make
+LIBMULTIPATH visible, unless when compile-testing.
 
-Thank you Mark.
+While at it, change its summary from all-caps to normal capitalization.
 
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+---
+ lib/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/Kconfig b/lib/Kconfig
+index 3580bab7c2b11134..591af15b42be23fe 100644
+--- a/lib/Kconfig
++++ b/lib/Kconfig
+@@ -632,7 +632,7 @@ config MIN_HEAP
+ 	bool
+ 
+ config LIBMULTIPATH
+-	bool "MULTIPATH BLOCK DRIVER LIBRARY"
++	bool "Multipath block driver library" if COMPILE_TEST
+ 	depends on BLOCK
+ 	help
+ 	  If you say yes here then you get a multipath lib for block drivers
 -- 
-Lee Jones
+2.43.0
+
