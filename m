@@ -1,78 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797398685;
-	b=VSF5VRMgRFIN2pRI0PFNVRpTIr0uaqFeHZrzxr6SEV0VHBYjvg8CiVz2vH6yHy8HmcuS
-	 DeNZa0930q7UM+vR3cI4kVaKqG7XRtbaKukyfRemgBfAzW80F2ERg3fai/6BjCWXAb0n0
-	 XCdMyxXOQ5OhRhh3VV53aWr/ItKtnOf5pmZ7jHspxJD8Cf+wgXWI5HpmFSmzC/jaSGUJL
-	 UbtiLKIQ2Q3c0nKPJUrdXCFMYT+QVf4AJSMvd3yZbBZR4Hrkuitrqc9OkKgEIV4DvDIES
-	 63YtCd4icIqEJXEa3xEhNrTiXzFm7X2mNjcat1K2AIXsW2NntG7VOmFvBC82mrkemhA==
+	t=1797398694;
+	b=zd5r5PAU+AVXvv/zehb7vnAJ2ZT3zqLS7mwQqdlQEyCo3yu/Jye/S5t9D+6YtXnan8LK
+	 3KI6H9STxsl8xz2w1rsl+7Yehl8vNYMO8w/KgSLoTyJ4paJjo9s1twHNFPx6SzPUHMEBs
+	 UzjkmwSlySNwMixtettGQEAhgAipIHWZMd1GxW/e4Ee7aYmEi7XQf76AKcYwPpH/K1S4B
+	 OOVBE9SkjLTMdVfAFDOF+gQvZPmXZCsE0ApO5jnMFfx9cg8PAm9Bkbd+h/049jVpjn/s6
+	 6WH9PHRj7X0QpSs65k9jwN/86ReC3BSQGW7m5c7wEo26o374E87Ja9YP6Wvjh1+2hNQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398685;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398694;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
-	b=mRMe0soBwgCykONxlAy8VLpUs09WwReDrgCEVSZEMAi0bercg9p+o4eT1sSMNjHgx1Uu
-	 v1rqlWaBjYkAZLmv/x2X9EO+QzU0YDo93S0pBJC5hbpv6JCGjkK2BNoPJQzxbG2sXrf6q
-	 MOkn0Ec8RRx2toJeHlHX6MEDgE9pYUXKoiA3tS/RMhoZAG2fpP5TT078OLY0ZqIzIyc6i
-	 IUTclfrKKpOCmNmab5YH/ASs3wkD4tSKd3XlIjnXBKLgiTH7EYVWibmlekHTs3wcH6myL
-	 OZcSriXXqxeQUC6Xd5oBq7YPCNRpFTP4VPSotEwfRrxYKS5gWui3m5+sTPzeo2qiE1w==
+	 X-Original-From:Reply-To;
+	bh=4/2kEYzQv426sS3dYH3owLwOLd0UYr/G3UaVV+rGW4I=;
+	b=K9nDD9ou/ugS1I0HjEUC0oIPyIk4uEOw0kAqnb9Y4AlJTc0uVrD157Sva7hje+p2+wlE
+	 5ii01J4wWfAKcoDy/RHc5sS4K8ORoMb/ChlbTV5hovD2BqQy8cAbJnrK9/O265cozhybT
+	 EpaWE2m752k8Wo39f5hLFApofIB43LltEj1GvpN63JHWy9vQhYIBVhUgpXZ4wPRyAxCnY
+	 hGcmVk+AWthub9nFv94Z7wI8izUAXAoQdmF4MkBUii7ZtSkxLMHun7vAfdPN5L6F7S1pc
+	 yV2Fv+vhJEqwEEuLNN/RWfMUgoCY9jjF92NHG8GgDue0phjHec/vuJnTqcvGhkRJb5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyKU4Be+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE2uraPP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BD3606A31D;
-	Wed, 16 Dec 2026 05:24:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A64606A326;
+	Wed, 16 Dec 2026 05:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyKU4Be+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE2uraPP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797398685;
-	b=GJs4rLPWC7JAsycOdIc73jSAxQh52fSgeztjlPXcJkzEGlJ45Dq3OIHh49VJOZwDCVSl
-	 HVUTGc77XMxDPgw91K7rhCKnHKOmDzShlRwWIyIwort4m6fn3N/BVSuqlNJdKyXIWmlHk
-	 ueDuYCivC2EjYaKBwb8y/Wy/UO2/7JsC1R6Hati5QwniGRnOO7fycQIn9VHI9cGD8WkKo
-	 sdpDDcZflMeJrhi4VlV5LKpd8PvGxlTgViWMgSvVbfWI3ad0zzJVapNpVZI5Nxc0rz5Ca
-	 iA5hSMoEATqs4FG0Z7BuAl+7wX5Xm2fht2Sw5/ybXBgTvmzNUFUmlzc/MVmLApQQEvw==
+	t=1797398693;
+	b=1SU5uqasRxeAYAsLlRdPtrSeIQwGD5oFsDrMIVruyDX47asQhqXaAibtRg7JSlUnWTfS
+	 zHsnWLFnnpzdmMNFIb4HPCcU1LKrytHiZyarLUYbHXlUoSUfnW3aS80LGB1QQchX8/YYC
+	 k7ALwCfwDM9cOBjnwiVlfXS+bgUuZMQitaz41qUiUSlrzVVrWKvEzmOt9/zYqPhQFyFNx
+	 bFBlvEdkE8ALZa+5GHw35ROXXQNw1O8Zzf6VBykDOpDf+Ll+NlovHOPuZlI8FybjkU+HN
+	 rFrZx79hkISGG4LA4hFnL99o9MnGYT9xQtA5UiCt5lMnBBPeFKYY8EigyU+Qbz+l7zQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797398685;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1797398693;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
-	b=CIoli935siBvlEcNmdOY5ywjFjT0SBPGOlHuUgPqge6uNyC5a9HsnsXLupn8vANjDYDp
-	 feRff37Uoa1dAVsd/Ma8vH0f6f6zhxFYAiPhMc20eFBQ4ds8jKFngXGqIpTJT6an6KBtP
-	 TzOYnXjoklo7G5yz/egv6K9gn6Fb8GLXW1J/2eso8C/PbJycnKY/BnpuIYVgcXLk9yR/7
-	 TIJTNjij6jOYO/1IQ+syKs3Hj5H7YfQtybu1SjgUXjcgtXPMxpuZ1D0IlNOJSQKvHPaXF
-	 GjTcggWpRcc6AEgQtEht14hTbP8yOKxiAHXsPTjNarA4iloVe8N73XlhmSdjFG5opug==
+	 X-Original-From:Reply-To;
+	bh=4/2kEYzQv426sS3dYH3owLwOLd0UYr/G3UaVV+rGW4I=;
+	b=KX1uLirtKRsnt6ZLOKvaMdSbd2turNO7qDfC6j1BSD89eGtqBb//y3W3d4v/0L5S2nHD
+	 w1QzlbM7TsmwO7crK/zFCdBwmDOmyjscxvHoqyBbDIvYvT6+OgJ95icwJ5q2AmDnRLt21
+	 EYx+Nne6agHClkcFSVuuz2FhRVKzFjucox3V8/zycJFTDCi6agUWPc77mip4umPm0cXuf
+	 4uGI1atMqJbYZCD90jZ3h2kRQpTmLoJf19iTuU8cuRQutqletWaWxAoyjuz36sopzqXn2
+	 UpKI6IsZbGwCRHfFbWAEjf2KOvh9XSq4cPq2q+0URF14twTFjf3jodLUaPiU+vgYN2Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E2F811F01562;
-	Wed, 16 Dec 2026 05:24:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 43CCF1F01569;
+	Wed, 16 Dec 2026 05:24:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797398685;
-	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QyKU4Be+CUGBC18eW0fJBJ5pWB6qAdL2LbmODdFjk+r/ZUnTl89QI9dXAxdm9RgiI
-	 pWzNbFeg3RA3cCZ/AZtrwr8hZhbWG4Cujmf0/TKJ/33GXtG06m9KEW+6wcl89+YeQa
-	 gvKoMyFLQS0ZmwugMtslbr51b9P+de0DBvGhcMmWZsk4VK9TaBuyIyyrRIl+GLX6zl
-	 q52WSUbPJ/Puzb1d6Rt1JXFX7DfAsP8ranGVcy/QpRRZseLYhU+PQFCnrBHqRqr4Bt
-	 NVREMCAJxa1t/HG5Id7Z/UXmjRvOx0kyhaaxeDHZgY6Y0aKf7N4TSgLxQJeqrDMKCy
-	 MGOsg+7TN+VAw==
+	s=k20260515; t=1797398693;
+	bh=4/2kEYzQv426sS3dYH3owLwOLd0UYr/G3UaVV+rGW4I=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=fE2uraPPYQmW6HJqRn7mOvIgM+wuYmGvleDnBoMZEof9Pgdemgc/KHcI7hNKytKN8
+	 s5HJOo4SQDfxpghRtosdv3nAAtHbzjHw1WLZkMn3lAgBWwlx3232Ri7y9KXPkY59ZJ
+	 IDVi6odaqzaON5LYL/9ZMOM7bsXJYu6J1+kJyqoScCwmJIF3AcQpqvGW92uSO1/hP+
+	 TQpRMyefMb6JU7qHmnEzw13sNc/V3snrHmSimcQbOmUwQOXWvNmgHraKuPRhd6+Cfj
+	 ezoysqcRZbLc9e8JDbGSIy8ec7ARu9bExuqa29J66Syg4rA77ZVqIOuQ0rzW4uyYY+
+	 J6yYMGk3Hb3+Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 73A04544F3;
-	Wed, 16 Dec 2026 05:24:44 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Wed, 16 Dec 2026 05:24:29 +0000
-Subject: [PATCH v2] dt-bindings: mmc: rockchip: Add RK3572 controllers
+	by lkml.kernel.org (Postfix) with ESMTP id C825B544FD;
+	Wed, 16 Dec 2026 05:24:52 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH] null_blk: clamp cache flush and discard chunks to
+ PAGE_SIZE
+Date: Wed, 16 Dec 2026 13:24:51 +0800
+Message-ID: <20261216052451.482-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,86 +89,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-add-board-ok3572-c-mmc-v2-1-073d367b09f7@qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw6CMBBFf4XM2jHtNKC48j8Mi9JOpRqotEg0h
- H+Xx9blSe49Z4LE0XOCSzZB5NEnH7oF6JCBaXR3Z/R2YSBBhSRZoLYW66CjxfBU+YnQYNsaLFW
- hpXOuVMLAcn5Fdv6ziW/VzuldP9gMq21dND4NIX638ijX3R4RRP8io0SBohbOnnOtJPO1748mt
- FDN8/wDp4/c+8cAAAA=
-X-Change-ID: 20261216-add-board-ok3572-c-mmc-936a1fff930c
-To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Jisheng Zhang <jszhang@kernel.org>
-Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797398683; l=2001;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=iC8z2F9R8k7ZcdOqr49+ptJeqSv5NS/8zK6mZh8M7sU=;
- b=vCJRRpz+60mAT6AFVM4o2vs/Ru2xDgHGmES/5fr+o/41emirb4YET52jnGZqehdmIval2rLTj
- y3Sq//Vo9JUD7+/hMHirF7xtJpNI3ORBfVdhKk5RD8vlCRsCnVOGnfl
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
-Reply-To: 1579567540@qq.com
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797398691; l=3771;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=J/kKHhZqZXqUxZzeXBLEHlY47sdZbto54Ek8gE8hYYA=;
+ b=XQG95I45mvIAqg09sUzofj9rG76cBx41309GKP+HtCkAYiTZX+Zx1rMj943x84emyDE0ReOH9
+ si5iFhV7mMrB+uo/7D+ZDU1PQy/5IHnJK4WHr3cByuDoHR7Y/cxV8t6
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-From: Cunhao Lu <1579567540@qq.com>
+From: Bin Luo <luob87709@gmail.com>
 
-Add the RK3572 SD and eMMC compatibles using the RK3576 fallbacks.
+Each page tracked in a memory-backed null_blk device's cache and data
+radix trees is allocated as a single order-0 page (PAGE_SIZE) in
+null_alloc_page().  After commit addc3a68de85 ("null_blk: Don't bother
+validating blocksize") delegated block size validation to
+blk_validate_limits() and commit 47dd67532303 ("block/bdev: lift block
+size restrictions to 64k") raised BLK_MAX_BLOCK_SIZE to SZ_64K when
+CONFIG_TRANSPARENT_HUGEPAGE is enabled, null_blk accepts logical block
+sizes larger than PAGE_SIZE (e.g., 8K..64K on 4K-page systems).
 
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+While copy_to_nullb() and copy_from_nullb() already clamp each transfer
+iteration to PAGE_SIZE - offset_in_page(pos), two paths still assume
+dev->blocksize <= PAGE_SIZE:
+
+1. null_flush_cache_page() copies nullb->dev->blocksize bytes directly
+   between kmap_local_page() mappings of single PAGE_SIZE pages.  With
+   memory_backed=1, cache_size>0, and blocksize=65536 on a 4K-page
+   kernel, flushing the cache performs a 64K memcpy() across 4K pages,
+   immediately triggering a KASAN slab-out-of-bounds read and corrupting
+   up to 60K of adjacent kernel memory with user data:
+
+     BUG: KASAN: slab-out-of-bounds in null_make_cache_space+0x4e7/0x9f0
+     Read of size 65536 at addr ffff88800dd43000 by task kworker/0:1H/75
+      __asan_memcpy+0x23/0x60
+      null_make_cache_space+0x4e7/0x9f0
+      null_queue_rq+0x9c5/0xc50
+     Oops: general protection fault, probably for non-canonical address 0xeb4b474b4b4b4b50: 0000 [#1] SMP KASAN PTI
+     KASAN: maybe wild-memory-access in range [0x5a5a5a5a5a5a5a80-0x5a5a5a5a5a5a5a87]
+
+2. null_handle_discard() steps by dev->blocksize instead of at most
+   PAGE_SIZE, calling null_free_sector() only on the first page of each
+   logical block and leaving the remaining pages (e.g., 60K of a 64K
+   block) populated with stale data.
+
+Clamp the per-page copy size and loop stride in null_flush_cache_page()
+and the per-iteration discard step in null_handle_discard() to
+min_t(..., dev->blocksize, PAGE_SIZE).
+
+Fixes: 47dd67532303 ("block/bdev: lift block size restrictions to 64k")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
-This is one of the subsystem submissions for RK3572 support.
----
-Changes in v2:
-- Split the original RK3572 support series by subsystem.
-- Link to v1: https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
----
-Raw dmesg: see the v1 cover letter.
----
- Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml   | 1 +
- Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml | 3 +++
- 2 files changed, 4 insertions(+)
+ drivers/block/null_blk/main.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml b/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
-index 21ecfaa454f4..08db29af3e96 100644
---- a/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
-+++ b/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
-@@ -50,6 +50,7 @@ properties:
-       # for Rockchip RK3576 with phase tuning inside the controller
-       - items:
-           - enum:
-+              - rockchip,rk3572-dw-mshc
-               - rockchip,rv1103b-dw-mshc
-           - const: rockchip,rk3576-dw-mshc
-       - const: rockchip,rk3576-dw-mshc
-diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-index b5cdcc6e8f38..cd0a68d3c0f9 100644
---- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-+++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-@@ -13,6 +13,9 @@ maintainers:
- properties:
-   compatible:
-     oneOf:
-+      - items:
-+          - const: rockchip,rk3572-dwcmshc
-+          - const: rockchip,rk3576-dwcmshc
-       - items:
-           - enum:
-               - rockchip,rk3528-dwcmshc
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index ec0d7ba..a3bfaf8 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1049,6 +1049,8 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page)
+ {
+ 	int i;
+ 	unsigned int offset;
++	unsigned int chunk = min_t(unsigned int, nullb->dev->blocksize,
++				   PAGE_SIZE);
+ 	u64 idx;
+ 	struct nullb_page *t_page, *ret;
+ 	void *dst, *src;
+@@ -1075,11 +1077,10 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page)
+ 	dst = kmap_local_page(t_page->page);
+ 
+ 	for (i = 0; i < PAGE_SECTORS;
+-			i += (nullb->dev->blocksize >> SECTOR_SHIFT)) {
++			i += (chunk >> SECTOR_SHIFT)) {
+ 		if (test_bit(i, c_page->bitmap)) {
+ 			offset = (i << SECTOR_SHIFT);
+-			memcpy(dst + offset, src + offset,
+-				nullb->dev->blocksize);
++			memcpy(dst + offset, src + offset, chunk);
+ 			__set_bit(i, t_page->bitmap);
+ 		}
+ 	}
+@@ -1211,11 +1212,12 @@ blk_status_t null_handle_discard(struct nullb_device *dev,
+ {
+ 	struct nullb *nullb = dev->nullb;
+ 	size_t n = nr_sectors << SECTOR_SHIFT;
++	size_t step = min_t(size_t, dev->blocksize, PAGE_SIZE);
+ 	size_t temp;
+ 
+ 	spin_lock_irq(&nullb->lock);
+ 	while (n > 0) {
+-		temp = min_t(size_t, n, dev->blocksize);
++		temp = min(n, step);
+ 		null_free_sector(nullb, sector, false);
+ 		if (null_cache_active(nullb))
+ 			null_free_sector(nullb, sector, true);
+-- 
+2.43.0
 
----
-base-commit: c688a972baa90e00b3a1d0a58433cda484c885a9
-change-id: 20261216-add-board-ok3572-c-mmc-936a1fff930c
-
-Best regards,
---  
-Cunhao Lu <1579567540@qq.com>
 
 
