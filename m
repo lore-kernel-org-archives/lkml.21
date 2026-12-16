@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417427;
-	b=LrZzwBM0thIkQ8u/h5qF9ppiHQLuiz3avZYz2LB14zHhimGn136zUfBHdmFPzhworwBn
-	 8aI1N3nnp7xOlFHCszul0C6ukOjZz+U5oCtHvm3vKWkilUQwZfDl8BEZZYF0AC0Hcuue6
-	 WbTQi2xp+RWQdkInKGI5QpKuEeQrt5W0M65wjdJvTjHgr6rEV7S27mm3sCvS7qa96TcgC
-	 aLtOZBqr0bC/1nEv6dJq7gGvr5cfRAdcHIKitxtePbWO8JBW9+q3PHpPGI5kFJMrXT2L0
-	 Ow1TU2a4VBDnbEUNMo+y11NGXvbg3nmzL+rJR5r8WENdEPHgK7+MVwXtKs2OOQKqn6g==
+	t=1797417465;
+	b=3o/jpcjQfQzWahqD6j+CyuM62aDX4WnS+/LQs0JVOFORJlX27kFFEZ9iD4qjZODRRo98
+	 8ucbgRoPbpzaKVKd+He5rKQ09pKA8JXZrNSSeRtFKIsgPk9ljGaEqaOG4UnTiMt404OVZ
+	 FZW35ygn8FNoa52+UvUNnkTZS0MsBrk5amDUSmBPLLMJRdmbECZE2h0Y60P5FJ7uV+Bql
+	 r9Z6YSyUF07o5Ih0yYoTBbDd+dOSTfQ0XlCRR9MtIYiOTMYgtT6Yn+gb0hI5DxuL397sp
+	 P4K35hQa95n0cehpnZrt+3iTtmovN5AT6Q/E1AOt8kZizkLRN6EVTcXTr33viz5hyLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417427;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=L3qkJllZdVOGQrJIbH5aP3xl8XvJtCmzCOkdSAdBp6w=;
-	b=ZJO7ed9noz+29P9YRYKLSU735vuY0Hh/uNxbw7xrJOIW8Gp5gOz4KjUmFfefiR7Y4xgI
-	 wjkDNOZdITzX1ROQ6Jg0r1yu75lL1DMhKsMBJD8VeUyM/CWtMOyR+4Cb0OFe+v/lKhltA
-	 G5XjUMrruhY2P6V3SHRMxWG05r4sORZC96zu6mn1bEHpbYz6x/CBBTuY5er5RlwlnhY0e
-	 cDeChR2jCnbZkTSW8WCsHojfq+ZQ9Vk46M6GYThuKbYbs8CpfqwyL6fvti0KRt0IfQzjV
-	 YAEBgNbQ6mtQn1QpR5SyaTxrlUTFN6CYOok7sUPIXFv8M6FKwtBVUnGOjASaVFEky1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417465;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=a5euym/Vw+qA+lfmiJfc0KbTiuvMcWk+Y7iDfud1Z7k=;
+	b=XRGIhv0gpdFFwCCn/y9bHrLEm59hnKc7rwlGUN9MaKMxBOK2ySXA39CH4d96/+qSRha3
+	 iZWTFn/A/o93oWJboJSCnYD4nVqA6oO1bw8NK8vqjwt/5qBy5UuMS3HyChpEpi3P6IKys
+	 Vwkse6z09+vr7woYxBQYjdH80mqN0sE3gopNdy2q2BFSq7f93NwsU3brPaXDjCUPPU1NC
+	 9nPGzAUy8Z9ZQE48dfEbZWov0Pqsr3qtngM8YPFH7tIvoc3+Kf2X99nTPeFxhrpxwtJgS
+	 KVIuLseX4juBLpPgJ8DDzAYLihx0ZJYRPnB18Caa80k2QQSn67a6beeC7RAvCDsAYMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sgnAbUco;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C12D606A31F;
-	Wed, 16 Dec 2026 10:37:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C12D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OZYOsFkp;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF30606A31F;
+	Wed, 16 Dec 2026 10:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sgnAbUco
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B4ED5143D;
-	Wed, 16 Dec 2026 02:37:03 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 241BB3F628;
-	Wed, 16 Dec 2026 02:37:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797417426; bh=yijBdOW57MToOdLghjNpHq+4NLoFo8FCT0quNhbi03U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=sgnAbUcoGJDqCeGb9/xg36yksT29KUuhXS2TO0sNmpexcUOEdaj/sNdOiSZ8OYEFa
-	 FeU78+IUnYITyptZiXSb3E1658eDcDWtFIL+7aZiSAUbWBknIju1uTvAgjmSWMECnG
-	 cZibXpx7wPFzQYhOGFF2lJKMoE/TZHw2k/dV/sdY=
-Date: Wed, 16 Dec 2026 10:36:54 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org, sudeep.holla@kernel.org,
-	philip.radford@arm.com, tanure@linux.com
-Subject: Re: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES
- with missing latency
-Message-ID: <ayJpubixCgRua4qx@pluto>
-References: <20261129193702.3730319-1-cristian.marussi@arm.com>
- <CAMuHMdXhDwE+SA6g5PLpb_CJT=g_0vLPiYGES0TZcMGTqnCkeQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OZYOsFkp
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id BD73A1A1ADD;
+	Wed, 16 Dec 2026 10:37:43 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 91E3960887;
+	Wed, 16 Dec 2026 10:37:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0E4C8103C16ED;
+	Wed, 16 Dec 2026 11:37:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797417458; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=a5euym/Vw+qA+lfmiJfc0KbTiuvMcWk+Y7iDfud1Z7k=;
+	b=OZYOsFkp5hKyn3qID9aJcKr1oli4IZOOaMHTvSTDWnSq1ubewRVCV2ATGg2KDuTbhbci7Z
+	0JEMiRFCOj+G2EKhINj/VkAZ2kuv3dS5pSWb1kt31NrsHRlxFhtX3SWNQlyyJBu1bZMOpW
+	BqJRynLKFlANqnx33sBroM2AHZODwv5t9wNK2LmUBMbXbtaLCl+wLvnGo3Qhcn1hs1iMub
+	wh/GrvXySpkPg6THaH2UlEVxdRF2tvAuD1f3BX5SF2FdNeRP45ukCIwQufbwPQg2EcZHkJ
+	IHYsnvxov2PEj47/AqJC0/UhzwpeudzqXJ2xaiwfMkOLrzaMpCsYdM5IWF7Dfw==
+Message-ID: <1e715d70-c2f4-4d68-aa2f-01f74b5110c4@bootlin.com>
+Date: Wed, 16 Dec 2026 11:37:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,60 +62,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMuHMdXhDwE+SA6g5PLpb_CJT=g_0vLPiYGES0TZcMGTqnCkeQ@mail.gmail.com>
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v3 10/10] net: pse-pd: tps23881: Add support for
+ Vdd and Vpwr power supply
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+References: <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
+ <179741669856.3136.3634894959186753412@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179741669856.3136.3634894959186753412@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 15, 2026 at 02:32:59PM +0100, Geert Uytterhoeven wrote:
-> Hi Cristian,
-> 
-> On Sun, 29 Nov 2026 at 20:38, Cristian Marussi <cristian.marussi@arm.com> wrote:
-> > Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
-> >
-> > Reported-by: Lucas Tanure <tanure@linux.com>
-> > Closes: https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-> > Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
-> 
-> Thanks for your patch, which is now commit 37032253839ac81f ("firmware:
-> arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency")
-> in scmi/for-linux-next.
-> 
-> > --- a/drivers/firmware/arm/scmi/quirks.c
-> > +++ b/drivers/firmware/arm/scmi/quirks.c
-> > @@ -172,6 +172,7 @@ struct scmi_quirk {
-> >  /* Global Quirks Definitions */
-> >  DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
-> >  DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
-> > +DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
-> >
-> >  /*
-> >   * Quirks Pointers Array
-> > @@ -182,6 +183,7 @@ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
-> >  static struct scmi_quirk *scmi_quirks_table[] = {
-> >         __DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
-> >         __DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
-> > +       __DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
-> >         NULL
-> >  };
-> >
-> > diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
-> > index d8ba60b95652..11b57ffb2d4d 100644
-> > --- a/drivers/firmware/arm/scmi/quirks.h
-> > +++ b/drivers/firmware/arm/scmi/quirks.h
-> > @@ -48,5 +48,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
-> >  /* Quirk delarations */
-> >  DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
-> >  DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
-> > +DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
-> >
-> >  #endif /* _SCMI_QUIRKS_H */
-> 
-> Is there any sorting policy w.r.t. adding new entries?
-> E.g. imposing alphabetical sort order can avoid the typical conflicts
-> arising from always appending at the end.
 
-That is a good point and would have been a nice review feedback to have :D,
-but now I think we will fix this ordering style when the next quirk will come in...
 
-Thanks,
-Cristian
+On 12/16/26 11:24, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] Without a reset GPIO, nothing turns the PIs off before the
+>    controller's vdd/vpwr supplies are disabled on unbind.
+> 
+> --
+> 
+> net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+> 
+> This commit adds support for the vdd and vpwr supplies of the TPS23881.
+> Both are enabled at probe time with devm_regulator_bulk_get_enable(). The
+> commit also moves the 50ms post power-on delay out of the reset GPIO
+> block, so the delay now runs whether or not a reset GPIO exists.
+> 
+>> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+>> index 1b868e9aa3be3..de78cca508772 100644
+>> --- a/drivers/net/pse-pd/tps23881.c
+>> +++ b/drivers/net/pse-pd/tps23881.c
+> 
+> [ ... ]
+> 
+>> @@ -1469,6 +1471,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>>   	if (!priv)
+>>   		return -ENOMEM;
+>>   
+>> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
+>> +					     regulators);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret,
+>> +				     "Failed to enable regulators\n");
+>> +
+>>   	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+>>   	if (IS_ERR(reset))
+>>   		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
+> 
+> [Severity: Medium]
+> If there is no reset GPIO, what turns the PIs off before these supplies
+> are disabled?
+
+Same reply I made to sashiko.
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
