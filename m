@@ -1,112 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425193;
-	b=RATsjbzWUE+2usT7DT0HoTAxG9huSRG+c60+WOkm3IDH9OrBCcgbfAApfPW2YtOKJ9RK
-	 sp+eLhyax2sxcAeTALfMjcFgs06xIBjD9KQKDNmCBQtZ7feRlrwbluzFRs9xVeguTP78I
-	 2Km4vKS0fV/xI6atOYeoy19lSuk9WjZf3hO+HTrM6HeYZSeHGkG8nqGCgDc6mLGx3wJws
-	 kjIZdQFvznslq5P/wTOJrtxQIodqIBxLRA5f+J4khgjSbxNzDf6NacJ0rvWbd6I/eq9zk
-	 TjTwvc9Rc74L+7/oUPmeDPYNiQDUaSQ1ewqmwxl779eU0ko3fsw62OyVGeXclSYoCMw==
+	t=1797425243;
+	b=mBye7spsupu2I/tWf/ynaebd1tJYk5N0IEEcfbSsBhH3kP9PAH/P0yOmEn6QXMDRS51O
+	 lPlalCDv3Sqoe0qVxbI8Vq2ljfm4XY0E6IrYE+MS4mZM04xrnp6R/LUhk5+90i/0IDjDM
+	 HFKYImpI+vxDhHChi3lUvvY6j6OOfJkLnrRS4//+uim9zOVutXVi0dURKGn+TwtKNopMC
+	 2bwwI3VNpwy5Qm2k+fXJjPGuk2n4TS2A19wX39ND+boEwrp08uhWI4Le48he70zsiqSQW
+	 vAwTb6Ojzjkc462bqOQP3oZOHxfPQ0gdzpxmK0MWS/nwUtRaeYHBTOZVqMZCsF4Kziw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425193;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=S2F/rXbdS2cdxz+vbMmTC85P+0MnlVYg58TSRdZziFE=;
-	b=a81ycxOtryoe2Gw/fZ7zLfVSOoDrQerm4d1wAPEybu0CuXWaS1od8TtgNVMcOFzaLAcs
-	 bYtjLxA0xkKoDC/pMXKcqUAECppchBxowRsdaC/B/0RvpZ2LVP1SQmpW49mafSRNOQVZF
-	 lLqEXUmqylW++hL4LUUhcZHCZt8jp8VEP+nqRG3ctm4Di93bpaj1CBdFBHBIYOM+lX+Cy
-	 aPWePc1lzo10qrvDpAG/foLz5Ntw8tn+JyL8GM7aq86e+V+KMU1cZVuxa53AqmQNeqcGP
-	 COS0yXwGdY4mGA8Doafgq+er73B3dNedWuMkkqeuFrIdfBf+DtzmM/7KLZmmZX8SaXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425243;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=VxMhXRRHjaKZ/0yo5OuKZLWqcNNTdfgiMLSp70VsG0g=;
+	b=mKWHVaTBE0pANTxmcE1o2pZ8G7jvdvXJ0CzNg7YeToUJgGJJY1XzhWxf+QWEr+De0F6S
+	 fhTIiTaYO8+oneW+y8+PQElpwlLOq4h9mvPyohFknBwszp30Bwtx3+PriZbPEznZZ9J+3
+	 pbF7QQAfVh3hIlHr24TGZmqqZyfWeq1nZwMzbtpKY4tgy3ccBbFwVV+78G1QI2Sn7f72z
+	 9dSpFn8Yf6IYWeLXksnjbd/uNuYGbnaw12AKrsT8iEJFfuFE7o+Chd6dqrD/Etj+mPA3X
+	 yz72x22tJHy3cN9qGdHNtAxV3IU52ile3UfmIN1P//aZiB/A6vgg/yDkOhztQmCw4nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M2BJgORB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S3JrWIKY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wYoEceLb;
+	arc=none smtp.remote-ip=57.103.72.75
+Received: from outbound.ms.icloud.com (ms-2005b-snip4-2.eps.apple.com [57.103.72.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BB9606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11BB9606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55ABA606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55ABA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M2BJgORB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S3JrWIKY
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb7xD102314
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:46:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	S2F/rXbdS2cdxz+vbMmTC85P+0MnlVYg58TSRdZziFE=; b=M2BJgORBHEod1VfD
-	JCvKpS642InM74oMdDq5QLRelyRmPJY5J04A+cKvz/hnui94/dIzFhzlcxdrLvpO
-	Qn7Z6H0SPCbJDkK4W2fHftWbDrbEe0WOGDiO8hGYrDwmjC6K4fR+WFY+ftiN5cvF
-	7GgwoZt3nYHNEoMKw3CTnAyjmHSchywdgp5lSuyqJloxsevkQyWa4dVNFWQA1h8S
-	YyjJ0RyBvIdU8q+lnjxMQfv/Tr9JLI9ZA3nlJBM2P8Rrh6MSgQljW+cngqF3aoG+
-	iAIaED2tOwNCqjzOGgZyVvA0rjt+zQ2Qz1HBRCRZTAAq031NsbBgj4Oy5ncvmHVa
-	OTs7Lw==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsrde7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:46:32 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f1a4053a0eso87534e0c.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:46:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797425191; x=1798029991; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S2F/rXbdS2cdxz+vbMmTC85P+0MnlVYg58TSRdZziFE=;
-        b=S3JrWIKYEN6hzu+ScUUnzHSH1PEsVQJ04oEIqD2h3yhBr31aFOGPZOxePNXplKGCSg
-         R3w+xbyqz54/7mv9xTOSAfmUVbEa95pLDIS2a/DtztYnkWt5avCri3xgyF2Ame3Kb0Hr
-         jKAxiddvaegSXXWKku6VsdbO2gzvs+YW6sEYcdMHzNvgfUONgL0lS8zER546zCZzf56S
-         tuQibCXeWOwQmIhwjlKjxdi76fiIBZ2+FQRmykmMQJHLWiXv6ILsz7ybmg8sBQ1FZ72p
-         vjJSXB+Zji3icT4HhXCw2RMiZLQ/6vNHwWS5xFv2dG2nf1C7GoeTnUP+MiIz/s+SarXR
-         iKeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797425191; x=1798029991;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S2F/rXbdS2cdxz+vbMmTC85P+0MnlVYg58TSRdZziFE=;
-        b=G2ektT0F8WAJ4Balhsauu1N5tlLfypZRKTy8SUvEmnugRN4iDoog28yqKLOKQ+ggoY
-         8PUhNtAaQQBe9HK9WmsNC1pCZOAKk6sDtYBfEmuly5r2QmszJFqgFwWWIy9mqtb3yLf1
-         Im4lqDiUXIPXzTKxqccBCxzwpyxK4BrFNto6GJEf2H0LhCRGLMRShjc0OeUFSMj8JMMa
-         zgoyZjHiJxXx1Hq/p7sctRmAXqtG8ZwsyN70KlQiHaTMvlC4yrlfzhuyf32/aJWkP5j0
-         mLJVx0V4XPYjspcG5Dmi8fkGwqy9p30UHEVNMxxbXNY7ZjaPGaKKTUypHfa4qz6m+zi1
-         ZIRA==
-X-Forwarded-Encrypted: i=1; AL+hErGwNLcrM12XO/W4P8CMQtVcvn2RPRvlGDrcdWh5F/kH+772Al+Eh5xZ8sl+C4re2N3H8HXj56P5dSU9xu4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpHDhc/JH3SLgk2PLGyk0XjjAnCVpfszh6aj2Fqy+Qd+GGQmuM
-	dprRThHKyrT5jN34r6bMMAjo8M0OdCPpJCrSGW4rmWAXwOSkam7mfxlN+Ggtsslb6WwUOCzMYAk
-	0UDCqxOPxCGNpmxOzmQnR5/0D3J5YAEZIoi8cs0Fe/I1eHrKpZpuZ4kNb6prdUMbb+yg=
-X-Gm-Gg: AZFdTZfB8mawtxjCyuG8b5Uox5N7D1B0Yznz3DtFmzWS2Ci88gwtT9NQ86DElzChdJX
-	o5+6nKkl1+Gl9ighbjL8PCiPjR+W+s8ZPPviMEhKmPYIeptVPmsubDHpYGXlwi/VXtpwRRtfdvM
-	fqx/TxjVjUZWsKt3dnHvqoJVBz12cUwXVqBkDIRdkDwM4vHubDu2KeGEVv6KXozy5e00d+GUHLD
-	y6JG7U3FV5bTkXim1jVBfua3fu0CTzK6IxEGbIuxL0clJ+gLwKZQtYwqak3uTmQyxBeVyXMdR1I
-	XlWMwooi3SEuIYtaPU7RluNs9yTET5uCQX+oBPfSak+TX/xbF2w4lDPuLJiXML41tmf1yH+RF/A
-	83yXGxJxoZkr203yRDLue1YN9UOOo06f2irIpgYNEa/E1CQ/ho2kSIee/69gAkZKbkLb3C6LZre
-	9333/p2Q==
-X-Received: by 2002:a05:6122:860d:b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1ab6ce068mr1491202e0c.5.1797425191160;
-        Wed, 16 Dec 2026 04:46:31 -0800 (PST)
-X-Received: by 2002:a05:6122:860d:b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1ab6ce068mr1491182e0c.5.1797425190700;
-        Wed, 16 Dec 2026 04:46:30 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90741sm76285866b.29.2026.12.16.04.46.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 04:46:29 -0800 (PST)
-Message-ID: <71ba4285-5b03-4cb1-af69-842e500fdac9@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 13:46:27 +0100
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wYoEceLb
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPS id 166EF1800237;
+	Wed, 16 Dec 2026 12:47:18 +0000 (UTC)
+X-ICL-RepId: 01a27ee4-932c-71d5-a8d5-dd39a543823b
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797425241; x=1828961241; bh=VxMhXRRHjaKZ/0yo5OuKZLWqcNNTdfgiMLSp70VsG0g=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=wYoEceLb0bTQgTOJBns3s7mTfCOhKiO6kAcqNYfbKRmvZ4pYP/NhKUyernRm7TCTzIDoqApYlleNfK8Uo3125zFd2O5etH/6iQYUQ4gBmRvELqN9mQKvRdofv2RSbNqF9dts/of1ccWYmlRoQTwOKq3dk9RzU91JqZy2PFOW4iG01jGmJFXqYdVNjUY46B3xjMMdVeBLtJ8W+8BgKSPG0iPQ/VBIZJMh8vh2HZCP+fD6Hq3DFHJNW6kyutmBcTCh8+dvGwwlB6OcFywTygFUb+q4UgSJr1mFDTXCtiI2BMkQR5UlK2i0Qv+wpqiIHGYwtiIkX/Y3FmFd8NDduNE/0A==
+Received: from fedora (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPSA id 044E61802283;
+	Wed, 16 Dec 2026 12:47:12 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: miklos@szeredi.hu,
+	joannelkoong@gmail.com
+Cc: jlayton@kernel.org,
+	fuse-devel@lists.linux.dev,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Subject: [PATCH v2] fuse: check the file's errseq cursor in fuse_flush()
+Date: Wed, 16 Dec 2026 20:46:58 +0800
+Message-ID: <20261216124658.524628-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201100323.2958149-1-kurath0307@icloud.com>
+References: <20261201100323.2958149-1-kurath0307@icloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,120 +66,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/12] iommu: qcom_iommu: support non-TZ-managed instances
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Luca Weiss
- <luca.weiss@fairphone.com>, linux-arm-msm@vger.kernel.org,
-        iommu@lists.linux.dev, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com>
- <20260809-msm8974-iommu-upstream-v1-6-87f5cd492560@oss.qualcomm.com>
- <08bc7c0c-4e15-4e76-8ed0-34dbee36a6ce@oss.qualcomm.com>
- <a2fy6smhao73nr4od6wo443622ym5exlj6qp4nb6wdfzgx7nkb@35a3nyftkhur>
- <zxkhd3uytuswubndlqs6racplzss42ri22schi43moeyhi5y74@mlgaoepn54sl>
- <38d22867-839e-4f51-969b-9a208d0dcc63@oss.qualcomm.com>
- <CAO9ioeV9V1h=Lb0=C+5aHa2w8ZzuLvX8z66Qjg=-aJxS2N6qRQ@mail.gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <CAO9ioeV9V1h=Lb0=C+5aHa2w8ZzuLvX8z66Qjg=-aJxS2N6qRQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b228828 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=tmxNvHPr3OEICiotEFMA:9 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-GUID: uVwjig7cNN2BrMmaAb6FAPPSw6eNDtMr
-X-Proofpoint-ORIG-GUID: uVwjig7cNN2BrMmaAb6FAPPSw6eNDtMr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX1DMAIGlBBkkR
- LC0CBka1EdGPNM+7Ss1LZTNWSclUbu1p5S4bMyflZ4OSVY7TYhW3sr/cpzqjnrXC5ddUz5Cr7v/
- 2V/zkDa7vBsq/WuvwCN6Hn63oER1sHxzgE+AKDs8hKWbiut7n0kpBtfiTCRG+jc9rILPAa/bgpP
- K3MJUBGT8yf/eUj15cZa2xBaOZAqkXfwa76s3BXHtWmw2ko2ECco+itDHUqiyGNf+wX9Bh74R+Q
- 5QayaiquOenCay989skhI1pMvD+54HE/6fv/nzk6dCeZFS2aujPxe5jpmnUzCHUZ9WbKRzdnlBK
- K/lvsf4i9qk0yVXKt4H1KN4YDGe07wNsCuAfaX35YH2xVkOg1iTDIRNHVHq1QPczueL8JZdnG3R
- yweKCviNTOCLW7RrcTRagzc+8620F6wBHmF4dEPvo09sDTqQxkzpMleerh/h8Icfq66+DE+cqId
- Yv0QKHIh58t+E9K9DuQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX9h2uhPizSGos
- iP5R2FveffvJVuTREJJ4qLjcVJEfqzIVaQjGvqpBrBkDRhQlueHHsAFap3XRTKiGVpqEHwMdX2t
- NOWupPdpOjqhs+IDtfXH0CTaLtfV8C4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
- bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160050
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: GFkQo6VkTbjxLdLm4r6hpHcTGqJ_nfFJ
+X-Authority-Info-Out: v=2.4 cv=Du/Da2/+ c=1 sm=1 tr=0 ts=6b228858
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22
+ a=__9QxtVTdCNDNBp0H-tI:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8 a=pGLkceISAAAA:8
+ a=qlH5jJQ--GXQXiI9uTkA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX6rBYmJXg2AAi
+ Ae5jqzHDczYoiKPSXItY33rl3gfACOnOIqZ8oe0d/N8sTzHL2bEYlcCeJxBJEe553B9skt5xKkh
+ SfxeSYOdFD5NU0XM3n7PyYjs82rQFyz2drU1ezy8EZxAuTt0+OFGlQmjR2KDSyGgnKTnE8XlRZb
+ 1gHFEeQfRqqB/a6hgSha+QH8Z3AgUZ9uK0BvN7IY8T1LfYOFBCVdBIwOZ9AD+hJVtRfPfyZABBA
+ IKJqN4bMH2aS6D3hIeUz0dY0rDRZ3yuFS30CEnKvlWOn+rW4zVF4gBiCQCSloZomuJrhXMOBXlA
+ b8wr77Ae49jDPxGzBbgImEilUxaZVIw2lSekpKkLBTyx+Q/DDO3bKUg6Pl14+U=
+X-Proofpoint-GUID: GFkQo6VkTbjxLdLm4r6hpHcTGqJ_nfFJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX5vZCh+Oq0jrf
+ mVEkjCrAn+iYQ/GL++/9eUFyYUGZDR+w85vP9DG3zSapdWDXnQigY54vke1cUwCl+7HPJIvUE90
+ f2TJGBczkcDxTvF3WB+AtdoF3rQvpVo=
+X-JNJ: AAAAAAABmIL8enU/OoFGMOIUVdUZKtRDTp+HKI7uGn4ZPWgZqy6QoTBl9aAvd01A+3Ltds
+ Ww2zho8KP7mO2QZUUjQ3NfOTMuU1xkFqS2tB2KLOwTc90M+BigA58hN0kiDCBLk90cRdaF
+ 5Np0kjFIKKEElR3JAb4QPFNEMptSg3zIlvTVZ25P24z1UzSuXBu0WJsvMBTCeU5Du7wS0N
+ uVyOTU3ghfaJuk0HFaerU6321NGBqNOS1or2xGLb8/YBAYlgAJ4wnwoIwgITp7DlIhTGhp
+ EBVXLWiE4iLoKFiqk+4hcVKWleAj3FcBydpaZ7QOIbn/69FVZ2zkH3b60cC2KKzqft9C4q
+ pavsWj8udsTUV/rXbQ1mtwUNeIbebvVpv6VRSVYQPgHTgB3FBuZ+C4ERVC08/58fOZxUL4
+ Yj9CfHsKbC4ig1ongA12hsV401im7IHTW64BGbSSFU5mHNzZc9Lv7GPTMCGFBxZhPZWJYX
+ 4gntlvfQwaRw/aWh/SkVzNL0LNpEHk7ha471ZMqXk2e1vMa6TQpRTjnXoYR1Y38XeMRBHC
+ hYgrC2PSzVmjzDAhLyBC0rQx03FkZ7DozxrMOGauKZmK9sRB6giv1B1Z4LCPrBuFJ0/VEr
+ jn3i4vh4zVJ7e4JJqJeo128W6DRXm6evLfnF83ek+Tfpd8oILIR5pBHIJzc/Dt8aVBTn+E
+ 4nQz2FcF6a75obbKdI+GTjQ/W5oOehrDxNV9WibCV+N1IOr1LS4/e+jdLAXobrzHDBbCn1
+ N2lSjLKKO0QOx8xNWeKRRcVWVQyz4L4gRRO7oCrOcsQcNm48q0c4HhkcBez9AGgiKOht/C
+ F2dAxy693ft2Yf5mz8soBW9+3hNFtUEb9V5z+lq54rr4fIMe/gZgeRmfvVIux/NtIqCQJ4
+ MwUcNFzoZYtymt8t+zk+BNN8dM00VaDP4c8RQQDA+StReQ13+K/hxJZpIMRGXd4eOV/E/u
+ 5yguHrr2LcH6QfFcfea/W9Vkder2VsgvvTyJRCeW+FlLozNg15nrh6DNY+NkgWrf4MfwoA
+ z6ZhVp2GufbDDsXNsKeMRrV+OdyS9YoLsCQcnkCNUXUpSlqDQb+BvDA8a9gV7nzqqfAJa1
+ P+eN09Y4nDsg7b47U0aVeKOqiOOK3kRDoQlZhZofVknlUTWI7Fo7P4Lb2vKunidI8RmsuS
+ Wb3hpXzFbOFIJCKoTrCArrpatRYhbfe02aYBQ7ySB2faSBL8ezgm/v250a6N9J3nk/+PYq
+ BNrmZPcChXYaotkks4NQiz6xPTq8Vt6OLt045rfID4GZ5TOMU+t4YJmPKVe6EVuKdXXFol
+ xxlNZbAVrcuHw=
 
-On 12/16/26 12:28 PM, Dmitry Baryshkov wrote:
-> On Wed, 16 Dec 2026 at 13:26, Konrad Dybcio
-> <konrad.dybcio@oss.qualcomm.com> wrote:
->>
->> On 12/16/26 12:24 PM, Dmitry Baryshkov wrote:
->>> On Tue, Sep 08, 2026 at 04:27:52PM +0300, Dmitry Baryshkov wrote:
->>>> On Mon, Aug 17, 2026 at 01:40:43PM +0200, Konrad Dybcio wrote:
->>>>> On 8/9/26 10:15 PM, Dmitry Baryshkov wrote:
->>>>>> The GPU on MSM8974 has never been usable upstream because its IOMMU
->>>>>> cannot be driven: unlike the MSM8916-style instances this driver
->>>>>> supports, where the secure world owns the SMMU global register space
->>>>>> and the OS programs just the context banks after a restore_sec_cfg SCM
->>>>>> call, the MSM8974 GPU IOMMU is not managed by TZ at all. Nobody sets
->>>>>> up its stream mapping, so attaching a domain leaves every transaction
->>>>>> unmatched and the GPU faults on its first memory access. Verified on
->>>>>> the APQ8074 dragonboard: restore_sec_cfg is only accepted for the
->>>>>> secured instances, while the GPU instance exposes its ID registers to
->>>>>> the OS (IDR0 0x78034404 / IDR1 0x10000003).
->>>>>>
->>>>>> Add a non-secure programming mode, derived from the downstream
->>>>>> msm_iommu-v1.c driver. When qcom,iommu-secure-id is absent, reset and
->>>>>> program the global space at runtime resume instead of calling into TZ:
->>>>>> clear sACR/sCR2 and the global fault state, invalidate the TLB and all
->>>>>> SMRs, install the per-instance stream mapping (SMR/S2CR/CBAR, with the
->>>>>> downstream MEMATTR/NSCFG/VMID/IRPTNDX values) and enable the SMMU with
->>>>>> fault reporting enabled and stalling disabled (sCR0.STALLD, matching
->>>>>> the downstream terminate model). The stream ID map is per-instance
->>>>>> configuration data since it is not discoverable from the hardware; the
->>>>>> SMR index allocation keeps ASID == context bank index, which this
->>>>>> hardware requires (downstream msm-3.10 commit 4d92ea10aac3 ("iommu:
->>>>>> msm: Use CB index as ASID")). Also set CB_ACTLR to redirect cacheable
->>>>>> requests to the L2 slave port, as the downstream driver does for every
->>>>>> context on this IP generation - on MSM8916 TZ owns CB_ACTLR, so the
->>>>>> driver never needed to touch it before.
->>>>>
->>>>> At this point, would it make more sense to retrofit this atop
->>>>> arm-smmu-qcom.c given all of the differences vs 8916?
->>>>
->>>> I'll take a look.
->>>
->>> I gave it a try. The GPU SMMU works with the arm-smmu driver. The only
->>> concern is the VFE IOMMU, which can be either OS-managed or TZ-managed
->>> depending on the firmware. But, I guess, if we ever get to that point,
->>> we can let the board select the "hardware" compat string.
->>
->> Can you share some more details on the "either" point? Does that
->> depends on the SoC? Or maybe on revision?
-> 
-> 
-> +               if (qcom_scm_get_feat_version(QCOM_SCM_FEAT_SEC_CAMERA,
-> +                                             &version))
-> +                       version = 0;
-> +
-> +               /* Old TZ does not manage this instance despite the sec-id */
-> +               if (version < QCOM_IOMMU_SEC_CAMERA_MIN_VER)
-> +                       qcom_iommu->non_secure = true;
+fuse_flush() reports a write-back error at close() through the
+mapping's AS_EIO/AS_ENOSPC flags.  Another call whose write-out waits
+for the data and checks those flags clears them, and the close() that
+follows returns 0.  Since commit 0c58a97f919c ("fuse: remove tmp folio
+for writebacks and internal rb tree") the write-back of a page ends
+only when the server has answered, so these write-outs now take the
+error of data written just before them:
 
-I tracked it down in internal Gerrit. Dated around the end of 2014Q1,
-well past the release of msm8974. I doubt it shipped on this platform
-in practice.
+ - the write-out before a SETATTR that changes mode, owner or times
+   (fuse_do_setattr()), for futimens() and fchmod();
+ - fuse_writeback_range(), for copy_file_range() with the file as
+   source or destination and for fallocate() with PUNCH_HOLE or
+   ZERO_RANGE.
 
-Konrad
+Before that commit the same happened when background write-back had
+failed before the write-out, and it still happens after an fsync()
+through another file.  A program that treats a failure to set times
+as cosmetic, such as mv across file systems, then takes its data for
+stored and removes the source.
+
+Check the file's errseq cursor as well, for a file opened for writing,
+so that close() reports the error whichever call took it from the
+flags.  Check it without advancing it: a duplicate or a forked child
+shares the file, and its close must not take the error from the
+writer's fsync().
+
+Found with a test FUSE file system that fails write-back requests, and
+reproduced with fuse-overlayfs over a full upper directory.  Assisted
+by Claude Code.
+
+Tested on v7.4-rc7 in an x86_64 KVM guest with fuse-overlayfs 1.16
+over a full tmpfs: close() now returns ENOSPC after each of the calls
+above, after a failed background write-back followed by futimens(),
+and after an fsync() through another file, where it returned 0; mv
+reports the failed close, exits 1 and keeps its source.  A close()
+after the writer's own fsync() still returns 0, and the writer's
+fsync() still returns ENOSPC after a duplicate's close, a child's
+close or a child's exit.  A program that checks both the attribute
+call and close() sees the error from both.
+
+Fixes: 0c58a97f919c ("fuse: remove tmp folio for writebacks and internal rb tree")
+Closes: https://lore.kernel.org/r/20261201100323.2958149-1-kurath0307@icloud.com/
+Suggested-by: Joanne Koong <joannelkoong@gmail.com>
+Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
+---
+
+Notes:
+    v2: check the file's errseq cursor in fuse_flush() instead of keeping
+    the error on the mapping in fuse_do_setattr() (Joanne Koong); this
+    also covers copy_file_range() and fallocate() (Eric Yun Lin Chiang)
+    and a failed background write-back.
+    v1: https://lore.kernel.org/r/20261201101031.2981145-1-kurath0307@icloud.com/
+
+ fs/fuse/file.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index c64b2a8b5..2780322fc 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -492,6 +492,17 @@ static int fuse_flush(struct file *file, fl_owner_t id)
+ 		return err;
+ 
+ 	err = filemap_check_errors(file->f_mapping);
++	/*
++	 * A write-out made for another call (before a SETATTR, in
++	 * fuse_writeback_range(), or for an fsync() through another file) may
++	 * have taken a write-back error from the mapping's flags.  The file's
++	 * errseq cursor still sees it.  Check it without advancing it, so that
++	 * the close of a duplicate or of a forked child does not take the
++	 * error from the writer's fsync().
++	 */
++	if (file->f_mode & FMODE_WRITE)
++		err = filemap_check_wb_err(file->f_mapping,
++					   READ_ONCE(file->f_wb_err)) ?: err;
+ 	if (err)
+ 		return err;
+ 
+-- 
+2.56.1
+
