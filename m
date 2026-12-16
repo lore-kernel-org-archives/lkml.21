@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797400836;
-	b=BhXHP6DAc5n0x0dx6SBP6ZhdOmogYqegWV1pbGPz2g8hLMWiX0aHRrY83Lzj/jByQT2o
-	 tk4Vj7YE+U2y/uPVxCvdJwAX0zNdI9tLfd8I1OqU6jQNxswqsvH7sBuskjQQKwZQiO+Nj
-	 wv0tpMZoRPxZP0Llx2BkbMUp74BcTq2/F69pDRZ9mrN7OUm1Z1EHi6+gOQ33k7zKl+1aG
-	 2mYm7TMWsXuzknU/JRrErzYBJ9Z7h7lJ8kKUtuOlG4JP0mXyUW7YkvoQ/t+k9MISYngUw
-	 u3XE8WHuLfAfbBXE1H3mVwDQC/cXjtZCr/w+d9zvlA+jJTlC25y1sEBU/QCbD61mjsg==
+	b=QV38pvu+zTW05uX7lI+ceNesFX7RzI5OHlZbBbj2MKQt8rP6Ndz5aUORa7EunG5+QkoP
+	 5OKIbFSPqTUf6HJ/xsUp4cleHhw7cFbD0HrIG55sBqyeFn45ZuqmLyfISPwqyYa1+kgS9
+	 cXLXqhrG06FAXNyddrZawS0vHijSF+Uo4kqQms6cBmbD3SbTpBiYpg/vkX+jA+DOH3+IM
+	 dqWQ0nID14d1h+pJ1Kz0m7aOt2ZE2sEdy1IBLKx4VIwlRaB20kP9IbZcZ6dtYU23uFivW
+	 +v+gKOYIysqrELE6t4bZ1QKd/lJnZ6SVt2niQxgtEmgCcAEsAWKyMlUW1rqsArUpkVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797400836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=e4GtXUZzbQDgCD6imVx++KumvVhc5XvX6jCYCVt4/qA=;
-	b=1/QFrktFRrf5wL4+Xr6vo1iFxSujwKQTM2+relLzVGti/mVm1Nmphd3h2Q1RYs7ET27Q
-	 Z8TmjI+jtYDaha8+0MT6oEv7bFlKggbs870mzOngkyi7IziYgdCkKRZyzK0bp8H3RXgYx
-	 Dvuk9zVLA6vIUmawGIouCk3g2umip9hj8zktDsJWtEYM0M0gFHDbCUXm4mwKdYD+jZ6RQ
-	 Gn3WNJAy/v8g27nNtMIIBCnBf7LJi1mUYqXSH7D6nAqv/O1/+icg5Mpkg+n7JBkklPGSa
-	 ry6ExkRosov3WNJUgmgmDIhCH5EGephzMe0T73Zuh2NxgMZcTtOeuWp3cQcaGUV5/pQ==
+	bh=6JeVEpYHLUykcgXOtu1tP9ftEwo4mVSbssk0La27EFE=;
+	b=X9NjINn5Y1VcXdd/u24n9OHhVSO8yCMgrhtAHTFjyn8/lYUgsB7hDVYHMvKLpV67h03L
+	 64apRUDqq//sMWAmyZB3Si8EdgohO+ZrvOXvRSB9exFrGMzLaYXzAe2X69qGypQdlFB8r
+	 DFZT12DH+zba1npHCmUNFW/Ug8l0ewrpWtaYRFxmXPjZ0/X5YnMA6lE7XJ0X4ss8Fo5Js
+	 mFGjAcVNFCBNbwlv+AcyMRc6B9uODiAlrNFkGmcM6a+qfnz9scz+0r1weZhkKBbTZ72q1
+	 8MAliqH8fpt6RkkYQR/RUjS84bN8EKGF6JfyZ3h+wiSO5u5ejJXMU2cr6WoL86AOPMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVyv5XTv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erBGiHFk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E40606A6B0;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C54606A690;
 	Wed, 16 Dec 2026 06:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVyv5XTv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B29891F01576;
-	Wed, 16 Dec 2026 06:00:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erBGiHFk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0601F0156A;
+	Wed, 16 Dec 2026 06:00:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797400836;
-	bh=e4GtXUZzbQDgCD6imVx++KumvVhc5XvX6jCYCVt4/qA=;
+	bh=6JeVEpYHLUykcgXOtu1tP9ftEwo4mVSbssk0La27EFE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SVyv5XTvURHqFbzHcmdPcEx02Ua+hgWE54hS3WBIwU5CYfVfiL0bxPF00WOJ99n3J
-	 igjNHR5WubPLvdnCQ2p5m7cwgmQe0rITOL3pErH9uXeHVCi0EI4or5it8I8u0DYo7l
-	 8ZTKtmBw3IV9eIILhT7sGk0H6RnKvV5HmsRArt5DEN54+FgH5YCi+vqUSwrOT7hSa3
-	 m9TscX4bjuAptAVUCoPVAK/Q0vRRKaAZqi2YThyTHidNR6KfKAggp+ADGhNWbE8Q9U
-	 pC7sClwzWCTrGAr6i3kcEfm1rl+7123khW60CP+i8cjjweTjFifVgtju76jptttKNW
-	 qQdugxDchLLCA==
+	b=erBGiHFk21leTf+vyVjkMesG36Brb1jNEkeDh7t7mBxBhjZNASMArkc/vrrUIi+Nm
+	 ssGKBNxO66anJ/VEYyn3nvGJr06eGihYOHXgjHb22tygMD9vZX5xMO5ZQ+1uOYeu29
+	 wp9E/X1HxQkplyXvtsHxTVm/D520erEqunrjkLojVGAOYG2HQVCWW1+IXFdokT6uVw
+	 630wy0bufd/jZi6JJuqmSCR96p3Kgj1qbXT1wmWjEy/75r8rSHJAOFAOdvC+Kg0y+I
+	 kfl6B6mZ2wXxwfdxfSxrdMBAmXOjIT/AXTEXrEsumZVBMt1nzGIaQnfmHXWOvJC2Xu
+	 4nO2r7cw6q/LQ==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v5 06/29] perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
-Date: Tue, 15 Dec 2026 22:00:07 -0800
-Message-ID: <20261216060030.1035826-7-namhyung@kernel.org>
+Subject: [PATCH v5 07/29] perf dso: Make dso__data_file_size() static
+Date: Tue, 15 Dec 2026 22:00:08 -0800
+Message-ID: <20261216060030.1035826-8-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261216060030.1035826-1-namhyung@kernel.org>
 References: <20261216060030.1035826-1-namhyung@kernel.org>
@@ -67,38 +67,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use dso__data_size() instead of calling dso__data_file_size() and
-reading dso__data(dso)->file_size directly.
+dso__data_file_size() has no callers outside dso.c, so remove its
+declaration from dso.h and make it static.
 
 Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/auxtrace.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ tools/perf/util/dso.c | 2 +-
+ tools/perf/util/dso.h | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/tools/perf/util/auxtrace.c b/tools/perf/util/auxtrace.c
-index 1a69a102db6cb4c5..a5d87ff05c065db7 100644
---- a/tools/perf/util/auxtrace.c
-+++ b/tools/perf/util/auxtrace.c
-@@ -2962,14 +2962,16 @@ static int find_dso_sym(struct dso *dso, const char *sym_name, u64 *start,
- 
- static int addr_filter__entire_dso(struct addr_filter *filt, struct dso *dso)
- {
--	if (dso__data_file_size(dso, NULL)) {
-+	off_t size = dso__data_size(dso, NULL);
-+
-+	if (size < 0) {
- 		pr_err("Failed to determine filter for %s\nCannot determine file size.\n",
- 		       filt->filename);
- 		return -EINVAL;
- 	}
- 
- 	filt->addr = 0;
--	filt->size = dso__data(dso)->file_size;
-+	filt->size = size;
- 
- 	return 0;
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index f09b86f8d0480426..11049a607830e35d 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -1371,7 +1371,7 @@ static int file_size(struct dso *dso, struct machine *machine)
+ 	return ret;
  }
+ 
+-int dso__data_file_size(struct dso *dso, struct machine *machine)
++static int dso__data_file_size(struct dso *dso, struct machine *machine)
+ {
+ 	if (dso__data(dso)->file_size)
+ 		return 0;
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 99b44b298da58fd2..82bc2955b42288ef 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -944,7 +944,6 @@ bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
+ void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
+ void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lock);
+ 
+-int dso__data_file_size(struct dso *dso, struct machine *machine);
+ off_t dso__data_size(struct dso *dso, struct machine *machine);
+ ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
+ 			      u64 offset, u8 *data, ssize_t size);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
