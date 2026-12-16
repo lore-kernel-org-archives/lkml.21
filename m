@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429943;
-	b=gK+G6Q6hsUWoGV7L7HcvPlqZZBU4vqMA75nBChX4ZCTgBlrnohmC4+BAe13BW8q/MzXN
-	 KKT4H1zyMWd5GN5foJGER7VzYjZJ/JTlOPWWGErqJPoQfCOOyC3n8w7/3kO8RTFVpVa07
-	 L56WCimcv2ZYb9rd2rkYeGmRggCliS0lDmLDfISGL5FCeCdm7oNuISEGLUgmTZuwZV+ei
-	 nJQD1xBUIEj5ASvYXo1qdRhXxB3t0Ct+dWydXsIasJyiGfmv79D5Rki+LwP3msel0RLxp
-	 cHG11VPI8AEEIEMNvoMbDK1BQapAkrRmR06V1pJpenw6OXTRKGz63lycDbDPxR8cRaA==
+	t=1797429945;
+	b=lPzXBRQLqw2up1tUrWuf3ImkNP37nsZZBPwu3PV22+iRHWZDxQwnLogsL8pNN3wHJ6fL
+	 o8KYXqibPncytD+JFvVdUWhyOoXo1Kzk4CxwhdCWtfv7iO8Fba41YPAT46WLpxJza60TO
+	 Ng4EF2FpV8OkEKsIDTszUj+SKcPiz5bCehvygnSy8+5SNBdICU8joPWlBoVWiIR1qAqBA
+	 rUfuueUDVgzebuWFQ3KrP5QOL+8Oobq8dijIJGU0KKkE1ieuQkTSBYZv3XB6w1e5U1aXZ
+	 +pMWUvOE1llasmr10OENNz5pwI26KFvWHXiQ/FgXdPHGqvoNmHzmxpYBYwINFRyHs/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429945;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h89NF+uCTCllZCMEBkIxQ0P0wUdD5SXM1+YPwB5T/Yc=;
-	b=K0NtDyWmq7DN1bxoGahkSKBnrm/WLRVyyIPrYfLl2vzaVpr0E0OBiBHVsa4B7nl35khp
-	 o9H/8yRE9xAI2vG4DXOeEmsqbHB3qRaDQMhbcklrG+Buzg+OBuLkW1khpqKW7wE7uSv7b
-	 xm/Q09Hz7t2vf+jb7Vjkje6aUpoTpjHM4a4wPjCsatcA3BvELHIwMKEDEBPe/l9SFmFCC
-	 Vk6U3mQZ2GSWelnkcDpmMZ43h6cqHzBx8uC/fIepe/0a9BHyYKEpqaynCJotjj5xXzWWa
-	 v2TF2SdqiFtM4bN+rczNnt2/8/3/GCaJBEpbjyqsFkGefjcGwD7CIENqUhVLvEqnfHA==
+	bh=0suMJ4me/mKvyJPF8OBEz6xC6YAC3dR9w09DB6k0Wh0=;
+	b=mZvCQ+Pl9Lw1iYQKFpQAIU/8nx12+JKdGjjRmcjCRSLK9hLlIKQj4Ieed5A8RQGwtvM3
+	 xIiTAUmZahrfcr8zWbzb9x1TnQeblGfXmX5OdyQqV+hrkVkDzuR62uO0hKm/fMaXGdmlm
+	 7JeEXLtu1zJhA3klhqLcSc65Agxp+fr8SRSyCnh88rss3JVW8v/663J4txlIdV2lW2Yvj
+	 0qXcbs8dYPbwS+vuC49n//T4kUrULzK22KcBH46IiUcI6hHhDy3AH4VLC4GXHOXEjFtOY
+	 25hSZfHsu8+zolFRGjOjPPlivx/9xQpLR3VCrf8TWEL7Ucaa1VbliJIWvuby8ywc0Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zh74HHiS;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fn1eDLGr;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB3660A2635
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB3660A2635
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7909260A3807
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7909260A3807
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zh74HHiS
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-865d82bfaecso1265223a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:05:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fn1eDLGr
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-8654be80da9so1281579a34.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:05:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429942; x=1798034742; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797429943; x=1798034743; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h89NF+uCTCllZCMEBkIxQ0P0wUdD5SXM1+YPwB5T/Yc=;
-        b=Zh74HHiS05odGT29MPRItN23zKTOCAqGJRFZyMKIcpDIET0Fdy1NQUrQ+j00BoMnJe
-         G1b921e5RyX7YVuGXGvZJLxBZ39xaJx1UmMU/2GbAn2+Xk47DBAi+8VGshT9URZyiVCm
-         f8fJqWrgBgoEIaaH5yvnVlC0Rxog167BKVxAozhLh8FZiCShyfg/rNjHYCpeoYOvLiJa
-         yRrP8sEucJSLE58B+cDeIEyD3Ca7sOYVqF/5/DNzlFiKhk29zC0b6wHC48tR5Ivu5765
-         HnnbmaO77zWyhHzx6kKfi6T3UH/2hl+9/rW0RgtfXSQ5p2HXoZeir7BhlLzwT/nBWiuH
-         fZug==
+        bh=0suMJ4me/mKvyJPF8OBEz6xC6YAC3dR9w09DB6k0Wh0=;
+        b=fn1eDLGrzIgxthWKTgwA179Dtm3RYrvRTrUki0EH7KSUItjepk8oT2/eiVgBjNjk6h
+         TMLDzyXrDnF1wJ8SuX8BpQT16/K1AxXK0geJ5K7BYKqv1M9DEj3p/Qm6ytmFHaum0HLJ
+         pN1DbNOHcOUkBlBmgrRmI/f70DYJzTWXhyZcKfLI40ed0JEfNnsMu3NFAeQE9ljH9Ce7
+         kaSVVox0W2POQ8UfaUbRfjX7i/uNQLfvLK0iJVMGGGlpv8Rjqdy+J38hkQVvwchWedu2
+         BiGpq+eDRTf+c5gL7C3ue6utxvYb4FQYgdndG5KT+rzqLDB+12DjzFZ8rg0zUsAsu4qr
+         8QCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429942; x=1798034742;
+        d=1e100.net; s=20260707; t=1797429943; x=1798034743;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h89NF+uCTCllZCMEBkIxQ0P0wUdD5SXM1+YPwB5T/Yc=;
-        b=wvsQizvl7HEoFLnOEDe3jK4OiBeS3nT9FYklo2iTv5sOUR4lkUZH7cCr6p94Gs4IZj
-         OgQJumCCLpaQuBv43tYHE9bi0pbJD2tqErTLfLoaXcQja4Ce3n1IbVqD0PRJzaaGWMJA
-         SLZ7H2YXPMZT5Ve1UjKyNyL/pTw6I63W5uaxTm3glQyGfNBhBkOqlojh1aLW99fYUvK1
-         XWJ1uTwLIJgGF8007bNMqQ10wDXgP3csYzlOEZILRJ4cCH3IOxWk00Q1hc/bmidkp3iW
-         H/WaOAbb6Wl9MkgN8R7Som3tivcdphRjcmSIU8sN9R6UTSeRcRQyMFvXSFyyJ1QIYXvJ
-         HjGA==
-X-Forwarded-Encrypted: i=1; AL+hErG53Cu7q0myJB1aWsI8F9c46MxbCdWkTJQvcDeLsu4trSVoJ9llm1tRhiUMapbMXjEedxUN64rfGvWQwOA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHevGq6H76N/bqKGj0ilhzlQrkLZZAbEJI4cyn6DSEbmlYmrq2F
-	uBUg5yelnuPxtxV8O/PxKfM1USHrglou2BWQwDOIOHvtdDWHANDkZvBD
-X-Gm-Gg: AZFdTZdFvj5KSPL+gbR2icNmCCWHbrCjc8U6CE4uedgBzuhAWGlXIwZtK4VJuCfAXdj
-	kT5rUsgYTQeymO9y9FXToN5CaQyNTw92VRnsbe8E5/JVPnbRFjVrBJcYa56ATsWV1SQEfjA1U5I
-	IazUcJUkG06G51I2IZqrQvfzVTsgCHMiAGdDsGk4uSPdHABoJtugOw2yfOdspp6taR1zNMy4x6k
-	Sb1ZQt5n3RXKL1tI17fkppM/QgLgeNOcgtE5iXCSf/SHSZWVdUmjNs8RXCzbaljRZ16wYvRkiaL
-	+X72/gr562j9TJT4NjXXtHWD/pc0dzgSKfArc+B11BcsLpm7aqEjPHhY1mborLKQfsBZuXjbaIa
-	4123DEpRkM/SsQ8zKNmpnkNZ/9I8ZaBo44YK9fpLWJDppAw7wtZ6rk0aYmMvx3T8s0A6We6OADb
-	VT6GyT0LwyMDc1YQi4QncMi5w6eOI6yCp5Eh+mqgmolvzVr5Pkm7oW72aYhDFhUtLijaqSVzCM+
-	0zlHRcFkaDKsAT6exLMgCAT19AIekAM0vrffUS7ywgCGG9DcwXJvdvHdJCJK99eaF6HheT7xpCP
-	31+ZBw7M4CcwXTuksfhTJQ5sq2zHUqAHFDA+OkzfzU2FtsRmRG2gy1KB/N6qRC277kA=
-X-Received: by 2002:a05:6830:25c3:b0:826:b77:adef with SMTP id 46e09a7af769-8661ce0c704mr2116894a34.14.1797429941689;
-        Wed, 16 Dec 2026 06:05:41 -0800 (PST)
+        bh=0suMJ4me/mKvyJPF8OBEz6xC6YAC3dR9w09DB6k0Wh0=;
+        b=2CSouKYsZhn47sga4xXn8qv7q5XX+n5msE8eS9rZYltoP8mJw19+RjV7U/2SBS2FT0
+         l734six8zjCtMP1Ve2xchLqcfD7T4YUOwCytArvlR/zg9EqsJAWiimWnbgN0ktSRvO4d
+         Ca/pBn4UFBgGphYTWgFomSTdoigDAi48tuRWJvvquHIJF/OFNi2Kv4SGCMqAEoNz6BMP
+         VkuD9RkQHRl4svnrcg/8cV091RvPKSIwzOM//h01xMrPRva6Xy+YdMYPFJ6+bKzXknQQ
+         HvBH5wUP8YPwFZHkHQJiKJdMweyNIhlosgAbRk2XolyzOExveIOmovzpvWaaRNCxz5am
+         M3zQ==
+X-Forwarded-Encrypted: i=1; AL+hErFroONnSlFz+8kIj4UDmcwSEPivLTNfM8vWAzYpgWDF/2pN0pztmcuXFg/072aAM7B5RFUG+RP1BlsLEwc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoqffVcS7MRIpI/sIR9GPOxywEhDJ1noRlpic08Xw1XYh8bj0p
+	vbrvVLFTeIiizSNl6EYN45RJa9762s7Ln3vnN1Z5STmEMX4yPr3X1XkrMklQjl+FQhA=
+X-Gm-Gg: AZFdTZf/KMJAst88BQc7u2fGMZSh1FOFeo/za4UtD6aE8pBD6KP+CYs00l310BvTB3S
+	TRMTFtPSoq+mfhC+GwOFJw9X9nk7ln2GrAAoR17S6KaL18zaarQQrUqZC4zPKIS20kKRaS18mGA
+	1GUDEZw/PeYDYBkYlOC+X47oyJ74i8U/WVz9LJgQ/BS+620LGEMiribd4TvhJgixMw4AkNREGjD
+	GAWC7TY+PsxMgZQcJPwgQvUoojeyJlOuSs2lg8t/PJil8y1flHN/AX7gmjNNqrdDq/bJPSZb9/Q
+	9rtY2sBN2d9wfF//nJZvN0/BZhIOahtV6dpFNUTFoucvqMF96t6yAhVsmD8B43+wVIgwV4U24ie
+	K/yQzghWy2vVzVPvx4qfJjHlNS5ePCuBDAY0Nq1fionH2mlfqsgyB8jo9+5nKaWoPvE5a6jRE8j
+	FxgKDghUQ6MxxF5AhendInzKZPMf6Em9WRWh+z/KTBckHlMpUEJ08w/KQ0ieUOSoJAh1feLsDVI
+	LUnKxRPrLipvcStYLZrXs92FuDCsbsCOmoHJfUFTCpvPZebFW5TrVLijcQRbBQQKg+Vz5z/44g3
+	BOMeDhGtvVXSQjdhTSx7dpw3VbR+P17ZpguMLEG49N6x0pW+NJ3c5qgZ9Qto6i5gOoC8WQRD6XD
+	1e0muhlKYasHP
+X-Received: by 2002:a05:6830:4c03:b0:866:1c15:a466 with SMTP id 46e09a7af769-8661cccb8e4mr1926590a34.22.1797429942739;
+        Wed, 16 Dec 2026 06:05:42 -0800 (PST)
 Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596142c8csm5593319a34.7.2026.12.16.06.05.40
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596142c8csm5593319a34.7.2026.12.16.06.05.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:05:41 -0800 (PST)
+        Wed, 16 Dec 2026 06:05:42 -0800 (PST)
 From: Will Porter <mrwillporter@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -87,9 +88,9 @@ Cc: Christian Ruppert <arc@gmx.li>,
 	Neil Andrews <neil@androos.io>,
 	Nikita Tarasov <nik@tarasov.top>,
 	Etienne Robert <etiennerobert33@gmail.com>
-Subject: [PATCH v5 12/22] ALSA: mixer_audient: Add control initialization at probe
-Date: Wed, 16 Dec 2026 08:04:59 -0600
-Message-ID: <20261216140510.908450-13-mrwillporter@gmail.com>
+Subject: [PATCH v5 13/22] ALSA: mixer_audient: Add readback-free parameter set
+Date: Wed, 16 Dec 2026 08:05:00 -0600
+Message-ID: <20261216140510.908450-14-mrwillporter@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216140510.908450-1-mrwillporter@gmail.com>
 References: <20261216140510.908450-1-mrwillporter@gmail.com>
@@ -106,60 +107,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Ruppert <arc@gmx.li>
 
-Add the possibility to initialize certain control types to known values at
-probe time. This is particularly useful for controls which initially read
-wrong values and for controls which cannot be read at all.
+Add a flag to systematically force parameter writing without prior readback
+to certain control types. In preparation of the id14 driver.
 
 Signed-off-by: Christian Ruppert <arc@gmx.li>
 Tested-by: Christian Ruppert <arc@gmx.li>
 Acked-by: Christian Ruppert <arc@gmx.li>
-Co-developed-by: Will Porter <mrwillporter@gmail.com>
 Signed-off-by: Will Porter <mrwillporter@gmail.com>
 ---
- sound/usb/mixer_audient.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ sound/usb/mixer_audient.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
-index 433bb5479d8ef..70ec3274a5e4c 100644
+index 70ec3274a5e4c..bdfcb7fcf531b 100644
 --- a/sound/usb/mixer_audient.c
 +++ b/sound/usb/mixer_audient.c
-@@ -38,6 +38,7 @@ enum snd_audient_type {
- static const DECLARE_TLV_DB_MINMAX_MUTE(snd_audient_tlv_mixer, -12800, 600);
+@@ -39,6 +39,7 @@ static const DECLARE_TLV_DB_MINMAX_MUTE(snd_audient_tlv_mixer, -12800, 600);
  
  #define SND_AUDIENT_CTYPE_FLAGS_SIGNED		BIT(0)
-+#define SND_AUDIENT_CTYPE_FLAGS_INIT_HW		BIT(1)
+ #define SND_AUDIENT_CTYPE_FLAGS_INIT_HW		BIT(1)
++#define SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN	BIT(2)
  
  static const struct snd_audient_ctrl_type {
  	snd_ctl_elem_type_t type;
-@@ -49,6 +50,7 @@ static const struct snd_audient_ctrl_type {
- 	union {
- 		long integer;
- 	} max;		/* for booleans holds physical int value for true */
-+	u32 init;
- 	const unsigned int *tlv;
- 	u8 unit;
- 	u8 sel;
-@@ -533,6 +535,20 @@ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
- 		return -EINVAL;
- 	}
+@@ -313,9 +314,13 @@ static int snd_audient_raw_set_one(struct usb_mixer_interface *const mixer,
+ 	int ret;
+ 	u32 val;
  
-+	if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_INIT_HW) {
-+		int i;
-+
-+		for (i = 0; i < ctrl->hwchannels; i++) {
-+			int ret = snd_audient_raw_set_one(mixer, ctype,
-+							  ctrl->val_offs + i,
-+							  ctype->init);
-+			if (ret < 0)
-+				usb_audio_warn(mixer->chip,
-+					       "%s: cannot set channel %d (%d)\n",
-+					       ctrl->name, i, ret);
-+		}
+-	ret = snd_audient_raw_get_one(mixer, ctype, cidx, &val);
+-	if (ret < 0)
+-		return ret;
++	if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN) {
++		val = !value;		/* just make it different */
++	} else {
++		ret = snd_audient_raw_get_one(mixer, ctype, cidx, &val);
++		if (ret < 0)
++			return ret;
 +	}
-+
- 	elem = kzalloc_obj(*elem);
- 	if (!elem)
- 		return -ENOMEM;
+ 
+ 	if (val != value) {
+ 		__le32 buf = cpu_to_le32(value);
 -- 
 2.47.3
 
