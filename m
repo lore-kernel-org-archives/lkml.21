@@ -1,61 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423789;
-	b=Rxij/1fItCkIO9dE3ih2oAbjRGp+WIpgT1+nJ3poYdtSlWJd1NCpmOGRrBaYFTBNxk9/
-	 Af7JDwsrz7yi2Rg5xNMAFQsJtm5X9T6qlQiDuKQZX4SneN0Wo6OMZmwLG4z8APbwzvP3C
-	 oR5isTjSONDzK5Dt8ce93KR21s9THG8sqav4ujMEUhIYxq/qnqXk/y+VPvAVdz4Fx7cGv
-	 tjXx1yJAm3H4aYfu2AgdTPQZ2z3z3qpQ/tM1W5HHxW6zI+qN/y06gkKQu+v+2BXRYbbpF
-	 u1S51Vu46YdHCstEKPtnhqrVvUmDpFZXE3Agon8F7pH/Cl1BJTQ/WBt6T8bB64bXMDQ==
+	t=1797423807;
+	b=HXoBPAb1DHtV5JS5Rx9lIowgsqlAVrpFLWTKROJfJMbpn3WPgGY7dFFkAtTeg+BVyzT+
+	 QM9Rw28rEyQqFmu72TV8FTY0psO+xNjbklmhMaXMAETNqQrLylDuOnOvbMXl0i6fdB1Z0
+	 Gw0tCZ6bVSaFqxyUZUc6pCVEuZU4v43KD+ySu7ZgB+zxpxw6kTGs8chprUaa8bwSPYsSI
+	 aljS2Oo4U55+inIXWfAbTPR3q1D6dQQki90qjfOzCAY30pATztyoO0XNgXnnGloSIABUq
+	 VqwZDMoDT2YGrKl7IA1c7OjTtbj/GeXj8nPrbJBKkswwSrXzrZlYAam4sZLVYgadrtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423789;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xxaJVrJQj3IY9fX+fXWvtLCZBJlHupB7f9kjPW+mquI=;
-	b=yfqZ0rdItAhXkQXmVZOKiBIUXBxZkFiGb7+gWF+WWi5KgL4zbrOOWaoX1dgD4ia8LeLm
-	 XVtkWERQZBKWI7pV/bxxENCOcgPX9IRFRYUJEJ2plNZWh30kYQCi3TZgNIqYOLYi8hBWe
-	 dnpjW+zWsx89QZbaAzsWsJ4Dv8ObTkYgd2vqNUFgcr+vM5/eJEgFsjjqw22K91REJmuU+
-	 dAkWDB/Kp2R4h6y+OeByFlCnoh0nwPA3NyAEPfojnPdEYrefWyygaSqq/vBKi9uttwh8T
-	 Fh6mJQQmtW8rsEGXD6cbhPxUvTU499jAWHObLJcnTMk5cLfVUE2UDydP7KN3PUd5bXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423807;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=P2rjq/Mx/z3JeWNB5OjPyk4f9Hv+B6glMhRUuQDJR5Q=;
+	b=HW4NVwZdOzkxpFfRrZie0PCkA7qRiRCyx2cGcLkok01sw3vynxGotQuyyoK/NHfYgbZv
+	 c/fKHNFhDRpeVwVua2I4uf7wef+w/P5J8Q2yA9YeDzERTyNzeuzL8M6Rhp0/28pfGZMKa
+	 Qz1kQfpmKd3nvKswjrSpS9yS8HgqSfpVP0UdukgovRnVZCF09Y09TUwP3WOnaaeqil9H6
+	 H5Af7prCO4xs1+whwaWjI+AYoKsOymrvfmQhlbxLr41KJQUFZ9Lbw6uQsyEqXrfvSSRzR
+	 spQslxHNbqL45bROPBB1Y7lAN5o1cy8d9p/cG8RUoQr1vickwrwrPGjKAophL998c/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWfMivUv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WXphF7iZ;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A720606A31D;
-	Wed, 16 Dec 2026 12:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65ED7606A327
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:23:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65ED7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWfMivUv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB2A1F00936;
-	Wed, 16 Dec 2026 12:23:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423789;
-	bh=xxaJVrJQj3IY9fX+fXWvtLCZBJlHupB7f9kjPW+mquI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CWfMivUvxKUX+bGl5XUbFf2q+7amzLszUHlIGASn6VEnO9/RJ+AAORwVTfmeWL7kM
-	 7U/Z5F9Pcso5o9+lhjk861fR80CEcOK0MoeEwgNaLjWjgrJzs6A+VEUYdESrHkwIYJ
-	 uhu4k2p/MsGToNef8HhcoLLMa+N48e3CgRYfSp8QlWZIZEk2f/5dgcQ0GPqsW3v24a
-	 /skfliEcXL2QnAGnCIbjScLJSSMfWAoRCUH+fb3xOj9YPt6TNNvuR9ryezcUY7d1ZZ
-	 sCAJIsYEoVk/AxQFQs6+1kMzhGdDZv+3IyIJac8erfYHu4PbOBAdQ/03CZ7bZHgOzK
-	 Ou1BrbI6eukPA==
-Subject:
- Re: [PATCH net v2] net: ravb: request the IRQ after driver state is ready
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:23:08 +0000
-Message-ID: <179742378816.3136.3195229045269248167@kernel.org>
-In-Reply-To: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-References: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WXphF7iZ
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso881337a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:23:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797423807; x=1798028607; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P2rjq/Mx/z3JeWNB5OjPyk4f9Hv+B6glMhRUuQDJR5Q=;
+        b=WXphF7iZ49j0eGshl3YJCiH1Ru2pXApmFlKQhvxOY1ep+QVwyHdOAUje1uS6k8RcOx
+         pQ7/XLYuWr0BjW3uVaQOjjLTf8gBHuhc0H1737zFTiZpFL+7NInldtAVpjqUU2nWKT+s
+         7PArSGn74kX0Sb95QiVPrqOkrawqD2KqObUGmM5lgVjYrYiz1+XNMCvp+t7uQ82Suvce
+         UyqnOnWj1oyHG7x4qHcmlc69TwreuPlOhIDY3uyLbcqDZNtlRIjM4EFjz1AL1iAiLzp+
+         5vCurFWE04gjZefMW0aUE9dxNAolGzlV5PxZn2RyN/2FtYhfC3WIBpjGjtZQU98UJdoV
+         Ko2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797423807; x=1798028607;
+        h=content-transfer-encoding:content-type:cc:to:subject:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P2rjq/Mx/z3JeWNB5OjPyk4f9Hv+B6glMhRUuQDJR5Q=;
+        b=EJNSY9t+RZ/7wRXJqVZblFgy4kLSpSFNut+IAS46aMbvZcTOMvMUC3g1Jf41s2/cKn
+         BpS9PVX4uIo6JQj8N++tPkETh6TdpL0n48o4XNpR2gSwUUlJBy1oISG0IdVi5hLgksJj
+         pHfwqmxN8BWfcPpH8U9hAG6SDDBlfO9hBHnurkiVz2dcF3j6dPI3xW/XwOmJicQzOCKn
+         Leqax6bVYn+YLeZ+23iS2I0Ivhea15yXThazFqdMRgn2bGMtfxIHq7B/3Pw1nwlJ2YI0
+         nJBkh1rjcHfd5vILUuYR/p0iLEUZQjB4HDmR9aoRdpuEynGPFCJM1HU464TX2aPzVbQl
+         +hJg==
+X-Forwarded-Encrypted: i=1; AL+hErFc++Rph+sVDdjJBGVsoJYy7c2BRP5zKjtjt+XNkmhb37rlKWhDnfTNmY3JckK0ysvTwyyTpZBhBnwILhQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZbuo7YqlvwQ7t3yK9PLiTswvR2hIs31hd2DmMpKx/kI6wkrqm
+	2UX3jiaVE18fAnNOIQiyu4p9Va/O8TVYR4IWtYYdJ6eCupUf5s3zl4Vl
+X-Gm-Gg: AZFdTZfzmSBcikl/BLHm7WN/K3VwyKFbraIcKq59rKapbiCxNJPEyzBcSyGOOMG9Vss
+	hSWqNXFVBesPg/kZNHj9nUwHpM0QNfQb1nggHzcEHRqXriRaI4jdhmT+ZPqmvkilqY+bCtfVr+j
+	gzn2g+CRC/BWg+WGDrQD8prxvxuOhcSH8F5SRuDv3cHLybi9iiyEyreVV1sNRZCF8FIaFOaJib1
+	hLzFgJqPueXafx0SnR0S0a4Tq+K69G4v4I2rRmnHXzTzGJKsDT9lhazcbbxRjmUzKP8Ju0iBO6N
+	wTM1XPNeIAWEmHywTSwGxpGrPBthlnf3QKqZ95ynHbctD8P50dsDALYZVR5akdNh6aDj2Gou3f6
+	Dl4sByhpY7Rnm6KZE85uUyJpzSfKHPlbEffDkGiN+BMa69hH2C7x0VgpvwoMQYnoB+ilah7AiNm
+	KyDHbpDR8qZ+bdBWhboCnd3ABF8aSqpJBnG1nT1yyQQWzK98enKFRF8nfKolgM/iT07gAAX3SOX
+	VTCguQ5FTson5+cFn7DkAQdbZ/VaqSYJkTfsz7Op+mrt+1gzag9XXfUDCLUhAvwPzBHIe7VDFGS
+	yAi77cNYBrm467/FWTCfQIhS4somx9cocyVcBCmUrZJ7XUOTHZa3
+X-Received: by 2002:a05:6a21:8b0c:b0:3e2:86b6:9bf4 with SMTP id adf61e73a8af0-4285efcca5fmr2085172637.14.1797423806501;
+        Wed, 16 Dec 2026 04:23:26 -0800 (PST)
+Received: from [198.18.0.1] ([2407:cdc0:8001:0:185:220:239:110])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm2526867a12.7.2026.12.16.04.23.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:23:26 -0800 (PST)
+Message-ID: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
+Date: Wed, 16 Dec 2026 21:23:21 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,171 +89,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Wentao Luo <luowentao077@gmail.com>
+Subject: [PATCH net v2] vxlan: fix NULL deref when joining a group without a
+ socket
+To: netdev@vger.kernel.org, Jiri Benc <jbenc@redhat.com>,
+ Fernando Fernandez Mancera <fmancera@suse.de>
+Cc: Wen Gu <guwen@linux.alibaba.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>,
+ Antonio Quartulli <antonio@openvpn.net>, ecree.xilinx@gmail.com,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+vxlan_nl2conf() and vxlan_dev_configure() allow combining
+IFLA_VXLAN_COLLECT_METADATA with an IPv6 multicast group (e.g.
+"external group ff05::1"), even without vnifilter. Before commit
+d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter"),
+vxlan_sock_add() failed with -EAFNOSUPPORT under ipv6.disable=1 before
+vxlan_open() could join the group. Since then, vxlan_sock_add() ignores
+-EAFNOSUPPORT on the IPv6 socket, creates the IPv4 socket, and returns 0
+with vn6_sock NULL; vxlan_open() then proceeds to vxlan_multicast_join()
+-> vxlan_igmp_join() and dereferences vn6_sock.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+The same crash is also reached on an external vnifilter device when
+adding an IPv6 multicast group while the device is up:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  BUG: KASAN: null-ptr-deref in vxlan_igmp_join+0xb8/0x18c
+  Read of size 8 at addr 0000000000000010 by task bridge/729
+  Call trace:
+   show_stack+0x18/0x24 (C)
+   dump_stack_lvl+0x78/0x90
+   print_report+0x468/0x5cc
+   kasan_report+0xa4/0xf0
+   __asan_load8+0x7c/0xd0
+   vxlan_igmp_join+0xb8/0x18c
+   vxlan_vni_update_group+0x2b4/0x390
+   vxlan_process_vni_filter+0xfe0/0x1750
+   vxlan_vnifilter_process+0x218/0x270
+   rtnetlink_rcv_msg+0x1ec/0x514
+   netlink_rcv_skb+0xc0/0x1f0
+   rtnetlink_rcv+0x18/0x24
+   netlink_unicast+0x4b8/0x558
+   netlink_sendmsg+0x2b8/0x584
+   ...
 
-- [Medium] Moving ravb_setup_irqs() moves the IRQ number lookup too, not
-  just the request.
-- [Low] On Gen4, IRQ setup failures now leak the ptp-timer OF node
-  reference.
+Return -EAFNOSUPPORT from vxlan_igmp_join() when the socket for the
+address family is NULL, and return 0 from vxlan_igmp_leave() since
+there is no membership to drop.
 
-Pre-existing issues:
-- [High] The teardown side has the same problem the patch fixes on the
-  request side, and it can lead to a use-after-free.
+Note that vxlan_igmp_leave() can still be reached with vn6_sock NULL
+after a failed join: vxlan_multicast_join_vnigrp() runs its rollback
+loop when the first join fails (vgood is NULL), and
+vxlan_vni_update_group() stores vninode->remote_ip before joining so a
+subsequent stop, delete, or group update calls vxlan_igmp_leave().
+Returning 0 lets those callers continue instead of aborting on a missing
+socket.
 
---
+Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wentao Luo <luowentao077@gmail.com>
+---
+Changes:
+v2:
+  - Return 0 instead of -EAFNOSUPPORT from vxlan_igmp_leave() when the
+    socket is missing so callers do not abort when there is no membership
+    to drop.
+  - Document the rollback and failed-update paths that reach
+    vxlan_igmp_leave() with vn6_sock NULL. (Fernando Fernandez Mancera.)
+  - Rewrite the commit message around the vxlan_open() bring-up path to
+    clarify why d074bf960044 is the introducing commit. (Jiri Benc.)
 
-net: ravb: request the IRQ after driver state is ready
+v1: https://lore.kernel.org/all/b397156b-c184-4061-a9d5-52cce5c4f07e@gmail.com/
 
-This patch moves ravb_setup_irqs() in ravb_probe(). It used to run right
-after the netdev was allocated and now runs just before register_netdev().
-The goal is that the IRQ handlers cannot run before priv->addr, priv->lock,
-priv->ts_skb_list and NAPI are initialized.
+Simplest reproducer. Build with CONFIG_IPV6=y and boot with
+ipv6.disable=1:
 
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 5a07cc0180d8b..ddbf6004bdc75 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
->  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
->  	}
->  
-> -	error = ravb_setup_irqs(priv);
-> -	if (error)
-> -		goto out_reset_assert;
-> -
->  	priv->clk = devm_clk_get(&pdev->dev, NULL);
->  	if (IS_ERR(priv->clk)) {
->  		error = PTR_ERR(priv->clk);
+  ip link add vxlan0 type vxlan external group ff05::1 dev lo dstport 4789
+  ip link set vxlan0 up
 
-[ ... ]
+The NULL pointer dereference is then reproduced.
 
-> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
->  			netif_threaded_enable(ndev);
->  	}
->  
-> +	error = ravb_setup_irqs(priv);
-> +	if (error)
-> +		goto out_napi_del;
-> +
+ drivers/net/vxlan/vxlan_multicast.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-[Severity: Medium]
-This moves the IRQ number lookup as well as the request. Can ravb_probe()
-now return -EPROBE_DEFER after it has already registered child devices?
+diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
+index a5ef6f66f00d..6341cf3da44d 100644
+--- a/drivers/net/vxlan/vxlan_multicast.c
++++ b/drivers/net/vxlan/vxlan_multicast.c
+@@ -30,6 +30,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 			.imr_ifindex		= ifindex,
+ 		};
 
-ravb_setup_irq() returns any negative lookup result unchanged:
++		if (!sock4)
++			return -EAFNOSUPPORT;
++
+ 		sk = sock4->sk;
+ 		lock_sock(sk);
+ 		ret = ip_mc_join_group(sk, &mreq);
+@@ -38,6 +41,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 	} else {
+ 		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
 
-ravb_setup_irq() {
-    ...
-		irq_num = platform_get_irq_byname(pdev, irq_name);
-    ...
-		irq_num = platform_get_irq(pdev, 0);
-    ...
-	if (irq_num < 0)
-		return irq_num;
-    ...
-}
++		if (!sock6)
++			return -EAFNOSUPPORT;
++
+ 		sk = sock6->sk;
+ 		lock_sock(sk);
+ 		ret = ipv6_sock_mc_join(sk, ifindex, &ip->sin6.sin6_addr);
+@@ -64,6 +70,9 @@ int vxlan_igmp_leave(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 			.imr_ifindex		= ifindex,
+ 		};
 
-Before this patch the lookup ran before probe had set up anything that
-needed unwinding. It now runs after ravb_mdio_init()->of_mdiobus_register().
-By then the mii_bus device (parent &pdev->dev) and its PHY devices are
-registered, and the PHYs may have bound to drivers.
++		if (!sock4)
++			return 0;
++
+ 		sk = sock4->sk;
+ 		lock_sock(sk);
+ 		ret = ip_mc_leave_group(sk, &mreq);
+@@ -72,6 +81,9 @@ int vxlan_igmp_leave(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
+ 	} else {
+ 		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
 
-Documentation/driver-api/driver-model/driver.rst says -EPROBE_DEFER must
-not be returned once probe has created child devices. Bindings during probe
-re-trigger deferred probing, which can lead to repeated .probe() calls.
-
-The commit message doesn't mention this change in behaviour, and the patch
-is tagged for stable. Could the platform_get_irq*() lookups stay early, with
-only devm_request_irq() moved after the state setup?
-
-[Severity: Low]
-On Gen4, does a failure here leak the ptp-timer OF node reference?
-
-info->ptp->probe() now runs before this point. ravb_gen4_ptp_probe() keeps
-a counted reference:
-
-	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
-
-Only ravb_remove() calls of_node_put(priv->of_gptp). None of the probe
-unwind labels from out_napi_del down to out_free_netdev drop it.
-
-Before this patch, a ravb_setup_irqs() failure returned before the
-reference was taken. Now each of these failures reaches free_netdev() with
-the reference still held:
-
-- a platform_get_irq_byname() error
-- a devm_kasprintf() failure
-- a devm_request_irq() failure
-
-With -EPROBE_DEFER, every retry leaks another reference.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-teardown side seems to have the same ordering problem that this patch
-fixes on the request side, and the new error path can reach it.
-
-The IRQs are requested through devres with dev_id = ndev. On the single-IRQ
-variants (multi_irqs not set) they are also IRQF_SHARED:
-
-	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
-
-devres frees these IRQs only after probe has failed or remove has returned.
-By then, both the probe unwind and ravb_remove() have already done:
-
-	pm_runtime_disable(&pdev->dev);
-	...
-	reset_control_assert(priv->rstc);
-	free_netdev(ndev);
-
-The handler's only guard is a runtime PM check:
-
-ravb_interrupt() {
-    ...
-	pm_runtime_get_noresume(dev);
-
-	if (unlikely(!pm_runtime_active(dev)))
-		goto out_rpm_put;
-
-	spin_lock(&priv->lock);
-	/* Get interrupt status */
-	iss = ravb_read(ndev, ISS);
-    ...
-}
-
-pm_runtime_active() returns true when disable_depth is non-zero, so this
-check passes once runtime PM is disabled. Would ravb_interrupt() then take
-priv->lock and read through priv->addr from the freed ndev, against a
-block that is held in reset? ravb_multi_interrupt() and
-ravb_emac_interrupt() dereference priv in the same way.
-
-With CONFIG_DEBUG_SHIRQ, __free_irq() calls an IRQF_SHARED handler one
-extra time on purpose:
-
-devm_irq_release()->free_irq()->__free_irq()->ravb_interrupt(irq, ndev)
-
-That would make it happen on every unbind of a Gen2 or RZ/G2L device and
-on every register_netdev() failure. The same applies when a later
-ravb_setup_irq() call fails after earlier IRQs are already live. Without
-DEBUG_SHIRQ, an interrupt from another device on the shared line during
-that window has the same effect.
-
-This looks like it dates back to commit 32f012b8c01c ("net: ravb: Move
-getting/requesting IRQs in the probe() method"), and ravb_remove() is not
-changed here.
-
->  	/* Network device register */
->  	error = register_netdev(ndev);
->  	if (error)
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b160-v2-v2-1-fc74efef1115%40stu.pku.edu.cn
++		if (!sock6)
++			return 0;
++
+ 		sk = sock6->sk;
+ 		lock_sock(sk);
+ 		ret = ipv6_sock_mc_drop(sk, ifindex, &ip->sin6.sin6_addr);
