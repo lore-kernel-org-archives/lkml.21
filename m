@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416031;
-	b=Ry+Pg3TzM/uvfIg/eSzJnQxxRpLleZ9EP2MvIO6Hc3NguN6iLehu+THEmBXS43Pwz4qj
-	 4+2oo18Vjd4PM+0jZzNh0QZElTdGrmDA8SRqfpDO9AoIiJeneaaO8PVZC/qwHzlB0w0s/
-	 +sCXtu7iBrn6KiEArnkMPuI+UeEeEAA9KdYUQj4t0suA5bk+FPw9t6Z3A9yhzjEOtkzks
-	 /FMPGi1SWai4nTd+Uglm3v0jx3+5aPOrKhdCiuSGuqeKGOIJhenvjcoszMzZFprhkHpLi
-	 DhimR1oFNPRNx3U5U+azJVbkav6I3ay/KiE4L3NMUQJCdhxgYYZ+r2KDo1W7VjbNn/w==
+	t=1797416043;
+	b=Xq5+qjDyRV0Koq/ECRVqoHoYoQcrhXhgYnPFHfFgqBmr8fJu9Ryd2MhXjc7DZD+9gn+m
+	 VN/UdSRSe0XNBhokSXQYhnINQWtVyc1IqYCxV8nhjTDCeICnxcPDVuQkk4BpF45uaDsoY
+	 XmA3x3xB8fhZPnBwYu1PPeQ2C56p4nnR86PZQblZ6nvoqdQrPa+Z3BIQrSf0V+sNeREfU
+	 tXatxXHAtIZSwdT9OXQoWtfFfh/YTbyYBbmvJbO/o8KQOMAKE8UjE31iNdBK+atSy70iF
+	 C4KFVP1Zd5ds10eemYgwyP6Gw5BSBLIuUqOOnKHVHu03tIsa1pHCJHdhhhP8GTsYZTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416031;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=fl9Y3uutiXzTBnMl/bj6JQx9nmbD2MDjCKlCaUkmx3I=;
-	b=N/g48kbWJWLvmqdYd7Hv1NrYZkFxxeNybSmJ8/D3XRHNDYeBrcnsElDo0sTpdP4sByjx
-	 xUl1VWxcfmDa5CiikRci5FYDwrcoMmF9HbybUW/5Yqdi1sAVDBB9HsXPJ9/xl5RDR5HVu
-	 xnXWEj/rC80kdRYmU8GRBfT9fSeSaX9fyXqx1RU10MvfrgsBt+4cK/2K34NefcF88HAMF
-	 RR6rlalT9WYKHLx/bGE9oPFe8BCACyeLofS6p/gRAsvfXrt7IYY61LMDVxZz/sN6uP7BI
-	 Mp521pCcX7aU3OpQKnFELxrIUHq/J3ZpCYSVOo3duOHZjVacHd+zq0pWZGMGmocyBJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416043;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=M2ZcKBvt1lrQHfNrCJB4SK10VM5HYUYejttUSXM8tCY=;
+	b=dGJd+S2rP1FEOCiAedDu3Fi/aBPSQtS/IHFa8bQntsiB2zly/HrJfc2wSQ3p5Y8B9KQ2
+	 uq6kTyzk0s/DivBhhpwJySUNNtp6omx15xGW29TdjqNaXywwXGGKyGTSySnDmQ5WLbSkf
+	 8VofXOyl3UEiKmFWnTomyA/ub+XDR9XofC4CJ9mHc2Lw2Ux7AsbI5tPn+Q0rCec+GMX9A
+	 6JQ+TZOJ3RyxxEXNWV76ruU+YoDijEBTwQ4rqdKwxY857a3fp62zMdcmtv+C2BlL8NYHy
+	 cdmojgSxZE4kYSi7n3zNSxrPQiVKe3le76ZQ8LrOXr/LitEuH92ht2k2dA0lJya9C0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=p+7yUZGA;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=maoKRMal;
+	arc=none smtp.remote-ip=52.12.53.23
+Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12889606A692;
-	Wed, 16 Dec 2026 10:13:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12889606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25226606B468;
+	Wed, 16 Dec 2026 10:14:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25226606B468
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=p+7yUZGA
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F010DA012B;
-	Wed, 16 Dec 2026 11:13:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1797416021; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=fl9Y3uutiXzTBnMl/bj6JQx9nmbD2MDjCKlCaUkmx3I=;
-	b=p+7yUZGAee6lYVyrn7YHI/ZbbRJSf2YyX9SmL8lbFnK3qiJj6U5qVx3FkcE8g2/yrM6C/m
-	HR/OKPWtdUm3Ki3zjjMiUxFyxCJMBRpOiSK5kPmNPhUCV8NkycZN9QwBQHvO2GL+OmtwWL
-	j/MRttI8cQ9lVTtHf81H/JMMKw6M5dqOEvFMakzNDH9JfJAl38t3253ysn35hhUmmYIhYq
-	XT9Y+pPjF0E7qzn8G9iVxMFrXpYHafOeXSvWelt5mSSHqz/6iV5yOuNxAvzD6X+MjQzhzb
-	vvl8RukpeNWcCQl9ino8lQ/IabUJoRgtAz3rvtsyUQW5RYXkSeouNUH/fM/V/w==
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=maoKRMal
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797416043; x=1828952043;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=M2ZcKBvt1lrQHfNrCJB4SK10VM5HYUYejttUSXM8tCY=;
+  b=maoKRMalJTye/hldMSHwKtSmPZSt0JYr3gAz9RmykwCCfCyxL98D+2DJ
+   wQ9GFol1I6uWzm7A9q/7dPRv/4B4RKHjA74p4CC5fqFxms0qtAcjZVmlZ
+   tC7NTWJ4PgZZ5klRQw/fHNNtStTN8hPvVKtkSRtKdveW32EL98zQDmajQ
+   iIHUBwBXD8pMVjFMXEv8TYVllXBEu9dzRcv1oxAe5Aa81cgI0T5Cb6s9w
+   h7z8BjYM9jzpz5flhlUzRD23vwBLvf/HkXpIY/JdN97YMJ3njOUxupjmv
+   19a2UXGpnO8UqqYXxlO+O8FW+hbdOKKyB0HtqyJwlcVCnGn0pkSxnLb7A
+   g==;
+X-CSE-ConnectionGUID: 2BGfPzqJSEaSfjBteuC6ZQ==
+X-CSE-MsgGUID: zasSz+47ShiOettiTpBBeA==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36967494"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:14:00 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:19298]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
+ id 4faa37db-f6d2-47dc-9e27-cc9c5b39fe22; Wed, 16 Dec 2026 10:14:00 +0000 (UTC)
+X-Farcaster-Flow-ID: 4faa37db-f6d2-47dc-9e27-cc9c5b39fe22
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:13:59 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:13:55 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 31/40] nitro_enclaves: Map the doorbell window at probe
+Date: Wed, 16 Dec 2026 09:55:07 +0000
+Message-ID: <de2452d99f4ec8f95eaa1b2f810b9550e97ab8b0.1797067768.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,81 +94,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:13:38 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: Tristram.Ha@microchip.com
-Cc: theo.lebrun@bootlin.com, Conor.Dooley@microchip.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, UNGLinuxDriver@microchip.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
- can activate rx flow control
-In-Reply-To: <DM3PR11MB8736BFA85DFEF3A985317775EC5F2@DM3PR11MB8736.namprd11.prod.outlook.com>
-References: <20261211025047.12777-1-Tristram.Ha@microchip.com>
- <89c5557aa4c073cb7d2c9d641c3bbba1@tipi-net.de>
- <DM3PR11MB8736BFA85DFEF3A985317775EC5F2@DM3PR11MB8736.namprd11.prod.outlook.com>
-Message-ID: <775273b8ca1a5b615ab9e3ffd4df3467@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 16.12.2026 00:41, Tristram.Ha@microchip.com wrote:
+In preparation to support notifying a sandbox virtqueue from the parent,
+map the doorbell window of the NE PCI device. The doorbell window is a
+second MMIO BAR of the device holding an array of two-byte doorbells; a
+write to the doorbell of a virtqueue tells the device that the queue has
+data waiting for the sandbox.
 
-> [...]
+A device that does not offer the window serves every enclave operation
+that does not involve a virtqueue, so keep the mapping optional and let
+probe carry on without it. Record the length of the window so that a
+doorbell offset can be bounded against it.
 
-> The mentioned commit is the one that mac_capabilities was set when the
-> phylink model was used.  The macb_mac_link_up() where rx_pause is used 
-> has
-> no problem.  The issue here is rx_pause is not set because of the wrong
-> mac_capabilities.  I have not verified that commit d7739b0b6d15 worked
-> correctly, but previous versions before phylink change did not have 
-> this
-> issue.
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_pci_dev.c | 17 +++++++++++++++++
+ drivers/virt/nitro_enclaves/ne_pci_dev.h |  9 +++++++++
+ 2 files changed, 26 insertions(+)
 
-IMHO cc0a75eb0375 only converted the existing Asym_Pause setting. Rx 
-pause
-is broken since d7739b0b6d15, which switched PAE from tx_pause to 
-rx_pause:
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index 096be948cba08..8c70f7cdf35e3 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -2010,6 +2010,15 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto release_pci_regions;
+ 	}
+ 
++	/*
++	 * A device without a doorbell window serves every enclave operation
++	 * that does not involve a virtqueue, so carry on without one.
++	 */
++	ne_pci_dev->doorbell_base = pci_iomap(pdev, PCI_BAR_NE_DOORBELL, 0);
++	if (ne_pci_dev->doorbell_base)
++		ne_pci_dev->doorbell_len =
++			pci_resource_len(pdev, PCI_BAR_NE_DOORBELL);
++
+ 	pci_set_drvdata(pdev, ne_pci_dev);
+ 
+ 	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
+@@ -2128,6 +2137,8 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	ne_teardown_msix(pdev);
+ iounmap_pci_bar:
+ 	pci_set_drvdata(pdev, NULL);
++	if (ne_pci_dev->doorbell_base)
++		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
+ 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
+ release_pci_regions:
+ 	pci_release_regions(pdev);
+@@ -2169,6 +2180,9 @@ static void ne_pci_remove(struct pci_dev *pdev)
+ 
+ 	pci_set_drvdata(pdev, NULL);
+ 
++	if (ne_pci_dev->doorbell_base)
++		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
++
+ 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
+ 
+ 	pci_release_regions(pdev);
+@@ -2213,6 +2227,9 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
+ 
+ 	pci_set_drvdata(pdev, NULL);
+ 
++	if (ne_pci_dev->doorbell_base)
++		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
++
+ 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
+ 
+ 	pci_release_regions(pdev);
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index 3731772b51e6d..ed04f431976a7 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -33,6 +33,10 @@
+  * PCI_BAR_NE - Nitro Enclaves PCI device MMIO BAR.
+  */
+ #define PCI_BAR_NE		(0x03)
++/**
++ * PCI_BAR_NE_DOORBELL - Nitro Enclaves PCI device virtqueue doorbell BAR.
++ */
++#define PCI_BAR_NE_DOORBELL	(0x04)
+ 
+ /**
+  * DOC: Device registers in the NE PCI device MMIO BAR
+@@ -726,6 +730,9 @@ struct ne_mux_binding {
+  *				could not be made, and the calls that take it
+  *				turn such a pointer down themselves, so it is
+  *				kept as it came.
++ * @doorbell_base:		Virtqueue doorbell window of the PCI device, NULL
++ *				on a device that does not offer one.
++ * @doorbell_len:		Length of the virtqueue doorbell window.
+  * @enclaves_list:		List of the enclaves managed by the PCI device.
+  * @enclaves_list_mutex:	Mutex for accessing the list of enclaves.
+  * @event_wq:			Work queue for handling out-of-band events
+@@ -768,6 +775,8 @@ struct ne_pci_dev {
+ 	bool			failed;
+ 	wait_queue_head_t	cmd_reply_wait_q;
+ 	struct dentry		*debugfs_dir;
++	void __iomem		*doorbell_base;
++	resource_size_t		doorbell_len;
+ 	struct list_head	enclaves_list;
+ 	struct mutex		enclaves_list_mutex;
+ 	struct workqueue_struct	*event_wq;
+-- 
+2.47.1
 
-   -             if (tx_pause)
-   +             if (rx_pause)
-
-So I think that one is the better Fixes tag.
-
-> [...]
-
->> > +     /* MAC cannot send PAUSE frames so the correct advertisement is
->> 
->> It can, via NCR TPF. The driver just doesn't use it?
->> 
-> 
-> I am not sure what you meant about able to send PAUSE frames as 
-> rx_pause
-> is only used and tx_pause is ignored in macb_mac_link_up() because the
-> hardware cannot send PAUSE frames.
-> 
-> In my hardware version that never works, and the datasheet does not
-> mention that capability.  If you can make it work maybe you can submit 
-> the
-> new code?  Then maybe this change needs to be conditionally set 
-> depending
-> on macb_config.
-
- From SAM E70 datasheet GMAC_NCR [1]:
-
-   TXPF (bit 11): Writing one to this bit causes a pause frame to be
-   transmitted.
-
-[1] 
-https://onlinedocs.microchip.com/oxy/GUID-174CB4CE-C435-49E8-BF01-3B8ABC11F056-en-US-8/GUID-4AD943F6-3B24-4329-87FC-D1447DCDFEF1.html
-
-macb.h has MACB_NCR_TPF_OFFSET. The MAC doesn't send it on its own
-though, so this probably needs some work in the driver. I can have a 
-look at this.
-
-> [...]
-
-Regards
-Nicolai
