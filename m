@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400439;
-	b=Lm+5layaxq2MyImwWnCIe8Z1xZ4zbuWRG51ommovyvm2S3wC2i5EQ0eHad3b26xpinhg
-	 oQgydQlKsujahrmGPq/ZhOX/G5rBJI3ON0ou79lm85rKX2rvpI0BAtvKrngQO90/hrmgz
-	 +Ov/LYT0/DH/Cek3SKOU/DHP+6VH3cPGbMOVmpRM5QD/YU5IpFIhORMyZ5XNlwrZr+rdl
-	 aRBx/iKVWqQeFWyP1WP5ujM4iqvsH4Y8Vv3noTVpb2AHi9FmMM9BE4nZkXRqq/kvHlJ/q
-	 imlYxuJuPMJmdIQgil0emELlHE9/4D2JXmwnmSYPv1jExhWshiuPjH7ZNudMBJa6GdA==
+	t=1797400443;
+	b=At0YCt+WQIOwowgpmPfvKRh7FBV/Qtlg2SZ/0jtfiAnwEclscOnzWxWE30CuUiuBRXhU
+	 jm8HZRSFgUHqZ94dEA0IXMru7cGu6NEa440wHxUjDwQMJFjeyoz4sK7xUsOjDoAD3w/k4
+	 y/M4q7nIyOK2ymsA9R5a3hnlzx2x9kUnIy3d2wdY/y3ZmDRcRugvXFfQx/5BmGbjKqSnI
+	 JlY3a9P1zqdTn2zuuBNYmJ8wZ9zWvynxrg5v3arx2BV30fUJ6fGti/zfjVozsoR25YNJo
+	 PK2MuiuRUt0mmjhCKqFWBdP6swkRTiFoEVtV6xvos2JQlkRYfsiy2WHxychilmijRKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400443;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=gdWqcDKJ/NY3hMqR5seJnvcWqpNqbwlwSQAyE/VXbf4=;
-	b=BQScQKDkwFsxTmlEZjE7dDdMg3c4iJpW1oMPnmy7WVcL7lk82m/VQc+E6sLDWPipSi46
-	 vv/G0aI6FuAT4Om0fKPtq5VSq3D13S6VppvtcWaWhnW+PUQPONhHkMYpX/bblKsbWCRQr
-	 aMEtST/8aCCQJmE4de14w3id1nne6ZMTOgB3j3MTGSqFbcTnKd7K+klASuGM74wOH2FNg
-	 sEobu0yn3ij0cMfR/9R07WKSHRR/g5mEd6AAAo99hWm/u6wBX1Gy0t7Ebqx88+nJeM3kA
-	 95RzgrI3xmDFXN5KjnfbWAVJwU0UVQNqz76fh03SmukDddv59j8JCM2BAHcxQXchvZQ==
+	bh=Opv90NJCBlcuQEz1QzSDBKYVUaHAW5E3zMKVsO3uHlI=;
+	b=LgyKE/nbw/YevREeUB8DUDUKjgsh7mi0ZNEEdAbvMSdcR2kDPcJrWkYlGW4aueP2PNyz
+	 XUS3WB3mdCWqd0YN5jQJ4yoqBUhVmD9q/qSAqoJODVvS20Xb8zP2E4Lfg7S6x/s9nXWtt
+	 1AtfjZCKs5keCgMXQ78iV1ar1ojOOmxojQCYVBQllZvnMGUuulhiBpNqLrWkGqDikKrEA
+	 9hnZ7/jwIYypa2exDNSRYRKadUql1SZl9cAgC31n1xD5qXsNZSBedb2BigW77f1xaqtzL
+	 Flvq5dKBePRJe0KRluwN9OX9LscqoVDlSbHyq6LogBNc1vfBaXzH90SsSdD5iX4F8ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c1QZqPf7;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="DACtT/lX";
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12489606A32C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:53:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12489606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E551606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E551606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c1QZqPf7
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5fdc87860so1809232c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:53:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DACtT/lX
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a3ad5fcb9so1671770eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400438; x=1798005238; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400443; x=1798005243; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gdWqcDKJ/NY3hMqR5seJnvcWqpNqbwlwSQAyE/VXbf4=;
-        b=c1QZqPf7SQW/rwYbp6OeBXeCNid+/GilX9JTjbYvPcQLu606Mw+qTridAR/0V6Hgjg
-         nzF7yizQgXAP4KsQFgGdsnBDtmqTiSZ0hSIxnQoYoBfcnjSNVooda5Gj8y+tRevG/fNp
-         TkhNg8K6XFunHPooijQ+prJ/Ap4P6OkWg9UwXqtOqsB3zj3zua8hpAmMMd8oTqreV7SJ
-         Ag0I0wjgCG5y6FE5qoieMbUxeBZSQf/lop8dO1kB5rOMboj1DG9rAVzoNw6X2Glxlynw
-         Hcnflx4LSomnoaSzJxLHNy4isxgBMpzkiblscnJmIz3FoHnWjcB8ZaUqsLdZgbE93UZO
-         BKsA==
+        bh=Opv90NJCBlcuQEz1QzSDBKYVUaHAW5E3zMKVsO3uHlI=;
+        b=DACtT/lXxOXNcYc+fSsxBtWgFhPFV8hY+Scu5UjG1TP0tUdNFARAq8wH3swhmOjtZb
+         2+ZWwPmLjQlGEDgrj4ux6D4gIfxrBm57HxFHE66wzfvRdw/67Os068V4z6tFNwmKHOc1
+         G2zppYV2SfcEX5fBD326oRq9xJBFVNkFyl6zj61neMq4ik+u+MxiIiiYqen8d9DBKvK0
+         BDxnlHrFEj5j2lbnaxbLYyoTUy2Q5PyvhEgXPvdhZbjSwPvVMSmdbQHf84MnD2IJ9rLH
+         Cton06xgB5gMUj0SXrolROaR01GvFIzLM/8KtWK9W2yPAxnsvR0WFwA7AIjGsgyFCw2M
+         cLZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400438; x=1798005238;
+        d=1e100.net; s=20260707; t=1797400443; x=1798005243;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gdWqcDKJ/NY3hMqR5seJnvcWqpNqbwlwSQAyE/VXbf4=;
-        b=jdiz5UiWYurhT9c0GkMO9j7EEYgZyvhn/KZk24jC6z2JYmWSm1K9Dz5sW0gF5IV+7z
-         kSM/GE2TG+ZEJoTdtylSO95ERY8sItboyTR8GWYUreyXAzvyLqdrKEnBYuP2dMSKCVrk
-         0tXboph24XOLERWTVW3EhPg+e6rQB/RkguaIQAULcv4KfS6599BBMu5PQ4gVCoFe82l2
-         BeM/S5OVS+D6NSsFc/2BKFykuvgb4AtObqgXN+Xv8yRRE3SB8RfhuXqc1l3GrZ5/Y2yK
-         ifWJrgcMuUSzvXTVawzEdvb/xYprg7jarJwODFEN2nWfDfGPHMeIyYxVCZ6bjHmYnr+A
-         +2fA==
-X-Forwarded-Encrypted: i=1; AL+hErHJ9TXmwurgGAoP/XKZmZNid0LZLKmxdGWEyRykWETnH9NgI8MY0BxWGXezZxxekGI921EdJSGS4ABLDU4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR0WCd+6bDfb2C7ozgj22KuO1yCSnA7W++jO/mfe/z0O9lHhCi
-	rd4xSMT3MPPr9YRGcym7sRnqyT1QuDIN8SDnPPZB2RCjlSBRJiaoTpkwZAqPxXJg5M2w4svwjAG
-	8Wp9bEifPfg==
-X-Received: from dlae25.prod.google.com ([2002:a05:701b:2319:b0:1b7:704d:af9f])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc44:10b0:1b6:aa23:a352
- with SMTP id a92af1059eb24-1b852b0cdedmr1815135c88.3.1797400437772; Tue, 15
- Dec 2026 21:53:57 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:04 -0800
+        bh=Opv90NJCBlcuQEz1QzSDBKYVUaHAW5E3zMKVsO3uHlI=;
+        b=de32e987SOBviLvGx9CLb9EvIVD2nSAbv5TdSOkZ4WW5gmRHCrFeN7Q5c5/ETVFrHO
+         1QotVIzYobUI8iOAGXvf+Y2ROpbRAsfWDrDgRFGbKlEkM2F+0z7OS1s0dIdmrCvHkSHX
+         kP3kVn/bA9zq+GpfseEOnQPCPrrkh6xY7hAYAGX662gZjnxhk7xLz4EEO6sJormc3WPk
+         B73a5YdSp7mpZhZd4HAbfGRMyXD3ca1wvHhikAfxZ/cXBcVIRo7D7ysfEWRDxwmpH+ed
+         RG072iUKJC2tN6cHWGMD8nRCE7tlslAzfFQ2cUjr9EM1NsEGeyHVFl8sdK267fBqjYsK
+         fjAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGXWtzFAXvEtXeTdkC3c0usXla6Z5dcwM8/Sf/GGCs3x5xH8oiY3v8gETcRwiLsZ264R0O61VypGEsPvXQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhRzPkX9xCR8sXedq6OrCXuVg4swl0qqbEuCK84Jq8yaliAj5p
+	rfU5361Mtw8aixrei8WdaLKyquBMG5RpQEv4coTyPoQutnJ8t9tSAAjz9/1rD9FkM7ZQp4xIEO5
+	5QGSiFElHDg==
+X-Received: from dysr24.prod.google.com ([2002:a05:693c:88d8:b0:387:516e:e611])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8185:b0:387:428e:611e
+ with SMTP id 5a478bee46e88-38a577bba9bmr1291908eec.23.1797400442166; Tue, 15
+ Dec 2026 21:54:02 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:06 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-16-irogers@google.com>
-Subject: [PATCH v14 15/24] perf symbol: Add symbols__shrink() and symbols__try_delete_unannotated()
+Message-ID: <20261216055313.281856-18-irogers@google.com>
+Subject: [PATCH v14 17/24] perf unwind-libdw: Refcount Dwfl_Module dso
+ userdata and synchronize invalidation
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -93,299 +94,437 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add non-blocking memory-reclamation helpers for struct symbols along
-with down_read_trylock() in util/rwsem and a batched non-blocking
-symbols__any_annotated() check in util/annotate:
-- symbols__shrink(): Uses down_write_trylock(&symbols->lock) to free the
-  secondary name-sorted index (symbols_by_name, rebuilt on demand by
-  dso__sort_by_name()) and trim excess over-allocated tail capacity in
-  symbols->symbols without touching live symbol entries or blocking on
-  contended locks.
-- symbols__try_is_empty(): Non-blocking check under
-  down_read_trylock(&symbols->lock) returning true only when cnt == 0
-  (conservatively false on contention).
-- symbols__try_delete_unannotated(): Uses down_write_trylock() and a
-  single non-blocking down_read_trylock(annotations_lock()) pass in
-  symbols__any_annotated() to verify none of the symbols are annotated,
-  runs an optional pre_delete callback (e.g. freeing inlines/srclines)
-  while holding symbols->lock, and deletes all symbols via
-  symbol__delete_unannotated() without re-acquiring annotations_lock().
-  Document the trylock and external-serialization contract in annotate.h
-  and symbol.h.
+During libdw DWARF unwinding, __report_module() stores a raw,
+un-refcounted struct dso * pointer in each Dwfl_Module's userdata on
+maps->libdw_addr_space_dwfl, which __find_debuginfo() later dereferences
+to lock dso__lock(dso). In addition, maps__libdw_addr_space_dwfl() was
+read and cleared outside maps__lock(maps), allowing concurrent map
+mutations or unwinding to double-free dwfl_ui_ti or use it while active,
+and maps__fixup_overlap_and_insert() never invalidated stale modules on
+overlapping ELF mappings.
 
+Fix these lifecycle and concurrency issues:
+- Guard maps->libdw_addr_space_dwfl and a generation counter under
+  maps__lock(maps): map mutations detach the cached Dwfl and bump the
+  generation before up_write(maps__lock(maps)), then free it via
+  libdw__free_dwfl() after unlocking.
+- In libdw__get_entries(), detach ownership of dwfl_ui_ti via
+  maps__take_libdw_addr_space_dwfl() for the duration of the unwind (and
+  remove the bogus static qualifier on local pointer ui and fix the
+  dwfl_begin() failure leak), re-attaching via
+  maps__put_libdw_addr_space_dwfl() only if no concurrent invalidation
+  or replacement occurred.
+- Invalidate maps->libdw_addr_space_dwfl in
+  maps__fixup_overlap_and_insert() and maps__merge_in() when an overlap
+  can stale a cached Dwfl_Module, skipping anonymous/pseudo mappings and
+  same-DSO same-base mprotect() VMA splits so the persistent Dwfl cache
+  is not thrashed.
+- Hold a dso__get() reference on Dwfl_Module userdata in
+  __report_module() and release all module references via
+  dwfl_getmodules() before dwfl_end() in libdw__free_dwfl().
+
+Fixes: 6b2658b3f36a ("perf unwind-libdw: Don't discard loaded ELF/DWARF after every unwind")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/annotate.c | 22 +++++++++
- tools/perf/util/annotate.h |  7 +++
- tools/perf/util/rwsem.c    | 10 ++++
- tools/perf/util/rwsem.h    |  1 +
- tools/perf/util/symbol.c   | 98 ++++++++++++++++++++++++++++++++++++--
- tools/perf/util/symbol.h   | 23 +++++++++
- 6 files changed, 156 insertions(+), 5 deletions(-)
+ tools/perf/util/maps.c         | 147 +++++++++++++++++++++++++++------
+ tools/perf/util/maps.h         |   4 +-
+ tools/perf/util/unwind-libdw.c |  39 +++++++--
+ tools/perf/util/unwind-libdw.h |   2 +-
+ 4 files changed, 153 insertions(+), 39 deletions(-)
 
-diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-index 60ce28971484..d25a34c78fbb 100644
---- a/tools/perf/util/annotate.c
-+++ b/tools/perf/util/annotate.c
-@@ -206,6 +206,28 @@ bool symbol__annotated(const struct symbol *sym)
- 	return found;
+diff --git a/tools/perf/util/maps.c b/tools/perf/util/maps.c
+index 770ce43a4ce3..90c8d805e148 100644
+--- a/tools/perf/util/maps.c
++++ b/tools/perf/util/maps.c
+@@ -12,6 +12,7 @@
+ #include "ui/ui.h"
+ #include "unwind.h"
+ #include "unwind-libdw.h"
++#include "vdso.h"
+ #include <internal/rc_check.h>
+ 
+ /*
+@@ -44,7 +45,8 @@ DECLARE_RC_STRUCT(maps) {
+ 	uint16_t	 e_machine;
+ #endif
+ #ifdef HAVE_LIBDW_SUPPORT
+-	void		*libdw_addr_space_dwfl;
++	void		*libdw_addr_space_dwfl __guarded_by(&lock);
++	unsigned int	 libdw_addr_space_dwfl_gen __guarded_by(&lock);
+ #endif
+ 	refcount_t	 refcnt;
+ 	/**
+@@ -238,14 +240,85 @@ void maps__set_e_machine(struct maps *maps, uint16_t e_machine)
+ }
+ #endif
+ #ifdef HAVE_LIBDW_SUPPORT
+-void *maps__libdw_addr_space_dwfl(const struct maps *maps)
++static void *__maps__detach_libdw_addr_space_dwfl(struct maps *maps)
++	__must_hold(maps__lock(maps))
+ {
+-	return RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl;
++	void *dwfl = RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl;
++
++	RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl = NULL;
++	RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl_gen++;
++	return dwfl;
  }
  
-+bool symbols__any_annotated(struct symbol *const *syms, size_t cnt)
+-void maps__set_libdw_addr_space_dwfl(struct maps *maps, void *dwfl)
++void *maps__take_libdw_addr_space_dwfl(struct maps *maps, unsigned int *gen)
 +{
-+	bool found = false;
++	void *dwfl;
 +
-+	if (!cnt || atomic_load_explicit(&nr_annotations, memory_order_acquire) == 0)
-+		return false;
-+
-+	if (!down_read_trylock(annotations_lock()))
-+		return true;
-+
-+	if (annotations) {
-+		for (size_t i = 0; i < cnt; i++) {
-+			if (syms[i] && hashmap__find(annotations, (long)syms[i], NULL)) {
-+				found = true;
-+				break;
-+			}
-+		}
-+	}
-+	up_read(annotations_lock());
-+	return found;
++	down_write(maps__lock(maps));
++	dwfl = RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl;
++	RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl = NULL;
++	*gen = RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl_gen;
++	up_write(maps__lock(maps));
++	return dwfl;
 +}
 +
- struct annotation *symbol__annotation(struct symbol *sym)
- {
- 	struct annotation *notes = NULL;
-diff --git a/tools/perf/util/annotate.h b/tools/perf/util/annotate.h
-index 5a0dbd3dbb15..c89dec43a0f9 100644
---- a/tools/perf/util/annotate.h
-+++ b/tools/perf/util/annotate.h
-@@ -455,6 +455,13 @@ struct sym_hist_entry *
- annotated_source__hist_entry(struct annotated_source *src, const struct evsel *evsel, u64 offset);
- 
- bool symbol__annotated(const struct symbol *sym);
++void *maps__put_libdw_addr_space_dwfl(struct maps *maps, void *dwfl, unsigned int gen)
++{
++	void *ret = dwfl;
++
++	if (!dwfl)
++		return NULL;
++
++	down_write(maps__lock(maps));
++	if (RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl_gen == gen &&
++	    RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl == NULL) {
++		RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl = dwfl;
++		ret = NULL;
++	}
++	up_write(maps__lock(maps));
++	return ret;
++}
++
 +/*
-+ * Non-blocking check for whether any symbol in @syms[0..cnt-1] has an entry in
-+ * the annotations hashmap. Uses down_read_trylock(annotations_lock()) and
-+ * conservatively returns true if the lock is contended. Callers must
-+ * externally serialize against concurrent symbol__annotation() calls on @syms.
++ * Return true if replacing/splitting @pos with @new could leave a stale
++ * Dwfl_Module in maps->libdw_addr_space_dwfl. Anonymous/pseudo mappings are
++ * never reported via dwfl_report_elf(), and an mprotect() VMA split of the
++ * same DSO at the same load base preserves the existing Dwfl_Module and its
++ * struct dso reference.
 + */
-+bool symbols__any_annotated(struct symbol *const *syms, size_t cnt);
- struct annotation *symbol__annotation(struct symbol *sym);
- void symbol__annotation_delete(struct symbol *sym);
++static bool map__overlap_invalidates_dwfl(const struct map *pos, const struct map *new)
++{
++	const struct dso *pos_dso = map__dso(pos);
++	const struct dso *new_dso = map__dso(new);
++	const char *name;
++
++	if (!pos_dso)
++		return false;
++	name = dso__long_name(pos_dso);
++	if (!name || (name[0] == '[' && !dso__is_vdso(pos_dso)) ||
++	    !strncmp(name, "//", 2))
++		return false;
++	if (RC_CHK_EQUAL(pos_dso, new_dso) &&
++	    strncmp(name, "/tmp/jitted-", 12) != 0 &&
++	    map__start(pos) - map__pgoff(pos) == map__start(new) - map__pgoff(new))
++		return false;
++	return true;
++}
++#else
++static void *__maps__detach_libdw_addr_space_dwfl(struct maps *maps __maybe_unused)
++	__must_hold(maps__lock(maps))
++{
++	return NULL;
++}
++
++static bool map__overlap_invalidates_dwfl(const struct map *pos __maybe_unused,
++					  const struct map *new __maybe_unused)
++{
++	return false;
++}
++
++static void libdw__free_dwfl(void *dwfl __maybe_unused)
+ {
+-	RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl = dwfl;
+ }
+ #endif
  
-diff --git a/tools/perf/util/rwsem.c b/tools/perf/util/rwsem.c
-index ee0af897d135..ae4b285896cc 100644
---- a/tools/perf/util/rwsem.c
-+++ b/tools/perf/util/rwsem.c
-@@ -37,6 +37,16 @@ int down_read(struct rw_semaphore *sem)
+@@ -262,6 +335,7 @@ static void maps__init(struct maps *maps, struct machine *machine)
+ #endif
+ #ifdef HAVE_LIBDW_SUPPORT
+ 	RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl = NULL;
++	RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl_gen = 0;
+ #endif
+ 	refcount_set(maps__refcnt(maps), 1);
+ 	RC_CHK_ACCESS(maps)->nr_maps = 0;
+@@ -286,7 +360,8 @@ static void maps__exit(struct maps *maps)
+ 	zfree(&maps_by_name);
+ 	unwind__finish_access(maps);
+ #ifdef HAVE_LIBDW_SUPPORT
+-	libdw__invalidate_dwfl(maps, maps__libdw_addr_space_dwfl(maps));
++	libdw__free_dwfl(RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl);
++	RC_CHK_ACCESS(maps)->libdw_addr_space_dwfl = NULL;
  #endif
  }
  
-+bool down_read_trylock(struct rw_semaphore *sem)
-+	__no_context_analysis
-+{
-+#if RWS_ERRORCHECK
-+	return mutex_trylock(&sem->mtx);
-+#else
-+	return perf_singlethreaded ? true : (pthread_rwlock_tryrdlock(&sem->lock) == 0);
-+#endif
-+}
-+
- int up_read(struct rw_semaphore *sem)
- 	__no_context_analysis
+@@ -616,13 +691,14 @@ static void __maps__remove(struct maps *maps, struct map *map)
+ 
+ void maps__remove(struct maps *maps, struct map *map)
  {
-diff --git a/tools/perf/util/rwsem.h b/tools/perf/util/rwsem.h
-index e8b9e2c1f3c8..27532238e4a3 100644
---- a/tools/perf/util/rwsem.h
-+++ b/tools/perf/util/rwsem.h
-@@ -23,6 +23,7 @@ int init_rwsem(struct rw_semaphore *sem);
- int exit_rwsem(struct rw_semaphore *sem);
- 
- int down_read(struct rw_semaphore *sem) __acquires_shared(sem);
-+bool down_read_trylock(struct rw_semaphore *sem) __cond_acquires_shared(true, sem);
- int up_read(struct rw_semaphore *sem) __releases_shared(sem);
- 
- int down_write(struct rw_semaphore *sem) __acquires(sem);
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index 54394a0a03a2..afe5248d6088 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -267,11 +267,13 @@ void symbols__init(struct symbols *symbols)
- 	symbols->allocated = 0;
++	void *dwfl;
++
+ 	down_write(maps__lock(maps));
+ 	__maps__remove(maps, map);
+ 	check_invariants(maps);
++	dwfl = __maps__detach_libdw_addr_space_dwfl(maps);
+ 	up_write(maps__lock(maps));
+-#ifdef HAVE_LIBDW_SUPPORT
+-	libdw__invalidate_dwfl(maps, maps__libdw_addr_space_dwfl(maps));
+-#endif
++	libdw__free_dwfl(dwfl);
  }
  
--static void symbols__delete_locked(struct symbols *symbols)
-+static void __symbol__delete(struct symbol *sym, bool delete_annotation);
-+
-+static void symbols__delete_locked(struct symbols *symbols, bool delete_annotations)
- 	__must_hold(&symbols->lock)
- {
- 	for (unsigned int i = 0; i < symbols->cnt; i++)
--		symbol__delete(symbols->symbols[i]);
-+		__symbol__delete(symbols->symbols[i], delete_annotations);
+ /**
+@@ -648,18 +724,19 @@ int maps__mutate_mapping(struct maps *maps, struct map *map,
+ 	int err = 0;
  
- 	zfree(&symbols->symbols);
- 	zfree(&symbols->symbols_by_name);
-@@ -284,7 +286,7 @@ static void symbols__delete_locked(struct symbols *symbols)
- void symbols__delete(struct symbols *symbols)
+ 	if (maps) {
++		void *dwfl;
++
+ 		down_write(maps__lock(maps));
+ 
+ 		err = mutate_cb(map, data);
+ 
+ 		RC_CHK_ACCESS(maps)->maps_by_address_sorted = false;
+ 		RC_CHK_ACCESS(maps)->maps_by_name_sorted = false;
++		dwfl = __maps__detach_libdw_addr_space_dwfl(maps);
+ 
+ 		up_write(maps__lock(maps));
+ 
+-#ifdef HAVE_LIBDW_SUPPORT
+-		libdw__invalidate_dwfl(maps, maps__libdw_addr_space_dwfl(maps));
+-#endif
++		libdw__free_dwfl(dwfl);
+ 	} else {
+ 		err = mutate_cb(map, data);
+ 	}
+@@ -755,6 +832,7 @@ int maps__load_maps(struct maps *maps)
+ void maps__remove_maps(struct maps *maps, bool (*cb)(struct map *map, void *data), void *data)
  {
- 	down_write(&symbols->lock);
--	symbols__delete_locked(symbols);
-+	symbols__delete_locked(symbols, /*delete_annotations=*/true);
- 	up_write(&symbols->lock);
+ 	struct map **maps_by_address;
++	void *dwfl = NULL;
+ 	bool removed = false;
+ 
+ 	down_write(maps__lock(maps));
+@@ -769,12 +847,10 @@ void maps__remove_maps(struct maps *maps, bool (*cb)(struct map *map, void *data
+ 		}
+ 	}
+ 	check_invariants(maps);
++	if (removed)
++		dwfl = __maps__detach_libdw_addr_space_dwfl(maps);
+ 	up_write(maps__lock(maps));
+-	if (removed) {
+-#ifdef HAVE_LIBDW_SUPPORT
+-		libdw__invalidate_dwfl(maps, maps__libdw_addr_space_dwfl(maps));
+-#endif
+-	}
++	libdw__free_dwfl(dwfl);
  }
  
-@@ -294,6 +296,81 @@ void symbols__exit(struct symbols *symbols)
- 	exit_rwsem(&symbols->lock);
+ struct symbol *maps__find_symbol(struct maps *maps, u64 addr, struct map **mapp)
+@@ -991,7 +1067,8 @@ static int __maps__insert_sorted(struct maps *maps, unsigned int first_after_ind
+  * Adds new to maps, if new overlaps existing entries then the existing maps are
+  * adjusted or removed so that new fits without overlapping any entries.
+  */
+-static int __maps__fixup_overlap_and_insert(struct maps *maps, struct map *new)
++static int __maps__fixup_overlap_and_insert(struct maps *maps, struct map *new,
++					    bool *overlapped)
+ 	__must_hold(maps__lock(maps))
+ {
+ 	int err = 0;
+@@ -1070,6 +1147,8 @@ static int __maps__fixup_overlap_and_insert(struct maps *maps, struct map *new)
+ 		 * necessary than an insert is needed. If the existing entry
+ 		 * entirely overlaps the existing entry it can just be removed.
+ 		 */
++		if (overlapped && map__overlap_invalidates_dwfl(pos, new))
++			*overlapped = true;
+ 		if (before) {
+ 			map__put(maps_by_address[i]);
+ 			maps_by_address[i] = before;
+@@ -1172,11 +1251,16 @@ static int __maps__fixup_overlap_and_insert(struct maps *maps, struct map *new)
+ 
+ int maps__fixup_overlap_and_insert(struct maps *maps, struct map *new)
+ {
++	bool overlapped = false;
++	void *dwfl = NULL;
+ 	int err;
+ 
+ 	down_write(maps__lock(maps));
+-	err =  __maps__fixup_overlap_and_insert(maps, new);
++	err = __maps__fixup_overlap_and_insert(maps, new, &overlapped);
++	if (overlapped)
++		dwfl = __maps__detach_libdw_addr_space_dwfl(maps);
+ 	up_write(maps__lock(maps));
++	libdw__free_dwfl(dwfl);
+ 	return err;
  }
  
-+bool symbols__try_delete_unannotated(struct symbols *symbols,
-+				     void (*pre_delete)(void *ctx), void *ctx)
-+{
-+	if (!down_write_trylock(&symbols->lock))
-+		return false;
+@@ -1513,15 +1597,24 @@ int maps__merge_in(struct maps *kmaps, struct map *new_map)
+ 	__maps__insert(kmaps, new_map);
+ 
+ 	/* Insert mappings after new_map, splitting new_map in the process. */
+-	for (unsigned int i = first_after_; i < kmaps__nr_maps; i++)
+-		__maps__fixup_overlap_and_insert(kmaps, kmaps_maps_by_address[i]);
++	{
++		bool overlapped = false;
++		void *dwfl = NULL;
 +
-+	if (symbols__any_annotated(symbols->symbols, symbols->cnt)) {
-+		up_write(&symbols->lock);
-+		return false;
++		for (unsigned int i = first_after_; i < kmaps__nr_maps; i++)
++			__maps__fixup_overlap_and_insert(kmaps, kmaps_maps_by_address[i],
++							 &overlapped);
+ 
+-	/* Copy the maps from merged into kmaps. */
+-	for (unsigned int i = 0; i < kmaps__nr_maps; i++)
+-		map__zput(kmaps_maps_by_address[i]);
++		/* Copy the maps from merged into kmaps. */
++		for (unsigned int i = 0; i < kmaps__nr_maps; i++)
++			map__zput(kmaps_maps_by_address[i]);
+ 
+-	free(kmaps_maps_by_address);
+-	check_invariants(kmaps);
+-	up_write(maps__lock(kmaps));
++		free(kmaps_maps_by_address);
++		check_invariants(kmaps);
++		if (overlapped)
++			dwfl = __maps__detach_libdw_addr_space_dwfl(kmaps);
++		up_write(maps__lock(kmaps));
++		libdw__free_dwfl(dwfl);
 +	}
-+
-+	if (pre_delete)
-+		pre_delete(ctx);
-+
-+	symbols__delete_locked(symbols, /*delete_annotations=*/false);
-+	up_write(&symbols->lock);
-+	return true;
-+}
-+
-+bool symbols__try_is_empty(struct symbols *symbols)
-+{
-+	bool empty;
-+
-+	if (!down_read_trylock(&symbols->lock))
-+		return false;
-+
-+	empty = symbols->cnt == 0;
-+	up_read(&symbols->lock);
-+	return empty;
-+}
-+
-+/*
-+ * Reclaim auxiliary memory from @symbols without blocking on @symbols->lock or
-+ * freeing live symbol entries (whose lifetimes are owned by the containing
-+ * struct dso):
-+ * - Free the secondary name-sorted index (@symbols_by_name), which is
-+ *   rebuilt on demand by dso__sort_by_name().
-+ * - Trim unused over-allocated tail capacity in @symbols->symbols.
-+ *
-+ * Returns the number of buffers reclaimed/shrunk.
-+ */
-+size_t symbols__shrink(struct symbols *symbols)
-+{
-+	size_t freed = 0;
-+
-+	if (!down_write_trylock(&symbols->lock))
-+		return 0;
-+
-+	if (symbols->symbols_by_name) {
-+		zfree(&symbols->symbols_by_name);
-+		freed++;
-+	}
-+
-+	if (symbols->cnt == 0) {
-+		if (symbols->allocated > 0) {
-+			zfree(&symbols->symbols);
-+			symbols->sorted_cnt = 0;
-+			symbols->sorted_tail_cnt = 0;
-+			symbols->allocated = 0;
-+			freed++;
-+		}
-+	} else if (symbols->cnt < symbols->allocated) {
-+		struct symbol **shrunk = realloc(symbols->symbols,
-+						 symbols->cnt * sizeof(struct symbol *));
-+		if (shrunk) {
-+			symbols->symbols = shrunk;
-+			symbols->allocated = symbols->cnt;
-+			freed++;
-+		}
-+	}
-+
-+	up_write(&symbols->lock);
-+	return freed;
-+}
-+
- /*
-  * Order symbols by start address only, preserving insertion order among
-  * symbols sharing the same start address (matching the previous rbtree
-@@ -755,17 +832,28 @@ void symbol__set_unknown_name(struct symbol *sym)
- 	symbol__set_loaded_name(sym, (char *)unknown_name);
+ 	return 0;
+ }
+diff --git a/tools/perf/util/maps.h b/tools/perf/util/maps.h
+index 4e6eff244125..82b053b51a83 100644
+--- a/tools/perf/util/maps.h
++++ b/tools/perf/util/maps.h
+@@ -53,8 +53,8 @@ uint16_t maps__e_machine(const struct maps *maps);
+ void maps__set_e_machine(struct maps *maps, uint16_t e_machine);
+ #endif
+ #ifdef HAVE_LIBDW_SUPPORT
+-void *maps__libdw_addr_space_dwfl(const struct maps *maps);
+-void maps__set_libdw_addr_space_dwfl(struct maps *maps, void *dwfl);
++void *maps__take_libdw_addr_space_dwfl(struct maps *maps, unsigned int *gen);
++void *maps__put_libdw_addr_space_dwfl(struct maps *maps, void *dwfl, unsigned int gen);
+ #endif
+ 
+ size_t maps__fprintf(struct maps *maps, FILE *fp);
+diff --git a/tools/perf/util/unwind-libdw.c b/tools/perf/util/unwind-libdw.c
+index d49901b1571e..5a6f479666e1 100644
+--- a/tools/perf/util/unwind-libdw.c
++++ b/tools/perf/util/unwind-libdw.c
+@@ -52,7 +52,17 @@ static int __find_debuginfo(Dwfl_Module *mod __maybe_unused, void **userdata,
+ 	return -1;
  }
  
--void symbol__delete(struct symbol *sym)
-+static void __symbol__delete(struct symbol *sym, bool delete_annotation)
+-void libdw__invalidate_dwfl(struct maps *maps, void *arg)
++static int put_module_dso(Dwfl_Module *mod __maybe_unused, void **userdata,
++			  const char *name __maybe_unused,
++			  Dwarf_Addr start __maybe_unused,
++			  void *arg __maybe_unused)
++{
++	dso__put(*userdata);
++	*userdata = NULL;
++	return DWARF_CB_OK;
++}
++
++void libdw__free_dwfl(void *arg)
  {
- 	if (!sym)
+ 	struct dwfl_ui_thread_info *dwfl_ui_ti = arg;
+ 
+@@ -60,7 +70,7 @@ void libdw__invalidate_dwfl(struct maps *maps, void *arg)
  		return;
- 	if (atomic_load_explicit(&sym->flags, memory_order_relaxed) &
- 	    SYMBOL_FLAG_NAME_ALLOCATED)
- 		free(sym->name);
--	symbol__annotation_delete(sym);
-+	if (delete_annotation)
-+		symbol__annotation_delete(sym);
- 	free(sym);
- }
  
-+void symbol__delete(struct symbol *sym)
-+{
-+	__symbol__delete(sym, /*delete_annotation=*/true);
-+}
-+
-+void symbol__delete_unannotated(struct symbol *sym)
-+{
-+	__symbol__delete(sym, /*delete_annotation=*/false);
-+}
-+
- void symbol__set_ignore(struct symbol *sym, bool ignore)
- {
- 	if (ignore)
-diff --git a/tools/perf/util/symbol.h b/tools/perf/util/symbol.h
-index 209acb5fe314..dfed7ae58787 100644
---- a/tools/perf/util/symbol.h
-+++ b/tools/perf/util/symbol.h
-@@ -163,9 +163,32 @@ struct symbols {
+ 	assert(dwfl_ui_ti->ui == NULL);
+-	maps__set_libdw_addr_space_dwfl(maps, NULL);
++	dwfl_getmodules(dwfl_ui_ti->dwfl, put_module_dso, NULL, 0);
+ 	dwfl_end(dwfl_ui_ti->dwfl);
+ 	free(dwfl_ui_ti);
+ }
+@@ -131,9 +141,14 @@ static int __report_module(struct addr_location *al, u64 ip,
+ 
+ 	if (mod) {
+ 		void **userdatap;
++		struct dso *old_dso;
+ 
+ 		dwfl_module_info(mod, &userdatap, NULL, NULL, NULL, NULL, NULL, NULL);
+-		*userdatap = dso;
++		old_dso = *userdatap;
++		if (!RC_CHK_EQUAL(old_dso, dso)) {
++			dso__put(old_dso);
++			*userdatap = dso__get(dso);
++		}
+ 	}
+ 
+ 	return mod && dwfl_addrmodule(ui->dwfl, ip) == mod ? 0 : -1;
+@@ -404,7 +419,8 @@ int libdw__get_entries(unwind_entry_cb_t cb, void *arg,
+ 	uint32_t e_flags = 0;
+ 	uint16_t e_machine = thread__e_machine(thread, machine, &e_flags);
+ 	struct dwfl_ui_thread_info *dwfl_ui_ti;
+-	static struct unwind_info *ui;
++	struct unwind_info *ui;
++	unsigned int dwfl_gen = 0;
+ 	Dwfl *dwfl;
+ 	Dwarf_Word ip;
+ 	int err = -EINVAL, i, entries;
+@@ -428,7 +444,7 @@ int libdw__get_entries(unwind_entry_cb_t cb, void *arg,
+ 		.best_effort    = best_effort
+ 	};
+ 
+-	dwfl_ui_ti = maps__libdw_addr_space_dwfl(maps);
++	dwfl_ui_ti = maps__take_libdw_addr_space_dwfl(maps, &dwfl_gen);
+ 	if (dwfl_ui_ti) {
+ 		dwfl = dwfl_ui_ti->dwfl;
+ 	} else {
+@@ -439,15 +455,16 @@ int libdw__get_entries(unwind_entry_cb_t cb, void *arg,
+ 		}
+ 
+ 		dwfl = dwfl_begin(&offline_callbacks);
+-		if (!dwfl)
++		if (!dwfl) {
++			free(dwfl_ui_ti);
++			dwfl_ui_ti = NULL;
+ 			goto out;
++		}
+ 
+ 		dwfl_ui_ti->dwfl = dwfl;
+-		maps__set_libdw_addr_space_dwfl(maps, dwfl_ui_ti);
+ 	}
+ 	assert(dwfl_ui_ti->ui == NULL);
+ 	assert(dwfl_ui_ti->dwfl == dwfl);
+-	assert(dwfl_ui_ti == maps__libdw_addr_space_dwfl(maps));
+ 	dwfl_ui_ti->ui = ui;
+ 	ui->dwfl = dwfl;
+ 
+@@ -488,7 +505,11 @@ int libdw__get_entries(unwind_entry_cb_t cb, void *arg,
+ 	for (i = 0; i < ui->idx; i++)
+ 		map_symbol__exit(&ui->entries[i].ms);
+ 
+-	dwfl_ui_ti->ui = NULL;
++	if (dwfl_ui_ti) {
++		dwfl_ui_ti->ui = NULL;
++		dwfl_ui_ti = maps__put_libdw_addr_space_dwfl(maps, dwfl_ui_ti, dwfl_gen);
++		libdw__free_dwfl(dwfl_ui_ti);
++	}
+ 	entries = (int)ui->idx;
+ 	free(ui);
+ 	/*
+diff --git a/tools/perf/util/unwind-libdw.h b/tools/perf/util/unwind-libdw.h
+index 6423bf5a2492..05c1de9450d5 100644
+--- a/tools/perf/util/unwind-libdw.h
++++ b/tools/perf/util/unwind-libdw.h
+@@ -26,7 +26,7 @@ struct unwind_info {
+ 	struct unwind_entry	entries[];
  };
  
- void symbol__delete(struct symbol *sym);
-+void symbol__delete_unannotated(struct symbol *sym);
- void symbols__init(struct symbols *symbols);
- void symbols__exit(struct symbols *symbols);
- void symbols__delete(struct symbols *symbols);
-+/*
-+ * Delete all symbols under @symbols->lock (without blocking if contended) when
-+ * none have entries in the annotations hashmap.
-+ *
-+ * Locking & lifetime:
-+ * - Callers must externally guarantee that no borrowed struct symbol pointers
-+ *   or concurrent symbol__annotation() calls exist (for example, the owning
-+ *   struct dso has refcnt == 1 under write-locked dsos->lock).
-+ * - @pre_delete(@ctx), if non-NULL, runs while @symbols->lock is write-held
-+ *   and must not re-enter symbols__* helpers or acquire dso__lock() (which
-+ *   would invert dso__named_symbols()'s lock order).
-+ * - If @symbols->cnt == 0, @pre_delete(@ctx) still runs and true is returned.
-+ */
-+bool symbols__try_delete_unannotated(struct symbols *symbols,
-+				     void (*pre_delete)(void *ctx), void *ctx);
-+/*
-+ * Non-blocking check for whether @symbols has zero entries. Uses
-+ * down_read_trylock(&symbols->lock) and conservatively returns false if the
-+ * lock is contended.
-+ */
-+bool symbols__try_is_empty(struct symbols *symbols);
-+size_t symbols__shrink(struct symbols *symbols);
- void symbols__sort_read_lock(struct symbols *symbols) __acquires_shared(&symbols->lock);
+-void libdw__invalidate_dwfl(struct maps *maps, void *dwfl);
++void libdw__free_dwfl(void *dwfl);
+ #endif
  
- /* Pairs with the release in symbol__set_loaded_name(). */
+ #endif /* __PERF_UNWIND_LIBDW_H */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
