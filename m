@@ -1,61 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412240;
-	b=1xbgPi3X/FaV/ed2hQE3lEXLNLs9tyIqzGY1cqWLn5h5oXBQHdrY8q/u+qnFKO2JRXbc
-	 aWxTY1UJV+GOAtugLvsYkM59f52ijiaEJugl0b3zeZOZbxJx1fwbuDmhO4iyTWYaRwpZH
-	 PddQpnb1PioPGFPa+45Znatq4uqZmHRWN2jYwV6nWXRVeYOhcy3qzkvrWjwQlBQ2BX+RG
-	 tKwVhUNgamnF7mi3WqzmNc9snHnFDJJRFa0oQhj5mAQpymVLJ2qYd6Zko9EZtS94ao/zk
-	 yPHSa7Y+QPpBUariAfNn98sdaO6gUOhGkABTcPfMuP0mDiT7DG54ZBH0R5XpRq5F/vA==
+	t=1797412299;
+	b=3A++L85y5hVwiGp7RCRuuCsh8DrK2EFjMqfxxgMuFkGziCQ7Yhci+5Z01iaII8JK6RpI
+	 aiokYS2VuwtI7DavDmbpP3avdogPnA7jYdV70ZhehAsTppMhfbsE29IEHT66YkXZ8sw/O
+	 fmYYp9ofJgQ863NzyJUjf10qJtk////OjziPRGPP5Jq9WXrGivklGC38NVRd/MPzrKA0+
+	 FS1spmvezNOl1JuT7Gk91ePHNWxzwiY/PuFk03k4bpkcu1mIKEsKxJxLaioJI2nIYAOWt
+	 5jM46j0f8YgmMwVeOXiW2mETV32OQhWmZK0eVGbSxZHdVXlSSuAoaKlcs3UCnuYZMew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412240;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ni+VAT7uJb4ceKtIiyNQjYorid6uy/M3GiXk1HVsxsY=;
-	b=P/NqEzBjwpMbngxjtvqe1egTT3qCblaovh7iSY86pc6+uSrmQTfFGpAsyf3127Uq8tNr
-	 +P5icuhfHiuSLxSHHd8/7fpUYhd0haxnAh/shiHcORtoiDvqofbr1hmEgg45yNMJRPbjW
-	 ksxaKN04i1ayGrjlBKMkNPg8NUC3qBn8fceCfWCBd4lTruzYBLLNWbZ2Do6df05gO4W7o
-	 Cb4OHZcguuIhTX0dT1/ImdN71lJAQwDrPiuYf7xlmGZPl5yxGJNf5Y8bMuNv/ARBVzfMm
-	 TwJK50J7Au5KVcUl95yPdfI3wc0+ZButRBMFR1UNavfgVHZmoYrwLPwJIvapLKn4+ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412299;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=iIXADxsFQMesCzdnMOkg19M+IESPYudB3KalMTmpiM4=;
+	b=seZtN+awNPlLE0uL6pj1NcvUdQkngNQvPG0ys0r5sz243MtOjusLSMceAEFSGSw4EZ8p
+	 8kfeDCMpcYjUSn4xJPf4UXvo7k72m844CScJpXYwUz12N1J6aWFIG7rQTqzlc7joxyizt
+	 NxMmwFwxG30uf6UvobZatIODZJPUf03badxysOoZT0z1MREiEdjamqYWEGNpag8PLylXp
+	 gV3C6aM+rCXVTiQz/zvcwLvmJjt79P9ApiI+TAPEn7xWwhSGKsthN0Xmy7xljyOz4yFY1
+	 jzTeP+yyQLOGfXNwSX5ozZVUyudn/J1kteg+OQ9DVctPmQhkjPhk9cZHcq0Td4P+FsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i4bL/5/V";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMnOkenx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A41606A31F;
-	Wed, 16 Dec 2026 09:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA03E606A31F;
+	Wed, 16 Dec 2026 09:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4bL/5/V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18BB1F01562;
-	Wed, 16 Dec 2026 09:10:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMnOkenx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECF821F00936;
+	Wed, 16 Dec 2026 09:11:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412240;
-	bh=ni+VAT7uJb4ceKtIiyNQjYorid6uy/M3GiXk1HVsxsY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=i4bL/5/Vco0w/qaxzZQSL9gSSiv3diGCr0tcEivgwqfLUy1UgZdNK/RPBeoay62hf
-	 QuJrQFIK7v3BBO5/Vlvhr/QTTKHyr1q1a60kxFoXppoK0/H3QR1snt3S1AVaFK0Hl5
-	 qYcCUuD50wc0mAr8iiK9TU08uMSboi53woPpdqvPzmgRVB1PfagX5j8Zir2M/5lE6m
-	 1FGE257VLvCSPeIvaEgXxKOwVglIAJj+h7d2M/JZXhkr5Oa9SlgrCbVabn8r/t2T/U
-	 zgOoRiIye6hiRRDCSZUOZmZY+ys4RZg9xdf6FHaaTpRxuG9JMurPCCuGZOQcvIa6VM
-	 4TtHbgaADB/6w==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Chrispine Tinega <dev@chrispinetinega.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Jerome Neanne <jerome.neanne@baylibre.com>, 
- Markus Schneider-Pargmann <msp@baylibre.com>, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-omap@vger.kernel.org, mfd@lists.linux.dev
-In-Reply-To: <20261202172935.1641341-1-dev@chrispinetinega.com>
-References: <20261202172935.1641341-1-dev@chrispinetinega.com>
-Subject: Re: [PATCH v3 0/3] mfd: tps65219: Let a board run past the warm
- threshold
-Message-Id: <179741223509.26170.13572987733379177074.b4-ty@b4>
-Date: Wed, 16 Dec 2026 09:10:35 +0000
+	s=k20260515; t=1797412299;
+	bh=iIXADxsFQMesCzdnMOkg19M+IESPYudB3KalMTmpiM4=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=IMnOkenxHbsMUczo/RyQBUHKKle5D3uZlfwIK+OyPJ5vTHpDcTqDqkwFjB0kV3GJU
+	 jDmotzSuj3fxq4zHTzPQ4EKEQ0uueV3lJlkgHeMNdM+AHhaW8ibZoVfd5Hdp2wH/I/
+	 /XG7/3gPUK3mM2S4Bt7It8yjR0HgKFzjUtQKFXKZtNbHzWLFijXMcCO1H5QMpCc0TB
+	 zlaOHEat4tS5qeeYSYBGZgDoejlUaYQKXKQa1KO3N6DSqxo/LLAt18rBe4giTDJKsO
+	 16IPFOcGove0ejC1+DtyEUUgKl2Mt2t2Sx41ucuUL43mv0XOSaggWSGXiO9L6xaV4u
+	 rB5M/v4OOLhJA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,28 +50,55 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 2/3] dt-bindings: power: brcm,bcm-pmb: Add BCM47622
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, linux-pm@vger.kernel.org, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
+ William Zhang <william.zhang@broadcom.com>, 
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261215223856.177803-3-wafgo01@gmail.com>
+References: <20261215223856.177803-1-wafgo01@gmail.com>
+ <20261215223856.177803-3-wafgo01@gmail.com>
+Date: Wed, 16 Dec 2026 10:11:36 +0100
+Message-Id: <179741229644.18224.2793119029176274983.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Wed, 02 Dec 2026 20:29:32 +0300, Chrispine Tinega wrote:
-> The TPS65219 has four die temperature sensors, each with a warm and a
-> hot threshold. With a sensor's warm warning unmasked, the PMIC sequences
-> all its outputs down at the warm threshold, 110 to 130 C. With all four
-> masked, it only reports the warning and powers off at the hot threshold,
-> 130 to 150 C. The masks come from NVM, so a board that wants the second
-> behaviour has to set them on every boot.
-> 
-> [...]
+On 2026-12-15 23:38 +0100, Wadim Mueller wrote:
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: brcm,bcm47622-pmb
+> +    then:
+> +      properties:
+> +        big-endian: false
+> +
+>  additionalProperties: false
+>  
+>  examples:
+> diff --git a/include/dt-bindings/soc/bcm-pmb.h b/include/dt-bindings/soc/bcm-pmb.h
+> index 385884468007..dc21b84f89bf 100644
+> --- a/include/dt-bindings/soc/bcm-pmb.h
+> +++ b/include/dt-bindings/soc/bcm-pmb.h
+> @@ -8,5 +8,7 @@
+>  #define BCM_PMB_PCIE2				0x03
+>  #define BCM_PMB_HOST_USB			0x04
+>  #define BCM_PMB_SATA				0x05
+> +#define BCM_PMB_WLAN0				0x06
+> +#define BCM_PMB_WLAN1				0x07
 
-Applied, thanks!
+You should rather have different header, matching compatible or explain
+in commit msg why existing devices get WLAN0/1.
 
-[1/3] mfd: tps65219: Correct the MASK_EFFECT field of MASK_CONFIG
-      https://git.kernel.org/lee/mfd/c/18a596c2836b
-[2/3] regulator: dt-bindings: ti,tps65219: Add ti,no-warm-shutdown
-      https://git.kernel.org/lee/mfd/c/8b817562fe08
-[3/3] mfd: tps65219: Keep running past the warm threshold when asked
-      https://git.kernel.org/lee/mfd/c/c0cd946d91be
+Best regards,
+Krzysztof
 
---
-Lee Jones [李琼斯]
-
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
