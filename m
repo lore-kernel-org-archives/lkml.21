@@ -1,73 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464192;
-	b=MMAlieW2wrV15yHwDCRFRGlZJ+T0lV/pn8H7hR8BsVfWtRTRy4BkM+9wY32X4lJJ7hBS
-	 NzRv+ybYHmBUA2GWf8NvdvPN+ysmnmUhsXY29b4tZqtLoPMH1bcSs3KnW3KY03frivdqc
-	 H6IyC4MerLMP1u8jpXHp+CRIuerKoWG58wCXw3I3QgQVDgvcQfS37zBWx6uJu3l1oqo8w
-	 LgMaBEBU0IXy+Oe9/SxMX+EgTfhRHhHzL24O8Zjg2rDIX0oodCmCQGa6+do/BOG7WIV4N
-	 11JUoPWv57VuzFEKj7IE5sXyh9c2FCLRS3cViuQuLpoe8PzPEjPi0K3LF/kImZ6+VyQ==
+	t=1797464340;
+	b=OBrhz6ieP29/Z8QkxNxIsPT7JhpslPlFkLa4OJuizSP/bqP8a2IQ5Rb1sYK/M7X+BVLp
+	 Gct+VXPVyUPW6RmHRQ2P1TqRk5HYXKKEJL8MT20vIQJtDI0ZyLBfnf4NVyLqrg6EJ9K3F
+	 awqcF/Fx7KG346dFtRHGll1SzDZ1dnOV0Nmu3qfEZNO3l44jBAXWQGfeteEm579mqncX3
+	 gH7SEPRoACWVYF6yRV7yt6z8mhcL8mbBmTp/vCiE976/dgVjyEstXWiLB69WR0O2F5r8s
+	 /wNGN/e2w6whNek7VHfOvD5fvGUiPqt/NX9lKX+eI2rxKUDvRVOKtu0YIdU9ID6AOcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464192;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=WBbGr1yru81z7wVoMqEEqlyxiV55IsR0fScBehabU+k=;
-	b=5ISGKQQdhTu/y5RNJHKP911+LmoWT6f+ONq45kbYqetpJlsurGJYFuUI76lkEN/vClyJ
-	 lhKLtJIaNWf3hDBW44biO7CO6365cRebSaKMzugQ6WDXqH+CqtP8rocpOGy/0CWsGXwlB
-	 dChMG5EPwWbO7auAWmKdvC2g8FD8JOVXys3a+IKbWA5gY9SwgOHTzrGMnP67eRjzlHSRL
-	 0bbdlYULjL2x6FD8ZTF7qAB3vT+KXMn/vaEyFsbJ0FTpJHug1V3G7SBh8gSU23UMX+55Z
-	 VXW8B+Y7XUkcd53qmOWrUKSwA17cji011/x5b4/a/BThWmntCrsHxShCNcMP4px57VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464340;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WwnPNqMnxMTMgZzHWJ8jbwgdVry3q/L37a1S9deDKs4=;
+	b=TAYPuyhCSSj3ZzdgOdUHkOGXLK28hExvBYVBaUf0dwuBLBuyxdxA/iV7p8HNiS042mVT
+	 wKBztaSla7YvyTl+k2veAGo+10lpDPD0E1Q7LpoYdUCFtC9EQFqBBulbw82MnklhLjBNI
+	 vJ5V2qw7f07AlAFH1/akKCVpLUKYspZMfno+NJqXgBVQyKTlH9Le47F1rnODWksQLXNF4
+	 IQkpCIfHvAGeoTDE/T6k3lSYXANdShl3StMd346UcqO9nE9Cn1tOgXIPRHOtZgjJ8i7LH
+	 g7cqwopZhF95XqY0rdqvrKIkm+3ZKSM7irbRd3AQaIqRm+SrEl5uapPbVcsMe90vLWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbgjjRcU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3usArrZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BAE606A31D;
-	Wed, 16 Dec 2026 23:36:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BC2606A31D;
+	Wed, 16 Dec 2026 23:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbgjjRcU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AFE71F01562;
-	Wed, 16 Dec 2026 23:36:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3usArrZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A7A1F01562;
+	Wed, 16 Dec 2026 23:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797464191;
-	bh=WBbGr1yru81z7wVoMqEEqlyxiV55IsR0fScBehabU+k=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=DbgjjRcUTbVNlFy6RVAdhPD43b9u0Zufrdf6gqe6LJ3cwlU9zVOQX3KBaJVHNqcLa
-	 RsfDidOf2FbdXzsDEyb9d0l9JQqYnK8GvtPDUZnjywsDTkS9KMoEyl/T+Qy6QZ4JWE
-	 LZWrB5jrblOeHFTRDOJ3nQPrB8R0SFac+csHR1soUByBIfCioLs0yCxC4hfTFh8xVZ
-	 pWwhGM8hkJpE2GlBTxAioUk2ZIGKGUBmjIVaT0nbUgo+XRqODyih5pByK9GTFTnKAE
-	 nRdeFZIhWSDqL9JcmnTVe4BfCKamkAYNsPzDojm1WzWCz5PVmyv1q9y/tAcYVtQfd6
-	 gdoI9YhD3QLlg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 82B29F40066;
-	Wed, 16 Dec 2026 18:36:30 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 18:36:30 -0500
-X-ME-Sender: <xms:fiAja-QxR2ZFlDJs_Chw8b1-tkr5rkA5BiLlXkGekeWHWEWsOvPDTg>
-    <xme:fiAja-np4RQ21bCChN7Pf3fA8Je7WyMCs_mpZCF4EAE4HfX3nEP9YowpCSP-nYVnu
-    spG3Cn9ylwBWIfASjvjOhSBJVuCYNJvBAQXmriiMCvbEHzWYADkGBo>
-X-ME-Proxy-Cause: dmFkZTEnTYXAqRCgwmnPKG42QHS3/zBdxJAykblsRXJiwHcFGWSFPA1wV+17vxyWwn3bo+
-    xFXvsmg+nlJWnKQvz+CQyXqxPqLTSg4/Z3HkjMMEFjWJA9sK8PLZCYoaraC/gbutBG+NBl
-    gXk6gfh8Y1vt6zkohrNZ3ot5vf54fA7io2DgH8DQ03sb4ZwD6OO3ML7+Gky5gpVaJyq7D5
-    P0EJj1VBGzh9VHim+47LNzYVTdRmGVfEV/B9ba+mlDcUELX/ccSytt1sw7Lc4Un+i0M2Qt
-    4tRyQ4QimQ1ukS5G76tYYFvMCyWkZM0Lcsspjtms8RE6DzW1HE0EBmNAMeXe3Zrqk3fGcR
-    PHujhCWbRBLOTvCa6HnQsXO+Ankovcd+4ATgwrIxb1FMzJGseIFao1T5WQMzJ9F9vjpEOX
-    Cs/dkn66vMkH+GtWSC/Sh56dOaDa1EX1LZiF1puPDBAP93qoXiNq4Vm69xz2WGUPw9NJIA
-    gUmrWk3c/+Qrq19qgKNIa5vlHJxw/cS+GXddWygoy60NgGpyl5vfE297NffhZ3o1x1t//S
-    36TS+yukPrWz6U8lkKvjSu70I33wwxVUf2YmCtl5zQwRv/TKiiHZy/tObV0u3vGkzQN0wq
-    cTgmFdK8ldCVSULBWj5HTcOSIn7NuGkFopgTv9ywkJiBDmOrBqGmprpfGzBA
-X-ME-Proxy: <xmx:fiAja7z5dMoufM_iDTAM3jt-dx-P2-BA1_frvBo6n8HsiaCwjyp8lw>
-    <xmx:fiAja_0jSQX8TPiVP53Lts4T9H-iU_qxy32HD4USZTnI4Bmy22F_HQ>
-    <xmx:fiAja5zZW_1vEOilXRgouOT8dZWBjsNejQwKxHAhYpJHUVh4MLDG4Q>
-    <xmx:fiAja8XQ4nkJDgvse3PZu-TrxsNq3rswO4MrVlCEgy6RV7Kxknnf6w>
-    <xmx:fiAja9-53VSVaex_WkkdVWew-zyn6JF4acAPeihBJaZqnCmkcRFwSDeB>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 59001780070; Wed, 16 Dec 2026 18:36:30 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797464340;
+	bh=WwnPNqMnxMTMgZzHWJ8jbwgdVry3q/L37a1S9deDKs4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=E3usArrZb/eCF3YC6SELHe6gXQHyJMzP1Ux/q3KMtC+sD6+EHN8EUwCThjA8v3/XR
+	 YuOaAQl+JIjTbBHQdq0+5qMFWYpZEAPQyhlOmYsnbv8oLAk2LxBzKrmCBbz1MOMOpg
+	 Zq8ZyAClkqsuZVINXETUf7QBbILxSOspPibIRGafGGw6F0Ds0u7Sh592i7RCidyCwk
+	 X1f02Ih8gbhxT3ivFy8H2D6x82H5vNR+ineigBd4/VjRu+QmQrxLNmcQus+9X3jDm8
+	 Sv2jLHg/u55N0t32Cabmz+RrQ7BNSj2mzVJjV3si9LgNZ7eM+EZ87fMc6VfTYDFoZ9
+	 8iv5QoxgEjH3A==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Wenwen Fu <wenwfu@qti.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Johan Hovold <johan@kernel.org>,
+	Peter Ujfalusi <peter.ujfalusi@ti.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] driver core: Don't advance the trigger count on deferred probe retries
+Date: Thu, 17 Dec 2026 00:38:51 +0100
+Message-ID: <20261216233851.3863908-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211021123.476483-1-wenwfu@qti.qualcomm.com>
+References: <20261211021123.476483-1-wenwfu@qti.qualcomm.com>
+X-Patch-Reply: applied
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,56 +66,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AJ2qrmju4uOZ
-Date: Wed, 16 Dec 2026 18:36:10 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <f1d99e28-f5aa-469b-ab95-7e69e41dc3e0@slotpi15m67>
-In-Reply-To: <20261216-delegts-wt-v1-6-8651807cda2b@kernel.org>
-References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
- <20261216-delegts-wt-v1-6-8651807cda2b@kernel.org>
-Subject: Re: [PATCH 6/7] nfsd: count a timestamp delegation the holder wrote through as
- modified
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026, Jeff Layton wrote:
+On Fri, 11 Dec 2026 10:07:39 +0800, Wenwen Fu wrote:
+> [PATCH v2] driver core: Don't advance the trigger count on deferred probe retries
 
-A couple of items that seem necessary to address before you might fold
-6/7 into patch 3/7:
+Applied, thanks!
 
+  Branch: driver-core-testing
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-> @@ -1691,13 +1705,18 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
-[ ... ]
-> +	/* The CLONE changed the destination's data, as a WRITE does */
-> +	if (!host_err && dst_stid)
-> +		nfsd4_file_mark_deleg_written(dst_stid->sc_file);
+[1/1] driver core: Don't advance the trigger count on deferred probe retries
+      commit: e5e68000caf7
 
-Sashiko reports that when the holder has not set a delegated mtime,
-nfsd4_finalize_deleg_timestamps() now overwrites the times that CLONE and
-COPY already stamped via nfsd_update_cmtime_attr(). Maybe CLONE and COPY
-could set ncf_file_modified instead of dl_written?
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
 
-
-> @@ -2758,6 +2790,12 @@ nfsd4_fallocate(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
-[ ... ]
-> +	if (stid) {
-> +		/* ALLOCATE and DEALLOCATE changed the file, as a WRITE does */
-> +		if (status == nfs_ok)
-> +			nfsd4_file_mark_deleg_written(stid->sc_file);
-> +		nfs4_put_stid(stid);
-> +	}
-
-Sashiko also reports that if the delegation is unhashed after
-vfs_fallocate() changes the file but before this mark, dl_written stays
-false and NFSD never updates mtime and ctime. Claude noticed that the mark
-is also skipped when commit_metadata() fails after a successful
-vfs_fallocate(), or when a failed CLONE has already remapped some extents.
-
-
--- 
-Chuck Lever
+The patch is in the driver-core-testing branch and will be promoted to
+driver-core-next after validation.
