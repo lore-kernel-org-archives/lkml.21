@@ -1,67 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.208.142.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406282;
-	b=07DQEOcuToMGlUQtPsqqh7oW9ajEV5ysWUboqWoGW9etoA1hXJplud8oCU98h/60nNri
-	 kMSMKnV2Dnf1sc/0v1tt+1UMkwpimHwyaORrONCvgP82qQOY7T81DBiR2bP5Nu3f75GVT
-	 RdfJ3C/tFuSSdHIsP+YYqTLNc74blOafWmftSY5bz1cFa/JeMs9EjrDDedcnRND+5g7Eu
-	 PacSxzaVN75128c78JfQGMx8MM4ktFZm5+2iT+M/GrQc3aMmlpO7XBhguh1H5OWRHzPTv
-	 FIoq/S58zNL3mdkzkv1xDshtKD1jpiSJymJxUBiCLKDu7V+ceyXHJaUMEmvpmTFLhjw==
+	t=1797406297;
+	b=sDbrf1KBcsfAQIAkFco8TMByqkYt+308+6B+OqeCsmKvDmNjJmYX1pRaxWd2uMNoAXef
+	 sSEe/hIEbmstYywcGO4RvtL1jEV77Ykj01Dv8x56mdfAh8Yl3EjuyBBDCgHh2t0jpMOM1
+	 fNUDLh3H+V7kmkfJakUVaPPeHuMHwSmzxvQsjRwQn7Mxeft3IWbeOvCK92cMDQrNiWdSS
+	 bDVgczGn8EuFLSMtRFqxw33oiAWWYhudFIirN4wFxGqTlXuZE+cjZyNl5/m8wJBYHAmaJ
+	 j5b9WkYjTyx36RJEusxRoWXolxM+f0JsfYqNRDSFV0f9OJ48d36BJaghK+lNBttLnOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406282;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=0naieq1/jLfG+ShB0lPrvhduto+h88xRiftPSM8MKGM=;
-	b=QLl5eY0zIUjsDDUlm11v0/6FQ1Tskj3DiR+ccscrBfwryEOh/ulTDRNMEdXHu5AjYuiv
-	 qMVRqtkrhQEaLLwtO6RDjykHVBtLbt3PkWuDCyV7UAt33VyuNrSWWKYGdtgIzefRGZv/3
-	 8+SvqIT9+c6DXPD2EA54DOi/zQyeiqmqowMzDVBg5pn1L77v1VdlaROk6kYZmhYkcH1DV
-	 uMT5wyRZGBizOlislxTWVUD0z4KrIukFbxHp9F/43TNvMm+mRGOukLs6wJ8eJd8esXG0y
-	 cQLcnLuS3ap+WVZzapTvxPySwIZiofL2DXTK0vzWPDmNnMohBN1Ep3twLeUKyeXEsHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406297;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=4cwvt5p74Y+mVEMAYhqdWjGhMBY3mQLEL4P36qFRY9c=;
+	b=4rbWOOYofYB7CjHNMFEjDC9Y7Fkx1exBXoJVB6ph3bQox9aiwrXGZFYO4yCJX6HpHo9h
+	 kYoE/K482ivQZthAoyZDWb7r/zFosb6R7SwzPGf8IXtTa2AeSuIYo0tE+CXRH9L2PHuFT
+	 VRF4MghAVnXKTzR3EZoPXQEBXhVOQNqCGLWI350FcF4XpGNkL1wAuuh3ZdPeOwZ/17oOG
+	 RH0r42H0X5KbJgvnBdT+GPh2mFjNkxWSkLoc7ysGtUnluoGPSp88nsm/shgBHqcx1ms2m
+	 TP23ph1/Tyrb5L17yROQpEElqPWKkhbUkRvBgDLDiMl4hvP3HmIqgRr6TGMQlrjWD1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelriot.com;
-	spf=pass smtp.mailfrom=kernelriot.com;
-	dkim=pass header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=nYBJgGvG;
-	arc=none smtp.remote-ip=74.208.142.49
-Received: from mail.kernelriot.com (mail.kernelriot.com [74.208.142.49])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ftAVpa2J;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1INTYxSH;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1419A606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:31:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1419A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernelriot.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelriot.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459D0606A332
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 459D0606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=nYBJgGvG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernelriot.com;
-	s=kr2026; t=1797406275;
-	bh=vOHKfhOWBtB4YxqFEBzeIcKPYbqjgdKdMowHHu7Oklg=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=nYBJgGvGwePaMz9OMpzG2OYnRClS6dinsHECFObMbMVphdeE07VPGCROpp3z4yJrX
-	 pi9to/VNBxawW+MU9vjKPqstvgbhwxBP883OtHJQmYhi8p/7nDTL913M0z0YIi0ijD
-	 XKMp+K9sUozeOR0AXbtQpu/uE6QRt99r5c/21o1KSbmaEzXQAUCQVdFMiuWR7m+iZd
-	 PnAHL3i8MkBytKWlC4P2yv9RU6+CDfg9zNOhKqFdYASZsVcndEu9QY0WvCluq/DKWD
-	 qXPZPE+XXNYxlatmPXb7rGcQjPowG6RftNmqqUF7Hdfl4VcxTiXCxr0Ks5CMOsR8QJ
-	 d+7uoumo+tWmA==
-Received: by mail.kernelriot.com (Postfix, from userid 995)
-	id 2F89080157; Wed, 16 Dec 2026 07:31:15 +0000 (UTC)
-From: Magnus Leatti <magnusleatti@kernelriot.com>
-To: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scripts/x86/intel: Search directories recursively for microcode files
-Date: Wed, 16 Dec 2026 08:31:15 +0100
-Message-ID: <20261216072950.278562-1-magnusleatti@kernelriot.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ftAVpa2J;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1INTYxSH
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 4AE317A0119
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:31:35 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 02:31:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797406290;
+	 x=1797492690; bh=4cwvt5p74Y+mVEMAYhqdWjGhMBY3mQLEL4P36qFRY9c=; b=
+	ftAVpa2J680swZ9zISBQPVvkwRV0tiZVh3HYF6Xyw09Vrk4jkx4ilAe0RGdXm+wc
+	bbfMsZiTvhB5YmWiPOSwi40JjvU4uU+cenA930YjfI6PWrndBTfsJbeWN4SNWdKC
+	w76g9aAWYU5OM7XQi1UBus14RHPf86rWMsdPG5zUkx5Y3o+rCTwm1da1O30Og4OV
+	UcfdP9FK8YlbjEiSQcGG03dK1atnGRzMuB5+uoSgRPpTvIjP5OQPogd4FXNSJMAC
+	8pfa8M2dcFwhNhEGiPCAiqV3CqM2syfNRczj4Oyq/gWZyc7SmCCyG2ALHJ/sktMI
+	WKJVMT1Xl/btU83m8hHoRQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797406290; x=
+	1797492690; bh=4cwvt5p74Y+mVEMAYhqdWjGhMBY3mQLEL4P36qFRY9c=; b=1
+	INTYxSHaVCWBVtzTe3axEuYvyn7e/PtgfhCmPov+pGb1z2Yhws9JzN8C+52mfhV1
+	5L7p8XmHxP7TlSySlyvfBxQMzQnt26NwfTeNuGhrCxTCkyNE5NfGWBic0y6+nynZ
+	z3qnb9eCHFu50tmOQV1v2lvvFbYipJlevk1iFL8O6u5RYm00p/XNLWbJdR3TRHRj
+	uC4jK5EHrgn5XEnMtJeCNqIsnAV5GAw3rRb2eqCJUeCUxKwMkGkpOaYWa/LnDMin
+	Hgxaz/KcQExEodxexoNfCdv65w350XNosIWEpGr58bAmZAXVfXPnio+3hR4zXafS
+	dMQ1JMdYoikh0EYe03NmA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797406290; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:GMX5MpoY//h3YLtC366bNv8/iMTZ5ousDmzuzZkWiGBcH4v
+	HUh+8G89UGojzUnexjJPl5UDEWkEgAQBzNu3r/inWxJG1rSJcN+woupjO4dLLb1D
+	k/vR4jN64YwgV7zE8XoUG/E3gclb8ghAc0Svp5wlVQk7HydtYSKVQ1axdoBspKY8
+	JCkcxBXJJmFXai7BZdW5J3wAZm+x4Ky3w4DraZtVDkmKfCMPkX27x8B/JG4PdBNm
+	5LZ/2fChrzXLTag4uWKTIDQjzoTAj4AsNyeI3nzfzXe5Jz11t4ZnATjjGKtdJBb0
+	phT4Hn7DSaEhta87K0oW4uYcRLe2nOSNFtGRcSA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:CrjOuXDkkOy47pJKM6ecYcRmX1xo4cT6UdeH7AyHHwI=:UaOJCLJ4H+JmEW9289QrVmNj+0RGAJj64JpJCVHhLy4=;
+X-ME-Sender: <xms:Tj4ia9Yv-PdEY4XqrJzdExnQqfL6GU9neXrKa0VlE3P7R8PYdX-ozQ>
+    <xme:Tj4ia_N1fRiyaRHfd2J7yL79n66KMN8VuT0i9OXgfNUGdgoN2-DODFeO2OdqnIkGG
+    gLl448nuX-X5vy-rMuuFRKfEeTqHvuMazLln0D7b4PaXHjXca9BdpY>
+X-ME-Proxy-Cause: dmFkZTENkWrnMd2O2DcH85mJVStZDe5O9gMGGDbCnI4fl1okGB3Pqu473ihI8rdiYmnOTn
+    MmvgtuTHjOdym2LKDJsjv5OwUDXPWRbZ1hYHFBArVDJ9nGczZt2Om+QayeIsVYb6JJXl+I
+    YSqQTaeG5j8jnfjdjT7KtynoyRGDF0ijQ2sjh/Dfwrc848fnGpxAMpCcCYea7MAq4obpXU
+    WAFjtdkadsri3PSgRWKHk7kyc3LE6LqSvT/bGQmzDw50ajvndDsujpwRGm4eMBL+ZRBXAM
+    tuDUxqIfbNuF3kmiGsa3drEIKJMpHkNCmvQWFV3Tma/ZYqpM6cQqqpECdb95N+3c73rnio
+    8wOxzTDD/PIUKq4c4cc3Yxb4KfvG8zTRjJ0X+DEd5/5Nj6bN9u3KVVjQA6r1pEglCNrekm
+    +PVu5uYPX9OnhDi8xAnwtVKDbgfmVhA8U1p/dxD9AeqAM4mhn/AgUPPIASH5UDxkMNogkz
+    xKx5PiuhmSvTD0D4o8LrhhzhZm9SqepaYnQYWHBfoCHcn2Ngl2X6e/9BNcvASVj2KBGzsG
+    o02S5lWaWP4iVKJTfBI2qp/77uD4AiifMONZ+FCpSxSUJHusEzgyFlYQPt0XPmLQi1koLQ
+    OKsAssUSoeMjrHfL+puMxCKO/lpOdOFc5Vt2R34mPAMhXur8jgwQmoaMGkNQ
+X-ME-Proxy: <xmx:UD4ia8NwawyVya_Yz8kXvJ_5b1xzNdFc9mhlKStZDPaY8DpntjxaGQ>
+    <xmx:UD4ia_qAfOxw5Rt8PSlpNZeUil-49yYe7x5TT3I33VUrYXlAiuBFYA>
+    <xmx:UD4ia3JpSbkGDAlM4aZ0pm4Vr1s9gGq3Lff8FAgxNB41TP7LEG8kZw>
+    <xmx:UD4ia-1E3IeSxRiSkkmGCO4NJIr6pGsNnpwAP5JBWb6rgRZAPfEIGQ>
+    <xmx:Uj4ia5apLP9YAaH5Mj8IlsdYa2JQOQh7Rr3nRzmqdlbFKu5ReBIhOQMe>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 4471132A009C; Wed, 16 Dec 2026 02:31:26 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,117 +115,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4083;
- i=magnusleatti@kernelriot.com; h=from:subject:message-id;
- bh=vOHKfhOWBtB4YxqFEBzeIcKPYbqjgdKdMowHHu7Oklg=;
- b=kA0DAAoBy7CZ6gQFYyYByyZiAGsiPkOgfT1Dl4QeTTpVWccq99F8PXT93DpyfuiD/J/E3K/v0
- okCMwQAAQoAHRYhBKm9GHVmXBuvLYkRFcuwmeoEBWMmBQJrIj5DAAoJEMuwmeoEBWMmoeYP/jC4
- JImWtM/64JEJNGGBp0FuovDifPIm0BdCjxkHZXlwlsj78KhK1rDjhCLuKx33tu4J5cVorA87dgn
- ZGk4BZIJ2aJIuWPFcLNfHaiGMgxnLk92H3bru0Urf/W0eMEAmtjRfZESSBqmUue2MkDRwhiE595
- tAKUkLNToSZSpuT/MbaE+b+X/cKtSYqAlfJhDnGh3yS0dmYD7izV+BEVmo4OH7cfYeqvyYv5p/q
- fGm9F8sAqCfPIIIK6BTG9YHrAnOaApFaqhu0lGRefXtKvNyDaSGfmy2HHdAvZJhj6A1V7nrYYpL
- y6kXTyf2vzFwYvMgizgNSa1evQJB0KxEG5a393eL/dnCkjxkJM71KrME+YlOOnx0LhkOe31o68D
- soVwF6e10wcSbD3xEQUSdnkHFHfNX8+3pqVFYy33n9BbtwhEKRadN2iDmd1yS+fn7fPNoaMqHVW
- 3bpoJbQ0J5tNjC5YAMgrz5i9M0Z4m0lNcpJKwPEvMv+YtVYn39Ed5GeXgBCNGXaW7+Yyic4kC2x
- VYWUZw7fjSAP4r0W/RZXkEqDGDDWEGCUHLfb0gvNUQ4mkfk0NFO9j8pRyMujnScvHHPboKrzIB4
- v+WpSlsCnXhGxSbrvmbSlYWGf6W16NT2brYLp7eKkhjg8fxYF6BrZccapNdASkjLmT98oeLL4ta
- zRQrC
-X-Developer-Key: i=magnusleatti@kernelriot.com; a=openpgp;
- fpr=A9BD1875665C1BAF2D891115CBB099EA04056326
+X-ThreadId: Ap6DvqNGUZWN
+Date: Wed, 16 Dec 2026 08:31:05 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Helge Deller" <deller@kernel.org>, linux-kernel@vger.kernel.org
+Cc: "Helge Deller" <deller@gmx.de>, "TAKANO Mitsuhiro" <takano32@gmail.com>,
+ "Andreas Schwab" <schwab@linux-m68k.org>,
+ "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org,
+ sparclinux@vger.kernel.org, "Chris Zankel" <chris@zankel.net>,
+ "Max Filippov" <jcmvbkbc@gmail.com>
+Message-Id: <7650299c-9365-4e6b-b96f-8d865c9b9659@app.fastmail.com>
+In-Reply-To: <20261215230446.22864-2-deller@kernel.org>
+References: <20261215230446.22864-1-deller@kernel.org>
+ <20261215230446.22864-2-deller@kernel.org>
+Subject: Re: [PATCH 1/6] uapi: Fix struct msqid64_ds for big-endian architectures
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Teach the script to walk directories recursively and look for files
-named the same way as in arch/x86/kernel/cpu/microcode/intel.c
-(06-4f-01). Also accept the .initramfs suffix Debian and Ubuntu use
-for early loading.
+On Wed, Dec 16, 2026, at 00:04, Helge Deller wrote:
+> From: Helge Deller <deller@gmx.de>
+>
+> The comment for the msqid64_ds states that:
+> "On big-endian systems, the lower half [the 64-bit time entries] is
+> in the wrong place."
+>
+> This is wrong and does not reflect the reality.
+> Every big endian architecture in the tree has an own copy of this struct and
+> stores the 64-bit value at the correct place, which is that the higher half is
+> stored first at the lower address.
 
-Now it is possible to pass Intel's repository[1] to the script and keep
-Broadwell-X in the list the next time it's regenerated.
+The statement is obviously meant only for big-endian architectures
+using the asm-generic/msgbuf.h header instead of their own, i.e.
+arc, arm, m68k, microblaze, openrisc, s390 and sh.
 
-Suggested-by: Dave Hansen <dave.hansen@linux.intel.com>
-Signed-off-by: Magnus Leatti <magnusleatti@kernelriot.com>
-Link: https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files # [1]
-Link: https://lore.kernel.org/all/3b699431-5233-4144-834b-4054cdd1a32b@intel.com/
----
-Dave suggested this in the Broadwell-X thread [1].
+Historically, we already had the low/high layout on big-endian
+arm, m68k, s390 and sh when they were initially merged. When we
+created the asm-generic header there was a discussion about whether
+to fix this for new architectures, but the version we ended up
+with was the one without the check because that is what most
+architectures were using already.
 
-I tested it against every release tag in Intel's repo. Given the
-top of the repo, it prints the same header as the old script given
-both directories.
+> +#elif defined(__BIG_ENDIAN) || \
+> +      defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
+> +      defined(__PPC__)      || defined(__powerpc__)	|| \
+> +      defined(__sparc__)    || defined(__hppa__)
 
-The only differences were in four releases from 2023 where Intel
-shipped older revisions in files ending in _DUPLICATE. The new
-script skips those.
+I don't mind adding the check for the extra architectures here
+if that helps eliminate their headers, but the check for __BIG_ENDIAN
+breaks all existing BE targets that use the low/high layout.
 
-I also tried the microcode packages from Debian, Ubuntu, Fedora
-and openSUSE. No difference there. Without .initramfs in the regex,
-Debian and Ubuntu would lose 21 images, 06-4f-01 included.
+The powerpc one may need to be mentioned because that uses
+the high/low layout for both big-endian and little-endian
+userland (I don't know if any users of LE ppc32 compat mode
+remain, but it is technically supported on ppc64le kernels).
 
-AFAICS this is the simplest fix we can have now. It only touches
-the script, nothing that gets built, and leaves the way revisions
-are picked alone.
-
-Without this patch, the next time someone at Intel regenerates the
-list, anyone with Broadwell-X, me included, goes back to "Not
-affected" whatever microcode they run.
-
-[1] https://lore.kernel.org/all/3b699431-5233-4144-834b-4054cdd1a32b@intel.com/
-
-Thanks,
-Magnus
-
- scripts/update-intel-ucode-defs.py | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/scripts/update-intel-ucode-defs.py b/scripts/update-intel-ucode-defs.py
-index 9d6cc2c60..ef743ede0 100755
---- a/scripts/update-intel-ucode-defs.py
-+++ b/scripts/update-intel-ucode-defs.py
-@@ -24,6 +24,9 @@ expected by intel-ucode-defs.h.
- Usage:
-     ./{script} /path/to/microcode/files > /path/to/intel-ucode-defs.h
- 
-+Directories are searched recursively for files named like microcode
-+images (06-4f-01), so the top of the repository can be passed as is.
-+
- Typically, someone at Intel would see a new public release, wait for at
- least three months to ensure the update is stable, run this script to
- refresh the intel-ucode-defs.h file, and send a patch upstream to update
-@@ -36,6 +39,8 @@ justification.
- SIG_RE = re.compile(r'sig (0x[0-9a-fA-F]+)')
- PFM_RE = re.compile(r'pf_mask (0x[0-9a-fA-F]+)')
- REV_RE = re.compile(r'rev (0x[0-9a-fA-F]+)')
-+# Debian and Ubuntu name early-only images ff-mm-ss.initramfs
-+UCODE_NAME_RE = re.compile(r'[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}(\.initramfs)?')
- 
- # Functions to extract family, model, and stepping
- def bits(val, bottom, top):
-@@ -73,6 +78,16 @@ class Ucode:
-         return "{ .flags = X86_CPU_ID_FLAG_ENTRY_VALID, .vendor = X86_VENDOR_INTEL, .family = 0x%x, .model = 0x%02x, .steppings = 0x%04x, .platform_mask = 0x%02x, .driver_data = 0x%x }," % \
-                 (self.family, self.model, self.steppings, self.platforms, self.rev)
- 
-+def find_ucode_files(paths):
-+    files = []
-+    for path in paths:
-+        if not os.path.isdir(path):
-+            files.append(path)
-+            continue
-+        for root, _, names in os.walk(path, onerror=sys.exit):
-+            files += [os.path.join(root, n) for n in names if UCODE_NAME_RE.fullmatch(n)]
-+    return files
-+
- def main():
-     parser = argparse.ArgumentParser(description=DESCRIPTION,
-                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-@@ -86,7 +101,7 @@ def main():
-         print("Error: iucode-tool not found, please install it", file=sys.stderr)
-         sys.exit(1)
- 
--    cmd = [iucode_tool, '--list-all'] + args.ucode_files
-+    cmd = [iucode_tool, '--list-all'] + find_ucode_files(args.ucode_files)
- 
-     result = subprocess.run(cmd, capture_output=True, text=True)
-     if result.returncode != 0:
--- 
-2.56.1
-
+       Arnd
