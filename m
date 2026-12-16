@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797442184;
-	b=gioFzYe8Ecsv3z1976YprJ1CVj8L1w5kZrq0vbst1Z4nmfvl3RI2cbug7uIqhLLUFs66
-	 rs61aIRJQuiKO50dJglh1SuQfpB+c2LCEcrh1fpDVR4AGEtbGsAq1MsKEjerEkrd5l9rr
-	 sgIynUThPVnGZO7RwtbjbOaycVZKcxy7fteIGDIK6m9GBCHVTIviwhrdyf/VvK9rQDgvR
-	 CDs3tNU8ysaBQeF0uthopN2UdgNn+mJ/RJzLRisyiVSykt4cDLgHQNdVTRAI1KpK8tINW
-	 A5gHoHLkUUukGllxlgGXxaVeLhsZp62OgHnqgpxP9yQOFkOui51sbiVK1my7hdDIYnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442184;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797442238;
+	b=Yy3uIHj6PCJPY55/Yys75kW9kVHaBDTVwezSXP9ahX+sc8cPvr1t1XC0Cs2OnpxnvwGN
+	 qHk0VJI3sQeVON8gEBba5MzszckFRRtK2yJ168ocob7rOu0MD1S4p/FKvC9smPGrsqwoA
+	 SubJSRw0gOdNrXNPWnyBQ5StC/WfhxoHoYEeR74Hk56v82SgTb3cpWWNyTJ6e1hMJP5D5
+	 sl78XKka3LqO8LWPhTeAFLbugCuFJxAfT8QxcGAFd2N68uFt3XtlB4YJ9JYssGvlcXECk
+	 v2x0i5jWoS7y4SXShNIsfBk0Pu87NJauvkxpo/oV4/81uUi2QEkMFSdcTbLEsdu84JA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442238;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=FdihtdUwPUkPzLQI9oV+pS4wka07uIeliXUBUmk4HaQ=;
-	b=K/90TLn5osw3VHkIlpdzbN7032vqEOtJqhsNtIgRp5d1/5jSFcbRPvoklJrNVzy3GgL5
-	 tAPKjLg9oFmWKrriXhJDe7P1B4fDtB1TsNolTN4ZdzR5gduOKEOSyl/wIxX3FSEZmVdrQ
-	 YlZ7wDYVzXEh1XsTSIXO0+EJ0th1BYIdTCWzeFsUA64gXmHGYPPTAeO+hd/Zgug8PDbgB
-	 XqQbUSSXAeRoUTZR0Zz1njf2m8u96NiE5sr8xMKH0REqWHvtCWR8YPnHU5aS6E1uUZDS8
-	 22fjOYpBxy74AK5fUKYxE6N1UitZQddZ8kKxjp3xqqVcgCsY5CXtNpI/8QH3MgDikyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
+	b=hIuoKorFUZdghOX5gkzwL4MXXYheYNIh+yygvHRn044OffZae2plY7jmvpMmLEgx+LFN
+	 tOB5A/5xLvtxhjcRTuNEzNHarew74IbnysH6nLT0oCgjjt9FUDhVprB5i4DrPFjC8Rhe6
+	 Nbx8Hnspp7gmBx2ZKuUxjZLD0bYdtUWe8uGCv07ppyPPUFAG6nMoR/UMF1OrDX1fVscZw
+	 lGqZtLfYiUoFkbq3zQ7CHGhK+MhB8nMz2AxnSsb1KU9ZKh0C6pTOXo37nsdGKaI3JTr5T
+	 nPqoqCDKHhCsExuke+LCD/yHXAuu4TP1sHy57EozKxoqIhYEOh0jQYa4jHWvtoWKzGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DIiuW2FJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUve0kmG;
+	arc=none smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BF0606A329
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3BF0606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E386E606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:30:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E386E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DIiuW2FJ
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67db8985419so2421009d50.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:29:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797442183; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NbVQWV6BX76Pw9XoAPVL6AWZBzdvVdZCdg9+ysbZMk+AGggSi9bd9Vay8iWbu2OPtj
-         MhgH5GA0tUOtIUS7WYqA4bh+ozmG6SLMUWPkcOBHDHyolDUag8xFAc/rQagisI0/ag9F
-         y3jvypbSumqmGGRILplTrBusHAqDBTGX7V3tPFkVbXkmPhBt0V7rl9QLEXvKGE1S+GGi
-         qU0bDROD16zfIpStOV0Gecke/YkwqT6gqPnNnmOsFxYO+TC4m9ZLhhQtUkJH29VEsj6p
-         OpP9aLpLAwj1pGTzqTEy1KPZ4/f+ATkjQlmjiSNeXEcC2IQRVfsx9dRPfBrsj4tsQqFd
-         j8OA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=FdihtdUwPUkPzLQI9oV+pS4wka07uIeliXUBUmk4HaQ=;
-        fh=oZHc5HQdRHYD6rjQ4XE1btSSBgkRJqxomf8YoTvAsPU=;
-        b=qDK01frlnwsa9DMIXjg8emnEKVntbxIjMV+arGY+hykcusqVpIEVsRocLar7ScLT84
-         +Oq5TgAdiwPavjdgoOVqzBBzsZPbGEzUQ7GAD3XMjgqgnhRXdAxA1NkMpKsL4ElMcraS
-         hIfOUJSk1/W3G+x+H6b/JVP+wxgOl/cXMch7CSnZts4z+a6c4+mpLagFT/RReG3w+BI3
-         0VrRDFB/SYcEXI4+bDLOm1Oh4v0wh77+Ims/WLPNB6h0p4FWJJ3PU2TBSaFkUKQhJjuH
-         AGvt3Rb3nI0bCWWSsCwRpOFLu9YS4b1cYUMKTWLLal8RkVh1U5Id/BsnjkWmp3c2y/Re
-         ui7w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUve0kmG
+Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b7d067fa27so388937b3.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:30:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442183; x=1798046983; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797442237; x=1798047037; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FdihtdUwPUkPzLQI9oV+pS4wka07uIeliXUBUmk4HaQ=;
-        b=DIiuW2FJk6DCS7PdmhLh9DS70vmrjgOU0gIuEmavj91n7kxdE/cmlnWOv/5tl0vyDI
-         lNn1WTpvnf4t2uZDK8hc/HiupTWNDqTvVShnDcFZfZb+fkmn7skKB5JhF3sMxT879Zi1
-         QmiNUGZHbKIY3FMXvbTpt/98jX8ltnllpbdeigk7xFPqa1UmOSKheySd0uDGlvbBu0sK
-         uxskKqw7bHmgZHUaRWdFIUXZJAtDpcjztP0ziSQfnefnoTMeJMy7k1WIYuauXmWgUfBz
-         b4hv4CX4+Wn8df3Am97ntPl0rI+daWNFWLg4PLZYzmqPW099CCH6L2s7KAGWEIaohSSO
-         7CMw==
+        bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
+        b=DUve0kmGhpdhmQfwMx19Wc+xsbBoXnyEw6+OXbnDQRlHfBTRIyGe+5RP0tiTp2HVAe
+         1YNDnmGUJzFRhU92dt9oPkUeJDCAkcaJ+RUVQE0LI682xL/PRLYaLpBjvztxG/jvIZqr
+         Pn8tISheFqNI/H8+BXM67hiLjcvM4baOesAUFW8CDs3G9oUOnnJnq4Q2y6TICiuVGeVx
+         c7dMX3WN03AMoU3HGP8p8ku93Y2NxHK9BMk7B4KyL8Ll5PGUUtZ1LacUQtwVQ0uJnmsR
+         GrI2Xz5XVe8MBTIJuRCbxenGUAJk4h7df/E8edMNyh4VSLVp1HxfrL82eqvnCmdrd7Go
+         m7zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442183; x=1798046983;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FdihtdUwPUkPzLQI9oV+pS4wka07uIeliXUBUmk4HaQ=;
-        b=FfnYTxf3tlfWBhM4X/ziq++jY6M8wCQuKLROEqrMB1VbRjeObTZs5dD1hFx0CzUZEX
-         5A3sFP3RlxmfUX8Z7XCrNysYE9wFPQBt2/iG/7yJWHgasQJ7EzZS+M7OkHaENGnoYg9j
-         sqG5sppI4Naqf6KinKaKRYE8s8Dpg9z3yyUiXkDm78ZkzOliyz06YzN7ZbbnqDjIv9Pc
-         iG3sENHDnOyP26ynALnahI33J2cOE3A+LRo39mFmpGReUaptCDZXr6wO8hLmA9hgQ11u
-         MV2CEvRTMn2895KJoiNNFSOHzXGQKT0UacihbYDl6kaJR9VsG/LxfBo/hcQGSfZEw87c
-         ArQA==
-X-Forwarded-Encrypted: i=1; AL+hErEKsL53F9YkD/8elLuqYIMHCzEmKgr/WTmCVCpcazsobCftwbtO/zpnwdDMGW/bM7z40pytGByWbHf0Xsk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2PjmioNGNLkmLWp9aSiHUbJDpxo2JA71fw02UyXsTfowKD21B
-	VMuBYSLbdd4L2Eo3CVH2cX6yCDXKPYdnb+qWfTCX/EcaX3L3QJ1+7VfExHCGC1A2ltNXNysg5EG
-	ecYe1unl38l6QwJT3P7EvGGwpcVcjNN8=
-X-Gm-Gg: AZFdTZf53VDNwvs3B/5njgeL1qW17FaDaLyve7F0lzeEQKyO9zc6d3mWJ7Z6bUO4qa7
-	a/YrPJTpSNqlLY2oLcXRuYwKNmusfmV51sz3DB+LfRLPuB770ckeDzJa2ga4lG5w2brPMUfdGvF
-	OgC4LQr9izSN3GVF/txe/jDPI9UGuZL3SN4rxJHJIw9+jsDNUNZFsz4fZRtH2ygp+HG3cAcMsbs
-	6YbGzBo1uKOgNCCeV/nrmDweP5nMHaUIgqnrl/Mbp7nhkSLrSXsdfW94o+QepJum8/lk8+RAEOT
-	pOnc7mU5LKkj7BtUO+4z8i3CFgTtS++uzy3XzWcTZRB946CKa3Xkj9bEP1J3KR6t7ARoOWZJyMw
-	i5W4ZA7/oEOD7HvVA4aanaKcVSIVikAgBG6hAdLhOI+nvSFiNgRHZEB3IchE=
-X-Received: by 2002:a05:690e:1448:b0:67d:a798:40b9 with SMTP id
- 956f58d0204a3-680a445d9famr1393572d50.16.1797442182740; Wed, 16 Dec 2026
- 09:29:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797442237; x=1798047037;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
+        b=rHKj+Ob+m6Q8A2f/sM551UanaIZKnzT5FveC8Y9Q599cDiE1fRG06vrQwz/12VMn7q
+         wMyGCVvFhR6TKAOMOiwaQKMdXwDT8maeLwrksuNUc2+5VZCse1Dk17dBby3xrxm801SY
+         s/d0SLPzQOVjm7/aPA0urXdwrBrGhef+YtiNZH/zhvudlW8wQlubW5USJt5UvXUKUGPz
+         a3NPcBfo7yJv6f9Y+vgapuroE92y//6k/SUIUZpgUQUDkfPhs0hv2Yv1HSe6jbelkNm/
+         S8fo4+agyYhVPhRm2iOlGoTmc7CX0u37CujJVCmNnz+UFsgBBP3m6buRATb5i5b3ukJr
+         m5Uw==
+X-Forwarded-Encrypted: i=1; AL+hErFO3qSMYbFDxIUzyW4bHZHhgwGLlssLbBgKM4AwllGZeVaKrox+1XIRNA+qOVVTr3VqpxMYBaT5M4+g7G0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPrqY6IHLPd2NSiutkmKVr5/8D3HO+jjFb3SCnLL3TJcDNDrRF
+	tTM/qdePUmzxmybvI+NibhKg59yjxujDi9PYnotRFBSXvo3hnzwoWv4U
+X-Gm-Gg: AZFdTZfCiXEeXZAFkbF8PFewrwgKuYUG/w7jvCMTsGaLD87irDeSupUDWcPA9ggg7C4
+	4doxwjwbll3mZMKahmSfW43qvNh3ZUqAFIOQ8j68RiwXFyol3BEj42OKidVzRUkxNvktQle+wN/
+	7UZB8wPJ84j8ohqD+2+8N3zkVHBaXywgHhYVz9KAjY0U5v0V6SOhQlhgZOxuqAV9yK8GGyz9sJY
+	bAIqEgLnU3Ol4eCAA8OkHniGrGV5a6qlcCsiqhW/Ek07FtWg4LNZGPpCOWHTw1xGSFFWyk3QusS
+	I0Qw+ppQqfAwv5KOR8zI8SOJBWjW/s0yvNwuCc2sur79JO0/+vpvsgnquPJVSDzax/nFzj9a/G3
+	jio2F4cOsY5A6PEgJdDnURVCkRLcXwNwrY3v73LnOR8+/FlBVHgpoyVkAXI5tTXBM2HwvP4n41b
+	N1RXf0Oji9YrbKXAljV2UQgYfSCOffdmiVhpMR8HfIF6MFvlsMfJgDMjfEatnwF9TPYIDTBxRoG
+	FojhX/E2TSDunyTfeC5O42v49gr7/i8QyWzmi+z8G3LOi+3RIFawNSUDZ0+3QjtbNiA7SAi7nCh
+	4lIFhZtb/Lg6N/ydtuaX5DTDmN+9yca6so/WQCvKsamrE832CvMpdQLOxQ==
+X-Received: by 2002:a05:690c:34c9:b0:8b5:f473:aca4 with SMTP id 00721157ae682-8b7bf2b8ca8mr13946077b3.61.1797442236693;
+        Wed, 16 Dec 2026 09:30:36 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a84834e8sm27092097b3.40.2026.12.16.09.30.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 09:30:35 -0800 (PST)
+Message-ID: <f37570a4-b336-4150-8688-a4e21ba058aa@gmail.com>
+Date: Wed, 16 Dec 2026 12:30:34 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,52 +92,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-mtk-ppe-mib-counting-v1-1-ed2b00f6ffc3@gmail.com> <179740248271.3136.3932309798674942786@kernel.org>
-In-Reply-To: <179740248271.3136.3932309798674942786@kernel.org>
-From: coderbri coderbri <coderbri@gmail.com>
-Date: Wed, 16 Dec 2026 12:29:29 -0500
-X-Gm-Features: Aa3M54qgBXEZSv18-dWgnv9-1Nh2XKY3b761OqHMcxDDfi0L6S62D1mPnACjMe0
-Message-ID: <CAMpyy8qSN3Nyy=O8vrA6CPpzRQ9gg-B82SijyPbSiJBc5xoS=Q@mail.gmail.com>
-Subject: Re: [PATCH net-next 1/2] net: ethernet: mtk_eth_soc: enable the PPE
- MIB cache
-To: netdev-bot+sashiko@kernel.org
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
-	daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 0/4] tls, handshake: TLS 1.3 KeyUpdate for
+ kernel TLS consumers
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, Chuck Lever <cel@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Willem de Bruijn <willemb@google.com>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Hannes Reinecke <hare@kernel.org>,
+ =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
+ Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
+ drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
+References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
+ <ayLDQy1TI9W8IYS3@krikkit>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <ayLDQy1TI9W8IYS3@krikkit>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> Could the MT7629 paragraph be dropped or reworded?
 
-Yes: mt7629_data has no offload_version or ppe_num, so no PPE is set up
-there and this patch never reaches it. v2 drops the paragraph and names
-the SoCs the patch does reach: MT7622, MT7981, MT7986 and MT7988, all
-of which MediaTek's SDK driver runs with this cache on.
 
-> Would it make sense to flush with MTK_PPE_MIB_CACHE_CTL_FLUSH and clear
-> MTK_PPE_MIB_CACHE_CTL_EN in mtk_ppe_stop(), the same way the FOE cache is
-> handled? At least, the cache could be flushed or cleared before it is
-> re-enabled in mtk_ppe_start().
+On 12/16/26 11:58, Sabrina Dubroca wrote:
+> I'd really like to see something where ktls only calls the rx_record
+> op from tls_check_pending_rekey() (which would either abort, ignore,
+> or fully handle the RX rekey), and the tx_record op from
+> sendmsg_locked if the threshold has been reached (and that would also
+> fully handle the rekey, send a KeyUpdate and install the new key
+> together).
 
-Yes. MediaTek's SDK driver never turns this cache off, but with it
-running, counts still held in it would outlive a stop, mtk_ppe_start()
-would set the enable bit over a cache that is still on, and on unbind it
-would stay on over a counter table that is then freed.
+Thanks, this is better. I have a prototype that works this way. The
+changes in tls_sw.c go from 268 lines to 93. It passes the TLS
+selftests and my NVMe/TCP tests. v3 will use this design.
 
-Turning the cache off writes it back: switched off at run time,
-MIB_CACHE_CTL reads 0x6, bit 2 (MTK_PPE_MIB_CACHE_CTL_FLUSH) set by the
-hardware, and then 0. The write-back finishes only while the PPE is
-enabled, so v2 clears the enable bit in mtk_ppe_stop() once the PPE is
-idle and before it is disabled, and waits for bit 2 to clear. That
-leaves mtk_ppe_start() a cache that is off and empty, and no count in
-it when unbind frees the counter table.
+What stays in kTLS:
 
-Tested on MT7986, with every frame engine interface taken down and
-brought back up (stop and start with no reset): MIB_CACHE_CTL read 0 on
-both PPEs while down, with no timeout, and 0x3 after. Turned off after
-the PPE instead, it stayed at 0x6 and the wait timed out on each PPE.
-It read 0x3 again after an FE reset too.
+- the threshold check and the two calls
+- dropping a consumed record in recvmsg, splice_read and read_sock
+- a helper that sends the KeyUpdate record, waits for the encryption,
+  and installs the key
 
-v2:
-https://lore.kernel.org/r/20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com
+> > net/handshake is built in,
+>
+> But... why?
+
+It is a bool in Kconfig, and I took that as fixed. It does not matter
+any more: kTLS passes two function pointers to the ops, one for the
+helper above and one to install the RX key.
+
+> Since you hook into tls_sw_sendmsg via _locked, tls_device_sendmsg
+> will also need to get that type of modification.
+
+Yes. For now, the handler is only accepted on sockets with software
+crypto in both directions. v3 will say so in the cover letter.
+
+> Uh? There's one tls_tx_maybe_update_key() per iteration of
+> tls_sw_sendmsg_locked()'s loop.
+
+You are right. I meant no indirect call per record. v3 will fix the
+text.
+
+Martin
