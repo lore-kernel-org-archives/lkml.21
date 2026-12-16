@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797451291;
-	b=yJV1hD2En55IOcaGCof+IOmOzB1bij+cVNwz6Xl5N2ESv9oQVVd3Izmbv6QTlZKAosVv
-	 8L55LMD+Bt+r+aE/h/hDM+vkthCe8luS3mwPMjha+v0iynQlDPZbhFBuUeX/7/yyySah3
-	 BohaOG4xUC5MewOmXPC8ycejTscpiDz9PfpOSN8mpY87mA8ihDxt48xuDIin/iDnJ5EDy
-	 A877czzA6rKOGe7m3N43ZIwj+/ugLROW7BOtoCuQtG7TyIN4KvjaAn62qek5hUZro9UVX
-	 KhGB+us+r0bTdHg+Naxl/yfgMa46N/DY1BLZvGSLy80oyTAPu7t+Lf0ogv8ikzDcYbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451291;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797451292;
+	b=ET3uDwI8R//+lUQTKgfrK2OHAJaKBbdf3GttZvrwHLfiiJRVyjOomLrH61dMuNToLeK+
+	 IWdNvJJFBUvIKoHKIzy64UljgxNJYz4THyaE5ZkraDgV3aXRTpujppx44RV5Z5rJzvZ81
+	 eQfX1Qkw/GLN8aar8aKnEks0SzEnD1mDFzPpkb1AUJgifzK3cPhQguc9Idns31PJU7pK9
+	 FBsutfkqLPXCyDBjpY0n/YTq73gvVvMCgFATgM/h3hbOdMGdnk/lGBGWj52d8m96S+BYu
+	 vMAi497q7X8GIfWYye5HnVfngEpN4ZgVzhDucpf/UO4iRhecRVXyrvQxfEZtcm0hgtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-	b=a6I5RUwuJ/XJYuevQKG4trlmJjtXDUgki596gqRoPTXGj2Mj/sz8cYlYvI3oS3HScJX/
-	 iU53B8uSE3oZ4kAagwgzqZjbvU7o7wogz3IlPVpx/zfD3/KEj/1Ke130p35XnfuUE7aJI
-	 EBDxptlFZgo7r4lN9xusu7xj2C+xvuyp5mjTKIQqLZ4zr0URTQVKdHQvXd7YW2n2jdj3d
-	 9aNJtNc33BnoDOzg+JDgQMCQns5Zzp3JQ/4RFQwO7RhItIK+mPs5331vBMpeioAlEFB/Y
-	 eIoCo703eUMU/wR2SsozOv/dzeluyg8P5+KbDneJzKh2CKffkrc/73WHaElCWycW71A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S8mwraxZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mnzrWu3YbgyI73dTqQTnAoEqGe8ARWN2/pVgCyvE2RE=;
+	b=xSrmQGKMR/U736AVschEImV1lWcxsvNkrj1gqILwuXOt6/M9E5m1mryS99B2khn/QiAX
+	 2RxTRvxXTk4uu+MN2yBIWCP8ZYgM2HiJIbw38hhz7fOJsgvrCCdrMBeSylthKPhW4CiiT
+	 DvyYhSrtcvqBueYPM+dPdwGWxRGUcAYaT8eHXDaFGJWn15aJeFp+Nkdhe1XkEIhht4Aa9
+	 /De53RVaYT5RKXVQXalb9kWYJeJbOFvh6HZWJUs6afsyehdRj5eZ6jnZVbIwR3MpivxSr
+	 gFrmdoedMEAWpix6nsYZqhRmylp5traHha1ZtVCG0jA/+7raK2MjHKEIdH0AVkMjXtQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mAXOLk+Q;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C55BB606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C55BB606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04C7606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04C7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S8mwraxZ
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1872105f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:01:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797451289; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZpXr7dSG6MLUNjcrEd2VuTYRhvvKaXCHdmiRIo6wuvUC32AOFAK865q6mlpXVEba0l
-         TmK/rXRAGC6qkit5dmqCDATP2hJwep8/q6OiQSeGb5qQlawBcMdPx0Wp1B3kQu2TPipS
-         s+BcCKtXuFZnTZl/gwswnxF/vA0cPVIPdwnsdwmJrvV0fUD+q5nAVbmmNhAUdkeofi2i
-         yqlUG3T5o7RQqavJIDYZktIIDac38j57oDg2v8bXv25zQUMvq0x3eo9pVWGTt4BMjr8E
-         EY4+cuWjFiYTMwMH1KJvhCIGR7pFir0o72cbdcoAz+2AFhxyFh5osRcodUi8tC+i1ezd
-         Wsrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        fh=ioHg1CbfEaWLZMxKDXp7LqSUUqFp5KzgLFYCZ3EncEg=;
-        b=XF0qL5vmBF9f73hQd6a2ErcvC9o0sWOnnyY67c1/dzqVaSDlwlm/UsVT7WE4KWEeyF
-         Qt/JvOcl8NB9LhBRjeGNkTvAHc9ww0Mm3Mu0yWvy3Tz++dY0MDBR5D+wUaDevhvMmOeG
-         iXHB3B6I56hV531BmlvAjW7p4wECX3dEROK2DG+DBwwgsiqqvcvrXrlVMPd9P5UlNep0
-         HRcS9pVoz68HjOnklQc0OcFcxUO6yFxq5uIJ1pDMX9x+cCsXOcUjXvaYVeXaSeEXyTE7
-         x+0fpGOKePBkR5iOUii0Wj5h75BlCEBFdoIQZJgYNCU9mmxabZ1fyDoB4FGgq0BVd08Y
-         BPzQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mAXOLk+Q
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38699cf08dfso3583327eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:01:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797451289; x=1798056089; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        b=S8mwraxZjScF5L+ZsVijudhWWmwhdZFfY1EhZLiRFlMve2YBz/EqPHJA8VYgPkl4Fe
-         n65DcwqnQthu6zQ+1MHA0uscXw0UsFP9NHHd47PSijuv3OHfJRZ1NafFqb1XkXMOeBwq
-         98T0v/c2Y1KeH3C3xWacm0UhUFT7GeqvtZmdEG2a3+SotJKFavHFUQB+EimM45jie5yx
-         /IVtjdR+echb1eno43P4OUHKUCgyUgw1vdQde/iUq22pdqt6a23KV+rzaWclr1XcD5Cp
-         qibtsaDIyZM/G0Q4PcdbKsEj2oEWxecyz+9t1r5NCLn9ZbHDleU0W6ck91obXXO4N4q4
-         vgRA==
+        d=gmail.com; s=20260707; t=1797451291; x=1798056091; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mnzrWu3YbgyI73dTqQTnAoEqGe8ARWN2/pVgCyvE2RE=;
+        b=mAXOLk+QA1uW/Q0NOmEjMHpSy9Tc5PybPZB9fDA8rmZlt6mq5Oa/TRN/cEFXlOVQWY
+         IvVB7SQjwLo35/R5HhhrAa+tBsR0moQDA9ST29ILd+sIRCeg0pHpVGd7gyM+Xm13R2Xp
+         7ZyMbPNYeq8Awy5MWUJXeJ7JT6Vg5336uznlEsJEfQZxDWl+ajwzLJxYd9pSmzzlGCiO
+         Ynire0TW1cv0m1lJMlbXigopG+HOIYzOMqG3hvA/8bTaWPYNHNsVkdJ6lRK94WX/RTIl
+         VWyvj4ke3Y6ChkCECe96XT6gMotLwhDjv2C6F/sBtjrogIWZKVLW8hyJCSTkzbQeB/6F
+         j1Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797451289; x=1798056089;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        b=t5bkkthz57xLyGWNzJgBpWU+B1zi3orumYdxyO2FDSh0iMFfyx4nWcuf1qjHl/nysg
-         wTSehaEFBl3yO9vhiRKxZw6GyjYfNEZTLqQ/MjFBODbp2zj9/6VQy09SVxGOZEzwfjJK
-         ihSoBoN2xz6trXOUnfpwIlpSlek/qF2UvhAWEq3rabBT4rb+8aTpeGPQSOptcb/heVa3
-         zqz+5nl+NEczbuuyFWnl9PeZ4eEUGANHAc/4eSRuek9tK2AgTa34Za0jvB44ezqoqPzr
-         rZ9nywT6/k+Puu4a3uEBrNHNp+qFIFPTbNVdan69AQLSSccfTB4x139BXcnGug4AvAwt
-         zH2g==
-X-Forwarded-Encrypted: i=1; AL+hErEgl8Fv2PZiMPF4kY44SFo4xCA86Iv4Td/I2lDSdLM7odlYQzmCQ5IiN3zfFJvgsUHBB8m6zhzycIPFVDM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEk1LnOd1cKsQUchz/l7ZwjhZcMUZizxAtTCeAODBYkdfNPIwTa
-	6DlfBuCO7VeIM8ck1SAa5QjZx7Im5e0KQWO17cWsHHVmwvB7SZhQ5ZuwL5r8JInVCoQAC3hlwf+
-	Euquwv55jIKX051j3cwMNtlKMU3vi0BzQbmbYxic=
-X-Gm-Gg: AZFdTZfOLDBXQfgl09iNC6uNADWpt0IJkueqm4sfTGkYM54msWLZP9N9yNGnQaDSGRP
-	Javn8aFjKlIiTDMlE6KSjE5NjuLpF6+whk3A4OZuOCAZPxRS8x8WxZqybCpWul8zrypEUBGqq+/
-	STMzYbaK2n/mgvBYgG+8+QAgn25GQ1MKx1+S/qyn7mshsZs21QxHgbGEhcPZAJ3pc9rbm+biPXB
-	mWVqdI5P0yW0GN1U0w1ZEc0zE7dK98zXIifYZkeqodXT0oojflaJVfGYl+odaCNnD9tW4eto7o0
-	srk902c9RuFOPVShbkbdHnR6e79uu3ZQrcILJqYSmvc0PVxxVe9HgMU9Wh4mcmROp1JJFfVLhNc
-	RiaqxpPjmOWUSAv18bXUOKsbcjdNgoPSb4zRs0j2/W7Q2UA5MqTmPSAjyaI9S+3oYQIbqINjpvc
-	qxvpo3WFTAo+GCStamspbR9+wa/1NCQA74KN/ZiOika4/3bEGvIfQwq+X1cYWCeNczWlUze0l0K
-	dS7M58rnNlhhdG1jRe/728q6iAanEvY07hhD95lSE9LyWtMgf1XXx9/Q9nNYE77MADclO6rjao=
-X-Received: by 2002:a05:6000:2510:b0:4ea:2128:dd59 with SMTP id
- ffacd0b85a97d-4ea7a886b5fmr6985570f8f.6.1797451287882; Wed, 16 Dec 2026
- 12:01:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797451291; x=1798056091;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mnzrWu3YbgyI73dTqQTnAoEqGe8ARWN2/pVgCyvE2RE=;
+        b=lY/2Wc33vpmsm+3MRwSZukGbvhVuv5CVe2sXI689xvFQJn43rJX6IkrT7EI3Mwnj36
+         K1ShMY4xiLqEiut+nQrAU8bhyPYb2/XoQY9EtvnKdk8KUI35HrOC9WP718icN/IllZKz
+         m2Su8SFfnGvaym/+W3JHNc6HJohhw0jSPYwmmcxvjEn1UjM10z9aV+lxaRo9/nGrpfZE
+         GiYajlCQoIqwyEaQV7tspSZN1WTbGZT9zoG//NdOuRybhecpe9B/TxHOKC0X13fHFxh6
+         +7DRyMDI1e/8Q30fO0g+xaC7cF3z5Yp6wH4F2iPyh37qBwgwYzs1zJHPeGKoHx2Sp6XY
+         pRdg==
+X-Forwarded-Encrypted: i=1; AL+hErHRoXFbmHcTlfRu9eI1TRZl90yz7oJFkbukkj4mjbElGJ/J/nQW+RV2L+5ImB53/HScZelni2ZqSJV5iZQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYlsFvDZzSfZTj8QP30GLpi5oODmo/mDSUdNBE84OO2l+tGyAf
+	SiCdsF7Yg5r2WygQeaNMOmOEf07LzRPOJx7AmamsF3ltT2VU7k+qrNCK
+X-Gm-Gg: AZFdTZdNxpEmvASdDpOTCRsxCZENSuX/hT2NpARIZnM6UVhkYHLtTEcI9hiPNzvbxYQ
+	nQDbIe9Y/EtNk+AOwi9kNVk7c4ToB1+y2JyZDSXTjuem05wkDgL796K92Yt3rH+wJWvCiNUOwvo
+	MyvDiBBHLT8Ob8t9jWLYnpmDtFUIIe99KixkUJ6nfLldho12tMCzmJXBE2ScIfpNjVmhPC0/wNf
+	ebQitSUE7iWqHbYcvo84dBPZbGg/zr1190b0mF+9ZmtcAWEiHnaVPNjhpuyUoXZRJ6yqeXJkO+j
+	LO86Fcim7Ofw1+oVGgZ92WbvLmHVgUqdOoUUfK7YlAh3cElmZxJV+BbcN0A9Wz75Sx4UZldMelG
+	VRNKkGnDJH1P1d9vyCXjhdUn0azzGpNpVqLSkFHm9wRCTsv+833OhGWNU+MIbViWQdINU1Op1DG
+	HD2ZlkxhnRp1Q35cbFpJtTl8i/Wq33jspVSFlla7lV050au7SfPP2iguV4n7m6HhMLq/gq5bxPt
+	QOSy08HlQW1VpYNh7S9sZN5ZjJspiIbnUnB69gOP2zC/xMXoq06hlUuOaVomZnqAY5UFsaMGv6w
+	4iwi0xi4U58UNdffpPL42GjwPT7ExhzVUkDTRnognqNPsSBEqOv3v1/CTnxo5LXMpqYETNIH5dF
+	KrQ4UiABXkQFFpniRJOSCusAD3XGVQsN6XZAv9JS6jHhUc0QYSOvka2bOo5hRRw==
+X-Received: by 2002:a05:693c:2d81:b0:386:b526:251e with SMTP id 5a478bee46e88-38a57603baemr4161077eec.10.1797451290490;
+        Wed, 16 Dec 2026 12:01:30 -0800 (PST)
+Received: from mx0b-00164701.pphosted.com (68-181-17-225.usc.edu. [68.181.17.225])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm14375660eec.6.2026.12.16.12.01.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 12:01:30 -0800 (PST)
+From: Mahdi Alizadeh <alizademhdi@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>
+Cc: Emil Tsalapatis <emil@etsalapatis.com>,
+	Josh Don <joshdon@google.com>,
+	Barret Rhoden <brho@google.com>,
+	Hao Luo <haoluo@google.com>,
+	sched-ext@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
+Date: Wed, 16 Dec 2026 12:00:09 -0800
+Message-ID: <20261216200009.99151-1-alizademhdi@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,131 +103,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260806233609.212337-1-seanjc@google.com> <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com> <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
- <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-In-Reply-To: <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-From: John Stultz <jstultz@google.com>
-Date: Wed, 16 Dec 2026 12:01:15 -0800
-X-Gm-Features: Aa3M54rkIHlfUMKV0wLwWaVIYOf88X2CP99RDEjAhuRZf58VFItFavR331KPmUc
-Message-ID: <CANDhNCpyzQW_EC-ozoDRXnXuuyQLLqJ6CMXrB8aET1GMnwbhSg@mail.gmail.com>
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-To: Sean Christopherson <seanjc@google.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, David Woodhouse <dwmw2@infradead.org>, 
-	Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>, 
-	Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
-	Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>, 
-	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
-	Jan Kiszka <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Juergen Gross <jgross@suse.com>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, linux-coco@lists.linux.dev, 
-	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>, 
-	Thomas Gleixner <tglx@linutronix.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 11:11=E2=80=AFAM Sean Christopherson <seanjc@google=
-.com> wrote:
-> On Wed, Dec 16, 2026, Dave Hansen wrote:
-> > On 11/4/26 11:37, Sean Christopherson wrote:
-> > > Note, this also provides meaningful hardening for SNP and TDX.  /me s=
-tares intently
-> > > in the direction of Dave and Boris.
-> >
-> > We've got to find a way to do this that doesn't involve applying 51
-> > patches to tip in one go. Keep me honest here, but I _suspect_ you've
-> > never pulled 51 of someone else's patches into your tree at once,
-> > either. I'm a bit surprised you'd expect tip to do that.
->
-> I don't care if it takes multiple rounds, but I've been working on this f=
-or nearly
-> two years, and have heard little more than crickets.  And I put a *lot* o=
-f effort
-> into ordering the patches such that the more urgent stuff is earlier in t=
-he series
-> and can be grabbed in stages.
->
-> > That said, there does appear to be some good material here, including
-> > some no-brainers, like 02/51 and 05/51.
-> >
-> > I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
-> > potentially bogus host PV clock. Timekeeping also isn't my strong suit.
->
-> There are multiple affected clocks in the kernel: sched_clock, wall time,=
- and
-> the clocksources used for core timekeeping.
->
-> Each of those clocks has interactions with PV behavior, multiplied by eac=
-h supported
-> hypervisor having different capabilities, behaviors, and bugs.
->
-> The crux of the problem is that no one has actively maintained the result=
-ing mess
-> for the 10+ years that we've been piling PV hacks on top, probably precis=
-ely because
-> trying to properly fix anything requires touching three different types o=
-f clocks,
-> gory TSC quirks, and code for half a dozen hypervisors.
->
-> E.g. the whole thing that kicked off my interest in this was a hack to fo=
-rce the
-> kernel to use SNP's secure TSC for sched_clock[*].  We've collectively be=
-en piling
-> on those types of hacks for *years*, all over the place.  So yeah, disent=
-angling
-> that in a way that is remotely reviewable and doesn't break existing setu=
-ps for
-> one hypervisor or another takes a ton of patches.
->
-> [*] https://lore.kernel.org/all/20250106124633.1418972-13-nikunj@amd.com
->
-> > So, how about this: As long as somebody who knows their stuff in this
-> > area, like:
-> >
-> >       TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
-> >       M:      John Stultz <jstultz@google.com>
-> >       M:      Thomas Gleixner <tglx@kernel.org>
-> >
-> > gives a broad thumbs up on this (not a detailed review), we can start
-> > peeling off the cleanups or other independent, reviewed pieces of this.
->
-> I think that's going to fail miserably.  This series is bisection-friendl=
-y and so
-> can be taken in chunks, but in my experience, decomposing this into multi=
-ple
-> independent series is a fool's errand.
+simple_select_cpu() and sdt_select_cpu() insert the waking task into
+SCX_DSQ_LOCAL whenever scx_bpf_select_cpu_dfl() sets @is_idle. On an
+SCX_WAKE_SYNC wakeup, scx_select_cpu_dfl() can return the waker's CPU
+while the waker is still running there, as long as that CPU's local DSQ
+is empty and some other CPU is idle, and scx_bpf_select_cpu_dfl() sets
+@is_idle for it as for any CPU it returns.
 
-Hey Sean!
+Two tasks that wake each other through a pipe can therefore keep one
+CPU busy through its local DSQ: each wakeup is inserted there, and the
+waker then blocks. dispatch_one() doesn't call ops.dispatch() while the
+local DSQ has a task, so that CPU never moves anything from SHARED_DSQ.
+A task that may only run on that CPU, such as one of its per-CPU
+kworkers, waits in SHARED_DSQ until the pair moves away or the watchdog
+disables the scheduler. On Linux 7.3:
 
-So first, my apologies! As someone who's been maintaining an 80+ patch
-patch-series and trying to trickle changes in upstream over multiple
-years (and somehow the larger series never seems to shrink!), I can
-understand how difficult and tedious that can be.
+  sched_ext: BPF scheduler "sdt" disabled (runnable task stall)
+  sched_ext: sdt: kworker/2:0[94407] failed to run for 30.480s
 
-But since I'm already unfortunately overwhelmed with my own work, when
-a 0/50 coverletter shows up, it instantly overflows my review ability.
-I can't even pretend to put it on a todo queue. :(
-(And that's before I glaze over at SNP and TDX, which I have no
-familiarity with - can we maybe point to the LPC discussions - I see
-there have been some - on this to help ramp folks up)
+Clear SCX_WAKE_SYNC from the flags passed to scx_bpf_select_cpu_dfl().
+A CPU it then returns with @is_idle set was idle and has been claimed
+for the task, so the local insert can't land behind a running waker,
+and the CPU calls ops.dispatch() again as soon as its task stops. What
+is given up is placing the wakee on the busy waker's CPU, which these
+schedulers could only do through its local DSQ.
 
-Now, I'll admit to my capacity running too thin to properly justify
-having my name there in the maintainers list these days (Thomas has
-really been carrying all the weight for a long while, and I'd be eager
-to promote others, maybe DavidW to help).
+Inserting with SCX_ENQ_IMMED, as scx_qmap does, also removes the stall,
+but it costs much more here: every wakeup that can't run at once goes
+back through ops.enqueue() into the single SHARED_DSQ.
 
-But for reviewers' sake, I'd recommend trying to go with much smaller
-patch sets (a quick patch or two can often be a really nice break from
-whatever of my own troubles I'm currently stumped on).
+Found by model checking the BPF programs against a model of sched_ext's
+dispatch rules, then reproduced and tested on Linux 7.3; numbers below
+the cut.
 
-thanks
--john
+Fixes: 2a52ca7c9896 ("sched_ext: Add scx_simple and scx_example_qmap example schedulers")
+Fixes: 36929ebd17ae ("tools/sched_ext: add arena based scheduler")
+Signed-off-by: Mahdi Alizadeh <alizademhdi@gmail.com>
+---
+Clearing SCX_WAKE_SYNC in ops.select_cpu() is what Andrea suggested for
+schedulers that need their own sync handling:
+https://lore.kernel.org/r/axLiLhjAB9KwpVjp@gpd4
+scx_flatcg gets the same change in a separate series.
+
+Tested on Linux 7.3 (AMD EPYC 9634, 168 CPUs, bare metal) with the
+samples built from the 7.3 tree. scx_simple.bpf.c and scx_sdt.bpf.c are
+the same in sched_ext/for-next; the patch applies there and the samples
+build with it, but it was not run on a newer kernel.
+
+Reproducer: two threads ping-pong through pipes on CPUs X and Y (after
+starting pinned to X), and a third thread pinned to X sleeps 1 ms in a
+loop.
+
+- Unpatched, 45 s runs: the watchdog disabled scx_simple in 3 of 4 runs
+  and scx_sdt in 2 of 3; in the others the pinned thread didn't run for
+  5 s and 25 s. A later 90 s run of each stalled at 45 s ("pingstall
+  failed to run for 44.846s" / "44.605s"). Under "taskset -c 2,3 perf
+  bench sched pipe" both processes sat on one CPU in 42 of 42 one-second
+  samples.
+- Patched: 90 s of the same test, and 300 s each of unpinned
+  "perf bench sched pipe" and "stress-ng --switch 42 --futex 42" on CPUs
+  84-167: no watchdog exit, the pinned thread at most 21 ms late, and
+  no per-CPU kworker waiting longer than 21.1 ms.
+
+Cost (CPUs 84-167, other jobs on the machine; pipe: mean of 3 runs,
+ops/s; switch: one 10 s run of "stress-ng --switch 42", bogo ops/s):
+
+                       fair    unpatched  SCX_ENQ_IMMED  this patch
+  simple: pipe, 2 CPUs 87.8k   79.9k      52.6k          63.9k
+          switch       6.55M   3.97M      0.21M          10.4M
+  sdt:    pipe, 2 CPUs 87.6k   83.2k      43.5k          68.0k
+          switch       6.55M   3.93M      0.29M          12.0M
+
+The unpatched switch numbers come from batching: scx_simple did 1.4k
+context switches/s there, the fair class 14.6M. With SCX_ENQ_IMMED,
+81% of the cycles went to native_queued_spin_lock_slowpath, mostly on
+SHARED_DSQ's lock. Against SCX_ENQ_IMMED, unpinned pipe, hackbench and
+schbench moved within their run-to-run spread, except one slow
+hackbench run of scx_simple with this patch (12.7 s against 7.1 and
+7.2 s).
+
+ tools/sched_ext/scx_sdt.bpf.c    | 10 +++++++++-
+ tools/sched_ext/scx_simple.bpf.c | 10 +++++++++-
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/tools/sched_ext/scx_sdt.bpf.c b/tools/sched_ext/scx_sdt.bpf.c
+index a1e33e6c41..014e91d43d 100644
+--- a/tools/sched_ext/scx_sdt.bpf.c
++++ b/tools/sched_ext/scx_sdt.bpf.c
+@@ -616,7 +616,15 @@ s32 BPF_STRUCT_OPS(sdt_select_cpu, struct task_struct *p, s32 prev_cpu, u64 wake
+ 		return 0;
+ 	}
+ 
+-	cpu = scx_bpf_select_cpu_dfl(p, prev_cpu, wake_flags, &is_idle);
++	/*
++	 * Leave SCX_WAKE_SYNC out. With it, scx_bpf_select_cpu_dfl() can return
++	 * the waker's CPU, with @is_idle set, while the waker still runs there.
++	 * Two tasks waking each other would then keep that CPU's local DSQ
++	 * occupied, the CPU would not call ops.dispatch(), and a task waiting
++	 * in SHARED_DSQ that only this CPU may run would never run.
++	 */
++	cpu = scx_bpf_select_cpu_dfl(p, prev_cpu, wake_flags & ~SCX_WAKE_SYNC,
++				     &is_idle);
+ 	if (is_idle) {
+ 		stat_inc_select_idle_cpu(stats);
+ 		scx_bpf_dsq_insert(p, SCX_DSQ_LOCAL, SCX_SLICE_DFL, 0);
+diff --git a/tools/sched_ext/scx_simple.bpf.c b/tools/sched_ext/scx_simple.bpf.c
+index cc40552b2b..90804968a1 100644
+--- a/tools/sched_ext/scx_simple.bpf.c
++++ b/tools/sched_ext/scx_simple.bpf.c
+@@ -57,7 +57,15 @@ s32 BPF_STRUCT_OPS(simple_select_cpu, struct task_struct *p, s32 prev_cpu, u64 w
+ 	bool is_idle = false;
+ 	s32 cpu;
+ 
+-	cpu = scx_bpf_select_cpu_dfl(p, prev_cpu, wake_flags, &is_idle);
++	/*
++	 * Leave SCX_WAKE_SYNC out. With it, scx_bpf_select_cpu_dfl() can return
++	 * the waker's CPU, with @is_idle set, while the waker still runs there.
++	 * Two tasks waking each other would then keep that CPU's local DSQ
++	 * occupied, the CPU would not call ops.dispatch(), and a task waiting
++	 * in SHARED_DSQ that only this CPU may run would never run.
++	 */
++	cpu = scx_bpf_select_cpu_dfl(p, prev_cpu, wake_flags & ~SCX_WAKE_SYNC,
++				     &is_idle);
+ 	if (is_idle) {
+ 		stat_inc(0);	/* count local queueing */
+ 		scx_bpf_dsq_insert(p, SCX_DSQ_LOCAL, SCX_SLICE_DFL, 0);
+
+base-commit: 8c5152f540fb3d9811aef1c94b8c3c959c62a2b3
+-- 
+2.43.0
+
