@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447254;
-	b=G6yuxkJPf4cOQTPdqj7hoLzgrVBYIqljbe3rzNHUTj5EDl+ko0DAaCkDqM+6FPHbVfFx
-	 LGn7tMDrUd6+4YCbLxveSiL5Iqt4EZSBj5y0A6+Pmzn2o5fi3pbjosAidr4IfwbuBmlB6
-	 7RzC+kFCleG9rv6ZmJCqdkx94diyBNj4vJejSDQnGvOtK8GYvTe3D9NhRS27dsTUuv/nm
-	 5OPeLvpCo2eVq9pEEqFv9KwJ3I7smPjAclrs91aGF1tZURFYU8Bmqdc0DJTsTJxJkOTVR
-	 L7iRbbtl/AFoQbtjO2C1CrqGOWKyk3l1ik+7Cpru4/LWz1ONRZvvGB5R4Uj5f5x8ITA==
+	t=1797447282;
+	b=QZB0n8/bVAeYP1rUmWMlrbRer0oPf583rHDab+HQkK/lO1n5Vp2vFVhsX7coczNzTrjs
+	 WFDMg8UOTZxlrmQYiYEBugKdVsXNRIK/HrSzTWyPhtU6HLMOp3QyTUVCMHobyHy86QZA5
+	 BlRKbJenJxk9O9fKzCsHyQySCz/97thj/lDvpvZoBtFWJlbWQnnX36qL7wDvnKDf8Ys/Z
+	 X/DMM8d/dn3NvaYn9m4vXoXQToTgXUdjGNFppKdsRQyTFScWwbcY7xO+GuoFpYaxO5/4P
+	 AbHOgMlnwEo8bg6OT6I7hjVwR8y/OCvXrw6Hacdh3ANTCjEMl6w48OEOdXgzyp85daA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447254;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=8HRm6fC7OnYD4A1f3r2Dl2e9fEP/HeUPdmqrzMfHFtU=;
-	b=EvmzzXQLGTtcgWQajnr+0cqiDUeZaVNjbzcZg/R49kRAuZIbjgU0kQ/gOFbqdPXKIoiQ
-	 PnOWXkrqYV/MQfFyhwkTEpb5pE31ALyhZ9JV02e6nUoCmQ7Msznf7puvhNGJBj3bzAkE+
-	 f+tcHb9Qx7+8eQxX2ncak/JRYz9iIv9la0unJZEkZy3FOl6etzQOAhGZnuzcgJ0H9hn+D
-	 Maf/ZvzH1++x9Hs61WPGg1/o3LDlqWfUO9TkTZ58/D6XTBZiCcoRQPl+9XV79bDfZHKeb
-	 ATNxMCKXR3TpzDNKLbrbPKSyKuw9y/iNnThahCLpGomvEzrqQGOElJwVJR57EomdFow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447282;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9E2xflsE/EkYBTw+4oFABFCOFSkbLq3iHHT1Xae0sUY=;
+	b=thM4Xhbxu1fA8A/F1jU51V8tEIQwKBqKQz1QOexPbNY5ZW6zeyX7cF4eTM0oKrKui78z
+	 UvZ3e8aXzA5IZdYTnbiH4uQHKlTuHKo0VE+cGDGsjEgAf6uSXw2PES1UO8oFe5xHqOoav
+	 Bl0RYz5XtXOxquyZc9HX0aJ8mCTeU1+juhcIbqO75aQSMLD7CbrT+3SAyZCI7PoZqvCQm
+	 xff/j+BJ6Wc4paTFIleyCpDvf6OyQDnX9DkS9jC8JYaThPBBR0Fkw3wKuH/y7P1hhJ3Mx
+	 yos8scuqPElFuxPUgZTR2biB8GU41HfMVZNMLIl0K0Izydr/HVZid5OqlgsnJlj4roA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqnUk7IA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh5zw3us;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F703606A32D;
-	Wed, 16 Dec 2026 18:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19AF0606A327;
+	Wed, 16 Dec 2026 18:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqnUk7IA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB451F01565;
-	Wed, 16 Dec 2026 18:54:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh5zw3us
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA6B31F00936;
+	Wed, 16 Dec 2026 18:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447253;
-	bh=8HRm6fC7OnYD4A1f3r2Dl2e9fEP/HeUPdmqrzMfHFtU=;
-	h=Date:From:To:Cc:Subject;
-	b=OqnUk7IAzYdEfKVLLOwPBDUO/5QvsRjgglGRrKNozNgnTn7j0+qNRFJUPv423FxbD
-	 Dv3yaSv+Oa80ghGay3Y2OW/0kgvcff+zlisOrsDj400h4L/deyvqiws50SzB9DOYBR
-	 YNkm7W4ZGtRgbSaDBLlfEwUC5Vnjym/MUkWXz+ujG4IH8YGQBjuO1vi7ODAclDIoy3
-	 5rD8bBu5egGsQI42QS9CWAiyvKcwqz6rFihb9r2Cp9VAJ+nnNvFl+gBxsLzC9pNbYX
-	 8GJgbVNYomDudpSLjZjGHlqhcuIBdeyr/6yd+zjlxLpjILEWxY7x43o1/ITZK+VoeN
-	 jsfSuGMogI7MA==
-Date: Wed, 16 Dec 2026 10:54:12 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] KVM/arm64 updates for 7.5
-Message-ID: <ayLeVEx03Kp3adBG@kernel.org>
+	s=k20260515; t=1797447282;
+	bh=9E2xflsE/EkYBTw+4oFABFCOFSkbLq3iHHT1Xae0sUY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Jh5zw3uskOY1poZ7HNL3piSqO7y27imTmcC+eNRqplLbu4zLiHmUUgjn9eXZnH04i
+	 jbl8XU73F+ESEUm1BQCN4pIlEziYy6kdAlTntCCulfl7dFvHXFv67xM7BPi6lwRPVs
+	 V0abHPLUG0menk7QS9NtkmBAVIsbBBf9Xd79Qy8kfMfFFVstvxb25a4gtQzUx5/ltn
+	 EknY5BMXYAU3H7InGVjZJXRQVnLMSLhlnr74WyuSypg35vBhaLwm3RR7vM7UsXCYoV
+	 CSGrRZ13A55aJxzfS+WeoYEscVoLPSC1U3vWHjjA8xXMemswoiK+CiSOSpsl9JYxJ/
+	 uWBDwXvATUasQ==
+Subject:
+ Re: [PATCH net-next v16 2/3] net: cortina: Add CS7542 CPU network datapath
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
+ ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 18:54:40 +0000
+Message-ID: <179744728053.3136.5983795390339355853@kernel.org>
+In-Reply-To: <20261213-b4-cs7542-ethernet-v16-2-0cf059deb94b@gmail.com>
+References: <20261213-b4-cs7542-ethernet-v16-2-0cf059deb94b@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,198 +66,429 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-Hi Paolo,
+Thank you for your contribution! Sashiko AI review found 10 potential
+issue(s) to consider.
 
-Here's the bulk of the KVM/arm64 changes for 7.5. Well, if you could call
-it that. The deluge of fixes continues which mixed poorly with bandwidth
-limitations, leading to this release being quite thin.
+Critical: 0 · High: 0 · Medium: 8 · Low: 2
 
-The biggest update we have here is the sysreg infrastructure is now shared
-with S390. Included here is the arm64 patch prefix which is on a topic
-branch appearing in both ours and the KVM/s390 pull [1]. Besides that, we've
-picked a bunch of new architectural features for protected VMs and various
-minor fixes and improvements throughout the shop.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I do not see the fix volume decreasing, so please anticipate several pull
-requests coming your way this release cycle. Also, I notice you haven't
-pulled Marc's final batch of fixes yet [2]. Ideally that goes into 7.4,
-if you want me to pull the fixes and re-tag then please let me know.
+- [Medium] The CS7542_ETHERNET Kconfig entry says `depends on
+  ARCH_CORTINA_ACCESS || COMPILE_TEST`, but `config ARCH_CORTINA_ACCESS`…
+- [Medium] The driver depends on a "CS7542 global reset controller" that
+  supplies seven exclusive resets (ni, fe, tm, sch, qm, dma, xram).
+- [Medium] cs_ne_probe_port() advertises all four RGMII variants through
+  phy_interface_set_rgmii(), and the binding allows rgmii, rgmii-id,…
+- [Medium] cs_ne_drain() calls reset_control_status() for the NI, DMA and
+  QM resets and returns any negative value as a hard error.
+- [Medium] In cs_ne_rx_poll(), any descriptor the parser rejects sets
+  port->rx_fault permanently.
+- [Medium] The commit message says "A descriptor can be visible before
+  the DMA writes reach DDR." The only guard against reading too early is…
+- [Medium] cs_ne_start_xmit() pads in software only to CS_NE_TX_MIN_LEN
+  (24 bytes), and only on the linearized path (`if (total <…
+- [Medium] net: cortina: DMA_FROM_DEVICE discards __GFP_ZERO in
+  cs_ne_rx_refill()
+- [Low] cs_ne_check_reserved_memory() accepts only a reserved region
+  whose base is exactly 0x1c000000 and whose size is exactly SZ_64M.
+- [Low] When cs_ne_drain() or cs_ne_assert_resets() fails during
+  teardown, cs_ne_hw_cleanup() sets ne->dma_pinned and returns.
 
-Hope you get to have a restful holiday break. Please pull :)
+--
 
-Thanks,
-Oliver
+net: cortina: Add CS7542 CPU network datapath
 
-[1]: https://lore.kernel.org/kvm/20261210154702.50581-1-borntraeger@linux.ibm.com/
-[2]: https://lore.kernel.org/kvmarm/20261211135514.2777344-1-maz@kernel.org/
+This adds a driver for the Cortina CS7542 network engine. It has three
+GMACs driven through phylink, per-port RX NAPI that copies from
+queue-manager DMA pools, and a shared coherent TX ring. It also sets up
+the FE, scheduler and traffic manager blocks so that traffic reaches the
+CPU by ingress port.
 
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+> diff --git a/drivers/net/ethernet/cortina/Kconfig b/drivers/net/ethernet/cortina/Kconfig
+> index aaf9e294b70b9..b933adf608ad2 100644
+> --- a/drivers/net/ethernet/cortina/Kconfig
+> +++ b/drivers/net/ethernet/cortina/Kconfig
+> @@ -20,4 +20,18 @@ config GEMINI_ETHERNET
+>  	help
+>  	  This driver supports StorLink SL351x (Gemini) dual Gigabit Ethernet.
+>  
+> +config CS7542_ETHERNET
+> +	tristate "Cortina CS7542 network engine"
+> +	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
 
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+[Severity: Medium]
+Is ARCH_CORTINA_ACCESS defined anywhere? A tree-wide grep for
+ARCH_CORTINA finds only this depends line, so Kconfig treats the symbol
+as n.
 
-are available in the Git repository at:
+That leaves COMPILE_TEST as the only way to enable CS7542_ETHERNET. On a
+real CS7542 configuration the driver can't be selected without it.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/kvmarm/kvmarm.git/ tags/kvmarm-7.5
+The commit message says "Allow compiler coverage on other architectures
+via COMPILE_TEST", which suggests native builds work without it. Should
+this depend on an existing platform symbol, or should the series add
+ARCH_CORTINA_ACCESS?
 
-for you to fetch changes up to fac859ecd6fe989a322ca8c9e8dfb2a3428bf207:
+[ ... ]
 
-  Merge branch 'kvm-arm64/optimize-pagesplit' into kvmarm/next (2026-12-15 22:00:06 -0800)
+> diff --git a/drivers/net/ethernet/cortina/cs752x_ne.c b/drivers/net/ethernet/cortina/cs752x_ne.c
+> new file mode 100644
+> index 0000000000000..9f2331ee21eb9
+> --- /dev/null
+> +++ b/drivers/net/ethernet/cortina/cs752x_ne.c
+> @@ -0,0 +1,2225 @@
 
-----------------------------------------------------------------
-KVM/arm64 changes for 7.5
+[ ... ]
 
- - Expand the set of CPU features exposed to protected VMs, adding
-   support for self-hosted debug and SVE alongside a laundry list of
-   previously hidden features that already have hypervisor support
+> +static int cs_ne_check_reserved_memory(struct cs_ne *ne)
+> +{
 
- - Minor restructuring of KVM/arm64's sysreg emulation and associated
-   headers so they can be shared with the arm64 variant of KVM on s390
+[ ... ]
 
- - Optimize hugepage splitting by allowing page table walks to limit
-   how far down the hierarchy they descend, avoiding unnecessary visits
-   of level-3 PTEs and improving dirty log ioctl latency
+> +	/* Only the 512 MiB DDR layout is currently verified on CS7542. */
+> +	if (!rmem || !no_map || rmem->base != 0x1c000000 || rmem->size != SZ_64M)
+> +		return dev_err_probe(ne->dev, -EINVAL, "unsupported QM DDR reservation\n");
+> +	return 0;
+> +}
 
- - Additional stage-2 MMU optimizations, resuming page table teardown
-   at the next valid IPA and fast-failing PMD promotion for non-PMD
-   folios to avoid an unnecessary host stage-1 walk
+[Severity: Low]
+Should the binding document this fixed base and size?
 
- - Improvements to pKVM hyp tracing, adding tracepoints for guest and
-   host HVCs along with ESR exception class reporting in hyp_enter
+In cortina,cs7542-ethernet.yaml, memory-region has only maxItems: 1 and
+a description. cs_ne_check_reserved_memory() rejects anything except a
+no-map region at exactly 0x1c000000 with size SZ_64M. A DT that passes
+dt_binding_check can therefore still fail probe with -EINVAL.
 
- - Various fixes across KVM/arm64, including stricter enforcement of
-   disallowed AArch32 execution, clearing VDISR_EL2 when FEAT_RAS is
-   hidden, skipping empty TLBIs on unmap, enforcing the 16-bit INTID
-   limit on the GICv5 IRS, topping up the MMU memcache on stage-2
-   faults, and always trapping MPAM registers
+[ ... ]
 
- - Debugging improvements to the set_id_regs selftest
+> +static int cs_ne_rx_poll(struct napi_struct *napi, int budget)
+> +{
 
-----------------------------------------------------------------
-Atish Patra (1):
-      KVM: arm64: Skip deferred TLB invalidation for empty unmaps
+[ ... ]
 
-Fuad Tabba (28):
-      KVM: arm64: Resume stage-2 teardown where the walk stopped
-      KVM: arm64: Resume a pKVM stage-2 teardown at the next mapping
-      KVM: arm64: Only allow ptrauth for a pVM on a system with full ptrauth
-      KVM: arm64: Don't advertise the host's MTE_frac to protected VMs
-      KVM: arm64: Add support for self-hosted debug in protected guests
-      KVM: arm64: Remove redundant kern_hyp_va() calls from the pKVM FP sync
-      KVM: arm64: Allocate a protected vCPU's SVE state at EL2
-      KVM: arm64: Advertise ID_AA64ZFR0_EL1 to protected VMs
-      KVM: arm64: Allow protected VMs to use SVE
-      KVM: arm64: Move the VM's FGU initialisation into config.c
-      KVM: arm64: Report an incomplete feature map with WARN_ON()
-      KVM: arm64: Advertise the GICv3 CPU interface to protected VMs on GICv5
-      KVM: arm64: Compute a protected vCPU's fine-grained traps at EL2
-      KVM: arm64: Advertise TCR2, SCTLR2, S1PIE and S1POE to protected VMs
-      KVM: arm64: Advertise MOPS to protected VMs
-      KVM: arm64: Advertise FPMR to protected VMs
-      KVM: arm64: Advertise HBC, CLRBHB, RPRFM, CSSC and LUT to protected VMs
-      KVM: arm64: Advertise FAMINMAX, LSFE, LSUI and FPRCVT to protected VMs
-      KVM: arm64: Advertise AFP and RPRES to protected VMs
-      KVM: arm64: Advertise ECBHB, TIDCP1, TTST and LVA to protected VMs
-      KVM: arm64: Advertise FP8 and F16MM to protected VMs
-      KVM: arm64: Advertise ECV, HAFT and ETS3 to protected VMs
-      KVM: arm64: Trap guest MPAM accesses whenever MPAM is implemented
-      KVM: arm64: gic-v5: Limit IRS_IDR2.ID_BITS to 16 bits
-      KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't allowed
-      KVM: arm64: Remove AArch32 from the host's view of protected VMs
-      KVM: arm64: Update the host's copy of a protected vCPU's mode on every exit
-      KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
+> +	while (!fault && !READ_ONCE(port->rx_fault) && rd != wr && done < budget) {
+> +		/* The producer can advance before DMA reaches DDR. Wait once
+> +		 * for the whole snapshot. Later arrivals get their own deadline.
+> +		 */
+> +		if (!port->rx_batch_due) {
+> +			port->rx_batch_end = wr;
+> +			port->rx_batch_due = ktime_add_us(ktime_get(), CS_NE_RX_SETTLE_US);
+> +		}
+> +		if (ktime_before(ktime_get(), port->rx_batch_due)) {
+> +			retry_at = port->rx_batch_due;
+> +			break;
+> +		}
 
-Leonardo Bras (3):
-      KVM: arm64: Avoid re-testing walk_continue
-      KVM: arm64: Add support for early termination of table walk recursion
-      KVM: arm64: Make stage2_split_walker() skip unnecessary walks
+[Severity: Medium]
+Is the 16us CS_NE_RX_SETTLE_US deadline a guaranteed hardware bound?
+The commit message says "A descriptor can be visible before the DMA
+writes reach DDR". This timer is the only thing that orders the producer
+pointer against the buffer contents.
 
-Lorenzo Stoakes (ARM) (1):
-      KVM: arm64: Unconditionally top up the mmu memcache on user fault
+Once the deadline passes, cs_ne_rx_packet() copies the data through
+cs_ne_rx_buf_cpu() and skb_put_data()/memcpy().
+dma_sync_single_range_for_cpu() only handles caches, so the copy gets
+whatever is in DDR at that moment.
 
-Marc Zyngier (1):
-      KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
+Only the first mapping in cs_ne_rx_refill() uses __GFP_ZERO. Recycled
+buffers are not cleared, so cs_ne_rx_recycle() returns them to the QM
+still holding the previous packet's bytes.
 
-Mark Brown (3):
-      KVM: selftests: arm64: Report set_id_reg reads of test registers as tests
-      KVM: selftests: arm64: Report register reset tests individually
-      KVM: selftests: arm64: Make set_id_regs bitfield validity checks non-fatal
+If a DMA write lands after 16us, for example under AXI or QM contention,
+could the new skb be built partly from an earlier packet's payload from
+the same pool? That packet could have been meant for another socket or
+netns.
 
-Minhang Zhang (2):
-      KVM: arm64: Clear the guest's view of DISR_EL1 when RAS is hidden
-      KVM: arm64: Only clamp MTE_frac when the VM has MTE
+[ ... ]
 
-Oliver Upton (7):
-      Merge branch 'kvm-arm64/mmu-misc-7.5' into kvmarm/next
-      Merge branch 'kvm-arm64/pkvm-cpu-features' into kvmarm/next
-      Merge branch 'kvm-arm64/hyp-trace-7.5' into kvmarm/next
-      Merge branch 'kvm-arm64/selftests-7.5' into kvmarm/next
-      Merge branch 'kvm-arm64/sysregs-s390' into kvmarm/next
-      Merge branch 'kvm-arm64/fixes-7.5' into kvmarm/next
-      Merge branch 'kvm-arm64/optimize-pagesplit' into kvmarm/next
+> +		port->rx_owned_polls = 0;
+> +		next = FIELD_GET(XR_NEXT_LINK, w1);
+> +		if (!cs_ne_rx_in_ring(port, next) || next == rd) {
+> +			fault = true;
+> +			break;
+> +		}
+> +		if (cs_ne_rx_distance(port, rd, next) > cs_ne_rx_distance(port, rd, wr)) {
+> +			fault = true;
+> +			break;
+> +		}
+> +		units = (next > rd ? next : port->rx_end) - rd;
+> +		if (!cs_ne_rx_packet(port, desc, w1, units * 8, &recycled)) {
+> +			fault = true;
+> +			break;
+> +		}
 
-Steffen Eiden (11):
-      KVM: arm64: Route VM ID register accesses through helpers
-      KVM: arm64: Refactor idreg caching into dedicated structure
-      KVM: arm64: Extract number of sys_reg_desc into a constant
-      arm64: sysreg: Convert OSLSR to automatic register generation
-      arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
-      arm64: Prepare headers for sysreg sharing with s390
-      arm64: Share system register related headers and functions with s390
-      KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
-      KVM: arm64: Prepare sys_regs.c for sharing with s390
-      KVM: arm64: Share system register code with s390
-      KVM: arm64: Remove unused gicv5 include
+[ ... ]
 
-Vincent Donnefort (6):
-      KVM: arm64: Fast fail transparent_hugepage_adjust() for non-PMD folios
-      KVM: arm64: Add missing exception classes to kvm_arm_exception_class
-      KVM: arm64: Use HYP_REASON_ERET_HOST on trace_hyp_exit from PSCI_CPU_ON
-      KVM: arm64: Add ESR class to the hyp_enter hyp event
-      KVM: arm64: Add guest_hvc hyp event
-      KVM: arm64: Add host_hvc hyp event
+> +	if (fault && !READ_ONCE(port->rx_fault)) {
+> +		WRITE_ONCE(port->rx_fault, true);
+> +		DEV_STATS_INC(port->ndev, rx_fifo_errors);
+> +		netdev_err(port->ndev, "RX stopped at rd=%#x wr=%#x next=%#x; rebind required\n",
+> +			   rd, wr, next);
+> +	}
 
- Documentation/arch/arm64/asymmetric-32bit.rst   |   4 +-
- Documentation/virt/kvm/arm/pkvm.rst             |  13 +-
- arch/arm64/include/asm/cache.h                  |   3 +
- arch/arm64/include/asm/cputype.h                |   3 +
- arch/arm64/include/asm/kvm_arm.h                |  13 +-
- arch/arm64/include/asm/kvm_emulate.h            |   5 +-
- arch/arm64/include/asm/kvm_host.h               | 105 ++++---
- arch/arm64/include/asm/kvm_hyp.h                |   6 +
- arch/arm64/include/asm/kvm_hypevents.h          |  55 +++-
- arch/arm64/include/asm/kvm_pgtable.h            |  11 +-
- arch/arm64/include/asm/kvm_pkvm.h               |  16 +-
- arch/arm64/include/asm/spectre.h                |  13 +-
- arch/arm64/include/asm/sysreg.h                 |  12 +-
- arch/arm64/kernel/vdso32/Makefile               |   2 +
- arch/arm64/kvm/Kconfig                          |   1 +
- arch/arm64/kvm/arm.c                            |  34 ++-
- arch/arm64/kvm/config.c                         |  36 ++-
- arch/arm64/kvm/guest.c                          |  11 +-
- arch/arm64/kvm/hyp/include/hyp/switch.h         |  10 +-
- arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h      |  15 +-
- arch/arm64/kvm/hyp/include/nvhe/pkvm.h          |   1 +
- arch/arm64/kvm/hyp/nvhe/Makefile                |   4 +-
- arch/arm64/kvm/hyp/nvhe/hyp-main.c              |  31 +--
- arch/arm64/kvm/hyp/nvhe/pkvm.c                  |  73 +++--
- arch/arm64/kvm/hyp/nvhe/psci-relay.c            |   2 +-
- arch/arm64/kvm/hyp/nvhe/switch.c                |  18 +-
- arch/arm64/kvm/hyp/nvhe/sys_regs.c              | 355 ++++++++++++++++++++++--
- arch/arm64/kvm/hyp/pgtable.c                    |  71 ++++-
- arch/arm64/kvm/hyp_trace.c                      |  52 +++-
- arch/arm64/kvm/mmu.c                            |  67 +++--
- arch/arm64/kvm/pkvm.c                           |  11 +-
- arch/arm64/kvm/reset.c                          |   2 +
- arch/arm64/kvm/sys_regs.c                       | 144 ++++++----
- arch/arm64/kvm/sys_regs.h                       |   1 +
- arch/arm64/kvm/vgic/vgic-irs-v5.c               |   4 +
- arch/arm64/tools/sysreg                         |  14 +
- arch/s390/kvm/arm64/arm.c                       |   2 +
- arch/s390/kvm/arm64/guest.c                     |   6 +
- include/kvm/arm_arch_timer.h                    |   2 -
- tools/arch/arm64/include/asm/sysreg.h           |  12 +-
- tools/testing/selftests/kvm/arm64/set_id_regs.c | 152 +++++++---
- 41 files changed, 1030 insertions(+), 362 deletions(-)
+[Severity: Medium]
+Can one unexpected descriptor permanently disable RX on this port?
+
+Every rejection from cs_ne_rx_packet() latches rx_fault. That covers
+HDRE_CPU_HEADER_HI being clear, nbufs > CS_NE_RX_MAX_BUFS, desc_len too
+short for the buffer list, and a failed cs_ne_rx_claim().
+
+After that, cs_ne_rx_irq(), cs_ne_rx_retry_timer() and cs_ne_rx_rearm()
+never schedule NAPI again. cs_ne_open() returns -EIO while rx_fault is
+set. Recovery needs an engine rebind, which unregisters all three
+netdevs.
+
+On wrap, units is cut short at rx_end:
+
+    units = (next > rd ? next : port->rx_end) - rd;
+
+If the hardware lets descriptor contents wrap past rx_end, a descriptor
+near the end of the ring would fail this check in cs_ne_rx_packet():
+
+	if (nbufs > CS_NE_RX_MAX_BUFS ||
+	    desc_len < CS_NE_RX_BUF_ADDR + nbufs * sizeof(u32))
+		return false;
+
+The commit message documents this as intended ("An invalid descriptor
+stops that RX ring until rebind resets the engine"). Ring position and
+frame contents depend on remote traffic, though.
+
+Would it be safer to drop and recycle a malformed frame when its buffer
+list can still be trusted, instead of stopping the ring?
+
+[ ... ]
+
+> +static void cs_ne_tx_desc(__le32 *desc, int port_id, dma_addr_t dma,
+> +			  u32 len, u32 total, bool sof, bool eof)
+> +{
+> +	u32 word0, word3;
+> +
+> +	word3 = TX_LSO_SEGMENT_EN | CS_NE_MAX_PKT_LEN;
+> +	if (eof && total < CS_NE_MIN_PKT_LEN)
+> +		word3 |= TX_LSO_IP_LENFIX_EN;
+
+[ ... ]
+
+> +static netdev_tx_t cs_ne_start_xmit(struct sk_buff *skb, struct net_device *ndev)
+> +{
+
+[ ... ]
+
+> +	total = skb->len;
+> +	if (skb_is_nonlinear(skb) && !skb_has_frag_list(skb) &&
+> +	    skb_shinfo(skb)->nr_frags <= CS_NE_TX_MAX_FRAGS &&
+> +	    skb_headlen(skb) >= ETH_HLEN && total >= CS_NE_TX_MIN_LEN) {
+> +		nfrags = skb_shinfo(skb)->nr_frags;
+> +		head_len = skb_headlen(skb);
+> +	} else {
+> +		if (skb_linearize(skb))
+> +			goto drop;
+> +		if (total < CS_NE_TX_MIN_LEN) {
+> +			if (skb_padto(skb, CS_NE_TX_MIN_LEN))
+> +				goto account_drop;
+> +			total = CS_NE_TX_MIN_LEN;
+> +		}
+> +		head_len = total;
+> +	}
+
+[Severity: Medium]
+Do the zeroes from __GFP_ZERO actually reach DDR before the engine
+owns the page? The commit message says "Zero RX pages before their
+first mapping". On a non-coherent ARMv7 system, though, the zeroes
+written by alloc_page() are still sitting in dirty write-back cache
+lines at this point.
+
+dma_map_page() with DMA_FROM_DEVICE goes through
+arch_sync_dma_for_device(). On arm that calls v7_dma_map_area() and
+then outer_inv_range(), and for DMA_FROM_DEVICE v7_dma_map_area()
+branches to v7_dma_inv_range(). This buffer is a whole page, so both
+ends are cache-line aligned and no line gets cleaned first. The dirty
+zero lines are simply invalidated, and DDR keeps whatever the previous
+owner of the page left there.
+
+As far as I can see the CS7542 binding has no dma-coherent property,
+so this is the path the driver takes on the target SoC.
+
+It matters in the same case the CS_NE_RX_SETTLE_US delay tries to
+cover. Suppose the engine writes fewer bytes than HDRE_PKT_SIZE
+reports, or a write has not landed when cs_ne_rx_poll() decides to
+copy. dma_sync_single_range_for_cpu() and cs_ne_rx_copy() would then
+read stale page contents rather than zeroes. On the first use of a
+buffer that is whatever kernel or user data was in the page before
+it was freed.
+
+If the zeroing is meant to be a guarantee, could the RX buffers be
+mapped DMA_BIDIRECTIONAL, so that the map cleans the zeroed lines to
+memory? If so, cs_ne_rx_buf_cpu(), cs_ne_rx_recycle() and
+cs_ne_rx_cleanup() would need to use the same direction. If the
+driver does not actually rely on the zeroing, should that sentence
+come out of the commit message?
+
+[Severity: Medium]
+What happens to frames shorter than ETH_ZLEN here?
+
+Software pads only to CS_NE_TX_MIN_LEN (24 bytes), and nonlinear skbs of
+24 bytes or more are not padded at all. An ARP (42 bytes) or a small UDP
+datagram therefore reaches the LSO DMA with its real length.
+
+The only handling of short frames is TX_LSO_IP_LENFIX_EN in
+cs_ne_tx_desc(), and nothing explicitly enables MAC auto-padding.
+
+If the hardware doesn't pad, will the link partner drop these runts? If
+it pads from stale FIFO or buffer contents, could data from earlier
+frames leak onto the wire?
+
+Would padding to ETH_ZLEN in software with eth_skb_pad() or
+skb_put_padto() remove the dependency on how the hardware behaves?
+
+[ ... ]
+
+> +static void cs_ne_port_hw_init(struct cs_ne_port *port)
+> +{
+> +	struct cs_ne *ne = port->ne;
+> +	int p = port->id;
+> +
+> +	ni_rmw(ne, NI_ETH_INT_CONFIG1,
+> +	       NI_INT_CFG_GE_MASK(p) | NI_PHY_MODE_GE(p) | NI_RMII_CLKSRC_GE(p) |
+> +	       NI_TX_USE_GEFIFO_GE(p) | NI_INV_CLK_OUT_GE(p),
+> +	       NI_INT_CFG_GE(p, NI_INT_CFG_RGMII_1000) | NI_TX_USE_GEFIFO_GE(p));
+
+[ ... ]
+
+> +static void cs_ne_mac_config(struct phylink_config *config, unsigned int mode,
+> +			     const struct phylink_link_state *state)
+> +{
+> +}
+
+[Severity: Medium]
+How does the MAC handle the rgmii-id, rgmii-rxid and rgmii-txid modes?
+cs_ne_probe_port() advertises all four RGMII variants via
+phy_interface_set_rgmii(), but nothing reads port->interface after
+probe.
+
+cs_ne_port_hw_init() writes the same NI_ETH_INT_CONFIG1 value for every
+mode. cs_ne_mac_config() is empty. cs_ne_mac_link_up() sets only speed,
+duplex and NI_TX_INTF_LP_TIME_GE.
+
+With a PHY attached, phylib applies the delays. On a fixed-link port
+nothing does. The binding example uses exactly that setup:
+phy-mode = "rgmii-id", the comment "The PCB adds no RGMII clock delays",
+and a 1000/full fixed-link.
+
+Should the MAC program internal delays for these modes, or reject them,
+so that a fixed-link port doesn't quietly run at 1000 Mb/s with no clock
+skew?
+
+[ ... ]
+
+> +static int cs_ne_drain(struct cs_ne *ne)
+> +{
+> +	int ni, dma, qm, i, ret;
+> +	u32 head, val;
+> +
+> +	ni = reset_control_status(ne->resets[CS_NE_RST_NI].rstc);
+> +	if (ni < 0)
+> +		return ni;
+
+[Severity: Medium]
+What happens if the reset provider doesn't implement the .status op? In
+that case reset_control_status() returns -ENOTSUPP:
+
+drivers/reset/core.c:reset_control_status() {
+    ...
+	if (rcdev->ops->status)
+		return rcdev->ops->status(rcdev, rstc->id);
+
+	return -ENOTSUPP;
+}
+
+cs_ne_probe() calls cs_ne_drain() before it asserts any reset, so every
+probe would fail with "drain network engine".
+
+Could there be a fallback, such as asserting the resets without querying
+their status? If .status is a hard requirement for the CS7542 reset
+controller, could that be documented? The commit message, the Kconfig
+help and the binding don't mention it.
+
+[ ... ]
+
+> +/* Retain the device and mappings if the engine could not be stopped. */
+> +static void cs_ne_context_release(void *data)
+> +{
+> +	struct cs_ne *ne = data;
+> +
+> +	if (ne->dma_pinned) {
+> +		get_device(ne->dev);
+> +		dev_err(ne->dev, "DMA shutdown failed, retaining allocations until reboot\n");
+> +		return;
+> +	}
+> +	kfree(ne);
+> +}
+
+[ ... ]
+
+> +	if (ne->hw_active) {
+> +		ret = cs_ne_drain(ne);
+> +		if (ret) {
+> +			ne->dma_pinned = true;
+> +			dev_err(ne->dev, "failed to drain network engine: %d\n", ret);
+> +			return;
+> +		}
+> +	}
+
+[Severity: Low]
+Does the get_device() in cs_ne_context_release() keep the DMA context
+alive? It pins the struct device, but device_unbind_cleanup() still runs
+after devres:
+
+drivers/base/dd.c:device_unbind_cleanup() {
+    ...
+	devres_release_all(dev);
+	arch_teardown_dma_ops(dev);
+	kfree(dev->dma_range_map);
+    ...
+}
+
+On IOMMU-backed platforms (on ARM32, arch_teardown_dma_ops() tears down
+the IOMMU mapping), this would remove translations the engine may still
+be writing through. The MMIO mappings and the exclusive reset handles
+are released as well.
+
+That doesn't quite match the commit message's "A failed drain or reset
+retains live mappings until reboot".
+
+The skbs left in txq->bufs[] on this path are also never freed. Could
+they keep sk_wmem_alloc charged forever, so that their sockets and
+network namespaces are never released?
+
+[ ... ]
+
+> +	for (i = 0; i < CS_NE_NUM_RESETS; i++)
+> +		ne->resets[i].id = cs_ne_reset_names[i];
+> +	ret = devm_reset_control_bulk_get_exclusive(dev, CS_NE_NUM_RESETS, ne->resets);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "exclusive engine resets\n");
+
+[Severity: Medium]
+Where does the provider for these seven exclusive resets come from?
+There is no CS7542 or CS752x driver under drivers/reset/, so this call
+would defer forever or fail on every probe.
+
+The binding example in cortina,cs7542-ethernet.yaml includes
+<dt-bindings/reset/cortina,cs7542-reset.h> and uses CS7542_RESET_*
+constants. Only include/dt-bindings/reset/cortina,gemini-reset.h exists.
+Won't dt_binding_check fail on the example?
+
+The commit message only says "The driver needs the CS7542 global reset
+controller". If that controller is in a separate series, could the
+commit message name it as a prerequisite?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b%40gmail.com
