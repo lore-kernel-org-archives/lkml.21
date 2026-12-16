@@ -1,76 +1,174 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389272;
-	b=FwiODxtNVzpcSuQVJch+2oxJYsrKF0GF49XotsFg6xHdA7lK3fI7BXn7wM9h88ARErUU
-	 1X12WrfUSkkI53Sy7dAXfosPy/7fFhkwYI8RvYuQi862ltK0esibTispeGysvfKpN/oeb
-	 1zRaGQi7QwHaJW/QUnjDobn49GT3Dash88b3yDCgQ4R9H2o0sfDuRzRcrElje+Cpi32tk
-	 gPQdh3vVypld7MWMGUa+vOp2y2EKIH4JKvQFwh+ciq2wR0NFRYsRvAfvWehPYVDpfxiVF
-	 MbNwjWpBRbAv728Q5N2pW/aHmN1QYUc1+5/NBCCw+MfAjVnYz8e25fz4g7EiYIZVrNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389272;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=a/gXYnr3DbJt/SaxkCyaHXDAtI+u/dBHKm374gpjrBk=;
-	b=o+wJHc++e76BhqUKmoW63Cal/Y22Uf7PF6s/SeJ8aM6DB4JzP2s8l2SLwocsj/hgIG2g
-	 TkyDjOvXsxIhnJzgPOHWOhJcPSlOGEaTg0I95wl6lV2XGArD0TS3OsmDeCVkGzR4Lvzjk
-	 iSDhjI/3TfHpTsQfCP4HfotXoNlu+6/DaspXeQQrU82V/r5qTMJ84SgUd/nHEkJCm0iY4
-	 cC6P2ch0xaGQGnKdD0GAyMtKS2JgYJ0VK7QjOgbYvKhl4oy0btnIsj3/DGJWr4JGRa3zE
-	 rhcKVJC+7LWhREooIlofUmduVmKBbqDj4oLKEy0qpd7u+5XRh8LnUvH84YoTPspugAw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=iIuFAV5L;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797389369;
+	b=ItN2ytOt8XiGY+LrxxzPDmyUHKzj5m7XYvp40C/FeOZcuIGVufFbIqxjURPGbhNjF905
+	 a8Wj4SoUf5JjlXpc5XGQrqDWTqt1E/f6JJwNhI3zRg3gFmh/pkFK0bV95DfHpK9pbgoNA
+	 HwZmDc9fCap9YRURddy59moctnG/AMmBnpcsSD2nBuImEiYrVodcCYs36BrKHi76eB1OK
+	 ebEygSITk9SzDVOmcxVIYP9Qt8ll3XU4FX3B+HXUHCWB0zLUvNHmca1lxC118tvievuxx
+	 ShwsZu2ivygSOlLM7vupTxudYolsUc20i1gvhdcyzBZkGqpLTf5U7yqH9LIdrbwO+jg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389369;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=dIJgCNzvfba+6AOemPde4tvpMQon/K83hyQGWLCOdrc=;
+	b=gE4OmCoBfPxH6kYzI7s2TDhvC/zCuXEmwaNnEG6pF34VsWWEJoBDGomO4PB/HyIe4uHt
+	 J7Vb5XqqIMoNP3YcYSkuvNvUdork7F/+zNWN6oRD93zepBv7wXij6VL03SLyEEiZKiWS3
+	 oXjcrnTnqszMLZmCsNl2Oy2jQ2sjHVVF8pe0FZyAsSJQq3IHhpaO6PFsq3Y0o91HQjZsD
+	 UaUBKsTI+iigNaq02n+xb/CL3HeBk1Oj1iVJEXJtfTn9uU7+95J3i3tNG7+ybz6zqyowr
+	 ERK220Gu/JGStld84V9BwLKLRQwM9CBLHzGLysb1oMbXnt6GE+uOlYp+lwEUUFyr9jg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ORu3WSBF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7863E606A324;
-	Wed, 16 Dec 2026 02:47:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7863E606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE754606A33B;
+	Wed, 16 Dec 2026 02:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE754606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=iIuFAV5L
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2kdRfB414601, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797389199; bh=a/gXYnr3DbJt/SaxkCyaHXDAtI+u/dBHKm374gpjrBk=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=iIuFAV5LOUdfACZpIX6KOOGeLnqHVI+E6RqKMZyiorivKP4+wTEjoZNgZfyfPhqzs
-	 38oPqKn0RsWnVdz+8O7XxXOPY753uJqbTzVwjGmFQELTRLCXBfTXuGHKdD1FietdGi
-	 dsFX+wxf1rvcqIOcbpkGAGQPceOu2HK2AaVDynbBW4O2t9p9qxkm74DtIzHpoplZXY
-	 1pTtp50YHSl8fgkm5TxtPKCK7Y4X0xaKzahN8C4JhRnILcwcDoe3IozmEcSsG5l4VU
-	 fSWPe3Ce2IDwkj8bd3ZNO6qHkghlaHO3ypH8w2iQnKe4ubRlJ7uAUoJH3/6z0GUKGT
-	 uF8gEP1DmMsKw==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2kdRfB414601
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 10:46:39 +0800
-Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ORu3WSBF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797389369; x=1828925369;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=dIJgCNzvfba+6AOemPde4tvpMQon/K83hyQGWLCOdrc=;
+  b=ORu3WSBFYYj4p0/N/sFhBfDyjxwrHdSGln042bYUtJ9r6RojhFp4Jc0v
+   YI3CRZiBaXE9RNXyp0kCpwIEWG9sH+qLnLcN514zFPE1IiM1WgZKa/V+H
+   S1kOZgcKKrAaZZ02tjb6QZiC5wIdF4o+0dh9iD/armN6usTLX07iBJVy6
+   Fydu1o6oeTw27MdeTPlTAUIPoWOXZ1QAIFqY9KN9GZiO3FACMy+bjZepM
+   AtQ53OxJ7ggQ8aazdiv0BhdPt4X3h08/CJ5YXNnwMhmhcDuJusk06lNpu
+   15GGupm3qCGJdu5gM50oW38SXxMmnVTBXSCjIn+iKEZ43f6I6zGb3XPVv
+   g==;
+X-CSE-ConnectionGUID: MRkuVZ+RR42TH3z3nAW13Q==
+X-CSE-MsgGUID: BGJ5iRe0RN6kJYF9Kh0wJQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6484446"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6484446"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:49:29 -0800
+X-CSE-ConnectionGUID: 8BbfTeWSQweTZTNJcXKwkw==
+X-CSE-MsgGUID: o0I9BP2dTbaEzgLy9alrCw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="19202421"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:49:28 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 10:46:39 +0800
-Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS04.realtek.com.tw
- (10.21.1.54) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
- Transport; Wed, 16 Dec 2026 10:46:39 +0800
-From: Yu-Chun Lin <eleanor.lin@realtek.com>
-To: <sboyd@kernel.org>, <bmasney+clk@redhat.com>, <jbrunet+clk@baylibre.com>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<cylee12@realtek.com>, <afaerber@suse.com>, <jyanchou@realtek.com>
-CC: <linux-clk@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-realtek-soc@lists.infradead.org>, <james.tai@realtek.com>,
-	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
-	<eleanor.lin@realtek.com>, Krzysztof Kozlowski
-	<krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v18 1/9] dt-bindings: clock: Add Realtek RTD1625 Clock & Reset Controller
-Date: Wed, 16 Dec 2026 10:46:31 +0800
-Message-ID: <20261216024639.3411373-2-eleanor.lin@realtek.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216024639.3411373-1-eleanor.lin@realtek.com>
-References: <20261216024639.3411373-1-eleanor.lin@realtek.com>
+ 15.2.2562.58; Tue, 15 Dec 2026 18:49:27 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 18:49:27 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.59) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 18:49:27 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DmxKJAuoTVFMf0mzOaAvCZar9a1V+qgjyabFXWAjyvIgVqUWb45nYe9DRX63ZaQ+LoqhBfiQtw8zY1CPGaUwvA4JnnwQ2fBPgMoF291UlREhq2REn4K8G7a4VUS7xojKAhzmd/XeqytpHirOfBojf2OR2AlEYNvT0oMr88Psf5fEyl/XePliLM1z7DQJcCpYWzQpgN2sCEb7zaf76mOamnV1SRbcUc9rvpPZLXnM5LQmK280KQ8clsY6agZ+panVP0gsf9W0yZTrxVDMWzRm3qiBA++LHL6ykMttl6bj8sde+DQl57SIXPb1un/zcO14wDBORXKtVcOXTQFBSSu0CQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dIJgCNzvfba+6AOemPde4tvpMQon/K83hyQGWLCOdrc=;
+ b=KBVwnxydEOKtzsskw07ahs4vk9055ZwgVQ+rzgEkVKQQWgorWT97W/iJwHKb/DF1+CvlK8dX/AYIAb44RkqspVPmGYXkK41+rg0KHYacbSxwHXmeO5pPxbXDNgPruxDUfYldJiAAJTH9Y8/kxNV3ZRFfKRhJcyhrXYmO3CBqi/MomXzNrvmohR/Wwu1qB37nb32jQppJLsEXz3cJhr8xd8D0mvwajCuLTY/iihWs+41iwxQOCuoJgBAcBtRk3ZJZaU32WYjP/LHBjC5jfwCPufP3pVOiEi98r2N7NLU7BV0oHkY5jxETmZtzGp522HjA1z75oY4Nmfw1et9SKnAegQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SJ0PR11MB7704.namprd11.prod.outlook.com (2603:10b6:a03:4e7::5)
+ by BN7PR11MB270268.namprd11.prod.outlook.com (2603:10b6:406:8d::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Wed, 16 Dec
+ 2026 02:49:19 +0000
+Received: from SJ0PR11MB7704.namprd11.prod.outlook.com
+ ([fe80::a8b5:7722:c11b:63c5]) by SJ0PR11MB7704.namprd11.prod.outlook.com
+ ([fe80::a8b5:7722:c11b:63c5%6]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
+ 02:49:19 +0000
+From: "Xu, Even" <even.xu@intel.com>
+To: Emfox Zhou <emfox@debian.org>, "Sun, Xinpeng" <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v7 2/2] HID: intel-thc-hid: quickspi, quicki2c: skip an
+ empty read
+Thread-Topic: [PATCH v7 2/2] HID: intel-thc-hid: quickspi, quicki2c: skip an
+ empty read
+Thread-Index: AQHddoIh2UZ4HGZr30ySFLMtUkGVXrdfImQQ
+Date: Wed, 16 Dec 2026 02:49:19 +0000
+Message-ID: <SJ0PR11MB77040275FEC4D7F90E83FFAFF45E2@SJ0PR11MB7704.namprd11.prod.outlook.com>
+References: <20261117105427.319242-1-emfox@debian.org>
+ <20261117105427.319242-3-emfox@debian.org>
+In-Reply-To: <20261117105427.319242-3-emfox@debian.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ0PR11MB7704:EE_|BN7PR11MB270268:EE_
+x-ms-office365-filtering-correlation-id: bbd8dc71-b979-43e4-b50f-08df5b1f2ee6
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|4143699003|56012099006|261009223027099003|3023799007|38070700021|22082099003|18002099003|261022105027099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|10067099003;
+x-microsoft-antispam-message-info: +gsjZHxZo3QYa3d7TwsEWEkLC1l742+F+yXw5zlzg11+IoSnRrhK8NZG7/SyXfQNBFaaYWYv0qhxeMKp3QArJemKQrn5/r8dRPWzowpRoL0G6+t4DDblmR+h3KZve/BlPBTIQ0IcsecRkOkC9dxVLnYnZaSkSu2sP8SNbcIBBOepmxCEOh4T/MYdoRuXwVweeQ4Ko+3zJ8ct7H+zjR2FPd8yDnfVmJ+HAgTkwlKbjcC08NBkLlp3bAGy9EB4suuELnRzlK61LkQOTCHxz94sg1k2gAHpG+KenCyxkY9bCcDEQVEBtwBKBoBlcPfcALIwrsLKznmfcqW32KoOaq+w1rHtIz9jld5+HSdVevBoLwZvMimAfhUemefVXijs8Lezi0pd1+qvyJwskllYOfzt4nEwxw7+GJ7PUUPBcAxm42xjkxqnFOR8TMj2M5gewpXugiV6IfiEpay782fpUy3/SnQ3I60R6kk9TLkJnfHnU7b0eXZhUR0wlbjVTwB6WyRRNU0C/NY7+Q9pAwSnpmlUOnOP+w1EDD7mR+A0K4Onx81YV98s60zA9obI1ILUmZ2QE5hhD2agewvgk26Ygck7OvKttiD50InKVBsbDlVbLVbV8Xz9BX9pjcBFPy7gTy2jiA9JWzdfrT96mE3trlH/zvvkAtmZNN/qWTF6ZVShjlHJ/F4IGy5NPIZ/3L6kHccw9hd9FQbRBGGitp3mMLGzIhpJUrRmMErw8bt9KMDs4ZQ=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(56012099006)(261009223027099003)(3023799007)(38070700021)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?bk79u/dxnTENYBVhrTSL0CuOA8cLumEQff0PPJ/K3oQo8ebQIUDMAHuC+FS2?=
+ =?us-ascii?Q?0Jo7s/lQcbh0PkQNt/gfWdR6JEuU0MrJNWg0wy4N/9j0rl1hKrtmDIHwuvrv?=
+ =?us-ascii?Q?KkZSNzcfw9zi5Ks5vTghxsoPxUJWwX9Sb9nrR9egrk+AaN/EOzOVxXui9dW5?=
+ =?us-ascii?Q?GWDfidzAvzUCAHrRV5IiDBXfbjq7+1oOEnB4FYoswcTP5YTdiy/HUAMpopGR?=
+ =?us-ascii?Q?0063pSNss0ITmt1Rv+kKJOwq66pmNc8BcLrbTuq2sENBeofXTFq6OX5ch3nH?=
+ =?us-ascii?Q?fls4yoQYjRYWGcPLhjHXIUtscpK9gmiLhf/GL51ELSWzp58WXRjNO17HFLG+?=
+ =?us-ascii?Q?8v8MNJRt3vsCOBbvdd12Qtm1GQr4hWWHarktvPBFQ7c6dQ6gP7O7CWp/ZMS7?=
+ =?us-ascii?Q?10ofc6N8zisvWBDg8aELCIycNIdb30/WBdEKXvrbuVyPnxYZ83E47Ft2NTPI?=
+ =?us-ascii?Q?I8PQOxDHeCqZ95X5DHXPNgoKEk8oQW2JkpubpK/YK1oa7J7Wjc1CPyXSQygw?=
+ =?us-ascii?Q?5r66VCWqkmzenTZdqcxHWKQuS0a/kllZE3FSD0h79HA4GIE6yxRasVfgKIMI?=
+ =?us-ascii?Q?Rhefk8a9mc/FC2Itv7p6BPrJABOsr2u679fIFPEckbpJOXY2JYNswd2psW+X?=
+ =?us-ascii?Q?7HJGEhA0V6lWvR7yq0I8QRQzNuOnEauYLygwMP5CjrqY5Zgx0aVJAmZVv7RX?=
+ =?us-ascii?Q?pyV3WvpOqCCyYmGtZXUrnnmxeufGdqkZLekn8+5qTCGR5q22Fy2oKtJcyvDA?=
+ =?us-ascii?Q?S96mNHz6qMu+9rthaxjrD4taH0iR+Vt1GvY/YRh5BGC09w8X9ot2Pqs7bIUK?=
+ =?us-ascii?Q?wBcm7yrj3fpVcZi3o+TK8mu8Ei8qx4/78qfRc5xkj9i81ToiG3FIEcMir3dr?=
+ =?us-ascii?Q?Gczc1TZ6Mek/OpMgGII4/gAKJdtJ6qqoTIAqsGflxfrYgeX7EHtwexw9S0Ix?=
+ =?us-ascii?Q?sIBqk4m9G70qD6teI/hnKDQhwZl5X7GjnYiTI9fQtRYvO+w9okGfJStBAu9m?=
+ =?us-ascii?Q?BMoHbd7FTFiFi5I9fHBhVPUSh8GT5iVz6qt5fUEnxQUw64Uowr+D2Vj2xzNK?=
+ =?us-ascii?Q?rS5JZ7FFvsZWuQDjA9hpRBhJETV4r7O53U7bIpMj9T8Cajop6U3IL4X7yGRR?=
+ =?us-ascii?Q?teLfalVgk23IkFwT7yBqNJWamFg0JTaU8uc86iOramgRRTo6WdGg6rHAAZO5?=
+ =?us-ascii?Q?MnAP/rzy9O5bu4x3hNIBh0dfO8etzdgDCtfZafPG8YBzz54dhzupsiEAb19L?=
+ =?us-ascii?Q?xkD+mUH6uWXcsSQemHkzExwyZiZmqd0sjlzzYTuix++H0rO0o8HcCJk1jPCc?=
+ =?us-ascii?Q?GDdGQZAWO1jJDdODq4OBMT7FFGbM3dkr8hg0oWAwao0+HTCQkjv8OqhtUB3d?=
+ =?us-ascii?Q?BS3fYzeKon77WhJjMf0UUJKtJoMs/TFXibYM06dUlBa2gyPdcBFQESOhsspr?=
+ =?us-ascii?Q?HhloJ5+PV0wl/cfbEZHMaCIkSG0qinXR0mqtvbU+Tff1UpMegPjGdgwEr2Ff?=
+ =?us-ascii?Q?3EyH6kG5p6T2SBI8c9D3xFHZSVd+6JKl/9lHfjVhDYGekDf6RrIJz91fMRVE?=
+ =?us-ascii?Q?9NXB/MJMU63pp4BeAM/vTyHkSCokK2oGxC3ECyzO90gisVDVwalt4C2kKRSr?=
+ =?us-ascii?Q?UXVWfl37QJWZy02fnFrcSbo44eiVCKQtajP4jn+HQTyQ/7e7Vp+hQji03JhM?=
+ =?us-ascii?Q?ossKItnRqq2jwU16IU+kFZ97PKToETYuiSX1wtWJ2GUJVTQ3?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,314 +178,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+X-Exchange-RoutingPolicyChecked: QlXPoBAXwTs4BlGOdbgyIlk1djASJVxB8iUr1Eam/9Ghv8xXMJ+uPsL+YVdTH9LfW8XtXitaNPIynEU+Krl2ku8TaNcL70r8ATRzPtu7ksrC4PWzSatwKa43V+gOzS+zxE31f028nTOIzyPzl95niOs1sxKT+FXv5DzQ+gipZsK9pQtRFQsIlNnu3zY3DmcoxXGQKyMLeVCiSGZzGyonEUmojfhdsrmyulP8pg4ywvQjST5j7b8kA9La5LfkB+pG6froqTRx6BUH8iEcWwGzjzGIyGxKJlyX723m0bQH6JqiPEbFDHxjm73MSkKmZwT9V/xIcUCfpZWL3cVDhGUtSw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB7704.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bbd8dc71-b979-43e4-b50f-08df5b1f2ee6
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 02:49:19.8271
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 1slwHnDWEKCCrwpmNjygs2aEBBjFtfvsq7Vii5QGx1+3NLtTHlYUNRudLem3ePafyAx/+uxCOxx6rjXkuVn+Sg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PR11MB270268
+X-OriginatorOrg: intel.com
 
-Add DT binding schema for Realtek RTD1625 clock and reset controller
 
-Co-developed-by: Cheng-Yu Lee <cylee12@realtek.com>
-Signed-off-by: Cheng-Yu Lee <cylee12@realtek.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
----
-Changes in v18:
-- Add Krzysztof's reviewed-by tag.
----
- .../bindings/clock/realtek,rtd1625-clk.yaml   |  93 ++++++++++
- MAINTAINERS                                   |   6 +
- .../dt-bindings/clock/realtek,rtd1625-clk.h   | 166 ++++++++++++++++++
- 3 files changed, 265 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/clock/realtek,rtd1625-clk.yaml
- create mode 100644 include/dt-bindings/clock/realtek,rtd1625-clk.h
 
-diff --git a/Documentation/devicetree/bindings/clock/realtek,rtd1625-clk.yaml b/Documentation/devicetree/bindings/clock/realtek,rtd1625-clk.yaml
-new file mode 100644
-index 000000000000..d126e07b6729
---- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/realtek,rtd1625-clk.yaml
-@@ -0,0 +1,93 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/realtek,rtd1625-clk.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Realtek RTD1625 Clock & Reset Controller
-+
-+maintainers:
-+  - Cheng-Yu Lee <cylee12@realtek.com>
-+  - Yu-Chun Lin <eleanor.lin@realtek.com>
-+
-+description:
-+  The Realtek RTD1625 Clock Controller manages and distributes clock
-+  signals to various controllers and implements a Reset Controller for the
-+  SoC peripherals.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - realtek,rtd1625-crt-clk
-+      - realtek,rtd1625-iso-clk
-+      - realtek,rtd1625-iso-s-clk
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    minItems: 1
-+    items:
-+      - description: External 27 MHz oscillator
-+      - description: CRT SYS clock input
-+      - description: CRT SYSH clock input
-+      - description: CRT DDSA divide-by-four clock input
-+      - description: CRT miscellaneous gate clock input
-+
-+  clock-names:
-+    minItems: 1
-+    items:
-+      - const: osc27m
-+      - const: clk_sys
-+      - const: clk_sysh
-+      - const: clk_ddsa_div4
-+      - const: clk_en_misc
-+
-+  "#clock-cells":
-+    const: 1
-+
-+  "#reset-cells":
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - "#clock-cells"
-+  - "#reset-cells"
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          const: realtek,rtd1625-iso-clk
-+
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 5
-+
-+        clock-names:
-+          minItems: 5
-+
-+    else:
-+      properties:
-+        clocks:
-+          maxItems: 1
-+
-+        clock-names:
-+          maxItems: 1
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    clock-controller@98000000 {
-+      compatible = "realtek,rtd1625-crt-clk";
-+      reg = <0x98000000 0x1000>;
-+      clocks = <&osc27m>;
-+      clock-names = "osc27m";
-+      #clock-cells = <1>;
-+      #reset-cells = <1>;
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..c51f9fc157c8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23537,6 +23537,12 @@ S:	Maintained
- F:	include/sound/rt*.h
- F:	sound/soc/codecs/rt*
- 
-+REALTEK CLOCK DRIVERS
-+M:	Cheng-Yu Lee <cylee12@realtek.com>
-+M:	Yu-Chun Lin <eleanor.lin@realtek.com>
-+S:	Supported
-+F:	include/dt-bindings/clock/realtek*
-+
- REALTEK OTTO WATCHDOG
- M:	Sander Vanheule <sander@svanheule.net>
- L:	linux-watchdog@vger.kernel.org
-diff --git a/include/dt-bindings/clock/realtek,rtd1625-clk.h b/include/dt-bindings/clock/realtek,rtd1625-clk.h
-new file mode 100644
-index 000000000000..ea4e6bb77736
---- /dev/null
-+++ b/include/dt-bindings/clock/realtek,rtd1625-clk.h
-@@ -0,0 +1,166 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+/*
-+ * Copyright (C) 2026 Realtek Semiconductor Corp.
-+ */
-+#ifndef __DT_BINDINGS_RTK_CLOCK_RTD1625_H
-+#define __DT_BINDINGS_RTK_CLOCK_RTD1625_H
-+
-+#define RTD1625_CRT_CLK_EN_MISC           0
-+#define RTD1625_CRT_CLK_EN_PCIE0          1
-+#define RTD1625_CRT_CLK_EN_DIP            2
-+#define RTD1625_CRT_CLK_EN_GSPI           3
-+#define RTD1625_CRT_CLK_EN_ISO_MISC       5
-+#define RTD1625_CRT_CLK_EN_SDS            6
-+#define RTD1625_CRT_CLK_EN_HDMI           7
-+#define RTD1625_CRT_CLK_EN_GPU            9
-+#define RTD1625_CRT_CLK_EN_VE1            10
-+#define RTD1625_CRT_CLK_EN_VE2            11
-+#define RTD1625_CRT_CLK_EN_MD             18
-+#define RTD1625_CRT_CLK_EN_TP             19
-+#define RTD1625_CRT_CLK_EN_RCIC           20
-+#define RTD1625_CRT_CLK_EN_NF             21
-+#define RTD1625_CRT_CLK_EN_EMMC           22
-+#define RTD1625_CRT_CLK_EN_SD             23
-+#define RTD1625_CRT_CLK_EN_SDIO_IP        24
-+#define RTD1625_CRT_CLK_EN_MIPI_CSI       25
-+#define RTD1625_CRT_CLK_EN_EMMC_IP        26
-+#define RTD1625_CRT_CLK_EN_SDIO           27
-+#define RTD1625_CRT_CLK_EN_SD_IP          28
-+#define RTD1625_CRT_CLK_EN_TPB            30
-+#define RTD1625_CRT_CLK_EN_MISC_SC1       31
-+#define RTD1625_CRT_CLK_EN_MISC_I2C_3     32
-+#define RTD1625_CRT_CLK_EN_ACPU           33
-+#define RTD1625_CRT_CLK_EN_JPEG           34
-+#define RTD1625_CRT_CLK_EN_MISC_SC0       37
-+#define RTD1625_CRT_CLK_EN_HDMIRX         45
-+#define RTD1625_CRT_CLK_EN_HSE            46
-+#define RTD1625_CRT_CLK_EN_FAN            49
-+#define RTD1625_CRT_CLK_EN_SATA_WRAP_SYS  52
-+#define RTD1625_CRT_CLK_EN_SATA_WRAP_SYSH 53
-+#define RTD1625_CRT_CLK_EN_SATA_MAC_SYSH  54
-+#define RTD1625_CRT_CLK_EN_R2RDSC         55
-+#define RTD1625_CRT_CLK_EN_TPC            56
-+#define RTD1625_CRT_CLK_EN_PCIE1          57
-+#define RTD1625_CRT_CLK_EN_MISC_I2C_4     58
-+#define RTD1625_CRT_CLK_EN_MISC_I2C_5     59
-+#define RTD1625_CRT_CLK_EN_TSIO           60
-+#define RTD1625_CRT_CLK_EN_VE4            61
-+#define RTD1625_CRT_CLK_EN_EDP            62
-+#define RTD1625_CRT_CLK_EN_TSIO_TRX       63
-+#define RTD1625_CRT_CLK_EN_PCIE2          64
-+#define RTD1625_CRT_CLK_EN_EARC           66
-+#define RTD1625_CRT_CLK_EN_LITE           67
-+#define RTD1625_CRT_CLK_EN_MIPI_DSI       68
-+#define RTD1625_CRT_CLK_EN_NPUPP          69
-+#define RTD1625_CRT_CLK_EN_NPU            70
-+#define RTD1625_CRT_CLK_EN_AUCPU0         71
-+#define RTD1625_CRT_CLK_EN_AUCPU1         72
-+#define RTD1625_CRT_CLK_EN_NSRAM          73
-+#define RTD1625_CRT_CLK_EN_HDMITOP        74
-+#define RTD1625_CRT_CLK_EN_AUCPU_ISO_NPU  76
-+#define RTD1625_CRT_CLK_EN_KEYLADDER      77
-+#define RTD1625_CRT_CLK_EN_IFCP_KLM       78
-+#define RTD1625_CRT_CLK_EN_IFCP           79
-+#define RTD1625_CRT_CLK_EN_MDL_GENPW      80
-+#define RTD1625_CRT_CLK_EN_MDL_CHIP       81
-+#define RTD1625_CRT_CLK_EN_MDL_IP         82
-+#define RTD1625_CRT_CLK_EN_MDLM2M         83
-+#define RTD1625_CRT_CLK_EN_MDL_XTAL       84
-+#define RTD1625_CRT_CLK_EN_TEST_MUX       85
-+#define RTD1625_CRT_CLK_EN_DLA            86
-+#define RTD1625_CRT_CLK_EN_TPCW           88
-+#define RTD1625_CRT_CLK_EN_GPU_TS_SRC     89
-+#define RTD1625_CRT_CLK_EN_VI             91
-+#define RTD1625_CRT_CLK_EN_LVDS1          92
-+#define RTD1625_CRT_CLK_EN_LVDS2          93
-+#define RTD1625_CRT_CLK_EN_AUCPU          94
-+#define RTD1625_CRT_CLK_EN_UR1            96
-+#define RTD1625_CRT_CLK_EN_UR2            97
-+#define RTD1625_CRT_CLK_EN_UR3            98
-+#define RTD1625_CRT_CLK_EN_UR4            99
-+#define RTD1625_CRT_CLK_EN_UR5            100
-+#define RTD1625_CRT_CLK_EN_UR6            101
-+#define RTD1625_CRT_CLK_EN_UR7            102
-+#define RTD1625_CRT_CLK_EN_UR8            103
-+#define RTD1625_CRT_CLK_EN_UR9            104
-+#define RTD1625_CRT_CLK_EN_UR_TOP         105
-+#define RTD1625_CRT_CLK_EN_MISC_I2C_7     110
-+#define RTD1625_CRT_CLK_EN_MISC_I2C_6     111
-+#define RTD1625_CRT_CLK_EN_SPI0           112
-+#define RTD1625_CRT_CLK_EN_SPI1           113
-+#define RTD1625_CRT_CLK_EN_SPI2           114
-+#define RTD1625_CRT_CLK_EN_LSADC0         120
-+#define RTD1625_CRT_CLK_EN_LSADC1         121
-+#define RTD1625_CRT_CLK_EN_ISOMIS_DMA     122
-+#define RTD1625_CRT_CLK_EN_DPTX           124
-+#define RTD1625_CRT_CLK_EN_NPU_MIPI_CSI   125
-+#define RTD1625_CRT_CLK_EN_EDPTX          126
-+#define RTD1625_CRT_CLK_HIFI              128
-+#define RTD1625_CRT_CLK_NPU_MIPI_CSI      129
-+#define RTD1625_CRT_CLK_NPU               130
-+#define RTD1625_CRT_CLK_NPU_SYSH          132
-+#define RTD1625_CRT_CLK_HIFI_SCPU         133
-+#define RTD1625_CRT_CLK_GPU               134
-+#define RTD1625_CRT_CLK_GPU2D             135
-+#define RTD1625_CRT_CLK_MIPI_DSI_PCLK     136
-+#define RTD1625_CRT_CLK_VE1               137
-+#define RTD1625_CRT_CLK_VE2               138
-+#define RTD1625_CRT_CLK_VE4               139
-+#define RTD1625_CRT_CLK_SYS               141
-+#define RTD1625_CRT_CLK_SYSH              142
-+#define RTD1625_CRT_PLL_SDIO_REF          145
-+#define RTD1625_CRT_PLL_CR_REF            146
-+#define RTD1625_CRT_PLL_EMMC_REF          147
-+#define RTD1625_CRT_CLK_MIS_SC0           148
-+#define RTD1625_CRT_CLK_MIS_SC1           149
-+#define RTD1625_CRT_PLL_SCPU              150
-+#define RTD1625_CRT_PLL_VE1               151
-+#define RTD1625_CRT_PLL_DDSA              152
-+#define RTD1625_CRT_PLL_PSAUDA1           153
-+#define RTD1625_CRT_PLL_PSAUDA2           154
-+#define RTD1625_CRT_PLL_BUS               155
-+#define RTD1625_CRT_PLL_SDIO              156
-+#define RTD1625_CRT_PLL_SDIO_VP0          157
-+#define RTD1625_CRT_PLL_SDIO_VP1          158
-+#define RTD1625_CRT_PLL_DCSB              159
-+#define RTD1625_CRT_PLL_GPU               160
-+#define RTD1625_CRT_PLL_NPU               161
-+#define RTD1625_CRT_PLL_VE2               162
-+#define RTD1625_CRT_PLL_HIFI              163
-+#define RTD1625_CRT_PLL_SD                164
-+#define RTD1625_CRT_PLL_SD_VP0            165
-+#define RTD1625_CRT_PLL_SD_VP1            166
-+#define RTD1625_CRT_PLL_EMMC              167
-+#define RTD1625_CRT_PLL_EMMC_VP0          168
-+#define RTD1625_CRT_PLL_EMMC_VP1          169
-+#define RTD1625_CRT_PLL_ACPU              170
-+#define RTD1625_CRT_CLK_DET               171
-+#define RTD1625_CRT_PLL_VODMA             172
-+#define RTD1625_CRT_CLK_DDSA_DIV4         173
-+
-+#define RTD1625_ISO_CLK_EN_USB_P4         0
-+#define RTD1625_ISO_CLK_EN_USB_P3         1
-+#define RTD1625_ISO_CLK_EN_MISC_CEC0      2
-+#define RTD1625_ISO_CLK_EN_CBUSRX_SYS     3
-+#define RTD1625_ISO_CLK_EN_CBUSTX_SYS     4
-+#define RTD1625_ISO_CLK_EN_CBUS_SYS       5
-+#define RTD1625_ISO_CLK_EN_CBUS_OSC       6
-+#define RTD1625_ISO_CLK_EN_MISC_UR0       8
-+#define RTD1625_ISO_CLK_EN_I2C0           9
-+#define RTD1625_ISO_CLK_EN_I2C1           10
-+#define RTD1625_ISO_CLK_EN_ETN_250M       11
-+#define RTD1625_ISO_CLK_EN_ETN_SYS        12
-+#define RTD1625_ISO_CLK_EN_USB_DRD        13
-+#define RTD1625_ISO_CLK_EN_USB_HOST       14
-+#define RTD1625_ISO_CLK_EN_USB_U3_HOST    15
-+#define RTD1625_ISO_CLK_EN_USB            16
-+#define RTD1625_ISO_CLK_EN_VTC            17
-+#define RTD1625_ISO_CLK_EN_MISC_VFD       18
-+
-+#define RTD1625_ISO_S_CLK_EN_ISOM_MIS     0
-+#define RTD1625_ISO_S_CLK_EN_ISOM_GPIOM   1
-+#define RTD1625_ISO_S_CLK_EN_TIMER7       2
-+#define RTD1625_ISO_S_CLK_EN_IRDA         3
-+#define RTD1625_ISO_S_CLK_EN_UR10         4
-+
-+#endif /* __DT_BINDINGS_RTK_CLOCK_RTD1625_H */
--- 
-2.43.0
+> -----Original Message-----
+> From: Emfox Zhou <emfox@debian.org>
+> Sent: Tuesday, November 17, 2026 6:54 PM
+> To: Xu, Even <even.xu@intel.com>; Sun, Xinpeng <xinpeng.sun@intel.com>; J=
+iri
+> Kosina <jikos@kernel.org>; Benjamin Tissoires <bentiss@kernel.org>
+> Cc: linux-input@vger.kernel.org; linux-kernel@vger.kernel.org
+> Subject: [PATCH v7 2/2] HID: intel-thc-hid: quickspi, quicki2c: skip an e=
+mpty read
+>=20
+> A drain ends when the ring holds no frame, and thc_rxdma_read() reports t=
+hat as
+> a successful read of zero bytes. Both handlers go by the buffer instead o=
+f the
+> length: quickspi hands the zero on and its own length check then rejects =
+the
+> frame still left in the buffer, while quicki2c reads
+> pkt->len from the previous frame and sends that report again.
+>=20
+> Tell the two cases apart by the length. A frame with an empty payload is =
+still a
+> frame, and quicki2c needs that one for its reset ack.
 
+Just refine your commit message:
+
+HID: intel-thc-hid: quickspi, quicki2c: Skip empty DMA reads
+
+thc_rxdma_read() can return success without reading a frame, reporting
+a length of zero. Both interrupt handlers currently process the buffer
+even in this case.
+
+QuickSPI rejects the stale buffer as an invalid frame length, while
+QuickI2C interprets the previous frame again and may resend its
+report.
+
+Skip buffer processing when the DMA read length is zero. This still
+allows QuickI2C to handle a reset acknowledgement: its protocol length
+field is zero, but the DMA read contains a frame.
+
+Please have a look.
+Others are fine.
+
+Thanks!
+>=20
+> Fixes: 4138f21115ae ("HID: intel-thc-hid: intel-quickspi: Complete THC Qu=
+ickSPI
+> driver")
+> Fixes: 66b59bfce6d9 ("HID: intel-thc-hid: intel-quicki2c: Complete THC Qu=
+ickI2C
+> driver")
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> ---
+>  drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c | 3 +++  drivers=
+/hid/intel-
+> thc-hid/intel-quickspi/pci-quickspi.c | 3 +++
+>  2 files changed, 6 insertions(+)
+>=20
+> diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> index 29319b622..8e3f7f3f6 100644
+> --- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> +++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> @@ -298,6 +298,9 @@ static int handle_input_report(struct quicki2c_device
+> *qcdev)
+>  		if (ret)
+>  			return ret;
+>=20
+> +		if (!report_len)
+> +			continue;
+> +
+>  		if (!pkt->len) {
+>  			if (qcdev->state =3D=3D QUICKI2C_RESETING) {
+>  				qcdev->reset_ack =3D true;
+> diff --git a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+> b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+> index bf49d8ce5..812f743f6 100644
+> --- a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+> +++ b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+> @@ -331,6 +331,9 @@ static irqreturn_t quickspi_irq_thread_handler(int ir=
+q,
+> void *dev_id)
+>  				goto end;
+>  			}
+>=20
+> +			if (!input_len)
+> +				continue;
+> +
+>  			quickspi_handle_input_data(qsdev, input_len);
+>  		}
+>  	}
