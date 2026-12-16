@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425523;
-	b=QjH8Cxt5bmuG9MwuamxXXpLPJG0omE9LzHGwsEboF6WIBSLjfMjGmKPDI/pHZUdGPoto
-	 Y5GjPdCFr9bpMmyK9blq3oXMyq/cRCSf9z2NV0MwVOs9Hmpi0OmOQpZoDhhWpXYcPkwYx
-	 fcvRV7IlMKPShpdlrOqKrL65eCG0Y0yiab3VZqzYZ2aoBX6SK+LpwsK5eIqF2LVChD5bp
-	 Vii8xg8MfsyRyeJ6mhQVRH0BYmOrqQljvp2fSmmyQPM20KCBgSKNk2/Atr6rnTH+uQXC5
-	 WPkEKBaoEZO38a18Nb4mkEvJpe62yexfQmvbYzkNNMJF1l4w5FJubTpQbvXrw8gJfzQ==
+	t=1797425536;
+	b=tP8gZCuS2sfs0qw0JbuQhI2egSqul08SF0vOFkE35rzGxYPdv+Mk26E4RXGY8TQYqeuo
+	 PK461G6SBzI6gGVHEc/pbQUzsNGiVQFfKcFn0cSzocblZDrUfEOesLJAiIXNwxFemrkf0
+	 QC/dOR/kpuQ4qj570kRWztaunoL7t+te5sUhh2g+67UllBL+q6OSNjaRhOmdgGNRUsmua
+	 eIJtuOmTJU3FezOP6MjZ5FoFqHPNr6APb50q5J7IB+gTV0TPexgFfuNcl5F9AOSZbuFHb
+	 EG+lS8HIPKV4vc7QK4LfOZwsGoCpxeojCCij6zGYfJLFAGKNO2V4BVEqHcox/tPObrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425536;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=g/we8SKSJuI0uqSjL6aBKke87rCCSu+X5sXnRT2yx4o=;
-	b=5Xztksx1l3oNXC7EHo55KHJs1fQgvqs37zGhkPJVmS74Z4e9Fm2+pa/QgvYX5P99GBfE
-	 uVpDqzxIfKghxf6lSXmZaOhtEBbzFPxHgMbvzoHuVRyGEN8jilwRDAi/t/qUVW6zQCFYf
-	 I6oWOxkZJaEYGnT62BZHe2EyAm0q70q/z1nDYCo/tP+1LJFC+dxzZxZ0rAcJEtq9PgUvP
-	 dkJnBKs5fOUolBnj1IqSiAerqqBjdXjwiOs2xcNe7rxW0QzGXGTQJxsA8qNNBvGdi1A6q
-	 bhvRHqYiV0kRKZ0dM6ITcoWh/nmQBm8BRorcpmkD5yDfWdHeyx0O4cLOcqQ4v43GrtQ==
+	bh=Nzp9WlhuKOGfZMF/CyyV9om8nQ8tKLaPLgxVgzH/iFo=;
+	b=z6C2MBOeHlR/at9pZQYxmYdbxIULBibgSVxTaCX5lA7IWTYqTD60dRCoOVFtFPfREXb1
+	 i65Lq0q1nIiz2ADPmHzrDB9IoR8Kf/SoSWx8wenvItPy9wQ25l+ui7JlAiwwq4SiHYe7Z
+	 Q2PHOg4aNlD7rMAJV7VvrQqLoZrD+rGojBAETJNME4WtCilIZWhbll9H04nOJVy374JIo
+	 whTJFSr9asyx0EtzMRZoJQvWvUTN9kTG9DnKb1yXVKaL4DHQ5Ak2IPEm7OSs4Ll7WgTk4
+	 7nLIL7GiOKnmQsEsGhGgO5LojCBmJzFxs0oapHw0UIQdMs9B6bjVcrP51vf+/oWkHqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mlx5ECLW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PeKaZJXJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF11606A320;
-	Wed, 16 Dec 2026 12:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E91B606A320;
+	Wed, 16 Dec 2026 12:52:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mlx5ECLW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B71F1F00936;
-	Wed, 16 Dec 2026 12:52:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PeKaZJXJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927DB1F01562;
+	Wed, 16 Dec 2026 12:52:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425523;
-	bh=g/we8SKSJuI0uqSjL6aBKke87rCCSu+X5sXnRT2yx4o=;
+	s=k20260515; t=1797425536;
+	bh=Nzp9WlhuKOGfZMF/CyyV9om8nQ8tKLaPLgxVgzH/iFo=;
 	h=Date:From:To:Cc:Subject;
-	b=Mlx5ECLWnJ1bbGhQ3RxAkskCmcpE76Ov7UE5uSfNAI03Z1gSoxBvDgujc/5f/WFo6
-	 SyPA1xziWim4Gw8XhzCW2zgqvjjCi6bAyGAd+RjLjYJYglYR+Dz2ZBEv6zMga+p291
-	 RG2sgP+NOVwwUj3I9mjU2qLhxttHcxGFf3l98dJryo87+vUv74O32gBPLwz2qbY050
-	 ZQp8kzQm1mkniAp96Q2T+jX5+AHjHRS87O3+3zj9ssO+ukV2J3LV8pdIBtsr7cSWGX
-	 fWIG6nQd/vjk/rXY9OkxtvQ4EBYTtVeErpvhZbLYlXMQC9IK7j1YkcX7TF+2766Enw
-	 bAH99O2qs0Yeg==
-Date: Wed, 16 Dec 2026 12:51:58 +0000
+	b=PeKaZJXJ53tXCSWlf5tlcF0bzHV8tytB+/io5hG78LiflKEvivPyMIYOdVZQbauOp
+	 Oga6tAJPxlW6xBX+jKc1sq/JfRssz5ODZ5UPwt/J9BuIIqi4TuVG205pHUezct/jcQ
+	 pClsDe/Bdy8Z1spCxn1CVMjDi1FuRwOeQb+4h+6TfognX6UQyhTehZj0uh6Esz/3sV
+	 rDGOxiPvDiM4LJN4jfaceYeFasVF+DzvuKQgxKGqq4kD39duyY4Z2IhlaZDWvw1bll
+	 v1rYzv3Jk1LauBO0Lxxx/2vea6HB46YYBIJp4P5pTauuLUg25rS0QoR44Dgc731ehE
+	 4y4g2bBlGmvqA==
+Date: Wed, 16 Dec 2026 12:52:12 +0000
 From: Mark Brown <broonie@kernel.org>
 To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Networking <netdev@vger.kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Harshitha Prem <harshitha.prem@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: Florent Carli <fcarli@gmail.com>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Wei Zhang <wei.zhang@oss.qualcomm.com>
-Subject: linux-next: manual merge of the net-next tree with the mm tree
-Message-ID: <ayKJbmIlKN0EQOR6@sirena.org.uk>
+	Willem de Bruijn <willemb@google.com>
+Subject: linux-next: manual merge of the net-next tree with the net tree
+Message-ID: <ayKJfLSI5LHUIodS@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,12 +61,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="AqwBjpxn24G3DZVU"
+	protocol="application/pgp-signature"; boundary="6aJP+SGatJOUm0Jh"
 Content-Disposition: inline
 
 
---AqwBjpxn24G3DZVU
-Content-Type: text/plain; charset=utf-8
+--6aJP+SGatJOUm0Jh
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
@@ -78,19 +74,21 @@ Hi all,
 
 Today's linux-next merge of the net-next tree got a conflict in:
 
-  .mailmap
+  drivers/net/veth.c
 
 between commit:
 
-  a1a23fafd3f83 ("mailmap: map old mail addresses of active MM contributors=
-")
+  d8dc2869c0cbd ("veth: order rx_notify_masked store in the veth_poll() re-=
+arm path")
 
-=66rom the mm tree and commits:
+=66rom the net tree and commit:
 
-  dc9bb276b40fa (".mailmap: add entry for Harshitha Prem")
-  a682859874922 (".mailmap: add entry for Wei Zhang")
+  ff60ff141a3cb ("veth: disable preemption between the NAPI mark and its wa=
+ke-up")
 
-=66rom the net-next tree.
+=66rom the net-next tree.  This one is a bit tricky, it'd be good to
+double check and needs highlighting to Linus if it's not resolved before
+sending to him.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -99,80 +97,113 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc .mailmap
-index 5cf986f61883f,f948e0570af52..0000000000000
---- a/.mailmap
-+++ b/.mailmap
-@@@ -423,9 -389,9 +424,10 @@@ Hans Verkuil <hverkuil@kernel.org> <han
-  Hao Ge <hao.ge@linux.dev> <gehao@kylinos.cn>
-  Haowen Bai <baihaowen88@gmail.com> <baihaowen@meizu.com>
-  Haowen Bai <baihaowen88@gmail.com> <calvin.bai@ugreen.com>
- -Harry Yoo <harry.yoo@oracle.com> <42.hyeyoo@gmail.com>
- +Harry Yoo <harry@kernel.org> <42.hyeyoo@gmail.com>
-  Harry Yoo <harry@kernel.org> <harry.yoo@oracle.com>
- +Harry Yoo <harry@kernel.org> <hyeonggon.yoo@sk.com>
-+ Harshitha Prem <harshitha.prem@oss.qualcomm.com> <quic_hprem@quicinc.com>
-  Heiko Carstens <hca@linux.ibm.com> <h.carstens@de.ibm.com>
-  Heiko Carstens <hca@linux.ibm.com> <heiko.carstens@de.ibm.com>
-  Heiko Stuebner <heiko@sntech.de> <heiko.stuebner@bqreaders.com>
-@@@ -581,9 -526,10 +585,11 @@@ Kairui Song <kasong@tencent.com> <kason
-  Kalle Valo <kvalo@kernel.org> <kvalo@codeaurora.org>
-  Kalle Valo <kvalo@kernel.org> <quic_kvalo@quicinc.com>
-  Kalyan Thota <quic_kalyant@quicinc.com> <kalyan_t@codeaurora.org>
-- Karthikeyan Periyasamy <quic_periyasa@quicinc.com> <periyasa@codeaurora.o=
-rg>
-+ Kang Yang <kang.yang@oss.qualcomm.com> <quic_kangyang@quicinc.com>
-+ Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com> <periyas=
-a@codeaurora.org>
-+ Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com> <quic_pe=
-riyasa@quicinc.com>
-  Kathiravan T <quic_kathirav@quicinc.com> <kathirav@codeaurora.org>
- +Kavita Kavita <kavita.kavita@oss.qualcomm.com> <quic_kkavita@quicinc.com>
-  Kay Sievers <kay.sievers@vrfy.org>
-  Kees Cook <kees@kernel.org> <kees.cook@canonical.com>
-  Kees Cook <kees@kernel.org> <keescook@chromium.org>
-@@@ -828,14 -769,11 +834,16 @@@ Oliver Upton <oupton@kernel.org> <oupto
-  Oliver Upton <oupton@kernel.org> <oliver.upton@linux.dev>
-  Ondrej Mosn=C3=A1=C4=8Dek <omosnacek@gmail.com> <omosnace@redhat.com>
-  Ond=C5=99ej Jirman <megi@xff.cz> <megous@megous.com>
- +Oscar Salvador <osalvador@suse.de> <osalvador.vilardaga@gmail.com>
- +Oscar Salvador <osalvador@suse.de> <osalvador@techadventures.net>
-  Oza Pawandeep <quic_poza@quicinc.com> <poza@codeaurora.org>
-+ P Praneesh <praneesh.p@oss.qualcomm.com> <ppranees@codeaurora.org>
-+ P Praneesh <praneesh.p@oss.qualcomm.com> <quic_ppranees@quicinc.com>
-  Pali Roh=C3=A1r <pali@kernel.org> <pali.rohar@gmail.com>
-  Paolo 'Blaisorblade' Giarrusso <blaisorblade@yahoo.it>
- +Pasha Tatashin <tatashin@kernel.org> <pasha.tatashin@oracle.com>
- +Pasha Tatashin <tatashin@kernel.org> <pavel.tatashin@microsoft.com>
- +Pasha Tatashin <tatashin@kernel.org> <pasha.tatashin@soleen.com>
-  Patrick Mochel <mochel@digitalimplant.org>
-  Paul Burton <paulburton@kernel.org> <paul.burton@imgtec.com>
-  Paul Burton <paulburton@kernel.org> <paul.burton@mips.com>
-@@@ -1125,9 -1056,7 +1139,10 @@@ Wang Yibo <wangyibo@kylinos.cn> <szwyb1
-  WangYuli <wangyuli@aosc.io> <wangyl5933@chinaunicom.cn>
-  WangYuli <wangyuli@aosc.io> <wangyuli@deepin.org>
-  Wei Wang <weiwan@google.com> <weibunny@fb.com>
- +Wei Yang <richard.weiyang@gmail.com> <richard.weiyang@linux.alibaba.com>
- +Wei Yang <richard.weiyang@gmail.com> <richardw.yang@linux.intel.com>
- +Wei Yang <richard.weiyang@gmail.com> <weiyang@linux.vnet.ibm.com>
-+ Wei Zhang <wei.zhang@oss.qualcomm.com> <quic_stonez@quicinc.com>
-  Weiwen Hu <huweiwen@linux.alibaba.com> <sehuww@mail.scut.edu.cn>
-  WeiXiong Liao <gmpy.liaowx@gmail.com> <liaoweixiong@allwinnertech.com>
-  Wen Gong <quic_wgong@quicinc.com> <wgong@codeaurora.org>
+diff --cc drivers/net/veth.c
+index add764c9127dd,601019ea1e824..0000000000000
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@@ -299,33 -304,37 +304,46 @@@ static void veth_ptr_free(void *ptr
+  		kfree_skb(ptr);
+  }
+ =20
+ -static void __veth_xdp_flush(struct veth_rq *rq)
+ +static void veth_napi_schedule(struct veth_rq *rq)
+  {
+- 	if (!napi_schedule_prep(&rq->xdp_napi))
+- 		return;
+-=20
+- 	WRITE_ONCE(rq->rx_notify_masked, true);
+- 	/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
+- 	 * Pairs with try_cmpxchg() in napi_complete_done().
+ -	/* Write ptr_ring before reading rx_notify_masked */
+ -	smp_mb();
++ 	/* Once napi_schedule_prep() has marked the NAPI, the other producers
++ 	 * leave the wake-up to this caller. On PREEMPT_RT the callers are
++ 	 * preemptible: with threaded NAPI, a preemption here would hold the
++ 	 * wake-up back for all of them.
+  	 */
+- 	smp_wmb();
+- 	__napi_schedule(&rq->xdp_napi);
++ 	preempt_disable_nested();
+ -	if (!READ_ONCE(rq->rx_notify_masked) &&
+ -	    napi_schedule_prep(&rq->xdp_napi)) {
+++	if (napi_schedule_prep(&rq->xdp_napi)) {
++ 		WRITE_ONCE(rq->rx_notify_masked, true);
+++		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
+++		 * Pairs with try_cmpxchg() in napi_complete_done().
+++		 */
+++		smp_wmb();
++ 		__napi_schedule(&rq->xdp_napi);
++ 	}
++ 	preempt_enable_nested();
+  }
+ =20
+ +static void __veth_xdp_flush(struct veth_rq *rq)
+ +{
+ +	/* Write ptr_ring before reading rx_notify_masked */
+ +	smp_mb();
+ +	if (!READ_ONCE(rq->rx_notify_masked))
+ +		veth_napi_schedule(rq);
+ +}
+ +
+  static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
+  {
+- 	if (unlikely(ptr_ring_produce(&rq->xdp_ring, skb)))
+- 		return NETDEV_TX_BUSY; /* signal qdisc layer */
++ 	struct ptr_ring *ring =3D &rq->xdp_ring;
++ 	int ret =3D NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
+ =20
+- 	return NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
++ 	spin_lock(&ring->producer_lock);
++ 	if (__ptr_ring_produce(ring, skb))
++ 		ret =3D NETDEV_TX_BUSY; /* signal qdisc layer */
++ 	else if (__ptr_ring_check_produce(ring) =3D=3D -ENOSPC)
++ 		ret =3D VETH_RING_FULL;
++ 	spin_unlock(&ring->producer_lock);
++=20
++ 	return ret;
+  }
+ =20
+  static int veth_forward_skb(struct net_device *dev, struct sk_buff *skb,
+@@@ -1009,13 -1038,21 +1047,17 @@@ static int veth_poll(struct napi_struc
+  	if (done < budget && napi_complete_done(napi, done)) {
+  		/* Write rx_notify_masked before reading ptr_ring */
+  		smp_store_mb(rq->rx_notify_masked, false);
+ -		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
+ -			if (napi_schedule_prep(&rq->xdp_napi)) {
+ -				WRITE_ONCE(rq->rx_notify_masked, true);
+ -				__napi_schedule(&rq->xdp_napi);
+ -			}
+ -		}
+ +		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
+ +			veth_napi_schedule(rq);
+  	}
+ =20
+- 	/* Release backpressure per NAPI poll */
++ 	/* Release backpressure before NAPI may go idle, and after every poll
++ 	 * that veth_xdp_rcv() cannot wake in the middle of
++ 	 */
+  	smp_rmb(); /* Paired with netif_tx_stop_queue set_bit */
+- 	if (peer_txq && netif_tx_queue_stopped(peer_txq)) {
++ 	if (peer_txq && netif_tx_queue_stopped(peer_txq) &&
++ 	    (budget <=3D PTR_RING_BATCH || done < budget ||
++ 	     __ptr_ring_empty(&rq->xdp_ring))) {
+  		txq_trans_cond_update(peer_txq);
+  		netif_tx_wake_queue(peer_txq);
+  	}
 
---AqwBjpxn24G3DZVU
+--6aJP+SGatJOUm0Jh
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsiiW0ACgkQJNaLcl1U
-h9DdqAf/ZDIR+ICSV24ac7NGM8b99N6sGXH6hufnXm4/itaD9l5sG8351oJ/QjRf
-HeAkpTnQ6ZDN3f4pSq2Mh5x/C5pwYpPO+bxteotEvWA9W1zCsjPE0AFunbH/rVlv
-CDUFs1cF2S8q77e1kBCN0ycyEKibioXAzNiKVAvBjvkjdMIllmF6E4AIl+OmQT1e
-XqilQq0Z4nhAamD7N+8GYUdm7CntafMDTAr/pUqtxn9Li2807ICi+a+IpjkEWkyc
-VgHVWYjM8IjyacZEURCy+g9cgoYsvRYl+b8uVk5IZp98PORrVWX7vCIO1afuG3+W
-Up/bSFUkQ+O8/2LsqAsgt2Sms6wUwg==
-=TGi3
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsiiXsACgkQJNaLcl1U
+h9CyBgf+JkNHYqIKg9fyS/iFpytUQ8zSP+hp0cJfo1J1L7T1S3PpALTC6wCtWBYY
+8FeDNu+UKz4LDuazkmCR9SLqe2Us6sOGgP07Gveb9MYgfnpL40shRCzOBwj6Cij9
+mYPkosdTfNb5UNq7Nerq1Nrd9jY78Ja6ZS7Ag1SQJxYRuXDx6BQMp8W5xYc5gjzt
+BF0nF0RHXdogmd9SQCTXyn/HzFohK0uXVlHRxi49qojnmecjiwl8DO+ZOAfHCsu9
+CRLHg+bKDsb4zJGCPpwpoZAlKE31ZZSh+r3N+Jb87NfyQP8Zh1esEzANqC0qJc5M
+mGFt1BKmmasvJ7s/Zocx3DrRcGMMTQ==
+=v19V
 -----END PGP SIGNATURE-----
 
---AqwBjpxn24G3DZVU--
+--6aJP+SGatJOUm0Jh--
