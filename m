@@ -1,111 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409322;
-	b=W3tIdLcqwbakgTcMF1B5t/yTQRE2S80J6YGPtCDS6K21LSIDGsmj14ZywxSQYBmHhf+I
-	 YDKUjO6I25f12ogQazVui/NdDbWNOUxfWtWfCqYuciXA5i7NQyj1Cd7zYvqiZF9PuvjlC
-	 PX8sYiMHJcJt556eCY85G9JA4HjkSYF3oNY2AtQEleXeDEPX4MDujc392aJQLvcNpmwee
-	 ziirpUtLa9oswmhX2LjGZ+5f9RhDruov+8/9nNUGKf1QzVGra1N8Ce1axqWH3eYfQ1RYb
-	 z9dxi9ybXmmOAopjnRuS+rA01XzoyQSD7I4uyENujkAtYmz0sI1tKSJM7hf6cmYu5/g==
+	t=1797409369;
+	b=2HP5rFSXUJm5bKgCc1DVqOdUg0H5CoyJqPeN4vsADF9Z3RuatnO6CF8jzQoNpL4OSLVO
+	 nvaFgX0of8jlBJJSixTMQ8QBx9ojkQ8XLQSWVy208Aw8S2/BTkpRkVA5TBp9XF5EiSLX9
+	 nLGdUcag4jd4Jz+wEhuRDlwYY4t9jzq4sD1xjhvXpUHF5jG7NCeZXTXVcQO1pioiDujyk
+	 67cOY6+Y1K6ZTDU9eaZqkD69F9H2hvNuPpiUUFcpUcMdEKu06jfJugADCUi9/yCCZEh23
+	 p8HO/2+RtXiHncKRHu1i3mF0+BaHVt1wroP0heuUjVnMisJnBkkvBVVxx6zBF2IQdrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409322;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
-	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
-	b=ldFKYZ0Kr2EwdBwEgp/+VlRGCveJHDh+4p1VR5Hezce7xzrhGNSZqrqXIcy4kkCj7jtm
-	 Qb8htu2kPZ6RyIwFlqS3EHNTdHW2HuA2ByoYtbYnrUtV9RaR3CCouf50uqX17Dn1CM3/Y
-	 vuePVAlPddCoNWcjjNhn2lVa/R5wBJCbpgOIsOVdEFQFywQ2LksbpI4WPcOnyKb33+r3l
-	 Vv26A4amSZsnn/b232z3OFyG8dtjCX9bTXHVk6kfjxNHd3JMH+X4Lw/86McEZSeiL4XmY
-	 VDVr+zCLgGaYdChhNayiawrwmKddX/rzhR1bejrpltDjRCnNVM9hct4w6AbOKr2EBZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409369;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=9jphEumrSi8X9lMAs/Sr/aC2il9DTi2Ls3Q6NBRjnGk=;
+	b=nWrMiqCBNc8qwrovC2PyazwtRYgL6pWrimzTghn3+xapzJSWmfs0meP3pCa9dKgDYA57
+	 HNzEsDE4X6BaO1QOrm8gH6b48q1BHSusYoIhH7xxswl5jYOxXJWpG9vVU4VRONj4DDt2Z
+	 kBiGaKQQpFcUEBwyzdb5C7An/Qb23LMe1vIwIksMzA3Eim0s8gxPOivP91pB3Oe+AEZYV
+	 POsN21AMvtEfDtAvZJaVVNaL9c7vJJ22czOWzeOlg7VFMET0yPQHbiqMMlPXgij0O2VRC
+	 DZ4VBzbjsrqXgiC0J3pdkF5fKw9vrRHIl7HdATrcNMZaKl/BeHt2qCX4FjI5mwPhDEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ahyo5OIJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UT7Q2dRf;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ahyo5OIJ;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UT7Q2dRf;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=qHyJie42;
+	arc=none smtp.remote-ip=68.232.139.117
+Received: from esa4.hc1455-7.c3s2.iphmx.com (esa4.hc1455-7.c3s2.iphmx.com [68.232.139.117])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56159606A31F;
-	Wed, 16 Dec 2026 08:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56159606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC1B606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:22:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC1B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ahyo5OIJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UT7Q2dRf;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ahyo5OIJ;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UT7Q2dRf
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=qHyJie42
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797409368; x=1828945368;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SgDjcIUkXqhCjZdOJhKBfIGMdjpQGFYpRWzmLba/j2k=;
+  b=qHyJie42QHscteHZyS0rTPKhwv8efswNpefzXe+V7VBpCOZ/e9z8gGwq
+   JKyXaNIcCaODbMj+9pbc0Z3ry8MmQWinskXf6C5dgYAD52mxtMACZjejG
+   W4Zyyl5uxOJlnlS7n1AWBSGYqPWFm2/8vdiVjxnFt2LKNLmmJBBxfdR8g
+   BRbk8hRseoD0KEYX/6Rn7gchH9XtA9bHNYa2vbEFlsAYV7Uf0gbygYjfH
+   4cazXq96v0EsrrHJM0LFx9MORNNPX5tw1fQIofgMXVkhus+yw41/Sdrjj
+   XvSUZN89B6Z9l+4kbElYwv2xadGdty/m7vhg8RILuDdWRaANsEN0DvbN/
+   Q==;
+X-CSE-ConnectionGUID: rkr2eJ6ISiSp5nyhtnyUaA==
+X-CSE-MsgGUID: SYAk5eBnTYC3FTBTg3l51w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="265184484"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794841200"; 
+   d="scan'208";a="265184484"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa4.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 17:22:41 +0900
+Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 40D411F387;
-	Wed, 16 Dec 2026 08:22:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797409320; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
-	b=Ahyo5OIJWNz4Gy7pB++Yt25EmRAAP+W5nR9cDZ9TeNtXa6gIpwr5FuVGsB5eZukAYVO6nH
-	UOreGlKH30HonTlwahY8lXwzZCT7S2Kf/tU3XSzHH5qSBfJKIba9yJ/9FQjVBUU4ANlLKy
-	3PieIR0yGcqGvsx3a9UxmwdSlIyHgMk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797409320;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
-	b=UT7Q2dRfoEPna+1nM9npnweluPyOIiXfDpueWQx0J7jgGsJ9mK4KkyGriTDtO4nIqrYw+h
-	UgimD4vfcCr7KBAg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Ahyo5OIJ;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=UT7Q2dRf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797409320; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
-	b=Ahyo5OIJWNz4Gy7pB++Yt25EmRAAP+W5nR9cDZ9TeNtXa6gIpwr5FuVGsB5eZukAYVO6nH
-	UOreGlKH30HonTlwahY8lXwzZCT7S2Kf/tU3XSzHH5qSBfJKIba9yJ/9FQjVBUU4ANlLKy
-	3PieIR0yGcqGvsx3a9UxmwdSlIyHgMk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797409320;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
-	b=UT7Q2dRfoEPna+1nM9npnweluPyOIiXfDpueWQx0J7jgGsJ9mK4KkyGriTDtO4nIqrYw+h
-	UgimD4vfcCr7KBAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 8FA041002802
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:22:41 +0000 (UTC)
+Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 07EBE13505;
-	Wed, 16 Dec 2026 08:22:00 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id rSC6OSdKImshJwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 16 Dec 2026 08:22:00 +0000
-Date: Wed, 16 Dec 2026 09:21:59 +0100
-Message-ID: <87v74t1vq0.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lei Wang <wanglei249@huawei.com>
-Cc: <perex@perex.cz>,
-	<tiwai@suse.com>,
-	<linux-sound@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>,
-	<sunyiqi2@huawei.com>,
-	<luoxiaoxing@huawei.com>
-Subject: Re: [PATCH] sound: oss: dmasound: reject zero sample rate
-In-Reply-To: <20261216014743.1878293-1-wanglei249@huawei.com>
-References: <20261216014743.1878293-1-wanglei249@huawei.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id 4FF2C1400603
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:22:41 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.9.238.150])
+	by az2uksmom3.o.css.fujitsu.com (Postfix) with SMTP id 98879100036B;
+	Wed, 16 Dec 2026 08:22:37 +0000 (UTC)
+Date: Wed, 16 Dec 2026 17:22:35 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Atish Patra <atish.patra@linux.dev>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Will Deacon <will@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Petr =?utf-8?B?VGVzYcWZw61r?= <ptesarik@suse.com>
+Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
+ sizing
+Message-ID: <ayJE9z7gxOF4fI6Q@FCCLS0092175.localdomain>
+References: <yq5awlrt3dwo.fsf@kernel.org>
+ <yq5av77c92oo.fsf@kernel.org>
+ <aseRzPshcoys7AJS@arm.com>
+ <yq5ao6d48dqr.fsf@kernel.org>
+ <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain>
+ <yq5a8q3d9oe6.fsf@kernel.org>
+ <avRKiCBs81XSYMqW@FCCLS0092175.localdomain>
+ <yq5a33t6qrvc.fsf@kernel.org>
+ <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
+ <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,54 +97,105 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 40D411F387
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
 
-On Wed, 16 Dec 2026 02:47:43 +0100,
-Lei Wang wrote:
+On 12/14 12:19, Atish Patra wrote:
 > 
-> sound_set_speed() accepts zero and stores it as the software sample
-> rate.  sq_setup() uses that rate as a divisor when computing the block
-> size for user-configured fragments, causing a divide-by-zero fault.
+> On 11/27/26 12:32 AM, Kohei Enju wrote:
+> > On 11/12 15:43, Aneesh Kumar K.V wrote:
+> > > Kohei Enju <enju.kohei@fujitsu.com> writes:
+> > > 
+> > > > Hi Aneesh,
+> > > > 
+> > > > On 11/01 09:47, Aneesh Kumar K.V wrote:
+> > > > [...]
+> > > > > > Hi Aneesh,
+> > > > > > 
+> > >   [ ... 35 lines skipped ... ]
+> > > 
+> > > > Overall, I would prefer the dynamic sizing approach. However, I believe
+> > > > the initial pool size still matters.
+> > > > 
+> > > > Also, as Catalin pointed out earlier in the following message:
+> > > > 
+> > > >      https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
+> > > > 
+> > > > the arm64 adjustment also reduces the target size used for dynamic
+> > > > pool allocation, since both the initial pool and dynamic allocation
+> > > > currently use default_nslabs.
+> > > > 
+> > > > I am testing the patch below to decouple the initial pool size from the
+> > > > dynamic allocation target. It adds swiotlb_adjust_initial_size() for
+> > > > callers that only want to reduce the initial allocation, while keeping
+> > > > the existing swiotlb_adjust_size() semantics for callers that want to
+> > > > adjust both sizes.
+> > > > 
+> > > Should we instead update the logic so that reducing the swiotlb size
+> > > leaves the dynamic allocation size unchanged, while increasing it also
+> > > bumps the dynamic allocation size?
+> > Sorry for the late response.
+> > 
+> > That makes sense for the arm64 and RISC-V cases. However, for
+> > plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
+> > sure whether we also want to preserve the dynamic allocation target when
+> > reducing the initial pool size.
+> > 
+> > Do we want that change on Octeon too? If not, I'd prefer a separate API
+> > so that we can preserve the existing behavior and explicitly update only
+> > the callers that need to reduce the initial pool size independently of
+> > the dynamic allocation target.
 > 
-> Treat zero like a negative rate and return the current sample rate
-> without updating it.
+> I tested both approaches on Nvidia Grace hardware for pKVM guests with 1G/2G
+> with ACPI.
+
+Hi Atish,
+
+Thanks for testing both approaches.
+
+> It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the
+> below warning still appears 3-4 times as the virtio-block keeps using the
+> default
+> pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the
+> workqueue.
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: Yiqi Sun <sunyiqi2@huawei.com>
-> Signed-off-by: Lei Wang <wanglei249@huawei.com>
+> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 512
+> (slots), used 481 (slots)
+> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), total
+> 1024 (slots), used 929 (slots)
 
-Applied to for-next branch.  Thanks.
+When the existing pools cannot satisfy a mapping, SWIOTLB queues the
+worker and also tries to allocate a transient pool for that request.
+The warning means that the DMA mapping failed on that attempt, but it
+doesn't tell us whether the block I/O ultimately failed. Were the
+warnings the only symptom, or did you also see I/O errors or noticeable
+boot delays?
 
+> 
+> Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall or
+> subsys_initcall) just for confidential guests (mem->cc_shared)
+> to avoid these spurious warnings ? Any other mechanism would do as well.
 
-Takashi
+I think the initial pool size is still an open question. My earlier
+proposal was to let arm64 reduce the initial allocation without also
+reducing the target size for dynamic allocations. That lets us tune the
+two independently, but it doesn't tell us how much space we need for
+early boot I/O.
+
+I'd be reluctant to trigger an early allocation based on mem->cc_shared
+alone. As Will pointed out in the earlier sizing discussion [1], some
+guests may never use the default pool. If the warnings were the only
+symptom, I'd prefer to keep the on-demand behavior.
+
+[1] https://lore.kernel.org/all/asYiOgskwi8JYLe_@willie-the-truck/
+
+Thanks,
+Kohei
+
+> 
+> Happy to test it in our setup whatever approach is agreed upon.
+> 
+> > Thanks,
+> > Kohei
