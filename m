@@ -1,110 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452361;
-	b=tiY5aYQBT1Vpzjjhs5ysu1ou5AldZoMBb5iGAcM+7aTRD9buU/o/CHh6sL3nHyJWTT/y
-	 l/54nM1fvePreuFbJi5+QdIbkcjQWKv7m7yp6RFJ5eAQZMRwi7v1IDT/P6FK2g4KXGART
-	 k0yhwaGLyqZ6F2VXmMUScXPFTV/2Rb2pSETerZBQND3DqEpIsiUN1AWA/LfbACl92j4Go
-	 V/Dwq4HQY6g+h1FkwrsmsUDNAbuA3mSxs06lCr15XdqUC1WrkzcFTtlBa4vUAefMznmdq
-	 qZLZPwAn6bGOZ/5cUpBsLpcgFaWDNSzkHnkiwCy1aOa1lQYaV5QOKL79TpWICCvIRKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452361;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gWtfm3FPvuZGqTFbfQiSKhWKjVXeOsgTYSEcqw5Yw8E=;
-	b=rlMhXwW3jwBtIeDLbg6pKv1OWom0Nqbl/ajid4zHRXM2etZA2RnL3BbC37vqY/5buLUW
-	 yXXGmRi2x0I4I08YODXjqr3p7nlcF1K3ev5S4NlcdrRSyLOMAGARX0xd7B520OxY4+kxU
-	 JGGZWv005kyLSt519RvusuqYC2PZTL4On7JVqX9VKhkHs1mKemqsM5gwJTNkzM9HgVjHD
-	 0r2nABi16oId8eq20DvVg8ED8oCrnzYC+y7lpapl/UkwePKa5mDC/ZtVx/XPn6LNl8HWR
-	 52SaVx9Q9vwKqPo9dj0OZIFRukE0qUYEkA+MyOjPbw526C/XIZ0pugGDUVj6XOwceoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="YeMtd90/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1cPkkVHr;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797452398;
+	b=2D4N1GauoPv8TyP60r7kkBbRKXg601as5IPT4ooJW5Xrf7YkH5US0tNwgdELGXAWRTVg
+	 XhudkUUR5FwFFQK9+A4xg98L62IApOGLtaO26hQ+gpyNCayzSmvhpsAYhbQSC38uw6y6v
+	 y50tLL085cKrs7KOLdu/kZZNCZSZv3ZWVDNKAMLcKSvAVfWkTTY2aQht0VswHjyHWW/XC
+	 JFtianYe+I8mDGGn32xVyvJoXgX07fJ9jNO6wjSUnonnQvpNCYL7e6Eo3hfUVAzuPwRVm
+	 zYUXJczm8DKvvwU0/FYKoYPik3Td1KJkhDvD+0Ir7/m4m07gxL8mFqc0td7UQHLV4Lw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452398;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5YvTLc8+PmB2KVx9P8X/f7dk3VNVIdfmcewYgX4tbqA=;
+	b=f6AJ3L685AeGs4IdtuODu1dqR6aTbPDig2HbwGv5r7PotjyWng+mgEX8WVC7aV1+BFST
+	 osxNPEGLkd78TdXFYYGo3kgviIBBwVpnYorKznsCytx/sHCisO0NFiA/BCqVPJTR9ugYx
+	 aiJNJmuLiyNS1Rebi7wUqDP2MHp3TdA5zm2nCks9EGcVhQyWUliuENPR9/GhLYEzFfTdP
+	 OESdPZd7Il6kUaRylEjEPTvAIXmZtaI9gjSsuooPqDZ26LYBLWc7rfr9b3rLgZrYZcbeU
+	 FbGv9A05IqioOR+8D+PnaBYEo8W757Wk/sNIQ9S+qfYusoQ3p0yjfrhMyIT5Px3N5fA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lvy/sDWV";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A80C606A69A
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:19:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A80C606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5CDD606A685;
+	Wed, 16 Dec 2026 20:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YeMtd90/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1cPkkVHr
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 011D5130066A
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:19:14 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:19:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797452353; x=1797455953; bh=gW
-	tfm3FPvuZGqTFbfQiSKhWKjVXeOsgTYSEcqw5Yw8E=; b=YeMtd90/vSaDsAS+z+
-	SHGJAy2kWQ9SkYly9xqTrUZ49zHk4XjvairofB6CpgQ+SyZERlK4ha4n2x9TSSuD
-	l5NEi7sBSUT/Eu/Rr/r8eGwBZeX+CAgq9Lyq6uDkqU5SNdh6fKxzv+LjImu6KqYF
-	xcqWu5popHvFTwSTKnU07EqpJ+9mbmGIltEdg9q878Pl+iWgpRk+gyZzv+3SqOUC
-	ZmNWGfxzyfBvjBg2jVIRvyaZXHp3Aqb1FOYFsNsC3fi3hJhL1BdRXWzRpi19v2QB
-	0YTEdWV2YV5WVXAEJVLBq1ZPulZklCZVCogTSPY+0n2JTUhPHey71y2GjVJM09JI
-	ZxGQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797452353; x=1797455953; bh=gWtfm3FPvuZGqTFbfQiSKhWKjVXe
-	OsgTYSEcqw5Yw8E=; b=1cPkkVHr6reCRaF/hc7rzzm5El1XMquBN/ZD2avFDh8g
-	54/GndlIV74JoiQ6uXtKTzIGu7zZ4Uibsi+chAn2dyxywMVcvzuuKFWiJx9EEtNK
-	OJ38mGCxoJ1fPkUihzUDZB5ztc/6yeLZjw8+SwU34k5cDhk7EwDSJMP6JM0Do1U+
-	sBE+C6LmSM1UbP6V0kSTRC/Zb2Mvj/ZmxN89ioYTpkME/SkmQCpHM8W75QtJHiKx
-	F8MW6JzxqCrF4XlbptERAgfRMmFXYh0Vkib2zHTn/yFB8kq9NntxU/ovlw7IrSBY
-	WGC0huavDMjvky8KF3VNQNnIOIqPlNtLzGLKE3VVUA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452353; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Q3I39X9L2hg802qF3l93GxzjSpR5/kZFTASiXa576Z50P7O
-	mK1uDsg517UmfL43GEVRks3YIvstjZlA7fWWDSFaAzcfM0ewtANvU6HqqGcTOVCl
-	ZgsZWLWcl+H9Ac7P+ZJfYRNUTRkBlTzOTd503z5JC3GThG75kiiDcpCPVo3hEgKR
-	WTZyGSWZQAwgHLHbXNZ3l6obb0Gd61U/Yf/+QVwsu5wRHN/KZbCHRU3egwB6fZOP
-	gnS6vMghnzyXZUvD6z7zuSsGhKj15za7wpqtL2K4I6ZuHsdOA4Fav6eb7l5Z+4bi
-	e2ubscYimCmUi5tfamhiGv/JennHVH++sNNB/3w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:CbZJTVa3jo4rAYGraddL6kXUzSFMtmLHrtZZFNcKAKU=:BKHHfd/vMI9IJ8Ok4WX3U1s7VGduFV9eWPNWstebJ7w=;
-X-ME-Sender: <xms:QfIia0uA0yxkkEtVIoRPkg95AICgi3CWNn4luz2Ff7fHO6IQYnA7Tw>
-    <xme:QfIia8TVA0b5UlltAi2PENjzmhXTDwSo7o7D3XeiOM6W-P0HSs95E-A7TphmulbPT
-    2LIxn06hQ9ApKmyYw_qmFoVAIij2hO0p1GM2VCp09xs5TmGbjHZF0w>
-X-ME-Proxy-Cause: dmFkZTFA0jDOnn1WeQJivc1L+pd+kwzpZL4+N57MWRj0pmG5XtdhU/BuOep6MFHqNNU883
-    Iy4FrrYyj/6tOx+9O2ADh/9gjMgmmRjBm6Dkgg+WFvozL89fbcZBIEl9oBLGTu4IQQdHhL
-    44cbUW7iZxyliZYMeQipFw3KKSsCp84q2BGdHvI7fglIuZ9Xr9+x1zJCKsdttT8wzdyb3z
-    1dozU9ylWcm+OT74cc7qYWfYDCE4cFiGBPx0dY8HCF73l6nXLld//4JXiIJh7MNo98Wl7D
-    Y4ZnfKO3ehm4rm10RRQ9+yaNUr3HtMlNvOzXcUFWgFbLWcE0+xqd7mpQ8z1qieMtt0A4Ug
-    iBYm+ResUyRxy0K5arLs+Ws/1TLX0loEkb/sGm4xLGpewhkaNlpykOv9ypuI/eDl/J6Hxp
-    wbO5feqyX1a7nG2m5Tzx5TZ8Qdtjg01s/sQLUVo4ftelGSyl/iehPWaJtKYYCxA9u+5RrD
-    zW0OAUwwXYlDRffroIQACiLOj5SLNKcpMGxB5Yto5+JUs695Sg+oHpjQtdIiCT7HZAEyDz
-    KBn7FrPcn+D/GLFWUrC4crw2muvb3g31UuyZBEE0sYL2nY1PkVTojU5Bzp23xfCMfiDUTp
-    EHK17/U0vqqjM5Rx8xTIDp57gkFaGACqbI5sFK8W1ThRy2TUn2g/gHlKw1jg
-X-ME-Proxy: <xmx:QfIia2IyaBfy3LWH6EpSfWPVeiTMEKRjJoWnfz9B5cdmQFPJ1nl50A>
-    <xmx:QfIiazE1hhA7_nRd-VF06Zya5t7Jp-TuM9nRJDp6v_jGAE2zMvxE0A>
-    <xmx:QfIia6_bmqW3cKLGW79V6r0lm-LdSX1IjFFd50tJQyfpyWER03jIJA>
-    <xmx:QfIia7J5RP2GeBTHsGftklRRVBvIrXYKvh-S4tcSTOnpoOu3VRaK-A>
-    <xmx:QfIiay4e7-M4z6ewtJYieVx0qyoZVY6BqiXfjyBeOZ28uhH8Vgofn7h_>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 37CCFB6006E; Wed, 16 Dec 2026 15:19:13 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvy/sDWV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797452398;
+	b=3mc67vvR5zfhB5p6fg+Pu2+tcWfNYcRED+z2hGXjUge7Np+BE7tkSxcZr8wOPpvZUxyt
+	 TWnMIXHtD0ROErBsmMlHXJ+TWcEAZYyLwPpIMSlkGugAnDD3wahoeyfO62EmAJ1m5qG/9
+	 Dfc+PXxGuoBniOeU43WBjnnPprh3jVLPSE39ctunQgjVKjotDIDaDkbI8lG4UcwDDP3z2
+	 4N0Je/VY5JEfp408vIZeRq64xcecyivD3ST+1cqHmvr4LVuZJKfVnh4REvJF5bMDQeHOf
+	 ghRewKnjAAdwAVH3M828z3iB4CoWd059qyHkHuobYfJV2PeaWOLJXuF9OJfmLOTJ3Bw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797452398;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5YvTLc8+PmB2KVx9P8X/f7dk3VNVIdfmcewYgX4tbqA=;
+	b=FFPekEHdglJxfoLI0BbhDcQLlfoxnj+q7SlnKh589NK4ulEAgS4SbSWinLTXxRibUUqW
+	 5NNnau7tBzQQnEDJm9ClFdDrVCue2kGzIdjnmMyS+i/9MZdxYG7+tQvqyXUmZLIuN7OCA
+	 IRm7hYgg+Q0ZhJs8ulETu6J8OG9X1gC9OJTD/5/BKmT9Zpdq5sh0xwreU8pKcnqavHKmq
+	 cojBiFjdDfx1q7VNuNZbt9pi8+o8oGwzsyyMWha1mMsRK3kAns5MszehagSF/YmiVBI2T
+	 rDjpcc1Njqw9+d2rs6cDacTocjCfOhNMJSac4UAXac4E8+esqSMDrluVg+DG9xlKHBg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 656D61F00936;
+	Wed, 16 Dec 2026 20:19:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797452398;
+	bh=5YvTLc8+PmB2KVx9P8X/f7dk3VNVIdfmcewYgX4tbqA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=lvy/sDWVPixcRgMQljhITpOsidCyBR26Y5vfB68cQgVCL3swXPWlMhANhtp/ULiN7
+	 IKGjb0rq8cbG+RE6KMIZ+GUbsG6Tzht0VO076FSNhKw0de2MbxbdDzDiXQf6A/RChg
+	 47xx/OUaMsgKKrk2oREz6mOUjZKbMz9bv811dqtv2UiG/M7i5oCKs3f1pG+nmYQKlh
+	 xhhwdPwZE1kpI6/4iVvTerGb6V1YXjrooA6gn2Wz9l7HOTmP7Oq9cyBc7l5UHL1DF5
+	 xVNHKGpjMabW8dm/rxKnxSz8I8hUZeOMVTY0lIcLXT/lHESJ0G/ugfb6q315dnzoEi
+	 HpSD3eo4KkKGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BE09A548C4;
+	Wed, 16 Dec 2026 20:19:56 +0000 (UTC)
+From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
+Subject: [PATCH RFC v3 0/6] static_call, tracepoint, tracing: Batch
+ multi-event tracepoint updates
+Date: Wed, 16 Dec 2026 13:19:50 -0700
+Message-Id: <20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,94 +84,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AhulrwiLHDMc
-Date: Wed, 16 Dec 2026 15:18:51 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Mimi Zohar" <zohar@linux.ibm.com>,
- "Roberto Sassu" <roberto.sassu@huawei.com>
-Cc: "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>,
- "Eric Snowberg" <eric.snowberg@oracle.com>,
- "Alexander Mikhalitsyn" <alex@amutable.com>, linux-integrity@vger.kernel.org,
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
-Subject: [PATCH] ima: don't print the raw value of a kuid_t
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XOzUrEMBSG4VsJZz2R/DRp05UgeAFuxUV+TqcHp
+ s2YxKIMvXeh40Jw4fb74OG9QcVCWGFkNyi4UaW8wsj0iUGc/XpGTglGBkooK5XoeCs+4jXT2nj
+ wLc5cdNp0KHo3xQFODK4FJ/o8yFd4eX6Ct/tY8P2DKrWfJ/iKPOZloTYyN4QuOS/RO9QuYOhtS
+ IMNU9+7iEFqtCKZpA9rptpy+TqSN3lg9zpp/tZtkgsevDVKWBH1ZB/Pi6fLQ8zLgW3qP0BxwaX
+ VbgjGWhf9b2Df929dNeF/QgEAAA==
+X-Change-ID: 20261204-tracepoint-batch-04354e079fc8
+To: Peter Zijlstra <peterz@infradead.org>, 
+ Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
+ Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797452396; l=8342;
+ i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
+ bh=kqvy+Cr2aiTPr8zx7l+bPCJJn+chJIxIUhGvS6WjQsI=;
+ b=08bzxQ8iYpUHKHCd6ebOUWVlIhNEbibXZbkp9etEsLdCD9PX7WRkJqudGueWS1VptrOUDYoNh
+ mQQ8yFEDQOvBVDt1lsCdoGMmB8XpxY2ihHOUFD8ksHYAHILfTRNTLFa
+X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
+ pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
+X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
+ auth_id=958
+X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+Reply-To: jim.cromie@gmail.com
 
-ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
-happen to be the ids in the initial user namespace.
+Enabling or disabling many tracepoints at once -- via events/enable,
+set_event, or tracefs instance teardown -- currently sends separate
+static_call and static_key text-poke IPIs for every tracepoint.
 
-Use from_kuid() and from_kgid() instead.  No functional change.
+On a bare-metal 24-CPU Ryzen 9 3900X (vs v7.4-rc6 master, LOCKDEP=n,
+5-iter medians, idle), batching cuts mass-event text-poke IPIs by ~142x
+and wallclock by 2.6-6.1x:
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
+  Workload              master              tp-batch            Gain
+  ------------------------------------------------------------------
+  events/enable=1    447,456 / 158.75 ms   3,155 / 56.75 ms   141.8x CAL, 2.80x ms
+  events/enable=0    447,435 / 114.17 ms   3,141 / 18.95 ms   142.4x CAL, 6.02x ms
+  set_event=*:*      447,459 / 164.15 ms   3,157 / 60.53 ms   141.7x CAL, 2.71x ms
+  set_event=trunc    447,453 / 114.24 ms   3,144 / 18.84 ms   142.3x CAL, 6.06x ms
+  inst events=1      447,454 / 246.57 ms   3,148 / 62.72 ms   142.1x CAL, 3.93x ms
+  inst rmdir         447,505 / 154.17 ms   3,169 / 58.85 ms   141.2x CAL, 2.62x ms
+  events/sched=1       6,938 /  48.46 ms     172 / 28.57 ms    40.3x CAL, 1.70x ms
+  events/sched=0       6,914 /   2.39 ms     154 /  1.28 ms    44.9x CAL, 1.87x ms
+  events/kmem=1        5,690 /  42.77 ms     170 / 35.50 ms    33.5x CAL, 1.20x ms
+  events/kmem=0        5,671 /   2.24 ms     154 /  1.29 ms    36.8x CAL, 1.74x ms
+  record-cmd=1           771 /   1.22 ms     152 /  1.06 ms     5.1x CAL, 1.15x ms
+  record-cmd=0           773 /   1.22 ms     153 /  1.02 ms     5.1x CAL, 1.20x ms
+
+Also verified on a 16-CPU Ryzen 9 6900HX (2,698 events, CONFIG_LOCKDEP=y)
+with similar ~141-143x CAL reductions, 3.1-5.6x mass-event speedups, and
+zero lockdep splats across idle and loaded runs.
+
+In 4-vCPU virtme-ng ftracetests (1,533 events):
+- toplevel-enable.tc: 239,592 -> 6,556 CAL (36.5x), 1,654.6 -> 1,309.5 ms
+- event-mod.tc:       133,173 -> 9,779 CAL (13.6x), 2,268.4 -> 2,112.2 ms
+- event-no-pid.tc:     43,499 -> 8,490 CAL ( 5.1x), 1,679.6 -> 1,654.0 ms
+
+Based on tip/master (98b4d9a1ea9e, which carries the v6 jump_label
+batching series [1]), reusing x86's sorted smp_text_poke_batch_finish()
+and static_key_batch, this series adds batching across all three layers
+of the tracepoint stack:
+
+1. x86/static_call (1/6): Define HAVE_STATIC_CALL_BATCH and add
+   arch_static_call_transform_queue() / _apply() backed by a private
+   sc_poke_array and smp_text_poke_array_{try_add,finish}(), falling
+   back to synchronous updates during SYSTEM_BOOTING.
+
+2. static_call (2/6): Add non-nesting static_call_batch_begin/end(),
+   DEFINE_LOCK_GUARD_0(static_call_batch, ...), and internal
+   static_call_batch_lock/unlock() under cpus_read_lock() and
+   static_call_mutex. Flush early on same-key revisits (A -> B -> A) and
+   convert __static_call_update(), static_call_init(), and
+   static_call_module_notify() to batching.
+
+3. tracepoint (3/6): Add non-nesting tracepoint_batch_begin/end() and
+   DEFINE_LOCK_GUARD_0(tracepoint_batch, ...) under tracepoints_mutex.
+   Stage up to 256 TP_FUNC_{0,1,2} transitions, flushing early on
+   direction change, duplicate tracepoint revisit, or queue full, and
+   run one tp_rcu_cond_sync() plus ordered static_call_batch and
+   static_key_batch phases per flush.
+
+4. tracing (4/6): Wrap tracing_sched_{register,unregister}() in
+   guard(tracepoint_batch)() and collect matching trace_event_reg()
+   files in 256-entry chunks inside __ftrace_set_clr_event_nolock(),
+   keeping cmdline/tgid refcounts and non-tracepoint callbacks outside
+   tracepoints_mutex to preserve existing lock ordering.
+
+5. tracing (5/6): Extract ftrace_event_batch_add() (filtering no-ops
+   and soft_mode entries before queueing) and batch
+   ftrace_clear_events() (triggered on O_TRUNC of set_event, e.g.
+   "echo > set_event").
+
+6. selftests/ftrace (6/6): Add event-batch-race.tc stressing concurrent
+   static_call (function_graph) and jump_label (dynamic_debug) batching.
+
+Verification & Tooling Disclosure:
+
+1. Tested bare-metal on 24-CPU Ryzen 9 3900X (LOCKDEP=n) and 16-CPU
+   Ryzen 9 6900HX (CONFIG_LOCKDEP=y), plus 4-vCPU virtme-ng builds on
+   RFC v3: ftrace (163/163 PASS, 0 FAIL), lockdep (PROVE_LOCKING=y +
+   CALL_THUNKS=y + STATIC_CALL_SELFTEST=y, 89/89 PASS, 0 lockdep/WARN/
+   BUG splats), and KASAN (0 warnings).
+
+2. AI coding assistants (Gemini CLI / Antigravity) assisted with
+   implementing the static_call_batch and tracepoint_batch plumbing,
+   commit splitting, and verification; all code and commit messages
+   were reviewed and tested by the author.
+
+[1] https://lore.kernel.org/r/20261212-jump-batch-261128-v6-0-3c6a1664e80e@gmail.com
+
+Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- security/integrity/ima/ima_policy.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+Changes in v3:
+- x86/static_call: keep text_mutex held across
+  arch_static_call_transform_queue() (fixes callthunks_translate_call_dest()
+  and text_gen_insn() static-buffer race); parameterize active_poke_array
+  in smp_text_poke_array_finish() so sc_poke_array flushes without
+  touching text_poke_array; elide memcmp() no-ops unless already queued
+  in sc_poke_array; guard HAVE_STATIC_CALL_BATCH on
+  CONFIG_HAVE_STATIC_CALL_INLINE and add API locking kernel-docs.
+- static_call: move static_call_pokes_queued check into
+  static_call_queue_key() (fixes !HAVE_STATIC_CALL_BATCH builds such as
+  PPC32) and append key before checking batch limit; skip
+  !kernel_text_address() sites in __static_call_init() post-boot.
+- tracing: use test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags) in
+  ftrace_event_batch_add() to avoid KCSAN unmarked read.
+- selftests/ftrace: hardened event-batch-race.tc against CONFIG_ACPI=n
+  false passes, host +p state clobbering, and signal/cleanup leaks.
+- Link to v2: https://lore.kernel.org/r/20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com
 
-diff --git a/security/integrity/ima/ima_policy.c b/security/integrity/ima/ima_policy.c
-index 2dc1d93aa768e..46e08a0bca667 100644
---- a/security/integrity/ima/ima_policy.c
-+++ b/security/integrity/ima/ima_policy.c
-@@ -2221,7 +2221,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_UID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->uid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->uid));
- 		if (entry->uid_op == &uid_gt)
- 			seq_printf(m, pt(Opt_uid_gt), tbuf);
- 		else if (entry->uid_op == &uid_lt)
-@@ -2232,7 +2233,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_EUID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->uid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->uid));
- 		if (entry->uid_op == &uid_gt)
- 			seq_printf(m, pt(Opt_euid_gt), tbuf);
- 		else if (entry->uid_op == &uid_lt)
-@@ -2243,7 +2245,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_GID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->gid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->gid));
- 		if (entry->gid_op == &gid_gt)
- 			seq_printf(m, pt(Opt_gid_gt), tbuf);
- 		else if (entry->gid_op == &gid_lt)
-@@ -2254,7 +2257,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_EGID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->gid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->gid));
- 		if (entry->gid_op == &gid_gt)
- 			seq_printf(m, pt(Opt_egid_gt), tbuf);
- 		else if (entry->gid_op == &gid_lt)
-@@ -2265,7 +2269,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_FOWNER) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->fowner));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->fowner));
- 		if (entry->fowner_op == &vfsuid_gt_kuid)
- 			seq_printf(m, pt(Opt_fowner_gt), tbuf);
- 		else if (entry->fowner_op == &vfsuid_lt_kuid)
-@@ -2276,7 +2281,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_FGROUP) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->fgroup));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->fgroup));
- 		if (entry->fgroup_op == &vfsgid_gt_kgid)
- 			seq_printf(m, pt(Opt_fgroup_gt), tbuf);
- 		else if (entry->fgroup_op == &vfsgid_lt_kgid)
+Changes in v2:
+- x86/static_call: skip live-text memcmp() in batch mode and isolate
+  static_call into its own sc_poke_array via
+  smp_text_poke_array_{try_add,finish}() to avoid text_poke_array races
+  with jump_label and kgdb.
+- static_call: move static_call_queue_key() after all
+  static_call_transform_queue() calls to prevent mid-key overflow from
+  evicting key; drop batch_depth in favor of non-nesting
+  static_call_batch_begin/end() and static_call_batch_lock/unlock();
+  add test_static_call_batch_late() under CONFIG_STATIC_CALL_SELFTEST
+  (reproduced the v1 mid-key overflow+revert bug: 138 vs 120; passes
+  since v2).
+- tracepoint: drop tp_batch_depth for non-nesting semantics matching
+  static_key_batch, and add kernel-doc to tracepoint_batch_begin/end().
+- tracing: filter no-ops/soft_mode in ftrace_event_batch_add() before
+  queueing, and initialize __free(kfree) batch at declaration.
+- selftests/ftrace: added event-batch-race.tc to catch the
+  text_poke_array race flagged by sashiko on v1.
+- Link to v1: https://lore.kernel.org/r/20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com
+
 ---
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261215-b4-ima-show-ids-75961dd6fcc0
+Jim Cromie (6):
+      x86/static_call: Add arch_static_call_transform_queue() and apply()
+      static_call: Add static_call_batch API
+      tracepoint: Add tracepoint_batch API
+      tracing: Batch tracepoint updates across mass event enable/disable
+      tracing: Batch tracepoint updates in ftrace_clear_events()
+      selftests/ftrace: Add concurrent static_call and jump_label batch test
+
+ arch/x86/include/asm/static_call.h                 |   4 +
+ arch/x86/include/asm/text-patching.h               |  27 +++
+ arch/x86/kernel/alternative.c                      | 176 ++++++++------
+ arch/x86/kernel/static_call.c                      |  82 ++++++-
+ include/linux/static_call.h                        |  15 ++
+ include/linux/tracepoint.h                         |   8 +
+ kernel/static_call_inline.c                        | 245 +++++++++++++++++--
+ kernel/trace/trace_events.c                        | 181 +++++++++++++-
+ kernel/trace/trace_sched_switch.c                  |   4 +
+ kernel/tracepoint.c                                | 267 +++++++++++++++++++--
+ .../ftrace/test.d/event/event-batch-race.tc        |  91 +++++++
+ 11 files changed, 979 insertions(+), 121 deletions(-)
+---
+base-commit: 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
+change-id: 20261204-tracepoint-batch-04354e079fc8
+
+Best regards,
+-- 
+Jim Cromie <jim.cromie@gmail.com>
+
+
