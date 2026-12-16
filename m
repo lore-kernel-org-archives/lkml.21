@@ -1,65 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.87.157.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391026;
-	b=3KkQD7++lC90MTZPn17vTNk5xB29NDHFPDBv0qOnvrx4Tle79I4320txqRWNbuIfNsxE
-	 rHFQ5BgCYzoVE2qIGBpdvpIbAeEgPDLGQRNAFM95gpOgS7eS4igwPl1+J+xSczWCHy9aA
-	 agmok/jQguEk2RCC7M0XU6xApNjIslsYvd/moFcFns9GWAxxpNoH9EpK9yJCuFaZZX1dx
-	 vH9x8z7XAS5r92khF8+yHJrMf+TdW6MAOAnM5Sw1WJ44SCTbOcRHtnhydRPWVwEqE5Ro8
-	 xMKBvsqAyaOAYBitMthlq0v/Vpnj+d5kNoXuG+A+afButx/eRzwz5TCoT0YKysKTJTA==
+	t=1797391081;
+	b=QZkjHXwfiHkJFCCZGn9Z+FaG7qDJ6qQSH+HpMsUzeUzI86AhyadhV0xIOb7AH2shwYjL
+	 rfflYC323nshhT5hF9flhHoV9BPLBsfKICtlJtUpUxIpPkgYktpZIBi2hv6q+Mi2B3vty
+	 2rxeOuD0ud9EN1/4re+MlmWiXMb0OK3KUvz6srXdTvLFM0FFZmZoSZap8Xymyd1toRYUy
+	 hbsTYSHfTXeP/b/Nln3Dn1JTQyXWQwZgomH0+7RZn1GaC4m1eOqf+0UEKBg4V7w9odLlg
+	 fl4Z30Qx6LtfNoHvcnMIwGDoLSQ7e5/VMjsd+WMyfZzcHxYOuDn1FuACwvbdsIZd/xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391026;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-MAIL;
-	bh=Cb+4j2jq+jUURNLEWIsFPwG6JI4ei76Oap8EjR5cSRw=;
-	b=nd9g0YWVlE4lLQ5D4lmmcqJJNyCTLVrtksPwZtNiWoJS+nD5+EjYoQPa+ALZn7O9sHJ2
-	 XZwgkQ+tCI724qHBhSHkPgPN+rZo/qvb7Grd4XQSebIrRR1Rm+OdSXH8puBTU3KHFLuwX
-	 1bh6f2g3fe5sHNASsp8Ynpcve9FiUBm2FAyOb3vr521TJ61/FlT+T2DnIkglEjncgPTaW
-	 9UsYSO8rVxH6dvrYS+KMB+1w0LLY27+Hx2MA5/vyaX/BiRli9e81OrgrdSO3x3+34ABOa
-	 nIKwcnvS2X5CxXuQf3bTwIIr2MuTsy/6tsW3GQVSmIQ1LSqeCvQkBx/YKjs+lmEpBKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391081;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=6Dt+jegM69jRGathfPEAWQVSGedkq9fUuGuOjUBrJpU=;
+	b=Z+gxnUK/QgrxlXLm6yHaw/1p9LwZt8mPjdRwn+ss0fayiIr9y1NpdtJxMaNDIvYmqMN3
+	 HcL8S8dDusdB17Mi85dnk//57NF9BxxHPGQqvEJXRZRFmkctK27TDqr9QK95mNlammMRQ
+	 bw0XCjWkwMCzvPcqbie916XJq4+FGBSbNO7T1BBqxUtnbwbXR6n8mOs/yUxKp6FnRoPpT
+	 +HoqNboWwZolF/akO4HhhgRS6Id6O9OO95PEImCmjrF/+j3R2jTr0r8qGBT3+EOf/da+e
+	 22NP8tRwN0tQu9Os8RSG4T1M4hV+4UdvaARFD5ZImpc0AOwCiuoCkIkKpvbXQANyctQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ite.com.tw;
-	spf=pass smtp.mailfrom=ite.com.tw;
-	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=mrGFlGW3;
-	arc=none smtp.remote-ip=219.87.157.213
-Received: from ironport.ite.com.tw (unknown [219.87.157.213])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UO0cxUTa;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54AE606A31D;
-	Wed, 16 Dec 2026 03:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E54AE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305EB606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305EB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=mrGFlGW3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=ite.com.tw; s=dkim;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=Cb+4j2jq+jUURNLEWIsFPwG6JI4ei76Oap8EjR5cSRw=;
-  b=mrGFlGW3DShxehgm9wCXHaWFTGs6dhpNPy2Olx/R3plhgXGwpAP5LEoF
-   ZyzbCeBRBXPsbOYrUX9onvBDLvDpvUa5DqQyVCWZwT8G49Nwwb7RZ1XDm
-   2MErMHW8aKM0D/94W/G1+qZhHfx0SFD+Hd3xMVqGQhVZ3E8t21IyQt+ZE
-   H6SnjnURDbAJib/D46NP9FV4MQ3JHFQBzDuNypnmu7GJDA6yl+FBrH+GH
-   8/x0oXDngX0dYmMd86l8xiiAbll3FJMJEyEFvfk8W39pBsluUCDKIiSKA
-   Sx63Zsx7Ubwknx6mMNmHpYTn/Kc4nsPYOBQhFlyd+H3eA8Le2vYwNs2ab
-   w==;
-X-CSE-ConnectionGUID: +rAAfxPrT8SMrBrL1vsEug==
-X-CSE-MsgGUID: aVJGXohTRHOwNHFmRrkTnw==
-Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
-  by ironport.ite.com.tw with ESMTP; 16 Dec 2026 11:16:55 +0800
-Received: from jiraproxy.ite.com.tw (jira.internal.ite.com.tw [192.168.35.200])
-	by mse.ite.com.tw with ESMTP id 6BG3GqBR011695;
-	Wed, 16 Dec 2026 11:16:52 +0800 (+08)
-	(envelope-from ite_pd@ite.com.tw)
-Received: from [127.0.1.1] (ITE01791W10.internal.ite.com.tw [192.168.37.107])
-	by jiraproxy.ite.com.tw (Postfix) with ESMTP id 3BA7B2F12;
-	Wed, 16 Dec 2026 11:16:52 +0800 (CST)
-From: Amber Kao <ite_pd@ite.com.tw>
-Date: Wed, 16 Dec 2026 11:17:40 +0800
-Subject: [PATCH v5 1/2] dt-bindings: usb: ite,it8851: Add IT527x and IT885x
- series support
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UO0cxUTa
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20HMs2476551;
+	Wed, 16 Dec 2026 03:17:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=6Dt+je
+	gM69jRGathfPEAWQVSGedkq9fUuGuOjUBrJpU=; b=UO0cxUTaxij+hBC8gqPvub
+	QCoedDlw5Xa27VTcG1m7Ps9uWdlxv6leggizgG5QYhgc7iiSBSg6g6XVRVTKFlVu
+	KT4l1NT2abTlKpxxQ+ET0i4c/Km3vayhUB7rI6YPM0Fz80ZeJ8wd135JqqvzRoSC
+	cmQ3xKVfF0ndmO2kVoxAMDRD5QLgrTWtAyD85f9Tpunu5vIJgGIMXraRGoH7eV4e
+	H6+Ch8bqvCuCtJhFse3o+jvPmfnkbyz9bUSeqILQyS03eAENBrdlmstljmb2Dsgm
+	qwWlbp8HeADIYfOcW3QMKoH95EYbU/rVZuT4fyb2x75HHWbkRDSCTroEzgARxeUg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjprfb5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 03:17:49 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1nT6w3384242;
+	Wed, 16 Dec 2026 03:17:49 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725tyft-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 03:17:49 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3HmsL20513394
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 03:17:48 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3A31958055;
+	Wed, 16 Dec 2026 03:17:48 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 50E1058066;
+	Wed, 16 Dec 2026 03:17:44 +0000 (GMT)
+Received: from Linuxdev.damusercontent.com (unknown [9.43.48.174])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 03:17:43 +0000 (GMT)
+From: Madhavan Srinivasan <maddy@linux.ibm.com>
+To: gbatra@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, kees@kernel.org,
+        Haoxiang Li <haoxiang_li2024@163.com>
+Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] powerpc/pseries/iommu: Add check for iommu_pseries_alloc_group()
+Date: Wed, 16 Dec 2026 08:47:42 +0530
+Message-ID: <179739038676.235156.2220653626058438847.b4-ty@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260623142918.2287696-1-haoxiang_li2024@163.com>
+References: <20260623142918.2287696-1-haoxiang_li2024@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,102 +95,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-ucsi-itepd-it527x-v5-1-e6f5b04d4556@ite.com.tw>
-References: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
-In-Reply-To: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
-To: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
-        Yaode Fang <Yaode.Fang@ite.com.tw>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.15.2
-X-MAIL:mse.ite.com.tw 6BG3GqBR011695
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: prTbfpB5fOec23Q9Kdu2FC8c-LY2AZrH
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b2202de cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=1yXmEDdQBWuWtFcsh1UA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXyArvDbEQa3di
+ YKCq4F4BizI2xu7Q1FqDe3VhAEQLIfDhQcBeYyP8gXSdS2fbfqUPPbAl7GkpISUp+E0rUmZ00YM
+ GT59PnkJCRB0TJkm/okdvVEeTJy326Q=
+X-Proofpoint-ORIG-GUID: fbPQlBzJot8ty9d8wiDtxI9AmjJ1ar5M
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfX2sC80R43ocdk
+ 1DToCQw6WACcBeobQGODlxB80QbumfCzg/0cHz2m/ggYiTshWkM5O0JDPY2lICTi50GGFuJtqO9
+ i9dFPCpQgdem85LNP6AagBN/0KCYHEQASuJFmCANghw1lBcAMUgD2LZHyLvYVA73/PhpSKZjYr3
+ vAli8HLBdLP2QyMhO9JSQLkwd7OXVMSkkaQ7v7q5rxoct8yaAwXfVueAYWy56oVHsVu8u/4rZRa
+ 0fcWKAvucU8Q+VF7g6503y90bsGJfsdKwjZovx49oHQQWO2NwGPOIPz0MGODV4fafe0X4bqSfr9
+ hL6K/IZau600fbZraRYtVsa6S9N1S4YoyQp8sxnHLl2NYOfhpMvPAKtjp/vgIpN1N42dw9eqrcb
+ 7zwdXbOkiR/VZJ7WA0pJNumUNSFYfR3/5/XBW83gW0Wg+Oxsvtzv6NvbT59UotKM5i+Ffo7NiuV
+ /bSFJbajf7nSe5trQKQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160011
 
-From: Amber Kao <amber.kao@ite.com.tw>
+On Tue, 23 Jun 2026 22:29:18 +0800, Haoxiang Li wrote:
+> Add check for the return value of iommu_pseries_alloc_group()
+> to prevent potential null pointer dereferences.
+> 
+> 
 
-Add compatible strings for the ITE IT527x series and for the IT8855,
-IT8856 and IT8857. All parts run the same UCSI firmware codebase as the
-IT8851 and are software compatible with it, so they are described as
-fallbacks to "ite,it8851".
+Applied to powerpc/next.
 
-The IT8853, IT8856, IT8857, IT5272 and IT5274 drive two Type-C
-connectors, the other variants drive one.
+[1/1] powerpc/pseries/iommu: Add check for iommu_pseries_alloc_group()
+      https://git.kernel.org/powerpc/c/4aafa512fabaa72fcdd4ad30a3b301778ace1591
 
-Signed-off-by: Amber Kao <amber.kao@ite.com.tw>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
----
- .../devicetree/bindings/usb/ite,it8851.yaml        | 33 +++++++++++++++++-----
- 1 file changed, 26 insertions(+), 7 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/usb/ite,it8851.yaml b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-index 9f60017fb022..91e9e1824b07 100644
---- a/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-+++ b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-@@ -4,22 +4,36 @@
- $id: http://devicetree.org/schemas/usb/ite,it8851.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: ITE IT8851/IT8853 USB Type-C Power Delivery Controller
-+title: ITE USB Type-C Power Delivery Controllers
- 
- maintainers:
-   - Jeson Yang <jeson.yang@ite.com.tw>
- 
--description:
--  The ITE IT8851 is an I2C-based USB Type-C Power Delivery (PD) controller
--  supporting one Type-C port.
--  The IT8853 is the two-port variant sharing the same programming interface.
-+description: |
-+  ITE IT885x and IT527x I2C-based USB Type-C Power Delivery controllers.
-+  The later parts are software compatible with the IT8851 and use it as a
-+  fallback.
-+
-+  The IT885x family covers the IT8851, IT8853, IT8855, IT8856 and IT8857.
-+  The IT527x family covers the IT5271, IT5272, IT5273 and IT5274.
-+
-+  The IT8853, IT8856, IT8857, IT5272 and IT5274 drive two Type-C
-+  connectors, the other variants drive one.
- 
- properties:
-   compatible:
-     oneOf:
-       - const: ite,it8851
-       - items:
--          - const: ite,it8853
-+          - enum:
-+              - ite,it5271
-+              - ite,it5272
-+              - ite,it5273
-+              - ite,it5274
-+              - ite,it8853
-+              - ite,it8855
-+              - ite,it8856
-+              - ite,it8857
-           - const: ite,it8851
- 
-   reg:
-@@ -63,7 +77,12 @@ allOf:
-         properties:
-           compatible:
-             contains:
--              const: ite,it8853
-+              enum:
-+                - ite,it5272
-+                - ite,it5274
-+                - ite,it8853
-+                - ite,it8856
-+                - ite,it8857
-     then:
-       properties:
-         connector@1: false
-
--- 
-2.53.0
-
+cheers
