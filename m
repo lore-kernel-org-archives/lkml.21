@@ -1,100 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413727;
-	b=L3mkYwPWcQ6NCVmBux3WErv6TJnHxnWCdEbfjG2TxQHN373uwz8vgd4bZamWp18gToWv
-	 J/fAhsGwEKozPy5NhoyDAK5bBCls1zbzZAGm2qHYtINJ3TGYbZiSU6Qnu6EuAtGDi8bvS
-	 8ZPVmlVFXWf4tCeFb8jqbC0mN84Kwh9ikluw0qtsxZhUj49ROYfF2qFoqRYcNKnA9AMvB
-	 i0TefZsUqumKC33X6hZfxs3H+AZ0ji//SE/EmE7FuMDK8cSLRSQGRUFvUaAWHF2C0cHvL
-	 GTIlfxbejBKTSc0ky0yvq5KsxEZ1JKhKrlmZR6l+atFFX1PauRBX0whO9F86tXBoeZg==
+	t=1797413741;
+	b=rkUoh3GVw7X/UirNaE28FTvtI49ddSsBSteS8enZDdiWvlowhE5SqMUXOOa8AJe+BpBa
+	 KdGYnCLBZf9pL8Viim/WIxXEwtyK8EI4SQiVCZJpzJtyECylwiGHsVcCK45yXOUY+LkyN
+	 RKpeDZQ1yTeyiyO9s+DmDkZWWbtSiRFD/4fy+csS/5uynfBlvlvAAy0o7kBb0SffpeZ6G
+	 4Vktficy6uvhe13mlyRzsXrdmmQOb27T1RDspzBC8pgnA1Ud5wrKuPVS8iJsijmzCjFeM
+	 kuBU+LSr0RiqAeMrtz3JGjdEOldHoEUgCEGGBigByAoFxYGYGvv5heMfK4Ujitqaxfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=A5yfw2hP7w0dcTFyyd8H86BdibDzjyjtx4x37VXeIPI=;
-	b=enQhDfUV8Pg/Y2jFQH3jEoaokuC27hlEa9AnoYTf4TB8pTf4TR6pskSASwWMGQARFfjW
-	 rHTKrOgvjk58yDjFop8vA5EUXGI8peSjfw/kzJpHU7OwGsx6erEgniE8J5vU2ymbbhOQv
-	 7fdbtMZaY2Ze7YjEwebT9y4Or7e26/p+b1HN+yzhFNdJD4aOgnrr3MLb+jredSe1gnzE2
-	 t14Ij6tYkqI7Bv7gzgdwk+gcWu3ryqqzCD6boOH917SdPS4+p5rCfMk7xxMImFsFDAN8+
-	 bMNJPBFjjCgqTB3aI9TLurVwh9kRI6iriy1Mj+mI8PBB54y3R17xZL5Q/zVMrA4eBUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413741;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=1RevfYKCKlkkIX99TXnGP+1nx/u/OsHnLFDo9u4D+9I=;
+	b=nor9fVkhLqIkSoRb1vzRBuBpFzUaUrLAWfBg0Ok7+En0dW+ctzqUIdF9cXq1hNHAiJvQ
+	 XRCIsADkCNJUQvkqwJ11tLIQOj+K31Fnocno/MNyhL+VQrYa0p2XNq8U78R9n3DZhdSSn
+	 bNhgk7vvgLGWxhO82o/uGFIFQdaJb6UHiw5jc1H3Xfk88+96vaYuczKFw0qkkD2MkzB/E
+	 RN00lGjrvhLXVjQPYYUbjdAM9KcrfT9eUlmx9w0zXOuOojjp6efFGbtpeWALbfkHj/JHY
+	 /ytx/SbPq8lbDEnZSd4eI4XKnFhQtv1+y/6IfMNVjyS+Zx50MAGqtnjZYxBfQbQb+Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AKdM2Ik6;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZTwBwPTN;
+	arc=none smtp.remote-ip=209.85.160.97
+Received: from mail-oa1-f97.google.com (mail-oa1-f97.google.com [209.85.160.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3119F606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3119F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95144606A329
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95144606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AKdM2Ik6
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so12504925e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:35:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797413725; x=1798018525; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A5yfw2hP7w0dcTFyyd8H86BdibDzjyjtx4x37VXeIPI=;
-        b=AKdM2Ik6U0o5C4iohS+G0AE+zD3/x5YwNoBMM+I6nFGkMN+w03mlQBK8TgF0yne267
-         7+No55+vfjh0R7WMmlT90nLy4rFMhdEfOTKEb8eno8TywTrpG7kwCZ/wdjtMnzXPsJPQ
-         92sXiEX1o3KjvQBNsAaLIL41ntdVCcR/7eyI1RpRebmJ5hT9YrDfQzCw6EAsZsuaj5Zf
-         KHHlcS2yhHmUk1ushXAt7Y6lBnoTGH7jFXFXXhNhznxlCPvXpJPtV/9vOgUxBBBzwOFW
-         zt/X6+60ScPtfMhfVjTjABoa/yOg+Z6w+9fhCIMA1Kqx23gdWW52Ta8Nki5zISxJr6Si
-         Y8+A==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZTwBwPTN
+Received: by mail-oa1-f97.google.com with SMTP id 586e51a60fabf-4911df1e196so959391fac.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:35:40 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797413725; x=1798018525;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797413739; x=1798018539;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A5yfw2hP7w0dcTFyyd8H86BdibDzjyjtx4x37VXeIPI=;
-        b=VFhbXJ8Msw9DGeoJ3rOQic9vx/++NeQXpHn+IVF+jz5SqHOnSILEVNK442xIV9kHQ/
-         vEbUId9k7a47WVP7xl7bMefyEotlV5YBgCBG+yNs1Rk2YQBDvCIkK/F4I45UIv++ejQQ
-         RSGkPlDciLmhSwePie6/zbWVMM7/VJhvoSAeMIuDm6c1Gdq9yDBZH4T6CixRGfKO9QYr
-         IWkIkKJDOJEd7QGeoAqArvH7zpKj7b7A8blo0yB7upeiGiWSKgXaGas+XhzkAuIRv0Nq
-         QpwEd9uHiTCc1GPpQXXQ3pd52nnAwwdJbxcH0tF5l1KrkqcXUMnUPeKyB3RnnoZjZZzE
-         VEtg==
-X-Forwarded-Encrypted: i=1; AL+hErH7HYtkB+Klx4es+MU8FTyBV65E28NszNhYOH+0DdPNOMWVv4UCQpDnjOkoHoYON7J+0YwavobYi0V3/Bg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFycDKSvEp3ruFfrBi6oAHWccgh7mIfB8IIj25IyKl+K16rB3ma
-	aqNTyKOSHdvfkMXXx1SYSc/UOvxJgkxPRMyJGeaJp1nmmPOaNmN9LCqH
-X-Gm-Gg: AZFdTZfB7dCNDMaPSdKjSEW9sN26ukAmMAtz8HvMVpyozxgfCEnWgJXhHKjKrwpHJBU
-	pB/i10Ugs0ywaQadguOpnMb6Qkxgx7cgorDthu1syhQOulyAgWVw6sK+n2J4Mm8kNoalpBGTWo5
-	gEPOoiM5mH1FJcCAW9aTSqr95jDwbYLnuuW0QN2QKLylMUgqZmxQO3WoEx2M7wVhsQviroszH1V
-	tPTRoUAZcSvZK6wOqRAIiqAsDVP/mfug1uynx3Dr6TIVOXaeV9niuuh8jJsK+vUh27hzlbYUK/i
-	trrWuVpuj0B20BwG0mczNEeCwgOHd69MPt/yYybAWQF5N3z2+P62ireEvQaEW/rcIq7/sFJtxrs
-	WlKVOWcR/Cs2Iuv9DC9I++/p0kuUg6MGO8DdRbHLMcNrgyoBrBxzRQPcO34Vu8TwtJ52m4RmbYF
-	45WAI7VIccCru3C33N2IbgjY0amSkU21NLIMkmT42x3eOptok6d9VIjy6wELH3egCeMeFhuBhvj
-	lRfrRo8XCs2JHH42xQejRFZT6Z+VkKe0DTGT6jk4aT/t2nrmaUngNdls3K8nHCju+c1C//tPKWI
-	GjSbXo1eQdddRo6IlfEFwoHRm8y8iNgJkyB4wLZaZyv8Z6Dn4+ztvxOdEc8SDco89q35p5THkcq
-	r9LwsT8AG3/E=
-X-Received: by 2002:a05:600c:4f86:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bd936d290fmr34417905e9.31.1797413725497;
-        Wed, 16 Dec 2026 01:35:25 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm123562735e9.13.2026.12.16.01.35.24
+        bh=1RevfYKCKlkkIX99TXnGP+1nx/u/OsHnLFDo9u4D+9I=;
+        b=LeHQMZJjoahVBEnTY/Ul9etwQWCPWK1a6TYH+Z/Ow+fQPtH/PIYyh78njKKSAJ5ytU
+         +s2tacD4srU3kt90LRvFXNGyiMN0LfYUp/DFA3jEbG24GCjnkClLxI45YzP3FE5WrnXy
+         J6Yjee/jrOfkpvWyozMMe8loArFCDgofpkmUR7V2yOICCYjU8YYgEU4vVdbUDFzs1YWi
+         53SdgtElZ58y4pSkZRKJeJFEEOod5cRjgGjS2wJHsmaaivV8sNRtlZDoyRsFTWQmStxM
+         BEKj23xM8WNkq4hJbBbtRux9Znhii9UDF6tI3mTzHlOQeM3U/ceXiBbHjElhaTM5qAIq
+         iWgQ==
+X-Forwarded-Encrypted: i=1; AL+hErEnQWT3xt1QstKJ23L68WPIeBwRTXa/rYxBC2Axpg2Hxca/BV7mESz7iR4v/057UDUyWbc3Xrs4s0lnecM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdupXYKcYtMJ7lUXBy6uzpDfaxENsItYhqrA7CFpG4lyKSxqy4
+	Tpa6Jpry5d30ylIQosq+eIPW1Facsyz5m5DCXComIsjIgj8GPZnb5pdJGBaIXOWsBEGlFMiXX0r
+	NeV511D4ldkrG8gjGPeel3bwVg62BWPm2urSRUsc7nOE42+ippSk79g6uO6hQh05YWPmmo3XuRm
+	L2nRGbQzOf5hkwWmT7LQthym2TjnX1v9/NvlYvnWduh2yhF3xNYZPcKYiLMXGopDNEyOuRc2NBn
+	PF6ssIY3g4bDrzpUVKdzdpFNQ==
+X-Gm-Gg: AZFdTZcoqA/UPFcv4kC3F9W/mDxt7An6j6xwWQ0t7oX6rClkd2PSwHMX/W6KRHRH2wk
+	f1ywmJwhHzEQXoPoy6SrDOnfbtvxT/SI6vqETSrBmScSEAzau5pEOAjOuDRNYip1heiD5hyXmT2
+	8LuGWAFvzQJIqG3AA82jY5isA/zbE/SfQP5949TFJRCqcqURQZvCkcZdyQo9nR4c9W1cPs5RzAF
+	WMubT/+rTc6iZQZqyEpiXF7Z+NJh9xeWtd0qzEmfjWT7PGjdTT6WSo0W4gOrY9TRSR3j9WqtqJI
+	XbI7idKpT/hHQBUzCM9K5V0frc0gcq7Y/BeQgvDOHdUKRU9Ilr/P0T12bqJBMB6qYjSRmK6VSCq
+	drftp4nO0c7IxA84Hu9fe9COjbqAY5tfe+RDI9Ct1dMknjvT6PiS13kZbhRCgM2XlQeTNdVkXPh
+	EpZ0NCNoQIkIJhnqcFM0tcv+/DPOqATiEguXR40KTBrae6Rz8=
+X-Received: by 2002:a05:6870:b17:b0:4a7:4a7f:f971 with SMTP id 586e51a60fabf-50923fe5e2cmr1442627fac.34.1797413739340;
+        Wed, 16 Dec 2026 01:35:39 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 586e51a60fabf-506bb8138b1sm106126fac.20.2026.12.16.01.35.37
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:35:39 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921d9a3a6edso29809766d6.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:35:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797413737; x=1798018537; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1RevfYKCKlkkIX99TXnGP+1nx/u/OsHnLFDo9u4D+9I=;
+        b=ZTwBwPTNMUmOIhMYQQEPct5jS7fb8MLrIXho/U/AFGfNNnGXK2VgVZJJCTXqwyYW18
+         f8mn0aOAFHjPsbahLLLNZnz5CU4resIHAN1NcMpCtLrl8N30MSq1CYY7T4k2PK9ewuni
+         V3O9KN65QEdAWT3lV1VedwBb0bUuYGg1OS0L0=
+X-Forwarded-Encrypted: i=1; AL+hErHp7erbxKMFB8TmMD6RoMlp3EfGqp+92s8sRo2Pko+hmyib+zKWywcEx/pdv+nALx6BGcmuU7byn5Uu2yo=@vger.kernel.org
+X-Received: by 2002:a05:6214:5b09:b0:921:161a:b17e with SMTP id 6a1803df08f44-924364a29fdmr33023036d6.3.1797413737305;
+        Wed, 16 Dec 2026 01:35:37 -0800 (PST)
+X-Received: by 2002:a05:6214:5b09:b0:921:161a:b17e with SMTP id 6a1803df08f44-924364a29fdmr33022816d6.3.1797413736763;
+        Wed, 16 Dec 2026 01:35:36 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435297a11sm15369276d6.0.2026.12.16.01.35.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:35:25 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:35:24 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Nylon Chen <nylon.chen@sifive.com>
-Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Shuah
- Khan <shuah@kernel.org>, linux-riscv@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, Zong Li
- <zong.li@sifive.com>
-Subject: Re: [PATCH 0/2] riscv: Add support for vector misaligned load/store
-Message-ID: <20261216093524.01043e0a@pumpkin>
-In-Reply-To: <CAHh=Yk9G-FcYkLP7RKjK9sEh=S5nsGHZHrjPTW=agMHNCXX0kQ@mail.gmail.com>
-References: <20261116-riscv-vector-misaligned-v1-0-6c4d0ca905b7@sifive.com>
-	<20261117131227.3919c5bd@pumpkin>
-	<CAHh=Yk9G-FcYkLP7RKjK9sEh=S5nsGHZHrjPTW=agMHNCXX0kQ@mail.gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Wed, 16 Dec 2026 01:35:36 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: Andre Eikmeyer <dev@deq.rocks>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	Sasha Finkelstein <k@chaosmail.tech>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Yossef Osman <Yossef.Osman@proton.me>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH wireless-next v4 3/6] wifi: brcmfmac: create and remove the AWDL interface
+Date: Wed, 16 Dec 2026 10:35:32 +0100
+Message-ID: <20261216093532.1570341-1-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208122902.176043-4-dev@deq.rocks>
+References: <20261208122902.176043-4-dev@deq.rocks>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,70 +120,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Wed, 16 Dec 2026 11:24:38 +0800
-Nylon Chen <nylon.chen@sifive.com> wrote:
+On Tue, 08 Dec 2026 13:28:59 +0100, Andre Eikmeyer wrote:
+> Firmware with AWDL support creates an interface of type AWDL with
+> interface_create. The host gives the MAC address, the firmware
+> interface index 2 and the AWDL BSSID 00:25:00:ff:94:73.
+>
+> Tested-by: Yossef Osman <Yossef.Osman@proton.me>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
+> ---
+>  .../broadcom/brcm80211/brcmfmac/Makefile      |   3 +-
+>  .../broadcom/brcm80211/brcmfmac/awdl.c        | 300 ++++++++++++++++++
+>  .../broadcom/brcm80211/brcmfmac/awdl.h        |  54 ++++
+>  .../broadcom/brcm80211/brcmfmac/cfg80211.c    |   6 +
+>  .../broadcom/brcm80211/brcmfmac/core.c        |  65 +++-
+>  .../broadcom/brcm80211/brcmfmac/core.h        |   7 +
+>  .../broadcom/brcm80211/brcmfmac/fweh.c        |  17 +
+>  7 files changed, 443 insertions(+), 9 deletions(-)
 
-> David Laight <david.laight.linux@gmail.com> =E6=96=BC 2026=E5=B9=B411=E6=
-=9C=8817=E6=97=A5=E9=80=B1=E4=BA=8C =E4=B8=8B=E5=8D=889:12=E5=AF=AB=E9=81=
-=93=EF=BC=9A
-> >
-> > On Mon, 16 Nov 2026 23:38:36 -0800
-> > Nylon Chen <nylon.chen@sifive.com> wrote:
-> > =20
-> > > This series adds emulation support for misaligned RISC-V vector
-> > > load/store instructions, which may currently fault/trap without being
-> > > handled on hardware that does not provide misaligned vector memory
-> > > access support.
-> > >
-> > > Patch 1 implements the trap handler, with emulators for vector
-> > > load/store covering unit-stride, strided, indexed (ordered and
-> > > unordered), segment, whole-register, and fault-only-first forms, for
-> > > both user and kernel mode traps. =20
-> >
-> > I'd have thought that the cost of emulation would so high that you
-> > really don't want to be doing it at all.
-> > I guess you can't stop userspace (they'll just wonder why their optimis=
-ed
-> > vector functions perform so badly), but I cant see any reason for fixing
-> > up faults in kernel space.
-> >
-> > David =20
-> Hi David,
->=20
-> Fair point. I'll remove general kernel-mode emulation in the next
-> revision and restrict fixups to traps originating from userspace.
-> The boot-time vector misalignment probe's special kernel trap path will r=
-emain.
->=20
-> Without this patch, if hardware does not handle vector misaligned
-> accesses and firmware delegates the trap to S-mode rather than
-> emulating it, Linux has no vector fixup path and the task may receive
-> SIGBUS. The S-mode handler would be an opt-in fallback.
->=20
-> I'll add a user-visible Kconfig option, separate from speed probing
-> and disabled by default.
-> I'll investigate whether PR_SET_UNALIGN(PR_UNALIGN_SIGBUS) should
-> apply to vector faults; today these controls are available only when
-> scalar misaligned accesses are emulated on all CPUs, so I'll check
-> whether vector support should be generalized or documented as a
-> limitation.
->=20
-> One Kconfig question: should this option remain available with
-> RISCV_M_MODE? In M-mode/no-MMU configurations, Linux may be the first
-> software layer to receive the trap rather than relying on an M-mode
-> firmware handler. I have not tested that configuration. Should the
-> option remain available there, or should the initial series target
-> S-mode only?
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 
-No idea, I know nothing about riscv ...
-
-David
-
-> > =20
-> > >
-> > > Patch 2 adds a kselftest exercising these code paths across the
-> > > various vector instruction forms and element widths. =20
-
+Regards,
+Arend
