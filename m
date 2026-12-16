@@ -1,104 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441229;
-	b=Su857m3ZJQSEMDtui1Lz6lTebwAWBn4lvERxNNpb1yq9gclfq3inpZQR+JxT1eP9Pv7H
-	 YbeyjbIemxPiIbuzfjPSFbrC/+moDII6z0zlQQa1nZS215JveXMQFzafWUUIMl1dWvu4B
-	 q0Wu5XGUAm/GT5UNQJB81uaZmI69T5qh84VFV2vRo5m2VxKIrApvCd1NQeOwOBETbFQqH
-	 XPcqbXKBXSrGGBIpIRk9n3VRk+Nu9Z2S5VYFqM2V16K4pxlAEyvKPNXwAdUbepT35hICx
-	 JolMCyjRFSxuuHmbkTvJKhPokbPmLsNmnJhEdeOnPu/q0NLKOosMJJFE3yq1lVYRhaQ==
+	t=1797441389;
+	b=UyF/drKPOp1+LKW98K83wkPZXjsIj2BOf3SQNb1jnr92G2tPMCWX8dRMvu8ylj/c918z
+	 n7U42bSkhuauNsutugs8bwn+1QHvukXlsOviSO1W+HKhjomnJ4lxJGgOBQ5QzFWWbvecI
+	 AhhGR7mc8RAs4DgaTqx3J5HSlVo1zVtHuKdZWmkXmPxkaXVaWEpgNhVNN0VdASSltA0ql
+	 1CRBIQIUEAHEGwFsSNYl5l6IAl4zqFsbW1/xanfXzWTZvMJv5TQlM/JUch96BvwpshKIE
+	 DOiEtMPCNfWCuebel3AjBcJTKH0xVbewZwC5JnOgEYPApAsZItkXL8+4pw2D1rRhFEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441229;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
-	b=r3wEEPBW5g2xkWK4bDvoFfQi6pcwMvROmdS4PP/T2YbcczpOcwNuKilRtIcHLYRq4+kY
-	 dLJxaX3Clbmg69Ni9IdqoxGvBnaSTFoU9R7TwMGZSF+GiwNp8P8rHXSZu8WdKnJ+719JA
-	 FXE7SLCC9F9P6lYFiga+J6HP8SDi+2cVxD8ezbRDKa1LaEyt9oaigGUeJE/76JkASLOIv
-	 HaXQR5+f6MayHC13+Q4Or4t2EF28HmqYTN63KzoqfyYADAZiNsjc1xiJTjogmRRJU/9Oz
-	 E1gz8Elio37JKq8MDGvhCGS+CReAzQOyZTqiqoLEK7p+sFn+XWjlSX3ZZd9LgVdom6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441389;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version;
+	bh=Gie5a8v79RvL9vtvmsaZHSsF+J54sUUY2kr6Ddg+7zM=;
+	b=OHrepZzR6l0xUtMEF9XS/9196RADjyZP9kYpz6n2/EXX6OFeY4DoNsDPsstYkJ2dwR9d
+	 HwMgx1wRqZLEmKZizCxqlElkXqxIpqGThKEu/pnMGFQLuLssBzHgl7q8P+g6vqB1s6j/A
+	 R17Swe+CqCBcWlT5Ek3YDQYS5wGLr8Ynw6/S/PDqTUNh/cnFuHTx2c6hidBYqkrH2r32E
+	 68U9V2tdiWZOFcJ2QMjo06R3QEHQBveta0CkH8xtpuFJjSU1rWuvq2a6n9C3kID+P3cER
+	 EUkDqhLXds2e7lZvvS5dL8cZP9aNmPDCzkaWx6BXjjG4syYKw5OR+wZg/IczuyJwMyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=P3FNiUVb;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Paq+db7c;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=P3FNiUVb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Paq+db7c;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O7MZoZyr;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rbcrWbaC;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58B4606A32F;
-	Wed, 16 Dec 2026 17:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58B4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139C6606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:16:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139C6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=P3FNiUVb;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Paq+db7c;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=P3FNiUVb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Paq+db7c
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id B21B221DC7;
-	Wed, 16 Dec 2026 17:13:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797441218; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O7MZoZyr;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rbcrWbaC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797441384;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
-	b=P3FNiUVbJHuxh0YvOzPQnmGYym66klOgEud+9yinYDOy1VViUHmDnvgZASkSZ7yiJ44RcP
-	NJ14HeoZr7+frCrG3J8Ku1vxs6nHLbZQIdi7mf9F3z9Umzft+5PKj6IcTegqzure3/+dOX
-	/rNEQeTRz6AXktGHpEWODivO+3ib6k0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797441218;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
-	b=Paq+db7c8q6D6OUdE7Mk7Ij+ZhjZS0MiwMtpsLZ4FGff+EffMc53o4zzx/bUOvdBaRS+ri
-	wBsHDwnM88nonaCw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=P3FNiUVb;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Paq+db7c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797441218; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
-	b=P3FNiUVbJHuxh0YvOzPQnmGYym66klOgEud+9yinYDOy1VViUHmDnvgZASkSZ7yiJ44RcP
-	NJ14HeoZr7+frCrG3J8Ku1vxs6nHLbZQIdi7mf9F3z9Umzft+5PKj6IcTegqzure3/+dOX
-	/rNEQeTRz6AXktGHpEWODivO+3ib6k0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797441218;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
-	b=Paq+db7c8q6D6OUdE7Mk7Ij+ZhjZS0MiwMtpsLZ4FGff+EffMc53o4zzx/bUOvdBaRS+ri
-	wBsHDwnM88nonaCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0D2B013505;
-	Wed, 16 Dec 2026 17:13:38 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id l3MCOcHGImvxTQAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 17:13:38 +0000
-Message-ID: <1709ad56-de03-4e2a-be4f-71a0891fc9f5@suse.de>
-Date: Wed, 16 Dec 2026 18:13:33 +0100
+	bh=Gie5a8v79RvL9vtvmsaZHSsF+J54sUUY2kr6Ddg+7zM=;
+	b=O7MZoZyrUIqygaCkI7RUT2AUobRJeK7MSGHoEO9LJV/+72LdPmpe8vnvsyaofptgWGf6SC
+	BizIMahYllqPhtstK0+DuMqYcdXlxw63HQPkbarCVF5QyvO/x07/Fy6bzvjQh215H6Xw+y
+	JX9M/8PUbbJRwNO0m7OyjypMmNTDAFw=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-122-K5Wb_BbJOTivfDFQXZuTEQ-1; Wed, 16 Dec 2026 17:15:51 +0000
+X-MC-Unique: K5Wb_BbJOTivfDFQXZuTEQ-1
+X-Mimecast-MFC-AGG-ID: K5Wb_BbJOTivfDFQXZuTEQ_1797441346
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f2373e9b4so281796085a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:15:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797441346; x=1798046146; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Gie5a8v79RvL9vtvmsaZHSsF+J54sUUY2kr6Ddg+7zM=;
+        b=rbcrWbaCvZ4soAX5hCL489dNBbmtYuqq8eIsmFaL0w9gwfLrKhrXcqDSCx1rDn8OUI
+         Sh5hM9ZJD/aqbHoEHR6a7W1MTCiJkN1tMKjhyy2cwX8H8F8ZZmwZDscdiOngh2iIW6Nk
+         daf3wmGRVBwMz3tJEFLno6YhZo+UtWENnEf+iNsGGpLQfkC6vVjQu0D14CaVBasBpEZ4
+         lBAZDQEojqP7qV0JMcfyRZoonL+vrDttQSZHr5WvcrmQwVWjcCkdQRbjyhQN2FSX87z/
+         sAwFP833LqKqc1+NRGbK4NtHJEJ3Zd46D3+EarcA5rrqrxD59223qYpGspCrQ3hptIk8
+         cZow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797441346; x=1798046146;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gie5a8v79RvL9vtvmsaZHSsF+J54sUUY2kr6Ddg+7zM=;
+        b=BYFmjpZ24CNBrSfFRVQP5M2qydPHQbhK0kMgR+s96jM9PHf/Zm4vMCdzbspDv6J07L
+         uKgKo23tT4keNTmUnuOcIG9mNaGTahlLbY8sErfn21eDtRhPBaUt9sU4cZYykdFkTN7u
+         ib/TGPX58rSjXuIW0FtERHyu2JGh6kFhoedYviX2c6hhVoYDekoC5x93sbGsEDL33uur
+         KtiuPS2zdf8Ch/mBo/UQBYpYH/swuddZeJmYh2eeg/XB7RcmybQLNilruu4xpVA/T0BG
+         Snu4EGKC8eXtNdf1mZpOcrLtN6L4DP12Krev6CWq+2A9tn/Rn3jCuQg1Nqn7NEOruIJR
+         awow==
+X-Forwarded-Encrypted: i=1; AL+hErEw0TiSPs4+Z5sf38FMcyDFHkzKKwYEkO90P44Uc7WwDnpwhdl9lwf2ku9nfInAmw9dio60DmFdLgTDuXg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrU5/DYE+w42c5P69zSgz5Qp1aixou4HXg5bJDWPqDITp1WsyS
+	1u/c9/oHY5guXEuZs4OE7fhNYgNlHxGcFaGkBpSc73/vPiex2WReSeJZgGYtq6DfX8w99bTx9EE
+	0pKsVkVd3Aox6FrMAk8QOf/bTvNa14QH5uDHWr4zA9XzGA0OfOBB4sqHQNWrqLBZ2BA==
+X-Gm-Gg: AZFdTZejb/6W9dJLRrAPMxXiIKWQCpyLDbxzo9c/1MmeFGg4eTKVpU3K/stZy0J1m2P
+	Zy934+7YM1QdhTP5SN8wMVi29elfa4kG2ydWDeDR0ka8XCEcURSpw6Gr2eFIxN/d8QAVTojLK8m
+	gIkMYJR75KuKX9R4T2NKOL6IdRQubeqUtCESx7xzcT1ZjqJovp1yHCYhJdgj7f5yOuny5YuM32G
+	JyGlsmk3eK/05Ofqmd+ejqqdQSrCkvoVn0I2t73o9wsLL+Z4W+ODr9fScPPKghxIPWRXOfjbq2p
+	SsE3OVdcuI6OMjdBkCnq+7p9e2anaHTuaLN4e5924igTHDSDlk6BViJ9NKLLgynqdwCwcETZAiD
+	VDyTMKX8+bQf1QNbE2KncM0h06YCxwbLrmAVaPGaraPRdJ5uC1FH5FZA05F3IGxd2xMmkSUN3re
+	eggNVrnuP1q8O4Tp+Pc56xRKwv4t2dg84SJSJoqlI499FD9/ae3Y5fGnk/Dbg+pz7FezYtS5ziL
+	mwiUk9Y7g==
+X-Received: by 2002:a05:620a:31a6:b0:94a:b3de:28b7 with SMTP id af79cd13be357-94d807173dbmr586187085a.53.1797441345702;
+        Wed, 16 Dec 2026 09:15:45 -0800 (PST)
+X-Received: by 2002:a05:620a:31a6:b0:94a:b3de:28b7 with SMTP id af79cd13be357-94d807173dbmr586176185a.53.1797441345067;
+        Wed, 16 Dec 2026 09:15:45 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3eb77cc8sm220081185a.27.2026.12.16.09.15.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:15:44 -0800 (PST)
+Message-ID: <70dbe66e8a2ccee42853099e414aa8072636b47a.camel@redhat.com>
+Subject: Re: [PATCH v2] scsi: scsi_debug: Reject FORMAT MEDIUM on non-tape
+ devices
+From: Laurence Oberman <loberman@redhat.com>
+To: Bart Van Assche <bvanassche@acm.org>, Zhao Gongyi
+ <zhaogongyi@bytedance.com>, 	mkp@kernel.org
+Cc: James.Bottomley@HansenPartnership.com, Kai.Makisara@kolumbus.fi, 
+	linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 12:15:43 -0500
+In-Reply-To: <58f87014-321d-4f3c-b611-20f8e4355165@acm.org>
+References: <20261216035824.85032-1-zhaogongyi@bytedance.com>
+	 <58f87014-321d-4f3c-b611-20f8e4355165@acm.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,132 +126,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/11] nvme-auth: switch to use the kernel keyring
-To: Martin Belanger <martin.nvme.dev@gmail.com>,
- Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <68e91edf-4b52-43f0-830f-75f6fc30785b@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <68e91edf-4b52-43f0-830f-75f6fc30785b@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	FREEMAIL_TO(0.00)[gmail.com,kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: B21B221DC7
-X-Spam-Flag: NO
 
-On 12/16/26 3:45 PM, Martin Belanger wrote:
-> 
-> 
-> On 12/16/26 07:04, Hannes Reinecke wrote:
->> Once pre-populated keys are used the keys themselves
->> cannot be exchanged; if a key rotation is requested the keys themselves
->> need to be updated via 'keyctl update', and the key serial needs to
->> be written into the 'kxchap_host_key' or 'kxchap_ctrl_key' sysfs attribute
->> to start re-authentication.
-> 
-> Hi Hannes,
-> 
-> I tested v9 with nvme-keysd, on a kernel with KASAN and lockdep. I
-> added the kxchap options to NVMF_ALLOWED_OPTS, otherwise the connect
-> is refused. I also applied local fixes for two other issues Sashiko
-> found: the uninitialized 'ret' in nvme_tls_psk_validate_key() and the
-> missing NULL check for ctrl->opts in nvme_auth_clear_key(). My tests
-> do not exercise these two.
-> 
-> With these, the host side does what we need:
-> 
-> - connect with kxchap_host_key and kxchap_ctrl_key
-> - nvme-keysd updates the key, and the serial stays the same
-> - the next controller reset or reconnect uses the new secret, without
->    a write to sysfs
-> - writing the serial to kxchap_host_key re-authenticates at once
-> 
-Nice.
+On Wed, 2026-12-16 at 08:33 -0800, Bart Van Assche wrote:
+> On 12/16/26 11:58 AM, Zhao Gongyi wrote:
+> =C2=A0> diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.=
+c
+> =C2=A0> index c5c4312e23aac..fa2dbbd48dfbe 100644
+> =C2=A0> --- a/drivers/scsi/scsi_debug.c
+> =C2=A0> +++ b/drivers/scsi/scsi_debug.c
+> =C2=A0> @@ -3719,6 +3719,10 @@ static int resp_format_medium(struct
+> scsi_cmnd=20
+> *scp,
+> =C2=A0>=C2=A0=C2=A0	int res =3D 0;
+> =C2=A0>=C2=A0=C2=A0	unsigned char *cmd =3D scp->cmnd;
+> =C2=A0>
+> =C2=A0> +	if (scp->device->type !=3D TYPE_TAPE) {
+> =C2=A0> +		mk_sense_invalid_opcode(scp);
+> =C2=A0> +		return check_condition_result;
+> =C2=A0> +	}
+> =C2=A0>=C2=A0=C2=A0	if (cmd[2] > 2) {
+> =C2=A0>=C2=A0=C2=A0		mk_sense_invalid_fld(scp, SDEB_IN_DATA, 2, -1);
+> =C2=A0>=C2=A0=C2=A0		return check_condition_result;
+>=20
+> Limiting this check to resp_format_medium() leaves the root cause in
+> scsi_debug_queuecommand() unfixed: when oip->num_attached =3D=3D 0,
+> scsi_debug_queuecommand() still skips checking (devsel & oip-
+> >devsel).
+>=20
+> As a result, the other DS_SSC leaf entries in opcode_info_arr[] are
+> still dispatched on non-tape devices (where devip->tape_blocks[0] is
+> NULL and devip->tape_eop[0] is 0), and three of them still hit NULL
+> pointer dereferences:
+>=20
+> - WRITE FILEMARKS(6) (0x10) in resp_write_filemarks(): tape_eop[0] -
+> 1
+> =C2=A0=C2=A0 underflows to UINT_MAX, so (devip->tape_blocks[partition] + =
+pos)-
+> >fl_size
+> =C2=A0=C2=A0 dereferences NULL (both when count > 0 and when count =3D=3D=
+ 0).
+> - SPACE(6) (0x11) in resp_space(): blp =3D devip-
+> >tape_blocks[partition] + pos
+> =C2=A0=C2=A0 is NULL and blp->fl_size is dereferenced for code 0 (count >=
+ 0),
+> =C2=A0=C2=A0 code 1 (count > 0), and code 3 (EOD).
+> - ERASE(6) (0x19) in resp_erase(): blp =3D devip-
+> >tape_blocks[partition] + pos
+> =C2=A0=C2=A0 is NULL and blp->fl_size =3D TAPE_BLOCK_EOD_FLAG dereference=
+s NULL.
+>=20
+> In addition, READ BLOCK LIMITS(6) (0x05), LOCATE(10) (0x2b), and
+> REWIND (0x01) are still accepted on non-tape devices, and DS_NO_SSC
+> leaf
+> commands (e.g. READ CAPACITY(10), UNMAP, COMPARE AND WRITE, ATOMIC
+> WRITE(16), and WRITE SCATTERED(16)) are still accepted on tapes, even
+> though resp_rsup_opcodes() already filters leaf entries via oip-
+> >devsel.
+>=20
+> Your v1 patch hit a LOG SENSE failure on tape drives only because
+> SDEB_I_LOG_SENSE (0x4d) in opcode_info_arr[] was given DS_NO_SSC by
+> commit eaa326f5a8e8 ("scsi: scsi_debug: Enable different command
+> definitions for different device types"), even though LOG SENSE is
+> also
+> valid for tape devices (which currently causes REPORT SUPPORTED
+> OPERATION CODES to omit 0x4d on tapes as well).
+>=20
+> For v3, could you please:
+> 1. Restore the (devsel & oip->devsel) =3D=3D 0 check for leaf entries in
+> =C2=A0=C2=A0=C2=A0 scsi_debug_queuecommand().
+> 2. Change SDEB_I_LOG_SENSE in opcode_info_arr[] from DS_NO_SSC to
+> DS_ALL
+> =C2=A0=C2=A0=C2=A0 (and check whether SDEB_I_WRITE_BUFFER should also be =
+DS_ALL).
+> 3. Point the Fixes tag to commit eaa326f5a8e8 ("scsi: scsi_debug:
+> =C2=A0=C2=A0=C2=A0 Enable different command definitions for different dev=
+ice
+> types").
+>=20
+> Thanks,
+>=20
+> Bart.
 
-> Please keep this in v10. The text above and the ABI entry read as if
-> the sysfs write is required to rotate a key. Could you say there that
-> the write is only needed to re-authenticate immediately, and that a
-> reset or reconnect always uses the current key contents?
-> 
-Sure, can do.
-(In v11, that is :-)
+Hello
 
->> For the target side the configuration interface stays the same, only the
->> 'dhchap_key' and 'dhchap_ctrl_key' configfs attributes now accept a
->> key serial, too.
-> 
-> One more point for the documentation: the lookup needs search
-> permission on the key. With the default permissions, only a process
-> that possesses the key has it. Writing a serial to the nvmet
-> dhchap_key attribute from a root shell fails with EACCES, until
-> .nvme is linked to the session keyring ("keyctl link %:.nvme @s").
-> 
-Yeah, that was on request from Eric Biggers. He really is not a fan
-of the .nvme keyring for dhchap keys, so I changed it to require that
-the 'dhchap' keys are reachable via the session keyring.
+Agree with Bart that this belongs in scsi_debug_queuecommand() and not
+in the individual resp_* handlers.
 
-Which gives us better flexibility on where to store the keys, and
-from the user perspective it doesn't matter whether one needs to
-link to .nvme or the session keyring.
+On WRITE BUFFER, yes, from the tape side it should be DS_ALL. It is an
+SPC command and is how tape drive firmware is downloaded.
+resp_write_buffer() only sets unit attentions, so there is nothing
+disk specific in it. It works on an emulated tape today only because
+the leaf check is missing, so restoring the check without changing the
+mask would regress it.
 
-We need to fixup nvme-cli, though, as I've now added the 'kxchap_X'
-sysfs attributes, and dropped the possibility to write a key description
-into any of the attributes.
-(Really didn't see the point; the 'dhchap_secret' attribute is
-pretty much fixed, and needs to retain the 'output raw secret'
-mechanism. And for pre-populated keys it doesn't matter; the
-output will have to be interpreted anyway)
+I looked at the other DS_NO_SSC leaf entries, and LOG SENSE and
+WRITE BUFFER are the only two I see that need to change for tape.
 
-Cheers,
+Please copy me on v3 and I will test it with ptype=3D1.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Regards
+Laurence
