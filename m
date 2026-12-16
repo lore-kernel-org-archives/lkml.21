@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797460004;
-	b=nGZCKNZvZG6YUWE5R/c8Mtvm7RaXXM/e4EehI7jlrtDPvi0bnvQjsJZD3FsqRQdqCNYQ
-	 Zu3cYg4asjpg41lQw3BQlozSdjwI+gy0YiY1LPXQlbHg3Kbm5HSfP81BERLi6wK7/7j9/
-	 u/smLLs8Sl9yfl8jqHHAqVWdNS9o2Llp2bIl6hvnWxLZH0XUNtulIpUw1qcsSEf/zP/3m
-	 p/Kd3MNy6YUDu92jcggTTQ9SAUafF0zhp73U7qk6b6BF92krlJGK5jDem01vR/E1QP/1R
-	 exoiUJo9qqdr1Xm8vT/7iV/g3zdc8whtgG5RLN9PUKwIoJkjifMEX9kmx0rjhJ9J0YA==
+	b=N3LuY3p5Tj6qyRR+GjPd5Lkga9XMyQvmW+AmmZO4ykZh1V91au7TeEeMknldUKvMPtRo
+	 /9qhLaepUBBbUP9YkyfStNWUD7HVAfaX/BH3Z5Jm9htY6LUpWhSjvEH5WgO87taPPvPIV
+	 P6bdDKL+J7YDxPcNRl/nGkIRhedSaJwfdENMUeJ9RgoD93xQtHMNNHGnqgYsL84jMQVdT
+	 MQeXMhDMag8PVIUJiPKRiBi2QbpVxM4nX3L8iAxD2PXzhpOhMrBhf/1xdUqcGXsZWTVQK
+	 xjHARL1Wousz6zR4+J8Q2KJL4MnQf6aB7V5F0xkiA3UUPo2kV1++Kvr3Nk76oocBDhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797460004;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6r/Yvs8DSlrsGW744yBde14q82zwie8yJfrKVDkavVw=;
-	b=FewmEc1AYtDxxDxPfTCAhz2O7QXAc41TDSjgWMMUwNijNx2Mlv68EUB/Je/c9ektJYrE
-	 gedA+po5UUezTZ+EmcrFIXAwU8658J9XY3qxILvcb5kOajIGC27d2TpD89LlqAt+yXOJW
-	 /vvxtDluGkmtYmI5Njj+PXX/7cS25cvGEb0VDu/w4QaJEmHCrCA5beadPdlHzxxdouzDc
-	 8kTr4/rKKBs1VNSSIksBnhodHsPzrBTGZRTBN6+QInTL+RjkouklubCcGt2221FAbhMKL
-	 v8haQJZCtZDiPKy/N5J8/Z0Buvh6N7XyxG6RwmAAGMHsFcnujyRDUzLXntuq7zBWQ0A==
+	bh=DKNJ7uR3jRTRaLQ+N73lcO6xXyHJ2hz4WFvw+MBanoI=;
+	b=jyhcGd0zfFxzVh81KBMZR4Gs/1n25QTHDKNQB+jYms6IdDn3pqqEaIOqiG9OiIqyMCbz
+	 FDTvYx45mbOn8McF6ES4B1daP8pClxT379Bb+BN2TghTNP/tK0NGgtXczaMwmNGjm7dCb
+	 m2mABLiJs6Zv5eMtfBbXVa3KzpPnubu1zhw4/SKsRRinNeR46MqmIZQtrMxmRe7Ex/Er4
+	 l2Wr4RJCHzIOHOZLWQIsurWVZC2nYNTRGnBzkaLdA/i7n+p7HWnhST0g2crhZ3nvMTfHS
+	 5A6qT5GbeA3palA2LXySfs8LOWxeyNdOCf/R4AhIJHV6NMBFrzbvkMTKcM/D6vSPgsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=CLE3id3p;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=XwKk6bNK;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916F7606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9891D60A2608
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 916F7606A6BF
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9891D60A2608
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=CLE3id3p
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=XwKk6bNK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797459995;
-	bh=6r/Yvs8DSlrsGW744yBde14q82zwie8yJfrKVDkavVw=;
+	bh=DKNJ7uR3jRTRaLQ+N73lcO6xXyHJ2hz4WFvw+MBanoI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=CLE3id3pIcIEiACAUv1ET3uOQt76h0BgMTfQdiY4LbmgvHQzCNoIwIDwVAAj/X7lJ
-	 Ouw5gQlGbAdGrBgk3bSbVPnRRO/Dk5J4zr/+zahjesrZOc3EC75HYBomU0opExLpb7
-	 vdZsp5twtN743UCRsBBjmc3d6cNSR7qu7WEY6H9vBW5auWBP3rZYaDxGdtFAuU4JvN
-	 0mvTUCmaJGXdEKJWAPRKiNzlsFdhHYq7gAfhf1yx0qe08FWV1zKrjdvo8VBn69z8ss
-	 xytcinWhcTKKjRq9H/zhtqsuOnG8zpFwr2TCz8sQzJ61NvtIQEHqTzLdTUqVSW7unZ
-	 ZAzspktvzOm7w==
+	b=XwKk6bNKTvLgtQ8a7JMWwsz9JN8BZ7sJQXxfpN8sqUEQ9InLyHv9pp6LVdsx/kI0T
+	 bkwvFQip9Q45NRc0MW3CRdMrK3HeKbK74OhXD5vhqFF3Bngd5TJL3W1vV3za3m6jgn
+	 BmG/pTwfkcRUIzSq7Pg1r5vSNUjp96RAydEZHOaMDpheDxVHMuprFxtuFWCteY6LaB
+	 Hfu+7duWCSf2Fkl9ab0QK4HxdGSnHtAzsfsTKsx+FpbRkX9zusUmN+OHPRicekpyjz
+	 qRio8L1eOpwYDNTfywfE1hMwZeNvygRaIteVOnQu7cz9yCZWEbz27NGmyLOztzznku
+	 Epr2534zNX0SA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6M1Pk0zgqv;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6M5LqHzh54;
 	Wed, 16 Dec 2026 17:26:35 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 28/58] cgroup/cpuset: Reserve the bandwidth in the root domain a task moves to
-Date: Wed, 16 Dec 2026 17:26:08 -0500
-Message-ID: <20261216222630.904622-14-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 33/58] sched/deadline: Keep a task in the root domain that counts its bandwidth
+Date: Wed, 16 Dec 2026 17:26:13 -0500
+Message-ID: <20261216222630.904622-19-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-268966@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <dc3a0eee452b3fd2066e59173cfeffd93222c2c6.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268966@kernel.org>
+In-Reply-To: <sashiko-outbox-268997@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <5e82e26bb80cc8ab5eb7ea11dd29e95d6a588f2e.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268997@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,59 +71,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can calling dl_bw_alloc() once per CPU in dl_attach_cpus cause O(C^2)
-> root-domain updates when many deadline tasks move into the same root
-> domain?
+> Should the dl_task_bw_span() calls in __set_cpus_allowed_ptr_locked()
+> and __select_fallback_rq() be guarded by unlikely(dl_task(p))?
 
-Yes, in total. Each call is one O(span) section, as on tip. The count of
-calls is bounded by the count of moving deadline tasks and of CPUs. This
-needs many admitted deadline tasks, and happens once per attach, on a
-control path. The next version keeps it.
+For a task that is not a deadline task, the cost is one call, one
+acquire load and the read of a line that is rarely written. On x86 the
+acquire load is a plain load. These paths already hold the rq lock and
+update the mask. The next version keeps it.
 
-> Is reading task->dl.dl_bw here without task_rq_lock() or READ_ONCE()
-> a data race with __dl_clear_params()?
+> Why check cpumask_subset(msk, task_cpu_possible_mask(p)) instead of
+> intersecting msk with task_cpu_possible_mask(p)?
 
-The reply to this question on v15 still holds: KCSAN can report the
-read, but there is no wrong result. dl_bw_alloc(cpu, 0) fails only in a
-root domain that already counts more than its capacity. There, the sum
-read before the release fails too. The next version keeps it.
+The reply to this question on v15 still holds. On arm64 with mismatched
+32-bit EL0, the task gives up its root domain when one of its CPUs
+cannot run it, even if another one can. With admission control on, patch
+35 refuses most such offlines. A suspend, admission control off, or a
+task of the top cpuset whose user affinity holds only the CPU that goes
+offline still reaches it. The cover letter lists it under Known limits.
 
-> Can cpuset_can_attach() spuriously fail with -EBUSY on this cgroup v2
-> no-op attach path?
+> Can this fallback leave a runnable task with an all-offline
+> p->cpus_mask?
 
-Yes. cpuset_can_attach() reserves for a deadline task whose counting
-root domain has no active CPU in its new mask, whatever the attach
-changes. In a cgroup v2 attach that changes no CPU or memory mask,
-cpuset_attach() moves nothing and gives the reservation back. So the
-reservation can only fail, and refuse with EBUSY a move that changes
-nothing.
+Yes. The bug is older than this patch. On tip, when no CPU of its mask
+is active, dl_task_offline_migration() also moves the task to an active
+CPU outside its mask. It warns if admission control is on. It does not
+change the mask. A later migrate_enable() then fails to restore
+cpus_ptr, and an offline of that CPU reaches BUG() in
+select_fallback_rq().
 
-In the next version, a cgroup v2 attach that changes no mask will
-reserve no bandwidth.
+The next version will fix it in a patch of its own, before this one,
+with Cc: stable: "sched/deadline: Give a task moved off an offline CPU
+an active mask". dl_task_offline_migration() will give such a task the
+CPUs of its cpuset, or else task_cpu_fallback_mask(), as
+select_fallback_rq() does. This patch then only keeps the task in its
+root domain. Its message will also drop the claim that only a suspend or
+an offline without admission control reaches this fallback. A task of
+the top cpuset whose user affinity holds only the CPU that goes offline
+reaches it too.
 
-> Does this unconditional taskset walk defeat the cgroup v2 fast-path
-> optimization in cpuset_attach()?
+> Does cpumask_first_and(cpu_active_mask, span) also need to intersect
+> task_cpu_possible_mask(p)?
 
-The reply to this question on v15 still holds: for a task with no saved
-CPU, the walk reads one field and takes no lock. cpuset_can_attach()
-already walks the same taskset at each attach. The next version keeps
-it.
+Yes, in v16, on arm64 with mismatched 32-bit EL0. The next version will
+reach this pick only for a task whose mask has no active CPU, and will
+then give the task a new mask first. Both masks it can take, from the
+cpuset or from task_cpu_fallback_mask(), hold only CPUs that the task
+can run on. The span will be used only if the task can run on all its
+CPUs. Otherwise the task will go to an active CPU of its new mask.
 
-> Can affine_move_task() leave a runnable deadline task executing in a
-> different root domain than ctx->dl_bw_cpu after set_cpus_allowed_dl()
-> moves its bandwidth?
+> Can reading the live rd->span from dl_task_bw_span() race with a
+> concurrent sched-domain rebuild?
 
-Yes, on arm64 with mismatched 32-bit EL0, as in the reply on v15.
-force_compatible_cpus_allowed_ptr() does not wait for the attach. The
-cover letter lists it under Known limits.
+Yes. The reply to this question on v15 still holds: the task can then
+move to another root domain during a rebuild, and the rebuild counts it
+there with no test for room. The cover letter asks Juri about that
+window. In the next version, the task will no longer run outside its
+mask here. It will get a new mask, and its CPU will come from that mask
+or from a copy of the span. The copy fails if a rebuild started. The
+next version does not change the rest.
 
-> Does sched_setaffinity() miss waiting for an in-progress cpuset attach
-> when @p is a PI-boosted non-deadline task carrying departed deadline
-> bandwidth?
+> Can this unconditional dl_task_bw_span() lookup on the WF_TTWU fast
+> path be avoided on single-root-domain systems?
 
-Yes, as in the reply on v15. The wait tests the policy, and
-cpuset_can_attach() reserves for any task in the class with a
-bandwidth. The cover letter lists it under Known limits.
+The reply to this question on v15 still holds. It adds a few reads at
+each wakeup of a deadline task, with no lock and no write. On x86,
+neither barrier emits a fence. The next version keeps it.
+
+> Does falling back to cpumask_first_and_and() here bypass cpudl and
+> capacity checks?
+
+Yes. The reply to this question on v15 still holds. This applies only
+when the CPU picked is outside the root domain that counts the task: a
+mask that spans two root domains. There, staying in the root domain that
+admitted the task comes first. The next version keeps it.
 
 Thanks,
 
