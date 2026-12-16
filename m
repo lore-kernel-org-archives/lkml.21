@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428082;
-	b=kJ20aa0X5F8Yt4HUFUZF3Rz0U3bVva9BuEs2IqgKExgTPsIk6GJmmMY4q1mOLgMzRQ1K
-	 8ikdVP3RHcXXvz2zjPZai22BFxMPZFqN5glbt6U7nTdKs15uaB0qv3JUPZbgf/WDxBQ6M
-	 xLbjRNvR5Sn9yg3kHOq43pKklznzxXaXE94eBUzlynWw+ZXEFOU2vFixVfp9NaMcH7goy
-	 iqT2gqDdJxAzdW3aNDcPI7QO5mVLcPiltJIAbr0z/KuvuJhIbJMrkHS6wOv5Niit0LiXl
-	 Iq9sURnJG4lYLJdINYJPjtdKrq8GfTTvtmOqE5RJuYKjXv6/GqbQV2AMnFc2l2VRd8Q==
+	t=1797428083;
+	b=nsuIpeWg0zHEVpFDKFy2myHTGMQbVrdl/0k+rlIaluNwcvH03UCjtp+HOGybcgmCcOqe
+	 ck/f81bYBqLVmibuGOS2IEmaYNHS2N4Uqsjh77BiKsH7C/gCSzEC0um7X/XOVbsrHV4Qm
+	 g2Xi9+D/lAyqgcBHXyxt/7krz1YhMFlecS2ey4RPeC+t30R5ViDAmPKznH+frdNOHm0M+
+	 R84v29my4owz/pY9BD2AIazQBBfCFhHr034my1AA5q0+acC/MHS6+/PpR3YFP6SEaEHlh
+	 +bQyx1hT/D3VCV7l5CGa/Yr09t6myZ/u/MFscjJks20zN/ZuzFkoviqnzOkNIpnhklQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428083;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nJtMMum+WmzuWWn76OLiOO4wqmfQIqhEz2q+gGvubCA=;
-	b=RWeF9pj7VusnnJgoT2L6YDLSIjBQJ0pmnunfkigKu7/mYtdP5rRDaMEFdN8OaDrfNVyg
-	 kAuEL+1HdfpZ+9znO/TWPHpmamGeHsFBz+gtNAMkWQEL9G1u8CaBF+8iZzFlJj4Wz1R4H
-	 54I3Hl/nSsI9lSgIRMRfKza6hV5Xp3yg++CJaFMWldruPGbX2dzPjAPS2zASwk//Y/jf6
-	 wtMB+mxxDHgylgDcBU81RhToJyT4tLgzPT2I15GUtGQWlE0HWJu41+UfYBPGa+STBlHoZ
-	 5qxLYq9ZJwzxCJI0hZkdU5tWzWtg6jPP2AcLbooGNd6gGh2D6ECJGfGwmK7M5/pbd5w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EfrIik9EjcdNbyeE0xd1jKU9E9LD6XvkAOa3M1qKqVI=;
+	b=Ce07xz1xEGSVJSKd3r9ycuWTAShJUCNdktTjEjdCDC3aE59sYYWPC7mwugTAvKs0jBPF
+	 MC2aREjKOvCHYE2SZP+pb8VSwL4RVGhZXvk9L5U47ZmhYT+1FrvyQgOC423TtloY5U5z+
+	 h/Nc4zdULOKG75Xpeu68Tgj0u/S9h06EoMkDtZ/4S/rxeKQH/L0DakO/j4FI5kkNtBv1A
+	 J309e8pSCX84LKfPYrZIXR9jYGrlOl0PDGOdTed14p0FiyVHNeKqgImNvULiV8b5+zrOG
+	 g7pIUInhknkp732JP0/IlGdm3FIaph6oXZdutEK/6k0ZDzIUFVqGFi9C/lvOXfW56Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Il8BWqMC;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGQBNULC;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3893B606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3893B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319F5606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319F5606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Il8BWqMC
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55e6cf94434so17973191cf.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGQBNULC
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-53644b28706so22474381cf.3
         for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:34:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797428081; x=1798032881; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nJtMMum+WmzuWWn76OLiOO4wqmfQIqhEz2q+gGvubCA=;
-        b=Il8BWqMCUNsuOCoeLkY4Ttv4VX8E0Mr/3uGPOgRLXKMHjncT6oqKvNugwmMq2TNJo0
-         adeQq2PXWqY5c6rnneoJ0+tdV2Z0oKyU/QdpSzT2XMZ7TJHekh0+GXUfjLAgjzOO1DAb
-         RVByopFfLjWHvLzUvAjOf2R7BScw5zGNcEnwI80zMisU2UFBIqcIfmPjwgVi9wJD8RJ4
-         OsVjIrz1lYum+6/5Lu2ROCUdRiVLrTUaQBlBFq44rEIjlGZBt2T3aex+UodpPsVbv6Gg
-         Q9zxXOuiAhMEzBDr8izQrKQa54Z+KbluCnOHc1ApYMbJcmMChLztGkiVPUrECiLeItrW
-         je1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797428081; x=1798032881;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797428082; x=1798032882; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nJtMMum+WmzuWWn76OLiOO4wqmfQIqhEz2q+gGvubCA=;
-        b=A4O6+Y5XNt0iRCY7cyYoDgjCjurgCcvnfPY6YE8lJc4Wx9nNciWpWRQEs+iE3s7OYO
-         z4HyFZgxx+AuM3vmUosK7+ghutuNKNGsCnOtW3P0ijkr/937HceMGuSZcENrhE7/Efhj
-         luqr2W10wQ3+G/VtHs5UBtuAiimntzVBwNd/Uy/V0zPXY8pOsMinXll9iqpe6lGjwKui
-         XnARdw5yONQ8lDeLXR4EVIzYOAyJes4hHjVZ9wcB8u5gBSOW1JV6urO0xTX/v5isz+tG
-         6+WELIahkalupS2nw6VwV4i2DBC7ZVkeGcdmgEUOOxZdYMvGVqwBp0xg/+eykKoBop/J
-         AsrA==
-X-Forwarded-Encrypted: i=1; AL+hErEhoHvZn7McaXww64aQTR5XTSsf02pSLTRnGoBgxns5tWXcPlheDjCvOsYwQ86Cu6z/IPImpBaIWSYaW68=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjtxTzTUWOfqR/mk3GJQYZ3dQ8M7smHCoWrEowcCfSD/fIoAnB
-	yDGMNjMciTgsbgaesYNI86DiiJPJXt59t1WMOMV9Ll1YX7d2It9g3u87
-X-Gm-Gg: AZFdTZcwd2kO8hkM0Lh8jpBme9+cSNFQkqdym6Mkq/rlgd2IK2PTAsOp3BJRYbPm54P
-	imysvtTHGiMHl9DUwBn/dWdP+wpLmahfmfLpentKflxb7fD/o+cOcDT1rA7o9ZjTyyp3fCDvWOp
-	+tGuXXlw312TwiTgjjxvN2vFmWjb7g9nZ6oiWbEYHGkAZXWquD2lbFJI+JpEoxstOaT5FsRIXrW
-	v+62zkvw3YRmkJQALBXwnt2mRFJMrDEAPdF83ZEu3lyhnLrnLW0YFzNpS9PmRJtta5kbsZbxCaq
-	4ViSuQyGw5xcf+iK/YS24sfjcvcKKO+si41SZZMbCh2W4pLMEHXrHvY44FFWFEmpEitZVGTjj03
-	+9Aie6adKh+lN+qt545eNwLT3L0CF1cXADhvJNC136YtARGMr9W5IFfQAXnGg6HXQr/gtuMyvWp
-	eYvc1hbX+cWoONqsZpKFFWMkZ7CjDluypCnZ1ZMSimzDJeCIzCv2FbxBZgel+mAABy+dhNcavwl
-	zVOwij5RQKagksB3mNmDDNhQWrRBe6FYoeq4VXE3JyN5DjVXGQvQZhSZz5YxdfImnZF1XEAYFOc
-	ywyljySSPLMcq8imbh1Y6vHJTAz9LLKS3y5j4Fi8+nMEv82Ts8YrE/Xp3Mm33RH8qB+147+ODdR
-	4tLLVrQ==
-X-Received: by 2002:ac8:570e:0:b0:55b:fb2e:a754 with SMTP id d75a77b69052e-5603fd77190mr32361791cf.8.1797428081075;
-        Wed, 16 Dec 2026 05:34:41 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:18::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e3fsm19349471cf.20.2026.12.16.05.34.40
+        bh=EfrIik9EjcdNbyeE0xd1jKU9E9LD6XvkAOa3M1qKqVI=;
+        b=YGQBNULCU6/mPK67winlvuTCU/35sojurtaXkT3RLHOjJ+7h7+G33afRTLjO9+CePF
+         pGPE9EY97aWj6U3XTkbKeZcDOtTVKFfuMHVhPdh+YAwSnpHB40bzD3zCesE4kT7XrmXF
+         Td4MQg9/4WWp2Zu6GWOxcviem0z/C8PR2k/CoOVP6Z3VaxbjT6LxMKb4VPiywiVwBSsS
+         tKx9QnCqUtdH92+/Co8Ehrsl2tUlchgjr3/eBj4hUp/aB07VMEkHAsd669qVIFiGODpH
+         f9g0NuofbgmTVu3wW83n6t4344HxD24pm56hBfdLMcTYfvzzIGtz7RMCh7/a3tNrNcft
+         TENQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797428082; x=1798032882;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EfrIik9EjcdNbyeE0xd1jKU9E9LD6XvkAOa3M1qKqVI=;
+        b=yDQczodHqDVbzD35U0qt0xreHLsQkdg5aIF73Asu40XU4LK9aQczjYYRKSfToBSY7x
+         BKE4ZRo27zTfv7vFMHdVSRDXlFARmE0UiCjx3gU0noFY4USYTQUuhnsRJ7Kb5WQmpttY
+         vJb3wB7g58q4RnIwgWppmoGmDkA8wS/AiVD5+xIM9v5kgbFJ2itt1ZDH6dc+joCUmxFJ
+         8EjPs+XCRnxYm18FhHgqf+06CUeNIP7Ovupzgb9OfvQtxtWJyEZUiztB6qeXOoD99lVn
+         uuAxB1u02/Ynx5rrQOf2JhzsTG7q7lPym+8WaS3MfboGsYkyeX4JUB1N0jlMSLX+AEmq
+         NbxQ==
+X-Forwarded-Encrypted: i=1; AL+hErG2X3XaxdSNT4mmWR1luJpJD8o1z2x3amvkPBSB8QMbGjXtws9iuwBGm+LJP97VCgNcfbmN2AebpsL6heY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFO/Kda2bO7E+54cApThD+BRBSG2qTMd7o9f7fwqyot1JSYaddK
+	mjBnsjBydwiknFVIGc8qeN9nw1gYrrJG9xUqpOarDaKfJ7vym7jwbjCA
+X-Gm-Gg: AZFdTZftKSJUwv2zaWlzBTgyPHYndlJfVIenoQD89xQHQVbN3d6JI7vRoIR0CUc6X8A
+	WyhJq3zq4e/QvMDEMLOWxvCfzXBggnggrltChbSP7OHJFnkJTXHJWcF8dQaahQ3Un3dbICLcmEd
+	RRu6vbRBngC+7qJRW8Ra9VIHrngQoU3IiAm/gmllDeJhGaeSKetDtK98qHIXC14fjPe1ORaLi+b
+	Mx85LZ6fV6kBvEiidKc6P865Hln7He2vr6jHs+JquqDDVJsXcUQ+WY8xF8oYtQF0azsoA0iTzmh
+	daAdfeW163ns8T/jN6P/23elWIaOR+K0yAPs2ZEt656r1DLiobINlpJvAS0+F9Mv2X2dZmqng5E
+	C74m4riysC3aPnPK5yzZBWsWUs9pGlahaO5JheJiXgx/xN0rH3wOlPXG/oSiALIxxW+Lx+rRfpW
+	FXYx4G9V7n8IUdIU70RiEU66jRk6CF6uDsYJwmy0f/ij+4qv1KAWXmnaL/jw1d9kkE8Nd+JgVin
+	2SWGVf8Z4zEA6PbOz0nKFti3a1KAj86CgJizW3eVA2iR19aqdk70y5YVT20y1xda2+jHj2SMqQc
+	VFm1ND3P+t4om5bxdEQ02ySTPF0qzNITApyCGD+sqdILy4rShQeC95715X3ZwCijVezwJl957It
+	xybdDhg==
+X-Received: by 2002:a05:622a:4086:b0:560:2f37:ca25 with SMTP id d75a77b69052e-5603dddac3bmr46802411cf.44.1797428082143;
+        Wed, 16 Dec 2026 05:34:42 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:58::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09dd98sm19490081cf.10.2026.12.16.05.34.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:34:40 -0800 (PST)
+        Wed, 16 Dec 2026 05:34:41 -0800 (PST)
 From: Joshua Hahn <joshua.hahnjy@gmail.com>
 To: Shakeel Butt <shakeel.butt@linux.dev>,
 	Kairui Song <kasong@tencent.com>,
@@ -91,10 +92,12 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	kernel-team@meta.com
-Subject: [PATCH v2 0/2] mm/swap: make swap table allocation more reliable and efficient
-Date: Wed, 16 Dec 2026 05:34:37 -0800
-Message-ID: <20261216133440.3663947-1-joshua.hahnjy@gmail.com>
+Subject: [PATCH v2 1/2] mm/swap: make swap table allocation more reliable for defrag_mode
+Date: Wed, 16 Dec 2026 05:34:38 -0800
+Message-ID: <20261216133440.3663947-2-joshua.hahnjy@gmail.com>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216133440.3663947-1-joshua.hahnjy@gmail.com>
+References: <20261216133440.3663947-1-joshua.hahnjy@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,54 +109,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-v1 [1] --> v2:
-==============
-- An additional patch to use GFP_ATOMIC for the atomic attempt, as
-  suggested by Sashiko, Shakeel, and Kairui.
-- Describe the worst-case in 2/2 (Shakeel)
-- Additional testing results
-- Added Fixes: tags, as suggested by Sashiko.
+Since commit 4c0ed883e051 ("mm/page_alloc: fix defrag_mode for
+non-reclaimable allocations"), allocations under vm.defrag_mode=1
+that can't reclaim can only fall back to other migratetypes if they pass
+__GFP_KSWAPD_RECLAIM. Because swap_cluster_populate() doesn't pass the
+flag in its atomic attempt, it just fails whenever there are no free
+unmovable pages and no free pageblock to claim, even when there is
+plenty of free memory that can serve the allocation request.
 
-swap_cluster_populate() first tries to allocate a swap table atomically,
-and if that fails, it drops the cluster locks and retries with
-GFP_KERNEL. Neither attempt works well when called from reclaim:
-- Under vm.defrag_mode=1, the atomic attempt fails whenever there are
-  no free unmovable pages and no free pageblock to claim, even with
-  plenty of free memory, because it doesn't pass __GFP_KSWAPD_RECLAIM.
-  Patch 1 switches it to GFP_ATOMIC.
-- Under PF_MEMALLOC, the retry can't reclaim and has the same watermark
-  as the atomic attempt, so it rarely succeeds. It also doesn't pass
-  __GFP_NOWARN, so failures trigger page allocation failure warnings.
-  Patch 2 skips the retry under PF_MEMALLOC.
+Use GFP_ATOMIC instead of __GFP_HIGH for the atomic attempt, so that it
+wakes kswapd and can fall back to other migratetypes under defrag_mode.
+Keep __GFP_NOMEMALLOC though, so its watermark doesn't change.
 
-TESTING
-=======
-In a VM, we fill up the system memory and swap with anon and then drain
-it, so that swap tables are freed and reallocated. We trace the system
-to see the successes and failures across 3 runs:
+In a VM with vm.defrag_mode=1, atomic attempt failure rate across 6M
+attempts was 99.7% without this patch, and was 0.005% across 20k
+attempts with this patch.
 
-                            +---------+--------+--------+---------+
-                            | vm.defrag_mode=1 | vm.defrag_mode=0 |
-                            +---------+--------+--------+---------+
-                            |  base   | series |  base  |  series |
-+---------------------------+---------+--------+--------+---------+
-| tables allocated          |   17029 |  19861 |  19927 |   19901 |
-| failed atomic attempts    | 5954896 |      1 |     13 |       8 |
-| retries under PF_MEMALLOC | 5954896 |      0 |     13 |       0 |
-| retries succeeded         |      25 |      - |      0 |       - |
-+---------------------------+---------+--------+--------+---------+
+Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap table")
+Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+---
+ mm/swapfile.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[1] https://lore.kernel.org/all/20261214141729.2689622-1-joshua.hahnjy@gmail.com/
-
-Joshua Hahn (2):
-  mm/swap: make swap table allocation more reliable for defrag_mode
-  mm/swap: don't retry swap table allocation from reclaim context
-
- mm/swapfile.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-
-base-commit: 4e808629daee8d03cfb93f5be71b9eb22a91b8db
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 29a53951b6283..778483e133bf2 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -587,7 +587,7 @@ swap_cluster_populate(struct swap_info_struct *si,
+ 		lockdep_assert_held(&si->global_cluster_lock);
+ 	lockdep_assert_held(&ci->lock);
+ 
+-	if (!swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
++	if (!swap_cluster_alloc_table(si, ci, GFP_ATOMIC | __GFP_NOMEMALLOC |
+ 					      __GFP_NOWARN, true))
+ 		return ci;
+ 
 -- 
 2.53.1-Meta
 
