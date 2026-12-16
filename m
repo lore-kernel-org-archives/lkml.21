@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797439691;
-	b=Q3Y8QHvl9JZR6X7OfOj0ebKOmcI5qRqZEXfhehHFiYExPh+Uur2bj46PsAwQkdTLHzrJ
-	 1Tw+DKOgi747UzsyA8qROLN+nxZaFMn556KQmmu10EU+LirXK2NG0smQJAdIkoMKQk1gr
-	 FTJErsw3xMkT81t5M/QNivY2p8AAmqRDGLmGo2Mwkn/d54hGRpTOTx8OKUX5uQGyqo1Ub
-	 e4r5k/cCQTBsIsJnY/pwgBxVk9Ky+mpxxyzMBaNQJc2RNCAVrWqfzRan0wYr4Ww0iqGse
-	 J4psFH+QGJ/cIT7Qs88UOxrCKyBtEhZnRyFQlIs/5JZXhajL2ykzs+TXJkzqEH0iR0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439691;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
-	b=5iRbcpFZQBCBzNMqiNp2PlOKZ1h/vOP0liHf8e6vYNyxdAypEcqj1ZOnwftA2qaN3BNf
-	 HzizCI7drnqmyrDoPuW3K8pt1fx/YR+whHox5X/UFdYSVpOwi5FmzNklZYaf6XELQc1o+
-	 gp3jHk6TS5oarmKl1WotUp14o35vpcZfTBEFpb4sOqdy2VSkrt/1fupNZFTf8AadrW0Wq
-	 PyN9pfSqQUtV9kZagO/ZrJZrNQiwCBhVKISBkVO4iGharlk4XnhP36KGO6TFaxIY/FUBx
-	 kWqYL6bIgyRRvhFq3+AN7F3a39H4NBPBRebL7iY0ARVKcYOUTphRgby+iNglvBk55VA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=bY099J2U;
-	arc=fail smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797439773;
+	b=ul5hKSbdK9oYNA4P+DV2d7wuIrJT2oXuC/fbV5s1r5KXv4/hnCA616JM8N2nLgGmzoQS
+	 wlKB/DmM7MuQteB0sADCw/JcUMEmqsodmXBrbgBXg06t6dAiw8+wk3BA7C98PL7iZH8RP
+	 Miec9CrIyyO3uAFSTblEY3/5o3e6pjSnE8JUJVNHXOyfG95683d/YHZ1l71VywZHvS33y
+	 x9ZVg4noQncVsCRKG2Bi/efpvwK8GaWnzd3GIHfUG5Vlevq5yiP84CxipgASQlKOzEm4Z
+	 rzdiNHIx3GQ74dcxAI3c8LamLqM1e56bh/0yAKb2TRp3z9r0i6tXfhPxMC6xO5GkQyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439773;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
+	b=MrVlbWYcF0sekc4k8NG+cCym6wed2c3mJt6V92iaJ1LrSElsRZuqVL3VJuUwOs0WwHm9
+	 l5wqg8gejloRAZ52Qu5XkzgdbaTqkeoDxnAsMxT3eO9UDoNH+klPQGc+A6lLSAUpUFd/u
+	 +YUT7qxA7WYnNdWUmSFkNFPOZrAw/VWBUQUiYRvEZtJE0VmWaWiWWXAQRTVpfaUXveDIK
+	 BzLtkNdUXHUJhjq64u8JHtF8A6pHFGO7n9RhFRHWLHQR92Atjd8Tm+b6Nau/h3fa+HTsF
+	 ohZl9GBfI7xyGwWivoSLuadM/86SGqHN0RO9zH6OPYn8t2i8UxDMETlFjFOJqciA8LQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBA7606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:48:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBA7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD6F606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=bY099J2U
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5678b92ac1so118874066b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:48:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797439689; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IKG/hSkzwi5XXko07tvcjtgFHk9f/mbkScyQe7kgrbBLgEs8z6IPkPlumw/TyButvO
-         rBCb+zJvzh1s5gNwCFgEdKWaCs1JAmkDnlhNFH97B7hg0v3awqlxYGPsbIyl2h3JhpAQ
-         PSWOy30E4tN+uIRvXHBL/bYkMhlZLBD3aSMq0HvA+dv/+vi09UDYdOh9ydqwsHPv6pHU
-         1Bef+Aj2hGhIRSK8IsetnLb/l3uQ7nOLfp88y91UhspyIOP7AZBLZGNlsYAVcPNs2ygJ
-         u/YnMeIywVlr3mL2bOSkhZ/D+ioWDkElledCmu6Oc2ZIc+hn0WJjf+xbJ4hum5oNyp7X
-         L9lQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
-        fh=vTD+jKAlCiDXvVDsJc1k12pFuf5Op99lzclJZHIIa1I=;
-        b=QnU3Os2H+XRgU/mQFjr61NwtMihuMROkIzTjM8FyCo/7NOdY3UPb3/pgxOYARi3JnG
-         obkt8TaS3+yhDsaep4CBYu7xb7mWP72WXX8jqKyHV0pZkgudQoJXoMkeMTb9b1v3sJxY
-         WBHPqjx/u2g0ShRc6krj44UMmfCjlXQsFbxCA03AE54qgLZ2Ekh1iY0UsXyPNb5Vu4qJ
-         7aPU2wq6zr124GTgdVrxGXMQJ7zLs3jWXARPsRXvA3nf4gibkolEDILfuA01dcD5GjKD
-         tBfK+2pt4X1p82a+orKxWKNoVdaeq31ApRKVOX0pRi/+vNU3/s6oiFbEFCt8wgk7XJnI
-         nRWA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1797439689; x=1798044489; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
-        b=bY099J2UG3fWi1UWqzvTiEAVXA2QvZlXMrN/bObCwn6D0XLhIyE/v3r3drRC9o1ovD
-         c2INeobBruiMVkobVelbnm2n4SDnFNQlZM4d5k88EAwQGUeUjGDngskvx/mm4sqDx0d7
-         lM87rziTvIVm70PoTImlzTfmSYziyGIWUjo6ftXUU9c8wzjNNdHgf2U4N0teVHcixBka
-         XKarBk/gzJ6A47jWqV4QefUMxenUYS1vxUuzBdytmASX5qmXsgivOwYnslG6q0jem6ii
-         03isJqoLXJyAgCaKXu8OE65NBkwEZHRO6erZxsjTxBCQn+xKm3NGYgTfULUb/xxslonv
-         HODg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439689; x=1798044489;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
-        b=FG+aHzyXZsgodNb35+LC6gQ3qUYD0053rMsLfTjHXVp+Uemz3zlAMosYlePwAH9i9x
-         36V20PUGFDZJlA7i8rjYfvpSwu0RFtZ+F50j4tz/HUxyTmQGsL/P4cyDviHeCHWZIfiO
-         nKbT7WUwM8lj1UyzTi/P0hOxPMsCDC07yvNuoP+bxGO1NCQJJ9EHE7AiDvPQiO9Eecnb
-         uddfamKAqmkSvzr5XhqIpqxXWLS5xlPtNTvzYYRBH4AwIrOeHpIZeAK16J7u9CBf0Kmn
-         HXb1cl7ypHSz/acU3BP+UhIEA2aKMmibr/jurWIOSi+YfjDS8rDOgDdjwP+DNxB/S0MB
-         /c2A==
-X-Forwarded-Encrypted: i=1; AL+hErGqyqi50mnVLRd9u6TSJKQvdn1eD/4z8JezWACgRi4TdPv+iaGowK1FSekhvwoeiBLg/BIvoGpnyiF8O6s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG12NtvrClFx4TsLiWg6N2vcE4hXSzUn8lfAszPfJ40NyyfcF18
-	FMgK/BexQjhBgn29tpCzIr4uM+ZvNK5GJA2ENB26rOOPol1X5APH4IIh/1JQebntHYe3a4UwcHf
-	A3HIzFn2+5Ax8nxgnoeLq3p+NWXgz0xIGRdsPO4I/UQ==
-X-Gm-Gg: AZFdTZeyvY6AGG5wZ2peLG8mFqIDrjKANNQLO1BVnMvVsXVNMkTSm8xsQybSRSbDGuX
-	DT7nXa7EFr6J385pqT7GWaxER8GuJLf0JhWGYOF/GX7vzwQXQ28HdA3+0/rsYNZF2qW03JKIxq3
-	qoVw+GllN1CT/eqooMH7mEwX181QbqUZWlGs0Vo+px+uF/E17o8/xsUcq52nuttVo+vLoMCt3SX
-	JCZD+fJppHjq3W2OiAoDA27x/kjR7z1WDcpyolsf/OP24JOAwZhsTDwU4J1plWh2e9vbbf6UGau
-	NRbANKPoFce+ZKUGOhUNW20dfpZuweI4unHRA+c578hT7bWnapOkShueZzAwg+4sHmgNmvb5L8I
-	mS92bPY7479hfdvUFKxpQLkKX3ExRR9iCzd+uwBcop3730eFpGW1KtBw9hki3cewzAEmLbaJefP
-	KAzdFVrAjVI283LaWj
-X-Received: by 2002:a17:907:7b85:b0:c53:8d44:8acf with SMTP id
- a640c23a62f3a-c5675029b0dmr237664566b.27.1797439689467; Wed, 16 Dec 2026
- 08:48:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650C31F0156E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439773;
+	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Un+f61T2Pl92k0evB/Tg1V4RtT1D4mDoWdIfUcJbZfxa2/q9RtPSj3HUjCN50rFvs
+	 xiU7ZEDVw7guAoCM0YW9mjA6Sri3Kc8irwejAC6vIZ1FDpkRF2k8vOKyl4YyREu2WC
+	 rMSLwU8/OATMqU1YKQl0nMJoJDEjV631/pfYmlvh6CfpWBLo4eXFrfLbpy3n+8g2eU
+	 QDGibTYbM+l2UkuO9HCZZ+WT+QPX1w1maaWeyamLNHym2Tq4b6yjLRcK+duXiKQG3w
+	 mpuAK/K2zS3qeGwq3MUP5wd2DCzTcj3pQ5nr07ilR/bwxPGY66gLnOvyEPtvuZGXrv
+	 vHT7k2KM/RRug==
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso2710793a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:49:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGLGfBRJLXM0YzvcnVUXVPq/XRcVH47WVLf5v8AO8mBYtgOHkv1eSY7uBbKal0UCkHk5uxHO8/WRlH0DBI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVIctKTYRnZ++yvuAu/io3oMU9SPOdJstMe/jok+UVZ2osP+Aq
+	wLOYh4netF3CpWzbyxqtbK1vCThiiChDe+qgilWE8Gb1DAmpsjuOmiFwXCQTccsjgG3RBDzL93q
+	arHAugU6LcTOzE3lr/as8lSm7HakIvow=
+X-Received: by 2002:a17:907:94c5:b0:c55:8652:d132 with SMTP id
+ a640c23a62f3a-c5675015584mr228416266b.28.1797439772315; Wed, 16 Dec 2026
+ 08:49:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,79 +59,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215134256.1953484-1-rmustafin@cloudlinux.com> <179743181323.3136.10687788406212516070@kernel.org>
-In-Reply-To: <179743181323.3136.10687788406212516070@kernel.org>
-From: Rustam Mustafin <rmustafin@cloudlinux.com>
-Date: Wed, 16 Dec 2026 23:47:57 +0700
-X-Gm-Features: Aa3M54r_1I96tCiSjF3dDVOfHY6BRrDQVGVrPYTt46yNP89ZgJpZ3IkEhV8v0Tw
-Message-ID: <CAG6=z5u4YS+yYdPZKgHA49iCtQ7sertAM7HgqBzFEcu9c9Pcew@mail.gmail.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too
- big checks
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
-	netdev@vger.kernel.org, ipsec@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com>
+ <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com>
+ <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com>
+ <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com> <20261216025221.14837-1-lianux.mm@gmail.com>
+In-Reply-To: <20261216025221.14837-1-lianux.mm@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 08:49:19 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
+X-Gm-Features: Aa3M54obkeWE-qOLMX4umlt437pcJmhMFYjUwSMHM2EXUYp-r3HChL7C9vd5OK4
+Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
+Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: Nhat Pham <nphamcs@gmail.com>, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 9:36 PM <netdev-bot+sashiko@kernel.org> wrote:
-> > -     if (toobig && xfrm6_local_dontfrag(sk)) {
-> > +     if (toobig && sk == skb_to_full_sk(skb) && xfrm6_local_dontfrag(sk)) {
-> >               xfrm6_local_rxpmtu(skb, mtu);
-> >               kfree_skb(skb);
-> >               return -EMSGSIZE;
+On Tue, Dec 15, 2026 at 6:52=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wro=
+te:
 >
-> [Severity: Medium]
-> The v4 notes say that keying DONTFRAG on skb_to_full_sk(skb) alone could
-> report the tunnel endpoint address to the sender. Doesn't
-> xfrm6_tunnel_check_size(), on the same output path, still use that rule?
-> [ ... ]
-> If a segment is larger than the bundle's dst_mtu, the sender gets
-> IPV6_PATHMTU with the vxlan outer daddr (the tunnel endpoint) and the
-> outer xfrm MTU. Is this the same leak the patch says it closes?
-
-This is pre-existing, and this patch does not change
-xfrm6_tunnel_check_size(). A UDP_SEGMENT sender through vxlan gets the
-same IPV6_PATHMTU with and without this patch. The commit message is
-about the xfrm6_local_rxpmtu() call in __xfrm6_output(). The GSO case
-needs a separate look.
-
-> > -     } else if (!skb->ignore_df && toobig && sk) {
-> > +     } else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
-> >               xfrm_local_error(skb, mtu);
-> >               kfree_skb(skb);
-> >               return -EMSGSIZE;
+> Hi Yosry,
 >
-> [Severity: High]
-> Can the same oops still happen through IPTFS? The subject says this
-> fixes "the too big checks", but only __xfrm6_output() changes.
-> [ ... ]
-> The v4 notes say this was raised in two earlier reviews. Would it be
-> simpler to add a NULL check for skb->sk in xfrm_local_error() itself, or
-> to add the same skb_to_full_sk(skb) check in iptfs_is_too_big()?
+> On Tue, Dec 15, 2026 at 11:24:29AM -0800, Yosry Ahmed wrote:
+> > It would be interesting to see how real data from production workloads
+> > is disturbed across classes.
+>
+> I suspect sandboxes running similar workloads often have anonymous
+> pages with similar data layouts. With zstd, those pages can compress
+> to similar sizes and put a lot of pressure on one class->lock.
+>
+> I'll work with our sandbox teams to test this on production workloads
+> and compare the distribution of objects with contention per class.
+>
+> > Do you mean collect the data statically, or dynamically shard classes
+> > at runtime?
+>
+> I initially thought picking one class to shard at pool creation would
+> be enough. That's what my prototype does today.
+>
+> What changed my mind was a test where four classes each held about a
+> quarter of the objects. The 1568-byte class accounted for 42% of the
+> sampled lock acquisition time during reclaim. During refaults, the
+> 816-byte class took the largest share at 50%.
+>
+> So yes, I'd like to explore adjusting the number of shards at runtime
+> based on sustained contention on each class.
 
-IP-TFS has its own output path. A separate patch adds the
-skb_to_full_sk(skb) check to iptfs_is_too_big():
-https://lore.kernel.org/all/20261127142550.66326-1-rmustafin@cloudlinux.com/
+That makes sense, it surely depends on the workload.
 
-A NULL check in xfrm_local_error() would stop the oops, but a forwarded
-frame would be dropped without an ICMP error.
+>
+> > [...] However, sharding classes like that will often come
+> > with fragmentation so we need to take that into consideration.
+>
+> I did see extra fragmentation. For the 288-byte class I mentioned
+> earlier, four shards used 40 KiB more than the minimum needed to pack
+> the same objects into one unsharded class. That's just after the
+> initial fill.
+>
+> In a separate test with the 32-byte class, I started with 131,072
+> objects and repeatedly faulted half of them back in and swapped them
+> out again. On the 12th pass, with 65,536 objects still in zram, I got
+> these counts of 4 KiB pages (median of three runs).
+>
+>                              1 shard   4 shards   Difference
+> Before compaction                822        953     +524 KiB
+> After explicit compaction        512        514       +8 KiB
+>
+> The gap varied with the access pattern. Across all 12 passes, the
+> median at half occupancy was 1,024 pages in both cases. I haven't
+> measured the latency cost of compaction yet.
+>
+> > [...] I would honestly
+> > start by looking into the current locking schemes and if they can be
+> > changed or optimized to get similar results without sharding.
+>
+> That makes sense. I'll look at the critical sections in zs_store()
+> and zs_free() first and see how much we can gain without sharding.
+>
+> I'll share what I find as I go, including any early results from the
+> sandbox tests. I'd be happy to compare notes with you and Sergey
+> anytime.
 
-> [Severity: Medium]
-> The commit message says that before the patch "a local sender could get
-> the tunnel endpoint address". When sk (the tunnel socket) differs from
-> the frame's owner, the frame now reaches this xfrm_local_error() branch
-> instead of the rxpmtu one. Can it leak the same address here?
-> [ ... ]
-> The v4 notes list this case as unchanged, but the commit log reads as if
-> the leak is closed. Could the log say that this patch only closes the
-> rxpmtu side of it?
+I have an RFC out that batches class->lock in zs_free(), maybe check
+it out, we are looking for extra data about how often a batch would
+have objects in the same class in production workloads:
+https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.org/
 
-The sentence is in the paragraph about xfrm6_local_rxpmtu() and covers
-only that call. The outer address in xfrm6_local_error() is pre-existing
-and listed in the notes: a UDP sender with MSG_MORE through vxlan gets
-it with and without this patch.
-
-Br,
-Rustam
+While looking into this I vaguely remember checking what operations we
+do under class->lock, and I think perhaps some things can be moved out
+of the lock, but I don't remember and I didn't look too closely.
