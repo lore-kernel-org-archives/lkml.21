@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392503;
-	b=BrB6ghTZzOfN9LwCzxz/YR3878OfKwn+PZ3unAPnqw39Ebj5QtzBRcJp8X7MQXjfT9ab
-	 xGNWdAUGMhPDDi9+3M5imxwpprMC+7CNCkvybJy2Gsp/QA2owFD8OXT3wZcGIOwBaHlx8
-	 mRH4U3O4dmkomJaRIl2BH0oZZV+0JvrJFor2oKW1dN+1HP40lD5tk+DRkF2IpSG9HuPMR
-	 mo1eiOc+YvMFton3lqRl9NB1asC6X+lPuw5wA/PEwIOGy4iDRq7QRZ30YZ3Hx+uarOhzr
-	 9DGAQZoNmqf1bqGxcl2P223E8nkYOU3hP63trmLXEvbgls2R1VEb8+O9A58KGh2CkPg==
+	t=1797392512;
+	b=5GUobvTrD3dwDfOm4wBwgK0EO0yOiF8/haw7X6/4W9CqBLM8Bv8715FMk9mDsBiFWg9r
+	 S2HvnR6Tj1ASnXyP42I9GQ2LrL3TiBvkmffCNOCtmv+LlAKGeFQ8CgC17BYj/e2n3tlut
+	 DcG5t9E6vCmnk+1SnJKLMv8+inMA1OOtd9LOZBj9ZQvc/SEdIe5LIvLH4fXlJur/ceYqE
+	 UlTOk0unIOyIUiYoADk3ph1UD2eK6FFej3bp9QptsweA9xi6qedv257z+A1NEyav1pJcT
+	 vg0dFVSCpmN/qQLPpZgaU6QKz1MbZ+0C2PtSjjlQ5s1U7mrCnDFvRgRlF5/pnTI1O1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392512;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=67PGGLyOpOS6UFhkYNNM3McLr2NIudz936m7NSXQJ5c=;
-	b=oQ/My93EPDiqrrpy5X6gv+jjqtrNWrewuDhIx+mWGzxQKAQg/85+IH5PKkyZiviJfQXK
-	 1hkpVp8KIpSgX8zM52Vi/HjNW89WseckO1KieViNtWM82zXD+gCtRegnrt9jd1HPWRG5l
-	 /Ue//RoD0EuuO1HRdJDB7lsm2xa7wQPf93kKd7BnO09zFcfA/r80p1RzX+yry4Z0kgNSd
-	 8DeJVEwBIhxP7jkq36vR9rpoiBBCWtnaxNU0T87SXQKDu97Z3DIDOgO9MxbM+9BLZso/x
-	 dSV7YBdCJGMZBlEJc5dBIqq0wlZFH+2ak4NWbgbS7dzb2KqSj2faIXEHfsuhi7Echmw==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bC5gwpwNvQg9ViWqDkvRY1XDroADrhRgw7nrB/pJFCk=;
+	b=0Lwq3HJMQXQ2cDrLem09DiALY/cB4sgYIv9JrZzoXSrqiTgec7VnlxRiXH5SPpnfoMf9
+	 NZPAuAEtYTaGMtT2kWRMCiLrRB1nlUOPSC7H3tf0+Gny6WBlGOtl9vPcE4wBdjO/bZ11+
+	 Hfy2csSBd9W+MuqnoOwnTPGp8rZGz1TunKjITvPZEm/HxDRwba6zl3yZO54sTIqTb+7y7
+	 eKgvEe6FK2kWXlg9OG4DMnbqM1ommy1EJKoL0mKmbOjtLlODR+GTsGn19JfFSgA2C09q8
+	 MiBsaQ2lzQsMtLLOY/jUOoBXlvhw7T4b1b7dUQlnBr6U/9bvJJ2ET1UIvZIP72H0qvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IvW52V87;
-	arc=none smtp.remote-ip=91.218.175.122
-Received: from mta0.migadu.com (out-122.mta0.migadu.com [91.218.175.122])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eMZmR4Lw;
+	arc=none smtp.remote-ip=95.215.58.13
+Received: from mta1.migadu.com (out-13.mta1.migadu.com [95.215.58.13])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E2F606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:41:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E2F606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F56606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F56606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IvW52V87
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eMZmR4Lw
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=w37WSEERpn244R9Eox7Vlu72J7d1XF8yulKd6lb3hhg=;
+DKIM-Signature: a=rsa-sha256; bh=aeADke9e9CTZJ2a8SuvdeLU1DoL/gntgutilW27SQFc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797392500; v=1; x=1797997300;
- b=IvW52V87wfddx8KFyswYz/yUbhN38rRl5W2CkJ4sNIw1cKWRiCqoFp64Dxc7aPQ5/c6GseFQ
- Kwlw9PMcbOTXvD7gRP2q3YVBjvVU/e5WlASnERYLGkx/MRNR1Nd95/EYEaJOmm9ME1WUXM25lAZ
- 98LZlOx7tMvaZ5eBVhCmaHbg=
+ t=1797392510; v=1; x=1797997310;
+ b=eMZmR4LwsjP3qvZEw3P8wz+TZT9W78+AgkPewZbp69MC75slb/r/6E9EJ2hJ2AINGSTX2kWY
+ Nv2pH9M9/hKIJ6Z3My+GHF0kZ4PrUAAVb/nRZtv4MfLPeJggcC+C6NDAnVw/vF7K+nj06s/jyD6
+ Dsc0p01nvDoVQls96QB3FeJQ=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5178c0dc09d81b31;
-	Wed, 16 Dec 2026 03:41:40 +0000
-X-Mizu-Trace-ID: 5178c0dc09d81b31
+Received: by smtp.migadu.com with ESMTPS id 5268f1babe4e1515;
+	Wed, 16 Dec 2026 03:41:49 +0000
+X-Mizu-Trace-ID: 5268f1babe4e1515
 X-Migadu-Flow: FLOW_OUT
 From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
 To: bpf@vger.kernel.org,
@@ -78,10 +79,12 @@ Cc: alexei.starovoitov@gmail.com,
 	linux-mm@kvack.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when mmap_lock is busy
-Date: Tue, 15 Dec 2026 19:41:22 -0800
-Message-ID: <20261216034126.786115-1-jp.kobryn@linux.dev>
+Subject: [PATCH bpf-next v2 1/4] uprobes/x86: Finish an unoptimization which failed half-way
+Date: Tue, 15 Dec 2026 19:41:23 -0800
+Message-ID: <20261216034126.786115-2-jp.kobryn@linux.dev>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216034126.786115-1-jp.kobryn@linux.dev>
+References: <20261216034126.786115-1-jp.kobryn@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,103 +96,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-register_for_each_vma() walks every mapping of the probed file while
-holding dup_mmap_sem for writing. As it visits each mapping it may sleep on
-the mmap_lock of the owning process. Meanwhile fork() takes dup_mmap_sem
-for reading. The semaphore keeps fork() from adding a child mapping after
-register_for_each_vma() has collected them. But one process with a busy
-mmap_lock can stall every fork() in the system.
+From: Alexei Starovoitov <ast@kernel.org>
 
-Remove the semaphore and let the two sides detect each other instead.
-register_for_each_vma() raises a per-file counter before it collects the
-mappings. dup_mmap() checks this counter under i_mmap_lock after inserting
-each child VMA, in case that VMA was added too late to be collected. On the
-fork side, a new flag "in_fork" is set on the child mm's uprobes_state.
-register_for_each_vma() checks the flag to identify when it has reached the
-child too early. In both cases the breakpoint installation/removal is
-queued on the child mm's uprobes_state for deferred fixup after the new mm
-has been fully set up and assigned to the child's task->mm.
+int3_update_unoptimize() restores optimized nop10 in three writes:
 
-On a VM with 8 CPUs, a uprobe was toggled 30 times on a file mapped by two
-processes. One kept its mmap_lock busy through repeated madvise()
-POPULATE_READ and DONTNEED calls on an 8GB mapping. The other called fork()
-and waitpid() in a loop and timed each fork() call. The data below shows
-the median of the slowest fork() during each toggle.
+  48 8d 64 24 80 e8 d0 d1 d2 d3    lea -0x80(%rsp),%rsp; call tramp
+  cc 8d 64 24 80 e8 d0 d1 d2 d3    1. trap new entries
+  cc 2e 0f 1f 84 e8 d0 d1 d2 d3    2. restore bytes 1..4
+  66 2e 0f 1f 84 e8 d0 d1 d2 d3    3. restore byte 0
 
-uprobe action  unpatched  patched
-enabling       204 ms     0.24 ms
-disabling      256 ms     0.29 ms
+uprobe_write() can fail with -ENOMEM, or with -EINTR when the task is being
+killed. When the 2nd write fails the result of the 1st one stays. Byte 0 is
+a breakpoint and it works. But the next set_orig_insn() doesn't find lea in
+byte 0, takes it for a plain breakpoint and restores one byte:
 
-With no uprobes, fork() latency stays within about 1% of the unpatched
-kernel. This was measured with one process running the fork() and waitpid()
-loop, and then with 8 processes each running the same loop concurrently,
-one per CPU (pinned). Since fork() now checks the counter for each file
-mapping it copies, both cases were repeated with each process mapping 1000
-more pages of the benchmark binary separately. The data below shows the
-median fork() latency.
+  66 8d 64 24 80 e8 d0 d1 d2 d3    lea -0x80(%rsp),%sp; call tramp
 
-forking processes  added file mappings  unpatched    patched
-1                  0                      20.9 us    21.0 us
-1                  1000                  133.3 us   133.9 us
-8                  0                      45.2 us    45.6 us
-8                  1000                 2199.2 us  2222.6 us
+Nothing recognizes these bytes anymore. The process keeps the call into
+uprobe trampoline, which can be unmapped already.
 
-With stress-ng --fork, the difference between the kernels is smaller than
-the observed variation between runs on the same kernel. The data below
-shows the median bogo ops/s.
+Teach is_optimized() to recognize the half-way state, and let the 1st write
+of int3_update_unoptimize() skip what is already done.
 
-forking processes  unpatched  patched
-1                  3438       3558
-8                  18648      18670
+The failure wasn't reproduced, but the state can be made by hand. Attach to
+nop10, call it to get it optimized, write 0xcc over byte 0, detach.
 
-This is a continuation of the series originally submitted by Alexei [0].
-Patches 1 and 2 are x86 fixes from v1 that patch 3 needs. Patch 3 is new
-and removes dup_mmap_sem. Patch 4 is the selftest from v1 with an
-additional subtest to cover inherited perf events.
+"uprobes: Replace dup_mmap_sem with per-file synchronization" needs this.
+There fork() removes the breakpoint from the child's mm. When fork() is
+killed in the middle register_for_each_vma() removes it for the second
+time.
 
-Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
-I can rebase onto another tree if preferred.
+Fixes: 554ba38456da ("uprobes/x86: Move optimized uprobe from nop5 to nop10")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+[ jp: updated the last paragraph for the new fork() path ]
+Signed-off-by: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
+---
+ arch/x86/kernel/uprobes.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Changes since v1:
-- v1 kept dup_mmap_sem and avoided sleeping under it. v2 removes it so
-  uprobes no longer excludes fork() (Lorenzo).
-- No trylock or retry loop on mmap_lock (mm feedback from Jann, Lorenzo).
-- The fix is now in uprobes instead of core mm (Lorenzo). dup_mmap() keeps
-  its signature. task->mm is set where it was before. What fork() still
-  does though is check the counter for each file VMA in dup_mmap(), queue a
-  fixup if needed, and flush the pending fixups after copy_mm().
-- Patches 1, 2, 5 and 6 of v1 are replaced by patch 3.
-- Patch 7 of v1 is no longer needed. Breakpoints in the child are handled
-  after task->mm is set.
-- Patch 8 of v1 is dropped. v1 needed it because busy processes were moved
-  to the end of the walk. v2 keeps the order, so it can be sent separately.
-- Patches 3 and 4 of v1 (now 1 and 2 in v2) have updated changelogs but no
-  code changes. Patch 4 of v1 (now 2 in v2) no longer says that all callers
-  handle the error since handler_chain() ignores it (BPF CI bot).
-
-[0] v1: https://lore.kernel.org/bpf/20261022015712.1297331-1-alexei.starovoitov@gmail.com/
-
-Alexei Starovoitov (3):
-  uprobes/x86: Finish an unoptimization which failed half-way
-  uprobes/x86: Don't WARN if an optimized probe can't be written
-  selftests/bpf: Test uprobes and fork() with busy mmap_lock
-
-JP Kobryn (CrowdStrike) (1):
-  uprobes: Replace dup_mmap_sem with per-file synchronization
-
- arch/x86/kernel/uprobes.c                     |  23 +-
- include/linux/uprobes.h                       |  32 +-
- kernel/events/uprobes.c                       | 154 ++++-
- kernel/fork.c                                 |  12 +-
- mm/mmap.c                                     |  12 +
- .../selftests/bpf/prog_tests/uprobe_busy_mm.c | 575 ++++++++++++++++++
- .../selftests/bpf/progs/uprobe_busy_mm.c      |  22 +
- 7 files changed, 797 insertions(+), 33 deletions(-)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
- create mode 100644 tools/testing/selftests/bpf/progs/uprobe_busy_mm.c
-
-
-base-commit: d4c2f1852c7e4fac2c291eb804715c485a54ac01
+diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+index fc07bcd0f462..b219e48734e5 100644
+--- a/arch/x86/kernel/uprobes.c
++++ b/arch/x86/kernel/uprobes.c
+@@ -896,6 +896,9 @@ static int verify_insn(struct page *page, unsigned long vaddr, uprobe_opcode_t *
+ 	case EXPECT_OPTIMIZED:
+ 		if (is_opt_insns(&old_opcode[0]))
+ 			return 1;
++		/* An earlier attempt got this far and failed, nothing to write. */
++		if (is_swbp_opt_insns(&old_opcode[0]))
++			return 0;
+ 		break;
+ 	case EXPECT_SWBP_OPTIMIZED:
+ 		if (is_swbp_opt_insns(&old_opcode[0]))
+@@ -1109,6 +1112,17 @@ static bool __is_optimized(struct mm_struct *mm, uprobe_opcode_t *insn, unsigned
+ 		s32 raddr;
+ 	} *call = (struct __arch_relative_insn *)(insn + LEA_INSN_SIZE);
+ 
++	/*
++	 * INT3 followed by the rest of the optimized instructions is what is
++	 * left if int3_update_optimize() or int3_update_unoptimize() failed
++	 * half-way. It works as a breakpoint, but to restore the original
++	 * instruction it has to be unoptimized like a completely optimized one.
++	 * The same has to be done if a debugger has put its INT3 on top of an
++	 * optimized uprobe. The trampoline can be gone already, so do not look
++	 * at the target of the call.
++	 */
++	if (is_swbp_opt_insns(insn))
++		return true;
+ 	if (!is_opt_insns(insn))
+ 		return false;
+ 	return __in_uprobe_trampoline(mm, vaddr + OPT_INSN_SIZE + call->raddr);
 -- 
 2.56.1
 
