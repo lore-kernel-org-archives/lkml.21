@@ -1,71 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797433779;
-	b=M49t66FuZJL5L4+9JxV3artXb5sY2tBVXBGBTlVLHMmtScpND9uoj+0ImBcwHcJ8LImu
-	 4h8H47IE3nRSOsCpyeTvF022S6jeDc3U6Wk7rqw/kFOfCS5mMgRnEuDK/TCte3WMF6xmm
-	 BrsoqXQA4xCZVEbceHXCeAo2fUgEiu63vCIwbfaNn7Q8tj73Vy6TJB25x6KeU5t1ZtXUg
-	 BqtIz11N9pLwuQ/iw+B233tB3FU4DMuBYRlTBlERgDwPTEri7bU6ud4LhucfJbimOlap0
-	 I9tTNU3Vw/q/y15SBb5SNJW0mTLlXFGuaqO5bCOrAZ9KHCtf2fQVB/+trQnkdk72r5g==
+	b=Z/+u/vpua32oQIkIaPPxtaPGjXAAh7rlXKrKb0MPehSKKyjt4PlOJgzB67JqF/4zZD8K
+	 lcJiLmJCnkw5UkYzWBFUuURtaM3o0wKkzUi7Qa1k6zSXcl5H08Ct4mRANxwrSG2syxFL1
+	 eRYwDF4XLpqzYM8Gcgs7ZWqchi9aMTcHdmarnqETFa/OmxnAIgTYeSjkJ4TKPtY6ZW4Vj
+	 NDjOuUVgsDSm20zzLv03bk7bO0MNyRrpqQZsceHbFmsaTP76ioPOghyaMzOe9ClmBjFc6
+	 s64kLFNJ26gpr4z+QcjFY+pYUF19s3RGoAe388jQek+hUiM5Fo4QR3Z/39TmiTO4BGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797433779;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=9bqJupmuQTASs8Sa6dY9627Q4Yoyu43eV7jM6IoGOPk=;
-	b=l+997RRermWeVZpk7YxOHOXm654sJo9KXGMEdMlBQHBQySxrz/8lj2GVjRKW16ejWrKp
-	 DxwQvZcyh8auxbdhH85ns7AtLxv3zY9Su02yRciv8Pbq1rd2qdXTyD5nKd5oWBKiWT2xN
-	 NzE7pTWpMsxsRCof8zj0GFelsVqbsQDxIM8pLTZQX3ny8IbCGoa9hid6brwf+yC7ww46f
-	 0A+8WWb32T5aqBgOsPNpAC4jE5QN1XHV+VqEQ76tJEFfzs4PthXRPQeiAcc3BL1mCUyGg
-	 RlPFwgiyWjYzLXfeuyRx6BhDQpJiRibyu2E2M1bme1k9N/+s6F+z/wXE0MlwKTXlR7g==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=xDlRh7yP6u6A1FDAgtOjci51A9aZFuZ7PQzIcUAPCm0=;
+	b=MIjjltEvkMr5H3bKn6Z/mpi+4qWOGa9Xw/NdzpVRBUFWri2XbT2yVG2WXrU1hnDmoAL7
+	 B+NhyqKiIlNnnhQ8ADe0/x8ikpO9tgveoimpoPfZi8pCGukhfYG2DmSiwqbstarglDgzG
+	 u0WAfhrLSwZuqEGJN84QoyyRlmFb7hqW2HXiIKytedhw9RZuC8QFsYe+2OtGFzxbup4ig
+	 XHN160Qv36/i2OeKAPGcJAqIX5IzVlSY190w/0HbJYdkjNKuCtwYs5HD3cnY7cwURg/hH
+	 YPI7WXuZ45YFM/DS7OAlhWJbhleEFe2glAqCnQ/UM8OLsAT/9Nb4g3jtcVq+C8+zgKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U6Svcfw4;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QDlNW94q;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 826F0606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 826F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90EB8606A320;
+	Wed, 16 Dec 2026 15:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90EB8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U6Svcfw4
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id F19764E419E4;
-	Wed, 16 Dec 2026 15:09:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C3D7D60887;
-	Wed, 16 Dec 2026 15:09:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AA936103C1F43;
-	Wed, 16 Dec 2026 16:09:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797433776; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=9bqJupmuQTASs8Sa6dY9627Q4Yoyu43eV7jM6IoGOPk=;
-	b=U6Svcfw4HjWKQZnN682BdTk2Nnq+7adAvP10ZsjCUebKBeDZSvcAj13Oke0y7UZ8ukouK3
-	IyCJlLW6YcQ1BSVa7jlLUVC5KljGxiED//xwI09E7om5c6bXXOPIhH+8HJRbw3rzzvACNW
-	rH2EU3GXWIAuqBYuBR5oGNhAOgdX4OyxSxaPU2qBBYM7tZ7OqDLI33pt8FQ5AliOY7HmUY
-	GxlKfbPJLDQtCIC2F+d/V3zNDp1r4sSChKrirCL0bfME/urjZ9NJcb94L0KyWvPxhvcwVy
-	UfJh0KrdjisAhiMz3k7CZshNuH9MkaiWsyjcZeyscYQIQ+6f1H2CG7q6krLaPA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Teng Wu <gigadevice2025@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  Tudor Ambarus <tudor.ambarus@linaro.org>,
-  teng.wu@gigadevice.com
-Subject: Re: [PATCH 3/3] mtd: spinand: gigadevice: place GD5F1GM9 entries
- before GD5F1GM7
-In-Reply-To: <ayD9v6FulR6A3dXo@gigadevice> (Teng Wu's message of "Tue, 15 Dec
-	2026 16:43:43 +0800")
-References: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
-	<ayD9v6FulR6A3dXo@gigadevice>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 16:09:32 +0100
-Message-ID: <87o6al8doz.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QDlNW94q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797433778; x=1828969778;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=3VHXCp7Cp8Rzy4kc7e72DbxYL7R0641ogiDarvHQEsI=;
+  b=QDlNW94qC6ZoSmEY7X+akpT76XtwGEQ8EbB8nhsO9ROjCZvGU6qlybN2
+   UELSggx8EPhgVgbX8i+fijR7qpumYfCPkg1l2tYUCGeb/0Z2c3QBkXvno
+   AW7+D9uMGX0flwplPdisaX1S4aslFs1osRrWYd2TmOcUhiV6yvq7hX4xK
+   Wl4OWLXjp0j9ke85gpPM0o4HA7qZxWbmHb2lA3UPwFfehj/dvWeJzgR+b
+   ViGKMbeiXA0z7aGOZtw0wUeTQwZdEkINYm/HKje26r3EXLmnt0WXaXnAZ
+   GyxCOx7/fOUysc7Fer/5RbgKN8VFuUdjeerxue9aDUz4IdJw6z/GeFf5V
+   Q==;
+X-CSE-ConnectionGUID: 0kgwIdcATCSfCUdj4c6nOA==
+X-CSE-MsgGUID: cGDNJTelSmK7xeLiMGndWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="155046"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="155046"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:09:37 -0800
+X-CSE-ConnectionGUID: oR5Ne6VfQo6+9t5As3LLbg==
+X-CSE-MsgGUID: a5I4LkjNRCCQ/L5VUnU5pg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17427689"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:09:35 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ Slava Birin <slavabirin1@yandex.ru>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Anton Khirnov <anton@khirnov.net>
+In-Reply-To: <20261212-asus-wmi-fn-f-profile-v1-1-59460d9fc2c3@yandex.ru>
+References: <20261212-asus-wmi-fn-f-profile-v1-1-59460d9fc2c3@yandex.ru>
+Subject: Re: [PATCH] platform/asus: asus-wmi: Cycle platform profile on
+ Fn+F (0x9d)
+Message-Id: <179743377098.10648.5974770234516103790.b4-ty@b4>
+Date: Wed, 16 Dec 2026 17:09:30 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,25 +82,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Hi Teng,
+On Sat, 12 Dec 2026 00:19:32 +0100, Slava Birin wrote:
 
-On 15/12/2026 at 16:43:43 +08, Teng Wu <gigadevice2025@gmail.com> wrote:
+> On the ASUS Vivobook 15 M1502YA, the Fn+F fan/performance hotkey emits
+> WMI event code 0x9d. Commit 3c75dc44ad11 ("platform/x86: asus-wmi: map
+> more keys on ExpertBook B9") mapped 0x9d to KEY_FN_F, so pressing it
+> only reports a key event without changing the platform profile.
+> 
+> Call platform_profile_cycle() on 0x9d when the system uses
+> ASUS_WMI_DEVID_THROTTLE_THERMAL_POLICY_VIVO, matching how asus-wmi
+> already intercepts 0x99 (KEY_PHONE) and 0xae (KEY_FN_F5; see
+> commit 601eb4c8e150 ("platform/x86: asus-wmi: Modify behaviour of Fn+F5
+> fan key")). Systems without Vivo thermal policy keep reporting
+> KEY_FN_F.
+> 
+> [...]
 
-> GD5F1GM7 uses a 1-byte device ID (0x91 / 0x81), whereas GD5F1GM9 uses a
-> 2-byte device ID sharing the same first byte (0x91 0x01 / 0x81 0x01).
-> Because spinand_match_and_init() matches table entries in order using
-> each entry's devid length, GD5F1GM7 shadowed GD5F1GM9 and prevented
-> continuous read from being enabled.
->
-> Move GD5F1GM9UExxG and GD5F1GM9RExxG before GD5F1GM7UExxG so the longer
-> 2-byte IDs are matched first.
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-Can you please add a comment to the table specifying this? Just a one
-liner indicating why the order matters.
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Thanks,
-Miqu=C3=A8l
+The list of commits applied:
+[1/1] platform/asus: asus-wmi: Cycle platform profile on Fn+F (0x9d)
+      commit: 14d4d49ed486d30fc4f54c22d04ec50f249d58e8
+
+--
+ i.
+
