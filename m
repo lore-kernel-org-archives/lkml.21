@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408115;
-	b=LQXgBam9IuAppsQ5SB6SXE/xBV8FF/6rp55gcom07FHa6KAj4QL8Hwruh+TmH6N7KO2C
-	 MEDF7nT/0lg9zAa04twX8hW2k4H+l54cXm2AdiaKofHrBxprkRmVp4PB4SFuFqNLiE6jf
-	 hdIyngxFt0Gq64cQMm+nU+MjUosVJiwOvTHdhpTGYYyHh7VRqlpSSog6tbptwIeLv8YFe
-	 Eguq3viXRL0xqwu/ju42To4hji8oQPa1/OR7NOF/Nzz2DfjMF2gt26a/5t8a+xD256Gzn
-	 tF9gF8Gb911Nz3VgZNTzH+6+a+Urvvh4pAxQFI8OznkCjpVe4oyk+lKi3iIOoJVz6Hg==
+	t=1797408141;
+	b=kQ8NO1ran+3SVxRW/V4ILSoKXiSSEqEU9U5nil2qNt/mPThiUCmNWXCYyLwVhQ2cHLKf
+	 uol5OKrAJ5LZNnFKboIXYW/5VdSqE0gAqo3QLAIymWnNOZJF7oYZdbuXVukT/TPkoXpF0
+	 DEHLeeHJ8GqJ2Ft7bvVYbezHlVYTXd/Wy+y+lDJuFnvfA+6gCL0x1fuiB544OA2hU27c9
+	 QAHPMdzAsXyFDZzF8+OvNsXzu2+HHzacqOxiQDn5vkmZ0GFSLOG76cAAewuNgK8PQh3Jo
+	 96q8jH7vlkoXHqOl183TVpV7Xos/Vn8yI+xM8HHfO1tUWsZIIlUK48oSw0cHBbtt5Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408141;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=J5+Xlt+dnQBMqtQ0e5H7GGGBxQDdb/byg9rbBQG1q/M=;
-	b=Lszk/YShjqzy1ptpcCOgRwGhHeaDCl+enn//7tMEcnTvwcF8cR74TyuH2EMwkb8KvoBb
-	 c++W4rl5NeEr6OBZP3Nqtu3Wl0TY8BCv/E7Ymd7J2WNkJ9weD9m6PhDNHLmXDxtdvIoq0
-	 Qe4Ue8m+C5KRqU3712ZY6NT3sAG0v7sswffFcmEtxk0FEvq3J/b3Ovs+Q3jg5wirDE/2s
-	 j6UnLk3/eVG0ww3HwYlY5eZy3qVgm1mycCPwMHBZYxsZnMSdsra0YoMM/ZlPkU2RrKtkP
-	 5gfvsPn9aiOUv0pJFOGP5OYj5QcCDgdGX3o76b/AP4NnmZbFplA9dFPRHiNVh0rhj8g==
+	bh=2d8SdPIHyv6ulLn+zf3zPOZtLSlEHQZ41uCHgEQh7Go=;
+	b=OgQp+Gy5COyzdWH3QBfl6ZSE2g0aK9Cm8qxJR4aLoznSnteHLK9DJPBnwRTV8z+XfCZ2
+	 iIR9npwV0nVFuDtt/kipLZPaztvKgiPjPDTWhyK9DgL01Iaev7eSB5aYL7A6CIC2AoMmc
+	 GTJcedkConNDsC+29FHeu1Rwt9VZNdKpYZHpOFl4WxvEMlTn3QSDfKjYWoqxlpgKXsRcN
+	 lvwLJ3ZIQmBl9ydiEgN42kC7tu727Oay0eD2/8FFIifp7M8MWSjmt30sRniEpQRKbbUO3
+	 r5xFx9BzjhHSp+hhsFSDSpAexB+ql3E3uxhalK11RG9RDp4kJUnFFk/Wh6rHdDWOLsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y67WXLB0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN5RFXG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431EC606A31D;
-	Wed, 16 Dec 2026 08:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90AF606A31D;
+	Wed, 16 Dec 2026 08:02:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y67WXLB0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32D31F01568;
-	Wed, 16 Dec 2026 08:01:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN5RFXG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83AFF1F01562;
+	Wed, 16 Dec 2026 08:02:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408115;
-	bh=J5+Xlt+dnQBMqtQ0e5H7GGGBxQDdb/byg9rbBQG1q/M=;
+	s=k20260515; t=1797408140;
+	bh=2d8SdPIHyv6ulLn+zf3zPOZtLSlEHQZ41uCHgEQh7Go=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Y67WXLB0JFvUI7MRpl/imLajaAq2nu1A6cE9xxTTZAPDjIacDf6+s+Yz5GFjjua31
-	 ypoUVBqgILZNNqs7sVaANgiVntahcyMXdlD9koSYUD9wDsYv6eYubzqmX5tWhlCKEc
-	 Da8B0MSZUoUf2mSney2zHI59blnmpluDLrnhz47UkAMVyEDVvIGKzMUd6r9M96wCCP
-	 9c2tok8x2T8JWH8nVi4toIvzY7UA0mPBEtq4tUC1LKm4hoqmmM44c8FHIycpIZiZyF
-	 1Wsirkygf6idgtaZV3FaxoMXLcpTlWlx1O1k4M9+2GnbOJg8srP/iG4hfWndCx8ZoQ
-	 4TeOac8fgSJeA==
-Message-ID: <34d91dae-214f-4937-baac-c64d2ad766cf@kernel.org>
-Date: Wed, 16 Dec 2026 09:01:49 +0100
+	b=HpN5RFXGza13ml89xXvajwp92wAv+pLCVFjFsmiqauXLdbfBB4Vs8v7El/JaC25rE
+	 o/gf/s3GGnIDxj6Y3SSIz7h0rQ/qDZNOLg9qqejZ3HAxf9PZA4Ltsa5JQLFRFccUqI
+	 aeZJoIraT6RRwHqczNn4wghgfIQ4SWpt2zk08fBcuIYCdnTIN4+LmwG4owKH4hDuAK
+	 I4aJXx9KJDD0s0RxP4HLquVM8rPtMc6dS1bOSKdvYpMDLA0jvhKO1ETaIhLe7biaGe
+	 9Xh4IHEsi9R+qHCuNHKC/UHqkzPYnytqwyuP52YVGaSdOVZ8ss4h32MKdLnngLs9x3
+	 cU08ndjcS4frg==
+Message-ID: <6334389b-225e-4346-9375-1c273831c3b8@kernel.org>
+Date: Wed, 16 Dec 2026 09:02:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/7] arm64: dts: qcom: monaco: Move pinctrl states into
- monaco-embedded.dtsi
+Subject: Re: [PATCH 5/7] arm64: dts: qcom: monaco: Move platform resources
+ into monaco-embedded.dtsi
 To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
  Bjorn Andersson <andersson@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -62,7 +62,7 @@ To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
 References: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
- <20261216-monaco-gearvm-dts-v1-4-39a5230075c0@oss.qualcomm.com>
+ <20261216-monaco-gearvm-dts-v1-5-39a5230075c0@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -108,34 +108,26 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261216-monaco-gearvm-dts-v1-4-39a5230075c0@oss.qualcomm.com>
+In-Reply-To: <20261216-monaco-gearvm-dts-v1-5-39a5230075c0@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 16/12/2026 08:49, Ninad Naik wrote:
 > monaco.dtsi is going to be the base device tree shared by both Monaco
-> variants. Move the pinctrl states into monaco-embedded.dtsi, as only the
-> Embedded variant uses them.
-
-Why? Explain reasons behind.
-
-> 
-> No functional change.
+> variants. Platform resources such as clocks, regulators, interconnects,
+> pinctrls and PHYs are managed by the operating system only on the
+> Embedded variant, so move them into monaco-embedded.dtsi.
 > 
 > Co-developed-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 > Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 > Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
 > ---
->  arch/arm64/boot/dts/qcom/monaco-embedded.dtsi | 990 ++++++++++++++++++++++++++
->  arch/arm64/boot/dts/qcom/monaco.dtsi          | 986 -------------------------
->  2 files changed, 990 insertions(+), 986 deletions(-)
+>  arch/arm64/boot/dts/qcom/monaco-embedded.dtsi | 2458 +++++++++++++++++++++++++
+>  arch/arm64/boot/dts/qcom/monaco.dtsi          | 2208 +---------------------
+>  2 files changed, 2461 insertions(+), 2205 deletions(-)
+> 
 
-
-So you previous commit was complete no-op. Don't do such commits. The
-point is not to create as much as empty commits (non-functional) as
-possible.
-
-Use proper format patch arguments to detect the rename.
+Srsly, what is happening here!?!?
 
 Best regards,
 Krzysztof
