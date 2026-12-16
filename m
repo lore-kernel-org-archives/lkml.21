@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439057;
-	b=eL72bshxLUCxWUjUaSWwS2mazFiI86UvjSbA4AMJcNTXNk2Jxy3yvoQ1eK0MXBdsh4Wr
-	 iRZyZVE0fRdBnvXq7pBRgqFkLD/Y08zBlNre/XXgVk2rsaIjTXLm+cPQ03FfhW924+I2f
-	 fQeyf9hXV7XJ/fS+Oe/Y50b/ov3ykKBnVNKHpWxYFWVVxovrASx5l4ufTmOl30uw90pY2
-	 hZ5c9Mf+Hi9Zh5ZPzTbdPIYL84TkFuZqgWZz+Ny9Rouo5HB8Wv0H2s186u6Ukwg78Wbrh
-	 sUQEyoWjNWcQjydHMdy91d7gFzqTWzxOx/uKitIyi4a9DCY5nyMnaQiuTu8FXTtpiRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439057;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=y6yHgZZ8gZUAjSZ3dGBtOKcnNjyMVuUHJi+DTZ1NjDk=;
-	b=eaLX4Ji/zu5XKVhQcpts+nuvfVE7J8KCvDF+RQgq7aIyFSUaEFRwcrKwBAm4Kt3Jyclx
-	 SAOOSHN4iw/dy61fn8xSZnjOux76quzWBgc9TGzh1WxZumIKz3NXPLK0uggumTQhjN4lR
-	 ND9EqcAN3eh5kSOMNsdZK3vvihSnouTBUBLV9Uv43bc9ZOKwF7UrLjNn/Riescqu7lDoh
-	 HlPiStF4AFDbPZ2rMah/lJ5LBVy9iSmnxGC20mQtUji7fkofZSDyIgAFRva8URIiwnnrh
-	 r2ZXlCX4LgSvXUk2Hpk9RKNre1dWaMDtC7MfV5rqbUeVOyPjx5E3l/3hg9WimeUwn/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797439071;
+	b=V/a1m+pr9t4oL8Ka4tLlHSnJDkdhUPYK2pXrNOatKMUrfum7824Wkby9i8CQ9KkYmW2A
+	 UZmOI0v43GyKqh9N8emZkdEdpdmaYMEwb6SZpWuIKfX+cKsQF7GfA3/8XOBnX7m2plG56
+	 qjavEegtl/e+uGlnEcgjjaAxp3t4/8p+EjlS1q/5E6waJ5iWSldrytBGc6wk/XeBQdlLA
+	 /+Ys7q/NozNZOw2JVNoMyAP9rwUVfPbarE3EVviHOqNcB6Z/LCq7l+0Y9SFZN59yUpm7b
+	 q1eqbemB/zhnpZGUXbiGcR7lYHXtu/GZNUlGlJM2JT/PU6GNa0kLniaNhRnos1ND1RA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4d/EWILnKjX1PRN3sC3nfTYfu7yTaTLhbqBZqJEvgXU=;
+	b=sz6LWgVU3p+WzkRNkdx7oKqqM9Np2poJjlGKaaSRpQKFEzJ9tnlPu5hZJzFkGYu0qk9C
+	 F8L+i9wCsYiPt7P3rEzOm4/GwJuo9/CHasbXrX/ZLWc7YNozKco24efKuNyskKq74TGbg
+	 s2MQjHvBjK5IzdpnSNNKyYdnCcpkGsw9PRcYF6hpctHQCqD4Sl50e/a17gKL9/5oaVHcQ
+	 3gBUHlQoZnC5q7Q87bEtigVDP6ibBVpkuSTv85FLReUay92F8bVQbldftcDVAu6a5SgJt
+	 Be3MjHzwPN4KPXgHu9M4d1TLDKmJwEYinJwIif2YSep2nB1qTCaJWipbtMCUHrENvvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JeXhzd58;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E0A606A33D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:37:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E0A606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-86628f432easo62509a34.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:37:35 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38509606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38509606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JeXhzd58
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5604006459aso7190461cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:37:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797439070; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WiJm0tA3wqJADU9gfWt2kgW7GE0KOBNZkHLVefAG/0nK0R+O2Jzk0M+Sz81lTX5xMt
+         QjfyfQBXq2rsYPDF4QrGrh0asSiloo4Joj5eMnfkpOcmOKXuee4mWGJ71qhZfLzQAMei
+         HXAi2eC7mVnctgoS/JjK3zCp/KBcSrayqlkfshVTN3Dc6wEa+u6AQRgUQhnqIBdUgYyc
+         MwQDJQxq6wobvsVSEAFI1dSmMcqPnnYfhMookWxw/rqzPbOlCJeo5zEHPJwMY99KM2Yr
+         Jwua03Ck2a12Vq2d76JVkzPLDY9GxNN1iB2CqRctsv9X8Dned/t79t1fpwCmDeZ6Jdgd
+         QwBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4d/EWILnKjX1PRN3sC3nfTYfu7yTaTLhbqBZqJEvgXU=;
+        fh=ECikr4nfjQ6ZiDpPWgU6ZX53Y4fl3B569CvfNHvPjvc=;
+        b=D145eFnYmbYXRjd79yGjXu/pFuEw3G8gotUDzqJd5gwIWBd1WZjSz9BzCV1t1G2jkl
+         zeMWOtvd5Of98OMewWnSoNoCJppBzOTgrMru+OHA9Q90Cg4QzqwNb/7d/wW0meccWCCT
+         43nbBJvMQvR9O2AK0YJY906qmck4iu00nnKb7PxBQBiCmwEdCs7fwLyvxd5OWsP371cE
+         NfXJcieH4LeWVlhldp87EF7kNpAAlKbnqHckj1wyqukntvJf6Pb1ltwW39znLE+lL9QA
+         sgrZdsi4RyvXewk/Ou+Tx/KFi0y4x8f7O5jDe7T1RPlhZvo9Ym9kwJ4m8NsqfhynNXOW
+         QIeg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797439070; x=1798043870; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4d/EWILnKjX1PRN3sC3nfTYfu7yTaTLhbqBZqJEvgXU=;
+        b=JeXhzd58dMidR4VMZtdPgz3OoHx9+Pd/m2UZLrjxZd/u5PtpHBQLc+Bcji8tlMu7gn
+         7OEHZJYPkQ4rlmEDZYdZoruoKjJasM/SQJCsj/HaSZA49Lxo3dGujhvfYjJBwew6HEJk
+         1p5hrLrXEmLrOT2uddkaOzpAiDhVy+zSugQVtrYzH+E0iir3j74TWIGHMa8V8mOxMBoS
+         6qRQnavJollfB1jNKiX2AE8/dw2BGGeH0r9ivWuM7ubWakiQ513+la/j1Gv95vOCjt6A
+         ERMOTGT258e/r1USR9m+WqbOmbEoUpAIiBGPH8qFAxp0rO4DeTvuyEESWoQ8heJDICH/
+         Ebnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439055; x=1798043855;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1797439070; x=1798043870;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y6yHgZZ8gZUAjSZ3dGBtOKcnNjyMVuUHJi+DTZ1NjDk=;
-        b=HBVbwCul3gDYoKooPQP1wszf5oCK2l+bwDnkFhgLiZtya9Qrqw2f2mPbFHRgjG9Vb1
-         pipCOWSrs5YuoiE5DvaEAiRB0nyLkr4ca1L4YDuHHANgySFCdYRMnBlW2V+/oXsQU/gb
-         5edrn93K9CO0pIUf08INModeLwS+/Hc1VJEWy/yL/ZqPwEGrHWgA8eFHAC4vIC8iqNyD
-         DQYWjFIf+1S10yPPmG1NRZgBwd+plTpRsYtoilC8qCyLV0kM9+7anDC9qIRAx6AmsJOf
-         yGTFiK6wcz+17VD1BRqcbvJFgL8hcXQzUXhT4KIxdJXfoat0Hqy52YUTkysccBCyRPBf
-         eggA==
-X-Forwarded-Encrypted: i=1; AL+hErF5sJ83X7VJGGXehG0kW6LA/VW55MjyvANkg+dl8pO0/6I2s2d5ohZRYGwWLb5INGrrn+Hgf5eZcZ00W98=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqyDubwbuMGGRNnN0iYlWrCAXLVNCM+gpGR3AHi2lZoJPcyKRk
-	eY0gYmLfJjssoDhNqHntsD7PtJuqosUI6vmHjTxv1Jexfxu08/uDrWy4wcdnXCedTpyq8XllNtm
-	bVOjUwtkq+3jerZSVPRDKKXMT5OAnLRqmzwFtw/JjtvAVVF7U77kYhGwURDo=
+        bh=4d/EWILnKjX1PRN3sC3nfTYfu7yTaTLhbqBZqJEvgXU=;
+        b=fwpqnIj4nER6mB5mEbjjB8kCUhkedNGhmUZjd7vvFGw6W0pSFij3WbKv5URoZL+Gtr
+         ZksrMx8hTO5puZVwI/ja/dCqJWFX7a0GDA7QyPbPNy0ygmb1EHpG9WJNwGqm07Y2BcAw
+         bnIWQxVsBGCXoiQOjurexZ4A0v8CVYtO8XNRAOSjEiWhw66hZsp9vC4p2sBCzToGyEGt
+         ZN7DOzc5jVC3y4waJXlE2q95Is1lZpM+EO6DCcjg3VNHKIL1TMfw+dDNcRM1qlA2j+Mw
+         9q5E9hefypwrRqXNCFV5sYhltLgQuXas7BSokn7jC0Tc9SHKrYlbMiG+pskWQ0iz0t3O
+         uoWQ==
+X-Forwarded-Encrypted: i=1; AL+hErE8ZmW93hAn3fzV3DGB/3Dq2ai8CKNeYOMJilyhTUZDEYG6K0+r6QvNAKJjUngr/9Q8LYhJc4CD14ezgAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCnbfdm33fAzGnhghJzV6kDHp3yyDualGf21Plq72HbAHAKO45
+	lgQzDQ+sXbAvo6XjVw1EExhs1c54ckwWahfdLEkKnA3/a8AAN2CP1MnX0Pyz2QzbZOlRmv4RGvN
+	H2sp0NoTvvCy5a516NzllS90aSEn/UnQ=
+X-Gm-Gg: AZFdTZdKJJyrqv56jyHse7hl+1qRa9w6A6b5GM9HBlTOPiYXYRdX1LsnGEqI2SbNxiL
+	IGpxAlXU3Uh7ov64XRAU1bDTmbb2J1Q4Jsp1Epl1e0jdakubry/136jNz8qj3nUeuWBh02gHf3r
+	plqNx0kV8eLJz5jZdy+rdkXe1PP5WxREkQUrFB7+xh95xJJLNMOFKxJNKI6crv5VSlT3aF8sNfC
+	wc9jC/s1lgABVbmGj43WSrVDtnnIDpDjYKkT+yn3cuYajEBLeeRAW5xlRO8jgprrQTPYP32fG46
+	bNtFYB+1pd/NA6FR1FMTvMD62S0/9yIBJeRBsNVJRhkJPoTm5lUjjxyv9jl3d5PFYFowtj40YeC
+	3zb6Nu4fD8MgMEesi1xULvCAMC6tomtbaLjT1ff0fzQQMZ0yMoSRuWzN5B/ZVJ+0R1zrw0EdlTU
+	U=
+X-Received: by 2002:a05:622a:1790:b0:536:24e4:d8ab with SMTP id
+ d75a77b69052e-5603ff78c2cmr43660981cf.55.1797439070058; Wed, 16 Dec 2026
+ 08:37:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,146 +105,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:1381:b0:71d:d780:c58c with SMTP id
- 006d021491bc7-71ff8d4d833mr2242506eaf.85.1797439055178; Wed, 16 Dec 2026
- 08:37:35 -0800 (PST)
-Date: Wed, 16 Dec 2026 08:37:35 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b22be4f.7c3e3350.2473ef.0001.GAE@google.com>
-Subject: [syzbot] [ext4?] WARNING: proc registration bug in jbd2_journal_destroy
-From: syzbot <syzbot+e413bb4c3ce26b8a056d@syzkaller.appspotmail.com>
-To: cmm@us.ibm.com, jack@suse.cz, johann.lombardi@bull.net, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	m.kozlowski@tuxland.pl, sandeen@redhat.com, syzkaller-bugs@googlegroups.com, 
-	tytso@mit.edu
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com> <20261216-aries-audio-v2-14-1bfa21fab238@yahoo.com>
+In-Reply-To: <20261216-aries-audio-v2-14-1bfa21fab238@yahoo.com>
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+Date: Thu, 17 Dec 2026 01:37:39 +0900
+X-Gm-Features: Aa3M54oqCCX9ZDMnN48oGLN68iGc_UrtfykpGodCSevoWBvmFaQgs_0XPxIBUPI
+Message-ID: <CAKr_iV5+A9Fc5xWCJpmk+BOLvw5+-MxHDH_68xvZD-CTp2F9+w@mail.gmail.com>
+Subject: Re: [PATCH v2 14/14] ASoC: mediatek: Add MT6983 sound card
+To: venkat.yadlapati@yahoo.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+	Stephan Gerhold <stephan@gerhold.net>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+Hi Venkat,
 
-syzbot found the following issue on:
+On Thu, Dec 17, 2026 at 1:04=E2=80=AFAM Venkat Yadlapati via B4 Relay
+<devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+>
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>
+> Add a machine driver for MT6983 (Dimensity 9000) boards with speaker
+> amplifiers on the enhanced TDM output, which expect four 32 bit slots at
+> 48 kHz, and analog microphones on an MT6338 codec.
+>
+> The capture links are only added when the board describes the ADDA_IN_BE
+> link.
+>
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  sound/soc/mediatek/Kconfig               |  11 ++
+>  sound/soc/mediatek/mt8192/Makefile       |   1 +
+>  sound/soc/mediatek/mt8192/mt6983-sound.c | 227 +++++++++++++++++++++++++=
+++++++
+>  3 files changed, 239 insertions(+)
+>
+> diff --git a/sound/soc/mediatek/Kconfig b/sound/soc/mediatek/Kconfig
+> index b294f8548737..fb581aff669c 100644
+> --- a/sound/soc/mediatek/Kconfig
+> +++ b/sound/soc/mediatek/Kconfig
 
-HEAD commit:    d74658b96e25 Merge tag 'drm-fixes-2026-12-16' of https://g..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=123eb36d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
-dashboard link: https://syzkaller.appspot.com/bug?extid=e413bb4c3ce26b8a056d
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> +config SND_SOC_MT6983_SOUND
+> +       tristate "ASoC Audio driver for MT6983 boards with TDM speaker am=
+plifiers"
+> +       depends on SND_SOC_MT8192 && I2C
+> +       select SND_SOC_MT6338
+> +       select SND_SOC_TFA9865
+> +       help
+> +         This adds the ASoC machine driver for MediaTek MT6983 boards
+> +         with speaker amplifiers on the enhanced TDM output.
+> +         Select Y if you have such device.
+> +         If unsure select "N".
+> +
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Does the MT6983 sound hardware itself really depend on the MT6338 and TFA98=
+xx?
+These are external, board-specific components, and I don't think the
+MT6983 audio hardware block or driver inherently depends on either of them.
+I think the patches for each driver should be sent as separate series,
+and the MT6983 driver should not select SND_SOC_MT6338 and SND_SOC_TFA9865.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/049b289b85d5/disk-d74658b9.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/38530a82cec8/vmlinux-d74658b9.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/d64ef6d4916a/bzImage-d74658b9.xz
-
-The issue was bisected by AI to:
-
-commit 8e85fb3f305b24b79c6d9cb7a56d22b062335ad3
-Author: Johann Lombardi <johann.lombardi@bull.net>
-Date:   Tue Jan 29 04:58:27 2008 +0000
-
-    jbd2: jbd2 stats through procfs
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=92a73bde-20d6-4558-87fb-18d99b859c09
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e413bb4c3ce26b8a056d@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 8e85fb3f305b ("jbd2: jbd2 stats through procfs")
-
-(syz.6.3233,15711,1):ocfs2_check_volume:2397 ERROR: ocfs2 journal load failed! -12
-(syz.6.3233,15711,1):ocfs2_check_volume:2453 ERROR: status = -12
-(syz.6.3233,15711,1):ocfs2_mount_volume:1772 ERROR: status = -12
-------------[ cut here ]------------
-name 'info'
-WARNING: fs/proc/generic.c:742 at remove_proc_entry+0x35a/0x690 fs/proc/generic.c:742, CPU#1: syz.6.3233/15711
-Modules linked in:
-CPU: 1 UID: 0 PID: 15711 Comm: syz.6.3233 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-RIP: 0010:remove_proc_entry+0x35f/0x690 fs/proc/generic.c:742
-Code: ff e9 14 ff ff ff e8 b0 9f 47 ff eb 05 e8 a9 9f 47 ff 48 c7 c7 c0 4c 33 90 e8 0d 85 8d 09 48 8d 3d d6 0d 43 0f 48 8b 74 24 08 <67> 48 0f b9 3a 48 83 c4 20 5b 41 5c 41 5d 41 5e 41 5f 5d e9 b4 8a
-RSP: 0018:ffffc90003066f08 EFLAGS: 00010286
-
-RAX: 8000000000000000 RBX: ffff888052b0ddc0 RCX: ffffffff9beca901
-RDX: ffffc9001e777001 RSI: ffffffff8c48afa0 RDI: ffffffff91c4c410
-RBP: 0000000000000004 R08: 0000000000000003 R09: 0000000000000004
-R10: dffffc0000000000 R11: fffff5200060cdd0 R12: 0000000000000000
-R13: ffffffff8c48afa0 R14: ffff888052b0de70 R15: dffffc0000000000
-FS:  00007fe7e24966c0(0000) GS:ffff8881234eb000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000000110c2346c0 CR3: 000000005a455000 CR4: 0000000000350ef0
-Call Trace:
- <TASK>
- jbd2_stats_proc_exit fs/jbd2/journal.c:1249 [inline]
- jbd2_journal_destroy+0x651/0x7f0 fs/jbd2/journal.c:2216
- ocfs2_journal_shutdown+0x52e/0xb60 fs/ocfs2/journal.c:1126
- ocfs2_mount_volume fs/ocfs2/super.c:1794 [inline]
- ocfs2_fill_super+0x5bd5/0x6a40 fs/ocfs2/super.c:1084
- get_tree_bdev_flags+0x436/0x500 fs/super.c:1821
- vfs_get_tree+0x92/0x2a0 fs/super.c:1881
- fc_mount fs/namespace.c:1282 [inline]
- do_new_mount_fc fs/namespace.c:3941 [inline]
- do_new_mount+0x325/0xb00 fs/namespace.c:4017
- do_mount fs/namespace.c:4381 [inline]
- __do_sys_mount fs/namespace.c:4608 [inline]
- __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fe7e15aaf3a
-Code: 48 c7 c2 e8 ff ff ff f7 d8 64 89 02 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 49 89 ca b8 a5 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fe7e2495e58 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
-RAX: ffffffffffffffda RBX: 00007fe7e2495ee0 RCX: 00007fe7e15aaf3a
-RDX: 0000200000000c40 RSI: 0000200000000c80 RDI: 00007fe7e2495ea0
-RBP: 0000200000000c40 R08: 00007fe7e2495ee0 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000200000000c80
-R13: 00007fe7e2495ea0 R14: 0000000000004448 R15: 0000200000000cc0
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	ff                   	ljmp   (bad)
-   1:	e9 14 ff ff ff       	jmp    0xffffff1a
-   6:	e8 b0 9f 47 ff       	call   0xff479fbb
-   b:	eb 05                	jmp    0x12
-   d:	e8 a9 9f 47 ff       	call   0xff479fbb
-  12:	48 c7 c7 c0 4c 33 90 	mov    $0xffffffff90334cc0,%rdi
-  19:	e8 0d 85 8d 09       	call   0x98d852b
-  1e:	48 8d 3d d6 0d 43 0f 	lea    0xf430dd6(%rip),%rdi        # 0xf430dfb
-  25:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
-* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
-  2f:	48 83 c4 20          	add    $0x20,%rsp
-  33:	5b                   	pop    %rbx
-  34:	41 5c                	pop    %r12
-  36:	41 5d                	pop    %r13
-  38:	41 5e                	pop    %r14
-  3a:	41 5f                	pop    %r15
-  3c:	5d                   	pop    %rbp
-  3d:	e9                   	.byte 0xe9
-  3e:	b4 8a                	mov    $0x8a,%ah
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Best regard,
+Akari
