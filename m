@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797411795;
-	b=WdkmLnObsCXMxuSLWxFIv9gAKGzRyS9vc4/Io5sikmHllIPLuT5JPbU63j9PFCD8QeaT
-	 v8I+2cPWLtQI+KkYDp1zL3dkf6gw+UUK0/sQuBqZ/Xv/ZYoNpDA3tspljW/WT++5pyc/+
-	 2M9LWag6N6+C4vjcMMFUHoc4a5viE43FGp3X+/UbFjguC8FBZUI+iKfuoZWXsb7p9Xw9m
-	 B0TXbfGUs73VMMHIOf+/R+8/adLKNLyIn2rC68UeF104Syljd10FIoMRP58/364tk49Iz
-	 4C0wJEjC9VKWuxP3CRxTDvekQjezYmY6+JDT0uX/6rMSuhCbJ4/EoEOQEpalrua3dsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411795;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=;
-	b=G/viFmITCUpXCoqM7AGFTLD3u/Hc+EwGJwFCQK3fOp3vLMYN3gVF1o84qIZW9UF+72Qx
-	 9Mv1/Rh+iBel585fpUaVX+iEiaqg/G8oXD0DLmWmF5c2pBHtVFiaGWiU3Q2dhj3z5Bxbx
-	 3wJI0b9H0aH/WD9ETVAnvANFB7QNR5CNLOMRQtdJb+7NZQF9jY8u1dVkRHPDG9ixXG32k
-	 R3+I4YdXbfGvtzh1OPbomeneBVIjRj7UwQfqkTv+QDk4plYDDtXwzCSS1/5mIygOdXLqv
-	 h1vWiNVM97i5UJMNcd9zZrTFp6WMi8t0xeuXWF1PjXfuz6vDgK9eHd/TlmuEdYkMHIg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrGJoN6w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5BF606A6A7;
-	Wed, 16 Dec 2026 09:03:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrGJoN6w
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797411795;
-	b=ifcSYrUQwplXJoGaHo3eOF6FkHTcuYfqtmHgiqWJXrgM8rfFuv1PJtBWT71vTSLy6Jyc
-	 28F+m6lwM3tHWbExf5KulnXY+jEyO2RchW3bVnomkWBVH7wx/RJ63CSME5W8Vibcy5ZVB
-	 J+Tuf9GOSoT2nRKWBtaYz0YTiIS40nfYo/9KzSfnndoPjyyJqL/+cFS+CwW0Wn8ePjN3O
-	 he2jlxB14A3Gcd6bWYwHXXDUsKTldNhp8thETwHbrgHSXsAfCxjox/yyyqamUw2toLEY8
-	 o5YFNs9pF1tPLIEfuyZx51lPZCjRHx3iRSw9pFOGY80UO2RXN3GmNtDWDQZ4kJVXyvQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797411795;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=;
-	b=Kp2wTWQBSBvHzBtnumCQ/SJbOWFnBWMDa07pu4aBYVPJVC43+UWQn1igcx5tL02Q3s+V
-	 jRSedtk0TVtGp2kBVxjdpNDD14Xxcr3C9Yu+iR6loHjJTAINQWUchk7PIWDKH8eAUK3YE
-	 K+foE17W3wKIyGdnhZGyAJYQUay+T0S7kwhql4QVYFzkLeHVj5h9qsqR1qArjwPSoWvmb
-	 +JCjEV/Tg/f5jV3+D3j10yjdPDLSTR6kI45sn8XZDOWvO+vERvm+UDSz1JqjbFGkwN3vP
-	 KUy5wOKyaP8SPcmnWstzAevfjpYaS80ayUVW55vwUwxrfQzYSjXy6ML6X5NRg7Qz+Mg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797411799;
+	b=lHot6DNc4Ov8nEryp1JAkixgOle+ARPK+lIXTuA9+D7NuupcPfI5kP20t8cFXRS+j4j6
+	 kUWjJWc690s/qapr/UAiz96O9JmT40kShLpztY8QTAniT6Gq0oB/jrrauhwzK8oenWMpD
+	 +aXUTFvevO0vSDzeXw+AzbQqDEJq+DUPwEO9jBYMDFfYVZEEJi9xIk5/YZv2WMC5W12bc
+	 IotnaYelySoGZK3NsdAT48wFwp36r+CcOLt+6V87Jfus6RyyhU251+NEBw7QlklD6B8l1
+	 4djuKyoTq3BI6jkAzBOh+fB9rdulkbHhCchTMRANQlyJ5nxKWc9pTUmU6FTXY0+melA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411799;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=8EBPLgtEMb3JXFgvlK6JcBWsdJy7Vitb3M9EVZ9om+A=;
+	b=HY7SbvggGeLRS2tI7XWZGoQhG0PArP/F7a9BpD1tUs7DqigDmyrq8ty45Q5Uj+GozmzN
+	 2pL+bJnEKShN5ndHrpmN6R25CezzhxAuvtV/KNUn72t5ly874VDDbDUkAN/paWZiOvjLR
+	 RIJpM7Pp4wWgKqIl0gLmcDXuz0PMnZne9qLMUTet+1/RECwZ7W4RkTEapHjFW15iywo4V
+	 WvLJE3apxyi39O3K6EGuDRBmbdYmcRUbdNtl2X7A10oqnA/dyjmFvgqEOCT993S0AtlAw
+	 VixGuGEGkwN4Wso3l+cjAwjLSY5MoeVLbir00QvAZcH8p0ci1m/nTMNk0TK/B54MUtA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kRKu7sr4;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9E5F61F01566;
-	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411795;
-	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hrGJoN6w/UVmswCYkbJeCzFBEM0Z9WCHAxNN3VtLFOccqnl+nXN0l6JbZPY+iwULQ
-	 ZIJkd32qUNdgh8R8JTVRI0YHyoMYVhH+3rriJ980RsB0IxblsLUEOp1zkN2pqFlv/d
-	 dUTCfLwVAgyTTQJb0Q5uHBfChOREJjo1TZjtYrr3DOnP2BtZ7w7v1GAuhRbTvMtn6Y
-	 UJQTk/hObbYaxXHwNFcK+sbDQbo39usqqKPC3mHz4GZB5MrklirdENNfl64zhXluf+
-	 y8DY0MMmPHjXgoTFDLa3hDcR9teoaQLAKvexrfNPvh4NUADeATFdFV11FtX/xRUuD9
-	 KYAvKRpwrVV4A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 30264545D3;
-	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
-From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Date: Wed, 16 Dec 2026 10:03:08 +0100
-Subject: [PATCH net-next v7 3/4] wifi: ath11k: Connect to the QMI server
- belonging to the device owned by this driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC5E606A32D;
+	Wed, 16 Dec 2026 09:03:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC5E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kRKu7sr4
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=8EBPLgtEMb3JXFgvlK6JcBWsdJy7Vitb3M9EVZ9om+A=;
+	b=kRKu7sr4468P+4ebpXYyFfIjaRWtVda4wFLhiZAOge2UHJpHRaeRIL8eVSlv39ApD0RTSm1ph
+	kGDz1Q9C10w7103DrJjpUpaDZVhKbshj41IbNuBQTcFJCSo3AINvWC49UQXHoPSNc7+ZqjhpNNA
+	303bop+tKRaTb1D6qVr+OsM=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jq7FT5FMwznTbC;
+	Wed, 16 Dec 2026 17:01:33 +0800 (CST)
+Received: from dggpemr500002.china.huawei.com (unknown [7.185.36.170])
+	by mail.maildlp.com (Postfix) with ESMTPS id 818E24056C;
+	Wed, 16 Dec 2026 17:03:13 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr500002.china.huawei.com (7.185.36.170) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 17:03:13 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 17:03:12 +0800
+Message-ID: <66cdc939-83bf-4429-a79f-367be7115396@huawei.com>
+Date: Wed, 16 Dec 2026 17:03:11 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,154 +66,234 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-qrtr-multi-ep-v7-3-b7634376bfe6@oss.qualcomm.com>
-References: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
-In-Reply-To: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- Jeff Johnson <jjohnson@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
- Eric Dumazet <edumazet@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
- ath11k@lists.infradead.org, ath12k@lists.infradead.org, 
- Bjorn Andersson <andersson@kernel.org>, 
- Chris Lew <christopher.lew@oss.qualcomm.com>, 
- Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, 
- Raj Kumar Bhagat <raj.bhagat@oss.qualcomm.com>, 
- Juha-Matti Tilli <juha-matti.tilli@iki.fi>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4200;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=8jdd/IxbkpdXzxb0pbbCtVyl0Xl30Xp8Q0D9LtdyvhY=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrIlPOzUYMfmQTHUpL6SFhhq1E7vpWj8nq+q65d
- dW/OseHC9eJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayJTzgAKCRBVnxHm/pHO
- 9f98CACgQNoAqe/p62kDGmxzRIC1Tg+ChJY1IjgW/WVlme1LeEWmoZoy1enuhfuXU766jpAeJH6
- Dr2KEF63Hp0FxFLrFrMvr4jGSO2C5aDpb22YSJyTWwwzkWQ8hF0TiDMavMt3+/CBpnav5kudgs2
- Bdnp7iT1NDAva4h7V0n1n5axMFth4Xr/cVP8RVGgIEPyMSCFijDLxOMn+k9nRcJNeY/qYm6oBLr
- 5EMVhrHzfxWm28/+587Bg4NspoFD3MSZqUxuSQBRaWhosDS8bgI/hByIXXEmsavw2FKbtkM9kD5
- C9caOn3HsSDQ+OI9NxSiASKxApK/3iA6GGxtaqJYjLr211Yh
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for
- manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
-X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reply-To: manivannan.sadhasivam@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] ubifs: cancel write-buffer timers before stopping
+ background thread
+To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>
+CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <8cc7ddeb-806c-4f05-b9fe-944bf76ac8dc@huawei.com>
+ <20261216073110.406894-1-zihengw03@163.com>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <20261216073110.406894-1-zihengw03@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-When two identical ath11k PCIe devices are connected to the same host, both
-advertise the WLFW service with the same service and instance id. The QMI
-lookup reports both servers to each device, so a device may connect to the
-firmware running on the other device.
 
-But now, QRTR provides each MHI endpoint a unique node id which is
-different from the node id announced by the device. So use the same id to
-pick the correct server. Add a get_qrtr_node_id() HIF callback that returns
-the node id derived from the MHI controller index and zero for transports
-that do not assign one. In the new_server callback, reject any service
-whose node id does not match. A node id of zero disables the check, so
-transports that do not assign one keep their current behavior.
+在 2026/12/16 15:31, Ziheng Wei 写道:
+> During an authenticated read/write recovery mount or remount,
+> mount_ubifs() and ubifs_remount_rw() call ubifs_recover_size(c, false)
+> after ubifs_rcvry_gc_commit(). Writing updated inode nodes to the journal
+> arms the BASEHD write-buffer hrtimer, whose callback wakes c->bgt.
+> 
+> If ubifs_recover_size() fails on a subsequent inode, or if
+> ubifs_fill_super() later fails (for example, in ubifs_iget(UBIFS_ROOT_INO))
+> and falls through to ubifs_umount(), the cleanup paths currently free
+> orphans, journal state, and LPT structures (which bud_wbuf_callback()
+> updates via c->bgt) before stopping c->bgt, and free c->jheads in
+> free_wbufs() without canceling armed write-buffer timers.
+> 
+> Extract ubifs_cancel_wbuf_timers() from ubifs_bg_wbufs_sync()'s
+> out_timers path and call it before stopping c->bgt at mount_ubifs()'s
+> out_orphans label, in ubifs_umount(), in ubifs_put_super() (removing the
+> redundant open-coded hrtimer_cancel() loop), and at ubifs_remount_rw()'s
+> out label before freeing recovery/mount structures. In addition, move
+> c->bgt creation after ubifs_mount_orphans() in mount_ubifs() and drop
+> the now-unused out_wbufs label and kthread_stop() at out_master:.
+> 
+> Found by LLM-assisted static analysis. Verified in QEMU with nandsim,
+> UBIFS authentication, failslab, KASAN, LOCKDEP, and DEBUG_OBJECTS.
+> 
+> Fixes: 1e76592f2c32 ("ubifs: Do not update inode size in-place in authenticated mode")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Acked-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
----
- drivers/net/wireless/ath/ath11k/hif.h |  9 +++++++++
- drivers/net/wireless/ath/ath11k/pci.c |  9 +++++++++
- drivers/net/wireless/ath/ath11k/qmi.c | 11 +++++++++++
- 3 files changed, 29 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath11k/hif.h b/drivers/net/wireless/ath/ath11k/hif.h
-index 017fed1b4bd1..f432fa4890be 100644
---- a/drivers/net/wireless/ath/ath11k/hif.h
-+++ b/drivers/net/wireless/ath/ath11k/hif.h
-@@ -32,6 +32,7 @@ struct ath11k_hif_ops {
- 	void (*ce_irq_disable)(struct ath11k_base *ab);
- 	void (*get_ce_msi_idx)(struct ath11k_base *ab, u32 ce_id, u32 *msi_idx);
- 	void (*coredump_download)(struct ath11k_base *ab);
-+	unsigned int (*get_qrtr_node_id)(struct ath11k_base *ab);
- };
- 
- static inline void ath11k_hif_ce_irq_enable(struct ath11k_base *ab)
-@@ -159,4 +160,12 @@ static inline void ath11k_hif_coredump_download(struct ath11k_base *ab)
- 		ab->hif.ops->coredump_download(ab);
- }
- 
-+static inline unsigned int ath11k_hif_get_qrtr_node_id(struct ath11k_base *ab)
-+{
-+	if (!ab->hif.ops->get_qrtr_node_id)
-+		return 0;
-+
-+	return ab->hif.ops->get_qrtr_node_id(ab);
-+}
-+
- #endif /* _HIF_H_ */
-diff --git a/drivers/net/wireless/ath/ath11k/pci.c b/drivers/net/wireless/ath/ath11k/pci.c
-index a163168f3617..d40c057e130c 100644
---- a/drivers/net/wireless/ath/ath11k/pci.c
-+++ b/drivers/net/wireless/ath/ath11k/pci.c
-@@ -10,6 +10,7 @@
- #include <linux/of.h>
- #include <linux/time.h>
- #include <linux/vmalloc.h>
-+#include <net/qrtr.h>
- 
- #include "pci.h"
- #include "core.h"
-@@ -900,6 +901,13 @@ static int ath11k_pci_start(struct ath11k_base *ab)
- 	return 0;
- }
- 
-+static unsigned int ath11k_pci_get_qrtr_node_id(struct ath11k_base *ab)
-+{
-+	struct ath11k_pci *ab_pci = ath11k_pci_priv(ab);
-+
-+	return qrtr_host_node_id(ab_pci->mhi_ctrl->index);
-+}
-+
- static const struct ath11k_hif_ops ath11k_pci_hif_ops = {
- 	.start = ath11k_pci_start,
- 	.stop = ath11k_pcic_stop,
-@@ -921,6 +929,7 @@ static const struct ath11k_hif_ops ath11k_pci_hif_ops = {
- #ifdef CONFIG_DEV_COREDUMP
- 	.coredump_download = ath11k_pci_coredump_download,
- #endif
-+	.get_qrtr_node_id = ath11k_pci_get_qrtr_node_id,
- };
- 
- static void ath11k_pci_read_hw_version(struct ath11k_base *ab, u32 *major, u32 *minor)
-diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
-index 7dc07339b957..09c23ddffb38 100644
---- a/drivers/net/wireless/ath/ath11k/qmi.c
-+++ b/drivers/net/wireless/ath/ath11k/qmi.c
-@@ -3170,8 +3170,19 @@ static int ath11k_qmi_ops_new_server(struct qmi_handle *qmi_hdl,
- 	struct ath11k_qmi *qmi = container_of(qmi_hdl, struct ath11k_qmi, handle);
- 	struct ath11k_base *ab = qmi->ab;
- 	struct sockaddr_qrtr *sq = &qmi->sq;
-+	unsigned int node_id;
- 	int ret;
- 
-+	/*
-+	 * Identical devices advertise the same QMI services, so connect only
-+	 * to the QMI server on this device's node. A node id of 0 means the
-+	 * transport has not assigned a unique node id, so accept the server
-+	 * unfiltered.
-+	 */
-+	node_id = ath11k_hif_get_qrtr_node_id(ab);
-+	if (node_id && service->node != node_id)
-+		return -EINVAL;
-+
- 	sq->sq_family = AF_QIPCRTR;
- 	sq->sq_node = service->node;
- 	sq->sq_port = service->port;
-
--- 
-2.43.0
-
+Reviewed-by: Zhihao Cheng <chengzhihao1@huawei.com>
+> ---
+> v2 -> v3:
+> - Move c->bgt initialization in mount_ubifs() between ubifs_mount_orphans()
+>    and if (!c->ro_mount) and remove kthread_stop(c->bgt) from out_master:
+>    (Zhihao Cheng).
+> - Keep c->ro_mount = 1 in its original position at out: in
+>    ubifs_remount_rw() (Zhihao Cheng).
+> - Call ubifs_cancel_wbuf_timers(c) before kthread_stop(c->bgt) in
+>    ubifs_put_super() and drop the redundant else hrtimer_cancel() loop
+>    (Sashiko AI review, Zhihao Cheng).
+> 
+> v1 -> v2:
+> - Extract ubifs_cancel_wbuf_timers() using wbuf->io_mutex and
+>    cancel_wbuf_timer_nolock() instead of calling hrtimer_cancel() directly
+>    (Zhihao Cheng).
+> - Cancel wbuf timers and stop c->bgt at mount_ubifs() out_orphans:, in
+>    ubifs_umount(), and before tearing down mount state in ubifs_remount_rw().
+> - Fix the Fixes tag to 1e76592f2c32 and add QEMU authentication-mode
+>    reproducer verification results.
+> 
+> v2: https://lore.kernel.org/r/20261215080850.363967-1-zihengw03@163.com
+> v1: https://lore.kernel.org/r/20261214132501.227820-1-zihengw03@163.com
+>   fs/ubifs/io.c    | 16 +++++++++++++++-
+>   fs/ubifs/super.c | 45 +++++++++++++++++++++++----------------------
+>   fs/ubifs/ubifs.h |  1 +
+>   3 files changed, 39 insertions(+), 23 deletions(-)
+> 
+> diff --git a/fs/ubifs/io.c b/fs/ubifs/io.c
+> index 6c6d68242..3d1c4c0d6 100644
+> --- a/fs/ubifs/io.c
+> +++ b/fs/ubifs/io.c
+> @@ -706,6 +706,21 @@ int ubifs_bg_wbufs_sync(struct ubifs_info *c)
+>   
+>   out_timers:
+>   	/* Cancel all timers to prevent repeated errors */
+> +	ubifs_cancel_wbuf_timers(c);
+> +	return err;
+> +}
+> +
+> +/**
+> + * ubifs_cancel_wbuf_timers - cancel write-buffer timers for all journal heads.
+> + * @c: UBIFS file-system description object
+> + */
+> +void ubifs_cancel_wbuf_timers(struct ubifs_info *c)
+> +{
+> +	int i;
+> +
+> +	if (!c->jheads)
+> +		return;
+> +
+>   	for (i = 0; i < c->jhead_cnt; i++) {
+>   		struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
+>   
+> @@ -713,7 +728,6 @@ int ubifs_bg_wbufs_sync(struct ubifs_info *c)
+>   		cancel_wbuf_timer_nolock(wbuf);
+>   		mutex_unlock(&wbuf->io_mutex);
+>   	}
+> -	return err;
+>   }
+>   
+>   /**
+> diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
+> index 389727868..373feaf8d 100644
+> --- a/fs/ubifs/super.c
+> +++ b/fs/ubifs/super.c
+> @@ -1317,19 +1317,6 @@ static int mount_ubifs(struct ubifs_info *c)
+>   	if (err)
+>   		goto out_cbuf;
+>   
+> -	sprintf(c->bgt_name, BGT_NAME_PATTERN, c->vi.ubi_num, c->vi.vol_id);
+> -	if (!c->ro_mount) {
+> -		/* Create background thread */
+> -		c->bgt = kthread_run(ubifs_bg_thread, c, "%s", c->bgt_name);
+> -		if (IS_ERR(c->bgt)) {
+> -			err = PTR_ERR(c->bgt);
+> -			c->bgt = NULL;
+> -			ubifs_err(c, "cannot spawn \"%s\", error %d",
+> -				  c->bgt_name, err);
+> -			goto out_wbufs;
+> -		}
+> -	}
+> -
+>   	err = ubifs_read_master(c);
+>   	if (err)
+>   		goto out_master;
+> @@ -1403,6 +1390,19 @@ static int mount_ubifs(struct ubifs_info *c)
+>   	if (err)
+>   		goto out_orphans;
+>   
+> +	sprintf(c->bgt_name, BGT_NAME_PATTERN, c->vi.ubi_num, c->vi.vol_id);
+> +	if (!c->ro_mount) {
+> +		/* Create background thread */
+> +		c->bgt = kthread_run(ubifs_bg_thread, c, "%s", c->bgt_name);
+> +		if (IS_ERR(c->bgt)) {
+> +			err = PTR_ERR(c->bgt);
+> +			c->bgt = NULL;
+> +			ubifs_err(c, "cannot spawn \"%s\", error %d",
+> +				  c->bgt_name, err);
+> +			goto out_orphans;
+> +		}
+> +	}
+> +
+>   	if (!c->ro_mount) {
+>   		int lnum;
+>   
+> @@ -1570,6 +1570,11 @@ static int mount_ubifs(struct ubifs_info *c)
+>   	list_del(&c->infos_list);
+>   	spin_unlock(&ubifs_infos_lock);
+>   out_orphans:
+> +	ubifs_cancel_wbuf_timers(c);
+> +	if (c->bgt) {
+> +		kthread_stop(c->bgt);
+> +		c->bgt = NULL;
+> +	}
+>   	free_orphans(c);
+>   out_journal:
+>   	destroy_journal(c);
+> @@ -1578,9 +1583,6 @@ static int mount_ubifs(struct ubifs_info *c)
+>   out_master:
+>   	kfree(c->mst_node);
+>   	kfree(c->rcvrd_mst_node);
+> -	if (c->bgt)
+> -		kthread_stop(c->bgt);
+> -out_wbufs:
+>   	free_wbufs(c);
+>   out_cbuf:
+>   	kfree(c->cbuf);
+> @@ -1618,6 +1620,7 @@ static void ubifs_umount(struct ubifs_info *c)
+>   	list_del(&c->infos_list);
+>   	spin_unlock(&ubifs_infos_lock);
+>   
+> +	ubifs_cancel_wbuf_timers(c);
+>   	if (c->bgt)
+>   		kthread_stop(c->bgt);
+>   
+> @@ -1801,12 +1804,13 @@ static int ubifs_remount_rw(struct ubifs_info *c)
+>   
+>   out:
+>   	c->ro_mount = 1;
+> -	vfree(c->orph_buf);
+> -	c->orph_buf = NULL;
+> +	ubifs_cancel_wbuf_timers(c);
+>   	if (c->bgt) {
+>   		kthread_stop(c->bgt);
+>   		c->bgt = NULL;
+>   	}
+> +	vfree(c->orph_buf);
+> +	c->orph_buf = NULL;
+>   	kfree(c->write_reserve_buf);
+>   	c->write_reserve_buf = NULL;
+>   	vfree(c->ileb_buf);
+> @@ -1896,6 +1900,7 @@ static void ubifs_put_super(struct super_block *sb)
+>   		 * First of all kill the background thread to make sure it does
+>   		 * not interfere with un-mounting and freeing resources.
+>   		 */
+> +		ubifs_cancel_wbuf_timers(c);
+>   		if (c->bgt) {
+>   			kthread_stop(c->bgt);
+>   			c->bgt = NULL;
+> @@ -1932,10 +1937,6 @@ static void ubifs_put_super(struct super_block *sb)
+>   				 */
+>   				ubifs_err(c, "failed to write master node, error %d",
+>   					  err);
+> -		} else {
+> -			for (i = 0; i < c->jhead_cnt; i++)
+> -				/* Make sure write-buffer timers are canceled */
+> -				hrtimer_cancel(&c->jheads[i].wbuf.timer);
+>   		}
+>   	}
+>   
+> diff --git a/fs/ubifs/ubifs.h b/fs/ubifs/ubifs.h
+> index b85b45a05..e55d37cec 100644
+> --- a/fs/ubifs/ubifs.h
+> +++ b/fs/ubifs/ubifs.h
+> @@ -1760,6 +1760,7 @@ int ubifs_io_init(struct ubifs_info *c);
+>   void ubifs_pad(const struct ubifs_info *c, void *buf, int pad);
+>   int ubifs_wbuf_sync_nolock(struct ubifs_wbuf *wbuf);
+>   int ubifs_bg_wbufs_sync(struct ubifs_info *c);
+> +void ubifs_cancel_wbuf_timers(struct ubifs_info *c);
+>   void ubifs_wbuf_add_ino_nolock(struct ubifs_wbuf *wbuf, ino_t inum);
+>   int ubifs_sync_wbufs_by_inode(struct ubifs_info *c, struct inode *inode);
+>   
+> 
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
