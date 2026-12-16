@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456537;
-	b=3MZmr6T52F7cxrvhHFSTkDqHWEYZ2oZyV4oQo8toToHcW1sH+B238k+Cr4V8oqmtCRf0
-	 cPYbwyODvdK4I4vl8mUu9DG+ebu1LOY9kslBclJ9RU4T9YUSFqDedNmyt7sRKWOcdrUml
-	 PV+bhmImJmcpSZnVMDbKqN4w2kmnq9IQrbospiFTzxPlRKFzP8M2XJS62WWOMXieGOpWC
-	 wdCUSEa6SqY8sdnzVgJVGDcdDLEoeDdBgyhKL5p35SxzAZZuHcIROYLExe2oDHtvXUcLR
-	 UOV5+fbALbJK7YruSc5efPHvxMSWd7aMMHLP7tUZxfM1J9YFHtiPs04B6wcEnyRXqrA==
+	t=1797456664;
+	b=hqCmXgpUAkofxnlYefNhPd6uH/0qfYlS0QmMk5BgoKg+bA1lnicYueEi5k39thbpw9ji
+	 EV3cLX1oJEBTvwvSck9lPYbx1ROrUTauN6nALs014FKXWFIDfcV2EHnMu3A73/Gxo6DKn
+	 N6zSLkDf3bXCT4x188owF0+Cp7YE5iDgu42H9+FMod/B19yd/EYWo3BtToFKjMqeIb4pW
+	 Lyox+Qmud4t1EN+X6aOgOIuiseuy2zA7atamY/uXFZUe/1TaQPY9/MEWSm2d3b4Ay/uvl
+	 jNCeo8YrXl9ILSz5OUgblyUsvr3hzIE9SbLUkniQwG9mXF/Vqe3ISx5nyJPs2jzY9dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456537;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
-	b=l847bsLtKdEZIAXNvmCf85psenvTNsQliSok/ijBCdZWFtIIRd7y/Lf6Q1Q/iTPQOMOC
-	 oWzhQhz+3snU/e5cSbKzMPTdgqIMOqvIROGXCErWtat6dQF+054wNpo/UW1tzWnqiPqy8
-	 7tm/THwqveP4iz0SjDCGqYF2Z/ow1njWVJJ0Z08KZMCB5D/dKtvKkjhzDygMa7ITSAxJC
-	 R92ndqiBmyAx9B3odmfANNvqEcZ04f2f0EbmShdOAzVDEoo6IgzYD7de12CZcNzVOOkhu
-	 3Fx/o5NR0llq/GixyYiPN+nGY6Q1uKnxeihgpG5LiiAJ6cfvtW5J0iFZrEI02D8iUhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456664;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=QEWEsnBehL2L8ESsho5LbOHLbx91DySCm3QSB1Tqiqg=;
+	b=M3TJPBGcn9d1ji2Bitgp4XhQV3TvEmb1uJlo/gx97U6dB96KxbaP7OsaOYQEZO0SfLLu
+	 5g5OrEiU3HNK0U45UKqxqbDMiFMynX8w8DxENhw+FURQaLl2IPDRdV4+6A5mgo95XJYoM
+	 W7oPtwts4eVEyWVm890nClSpnzy5PX0wUgXDIUGLd5RymivTOoeBqCitk9cuke3OrFooo
+	 FKXEkn59ElZ5iPdPVnzAF5iAN/0HDqmmOOS8blv8TKt+FQdMH99Q9tzw8QELsRLDMxl2F
+	 Na2KM3gbGZonOYjGQJ44+fPvewoH1Ne9gi9egdBESd5i4NzZJmUt2E2wG5h5XuOZpUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TglH9Pi6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E67606A327
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5498606A338;
+	Wed, 16 Dec 2026 21:31:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B0E1F0156B
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TglH9Pi6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1C61F00936;
+	Wed, 16 Dec 2026 21:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456536;
-	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=odM0bgMuTSwKsnAFWlRDeI7+eRUnF5xJCdURgfT3OW+VfnWOH+8XjWPuMRrT4M+jm
-	 iLNV7qQagJHGcmmabSgLDVMyFrjiZrxfgsM2BUkeIrUOxN6/HjvSXwaZUGTY1e5MP0
-	 VECkFWDczVexY9E/hUasNDkN/FubKXPKneZT4+7iOKtZdBAnw4bgDB6KRv3IEa5lSe
-	 To4aUPIMri/PhYaC8qygKzCFDsP44OmyCdDKK0klGFY+ZFPobRm3yTScmHjYNGxJcw
-	 viscs27QZ7/uqeafEM9u1qNTnvLbPggcLNxwOHZg00j6fxFFn/DKqihLl1lGDxCvvU
-	 Qo3p3V14gqlCA==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c566eb60272so20830066b.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:28:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFPgvktelu1hkiBDzDa+MdzREwPKxaRFXbHQd4xGXuAkB3DJvMBd7MZzOXumo1FpWoATQ5j7UzWkH/x/eI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsgzynZluB66sjSVK4lJiLLYHtVkn7j3Ly+59H2YJ0YITcaG54
-	FX1n2Akb6dhOpT3D9u2vv+kRJBz22KFXupAlpam2zOgt9eDpn0rKJTCoyW9FT1nBk+pCLCPk3lV
-	ggJGpf5Mc/9hey9Hp/0AmzVBJriUjmPo=
-X-Received: by 2002:a17:907:e0d3:10b0:c56:7fdc:e368 with SMTP id
- a640c23a62f3a-c567fdce571mr177685666b.13.1797456535666; Wed, 16 Dec 2026
- 13:28:55 -0800 (PST)
+	s=k20260515; t=1797456664;
+	bh=QEWEsnBehL2L8ESsho5LbOHLbx91DySCm3QSB1Tqiqg=;
+	h=From:To:Cc:Subject:Date;
+	b=TglH9Pi6ZU3AdGutWFcnGpP1aFlxP1FR65WETUW5vIkRXmGLHmolqp+bH8/JCu8PZ
+	 od4o47kICXsjtvXxOF2pCPQDIPX+d12QRgfGsSvf40cArANXnqyVJfViJ2XnRGySwM
+	 6gykG0JhkCQQ53mhS1MsCCvHui+UNF2s0GVA4urTeQaMuqzbpur9XLdD1vE2KyTZyo
+	 n/LgF+L0IU7FxYOv0Rx2waPNSxluYDXEga9VW8qjsx7lDckUrdTnTZvdKqOT32SrqL
+	 94dcYh2KZxQ1wERqesllyiL8/fUUzsCPsg+PtOPHjje6nwdplSv8oJ9YdOjgb7zlPa
+	 F78xsLir3NPqA==
+From: Helge Deller <deller@kernel.org>
+To: sparclinux@vger.kernel.org,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Chris Zankel <chris@zankel.net>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Max Filippov <jcmvbkbc@gmail.com>,
+	linux-parisc@vger.kernel.org,
+	Andreas Schwab <schwab@linux-m68k.org>,
+	TAKANO Mitsuhiro <takano32@gmail.com>,
+	linux-mips@vger.kernel.org
+Cc: deller@gmx.de
+Subject: [PATCH v2 0/6] Drop architecture-specific msgbuf.h header files
+Date: Wed, 16 Dec 2026 22:30:53 +0100
+Message-ID: <20261216213059.23508-1-deller@kernel.org>
+X-Mailer: git-send-email 2.54.0
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,70 +66,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
- <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
-In-Reply-To: <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 13:28:43 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
-X-Gm-Features: Aa3M54q78l8sjKHJfNtTHURkd8WhQrIV_fEkNURv4i2sjCfEJC6FCOtZcHS0sBI
-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
-Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
- leaving nested
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Wed, Dec 09, 2026, Yosry Ahmed wrote:
-> > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not when
-> > forcefully leaving nested. In this case, L2 TLB entries can leak into
-> > L1. Flush the TLB after forcefully exiting L2, similar to nested
-> > VM-Exits.
-> >
-> > Note that vmx_leave_nested() handles this correctly, as it reuses
-> > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2 -=
->
-> > L1 transition.
->
-> I would very strongly prefer to have svm_leave_nested() synthesize a nest=
-ed #VMEXIT,
-> and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pretty=
- sure I've
-> pointed out the same TSC issues), there are more flaws lurking, probably =
-far more
-> than we realize.
->
-> AFAICT, this doesn't have a hard dependency until the nSVM portion of the=
- series,
-> so I'm thinking I'll grab these shortly after the 7.5 merge window:
->
->   KVM: nSVM: Drop svm->nested.initialized
->   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
->   KVM: SVM: Use a static ASID per vCPU
->   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
->   KVM: SEV: Expose sev_get_asid() outside of sev.c
->   KVM: SEV: Do ASID initialization at VMCB initialization
->   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
->   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
->   KVM: x86/mmu: Support specifying reserved TLB tags
->   KVM: VMX: Generalize VPID allocation to be vendor-neutral
->   KVM: SVM: Document number of ASIDs CPUID setting
->
-> and then let you iterate on the nSVM side of things.  Or I may post a new=
- version
-> of just the above patches in order to pre-resolve conflicts with "Always =
-target L1
-> when handling steal-time PV TLB flushes" (which is what got me looking at=
- this).
+From: Helge Deller <deller@gmx.de>
 
-IIUC, you want svm_leave_nested() to be reworked to synthesize a
-nested #VMEXIT as the stable backported fix *and* a prerequisite to
-the rest of the series (the nSVM) portion, and you'll grap patches
-2-12 in the meantime. Did I get that right?
+The msgbuf.h header file holds the msqid64_ds struct.
+Fix the generic header to support 32-bit big endian architectures
+which then allows to drop the architecture-specifc headers.
+
+v2: (based on feedback Arnd Bergmann <arnd@arndb.de>)
+- drop "defined(__BIG_ENDIAN)" as it breaks existing BE targets that use the
+  low/high layout
+- add comment that powerpc uses high/low layout for both big-endian and
+  little-endian userland
+- rephrase commit message in patch #1
+
+Helge Deller (6):
+  uapi: Fix struct msqid64_ds for big-endian architectures
+  parisc: Use generic uapi/asm/msgbuf.h header file
+  xtensa: Use generic uapi/asm/msgbuf.h header file
+  sparc: Use generic uapi/asm/msgbuf.h header file
+  powerpc: Use generic uapi/asm/msgbuf.h header file
+  mips: Use generic uapi/asm/msgbuf.h header file
+
+ arch/mips/include/uapi/asm/msgbuf.h    | 68 --------------------------
+ arch/parisc/include/uapi/asm/msgbuf.h  | 40 ---------------
+ arch/powerpc/include/uapi/asm/msgbuf.h | 36 --------------
+ arch/sparc/include/uapi/asm/msgbuf.h   | 37 --------------
+ arch/xtensa/include/uapi/asm/msgbuf.h  | 50 -------------------
+ include/uapi/asm-generic/msgbuf.h      | 17 +++++--
+ 6 files changed, 12 insertions(+), 236 deletions(-)
+ delete mode 100644 arch/mips/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/parisc/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/powerpc/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/sparc/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/xtensa/include/uapi/asm/msgbuf.h
+
+-- 
+2.54.0
+
