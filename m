@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431832;
-	b=YBMlP8uwy2m5ppZwUQESKoMMRbbTMTvnCcnVjXdt2qfZhT8jIeMpTsrU/fdYBUn7wdY0
-	 ypzeZhRdDrHeo/BsAt7aKIVyFXrrTMsT0IHS4grc14jYvCJfQ8dBzR6MPZfAG5SfYkROJ
-	 4uNBjmEbIA3O6RYappPOwZLJbs5Suf38CLly2LSInmc1zd6VPNOy6k/o6ybcv2iFxty7X
-	 R8RAKXekGd4g0X2gSTtSh1OTVXxQUsr1Fi1OBcVf0j3r3w+YS2fKSCvemrrSoxWwkv7CJ
-	 KP1dAyuQptqbngFfU7TrlAKdZyUVUNb9UM20B2VU5ZtmGZiMrCs7H0IXTW28PYZpH9w==
+	t=1797431847;
+	b=qLTU05i1AXPHtRb9KCjyuxk36QEOOf6rxLGeeED2+8bR1yxudN4CZvb7xpjL0etg12eL
+	 JNxSq9Q1kGM9kQS2okPi16/auQO2TZO2PbB2buoFYpSEjro6poMY1GDEGNARBadBYBpDj
+	 9vZLpXbM/H3s93q5i/aBTzRAsUPNJ/Bpaz6J7HtY+WJ+tmCxpuGAt8H2n4J9Q1xqsf8am
+	 2scJ7G6jpm/0yrfSwROutfEpHlcCRW2H42eMHzd15tzguq1bZiT+5rJ+RirWvfd/kULGH
+	 yzLNH5mS7DePFfHI3G/7uTZFQraHfGuJOm29C25xEN5xUZZaLyQi9W42RDbfUU/KRmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431832;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=u6I4AIjjn4nocUVQ6CTGh6FKUI1dhT/wjtO/fVLmhFI=;
-	b=15QXufWTNTeOrfr6K3U2V4NzuuOuxEfL9U+34gCTp4jn8UfmpcmGHT8gVsjO5C6TmLqf
-	 hGs9DtEOWDysX50oGZFKiMrAa5+W3x99/E0WINTq4JdAl1V8md4UMaab3103E00yP8Mmd
-	 h2tQQYwLNid3Y0szeJNL22YFGhyBp6jXkZYXtLCSw9WNyGKCRUqyABO0yV64ih7Y9nI0l
-	 w/deVN0JLTxqoCBKivWzxRxLxlWnI3YwmB4/QUnsPCMYXynddfrVzcUAZ/LINIkR6tYV0
-	 9+p/mmwBDF4xVnaQCNFLkCWR6GyyNQmU2j3DFEEVxOaQM1rKwEVyuEQBt4c19GU8+Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431847;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+uVM+J8eYECTmCy3L5q1b38DW4hlXrpy2GatcRDKOIw=;
+	b=4EO62Dp5HQ8xakMlVXVSqlySSnl7AR8nQA6SGeDbovG1wpCobV0MvSOHT7jlIoLvuweE
+	 Y805un0AXm5wxk4Ic6oGuDB7eLzB52TM5w87ldQdAILOj5ZcO9GPTb6INtbfHiuPMEfio
+	 NRmKxx0CuKumTC+Sead1JPnYMD/qS6J8+nEM1IvYmnae/H4RxH50zoxtm2ASIvXyS5gte
+	 9XhCE6DFqv+wZa9cfzbB3l8M8BE96dCjIunnz1hivJJsMpEepSoBeHQVH2s5knieFF5LS
+	 iX8+9TvJHKR5wEgU7EzJm/qX3B9rIs/GnV4fIUOM+Viy2m9f8yuAvGtiUxiwUfYQr4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikdwkgws;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2QRsCyX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 155A4606A321;
-	Wed, 16 Dec 2026 14:37:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EE3606A31D;
+	Wed, 16 Dec 2026 14:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikdwkgws
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 868D91F0156A;
-	Wed, 16 Dec 2026 14:37:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2QRsCyX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F2C1F00936;
+	Wed, 16 Dec 2026 14:37:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431831;
-	bh=u6I4AIjjn4nocUVQ6CTGh6FKUI1dhT/wjtO/fVLmhFI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ikdwkgwsdIsUuZTW8ydz3b98ildmTv99RVnNcgA2vaf+PuYgJX3iggZgE8oyshqMr
-	 jncZgITVFH3F3xK17bgZSV3ZfYiQ7cKkz/c/3ABJDBaOGk6VRK2lUIG6t93MIdieaA
-	 j0Ppt55Jln/tMeUsyC/CQAZzjQTnsz0KShQwiDdoRquIqRPJmGqVE7XeSzPs4v2Brz
-	 6PVUlm4imilUPiQRPoiUye199U61fslyffxREhzILWwK2562rMhNf7LXFHIKs7tAVZ
-	 msAInKifGUDbPyS2fiSF1N1BS2MxmS5gVP6pIdAY8g+jUGgmUdtAT7RZNtk2qdXEJl
-	 a5UQf+VyA7PMg==
-Date: Wed, 16 Dec 2026 15:37:07 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Linus Walleij <linusw@kernel.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, James Clark <jjc@jclark.com>, Will Deacon <will@kernel.org>, 
-	Thorsten Leemhuis <regressions@leemhuis.info>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	"open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building
- the onboard USB hub
-Message-ID: <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
-References: <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
- <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
+	s=k20260515; t=1797431847;
+	bh=+uVM+J8eYECTmCy3L5q1b38DW4hlXrpy2GatcRDKOIw=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=J2QRsCyXffQA5qJoCHBd4cDGRh60FgtRHMDISNjgBqL+zpBP8SVWM1CE/adeCoWD8
+	 v0abtv0rQ23J64YtlB0mn8bmy6kQLqwQxbstBRtcsdQeQjGAitQL7SmIqg/TGYitiE
+	 B58Jos5BFj09dlAS7bsJI3XhuiS/HhqjU+fLDVReGArvPT/0ONq1LPo0KT5zhOeEbR
+	 OBcJa3s5XgIQHFXEZwpM2WWUHOTOPrNhIKBSzxdkbNqyxYeCfp07wbkbKYa+zjPNXv
+	 jZDxqsJX1NKoHbsFjQsu9r6Wc6zIH3TjpS0JzWRg/OhEYCmSeMJNwUz+nSPFWLv2OQ
+	 h42+VCWFkDSmw==
+Date: Wed, 16 Dec 2026 15:37:24 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: =?ISO-8859-15?Q?Ignacio_Gallegos_S=E1nchez?= <igallaecus@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, 
+    =?ISO-8859-15?Q?Jose_Villase=F1or_Montfort?= <pepemontfort@gmail.com>, 
+    Alec Hall <signshop.alec@gmail.com>, 
+    =?ISO-8859-15?Q?Jos=E9_Exp=F3sito?= <jose.exposito89@gmail.com>, 
+    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] HID: magicmouse: avoid NULL deref in raw_event without
+ an input device
+In-Reply-To: <20261216120211.549467-1-igallaecus@gmail.com>
+Message-ID: <qn26qsn8-282p-n1s9-8761-506p2p603q20@xreary.bet>
+References: <20261216120211.549467-1-igallaecus@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,76 +62,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-On Fri, Dec 11, 2026 at 02:34:28PM +0100, Arnd Bergmann wrote:
-> On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
-> > ---
-> > FWIW this could work as the alternative to reverting "arm64: enable
-> > HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
-> > sailed...
-> 
-> Right, I'm about to send the pull request for that, but I agree
-> we should fix it properly for the merge window and go back to
-> having it enabled unconditionally.
-> 
-> > --- a/drivers/gpio/Kconfig
-> > +++ b/drivers/gpio/Kconfig
-> > @@ -2224,6 +2224,7 @@ config GPIO_SIM
-> > 
-> >  config GPIO_SHARED_PROXY
-> >  	tristate "Proxy driver for non-exclusive GPIOs"
-> > +	default y if USB_ONBOARD_DEV
-> >  	default m
-> 
-> I see that this only changes the default, but still leaves =m
-> as a valid option regardless of GPIO_SHARED_PROXY.
-> 
-> What I have not been able to figure out yet is what exactly
-> happens with USB_ONBOARD_DEV=m GPIO_SHARED_PROXY=m, does
-> that end up working through deferred probe?
-> 
-> If it does, then I think this version would be more reliable:
-> 
-> diff --git a/drivers/usb/misc/Kconfig b/drivers/usb/misc/Kconfig
-> index 91b62acb537b..ec817a1f7beb 100644
-> --- a/drivers/usb/misc/Kconfig
-> +++ b/drivers/usb/misc/Kconfig
-> @@ -335,6 +335,7 @@ config BRCM_USB_PINMAP
->  config USB_ONBOARD_DEV
->  	tristate "Onboard USB device support"
->  	depends on OF
-> +	select GPIO_SHARED_PROXY if GPIO_SHARED
+On Wed, 16 Dec 2026, Ignacio Gallegos S=C3=A1nchez wrote:
 
-I think you meant "if HAVE_SHARED_GPIOS"? In any case: I prefer the
-version below.
+> From: Jose Villase=C3=B1or Montfort <pepemontfort@gmail.com>
+>=20
+> __magicmouse_raw_event() dereferences msc->input (input->id.product, and
+> through magicmouse_emit_touch() and magicmouse_emit_buttons()) without
+> checking it for NULL. msc->input is only set by ->input_mapping when
+> hid-input creates an input device, and magicmouse_probe() clears it
+> again when the HID core did not claim one.
+>=20
+> magicmouse_probe() has an "input not registered" check that fails the
+> probe when msc->input is NULL, but the USB Magic Mouse 2 / Magic
+> Trackpad 2 path returns 0 before reaching it. Real hardware ends up in
+> that state: a USB Magic Trackpad 2 exposes four HID interfaces and only
+> the first two register an input, and a USB-C Magic Trackpad (05ac:0324)
+> exposes three with the same split. The remaining interfaces are
+> vendor-defined, are claimed as hiddev/hidraw only, and stay bound to
+> this driver with msc->input =3D=3D NULL.
+>=20
+> ->raw_event is called for every incoming report whose report ID is
+> declared in the descriptor, before hid_report_raw_event() and regardless
+> of HID_CLAIMED_INPUT. A report in that state with one of the IDs the
+> driver parses (0x02, 0x12, 0x28, 0x29, 0x31, or a 0xf7 double report
+> wrapping them) that passes the size checks dereferences a NULL pointer.
+> A device that binds this driver by presenting an Apple USB VID/PID, with
+> a report descriptor that does not produce an input device, reaches it
+> with a single report. Emulated with uhid (BUS_USB, 05ac:0265, one
+> vendor-defined collection declaring report 0x02, then a 12-byte report
+> 0x02):
+>=20
+>   KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+>   RIP: 0010:__magicmouse_raw_event.isra.0+0x1f1/0xf20
+>   Call Trace:
+>    __hid_input_report.constprop.0
+>    uhid_char_write
+>    vfs_write
+>    ksys_write
+>    do_syscall_64
+>=20
+> The ->event half of the same problem was fixed by commit 5b66b65cfd6f
+> ("HID: magicmouse: fix null pointer dereference in magicmouse_event()").
+>=20
+> Bail out of ->raw_event when msc->input is NULL and leave the report to
+> the generic HID paths, which is what those interfaces get today.
+> Rejecting the bind in magicmouse_probe() instead would unbind interfaces
+> that a healthy device legitimately exposes and drop their hidraw nodes.
+>=20
+> Fixes: 0b91b4e4dae6 ("HID: magicmouse: Report battery level over USB")
+> Suggested-by: Alec Hall <signshop.alec@gmail.com>
+> Link: https://lore.kernel.org/linux-input/20260714102540.3EB2E1F000E9@smt=
+p.kernel.org/
+> Link: https://lore.kernel.org/linux-input/20260728072554.47069-1-signshop=
+=2Ealec@gmail.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jose Villase=C3=B1or Montfort <pepemontfort@gmail.com>
+> Reviewed-by: Alec Hall <signshop.alec@gmail.com>
+> Tested-by: Alec Hall <signshop.alec@gmail.com>
+> [ignacio: rebased onto __magicmouse_raw_event(), dropped the ->event
+>  hunk already fixed by 5b66b65cfd6f, reworded the changelog accordingly]
+> Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
 
->  	help
->  	  Say Y here if you want to support discrete onboard USB devices
->  	  that don't require an additional control bus for initialization,
-> 
-> Or for the same effect but avoiding the select: 
-> 
-> diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-> index 55e4280029d8..894349fd3286 100644
-> --- a/drivers/gpio/Kconfig
-> +++ b/drivers/gpio/Kconfig
-> @@ -2172,7 +2172,8 @@ config GPIO_SIM
->  	  driver.
->  
->  config GPIO_SHARED_PROXY
-> -	tristate "Proxy driver for non-exclusive GPIOs"
-> +	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
-> +	default y if USB_ONBOARD_DEV=y
->  	default m
->  	depends on GPIO_SHARED || COMPILE_TEST
->  	select AUXILIARY_BUS
-> 
->      Arnd
+Applied, thanks.
 
-Yes, this looks better. Do you want to send a patch since this is your
-idea?
+--=20
+Jiri Kosina
+SUSE Labs
 
-Bart
