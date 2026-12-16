@@ -1,76 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405825;
-	b=2IdodSVtszPbEa79eLmX6/mri9wBRMqH/T/ygcL4FKiifn3fVARXFo6snwbwHsr2ROsV
-	 Y5BXpO+PTEDq+kmLUbiUwu7wHVnubp6z32I5FuM7kkt9EeHXG7lXAZsQA7EUJKR8q1RKC
-	 J1XQygX2mXwf3u5MCndHRS7azZEGNGtLEOG8/hTXxR5Cx+7NTvJB2g1cdtDlGAYlR/kpn
-	 zNP4p7GMn1Xqygm7mNGAY95rAftkccZK4dYOrXKoCXTrWaRUE3fWcV8N3Gs7rPDV0oaVQ
-	 v63bHaebGtLWfDhI+Oz/sme55eieuTQ0zh9HcjQnkVBd2L9/ITDZtl0wPlZlSZrDDZQ==
+	t=1797405918;
+	b=e0Rt5BWensK503uZzun+pgsk1VYcTMKyVFqlqOkehlvD8ZGqnAThhfK1/cC8AixTaBYg
+	 hruQX2uW6k2i8vGZOxtFxeUt7YhJbo1DXaRQBtEbc7S0WC9xGuwVLiGIRhM27f55Axyb9
+	 w8OUdvb+IRQ+kpsRHN/uWjFG8rQ8JWarscnpu6NAuu4iJUqlvSDjQ6OxDLCHDKlCnkVDt
+	 8mpSBI49MJxZz7z9FKl2fN9pAn7AuAGadLwTTweFvd+xtMISd0Je5YEn8ZgycuVtQ30bY
+	 iVmPxwCMQ2Y75uiSLskU3Zd4NmAXGSlIZ3OvjYn1BDgHfIYsUFKP4LRMMXXml8k9q2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405825;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
-	b=Cgytmt6yDFBEvDfgEzGVXAsKZ+saoUw2iia76V9K0JlM9QqdMQcUDscjpb2sLSlvRclW
-	 VxPP+MJUCGhgqvANFLKz/6Ge+mdJxf3HoJa/486ADCWoedhIIWb4lFnWSXrWW3g5gqjRS
-	 r5a+t7wOZoQRFk2e8Wet3KUhpBAt+eYPtCvMfoKeZ1fOYd+lOLNxAY+pHpX3UKitFoYlZ
-	 /XlvndKg2rILj05TaIOh8cYceXSXsZkVqOebZ32ktdvLmPiYeGOoQv3F080sHTvp7ZLde
-	 EOIZVA+/oWP7djmFeOg4GR8RluGlwdRQTT+Nk3tXdpv8sHk+dFLsLPt5GYSoyMrWC0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405918;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:References:
+	 Subject:Mime-Version:Content-Type:To:From:X-Lms-Return-Path:Cc:
+	 X-Mailer:In-Reply-To:X-Original-From:Date:Message-Id;
+	bh=Njt+Ibq7GpJaejMsXUkRhhs0esJD5CAV4WHlzB86qZA=;
+	b=vtM3ih5ZiIpHBwg/w7sCKXGHDf5LfDPnAPLybsks9xuVwe43odDtGt5+86S/1OYIYNNS
+	 Oen03ZrmNMmW0nQsUMZsHTpjiGsvnIeRg8qU88bd2ZW8y4QPHiWOUrvwLEDL8/Zb9NPp5
+	 byorv6j5DEO5ZzxCxFVrniC7uNFRWNxen0Ez+W+Qtv1+YYIoPAA1QtH40IUftOwzLMilP
+	 UC+xaYasr8KoAMFHSWUYiL+RuicdU53tvyds1Uka5vO5Em5UOD4gHF9Tx4GbjQM6wUlm0
+	 g8vjN/kqKMJYGMUhFIWBXl0loydCD2I5xJlTJ38U68rJIUwEESPz4AdcYl7UAQCKERw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZbPUxcLQ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ch1TwDMZ;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OzkzPlj6;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33892606A31D;
-	Wed, 16 Dec 2026 07:23:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33892606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF63606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:25:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF63606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZbPUxcLQ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ch1TwDMZ
-Date: Wed, 16 Dec 2026 08:23:41 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797405823;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
-	b=ZbPUxcLQRKnHvF7sPUCW8zgBG3iNjfM+blNiK/LMf8pF2Rz2mb6wuEyp8Q3fvMoIG1bu5w
-	1XgwvPUxR26YgHQM8g5itMEe9eejHTkGFSqaHJny8tIg/mkupPjFiOuy1s7qh34zNHD3Me
-	i8aK2R8hIrk2IQJMACyVrIIECGjuXS1f9NQBOOSps5HPeBNyw7pXMhmokQrdyWnM9UDNv1
-	PNKzm8IjHKxqEvieMQpnHMXjwbfYq84NSe37U6I5ZiNGitO29qGnqHwiSlZCr7IG6DqyGp
-	s4mi2jCD6LRoKYmIiJGijgVFSHHYr+R9MaevCsJbYk8yheXPZvnom0EYsGYBgg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797405823;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
-	b=Ch1TwDMZu3h5cu1imDv/9JBHJZ/Vl9HaKDdvtDYlivzjZEuP6q8SlFrIm0Mfm16inTzeFP
-	l9of5vOnZjFOdiBQ==
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, kernel test robot <lkp@intel.com>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] time: Gate the compat gettimeofday() definition behind
- CONFIG_COMPAT
-Message-ID: <20261216081925-370502e1-c2eb-4c85-97d4-816f1334f436@linutronix.de>
-References: <20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de>
- <2937a51c-5d42-477b-9898-1deddeb5b374@app.fastmail.com>
- <20261214102929-85185aea-d873-48bb-abde-27c9ec2b41fc@linutronix.de>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OzkzPlj6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797405913; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Njt+Ibq7GpJaejMsXUkRhhs0esJD5CAV4WHlzB86qZA=;
+ b=OzkzPlj6k4q92PKjhkyQSXwtv2VTBImL3wT7AHeHccaVra0CVwxttAxeYIWkF9RPvY+LOg
+ 7NvnllkoHD7nlVaPx34TbJWeR+WEblsf9oI8l+cd80H0yj9aPUk0gwNnaYSPuo6V1N1ZXZ
+ HzJhEPa/bEpkFq5AoPF3p/1JEGSmQwxMJOvvcXE1Ck69oB6vWIXpCKD37DfQ3oBKmhD71C
+ n0nI7D2cocPQZ6JoNGGXTvgsO+K7jZJtjyhdEwzJtd9/iSge7L+kN7/8fN+KMVrYr349Wr
+ VptR05CzOblrmM0uRPio9eDG4lpRsCmaf4OvkBNqIOYvVeRCrLOWxpYi55RkRA==
+Content-Transfer-Encoding: 7bit
+References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop> <20261215090414.1567292-1-changfengnan@bytedance.com> <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,42 +54,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214102929-85185aea-d873-48bb-abde-27c9ec2b41fc@linutronix.de>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+To: "Paul E. McKenney" <paulmck@kernel.org>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+26b223cd7+af5957+vger.kernel.org+changfengnan@bytedance.com>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
+	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
+	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
+	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+Date: Wed, 16 Dec 2026 07:24:54 +0000
+Message-Id: <20261216072454.2659889-1-changfengnan@bytedance.com>
 
-On Mon, Dec 14, 2026 at 10:32:16AM +0100, Thomas Weißschuh wrote:
-> On Mon, Dec 14, 2026 at 10:05:04AM +0100, Arnd Bergmann wrote:
-> > On Mon, Dec 14, 2026, at 09:12, Thomas Weißschuh wrote:
-> > > Compat system calls do not make sense without CONFIG_COMPAT. While the
-> > > related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
-> > > on CONFIG_COMPAT but can also be used on 32-bit systems.
-> > > On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
-> > > ENOSYS stub and the actual system call are defined.
-> > >
-> > > Clang with CONFIG_LTO_FULL detects this:
-> 
-> Of course I messed up the config name, this should be CONFIG_LTO_CLANG_FULL.
-> 
-> > >   ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding 
-> > > to STB_GLOBAL
-> > 
-> > I haven't been able to reproduce this on i386_defconfig with
-> > CONFIG_LTO_CLANG_FULL and using clang-22, but the patch makes sense.
-> 
-> I was able to reproduce this on v7.4-rc7, with clang 23.1.7 and
-> allnoconfig + CONFIG_LTO_CLANG_FULL=y + CONFIG_COMPAT_32BIT_TIME.
-> 
-> > Is that the only such error you get with LTO?
-> 
-> With the config above, yes. I did not try others. 
-> I intend to send a patch to make this case more obvious, too.
+Hi Paul,
 
-So I put a patch to fail the build when COMPAT_SYSCALL_DEFINE() is used
-without CONFIG_COMPAT set through 0day. It looks good except for the
-intentional cases in kernel/time/itimer.c on alpha: getitimer and setitimer.
+On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
+> On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
+> > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
+> > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
+> > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
+> > for PREEMPT_RT) looks like a low-risk, small change with a direct win
+> > for server deployments that are fine with non-preemptible RCU.
+>
+> Fair enough, and please see below for an alleged (untested) patch.
+> As you say, the actual patch is straightforward, but it does increase
+> RCU's Kconfig space and is also provides another way for users to mess
+> up their kernel builds.
+>
+> But if this change helps real users running real workloads, and the
+> inlining we discuss below (which does not increase RCU's Kconfig space)
+> does not suffice, we definitely need to look into this.
 
+Agreed -- improving the default PREEMPT_RCU fast path via inlining
+avoids adding another Kconfig combination, so it makes sense to look
+at that first.
 
-Thomas
+One small note on the Kconfig diff below in case it is needed later:
+since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
+PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
+PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
+"if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
+PREEMPT_RCU).
+
+> > On storage servers with multiple NVMe drives using blk-mq per-CPU queues
+> > and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
+> > relatively low, so a few percent of per-core CPU overhead may still
+> > matter under multi-core load.  If helpful, I can also try to get
+> > multi-core CPU-bound SMP numbers using multiple drives or null_blk.
+>
+> Here also, the big question is "will this matter to a real workload
+> that people actually run?"  Which means that we do need measurements
+> from real workloads.
+>
+> So, do people do single-core runs of these NVMe SSD workloads in real
+> life?  If not, then we need measurements from a real-world setup.
+
+Yes, we do run that pattern in production: a common setup in our
+storage servers is one dedicated I/O thread per NVMe drive, pinned to
+a single CPU core.  So the per-core I/O hot path overhead directly
+translates to per-drive IOPS / CPU efficiency in real deployments,
+even though the overall server is an SMP system with multiple drives.
+
+> Assuming we get (or already have) hard data justifying this change from
+> real-world workloads, would you like to implement this?  Or would you
+> prefer that I do so?
+
+I'm not familiar enough with RCU internals and I have other work on my
+plate at the moment, so I would prefer that you implement it.  If you
+put together a patch (or prototype) for inlining __rcu_read_lock() and
+__rcu_read_unlock(), I'd be happy to test it on our NVMe storage
+workloads and report back the end-to-end numbers.  If needed, I can
+also run tests closer to real-world storage workloads rather than just
+raw t/io_uring.
+
+Thanks,
+Fengnan
