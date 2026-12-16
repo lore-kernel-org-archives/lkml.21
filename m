@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797447333;
-	b=FG0OBBQf2lsaTJNOLfImdfdL18j1p0DvX7rOVa723dnDxHos8HfFpkdt4v6JCXdaBRnk
-	 W0wl6AL7TP6eTRPvySwwbzLIQr1ioAYWFdjCQ9uZJApphHF3WuimOXlXLbrKJxsv21/ph
-	 YNZkCP7KpLzFY6c7aUrk9cQBYAxEipGSY+Lj178Zaots7wAt8StMMb5kFcHx2XgqeaBIj
-	 d0Dhz/bjbrwfS++Al/jIk/snTZo5Dv5mcFNKyolDAooN6aq6cCqXaEcnp9C3rb24cr3np
-	 KGyHibfkbwvCa8eYEhmydZgacUxe129eKYDgBbwyQgkac6AiVmtMpGbsKg5Su3t277w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447333;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
-	b=qlyNKCOmzFQqT8uARNRcL5kR6iv0gnxO5J7rg78liqK/EUXE2Wbs/+TVMoaGIAouM6u3
-	 jNc4VQjs9Ws3mXY3WO9DUQXXsdpo0NBo4Wu37sDkH48/Ee7NtuzrSfr3U7WAdpnl7LK8B
-	 K//M4WXygaWIRF4Guif88JuCvjgFOahGCpLCuTlH604xwA07qVbGvlZ4mYIrRZu05OxBN
-	 bwB4XRtExj1c4tAfxgYuZOa9vxbAFB2yy+X3JuC8qbPE9W4cqhP/6Y/xrk66J6TfOFEmi
-	 c/ieAwOCfZe3H0s7hqkKLNyQtpRdHc5n4m0GzW5zuTTaejuUVL9/wQQ3ElFr+Zmk34Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZxbcpa1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797447345;
+	b=HSJKwBrrMMo2WW8cnlTFkgEYOzse05LM4m6r3WekVuNVxrDZkAtBCbfLIdd/N59L1lS1
+	 WkKK1nBBK+0hW6nRu5+15Vv8RmWhOxpxdUV9DuujWRmXCX+wpXdvua4p2QX90+1jiO5MX
+	 yvIYtesnUnif4fQ0K6SqgQQBDxgy+fcBzQ/+NGVh7viZp52RTSpwuUCUYVvBq2Bx6mIzX
+	 ijfZJ8KyaohwkOPi5DHhThVfizNOoD1LVPdvr+nMqa5M7VuJDB44JGM/VxZZjUwI3EhQp
+	 6NOoLPeqy7qfLLw8j1DcjuJeL/LDnGZNSDJk44gopTr+83AckF35lFGRSZfLSdDSBwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447345;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=P6bPhe+mffMf7dFHiEZ7NphowxkIOGZwM85wXF7ffHs=;
+	b=HdnGy3gLflEbI0rb5T9+aFty0dmOH0SB6fcchKKX5EreRF9uqAxUDbaBg3D/La8p1Rl/
+	 iPWnYfHX2DUHOv+Q2tH6crqNIgCBCsbGl46boSmYXEoOcK8Thly8eMQTNgicMZ5gfQD9n
+	 i3hG3f584osHrftQV1sLeJ0hZ6FsOASjXMqlhzVjiJYAaRSGnVMwPZZ9ioBucTCXraZR5
+	 HMl9kzOoOy5o9XzV0WkOGta8K8pxiWYJpAFirEQyj6eswAJH68zHpbEGqymDaLwsfTCir
+	 Z8HqJuPMnUOCo/fKCmt8wAQx5hAWlx/yjhn+dfmBirmz0ODfOoQwxTaxF0Y64NXLbsQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5G1XSm;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF7A606A32F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BAE4606A329;
+	Wed, 16 Dec 2026 18:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZxbcpa1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797447333;
-	b=sZK8w/LFjk7eFRKMwPWV79iERqa1Jy7Le4Tr/u1er085QrJYb2u2em9TK2PBNmJwwPPW
-	 EF6cKggkvv6EO4w7EmUXG+l7flXK4gVphgGcaEnqkczsRgkiniuYwbsMHsna1XpGhd8sN
-	 u0blk54KabEghgsrSObqgIUHUHG6XXyJvrlzJb5biTlRTRMMi9Nbjn8iWwJUhqI0Dmljx
-	 zaWRFJaTZQGNCZjYT9fIirotPkv93LTEVzsBHUpODh/IGLQh2EopSbJDogLBEevXjORsQ
-	 UCv/DKNszKQkt1dx8x5ux8616aPGF8pB5bZgseaxlDWbUffZWPRkiGCvsimpNUDrm0g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797447333;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
-	b=tVI0/SJC1YJyrFz5wOtcrn1lI8wKGWJ+ENlazSNzfKaTPwKj1e8Dv0ROtKTYRg/3NwQ5
-	 woypVxJ0gunUFrbP+NbdittL3wSqRvB1Nbo6VRUjH4ZPY/egN8eqvGBGZqVpZBxPM64dR
-	 ZFdsFmSJWlYA4tu1H+D+sSWhd0UJAWRvHq1RL5uHYLHe5rFgf+jaMo5pGDuf10xEqVXU5
-	 /HFRuGzVU0JLniM2vbqVrazMr2e+j0nS3fvpKYxqsOxCahfZGgBSxckm7No/g4Y3wDklA
-	 7qUd9GGGX3Sv+PdPF2Oa05wUDq9KEAq4YR5udymv40j7IrypYtfFADl9R99len4D26A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 33B8D1F01566;
-	Wed, 16 Dec 2026 18:55:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5G1XSm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A3CC1F01569;
+	Wed, 16 Dec 2026 18:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447333;
-	bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WZxbcpa1BaNB/pN9Pbk8FO9bZhoi9B1B7RfGhOmwgFxED/SV3+JQKR+JGCFtDBp2p
-	 3IJUusa3pk9miX0vASg0+EbQrEFWXNTAy1GbcWm7IV6jye3yNaAr9yVwo7kGwKva2M
-	 rNq37S7/xSf/xiAH6gqvcyW3sye81J36M0l+n0DilRds+2h9EqhphrswMag0YfiSQu
-	 dadUNMY1nI+izMGUOhaFmPYRqQdVo97tzdKFYVeV7k+MxOCNSD+uJFPV7HhDIhSbsO
-	 ruEaVQ6NRLId5t9Z8mJ88uSOB6JL5Oxah1rT1zhFt69C/dem1fNohtN4CWAX5MQqvS
-	 FTMoC3tLVr0Rg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B350454877;
-	Wed, 16 Dec 2026 18:55:31 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 11:55:24 -0700
-Subject: [PATCH 2/2] drm/print,dyndbg: restore __drm_debug to uint from
- ulong
+	s=k20260515; t=1797447345;
+	bh=P6bPhe+mffMf7dFHiEZ7NphowxkIOGZwM85wXF7ffHs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jw5G1XSmXbls4sDWewUw7MggbQKqpljRvyWhTm+eSIfo4FzJG2Ng38+7ZposA/k6n
+	 AHI8mRA5DvvRV6pqIznMdRqcKXVs4VxBELU+2hS5zVBjQe0or4sSRfYQbWjcAe6QkL
+	 BWq/fpbFto4jaqHh4+ZjrcoK7fAnK6FwShJa9jmKYcPGKuiC0x27KJ6BSjOv+g4gJ8
+	 gHaIUXCIVa3V9vK0yuAcDKgJtPmHg+jv6LMxI7HR3jDqBt9ADywbaINDLVtymSgd2n
+	 yFBUwz0Xf6FCdmM+2GEw7EmxQoSxyQ8B1aNEwCe1q9I4YQSEP5ngaO28f21VSo/S+D
+	 7GRvOwVCtj4ig==
+From: Oliver Upton <oupton@kernel.org>
+To: Marc Zyngier <maz@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode
+Date: Wed, 16 Dec 2026 10:55:33 -0800
+Message-ID: <179744729930.1095271.4225586812413016149.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,159 +71,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-drm-print-rd-mostly-v1-2-14000622b0d5@gmail.com>
-References: <20261216-drm-print-rd-mostly-v1-0-14000622b0d5@gmail.com>
-In-Reply-To: <20261216-drm-print-rd-mostly-v1-0-14000622b0d5@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jason Baron <jbaron@akamai.com>, Andrew Morton <akpm@linux-foundation.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797447330; l=5086;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=eas3Enj72cy5HyxvJIJLFk8ksG6u9MHGL2Mg4irO398=;
- b=z6c4XR3C9rlzKJ4dNzCCvznUORPqVT2Kn6/xxTEW5fEUodkMyw/2U3Rz5gwnvjY9ZBd9b87Jd
- 9LrfJ5jXYyKApbx/iKwsdyNPWnx63q99h7TfGMkTrqlAplSB8r012/w
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jim Cromie <jim.cromie@gmail.com>
+On Tue, 08 Dec 2026 08:46:14 +0000, Fuad Tabba wrote:
+> Changes since v1 [1]:
+>   - Kill the VM if a guest enters AArch32 when it isn't allowed. (Marc)
+>   - New patches to kill a protected VM in that case as well.
+> 
+> If a guest enters AArch32 when it isn't allowed, KVM lets the VMM
+> initialize the vCPU again. With NV, that can free the VNCR page that
+> the virtual timer still reads. This series kills the VM instead.
+> 
+> [...]
 
-Restore __drm_debug and struct ddebug_class_param.bits to uint from
-ulong; 64 flags is more than we will ever need, and is not effectively
-usable with the interface:
+Applied to next, thanks!
 
-  # 64 bits would be unwieldy here
-  echo 0x12345678 > /sys/module/drm/parameters/debug
+[1/4] KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't allowed
+      https://git.kernel.org/kvmarm/kvmarm/c/53dedc90e151
+[2/4] KVM: arm64: Remove AArch32 from the host's view of protected VMs
+      https://git.kernel.org/kvmarm/kvmarm/c/a8cd5754a3ca
+[3/4] KVM: arm64: Update the host's copy of a protected vCPU's mode on every exit
+      https://git.kernel.org/kvmarm/kvmarm/c/2ae542c224d1
+[4/4] KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
+      https://git.kernel.org/kvmarm/kvmarm/c/e07fdc67ceba
 
-drm_debug_bitmap.bits points at extern __drm_debug so dyndbg updates
-it as shared state for drm_debug_enabled() and other ad-hoc debug
-checks outside classmaps' remit. That pointer coupling requires
-__drm_debug, module_param_named(..., uint), and
-ddebug_class_param.bits to change together in one commit.
-
-Accordingly, update lib/dynamic_debug.c to pass the local unsigned
-long `old_bits` to ddebug_apply_class_bitmap() (which uses
-test_bit()), format with 0x%x in param_get_dyndbg_classes(), and
-shrink DD_SYS_WRAP's backing variable in lib/test_dynamic_debug.c to
-unsigned int.
-
-Fixes: b9400852c080 ("dyndbg: add drm.debug style (drm/parameters/debug) bitmap support")
-Fixes: f158936b60a7 ("drm: POC drm on dyndbg - use in core, 2 helpers, 3 drivers.")
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
- drivers/gpu/drm/drm_print.c   | 4 ++--
- include/drm/drm_print.h       | 2 +-
- include/linux/dynamic_debug.h | 2 +-
- lib/dynamic_debug.c           | 8 +++++---
- lib/test_dynamic_debug.c      | 2 +-
- 5 files changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_print.c b/drivers/gpu/drm/drm_print.c
-index 50cdeb1b15e2..2e7685849f44 100644
---- a/drivers/gpu/drm/drm_print.c
-+++ b/drivers/gpu/drm/drm_print.c
-@@ -40,7 +40,7 @@
-  * __drm_debug: Enable debug output.
-  * Bitmask of DRM_UT_x. See include/drm/drm_print.h for details.
-  */
--unsigned long __drm_debug __read_mostly;
-+unsigned int __drm_debug __read_mostly;
- EXPORT_SYMBOL(__drm_debug);
- 
- MODULE_PARM_DESC(debug, "Enable debug output, where each bit enables a debug category.\n"
-@@ -56,7 +56,7 @@ MODULE_PARM_DESC(debug, "Enable debug output, where each bit enables a debug cat
- "\t\tBit 9 (0x200) will enable DRMRES messages (managed resources code)");
- 
- #if !defined(CONFIG_DRM_USE_DYNAMIC_DEBUG)
--module_param_named(debug, __drm_debug, ulong, 0600);
-+module_param_named(debug, __drm_debug, uint, 0600);
- #else
- /* classnames must match vals of enum drm_debug_category */
- DECLARE_DYNDBG_CLASSMAP(drm_debug_classes, DD_CLASS_TYPE_DISJOINT_BITS, 0,
-diff --git a/include/drm/drm_print.h b/include/drm/drm_print.h
-index 0805903c093b..d3c302a770e9 100644
---- a/include/drm/drm_print.h
-+++ b/include/drm/drm_print.h
-@@ -39,7 +39,7 @@ struct drm_device;
- struct seq_file;
- 
- /* Do *not* use outside of drm_print.[ch]! */
--extern unsigned long __drm_debug;
-+extern unsigned int __drm_debug;
- 
- /**
-  * DOC: print
-diff --git a/include/linux/dynamic_debug.h b/include/linux/dynamic_debug.h
-index 05743900a116..dc21e3a8e86f 100644
---- a/include/linux/dynamic_debug.h
-+++ b/include/linux/dynamic_debug.h
-@@ -124,7 +124,7 @@ struct _ddebug_info {
- 
- struct ddebug_class_param {
- 	union {
--		unsigned long *bits;
-+		unsigned int *bits;
- 		unsigned int *lvl;
- 	};
- 	char flags[8];
-diff --git a/lib/dynamic_debug.c b/lib/dynamic_debug.c
-index 18a71a9108d3..644f87d6969c 100644
---- a/lib/dynamic_debug.c
-+++ b/lib/dynamic_debug.c
-@@ -681,8 +681,9 @@ static int param_set_dyndbg_classnames(const char *instr, const struct kernel_pa
- 				continue;
- 			}
- 			curr_bits ^= BIT(cls_id);
--			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, dcp->bits);
-+			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, &old_bits);
- 			*dcp->bits = curr_bits;
-+			old_bits = curr_bits;
- 			v2pr_info("%s: changed bit %d:%s\n", KP_NAME(kp), cls_id,
- 				  map->class_names[cls_id]);
- 			break;
-@@ -754,7 +755,8 @@ int param_set_dyndbg_classes(const char *instr, const struct kernel_param *kp)
- 			inrep &= CLASSMAP_BITMASK(map->length);
- 		}
- 		v2pr_info("bits:%lx > %s\n", inrep, KP_NAME(kp));
--		totct += ddebug_apply_class_bitmap(dcp, &inrep, dcp->bits);
-+		old_bits = *dcp->bits;
-+		totct += ddebug_apply_class_bitmap(dcp, &inrep, &old_bits);
- 		*dcp->bits = inrep;
- 		break;
- 	case DD_CLASS_TYPE_LEVEL_NUM:
-@@ -796,7 +798,7 @@ int param_get_dyndbg_classes(char *buffer, const struct kernel_param *kp)
- 
- 	case DD_CLASS_TYPE_DISJOINT_NAMES:
- 	case DD_CLASS_TYPE_DISJOINT_BITS:
--		return scnprintf(buffer, PAGE_SIZE, "0x%lx\n", *dcp->bits);
-+		return scnprintf(buffer, PAGE_SIZE, "0x%x\n", *dcp->bits);
- 
- 	case DD_CLASS_TYPE_LEVEL_NAMES:
- 	case DD_CLASS_TYPE_LEVEL_NUM:
-diff --git a/lib/test_dynamic_debug.c b/lib/test_dynamic_debug.c
-index 77c2a669b6af..2fb9b3889f67 100644
---- a/lib/test_dynamic_debug.c
-+++ b/lib/test_dynamic_debug.c
-@@ -40,7 +40,7 @@ module_param_cb(do_prints, &param_ops_do_prints, NULL, 0600);
-  * - tie together sysname, mapname, bitsname, flagsname
-  */
- #define DD_SYS_WRAP(_model, _flags)					\
--	static unsigned long bits_##_model;				\
-+	static unsigned int bits_##_model;				\
- 	static struct ddebug_class_param _flags##_model = {		\
- 		.bits = &bits_##_model,					\
- 		.flags = #_flags,					\
-
--- 
-2.56.1
-
-
+--
+Best,
+Oliver
