@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463713;
-	b=WXW7++XtoNi684TqdkjQbkkJcxdjQ9asr6jPWJuIcO9wJrCyqVAuS3dShzF/zBNC8rEg
-	 LJB60t2Td9je9gf/6pRH+4d70tDjyL11I2dtrWMg0ohpGKrv7A8WMohALfVZqZqLctj4y
-	 5ywZymt+GbVM12lT/mNHJxxM1hs4NpwALDOGmkiEPxOIt0T/Suxaf6cE7nm1o/T6iAN9J
-	 K+jUWf+WMSzYAv3HuU+J+pATgJhR7BcOIpdHwtOmRaVmdPUBK7CTke2Povh31AA5vQUJK
-	 y5BuspNiuuYGenHs2O+12OuK0xWdfFt3oB1vOsvu/Ajz1G376L9b5IN8v2d+hB4JGaA==
+	t=1797463836;
+	b=re1hDT2KFjHF7EEqKSJJyiKWiX0V0sTcdb/R5yZGFaBrldu4yecKGHCDOip/svjz+hnv
+	 rPdE9Xn49/Bcb748p0RSdgI3WXukFopGJtEe5yvrfNxHkoikeaAYirqZnjREnnlIxrnS2
+	 5qItkyrCcNkor1mqPEoZZBPP0MM3T+eOjAnee0qD8p85JpVoqe1jy1QAC9rQMQYlmKgQR
+	 /AcNDD8Cz1EdsRvOxE8BrzXY3e0HNNlhc4n3zn/4Ff+ymEK63a4XQtO2lkH19GXV1QOWU
+	 TIB48odI54m1JiyLrqqYqxC9r696zH5uLGaISVaTptqsoPMW00A0cOrfcVcclkQtm3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463713;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=OagJKVRDJbKgvspitj/Qj7IVBWJzL9Odh6Hi35hrk3A=;
-	b=okt9w7uSN01TLoNA0DA/98RErXQQYde5dzYDMJ/DY5iFUG3sUkunYrcuZzKs520T4j0+
-	 ab0wb86yC8u8EP/z/3s2xJUZo21v2f8jwN2LmAi4XyqHMiwXikvxkT4Vkp+3y5LkQG+UO
-	 1RMNtt0xZQsG1tG+TAifb4cH6uIcqPHVFDFMnLyW1okM6buUzNVMYYBQzSMTOC+5AbRyk
-	 lN2PqXzMjZwPtyd356g6FD2Yoss5QL81ecf6Ff7Uml0XgU7JCmDmsA1l2/vKehNQEgFIy
-	 aaHRGaIhSvJb81qRa9rj+8PWZ+5IrSgILdz4Fen2GywH6SKM4Sbn17hrnY41hO06dwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463836;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kmrqnzvrGy1kkYWHvmrEndNSe5EwbVpn7tj0Are7IDg=;
+	b=hebCSrGFl2XNtHGatIB2ARfrskLkcWQEJv6ggQzCX+iTNCdAX2XH0KsI0uaUdTPnO7HD
+	 fYlxULXGItqOIB08O0I5+86I0Gy6jI6spS2eOJDnmZGKarEDsyQpm5AlMQW8Q2DXjHqQA
+	 oob8Eme8hGawx3iHbgWl+Wgt1dB2VLJ1rQaP0TRD7JzHugFvZRb8zxSNOA1urNQo1RoHF
+	 SEDNvthtZnbBxs5ZHhSOfloFFoQQkP7DILmimGzEK7k6FCvvA9xwQ80nAcfW3avOzImGf
+	 N7y5MKUSttVmidSpMRh/sMEyep0IsJqHR5M1xRI3hJ45tKU2+DaUvrPk/x6k2iy708g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WFgA2c7f;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F3E6606A31D;
-	Wed, 16 Dec 2026 23:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F3E6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjxsWHrG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 22B96606A329;
+	Wed, 16 Dec 2026 23:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WFgA2c7f
-Received: from [10.4.158.9] (unknown [4.194.122.170])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 1FE5B20B7169;
-	Wed, 16 Dec 2026 15:28:28 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1FE5B20B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797463712;
-	bh=OagJKVRDJbKgvspitj/Qj7IVBWJzL9Odh6Hi35hrk3A=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
-	b=WFgA2c7fp+vW41krjFBNMTeuC1he0U4qY46Q73342S+UcveBbERcdNSMDhw7oVWLY
-	 teD7yHj8mILzMZ0nVE/u7BIhdDHQRnIPk7ZT5Yz3DSsLeGj5dJB/BAlGM/22wWxhty
-	 96Px4WvPcjemxKevvIMUbf5dRm329RYgAyxkplqM=
-Message-ID: <a700976e-22db-4b98-a4d6-0cd62cd50d61@linux.microsoft.com>
-Date: Wed, 16 Dec 2026 15:28:22 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjxsWHrG
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3C7991F01565;
+	Wed, 16 Dec 2026 23:30:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797463835;
+	bh=kmrqnzvrGy1kkYWHvmrEndNSe5EwbVpn7tj0Are7IDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JjxsWHrG/bSmI1W3yrPco1H7NJ5SFpKnSwcGCTiuolsm9KIA1XHv/S5HvkvgvFTp4
+	 zUBR2kOUMvwPyYBtYzxi+g+5oxoCalXx5ODfwuwGTULo7Fk5l4tfJCGGTdQj0sVyrt
+	 ASTJiDu5bRP6miqnxZr0YgQBZ2CDn6J7MS7WZq4pmvDEuuN190/e4qwOoBOu4ttF+o
+	 IfYW1cmu19vGB76ypPrnAsI92gkFTX3I33jTNVHUwhWmSvIJXG4SC+z/D+p1wxyinO
+	 pKvNLQA8F4O8fk5tdE3CDpLTpGcP32otRZk9IdEwXL0IAIGPiAU27O5FrBydxOWYlP
+	 ij4WwV/iSt2TA==
+Date: Thu, 17 Dec 2026 01:30:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v3 00/37] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <ayMfGN4s01V-kPKT@kernel.org>
+References: <20261216210111.2704474-1-jarkko@kernel.org>
+ <ayMH1ijKU4wlibYo@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,107 +80,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Kameron Carr <kameroncarr@linux.microsoft.com>
-Subject: Re: [PATCH] Drivers: hv: Remove loop from hv_do_rep_hypercall_ex()
-To: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- Mukesh R <mrathor@linux.microsoft.com>, haiyangz@microsoft.com,
- wei.liu@kernel.org, decui@microsoft.com, mhkelley58@gmail.com
-References: <20261216224047.1992027-1-mrathor@linux.microsoft.com>
- <4c01de33-5088-47bb-967d-5bbf66254a9c@linux.microsoft.com>
-Content-Language: en-US
-In-Reply-To: <4c01de33-5088-47bb-967d-5bbf66254a9c@linux.microsoft.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------ejdU1aAhT8yR0VAQL1JqjZfC"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayMH1ijKU4wlibYo@kernel.org>
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------ejdU1aAhT8yR0VAQL1JqjZfC
-Content-Type: multipart/mixed; boundary="------------U6Ew7v0j27Yj00SXUGOtHD4F";
- protected-headers="v1"; hp="clear"
-Message-ID: <a700976e-22db-4b98-a4d6-0cd62cd50d61@linux.microsoft.com>
-Date: Wed, 16 Dec 2026 15:28:22 -0800
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Kameron Carr <kameroncarr@linux.microsoft.com>
-Subject: Re: [PATCH] Drivers: hv: Remove loop from hv_do_rep_hypercall_ex()
-To: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- Mukesh R <mrathor@linux.microsoft.com>, haiyangz@microsoft.com,
- wei.liu@kernel.org, decui@microsoft.com, mhkelley58@gmail.com
-References: <20261216224047.1992027-1-mrathor@linux.microsoft.com>
- <4c01de33-5088-47bb-967d-5bbf66254a9c@linux.microsoft.com>
-Content-Language: en-US
-In-Reply-To: <4c01de33-5088-47bb-967d-5bbf66254a9c@linux.microsoft.com>
+On Wed, Dec 16, 2026 at 11:51:22PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 16, 2026 at 11:00:34PM +0200, Jarkko Sakkinen wrote:
+> > [4] tpm2-library and tpm2sh
+> >     https://github.com/jarkkojs/tpm2-library
+>  
+> 1. Corrected Git: https://github.com/puavo-org/tpm2-library
+> 2. tpm2sh: https://crates.io/crates/tpm2sh
+> 3. AppImages for tpm2sh (x86, arm64): https://github.com/puavo-org/tpm2-library/releases/tag/1.4.6
 
---------------U6Ew7v0j27Yj00SXUGOtHD4F
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I'll drop tpm2sh 1.2.7 compatibility hack, and the next version
+will have only single order. I forgot to remove it. I needed
+that for internal needs.
 
-On 12/16/2026 2:53 PM, Easwar Hariharan wrote:
-> On 12/16/2026 14:40, Mukesh R wrote:
->> While a rep hypercall on HW confidential VMs (aka CVMs) returns back w=
-hen
->> timeouts occur, on regular VMs it returns only on success or failure. =
-Upon
->> success, the rep comp is guaranteed to be same as the rep count.
->> So remove the unnecessary loop. Since, historically a loop has always
->> existed for the repeat hypercalls, add a WARN() to catch any issues.
->>
->> Also, nmi intervals are rather large, in seconds. Any hypercall that
->> is stuck for that long is unacceptable. Remove touch_nmi_watchdog()
->> to catch such bugs.
->=20
-> What bugs are we trying to catch here? That exist in the hypervisor? If=
- so,
-> I'm not sure we should upstream that change and worsen the guest experi=
-ence
-> with WARNs to help improve the hypervisor. That part of the change, at =
-least,
-> should remain in a testing patch out-of-tree in some sort of CI branch =
-to catch
-> hypervisor perf regressions, IMHO.=20
->=20
+I'll spin off because of this v4, so that we can discuss about
+non-ambiguous spec target (and possibly Sashiko issue free but
+that is not relevant as issues were minor).
 
-I believe this patch is a result of conversations with Michael
-Kelley[1].
-
-The primary motivation is to remove the duplicated loop logic from the
-handling of hypercall timeouts on CVMs[2], not to catch bugs.
-
-We are essentially moving the loop logic, so this code is already being
-touched. I think Mukesh provides a good reason why
-`touch_nmi_watchdog()` is not worth keeping.
-
-As for the WARN(), your question of what bugs we are trying to catch is
-worth considering.
-
-
-[1] https://lore.kernel.org/linux-hyperv/MN2PR02MB6863FF662BD4BD71FFE9A25=
-BD4542@MN2PR02MB6863.namprd02.prod.outlook.com/
-[2] https://lore.kernel.org/linux-hyperv/20261216221443.1983133-4-mrathor=
-@linux.microsoft.com/
-
---=20
-Regards,
-Kameron
-
-
---------------U6Ew7v0j27Yj00SXUGOtHD4F--
-
---------------ejdU1aAhT8yR0VAQL1JqjZfC
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJEEARMIADkWIQQ6ZJyn7oYuVMHm0np8OnL/BGG3DAUCayMelhsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDEACgkQfDpy/wRhtwzRvwD+IbxKicbWlAheC2GnHBbu
-IMUrYJgFBoc1hmcze29796UA/joL5ohNousV+bvgB3ExNnLnTfH0e4VThK7l9TqA
-jqC4
-=DXQ7
------END PGP SIGNATURE-----
-
---------------ejdU1aAhT8yR0VAQL1JqjZfC--
+Br, Jarkko
