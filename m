@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441635;
-	b=kfFIQHxWX9Si6SapgJrXwVJ5zdQgHDzU8Qz9cnXrhv2q7qCpwiW+mBSk1aoTkOwdKFBm
-	 1xREDh28dhcsHt3oQNiN9hxjf50evFGqoc9rJlJ0wtj8SZllhXkJv5M/5KPtN7PUHp8dr
-	 YjkRFVorGjnHj7As4TBB9k2Ax41xHD3l4JgU9x5uIMBD2C9+HRfAo6v9o3nXZlKd9Q0Zq
-	 /uS5mFiJTkDXg+XKFwSFakVU0uhHmW9kuap7iCjCbJa3djuqIjUjeOne4wnFC/V8ea50W
-	 U1akrQVVhW5A/UCb1UROS/jotRX90sjkBiF3FMs49BoFBcZ65QGuxnWBTx3Q7Q2e5Ow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441635;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797441693;
+	b=MtF4fNTf+aCrLiz7JvJLV2hmvbUDbyfaF5zP/Bxl4MmaBGCz48TSWL01DsUDhMfpFagi
+	 U0D/64hNkayekDF3uDZYr+TsxZ9v7C6zBdYKlRD4pZIDvxzzZ6RE92tJ1IsHsSBkN/aO2
+	 qS/ATcEE6QOGBzcYG1ElfhcH4ZL/FDTkIpIcm0TE5Kdaw8ekr+adC0L82gbjosPjZkhsD
+	 CSI/LC/PX/zmYtURRPXnnUU2ufbXv7jeq7EGh/eRpM5jPkKLPNHQvvcpl+VGLbNHm3p67
+	 lMDO+7NdjZg7ImzXQYosf4Hkn3458v7jWoJxlfpR8QceGZfzzMDlV6ma5d0F2qKHOJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441693;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=R2zlvWyiA/cbRVKq35svorVVe6vP3mhNkRR5lmLR6Jc=;
-	b=2RqWTDXApQtWGz8EUAGfQMcQ6MpOxbIUQLR8+Oo4hD5FQMvreNRWExM536WLhNJS+Chu
-	 nginbpgSoCLnUC9vYPv79/C/iSCJPV+tkYNmjGSr2gCSyPZm1v4ZE1J4jdCZhP+qE3jKF
-	 +miIHjDg4CyUulsX0yCyxxQH8Aijn5VRdgwz62ONU5WeOWzOK7nBJhBeX3azw4b4k90Ge
-	 fjtFQ6SZ3ymlvg1GzJvCbSPQquJLrr3iwyCCjcA3ycLSdEKkxDhoo+i1d2c1G6+xmnBMw
-	 LdUCpRh3JHyzm/1Ka4+oQNaw71FN5WpdmAHvqTAUAtb7vZR96d01M+FviO10t4nMrRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ewZQ57eIe44pceKYXKDQogvpHxcmsOziVBKNJ8211Ns=;
+	b=KWVTWBE9Xc1t2GxA6IswzynL1oHBfB7JkJvXOOJHoDrlleqB5zA7pUNpPPP78wYW++Il
+	 hNnV9Eb6U3jx7rXJV63DdE7LVrjQIVQa5CaU07YKWturZ4fwT569+335YdztbViA5bQg2
+	 mecIvfB72CMuHS55WX2AI9TqwhnDoiHp5biK3bwnZZeAkcVpFtdVnaAU7Dd0i/oN0nYwB
+	 AmvVzE8iN+xKi2YMW91LErxsBpKX/uA2y8/GBxPYLSair1y+2pHe8vxpabe8d6A9sNH8t
+	 hv7VtmNkG1w0cdLlJaxdMGDf/LHFT39hOc+qDh27ip2HW0oj9T3cO6b5Rh5BkgmYv8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N0Of3De1;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hFUgcz++;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6CC606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD6CC606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F87E606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F87E606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N0Of3De1
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd7ee932ffso6225e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:20:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hFUgcz++
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ffcf160dso2171646c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:21:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797441692; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PTJfP/oD1LhYcqffoO6aERxs/urNIL79A5IkNZRjJGWG5ioRuhRqw0aXzWkzIfSQpc
+         Y8RqV9qA4AKe5YdtZJ7c5g6OV88WDcw9EfJcr4sMe/x+G2MB1ZEmht+XOrmRiLN4aEGc
+         8/Ha18wupU3AO1TUvOYdgsvBUkdILMkfLPHIrFSSpsw3W+mo5QK0NVthdv4TiS26PWYd
+         C+2i9OXbb2ni7yVTG1mTt7U4eHQS6akBc1CYwgkyVTkQyJUEXL0CDRwUb5Lf2s0dY9Vc
+         bhOdhOnU+wp1tx7FOToGkiCIHasi6ml79Pj3JpW0ecL+BJZcilG+TS2IJNyop28mwDq9
+         WVlQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ewZQ57eIe44pceKYXKDQogvpHxcmsOziVBKNJ8211Ns=;
+        fh=PGi36z+YV879a5aiLCpGvVtYvwWKvwgpRAUmu0VQH5s=;
+        b=q6L9arJYvafa7rKR3QrnFR/nirw2P2bpfrlqnsU2BnkA/e7Q+lfr9zhWB89a4IYpkB
+         kYZwy5hZMvYwwEVfAG1G3D0a6R5+zosNtSvBXQUmWbQRA0I5NNeKktopsos8blqTiXu4
+         5MnASw5DiVRUV8HOED+6obYJjcZBY4TCuDy4xeEzVdUigCLBW8Atw05nUlVIHCXOH8ov
+         3ktvz9+S5xHnl88s3bCUQsbMev6Kcaix3CBC3wv7wJKeNN0aIePB/cU0Qb3CIwJJy5vQ
+         JaVSKi2BT8M9OUDQ+Gxlzadoz7nxi9ifupYCs21pJ4VUGHQPwng6kQ+ImYh8ucXyHvGy
+         qdLA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797441633; x=1798046433; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1797441692; x=1798046492; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=R2zlvWyiA/cbRVKq35svorVVe6vP3mhNkRR5lmLR6Jc=;
-        b=N0Of3De1IXsZp3CfWG0+5EkKZBRyLNCV9b5/IApBXYfv4Z2Ki6Uh+NV2N5JfPAXHVx
-         WhduishQT9gO9CZ2cr17f5k27WoG49zzGs9jMSyilusRCLgCoCh6p06NwIc6C1Tz0DDR
-         fnakQFtbHjkYGXYns2DOPjpcMq1kDxaiN8zEQeIIRUrODe0FeXAsmAdlzWsneuiDC6R5
-         lp+NUppzCPNJ34HZ+eRtsunmCU48/OhHUaAfE9wUx/JgAsfiP+GrR2mAJK2qjHNrPVAv
-         aa0p+bq34V3E1+8Yihs7htpGHKOrAaL7r8Ltu6aNNBWEkj4f8PoypdygP1fMX8fr46nO
-         ny1Q==
+        bh=ewZQ57eIe44pceKYXKDQogvpHxcmsOziVBKNJ8211Ns=;
+        b=hFUgcz++ekj7RJUekjAAcUWKkZZsWGMh+cSlcHgOGRzImaV0CRlb9h7MerAqFRmGDq
+         tvCTqqfU+riMxwRiUaoy/ZnyTyFNymgCWCeOO2R4N2cgf9Zaqz6oQztnnxylhMgDc8g2
+         oIxoxy5CicS5AmbbyPKSWWF9qjnSNtSKn/ZETL/gIlDQIQPIcVO3AN/shbLdg5bvC63D
+         KfLjhv4V4jBnoKokJ+BaLdEE+t9ajsjtjJDBfBVnKLXGMzmI9kzJuxWZg6MXdPRpbA77
+         TjndEsP0T8X99nObthkyR3c76ku0GFcLsGU7OKIJ89CfBTD3ROAR4JhbISHEVIfT7oTF
+         9yRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441633; x=1798046433;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797441692; x=1798046492;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=R2zlvWyiA/cbRVKq35svorVVe6vP3mhNkRR5lmLR6Jc=;
-        b=vZekNRj11B0Hrtk1Fx6EqJZCpAxtIVYokUDw9UZ5pJ+QnRv9eS797jWqAb0AsZUlYW
-         txC5Al/xBzjrT5RSIP8IGWLd6MKar+Utco+shFTa1Vl2vPlrF9vCvws9jU6iM3nco5tf
-         JXroW3puJYWeplhq5/z+A0JDmSe372w1NjedxSt8mQpX1P9uGzsGXRRrDpCPQGJxsb9g
-         jnsYJpRDZc+mXORka7IUAgDfncjkKOryml5x0fU8znn1Ecdmy1IyDbkeS4KB3jjYse+C
-         mcsqb+pEBrHnOLyYUSW6d/3NXbiV0h3kw57L9tYY8gPhvxtHrotbNCupqu4nBzX+bSjw
-         9Ncw==
-X-Forwarded-Encrypted: i=1; AL+hErE0WiCvv2YCpAk07fL76AxDGr93mNaXLDndHAwAuVA6A4Jb3sJghjuUulUtyZtehtqQDp6NiUpyC50GdO0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkkyzwv5eSMtOCwF4QPg+uAl+06SAImP2zU/fkiK0vNBrGPwhR
-	cpvuEzftxEzE9TLzg973sWiyfISveuYcpSDesprp0QcD7jK8D14XhhBNnIXQIplmng==
-X-Gm-Gg: AZFdTZcwY0o2ylJemAWS1RTwfWDuHVadJF+tC5qrol4etoGDcX4uAIU5lZUSvmvuKd/
-	VnLQhQFA6ucXZzXyO+cu5ylIDcNw2IbW0zffz/w0rBYwh35pEWZUuDAJ5v0rEsn7YgYc9TNhPcz
-	hZ+gFoLZq312O3EEZMMhGpdcMc2DpSSEhqVUhqHfdL78yMrGBtt8ZfWR9eVqNek+9gguiPkfBGN
-	N/2ORRV/dcrQbCjys8ONCcUDudzXUGpS32SUVO2Y1WnElq+yWpcZ52ja2OccTd0Tx6yzuyi/Jfs
-	ujoQacM4KHTbxWKURgHKGdESGCm+bsADsBU2UT7spk0d1+0EfsPhphDguBtIfdGz2LZk31qSrhM
-	FETN3mmMZkIjhC7kVPZRR4wLArdrg/fvX2ZBlFJIMYDFkQxUM48R9ya8X3wqHmul5FJ77BBv/yt
-	2DkxfFkQ5Rz+WDpDus0pez9YAsajGnyM5Pl737kTt2xCKLIoZ8voviXs7PVcUlOZqdr0AOa2X2h
-	Jz8WQ4g9DOH+DG3XfP2Kdvdt7ALPRUW+BYGKzVxUiVTOdXR95307iEEUfuWQx+AZjeX8fK7shx0
-	nFMe8iHSVyuZK1hILA7JT5exNhG+0vG6/Wars03h4Cy21loqGQZIRQj/GbmyFgo8L3hvlryQc0Q
-	uYOe9oWiEyuf2tKZ8
-X-Received: by 2002:a05:600c:4e8a:b0:4bd:9327:b06b with SMTP id 5b1f17b1804b1-4bd9327b0f9mr504305e9.31.1797441632367;
-        Wed, 16 Dec 2026 09:20:32 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm6901734f8f.35.2026.12.16.09.20.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:20:31 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:20:27 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <ayLIW_pfXCMyldTX@google.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+        bh=ewZQ57eIe44pceKYXKDQogvpHxcmsOziVBKNJ8211Ns=;
+        b=TNMTsBy+1/remTwpAa/s8kTVhzC7zFvjsjbWpUN7xM3h8hYbeQbfPOFQpcVe8Zjxla
+         b5xGKP8XmJ2Yvsw7jboo3L3Icug3uEjx/4aYmna2ADWP8+X/OZgJyIJ3vZik7wB0qwn9
+         5+QlquD3+cByGy3aHTWV1dNaxEL0Oi4UsRY3vnm/7fH6al146k2wzzCFz8k7Pa+KoVQA
+         qthN23rUnjMWW8JATtwa1DcgKmNzl8Lz87gR0KYRLRnWznmipAX23L/ykb/qrRCW3iDD
+         +1C51ETnvp7EW+WAGpnJ6KinfU1G15gAHiWatxXjtj+NhotrdgPseCBeEnZs85jzRcmS
+         mVsQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4c62jM5Gq8/EFVh+zu9dwhVvPjXQWuHL9KN04xN10j3y5Lu/NlkwFRJSs4M/QGs01wfrXmcn1qdDGEuc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbQQEVB/jlaYzTbDJwI2/qvFBtcvHsj1eO2amGnZJtNgMVtltB
+	qCtltdAphPlrn+Sk5K5DLdn1mBok/J6j05EZQLiUGQlje0ZNrqhwmJjXsoMX6WF2UuYV4HmItLL
+	W3fFaZchtxm6QrIkQkkOsTt0Odwb0VV5SonEt3vAy
+X-Gm-Gg: AZFdTZej81RcDEIYiLwsiwxj3eyCZto3vkmi9Alp8lgmAX5XLqBdZxBKdvPV9TSHbH4
+	xHaxpt0bOoTlIcLOWXOWPscleA+SE1843W9jJjTzsMRxCW9G3HyEqRrvhgA7ghSJUZinFF4X1KQ
+	AlyATSRWm+ilPflHrxLaqEn80pzGawNz/0kt7A4Rosjkw2NXLRhMKZlPsUFbZYP38H+jfm/e36V
+	Srj46T9k0EGG7UaY1TkLNDxQioxl6XpSamlujWaDkPexO7PdU1fn7PGbA+O5pvCiTzygzKYbfAC
+	2C9TzgnHhND/kJS+sPxuoM32gPcdVE9qvE6JD54O811oKUvyiffXdggbjbLeyhiMGFzjh5DKQ3J
+	XQ0uHa548iKqCT9T5MpXvSzg1wftL2u9ZPSipWAUP2/j+Tc5g/jQ9UIXL
+X-Received: by 2002:a05:701a:cb88:20b0:1b7:732f:f18 with SMTP id
+ a92af1059eb24-1b8ebfe4908mr2593438c88.11.1797441690809; Wed, 16 Dec 2026
+ 09:21:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,178 +104,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+References: <20261215193523.985078-1-zide.chen@intel.com>
+In-Reply-To: <20261215193523.985078-1-zide.chen@intel.com>
+From: Chun-Tse Shao <ctshao@google.com>
+Date: Wed, 16 Dec 2026 09:20:54 -0800
+X-Gm-Features: Aa3M54oAwQYpxUVZDz_kZNFTk-sfQluwiKlqV-FIsejk-3Oq0JB8G7fV5jO70rI
+Message-ID: <CAJpZYjWo99ubuxGn6qUg+dKj5HDo04=TAv=tyLuQrsLp8e34QQ@mail.gmail.com>
+Subject: Re: [PATCH v2 00/14] perf/x86/intel/uncore: Fix 64-bit counter config
+To: Zide Chen <zide.chen@intel.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Andi Kleen <ak@linux.intel.com>, 
+	Eranian Stephane <eranian@google.com>, linux-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, Dapeng Mi <dapeng1.mi@linux.intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 11:33:58PM -0800, Nicolin Chen wrote:
-> In CCA, the ACPI/etc doesn't tell the OS whether the SMMU is a confidential
-> T=1 instance or a normal T=0 one. Instead, it has to be learned by issuing
-> a trusted RSI. Before the kernel can operate the trusted T=1 IOMMU, it also
-> has to validate all the information that it gets from ACPI against the true
-> information that it gets from the RSI call, to ensure the ACPI is correct
-> and prevent substitution attacks.
-> 
-> Use RSI_VSMMU_GET_INFO during probe and require the returned register range
-> to match firmware. Then use RSI_ARCH_DEV_ACTIVATE before mapping registers.
-> 
-> Currently the driver doesn't support a T=0 SMMU inside a realm. For example
-> it doesn't make the page table allocations into shared memory. If we are in
-> a realm reject any SMMU that is not T=1.
-> 
-> Once the SMMU is activated, its DMA will follow the DEV_FLAG_DMA_CC_PRIVATE
-> rules. It must set that flag to ensure its coherent allocations for its own
-> structures are allocated from private memory, not the SWIOTLB shared pool.
-> 
-> Also skip the Tegra241 CMDQV in the realm world. The CMDQV hardware can be
-> used in realms. But neither the RMM spec nor the RMM firmware supports the
-> CMDQV yet. From a guest perspective, there is no way to verify the NVDA200C
-> ACPI device with the RMM yet. Thus, its MMIO space cannot be used for now.
-> 
-> Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-> Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
-> ---
->  drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 78 ++++++++++++++++++++-
->  1 file changed, 77 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> index 6d4520c473086..f71982d72cae7 100644
-> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> @@ -11,9 +11,11 @@
->  
->  #include <linux/acpi.h>
->  #include <linux/acpi_iort.h>
-> +#include <linux/arm-rsi-cmds.h>
->  #include <linux/bitops.h>
->  #include <linux/crash_dump.h>
->  #include <linux/delay.h>
-> +#include <linux/dma-mapping.h>
->  #include <linux/err.h>
->  #include <linux/interrupt.h>
->  #include <linux/io-pgtable.h>
-> @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
->  	struct platform_device *pdev;
->  	struct device_node *np;
->  
-> +	/*
-> +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
-> +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
-> +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
-> +	 * standard SMMU for now.
-> +	 */
-> +	if (is_realm_world())
-> +		return;
-> +
+Thanks for the fix, Zide! Verified on DMR, GNR, SPR, ICX, and SKX
+hardware (MMIO/PCI multi-event stride, 64-bit upper-dword/umask ops,
+PCU filter bands, GNR CMS, and IMC format/threshold fixes)
 
-This seems like the wrong place to have such checks. Shouldn't the RMM
-or the guest bootloader enforce that and not the driver code (i.e
-there is no handle for it and this function will return anyway in the
-next line?)
+Tested-by: Chun-Tse Shao <ctshao@google.com>
 
-For example in pKVM, pvmfw will check the DTB to reject any silly
-configs from the untrusted host.
 
-I'd expect that CCA to have something similar or it can attest
-it from RSI?
-
-Same for ACPI below.
-
-Thanks,
-Mostafa
-
->  	np = of_parse_phandle(smmu_node, "nvidia,cmdqv", 0);
->  	if (!np)
->  		return;
-> @@ -5572,8 +5583,19 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
->  static void acpi_smmu_dsdt_probe_tegra241_cmdqv(struct acpi_iort_node *node,
->  						struct arm_smmu_device *smmu)
->  {
-> -	const char *uid = kasprintf(GFP_KERNEL, "%u", node->identifier);
->  	struct acpi_device *adev;
-> +	const char *uid;
-> +
-> +	/*
-> +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
-> +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
-> +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
-> +	 * standard SMMU for now.
-> +	 */
-> +	if (is_realm_world())
-> +		return;
-> +
-> +	uid = kasprintf(GFP_KERNEL, "%u", node->identifier);
->  
->  	/* Look for an NVDA200C node whose _UID matches the SMMU node ID */
->  	adev = acpi_dev_get_first_match_dev("NVDA200C", uid, -1);
-> @@ -5779,6 +5801,56 @@ static struct arm_smmu_device *arm_smmu_impl_probe(struct arm_smmu_device *smmu)
->  	return ERR_PTR(ret);
->  }
->  
-> +static void arm_smmu_clear_realm_private(void *dev)
-> +{
-> +	dma_set_cc_private(dev, false);
-> +}
-> +
-> +static int arm_smmu_probe_realm_vsmmu(struct arm_smmu_device *smmu,
-> +				      const struct resource *res)
-> +{
-> +	struct device *dev = smmu->dev;
-> +	unsigned long rsi_ret;
-> +	phys_addr_t top;
-> +
-> +	if (!is_realm_world())
-> +		return 0;
-> +
-> +	/*
-> +	 * Currently the driver does not support a T=0 SMMU inside a realm. For
-> +	 * instance it does not make the page table allocations into shared
-> +	 * memory. If we are in a realm reject any SMMU that is not T=1.
-> +	 */
-> +	rsi_ret = rsi_vsmmu_get_info(res->start, &top);
-> +	if (rsi_ret != RSI_SUCCESS) {
-> +		dev_err(dev, "RSI_VSMMU_GET_INFO failed for %pr: %lu\n", res,
-> +			rsi_ret);
-> +		return -ENODEV;
-> +	}
-> +
-> +	if (top != res->end + 1) {
-> +		dev_err(dev, "VSMMU range %pr ends at %pa\n", res, &top);
-> +		return -EINVAL;
-> +	}
-> +
-> +	rsi_ret = rsi_arch_dev_activate(res->start, RSI_ARCH_DEV_SMMUV3);
-> +	if (rsi_ret != RSI_SUCCESS) {
-> +		dev_err(dev, "RSI_ARCH_DEV_ACTIVATE failed for %pr: %lu\n", res,
-> +			rsi_ret);
-> +		return -EIO;
-> +	}
-> +
-> +	/*
-> +	 * Once activated, the SMMU DMA follows DEV_FLAG_DMA_CC_PRIVATE so its
-> +	 * queues and tables are allocated from private memory, not the SWIOTLB
-> +	 * shared pool. It only translates for a device we've requested the RMM
-> +	 * to put into T=1.
-> +	 */
-> +	iommu_device_set_cc_private(&smmu->iommu, dev);
-> +
-> +	return devm_add_action_or_reset(dev, arm_smmu_clear_realm_private, dev);
-> +}
-> +
->  static int arm_smmu_device_probe(struct platform_device *pdev)
->  {
->  	int irq, ret;
-> @@ -5814,6 +5886,10 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
->  	}
->  	ioaddr = res->start;
->  
-> +	ret = arm_smmu_probe_realm_vsmmu(smmu, res);
-> +	if (ret)
-> +		return ret;
-> +
->  	/*
->  	 * Don't map the IMPLEMENTATION DEFINED regions, since they may contain
->  	 * the PMCG registers which are reserved by the PMU driver.
-> -- 
-> 2.43.0
-> 
+On Tue, Dec 15, 2026 at 11:47=E2=80=AFAM Zide Chen <zide.chen@intel.com> wr=
+ote:
+>
+> Prerequisites:
+> - Patch 01 ("perf/x86/intel/uncore: Add Granite Rapids CMS PMU support")
+>   was originally submitted as a standalone patch:
+>   https://lore.kernel.org/linux-perf-users/20261013194005.96615-1-zide.ch=
+en@intel.com/
+>   It is included here as Patch 01 to avoid merge conflicts.
+>
+> Changes in v2 (no logical changes):
+>
+> - Included the Granite Rapids CMS PMU patch as Patch 01.
+> - Split Patch 10 from v1 Patch 08 to cleanly separate dropping the
+>   redundant SPR_UNCORE_PCI_COMMON_FORMAT() macro from dropping the PCI op=
+s.
+>   (Sashiko)
+> - Addressed review feedback and cleanup across patches. (Sashiko, Dapeng)
+> - Collected Reviewed-by tags from Dapeng Mi on Patches 02-06, 08-09,
+>   11-12, 14, and on Patch 01 from Dapeng Mi and Ian Rogers.
+>
+> v1: https://lore.kernel.org/linux-perf-users/20261205032253.258646-1-zide=
+.chen@intel.com/T/#t
+>
+> Zide Chen (14):
+>   perf/x86/intel/uncore: Add Granite Rapids CMS PMU support
+>   perf/x86/intel/uncore: Fix PCU filter band mask calculation
+>   perf/x86/intel/uncore: Fix ICX UPI and M3UPI box control offset
+>   perf/x86/intel/uncore: Replace CTL_OFFS8 box flag with type flag
+>   perf/x86/intel/uncore: Fix DMR MMIO counter control stride
+>   perf/x86/intel/uncore: Drop spr_uncore_mmio_ops for generic MMIO
+>   perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and HBM event formats
+>   perf/x86/intel/uncore: Program upper dword in generic ops
+>   perf/x86/intel/uncore: Drop spr_uncore_pci_ops for generic PCI
+>   perf/x86/intel/uncore: Drop redundant SPR_UNCORE_PCI_COMMON_FORMAT()
+>   perf/x86/intel/uncore: Fix SKX/SNR/ICX PCI extended umask truncation
+>   perf/x86/intel/uncore: Program SNR PCIe3 upper filter before enable
+>   perf/x86/intel/uncore: Consolidate SKX, SNR and ICX PCI uncore ops
+>   perf/x86/intel/uncore: Fix DMR IMC threshold field
+>
+>  arch/x86/events/intel/uncore.h           |  51 +++-
+>  arch/x86/events/intel/uncore_discovery.c |  44 ++--
+>  arch/x86/events/intel/uncore_discovery.h |  10 +-
+>  arch/x86/events/intel/uncore_snbep.c     | 304 ++++++++++-------------
+>  4 files changed, 209 insertions(+), 200 deletions(-)
+>
+> base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
+>
+> --
+> 2.56.1
+>
+>
