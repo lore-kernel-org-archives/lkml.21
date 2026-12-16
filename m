@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797410587;
-	b=J3IuHgYGRrezStek/PdEXZkN1CREAAMFWGtx13n2TDYeZjcd34d4WOPXu8EKPO9wqhx6
-	 x9J48qMYjw016L0WGcgANuspkwhrVodO05uaQ6KYpIh3/e9Ssbzz0kEs+EW6U1WtT/xhQ
-	 zHGz1TbP/qi3sEfuK2JM6FopUT7G2HWF57AvhKUcsRcYss1oK+Nsozfx6PpMzW5Yu6YTn
-	 WgG6nNvEAiOi0jgi5Wrs6hTr/Yar5mFJUhPsxr5/5XM0QnuyS5X7vpdHqwWN5PdNFAawg
-	 ctW0PMJPUUWmCn8zwsXwpGo/3MA9PhaAWLtYDERny9xEO6SMefCQyYBMvpjab1/Kqow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410587;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BPmurT69Pr6L88kifPJvyYJC2vLN+4hGCvN20vfXu3Q=;
-	b=wNZtBEV1vn3sWvQeW1W9wgvt4hku6bzrkHHDr44rVcEN8+PQ8sJLgJY1R3+kqjxMBf/m
-	 japa+g3ZuJ1oASVCE2l8mVNLx0YDRhcu4706wHr16Fqkb6N9rPPI7nTd1nde4HnWoQ6b3
-	 a3H0pnNNGyMbi/UUbWDa3P8RWU0ivR+jxAP2zMj/7YjssZzftc/m4grGuD74MWY3vPVyc
-	 DdxpyBGHL0KKwzVZcVbpvWet8c56naKDnLkFvJHS93E36RYu4TeX5ZqrQyQwlSZQxwZg5
-	 Djv/2713hsDnVfkH9fcYZ3BDf9njhJR3fZWjZmz9UssarbSfsAJnOfthyzbTONKltHA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlzHZQ+R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D16E606A336;
-	Wed, 16 Dec 2026 08:43:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlzHZQ+R
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797410586;
-	b=VEM1gW9XjCuakE+DwD70L5m4l0upObADxXe/xdz9Dww4RjQogZf/FoFFb/nfKses0zcy
-	 4+vHH6AMVVLsjA8CzoQ9L8+0eUAmIXb4Hz27EnPmUCmeu9VhSJb6FfPQtqBK9o6DHQyPI
-	 je01YrGOrMQoITbbtf8COvn53weHZZvyzP4zG+r924qRP82e9vPlsvnyHqD/tsP2tZlZl
-	 ixXXdS05GWIQ8lrZOxvuxMPcR8e/j1m5fGqfl8KZjC276cUwEAL/WAxEG9WOxPY75qft+
-	 3Qm5FPndCJeW0tPJThbprUtQeeohM+8Uo6yIwnh7ZGm0SbyPAJroxI2ToIVmgQ6C1KA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797410586;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BPmurT69Pr6L88kifPJvyYJC2vLN+4hGCvN20vfXu3Q=;
-	b=WqtefOEYst6/vTLn4blbtrAkfDP7mrFuPwCxt+R8DgLI+UyplkWDfph0qPFSowYMrWbG
-	 yWwEAWNHmdWJuFVzljYhK7znF3714r53Gudn93JbOgmgv5g0QN8kXpw2dGuWg7VgG/8Hw
-	 qHGTUstJStZ7J7GBiae9xUq7EmjK3Su3lWkSCUeChoGW1c057Ro+Vhot4i0qW/hrjP3Kl
-	 Myx5lGqkaM2cVLOts6ZnC9k9fR0StljFpqxQq0NkMYb8Gdssx/mBZNyvTefxxyQivbWXU
-	 8CZiBhy/P7kPL3CVP6l1IgxHmpLbxABaGlShlgjUO7jRn0U4RGcrtYOKWlGkCWGjabQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797410650;
+	b=ZIXsJhL3uTBH2CN33UbNkcFu2/Y4J1es06cunU+IEC7hqW8qXXN9arj2bcOI/RREEihE
+	 a6K+DpaCMKtDbFf8D8G8xsY8rssk717B4AVxbY96tL9wEl2qQHRdEYWGSBKzvQsqMJstR
+	 GsGd2lov/GLso+kp5/U+fhdrXKDeszv4NKw+FZTy3xxAFkpVUF5tx6Sm+SQUgSt1vyin/
+	 MadetjdoxsqB8fpO83vLZKZgisHj5i+JtDKv6+NEskU6w4b6+tyOzZCN3+4vaLJ4PFeGr
+	 BqYGK7XIyxJ5sHGABypnP0mKUyOQeCskJeL5nKUS6aQIFjipSeOz6yR0s71pkDSbf9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410650;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=bdFKDfCAzV5WEy3rshZ6ERRHOodEkCmZDYgS/2agxo0=;
+	b=w5ZI80XBQXsSqY5PL96ifPj2f9HL8hjCLHS+NzfTl/65uNEm3jfK4Jzg3rUTWxUE387C
+	 /VWh7eL043d0L9ceGB7kZTTvxSSObDp2nibSbuO8KPukc3M0H5mT/7DwdD3B7cpFKqpDL
+	 svYUg0X0O0FeFC87wWzcQ+EARhuAPLwFwBkP/XYggpfO3lvvWu1MdsU/FbhL1lV07J58E
+	 caQOpSR6TRiV0JXeqXvXvOWFJnqT0h70ZkFelHCV/lpceHDe9TdntKi63f623ak/hoUaA
+	 EhgdbeW0YVoo+x9pfOOWukxBd83EeyPquWRKqj//NwFYfbIcUpHudfaLQa9vY9f0r6Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=F8ibrZTx;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 976811F01562;
-	Wed, 16 Dec 2026 08:43:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410586;
-	bh=BPmurT69Pr6L88kifPJvyYJC2vLN+4hGCvN20vfXu3Q=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HlzHZQ+R+D6GMAZZJvR1Cxj5VtgeIMAXo7EgL6r15ttgwfELjDQrkBhTlHhxb1FP8
-	 s8QtEIzbwYI95u6lVGEjbu6ye4IyEY6+1+2SIWtijPx45KygtTD6D5ZfKBmOAeYGgJ
-	 PbDbGbNe42kaJ/PBu2MkcDeFRd0txlSNFM2IFY0WiEGpJdnLGZLr+VH1ZxhZGjy2hc
-	 GH6K8WYhzJV4LdPUi6r9Qteh9lr0LYyEDb6d45zGWQ7ozLVmCh3JyPuXX59kjsn5Jm
-	 41ad9IrU29C31dbfFp+nlTu+pITTSWX0zlKda5io9uXDFD+b5gFunnzchDstSNenZr
-	 fWaxp87blV5Hg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 223EC545A9;
-	Wed, 16 Dec 2026 08:43:05 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Wed, 16 Dec 2026 09:42:51 +0100
-Subject: [PATCH 1/2] ceph: retry an export target's reconnect until it is
- sent
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCB9606A320;
+	Wed, 16 Dec 2026 08:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FCB9606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=F8ibrZTx
+X-UUID: d3cce2d6f92c11f1b9cf3d4034dccee2-20261216
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=bdFKDfCAzV5WEy3rshZ6ERRHOodEkCmZDYgS/2agxo0=;
+	b=F8ibrZTxhy3z7Cr7m/2OooVNqOuJLD1NJAUGEEs3EoM8r6TW6mWHjGqv5NVEeB14G3NuQ63dVgOxJmY6Z+pUP1yAzpD7xQDGq5sJWZ+iO69wmvjK2EwMlrHFPlxaqQJG/9tBQT2QzjuE9dWxPQa2EUttfkz9VhKdKVYrrzv1oew=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:d8aa2710-6255-4c2d-9275-d8a3ee329912,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:9f02decc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: d3cce2d6f92c11f1b9cf3d4034dccee2-20261216
+Received: from mtkmbs10n2.mediatek.inc [(172.21.101.183)] by mailgw01.mediatek.com
+	(envelope-from <chris.lu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1224074017; Wed, 16 Dec 2026 16:43:55 +0800
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 16:43:53 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 16:43:53 +0800
+From: Chris Lu <chris.lu@mediatek.com>
+To: Marcel Holtmann <marcel@holtmann.org>, Johan Hedberg
+	<johan.hedberg@gmail.com>, Luiz Von Dentz <luiz.dentz@gmail.com>
+CC: Sean Wang <sean.wang@mediatek.com>, Will Lee <will-cy.Lee@mediatek.com>,
+	SS Wu <ss.wu@mediatek.com>, linux-bluetooth
+	<linux-bluetooth@vger.kernel.org>, linux-kernel
+	<linux-kernel@vger.kernel.org>, linux-mediatek
+	<linux-mediatek@lists.infradead.org>, Chris Lu <chris.lu@mediatek.com>
+Subject: [PATCH v2 1/2] Bluetooth: btmtk: Move the UHW register helpers up
+Date: Wed, 16 Dec 2026 16:43:51 +0800
+Message-ID: <20261216084352.1144819-1-chris.lu@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,456 +83,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-wip-mdsmap-reconnect-fixes-v1-1-5b3f8291a6af@clyso.com>
-References: <20261216-wip-mdsmap-reconnect-fixes-v1-0-5b3f8291a6af@clyso.com>
-In-Reply-To: <20261216-wip-mdsmap-reconnect-fixes-v1-0-5b3f8291a6af@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410582; l=18039;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=GEcVUYVm/OdQf4kFoz1h03pFbiwYNQwfNQdY1KPQaWo=;
- b=dl+8rx7K1m/A6n5/Y6SP60CQk0zUjXWNcawZx9eQoB1r9gbkg/O4stjLZtdt/OWrX2FbRbyMt
- cCHn5gfXDSJBFbly4xMbAyMqnOJ0tPzAA9VQy9/zFO1Vq9QOexVgRe+
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Xiubo Li <xiubo.li@clyso.com>
+btmtk_usb_uhw_reg_write() and btmtk_usb_uhw_reg_read() are defined deep
+inside the USB-only part of btmtk.c, after the code shared with other
+transports. An upcoming change needs to call them from the firmware
+download path, which sits earlier in the file.
 
-When an MDS replays an EImportStart for a client it never heard from,
-the client must reconnect to it while it is in up:reconnect, or be
-evicted.  The recovery work clears RECOVER_TARGET before
-send_mds_reconnect() allocates the pagelist and the message; when that
-fails, delayed_work() retries only a NEW session holding caps, and a
-target just registered for such a daemon holds none.  Nothing retries
-it until another map, which comes too late: the MDS gives up on the
-client and blocklists it.  The tree before "ceph: don't block the
-monitor dispatch on s_mutex in check_new_map()" has the same problem
-(it retried only on a later map).
+Move them in front of that code, under the same CONFIG_BT_HCIBTUSB_MTK
+condition, instead of adding forward declarations.
 
-Track the owed reconnect in NEED_TARGET_RECONNECT: set when the
-reconnect is queued, kept on a failed build, cleared once any
-reconnect starts, when the session is closed, rejected or unregistered,
-or when the rank is past up:reconnect (then the session is opened
-instead).  delayed_work() retries while it is set.  A target whose
-session couldn't be opened (registered) at all, or a stopped rank's
-cleanup target that couldn't be, stays on pending_targets, which
-delayed_work() now retries as well, not only the next map.  A build
-with too many realms (-ENOSPC) is not retried on every tick.
+No functional change.
 
-Tested on a KASAN + lockdep kernel against a vstart cluster (three
-MDS, two active, mds_reconnect_timeout 30): the client holds caps
-under a directory on rank 0 and has no session with rank 1; the
-directory is pinned to rank 1, whose daemon dies right after logging
-EImportStart (mds_kill_import_at = 7), so the standby that takes
-rank 1 waits in up:reconnect for a client it never heard from.
-Test-only knobs fail the target's reconnect build, or the session's
-registration, with -ENOMEM.  One run each unless noted:
-
-  case                  base       before       after
-  build fails once      evicted,   evicted,     reconnect at T0+29.2,
-                        blocklist  blocklist    +27.5, +26.9 s
-  build fails 3 times   -          -            T0+31.0, +37.2, +33.3 s
-  register fails once   -          evicted,     T0+24.2, +23.8, +26.0 s
-                                   blocklist
-  no failure            -          reconnect    reconnect (2 runs)
-
-"base" is the tree before the check_new_map() series (it retried only
-on a later map, which came 54 s later and was denied), "before" that
-series without this patch.  T0 is the pin; rank 1's new daemon reached
-up:reconnect about 17-26 s after it.  No run after the change was
-evicted, and writes under the directory succeeded after the recovery.
-The last run of each row is with the following patch applied as well.
-The stopped rank and -ENOSPC paths could not be made to fail in this
-setup.
-
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Closes: https://lore.kernel.org/ceph-devel/20261215134443.3658249-1-amarkuze@redhat.com/
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Chris Lu <chris.lu@mediatek.com>
 ---
- fs/ceph/mds_client.c | 170 ++++++++++++++++++++++++++++++++++++++++-----------
- fs/ceph/mds_client.h |  23 ++++++-
- 2 files changed, 158 insertions(+), 35 deletions(-)
+ drivers/bluetooth/btmtk.c | 98 ++++++++++++++++++++-------------------
+ 1 file changed, 50 insertions(+), 48 deletions(-)
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index cfc86aff9c35..2cacb0882531 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -1160,6 +1160,8 @@ static struct ceph_mds_session *register_session(struct ceph_mds_client *mdsc,
- 	INIT_LIST_HEAD(&s->s_cap_releases);
- 	INIT_WORK(&s->s_cap_release_work, ceph_cap_release_work);
- 	INIT_WORK(&s->s_recover_work, ceph_session_recover_work);
-+	atomic_set(&s->s_dispatching, 0);
-+	init_waitqueue_head(&s->s_dispatch_wq);
+diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
+index 1869815cc0d9..43e967a37869 100644
+--- a/drivers/bluetooth/btmtk.c
++++ b/drivers/bluetooth/btmtk.c
+@@ -67,6 +67,56 @@ struct btmtk_section_map {
+ 	};
+ } __packed;
  
- 	INIT_LIST_HEAD(&s->s_cap_dirty);
- 	INIT_LIST_HEAD(&s->s_cap_flushing);
-@@ -1907,9 +1909,10 @@ __open_export_target_session(struct ceph_mds_client *mdsc, int target)
- }
- 
- /*
-- * Open the session a deferred cap export is waiting for (its IMPORT
-- * comes on it).  Keep the target pending if that fails for now, also
-- * when the rank is gone: its IMPORT can only come once it's back.
-+ * Open the session a deferred cap export, or an export target in
-+ * up:reconnect, is waiting for.  Keep the target pending if that fails
-+ * for now (delayed_work() retries it), also when the rank is gone: its
-+ * IMPORT can only come once it's back.
-  */
- static struct ceph_mds_session *
- __open_pending_target(struct ceph_mds_client *mdsc, int target)
-@@ -1920,6 +1923,8 @@ __open_pending_target(struct ceph_mds_client *mdsc, int target)
- 	session = __open_export_target_session(mdsc, target);
- 	if (!IS_ERR(session) || PTR_ERR(session) == -ESHUTDOWN)
- 		clear_bit(target, mdsc->pending_targets);
-+	else
-+		set_bit(target, mdsc->pending_targets);
- 	return session;
- }
- 
-@@ -5465,6 +5470,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- {
- 	struct ceph_entity_addr addr;
- 	bool was_needed = false, unregistered = false, stale;
-+	bool target_was_needed = false;
- 	bool keep_restarting;
- 	struct dentry *root;
- 	u32 epoch = 0;
-@@ -5487,6 +5493,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	if (!reply)
- 		goto fail_nomsg;
- 
-+retry:
- 	mutex_lock(&session->s_mutex);
- 
- 	/*
-@@ -5496,13 +5503,16 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	mutex_lock(&mdsc->mutex);
- 	if (session->s_state == CEPH_MDS_SESSION_CLOSED ||
- 	    session->s_state == CEPH_MDS_SESSION_REJECTED ||
--	    READ_ONCE(mdsc->fsc->mount_state) == CEPH_MOUNT_SHUTDOWN) {
-+	    READ_ONCE(mdsc->fsc->mount_state) == CEPH_MOUNT_SHUTDOWN ||
-+	    mdsc->sessions_closed) {
- 		/*
--		 * never reopened in place, or umount -f: don't retry it on
--		 * every map
-+		 * never reopened in place, umount -f, or all sessions are
-+		 * being closed: don't retry it on every map
- 		 */
- 		clear_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
- 			  &session->s_recover_flags);
-+		clear_bit(CEPH_MDS_SESSION_NEED_TARGET_RECONNECT,
-+			  &session->s_recover_flags);
- 		mutex_unlock(&mdsc->mutex);
- 		pr_info_client(cl, "mds%d skipping reconnect, session %s\n",
- 			       mds,
-@@ -5548,12 +5558,40 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 		err = -EAGAIN;
- 		goto fail_return;
- 	}
-+	/*
-+	 * A message of the old connection that is being handled was
-+	 * accepted (mds_dispatch() checked the connection under
-+	 * mdsc->mutex) and may still change what this reconnect reports:
-+	 * a reply installs caps and a trace once it gets s_mutex, after
-+	 * it has unregistered its request or put it on s_unsafe, so it
-+	 * can't be dropped.  Let it finish first, without our locks, and
-+	 * check again.
-+	 */
-+	if (atomic_read(&session->s_dispatching)) {
-+		mutex_unlock(&mdsc->mutex);
-+		mutex_unlock(&session->s_mutex);
-+		doutc(cl, "mds%d reconnect waits for messages being handled\n",
-+		      mds);
-+		wait_event(session->s_dispatch_wq,
-+			   !atomic_read(&session->s_dispatching) ||
-+			   READ_ONCE(mdsc->sessions_closed));
-+		goto retry;
-+	}
-+	/*
-+	 * None is: close the old connection in the same mdsc->mutex hold,
-+	 * so that whatever it still delivers is dropped as stale.
-+	 */
-+	ceph_con_close(&session->s_con);
- 	/* the map may be replaced once mdsc->mutex is dropped */
- 	addr = *ceph_mdsmap_get_addr(mdsc->mdsmap, mds);
- 	epoch = mdsc->mdsmap->m_epoch;
- 	/* this reconnects to the rank's current address */
- 	was_needed = test_and_clear_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
- 					&session->s_recover_flags);
-+	/* any reconnect that starts is the one an export target waits for */
-+	target_was_needed =
-+		test_and_clear_bit(CEPH_MDS_SESSION_NEED_TARGET_RECONNECT,
-+				   &session->s_recover_flags);
- 	old_state = session->s_state;
- 	session->s_state = CEPH_MDS_SESSION_RECONNECTING;
- 	mutex_unlock(&mdsc->mutex);
-@@ -5747,7 +5785,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	 */
- 	keep_restarting = was_needed;
- 	if (err == -ENOSPC)
--		was_needed = false;
-+		was_needed = target_was_needed = false;
- 	mutex_lock(&mdsc->mutex);
- 	/* unregistered meanwhile: whoever did it set the final state */
- 	if (mds >= mdsc->max_sessions || mdsc->sessions[mds] != session)
-@@ -5755,6 +5793,10 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	if (was_needed && !unregistered)
- 		set_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
- 			&session->s_recover_flags);
-+	/* delayed_work() retries it while the rank is in up:reconnect */
-+	if (target_was_needed && !unregistered)
-+		set_bit(CEPH_MDS_SESSION_NEED_TARGET_RECONNECT,
-+			&session->s_recover_flags);
- 	/*
- 	 * check_new_map() writes s_state under mdsc->mutex only: a newer
- 	 * address change may have set RESTARTING meanwhile, keep it.
-@@ -6397,16 +6439,28 @@ static void ceph_session_recover_work(struct work_struct *work)
- 	/*
- 	 * An export target left unopened for its reconnect, which came
- 	 * too late or failed: once the daemon is past up:reconnect, open
--	 * it instead.  While it is in up:reconnect, delayed_work() retries
--	 * the reconnect.
-+	 * it instead.  While it is in up:reconnect (or replaying again),
-+	 * NEED_TARGET_RECONNECT stays set and delayed_work() retries the
-+	 * reconnect, also when no newer map comes.  A closed, rejected or
-+	 * unregistered session (-ESTALE, -ENOENT) owes nothing any more.
- 	 */
- 	if (target && rc && rc != -ESTALE && rc != -ENOENT) {
- 		mutex_lock(&mdsc->mutex);
--		if (mds < mdsc->max_sessions && mdsc->sessions[mds] == s &&
--		    s->s_state == CEPH_MDS_SESSION_NEW &&
--		    ceph_mdsmap_get_state(mdsc->mdsmap, mds) >
--		    CEPH_MDS_STATE_RECONNECT)
--			__open_session(mdsc, s);
-+		if (mds < mdsc->max_sessions && mdsc->sessions[mds] == s) {
-+			int state = ceph_mdsmap_get_state(mdsc->mdsmap, mds);
-+
-+			if (state > CEPH_MDS_STATE_RECONNECT) {
-+				if (s->s_state == CEPH_MDS_SESSION_NEW)
-+					__open_session(mdsc, s);
-+				clear_bit(CEPH_MDS_SESSION_NEED_TARGET_RECONNECT,
-+					  &s->s_recover_flags);
-+			} else if (s->s_state != CEPH_MDS_SESSION_NEW &&
-+				   s->s_state != CEPH_MDS_SESSION_OPENING) {
-+				/* opened or reconnecting by now: not a target's */
-+				clear_bit(CEPH_MDS_SESSION_NEED_TARGET_RECONNECT,
-+					  &s->s_recover_flags);
-+			}
-+		}
- 		mutex_unlock(&mdsc->mutex);
- 	}
- 	if (rc && rc != -EAGAIN && rc != -ESTALE && rc != -ENOENT)
-@@ -6468,6 +6522,9 @@ static void queue_session_recover(struct ceph_mds_session *s, int what)
- 	     mdsc->sessions[s->s_mds] != s))
- 		return;
- 	set_bit(what, &s->s_recover_flags);
-+	if (what == CEPH_MDS_SESSION_RECOVER_TARGET)
-+		set_bit(CEPH_MDS_SESSION_NEED_TARGET_RECONNECT,
-+			&s->s_recover_flags);
- 	if (mdsc->recover_stopped)
- 		return;
- 	ceph_get_mds_session(s);
-@@ -6475,6 +6532,36 @@ static void queue_session_recover(struct ceph_mds_session *s, int what)
- 		ceph_put_mds_session(s);
- }
- 
-+/*
-+ * Open the export targets still pending: deferred cap exports whose
-+ * target couldn't be opened yet, and targets in up:reconnect whose
-+ * session couldn't be opened.  From check_new_map() for each map and
-+ * from delayed_work(), so that a failure is retried without a newer map.
-+ * Called under mdsc->mutex.
-+ */
-+static void __open_pending_targets(struct ceph_mds_client *mdsc,
-+				   struct ceph_mdsmap *map)
++#if IS_ENABLED(CONFIG_BT_HCIBTUSB_MTK)
++static int btmtk_usb_uhw_reg_write(struct hci_dev *hdev, u32 reg, u32 val)
 +{
-+	struct ceph_mds_session *s;
-+	int i, state;
++	struct btmtk_data *data = hci_get_priv(hdev);
++	int pipe, err;
++	void *buf;
 +
-+	lockdep_assert_held(&mdsc->mutex);
-+	for_each_set_bit(i, mdsc->pending_targets, CEPH_MAX_MDS) {
-+		state = ceph_mdsmap_get_state(map, i);
-+		if (test_bit(i, mdsc->stopped_ranks) ||
-+		    state < CEPH_MDS_STATE_RECONNECT)
-+			continue;
-+		s = __open_pending_target(mdsc, i);
-+		if (IS_ERR(s))
-+			continue;
-+		/* the new daemon waits for our reconnect, not an open */
-+		if (state == CEPH_MDS_STATE_RECONNECT)
-+			queue_session_recover(s,
-+					      CEPH_MDS_SESSION_RECOVER_TARGET);
-+		ceph_put_mds_session(s);
-+	}
++	buf = kzalloc(4, GFP_KERNEL);
++	if (!buf)
++		return -ENOMEM;
++
++	put_unaligned_le32(val, buf);
++
++	pipe = usb_sndctrlpipe(data->udev, 0);
++	err = usb_control_msg(data->udev, pipe, 0x02,
++			      0x5E,
++			      reg >> 16, reg & 0xffff,
++			      buf, 4, USB_CTRL_SET_TIMEOUT);
++	if (err < 0)
++		bt_dev_err(hdev, "Failed to write uhw reg(%d)", err);
++
++	kfree(buf);
++
++	return err;
 +}
 +
- /*
-  * compare old and new mdsmaps, kicking requests
-  * and closing out old connections as necessary
-@@ -6625,6 +6712,14 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 					pr_err_client(cl,
- 						      "failed to open export target session, err %d\n",
- 						      err);
-+				/*
-+				 * The daemon waits for our reconnect: retried
-+				 * from delayed_work() too, not only on the
-+				 * next map.  A stopped rank's cleanup opens it
-+				 * (-EAGAIN), unmounting needs none.
-+				 */
-+				if (err != -EAGAIN && err != -ESHUTDOWN)
-+					set_bit(i, mdsc->pending_targets);
- 				continue;
- 			}
- 		}
-@@ -6633,21 +6728,7 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 		ceph_put_mds_session(s);
- 	}
- 
--	/* deferred cap exports whose target couldn't be opened yet */
--	for_each_set_bit(i, mdsc->pending_targets, CEPH_MAX_MDS) {
--		newstate = ceph_mdsmap_get_state(newmap, i);
--		if (test_bit(i, mdsc->stopped_ranks) ||
--		    newstate < CEPH_MDS_STATE_RECONNECT)
--			continue;
--		s = __open_pending_target(mdsc, i);
--		if (IS_ERR(s))
--			continue;
--		/* the new daemon waits for our reconnect, not an open */
--		if (newstate == CEPH_MDS_STATE_RECONNECT)
--			queue_session_recover(s,
--					      CEPH_MDS_SESSION_RECOVER_TARGET);
--		ceph_put_mds_session(s);
--	}
-+	__open_pending_targets(mdsc, newmap);
- 
- 	for (i = 0; i < newmap->possible_max_rank && i < mdsc->max_sessions; i++) {
- 		s = mdsc->sessions[i];
-@@ -6938,6 +7019,9 @@ static void delayed_work(struct work_struct *work)
- 	if (renew_caps)
- 		mdsc->last_renew_caps = jiffies;
- 
-+	/* export targets whose session couldn't be opened yet */
-+	__open_pending_targets(mdsc, mdsc->mdsmap);
++static int btmtk_usb_uhw_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
++{
++	struct btmtk_data *data = hci_get_priv(hdev);
++	u8 buf[sizeof(u32)];
++	int err;
 +
- 	for (i = 0; i < mdsc->max_sessions; i++) {
- 		struct ceph_mds_session *s = __ceph_lookup_mds_session(mdsc, i);
- 		if (!s)
-@@ -6955,12 +7039,14 @@ static void delayed_work(struct work_struct *work)
- 			queue_session_recover(s,
- 					CEPH_MDS_SESSION_RECOVER_RECONNECT);
- 		/*
--		 * an export target left unopened for its reconnect that
--		 * failed, holding exported caps: reconnect it, or open it
--		 * once the rank is past up:reconnect
-+		 * an export target whose reconnect failed or was not run,
-+		 * with or without caps yet (a daemon that replayed an
-+		 * EImportStart waits for us even if we hold none there):
-+		 * reconnect it, or open it once the rank is past
-+		 * up:reconnect
- 		 */
--		if (s->s_state == CEPH_MDS_SESSION_NEW &&
--		    READ_ONCE(s->s_nr_caps) &&
-+		if (test_bit(CEPH_MDS_SESSION_NEED_TARGET_RECONNECT,
-+			     &s->s_recover_flags) &&
- 		    ceph_mdsmap_get_state(mdsc->mdsmap, i) >=
- 		    CEPH_MDS_STATE_RECONNECT)
- 			queue_session_recover(s,
-@@ -7506,6 +7592,14 @@ void ceph_mdsc_close_sessions(struct ceph_mds_client *mdsc)
- 	mutex_lock(&mdsc->mutex);
- 	/* a map, request or cap export must not register new ones now */
- 	mdsc->sessions_closed = true;
-+	/*
-+	 * nor reconnect them: a reconnect waiting for a message being
-+	 * handled gives up (we may be called from that handler, on a
-+	 * corrupt message, and flush the work it runs in below)
-+	 */
-+	for (i = 0; i < mdsc->max_sessions; i++)
-+		if (mdsc->sessions[i])
-+			wake_up_all(&mdsc->sessions[i]->s_dispatch_wq);
- 	for (i = 0; i < mdsc->max_sessions; i++) {
- 		session = __ceph_lookup_mds_session(mdsc, i);
- 		if (!session)
-@@ -7886,6 +7980,12 @@ static void mds_dispatch(struct ceph_connection *con, struct ceph_msg *msg)
- 		mutex_unlock(&mdsc->mutex);
- 		goto out;
- 	}
-+	/*
-+	 * A reconnect started from now on waits until this message is
-+	 * handled: the handler may change state it reports (a reply's caps
-+	 * and trace, a snap realm, a lease) after dropping mdsc->mutex.
-+	 */
-+	atomic_inc(&s->s_dispatching);
- 	mutex_unlock(&mdsc->mutex);
- 
- 	switch (type) {
-@@ -7921,6 +8021,8 @@ static void mds_dispatch(struct ceph_connection *con, struct ceph_msg *msg)
- 		pr_err_client(cl, "received unknown message type %d %s\n",
- 			      type, ceph_msg_type_name(type));
- 	}
-+	if (atomic_dec_and_test(&s->s_dispatching))
-+		wake_up_all(&s->s_dispatch_wq);
- out:
- 	ceph_msg_put(msg);
++	*val = 0;
++	err = usb_control_msg_recv(data->udev, 0, 0x01,
++				   0xDE,
++				   reg >> 16, reg & 0xffff,
++				   buf, sizeof(buf), USB_CTRL_GET_TIMEOUT,
++				   GFP_KERNEL);
++	if (err) {
++		bt_dev_err(hdev, "Failed to read uhw reg(%d)", err);
++		return err;
++	}
++
++	*val = get_unaligned_le32(buf);
++	bt_dev_dbg(hdev, "reg=%x, value=0x%08x", reg, *val);
++
++	return 0;
++}
++#endif
++
+ /* Reject a firmware image whose header, global descriptor or section map
+  * array does not fit in the file, and hand back the validated section
+  * count, so that the section map walks stay inside the firmware buffer.
+@@ -858,54 +908,6 @@ static int btmtk_usb_func_query(struct hci_dev *hdev)
+ 	return status;
  }
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index e7e288335ee0..0ed6fc11dfe3 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -305,6 +305,15 @@ struct ceph_mds_session {
- 	/* recovery steps check_new_map() leaves to s_recover_work */
- 	unsigned long     s_recover_flags;
- 	struct work_struct s_recover_work;
-+
-+	/*
-+	 * Messages of s_con being handled: counted in mds_dispatch() under
-+	 * mdsc->mutex, at the check that the connection wasn't closed since
-+	 * they came, until their handler returns.  send_mds_reconnect()
-+	 * waits for none to be left before it closes the connection.
-+	 */
-+	atomic_t          s_dispatching;
-+	wait_queue_head_t s_dispatch_wq;
- };
  
- /* s_recover_flags bits */
-@@ -319,6 +328,15 @@ struct ceph_mds_session {
-  * can change, only check_new_map() and send_mds_reconnect() touch it.
-  */
- #define CEPH_MDS_SESSION_NEED_RECONNECT		4
-+/*
-+ * Not a step but a state: an export target in up:reconnect is owed a
-+ * reconnect, and none has been started on the session yet.  Set when
-+ * the reconnect is queued, kept when building it fails, cleared once a
-+ * reconnect starts or the target no longer wants one.  Changed under
-+ * mdsc->mutex.  RECOVER_TARGET only queues the work and is cleared
-+ * before the build that can fail.
-+ */
-+#define CEPH_MDS_SESSION_NEED_TARGET_RECONNECT	5
- 
- /*
-  * modes of choosing which MDS to send a request to
-@@ -567,7 +585,10 @@ struct ceph_mds_client {
- 	 * such a rank: ceph_add_cap() would move an old cap onto it.
- 	 */
- 	unsigned long           stopped_ranks[BITS_TO_LONGS(CEPH_MAX_MDS)];
--	/* export targets to open once their stopped_ranks bit clears */
-+	/*
-+	 * Under mutex: export targets to open, once their stopped_ranks bit
-+	 * clears, or retried after opening their session failed
-+	 */
- 	unsigned long           pending_targets[BITS_TO_LONGS(CEPH_MAX_MDS)];
- 	bool                    sessions_closed; /* no new sessions */
- 	unsigned long    last_renew_caps;  /* last time we renewed our caps */
-
+-static int btmtk_usb_uhw_reg_write(struct hci_dev *hdev, u32 reg, u32 val)
+-{
+-	struct btmtk_data *data = hci_get_priv(hdev);
+-	int pipe, err;
+-	void *buf;
+-
+-	buf = kzalloc(4, GFP_KERNEL);
+-	if (!buf)
+-		return -ENOMEM;
+-
+-	put_unaligned_le32(val, buf);
+-
+-	pipe = usb_sndctrlpipe(data->udev, 0);
+-	err = usb_control_msg(data->udev, pipe, 0x02,
+-			      0x5E,
+-			      reg >> 16, reg & 0xffff,
+-			      buf, 4, USB_CTRL_SET_TIMEOUT);
+-	if (err < 0)
+-		bt_dev_err(hdev, "Failed to write uhw reg(%d)", err);
+-
+-	kfree(buf);
+-
+-	return err;
+-}
+-
+-static int btmtk_usb_uhw_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
+-{
+-	struct btmtk_data *data = hci_get_priv(hdev);
+-	u8 buf[sizeof(u32)];
+-	int err;
+-
+-	*val = 0;
+-	err = usb_control_msg_recv(data->udev, 0, 0x01,
+-				   0xDE,
+-				   reg >> 16, reg & 0xffff,
+-				   buf, sizeof(buf), USB_CTRL_GET_TIMEOUT,
+-				   GFP_KERNEL);
+-	if (err) {
+-		bt_dev_err(hdev, "Failed to read uhw reg(%d)", err);
+-		return err;
+-	}
+-
+-	*val = get_unaligned_le32(buf);
+-	bt_dev_dbg(hdev, "reg=%x, value=0x%08x", reg, *val);
+-
+-	return 0;
+-}
+-
+ static int btmtk_usb_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
+ {
+ 	struct btmtk_data *data = hci_get_priv(hdev);
 -- 
-2.53.0
-
+2.45.2
 
