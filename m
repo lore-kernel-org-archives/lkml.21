@@ -1,81 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.88
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438588;
-	b=KqmFhkm9x0yvyRtpSMemuQcpkSofN/U1IZ7tKlnzegLxPt47OyAqbwFznAUhCUPR520u
-	 FUxH6UIrJEs1PYhhpt5zn0qZ7LJKGgjEEe5XOqknxZnRN1dUoG4kl40Ml/i2F8+uGgb9e
-	 UaL2T9UK1uNulG8GL0DGvneuO4orUiUKJgMzHQIIASjQEbJgHnSwmyUpUEw+XmaAK14Bw
-	 TQC87ZPSgmenDzuuqw3tLw2sWCSwaggAkLgWDFZ6VlE3fMT3sRF0CDGL46+4EzVAN+7sm
-	 hGYYz7eOJ81Oqx375RiyMogL0M9MEyGNbuRfioSCfGFKdclylvUEhIKf55lqxrO8xuw==
+	t=1797438617;
+	b=zSQXJI36HFypczkvGpsXY9hto2MhqGS8ocEc8LrklfGO8/o5/aYCt7eEYYqnYOq2sF/7
+	 4/T5IyLKa/8qASGPreLi64XMBOHzKmgiZ//Z88lKErM44KgUmhK251T9jwZl7G4LzJieu
+	 WS/LHCKnPEHD7ORigRKE22a2+NPuFD+fMmTFHJto1msp7U/A+NYG+aSBXN9o9dKa2+TNH
+	 APiwL8VLIJktjC/Lq5vO1yjIhMxxp92AwsyrtOVW5Uo/oTo3vM0Uk+Jq/2cRnhK5yXpDB
+	 0JcdsF27GxEmlGYl7B1PDVjyxb+SiwIpPjwXO0WHro5rKiTcyOwoi1P1+CNYYErW2Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438588;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438617;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ejqz0KnNLoCOI1vkJk81po/PwZNzep7eCjjnEg5HB84=;
-	b=N8Vndja/F7W3b0oi0x8TWwITxwaiinJRd6OA1SYOI9QGbRebPTAifcJn1mwCU8+A0rcH
-	 1+TaIZwD5+jT2DXM2IM+120S0Q00ti1TgiIlAFduKLHaCUTgTCe/EomAvxOpNiZPQb8QZ
-	 jvV85l/VnelX6UxFKUET87EBdnmMalKfV5tG7QaLvkcXvDmCXpuzXsFcZzRQTMFzo6j3G
-	 TJELMwRosu/3CVr2BGrNIebuEjX6uDU7+4ayQmVXPMbMJFwqo9jZf1T49wLMwOdGCUIj/
-	 usGit+I8KyoLOqbO+94nl9/y/p+Qy1vdJ53AhS8VcpYi+F4uanM7Q9DLyKTcnQ9keAA==
+	bh=aD4VNlBSOtQVNhM4TiqOrc6kj4U+zONyKATnq7u91Yg=;
+	b=xtNXgtjZ4A10ttF0lIZ3lGPRc+BNajoe7G2q5FwHDeSMtVYEp8X7UcvKznNZzSe3zG3W
+	 D7hozmPUxhER73Bo7c3fDM5OHNf+IR4r64Txrb9abdt0RoHpMcmUbgw9d+4JbwhRYIBf8
+	 /zP/b0UhTN1c9Bog0hIL3OGMJTiBAfhy1DJE8UTszG1ghqWOu1/XuoOQG3te1iDkPpI80
+	 j896lxFO1dHPAE/7/suyv/YLCGTQ+Dm5+5bphOor1HtjPFFa5RdyqjsbIcMPc5nvHYfAr
+	 xwJ1i5DtfcnfR6lJ5YadgROMKt6t96L6rE94ItOgxrLjQ9JEWMNNRtBYuXYAr9gmZgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lW2WJB4K;
-	arc=none smtp.remote-ip=91.218.175.88
-Received: from mta0.migadu.com (out-88.mta0.migadu.com [91.218.175.88])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=RIFiB6nV;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC9E1606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:29:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC9E1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 483AC606A332;
+	Wed, 16 Dec 2026 16:30:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 483AC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lW2WJB4K
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ejqz0KnNLoCOI1vkJk81po/PwZNzep7eCjjnEg5HB84=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797438586; v=1; x=1798043386;
- b=lW2WJB4KnYPNsdIW5OrfZgyvgfujQ2Aa1XoISD0M5wj5jA+WQew6N2w+/T8Cbb0dZtsl7kEE
- epEP0Qdx19kqJXWzxVbPrbD7etYtbiZd2rYLJzcp6aKrw3be7XlVgpVJZyztliPfQgd2O+cuiVH
- eN5Ts6hTOAe+Oy3GK7sIpnzg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 96a5d85bdc325305;
-	Wed, 16 Dec 2026 16:29:45 +0000
-X-Mizu-Trace-ID: 96a5d85bdc325305
-X-Migadu-Flow: FLOW_OUT
-From: Andrea Cervesato <andrea.cervesato@linux.dev>
-To: aambrozewicz@nvidia.com
-Cc: lee@kernel.org,
-	pavel@kernel.org,
-	i@rong.moe,
-	jye836@gmail.com,
-	W_Armin@gmx.de,
-	david.lee@trailofbits.com,
-	dominik.czarnota@trailofbits.com,
-	griffin@kroah.com,
-	hansg@kernel.org,
-	jikos@kernel.org,
-	bentiss@kernel.org,
-	corentin.chary@gmail.com,
-	luke@ljones.dev,
-	denis.benato@linux.dev,
-	ilpo.jarvinen@linux.intel.com,
-	linux-leds@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/5] leds: trigger: Do not attach a trigger to an LED being unregistered
-Date: Wed, 16 Dec 2026 17:29:43 +0100
-Message-ID: <20261216162943.174482-1-andrea.cervesato@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
-References: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=RIFiB6nV
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqKCD5PYczlfhPD;
+	Wed, 16 Dec 2026 16:30:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797438615; x=1800030616; bh=aD4VNlBSOtQVNhM4TiqOrc6k
+	j4U+zONyKATnq7u91Yg=; b=RIFiB6nVGMfORtwUTnMXytaXeNERLMOUyUOGQXLW
+	UXtf/rWUT+ZPpAzA8LCc1lNUGu6KbyOPjNADFV4XaYULo3xG20VmKIEkQxTOHUUX
+	CSN7W4tNLgt+X7xmDf+QuBH4Qc41GOu5XmInPxiERyixJQkGdr8QwNZzIS3ia77/
+	GD8cT8vzFXC/MaevlmHO5Y0xYp7aDtShsHFl+SXsol7jQBFIktj9ooYLxqqd4tMv
+	NtfU3t9izDnn4834qB+GGx3puuHu2oOBQao/c8C6RR3iTkxNeVX+HiMCrWh8w3a3
+	HvKogpS3k+hIduG7rJM6XJGRALXJTw0EbdmXz5F9Qqgoxg==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id ozCCrQtkRKQ5; Wed, 16 Dec 2026 16:30:15 +0000 (UTC)
+Received: from [100.71.29.13] (unknown [104.133.198.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqKCC1fylzlffvb;
+	Wed, 16 Dec 2026 16:30:15 +0000 (UTC)
+Message-ID: <3f268352-bc69-4ce3-8e80-db32a7a91a2d@acm.org>
+Date: Wed, 16 Dec 2026 08:30:14 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,17 +70,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] block: partitions: avoid overflow in the end-of-disk
+ check
+To: shao.mingyin@zte.com.cn, axboe@kernel.dk, linux-block@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+References: <20261216192459908wGDJ2aNYdERp5r7GmcsGG@zte.com.cn>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261216192459908wGDJ2aNYdERp5r7GmcsGG@zte.com.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 10:56:36AM +0100, Adrian Ambrozewicz wrote:
-> Registering a trigger can attach it to an LED on leds_list with a
-> matching default. led_classdev_unregister() removes the LED's trigger
-> before taking it off leds_list, so a trigger registered in between stays
-> attached to the freed LED.
-
-I hit the same race independently with a small test module.
-
-With the whole v3 series applied on for-leds-next 0e99ba6ce299 the
-trigger is no longer attached and no KASAN report is seen.
-
-Tested-by: Andrea Cervesato <andrea.cervesato@linux.dev>
+On 12/16/26 3:24 AM, shao.mingyin@zte.com.cn wrote:
+> diff --git a/block/partitions/core.c b/block/partitions/core.c
+> index b5c59b79ca7c..8dd97cb3d64c 100644
+> --- a/block/partitions/core.c
+> +++ b/block/partitions/core.c
+> @@ -533,12 +533,13 @@ static bool blk_add_partition(struct gendisk *disk,
+>   {
+>   	sector_t size = state->parts[p].size;
+>   	sector_t from = state->parts[p].from;
+> +	sector_t capacity = get_capacity(disk);
+>   	struct block_device *part;
+>   
+>   	if (!size)
+>   		return true;
+>   
+> -	if (from >= get_capacity(disk)) {
+> +	if (from >= capacity) {
+>   		printk(KERN_WARNING
+>   		       "%s: p%d start %llu is beyond EOD, ",
+>   		       disk->disk_name, p, (unsigned long long) from);
+> @@ -547,7 +548,7 @@ static bool blk_add_partition(struct gendisk *disk,
+>   		return true;
+>   	}
+>   
+> -	if (from + size > get_capacity(disk)) {
+> +	if (size > capacity - from) {
+>   		printk(KERN_WARNING
+>   		       "%s: p%d size %llu extends beyond EOD, ",
+>   		       disk->disk_name, p, (unsigned long long) size);
+> @@ -560,7 +561,7 @@ static bool blk_add_partition(struct gendisk *disk,
+>   		 * example camera firmware, but we limit them to the end of the
+>   		 * disk to avoid creating invalid block devices.
+>   		 */
+> -		size = get_capacity(disk) - from;
+> +		size = capacity - from;
+>   	}
+>   
+>   	part = add_partition(disk, p, from, size, state->parts[p].flags,
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
