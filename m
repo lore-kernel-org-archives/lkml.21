@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451182;
-	b=L7CzdxOKIxgYkA3eG1Km6YVem058PWrfH/8FZ6dD73n6SrFsS7DMi7T7yu5BWr7Hv1Od
-	 4XMs5L3otjFcZG82ETyUiPm3qhhr5VQSmGngwuAdgOd8qU1rOjashvTKiMpUlwOR7s0t5
-	 fAVIA+bYbl4wqrgE8/6lotEoho/DH3i9XvKDxrMlwVyley3bmC8wR7ZxZ6sjLRjFBz6dH
-	 7waFoKZ7MktkBXwGXjgkm89DY4jwXXy3E4CcD65QKbnKFiidx7wtq0iK9ZjADwUSdEyzC
-	 DqAX74MGXMpOOgWq3kdhSYSYsV4bZMJRwjuC9SF1vKbF9UrC51uNv72vr7OyLu2Ycvg==
+	t=1797451276;
+	b=hCMElFzBYhMP1m+IExDw9CHv1idxpz/SxRe8kIc+/n+oNm1rLOGEKhspwMDybkZSYmIl
+	 5iTFOuRbFsez3xrq8LDfX76ay1bSjUV0fVSffcsTOf0PfPrgrzuJUKr9Y7h2HbcncwrLX
+	 gqya+EPGq8lKj77Lr85H868XgqEaAwamp83Kh/S6+uNX1F0XIA2kkKOFX/VN/TUVKoF+q
+	 e/iupgulMuBf+ZBXRZoriH/85RQ/EOZewETtK9bR4ew9L2mQzSRKhUErOiD9faIf0FUZ6
+	 7D062L78JVys2JNPEkHUJd8KqZ3VOeyonIBSjpWR7C7f0cGEhvuHnqk2V4YvfcdlQaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451182;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LTY94ERVQliyzQGO2LgyjKo4dmf0Z85B8nMBp4n6XgQ=;
-	b=RDWolCeK22o5ijAUhsi9pDiMUgZgxSQU0pVc6kYLZK5e8Elm+Fcfx/c7sWyUHGlHMnww
-	 QWcFbBpSZdoA6ppIxwkpylC1oFfWu/xpD6cs9EAmFx2JOb8EayiTrO36oFryAEfJlR1oP
-	 5fIPZSBdHaPNHJ5Ssu1CezJHYJ9AfZw64jnIU1kYIgRVtq0aQxoeop9rH5SS2bihA7KkE
-	 m2u7i6EbltI4dybaDYtBMvqOYQgUUKSUX4+E2K0JAhPUOCVi28teFoptb8QvWzWe8Q48E
-	 BLfhSvMDLWoj+9Zi1JtwniawJiHP0y09IcCAVgD5UIoCCxJ3+qKr6+67MthMqVfo2rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451276;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QDY27jGo5PmwtspXNtCH7po8KCuWRWvWLZQlyPholwI=;
+	b=GkooEn9oR2mYOB1uYGtaFPkfvW2ni0IC01wyHnU0MQeRPQ+rbpsfvaRuRj371Z6+2i8/
+	 P5pqRabzgruWbRC8bFpDVAb5D0iCotqzJ+xOxwYzgvFKNBc6EzlFGIO1Df66/vdkGkCsf
+	 hixdvVWFUBXdLM1ynBZfP92GnQYWHZf/9HfOuGBC9RiJJPcDwKDXwm4APqlaxxAKY7fLX
+	 Egz1nNpxveswoZnVsMWnOfO0grEDUsNjMqow4gsoevnGo1XDEvLyO6h7Mzu3eZ39mS+3b
+	 DXU0gBWatWtWGC7GhJJ0ciX8KfGZHcm4CK8yz0aGWCWySFIOQgvDhrY/H8lN0amt1jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m1rFZaeG;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFVHuBmO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793C3606A320;
-	Wed, 16 Dec 2026 19:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793C3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D72606A31D;
+	Wed, 16 Dec 2026 20:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m1rFZaeG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797451182; x=1828987182;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=LTY94ERVQliyzQGO2LgyjKo4dmf0Z85B8nMBp4n6XgQ=;
-  b=m1rFZaeGjtW8C3qxRyPUlKnxUkjpW5/iMniADS2kxDBN99m+E6SZmJfT
-   UW3bsNbYw/f2cQLg7zGjKxre5Vr6zpgud7R54Kaic9VvdGCUCjK2JWCOf
-   zK2eHWBWAII825vfZUkZ9VfT0nB/r/uy5FppZ8/m4q380v+EpZqcedEPF
-   zZbvAVzM2oE47cMHSFo6+xY5rwLrUN/vCjx+fDc5MZ4ItSP7heqvZDkZ9
-   hb7gp5w3LY6mf3MHfwvZ5y6TaHBkhuevUIe86xH8rHE5qjSsQYr/vbSZ9
-   3AtPVApmokLmwqKqS/+6aM0UcBo/k9/zx3EgLTcvVP0giDvVkYEnKVeKt
-   w==;
-X-CSE-ConnectionGUID: dTQHbQPLRYG/5QCLEjukhw==
-X-CSE-MsgGUID: b2eEAmEwQLi7zHAXprldhQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6503663"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6503663"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:59:41 -0800
-X-CSE-ConnectionGUID: kGHvKXAQTlen3UTzZuAzOg==
-X-CSE-MsgGUID: 97UHYWb0S2iO8q+5Eooiew==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17209649"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:59:38 -0800
-Message-ID: <d85fa5be-0361-4e67-a3d3-5bde26e15a9c@intel.com>
-Date: Wed, 16 Dec 2026 11:59:34 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFVHuBmO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A564B1F00936;
+	Wed, 16 Dec 2026 20:01:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797451276;
+	bh=QDY27jGo5PmwtspXNtCH7po8KCuWRWvWLZQlyPholwI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JFVHuBmOscbIRLvM3W/tkrEu/rXLhzD70kOYc+e2Qvti/NaN3rLNmearuz7Z5ohBr
+	 NdIfpgXT4qntmwb5KogBxHctccF88EI11wt+pHh3Q5BQbqmt4BJA7C/2OJUW1WafKf
+	 MiWjQX5NEBO7lu3xQvDrCqbujiG6isJezy7HXgoT2Qsnh1TUdOdZEaYFM0JGR1ZATY
+	 1B+/sJ9DKo37jpcGct5q/H1c4KjmSuclUylff2+3K+8DDN2GVbnMJbXD51dEWgIOal
+	 3HLCMxBdzUsbmjtPRQTcd7OFmvPEM0GXuBVfsY7+yHQV444cqJuuWQMUJVNi1TtBCc
+	 roKdeA8k1l2rA==
+Date: Wed, 16 Dec 2026 12:01:13 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: shao.mingyin@zte.com.cn
+Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
+	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
+	bgeffon@google.com, stevensd@chromium.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH] dm-verity: document the per-device verification workqueue
+Message-ID: <20261216200113.GE2008@quark>
+References: <2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,130 +58,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 11/51] x86/tsc: Add dedicated hypervisor hooks for
- getting known TSC/CPU frequencies
-To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
- <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-12-seanjc@google.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20260806233609.212337-12-seanjc@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn>
 
-On 8/6/26 16:35, Sean Christopherson wrote:
->  .../admin-guide/kernel-parameters.txt         |  3 +-
->  arch/x86/include/asm/acrn.h                   |  5 ----
->  arch/x86/include/asm/x86_init.h               |  4 +++
->  arch/x86/kernel/cpu/acrn.c                    | 10 +++++--
->  arch/x86/kernel/cpu/mshyperv.c                |  6 ++--
->  arch/x86/kernel/cpu/vmware.c                  |  8 ++---
->  arch/x86/kernel/jailhouse.c                   |  6 ++--
->  arch/x86/kernel/kvmclock.c                    |  6 ++--
->  arch/x86/kernel/tsc.c                         | 29 ++++++++++++++-----
->  arch/x86/xen/time.c                           |  4 +--
->  10 files changed, 50 insertions(+), 31 deletions(-)
+On Wed, Dec 16, 2026 at 06:27:55PM +0800, shao.mingyin@zte.com.cn wrote:
+> +Workqueue tuning
+> +================
+> +
+> +dm-verity verifies hash blocks in a dedicated workqueue named
+> +``kverityd-<device>-<id>``, where ``<device>`` is the dm device name (for
+> +example ``dm-0``) and ``<id>`` is a system-wide ID allocated at target
+> +creation that distinguishes multiple dm-verity targets.  The workqueue is
+> +created with ``WQ_SYSFS``, so when ``CONFIG_SYSFS`` is enabled the standard
+> +workqueue attributes are available under ``/sys/bus/workqueue/devices/``::
+> +
+> +  # echo 64 > /sys/bus/workqueue/devices/kverityd-dm-0-1/max_active
+> +  # cat /sys/bus/workqueue/devices/kverityd-dm-0-1/max_active
+> +  64
+> +
+> +``max_active`` bounds the number of in-flight verification work items per
+> +CPU.  Under heavy concurrent read bursts, verification workers blocked on
+> +dm-bufio reads or locks can otherwise make the workqueue spawn many worker
+> +threads.  Lowering ``max_active`` limits that concurrency at the cost of
+> +less parallelism; raising it allows more outstanding verifications.
+> +
+> +The attributes are the standard workqueue ones; see
+> +Documentation/core-api/workqueue.rst for their semantics.
 
-I think this needs to be refactored. This is both adding the new
-hypervisor hooks and the code that interacts with the platform hooks.
-Simultaneously, it moves several guests over.
+Will this UAPI committment to specific implementation details prevent
+dm-verity's implementation from being optimized later?
 
-I was also surprised that the TDX/SEV hacks here:
+In fact this new documentation is already misleading, since with
+try_verify_in_tasklet (now the default on Android) small requests are
+verified inline or in softirq context, not in the documented workqueue.
 
->  	if (cc_platform_has(CC_ATTR_GUEST_SNP_SECURE_TSC))
->  		known_tsc_khz = snp_secure_tsc_init();
->  	else if (boot_cpu_has(X86_FEATURE_TDX_GUEST))
->  		known_tsc_khz = tdx_tsc_init();
->  
-> +	/*
-> +	 * If the TSC frequency wasn't provided by trusted firmware, try to get
-> +	 * it from the hypervisor (which is untrusted when running as a CoCo guest).
-> +	 */
-> +	if (!known_tsc_khz && x86_init.hyper.get_tsc_khz)
-> +		known_tsc_khz = x86_init.hyper.get_tsc_khz();
+This documentation also conflates the concept of workqueues with the
+kworker / task execution context.  dm-verity also uses system_bh_wq.
 
-never ended up getting replaced by a "x86_init.hyper.get_tsc_khz" even
-later in the series (unless my grepping is failing me).
+Also, this documentation misleadingly claims that "hash blocks" are
+being verified, when it's actually data blocks.
 
-Some of this:
-
->  	if (early) {
-> -		cpu_khz = x86_platform.calibrate_cpu();
-> +		if (known_cpu_khz)
-> +			cpu_khz = known_cpu_khz;
-> +		else
-> +			cpu_khz = x86_platform.calibrate_cpu();
-
-looks, to my untrained eye, like it is simply adding functionality for
-(known_)cpu_khz that's already present for tsc_early_khz/tsc_khz. It
-_seems_ like something that deserves its own, separate patch and discussion.
-
-I _think_ I like where this is all going, though. This does start to pay
-off in ~17/51.
+- Eric
