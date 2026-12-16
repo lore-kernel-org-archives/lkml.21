@@ -1,97 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403016;
-	b=o6Ea6NKK4zTpJgwkhDGbHl5zDFVb/iuPZhHUUqyxzNnL3d6yG3+OMsE9JaeMVlp662tf
-	 encwdHuTpXWFu83LKYEqh3DVNpavf1sD1AIV8n6anxpPwn34vo4yIlOV4l12/t/1Dx9g+
-	 kENxAWXtbPUk0MWtghu//IU7B6E1CFvk1wceclwo6Bocb4TdgNJBRIWUql/tPMdWYLr+g
-	 pJvSlk8nG/Ac2GAUE5eoPjIdLDNVPCaCD5weAXuIVkAJO+m/Qh4JwV4yW2snFO/gvntlZ
-	 m5Wsd89O3QOC8YQtMAEEbI0E20WUpFxeKoG7LyybiPZI//cGIEpwUwgEDDUArBJHPmw==
+	t=1797403050;
+	b=tbF2Hd9Wv3f2ASQY/urUjc31RF62UA2JjtoVoM1cuWHQlT9qIvj8D4m7YcF9RyNnzygf
+	 2yXUrDuX8vcCVfNVh4T3Mp8wKYIQS5k4IiV/ENRtNYOfn1MEF6DzkxUtvYlbxKt63+P33
+	 ZFgmMYQn9Jcq3NmocoYvaaFS0wbwJCBnI9jsWKKsd5tAovtKo4gVhEC1X2qGWb09YZAnc
+	 q+3NPeuSuczWurlZD6B60zSpJwUcZv81OUVULcHBPfLm3dXcTxDKZCrulXC2NEjbOGhHT
+	 wqVoGC+H7i9ZcJC/rt1eY2kI037ToLDNDGYcav8FTe+T1TRvnlxzsw1CV1FYtRVpbRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403016;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=jf6SR7R1RhxGVf0whnHzuiPmG6rD1aFtNYrG8Z4v0dM=;
-	b=U+TMRf7VuGb57WNryx0GHn9JCfaDzr0noLvfhtAK8Kcex0+VChsRHe+a7JQXmYKHaKGj
-	 /+hW3ERfrLUUZ1Ss8J3bRf+m4x2nZYkcyN8lEbWK8l8HzRq9IEJvq0bhkYKM5gRM1Q9gq
-	 3HT8eWN56mZ5t34H8Z3vKCbwCY6J4kPBDVScyyNSeC5fRSyoJMZATgBq6DoTotjzTyeAm
-	 ZOT1/NtkabkP+fbz0RZooQ8TDKohJRIoVaBa6eBFVslGFLHPE4FrK9PDnd0Q8krSsW1ij
-	 FQDc4G2jSFBpn9AO65nKG9xS8kcI6hGmcw3iir/pcU30esKHm9lgka4ibXZuiFEQxCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403050;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
+	b=nCMMdix6aqjAj7Vvqg4iRVDgtNW2PZ6VUoSr6KooC85N84Ae0Up8UyCwZibG9zfieHyv
+	 xYQ11VyWjbxpqT4YFnW4TlOpJdjlXOzn063vyi5ovXfvvKUOjmUS48oxkvZrIuYqlKDCn
+	 ZYCTUhaM6BDHr5FbPxp7/cs4HG/cYVngNYPRaehOzm22+AdXumCyPzx2UVN70k4knD+05
+	 i+kyfh0eAQsWzivKiJplY0YYUUE/Z/LtOtQAkKnFN8p5lu0PvHYVfl8zdJpBqi4GowEpG
+	 n1qK1YkPi8OpQH2KLSWcysY2gyalT0gPe7/ZU6RRH6Zt82Ff0Fwq65Oc2NylLZaEJ4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrU6Zz2f;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2rJ+FL4;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45539606A326;
-	Wed, 16 Dec 2026 06:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45539606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91D0606A32D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:37:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91D0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrU6Zz2f
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2rJ+FL4
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so477235f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:37:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797403016; x=1828939016;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=jf6SR7R1RhxGVf0whnHzuiPmG6rD1aFtNYrG8Z4v0dM=;
-  b=LrU6Zz2fHIas2X++7QpRzwpD/704hculoUcceNPJefZrxdk+4P45Sm2I
-   zFPAr93m9MVp2Nhyhq/x/7z4Anlxx/sv2uuf3oTZKoLORSe5FnUkeYdSJ
-   tphbAaV+EdApN7aUFQ8A+PACljC4YfhrVuj94xnDUtyCYdrxEwdgaSgtr
-   yQeuzKyMHB2U1753GfgcDl3//EGQc+CVwYQKlO1libhI9pRYCwJ3F+Ojk
-   hv6WFEoO7kqZbpNS48HoBMBop7xrYOGajR77wagT4aiN/xPrvbQbiwjvx
-   s5givMcL9kSJzBAL44TCjp010is5JnK1FBR65u6PVsb9rkf/1o278PrKK
-   A==;
-X-CSE-ConnectionGUID: 3HIJtiJ6TISFbqiARHPn8g==
-X-CSE-MsgGUID: W/FvegtPToyeUp5mQt0btw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6431257"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6431257"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 22:36:55 -0800
-X-CSE-ConnectionGUID: Qs5bVpEyQV6ptRXDAGpGCQ==
-X-CSE-MsgGUID: al9lnEmHT5yUopB6rEt3mg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17089987"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa008.jf.intel.com with ESMTP; 15 Dec 2026 22:36:49 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 8337C99; Wed, 16 Dec 2026 07:36:48 +0100 (CET)
-Date: Wed, 16 Dec 2026 07:36:48 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
+        d=gmail.com; s=20260707; t=1797403048; x=1798007848; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
+        b=d2rJ+FL4dFGm9aVSamCdCtGvfPrBz9fbvJ5QRouDRKtpN8AQDkXqrVQasJWMZfLf5H
+         aRL+KnYHaO8fte3YNimfUiPLx2LoltpcbG66XqAG5K2uA+LNoMyU4aUposihINkZggmc
+         nOqpzUcRux7M7oiVXOIJDmtKnvZ2+zkdBl0NVxIYstSakARQpaGlZXvL7d6xYkcTarlZ
+         29GIfvUeJXBJiMT8fr28TBRP4sYAYoqJduAAU0vtancO0uutssGy7im/ZFZsIFw/sSiB
+         DordAOafLMBXGECIWL6nxcScX1duyLXEKeBBOFeo6S1R215qyjjZSDmaJVNARO68AJgp
+         tWGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797403048; x=1798007848;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
+        b=hwSNiDeRRAGqHWPgdcaYuAQti7sevplQLN4aTA7Ut4HNBQRldMCkDX5eBvYPS25ayD
+         CRh1mYIB28xD9YLOrspzb9a9sGCrtx7IeFiPYodTvmUfUW4BWwbgfmjQD9QrcnD7NfGM
+         6XYNH0eEMF8Tp3I6ImGwZKaZW5wd7pIXjePxIMge6PMOIBjuPk/RsYL6pAiGPYAyI6Ll
+         PP5i+JiXTHP7VP3F5LAK21fgxd+VD9Ql5twjrhTuxVUXb7SxVfzjTZ7zIC2vaXpY+Nox
+         y4+rQoOTpC1/ywj/PiJm/eHvpdYGBnkSiHlL/Y7vUZIvVEik7wNTEt5lbzHOss9MiGBa
+         gSLA==
+X-Forwarded-Encrypted: i=1; AL+hErGeyUj8lzzBqxrHCTcg+bkelUnA5UBo24BRbJPe857OMEMXhzN0+mhiaE+p/06gnevp3WPRaTn7xVQpoLg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYLO9D48tsaI3SJf1t4k/eo+BIjloop0a5ma+wvd8Qj1H0D4+J
+	OrLRz9d2VOUhgEP2eLrSKkDNtp001QmfRd25xL0/9Yy5Vk5PT+II2EfM
+X-Gm-Gg: AZFdTZe7eOhNaen9leLXEvO39QnlW7hhWNeg02amCY0KYS7nEmSLLaM0xF3bb556cU7
+	6vteKLNLfG10uKYwiQWvPf16auL/F8vij1hOof49QnhjgEmms3u1YwU0pzged3FrEXPuPg5/7xY
+	qjYyyMtE1IX8GY36DxFoHRpBYoAnGLTOq5w/uT2r77RyzHKSyqdGZInxR5pGHdCprCxI9rlJXaZ
+	mUx6dR6Z6rRWCQBRRUl9FCVNMzGPvxnErUFz0mNUVgATTOmtyuH0deucm7klu6y0lCygwo8ucpq
+	5Yq3Xvn86rt+eDjTV2E4yqsoo2/P+zj/CwM3B9VU+wI7sHyRrBL90akZOu1m7wi1xxE7yzeGgW8
+	5bR6It2DqnqeFZ8AVzOPi8eaAmKpnrdxHe90OVYpzmrPt4xL50bg9df/2j5MDIinXNRmlD9sjFa
+	kWnNUHH9XzsSeVHZWOkUrVQZUSxwqRfRb5bICwHCPTVhj6zWeDGjbWEDB5wPad0fnsSGxRLe1t4
+	DGPPKUATzoXMmLZhkV+/WH3190dlvo+Qnmc8bZw7mt/QMl10HX55AhTqh4FS7C4QcBZomCoLEMj
+	n9zuyJA5YQdlRaasCiTP2e4TCwwNU7bcJpbUJiT4QE5Eo1B3lRLxtTb23lquBFC/GKV0KbKXUvW
+	PSlGjya/Lw25bI6T0E/ZbwzU5f3T5xS4t8adZMIC1AwRXSKHSuBS1DxM=
+X-Received: by 2002:a05:600c:a47:b0:4bc:13e7:f9f with SMTP id 5b1f17b1804b1-4bd936cc78bmr22603215e9.23.1797403048164;
+        Tue, 15 Dec 2026 22:37:28 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm135870945e9.8.2026.12.15.22.37.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:37:26 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
-Subject: Re: [PATCH RFC DNM 13/15] thunderbolt: Introduce Qualcomm USB4
- router driver
-Message-ID: <20261216063648.GH210128@black.igk.intel.com>
-References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
- <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
- <20261201083618.GV953667@black.igk.intel.com>
- <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH net-next v2 0/2] net: airoha: npu: add OPP table
+Date: Wed, 16 Dec 2026 07:37:10 +0100
+Message-ID: <20261216063717.1771359-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,105 +107,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The NPU can scale to different operating state from idle to normal to
+turbo. Attach a passive devfreq that will scale the NPU frequency with the
+CPU with the use of OPP table and opp-required properties.
 
-On Tue, Dec 15, 2026 at 06:27:32PM +0100, Konrad Dybcio wrote:
-> On 12/1/26 9:36 AM, Mika Westerberg wrote:
-> > Hi,
-> > 
-> > On Tue, Nov 24, 2026 at 09:01:42PM +0100, Konrad Dybcio wrote:
-> >> Introduce a driver for the in-house Qualcomm USB4 router driver.
-> >> It consists of resource enablement, uC firmware loading and
-> >> communication, Type-C infrastructure and power state handling.
-> >>
-> >> Unlike many other implementations, the power state of both the router
-> >> and the native protocol controllers has to be manually coordinated,
-> >> which much of this driver ends up doing.
-> >>
-> >> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> >> ---
-> 
-> [...]
-> 
-> 
-> >> +/* ROUTER_CS registers */
-> >> +#define ROUTER_CS_CS_1			0x4
-> >> +#define ROUTER_CS_CS_5			0x14
-> > 
-> > CS_CS? And we do have ROUTER_CS alread in tb_regs.h. If these are not the
-> > same perhaps prefix them QCOM_ or so to avoid confusion?
-> 
-> I know, I know.. The router has >20 register regions, some mixing
-> either backdoor-access or shadow copies of standard registers with
-> proprietary tunables and I tried to make *any* sense out of it.
-> 
-> "router_cs" is the name of the region that houses the spec
-> registers as they are (with the correct r/w semantics etc.)
-> 
-> I named it like this to say "register CS_1 in the ROUTER_CS
-> space" lacking better ideas.
-> 
-> [...]
-> 
-> 
-> >> +/* ROUTER_CONFIG registers */
-> >> +#define ROUTER_CONFIG_CS_6		0x18
-> >> + #define CS_6_ROUTER_READY		BIT(24)
-> >> +#define ROUTER_CONFIG_CS_7		0x1c
-> >> +#define ROUTER_CONFIG_CS_8		0x20
-> > 
-> > Also ROUTER_CONFIG_CS and ROUTER_CS_CS? Its fine if these match the
-> > datasheet but if you invented them then I suggest rethink the naming so
-> > that it's not that confusing ;-)
-> 
-> "router_config" is the set of proprietary registers housing a
-> couple of backdoors to a subset of the spec registers in
-> router_cs and some impl-specific tunables.
-> 
-> The precise name of this region is ROUTER_CONFIG_PROP, should we
-> go that route? (pun not indended ;))
+Changes v2:
+- Out of RFC
+- Add documentation patch
+- Make clk optional
+- Drop redundant dev_set_priv
 
-I would use the datasheet names, so ROUTER_CONFIG_PROP_ or or some
-abreviation that is then easy to match and makes sense to you.
+Christian Marangi (2):
+  dt-bindings: net: airoha: npu: add clock and OPP property
+  net: airoha: npu: attach passive devfreq scaling
 
-> 
-> [...]
-> 
-> >> +	/* The router alone can't differentiate between physical and logical disconnects */
-> >> +	FW_CMD_PHYS_DISCONNECT = 0x6,
-> >> +
-> >> +	FW_CMD_DEPRECATED	= 0x7,
-> > 
-> > This is not used anywhere so drop it (also ditto similar if there are).
-> 
-> This is the only public place where the commands are enumerated,
-> so I thought it would be good to plug the holes. I can drop it
-> if you prefer.
+ .../bindings/net/airoha,en7581-npu.yaml       |  5 ++
+ drivers/net/ethernet/airoha/airoha_npu.c      | 60 ++++++++++++++++++-
+ include/linux/soc/airoha/airoha_offload.h     |  3 +
+ 3 files changed, 67 insertions(+), 1 deletion(-)
 
-Yes, let's drop all the lines that are not used.
+-- 
+2.55.0
 
-> [...]
-> 
-> 
-> >> +	/* The uC is either down, or about to be */
-> >> +	if (!qcusb4->uc_online) {
-> >> +		dev_warn_ratelimited(qcusb4->nhi.dev,
-> >> +				     "Dropping cmd=0x%x arg=0x%x, the uC is not running\n",
-> >> +				     msg, args);
-> > 
-> > Does this happen how often? Is ratelimited needed? Maybe this can be debug
-> > instead or drop completely?
-> 
-> This is mostly a defense against the system being in a messed
-> up state.. I'll drop the ratelimit but keep the warn, as I
-> foresee the PM flows breaking a nonzero amount of times in the
-> future..
-
-Okay.
-
-(While there try to be consistent with the log messages that match the rest
-of the driver).
