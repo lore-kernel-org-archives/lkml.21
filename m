@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456105;
-	b=sS+CIbOSze5eyHPbSO+EzJLMnLSB9cZOBjgoEwauLWehgmOeTPeWjSv5YNg0noRoIoxb
-	 20/MUxOkxC6OEBmTMlG68Wty0kxWOh93AHbQv+hIO2SyPaNFTzS/0lUiyZUkO62OmkIMF
-	 5POc38MC52hBcIFPcWcnUetIFe5sUbtZVuNWuY1CFbcViYHcFHupPKMmE+Sb4S4nj9091
-	 g8Dz4jSktNh7wPF2Ip79RHckePuWajO4QHhxSjMJK+28DDGi9hvVGl1yzgssqJn6TYw6L
-	 7jbacGYcOemjnGUeTLU9hB3xCFVmbCceHUUUkgWzWUgBhI0d1LKoEQJS82pycESZvUQ==
+	t=1797456106;
+	b=mv0j1h1tTmtbiGQXXg54Nj222rv7fj3T0Ck1h9PwLuwG3MmEY69dXH2ohVkyOWxROcTS
+	 ds1GmW8Sz5SL0QYwsyS0sM1OIntSWYhd3e4RYY3NU8ApcesgYuPW9z6FWEts+YS25QBWu
+	 wUjaizzzakjpgAo5aicjrhWGLDi/vE4f43kuHbvWMGgGMuRHgSnB7jYGdKY1dmqgllJlX
+	 1nwRyBzfSowHVlXvII8wVmsCB+e+IMybkbz6fx59WW5Z4cmjrO5EkRo6Lxc03+8h8LLie
+	 UgKDU9/Jtfu8kEfJuscfZMTP3E+mkJRNKrBahiYSosKow9T3rCTJPriXYl62xIwKxEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456105;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IjEki6acXy1g8GvoY1PCzG64HUlAoGEHSr5NSv9Ru60=;
-	b=0/kRgADNwiVpsIYrReWnimTe8I7xRaGTDsbIU4ywvLI0oWQH6BHUqUBKX2cqkFBkh/mA
-	 JDS9bgDGw1gnHKs7qmyFBtxCDC9AZB0G+TweTc41/zcSbEeBxU3xabqd4KwoLlRcPOA3h
-	 fA2FFkjiqFnAExiy1LbuBCay/LAuqnKLoszOExtuIHtX7X0uf3hzqdX2EedmMYgF70yvI
-	 jofvdZTSLmNodWD1yulzI91RD0ObvifrJ11l+kEMQSE4eznXFEgkDS3Qyat/mVsH+XX+H
-	 e9/Ry4nXaNo+DBv9FSkjz3X6H3VSlQsNk1h6IUIB5pZ/HGJAev6lXSEkiAGsNMefweQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456106;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=8Yyyv8iw7Ok98GKXCG4s8CBWhndDc8iV1Tv/Hc4NOEc=;
+	b=vkPF+e8hFC/LI5QniHRP6euZRijCmXACxHXtz/ihCx3Gadg0QxC09uc9/JcZV4BJzs18
+	 Dt0N7K23SceXPSkmKqErJZN51aYZSH/5PM0/eJD3fQF7ToCjNSM81GLMvw9BuN6j5Zm2h
+	 75kDp+dIQTl2QRwsJX1wJj+Em7PIdGnvBBCUPsKHU5aNWPdYff+EYjp354xPEg3cA5/25
+	 vvvg6whkuYrICnTuqKFj42+4CTsRPZH0rYVtu+RIPxSbaE3rJjmtU0cBg2NDizIDMnbsO
+	 EXBJXFgKLvzBlrGnUSFzIsuiZpqRxAF5XtUoTs0xdBNwRSYulEuBvJuq7V3WF1b66Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fxHmH/Ij";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Q+geYml+;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFF0606A320;
-	Wed, 16 Dec 2026 21:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F7D0606A326;
+	Wed, 16 Dec 2026 21:21:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F7D0606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxHmH/Ij
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44981F0156A;
-	Wed, 16 Dec 2026 21:21:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456104;
-	bh=IjEki6acXy1g8GvoY1PCzG64HUlAoGEHSr5NSv9Ru60=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fxHmH/Ijk9cOGrQ9wBje63BRj1qdOLAcbIFL8U8IWWhOHxwx5cYQ4mFxcdZ0wF20h
-	 lRdmeFS1PNYe5MPdBdKiDOO2uezPtYLgi3rF91DpDQN2nnEvD8enIfxKHdnhlW+bgm
-	 IlALm76fjs6IEWv+uA/lWhDb+bUHJsU60S88XoopzrqFEUu0ljzCBAMRZIoppAAUIG
-	 M4E26YcBbvLGsGMzUk7K5AvLmxBXJQpescdiR8C1gg8OJM5h1yeVImwvFGniB6J1Rp
-	 HFWIcVMhFnmcUKhOvE+er6H+Tekc0LA/R9z/rtonFFZ3eR6cPS6PC89VP8Av5a+W7a
-	 5UyVgmPpSNZcw==
-Message-ID: <sashiko-outbox-273933@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v5] ipv6: bound routing header recursion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dickson Wu" <dickson.wu@certik.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com>
-References: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Q+geYml+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Subject:Date:From:From:Reply-To;
+	bh=8Yyyv8iw7Ok98GKXCG4s8CBWhndDc8iV1Tv/Hc4NOEc=; t=1797456105; x=2112816105; 
+	b=Q+geYml+3rF8hwomx4EhLzBrGI1fuRtijeN7Jt/2r9VJVWeKWuUjdPVXXkM/EYgLFQFlZxedg3U
+	UJ8VeNVxgubMAFtKug6ePZ6XpRTMssld49S4B9Ijr4xAmFz/mQs5Md5FNN+8uLxFI2um1+R6mu9bU
+	8DINTgIPDoZRj438Lw5PrlyBLMahIcCVfmpkqJP09MJLvejuEudlbBHf8dvccTuPUu9IEoadKfsw5
+	ZQxyQYJqO6AxkSO5Rou9FIqaTQuuLm6OBbLh+IqqRbYhSUcZEP90J9K5yb/W6yVOW3bCwZCq4cu0v
+	pw3g0RenxFNDyJcA672vMKOaxP8BjeP3v+9Q==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xdwRS-000000071VG-3N7Q;
+	Wed, 16 Dec 2026 22:21:42 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Date: Wed, 16 Dec 2026 18:21:14 -0300
+Subject: [PATCH v10 5/9] sched: Extend task command name with
+ TASK_COMM_EXT_LEN
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,113 +61,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:21:44 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261216-tonyk-long_name-v10-5-84c6c6e7172c@igalia.com>
+References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
+In-Reply-To: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
+To: Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>, willy@infradead.org, 
+ mathieu.desnoyers@efficios.com, David Laight <david.laight.linux@gmail.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, akpm@linux-foundation.org, 
+ Yafang Shao <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, 
+ arnaldo.melo@gmail.com, Petr Mladek <pmladek@suse.com>
+Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org, 
+ linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ipv6: egress recursion checks ignore ipv6_rthdr_recursion depth
-- [Medium] net: task_struct lookup in lwtunnel_input() hurts cache
-  locality
---
+Command name has been restrict to only 16 bytes, which is too limiting,
+specially when debugging and tracing complex software with thousands of
+threads and the need to differentiate them.
 
-commit 23f9a95acd56f75589e317ff2783ab647abccfa1
-Author: Dickson Wu <dickson.wu@certik.com>
+Just as it was done with kthreads in commit 6b59808bfe48 ("workqueue:
+Show the latest workqueue name in /proc/PID/{comm,stat,status}"), support
+long names for userspace threads as well.
 
-ipv6: bound routing header recursion
+To avoid buffer overflows, cap all existing userspace APIs to
+TASK_COMM_LEN, and leave the full extended name for a new interface.
 
-This commit adds a task-local ipv6_rthdr_recursion counter to bound
-synchronous non-loopback dst_input() recursion in the IPv6 SRH and RPL
-receivers, and checks the combined depth with dev_recursion_level() in
-both ipv6_rthdr_dst_input() and lwtunnel_input().
+Callers of set_task_comm() are responsible of having a valid string in
+their argument buffers. A caller of set_task_comm() that passes a string
+shorter than TASK_COMM_EXT_LEN without a null terminator will cause a
+out-of-bounds read in set_task_comm().
 
-> diff --git a/net/core/lwtunnel.c b/net/core/lwtunnel.c
-> index 8223c44f10c8b..72136e1dfb856 100644
-> --- a/net/core/lwtunnel.c
-> +++ b/net/core/lwtunnel.c
+Signed-off-by: André Almeida <andrealmeid@igalia.com>
+---
+Changes from v5:
+ - Fix blktrace buffer size
+ - Fix i915 buffer size
+---
+ fs/proc/array.c          |  2 +-
+ include/linux/sched.h    |  5 +++--
+ kernel/sys.c             | 10 +++++-----
+ lib/tests/string_kunit.c |  2 +-
+ 4 files changed, 10 insertions(+), 9 deletions(-)
 
-[ ... ]
+diff --git a/fs/proc/array.c b/fs/proc/array.c
+index 8ebb7cf1a7b0..0d70b21c803c 100644
+--- a/fs/proc/array.c
++++ b/fs/proc/array.c
+@@ -110,7 +110,7 @@ void proc_task_name(struct seq_file *m, struct task_struct *p, bool escape)
+ 	else if (p->flags & PF_KTHREAD)
+ 		get_kthread_comm(tcomm, sizeof(tcomm), p);
+ 	else
+-		strscpy_pad(tcomm, p->comm);
++		strscpy_pad(tcomm, p->comm, TASK_COMM_LEN);
+ 
+ 	if (escape)
+ 		seq_escape_str(m, tcomm, ESCAPE_SPACE | ESCAPE_SPECIAL, "\n\\");
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index ecdcf501b28a..02cc6f0691e0 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -323,6 +323,7 @@ struct user_event_mm;
+  */
+ enum {
+ 	TASK_COMM_LEN = 16,
++	TASK_COMM_EXT_LEN = 64,
+ };
+ 
+ extern void sched_tick(void);
+@@ -1194,7 +1195,7 @@ struct task_struct {
+ 	 * - set it with set_task_comm() to ensure it is always
+ 	 *   NUL-terminated and zero-padded
+ 	 */
+-	char				comm[TASK_COMM_LEN];
++	char				comm[TASK_COMM_EXT_LEN];
+ 
+ 	struct nameidata		*nameidata;
+ 
+@@ -2050,7 +2051,7 @@ extern void __set_task_comm(struct task_struct *tsk, const char *from, bool exec
+ static __always_inline void copy_task_comm(char *dst, struct task_struct *tsk, size_t len)
+ {
+ 	const char *_src = tsk->comm;
+-	size_t _len = min(len, TASK_COMM_LEN);
++	size_t _len = min(len, TASK_COMM_EXT_LEN);
+ 
+ 	if (!_len)
+ 		return;
+diff --git a/kernel/sys.c b/kernel/sys.c
+index 31eef656dbd6..6a72c7e644e7 100644
+--- a/kernel/sys.c
++++ b/kernel/sys.c
+@@ -2538,7 +2538,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+ 		unsigned long, arg4, unsigned long, arg5)
+ {
+ 	struct task_struct *me = current;
+-	unsigned char comm[sizeof(me->comm)];
++	unsigned char comm[TASK_COMM_LEN];
+ 	long error;
+ 
+ 	error = security_task_prctl(option, arg2, arg3, arg4, arg5);
+@@ -2604,16 +2604,16 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+ 			error = -EINVAL;
+ 		break;
+ 	case PR_SET_NAME:
+-		comm[sizeof(me->comm) - 1] = 0;
++		comm[TASK_COMM_LEN - 1] = 0;
+ 		if (strncpy_from_user(comm, (char __user *)arg2,
+-				      sizeof(me->comm) - 1) < 0)
++				      TASK_COMM_LEN - 1) < 0)
+ 			return -EFAULT;
+ 		set_task_comm(me, comm);
+ 		proc_comm_connector(me);
+ 		break;
+ 	case PR_GET_NAME:
+-		strscpy_pad(comm, me->comm);
+-		if (copy_to_user((char __user *)arg2, comm, sizeof(comm)))
++		strscpy_pad(comm, me->comm, TASK_COMM_LEN);
++		if (copy_to_user((char __user *)arg2, comm, TASK_COMM_LEN))
+ 			return -EFAULT;
+ 		break;
+ 	case PR_GET_ENDIAN:
+diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
+index caa407b36073..5aa224a47e4f 100644
+--- a/lib/tests/string_kunit.c
++++ b/lib/tests/string_kunit.c
+@@ -883,7 +883,7 @@ static void string_bench_strrchr(struct kunit *test)
+ 
+ #define TASK_NAME "task_name"
+ #define TASK_NAME_LEN 9
+-#define TASK_MAX_LEN TASK_COMM_LEN
++#define TASK_MAX_LEN TASK_COMM_EXT_LEN
+ #define SMALLER_LEN (TASK_NAME_LEN - 3)
+ #define BIGGER_LEN (TASK_MAX_LEN + 3)
+ 
 
-> @@ -438,7 +439,8 @@ int lwtunnel_input(struct sk_buff *skb)
-> =20
->  	DEBUG_NET_WARN_ON_ONCE(!in_softirq());
-> =20
-> -	if (dev_xmit_recursion()) {
-> +	if (unlikely(current->ipv6_rthdr_recursion + dev_recursion_level() >
-> +		     XMIT_RECURSION_LIMIT)) {
->  		net_crit_ratelimited("%s(): recursion limit reached on datapath\n",
->  				     __func__);
->  		ret =3D -ENETDOWN;
+-- 
+2.56.1
 
-[Severity: Medium]
-Does reading current->ipv6_rthdr_recursion here add a cold task_struct
-cacheline load on every lwtunnel_input() packet on !CONFIG_PREEMPT_RT?
-
-Previously, lwtunnel_input() only read per-CPU softnet_data.xmit.recursion
-on the cacheline already touched by dev_xmit_recursion_inc()/dec().
-Reading current->ipv6_rthdr_recursion fetches the interrupted task's
-bitfield cacheline per packet and dirties it twice per SRH/RPL handoff.
-
-Storing ipv6_rthdr_recursion in struct netdev_xmit instead (which already
-has alignment padding and lives in softnet_data.xmit on !CONFIG_PREEMPT_RT
-and current->net_xmit on CONFIG_PREEMPT_RT) would keep both counters on
-the same hot cacheline.
-
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c08..fcaa9b5a5844e 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-
-[ ... ]
-
-> @@ -368,6 +369,23 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
-> =20
-> +#define IPV6_RTHDR_RECURSION_LIMIT (XMIT_RECURSION_LIMIT + 1)
-> +
-> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				 struct inet6_dev *idev)
-> +{
-> +	if (unlikely(current->ipv6_rthdr_recursion + dev_recursion_level() >=3D
-> +		     IPV6_RTHDR_RECURSION_LIMIT)) {
-> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
-> +		return;
-> +	}
-> +
-> +	current->ipv6_rthdr_recursion++;
-> +	dst_input(skb);
-> +	current->ipv6_rthdr_recursion--;
-> +}
-> +
->  static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  {
->  	struct inet6_skb_parm *opt =3D IP6CB(skb);
-
-[Severity: High]
-Can an SRH or RPL packet still exceed the intended recursion bound and
-overflow the kernel stack when its final segment is forwarded?
-
-ipv6_rthdr_dst_input() increments only current->ipv6_rthdr_recursion and
-leaves dev_recursion_level() at 0, while egress guards such as
-lwtunnel_output(), lwtunnel_xmit(), __dev_queue_xmit(), ip6tunnel_xmit(),
-and __bpf_tx_skb() check only dev_xmit_recursion() or dev_recursion_level().
-
-If a packet has 9 segments (or 5 under CONFIG_KASAN) where the first 8 (or
-4) resolve to a non-loopback ip6_input() route (such as an anycast or VRF
-local route) and the last resolves to a forwarding route, dst_input()
-synchronously enters ip6_forward() -> ip6_forward_finish() -> dst_output()
-with all 9 (or 5) routing-header frames still live on the stack.
-
-Because dev_recursion_level() is still 0, the egress path grants a full
-second budget of up to XMIT_RECURSION_LIMIT + 1 additional levels (up to
-18 total, or 10 under CONFIG_KASAN), which can overflow the kernel stack.
-
-Including ipv6_rthdr_recursion in dev_xmit_recursion() (and checking it
-in ip6tunnel_xmit() and iptunnel_xmit()) would enforce the combined
-ceiling across egress paths without changing dev_recursion_level() for
-socket output checks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-ipv6-rthdr=
--bound-v5-1-aeec68f8d318@certik.com?part=3D1
