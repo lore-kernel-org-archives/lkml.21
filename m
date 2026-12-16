@@ -1,63 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430537;
-	b=x4hmHkQoToDUtr8pw0K1LnEuQSVp1hdanjXMx369nKDAM+mGimLuKQe7bYKz0umfwiCa
-	 2/9JIUnabkpDeD/17lMLsMS7dQQC/KY8oGXSpcSBUa9Ak8mCjL2zrXh4EKatZI/V80dQ0
-	 2MLBy9ZLlt2XTq5UUPJzHjGf8ABdZSgMS8OjuHHeEpszREkMT+Bg1s5YYTNKyuDheYuBj
-	 HTLdNPTMiUJq272hU1uL8EZmZOH+f0Zmh/yG2ma1UlIewI9sUlwxFUUqUKiv45eTwto2X
-	 I2acqyCM5QpvDFwmsGzI0M3AvWkBSA9gTIV60nHiW3HeBubfDpmFNjCpS3BHQnxJT3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430537;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
-	 X-CM-SenderInfo;
-	bh=rlMyh2VXF9j+TVEjTSJ8PCi/doPdFIFhsyDXlA06acs=;
-	b=ZjOgXhgBaEaeF0wY1Aup0+DmeOmUZeMrN33yBRdXrWIXXzo03l53Q1c+1iJ0vXkzYjBi
-	 NnQPuuHggJVW/4xifG/oimpQ8MhGVcusVLfrLID4HSGSqAfzN5TpDPo/esDiwpvh8ByMQ
-	 1vYxy7+pim8NIfYXQVbaTRzm9YVV7iwKJ29jFheSDU2yNpofBUvOEkOHcxtY2UfjjV0a8
-	 dTMKSr+VmE18dDlYjxfBaFEkgmP6s/2QGfu5VviLroEvOVQIPkfbcs/lNl5mBGPslwT5Z
-	 w0odY5CUIALEccOIbEQ54wX1amxhRCid1kOZtZdhGE42SHoHRhY5EPC2L4DVQVd6EBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NEdsSaQT;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797430557;
+	b=eMsG15OYEgQnL2XC1YsCOhPfVQlXR+X9pvbz7orZhdDOqk5W9Y9ZhWXl8O+Q1N2Rr8bm
+	 WVLI3tdDJYIRxIYpjcMgFqyKJC1mldfQmDrv/yk0ODFLUtQH/Q+OBK8watEIxzjPFWRd7
+	 ie3+6fhBwqMF6mBtv28C5nnukO8056h/EGbC5LeOVu22oKr4CuPR2eW8wnhssF1CnS01S
+	 zJ+6JQkcKD53N/0x3oxCV5RJMxpc0IvQ8cKHDYKtFsBRyFMzC9s6wCf10udzHgm5LqATu
+	 KZsfR1eCMPjcAl0OTYIp8L8W/t28Ad56AevDCv1Wr3fEs7BdCllPLfTNcRo0W7Fn8GQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430557;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/pSb3XvDQom0rHy2n6neGUABYEgLLZqMybp68yEPc1E=;
+	b=0+in2UXtgweW5Mpv4oAzF/DW5B0NbSF0N2XY+rmPh87ClZQoeNaXbREioFYHPWqXvilY
+	 7zkZ4mxBz6ScKzT339bS9rcjRY1eW5J6YmMUKPBsmPCkpVg5dVd8OIm8kzcI+oZ7A2iBh
+	 PeFkVEJf9l0QyC95FRFjm6emnj7yqCn3pCo2AF7v+Y3A0zYTLG7ETTzL8mWxWP1zf3ARU
+	 7sa2d9kS+WalBR8zHPPAif6dTIO7lC0OaD2GXYgLPY2rA3EvU1s8b8jNsSGhlAWw7RNcz
+	 9gDxsoisMAdCr9fOiAS0Nem8jmkRg7plXs88uvnQ58S3aI4UpXFOZoxqj6LspaVZ1Dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="Z/usellS";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.68
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013068.outbound.protection.outlook.com [40.93.201.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09CF606A322;
-	Wed, 16 Dec 2026 14:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A09CF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08527606A31D;
+	Wed, 16 Dec 2026 14:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08527606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NEdsSaQT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=rl
-	Myh2VXF9j+TVEjTSJ8PCi/doPdFIFhsyDXlA06acs=; b=NEdsSaQT2blN7GAGqS
-	9zyANXMF5AAdrXxh+9SO+dvyvEaEw0NRABbzueXSB/ZK+Y/gRBWBh12h8FI6kA80
-	DnW2mfj3PmPsPpn96HBRvDmYYc+841mB0fV0j/X9C04Lx0zWJz21zaYazfw2ZW0p
-	caqrfrfS2oMJ2cr9QRs0n/Kmo=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDXthLenCJr28ObPA--.61875S4;
-	Wed, 16 Dec 2026 22:14:55 +0800 (CST)
-From: Shida Zhang <zhangshida@kylinos.cn>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Christoph Hellwig <hch@infradead.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Brian Foster <bfoster@redhat.com>,
-	Eric Sandeen <sandeen@redhat.com>,
-	zhangshida2026@163.com
-Subject: [PATCH v3 2/2] xfs: step the getbmap refcount cursor forward
-Date: Wed, 16 Dec 2026 22:14:54 +0800
-Message-Id: <20261216141454.1903868-3-zhangshida@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261216141454.1903868-1-zhangshida@kylinos.cn>
-References: <20261216141454.1903868-1-zhangshida@kylinos.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z/usellS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GLpCUr4AA8/vmRGDZQUB02DEdjR3HY0+osvGtyipDsMoE9/mzT9473GahHaueyxqFk8WinepI0Qp/y2rpqv54RYMRYdn09urHa93lmxXjnbssJc+yKYjqCnUsSDlUf3T/Rzb8LjopISfQEjR3Vopt+y5KNCa406KAYUMSBHR8+jGpkmWdJJwkisUj5vPoBeSdIu+yuxZFmZH9SbwMZhEdff2Z7d+xiUEQqrY9lea7mIPP/6wazA51PJJB/tQG9R9MBtD4ggBSB4RtSqM1+lm2A0EO3FoetDFaJTR0unhbR3xh0s5+2yDf6hVH1wUywwySba5HhBB8wBlB0JRh6stPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/pSb3XvDQom0rHy2n6neGUABYEgLLZqMybp68yEPc1E=;
+ b=pzftB98S7uj6+ls/g9omAIZ5eX87q+5e9ym6+AsLmXSi+SlA63oCKNP8/T770F6/uaAAVwpzuPE6v/QOxw3BTLJ+/e6CWuMflUcRSBc+iZLu6dSXmSnhta+/+itWAD27kDQCECTnzbiYjuJraJa51AEp+WG2SFKJodvB/SIoUZnSVxJC0NmB+tPMnwE2xY85yeg/aVYLjQyQyiwwUPViMl+W2Cjt3Z2dDXuZqh7AnpNeA9iK+kktC0C5ceakh5XyEwElYlC7zk6ahaIY0osl/PlwbdrcWlGYSWWnoQi0HuK6s9vOWAbQXM6AVTKcSIl6BQtLMoCrxkactOzbDEeacA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/pSb3XvDQom0rHy2n6neGUABYEgLLZqMybp68yEPc1E=;
+ b=Z/usellSowVYf4AOJy6Gp5B/1WVg1QtAoeZRZ0erfzsI9HG9co9e9WIGTUwrbQT9AVWq13x3/05Q+s5nI4gyKvfqXUjk42fTTMT0C5Djdl6TOohauPgm73RGx5ePIuSGIcNM4S8ExMMZWKMYxVaURgcZFd4i6aTorwsrOiubBhc=
+Received: from IA1PR12MB6356.namprd12.prod.outlook.com (2603:10b6:208:3e0::5)
+ by SA1PR12MB7271.namprd12.prod.outlook.com (2603:10b6:806:2b8::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 16 Dec
+ 2026 14:15:51 +0000
+Received: from IA1PR12MB6356.namprd12.prod.outlook.com
+ ([fe80::ff6d:9e44:521d:dda3]) by IA1PR12MB6356.namprd12.prod.outlook.com
+ ([fe80::ff6d:9e44:521d:dda3%5]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
+ 14:15:51 +0000
+From: "Zhang, Yifan" <Yifan1.Zhang@amd.com>
+To: Bjorn Helgaas <helgaas@kernel.org>
+CC: "bhelgaas@google.com" <bhelgaas@google.com>, "Deucher, Alexander"
+	<Alexander.Deucher@amd.com>, "amd-gfx@lists.freedesktop.org"
+	<amd-gfx@lists.freedesktop.org>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Thread-Topic: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Thread-Index: AQHdhiUH3HPcPohr3U6qHZGnO1BNebdevPKAgAAYqoCAAOvsMA==
+Date: Wed, 16 Dec 2026 14:15:50 +0000
+Message-ID:
+ <IA1PR12MB6356A5C239050B04EDF193ACC15E2@IA1PR12MB6356.namprd12.prod.outlook.com>
+References: <20261215223543.GA2618647@bhelgaas>
+ <20261216000359.GA2630299@bhelgaas>
+In-Reply-To: <20261216000359.GA2630299@bhelgaas>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-16T14:08:23.0000000Z;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
+ General
+ v26;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA1PR12MB6356:EE_|SA1PR12MB7271:EE_
+x-ms-office365-filtering-correlation-id: d9652a53-d92b-4c06-93d4-08df5b7f168f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|18002099003|38070700021|22082099003|10067099003|261028144727099003|261022105027099003|261009223027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|11063799006|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ A8KV9c+PgEKVrZAfdubSxGpnJWha1rV2rhYpXc0IgsbWlhdNJcRyc7gwmIS1QMZlypdtwDGSAADxzBvc6XJIyWl5VkeaRy3ed8imI1ZChcUdIjrVXxi6fhkFSEzpBMjPnaa4NUZZll7SuBW+l0SMOCP/9oJIdBtDpXK9eH35AFCIqyFq9FJKlqBH9qJkKxAw99W2fr1mepznaYXnD6pCwpSup/qrxzHnk3btrL/8nW3yCMhg+qlwRY+HQ91OqXrmMxJsVOfEjuw6MElNIw5GzE1dNh715iexZ7ain2HDd5YV/QKF3G4QFbY6h8+pYoJvxR6+ERVzbcCnhPCai6bYagKSX2zQ/t1Tjangiuo/QDcHoIkrg/PMIy5Yu+ELXz6AKuQauQqVayPz0PYSgHHu7xSeEJd0VCTwDw3cUHKccyUwi3KDadPWoOxxSJDqTZCiGxYQjsGj+8a9uf5THO2XijeP+Z/0+JF6B7lS/ps0VNjbubZt1jYf5gUcsz82OavxZ1c5WdI8/B4i2TDVLPNjV/H+NUHPNoht3WIEhf1huW1JjXGTGwLaO2+P1vDA6VvWIGaJQ9kz1R3khSx4ad7TWEr09Nz+dNPRd80E84Im3edm4ixz0AST5QPSQ7mGtBeiO5I8sPZ4OlZeFgQ5VV5OdcA9E/OHsT942BBpfGFGHRiYoU/QMDnqlU2lZv47ejvDAR7ny5OIZNYlYEJBbVNATq8tsMc79MEYwXsjft0LoP0=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB6356.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(18002099003)(38070700021)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261009223027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?P3D7oTHQhqi8bDwpjxjV6cPm+QaTTYDVxrbl3ZIZDsPzOx/BDZsDNBGbjXHa?=
+ =?us-ascii?Q?98QsLFystcTrXMSgKum2a7AEtUp6usU0aj4esOJxECErl4L/SQNwWlOSyCc+?=
+ =?us-ascii?Q?0djiU1rJJ+0Aki9JlG2puOY8P2WAzj75Hm2+sgnc7b5k4FiNYKLg/5AQ3Npl?=
+ =?us-ascii?Q?FNbTFc4AJUFUAX+iVc5ZKtvRoGNITIQLu2x6Rj5iY7jE+OAasYQOpVfEqMzi?=
+ =?us-ascii?Q?y3QRVnVgZeI9aDBMNdIbV+1NBw1kSguoDr9SaQIxc7w7e5YsyWrdJVd142Jg?=
+ =?us-ascii?Q?Kg8430aZxJ7ojIlI1rQM6nCUmkZ147l+VRvCGnXxQwWzUPi+Hr98nVTjOSzq?=
+ =?us-ascii?Q?BPIH8LKmCBG3lort/C3mB8nOFsPG39QSUCpdgno2/5C7KwjuzyxvMcoC2Xjy?=
+ =?us-ascii?Q?XLNTOal4yC1iKfNxtitQ/WhaQ/2Cec0EQ1xeVLwu4UXh3tlycBAkujBfKP8m?=
+ =?us-ascii?Q?Fir8EMaJU7dmE7BMFXYhr1qY+z/wF9q2XEgVRDSsKmI53zqF7AZRI+q4XfYg?=
+ =?us-ascii?Q?gJ5p7JFPoJolIIqD7NrGkVo1yQnv0N4D0a/mARY1+wmOWVSFClOAB/bjX+Jr?=
+ =?us-ascii?Q?1lKqk6rtOHuXvlaB5RMmWAeOL9zc2aDTfmvkJ8WaqtSbTSA8/neI0B7bS/Oc?=
+ =?us-ascii?Q?IsXz55zLUr1YF+KPeNxLo0k6prMv2b1lVtIxpwRKQq6WZmyztYkC8z+wMBNS?=
+ =?us-ascii?Q?lO2oUPVkGpCUS3KaIwJr9QWDi/ZQZDv4BcTLzg9+5MJMjyNUmuio7AThiN+X?=
+ =?us-ascii?Q?/3shjgoIV6xkauqGnYakM/vMuMBuC4ZCaff9amQbFEQWNcRZY2qFFlESOhJG?=
+ =?us-ascii?Q?DWpOj93Bq3xr2sy5FbbOEu51UdGDFZ2AOYXsRZja6rMrLmVAhZBaacYeuHZJ?=
+ =?us-ascii?Q?GDXHBIe2hbemgmY8G6uudyX6PEdwp8sFL2aJVXDgbxvQcQ56g8+PaBD2soKl?=
+ =?us-ascii?Q?ahTLAiqkIF28bApHZ9OPW3ayVRpzA6/q81SqkiFJovKevuFrqOWIrFzGhJLY?=
+ =?us-ascii?Q?7VWqt9KKTBYt/f1LovhBq6m4m3ilK2A2N0gRk913c/KGCxCgxxwaZduMm8bb?=
+ =?us-ascii?Q?AzankjJSubhWnjrqUd7qlay7VjxNGtDHx3SP1hLOoROFX2hBzp2qE7KHM712?=
+ =?us-ascii?Q?Xu88isC+zX+QDfNd7JeMdlr/YuMb4uYuZ/Z6AsverxEJdy0x6FE2FVRQyk11?=
+ =?us-ascii?Q?bYdwnSAMQe4jsVKtaIyLj6Sfgp8xjl0uFeVlYuTR6iW+40xkJXtFzyt9iSe5?=
+ =?us-ascii?Q?5dTsQSKwJSQKbsC44mLIUttjcoCD7/Q40bEQh3ejRYyxpCKYoPbfbyMHukVI?=
+ =?us-ascii?Q?MImlV14xPzk7ne1ouyLMPPEOyxO1yMkdtsEkuW7Nm1VZuz+eRN0h+00ONOl5?=
+ =?us-ascii?Q?xIrMlaGYl+ZxkzBSnISj5o/4lqrY+eb8OvHBjrX2JLMUpdKvkZxKkAsBNm68?=
+ =?us-ascii?Q?EnIf6b5Ei5og8vk7dG5N+VdwVeZhFFkkXcYLsFHAldQsw3PRd571Vnx0MvEz?=
+ =?us-ascii?Q?Wuk3yC1ujpv/ZzDtF5iSJQjEm/FUU3nHfT+2IfQ0ftk6kDh12+I0uuEuVEMJ?=
+ =?us-ascii?Q?sWSwaG53qYJkCmrgAZSQn2NM9fik09M17zDeaYMkkYispyRIQPKvaZq/9olI?=
+ =?us-ascii?Q?NnIn6frveMvKw7t4rGCUKnOW3stPLZki9k/GxTSTnxx+/D7kq+Ct0gCbo4Wn?=
+ =?us-ascii?Q?GUQ0O35P6c9W3qaaBIBcsELEWxnf+LipjT2u5IEfcnPbDbb1?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,471 +151,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXthLenCJr28ObPA--.61875S4
-X-Coremail-Antispam: 1Uf129KBjvAXoWfJry5JF1fCFyftw13CF1Utrb_yoW8Xw1rWo
-	WIk3Z8Jw40gw17Cr45KFnxJ3yUuFs0gFs7Gr4Ygr15Z3Z3Ar1Y9w1qqa45X3y5XrsYkr1r
-	A34xX3yFqan7Z3yfn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUIHUqUUUUU
-Sender: zhangshida2026@163.com
-X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC6B-BzWsinN9SfAAA3f
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB6356.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d9652a53-d92b-4c06-93d4-08df5b7f168f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 14:15:50.6828
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: pYeCQe7PZhh1OusRewPlV2b1Py/w7PJZmm4W+gbqe1M8SSiT7yr0zkg+YT1eTBCE
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7271
 
-The getbmap shared-extent walk now reuses one refcount btree cursor per
-AG, but every query still re-descends from the root via
-xfs_refcount_lookup_le() even when the answer is the next record.
+AMD General
 
-Use the cursor's position instead: look up once, cache the record, then
-step forward with xfs_btree_increment() instead of re-searching from the
-root.  The walk visits extents in file offset order, which for freshly
-written or reflinked files is mostly increasing physical order, so the
-cursor mostly advances forward.
+In rare cases, this issue can cause the system to hang, but in most cases, =
+it only results in a PCI AER error message in the kernel log. Given the pot=
+ential for a system hang, I think this patch is a good candidate for the st=
+able tag. Neither an erratum nor a user report has been made public yet. AF=
+AIK, there is no specification for L1 exit latency.
+.
+-----Original Message-----
+From: Bjorn Helgaas <helgaas@kernel.org>
+Sent: Wednesday, December 16, 2026 8:04 AM
+To: Zhang, Yifan <Yifan1.Zhang@amd.com>
+Cc: bhelgaas@google.com; Deucher, Alexander <Alexander.Deucher@amd.com>; am=
+d-gfx@lists.freedesktop.org; linux-pci@vger.kernel.org; linux-kernel@vger.k=
+ernel.org
+Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe sw=
+itch upstream port
 
-The walk is implemented once, as xfs_refcount_find_shared_walk(): a
-small state struct holds the cursor, the record under it and the
-consumed/eof position, and xfs_refcount_find_shared() becomes a one-shot
-wrapper that passes a fresh state, so its callers keep their behavior.
-The getbmap policy (the advance bound, when to reposition) stays in
-xfs_reflink.c.
+On Tue, Dec 15, 2026 at 04:35:43PM -0600, Bjorn Helgaas wrote:
+> On Mon, Dec 07, 2026 at 04:28:44PM +0800, Yifan Zhang wrote:
+> > The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
+> > fast enough when the link above the switch upstream port [1002:1478]
+> > exits L1.  The link enters L1 whenever that port is in D3hot and
+> > exits it for any traffic, so putting the port into D3hot can hang the s=
+ystem.
+> >
+> > Do not put the port into D3 at runtime.  It can still runtime suspend:
+> > the PCI core then saves its config space and sets up wakeup as
+> > usual, but leaves it in D0. System suspend is not affected due to
+> > different power sequence and still uses D3.
+> >
+> > Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+> > Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+>
+> Applied to pci/pm for v7.5, thanks!
 
-The forward advance is bounded by XFS_REFLINK_SHARED_ADVANCE (8
-fsblocks), measured from the end of the cached record so a shared record
-longer than the bound still advances.  On a fragmented file with a
-shared record per block, cursor cached on the record [102, 110):
+If this can hang the system, it sounds like this might be a candidate for a=
+ stable tag?  Are there user reports of this we can reference?
+Any public erratum for this?
 
-  next query   gap from end(110)   action
-  106          within the record   cache hit, no step
-  114          4  (<= 8)           step forward
-  200          90 (> 8)            one lookup_le(), not 90 increments
-  50           backward            one lookup_le()
+What is the spec requirement for the time to exit L1?
 
-Records are non-overlapping and at least one fsblock long, so the bound
-is at most 8 in-leaf steps - cheaper than one root-to-leaf descent.  An
-unbounded version regressed 7.2x on a scattered file.
-
-When the extent starts unshared and the shared record begins later
-inside it, trim_around_shared() only reports the unshared prefix and
-re-queries at the shared start, so the find-end walk is skipped and the
-consumed watermark is set to the shared start; the next query then
-advances from the cached cursor instead of re-descending.  *flen is then
-the first record's overlap, not the merged run; the only caller that
-finds the end discards *flen in that case.
-
-Backward jumps always reposition: a symmetric variant that also steps
-backward within the bound measured ~4% slower on contiguous and equal on
-scattered - near-backward jumps are too rare to pay for the per-query
-direction logic.
-
-Worst case: every extent a backward or far-forward jump.  Every query
-then repositions with one descent and the advance never fires; the win
-comes from the cursor hoist alone.  Total work stays O(N log N), the
-same class as the original.
-
-Measured with the same kernel-isolated GETBMAPX loop, mean of three
-interleaved A/B runs, srcversion verified per leg:
-
-                      original    series tip
-  contiguous 10000    13031 us    2251 us  (5.8x)
-  scattered 3000       3932 us    2349 us  (1.7x, no regression)
-
-On scattered layouts the advance rarely fires (backward and far jumps
-reposition), so that speedup comes from the hoist (patch 1); the
-advance's gain is on the forward, mostly-increasing pattern.
-
-The batch size trades lock-hold length against re-acquire cost.  A sweep
-of XFS_REFLINK_SHARED_BATCH sizes on the contiguous file, same method:
-
-  batch extents    8     16    32    64    128   1024
-  % of peak        54    71    86    91    97    100
-
-128 is the lowest size that keeps most of the win: ~97% of the peak
-here and ~98% on the scattered file, while 64 drops to ~91%.  It also
-bounds the AGF hold to 128 extent queries per release, whose effect on
-a concurrent writer was measured to be below the workload's own noise
-(previous patch).
-
-Signed-off-by: Shida Zhang <zhangshida@kylinos.cn>
----
- fs/xfs/libxfs/xfs_refcount.c | 188 ++++++++++++++++++++++++-----------
- fs/xfs/libxfs/xfs_refcount.h |  19 ++++
- fs/xfs/xfs_reflink.c         |  34 +++++--
- fs/xfs/xfs_reflink.h         |   3 +-
- 4 files changed, 179 insertions(+), 65 deletions(-)
-
-diff --git a/fs/xfs/libxfs/xfs_refcount.c b/fs/xfs/libxfs/xfs_refcount.c
-index 6b67308fa59..808c1cbede6 100644
---- a/fs/xfs/libxfs/xfs_refcount.c
-+++ b/fs/xfs/libxfs/xfs_refcount.c
-@@ -1626,23 +1626,42 @@ xfs_refcount_decrease_extent(
- }
- 
- /*
-- * Given an AG extent, find the lowest-numbered run of shared blocks
-- * within that range and return the range in fbno/flen.  If
-- * find_end_of_shared is set, return the longest contiguous extent of
-- * shared blocks; if not, just return the first extent we find.  If no
-- * shared blocks are found, fbno and flen will be set to NULLAGBLOCK
-- * and 0, respectively.
-+ * Given an AG extent, find the lowest-numbered run of shared blocks within
-+ * that range, starting from the walk state's cursor position.  The state
-+ * caches the record under the cursor and the end of the consumed shared range
-+ * between calls, so a caller that walks a file's extents can step forward
-+ * instead of re-descending from the root every time.
-+ *
-+ * A zeroed state (positioned == false) performs one full lookup, which is
-+ * exactly the one-shot xfs_refcount_find_shared() behavior.
-  */
--int
--xfs_refcount_find_shared(
-+/*
-+ * Check a btree record returned by xfs_refcount_get_rec() and mark the btree
-+ * sick if it is malformed.
-+ */
-+static int
-+xfs_refcount_check_rec(
- 	struct xfs_btree_cur		*cur,
-+	int				stat)
-+{
-+	if (XFS_IS_CORRUPT(cur->bc_mp, stat != 1)) {
-+		xfs_btree_mark_sick(cur);
-+		return -EFSCORRUPTED;
-+	}
-+	return 0;
-+}
-+
-+int
-+xfs_refcount_find_shared_walk(
-+	struct xfs_refcount_walk	*walk,
- 	xfs_agblock_t			agbno,
- 	xfs_extlen_t			aglen,
- 	xfs_agblock_t			*fbno,
- 	xfs_extlen_t			*flen,
- 	bool				find_end_of_shared)
- {
--	struct xfs_refcount_irec	tmp;
-+	struct xfs_btree_cur		*cur = walk->cur;
-+	struct xfs_refcount_irec	*rc = &walk->rc_cur;
- 	int				i;
- 	int				have;
- 	int				error;
-@@ -1653,62 +1672,80 @@ xfs_refcount_find_shared(
- 	*fbno = NULLAGBLOCK;
- 	*flen = 0;
- 
--	/* Try to find a refcount extent that crosses the start */
--	error = xfs_refcount_lookup_le(cur, XFS_REFC_DOMAIN_SHARED, agbno,
--			&have);
--	if (error)
--		goto out_error;
--	if (!have) {
--		/* No left extent, look at the next one */
--		error = xfs_btree_increment(cur, 0, &have);
-+	if (walk->eof_shared && agbno >= walk->consumed_end)
-+		goto done;
-+
-+	/*
-+	 * Reposition with a full lookup on the first query and whenever the
-+	 * caller cleared ->positioned (a backward or far-forward jump).  The
-+	 * lookup lands on the greatest SHARED start <= agbno and records do
-+	 * not overlap, so every record before the cursor ends at or below
-+	 * agbno.
-+	 */
-+	if (!walk->positioned) {
-+		error = xfs_refcount_lookup_le(cur, XFS_REFC_DOMAIN_SHARED,
-+				agbno, &have);
- 		if (error)
- 			goto out_error;
--		if (!have)
--			goto done;
--	}
--	error = xfs_refcount_get_rec(cur, &tmp, &i);
--	if (error)
--		goto out_error;
--	if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
--		xfs_btree_mark_sick(cur);
--		error = -EFSCORRUPTED;
--		goto out_error;
-+		if (!have) {
-+			/* No left extent, look at the next one */
-+			error = xfs_btree_increment(cur, 0, &have);
-+			if (error)
-+				goto out_error;
-+			if (!have) {
-+				walk->eof_shared = true;
-+				goto done;
-+			}
-+		}
-+		error = xfs_refcount_get_rec(cur, rc, &i);
-+		if (error)
-+			goto out_error;
-+		error = xfs_refcount_check_rec(cur, i);
-+		if (error)
-+			goto out_error;
-+		walk->positioned = true;
-+		walk->eof_shared = false;
-+		walk->consumed_end = agbno;
- 	}
--	if (tmp.rc_domain != XFS_REFC_DOMAIN_SHARED)
--		goto done;
- 
--	/* If the extent ends before the start, look at the next one */
--	if (tmp.rc_startblock + tmp.rc_blockcount <= agbno) {
-+	/* Advance to the first SHARED record that ends after agbno. */
-+	while (rc->rc_domain == XFS_REFC_DOMAIN_SHARED &&
-+	       rc->rc_startblock + rc->rc_blockcount <= agbno) {
- 		error = xfs_btree_increment(cur, 0, &have);
- 		if (error)
- 			goto out_error;
--		if (!have)
-+		if (!have) {
-+			walk->eof_shared = true;
- 			goto done;
--		error = xfs_refcount_get_rec(cur, &tmp, &i);
-+		}
-+		error = xfs_refcount_get_rec(cur, rc, &i);
- 		if (error)
- 			goto out_error;
--		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
--			xfs_btree_mark_sick(cur);
--			error = -EFSCORRUPTED;
-+		error = xfs_refcount_check_rec(cur, i);
-+		if (error)
- 			goto out_error;
--		}
--		if (tmp.rc_domain != XFS_REFC_DOMAIN_SHARED)
--			goto done;
-+	}
-+	if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED) {
-+		walk->eof_shared = true;
-+		goto done;
- 	}
- 
- 	/* If the extent starts after the range we want, bail out */
--	if (tmp.rc_startblock >= agbno + aglen)
-+	if (rc->rc_startblock >= agbno + aglen)
- 		goto done;
- 
- 	/* We found the start of a shared extent! */
--	if (tmp.rc_startblock < agbno) {
--		tmp.rc_blockcount -= (agbno - tmp.rc_startblock);
--		tmp.rc_startblock = agbno;
--	}
--
--	*fbno = tmp.rc_startblock;
--	*flen = min(tmp.rc_blockcount, agbno + aglen - *fbno);
--	if (!find_end_of_shared)
-+	*fbno = max(rc->rc_startblock, agbno);
-+	*flen = min(rc->rc_blockcount - (*fbno - rc->rc_startblock),
-+			agbno + aglen - *fbno);
-+	/*
-+	 * When the shared region starts inside the queried range, stop at its
-+	 * start instead of merging the run: the only caller that finds the end
-+	 * (trim_around_shared) discards *flen whenever *fbno > agbno, and
-+	 * consuming the run here would force the follow-up query to reposition.
-+	 * *flen is then the first record's overlap, not the merged run.
-+	 */
-+	if (!find_end_of_shared || *fbno > agbno)
- 		goto done;
- 
- 	/* Otherwise, find the end of this shared extent */
-@@ -1716,25 +1753,35 @@ xfs_refcount_find_shared(
- 		error = xfs_btree_increment(cur, 0, &have);
- 		if (error)
- 			goto out_error;
--		if (!have)
-+		if (!have) {
-+			walk->eof_shared = true;
- 			break;
--		error = xfs_refcount_get_rec(cur, &tmp, &i);
-+		}
-+		error = xfs_refcount_get_rec(cur, rc, &i);
- 		if (error)
- 			goto out_error;
--		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
--			xfs_btree_mark_sick(cur);
--			error = -EFSCORRUPTED;
-+		error = xfs_refcount_check_rec(cur, i);
-+		if (error)
- 			goto out_error;
--		}
--		if (tmp.rc_domain != XFS_REFC_DOMAIN_SHARED ||
--		    tmp.rc_startblock >= agbno + aglen ||
--		    tmp.rc_startblock != *fbno + *flen)
-+		if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED ||
-+		    rc->rc_startblock >= agbno + aglen ||
-+		    rc->rc_startblock != *fbno + *flen) {
-+			if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED)
-+				walk->eof_shared = true;
- 			break;
--		*flen = min(*flen + tmp.rc_blockcount, agbno + aglen - *fbno);
-+		}
-+		*flen = min(*flen + rc->rc_blockcount, agbno + aglen - *fbno);
- 	}
- 
- done:
-+	if (*flen && *fbno > agbno)
-+		walk->consumed_end = *fbno;
-+	else if (*flen)
-+		walk->consumed_end = *fbno + *flen;
-+	else if (walk->consumed_end < agbno)
-+		walk->consumed_end = agbno;
- 	trace_xfs_refcount_find_shared_result(cur, *fbno, *flen);
-+	return 0;
- 
- out_error:
- 	if (error)
-@@ -1742,6 +1789,31 @@ xfs_refcount_find_shared(
- 	return error;
- }
- 
-+/*
-+ * Given an AG extent, find the lowest-numbered run of shared blocks
-+ * within that range and return the range in fbno/flen.  If
-+ * find_end_of_shared is set, return the longest contiguous extent of
-+ * shared blocks; if not, just return the first extent we find.  If no
-+ * shared blocks are found, fbno and flen will be set to NULLAGBLOCK
-+ * and 0, respectively.
-+ */
-+int
-+xfs_refcount_find_shared(
-+	struct xfs_btree_cur		*cur,
-+	xfs_agblock_t			agbno,
-+	xfs_extlen_t			aglen,
-+	xfs_agblock_t			*fbno,
-+	xfs_extlen_t			*flen,
-+	bool				find_end_of_shared)
-+{
-+	struct xfs_refcount_walk	walk = {
-+		.cur			= cur,
-+	};
-+
-+	return xfs_refcount_find_shared_walk(&walk, agbno, aglen, fbno,
-+			flen, find_end_of_shared);
-+}
-+
- /*
-  * Recovering CoW Blocks After a Crash
-  *
-diff --git a/fs/xfs/libxfs/xfs_refcount.h b/fs/xfs/libxfs/xfs_refcount.h
-index f2e299a716a..c17d66bb522 100644
---- a/fs/xfs/libxfs/xfs_refcount.h
-+++ b/fs/xfs/libxfs/xfs_refcount.h
-@@ -6,6 +6,8 @@
- #ifndef __XFS_REFCOUNT_H__
- #define __XFS_REFCOUNT_H__
- 
-+#include "xfs_types.h"
-+
- struct xfs_trans;
- struct xfs_mount;
- struct xfs_perag;
-@@ -90,6 +92,23 @@ extern int xfs_refcount_find_shared(struct xfs_btree_cur *cur,
- 		xfs_agblock_t agbno, xfs_extlen_t aglen, xfs_agblock_t *fbno,
- 		xfs_extlen_t *flen, bool find_end_of_shared);
- 
-+/*
-+ * Cached position for a sequence of shared-extent queries on one refcount
-+ * cursor.  A zeroed state makes xfs_refcount_find_shared_walk() behave like a
-+ * single one-shot lookup; a caller that walks a range keeps it between calls.
-+ */
-+struct xfs_refcount_walk {
-+	struct xfs_btree_cur		*cur;
-+	struct xfs_refcount_irec	rc_cur;
-+	xfs_agblock_t			consumed_end;
-+	bool				positioned;
-+	bool				eof_shared;
-+};
-+
-+int xfs_refcount_find_shared_walk(struct xfs_refcount_walk *walk,
-+		xfs_agblock_t agbno, xfs_extlen_t aglen, xfs_agblock_t *fbno,
-+		xfs_extlen_t *flen, bool find_end_of_shared);
-+
- void xfs_refcount_alloc_cow_extent(struct xfs_trans *tp, bool isrt,
- 		xfs_fsblock_t fsb, xfs_extlen_t len);
- void xfs_refcount_free_cow_extent(struct xfs_trans *tp, bool isrt,
-diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
-index 10e28fafbc0..ab8cb557d02 100644
---- a/fs/xfs/xfs_reflink.c
-+++ b/fs/xfs/xfs_reflink.c
-@@ -134,18 +134,26 @@ xfs_reflink_shared_cache_done(
- 	struct xfs_reflink_shared_cache *cache,
- 	int			error)
- {
--	if (cache->cur) {
--		xfs_btree_del_cursor(cache->cur, error);
--		cache->cur = NULL;
-+	if (cache->walk.cur) {
-+		xfs_btree_del_cursor(cache->walk.cur, error);
-+		cache->walk.cur = NULL;
- 	}
- 	if (cache->agf_bp) {
- 		xfs_trans_brelse(cache->tp, cache->agf_bp);
- 		cache->agf_bp = NULL;
- 	}
- 	cache->pag = NULL;
-+	memset(&cache->walk, 0, sizeof(cache->walk));
- 	cache->nr_queries = 0;
- }
- 
-+/*
-+ * Maximum forward distance (in fsblocks) we advance the cached refcount cursor
-+ * incrementally before re-descending from the root.  Bounds the per-query scan
-+ * so a far forward jump on a scattered layout cannot degenerate to O(N).
-+ */
-+#define XFS_REFLINK_SHARED_ADVANCE	8
-+
- /*
-  * Given a file mapping for the data device, find the lowest-numbered run of
-  * shared blocks within that mapping and return it in shared_offset/shared_len.
-@@ -181,13 +189,27 @@ xfs_reflink_find_shared(
- 			error = xfs_alloc_read_agf(pag, cache->tp, 0, &agbp);
- 			if (error)
- 				goto out;
--			cache->cur = xfs_refcountbt_init_cursor(mp, cache->tp,
--					agbp, pag);
-+			cache->walk.cur = xfs_refcountbt_init_cursor(mp,
-+					cache->tp, agbp, pag);
- 			cache->agf_bp = agbp;
- 			cache->pag = pag;
- 		}
- 
--		error = xfs_refcount_find_shared(cache->cur, orig_bno,
-+		/*
-+		 * Reposition on a backward or far-forward jump; otherwise the
-+		 * walk advances from the cached record.  The advance bound
-+		 * keeps a scattered layout from degenerating to O(N) steps.
-+		 */
-+		if (cache->walk.positioned &&
-+		    (orig_bno < cache->walk.consumed_end ||
-+		     (orig_bno > cache->walk.rc_cur.rc_startblock +
-+					cache->walk.rc_cur.rc_blockcount &&
-+		      orig_bno - (cache->walk.rc_cur.rc_startblock +
-+					cache->walk.rc_cur.rc_blockcount) >
-+					XFS_REFLINK_SHARED_ADVANCE)))
-+			cache->walk.positioned = false;
-+
-+		error = xfs_refcount_find_shared_walk(&cache->walk, orig_bno,
- 				irec->br_blockcount, &found_bno, shared_len,
- 				find_end_of_shared);
- 		if (error)
-diff --git a/fs/xfs/xfs_reflink.h b/fs/xfs/xfs_reflink.h
-index e9c5fc2d648..720b86af30f 100644
---- a/fs/xfs/xfs_reflink.h
-+++ b/fs/xfs/xfs_reflink.h
-@@ -6,6 +6,7 @@
- #ifndef __XFS_REFLINK_H
- #define __XFS_REFLINK_H 1
- 
-+#include "xfs_refcount.h"
- 
- /*
-  * Check whether it is safe to free COW fork blocks from an inode. It is unsafe
-@@ -31,7 +32,7 @@ xfs_can_free_cowblocks(struct xfs_inode *ip)
- 
- /* Cached refcount btree cursor for repeated shared-extent queries. */
- struct xfs_reflink_shared_cache {
--	struct xfs_btree_cur	*cur;		/* cached cursor */
-+	struct xfs_refcount_walk walk;	/* libxfs walk position */
- 	/*
- 	 * AGF buffer and AG.  agf_bp is the reference this cache owns (the
- 	 * cursor only points at it); pag is borrowed from the cursor, which
-
+> > ---
+> >  drivers/pci/quirks.c | 57
+> > ++++++++++++++++++++++++++++++++++++++++++++
+> >  1 file changed, 57 insertions(+)
+> >
+> > diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c index
+> > b09f27f7846f..b83f8c077544 100644
+> > --- a/drivers/pci/quirks.c
+> > +++ b/drivers/pci/quirks.c
+> > @@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD,
+> > 0x15e0, quirk_ryzen_xhci_d3hot);
+> > DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1,
+> > quirk_ryzen_xhci_d3hot);  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD,
+> > 0x1639, quirk_ryzen_xhci_d3hot);
+> >
+> > +/*
+> > + * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot
+> > +lock fast
+> > + * enough when the link above the switch upstream port [1002:1478] exi=
+ts L1.
+> > + * The link enters L1 whenever that port is in D3hot and exits it
+> > +for any
+> > + * traffic, so putting the port into D3hot can hang the system.
+> > + *
+> > + * Do not put the port into D3 at runtime.  It can still runtime
+> > +suspend: the
+> > + * PCI core then saves its config space and sets up wakeup as
+> > +usual, but
+> > + * leaves it in D0.  System suspend is not affected and still uses D3.
+> > + *
+> > + * The switch has the same device ID on all Navi cards, so the
+> > +affected ones
+> > + * are identified by the major and minor revision of the port,
+> > +which are the
+> > + * upper and lower nibble of the PCI Revision ID.
+> > + */
+> > +#define AMD_NAVI_SWUS_REV_MAJOR            GENMASK(7, 4)
+> > +#define AMD_NAVI_SWUS_REV_MINOR            GENMASK(3, 0)
+> > +
+> > +static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev) {
+> > +   u8 major =3D FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
+> > +   u8 minor =3D FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
+> > +
+> > +   /* gfx v12 sw.us revision id 2.4 - 2.5 */
+> > +   return major =3D=3D 2 && minor >=3D 4 && minor <=3D 5; }
+> > +
+> > +/* Only log that the quirk applies, the suspend fixup below handles
+> > +the flag */ static void quirk_amd_gfx12_swus_no_d3(struct pci_dev
+> > +*pdev) {
+> > +   if (!quirk_amd_gfx12_swus_match(pdev))
+> > +           return;
+> > +
+> > +   pci_info(pdev,
+> > +            "Switch upstream port (rev %lu.%lu), disabling runtime D3\=
+n",
+> > +            FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
+> > +            FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision)); }
+> > +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478,
+> > +quirk_amd_gfx12_swus_no_d3);
+> > +
+> > +/*
+> > + * pci_fixup_suspend runs before the PCI core selects the power
+> > +state, for
+> > + * runtime suspend as well as for system suspend.  Keep the port
+> > +out of D3
+> > + * only for the former.
+> > + */
+> > +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev) {
+> > +   if (!quirk_amd_gfx12_swus_match(pdev))
+> > +           return;
+> > +
+> > +   if (pm_suspend_in_progress())
+> > +           pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
+> > +   else
+> > +           pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3; }
+> > +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
+> > +                     quirk_amd_gfx12_swus_suspend);
+> > +
+> >  #ifdef CONFIG_X86_IO_APIC
+> >  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+> > {
+> > --
+> > 2.53.0
+> >
