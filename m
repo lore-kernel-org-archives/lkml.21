@@ -1,84 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797437755;
-	b=RwS7BpBTQbpRHwG0g6/9kxpBTdg3dWIm9H9+VMOhtwSwq4yAN9Z80aSAllfj3ju0hToj
-	 GFI1DhirHCRb/eVrjxBq/FfIF2QKM2R8we5MZ9CVEPHxN2VyHxFkDub0fmaBcnU7gJD+B
-	 cnGHkVjmEZ+4J7Huawt3xKiOvnbWZpDLPUiBx0QaDvj8pDLMBls7iP7evpma/IQnDXUxC
-	 DyTDJj5jxyrksFgycKCp8Q4/RB25TMBV1HiNmru63rc7EcVV6NzeqUVX8xCRtzvcw7ORX
-	 PnfQuwyRwBzBW1dX7/kdXzK0GIsPqQDhyfLVZnWsj7PHDSnw+zczQIbF3SwvDKfvnHQ==
+	b=KG2B46i2Bcq3zFJZsbXWYOckP8NQ37cZfRq7dXFGy0KOY6GKAphBkA8W7woHc6K99PT1
+	 HjNx1hbLIj9MSG/kr1+D5h32Eri1obXA3YSGHtRSaHZgM5PTrzxCzWdf9cbvcYTyq5PPk
+	 VW7JpSbhtp+L4j3yeVi7mZUttZda99XE5eGcS8cOWPn6YwPWjq/7YVCldmeDezgQQSGAT
+	 QWXuJNl4f+7YOg1luq/WcRBLEj6c8vvARf7h7pTskDTIj/3tl59EkpqkHPnngm+JL0knb
+	 9Ag3CqS2vh+/WNqlNF4yxpO3bEATjmU5/ONQ8xl0s5Gyjuwh1zhW8DwwRCKeeK52nHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797437755;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kvX3Y44So/xh7DgQLKMaKogHjKNjMG0a9dsLLljGl2E=;
-	b=pqOM78BDE7QgEiaVG9NMjYDau2uFyUtUC1M6Gi0/dpTMGX3AqDQ62mPm0C+uymuZvSO0
-	 KIU/tAzoFM8qg3K0uZuCf0ZS1U+1OmKrgUQXU/TiXa5nQ5ByZ/wxNWDG9cX4dWJAJBDsB
-	 AKJQ7KgS5deymn8ZgX/nGr1bQSdje48frp/RtRL8IcxUfNixiqZoY04rAHlWOjEewlFRg
-	 6fKJGVmXWq0H5DLMOL/RqaAwKS+uzjhQ9oljoqW7Wq0ZdgQOoQ1DeqRFfgI7il0Cv55Oe
-	 CLpGa5xZdGnUrPdtvuxZXpfypSpItJeY+EWvBw5SanPgQ/mgzx8gVwzWy05nAFtYw2Q==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4hz19BIHGxaMxtoZ3uAtTUE23ZhN/vd938nDmetmxWQ=;
+	b=luudvM7AGMm1WOUNoaDXfPf5cIVSWaati3/N1uAE3a4lOm9cvbdSfH0ia0u7m9kv6Kjm
+	 WFXZnV0z163xyLPQF76FR/lVq7rXgqqqeELXzJg1wqWNwoV97uSlT42vAUdeVT+vt+E4Q
+	 cJCjo2vZ07uu75cN3QsLwcJE4U2RHtmhh5BbKHi8tbieNJaRDEa5Qu6hves/mjofSFi8H
+	 FsG7eiciKYypNhW6IrplrODISEjOGRLNrxeAKdj9Y1ES5P6kQkKvBv3hOxle3OidZIteE
+	 3cxZhQcGIiBPG2WjMFXRg9jzoMH5oXXTcXXkbkDdiCx1199Kggp5EB62+HDv5VI+hjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hifiphile.com;
 	spf=pass smtp.mailfrom=hifiphile.com;
-	dkim=pass header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=gVsuxMZo;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b="IDPMr/g0";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64718606A32C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64718606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A13DA606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:15:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A13DA606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hifiphile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hifiphile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=gVsuxMZo
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso2100125e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:15:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=IDPMr/g0
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso17955135e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:15:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hifiphile.com; s=google; t=1797437754; x=1798042554; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kvX3Y44So/xh7DgQLKMaKogHjKNjMG0a9dsLLljGl2E=;
-        b=gVsuxMZoTUMGsYmbj245WB6z/xg9BDDxjWTrluMSoF6KqKVMv72VFxQ+0Nkt4NHYGF
-         poMgQXyMX9UdMSPnTVm+ZbkQ0dX+PP2dxfBgrSuxVJs1UPcS9KkoZvlzl8wUxC8SmtMg
-         WFGuw1BweOeqZJ8kCSff6RhrUojINRZXev70t2xRRdgl8tfvCYXk8Dm6xdtWXjHa13LL
-         4fSlEe492FdRiaKDDFb4DVeGi+CuLdJpVfrdSSaGr+JmIGJ8TF1YcQmsNLtIoXXQJtqQ
-         LY+tCzeTkNxgtr6TPNkFE9YQEIdfjMb7heLOHnwadPbhIMwsQdH9TLhPfMkCqdrBKVK9
-         1H1w==
+        d=hifiphile.com; s=google; t=1797437753; x=1798042553; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4hz19BIHGxaMxtoZ3uAtTUE23ZhN/vd938nDmetmxWQ=;
+        b=IDPMr/g0B8YYiLgDcKF+lRp56C6/mhwWlJ3r1ZnI7NvkJ822cjfgNkBGEmRiavgaCY
+         SpeSQ1XqFldPXAJhfCcZsH0yH97o2huljtJvdOSREco/8yWaKyPN/8mVViq1HLgqTQW3
+         CfvxXp1FVBblNDzUKqHPOeu+jGZl1SXX92/fHs6c4KOz6Yuw8d9HiT2ZYAu0nSJdiF76
+         Bsnk2o4Wrk8zgY9mThZ68qZ/cCDRj1uLBVt1rZiDM2JU3xH00od2HU2fdds1COAjga/E
+         e38xYARtuRzDteA7y2GsjNBxDk7onHoA3YRlblx7HEVdLj6Wl6bClCilqjB08p9AGn5F
+         jXMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437754; x=1798042554;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kvX3Y44So/xh7DgQLKMaKogHjKNjMG0a9dsLLljGl2E=;
-        b=ApOUzsnm6H9CyfGf/kg1HhpG4S8GK5J6NgT/PvUk5rXmYs8mbBwmQHpBk3psDKd/zi
-         Gy73a/y+MDb4jSS6nnDLF8p5u/TAH01wdie31y9IUY0qd3Wb4rpgKvRcYdFZyDovFhq9
-         SlGLYGTd/UtmCebTB+r9fXf7gALFX1erdjgrBdLG8CN7LI4UeOpvEGz2eg5YeE5c2WsT
-         WDOwF02PvwvFPWDh35ee7GJXklv/XpfklPQzh6Ip+gt6QZB4c2JeVMruxDi5emx8eIeg
-         0w0jgGl1y0pKh4owYAle39jjXs3K9nLkIwpKxf3FKTi6RN5kP8NrxysM9dWXKgn5QEd6
-         MhiQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8LJiz84hK3hTrOLse/N3q2rzraQPqjGNW/RLOs8zeWorA4VM4XrSWlPP1c0phsQZ2q2pQgXI8F9GkOgc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGd9v6H1ToynLGB3fw39E1EBrkOxcWGuudVAT6OTBQS2e5uYuP5
-	4nV1eCZ0htOdre4AO36B6YxnAKSX2+yZcpw13w1fN/1CEeoWDZSWm43fSrJjBeGDsXE=
-X-Gm-Gg: AZFdTZdkCLbotv5N+moUz7yKEDAURflsjr8JOu/aXtDD7AhMmo2K5084YEEZ8B1FWqI
-	QNAzfvrXBOVC9mMGuO5c+i499MDbnWNH7bFnMscxCq6k3JraACAZgsfUP5UtTRV/dSdeQ4TmP8a
-	8dpXuZNYOxiqGi7R1LY9D0/w4v8wNsN3qqzrrvrPTRpcXgULmCurR9bWmEQLtNW/zqjl1XdQ3Jd
-	f69e5pfUZ2W+VFdSRTFrafYcjIXXmh2ONHIHROoVqHRN26k9FLbBuh5OgTRPYxGxf3MszWwtxZJ
-	c1gaANu0mmrTcO+KSRahXpdPsNmanzlKFhXSTYB/GhxVgn3Qz35g6sZHK2zU924KTJaITnVN6+U
-	3Fl8KSXupJFx6b9AG8YsTZrbDIIi34MEpGCHLJUDh2ajPWHHQ1al8jN7SbEXHeobMfccAbwsfpX
-	lfZu3Wje3HW/Y93yclEmbu14uqobtTboQWJubM6qeFCWTWPmfcTAPSR7yT0nKpyGBGL8maPuGhn
-	7Ijm9ATzzYW8R7Ywkn9hcGckb2g3taDaGhotEmMLk4NHF81GIoHqPHlmMIKXGQ1Lior310WD9jW
-	XMEErM2jVupJ6bX8d0nDcFWMQlTkF+AFnX8vx7Xp688aFa/7oW1NybvA+TpM/rYUPbKmatzF3A=
+        d=1e100.net; s=20260707; t=1797437753; x=1798042553;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4hz19BIHGxaMxtoZ3uAtTUE23ZhN/vd938nDmetmxWQ=;
+        b=UNdrO6CE6NVyKD0gZmlU/Kk4my0QAzcikEBy9iyILOLSK9toxY8yPs8TA+qsE218Lx
+         i6xBLieWjMFTK7/xrRLGHVngYAxcO3inhtElGHjt6L3gJyQnE9wRTmiwK9BfnCd/nyo/
+         JYMaipCeZ05OMJ+H5EnFYdVt/rRNFGkdJH7WLk4J3uAvn0CwUs6S2kMFBnPrTenSH8KZ
+         YdgVUHNT3K69aFvOKD2naa23MuXwuTmZoGcy7aj7JwjB99HVdDZX9MwnVMF1pGMMcMAn
+         Agvx+v3s2wgeltXBA8ptB6/DDRGkA/PO56ASQz6k0GS4VARoK+Br9zmC2EDZTfDojfiL
+         aMLw==
+X-Forwarded-Encrypted: i=1; AL+hErFuXkxF7x9KUzV8PmUGLvnxyTc9s5Av9gHQB9FEtDrjFlPTDssEPohbV+yeKOs/p91XJNIGwaqf4ZKUSEw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+cgL0SadpgkV4VY8/TDsDVHcUFoUlZisAzLHDH1MG0Oh8EuC+
+	OhrLP06VFKOkfRrNsDzr9cvKmrsZ5DsUbgOiEzO79ivNs/ACsWprG1aRMO/KlMhKjX5zjDnSO7a
+	CEemBiCZKzBS3
+X-Gm-Gg: AZFdTZfidbQnUehqoLs8RkdKMLmHP9+6Zbb4WSzqu+muFQtBK58nJ7+2wvIeW0KhrcF
+	BiaHqI5uh8MJtUuFOZTdvkb01c80FV6Afgkvw0YqXRwRDF19w+weYilrKm/XHX0lnCeWMfEll6Y
+	wtnpEIJSpITtUBMjErdRL8qjmwzaA4syw+EX86Ije5bRwM7Y8MWO1AwFVCEcl/vxU8azBJFTqWr
+	NOt+0InSvB/BBg11X021TPAYSgRh9ByHB7oJhV5Nz7vNOIaJa7dXZwKiprDb8JxVGiCFlE3q1e7
+	9pJFjaanPp9rLwGapufF+XLoneIBR0ungk96lcvaGwd3/hnJ/0v/9NnF/v6aifRK+24bNcJIfoo
+	xIkdltQuofbuTykFQ1ED1uBP1Fcfcieda+OCRb86qEtAPpOpJ82T/R154eW8LV8q/Jld726jwD4
+	LlB73SUVu6n/zFEvK3TcGdbW7Vb6gJ3TJjpbxTkWbi2rippTaZcpj597wJb3ERxodNHZljqqPl7
+	S8f6DVGRs6gN4LfdeIMSousjAdy+i2FeM8y3mz9qpYS3OTKAcknxWqGfJDl0gDIViU09qhtkrD4
+	SdbMnqTVu2we7d/heSD73OSVQcOsNxVm8EGrGrp+T65ijDgtDrraAmZi0RlcaWQBGD2xMG5DOg=
 	=
-X-Received: by 2002:a05:600c:848c:b0:4bd:9905:f065 with SMTP id 5b1f17b1804b1-4bd9905f0b6mr9627775e9.0.1797437753663;
-        Wed, 16 Dec 2026 08:15:53 -0800 (PST)
+X-Received: by 2002:a05:600c:3e05:b0:4bd:93ff:caad with SMTP id 5b1f17b1804b1-4bd93ffd18emr42589175e9.33.1797437752710;
+        Wed, 16 Dec 2026 08:15:52 -0800 (PST)
 Received: from box-zli (78-199-60-143.subs.proxad.net. [78.199.60.143])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd999a7eb4sm1466995e9.1.2026.12.16.08.15.52
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd999a7eb4sm1466995e9.1.2026.12.16.08.15.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:15:53 -0800 (PST)
+        Wed, 16 Dec 2026 08:15:52 -0800 (PST)
 From: Zixun LI <admin@hifiphile.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>
@@ -90,13 +92,12 @@ Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	linux-input@vger.kernel.org,
 	linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] vt: keyboard: only set the LEDs of the keyboard being started
-Date: Wed, 16 Dec 2026 17:15:51 +0100
-Message-ID: <20261216161551.1120431-2-admin@hifiphile.com>
+Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
+Date: Wed, 16 Dec 2026 17:15:50 +0100
+Message-ID: <20261216161551.1120431-1-admin@hifiphile.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216161551.1120431-1-admin@hifiphile.com>
+In-Reply-To: <2026121639-surrender-nimbly-dc51@gregkh>
 References: <2026121639-surrender-nimbly-dc51@gregkh>
- <20261216161551.1120431-1-admin@hifiphile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,97 +107,337 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-kbd_start() is called by the input core when a keyboard is connected,
-uninhibited, or released by a process that grabbed it, to set that
-keyboard's LEDs to the VT state. Before commit 5235552273e6
-("tty/vt/keyboard: define LED triggers for VT LED states") it did so for
-that keyboard only. Since that commit, with CONFIG_INPUT_LEDS and
-CONFIG_LEDS_TRIGGERS, kbd_update_leds_helper() ignores its handle and
-fires the kbd-* LED triggers, so the LEDs of every keyboard are set to
-the VT state.
+On Wed, Dec 16, 2026 at 08:45:16AM +0100, Greg Kroah-Hartman wrote:
+> Is this a new bug, or has this always been this way?
 
-This breaks the LEDs under a display server (X.org or a Wayland
-compositor), which drives the LEDs itself. When its lock state differs
-from the VT's, typically NumLock on in the session and off on the VT,
-connecting a keyboard or ending a grab on one turns the NumLock LED of
-every other keyboard off while NumLock stays on. The display server does
-not write the LEDs again until its own state changes.
+It has been this way since v4.2, with commit 5235552273e6
+("tty/vt/keyboard: define LED triggers for VT LED states"). Before it,
+kbd_start() injected the VT state into the keyboard being started only.
+That commit routed it through the kbd-* LED triggers, which set the LEDs
+of every keyboard. It has been reported to distributions, for example
+Ubuntu LP #1845214 (2019), but I found no upstream report.
 
-Set only the LEDs whose class device belongs to the started input
-device, walking the triggers' LED lists as led_trigger_event() does.
-kbd_led_trigger_activate() still sets a keyboard's LEDs when they attach
-to a trigger, and kbd_propagate_led_state() still updates every keyboard
-when the VT state changes.
+> How does this work properly under x.org?  Odds are someone would have
+> seen this by now here, right?  What is different to cause this?
 
-Fixes: 5235552273e6 ("tty/vt/keyboard: define LED triggers for VT LED states")
-Cc: stable@vger.kernel.org
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Lee Jones <lee@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>
-Signed-off-by: Zixun LI <admin@hifiphile.com>
----
-Tested on the base commit below in QEMU, with uinput keyboards A, B and
-C, the VT NumLock off and on, and A's NumLock LED set to the opposite of
-the VT's (test program in the reply to the bug report):
+It doesn't work under X.org either; the test below covers both this and
+the latest kernel. The X server, like the Wayland compositors, writes a
+keyboard's LEDs only when its own lock state changes, so nothing puts
+them back. The Ubuntu reporter above saw it under both Xorg and a
+Wayland greeter.
 
-                          before          after
-  grab release on B       A rewritten     A kept, B = VT
-  keyboard C connected    A rewritten     A kept, C = VT
-  VT NumLock toggled      A, C follow     A, C follow
+It goes mostly unnoticed because it needs two things at once: a lock
+state in the session that differs from the VT's (NumLock is off on the
+VT by default, and most sessions leave it off), and a keyboard being
+connected or ungrabbed while it is on. Then the LED is just wrong until
+the next toggle, which looks like flaky hardware. On our production PCs
+it happens all the time: NumLock is on in the session, a remote desktop
+tool creates a uinput keyboard per connection, and the barcode scanner
+application grabs and releases the scanner.
 
-Also tested with Xorg 21.1.26 (xf86-input-libinput) driving A.
+> That's a very old kernel, can you test the latest version?
 
- drivers/tty/vt/keyboard.c | 28 ++++++++++++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
+Done, on d74658b96e25 (v7.4-rc7 + merges from yesterday) in QEMU. The
+test uses only uinput keyboards A, B and C. It sets A's NumLock LED on
+while the VT's NumLock is off, as a display server would, and reads
+A's LED after each step:
 
-diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-index 51d6d4251..d3a847d22 100644
---- a/drivers/tty/vt/keyboard.c
-+++ b/drivers/tty/vt/keyboard.c
-@@ -1133,12 +1133,36 @@ static void kbd_propagate_led_state(unsigned int old_state,
- 	}
- }
- 
-+/*
-+ * Set the LEDs of the keyboard behind @handle, and only those: the LEDs of
-+ * the other keyboards may be driven by someone else (a display server) and
-+ * must not be reset to the VT state when this one is started.
-+ */
- static int kbd_update_leds_helper(struct input_handle *handle, void *data)
- {
- 	unsigned int led_state = *(unsigned int *)data;
-+	struct kbd_led_trigger *trigger;
-+	struct led_classdev *led_cdev;
-+	int i;
- 
--	if (test_bit(EV_LED, handle->dev->evbit))
--		kbd_propagate_led_state(~led_state, led_state);
-+	if (!test_bit(EV_LED, handle->dev->evbit))
-+		return 0;
-+
-+	rcu_read_lock();
-+	for (i = 0; i < ARRAY_SIZE(kbd_led_triggers); i++) {
-+		trigger = &kbd_led_triggers[i];
-+
-+		list_for_each_entry_rcu(led_cdev, &trigger->trigger.led_cdevs,
-+					trig_list) {
-+			if (led_cdev->dev->parent != &handle->dev->dev)
-+				continue;
-+
-+			led_set_brightness(led_cdev,
-+					   led_state & trigger->mask ?
-+						LED_FULL : LED_OFF);
-+		}
-+	}
-+	rcu_read_unlock();
- 
- 	return 0;
- }
+  B grabbed (control)     on
+  grab of B released      off
+  keyboard C connected    off
 
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
--- 
-2.56.1
+The results are the same when Xorg 21.1.26 (xf86-input-libinput) drives
+A with NumLock on in X (A configured statically, so X didn't add C
+itself; X's own NumLock stays on throughout). With the VT's NumLock on
+and A's LED off, the results are reversed.
 
+> Still, testing the latest would be good.  That way you can send a patch
+> to resolve this issue on that tree if it is still present there.
+
+Patch follows. It makes kbd_start() set only the LEDs whose class device
+belongs to the keyboard being started, which is what it did before
+v4.2. Its test results are in the patch.
+
+It walks the triggers' LED lists from keyboard.c, as led_trigger_event()
+does. If the LED maintainers would rather not have that outside
+drivers/leds, a small led_trigger_event() variant that takes a parent
+device would do the same; I've added them to Cc.
+
+The test program is below (run as root; "vt-on" as its argument sets
+the VT NumLock on first).
+
+thanks,
+Zixun
+
+---8<--- kbdled_test.c ---8<---
+// kbdled_test: show that kbd_start() rewrites the lock LEDs of every keyboard.
+//
+// Uses only uinput keyboards, so it touches no real device state except that
+// real keyboards also get the VT's LED state pushed (the bug under test).
+//
+// Keyboard A's NumLock LED is set to the opposite of the foreground VT's
+// (as a display server would), something is done on another keyboard, and
+// A's LED is read back (EVIOCGLED), with the EV_LED events A's driver
+// (uinput) received:
+//   control: grab keyboard B (EVIOCGRAB 1), no release
+//   case 1:  release the grab of B; B itself should get the VT state
+//   case 2:  connect a new keyboard C; C itself should get the VT state
+//   case 4:  toggle the VT NumLock (KDSKBLED); A and C must follow
+// Argument "vt-on" first sets the VT NumLock on, so that case 2 also checks
+// that C was set (a new uinput keyboard starts with its LEDs off).
+// Case 4 briefly changes the VT LED state; on a machine in use, every
+// keyboard's LEDs follow it for 0.2 s.
+//
+// Built static so it can also be /init of an initramfs (then it mounts
+// devtmpfs/sysfs, prints the kernel version, and powers the VM off).
+#define _GNU_SOURCE
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/input.h>
+#include <linux/kd.h>
+#include <linux/uinput.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/mount.h>
+#include <sys/reboot.h>
+#include <sys/utsname.h>
+#include <unistd.h>
+
+static int failed;
+
+static void die(const char *what)
+{
+	printf("ERROR: %s: %s\n", what, strerror(errno));
+	exit(2);
+}
+
+struct kbd {
+	char name[32];
+	int ufd;          /* uinput side: receives the EV_LED events */
+	char node[64];    /* /dev/input/eventN */
+};
+
+static void make_kbd(struct kbd *k, const char *name)
+{
+	struct uinput_setup us = { 0 };
+	char sys[64], path[160];
+	int i;
+
+	snprintf(k->name, sizeof(k->name), "%s", name);
+	k->ufd = open("/dev/uinput", O_RDWR | O_NONBLOCK);
+	if (k->ufd < 0)
+		die("open /dev/uinput");
+	ioctl(k->ufd, UI_SET_EVBIT, EV_KEY);
+	ioctl(k->ufd, UI_SET_EVBIT, EV_LED);
+	for (i = KEY_ESC; i <= KEY_KPDOT; i++)
+		ioctl(k->ufd, UI_SET_KEYBIT, i);
+	ioctl(k->ufd, UI_SET_LEDBIT, LED_NUML);
+	ioctl(k->ufd, UI_SET_LEDBIT, LED_CAPSL);
+	ioctl(k->ufd, UI_SET_LEDBIT, LED_SCROLLL);
+	us.id.bustype = BUS_VIRTUAL;
+	us.id.vendor = 0x1234;
+	us.id.product = 0x5678;
+	snprintf(us.name, sizeof(us.name), "kbdled-test %s", name);
+	if (ioctl(k->ufd, UI_DEV_SETUP, &us) < 0 || ioctl(k->ufd, UI_DEV_CREATE) < 0)
+		die("create uinput keyboard");
+	if (ioctl(k->ufd, UI_GET_SYSNAME(sizeof(sys)), sys) < 0)
+		die("UI_GET_SYSNAME");
+	snprintf(path, sizeof(path), "/sys/devices/virtual/input/%s", sys);
+	for (i = 0; i < 200; i++) {   /* up to 2 s for the event node */
+		DIR *d = opendir(path);
+		struct dirent *e;
+		k->node[0] = 0;
+		while (d && (e = readdir(d)))
+			if (!strncmp(e->d_name, "event", 5))
+				snprintf(k->node, sizeof(k->node), "/dev/input/%s", e->d_name);
+		if (d)
+			closedir(d);
+		if (k->node[0] && access(k->node, R_OK | W_OK) == 0)
+			break;
+		usleep(10000);
+	}
+	if (!k->node[0])
+		die("find event node");
+	usleep(100000);
+}
+
+static int numl(struct kbd *k)
+{
+	unsigned long bits[1] = { 0 };
+	int fd = open(k->node, O_RDONLY);
+
+	if (fd < 0 || ioctl(fd, EVIOCGLED(sizeof(bits)), bits) < 0)
+		die("EVIOCGLED");
+	close(fd);
+	return !!(bits[0] & (1UL << LED_NUML));
+}
+
+/* EV_LED/LED_NUML events the driver of k received since the last call */
+static void drain(struct kbd *k, char *out, size_t n)
+{
+	struct input_event ev;
+	size_t len = 0;
+
+	out[0] = 0;
+	while (read(k->ufd, &ev, sizeof(ev)) == sizeof(ev))
+		if (ev.type == EV_LED && ev.code == LED_NUML)
+			len += snprintf(out + len, n - len, " %d", ev.value);
+	if (!out[0])
+		snprintf(out, n, " none");
+}
+
+static void set_numl(struct kbd *k, int on)   /* what a compositor does */
+{
+	struct input_event ev[2] = { 0 };
+	int fd = open(k->node, O_WRONLY);
+	char junk[64];
+
+	ev[0].type = EV_LED; ev[0].code = LED_NUML; ev[0].value = on;
+	ev[1].type = EV_SYN; ev[1].code = SYN_REPORT;
+	if (fd < 0 || write(fd, ev, sizeof(ev)) != sizeof(ev))
+		die("write EV_LED");
+	close(fd);
+	usleep(50000);
+	drain(k, junk, sizeof(junk));
+}
+
+static int vt_numl(void)
+{
+	char leds = 0;
+	int fd = open("/dev/tty0", O_RDONLY);
+
+	if (fd < 0 || ioctl(fd, KDGETLED, &leds) < 0)
+		die("KDGETLED on /dev/tty0");
+	close(fd);
+	return !!(leds & LED_NUM);
+}
+
+static int a_rewritten, own_not_synced;
+
+/* A must keep its LED; "own" (the keyboard that was started) should get the VT state */
+static void report(const char *what, struct kbd *a, int want, struct kbd *own, int vt)
+{
+	char evs[64];
+	int now;
+
+	usleep(100000);
+	now = numl(a);
+	drain(a, evs, sizeof(evs));
+	printf("  %-34s A's LED %s (EV_LED NUML received:%s) %s", what,
+	       now ? "ON " : "OFF", evs,
+	       now == want ? "kept" : "REWRITTEN to the VT state");
+	if (now != want)
+		a_rewritten = 1;
+	if (own) {
+		int o = numl(own);
+		printf("; %s's own LED %s%s", own->name, o ? "ON" : "OFF",
+		       o == vt ? " (= VT)" : " (not resynced)");
+		if (o != vt)
+			own_not_synced = 1;
+	}
+	printf("\n");
+}
+
+int main(int argc, char **argv)
+{
+	struct kbd a, b, c;
+	struct utsname u;
+	int vt, want, gfd, pid1 = getpid() == 1;
+
+	setvbuf(stdout, NULL, _IONBF, 0);
+	if (pid1) {
+		mount("devtmpfs", "/dev", "devtmpfs", 0, NULL);
+		mount("sysfs", "/sys", "sysfs", 0, NULL);
+		mount("proc", "/proc", "proc", 0, NULL);
+	}
+	uname(&u);
+	printf("kbdled_test on %s %s\n", u.release, u.version);
+
+	if ((argc > 1 && !strcmp(argv[1], "vt-on")) ||
+	    (pid1 && strstr(getenv("KBDLED") ?: "", "vt-on"))) {
+		int fd = open("/dev/tty0", O_RDWR);
+		/* current and default flags: NumLock on */
+		if (fd < 0 || ioctl(fd, KDSKBLED, 0x22) < 0)
+			die("KDSKBLED on /dev/tty0");
+		close(fd);
+		usleep(200000);
+	}
+	vt = vt_numl();
+	want = !vt;
+	printf("  foreground VT NumLock: %s; A is set to %s before each case\n",
+	       vt ? "ON" : "OFF", want ? "ON" : "OFF");
+
+	make_kbd(&a, "A");
+	make_kbd(&b, "B");
+	{
+		char p[128], t[512] = "";
+		FILE *f;
+		snprintf(p, sizeof(p), "/sys/class/input/%s/device", strrchr(a.node, '/') + 1);
+		DIR *d = opendir(p);
+		struct dirent *e;
+		while (d && (e = readdir(d)))
+			if (strstr(e->d_name, "::numlock")) {
+				snprintf(p, sizeof(p), "/sys/class/input/%s/device/%s/trigger",
+					 strrchr(a.node, '/') + 1, e->d_name);
+				if ((f = fopen(p, "r"))) {
+					if (!fgets(t, sizeof(t), f))
+						t[0] = 0;
+					fclose(f);
+				}
+			}
+		if (d)
+			closedir(d);
+		char *s = strchr(t, '['), *x = s ? strchr(s, ']') : NULL;
+		if (x)
+			*++x = 0;
+		printf("  A's numlock LED trigger: %s\n", s ? s : "(no input-leds LED)");
+	}
+
+	set_numl(&a, want);
+	set_numl(&b, want);
+	gfd = open(b.node, O_RDONLY);
+	if (gfd < 0 || ioctl(gfd, EVIOCGRAB, 1) < 0)
+		die("grab B");
+	report("control: B grabbed, not released:", &a, want, NULL, vt);
+	if (ioctl(gfd, EVIOCGRAB, 0) < 0)
+		die("release B");
+	report("case 1: grab of B released:", &a, want, &b, vt);
+	close(gfd);
+
+	set_numl(&a, want);
+	make_kbd(&c, "C");
+	report("case 2: keyboard C connected:", &a, want, &c, vt);
+
+	{	/* the VT's own changes must still reach every keyboard */
+		char fl;
+		int fd = open("/dev/tty0", O_RDWR), now;
+		if (fd < 0 || ioctl(fd, KDGKBLED, &fl) < 0)
+			die("KDGKBLED");
+		ioctl(fd, KDSKBLED, (fl & 0xf0) | ((fl ^ LED_NUM) & 0x0f));
+		usleep(200000);
+		now = numl(&a);
+		printf("  %-34s A %s, C %s (VT NumLock now %s)\n", "case 4: VT NumLock toggled:",
+		       now ? "ON" : "OFF", numl(&c) ? "ON" : "OFF", vt_numl() ? "ON" : "OFF");
+		if (now != vt_numl() || numl(&c) != vt_numl())
+			own_not_synced = 1;
+		ioctl(fd, KDSKBLED, fl);   /* restore */
+		close(fd);
+		usleep(200000);
+	}
+	printf("result: %s%s\n",
+	       a_rewritten ? "BUG PRESENT: A's LED rewritten by events on other keyboards"
+			   : "fixed: A's LED kept",
+	       own_not_synced ? "; a started keyboard was NOT resynced, or a VT change did not propagate" : "");
+	failed = a_rewritten || own_not_synced;
+	if (pid1) {
+		sync();
+		reboot(RB_POWER_OFF);
+	}
+	return failed;
+}
