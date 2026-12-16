@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456495;
-	b=bnS0NXHS9xcIVbVB2EyT6WCWzcKF+bsRn9JC71VHX4+BvXWBG9KMaqlhdmgHqknkp12C
-	 7clmFiKiiW7YejjQM+se8H0Rcv+2RnzE8qGRvztoTzxtSJMtpl2905nHuN5KbcswLz6Rp
-	 T+W2Cn3RY7Ngc4F5LSw2AkEo+vuO8mih9K3wY8z+omXRHfxctenFVpFoDGNAfKomIv7O9
-	 m8/gAispB0+3ghVJD3S/FA6tyDoyjBvBJ9Dspxb2/btSdFPwQKWgo2NKGRg9MztDtlAyl
-	 rvi9aFVzk8iW4O7mmQgQiK1MrPqb/pKnqHknNNabMBc7b5TFXpR3NU4qlhhtXbW9v2Q==
+	t=1797456537;
+	b=3MZmr6T52F7cxrvhHFSTkDqHWEYZ2oZyV4oQo8toToHcW1sH+B238k+Cr4V8oqmtCRf0
+	 cPYbwyODvdK4I4vl8mUu9DG+ebu1LOY9kslBclJ9RU4T9YUSFqDedNmyt7sRKWOcdrUml
+	 PV+bhmImJmcpSZnVMDbKqN4w2kmnq9IQrbospiFTzxPlRKFzP8M2XJS62WWOMXieGOpWC
+	 wdCUSEa6SqY8sdnzVgJVGDcdDLEoeDdBgyhKL5p35SxzAZZuHcIROYLExe2oDHtvXUcLR
+	 UOV5+fbALbJK7YruSc5efPHvxMSWd7aMMHLP7tUZxfM1J9YFHtiPs04B6wcEnyRXqrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456495;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=g5/rU/MVOnubi1im3UQZdnc9yJFCkzQ/Z+hRVwig7kY=;
-	b=MF42ZxIeKyrBW3SWgL0S+s00uLiGcRd+6pkUY4y9nInyfPjyzaiAodJdqwXwwuCvYxVf
-	 IzG88MmSWvQkEtZyIL3AIQcFVXz3hWfKtX9DnmGr9QBXNhWPyJtIYKUj3OQRmOa33HF4u
-	 D85zTaEgs2NzxIiGZwcgDsZYUZd5cL847fimMjM2dNo8DUwoRE5w/u4fuevguzbK7DU+W
-	 m9Ri0OWBtkFelJ/PCAlLfmulAxR00mZwJPMi1Zjn40PfTi19sowkJRUnayWZprjA6alnW
-	 UoitiGxDzsS9udl1xtlHbLmeo0/fT8jyvmCLXKQXUZpKceZRhL78AvoB10o/VaqGVmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456537;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
+	b=l847bsLtKdEZIAXNvmCf85psenvTNsQliSok/ijBCdZWFtIIRd7y/Lf6Q1Q/iTPQOMOC
+	 oWzhQhz+3snU/e5cSbKzMPTdgqIMOqvIROGXCErWtat6dQF+054wNpo/UW1tzWnqiPqy8
+	 7tm/THwqveP4iz0SjDCGqYF2Z/ow1njWVJJ0Z08KZMCB5D/dKtvKkjhzDygMa7ITSAxJC
+	 R92ndqiBmyAx9B3odmfANNvqEcZ04f2f0EbmShdOAzVDEoo6IgzYD7de12CZcNzVOOkhu
+	 3Fx/o5NR0llq/GixyYiPN+nGY6Q1uKnxeihgpG5LiiAJ6cfvtW5J0iFZrEI02D8iUhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PMRY/YQy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2BD606A338;
-	Wed, 16 Dec 2026 21:28:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E67606A327
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMRY/YQy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16F641F01562;
-	Wed, 16 Dec 2026 21:28:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B0E1F0156B
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456494;
-	bh=g5/rU/MVOnubi1im3UQZdnc9yJFCkzQ/Z+hRVwig7kY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=PMRY/YQynp+dyj824ENBF3XRO/MUQCO2ZzMJuvyp5ENi2vbBGupRmBYtakS7Aorjw
-	 rBk3w9ZXqt0A8kZs3h/771tW6YETKG5xxVEKqdEteP80B+bypiecdIaU6rn0X3VJld
-	 x5nJHZJPZMlmnGUqGnX5r98SbN4bA/SP42f0hRwfKVzXhH08pzaRRJIqCod0/8D8Af
-	 AaLfAkgTeTqYMcsUteeiTZf642k+1mOlVPeCXih3yyA5w7vzUS+9ykESTuXjxnzAIy
-	 hHhN3qMcaOfgg4Zr6FUFSE6C5fJSku406+EZtcNe7rNzARde8CLk4GNb5k8aBw2WJ0
-	 9hb661JfQG/2Q==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Herve Codina <herve.codina@bootlin.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
- Gregory Clement <gregory.clement@bootlin.com>, Radu  Rendec
- <radu@rendec.net>, Alexandre Mergnat <amergnat@baylibre.com>, Fil Dunsky
- <filipp.dunsky@gmail.com>, Ghennadi Procopciuc
- <ghennadi.procopciuc@oss.nxp.com>, Alex Elder <elder@riscstar.com>, Mark
- Brown <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Talel
- Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>, Johan
- Hovold <johan@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
- linux-arch@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org
-Subject: Re: [patch 5/5] Documentation: irq: Document demultiplex interrupt
- domains
-In-Reply-To: <20261216112035.7c586323@bootlin.com>
-References: <20261211162752.390735087@kernel.org>
- <20261211163655.960086988@kernel.org>
- <20261216112035.7c586323@bootlin.com>
-Date: Wed, 16 Dec 2026 22:28:11 +0100
-Message-ID: <87ik0sex04.ffs@fw13>
+	s=k20260515; t=1797456536;
+	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=odM0bgMuTSwKsnAFWlRDeI7+eRUnF5xJCdURgfT3OW+VfnWOH+8XjWPuMRrT4M+jm
+	 iLNV7qQagJHGcmmabSgLDVMyFrjiZrxfgsM2BUkeIrUOxN6/HjvSXwaZUGTY1e5MP0
+	 VECkFWDczVexY9E/hUasNDkN/FubKXPKneZT4+7iOKtZdBAnw4bgDB6KRv3IEa5lSe
+	 To4aUPIMri/PhYaC8qygKzCFDsP44OmyCdDKK0klGFY+ZFPobRm3yTScmHjYNGxJcw
+	 viscs27QZ7/uqeafEM9u1qNTnvLbPggcLNxwOHZg00j6fxFFn/DKqihLl1lGDxCvvU
+	 Qo3p3V14gqlCA==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c566eb60272so20830066b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:28:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFPgvktelu1hkiBDzDa+MdzREwPKxaRFXbHQd4xGXuAkB3DJvMBd7MZzOXumo1FpWoATQ5j7UzWkH/x/eI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsgzynZluB66sjSVK4lJiLLYHtVkn7j3Ly+59H2YJ0YITcaG54
+	FX1n2Akb6dhOpT3D9u2vv+kRJBz22KFXupAlpam2zOgt9eDpn0rKJTCoyW9FT1nBk+pCLCPk3lV
+	ggJGpf5Mc/9hey9Hp/0AmzVBJriUjmPo=
+X-Received: by 2002:a17:907:e0d3:10b0:c56:7fdc:e368 with SMTP id
+ a640c23a62f3a-c567fdce571mr177685666b.13.1797456535666; Wed, 16 Dec 2026
+ 13:28:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,22 +59,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
+ <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
+In-Reply-To: <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 13:28:43 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+X-Gm-Features: Aa3M54q78l8sjKHJfNtTHURkd8WhQrIV_fEkNURv4i2sjCfEJC6FCOtZcHS0sBI
+Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
+ leaving nested
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16 2026 at 11:20, Herve Codina wrote:
-> On Fri, 11 Dec 2026 17:38:36 +0100
-> Thomas Gleixner <tglx@kernel.org> wrote:
->> +As with any other interrupt domain all resources, which are required to
->> +publish the interrupt domain must be allocated and initialized before the
->> +domain is created because the domain is published immediately when the
->> +irqdomain core code successfully allocated and initialized it.
->> +
->> +See :ref:`Documentation/core-api/irq-domain.rst <domain_creation_and_removal_ordering>`
+On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@google.=
+com> wrote:
 >
-> Documentation/core-api/irq/irq-domain.rst (missing /irq/) ?
+> On Wed, Dec 09, 2026, Yosry Ahmed wrote:
+> > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not when
+> > forcefully leaving nested. In this case, L2 TLB entries can leak into
+> > L1. Flush the TLB after forcefully exiting L2, similar to nested
+> > VM-Exits.
+> >
+> > Note that vmx_leave_nested() handles this correctly, as it reuses
+> > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2 -=
+>
+> > L1 transition.
+>
+> I would very strongly prefer to have svm_leave_nested() synthesize a nest=
+ed #VMEXIT,
+> and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pretty=
+ sure I've
+> pointed out the same TSC issues), there are more flaws lurking, probably =
+far more
+> than we realize.
+>
+> AFAICT, this doesn't have a hard dependency until the nSVM portion of the=
+ series,
+> so I'm thinking I'll grab these shortly after the 7.5 merge window:
+>
+>   KVM: nSVM: Drop svm->nested.initialized
+>   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
+>   KVM: SVM: Use a static ASID per vCPU
+>   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
+>   KVM: SEV: Expose sev_get_asid() outside of sev.c
+>   KVM: SEV: Do ASID initialization at VMCB initialization
+>   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
+>   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
+>   KVM: x86/mmu: Support specifying reserved TLB tags
+>   KVM: VMX: Generalize VPID allocation to be vendor-neutral
+>   KVM: SVM: Document number of ASIDs CPUID setting
+>
+> and then let you iterate on the nSVM side of things.  Or I may post a new=
+ version
+> of just the above patches in order to pre-resolve conflicts with "Always =
+target L1
+> when handling steal-time PV TLB flushes" (which is what got me looking at=
+ this).
 
-Oops. Did not notice because the link magically works...
-
-Actually reducing it to plain 'irq_domain.rst' works too.
-
-
+IIUC, you want svm_leave_nested() to be reworked to synthesize a
+nested #VMEXIT as the stable backported fix *and* a prerequisite to
+the rest of the series (the nSVM) portion, and you'll grap patches
+2-12 in the meantime. Did I get that right?
