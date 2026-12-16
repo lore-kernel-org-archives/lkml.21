@@ -1,89 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797400133;
-	b=HgIjQzex9u2omuxWTbpYzaTuTIKtZDUiVZPEeIAB2/BnrtEsUUPd4gD/tsP9NK6HDjXr
-	 r3g4MiPQyCzxGwr7dum8yMXB9taLdgkZmAfBd5+zcBCVrFhz6baQVtsDGWCLxXuKf3jyb
-	 klGsKTgbElNloE4kFYfwDaHBh9geGPwNEHVqp3E9VcEpXoIKxhmjuIzH6+v5SEwRcjasp
-	 TtmXLIAD0ygxiBbWvEDWRPOcLX9+NSJLE16ovyzDI3lDjsOvm4nWdc1708WpCXxRby0x8
-	 kVS5Lq/L77JgPbv0VfjdnfqURetGVfAFlP6FcCyturyCLDrfwE79K1dlrZGiHR17Oig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400133;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hQEXg+4fQSXgLfsEj3A9oDaQbKrHdmTkDOIcnWAEws0=;
-	b=iIw0d1NphQn2qz3+pVXpCQpabWviyeVk+wANk+u05l5KpzoZsTX/S5vtGtPh4+LBSN7Z
-	 raGmb1I1Aeb3ql44cLhW/yxSRN8pSnwpZso4OzcgPz6Vu8wGusl0hwOZnRDjf2iVIQf9U
-	 5JEXzCAJVzsSU76VHxHiVKJieIghUCvAV19jqK8HPVGelF8uXIrcp5sBDG2pu7/DJCftt
-	 mXK4uZ2Fzwb6w2WeGK+HRiZo8JWlU79zqgh280vUKfYNNPbilLUfVGxvRyRL7d/FGVgRw
-	 FRGOmU//e2HO1PTBJtONGGYdGEb5sYO3UXL2yTRGHOPqo/hwmyifyji0gwrG8gO9i1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2116.outbound.protection.partner.outlook.cn [139.219.17.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797400146;
+	b=IhFjPb9FPlrxT9AwgqNydi24aZ4bIrox0P8p7UKjFhul+vSSAyhZUnbDcx7wd69pyoaX
+	 hoQ5vbVIPiq7E1CGFglVwY/2Tkku0PjLQ+U76WF/Ik/O3RTrQNN3KRqEoj6VuY9hBchBv
+	 xIypdUCj1vVRTV39Af7p3B6HcqNGZTSeSIhi1ZVEaHLDO/8DkGUnc+JnnFKWiX3v29ch4
+	 0eK3FSJoZ8faoEcXnKyWGUNz0lO3G6mGywYd9gO2oIKzS8EA0PeMp0W2eOBOkLlBu6X1+
+	 zTPQkxtwbv3q1YJUPT+8aTQ96Wp3YzuaeK5i6xRulBAdC01tBL8YACc9Fpd/4arT0Fw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400146;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=iUHQcMsWcghISF7URG8EZuAB4ABYHyUEytjCeQmmKNk=;
+	b=RtRoi/XguFS5v99Nkz0+OhXCh1lVXgDTMie4orx0YGlmTywo81Khd0Ft639lKXXRc0LI
+	 xZF6iNke3Cn8jwhwfglCGZVy1jZP8WDoZkvUtUUd1CSpIoqD+St934nRuXSSfaNwo6sau
+	 FcYk5KGeKsUZAaCoscP+jvfnN3qVX1uIxoAKWTtDlDc77teWF0DpvSt+VOAYmL9sAFbiA
+	 Q96Wr2u6AYdtY5g7D6QYtvQzC2AaCM/9vHqRRQC90ih1CMQcd6zHc8rUa4TyF8DipMjFp
+	 oyZ50AiJV09OScG1bKnPZlVOwwo5CuuMfokfg82wQ4oESgdXIMajDQiWTF7Pw0jsMVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=gZbC0cfd;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90E4606A32C;
-	Wed, 16 Dec 2026 05:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90E4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=CqMkQtZ3hU5rCDcmWmupZcgfQv4lZN+LK1jJftZAoz2sa4+DAsQwpeEzqSEiEd3fkgQyQ7+bTRc51QhgFvvre+LmnO2teX0laEIfKWSjtHHIiERwuHTN5TqOfI2ZTjHoyG1Zf72CoZ+u9dyeQxIDddAzgcehkT+vC21brclmquyhXWLN7EL2sEF7JIZwCIcehI9eDWrohosGcly9y7E0b6gJgSQx7xDF0346qoOoHnLFkbbX191P2+n7cl04SqdWIiBY75uRJGA2YniZnnlRItXUZcwvfZ/Y6fllkkWqtrFfDzW+cyQXuYFd2hmLTnsYyoBgACH2ClNxCFOvRQCQeg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hQEXg+4fQSXgLfsEj3A9oDaQbKrHdmTkDOIcnWAEws0=;
- b=VGgueDvWdM/O5gswOwuldmnQCQ/e6zjt5qnYmenNTi1W/EYtyQ1hN+/KmWWffjYmdjiC/PV1Slp82s+75AUzfRTizNyKMxmnCgd8MLDas9NQ8KeMw5AsmClIeQ9Ke8CAzmEYX+jm1czenBosXt8Cg/PeFGqC95JNVvADFOYjYKd4yoCOjtK/87J9kWFk//nFz5Lgwqm/MiGsm5aFE/ucMbHygLy0Qa7FiFUFRwfa4z3AxOI9NGq8QW26g609DoHfob27HKgwl/RzYE8T+EWdCJBT3roGMpo+zAyUnlCfB0J2W17ZOL5Wcu1l39fv6xXa4SN1IdykjseqIEvQmnIL6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12) by BJSPR01MB0708.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1e::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 05:48:39 +0000
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- ([fe80::c362:8d6f:de71:524d]) by
- BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:37 +0000
-From: Mason Huo <mason.huo@starfivetech.com>
-To: Lee Jones <lee@kernel.org>,
-	Corey Minyard <corey@minyard.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v3 1/3] dt-bindings: mfd: Add StarFive JHB100 SuperIO
-Date: Wed, 16 Dec 2026 13:48:27 +0800
-Message-ID: <20261216054829.2287291-2-mason.huo@starfivetech.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-References: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHXPR01CA0011.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c311:1b::20) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F91606A685
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F91606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=gZbC0cfd
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id C6A2E3F87F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:49:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797400143;
+	bh=iUHQcMsWcghISF7URG8EZuAB4ABYHyUEytjCeQmmKNk=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version;
+	b=gZbC0cfdx/luSRslbMgr2ofx9fcykUQrjeqJfgY1l+PNmlYj7prN2+yFkr32l+E5N
+	 AVEv0MY5KFOffRSg3TcslgittqZLz60Pw4sljrBaE6F1SIrKdHzxElrbrHmaoPUMvu
+	 kCiqd3ABIHVwzMi85P8+mzoaEO6RWpVt27Iw/II+BamEl1Anx8ToX94Nqt3bhX7RFx
+	 o68eMUfGaeNmgaSYd4+47nFLn9GkB3yLFOAvmWcUGnovJfLDYeqtus/vc+xxlU+p5t
+	 TLAQSztibf4fXzX3EpJcZTwB9YUzEOWLqHEUzSpNQZ/PEB+ib+aaTBWjtV5E1OAIY6
+	 ZVimi2DL5/Q291QO9k2AIwypVIZeT8eWcN0uuUZjQI+fhQwvgGL6bOM6XVoaB31R0P
+	 lZORw1XT32eXEDdq10S5CPeO/+QPeUqUxvt9d2/E1l7gFvjO+4L9zeESRQv/pUcgwT
+	 yuizryrHToyw3ZHo04tCUbN44HLS7DE8vjq+xlo+iRDGkDAIF/kEnkNawxSgfRVqPA
+	 REDry9pJD+9n7l21zsN1NIqA5O0LBskiWHacsOkOneYWtlTYAwcbpIVG6RTuHezT/B
+	 7OT7/cjsJflVk4mckU4dF55QQ/DIeqZ2gO/7To6KoUFjDb2VshAA4LAjkI5AOuymj0
+	 g3a8kBg/6iKkwoeV6imQbXfQ=
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f52adc9895so1575765ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:49:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797400142; x=1798004942;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iUHQcMsWcghISF7URG8EZuAB4ABYHyUEytjCeQmmKNk=;
+        b=qqcP/gYVV9tZ1PUzpLCRXl2M65u8MjNSQ4m3fhnUjU/5YuMF8oIehWxa0EpWhWODlC
+         ZEz4fprzq/9BaCwvxCIPQFl5PZgp2waJNMrxdyuIhi7eEIZQMI8SZ+wwCI21cJbNzkJf
+         noc+o32Sru5QBMahv+E//PQyqkvwjp9PoI8WMKDKrvOFYI+hLPcXsVLdqO6NPQsg26gX
+         vjL/wgAgMGX1gR4k/qjuU+0+oIlj4aYx0gQDYLh41qtN9TP2cqBwBzDa66WUAhuCBHxZ
+         yCKLaJ+/UFBdLlDWCHpU7MO+yPPVFgYKe5bXcFhRvK5v4mLJwbP03aVD7cgJfm3j9a2n
+         aUjQ==
+X-Gm-Message-State: AB4q+uEsdtPd+yEhjPIlYGIe1doxeZv8RSWt03NQT1F3Xu+wo21/A9+h
+	GX692SEtyCiaOuwdc6wGowqkQ2wnxKXigobbH5wPYbiPHAxyPnxOpQgwUsmnf4sWEOnnOakmepI
+	NzIVN0/Ew0pd+OhY94AwTrSOT0WCZdgkzEOpl5l/AUyhOAjwSABncTfuyLBLIQ97w7KvVMm73k7
+	E4HGh5ow==
+X-Gm-Gg: AZFdTZdGBm2Ka64pGyuIL8OYVRUeNAz+3vm4DTsxB13csYxYeUB2KzWiaglx/k+zjkJ
+	TJyats2a0zf5UtbtHSi780xrMXF3mP7efb3k0/giLyH0DlGflXl7dD9OJJI5INw/C0/A7i8+g6w
+	U9knpnfWK9q46LOAFvMSYuXqSnsXJtRxoR78aURP/Y9J3N2jfCdip7+HK0/y715JtRTP3U80gVX
+	VCzTwqDsAONYe8Df7aJzAvxX/Hb6d01CeJ5wcQHsz3DlfLES+7v6H+ZJVcVu9/rRZohrOsYdjGb
+	JKmPuU5PRyIpKHySUVIxYgmuZ5TbDxdXvn3I5/Syhewlb1gx1Te87Gx0YtUJcidVnrY29SpjQBB
+	zN0DU4cpvlc7aM9tOURpn+5HYcWhTsqYW2fIzOU8wfA37DILkHVrhPDUzZBP5sBa2fXM2YyUSRa
+	eb2UF6nge16FKwkxuT9RFj8IGzxTrA
+X-Received: by 2002:a17:903:3e0a:b0:2ed:2b43:483c with SMTP id d9443c01a7336-2f52130abe8mr9027925ad.38.1797400142118;
+        Tue, 15 Dec 2026 21:49:02 -0800 (PST)
+X-Received: by 2002:a17:903:3e0a:b0:2ed:2b43:483c with SMTP id d9443c01a7336-2f52130abe8mr9027855ad.38.1797400141636;
+        Tue, 15 Dec 2026 21:49:01 -0800 (PST)
+Received: from localhost.localdomain ([2001:67c:1560:8007::aac:c1a2])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f51ba87aa0sm13409145ad.76.2026.12.15.21.48.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 21:49:01 -0800 (PST)
+From: Chris Chiu <chris.chiu@canonical.com>
+To: lee@kernel.org,
+	pavel@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>
+Subject: [PATCH v4 3/3] ASoC: rt712-sdca: register mute and mic mute LEDs
+Date: Wed, 16 Dec 2026 13:47:12 +0800
+Message-ID: <20261216054712.178992-4-chris.chiu@canonical.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216054712.178992-1-chris.chiu@canonical.com>
+References: <20261216054712.178992-1-chris.chiu@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,158 +110,577 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7daf7d53-8a30-48f1-9961-08df5b383b0b
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|6133799003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	Qq9uwTNORAKsEYNnQhzE/ZhxPYU404cqvOzT+8VaGaoBBxobDUTdVRpRsbDu4dGQfbhvE8lNvvxu+6LaRV2hwEAofOzZFA4k07ctRrYSLVEiVoiQl5R0REQLL5Y4g00R4+8YiIFt0zJBWwVijvz6ghV++SRNWNBavOWz4KAMpNHvBIpYlYnYk/bwgiiSKb/m4kzAS8OwCn0DV3ZzL9Ww4xotHMKIbiZBHJMZ9noMKosDLc1JHX0dlnAqxA6WYkvrUdmuTglXvqoHFKyD2O/fuG1y8hly7A0h4/KL3+fbHaOXjcLakPNPtNeLhFXNrJ7z9ewzQ5J+tLhbuojZfc1wwk98Wv0X3dAHY9LOvXcQ8OisbWy3GDBbmAWIKAk4164/0W9o6JRc849wfudwrOisMarMcHbAaLG0t78UoKWS2DFEHRSScfBf5JIRq6AHzWRr23OgpusLRdD0kIoaqe+0erXtTUIM71+TY2LvA2DBVFlVD0m7OyN8ohMgFZA1pBMi0uAIVILwO0O0Ki8VtworT3V+hLNKXrnvXHS1m15x8UDc1sGgEFmOSeZ/yOaLEDG0
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?kmK75oa7dOi8KpRakTRS0/UVgRC00oYLU0hzfpUhfXkACJdLTkRPDwGy/xyJ?=
- =?us-ascii?Q?mvtfwe2Bizf7HFi9hRCn84XA7uI47tgdJyiPfZ6FKfXIjgnRuOpgj5zjMM1i?=
- =?us-ascii?Q?LMeAGl6sFdVONsCzhKMo6tRssuXfkduSSU8Nqu27/esXXadCVb1S1Cw9vjZl?=
- =?us-ascii?Q?020Ygw+i5N/+EfLgB1Oa9flAmSFEB1oVvIdx+3Za4XiS7zrcpnavyBOzfAw1?=
- =?us-ascii?Q?rLGxuuxKr1b0pIzhI0tLh7sRJTVcGK88drr/2nrR77/PLAoI8hB8I2Cx+yBl?=
- =?us-ascii?Q?bEAZanW1Sa/T0RfsObZC0lr5BO6DZinuwgf89AUQpc4xcDyK7bs0vIAcdfI/?=
- =?us-ascii?Q?wgrOzu14LC/r2VA9UQbpeIsj8yb1jKyCPKnlSlvpkEhrZbCNwF0rQfXOVPfL?=
- =?us-ascii?Q?D0xgCTAxQofGOi10RBCsl6oSMpAqb64UBtGMqMFkYi0X8/TgBU0h+8t243/e?=
- =?us-ascii?Q?PAYYkaaLLLRp/JmsKI/mpnRjHsEKlqe3ksBufhnSakMq3hN2jPnoYr46YAqE?=
- =?us-ascii?Q?cFEsVs2ZKO04uerr4IQnblDM5uDyia9NgochEf3V1Rhydgpn/BfsdybEYlpu?=
- =?us-ascii?Q?THZ2iQUQLY1C3dsNFNKxW21SP9zw7PAnD3wWGE3Jrb1FR0tHXOvlhT9H4+k4?=
- =?us-ascii?Q?5yw+VUDxll05gwTyzW4XQjo03HqzDLciNG1tqsGDs/p1YmRNWVWrh8ruewqN?=
- =?us-ascii?Q?4m0R9v2iZUAdGDUW51bMLgk8WX4Gd0wtF2HsH8Dg2IMwO3sLUEq+aLxTXxLC?=
- =?us-ascii?Q?1HMdzpK1+9m0vf9VXXBTS9adZIRuAKsEoPFhV1xR8CZuRLSCEK9yIUBCLeu5?=
- =?us-ascii?Q?2Qh5xv98+TlXD0zOn27ktMv2h3HzMCb1PX7Xmt/wEmQ4Mj4fWV3tgdnINAUW?=
- =?us-ascii?Q?vkOuNHnobKdaSx/HOvGjRJPpkCB3bJSzMGRdu29j+kKSx6xv9fbzHSm54lVy?=
- =?us-ascii?Q?El+zweko+L2dDAJ03hoewQNT86/HVkCBGlaWCkIV01sThS0wFGq42PSw7V9l?=
- =?us-ascii?Q?9ZXHkbta8KMXMscwZM81iOHIRDlCOhWOp4Uosi2m4uaAJ9NW2UcH9tCoJC67?=
- =?us-ascii?Q?uPXzDernXysB6mrxEA4lQoX/vi6u7PeuVMVBoy8JiG9qgUCammxchgaq9ble?=
- =?us-ascii?Q?ujRbHy/P1a82oRyxLksiFaA2t2NCFeuXVpOwVqq4a83cwBdnySp5JLiM8pda?=
- =?us-ascii?Q?EbPAYkvzPvfB5TUV1XmUftZaP7PXdRtsrABrdadHOOehyBjTMIvHmtyupEAR?=
- =?us-ascii?Q?J82F5ChJmaDgsuusqFkPM7v+YjSx+vUAZGn66jFdwyzHd8y8Qg8FOFeBfVtw?=
- =?us-ascii?Q?li1+Ci6c+vFo6ZxwRZXl/nDH3mTutpn/pZZJ4qZVetdTh0Ctr3Kw5rHw9ZqI?=
- =?us-ascii?Q?5vGQWKZCG/PlPU+OpEpuwDhakWe6t8xBRCWOoSuLjtftCOBDq/cRl8iyrBBs?=
- =?us-ascii?Q?eCR18BX8wL35ZStPH9BsRdaZYH+/VYe6kx7G9znZbTfC4qgWRD3teM/E7AIZ?=
- =?us-ascii?Q?5S29nBeigKllh1SxasSOaHLYj33U/Tj2ft7Z1SMQ5+h6DEmWahafORzX5dhq?=
- =?us-ascii?Q?AOWCIqdPlu0RGt+ced6Wy3x8UCJkBVDm73mCDBzFtJrjGL8DRihpmhJie0To?=
- =?us-ascii?Q?L6OIu/NgqlKREtH3sehveiELCavMt25xHDj9VedbXXbTNyhrwsKckhodWQ1e?=
- =?us-ascii?Q?RdvOzvyUNvwOlGRakNdK6yzqNBljINtsI2mPCKc0pUqc6rnxRtC702dbGbcR?=
- =?us-ascii?Q?OKar10TFnGWgjlH72lk8R+1KxPjv0MM=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7daf7d53-8a30-48f1-9961-08df5b383b0b
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:37.7925
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +YsL+42cTmI92JmdGXlRpVJt57MMniWudXgxapOlhT+AE9OeAR2LKn08DA5XO0rtVwpFl1PlG+c6EoizdYji1CiDZHT9i16Pncg1+MSoxvU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
+Content-Transfer-Encoding: 8bit
 
-The StarFive JHB100 BMC SoC has one SuperIO (SIO) block per eSPI
-controller, which the host accesses over the eSPI bus. Each block
-provides two IPMI Block Transfer (BT) channels, four IPMI Keyboard
-Controller Style (KCS) channels, a mailbox, a Post Code Capture (PCC)
-unit and a watchdog interface in a single register window. Every
-function has its own interrupt, and one more interrupt signals the
-de-assertion of the eSPI bus reset.
+Some laptops wire the mute and mic mute LEDs to GPIO3 and GPIO4 of the
+RT712. The codec already exports these pins as a gpiochip, but nothing
+registers LED class devices for them.
 
-The layout of the block is fixed, so describe it as a single node. Its
-driver instantiates the functions.
+Read the board specific LED configuration from the SDCA function
+expansion node (mipi-sdca-function-expansion-subproperties) of the
+codec. The DisCo and SDCA tables describe the codec functions but
+cannot express this board wiring, so it comes from ACPI _DSD (or DT)
+vendor properties:
 
-Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
+  realtek,speaker-mute-led-pin    RT712 GPIO number (3 or 4)
+  realtek,mic-mute-led-pin        RT712 GPIO number (3 or 4)
+  realtek,mute-led-active-low     optional, the LEDs are lit by driving
+                                  the GPIO low
+
+Register a "platform::mute" and a "platform::micmute" LED class device
+with the audio-mute and audio-micmute default triggers. The ALSA
+control LED layer (snd-ctl-led) drives these triggers when a mixer
+control with the SPK_LED/MIC_LED access flag changes state; the flag
+is set by the SOF topology (led_ctl tokens) or by attaching a control
+through the ctl-led sysfs interface.
+
+An LED is only registered when its property is present, so machines
+that do not describe these LEDs are not affected. A failure to register
+an LED does not fail the codec probe. Both LEDs cannot share a GPIO.
+
+The LEDs claim their GPIO lines from the codec's gpiochip with
+gpiochip_request_own_desc() when they are registered, so other consumers
+get -EBUSY, and are driven through gpiolib, which also handles the
+active-low polarity. The requested brightness is kept by the driver. It
+is applied when the codec is initialized, and the pins are configured
+again from a work item after the codec was reset, or after a system
+resume that could not apply a change. The LED callbacks resume the codec
+before taking led_lock and are serialized with the codec initialization
+and unattach by that lock. The work is cancelled before the system
+suspends. The LED class devices are unregistered from the SoundWire
+remove callback before runtime PM is disabled, so the LEDs are turned
+off while the codec is still accessible.
+
+Select LEDS_CLASS and SND_CTL_LED when GPIOLIB is enabled so the LED
+class and the audio-mute/audio-micmute triggers are available whenever
+the LEDs can be used.
+
+Signed-off-by: Chris Chiu <chris.chiu@canonical.com>
 ---
- .../bindings/mfd/starfive,jhb100-sio.yaml     | 75 +++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
+v3 -> v4:
+ - Claim the GPIOs when the LEDs are registered
+ - Resume before taking led_lock; hold led_lock in rt712_sdca_io_init()
+   and when clearing hw_init on unattach
+ - Drop LED_CORE_SUSPENDRESUME; cancel the work on system suspend and
+   restore pending LED changes on resume
+ - Only restore the LEDs that need it, schedule the work only if LEDs
+   are registered
+ - Use dev_name() of the LED instead of cdev.name
+ - Make the file-local helpers static
 
-diff --git a/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml b/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
-new file mode 100644
-index 000000000000..dd618206bfe2
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
-@@ -0,0 +1,75 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mfd/starfive,jhb100-sio.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+v2 -> v3:
+ - Claim the GPIOs with gpiochip_request_own_desc() and use gpiod_*()
+ - Non-devm LED registration, unregistered in the SoundWire remove
+   callback before runtime PM is disabled; drop hw_init clearing
+ - Driver side brightness under led_lock, restored from a work item
+ - Parse realtek,mute-led-active-low as an integer if it has a value
+ - READ_ONCE()/WRITE_ONCE() for hw_init
+ - Select LEDS_CLASS/SND_CTL_LED only if GPIOLIB
+
+v1 -> v2:
+ - Check the properties with fwnode_property_present()
+ - select LEDS_CLASS and SND_CTL_LED
+ - Program the GPIO output level before enabling the pin as an output
+ - Reject both LEDs being assigned to the same GPIO
+
+ sound/soc/codecs/Kconfig          |   2 +
+ sound/soc/codecs/rt712-sdca-sdw.c |  14 +-
+ sound/soc/codecs/rt712-sdca.c     | 317 +++++++++++++++++++++++++++++-
+ sound/soc/codecs/rt712-sdca.h     |  21 ++
+ 4 files changed, 348 insertions(+), 6 deletions(-)
+
+diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+index bc3f6a51cf7d..a61f8f35d736 100644
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -2012,6 +2012,8 @@ config SND_SOC_RT711_SDCA_SDW
+ config SND_SOC_RT712_SDCA_SDW
+ 	tristate "Realtek RT712 SDCA Codec - SDW"
+ 	depends on SOUNDWIRE
++	select LEDS_CLASS if GPIOLIB
++	select SND_CTL_LED if GPIOLIB
+ 	select REGMAP_SOUNDWIRE
+ 	select REGMAP_SOUNDWIRE_MBQ
+ 
+diff --git a/sound/soc/codecs/rt712-sdca-sdw.c b/sound/soc/codecs/rt712-sdca-sdw.c
+index 9b445e50e9eb..9cfe482e870b 100644
+--- a/sound/soc/codecs/rt712-sdca-sdw.c
++++ b/sound/soc/codecs/rt712-sdca-sdw.c
+@@ -166,8 +166,11 @@ static int rt712_sdca_update_status(struct sdw_slave *slave,
+ {
+ 	struct rt712_sdca_priv *rt712 = dev_get_drvdata(&slave->dev);
+ 
+-	if (status == SDW_SLAVE_UNATTACHED)
+-		rt712->hw_init = false;
++	if (status == SDW_SLAVE_UNATTACHED) {
++		/* Wait for the LED callbacks that are using the codec */
++		scoped_guard(mutex, &rt712->led_lock)
++			WRITE_ONCE(rt712->hw_init, false);
++	}
+ 
+ 	if (status == SDW_SLAVE_ATTACHED) {
+ 		if (rt712->hs_jack) {
+@@ -389,6 +392,9 @@ static void rt712_sdca_sdw_remove(struct sdw_slave *slave)
+ 	cancel_delayed_work_sync(&rt712->jack_detect_work);
+ 	cancel_delayed_work_sync(&rt712->jack_btn_check_work);
+ 
++	/* Turn the LEDs off while runtime PM and the codec are still usable */
++	rt712_sdca_leds_remove(rt712);
 +
-+title: StarFive JHB100 SuperIO Controller
+ 	pm_runtime_disable(&slave->dev);
+ 
+ 	mutex_destroy(&rt712->calibrate_mutex);
+@@ -426,6 +432,8 @@ static int rt712_sdca_dev_system_suspend(struct device *dev)
+ 	struct sdw_slave *slave = dev_to_sdw_dev(dev);
+ 	int ret1, ret2;
+ 
++	rt712_sdca_leds_suspend(rt712_sdca);
 +
-+maintainers:
-+  - Mason Huo <mason.huo@starfivetech.com>
+ 	if (!rt712_sdca->hw_init)
+ 		return 0;
+ 
+@@ -494,6 +502,8 @@ static int rt712_sdca_dev_resume(struct device *dev)
+ 		return ret;
+ 	}
+ 
++	rt712_sdca_leds_resume(rt712);
 +
-+description:
-+  The JHB100 BMC SoC has one SuperIO (SIO) block per eSPI controller, which
-+  the host accesses over the eSPI bus. Each block provides several host
-+  facing functions in a single register window, two IPMI Block Transfer (BT)
-+  channels, four IPMI Keyboard Controller Style (KCS) channels, a mailbox, a
-+  Post Code Capture (PCC) unit, which snoops the writes of the host to I/O
-+  port 0x80, and a watchdog interface, each with its own interrupt.
+ 	return 0;
+ }
+ 
+diff --git a/sound/soc/codecs/rt712-sdca.c b/sound/soc/codecs/rt712-sdca.c
+index cc96d554deb4..f7043a9a667c 100644
+--- a/sound/soc/codecs/rt712-sdca.c
++++ b/sound/soc/codecs/rt712-sdca.c
+@@ -13,10 +13,14 @@
+ #include <linux/init.h>
+ #include <sound/initval.h>
+ #include <sound/jack.h>
++#include <linux/gpio/consumer.h>
++#include <linux/gpio/machine.h>
+ #include <linux/kernel.h>
++#include <linux/leds.h>
+ #include <linux/module.h>
+ #include <linux/moduleparam.h>
+ #include <linux/pm_runtime.h>
++#include <linux/property.h>
+ #include <sound/pcm.h>
+ #include <sound/pcm_params.h>
+ #include <sound/sdca.h>
+@@ -261,6 +265,296 @@ static int rt712_sdca_gpio_init(struct rt712_sdca_priv *rt712)
+ 	return ret;
+ }
+ 
++#if IS_ENABLED(CONFIG_GPIOLIB) && IS_REACHABLE(CONFIG_LEDS_CLASS)
++/*
++ * Program the LED GPIO. Must be called with led_lock held and with a runtime
++ * PM reference, after checking that the codec is initialized.
++ */
++static int rt712_sdca_led_sync(struct rt712_sdca_led *led)
++{
++	int value = !!led->brightness;
++	int ret;
 +
-+properties:
-+  compatible:
-+    const: starfive,jhb100-sio
++	/* The pin is only an output once the codec was (re-)initialized and configured */
++	if (led->configured)
++		ret = gpiod_set_value_cansleep(led->desc, value);
++	else
++		ret = gpiod_direction_output(led->desc, value);
 +
-+  reg:
-+    maxItems: 1
++	led->configured = !ret;
 +
-+  interrupts:
-+    items:
-+      - description: BT channel 0 interrupt
-+      - description: BT channel 1 interrupt
-+      - description: KCS channel 0 interrupt
-+      - description: KCS channel 1 interrupt
-+      - description: KCS channel 2 interrupt
-+      - description: KCS channel 3 interrupt
-+      - description: Mailbox interrupt
-+      - description: Post Code Capture interrupt
-+      - description: Watchdog interface interrupt
-+      - description: eSPI bus reset de-assertion interrupt
++	return ret;
++}
 +
-+  interrupt-names:
-+    items:
-+      - const: bt0
-+      - const: bt1
-+      - const: kcs0
-+      - const: kcs1
-+      - const: kcs2
-+      - const: kcs3
-+      - const: mbox
-+      - const: pcc
-+      - const: wdi
-+      - const: espi
++static int rt712_sdca_led_set(struct led_classdev *cdev, enum led_brightness brightness)
++{
++	struct rt712_sdca_led *led = container_of(cdev, struct rt712_sdca_led, cdev);
++	struct rt712_sdca_priv *rt712 = led->rt712;
++	struct device *dev = &rt712->slave->dev;
++	int ret = 0, pm = -ENODEV;
 +
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-names
++	/*
++	 * Resume before taking led_lock, which rt712_sdca_io_init() holds
++	 * while the resume may be waiting for it.
++	 */
++	if (READ_ONCE(rt712->hw_init))
++		pm = pm_runtime_resume_and_get(dev);
 +
-+additionalProperties: false
++	mutex_lock(&rt712->led_lock);
 +
-+examples:
-+  - |
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
++	/* Remembered and applied once the codec is initialized */
++	led->brightness = brightness;
 +
-+        superio@10582000 {
-+            compatible = "starfive,jhb100-sio";
-+            reg = <0x0 0x10582000 0x0 0x1000>;
-+            interrupts = <280>, <281>, <282>, <283>, <284>, <285>, <286>,
-+                         <287>, <288>, <57>;
-+            interrupt-names = "bt0", "bt1", "kcs0", "kcs1", "kcs2", "kcs3",
-+                              "mbox", "pcc", "wdi", "espi";
-+        };
-+    };
++	if (pm < 0 || !READ_ONCE(rt712->hw_init))
++		led->configured = false;
++	else
++		ret = rt712_sdca_led_sync(led);
++
++	mutex_unlock(&rt712->led_lock);
++
++	if (!pm) {
++		pm_runtime_mark_last_busy(dev);
++		pm_runtime_put_autosuspend(dev);
++	}
++
++	return ret;
++}
++
++/* Restore the LEDs the codec lost, e.g. after a reset or a system resume */
++static void rt712_sdca_led_work(struct work_struct *work)
++{
++	struct rt712_sdca_priv *rt712 = container_of(work, struct rt712_sdca_priv, led_work);
++	struct device *dev = &rt712->slave->dev;
++	struct rt712_sdca_led *leds[] = { &rt712->mute_led, &rt712->micmute_led };
++	int i, ret, pm;
++
++	if (!READ_ONCE(rt712->hw_init))
++		return;
++
++	pm = pm_runtime_resume_and_get(dev);
++
++	mutex_lock(&rt712->led_lock);
++
++	for (i = 0; i < ARRAY_SIZE(leds); i++) {
++		if (!leds[i]->rt712 || leds[i]->configured)
++			continue;
++
++		/* The next initialization or resume restores it if the codec is gone */
++		if (pm < 0 || !READ_ONCE(rt712->hw_init))
++			break;
++
++		ret = rt712_sdca_led_sync(leds[i]);
++		if (ret)
++			dev_err(dev, "Failed to restore %s: %d\n",
++				dev_name(leds[i]->cdev.dev), ret);
++	}
++
++	mutex_unlock(&rt712->led_lock);
++
++	if (!pm) {
++		pm_runtime_mark_last_busy(dev);
++		pm_runtime_put_autosuspend(dev);
++	}
++}
++
++static bool rt712_sdca_led_active_low(struct fwnode_handle *fwnode)
++{
++	const char *prop = "realtek,mute-led-active-low";
++	u32 val;
++
++	if (!fwnode_property_present(fwnode, prop))
++		return false;
++
++	/* ACPI _DSD may encode false as integer 0; a valueless DT property means true */
++	if (fwnode_property_read_u32(fwnode, prop, &val))
++		return true;
++
++	return !!val;
++}
++
++static int rt712_sdca_led_register(struct rt712_sdca_priv *rt712, struct rt712_sdca_led *led,
++				   struct fwnode_handle *fwnode, const char *prop,
++				   const char *label, const char *trigger, bool active_low)
++{
++	struct rt712_sdca_led *other;
++	struct device *dev = &rt712->slave->dev;
++	struct led_init_data init_data = {
++		.devicename = "platform",
++		.default_label = label,
++	};
++	struct gpio_desc *desc;
++	unsigned int offset;
++	u32 pin;
++	int ret;
++
++	if (!fwnode_property_present(fwnode, prop))
++		return -ENOENT;
++
++	ret = fwnode_property_read_u32(fwnode, prop, &pin);
++	if (ret)
++		return ret;
++
++	if (pin < RT712_GPIO_FIRST_PIN || pin - RT712_GPIO_FIRST_PIN >= rt712->gpio_chip.ngpio)
++		return dev_err_probe(dev, -EINVAL, "%s: unsupported GPIO %u\n", prop, pin);
++
++	offset = pin - RT712_GPIO_FIRST_PIN;
++
++	other = led == &rt712->mute_led ? &rt712->micmute_led : &rt712->mute_led;
++	if (other->rt712 && other->offset == offset)
++		return dev_err_probe(dev, -EBUSY, "%s: GPIO %u already used by the other LED\n",
++				     prop, pin);
++
++	/* Claim the line now so that no other consumer can take it */
++	desc = gpiochip_request_own_desc(&rt712->gpio_chip, offset, trigger,
++					 active_low ? GPIO_ACTIVE_LOW : GPIO_ACTIVE_HIGH,
++					 GPIOD_ASIS);
++	if (IS_ERR(desc))
++		return dev_err_probe(dev, PTR_ERR(desc), "%s: failed to request GPIO %u\n",
++				     prop, pin);
++
++	led->desc = desc;
++	led->offset = offset;
++	led->active_low = active_low;
++	led->cdev.max_brightness = 1;
++	led->cdev.brightness_set_blocking = rt712_sdca_led_set;
++	led->cdev.default_trigger = trigger;
++
++	/* The work and the brightness callback only use the LED once led->rt712 is set */
++	scoped_guard(mutex, &rt712->led_lock)
++		led->rt712 = rt712;
++
++	ret = led_classdev_register_ext(dev, &led->cdev, &init_data);
++	if (ret) {
++		scoped_guard(mutex, &rt712->led_lock)
++			led->rt712 = NULL;
++		gpiochip_free_own_desc(desc);
++		led->desc = NULL;
++	}
++
++	return ret;
++}
++
++/* Look for the LED GPIOs in the SDCA function expansion node */
++static void rt712_sdca_leds_register(struct rt712_sdca_priv *rt712)
++{
++	struct device *dev = &rt712->slave->dev;
++	bool mute_done = false, micmute_done = false;
++	bool active_low;
++	int ret;
++
++	device_for_each_child_node_scoped(dev, function) {
++		struct fwnode_handle *ext __free(fwnode_handle) =
++			fwnode_get_named_child_node(function,
++						    "mipi-sdca-function-expansion-subproperties");
++		if (!ext)
++			continue;
++
++		active_low = rt712_sdca_led_active_low(ext);
++
++		if (!mute_done) {
++			ret = rt712_sdca_led_register(rt712, &rt712->mute_led, ext,
++						      "realtek,speaker-mute-led-pin",
++						      ":" LED_FUNCTION_MUTE, "audio-mute",
++						      active_low);
++			if (ret != -ENOENT) {
++				if (ret)
++					dev_err(dev, "Failed to register speaker mute LED: %d\n",
++						ret);
++				mute_done = true;
++			}
++		}
++
++		if (!micmute_done) {
++			ret = rt712_sdca_led_register(rt712, &rt712->micmute_led, ext,
++						      "realtek,mic-mute-led-pin",
++						      ":" LED_FUNCTION_MICMUTE, "audio-micmute",
++						      active_low);
++			if (ret != -ENOENT) {
++				if (ret)
++					dev_err(dev, "Failed to register mic mute LED: %d\n",
++						ret);
++				micmute_done = true;
++			}
++		}
++
++		if (mute_done && micmute_done)
++			break;
++	}
++}
++
++static void rt712_sdca_led_remove(struct rt712_sdca_priv *rt712, struct rt712_sdca_led *led)
++{
++	struct gpio_desc *desc;
++
++	if (!led->rt712)
++		return;
++
++	/* This turns the LED off while the codec and runtime PM are still usable */
++	led_classdev_unregister(&led->cdev);
++
++	scoped_guard(mutex, &rt712->led_lock) {
++		desc = led->desc;
++		led->desc = NULL;
++		led->rt712 = NULL;
++	}
++
++	gpiochip_free_own_desc(desc);
++}
++
++static void rt712_sdca_leds_init(struct rt712_sdca_priv *rt712)
++{
++	INIT_WORK(&rt712->led_work, rt712_sdca_led_work);
++}
++
++/* The codec was reset: the pins need to be configured again. Called with led_lock held. */
++static void rt712_sdca_leds_apply(struct rt712_sdca_priv *rt712)
++{
++	bool found = false;
++
++	if (rt712->mute_led.rt712) {
++		rt712->mute_led.configured = false;
++		found = true;
++	}
++	if (rt712->micmute_led.rt712) {
++		rt712->micmute_led.configured = false;
++		found = true;
++	}
++
++	if (found)
++		schedule_work(&rt712->led_work);
++}
++
++void rt712_sdca_leds_suspend(struct rt712_sdca_priv *rt712)
++{
++	/* The work runs runtime PM and must not run while the system suspends */
++	cancel_work_sync(&rt712->led_work);
++}
++
++void rt712_sdca_leds_resume(struct rt712_sdca_priv *rt712)
++{
++	/* Restore the LED changes that could not be applied during the system sleep */
++	guard(mutex)(&rt712->led_lock);
++
++	if ((rt712->mute_led.rt712 && !rt712->mute_led.configured) ||
++	    (rt712->micmute_led.rt712 && !rt712->micmute_led.configured))
++		schedule_work(&rt712->led_work);
++}
++
++void rt712_sdca_leds_remove(struct rt712_sdca_priv *rt712)
++{
++	rt712_sdca_led_remove(rt712, &rt712->mute_led);
++	rt712_sdca_led_remove(rt712, &rt712->micmute_led);
++	cancel_work_sync(&rt712->led_work);
++}
++#else
++static void rt712_sdca_leds_init(struct rt712_sdca_priv *rt712) {}
++static void rt712_sdca_leds_register(struct rt712_sdca_priv *rt712) {}
++static void rt712_sdca_leds_apply(struct rt712_sdca_priv *rt712) {}
++void rt712_sdca_leds_suspend(struct rt712_sdca_priv *rt712) {}
++void rt712_sdca_leds_resume(struct rt712_sdca_priv *rt712) {}
++void rt712_sdca_leds_remove(struct rt712_sdca_priv *rt712) {}
++#endif
++
+ static int rt712_sdca_calibration(struct rt712_sdca_priv *rt712)
+ {
+ 	unsigned int val, loop_rc = 0, loop_dc = 0;
+@@ -1866,6 +2160,7 @@ int rt712_sdca_init(struct device *dev, struct regmap *regmap,
+ 			struct regmap *mbq_regmap, struct sdw_slave *slave)
+ {
+ 	struct rt712_sdca_priv *rt712;
++	bool gpio_ok = false;
+ 	int ret;
+ 
+ 	rt712 = devm_kzalloc_obj(dev, *rt712);
+@@ -1886,15 +2181,20 @@ int rt712_sdca_init(struct device *dev, struct regmap *regmap,
+ 	INIT_DELAYED_WORK(&rt712->jack_detect_work, rt712_sdca_jack_detect_handler);
+ 	INIT_DELAYED_WORK(&rt712->jack_btn_check_work, rt712_sdca_btn_check_handler);
+ 
+-	/* initialize GPIOs */
++	/* initialize GPIOs and the LEDs wired to them */
++	ret = devm_mutex_init(dev, &rt712->led_lock);
++	if (ret)
++		return ret;
++	rt712_sdca_leds_init(rt712);
++
+ 	if (IS_ENABLED(CONFIG_GPIOLIB))
+-		rt712_sdca_gpio_init(rt712);
++		gpio_ok = !rt712_sdca_gpio_init(rt712);
+ 
+ 	/*
+ 	 * Mark hw_init to false
+ 	 * HW init will be performed when device reports present
+ 	 */
+-	rt712->hw_init = false;
++	WRITE_ONCE(rt712->hw_init, false);
+ 	rt712->first_hw_init = false;
+ 	rt712->fu0f_dapm_mute = true;
+ 	rt712->fu0f_mixer_l_mute = rt712->fu0f_mixer_r_mute = true;
+@@ -1942,6 +2242,10 @@ int rt712_sdca_init(struct device *dev, struct regmap *regmap,
+ 	 * fail with -EACCESS because of race conditions between card creation and enumeration
+ 	 */
+ 
++	/* Last step: nothing after this can fail and leave the LEDs registered */
++	if (gpio_ok)
++		rt712_sdca_leds_register(rt712);
++
+ 	dev_dbg(dev, "%s\n", __func__);
+ 
+ 	return 0;
+@@ -2102,6 +2406,9 @@ int rt712_sdca_io_init(struct device *dev, struct sdw_slave *slave)
+ 	if (rt712->hw_init)
+ 		return 0;
+ 
++	/* Keep the LED callbacks away from the codec while it is initialized */
++	guard(mutex)(&rt712->led_lock);
++
+ 	regcache_cache_only(rt712->regmap, false);
+ 	regcache_cache_only(rt712->mbq_regmap, false);
+ 	if (rt712->first_hw_init) {
+@@ -2162,7 +2469,9 @@ int rt712_sdca_io_init(struct device *dev, struct sdw_slave *slave)
+ 		rt712->first_hw_init = true;
+ 
+ 	/* Mark Slave initialization complete */
+-	rt712->hw_init = true;
++	WRITE_ONCE(rt712->hw_init, true);
++
++	rt712_sdca_leds_apply(rt712);
+ 
+ 	dev_dbg(&slave->dev, "%s hw_init complete\n", __func__);
+ 
+diff --git a/sound/soc/codecs/rt712-sdca.h b/sound/soc/codecs/rt712-sdca.h
+index 80c50bf2dc90..5969805c0d78 100644
+--- a/sound/soc/codecs/rt712-sdca.h
++++ b/sound/soc/codecs/rt712-sdca.h
+@@ -15,6 +15,19 @@
+ #include <sound/soc.h>
+ #include <linux/workqueue.h>
+ #include <linux/gpio/driver.h>
++#include <linux/leds.h>
++
++struct rt712_sdca_priv;
++
++struct rt712_sdca_led {
++	struct led_classdev cdev;
++	struct rt712_sdca_priv *rt712;
++	struct gpio_desc *desc;
++	enum led_brightness brightness;
++	unsigned int offset;
++	bool active_low;
++	bool configured;
++};
+ 
+ struct  rt712_sdca_priv {
+ 	struct regmap *regmap;
+@@ -48,6 +61,10 @@ struct  rt712_sdca_priv {
+ 	bool fu05_mixer_r_mute;
+ 	struct gpio_chip gpio_chip;
+ 	struct mutex gc_lock;
++	struct rt712_sdca_led mute_led;
++	struct rt712_sdca_led micmute_led;
++	struct mutex led_lock; /* LED GPIO access vs codec (re-)init */
++	struct work_struct led_work;
+ };
+ 
+ struct rt712_dmic_kctrl_priv {
+@@ -117,6 +134,7 @@ struct rt712_dmic_kctrl_priv {
+ #define RT712_HDA_LEGACY_MUX_CTL0			0x00
+ #define RT712_HDA_LEGACY_CONFIG_CTL0			0x06
+ #define RT712_HDA_LEGACY_RESET_CTL			0x08
++#define RT712_GPIO_FIRST_PIN				3
+ #define RT712_HDA_GPIO_EN_CTL				0x09
+ #define RT712_HDA_GPIO_DIRECTION_CTL			0x0a
+ #define RT712_HDA_GPIO_SET_CTL				0x0b
+@@ -279,6 +297,9 @@ enum {
+ 
+ 
+ int rt712_sdca_io_init(struct device *dev, struct sdw_slave *slave);
++void rt712_sdca_leds_suspend(struct rt712_sdca_priv *rt712);
++void rt712_sdca_leds_resume(struct rt712_sdca_priv *rt712);
++void rt712_sdca_leds_remove(struct rt712_sdca_priv *rt712);
+ int rt712_sdca_init(struct device *dev, struct regmap *regmap,
+ 			struct regmap *mbq_regmap, struct sdw_slave *slave);
+ 
 -- 
-2.50.1
+2.43.0
 
