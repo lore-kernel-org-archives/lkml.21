@@ -1,100 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797419515;
-	b=IEB+uJQIPm6r9vfOcR+9NN9L4xZPYv9JO2+Tn6kJwJKLVCPlwnS7vw8qm9PKhFu1PVP3
-	 I8idQhcl6U7xns7QL1oXiyiq1e9LiBW3daIahYqFyUCsUKrx1ZZxumx/0PLBu6X1pecoI
-	 xCP98ktKgvb9SvcFxa/9HPFsJBOvoJSxYX5/9cfDWMb2KX3UVue/M2ly23x7NE5hX8rWA
-	 0pPPuUnQBNgF6XqaYWYL9kMtY0o3O+MB9vyPIlMklfwCpkCfPXBfi+YFgoO/Ke3W7jwZ+
-	 SYB1z85LjUWAEciKdJuV/zEHRGqraTHsdY3RzmfSgOC6dJA5a2xGFBbTSY+wXUA7Dlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qFoORtY584uKgiJurBUpkqxEGWD9t/t/e3xQlcwBrYU=;
-	b=BKN1578/fNNHq0HvCnWd74pazAnv5UxsL6tfnuhellciVMpnvaaH1SBanAeKkOzDa8Ea
-	 TI3RCTTP/rZxTNcCadORvdwt3x2tQq7E7ukwrGv+O6+HWWTvD7GqPC1GwmgKh0PJi9/Dd
-	 UX/31p2kQ0hNo24phJSHeS8ki9I1YExLdMXa0imjBvumbrCk5MhKVwZlQ8Y/ANHM4EVws
-	 4TD5aZql1S21y85riCy92SyIxIDKTDyf33KB0+yi2wFf+5TEEsnz5n772yCWaRA3LWGvx
-	 HptqDoJ/sMQDW4q3gbk3VBjKek+IPYEmw7S/+p0Is/sYczcs+SKVl9hbgUs59DYpmYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="jw1+s+7/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.45
-Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797419567;
+	b=GfWiYXFWcap9o2DBXxjD1FuO/QiJBlbpK6Ye6f/BiTUAmzuRFkdVARriuqzsC5PiAFCq
+	 UnkyrbV045L1hBkDfRFr89rARovCE0Xbd6m6Xl6nNU4IJXnRHp2S2bbfV+D1IXLxcMPwB
+	 Pdo2aE07z0V6a98dqm/vACB48SCoR6aWcZSR5acDDFV4A99aeAdjoKJDsMMMGtCXDPUiL
+	 ASZkTsS6o+TGrbFqa7ljgeJ7tBw6BiV62PueJp8ObuFjYVsHvllULYULlxpYo2m9CvP9e
+	 V/i9peV5jPAnF69pT4RpnwImA59xUbs/WkpXx1oEjJ8UlrEudWq0CU/07tCblb0ACDA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419567;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7gLN7Hs+vXUeFkgjmzHMUUSHg0dYsnZ/CfQK0NYDajg=;
+	b=rHUesMLHM4256QDZQZQswqEiE6m0FmDF7osZeMI8K5L3JdhK3Kx6b76/8jmxf9zBYktj
+	 SLu0NAWaQUDPsUX42b4puTrl7Ohn9y4gjVdIkQQf5S5eLmDFR35GCr1RirskeBBmycOBU
+	 Zy4T7L3O4rRWlc63qHlZaosKcAUFxsksWqo41um+tRQPgGnDU+c9cqmRDn5uVK44iZfRq
+	 hUTZApwTvR9LtaOSMmbu0q37+UHzG+jp8NPdLmYh5grJYvnBldGUQoBEM7JJjohC2/PDd
+	 g+hRGif4xPpjv25jGd/SldLe3NA7F9aUJ1hs1ZaIv8MzDCQB1j3dim1A6pUxnqzUVDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VrYmZC91;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="H/l3rhT/";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC1E606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:11:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC1E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFD4606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AFD4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=jw1+s+7/
-Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-4cde21f3efcso1061986fac.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:11:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797419513; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LNYqsrUrxkn5os7bVyXj067fp0cuolor1hFCez9VlWLgctfoBZHHX3JxzPpdQ+HuzB
-         gPA3HhnQPn53lIL2zHBUe15egJJ+xhPOTIiMojZNtKnbwcXKrxGDru7FXTVi4nMuOc2g
-         Z5hGYiFA85hei7ZvI3SxxaFFoAzaRyHDtlNP/HiAvLLwpRGOi14vN5tiVs38MT9yPVUI
-         gUUWt6yIqnVaC/syCiZ9OF39ysLQhNkj5UM7B3eLqS0yKdEq06s1o5rO3YEl+d8Dc9jt
-         VI4G+RAW/g7Hkn9RN277Zegwnn6FScoxXaARwRDYUZawHf9YYNz/U9/ihrzoN5DwOdP+
-         CrMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qFoORtY584uKgiJurBUpkqxEGWD9t/t/e3xQlcwBrYU=;
-        fh=mjzSwE2rEugye8qDkgqzqN7SfTKYvrq508hZQtelP5A=;
-        b=ID9qXj4QKcqsro0VKDecrtcGPbBLwx3zk3ueyrEYFRI7bRsmFpGnn55aXTNfCrhJaK
-         jHSyuIAYsjUIymYm9yFkgvNk6haYqdFCMrjqMrzudfnRD6vZsiksdAjC3WIZMG4gdDU9
-         fdrncpvaS/goD2b0q1DX0+QJ35p63SInj0UyVtyAj/WjS8QJMEz6O+Wmah2RKDsJ+Png
-         nZVN3zKgcAITbS9jACsOunHJ+fURTQFW8XCqsvvbBkB3SQjgLaCN9SgGMrIX5t1nUgue
-         wJr1aZNIVq2usglD3sqzswZ83yAOR9DQE/w8BdzYll5AcaofbZHZHFxUHT1ZdvBIvi91
-         /EDQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VrYmZC91;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H/l3rhT/
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BOv3425349
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:12:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	7gLN7Hs+vXUeFkgjmzHMUUSHg0dYsnZ/CfQK0NYDajg=; b=VrYmZC91pamSz7r+
+	dOMIcxaz5zRjPUznx0z2SXuu37/kAU1/8P4/DMZDFOyzBMpadtGPkLrpNM3BTkv3
+	RlvVL+WDpnA3w8r4gvZkqoDxqI8rBTiGDfneLwrZ2QzY4gb2ElpboGdTNGGH6Inv
+	netFkUk1nYThK3JbyJpabFmJ5sveD/yU/U31o4j7tgHwYYONnoQkKEQ4ypOGt9W8
+	MKw414ggoIi7UVimk9VyNUkjtaQlZqCSiMoK7fewZUbgpHW7emfGX4bSwrw677bF
+	0JQRFxUlqhJJaBPMQ5kI4SRiYVimx6f42acfghkLE2Obl53w7p7FcgC1wdfthcui
+	d7PsGQ==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkmw1sgrw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:12:45 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55ece5baa1eso2518161cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:12:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797419513; x=1798024313; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qFoORtY584uKgiJurBUpkqxEGWD9t/t/e3xQlcwBrYU=;
-        b=jw1+s+7/AHkcHraGRglWY6o4x1NARRmF3UKPvYsG8G4i2Ntxa8I3kpff0wUm7REIuc
-         rVoCdyYP1qykXcYZv3Xv6WGajViObvvBrR6YIkvpVwkr8FGGR0GipwUAkbbnSQ9KPp/4
-         agrN2ouRJCemhxtcTRCQIk3y7tSDnLIgfB1YhZodKfhvIjAa3wNuxVyfDLBuPTsoF4LW
-         vSMzuD4tGHuvOLQdqHGAqpC0HnMxe0WRsuBfjWjffxtKpSxIPviKuxrySaS2/GlAR3Nm
-         oxScprcxGONH+I0LTVSLB3BWexRi14OtChNMjVTqvK5vL6B9oqkzu1WTrsAKzbOjsWOc
-         Dn2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419513; x=1798024313;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797419563; x=1798024363; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qFoORtY584uKgiJurBUpkqxEGWD9t/t/e3xQlcwBrYU=;
-        b=oZpCdp/3TParwyOJqJlspwQDUYzjaDCVY5pHsv5ViE5VpRrFV9bn2ZyAPe1N2Eaxmx
-         bgSqYx2L0shtFXy8Q8WUpXVLsj2oyfsdVs/CWcC/UubhJgSvOrIiDU5o3IDOkypZ0Ogs
-         JgF+/7lpQzsFNceRiolqqGrMrN2KEXXlqiJxAeqiJAii114ijptFZDGAUeAE91zLApjz
-         471kqwrXfdcibsr73qgmPUsti3Zytjq8Gd/JL0poPJi53KBS7D15EwOQ3JjGP6LmXlrH
-         SRCF984ITPrpKDmK7fI+wT3XCI6k6b1fm86ovx8I57xUkrdSesE0B3TWyQmCS+/cFgtu
-         Ktzg==
-X-Forwarded-Encrypted: i=1; AL+hErEB0iw3T00a2ZmZAn3PlxdUpuwhY/5sTT7z4ctFWifMCmdrkhSTsCsCVIERCNXRvuNevrYtVzbrJL9sq5s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHmuQLf4UzrOBlwTMzHnxOtPzcExXtRKpSdbGnItrVw7kjn0sM
-	nWAojjkrsDvWK+MR5rAdgV/LZ5N6YZ2HBo8Q2EiQwfcubikFIBngIZoiCPTa7JJ4rHsGQrI1YZy
-	8LnzELG0aCoxzEYgRkaON7ffB8nBY52eDbaHQ2S8uNw==
-X-Gm-Gg: AZFdTZef3a1/AGwubDwctDsBhl39IW+pSMWWRJfLEfD6PqwohyBnB5HJjTj+6OMrYG6
-	KgUXiIeWz7kKKwEAG/yOi3wqTIZL/Rz6+tAzTCn7c3h8XRwBMWPYavA8e46RsNW+bYluJ/BRO9r
-	Dg6t2UvmUeuHDeNUC/L+oeCPom1SMHb3m4N934MnP1Rs9aZVW6TZEWutMzgTDOMvbxolv5zkiPn
-	qI/qPvfryXCihQzDAlpKhdMGT4mOoWUZ44dWnmiARNFJutvPexHCrJa/ZPf1toeexUcXGQk1cU4
-	be+wMagZWYU4MIqASwjaoQs77d6XhsKsvhsrc43KnPS8LQzasjxKLsElvZmExe483mu2JVBmoHD
-	VVyL4JT28Vs19CJ06aLq4brP0nu/WPBCtU4RZH3tsBwT5sw1MfPumxbbdXBcyqw3Z
-X-Received: by 2002:a05:6820:a008:b0:6f5:467a:aedb with SMTP id
- 006d021491bc7-71f57554d37mr1582985eaf.6.1797419513447; Wed, 16 Dec 2026
- 03:11:53 -0800 (PST)
+        bh=7gLN7Hs+vXUeFkgjmzHMUUSHg0dYsnZ/CfQK0NYDajg=;
+        b=H/l3rhT/plQfmUQlpsFbdE+GcZjY2aqJcqdsvgoSSC0jqrhmVDH2fj026F/G/oqDRk
+         Kk9Q19fsuIK0jZkKOBfLSu65SOP+gvqFXJIQB7zVVQ2Uk1yAjPHwUU0rfxzT2AMe0VUY
+         tLPm3tBoyKOuTTHluL/3KzAxUpBk/7EVodnD+YXAw6bSVtB3/FIEx33u9MiuEIYd9d/Q
+         KV4QKzOkPx91rMqMn7Nd7IEVycEOZVyu6jHJ4fD/MFg2wJIuaJecXbqz6AvoX0hXrji0
+         SwbmGKBO0PhgdkpcAHAFki58lV1J56CtJwWF6VjJrvF/SNYAwqq6Pjr7nZHaZR2HYNrr
+         HRSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797419563; x=1798024363;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7gLN7Hs+vXUeFkgjmzHMUUSHg0dYsnZ/CfQK0NYDajg=;
+        b=xDj6q3BA9KK7Ug9SA9zWrq3OFGwPsvy+NXv/5u10SiGkA4X7+ak/u02zJINpV2wZY9
+         xZkXNvaE7t0cM0cgHOZXtdUMYBa1LZ6ODUTfmBMt94Cnf+/w5FWqp757All2hr7GDpRM
+         zJ6UdPhwlQHjwaa9d6RFx9r2QwZtSWSojwialYhUQCG4Mz6vch8Nb6XeqzvulXsg6FV0
+         wvhA/h32Kma2hZRyHP7U/BezGCALyCUmunehyPfmZ3Z8HLIKCExcVoo93NW7njN9sRjv
+         E6EPTyACpBw+LP8b/rhCVNy/Kg0Wh5cF/r67JYabPmeLDYVcUrMFzkmZPkQ3fCNHdMhc
+         DVtQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2YfmWmYJp0s34lXDRvy5DYygP7GHD4786t5tGz08PIcflraWiM9T1k7o8Ks3XYmFyA/FEDUyaN+SvNUs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2YTzC2eD2m84TWML06qHiNQYIH9Giuz62yQL5cRgkiaIHihEM
+	BEqZeV2fKP4MS5RiRavY03wI9x6nHh0/gDWGhbl8SiF4XI1rwoD1QP1AMEvXsM2/fECTyQXDPos
+	THuNV1e+L50Z5ms7Q5cTvdWzoyPYokDTYUAdNWwtATtiLchXnQpW71EwRVzZyDvi/iY/Wvr8eDM
+	c=
+X-Gm-Gg: AZFdTZfh/HVCq28Z9PWfP05DNM5AMwZzqI5q/TmtyRpdqgGdxe4hwRujPzVGCwrRSyq
+	6hwyLkCBvfFQsdQfe8K13JWaU6SaeN8Tx7WZtK3HI5ANJ5Ek3wtdQ6uQvFynvt3sfh30skG8hlH
+	C8CE5uLx50xp7ZrclNvFNIPcK8S+TdHKh3AzTpLc2YbTn0T6sZjh4/bzN60BeZFCVlzgGHJECyH
+	KDAJ+dl6+N8x3ePCPIMSbAzfBE+ZmfnJCUQ5+7H5bTlaJhKLHI4cxQUI4t8ZbSAmzeEsz/JkYsF
+	0EL5osfrlPnju2JW35XiYEF3qggJCbwPoBpJ7hz0jSluT8VYqR3KHclPL9KDqtiZEg5BVL4T6/8
+	MT96r1DQoTHvJMsbPvTsIsBixE/fE+eYIoOskn+XGF49tLaZmMoPMPqauUvsk0d0VylNAC4Uq+5
+	1Q8uplCA==
+X-Received: by 2002:a05:622a:8595:b0:538:40e2:ba55 with SMTP id d75a77b69052e-5603dae6231mr44099251cf.0.1797419563466;
+        Wed, 16 Dec 2026 03:12:43 -0800 (PST)
+X-Received: by 2002:a05:622a:8595:b0:538:40e2:ba55 with SMTP id d75a77b69052e-5603dae6231mr44098931cf.0.1797419563042;
+        Wed, 16 Dec 2026 03:12:43 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ece8acsm68790666b.49.2026.12.16.03.12.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:12:42 -0800 (PST)
+Message-ID: <b7c0dd7e-c5b6-4f66-927d-fd7bdeff23fa@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:12:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,204 +117,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207023553.4591-9-cuiyunhui@bytedance.com>
- <20261208034923.62248-1-cuiyunhui@bytedance.com> <20261208090837.37fbdabf@pumpkin>
-In-Reply-To: <20261208090837.37fbdabf@pumpkin>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Wed, 16 Dec 2026 19:11:41 +0800
-X-Gm-Features: Aa3M54qLKpMXhQ9BQ0mzv7mYQJWsrKgvVgJhUuXiNVDxFYvcWX4TP2MCs-otgPs
-Message-ID: <CAEEQ3w=_5+BzuHK94doGyxK_DPgQyPbs2mXK_=eXetzJrAN3Sg@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH] riscv: clean up AMOCAS handling in
- this_cpu cmpxchg
-To: David Laight <david.laight.linux@gmail.com>
-Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
-	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
-	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
-	jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, 
-	thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, 
-	rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, 
-	debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, 
-	menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, 
-	atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, 
-	nathan@kernel.org, nick.desaulniers+lkml@gmail.com, morbo@google.com, 
-	justinstitt@google.com, qingfang.deng@siflower.com.cn, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, bpf@vger.kernel.org, linux-arch@vger.kernel.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/6] arm64: dts: qcom: sm8550-xiaomi-ishtar: Rename the
+ VPH_PWR regulator node
+To: zhongyuan026@gmail.com, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261215-upstream-ishtar-dts-fixes-v2-0-a5883c2ebbc4@gmail.com>
+ <20261215-upstream-ishtar-dts-fixes-v2-5-a5883c2ebbc4@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261215-upstream-ishtar-dts-fixes-v2-5-a5883c2ebbc4@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NCBTYWx0ZWRfX9/Q6kH53FX5f
+ ku8T5U5qPiOHCVfe0Hk3jbfW8MctvjTrcCsNm/xNWIA9vZkVGOZtMdNlyFIbz8qD8ZZkdD7dmZ2
+ FolwiR22qZi85BeRkBmFVJLATzQWAPvE1CSXcSG3/vfEvpOq0I0vL+38fRVq7Skh1+2kEddYWZ1
+ pNtA1KAHXWgk8clyL/m+TBBEzY2v49HW/0ZQoKUztrYwCXJBdJmK+nGxxFAX1+qyDl3E/g3yiTj
+ c31JHbEnk2qMfoUypfxRdHrvvC7Ceba1mAF0i+sRNEogMtYtZoVQkh/ik37wh8AlC9ubiGOgYlQ
+ 1pUKnIVyUMKmK5K54RClJRLkf5gjulPS9R+aPLcuHAL8qU7oDIvmnOLVmHJsLTD/HlcPeVJxfdf
+ 1gI3ujM1X9PcwfWbWKhd5MxU8SZSBRWMB/XRKnO5xfK7CWaYDNyDKxXf+1OAclcO+RsOOfs9+0v
+ ZgHuS804yGC2s5fWg0g==
+X-Proofpoint-ORIG-GUID: PQth59Q-E5VhD1vwRNxn3zoKQl3FaZo5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NCBTYWx0ZWRfX2xnUoqfJbBln
+ S5wtQlBcbIff07nD5D35pKryCiS5EfmbFnM6JiYmRIVs01pcD42cUCnzEiwiW+7yeaKMyiQrr1c
+ +SiumbR/PU4nSKpCILg0ZBVgKD94X3o=
+X-Proofpoint-GUID: PQth59Q-E5VhD1vwRNxn3zoKQl3FaZo5
+X-Authority-Analysis: v=2.4 cv=LpcHWXdc c=1 sm=1 tr=0 ts=6b22722d cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=035T6ktG-qQT827C-iwA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 impostorscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160044
 
-Hi David,
+On 12/15/26 6:16 PM, Zhongyuan Zhang via B4 Relay wrote:
+> From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+> 
+> Fixed regulator nodes are named regulator-*: rename vph-pwr-regulator
+> and move it into place.
+> 
+> Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
+> ---
 
-On Tue, Dec 8, 2026 at 5:08=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Tue,  8 Dec 2026 11:49:23 +0800
-> Yunhui Cui <cuiyunhui@bytedance.com> wrote:
->
-> > The native-width and subword AMOCAS paths duplicate the per-CPU address
-> > handling and operand constraints. This is a cleanup suggested in review=
-,
-> > with no functional change.
-> >
-> > Factor out the shared assembly while preserving the expected-value
-> > input/output constraint and helper interfaces.
-> >
-> > Link: https://sashiko.dev/#/patchset/20261207023553.4591-1-cuiyunhui%40=
-bytedance.com?part=3D8
-> > Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
-> > ---
-> > Please fold this cleanup into [PATCH v13 8/10] "riscv: implement
-> > preemptible this_cpu cmpxchg operations".
-> >
-> >  arch/riscv/include/asm/percpu.h | 51 ++++++++++++++++-----------------
-> >  1 file changed, 24 insertions(+), 27 deletions(-)
-> >
-> > diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/p=
-ercpu.h
-> > index 275abdd1c5a76..1bb2d7e5d992d 100644
-> > --- a/arch/riscv/include/asm/percpu.h
-> > +++ b/arch/riscv/include/asm/percpu.h
-> > @@ -290,30 +290,38 @@ __percpu_xchg_case_##sz(void __percpu *pcp, unsig=
-ned long val)          \
-> >  __PERCPU_8_16_XCHG_CASE(8, .b)
-> >  __PERCPU_8_16_XCHG_CASE(16, .h)
-> >
-> > +#define __PERCPU_AMOCAS(sfx, isa, ret_arg, pcp_arg, new_arg)         \
-> > +do {                                                                 \
-> > +     __PCPU_OP_CONTEXT();                                            \
-> > +                                                                     \
-> > +     asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr,           \
-> > +                                     pcpu_offset)                    \
-> > +             ".option push\n"                                        \
-> > +             ".option arch, +" isa "\n"                              \
-> > +             "amocas" #sfx " %[ret], %[new], 0(%[addr])\n"           \
-> > +             ".option pop\n"                                         \
-> > +             __PCPU_GPRS_END(gprs)                                   \
-> > +             : [gprs] "=3Dm" (__ti->pcpu_gprs),                       =
- \
-> > +               [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),        =
-   \
-> > +               [ret] "+&r" (ret_arg)                                 \
-> > +             : [pcpu_offset] "m" (__ti->pcpu_offset),                \
-> > +               [pcp] "r" (pcp_arg), [new] "r" (new_arg)              \
-> > +             : "memory");                                            \
-> > +} while (0)
-> > +
->
-> Don't believe everything the AI bots suggest :-)
->
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Thanks for the suggestion. The duplication noted by Sashiko is real,
-and you're right that the current helper hides the operand constraints
-from the call sites.
-
-> This adds back hidden arguments.
-> Something like:
-> #define AMOCAS(sfx, ...) \
->         ".option push\n"        \
->         ".option arch +zacas +zabha\n"  \
->         "amocas" #sfx ", " #__VA_ARGS__ "\n"    \
->         ".option pop\n"
-> with the define below then having:
->         AMOCAS(sfx, %[ret], %[new], 0(%[addr]))
-> would factor out most of the repeated mess.
->
-> Although for grepability passing amocas_sfx through instead of
-> pasting on the suffix wouldn't do any harm.
-> In which case the name of the define could be more generic.
->
-
-The helper is used only internally, defines its own context and
-temporary variables, and takes explicit data arguments. Keeping the
-common constraints in one place also keeps the call sites concise.
-Does that sound reasonable to you?
-
-Thanks,
-Yunhui
-
-> The ".option arch" is there to stop the assembler rejecting the opcode.
-> It can't matter if all the possible extensions are always requested
-> provided the same version of the assembler adds them all.
->
-> David
->
-> >  #define __PERCPU_CMPXCHG_CASE(sz, sfx)                                =
-       \
-> >  static __always_inline unsigned long                                 \
-> >  __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,    \
-> >                          unsigned long new)                           \
-> >  {                                                                    \
-> > -     __PCPU_OP_CONTEXT();                                            \
-> >       u##sz ret =3D (u##sz)old;                                        =
- \
-> >                                                                       \
-> >       if (IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&                       \
-> >           IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&                   \
-> >           riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {        \
-> > -             asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcp=
-u_offset)\
-> > -                     ".option push\n"                                \
-> > -                     ".option arch, +zacas\n"                        \
-> > -                     "amocas" #sfx " %[ret], %[new], 0(%[addr])\n"   \
-> > -                     ".option pop\n"                                 \
-> > -                     __PCPU_GPRS_END(gprs)                           \
-> > -                     : [gprs] "=3Dm" (__ti->pcpu_gprs),               =
- \
-> > -                       [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),=
-   \
-> > -                       [ret] "+&r" (ret)                             \
-> > -                     : [pcpu_offset] "m" (__ti->pcpu_offset),        \
-> > -                       [pcp] "r" (pcp), [new] "r" ((u##sz)new)       \
-> > -                     : "memory");                                    \
-> > +             __PERCPU_AMOCAS(sfx, "zacas", ret, pcp, (u##sz)new);    \
-> >       } else {                                                        \
-> > +             __PCPU_OP_CONTEXT();                                    \
-> >               const long cmp =3D (long)(s##sz)(u##sz)old;              =
- \
-> >               unsigned long rc;                                       \
-> >                                                                       \
-> > @@ -357,20 +365,8 @@ __percpu_cmpxchg_case_##sz(void __percpu *pcp, uns=
-igned long old,        \
-> >           IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&                   \
-> >           riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA) &&        \
-> >           riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {        \
-> > -             __PCPU_OP_CONTEXT();                                    \
-> > -                                                                     \
-> > -             asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcp=
-u_offset)\
-> > -                     ".option push\n"                                \
-> > -                     ".option arch, +zacas, +zabha\n"                \
-> > -                     "amocas" #sfx " %[ret], %[new], 0(%[addr])\n"   \
-> > -                     ".option pop\n"                                 \
-> > -                     __PCPU_GPRS_END(gprs)                           \
-> > -                     : [gprs] "=3Dm" (__ti->pcpu_gprs),               =
- \
-> > -                       [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),=
-   \
-> > -                       [ret] "+&r" (ret)                             \
-> > -                     : [pcpu_offset] "m" (__ti->pcpu_offset),        \
-> > -                       [pcp] "r" (pcp), [new] "r" ((u##sz)new)       \
-> > -                     : "memory");                                    \
-> > +             __PERCPU_AMOCAS(sfx, "zacas, +zabha", ret, pcp,         \
-> > +                             (u##sz)new);                            \
-> >       } else {                                                        \
-> >               __PCPU_8_16_LRSC_CONTEXT(sz, pcp, unsigned long);       \
-> >               const unsigned long old_field =3D                        =
- \
-> > @@ -532,6 +528,7 @@ __percpu_cmpxchg128_case(void __percpu *pcp, u128 o=
-ld, u128 new)
-> >  #undef __PERCPU_8_16_OP_CASE
-> >  #undef __PERCPU_XCHG_AMO_CASE
-> >  #undef __PERCPU_8_16_XCHG_CASE
-> > +#undef __PERCPU_AMOCAS
-> >  #undef __PERCPU_CMPXCHG_CASE
-> >  #undef __PERCPU_8_16_CMPXCHG_CASE
-> >  #undef __PCPU_8_16_LRSC_CONTEXT
-> >
-> > base-commit: 3e9715c757358569d1fadd1231c04667139d0055
->
+Konrad
