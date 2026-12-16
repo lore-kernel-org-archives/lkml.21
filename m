@@ -1,86 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420372;
-	b=Qk+ie7TOcXt0XHjwtc/EJCbMxv+OyOi6zKEQNJrUlnwia8z/gcndeZS/QUuQirsCxdEJ
-	 KwAYjSFQ/DQ/GYgjDnrLgc0EJhOaVWFwKnAoku5NY9LL5e6JY3OoACblwHuPjSCoBKxLU
-	 vzQvJVhyunUDg+ZSE1DkY2csErYFGExAFq8Ms32zIic8ZcoF04/M+MXEmNj9S8be7YpW/
-	 pzT6d5LSZwUPv3wxit4NweAW01DIQ1r5EyW5WFMXoZ3JTzmym+mMOxbyShykSB5W2984g
-	 oiYtGuM/85h/TxeYwJDecbhqvNk1ZHocXqzaHpueLPFx3GI+E0HOwPHPv0Y/jGiPSvg==
+	t=1797420385;
+	b=Feo606XRRqyXxvR1nyOReGQQQMAgFMuYA/fj6t2NGmFXqB9tObpLK4GifDqEu+RH9tlP
+	 uXQvtbv487y8JLqb5vCpO19XlZ8CfBUMWFUsVz8vfaB2IAhSbIPZkyNyDJKxMp5YzhLis
+	 lltwHG/fHQEpUnChRiPfhfaf0rLtG40mT3uFtxWyh1spEUWzSxijaSWUzUaILKApYSHrk
+	 XyV7HA+PZCphxf7nkFOdH47Vgh8QiV4QnIF7RI7YXYC4TcVGrOImboI9DCEbWjY9kDuxj
+	 W3emxLRSi4al86ySO99aJr1DONeUJvfer5ooR2oLdmbseKsuv6fm9iW/yMDWMPI1wqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420372;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
-	b=C3arLzQAzBXkv3Le9X8Id0CpUrZ5blx6y6J7FzZB6PsAZVLJXc4XH3q8TA/RpFqfqI2M
-	 s3pogLuta3KrwRl6BpghJfW5p0IyUhUf9WProfXPlcokmR+ueo96V/a3cuBXG3dGd6hFe
-	 m1K0p2ZgfA8uT5kCgQuXYxYrG7PyjgAlGB1ciwaBSdixqdmlHe+5WMjsnOYjRfiLQBiQL
-	 hPk260pPwhjtbvGcYsUE0wUdNXdxNc12DPQhWHGiFBOtsmLXbbLge8fGzdw6RP3gEwG4U
-	 CTPTSdTE2O+8jFhF6+bLplFJfSL4AfVQ+VfD4lmCfEjZZ8pqbVyHc/aHKACfd+zC4Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420385;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=bfxpo4O6AVFJSaNYxz/+Fzy7fe+jCJHyJevHk4P0A0Q=;
+	b=Nmbj7vvwEI+Sm15eAm+y6Qc/uikPdjZSpx1EzWyo2D+8tHbyuuCog14TnFcvLexUPjnt
+	 6dHIb1v8tW51SY02jQ+f0G/Fe+ZDSuQAvTWaQDNvEvk1VEY3Y+VbB40hxum2Few2D9H/2
+	 hw4JNUBzUW4vQ5vkQRBDl2TCDQCEGue9cKFaG7oh36nWJBm00tdPGw7d2SfBwNErxuIkS
+	 d22+qEvlIw5YknYWUIIwki+GGLyo5e/4AteSGCw3KAvC0/Dzcp/vFonba8NS/Fs94owaV
+	 QodshDPGuRk09VMtRDJ5iN/Hd1kk2ptzubVd5n5Fk1EPBjb8e2blXkhGN2wWGkmGIPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OTF3YbSr;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Mf/2Vyno";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="KMWfZ/v5";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50ABE606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50ABE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1837A606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:26:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1837A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OTF3YbSr
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so11118965e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:26:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Mf/2Vyno;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KMWfZ/v5
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8B9Rd3805332
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:26:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	bfxpo4O6AVFJSaNYxz/+Fzy7fe+jCJHyJevHk4P0A0Q=; b=Mf/2VynolSQDF6gE
+	zkMxwLIwOptMQfcfV3UMKAg5QtpeEiBoBze/Zryj5++A4VM0yxnqIxfu+LGGtMEO
+	QYTByRynwhRJZ+BuCCNekxka8ZEYoa8t+iaGWXcFeRvOyqLNm4Vs1PzP8zw+jmDX
+	RvJPs2RaT8qgPyVezgPTEty1spyscCHdFugN5b3IcbLxZRJjzUhrd8MK9SkVU17A
+	DdMY+MEHD9V1YdMJie/D6oiOArudBQjM5WALoHtU6qQXZS/yzDNUkS19PlpGEjQJ
+	H2vb4J8xNoEvHPV1tWO2GAwrQfVwcMJvi0gBl9PrDnvZCz2RDLq7+JGhDxIvecjR
+	X6yc8g==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs2cxd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:26:23 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55ea8072fc6so1353011cf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:26:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797420371; x=1798025171; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
-        b=OTF3YbSrRyklI0gQKoWk9yvEq5ItPuVM0JTBpGQxchUqIQYKnhYZz/qNxGfRCQibN3
-         Cei4CyrWMDukbnrFrFBwexRF82F+dujUyF5CigjYDvCuIYG+PL+A1NmiVYdIsIYkpIvU
-         ePeTcCPaKqxB0TVoUHeyDez7HZytsX3bSkN/iNY/Niy44ai2igtAy6UMKbFcPZAocuvS
-         Mljzz+jI4AP7k3meyglFgrz+Kr4S9mv93phpxTG8AXUxlUi+ev0igNlHRpHCpC2tKaB2
-         Ib0yuNbjjtYWZFURbPAkJJwT+2R9GdQSZXBi53S+2CE+1ZGmWEWk6LaEhDaaAMbSPGsJ
-         zTLA==
+        d=oss.qualcomm.com; s=google; t=1797420383; x=1798025183; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bfxpo4O6AVFJSaNYxz/+Fzy7fe+jCJHyJevHk4P0A0Q=;
+        b=KMWfZ/v5Zf5PvTeKlPV83PlX70IzeUApR/LUuilMHrWC5aDiuTC4H8OEzsJqGqX3SZ
+         JRopoMNWGEjB2u1pkUtVnGyvNmSUFgfZP0vwOfauu0MDiaGulCmh8QDCUPQ0hs3yHgGS
+         PHR3E8jnGcn3/hDNw01wVdit+L3A6Qy747NiJYXg7AHOe9X4WEyhuJObthj3fkSHO9Un
+         oqOu+fkqU8pyhhMK+jLE5UOjLcw51HpPxgDc62Mt5hy2Uf9ZDMwf1+qxr94CimGZmmOe
+         q0SCBENd9RUWx+8hTAnVWj2stW24W61rDFHfbabMDY0l7221jajhJvVj07mQ7R69sV/7
+         JqhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420371; x=1798025171;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797420383; x=1798025183;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
-        b=IqYIO9rJ4tXfFqeFzosylGdVVXyeFIsbFA/RdL3no+jFAKfkm4WJLgCpMKbm2Ctr8u
-         4u4ptHxbbeWpiYeKjls9jxtKV0l5XWSMHPEqx29n8SdboIQftTwTVZANYzA4pOFvS0GS
-         yyYk030Pac66MNqGBmLCpBpsNfvI2m972tyIahQFrBwK6c4T+fsJLpz+5AHt+brJJlYk
-         CyCweYEZwfx36qdyuJslDqEVdKxXPCznp/N/VZG0wRTw4er8G4p9ecJVPN9KZK6gDjId
-         uiCmSfPSNVuo/ZvI8T5tgedojc913UFXTa+Xu5s92wyuiPt2IK+tx6bjsZDdYces295d
-         rbcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMINbAB9C9sT3YGYXKVSU7YT13jkK5GnLomy0wJ4ymQ4NsabLj/3TRoSB4wVjR/yMyRo4M20Ctmbcj8uw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIgnaJxc79Xk73LkNz0FYlfAUZr7parYuJ76gkzgzTh+5dko9f
-	zAPbM8K7IEAomTfSWGbr7PhJhIUEVlT9gg77nEAQ8Y9XSa2XuekAiP+JUeOuyP0xdLw=
-X-Gm-Gg: AZFdTZdK2/LDb3tkTfVimzJLSnhp5yhlW7XNRXZ6ND8n6DKhDUVvUrYM+zlqnrkgCDs
-	HyhHxeW6P2q6RrjUXHO1/IvhvO1Or3DzRWqoSrHcG98mB7laSheYjCK7Ph694DXf7sGb71hyoUF
-	Q2eO6G8522w9GMXMtJeaFEwsB0Ww7FGut8EgUCAVbe6UyExBD4NoZiRPh8CTpnmE2feaijnVbQU
-	QulM+vkK95AzREYvmpgirDDFdw4g2hiZo672amBPRBF5OAtlmcCoxdF1iQ1E7gmu72pStGizhSM
-	LYkvmIcgAepPonykc42L0CVk4lWJ4WhclOFqhbdGC1/ptK0dnB1w0Ndtxhgy35kaMxOA3E3XW83
-	CCB8PtfCUJ1U8tqygRjY51bDecuhNgSaBX9mTo3JgNP46ATQo2OJQXFpWES222ibjKPykHZLua5
-	2oEnqNZ/jDAKEqjMbW4W9dKRaMmRayvgvvJG9FUzfRq6P4rllRbQ1a9cbPcs23Y/N93HlgSBI/p
-	3YY95OV86mnYMTV1FmTqMhc4uu6sedFL8nL5RK/q/hm82sa8GHUIimYAsPqdSOlVhOUM3w2yqh9
-	qnKRRv+1s9RUGIGxT5u0fFpOSBBl67WzM2lnwnC83H6VUsGIFhVJgYI=
-X-Received: by 2002:a05:600c:8b11:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bd936b2593mr39756865e9.23.1797420368667;
-        Wed, 16 Dec 2026 03:26:08 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm4995740f8f.33.2026.12.16.03.26.07
+        bh=bfxpo4O6AVFJSaNYxz/+Fzy7fe+jCJHyJevHk4P0A0Q=;
+        b=t8Xo4InEmeeMCvIXEm1Vvm2XwPpuzWuXhIusJf5X9AS0mkNu+WgwTCZvZKLQZ5lsKN
+         JseQOug5O1WcSQ2WfLpOvcr25jnYhXwqQ/1dPeo7AEr/sJvYsstKvG9Ak3vPZrR+4Xuj
+         ByTFM4lEd9qLAjvEHU7lRQyMauVwdrxyIU+eUL7cmzu3ErDE+H1LHZu2lv9EkEQliuj8
+         vmI6NTBOiTqjJ2EiZCExTEYW0qAmodkVivLVWjjHhkxxInEqgtpfXQ1gpg0A8r5kKGPJ
+         htYfg0HivnHIOCwUKKuJW3BO/ze2Cu4fAMJcoZnIPQdomT0t1daw3IdLb8gKb3aVoS23
+         5pMg==
+X-Forwarded-Encrypted: i=1; AL+hErFKu+GQCUfNG4AVkTeMOgvWolP8ij3U81fLosRqjNviKfvUwoNtEln2yYzv4+/TxLoaBvyRNaZbcXjpQcE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4xaS4vu83I8ZYs05wNzs4Ryg5Zj3ox8SA30XWhXTPhfMbe/Z1
+	4hwv70qEKAaGkRN6JYjPNOMlOX0+RRNRJmNDtrps+uafU1jO0whokGjoD+Bs6ylTeckCvfsCWGE
+	9t6e2HbRG+XZhvKWUHRYCFZVgRaAzYxEOnaAyXTMCV92HZUDqljLoQR31ZRYCMQBsI90=
+X-Gm-Gg: AZFdTZcU3egakBqraNTRmBrOFMs+Fb4q3g93+HrsL6yfrrJXi1Vdv2KzItAObepAjus
+	GaZLd5ABkHXvLSgstKKl3BCi7KMzHVFUHgejd+Q/obcEcZp8Y5b/ZHEO4dXpjJg8xyJWYg+WMCw
+	tVeFZJVOkoC+xOKV+aSLOKY2YGLcaZ/NBJjwoM0HG0B4enP8TbWNXmaDV4Q1b4Cxhfo2JNSXzPp
+	Zj2dRbcVMw5Gj9qIYhKvj95DR4FAcBXnWcneIVhDXEeCmWr5tvLpaSuMZr6KDHKSwCk1RbmJXUA
+	bz25SzbQWH2nQr6Khwv+/X7XWuqZxNR2nNBox7/XRR26LziFonpG8RCWjZR46our/9qg1CRnzKt
+	wzSGr7EnnHvpLxLgmaG2GagjgoY4nYnxM08jGOhrrFigYEudqGUBzM6JuuWdFhmRXtag/pmhIoM
+	SZiW9dUA==
+X-Received: by 2002:ac8:140f:0:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-5603dda30dfmr40102181cf.3.1797420383280;
+        Wed, 16 Dec 2026 03:26:23 -0800 (PST)
+X-Received: by 2002:ac8:140f:0:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-5603dda30dfmr40101741cf.3.1797420382764;
+        Wed, 16 Dec 2026 03:26:22 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ed40aesm68258966b.65.2026.12.16.03.26.19
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:26:08 -0800 (PST)
-Message-ID: <1abe0e70-e690-4d63-862c-dfeccaa4d009@linaro.org>
-Date: Wed, 16 Dec 2026 11:26:07 +0000
+        Wed, 16 Dec 2026 03:26:20 -0800 (PST)
+Message-ID: <38d22867-839e-4f51-969b-9a208d0dcc63@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:26:18 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,123 +117,99 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
-From: James Clark <james.clark@linaro.org>
-To: Namhyung Kim <namhyung@kernel.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- Leo Yan <leo.yan@arm.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- coresight@lists.linaro.org
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
- <ayHHX0tHyEpvAlb7@google.com>
- <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
- <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
+Subject: Re: [PATCH 06/12] iommu: qcom_iommu: support non-TZ-managed instances
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Luca Weiss
+ <luca.weiss@fairphone.com>, linux-arm-msm@vger.kernel.org,
+        iommu@lists.linux.dev, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com>
+ <20260809-msm8974-iommu-upstream-v1-6-87f5cd492560@oss.qualcomm.com>
+ <08bc7c0c-4e15-4e76-8ed0-34dbee36a6ce@oss.qualcomm.com>
+ <a2fy6smhao73nr4od6wo443622ym5exlj6qp4nb6wdfzgx7nkb@35a3nyftkhur>
+ <zxkhd3uytuswubndlqs6racplzss42ri22schi43moeyhi5y74@mlgaoepn54sl>
 Content-Language: en-US
-In-Reply-To: <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <zxkhd3uytuswubndlqs6racplzss42ri22schi43moeyhi5y74@mlgaoepn54sl>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b22755f cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=SXPox4hB-qmAgDONS-MA:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-ORIG-GUID: _9K0r8mqv3kNW6SsrLtnuAb5Lt_q2em1
+X-Proofpoint-GUID: _9K0r8mqv3kNW6SsrLtnuAb5Lt_q2em1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfXxEI+ypD87PaL
+ UVGhpnwX0OSiyP4jBiUpdGzu7P3K0z4qsSOHAhJs58F4WFMxab6ijpaPrSE4J014ak1AXlwpo9j
+ IQ2ZfD5vY/XdFwgbS9ADe25PRbu1hj4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX/aLz4fi0+L8J
+ e+baPhffMr22CpgRVukfTsVVZ4z8ZMq42dh8yX2suGwk222BYH27AC9ihux0Irl/7R3noW0ootf
+ G1zWOsYTu/nKTyaqiUmnIM/r9J7vwqy/+Yd/GzLRPXxxBE1HhpCbdP3fj6sZBs8Twk+fYkNaNpM
+ agJrSRjKZ9UuTlYkjCgwxrK9K1VXyJ2y3lAEI/VFoS1WmrEv+cXHlKt9X8Aj2cbQKcMp7NUXpqi
+ kiSPjDxmdR9LL+QtEAomVi2QzhvQ3ybOqp/+u07tHkKm6KxRvBxPDOdaz4920Wp1KJA4i+eYpqR
+ Rza7kcyhdkTipQ38c/1D7r2MYw45+a/Ithw8SxlpknRy4Pkg2VRnb97k7Mqc34Lkc437jF9caBv
+ snXtWpSIrNL/cU3HfrsbermkM4GzFv28zHXLzBr8xzpX24+AhGQaLW8CgZ7XWUfiPw/ngH692pl
+ tTlQClJn36A9SCJX0EQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160045
 
-
-
-On 16/12/2026 10:33, James Clark wrote:
-> 
-> 
-> On 16/12/2026 10:18, James Clark wrote:
->>
->>
->> On 15/12/2026 23:03, Namhyung Kim wrote:
->>> On Mon, Dec 14, 2026 at 03:01:33PM +0000, James Clark wrote:
->>>> The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
->>>> re-orders timestamps to come before context packets. This is needed in
->>>> Perf because the context must be processed after the Perf events for
->>>> that process.
+On 12/16/26 12:24 PM, Dmitry Baryshkov wrote:
+> On Tue, Sep 08, 2026 at 04:27:52PM +0300, Dmitry Baryshkov wrote:
+>> On Mon, Aug 17, 2026 at 01:40:43PM +0200, Konrad Dybcio wrote:
+>>> On 8/9/26 10:15 PM, Dmitry Baryshkov wrote:
+>>>> The GPU on MSM8974 has never been usable upstream because its IOMMU
+>>>> cannot be driven: unlike the MSM8916-style instances this driver
+>>>> supports, where the secure world owns the SMMU global register space
+>>>> and the OS programs just the context banks after a restore_sec_cfg SCM
+>>>> call, the MSM8974 GPU IOMMU is not managed by TZ at all. Nobody sets
+>>>> up its stream mapping, so attaching a domain leaves every transaction
+>>>> unmatched and the GPU faults on its first memory access. Verified on
+>>>> the APQ8074 dragonboard: restore_sec_cfg is only accepted for the
+>>>> secured instances, while the GPU instance exposes its ID registers to
+>>>> the OS (IDR0 0x78034404 / IDR1 0x10000003).
 >>>>
->>>> There is also the new API to clear the program image cache which we 
->>>> will
->>>> use in a later commit.
+>>>> Add a non-secure programming mode, derived from the downstream
+>>>> msm_iommu-v1.c driver. When qcom,iommu-secure-id is absent, reset and
+>>>> program the global space at runtime resume instead of calling into TZ:
+>>>> clear sACR/sCR2 and the global fault state, invalidate the TLB and all
+>>>> SMRs, install the per-instance stream mapping (SMR/S2CR/CBAR, with the
+>>>> downstream MEMATTR/NSCFG/VMID/IRPTNDX values) and enable the SMMU with
+>>>> fault reporting enabled and stalling disabled (sCR0.STALLD, matching
+>>>> the downstream terminate model). The stream ID map is per-instance
+>>>> configuration data since it is not discoverable from the hardware; the
+>>>> SMR index allocation keeps ASID == context bank index, which this
+>>>> hardware requires (downstream msm-3.10 commit 4d92ea10aac3 ("iommu:
+>>>> msm: Use CB index as ASID")). Also set CB_ACTLR to redirect cacheable
+>>>> requests to the L2 slave port, as the downstream driver does for every
+>>>> context on this IP generation - on MSM8916 TZ owns CB_ACTLR, so the
+>>>> driver never needed to touch it before.
 >>>
->>> It seems opencsd 1.9.0 was released this month.  Isn't it a too tight
->>> requirement?  Many users may lose the support with this change.  Are you
->>> really ok with that?
->>>
->>> Thanks,
->>> Namhyung
->>>
+>>> At this point, would it make more sense to retrofit this atop
+>>> arm-smmu-qcom.c given all of the differences vs 8916?
 >>
->> I think no distro is compiling with OpenCSD, people are only making 
->> their own builds of Perf, so they should be able to pull and build the 
->> new version pretty easily. If it was in distros, I agree we'd have to 
->> wait for the OpenCSD package to be updated there first. Unless there 
->> is one distro or Perf release that I'm not aware of doing it?
->>
->> We did discuss a fallback for old versions, but after the refactor it 
->> would basically be broken. The only way to fix it would be to have 
->> both refactored and old versions of the decoder in Perf at the same time.
->>
->> It might be an annoyance but this is a one off big change, and it's 
->> worth the temporary pain IMO.
->>
+>> I'll take a look.
 > 
-> Sorry Debian does link with it. We might have to add a fallback.
-> 
+> I gave it a try. The GPU SMMU works with the arm-smmu driver. The only
+> concern is the VFE IOMMU, which can be either OS-managed or TZ-managed
+> depending on the firmware. But, I guess, if we ever get to that point,
+> we can let the board select the "hardware" compat string.
 
-So the fallback is not as bad as I thought. With the old version of 
-OpenCSD, it only mis-decodes the first few ranges before a timestamp, 
-and after that it corrects. That's the same as the old behavior that 
-we're fixing so it's no worse. I'll remove the version bump, put some 
-#ifdefs around the new features and add a warning that a newer OpenCSD 
-will give better results.
+Can you share some more details on the "either" point? Does that
+depends on the SoC? Or maybe on revision?
 
-Thanks for bringing this up.
-
->>>>
->>>> Signed-off-by: James Clark <james.clark@linaro.org>
->>>> ---
->>>>   tools/build/feature/test-libopencsd.c | 4 ++--
->>>>   tools/perf/Makefile.config            | 2 +-
->>>>   2 files changed, 3 insertions(+), 3 deletions(-)
->>>>
->>>> diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/ 
->>>> feature/test-libopencsd.c
->>>> index 4cfcef9da3e4..cf4f086960f3 100644
->>>> --- a/tools/build/feature/test-libopencsd.c
->>>> +++ b/tools/build/feature/test-libopencsd.c
->>>> @@ -4,9 +4,9 @@
->>>>   /*
->>>>    * Check OpenCSD library version is sufficient to provide required 
->>>> features
->>>>    */
->>>> -#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
->>>> +#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
->>>>   #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
->>>> -#error "OpenCSD >= 1.2.1 is required"
->>>> +#error "OpenCSD >= 1.9.0 is required"
->>>>   #endif
->>>>   int main(void)
->>>> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
->>>> index 576afb8ebfb6..45f6d54197b5 100644
->>>> --- a/tools/perf/Makefile.config
->>>> +++ b/tools/perf/Makefile.config
->>>> @@ -534,7 +534,7 @@ ifdef CORESIGHT
->>>>         endif
->>>>       endif
->>>>     else
->>>> -    $(error Error: No libopencsd library found or the version is 
->>>> not up-to-date. Please install recent libopencsd to build with 
->>>> CORESIGHT=1)
->>>> +    $(error Error: No libopencsd library found or the version is 
->>>> not up-to-date. Please install libopencsd >= 1.9.0 to build with 
->>>> CORESIGHT=1)
->>>>     endif
->>>>   endif
->>>>
->>>> -- 
->>>> 2.43.0
->>>>
->>
-> 
-
+Konrad
