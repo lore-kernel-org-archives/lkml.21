@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390411;
-	b=2SR7A+gmpUZvs/Idw04iUDJU9KtkTmXTNliACFdS62gkhOJD2t5U1VjsGCVuOjipuehv
-	 wMaRG1lfgy+2B8Vyw+6MipwM3fvLfBLux45vJHieBsjYytYFGYFXngaGvQOwxKUZjGjUC
-	 J9c+Iit/nXXiSYyr3+WwZlAv9e+YTNIeb7nljQk2+gzjZwbfS4C9tSNJcnSMUdYjAHndB
-	 1dZJr6o2XxCjopPkXQkiO04OYn7B3KIMIQlLTR9bbXNWJvZDeA7QR2T+VGhcpSdgP3ETi
-	 PY1HoCbyqxc8GXPBZ37pCsuc1YMXfhN4VOzo6Z3cgVc+dOG5Yz+P1veQ3a7ID/RY72A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390411;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=i/S/J3qYWShpbqG3erq5Z/Y5Z2S56rf7Bc+bDzupHGc=;
-	b=xrbGpEe1vJ/4MTPyTHaQN8d1CFWXjRA+OYjCrLBUfqeP60o7L/FReyuSSC6Yu3afgnBl
-	 MlNi/pPJEvgdOTjBiIrgHtQ2zxpma0XuzPt6gqS4IdM8YE1G/S3JDPzPR8rzC/uUpNfZN
-	 wyPnWxv41fCxst+pW9t74aNfG60wSYe+exKNuxaFELnsjroS4w9wAkGh5O9hR5Slyj+x/
-	 1kGprsfMLNbCty2QAZGv2hePYH40QFCONQy5py3Fp5+5PfNhg3iviZfgXa5bzXM2SX/LF
-	 69wuaPKKEpKRrsuQnoCPHSp026SFMkftxHHifbXGcqhvF678D0hyjCZfyDH0BY6k/uQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XEPprkzb;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797390510;
+	b=Z9lYW+A/m+rNpvFiAPV9MSrLWyfWpb1lMs66+nPp0lvsIHRdz9mcXvWYeTiZQKN6BWlH
+	 3tOvevt3uSC4YTMZ1DArxnXmMuRor8nR3lW+rnE7B144F93ViLe2uh4hegEBGF9LUQlyo
+	 7A9wCSsWatgxqEGnX0GXwI0pQWmZ77gepLVifOqWIs+VmFtu3/AqI2XZrGkHxc9CAqVub
+	 f1nIiPyKM5Xt4R07mVFvuFi05gS28jmJ21TGuwpg30+XHZiFkVAf3xyli/v34xY4KyLcz
+	 y5NLkKqxL2jrDzEWuKDvRZaNbtpCCd3H/MV9y6t7bthcgxg9L9N83by0cgJwnWSgUkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390510;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JP85p51PvJNWlYT+AAnfd6TFcmbBnHEHIrrtQgQdHzw=;
+	b=0QBfux/zZLBwQy8A5mY7ArQjs64V5Pk6Iph1+9z9ziQEXOMOJi3ghm2FuGozb1KgOHsK
+	 4gKiXSXL8cTb43mIgZCX/Y6QMy3r20GXgmx/HUKEHJh2ly45po1UQBlcEf6WazqyIfbqm
+	 nra5t5w8kIEiBUwwMQvSOP5tSWhorrAhZ6Zbr5p0PZf1QfcOHVrNVvajNCs5pDQscEcBk
+	 PY6mOrvjHvFMu6kZEZPoaAQr/Nj7Op7KQnuZznM6jRfhEFu9Lj2lAUil3DMi0oQ05RguV
+	 B/3OHzVxXEAs1lrMC7X7ew1olDaplHuUWX8CGX0coU35qCFN84ktQUlMWExq6Ff6ReQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEMKuJ3z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B746606A338;
+	Wed, 16 Dec 2026 03:08:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEMKuJ3z
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797390510;
+	b=Rl3vABbkx22NvCIu7bOgSMYS5q8FKyvlxhbBFYHzA4soEivPqEB8WjvmaT0EPpXrDKor
+	 025LmX+uoIOraA49wat7CyVzs0ZnQqF2YATZ8zpblSjQdVe8bzXzBsMgLzJ8IQVCWCIqf
+	 8331DmRjw+wnWnFPVjl58VhzlGuuFe4PMOshFvmVkSTGt2oOjk4hEzZ/2X8c/HqcyPWW1
+	 wLQ0p0KrITktWTkPRJlXWKrox7rUM/GcoWqtaAOta3bpRtUP1NjrYdi+x0NkIEkdUeWsL
+	 rt9mi22npGJbX70Kfq4qUqCDKlq5rX1QPGhe0EtQuu5KM7ChHkzMUkqAqen6NDKLo/A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797390510;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JP85p51PvJNWlYT+AAnfd6TFcmbBnHEHIrrtQgQdHzw=;
+	b=BOHTH/f6HIV+OqTbPvWbLsNrebTjWYlQiSScJJk9dyEgAGVBI7BFPVfLpcZz9flQrVoY
+	 YBsFKqGdyRTqlHRaCbeB5nycFeFtoYjiJFfmuYX8mOJxyN6rD3XHxJfbDhOlvpT8+R6pp
+	 7qJllMKSGXWuVOIDoJfXgcs81SPJy4ojam5JywkPPtky9RhImAlZGsND0QgjaRD5PA6JU
+	 eBTBQPBiu07YqPdfPjamtzQcfUlND06jcv6CXs+ViIG52K6d9+Lhc1UXkiwR64uUPqZ2y
+	 jjLtnkVUSYrBMmaNHqK6gOh17G9BlRY50bNaKQ38pNCM+ytYQ59wtATYAXfoEaftgPg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345CB606A31F;
-	Wed, 16 Dec 2026 03:06:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 345CB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XEPprkzb
-X-UUID: b845f32ef8fd11f1a7aecdb2598be72c-20261216
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=i/S/J3qYWShpbqG3erq5Z/Y5Z2S56rf7Bc+bDzupHGc=;
-	b=XEPprkzbuI/ibb24a60MuchOMuBOyj/7c2lBWX1YJ4TE1tiRnqmnYzhKGBaWJ5cnKRbdPGHf5/yhw99URSRsiQNA5gU3Zp40bFuYqJeqXFUmNYKc0cKMeyPLopG6FjVF094oHuwC80LfDtuG8LPGMtaePlJljr+PD5c8bn7Rpaw=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:c6697fc8-2b17-42da-b125-ab76749aa1cd,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:b4c621c2-a826-4f83-9c29-dd5db6d19faf,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: b845f32ef8fd11f1a7aecdb2598be72c-20261216
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
-	(envelope-from <chris.lu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 15765282; Wed, 16 Dec 2026 11:06:42 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 11:06:41 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 11:06:41 +0800
-From: Chris Lu <chris.lu@mediatek.com>
-To: Marcel Holtmann <marcel@holtmann.org>, Johan Hedberg
-	<johan.hedberg@gmail.com>, Luiz Von Dentz <luiz.dentz@gmail.com>
-CC: Sean Wang <sean.wang@mediatek.com>, Will Lee <will-cy.Lee@mediatek.com>,
-	SS Wu <ss.wu@mediatek.com>, linux-bluetooth
-	<linux-bluetooth@vger.kernel.org>, linux-kernel
-	<linux-kernel@vger.kernel.org>, linux-mediatek
-	<linux-mediatek@lists.infradead.org>, Chris Lu <chris.lu@mediatek.com>
-Subject: [PATCH 2/2] Bluetooth: btmtk: Download firmware sections over the USB bulk endpoint
-Date: Wed, 16 Dec 2026 11:06:38 +0800
-Message-ID: <20261216030639.984885-2-chris.lu@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261216030639.984885-1-chris.lu@mediatek.com>
-References: <20261216030639.984885-1-chris.lu@mediatek.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B0AEC1F01571;
+	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797390510;
+	bh=JP85p51PvJNWlYT+AAnfd6TFcmbBnHEHIrrtQgQdHzw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=gEMKuJ3z5YyU1+gvpZ+1TNVGryXQyS3ophOFhgINWXsFy06k6W39CaLGCs1St3eKa
+	 OAhl/B3ljDBskimAQNxsdxrRVb9BOC6Tv+Gs4lmc8DLfIuaEjglJzFdUa1cQAaVYwV
+	 BVVI941KBXWW1x1vPf5E8sjB71aaNPeItU3pTO8y3XiW2djHHC2Zw7Hf3xkdLNPf61
+	 FuQxnStEWQtRV9oRazJnVC1QOnJheekSaCP19vYh81kgQKq7ysRqgqLke7KQqq31JF
+	 012Uvy1BY0KHtkg5i1Tq/xBOqsCSVBDJzFtyAbb2M7gdvshWCrEieGxx/HKKufJVYR
+	 Yh6gMq7cZYjWQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3EDF85447C;
+	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Wed, 16 Dec 2026 03:07:24 +0000
+Subject: [PATCH RESEND net v10 04/10] can: dev: add
+ close_candev_cancel_restart_sync()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,446 +83,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-rockchip-canfd-restart-close-v10-4-5343c16241a2@qq.com>
+References: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
+In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de, 
+ Vincent Mailhol <mailhol@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Wolfgang Grandegger <wg@grandegger.com>
+Cc: linux-can@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=2569;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=KTn4wx1M/pj3xhNFQFQMT1bXizjEFNiTL9sDBRUUGyU=;
+ b=g0xH35SIkKelLd5KCDBlMIqi1snyYPUtXpgF5FoWAC1Dfa0+5zV85TehPvVm1juobP4uX35U4
+ XwO36s7D0CDBv/h3GEi7BdOBJKp6aiODzzA+KymjAAFp3MEMYiFgwHW
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
+Content-Transfer-Encoding: 7bit
 
-The ROM patch is sent as WMT vendor commands carrying at most 250 bytes
-each, which makes the download slow.
+From: Cunhao Lu <1579567540@qq.com>
 
-When the patch header marks a section as bulk mode, send its payload over
-the bulk OUT endpoint through a new bulk_out callback that btusb passes
-to btmtk_setup_firmware_79xx(), and close it with the usual WMT END
-command. The controller needs 20 ms after the opening WMT command before
-it can take the bulk download, so wait that long first. As the payload is
-not acknowledged, wait for the controller to report the transfer done and
-then for a per-device time, both kept in a table. Other sections, devices
-and transports (btmtksdio) keep using WMT.
+Drivers may need to wait for bus-off recovery before tearing down the
+IRQ and hardware resources used by their restart callback. Calling
+close_candev() at that point also flushes echo skbs, which belongs after
+the driver has quiesced the users of those buffers.
 
-A failed bulk download is handled like a failed WMT one: the controller is
-reset and set up again. The reset re-probes the device, so
-BTMTK_FIRMWARE_DL_RETRY does not carry over and its retry limit applies
-per probe, as it already does for WMT.
+Extract the synchronous cancellation from close_candev() into
+close_candev_cancel_restart_sync(). Drivers can then cancel restart
+work early and call close_candev() after stopping its producers. The
+final close still cancels restart work before flushing echo skbs.
 
-Tested on USB 0x7961 (MT7921/MT7920), MT7922, MT7925 and MT7935 with 20
-replugs each; the controller powered on and an hci device was registered
-every time. The device setup time is reduced, as seen on MT7922:
+Cc: stable@vger.kernel.org # prerequisite for the Rockchip restart/close fix
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
 
-  without bulk download:
-  [ 5332.412645] Bluetooth: hci0: Device setup in 2312669 usecs
-  with bulk download:
-  [ 4016.367883] Bluetooth: hci0: Device setup in 1125649 usecs
-
-Signed-off-by: Chris Lu <chris.lu@mediatek.com>
 ---
- drivers/bluetooth/btmtk.c      | 186 ++++++++++++++++++++++++++++++++-
- drivers/bluetooth/btmtk.h      |  63 +++++++++++
- drivers/bluetooth/btmtksdio.c  |   3 +-
- drivers/bluetooth/btusb_main.c |  25 +++++
- 4 files changed, 272 insertions(+), 5 deletions(-)
+Changes in v6:
+- Describe the helper's use by the following Rockchip fix.
+---
+ drivers/net/can/dev/dev.c |  4 +---
+ include/linux/can/dev.h   | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
-index 43e967a37869..bda8f4765bde 100644
---- a/drivers/bluetooth/btmtk.c
-+++ b/drivers/bluetooth/btmtk.c
-@@ -67,6 +67,44 @@ struct btmtk_section_map {
- 	};
- } __packed;
- 
-+/* Per-device settings for waiting on a bulk download. Before every read of
-+ * @status_reg, @trigger_val is written to @trigger_reg; the controller clears
-+ * @busy in @status_reg once it has consumed the payload.
-+ */
-+struct btmtk_fw_dma_regs {
-+	u32 dev_id;
-+	u32 trigger_reg;
-+	u32 trigger_val;
-+	u32 status_reg;
-+	u32 busy;
-+	/* Time the firmware needs to process the payload after the closing WMT
-+	 * command, which is not reported by any event.
-+	 */
-+	u32 end_settle_ms;
-+};
-+
-+static const struct btmtk_fw_dma_regs btmtk_fw_dma_table[] = {
-+	{ 0x7961, MTK_GDMA_SEL_REG_CONNV2, MTK_GDMA_SEL_7961,
-+	  MTK_GDMA_STA_REG_CONNV2, MTK_GDMA_STA_BUSY_CONNV2, 20 },
-+	{ 0x7922, MTK_GDMA_SEL_REG_CONNV2, MTK_GDMA_SEL_CONNV2,
-+	  MTK_GDMA_STA_REG_CONNV2, MTK_GDMA_STA_BUSY_CONNV2, 200 },
-+	{ 0x7925, MTK_GDMA_SEL_REG_CONNV3, MTK_GDMA_SEL_CONNV3,
-+	  MTK_GDMA_STA_REG_CONNV3, MTK_GDMA_STA_BUSY_CONNV3, 200 },
-+	{ 0x7935, MTK_GDMA_SEL_REG_CONNV3, MTK_GDMA_SEL_7935,
-+	  MTK_GDMA_STA_REG_CONNV3, MTK_GDMA_STA_BUSY_7935, 200 },
-+};
-+
-+static const struct btmtk_fw_dma_regs *btmtk_fw_dma_find(u32 dev_id)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(btmtk_fw_dma_table); i++)
-+		if (btmtk_fw_dma_table[i].dev_id == dev_id)
-+			return &btmtk_fw_dma_table[i];
-+
-+	return NULL;
-+}
-+
- #if IS_ENABLED(CONFIG_BT_HCIBTUSB_MTK)
- static int btmtk_usb_uhw_reg_write(struct hci_dev *hdev, u32 reg, u32 val)
+diff --git a/drivers/net/can/dev/dev.c b/drivers/net/can/dev/dev.c
+index a893a49a3381..39271a3ef0fa 100644
+--- a/drivers/net/can/dev/dev.c
++++ b/drivers/net/can/dev/dev.c
+@@ -537,9 +537,7 @@ EXPORT_SYMBOL_GPL(of_can_transceiver);
+  */
+ void close_candev(struct net_device *dev)
  {
-@@ -115,6 +153,115 @@ static int btmtk_usb_uhw_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
- 
- 	return 0;
+-	struct can_priv *priv = netdev_priv(dev);
+-
+-	cancel_delayed_work_sync(&priv->restart_work);
++	close_candev_cancel_restart_sync(dev);
+ 	can_flush_echo_skb(dev);
  }
+ EXPORT_SYMBOL_GPL(close_candev);
+diff --git a/include/linux/can/dev.h b/include/linux/can/dev.h
+index 346faddee02e..2a286f906394 100644
+--- a/include/linux/can/dev.h
++++ b/include/linux/can/dev.h
+@@ -22,6 +22,7 @@
+ #include <linux/can/skb.h>
+ #include <linux/ethtool.h>
+ #include <linux/netdevice.h>
++#include <linux/workqueue.h>
+ 
+ /*
+  * CAN mode
+@@ -115,6 +116,22 @@ struct can_priv *safe_candev_priv(struct net_device *dev);
+ 
+ int open_candev(struct net_device *dev);
+ void close_candev(struct net_device *dev);
 +
-+static int btmtk_fw_dma_wait(struct hci_dev *hdev,
-+			     const struct btmtk_fw_dma_regs *regs)
++/**
++ * close_candev_cancel_restart_sync() - cancel bus-off restart synchronously
++ * @dev: CAN network device
++ *
++ * Call before tearing down resources used by the restart callback.
++ * The driver must quiesce restart work producers before calling
++ * close_candev() for the final cleanup.
++ */
++static inline void close_candev_cancel_restart_sync(struct net_device *dev)
 +{
-+	u32 val = 0;
-+	int i, err;
++	struct can_priv *priv = netdev_priv(dev);
 +
-+	usleep_range(MTK_FW_DMA_DONE_LATENCY_US,
-+		     MTK_FW_DMA_DONE_LATENCY_US + 1000);
-+
-+	for (i = 0; i < MTK_FW_DMA_POLL_MAX; i++) {
-+		err = btmtk_usb_uhw_reg_write(hdev, regs->trigger_reg,
-+					      regs->trigger_val);
-+		if (err < 0)
-+			return err;
-+
-+		err = btmtk_usb_uhw_reg_read(hdev, regs->status_reg, &val);
-+		if (err < 0)
-+			return err;
-+
-+		if (!(val & regs->busy))
-+			return 0;
-+
-+		msleep(MTK_FW_DMA_POLL_MS);
-+	}
-+
-+	bt_dev_err(hdev, "Firmware DMA did not settle, status 0x%08x", val);
-+
-+	return -ETIMEDOUT;
++	cancel_delayed_work_sync(&priv->restart_work);
 +}
 +
-+/* Hand one firmware section to the controller over the bulk endpoint. The
-+ * payload carries no framing of its own, so the section is only complete once
-+ * the DMA engine reports idle and the trailing WMT command has been accepted.
-+ */
-+static int btmtk_fw_send_bulk(struct hci_dev *hdev,
-+			      wmt_cmd_sync_func_t wmt_cmd_sync,
-+			      btmtk_bulk_out_func_t bulk_out,
-+			      const struct btmtk_fw_dma_regs *regs,
-+			      const u8 *fw_data, u32 dl_size)
-+{
-+	struct btmtk_hci_wmt_params wmt_params;
-+	u32 sent_len;
-+	void *stage;
-+	int err;
-+
-+	/* The event for the opening WMT command only confirms it was received;
-+	 * sending payload before the controller is ready for it can make the
-+	 * firmware fault.
-+	 */
-+	msleep(MTK_FW_BULK_START_DELAY_MS);
-+
-+	/* The firmware image is not guaranteed to be DMA capable, so each
-+	 * burst is copied into a buffer that is.
-+	 */
-+	stage = kmalloc(MTK_FW_BULK_UNIT, GFP_KERNEL);
-+	if (!stage)
-+		return -ENOMEM;
-+
-+	while (dl_size > 0) {
-+		sent_len = min_t(u32, MTK_FW_BULK_UNIT, dl_size);
-+		memcpy(stage, fw_data, sent_len);
-+
-+		err = bulk_out(hdev, stage, sent_len);
-+		if (err < 0) {
-+			bt_dev_err(hdev, "Failed to send firmware payload (%d)",
-+				   err);
-+			goto err_free_stage;
-+		}
-+
-+		dl_size -= sent_len;
-+		fw_data += sent_len;
-+	}
-+
-+	err = btmtk_fw_dma_wait(hdev, regs);
-+	if (err < 0)
-+		goto err_free_stage;
-+
-+	wmt_params.op = BTMTK_WMT_PATCH_DWNLD;
-+	wmt_params.flag = BTMTK_WMT_PKT_END;
-+	wmt_params.dlen = 0;
-+	wmt_params.data = NULL;
-+	wmt_params.status = NULL;
-+
-+	err = wmt_cmd_sync(hdev, &wmt_params);
-+	if (err < 0) {
-+		bt_dev_err(hdev, "Failed to close firmware section (%d)", err);
-+		goto err_free_stage;
-+	}
-+
-+	/* The event only confirms the command was received; give the firmware
-+	 * time to process the data it was just handed.
-+	 */
-+	msleep(regs->end_settle_ms);
-+
-+err_free_stage:
-+	kfree(stage);
-+
-+	return err;
-+}
-+#else
-+static int btmtk_fw_send_bulk(struct hci_dev *hdev,
-+			      wmt_cmd_sync_func_t wmt_cmd_sync,
-+			      btmtk_bulk_out_func_t bulk_out,
-+			      const struct btmtk_fw_dma_regs *regs,
-+			      const u8 *fw_data, u32 dl_size)
-+{
-+	return -EOPNOTSUPP;
-+}
- #endif
- 
- /* Reject a firmware image whose header, global descriptor or section map
-@@ -257,8 +404,10 @@ EXPORT_SYMBOL_GPL(btmtk_fw_get_filename);
- 
- int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 			      wmt_cmd_sync_func_t wmt_cmd_sync,
-+			      btmtk_bulk_out_func_t bulk_out,
- 			      u32 dev_id)
- {
-+	const struct btmtk_fw_dma_regs *dma_regs = NULL;
- 	struct btmtk_hci_wmt_params wmt_params;
- 	struct btmtk_patch_header *hdr;
- 	struct btmtk_section_map *sectionmap;
-@@ -268,7 +417,10 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 	int err, dlen, i, status;
- 	u8 flag, first_block, retry;
- 	u32 section_num, dl_size, section_offset;
--	u8 cmd[64];
-+	u8 cmd[64], dl_mode;
-+
-+	if (bulk_out)
-+		dma_regs = btmtk_fw_dma_find(dev_id);
- 
- 	err = request_firmware(&fw, fwname, &hdev->dev);
- 	if (err < 0) {
-@@ -312,9 +464,20 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 			if (err < 0)
- 				goto err_release_fw;
- 
-+			/* Take the bulk route only when the section asks for
-+			 * it and the transport can carry it; the controller
-+			 * has to be told which one is coming before any
-+			 * payload is sent.
-+			 */
-+			dl_mode = MTK_FW_DL_MODE_WMT;
-+			if (dma_regs &&
-+			    (le32_to_cpu(sectionmap->bin_info_spec.dlmodecrctype) &
-+			     MTK_FW_DL_MODE_MASK) == MTK_FW_DL_MODE_BULK)
-+				dl_mode = MTK_FW_DL_MODE_BULK;
-+
- 			retry = 20;
- 			while (retry > 0) {
--				cmd[0] = 0; /* 0 means legacy dl mode. */
-+				cmd[0] = dl_mode;
- 				memcpy(cmd + 1,
- 				       fw_ptr + MTK_FW_ROM_PATCH_HEADER_SIZE +
- 				       MTK_FW_ROM_PATCH_GD_SIZE +
-@@ -357,6 +520,17 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 			}
- 
- 			fw_ptr += section_offset;
-+
-+			if (dl_mode == MTK_FW_DL_MODE_BULK) {
-+				err = btmtk_fw_send_bulk(hdev, wmt_cmd_sync,
-+							 bulk_out, dma_regs,
-+							 fw_ptr, dl_size);
-+				if (err < 0)
-+					goto err_release_fw;
-+
-+				goto next_section;
-+			}
-+
- 			wmt_params.op = BTMTK_WMT_PATCH_DWNLD;
- 
- 			while (dl_size > 0) {
-@@ -1899,9 +2073,13 @@ int btmtk_usb_setup(struct hci_dev *hdev)
- 
- 		err = btmtk_setup_firmware_79xx(hdev, fw_bin_name,
- 						btmtk_usb_hci_wmt_sync,
--						dev_id);
-+						btmtk_data->bulk_out, dev_id);
- 		if (err < 0) {
--			/* retry once if setup firmware error */
-+			/* retry once if setup firmware error. The reset
-+			 * re-probes the device, so the limit is per probe. A
-+			 * failed bulk download is deliberately handled the
-+			 * same way as a failed WMT one.
-+			 */
- 			if (!test_and_set_bit(BTMTK_FIRMWARE_DL_RETRY, &btmtk_data->flags))
- 				btmtk_reset_sync(hdev);
- 			bt_dev_err(hdev, "Failed to set up firmware (%d)", err);
-diff --git a/drivers/bluetooth/btmtk.h b/drivers/bluetooth/btmtk.h
-index 58643ec39667..0ceb89d0688b 100644
---- a/drivers/bluetooth/btmtk.h
-+++ b/drivers/bluetooth/btmtk.h
-@@ -45,6 +45,59 @@
- #define MTK_BT_RESET_REG_CONNV3	0x70028610
- #define MTK_BT_READ_DEV_ID	0x70010200
- 
-+/* GDMA completion status. It is reached through the UHW window: a select word
-+ * is written to one register and the status is then read from another. The
-+ * registers and the busy bit depend on the connectivity generation (CONNV2 is
-+ * CONNAC2, CONNV3 is CONNAC3), and so does the select word, except for the
-+ * chips that have a value of their own.
-+ */
-+#define MTK_GDMA_SEL_REG_CONNV2		0x74000a0c
-+#define MTK_GDMA_STA_REG_CONNV2		0x74000a08
-+#define MTK_GDMA_STA_BUSY_CONNV2	BIT(2)
-+#define MTK_GDMA_SEL_7961		0x00403fa9
-+#define MTK_GDMA_SEL_CONNV2		0x00403ea9
-+
-+#define MTK_GDMA_SEL_REG_CONNV3		0x18023a0c
-+#define MTK_GDMA_STA_REG_CONNV3		0x18023a10
-+#define MTK_GDMA_STA_BUSY_CONNV3	BIT(30)
-+#define MTK_GDMA_STA_BUSY_7935		BIT(16)
-+#define MTK_GDMA_SEL_CONNV3		0xc0040900
-+#define MTK_GDMA_SEL_7935		0xc0042603
-+
-+/* Download mode requested by a firmware section, held in the low byte of its
-+ * dlmodecrctype field. In bulk mode the payload bypasses WMT framing entirely
-+ * and the controller's DMA engine copies it straight into SRAM, which is far
-+ * faster than feeding it through the control endpoint 250 bytes at a time.
-+ */
-+#define MTK_FW_DL_MODE_MASK	0xff
-+#define MTK_FW_DL_MODE_WMT	0
-+#define MTK_FW_DL_MODE_BULK	1
-+
-+/* Payload per bulk transfer, kept a multiple of 16 bytes to satisfy the
-+ * controller's DMA alignment.
-+ */
-+#define MTK_FW_BULK_UNIT	1984
-+
-+/* Timeout of one bulk transfer, in milliseconds */
-+#define MTK_FW_BULK_TIMEOUT	5000
-+
-+/* The controller does not acknowledge bulk payload, so completion is read back
-+ * from a status register instead. Together these bound the wait at two seconds
-+ * per section.
-+ */
-+#define MTK_FW_DMA_POLL_MS	20
-+#define MTK_FW_DMA_POLL_MAX	100
-+
-+/* Grace period before the first status read, so the controller has time to
-+ * take in the bulk payload it was just sent.
-+ */
-+#define MTK_FW_DMA_DONE_LATENCY_US	10000
-+
-+/* Time the controller needs after the opening WMT command of a section before
-+ * it can take in bulk payload.
-+ */
-+#define MTK_FW_BULK_START_DELAY_MS	20
-+
- /* MediaTek ISO Interface */
- #define MTK_ISO_IFNUM		2
- 
-@@ -167,6 +220,13 @@ enum {
- 
- typedef int (*btmtk_reset_sync_func_t)(struct hci_dev *, void *);
- 
-+/* Writes an unframed byte stream to the transport. @buf must be suitable for
-+ * DMA, so a caller holding firmware data has to stage it in a kmalloc'd buffer
-+ * first. Transports without such a path leave this NULL, which keeps firmware
-+ * download on the WMT packet route.
-+ */
-+typedef int (*btmtk_bulk_out_func_t)(struct hci_dev *hdev, void *buf, int len);
-+
- struct btmtk_coredump_info {
- 	const char *driver_name;
- 	u32 fw_version;
-@@ -179,6 +239,7 @@ struct btmtk_data {
- 	unsigned long flags;
- 	u32 dev_id;
- 	btmtk_reset_sync_func_t reset_sync;
-+	btmtk_bulk_out_func_t bulk_out;
- 	struct btmtk_coredump_info cd_info;
- 
- 	struct usb_device *udev;
-@@ -204,6 +265,7 @@ int btmtk_set_bdaddr(struct hci_dev *hdev, const bdaddr_t *bdaddr);
- 
- int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 			      wmt_cmd_sync_func_t wmt_cmd_sync,
-+			      btmtk_bulk_out_func_t bulk_out,
- 			      u32 dev_id);
- 
- int btmtk_setup_firmware(struct hci_dev *hdev, const char *fwname,
-@@ -246,6 +308,7 @@ static inline int btmtk_set_bdaddr(struct hci_dev *hdev,
- static inline int btmtk_setup_firmware_79xx(struct hci_dev *hdev,
- 					    const char *fwname,
- 					    wmt_cmd_sync_func_t wmt_cmd_sync,
-+					    btmtk_bulk_out_func_t bulk_out,
- 					    u32 dev_id)
- {
- 	return -EOPNOTSUPP;
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index b6e16716b169..6381280321a0 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -924,7 +924,8 @@ static int mt79xx_setup(struct hci_dev *hdev, const char *fwname, u32 dev_id)
- 	u8 param = 0x1;
- 	int err;
- 
--	err = btmtk_setup_firmware_79xx(hdev, fwname, mtk_hci_wmt_sync, dev_id);
-+	err = btmtk_setup_firmware_79xx(hdev, fwname, mtk_hci_wmt_sync, NULL,
-+					dev_id);
- 	if (err < 0) {
- 		bt_dev_err(hdev, "Failed to setup 79xx firmware (%d)", err);
- 		return err;
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 1390dbd0988d..f81487370ae4 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -3170,6 +3170,30 @@ static inline bool is_direct_child_of_root_hub(struct usb_device *udev)
- 	return udev->parent == udev->bus->root_hub;
- }
- 
-+/* Write an unframed byte stream to the bulk OUT endpoint. Firmware payload is
-+ * consumed directly by the controller's DMA engine, so this must not pick up
-+ * the H:4 frame type that alloc_bulk_urb() prepends in Bulk Serialization
-+ * Mode. @buf is required to be DMA capable.
-+ */
-+static int btusb_mtk_bulk_out(struct hci_dev *hdev, void *buf, int len)
-+{
-+	struct btusb_data *data = hci_get_drvdata(hdev);
-+	int err, actual = 0;
-+	unsigned int pipe;
-+
-+	if (!data->bulk_tx_ep)
-+		return -ENODEV;
-+
-+	pipe = usb_sndbulkpipe(data->udev, data->bulk_tx_ep->bEndpointAddress);
-+
-+	err = usb_bulk_msg(data->udev, pipe, buf, len, &actual,
-+			   MTK_FW_BULK_TIMEOUT);
-+	if (err < 0)
-+		return err;
-+
-+	return actual == len ? 0 : -EIO;
-+}
-+
- static int btusb_mtk_setup(struct hci_dev *hdev)
- {
- 	struct btusb_data *data = hci_get_drvdata(hdev);
-@@ -3184,6 +3208,7 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
- 	btmtk_data->udev = data->udev;
- 	btmtk_data->ctrl_anchor = &data->ctrl_anchor;
- 	btmtk_data->reset_sync = btusb_mtk_reset;
-+	btmtk_data->bulk_out = btusb_mtk_bulk_out;
- 
- 	/* Claim ISO data interface and endpoint */
- 	if (!test_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags)) {
+ void can_set_default_mtu(struct net_device *dev);
+ void can_set_cap_info(struct net_device *dev);
+ int __must_check can_set_static_ctrlmode(struct net_device *dev,
+
 -- 
-2.45.2
+2.53.0
+
 
