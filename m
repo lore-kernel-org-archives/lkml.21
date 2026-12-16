@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407115;
-	b=2mY3F4fd9z35Kkmfr0GyILqiY5rwKlpxAVJENN/mLnfYHqTsLDn4Puex4TEuXZHEqv+h
-	 kOoS1EpoTwmsCuAgy7jA5sCcedf1kKKC7LaaIDuf/jYV8nVhTXPPsMMnA5wq9fC7g21Cs
-	 EyesxPpx19qxBiOi6Pwp7juvk/IqTnQTqcG4lGTdk1RyLsgnbJhRj8ycKFHoXCDeEbp3e
-	 efA2se28ZR++4iZeL6AnzOwZ/FsB1I/Z07kPwiwlXrP39sBlg/GiAE0hAWMxkrvtxXTNn
-	 TZFFbE7qIj3B4U2xIXSlmThA3gkFlSbXZXiRofMgAcpyXcu8BYcMF1mxmY3pYKbHzKw==
+	t=1797407116;
+	b=FRS3ghp/84AX1nvICNHLKhwlUPm1viljpaLROxNr91LmJDHSnWQwWfn95ooAAoQg+498
+	 zILQk5I/3ajIGGqL1U25P+wrvw1YQJYmreh+A1GH5I663r4DpCXPdBsYhKBzJ6Vn7l2SO
+	 DwhG1wEJXyE1Ax82N90ZGmxiJ7OjE/aZBfcK5lpBmcJZrCSaB09KNbJWx49yo/3+aGV9N
+	 TXoxLgpTft+/MUjCvlYFGIxfmaDcUxH78KuDg6HiISMJS3Bmj8ptVMLXlLSwSoN1hFDgZ
+	 1auz0Yo9LEtzBuDhCogQtCdQP/kssZW4CRmUjulMSxH2iVerTotY2Dl30CDsZ66J7pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407116;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=qorHmGMZ/yTzgfb0wkZRHIL+O3r5xSRDNdXdemXhQDc=;
-	b=kx52x+bNRJeErjx5Uv0AIeA7TW79OQJlsbA20KeNC76GdbRF7/wFIT4FDojxBvZLYJD+
-	 oSO8Jadowab0SO4QWuhhEht3OhZb526eolkRJM8PcoNn1d8j2t+k74QfHV6eaRNua8K0L
-	 UTaxostKgXXZgxzXHPwP1BP7b5BJCkwyPUYfXzjaWLRKK8i5EKoU49RFXtL8M8StfSubT
-	 ol1qDWBeRKY9tGziMFtqjuZ5Amp/pouY3fMbFVsqtCuwJsQ5qrad/3vQBslelgCxrYPRV
-	 RIulGWLCf8HHywGwVznbiNFPjRLg6OmbqGSNkyPvnOkjp4UUtDpOeO2iwNyQ0C5NH+A==
+	bh=cuM5MjSlFIAb76dO5n0vmdxP/HTBwds3h6xhxWP4ev8=;
+	b=tkyqJuPIesvOlTdYiTVxT0mIchO0i1osj87VAlBztZKTlrU6rvvSQpLtw60sSnFSomgN
+	 wEjThrHGy+cmdHwCIMbA6Ecv2ee8CYa2o80wE+O5m8vPLN7Z3hWjgvxTKnkZhrvpZl5Cz
+	 r6VxoDhYVvgPZQpEnyBfzxcadk+ayylfzzadPVYnhQZdBSSWccFwtrAZuvdQRb8RUYlFs
+	 lqZCLftMlOr4gJwLtNoZk6V6JiYoz4NiHCHRvZOEGv/yIbHNkN1xRT8w//UbX4UdjG6yW
+	 CcTh8Q2HYUkfIyxSy28KzNR4PEOXzlvRiz99es+rOam8qMYdJQY10IL7VNTyI0/IHUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDBHvixI;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ud1mkKTz;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046C4606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 046C4606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D800606A32F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D800606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDBHvixI
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso2219654eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ud1mkKTz
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a489564e1so1321000eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407113; x=1798011913; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797407115; x=1798011915; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qorHmGMZ/yTzgfb0wkZRHIL+O3r5xSRDNdXdemXhQDc=;
-        b=MDBHvixIfub7gWTgQKPIfH4Czsk7MZSlUOP8GJcekOw2YNK0m0DpcteQ6vwLobxYcO
-         uPik2eZ6vMe6T8Abo97znGSAp65MmVwnM94kbw6YVB5Icg8f0B40p67JwqB2XHwkauJO
-         hcUv/tDFj4iP/wDGf9agGprvT8cWIzry7t4vRCHgJleFxwcbWqWdIGIIN2C9a1AToZ2R
-         BPdYHUG/bdoqx5Fh4aurZW2WBQim4ycOrfr/zwNV0KH6Z89xrUR8KyEFanhjoh2QLFCg
-         fzvAEnUqGQYvZaFN8aFIWZfjv/EfD4iCIxwhVhYXg5x1TNDIiDyln+OtswdgtQ/3Klws
-         pYCA==
+        bh=cuM5MjSlFIAb76dO5n0vmdxP/HTBwds3h6xhxWP4ev8=;
+        b=Ud1mkKTzpFcDOI3rBY24ykwE5FW7oDRD1QKdWxcvYqX5iNtCpqABoJc9rVgFneIvFe
+         20TgAMH1C/NYVZDYm9PzAFF+73nx9mhXPytaKqUcdLkUWoUkAPDK8gG7yekRop4hfojv
+         O+qdt9NHOOvQ/Fi2vThwSG4fGNjUXZDMAFvDn99un3Jfbis1a2Gx74iAFULpRCHn3/Sy
+         K1P2MBh+Xtc4LUNFj7tSLxHeMTq7rb0eB14380vkIizCU8taT7/6D0NWJNcYaUAUo/eM
+         9081VAgS8q2RE+o1VzLQHrUK20OKQ0Rpj1C3M089SJ9V1k9wR6SCtBdlacD7CdNd1kmv
+         CLxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407113; x=1798011913;
+        d=1e100.net; s=20260707; t=1797407115; x=1798011915;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qorHmGMZ/yTzgfb0wkZRHIL+O3r5xSRDNdXdemXhQDc=;
-        b=X+a/918g+ivmHXWRu+lC52c+7A/N3cwyHqnJW9tDvzPCpNtJ64Vdr5BByppLH43isu
-         LrC24y6waVhgOGJNMr8k80cBouR96W9ZFgPV11BLe8vqVI3SgUyhYEvCcTysGtL6AmWp
-         3Q125/hkZEC3lL9d4jZzAkv+n7hYarWWUbYF/SoAqPLkgG7GP8Dl5fV1FIRNKgHEZRgA
-         CaSxWwBT/izSIFOyHmExF5ss0hDLhOuBwsyDX+ow5HuCDhO3w1ehIQ2hmqphhFho0QcO
-         tFgE4P1nG/bnvO5O6muB0vBC01KrXRr1WJLQKxtGydI9I91QuG9x4b/U6gnb9Ibr68x4
-         Mh3w==
-X-Forwarded-Encrypted: i=1; AL+hErFNU7rmmxRCNoCwQGhKBTt+y08j/9bwmY8H+/Yjc7a5gGoFNYpPj2CUSRnR55lxx1bZHKUkdTu7TGwQR2s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGC3croZ1P3V6bWYOO568VYyi4Z5BHBavkMb6/6s9thX2s3zhag
-	KqFzaR7kq4kQ0SpPZfA+JkReT6o3UdJANIm4MQLvNjvarL4KEDeSTx/nMC0Q++J7WDETUHg1MaW
-	dTq188YG6BQ==
-X-Received: from dycac17.prod.google.com ([2002:a05:7301:5511:b0:385:6092:b1e0])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2284:b0:389:e2c2:9705
- with SMTP id 5a478bee46e88-38a53e6d459mr2731085eec.4.1797407112641; Tue, 15
- Dec 2026 23:45:12 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:44:46 -0800
+        bh=cuM5MjSlFIAb76dO5n0vmdxP/HTBwds3h6xhxWP4ev8=;
+        b=BaXv21Ta4BF9u7I8e12NHInDhaKJY+iaU14A4q4ii66S51v7wrbl7tO+/fhQDuu9BG
+         f1W5uyXE7rnQryzzFepfgngmHov/dQBLP0PRIk4vJzAN0M5dX5jlZzOpiYAW8LMGKRqU
+         D9B4tHGAxAEJ3ZsJR37NO2yq7Jiyv54CjRZk+VF/CMr1GK3WbnhtfF59WYob/2NFFfYj
+         BWK9aWtOPNG9/1RV8f9W/5Tvsa1WxSh2aynaV12zE4EKZdm5fxr5mRUc9pjG4umuxzaf
+         WnPrXIT6wPOeY63yruQlWw7QBRn3ZcGzKj04AyznAIPt2s+0fIMnd+8KsmUTxjKSAArK
+         BPxA==
+X-Forwarded-Encrypted: i=1; AL+hErHVZXATrIJg+L6VIjs8L2sQ0sNnIbT2+RqOKwEsI/LPaZEt/ShNfeRzXGdnb0UlbJZDN0IEvps+2UGbCbY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvCRux8S20HRdg4uleK2zuGrN+VC1KnnnNrwsR393g7VWUgDb0
+	/vqTmRXcVMZFVHBOUPGOTyyACeOOKfxR9DHiv9UMChChuda1isC1+1C+QruqGPYmqMDq5WhOwpd
+	2s98lHSiUdQ==
+X-Received: from dybso16.prod.google.com ([2002:a05:7301:6910:b0:387:46b7:3e71])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8b2b:b0:387:13e7:d0bf
+ with SMTP id 5a478bee46e88-38a576588d4mr1702735eec.12.1797407114994; Tue, 15
+ Dec 2026 23:45:14 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:47 -0800
 In-Reply-To: <20261216074458.971558-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216074458.971558-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216074458.971558-6-irogers@google.com>
-Subject: [PATCH 05/16] perf parse-events: Split hardware groups when event
- CPUs differ
+Message-ID: <20261216074458.971558-7-irogers@google.com>
+Subject: [PATCH 06/16] perf x86 evlist: Insert topdown slots per PMU and CPU map
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -95,292 +94,112 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-The kernel's perf_event_open(2) requires hardware events in the same
-group to be opened on the same CPU. Previously,
-parse_events__sort_events_and_fix_groups() only sorted and split groups
-when group_pmu_name differed, so grouping events from the same PMU with
-different per-event CPU masks (e.g. via cpu= or topology modifiers) kept
-them in a single group and failed at open time.
+Previously, arch_evlist__add_required_events() stopped as soon as any
+slots event existed in the evlist or inserted a single slots event using
+the first topdown metric event's CPU map. When topdown metric events are
+scoped to different CPU maps (for example via cpu= or topology
+modifiers) and split into separate groups, groups without a matching
+slots leader fail perf_event_open(2) with -EINVAL.
 
-Record a refcounted group_cpus map on struct evsel alongside
-group_pmu_name from evsel->core.cpus. Software events and AUX followers
-adopt the non-software/AUX event's CPUs only when neither event has an
-explicit user CPU restriction, and only adopt its group_pmu_name when
-their resulting group_cpus match so split-off followers keep their own
-PMU name.
+Ensure every topdown metric event has a slots event on the same PMU and
+CPU map, inserting one per distinct (PMU, evsel->core.cpus) combination
+that lacks a matching slots event.
 
-Update evlist__cmp() and parse_events__sort_events_and_fix_groups()
-(including the forced-leader lookahead and force_grouped_leader
-matching) to order and split groups whenever group_cpus differ.
-
-Fixes: 255f5b6d060b ("perf parse-events: Add "cpu" term to set the CPU an event is recorded on")
+Fixes: 8dcd27b1b866 ("perf parse-events: Fix missing slots for Intel topdown metric events")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/evsel.c        |   4 +
- tools/perf/util/evsel.h        |   2 +
- tools/perf/util/parse-events.c | 136 +++++++++++++++++++++++++++++----
- 3 files changed, 127 insertions(+), 15 deletions(-)
+ tools/perf/arch/x86/util/evlist.c | 64 +++++++++++++++++++++++++------
+ 1 file changed, 52 insertions(+), 12 deletions(-)
 
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index 72f34098e1e5..59c19b21c291 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -471,6 +471,7 @@ static void evsel__init(struct evsel *evsel,
- 	evsel->per_pkg_mask  = NULL;
- 	evsel->collect_stat  = false;
- 	evsel->group_pmu_name = NULL;
-+	evsel->group_cpus = NULL;
- 	evsel->skippable     = false;
- 	evsel->supported     = true;
- 	evsel->alternate_hw_config = PERF_COUNT_HW_MAX;
-@@ -572,6 +573,7 @@ struct evsel *evsel__clone(struct evsel *orig)
- 		if (evsel->group_pmu_name == NULL)
- 			goto out_err;
- 	}
-+	evsel->group_cpus = perf_cpu_map__get(orig->group_cpus);
- 	if (orig->filter) {
- 		evsel->filter = strdup(orig->filter);
- 		if (evsel->filter == NULL)
-@@ -2091,6 +2093,8 @@ static void evsel__exit(struct evsel *evsel)
- #endif
- 	zfree(&evsel->filter);
- 	zfree(&evsel->group_pmu_name);
-+	perf_cpu_map__put(evsel->group_cpus);
-+	evsel->group_cpus = NULL;
- 	zfree(&evsel->unit);
- 	zfree(&evsel->metric_id);
- 	evsel__zero_per_pkg(evsel);
-diff --git a/tools/perf/util/evsel.h b/tools/perf/util/evsel.h
-index 53f3641b66e1..eb577c8f781d 100644
---- a/tools/perf/util/evsel.h
-+++ b/tools/perf/util/evsel.h
-@@ -64,6 +64,8 @@ struct evsel {
- 		char			*name;
- 		char			*group_name;
- 		const char		*group_pmu_name;
-+		/* CPU map used when sorting and splitting event groups. */
-+		struct perf_cpu_map	*group_cpus;
- #ifdef HAVE_LIBTRACEEVENT
- 		char			*tp_sys;
- 		char			*tp_name;
-diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
-index e6af05528bd4..c128896dffca 100644
---- a/tools/perf/util/parse-events.c
-+++ b/tools/perf/util/parse-events.c
-@@ -2027,12 +2027,47 @@ int parse_events_terms(struct parse_events_terms *terms, const char *str)
- 	return ret;
+diff --git a/tools/perf/arch/x86/util/evlist.c b/tools/perf/arch/x86/util/evlist.c
+index 75e9d00a1494..bed69f3dea50 100644
+--- a/tools/perf/arch/x86/util/evlist.c
++++ b/tools/perf/arch/x86/util/evlist.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <string.h>
++#include <perf/cpumap.h>
+ #include "../../../util/evlist.h"
+ #include "../../../util/evsel.h"
+ #include "topdown.h"
+@@ -82,26 +83,65 @@ int arch_evlist__cmp(const struct evsel *lhs, const struct evsel *rhs)
+ 	return lhs->core.idx - rhs->core.idx;
  }
  
 +/**
-+ * evsel__has_user_cpus() - Check if an event has an explicit user CPU restriction.
-+ * @evsel: Event to inspect.
++ * evsel__matches_slots() - Check if a slots event can lead a topdown metric.
++ * @slots: Candidate topdown slots event.
++ * @metric: Topdown metric event requiring a slots leader.
 + *
-+ * Return: %true if @evsel carries a non-empty CPU map that narrows or replaces
-+ *         the PMU's default CPU map, %false otherwise.
++ * Return: %true if @slots and @metric belong to the same PMU and have equal
++ *         CPU maps, %false otherwise.
 + */
-+static bool evsel__has_user_cpus(const struct evsel *evsel)
++static bool evsel__matches_slots(const struct evsel *slots,
++				 const struct evsel *metric)
 +{
-+	if (perf_cpu_map__is_empty(evsel->core.cpus))
++	if (evsel__find_pmu(slots) != evsel__find_pmu(metric))
 +		return false;
-+	if (!perf_cpu_map__is_empty(evsel->core.pmu_cpus))
-+		return !perf_cpu_map__equal(evsel->core.cpus, evsel->core.pmu_cpus);
-+	return true;
++
++	return perf_cpu_map__equal(slots->core.cpus, metric->core.cpus);
 +}
 +
 +/**
-+ * evsel__adopt_group_cpus() - Adopt @other's CPUs when unrestricted.
-+ * @group_cpus: Pointer to the caller's refcounted group CPU map to replace.
-+ * @other: Reference non-software or AUX event in the same group.
++ * arch_evlist__add_required_events() - Insert missing x86 topdown slots events.
++ * @list: List of parsed &struct evsel entries to inspect and augment.
 + *
-+ * Replaces *@group_cpus with @other->core.cpus only when @other does not carry
-+ * an explicit user CPU restriction, keeping explicitly narrowed events from
-+ * falsely adopting mismatched CPUs.
++ * On Intel CPUs with perf metrics, every topdown metric group must be led by a
++ * slots event on the same PMU and CPU map. Insert a slots event for each
++ * distinct (PMU, CPU map) combination that has topdown metric events without a
++ * matching slots event.
++ *
++ * Return: %0 on success, or %-ENOMEM if allocating a slots event fails.
 + */
-+static void evsel__adopt_group_cpus(struct perf_cpu_map **group_cpus,
-+				    const struct evsel *other)
-+{
-+	if (!evsel__has_user_cpus(other)) {
-+		perf_cpu_map__put(*group_cpus);
-+		*group_cpus = perf_cpu_map__get(other->core.cpus);
-+	}
-+}
-+
- static int evsel__compute_group_pmu_name(struct evsel *evsel,
- 					  const struct list_head *head)
+ int arch_evlist__add_required_events(struct list_head *list)
  {
- 	struct evsel *leader = evsel__leader(evsel);
- 	struct evsel *pos;
- 	const char *group_pmu_name;
-+	struct perf_cpu_map *group_cpus;
- 	struct perf_pmu *pmu = evsel__find_pmu(evsel);
+-	struct evsel *pos, *metric_event = NULL;
++	struct evsel *pos, *slots;
+ 	int idx = 0;
  
- 	if (!pmu) {
-@@ -2048,16 +2083,23 @@ static int evsel__compute_group_pmu_name(struct evsel *evsel,
- 		return -EINVAL;
- 	}
- 	group_pmu_name = pmu->name;
-+	group_cpus = perf_cpu_map__get(evsel->core.cpus);
- 	/*
- 	 * Software events may be in a group with other uncore PMU events. Use
--	 * the pmu_name of the first non-software event to avoid breaking the
--	 * software event out of the group.
-+	 * the pmu_name of the first compatible non-software event to avoid
-+	 * breaking the software event out of the group. Adopt its CPU map only
-+	 * when neither event has an explicit user-specified CPU restriction,
-+	 * and only adopt its PMU name when the resulting CPUs match so
-+	 * split-off events keep their own PMU name.
- 	 *
- 	 * Aux event leaders, like intel_pt, expect a group with events from
--	 * other PMUs, so substitute the AUX event's PMU in this case.
-+	 * other PMUs, so substitute the AUX event's PMU and (when unrestricted)
-+	 * its CPUs only when the resulting CPUs match the AUX leader.
- 	 */
- 	if (perf_pmu__is_software(pmu) || evsel__is_aux_event(leader)) {
- 		struct perf_pmu *leader_pmu = evsel__find_pmu(leader);
-+		bool adopt_cpus = !evsel__has_user_cpus(evsel);
-+		bool matched = false;
+ 	if (!topdown_sys_has_perf_metrics())
+ 		return 0;
  
- 		if (!leader_pmu) {
- 			/* As with determining pmu above. */
-@@ -2070,8 +2112,14 @@ static int evsel__compute_group_pmu_name(struct evsel *evsel,
- 		 * together.
- 		 */
- 		if (leader_pmu && !perf_pmu__is_software(leader_pmu)) {
--			group_pmu_name = leader_pmu->name;
--		} else if (leader->core.nr_members > 1) {
-+			if (adopt_cpus)
-+				evsel__adopt_group_cpus(&group_cpus, leader);
-+			if (perf_cpu_map__equal(group_cpus, leader->core.cpus)) {
-+				group_pmu_name = leader_pmu->name;
-+				matched = true;
++	list_for_each_entry(pos, list, core.node)
++		idx++;
++
+ 	list_for_each_entry(pos, list, core.node) {
+-		if (arch_is_topdown_slots(pos)) {
+-			/* Slots event already present, nothing to do. */
+-			return 0;
++		bool has_slots = false;
++		int ret;
++
++		if (!arch_is_topdown_metrics(pos))
++			continue;
++
++		list_for_each_entry(slots, list, core.node) {
++			if (arch_is_topdown_slots(slots) &&
++			    evsel__matches_slots(slots, pos)) {
++				has_slots = true;
++				break;
 +			}
-+		}
-+		if (!matched && perf_pmu__is_software(pmu) && leader->core.nr_members > 1) {
- 			list_for_each_entry(pos, head, core.node) {
- 				struct perf_pmu *pos_pmu;
- 
-@@ -2083,15 +2131,61 @@ static int evsel__compute_group_pmu_name(struct evsel *evsel,
- 					pos_pmu = perf_pmus__scan_core(NULL);
- 				}
- 				if (pos_pmu && !perf_pmu__is_software(pos_pmu)) {
--					group_pmu_name = pos_pmu->name;
--					break;
-+					if (adopt_cpus)
-+						evsel__adopt_group_cpus(&group_cpus, pos);
-+					if (perf_cpu_map__equal(group_cpus, pos->core.cpus)) {
-+						group_pmu_name = pos_pmu->name;
-+						break;
-+					}
- 				}
- 			}
  		}
+-		if (metric_event == NULL && arch_is_topdown_metrics(pos))
+-			metric_event = pos;
+-		idx++;
+-	}
+-	if (metric_event == NULL) {
+-		/* No topdown metric events, nothing to do. */
+-		return 0;
++		if (has_slots)
++			continue;
++
++		ret = topdown_insert_slots_event(list, ++idx, pos);
++		if (ret)
++			return ret;
  	}
--	/* Record computed name. */
-+	/* Record computed name and CPU map. */
-+	zfree(&evsel->group_pmu_name);
- 	evsel->group_pmu_name = strdup(group_pmu_name);
--	return evsel->group_pmu_name ? 0 : -ENOMEM;
-+	if (!evsel->group_pmu_name) {
-+		perf_cpu_map__put(group_cpus);
-+		return -ENOMEM;
-+	}
-+	perf_cpu_map__put(evsel->group_cpus);
-+	evsel->group_cpus = group_cpus;
-+	return 0;
-+}
-+
-+/**
-+ * cpu_map__cmp() - Lexicographically compare two CPU maps for event sorting.
-+ * @lhs: First CPU map (may be %NULL).
-+ * @rhs: Second CPU map (may be %NULL).
-+ *
-+ * Return: Negative if @lhs < @rhs, %0 if equal, or positive if @lhs > @rhs.
-+ */
-+static int cpu_map__cmp(const struct perf_cpu_map *lhs,
-+			const struct perf_cpu_map *rhs)
-+{
-+	unsigned int lhs_nr, rhs_nr, min_nr;
-+
-+	if (lhs == rhs)
-+		return 0;
-+	if (!lhs)
-+		return -1;
-+	if (!rhs)
-+		return 1;
-+
-+	lhs_nr = perf_cpu_map__nr(lhs);
-+	rhs_nr = perf_cpu_map__nr(rhs);
-+	min_nr = min(lhs_nr, rhs_nr);
-+	for (unsigned int i = 0; i < min_nr; i++) {
-+		int diff = perf_cpu_map__cpu(lhs, i).cpu -
-+			   perf_cpu_map__cpu(rhs, i).cpu;
-+		if (diff)
-+			return diff;
-+	}
-+	if (lhs_nr < rhs_nr)
-+		return -1;
-+	if (lhs_nr > rhs_nr)
-+		return 1;
+-	return topdown_insert_slots_event(list, idx + 1, metric_event);
 +	return 0;
  }
- 
- __weak int arch_evlist__cmp(const struct evsel *lhs, const struct evsel *rhs)
-@@ -2157,10 +2251,14 @@ static int evlist__cmp(void *_fg_idx, const struct list_head *l, const struct li
- 	if (ret)
- 		return ret;
- 
-+	ret = cpu_map__cmp(lhs->group_cpus, rhs->group_cpus);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * Architecture specific sorting, by default sort events in the same
--	 * group with the same PMU by their insertion index. On Intel topdown
--	 * constraints must be adhered to - slots first, etc.
-+	 * group with the same PMU and CPUs by their insertion index. On Intel
-+	 * topdown constraints must be adhered to - slots first, etc.
- 	 */
- 	return arch_evlist__cmp(lhs, rhs);
- }
-@@ -2248,11 +2346,12 @@ static int parse_events__sort_events_and_fix_groups(struct list_head *list)
- 				force_grouped_leader = pos;
- 		}
- 		cur_leader_pmu_name = cur_leader->group_pmu_name;
--		if (strcmp(cur_leader_pmu_name, pos_pmu_name)) {
--			/* PMU changed so the group/leader must change. */
-+		if (strcmp(cur_leader_pmu_name, pos_pmu_name) ||
-+		    !perf_cpu_map__equal(cur_leader->group_cpus, pos->group_cpus)) {
-+			/* PMU or CPUs changed so the group/leader must change. */
- 			cur_leader = pos;
- 			cur_leaders_grp = pos->core.leader;
--			if (pos_force_grouped && force_grouped_leader == NULL)
-+			if (pos_force_grouped)
- 				force_grouped_leader = pos;
- 		} else if (cur_leaders_grp != pos->core.leader) {
- 			bool split_even_if_last_leader_was_forced = true;
-@@ -2274,6 +2373,9 @@ static int parse_events__sort_events_and_fix_groups(struct list_head *list)
- 				 */
- 				list_for_each_entry_continue(pos2, list, core.node) {
- 					if (pos->core.leader == pos2->core.leader &&
-+					    !strcmp(pos->group_pmu_name, pos2->group_pmu_name) &&
-+					    perf_cpu_map__equal(pos->group_cpus,
-+								pos2->group_cpus) &&
- 					    arch_evsel__must_be_in_group(pos2)) {
- 						split_even_if_last_leader_was_forced = false;
- 						break;
-@@ -2282,7 +2384,11 @@ static int parse_events__sort_events_and_fix_groups(struct list_head *list)
- 			}
- 			if (!last_event_was_forced_leader || split_even_if_last_leader_was_forced) {
- 				if (pos_force_grouped) {
--					if (force_grouped_leader) {
-+					if (force_grouped_leader &&
-+					    !strcmp(force_grouped_leader->group_pmu_name,
-+						    pos_pmu_name) &&
-+					    perf_cpu_map__equal(force_grouped_leader->group_cpus,
-+								pos->group_cpus)) {
- 						cur_leader = force_grouped_leader;
- 						cur_leaders_grp = force_grouped_leader->core.leader;
- 					} else {
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
