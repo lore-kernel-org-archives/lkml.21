@@ -1,109 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452228;
-	b=TZrA32JCTBhc7d6z1xo5Ag5qyViIqKd5ugJGDj8bDPGitJ4u595X2fxH4ei4KAUd9xm1
-	 fMa0cmRg2auo0KLNFqB/a6aBEQy+j3xGHKYiaTTMzl/Pdx0ihPv5SBCPJgrn9wcl/oUo/
-	 UiGVK7Fn5sKcwT/OygAZcko5knrX48JzVOriyLvQPCAYwLXjVc3+c5lKb17K10f9Shqtd
-	 qhC6deSQrEFpoyXhxQwvD8eatKO8WKv7gTNcPJ7XB1kloZDt9nXWN7GzW4BLv2+TngOcN
-	 +DMIxHbNffGRhqzkjeCTaoAfpVZPtMy2Did7CUT6AkdQf1ahmQHSuboLKLKrqCz3ZZA==
+	t=1797452229;
+	b=slX9ZQbO7b8KRwZZsaFlVH6a4hFf6SVZcYGtgSoKwIcC5L1U5eKm6T8m7mo4Fdj9MvYv
+	 Bhw6+rZ8FRhEZLJWkusEE7Dk4sv9XHNTSSUJ/uLX0GZYWPGZ/ukjPdEQddjb5JQIOy44E
+	 lYJRdmnMUuXultfEUjRCm0izjYqFLA8cvrs4dpK1oMvGI4KG+Pmg3+mqLBT8b92JDrceb
+	 GDhXNZ4DVrIxpgbZbKPbyNE8UYZe2wSU66722VS2N8uzluakTnwJa/gZXSVB4szlWn+tX
+	 +9+9C/j8EUMf/Cl8tkImE1VHB79AIGUkO4hXdItOERM6wrZ6qfTOOMcETXSRvGzv5qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452229;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FxjvwiBFpo/W7JnoekSLSP8TZmXwzMvy9p8L1THFFNo=;
-	b=qYDPIMlkY6gDtw8d00+Y8zAh/lvzVQjFd7OKqOAffrv4aFBpZaolGpMpb3m4DyQkZSJB
-	 FuOKzyg28XN3z+UEY3p1RszJX+KAjQZmnzhjZou0mQipq75DkwPu+pqqb0Nqhqw72qrYk
-	 oIPqHPsUhh0lmKdP+o+Ee4vHWkQK6KEZDiKk/Jj9iL3I73ZRbPbOhVkZKbdljnPcv1ZAn
-	 yn+fJD5PSK6dQSly1nx+KAzJgIplK6zqgZO+Q0Qo6U5uptWCWbIhg1V57Iukd+jwEAXUU
-	 K95WYLB+Vp4ikk8NPcaG46Us6cZ1UtLS/nRTrwMwePovqZJGEAllBQigFI/aLJH3EIQ==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=stKMrlPnr5gZuCzRy/C/YNm5K20t+a64G2mNKP54GgQ=;
+	b=U5iw4JowJgmoUvC1WncCE+kstMMOkC/GxhGXnNCYiLNr1sayyIeIqsjaTJIU3WorolHx
+	 XihMjptgzI7dat5JretGOMEqlDqO8GT5iwk9QJqRBl6euynuTOGRLK41aCycZ3OIgenPW
+	 j1BMxG9Mni49V9rIgx88i4tT35jIU32/Q2Qu29LHXtCbROSBzFTTpVX7TV0ePUs7vGd0Z
+	 AiH8f7xlToIkfi9wI4KfFjDOpOVYANt/brHSAHvXdydwl5di15uBbLpoQJsv21oY7GQXw
+	 3hZfQ3HA69EMf0Ai7Ec0H/fexiCfrTwFVynG5FidpES3o13jfNlUAt31wBBNi0SNE4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BTR6o5jW;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=H2Cu1FNC;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="A3i70H/7";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BARxWW2x;
 	arc=none smtp.remote-ip=202.12.124.143
 Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E94606A6A9
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E94606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9345D606A688
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9345D606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BTR6o5jW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=H2Cu1FNC
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=A3i70H/7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BARxWW2x
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 0ECB7130017C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:17:03 -0500 (EST)
+	by mailflow.stl.internal (Postfix) with ESMTP id F0CA91300175
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:17:04 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:17:03 -0500
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:17:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797452222; x=1797455822; bh=Fx
-	jvwiBFpo/W7JnoekSLSP8TZmXwzMvy9p8L1THFFNo=; b=BTR6o5jWJsPePnwhsa
-	u6efzhIQQ+HzXya+UdnzFCCi1KRT72KAUZbTWfKEqWCvpJnehlDYDpnomf6+if6d
-	yiZ3vgTc3CM6Luk9rm7a8/HNmriQ8xc/H8nrepPbxq+yQ0jULWLTqjMFYgxJuAUD
-	BN8O27IAOMlWZLPJQUYyasIjKDj3B/xe/2SyYGm/T3pcenEByMYLMfqqyYwUJuvJ
-	7XAFErV3bhtH+7izrhr3jle/qNQtpftUuNBdJvZNmyhbz2WSDUfz+EpPDL1mH58R
-	imBNmn/l1+dmIraIee6DlxftpYswcDq7x8Rrp4KbqC/lUIney/Cs5mvaVwUBqKIw
-	aB3g==
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452224;
+	 x=1797455824; bh=stKMrlPnr5gZuCzRy/C/YNm5K20t+a64G2mNKP54GgQ=; b=
+	A3i70H/7yvVxVb1uO3GIFBG7M2R/rVsWZzsFSbZZsOlzPIONb8iXfms9n1bw2YQ2
+	4cUyNdwQOrAhFx7dzLz5rHJOmPZBZhUslcD/KJvtMSaDXsJYDg/6cJJiH+BpEAHL
+	oAsBR0yLkmVUNnjY0fS6485F5EPEey9KTuaIgs1TzVIwVScUFAINdm87xcwR3y4S
+	6klEUNyUKFm9NgAwn+X3ANKC7xxMUHsEZ4mOTl4lF9VO70BvpXUIqD40p1Khq3rM
+	51RwvzPCMUo3Wp7L6sNF82J7yjTfujItRmTaeqGbBVgVxWWlgmjEC4hw0uTsDE65
+	e3/gCN+p4ktqzDqdtJlHXA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797452222; x=1797455822; bh=FxjvwiBFpo/W7JnoekSLSP8TZmXw
-	zMvy9p8L1THFFNo=; b=H2Cu1FNCKEtL4CrvBqA269gO45xrtWxIKH1gAGgR439w
-	45//ScmLlm6/JS+1S2HpAOWQ3eIdxor6ciU6GNt0CcJKBNu6ek7A8nl1cuklS858
-	BnquKfBnEiP3XS/RzaQsdI1KalzfZSWhqnZKryrdkQmMwRj+WczzjyHBG1zTrAY2
-	mC5y5hkNpOgney7qGlOfWQvKWFwtjQva/VBdtwUlzK2j2WumCe5UmZQ1b4qyvCng
-	IJo2XdhY7MJ28PPifXCuixOIVWASHoHcg5rfALp7u1Q9/CqWqzlqUJrXIYpQBxUB
-	7lvFgVQJexQUZ/4R+rQ82D2KCddRUe64NBpJ/R/n9w==
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452224; x=
+	1797455824; bh=stKMrlPnr5gZuCzRy/C/YNm5K20t+a64G2mNKP54GgQ=; b=B
+	ARxWW2xsgRNm45v4wkkRi8OMBlFMjSzwRIqHKohMoQOtLxEV9dw71zHZl2uWNj7n
+	c6ymwil2AmfmN7/y5Ht8jSdCDCVRtsYqqyPheDkxcv+QfJ9BdtfNPNO0QRzT4HSD
+	qpFQXcLVGqqEuQ75Lrlz+peJVOn3LGtIaAN5/Odi9ty2U5govH984A3vgE7jpQ3P
+	mFcVjMfZLgYMWva9bwc/Ls2VCSsZxhN6O/znMkhEO7EayVL+dS3sIvunnIs3Duym
+	fTdwx+ZGrQcKavDk8/Mlcc2RDApUe9HoYSh770XxcPa1X0UHJnmnmgt1Cc5vppt8
+	Jprz+ahJGrx3ftbt+brAQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452222; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797452224; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:BZ+sgzrnCdwV3WlFuoZJ7AiOgn/v+mwhprcukwWaYYDHVpt
-	dnJQnPE6I+g5zN6n7J9a1E14FHKyhuzLyVCZSQyjXPVNtd/GfUs+fgLCH7Mvb1Vt
-	W9IeV3GTbGFRadCxLyx9Xac8DH8fM3KCG5ot4OENiyG4TRr49EyNgmMw2svJl84g
-	yIw8sXkdKgsbxYcEaxKo3m/wlBL/lrLCKWob7I+UVBsGXcZ33q1qa28N+pAWfD23
-	0Z+JOZCUrtkmQJh8VZBWyVK2zkYKkck9guv/y04jJTZokGBR8w+OcchcGKFiRCww
-	kfHbSK88TsAdSIbzk8ozeDCkXonTL7trmgS3zSg==;
+	s=fm1:rsa-sha256:iWLpIzB6MeO8KQXxBzH0CacP21lL0eRU7NVuW6I5BSbOJcg
+	RX1R1uPYikiRAOwRJqgyUhBVHljMD9aMUge9WdeyizcwKLEoilh6fBSysVngsmiR
+	+e6XawaJu7n9wVcx6+4e7x4Skjr5kCTMM3Mq4/e4q4Mc5K06tB35qnt2RlVPTqtP
+	2o2DDTybtQTCmlduiMxc00N2nBCBfzyzqb1SmPcnf+R9oXdxxgOk6Vicp5IFl6w4
+	9TTVaAA5hGmWntmPY7J99ba2QiKKjCrVCVjNl5VbwT4p5pSSCIrs53h2rRfDQzDi
+	bKL8Bb16bkgDvoWHT4HfOsOPU+wCp/oro0PixmA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
+	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:iTmzt/UZESYQxBecL1IVX8UN8juN9vINwi+iBdWOOxE=:fnNM7GYrMSNUAsikUJI+ILvvl2uzpPoP2iPhG5KciX8=;
-X-ME-Sender: <xms:vfEia4pf74NXPUBVMpkbzOEuLkZuzU8B3_DAyiva8Qn-cR_CovtWiw>
-    <xme:vfEia5d9iNedDLDwmb_tU8ENMvgHkq1tMZbT5kDahiOeosbLvWaTBvbmtv0T6Tj2m
-    do6jIC__qce8VOS-leEgPCX6HhIyBgLD7T7FifdCflFk0hlfDO71w>
-X-ME-Proxy-Cause: dmFkZTFwJ7trf3fW1GTcsbladRCnI5NpDBU6gohWl84FKnboqHw+W+35Gi1eLKD3Fr1uJv
-    xX2cqQYdNZlW1u/hY4SxQsBAFFu0AI3wGJ/P568QDwMOxIVZwHBzA4SYWccB/rd5bkEY+p
-    43uyVOGrPkVRFz0BDYpghIgke7QLeDhsGxDpvI2BOFPFnr34OTyU2nnVDEO5FingvtDiu4
-    8SHVMMTlRBUhGnZR3sfsEj8oe7A8OIJuZO15L1mcHpBjzq3RJ59mE0SoxF/cEK/xbD/mGU
-    3BLQP/A2Pk/NJmCw+HD4qfhRc3FwpDcHWvb7X4c56v++hJjxj+UF7vc3mJ9N0/s95HBtFL
-    3/V1OyotcvJvZH0ezh4ky63JiqCQE8J/l7OKV9W5e73E6j2sGpGyGgzFMH/6T/V/j9lBMM
-    z6/EjE+7qoYZk4/zyHdQiPQOOhEX0HHVrrilSTfOIWuXWD0JSVr0NlrUw6M3+Jc22rBEZV
-    VJx5IlyZP4p/ocWy4veI2qVaemE2+6bTxk9gRZ5BGLnHUFH5X+IxFiSKPA5E0k5GCjpYYf
-    sxJStTT1LDlBTe/Ni2Ra7cm0C5Bmhq+ZCq5E/ObiqmSIryDv7MZYw2QjvB3cGTKmDJTL4X
-    +UteptuoVgHUy0Mdea5X8dhkKP15CpKoUAlo6mIpUW08P84rpoKQ598LgzSA
-X-ME-Proxy: <xmx:vfEiazoxiHk89SP7daAmfEtFhKcws9IMQHB-wk2deghrW0Oz-_xbQQ>
-    <xmx:vfEia4kw31f9TcVyo8aQDsX3xfAL_nnTrqc3SMYpLU5hHuDIS_kGCg>
-    <xmx:vfEia_M294lkghnpBKWup50GLzxgrmUhX3qfNeg6MTyI6Sg-yLdgTw>
-    <xmx:vfEia8O7cjqY94Md99VdCaHczyMnTFlxH2z3LA8qJczRNUVCsOLc8g>
-    <xmx:vfEia06xtMlJM9aOLW6RuygxUouw35eBiRTooYK5mH9KvFEw6CKeG6V5>
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Gevjoq+cv5P6P9R3l7+xjM1/YfJkzk4/x9sSVQjk5nw=:KehZBxhFtUUIeqp10GW1u9TouCwsEhiXlENDMM1Nsoc=;
+X-ME-Sender: <xms:wPEia346P-ZHNr-whempx-bcpDtKy06lkGR8SRMivFbdjl2mCZh2qA>
+    <xme:wPEia3vvL-PjnICc8UMybucxCRsloGxATotR5mqwKPohVgEtyw2gWTsN23ngwTUPJ
+    izCypPRpn3AhEpg_Qqwb_YAgdpsvY4FdpE5UNpnbI676S0YafrSj3o>
+X-ME-Proxy-Cause: dmFkZTEf8/tZkrhM+2PFyvGGzvO9NV8OQL2LFYsYALvCr9XjWA9UPZ3C6qYYuH4KMZTz6e
+    Tik5rwpDa1riNuyyt1LFxBeznaykf2Lj2A5zTYdoLaAyv7JMJ+8mF2WakHhuE6uFW6Vi1Y
+    6qjOwOyWr3WSxaKcn8ISaymtYMskKf3leLK2cQgECroHo4XD/o1i/s2jZI/i8xRbY8jcZI
+    WdxvfxO3TzKSK9cIkGxSEGvkYf/xCCA84hnC9leEySyzINvgIuInxYKuYXGHeegNetcHZQ
+    +Yzsb9uYn2qCMfTYp7QDUICDdWQ0xsmOJ6PzxI/BPbGGMHRvO8d920jchl5ACBUb15Bycq
+    nLR7YoDIrLhrQjoQFiFViho/iHNEwYtItuKRs8V/wfgcwfOUA1kq4aVdAfGjKwcxsbLe5f
+    9BfZ5L2KRaf2eM9qHQofoS6ijDkCUA83zYSe84gWRbffLTXR5+tovF2qzN4ybJ0I9yMaen
+    8a+g7PDvQ0P4bFUdDxwEKS9MFvqGcioO7SvIBSzIlJp4UsUS1q14v5mJpwX+4EBwG4PYbk
+    MiDVrCpjgHT0MPMEmrNq4dd7qZxYsyFmV/rOL/sT+gvHdHFVw+OCyjESrPNu66rRKqCCaD
+    TKE3Ikh0HmZpygqWKvUHM+b8EIVZQKtGmGaCornT3j0Fc3cG+OhtuyMCsUUw
+X-ME-Proxy: <xmx:wPEia86PnTkVT6w3oAPt3b0U2uh_kh7DM3qKfrbQ6P_7dTM7ib4dPw>
+    <xmx:wPEia41tYdwv56gIWDRv5E_i1ycMlMnHL2iB35peGhXCHAww1r6Ufw>
+    <xmx:wPEia6fJ7K_5D9f2H_nRONgtRjmD-rK5PIxK3uERGmJObxVLb83KCg>
+    <xmx:wPEia2fqv1uJhwTPMk0l_ADgyizoTqyErGSAUfdow8zmiV2OEi3fGg>
+    <xmx:wPEiawJDVtwXHhzdKm8wThwQvvxVEq551r6CcvnWUYqCv78kk_JV0zQy>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 53D44B60070; Wed, 16 Dec 2026 15:17:01 -0500 (EST)
+	id EB07DB6006F; Wed, 16 Dec 2026 15:17:03 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -115,69 +116,95 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AIjx2vDhBIFk
-Date: Wed, 16 Dec 2026 15:16:40 -0500
+Date: Wed, 16 Dec 2026 15:16:43 -0500
 From: "Josef Bacik" <josef@bacik.io>
 To: "Carlos Maiolino" <cem@kernel.org>
 Cc: "Darrick J. Wong" <djwong@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  "Dave Chinner" <dgc@kernel.org>, linux-xfs@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Message-Id: <20261216-b4-xfs-syncfs-flush-v3-0-dbb6cec5c271@bacik.io>
-Subject: [PATCH v3 0/2] xfs: flush device caches in syncfs to avoid data loss
+Message-Id: <20261216-b4-xfs-syncfs-flush-v3-1-dbb6cec5c271@bacik.io>
+In-Reply-To: <20261216-b4-xfs-syncfs-flush-v3-0-dbb6cec5c271@bacik.io>
+References: <20261216-b4-xfs-syncfs-flush-v3-0-dbb6cec5c271@bacik.io>
+Subject: [PATCH v3 1/2] xfs: report if a log force flushed the device caches
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-v1: https://lore.kernel.org/all/20261211-b4-xfs-syncfs-flush-v1-1-39928fd6a012@bacik.io/
-v2: https://lore.kernel.org/all/20261214-b4-xfs-syncfs-flush-v2-0-d7d5dbbddaae@bacik.io/
+syncfs() has to flush the device caches unless its log force already did,
+but xfs_log_force() doesn't say.  Add _xfs_log_force(), which sets
+log_flushed in that case, and make xfs_log_force() a wrapper for it.  It's
+inline so that the tracepoints still show the caller.
 
-v2->v3:
-- Shut down if a flush fails, because v2 could lose metadata there.  I dropped
-  Christoph's Reviewed-by from patch 2 for that.
+Like in xlog_force_lsn(), only set it if this call writes out the iclog
+itself.  An iclog that's already being written may have flushed the caches
+before the caller's data got there.
 
-v1->v2:
-- Don't flush again if the log force already did, as Christoph suggested.
-  That's the new patch 1.
+No functional change.
 
-Hello,
-
-syncfs() on xfs leaves it to the log force to flush the device caches, but
-that does nothing if there's nothing to log.  A power failure can then lose
-what syncfs() has just written.  Patch 2 fixes that, and patch 1 keeps us
-from flushing twice.
-
-These are the flushes that one syncfs() does on an emulated NVMe disk:
-
-                        for-next    v1    v2 and v3
-    something to log           1     2            1
-    nothing to log             0     1            1
-
-If the log force only waited for an iclog that somebody else wrote, we
-still flush again.  If it was already on its way to the disk we have to,
-since for-next loses the data there as well.
-
-The downside of the shutdown is that a sync() during a short disk outage takes
-down a file system even if it's idle.  fsync() doesn't shut down if its flush
-fails, so it can lose metadata like v2.  I left that alone, but I can change
-it too if you want.
-
-This doesn't flush the data and RT devices in parallel yet, we can do that
-on top.
-
-generic/816, which I sent to fstests, fails on for-next and passes with
-this.  There were no new failures in the auto group with v2.
-
-This is against for-next.  Thanks,
-
-Josef
-
+Suggested-by: Christoph Hellwig <hch@lst.de>
+Link: https://lore.kernel.org/all/20261214070829.GA8167@lst.de/
+Signed-off-by: Josef Bacik <josef@bacik.io>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
-Josef Bacik (2):
-      xfs: report if a log force flushed the device caches
-      xfs: flush device caches in syncfs to avoid data loss
+ fs/xfs/xfs_log.c | 11 +++++++++--
+ fs/xfs/xfs_log.h | 10 +++++++++-
+ 2 files changed, 18 insertions(+), 3 deletions(-)
 
- fs/xfs/xfs_log.c   | 11 +++++++++--
- fs/xfs/xfs_log.h   | 10 +++++++++-
- fs/xfs/xfs_super.c | 38 +++++++++++++++++++++++++++++++++++++-
- 3 files changed, 55 insertions(+), 4 deletions(-)
----
-base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
-change-id: 20261214-b4-xfs-syncfs-flush-a8cafebf373b
+diff --git a/fs/xfs/xfs_log.c b/fs/xfs/xfs_log.c
+index 74b324f915a18..0c762c55fd634 100644
+--- a/fs/xfs/xfs_log.c
++++ b/fs/xfs/xfs_log.c
+@@ -2879,11 +2879,16 @@ xlog_force_and_check_iclog(
+  *	4. a) the current iclog is active and has no other writers
+  *	   b) when we return from flushing out this iclog, it is still
+  *		not in the active nor dirty state.
++ *
++ * If this call submits an iclog itself, that write flushes the caches of all
++ * devices and we set the optional @log_flushed to true.  Otherwise it is left
++ * alone.  Only XFS_LOG_SYNC guarantees that the flush has completed.
+  */
+ int
+-xfs_log_force(
++_xfs_log_force(
+ 	struct xfs_mount	*mp,
+-	uint			flags)
++	uint			flags,
++	bool			*log_flushed)
+ {
+ 	struct xlog		*log = mp->m_log;
+ 	struct xlog_in_core	*iclog;
+@@ -2920,6 +2925,8 @@ xfs_log_force(
+ 			if (xlog_force_and_check_iclog(log, iclog, &completed))
+ 				goto out_error;
+ 
++			if (log_flushed)
++				*log_flushed = true;
+ 			if (completed)
+ 				goto out_unlock;
+ 		} else {
+diff --git a/fs/xfs/xfs_log.h b/fs/xfs/xfs_log.h
+index f715695e8fcb8..d4b130719cbe6 100644
+--- a/fs/xfs/xfs_log.h
++++ b/fs/xfs/xfs_log.h
+@@ -96,7 +96,7 @@ struct xfs_item_ops;
+ struct xfs_trans;
+ struct xlog;
+ 
+-int	  xfs_log_force(struct xfs_mount *mp, uint flags);
++int	  _xfs_log_force(struct xfs_mount *mp, uint flags, bool *log_flushed);
+ int	  xfs_log_force_seq(struct xfs_mount *mp, xfs_csn_t seq, uint flags,
+ 		int *log_forced);
+ int	  xfs_log_mount(struct xfs_mount	*mp,
+@@ -125,4 +125,12 @@ bool	xfs_log_check_lsn(struct xfs_mount *, xfs_lsn_t);
+ 
+ bool	  xlog_force_shutdown(struct xlog *log, uint32_t shutdown_flags);
+ 
++static inline int
++xfs_log_force(
++	struct xfs_mount	*mp,
++	uint			flags)
++{
++	return _xfs_log_force(mp, flags, NULL);
++}
++
+ #endif	/* __XFS_LOG_H__ */
+
