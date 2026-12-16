@@ -1,86 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442174;
-	b=47oro98lbN/21G70R1H4Q9qO/rpbX8a1rCftGM/fFW7R29WJ0hn97dz/g0Ru824dSROg
-	 DFE0ZKaMWBzVtRi4Gayv9MpTkQcYQqlYdUx3CKYEIaDfCOf9I/8+/EM0D7271ZJDaNTkD
-	 ezMcLlY72lZwrhmeaxiv5Q6MkAhVu+aLJPc429fi9wn8M0lDhu2UUOUgcMKRMfdYVHce0
-	 yxUp1BWRjEytZxQ1w9OIBufnxNwcwucY4oFBYKkfgmk8cp/+DohXkx7g4U7lGmfFb80Et
-	 eyPwICZ63YxBktBmKrsgRNhc6nucmFD3++zZXa1uLe5g9yBJdEgPq9TZh2u5hKJjEdQ==
+	t=1797442183;
+	b=ZQElOOGEN+IzQEarcDG0szFNUiPziGSP/Z6bwvh1B13ihNPna5j42QZMji2OxJ5Gp2Md
+	 dgc2dY2JBY6X7OjDw7gObgXL7tqlLy12SEaDc4qvT/sj9Zdxm2YO77Rmq8VhQUbho+Ja0
+	 0nZiuLIDHQgnTokv3Rilp3tn58F7UhK0k1NsukfKY596ADBoYDS8v4OL1M/eNKQFF53KQ
+	 L1f2fdz8u8RrWTsFhysMHkmG6y1ykZHYr0pSUbPWp+FYZ7MhXaFTUYt+ZEAzb1UgNSc5g
+	 8kLrYGmdKPgBEcSP1d9dDY5O+PF8Uh+XzcV98cLI6cYvNHeAItkMrX0TE2JEWCwfVBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442174;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=9cOJowtQZSwdLnwLMJkBeuBd283kIYDs32F6A1DRpR0=;
-	b=cnQaOx3j5qClj0yyAQlOQVWIOBGXHSkny2rXp6ge1KDZ/j47A7Gnfst897ON4a8Mgl0R
-	 Nhq4rNRjgoQxwz+Omxn2DMPyPqjC/I2l6tFkeU2l65wYjnTOu9Pt36C1USX2p5pXcKyfD
-	 NK6EGNU/YE7wt+9QP8LJTUafyTHsze6Mo9XeAT8ra3VqxzbiB+FVxnD+WiDY+9L/VM8qB
-	 nTtDIw2uOVq1Y7oU7flyTmtIAztVR7e61vhMhe7OW50UxEEk6y4U+Ox8eiLuiDCSiGaBd
-	 ZjgPMDxXD4cdP5rvG+uzJ9QidWN9yN/qk7ECBGnQjSTc8ZpWsckYWVb+iXIXj7OxKfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442183;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BSskl/CcMZtJuP7HEhjCQ6gx/R6/FGL8A/KXCMeX6rI=;
+	b=HE/yKiNdPa8vheBMLrzP1FKyak7XIb+EMSFPRSDluw51MUAKXEEuqxnKDGk6MsVHRnrW
+	 Ulz/eMCfKPrg+M8rTNy/ovdOUkqupnFwDSX/0mfuNCYHot/ORRymA14fEjfQC7IET2xgn
+	 VG5/r/14U/lwE0nWFQDrO+kKTHFvD7H/RPmiw3Z1BKdYPSptHsBdtrTFj0VsUGifdVtA3
+	 c2I5v/EEY9mkBd5itkrla0DgJbiMDLD8czHyGa4v9a3AsLprnkiA73GZRY7ChrU9Dx2bf
+	 m2dHyRBitE+6spQbcJIvEOyxHx3B9XirI9Uk6lxGTpbBJVy1iOAum5ierJyKI9Ukzsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=u0zMMBFq;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g6GsGTbf;
+	arc=none smtp.remote-ip=91.218.175.24
+Received: from mta0.migadu.com (out-24.mta0.migadu.com [91.218.175.24])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A6E606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:29:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A6E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDEB606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDEB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=u0zMMBFq
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94bc68130cfso202999185a.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:29:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797442172; x=1798046972; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9cOJowtQZSwdLnwLMJkBeuBd283kIYDs32F6A1DRpR0=;
-        b=u0zMMBFqj9/YWPfHEQiizc7CNgKAMnB2P73/cGHd7CWvRITVICV/LQ/yDz9tSNoHcP
-         5WGY+nuSPZAOH0rGB5T3e6sx0h4OjBSuRlurVUukbrg417Xx2VBpcGRiN/ywbeclp7wc
-         se6j9bGjtdnWmLrXjD5lP/fgkGP4BR0MNCeC1P4OrbNyghXVaK4kDlRZ9/HMtXDqv01Q
-         i/u64Wmb27PohwTaiV4FuVi3mth883mDHIqcNqQpX0WN7cN0vVDcdqYguc/kTMBoll2Y
-         YXyn2Sv0lJBTmhB8GdqW3PHtN4eS062GcEkGuY7OEC1r4EFo+zxU2HTbYO/+Ig+kcoV8
-         ctEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442172; x=1798046972;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9cOJowtQZSwdLnwLMJkBeuBd283kIYDs32F6A1DRpR0=;
-        b=ASqeMlMLghdjUcyH9Tz7It/55p192A0jD2o0Mmfo4lmRhnjTVxsmx51f0jg/Edf49a
-         TPhNjPgBILHqYdGi+jcL2n0jPKTkQqqVLBWpjGYfzhTXrawHgkbcX/6+VZXLeHK1pCw0
-         lFjIRGcpfKDIhum0PMgyZJohcbW8fqNgPTF4Xc3+DLaKIeyS/18fbIVxQ7/rKHt2GgTr
-         4WlrZeBPLzymMZKExiDYhbQEFkrHyRuBhEzbRWG2eG88isvkOx+5TXKhFO1b/Z0xr9es
-         x10LLA1bFmjp9HElapqqrEIRRHzAP1OHWvQaxIgfdzmb6shLILqhtyWWpVchlxP0vliW
-         zgKw==
-X-Forwarded-Encrypted: i=1; AL+hErEakBljvRLfCecVd7dCpq93F/S/s898mPj4KC5QgYHGronToIf0PZgSI6f8VZ+Sz39S/shx1zDtiZZvB8w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJDAbDg3v1q/Oc7QgRC8x6Xobw6TSAjlHLzLhQ0le6DRDyLM4h
-	qvQfJnp9Ee+/pVIOHz0gJho+E80RhJyNvJXDfJlSTx2ba/k3r2zbhbe9Z3fKHcKlehi2p6NugYF
-	/uKbZ
-X-Gm-Gg: AZFdTZfLx5OEwQkV3eKNfaPMo837/DnaIwib8l4n9yXxGqoDrwAcTeb8FmadWQCKfnd
-	F5qrIqkeZ1U2Ld9Phe20xJIfuEOWy+OtuLJ1BOymOhF8eUEwIeI9IBByifbA1Aq1m1GVJ8wv7au
-	xfkgp4fL7dCCuIzuBx2QWkjW2AWzjwDfTzv5JpN+Vy94qsWjtQCDzYVUlWTHMC3oPz5XZs4gYnk
-	kWJVTUGCrkhnJ805dxZlBf9/DvpCwzQTHMe7U57MtoqlOQFfJeYDuHThbiWVyoB69NzjuN3V8Ll
-	mEVkPZxVfuBah4vuydPw2UoBsRb5A3sgzwd+0JKYBtl0WvIdm0gJosQnhr6DaAM+mgqeOasmeB9
-	sQTo/RtfsEE4X07NlQw2IW0jmZe6gOe9f4956Ajt+C8CFFA2ZNfW51zss860dzx0xi9+crcdz8K
-	1hmmt4upxfzT/jM1PURv+dirOa413HfvYBvC28fs2si0wp60JwBRg48dwUp1pZF2q1hjf9ejuIz
-	mNjRWHGV4on3MgTgqnD70+2GeYQFlAH9aXp3BK2p2SUXo9/5vPiR0P/ip3bHwQe/V/6AdJ8S3q1
-	mFz3MJ9/6NYDyK5nOotxTz4JRqPzB4ipz/VN/BIE7G+bxiQUovcN/wV4WP0Tx85VCN8NfSx2B3Y
-	LwyTfsOGV3Pq7KjXPr2FgB3OAais=
-X-Received: by 2002:a05:620a:1a03:b0:94c:9e44:190d with SMTP id af79cd13be357-94d80c01c5dmr527343585a.72.1797442172354;
-        Wed, 16 Dec 2026 09:29:32 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3aa7f91dsm223665485a.2.2026.12.16.09.29.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:29:31 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g6GsGTbf
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=v23fNV2yb/GkWkT2HekebqL1Y9jBLuYgZtFf1tnnCog=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797442180; v=1; x=1798046980;
+ b=g6GsGTbf8nXdkVi3ljQjGXRwGAV+xcbbSDabaxQXgSndleAo7eoEHmlcHZFBqBXkKZxxBun3
+ KsetrFacm2NkP9pO6TdlXRZYIbZlvz7n4PT6ADIQpZy6bLMNavYlFNMJobAva/5ZFSstYlUR+DE
+ PptR8uWBGva0OctPyjhN1EtM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ff9d32228a959ea5;
+	Wed, 16 Dec 2026 17:29:40 +0000
+X-Mizu-Trace-ID: ff9d32228a959ea5
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v3] KVM: arm64: Only emulate an SError's entry for vCPUs with NV
+Date: Wed, 16 Dec 2026 17:29:39 +0000
+Message-ID: <20261216172939.950858-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <ayKmECqbs-TNEc2M@stanley.mountain>
+References: <20261007080833.371899-1-fuad.tabba@linux.dev> <ayKmECqbs-TNEc2M@stanley.mountain>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,64 +79,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 3/4] fs/proc/task_mmu: stop PAGEMAP_SCAN walk on
- partial hugetlb page
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
- Peter Xu <peterx@redhat.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
- Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>
-In-Reply-To: <20261215-sashiko-bug-fixups-v1-3-8973fe8293d6@kernel.org>
-References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
- <20261215-sashiko-bug-fixups-v1-3-8973fe8293d6@kernel.org>
-Date: Wed, 16 Dec 2026 12:29:30 -0500
-Message-Id: <179744217098.1830275.13523947604172975022.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-15 14:22 +0000, Lorenzo Stoakes (ARM) wrote:
-> When using the PAGEMAP_SCAN ioctl specifying PM_SCAN_WP_MATCHING, hugetlb
-> pages cause a bit of a headache in do_pagemap_scan().
-> 
-> This ultimately calls (via the pagewalk API) pagemap_scan_hugetlb_entry(),
-> and if a written hugetlb page does not fit within the remaining
-> max_pages budget (i.e. a partial hugetlb page), it skips the range by
-> resetting walk_end to the start of the page.
-> 
-> However, when it does this, it still returns 0, so the walk continues.
-> 
-> Subsequent smaller entries may still fit, meaning that pages beyond
-> walk_end are reported and write-protected, and walk_end may then be
-> overwritten such that the hugetlb page is skipped altogether.
-> 
-> Fix this by returning -ENOSPC to stop the walk.
-> 
-> Since the range was reset, do_pagemap_scan() would then retry from the
-> same hugetlb page indefinitely, so also terminate the loop there if the
-> walk made no progress.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Hi Dan,
 
-bleh, looking at sashiko and reproducers, seems like we need something
-like pagemap_scan_private.stop or PM_SCAN_STOP.
+On Wed, 16 Dec 2026 14:54:08 +0000, Dan Carpenter <dan@pereq.eu> wrote:
+[...]
+> This change got flagged...
+>
+>   For a VM without nested virtualization, with PSTATE.A set and
+>   SCTLR2_EL1.NMEA set, serror_is_masked() is false. That used to
+>   emulate the SError's entry; since 3bd107ed6b23 ("KVM: arm64: Only
+>   emulate an SError's entry for vCPUs with NV") it goes through
+>   HCR_EL2.VSE, and a virtual SError is masked by PSTATE.A alone.
+>   So the guest doesn't take a non-maskable SError until it clears A.
 
-since we already check p.arg.* values, maybe pagemap_scan_private.stop
-is cleaner?
+Thanks for catching this!
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+[...]
+> diff --git a/arch/arm64/kvm/inject_fault.c b/arch/arm64/kvm/inject_fault.c
+[...]
+> @@ -373,13 +373,16 @@ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
+[...]
+> -	if (vcpu_has_nv(vcpu) && !serror_is_masked(vcpu)) {
+> +	if (!serror_is_masked(vcpu) &&
+> +	    (vcpu_has_nv(vcpu) || (*vcpu_cpsr(vcpu) & PSR_A_BIT))) {
+
+FEAT_SCTLR2 isn't removed from the host's view of a protected VM, so the
+VMM can set SCTLR2_EL1.NMEA in the host's copy of a protected vCPU
+before the first run. PSTATE.A is set in that copy, so with your diff
+KVM would emulate the entry on the host's copy again.
+
+I think the right fix is to also emulate the entry when A and NMEA are
+both set, as your diff does, but not for a protected vCPU. I'm away
+until January. I'll send a fix when I'm back.
+
+Enjoy the holidays!
+
+Cheers,
+/fuad
