@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415112;
-	b=xE5mNLOuV9H5/A1+0L0tlUU6FF7XUdzukzrgSOeKvcB41DMIM/1RtIgcSvHH7veOAGXa
-	 eOJxtOKY3sYKk8uYo3oxXdJF8X96iipS56rYAXgoNrySqYvGizCNn9qwVnIi0q67Z+NvE
-	 imbG7KqlOncqR0oaiG/3wFP/xg3d18tCVteopJzPNw9/3mTOxXsypKGgwsV5shMyo92Ch
-	 l/GssV+2MMLEMWZ0TL/PzA/i1XuVBRwjG0msfIYA/QzrYdhrKceu4Vp+Ul4pj6YWXO7HE
-	 fp0IvOHgI2BMwl/pdqzVkd7/gSfpsYX+KMo6G9Bu3RnLZPSOGAfrfCeSjKJ5heUbZFQ==
+	t=1797415131;
+	b=Yd+ljMHp4jvhGFT+bYitf20Rgrt7H6LS4KhpvPS24c/gPJ8/PTQxMz12pfxXSO6RyMpU
+	 J4UMkdUHQEpX1+lgFVDd50AvVoXMyOAOLRyv07yCXHwfsYwPLVPC0BXBM3lG6UbbqfyIz
+	 gWnB+p1Vo8GFIl6zqxZTGYkuLtQQmDfGQAr5C3NDeRV7iP87cT32ze0v78mxDo9vcr8JD
+	 Y4R4nLxTom25kelVMUGfBbZ4A7Np8DWIYgWrEqHW58lu06HbitbsVqxkYFij1IKp4jBML
+	 ht3ocwRjXeci4763ijInSQWVs/kDrTPnmgVSrSl61MqLECMbvBqJ07Kpsaho8QVINlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415112;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=RBoTs6r5wYqfFVcu6Z9h9kAjCr3YDmQNMbyd7fcbAzM=;
-	b=jPfGxUuZl4VZNt37G063mz/LjXIwCInd+szoYCaXYWSTU4eu1tX9ZDUcUZ8fuAJ5Xd5R
-	 DZl+11gW7YcFhGuoCSAmN4NaXgTL6upE59cFRUqBehl9MyWlyVjxB6Yj92FebA8FfYQvc
-	 xQZU1LX7wqYYIQnLz4x4VlU0KscWOr9+jcgvbKp7buTC5bO5VErAi61y48/Tv9WtUYCZP
-	 vjqLoGDNXYnH/azN7px7OCUEbxmwl64F4adsVvscM9y/G74PMLI+zGQfb9nsER70BgErl
-	 0noNT/+PyCGXc/dRTsPyUFFwmeCTxKhYlEeMZkqE7gE33a3+TCcgV5re9qjPe4lWUOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415131;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=ZIKwF6S41i6+OSmUX83SPueOsAyr+K/bVB4Nbo0iy3c=;
+	b=RjV8eURi0bpDf40q8qkycjdfT6aWzAmRf0JJRMfITHPGG+ZDeNrwZBo10ZS+JZj0RLTm
+	 E51JmzqmvEBcF35MzgkcXApKjNtEusmaoX5R1tOURcVkRAuXGavPrT8UziR05bq66fb0R
+	 mTYRRJaAYgdvZA6vFLmhqLObdMiSDE0SDxsxyibkYGfZ0Bf+zMglCuzCRUvrdTUSvNyUe
+	 wC7PE1a8UROe6aA8AeO3+9gXEI46lkcnXxAJSIBq77m8u0UA/8eR0oKFgC63etF/HS33e
+	 DFEdO3JmW5vb+8Bw8n4zPqp1rQQx8TrHt9RHy+AZP5TQTycGDWM7ZkbbGpuPf81xqWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ietoA2X6;
-	arc=none smtp.remote-ip=44.246.1.125
-Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=oQfKun9B;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D39606A320;
-	Wed, 16 Dec 2026 09:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D39606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B3F606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B3F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ietoA2X6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415111; x=1828951111;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=RBoTs6r5wYqfFVcu6Z9h9kAjCr3YDmQNMbyd7fcbAzM=;
-  b=ietoA2X6/CnTMc93+OF46BnSvNbSoQtAvqkF56hrYhMK4y97IUKbInH2
-   4riax1L3tJ207OByJewTrr6z7BtJzTYs6FTB4vkzBhElpuwj9AE/pwAn5
-   BmjK9l8245QqvlqxoGvjH+HuJTnv9YI31QqYmKH1Mz18x0zqMNe6jhzpA
-   irW8LygZHnzMzE0iIRmHioFp7wDCa39QWtnz3K9HI0EVgJXdqxOc8lYWR
-   aPSDW5jb1iCkYbfmKzP7WGldM7rf5YM4Iv3CN7wB2kiSnWf/LRHw+TRLT
-   J+9b5nGuK6+QTjrwiJDP/x54kjKyH/J1bYAQCzWjn83QB7QyIkCBpgGbK
-   w==;
-X-CSE-ConnectionGUID: uX8PfZkWQRGFFej3qBow4A==
-X-CSE-MsgGUID: hSu5J/+eQ76ygzf1ULOqFA==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37120174"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:58:29 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:23317]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
- id fc76b5c2-8a0c-4570-b93b-981ecffa1925; Wed, 16 Dec 2026 09:58:28 +0000 (UTC)
-X-Farcaster-Flow-ID: fc76b5c2-8a0c-4570-b93b-981ecffa1925
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 09:58:28 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 09:58:24 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 05/40] dma-contiguous: add dma_get_numa_cma_area() accessor
-Date: Wed, 16 Dec 2026 09:54:41 +0000
-Message-ID: <40e47489f2926d91d3eca53946f9c4885c428268.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=oQfKun9B
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 9312B4E419E0;
+	Wed, 16 Dec 2026 09:58:48 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4FC5D60887;
+	Wed, 16 Dec 2026 09:58:48 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AE336103C1EAA;
+	Wed, 16 Dec 2026 10:58:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797415127; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=ZIKwF6S41i6+OSmUX83SPueOsAyr+K/bVB4Nbo0iy3c=;
+	b=oQfKun9BaoYaqqC+C0fet8apxMg22eZ6bhgV+P4jZkdhsLG/sl04sRMNMku1jQQpO7nFpa
+	sjq7BWKjDxzTPQQLP8h+8wk22z4czchi9m5/ixK36i/OSmqbfSv7y4rOa9Nr/T2Qik2jnv
+	ELTmTRRrKR44lFoOPk8aXIrm4W8lICynl11AVzdgG+Qs9jF86r97CH+N9A3nwFpjEFfWjj
+	zHsMaVyuvjE6H+Q0dGtf+786nk+QMZ+Vu8bxmCXh1O+Ds3lMo0Q7gg2ZfeeveJkgXNISkP
+	Z6z4A0OqndCiVz7KYwanYB6eSf2P6un//UcO7rDIiZnC7fkGRubSTz3BEw9lfg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH v5 0/5] mtd: rawnand: cadence/nuvoton: Misc fixes
+Date: Wed, 16 Dec 2026 10:58:25 +0100
+Message-Id: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,99 +62,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OS24CMQyA4augrJvKzuTRsOo9UBd5DUQqySiZD
+ q3Q3L2GTalYwPK3pc8+s55aTp1tN2fW0pJ7roVCvWxYOLiyTzxHaiZAaES0fEqtV/419bkld8x
+ lz5s7FVciH/N36nz0ZvBRWR0xMFKmlq4LQnYf1Ifc59p+rgcXvEyftxfkwCFYpSV6pSC8+1rnz
+ 1xeQz2yi76IG1HIx6IgUdvo0bgIxsd7cfgTBTzx40Dim4xCWw0BDN6L8kZEeCxKEoUUo1fWEGz
+ /i+u6/gLPlOOsxgEAAA==
+X-Change-ID: 20261119-perso-upstreaming-rawnand-fixes-fb73bd596d1c
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>, 
+ Piotr Sroka <piotrs@cadence.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, Hui-Ping Chen <hpchen0nvt@gmail.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Lee Jones <lee@kernel.org>, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ kernel test robot <lkp@intel.com>, Dan Carpenter <error27@gmail.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-With Nitro Sandboxes, we want to allocate per-NUMA memory from the DMA
-contiguous allocator, but have no per-NUMA struct device to pass in.
-dma_alloc_contiguous() takes the node from dev_to_node(dev), and the
-per-node areas sit in dma_contiguous_numa_area[], which is static.
+Small series fixing a report dating from September on the Cadence
+controller.
 
-So instead, introduce dma_get_numa_cma_area(), which returns the generic
-per-NUMA DMA CMA area that cma_alloc() would use. This way, the
-nitro_enclaves driver can build its own generic CMA pool per-node
-allocation logic on top of those pools.
-
-Signed-off-by: Alexander Graf <graf@amazon.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- include/linux/dma-map-ops.h |  7 +++++++
- kernel/dma/contiguous.c     | 36 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 43 insertions(+)
+Changes in v5:
+- Drop the use of a the controller lock to resize the page buffer,
+  instead move on to using two loops for the registration (one for the
+  scan, one for the registration). This avoids exposing resources too
+  early.
+- Add the Nuvoton fix (similar problem as in the Cadence driver)
+- Link to v4: https://lore.kernel.org/r/20261210-perso-upstreaming-rawnand-fixes-v4-0-242fb5974d29@bootlin.com
 
-diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
-index afaf2c12189b8..5f7138ea6899a 100644
---- a/include/linux/dma-map-ops.h
-+++ b/include/linux/dma-map-ops.h
-@@ -93,6 +93,7 @@ static inline void set_dma_ops(struct device *dev,
- #ifdef CONFIG_DMA_CMA
- struct cma *dev_get_cma_area(struct device *dev);
- struct cma *dma_contiguous_get_area_by_idx(unsigned int idx);
-+struct cma *dma_get_numa_cma_area(int nid);
- 
- void dma_contiguous_reserve(phys_addr_t addr_limit);
- int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
-@@ -115,6 +116,12 @@ static inline struct cma *dma_contiguous_get_area_by_idx(unsigned int idx)
- {
- 	return NULL;
- }
-+
-+static inline struct cma *dma_get_numa_cma_area(int nid)
-+{
-+	return NULL;
-+}
-+
- static inline void dma_contiguous_reserve(phys_addr_t limit)
- {
- }
-diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
-index 90937dc7c627d..363b84284d087 100644
---- a/kernel/dma/contiguous.c
-+++ b/kernel/dma/contiguous.c
-@@ -443,6 +443,42 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
- 	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
- }
- 
-+/**
-+ * dma_get_numa_cma_area() - get the CMA area a NUMA node can allocate from
-+ * @nid: NUMA node id
-+ *
-+ * dma_alloc_contiguous() picks a per-node CMA area from dev_to_node(dev),
-+ * which a caller cannot override on a per-request basis. This accessor
-+ * returns the area a specific node can allocate from, so a caller can
-+ * cma_alloc() from the node it wants.
-+ *
-+ * A per-node area comes from numa_cma= or cma_pernuma=, or from
-+ * CONFIG_CMA_SIZE_PERNUMA, which reserves the default area's size on every
-+ * online node on top of the default area itself, all three of which are
-+ * CONFIG_DMA_NUMA_CMA. Where there is one online node this returns the default
-+ * area, so a host that reserved only cma= reaches its reservation through this
-+ * accessor as well, and that holds however CONFIG_DMA_NUMA_CMA is set.
-+ *
-+ * Return: the area @nid can allocate from, or NULL if @nid has none or is not
-+ * a valid node (including NUMA_NO_NODE).
-+ */
-+struct cma *dma_get_numa_cma_area(int nid)
-+{
-+	if ((unsigned int)nid >= MAX_NUMNODES)
-+		return NULL;
-+
-+#ifdef CONFIG_DMA_NUMA_CMA
-+	if (dma_contiguous_numa_area[nid])
-+		return dma_contiguous_numa_area[nid];
-+#endif
-+
-+	if (nr_online_nodes == 1 && node_online(nid))
-+		return dma_contiguous_default_area;
-+
-+	return NULL;
-+}
-+EXPORT_SYMBOL_GPL(dma_get_numa_cma_area);
-+
- /**
-  * dma_free_contiguous() - release allocated pages
-  * @dev:   Pointer to device for which the pages were allocated.
+Changes in v4:
+- Fix the resizing logic.
+- Make sure we do not copy stale OOB data.
+- Serialize the resize to avoid a possible UAF.
+- Link to v3: https://lore.kernel.org/r/20261209-perso-upstreaming-rawnand-fixes-v3-0-84d26960c071@bootlin.com
+
+Changes in v3:
+- Drop a patch that has been applied (from Frank Li).
+- Rebase on top of nand/next, fixed, conflicts.
+- Link to v2: https://lore.kernel.org/r/20261124-perso-upstreaming-rawnand-fixes-v2-0-69db17ad07bd@bootlin.com
+
+Changes in v2:
+- Add a patch resizing the bounce buffer before the BBT scan, which
+  fixes a potential heap buffer overflow reported by Sashiko.
+- Convert the buffer mapping in cadence_nand_slave_dma_transfer()
+  to dmaengine_get_dma_device() so both ends of the transfer are mapped
+  against the same device, again as suggested by Sashiko.
+- Link to v1: https://lore.kernel.org/r/20261119-perso-upstreaming-rawnand-fixes-v1-0-0c95641b550c@bootlin.com
+
+---
+Miquel Raynal (5):
+      mtd: rawnand: cadence: Fix DMA device dereference when DMA is disabled
+      mtd: rawnand: cadence: Only copy the delivered OOB bytes
+      mtd: rawnand: cadence: Size the bounce buffer correctly
+      mtd: rawnand: cadence: Scan all chips before registering them
+      mtd: rawnand: nuvoton: Scan all chips before registering them
+
+ drivers/mtd/nand/raw/cadence-nand-controller.c     | 84 +++++++++++++---------
+ .../mtd/nand/raw/nuvoton-ma35d1-nand-controller.c  | 24 ++++---
+ 2 files changed, 67 insertions(+), 41 deletions(-)
+---
+base-commit: 91d67e9cb907c85ad19e23bbb5657f467833c532
+change-id: 20261119-perso-upstreaming-rawnand-fixes-fb73bd596d1c
+
+Best regards,
 -- 
-2.47.1
+Miquel Raynal <miquel.raynal@bootlin.com>
 
