@@ -1,47 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431966;
-	b=YLolazbb0dBsHNTkwS6W8mw11Pk8vkEuuDmed93GGee0PzJzeT3w2fAByTf816ZkZxFq
-	 ETKgMVMBCvt5kulGyTkqjl552WgfmYFwr4qh2Sfmybkk7MHhWsPAgRAjyWPfg/9MvEpsO
-	 gJpE3d008O1O4IzTyPW8ToF/qxypq9EjXzG1F1p0Gz7ZBVLQVFJbzNAxgOkGr8pQHlhlK
-	 OlJoG7s/Wh8rvQzoTjFWOuxoAtSotKSHkHCsrPSB6tjgrQGgMPGoApL8E+3RS5YwCWnF2
-	 kbTgO8+G5iWmLZodGUUQCHypJTOX4VSW7dlgSZjhlbECmozmt7HH2Adi5Mg7+bcjoaA==
+	t=1797432046;
+	b=KtIcFuxQ4Q1lgRED6Dy0+NnVDng45STNjdj+gwaY2grF4gTXt+P+JlYiAIxccyjC0q7c
+	 RCJj/+4wrQEbR65MOh1zWAXYEozptHN/+2EabAoHMkCFRiFmZm7LPsl2i+Kur1CmnOPzL
+	 /3uY+9jeVQL5B9vW3TRlVzhdnJ6QbzILM+ZQvRcagLOlZ5rL4v7b+o3YIturjTPcLf6yN
+	 R+PGdG/SxeMfOzQpiiZru7UQ9p4Txu0p8qfPPTVe6VF1Ym7E6KBIIsW660BJzyruhcAoi
+	 tsdtF3rkN4wKmnnOlurE71UQV3AI3Kq27RwFa3kgXj+HotKY2cOyJmIcgjOMdc8TsHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431966;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ED/2qpa5WML+sLRQZmdRZNU6QubUYTMwzgO8BwP6g78=;
-	b=dXVXNJ79+MboRGKMlzc47M06BLm/da0KFxD0xPdwD9+jArrov90h82P/RhwkDyKuDWKC
-	 FFTKr9pI6PUyPGPNcIxfsbr5FAiKEJuqn1ZdaB6nPRxSvRkTVqtxOk+b9OnH90NerioP8
-	 FaIjgwY/VcLShA3f5y/QqdvfmXuGqrvV4SrQQPaFO+G6tvFCsj/GhhvYgJNo78uRH5GnM
-	 JJOIJMcVt2qCYuV683iPL4Kth5JSj/ZgyfvIJVpBt2jXcf8BHkVg130yMS2zAi5hNbp8c
-	 gI5S3gSBbx0biGESxIR4xzAEx44Y59u8jVQECDzqJktJq9vVTbsEII45zGyg2IKV5MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432046;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=b4o8U+3r76AeEXeYmz6sbcKtLj2i0d3yvwyplEmtYnE=;
+	b=QEhmHaBkwiln9RY6mzrC6GDzifA2jC0Ogdt86oT0ZrbT0/gzk8I9hhrRtO8/jaGn4ekk
+	 fJWzisGgl6OyWfiUQWEGgArE+sof6Lq9x3IFC/RZKc8mMERrH/MUiV7Vx7vxVvIWN1UQw
+	 oZZe74B4DM/QTiOXweQihtyVhEP2UkGerXEgytQdQLwy6aRdk78+02GFZEUwJPZdaHHhW
+	 Pr4CPXzTBPTnszT09AJbK3IvAIwLdPAgXqCDMhnmgBMVqkYOZX0PKVG6HbRil+aHduRg6
+	 Id98u19afb3ApXabcZ1nKKff/VK3vYwyGi0vlE2q5uBpSl5RlC972ndghjeSh22UdzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThRmpOz4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JXFIyN4Z;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GX5+uW4p;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDC6606A31D;
-	Wed, 16 Dec 2026 14:39:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26667606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26667606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThRmpOz4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3A81F00936;
-	Wed, 16 Dec 2026 14:39:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431966;
-	bh=ED/2qpa5WML+sLRQZmdRZNU6QubUYTMwzgO8BwP6g78=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ThRmpOz4N0F+Tjj1mtdVk4r6bVebXWe2JHi9ilbT8mKL3Y4gcxssVq5WB1Oy7Vly2
-	 ffARavJH9xnew2aJEFp/s/ZmXdjzUZfA9LLYcJv3lOG3dtXvtkEyZ9YxKV59M0QKW1
-	 xsxKXJo/RuTJqkplYmU7b6Kr16Ex2N7NQw0RAeBBRtsuRY8uNaDY5GuMFrLdyVD18g
-	 orqVw/xDQ83W2R+RcqpwmHs4/QqMVbf1Lkbg/xCLkRfZEGvEsSTDOwutxfCn6Ds75b
-	 qayre6MsQIykYtQFTaH5eTzy3ULt0Vu0byrRaiAFvdBj5iL+d34SwyNPlU6tRUJchx
-	 LEpFyo/ehF2pw==
-Message-ID: <84ffeef2-3857-4f70-a6de-a07c6b96277a@kernel.org>
-Date: Wed, 16 Dec 2026 15:39:12 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JXFIyN4Z;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GX5+uW4p
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbL99258930
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:40:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	b4o8U+3r76AeEXeYmz6sbcKtLj2i0d3yvwyplEmtYnE=; b=JXFIyN4ZcdO9mqeQ
+	rZaUoceVoPYlN0VYyrnqWWCekyGot1rlQT2KNZeqYzNJ/NIvOhyPpfoKffuwhGsU
+	Gv5sdnQkNPNc3t3w3cotNHAaifgIL8oDdEfeRWmfdPPinTwwZguCvUtn7OBrBZNj
+	Ubg4AN100lFdqGz1ehO46eDAVFmaPFuN4XJNm8lsP0g8u5cwk/IL0f4js3KKQFzS
+	hc7hwO9t1Ed4jVg0rkn3Xkme+Ga9KNCtL+TBy9LiASuUFxf9KF4Yw+dvHSyM8DF6
+	zZjSvPqApRxKHHuty/55DX3S6y8thmRGquLhky8jd2BCLBWMaHZOGuE6p5sRxh+r
+	wv4HBg==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0h7nt-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:40:45 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f01662579cso140569e0c.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:40:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797432044; x=1798036844; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b4o8U+3r76AeEXeYmz6sbcKtLj2i0d3yvwyplEmtYnE=;
+        b=GX5+uW4pr17kVsVYTk7f65fLMrQryKy1bvyWpAq35FF6jCjW46LuEBCL8WyXEIy0K9
+         4aU2Mbr4+Fu0RVXKV6PiYgJ/5sduPE5MY/PiIocKRaV3Qi3QHWGHvQc0/4npi4YUXezz
+         D5uQB5AY7b4SNEWHVaFgY1ZCqMcRUg9vr4hyxAszxBS9lJ2lIegCxQhBLWCg5k3b3mN1
+         yP8S4kNsycJoeXxHtVaYBoR5kdsBfk2vRB7nIlI+HqpLzyFu2n6PeSkWvqCrLJy97VAo
+         Y/bJJs0bKsZsZZx3HY3HLJfSH0YcRgi7X1L4Ia3EtGYLeXJ7sadxdhSAn372tyaMjGWo
+         6Amw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797432044; x=1798036844;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b4o8U+3r76AeEXeYmz6sbcKtLj2i0d3yvwyplEmtYnE=;
+        b=Lqa2FnxdvkK6AmGNLF8OQg/F2LOy6jss2iISv6FUP3quR94jrdZa8RntCLLmx91ZbU
+         nzcLcTL2xfHmMvQTYwH0lyTxTvie8gIrpMZOuxVwlSbLIBunv8nTab4G6TpVd/QegyrI
+         7gjEbk0+EMFypFaHkYqr3LqjXuj7zlQN360owFG/TqupIuPaVXHLdWFX1ixMp4jqx8Uk
+         e/2CUP6O/pQpRtfoMCTD3fsmT1lCNuq8pk7pbXn64LAAQdoM+cG7Z+J9YyF+8KnZrwWf
+         CnoQJOkhSYRgjyeKDJzgER33DWMPacIUQAGZ5wVnPHTU/3zzCI6UB7wldEM6M5n3w6mR
+         H4eA==
+X-Forwarded-Encrypted: i=1; AL+hErEI/DMprl3GlmXj4yHRaCNT/rdfsHzmo+LMUr87PnEwCt72k3QBqy9iu+4oc1wJNXjNURf9pWFLmUgaAHA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJeG9SgOlbWAxu4QEGuQB+aKRlM9NJeWkLGqMN0+2Z91k+K8L2
+	kapp6hldwtbN9ENDkF4GLpLR7SgEU9auMGuf00Aex5HF9SeSWwp45xBnZ4G64u9urG6aCEQd6AE
+	u3JRVxF8/Np1LVYk4U5N+oc/KXKVH56HpXr7JHglQ/GVxI9uEucWkQIe/weOrlWKgRKc8pKwijv
+	w=
+X-Gm-Gg: AZFdTZenGG9nW2hq2riPHuxh/ztBAOntWJ/jv5IyaZI78+UlOk0O6eFlB78lwLW/v/4
+	J0ZfesICciQQGsGI1nSZOineBTG1nijV+UIrnwyP2tNDCglPrs5NCgun6g6N2+cRI09jIKaxbL2
+	TrHqd/tLm/HnHbj6P7z334bl0BECPn+4i3NS4HP6cl+N3gvpGQVJvFZ9Tlr/pZsyno+RDW7YIj0
+	kmKExiokjo1mLjBYK62Cd6kropVz+0vKV8JbfWmgSoLcOcY7ZNUHADuCZYpEe73ZztRTaicm/jH
+	2tRSuL6vAufVygxGALyHyspwrIO4rPpQIy3moS7QaTInmIUjfXLJakX6e/LBTt/Eys1J2XnqGpM
+	LfVlCMYzvLLZs/y3iqJuhFR6Xde015QjTJIoc1j+OQuqVggqCgCj/0A76hQv++0MI7x/WIwU8ZW
+	Qonayycw==
+X-Received: by 2002:a05:6122:4a02:10b0:5f0:6027:a2a4 with SMTP id 71dfb90a1353d-5f1ab6a52e8mr1622858e0c.4.1797432044081;
+        Wed, 16 Dec 2026 06:40:44 -0800 (PST)
+X-Received: by 2002:a05:6122:4a02:10b0:5f0:6027:a2a4 with SMTP id 71dfb90a1353d-5f1ab6a52e8mr1622847e0c.4.1797432043689;
+        Wed, 16 Dec 2026 06:40:43 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e934f3sm84543366b.21.2026.12.16.06.40.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 06:40:42 -0800 (PST)
+Message-ID: <282f437b-7072-4e94-bc45-11797b254f71@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 15:40:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,120 +118,76 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 11/17] arm64: dts: qcom: hawi: Drop invalid GXCLKCTL
- fallback
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jordan Crouse <jordan@cosmicpenguin.net>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Taniya Das <taniya.das@oss.qualcomm.com>,
- Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
- <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
- <20261216-flying-meerkat-of-acceptance-b51e0a@quoll>
- <hc5lq2u7d3neekqstmbnqazblzfvlilelbckelaaebg3lwagvl@pv3gm5aawppp>
+Subject: Re: [PATCH] regulator: qcom-labibb: unwind failed OCP IRQ setup
+To: Yaohan Li <shunsheng1218@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Dan Carpenter <dan@pereq.eu>, Dan Carpenter <error27@gmail.com>,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201070615.3115855-1-shunsheng1218@gmail.com>
+ <64f2d219-3050-4b3f-859b-72f59231503d@oss.qualcomm.com>
+ <179730043802.1585171.5132603990452092294@gmail.com>
 Content-Language: en-US
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <hc5lq2u7d3neekqstmbnqazblzfvlilelbckelaaebg3lwagvl@pv3gm5aawppp>
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <179730043802.1585171.5132603990452092294@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: BHaZi4vjABSdI1daQACviSoVixemIuwp
+X-Proofpoint-GUID: BHaZi4vjABSdI1daQACviSoVixemIuwp
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b22a2ed cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=CodXhbswZwCHeWpB5fEA:9 a=QEXdDO2ut3YA:10 a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1OCBTYWx0ZWRfXzUcVrTU4cmqR
+ BvIdPlgBlGXYGXQN3SO8QyTr1BJLVGX/xBa1/MIFiaL/Yk6NodM5yhqWkSpFg8R5LWW3riE4W5P
+ T8KCKCDolMS2ehKi/TtkCDeMkObQW20=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1OCBTYWx0ZWRfX9ogcGCaCxW8m
+ kgJAE4wwzDo5FvgDekVhURs5ER+PmBHk4cqS/Z7ge9zPF+Cl01j3Z9xvL9HATBZ2sfKyTl9ar14
+ SB8fGfQBVghchHD13ey2lsRDeUxxi+VJsx9dwRfDcRD4aoXDFiIeMR5A+gRUn6ltapPilLg7i11
+ eET9tD5KWBZax4IT68lAGWLxvywk2aoFv4J6G5x/zA1xqu0qfgNRwXR1Y/2ycDunicv/bqKRVOM
+ Z9vksSVueIUcZFWM5WkGiV3PTWL97culoZp1TC77X8JobTPm82scxSe+lo+DjV1z91iTaVBIqQQ
+ 8L5DZXSkKNtF23ORKvq+vn60IUtYoL/XIjV/vYQdbttLkh8R+C/cCaKSVmNL5aW60E5Qe7kL971
+ drRcVjpuxtRdkD/0lxICZs2U6pql0+2moA/ZrYgqG/YTA4jh/fWzZsoklZiWKcW3NUscTVcq9UQ
+ RvD0iUpvvqhRKqPtzYA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160058
 
-On 16/12/2026 12:34, Abel Vesa wrote:
-> On 26-12-16 10:07:39, Krzysztof Kozlowski wrote:
->> On Tue, Dec 15, 2026 at 08:37:02PM +0200, Abel Vesa wrote:
->>> On 26-12-15 19:00:36, Akhil P Oommen wrote:
->>>> From: Taniya Das <taniya.das@oss.qualcomm.com>
->>>>
->>>> Hawi GXCLKCTL does not share Kaanapali's register layout. Remove the
->>>> Kaanapali fallback compatible so the node is bound only by the
->>>> Hawi-specific driver descriptor.
->>>>
->>>> Fixes: 6045db811eb4 ("arm64: dts: qcom: Introduce Hawi SoC")
->>>> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
->>>> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
->>>
->>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
->>>
+On 12/15/26 3:07 AM, Yaohan Li wrote:
+> On Mon, Dec 14, 2026 at 12:19:37PM +0100, Konrad Dybcio wrote:
+>>> +	/* IRQ polarities - LAB: trigger-low, IBB: trigger-high */
+>>> +	switch (vreg->type) {
+>>> +	case QCOM_LAB_TYPE:
+>>> +		irq_flags |= IRQF_TRIGGER_LOW;
+>>> +		break;
+>>> +	case QCOM_IBB_TYPE:
+>>> +		irq_flags |= IRQF_TRIGGER_HIGH;
+>>> +		break;
+>>> +	default:
 >>
->> Commimt msg is not sufficient to justify broken bisectability and users
->> of the DTS (including CURRENT user, so the branch where this is going to
->> be applied). Please do not accept such compatible renames with such poor
->> explanations.
+>> I guess we can drop this entire hunk (as a preciding patch) to trust
+>> the trigger type provided by the fw
 > 
-> Really, register layout difference doesn't warant this fix then?
-
-Register layout difference is just too broad. One difference is superset
-another difference is incompatible. How could it EVER work in the first
-place if this was the second case?
-
+> Will split that out as patch 1/2.  Before I send v2, could you clarify
+> two details I noticed in the driver and DTS?
 > 
-> Or do you want a better explanation than just "register layout
-> difference" ?
+> 1. qcom_labibb_set_ocp() also manually writes REG_LABIBB_INT_SET_TYPE
+>    and REG_LABIBB_INT_POLARITY_{HIGH,LOW} (0x11..0x13), which are the
+>    same QPNPINT registers that spmi-pmic-arb's qpnpint_irq_set_type()
+>    programs from DT once IRQF_TRIGGER_* is dropped.  Should patch 1/2
+>    keep or drop that manual polarity setup in qcom_labibb_set_ocp()?
+> 
+> 2. pmi8998.dtsi defines ibb "ocp" as IRQ_TYPE_LEVEL_HIGH, whereas
+>    pmi8950.dtsi (and qcom-labibb-regulator.yaml) uses IRQ_TYPE_LEVEL_LOW.
+>    Does LEVEL_LOW on pmi8950 IBB match the hardware design?
 
-Yes, commit msg must justify it, IOW, it must be obvious that NOTHING
-absolutely was ever working and everything was completely broken and
-never tested when this was posted.
+Hm, it may be better to keep them then..
 
-Best regards,
-Krzysztof
+I *think* ibb should be high on pmi8950
+
+Konrad
