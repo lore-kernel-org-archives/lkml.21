@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417113;
-	b=Hy0anip03fXAW4A5glBYKMJJTnoSXZ4J9T7yhSFAi4SzmyIU7lYMgcDKwCIzcbAbmrID
-	 sC3MCmCbo5JZiK3PhVWnzOi9jXbf3cOQOsYaAqdYI4P7uJMtZS/up9RlDrJZHKxyjTjnT
-	 2l8YyhpBuegBMLN1fg0a+CY39tcyPgX9Xbb7KY1HH6RlB17pi4XXJ+smgTc0TKaf+3CDr
-	 wNlRvzEUDc/W3UNKCsOx047+ZtzhJmcXLOCljDLvwpYWhvu9WTeFcSFqLEgotkYpRjtc2
-	 6B+hvQMGovsbMjGEMk2QmrOoig5fPhkvYIA+j09cpQrUAti9aRnl30EsMhca06FEYkw==
+	t=1797417116;
+	b=eFh/Za/6l+dqLQtN+4swgYAC4c7YLFkkDOXo8N0dpu1VU4X/aL3lA4recSOpacTYWO2A
+	 OieTPf/wfjdnGkSFbkKggbd1Ytcf4yZC/f1ULovvJeNXc7bSrLBHlHnpr9sfEASRmpKu8
+	 jwSvZD3fyjfsb5QVryB+7Ular+bbtOSymPpZNT2W+fNm5CDSimT3lnztGFb6O8FNUavjL
+	 TIghLQnIl09HZzg753+Mb1j462JytTQHQI/7H7QM91xOcgMg0w7xQAdHOoRw4DNpEh/4x
+	 W2oESjfLysjFwOpA7haMP5QAuADBlldLdGgS4nj++J3vEtvf/ATwD9NTNoEXLU4FBpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417113;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=PTxkb86VAb6Y4aVpiJUAaOgkxnvrGAK3HZ6EziSbswg=;
-	b=Ap8FjSQ+C+GNKSF/tdt9LDiTOTKAknv1SuMWedH+sDem0iD/gh5xO41dnSlzHBdAVSC2
-	 hipWsl+IKG95R//QbWFBc2jhspeOvrfO1LB/aTogqsxiZWRi5b0MuVKQXVfS5nIAmZMRA
-	 jY5bADhWJAUU5HcZ5jTlls6jdpcH/zlqurZVk8MA+kt/aGl6mZjR5pX2MdZJ543vDNf+H
-	 CNh2JE0/7fj7iP7S+guaSho5beYm6xJGtj6x4YRGevNky+PCTIeKcEbZL5EKMIf2X4Xnn
-	 azlXtyfGg/DfZlHdPWFM5rGujW9XOM+hG04RKDMZsUOdk4hb5z5fVTXOyJaar3soT1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417116;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OANm/jpyCSlaQq0Vjh8pnKgr0DrDR8D0P9KUJRKYd+Q=;
+	b=DQOKtnxxcqYNZD5i7wTj09016S0OLn5A88BG48oQNdIIJ/J1yCPA20Q21N4onzCRR9V1
+	 2YqekYystVxZAj7muwTpHMo2zta3aq25TuPz0HpigoQaR+SBKd5CCDnF2r+RcnJqUNhaZ
+	 DWKwNBdnm6Z7feLd2A29wJDyh1G1ysaw/QY4Sip1IYHZRPEtAEsQN54JjT+qmKtnZJxMg
+	 dU4Hg1ZM1v/BMNgENDUnKnptqAfINBkAjHg3IcrtTaNuzdx/fsUV9s4xB4jeV8D7CaUIl
+	 0qH5pWjEMX0k/Ke8KrmdOokXCghZixtI4amMwGdkJk+kkrhz/TUMe0svYKyhxbAfCvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=58WTMW5Q;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=fqA5n7iV;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D37D606A32E;
-	Wed, 16 Dec 2026 10:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D37D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18936606A334;
+	Wed, 16 Dec 2026 10:31:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18936606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=58WTMW5Q
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jq9FY10LKz4x5TB;
-	Wed, 16 Dec 2026 18:31:45 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797417105;
-	bh=CS4bLJ2YRPyHZqM0pKOuIe7a0T99N7hwrRLmsmvMZv8=;
-	h=Date:From:To:Cc:Subject;
-	b=58WTMW5QliqHdjs2j6Db8R4riqLPXtMX74rEE/glgglrBa0q4tD/y6yIk25eSGv9p
-	 J7gGaiIsNstuzkJUYlaByqaGLkn1l9j+72mdeHUz6sbIEFbEMwHOplYK9V17ZXgkbt
-	 29EKfkVA/xTg05LU5/FdMQ9Z808LYRCgLX5ROzeN8oUuTGSCg0dXy9X+iK3YQ9gMKT
-	 0zkyPmOXX6eUJstxNlsPr2d0hAgoRvXk8v3fZaio8EO2FVzhJtyhMxpCw6IIV5WeVc
-	 txncr6vmkPFYqi0jO1AGHYnQttukvIlltwe92wXpjxKM8DXoMk1e4Yl5jdvAfIAkT6
-	 k1xhHx8oobP4w==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6BGAVdXc066317;
-	Wed, 16 Dec 2026 18:31:39 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Wed, 16 Dec 2026 18:31:42 +0800 (CST)
-X-Zmail-TransId: 2afa6b22688e8e1-f1c37
-X-Mailer: Zmail v1.0
-Message-ID: <20261216183142377rviBoO8N43bMK7K0jQ0Cw@zte.com.cn>
-Date: Wed, 16 Dec 2026 18:31:42 +0800 (CST)
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=fqA5n7iV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=OANm/jpyCSlaQq0Vjh8pnKgr0DrDR8D0P9KUJRKYd+Q=; b=fqA5n7iV2WVKEo9OqfG/yyArog
+	4YBeOJqHBU3aKzRCjcv6hATHAD1UVfxGU2DPFK3MbtKg9hb5AUQ0DC8KZJLSs8/iRjtYQAEYUNJ9K
+	qafDOFVSjn5UQZKcYOXSUCdsCCqsFs6kUeCTPed2tfiB/2vE7MbPI5q3FTBlKG6IBaCOLC72iaWkP
+	53UVJXKNgNGnrJ2/Ok3SQDGCgbW1HN36+7ZggBeyz/AVIq4tRYRd37BmQ3NAXuu62Wj/EDu3sC+R+
+	6i5NOrSvkFtY8fh5MBURS0Wi6PV5P4vIx+zGAEKnnx0vqAU0fuERhuAYEGZrgFcp3SsZ3LG3a/E2c
+	W1yxEbNpEMwpB8yD8zZ/MKR7+KHWYrJwqhhy2GkSy62h6oHby+uCU66e2+zo0hv4fSFJyeofIbpsS
+	hlrILFhTmHOAMRR21MsZCbowUg/WrbkBTvO1KjiqKLfluBzgaMXbIinCn+yYadvOmBrcl7bV51tZS
+	vIb7w6GjxuVvwXNVcwiKWB8m;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdmIX-00000003Wl4-2oVD;
+	Wed, 16 Dec 2026 10:31:50 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 13/23] smb: smbdirect: fail a connect from another address family
+Date: Wed, 16 Dec 2026 11:29:32 +0100
+Message-ID: <7343f72a886f9db9911e687b54f2af6b43165f83.1797416283.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797416283.git.metze@samba.org>
+References: <cover.1797416283.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,57 +74,54 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
-        <linux-mtd@lists.infradead.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIDAvM10gbXRkOiBmaXggZGF0YSBjb3JydXB0aW9uIGluIHBzdG9yZSwgbXRkc3dhcCwgYW5kIHJhd25hbmQ=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BGAVdXc066317
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Wed, 16 Dec 2026 18:31:45 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B226891.000/4jq9FY10LKz4x5TB
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-This series fixes three independent data-integrity issues in different
-MTD paths: pstore writeback on device removal, mtdswap discard handling,
-and the raw NAND software ECC read path.  The patches are self-contained
-and can be applied in any order; there are no dependencies between them.
+If the socket is bound to an address of another family than the
+destination, rdma_resolve_addr() fails with -EINVAL. connect() of a
+TCP socket fails with -EAFNOSUPPORT in that case, e.g. if the server
+name resolves to an IPv6 address after a DNS change while the client
+uses an IPv4 srcaddr=.
 
-Patch 1 fixes mtdpstore_flush_removed_do(), which writes each retained
-zone from the start of the cached eraseblock instead of its own offset,
-overwriting the records after the first zone and writing past the
-eraseblock for a partial tail zone.  It was tested on next-20261130
-(253f86660c1f); drivers/mtd/mtdpstore.c is unchanged in next-20261204.
+Check it in smbdirect_connect() and return -EAFNOSUPPORT, so that the
+callers can handle it like for TCP. This is a prerequisite for the
+next patch, which lets SMB Direct connections of cifs use the
+srcaddr= mount option.
 
-Patch 2 applies the emulated swap header page shift to mtdswap_discard(),
-so discarding a page releases the intended page mapping instead of the
-following page's mapping.  Discarding a range starting at page 0 drops
-the header page from the range.
-
-Patch 3 propagates errors from chip->ecc.read_page_raw() in
-nand_read_page_swecc().  Without this check a failed raw read can leave
-the bounce buffer and OOB holding the previous page, whose ECC is still
-valid, and return that stale data as a successful read.
-
-Testing: each patch was exercised on an x86_64 QEMU guest against
-unpatched and patched kernels; the individual patches give the test
-setup and observed results.  The series applies to next-20261204
-(29beb21c21ad).
-
-Shao Mingyin (3):
-  mtd: mtdpstore: preserve retained records when flushing removals
-  mtd: mtdswap: account for the swap header page when discarding
-  mtd: rawnand: propagate raw page read failures in nand_read_page_swecc()
-
- drivers/mtd/mtdpstore.c          | 7 ++++---
- drivers/mtd/mtdswap.c            | 8 ++++++++
- drivers/mtd/nand/raw/nand_base.c | 4 +++-
- 3 files changed, 15 insertions(+), 4 deletions(-)
-
+Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+ fs/smb/smbdirect/connect.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
+index e7db80587e8d..e4f20f7b0cf3 100644
+--- a/fs/smb/smbdirect/connect.c
++++ b/fs/smb/smbdirect/connect.c
+@@ -45,6 +45,13 @@ int smbdirect_connect(struct smbdirect_socket *sc, const struct sockaddr *dst)
+ 	if (src_addr.sa.sa_family != AF_UNSPEC)
+ 		src = &src_addr.sa;
+ 
++	/*
++	 * Like connect() of a socket bound to an address of another
++	 * family, rdma_resolve_addr() would fail with -EINVAL.
++	 */
++	if (src && src->sa_family != dst->sa_family)
++		return -EAFNOSUPPORT;
++
+ 	ret = smbdirect_connect_setup_connection(sc);
+ 	if (ret)
+ 		return ret;
+-- 
+2.43.0
+
