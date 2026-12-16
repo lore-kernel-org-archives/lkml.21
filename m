@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435504;
-	b=ey7GqJvjVj7w3qDOgk24xj8a+kfde+IEf2Zb+tWFaWXLFaEQZuHNnLHyg5nDJQdCRfcu
-	 Hj/FONedMw5P2Cq3hfClVeq0Sf6WKVHMyUo6jwpqJFmfb3pg30VXVinVXUG/Uzgqfj1uL
-	 T8bIbOmdjRJY0Eu6fVDfW8OVq2MBamoJ+eNGXtY0ueZ9Q0L9GSzpWKv6ceJ0L3C9O8Gbd
-	 Jpce3hBM/OVOd8Gt0kJtSqIY7STBE4iVY656OzSMhfUGCbLPKDX9YY2M8rRBtmJd7pvMH
-	 SIwLftkt7wppQNsreT8NdjY33HhDbgKrKHhvY2PAccL/lO4kCK7ZlyA+OS2o6Y6lYdg==
+	t=1797435536;
+	b=pH1wKWLo3v3ZyETlVdnK5BEdQK0I60SUIGtF6DlUd31Rb4x2M5+80qj1qxayhGZlTXtu
+	 eaDCGJ/JmoczrR/pCF/fn+Exfy5VHTxCHAf9lr+ZHRH0+Ns9VQn4Hyj4DKL4JmS7HWKwD
+	 mdoAHNQY/HcTWIU6GIVL2J9EXxlvIxc3puWpy0+HMMac7EGdWVXQ7xnmzJyd7pP6mSEZf
+	 C/e5S4EJQwFPqsOh5SIUefzdNl9nUW4DWKC4dt8LX8N3D19ul2e4tmTd68/aJGU+VQ6R5
+	 lmuCBxbmlEensOt7CwIJIz9j2wZoK0bkLiXh18j9zeFxlxMdXxHzUwwo5ShGkwjIdgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435504;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OhJFWG1Z6gS7duwPPyTt5yQumds1wLPvmOBB8Vy+L0c=;
-	b=fF2bDZ+q9CflRkBaQC0/mBlJ/2rMouVzv8PUyGDBEmq8AV0R99nNpFexURDQhto1zit/
-	 R9Lv9JWojvmtWSN+VtzGYPrx0o/5TncTe1Bl6VEzsL3SbG6WohtSRBg+tjKWjHQRrK9tp
-	 trqkgFpEqesxVbS4CX8E12gamA5/4ZqDXzNZ4Rrn0FC6TqShayQKfLTMPyYdOQbhv3HeL
-	 GQ+5zKofsGR09ejZlVgigizuiPklIHbZ7Fpaibg+wi+vVJ2jvcsPacbdMaKzRZu2uD9QL
-	 q9pa7toj1Aysj8mJ47ci+K5Fwok5e61ubnO5Tu5yMCRzBycnCnwjwbPQcZAI7Ug8d6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435536;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=4epeED+FTya3qcs3NtVghLyst+nlghe9WNh9vHSiOQs=;
+	b=C4yPp/8+doGvEqNEKVae2bUPiFau61vfZ5rVEfHu8Y+WbDHxeCcij0v63ZrpZP/WqKsp
+	 DHpQqkUVCJarH3OwQ8O8VCugLwyyPDhrgYTZkasVtoeEvCJEpDlyRAb2lmBZxg87FSCPV
+	 5ujCfkE+hgJrBvRDILONMbkislwepOgrUm+n6WiYFpcunIY+XCN+545OTANGd11SCVCvN
+	 0M+DE8bI5g3OMRQCVOUQaB3678Tb3P9JOUCj1OYvNFapp3q1uCG1D13olkO4FOn86xWhA
+	 2on0AyrukZMiG939WmhE0RG2csTTAbjbwCzP7utiEqb84L4o0+Qy5b77p5r7snK+JBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oet5sjFW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HpmcB8yC;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 64EEA606A320;
-	Wed, 16 Dec 2026 15:38:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A88606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:38:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A88606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oet5sjFW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 847AA1F00936;
-	Wed, 16 Dec 2026 15:38:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435504;
-	bh=OhJFWG1Z6gS7duwPPyTt5yQumds1wLPvmOBB8Vy+L0c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oet5sjFWfK6DWq9TUySXENo01mFW1JQq9fonFa8dEhULQN6K16rA09gpk2GcFSze+
-	 3BG57jXbYZixIIKsBd1yIsMpXjtmbxzNpVbr6dSnHTrFrncCERi5gEo/TSGnd+eFvO
-	 7btbwiEnsMbdWeW6MCnItldT/0s+XpKZbcwEON5kMAktqFhPnuVmwaLIZdYivdk6B6
-	 +LGfJXx68oTvp7d/+FFenz97PWkhhB+6CyPYmvc94DVxTpk3UVC8m3VfOeuPLfjx6A
-	 dUAvgcBw+/gC29zEA2Q/ArcKfLs4XQwezEmvN93yw7k9fq+82rUTnak/YmNJKStxd3
-	 4dPfO580nywUQ==
-Date: Wed, 16 Dec 2026 17:38:19 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v9 07/11] nvme-keyring: add 'dhchap' key type
-Message-ID: <ayKwaxW4ZSkPc6tE@kernel.org>
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-7-6fa48550137d@kernel.org>
- <ayKvMc_2DtaacWAn@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HpmcB8yC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797435534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4epeED+FTya3qcs3NtVghLyst+nlghe9WNh9vHSiOQs=;
+	b=HpmcB8yCUWBws5Kr9zHrvAm3A6feoe0ZXBOLyR9NQFG+NJ/T1Deex9akRVqv8S26WVJnhS
+	H3kxzIiahPXyu9bCoE7KPtOhGsoA6t4Qie7jlUshAhO9Aei7pxxSriYzsjLF5sF8Dn0PqC
+	XdOvRMEGco8S9rrzZrm8Prr65eeoGaY=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-609-LxzFvPrjNx-JWjOAkvrEng-1; Wed,
+ 16 Dec 2026 15:38:48 +0000
+X-MC-Unique: LxzFvPrjNx-JWjOAkvrEng-1
+X-Mimecast-MFC-AGG-ID: LxzFvPrjNx-JWjOAkvrEng_1797435526
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5460E180035F;
+	Wed, 16 Dec 2026 15:38:45 +0000 (UTC)
+Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2F8C41956086;
+	Wed, 16 Dec 2026 15:38:40 +0000 (UTC)
+Date: Wed, 16 Dec 2026 10:38:38 -0500
+From: Brian Foster <bfoster@redhat.com>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	agruenba@redhat.com, tytso@mit.edu, adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org,
+	yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
+	yangerkun@huawei.com, yukuai@fnnas.com
+Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
+ dirty folio
+Message-ID: <ayKwfpyMcsDNTVHx@bfoster>
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+ <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,38 +85,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayKvMc_2DtaacWAn@kernel.org>
+In-Reply-To: <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On Wed, Dec 16, 2026 at 05:33:10PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 16, 2026 at 01:04:07PM +0100, Hannes Reinecke wrote:
-> > Add a 'dhchap' keytype to store DH-HMAC-CHAP secret keys.
-> > Keys are stored with a 'user-type' compatible payload, such
-> > that one can use 'user_read()' to access the raw contents
-> > and the 'read()' callback to get the base64-encoded key
-> > data in the DH-HMAC-CHAP secret representation.
-> > 
-> > With the upcoming keystore rework each key will hold a
-> > reference on the associated keytype, so we cannot have the
-> > keyring and the keytype definitions in the same file.
-> > So implement keytype 'dhchap' in a separate module to avoid
-> > circular dependencies.
-> > 
-> > Signed-off-by: Hannes Reinecke <hare@kernel.org>
+On Wed, Dec 16, 2026 at 06:39:09PM +0800, Zhang Yi wrote:
+> From: Zhang Yi <yi.zhang@huawei.com>
 > 
-> Great, you go this i.e., it should be along the lines key type
-> dead removal compatible way to add key type :-) It is something
-> I did for v4.5 timeline but decided to postpone v4.6 because
-> dropping assoc_array was enough for one release cycle.
+> A folio dirtied by a buffered write that covered the whole folio may
+> have no iomap_folio_state (ifs) attached. Partially invalidating such a
+> folio, for example when punching a hole, cannot clear the dirty bits of
+> the invalidated blocks because iomap_clear_range_dirty() has no
+> per-block state to update.
 > 
-> I don't give yet r-by, as did not check the code yet in detail
-> but the basic package is what we want.
+> When the folio is written back afterwards, iomap_writeback_folio()
+> allocates an ifs and marks the whole folio dirty, so it submits
+> writeback for the blocks that the punch hole is about to free. If the
+> I/O completes after those blocks have been freed and reallocated, it
+> silently corrupts the data of another file. Most filesystems drain
+> writeback before punching a hole to avoid this race. ext4 originally
+> did not do so, but adopted the same approach as a temporary measure in
+> commit 3c612a5720942 ("ext4: drain writeback before removing extents on
+> the iomap path") when converting its I/O path to iomap.
+> 
+> Materialize the ifs in iomap_invalidate_folio() before clearing the
+> range, preparing for ext4 to drop the writeback drain in
+> ext4_punch_hole().
+> 
+> Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
+> ---
 
-I take my review comment also as a review comment for my patch set
-because it is good to document what we expect when defining a new key
-type:
+Personally I'm not sure we should try as hard as Sashiko suggests to
+avoid the ifs alloc, so FWIW:
 
-1. Own LKM for each key type so that it can be bound from keys.
-2. If a subsystem maintains a key cache of its own, it ought to
-   drain that before phasing out.
+Reviewed-by: Brian Foster <bfoster@redhat.com>
 
-Br, Jarkko
+>  fs/iomap/buffered-io.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+> index 5d789655b8600..883b2afda1247 100644
+> --- a/fs/iomap/buffered-io.c
+> +++ b/fs/iomap/buffered-io.c
+> @@ -830,8 +830,9 @@ EXPORT_SYMBOL_GPL(iomap_release_folio);
+>  
+>  void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+>  {
+> -	trace_iomap_invalidate_folio(folio->mapping->host,
+> -					folio_pos(folio) + offset, len);
+> +	struct inode *inode = folio->mapping->host;
+> +
+> +	trace_iomap_invalidate_folio(inode, folio_pos(folio) + offset, len);
+>  
+>  	/*
+>  	 * If we're invalidating the entire folio, clear the dirty state
+> @@ -842,6 +843,8 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+>  		folio_cancel_dirty(folio);
+>  		ifs_free(folio);
+>  	} else {
+> +		if (folio_test_dirty(folio))
+> +			ifs_alloc(inode, folio, 0);
+>  		iomap_clear_range_dirty(folio, offset, len);
+>  	}
+>  }
+> -- 
+> 2.52.0
+> 
+> 
+
