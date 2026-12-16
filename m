@@ -1,108 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398642;
-	b=Q1iD9+OAmPNheUnQaq0q3yvgMKdrBsGbuWbLjFO72NuB5+hpe0Zzk/3vO5aFXfsOTXH7
-	 NBwqIp8JWW7sh7bImqJSZMS8Wvfkk3u0/xDlDteSiOdWfLMZTm2OqZg8vBLfmBRAcebS+
-	 FTm7Twdm2+SfP7JWYYZQtMv5JpO6mk/YTaI3u65CCHE5y4Ipr+R7JSzROzH0Pa+D+hpiq
-	 wCRpBSu7q8tGvU6rVb8F3hIqT6b1WLY8cGmLpzyfpfJvMfFwqDm85iL99SyBFT0DvqmtJ
-	 v5XLBePOf5xnrWyTz5esI7EmrPavatKQ+/Ks+EDfoxxKdWjebYVKTeOIQkpD+6P/5fg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398642;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=86Z5dz1AVyENQtu6hrjyexpLLkwoUwkzJCtK7kV1NIU=;
-	b=0f/m/Q7FqOFjAqhAvvY/+s+NyjA/BOdsNoESzCqZZzeZnbGx91t0ROvrvbEhSrM1Vn/N
-	 AHSey0VtOK5CV87L2Yvco6m7xZscta7uZDYv1VCD2QlSeYse1JmuDgn/XNaoN+fH4Cdfl
-	 s5ALQGGFSDKrejkYBGrQ7QU7rKpnqMFkA/Ejgr87bK5MLuHXcHg6EJDKTeaGoCYOQ1Bff
-	 /sm5Zkxve59fo7On5/IVbcFNY8FOH2GlkdleEB0VYquuadnBr8z3fTzJ1Bzx7JSkiwRe4
-	 GDd29Fv1D2+iZg+Exy/1/3AP+LPFOzYqyRb3TPidjnu5aqhrWVgU36Ymv8UHsAhTmig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=esJLJqY2;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797398685;
+	b=VSF5VRMgRFIN2pRI0PFNVRpTIr0uaqFeHZrzxr6SEV0VHBYjvg8CiVz2vH6yHy8HmcuS
+	 DeNZa0930q7UM+vR3cI4kVaKqG7XRtbaKukyfRemgBfAzW80F2ERg3fai/6BjCWXAb0n0
+	 XCdMyxXOQ5OhRhh3VV53aWr/ItKtnOf5pmZ7jHspxJD8Cf+wgXWI5HpmFSmzC/jaSGUJL
+	 UbtiLKIQ2Q3c0nKPJUrdXCFMYT+QVf4AJSMvd3yZbBZR4Hrkuitrqc9OkKgEIV4DvDIES
+	 63YtCd4icIqEJXEa3xEhNrTiXzFm7X2mNjcat1K2AIXsW2NntG7VOmFvBC82mrkemhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398685;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
+	b=mRMe0soBwgCykONxlAy8VLpUs09WwReDrgCEVSZEMAi0bercg9p+o4eT1sSMNjHgx1Uu
+	 v1rqlWaBjYkAZLmv/x2X9EO+QzU0YDo93S0pBJC5hbpv6JCGjkK2BNoPJQzxbG2sXrf6q
+	 MOkn0Ec8RRx2toJeHlHX6MEDgE9pYUXKoiA3tS/RMhoZAG2fpP5TT078OLY0ZqIzIyc6i
+	 IUTclfrKKpOCmNmab5YH/ASs3wkD4tSKd3XlIjnXBKLgiTH7EYVWibmlekHTs3wcH6myL
+	 OZcSriXXqxeQUC6Xd5oBq7YPCNRpFTP4VPSotEwfRrxYKS5gWui3m5+sTPzeo2qiE1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyKU4Be+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BD3606A31D;
+	Wed, 16 Dec 2026 05:24:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyKU4Be+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797398685;
+	b=GJs4rLPWC7JAsycOdIc73jSAxQh52fSgeztjlPXcJkzEGlJ45Dq3OIHh49VJOZwDCVSl
+	 HVUTGc77XMxDPgw91K7rhCKnHKOmDzShlRwWIyIwort4m6fn3N/BVSuqlNJdKyXIWmlHk
+	 ueDuYCivC2EjYaKBwb8y/Wy/UO2/7JsC1R6Hati5QwniGRnOO7fycQIn9VHI9cGD8WkKo
+	 sdpDDcZflMeJrhi4VlV5LKpd8PvGxlTgViWMgSvVbfWI3ad0zzJVapNpVZI5Nxc0rz5Ca
+	 iA5hSMoEATqs4FG0Z7BuAl+7wX5Xm2fht2Sw5/ybXBgTvmzNUFUmlzc/MVmLApQQEvw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797398685;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
+	b=CIoli935siBvlEcNmdOY5ywjFjT0SBPGOlHuUgPqge6uNyC5a9HsnsXLupn8vANjDYDp
+	 feRff37Uoa1dAVsd/Ma8vH0f6f6zhxFYAiPhMc20eFBQ4ds8jKFngXGqIpTJT6an6KBtP
+	 TzOYnXjoklo7G5yz/egv6K9gn6Fb8GLXW1J/2eso8C/PbJycnKY/BnpuIYVgcXLk9yR/7
+	 TIJTNjij6jOYO/1IQ+syKs3Hj5H7YfQtybu1SjgUXjcgtXPMxpuZ1D0IlNOJSQKvHPaXF
+	 GjTcggWpRcc6AEgQtEht14hTbP8yOKxiAHXsPTjNarA4iloVe8N73XlhmSdjFG5opug==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E382606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E382606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=esJLJqY2
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e647b688a3so1148550b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:24:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1797398641; x=1798003441; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=86Z5dz1AVyENQtu6hrjyexpLLkwoUwkzJCtK7kV1NIU=;
-        b=esJLJqY20lyPd8xWJK+HeRfEs8HpW4PULlE5SlD24MnWcwu8zYeRE8kIgeRdu4RVnv
-         hLGkO15snaQeL+0Q+D2yRlHv40rFSEhlzH5uNUuEllCKe1bTh+EoLtvmcNIrANV9IeZU
-         nGLGWvF2bVMPuGctTwFZ0OCWwT4u3kFqpntv9EG7vGElhKeN+VjZhF5rpXNjlnKGMK28
-         TPhgUHnzJhOOKk8mce2dsjCs44XO6RU7Sv+ryOdD7C5tG5pJro9vPw9HyFbKP3N+fgm2
-         QAGn3ijVdrOIBRfQzg0ZslVR4d+pLQMMTrW5kYxF9ssivy5jq++02ykmZI8aTJYEMASF
-         /71g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797398641; x=1798003441;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=86Z5dz1AVyENQtu6hrjyexpLLkwoUwkzJCtK7kV1NIU=;
-        b=NGVipG4QUUOZq3SDJyzkwxIt5QpBUC2oFkiioXAP838HienTKclB+k1ELgGO4e33oo
-         yOA0pLgFmjORjQxfgbaZMQqplbdTltFL+3Hz2V1m+25L0joMAX03plrt/4JxxXhFFWNO
-         TyMBfEy++ZOvLPhDVRMM/DAL2l0440Fo78FcE9tcOVOZCp4U16EX7HcFgg9nQkkeWvTN
-         jSW1kxAAlcE6t0S5JLxlE2vmN9ZUHsFh2lC1MMtjYlILMxzpmERIGQfi7FGunKXTxtNF
-         G3wjybB4I/GCaX48KaE7o1TkLJJ7q5UDgW1dtelT0DCyy8EniHXwM+JdMX89WaarcZtr
-         QMbA==
-X-Forwarded-Encrypted: i=1; AL+hErF3/0ziv2rH+hNtGJpMdy7grJFO+0ItJXpCDQLpWBvmixjBhDfcUw+zLHrDzvdICMiq1OhTZZ1mnazPbas=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOvJvGqCot4+FeMpcr1r0arn8ERlOkTg/8uOu7yevyw6/IVKYA
-	0F6npMRTfVvsuDGRn6OfIvinIXvR0PhvFgdifNnMoDXdYLtgeW+un53Wgvms7g+GwaY=
-X-Gm-Gg: AZFdTZdAOLnPx3YFPlieUtau9DNGZMhs4S7fEvq8MVEIyugsHI5DMc2k3YxkxGNawxO
-	Ro80sIZDW1IqSbqajNoBhpUGXgDPocda0IgKX7FNEwMKPIX0huKSS24NKiAx3q6Y7mRvVzpXwii
-	f6mKqvX2nDN44S6ER+hJkli21anxiuV9CYZYrZrnpudzhPUj+qwPpJNFVbve+I20rfkJODSmUTB
-	lZ+M28r44M/i3+uGbXKvUpPzqAFYKjZfXxe2JNPuXz5sAGoCkKOyOqGXFzUhClxiggbQ65ai3oI
-	atXmsjAOIfxpobaCT6lQTbPwnShQ44n2hSJp3izRjiB8Pjy6pDkNiGQ2Wpl7cEGaBzdHkml3SUg
-	zYF6nkbHkeqeUL4iY1/zXj90qyLdOC9nYUtoElmCt1rDjqfI+TjvbAeFdVs2TXGhYaP7NS4H+sX
-	D69epMwhSxmQy0I+DmkAbACCqxwb6nDgPlgdj4C/wx8Ly086q/RvBum/i0ZudTuKYVC/b+U/fON
-	ITfefYm5vtqrsJAaGMvsQIF4l6DRwPldhovt9ITZa3H1o4/vSPhxXN4KBRwXL2ez/OuFy1FLcTI
-	vZe5WLlhx3rQWIhjLhmvWS8uhy32DKyBtGLf6aiw5xrQWDGPS4UQ0wI/zyVl0Yzhkosz9xV1nqk
-	y08c5Jtsl7aVkRA==
-X-Received: by 2002:a17:90b:564c:b0:3b0:e388:d9c9 with SMTP id 98e67ed59e1d1-3b94d0935c1mr549550a91.12.1797398641261;
-        Tue, 15 Dec 2026 21:24:01 -0800 (PST)
-Received: from lliang-1876.localdomain ([136.226.240.190])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94af106e7sm1023827a91.4.2026.12.15.21.23.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:24:00 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:23:53 +0800
-From: Leo Liang <leo.liang@sifive.com>
-To: Rob Herring <robh@kernel.org>
-Cc: Mayuresh Chitale <mchitale@gmail.com>, Anup Patel <anup@brainfault.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linmin@eswincomputing.com,
-	vincent.chen@sifive.com, luyulin@eswincomputing.com,
-	pritesh.patel@einfochips.com, ganboing@gmail.com,
-	dongxuyang@eswincomputing.com, pinkesh.vaghela@einfochips.com,
-	nick.hu@sifive.com, eric.lin@sifive.com,
-	huangyifeng@eswincomputing.com, darshan.prajapati@einfochips.com
-Subject: Re: [PATCH 01/10] dt-bindings: riscv: Add SiFive pre-ratified trace
- components
-Message-ID: <ayIgaWQ_9OCqpm9q@lliang-1876.localdomain>
-References: <20261126-send-preratified-trace-v1-0-1e686fd75be7@sifive.com>
- <20261126-send-preratified-trace-v1-1-1e686fd75be7@sifive.com>
- <20261207173107.GA1256361-robh@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id E2F811F01562;
+	Wed, 16 Dec 2026 05:24:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797398685;
+	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QyKU4Be+CUGBC18eW0fJBJ5pWB6qAdL2LbmODdFjk+r/ZUnTl89QI9dXAxdm9RgiI
+	 pWzNbFeg3RA3cCZ/AZtrwr8hZhbWG4Cujmf0/TKJ/33GXtG06m9KEW+6wcl89+YeQa
+	 gvKoMyFLQS0ZmwugMtslbr51b9P+de0DBvGhcMmWZsk4VK9TaBuyIyyrRIl+GLX6zl
+	 q52WSUbPJ/Puzb1d6Rt1JXFX7DfAsP8ranGVcy/QpRRZseLYhU+PQFCnrBHqRqr4Bt
+	 NVREMCAJxa1t/HG5Id7Z/UXmjRvOx0kyhaaxeDHZgY6Y0aKf7N4TSgLxQJeqrDMKCy
+	 MGOsg+7TN+VAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 73A04544F3;
+	Wed, 16 Dec 2026 05:24:44 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Wed, 16 Dec 2026 05:24:29 +0000
+Subject: [PATCH v2] dt-bindings: mmc: rockchip: Add RK3572 controllers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,202 +82,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207173107.GA1256361-robh@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-add-board-ok3572-c-mmc-v2-1-073d367b09f7@qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw6CMBBFf4XM2jHtNKC48j8Mi9JOpRqotEg0h
+ H+Xx9blSe49Z4LE0XOCSzZB5NEnH7oF6JCBaXR3Z/R2YSBBhSRZoLYW66CjxfBU+YnQYNsaLFW
+ hpXOuVMLAcn5Fdv6ziW/VzuldP9gMq21dND4NIX638ijX3R4RRP8io0SBohbOnnOtJPO1748mt
+ FDN8/wDp4/c+8cAAAA=
+X-Change-ID: 20261216-add-board-ok3572-c-mmc-936a1fff930c
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Jisheng Zhang <jszhang@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797398683; l=2001;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=iC8z2F9R8k7ZcdOqr49+ptJeqSv5NS/8zK6mZh8M7sU=;
+ b=vCJRRpz+60mAT6AFVM4o2vs/Ru2xDgHGmES/5fr+o/41emirb4YET52jnGZqehdmIval2rLTj
+ y3Sq//Vo9JUD7+/hMHirF7xtJpNI3ORBfVdhKk5RD8vlCRsCnVOGnfl
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
+Content-Transfer-Encoding: 7bit
 
-Hi Rob,
+From: Cunhao Lu <1579567540@qq.com>
 
-Thanks for the review!
+Add the RK3572 SD and eMMC compatibles using the RK3576 fallbacks.
 
-On Mon, Dec 07, 2026 at 11:31:07AM -0600, Rob Herring wrote:
-> On Thu, Nov 26, 2026 at 01:07:07AM -0800, Leo Yu-Chi Liang wrote:
-> > From: Eric Lin <eric.lin@sifive.com>
-> > 
-> > Add compatible strings for the SiFive pre-ratified encoder and funnel
-> > trace components. These implement version 0.x of the RISC-V trace
-> > specification and do not support the generic riscv,trace-component
-> > fallback.
-> > 
-> > A pre-ratified component with an embedded RAM sink can use a reserved
-> > memory region for its trace buffer, as the sink registers restrict the
-> > buffer to a single 4GB window. Add an optional memory-region property
-> > for this.
-> > 
-> > Co-developed-by: Nick Hu <nick.hu@sifive.com>
-> > Signed-off-by: Nick Hu <nick.hu@sifive.com>
-> > Co-developed-by: Vincent Chen <vincent.chen@sifive.com>
-> > Signed-off-by: Vincent Chen <vincent.chen@sifive.com>
-> > Signed-off-by: Eric Lin <eric.lin@sifive.com>
-> > Signed-off-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
-> > ---
-> >  .../bindings/riscv/riscv,trace-component.yaml      | 96 ++++++++++++++++++++--
-> >  1 file changed, 89 insertions(+), 7 deletions(-)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml b/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
-> > index bb519bc4a163..10660b8ce071 100644
-> > --- a/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
-> > +++ b/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
-> > @@ -16,16 +16,23 @@ description:
-> >    The RISC-V trace components have implementation specific directed acyclic
-> >    graph style interdependency where output of one component serves as input
-> >    to another component and certain components (such as funnel) can take inputs
-> > -  from multiple components. The type and version of a RISC-V trace component
-> > -  can be discovered from it's IMPL memory mapped register hence component
-> > -  specific compatible strings are not needed.
-> > +  from multiple components. While the type and version of a RISC-V trace component
-> > +  can be discovered from it's IMPL memory mapped register, specific compatible strings
-> > +  are used for pre-ratified trace components.
-> >  
-> >  properties:
-> >    compatible:
-> > -    items:
-> > -      - enum:
-> > -          - qemu,trace-component
-> > -      - const: riscv,trace-component
-> > +    oneOf:
-> > +      - items:
-> > +          - enum:
-> > +              - qemu,trace-component
-> > +          - const: riscv,trace-component
-> > +      - items:
-> > +          - const: sifive,trace-encoder0
-> > +        description: SiFive Pre-ratified Encoder Trace Component
-> > +      - items:
-> > +          - const: sifive,trace-funnel0
-> > +        description: SiFive Pre-ratified Funnel Trace Component
-> >  
-> >    reg:
-> >      maxItems: 1
-> > @@ -35,6 +42,16 @@ properties:
-> >      description:
-> >        phandle to the cpu to which the RISC-V trace component is bound.
-> >  
-> > +  memory-region:
-> > +    maxItems: 1
-> > +    description:
-> > +      phandle to a reserved memory region (shared-dma-pool) used for the
-> > +      trace buffer of a pre-ratified trace component which has an embedded
-> > +      RAM sink. The sink limit and write pointer registers of such a
-> > +      component share their upper 32 bits with the sink base address
-> > +      register, so the trace buffer must not cross a 4GB boundary. The
-> > +      region must be aligned and sized accordingly.
-> 
-> Should this be restricted to only the sifive compatibles?
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+---
+This is one of the subsystem submissions for RK3572 support.
+---
+Changes in v2:
+- Split the original RK3572 support series by subsystem.
+- Link to v1: https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
+---
+Raw dmesg: see the v1 cover letter.
+---
+ Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml   | 1 +
+ Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml | 3 +++
+ 2 files changed, 4 insertions(+)
 
-Ah yes! will fix!
+diff --git a/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml b/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
+index 21ecfaa454f4..08db29af3e96 100644
+--- a/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
++++ b/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
+@@ -50,6 +50,7 @@ properties:
+       # for Rockchip RK3576 with phase tuning inside the controller
+       - items:
+           - enum:
++              - rockchip,rk3572-dw-mshc
+               - rockchip,rv1103b-dw-mshc
+           - const: rockchip,rk3576-dw-mshc
+       - const: rockchip,rk3576-dw-mshc
+diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+index b5cdcc6e8f38..cd0a68d3c0f9 100644
+--- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
++++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+@@ -13,6 +13,9 @@ maintainers:
+ properties:
+   compatible:
+     oneOf:
++      - items:
++          - const: rockchip,rk3572-dwcmshc
++          - const: rockchip,rk3576-dwcmshc
+       - items:
+           - enum:
+               - rockchip,rk3528-dwcmshc
 
-> 
-> > +
-> >    in-ports:
-> >      $ref: /schemas/graph.yaml#/properties/ports
-> >      patternProperties:
-> > @@ -117,4 +134,69 @@ examples:
-> >        };
-> >      };
-> 
-> Looks like existing examples used 2 spaces and then you used 4. Be 
-> consistent.
-
-Roger! thanks for the catch!
-
-> >  
-> > +  - |
-> > +    // Example 2: SiFive trace encoder and funnel connection
-> > +    reserved-memory {
-> > +        #address-cells = <1>;
-> > +        #size-cells = <1>;
-> > +        ranges;
-> > +
-> > +        trace_buf: trace@80000000 {
-> > +            compatible = "shared-dma-pool";
-> > +            reg = <0x80000000 0x1000000>;
-> > +            reusable;
-> > +        };
-> > +    };
-> 
-> Don't show providers in examples.
-
-Got it! will fix!
-> 
-> > +
-> > +    encoder-0@2000000 {
-> 
-> Drop the '-0'.
-
-Got it! will fix!
-
-> 
-> > +        compatible = "sifive,trace-encoder0";
-> > +        reg = <0x2000000 0x1000>;
-> > +        cpus = <&CPU0>;
-> > +
-> > +        out-ports {
-> > +            port {
-> > +                encoder0_out: endpoint {
-> > +                  remote-endpoint = <&funnel_in0>;
-> > +                };
-> > +            };
-> > +        };
-> > +    };
-> > +
-> > +    encoder-1@2001000 {
-> > +        compatible = "sifive,trace-encoder0";
-> > +        reg = <0x2001000 0x1000>;
-> > +        cpus = <&CPU1>;
-> > +
-> > +        out-ports {
-> > +            port {
-> > +                encoder1_out: endpoint {
-> > +                  remote-endpoint = <&funnel_in1>;
-> > +                };
-> > +            };
-> > +        };
-> > +    };
-> 
-> This is pretty much the same as encoder-0, drop. Is encoder-0 really 
-> that different from the existing examples? We generally only have 
-> multiple examples if they are substantually different.
-
-This is trying to demonstrate tha a funnel could have several input
-nodes. Can this node stay if it serve such purpose?
-
-> 
-> > +
-> > +    funnel-0@2002000 {
-> 
-> Drop '-0'.
-
-Roger! will drop!
-
-> 
-> > +        compatible = "sifive,trace-funnel0";
-> > +        reg = <0x2002000 0x1000>;
-> > +        memory-region = <&trace_buf>;
-> > +
-> > +        in-ports {
-> > +            #address-cells = <1>;
-> > +            #size-cells = <0>;
-> > +            port@0 {
-> > +                reg = <0x0>;
-> > +                funnel_in0: endpoint {
-> > +                    remote-endpoint = <&encoder0_out>;
-> > +                };
-> > +            };
-> > +
-> > +            port@1 {
-> > +                reg = <0x1>;
-> > +                funnel_in1: endpoint {
-> > +                    remote-endpoint = <&encoder1_out>;
-> > +                };
-> > +            };
-> > +        };
-> > +    };
-> >  ...
-> > 
-> > -- 
-> > 2.43.7
-> > 
+---
+base-commit: c688a972baa90e00b3a1d0a58433cda484c885a9
+change-id: 20261216-add-board-ok3572-c-mmc-936a1fff930c
 
 Best regards,
-Leo
+--  
+Cunhao Lu <1579567540@qq.com>
+
+
