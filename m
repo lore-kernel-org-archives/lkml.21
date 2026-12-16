@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444389;
-	b=pjFliVQDjliGA2ybidibEyPoUquOt8j6VOpiCzWOwVN4STplIt7Lh2OEq7r68J69kYaM
-	 7qZNyEz8AbipkBjmM2p862y2vn4rokjuB174HFS/tlu15uJUaMkTw4W6v370t8StxSq2k
-	 mkmbRfnt4H+1cQTbKaA4WHCgu/nqtdQLzaBvWH4nMqTYciXMDN/DJkxOV9jhHar7eH20n
-	 1TOouMidx1sT7biCwNylc0/QK1H06kk+ch96IAtaIRL13p4zx9lZSd7Pi5zwW6rFgP9/I
-	 BKKeFDNR/V6ZCTLmUljTJlb4GjC1kedMdo0gIk/jMS+VAHX9o44wXaMS63h83ZKHT5g==
+	t=1797444426;
+	b=Sv398inPCMZBmB8CGY1KBjm4EdHlDEKAD8W/DuUQYSEz20MPZOPRNq+k4oVKdP2EjhKX
+	 EQYi4LDc1L0IqgAIEdZFLSAR8MFA68x4G+OIfcXcPrrxY5oT2YuhQEk0bdufVWIDwOuTM
+	 kcmehO8J059LyvvAB85FlNxERL+iy3kSVuPB0EK67mve6MUopxg1KBHFkoUE0VdOqKxJu
+	 XOfJS7RPbmFU0KT1rXz9ZbE0wuBIAFshfqDYQ2vZW4bz4/lTa3gC9Y2y0SiXQsiqrm0jW
+	 ul1yDSSmyhSuuMZnjwJj7H2F7Y/ySEx58tqCPdILV2yRR8cy1tTk6fwwCEkWmFapEjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444389;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9JwVM5NU3JnvavhPVmfD1k0zaaUXi65lTsBWdhXd/1I=;
-	b=I8KzxGRZN8Hcxi8Ja0wvvS/YVaBaGZ4jWeqii1L8CySqv6gicH4OsNpYExRHUrx+7i0t
-	 F5JlpHFE8RQC/IqA8vhU+QOUm3nqowv9NPjMVUFgqH/hFcQ434cWpb2/k4MOcIZ95wjBU
-	 nLJfAvK35ZJXQbOHAjJWjOX5OWCCglB1MJz2Rn1vClliDp2xKR8WvohvU/tg2GvRGWA2q
-	 Hlh7MBtORYeM2E1v9VPPQapXpi6/IGqtHZyO0LgZ7DesG6O1+HMQIQoBv4TOORPbqPKLd
-	 hQKlCobDO/hLBE9xim1SH4m4+Wh4wm/C2YAOZpOC1xz60V9i9UYNqSzaYk3E3HO9MJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444426;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=I0FJh9ZdMnWennxTLOuQ8lrjVyqzbbMP8n6deSWXQpc=;
+	b=cXuqiQptBvYGhqrdWmHmqZE+IPpqSx61xm4DZf4JLz0G+xdCmdM1CyJMBupvrN9FDFkw
+	 w2GjsvB85RN0VnumUNwApiKEMQt659ae21DiHoRXtXQG3u8kmyR9dB1jkbPrY45owV/DH
+	 YYKRCq7hPmfwuSDHEF03vw7OhBLlNFY/x+C4W3qXu3v0BasARMklTiEFzOU11/+mdsJH9
+	 L1xJMNs79Pot68ZoaCUZYU7+CoMgMVcozFIiUk65/yiGqEFHbdvxc0/Onus/jhYKWaSZk
+	 24rexKgKclIhLMhDq7hiaETPWuQ6/cq8zlkruA5HIkXKXKYFEKATxlwLL+1zZyMIdrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHDaXdzX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VH6GcUy5;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA7D606A689;
-	Wed, 16 Dec 2026 18:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC93606A339
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC93606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHDaXdzX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6421F01562;
-	Wed, 16 Dec 2026 18:06:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444389;
-	bh=9JwVM5NU3JnvavhPVmfD1k0zaaUXi65lTsBWdhXd/1I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mHDaXdzX5uS0Dd8NXm0Ne6icyKakxJGpfliX6um7XQMR5x01oWZ08XeR8MqkaGKVd
-	 EGgGD6bUTLQE++c7M4OB/z3unbqT1p94SAlJ5u84l55KiAi+6emzBjXoJsNGGKLVTn
-	 GTme7SoGipSvFTgelIIFCKSHJbguJ26P7sPAfnI96DBAL1rBOMzOwpchOtBwEqBE53
-	 H6IQ10ofki/QFv2d6LkKfj5Zs1VNLTwgwE6HsGHRqWYAno2wufOWSWysZupzZOYruA
-	 PbVVZE8c1dxPBsQ2g+1FoLN9eSEAvtzpasQhzDykzjI8h04aNyErFXDxAeCsIyzb07
-	 h2a8ZjXkHXQbA==
-Date: Wed, 16 Dec 2026 10:06:28 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Junyoung Jang <graypanda.inzag@gmail.com>
-Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Jason Wang
- <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Gwanhyun Lee <gwanhyunlee@gmail.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v3 0/4] tun, tap: bound vnet header and skb copy
- lengths
-Message-ID: <20261216100628.2531c362@kernel.org>
-In-Reply-To: <20261119144241.360238-1-graypanda.inzag@gmail.com>
-References: <20261119144241.360238-1-graypanda.inzag@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VH6GcUy5
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-722196b4357so695942eaf.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:07:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797444425; x=1798049225; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I0FJh9ZdMnWennxTLOuQ8lrjVyqzbbMP8n6deSWXQpc=;
+        b=VH6GcUy5zH03RiovnvdG+EHt5G6xkYZZSTy9S8rJEFiaN8J6CMdCAQNw1KHg4seA0G
+         3DG3NUE1tJYJoJ0PBFPkITiYZf0+gTWGQM651KynyDkjmNj2o2c/2q6oZU5r7V+nk8XU
+         rmb9OVxpGaNOXxHGhMzlC8VM8NmZ0dOiyeBl3aMOh9JeNhLpm4uGK9xHRerMKVfKrzj9
+         Cfw/xMXBcE2lLlX8rtLOztZh05cPzRt9ISsI0DLcsdwcKJjUIVG9n0BQ23lAdsr0H8Vm
+         030QNd4XmUP25JHSGW4MQQ8eqbmSpOnqsDwcUO5gPHKiCsBUgnbbb47PdE9Ea8JxiL9U
+         E/Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797444425; x=1798049225;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I0FJh9ZdMnWennxTLOuQ8lrjVyqzbbMP8n6deSWXQpc=;
+        b=1kNw0qW2npCuVWAiUyiijwV1KXlPHkJxLpQ7sOupSJbysnry40RePRNX6yRziSH0Y0
+         nLGpplT8zU5cP7LPgUle2xSZHhlL0zIsf7Bxfbh6sviVMPyWmJOu5qISEfLYZoaJvBa4
+         CrfN10mlOAv8D4HtcBdyfCbA21BsetKZy2ahv8JxWYFoV+uFmcoCPNQGqd6GCCza+5yO
+         LWLYgVyzXrd0nmltuvEOZbsVTQOqIbBEcWnehu00gJCeqj5v8YAaC4b2H3NBgu9qotHJ
+         WnAWel6SbCUx6e367yZA+OGJmq7QjuSxWB+G1e657xh1ZQE1EPzfCg+BbfSlmxb0exXc
+         eROQ==
+X-Forwarded-Encrypted: i=1; AL+hErFI4iWgUOhuh5h+dL0Oo2ViCuHeHdHed/mJu93RxRsFJi9njl4I/VlD4vMmJiImqw3gv68xvOCjk1Z17gI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjrlAw21GBKLXQoEh/9hKHZsMdJfolyEJW9JOPb/5/HuNBKzMt
+	wUx3lAVyKI4wMdfQ05DYYFElo5H3+dfTLjz7Pw/0dPHjpnNWjZ21HL9Tvn7+jcF3UXGcSByNFG7
+	FX9UI7/H4HrXsRN0yCdpLeQYOVeIz0vt19g==
+X-Received: from iozd7.prod.google.com ([2002:a05:6602:3287:b0:9eb:4e05:f782])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:6ac2:b0:71a:e0bd:ad07 with SMTP id 006d021491bc7-71ff0432afamr2508949eaf.42.1797444425102;
+ Wed, 16 Dec 2026 10:07:05 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:07:03 +0000
+In-Reply-To: <f7a5807c-a63c-595c-7454-88a11b11253f@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,19 +78,32 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261216040921.1060098-2-rathodpriyank@google.com>
+ <ayJtUyhQTkdEKJKw@wunner.de> <f7a5807c-a63c-595c-7454-88a11b11253f@linux.intel.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216180703.3046975-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/DPC: Avoid NULL pointer dereference if Root Port has
+ no subordinate bus
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, 
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 19 Nov 2026 23:42:35 +0900 Junyoung Jang wrote:
-> There are two independent length mismatches in tun and tap TX paths.
-> Since v6.15, __tun_vnet_hdr_get() has compared hdr_len with an iterator
-> count that still includes configured virtio header padding. A 512-byte
-> header, hdr_len of 256, and a 14-byte Ethernet frame pass that check
-> even though only 14 payload bytes remain after the padding is skipped.
-> Commit 2506251e81d1 ("tun: Decouple vnet handling") introduced this
-> ordering for tun. Commit 6a53fc5a8770 ("tap: Use tun's vnet-related
-> code") brought the common parser into tap.
+Hi Lukas, Ilpo,
 
-Looks like this fell thru the cracks while I was out.
-Applied, hopefully I'm not missing anything :S
+Good point -- I agree, skipping the TLP Header Log dump when
+!pdev->subordinate is cleaner than risking a misparsed Flit log.
+
+Unlike AER's PCI_ERR_CAP_TLP_LOG_FLIT, DPC has no hardware bit indicating
+whether the RP PIO log was captured in Flit mode, and LNKSTA2.Flit Mode
+Status clears to 0 on Downstream Ports once DPC takes the link down.
+
+For v2, I'll check !pdev->subordinate first, log that the RP PIO TLP
+Header Log is skipped, and jump to clear_status so RP_PIO_STATUS is still
+cleared. Does that look good?
+
+Thanks,
+Priyank
