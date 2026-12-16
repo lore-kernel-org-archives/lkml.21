@@ -1,77 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425891;
-	b=MXP2hKA1cQVQAnDzXH/fkhm7OQcFQbkTH3axUs2VZBYBZ320aNv476L6ThhGqi8P/LZe
-	 d0Pn0ma8RVv+D2wZEPYeoNbwasfSoLSrdwUzzYP8zLI8eZkgiZnf4DTRqfA7ZtX52fhvR
-	 D1BgsigN0azekTplpoaZjQYa0/3cQOM1+0KxOZetTeEOcSNftvkzPSeQAnvpCkFimfxVJ
-	 9nN69BKri9Dy2xhOnBXFf9ZVp6B9Ls4iS4WLXQ0k5PJxS3G2V4A3v2/tgdcmEOwoxwir+
-	 zr6WGvSZIsMCXeIL7YfZ5ysyAVGRc6Au8QlxJSyctiBlZM6z6w4euKBv8V+DEaPzhTA==
+	t=1797425960;
+	b=2/ipNUhdY1OMwboqiYyB1DE6Vk0lIJGt9TYQ+eXhb8x0EZoorMOii0jmQZn89I+sZ5HM
+	 daRKVrpmSP+c16wTbABNAcElJf8CYynQPBpxyiA5jxbvEJg7N6HoBTeVEVIKV0rZil3R+
+	 b3oUvmIzrTMDoC0r1VRkxeDA0jrUlosISv2PxjB68HxMGoGW8FyP73jdp92dc3tG27Cv+
+	 tZKohXCmrfeUX4MU4dNGbT/hx8vsKsy0UjJdxRmLfpsoyr1O7LBtk6Iz2ikR2Zr9pYnKi
+	 srZ3BYisLxan/JYk9MholOMKGg8DLpsIjGreqw3DXN4qQNSnO//E3B1b+3T/c71EyLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425891;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=PWEy9G+u7OokFdRvozoKJmXzvokRy7pUf9vH9Hc6VCk=;
-	b=m1pjNQ2A3rTN0P5EousJQtoY9T5t8psodgxHxu/ms6TM5vd2Huf2vJ1tBgAQXS7AdAaN
-	 R8DJ9AZVbGmV5ZYYVtzypprWVTEG+NiWyXvxA4Aivw8xi7PqxEeGY5H/Up53w1Paem2rt
-	 x5J8mcCXW0sxVr+dwkTGE2o19Ow+n8d9/5NUS8xpW7nk7LuWQrsxtPoTy/CyAe1xCzh3L
-	 OS3yoRpfqq5ZCQU4EgfTmNRLGV2BWeFmoYzvocQTfKj53IesXLTyFK0DS6ejyn382O4R+
-	 vyvHCGuwiOVeQ95qSQ4MgQ7eJ4lQkii4y4azmomSbLCwwv4jD/SUs5NX9cdKFEb+9pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425960;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
+	b=chaBPcZLHDxFQhCu6hMGSIuhydFNstwRSS+EiJVVxl9qMiYbUZ622ZpoL09Krxw2XxM/
+	 IDxJKjjFKY74FXU/wf4E5WssdEwF2qMe/kiLFZB4dLvq15rtCsTLhNojo+IVFH3nSYAIY
+	 NGNt7jVmMmFWP79zRJtjj190X2EHqidoTR/53Jxlz8G+oBs4nzZV+BOT72QS9lJucBwTV
+	 CXrHK5XN8JoVP9CE/205oHRlKgHadBItSjcluMvTeCqcL3WmoZefMtuqRUUTL/HN6SLVC
+	 ZnkCVoUHJHb9kf01rO/WdQJ09duGoRWBRypGTNYQIySHiXXUKgKXVelAjvLyiUSz/aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5kpTqfv;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9523C606A31D;
-	Wed, 16 Dec 2026 12:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9523C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E83606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:59:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34E83606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5kpTqfv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso12368945e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:59:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797425891; x=1828961891;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=PWEy9G+u7OokFdRvozoKJmXzvokRy7pUf9vH9Hc6VCk=;
-  b=F5kpTqfvyih3Kc5fr7RURaOedX7yFMVAtFDZ8rhLPUS/+ZoXlesYhxop
-   r6qXsFsj2IupvMXloYWkKhN8S/Fw765sTLdS8JVitlg6IalvZMKuVs4tb
-   7SXtFM3Qwo3QHE/ECV7jk+BCp6HwvUYmThhEa+L8+LdrJbNWDZVskQwxk
-   ciuZdpmYUcl6dzfPyw706cTUlpHAr8WMJrXH3FRJiqoAsKUc4PVun1gDa
-   0sFkNmklIEUm9W4GVxhAiCLdkfKaOkvqezIn6xhFm3Z683rgaAIX7z45d
-   EIhY81A2fi7aKJsVrhzLUGfUDP6eENFFNMGqOYXSvZW16jRPcdhdsAJXf
-   g==;
-X-CSE-ConnectionGUID: lP0gaGwJQB+Fxb0yuyBN4Q==
-X-CSE-MsgGUID: gPR40xeKQ/Ks9ycrCnAfwg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6436319"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6436319"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:58:04 -0800
-X-CSE-ConnectionGUID: 3Q0WuxXnRy2cP0RCt0NGgQ==
-X-CSE-MsgGUID: YhMiSc/RQjKyNQz/zqttNA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17286079"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:58:02 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 16 Dec 2026 14:57:58 +0200 (EET)
-To: Sourajyoti Basak <wiz28@protonmail.com>
-cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Ike Panhc <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 0/2] platform/x86: ideapad-laptop: Add battery temperature
- and manufacture date
-In-Reply-To: <20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com>
-Message-ID: <535445e5-1349-31d5-0a78-02cdf6afb7d5@linux.intel.com>
-References: <20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com>
+        d=gmail.com; s=20260707; t=1797425958; x=1798030758; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
+        b=dIBYzTRucXB1jtiRlpQ2rX4QRJqbOWHhlnbJDkoSWvtzVSepZfa24t1xmUJOkyyxTc
+         hWiY+rF5C6EOKsfUUxxlETpha2TxAz7COvF4JAgdvLFNYZhXmKPrbvLRArCk0b0m3i3J
+         loDPwMFateLpIMhHHKwLNcyB3NSvKmb5KofyJAilmJ9mjwAykCo5++nMxD8HjejFvRnn
+         82m/mCUKh6ggsU/WLIi9chmTrFNtKZOqfQz7T1fkoigQkLjxoJeYSlT72tpEXaqwTAqe
+         lMC2qTmBvST4dP+MP5cXsuq3h4IhbD9KC1eSWQ2nkPT6rN0aNbUKV+Sqg1AR8xHrujGr
+         4Hbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797425958; x=1798030758;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
+        b=oQ/9JEtm6BbT/bQ3xe+nZ1a4YivXWzUGHnJM/nY93/4gvr+E5mefRNxU1ZIVgZ19zH
+         PthdYng0/6b+LepqLoVGdgS3imi1yRbr9sx7fx3dpbC1AOIQIXpwLQsN98naK3AgLbJM
+         O3JebQ/szg7F7FoeYdvzPrrT3SRNNYi7E1JQakcn7CZ5GEnFP4SAKLyfUvVYQ+d8Z36R
+         oOPBVpWsRADnh0k6Pz5WHTnoK06mZrLVFmNK5iXCOZ8gQ57AUkaKjzQIwkwytj7/80m6
+         Z48BpiqDxPOkN/8B41u9ZCYqRDGWrC+s865f2Uu8/oABMEtAcbHo6zM4v+kNZ8r/I6E9
+         oCEw==
+X-Forwarded-Encrypted: i=1; AL+hErE2pMvDckuUeL1cMVWQG+ENAQCcws1snKzfRHcWpG08sME5iNkMbAl0wxrSsg+uxBATgUmTDlgc5R7Kfiw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdPs/ruejlODiz62jYF8VGgvqpnI5vFvrCLo2k/Q755NSea48m
+	I2GpTCKI7tmBJTiN0T6b6+PbfFPiXNHZr1BwIvJFS2wMqeEEiZynSfuw
+X-Gm-Gg: AZFdTZfGqgfM0m0iifjlG/TyOGh4qCXskI+NXJB7nYOxueNVhjMXj28dXz1AxcX7Va+
+	EDcpzNttlfIs+KX1mcjL/7vEdrxOomWhBo0uG1/4q1CT8gvjw+qbD5Dpt8doDof2GA2V+FKDmQH
+	uNakSEfgZC3rR5yNzIZheW7TcvJTvp/aQlS4S+tlFJYHzzTL2wL3JgFkiATKRFRYBBI86y7pgAw
+	o9JvUN8P1Wc7b0eBSRJrCtWw+vVDoU73Kzljk32sG8kYZydQwuatN8jEPdmJEOqpTk9+NWqT4jx
+	lOO3OczHNAk3ZzavNqB3XhkZj9m+XOGOSOTYob5GVBg/QRZVVECamd/J93HlDEsAmtnMKl6opIy
+	0zmp0jzdsLJOjYIDb5NTSM1HL/rfOaoQ1wl2Nm4LrMBjRwCPcl1DQzE6jxWF0OmcuIdnxj6wtPk
+	Tq713nt8vU2+uCk6Ds+QyImZdhBhAw62KXeHquh8z0IQZmlkoy62QgvGH6FaI2mphuBJ69tAU8U
+	9yOGDt4l+Q9BMcLwMJs9Uk/waA5OevFiC6q4BD+Yg/WN49L3MY+UIQFM9OlMLbaiuA/khhLeOHy
+	l7Tdn72MiPpQZMzu90Fw/DKGhsbw5ATZuAyXOPI1o8msQmJO1mTa47lV62KP7lcPJbMtGXGA0mj
+	0xukfMsTe8x8z2dlU5dMITKpd07wZTfvSZJV8LNKehYCnefcg2NR3wX4i
+X-Received: by 2002:a05:600c:5020:b0:4bd:867b:6940 with SMTP id 5b1f17b1804b1-4bd92d08f74mr47439725e9.12.1797425958242;
+        Wed, 16 Dec 2026 04:59:18 -0800 (PST)
+Received: from RDEALENC-L01.ad.analog.com (24.206.116.131.netskope-rdns.com. [24.206.116.131])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd030cesm131335225e9.0.2026.12.16.04.59.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:59:17 -0800 (PST)
+Date: Wed, 16 Dec 2026 12:59:12 +0000
+From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
+	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Michael Hennerich <Michael.Hennerich@analog.com>, 
+	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+ <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+ <20261214183126.d5b222dc3a747a44@analog.com>
+ <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+ <20261215113012.50ff92155b256a65@analog.com>
+ <20261216004707.59454aeb@jic23-hlaptop>
+ <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,29 +109,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
 
-On Sun, 13 Dec 2026, Sourajyoti Basak via B4 Relay wrote:
+On 16/12/26 09:51, Rodrigo Alencar wrote:
+> On 16/12/26 00:47, Jonathan Cameron wrote:
+> > 
+> > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
+> > > > > > +	{
+> > > > > > +		.name = "calibphase",  
+> > > > > 
+> > > > > We already have calibbias and caliboffset so maybe this can be supported
+> > > > > though the "usual" mechanics? I can see Jonathan wanting at least a
+> > > > > second user of it though...  
+> > > >
+> > > > admv1013 also has a calibphase attr, but in a differential channel.
+> > > > Then, maybe I could have it documented under:
+> > > >
+> > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
+> > > 
+> > > Also meant that maybe it's time to move it to a normal channel attr
+> > > mask. Up to Jonathan though.
+> > 
+> > This one is 'natural' enough that I think that is a good idea.
+> > However I think we just ran out of space.
+> > So we'd need to add a new set of info_mask_* and the available
+> > counter parts.
+> > 
+> > I don't have a particularly clean solution for that.
+> > 
+> > Can either go u64 for each of them and have to bounce
+> > them through bitmap_from_u64() to use the iterators or
+> > add more unsigned longs.  I guess the first 32 lasted us
+> > quite a while so another 32 bits should take us through
+> > a few years.  After that we'll have to just add additional
+> > elements and have some.  So my preference is use u64 and
+> > have slightly more complex core code and set with BIT_ULL()
+> > for the upper bits.
+> > 
+> > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
+> > no impact on 64 bit systems.
+> > 
+> > Whilst I have been assuming we'd need to do that sooner or later
+> > it feels a bit mean to make it Rodrigo's problem.
+> 
+> I would not bother. However, read_raw() and write_raw() callbacks use:
+> 
+> 	long mask
+> 
+> as parameter. That would be a massive refactoring, unless new callbacks
+> are introduced and the old ones deprecated. Maybe that would require a
+> separate patch series. And I suppose it would need to be done carefully,
+> for instance, instead of using val and val2, I would have an "union iio_val"
+> to cover multiple formats in a single type, rather than having this integer
+> breakdown.
+> 
+> With all the above, that might be too much for now.
 
-> The GSBI ACPI method on some IdeaPads reports battery details which the
-> ACPI battery driver does not show. This series exposes the temperature
-> and the manufacture date through a power supply extension.
-> 
-> I added a second extension instead of adding variants of the existing
-> charge_types ones because the two depend on different ACPI methods. I am
-> happy to change this if you prefer a single extension.
-> 
-> Tested on a Lenovo IdeaPad 3 15ALC6 (82KU) with the pdx86 for-next
-> branch.
-> 
-> Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
-> ---
-> Sourajyoti Basak (2):
->       platform/x86: ideapad-laptop: Add battery temperature reporting
->       platform/x86: ideapad-laptop: Add battery manufacture date
+You can ignore my overthinking.
 
-Please check sashiko's review comments.
+I could not help but give it a thought. I suppose that the following scales
+better:
+
+/*
+ * struct that covers both standard and extended attrs
+ * (we dont need read/write func pointers for each attr)
+ */
+struct iio_chan_attr_info {
+	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, not NULL for ext_info 
+	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext_info private value
+	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VAL_INT_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
+	enum iio_shared_by shared;
+	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NONE = 0 to skip available attr)
+};
+
+struct iio_chan_spec {
+	/* ... */
+	union {
+	        const struct iio_chan_attr_info *attr_info; // new pointer     
+	        const struct iio_chan_spec_ext_info *ext_info;
+	}
+	/* ... */
+	unsigned int combined_attr_info:1; // choose between attr_info or ext_info
+};
+
+union iio_val {
+	s64 integer64;
+	s64 decimal64;
+	struct {
+		s32 integer;
+		s32 fract;
+	};
+	struct {
+		s32 numerator;
+		s32 denominator;
+	} fractional;
+	struct {
+		s32 numerator;
+		s32 exponent;
+	} fractional_log2;
+	char character;
+};
+
+struct iio_info {
+	/* ... */
+	int (*read_chan_attr)(struct iio_dev *indio_dev,
+			      struct iio_chan_spec const *chan,
+			      struct iio_chan_attr_info const *info,
+			      union iio_val *val);
+        int (*read_chan_attr_avail)(struct iio_dev *indio_dev,
+				    struct iio_chan_spec const *chan,
+				    struct iio_chan_attr_info const *info,
+				    const union iio_val **vals,
+				    size_t *length);
+	int (*write_chan_attr)(struct iio_dev *indio_dev,
+			       struct iio_chan_spec const *chan,
+			       struct iio_chan_attr_info const *info,
+			       union iio_val const *val);
+	/* ... */
+};
+
+There are trade-offs involved, but all of that should cover every attribute
+we may have at the moment, plus, it works as an extension without driver
+refactoring.
 
 -- 
- i.
+Kind regards,
 
+Rodrigo Alencar
