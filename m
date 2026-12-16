@@ -1,45 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379185;
-	b=y5Z4ds4M5NCyajWmJi+E/3F5z1u9ZUqI5t5zW+ZTKj1DuhfqGEb35laYntVP1K+Bn7gU
-	 MbjaFYL6UBdehZE31E1VkskeyS7G+I9OXwkcWMn5VMldnPSas2bfjvk8TgRpXQcVi0SSA
-	 kxs6jbu9ZdXpxbdB0YOaYtsEfRgne5vRCZwf50iTmjc+2TWXsF6JXmAMLs/O2d+0FxFbM
-	 aCnGZ1vVQ3l9dGUcls4QaSKseFpW72SGbPaxnpE/JZNNJgum3hv3v7UY6YpYK1ss8Fi5r
-	 THPJDanGVOShKvv0KTMf9fsnsWRw2Bfkjl2fjsZ6EZjiEp+r28tuIKU0+X2oi6poC6g==
+	t=1797379231;
+	b=OXWgs0RwMQgyeiZCf9YFbOI0Bk4cMl204ZP3Y3e9RXiF5ytAaHeNmq7wCReX2vuzmAwQ
+	 op6JgOJ8dWB8SdVP86ofPR+r0wGmqR+c2lNDshGejNNGCS0y8WTJkkeYtMisXmORqsrke
+	 fXIuk+QOFiDL5uPZShdXs7pQruQAot4boWvI/ltCkBNgPXENetIgB1Oc9T3k/0mAkcxg3
+	 GSBhWhITu/1C/qoDVnXVMsWG9AX+4UwWVrmdY3R9Q1ji40IoQLT5vd0Mgk47L8NDuKP+Z
+	 q6EihMxvouBwkd5kDqcsqvGmOdxAAZQaXgdLdltNFdlfn9V0Wt8PpqBGVmTIvVOsVMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379185;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GZjXk5zjwQ4LgqI1jdD8bFfMnIpwYW3OH5xTXEqsWEo=;
-	b=FTjXtpUp3XcPIsw7ets9EPP5dr3KpmJX4gH62zOkbronNgZC2hCIsRUNdZ3RvxjDuig0
-	 RA4S/1V/7eesRNDgQZvcm3hIpwIWMbhtGGuq3yUY8dODow1Z36AMiyFkdwEgVjCHtYNsA
-	 oQAyQ/XYH/hVpVoHYC20EWHXqU4A1zvVtsZ7XPIngorkXkjciu2Xj9UawsVIAt2VU0QjR
-	 Oih7oX9Dt96NnQ0gRZJZ7POlrSdTCIZq9004mUzAOjzXn0X1FCiBjDfuciHVj7kIeLt0x
-	 Wq5IyDaPyQz6OuZrMPJHtjZafeWkva8jC8GMhcsbzB4RHZSgTWaaE5BQjKjxNBcQJFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379231;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
+	b=N/CfW9cmDkyoNjLOPIwdZ1sVBiYevD6kT47w789NkMtldYbyQPu6L2kzHgc+XUwFUNv7
+	 uFRP2seyOgYdDtk69YkeoCeccVzmbhBvD4ebBNm9NFwCNcH517xPzd8ddPmq/GjBuUbTw
+	 rlovxpmg2aJTnGNhKSZVOlbBNACAAEW8gdjuqxPx4ZlVa4WVnT1MmYbkV9E0nN3JHoLxP
+	 UxmT1kfSs3L9VGpNY0veF+uGBUT1djRiC96z3YY2cxL5jUMKN4PDN8zNpMnJB8BBGwKMj
+	 fYOCLv1NYcd+O4uC7W95u/bB7qzyGcLNG4RNlD25Eaji4+UFgojVbM2turvbT3nTXcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6Q1miBX;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E92F606A337;
-	Tue, 15 Dec 2026 23:59:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63CC606A31D;
+	Wed, 16 Dec 2026 00:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6Q1miBX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F99A1F0156A;
-	Tue, 15 Dec 2026 23:59:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379185;
-	bh=GZjXk5zjwQ4LgqI1jdD8bFfMnIpwYW3OH5xTXEqsWEo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=B6Q1miBXVKXZ9lKV/BZ42H4hqPBQi7vBrR3kDEZR0J7o44ZUXWh0zE1d3erYzrkGy
-	 2vbN+cxiYxj6JsajI4MOuJ7cHqtfcpGGwyCrlGXJzF/LXhuBUUeYQDcKZcWe2XsQFs
-	 +trPbgg5b4UUSc+kZEkBAOYBKDOgROu1MgHQH9rFcs41XMQlSvXi2l0bQVEGlWI55A
-	 ZY+srVILWYmfE9vXEZ97aLhfn1HXNeQbWmMWwZ1Ea0hslPK6n8QJvwYF1jyN0RtiHU
-	 Kh1jlMz65P4gtYdGMaLz59YuvmFWpadk2tpujvVy4Geg625qEZua5UE7dbeYWHq+OO
-	 ot6OVcX069RlA==
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A5D1F00936;
+	Wed, 16 Dec 2026 00:00:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797379231;
+	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mbXRvaistLH//QrF8XJKT0Q2DB5ccURIP4jtcewbVMNfDESpYIZGgVN3r7XgEkmt2
+	 Dt63OhlSfKPCjloSCBtVyg6VgvzgH4yHNipQ39pHCFD1BB8W/BoOTOPKi3zo5W/MIO
+	 sLHGHUEVCrUNZVhZJVUY7McaWX2FEzwNXFZ7hpz4=
+Date: Tue, 15 Dec 2026 16:00:29 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Baoquan He <baoquan.he@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Dave Chinner <david@fromorbit.com>, David
+ Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng
+ <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Lorenzo
+ Stoakes <ljs@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Muchun Song <muchun.song@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Axel Rasmussen
+ <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu
+ <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-trace-kernel@vger.kernel.org,
+ "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
+ <cgroups@vger.kernel.org>, "open list:BPF [MISC]:Keyword:(?:b|_)bpf(?:b|_)"
+ <bpf@vger.kernel.org>, Ridong Chen <chenridong@xiaomi.com>
+Subject: Re: [PATCH v7 7/7] mm/mglru: add tracepoint for aging
+Message-Id: <20261215160029.d50f620308ca5e3dc4e14ede@linux-foundation.org>
+In-Reply-To: <CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
+References: <20261104130817.849089-1-ridong.chen@linux.dev>
+	<20261104130817.849089-8-ridong.chen@linux.dev>
+	<CAGsJ_4y_Ay0mYO3ic72oepjtW6KYf2sKRXEHb3Ff8uwKrOJZjQ@mail.gmail.com>
+	<4f830c30-f99c-4f75-851b-1a3f6d1342b1@linux.dev>
+	<auvisj8NeTJ8FunG@MiWiFi-R3L-srv>
+	<CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,67 +74,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 05/18] selftests/liveupdate: Build vmtest.sh's
- binaries with the Makefile
-From: Pasha Tatashin <tatashin@kernel.org>
-To: David Matlack <dmatlack@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, 
- liveupdate@lists.linux.dev, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@nvidia.com>, 
- Jordan Richards <jordanrichards@google.com>, 
- Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, 
- Mike Rapoport <rppt@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Parav Pandit <parav@nvidia.com>, Pasha Tatashin <tatashin@kernel.org>, 
- Paul Walmsley <pjw@kernel.org>, Pranjal Shrivastava <praan@google.com>, 
- Pratyush Yadav <pratyush@kernel.org>, 
- Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
- Vipin Sharma <vipinsh@google.com>
-In-Reply-To: <20261214182938.3188494-6-dmatlack@google.com>
-References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-6-dmatlack@google.com>
-Date: Tue, 15 Dec 2026 18:59:32 -0500
-Message-Id: <179737917281.3358903.8788876371144027571.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=830; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=UbuXMle5/W/4hlPaiGSb0nt8CV1F4EqO7YEkH3BwGYg=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrIdRq85sJTF/7KhtULhyQkxh4oARKR+AYqGNOv
- sN5Bm/zOzCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayHUagAKCRC7dyhM23N6
- 3ii+D/9wdk7K8WddecnYJNyNQYcBWOannS9tykNKLRUVrjcfo8zEG/elvAhM9Gi7OMZ/APdKgm+
- IKiCmP0wgZfFG5UDRk7amT9kx0NkOtdt37s7BdDCcJLjlj/1PtPPADY3anqdND7VR0KFvudbiSs
- M1JtwrFOuVaswqwtFfA86ocx2WMJffL898+8kJqcyraDPR4rhcNyXbExu3IyhVJhwaDK29GOQ26
- Um87eMu387EeV6Jhk88C2ShtDaSCYLlMe5hX584HulQ0Z2HqrShquxvtnvn+sTUsymqaSvk1kC4
- yg378lV0dYfEJrF0CgSQfbJqTbcPxJCJZTN28LCT5fsVcqg8MYjlKCjjIuScSIJbI3t2g4i3TTd
- UjcQsAWeqg+sfN994Wl4X/8/jeiT++T0moA04EJzMnWgqaWi+SNL4VIQ5BUeiHg52RE/ZEoAL2T
- yor21n08Y95AgaSZSiFU8KQOQ2xpcAjxEPhOFB3zfGb+plQx90EWBQtX7A4Z/6stFWRPfPfTyDI
- YDAl5jr1DEHRi198Jm+Hj8JxZ2vVjf1L56kT9L9lmm6bymvtRB/5hD2n5O6ghOrS/BQAzxU7/s9
- UcalyOl24epHXExPtK0anx14oFPloHYd4q9ApLjVxxOQche8TX4Pve0arVXgZi+MHznXBJgzL+Q
- i8hP6IManXZFCYw==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Mon, 14 Dec 2026 18:29:24 +0000, David Matlack <dmatlack@google.com> wrote:
-> Build the test binary and the init process for vmtest.sh's initrds with
-> the liveupdate selftests Makefile in NOLIBC=1 mode, rather than with
-> separate compiler invocations in vmtest.sh. The build output goes into
-> the workspace, and is removed first, since a workspace given with -w may
-> be reused for another architecture.
+On Thu, 5 Nov 2026 11:33:50 +0800 Barry Song <baohua@kernel.org> wrote:
+
+> > > Updating it would be fine with me, but I'd slightly prefer the current
+> > > output, to keep it consistent with the debugfs lru_gen_full file. It
+> > > also prints a fixed window of MAX_NR_GENS generations from the oldest
+> > > to the newest, marking the ones below min_seq with 'x'. The event
+> > > reports anon_min_seq and file_min_seq in place of the 'x', so the
+> > > generations that don't exist can still be told apart, and they always
+> > > read 0. Keeping the same window and order makes it easy to compare the
+> > > event with debugfs, e.g. when looking at both while debugging.
+> > >
+> > > That said, if others such as Baolin, Baoquan or Kairui also prefer
+> > > printing only the existing generations from the youngest to the
+> > > oldest, I'm happy to send another version with that change.
+> >
+> > I like oldest -> youngest a little better because when I am thinking
+> > about MGLRU logic in my mind, I would put min_seq in the left, max_seq
+> > in the right, then wrap around from right to left.
+> >
 > 
-> This leaves a single description of how the tests are built, so that
-> any kexec test added to the Makefile can also be run with vmtest.sh,
-> including tests built from multiple source files. init is now built
-> with the Makefile's CFLAGS rather than stripped and optimized for size,
-> which doesn't matter for the initrd.
+> OK. We have both left-handed and right-handed people
+> in the world. Somehow, I feel like a right-handed person
+> trying to write with my left hand when reading from
+> oldest to youngest. But I'm perfectly fine with that!
 > 
-> [...]
+> Thanks for sharing your thoughts, Ridong and Baoquan!
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
-
--- 
-Pasha
-
+I don't bekieve anything came of this.  Someone please send a hotfix
+against 7.5-rcX in January if we want to alter this presentation in
+7.5.
