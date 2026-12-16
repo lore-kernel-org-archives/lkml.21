@@ -1,61 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797404932;
-	b=bjP66EsGBZ3bmUPcSGTU9tykXqv64KONJjUm+7nl+mxQ8EXBlYKW4ffG1+YxbhnpNIOg
-	 KYCByej9YT+a1bHFHy2ZlLzor2dAduWdEkvFOSIs/HdHDHKOh4kn/rpd4H9AAXnNzVzHE
-	 yN97kp/UHbrHh3lz15zUumEIh0z0XyzI2cp5TKfeYypRBvFxyHRwzIHSSmZobUZS4GS9i
-	 R0fVrzMSWFTPV1vgZMrxEyE0kcd9m+77ObNJ9JW7biZvX6balg+1jVv1cFw/W4EbnUi6g
-	 CX6dr+UoMlrIinbk6KvGgE7AB7WWhzrqG/59UkV8/SHTUUhHRsv4o82LISswBzT+UOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404932;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=zoaddTZDFtrVwNkvGqSYL0rvY9/N/fYY3w81GEtdrX0=;
-	b=ummNJXzdZcLjWv/GEFFQ1Bzzl+fEaDjl4844hA6T0DOblzxx8R2WiMKloZ+l8kC3CDoA
-	 GQOxaAjQvdF2h8owqFeTWdlcMhQZX/eoExXX1WuPIijyTklyWpe2rxEf6XlrlErtZWgQk
-	 HlsWeqHMKjHC0i4LzAXN8Y2M3jM1P5chrRs+Bq2n+bOJzJjkE32ghISrLIG+ZXj4nhD6O
-	 jw2JeZGvIZgIZ/y746iaDyQMjbqrG1SUbzxk1pGZu6GfMqw2WuiuTvXMO7WJdhv2fQZyY
-	 n0wvQXTefy+6EMoydOnPBiF0k37E8gUIDanJrDC+NrUU5K8ZQkb5KL3bsiVXB8cCc5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TYXCk6o7;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797405072;
+	b=HZkVnNAm0qexDY+u1TPOUPdon3KJv+4RvJHcAZ1k+f3Y1+m0EmZ3UyqHrtJ3IDb+pE0g
+	 2Vr8l3xFtWolSM+M73xCL7vNyD9lyy+Dn+EMKVxLDxAf0adP6XYpvqYVpvC02aS2o8qIc
+	 jyqv+/OzGlP5NHf4AmABYr9qtAaScSpPyIhRfRgWsykgAryUIDAJFC4Fh+89FrHRxxuYn
+	 2P5oSPxd5S4czx03k76ZpP/p83l2/i2K8EZ1Qim9WVU90DR4e+wbzqvwJZndfk4L74Ldm
+	 FOvrMir+LBJWz4Obgoiat6Dare/wTQptcvBV6+je3Bztcbz0DwCWcLLIDANp7RqNMnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405072;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
+	b=Qjh54KnnOPGtLrJMhrl6VIXJy6s7dzM7GArUbN1OM6tcYo/xBH2ABR9n95G84jkTyGya
+	 2G0E3gYIObSEMOuUPnIsHAscppvSKUvgyo//eqk1WqGYzbSOUMnjAcDYr3QUE36jsGguE
+	 MXpkkxrRgsgo1SNgSyWuUAwK9jP9SkffF7siwiiISFK0sA5unNHxLDBeklpGI6ox/69uo
+	 4IlM6fcwL3+Yk+MhFc+1cQ4rBLY5DYjF8VA/YrbzYVG1dEBenbFMQ20g21O59UNfEaMML
+	 T9apV7dWpZ7HZ71TcZIP/xcpIXz3gIzhNXLK9b78Flwqxrx4DEcoBLUCLVAacTHvpiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeOZ9GU0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63E5606A31D;
+	Wed, 16 Dec 2026 07:11:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeOZ9GU0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797405072;
+	b=D8bRS5BqAKE6+G1sZQyzGBEGS5yxc9RS1dO+D+5sBHoGHTWAcgs28WO+xoK66nwO5M7j
+	 C7pdAxawVzOpOL1qRMkUFKQUbSGr9Bn6uyrogoiGjsDHOQdVGAmPAAnmhH+2ql0OheA84
+	 y0ry7UK8y4yj62PGYHwCMPKip+9kXaYeOFXZSuXrKBQ3sxgerVbesvoA2GOEwEJBdTtJ5
+	 P6R54hX81zKC5XRJ7DjI4tiqhtJtwU+nKy5CYs3fCqa3YnQUYsjkUQQBe8XBWZcIHq+i4
+	 vnCa6YmPDvoVlo/lOwYxbcv8aXcARXQ+zYQeCEJSrVSB2LvTM6eAKjpnj/D9MkN+B1A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797405072;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
+	b=riX+v7gwHX6gOLtE98fR04MzXQkIqhj9oVRjH6Q9mp4lTM07iMt2yx+sAIpjcMTkoiN8
+	 zYVD5K28VApcMYZlU4SO4KNL6+wNMKm5+n4E8Hb7MarMeG3swLGEDH5j5ZMR+sDCjbFQa
+	 hLuZM2W1iF7bjKwsXDEz/L+cM/wqe+dOT+CTDGyTRy4Wl8be7AGr4fEEXGtOMltWSL5pJ
+	 sSb4aPxqrcvPpvJ0DIbxbJNh1tTlPRKeYL5SLEP2su2nkvcvyVfmD2wwqTvT7uQ4ri96S
+	 VKZrhW7dt43vsUsqDI3mc3VArD1pgiSbUcAKED58vVGEjzLQxJdy7EII3H/61sHwX2Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D276B606A31D;
-	Wed, 16 Dec 2026 07:08:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D276B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TYXCk6o7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zo
-	addTZDFtrVwNkvGqSYL0rvY9/N/fYY3w81GEtdrX0=; b=TYXCk6o7/fcDzMNfR6
-	kGkFyyikjR8u2leOyA9e/F/NbgGoTpC1sLoygJQThlYlo7BAhGaM/OKq6Pb+4ekP
-	byDq+xKXM7lj9Gddcta2OHsYddES3X1eksKIEOAPH83FZEpD0ue2j9qitqDIktFj
-	xXx2/Jd29JKg2SRgJe5kEDbdY=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3vy_pOCJrqeOpLQ--.4067S2;
-	Wed, 16 Dec 2026 15:08:26 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
-	Dan Callaghan <dan.callaghan@morsemicro.com>,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: Arien Judge <arien.judge@morsemicro.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] wifi: mm81x: fix multicast filter count truncation and allocation overflow
-Date: Wed, 16 Dec 2026 15:08:24 +0800
-Message-ID: <20261216070824.401610-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <b74nn45ognuit5sczufuvme3awd7wzcuq6fzpcef4wi2sw53bs@uvtanfhqhenc>
-References: <b74nn45ognuit5sczufuvme3awd7wzcuq6fzpcef4wi2sw53bs@uvtanfhqhenc>
+	by smtp.kernel.org (Postfix) with ESMTPS id D97BE1F00936;
+	Wed, 16 Dec 2026 07:11:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797405072;
+	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=IeOZ9GU0uywszBW5TS1+Ws5f0nt4SCjAh88YWE2uLjGWqzvrW4dmiwCK7duP/hj/d
+	 fZJfVZBOQqYCVmOAG97oCSlW10G0g6IJObqA7gC2ym01u9p+gobrtwTVgkNgxc7qp7
+	 FkbJSYq6A9cItB1n5GXvwCsthCIqBAFeV+zIkqKtcPNo+zmmYFgiJaFoZ9RhYiRDXH
+	 6eYwpcUywQPJwYylhmb4PLjPap60rRnjgv2wQwHv4PvsGJwbwo68+hSlNxJmM0iJId
+	 CwRh6jOakI1LOOrhEHgA58qOsOKBSrMMiVI3H8TJK+hIlU/GjcfKQtYHgUxSFWYw5K
+	 TziuOEAbaQwww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3FEA25453D;
+	Wed, 16 Dec 2026 07:11:11 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 14:11:10 +0700
+Subject: [PATCH] media: stm32: dcmi: Clear prepared flag in buf_cleanup
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,113 +82,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgD3vy_pOCJrqeOpLQ--.4067S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr43KF4xKF1xurW8Cr17ZFb_yoWrAF1UpF
-	42k34Utrs7Jr48JwsxGa1akr1Fqa1DAFyagFWxK3sY9Fn0qrsxCanrWrWYqa97Xrs7X34U
-	XryjgFnxAFsIq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeD73UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qur+2siOOtS0wAA3t
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-kbug-l2557-v1-1-33002bef6db6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAI05ImsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3eyk0nTdHCNTU3PdxGRjcxMTixSzFHMjJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaAFXBbZ5uAAAA
+X-Change-ID: 20261216-kbug-l2557-ac37448d6d72
+To: Hugues Fruchet <hugues.fruchet@foss.st.com>, 
+ Alain Volmat <alain.volmat@foss.st.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ linux-media@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797405070; l=2358;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=4ISRHt6jzY9BvSk3Ug/PVZnGGeguMe9/tFse0STI+8Q=;
+ b=CBE+AThXSLP+Q5M8j9mp12YBfsQB2pI9szT9lryC+28xHsRReNAhOv5Av3kOgkXhKhWmrD4lx
+ Jye01NdfTM7DXDDRJ0GOAS82aUGl2U1uWuIR9bN4rpr1mv+irIqCVj6
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-mm81x_mac_ops_prepare_multicast() stores netdev_hw_addr_list_count()
-and the computed allocation length in u16 variables before checking
-addr_count > MCAST_FILTER_COUNT_MAX:
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-1. With 16383 entries, len wraps to 0; kzalloc(0) returns ZERO_SIZE_PTR
-   and writing filter->count = 0 faults.
-2. With 65536 entries, u16 addr_count truncates to 0, passing the bounds
-   check after allocating only sizeof(*filter) while the subsequent
-   netdev_hw_addr_list_for_each() writes all list entries out of bounds.
-3. MCAST_FILTER_COUNT_MAX evaluates to 256 while struct
-   mm81x_mcast_filter.count is a u8, allowing count to wrap to 0 at 256.
+dcmi_buf_cleanup() frees the DMA descriptors and sg tables of a buffer
+but leaves buf->prepared set. When a DMABUF buffer is queued again with
+a different dmabuf, vb2 calls buf_cleanup and then buf_prepare on the
+same buffer, and dcmi_buf_prepare() skips the rebuild. The freed
+descriptors are then submitted, causing a use-after-free, and the
+capture is still written to the address of the previous dmabuf. The
+descriptors are freed a second time when the buffer is released.
 
-Keep addr_count as unsigned int, cap MCAST_FILTER_COUNT_MAX at U8_MAX,
-clamp out-of-range counts to 0 before allocating with struct_size(), and
-populate addr_list only when addr_count is non-zero.
+Clear buf->prepared in dcmi_buf_cleanup().
 
-Compile-tested only on x86_64 with CONFIG_MM81X=m.
+Not tested on STM32 hardware. Tested under KASAN in a KVM guest with
+models of the DCMI registers, the DMA engine (built on virt-dma, like
+stm32-dma) and the sensor. On the unpatched kernel, queueing a buffer
+with a different dmabuf gives a slab-use-after-free in
+dcmi_start_capture(), then an oops in vchan_tx_submit() on the poisoned
+list node or, with CONFIG_DEBUG_LIST, a list_del corruption warning and
+the next frame written to the old dmabuf. On the patched kernel every
+frame lands in the dmabuf that was queued and KASAN reports nothing.
 
-Fixes: b1906cea00b0 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Found by a static analysis tool.
+
+Fixes: 9b6f6208f40d ("media: stm32: dcmi: only create dma descriptor once at buf_prepare")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 ---
-v2 -> v3:
-- Store addr_count as unsigned int instead of signed int and drop the
-  unnecessary addr_count < 0 check (Lachlan Hodges).
-- Drop the redundant filter->count = 0 assignment after kzalloc()
-  (Lachlan Hodges).
-- Merge the overflow and normal kzalloc() paths into a single allocation
-  and only iterate mc_list when addr_count > 0 (Lachlan Hodges).
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
 
-v1 -> v2:
-- Reorder local variable declarations in mm81x_mac_ops_prepare_multicast()
-  in reverse xmas tree order (Lachlan Hodges).
-- Trim commit message testing note as requested (Lachlan Hodges).
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/media/platform/st/stm32/stm32-dcmi.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/media/platform/st/stm32/stm32-dcmi.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-v2: https://lore.kernel.org/r/20261214044023.209167-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261130103245.1383760-1-zihengw03@163.com
- drivers/net/wireless/morsemicro/mm81x/mac.c | 26 ++++++++++++---------
- 1 file changed, 15 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
-index cd0bb4d21..859f3c942 100644
---- a/drivers/net/wireless/morsemicro/mm81x/mac.c
-+++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
-@@ -10,6 +10,8 @@
- #include <net/ieee80211_radiotap.h>
- #include <asm/div64.h>
- #include <linux/kernel.h>
-+#include <linux/limits.h>
-+#include <linux/overflow.h>
- #include "hif.h"
- #include "mac.h"
- #include "bus.h"
-@@ -21,7 +23,7 @@
-  * the command does not exceed page/MTU size. This will be far greater than
-  * the number of filters supported by the firmware.
-  */
--#define MCAST_FILTER_COUNT_MAX (1024 / sizeof(filter->addr_list[0]))
-+#define MCAST_FILTER_COUNT_MAX min_t(unsigned int, 1024 / sizeof(__le32), U8_MAX)
- 
- /* Calculate average RSSI for Rx status */
- #define CALC_AVG_RSSI(_avg, _sample) ((((_avg) * 9 + (_sample)) / 10))
-@@ -1612,23 +1614,25 @@ static void mm81x_mac_ops_bss_info_changed(struct ieee80211_hw *hw,
- static u64 mm81x_mac_ops_prepare_multicast(struct ieee80211_hw *hw,
- 					   struct netdev_hw_addr_list *mc_list)
- {
--	struct mm81x *mors = hw->priv;
-+	unsigned int addr_count = netdev_hw_addr_list_count(mc_list);
- 	struct mm81x_mcast_filter *filter;
-+	struct mm81x *mors = hw->priv;
- 	struct netdev_hw_addr *addr;
--	u16 addr_count = netdev_hw_addr_list_count(mc_list);
--	u16 len = sizeof(*filter) + addr_count * sizeof(filter->addr_list[0]);
-+	size_t len;
- 
-+	if (addr_count > MCAST_FILTER_COUNT_MAX) {
-+		dev_warn(mors->dev,
-+			 "Multicast filtering disabled - too many groups (%u) > %u",
-+			 addr_count, MCAST_FILTER_COUNT_MAX);
-+		addr_count = 0;
-+	}
+diff --git a/drivers/media/platform/st/stm32/stm32-dcmi.c b/drivers/media/platform/st/stm32/stm32-dcmi.c
+index 3d774cb4907b..3e1de0a34425 100644
+--- a/drivers/media/platform/st/stm32/stm32-dcmi.c
++++ b/drivers/media/platform/st/stm32/stm32-dcmi.c
+@@ -647,6 +647,8 @@ static void dcmi_buf_cleanup(struct vb2_buffer *vb)
+ 		dev_err(dcmi->dev, "%s: Failed to free the mdma descriptor (0x%x)\n",
+ 			__func__, ret);
+ 	sg_free_table(&buf->sgt);
 +
-+	len = struct_size(filter, addr_list, addr_count);
- 	filter = kzalloc(len, GFP_ATOMIC);
- 	if (!filter)
- 		return 0;
++	buf->prepared = false;
+ }
  
--	if (addr_count > MCAST_FILTER_COUNT_MAX) {
--		dev_warn(
--			mors->dev,
--			"Multicast filtering disabled - too many groups (%d) > %u",
--			addr_count, (u16)MCAST_FILTER_COUNT_MAX);
--		filter->count = 0;
--	} else {
-+	if (addr_count) {
- 		netdev_hw_addr_list_for_each(addr, mc_list) {
- 			dev_dbg(mors->dev, "mcast whitelist (%d): %pM",
- 				filter->count, addr->addr);
+ static void dcmi_buf_queue(struct vb2_buffer *vb)
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+---
+base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
+change-id: 20261216-kbug-l2557-ac37448d6d72
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
