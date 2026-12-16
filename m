@@ -1,68 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410836;
-	b=S2Omrv10nTGDhBpzaNo8EMku+EcOJ3H90e22mf2WVSvC2cC7wCiFGYZdKcT1gVE6jym1
-	 2CwjAOkbdZTDJiZ7pwn49Ov8RYGJGD1DeptBQtp0h8D/SLvioLEjDR3FGEG8NQ4GEZKQI
-	 pGDS5L9zhhTfcACvvA0JKMk8zetXJnTfRNIjN8AXXPs2ZV1WcTPHIPS+aoxqqFhtc/6Jy
-	 rrKWgk9hWZxsAQI3SQWGos0eIDnVn+hdS18qLM9Vz+KuTbp690ha25tgR0Z32tlxLB90r
-	 Jp6veasxfeu1nKd49XBYpZoL7Rm3LPn33U/RQM9RJkMWjFy0wiX0b2+Tm0m090/TXLQ==
+	t=1797410863;
+	b=MAHeB1MxVmqcCApCvqrS4LwtzuMxaw7grpy0Wy2fsnSPzDJm2gte/EghLGbsp8+LGyo1
+	 ZmuXTKve1M5IbfbKkvBryFNhtHYlX/PxYJdggBdkDxymWg0TYCHYdclo7BboG88UUfgb7
+	 xlpVrxvqvnl3qa20ROU15E7VLlsX+SWCozYzKhlrjHcF576yW8uUsWuMrOhOzA6XCbLAK
+	 Afxjv7EKJK+RdXeIG67lXxOx6ZN43uKNYxMm6XW4IJHj1VX9bDsfiC5ihWxQIKOkqg5vK
+	 69SiJnNOLcVEuGJSXsAdfuQUpPuzsYJmeWFRdVK/UlkrqEp2t0lH9CsiQz4NcItybhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410836;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=f6wyTCZv3xSRN2anpsqxYHc/7gj8de0K7ibS74L1gpI=;
-	b=B/GfbWNsS2yqv7ct5EL98Xp3JwVHGSWUGzZfo9zZhYVKW3UuzyGeJfHy2bIBif5rgnCe
-	 bEkSx6vX4smT9vQGiB3uWbwV4yhW3qPy1ybO9GRfxhNy6Mlgjvu0X7LjsTckxDtPMJnza
-	 p4m+iQO60Fd1XmD2sACtw4zcm+R+7+19y7T7XLjM/9w4iZTm6z+zBVnXzgYem782dx0tz
-	 /h0nnjn7pjPLO0PjPYr5OJuspYo2VMfXhQfuR6yRerfetSWcHxu+jkfUznFxg2Yah5uKL
-	 rNYwoCYcFITB0CYfPkA7AHfKKElGPWd9LdLAEvbUPWNSVLjvBTyLZwU+aJ9gn/6ojMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410863;
+	h=DMARC-Filter:DKIM-Signature:X-Mailer:Cc:Message-Id:X-Lms-Return-Path:
+	 Content-Type:To:From:Mime-Version:Content-Transfer-Encoding:Subject:
+	 Date:X-Original-From;
+	bh=0QIj6EId/HrY+hS2B3uF/HqcZJyNNxvNIVpMB0EuVkY=;
+	b=zgLDiboxt0qNSbLgIZsQkhhePE3XzPOjCd+oAjXlgi7FxAl45LEeudcV+P4wEcFJxBGH
+	 gMC7s+lrJXMgrHjxejCR0ScO5l2ufJ70iGp4qk8BTcEck6WI9i7q7Fsl8b2Y3lOarz/h2
+	 LUUhl1uF/wSViwtd/ttKggCUlNhyJEiNvp08/IlhzonA7q9tYf3f1ia2Wl42GNawjFZHB
+	 SZyTlXMau9uKl2/z3AWivPHdWaHgTdeaJGUtEjiBX8dRc2KSfurF5LxWeZRVmM2XipltC
+	 gb2EeT56u1pnp8Q7jYAQ8fKlJBljITExMTULoir5L3LgVjYNOR89h+3Y2agRmQr8XFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="n8ro6Q/h";
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MDhMq6Df;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E69F606A327;
-	Wed, 16 Dec 2026 08:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E69F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E25606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:47:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41E25606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n8ro6Q/h
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797410836; x=1828946836;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=f6wyTCZv3xSRN2anpsqxYHc/7gj8de0K7ibS74L1gpI=;
-  b=n8ro6Q/hXR9HVNMk9Y0soOMmQWMnTFm0/MPZC8y0aJWvX6+mv5maHn6f
-   7wE/28x8HWZBR2UoCy65ByL1HAZOh3PFB4Mn82f3SbwdLoofRvSIHEC9B
-   0qzFysqsk4KB1I3wgWZ/qQwBz06gdhzNvnhiJayU8YajjLxSWxs/Wyq6A
-   /NrAcjle/6DvPpr8DgpKRVykUpfhiVz4KSQRdgZVxRDdqT3Vi3Y+pYBJ2
-   LygWsHcVUxjDOJyjiysV3jyqpDItdUB3C99vI40kffx9fD+duw7TZWbmO
-   ZRGeFvZkj0wvRc7cQkfN8llvxhFj3GfPR4MZy6OHZY++EheOnV4MjEaV4
-   A==;
-X-CSE-ConnectionGUID: F1JtgbFURtiXrCRpEcZ6vQ==
-X-CSE-MsgGUID: 5qNXjasKTeWICWg8QIp7Ng==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6510389"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6510389"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:47:15 -0800
-X-CSE-ConnectionGUID: nUUYudTVSSWNyjiW9AwNug==
-X-CSE-MsgGUID: 2f8aslN3Qpq35Oud/Kt+Mg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17076009"
-Received: from jialinhu-mobl.ccr.corp.intel.com (HELO [10.124.241.10]) ([10.124.241.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:47:11 -0800
-Message-ID: <d9a6840f-7955-4de6-9d3a-dec39fe876d3@linux.intel.com>
-Date: Wed, 16 Dec 2026 16:47:07 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MDhMq6Df
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797410852; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=0QIj6EId/HrY+hS2B3uF/HqcZJyNNxvNIVpMB0EuVkY=;
+ b=MDhMq6DfOjP98Z/o+K/3a3+fXCSdBdost/NLhHk11dB2gSsrJ2P+278TATPx7B4JarfBHn
+ m7Gu/Rn8AsoiUsGtfTM6a2j5kNedHYljjM7vMEnL0yjWeuoIz/P1XHUn14BCuqC//qxpiN
+ ExQK4JWte/dCtHG8ZXkGLwg4qDPkZEmlh0YYUrpFbb6GZv3yEsNwIHYYmb4xo11ew9uejk
+ 5hqtZdvxFM8p7bWZQODno25iQi02/aqnJ0Cov+MdT5Lbxgo0SD+0xbPZtES+HVXfYDAupu
+ BA4zdFQctFEBMoHOiSOYMb5CRDv8eulKqhRa0gDEsGLdsI3imfAK9sLmkDycOA==
+X-Mailer: git-send-email 2.20.1
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+Message-Id: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
+X-Lms-Return-Path: <lba+26b225022+3d65c1+vger.kernel.org+liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,78 +68,94 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
-To: Peter Fang <peter.fang@intel.com>
-Cc: Nikolay Borisov <nik.borisov@suse.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Sean Christopherson <seanjc@google.com>, Paolo Bonzini
- <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev,
- kvm@vger.kernel.org, Xu Yilun <yilun.xu@linux.intel.com>,
- Jason Gunthorpe <jgg@nvidia.com>,
- Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
- <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
- Sohil Mehta <sohil.mehta@intel.com>, Adrian Hunter
- <adrian.hunter@intel.com>, Kishen Maloor <kishen.maloor@intel.com>,
- Elena Reshetova <elena.reshetova@intel.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-2-peter.fang@intel.com>
- <02b242bb-088a-42b1-8760-87483a36ecff@suse.com> <axn76QgLsAWX2p8J@intel.com>
- <dab133b2-ccc3-4000-addb-9c8891a9cf76@suse.com> <axprYApj8Efd694S@intel.com>
- <0b35bdf9-b804-4394-847f-a84d09cebd5a@linux.intel.com>
- <ayJDh3AP15TeJgMC@intel.com>
-Content-Language: en-US
-From: Binbin Wu <binbin.wu@linux.intel.com>
-In-Reply-To: <ayJDh3AP15TeJgMC@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Subject: [PATCH v3 0/2] mm/mglru: fix premature OOM under min_ttl_ms
+Date: Wed, 16 Dec 2026 16:47:11 +0800
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
 
-On 12/16/2026 3:53 PM, Peter Fang wrote:
-> On Wed, Dec 16, 2026 at 11:19:20AM +0800, Binbin Wu wrote:
->>>>
->>>> So the 2nd paragraph states that if there are no more linked entries NULL_PA
->>>> has to be set. And the 3rd paragraph is what you described. I can see why
->>>> having a separate parameter is sufficient but then this makes the spec
->>>> somewhat ambiguous. Unfortunately the spec is written in such a way so as to
->>>> give leeway for interpretation. I guess not having the NULL_PA is fine,
->>>> however I think this aspect must be specifically called out in the
->>>> changelog.
->>>
->>> Yeah totally agree. I'll add that to my next changelog. And I'll raise
->>> this with the TDX module team to improve the language here. Thanks for
->>> pointing this out.
->>>
->>> BTW I confirmed with the module team and not setting NULL_PA in this
->>> case is indeed fine. But this needs to be clear in the spec as well.
->>
->> Chao's [PATCH v6 0/9] TDX: P-SEAMLDR: Support large TDX modules and
->> sigstructs has been queued by Dave.
->> https://lore.kernel.org/kvm/20261210135704.43196-1-chao.gao@intel.com/
->>
->> HPA_LINKED_LIST has essentially the same structure as seamldr_tail_pages.
->> Could you check if we can consolidate these two cases, and whether doing so
->> improves readability or makes it worse?
-> 
-> Thanks for the pointers. Are you suggesting including it in this series
-> or doing it as a follow-up cleanup? Rick was already opposed to prepping
-> this struct for migration [1], so I don't think we should add more to
-> this series.
+This series fixes premature OOM kills in lru_gen_age_node() when
+min_ttl_ms is enabled, following the discussion with Barry Song and
+Bo Zhang [1] and review feedback on v1 [2] and v2 [3].
 
-I think it depends on how much code can actually be reused vs. the cost 
-of working around the differences. If it ends up adding churn rather 
-than simplifying things, I'm fine leaving any consolidation as a 
-follow-up—or skipping it.
+Overview:
 
-> Happy to sketch and discuss some patterns if you want to
-> brainstorm.
-> 
-> [1] https://lore.kernel.org/all/1a9d23233a1cd68b65c9ab6fb98165ac53a28eb2.camel@intel.com/
-> 
->>
-> 
+- Patch 1 skips lru_gen_age_node() during boosted reclaim
+  (!sc->may_writepage || !sc->may_unmap), mirroring
+  lru_gen_shrink_node().  Otherwise, because sc->may_swap is cleared
+  during boosted reclaim, anon-heavy workloads with few file folios can
+  hit a false OOM even while the node is balanced above WMARK_HIGH.
+- Patch 2 caps the priority passed to lruvec_is_sizable() inside
+  lruvec_is_reclaimable() at min(sc->priority, DEF_PRIORITY / 2) and
+  drops the now-redundant set_initial_priority() call from
+  lru_gen_age_node().  This lowers the first-pass per-memcg floor from
+  16 MiB (1 << 12) to 256 KiB (1 << 6) to avoid premature OOM across
+  many small memcgs, while naturally avoiding Sashiko's 1-page residual
+  issue and preventing tiny idle cgroups from aggregating to suppress
+  min_ttl OOM.
 
+Changes since v2 [3]:
+- Squashed v2 patch 2/3 (drop set_initial_priority() from
+  lru_gen_age_node()) into patch 2/2 (cap priority in
+  lruvec_is_reclaimable()) per Barry Song and Sashiko to preserve
+  bisectability on pass 2+.
+- Kept the existing 2-tab indentation on lruvec_is_sizable()'s second
+  parameter line per Barry Song's nit.
+- Added Acked-by from Barry Song to patch 2/2.
+
+Changes since v1 [2]:
+- Patch 1: carried Reviewed-by from Barry Song, added Sashiko
+  Reported-by/Closes tags, and quoted the relevant Sashiko bug report.
+- Patch 2: switched from node-level summing to capping priority at
+  min(sc->priority, DEF_PRIORITY / 2) per Barry Song, and added Sashiko
+  Reported-by/Closes tags.
+
+Out of scope: per-memcg min_ttl enforcement during reclaim (the first
+issue noted in commit "mm/mglru: restrict eviction accounting to
+eligible zones") and high-order (sc->order != 0) OOM handling.
+
+Testing (512 MiB QEMU VM, MGLRU enabled, plus W=1 builds with
+CONFIG_MEMCG=y/n and CONFIG_LRU_GEN=y/n):
+
+- Many small memcgs (72->176 memcgs, <= 4 MiB clean ext4 file cache
+  each, min_ttl_ms=1000, boost=0):
+    baseline: OOM-killed reader at group 110 (oom_kill=1)
+    patched:  completed all 176 groups, reclaimed 62,150 pages
+              (oom_kill=0)
+- Protected memcg (one memcg holding 160 MiB of expired file cache below
+  memory.min=220M, alongside an unprotected young pressure memcg,
+  min_ttl_ms=20000):
+    patched: kswapd OOM-killed the unprotected memcg while the 160 MiB
+    protected cache remained intact byte-for-byte
+- Boosted reclaim (512 MiB swap, ~270 MiB of expired anon pages,
+  < 64 file pages, ~172 MiB free well above the ~10 MiB high watermark,
+  ~6 MiB watermark boost, min_ttl_ms=10000):
+    without patch 1 (patch 2 only): kswapd OOM-killed the anon workload
+    during boost
+    with this series: 11 boosted rounds returned early without memcg
+    walk or OOM
+- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
+  each -- 70 pages total >= MIN_LRU_BATCH, each below 64 pages --
+  alongside a young pressure memcg allocating anon memory,
+  min_ttl_ms=10000):
+    patched: kswapd still triggered OOM on the young pressure memcg
+- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
+  or 20 empty expired memcgs, alongside a young pressure memcg,
+  min_ttl_ms=10000):
+    patched: kswapd triggered OOM as expected
+
+[1] https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
+[2] https://lore.kernel.org/linux-mm/20261209143133.4163015-1-liuxiang.277@bytedance.com/
+[3] https://lore.kernel.org/linux-mm/20261215131554.799168-1-liuxiang.277@bytedance.com/
+
+Xiang Liu (2):
+  mm/mglru: skip lru_gen_age_node() during boosted reclaim
+  mm/mglru: cap priority in lruvec_is_reclaimable()
+
+ mm/vmscan.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+
+base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
+-- 
+2.20.1
