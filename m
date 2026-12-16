@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396279;
-	b=aO4Be+HTgRdEdtLZxZAKk2jJrNpXC2OOHdq9QQmQTevaHZgkwmDGPS8pBGp3bL/RFBqj
-	 qKhuDNlWUwCnNjiFa4WlMumj7WEErJvp4DciHv5eVALlIr3EVXU3mFlz2cpaJFUlVvYlg
-	 PLP7WkWnHSsmQFqEC4OgFyVmf95e74SI84/WP6eckAUUFCxXsYI2RGeNXFMGnhRHyyCdo
-	 /0Aa/4U5fprrbDBZh0jRTXwGrLGRHvfkTha3qGJc5FP1deYacKU9tjauu5l9LDe14o2ZB
-	 zYgv4/oDnj7FzceDF/brm2ZnaZB+4rAXWi+sXXUjE4sBPRICDs4ak3gA4XPdf991f3Q==
+	t=1797396398;
+	b=vpYs0AUzNZJRPiEzbigXxAfqkfjd7hrjKr++o3cRAPmxLigQGACcjQp7ec6jtpxoMrPP
+	 2flnG8Mkq2rfbc+pUOEcK4h2bPH867L5F8bcBUqVFifFKC9belWHBYLOk4AyUb6QmCRUl
+	 J2KP74ve48nyjwOc8MSauMHb/KQsOek+6QXbAiISA5Nf2pTACVyF6cPu0Q8HWnqrGQoaK
+	 u5jKuga/BZzYIrRNGQ/9erz+nuoQ6He0ke7lnn/nhRKl0Hl/mvADQiLf9Mjxi4/o3ESRN
+	 VzYpAC7gYiz27MaNQaJhcBJVy1qyW0te4OkMZVGCYzqzn8N8sR73oRa8KpT+hFEhRbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396279;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=svoBRlBz38/jEv8B303obhBH6SeeiQFvWarWaLQDm5M=;
-	b=ZY5Hj8xmS8uQMEou0/DIHQ2qqsyzDGSDj0FcXCQ3dJHi7+P62t69We/ZOow3R12krW/X
-	 +iAfIRTABXW/XdTQY1Nclfm2WcDps5MPfLPRjd5wnqC0X84cnX0ImIuEPF+uL85ezphnA
-	 MWhgOEvDKQIzN1rgR9LMjc1Qz2OUBgcyPSozVFpMhP/2Yks3go02xIfpjB5NrTqG9hLRh
-	 qFzzqRHYiNPrkpiH+/qCLA3E1MsJ4pBQS3Z6EMKAlA0ukkKVwuiuiVdz3Xd9DVkFweZh6
-	 6yLI+eHSnQA7Fc7q172ssTFSuf/9xhy1g2LLC1O/i8KhYUtCwVQ27/L2PdocSdzEXtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396398;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
+	b=Fe+7XMYZCcdfY9gqJxOhjgLx5ijEzPv6fDPkJI5ZHFdbhMKTIYmSG+n7RVOU/rhLIDMC
+	 MJu8jgIhGFIS7DCJX6GoYYTlA5c3PscVL9ik5EsSlnJT1G5dhT+jLj20H9UE7KmWOAYfF
+	 txLUXP2oLWkGTv8iqjfcabwrMndIKnavXBpdCdU5VEjsxLGUO2a0CYUUgWT5CCJZ1wINj
+	 ni6V3Erg/pdhBuhf+FTTVUuDibnZBGLk4kRinuPXNpML396uSY4LnWtUUHZ3MtqKGnp8I
+	 xSOSkvsTpKS9HlsaUYKZs++2v2hnhweUoVGqXQUuOF1G32yC8wp2eIW6QwObBGSE1KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uwem9gzM;
+	arc=none smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B18606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:44:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B18606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8654beabcaaso531949a34.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:44:38 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B683F606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:46:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B683F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uwem9gzM
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-679a2b5fe87so1710409d50.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:46:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797396397; x=1798001197; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
+        b=Uwem9gzM4g2o74MXsE6/bdfdB2ZErleBJoD+O43OagDoa+Sc7maADCDocoADOWrBXc
+         p0D1Sxro2v1UTmyAJs20mcJU3CL4S0UcyDrFOHUXLMhPcJL8m2cgstQfO3zQfn1fq8mv
+         d+M22ohvsuyERfQL++LAEBPGaHVf91lVjo13AYCcizE+VALrGu1Ztg8BwIJegHYqpdIY
+         HaBH/tGCB+5G11FeUyy/zXrT6FmH+FDS+jwAeG9BdT15hHRUK5AfLMov9um6Je1/mwHb
+         gni5BvD5y+QOPw9EpcnjszgMv0mGfXm/m30ynpoG9349mT2wIpZAnmGBDLJEj0ubfYD9
+         nD2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797396278; x=1798001078;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=svoBRlBz38/jEv8B303obhBH6SeeiQFvWarWaLQDm5M=;
-        b=kkx27H1HbjtvwBOrpo8GSXMRC8LzlB0JuTz77j5usBZPxtzJk39dcIMpt6k3/ZPeY9
-         BprVsm0ZaQ6bePwSge8ju5qz0EAwaUIBDYeUfWokyXtYp4DbZfeqgK7KeOXjOH8N1lIO
-         1iA0hKbAtTWRoDXnZW07wzvwfAzSYrsEto8oNYlULrqDg5qXak2IQL32ZArqB7+Dzkfz
-         FpZWIB7tIckPXuH92ikA+tallA/5PEaguAa3egIOhlB6brEN4HEfQ1qoV/fZFfxkdcL0
-         KtKVKWL8ph+Enh/170SbqYSUlEuH2wv1GKJdyavjoM+n23uBV22QATjXQZ1P3kARYC5X
-         zzAA==
-X-Forwarded-Encrypted: i=1; AL+hErHL2PquLp7WqyqQSa5e5nZwEreFoZkcCTwfxtVfGGtgN6jwszG9cc1E0lAT8pSdHyG1wldOncgKzflDMyY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLT9VrSTmOAILlg+SQeK3O196ZtPfO3EwzLGvzhWlevaslTbIU
-	KqhPqKk0HgIjN5G7TVzXvIJMn587BbQw+D1I5kAfLc3otWzLqKc8b5Uv7x73PdsrxVWZB9blmmZ
-	emgfhPibhqWQqvMgmjQ1QR616vOXu8fG0jx3cF8c5jJXcnNJIBrWGdFrw53Y=
+        d=1e100.net; s=20260707; t=1797396397; x=1798001197;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
+        b=tWBm5d5+4bVlE6LrDJEQ29BwZz9VPD7XyPR/Z8NPLIxTp15FNNLPi2sd4kBSqvbQz8
+         j4QjEWJJyRjDQqt+N6g2/PYfvtU6hZx95SB0v8s4BVK/h8+kkCbgHzcY5qs2KaS27MV9
+         6VBzFxgVJiVKLtmrkX9fxnKVhOIBFsTyFay0U6CB9dIxzv9RppVBg0ytHvlcBghqVmWa
+         Z7x6FOaZP8QnauRhYUstqjspAFN389QjFEyR9Xtzgd0C/tb3RCZDvGj+/L+W8fMDwfCh
+         PbdYJY9+ZV9z2R9oXoRCx0lUjmdXMCqh/L3GoNjVcOuXbpjvHOlH1ondv3+xd4tfa7r5
+         92/A==
+X-Forwarded-Encrypted: i=1; AL+hErErPL/nCRpSzpgcH0FsAYxgE0RAj7zKihaM2xtnrurEvIle1Uwl9/Ogu/IJWzSiZ+UTY6ONSUEgzSShjPw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEVINm6Ldu3TRbGKEVeTsu8UD5EBKBPZrUoErg39OLLE83Unzl
+	PGyDI2U90i8jY2Yf7XHGbIoQXn4LgVS/QLxmuU/CLlLDX6kj5fbF//ut
+X-Gm-Gg: AZFdTZcKPpZZ4l+SwhUkfYl0vptFu6FG5JQGD85YjeLEinju3Ihu8DTY3rZ6buqY0uI
+	rQvp6LGKly5imp3tM4xw3RcoLQ6L0MvAsrwLECMbdj1TWlGOAVS08vkLkqkqvsgEMd5SwvHF4YN
+	2+qWqUH6pfejNKWvdNFuR2ovWNTaeO+AV96TNKuAn7T3WS6eHzDdZ4z2zt20vyteYEDL59xtVuB
+	IUHbYZ0CbMp3yVl39fLoL6fJA3MSZJkTJA1rR7O4DTYZcYfvH6d0fj4sGUX6QDCtxK5JafzC63O
+	HquwpMnBdDG0TA6085bcHtHGXju/b2nnEcykinm072YjGoeAD2kLf0SEp3Vo+B17rv4gsaWHATt
+	yc64TTn7B1vi6GfFOItu0I2oWQTh9MZqIk5FHdqTNNsnr7aBbiMT98FqpVeRfIDfC3ZQy2EpyLi
+	MZHArmczqrCnmc//nWTHzTREtYXGZiqMb7OSULxOtHiooxqV+XV4HyLaWNHFFEVbyvDpuRgGvos
+	dX80O13mNxw4PL3MichxlKcJG1dWnodvv/rj4AIZP6Va7fC99YRXy9AeMymig/qG6YNNloJjFSe
+	gfcQisdKPeK6GqivEPmODVrNYe73ps/ysL11HpTjcq7z182EgP4ByVKXbCV8+3P+I2WMR9eAe9g
+	9FGPA80JRax+fOcvy8w6REyeDvK45SiwZeDL9NFF2DkzOKC4nYuF2Hi8/oOnJmSQ0
+X-Received: by 2002:a05:690e:43d7:b0:67c:54a6:90cb with SMTP id 956f58d0204a3-680a44562dbmr308661d50.73.1797396396690;
+        Tue, 15 Dec 2026 20:46:36 -0800 (PST)
+Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680aa6071e2sm157184d50.14.2026.12.15.20.46.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 20:46:36 -0800 (PST)
+From: Lalit Maganti <lalitmaganti@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Samuel Wu <wusamuel@google.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lalit Maganti <lalitmaganti@gmail.com>
+Subject: [PATCH v3 0/4] perf python: Add a script to open profiles in the Perfetto UI
+Date: Wed, 16 Dec 2026 04:46:28 +0000
+Message-ID: <20261216044632.519985-1-lalitmaganti@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,231 +106,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:c748:b0:71b:7e78:65d0 with SMTP id
- 006d021491bc7-71ff28e0ff0mr778474eaf.37.1797396277848; Tue, 15 Dec 2026
- 20:44:37 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:44:37 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b221735.68e0b293.1287c7.0001.GAE@google.com>
-Subject: [syzbot] [jffs2?] KASAN: slab-use-after-free Read in do_verify_xattr_datum
-From: syzbot <syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com>
-To: dhowells@redhat.com, dwmw2@infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mtd@lists.infradead.org, richard@nod.at, 
-	syzkaller-bugs@googlegroups.com, viro@zeniv.linux.org.uk
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+This series adds a perf script that converts the samples in a perf.data
+file to a Perfetto trace and opens it in the Perfetto UI
+(https://ui.perfetto.dev):
 
-syzbot found the following issue on:
+  $ perf record -g -- ./workload
+  $ perf script perfetto
 
-HEAD commit:    e1a93c191830 Merge tag 'bootconfig-fixes-v7.4-rc7' of git:..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=15819573580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
-dashboard link: https://syzkaller.appspot.com/bug?extid=1989e204392f8731ab08
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Unlike a flame graph, the trace keeps the time of every sample, so you
+can see what each thread was running over time, get a flame graph for
+any time range, thread or process, and query the samples with SQL.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+The samples are written as Perfetto StackSample packets [1]. The few
+protobuf messages needed are encoded by hand, so the script only needs
+the Python standard library.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/d9e14e00daea/disk-e1a93c19.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/955168432735/vmlinux-e1a93c19.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/63200835f883/bzImage-e1a93c19.xz
+ - Patches 1 and 2 add what the script needs from the perf module:
+   whether a frame is in the kernel, and the clock from perf record -k.
+ - Patch 3 adds the script and a shell test.
+ - Patch 4 compresses the trace (zstd, or gzip on Python < 3.14), which
+   makes it 3-4x smaller.
 
-The issue was bisected by AI to:
+I compared the output with perf report and perf script --no-inline
+(the perf module doesn't expand inlined frames). The samples, their
+periods and their callchains match for:
+ - cpu-clock, cycles and {cycles,instructions} groups
+ - recordings with and without callchains
+ - perf record -k CLOCK_MONOTONIC and CLOCK_BOOTTIME
+ - pipe mode (perf record -o - | perf script perfetto -i -)
+ - system-wide recordings
+ - --call-graph dwarf recordings, with and without pipe mode
+v1 was tested on x86 and arm64, v2 and v3 again on x86.
 
-commit ec10a24f10c8fbb6fd45701c795b6173e7dc80cc
-Author: David Howells <dhowells@redhat.com>
-Date:   Mon Mar 25 16:38:32 2019 +0000
+Changes in v3, all from sashiko's review of v2:
+ - Convert to a temporary file and only write the output once that has
+   succeeded. A failed conversion no longer deletes an existing file, and
+   a recording without samples leaves no empty file behind.
+ - Serve the trace at a random path, as gecko.py does, and stream it
+   instead of reading it into memory
+ - Update the process and thread names on every sample, so a process
+   that renames itself or a reused pid gets the latest name
+ - Print an error instead of a traceback when port 9001 is in use or on
+   Ctrl-C
+ - Build the process tree in a bytearray
+ - Test: check that the trace has the compression asked for, and
+   decompress it to a file instead of piping it into grep -q, which can
+   make Python fail with BrokenPipeError
+ - Rebase on perf-tools-next, which now has the DWARF fix
 
-    vfs: Convert jffs2 to use the new mount API
+Ian: I kept encoding the protobuf messages by hand so that the script,
+like the other scripts in tools/perf/python, only needs the Python
+standard library. It only writes a handful of message types.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=46b2ffc4-e1a3-44af-9515-8ea917f8bded
+Changes in v2:
+ - Rename the new callchain_node attribute to is_kernel (Namhyung)
+ - Treat a pid or tid of -1 as missing: the perf module reports them as
+   signed, so the 0xffffffff check never matched (sashiko)
+ - Drop the Assisted-by tags (Namhyung)
+ - Rebase on perf-tools-next
 
-AI-generated root cause summary:
-In jffs2_do_remount_fs() (fs/jffs2/fs.c), reconfiguring a JFFS2 superblock
-without explicitly changing the read-only flag (such as via fspick() and
-fsconfig(FSCONFIG_CMD_RECONFIGURE), where fc->sb_flags and fc->sb_flags_mask are
-both 0) causes the check `!(fc->sb_flags & SB_RDONLY)` to evaluate to true even
-when the mount is read-only. As a result, jffs2_start_garbage_collect_thread()
-spawns the jffs2_gcd_mtdX thread while sb->s_flags retains SB_RDONLY because
-SB_RDONLY is not set in fc->sb_flags_mask. On subsequent unmount,
-jffs2_kill_sb() (fs/jffs2/super.c) skips jffs2_stop_garbage_collect_thread()
-because sb_rdonly(sb) is true, allowing jffs2_put_super() to free jffs2_refblock
-and other metadata while jffs2_gcd_mtdX is still active, causing a slab
-use-after-free in do_verify_xattr_datum() (fs/jffs2/xattr.c:143).
+v2: https://lore.kernel.org/linux-perf-users/20261207161601.1483420-1-lalitmaganti@gmail.com/
+v1: https://lore.kernel.org/linux-perf-users/20261115003916.1873857-1-lalitmaganti@gmail.com/
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=1989e204392f8731ab08
+[1] https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profiling/stack_sample.proto
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com
+Lalit Maganti (4):
+  perf python: Add is_kernel attribute to callchain_node
+  perf python: Add clockid attribute to session
+  perf python: Add perfetto script to open profiles in the Perfetto UI
+  perf python: Compress the traces of the perfetto script
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: ec10a24f10c8 ("vfs: Convert jffs2 to use the new mount API")
-
-==================================================================
-BUG: KASAN: slab-use-after-free in do_verify_xattr_datum+0xa50/0xbf0 fs/jffs2/xattr.c:143
-Read of size 4 at addr ffff888055a153a8 by task jffs2_gcd_mtd0/11658
-
-CPU: 0 UID: 0 PID: 11658 Comm: jffs2_gcd_mtd0 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- do_verify_xattr_datum+0xa50/0xbf0 fs/jffs2/xattr.c:143
- jffs2_verify_xattr+0x129/0x740 fs/jffs2/xattr.c:1305
- jffs2_garbage_collect_pass+0x21f/0x2170 fs/jffs2/gc.c:149
- jffs2_garbage_collect_thread+0x693/0x720 fs/jffs2/background.c:155
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-Allocated by task 11656:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- unpoison_slab_object mm/kasan/common.c:354 [inline]
- __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5033 [inline]
- kmem_cache_alloc_noprof+0x35b/0x680 mm/slub.c:5047
- jffs2_alloc_refblock fs/jffs2/malloc.c:172 [inline]
- jffs2_prealloc_raw_node_refs+0xf8/0x800 fs/jffs2/malloc.c:205
- jffs2_sum_process_sum_data fs/jffs2/summary.c:403 [inline]
- jffs2_sum_scan_sumnode+0x3d9/0x2870 fs/jffs2/summary.c:640
- jffs2_scan_eraseblock fs/jffs2/scan.c:546 [inline]
- jffs2_scan_medium+0x882/0x7240 fs/jffs2/scan.c:151
- jffs2_build_filesystem fs/jffs2/build.c:112 [inline]
- jffs2_do_mount_fs+0x775/0x22b0 fs/jffs2/build.c:416
- jffs2_do_fill_super+0x555/0xc60 fs/jffs2/fs.c:574
- mtd_get_sb+0x195/0x420 drivers/mtd/mtdsuper.c:59
- get_tree_mtd+0x597/0x7d0 drivers/mtd/mtdsuper.c:143
- vfs_get_tree+0x92/0x2a0 fs/super.c:1881
- fc_mount fs/namespace.c:1282 [inline]
- do_new_mount_fc fs/namespace.c:3941 [inline]
- do_new_mount+0x325/0xb00 fs/namespace.c:4017
- do_mount fs/namespace.c:4381 [inline]
- __do_sys_mount fs/namespace.c:4608 [inline]
- __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 10362:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:239 [inline]
- slab_free_hook mm/slub.c:2780 [inline]
- slab_free mm/slub.c:6637 [inline]
- kmem_cache_free+0x189/0x6d0 mm/slub.c:6764
- jffs2_free_raw_node_refs+0x111/0x240 fs/jffs2/nodelist.c:517
- jffs2_put_super+0x74/0x170 fs/jffs2/super.c:336
- generic_shutdown_super+0x140/0x2d0 fs/super.c:723
- kill_mtd_super+0x23/0x70 drivers/mtd/mtdsuper.c:176
- jffs2_kill_sb+0x96/0xb0 fs/jffs2/super.c:350
- deactivate_locked_super+0xbe/0x110 fs/super.c:558
- cleanup_mnt+0x204/0x2a0 fs/namespace.c:1396
- task_work_run+0x1d9/0x260 kernel/task_work.c:233
- resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
- __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
- exit_to_user_mode_loop+0x204/0x770 kernel/entry/common.c:101
- __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
- syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
- syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
- do_syscall_64+0x336/0x540 arch/x86/entry/syscall_64.c:107
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff888055a15390
- which belongs to the cache jffs2_refblock of size 240
-The buggy address is located 24 bytes inside of
- freed 240-byte region [ffff888055a15390, ffff888055a15480)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff888055a154c0 pfn:0x55a15
-flags: 0x80000000000200(workingset|node=0|zone=1)
-page_type: f5(slab)
-raw: 0080000000000200 ffff888020383a00 ffff888020f38888 ffff888020f38888
-raw: ffff888055a154c0 00000002000d0004 00000000f5000000 0000000000000000
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 0, migratetype Unmovable, gfp_mask 0xd2cc0(GFP_KERNEL|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 11656, tgid 11655 (syz.0.483), ts 681754602897
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
- get_page_from_freelist+0x280d/0x2850 mm/page_alloc.c:3963
- __alloc_frozen_pages_noprof+0x230/0x470 mm/page_alloc.c:5505
- alloc_slab_page mm/slub.c:3384 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3499
- new_slab mm/slub.c:3550 [inline]
- refill_objects+0x2d8/0x350 mm/slub.c:7554
- refill_sheaf mm/slub.c:2917 [inline]
- __pcs_replace_empty_main+0x339/0x690 mm/slub.c:4811
- alloc_from_pcs mm/slub.c:4887 [inline]
- slab_alloc_node mm/slub.c:5021 [inline]
- kmem_cache_alloc_noprof+0x458/0x680 mm/slub.c:5047
- jffs2_alloc_refblock fs/jffs2/malloc.c:172 [inline]
- jffs2_prealloc_raw_node_refs+0xf8/0x800 fs/jffs2/malloc.c:205
- jffs2_sum_process_sum_data fs/jffs2/summary.c:403 [inline]
- jffs2_sum_scan_sumnode+0x3d9/0x2870 fs/jffs2/summary.c:640
- jffs2_scan_eraseblock fs/jffs2/scan.c:546 [inline]
- jffs2_scan_medium+0x882/0x7240 fs/jffs2/scan.c:151
- jffs2_build_filesystem fs/jffs2/build.c:112 [inline]
- jffs2_do_mount_fs+0x775/0x22b0 fs/jffs2/build.c:416
- jffs2_do_fill_super+0x555/0xc60 fs/jffs2/fs.c:574
- mtd_get_sb+0x195/0x420 drivers/mtd/mtdsuper.c:59
- get_tree_mtd+0x597/0x7d0 drivers/mtd/mtdsuper.c:143
- vfs_get_tree+0x92/0x2a0 fs/super.c:1881
-page last free pid 20 tgid 20 ts 681011905340 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1415 [inline]
- __free_frozen_pages+0xfb6/0x1090 mm/page_alloc.c:2971
- __tlb_remove_table_free mm/mmu_gather.c:228 [inline]
- tlb_remove_table_rcu+0x85/0x100 mm/mmu_gather.c:289
- rcu_do_batch kernel/rcu/tree.c:2650 [inline]
- rcu_core kernel/rcu/tree.c:2919 [inline]
- rcu_cpu_kthread+0xb2f/0x1700 kernel/rcu/tree.c:3007
- smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Memory state around the buggy address:
- ffff888055a15280: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888055a15300: fb fb fb fb fb fb fb fb fb fb fc fc fc fc fc fc
->ffff888055a15380: fc fc fa fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                  ^
- ffff888055a15400: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888055a15480: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-==================================================================
+ tools/perf/python/perf.pyi                |   2 +
+ tools/perf/python/perfetto.py             | 699 ++++++++++++++++++++++
+ tools/perf/tests/shell/script_perfetto.sh | 116 ++++
+ tools/perf/util/python.c                  |  17 +
+ 4 files changed, 834 insertions(+)
+ create mode 100755 tools/perf/python/perfetto.py
+ create mode 100755 tools/perf/tests/shell/script_perfetto.sh
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
+-- 
+2.56.1
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
