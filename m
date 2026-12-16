@@ -1,69 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415486;
-	b=icPgkAgFX1H5fPtCyLW1sYId9YrMa7dv3APEYxT//MNcw4QkECLUpaehFthjZlgpUjZJ
-	 o1MiruwDVH4W+pyFjYyD5uzW6+3LnFwhe5g6fGkFzJhbwp8RLEeW+TQfi8UvVDXOFP07p
-	 s4+HDFBOIdNazWCnAeoSDN7+irqjLJHr9KTauvKGU09hWmzNT9WTB88czDdbH7LKHqUbw
-	 2Svw6YEB66ZYk72I3wAU8aTWeFI/ePjjk/dVHW0qiUBAGFF1XRYtzeTalPZm7u3Ilkkul
-	 UOSbUI1/zoufth4mVwCVhK+ioVnkBEkBG66hT1K6G3XsFsBhKTrNintGiF3xx3Bce0w==
+	t=1797415496;
+	b=TUQWbPS45gPQ5crTpuqgZ2aKqmjcfpuSUviSqgN7t56ZGD+KTH0/Tsph6gJQOZb6xaPm
+	 BEgMJ2Ql5maBDeAjeVUCHf3AWLUcgR7+d5zkr6lNfwkG0B5zU5NNIwAOL1SG3ApaX8tq4
+	 uE8TGG5089nLcfuCjPArWENtTrgUBDzPk1GPK7IvXCrvMOc3Q8o+Cur5licaxgae8Wm36
+	 Z5z2shb976pCXN61fgw4cBUpPsz9vyi353G0jJ3bWVtXOq+mYQq5e3kJrHFEIxv3Gf5E/
+	 BUu00bdodFAqMTan3K7QpZbeRmxrAZTRkDTIwxLUx0xGTrsIuTPunun7rsRu88nDkxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415486;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6hCMQOLm709pseU0wKSeB0yHsz3cTVG/WcqOW61ebcY=;
-	b=Sky/IfZsHFQXg0ddsYQ628mq+/uHZIv3uQEUKXmqvsz6d1xyIx+n7y85vkzmCFjt3CBx
-	 X+is/y4cP1XxzHalV1E6D3GW0192VdQr76pv5xE8EJffvS/ra2wAdtEJYsvIKydLeVvRP
-	 Cr5jto3nWglaIhbcpQQoRYNFRXAcTXI3/E8TpNvgFtFdPTK3EWvx7x2MPSeQ5u0bv1NdP
-	 /FSTJqDsd2GQDOPYo9WUTFx8fsFCR/uMWnqes837oyhIApW1NMAbqCQvXhD44q+ER+/5R
-	 O6y78qWVl/rOYismeUSC+Y/+vUtKBjoTFytD8EsGL4iu2Ys5HsnTk4CQe6byb8vibfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415496;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=aTdGg94eDudTBy/g68tSL0qzQ9QkY8EZ8aso3BSh1lI=;
+	b=aHQ7h9r2GcNe7HdiQX3Xi3X3n7rAz8996nNLGF6WZm8cp/3KA2iNrsq5cPkxVK7hDQ5v
+	 ibvBAbrC0ZpgJRnSOWKDK4NpUBxNZ/z2UPlj3xkj2JvYYVQDA/lt19eOnSBAk1mfEToRJ
+	 fwFTcLLvaVDj2d9kEHNMMQUFf6kM24dvbf+0Em6cbRSEDaFkMB3ge97FwSmfsbf7jW4Us
+	 e0/a0gmhSvEEGYgM8cjbdfnH7OjQj/AABW/q8/ols9shW8uZhIlSonvaM6klFRavV2hii
+	 ATAC7IgZRO+GfrgH+D2OCUJ23e04Rouje6jcK8Q/Z3gif8i8VqNuZy/3FtYkgZ9oqbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=j04Lamuj;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ycigCUOq;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BB9606A326;
-	Wed, 16 Dec 2026 10:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06BB9606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401FE60A5BDE;
+	Wed, 16 Dec 2026 10:04:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401FE60A5BDE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=j04Lamuj
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797415475; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=6hCMQOLm709pseU0wKSeB0yHsz3cTVG/WcqOW61ebcY=;
-	b=j04Lamujy6E49gfFJ/DhxXLzbC+k6rEWN4hpnxlnM/CG0r8RzV+Ycwv7SfmDycM8IOQ12asc7pyrDgohkafCtMcBSmcfNubRUGQr8+a5tPHY8B0v5nP4xmfsxi0FiRcCbko52Sh1vp2rLxVHkJBpEV5s578DyudPbgW1epVNDEY=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHXz2Hj_1797415474;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2Hj_1797415474 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:34 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: stable@vger.kernel.org,
-	linux-raid@vger.kernel.org
-Cc: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Yu Kuai <yukuai@fnnas.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Sasha Levin <sashal@kernel.org>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	yunye.zhao@linux.alibaba.com,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
-Date: Wed, 16 Dec 2026 18:04:15 +0800
-Message-Id: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ycigCUOq
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id CF9021A1ADD;
+	Wed, 16 Dec 2026 10:04:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8626660887;
+	Wed, 16 Dec 2026 10:04:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BF8A5103C1EFF;
+	Wed, 16 Dec 2026 11:04:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797415491; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=aTdGg94eDudTBy/g68tSL0qzQ9QkY8EZ8aso3BSh1lI=;
+	b=ycigCUOqpkaE4QmbJy0BRC85ncRRYO3DOJx5kHsVD8MRAIABNdTKMvjIPDtadL/iCH6TZ8
+	2r4M85YKvZXHIkDIVOIZyM9bLY1MPWF/cGemEjV+Xtndp9zLvDh5jzf0c6UW3Nco0lnuiN
+	/icyZIZxP+KkJfq4nfs6UaTO7S2LFWlVGBOBgX8U/NjxQgn0KJ3q8uHfFPVEk8BfvOYVVN
+	DKsbZuDiqYaalQXNkz/WnP02tx1AV2LxJJbsv4LYvUMYR4NisD8Om/tLO8PZ1sBbFlkmf5
+	exXPeuzxc1Q5joM56/fc+kpEaWFKNeRFqfXJ/KJ9ukjuWa0h8QVY+XMkBwlBzw==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	George Cherian <gcherian@marvell.com>,
+	Sujeet Baranwal <sbaranwal@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v11 2/2] mailbox: marvell-mhu: add Marvell MHU driver
+Date: Wed, 16 Dec 2026 11:04:35 +0100
+Message-ID: <20261216100435.56135-2-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261216100435.56135-1-paul.cercueil@bootlin.com>
+References: <20261216100435.56135-1-paul.cercueil@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,77 +81,369 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-6.6.y picked up the md sync-thread and suspend/resume reworks on
-2026-10-21 (a17d1bca5aba, 2284eab166f2, 2ad6c244d65a, 863b9b7be824),
-bringing the dm-raid456 reshape IO hang and suspend/stop deadlocks that
-upstream fixed in a "Cc: stable # v6.7+" series. 6.6.y was skipped then
-for lack of the prerequisites; backport them now.
+From: George Cherian <gcherian@marvell.com>
 
-v2, addressing Sasha's review:
- - 05/06 backport 897c62a1cae6 + db5e653d7c9f to run check_reshape() from
-   md_start_sync() (kworker) instead of raid5d, so resize_chunks() no
-   longer calls mddev_suspend() from raid5d (the WARN/active_io deadlock).
-   b42cd7b3a20d (quiesce) is unnecessary once check_reshape() is off
-   raid5d, and is omitted to keep mddev_suspend()'s memalloc noio scope.
- - 18 gates the dm requeue on MD_DM_SUSPENDING: 6.6 md_write_start() is
-   still bool (no 03e792eaf18e), so only the STRIPE_WAIT_RESHAPE wait is
-   requeued to dm, avoiding the spurious BLK_STS_IOERR.
- - 19 (unchanged from v1) is a stable-only patch taking just the bi_status
-   clearing from the llbitmap feature commit 661102bb87e4 (6.6 has no bio
-   split infra).
+Add support for Message Handling Units on Marvell OcteonTx and OcteonTx2
+platforms. The module uses mailbox controller interface to provide
+communication between SCP and AP using SCMI protocol over a single
+shared memory communication channel.
 
-v1: https://lore.kernel.org/all/20261215094737.97638-1-yunye.zhao@linux.alibaba.com/
+Signed-off-by: George Cherian <gcherian@marvell.com>
+Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
 
-The bi_status clearing (19) is also needed on 6.18.y/6.12.y and will be
-sent there first.
+v11:
+- Don't dynamically enable_irq() / disable_irq(). Sashiko gets extremely
+  annoying with it and now that I found the register to disable IRQ
+  generation in the IP, I don't need these anymore.
+- Restore sending the ARBITRARY_VALUE, and ignore the content of the
+  mailbox register when receiving an alert.
+- Flush PCIe writes after disabling IRQs in mrvl_mhu_shutdown()
+- Make sure IRQ generation is disabled before requesting the PCI IRQ
 
-This series backports the upstream fixes with minimal 6.6 adaptations,
-documented in per-patch [yunye: ...] notes; a few patches exceed 100
-lines.
+v10:
+- Use non-relaxed writeq() everywhere. Sashiko was complaining about the
+  other ones in v9.
+- Clean up register definitions. It should be much more readable now.
+- Actually read the mailbox in the SCP->AP0 direction, and pass a
+  pointer to the data read to mbox_chan_received_data().
+- Disable IRQ generation in the IP block too in mrvl_mhu_shutdown()
+- Write data pointer to mailbox instead of arbitrary value
+- Make sure the IRQ disable writeq() is flushed before the irq_enable()
 
-Tested on 6.6.165 + this series vs vanilla 6.6.165 (QEMU, KASAN,
-LVM2 2.03.31): shell/lvconvert-raid-reshape.sh hangs on baseline and
-passes with the series; a freeze-reshape + cross-position IO probe fails
-with -ENOMEM without patch 19 and completes with it; the
-STRIPE_WAIT_RESHAPE path is exercised with no KASAN reports.
+v9:
+- Use non-relaxed writeq() to clear remaining interrupt flags before
+  enabling IRQs
+- Drop DT match table. The PCI core does not use it for probing, and PCI
+  drivers don't need the DT alias.
+- Drop mrvl_mhu_driver.driver.name, since it's overwritten by PCI core
+- Move PCI ID table right above the struct pci_driver
 
-Thanks,
-Yunye
+v8:
+ - Depend on PCI_MSI instead of PCI
+ - Clear any remaining interrupt bits before enabling IRQs
+ - Do not register devm action for pci_free_irq_vectors(), as
+   pcim_enable_device() is used.
+ - Set txpoll period to 5ms
 
-Benjamin Marzinski (3):
-  dm-raid: Fix WARN_ON_ONCE check for sync_thread in raid_resume
-  md/raid5: Fix UAF on IO across the reshape position
-  dm-raid: only requeue bios when dm is suspending
+v7:
+ - (ARM64 || COMPILE_TEST) && 64BIT -> ARM64 || (COMPILE_TEST && 64BIT)
+ - Add "ARBITRARY_VALUE" macro for the arbitrary value written to the
+   mailbox
+ - Add macros to define the register bases
+ - Remove useless <include/acpi.h> include
+ - Drop some newlines, enforce inverted christmas tree
+ - Invert branch in IRQ handler to reduce nesting
+ - Add call to pci_set_master(pdev)
+ - Probe using "pci177d,a067" compatible string
 
-Yu Kuai (15):
-  md: cleanup pers->prepare_suspend()
-  md: Don't ignore suspended array in md_check_recovery()
-  md: Don't ignore read-only array in md_check_recovery()
-  md: Make sure md_do_sync() will set MD_RECOVERY_DONE
-  md: factor out a helper to choose sync action from md_check_recovery()
-  md: delay choosing sync action to md_start_sync()
-  md: Don't register sync_thread for reshape directly
-  md: don't clear MD_RECOVERY_FROZEN for new dm-raid until resume
-  md: export helpers to stop sync_thread
-  md: add a new helper reshape_interrupted()
-  dm-raid: really frozen sync_thread during suspend
-  md/dm-raid: don't call md_reap_sync_thread() directly
-  dm-raid: add a new helper prepare_suspend() in md_personality
-  dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io
-    concurrent with reshape
-  md: wake raid456 reshape waiters before suspend
+v6:
+ - Probe using the marvell,octeontx-mhu string
 
-Yunye Zhao (1):
-  md/raid5: clear bio status after waiting for reshape
+v5:
+ - Probe driver using the base compatible string
 
- drivers/md/dm-raid.c |  98 ++++++++++++----
- drivers/md/md.c      | 272 +++++++++++++++++++++++++++++--------------
- drivers/md/md.h      |  34 +++++-
- drivers/md/raid10.c  |  16 +--
- drivers/md/raid5.c   |  92 +++++----------
- 5 files changed, 328 insertions(+), 184 deletions(-)
+v4:
+ - Use readq / writeq instead of ioread64 / iowrite64, which aren't
+   available on every arch.
 
+v3:
+ - Request an interrupt vector of exactly 3 interrupts
+ - Pass IRQF_NO_AUTOEN to devm_request_irq()
+ - Invert success condition of mrvl_mhu_last_tx_done()
+
+v2:
+ - Add Kconfig dependency on PCI
+ - Order includes properly
+ - Remove duplicated macros
+ - Pass a pointer to the "mhu" variable to mrvl_mhu_setup_irq(), instead
+   of getting it from drvdata. Then we don't even need to set drvdata.
+ - Use devm functions unconditionally. This fixes an issue where
+   pci_free_irq_vectors() was called while IRQs were still in place.
+   It also allows to drop mrvl_mhu_remove().
+ - Use pcim_iomap_region() instead of pcim_request_region() +
+   pcim_iomap().
+ - Enable IRQ in .startup(), disable it in .shutdown().
+ - ACK the IRQ after calling mbox_chan_received_data()
+ - Fix register used for polling TX done
+ - Clean up macros
+---
+ MAINTAINERS                   |   1 +
+ drivers/mailbox/Kconfig       |  11 ++
+ drivers/mailbox/Makefile      |   2 +
+ drivers/mailbox/marvell_mhu.c | 212 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 226 insertions(+)
+ create mode 100644 drivers/mailbox/marvell_mhu.c
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0d575f85283b..b4c2616d0ff5 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16192,6 +16192,7 @@ M:	Sujeet Baranwal <sbaranwal@marvell.com>
+ M:	George Cherian <gcherian@marvell.com>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++F:	drivers/mailbox/marvell_mhu.c
+ 
+ MARVELL MV643XX ETHERNET DRIVER
+ M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+index cd51b05b9ff3..0e88af5a20f8 100644
+--- a/drivers/mailbox/Kconfig
++++ b/drivers/mailbox/Kconfig
+@@ -218,6 +218,17 @@ config MAILBOX_TEST
+ 	  Test client to help with testing new Controller driver
+ 	  implementations.
+ 
++config MARVELL_MHU
++	tristate "Marvell Message Handling Unit"
++	depends on ARM64 || (COMPILE_TEST && 64BIT)
++	depends on PCI_MSI && OF
++	help
++	  This driver adds support for Marvell MHU controller.
++	  The MHU mailbox is used by SCMI for OcteonTX and OcteonTX2
++	  to control various aspects of platform operation like cpufreq
++	  or sensors. The controller supports single channel to SCP.
++	  Say Y here to build this module. If unsure say N.
++
+ config POLARFIRE_SOC_MAILBOX
+ 	tristate "PolarFire SoC (MPFS) Mailbox"
+ 	depends on HAS_IOMEM
+diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
+index e6c69e331003..d93821ca05d5 100644
+--- a/drivers/mailbox/Makefile
++++ b/drivers/mailbox/Makefile
+@@ -52,6 +52,8 @@ obj-$(CONFIG_BCM_PDC_MBOX)	+= bcm-pdc-mailbox.o
+ 
+ obj-$(CONFIG_BCM_FLEXRM_MBOX)	+= bcm-flexrm-mailbox.o
+ 
++obj-$(CONFIG_MARVELL_MHU)	+= marvell_mhu.o
++
+ obj-$(CONFIG_POLARFIRE_SOC_MAILBOX)	+= mailbox-mpfs.o
+ 
+ obj-$(CONFIG_MCHP_SBI_IPC_MBOX)		+= mailbox-mchp-ipc-sbi.o
+diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
+new file mode 100644
+index 000000000000..b7aec176ce81
+--- /dev/null
++++ b/drivers/mailbox/marvell_mhu.c
+@@ -0,0 +1,212 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Marvell Message Handling Unit
++ *
++ * Copyright (c) 2023, 2026 Marvell
++ */
++
++#define DRIVER_NAME	"marvell-mhu"
++
++#define pr_fmt(fmt)	DRIVER_NAME ": " fmt
++
++#include <linux/device/devres.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/mailbox_controller.h>
++#include <linux/pci.h>
++
++#define XCP_IS_SCP		0x0
++#define DEV_IS_AP0		0x2
++#define SCP_TO_AP_INTERRUPT	2
++#define INT_VECS		3
++#define ARBITRARY_VALUE		0xff
++
++/* Device->XCP mailbox */
++#define DEV_TO_XCP_MBOX			0xE1000
++
++/* Device->XCP Interrupt status register */
++#define DEV_TO_XCP_MBOX_INT		0xE1C00
++
++/* XCP->Device mailbox */
++#define XCP_TO_DEV_MBOX			0xD1000
++
++/* XCP->Device Interrupt status register */
++#define XCP_TO_DEV_MBOX_INT		0xD1C00
++
++/* XCP->Device Interrupt Enable register */
++#define XCP_TO_DEV_MBOX_INT_EN_W1S	0xD1C40
++
++/* XCP->Device Interrupt Disable register */
++#define XCP_TO_DEV_MBOX_INT_EN_W1C	0xD1CC0
++
++struct mrvl_mhu {
++	/* SCP link information */
++	void __iomem *base; /* tx_reg, rx_reg */
++	struct mbox_controller ctrl;
++	struct mbox_chan chan;
++};
++
++static inline u64 xcp_dev_reg_offset(u64 offt, u64 xcp, u64 dev)
++{
++	return offt | xcp << 36 | dev << 4;
++}
++
++/* Get the register offset used for the AP0 (main processor) <-> SCP co-processor mailbox */
++static inline u64 scp_ap0(u64 offt)
++{
++	return xcp_dev_reg_offset(offt, XCP_IS_SCP, DEV_IS_AP0);
++}
++
++static irqreturn_t mrvl_mhu_rx_interrupt(int irq, void *p)
++{
++	struct mrvl_mhu *mhu = p;
++	u64 val;
++
++	/* Read interrupt status register */
++	val = readq(mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT));
++	if (!val)
++		return IRQ_NONE;
++
++	/* Poke mbox */
++	mbox_chan_received_data(&mhu->chan, NULL);
++
++	/* Clear the interrupt */
++	writeq(1ul, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT));
++
++	return IRQ_HANDLED;
++}
++
++static int mrvl_mhu_send_data(struct mbox_chan *chan, void *data)
++{
++	struct mrvl_mhu *mhu = chan->con_priv;
++
++	/* signal SCP */
++	writeq(ARBITRARY_VALUE, mhu->base + scp_ap0(DEV_TO_XCP_MBOX));
++
++	return 0;
++}
++
++static bool mrvl_mhu_last_tx_done(struct mbox_chan *chan)
++{
++	struct mrvl_mhu *mhu = chan->con_priv;
++
++	return !readq(mhu->base + scp_ap0(DEV_TO_XCP_MBOX_INT));
++}
++
++static int mrvl_mhu_startup(struct mbox_chan *chan)
++{
++	struct mrvl_mhu *mhu = chan->con_priv;
++
++	/* Clear any pending interrupt. */
++	writeq(1ul, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT));
++
++	writeq(1ul, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT_EN_W1S));
++
++	return 0;
++}
++
++static void mrvl_mhu_shutdown(struct mbox_chan *chan)
++{
++	struct mrvl_mhu *mhu = chan->con_priv;
++
++	writeq(1ul, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT_EN_W1C));
++
++	/* Clear any pending interrupt. */
++	writeq(1ul, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT));
++
++	/* Flush PCI writes with a readq() */
++	readq(mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT));
++}
++
++static const struct mbox_chan_ops mrvl_mhu_chan_ops = {
++	.startup = mrvl_mhu_startup,
++	.shutdown = mrvl_mhu_shutdown,
++	.send_data = mrvl_mhu_send_data,
++	.last_tx_done = mrvl_mhu_last_tx_done,
++};
++
++static int mrvl_mhu_setup_irq(struct mrvl_mhu *mhu, struct pci_dev *pdev)
++{
++	struct device *dev = &pdev->dev;
++	int nvec, irq;
++
++	/* Make sure IRQ generation is disabled */
++	mrvl_mhu_shutdown(&mhu->chan);
++
++	nvec = pci_alloc_irq_vectors(pdev, INT_VECS, INT_VECS, PCI_IRQ_MSIX);
++	if (nvec < 0)
++		return nvec;
++
++	irq = pci_irq_vector(pdev, SCP_TO_AP_INTERRUPT);
++	if (irq < 0)
++		return irq;
++
++	return devm_request_irq(dev, irq, mrvl_mhu_rx_interrupt,
++				0, "mvl-mhu", mhu);
++}
++
++static int mrvl_mhu_probe(struct pci_dev *pdev, const struct pci_device_id *id)
++{
++	struct device *dev = &pdev->dev;
++	struct mrvl_mhu *mhu;
++	int ret;
++
++	/* Only support PCI devices with a corresponding OF node. */
++	if (!dev->of_node)
++		return -ENODEV;
++	if (!of_device_is_compatible(dev->of_node, "pci177d,a067"))
++		return -EINVAL;
++
++	mhu = devm_kzalloc(dev, sizeof(*mhu), GFP_KERNEL);
++	if (!mhu)
++		return -ENOMEM;
++
++	mhu->chan = (struct mbox_chan) {
++		.con_priv = mhu,
++	};
++
++	mhu->ctrl = (struct mbox_controller){
++		.chans = &mhu->chan,
++		.num_chans = 1,
++		.txdone_poll = true,
++		.txpoll_period = 5,
++		.ops = &mrvl_mhu_chan_ops,
++		.dev = dev,
++	};
++
++	ret = pcim_enable_device(pdev);
++	if (ret)
++		return ret;
++
++	pci_set_master(pdev);
++
++	mhu->base = pcim_iomap_region(pdev, 0, DRIVER_NAME);
++	if (IS_ERR(mhu->base))
++		return PTR_ERR(mhu->base);
++
++	/* Configure IRQ from SCP to AP */
++	ret = mrvl_mhu_setup_irq(mhu, pdev);
++	if (ret)
++		return ret;
++
++	return devm_mbox_controller_register(dev, &mhu->ctrl);
++}
++
++#define PCI_DEVICE_ID_CAVIUM_OCTEON_MHU	0xa067
++static const struct pci_device_id mrvl_mhu_ids[] = {
++	{ PCI_VDEVICE(CAVIUM, PCI_DEVICE_ID_CAVIUM_OCTEON_MHU) },
++	{ 0 },
++};
++MODULE_DEVICE_TABLE(pci, mrvl_mhu_ids);
++
++static struct pci_driver mrvl_mhu_driver = {
++	.name = DRIVER_NAME,
++	.id_table = mrvl_mhu_ids,
++	.probe = mrvl_mhu_probe,
++};
++module_pci_driver(mrvl_mhu_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("Marvell Message Handling Unit");
++MODULE_AUTHOR("Sujeet Baranwal <sbaranwal@marvell.com>");
++MODULE_AUTHOR("George Cherian <gcherian@marvell.com>");
 -- 
-2.19.1.6.gb485710b
+2.47.3
 
