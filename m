@@ -1,87 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440225;
-	b=SKwJrskkRC08EOsNTfRJZZXnQZBVNOi/NluavyOF+jFUYERFv2OtQc+ERrhMyke+vYz0
-	 izY4n+lEu9v3UEZ+nCHg5YM+48U/KogorOPyNIVmoSIeFoSCcsXpjhgiIVSRIilOb1jwc
-	 v3dW9D5qIm8D+KpUaXTMlXQDeldjXYwcB9oAFmFsmZR7dIlEarDGYVD0sZzZ1r4rqnqL6
-	 c3W3bBLEarZRjozQNwCLwvrCmpipco5CUoGSkrtJQhBaul9u6frV2a/yxDOuEIdqOSs4E
-	 kvXmndT7vuDePn4SKdenEan2eAoOcyQDH6XaHIqIohzkLazcFCTsUAGWVb+4UJsgZ0A==
+	t=1797440312;
+	b=wnoQAj2Me9ve4WP/ZftoEhm+UosWGI72CZEs3XNlTdk8PsKrW/ba5SU4KpyRmaXyqAjO
+	 xMcXMLs5+bt0u5qdAiVM1eNrvxWyxIPVGDRuwN9xL7qda8UpM8Zz5PqZL4/BDIQQV/8OA
+	 y0j8pfcGKN0BFHWGiAfSHcw6ZDlrApBsHFM1TQzMWdmAFZNvlX6cki7KV4J8FNsHix2c7
+	 /Zn3Gh5DSB4OCftF7lhH3r9e1VxNcYu13iz1cW+KkQc7Z5TjVLHlJwLoF2HGkAOijm0ra
+	 Nvq23rPjoX+vUMIsMqiJThIHg2cwZsIKYSqTmRMXryYLpoaJC0F9wBEkvrbweVRfYkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440225;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
-	b=b9Lhlee0YYi1JaIiwUWg7zy4Ub8coBny5TPRPM7Qs9D4jJUas6+W6gFw63xojkCDXWF/
-	 9ma8xQOQNV8FOq934hU9Xfn4V/ZGUt11E47fqSbFE58brHUovS+DBI3NY5CoxTpEWZsXc
-	 4KkkEoWDGdOOvCz6jaoaWrBFf11qqBXSxBQ14Jc4QNMG4OOFncMBbHGOMtYuW335JIN6M
-	 4qw1Tg5mp+2aXNERihJoRqQyTvOY0V7zhKOa80pNjcIc2m6D2mUVhipLrJDbSmtDHS9fw
-	 FbvqLlwiv2xbsZd67qMXHU3b/fgyN8hMi2ozlvMLPTQAcPqtjew+9jZajpYbQeLHeDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440312;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=AdEzq5z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=;
+	b=xbpa4ezH6xwUZpvxfQAGSntc9cAVgJ+FZmbwovTKOpnbGckiRiwQRYMjm4zKseYaUMG+
+	 VDeM0aNmUwSlQ5Sypw50ao3YxxW+dAFHcaUedJ1HazJz0B5FgpG5MPZA8Sf0Zxcbhnkdu
+	 Lmsm2IpVRluNEBnsem3TRCMiN2YdeT1tf9iIXJppu8duLohU1+60ddo8aqiY9w4pzoDCz
+	 t8h7c9F7zAFFs3uUNcDlyBvQBcteGzF4uzqELPjOjcWLce427+pU1s5sKRJl3YHLhquzm
+	 312vTzV8FaHYrKL8sQT7DE0AbaZDd6ICLhG7rqsQkNWKtt4uBI9aKX25f2KTVp7bo1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o26FKcP9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BDA606A320;
-	Wed, 16 Dec 2026 16:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF060606A327;
+	Wed, 16 Dec 2026 16:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF060606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o26FKcP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41DD21F01562;
-	Wed, 16 Dec 2026 16:57:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440225;
-	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o26FKcP9b+G/q3hMxgzOcIxeNWDu+tPgIYSX7p6ezAxAz9rSMSGSF8AxA55wQS+GQ
-	 6M74v6p8Bh5usc0EWcUbyXxSvMj+Y6gikxY2opPPcOBRQh/zc/Dsh+1na6Go2ZmHmy
-	 w4bVvXzj5lC1DwTqo9g5z3F79ODtHT5107Ts0yLMCt0yFHxKXRC+VifLin5QL6QyW2
-	 uClLStMHqYV06WBHE5uF/TszY1xwe3C7GF+HQWK4BhrUHlwN83WYFiPNnAqe8Sccmv
-	 Uu2CXuhMBYjh46J7N0gN37NKmB/GwcCJGgU1YaVb92GPiGme4nBdky+Yq+5G7KMNnz
-	 7aw/lG9Y4UpYQ==
-From: Leon Romanovsky <leon@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH v2 19/19] USB: Drain usbfs when a device is unregistered
-Date: Wed, 16 Dec 2026 18:55:39 +0200
-Message-ID: <20261216-usb-fixes-v2-19-a9e33604eecc@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0CfB2450430;
+	Wed, 16 Dec 2026 16:58:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AdEzq5
+	z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=; b=JQtcUiLyF6wGM/RfTNkRGd
+	Al25Qzfkoh7RqY8+6znmAN/yh+oR8Ipmp2/jBsX4ZBnU4Im9TB3T/xrSuds/EY6v
+	3HahNLtqSqczCUV+ZMLAiURuHaqKgz0JKTBSkKsZVpzhkyDzP1MBGbzG9lo45ELK
+	PgWD4xnUNPbt4WteydXZoEvZ+ePYlVTsP1w7lHs7WF3JC7JslRDI5zAGGyyuH40E
+	nHtyBzH/i8WIj52icIrPzYyl9fCLcQA5kyItLeZLR+luIunctQaj3EczbbRz+k92
+	Z7dW9YgHW+HncpuOKMThON31/MoVqUyKcdBTlIzvwxfYSpVtpSAW/gRjQJyjkifg
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyempuw9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 16:58:10 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFnRUg1210229;
+	Wed, 16 Dec 2026 16:58:09 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h757b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGGvFQY20120146
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 16:57:15 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5ADA75803F;
+	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DBA385804E;
+	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.182.28])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
+Message-ID: <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, Eric Biggers <ebiggers@kernel.org>
+Cc: Volker Diels-Grabsch <v@njh.eu>, David Howells <dhowells@redhat.com>,
+        Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge
+ E. Hallyn" <serge@hallyn.com>, Dan Williams <djbw@kernel.org>,
+        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <ayGvDIXL4yrTgF5U@kernel.org>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	 <20261215201803.GC3183571@google.com> <ayGvDIXL4yrTgF5U@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 11:58:07 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,80 +101,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX9UZzo7LvUeim
+ tXuC4G60GBPL3H9KDpuGzS9BHf0Kk+02n5EiumdFwLJJLF/FINOvZL0O6GUguFXi8pGU4y6BIzD
+ 7/hV5O2sdTY3pMPuurXxaGQPF6GXB4o=
+X-Proofpoint-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b22c322 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=u84Wb7T5AAAA:8 a=cQVfS0yGuP-iQ5OmpQAA:9 a=QEXdDO2ut3YA:10
+ a=L62OA_sAz82ppCqywfiC:22
+X-Proofpoint-ORIG-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX3X17dZAZRkiO
+ rj2xpYscP+3MhSU1t+YAOCS4I3pLjUYWrGnoFDYOR90/VzY1RakL42oO8rBVRDcy3hjzjsqkJwY
+ NQCormGjx64FyDcH7Zvc9K3oTgGLYxz+D+OMw/i3qE0CNyTivZuvbG3CU/iiDi10PRby2AyLCWd
+ XS8Cic/9ss03FYrfsUxngjgG9qVWfDpyOMlLZ97MxMvm4zwUXdPXsoEOymwqhrw+IOHs+mLPfAX
+ OHWctfYMG+HfFf2eVivFzgjmfXRABVR8w0y3CH7MhjtWcRcbCI4VAVkjggbFCMeruF7Y665Pqfn
+ TYJUaNsOe07J09EpiCGawUQcMtoRC22p4WuM0qpz5wGfIWUaGB2++HiC/CogKgXtGd7L6nbn11M
+ sOyVyRDab7u1/Hb23p8uk8tkymWkBU3FiiAH4Xt1EgHgmQENsj1sCUtEUtRKHLNFDXQ/SoU1juF
+ 5Fyg6EBD/jPdwNkfzKw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1011 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
 
-From: Leon Romanovsky <leonro@nvidia.com>
+On Tue, 2026-12-15 at 23:20 +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 15, 2026 at 08:18:03PM +0000, Eric Biggers wrote:
+> > On Tue, Dec 15, 2026 at 08:41:44PM +0100, Volker Diels-Grabsch wrote:
+> > > init_encrypted() allocates "cbc(aes)" only to read its IV size and
+> > > block size, and fails the module init if the cipher cannot be
+> > > instantiated at that moment. That is the case where the modules
+> > > providing it are neither loaded nor loadable through request_module()=
+,
+> > > as in an initramfs or VM image whose module set was computed from
+> > > modules.dep: encrypted-keys has no symbol dependency on them.
+> > >=20
+> > >   (with CONFIG_CRYPTO_AES=3Dm on >=3D v7.3)
+> > >   (with CONFIG_CRYPTO_CBC=3Dm on < v7.3)
+> > >=20
+> > >   # echo /bin/false > /proc/sys/kernel/modprobe
+> > >   # modprobe encrypted-keys
+> > >=20
+> > >   trusted_key: encrypted_key: failed to alloc_cipher (-2)
+> > >=20
+> > > With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+> > > cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+> > > pmem device is then unusable although no encrypted key is involved:
+> > >=20
+> > >   libnvdimm: Unknown symbol key_type_encrypted (err -2)
+> > >=20
+> > > This was found on a 6.18 VM whose initramfs lacked cbc.ko.
+> > >=20
+> > > Both sizes are AES_BLOCK_SIZE for "cbc(aes)", and encrypted.c already
+> > > relies on that for its IV buffers and padding. Use the constant and
+> > > drop the allocation, so that the module can always be loaded. The
+> > > cipher is still allocated whenever a key is encrypted or decrypted. I=
+f
+> > > it is unavailable then, only that operation fails, with:
+> > >=20
+> > >   trusted_key: encrypted_key: failed to load cbc(aes) transform (-2)
+> > >=20
+> > > Tested in QEMU (x86_64) on v7.4-rc7 and v6.18.68 with CRYPTO_CBC=3Dm =
+and
+> > > with CRYPTO_AES and CRYPTO_ECB built in or modular. In the
+> > > configurations named above, the commands fail without this patch. Wit=
+h
+> > > it, encrypted-keys, libnvdimm, nd_pmem, nd_btt and virtio_pmem load
+> > > with insmod in modules.dep order and no modprobe. Key blobs written b=
+y
+> > > an unpatched kernel load on a patched one and the other way round.
+> > >=20
+> > > Not tested on real hardware or on other architectures.
+> > >=20
+> > > Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
+> >=20
+> > Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+>=20
+> Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Only the generic USB device driver tells usbfs that a device is gone.
-A device without that driver bound, such as one unbound through sysfs,
-is unplugged without any notification. usbdev_open() does not check for
-a driver, so a process can open such a device and sleep in poll() on its
-idle descriptor. The unplug never wakes it or sends its disconnect
-signal.
+With this patch, encrypted-keys can load even when "cbc(aes)" isn't availab=
+le at
+init time, and cipher allocation happens later when encrypting or decryptin=
+g a
+key. However, if a system loads encrypted-keys and then enables
+kernel.modules_disabled=3D1 before those crypto modules are loaded (and the=
+y
+aren't built in), wouldn't "cbc(aes)" remain unloaded =E2=80=94 potentially=
+ breaking
+existing setups when an encrypted key is actually used?
 
-Drain usbfs from usb_disconnect() before device_del(). The device is
-already marked as not attached, so no new user can open it. The later
-drain from the generic driver finds nothing left.
+thanks,
 
-Fixes: 782da727b0d59 ("usbcore: make usb_generic a usb_device_driver")
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
----
- drivers/usb/core/devio.c | 4 ++--
- drivers/usb/core/hub.c   | 3 +++
- drivers/usb/core/usb.h   | 1 +
- 3 files changed, 6 insertions(+), 2 deletions(-)
+Mimi
 
-diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
-index 1491ba015bcd..a881f06361bf 100644
---- a/drivers/usb/core/devio.c
-+++ b/drivers/usb/core/devio.c
-@@ -2862,7 +2862,7 @@ const struct file_operations usbdev_file_operations = {
- 	.release =	  usbdev_release,
- };
- 
--static void usbdev_remove(struct usb_device *udev)
-+void usbfs_notify_remove(struct usb_device *udev)
- {
- 	struct usb_dev_state *ps;
- 
-@@ -2889,7 +2889,7 @@ static int usbdev_notify(struct notifier_block *self,
- 	case USB_DEVICE_ADD:
- 		break;
- 	case USB_DEVICE_REMOVE:
--		usbdev_remove(dev);
-+		usbfs_notify_remove(dev);
- 		break;
- 	}
- 	return NOTIFY_OK;
-diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 199d3f535a89..372bd6368cc9 100644
---- a/drivers/usb/core/hub.c
-+++ b/drivers/usb/core/hub.c
-@@ -2379,6 +2379,9 @@ void usb_disconnect(struct usb_device **pdev)
- 	if (udev->usb4_link)
- 		device_link_del(udev->usb4_link);
- 
-+	/* usbfs is otherwise notified only by a bound generic driver */
-+	usbfs_notify_remove(udev);
-+
- 	/* Unregister the device.  The device driver is responsible
- 	 * for de-configuring the device and invoking the remove-device
- 	 * notifier chain (used by usbfs and possibly others).
-diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-index 1b2de58fd6ce..cbee73183747 100644
---- a/drivers/usb/core/usb.h
-+++ b/drivers/usb/core/usb.h
-@@ -195,6 +195,7 @@ extern const struct file_operations usbdev_file_operations;
- 
- extern int usb_devio_init(void);
- extern void usb_devio_cleanup(void);
-+void usbfs_notify_remove(struct usb_device *udev);
- 
- /*
-  * Firmware specific cookie identifying a port's location. '0' == no location
-
--- 
-2.56.1
-
+>=20
