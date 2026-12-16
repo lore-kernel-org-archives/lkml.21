@@ -1,124 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797426600;
-	b=2t6RsDO0KW7T/zukFXjkdHIdmLN6WLRkQ5Bg8MPFnnshtXsWd5OnQAG1k5r8PoOK9Z6A
-	 M0/lI6YJhqFR+DYlqIoz+/TO1AAoQemhENV5Df5kdiwE1Cj/clDYGmH2zWNkGn0esEyKL
-	 YuBKfOO/yLXuwQ+BIz/8TbIQI4NPsxkIybPJJBWnkMuEBRY/Z1bRHbCvazecCGPXoW18K
-	 8Z3VJVAgDYtcxGsIU3QlRmyX2R3WJ/mHqH3oiI0cKZ0dOp/xOhbgR2UVNv+qwlCl6s4M3
-	 uUGKl+HKGFHaUYu9qNxSEmeIZIADSPdcdSL4PNkqvcxCBoWtYgEbtTz/6ap12zvS8XA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426600;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:Reply-To:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=OeSE15ktrVtPOCDblDsGMgrvqnewtBQUxm2LDwO3JJA=;
-	b=EI5NbP/wPuct77Nkf0B4J77chkPw14RUaTuIIEMlc3lVun109Uk0rr/+eI6amy56/MR5
-	 ySE/JCLWKvEd4eBFT3Y3d/rFBn7sgLWK7ODBrGfV0bO659aC3zQI0EA9Zpaq8CB6RM+3L
-	 xVHbLzqpFPjqszAmBid3Pi5MK2Io4O5jc9Rv91uqHM50ZZGmK9vVNP5M/y0SYdpj94tzt
-	 46wTVz3uWZLFCwi7WHuC9V0hxQ80rMai0vCyh5Eoww/vyBqjOIgPVMts+frAf7BpaqVo2
-	 gPpl2UAWLKrPbhW0Bg3GjCzYBSCz1Ift1/kIe/fQfcRJeUA1klOEubk/Dkg+2z+EUTQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="o4u9o/yi";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ajXtA89U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797426608;
+	b=vyCIpyjZu5AjhGKviGtWwA/0WNUqqDqQ+p4GqjBMiWUKYryUnoeoOb1Tu+RqWoJrzxpK
+	 SQKqMr0LDUx3H128sF1YyPM4nxUzAUHP5YpEufbWP5sOwbPitLpCYz0PLyPmiy2/1A6d2
+	 2w+Cl4/Q3xgd8EqOWEql97+MLOtgy18kpgmFxdRWcuXq+O8UxW+/SecAkV/Cy1A1xvhfd
+	 SKrW08kwWuc4fzZq0r/tsZEXr8blCfDfIJzqqPWijLowOwpbQVjq7SGujFK/4b/fw7wQr
+	 LTHFBD+LLo4oPJTcWfdRbDClQZwykJcoDoZYVHxB63vIknnHkS5D07iBb0SEkp0YSSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426608;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Reply-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TA8W5+90+mOHuNIXRRpwn8U9ux88+LqhC7il7YH5iIQ=;
+	b=atgLt/Kec4z4vN3JvBVdxBgndtpwodV6WcSMvlMMlV3Ra/Lb/79CCVtAudff9u+FMUdh
+	 WPWoCpqcqYeLZ8lPgww8n+AAB69/ijs0iWMzKIXCU3C27aQ7oBX5qpkKVqnVj5BWC8ZFA
+	 FeGn4NjMgNEe1HoNjbDQzO4FWm7N81HkQ1I6Vd2kIl6RfSAo/kIJZcn20YGnD3aaXEh9j
+	 29ew9ZLPZpkk08voG3j99v1O670gVsUAh+bd3PkkuOrWvZkbTF+NCo9m7Q8B8jZ2ZkMtY
+	 I74tL8HYYM0PWggvC2slhZtr3Uw4lT2TTNPwYKEzPnV9WoMMN7RjH82ie7UXY0m4otQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mvista.com;
+	spf=pass smtp.mailfrom=mvista.com;
+	dkim=pass header.d=mvista.com header.i=@mvista.com header.a=rsa-sha256 header.s=google header.b=McSvAER+;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61055606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:09:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61055606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FD6606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:10:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69FD6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mvista.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mvista.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o4u9o/yi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ajXtA89U
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb6au3380538
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:09:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:to; s=
-	qcppdkim1; bh=OeSE15ktrVtPOCDblDsGMgrvqnewtBQUxm2LDwO3JJA=; b=o4
-	u9o/yixB3k0wOMoUhNl6+/dzx6avYKwVq837TNodFBzEM8sjGqtvMBX7vDw6Vg8O
-	jf+USOvqujFeQe8wZ/8QvE2eJWKAlG6NsuvQhbbScH71C+kiYj7z7OJqbsDjY+Qy
-	5E85JSpTtgj2OYY3HuO5Meo6QRlYdyT6ceijuHy1jaaZgdnR5nPWA36YVe6gLbQk
-	0RFJ2lYZ5019gfzvgCNvZ0YvkqjkiBWLnULLgJDWL2+XeTNfgTBFSxXC5iioKJTc
-	ocFBvqItCC+d0bXTN0kOEyv75QxOqMjffubRT/AUbzax0O9tFSFphOXdo0ttkQnz
-	DhIJzK6tvJJ9Us5HiLsQ==
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9a97fd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:09:59 +0000 (GMT)
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71e03f31ff9so988353eaf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:09:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797426598; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eRxkD+J3kxFSV+VDaBH0E1SQUhgXaGeZEOZcj5mEZhjMADhZA27GN7MmaX/SLOLCRD
-         isC0VHZNPG/bO8eW+3UTPzQRPvEtA677Z9sA79LeVDKatK5DxxT3CQ7wphMe/tEH0S1k
-         PWmToBo9YKl0IvvZDYBrQnCQvuuWBC/fInb9GKz/9UCOPg3Y68uNIX0usE6Xo0Od+F3w
-         7CgSgYLLeRKr7L21AwBuTvyCyF1aOngPSFTYZkC1c86hHynn+cOEdJUtRS6dnOy5sjnH
-         tBLlHAdQb8TPY6bM4avIWGKUgjGgRf6cDZBpRRghJk1CW+gQ/jywFegaG2NkGUBpv2L5
-         We7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:in-reply-to:references:mime-version:dkim-signature;
-        bh=OeSE15ktrVtPOCDblDsGMgrvqnewtBQUxm2LDwO3JJA=;
-        fh=4A4orSo1B3g92W5FGDch7HU8gae5n8PV0How6HNHaMM=;
-        b=A9a+LcT06PrRj1IBS41TOdnAhhsSajLuonVj810E5C1TJgSSPnM3DCZggimMnzmYom
-         QB40H1o/p+hhn6pWISq8NauZ3zclUmaCO9bLxq2BBkJ06sV+8YULZq1jAEYBEmAj6nSE
-         xEokVCwJqReexytYPas98v4jzV7yrqvCnp8YngpTUeVCeBsaTNrLIzBcfqU+4BSX/9uf
-         tPICMP5+dssXdu8RjNHOE2lI5EZNAiWavXOphB4TNs9EYj99Kto6akx2V9ajGxz1MIeB
-         91jYAF0XD6Dzgpdor+W3Hs57UXtxG0nZCZbN8vy/DVyiBQ4AR6D2/Ob0jxOIe3Gmr1j0
-         xcfA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=mvista.com header.i=@mvista.com header.a=rsa-sha256 header.s=google header.b=McSvAER+
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-864b9111becso1132926a34.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:10:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797426598; x=1798031398; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
+        d=mvista.com; s=google; t=1797426607; x=1798031407; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=OeSE15ktrVtPOCDblDsGMgrvqnewtBQUxm2LDwO3JJA=;
-        b=ajXtA89U3M+LO5HaKsMGBs0QJhDcpCBnYb8+xjG3PFhgw4gU4GKhMU68UAg4zzL2kO
-         kg1J21Xa+UDPKzKPh69omhwvGavLnljoFB6TsTuCjpZFDxW2J/6RGFJx5kFItFCfSCwZ
-         9IVxcnyGuIhqiT5fqaR6kMrKqT5ONA6OvkLfRM6hZjdgLxgPlT22R3X0ka8BIjd2tIyF
-         Hw6NGoFq+9ePOGqpUG7YWn95DG3mqLhW8wi4ZAotjeRsZI49hQhNylvd/VBrZkqmy1Xj
-         ELCwPEdZyBn8k/+47+dBrzdavlGbaGhM75qhuzo0N+cMQS2HhFy9dA1BJ3+Hmsj2Ly2U
-         aUDQ==
+        bh=TA8W5+90+mOHuNIXRRpwn8U9ux88+LqhC7il7YH5iIQ=;
+        b=McSvAER+thEI4CdrZXTyare69asl1eCCFvpAySBRqPhhTqy8owFMEfp1B5urWCiLcR
+         ZvVhYmfdLYqK25ZXaN4Dxy246ZLcR/jy5AVs/+4A1bprZdqEdUItAz6TFkLPU8U/xXQL
+         YuSTqwB1fFGal51qUd0N2TahAknDhfY1gfmwA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797426598; x=1798031398;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797426607; x=1798031407;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OeSE15ktrVtPOCDblDsGMgrvqnewtBQUxm2LDwO3JJA=;
-        b=iBfbKq7Zy89SZ+61v6OBX1WS61nSOEzzVAomIhQpoF0sBwPIJ3o2GLF4bVWACSTWHT
-         lT2soOBnl0uV53s4JTIboqbpxp+1ZoNHv37ZdGUsEms/yPiWNCXYuWxfWz2LeBC4pJ1C
-         ypum1eH8OMRvg+uTSad/X4kkLcvQ69+6kiFQ1Y2asPQJCditdD15ZmPAHO2rarfHlxpc
-         4UmjT5206pSKNHTy4wMJHS0FDgqJ4SEl3GOc+ZWFsr2+Sooaq0RwEW0u186JhHzAJJw8
-         WeGiN7YYqBAtYctYXts/X9FvPv2s9ysO9cbjz0x24xixENLlmoBSk1MCI6ARNxCx19+B
-         LKTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhj1Cqdw3xOcd9p0cu/K7a8yTrHlsMDPFNBfKDGP/e55s+PCLzcFlZ0UVawIODauYStH6GwuQPPqUDuhw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVWF6wE46SYz1wxd8ZiFBa1pCQvR6Rv+FC2NzxxkKQeQLBxUbe
-	2XHB3ApTdYQlcjtEsmklGsXcUj1FCg1oL1oOktavIzOa4K5taNYA5OZrsJsh0mrstmDvD0xQn4X
-	IvlA4eNoGzNteUihaKwba5RFgwx8VeO8CJJ+NNhbmpQkUPdMlKdi5CFu3R7zl5/qLzfXBjZgu6M
-	Lr2kBR/5U4W+/+ygiuOseYrAgm+n5lfnjxauQviMlvSQ==
-X-Gm-Gg: AZFdTZcx+7PwU367rKnwTQuvGvJjaXOPJpxBnPJSJwua2p0InFcFZFxqma8gD1Twhvo
-	GjRu3RmaXBnvMP8w7mKAYHUWg6c5lHqMywk5qudq/3XGq+a/gIKpU5v16WojmH89ujHGjKJzyl/
-	qtYcaIjyFyP1VZdsq15gelYMKpNi+ePyTC4mOEw5zQ82YvQNule8UQsFmVH+Fs8la4PmfbvtFZS
-	S3JxDU16jJ9XkQkXQRRdwFWKuvW5ALG
-X-Received: by 2002:a05:6820:a299:10b0:71b:7f2f:1691 with SMTP id 006d021491bc7-71f6861cf62mr1584375eaf.40.1797426598320;
-        Wed, 16 Dec 2026 05:09:58 -0800 (PST)
-X-Received: by 2002:a05:6820:a299:10b0:71b:7f2f:1691 with SMTP id
- 006d021491bc7-71f6861cf62mr1584358eaf.40.1797426597895; Wed, 16 Dec 2026
- 05:09:57 -0800 (PST)
+        bh=TA8W5+90+mOHuNIXRRpwn8U9ux88+LqhC7il7YH5iIQ=;
+        b=XXGzoe4X7CvG8BmEA7+iRbkQ8//0qAa1/k5uBcTyHDimPeD4B1yxYTwp8ZuK2jVUE2
+         OjgfsYIXjUYYR8zJsehfRj+pw4SLDfiehRTmAhQDPK4iqfOgfNQGRurCCsD3b+58v8n8
+         GI+1EiU0aaN3x8W2Z1KyBBZN4QXFDDTmra+NWny3Xuyt96b6q/56NfHhrNuhK2/jGk93
+         EMPtp4VLhu8Q6N3EIZPKjLlsu63myWV9OE9bmK4/eFacZFWNkkQwM9NfLbPjvCxTkawC
+         Y5XxxLHdUaYjlUhGllhqjSt3tFtsculuDrEIV6C/yzOw4tdzm+MqaAB4T5AjjOh5Xcko
+         zSXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHAo8/N5SpBrgJDZ5XXihwMBPXa0xqJTK8/LpgfitqcZnMn0R5Cq0bWJO8HmhuizYUkN3IqyJh6lyVq8Lc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHx1jVJeUWXak0TISfjF8Djwq/EMAy4XfoTZWWLnzq1BYaGiRuS
+	D6Hh6CCU4XGMTAA17Xg9M9EHZH7CBBtBhBpSTgvHX50KMN47zZ3iGx8IEk/zKmfmkpY=
+X-Gm-Gg: AZFdTZeYNe8Qbxv+TENIi65rkGsINnZWfxSdT2VtJLjTlPA9EMuyfcZeva++f2T+3/+
+	QU5mUDbo5BZz6KmqyXjMt6bsVUgIR33vCkNnT8wa6jxPv7FpF/0MvVrBtZuEP8hWbh9kIOIZym2
+	lwHMpd8PKrPZ8HGvokzbbvW0dUo8+900c88B0t8snRPJB5IYCUi7kr5xiN4yUDTKsuwVHkwpYDU
+	3Q2I9lm+MsJ2BwP5udTXKuWf3P3dGf3yw3S5eDo25opst/ZW7xS17kD6Vtk8mpLWwvPOt9xLrsr
+	NcqpQHhCyXQlyKn8gOqcbzY9ilya9e/40gUwEcoXECeId2pQFhj6b0JulUhQX5OnW0O2ohA7/5p
+	YD7k3Svz8J2GCmNagtoWmEzci3qlh4HDF26aAKvrutEaUT0hNA6eyDIJgJcdc0J0Ksws2AWKjTP
+	bpHLC7RKWLjfyVaNbtWBJD9y+QgW+zX8slnzpjCwHsLX/nIhbJkBGSPmhDOwUAmitmP5zK2BWla
+	t3FN8N+raoH76r5HBZrs+0rOPpBV3JXxed94KlfbbQqcmV4vN+eKKYS/fAgE99tidgGDmlwuSiu
+	S5QfX79UlC09uST/TeYMn9kNu5axoE7RhV8yDf6tr+7SfcmsnPNxa0/HzkLIvhjAu8a4fg7MWfS
+	b3WWXeR578ozg
+X-Received: by 2002:a4a:e148:0:b0:71b:7fa1:c960 with SMTP id 006d021491bc7-71f57c20245mr1883829eaf.3.1797426606882;
+        Wed, 16 Dec 2026 05:10:06 -0800 (PST)
+Received: from mail.minyard.net ([2001:470:b8f6:1b:2f32:e466:d3ef:5b82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa27184csm4800034eaf.5.2026.12.16.05.10.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:10:04 -0800 (PST)
+Date: Wed, 16 Dec 2026 07:09:59 -0600
+From: Corey Minyard <cminyard@mvista.com>
+To: Changwei Zou <changwei.zou@canonical.com>
+Cc: alexandre.belloni@bootlin.com, linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, nmydeen@mvista.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] rtc: m41t80: Write the time after kickstarting the
+ oscillator
+Message-ID: <ayKNp9Kv0A3ew8Of@mail.minyard.net>
+Reply-To: cminyard@mvista.com
+References: <20261216064220.1777049-1-changwei.zou@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,172 +97,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
- <20261215223743.233144-3-robin.clark@oss.qualcomm.com> <0305af8e-cb6c-4c06-93a0-4e63b84e14a6@amd.com>
-In-Reply-To: <0305af8e-cb6c-4c06-93a0-4e63b84e14a6@amd.com>
-Reply-To: rob.clark@oss.qualcomm.com
-From: Rob Clark <rob.clark@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 05:09:46 -0800
-X-Gm-Features: Aa3M54qXOCGGmZ_CSnetSyW6CR9bWd_RcR2q3kNukxZ-pCxMhnYh5rKeX7vaa0k
-Message-ID: <CACSVV01K_OLNsTrt1W_yRnUvjMFoUWwF8O=st0yG=dxXefOr8g@mail.gmail.com>
-Subject: Re: [PATCH 2/7] dma-buf/sync-file: Allow split allocation/initialization
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-        freedreno@lists.freedesktop.org, Jiwoo Kim <arpe1618@gmail.com>,
-        Connor Abbott <cwabbott0@gmail.com>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        Philipp Stanner <phasta@kernel.org>,
-        "open list:SYNC FILE FRAMEWORK" <linux-media@vger.kernel.org>,
-        "moderated list:DMA BUFFER SHARING FRAMEWORK" <linaro-mm-sig@lists.linaro.org>,
-        open list <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
+	micalg=sha-256; boundary="++5Gz0jcczuzt11Q"
+Content-Disposition: inline
+In-Reply-To: <20261216064220.1777049-1-changwei.zou@canonical.com>
+
+
+--++5Gz0jcczuzt11Q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b228da7 cx=c_pps
- a=wURt19dY5n+H4uQbQt9s7g==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yOCtJkima9RkubShWh1s:22 a=zd2uoN0lAAAA:8 a=EUspDBNiAAAA:8
- a=2X-eFog2aUp_zU-trU4A:9 a=QEXdDO2ut3YA:10 a=-UhsvdU3ccFDOXFxFb4l:22
-X-Proofpoint-ORIG-GUID: gtOb8UQbj7Wh9aX0UUAHyvMnKe_nya4-
-X-Proofpoint-GUID: gtOb8UQbj7Wh9aX0UUAHyvMnKe_nya4-
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfX/aroTRH7ydkT
- DN305T227sdfeUv9WJhpTCDzYgrxehQWVn1IXg7RhS20fuokya4bmNT4qz/zdMRIuowbu5a430l
- qo2lzH+hf3Oez07z8+EsAEd7dSyIdRA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfX4+RPm1YGCMgp
- QKX/eNyKpKg6j0nDxndOgKUAGIj77anAkY4Gd9p+RqEb6aVZdi/p987kANuOGc7qUVNZ4JBPBuq
- oxkFCN4ryP3Pb25titFXGE+PssBaDl50JWfCas9eiGIScdRjk12WfRkddbLgo8rAeF0TcMXo0OF
- B3V5y3sQR4C0R7IKcTEjasj+JQ3kCLuSZjqqWQe6X7u6IBZa8NeFpVWg/dN+ZgVWHBaJjxOp8IO
- Vk6+dQnvJHHUAePc0WzeOuD4TzWBqbnDNBNb3Pd3n7oIuGMNG47ybPy+nRFVJWh/1jUqZeNT0tf
- r9cyY9NRux4QfCn1cOl7WoU+HUjKc2+EuKtbNACVpNE6F0wp/P2X7R2NtLIlevAz29wGxtOjcPI
- ySEJzgMhJAzV1hN3bc/meK/lgbclgRDm4uiOg2n4efyeA7wEJtxpV5U5MF1+Y4fbR50ZdpakWYP
- RKI/N7hB6Q4xyFSKEiw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
- suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160052
 
-On Wed, Dec 16, 2026 at 2:25=E2=80=AFAM Christian K=C3=B6nig
-<christian.koenig@amd.com> wrote:
->
-> On 12/15/26 23:37, Rob Clark wrote:
-> > In some cases, such as drivers utilizing drm/sched, we'd like to move
-> > all potential failure points ahead of drm_sched_job_arm(), which is
-> > supposed to be beyond the last point of failure.
-> >
-> > Enable this by exposing the existing sync_file_alloc(), which can fail,
-> > and adding sync_file_init() which cannot fail.
->
-> Yeah that is one of the reasons why pretty much nobody is using sync_file=
-s any more, that was not well designed from the beginning.
->
-> You need a rather complicated dance in your driver of get_unused_fd_flags=
-(), sync_file_alloc(), submission, sync_file_init(), fd_install() plus all =
-the necessary cleanup if anything goes wrong.
+On Wed, Dec 16, 2026 at 05:42:20PM +1100, Changwei Zou wrote:
+> When the OF (oscillator failure) flag is set, setting the time on an
+> M41T8x gives a wrong result on some chips. To reproduce, on an M41T83
+> with no backup battery (here rtc1), remove power long enough for the
+> oscillator to stop, then boot. At boot, the driver reports
+> "Oscillator failure", which means OF is set. Then set the time, check
+> that the driver took the OF path, and read the time back:
+>=20
+>   $ hwclock --set --date '2026-12-14 12:00:30' -f /dev/rtc1
+>   $ dmesg | grep -o 'OF bit.*'
+>   OF bit is still set, kickstarting clock.
+>   $ hwclock -r -f /dev/rtc1
+>   2026-12-14 12:00:18.237742+00:00
+>=20
+> Why 12:00:18:
+>=20
+> On the M41T8x, the seconds register (0x01) holds two things:
+>=20
+>   - bit 7:    ST (Stop). 1 stops the oscillator, 0 lets it run.
+>   - bits 0-6: the seconds, in BCD: each hex digit is one decimal
+>               digit, e.g. 0x30 =3D 30 seconds, 0x14 =3D 14 seconds.
+>=20
+> Because they share one register, every write that changes ST also
+> writes the seconds.
+>=20
+> When OF is set, m41t80_rtc_set_time() does:
+>=20
+>   time +=3D 4;                   /* add 4 s to the given time     */
+>   write time registers;        /* RTC =3D given time + 4 s        */
+>   write(SEC, 0x80);            /* ST=3D1, oscillator stopped      */
+>   write(SEC, flags & ~0x80);   /* ST=3D0, seconds =3D flags         */
+>   msleep(4000);                /* let the oscillator settle     */
+>   write(FLAGS, flags & ~OF);   /* clear OF                      */
+>=20
+> The write that clears ST uses flags, the value of the Flags register
+> (0x0f), not the seconds. With no backup battery, the Flags register
+> holds OF (0x04) and BL (battery low, 0x10). Reading it after boot,
+> before the time is set, confirms this:
+>=20
+>   $ i2cget -f -y 2 0x68 0x0f
+>   0x14
+>=20
+> So the seconds register gets 0x14, which in BCD is 14 seconds, and
+> the seconds that were just written are lost. By the time the RTC is
+> read back, 12:00:14 has become 12:00:18.
+>=20
+> However, there is no guarantee that the oscillator is running until
+> OF has been cleared, and how it behaves before then can differ between
+> chips and situations.
+>=20
+> Fix this by writing the time registers only after the oscillator has
+> been restarted and OF has been cleared. The ST writes then no longer
+> affect the seconds, because the time registers are written after
+> them, and the 4 s added to the time accounts for the 4 s sleep before
+> the time is written.
+>=20
+> Fixes: 1a7ed2fffbe3 ("rtc: m41t80: kickstart ocillator upon failure")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Corey Minyard <cminyard@mvista.com>
+> Signed-off-by: Changwei Zou <changwei.zou@canonical.com>
 
-The fd part is already covered, the only missing part is this
-sync_file bit.  Which is trivial enough that I'm a bit surprised no
-one has done it yet ;-)
+This looks correct.
 
-> I strongly suggest to use a drm_syncobj for the command submission and th=
-e later calling DRM_IOCTL_SYNCOBJ_HANDLE_TO_FD with DRM_SYNCOBJ_HANDLE_TO_F=
-D_FLAGS_EXPORT_SYNC_FILE instead.
->
-> If you need to get this working cleanly because of some legacy userspace =
-driver stack then I'm ok with it, but I would rather like to avoid the addi=
-tional complexity.
+Reviewed-by: Corey Minyard <cminyard@mvista.com>
 
-It's already in the uabi (both sync_file and syncobj).
+> ---
+> Changes in v2:
+> - Write the time after the oscillator has been restarted and OF has
+>   been cleared, instead of before (suggested by Corey Minyard). The
+>   rest of the code is unchanged, apart from dropping a redundant
+>   return.
+> - Reword the subject and description.
+>=20
+> Link to v1:
+> https://lore.kernel.org/all/20261215123342.120479-1-changwei.zou@canonica=
+l.com/
+>=20
+>  drivers/rtc/rtc-m41t80.c | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
+> index cfab27aaa518..ba023fdfb0d6 100644
+> --- a/drivers/rtc/rtc-m41t80.c
+> +++ b/drivers/rtc/rtc-m41t80.c
+> @@ -259,12 +259,6 @@ static int m41t80_rtc_set_time(struct device *dev, s=
+truct rtc_time *in_tm)
+>  		buf[M41T80_REG_WDAY] |=3D (val & 0xf0);
+>  	}
+> =20
+> -	err =3D i2c_smbus_write_i2c_block_data(client, M41T80_REG_SSEC,
+> -					     sizeof(buf), buf);
+> -	if (err < 0) {
+> -		dev_dbg(&client->dev, "Unable to write to date registers\n");
+> -		return err;
+> -	}
+>  	if (flags & M41T80_FLAGS_OF) {
+>  		/* OF cannot be immediately reset: oscillator has to be restarted. */
+>  		dev_warn(&client->dev, "OF bit is still set, kickstarting clock.\n");
+> @@ -295,6 +289,11 @@ static int m41t80_rtc_set_time(struct device *dev, s=
+truct rtc_time *in_tm)
+>  		}
+>  	}
+> =20
+> +	err =3D i2c_smbus_write_i2c_block_data(client, M41T80_REG_SSEC,
+> +					     sizeof(buf), buf);
+> +	if (err < 0)
+> +		dev_dbg(&client->dev, "Unable to write to date registers\n");
+> +
+>  	return err;
+>  }
+> =20
+> --=20
+> 2.53.0
+>=20
 
-BR,
--R
+--++5Gz0jcczuzt11Q
+Content-Type: application/x-pkcs7-signature
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
 
-> Regards,
-> Christian.
->
-> >
-> > Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-> > ---
-> >  drivers/dma-buf/sync_file.c | 30 ++++++++++++++++++++++++++++--
-> >  include/linux/sync_file.h   |  2 ++
-> >  2 files changed, 30 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
-> > index 2166bbdf7e4a..18244bb68914 100644
-> > --- a/drivers/dma-buf/sync_file.c
-> > +++ b/drivers/dma-buf/sync_file.c
-> > @@ -20,7 +20,17 @@
-> >
-> >  static const struct file_operations sync_file_fops;
-> >
-> > -static struct sync_file *sync_file_alloc(void)
-> > +/**
-> > + * sync_file_alloc() - create an uninitialized sync_file
-> > + *
-> > + * Creates an uninitialized sync_file.  The sync_file must be initiali=
-zed
-> > + * with sync_file_init() before it is exposed to userspace.
-> > + *
-> > + * This is useful for drivers that need to move potential failure poin=
-ts
-> > + * to prior to arming a fence, as the allocation step can fail, but
-> > + * sync_file_init() will not.
-> > + */
-> > +struct sync_file *sync_file_alloc(void)
-> >  {
-> >       struct sync_file *sync_file;
-> >
-> > @@ -43,6 +53,22 @@ static struct sync_file *sync_file_alloc(void)
-> >       kfree(sync_file);
-> >       return NULL;
-> >  }
-> > +EXPORT_SYMBOL(sync_file_alloc);
-> > +
-> > +/**
-> > + * sync_file_init() - initialize a previous allocated sync_file
-> > + * @sync_file:       previously allocated, but unintialized sync_file
-> > + * @fence:   fence to add to the sync_fence
-> > + *
-> > + * An unitialized sync_file created with sync_file_alloc() must be ini=
-tialized
-> > + * with sync_file_init().
-> > + */
-> > +void sync_file_init(struct sync_file *sync_file, struct dma_fence *fen=
-ce)
-> > +{
-> > +     WARN_ON(sync_file->fence);
-> > +     sync_file->fence =3D dma_fence_get(fence);
-> > +}
-> > +EXPORT_SYMBOL(sync_file_init);
-> >
-> >  static void fence_check_cb_func(struct dma_fence *f, struct dma_fence_=
-cb *cb)
-> >  {
-> > @@ -70,7 +96,7 @@ struct sync_file *sync_file_create(struct dma_fence *=
-fence)
-> >       if (!sync_file)
-> >               return NULL;
-> >
-> > -     sync_file->fence =3D dma_fence_get(fence);
-> > +     sync_file_init(sync_file, fence);
-> >
-> >       return sync_file;
-> >  }
-> > diff --git a/include/linux/sync_file.h b/include/linux/sync_file.h
-> > index 790ca021203a..da0ab3dc1d1b 100644
-> > --- a/include/linux/sync_file.h
-> > +++ b/include/linux/sync_file.h
-> > @@ -55,6 +55,8 @@ struct sync_file {
-> >
-> >  #define POLL_ENABLED 0
-> >
-> > +struct sync_file *sync_file_alloc(void);
-> > +void sync_file_init(struct sync_file *sync_file, struct dma_fence *fen=
-ce);
-> >  struct sync_file *sync_file_create(struct dma_fence *fence);
-> >  struct dma_fence *sync_file_get_fence(int fd);
-> >  char *sync_file_get_name(struct sync_file *sync_file, char *buf, int l=
-en);
->
+MIINIQYJKoZIhvcNAQcCoIINEjCCDQ4CAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0B
+BwGgggpVMIIFXzCCBEegAwIBAgIQD/rh8xorQzw9muFtZDtYizANBgkqhkiG9w0BAQsFADBl
+MQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGln
+aWNlcnQuY29tMSQwIgYDVQQDExtEaWdpQ2VydCBBc3N1cmVkIElEIFJvb3QgRzIwHhcNMTkw
+OTIzMTIyNTMyWhcNMzQwOTIzMTIyNTMyWjBqMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGln
+aUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGlnaWNlcnQuY29tMSkwJwYDVQQDEyBEaWdpQ2Vy
+dCBBc3N1cmVkIElEIENsaWVudCBDQSBHMjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoC
+ggEBAOqxRa06rLwKBvrDb/qQ8RtXfeKA9o0A42oZbLF4GYr4Xdt9JE8r3PJRIOUZD1U3mEln
+4S/aZoS54Q+5Ecs3q2GGT/Z82VeAPLeGvJoT0LS5t/zXeUcbMuDFWgyj33kiesnuusnOWvpI
+SoxN+oBH4oo0+oUiHI65mMjMAlb93x6sabh9kKvHQvHC4x2u7wYv5+NXjnbOhJS/1NjGq+ug
+LMXeldFMz0O5qFIDpn3aQGU0htyJQ2SZyxEqlUrgunsrYj9wgfW7XuhAi2j0y5d9oMT0SuVe
+KFFnQhTEk5B3fq+OBOW0AU2JdW1r929UtRbAr8RpLt05WI2G2RNVVlHYaU0CAwEAAaOCAgQw
+ggIAMB0GA1UdDgQWBBSlYiBQ3LtbV5etI4814lRsqX75TjAfBgNVHSMEGDAWgBTOw0q5mVXy
+uNtgv6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwTAYDVR0lBEUwQwYIKwYBBQUHAwIGCCsG
+AQUFBwMEBgorBgEEAYI3CgMEBgorBgEEAYI3FAICBgorBgEEAYI3CgMMBgkqhkiG9y8BAQUw
+EgYDVR0TAQH/BAgwBgEB/wIBADA0BggrBgEFBQcBAQQoMCYwJAYIKwYBBQUHMAGGGGh0dHA6
+Ly9vY3NwLmRpZ2ljZXJ0LmNvbTBFBgNVHR8EPjA8MDqgOKA2hjRodHRwOi8vY3JsMy5kaWdp
+Y2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURSb290RzIuY3JsMIHOBgNVHSAEgcYwgcMwgcAG
+BFUdIAAwgbcwKAYIKwYBBQUHAgEWHGh0dHBzOi8vd3d3LmRpZ2ljZXJ0LmNvbS9DUFMwgYoG
+CCsGAQUFBwICMH4MfEFueSB1c2Ugb2YgdGhpcyBDZXJ0aWZpY2F0ZSBjb25zdGl0dXRlcyBh
+Y2NlcHRhbmNlIG9mIHRoZSBSZWx5aW5nIFBhcnR5IEFncmVlbWVudCBsb2NhdGVkIGF0IGh0
+dHBzOi8vd3d3LmRpZ2ljZXJ0LmNvbS9ycGEtdWEwDQYJKoZIhvcNAQELBQADggEBAHZrbCQC
+o3MAIqR0kekGYrC70EAGRDRq11COufNEXhcpv3YH6BMhUoVinPPNgfo5HPrZAFrLK/KPXYdJ
+dgkASGsINabAfY2ljUaJwKlpIewwjS6KuGEn59MgidaAUPh6lbetIoRsLhCqCzAnX1aL99fj
+CMf4NMWLUC8TqotnnrKNuw4JSjx4fcQs+U5T1bbgnyDx+8ybONuIEDvinHdKDu2VjoECzez2
+y/1IVTPlh57zBfjHJQFqLWzHdou8M+ucdJtr2swXII6s3nkq4pfEn7KnbzMS9quFSuyOGILc
+g/3qVwaHNLM5R+8nB5gPI5+u5Uh56w1i+9Ds1pjYAiTHdeUwggTuMIID1qADAgECAhAImztE
+U4o9odkEsuVgiJc8MA0GCSqGSIb3DQEBCwUAMGoxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxE
+aWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xKTAnBgNVBAMTIERpZ2lD
+ZXJ0IEFzc3VyZWQgSUQgQ2xpZW50IENBIEcyMB4XDTI0MDUwMzAwMDAwMFoXDTI2MDUwNjIz
+NTk1OVowQjEcMBoGA1UEAwwTY21pbnlhcmRAbXZpc3RhLmNvbTEiMCAGCSqGSIb3DQEJARYT
+Y21pbnlhcmRAbXZpc3RhLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJm1
+ZE9brEiQnF7EKiV+aYzHyqPFJ+z1wwdJ4wvNiwUCgXJejBxFj04Z7A62Yx6Sp59vfjbo05eA
+IOyaLOFp3vbMBQAe8Qe4XrFv7wPcKZxwS+sgCuBvNs4NVGKYGjiKZW8WPq9ZcEl5BM8BLMrl
+rchAUHJJcMdcEJUsed6rIB//EtnGOe74/vR1Tz3sN1WzC1Wa9COvcbLgVvWC/o4WysUfC9+f
+9/5JzAiib7U7S/iRigkmEahibZgYKB7y6F1v9hxUwHxfa7GtJ8cv6LtRcPLhAO86GgXMfpgq
+k3fxzQu8uwACpINbmQNLcRzg6mHFDYRK3mFp4puUnHO5EUJ8RgUCAwEAAaOCAbYwggGyMB8G
+A1UdIwQYMBaAFKViIFDcu1tXl60jjzXiVGypfvlOMB0GA1UdDgQWBBQiHrUOKuj1vJe3OXAz
+gOP5Qbl2FTAeBgNVHREEFzAVgRNjbWlueWFyZEBtdmlzdGEuY29tMBQGA1UdIAQNMAswCQYH
+Z4EMAQUBATAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwME
+MIGLBgNVHR8EgYMwgYAwPqA8oDqGOGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2Vy
+dEFzc3VyZWRJRENsaWVudENBRzIuY3JsMD6gPKA6hjhodHRwOi8vY3JsNC5kaWdpY2VydC5j
+b20vRGlnaUNlcnRBc3N1cmVkSURDbGllbnRDQUcyLmNybDB9BggrBgEFBQcBAQRxMG8wJAYI
+KwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmRpZ2ljZXJ0LmNvbTBHBggrBgEFBQcwAoY7aHR0cDov
+L2NhY2VydHMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZElEQ2xpZW50Q0FHMi5jcnQw
+DQYJKoZIhvcNAQELBQADggEBADkBdRyx41eUGmsYXBXt3WCsYeDr26rJL7lbx2PvqaZyRCJm
+J9CN2TljF0YHsXSPU+un1RfUlYz+PtcNFIqNuSf3N5fGU0bEpSzXozd/nZ32yWFLkd5CzYyN
+F1xrpbyP2a87jKM0uqEHXZFl7NPiAfEchjFCddciHTOXjN66L+kJ/ZsOoNJLG8yFN401EGew
+Nk8z/hJjWqR7DG0/YWn9h7jQ5SmqkqyhLwTO9s6KoByacWuKpKWSc/DaOuWmROlROrOA1hD8
+0sKqC6jGeLxNpiYzSwBy8qKF0weZdhcHUeO1HOm1csrvWl1UghnlR7SLir3bb5LiesTVvSuR
+Q3aDywAxggKQMIICjAIBATB+MGoxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJ
+bmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xKTAnBgNVBAMTIERpZ2lDZXJ0IEFzc3Vy
+ZWQgSUQgQ2xpZW50IENBIEcyAhAImztEU4o9odkEsuVgiJc8MA0GCWCGSAFlAwQCAQUAoIHk
+MBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2MTIxNjEzMDk1
+OVowLwYJKoZIhvcNAQkEMSIEICxC51o6qe1YN8lvmKgxfd6RSB51xTkst6yZTuKIMoQMMHkG
+CSqGSIb3DQEJDzFsMGowCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIw
+CgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcGBSsOAwIHMA0G
+CCqGSIb3DQMCAgEoMA0GCSqGSIb3DQEBAQUABIIBAIcVM5DiWhQb8mMpnaTXUOl8Za7552z8
+eLXypOlWhswcsakplSwQFQUgM4Efv98nxOfdhCJb3AcwQ1+nl0SDeTMZE6yCZHhAWTetpiQd
+BeoxgMPBwY+Wr0fSGUuZkhlayI5HfH6WlXn5CeBAq2hTrSAL/UwVFqr+2w4wxhgVPkcVDFnI
+iP2X5JuWcCxttZN/SGTmM3IDiX2KdD96Uu2BWrP4fG0Jqlf5/HeWw3ETROQxc/dT8v2p0K23
+hbeqsn0TnUvB2huW2+wi5rbXINzBoSOoT07qjXt1m6/++tcxKlE/VcgKGsx4iV+nS8tkuqle
+DAD4D/bPkbbZ6Mo8vz3PbyQ=
+
+--++5Gz0jcczuzt11Q--
