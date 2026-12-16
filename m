@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413075;
-	b=FKIyAG1RfGMdFfOAroHcbpFyNiW6b7dT3CGq3abfwKmyODAyZ+fgAnCEnTCLcn3vsGYY
-	 1KwLUlQ6HiLzS3NVn9gfmF9/uYISTplPJxbN9mErUm7uqlr6qjqBric8tI40F2IjHnjZG
-	 kbTAthhe5yQjVzww+qF9/O1oCCV9i7UCD1tcKXwBZe97aojeFSrucJLm6t5zJyWaA0uGX
-	 RTGRebRnj9dnmNe6WfEF5Tr5mbzx1jm9O6RTIvJeZtmU0JCNMq/MMoT0S6tTBnJ0N8a5r
-	 XLw9SFbo04shoEcXVpZChUdBW3QX2xcNVPf8X4WSPPdi2qvC5r0DvrEPEWWXufscNEg==
+	t=1797413115;
+	b=gAnxOGXcnrlybVz1FR075XuNgsaIbOUHwFyggEcOvHwglOtXDQgt1bwghqxlgs7g/h1v
+	 3R1npQZy18ImCkHIz3No8N3fbGHIqkZPiO+opG8vfbeQe2tqpo19iHDdd+cw3PXh05Aar
+	 hkeCM306nRFDRHTAJv7yBNdMK2tGbMYpv6R27pn5DXTdXgiR2G4xU3SskkONPCmHjo/Yc
+	 PzoCTE/PqLJTnl4IZrjG/Zkr8DYKzSHjXYsMPKmuG9bv55vEzP4AWebnV2bIU65OHhkqQ
+	 UDI2Ao1E+zAk+5xEZaA3eDr11pc6d8srWBaisc74wozW6xQSFa9Qg/67tZMu4bePqGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413075;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wwugglCbCVvvmfVfwYkE4TDY0uhZPClXSgf144f8Xu0=;
-	b=kZHfipH4z3YJtjQpERMOQQ38y+dBYhFaf23TYGaONM8jJOk0p95i34kvCXaJLd9+vF6f
-	 tE/Q01nr7a96lLEY09AOpvOVy3aMp88+ANemHyl2EBLw8l4d7gpqmduoprmfOAsselJSd
-	 zoARNS0EqSDCQZKaNdPaiEWh+Rzi7sowMANFZW9IHzySmSvJQTEgrFbsd/JCAhayh3So/
-	 dTM0aZRbobOLjbF+mPaLwgebvpxtHpBUX2LzmnS9jNhkdkbwE6mVOo2eseZyTQ9TABmja
-	 Mvi9RX7u9t9A6M6o3VKoJwhcGFfIROvzu3E/P4Q8/awlueYekfNQgQVjy7UUNVQ9zeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413115;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=kj05mTn+2nAv6dJ2vGBAKo6Ynn7melL0jrre7r00lhE=;
+	b=0Dpwxa1Q+16QroknTwZurRN7pyexajdPDwQ7o6IbuxxSnl7RQsUJzBVxQpJ+dY6oTpex
+	 JbC0n3bGLbleMZhzK8L+0YpIG0PW2hUsetUO7/MH8k5XoN8L8Jk5yWc/G+SEuQqTUb51B
+	 O7dYTMUBkQv9L2rCQkh0g1Q6S6eNbbOnoaFFotdwHLMy0+FdxUKkeEuUZfMBI4FDz7esg
+	 ytMbWyjLHOKFrv2nAsizBr0dy6Evlbe5JRpNE8/rMz+ST0K/i/p9TZql/C4PZkBCwSN9Z
+	 9x+QfhzveopAVdotk1vET/cd+lvvrIJDAKITmHgfmEd6Ry4Hk+xk04V8otLFKV5sKxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRhX3FFL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=LhRaZ4jI;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B8A606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 023DE606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 023DE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRhX3FFL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B7C21F01572
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:24:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797413074;
-	bh=wwugglCbCVvvmfVfwYkE4TDY0uhZPClXSgf144f8Xu0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YRhX3FFLJqkmEPKpIwgqZjqejrIKLrmrbcuLDK8RZC73GD5hQSz9bb6SB9U7LVCDE
-	 UimFxROjRn7QaL0hxut2LB96vRj4tia/jxhLi+3QTADIYxjGa8RmaVXNbwnP50EUeY
-	 cPJ5D/Yyz0XjOMar/k5Gl8ulTvxnRzAVzVsVTZMwKwkLFAInWiHVZNa8Y6sPrkqCMt
-	 rTHAdjrZvFXHF+ApKC3K3GUq/jqH2JEJJH2WtVI9SgrV0PSseEoPQTx5EjTkzHI3d+
-	 OU+oX4rwbraji6JSxNaGxjZBwmmNmOH/HisIMbNXmIEGdJGAszZrsp6aSuwzj43fCc
-	 BgRECO5BB119g==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso16903701fa.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:24:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG4NfuA7Ag7X5ArBQMxzBpxfryXBH/RfbdNVsBaa8rKV04lVzrvclxGfTG3gvm5CyrErT8num9C37eNoI0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMWvW/2TRJf9n2D5aVvIU+8swT/bSuVf0xF3IYjR2VlCgKpgWy
-	74gX4F2A2YhqMSWRF3gaiQn7eu6fc46rQosXNrZ7wcxbdrPQHvlRHtWIsT2xuqapo0MRx3yJHx5
-	cBdnGROXSgxiRhG7uaA9Oe3opAzty3/c=
-X-Received: by 2002:a05:651c:893:b0:3ac:e24f:aa11 with SMTP id
- 38308e7fff4ca-3ba076ead15mr5180021fa.7.1797413073292; Wed, 16 Dec 2026
- 01:24:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=LhRaZ4jI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797413123; x=1828949123;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=XluYDilhFsHMem8OPEV6dmKocSVY4gxY0reiWaSJAdg=;
+  b=LhRaZ4jIh/35XKKB4Zj8+eeykz6OlWuiMJl2G7EVnSTOg1aPFiUaPlD0
+   /jxLKq4bXy0p/P/LG8U+L+aifTeCXsYTdifYtHeBKZOyMVcYWBkBoeUur
+   U1i006s1RFxUUkB6XgA2DIvpDa2cea4z7YEfdH9KS8sx1pxWDTHmH8max
+   o+bLlnICyTDdalPj/sP2AJ1eL0E8yqqfbUjBroNvaRZfyclCxVGJBKz78
+   rFdM5i51BrVwmtg6CeVQRfdY1+L2hTl9hHnwy0cKdRaokogqukiLh8UE3
+   /5ECUJP3rf1ySwfT0k0wJmPjilFyKBgDO/swRqnpGb+gVMw7WQYNTqYA9
+   g==;
+X-CSE-ConnectionGUID: vMJ0LExETbylH1f5UIFzBw==
+X-CSE-MsgGUID: 9lTcGM2ISlWT3Q4eDk11mg==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794898800"; 
+   d="scan'208";a="66974558"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 16 Dec 2026 02:25:17 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Wed, 16 Dec 2026 02:25:07 -0700
+Received: from che-ll-i67131.microchip.com (10.10.85.11) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Wed, 16 Dec 2026 02:25:04 -0700
+From: Manikandan Muralidharan <manikandan.m@microchip.com>
+To: <alexandre.belloni@bootlin.com>, <Frank.Li@nxp.com>,
+	<adrian.hunter@intel.com>, <Jm_Liao@asmedia.com.tw>,
+	<Patrick_Yen@asmedia.com.tw>, <linux-kernel@vger.kernel.org>,
+	<linux-i3c@lists.infradead.org>
+CC: <Guruvendra.Punugupati@amd.com>, <krishnamoorthi.m@amd.com>,
+	<Shyam-sundar.S-k@amd.com>, Manikandan Muralidharan
+	<manikandan.m@microchip.com>
+Subject: [PATCH v2 0/4] i3c: mipi-i3c-hci: derive SAMA7D65 SCL timings from gclk
+Date: Wed, 16 Dec 2026 14:54:51 +0530
+Message-ID: <20261216092455.954446-1-manikandan.m@microchip.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,48 +82,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215224738.191955-1-wafgo01@gmail.com> <20261215224738.191955-4-wafgo01@gmail.com>
-In-Reply-To: <20261215224738.191955-4-wafgo01@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 10:24:19 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnQe=juJ+FBxLTEuPuVuth0wgBqpsqC5tNJ8Vh6Q8Sgkw@mail.gmail.com>
-X-Gm-Features: Aa3M54pdXjQX-BY6Ld89q98B31njCcgv651-70HuYosqd-0OSeuXPrSHiuJ7VoY
-Message-ID: <CAD++jLnQe=juJ+FBxLTEuPuVuth0wgBqpsqC5tNJ8Vh6Q8Sgkw@mail.gmail.com>
-Subject: Re: [PATCH v5 3/3] ARM: dts: broadcom: Add ASUS RT-AX56U
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
-	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Ray Jui <ray.jui@broadcom.com>, 
-	Scott Branden <scott.branden@broadcom.com>, Russell King <linux@armlinux.org.uk>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Tue, Dec 15, 2026 at 11:47=E2=80=AFPM Wadim Mueller <wafgo01@gmail.com> =
-wrote:
+The Microchip SAMA7D65 I3C controller support merged in v7.2 relies on
+two AMD quirks: HCI_QUIRK_OD_PP_TIMING, which programs fixed OD/PP
+timing values tuned for the AMD core clock, and HCI_QUIRK_RESP_BUF_THLD,
+which clears the response buffer threshold once after the PIO init.
 
-> BCM6755, 512 MiB RAM, 256 MiB NAND, CFE bootloader.
->
-> Working: serial, 4 CPUs, watchdog, reboot and NAND (read-only, stock
-> layout). The base MAC address in the CFE NVRAM is described as an NVMEM
-> cell for the Ethernet controller, which will be added together with its
-> binding.
->
-> CFE loads and starts the PMC firmware at 0x4000000, so this memory is
-> reserved.
->
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+This series replaces both:
 
-Looks good!
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+- Patch 1 moves the OD/PP timing register offsets to hci.h so that both
+  vendor quirk files can use them.
 
-Have you looked into extending my patches for the MFD PMC/PMB
-controller to also cover the BCM6755? No hurries but it might be the
-next natural step.
+- Patch 2 converts the match data from a bare quirk mask to a structure
+  holding the quirks and the response buffer threshold, with no
+  functional change.
 
-Yours,
-Linus Walleij
+- Patch 3 adds hci_quirks_mchp.c, which derives the push-pull,
+  open-drain, SDR1..SDR4 extended low count and bus free timings from
+  the gclk rate and the configured I3C/I2C SCL rates. The gclk is the
+  second clock of the existing binding, so the device tree ABI is
+  unchanged.
+
+- Patch 4 sets the response buffer threshold to 0 in the match data of
+  the AMD AMDI5017 and Microchip SAMA7D65 controllers, programs it from
+  __hci_pio_init() and removes HCI_QUIRK_RESP_BUF_THLD. This keeps the
+  register and its cached copy in the PIO code in sync, and drops an
+  absolute register offset that assumes the PIO section starts at 0xC0.
+
+This series targets a pure I3C bus. Support for legacy I2C devices on
+the bus (I2C Fast-mode/Fast-mode Plus timing, I2C_DEV_PRESENT, mixed
+slow bus timing) will follow as a separate series.
+
+Tested on the SAMA7D65 Curiosity board with an LSM6DSV IMU on the I3C
+bus. Patches 2 and 4 also change the AMDI5017 match data and have not
+been tested on AMD hardware.
+
+Changes in v2:
+- Patch 1: add Reviewed-by from Frank Li.
+- New patch 2: convert the match data to a structure.
+- Patch 3 (v1 patch 2): list the EXT_LCNT fields in descending bit
+  order, use min() and clamp() instead of min_t() and clamp_t().
+- Patch 3: program the timings before hci->io->init() so a failure in
+  bus_init() leaves nothing to clean up.
+- Patch 3: derive the bus free time from the bus mode, using the I2C
+  minimum on a mixed bus.
+- Patch 4 (replaces v1 patch 3): set the response buffer threshold from
+  the match data for both AMD and Microchip instead of adding a new
+  Microchip quirk, and remove HCI_QUIRK_RESP_BUF_THLD.
+- Rebased on i3c/next.
+- Link to v1: https://lore.kernel.org/linux-i3c/20261204083449.933526-1-manikandan.m@microchip.com/
+
+Manikandan Muralidharan (4):
+  i3c: mipi-i3c-hci: move shared SCL timing register offsets to hci.h
+  i3c: mipi-i3c-hci: convert match data to a structure
+  i3c: mipi-i3c-hci: add Microchip quirk to derive SCL timings from gclk
+  i3c: mipi-i3c-hci: set the response buffer threshold from match data
+
+ drivers/i3c/master/mipi-i3c-hci/Makefile      |   2 +-
+ drivers/i3c/master/mipi-i3c-hci/core.c        |  78 ++++++---
+ drivers/i3c/master/mipi-i3c-hci/hci.h         |  17 +-
+ drivers/i3c/master/mipi-i3c-hci/hci_quirks.c  |  14 --
+ .../i3c/master/mipi-i3c-hci/hci_quirks_mchp.c | 153 ++++++++++++++++++
+ drivers/i3c/master/mipi-i3c-hci/pio.c         |   2 +-
+ 6 files changed, 227 insertions(+), 39 deletions(-)
+ create mode 100644 drivers/i3c/master/mipi-i3c-hci/hci_quirks_mchp.c
+
+
+base-commit: 7e0cef0dcbe0c561f09e8bbb950617ac36fb7dcb
+-- 
+2.43.0
+
