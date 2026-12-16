@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797436126;
-	b=cSFmBuZcKjL8cv3yRV4hBtEPYLr/EbClFzDyzxs5iXojzlJq7ALwJjA4kw6gpT/LTu6i
-	 KGdUbOq8nfZSaLmwMD9R4lnHGeQ3lur0hA6kQlnn9AXdKuORyuDmVvQXMZNOizZQz+c06
-	 hbqGXs6Xus5dIjNBVbM8C8G3+ijNPlwJhbG3f+CQCKuwSh27lk0xz6HhTtM1D6w7D+3+b
-	 WgHEAWtjtf3n2nqtLjXQZdYIjocHzqVnZ1Up6zfP43AdKs6UPT1t3uDhQ28ybroG9Og9+
-	 RDjeXP/42fWfjohjzBR2LTk2WOJ2wDRl7r/9fcjwgDMNMLzqjHi7GM3HaS5vnKEZe7Q==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797436127;
+	b=pRy6d+iwSt8lHSTUbPIVXV+/FflCrioczOvYfUmMTPd1W0f8pdBAJboIjyMJ4ZpnIUqk
+	 s1vIfhOq2IWyqpJ77lC4bKcrjvmR00vZZ2M2765iZlrPDqW5jadGNBMf5pSLN85wchI3h
+	 MuoMFkvAr6GTtmTOD+YaR6mSxrtP3wp/JvN9Olhrk5o2Y87VcOll8h30u+/9n5MxqFbC7
+	 jAnllZJxqZfErLFtYOBg2yi6TIOr2PILeh6sSBUpU83QKhrmf2z5lg4CRpRTAf1k0uFlA
+	 e6eVagXTea+z4rpg6fUc4dAcRnvQl3GGwoXXcNDAF7QL7An7pjA2TWenLkETVEavDiw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436127;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s1PWFSxi64ZVlJUPypQyOczj4LSwDy7lRwHFzu4NUo8=;
-	b=NmoU1CQWfGlgx91myM7riJp3uYFB1JDNLzho7NYRGss2DOgPQzbfVbhrlrcAIgfHmm6b
-	 YImqVR+mkDoGkaVRRdeqx0U9vXqEC9Gkl/uAxoygG3uOEs/sBM7o2XCP+z7f4Da3JfEvp
-	 Nnb4aIMTBBSe3eifrmx8jttJTrjB1oRvf5GpEsiKpWQ1GmiBLYw9Sthes+wYAmG9ZDwHk
-	 qg1LTIH1hpAy0Hf19mntCjP2KggtqrK8sZJs3vRWDYJs4ZFK8OPs5F9klN4pyiHxWZWYo
-	 s868cT+LaffnV8MGH55oluDwi3e+NALphGqbqgDZVhoqpbZPoYRsW66gIH5uuYj9oEw==
+	bh=jaseaNTJ6ANinPcL0p9zG6W7/sg3BnUrVS21vuxkPZY=;
+	b=YKlTJ2X0VlOhAuWNJvbzknXb8LESazKGKwLXQSqXQtvf9RNrHWG8jGrsLRMtUCltMa5K
+	 f4gc9xFG8yVtWhs52gb5R3wodIrbifRHhWaY40riz9W/Hz/ome7/7fFGK3/730d7Xrs/8
+	 sCxsmlOqeDQNgTvRdpOSk1a6pY8AbFv4hmwpj2ZS5x4j6hLSY5gPLHQNGp7iBJsPOFiMh
+	 rgty2cuEbxrZ1HgdzdRQApb7Zhm/MvoxPIJ0Z9kdq56Qm1Id5/bIKBfuw1+F8E7OIaV8t
+	 rEQQAkHCLiPAieu5LWWzj8ZKxfjejkv6AtXZMETiMzsab/dVmYnwwM+wJF5CKqSEmTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmQKn+3G;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/UhXsHR";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF80606A32F;
-	Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4BE606A697;
+	Wed, 16 Dec 2026 15:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmQKn+3G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/UhXsHR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797436125;
-	b=MkgDy4ilRVvzsgUe6mpvEnayngXck7aYlkLkRnCkkgSxQtUhtG4Mxuj9wRY09jZ7gAcS
-	 C/VagB+aZMX5BBIukRH7QTSPC3Y0T0tLMZO5q6o1+IwgmU4zNhtflp/jmqPz4O19JC7XS
-	 je5Hjw+VHJslh+BvxJ0RiY+mTXB1hpZySDO80Eu6yWnU/nhGf2U5QD9COz/QOB63UydVT
-	 FX6E3xHOxSYkS12rEQ5Zpytw5TjpYKaHQHe6ybxC6+Ww7RwG0T3N/q2vz2J0bpoDuRVSI
-	 HZy+TbgDT6VgLApJoGOAiEVOZX/hsmVK2QmirdEfee3LNhJ9CTXHV8eVcIKzlGo5y3Q==
+	t=1797436127;
+	b=hM9PrgD/prEN5kv1EHdDS4QNt2eBC9N7hl3LCThT2G2iTwdovrtEPlxAYnTnStXzTwcR
+	 N0EwrX56DCuMF0VeH7SGThVJDhikqugTtLYVtREgpfL5qBiGYAwj4xXEtl8uTBMF4vs1b
+	 WhdWmkmgaOH9RqTv4sDtm7L3soRcnWfy6XsAu+rdN756KJzow2O2jnIwGuLKCQZn16IKm
+	 TFHSrLPMdTeFUMFX7KTlyWcSTgPVKMN9Ts5hEeev7get/p+fthZZf2+2MLWC4tpCpg5yz
+	 DECtd1Wy8t/YQZp8UxzSSDpacZnN6cFk+eYA3ahJnwuS2mAKK7aGmUJyiaC2rFeGoFQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797436125;
+	c=relaxed/relaxed; t=1797436127;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s1PWFSxi64ZVlJUPypQyOczj4LSwDy7lRwHFzu4NUo8=;
-	b=rAEbqKtFgop+SEVyoDM8SHG0bojoeEHImw/XnExM/aIBhxJo7TtYJV2FzmdwwvKcbqeo
-	 vw3/CAOiQztstf2C9NLrjB41KVAS01mryyjX0lsBxC6CqWV28Cy0pYScSNYqKEwjKqnDl
-	 Ag8OFhB9HMG+8EyBMc2zqskyrGIRrCCyRp+Bl/AHAu7rtVSL4JpZbSVS1lW0LmbgqBwqW
-	 KETHfC/OyCSeyO2jPTz1EbOQdBfweESeLOFrtflAOPTb/a/JUmaT/5AGANrHuL1aHE8Wm
-	 ZAM+BfP1NezYceQnQ2JLfpK+fNYedvlsknlpiW4d/cZyV3+xH3wUH3Pjh+5t1XEIZmA==
+	bh=jaseaNTJ6ANinPcL0p9zG6W7/sg3BnUrVS21vuxkPZY=;
+	b=2tHjeCHIY43SJTN47eEv1ERAIisgkboQGp7VT8WL5TBYPFJ3YJGH1Rqs9Bq6sULne/xq
+	 /fwSCh4el7Thz1Rc8w3/uitIjUwcldZTEEP3XkDj/7+PHZAJOpUP+Tru2lBidKAuk11K/
+	 GwgOrcUNdNAXNoM64+XZhX8uIaFhVdkKGzcLM/kXMMB87YJImMtfqpEXwt/UJU4Srng2p
+	 r3DOrjXOvn5NmavfhqHlZQSkcPfJN1AoUR9Iq+frg46lfk+TyBEnMtMc8RO5NQcpObOG0
+	 kKzaaK58wIcxzgrWzGGG32wS//MJEmkCWHZRC9So3tQZpsOElvlXxj2YGi0A+UTejFw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2BADE1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id CB9861F01572;
 	Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436125;
-	bh=s1PWFSxi64ZVlJUPypQyOczj4LSwDy7lRwHFzu4NUo8=;
+	s=k20260515; t=1797436127;
+	bh=jaseaNTJ6ANinPcL0p9zG6W7/sg3BnUrVS21vuxkPZY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mmQKn+3GFd+FVyyAV3UhOfD2A9/XECAFtDCIhKSVm/muD7vpQDE35DUdpLGQ3ct+i
-	 AuVP+MpYcp52v0gCmBFlQ96yJ7nMi/P77leqFGcnXAor3fKQRgxTk3c6MTnt2dRTbO
-	 6XfNE9yykBWoHpA+Qhx/ldR3LQksqcQM2qVsWUk637Ed4RV7WaSCxy+kCCC+GBXYor
-	 Ckkdryam470jWyCpIzV/2kzzXeEQO/n9RZTCtfJOFNajT+xpsBuwDqkXMhViTuAsBj
-	 ZdjoOoo+RXQPe8vPohQ/sR2k9jasDxFCudxU1nVy6zbJ2izVBaJbQR7w+APtvNFNaX
-	 EnegrKpyox3Zg==
+	b=L/UhXsHRS0onmqWkA2JjMdhr+vzeSs5W0pO82L1AVnbpPriaQOtAByAM7rJgxm2xL
+	 FYNFBdhzKJV6uhxe098PxxQmx1Q0HTA3wxpa6Kfs/Rve+ik8MoT5r0JdnDDO7o6WsW
+	 VSwyrfKW4a/m2r/pPv2JQfPL+GC9CwtZJleRAbMlpm6CngvQYP5Viy5NN8G1vlmWNA
+	 DYmaSn2ugRsv2RqkNefii/P0CqRWBQ+S3OjdZNK0EIHA+8kkf0a/ilj/yJ22LtS0Uj
+	 Xu2Y/ERWtlH32w/wiKsuMxNrSLY7hpCxu2MippEoWUwDCITgSg7UdftfzitoStR5S9
+	 9W9aEQjS5yrsg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ABC535479D;
-	Wed, 16 Dec 2026 15:48:44 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 555EA547AF;
+	Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
 From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
-Date: Wed, 16 Dec 2026 21:18:41 +0530
-Subject: [PATCH v5 1/5] dt-bindings: display: msm: Document Adreno 620 and
- its GMU
+Date: Wed, 16 Dec 2026 21:18:44 +0530
+Subject: [PATCH v5 4/5] drm/msm/a6xx: Factor out the common BCM list
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-adreno-a620-v5-1-7c05c2aee974@brar.si>
+Message-Id: <20261216-adreno-a620-v5-4-7c05c2aee974@brar.si>
 References: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
 In-Reply-To: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -100,15 +99,13 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Akhil P Oommen <akhilpo@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Ishu Brar <patches@brar.si>
+ linux-kernel@vger.kernel.org, Ishu Brar <patches@brar.si>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436122; l=1953;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436122; l=1585;
  i=patches@brar.si; h=from:subject:message-id;
- bh=XI6yjlfqPjGc6ykYyilElB9LnjzstvF93J4xCuerDU8=;
- b=aLxoALEvqI43lXGoAc4+xWIi/Pja5R2QMlnD4hVlM8ccWAw3KpkOkXKK90JMEqja4N4HtlWv7
- GF9BiVf3mWeCO/Gd0F3p0FTaI5zE6Tp9JEcT9+Z2mNfsWwHk8YnNcH4
+ bh=7NYkTo5tvhHXoD0UnVspE85UYUR9We2YyU7qItPWS4w=;
+ b=bJrRnCh+giIan9z5BmTBnBGCHy7SUJBRFRar07aICsHJ5KrGFvZTFo5zRJR3oHiA4oWmlgrj4
+ D4f4DFar+WKDPAhP7Fytjdftr/dwjK3hs5ibbYjdVJICxy1cqr+wQHZ
 X-Developer-Key: i=patches@brar.si; a=ed25519;
  pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
 X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
@@ -119,52 +116,58 @@ Content-Transfer-Encoding: 7bit
 
 From: Ishu Brar <patches@brar.si>
 
-Add the Adreno 620 found in the Qualcomm SM7250 and its GMU. The GMU
-has the same registers, clocks, interrupts and power domains as the
-650.2 one. As on the other A6xx parts, the GPU clocks are defined in
-the GMU node, so the GPU node has none. Both the 620.0 and the 620.1
-(v2 silicon) GPU revisions are documented.
+The A623 entry carries a list of the Bus Clock Managers it votes for
+(SH0, MC0 and ACV) which is the same for other A6xx GPUs. Move it to a
+shared array so that more entries can refer to it instead of repeating
+it.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+No functional change.
+
 Signed-off-by: Ishu Brar <patches@brar.si>
 ---
- Documentation/devicetree/bindings/display/msm/gmu.yaml | 2 ++
- Documentation/devicetree/bindings/display/msm/gpu.yaml | 2 ++
- 2 files changed, 4 insertions(+)
+ drivers/gpu/drm/msm/adreno/a6xx_catalog.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/msm/gmu.yaml b/Documentation/devicetree/bindings/display/msm/gmu.yaml
-index 8e040e654876..6eb07b67f8c2 100644
---- a/Documentation/devicetree/bindings/display/msm/gmu.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/gmu.yaml
-@@ -217,6 +217,7 @@ allOf:
-         compatible:
-           contains:
-             enum:
-+              - qcom,adreno-gmu-620.0
-               - qcom,adreno-gmu-650.2
-     then:
-       properties:
-@@ -238,6 +239,7 @@ allOf:
-         compatible:
-           contains:
-             enum:
-+              - qcom,adreno-gmu-620.0
-               - qcom,adreno-gmu-640.1
-               - qcom,adreno-gmu-650.2
-     then:
-diff --git a/Documentation/devicetree/bindings/display/msm/gpu.yaml b/Documentation/devicetree/bindings/display/msm/gpu.yaml
-index 3c90a09febe7..125b75537d5b 100644
---- a/Documentation/devicetree/bindings/display/msm/gpu.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/gpu.yaml
-@@ -435,6 +435,8 @@ allOf:
-               - qcom,adreno-615.0
-               - qcom,adreno-618.0
-               - qcom,adreno-619.0
-+              - qcom,adreno-620.0
-+              - qcom,adreno-620.1
-               - qcom,adreno-621.0
-               - qcom,adreno-623.0
-               - qcom,adreno-630.2
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+index 04a9e4ca408b..62b4a55f05b3 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+@@ -737,6 +737,17 @@ static const struct adreno_reglist a702_hwcg[] = {
+ 	{}
+ };
+ 
++static const struct a6xx_bcm a6xx_bcms[] = {
++	{ .name = "SH0", .buswidth = 16 },
++	{ .name = "MC0", .buswidth = 4 },
++	{
++		.name = "ACV",
++		.fixed = true,
++		.perfmode = BIT(3),
++	},
++	{ /* sentinel */ },
++};
++
+ static const struct adreno_info a6xx_gpus[] = {
+ 	{
+ 		.chip_ids = ADRENO_CHIP_IDS(0x06010000),
+@@ -986,16 +997,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 			.gbif_cx = a640_gbif,
+ 			.gmu_cgc_mode = 0x00020200,
+ 			.prim_fifo_threshold = 0x00010000,
+-			.bcms = (const struct a6xx_bcm[]) {
+-				{ .name = "SH0", .buswidth = 16 },
+-				{ .name = "MC0", .buswidth = 4 },
+-				{
+-					.name = "ACV",
+-					.fixed = true,
+-					.perfmode = BIT(3),
+-				},
+-				{ /* sentinel */ },
+-			},
++			.bcms = a6xx_bcms,
+ 		},
+ 		.speedbins = ADRENO_SPEEDBINS(
+ 			{ 0,   0 },
 
 -- 
 2.56.1
