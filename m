@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429238;
-	b=cp2zLhnSnaE0BV+QZOy4Qm+6og/2uVVvrgxF7te6i3jN8yShna6FQCzsLtEtCjo7HMjD
-	 uxjTjJXHisAbLGdXzj/Z9/ab0JmU9d9d579VLO+w7pM8NUgzpLs2wK3tSccmwJFh4EqC2
-	 jagqc3RSK4GDMOXC+wD8tRtpPXrMYEyLtLNyP53sDVzsx28xmihc0IpN41in+GEazMdN4
-	 a1Aa1MENJW28ur1B0lOAUlStDOy7tOr8d/Rm8EFwTAHTBfCQ7EQ3OsE8Rr5wb5LC4GY/f
-	 /sVm/Bg45ms3A/hwWwrLYgEyO7nmK91PHe24qT7giG2GoTMEgpI971w39jvgsYepRIg==
+	t=1797429278;
+	b=oPEuL1aCrBl7LQ6N1rn1e/NvxIifD1Z+8NvduWygrvDGXT3DL9AA6uDR5f7qrlP5w5mN
+	 GMZTPK+ZjKYd0u2POe41lEMPSMXJIlO/iEn3Mruedp7L/0X+xVtWPR/FGpaPZdU3oyrFO
+	 N0J0cnL1uekHOpjP24H7GNlPpEMLi9A7RflF9V3jdt2H/LFC9/T8Qsa6vQIBtkBzGJSMe
+	 HhS8/WAazKFIKCZmjSEOyNoXLGdX77z9vye0WbigpNRAk5LGK7o+F1D+36e3BsdPP6g59
+	 OPj8S6NrfUU0R1BFunB8JIKshwzWPgVqz0NMQQbNpTt8OTT1G+BEykJLcsQVgD3BTjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429238;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=zvAH0sLB8fRediYzcMbJk6/EGIe6eb57bmbjftLw0Fs=;
-	b=OdOxUgtT7EDWoqOBghPyyv7Aer3YNvvzpZGQLGy5Pp07R42Qqd70ngCzQnDQtiySWGDm
-	 MZ9kzKtxy/aB7cjQrTUNk/YuhpRNUlheMq0+eWQA+2IzYtt8OlnC8elZtcsYkzPruEJBa
-	 hH/bhMGGdRP9Pt1FACWCaLGAqbm0zmRWSbhUsVy+ovplLZ5WoojEcDMow7o/arNr2mL6r
-	 lqP1sCueUkg2QU41gKIS1KC+7Qb3wphJTQ7k8c5yMEb7SyBYluMXmgvSptOX3+KefrOcS
-	 qVG9fXt1R3kjdSM9QebGZFY6F+UnqpfDN7HFDiWhEyD4Xd2TUCp1I0M/r/rMfR321VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429278;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9LiowJYF4/tIsMpf5h3g957rxIoL0BtGrXtMnTm5X90=;
+	b=B4mf8az+agSsEhJOCY9sh3rfD+N1ynJr8bQ8lQVNJzNXtPEaUBZs9zBgJ4oimzDYEFTL
+	 pd0mRfE2wEHW/Tigdmm9fbkgOSJRwOBjHQutP2b37HviRi8PxVgpGmd2biiYy9zuH2i8N
+	 9azgxVoz3vuRWQIbdzHOGhMf08IutyLqt1WRRetpWwyHDT2iKGyi7fMZ7lTx9Y+WsCoAb
+	 /ZpgdTWSudff0INPYUsUp8Z8IOhJevecIkqWCHkVFeix1vE3I0+J5TBuU9NvUnbZwA8bP
+	 x3y7DdNAD7zw1zKSIuPSk0CJU4+kFKqex/hv6fHgTCGW2Wtb3nrTQkhJLpY+G5A9B7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbbvyrM4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=apjvxxa7ezaqrdovlitdynzwfa.protonmail2 header.b=ATSSdsg8;
+	arc=none smtp.remote-ip=79.135.106.99
+Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A112606A33C;
-	Wed, 16 Dec 2026 13:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4EB606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4EB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbbvyrM4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C3E71F0157E;
-	Wed, 16 Dec 2026 13:53:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429237;
-	bh=zvAH0sLB8fRediYzcMbJk6/EGIe6eb57bmbjftLw0Fs=;
-	h=Date:From:To:Cc:Subject;
-	b=lbbvyrM4J06NgGUoXF5TmYqk2ZngXE998GZGqIyRb3SkVSzw2932LOZ2g9Tq5tXY8
-	 KvKt4i0SPwkII1v1y+HKpx+FE0t20lrNwTXJUlabzmxEKvGXwLrru8cR0aVJemHn62
-	 Az7rWvq45ljyLm8GbzHsQ8POpISJYEeYyQtP8eXnsjPgP5GDOJHWRZYQHNiBsGoXC9
-	 CsOTKkILlQVKtn2OldWfReotD5fzUMu4XHWyEqrUghICld8+Fjt4pyIh8O5x98ZH8I
-	 QUUPojBG5CprH6lrx4Tpjr00sQT0rESDwBqKLPEjVHN0TDsmzdsrkj47PM3w9WPTWn
-	 O9neSRCMdBeZg==
-Date: Wed, 16 Dec 2026 13:53:54 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Peter LaDow <pladow@gmail.com>
-Subject: linux-next: manual merge of the leds-lj tree with the origin tree
-Message-ID: <ayKX8ldRHxUC6uCL@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=apjvxxa7ezaqrdovlitdynzwfa.protonmail2 header.b=ATSSdsg8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=apjvxxa7ezaqrdovlitdynzwfa.protonmail2; t=1797429275;
+	x=1797688475; bh=9LiowJYF4/tIsMpf5h3g957rxIoL0BtGrXtMnTm5X90=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ATSSdsg8Wj2qJKj4rBokbiTePrO/WI04BO/D9nC8k5KzXtHMNj9lYXk22HoxhNWCh
+	 Fs0CSen4HlP3Ak6K6fXctBBwA0OD1hw7WJjTumC3ZcMxfQv6buq1Om/MVAU/vDgpSs
+	 CBa7a/TuGeLBFQOHvz5zpdeOptEjOmUJ4PSluXobJltYM8+hsU+rt/CsOWKgUFzLUP
+	 6UAchy7ma5RfG8U1iJnus8e/pEYXPSglmRa6qyAueyoC1o7hpM9Z196Kk1Yc8e7qI5
+	 eIpJ46AKf13dXv3g8rDGlMsaP5965XKQkk2cB1FneKLgqpst0ZalHdXKm8OuylxtjR
+	 qgAfAC1029yIA==
+Date: Wed, 16 Dec 2026 13:54:25 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>
+From: Minwoo Choi <binast.c@proton.me>
+Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: [PATCH] ASoC: mediatek: mt8195: Release legacy codec node references
+Message-ID: <do51ynm5yYBKv4mcvTDlUX5I--tlxWLc2YU_y7i8VharMpCjqYl1Y6YzXWp-Xlo-vhMxnQYTL3DePkJsOTbCxDvQmPW9Mai5Gfs6nLX-0q4=@proton.me>
+Feedback-ID: 240701770:user:proton
+X-Pm-Message-ID: 30f6bcf04dffbae6794f8723da7851db41934f75
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,115 +61,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="1Yf+BJJ6+ThfpFxh"
-Content-Disposition: inline
-
-
---1Yf+BJJ6+ThfpFxh
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+The legacy MT8195 sound card probe obtains codec, DP, and HDMI OF nodes
+but never drops their references. Keep the references while the DAI
+links can be used for a deferred card bind, then release them after
+the device-managed card is unregistered.
 
-Today's linux-next merge of the leds-lj tree got a conflict in:
+Register one device-managed cleanup action for the three nodes. This
+also releases them if card registration fails.
 
-  drivers/leds/rgb/leds-lp5860-spi.c
+An x86_64 QEMU KUnit test ran the legacy probe with synthetic nodes.
+Each node's put count changed from zero to one at devres cleanup.
 
-between commit:
+OpenAI Codex assisted with source analysis, code and commit-message
+drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
-oc_obj() family")
+Fixes: 6718e1ed93cc ("ASoC: mediatek: mt8195: Migrate to mtk_soundcard_comm=
+on_probe")
 
-=66rom the origin tree and commit:
+Signed-off-by: Minwoo Choi <binast.c@proton.me>
+---
+ sound/soc/mediatek/mt8195/mt8195-mt6359.c | 26 ++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-  2c8f1b0db01f8 ("leds: rgb: lp5860: Consolidate common probe setup in lp58=
-60_device_init()")
+diff --git a/sound/soc/mediatek/mt8195/mt8195-mt6359.c b/sound/soc/mediatek=
+/mt8195/mt8195-mt6359.c
+index 0040787df22fd98894c5e4f1ecddfd291ddcb1a1..90ed77a95b8d411ecdbf60aa765=
+b2dda8e1bbc6d 100644
+--- a/sound/soc/mediatek/mt8195/mt8195-mt6359.c
++++ b/sound/soc/mediatek/mt8195/mt8195-mt6359.c
+@@ -1272,16 +1272,36 @@ static int mt8195_dai_link_fixup(struct snd_soc_pcm=
+_runtime *rtd,
+ =09return ret;
+ }
+=20
++struct mt8195_legacy_node_refs {
++=09struct device_node *codec;
++=09struct device_node *dp;
++=09struct device_node *hdmi;
++};
++
++static void mt8195_legacy_put_nodes(void *data)
++{
++=09struct mt8195_legacy_node_refs *refs =3D data;
++
++=09of_node_put(refs->codec);
++=09of_node_put(refs->dp);
++=09of_node_put(refs->hdmi);
++}
++
+ static int mt8195_mt6359_legacy_probe(struct mtk_soc_card_data *soc_card_d=
+ata)
+ {
+ =09struct mtk_platform_card_data *card_data =3D soc_card_data->card_data;
+ =09struct snd_soc_card *card =3D card_data->card;
++=09struct mt8195_legacy_node_refs *refs;
+ =09struct device_node *codec_node, *dp_node, *hdmi_node;
+ =09struct snd_soc_dai_link *dai_link;
+ =09struct device *dev =3D card->dev;
+ =09bool is5682s, init6359 =3D false;
+ =09int i;
+=20
++=09refs =3D devm_kzalloc(dev, sizeof(*refs), GFP_KERNEL);
++=09if (!refs)
++=09=09return -ENOMEM;
++
+ =09if (strstr(card->name, "_5682s")) {
+ =09=09codec_node =3D of_find_compatible_node(NULL, NULL, "realtek,rt5682s"=
+);
+ =09=09is5682s =3D true;
+@@ -1369,7 +1389,11 @@ static int mt8195_mt6359_legacy_probe(struct mtk_soc=
+_card_data *soc_card_data)
+ =09=09}
+ =09}
+=20
+-=09return 0;
++=09refs->codec =3D codec_node;
++=09refs->dp =3D dp_node;
++=09refs->hdmi =3D hdmi_node;
++
++=09return devm_add_action_or_reset(dev, mt8195_legacy_put_nodes, refs);
+ }
+=20
+ static int mt8195_mt6359_soc_card_probe(struct mtk_soc_card_data *soc_card=
+_data, bool legacy)
 
-=66rom the leds-lj tree.
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+--=20
+2.54.0 (Apple Git-157)
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
 
-diff --combined drivers/leds/rgb/leds-lp5860-spi.c
-index f035f876e4d33,1d9657da79584..0000000000000
---- a/drivers/leds/rgb/leds-lp5860-spi.c
-+++ b/drivers/leds/rgb/leds-lp5860-spi.c
-@@@ -7,9 -7,7 +7,7 @@@
- =20
-  #include <linux/init.h>
-  #include <linux/module.h>
-- #include <linux/mutex.h>
-  #include <linux/of.h>
-- #include <linux/platform_device.h>
-  #include <linux/regmap.h>
-  #include <linux/spi/spi.h>
- =20
-@@@ -36,39 -34,14 +34,14 @@@ static const struct regmap_config lp586
-  static int lp5860_probe(struct spi_device *spi)
-  {
-  	struct device *dev =3D &spi->dev;
-- 	struct lp5860 *lp5860;
-- 	unsigned int multi_leds;
-- 	int ret;
-+ 	struct regmap *regmap;
- =20
-- 	multi_leds =3D device_get_child_node_count(dev);
-- 	if (!multi_leds) {
-- 		dev_err(dev, "LEDs are not defined in Device Tree!");
-- 		return -ENODEV;
-- 	}
-+ 	regmap =3D devm_regmap_init_spi(spi, &lp5860_regmap_config);
-+ 	if (IS_ERR(regmap))
-+ 		return dev_err_probe(dev, PTR_ERR(regmap),
-+ 				     "Failed to initialize regmap.\n");
- =20
-- 	if (multi_leds > LP5860_MAX_LED) {
-- 		dev_err(dev, "Too many LEDs specified.\n");
-- 		return -EINVAL;
-- 	}
--=20
-- 	lp5860 =3D devm_kzalloc_flex(dev, *lp5860, leds, multi_leds);
-- 	if (!lp5860)
-- 		return -ENOMEM;
--=20
-- 	lp5860->regmap =3D devm_regmap_init_spi(spi, &lp5860_regmap_config);
-- 	if (IS_ERR(lp5860->regmap))
-- 		return dev_err_probe(&spi->dev, PTR_ERR(lp5860->regmap),
-- 				     "Failed to initialise Regmap.\n");
--=20
-- 	lp5860->dev =3D dev;
--=20
-- 	ret =3D devm_mutex_init(dev, &lp5860->lock);
-- 	if (ret)
-- 		return ret;
--=20
-- 	spi_set_drvdata(spi, lp5860);
--=20
-- 	return lp5860_device_init(dev);
-+ 	return lp5860_device_init(dev, regmap);
-  }
- =20
-  static void lp5860_remove(struct spi_device *spi)
-
---1Yf+BJJ6+ThfpFxh
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsil/EACgkQJNaLcl1U
-h9BLFgf/Y3ld6s9lce3PNKOOvvnaov9XFBSBaL3CUanf4bP/hL9HFUuoCd6F8D0M
-nJwpLAcVDzdtVsC/qLE7sp6w9XH5Iok6byHe44jND+eBtEb+kxns1t8ebuD+DqY1
-2mbi3pWsoWVHsGj6sCzd8IjN2YFmJB/iJniceoYGMgVMsBgifnJxakJt4W5mO3ih
-3LJd2lJvn3xxeSOjnSUXWRxu5+rA3bcCMX/tTV2iGIeCbBXaTWA8RQRHVFmfLJHr
-u+rZcc01J1q+iE/gDlR5TVG2KM/ko1co1YATu5G+VP712wXhs8vLtPj7kXsA1Jxw
-1fDK9PTaiHmAZe24eBIdPG3ae1mR6g==
-=+JdZ
------END PGP SIGNATURE-----
-
---1Yf+BJJ6+ThfpFxh--
