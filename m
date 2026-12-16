@@ -1,112 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424737;
-	b=0XPpNWNLdAYk1PxTI0K/9TyCOzfY/H5+s5I47cjANR/I5fX19xoC59GNuAHNfZqq3nQz
-	 XMDuUWXVafhBo3/oocSCC1TMmOppkct8NGSAgtDJ2JkYHKK49dX+yo4CCDonuD8i+s4/N
-	 JPZxQ7hu3Ro2ITrwqPP20xiqyhqOXzR6BjLuJXHy3heg8HYAxdFb8C900SQ+wCWt3Kfv2
-	 si8KyYRByCSHxT7JQt70q33TzgnSdxJJrBLsK8G789QnKwnPNBiEAIQJjMSjhcZaAMbLJ
-	 AZMM8L7PY1NGm+jZMlbbzrh902JnvujFadP8K2p7B1+G+7TszsP0Xq8YQummsvRHu2w==
+	t=1797424871;
+	b=232oFb9sle4rwDvWVM0imGW3IjqAE1HcPbQheHfCq8xWVPxBjIhaTndhdJ/gtnCADu8l
+	 hgu/JwCUwiN7mNgjwzYZ54UyjyS2L/+RLAgB0ZexhlcN56qpO12Cm+hwSMOvUU2Js5AZH
+	 F7qaQEZAGW/gyLJi7RD22JLrVvXyC7bTJ85ytHmh7leV/yTR+eY+TsoOBhIVB+dk6RxT/
+	 972Pa+LVaI/F0UCgKPJMG2uvmcOTBvzU2RFx9FRkfXHhYdFGoI8gvIlx+m/cX1tW0ocTK
+	 oXPTlYQH7T8TfyFANFIpR8G3qn7t8+kufYYWXoqfDFHUUDUN92SpppgDM1SBJnsATmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424737;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424871;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=7wb+Ho5G7DksE4+EEiKBTETSLEgrTr+Y3uaktlfbYsM=;
-	b=sz1/K/UEP9sA1/gWpqr+xNmXeUN9QZHyU7VCmBnCj32pD9SqaN4tRvOG7CHCTNIkCaBy
-	 2hlR/jrdfhcLoD84xg1oz1nfTVxkaNWRPsxvBGfze799hID/Z8yxgRO3jR8JfZFQLUftY
-	 DKuTjx+uS943KTuHmS210Qgqprait/EpWJFQoLKqoFFQvd7BaTIj1S+Y1bzEOaIpTUd5w
-	 AF27DqsEhIBpTqwVfnGVvHSXtOdAkEGsq7x528FfjCcX+6bSxmNCkjiPGvUGKXnncLPSF
-	 Z8MYfnPWw3sFdfviNpmt7mJqNxSAzVKzM1y2leOKoULhKl8EEm2bN7ahRjjHeM5GLgg==
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=zfF2JOU8oBu3bHX/QalDndA3HLObETjLezE5tf7RM+o=;
+	b=d4B0ew2b4q3Rk9Xd4tAWuuI0FVBZcd60hf1J9VaZ4Q1P35su0KuOoBSIrsP2VvKGFiaH
+	 3opWQTEwpqwhMalLlOiV6I/kK5tFHWQ8IF2cZXqXYGFDFILEzOEsolvZArJuN58+oetSe
+	 vA66qhMrTP+4O7b2/RMo6jBFtIbRFvSbeR2UO509xg3+9m3MN6qrPPDj0Jwsbj1HIcqhu
+	 Of0arSssuAYcyJhvP4Ib3t0ZjJ9qQD4RgAt+Nr5CTSVZ+bT7Uxf0K3f/mKQNGc/ItBxNx
+	 Al58srPamXi/mibukQ9TIp6XtVmjlM0J1JYM5JbUvS9Awrj2fZv9bfjHmpNQbgoGCqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ktsHLO6E;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9ngSAn9;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b="ohf/27dR";
+	arc=none smtp.remote-ip=57.103.66.33
+Received: from outbound.pv.icloud.com (pv-2003k-snip4-11.eps.apple.com [57.103.66.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4076606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:38:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4076606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2BC606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2BC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ktsHLO6E;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9ngSAn9
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbgng900168
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:38:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	7wb+Ho5G7DksE4+EEiKBTETSLEgrTr+Y3uaktlfbYsM=; b=ktsHLO6EM6wqP2te
-	q6vwGEtMtiIZjb6mjwsn0UZG9V4TZP4EAV0418tsjSRYRcW2j3BZbO1gluThEjvJ
-	eLx818OdBf4JQnlbVc5l9i5MTyn8najf+18q7sVSpSNPRFqgwfrn5lsyNUkNzsgy
-	xRGc6NeDYLqCyBaTm+7z/HPtAB12j/AnA/9h7kj5fR0id6VWrEhftvk1iwO5SIBj
-	NU1YGX5Hg1id38yv2W8mcJsoqnPV70s9/PdvMszWyiBEseH8jp/0ELNbbPNmOTkt
-	xkvFrDxdNY2rD7tehQHpKviSkgOevdIvkZpK+yC9nFRFU4uwMZyyLMvLCuRJRZVh
-	UGvIaQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkmw1su6g-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:38:52 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55ece5baa1eso2720721cf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:38:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797424731; x=1798029531; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7wb+Ho5G7DksE4+EEiKBTETSLEgrTr+Y3uaktlfbYsM=;
-        b=h9ngSAn9w8W7sJDrjzDXIzjlO769YzhYQuUDbxKtM3Zmwt1utgG4K2VfdkOCQhmXSx
-         ZuD1HFwArifeM1wCZH8PdZoo1BUbRrvTm+71b8Ge6h0/Vk+0xyRMlGJ6q8vMr/Uaig7+
-         WrhYUCkeVCFufpHR6ZWHUZBU8KJZmhkkpxUssGjWBzcF9OshY6klF7VigwHhUqeAfNoh
-         BxWD2p7AScAjjg2J0ARhYbr+5zRxpJWPLxupNdaF+t5UkSrDJWuv3VbFR2vHfvQktwrF
-         CS9OPqqq9Q6a/mEB4Dnn+xaI3BtW+YPtkmkIKwABaUyfT6i0eKCjKS+TZ6Z7rVkkfJgU
-         vmVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797424731; x=1798029531;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7wb+Ho5G7DksE4+EEiKBTETSLEgrTr+Y3uaktlfbYsM=;
-        b=MJjcVZVy64oPFyXhfLeC0IUECjnqPPgeSmPQ2E74guJuDU1adrIwL4lpYAtw24VXX0
-         oTbGAUfqY+JTBvfNN6ziWI9FqGEZlpS5MPqfvB//KzvSQIA0jUyoMb9BLTPRG/2pFO4b
-         vsg+tIPhGHP1QD38ISvuV2I2uKJLiz0U1yvN8r4mRjEGj2spwCFk+Ao8gThIgWEr48jN
-         C2JIXZUXVP3+iYjqZOv/NZ+9mczTDCOjnVEvgvyMkv6b7+vRRIkEdMPHdz8M/tRb3squ
-         EKmcISXndcSywA7JQ2FomHysPTBkQUyCj8p0A7ERJMnxNe5k6WL1e8fPBJbFEcKaQuXY
-         JIjQ==
-X-Forwarded-Encrypted: i=1; AL+hErFx5mJvSYJ9gUPl9CvO2kVZDvOk8bo4fjGeffrftnXlCPmkj/FJza1m0Q93NczvwUvCC541ZYLEjRsUshc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEilmLxINQwBtBHjCgNfKtc/4o9VvjEbBQEJIhQHV3SJo+EoUyI
-	iZNuDQEiKotqIOijFhf19wJ0ViaqzFoWPO88vQtFR5n7gi6bsdgmMKqMFWYkgyfbjbcjmqboWoa
-	F/G6vQ4meqA94YmNxPUJ9H6Jhs8RuLXjX9MwqKYF7KCXyGNKvII45iws3MFKiEnmxotQ=
-X-Gm-Gg: AZFdTZcrurh0vAGWZH73z5/JXRLuJgfzx35wMgSpacl7c4nxrG6Yr3hcWNH2bNjc3DX
-	3IZrrvk470vvf9437iQL2ObTFws4qyVCzt1SzF34K2Ks57iHyV4WqfK9ZH3GOdkE6TyBG/JSW47
-	gm6mALasMOD0AK8ctyukalKrlc6MHn5md9PnTDD0iIpvOgWrjQBAVdOjF0O2UGk2p2Nvt7YvqES
-	Glufy0hBvDfn1p7J5gpIkZZSMuYPt0KKbLWIk3dXWcK01g3O6JWBNt2ZPWnX0zhoS8tP/4WI1uR
-	nyYdqtZgbd9GNQ1R8W/CNzWH0wU0g8x2OGo2Qc+0LlVoqM6/A49JGcidKvpg+wOGfzGJnGTGi/j
-	vMGXq8ARXWnd7Sofot5fMlPwShf7pq1nYN2wEnhCnzOuZ9NcD6v5X3P1L76ei2DXnBkgAVuWfsb
-	sy6hSPBw==
-X-Received: by 2002:a05:622a:8c6:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-5603de02fa0mr57802501cf.5.1797424730951;
-        Wed, 16 Dec 2026 04:38:50 -0800 (PST)
-X-Received: by 2002:a05:622a:8c6:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-5603de02fa0mr57801811cf.5.1797424730226;
-        Wed, 16 Dec 2026 04:38:50 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8036260f5sm1835443a12.2.2026.12.16.04.38.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 04:38:49 -0800 (PST)
-Message-ID: <65efeea7-be7d-40a7-aa85-cb7293aad1f5@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 13:38:45 +0100
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ohf/27dR
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPS id 9402418045C9;
+	Wed, 16 Dec 2026 12:41:07 +0000 (UTC)
+X-ICL-RepId: 01a27ede-e8c5-7d78-a2ed-ed16b001de00
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797424870; x=1828960870; bh=zfF2JOU8oBu3bHX/QalDndA3HLObETjLezE5tf7RM+o=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ohf/27dRQy3Op/c9u7zYCAbJUdjt684F4fZToJ6YYI56Fnjss6EvZeOczqoQWuTOdFC1i9uSb0pPHJ0h7dU0CoQ1IJU3HHNNc23xG0O4KtUjXp2P1YWhGFX9lFEcBNPm4ghz9nQOnAlME+34kFZ652T2pdAn2qdww3YNGEDYWnhzCuFR1FYaeaaWI8J3RGXqnPojMlM1Q3ucFMF07kxVzr3AJSPk85+NWy5Q2Pq7QdhTg//nwOQFB1CnREUeKT6RQ43mBqw62z6SxHXmFFaEEJR4BmFTR+W+VJby1ICPymblS+Ik8gcMwjzEg17vLfTMHraWQDOeINWxNTE5YHYszA==
+Received: from fedora (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPSA id C610A1805096;
+	Wed, 16 Dec 2026 12:41:03 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: Joanne Koong <joannelkoong@gmail.com>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: miklos@szeredi.hu,
+	fuse-devel@lists.linux.dev,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and close in setattr
+Date: Wed, 16 Dec 2026 20:40:51 +0800
+Message-ID: <20261216124051.507342-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org>
+References: <20261201100323.2958149-1-kurath0307@icloud.com> <20261201101031.2981145-1-kurath0307@icloud.com> <CAJnrk1YRibb0Rkyej=-2v4Cop+pp+C+mrKJZd+WTvUdzztKEAQ@mail.gmail.com> <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,65 +66,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] platform: arm64: Add a driver for the EC of the ASUS
- Zenbook A14 UX3407QA
-To: Alexandru Serdeliuc <serdeliuk@yahoo.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-References: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
- <20261216-b4-asus-hamoa-ec-v1-2-54a0ac6944de@yahoo.com>
- <f13ada18-ddbb-4135-8dab-b1653004a7ba@oss.qualcomm.com>
- <e6e83126-47cd-4884-ab88-e5ded4c72d1d@yahoo.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <e6e83126-47cd-4884-ab88-e5ded4c72d1d@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX8I8eBxzCi9wD
- T5LUHteJ4XhGgvN6RfKImKOlRGoV3Gtg0vT0jFieliOHS3+dSJtvkM/yqlOB6j4R/YvD0wgova1
- +zEGDRpcigsGWXRKUJbFDb2LzrmSkFdzAiSR1XXzNGcWLmIKZ3ba0LphiMTBM91UKHSAh/bL5cP
- X2+LjObWZvrKMA74YDGPeLwrh9ZcjXYzGFmL+f2BMc/F/kiQiZB8FgmVzuWcE2ZAGmye4Gwwtge
- 4hw+3wPqQx+Dkqqpb4YJoXatJAr9uBcTPswsHL4tRtjNKHnTLKEnkiC9Ah3ttblS0tXl+YRzx4g
- b4XWkKi0FkODSSMzi8XZnkuOIWuz5wNqEJu1VIGXyEll081haWOOZrFQx8puCJyAmC9GiQbNSNM
- vYOvEeZiutI6byFNIQGfEUz+RS8MBc5jqf7CxZzqjnOJV6aVWXKPONeh5SYtHjV57KJrZuA78Ly
- y1rHBrpLxNi6gwCLdpg==
-X-Proofpoint-ORIG-GUID: 0AMPv_yM-Sz4rMFk_VVeQ-8wyLlyzZ5B
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX0HK8RpEiJHrh
- BXEmRAcfnIM4fz3nEKnImcKCcTd5v9oMCBPVV8fVhu8z9pdan8nOwdZIbo4awuSF05aMCaVYV2+
- zGvusp0Pb621uffBhNn3omuK9WJee38=
-X-Proofpoint-GUID: 0AMPv_yM-Sz4rMFk_VVeQ-8wyLlyzZ5B
-X-Authority-Analysis: v=2.4 cv=LpcHWXdc c=1 sm=1 tr=0 ts=6b22865c cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=PwCngG6mf6fvt25k:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=k95cKpEHDzzcfcEyQQgA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
- phishscore=0 impostorscore=0 adultscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160050
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX1EmmMd0aoU52
+ E44CrVmGzKV4MGy+wv4KDWvt6FabYY5bSz0LJD4j0gd48UzmdTSJuBI1a92MCU29pzjvf/rggPy
+ n3rpRzXJca9SzKUnsXAh9Nv9f0Z/Qnl9PqGen5saJiMK60oTOeyJjY7v6YZ6x02heL3/FqYErAk
+ qk3OtNPxeMcrQWJK3yP1iDpd+qDS11cfdjaiwZNDZqPlQD2wJ7ftmgfsNTzaGoBmqzeuxjAdDn8
+ i+7Rb1szNq6dlxcqgWDMKx+m+lFdGYMGyNmEJMg1iix1f/3NiX+xtPDDDZ0EUzSGv4WoZ0Kq7PV
+ vvHu9RSVzZUedXRFzSDbwLJadAbLYYkLun/yYIDXlCzW4/n2GQCALQhqOqV2Pg=
+X-Proofpoint-GUID: VRiPyTTvywGgXXfPVf17gCA1pVaoQilw
+X-Proofpoint-ORIG-GUID: VRiPyTTvywGgXXfPVf17gCA1pVaoQilw
+X-Authority-Info-Out: v=2.4 cv=YYAodARf c=1 sm=1 tr=0 ts=6b2286e4
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=KCK4-79IMmdzQhB2:21 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=AZoGnDOZhPiq548KR6q9:22 a=CDQGe5fn93Z7WzS2Hg05:22 a=3zowN696CWo5Z4lfMLUA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX7m2WV/dY3uBr
+ NXCodP/Q1g+QZvUVauWhT8cDQDtyWh2eZWGk1t5ZYBriVhDkWXQFl8RiYehswS/QNbVk/XeNFhT
+ uE2ia0YqdLda7i43PJWX9I0vNbAbhuc=
+X-JNJ: AAAAAAAB7q5lAquu5vhKMJB586OlD/zxyp41ZJkFB1s+CpF9UexjRNXGPe+7f2PyQ/9VTD
+ SICZj9gbI8Lqw1smSiyQXOUpDzEKAxJDILs0uBa6j3AcNCIt8OzyVZMIM4FKHOfZnKVrfD
+ p7fg8a6j4QMF/dK1XxF1byKh+Yo8PAsPLvjUVfmlOoT2tfR/xy2y7akClFjLpIDH/bAWXM
+ F1kY8nz610mrKkiNdukDtk43A10NwP/UBvgKCRonK+YnrIv8nkCgC63XXuvZ1gbh/w4zdp
+ 4UBegojHlVMjFLAQ7RP8i6B0pjAE6C7Vw0+zjRoVRD7MKH7cVw3jBTQnm79NxY4awwNP8M
+ 8V7aWaFNAlXYMQRumxp2EnhhLdj0nHRGothcWgc5YrfifBwMSzt+ZKYiac8zuFmCmAdjAa
+ O0Wxi/y78Vp4aBOn/40QyGX5InCxoB9igBIhyiC8Pdzniew5Dh5ZWn7tssGNtbPJXZ9M9D
+ uqzZh6+CU7miti04GQMV0bbA+jn4/Dy5dzN6ttgL3tMpa4W6itU8zwrzCp9wNadPOHRKMp
+ qYAowdWt0GOFOOIhQ46oHjHUAnPMuhoH3XpUYcxkKHYvw7Q5GPweJZE7qHey2v12oZDJcE
+ PSj65FLLWVzYovYnGzIvImbqjDvK+G9aQi5cjyKorEGeP6bQNBFftKNsfALWnW2GUJ2nJF
+ 8fdRJW08m0rHCYTgr2fr5LBBVRWHydeSahuWe4c/tyDIjm6e55/bQNaHWSCWxaxWpY24Gy
+ bMbL2OX4ATdf8VCR8P7hsrOH8cMfVfnW/HCJiHhcVzgBjYx71TzhzKKeyaHjLjpTSVzXX6
+ ist5Nt+Sng6RbdY3oZvTV32s+zJJg+4xx/pDhXmnEvd2ZLHianc5H7oFSQbrM5sE1nMT9+
+ cixSjchZgDSJBQk2TgPS87zkJVDyrZPDFvd73E1PhoWMWNoA0mu4qHOHNPTrNxqhT/tsbb
+ vJkhgVbI9YamgQuocSaXUXtRAngL/nnBAsBR4ZAXMXL2euMaN38bfj55C9B7XQ8cuzCg03
+ e9Oy6SZtzTDpPDvRHe4c7OlNMRp5C7V2vk/rUJ+mUUMI+dT+ZdfaoZqYtY7CizfqCb4sQh
+ p09ttci6/sdM85kxQf4Z6PbNvk0jh4k5613jpFNabyedwWpVAO7yFgAw0z1xL1DrUkROUq
+ /wAl2AlxR+iYfDo/PF8wth1FzYAkvMYfmcl4oNqcyS1rzit5IEojXptZQJqJns0MSEnZT7
+ uLq/jmhTj+2u9o7rHm1J5T4K8X83+wPU66Me57Tfnnb3YZz3yP1zdS6BiUHRp79XlNMPIN
+ d4SPpcVUpRwg==
 
-On 12/16/26 1:33 PM, Alexandru Serdeliuc wrote:
-> Hi Konrad,
-> 
-> Thanks, that part of the commit message is wrong, the temperature page
-> is there with a different layout. This series only does the backlight
-> as the temperature part is not ready for submission, so in v2 I will
-> just say that 0x76 is missing.
+On Tue, Dec 15, 2026 at 11:36 AM Joanne Koong wrote:
+> fsync() should already report this without the patch, since it uses
+> errseq (see file_check_and_advance_wb_err() in fuse_fsync()). Could
+> you confirm with your test?
 
-Please try to do it all at once. Modifying bindings in the future
-to accomodate that will be difficult.
+Yes, fsync() still gets ENOSPC there, only close() loses it.
 
-Konrad
+> I think this was already possible before commit 0c58a97f919c (eg mv
+> writes out a large file, background writeback sends it to the server
+> and the server fails some of the writes, then the write-out in
+> futimens() consumes the err, close() returns 0 and mv removes the
+> source). THe commit didn't introduce the data loss but it made it much
+> easier to hit.
+
+Right, I can reproduce that on the parent too.
+
+> Could you check the file's errseq in fuse_flush() instead, eg
+>
+>            err = filemap_check_errors(file->f_mapping);
+>            if (file->f_mode & FMODE_WRITE)
+>                    err = filemap_check_wb_err(file->f_mapping,
+>                                               READ_ONCE(file->f_wb_err)) ?: err;
+
+Thanks, that works, and it also covers copy_file_range() and
+fallocate().  I'll send it as v2 in this thread.
+
+On Tue, 2026-12-15 at 14:50 -0500, Jeff Layton wrote:
+> I disagree. Reporting writeback errors at close() is unreliable. It's
+> not required by POSIX and since most filesystems don't wait for
+> writeback you can never know whether the error will occur after the
+> close() has returned.
+
+fuse_flush() already writes the file out, waits for the server and
+reports these errors at close(); v2 only stops other calls from
+clearing them first.  mv doesn't call fsync(), so close() is where it
+finds out.
+
+Yuxiang
