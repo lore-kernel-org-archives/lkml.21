@@ -1,119 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797417211;
-	b=PZ82MKxyBZxxbByqwRnO/eOgYP1hPJc15JONIOoU4QOEvySViuUwsr3KmwXGIHLCFtmm
-	 U9UmMEWdWn4mcXt8MHpSdYt6JpcBTvLGfSDdx5siXLXhQPfJx/NT4m7R0Gmxv+q8WmCiG
-	 Afi4FGO2Y1/SBM6qaQ8uPwck6FMqctW1iPsZq4nmehL76XUS6QrzIdDeOj9JvI7ejtNm3
-	 4f+1jvZK++wWgJXPk+LeGCphbLQSI4Rjk80JkIe/7lsmXT98XC/XdE3DKiqsugdoa9pGF
-	 NW++JKHmTPlBYcmhHbJTyoHGl2UibnaLJtSwDfCdEoOV5h0M2E2F20fFoP9Jp+N0QnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417211;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Znl3DzZ//URBCFvwqmI2qRzPdrhD0CAeyB8GoYJlhqw=;
-	b=hfejnW0mhamLauMfiVd4Kp1UfwFO5yn7ZWjZ+moVW3BVp+f/6aPAXv4RCo/+omX77wqY
-	 P2nTHc+chJFOKvN8vHOiiV/2d9oU5/fJgeSmBBWispMiRltqR+n856lu1aQzH2GLt4ZFI
-	 Ya3dm+Un7S83pIOc5ZL25KCediz2sXkLfE38ys40sgBBTDLO5Zc5Ql9DAwE+qTDpUYhDj
-	 qReKCJAtsZZQnwrtzWH3phWfAWQLbpNIRM5He0MZ4h5ZaiyVEOduJkVSKXWfdfp58C/Rp
-	 UzS4aIpPmS7qi+Q8tx5BrJFqaolhvuIMVm9J5Fv7VaXhxtijP8/Y7tLq7Q+Se8sjGIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ma0Hz6dJ;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EDeFEqGP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797417220;
+	b=Y+axyB0KnUxgXbTYjotHj8H+BeJoxm85J+K5ENTCV813nneGJHg7m2UzBFKA38BKDlhQ
+	 ahngQ8s5r/kswAv4Y07/osRnajXjP8/60aeeRA2tNC/pPzn1NPPCtv/O4eUhIoJZIlwb5
+	 dlEdisS1AmwPbmWi119wmUiPCopN4wBokmbXbAvCW8c8SexuPkFGdSBXUlYu5WiYINDVi
+	 w1uirL/PJ3qx3kSAn1coi3j5pD0dE+BKFnOOwbfQJ+aF9LUB1nMREDL+PRgduHwrbMZsF
+	 CQ0RjG2d0Dv0a6SCj5U5CRvBkIgZnFJ7fj/stC/7Rffr81kL4GjDZHdfyqtedFpXKNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
+	b=rJ3RID7uQXGTlSz3r1dqDvTgJ2xIglAAqw19Q4fupccXsw1Kb1uQUPFauLsM3fcGYsDV
+	 4mMDg9RoHc9Be4O+zFXVCMHlt4/SK9sd1owTk8mKC2Ice+uSQn8V5TyFQcERy+ZizsNBK
+	 tBQGQhbIXMwSm5hcb1g9O9XWsNpoZgnh3XcCBKNgNQLDWjWmPu2nUfWJ0dKq2Hpr+FktI
+	 ADe33LIgCWt9d7xn64kA9Plp7ZUESs8gZaQxHmEYyylIRJ29+DZBP2Ye071WKZqVF8SeX
+	 pcQjG40/fUKBbOK29K0b0R1XWsdnH/7lZGuUTog4CjhdrghmPFn+nUyAVoEBYmNHYoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qIrUHVCh;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3326606A326
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3326606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E3FD606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E3FD606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ma0Hz6dJ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EDeFEqGP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797417209;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Znl3DzZ//URBCFvwqmI2qRzPdrhD0CAeyB8GoYJlhqw=;
-	b=Ma0Hz6dJV5idUvxZRN7I0cb7xOh8GTwG7N7qzSNxzwduCjEslCF+AbtYIPYDUuiRo7vj7/
-	foB5rJQr10LfD6Kfmvph61CHS5FhFCS4xDNG9JLpya56V+bfApEaifbjVcWyW3fPB9gfPh
-	bvRIHy7zAHTZhRhrx7MrfqY7I1Zyxgc=
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com
- [209.85.221.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-532-jXK7xjICMwG0iZVV-4eUbQ-1; Wed, 16 Dec 2026 10:33:28 +0000
-X-MC-Unique: jXK7xjICMwG0iZVV-4eUbQ-1
-X-Mimecast-MFC-AGG-ID: jXK7xjICMwG0iZVV-4eUbQ_1797417207
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f017abc82eso534262e0c.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:33:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797417207; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eQOYPD5zRrWx2EnRMLlfDxyQwxgW29AOC3x/6Ybkjkb802v03TPrxcp9ltEctgDHXW
-         MyclowWDKyKEeSiHWe3rUva5ZQ6jxsk4xgSxk5tGwznG33pMrwoZSOvdY1nBfnrRezxu
-         3yNsUdOT2lX5fnBvFAGTdWp8wjD+qehAg6W/k3zRI1QYiZS72oXDb1kjMMOgrc4tTdVG
-         HMo8gWix8wqHBxOKt+myjBhkxgvjfskc61G8zcqM5luDAll8pBdS/QQhnPKreUA3lVPX
-         /t6IkOT43PVEpq3F3mO5i+bPahgrZ8igt9IN8mMCloQkRpB3DU7DGCcq0rAExaeAXc39
-         JWsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Znl3DzZ//URBCFvwqmI2qRzPdrhD0CAeyB8GoYJlhqw=;
-        fh=wXDigX85VpyPXErmyNMeQcWp+HdousOnKTj26OFUis8=;
-        b=OHE8VuuB3nGpDCXJ2aDhsAdfkXWdmOdind3J+xA6du8q2idMy5E2qHt02banV8gqg7
-         CM35E5sQjR7eJWNGq4PDRUXO5qRCqURDGiolR79yiQSbNiWZWTfvShzWRkKmEYV2EzLg
-         cWANc+KC0ZWyLOVQV98h+nq12tbk1T3m3roJkBH68HoNIcethBX+WxkSaB2jTfEdjpMl
-         PnCx8wcWopP/ivEsWBEO7mN+sfOI6F33DlxdqEk599BVDGOaItv0ta6xT7MpRm4SUr5h
-         gXxeTMW/32QxDTkttoL+ebzVMglw/cdZc1qgpqi0KqTyLLNYSFko/bER2Q6OskE94Ptd
-         VqTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qIrUHVCh
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so635894f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:33:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797417207; x=1798022007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Znl3DzZ//URBCFvwqmI2qRzPdrhD0CAeyB8GoYJlhqw=;
-        b=EDeFEqGPprJcvY1EyiRCGeeJ1FdEPcLSpVk4B8w/0XT2x4TFd5rZ7CKADGWrlSbWDG
-         jJljnTRgz9+ntumtuBKlB5IiZ6iGujFP6SatCMTKNDiGHHjPtG+tIAE+AZe9yGrbG+Nb
-         99jgLyWIXcftp1xV0bexeJ54+TV7yRaaFUQRX9/1zk99ccZL31vohcpO+M4r6GchI5ZK
-         QuoBLDVCFK1kdY3f1586SXXOvGup2TqtIffPwxkeb5uooViW/+UQcuChNSTIIz7cSuh+
-         KTED8+Jba6xUsBk9FslWDlQQIQMhTL+km73EKSWhZvMZKZNIFmAya6i/yyvTLPSQpTTR
-         kl8A==
+        d=linaro.org; s=google; t=1797417218; x=1798022018; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
+        b=qIrUHVChR1igztgOzhZJcW4pEE3O+Ka5i50tf6yFRh8UYQ7jxnU3uz9q+0lX9B3nWS
+         mhpYGy93hQL+91gqt7Rr/x/2WqCFv/SQ8+PwSs0lnlHQxnLJoSFB6QhiyM6gPYfsguRU
+         cWYIfUXOUZ/DMe6vyD2Lfko89x/bI7mcNbeV/PDmnY04hA8UXMKVWEqPqxMRgZ2O1Gbr
+         JPg4okyhhew1BAW1ynHQiDWlQ87yBcDHc314E2SWi5YdYfOGONQwjueM4yBH6NLNRjCA
+         NnOOp8IQ4kyWAr4AcOOVekCdhDyPT3o6se8XrFqprRdrrCYIvyhZ4rVtLAi1tPAOjDU7
+         huAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417207; x=1798022007;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Znl3DzZ//URBCFvwqmI2qRzPdrhD0CAeyB8GoYJlhqw=;
-        b=Y9p+PVG4sYlsJvMJMPBOt+iTpcjVywnaT6u/l8Nra/8X/Hcv2O79s6Eh4WiZFcvZbC
-         vELPz0iZxu/vKCt4AkBBEhyOTsCc3k90Rq8T8/+na2UEHFoSSXM0+yoWRXQYbM6QhEIg
-         J5s4QyPcjqQZqkFmtu11qRibi+3rk1201wkq8qM0mc/cx75IWBhOIOYarQm6yvJvVzhL
-         6ItCu7tajVW/18TbqKP0MgDmDRIItnpe0sOWHBjNZQREOa87/htj/za0e+LbmxVJrgJC
-         ArKAlsk29pWG/4rxqhwdX8HQ6iH6FGi+FhLxS834S10NVC0Wf5d7Q2+LMYBiWAnTsTJT
-         mhIA==
-X-Forwarded-Encrypted: i=1; AL+hErFCp+OvGkXk2xa3t/coePsica8YG+OZYkVU5yRlxhQqCjBuJVGt1GVrXwVLhQ7gB01zrY3y8LS3zQipeeM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEipIncMjgzgM5MRMeA/nbhIYwZbAVpZO23NPDNouZS3vbFxIg2
-	CjkiRpj6D3bp0GJAJlMiqPfkhBVyGs2oGeQSn87bZO6IRKKDbxjThbbaEgdCewg51FDAiQ7PIdh
-	M5+/0pBcHDr6Pcs6YzLYRNdB/iNGLMYb0q8ju+vm4cxamBOGccUbick/Bzo00ZjILUrRMxbHmsg
-	V4oeLyLomnACFjTLY7n/ATKuwmChyY1U644oTiVs9T
-X-Gm-Gg: AZFdTZd0pRabKcGEmMjUjrkROFoD9LMF/XUckjGuOGK82sw6lPEvD/q2l6pxeNiKA7O
-	0Cj9lQ8R//xUVDoRsnHXQ8LOoqus3m2rVNosOaXk0yFMQzmfkEe7Rq/8ImSfuymg45a++si+hca
-	EwBfPFzaQcE2KIZFYwaS++e/xjHrxqxtFuuq3jyW+1/lPN3RL/Q3szFX6njaETmqLEQG/ODA==
-X-Received: by 2002:a05:6102:3e94:b0:7cc:25bc:3b20 with SMTP id ada2fe7eead31-7dbd02f20bfmr1049981137.7.1797417207264;
-        Wed, 16 Dec 2026 02:33:27 -0800 (PST)
-X-Received: by 2002:a05:6102:3e94:b0:7cc:25bc:3b20 with SMTP id
- ada2fe7eead31-7dbd02f20bfmr1049979137.7.1797417206695; Wed, 16 Dec 2026
- 02:33:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797417218; x=1798022018;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
+        b=iuDvrTN3S6TUg66CPoL6WqtHTW1i9rsrLqY7jora5y3kVlgJkL9lcAPCqUA4ifaE8t
+         gA7OfLFJZFIN9zoFElo+g40fymvjf0/7vbb3mUfPnB0CZ/KPMx1NHBrEcselSIzrwqBg
+         AnCpcbjqWQjCoXo6iFehgE6FWVHlMIgM5Is3d98pNYA7pzDch78DlraEkbQlFujoAEhC
+         HJ8zsPOrI+qreH8+a8gu5eyiIQz2bb0rc8PU+9lqJNyWK2yR0weNatS87PtjW6YK4etY
+         ChgshDmsdalZi3F9DdIam8MIny0ORkj5+oj3o5En6Vz3vx/l3AOOuwKzVQD5R1sruIB0
+         ggxA==
+X-Forwarded-Encrypted: i=1; AL+hErHroBcYFa7uBZn40npbJh6JKfmnnxUkc1qUUZjbmNUEyce1y2nrz7bjT3q/nB4TInbOPRaviMWLKYJnYtc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNs4aDyeoe8Mh7hjZO8UcdqZjxLZUbDqjPxaXgaAn6vHFL6ovd
+	Mmer44oZRRT2gMPjg0TBGXOKsI+7oM2A+hJwR1mnbh6vN2GImT4sWwCdC5w7jX1eFN0=
+X-Gm-Gg: AZFdTZd5jqONbToaj21q15kTt+VJANIgwTYXPcwJAyTqqhB+LGoWqdPTF5H8m2iI4XO
+	HMLPS136t3Xd7Z3dA6pcwR1kZMg9lfpFvlwZlP+C6F4ivgl3RXXRNNuBQOZ96BkKvYtyL4pXqdC
+	sAbxTkbwGD6Zv0q2GSTSYzGd+ccQf7uf/eYtA8DMwlp4Wi9bXkuybHCIUKSqkwbZ5gqkcVOrnjF
+	dK3DzucsOD6AS+hm7vv/rTn+un+Z+XC/U2pEDXglYkJsY4ENydnc3B3YMeaDZxSl1FVBU21AEiL
+	JTpf0Ibq3UBHR/MBGyyZnLinsZV4khat+cs1MIa2Pl9f37c2W2hjuW+hNw0zrVr6mlyVatmiGyU
+	jeW7Y6lXBgSHwTaAw0mjsdR/zlCZoZL1v2IVrPWQRhxwN2A7ARUVCuXkDNr3uHjN4Qr3HFbOQ29
+	tme/nJvUdTp4oHxTy5EvTtNGDoz5u4QGm7yoQ/QMiR17A1JCIrDYqr5d2r9A5yTtUiVRgjdn298
+	2TcnI4aWdgXAnT4oPzbNo3V5OoKbRLaJs0WE+XrZrNkVVQSSaFYAH0xNcsvbUIZyYAJHXs/6zCC
+	XruxlgGxTay/HShooS5NaCMnjPpRMU+fOUYyZDrQ+V3LMhttnjmxmrg=
+X-Received: by 2002:a05:6000:2f85:b0:492:b221:ac38 with SMTP id ffacd0b85a97d-4ea7f0a8421mr4061560f8f.26.1797417218100;
+        Wed, 16 Dec 2026 02:33:38 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm4563307f8f.41.2026.12.16.02.33.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 02:33:37 -0800 (PST)
+Message-ID: <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
+Date: Wed, 16 Dec 2026 10:33:36 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,124 +90,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213184928.619969-1-ahajkova@redhat.com> <20261214092433.06a6cf0e@gandalf.local.home>
-In-Reply-To: <20261214092433.06a6cf0e@gandalf.local.home>
-From: Alexandra Petlanova Hajkova <ahajkova@redhat.com>
-Date: Wed, 16 Dec 2026 11:33:15 +0100
-X-Gm-Features: Aa3M54qe1cCFl_lmGqOi1T571-EdK_XX6XYhWfMQ8kgKM6NAH0_YxDvYgozT28Y
-Message-ID: <CAJVr-EOudcBqjOiBg+QRoiJdMXp2HnwW=vNQUyZzqSue5rd+VQ@mail.gmail.com>
-Subject: Re: [RFC PATCH] tools/tracing: Add ftrace-next GDB command
-To: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hi Steven,
-
-On Mon, Dec 14, 2026 at 3:24=E2=80=AFPM Steven Rostedt <rostedt@goodmis.org=
-> wrote:
->
-> On Sun, 13 Dec 2026 19:49:20 +0100
-> Alexandra H=C3=A1jkov=C3=A1 <ahajkova@redhat.com> wrote:
->
-> > When debugging a userspace program in GDB, a failed system call shows
-> > an error but leaves its kernel execution path out of view.
-> >
-> > Add ftrace-next, a GDB Python command that uses the function_graph
->
-> Hmm "ftrace-next" is an unfortunate name as it is the same name as the
-> branch we use for the ftrace "linux-next" tree. Well, it's
-> "ftrace/for-next" but still very similar.
->
-> The name of the command is not really an issue, but it shouldn't be the
-> name of the director (more below).
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
+From: James Clark <james.clark@linaro.org>
+To: Namhyung Kim <namhyung@kernel.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ Leo Yan <leo.yan@arm.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ coresight@lists.linaro.org
+References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
+ <ayHHX0tHyEpvAlb7@google.com>
+ <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
+Content-Language: en-US
+In-Reply-To: <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
-I wasn't aware of the branch name when I started working on this command.
-I have no problem changing both the directory and the command name. How
-about ftrace-syscall?
->
->
-> > tracer to record kernel execution for the selected thread during
-> > GDB's next command. Report system call return values and call paths
-> > with matching negative returns.
->
-> Hmm, you normally run gdb as root?  This feature is only available for
-> those with access to the tracefs file system, which is fo privileged user=
-s.
 
+On 16/12/2026 10:18, James Clark wrote:
+> 
+> 
+> On 15/12/2026 23:03, Namhyung Kim wrote:
+>> On Mon, Dec 14, 2026 at 03:01:33PM +0000, James Clark wrote:
+>>> The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
+>>> re-orders timestamps to come before context packets. This is needed in
+>>> Perf because the context must be processed after the Perf events for
+>>> that process.
+>>>
+>>> There is also the new API to clear the program image cache which we will
+>>> use in a later commit.
+>>
+>> It seems opencsd 1.9.0 was released this month.  Isn't it a too tight
+>> requirement?  Many users may lose the support with this change.  Are you
+>> really ok with that?
+>>
+>> Thanks,
+>> Namhyung
+>>
+> 
+> I think no distro is compiling with OpenCSD, people are only making 
+> their own builds of Perf, so they should be able to pull and build the 
+> new version pretty easily. If it was in distros, I agree we'd have to 
+> wait for the OpenCSD package to be updated there first. Unless there is 
+> one distro or Perf release that I'm not aware of doing it?
+> 
+> We did discuss a fallback for old versions, but after the refactor it 
+> would basically be broken. The only way to fix it would be to have both 
+> refactored and old versions of the decoder in Perf at the same time.
+> 
+> It might be an annoyance but this is a one off big change, and it's 
+> worth the temporary pain IMO.
+> 
 
- I don=E2=80=99t normally run GDB as root. The command=E2=80=99s help docum=
-ents
-remounting tracefs with the user=E2=80=99s UID so GDB can run as a normal
-user. I realize this isn=E2=80=99t ideal either, since it grants that user
-broad tracing access. Would you recommend a different approach to
-permission setup?
->
->
-> > I'm proposing an experimental GDB Python command called ftrace-next.
-> > GDB does not accept scripts integrating external tools into its reposit=
-ory,
-> > so I'm looking for a suitable home within the tracing tools.
->
-> Are you familiar with the C libraries libtracefs and friends?
->
->   https://www.trace-cmd.org/Documentation/libtracefs/
->
-> We could add a feature for gdb there too. Does it have to be a python scr=
-ipt?
->
-> I would also be open for python hooks to libtracefs as well.
+Sorry Debian does link with it. We might have to add a fallback.
 
+>>>
+>>> Signed-off-by: James Clark <james.clark@linaro.org>
+>>> ---
+>>>   tools/build/feature/test-libopencsd.c | 4 ++--
+>>>   tools/perf/Makefile.config            | 2 +-
+>>>   2 files changed, 3 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/ 
+>>> feature/test-libopencsd.c
+>>> index 4cfcef9da3e4..cf4f086960f3 100644
+>>> --- a/tools/build/feature/test-libopencsd.c
+>>> +++ b/tools/build/feature/test-libopencsd.c
+>>> @@ -4,9 +4,9 @@
+>>>   /*
+>>>    * Check OpenCSD library version is sufficient to provide required 
+>>> features
+>>>    */
+>>> -#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
+>>> +#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
+>>>   #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
+>>> -#error "OpenCSD >= 1.2.1 is required"
+>>> +#error "OpenCSD >= 1.9.0 is required"
+>>>   #endif
+>>>   int main(void)
+>>> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+>>> index 576afb8ebfb6..45f6d54197b5 100644
+>>> --- a/tools/perf/Makefile.config
+>>> +++ b/tools/perf/Makefile.config
+>>> @@ -534,7 +534,7 @@ ifdef CORESIGHT
+>>>         endif
+>>>       endif
+>>>     else
+>>> -    $(error Error: No libopencsd library found or the version is not 
+>>> up-to-date. Please install recent libopencsd to build with CORESIGHT=1)
+>>> +    $(error Error: No libopencsd library found or the version is not 
+>>> up-to-date. Please install libopencsd >= 1.9.0 to build with 
+>>> CORESIGHT=1)
+>>>     endif
+>>>   endif
+>>>
+>>> -- 
+>>> 2.43.0
+>>>
+> 
 
-I haven=E2=80=99t used libtracefs before. I chose Python because it=E2=80=
-=99s a
-natural choice for custom GDB commands. The tracing part doesn=E2=80=99t ha=
-ve
-to be implemented in Python. I=E2=80=99d be happy to explore Python hooks t=
-o
-libtracefs and submit my command there.
-
-
-> > +def trace_next(instance):
-> > +    tracing_on =3D instance / "tracing_on"
-> > +
-> > +    try:
-> > +        tracing_on.write_text("1\n")
-> > +        gdb.execute("next")
-> > +    finally:
-> > +        tracing_on.write_text("0\n")
-> > +
-> > +    return (instance / "trace").read_text()
->
-> Parsing the trace file is not recommended. We don't want to add an API to
-> the output of the trace. It does change with updates.
->
-> Also, "trace_pipe" is made for reading and consuming the data as the
-> "trace" file is an iterator and it's also not reliable while the trace is=
- running.
->
-> Regardless, you really want to read the raw data from one of the:
->
->   per_cpu/cpuX/trace_pipe_raw
->
-> files. libtracefs helps (using libtraceevent) to parse the raw data. This
-> is the most reliable ABI to the tracing data.
->
-> If it has to be python, we should create a python equivalent to read this
-> too.
-
-
-Thank you for the explanation. I'm going to explore reading the raw
-events through libtracefs and libtraceevent, using the Python bindings
-to keep the GDB integration in Python.
->
->
-> Interesting project none the less.
->
-> Cheers,
->
-> -- Steve
-
-
-Thank you for your feedback,
-Alexandra
