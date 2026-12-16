@@ -1,105 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425960;
-	b=2/ipNUhdY1OMwboqiYyB1DE6Vk0lIJGt9TYQ+eXhb8x0EZoorMOii0jmQZn89I+sZ5HM
-	 daRKVrpmSP+c16wTbABNAcElJf8CYynQPBpxyiA5jxbvEJg7N6HoBTeVEVIKV0rZil3R+
-	 b3oUvmIzrTMDoC0r1VRkxeDA0jrUlosISv2PxjB68HxMGoGW8FyP73jdp92dc3tG27Cv+
-	 tZKohXCmrfeUX4MU4dNGbT/hx8vsKsy0UjJdxRmLfpsoyr1O7LBtk6Iz2ikR2Zr9pYnKi
-	 srZ3BYisLxan/JYk9MholOMKGg8DLpsIjGreqw3DXN4qQNSnO//E3B1b+3T/c71EyLw==
+	t=1797425993;
+	b=RGZY+TA3pl/br/x/lUYmuc12BjnyFRWH2Xz10oPrf3tGOblgcAjLYaySbF9raAGtAxg9
+	 EgyxO9cz48VKoRPY5BL0m6qLaybf0ZuJnYNrWIKVtpkBDI9x7q+wsekivAfzn7hSnDzlA
+	 ND15KFh7Fn7tCfUit30X3wgswLjUEWSGVfeWJphQMkr29sWLPxyMD9M3UQahGUxSB+oUU
+	 3nYBREUh/odje+w4j3SJSPTUfjk216hv+UWcyaa9wASz5WAhqgaaOaQtwJqOa8ozj7qtl
+	 /wC/gpauUK55I40EfNlu0n0KYEFGj2ylQ4sbh855XB74BC1grHaRFkAmuZh50JOg+Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-	b=chaBPcZLHDxFQhCu6hMGSIuhydFNstwRSS+EiJVVxl9qMiYbUZ622ZpoL09Krxw2XxM/
-	 IDxJKjjFKY74FXU/wf4E5WssdEwF2qMe/kiLFZB4dLvq15rtCsTLhNojo+IVFH3nSYAIY
-	 NGNt7jVmMmFWP79zRJtjj190X2EHqidoTR/53Jxlz8G+oBs4nzZV+BOT72QS9lJucBwTV
-	 CXrHK5XN8JoVP9CE/205oHRlKgHadBItSjcluMvTeCqcL3WmoZefMtuqRUUTL/HN6SLVC
-	 ZnkCVoUHJHb9kf01rO/WdQJ09duGoRWBRypGTNYQIySHiXXUKgKXVelAjvLyiUSz/aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425993;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=AgjOWhK14zukVmGdbromRgWd6F3arEpkap4IpcfGBkM=;
+	b=VrCMolOKwfNcB+RHQkpUvBcLfsst4a9Pe0dOan22/jz+y8fbga/hWemKv9maXAisYOvG
+	 TFHDoKCwhGrlV9d89MF4HP3BlNL2Kvv0rSTIZ06BXKkAD0nVd7CSPbrwAmw/OAms5K/wd
+	 ZYlWTUiDw9KpAPoDGoQR1FYH2586fWM63K9rviOYC8jtGWmLJAo8xfek9pj7+XavJ+Pqi
+	 TmEOkl8dkgWmvAkHV9tgRZBOASWmnd6Xp95hXkKHup9rc0/ZfZug6Vt6/VYuCNknUftT9
+	 SNKt3hSiA8MARQKaWcy2GqmyuNXme5ohqTusN8Apgnf9iST5O97plz0D7vKvcBDPxMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q2E+RniU;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E83606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:59:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34E83606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5E7606A31D;
+	Wed, 16 Dec 2026 12:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E5E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso12368945e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:59:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797425958; x=1798030758; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-        b=dIBYzTRucXB1jtiRlpQ2rX4QRJqbOWHhlnbJDkoSWvtzVSepZfa24t1xmUJOkyyxTc
-         hWiY+rF5C6EOKsfUUxxlETpha2TxAz7COvF4JAgdvLFNYZhXmKPrbvLRArCk0b0m3i3J
-         loDPwMFateLpIMhHHKwLNcyB3NSvKmb5KofyJAilmJ9mjwAykCo5++nMxD8HjejFvRnn
-         82m/mCUKh6ggsU/WLIi9chmTrFNtKZOqfQz7T1fkoigQkLjxoJeYSlT72tpEXaqwTAqe
-         lMC2qTmBvST4dP+MP5cXsuq3h4IhbD9KC1eSWQ2nkPT6rN0aNbUKV+Sqg1AR8xHrujGr
-         4Hbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797425958; x=1798030758;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-        b=oQ/9JEtm6BbT/bQ3xe+nZ1a4YivXWzUGHnJM/nY93/4gvr+E5mefRNxU1ZIVgZ19zH
-         PthdYng0/6b+LepqLoVGdgS3imi1yRbr9sx7fx3dpbC1AOIQIXpwLQsN98naK3AgLbJM
-         O3JebQ/szg7F7FoeYdvzPrrT3SRNNYi7E1JQakcn7CZ5GEnFP4SAKLyfUvVYQ+d8Z36R
-         oOPBVpWsRADnh0k6Pz5WHTnoK06mZrLVFmNK5iXCOZ8gQ57AUkaKjzQIwkwytj7/80m6
-         Z48BpiqDxPOkN/8B41u9ZCYqRDGWrC+s865f2Uu8/oABMEtAcbHo6zM4v+kNZ8r/I6E9
-         oCEw==
-X-Forwarded-Encrypted: i=1; AL+hErE2pMvDckuUeL1cMVWQG+ENAQCcws1snKzfRHcWpG08sME5iNkMbAl0wxrSsg+uxBATgUmTDlgc5R7Kfiw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdPs/ruejlODiz62jYF8VGgvqpnI5vFvrCLo2k/Q755NSea48m
-	I2GpTCKI7tmBJTiN0T6b6+PbfFPiXNHZr1BwIvJFS2wMqeEEiZynSfuw
-X-Gm-Gg: AZFdTZfGqgfM0m0iifjlG/TyOGh4qCXskI+NXJB7nYOxueNVhjMXj28dXz1AxcX7Va+
-	EDcpzNttlfIs+KX1mcjL/7vEdrxOomWhBo0uG1/4q1CT8gvjw+qbD5Dpt8doDof2GA2V+FKDmQH
-	uNakSEfgZC3rR5yNzIZheW7TcvJTvp/aQlS4S+tlFJYHzzTL2wL3JgFkiATKRFRYBBI86y7pgAw
-	o9JvUN8P1Wc7b0eBSRJrCtWw+vVDoU73Kzljk32sG8kYZydQwuatN8jEPdmJEOqpTk9+NWqT4jx
-	lOO3OczHNAk3ZzavNqB3XhkZj9m+XOGOSOTYob5GVBg/QRZVVECamd/J93HlDEsAmtnMKl6opIy
-	0zmp0jzdsLJOjYIDb5NTSM1HL/rfOaoQ1wl2Nm4LrMBjRwCPcl1DQzE6jxWF0OmcuIdnxj6wtPk
-	Tq713nt8vU2+uCk6Ds+QyImZdhBhAw62KXeHquh8z0IQZmlkoy62QgvGH6FaI2mphuBJ69tAU8U
-	9yOGDt4l+Q9BMcLwMJs9Uk/waA5OevFiC6q4BD+Yg/WN49L3MY+UIQFM9OlMLbaiuA/khhLeOHy
-	l7Tdn72MiPpQZMzu90Fw/DKGhsbw5ATZuAyXOPI1o8msQmJO1mTa47lV62KP7lcPJbMtGXGA0mj
-	0xukfMsTe8x8z2dlU5dMITKpd07wZTfvSZJV8LNKehYCnefcg2NR3wX4i
-X-Received: by 2002:a05:600c:5020:b0:4bd:867b:6940 with SMTP id 5b1f17b1804b1-4bd92d08f74mr47439725e9.12.1797425958242;
-        Wed, 16 Dec 2026 04:59:18 -0800 (PST)
-Received: from RDEALENC-L01.ad.analog.com (24.206.116.131.netskope-rdns.com. [24.206.116.131])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd030cesm131335225e9.0.2026.12.16.04.59.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:59:17 -0800 (PST)
-Date: Wed, 16 Dec 2026 12:59:12 +0000
-From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
-	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Michael Hennerich <Michael.Hennerich@analog.com>, 
-	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
- <20261214183126.d5b222dc3a747a44@analog.com>
- <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
- <20261215113012.50ff92155b256a65@analog.com>
- <20261216004707.59454aeb@jic23-hlaptop>
- <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q2E+RniU
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=AgjOWhK14zukVmGdbromRgWd6F3arEpkap4IpcfGBkM=; b=Q2E+RniU9a8BtLUavSlCY1EOze
+	QOmgpimXgLwdO/icPZpRL9P6DsQqL+R12tHxnRNsG5yveDfpJdVH8qRWs/i2kFCNYmfCS8Vxl1GY8
+	loYS52Ku8t/T2vMdQysF5Jm+JV3xC9AzWD5FO+kz8c2ofz+kbMX8U7ECpq0MBRbvLitBeHF8ShwX7
+	7a1b5PuRaPZPGlOL5PTv4ZGFyh+jw/vSGkZ78dMGyMWOEc1fU4MR8pNMNhuKLkLRrWinEOax3MpS3
+	GSQsS3CW5sF1GAoLk/hi7DZfLYtFChTHko5EVEKRQK/VaNaZk2C1JKCTr0JLJahpcfeLwBtfZHbzb
+	xb3ibeHg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdobl-0000000DnS0-1Ior;
+	Wed, 16 Dec 2026 12:59:49 +0000
+Date: Wed, 16 Dec 2026 04:59:49 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: shao.mingyin@zte.com.cn
+Cc: cem@kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] xfs: clamp XFS_IOC_FSCOUNTS freedata to zero
+Message-ID: <ayKLRbbR-WkBauwG@infradead.org>
+References: <20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,130 +65,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+In-Reply-To: <20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On 16/12/26 09:51, Rodrigo Alencar wrote:
-> On 16/12/26 00:47, Jonathan Cameron wrote:
-> > 
-> > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
-> > > > > > +	{
-> > > > > > +		.name = "calibphase",  
-> > > > > 
-> > > > > We already have calibbias and caliboffset so maybe this can be supported
-> > > > > though the "usual" mechanics? I can see Jonathan wanting at least a
-> > > > > second user of it though...  
-> > > >
-> > > > admv1013 also has a calibphase attr, but in a differential channel.
-> > > > Then, maybe I could have it documented under:
-> > > >
-> > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
-> > > 
-> > > Also meant that maybe it's time to move it to a normal channel attr
-> > > mask. Up to Jonathan though.
-> > 
-> > This one is 'natural' enough that I think that is a good idea.
-> > However I think we just ran out of space.
-> > So we'd need to add a new set of info_mask_* and the available
-> > counter parts.
-> > 
-> > I don't have a particularly clean solution for that.
-> > 
-> > Can either go u64 for each of them and have to bounce
-> > them through bitmap_from_u64() to use the iterators or
-> > add more unsigned longs.  I guess the first 32 lasted us
-> > quite a while so another 32 bits should take us through
-> > a few years.  After that we'll have to just add additional
-> > elements and have some.  So my preference is use u64 and
-> > have slightly more complex core code and set with BIT_ULL()
-> > for the upper bits.
-> > 
-> > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
-> > no impact on 64 bit systems.
-> > 
-> > Whilst I have been assuming we'd need to do that sooner or later
-> > it feels a bit mean to make it Rodrigo's problem.
-> 
-> I would not bother. However, read_raw() and write_raw() callbacks use:
-> 
-> 	long mask
-> 
-> as parameter. That would be a massive refactoring, unless new callbacks
-> are introduced and the old ones deprecated. Maybe that would require a
-> separate patch series. And I suppose it would need to be done carefully,
-> for instance, instead of using val and val2, I would have an "union iio_val"
-> to cover multiple formats in a single type, rather than having this integer
-> breakdown.
-> 
-> With all the above, that might be too much for now.
+On Tue, Dec 15, 2026 at 08:23:21PM +0800, shao.mingyin@zte.com.cn wrote:
+> -				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
+> +		.freedata = max_t(int64_t, 0,
+> +				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
+> +				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS)),
 
-You can ignore my overthinking.
+Overly long line.  But I think it would be good to factor this into a
+single helper that also brings over the comments from the statfs side.
 
-I could not help but give it a thought. I suppose that the following scales
-better:
+Also can you wire up your reproducer for xfstests?
 
-/*
- * struct that covers both standard and extended attrs
- * (we dont need read/write func pointers for each attr)
- */
-struct iio_chan_attr_info {
-	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, not NULL for ext_info 
-	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext_info private value
-	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VAL_INT_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
-	enum iio_shared_by shared;
-	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NONE = 0 to skip available attr)
-};
-
-struct iio_chan_spec {
-	/* ... */
-	union {
-	        const struct iio_chan_attr_info *attr_info; // new pointer     
-	        const struct iio_chan_spec_ext_info *ext_info;
-	}
-	/* ... */
-	unsigned int combined_attr_info:1; // choose between attr_info or ext_info
-};
-
-union iio_val {
-	s64 integer64;
-	s64 decimal64;
-	struct {
-		s32 integer;
-		s32 fract;
-	};
-	struct {
-		s32 numerator;
-		s32 denominator;
-	} fractional;
-	struct {
-		s32 numerator;
-		s32 exponent;
-	} fractional_log2;
-	char character;
-};
-
-struct iio_info {
-	/* ... */
-	int (*read_chan_attr)(struct iio_dev *indio_dev,
-			      struct iio_chan_spec const *chan,
-			      struct iio_chan_attr_info const *info,
-			      union iio_val *val);
-        int (*read_chan_attr_avail)(struct iio_dev *indio_dev,
-				    struct iio_chan_spec const *chan,
-				    struct iio_chan_attr_info const *info,
-				    const union iio_val **vals,
-				    size_t *length);
-	int (*write_chan_attr)(struct iio_dev *indio_dev,
-			       struct iio_chan_spec const *chan,
-			       struct iio_chan_attr_info const *info,
-			       union iio_val const *val);
-	/* ... */
-};
-
-There are trade-offs involved, but all of that should cover every attribute
-we may have at the moment, plus, it works as an extension without driver
-refactoring.
-
--- 
-Kind regards,
-
-Rodrigo Alencar
