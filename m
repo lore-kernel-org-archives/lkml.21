@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797420255;
-	b=w37OTgu0yhl/E2Nz2qC34RuV2fTfRWa1tZerQuMDrv0/z+LnNvrYPkimuH08+qeruVx+
-	 n+ziU3I+/XbTqIE1bVqftCPeH7cQnHI5tC1hQNDevXIw6wNWIB9jx+IcSYGy+WSn2mYx2
-	 MzhcMgHYe1aufaiNWvs69pu+rwy5G14kSldIe6w1nDzMNGCMVNrjX08rcYxXQotfDMjWr
-	 fPXV2t8UVF7zifwLqtlzqzFzZgYwLkxCaD1GSGctS8d8/10vv5rrRIn9N7McaU2AUlTzu
-	 lo2DfIFzxDQO0sTMUu7LhaBV1WCltktUUcBv7ksP1zsKmflOdjOcYF1Mer4+0sbCOrQ==
+	t=1797420256;
+	b=Lek+E3tpZwXwWTuj2z02wnYmqvH6ychcpnXFsUkkeRqs6wld6CKI/4Cjcen/kHOUfhpR
+	 Wzb/BhF0UdpizrpWvMGUjNGyKlkbVi5/ojwyUmtcRNSWVWjE7k3zSCT+byP5vtj7JCw2T
+	 PkjJGEGlqq9D1pQifo3Jz/w6kpvTF65q2ZDaHpvCeANUTZu5mkj9kCsWXkAiG+IJNT2X1
+	 Nt6JlVPFgBHEWRHxsMZwtGvzvdgzdCX0WVCi3vssAs9vhH+Yy1XT8cVZMXDs3pgYd0Zm8
+	 ftrNHnVGHv2vplvv6Cz625gaGyrQCi79Ud8ikvLyG2wdTuvEg9cQqRKdLCYnejqrnEA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420256;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zYbhE6dEU14ptVp17FjPy+PMcBpzszf//BrwYgiltjM=;
-	b=1US1207jYfhEoXdiVwjRvu7x1BtJszn+beucCOQSwgrE/k7TyZogrNA7SLVeuTtwWH9u
-	 wA3hBV4upAluLswTHI69XDvUZRjiUCRbJSyqkxtkpyw4KzWP72jwQ8DVa/gdTefq0nbrU
-	 rXg82UcQ2/k9BS5KHxnNyG1E9+y5UaHxmW2cSDxd6x8QHbgI/Y9j3wIeP7eFZz0Ue/h50
-	 Y7nbUYmpa8n0lXt8EMCIepaMxehm1OM6XGjwGa24BRgNWd17RGKxEMr1vR4VNSgOJ9Vbl
-	 8TDaYjA4yApF2zmdJjDDL8fyFrNLzI7iNkZ3uNrcs3DXDqI4tTtp1ao5h0o2Z0UrGIw==
+	bh=966ua4T3FwxfGuyDo3WvQZ/Nr5HmUpPzjMcD0xQcUeY=;
+	b=YVMsuSN6sSn//Trix6lxbPrt/z9nys7hAsllHkh2sXNjVCzMKdV54qmKF8ynGgAb2ZKW
+	 1v2K3/SADspqyCmXY880zex37lDUL2khm2qnvgCGha94Auuo7wIHAmmtRlfZwhtZQaFoD
+	 5s8QpaX3CZjgrAmaoPx9b31OjN9cclMlN850j8iHAXrwFycxPtQNZbcq2aIT77d+cWJNe
+	 eQXoWHXfXu7X4Sjy7DVTepBtvCtqifvaS4ve2w+T5VdohOyosxTXJqRhUP3DlviLHxiG/
+	 RduAVT8FPEdmBZKVUfEZtg5fKsv8SBUf7H/JqfHkRKavSmOM4B374tuFEb3qV2lXKLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAEFkwcF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHjnGHOE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4892606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED91A606A685;
 	Wed, 16 Dec 2026 11:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAEFkwcF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHjnGHOE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797420255;
-	b=twwA23ANWALyZRlJPcvdOYz2cHcQR3y017wB3UD6xEwHjNlQlWQ8ebV79wIqvwHce3yd
-	 nYLEBzSv3eEUquqjzwcN0oeB9DPyjwJLVYlyqU9d+3SWcpixKSv4JgfCscN8eQyVk+hV7
-	 HbnmSOje2U0hNxgYR6pckxMyjN3ywU/YUy8kX538H1N0kNa+oZxTl6aheODRfyiLaa+pu
-	 TeXtIHh2cgjqmQtYNO5lLBzKSs7HNbxlzTw8kE5WbD0dkux/ldJQzIJZPy0HLM9dhh1PD
-	 yDXgRGrxmerLSIdmkhCC27EmBbXbHUr+4WRTg2OZRQG78Dktp8xYBun2K+A9FcihSXA==
+	b=rnER6MwGf2tGWY/p6puTJJdUD/RjjTWeKsxkP478aML8O+VvyGZCIHAJNhyyHRfche/F
+	 VKK3GIHX79zb4u/CtH/BMYHlCnqi0FDo0RlJhUC9tEpFiIklXs7gLWpQOu/esSBX88D8M
+	 N/YM2QEUTMBg5G9E4xEpLJKB/qbe1zWeKPFmzBo4G5//BbBPDKsCQB6IP15tf6eauR/sI
+	 w7spyZJg7+CBlGmYX6jxJRa2bGJkBgPE2qWB1Y/sBHrXTYOaYGme/BsFx7CSkS4cMdYj3
+	 QCTGy9vbruDfjdQ06NZv7mSG+SX/EbABfx7hkW8TMuCgjIXNP3WxLz8i+MfpboUoCXw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797420255;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zYbhE6dEU14ptVp17FjPy+PMcBpzszf//BrwYgiltjM=;
-	b=d+gcQX6yddV3bGPJlibAGWQgx/+6RG+DHZLVNOH9KKn6mIT/0mHVzcJ+daSizuBFyoPM
-	 fo/eIG+fbnh8hORmoZx+4vSRB66LBc7JuewpP4+kyDEH28P8ilmNl8dQHumiU84tiYiXU
-	 PhisukKT5xfTMkmoo2n1qW+yeeOuxJwHrAVjbVw8kZGnDHuYRHZx/GIXwepZUOtptl+NG
-	 7c4yThxKn4TQ+76ePcanIQWOTy8l04erWbLVK2qWASDh+aS4TNvpM6hs7n3d0RnNCkwTC
-	 71BrU1l3/kktDyJiiNKbXVBGAEc1cUZqhQoYmVAQG0jM1NjDHf7D3Fvc+2XoOG/hw/A==
+	bh=966ua4T3FwxfGuyDo3WvQZ/Nr5HmUpPzjMcD0xQcUeY=;
+	b=hSFCRLUm6h8TnM2lljaE1m1H6to2+iR2v+W4kk/rKSjufUVoZCKeUAg8fYYNk2IN7IT6
+	 rCjEu6ElujOCbo2v3K8nm6Ly20wFYhc7ttXU49mKmHJRfE8cZ+Q263fPOnJSFC124y06V
+	 MWqE+NfbJ4MzaUBSg9A8EdLmYto9r0h2aLiZNWhn4D5cmaYRr0W4zGDvd8sreBZkrAR81
+	 PDPJXepLe9qHEs/SUBnx4jIZbEhLLva2kYfqAPPKh/DfQitDmowClQ7a83vpmgKV7VDFG
+	 NWtA5g04r+VfJqm6pHpy4KBeTc3m1+YR4Pt09RxHH4oMqm5slObUklEJsVW4yDhKlkA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9E491F0156A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D2671F01568;
 	Wed, 16 Dec 2026 11:24:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797420255;
-	bh=zYbhE6dEU14ptVp17FjPy+PMcBpzszf//BrwYgiltjM=;
+	bh=966ua4T3FwxfGuyDo3WvQZ/Nr5HmUpPzjMcD0xQcUeY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AAEFkwcFeLwL7AUw1xuJ3UQfqNO/B2Cop6Q0b7dysjbSXlCO5iqxcadwAU0uiDev3
-	 oTFjHUPWCucgLavvHWBDC9L6pm5+BfnjGnFAeMbNtS4+7siuCUJzVMV8hgSl3Tm/G6
-	 XAofvRtKT7J2zAqoH2ndbqFOZCQFB/peoTD35XABzQwb8kiOFfFAmq6Ueqv9FDfO64
-	 ezHw0a4iSoRD+Zmah2lxakzEfJMJaXsBeZK3n1cy0oT6PI0fFIL/cXHmuZkFwJ8gsv
-	 DZnnqpQUPUZ9LlfNHKLxafAhOycecII6jRP3YvvpHpiuSVeLwae1IhFzbslKPakCOC
-	 4ojsPat5dqlZg==
+	b=BHjnGHOEJHjHiOq/pWl+tgHplDvG5j6mQJdDJe8107+KFbTvVDvZdjwv5Zs9gfE5K
+	 w650KVO2uXdnoLV5EdBiFSGun8s5XEy99WuG93ZFOdA8mlsa46uub8OlbCsaSkwWcb
+	 If8ndPyH1nTZUmFv/Eeh7ONTQjoIJIHgWumUF+ZOfkdP5piuFw/MJS29UeWRLTPOY5
+	 znpeKW0DAiIdpBfStPbn8wUkgGeGPzs2JCSbYoVQ6IZsrw0RNvt5TDHExPVnF0NMwV
+	 JpmfmQ941DnlIC9cAX2saDJpptUjjCj7vFi/GVM8fq0j5z8JK4eBj6iuCfo7jDKDDr
+	 jzitbKhKUFi/g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2DF2654662;
-	Wed, 16 Dec 2026 11:24:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EBF155465F;
+	Wed, 16 Dec 2026 11:24:13 +0000 (UTC)
 From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
-Date: Wed, 16 Dec 2026 12:23:51 +0100
-Subject: [PATCH v2 6/7] arm64: dts: qcom: ideacentre-mini: Set the VA macro
- DMIC sample rate
+Date: Wed, 16 Dec 2026 12:23:50 +0100
+Subject: [PATCH v2 5/7] arm64: dts: qcom: ideacentre-mini: Use one 3V3 rail
+ for both M.2 slots
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-x1-ideacentre-mini-prettify-v2-6-83980f537640@oldschoolsolutions.biz>
+Message-Id: <20261216-x1-ideacentre-mini-prettify-v2-5-83980f537640@oldschoolsolutions.biz>
 References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
 In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -95,12 +95,12 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, Mostafa Saleh <smostafa@google.com>, 
  Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420251; l=902;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420251; l=2231;
  i=jens.glathe@oldschoolsolutions.biz; s=20240919;
  h=from:subject:message-id;
- bh=KrB4hG9fRdRpcPjwOatFA04mX0X6lB18TmBDUd59/Cg=;
- b=LKDulQXUxAfnr4Hf3Q5PPN1l44Lfw+r/vwgbezpY4bN2le4UTQ1RFgS8BdslhHZ4q5Ol+PmXB
- Ll9+7cRXMx6Dnl6qxJwYUqbjosZL2iPmTjDgGxcKAMNhBvn1moAL6ZL
+ bh=51MlstFubKVB8AxJ8mKbpyT9QdSVAzOisUv8eoMOd/Q=;
+ b=HhDDjVqW9xYPGkpP/J6ge+FrvXGR2G7Ag9bk1FxFF33slZnaUrTRRyZ9Z2SheVU23J1VaU434
+ SkLCvrOdr9ZBTPvVeR1tzxMz8rwb3r8IVpPnpRAQ6F9lpPs6yGFsj75
 X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
  pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
 X-Endpoint-Received: by B4 Relay for
@@ -111,32 +111,75 @@ Content-Transfer-Encoding: 7bit
 
 From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-Set qcom,dmic-sample-rate on the LPASS VA macro. This chassis has no
-onboard DMICs, but the macro still provides the fsgen clock to tx_macro
-and rx_macro.
+TLMM 18 switches the 3.3 V rail for both M.2 slots. Driving it low on
+the sibling IdeaPad Slim 3 15Q8X10 (same q8x10 board) makes both NVMe
+drives, in pcie6a and pcie3, stop responding within a second, with
+completion timeouts on both root ports [1].
 
-Tested on an IdeaCentre Mini 01Q8X10, Purwa (X1-26-100).
+Drop vreg_nvme2_3p3, rename vreg_nvme1_3p3 to vreg_nvme_3p3 and use it
+as vddpe-3v3-supply for both pcie6a and pcie3.
+
+Tested on the Purwa IdeaCentre Mini 01Q8X10 with both M.2 slots
+populated; both links come up Gen4 x4.
+
+[1]: https://github.com/jglathe/linux_ms_dev_kit/issues/112
 
 Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 ---
- arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi    | 24 ++++------------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-index 38ab540d6e74b..84aba32e99fdb 100644
+index 1af97c5f86fd3..38ab540d6e74b 100644
 --- a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
 +++ b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-@@ -649,6 +649,10 @@ &gpu {
+@@ -150,26 +150,10 @@ pmic_glink_port0_sbu_in: endpoint {
+ 		};
+ 	};
+ 
+-	vreg_nvme1_3p3: regulator-nvme1-3p3 {
++	vreg_nvme_3p3: regulator-nvme-3p3 {
+ 		compatible = "regulator-fixed";
+ 
+-		regulator-name = "VREG_NVME1_3P3";
+-		regulator-min-microvolt = <3300000>;
+-		regulator-max-microvolt = <3300000>;
+-
+-		gpio = <&tlmm 18 GPIO_ACTIVE_HIGH>;
+-		enable-active-high;
+-
+-		pinctrl-0 = <&nvme_reg_en>;
+-		pinctrl-names = "default";
+-
+-		regulator-boot-on;
+-	};
+-
+-	vreg_nvme2_3p3: regulator-nvme2-3p3 {
+-		compatible = "regulator-fixed";
+-
+-		regulator-name = "VREG_NVME2_3P3";
++		regulator-name = "VREG_NVME_3P3";
+ 		regulator-min-microvolt = <3300000>;
+ 		regulator-max-microvolt = <3300000>;
+ 
+@@ -697,7 +681,7 @@ &pcie3 {
+ 	pinctrl-0 = <&pcie3_default>;
+ 	pinctrl-names = "default";
+ 
+-	vddpe-3v3-supply = <&vreg_nvme2_3p3>;
++	vddpe-3v3-supply = <&vreg_nvme_3p3>;
+ 
  	status = "okay";
+ };
+@@ -768,7 +752,7 @@ &pcie5_port0 {
  };
  
-+&lpass_vamacro {
-+	qcom,dmic-sample-rate = <2400000>;
-+};
-+
- &mdss {
- 	status = "okay";
- };
+ &pcie6a {
+-	vddpe-3v3-supply = <&vreg_nvme1_3p3>;
++	vddpe-3v3-supply = <&vreg_nvme_3p3>;
+ 
+ 	pinctrl-0 = <&pcie6a_default>;
+ 	pinctrl-names = "default";
 
 -- 
 2.53.0
