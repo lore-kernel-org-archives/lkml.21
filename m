@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428467;
-	b=4JoCil4yGlfK8HwRbXl8f+/O/mEBWASKYzVu9L93AIk4DkjrnQVD1ax7q7N3hmRChDiC
-	 JXzzKhh+B7VQMqFjH2SYv218aj1EjoM97YHguU88wHMtO30xUjOWquu/6CODqthO2TA/2
-	 OZeP4d7nXnqzhwAfKD6zgVgYpj8SHXdSPtgupOeNSKZ8qdVLOYveuGjJi8PDeaZLxGMLr
-	 uMwQ1vfF3RbaDlfmbmPI8Cxj8vgmSMUXAXv1wgYl/Gqckth6nOUSBwUzpDYk15QzPSCVi
-	 iMt+vKIzPvdpIcFTUBm8I8ulQRBr8uAk6zY86QsiaqTJnR6tL0lrBQ8FliIyYkIDF4A==
+	t=1797428486;
+	b=de8fna0wJ8ul7Pr7Ojx4s96gf6aotPqZ5Tcn2DEyTpVaMGJ7tgR1DbOwTmKWH5YYT2ip
+	 qq52q+dULvcg8Neo2JHq6VtKMA9V/CpaaStsN8ySFd/d6172l+0KByYI06RdOWJMwMLSE
+	 EE4YnO1IOHfbuAzAlx3VQuuNnefFe2L6kkTYtJGeSfVeKc/cfQ3VZL5N1HBh9PoUNcNnk
+	 4tomgfbQP0X7XUGzBqZ0pmZy/YsUhnwAIUWYKfp0bI0De0qAup8xaTVXeHPRUIcmVj6oD
+	 FuyqvIFlEPtikhfE2/FhNyNbwnt6d8wEhHNY1Gsj+91D3BWvQkm3psPi6HAIVAgpdUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428467;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=dJClKh9D715jhbTV5bbBlr4do8pDB084K3cJuyegaqY=;
-	b=OXDz8tltmeB7xUxw1ZqaFZ0P/Or4zMt1cfcWC/PKTcf7rrUNUXOqJFKo8t6lXQlVvCHc
-	 gnwgONf4DHbj8e+xrop5I8lhDzN11hBpyrHoISFjQRWeM0sTd8dqDjw3oYqnJiwVfmAJM
-	 CsfwnYW45GTMCgJxVb1KLVfJlD4hZOYGEjs6tVcM9dQaBgILvHMYadvRbCrOK3Q2+cMGK
-	 CtQXUeEBKSkqrCEyYAMGhJRgLYNvHY72LIoehFXHDHc3w1i9MGZTZX3+ceZG0p/+7M+Ve
-	 hPzjkJvURAbART/xVbg09LWdG2itZ+CDgOkwArU/mxU9fowQz1trYla4C11lCMylvjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428486;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:Message-Id:Mime-Version:
+	 Content-Transfer-Encoding:X-Lms-Return-Path:Subject:Date:X-Mailer:
+	 From:X-Original-From:Content-Type;
+	bh=FA7vVk1B+kFjhSL11dksDRSP9uqw+bu+6q0DIvMU1Ds=;
+	b=QQtX6Eaof7pn1fo07+ElWEGehATSSz7YGLMNHU9ehDTcQI39pUQEZvNXn84rKOCfyB10
+	 95+vUnDf20KVM+5TbzShZG/dAKeRPNfhM8cSzr8AfSnqowHktGm9Fe7nLpzQPU+kZRnPV
+	 GjnvA58znaxDc0pxfSYIMjbbgy8N8HidqGwyOh1ml6o6Uw8LcVudW2I6XzN0mJpu76zbq
+	 MRlS/6a4nN26HCcp3bXxA5SQJT4GoEMb3qGkq5z1EGGcjiyAOXM6u1XBFDekW178CcVsa
+	 DSrd0d5iGeAbHXD3EmFRp+i29rc0Rh/spZjF/e0PDdl9IHRQft+IS/J+lxa2GKHpxbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=WySJwruY;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P1Tryb7a;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LA1cZFO+;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CED8606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:41:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CED8606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C635606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C635606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=WySJwruY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P1Tryb7a
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 667CA138033B
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:41:06 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 08:41:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797428458;
-	 x=1797432058; bh=dJClKh9D715jhbTV5bbBlr4do8pDB084K3cJuyegaqY=; b=
-	WySJwruYGjQH1+YFxkWj/AS06DWo4kvfu9eNglSnrUYoE0b5nKf87G3Q1cMWX0hp
-	Z7R5AmHBQrcpS8XH5RRbV/3z9cGE99p9e+53kLNZ01PI9le2tYQwumSzxeXaDdWV
-	dXBZmJnQj75WCpWl6XF6JbWMPFgSHXblE6l2AJXd4jxZ7R9fWvIMn/IVhf4F40p5
-	oNrBGTvyWmtxuW5dfPc9PhIYkdV0ltMEBHzKqxpRFaaj//kcO1DBOlPN0NmrTQyY
-	02FEPkIiqpNyw1YUBeAwksy8/JE1L5Gzzst6fLGj+XfTsno+lCdF1ZW/AMpT4d0k
-	hcmR42PNTeEoyFlOx9K7uA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797428458; x=
-	1797432058; bh=dJClKh9D715jhbTV5bbBlr4do8pDB084K3cJuyegaqY=; b=P
-	1Tryb7aS5nRqz/h/qARr+RHn6KPNNlhmkmr2PNwmAskr39TOrCZZUOBh2bVG265b
-	jpOFj+q3LdFJOMYQTIhRK6p+tjcEE76pqMTDLz2TlgQXc2/EbDOzoPPfo7EiHQDz
-	6BijW9uqa+HwDMUH6rQkN3U3Yo9XQsEgI7TlNP+bMnQPx7/Yni6gvOFTBAbpeiw/
-	ZUe6YV7Jsl2vyUzIq4SHeiO+mK/minVodGUC5SH5MzZR6H4jwT8lMwYkhc76xDTa
-	4n2Tsd2An8sDsZoSOUC4zbGTOnyRUiPhFBQBg3Hn7C7TTNYqVafdLkyXc7Q3/p0q
-	bccCZZgg10ssq/nJLDZ4w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797428458; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:j399Rf1lI+brWedQysj+sRZ4M4QpJ/Qxl0AxT1oZ5NcTucW
-	U7K+9Gg0xFDlaTraizNWV8aT+WpwRA8XKGlJaZN5dxMRtnoAzMBrkqnqJ65NQ00R
-	HryAfMEI8V65RHZ1RLTHuTaWrIT5J1ZhCJJwErG5kLPCxJoFIinZUDB4q1054W80
-	aInJPi6COvRL/rFB5JJrQWFCRBE055k9EOKnHykUx+XMs39imD7WiimFGmO3mcov
-	34O+8h8T3CT8xxLEMhz0BLpqxBgOuPZ/7auYkT0Jd0mjlmuyMfDhzA9/Zp+8E/ii
-	oIDtXqAorYvO49Z5LMyXrn04ifXN6dMdKptUyPA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jNr680Crp2hL1Z42+VG9WMmp40ooapZYZkvP29nlg9c=:LKrqJ4hLcrXIiNXfT5fNBRprkmDquR+10jNVg4RKI8c=;
-X-ME-Sender: <xms:5JQiawHSaCqYI9lbY5aQ67G0SguWS8gH1IucE_dft4Vy_YRNoYENpA>
-    <xme:5JQia0IkyY1EMFIaKHnj_nwZq74k6HCV4y8Kfuu22n-g2m3gH9cBSptwEe9BND8_-
-    Kom3Mqr7vuGFqIlV1ivQA-LzM78T0kMjpCyV0IzkXYFiLKYiPNeHQs>
-X-ME-Proxy-Cause: dmFkZTEN8kUqn3XAYVDyGVZlYeGHab7JVvQ4ytpBisOdy+hZc8Qy6o6CSvOMFKiwvyMkvB
-    kSNuIE32ygS4TOLFWa/5SBy5AfzjcRH76nM9JtrkH9g/YlseSE3+NmlLvcK5gMf5z5DGCs
-    OHIRMRfPvQ0C2qp6LZdMnB/uNmCWreDGPlVzY949O6A3jJC73sUEeCdIXCl7+zpirZVUtR
-    n+O312EvXQDGuXFS9EWVIEGSOwWq0nErmXKeF8crNlnPqTBArrF7Djzfwg5HsiUQiOMN0C
-    jYDyoyybwseDdyvBRNvzgWoa4KdNOAtijE2AYbOywzEGFtf3YmHN9Xde9p4bTVUfYzOkNv
-    zCg1UGz0mIhTNhbnIqkrr+1Ah0p44+i+0CbjYmORmSDboq9Z99wJu7l3faDZe30FRgeGX0
-    o4NksoaHXATN1JmPhehB5SNGZnKzDZJPSwPekem2hEMdre7RTu/kEDdhD8xjY5BScle+ah
-    sxqMS9vsmQvYTyaiQhcL/BBZkJyt8obiqLCSDkl1w8EHkyvuYGtE+XBg5cMsUYsTsHUiqF
-    A3ngytEk7j8gCEB/nHcs2h8EUfSzHEWc6zcGx+5T7L+T9rgOlg/2tn57/psumgsEIQn6/Z
-    t8nn073VVLqGbs5Y0yV0RWwIdMrCcP51jsAce6vu56SCzId9boZnSIGX9CYQ
-X-ME-Proxy: <xmx:55Qia3o99Tl_aiR08Fa54W84rDgFo9Qz93APLeBzG5AhQzwmZuTYCg>
-    <xmx:55Qia6ZkRxin0iYdhguSqXJhvry6IvexO13WQnxX8Z-uNG-swOXegw>
-    <xmx:55Qiay4eeoLEA-e4QXtgM41tp0Lp4tXn67kRiwIxDj_g6B-JhhkgdA>
-    <xmx:55Qia9TEnl3sqQxywDF13v3_QftEzPg4x6Z6wxdVYLgEpf83tre3Qg>
-    <xmx:6ZQia-DyCk3JnTe9QLMa_kJlraq6ljEEsa2vFP4pgrXrVEX55h6sm_ZT>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id AECFEF8009C; Wed, 16 Dec 2026 08:40:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LA1cZFO+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797428479; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=FA7vVk1B+kFjhSL11dksDRSP9uqw+bu+6q0DIvMU1Ds=;
+ b=LA1cZFO+3AxOrbEK7uLUY8wFeleSw7iAyLIxXU2OLR30Yqv5QGZsbf4iD4FeP0rcU7mGlt
+ vm4C/s3gCM8jr70YUOpesEPJhqtCr0qPpmfQjIHR08dfizQwCUlVRawOaYHLT20sFx69VN
+ JVF067A+MKDA4lijqFpKmjfYCkUbzBvaJSmIQql1jpyxATkk0n6Zq0/ZyaraE3TtBXHCDr
+ Q3a34bvYBpbV1gmZMgKrDfLFYxFAvJZLixJrQ8M0RjMwUMiXazfP/6wQxeOSykxm8yF3Oi
+ BcDrtu2SJ7aM5txGm4FWVMmSoNSULk5KaykbQCf9Q6pDwrZbdc7JNKbHTaAs9Q==
+To: <netdev@vger.kernel.org>
+Cc: "Zhao Gongyi" <zhaogongyi@bytedance.com>, 
+	"Willem de Bruijn" <willemb@google.com>, 
+	"Jason Wang" <jasowangio@gmail.com>, 
+	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Message-Id: <20261216134050.9165-1-zhaogongyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,58 +63,90 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AnFnv81FK2Dw
-Date: Wed, 16 Dec 2026 14:40:32 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Randolph Lin" <randolph@andestech.com>
-Cc: "Jonathan Cameron" <jic23@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>,
- "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>,
- "Randolph Lin" <randolph.sklin@gmail.com>, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Mina Hui-Min Chou" <minachou@andestech.com>,
- "Conor Dooley" <conor@kernel.org>
-Message-Id: <89251764-3288-40f9-965e-8e4bc24c3d2f@app.fastmail.com>
-In-Reply-To: <20261210100008.3628967-14-randolph@andestech.com>
-References: <20261210100008.3628967-1-randolph@andestech.com>
- <20261210100008.3628967-14-randolph@andestech.com>
-Subject: Re: [PATCH v3 13/16] riscv: errata: andes: allow ERRATA_ANDES_CMO on all Andes
- SoCs
-Content-Type: text/plain
+Mime-Version: 1.0
 Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b2294fe+228101+vger.kernel.org+zhaogongyi@bytedance.com>
+Subject: [PATCH net v3] net: reject oversized heads in alloc_skb_with_frags()
+Date: Wed, 16 Dec 2026 21:40:50 +0800
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 
-On Thu, Dec 10, 2026, at 11:00, Randolph Lin wrote:
-> From: Mina Hui-Min Chou <minachou@andestech.com>
->
-> ERRATA_ANDES_CMO depends on ARCH_R9A07G043, so it can only be enabled
-> for RZ/Five, although other Andes SoCs, such as those using the A27L2,
-> need it too.
->
-> Drop the dependency, and select ANDES_LLCACHE and CACHEMAINT_FOR_DMA
-> from ERRATA_ANDES_CMO instead of ARCH_R9A07G043, so that the errata
-> always comes with its cache driver.
->
-> As ERRATA_ANDES_CMO is default y, it is now also enabled in the riscv
-> defconfig. It only acts on Andes cores, so other platforms are not
-> affected.
->
-> Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
-> Signed-off-by: Randolph Lin <randolph@andestech.com>
+alloc_skb_with_frags() checks the page-fragment capacity but does not
+bound the size of the linear head. An oversized head can reach
+kmalloc_reserve(), whose pfmemalloc retry does not set __GFP_NOWARN.
+This can trigger an allocator warning and panic with panic_on_warn.
+The original TUN warning was found with syzkaller:
 
->  drivers/soc/renesas/Kconfig | 2 --
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x111/0x140
+  Call Trace:
+   kmalloc_reserve
+   __alloc_skb
+   alloc_skb_with_frags
+   sock_alloc_send_pskb
+   tun_get_user
+   tun_chr_write_iter
 
-Acked-by: Geert Uytterhoeven <geert+renesas@glider.be> # renesas
+Callers can request oversized heads by moving payload beyond the
+page-fragment capacity into the linear part. Fully linear requests
+also need this check, including those from older AF_PACKET code.
 
-Gr{oetje,eeting}s,
+Reject header_len above SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE) with
+-EMSGSIZE before calling alloc_skb(). This accounts for the aligned
+skb_shared_info and avoids overflow when checking an unsigned long
+header_len. The common check covers tun, tap, AF_PACKET and the other
+alloc_skb_with_frags() callers while preserving valid paged allocations.
 
-                                                Geert
+Fixes: 2e4e44107176 ("net: add alloc_skb_with_frags() helper")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Link: https://lore.kernel.org/all/willemb.2a642f9c61714@google.com/
+Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+---
+Changes in v3:
+- Replace the three caller-specific v2 patches with one check in
+  alloc_skb_with_frags(), as suggested by Willem de Bruijn.
+- Use SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE) as an overflow-safe head limit.
+- Use the introducing helper commit for Fixes, covering older LTS trees.
+- Rebase onto net commit a219d9ce3b85.
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+Validation:
+- x86_64, GCC 12.2, allyesconfig/allmodconfig, W=1: full build summaries
+  report exit 0 with CONFIG_WERROR=n. With CONFIG_WERROR=y, full builds
+  fail on warnings outside this patch; targeted rebuilds of skbuff.o,
+  tun.o, tap.o and af_packet.o pass without diagnostics.
+- x86_64 QEMU/KVM: non-OOM oversized TUN writes change from ENOBUFS to
+  EMSGSIZE. OOM summaries report baseline WARNING/panic and patched
+  exit 137 (OOM kill).
+- TUN/TAP normal, large and GSO inputs pass write-acceptance and driver
+  receive-accounting checks on both kernels.
+- ARM64/ARM32 (LLVM=1): skbuff.o compiles without diagnostics.
+- Selftests: run_afpackettests PASS; tap FAIL (0/3 passed); tun not run
+  (binary unavailable). The specific causes remain unverified.
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+v2: https://lore.kernel.org/netdev/20261208064041.21819-1-zhaogongyi@bytedance.com/
+v1: https://lore.kernel.org/netdev/20261129020508.70428-1-zhaogongyi@bytedance.com/
+
+ net/core/skbuff.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 8ac7ad1378a1227699fa26c3c204b4dad251c2d9..76ab0444a7097402fe6f15037b8161069389fd94 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6964,6 +6964,9 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
+ 	int nr_frags = 0;
+ 
+ 	*errcode = -EMSGSIZE;
++	if (unlikely(header_len > SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE)))
++		return NULL;
++
+ 	if (unlikely(data_len > MAX_SKB_FRAGS * (PAGE_SIZE << order)))
+ 		return NULL;
+ 
+
+base-commit: a219d9ce3b857f5ee15fd9c410213d24e78a56e4
+-- 
+2.39.5 (Apple Git-154)
