@@ -1,111 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452229;
-	b=slX9ZQbO7b8KRwZZsaFlVH6a4hFf6SVZcYGtgSoKwIcC5L1U5eKm6T8m7mo4Fdj9MvYv
-	 Bhw6+rZ8FRhEZLJWkusEE7Dk4sv9XHNTSSUJ/uLX0GZYWPGZ/ukjPdEQddjb5JQIOy44E
-	 lYJRdmnMUuXultfEUjRCm0izjYqFLA8cvrs4dpK1oMvGI4KG+Pmg3+mqLBT8b92JDrceb
-	 GDhXNZ4DVrIxpgbZbKPbyNE8UYZe2wSU66722VS2N8uzluakTnwJa/gZXSVB4szlWn+tX
-	 +9+9C/j8EUMf/Cl8tkImE1VHB79AIGUkO4hXdItOERM6wrZ6qfTOOMcETXSRvGzv5qA==
+	t=1797452233;
+	b=QIMJnqazU9DzoTCVSd0c/95N8rCdh3uHeGyqMoPzpL/YbEoGjCXEQDltnjcMIWTD1/8Y
+	 xcm44fLvW2cAInSzJrp2Zo7ZsD3+jydsv5Mh/Psy2Zw4aRmrPLZdg73WW48x4Cel8mzP/
+	 kip47cg3BhKbvMxC3uJfSm4fnedZMl5tXuO575MwoLFyqQIQObMMNLW6l6X+uIHKgF/Gx
+	 5FIcLi29CwWlODCBbEOSyt6ARZlGj6HT5UrhqjzAH0e1hERVL74qB6svhtEijE/i8qKDL
+	 /q7o+Y+qsm4JrdeY8bT1d9V+M/xdQGJqkYb6MqL2t8SdAiZ67w8ePxmC5wdwcijocdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452229;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=stKMrlPnr5gZuCzRy/C/YNm5K20t+a64G2mNKP54GgQ=;
-	b=U5iw4JowJgmoUvC1WncCE+kstMMOkC/GxhGXnNCYiLNr1sayyIeIqsjaTJIU3WorolHx
-	 XihMjptgzI7dat5JretGOMEqlDqO8GT5iwk9QJqRBl6euynuTOGRLK41aCycZ3OIgenPW
-	 j1BMxG9Mni49V9rIgx88i4tT35jIU32/Q2Qu29LHXtCbROSBzFTTpVX7TV0ePUs7vGd0Z
-	 AiH8f7xlToIkfi9wI4KfFjDOpOVYANt/brHSAHvXdydwl5di15uBbLpoQJsv21oY7GQXw
-	 3hZfQ3HA69EMf0Ai7Ec0H/fexiCfrTwFVynG5FidpES3o13jfNlUAt31wBBNi0SNE4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452233;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TN0mkQbOZgH8wmU2zMG7c8gbfFBWH4oPWaciqGXC4bk=;
+	b=c0O1FMyv05vCs9lq/Lshk1o9WP3FzbWUDBM/B9IYrBpPaNttcS5qOSc6G2hZH7/61121
+	 9mWSQ6lKvGT7RrO34mscFmJiKIuzTQe4AiGu0SQHyWrJTunAN8Phe0fdD0/8yHUq6tLxD
+	 0K+sRjWqZV65YqPHbRNEy9p3QeL05MrXfZknjh3yZtMXppyAlvtzYya5g9RFPPiGKMuVJ
+	 rdVy+cdss4xywWfOLJ+bjPufC6lWwl2R8UYkwCUPV01fMIix8IzqIeW+T/YCDoQ9NzHdG
+	 Nf/WpSGkX2iI2Ysplb/yNrrZv4Yx7IhADccl5ZlAuL+lpIevwpUvhxBUGBZ1wYRpGPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="A3i70H/7";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BARxWW2x;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BtKnpIqW;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9345D606A688
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9345D606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7160A2607;
+	Wed, 16 Dec 2026 20:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA7160A2607
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=A3i70H/7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BARxWW2x
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id F0CA91300175
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:17:04 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:17:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452224;
-	 x=1797455824; bh=stKMrlPnr5gZuCzRy/C/YNm5K20t+a64G2mNKP54GgQ=; b=
-	A3i70H/7yvVxVb1uO3GIFBG7M2R/rVsWZzsFSbZZsOlzPIONb8iXfms9n1bw2YQ2
-	4cUyNdwQOrAhFx7dzLz5rHJOmPZBZhUslcD/KJvtMSaDXsJYDg/6cJJiH+BpEAHL
-	oAsBR0yLkmVUNnjY0fS6485F5EPEey9KTuaIgs1TzVIwVScUFAINdm87xcwR3y4S
-	6klEUNyUKFm9NgAwn+X3ANKC7xxMUHsEZ4mOTl4lF9VO70BvpXUIqD40p1Khq3rM
-	51RwvzPCMUo3Wp7L6sNF82J7yjTfujItRmTaeqGbBVgVxWWlgmjEC4hw0uTsDE65
-	e3/gCN+p4ktqzDqdtJlHXA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452224; x=
-	1797455824; bh=stKMrlPnr5gZuCzRy/C/YNm5K20t+a64G2mNKP54GgQ=; b=B
-	ARxWW2xsgRNm45v4wkkRi8OMBlFMjSzwRIqHKohMoQOtLxEV9dw71zHZl2uWNj7n
-	c6ymwil2AmfmN7/y5Ht8jSdCDCVRtsYqqyPheDkxcv+QfJ9BdtfNPNO0QRzT4HSD
-	qpFQXcLVGqqEuQ75Lrlz+peJVOn3LGtIaAN5/Odi9ty2U5govH984A3vgE7jpQ3P
-	mFcVjMfZLgYMWva9bwc/Ls2VCSsZxhN6O/znMkhEO7EayVL+dS3sIvunnIs3Duym
-	fTdwx+ZGrQcKavDk8/Mlcc2RDApUe9HoYSh770XxcPa1X0UHJnmnmgt1Cc5vppt8
-	Jprz+ahJGrx3ftbt+brAQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452224; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:iWLpIzB6MeO8KQXxBzH0CacP21lL0eRU7NVuW6I5BSbOJcg
-	RX1R1uPYikiRAOwRJqgyUhBVHljMD9aMUge9WdeyizcwKLEoilh6fBSysVngsmiR
-	+e6XawaJu7n9wVcx6+4e7x4Skjr5kCTMM3Mq4/e4q4Mc5K06tB35qnt2RlVPTqtP
-	2o2DDTybtQTCmlduiMxc00N2nBCBfzyzqb1SmPcnf+R9oXdxxgOk6Vicp5IFl6w4
-	9TTVaAA5hGmWntmPY7J99ba2QiKKjCrVCVjNl5VbwT4p5pSSCIrs53h2rRfDQzDi
-	bKL8Bb16bkgDvoWHT4HfOsOPU+wCp/oro0PixmA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Gevjoq+cv5P6P9R3l7+xjM1/YfJkzk4/x9sSVQjk5nw=:KehZBxhFtUUIeqp10GW1u9TouCwsEhiXlENDMM1Nsoc=;
-X-ME-Sender: <xms:wPEia346P-ZHNr-whempx-bcpDtKy06lkGR8SRMivFbdjl2mCZh2qA>
-    <xme:wPEia3vvL-PjnICc8UMybucxCRsloGxATotR5mqwKPohVgEtyw2gWTsN23ngwTUPJ
-    izCypPRpn3AhEpg_Qqwb_YAgdpsvY4FdpE5UNpnbI676S0YafrSj3o>
-X-ME-Proxy-Cause: dmFkZTEf8/tZkrhM+2PFyvGGzvO9NV8OQL2LFYsYALvCr9XjWA9UPZ3C6qYYuH4KMZTz6e
-    Tik5rwpDa1riNuyyt1LFxBeznaykf2Lj2A5zTYdoLaAyv7JMJ+8mF2WakHhuE6uFW6Vi1Y
-    6qjOwOyWr3WSxaKcn8ISaymtYMskKf3leLK2cQgECroHo4XD/o1i/s2jZI/i8xRbY8jcZI
-    WdxvfxO3TzKSK9cIkGxSEGvkYf/xCCA84hnC9leEySyzINvgIuInxYKuYXGHeegNetcHZQ
-    +Yzsb9uYn2qCMfTYp7QDUICDdWQ0xsmOJ6PzxI/BPbGGMHRvO8d920jchl5ACBUb15Bycq
-    nLR7YoDIrLhrQjoQFiFViho/iHNEwYtItuKRs8V/wfgcwfOUA1kq4aVdAfGjKwcxsbLe5f
-    9BfZ5L2KRaf2eM9qHQofoS6ijDkCUA83zYSe84gWRbffLTXR5+tovF2qzN4ybJ0I9yMaen
-    8a+g7PDvQ0P4bFUdDxwEKS9MFvqGcioO7SvIBSzIlJp4UsUS1q14v5mJpwX+4EBwG4PYbk
-    MiDVrCpjgHT0MPMEmrNq4dd7qZxYsyFmV/rOL/sT+gvHdHFVw+OCyjESrPNu66rRKqCCaD
-    TKE3Ikh0HmZpygqWKvUHM+b8EIVZQKtGmGaCornT3j0Fc3cG+OhtuyMCsUUw
-X-ME-Proxy: <xmx:wPEia86PnTkVT6w3oAPt3b0U2uh_kh7DM3qKfrbQ6P_7dTM7ib4dPw>
-    <xmx:wPEia41tYdwv56gIWDRv5E_i1ycMlMnHL2iB35peGhXCHAww1r6Ufw>
-    <xmx:wPEia6fJ7K_5D9f2H_nRONgtRjmD-rK5PIxK3uERGmJObxVLb83KCg>
-    <xmx:wPEia2fqv1uJhwTPMk0l_ADgyizoTqyErGSAUfdow8zmiV2OEi3fGg>
-    <xmx:wPEiawJDVtwXHhzdKm8wThwQvvxVEq551r6CcvnWUYqCv78kk_JV0zQy>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id EB07DB6006F; Wed, 16 Dec 2026 15:17:03 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BtKnpIqW
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0A51054487;
+	Wed, 16 Dec 2026 20:16:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=TN0mkQ
+	bOZgH8wmU2zMG7c8gbfFBWH4oPWaciqGXC4bk=; b=BtKnpIqWeSCoRnOaWswK65
+	MX07/1ynhuK82IcyOvyLlJ/970VacsMwRaSgoAm5wf3Zft7hplWGm0vT3KouReu4
+	Ebwa+DA6J2u9kzbXGMPdJHjRXYefpKZH9vn7Yv5Z7pHOgRk8rNP4hxBUocZr2fxK
+	y45TH08W2A5k3r9vKdzZ+7T5hjncotBjf5mQpQb/88uYymqmoFUWE6leR0frayC4
+	c0ELalTFLheUSnLl75VVk/b4XYLUw3CF7GupYIKDiap3iKsOpszkEnN+zlzVpPqb
+	lRikxwD/eDugKgtMmxBaj0Yrfn0XKnUzlA2SPj4v7+GJeuR2Dgk4qiAoxhv+v8uQ
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpv874-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 20:16:57 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK8QZG1504620;
+	Wed, 16 Dec 2026 20:16:56 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h7xrd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 20:16:56 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGKGt5o61997564
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 20:16:55 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5D2B25804E;
+	Wed, 16 Dec 2026 20:16:55 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DAB0A5803F;
+	Wed, 16 Dec 2026 20:16:53 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.106.89])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 20:16:53 +0000 (GMT)
+Message-ID: <e9e7c29f0bf5725adf4522017f05905d84b5947f.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, Volker Diels-Grabsch <v@njh.eu>,
+        David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
+        James Morris <jmorris@namei.org>,
+        "Serge E. Hallyn"	 <serge@hallyn.com>, Dan Williams <djbw@kernel.org>,
+        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261216193144.GA2008@quark>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	 <20261215201803.GC3183571@google.com> <ayGvDIXL4yrTgF5U@kernel.org>
+	 <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+	 <20261216193144.GA2008@quark>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 15:16:53 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,96 +103,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AIjx2vDhBIFk
-Date: Wed, 16 Dec 2026 15:16:43 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Carlos Maiolino" <cem@kernel.org>
-Cc: "Darrick J. Wong" <djwong@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
- "Dave Chinner" <dgc@kernel.org>, linux-xfs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261216-b4-xfs-syncfs-flush-v3-1-dbb6cec5c271@bacik.io>
-In-Reply-To: <20261216-b4-xfs-syncfs-flush-v3-0-dbb6cec5c271@bacik.io>
-References: <20261216-b4-xfs-syncfs-flush-v3-0-dbb6cec5c271@bacik.io>
-Subject: [PATCH v3 1/2] xfs: report if a log force flushed the device caches
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: n9P0KsxAnuBah8pXF3TSnqRIAau65FTq
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b22f1b9 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VOdsjU0jnwBH3M77D2AA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3OSBTYWx0ZWRfX7qOUgwvjNY6V
+ UYo0x5ue3ir7nGejH2GWYAxKKhPPQUk72+oypBYFPykIAE0MPzAVKwImPcPd4j03kV6hFbCKjUF
+ qRLi9baVrb0/FoFmdaJPkfe69+jVyvE=
+X-Proofpoint-ORIG-GUID: n9P0KsxAnuBah8pXF3TSnqRIAau65FTq
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3OSBTYWx0ZWRfX7JXkBcM0+1L4
+ GdeftH1IbZt6LI4a5Ok4gLRP9P5HXTZsmB96B3+u8lBm2v4dLx4D6X/CENQhVDnkM5k/B/oz6DZ
+ Gc/k8Zvij/Jn4BE2K7L+q0Q36ZkGA7qHa11L3GWZOdcOdtSXH+yc9Io6WPdkY5qmdHSySnQAD+f
+ 8OTBZGhb162l0XhuoVaZcjKTGWoeKI2x0y+VUPeEnULiBvmAclh/oW0laJYnJT2hcQ3aBHd8uWQ
+ sSpjFvtfaMkXCVKO/iHwPOVgG9Uz9ejSPdSGPSQeZvE+vTv8TIbXjOofS9Yf8sD8WXHd21bu1Xv
+ 05LRMUVikw1ubYy6zjkJxgmgpjI8rGGfxjLxJ/ugw3xZ4ZvD8waEBd7fXv8XSyZWv/PIGAY5PX8
+ u/VarATghKbqYOG6lQPxou090XkknjhwFBMsBIIXnwXG6RS4MzoQdmvN141WxAo4svhuzotaQso
+ ojWT/+c8Yv3zD8LNzCQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160079
 
-syncfs() has to flush the device caches unless its log force already did,
-but xfs_log_force() doesn't say.  Add _xfs_log_force(), which sets
-log_flushed in that case, and make xfs_log_force() a wrapper for it.  It's
-inline so that the tracepoints still show the caller.
+On Wed, 2026-12-16 at 11:31 -0800, Eric Biggers wrote:
+> On Wed, Dec 16, 2026 at 11:58:07AM -0500, Mimi Zohar wrote:
+> > With this patch, encrypted-keys can load even when "cbc(aes)" isn't ava=
+ilable at
+> > init time, and cipher allocation happens later when encrypting or decry=
+pting a
+> > key. However, if a system loads encrypted-keys and then enables
+> > kernel.modules_disabled=3D1 before those crypto modules are loaded (and=
+ they
+> > aren't built in), wouldn't "cbc(aes)" remain unloaded =E2=80=94 potenti=
+ally breaking
+> > existing setups when an encrypted key is actually used?
+>=20
+> kernel.modules_disabled=3D1 is rarely used, and anyone using it is surely
+> quite used to maintaining the list of modules that they explicitly load
+> at boot.  So I would be surprised if this issue is blocking.  I don't
+> recall people raising this with any of the other uses of the traditional
+> crypto API, which is fundamentally based on dynamic loading.  There are
+> many other examples where crypto allocations in initcalls have been
+> removed, and this issue hasn't gotten raised.
+>=20
+> If it's truly a real problem though, then this is just yet another
+> example of why directly-linked library functions are better...
+>=20
+> Note that the AES-CBC library is available in 7.3 and later.  So we
+> could go ahead and switch encrypted-keys to it on mainline, but with two
+> caveats:
+>=20
+> * The change won't be backportable to earlier kernels, as the AES-CBC
+>   library has a lot of dependencies.
+>=20
+> * The AES-CBC library is currently slower than crypto_skcipher on some
+>   platforms, as not all the arch-optimized AES-CBC code has been
+>   integrated yet.  (I am working on it; x86 for instance was done in
+>   7.4.)  This might be acceptable for encrypted-keys, though.
+>=20
+> One option is two commits on mainline: one that adds module softdeps on
+> "aes" and "cbc", and the next which switches to the AES-CBC library (and
+> drops the module softdeps added by the previous commit).
+>=20
+> I wrote an experimental patch for the library conversion earlier:
+> https://lore.kernel.org/linux-crypto/20260707053503.209874-20-ebiggers@ke=
+rnel.org/
+> (It may still need some work, and it would need to be resent.)
 
-Like in xlog_force_lsn(), only set it if this call writes out the iclog
-itself.  An iclog that's already being written may have flushed the caches
-before the caller's data got there.
+What do you think about a hybrid approach that can be easily backported for=
+ now?
+Keep the existing aes_get_sizes() so early loading still happens when avail=
+able,
+without failing init_encrypted() or needing the AES-CBC library backported.
+Going forward, we can switch to the AES-CBC library once it's ready.
 
-No functional change.
-
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Link: https://lore.kernel.org/all/20261214070829.GA8167@lst.de/
-Signed-off-by: Josef Bacik <josef@bacik.io>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
----
- fs/xfs/xfs_log.c | 11 +++++++++--
- fs/xfs/xfs_log.h | 10 +++++++++-
- 2 files changed, 18 insertions(+), 3 deletions(-)
-
-diff --git a/fs/xfs/xfs_log.c b/fs/xfs/xfs_log.c
-index 74b324f915a18..0c762c55fd634 100644
---- a/fs/xfs/xfs_log.c
-+++ b/fs/xfs/xfs_log.c
-@@ -2879,11 +2879,16 @@ xlog_force_and_check_iclog(
-  *	4. a) the current iclog is active and has no other writers
-  *	   b) when we return from flushing out this iclog, it is still
-  *		not in the active nor dirty state.
-+ *
-+ * If this call submits an iclog itself, that write flushes the caches of all
-+ * devices and we set the optional @log_flushed to true.  Otherwise it is left
-+ * alone.  Only XFS_LOG_SYNC guarantees that the flush has completed.
-  */
- int
--xfs_log_force(
-+_xfs_log_force(
- 	struct xfs_mount	*mp,
--	uint			flags)
-+	uint			flags,
-+	bool			*log_flushed)
- {
- 	struct xlog		*log = mp->m_log;
- 	struct xlog_in_core	*iclog;
-@@ -2920,6 +2925,8 @@ xfs_log_force(
- 			if (xlog_force_and_check_iclog(log, iclog, &completed))
- 				goto out_error;
- 
-+			if (log_flushed)
-+				*log_flushed = true;
- 			if (completed)
- 				goto out_unlock;
- 		} else {
-diff --git a/fs/xfs/xfs_log.h b/fs/xfs/xfs_log.h
-index f715695e8fcb8..d4b130719cbe6 100644
---- a/fs/xfs/xfs_log.h
-+++ b/fs/xfs/xfs_log.h
-@@ -96,7 +96,7 @@ struct xfs_item_ops;
- struct xfs_trans;
- struct xlog;
- 
--int	  xfs_log_force(struct xfs_mount *mp, uint flags);
-+int	  _xfs_log_force(struct xfs_mount *mp, uint flags, bool *log_flushed);
- int	  xfs_log_force_seq(struct xfs_mount *mp, xfs_csn_t seq, uint flags,
- 		int *log_forced);
- int	  xfs_log_mount(struct xfs_mount	*mp,
-@@ -125,4 +125,12 @@ bool	xfs_log_check_lsn(struct xfs_mount *, xfs_lsn_t);
- 
- bool	  xlog_force_shutdown(struct xlog *log, uint32_t shutdown_flags);
- 
-+static inline int
-+xfs_log_force(
-+	struct xfs_mount	*mp,
-+	uint			flags)
-+{
-+	return _xfs_log_force(mp, flags, NULL);
-+}
-+
- #endif	/* __XFS_LOG_H__ */
-
+Mimi
