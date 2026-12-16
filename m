@@ -1,108 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.34
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797409513;
-	b=UcLXUKnQpplfVstUo5wWHgTNFlpXqJLtTBELxMBnGgg5z4LmgPTW8bZZICrB1UXwSlNe
-	 66l9CpdMGL+ID3xUobjONL0JMvXtqYBHLfBQ1DhZyT5+wkAuNXF//ZY+qTR50OhQMMDls
-	 bEAOrvCXwjQpzvEBVuxd05uJ8rBU21uVICvqVgy2FYxpRYtmljKLCJberxbNkvynUdLsp
-	 KqITI5xlYrFONaVxrlTwDGF7TIzEIydudA5C4sfnshxGqTceorVkgnkhq4alPssRVk+dH
-	 XL4yY4awGZiEHAuspvA2Q+F3JtotrGKpVG+3dvRaErc+PPlqo9KrfnPwd38s/3SEZ3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409513;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
-	b=yirdPcS+rFWyOjkPIAryreUvz9SMWPKXZ7nd7AgqoW6zxy8G0XQb5S/rc/SiW/xTfsKM
-	 C0SFFfLCCo/ChxWCvb9bij4vWz4jGZzmXlkNyhtTVK6stu6T9oclqjOczapWmMjzMeEi1
-	 g2RpNab+1PJ9JrPVRXjntJRQyS6GOg7UgEjfT+Ulj8kny1CVv8kotSkfrPXpuKRF6vsZ5
-	 9uJKCRBs6DIAcTox1HVQAuSqbTW/QI5EbvD6CYbFRQNSGPhrSMEpJFHSDRffyvQl9hira
-	 YpUZGAmfoSNsvDHT1t/zDInIE8z76R3P0JRJ3Qu/UsJ07nBKmoC9ZaSdu6Ec7dIQEqA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NzUKScJb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.34
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013034.outbound.protection.outlook.com [40.107.201.34])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797409556;
+	b=hUXQwuOY6Kfi9bdtyJEvixrpwQWvzly6ii39dqOAy0hflBcWu1wzcOUDduRWMnd/u/4F
+	 gAoApx+eyTiE4K0zf/6X/gXCvRnWLz4zCZDMuHCtvDWO5pzznkXq2bypkMYcOau0yRLWj
+	 C23yEIPvhf9pCqHSELNS8eO791ngxCJHV+ThB7Lne7RYhOVikVp5VX2ADcMk6/fN/y1Bs
+	 UBi4gbhmXd/ODMKTIN+/7MwjSirHwkggoZ+qZmL7kZt8X/qbnvD3hVOUfOsW3Ub9LO2GY
+	 nsvfOos9n7QeyWCAPYPpjpOpEDGlUthflBO7cmJ4X8BGcgFXjLTLcPHMT8G9zj41Bsg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409556;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=d5r4Mi98eutCmUE0NFnhqctHma2agLq0qbjaCEF91HY=;
+	b=QjTIcab460kMJTtyKCFvr/0i3GLElh8uKdbXkKUcND3IZxlFTbUhLhGCnV9051TqPvXd
+	 OLO1rmwY0+ZZ0j+rlbZgCFQPW/haZ5lbWdNzMGMuu86yjuHxB0LOObJ7s6JiJZ4Yj1UBH
+	 6HHS2EjczBQBva0Sp20/8ELDlQ8OZ0Zpfxffq2JIjzPGzloo/J5VLee4VuDBvdhXO++Xg
+	 /A+Ld5+9TH9Rhy4U+Y/1xGFgR2+yz9+32QUkLwvvBhSsmX2sLX8WFbX9JZ3QZ7V61s6q0
+	 6Ko/tELMtU3t7q6AjsuloSNi98wehMLUr/Pc+cHzByaggpdzFCSq/9NjHrs4MizEdSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=EUgGY8wF;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F86C606A31F;
-	Wed, 16 Dec 2026 08:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F86C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B7E606A31F;
+	Wed, 16 Dec 2026 08:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B7E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NzUKScJb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IZDiCja050+5OmgmILSpgkqeyUuPLBJT5R45psxcvqymRUBMYg6duvG31/JsL+yCbYBg2wf3KqtIrtMK6Fxf2rE1FBVwq9UZaYnPPUDg8Cpe95aUOQ938AQCRhH5rKoAVMQHAuKBjqsX/bhHWHxdwwr+0Nte3VCxX3fOFenCkYIc0/cKliv0v7SeQ+SeCxbQ7j06akz3wyDfIxshyqOh7ibmidAmVR0u+91KsaNAhV3Pv97vB6soPp3Cr723psbAOE3asCi4DruGj6yhu9fWxd5zGAykTOkTS83YBLbGGebkpwvBIDvGt1AHxr1ECOtao4Clpkzn8ILmY3xZf1Z0sA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
- b=hS9jRyioOqY5ySwUXrFWDbpTBHit9kXEXeud8frrxjmfiPThu3+4DQznGLyeUrHE6AzjKOsrtsefUNZ3OmKcjEMC8YP/BXfOP6PCdoK9P0TmdDIiZd8PBUUf9PwQj6W/Iu4X6Tj/XiQN1G1EVn0OHbgFsTNHXjjN0FAbM22MYN/tNH28T0iB0uUIFyxyL50BmBmh58Uj6488pqEcvPKv3Kxa/9Mg1cgfW12rjGG3g/tEEqwfKIDCpHq5RNAvKihGBo6OBti1/IFa7DH+YOuPt8KlrXjYw9ONdB4osl2nwgVvqivVtrUSWvOg1FHyCBDNbDRCWBd4QrHzRvNaXItMXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
- b=NzUKScJbTP6aBq0p86HDfv36ueEMjkS/EMfJLTjm8oI9DUruoMtqkm4P5Cspok1gxYaNGLJOXj3M8ImYk6yCVZ6A+Suzg+i9e+Jx0b4epLXHSp6T1egxARIlTKhqaHtBCYD1o41jcbAydgIdGsOn0RNSoFzwOLVMgyA33CT5/kk=
-Received: from CH2PR14CA0036.namprd14.prod.outlook.com (2603:10b6:610:56::16)
- by CYYPR12MB8871.namprd12.prod.outlook.com (2603:10b6:930:c2::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 08:25:05 +0000
-Received: from CH3PEPF0002457B.namprd04.prod.outlook.com
- (2603:10b6:610:56:cafe::42) by CH2PR14CA0036.outlook.office365.com
- (2603:10b6:610:56::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
- 16 Dec 2026 08:25:05 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CH3PEPF0002457B.mail.protection.outlook.com (10.167.252.21) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 08:25:04 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 02:25:04 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
- 2026 00:25:04 -0800
-Received: from xhdipdslab46.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 02:25:02 -0600
-From: Abhijit Gangurde <abhijit.gangurde@amd.com>
-To: <jgg@ziepe.ca>, <leon@kernel.org>
-CC: <nikhil.agarwal@amd.com>, <linux-rdma@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Abhijit Gangurde <abhijit.gangurde@amd.com>,
-	<stable@vger.kernel.org>
-Subject: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the IOVA page offset differs
-Date: Wed, 16 Dec 2026 13:54:53 +0530
-Message-ID: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=EUgGY8wF
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jq6SH5yc0zNlDh;
+	Wed, 16 Dec 2026 09:25:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797409551;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=d5r4Mi98eutCmUE0NFnhqctHma2agLq0qbjaCEF91HY=;
+	b=EUgGY8wFVyo9lvZQxIJGSzBqFNesTM14kfGL5HsDI18+D1LoJ6AxNEP2lp2UqbDdLwolIX
+	mP1y2kqnlux9jrbZcbfMgaTWQ2rcSvJqeWN3uXZutY0sxCPHnqgpqMkPq36pBFP+zw7V8T
+	dzBTzRGKIwhA5EbICyT887SW+T1H9jQH2lNL0prUNPDbUIdigO2Xk3EPM2Y2E5rplxEhcW
+	6rvBUYQVxeB5PRkL7e2p43DNzcJ7fPKLHn0JrP6oULVOoZP2QQ4ixREPMNtTebCyYs8aJg
+	Bh3Ha92GTwW0Qpn5K9MaYE7MbrAvY+FFwyng7MaBUOjWdguP1OVXijgF6Esmnw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
+Date: Wed, 16 Dec 2026 09:25:43 +0100
+Message-ID: <20261216082544.161614-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ayHEtP5eeny1Qrsr@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com> <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com> <ayHEtP5eeny1Qrsr@krikkit>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,119 +87,89 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PEPF0002457B:EE_|CYYPR12MB8871:EE_
-X-MS-Office365-Filtering-Correlation-Id: 78834d37-a454-4b52-1aa1-08df5b4e1655
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|11063799006|261022105027099003|6133799003|261021121427099003|261026121527099003|261026140227099003|261021123027099003|18002099003|56012099006|261009223027099003|261102123227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	5yBf0FcSjQMbZslmB0RCSwFtPkQTyywWlFmztxrDoloh3LmVpo+VzWHafArEX/5/m53vJwpn68odajFSOrq1ua+sj/1EMQ7u4aT2t5RRLvSZANyNO9i7IQFyWKBOSTt66hTpX+cih3VMocsr62ugR1ZYmAbrOKvrjFhLTeLQo/QPuxSTxUArS6s3WfQ9qoFdM7sasdAp6Hmecr+ZmLegM4BOFu1KA29irkszQI9ry33/AGq0NTFOCNAD4BvyA9B8jxqJdMQkgjDOINkGq/ugenhYjvsKLRrSt9EI/iueYZEQt6WAFCvx2fStNBY5L45lYKYsDU6E3cFXOKGy+e6yMyDAfORgtNHb69JYRZtKuJkVsZFWT/BC0L0ivRfxIAGa1UF8oC+z4Ypa/HVsCRPFCng9yqteLWv9LexnCzqLwdbaIKNzpvQK+1BHfXlIuT12cPkJxrhxSKE0qeWPgKNnhkf8cUs2nIyif0/25s/3RbdPcxWXKD6Dl1ELSvZ2QT6j2O4rjo9UDHvxoAHazaTxaIECvXFfw7pOlRFAMVULsUt+g1rnOar+wDqicJfVOnK3oZql88Uo7l0sEjdSqCxTDua81141msJXWjpVvOZRK/2FwTxlFcbmGkU+YdpnHhlYewreeYvqRJCIebLWb8J2ZjLYRteMdU3N+YW2gDtQsS1V3p6yfWG6pZgyVNzMkLTGtPAsZGEw06dTUDj5kM/4mw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(11063799006)(261022105027099003)(6133799003)(261021121427099003)(261026121527099003)(261026140227099003)(261021123027099003)(18002099003)(56012099006)(261009223027099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	0hBuW+D04YaFrCh3pdjrCn2LnjYrPbR6cUBPnjXvAbhlHSXDWM/P0USw+BdML8N/o7qmgUPT50amaNQru1vIdSRjrG2Icl7t+TXe1AACvio60ItWYXLr5zfl/5oSqEZIX5T4VsBVAx4ixPT/4sLM4EhK9ItCINch0CYqeyUQub9diP2g+CldiAgizQmw7LdUPrX0IcKQLFcYVRLsh1f+SnAaMG+6+R3W7q0c0OFB8RjKPHBTsqSNJkd+hrEhF0w7PBDqC5SleQM4Zqjwe5c0Y0xcixIgEXB1FTjb718DQQqZ22jqIAaR9d98XgG/lgwIF+Prdi/g3D6T7vhNud5gAqLN8FxL3w+xcIHERD+xjEgtcAkXjv7BnCJdC36UNnG5+uqxx+qGLeLnhvnu29ArNABZv2GDMqJzow3kfuCu5nwH1c0G7rhWwdF9dWZzB6wd
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 08:25:04.9882
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 78834d37-a454-4b52-1aa1-08df5b4e1655
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH3PEPF0002457B.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8871
+X-Rspamd-Queue-Id: 4jq6SH5yc0zNlDh
 
-__ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
-ib_umem_release() subtracts it again. Both take the number from
-ib_umem_num_pages(), which is computed from umem->iova.
+On Tue, 15 Dec 2026 23:52:36 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
+> 2026-12-09, 11:37:53 +0100, Ralf Lici wrote:
+> > diff --git a/tools/testing/selftests/net/xfrm_policy_removal.sh b/tools/testing/selftests/net/xfrm_policy_removal.sh
+> > new file mode 100755
+> > index 000000000000..bbd8e67d57ff
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/net/xfrm_policy_removal.sh
+> > @@ -0,0 +1,236 @@
+> > +#!/bin/bash
+> > +# SPDX-License-Identifier: GPL-2.0
+> > +#
+> > +# Test that removing an xfrm policy invalidates the routes that sockets
+> > +# cached while it was in place.
+> > +#
+> > +# An allow policy without templates exempts UDP to one port from an ESP
+> > +# policy with a lower priority. A connected UDP socket sends a datagram
+> > +# through the allow policy, caching a plain route, then the allow policy is
+> > +# deleted, deleted by index, expires or is flushed, and the socket sends
+> > +# again. The datagrams sent after the removal must be encrypted, as counted
+> > +# by the SA. For the flush, the output default is block instead of the ESP
+> > +# policy, so these sends must fail.
+>
+> nit: Here again (and multiple times in the script), a not-so-helpful
+> comment (a pretty verbose description of what the test does and how it
+> checks for the correct behavior, ie an implementation detail).
 
-umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
-replaces it with the IOVA the driver asks for, and does so before it can
-fail. When that IOVA has a different offset into the page than the user
-address, the range spans a different number of pages, and the number
-subtracted at release is not the number that was added.
+Ok, will drop most of the comments.
 
-Drivers that need a user buffer to start on a page boundary ask for an
-IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
-With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
-pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
-0, the driver releases the umem, and one page is subtracted. Every such
-call leaves one page in pinned_vm until the mm is destroyed, so a process
-can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
-when the call succeeds, if the device page size is smaller than
-PAGE_SIZE, because only the offset into the device page has to match.
+> It also makes it sound like only UDP would be affected (is that so?).
 
-ib_umem_num_pages() is for callers that work on CPU pages, and the pages
-that are pinned are those of the user address range, whichever IOVA the
-driver picks later. Compute it from umem->address and umem->length
-again, as it was before ib_umem_num_dma_blocks() was split out of it.
+No, any socket that caches its route is affected, as are users of a
+dst_cache such as tunnels. The test uses a connected UDP socket simply
+because it needs no peer.
 
-ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
-a zero size. That only worked because umem->iova is still 0 there;
-counted from the offset, a zero size at an unaligned offset is one page.
-Check the size directly.
+> [...]
+> > +sender() {
+> > +	local fails
+> > +	local n
+> > +	local i
+> > +
+> > +	exec 3>"/dev/udp/$1/$2" || exit 1
+> [...]
+> > +start_sender() {
+> > +	coproc SENDER {
+> > +		ip netns exec "$NS" bash -c \
+> > +			"$(declare -f sender); sender $DST $PORT"
+> > +	}
+> > +}
+> [...]
+> > +send_datagrams() {
+> > +	local fails
+> > +
+> > +	# Ask the sender for $1 datagrams
+> > +	echo "$1" >&"${SENDER[1]}" || return 1
+> > +	# and print how many of its sends failed.
+> > +	read -r -t 5 fails <&"${SENDER[0]}" || return 1
+>
+> That's a lot of obscure bash syntax for a simple test...
+>
+> Is that really the "right" way to write this test?
 
-The remaining callers have an IOVA with the same page offset as the
-address, for which the result does not change.
+Well, the test needs one socket that stays connected in the namespace
+while the policy is removed, since a new socket would look up a fresh
+route. And that socket must send on demand. That is, the test asks for 1
+datagram first, validates that it went out as plaintext, and then asks
+for 10 more and validate those too. In bash, a coprocess running in the
+namespace is the simplest way I found to keep it open and get the result
+of each send back. If you can identify a simpler way of setting this up,
+I'd be happy to adapt the test accordingly.
 
-Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
----
- drivers/infiniband/core/umem_dmabuf.c | 5 +----
- include/rdma/ib_umem.h                | 8 +++++++-
- 2 files changed, 8 insertions(+), 5 deletions(-)
+Some other tests use socat to keep the socket open in bg and look at
+counters but that wouldn't be reliable here because I can't tell socat
+when to send and when to stop based on the test's steps and reading the
+counters would then become racy.
 
-diff --git a/drivers/infiniband/core/umem_dmabuf.c b/drivers/infiniband/core/umem_dmabuf.c
-index 39b5564a4c35..8dd4ecf2dac0 100644
---- a/drivers/infiniband/core/umem_dmabuf.c
-+++ b/drivers/infiniband/core/umem_dmabuf.c
-@@ -126,7 +126,7 @@ ib_umem_dmabuf_get_with_dma_device(struct ib_device *device,
- 	unsigned long end;
- 	struct ib_umem_dmabuf *ret = ERR_PTR(-EINVAL);
- 
--	if (check_add_overflow(offset, (unsigned long)size, &end))
-+	if (!size || check_add_overflow(offset, (unsigned long)size, &end))
- 		return ret;
- 
- 	dmabuf = dma_buf_get(fd);
-@@ -149,9 +149,6 @@ ib_umem_dmabuf_get_with_dma_device(struct ib_device *device,
- 	umem->writable = ib_access_writable(access);
- 	umem->is_dmabuf = 1;
- 
--	if (!ib_umem_num_pages(umem))
--		goto out_free_umem;
--
- 	umem_dmabuf->attach = dma_buf_dynamic_attach(
- 					dmabuf,
- 					dma_device,
-diff --git a/include/rdma/ib_umem.h b/include/rdma/ib_umem.h
-index dcb645419692..added17a6e3b 100644
---- a/include/rdma/ib_umem.h
-+++ b/include/rdma/ib_umem.h
-@@ -71,9 +71,15 @@ static inline size_t ib_umem_num_dma_blocks(struct ib_umem *umem,
- 	       pgsz;
- }
- 
-+/*
-+ * Number of CPU pages the umem spans. This must stay a function of the user
-+ * range, umem->iova is replaced by ib_umem_find_best_pgsz().
-+ */
- static inline size_t ib_umem_num_pages(struct ib_umem *umem)
- {
--	return ib_umem_num_dma_blocks(umem, PAGE_SIZE);
-+	return (ALIGN(umem->address + umem->length, PAGE_SIZE) -
-+		ALIGN_DOWN(umem->address, PAGE_SIZE)) >>
-+	       PAGE_SHIFT;
- }
- 
- struct ib_udata;
+TBH a better solution exists: a python version using the net selftest
+library, which opens the socket in the netns directly and avoids coproc
+and obscure bashisms. The test would probably shrink to half of its size
+and become much more readable IMHO. But no other xfrm test is in python
+so I'd keep bash for v5 unless you prefer the python version.
+
 -- 
-2.43.0
-
+Ralf Lici
+Mandelbit Srl
