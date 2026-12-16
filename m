@@ -1,78 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458808;
-	b=nMdew+TS0cub6d2iMhvK7+5bXXKJA1Weh4UKmZONTL8Qt0iyZfzx4a8wjDgsnAlvDq1I
-	 pQVpBHJxZxb/TWN+xMPdamAIte6ghvpWe7lChufsZ+mFVvDsiT5ndHw4HDUF+ptbvh+BB
-	 7ihgttPew7gDsQ+d/pJjBdpWuQeOY7JRo3sEXfUoWNRq6zlsKsNy2JJmjo1ORzgbTLR0g
-	 gO3GWDD3fLJ66hNJ5av2IUG7WLvu2MYcUf3KmZEKkTdHWakUGFkHB+a6q4eYon2LPmAYU
-	 L7lrn9LLgz08P3KaUbFwSWwLmG9o6Mu1mPwEU5ponxE52hVUfUJDgVPj4Jw/6EgPCtg==
+	t=1797458830;
+	b=5cH+OgyEwg+8c34l3iTgtkwONqpdy1AJfAzBRulFMlhECns546VePyoDDuirgxWWfuMt
+	 5g9qzfzinsmJAEVMPUjWg1+2+9FyYjcodS8RQ8Jh1kiSquHCj/xdaLFPBf2pUOlBz7kEh
+	 tYQC8XMJvDVEV79HCuzk4IqKc9YrtYtjML/8xaqZT+LAE1Vom2pPNiDEOkEFYY3b9GyP2
+	 gKfAdB2EPXMDtdZn4731UZ0671OGI2yq4CSVm9VdUCQsNbv2EDczuf4/xXSoklIq2/d6n
+	 VRslPa1ICuqTParYow4qiAcjplWzU/ejPFl/PuaBz4wCH9QCthxOiqiLEVxBwcew6vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458808;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=veSF2HVFnfVQvqCdLC84/XC03a9nwbSQ6tmweh/bQc0=;
-	b=XZq5TZY8CFH8atHqGkegJYp6QngK6/6CW7uY5P1n6bVE3QVJ0YTtReoC+8b83EAbNyRa
-	 URYaQtupmxixAVlU2xTUOlLY+vlaLIHlIPposcjrHFVsKBjLLrYcsVdUUMsNW5RTuIGEp
-	 UooNXts/+NX4Z/Kb0s630sq1+ubFP2HZQYF09vb8IRftYaeZmXQzQVwC5axXEWfFKyFqD
-	 mUrocBnP0qSGNa9GYp+tk5zpHvvRTVDUJRTZGUhZnuc0Eljx8nwH40KHgbfcvJopDTJ+9
-	 SMzEyc/JeKg8MAzYbHvcAKv6k37jP9IBZxPWA3hY3udW/obL3YvIJ+5PTVfo+hQF9Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458830;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=aStpeYV4xtOFDb/GqGrRckEvumfu6zITwe3wsHODOzg=;
+	b=VI/pDpKwKNxuYDo+wUXmXGpnIOAKf5wp7Qn5UR2J4bNH8sfuOwMPpfoZ/yqLi82a6ty7
+	 WihqDhufzyLfA8EvwPS7Cvi5fELJ3nQixOZtpMw2Lib996d0R38iBX7VMp9lnZ07HxHsO
+	 kTO7+BYhVm1pDRa494cvG6S2GRO4MSbm4ubzPAznmM3hvFTy4o01Cf/ZHLWpin+7UlkHx
+	 qhqkzS7Q6NUmRy7oJImtf8Xd9GO1dOaKxoqG0j42164MzBRWa/8ZY3cdjl//2QZZ2TQ6b
+	 KpuMwrPvEGR29gbz69hHeq6xJDiqu6Kg0qZMykAsmJFD+TiGn1ZAYJ0lupp0WKnX+FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T6oFdx5U;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="mWzk8Q/o";
+	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wVrvn5vS;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E7560A261A;
-	Wed, 16 Dec 2026 22:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E7560A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB903606A338
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB903606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T6oFdx5U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797458808; x=1828994808;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=veSF2HVFnfVQvqCdLC84/XC03a9nwbSQ6tmweh/bQc0=;
-  b=T6oFdx5UMKi6KAvXLOTBMjj0tlXSIDR+GI7WPCu/7x5GhEJmKrUWuZK3
-   KsHl9yjlozZ3bcVj3muoT/CTBFTVmkBi8TmxeNxxk1hk6r3qEonYTEUa9
-   wc0s3oBE/zs6ZI88eUnasJNSVCQoe+J9Atjtt9msm3o9195LQaOt63/Vf
-   AAOoqO2S1BIeT6rPgpoEEemj7G2XoZVyaVwOormZ2ofR98vy1SbTp/kFS
-   Czn2QL/fkyqY28qzps0YOYqCOvtX+8cl+BrEyo6OBmzaw1tCMZGbDnIJp
-   VzZvLvso3OoWA40pHxmBIER54swWsy1BO23lgEKoYThXeEGvnOIDbS6vv
-   A==;
-X-CSE-ConnectionGUID: dFx4SoFOQ6uNnUSgzwPabw==
-X-CSE-MsgGUID: 3CncSk/qQhW/gNwDgsJy7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6576166"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6576166"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:06:48 -0800
-X-CSE-ConnectionGUID: 5+vYiZFZSDugCexRhTxtIA==
-X-CSE-MsgGUID: 2SAE3VpVTXOA7iirL05UKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17427186"
-Received: from debox1-desk4.jf.intel.com (HELO localhost) ([10.54.77.98])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:06:47 -0800
-From: "David E. Box" <david.e.box@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: "David E. Box" <david.e.box@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 7/8] platform/x86/intel/pmt: Validate telemetry regions against the BAR
-Date: Wed, 16 Dec 2026 14:06:39 -0800
-Message-ID: <d0dac5325e48177295220785476695a182aa941b.1797457966.git.david.e.box@linux.intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797457966.git.david.e.box@linux.intel.com>
-References: <cover.1797457966.git.david.e.box@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=mWzk8Q/o;
+	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wVrvn5vS
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id 07DDC13802F4
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:07:04 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 17:07:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797458822;
+	 x=1797462422; bh=aStpeYV4xtOFDb/GqGrRckEvumfu6zITwe3wsHODOzg=; b=
+	mWzk8Q/oR9dNM/T2Iu0dvdNd6auO06BlHCYh0UGlY3zPgMiPFUwLWG085DNix3bX
+	hSuPbPOQC7l0vY+RGlFPU7cujkX5izS4ZrY8r72lBzOLYb2dVAJKMTFJdIDV4ZlB
+	FwROgjJkZrm3PDlGEPUVEEJ/RqNGK9OwsoyJkUb3xb/CDZnAJiKKONYaIjcE2Ua0
+	TR0+3bwdRMTquuUZwfUUUk9fQRFkNddVhqFrxS6HGAUClbxM6/if66CZDvSuum0S
+	ef0mnoWEfcHqEKQLbppdf8MmVTpr3F8gG5WRUxAQtp/mzoN2te8VyQT7HEjnqa9t
+	a0fiTOcuhccCxWbazU74CA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797458822; x=
+	1797462422; bh=aStpeYV4xtOFDb/GqGrRckEvumfu6zITwe3wsHODOzg=; b=w
+	Vrvn5vS/p3Ne+r9wFBY2BWqywTDN+nobtgjoz1hy8yZrtWdkc+5K8Y5YGhxx8QSb
+	eQNwNb5wjuDvLYlDwK2exlQLSaeFBSET6/ZAkvKYvFcPJP//NxwYJ4kCzjw3FnhJ
+	MfkYlzl+NBJ05XkriWo1vwLANj7+UUUSrdygG0MBkKnTba+poloewqCfOQ2/95fO
+	wMEgnBQV64XwlcsBb4BGjAJVGRWHdGSNhdIZ+afpNhi2ShMPhSSf/1V062S/ySAa
+	qAtnlrDI5HCNNcvgpw/rfIQrLohcbgr77kLwoeDBQTtRlPeMXM68TWcuu/OHjSLf
+	9kn+E/WNvqxTwaddCz7zw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797458822; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:mFjmAuBf2sNYQoYzfr3L+1eLSOkIccuKAVqd1tD2zr5Pq0e
+	GIpz/vmBlPSo0GOULrzgzszNcYCg/uSJq7Xu3p7E6iLHsMoo1+HsUypIKdHDQP0b
+	6d9/wGu1U1SXNTRFSW+AkZd0+gT+VwdXdDSlUs0bY52nza3GcBzR2otVH1sPheI3
+	QyFwABfByct5P8KZZkVy8gC5ZB1sCZIUf0cVLc/+WwkCkuNc6Bt+5xC23WcOfCHd
+	Nt4c7JtxMTP9fflPZEWzwM1KpS3txY/SBij1zugrfUHaBJPW/VvkxTT5uzLwqL7g
+	ASgXAZ2AeSE7CptEUFCzBfJclnSeliXrlrkj9Vw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:j/PGjGj4JP6AKe9VsxYw4NyGZnEGxOxSW/auGrk+h0k=:qczib2RKh5LAwDofr4y6NYbcFSaFPK8GUKTo/iNKG+Y=;
+X-ME-Sender: <xms:hQsja6ulX-sxYNpmhslj-tsHHJajbUOvY6iM1l4Qvi-4fKEF5P6G6g>
+    <xme:hQsja6T_wwUTH09tAoQhlzsl1hCSX6bgUMbF-Efc9zsdZvYby4D_bW7ykzxZhNQ_k
+    17VIZY5Xp2_72RAq0xUjfWy8AGCrab6TDIswJrjHelf686uCxtTDSQ>
+X-ME-Proxy-Cause: dmFkZTEsM9ls3IU4FLdN7jX8iLuH82HcBaj73raMNALWGiCfbsBTpkOcEZGpWSxS6W37mS
+    7l6ZP2FIk/dREWMGoVbQIup0rahAHYXCSxW+qhSDTCXpLOtXP38Gp6olwxrk4gWOGo/19h
+    yOUFLsNUL5aVcfnjY6pb4Fx3qHUshzYXnZNiwwg7SiI6uLeCz11lfUpt5HBYpIpoMrL2b9
+    d0WeIL5z6bGwWmo8xroF00+WNP6BQ1SwdOZIfN6M5/6VlXn/l/0V2FPcKjnMzAmIsZqy8O
+    sKoZVGisrrIX++xDZC7SJNX3bjjlOAsUiXyTGesRrKhv7g1heyWWViI15YheP6NN0z0epN
+    UasQ4JEpOZN7m2hqfJqvM699ie/n2DS6Uh6QfwinUOzMzgzjMhUPovY617MpFa7vkUNtQy
+    4pudHo8PBJoKfOMsZCqogsJH7a7yDgsEIbFJqVIaOLt7FD/9qFX0I3VnvEfc0rBhjumYzz
+    UfzopAVud0J+tFy6sOEypMaAPgx59WyJQKsGl3aW2VuTWHr5UeUVSYGw4CHUVXm9lX13Z3
+    Gdrjxk2/8xCF3p6QpeczNECmU7NmxGSMPgPpDjfj3F3fgeVY8Gd7Ixcoh2oouY0CMJeBOy
+    BisXZt6Wp84cy4dJUkbANk6g2nMWR3f/0DFrU1riCQBOXUnztIjKO7/+kQYg
+X-ME-Proxy: <xmx:hQsja57sk-dWnxMNwtg18_IZkTz9ahwAwPdscldaLPsAf-tQoVNybA>
+    <xmx:hQsjayTSeMSyeOyfMyDrPgwiRsj0CGTWeALupQf3QbbFlQoQ_OXtxQ>
+    <xmx:hQsja53XHlIqPQomtgYkK49VcytI8In6BhRyiPNwRP5OCAt5r9aEkQ>
+    <xmx:hQsja54jAAtV-IuuTO0dhhAoUOU8e7lI6UcX8jJf46KYWRt83c_s-w>
+    <xmx:hgsjazU3uff1s2RwUPNof5eujG0M0gVyIiYgm7jIWYvFMgbQywLH4RZC>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 80368B6006F; Wed, 16 Dec 2026 17:07:01 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,93 +115,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AaL02cyoLW3g
+Date: Wed, 16 Dec 2026 17:06:41 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Andy Lutomirski" <luto@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
+ "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
+ "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
+ "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <1797454996.4f95cbce3746e521@bacik.io>
+In-Reply-To: 
+ <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
+ <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-pmt_resolve_access_pci() computes the base address of a telemetry or
-crashlog region from the base offset and BAR index in the device's
-discovery header, and the region size also comes from the device. The
-resulting range is ioremapped by intel_pmt_dev_register() and can be
-mmapped by userspace through sysfs, but it is never checked against the
-BAR it claims to be in. A malicious or broken device can therefore
-direct the driver at MMIO outside its BAR. For ACCESS_BARID the BAR
-index is three bits, so it may also select BAR 6 or 7, which are not
-standard BARs.
+On Wed, Dec 16, 2026 at 12:32:30PM -0800, Andy Lutomirski wrote:
+> Doesn't the fact that execve doesn't change it (and setuid doesn't
+> change it, etc) seem like a further indication that this design is
+> problematic?
 
-Check the region against its BAR before it is mapped: the BAR holding the
-discovery table for ACCESS_LOCAL, or the BAR named in the header for
-ACCESS_BARID.
+You're right about execve().  The new program didn't open the file, it
+inherited it, just like a child does.  It already gets a new process keyring
+there, so in v3 it'll get a new cookie too.
 
-Fixes: e2729113ce66 ("platform/x86: Intel PMT class driver")
-Signed-off-by: David E. Box <david.e.box@linux.intel.com>
----
-V2 - No changes
+setuid() should keep it.  That's still the same program, and it did open the
+file.
 
- drivers/platform/x86/intel/pmt/class.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Thanks,
 
-diff --git a/drivers/platform/x86/intel/pmt/class.c b/drivers/platform/x86/=
-intel/pmt/class.c
-index 2b11c4012f6a..8f87f8db3966 100644
---- a/drivers/platform/x86/intel/pmt/class.c
-+++ b/drivers/platform/x86/intel/pmt/class.c
-@@ -214,6 +214,10 @@ static int pmt_resolve_access_pci(struct intel_pmt_ent=
-ry *entry,
- 	struct device *dev =3D &ivdev->auxdev.dev;
- 	struct intel_pmt_header *header =3D &entry->header;
- 	struct resource *disc_res;
-+	struct resource res;
-+	/* BAR the region lives in, the discovery BAR unless the device names one=
- */
-+	unsigned int bar =3D ivdev->tbir;
-+	int ret;
- 	u8 bir;
-=20
- 	/*
-@@ -258,6 +262,7 @@ static int pmt_resolve_access_pci(struct intel_pmt_entr=
-y *entry,
- 				   (disc_res->start <=3D pci_resource_end(pci_dev, i))) {
- 					entry->base_addr =3D pci_resource_start(pci_dev, i) +
- 							   header->base_offset;
-+					bar =3D i;
- 					break;
- 				}
- 			if (!entry->base_addr)
-@@ -280,6 +285,7 @@ static int pmt_resolve_access_pci(struct intel_pmt_entr=
-y *entry,
- 		 */
- 		entry->base_addr =3D pci_resource_start(pci_dev, bir) +
- 				   GET_ADDRESS(header->base_offset);
-+		bar =3D bir;
- 		break;
- 	default:
- 		dev_err(dev, "Unsupported access type %d\n",
-@@ -287,6 +293,20 @@ static int pmt_resolve_access_pci(struct intel_pmt_ent=
-ry *entry,
- 		return -EINVAL;
- 	}
-=20
-+	/*
-+	 * The base offset and size come from the device. Make sure the region
-+	 * lies within the BAR it claims to be in before it is mapped.
-+	 */
-+	if (header->size) {
-+		res =3D DEFINE_RES_MEM(entry->base_addr, header->size);
-+
-+		ret =3D intel_vsec_check_bar_resource(ivdev, bar, &res);
-+		if (ret) {
-+			dev_err(dev, "Region %pR is outside of its BAR\n", &res);
-+			return ret;
-+		}
-+	}
-+
- 	return 0;
- }
-=20
-@@ -574,3 +594,4 @@ module_exit(pmt_class_exit);
- MODULE_AUTHOR("Alexander Duyck <alexander.h.duyck@linux.intel.com>");
- MODULE_DESCRIPTION("Intel PMT Class driver");
- MODULE_LICENSE("GPL v2");
-+MODULE_IMPORT_NS("INTEL_VSEC");
---=20
-2.53.0
-
+Josef
