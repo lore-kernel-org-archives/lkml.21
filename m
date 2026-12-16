@@ -1,68 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407611;
-	b=5nLOxADIxtT7FY+APVg09+OrwbS0kv9IEWA5o84giZUNPeR3/18XVcvYQXhtoMLuOAdp
-	 R+VDwK3gQFgDc4FI4jsaNJmeMUID018vKKUq5hornm3NgeOtGr5A/jHiJgL/bqnORxcpC
-	 FN4j9xBNnz0EGnSHYpSv0L6gpoT1ZJCv3ID8NBudiSj+/j12p704s/lf2NFgGYS42PzGC
-	 qJbBTUVbuJeTyZWtPoehd7nPn8gUH8WDeVWEqAiKZiTm6lR/nE339PdKiJdDahmtBUq8/
-	 4+Hy8MY1fw2wukd7P1fsIPYBgOIzGWAv/KlrLRH0KCdeQhblE+2M/NaQl3j4lNNX6jw==
+	t=1797407623;
+	b=Tdc6wNojG07Teg/vBRQhvM01Xwa23QRO5nM4bR3yu9G0zjPia/0t7VmcJ4qarWbStVMa
+	 UHJBqtgP15WFCqBGg7D98szZhwzQW/VQ5EWsIM8VdqMrrKCW4vD12jqGeSwGODidhP8vy
+	 pWwkDh5nPjl7r/8OU6oD/TNpTxnfv52Q5JSG0onu0HyswZ9o3jjcOjsJOIn+Rmau3rKBm
+	 U2/9Bez+8SS2vqEhJeVe+/mUV6X1YHEyV/Zsob4Y1D/Nd/sCeCNPFvxgHZjObY1jTNBqO
+	 ks8QIS+HPRTkrDut7L4QHjXGsZ5j8mmyLuLLMFupsD+l1N5WFI+NzA4H4RfmqqruP8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407611;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
-	b=PV5cDtdrLWyAnTM5wcMZb5dMXI3fiKGxMF0unxvUuwLH4TNhjlHS4u4qZ4M9w220i43J
-	 VXa2jJ0ZhlzhU/PaT/oWDdnVq28hafFL2rip9xHdte3lY6NBOoJY52OwnJY2mInsvAGxZ
-	 sVD5XN8R9mNAw7DHSeNa7VdXE7EdwmweYpb2TjYIGMny4NwXpdmS1UxNnwn5nc/tPrDip
-	 6pMC3gUzLPYPdtw8Lh8kqixM8fklSVaCjQ5Di0NZi/aikFFvR3SWi/ORLjv+F/8840Gxi
-	 Gi21pqxUaSgCJJXe0Oiu7QUX0P0WLbHxWJv0eTfbnZiBpGmAAl55dUELucm6TlRWU+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407623;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=hi0U33NAFPmMXU05iS5Es+OnTwf3CLjqGOc2rkRl0uU=;
+	b=0QR4nyMb15RTCs9lJViRjszD7XYRr4C6aKMImh7DDaxu4WwPpAyZ+pqh647swNE0r9ZW
+	 w/JgHH8HZj0cC/uFdAkpctf+ZlUGOoMQfaoVlUSqXbl5E0fgAZo/6hp7e4ewS6ZNtezax
+	 w7fgZl1P857HUt+oE2EVdmZQxHj5f18MWoqGPVyBkrjNtOS2FYGBn532dA7/MSblPWebm
+	 XIMkd9POSHh2s4F01rd2QBYsowltg34PyuuP7L9iJl6SVgZ7sbux+5w0T4gTQq1ZWi6VJ
+	 eaWvWKJpQgl75MoNYl3D2U9OvxG113fKmtesdAZExKEE4CeuQ7Y2FU7SAo9XMmRcWIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kYwMX0Jw;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C294606A32C;
-	Wed, 16 Dec 2026 07:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C294606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C32606A329
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C32606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kYwMX0Jw
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1975753eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:53:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797407610; x=1828943610;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
-  b=Jrs3xFIGmgL+Yr9H43IpWJ8fWbVZJ5aZbSOAUqetz96znFAv9XLfWKFO
-   qezK5rllp8/StNEKOprvEqLDUwT8yqkSwxhUw9lfBFYWykfLJ1PVQS3h1
-   cPHHpBJ+3EcI0aGxKuqGOBSIjPRBjW+sa5Le6OYZ99gYZLd/E3i4Ucs7m
-   PSVMZE+lPso31p3iqUgf4L315UMLnn0RKx/BXo5vf37oNReftrAWlAR45
-   EkIw8/+FZoMX8sxZRs5eFM98zq+zHGCEPRdUcylVaJbB1l1wfSHWBXlZP
-   4Pfjz2pJ1sIlE/UPekqO8uKNCirjm0OSdtW8N0/fn3r8cvkO80VODUzWH
-   g==;
-X-CSE-ConnectionGUID: LzjHsPcBRKW16SkN9LDsBA==
-X-CSE-MsgGUID: uVc2MLWVS7254crECeZu+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488738"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6488738"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:28 -0800
-X-CSE-ConnectionGUID: GRl1fRncS5+GtZZWFw4UAw==
-X-CSE-MsgGUID: +9TUoE4rSi2KV5BfcPttPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19258320"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:23 -0800
-Message-ID: <3fbda995-3f70-4a8a-b699-76b9d7ba6a73@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:53:20 +0800
+        d=google.com; s=20260707; t=1797407622; x=1798012422; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hi0U33NAFPmMXU05iS5Es+OnTwf3CLjqGOc2rkRl0uU=;
+        b=kYwMX0JwwcvQR70o43e2Xsj0qWXUE/wKSGlJvVCoHMzFhH+e5JdAMeXGaSPBqIK078
+         2nXWb+Jr1+iiUp9ZLeyNf799rjc5JH52fwLIk76s+w1r/QKPnRUOJdihEkZVEy04dey8
+         U/AMWUxxwvf4u6mt+QquHATVj4+CphUW83yOzidlUucIiePTOU9bamTMuj1zeb4hSYr2
+         V721ldpdDOPOg+7xo4pHIt3Q77EYNc8oQauUiUania3hPaaccXyFiFyM3rQFveCThNaj
+         eEeAeR/MSi92DUjfguoLd7HT1VfctGJUYtc3mmqAJieCZh0Khg+05mYBkSdmaAuj1DJc
+         iy4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797407622; x=1798012422;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hi0U33NAFPmMXU05iS5Es+OnTwf3CLjqGOc2rkRl0uU=;
+        b=IBnxW6v9KtgLUy07AkJf0NAqgotu0ChutRUmlnhvTQTYXwfMA8wDKmAzyN3KKtA2Zo
+         f88TseneisipHApgyznUDlGdz5VXNk9OR8Ta6xHd6gtJlqcQaEBmcxncuZ4BzDOztLhS
+         kJdP7NRvgBrnYIzx6swHrzTELRPYe4xXsc9QuW7xCD/1FXPzbyqD01dbqApRTj6wpHS6
+         ZnLiMEeIAY3z4ebYhx92P9wQNVFzWY8paHdnJ/KLchq5rcAZ1XHRppgBsMSvEqoX3L/k
+         5E9fnf6eZSgwfZh/kqhzfMXwtp4sk/JP5VVhOLVRzoHxk5phL4fdoP0H5jmb2k5qS6n1
+         VqSw==
+X-Forwarded-Encrypted: i=1; AL+hErF7vQyElMLkqMxmTr0Gap/76W1Nz6uyA7PL7RbiUSvac692bn90wGC3NERTO4uUuI221dv3xuMZDDfZSa4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWv+JXb/R6vJEDmy1FequHArHi5ZHf0pzywobYIHpgfd1QHkFm
+	1LjB+CrBqfDO0y6BNrA0p1zJRTOypZuOGE9BPTfBN1TbvVB5jLWNyGdWCRvx23Qa8Gt4U796S8v
+	44HN1VNkb5w==
+X-Received: from dybkc34.prod.google.com ([2002:a05:7301:3922:b0:389:fbcc:cdf0])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:4350:b0:387:465a:8e77
+ with SMTP id 5a478bee46e88-38a542d72b3mr2665851eec.16.1797407621199; Tue, 15
+ Dec 2026 23:53:41 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:52:34 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,144 +75,357 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, =?UTF-8?Q?=C5=81ukasz_Sobala?=
- <lsobala1@gmail.com>, Baolu Lu <baolu.lu@linux.dev>,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>,
- Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
- Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Subject: Re: [PATCH v5] iommu/vt-d: Disable superpages on Haswell when
- integrated
-To: Tobias Laas <tobias.laas@posteo.de>,
- Laurence Oberman <loberman@redhat.com>
-References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
- <20261211230317.809355-1-lsobala1@gmail.com>
- <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
- <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
- <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216075243.1039370-1-irogers@google.com>
+Subject: [PATCH v3 0/9] perf stat bperf cgroup: Optimize context-switch
+ scaling and lift 128-event limit
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/15/2026 4:46 PM, Tobias Laas wrote:
-> Intel Haswell client processors have two DMAR units, one for the
-> integrated graphics (dmar0) and one for all other devices (dmar1). While
-> the latter supports superpages, they must be disabled when the integrated
-> graphics is enabled to avoid DMAR faults. According to section 3.1 of
-> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-> and 329001-007), the BIOS is required to disable superpages in this case,
-> but unfortunately some implementations fail to do so.
-> 
-> This can result in DMAR faults such as:
-> DMAR: DRHD: handling fault status reg 3
-> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
-> 
-> Before v6.13-rc1, the superpage level used was the smallest common
-> denominator across all DMAR units. Since the Haswell graphics DMAR unit
-> reports SLLPS = 0, superpages were not used when the integrated graphics
-> was enabled. In this case, the BIOS exposes two DMAR units; it only
-> exposes one DMAR unit when integrated graphics is disabled.
-> 
-> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> changed this by determining the supported superpage level independently
-> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
-> mappings even though the graphics DMAR unit does not support them,
-> resulting in the faults described above.
-> 
-> Various non-graphics devices can trigger these when intel_iommu=on,
-> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
-> 
-> The issue is more easily triggered with commit 9b8b84879d4a ("block:
-> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
-> max_sectors limit from 2560 to 8192. Since a superpage mapping can be used
-> for I/O requests when max_sectors >= 4089, this change uncovers the problem
-> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-> connected to the Intel AHCI controller due to DMAR faults.
-> 
-> The issue can also be reproduced with the following commands:
-> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
->                                                  # v6.17-rc1
-> echo 64 > /proc/sys/vm/nr_hugepages
-> fio --name=sp --filename=/dev/sda --direct=1 --readonly \
->      --rw=read --bs=2M --iomem=mmaphuge --iodepth=8 --ioengine=libaio \
->      --runtime=30 --time_based
-> 
-> Since booting with intel_iommu=on,sp_off avoids the problem, disable
-> superpages early during boot with a PCI class fixup when a Haswell
-> integrated graphics device is present (using INTEL_HSW_IDS from
-> include/drm/intel/pciids.h ).
-> 
-> The issue appears to be limited to Haswell client processors: earlier
-> Intel Core generations do not support superpages in their IOMMUs, while
-> both DMAR units support superpages starting with Broadwell.
-> 
-> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
-> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
-> 
-> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> Reported-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Closes:https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
-> Reported-by: Šimon Pospíchal<70sp@protonmail.com>
-> Closes:https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.com
-> Reported-by: Aigeus<info@aigeus.net>
-> Closes:https://lore.kernel.org/4jYFZS1pGVz2ScQ9@mailsubfra1001.protonmail.ch
-> Reported-by: Tobias Laas<tobias.laas@posteo.de>
-> Closes:https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
-> Reported-by: Łukasz Sobala<lsobala1@gmail.com>
-> Closes:https://lore.kernel.org/CAMmVqTEg=iT5- 
-> MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com
-> Suggested-by: Bart Van Assche<bvanassche@acm.org>
-> Suggested-by: Laurence Oberman<loberman@redhat.com>
-> Suggested-by: Łukasz Sobala<lsobala1@gmail.com>
-> Suggested-by: Baolu Lu<baolu.lu@linux.intel.com>
-> Link:https://askubuntu.com/q/1565093
-> Link:https://bugzilla.kernel.org/show_bug.cgi?id=220693
-> Link:https://bugzilla.kernel.org/show_bug.cgi?id=221545
-> Link:https://bugs.debian.org/1112627
-> Link:https://github.com/omacom/omarchy/issues/12550
-> Link:https://github.com/omacom/omarchy/issues/14160
-> Link:https://lore.kernel.org/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yawk.at
-> Signed-off-by: Tobias Laas<tobias.laas@posteo.de>
-> Co-developed-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Signed-off-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Co-developed-by: Šimon Pospíchal<70sp@protonmail.com>
-> Signed-off-by: Šimon Pospíchal<70sp@protonmail.com>
-> Reviewed-by: Laurence Oberman<loberman@redhat.com>
-> Tested-by: Łukasz Sobala<lsobala1@gmail.com>
-> Tested-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Cc:stable@vger.kernel.org
-> ---
-> Chnages in v5:
-> - Move the early return from the for loop to a separate if statement for
->    better readability (suggested by Baolu Lu)
-> - Skip the quirk if no iommu was detected to avoid a misleading log entry
->    (suggested by Łukasz Sobala)
-> - Add Łukasz Sobala's report
-> Changes in v4:
-> - Resending because my email client broke the lines incorrectly
-> Changes in v3:
-> - Minor update of the loop to only call risky_device when there is a match
->    to avoid warnings for devices where the quirk does not apply
->    (identified by Sashiko AI review)
-> Changes in v2:
-> - Fixed a logical error in the description identified by Sashiko AI review
-> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
->    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
->    include/drm/intel/pciids.h as suggested by Sashiko AI review
-> ---
->   drivers/iommu/intel/iommu.c | 32 ++++++++++++++++++++++++++++++++
->   1 file changed, 32 insertions(+)
+When running `perf stat --bpf-counters --for-each-cgroup` with many
+multiplexed events and nested cgroups, on_cgrp_switch() executes on
+PERF_COUNT_SW_CGROUP_SWITCHES inside prepare_task_switch() while
+holding rq->lock with interrupts disabled. Previously, it performed
+O(N * depth) cgrp_readings updates on every cgroup switch (even for
+multiplexed-out events with delta_running == 0), walked the cgroup
+ancestor hierarchy and hashed each level on every switch, strided
+across CPUs in the events BPF_MAP_TYPE_PERF_EVENT_ARRAY, and capped
+events at 128 due to BPF verifier limits on bounded loops.
 
-Queued for iommu/next. Thanks!
+This series optimizes the perf tool and its bperf_cgroup BPF skeleton
+without requiring any kernel changes:
+
+1. Populate the events and cgrp_idx maps before attaching
+   on_cgrp_switch (fixing an initialization race) and drop dead
+   bpf_map_update_elem() fallbacks on PERCPU_ARRAY lookups.
+2. Transpose the events perf_event_array from idx * num_cpus + cpu to
+   cpu * num_events + idx so per-CPU event pointers are contiguous,
+   and remove the unused num_cpus rodata variable.
+3. Cache leaf-to-monitored-ancestor cgroup mappings in a per-CPU
+   2-way set-associative PERCPU_ARRAY (cgrp_ancestors, 256..2048 sets
+   holding 512..4096 leaf cgroups per CPU) for both cgroup v1 and v2,
+   making steady-state ancestor lookup O(1) without cross-CPU locking
+   while keeping bpf_get_current_ancestor_cgroup_id() on cgroup v2
+   misses for lockdown=confidentiality compatibility.
+4. Cache /sys/devices/system/cpu/possible (with empty-sysfs fallback)
+   and an O(1) logical-CPU-to-slot table at load time so PERCPU_ARRAY
+   buffers are indexed densely by possible-CPU slot rather than logical
+   CPU ID on hosts with a non-contiguous cpu_possible_mask.
+5. Move the per-switch ancestor snapshot off the BPF stack into a
+   single-entry cpu_state PERCPU_ARRAY (keeping prev_readings as a
+   separate PERCPU_ARRAY sized to num_events so cpu_state stays a
+   single 64-byte cache line) and outline the 128-event loop body into
+   global subprog bperf_process_event_legacy().
+6. Decouple per-cgroup enabled runtime and a seqlock into cgrp_runtime
+   updated O(depth) per switch from a per-CPU non-pinned reference
+   perf_event read first in the pass (staying in perf_clock() with no
+   extra ktime call, automatically excluding CPU offline/hotplug gaps,
+   and self-healing mid-pass with state->delta_ena propagated to
+   end_cgrp_runtime()); exclude pinned leaders and group siblings via
+   a frozen .rodata pinned_mask; track per-event exclude_guest in a
+   cacheline-aligned .bss event_cfg so mixed exclude_guest sessions
+   never leak guest runtime across cgroups on KVM hosts with mediated
+   guest PMU; gate seqlock atomics on a cacheline-aligned .bss reading
+   flag toggled only at live interval read start/end; verify
+   cgrp_runtime consistency in 16-event batches with yield-first
+   backoff; skip cgrp_readings updates for matching inactive events;
+   and clamp credited enabled deltas to max(delta_ena_ev, delta_run)
+   (plus prev_raw_counts->ena in userspace) so cumulative enabled time
+   stays monotonic across coarse clock ticks, loop-offset jitter, and
+   perf stat -I intervals.
+7. Probe BPF_F_CPU support (Linux 7.0+) via bpf_map_lookup_elem_flags()
+   and use per-CPU dirty re-reads per batch in live interval mode when
+   1 CPU is dirty on a multi-CPU host or up to 4 CPUs are dirty on
+   high-CPU systems (nr_possible >= nr_dirty * 16), falling back to an
+   all-CPU pass otherwise.
+8. Add open-coded numeric iterator programs (on_cgrp_switch /
+   trigger_read using bpf_iter_num_new/next/destroy, Linux 6.4+) to
+   scale up to 1024 events with an inlined hot loop, alongside separate
+   kfunc-free legacy programs (on_cgrp_switch_legacy /
+   trigger_read_legacy, 128-event cap); probe iterator loadability via
+   a single quiet minimal skeleton load only when per-cgroup events are
+   in (128, 1024]; and select legacy programs directly whenever
+   num_events <= 128 so common <= 128-event runs never require a probe,
+   fallback reload, or duplicate map allocation on any kernel.
+9. Expand stat_bpf_counters_cgrp.sh with 16-event multiplexed cycles
+   and 150-event cpu-clock checks (probing 129 events on CPU 0 for
+   libbpf < 1.2 or unsupported kfunc JIT skip detection).
+
+Changes since v2
+----------------
+- Patch 4 (possible-CPU slot mapping):
+  * Guard against an empty /sys/devices/system/cpu/possible sysfs
+    reading (checking buf && buf[0] != '\0' and
+    perf_cpu_map__has_any_cpu_or_is_empty()) so it falls back cleanly
+    to 0..(cpu__max_cpu() - 1).
+- Patch 5 (cpu_state scratch & outlined legacy loop):
+  * Keep prev_readings as a separate PERCPU_ARRAY sized to num_events
+    instead of embedding a fixed MAX_EVENTS array inside cpu_state.
+    This keeps cpu_state to a single 64-byte cache line (avoiding the
+    24 KiB/CPU allocation at 1024 events in patch 8 that risked 32 KiB
+    per-CPU chunk exhaustion on large hosts and during probes), while
+    percpu_array_map_gen_lookup() keeps prev_readings lookups inlined.
+- Patch 6 (decoupled enabled runtime & seqlock):
+  * Pass a pinned-event bitmask (covering pinned leaders and their
+    group siblings) in frozen .rodata so pinned events are never
+    elected as ref_idx, never write ena_adj, and skip cgrp_readings
+    when frozen or inactive while userspace sets ena = run.
+  * Store delta_ena in struct bperf_cpu_state and separate seeded /
+    ref_valid / ref_ok flags; clear ref_ok only on read failure (not
+    delta_ena == 0) so mid-pass ref_idx self-healing propagates
+    state->delta_ena to end_cgrp_runtime() without losing enabled time
+    or thrashing on coarse clocks.
+  * Populate per-event exclude_guest flags in a cacheline-aligned .bss
+    event_cfg after evsel__open_per_cpu() finalizes attr.exclude_guest;
+    when a session mixes exclude_guest=0 and exclude_guest=1 events,
+    prefer the majority cohort for ref_idx and record exact ena_adj on
+    inactive switches for the opposite domain whenever
+    delta_ena_ev != delta_ena so guest runtime never leaks across
+    cgroups on KVM hosts with mediated guest PMU.
+  * Advance prev_readings[idx].enabled by delta_ena on matching
+    inactive skips, clamp each non-skip switch's credited enabled
+    advance to max(delta_ena_ev, delta_run), and clamp userspace ena
+    against prev_raw_counts->ena so cumulative enabled time stays exact
+    and monotonically non-decreasing across coarse clock ticks,
+    loop-offset jitter, and perf stat -I intervals without unsigned
+    delta underflow.
+  * Place enabled, reading, and event_cfg on separate 64-byte cache
+    lines (__aligned(64), verified under both clang and bpf-gcc) and
+    keep reading toggled only at live interval read start/end to avoid
+    cross-CPU cacheline bouncing.
+  * Verify cgrp_runtime consistency in 16-event batches
+    (BPERF_CGROUP_SEQ_BATCH) reusing clean rt_end snapshots, yield once
+    before sleeping 20 us on transient odd-seq retries, and divide
+    evlist_size / nr_cgroups before multiplying by total_cpus in
+    setup_rodata().
+- Patch 7 (BPF_F_CPU dirty re-reads):
+  * Adapt bperf_cgrp__reread_dirty_percpu() to batched event re-reads
+    and the shared yield-first backoff helper.
+- Patch 8 (bpf_iter_num scaling):
+  * Drop redundant btf__load_vmlinux_btf() and <bpf/btf.h> from
+    bperf_cgrp__probe_iter() (a single quiet minimal skeleton load
+    checks both vmlinux BTF and kfunc JIT support in one BTF parse).
+  * Bound-check compile-time limits in cmd_stat() so probing only runs
+    when per-cgroup events are in (128, 1024], and select the
+    kfunc-free legacy programs directly whenever num_events <= 128 to
+    eliminate speculative fallback reloads and duplicate map
+    allocations on all kernels.
+  * Clarify commit message ("kernels lacking bpf_iter_num_new in
+    vmlinux BTF" instead of "kernels without BTF").
+- Patch 9 (shell test):
+  * Probe with 129 events on CPU 0 in check_many_events() so cmd_stat()
+    exercises bperf_cgroup__max_events() when detecting libbpf < 1.2 or
+    unsupported kfunc JIT.
+
+Changes since v1
+----------------
+- Split v1's patch 4 into four smaller, self-contained patches:
+  * Patch 4: Cache /sys/devices/system/cpu/possible and an O(1)
+    logical-CPU-to-slot table for non-contiguous cpu_possible_mask
+    hosts, plus explicit standard libc includes.
+  * Patch 5: Move per-switch ancestor scratch into single-entry
+    cpu_state PERCPU_ARRAY and outline bperf_process_event_legacy().
+  * Patch 6: Decoupled cgroup enabled runtime, gated seqlock, and
+    inactive-event skipping.
+  * Patch 7: Standalone BPF_F_CPU per-CPU dirty re-read path for
+    interval mode.
+- Patch 3 (ancestor cache):
+  * Check bpf_get_current_cgroup_id() against leaf_id at each ancestor
+    level during cgroup v2 cache-miss walks (and stop once cgrp_id ==
+    leaf_id), preventing a stale cache entry if a task migrates
+    mid-walk.
+  * Restrict cache insertions to IRQ-disabled on_cgrp_switch() (where
+    perf_cgroup_attach()'s synchronous IPI under cgroup_mutex blocks
+    A->B->A task migration); trigger_read() still benefits from cache
+    hits without inserting on misses.
+- Patch 6 (decoupled enabled runtime & seqlock):
+  * Replace bpf_ktime_get_ns() with a per-CPU reference perf_event
+    (ref_idx) read first in the pass (self-healing if an event fails
+    to read) and track signed ena_adj = eff_delta_ena - delta_ena in
+    struct bperf_cgroup_val. Staying entirely in perf_clock() excludes
+    CPU offline/hotplug gaps automatically and keeps never-multiplexed
+    events exact even when co-monitored with multiplexed events.
+  * Propagate bperf_cgrp__sync_counters() errors (ignoring -ENXIO for
+    offline CPUs), add an EINTR-safe nanosleep quiesce fallback if
+    BPF_PROG_TEST_RUN fails (CONFIG_NET=n), and use acquire/release
+    ordering on enabled.
+  * Fix odd-seq retry handling, add acquire fences between seqlock map
+    reads for weakly ordered architectures, and restore prev_raw_counts
+    on retry exhaustion so torn counts are never saved.
+- Patch 7 (BPF_F_CPU dirty re-reads):
+  * Gate per-CPU BPF_F_CPU re-reads on nr_possible > 1 && (nr_dirty ==
+    1 || (nr_dirty <= 4 && nr_possible >= nr_dirty * 16)) to avoid
+    extra bpf() syscall overhead on small-to-medium hosts.
+- Patch 8 (bpf_iter_num scaling):
+  * Split kfunc-free on_cgrp_switch_legacy / trigger_read_legacy entry
+    points from the iterator programs so pre-6.4 kernels and kernels
+    with bpf_jit_enable=0 / CONFIG_BPF_JIT=n / no arch kfunc JIT fall
+    back cleanly without failing libbpf kfunc relocation or verifier
+    load.
+  * Guard iterator code with #ifdef bpf_for for LIBBPF_DYNAMIC=1
+    (libbpf 1.0/1.1) and append a complete struct bpf_iter_num
+    definition in bpf_skel.mak when vmlinux.h comes from a pre-6.4
+    kernel (GEN_VMLINUX_H=1) so BTF emits BTF_KIND_STRUCT rather than
+    BTF_KIND_FWD and kfunc resolution works when run on Linux 6.4+.
+  * Preserve the iterator cap on -EPERM during probing so unprivileged
+    callers see the real load error rather than a misleading 128-event
+    warning.
+- Patch 9 (shell test):
+  * Preserve diagnostic output on subcommand failure under set -e,
+    strip non-numeric suffixes from kernel version parsing, and skip
+    check_many_events() when BPF JIT is disabled/absent, the kernel/
+    arch JIT rejects kfunc calls, or perf was built against libbpf
+    < 1.2.
+
+Benchmark Summary
+-----------------
+Measured in virtme-ng KVM on stock Linux 7.4.0-rc1 (4 vCPUs on Intel
+Core i7-14700, 3 independent runs totaling 21 interleaved trials of
+10k real PERF_COUNT_SW_CGROUP_SWITCHES, kernel.bpf_stats_enabled=1)
+on a multiplexed model (K=8 active, N-8 inactive events, matching
+perf stat map sizing). Because the host had concurrent background load
+during KVM runs, each value is the median of the 3 runs' unpreempted
+trial minimums. "read_value only" is a control BPF program that loops
+N times calling only bpf_perf_event_read_value() with no cgroup or map
+work, showing the lower bound for a tool-only implementation:
+
+  Depth 1 (1 monitored cgroup/switch, flat containers), ns/run:
+    N     Before     After   read_value only   Delta
+    8      731 ns    756 ns         670 ns     +3.4%
+    64    3014 ns   2915 ns        2658 ns     -3.3%
+    128   5569 ns   5413 ns        5077 ns     -2.8%
+    256  10855 ns  10406 ns        9763 ns     -4.1%
+    512  20971 ns  20074 ns       18616 ns     -4.3%
+
+  Depth 4 (4 monitored ancestors/switch, hierarchical), ns/run:
+    N     Before     After   read_value only   Delta
+    8      809 ns    838 ns         670 ns     +3.6%
+    64    3419 ns   2979 ns        2718 ns    -12.9%
+    128   6535 ns   5610 ns        5239 ns    -14.1%
+    256  12314 ns  10424 ns        9667 ns    -15.4%
+    512  24304 ns  20150 ns       18846 ns    -17.1%
+
+At N=8 with all 8 events active, the 2-way ancestor cache lookup and
+cgrp_runtime update add ~25-29 ns. For multiplexed workloads
+(N=64..512), this series reduces total BPF runtime by 2.8-4.3% at
+Depth 1 (eliminating 28-41% of non-helper overhead) and 12.9-17.1% at
+Depth 4 (eliminating 63-76% of non-helper overhead), leaving ~93% of
+remaining BPF runtime at N=512 inside N x bpf_perf_event_read_value().
+Kernel-side optimizations targeting perf_event_read_local() are planned
+as a separate follow-up series.
+
+AI Coding Assistant Disclosure
+------------------------------
+Per Documentation/process/coding-assistants.rst and
+Documentation/process/generated-content.rst:
+- Tools used: Antigravity (AI coding assistant), virtme-ng/KVM,
+  scripts/checkpatch.pl, scripts/kernel-doc, and shellcheck.
+- Summary of prompts and assistance: During an interactive session
+  investigating cgroup context-switch scaling overhead in
+  `perf stat --bpf-counters --for-each-cgroup`, Antigravity was
+  prompted to analyze bperf_cgroup bottlenecks, implement a clean
+  tool-only optimization series, design a per-CPU 2-way ancestor cache
+  compatible with lockdown=confidentiality, decouple enabled runtime
+  with a per-CPU reference perf_event, active-event ena_adj, gated
+  seqlock, and dirty-CPU re-reads for live interval mode (`perf stat
+  -I`), split the runtime/seqlock changes into focused patches,
+  address v1 and v2 review feedback (empty sysfs fallback, per-CPU
+  cpu_state sizing, pinned events/groups, mixed exclude_guest handling,
+  monotonic enabled-time clamping for interval mode, cacheline layout,
+  16-event seqlock batching, direct legacy selection for <= 128 events,
+  kfunc-free legacy fallback, and pre-6.4/libbpf<1.2 build
+  compatibility), verify BPF verifier compatibility under clang and
+  bpf-gcc, add kernel-doc and concise commit messages, validate
+  benchmarks across flat (Depth 1) and hierarchical (Depth 4) cgroup
+  topologies, and draft this cover letter.
+- Affected content: All 9 patches (code, kernel-doc/comments, shell
+  tests, and commit messages) and this cover letter were drafted with
+  Antigravity assistance and reviewed, iterated on, and signed off by
+  Ian Rogers.
+- Testing:
+  - Built v3 cleanly with -Wall -Werror across 5 tools/perf
+    configurations: clang (BPF_GCC=), bpf-gcc, DEBUG=1 (-UNDEBUG),
+    BUILD_BPF_SKEL=0, and simulated pre-6.4 VMLINUX_H_FILE (vmlinux.h
+    without struct bpf_iter_num), including perf's built-in shellcheck
+    checks. Verified .bss cacheline separation of enabled, reading, and
+    event_cfg in generated bperf_cgroup.skel.h under both clang and
+    bpf-gcc.
+  - Verified scripts/checkpatch.pl --strict (0 errors, 0 checks; only
+    the standard BPF .rodata const volatile warnings in patches 3 and 6
+    and the local __aligned macro definition in patch 6),
+    scripts/kernel-doc -none -Wall (0 warnings), and shellcheck -S
+    warning (0 warnings).
+  - Verified BPF verifier loads on stock Linux 7.4.0-rc1 KVM across all
+    8 combinations (iter @1024 and legacy @128 x cgroup v2 and v1 x
+    clang and bpf-gcc), plus minimal-maps DEBUG load checks.
+  - Verified in virtme-ng KVM (Linux 7.4.0-rc1, 4 vCPUs, -cpu qemu64):
+    `perf test` ("perf stat --bpf-counters --for-each-cgroup test" on
+    clang, bpf-gcc, DEBUG, and pre-6.4 VMLINUX_H_FILE, plus "perf stat
+    tests"), 600-event, 1024-event (DEBUG), and 1025-event cap warning,
+    pinned group + flexible mix, live `-I 50` interval mode (40 events
+    x 3 cgroups), mixed exclude_guest (`:H` and host+guest, normal and
+    `-I 50` under clang and bpf-gcc), hidden `/sys/kernel/btf`
+    150-event probe (0 libbpf stderr warnings), and live `bpftool map
+    show` confirming cpu_state=64B (max_entries 1) and
+    prev_readings=24B (max_entries == num_events).
+  - Bare-metal hybrid Intel Core i7-14700 (Linux 7.1.6) full root
+    `perf test` (including 16 multiplexed hardware cycles events and
+    150 cpu-clock events) passed on v2.
+- What was not tested:
+  - Cgroup v1 runtime execution (compile-verified and BPF-verifier
+    checked, but test environments ran unified cgroup v2).
+  - KVM host with mediated guest PMU running live guests alongside
+    mixed exclude_guest=0/1 events (mixed exclude_guest path was
+    exercised functionally in KVM with `:H` and host+guest software
+    events, without active mediated guest PMU execution).
+  - Hardware-PMU cycles multiplexing inside KVM (host Intel Core
+    i7-14700 has kvm.enable_pmu=N; KVM benchmarks modeled K=8 active /
+    N-8 inactive multiplexing with cpu-clock).
+  - Booting an actual pre-6.4 kernel or a CONFIG_BPF_JIT=n /
+    bpf_jit_enable=0 kernel (the test kernel has
+    CONFIG_BPF_JIT_ALWAYS_ON=y; kfunc-free legacy programs were
+    verified via Linux 7.4 verifier loads, hidden-BTF probe tests, and
+    pre-6.4 vmlinux.h builds).
+  - Non-contiguous cpu_possible_mask hardware (tested on contiguous
+    4-vCPU KVM guests; sparse CPU index mapping verified by inspection).
+  - High-core-count (128+ CPU) cache-stride impact of patch 2 and
+    BPF_F_CPU high-CPU scaling of patch 7 (tests ran on a 28-CPU host
+    and 4-vCPU KVM guests).
+
+Ian Rogers (9):
+  perf stat bperf cgroup: Populate maps before attaching and drop dead
+    PERCPU_ARRAY updates
+  perf stat bperf cgroup: Transpose events perf_event_array to per-CPU
+    contiguous layout
+  perf stat bperf cgroup: Cache leaf-to-ancestor cgroup mappings per CPU
+  perf stat bperf cgroup: Map per-CPU array slots via possible CPUs
+  perf stat bperf cgroup: Move per-CPU ancestor scratch into cpu_state
+    and outline legacy event loop
+  perf stat bperf cgroup: Decouple cgroup enabled runtime and skip
+    inactive event updates
+  perf stat bperf cgroup: Use BPF_F_CPU for per-CPU dirty re-reads in
+    interval mode
+  perf stat bperf cgroup: Use bpf_iter_num to scale beyond 128 events
+  perf test: Expand stat_bpf_counters_cgrp.sh for multiplexed and >128
+    events
+
+ tools/perf/bpf_skel.mak                       |   4 +
+ tools/perf/builtin-stat.c                     |  20 +-
+ .../tests/shell/stat_bpf_counters_cgrp.sh     |  96 ++
+ tools/perf/util/bpf_counter.h                 |   7 +
+ tools/perf/util/bpf_counter_cgroup.c          | 858 ++++++++++++++++--
+ tools/perf/util/bpf_skel/bperf_cgroup.bpf.c   | 735 +++++++++++++--
+ tools/perf/util/bpf_skel/bperf_cgroup.h       |  83 +-
+ 7 files changed, 1647 insertions(+), 156 deletions(-)
+
+
+base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
