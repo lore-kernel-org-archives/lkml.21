@@ -1,56 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425536;
-	b=tP8gZCuS2sfs0qw0JbuQhI2egSqul08SF0vOFkE35rzGxYPdv+Mk26E4RXGY8TQYqeuo
-	 PK461G6SBzI6gGVHEc/pbQUzsNGiVQFfKcFn0cSzocblZDrUfEOesLJAiIXNwxFemrkf0
-	 QC/dOR/kpuQ4qj570kRWztaunoL7t+te5sUhh2g+67UllBL+q6OSNjaRhOmdgGNRUsmua
-	 eIJtuOmTJU3FezOP6MjZ5FoFqHPNr6APb50q5J7IB+gTV0TPexgFfuNcl5F9AOSZbuFHb
-	 EG+lS8HIPKV4vc7QK4LfOZwsGoCpxeojCCij6zGYfJLFAGKNO2V4BVEqHcox/tPObrw==
+	t=1797425562;
+	b=grtHSRP75vJ4VYKjSkrAis+zbbhPaKzOFXXcz6eaHWTlwnuTuyoEQWcJgYsywCnTVMLv
+	 calKktsekflTG2pEstEnNiqXbqskAMZrU7iUjXqCFX+W7BNTnz9KS8vwiuvCV3UHqxjZ6
+	 wbtHrXzl0saNtgcXOrbbnCyzKV6WdnP+vH/3B8ZIMvE1ZK7mQJuveDra9hwpKKj1JCdMX
+	 8Qf6/OPe+78tVzlwlwNlm3cdNdjmBto5eVGw/JrAJEWuDGVO4ypY84ZG6WXEx61APXwS5
+	 Ty9G4+1LdtVMTfyovOWjiZxLarOybekhF1TboiMqO4bjViRGF/dsu+4VqfGt3/3IOzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425562;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=Nzp9WlhuKOGfZMF/CyyV9om8nQ8tKLaPLgxVgzH/iFo=;
-	b=z6C2MBOeHlR/at9pZQYxmYdbxIULBibgSVxTaCX5lA7IWTYqTD60dRCoOVFtFPfREXb1
-	 i65Lq0q1nIiz2ADPmHzrDB9IoR8Kf/SoSWx8wenvItPy9wQ25l+ui7JlAiwwq4SiHYe7Z
-	 Q2PHOg4aNlD7rMAJV7VvrQqLoZrD+rGojBAETJNME4WtCilIZWhbll9H04nOJVy374JIo
-	 whTJFSr9asyx0EtzMRZoJQvWvUTN9kTG9DnKb1yXVKaL4DHQ5Ak2IPEm7OSs4Ll7WgTk4
-	 7nLIL7GiOKnmQsEsGhGgO5LojCBmJzFxs0oapHw0UIQdMs9B6bjVcrP51vf+/oWkHqg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xkFNfqgjdiJ4OAUAa3TvSk7USYYYdYgeP1OjKiCKzFY=;
+	b=fYIV0TgdSbAkRkNM9igYna283tT5LcYnvGKtvFdShjFJ4lpjavCEOl/VwAuSTGI7fa6f
+	 kKAmLVT1F3CGUrqk2yzOAodDrOXyHNBzBZ4vN32/nQ1vEEAFua0oW1BaG7VF2yKkzuEjH
+	 TFQ9dBHKEYMHZLMMNCZIJbJwtIj3/HNXgl2mbihJxuPyI440Jh3yf3p/eFHKcqiExvFki
+	 yIxhnUBQTP6hvPsnYYpgz4ResSTpaElyjRHjw84NtlUO0MsUnz3+FbqjHkDqjlmSTE0UJ
+	 FShuc38vu7v21KbkJ8YDll7iJLBvxWJ/87GtR5TsrF8VIuUgY4WXaM1WR0PEC4jvQuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PeKaZJXJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nDLGNR/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E91B606A320;
-	Wed, 16 Dec 2026 12:52:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D43606A321;
+	Wed, 16 Dec 2026 12:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PeKaZJXJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927DB1F01562;
-	Wed, 16 Dec 2026 12:52:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425536;
-	bh=Nzp9WlhuKOGfZMF/CyyV9om8nQ8tKLaPLgxVgzH/iFo=;
-	h=Date:From:To:Cc:Subject;
-	b=PeKaZJXJ53tXCSWlf5tlcF0bzHV8tytB+/io5hG78LiflKEvivPyMIYOdVZQbauOp
-	 Oga6tAJPxlW6xBX+jKc1sq/JfRssz5ODZ5UPwt/J9BuIIqi4TuVG205pHUezct/jcQ
-	 pClsDe/Bdy8Z1spCxn1CVMjDi1FuRwOeQb+4h+6TfognX6UQyhTehZj0uh6Esz/3sV
-	 rDGOxiPvDiM4LJN4jfaceYeFasVF+DzvuKQgxKGqq4kD39duyY4Z2IhlaZDWvw1bll
-	 v1rYzv3Jk1LauBO0Lxxx/2vea6HB46YYBIJp4P5pTauuLUg25rS0QoR44Dgc731ehE
-	 4y4g2bBlGmvqA==
-Date: Wed, 16 Dec 2026 12:52:12 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>
-Cc: Florent Carli <fcarli@gmail.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: linux-next: manual merge of the net-next tree with the net tree
-Message-ID: <ayKJfLSI5LHUIodS@sirena.org.uk>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDLGNR/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C1A1F00936;
+	Wed, 16 Dec 2026 12:52:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797425562;
+	bh=xkFNfqgjdiJ4OAUAa3TvSk7USYYYdYgeP1OjKiCKzFY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nDLGNR/rRxUY6ew9rKDOPmrFKXkgYscZbjJiNw+XOWxYa733X15C1VjCElXP8wmqw
+	 TwcMHNoPwe7ZTlRp9LGsJf2iYcMw2ozS0PAsrykbkAlltv4MjT+Cliu3Lh976eD+YB
+	 2T6vA7VKtbTCXtj/htHfS8lYBAwRJvHJRUPjAYdc=
+Date: Wed, 16 Dec 2026 11:03:54 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
+	Raul E Rangel <rrangel@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ferry Toth <ftoth@exalondelft.nl>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Tony Lindgren <tony@atomide.com>,
+	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	John Keeping <jkeeping@inmusicbrands.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
+ DMA handling
+Message-ID: <2026121609-stinging-audio-9594@gregkh>
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,150 +73,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6aJP+SGatJOUm0Jh"
-Content-Disposition: inline
-
-
---6aJP+SGatJOUm0Jh
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <ayJPtwzHK0gRStfQ@ashevche-desk.local>
 
-Hi all,
+On Wed, Dec 16, 2026 at 10:45:43AM +0200, Andy Shevchenko wrote:
+> On Tue, Dec 15, 2026 at 07:26:37PM -0700, James Hilliard wrote:
+> > This series combines eight previously posted 8250 submissions and
+> > applies directly to tty-next.
+> > 
+> > Patches 1-5 prevent a reused port from calling the previous driver's
+> > divisor or RX trigger handlers and fix baud rate changes on busy
+> > DesignWare UARTs.
+> > 
+> > Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
+> > account for dropped input and fall back to PIO if DMA setup fails.
+> > 
+> > Patches 9-10 program the Renesas RZ/N1 UART with the length of the
+> > current DMA block, including when the transmit buffer wraps.
+> > 
+> > Patch 11 accounts for completed transfers and stops DMA callbacks
+> > from restarting a closing port. Patch 12 lets serial core shut down
+> > OMAP ports on removal so shutdown cannot race the first open.
+> > 
+> > Patches 13-15 keep software RS-485 direction changes in sync with
+> > the transmitter across timer expiry, DMA flushes and live changes
+> > to the port configuration.
+> > 
+> > Patch 16 blocks late TX starts during shutdown, honors the RS-485
+> > post-send delay and releases the transmit runtime PM reference.
+> 
+> It's already like 20 versions of this series and still counting...
+> You need to do something on your side to make sure one of them is
+> kinda stable. Before doing that there is no sense even look into
+> them.
+> 
+> FWIW, last 5+ version of the series I just dropped from my mailbox
+> without even looking into them (and yes, I was right to expect more
+> to come).
 
-Today's linux-next merge of the net-next tree got a conflict in:
+Yeah, frankly I'm just ignoring these as it seems like nothing is being
+tested locally and they are using us for a CI service for some reason.
+Perhaps a LLM gone rogue?
 
-  drivers/net/veth.c
+{sigh}
 
-between commit:
-
-  d8dc2869c0cbd ("veth: order rx_notify_masked store in the veth_poll() re-=
-arm path")
-
-=66rom the net tree and commit:
-
-  ff60ff141a3cb ("veth: disable preemption between the NAPI mark and its wa=
-ke-up")
-
-=66rom the net-next tree.  This one is a bit tricky, it'd be good to
-double check and needs highlighting to Linus if it's not resolved before
-sending to him.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc drivers/net/veth.c
-index add764c9127dd,601019ea1e824..0000000000000
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@@ -299,33 -304,37 +304,46 @@@ static void veth_ptr_free(void *ptr
-  		kfree_skb(ptr);
-  }
- =20
- -static void __veth_xdp_flush(struct veth_rq *rq)
- +static void veth_napi_schedule(struct veth_rq *rq)
-  {
-- 	if (!napi_schedule_prep(&rq->xdp_napi))
-- 		return;
--=20
-- 	WRITE_ONCE(rq->rx_notify_masked, true);
-- 	/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
-- 	 * Pairs with try_cmpxchg() in napi_complete_done().
- -	/* Write ptr_ring before reading rx_notify_masked */
- -	smp_mb();
-+ 	/* Once napi_schedule_prep() has marked the NAPI, the other producers
-+ 	 * leave the wake-up to this caller. On PREEMPT_RT the callers are
-+ 	 * preemptible: with threaded NAPI, a preemption here would hold the
-+ 	 * wake-up back for all of them.
-  	 */
-- 	smp_wmb();
-- 	__napi_schedule(&rq->xdp_napi);
-+ 	preempt_disable_nested();
- -	if (!READ_ONCE(rq->rx_notify_masked) &&
- -	    napi_schedule_prep(&rq->xdp_napi)) {
-++	if (napi_schedule_prep(&rq->xdp_napi)) {
-+ 		WRITE_ONCE(rq->rx_notify_masked, true);
-++		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
-++		 * Pairs with try_cmpxchg() in napi_complete_done().
-++		 */
-++		smp_wmb();
-+ 		__napi_schedule(&rq->xdp_napi);
-+ 	}
-+ 	preempt_enable_nested();
-  }
- =20
- +static void __veth_xdp_flush(struct veth_rq *rq)
- +{
- +	/* Write ptr_ring before reading rx_notify_masked */
- +	smp_mb();
- +	if (!READ_ONCE(rq->rx_notify_masked))
- +		veth_napi_schedule(rq);
- +}
- +
-  static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-  {
-- 	if (unlikely(ptr_ring_produce(&rq->xdp_ring, skb)))
-- 		return NETDEV_TX_BUSY; /* signal qdisc layer */
-+ 	struct ptr_ring *ring =3D &rq->xdp_ring;
-+ 	int ret =3D NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
- =20
-- 	return NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
-+ 	spin_lock(&ring->producer_lock);
-+ 	if (__ptr_ring_produce(ring, skb))
-+ 		ret =3D NETDEV_TX_BUSY; /* signal qdisc layer */
-+ 	else if (__ptr_ring_check_produce(ring) =3D=3D -ENOSPC)
-+ 		ret =3D VETH_RING_FULL;
-+ 	spin_unlock(&ring->producer_lock);
-+=20
-+ 	return ret;
-  }
- =20
-  static int veth_forward_skb(struct net_device *dev, struct sk_buff *skb,
-@@@ -1009,13 -1038,21 +1047,17 @@@ static int veth_poll(struct napi_struc
-  	if (done < budget && napi_complete_done(napi, done)) {
-  		/* Write rx_notify_masked before reading ptr_ring */
-  		smp_store_mb(rq->rx_notify_masked, false);
- -		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
- -			if (napi_schedule_prep(&rq->xdp_napi)) {
- -				WRITE_ONCE(rq->rx_notify_masked, true);
- -				__napi_schedule(&rq->xdp_napi);
- -			}
- -		}
- +		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
- +			veth_napi_schedule(rq);
-  	}
- =20
-- 	/* Release backpressure per NAPI poll */
-+ 	/* Release backpressure before NAPI may go idle, and after every poll
-+ 	 * that veth_xdp_rcv() cannot wake in the middle of
-+ 	 */
-  	smp_rmb(); /* Paired with netif_tx_stop_queue set_bit */
-- 	if (peer_txq && netif_tx_queue_stopped(peer_txq)) {
-+ 	if (peer_txq && netif_tx_queue_stopped(peer_txq) &&
-+ 	    (budget <=3D PTR_RING_BATCH || done < budget ||
-+ 	     __ptr_ring_empty(&rq->xdp_ring))) {
-  		txq_trans_cond_update(peer_txq);
-  		netif_tx_wake_queue(peer_txq);
-  	}
-
---6aJP+SGatJOUm0Jh
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsiiXsACgkQJNaLcl1U
-h9CyBgf+JkNHYqIKg9fyS/iFpytUQ8zSP+hp0cJfo1J1L7T1S3PpALTC6wCtWBYY
-8FeDNu+UKz4LDuazkmCR9SLqe2Us6sOGgP07Gveb9MYgfnpL40shRCzOBwj6Cij9
-mYPkosdTfNb5UNq7Nerq1Nrd9jY78Ja6ZS7Ag1SQJxYRuXDx6BQMp8W5xYc5gjzt
-BF0nF0RHXdogmd9SQCTXyn/HzFohK0uXVlHRxi49qojnmecjiwl8DO+ZOAfHCsu9
-CRLHg+bKDsb4zJGCPpwpoZAlKE31ZZSh+r3N+Jb87NfyQP8Zh1esEzANqC0qJc5M
-mGFt1BKmmasvJ7s/Zocx3DrRcGMMTQ==
-=v19V
------END PGP SIGNATURE-----
-
---6aJP+SGatJOUm0Jh--
+greg k-h
