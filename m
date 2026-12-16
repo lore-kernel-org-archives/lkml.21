@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447252;
-	b=lxo24iWtENSCgfKMxoMTCfLWRx5MYK7HGPkIZsMH9xIg5Y2a1JCEKQc505ULC+/YvUJm
-	 OWqOmO5UtC3OmV3q/OdE/geRUjsKIFEP43GoLGCuf3aQlVS0XqPlrDpc0iiDcBPe/kr6n
-	 03Fbne5Ty68i9ZuSS8dYe/qnJqRzAQEyc5ZGMHAI6CS08wmR+sxYnf9JT1pkvjnCmqf7U
-	 Q+g3ROWx79xU6VaGhrwI9cxBBVc6OxBbEYbuq5+cQeDBWH28rcSwMEEUkITWoPI5gjLja
-	 Yc2hFvsncO1OuFd7VBSf3wljRB71ksJDflckPyN9q8RdzkjWPUcQVfPCInqu3xmWKDw==
+	t=1797447254;
+	b=G6yuxkJPf4cOQTPdqj7hoLzgrVBYIqljbe3rzNHUTj5EDl+ko0DAaCkDqM+6FPHbVfFx
+	 LGn7tMDrUd6+4YCbLxveSiL5Iqt4EZSBj5y0A6+Pmzn2o5fi3pbjosAidr4IfwbuBmlB6
+	 7RzC+kFCleG9rv6ZmJCqdkx94diyBNj4vJejSDQnGvOtK8GYvTe3D9NhRS27dsTUuv/nm
+	 5OPeLvpCo2eVq9pEEqFv9KwJ3I7smPjAclrs91aGF1tZURFYU8Bmqdc0DJTsTJxJkOTVR
+	 L7iRbbtl/AFoQbtjO2C1CrqGOWKyk3l1ik+7Cpru4/LWz1ONRZvvGB5R4Uj5f5x8ITA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447254;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b39QnDBe7635ubBEZ0+pBLC+0hj+jLHq3Ujm+me60Vs=;
-	b=sma5cZ36j+BhzsNHYXI9MvTDA423YyxAGs+4Jv6WNE9DBklWLk2l4oWht+JQPMrFxVhS
-	 5V9VER0sbHlJpuVUhdTuYEqeOtF1NLT3XQAmQn64u9oMj84w96Yz6OQfCvs7kFsZ4U7L1
-	 46NzRYV+E45Vln7b8FZZQWMUcl6GPutS+pJELdvtyyYfDiRhXPVxZcJZGo/o7XZsjipxC
-	 jVmiMvfZSg/Ircd4afYl9xM4Ij99pAUiKcLZo9g9hutwjyrkzrlm/W4dgmNJm7grNzloX
-	 /6jf9y9dBfzWpkHNy5ShhOr3maC7/TNvvI1afpCjPPixmRcuDotA5vO0znBPjB031Vw==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=8HRm6fC7OnYD4A1f3r2Dl2e9fEP/HeUPdmqrzMfHFtU=;
+	b=EvmzzXQLGTtcgWQajnr+0cqiDUeZaVNjbzcZg/R49kRAuZIbjgU0kQ/gOFbqdPXKIoiQ
+	 PnOWXkrqYV/MQfFyhwkTEpb5pE31ALyhZ9JV02e6nUoCmQ7Msznf7puvhNGJBj3bzAkE+
+	 f+tcHb9Qx7+8eQxX2ncak/JRYz9iIv9la0unJZEkZy3FOl6etzQOAhGZnuzcgJ0H9hn+D
+	 Maf/ZvzH1++x9Hs61WPGg1/o3LDlqWfUO9TkTZ58/D6XTBZiCcoRQPl+9XV79bDfZHKeb
+	 ATNxMCKXR3TpzDNKLbrbPKSyKuw9y/iNnThahCLpGomvEzrqQGOElJwVJR57EomdFow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGb5TcQC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqnUk7IA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7558B606A31D;
-	Wed, 16 Dec 2026 18:54:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F703606A32D;
+	Wed, 16 Dec 2026 18:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGb5TcQC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F851F00936;
-	Wed, 16 Dec 2026 18:54:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqnUk7IA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB451F01565;
+	Wed, 16 Dec 2026 18:54:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447252;
-	bh=b39QnDBe7635ubBEZ0+pBLC+0hj+jLHq3Ujm+me60Vs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HGb5TcQCsKvNOepgMw4uqFlWCPBjjcg+eUhSXA7+U504MDsGrjeq8l6IV5kqhitqx
-	 pq7w72wnpcH7i/UP3JB0DLKhOwFq09hcW6kCv+BvmLv+xirAWdzbTt5j/l33bdSjWH
-	 BuPDOdtoL63hfje1OP66HBXI7ppX5GnlZKayeqBmCwXvq2Zb22ABIMov39Js6S9DDY
-	 fcM6Cq7qERxAmpDPcQ/lmp0Ryfxg3Yq5tM9iM/MMbJ0TNzI7WddziF/ClR3vWNuXB2
-	 6yNzzEefRaOdUJz+X8qZ9ur8E8YaamCHIcO61ss2dtKBIT1skulg+XqVLfK4Bk+BR8
-	 DiSVrzyJ2FIiQ==
-Date: Wed, 16 Dec 2026 18:54:07 +0000
-From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jun Chang <jun.chang@metanoia-comm.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/4] dt-bindings: clock: add Metanoia MT2824 CFG
- system controller
-Message-ID: <20261216-pretty-mockup-e56c787eaac1@spud>
-References: <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
- <20261216-mt2824-clk-v3-2-676473df6f0c@bootlin.com>
+	s=k20260515; t=1797447253;
+	bh=8HRm6fC7OnYD4A1f3r2Dl2e9fEP/HeUPdmqrzMfHFtU=;
+	h=Date:From:To:Cc:Subject;
+	b=OqnUk7IAzYdEfKVLLOwPBDUO/5QvsRjgglGRrKNozNgnTn7j0+qNRFJUPv423FxbD
+	 Dv3yaSv+Oa80ghGay3Y2OW/0kgvcff+zlisOrsDj400h4L/deyvqiws50SzB9DOYBR
+	 YNkm7W4ZGtRgbSaDBLlfEwUC5Vnjym/MUkWXz+ujG4IH8YGQBjuO1vi7ODAclDIoy3
+	 5rD8bBu5egGsQI42QS9CWAiyvKcwqz6rFihb9r2Cp9VAJ+nnNvFl+gBxsLzC9pNbYX
+	 8GJgbVNYomDudpSLjZjGHlqhcuIBdeyr/6yd+zjlxLpjILEWxY7x43o1/ITZK+VoeN
+	 jsfSuGMogI7MA==
+Date: Wed, 16 Dec 2026 10:54:12 -0800
+From: Oliver Upton <oupton@kernel.org>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] KVM/arm64 updates for 7.5
+Message-ID: <ayLeVEx03Kp3adBG@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,169 +61,198 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4tMHUiL4i4tsDsc+"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-mt2824-clk-v3-2-676473df6f0c@bootlin.com>
 
---4tMHUiL4i4tsDsc+
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Paolo,
 
-On Wed, Dec 16, 2026 at 11:32:42AM +0100, Beno=EEt Monin wrote:
-> Add the devicetree binding for the MT2824 CFG system controller. The
-> CFG block is shared with non-clock functions, so the node is described
-> as a syscon and exposes the clock gates directly.
->=20
-> Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-> Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-> Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
-> ---
->  .../bindings/clock/metanoia,mt2824-cfg.yaml        | 62 ++++++++++++++++=
-++++++
->  .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 35 ++++++++++++
->  2 files changed, 97 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.=
-yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
-> new file mode 100644
-> index 000000000000..e77da5460de8
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
-                                          ^^^^^
+Here's the bulk of the KVM/arm64 changes for 7.5. Well, if you could call
+it that. The deluge of fixes continues which mixed poorly with bandwidth
+limitations, leading to this release being quite thin.
 
-> @@ -0,0 +1,62 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Metanoia MT2824 CFG System Controller
-> +
-> +maintainers:
-> +  - Jun Chang <jun.chang@metanoia-comm.com>
-> +
-> +description:
-> +  The MT2824 CFG block is a shared system controller, containing system
-> +  configuration, clock gates and pin mux registers. The clock gate
+The biggest update we have here is the sysreg infrastructure is now shared
+with S390. Included here is the arm64 patch prefix which is on a topic
+branch appearing in both ours and the KVM/s390 pull [1]. Besides that, we've
+picked a bunch of new architectural features for protected VMs and various
+minor fixes and improvements throughout the shop.
 
-Probably should not be in clock, given all of the other things that this
-can do. More likely it's mfd.
+I do not see the fix volume decreasing, so please anticipate several pull
+requests coming your way this release cycle. Also, I notice you haven't
+pulled Marc's final batch of fixes yet [2]. Ideally that goes into 7.4,
+if you want me to pull the fixes and re-tag then please let me know.
 
-Otherwise, looks better than before!
-
-pw-bot: changes-requested
+Hope you get to have a restful holiday break. Please pull :)
 
 Thanks,
-Conor.
+Oliver
 
-> +  provider consumes the platform clock dividers and exposes one gate
-> +  clock per peripheral.
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: metanoia,mt2824-cfg
-> +      - const: syscon
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: platform clock divided by 2
-> +      - description: platform clock divided by 4
-> +
-> +  clock-names:
-> +    items:
-> +      - const: pclk-div2
-> +      - const: pclk-div4
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +    description:
-> +      See <dt-bindings/clock/metanoia,mt2824-cfg-clk.h> for the valid in=
-dices.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - '#clock-cells'
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/metanoia,mt2824-pll.h>
-> +
-> +    system-controller@10010000 {
-> +        compatible =3D "metanoia,mt2824-cfg", "syscon";
-> +        reg =3D <0x10010000 0x9e0>;
-> +        clocks =3D <&pll MT2824_PLL_PCLK_DIV2>,
-> +                 <&pll MT2824_PLL_PCLK_DIV4>;
-> +        clock-names =3D "pclk-div2", "pclk-div4";
-> +        #clock-cells =3D <1>;
-> +    };
-> diff --git a/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h b/includ=
-e/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-> new file mode 100644
-> index 000000000000..b646498cd0a4
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-> @@ -0,0 +1,35 @@
-> +/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
-> +/*
-> + * Copyright (C) 2026 Metanoia Communications Inc.
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
-> +#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
-> +
-> +#define MT2824_CLK_GPIO		0
-> +#define MT2824_CLK_DMA		1
-> +#define MT2824_CLK_QSPI		2
-> +#define MT2824_CLK_SPI0		3
-> +#define MT2824_CLK_SPI1		4
-> +#define MT2824_CLK_SPI2		5
-> +#define MT2824_CLK_SPI3		6
-> +#define MT2824_CLK_SPI4		7
-> +#define MT2824_CLK_SPI5		8
-> +#define MT2824_CLK_SPI6		9
-> +#define MT2824_CLK_SPI7		10
-> +#define MT2824_CLK_I2C0		11
-> +#define MT2824_CLK_I2C1		12
-> +#define MT2824_CLK_I2C2		13
-> +#define MT2824_CLK_UART0	14
-> +#define MT2824_CLK_UART1	15
-> +#define MT2824_CLK_UART2	16
-> +#define MT2824_CLK_UART3	17
-> +#define MT2824_CLK_LVDS0	18
-> +#define MT2824_CLK_LVDS1	19
-> +#define MT2824_CLK_IQB		20
-> +#define MT2824_CLK_DPD0		21
-> +#define MT2824_CLK_DPD1		22
-> +#define MT2824_CLK_OTG		23
-> +#define MT2824_CLK_MSHC		24
-> +
-> +#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H */
->=20
-> --=20
-> 2.56.1
->=20
+[1]: https://lore.kernel.org/kvm/20261210154702.50581-1-borntraeger@linux.ibm.com/
+[2]: https://lore.kernel.org/kvmarm/20261211135514.2777344-1-maz@kernel.org/
 
---4tMHUiL4i4tsDsc+
-Content-Type: application/pgp-signature; name=signature.asc
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
 
------BEGIN PGP SIGNATURE-----
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLeTwAKCRB4tDGHoIJi
-0s+GAP9dbPZQKASXKn6SGLxTKPpklFyL1dFq7fM1NE85RMyqLQD/aqdZfJM4L3Mb
-bz1JYRD0260o1k1cS/OiYHLB51cM4AM=
-=aCPV
------END PGP SIGNATURE-----
+are available in the Git repository at:
 
---4tMHUiL4i4tsDsc+--
+  https://git.kernel.org/pub/scm/linux/kernel/git/kvmarm/kvmarm.git/ tags/kvmarm-7.5
+
+for you to fetch changes up to fac859ecd6fe989a322ca8c9e8dfb2a3428bf207:
+
+  Merge branch 'kvm-arm64/optimize-pagesplit' into kvmarm/next (2026-12-15 22:00:06 -0800)
+
+----------------------------------------------------------------
+KVM/arm64 changes for 7.5
+
+ - Expand the set of CPU features exposed to protected VMs, adding
+   support for self-hosted debug and SVE alongside a laundry list of
+   previously hidden features that already have hypervisor support
+
+ - Minor restructuring of KVM/arm64's sysreg emulation and associated
+   headers so they can be shared with the arm64 variant of KVM on s390
+
+ - Optimize hugepage splitting by allowing page table walks to limit
+   how far down the hierarchy they descend, avoiding unnecessary visits
+   of level-3 PTEs and improving dirty log ioctl latency
+
+ - Additional stage-2 MMU optimizations, resuming page table teardown
+   at the next valid IPA and fast-failing PMD promotion for non-PMD
+   folios to avoid an unnecessary host stage-1 walk
+
+ - Improvements to pKVM hyp tracing, adding tracepoints for guest and
+   host HVCs along with ESR exception class reporting in hyp_enter
+
+ - Various fixes across KVM/arm64, including stricter enforcement of
+   disallowed AArch32 execution, clearing VDISR_EL2 when FEAT_RAS is
+   hidden, skipping empty TLBIs on unmap, enforcing the 16-bit INTID
+   limit on the GICv5 IRS, topping up the MMU memcache on stage-2
+   faults, and always trapping MPAM registers
+
+ - Debugging improvements to the set_id_regs selftest
+
+----------------------------------------------------------------
+Atish Patra (1):
+      KVM: arm64: Skip deferred TLB invalidation for empty unmaps
+
+Fuad Tabba (28):
+      KVM: arm64: Resume stage-2 teardown where the walk stopped
+      KVM: arm64: Resume a pKVM stage-2 teardown at the next mapping
+      KVM: arm64: Only allow ptrauth for a pVM on a system with full ptrauth
+      KVM: arm64: Don't advertise the host's MTE_frac to protected VMs
+      KVM: arm64: Add support for self-hosted debug in protected guests
+      KVM: arm64: Remove redundant kern_hyp_va() calls from the pKVM FP sync
+      KVM: arm64: Allocate a protected vCPU's SVE state at EL2
+      KVM: arm64: Advertise ID_AA64ZFR0_EL1 to protected VMs
+      KVM: arm64: Allow protected VMs to use SVE
+      KVM: arm64: Move the VM's FGU initialisation into config.c
+      KVM: arm64: Report an incomplete feature map with WARN_ON()
+      KVM: arm64: Advertise the GICv3 CPU interface to protected VMs on GICv5
+      KVM: arm64: Compute a protected vCPU's fine-grained traps at EL2
+      KVM: arm64: Advertise TCR2, SCTLR2, S1PIE and S1POE to protected VMs
+      KVM: arm64: Advertise MOPS to protected VMs
+      KVM: arm64: Advertise FPMR to protected VMs
+      KVM: arm64: Advertise HBC, CLRBHB, RPRFM, CSSC and LUT to protected VMs
+      KVM: arm64: Advertise FAMINMAX, LSFE, LSUI and FPRCVT to protected VMs
+      KVM: arm64: Advertise AFP and RPRES to protected VMs
+      KVM: arm64: Advertise ECBHB, TIDCP1, TTST and LVA to protected VMs
+      KVM: arm64: Advertise FP8 and F16MM to protected VMs
+      KVM: arm64: Advertise ECV, HAFT and ETS3 to protected VMs
+      KVM: arm64: Trap guest MPAM accesses whenever MPAM is implemented
+      KVM: arm64: gic-v5: Limit IRS_IDR2.ID_BITS to 16 bits
+      KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't allowed
+      KVM: arm64: Remove AArch32 from the host's view of protected VMs
+      KVM: arm64: Update the host's copy of a protected vCPU's mode on every exit
+      KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
+
+Leonardo Bras (3):
+      KVM: arm64: Avoid re-testing walk_continue
+      KVM: arm64: Add support for early termination of table walk recursion
+      KVM: arm64: Make stage2_split_walker() skip unnecessary walks
+
+Lorenzo Stoakes (ARM) (1):
+      KVM: arm64: Unconditionally top up the mmu memcache on user fault
+
+Marc Zyngier (1):
+      KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
+
+Mark Brown (3):
+      KVM: selftests: arm64: Report set_id_reg reads of test registers as tests
+      KVM: selftests: arm64: Report register reset tests individually
+      KVM: selftests: arm64: Make set_id_regs bitfield validity checks non-fatal
+
+Minhang Zhang (2):
+      KVM: arm64: Clear the guest's view of DISR_EL1 when RAS is hidden
+      KVM: arm64: Only clamp MTE_frac when the VM has MTE
+
+Oliver Upton (7):
+      Merge branch 'kvm-arm64/mmu-misc-7.5' into kvmarm/next
+      Merge branch 'kvm-arm64/pkvm-cpu-features' into kvmarm/next
+      Merge branch 'kvm-arm64/hyp-trace-7.5' into kvmarm/next
+      Merge branch 'kvm-arm64/selftests-7.5' into kvmarm/next
+      Merge branch 'kvm-arm64/sysregs-s390' into kvmarm/next
+      Merge branch 'kvm-arm64/fixes-7.5' into kvmarm/next
+      Merge branch 'kvm-arm64/optimize-pagesplit' into kvmarm/next
+
+Steffen Eiden (11):
+      KVM: arm64: Route VM ID register accesses through helpers
+      KVM: arm64: Refactor idreg caching into dedicated structure
+      KVM: arm64: Extract number of sys_reg_desc into a constant
+      arm64: sysreg: Convert OSLSR to automatic register generation
+      arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+      arm64: Prepare headers for sysreg sharing with s390
+      arm64: Share system register related headers and functions with s390
+      KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+      KVM: arm64: Prepare sys_regs.c for sharing with s390
+      KVM: arm64: Share system register code with s390
+      KVM: arm64: Remove unused gicv5 include
+
+Vincent Donnefort (6):
+      KVM: arm64: Fast fail transparent_hugepage_adjust() for non-PMD folios
+      KVM: arm64: Add missing exception classes to kvm_arm_exception_class
+      KVM: arm64: Use HYP_REASON_ERET_HOST on trace_hyp_exit from PSCI_CPU_ON
+      KVM: arm64: Add ESR class to the hyp_enter hyp event
+      KVM: arm64: Add guest_hvc hyp event
+      KVM: arm64: Add host_hvc hyp event
+
+ Documentation/arch/arm64/asymmetric-32bit.rst   |   4 +-
+ Documentation/virt/kvm/arm/pkvm.rst             |  13 +-
+ arch/arm64/include/asm/cache.h                  |   3 +
+ arch/arm64/include/asm/cputype.h                |   3 +
+ arch/arm64/include/asm/kvm_arm.h                |  13 +-
+ arch/arm64/include/asm/kvm_emulate.h            |   5 +-
+ arch/arm64/include/asm/kvm_host.h               | 105 ++++---
+ arch/arm64/include/asm/kvm_hyp.h                |   6 +
+ arch/arm64/include/asm/kvm_hypevents.h          |  55 +++-
+ arch/arm64/include/asm/kvm_pgtable.h            |  11 +-
+ arch/arm64/include/asm/kvm_pkvm.h               |  16 +-
+ arch/arm64/include/asm/spectre.h                |  13 +-
+ arch/arm64/include/asm/sysreg.h                 |  12 +-
+ arch/arm64/kernel/vdso32/Makefile               |   2 +
+ arch/arm64/kvm/Kconfig                          |   1 +
+ arch/arm64/kvm/arm.c                            |  34 ++-
+ arch/arm64/kvm/config.c                         |  36 ++-
+ arch/arm64/kvm/guest.c                          |  11 +-
+ arch/arm64/kvm/hyp/include/hyp/switch.h         |  10 +-
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h      |  15 +-
+ arch/arm64/kvm/hyp/include/nvhe/pkvm.h          |   1 +
+ arch/arm64/kvm/hyp/nvhe/Makefile                |   4 +-
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c              |  31 +--
+ arch/arm64/kvm/hyp/nvhe/pkvm.c                  |  73 +++--
+ arch/arm64/kvm/hyp/nvhe/psci-relay.c            |   2 +-
+ arch/arm64/kvm/hyp/nvhe/switch.c                |  18 +-
+ arch/arm64/kvm/hyp/nvhe/sys_regs.c              | 355 ++++++++++++++++++++++--
+ arch/arm64/kvm/hyp/pgtable.c                    |  71 ++++-
+ arch/arm64/kvm/hyp_trace.c                      |  52 +++-
+ arch/arm64/kvm/mmu.c                            |  67 +++--
+ arch/arm64/kvm/pkvm.c                           |  11 +-
+ arch/arm64/kvm/reset.c                          |   2 +
+ arch/arm64/kvm/sys_regs.c                       | 144 ++++++----
+ arch/arm64/kvm/sys_regs.h                       |   1 +
+ arch/arm64/kvm/vgic/vgic-irs-v5.c               |   4 +
+ arch/arm64/tools/sysreg                         |  14 +
+ arch/s390/kvm/arm64/arm.c                       |   2 +
+ arch/s390/kvm/arm64/guest.c                     |   6 +
+ include/kvm/arm_arch_timer.h                    |   2 -
+ tools/arch/arm64/include/asm/sysreg.h           |  12 +-
+ tools/testing/selftests/kvm/arm64/set_id_regs.c | 152 +++++++---
+ 41 files changed, 1030 insertions(+), 362 deletions(-)
