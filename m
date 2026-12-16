@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797391491;
-	b=bphk+yCS2g2mISWOrV+PWWvHORyrJNQ5pHxYVrSV6v4JA6o+SpBaFNZud8Vc3kDXxnAR
-	 qXMKmHhJmQlEReO3Lt31LHnR1F80qUlC9/1elF7BogmDWmGnydvP+sS8HLXk8lCFufRG7
-	 Z7TLToIWy10lxabo4Ylsm6O2tCiKQrlEp8/rXlQwvr6nAc3jNV+qtZswBzZ86jF1s3jIp
-	 UuWGx7KGduAlmI+7E1cmq/toNPWl8l17FI+D0kwmzIUvMFsGqLZve1kia1X0/4GL2uTyP
-	 ei7oS6G2Svhx5oQUZOC/CXsuyS/WUMjTrTKbciIH8E4uV3VO8kGFqXHXukL7xk+U2mg==
+	b=ykGTi0Icirgs2trdJ7qLsEeu/EXg17qJBr3LDIUopw/wqvTfDC0EHOasti762EYqUbOh
+	 whF1pKw9yNTB0nx+ZLlIqF/V4yNCWRS8hwWO8rAGDyuf/GRHZIeh8IiIIGHuIaruboS3J
+	 84veJwUHj1UwvHcyomVoSnK832S+MitJWysPgGghxusZJjcaRRKl8upO++arYA8b5EQY5
+	 gQVKgKCM2PU4+9qXD9EyUcSNP6ZkBEiWXVZOibZ/2MLfHr2FHlyQA92WTdSduq8xqIdlB
+	 lGKxx7g4I1nOnGEiZBHCIzBjVoBtmT5EFIuz2XujVbelBn1Cpk2UfJGDY59pP8DzfPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797391491;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XELWAMQakvowfKnS3DHxl1aZDhz8l7D1CuQ3qcVtOCo=;
-	b=LD9S7QWBUucb+eETfXoYS7DWkH4x+n+pj0SSRbgPhbXkedBrIWNrTHawLffNSs8ykiMs
-	 +xkjyFZ9/IAXxRDelO3pZCvV9bfMQs9DkG4auWDOLA/FM5dlmn6v+ndW1mRe7Ez5TX8nf
-	 fegjYAGxfC21aAxtuWLlvs2RSH7z65Oood2TsGEkG4J50yWbZqtpmBKIj3lji530e3bKl
-	 476/r+wNxzm+dcZKFBmOkEvgIzd3yNvg/tt/LJfxAkScUGl+qL3AjHvR8tNyswcAi4sih
-	 m/me7f4BR/rW7LrO5Xn1qwKoafO4oVdbyK9BKSPLzVPo4NPMImQ3kVvdDx982bziziw==
+	bh=WLs0LQjCII59FeFSTp99lUmKlThitRYN3TbPbG0KtCk=;
+	b=e3v21BGedxgBm6Yi2rjNLc3pcDcd6gffq8eXYlITlFFJHNpy8d/MVkl69lT8fB9aYpFX
+	 +VZ37uqtQm9Cskh68g+875c+F2Nmd+NBvm8hexoT6YU3BIpseT2AMzG42cnfSS6JBLl36
+	 hUKCrK9Y4SrvtVrYA6gF8MJJP+iJmCMFmJWTVIqMhMwN/JHwhy/pebxG7SiJPY8Mjjlj/
+	 2xdYvtwQRFTlgUIaS/Bk/d3Z4uqS5cbJUBIxkRt2HIIfAhvNPk5iU5aAe/fotKO29crwU
+	 6yniCPYtai0Guy8tF4Le1SlbIy84uRBj6OHjga5fCRb+DtnV6WyBpfHb1u5wf8Cuvcw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IkVVPueV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=mQka6VoN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.49
+Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5077606A33B
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:24:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5077606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD77606A338
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD77606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IkVVPueV
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso1330534e87.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:24:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797391489; cv=none;
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=mQka6VoN
+Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7cc0ccc2fddso378187137.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:24:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797391490; cv=none;
         d=google.com; s=arc-20260327;
-        b=qwjaj4cBV8mIy2jN5Yh+pnVWSHF+fQl5Y3E9/88KDVDki5+ncESGqus68FrYVWq/Ht
-         ZG5qlKWG4m5NOG20QyyTvkVG01BPQZoyN2gynLG4RwrbuRVE6PXQUXgy7es4oXJtFw0V
-         BUjcd2WP5laMFzj+b+Zl0bkfSj/kUypdqFTrjwpLTjA7wbWXlZVw1tTpN58fJ0u7uPkg
-         2WC0Q845HmA/hOZXSKt2IGOrcEwMxTLX6p3xaY7fW9izE+Boeub5CDX0YlqH1+twSH2P
-         MH6VPLTD1/F6ZCIotHtwwmY38OC1QVzpnnTcA5U+czuJbrYAniAv+V7S6j2gPt1SF4WI
-         /nTQ==
+        b=QgDCQPbWa/DoqEbiTnS+Xq9ZrFRAIWrJHcsbKyU7U23mpID76I9nxwpoq78hzSo/b7
+         Y6sKvBzFdwEXRx/bHFzfy+w83bLsxrcrME+t8S574RWc/wi2NBM1dx1uCCPAdaEnBsDj
+         GIxtQgwgmrQ895tEJVuR7TyuyAMUBAk5b9kazGQZR4Y/9sHZ68yKX5tPvlMFOWlWu6R0
+         p+KPe+5OPVidjCHgp8zMX3wOMJbKuZNY8yEn8tA8AQl1K9lUFRB7M32ltwHpPvps/Fw3
+         +bShF2u8n3qEZ8SZnYqnxyP/zIt83gZmUn4jKbbtNyBYDdUWPXGl4/9fbjgBQWZ+5GDq
+         IrdQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=XELWAMQakvowfKnS3DHxl1aZDhz8l7D1CuQ3qcVtOCo=;
-        fh=ZwTBnaNJ+nUZSbJxAsmiNBXSx/rLjOwgVNrVnNLS/v0=;
-        b=HULRQSw7Y4VQBObs6l5jq7+3iGeO+AHNTEuK0pkMQc2BGpq+mEFTY9CtFqCbfu3kdO
-         iegBCP6h65klWt6V5HYtSz1qNI+azCt7cay3Tztw2lgD7X7yJOfT31rqHD4qA5UgymNi
-         jzWzdRKV1HFAmi0hyXVoQKIsYL1Zqk03AX+L1+pfM+37JRcNf4CrUTxTw7CwvU9hC6/q
-         MA+E8TR6NOTfeFEtDtqPOIcf/PeLmNZa6V4a4suhTh1Str9Bng0h9qeCN91wrniP2GFv
-         31EE0h6WESUX+smRiQHyl6QEePEbB8ksHKKYamHMYDY3MGSQ1iFyX3cC7Hhji+F9HahG
-         6gyw==;
+        bh=WLs0LQjCII59FeFSTp99lUmKlThitRYN3TbPbG0KtCk=;
+        fh=ntt4ISaR63j3Ba6aXGMBkYEE8EKrVGFEv4Vr6QAVDTM=;
+        b=m6+E84ZlAcoNYUoAsl3cB5M7ob20IYYjjrb3pbbpEc2brNe3HTV9k3lIcDLNIbLYK8
+         T0X4cfcB0QS3qp7Qf/ej3Baq5gg3A5bCZGj9zVU+ygR76iGFIrM0OoPWFKQOMmKcXG7w
+         QI+derbQtyDqLbMl9FTRJv5vJs6E+YBA9do+lphpG/bU9sov6gqjCXR9WCZOr0lOqXiG
+         PmvaNH6m7VkB3rid3CShtl8ke/jZ2YuQ2eSTI8LGKqCwOD3ti/aizjvmkIj5jC/Bq+mp
+         JAvmxlPfvO3iuMNK7bBszizfg6jTOpoq10nVb5jCmzaszMObBLFvTB3X/wNIzubJ2NVB
+         uZfA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797391489; x=1797996289; darn=vger.kernel.org;
+        d=sifive.com; s=google; t=1797391490; x=1797996290; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XELWAMQakvowfKnS3DHxl1aZDhz8l7D1CuQ3qcVtOCo=;
-        b=IkVVPueVlV50CesC8gGBQPi9w0uuZ3svb6PLV0+Ef87eqlXSqAT4Yslvwss3yrC5Ly
-         Xr+v3aAs386XDd9Ofpr95N2EmshzZB3q7OuptehiU+k9U6nF8KqF8EL+9nUWN0qxfCqX
-         2npzXi/zpFuk/VlJy1bpUsv+2kUY2SA2d2bcpAqkRdIIOKX/tDSylzPNXCYeQTJGeCjC
-         Cz4hmhO7/TCiGq9znk8UYwsbsieBS0tPVhFx+EQrhDY7GOUsa2utSXx28GxK+BkhaUkB
-         vU8dwubpE4en1lseSob+f0grbugbixKsIVa3r1CX8poD218tvd1ywQGP4tSnXCi5gB6r
-         5U9g==
+        bh=WLs0LQjCII59FeFSTp99lUmKlThitRYN3TbPbG0KtCk=;
+        b=mQka6VoNHB8hqjnKbC6LkPpVpocEET+c7MG/Ltv0gTVJyGF4MmYvAEvqkgtwctjkCD
+         hLTS6HWj0+3tg138faRx94DinHQPMdV24nJVcobBiMdtlpoWappCLCb9AiKfbOIp2EoB
+         YMhChJcaANaGwvA0geFkeodTHHso1G6R1Kx/EWfaKQVIkK5oJJAxtvkhbqGDPqCUHxEs
+         zVTGAq38xv2H9q8mN3X1kAT58g1vHviwTHgOg5aLFVB+0+iz5CqI3I+d/tie0cPPwjcL
+         k/E1nDirX8Gf0e+p8CZkDpsL5GRcWw9gpH8hLhQvDpdpWVwQz3R1P5smkzrnv3699jmd
+         iOYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797391489; x=1797996289;
+        d=1e100.net; s=20260707; t=1797391490; x=1797996290;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XELWAMQakvowfKnS3DHxl1aZDhz8l7D1CuQ3qcVtOCo=;
-        b=2P+K66Vi70ZDEEN0mSMigjDMFnm1lGU6+/B02JHHbBug0UEJpWWj/nYdryCiBFkRKr
-         PIoCD8z+q6v4QVZAQMz7NFzY16VZlHlmvGAj8A4o2hLV3Xew6zzyrule9doWu9hfcW2D
-         WgycZJ28k5nHtDeOdA7H1rCVAsNCrJn1dNojRrBRfE8aAhtmry2s7oL55V3kH5z3u5ox
-         2k422d1jD0tT92bH6IWoU21IfbhByToA2mZSLB73o47VbCCFft6PtPGj6xT9moaqTdP3
-         DwPj2Cxt8GCRJG8C75i0+bW2N1C+IssJnaJckcsnmQzIBYlDnoBjgVYIkzEBqNCzDnty
-         nb7g==
-X-Forwarded-Encrypted: i=1; AL+hErGQBGv02CvP/bJQ5amBpFkdBTbYG+0tKIkwVOkSmc7mMA7MvT33lKQqTbQk2Wtk1RRf2yVNK9r7W0wRA+Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwjKgh0GurQA5wPDbY2ZaEOIV+FpHsRMY6vEyVkhl2JuQpSY/C
-	yD0EwyD86eOOhgCK9iqcSWsdtM/DMDemUgOLLWyOXHfFFDWUS2DZNIVA63ZSCuACgr2q9jUesVM
-	Jurms+oGWEPef+++HW30MJm58qBOSlxqibFxWItiBdIG0RgwmPmmIwYNO
-X-Gm-Gg: AZFdTZdC1G+BdQeHVjpff96MVyeLGE7M8A79d3RgU/8hwWNS182zegFIlO5UuRb4dzO
-	JC4RAxzN649twgtgfFwQ0C/OV1mGO+MTSxDe/B59IXGaPUMChMhNERmCT+MENeMKI94F6E5JnFL
-	aerV+kQ0R2pyTlAmuxMEg+8zSzIjaRryFjyq3p3DVQBUA5wU/WsXrp52UNHomniaPLSEKVz6fig
-	AlY/lFOKxHPw8rMi9JyeuODj3r2oOzIBlfQkhJuyfCDu+VCUumM3/+AppIDzG4sJdDtAE69K8Q7
-	d4RcmHJ0M+fSxER/4J6a+6BsuVa+Xem/uQ6df/OVC5XHU7vSPXmpG0aRvzR9+F7LScjaVqDo22o
-	w+XX0rS7dFNBDzrn0ljfEAg2Ee9aRcneuKtf0+1SdQK98ZA8Sj815DpBnkuuVQs/Y0iuJgMIALf
-	9bFV3OOBU08d/D1zf8K5dXU95MgP7hs7Oqs41GZ7MhkUxKpYKvbIFDxSV1mH3VB4vR7r7aaCkPj
-	bm5/hKlGvTYFTvlyUaGfxztufdr592BNYMmYg==
-X-Received: by 2002:a05:6512:304e:b0:5c3:8fd0:4b1d with SMTP id
- 2adb3069b0e04-5c54dd2a39dmr162456e87.31.1797391488495; Tue, 15 Dec 2026
- 19:24:48 -0800 (PST)
+        bh=WLs0LQjCII59FeFSTp99lUmKlThitRYN3TbPbG0KtCk=;
+        b=XVLi1fnDJAbvVfHYP2MCoJIgGfCcW+DqZfRIYcHP3oHeTqG1ej3cfwNyMtuxmOdKL6
+         7aXOEirkKl2LGpeKqv2EFuOzH9eUspdU8qOWvrpx5FKOQmx+LQIrCKxJ/klG3Z/vZmGh
+         /jSk5Sdn4bRzN1+w2cehtzk9ft7h5c7tH8aAFsNHpquxG7Kqua2SVip6mnLr2J6uYIA+
+         ohXGXcBuEQ9u8COCqwy57+bNmqyIBILWuhrxHDg/8Yqdm52z5Xb0e771ADVMQvBJ+6CZ
+         rLSdyU32eIkhjbgcEg7gd9WQWG0M2eRAB2NCShzVuktov6+4asnXj95+jvHMC/sG5U9Z
+         e8vw==
+X-Forwarded-Encrypted: i=1; AL+hErHFNUBfdG7NNASwPhACKOVhbPWSlOgoinzPhd9Qz9i+1lrpOiUNWWM2r0WiGGNiOMTDxN+lNBNIXHsaUuw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJX7QxHPHVUryCZTK+4Ajnvswf9sozweKzAD0yq4PKp1d42PLe
+	711NXk5oyacwxVpl6uvGqeoNTw1kZFM0ltylm4lnl3QfzQFB8mJ3DyJ2nI5QnaoCdtwTO0nNpRn
+	hCHAL2UZjm57WoRAh77ZRno2Nv71QnyDL924mxO1kcw==
+X-Gm-Gg: AZFdTZeIQD98u5VT2qRNj+XNqOJThGsyRNLthUgZ3SNTKE5AgDrrXa0YZh2vIqDeixW
+	oEfpEtMbmk5ZENo/RSQB/Wbbn4zSvGGcCNLYLIzTLqHTUxgfkWnRIxMKmWUxogOMpjILZ1SxooV
+	f3+QZmNUouq8VY5XhswOPaxC+DmjdCvn2hyI/SVCVkoqVv9Nya/fnfCzlbQIpl2Xdybs+3sVFDT
+	5aB0QsuW3m/0RM6PqKl4xLMjfZVfezmsAh3o2Vs8NXtPv7yoQEfZ2Z+1BsC1qjeoX/2Zva3Ec0e
+	P8iPA1gMNM/x8TkwDw3CZIfX0oQdoWJYZJTQbCBwMUx+doWbCcgkHJQdbYWQh13m/siGtoCREbS
+	LMGOwyDT8KIWK6zdhq1ZH3jUVRiIzK/6ypt2TTLEzKmNmj118cmqREiiIub3B
+X-Received: by 2002:a05:6102:4248:b0:7d2:d194:3dd7 with SMTP id
+ ada2fe7eead31-7dbd03a6f85mr722409137.36.1797391490123; Tue, 15 Dec 2026
+ 19:24:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,38 +104,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209090759.1214-1-chenaibing@cmss.chinamobile.com> <willemb.373cf8fe91856@google.com>
-In-Reply-To: <willemb.373cf8fe91856@google.com>
-From: Willem de Bruijn <willemb@google.com>
-Date: Tue, 15 Dec 2026 22:24:11 -0500
-X-Gm-Features: Aa3M54oEgd2OVw8EwAAUnWBbzIMh-f8-6QxVtcH65v5ecnArPTGztuMJU3ztqlA
-Message-ID: <CA+FuTSdgBiOzv3PF4M+XB=aBYFGzMuEB-Jzg8d4VoWE=2seLWQ@mail.gmail.com>
-Subject: Re: [PATCH net v9] net/rds: check the loopback address directly
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>, 
-	Allison Henderson <achender@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261116-riscv-vector-misaligned-v1-0-6c4d0ca905b7@sifive.com> <20261117131227.3919c5bd@pumpkin>
+In-Reply-To: <20261117131227.3919c5bd@pumpkin>
+From: Nylon Chen <nylon.chen@sifive.com>
+Date: Wed, 16 Dec 2026 11:24:38 +0800
+X-Gm-Features: Aa3M54q4z37xJGlC0jAouxe1Am-EdtSGJgDiXAKnT2pFxmbFwGDg5hmqw_vfeHE
+Message-ID: <CAHh=Yk9G-FcYkLP7RKjK9sEh=S5nsGHZHrjPTW=agMHNCXX0kQ@mail.gmail.com>
+Subject: Re: [PATCH 0/2] riscv: Add support for vector misaligned load/store
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Shuah Khan <shuah@kernel.org>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Zong Li <zong.li@sifive.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 10:19=E2=80=AFPM Willem de Bruijn <willemb@google.c=
-om> wrote:
+David Laight <david.laight.linux@gmail.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=
+=8817=E6=97=A5=E9=80=B1=E4=BA=8C =E4=B8=8B=E5=8D=889:12=E5=AF=AB=E9=81=93=
+=EF=BC=9A
 >
-> Aibing Chen wrote:
-> > __rds_conn_create() decides whether a connection is loopback by calling
-> > rds_trans_get_preferred() with the destination address.  That runs from
-> > the rdma_cm handler path, where cma_ib_req_handler() already holds
-> > handler_mutex, so the check ends up locking the probe id's own
-> > handler_mutex, a different instance of the lock class that is already
-> > held, or takes rds_trans_sem under handler_mutex.  Lockdep reports thes=
-e
-> > as recursive and circular locking, but neither is a real deadlock since
-> > the probe id is private.
+> On Mon, 16 Nov 2026 23:38:36 -0800
+> Nylon Chen <nylon.chen@sifive.com> wrote:
 >
-> Since this is a false positive lockdep warning only and given the stable
-> backport warning below the --- this is more suitable for net-next esp.
-> this late in the cycle. Applying it there.
+> > This series adds emulation support for misaligned RISC-V vector
+> > load/store instructions, which may currently fault/trap without being
+> > handled on hardware that does not provide misaligned vector memory
+> > access support.
+> >
+> > Patch 1 implements the trap handler, with emulators for vector
+> > load/store covering unit-stride, strided, indexed (ordered and
+> > unordered), segment, whole-register, and fault-only-first forms, for
+> > both user and kernel mode traps.
+>
+> I'd have thought that the cost of emulation would so high that you
+> really don't want to be doing it at all.
+> I guess you can't stop userspace (they'll just wonder why their optimised
+> vector functions perform so badly), but I cant see any reason for fixing
+> up faults in kernel space.
+>
+> David
+Hi David,
 
-But that does not apply. Can you retarget to net-next, or let me know
-if and then why this should go to stable.
+Fair point. I'll remove general kernel-mode emulation in the next
+revision and restrict fixups to traps originating from userspace.
+The boot-time vector misalignment probe's special kernel trap path will rem=
+ain.
 
-pw-bot: cr
+Without this patch, if hardware does not handle vector misaligned
+accesses and firmware delegates the trap to S-mode rather than
+emulating it, Linux has no vector fixup path and the task may receive
+SIGBUS. The S-mode handler would be an opt-in fallback.
+
+I'll add a user-visible Kconfig option, separate from speed probing
+and disabled by default.
+I'll investigate whether PR_SET_UNALIGN(PR_UNALIGN_SIGBUS) should
+apply to vector faults; today these controls are available only when
+scalar misaligned accesses are emulated on all CPUs, so I'll check
+whether vector support should be generalized or documented as a
+limitation.
+
+One Kconfig question: should this option remain available with
+RISCV_M_MODE? In M-mode/no-MMU configurations, Linux may be the first
+software layer to receive the trap rather than relying on an M-mode
+firmware handler. I have not tested that configuration. Should the
+option remain available there, or should the initial series target
+S-mode only?
+>
+> >
+> > Patch 2 adds a kselftest exercising these code paths across the
+> > various vector instruction forms and element widths.
