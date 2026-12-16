@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465448;
-	b=ZNn7kULeJTf7b85pHzcOc40NgjSOrQkJ24jDA5MCD+rDaa9P0Dwpd091bhd5utuc4LEG
-	 kcaQz/b/UsObZN4NnQuJaAAnZG849jC/Gt77TtPxGS4Y56noCkT4s+ad0yXrE6pre9al4
-	 X0TjaqfWiEfOVkWuDS1ihafg8POyKzSCF3D6BNIWhP+2WSrMN6ZQLgjBDxs5poLpPEV77
-	 w+r8KMmSbr6vq4pde2PFG6UCQvO6veMTrSBdmolWAhlJbwy9i4ut5B2VjkRB4HeBDR3j7
-	 551gC/aN60RQ5FlAgCpjXlwtSM3ODVUIqZGjVFZ+yGB0ppPbaNPBaI/rG0HgxINDbeg==
+	t=1797465485;
+	b=arZDyrRRgz2YExjgWZHKJjoRrtg7c5+sOgurzftMjoqCPFdDqN144ejHnJemn+GigVvF
+	 qrw+EOUBFcY5/v84RpyZ7B4l5VFz/FbfNr9uGSiEk5GkVVeVQxnlKEXC4jboFqN4thO1t
+	 2IYgJuv9j+IN2aSgCX3o8Xrjy5XqMZ3LWTPaSvTjh/nAOMoZNjooKii0NBtW8SDuWPh50
+	 CPyCXor4DPrFMCTZsxldt3DDb/30tIsPWnFWgffTLf4G3xKvq3M11rfenVrou+POOQOhn
+	 /hy7cb25Bx/e8sTPGNCuUnDjE6NtNac5Yr3hUwf4TjraxLc+qZgsOtfTk+lcT9ifRGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465448;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=k+FvFEWEs+5b+dXWWFOC72CO6Rrj5aVF2RYQwZRq4VY=;
-	b=46c6MiPcR8C2PadZquIF5IozlxCnRD8emOY3cTfECP004mLm9YYBTzF5IQQ4GiEX6v9w
-	 snAfeV5MrUHltS4/vMfHwR52A99GFnk46i3oF45heG+Kvj3zfv0bxL4bXotN4O031ioub
-	 FaRYiiN/ZwioxBRVnXwcB69HYVrvmNggzs8doPBTU/mbdyXu+WLYv/8LLJVGNIHe5TJGN
-	 O8K6kcUNkg3GHxNzW7glxtHQ+V2yPSbsqt3khxLRzYGuNvpIlnFqI4Xg6q71sOvl3ouA+
-	 JZ5HfSDfhIJiACRA21WlJDjNW/vAn/FLUbiui0aPqfCqxFkbrP+eYePv06tj09FAWQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797465485;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9yqzATNlFWf9/UK8XDsu0y0RqtcQ+BIbzYldOAkqpAU=;
+	b=XNsBie1H7xiylKeM4ZX3SL8R9KbmhzSdn0j0DYdn5bP/RLjjYis8ssSLS3LiEhg9KiNF
+	 EiZjI59ykQCRAu7vQIhMsggVZFIerr5zZJx6rqKcXYNipvg83WkBXBCUdXdFA1tpAKRPe
+	 BgBKO+uIMz+dJNCPhJg+uQ3YjIQgXhO/fODAvrplcO9EJog2xDsVanF48eMAeHmv84mcJ
+	 CZ1yMOvq4kXj7KoQzAoNfq2aPupyETn5qdforpp+1dvpDu5YeRdrVM5o4xCbXiqPy0Jcb
+	 4+aUqxo5D62Gp5ECb2EnTPnLyDE0mQjpW/SKOfLaIlVmUpdqejCmLSWIQ3NFB/38nvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtM0bihH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=DjBNGZvR;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2AD606A320;
-	Wed, 16 Dec 2026 23:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49099606A321;
+	Wed, 16 Dec 2026 23:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49099606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtM0bihH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D521F01565;
-	Wed, 16 Dec 2026 23:57:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797465448;
-	bh=k+FvFEWEs+5b+dXWWFOC72CO6Rrj5aVF2RYQwZRq4VY=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=EtM0bihHQEIx22GFdYNoggR+W/uF6qlMwnqyrwliPX2dRmnc+JBCzbUajdA2gRtkA
-	 K8nbRbUuSxKLECRoKUf/Z2r2tm0aGUYO6P8lTvop6sYBzED5zcIVWhK0o0uU2OHrns
-	 hViwhF/kKvFnarjcfQf4cVOrAKqyjfEpz2SqHUtXPLdUDW94mVtYaPhOQwLtofE2Q7
-	 19uWFCUaLZ+cM2U5Ty7wPS4Qw+ESejdedw/F0gFYVwqZjQ5DSuOPtzr2q59WYGiGto
-	 2R77GIL1NUsaBBgyDWDBHyDzVnxkquoTCltfzyl29WY58y9NVs6ZbxFLLPPVOZ/Gpg
-	 szuf8yVM7MxBA==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id B65B5F40066;
-	Wed, 16 Dec 2026 18:57:26 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 18:57:26 -0500
-X-ME-Sender: <xms:ZiUja2goIlBed_jtsh1eKO-IUUIKwBvDcGN2H4sWiqAbLZU9mMzLqg>
-    <xme:ZiUjax14RxprukEw0nVAGGiKw58Dry9hNPlZNVoaVHq367FHBTQ--9s7TWj9dxfxX
-    NF06daslkr96PALKGo3oVeUzajCCcpzYeWWDmoSYbuRRVnryNwDmJrI>
-X-ME-Proxy-Cause: dmFkZTE/JtPRHFmfabWQ1shWSEqv5Ohy7BSs8kwBUA9reV2LDyWILF3s0YxLiD+KzQe6Ud
-    0XkPQrAPT6FIfU3mzz3XxxMo8vDDokO5tz5+CUjDIrUEYe2iqAo6DSlHrzsYOVMFTVDwL7
-    lYWkL9OXV2JzMi/fPayq9iJ0WD34XFS4sDSNVy/HoKGiKtCgEVrk0rAZWurNiV6t72noXr
-    PELlDdb/Ay6zH/MBiZ00E6rg5T48Pqs7LiZ/fkzJYIzhmoK2AGIX7pUjdKzt+bJtRnZg+F
-    5/8D/WNa1VoroyZ/T38mGIgmU7nNk5W8pjHGW6awUb7+4mumadMTXJkudBL0Lfu86MSjhz
-    YtGSXJ8mfsAZ7rVUOsRcZKRGraACNClGJOzNBrX+Ysedj/K9Ccd7y9gFff6fg+Wq+aQzEE
-    So229DXGt5+RO/9/lNbNkLFPE+/2IC5MNaPZo2uO9FD3KLLckzwXFYDlLodXKWyLzcCZcn
-    mRGVvr+icC4HOqcl94AAFRyLQkU6MIeiIRp3psXSKDv+CeaMlYJ0pm/Lde5+0ZGFkAthcR
-    Ds5GpYPD6+5390PPT+8Veten6KzartC2LUUeB8vwWyaiHCeTIgOZbhJR4FewwKRjWHL+SB
-    LyKRf8PueMR2aWPWY+5rmWbL/3dGqWeczZmMf+R5WfmC0oB4xiXaftwrSZYA
-X-ME-Proxy: <xmx:ZiUja6CHj852C4YMLZ31EuOIY81no789-4-3AnnuUOWhaK3z3O5hmw>
-    <xmx:ZiUjaxFmQiYwuuOE0e6riitx3PG_CeAIchR1ElxRtxCLWdwqXFAqJg>
-    <xmx:ZiUjayD0SjvpZPgGnKXDZMIZ8pGkFbhcalBRDHTjF2MPe7y-WzpnGA>
-    <xmx:ZiUja_myM5Q797rcP9RMmlsDZKbHFlY-1WROaiPepmuKq4lYrJpD6Q>
-    <xmx:ZiUjawPCeNRjJ2hYuSKa4iLSADABr9L1fKQBlHKu69F_6VqrKPstQOfh>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 93357780070; Wed, 16 Dec 2026 18:57:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=DjBNGZvR
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id B823D53404FC;
+	Thu, 17 Dec 2026 00:58:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797465481;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=9yqzATNlFWf9/UK8XDsu0y0RqtcQ+BIbzYldOAkqpAU=;
+	b=DjBNGZvRxXxL5crvIOvcqM/7MRiqQPNDQ6ZNFmkAE/i2oiKJMXhZ7N9t+94BYv9MnszBQZ
+	C4hCVC9DSsHaeBQOjpMfSNuOrhRj3aBryRI3LbEPOr3N2AP/7EiXuH2MiZOAgyIHACUr94
+	pPt0ntGQDOPnoPxasBABn1V5yHsYv1U=
+Message-ID: <1b99731b-c3cb-4c8b-b57c-e5a39b585487@ixit.cz>
+Date: Thu, 17 Dec 2026 00:58:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,68 +60,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AVfE7ZKxE8AF
-Date: Wed, 16 Dec 2026 18:57:06 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <688fa16d-3840-4ca8-bf8d-0246e972e5bc@slotpi15m67>
-In-Reply-To: <20261216-delegts-wt-v1-7-8651807cda2b@kernel.org>
-References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
- <20261216-delegts-wt-v1-7-8651807cda2b@kernel.org>
-Subject: Re: [PATCH 7/7] selftests/nfsd: test timestamp delegations as a local process
- sees them
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 01/10] dt-bindings: input: Add Qualcomm PMI8998 / PM660
+ haptics
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>,
+ Alexey Minnekhanov <alexeymin@minlexx.ru>
+References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
+ <20261207-qcom-pmi8998-haptics-v9-1-96f5d7ab4ee9@ixit.cz>
+ <20261207-berserk-quartz-yak-caf5fd@quoll>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261207-berserk-quartz-yak-caf5fd@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026, Jeff Layton wrote:
-> diff --git a/tools/testing/selftests/nfsd/nfsd_deleg_times.sh b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
-> new file mode 100755
-> index 000000000000..76deb8f4a841
-> --- /dev/null
-> +++ b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
+On 07/12/2026 04:39, Krzysztof Kozlowski wrote:
+> On Mon, Dec 07, 2026 at 12:12:52AM +0100, David Heidelberg wrote:
+>> +  qcom,drive-period-us:
+>> +    description:
+>> +      Drive period of each cycle (such as active brake cycles or waveform
+>> +      buffer samples) for an ERM actuator.
+>> +    default: 5715
+>> +    minimum: 5
+>> +    maximum: 20475
+>> +    multipleOf: 5
+>> +
+>> +  qcom,vmax-microvolt:
+>> +    description:
+>> +      Maximum drive voltage of the actuator.
+>> +    minimum: 116000
+>> +    maximum: 3596000
+>> +    multipleOf: 116000
+>> +
+>> +  qcom,lra-auto-res-mode:
+>> +    description:
+>> +      Detection mode of the auto resonance of the LRA.
+>> +      See include/dt-bindings/input/qcom,haptics.h for the available modes.
+> 
+> What is exactly the benefit of all these defines? Why these cannot be
+> strings?
+> 
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    enum:
+>> +      - 0  # QCOM_LRA_AUTO_RES_MODE_QWD
+>> +      - 1  # QCOM_LRA_AUTO_RES_MODE_ZXD_EOP
+> 
+> This exactly should be a string... - qwd and zxd_eop
+> 
+> Same in other places.
+> 
+>> +
+>> +  qcom,lra-res-cal-period:
+>> +    description:
+>> +      Number of LRA cycles used to calibrate the resonance frequency during
+> 
+> period suggests 'us' unit, but you have cycles, so please name the
+> property respectively, e.g. qcom,lra-res-cal-period-cycles
 
-> +# A file's mtime in nanoseconds, as stat(2) reports it
-> +mtime_ns() {
-> +	local t
-> +
-> +	t=$(stat -c %.9Y "$1") || return 1
-> +	echo $(( ${t%.*} * 1000000000 + 10#${t#*.} ))
-> +}
+Sure, will be done for v10!
 
-sashiko.dev reports that stat takes the decimal point in %.9Y from the
-locale, and a comma there makes this arithmetic drop the seconds or fail
-with "value too great for base". Could the script export LC_ALL=C near
-the top?
+[...]
 
+>> +  qcom,lra-high-z:
+>> +    description:
+>> +      High impedance option applied to the LRA while the auto resonance
+>> +      detection runs. See include/dt-bindings/input/qcom,haptics.h for the
+>> +      available options.
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    enum: [0, 1, 2, 3]
 
-> +	case "$DELEG" in
-> +	*"access: wa"*) return 0 ;;
-> +	esac
-> +	exec 3>&-
-> +	ktap_test_skip "$what: client didn't get a timestamp delegation"
-> +	return 2
+Do you know some more about this option, as Sashiko complains at a lack of 
+information :)
 
-If NFSD stops granting timestamp delegations, both tests skip here,
-ktap_finished() exits 0, and the kselftest runner reports a plain "ok".
-Could the script exit with $KSFT_SKIP when both tests skip?
+David
 
+> 
+> Best regards,
+> Krzysztof
 
-> +	if [ "$during" -ne "$before" ]; then
-> +		ktap_test_fail "$what: mtime moved while the client held the delegation"
-> +	elif [ "$after" -ne "$client" ]; then
-> +		ktap_test_fail "$what: client's mtime not applied on return"
-> +	else
-> +		ktap_test_pass "$what: client's mtime applied on return"
-> +	fi
-
-If the NFS client stops updating mtime for a delegated write, $before,
-$during, $client, and $after are all equal and this test still passes.
-Could the test also fail unless $client is later than $before?
-
-
--- 
-Chuck Lever
