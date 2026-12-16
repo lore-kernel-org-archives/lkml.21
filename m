@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409434;
-	b=MdoRlru8ISS5F0xlIbJdBM6VWeyKv+ZNEKnabIXss3j1Lm0KUoOPRepKMevwB1oxnZ1H
-	 2EDSWegJ5jCysewJzoNgS8AzZc0ZSqT9U97Bj6/niTqKGwF28JpSq0+G8WFpwXyRuuooc
-	 i7DTu9QgKjlTSXpL0hPeowTekT/lJB9fEvLit887bfB0Sa7at+KjOZHYpigOgsl0tm0Kc
-	 L0gZifD6mwMOmlcpdidMKHRlBcsY+/o5EA/7qEFe0F+MyNpUsmXGghx6G2wlGrPO5riPx
-	 /8qNg/KXZt/flpEyxqQppC5Fw9uNl9mgoSNsfjJu49G6WPVi4C2kpoHD/t7u1eZEHOw==
+	t=1797409450;
+	b=s7BYjiirvPu5w5lQs6uNhHTP985zw/JZmK90lrAdFj5Bqtekdzm371LPm9QLPeq7u/e9
+	 gY6TgysdCpojppp4NBDZMjgsf87aT6Q5TsCnjQK0cHC6vhddZXtPYiKX0nsGv+UKJDh4m
+	 4iN28BlwWUtvoOJFGdCx82QnfIacvlnvJmt4lwTGoQerX2g+V8twsVn3MTHMPLIjMFn/h
+	 mX70LAuMsQWTLr1ENngXjCOUeDlxI+cvHonW+kHeGHJl0EdP0FeW5hLY/hi49yw4b5pgF
+	 YRLqADHE/f0veHD+eGhWc3B6PIxZymUvTOb6maw0O9jjhBxdSIN3sMRjTKIDHyXyBnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409434;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
-	 X-Spam-Level:X-Spam-Score;
-	bh=14d+iHLL8bibhLrK+JhY9kJeMJxobbvE3Qb9e9G30GA=;
-	b=vkDyk+zhkBUH4kf3SI+8BcsZndJf8VAEGaZIMk31btBNobBHGeGeMwm1+/yQtan4x/+u
-	 xUe/hr2InYF3TqM4Dj6RC2Jzim2uflXTUGkxPaEPZjzhFe/jUMw8mZf0OfesTdssoMjqm
-	 rvJQ/Cr5jiqNSf4fFwqNpgdj0pAugyFCPH5h8mem4yX8ea9gws+uTKMMF+Uz4V0azdB66
-	 JrxMGVxxqXEg2DRzP6z/GQlI+OtGWuqH1J23hqw7U/754Z0bKZXrgJM2TaM/HAe9DoBeU
-	 JXP+uNgUwsFfCDBt7+IdhlcHoS5Nd/z4mDJyV75VZA6bFY+9DkBQS4RQ5flYWOWsUWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409450;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=Rn659o2jhMYDEv5sOGCL6uQnKIl6Uf9bEXykvhPCr5A=;
+	b=JB7utaoKKStPMLv6kv6bA9NVnIHRpFsG8l1Y1WW65IDZrrRZUkZU7d6eo1pygd/Gx48n
+	 0eD/Vx/oOScqJoPBxoOUmpdmd8NUYauWI4uZI2VRJKOG9UrBgKjzi1Vo2pMMN1P4kjkuu
+	 HfZus9JcexkBm0U5aPvKN2+m2NzYNzsnMB4TtAjujeY7Fedob5MpnZzpayMjhViX2fzXE
+	 iRDQVrDowFyCQM6wtggbMjqo69taaCDL748j7qddXMbXeVIbyYuWoYWeaOFEIuKIvXcV0
+	 MIWGUYX88CPbnb023CMJeGchAq2of4IEtRo/g5VlJDHKDnbtx7fBmivwXEmX7A/to3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="PP/J3XVa";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0Fb48Ofy;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="PP/J3XVa";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0Fb48Ofy;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=EPLJLMl6;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BDF606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62BDF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6C6606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD6C6606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=PP/J3XVa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0Fb48Ofy;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=PP/J3XVa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0Fb48Ofy
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5953B1F387;
-	Wed, 16 Dec 2026 08:23:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797409431; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=14d+iHLL8bibhLrK+JhY9kJeMJxobbvE3Qb9e9G30GA=;
-	b=PP/J3XVa9Hrx4/lns4pj/H4GRFf5MY9nOBOZN67mN83ZXK1RoEJnUYOVn2dVzd+nUAXdfb
-	IZLk+nKxXTwFmKS0dsxnLXjfSsj6jkBeV6x5TirbgmaUWpUpV6TYSv/u0OYCCud2x8KBOP
-	YZ/VrY0kgBGjI1j3HU77Yh+NYEOFVaQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797409431;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=14d+iHLL8bibhLrK+JhY9kJeMJxobbvE3Qb9e9G30GA=;
-	b=0Fb48OfyrESSB3J8fGYOqop/ui9eTC7Uo41rCo6teC28fkAjZ+xGn75pTnTxRkARmq97fm
-	Ty8OHgK1vRFH9EAA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="PP/J3XVa";
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=0Fb48Ofy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797409431; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=14d+iHLL8bibhLrK+JhY9kJeMJxobbvE3Qb9e9G30GA=;
-	b=PP/J3XVa9Hrx4/lns4pj/H4GRFf5MY9nOBOZN67mN83ZXK1RoEJnUYOVn2dVzd+nUAXdfb
-	IZLk+nKxXTwFmKS0dsxnLXjfSsj6jkBeV6x5TirbgmaUWpUpV6TYSv/u0OYCCud2x8KBOP
-	YZ/VrY0kgBGjI1j3HU77Yh+NYEOFVaQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797409431;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=14d+iHLL8bibhLrK+JhY9kJeMJxobbvE3Qb9e9G30GA=;
-	b=0Fb48OfyrESSB3J8fGYOqop/ui9eTC7Uo41rCo6teC28fkAjZ+xGn75pTnTxRkARmq97fm
-	Ty8OHgK1vRFH9EAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4237913505;
-	Wed, 16 Dec 2026 08:23:49 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id L6m3L5VKImuwKAAAD6G6ig
-	(envelope-from <tzimmermann@suse.de>); Wed, 16 Dec 2026 08:23:49 +0000
-Message-ID: <07adec98-ea1b-45f0-b55f-3f69b8d3444f@suse.de>
-Date: Wed, 16 Dec 2026 09:23:48 +0100
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=EPLJLMl6
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc28257948so15860325e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:24:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797409448; x=1798014248; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rn659o2jhMYDEv5sOGCL6uQnKIl6Uf9bEXykvhPCr5A=;
+        b=EPLJLMl6IeNs1KugUKv4A5uszgQhydAyUYxK7t84U0ciC+ttpj5ewlw8kEksO/3vAi
+         wkb8+fL0pBHoCBe0+/I+jgUk0SAwp32MBLXoB3rCelzCDmU4BHiw+TXy7y1EcIBVwsp3
+         SDFgHy7ZK3QONtUKwaJV7TqXrdYfIIX8nsYwk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797409448; x=1798014248;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rn659o2jhMYDEv5sOGCL6uQnKIl6Uf9bEXykvhPCr5A=;
+        b=LFx4ylJbz4uquapzCWTGPQaG9lRzOs+iy+JFdPfon7ghfKE7IV79tQG6UTRu7eUEXJ
+         8WT3gDIekVegQne9xEwZk6Wl6uCrbi/Ohp9E1eQZq91bFTksifluqvffa+Rpysv2iIEa
+         SS9kd746LYnG0ZPGAen/zCrTa59hU9Q38wjH9u/8D/bKNVYw/CGOVsTgwdy+cvaEl36k
+         WpMEUWmIU8RaEdgmHgawRJ6pRmrOIemvCaaC/W2ngUJUAjnrecKP7AHQfXjU/y6QKwIv
+         OGaUI1BLJTUA5fFvO8bgkFyVyXazwK9ERmrPypaXvwv2gDDwNM41en8xwhCzzebfQgdE
+         nNFQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcQTvnqLmDU+Zn23EtOx97G5kv9aibFocySYvT3YReQQMJPwcQ/yBKjsrlbh4SySAcxyIHV0PJvgTy9cw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyXSsGljex45nX9Oz1q82ZwPCd9BwHcJv5Ii0rOMl2uXmjsYny
+	bByqoBO8iLCxatMH5m7d1ga82KHIFSDJT9kASmek6ICS35Lq032yr2reRmsKHGrc+KM=
+X-Gm-Gg: AZFdTZdwSOmAByvTWc8VDhP+bSmpiotv1ZvdmXa7o1ZipQk6sE/S9YkFkmHRNcgTtdI
+	fy1a/4M1bwNcH42fANtiWdKTvPdaCvqUTqgwudx0eqXVW7wVOQ8IrOU1CWabRlN9OshUWSco9Kn
+	oi3bSb63Y8xzqZvgabwqclfzlhiTwLgYvbHP5T3RKFPkptYOTuFxZKibSswdHnfX1yvRw5U/eJY
+	9TdPiIiLtSGD4BKXq9W/kZmKUL/yIzCVZlP8iYVvFGABOpXTdqXrOUtpeS7hRPIe1we7ROJtUHo
+	IqVfbmHwMdxeGSHrw7Jd1CMA64Uiwpc6flmDW7cG1YDa0bMoGhFd3brbfSJGJGIa3U8GdmSed61
+	1QwFhMtMYjU/C5kQ+ZGxX02j6aePzWFV9ctcKjkZ0O72Kr8fZrfuGJyZxRL5B1PXv3INsALAhnw
+	KnCAm9HRDMK3Lh6guXFQ8aqPfY7A4Wnll087iSJvcWbOgmYzt1yYRqG3YjkjWZEhhxBBQHq9kSx
+	rzERIGnCy91bwGISjbjSgJrwoDESmSVTpow8eOzbbcPi45byosI2Tc8qtgp3na0Upgx60JlPvzl
+	uAwhYVOtSL2jNg7dtKpqgUF9rNuWVes5qDGhQopcy1J+2An7Fn+uYn0ZOPydumWIJKsVdZhgM1s
+	UOOrOYkYriGyh3r+VNEvgj9gsV7id9PWacdkw504Rmkwh+V/TqQrnMq77L6BhC+F4scrQPBszKS
+	Vumg/JLFYVdmH/tdUhDtDj9xGaz8nGGKyxeYUpkyXN4p+xAeC5VsaG61KofidEpmLCJi023iAl7
+	fVC+AgCLh9LBxqrVkn1L6+F2vB6fPcXJ8/l0qcQ9FJICTFUorpoFqPRvgBJt8DZpw==
+X-Received: by 2002:a05:600d:6510:10b0:4bd:971e:bdff with SMTP id 5b1f17b1804b1-4bd971ebe94mr952085e9.20.1797409447976;
+        Wed, 16 Dec 2026 00:24:07 -0800 (PST)
+Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm120624535e9.13.2026.12.16.00.24.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 00:24:07 -0800 (PST)
+Date: Wed, 16 Dec 2026 08:24:04 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ Gustavo Luiz Duarte <gustavold@gmail.com>, Simon Horman <horms@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
+ netdev@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, pmladek@suse.com, john.ogness@linutronix.de,
+ printk@lists.linux.dev, kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
+ target a unique name
+In-Reply-To: <ayHftEEAiiK_Qp8q@ashevche-desk.local>
+References: <cover.1797363782.git.chris@chrisdown.name>
+ <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
+ <ayHftEEAiiK_Qp8q@ashevche-desk.local>
+Message-ID: <ayJKpBwWfTEwUjnf@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,340 +108,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] include/drm/drm_print.h: Consolidate printk prefixes at
- runtime to save rodata
-To: jim.cromie@gmail.com,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261215-drm-err-shrink-v1-1-5a985ef13379@gmail.com>
-Content-Language: en-US
-From: Thomas Zimmermann <tzimmermann@suse.de>
-Autocrypt: addr=tzimmermann@suse.de; keydata=
- xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
- XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
- BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
- hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
- 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
- AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
- AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
- AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
- lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
- U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
- vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
- 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
- j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
- T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
- 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
- GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
- hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
- EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
- C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
- yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
- SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
- Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
- 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
-In-Reply-To: <20261215-drm-err-shrink-v1-1-5a985ef13379@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 5953B1F387
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com,linux.intel.com,kernel.org,ffwll.ch];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_TRACE(0.00)[suse.de:+];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:url]
-X-Spam-Level: 
-X-Spam-Score: -13.00
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hi
+Hi Andy,
 
-Am 15.12.26 um 23:46 schrieb Jim Cromie via B4 Relay:
-> From: Jim Cromie <jim.cromie@gmail.com>
+Andy Shevchenko writes:
+>> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
+>> -	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
+>> -		 name);
 >
-> Measured before/after on x86_64 (v7.4-rc7, b0-dd config:
-> CONFIG_DRM=y, CONFIG_DRM_I915=y, CONFIG_DRM_BOCHS=y,
-> CONFIG_DRM_VIRTIO_GPU=y, CONFIG_DYNAMIC_DEBUG=y,
-> CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y, CONFIG_DRM_AMDGPU=n,
-> CONFIG_DRM_ACCEL=n):
->
->    vmlinux `size`:
->      text: 28486961 -> 28484136 (-2825)
->      data:  8749366 ->  8667494 (-81872)
->      dec:  38458635 -> 38373938 (-84697, -82.7 KB)
->    vmlinux ELF .rodata: 7202894 -> 7121006 (-81888, -80.0 KB)
->    drivers/gpu/drm/built-in.a (433 objs):
->      .rodata: 771011 -> 746618 (-24393, -23.8 KB)
->      .text:  2992038 -> 2993516 (+1478)
->    drivers/gpu/drm/i915/built-in.a (323 objs):
->      .rodata: 611184 -> 592366 (-18818, -18.4 KB)
->      .text:  2379174 -> 2380368 (+1194)
->
-> In non-debug DRM logging (drm_info, drm_notice, drm_warn, drm_err,
-> their _once and _ratelimited variants, and DRM_DEV_ERROR), the
-> preprocessor prepends "[drm] " and "*ERROR* " to the format string at
-> every callsite. Because concatenation happens at compile time, those
-> prefix strings are replicated across object files. Across
-> drivers/gpu/drm/, there are 2,432 non-debug callsites, with 656 (27.0%)
-> in drivers/gpu/drm/i915/.
->
-> Eliminate compile-time prefix concatenation by passing raw format
-> strings to a new __drm_dev_printk() helper that omits the caller origin
-> and calls __drm_dev_vprintk(). Prepend "*ERROR* " once at runtime inside
-> __drm_dev_vprintk() when the level parameter is KERN_ERR. Add
-> __drm_printk_once() and __drm_printk_ratelimited() wrappers, update
-> drm_warn_ratelimited() to use the ratelimited wrapper, and adapt
-> DRM_DEV_INFO() and DRM_DEV_ERROR() (dropping its now-redundant error
-> prefix) as well as __drm_err() to avoid duplicate prefixes.
->
-> This preserves existing "[drm] " and "[drm] *ERROR* " dmesg formatting
-> without adding caller symbol suffixes.
->
-> Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+>Is this a potential ABI breakage?
 
-I was skeptical at first,  because turning RO data structures into 
-Turing complete code is usually a bad idea. But this change looks good.
+Not really, since netcons_<name> only came in with 0d97bae9abbe
+("netconsole: register one console per target"), which is in net-next and
+hasn't been in a release yet. In every release so far the console has been
+netcon0 (or netcon_ext0 for extended targets), and 0d97bae9abbe already
+changed that. So as long as this lands in the same release as 0d97bae9abbe,
+users go straight from netcon0 to netcons_<index>.
 
-Acked-by: Thomas Zimmermann <tzimmermann@suse.de>
+There's also not much that could depend on the name. netconsole's consoles
+are enabled without any console= matching logic and they have no tty behind
+them, so this only really shows up in:
 
-Best regards
-Thomas
+1. /proc/consoles
+2. the "console [...] enabled" message
+3. the name of the printer thread
 
-> ---
-> Build-tested on x86_64 (b0-dd config, CONFIG_DRM=y, CONFIG_DRM_I915=y,
-> CONFIG_DRM_ACCEL=n). Note that moving DRM_DEV_INFO() and DRM_DEV_ERROR()
-> to __drm_dev_printk() also drops the caller origin suffix from those
-> deprecated macros.
-> ---
->   drivers/gpu/drm/drm_print.c | 36 ++++++++++++++++++------
->   include/drm/drm_print.h     | 67 +++++++++++++++++++++++++++++----------------
->   2 files changed, 71 insertions(+), 32 deletions(-)
->
-> diff --git a/drivers/gpu/drm/drm_print.c b/drivers/gpu/drm/drm_print.c
-> index 86cef1a37678..82d199ffadbc 100644
-> --- a/drivers/gpu/drm/drm_print.c
-> +++ b/drivers/gpu/drm/drm_print.c
-> @@ -187,24 +187,26 @@ static void __drm_dev_vprintk(const struct device *dev, const char *level,
->   			      struct va_format *vaf)
->   {
->   	const char *prefix_pad = prefix ? " " : "";
-> +	const char *err_prefix = (level && level[0] == KERN_SOH_ASCII &&
-> +				  level[1] == '3') ? "*ERROR* " : "";
->   
->   	if (!prefix)
->   		prefix = "";
->   
->   	if (dev) {
->   		if (origin)
-> -			dev_printk(level, dev, "[" DRM_NAME ":%ps]%s%s %pV",
-> -				   origin, prefix_pad, prefix, vaf);
-> +			dev_printk(level, dev, "[" DRM_NAME ":%ps]%s%s %s%pV",
-> +				   origin, prefix_pad, prefix, err_prefix, vaf);
->   		else
-> -			dev_printk(level, dev, "[" DRM_NAME "]%s%s %pV",
-> -				   prefix_pad, prefix, vaf);
-> +			dev_printk(level, dev, "[" DRM_NAME "]%s%s %s%pV",
-> +				   prefix_pad, prefix, err_prefix, vaf);
->   	} else {
->   		if (origin)
-> -			printk("%s" "[" DRM_NAME ":%ps]%s%s %pV",
-> -			       level, origin, prefix_pad, prefix, vaf);
-> +			printk("%s" "[" DRM_NAME ":%ps]%s%s %s%pV",
-> +			       level, origin, prefix_pad, prefix, err_prefix, vaf);
->   		else
-> -			printk("%s" "[" DRM_NAME "]%s%s %pV",
-> -			       level, prefix_pad, prefix, vaf);
-> +			printk("%s" "[" DRM_NAME "]%s%s %s%pV",
-> +			       level, prefix_pad, prefix, err_prefix, vaf);
->   	}
->   }
->   
-> @@ -331,6 +333,22 @@ void drm_dev_printk(const struct device *dev, const char *level,
->   }
->   EXPORT_SYMBOL(drm_dev_printk);
->   
-> +void __drm_dev_printk(const struct device *dev, const char *level,
-> +		      const char *format, ...)
-> +{
-> +	struct va_format vaf;
-> +	va_list args;
-> +
-> +	va_start(args, format);
-> +	vaf.fmt = format;
-> +	vaf.va = &args;
-> +
-> +	__drm_dev_vprintk(dev, level, NULL, NULL, &vaf);
-> +
-> +	va_end(args);
-> +}
-> +EXPORT_SYMBOL(__drm_dev_printk);
-> +
->   void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
->   		   enum drm_debug_category category, const char *format, ...)
->   {
-> @@ -360,7 +378,7 @@ void __drm_err(const char *format, ...)
->   	vaf.fmt = format;
->   	vaf.va = &args;
->   
-> -	__drm_dev_vprintk(NULL, KERN_ERR, __builtin_return_address(0), "*ERROR*", &vaf);
-> +	__drm_dev_vprintk(NULL, KERN_ERR, __builtin_return_address(0), NULL, &vaf);
->   
->   	va_end(args);
->   }
-> diff --git a/include/drm/drm_print.h b/include/drm/drm_print.h
-> index 0805903c093b..f6a51bf9d0d8 100644
-> --- a/include/drm/drm_print.h
-> +++ b/include/drm/drm_print.h
-> @@ -507,6 +507,9 @@ static inline struct drm_printer drm_line_printer(struct drm_printer *p,
->   __printf(3, 4)
->   void drm_dev_printk(const struct device *dev, const char *level,
->   		    const char *format, ...);
-> +__printf(3, 4)
-> +void __drm_dev_printk(const struct device *dev, const char *level,
-> +		      const char *format, ...);
->   struct _ddebug;
->   __printf(4, 5)
->   void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
-> @@ -521,7 +524,7 @@ void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
->    * @fmt: printf() like format string.
->    */
->   #define DRM_DEV_ERROR(dev, fmt, ...)					\
-> -	drm_dev_printk(dev, KERN_ERR, "*ERROR* " fmt, ##__VA_ARGS__)
-> +	__drm_dev_printk(dev, KERN_ERR, fmt, ##__VA_ARGS__)
->   
->   /**
->    * DRM_DEV_ERROR_RATELIMITED() - Rate limited error output.
-> @@ -546,7 +549,7 @@ void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
->   
->   /* NOTE: this is deprecated in favor of drm_info() or dev_info(). */
->   #define DRM_DEV_INFO(dev, fmt, ...)				\
-> -	drm_dev_printk(dev, KERN_INFO, fmt, ##__VA_ARGS__)
-> +	__drm_dev_printk(dev, KERN_INFO, fmt, ##__VA_ARGS__)
->   
->   /* NOTE: this is deprecated in favor of drm_info_once() or dev_info_once(). */
->   #define DRM_DEV_INFO_ONCE(dev, fmt, ...)				\
-> @@ -611,41 +614,59 @@ static inline struct device *__drm_to_dev(const struct drm_device *drm)
->   }
->   
->   /* Helper for struct drm_device based logging. */
-> -#define __drm_printk(drm, level, type, fmt, ...)			\
-> -	dev_##level##type(__drm_to_dev(drm), "[drm] " fmt, ##__VA_ARGS__)
-> +#define __drm_printk(drm, level, fmt, ...)                        \
-> +	__drm_dev_printk(__drm_to_dev(drm), KERN_##level, fmt, ##__VA_ARGS__)
-> +
-> +#define drm_info(drm, fmt, ...)                                 \
-> +	__drm_printk((drm), INFO, fmt, ##__VA_ARGS__)
->   
-> +#define drm_notice(drm, fmt, ...)                               \
-> +	__drm_printk((drm), NOTICE, fmt, ##__VA_ARGS__)
->   
-> -#define drm_info(drm, fmt, ...)					\
-> -	__drm_printk((drm), info,, fmt, ##__VA_ARGS__)
-> +#define drm_warn(drm, fmt, ...)                                 \
-> +	__drm_printk((drm), WARNING, fmt, ##__VA_ARGS__)
->   
-> -#define drm_notice(drm, fmt, ...)				\
-> -	__drm_printk((drm), notice,, fmt, ##__VA_ARGS__)
-> +#define drm_err(drm, fmt, ...)                                  \
-> +	__drm_printk((drm), ERR, fmt, ##__VA_ARGS__)
->   
-> -#define drm_warn(drm, fmt, ...)					\
-> -	__drm_printk((drm), warn,, fmt, ##__VA_ARGS__)
->   
-> -#define drm_err(drm, fmt, ...)					\
-> -	__drm_printk((drm), err,, "*ERROR* " fmt, ##__VA_ARGS__)
-> +#define __drm_printk_once(drm, level, fmt, ...)                 \
-> +({                                                              \
-> +	static bool __print_once __read_mostly;                 \
-> +	if (!__print_once) {                                    \
-> +		__print_once = true;                            \
-> +		__drm_printk(drm, level, fmt, ##__VA_ARGS__);   \
-> +	}                                                       \
-> +})
->   
-> +#define drm_info_once(drm, fmt, ...)                            \
-> +	__drm_printk_once((drm), INFO, fmt, ##__VA_ARGS__)
->   
-> -#define drm_info_once(drm, fmt, ...)				\
-> -	__drm_printk((drm), info, _once, fmt, ##__VA_ARGS__)
-> +#define drm_notice_once(drm, fmt, ...)                          \
-> +	__drm_printk_once((drm), NOTICE, fmt, ##__VA_ARGS__)
->   
-> -#define drm_notice_once(drm, fmt, ...)				\
-> -	__drm_printk((drm), notice, _once, fmt, ##__VA_ARGS__)
-> +#define drm_warn_once(drm, fmt, ...)                            \
-> +	__drm_printk_once((drm), WARNING, fmt, ##__VA_ARGS__)
->   
-> -#define drm_warn_once(drm, fmt, ...)				\
-> -	__drm_printk((drm), warn, _once, fmt, ##__VA_ARGS__)
-> +#define drm_err_once(drm, fmt, ...)                             \
-> +	__drm_printk_once((drm), ERR, fmt, ##__VA_ARGS__)
->   
-> -#define drm_err_once(drm, fmt, ...)				\
-> -	__drm_printk((drm), err, _once, "*ERROR* " fmt, ##__VA_ARGS__)
->   
-> +#define __drm_printk_ratelimited(drm, level, fmt, ...)                  \
-> +({                                                                      \
-> +	static DEFINE_RATELIMIT_STATE(_rs,                              \
-> +				      DEFAULT_RATELIMIT_INTERVAL,       \
-> +				      DEFAULT_RATELIMIT_BURST);         \
-> +				                                        \
-> +	if (__ratelimit(&_rs))                                          \
-> +		__drm_printk(drm, level, fmt, ##__VA_ARGS__);           \
-> +})
->   
-> -#define drm_err_ratelimited(drm, fmt, ...)				\
-> -	__drm_printk((drm), err, _ratelimited, "*ERROR* " fmt, ##__VA_ARGS__)
-> +#define drm_err_ratelimited(drm, fmt, ...)                              \
-> +	__drm_printk_ratelimited((drm), ERR, fmt, ##__VA_ARGS__)
->   
->   #define drm_warn_ratelimited(drm, fmt, ...)				\
-> -	__drm_printk((drm), warn, _ratelimited, fmt, ##__VA_ARGS__)
-> +	__drm_printk_ratelimited((drm), WARNING, fmt, ##__VA_ARGS__)
->   
->   
->   #define drm_dbg_core(drm, fmt, ...)					\
->
-> ---
-> base-commit: a7adef83e9f82291b13f1fa9b6effbb06c2d925d
-> change-id: 20261215-drm-err-shrink-cc08d75a433c
->
-> Best regards,
+The first thing to use it as a key would be /sys/class/console from my
+per-console loglevel series (which (unfortunately!) isn't merged), so now
+is the time rather than later.
 
--- 
---
-Thomas Zimmermann
-Graphics Driver Developer
-SUSE Software Solutions Germany GmbH
-Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
-GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
+Thanks!
 
-
+Chris
