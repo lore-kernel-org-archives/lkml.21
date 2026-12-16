@@ -1,55 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463989;
-	b=o7Kboh06d1rRDTpVionSsmPVAD+fiFLKaVziNiK4i05B5X3qayvi4lEwdCzkNrkde0uZ
-	 RwXvLRRfNp2SnwA50rxUxMPG+1ZAdIBv4LmS85uhwveO2fthWDGKvFsS9UhlpcTnFMlc7
-	 62sxAC3ZaUK5QTq97v7oNZXBzJmK0X9A065I39JO7Jr42Uw6ULA/ZTxSAebGbcp8hFa6w
-	 dIyp7MlqPnlupqc9H23XNWDPU2HsnBZj1UG/c3xEkOSUTw1v5MfPNjPp+imOq5ydwrXi3
-	 Ns6IUtAN1bClz/i5f3bTZTsgFXgttVe181CF643yK+pO3aM94rhGI5b7w4S4lzstqYw==
+	t=1797464192;
+	b=MMAlieW2wrV15yHwDCRFRGlZJ+T0lV/pn8H7hR8BsVfWtRTRy4BkM+9wY32X4lJJ7hBS
+	 NzRv+ybYHmBUA2GWf8NvdvPN+ysmnmUhsXY29b4tZqtLoPMH1bcSs3KnW3KY03frivdqc
+	 H6IyC4MerLMP1u8jpXHp+CRIuerKoWG58wCXw3I3QgQVDgvcQfS37zBWx6uJu3l1oqo8w
+	 LgMaBEBU0IXy+Oe9/SxMX+EgTfhRHhHzL24O8Zjg2rDIX0oodCmCQGa6+do/BOG7WIV4N
+	 11JUoPWv57VuzFEKj7IE5sXyh9c2FCLRS3cViuQuLpoe8PzPEjPi0K3LF/kImZ6+VyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463989;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tDnxPXQeVWsMf6e+JU4WLIF0wtrJ4vmJOP9slBIMzmg=;
-	b=a+mj/svboAlYG0Bhs2oMKtxwKyEoL/N49bYiwiFyfgzwaNIEtvIoHG0uRB6LDwVBCAvb
-	 i+VpM4u+TVtzGgIIdd3Fn3jjU5rswqD/oWHXrKk7sB4faHM6ak8IQcNE8EDeQ0Nqj3JJx
-	 pBSiotSarDHKJ0Cmddll7qQrkbpMysKE+RWjU36z9GANeZ79UFBATGVIm/qk10k8X0KTo
-	 3uD3KUsnobGDGp/W1tWktsVXwP5aPANOVxp4BKwE1c2D6CgsEuw0jjBz/rr2LcORHZFv/
-	 ow3aj8XTiywLqoV2/1Dc1DS16rgQTvN6UbWo5c/eP8y0JCD9nJEWp+xxjW30SrDT5Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464192;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=WBbGr1yru81z7wVoMqEEqlyxiV55IsR0fScBehabU+k=;
+	b=5ISGKQQdhTu/y5RNJHKP911+LmoWT6f+ONq45kbYqetpJlsurGJYFuUI76lkEN/vClyJ
+	 lhKLtJIaNWf3hDBW44biO7CO6365cRebSaKMzugQ6WDXqH+CqtP8rocpOGy/0CWsGXwlB
+	 dChMG5EPwWbO7auAWmKdvC2g8FD8JOVXys3a+IKbWA5gY9SwgOHTzrGMnP67eRjzlHSRL
+	 0bbdlYULjL2x6FD8ZTF7qAB3vT+KXMn/vaEyFsbJ0FTpJHug1V3G7SBh8gSU23UMX+55Z
+	 VXW8B+Y7XUkcd53qmOWrUKSwA17cji011/x5b4/a/BThWmntCrsHxShCNcMP4px57VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxdSyiMD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbgjjRcU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AD2606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BAE606A31D;
+	Wed, 16 Dec 2026 23:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxdSyiMD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F951F0156B
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:33:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbgjjRcU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AFE71F01562;
+	Wed, 16 Dec 2026 23:36:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797463988;
-	bh=tDnxPXQeVWsMf6e+JU4WLIF0wtrJ4vmJOP9slBIMzmg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PxdSyiMDwbjUtwmZno8etgfLLS/us/A2fIpysP7RsDLHCiVrhn01mYVdOAMxqN2V9
-	 bhp46OMEzFCmcTGp7RitZcPOx7DgBFYFBbdy89um43B0W8oiVSeHKk56qNpZRzXABf
-	 qbGMbM719q4E6wo0lxKFQF8M4F3fSDhWY8vpKAW6HBeT7g3pTSdxCzjdMUnm1fFeYP
-	 Cj9nNA2CU6/AtTtOjiuE9GgfPRRnEUT6n/TJ1C/Xu3E++Tq08LqvTF7BnAmY6jUe8q
-	 JYl9ju1Oa43guRQzrfUlfcR4+byLOYDDO2bw35TuCXK0n5CihrSZQXDeVBFrclKsHL
-	 2uKUPo99wf4iQ==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c567aacc198so34336066b.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:33:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGr/c77p58YyCE0ECTO++7V6EYUGNLkFYOJKNUmnJMQLIPodvEhKln8agSOijBRGeRFL8T7dlLofolSzSk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHjBrYX0f1LiYPn9WxfQG+pkvrFCzld+qYldTKJXmbt3vvNSWk
-	3/9YIV1u0R33uY6c/m+I8l1+uBDwTBKew9QJDhacknEPjZ5yzjDRAiepOqJx4wzduXELKOEj+QW
-	IlLRtfILDM+oEiWTAmCc1lCIinIWBMb4=
-X-Received: by 2002:a17:906:794a:b0:c55:9141:f083 with SMTP id
- a640c23a62f3a-c56a3700e09mr1509866b.29.1797463987501; Wed, 16 Dec 2026
- 15:33:07 -0800 (PST)
+	s=k20260515; t=1797464191;
+	bh=WBbGr1yru81z7wVoMqEEqlyxiV55IsR0fScBehabU+k=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=DbgjjRcUTbVNlFy6RVAdhPD43b9u0Zufrdf6gqe6LJ3cwlU9zVOQX3KBaJVHNqcLa
+	 RsfDidOf2FbdXzsDEyb9d0l9JQqYnK8GvtPDUZnjywsDTkS9KMoEyl/T+Qy6QZ4JWE
+	 LZWrB5jrblOeHFTRDOJ3nQPrB8R0SFac+csHR1soUByBIfCioLs0yCxC4hfTFh8xVZ
+	 pWwhGM8hkJpE2GlBTxAioUk2ZIGKGUBmjIVaT0nbUgo+XRqODyih5pByK9GTFTnKAE
+	 nRdeFZIhWSDqL9JcmnTVe4BfCKamkAYNsPzDojm1WzWCz5PVmyv1q9y/tAcYVtQfd6
+	 gdoI9YhD3QLlg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 82B29F40066;
+	Wed, 16 Dec 2026 18:36:30 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 18:36:30 -0500
+X-ME-Sender: <xms:fiAja-QxR2ZFlDJs_Chw8b1-tkr5rkA5BiLlXkGekeWHWEWsOvPDTg>
+    <xme:fiAja-np4RQ21bCChN7Pf3fA8Je7WyMCs_mpZCF4EAE4HfX3nEP9YowpCSP-nYVnu
+    spG3Cn9ylwBWIfASjvjOhSBJVuCYNJvBAQXmriiMCvbEHzWYADkGBo>
+X-ME-Proxy-Cause: dmFkZTEnTYXAqRCgwmnPKG42QHS3/zBdxJAykblsRXJiwHcFGWSFPA1wV+17vxyWwn3bo+
+    xFXvsmg+nlJWnKQvz+CQyXqxPqLTSg4/Z3HkjMMEFjWJA9sK8PLZCYoaraC/gbutBG+NBl
+    gXk6gfh8Y1vt6zkohrNZ3ot5vf54fA7io2DgH8DQ03sb4ZwD6OO3ML7+Gky5gpVaJyq7D5
+    P0EJj1VBGzh9VHim+47LNzYVTdRmGVfEV/B9ba+mlDcUELX/ccSytt1sw7Lc4Un+i0M2Qt
+    4tRyQ4QimQ1ukS5G76tYYFvMCyWkZM0Lcsspjtms8RE6DzW1HE0EBmNAMeXe3Zrqk3fGcR
+    PHujhCWbRBLOTvCa6HnQsXO+Ankovcd+4ATgwrIxb1FMzJGseIFao1T5WQMzJ9F9vjpEOX
+    Cs/dkn66vMkH+GtWSC/Sh56dOaDa1EX1LZiF1puPDBAP93qoXiNq4Vm69xz2WGUPw9NJIA
+    gUmrWk3c/+Qrq19qgKNIa5vlHJxw/cS+GXddWygoy60NgGpyl5vfE297NffhZ3o1x1t//S
+    36TS+yukPrWz6U8lkKvjSu70I33wwxVUf2YmCtl5zQwRv/TKiiHZy/tObV0u3vGkzQN0wq
+    cTgmFdK8ldCVSULBWj5HTcOSIn7NuGkFopgTv9ywkJiBDmOrBqGmprpfGzBA
+X-ME-Proxy: <xmx:fiAja7z5dMoufM_iDTAM3jt-dx-P2-BA1_frvBo6n8HsiaCwjyp8lw>
+    <xmx:fiAja_0jSQX8TPiVP53Lts4T9H-iU_qxy32HD4USZTnI4Bmy22F_HQ>
+    <xmx:fiAja5zZW_1vEOilXRgouOT8dZWBjsNejQwKxHAhYpJHUVh4MLDG4Q>
+    <xmx:fiAja8XQ4nkJDgvse3PZu-TrxsNq3rswO4MrVlCEgy6RV7Kxknnf6w>
+    <xmx:fiAja9-53VSVaex_WkkdVWew-zyn6JF4acAPeihBJaZqnCmkcRFwSDeB>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 59001780070; Wed, 16 Dec 2026 18:36:30 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,86 +77,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
- <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
- <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal> <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
- <ayMTsvQdRBc8BbS6@seanjc-mac.roam.internal>
-In-Reply-To: <ayMTsvQdRBc8BbS6@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 15:32:55 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNbeEEP=kbqMZkW9CC+FZr4SHaKC5xoGwxZj6=mR1yP2A@mail.gmail.com>
-X-Gm-Features: Aa3M54qwjFju8Gf_1pI--HN1b8MlsR_xSKdwBmbw7B77kdir2I7eIlWlrmj3HDk
-Message-ID: <CAO9r8zNbeEEP=kbqMZkW9CC+FZr4SHaKC5xoGwxZj6=mR1yP2A@mail.gmail.com>
-Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
- leaving nested
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AJ2qrmju4uOZ
+Date: Wed, 16 Dec 2026 18:36:10 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Jeff Layton" <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Message-Id: <f1d99e28-f5aa-469b-ab95-7e69e41dc3e0@slotpi15m67>
+In-Reply-To: <20261216-delegts-wt-v1-6-8651807cda2b@kernel.org>
+References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
+ <20261216-delegts-wt-v1-6-8651807cda2b@kernel.org>
+Subject: Re: [PATCH 6/7] nfsd: count a timestamp delegation the holder wrote through as
+ modified
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 2:41=E2=80=AFPM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Wed, Dec 16, 2026, Yosry Ahmed wrote:
-> > > > IIUC, you want svm_leave_nested() to be reworked to synthesize a
-> > > > nested #VMEXIT as the stable backported fix *and* a prerequisite to
-> > > > the rest of the series (the nSVM) portion, and you'll grap patches
-> > > > 2-12 in the meantime. Did I get that right?
-> > >
-> > > Ya.  Unless you don't think it needs to be a prereq for the nSVM part=
- of this
-> > > series?  Honest question.  I haven't spent any meaningful time trying=
- to understand
-> > > the implications, I just assumed that it's a hard prereq since it's p=
-atch 1.
-> >
-> > I don't think there is a dependency, I put this as patch #1 as it's a
-> > stable backport, to make it easy to grab separately.
-> >
-> > The bug fixed by this patch is that we don't do any pending flushes
-> > for L1 if we force exit L2.
-> >
-> > Without this series: L1 and L2 share the same ASID, so the missed TLB
-> > flush may cause L1 to reuse L2's TLB entries.
-> >
-> > With this series: L1 and L2 do not share the ASID, the only flush that
-> > might be pending for L1 when force leaving L2 is flushing L1's ASID
-> > due to L1 using FLUSH_ALL_ASID on a nested VMRUN. This is a much
-> > better problem than L1 reusing L2's ASID, especially that I don't
-> > think any hypervisor would actually set FLUSH_ALL_ASID in the VMCB to
-> > flush its own ASID.
-> >
-> > So I think the effect of the bug is narrower with the nSVM part of the
-> > series, if anything.
->
-> What about "KVM: nSVM: Always switch VMCB before leaving guest mode" thou=
-gh?
-> That's what caught my eye.  Hmm, and to some extent, "KVM: nSVM: Service
-> local TLB flushes before nested transitions", specifically the need to al=
-so
-> do svm_set_nested_state() there.  I'm not just worried about functional a=
-nd
-> correctness dependencies, but also the resulting cognitive load of trying
-> to review and reason about the nSVM changes knowing that the underlying c=
-ode
-> is flawed.
+On Wed, Dec 16, 2026, Jeff Layton wrote:
 
-I think both these patches are orthogonal to this fix, but yeah I am
-not necessarily disagreeing with the cognitive load part. I will look
-into the svm_leave_nested() cleanup before I respin this series, and
-unless I find bigger questions to answer I will try to do the cleanup
-before respinning nSVM TLB stuff, or do both in parallel and call out
-the dependency.
+A couple of items that seem necessary to address before you might fold
+6/7 into patch 3/7:
 
-> I agree that from a correctness/safety perspective, using separate ASIDs =
-for
-> L1 vs. L2 is a big win.
->
-> Regardless, I definitely think it makes sense to grab 2-12 "soon", and th=
-en
-> do the nSVM stuff on top.
 
-Yeah that would make my life a bit easier, thanks!
+> @@ -1691,13 +1705,18 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+[ ... ]
+> +	/* The CLONE changed the destination's data, as a WRITE does */
+> +	if (!host_err && dst_stid)
+> +		nfsd4_file_mark_deleg_written(dst_stid->sc_file);
+
+Sashiko reports that when the holder has not set a delegated mtime,
+nfsd4_finalize_deleg_timestamps() now overwrites the times that CLONE and
+COPY already stamped via nfsd_update_cmtime_attr(). Maybe CLONE and COPY
+could set ncf_file_modified instead of dl_written?
+
+
+> @@ -2758,6 +2790,12 @@ nfsd4_fallocate(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+[ ... ]
+> +	if (stid) {
+> +		/* ALLOCATE and DEALLOCATE changed the file, as a WRITE does */
+> +		if (status == nfs_ok)
+> +			nfsd4_file_mark_deleg_written(stid->sc_file);
+> +		nfs4_put_stid(stid);
+> +	}
+
+Sashiko also reports that if the delegation is unhashed after
+vfs_fallocate() changes the file but before this mark, dl_written stays
+false and NFSD never updates mtime and ctime. Claude noticed that the mark
+is also skipped when commit_metadata() fails after a successful
+vfs_fallocate(), or when a failed CLONE has already remapped some extents.
+
+
+-- 
+Chuck Lever
