@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445421;
-	b=MjT4HXU0h8gUcSO+IHcYS8sTxnAJiFHg7FA8im6tkghjrj4Z2jCBrXXBI07YGoiLUW6i
-	 9h6/w2fuBLfqMhVE9gFEMUqO0ZywS4PM72QMHW4cVJ1GNvYJ+a/348o9/6pJfD/F/9dxN
-	 /VJRan6gi7Jtkk+TiQa5QFP/tpTx5zBPpJjoSLdnIAiJ/5YaNT3HJTSrWjg0/DhDYb/m6
-	 B8X8d3AacWByifl6F79u3rSC7e8DALQIYrZBd1Y5dh+lPkYI+cLT0i8b2YvAfeb+N3ifR
-	 vCwgjTbPghwidLLAph79tv5ZtiiYbz7RtENSKWWVR1NKu/zeUbtmi4TZHg/EU7t1GjQ==
+	t=1797445422;
+	b=oaJOeXpA/FX9zXhzoqhOZ1FsBF3H+h7IN0HoQF2ssQCdzSzzpI04GdKWeUqV/vTsTRwX
+	 0lw/5CeFObk0oKd+NkEzRo0JFDEpXpQQb6Ts1IJP6kDsconahLBoaFR+Ww7oi9QJXTfhg
+	 J/TtTyBcUUE4otudHRaO8zvugN9fymFsyu12xZSctC1cRlnJXlVvdheL3rlp36Np5Qn5l
+	 7BikLYuOoiNOkfTiLnbWmwBB9ZUCjxsDd3iYoqAF7LMYSu7iQJZrysuznPxuAj+NjLxAD
+	 jHZ0D+F929EH7YD4SroH1u+Ntqg+D4rU4kUVzmwkgYxTjkhfR4aTUUfQB9xTZBlhtBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445422;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=yTj7ejgLsOlZOpwQc30KaEk8JQGW3ZPGj9TTtYeiBN0=;
-	b=sP4oQQ0UD1xkgFoalennE/FUyZjGh5FocREvb5Ej1FRcxdhLmWPf16dqbUnyTjWUMxG3
-	 gOEzWhSXMi+BZ/ZVUbsAwX7MT6k87Wx0RexQYOebnuZ3tQ58E5BM/ASg0KPY4m/gyEOVj
-	 S4+gYdlX/aSWLUhwpHVgkaYlyXUuYS9u/jPoHODYm3JvRU01r6sp8fdNlmpsD8XQPRiIF
-	 25F+RhgP5/KzeU2I3On/ozTHSLCWU+kYG4mJ+3+SRNdfG4QQ2HciB6mjJF/jVbm9HK4Kv
-	 oqV+CiON98MQqjcnFiIV91zJOLGbbfutnH8t3DUFJvATz3rQUjLLdkQprANUBx3Z8iw==
+	bh=iptBMjtV0bqO63ACrUaVv8pw/j8GgrVmh2opoeHYqx0=;
+	b=MW5r9cn+WSUWxxsb5ysSbGCqbE+Uco/CGikF6zh4gbQg+h1DqSc7584yvu53DaKSvpNW
+	 Uwe05tV3U2gfJa5idiffeJUNXqKyW/URWWzHz52fnRTZwOqZSjrAqx5YH/JLdAFQ+jJKN
+	 v4P3tfhuj9H9Lnkb+WhGzpJZArLnBR5FGlIsjgCjaKfrtbA4upiHiz+3fLTOJQDLccO/M
+	 1bz1p+ff1DbZ6SLic4S1Zhj8y/FfmUzr/9isQYx+zk2cxTacBfhgkDoyzcZRs3f0N4cPi
+	 rNtewVYDMSeJugHxoDPZgKqW6Z+BnqhN2UhjILGvfpO97cbxf69DaYMexOq51nYgrew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--mrungta.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="QSW/DFcZ";
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F6r44vqd;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB09606A32F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:23:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB09606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D694606A336
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D694606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--mrungta.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QSW/DFcZ
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-5727b04b81eso1422627b6e.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F6r44vqd
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1383723dfddso2443091c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797445419; x=1798050219; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797445421; x=1798050221; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yTj7ejgLsOlZOpwQc30KaEk8JQGW3ZPGj9TTtYeiBN0=;
-        b=QSW/DFcZuZ7ES64V6HSVhwDESQmEesO3/BRfbuEm6xqXklczEv435iPcONhKtG2S7F
-         1RPEnuNWne2S7M7Jrz9RWUcCBulaq2fW7Vu85lPSQs+dL4b1SZkmlcz30gbwuaqDi21O
-         zlVmIB883ThOI+AuCO24Y+v3eVcouSaKuX4aAgdf1IAmctv35/MU9grqIeu8oW2xl84y
-         xJktxCDh6IxtkEng8EuqOxwhF7hOTwRcHAkKmPkl5+B3IRVzE/R1AgiSNeQN1CMeEGn8
-         lkMIVnL9tAeWgB1Da+c1EhG7fCUwRZSlO8SVYNb7OmQnfLCKfVmaxhNXK0yUOssAxxff
-         DI5A==
+        bh=iptBMjtV0bqO63ACrUaVv8pw/j8GgrVmh2opoeHYqx0=;
+        b=F6r44vqdAHdbieM3nlj+CU1LAz5LhgwjF3tdjgu/6NNNqZPQA7EgtqaRHiw0xuPP3d
+         VwQ/5c6iULzHIvjOxpqDbJ0ZyopT/BLywrNC8ko5NzE4FmcMbNQhaTf4kvBOY3gWMr1c
+         t0Ev7zP/R0kvnsms2L9WjaCwmxonmkFepu9BJP95sH5ZSF1wsqsXB2bV/xRlsEmIW2O3
+         43B2oytWluqKUI1+M73RL1cxfcGDew04LoHRc31tpJZdsIhEZJK7GRUVdjBqsazXqAgi
+         TDIQMUnbxOEABpzv4hgz4A3FhyMgPmarkkIRQ/WVZ3cmqeBWckoCGTnCEbPQiXK2nS2K
+         zOpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445419; x=1798050219;
+        d=1e100.net; s=20260707; t=1797445421; x=1798050221;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yTj7ejgLsOlZOpwQc30KaEk8JQGW3ZPGj9TTtYeiBN0=;
-        b=XCDDdTo53KOuWyiSad4Yb/FIL3CQdHXVwPQmMYW8sIF1uOZm+ge/CHWi4aOePeCgOf
-         ThfqJOLS7R1QbOPdwJKKUe5nq26uVcoG2vKvSxHAdNOiNwMegMjEvDZUM/JLs18tjBmw
-         uk9Zvaq0mhtV/QnzDbAVpcMD4M4QHObPDMPQwo5UEGv6sv8WxmuCUSQuoB/Xp/8z0zFJ
-         Urdjc+rhx0LpPyc6/Wv3HPz/Ohk1a62e+BhZp8m7oFAnttchlwsC8TWpxkLmE+bvMm/5
-         aBEwP6HSIFen1v2ykpBfucyqOFBl1UtLJYy/LFQ8zT/ntPK7W55Z3KgOoSIuPYcwOMHC
-         jWoA==
-X-Forwarded-Encrypted: i=1; AL+hErGOFpktFApzMeKyIoL6k4L/tLwT8lYVmYQNsiDfE+wut3EUpn4PtNuwTcaX598wdsyTO1tY98dDwjVNIKs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxKhjDzxTi2xHO5SJO6Wp0GSK3Haf5GRG8BEHXkTT4Gnrbu3hi
-	2eATIRVfR8x7k4SN1KUs4y3PWtQrkbXD9qmksN7k/+emIfx3M116FcCpHyZOHVi9jj03xAy2p0Q
-	h5UjAdY+jPw==
-X-Received: from oicw25.prod.google.com ([2002:a05:6808:199:b0:57f:f725:b8ed])
- (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:670c:b0:571:de49:991
- with SMTP id 5614622812f47-58242668bb5mr2421159b6e.43.1797445419274; Wed, 16
- Dec 2026 10:23:39 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:23:33 +0000
+        bh=iptBMjtV0bqO63ACrUaVv8pw/j8GgrVmh2opoeHYqx0=;
+        b=Yu/ZJsyPNUjwJW3k2jTKkImL+IwJiaM9YzpGo1hyZKchPiUlFUAbgLlE+exlUCLRFT
+         zuz98n4TmAH6LlWmaQtd0QiUPVr9VMFLMOoiY08tHKOPEX1duH2O8NvpniYNmK09ZDso
+         X9OK2hzNTEJgN49pAjbqCsqFS4mCvqUi4cp1JaVIzBuJ1LUM65YeL7xYM0Anf2dtG9rX
+         AjpxXSiWA2AccxVjcTHG9+hrQO0tepXeG5gtzYUOPUXejmVpr3DF+DeuLr7E4KB8pLOq
+         JQdnZ6uV8jm8XtJSxksDEgUbRmsXnAuK5WNwFidFn80XBZmb5Yr3FPjHI0gsiwWTNATU
+         wT5A==
+X-Forwarded-Encrypted: i=1; AL+hErFSvOyja8nyIpdIQy7QLKL/23PrMVaO1/Cm0RbZoU4V6XbvoUmab2j62xPUuHyPfTV3Z372Bg/PvLXJ7Us=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEE06UWW118mo+sYqoTOiPWs9HIM39IojpwG3qvb2AWNCrJTCiS
+	vDx9fb54TQx9YAuF6qmSk7FBTD/OZYHKMiO2Qlye/TP+NHs10RkgsI3o9vFuUdphpNwcdbsm9Mu
+	5ShkUxW9GQA==
+X-Received: from dlbqd24.prod.google.com ([2002:a05:7023:b18:b0:1b0:4179:ee84])
+ (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:281:10b0:1b5:8f84:57c1
+ with SMTP id a92af1059eb24-1b8ed824bb8mr2741242c88.21.1797445420358; Wed, 16
+ Dec 2026 10:23:40 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:23:34 +0000
 In-Reply-To: <20261216182337.2106581-1-mrungta@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216182337.2106581-1-mrungta@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216182337.2106581-2-mrungta@google.com>
-Subject: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against concurrent
- affinity updates
+Message-ID: <20261216182337.2106581-3-mrungta@google.com>
+Subject: [PATCH v5 2/5] genirq: Allow global interrupts in request_nmi()
 From: Mayank Rungta <mrungta@google.com>
 To: Marc Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
 	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
@@ -93,87 +92,77 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	Mayank Rungta <mrungta@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-In preparation for allowing global SPIs to be requested as NMIs without
-requiring IRQF_PERCPU or forcing IRQF_NOBALANCING, GICv3 NMI EOI needs
-to be safe against concurrent affinity updates on another CPU while
-handle_fasteoi_nmi() runs without desc->lock.
+request_nmi() currently requires IRQF_PERCPU and forces
+IRQF_NOBALANCING. For global system-wide interrupts (such as watchdog
+pretimeout SPIs), forcing IRQF_PERCPU prevents CPU hotplug teardown from
+migrating the interrupt off an offline CPU.
 
-AI-assisted patch review (Sashiko) flagged two theoretical races by
-code inspection that would only be exposed if a global SPI NMI is
-moved across CPUs:
+Drop the mandatory IRQF_PERCPU check and stop forcing IRQF_NOBALANCING
+in request_nmi() (existing per-CPU callers already pass both flags
+explicitly). Because NMI handlers leave desc->tot_count zero, check
+data_race(irq_is_nmi(desc)) in irq_seq_show() so /proc/interrupts
+continues to emit per-CPU counts for non-IRQF_PERCPU NMIs.
 
-- On GIC-700 silicon affected by erratum 2941627, reading
-  effective_affinity locklessly in gic_arm64_erratum_2941627_needed()
-  could race with gic_set_affinity() and skip the required
-  GICD_ICACTIVER deactivation.
-- Reading immutable flags in state_use_accessors (irqd_is_per_cpu(),
-  irqd_is_forwarded_to_vcpu()) during NMI EOI could race under KCSAN
-  with concurrent updates to sibling bits (such as IRQD_AFFINITY_SET)
-  under desc->lock.
-
-To address these, unconditionally take the erratum 2941627 deactivation
-path for non-per-CPU SPI/ESPI interrupts in NMI context, and wrap the
-immutable flag reads in NMI EOI with data_race().
-
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Mayank Rungta <mrungta@google.com>
 ---
-Note that this issue was found solely by AI-assisted code inspection
-and has not been observed in practice. I do not have GIC-700 hardware
-to test erratum 2941627, could not reproduce the KCSAN warning under
-stress testing on SC7180/GICv3, and have not seen any problems running
-the qcom-wdt driver without this patch.
+ kernel/irq/manage.c | 9 +++------
+ kernel/irq/proc.c   | 6 ++++--
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
-I am not deeply familiar with the GIC-700 erratum internals, so I am
-including this out of caution and deferring to the irqchip maintainers'
-expertise on whether it is actually needed. Please let me know if it
-would be better to drop this patch.
-
- drivers/irqchip/irq-gic-v3.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-index 94873646d46..ab7c7a6e384 100644
---- a/drivers/irqchip/irq-gic-v3.c
-+++ b/drivers/irqchip/irq-gic-v3.c
-@@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(struct irq_data *d)
- 	range = get_intid_range(d);
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index ec3ecb0e48c..365cf3bd257 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
+@@ -2280,8 +2280,8 @@ EXPORT_SYMBOL_GPL(request_any_context_irq);
+  * An interrupt line delivering NMIs cannot be shared and IRQ handling
+  * cannot be threaded.
+  *
+- * Interrupt lines requested for NMI delivering must produce per cpu
+- * interrupts and have auto enabling setting disabled.
++ * Interrupt lines requested for NMI delivering must have auto enabling
++ * setting disabled.
+  *
+  * @dev_id must be globally unique. Normally the address of the device data
+  * structure is used as the cookie. Since the handler receives this value
+@@ -2304,9 +2304,6 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
+ 	if (irqflags & (IRQF_SHARED | IRQF_COND_SUSPEND | IRQF_IRQPOLL))
+ 		return -EINVAL;
+ 
+-	if (!(irqflags & IRQF_PERCPU))
+-		return -EINVAL;
+-
+ 	if (!handler)
+ 		return -EINVAL;
+ 
+@@ -2324,7 +2321,7 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
+ 		return -ENOMEM;
+ 
+ 	action->handler = handler;
+-	action->flags = irqflags | IRQF_NO_THREAD | IRQF_NOBALANCING;
++	action->flags = irqflags | IRQF_NO_THREAD;
+ 	action->name = name;
+ 	action->dev_id = dev_id;
+ 
+diff --git a/kernel/irq/proc.c b/kernel/irq/proc.c
+index 0c0df16de58..19b344db1ea 100644
+--- a/kernel/irq/proc.c
++++ b/kernel/irq/proc.c
+@@ -559,10 +559,12 @@ static int irq_seq_show(struct seq_file *p, void *v)
+ 	seq_putc(p, ':');
  
  	/*
--	 * The workaround is needed if the IRQ is an SPI and
--	 * the target cpu is different from the one we are
--	 * executing on.
-+	 * The workaround is needed if the IRQ is an SPI and the target CPU is
-+	 * different from the one we are executing on. Because handle_fasteoi_nmi()
-+	 * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI NMI can
-+	 * race with gic_set_affinity(); always apply the workaround in that case
-+	 * to avoid reading effective_affinity locklessly (IRQD_PER_CPU is
-+	 * immutable while active).
+-	 * Always output per CPU interrupts. Output device interrupts only when
+-	 * desc::tot_count is not zero.
++	 * Always output per CPU and NMI interrupts, as NMI handlers only
++	 * update per-CPU kstat counters and leave desc::tot_count zero.
++	 * Output other device interrupts only when desc::tot_count is not zero.
  	 */
- 	return (range == SPI_RANGE || range == ESPI_RANGE) &&
--		!cpumask_test_cpu(raw_smp_processor_id(),
--				  irq_data_get_effective_affinity_mask(d));
-+		((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
-+		 !cpumask_test_cpu(raw_smp_processor_id(),
-+				   irq_data_get_effective_affinity_mask(d)));
- }
- 
- static void gic_eoi_irq(struct irq_data *d)
-@@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
- static void gic_eoimode1_eoi_irq(struct irq_data *d)
- {
- 	/*
--	 * No need to deactivate an LPI, or an interrupt that
--	 * is getting forwarded to a vcpu.
-+	 * No need to deactivate an LPI, or an interrupt that is getting
-+	 * forwarded to a vcpu. Use data_race() because handle_fasteoi_nmi()
-+	 * runs EOI without desc->lock while sibling state bits may update
-+	 * concurrently (e.g. during affinity migration).
- 	 */
--	if (irqd_to_hwirq(d) >= 8192 || irqd_is_forwarded_to_vcpu(d))
-+	if (irqd_to_hwirq(d) >= 8192 || data_race(irqd_is_forwarded_to_vcpu(d)))
- 		return;
- 
- 	if (!gic_arm64_erratum_2941627_needed(d))
+ 	if (irq_settings_is_per_cpu(desc) || irq_settings_is_per_cpu_devid(desc) ||
++	    data_race(irq_is_nmi(desc)) ||
+ 	    data_race(desc->tot_count))
+ 		irq_proc_emit_counts(p, &desc->kstat_irqs->cnt);
+ 	else
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
