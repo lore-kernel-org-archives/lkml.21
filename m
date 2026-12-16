@@ -1,75 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452092;
-	b=SUs2hV58+Tjep56CINOdCVWIwhU3Zg5bFIFhSkRyU19XQFnmFQdAblR7nSPhdXBbssic
-	 h5NnWjNiq32krmWcusa7iY/7HpxInqbFUVCtMst0YWJ3x5VNXzBxapSg/ad7Rrlyd4WYN
-	 2fdnWgFbS4ipmcP56qlmt0FtNEZasnrKFk5onz+r0G9ClAl07TNoYHgnGRJ892wTeWPJU
-	 1zOXETuIaykiLoNHPS4x0SPvF8MfZ3WbrNTnKTMjL3iWTRl13phOzZWm6hStbMbxR/fFN
-	 BHBq/YLhvBodnPiPheC0QCyP25c0mg9SOKQAYRWaGCk2yiP6WJTzOwyzV1TMNewYMwg==
+	t=1797452143;
+	b=28jgOQmNZexEa33O4bbyyQteL+WUwWy+4kdw7QjnYoPFK8Hg5ZYvUkrLlgvI2XK5FjkC
+	 wZDNQkkxHd6O8vmG/qRgSxZuAF+n28oV8K3R23Hp19BLw2q1YRXiA3ybbaS0dlLx3eZpC
+	 engVhy14ELqKFj/DXARtxdbfx0nNvN9bv30spuzq+bAGF+cSPLuWevq9GDJe7ctCan+n9
+	 YFiE5r4WbLEBLUA3snUfg8lMPqg4s/ijHJZsAdmK+f8xmDXnWva3ZT98OcuKqSzXOal/E
+	 EjvKceGJKM3jHAgPh9GdJn8hVo7xIbZ85epOPDF35AlE1eSyKc0KX3yqtpprPCr3Ehg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452092;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fXjbDe5CR3IBB+MSxeLU4/6C8OW4bmlrbUc9dhi1kWY=;
-	b=Bk6A+FkuiUZyVArcDfvz9utSEeh4+6lpNYmJRIAVeFmgSCt5RhaklOXzs6x4goAuZb9r
-	 kyiMHOiJi+eZ+b0dRYlyGU1tX6FC16btGLkTdaXUWxYdFO5So3Xrf0LeA5FoY4A/kjZZw
-	 GiNWnv4fVT5sJGabCrOXxteRYS2f5mmvszonGM0d3sG35UjpHEmV4T5TLWvQRapOuSaGP
-	 K8GfpdlLeFbBtoKsQ9+lnRa5EY2N3p7O7JmGBwIXOxHSPAY9tr6WnFaZOvpm4MUFazj9Z
-	 epS+Q/NPyKix1p71NmZPkwI5ZskKdRjzlOjIITUn2Pwl7nEXSd2R9kHXYTAhmnBlaRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452143;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lJeOMfePmhHBZPdQJ9F4RMj9Y3zL3PmFWM/vJtVE0/s=;
+	b=LRBuG07i/um2NJYg3fko0a1ru/5PrRwJ3yAx22A1gB4fVz3cMxNff3O2e1rGFetK7qVc
+	 FkyP/wGrD70Eij3PSZ/87k2mUX46NENimEhp2QJ7Xc4tSulcobApXbvGJbzu7BBmdkYDt
+	 9Fxj/kI2Hr5PXW1HB5z+WU4X1PMRuiBq/si9+nCoYVnJt+qM2bZqU0QPGe/4GbX2j66gt
+	 J+f/uMkl2LXwiqsgGZGlldR4vgNLVqVQ/QLggBz8gBfsq/pf/oafLNqES3zL2LVOYdFFN
+	 VxwgaVAET4AnCtT6s0KHucS9CKxtp3RhiZZFEOfA9m/l5H1tkOw2c3FqFRqi4bF+tuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="D/Ujm1Vh";
-	arc=none smtp.remote-ip=91.218.175.43
-Received: from mta0.migadu.com (out-43.mta0.migadu.com [91.218.175.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Afesn65Y;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4451B606A69A
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:14:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4451B606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2AC606A331
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2AC606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=D/Ujm1Vh
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nZpsSn9tkEu5QTu/cE5YpuNVIw5yednLifPY+gBWp84=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797452085; v=1; x=1798056885;
- b=D/Ujm1Vh/eptJ8HL7ujdsdAnYd0NNINafeo8pl47J4F2MQ2BFqEGn/DB8zTypBijBIeO99ya
- HhceSlHIyFMz80LgStsHxemswTjfM3eDC5WwN0eNF0dLUe0Pyl27Hhv225A+CeaWusaJnkwxtLL
- wX4LRDRLEt+4R6Mt56g97u84=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id f8893902ff9a8dcc;
-	Wed, 16 Dec 2026 20:14:45 +0000
-X-Mizu-Trace-ID: f8893902ff9a8dcc
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Alexandre Ghiti <alexghiti@meta.com>
-Cc: Usama Arif <usama.arif@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	shikemeng@huaweicloud.com,
-	nphamcs@gmail.com,
-	baoquan.he@linux.dev,
-	baohua@kernel.org,
-	youngjun.park@lge.com,
-	alex@ghiti.fr,
-	hannes@cmpxchg.org,
-	yosry@kernel.org,
-	chengming.zhou@linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
-Date: Wed, 16 Dec 2026 12:14:40 -0800
-Message-ID: <20261216201442.3233098-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <CAEmasaXtmnpxcP8aWRfrYQ-L1oX=ubD=AbVDtKYCWRXCek-Y6A@mail.gmail.com>
-References: 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Afesn65Y
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1909380f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:15:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797452142; x=1798056942; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lJeOMfePmhHBZPdQJ9F4RMj9Y3zL3PmFWM/vJtVE0/s=;
+        b=Afesn65YOrcWAAVah3mddsu3ZikfHYfBcx2ESH/BfGxznKT4FSjoXm2vhTfIu+AV/L
+         qU4pTlmwdbGwELE5tWYAyyxUBYPSZHwYmPYGmkqjE6uJY/kfkkEx5lPDxzZuHyBDTzYS
+         FA/eSNWkk4p//sgi4r0pqpMEJ7IdX5PakdxWQjkYOm0cSCP3/NXSRfL1AWW6Notsjy94
+         RZbzSDfFtOAMdD/r/wHVu2JWoYa/JnVglwAAwxR33FTmENqqOdsNdVJay/GPivC1e6fp
+         btt8ZfRHGh+lLy6SIkMhh+amb8KtR3KWiF3f1BfNPhkNIsDYlVUsi/kD0maeclkEZohf
+         s0rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797452142; x=1798056942;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lJeOMfePmhHBZPdQJ9F4RMj9Y3zL3PmFWM/vJtVE0/s=;
+        b=NvvGR9HSCMkduSVk04BNtSUQAKP5zgh05D2EWCVY/nU1EnYL9B26HWldhR1mTV/G6H
+         1/z+AUnOhUlkO5ngK3lxOp5hYC4MnbF7unDo+OftpO8mCWfQCwdOVf/AJGS8SyiYqZIc
+         c/bnye7+c1wGYPWGIOHfWzOVsPrBQSv/BDEjO1KIQpeDhigYXbAUyNUmuckVLrlHm1KW
+         YWhK5OkOqe0iVrYZmA6y+jdf1YTHg+gv+Vzz+ZQgwfYSipOEWgeIUarQ6LZ/4xmff1mX
+         BQN2EZj5WdZG3o2hCACwJeIpUjaS5wbBkha79WNTd3nn/hjO5BKO0qeihNYVVb75nckz
+         2fgA==
+X-Forwarded-Encrypted: i=1; AL+hErEAt1aVlq91hOgvl0tFrFGZVAksIvoDau94U9YmC9p4CodE5Qrztd5Dl1OtvDVfPSIkJEAGUkmx11gw+Jg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5DCT7o05WnZjgnqnRhytcleUr4XwYFcm+8Vul8n1WS0ruL0Dp
+	bLS49QmBwkyB1IY1E5JAvSQDV35TuXhOOx1AWNpfA09BnIsCef8Ji5zzN5fqd4a3
+X-Gm-Gg: AZFdTZfjTWZmxqjQBlkN0RJLt90V3SteVTOqjoK/rhmr0WBwOcs3j+EbDJ+Icd/m9r1
+	Qz6G20l1P5r0SptAVdA7Cyfl91SKxMIu51Z0qFOA6xPwWQTbMD5HheOKV+DTt9Ag9ebIOHuaLHx
+	pS+ETCPpZfGimKKk3bp6wwBdfILVZp+4hk2W2t+nNsn7GfVw47lsUiSDBgrZChhXKhM1dD/Qy+f
+	eh1P2XJklM5W+e+4zQmGEBVBxCfx+W7/YKm3aUbPMjyHgHq901/IQrezoM0ypovxUeKj851Yuso
+	E3OkC0TPvHjmr6WT2R7+biToSL4oUUoMy9ilEPrj3yAzkk7k3MbdVZFr1svG2srpkVmuMBBuGuA
+	lGB9qwX+urb5nxA+Uli7Pc9kl7hJebKtqCf2aUzAq7irrOJDdPjgQeY6mglNjmAYI0dxFLpwGpg
+	6urqCiw6dD7G1Wg2mPEfljM1dYhGn2W0Xq0c6zwrFZcVBoA1jbQO04XuirkGhhlThheo+QYFN0y
+	Sf1extSFKM8dleQ5w5ufvxXAiuXHMVJqKrvc++9QDjdxTgQI9tX0L02nqnijiU+jumnsUAaQCoW
+	HP/4LwFsMfquSBwNhTKN5mWS4OOf4JZZHQiTimbCAK1iyrpmRmsfe1M9glwlsiu5uTD3o2bD
+X-Received: by 2002:a05:6000:4550:b0:48e:f47:273c with SMTP id ffacd0b85a97d-4ea597dd98bmr5447154f8f.8.1797452141508;
+        Wed, 16 Dec 2026 12:15:41 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm8593968f8f.4.2026.12.16.12.15.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 12:15:41 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-serial@vger.kernel.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: Re: [PATCH] serial: 8250: keep driver capabilities in autoconfig
+Date: Wed, 16 Dec 2026 21:15:39 +0100
+Message-ID: <20261216201539.3614309-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ayK_bDnXynK8dUNv@ashevche-desk.local>
+References: <20261216153555.3036905-1-angelo.compagnucci@gmail.com> <ayK5Ol0vfYbNjlWq@ashevche-desk.local> <20261216162316.3209205-1-angelo.compagnucci@gmail.com> <ayK_bDnXynK8dUNv@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,158 +102,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 9 Dec 2026 10:11:05 +0100 Alexandre Ghiti <alexghiti@meta.com> wrote:
+On Wed, Dec 16, 2026 at 06:42:20PM +0200, Andy Shevchenko wrote:
+> On Wed, Dec 16, 2026 at 05:23:16PM +0100, Angelo Compagnucci wrote:
+> > Do you mean moving RPM, IRDA, MINI and NOTEMT to a new field of struct
+> > uart_8250_port, with their own prefix, that autoconfig() never touches?
+> > Would that be the right approach?
+>
+> New or old but used for driver characteristics. I don't remember by heart
+> what's there, the struct is quite a big.
 
-> Hi Usama,
-> 
-> On Mon, Dec 7, 2026 at 10:07 PM Usama Arif <usama.arif@linux.dev> wrote:
-> >
-> > >
-> > Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
-> > synchronous devices") made the allocator take free clusters before
-> > nonfull ones on non-synchronous devices, so that the slots of a reclaim
-> > batch are contiguous and their writes can be merged.
-> >
-> > With zswap, swapout normally doesn't write to the device, so there is
-> > nothing to merge. But slots still pin metadata: a cluster keeps its
-> > swap and memcg tables until all 512 of its slots are free, and the
-> > zswap xarray needs a node for every 64-slot range with an entry.
-> > Preferring free clusters spreads long-lived entries across the device,
-> > so the metadata grows with the device size rather than with the amount
-> > of swapped memory.
-> >
-> > On a Meta production host with a 256G swapfile behind zswap, replaying
-> > two hours of swap slot allocations and frees with free-first populates
-> > more than twice as many clusters as nonfull-first, ~180M of extra
-> > metadata, and it is still taking fresh clusters at the end. Left
-> > running, it would populate the whole swapfile, for 640M of swap tables
-> > alone.
-> >
-> > Let's treat zswap like a synchronous device and fill nonfull clusters
-> > first when it is enabled. Discard devices keep spreading their writes.
-> > The cost is that pages zswap still sends to the device, on a rejected
-> > store or on writeback, may merge less well.
-> >
-> > In a VM with a 768M swapfile and a mix of short- and long-lived swap
-> > entries, free-first ends up with all 384 clusters populated; with this
-> > patch, 129 are, against the 122 needed.
-> >
-> > zswap_is_enabled() can change at runtime, so evaluate the policy once
-> > per allocation attempt. Otherwise, a toggle between the two checks in
-> > cluster_alloc_swap_entry() could skip the free list entirely.
-> > ---
-> >  mm/swapfile.c | 21 +++++++++++++++------
-> >  1 file changed, 15 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> > index d59fa82208620a..76cae521135cee 100644
-> > --- a/mm/swapfile.c
-> > +++ b/mm/swapfile.c
-> > @@ -1024,13 +1024,20 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
-> >
-> >  /*
-> >   * Prefer a new cluster over a nonfull one if the device needs discard, to
-> > - * spread out the writes, or if it is not synchronous, to keep the slots
-> > - * of a swapout batch contiguous so that its writes can be merged.
-> > + * spread out the writes, or if swapout writes directly to an asynchronous
-> > + * backing device, to keep the slots of a swapout batch contiguous so that its
-> > + * writes can be merged.  When zswap is enabled, swapout stores pages in memory
-> > + * rather than submitting contiguous device writes, so reuse nonfull clusters
-> > + * first to avoid fragmenting swap tables and zswap XArray nodes across the
-> > + * entire swapfile.
-> >   */
-> >  static bool swap_prefer_free_cluster(struct swap_info_struct *si)
-> >  {
-> > -       return (si->flags & SWP_PAGE_DISCARD) ||
-> > -              !(si->flags & SWP_SYNCHRONOUS_IO);
-> > +       if (si->flags & SWP_PAGE_DISCARD)
-> > +               return true;
-> > +       if ((si->flags & SWP_SYNCHRONOUS_IO) || zswap_is_enabled())
-> > +               return false;
-> > +       return true;
-> >  }
-> >
-> >  /* Try use a new cluster for current CPU and allocate from it. */
-> > @@ -1174,6 +1181,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
-> >         struct swap_cluster_info *ci;
-> >         unsigned int order = likely(folio) ? folio_order(folio) : 0;
-> >         unsigned int offset = SWAP_ENTRY_INVALID, found = SWAP_ENTRY_INVALID;
-> > +       bool prefer_free;
-> >
-> >         /*
-> >          * Swapfile is not block device so unable
-> > @@ -1203,7 +1211,8 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
-> >         }
-> >
-> >  new_cluster:
-> > -       if (swap_prefer_free_cluster(si)) {
-> > +       prefer_free = swap_prefer_free_cluster(si);
-> > +       if (prefer_free) {
-> >                 found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
-> >                 if (found)
-> >                         goto done;
-> > @@ -1215,7 +1224,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
-> >                         goto done;
-> >         }
-> >
-> > -       if (!swap_prefer_free_cluster(si)) {
-> > +       if (!prefer_free) {
-> >                 found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
-> >                 if (found)
-> >                         goto done;
-> > --
-> > 2.53.1-Meta
-> >
-> >
-> 
->   For the record, Nhat suggested the same thing on my patch [1], and I
->   measured it at the time but never posted the results. That's why my
->   patch kept free-first for zswap: when the shrinker is enabled, most
->   stored pages end up on the device anyway, written to the slots
->   allocated at swapout, and nonfull-first regresses the workload under
->   iocost.
-> 
->   The test runs mysql/sysbench in a 256M memcg, with zswap and its
->   shrinker enabled (it wrote back ~90% of the stored pages) and iocost
->   on an NVMe swap partition. Nonfull-first relative to free-first, 5
->   runs each:
-> 
->     throughput                              -3%
->     p95 latency                             +10%
->     iocost wait                             +9%
->     device write requests per transaction   +8%
->     device read requests per transaction    +13%
->     pages per write request                 -8%
->     pages per read request                  -12%
+I sent a v2 that fixes the problem with a small change:
+https://lore.kernel.org/r/20261216200927.3603489-1-angelo.compagnucci@gmail.com
 
+Moving the driver bits to their own field is the better solution, but it
+is a bigger change and needs more time. I will work on it.
 
-Thanks for the numbers. Your cgroup has writeback enabled and the pool
-isn't full, what the current version does is fill nonfull clusters
-first even though the shrinker writes most of those pages back.
+> > One bit is mixed: PORT_16550A_FSL64 has UART_CAP_NOTEMT in uart_config[],
+> > and autoconfig() can detect this type. Should NOTEMT stay in the table for
+> > FSL64, with the em485 code testing both fields, or do you see a better
+> > way for it?
+>
+> I don't know why they put it there, perhaps to workaround the same issue
+> you are trying to fix? Better to Cc authors of that code and stakeholders
+> to see what they think about it.
 
-I could reproduce it in a VM, with a DB-like stand-in for sysbench in a
-256M memcg, the shrinker writing back ~90% of stored pages, and iocost
-on an emulated NVMe. How much it costs depends on how full swap is. At
-25% used, nonfull-first needed 1% more write requests and lost about 1%
-of throughput. Once swap was more than half full, so that every swapin
-frees its slot, it needed 14% more write requests and 6% more read
-requests, and lost 6% of throughput (1-4% with iocost off, depending on
-how busy the device was). The memcg size didn't make it smaller: 1G to
-4G memcgs at the same overcommit gave the same results as 256M. How
-full was swap in your runs?
+It came from 296385fe127f ("serial: 8250: Add UART_CAP_NOTEMT on
+PORT_16550A_FSL64"): the Freescale 16550A has no TEMT interrupt in FIFO
+mode. I will Cc Eric and Uwe on that series.
 
-I plan to keep free-first while the shrinker is enabled for the next
-revision. In the same VM it is indistinguishable from free-first.
-With the shrinker off and nothing written back, it still keeps the
-populated clusters at the minimum (254 vs 2445 with free-first), at no cost.
+Proposal for the follow-up series:
 
-> 
->   [1] https://lore.kernel.org/linux-mm/CAKEwX=ML2oK4+8aaz89GFNgq=AwmEdXusG_EtkDNY8cbLbGtAw@mail.gmail.com/
-> 
->   Thanks,
-> 
->   Alex
-> 
+- a new u32 field in struct uart_8250_port for driver characteristics,
+  copied in serial8250_register_8250_port() and never touched by
+  autoconfig()
+- move RPM, IRDA, MINI and NOTEMT there, one patch per bit
+- FSL64 keeps UART_CAP_NOTEMT in uart_config[], as it is probed, and
+  the em485 code tests both
+- drop UART_CAP_DRIVER_MASK
+
+Does this look right to you?
