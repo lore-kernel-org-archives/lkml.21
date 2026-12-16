@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461618;
-	b=hfHABa7Q4OgIgUPttb1z5eL5cZ6qZe23ypjT79ZgT1wQN1dq3YfrF4BTyxDTZJXOq+XH
-	 VCSShxH4oI+LVmMQRxh853gPTXMaI/x8kuxmZwL1mPRObmhlsc0rbyc8vlV0QXxQVbadB
-	 m9YV7FyNONRmlNdGVgjYs2nGkySC+PJHfIq0I1t+2iskZyU/fO8ks9nzVeQwy6b9VySIB
-	 Bf+d27vXboEpGWvdVumvniMEXbL8oSTtnNkoHtqMyRKA7+ACuXhdEHT8OYlZ6BgFxgKq7
-	 pJgqw27kIhKBfPkW2HuZ++AnrJo3qVBu9X4YExQZKG3e7MJegFWrFz2SbAoRoZcyOSw==
+	t=1797461664;
+	b=Cnib/OwyVcyzqbd+t2ZO9Qox8p3sGTp8Cq/u3sVqiRHBDVdrIJVm5SaekncexGfGM0dc
+	 /8nXHSBlHectnDOzVY+ds8NabRMvVUdF1bABHgN7LQqzTISHXzvNTgS5GuTHn29PeVgmx
+	 DtrXtLvnXHXb01L+T7eMqksUAQ4c8x6DonjkfjX2k3q/hNGjamewQq6T4uYwYOPdQOwCW
+	 RG1Ow2N7aOkKRzx+wFsKVQwK6hEK3tqs/UdBJOCXftxRidypbuxKR7lg/eI/tuyUpKnOs
+	 ZgoDzibi7ACxGBQY3D2svmod6ciHRpbu6XT1L17/FjlqYkrfJytMBhHd9iUf3tV57Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461618;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=49jGte+3T6A+lqd2p5SuRwch5nQj8J25F3sv9XfU0k8=;
-	b=fEv4ID1+DAE55ZFoD4Zk3Jblh60nAHjSP8cT1zkutPUvNdT8FsLl6z58CkdRASfqyhR/
-	 2h3E8hr6zBSi66nTZlooGxPld+iaHT9Q8Zy+6Pdwl9Sv+eH9tyQpj4C3ByS7z6IuRGAC6
-	 /A/zLVfxukjdkHmBkHHnYqnbp59M6rBH8XPFeyu/uToD4TSapaGlC126nHbB0NfI2sFmQ
-	 9xixbvFIGA6xyyWDbAy6OstYxDYWfajfxpDfxMdejXFkrR6YF00pChOTZz2gV9CmmUtzR
-	 LNg5XzFzTODnVkRCwYaKex2V8cZBygTcbtifZz/6HTpdvcYSYQCEp/UjDcDd7RmZJ6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461664;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=NR58mFCOszhPJF3AhjRx9rV6+ije6thuJ4IrELJcaEk=;
+	b=ONgGPpbV8LX8Cyi3fQ3+QNRZui+ckcVavvjpUo7Do//yDU8ThHh1l4Qrv1NjBX7JeX4v
+	 Td3Mj+jG4fkGEqqOY4ug/p1qAX4dtz/csydqi2PsI5+qakrvp0HkYdQDwlc7vi5WnTjxe
+	 f/JsUKksjoEVP3Q6fDtt9idIk7vcNRKYvjBOjAmWOX3cCoj8EAYlyA5AQj6sKhHN+5W06
+	 KHS7aL04BN6ZJSOzE/3bAieFmLTyvRbWpg3vZNCuJ6wce39AHEaMhi8KH+pO5qSIfSqYn
+	 rVdGaTTUw7KgIMdAWwYtRHbNDfhFC9fimy1s9AE9iCMpobd3XW3Gr8Jir56MmdUDGng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=PaozDaES;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 832DB606A31D;
-	Wed, 16 Dec 2026 22:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GGR/cLu1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223C6606A320;
+	Wed, 16 Dec 2026 22:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=PaozDaES
-Received: from [100.64.129.44] (unknown [40.65.108.177])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 1C4B720B7169;
-	Wed, 16 Dec 2026 14:53:37 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1C4B720B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797461617;
-	bh=49jGte+3T6A+lqd2p5SuRwch5nQj8J25F3sv9XfU0k8=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To:From;
-	b=PaozDaESfrxl4BsXKOxZcd68I5tFBNmHqGTk2RvLqZpX4FAK9VhVU6l+OJG5QFoK3
-	 B7jAitepnloTLz7PV92PZVzQavAXFpM2+3bpzimySGgqVkUi5ZZhnh+b46VFR94Ct5
-	 EuuDHE4tT47HrvWS6VpcmqL80nU0bxFICorpKGo8=
-Message-ID: <4c01de33-5088-47bb-967d-5bbf66254a9c@linux.microsoft.com>
-Date: Wed, 16 Dec 2026 14:53:37 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGR/cLu1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC3D1F01565;
+	Wed, 16 Dec 2026 22:54:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797461663;
+	bh=NR58mFCOszhPJF3AhjRx9rV6+ije6thuJ4IrELJcaEk=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=GGR/cLu1O8LcDpCnASEEPothoxxjaI7AkdLx2eoWogf6Au0HXk61DLBIkkogla9k/
+	 49yGEf/3al9UeOdwpumSPKHEtpQdfyI7WXD1sVE+yxDQIyvyT/HXUtS3C630mAQO0A
+	 GaqH2U/7BP5aDtFHjxhTvxGfibT3eqCTuVh13AS9hNQXTqXmL0DA1zhX8q0yHorRNO
+	 qxR4DdLXCWhqVLqNgETmKnCuPNU9DI+rOoujj1ZP5Tpk1HS/3oE9sfjEJaPolYavRv
+	 6NARn5xTLqMfzdJy3ISCZczeaiqvaz+2IsKPy+8NOxbS/9dwsTxGUh6XwXNPBlwW2u
+	 1uHAm5mNOeLiQ==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id D7B5FF40066;
+	Wed, 16 Dec 2026 17:54:22 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 17:54:22 -0500
+X-ME-Sender: <xms:nhYjaxlBz77i8D1-N1vs0dqAKmUUBFiuxYcATYXMbv-H2tasLp4gEQ>
+    <xme:nhYja3oBVv8NQxn7IkosA5luLYMNxoMM5sB59NnNAk0kS5jG8XNgFM9NEE744wQLr
+    bzosDoYvuMwSe_t0yZdUhUcq3mxpLpEwye55CDTlLzfg0zgy5vjUtbR>
+X-ME-Proxy-Cause: dmFkZTGGhukmVtVWLOlLgdrTDArOzZtt73zX7G9hzu1GjKsB44SnxgIJbhnQFe7e743xOD
+    8F4D7pq+TVqSrwIHXX3AK4Wa9Af+jMwDeKqI9wTNKIwzcTzlFvnut+VP72jxybLD7uq1hW
+    OuYF8cXNpIOSAwYAXva269NeTKuBOhIjoAjANlv8CW7UrSkDD5J79ZgJLD4yYmcZ9DZZ2n
+    LaANFe/OXS0ueYmoGFHNUoVdAfjC/HcnJXlMI7nLI64RyLNRXTtPZgtBX4jphBnztkRcxn
+    Jlp3f8sR5uL0kOEjjIbLAo2j3ANm5+E5g9UK96O2S5K6sKLLKPFoYOIrWBNW25SoECwKtr
+    pHzHTjMZLruskXQt2YVhwcsT3yTeJJqvgGWPyz4xWGlVmkQq6TNKSv3ihthNHXHu6Gf3AJ
+    5lgGFvDUrx7UG8eOZ80PP/iikrQpBQj38EacgEJzC8YZDcYlgeVwUyvJR8E36yeci8Y8wu
+    zaFreBesj3rIwE6asWQ1BjNmbu1IgG+rkro8gYgYD5Wx8A1AOO9f/tWGfZEWTqVNeidVS5
+    1IJFPqzLxfvIRJ85JDsNRo5HwSTLd8wfpIYotzdTLSB1rhJnrtqOpZDCUSINMQfZLpHO/K
+    +IVl5rol/wnDAvWiBglLXS+wMMZtfr0Iw6Y9gKz9TXlSuKaIVphtXuI66lig
+X-ME-Proxy: <xmx:nhYja6m7zYCE09GIWJ134Vn_a2_knXbEo5rVtUphi0RbUXvcORITkw>
+    <xmx:nhYja-ajyrOtHGQ_LUrM-L4Rn0aCCWALhZoF4D0KCm0fupzJo5ZFtA>
+    <xmx:nhYja9GlNpxGuW2zHrvd9ZAhz41SNnR6EgvxJtFJr0Swcv1gAFdrCA>
+    <xmx:nhYja1ZhX-f-oUlEZ0zfB25npf41meGYvTfB_eEkhNf2t6qFOjRgaw>
+    <xmx:nhYja5yNdeAy43OBrcQAEFp0AqlChs_sJuuQXhuf-pvh6dbH9LTOvgvL>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id BC290780070; Wed, 16 Dec 2026 17:54:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,41 +77,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- easwar.hariharan@linux.microsoft.com, haiyangz@microsoft.com,
- wei.liu@kernel.org, decui@microsoft.com, mhkelley58@gmail.com,
- kameroncarr@linux.microsoft.com
-Subject: Re: [PATCH] Drivers: hv: Remove loop from hv_do_rep_hypercall_ex()
-To: Mukesh R <mrathor@linux.microsoft.com>
-References: <20261216224047.1992027-1-mrathor@linux.microsoft.com>
-From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
-Content-Language: en-US
-In-Reply-To: <20261216224047.1992027-1-mrathor@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: ApsLlQ8WY3tV
+Date: Wed, 16 Dec 2026 17:54:02 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Jeff Layton" <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Message-Id: <faba11b8-23ae-4258-b91f-abb742e77580@slotpi15m67>
+In-Reply-To: <20261216-delegts-wt-v1-4-8651807cda2b@kernel.org>
+References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
+ <20261216-delegts-wt-v1-4-8651807cda2b@kernel.org>
+Subject: Re: [PATCH 4/7] nfsd: publish complete CB_GETATTR samples by generation
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 12/16/2026 14:40, Mukesh R wrote:
-> While a rep hypercall on HW confidential VMs (aka CVMs) returns back when
-> timeouts occur, on regular VMs it returns only on success or failure. Upon
-> success, the rep comp is guaranteed to be same as the rep count.
-> So remove the unnecessary loop. Since, historically a loop has always
-> existed for the repeat hypercalls, add a WARN() to catch any issues.
-> 
-> Also, nmi intervals are rather large, in seconds. Any hypercall that
-> is stuck for that long is unacceptable. Remove touch_nmi_watchdog()
-> to catch such bugs.
+On Wed, Dec 16, 2026, Jeff Layton wrote:
+> @@ -1443,6 +1444,9 @@ static void nfsd41_destroy_cb(struct nfsd4_callback *cb)
+>
+>  	trace_nfsd_cb_destroy(clp, cb);
+>  	nfsd41_cb_release_slot(cb);
+> +	/* Before RUNNING is cleared, so the next run can't start yet */
+> +	if (cb->cb_ops && cb->cb_ops->finalize)
+> +		cb->cb_ops->finalize(cb);
 
-What bugs are we trying to catch here? That exist in the hypervisor? If so,
-I'm not sure we should upstream that change and worsen the guest experience
-with WARNs to help improve the hypervisor. That part of the change, at least,
-should remain in a testing patch out-of-tree in some sort of CI branch to catch
-hypervisor perf regressions, IMHO. 
+Is ->finalize needed? nfsd4_cb_getattr_wait() already fails when
+ncf_done_seq < seq, so publishing only successful results looks
+sufficient, and would also keep a later failure from replacing a
+good sample that a waiter has not read yet.
 
-My 2c, I'll let Michael et al with more experience comment on it.
 
-<snip>
+> @@ -3788,23 +3820,29 @@ nfsd4_cb_getattr_done(struct nfsd4_callback *cb, struct rpc_task *task)
+[ ... ]
+> +		/*
+> +		 * A requeued attempt has no reply yet, only a cleared
+> +		 * tk_status. Its resend, or ->finalize, publishes.
+> +		 */
+> +		if (!test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
+> +			nfsd4_cb_getattr_publish(ncf, task->tk_status);
 
-Thanks,
-Easwar (he/him)
+IIUC ->done sees NFSD4_CALLBACK_REQUEUE set only for an NFSv4.0 client,
+and nfs4_open_delegation() never gives an NFSv4.0 client a write
+delegation. This check might be removable.
 
+
+> +static bool nfs4_cb_getattr(struct nfs4_delegation *dp, u64 *seq)
+[ ... ]
+> +	spin_lock(&nn->deleg_lock);
+> +	spin_lock(&fp->fi_lock);
+> +	hashed = delegation_hashed(dp);
+
+Sashiko asked whether deleg_lock is needed here, and I don't think it
+is. unhash_delegation_locked() removes dl_perfile under fi_lock, so
+checking delegation_hashed() and calling nfsd4_run_cb() under fi_lock
+alone already orders the callback ahead of the drain in
+__destroy_client().
+
+
+> @@ -11037,12 +11142,12 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
+[ ... ]
+> -		ncf->ncf_cur_fsize = ncf->ncf_cb_fsize;
+> +		ncf->ncf_cur_fsize = cb->size;
+
+ncf_cur_fsize is still shared between waiters, so a waiter delayed just
+before this store can overwrite the size from a newer callback with its
+own older sample, and another GETATTR then returns the older size with a
+new change attribute. Can each waiter pass its cb->size to its own
+encoder instead?
+
+
+-- 
+Chuck Lever
