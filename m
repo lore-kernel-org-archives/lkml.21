@@ -1,54 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389488;
-	b=CNERC8ZRk0q8L3BGL+RV2BgQE4ujxLWXkLsGtmxYPCUuF0HE+Sd4Nqkb2Qhe5/TgbMp8
-	 q+TvC4eT6iM6v6hprHRLh8yfGH8vWu3ciFfLbK6fwdRuUCF0iDAKKYlfB8wh/OBhQCq/d
-	 Cem49FFoah5MdQqKzPaZrX6yt73t72jALN3Wloh5hNzPaJBMQZXDmZLVo7nGVXWBSip8u
-	 ONuefrR7fnbIplbNTN+d4bqMA/5ZRdRA0bGbVnO+pj0sGa45IrrPqON8LWaYKR8AZ+3/z
-	 0uz5J7z7knu/kVCf0/PaCPd8HrFd1bSpenHrajLFY9jnNaK+jYRgGrbo7RNbwBN/9kw==
+	t=1797389560;
+	b=M2YB4QlsvbtGSZ+7diVO8njzH+fZZ51zN/nKEJ0U0QxRi3+LOMfunDQ+Okb2Bi6kXBvu
+	 RPi6MBCWj5flG5HCRzEPd5B965DU4wCSozk0K81KNipNNksc4FieVM2j1CbakvvLWIyuN
+	 Bv//cfb5EM5UE/A+/qEZ+FT7dAur0m64YpvBvJd1cLdkM5z70A8Q5MlX1IIMD2fpO0un7
+	 vuYCmRietTiN7v75MGhgwrSWTQ4jP8hfzEidfGbzNfNAlsRrlITvhmwQ97yIHlmThf50h
+	 bq9c2wvP/lyK+wIOBVrZd6UnQdPUiOlrk4GMgji1cWcVFgBx1K5XmigaidzKDnDMiSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389488;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tvIhkfdyag7NeTiSNqdoa3QayulhtYlHsrzBP/R77/E=;
-	b=FKSSKRKfcH9VsOImBpiVTqqKYA9cKoTrs9I6CGvi23k+0QAKf7LuzYlmrsSp1qKfQs4/
-	 qWZ9c9hwhpvQ7I7UliHhIvh9vSif+u4dR50oyE8cp/Alg+oQA8VWpVTH9TUMlfz8l5R/m
-	 RwHMgbR9oPP6OMDuv6HbhsG1XXhCXfPsIGB7I7L2JI75OBRpeTJX37s3p62FoFeXh4irn
-	 oJSovlcE26hVHe2rvP2rBcRAmxCci0JgRsILdv8gybZ9BPAK7r1zV1hEGViifCiWT7Kkj
-	 Py6WDsQoDY1qj0TXlwMe4k4ziG1a1hzciarlJdwiTGCDxw7ISoGEjVAGAXPj71l0+vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389560;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RbXLRl54FGT2KDcsggAUXGpW0dJw8Y5/JwYtBdGZK5Y=;
+	b=bGBHc7WAOtBb65mbxDqceOlDy2ZUm+mA4t4n5zjVsspFJWiY+1Ymk59ZhKzEi9colDZi
+	 rv7su7GYUeZ6AAiftTtIhREUC8hyPOJqgUIG4PMxJqdWKBRLgnGPlJV9QZqEch3+O0MbT
+	 hWvr8SaAmAA/dJH3/Zxc/ug4ysF06ILzbCBQ7IwJiv1YrcugjGhlmixnAFj7W1gyB3Q/r
+	 r8BldHNtjfckwPHh1dw3h0xGgrfZWV5E/3x0fXo1d6df/kRxdjlwAynlQISfe26sM0yG/
+	 ahGTDVjGopxalijE1Vn3SclfBmn/ibnTmpXGZehuBsjSuyMhIuXfkyy9qs8AkzC/cKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwxrKGtT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dQFPiq9U;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE196606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADEA7606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:52:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADEA7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwxrKGtT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73E141F00936;
-	Wed, 16 Dec 2026 02:51:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797389488;
-	bh=tvIhkfdyag7NeTiSNqdoa3QayulhtYlHsrzBP/R77/E=;
-	h=From:To:Cc:Subject:Date;
-	b=YwxrKGtTloxhE91WwmmH+zR9BDTZ+OBZj2DQ7GBZstA+uf0gRCKVYcRtByoV6mtt2
-	 cAaRRZBO/O5qXc1ZF26KmSAtCl9HrwiHIJQlARvNcarXUCwcUzbiX8JPxWXrAriIL3
-	 fKcfoKwHpLkTiQptCfy79ZNkSTv4LW7ejHjicd9GBK7mcKwG1F6sdKgYEDk/gv/1Po
-	 ByYViBdcl/mSKcmz8kCmisTaUshLLyXKSgaykiBNxVKEir+6xUR8jxJVKvkevCZbGt
-	 5XvmKQEERyKdhXGDl/VSzuqJfsgNYfEDSYfSK6mPSRQIM/1ZlsCeAgaseDO+AmKFR9
-	 Cw3DmRptCns1Q==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dQFPiq9U
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f52b18e6d0so143505ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:52:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797389559; x=1797994359; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RbXLRl54FGT2KDcsggAUXGpW0dJw8Y5/JwYtBdGZK5Y=;
+        b=dQFPiq9UINGsMyiYWOPuKb6O+f8w2gmMU3yCTGvaoyqtTo6MF0yDDMp/mByChvLtvP
+         YDDtbacGuEE1e3o4xb4s5MrVfhpljzgSzlUetifAF9Wkllq33rl5C62PFglX/uCoHG8z
+         8f2ty+kM1HiGy2vP6cTHNatR/emSqA/+wta6080iQEqMjeU2/dBcZHrpgcT3T5qB7BzM
+         ZtMnuocaPR8w/WNIffTQ96FNhQKeO14v1KD0iGxMDecS7z97RylH/ugAqOuxjVi+PTTN
+         BdsrIFfLu2YQziAUrlLip5pLiUCzs/z1DxkzN2i4m5b4w1XQYXuAr8XfO9mrEsGaFSGo
+         aW4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797389559; x=1797994359;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RbXLRl54FGT2KDcsggAUXGpW0dJw8Y5/JwYtBdGZK5Y=;
+        b=pAwKpXZQKLhHmXMhUiYgHHqTniz24nKyw3Y09B8QYSZTfK/YD2aeG/kPHYmbhibLrW
+         +ORgmqT6WcHRGSe/T+F6zAi8YwcZXFXqASDNhyftr4VGjwdav1ZTrJOQ18s6wr5VHu+N
+         UYPgQU8vbWuCRwPLA5q4BzAPuHpbbRy4j4oz8uNnKXoPIgdp3qRtNfOZd8lGbSTJNBZP
+         57zpdG0xqkjEW6mBUM1bfK2uWO50tVSy6xKHzxVR8CJ2XKNZyoKQdMNSWs8SDeCtUHJj
+         OadUNU3s74d/Pqe9YmWqmoi529SEGJROx/FxpXeB+kTdVX6pI39UFmdRau39TSNtT7YC
+         oyxA==
+X-Forwarded-Encrypted: i=1; AL+hErFKUokbzM52TarxS4N9FNdCYUD4QtJsKCOHVK2eF4MyiX1VxAMV7DKRJb9QdBLj9UN6h4vUbg89YhCUr2w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqh2qamqas1RM989kCaEu14VMKLQHFQzJ6lIIwJpJQT5HjqpC8
+	aeSOT7eNREu5yrwRHPYved8muJnSfv8Z8NxjsRA5iFRxsNEGDxhq6Zap
+X-Gm-Gg: AZFdTZcvf3vADD5B+/nwY2WLIZqesVxxH3EElrjA97jvZ+/GTl7FaqBf1jyZYFYrT1j
+	ejHUXmOj3IdUt/lJubj42R+TN0eCaqStyfUdcXSSP3nazPbE1QTKqsRrPhPweCSX7488R3MvWq5
+	kSc2Db15d8w2ky2VuDVyMbnRW9DkDM/bc+9QIuRp1MtK01ggvhyBee5cGegfERUHDXzl9S/3nOl
+	w7TUtCkm7/FbZWH4rZvRPDT/r/mVQ2b1QSUqDGbwWlOIkUH8gWPe9O5oXmGv19ya7VNHg66KhFF
+	nLX7B1p7fafpGk9aGZjI1eFcFqRRTRM/R2enBQMPPmz0cUSSRNskrVSMzkY9ApJmWudF1qg4Bbh
+	svAEOlqtXuEbuMOmJJnXFXpJzAw4awvG7OlxW07K/n7+mD19Paq3WBx22WOmwfYQ6JweNHJ2eo3
+	ta/TVKfjTVzLbrH0q8y0HjEq4bwBrVzG3HYpAk1WhIsvqUB1CjbxtyEXgG+J36hVGLv9Mibwgg6
+	2kknSFwg9YoJ+x9jyIcK1ErWqiSsU2KGVH5+4jOJXvUqs0CEjtmAkqXwyQExYf7awQwHuGl0cNe
+	c0RcMyZLZO+ohqN3uGN2bJS7ruy3ElSdSOX6D+14JoUGH79gTCb+95SloROMC9XrH22MassoOlC
+	FcVMQZ4hFMBQ3qBJvVoMRB9cASrg=
+X-Received: by 2002:a17:903:2ce:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f5212cc52dmr8911285ad.39.1797389558700;
+        Tue, 15 Dec 2026 18:52:38 -0800 (PST)
+Received: from HFGF46V04Q.bytedance.net ([203.208.189.9])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d02sm31357045ad.32.2026.12.15.18.52.32
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 18:52:38 -0800 (PST)
+From: Lian Wang <lianux.mm@gmail.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Nhat Pham <nphamcs@gmail.com>,
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>,
+	hannes@cmpxchg.org,
+	chengming.zhou@linux.dev,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH v2] f2fs: cache: use refcount_t for f2fs_cached_block.refcount
-Date: Wed, 16 Dec 2026 02:51:22 +0000
-Message-ID: <20261216025121.2720621-2-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+	rientjes@google.com,
+	willy@infradead.org,
+	senozhatsky@chromium.org
+Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
+Date: Wed, 16 Dec 2026 10:51:33 +0800
+Message-ID: <20261216025221.14837-1-lianux.mm@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com>
+References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com> <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com> <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com> <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,138 +110,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-From: Chao Yu <chao@kernel.org>
+Hi Yosry,
 
-Kernel test robot reports a coccinelle warning:
+On Tue, Dec 15, 2026 at 11:24:29AM -0800, Yosry Ahmed wrote:
+> It would be interesting to see how real data from production workloads
+> is disturbed across classes.
 
-  fs/f2fs/cache.c:147:5-24: WARNING: atomic_dec_and_test variation before object free at line 148.
+I suspect sandboxes running similar workloads often have anonymous
+pages with similar data layouts. With zstd, those pages can compress
+to similar sizes and put a lot of pressure on one class->lock.
 
-Convert f2fs_cached_block->refcount from atomic_t to refcount_t and
-initialize the radix tree reference with refcount_set(&e->refcount, 1)
-upon insertion in f2fs_insert_cache(), so that refcount_inc()/
-refcount_add()/refcount_dec()/refcount_dec_and_test()/
-refcount_sub_and_test() can be used for reference counting and
-saturation protection.
+I'll work with our sandbox teams to test this on production workloads
+and compare the distribution of objects with contention per class.
 
-Fixes: 4e80250bcfbc ("f2fs: cache: implement metadata cache")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261212215246.InZo46N3-lkp@intel.com/
-Signed-off-by: Chao Yu <chao@kernel.org>
----
-v2:
-- relocate f2fs_bug_on() before refcount_dec() to check refcount correctly
-  in f2fs_do_truncate_cache()
- fs/f2fs/cache.c | 26 +++++++++++---------------
- fs/f2fs/cache.h |  3 ++-
- 2 files changed, 13 insertions(+), 16 deletions(-)
+> Do you mean collect the data statically, or dynamically shard classes
+> at runtime?
 
-diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
-index 55837b7fd75c..5804691e3192 100644
---- a/fs/f2fs/cache.c
-+++ b/fs/f2fs/cache.c
-@@ -127,15 +127,12 @@ void f2fs_start_cache_writeback(struct f2fs_cached_block *entry)
- 
- static void f2fs_cache_pin(struct f2fs_cached_block *entry)
- {
--	atomic_add(F2FS_CACHE_PIN_BIAS, &entry->refcount);
-+	refcount_add(F2FS_CACHE_PIN_BIAS, &entry->refcount);
- }
- 
- static void f2fs_cache_unpin(struct f2fs_cached_block *entry)
- {
--	int ref = atomic_sub_return(F2FS_CACHE_PIN_BIAS, &entry->refcount);
--
--	WARN_ON_ONCE(ref < 0);
--	if (!ref)
-+	if (refcount_sub_and_test(F2FS_CACHE_PIN_BIAS, &entry->refcount))
- 		f2fs_free_cache(entry);
- }
- 
-@@ -158,13 +155,13 @@ void f2fs_end_cache_writeback(struct f2fs_cached_block *entry)
- 	f2fs_cache_unpin(entry);
- }
- 
--static int f2fs_cache_refcount(struct f2fs_cached_block *entry)
-+static unsigned int f2fs_cache_refcount(struct f2fs_cached_block *entry)
- {
--	return atomic_read(&entry->refcount);
-+	return refcount_read(&entry->refcount);
- }
- 
- /* the number of regular references, excluding the temporary ones */
--static int f2fs_cache_users(struct f2fs_cached_block *entry)
-+static unsigned int f2fs_cache_users(struct f2fs_cached_block *entry)
- {
- 	return f2fs_cache_refcount(entry) & (F2FS_CACHE_PIN_BIAS - 1);
- }
-@@ -184,13 +181,12 @@ static void f2fs_free_cache(struct f2fs_cached_block *entry)
- 
- void f2fs_cache_get(struct f2fs_cached_block *entry)
- {
--	atomic_inc(&entry->refcount);
-+	refcount_inc(&entry->refcount);
- }
- 
- static bool f2fs_cache_put(struct f2fs_cached_block *entry)
- {
--	WARN_ON_ONCE(!f2fs_cache_refcount(entry));
--	if (atomic_dec_and_test(&entry->refcount)) {
-+	if (refcount_dec_and_test(&entry->refcount)) {
- 		f2fs_free_cache(entry);
- 		return true;
- 	}
-@@ -225,7 +221,7 @@ static struct f2fs_cached_block *f2fs_create_cache(
- 	}
- 	entry->index = index;
- 
--	atomic_set(&entry->refcount, 0);
-+	refcount_set(&entry->refcount, 0);
- 	if (!IS_COMPRESS_CACHE(cache))
- 		entry->next_entry = NULL;
- 	else
-@@ -260,7 +256,7 @@ static struct f2fs_cached_block *f2fs_insert_cache(
- 		f2fs_bug_on(cache->sbi, ret);
- 
- 		/* radix tree referenced cache entry */
--		f2fs_cache_get(e);
-+		refcount_set(&e->refcount, 1);
- 		f2fs_bug_on(cache->sbi, !list_empty(&e->list));
- 		list_add_tail(&e->list, &cache->lru_list);
- 		cache->num_entries++;
-@@ -488,8 +484,8 @@ static void f2fs_do_truncate_cache(struct f2fs_cached_block *entry,
- 	entry->cache = NULL;
- 	cache->num_entries--;
- 
--	atomic_dec(&entry->refcount);
--	f2fs_bug_on(cache->sbi, !f2fs_cache_refcount(entry));
-+	f2fs_bug_on(cache->sbi, f2fs_cache_refcount(entry) <= 1);
-+	refcount_dec(&entry->refcount);
- 
- 	f2fs_bug_on(cache->sbi, list_empty(&entry->list));
- 	list_del_init(&entry->list);
-diff --git a/fs/f2fs/cache.h b/fs/f2fs/cache.h
-index cd017c1b188f..5f5e1612ffd0 100644
---- a/fs/f2fs/cache.h
-+++ b/fs/f2fs/cache.h
-@@ -13,6 +13,7 @@
- #include <linux/spinlock.h>
- #include <linux/wait.h>
- #include <linux/types.h>
-+#include <linux/refcount.h>
- 
- struct f2fs_rwsem;
- struct f2fs_io_info;
-@@ -29,7 +30,7 @@ struct f2fs_cached_block {
- 	unsigned long index;		/* key in radix tree, (meta/compress: pba, node: nid) */
- 	unsigned long state;		/* cache entry state (e.g., Dirty, UpToDate) */
- 	void *data;			/* blocksize-aligned memory (4KB or 16KB) */
--	atomic_t refcount;		/* reference count */
-+	refcount_t refcount;		/* reference count */
- };
- 
- struct f2fs_sb_info;
--- 
-2.49.0
+I initially thought picking one class to shard at pool creation would
+be enough. That's what my prototype does today.
 
+What changed my mind was a test where four classes each held about a
+quarter of the objects. The 1568-byte class accounted for 42% of the
+sampled lock acquisition time during reclaim. During refaults, the
+816-byte class took the largest share at 50%.
+
+So yes, I'd like to explore adjusting the number of shards at runtime
+based on sustained contention on each class.
+
+> [...] However, sharding classes like that will often come
+> with fragmentation so we need to take that into consideration.
+
+I did see extra fragmentation. For the 288-byte class I mentioned
+earlier, four shards used 40 KiB more than the minimum needed to pack
+the same objects into one unsharded class. That's just after the
+initial fill.
+
+In a separate test with the 32-byte class, I started with 131,072
+objects and repeatedly faulted half of them back in and swapped them
+out again. On the 12th pass, with 65,536 objects still in zram, I got
+these counts of 4 KiB pages (median of three runs).
+
+                             1 shard   4 shards   Difference
+Before compaction                822        953     +524 KiB
+After explicit compaction        512        514       +8 KiB
+
+The gap varied with the access pattern. Across all 12 passes, the
+median at half occupancy was 1,024 pages in both cases. I haven't
+measured the latency cost of compaction yet.
+
+> [...] I would honestly
+> start by looking into the current locking schemes and if they can be
+> changed or optimized to get similar results without sharding.
+
+That makes sense. I'll look at the critical sections in zs_store()
+and zs_free() first and see how much we can gain without sharding.
+
+I'll share what I find as I go, including any early results from the
+sandbox tests. I'd be happy to compare notes with you and Sergey
+anytime.
+
+Thanks,
+Lian
