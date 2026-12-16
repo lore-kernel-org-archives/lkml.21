@@ -1,76 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385335;
-	b=BL4OW8fmF/ngjzHGKbDehf9sdUkkDSTg4t0aOx2OR9B8KkyhsvskfqsYC4eiNex7XiLK
-	 0ZUaWA31kTwx/9scy53HpRuMyfbd6WdiBKpS9BiO4nfzpbavBElzHW8dlhXV3PhxARGlw
-	 Ma6q5cbxSGRlYC96/V1KZySAvnI+k2abBuW42/4VGSXrEu/65H/QK0m9wtwQCq6NKZDuN
-	 AAIc2knsokFt5PNtccunfg4X8A+bE7fbmdTII2UYDYoQES7kn354N50MWIbTUGjkhpXj6
-	 yWNON94qu/ZhFwswkbrhFZ6mBcSADKHwP7WBz8p1yKz3WlajYE8gxn8hk7qAJ74gdew==
+	t=1797385373;
+	b=BfPb8FbVzJGzAl7LMVlZ+z7t+r7TvSW/H8LF9enpl6ck5p2wd9WMU1r3GpZwVZ7WkkC1
+	 ZfRYZ2cI3S1zQXf7JK387EvgmWaCGgQoefNIdL/qQ8B9qZsnOz8U7pC8miALoI/MciYdm
+	 B3cIBDAzBi0owRfN10eGvq1Zbs34flOqP5PqPhMtR7b2g0ieYA7L3lnc0Vhv1f3LsfJZm
+	 3q8IR/r9NTHh3NruMmeiOukUgi3noGNLGlAQjsXNEV6oaGhjZZTiGQb0OPrI37jQnKzHG
+	 snQirE2OXZ9zzEZqDfMD8+wtbrUoj/LYAKEKw9c9WVkRTZjgzsY66qOh3KGWOWlYiug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385335;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=PEu9Ff+bthd6wmFYG5y9t3IkrYtW3HY1tUr9T/BElNQ=;
-	b=SRILeYEjrIqnhL39gqEJjmw7vr57sO0pGdDatFrIIFRTdSVaeFosND595ZeyGAw2sr1W
-	 gooeQx9bnskfQlB5M9RaYTWob+HNrWJAYYUdq317LocScgx3osamXdnTYkvS7PB4HyHqA
-	 sj4dIVAx5vVJc85FCPUDF+tclZQ/wp5lmsPmNzQ+NnV3rQmXwt2ivzz9iUqC1ylN0LMwG
-	 MxVIfFm7I0uw9uYnaGf5zrNptvkhcBWLXjghRkbJcF/lS/Mnxj/xvMhSWexT9xnaKZutR
-	 ECnPBdOgF/pOBorUx8fd4EqxT56r3trpjN4KFVZ2KaAuOcdY65sa3u2TXUmiAIKe6hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385373;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DN9G4kfXO6ZmvbVNq0HHG5Xw484ubPVl8h71Rz1/j1k=;
+	b=Qu7WOeB6K3y4jn7XnjtXKzJbjTbRfgfmjfJSN0HNWmS5/+Rxwqr/KyQ1bhUaDdqGcx10
+	 NwXVuHxcoPbqJdWdkTfveia/Wwgh4s0Fg54mfGf/SbIpafnTmVnYranisqFfYfw1sAd23
+	 LXQbImuAOQ4UG6uLLN5Zcx+gnQB4tyfQayrukGagnyxHPPQCdZb+NVmhM7ww+6FJgXvNg
+	 dAu92EoCQh+W0ZNph8x8PpLEV5K9FDobZ0eVuiTUnaENtmnaAkbL1nzn9AJtdf/a4Z7BL
+	 twmiiCruLVSq/xUmqwm1IVxXqxbMcysj3jSEH5t+CbA+BDirCv0xP65sKR1MjIV0vKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=hQqM2dxy;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=tKVHC2NB;
+	arc=none smtp.remote-ip=125.209.209.17
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE73606A68E
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCE73606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5430f70c827so12627011cf.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:42:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797385326; x=1797990126;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PEu9Ff+bthd6wmFYG5y9t3IkrYtW3HY1tUr9T/BElNQ=;
-        b=JAHn4DVi+yCwHkN0qT0dAvpviJdEGq7MwgPgfr1tvr2oOm+SAKk9fVCNAXwinEFZfG
-         XPWHh3seaNDTVi46vS08Wdqa4TMtOF6hJA3pAesF8hGlYb6hmhFHNswWt0/GQToZPgm3
-         9tuSfgZhJPr7+nSpf4R7kMqyFN35BJQeELo2jFMNcWRFLP6icun1PsJS6W+XSw0JaCM3
-         ZznZ8jxxtHUZMy2HPsPRAR9NlfgkSWQyskEQXe3sBwctg9rAV/647uU2Xu7vfRWmI6yZ
-         OKNTLEpu6WoPA1MXUwUSM14uElBGSjwb50QBQC7/5Ak98f7j0OA7cJ7B46HBt6s1EDxp
-         6TNA==
-X-Forwarded-Encrypted: i=1; AL+hErF470OZhtb9Bx+5dBF3PH3WmxaVwUAVkCcUgI7xiPbb7kvG1xYVMZJU2s1Derfjk5mmiadsvpyfCCgavvU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMzImefNNSh1xQrxgP8vqsPaEZ8ywLGRnxDrDl/ji2N7wzHsy1
-	9jHxqazlil9OEb5PSqOlDJ4SMRLwmwAA1+XUA9x/gW/kNWNbja+qdLDu
-X-Gm-Gg: AZFdTZerjy7X4pWClfVoxEviqHpDlt/JBTTXufWOeF2sx7TN5ujF4figXRjrKc1sEAY
-	6oF4Fxap0NhAe9+2li6OhM/RZPguV8ZmxMbidrbm4kuH437yi9IHJ3R1xoOma646WqSJY5Dxsk5
-	c8NPuQ/OE4ajhrSzHkvK6rS8TIkPe6/4oxytK+tHpAPyIzrLA5yJiUcKDcTueKbGNAO8xyNjoBz
-	hL0jPZCzoLgsKtZNUBDnsa88sFyjPflyypujh7FlaPLQ/ufSauBwjM4+rL8itGEC34kElEmd9Fu
-	B8JVEaMMTYFuR+Fi8H52i8q4VEXLe8t3KkmLACpHaHf/P/PH+KaGopvduSRyeq/dnZ8a9N3k5bj
-	n2BB0eeXNyuHqaMPtgjsQBuhKqArw5VO6SMgTFwPuTHXJ0t52aTpmK1Q8mkfSFeMH5bMMHyW7mT
-	2eO2xay36PfD/MvOdTSt5dKZHzF7gJHsYIprY14RXrqtDxZ3OtTdCPqc8K1GtUTRFyheuieA07M
-	d9zHLRex3ijmRlIqSt08rTeEE9E7ZiVlof1MkNMkeGBLFS+ODpoumFZ68T6PSNtuYWr2BGM8bBR
-	l288TbcnCOkpupjr654InWRFa/QuUz/HiSuI7F2uvOmHeaT01ErISP1BocCTagAPZHWTHbzPu+7
-	vn/OIqr5V+QjafzvrcQjpa4PKheqUmh0l7er5AdegctiIM3HV/SnkBkQPNckt/mZeuvTHtJPrew
-	==
-X-Received: by 2002:a05:622a:4c1a:b0:535:a5fb:6459 with SMTP id d75a77b69052e-5603ffb7dd1mr9979221cf.68.1797385325483;
-        Tue, 15 Dec 2026 17:42:05 -0800 (PST)
-Received: from localhost ([199.170.132.196])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09d06bsm8127881cf.15.2026.12.15.17.42.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:42:05 -0800 (PST)
-From: Tamir Duberstein <tamird@kernel.org>
-Date: Tue, 15 Dec 2026 20:40:12 -0500
-Subject: [PATCH bpf-next v4 5/5] selftests/bpf: Verify ringbuf callback
- semantics
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CD0606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CD0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=hQqM2dxy;
+	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=tKVHC2NB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797385361;
+	bh=3k++QY2yzDlZyMi+f8+2GuqRU+BzfoQRbGBQcqJ0MfE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=hQqM2dxyCkwJdbeq4PZ7d42GBmp5ISBEFkVwGaU/6A1Zm64p7bqekolR9LOkZJnE5
+	 NVyzkueZF9vqJy99LMSx41GSWvwuhsgmC+zKyVaC4TBT57W2BVQy+qAKkonhBwXh3Q
+	 LtoZgId9Nb53Gt14NWsxpJXiPSEEpoWw/g+9avrGLeEq+ejEQ33w6efgCMlj5WnQ9e
+	 X3r7NJY51i+p9fRedo7rA5Vfgn0K4WgsWHN4jygK0KC6EZCGCivHH4qMSjTfLYjJAF
+	 BnoCmT9f19sAtAwmMCYFCxACR0bwSWFGKbSj5hiRdQLJVpW66vWA7X5E/Cej3Z7v2k
+	 jmzDoMFxLaVuw==
+Received: from kr1-hmac-real-6 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id egSXCkKBTqyTSXrN3aiY1A
+  for <linux-kernel@vger.kernel.org>;
+  Wed, 16 Dec 2026 01:42:41 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797385361; bh=3k++QY2yzDlZyMi+f8+2GuqRU+BzfoQRbGBQcqJ0MfE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=tKVHC2NBMtnsyx9fxgeIdLUn0MIeHPwqQ4xlgML/fAr6cOr4FxJ26rrDVw9UWRYwE
+	 eXCB612hh+mRWimWROyW+yEie9YnGm8KuRT7z9MSvwdXhf0WV2ahLOIH8sKmdw7Trl
+	 xlfdiyQ/ozcww38WuZCLvb5D7O11vOVHXDd7vywBli3+zscIJ8KE6X0wgfKaiHSmPA
+	 hmiSsKCxWANkeVBoRfnLfBgnVNj1Yz1W3vlQW0Tq8wTAz+01X1GuBuRc4lg3xFtRY0
+	 YtnQlYbSD3JYrZN1Mkv3XWrqG6fzpx9Pos10MLoMGQjh6r5LTRlNLDzzcZCub5JzaK
+	 HwZeu9+2ci6Pg==
+X-Session-ID: 7UIq6wiMSoy29ymv8q2YdQ
+X-Works-Send-Opt: wXYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAiYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: gqn9KqblFqJZ+HmwFovZ+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 7UIq6wiMSoy29ymv8q2YdQ
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Wed, 16 Dec 2026 01:42:41 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH v3] udf: validate partition mapping inode extents
+Date: Wed, 16 Dec 2026 10:42:40 +0900
+Message-ID: <179733628845.164250.3608357342708101540@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,132 +84,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-bpf-ringbuf-fixes-v4-5-4cf8b13d31ed@kernel.org>
-References: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
-In-Reply-To: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
-To: Andrea Righi <arighi@nvidia.com>, Andrii Nakryiko <andrii@kernel.org>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Xu Kuohai <xukuohai@huawei.com>, 
- Bing-Jhong Billy Jheng <billy@starlabs.sg>, 
- Martin KaFai Lau <martin.lau@linux.dev>, 
- Daniel Borkmann <daniel@iogearbox.net>, Song Liu <song@kernel.org>, 
- Jiri Olsa <jolsa@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
- Alexei Starovoitov <ast@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
- Shuah Khan <shuah@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, David Vernet <void@manifault.com>
-Cc: linux-kselftest@vger.kernel.org, Andrii Nakryiko <andriin@fb.com>, 
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
- Andrew Werner <awerner32@gmail.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3319; i=tamird@kernel.org;
- h=from:subject:message-id; bh=fM+AtHHMVF3vlz89cUHYr8aGbQi82HHju3rByrUhDfk=;
- b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKbwKennsndetf7XW7Z1O4FhWffCBekPnNxKGjK+hix
- JT8MrmWjoksDGJcDJZiiiyJoof2pqfe3iOb+e44zBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
- aKRjoGPMwMUpAFNtKcHI8GznUivjMIEDcVtf3LujlvWL66wx391JBj4h15ecL33VeJLhf2yqXeQ
- k+Zl79gj4dT/MzJX9PXfJv5bpATccP+/SKUrjZQAA
-X-Developer-Key: i=tamird@kernel.org; a=openpgp;
- fpr=5A6714204D41EC844C50273C19D6FF6092365380
+Content-Transfer-Encoding: 8bit
 
-Callback consumption ignores positive return values and publishes each
-record's consumer position before invoking the next callback. Both
-behaviors must survive changes to the consumption core.
+VAT and metadata files translate blocks for other partitions. If one of
+their own extents points to a virtual or metadata partition, resolving that
+extent can recursively map the same inode until the kernel stack is
+exhausted.
 
-Record these behaviors in ringbuf_n. Use an explicitly padded userspace
-sample and a fixed-width BPF global value to match the BPF target's
-64-bit layout on 32-bit systems.
+Mark these inodes in udf_read_inode() based on the file type in their ICB
+tag and require their extents to reference a Type 1 or sparable partition.
+Mapping a sparable partition only consults the sparing tables read at mount
+time, so it cannot recurse. Extents that are not recorded and not allocated
+are never mapped and are not checked.
 
-Signed-off-by: Tamir Duberstein <tamird@kernel.org>
+The UDF 1.50 VAT has file type 0, so only hidden inodes are marked. A file
+entry without a VAT file type is no longer accepted as the VAT, and a
+Metadata or Metadata Mirror File entry with another file type is rejected.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- tools/testing/selftests/bpf/prog_tests/ringbuf.c   | 34 +++++++++++++++++++---
- tools/testing/selftests/bpf/progs/test_ringbuf_n.c |  2 +-
- 2 files changed, 31 insertions(+), 5 deletions(-)
+Changes in v3:
+- Set i_part_mapping in udf_read_inode() from the file type in the ICB
+  tag, before the inode is unlocked, instead of after udf_iget_special()
+  returns (Jan Kara). Hidden inodes with file type 0 (UDF 1.50 VAT), 248
+  (VAT), 250 (Metadata File) or 251 (Metadata Mirror File) are marked.
+  The Metadata Bitmap File maps no blocks and is not marked.
+- udf_find_vat_block() skips candidates that do not have a VAT file type,
+  and udf_find_metadata_inode_efe() rejects an entry without a Metadata or
+  Metadata Mirror File type, so neither can be used unmarked.
+- The flag no longer changes after the inode is visible, so the lazily
+  loaded metadata mirror inode no longer gets an unlocked bitfield write
+  racing with other lookups (Sashiko).
+- Also accept extents on a sparable partition: Metadata and Virtual
+  partitions can sit on one, and udf_get_pblock_spar15() never maps an
+  inode (Sashiko).
+- Skip the check for not recorded, not allocated extents, which are never
+  mapped (Sashiko).
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/ringbuf.c b/tools/testing/selftests/bpf/prog_tests/ringbuf.c
-index 2d5f03674df8..6a513037123f 100644
---- a/tools/testing/selftests/bpf/prog_tests/ringbuf.c
-+++ b/tools/testing/selftests/bpf/prog_tests/ringbuf.c
-@@ -472,13 +472,35 @@ static void ringbuf_subtest(void)
- /* Sample value to verify the callback validity */
- #define SAMPLE_VALUE	42L
- 
-+/* Match the BPF target's 64-bit long and padding. */
-+struct sample_n {
-+	int pid;
-+	int pad;
-+	__s64 value;
-+	char comm[16];
-+};
-+
-+struct process_n_ctx {
-+	struct ring *ring;
-+	unsigned long consumer_pos;
-+	int callback_count;
-+};
-+
- static int process_n_sample(void *ctx, void *data, size_t len)
- {
--	struct sample *s = data;
-+	struct process_n_ctx *callback_ctx = ctx;
-+	struct sample_n *s = data;
-+	unsigned long consumer_pos;
- 
- 	ASSERT_EQ(s->value, SAMPLE_VALUE, "sample_value");
--
--	return 0;
-+	consumer_pos = ring__consumer_pos(callback_ctx->ring);
-+	if (callback_ctx->callback_count)
-+		ASSERT_GT(consumer_pos, callback_ctx->consumer_pos,
-+			  "callback_consumer_pos");
-+	callback_ctx->consumer_pos = consumer_pos;
-+	callback_ctx->callback_count++;
-+
-+	return 1;
- }
- 
- static int process_noop_sample(void *ctx, void *data, size_t len)
-@@ -675,8 +697,9 @@ static void ringbuf_n_subtest(void)
- 	if (!ASSERT_OK(err, "test_ringbuf_n_lskel__load"))
- 		return;
- 
-+	struct process_n_ctx callback_ctx = {};
- 	ringbuf = ring_buffer__new(skel_n->maps.ringbuf.map_fd,
--				   process_n_sample, NULL, NULL);
-+				   process_n_sample, &callback_ctx, NULL);
- 	if (!ASSERT_OK_PTR(ringbuf, "ring_buffer__new"))
- 		return;
- 
-@@ -693,6 +716,7 @@ static void ringbuf_n_subtest(void)
- 
- 	if (!ASSERT_OK_PTR(ring, "ring_buffer__ring"))
- 		return;
-+	callback_ctx.ring = ring;
- 
- 	err = ring_buffer__consume_n(ringbuf, 0);
- 	if (!ASSERT_EQ(err, 0, "ringbuf_consume_zero"))
-@@ -708,6 +732,8 @@ static void ringbuf_n_subtest(void)
- 		if (!ASSERT_EQ(err, N_SAMPLES, "rb_consume"))
- 			return;
+Changes in v2:
+- Mark partition mapping inodes instead of checking only the VAT inode.
+- Require extents of both VAT and metadata mapping inodes to reference a
+  Type 1 partition.
+
+Based on linux-fs for_next (252f2aa6a113). Tested with crafted UDF 1.50
+and 2.00 VAT images and a Metadata Mirror File whose extents loop through
+the Metadata partition, with and without a mirror file type: these now
+fail to mount instead of exhausting the stack. mkudffs images (UDF 1.02 to
+2.60), the util-linux UDF sample images, a UDF 1.50 VAT, a VAT with an
+unallocated extent, and Metadata partitions on Type 1 and sparable
+partitions still mount and read.
+
+v2: https://lore.kernel.org/all/179667007695.285824.8515013499126626881@skku.edu/
+Review of v2: https://lore.kernel.org/all/6nqa24m6v7alclvffwuy2is4g6b5ijho5v5lnzq633ufzk2bja@zzhnwt564fe4/
+Sashiko review of v2: https://sashiko.dev/#/patchset/179667007695.285824.8515013499126626881@skku.edu
+v1: https://lore.kernel.org/all/179620182404.1864269.501775410872007864@skku.edu/
+Review of v1: https://lore.kernel.org/all/szg2ogpqboyirrsojnl7t5jhzhno5jecodnyqugk45ycbtxkfh@jh2dciz2kfk2/
+
+This issue was found by an LLM-guided test generator used in our research prototype.
+
+ fs/udf/inode.c    | 17 +++++++++++++++++
+ fs/udf/osta_udf.h |  1 +
+ fs/udf/super.c    | 11 ++++++++++-
+ fs/udf/udf_i.h    |  3 ++-
+ 4 files changed, 30 insertions(+), 2 deletions(-)
+
+diff --git a/fs/udf/inode.c b/fs/udf/inode.c
+index 8f1f7c3da725..ab0a5d2fed71 100644
+--- a/fs/udf/inode.c
++++ b/fs/udf/inode.c
+@@ -1635,6 +1635,12 @@ static int udf_read_inode(struct inode *inode, bool hidden_inode)
+ 			goto out;
  	}
-+	ASSERT_EQ(callback_ctx.callback_count, N_TOT_SAMPLES,
-+		  "positive_callback");
+ 
++	iinfo->i_part_mapping = hidden_inode &&
++		(fe->icbTag.fileType == ICBTAG_FILE_TYPE_VAT15 ||
++		 fe->icbTag.fileType == ICBTAG_FILE_TYPE_VAT20 ||
++		 fe->icbTag.fileType == ICBTAG_FILE_TYPE_MAIN ||
++		 fe->icbTag.fileType == ICBTAG_FILE_TYPE_MIRROR);
++
+ 	switch (fe->icbTag.fileType) {
+ 	case ICBTAG_FILE_TYPE_DIRECTORY:
+ 		inode->i_op = &udf_dir_inode_operations;
+@@ -2373,6 +2379,17 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
+ 			  UDF_SB(inode->i_sb)->s_partitions);
+ 		return -EFSCORRUPTED;
+ 	}
++	if (iinfo->i_part_mapping &&
++	    *etype != (EXT_NOT_RECORDED_NOT_ALLOCATED >> 30)) {
++		u16 partition = eloc->partitionReferenceNum;
++		u16 type = UDF_SB(inode->i_sb)->s_partmaps[partition].s_partition_type;
++
++		if (type != UDF_TYPE1_MAP15 && type != UDF_SPARABLE_MAP15) {
++			udf_debug("partition mapping inode extent references partition type %u\n",
++				  type);
++			return -EFSCORRUPTED;
++		}
++	}
+ 
+ 	return 1;
+ }
+diff --git a/fs/udf/osta_udf.h b/fs/udf/osta_udf.h
+index 157de0ec0cd5..d152ae6713c2 100644
+--- a/fs/udf/osta_udf.h
++++ b/fs/udf/osta_udf.h
+@@ -194,6 +194,7 @@ struct virtualAllocationTable20 {
+ 	/* __le32	vatEntry[]; */
+ } __packed;
+ 
++#define ICBTAG_FILE_TYPE_VAT15		0x00U
+ #define ICBTAG_FILE_TYPE_VAT20		0xF8U
+ 
+ /* Sparing Table (UDF 2.60 2.2.12) */
+diff --git a/fs/udf/super.c b/fs/udf/super.c
+index 42d6aa339ce5..7ee1fc9d9946 100644
+--- a/fs/udf/super.c
++++ b/fs/udf/super.c
+@@ -162,6 +162,7 @@ static struct inode *udf_alloc_inode(struct super_block *sb)
+ 	ei->i_strat4096 = 0;
+ 	ei->i_streamdir = 0;
+ 	ei->i_hidden = 0;
++	ei->i_part_mapping = 0;
+ 	init_rwsem(&ei->i_data_sem);
+ 	ei->cached_extent.lstart = -1;
+ 	spin_lock_init(&ei->i_extent_cache_lock);
+@@ -969,6 +970,11 @@ struct inode *udf_find_metadata_inode_efe(struct super_block *sb,
+ 		iput(metadata_fe);
+ 		return ERR_PTR(-EIO);
+ 	}
++	if (!UDF_I(metadata_fe)->i_part_mapping) {
++		udf_warn(sb, "metadata inode efe has wrong file type\n");
++		iput(metadata_fe);
++		return ERR_PTR(-EIO);
++	}
+ 
+ 	return metadata_fe;
+ }
+@@ -1292,10 +1298,13 @@ static void udf_find_vat_block(struct super_block *sb, int p_index,
+ 	     vat_block >= start_block - 3; vat_block--) {
+ 		ino.logicalBlockNum = vat_block - map->s_partition_root;
+ 		inode = udf_iget_special(sb, &ino);
+-		if (!IS_ERR(inode)) {
++		if (IS_ERR(inode))
++			continue;
++		if (UDF_I(inode)->i_part_mapping) {
+ 			sbi->s_vat_inode = inode;
+ 			break;
+ 		}
++		iput(inode);
+ 	}
  }
  
- static int process_map_key_sample(void *ctx, void *data, size_t len)
-diff --git a/tools/testing/selftests/bpf/progs/test_ringbuf_n.c b/tools/testing/selftests/bpf/progs/test_ringbuf_n.c
-index 8669eb42dbe0..a95d4f597175 100644
---- a/tools/testing/selftests/bpf/progs/test_ringbuf_n.c
-+++ b/tools/testing/selftests/bpf/progs/test_ringbuf_n.c
-@@ -22,7 +22,7 @@ struct {
- } ringbuf SEC(".maps");
- 
- int pid = 0;
--long value = 0;
-+__s64 value = 0;
- 
- SEC("fentry/" SYS_PREFIX "sys_getpgid")
- int test_ringbuf_n(void *ctx)
+diff --git a/fs/udf/udf_i.h b/fs/udf/udf_i.h
+index fdaa88c49c2b..bc9c8bf22b1d 100644
+--- a/fs/udf/udf_i.h
++++ b/fs/udf/udf_i.h
+@@ -45,7 +45,8 @@ struct udf_inode_info {
+ 	unsigned		i_strat4096 : 1;
+ 	unsigned		i_streamdir : 1;
+ 	unsigned		i_hidden : 1;	/* hidden system inode */
+-	unsigned		reserved : 24;
++	unsigned		i_part_mapping : 1;
++	unsigned		reserved : 23;
+ 	__u8			*i_data;
+ 	struct kernel_lb_addr	i_locStreamdir;
+ 	__u64			i_lenStreams;
 
+base-commit: 252f2aa6a113d1aee1a42bb87981e7e013631b08
 -- 
-2.56.1
+2.43.0
 
