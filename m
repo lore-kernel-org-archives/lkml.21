@@ -1,84 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416623;
-	b=nyVRFxhL8Sk/RbRK0G4EBtjmNpTrkmuQAaPR6SCfm2CTbm93x62CFcUZE9momLodmX48
-	 ZJfq6e6biptdW+Q/+QsJfuV2CXsdrapAgaHZF0GLCa+Hao+ujvUXHgxUH99/qX1TE/F5V
-	 8ExgXFLXWq898hGPUSPMQHRcG0DFOhXhPqK/AplHTQEfyerGfj4oPaH6wRhpRFvOmmGd2
-	 1KxoIiKRW01ye5q/P5Lhw1akOfrUHeAOp3H+tnpJ30Mt8Wg0RczatQDTRfUhyyyhmN8Tc
-	 sY/s2NccCcu8wu8nQ8ILywckzEvPKqnDvvwYSeA18Cx1aPOYnkUYO32BVV+/QTlgdoQ==
+	t=1797416634;
+	b=ND0DB1hlimURwZdJvePwwb7KZF+/+Jscd/Atnlbn8qEN/6AVO3T+d0jPSyQbQ5BDSUTc
+	 uLWX9BC2Xu2LwtEUgHgFO9phMN9/h5oDMpbNrtJ4IabhCXwZCCinxA1kLjqtng40kuQV0
+	 1geQMxPPNF5A6cdV7iDEmwdDk7+7Gx+AGW4p5OROAnWhDJdLSDgAfi5dAsrpNBtQpN0kU
+	 P86Wuk8Xi7wlaSvk8RBs1K3SDSwjEmxDWDcMEbNKT3n6xRLHnND9oVvRyvpHyETfswB5K
+	 vYrCL5OiKsA56QlCg/PEXj0y7o4BvlK0MDeCU3JDntnXtn/4XyhDE5EGMBlRPIuEJLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416623;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1I5kLEN1kJHt6OrW7CfwxZ8Myo1sVoW2kG6j2PMiFYM=;
-	b=Wuq4bObRoK7jF7CEpz7AI0GDsoXwg69xzNvdKCC46Cxis+6TyjFXmol91RISjGO4I2H3
-	 O+mDZX3nE2sKX5vFgERBPYHpb/ebogyhAPPdiJw+qrf4j1Gr8Ldw3vd3/PkweVkY2xGJr
-	 Esp4ixfTJ+Dg0PeY/j2ncBleaxJqo0qjT4BLiorS3u8D9kevbS/LpKw8nlDsoUqQ+70Te
-	 3wMs8jLkS1sDzjio/A5Chi1oqBfy3zXG6284AWCUMeHOjyY5cj2ShenukhtA66KOR42Cp
-	 oEsPOfg5EuB9Yv4A5SEEYcWr2KCOzIutmrh/s4cBKiC/53/GoXmFmbDFsITv9u3g3MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416634;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
+	b=aYFh5sypHMRJmkgFqn4iUx6Yu8l3vN7Kv4QzeIfoU/Fzg/fUy5X/0YYfkZUM1yQ3eabN
+	 kB5+3Vv+g8Mqb5LnjbkS1MulpU+Xbop36EDoh5a1X5iNZO3VxXWjNZEPIa31KbIfwAtUj
+	 Db2E9FYY904zY1a2k1GthzMfiqO88ZO8e7vO3CQl8vlKBd03YHndF4t3icI8RS4GXh42/
+	 gBtXgLp1bilf8q0k9Wx2NBnjEnCvUogt0NubaB/DQhBnrOm0x83P0UPYfjJFI2j+XqNgR
+	 lDRxwcBIhotq7GD3f3XD4GEElacw2Xxw3fX/mcR3UlYsdCZKHU4xxH9dYepzDHKerzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IbQU6nxa;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lu7Ulm8d;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB74606A6B2;
-	Wed, 16 Dec 2026 10:23:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB74606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CF3606D6CD;
+	Wed, 16 Dec 2026 10:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3CF3606D6CD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IbQU6nxa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797416624; x=1828952624;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1I5kLEN1kJHt6OrW7CfwxZ8Myo1sVoW2kG6j2PMiFYM=;
-  b=IbQU6nxauDjcZg4Tm2mtpHL11HcXF8JvhTElgzO6F71YWP3MI8puHORw
-   ZD85bPHkhVoKPunX0uMOrlD1WWj98MWuRNQ9OVNLY9mQAvr6Uz8F5F4ad
-   Mv2VPf3160/K/EhBHGw1e3lcbt7OG7vj7IbTHC3QuWG3foCPOU3Y3CWeE
-   ws/p8e35WHEUScS+G0cBaE6r3XwtQJUC95qjWc8Dhr6lt7MR5rK4CuaLq
-   SY+hz0F8wxulAkKh4EiFwWcTW3hBTBxNQaHshy8XZvYU+aMDUtzWOXc4z
-   q8GgGQD2momRT0rN/U/Xl5nl/AC4rRqASUG/zYFDn4ZNaLdavs2lidKqj
-   w==;
-X-CSE-ConnectionGUID: 52O+ErgNRJKqoXl7QPw1vQ==
-X-CSE-MsgGUID: ZGf5e77oSh+G7RA+UkS5bw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6501116"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6501116"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:23:43 -0800
-X-CSE-ConnectionGUID: jwqmVV+7RY6XYnX1sEUPbQ==
-X-CSE-MsgGUID: OFxYUQESStifNTSyYTB7Fw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17801835"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa006.fm.intel.com with ESMTP; 16 Dec 2026 02:23:39 -0800
-Date: Wed, 16 Dec 2026 18:10:46 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org, chao.gao@intel.com,
-	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
-	kevin.tian@intel.com
-Subject: Re: [RFC PATCH 3/3] x86/tdx: Remove __tdcall_ret() and
- __tdcall_saved_ret()
-Message-ID: <ayJjprTUQDG27mxa@yilunxu-OptiPlex-7050>
-References: <20261216085857.342240-1-xiaoyao.li@intel.com>
- <20261216085857.342240-4-xiaoyao.li@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lu7Ulm8d
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jq94Q351Dz3wZ9;
+	Wed, 16 Dec 2026 11:23:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797416630;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
+	b=lu7Ulm8d46juasUFoO2RzGY7XAT9z+pQxKmYJcS1ZYaAImIUSLRwthly7YCPruAWXQOXpu
+	n2XdiUmLyoG3KBpaIf1VBjVS2coHg7t4TL5ZwZGy+fV4X2N2gAD1gl1LN9HFFN6lsGCSyj
+	wJgrwue/XUBQujjjNx3KAxHNJABdEsmOElF7UDA/+ODFT6edmeJpOKBYky0s1R1gjeIO2c
+	rEExxOgZEsbF72eZF/6VHOAtviKyvpRt+JNBENkKCrX1ohN3129PhD8C5IompCAEDZQFMh
+	NI8/dtPeEuBMkjp0EctQBqs/fz1xeSCfOxXNinkrw96i8gG/NQ2d2utToXwZKA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH net v9 0/6] igb: fix runtime PM resume issues
+Date: Wed, 16 Dec 2026 11:23:38 +0100
+Message-ID: <20261216102346.2580138-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,19 +93,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216085857.342240-4-xiaoyao.li@intel.com>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jq94Q351Dz3wZ9
 
-On Wed, Dec 16, 2026 at 08:58:57AM +0000, Xiaoyao Li wrote:
-> All TDCALL users have been converted to __tdcall(), which passes and
-> returns all registers in 'struct tdx_module_args'.  Remove the now
-> unused __tdcall_ret() and __tdcall_saved_ret().
-> 
-> Leave the 'ret' and 'saved' parameters of the TDX_MODULE_CALL assembly
-> macro alone.  They are still needed by the host side SEAMCALL wrappers
-> __seamcall() and __seamcall_ret().  The same consolidation can be done
-> on the host side as a follow-up, after which the macro can be
-> simplified to always save and restore all registers.
+igb can be runtime suspended when the link goes down (with power/control
+set to auto). The suspend can deadlock with an RTNL holder resuming the
+device, e.g. ethtool (patch 1). XDP and XSK changes race with a resume
+or follow a failed one (patch 2), resuming calls functions that need
+RTNL without holding it (patch 4), and devices that can't signal a
+wake-up are suspended anyway, so their port stays down when the link
+comes back (patch 6).
 
-Ah, this solves my comment in Patch 1.
+Patch 3 fixes the XSK pool disable path when the device has fewer Tx
+rings than the stack has queues (with VFs on 82576); patch 5 keeps the
+stack's Rx queues while they still have a zero-copy pool, so that it can
+still be disabled.
+
+Patch 2 adds a mutex, rpm_lock, held by a runtime resume while it
+rebuilds the rings and by igb_xdp(), which uses them: a runtime resume
+can't take RTNL, and a failed one can be retried without it. The lock
+order (RTNL, then rpm_lock) is documented in struct igb_adapter, and
+igb_xdp_setup() and igb_xsk_pool_setup() assert both locks.
+
+Tested with the 82576 emulated by QEMU, with test-only hooks to delay a
+runtime suspend, to make the open fail on resume, and to force MSI with
+a single queue on resume. Without/with this series: ethtool during a
+runtime suspend hangs with RTNL held / completes, and the suspend is
+retried; closing a zero-copy AF_XDP socket after a failed resume hangs
+in napi_disable() with RTNL held / completes, then removing the XDP
+program works; a runtime resume warns about RTNL in igb_write_rss_key()
+/ doesn't (on 6.18 with the RSS key commits backported). Also a system
+suspend right after a runtime resume (system sleep simulated by calling
+the callbacks). The runtime suspend tests ran without patch 6, as QEMU's
+82576 can't signal PME, and on 6.18, where a failed resume isn't
+retried, unlike on net since 7.3. Each commit builds on net. Not tested:
+real hardware and PME wake-up, a real system sleep, PCI error recovery,
+a kernel with lockdep enabled. Not run under KASAN.
+
+Pre-existing issues left for a follow-up: in the XSK queue disable and
+enable paths the Tx NAPI isn't stopped when Rx and Tx don't share a
+vector, a failed buffer reallocation leaves the queue half torn down, Rx
+wakeups fail on a queue without a Tx ring, the queue disables aren't
+flushed before the buffers are unmapped, and the XSK state isn't handled
+during PCI error recovery, where changing the XDP program also opens the
+device twice; a failed igb_open() at the end of igb_xdp_setup() leaves
+the NAPIs disabled, as does a failed runtime resume for a later system
+suspend; the MSI-X to MSI fallback leaves the other hardware queues
+enabled, and with VFs it calls pci_disable_sriov(), which can take RTNL
+while a runtime resume holds rpm_lock; and igb_save_cbs_params() and
+igb_save_txtime_params() accept a queue index equal to the number of Tx
+queues. igc has the same resume issues (see the notes) and also takes
+RTNL when runtime suspending; its fixes will be sent separately.
+
+Changes in v9:
+- patch 2 (v8 patch 5) now comes before the XSK ring patch (v8 patch 2),
+  which only handles the missing Tx ring with VFs (Sashiko)
+- patch 2: new rpm_lock, with lockdep annotations, serializing XDP and
+  XSK changes with the ring rebuild of a runtime resume (Sashiko); a
+  system resume takes RTNL before rebuilding the rings
+- patch 4: don't assert RTNL in igb_write_rss_key() on runtime resume;
+  the work item checks whether resuming worked rather than __IGB_DOWN
+  (Sashiko)
+- patch 1: the retry work doesn't wake a device suspended meanwhile;
+  patch 5: pool->dev instead of pool->umem->zc; patch 6: check
+  pci_dev_run_wake() again when suspending (Sashiko)
+
+Changes in v8:
+- patch 3: merged with "igb: link queues to NAPIs under RTNL after runtime
+  resume", so that no commit keeps one of the two assertions (Sashiko)
+- patch 5 (v7 patch 6): only update the software state after a failed
+  resume and leave PCI error recovery as it was, as v7 turned its double
+  open into an out-of-bounds write; check unconfigured rings against the
+  largest buffer they can get (Sashiko)
+- new work items at the bottom of struct igb_adapter, comments (Sashiko)
+
+The patch numbers below refer to the series of that version.
+
+Changes in v7:
+- patch 6: only update the software state on a detached device, and only
+  check the Rx buffer size when adding or replacing an XDP program, as
+  removing one failed after a resume with the interface down (Sashiko)
+- patch 7: comments (Sashiko)
+
+Changes in v6:
+- new patch 1: don't wait for RTNL when runtime suspending (Sashiko)
+- patch 2: the message and comment name the runtime suspended case
+  (Sashiko)
+- patch 3: the work item resumes the device first (Sashiko)
+- patch 4: only zero-copy pools keep a queue (Sashiko)
+- patch 5: don't cancel the work item in __igb_shutdown() anymore
+- patch 6: handle a failed resume (Sashiko)
+- added Janis's Reviewed-by to the unchanged patches 2 and 7
+
+Changes in v5:
+- new patch 3: keep the stack's Rx queues that still have an XSK pool
+  (Janis)
+- patch 4: cancel the work item before a suspend (Sashiko)
+- new patch 5: resume the device before changing XDP or XSK settings
+  (Sashiko)
+- patch 6: check pci_dev_run_wake() when scheduling the suspend
+  (Sashiko)
+
+Changes in v4:
+- patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
+  tear down the Rx ring and skip only the Tx part (Sashiko); subject
+  changed from "don't disable rings ..." to "don't touch rings ..."
+
+Changes in v3:
+- new patch 1
+- patch 2: set the real queue counts on system sleep resume and from a
+  work item on runtime resume, and drop packets for queues the device
+  doesn't have until then (Janis, Sashiko)
+- patch 3 (now 4): link the NAPIs from the same work item
+
+Changes in v2:
+- patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
+  only skipping them on resume (Sashiko)
+- mention the tested hardware in the commit messages
+
+v8: https://lore.kernel.org/netdev/20261210153450.1913294-1-antonio@mandelbit.com/
+v7: https://lore.kernel.org/netdev/20261202002317.3140591-1-antonio@mandelbit.com/
+v6: https://lore.kernel.org/netdev/20261130213740.3323814-1-antonio@mandelbit.com/
+v5: https://lore.kernel.org/netdev/20261124235723.1135808-1-antonio@mandelbit.com/
+v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
+v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
+v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
+v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
+
+Antonio Quartulli (6):
+  igb: don't wait for RTNL when runtime suspending
+  igb: resume the device before changing XDP or XSK settings
+  igb: don't touch rings that don't exist when disabling an XSK pool
+  igb: fix RTNL assertions when resuming from runtime suspend
+  igb: keep the stack's Rx queues that still have an XSK pool
+  igb: only allow runtime PM if the device can wake up
+
+ drivers/net/ethernet/intel/igb/igb.h         |   9 +
+ drivers/net/ethernet/intel/igb/igb_ethtool.c |   6 +-
+ drivers/net/ethernet/intel/igb/igb_main.c    | 244 ++++++++++++++++---
+ drivers/net/ethernet/intel/igb/igb_xsk.c     |  44 +++-
+ 4 files changed, 252 insertions(+), 51 deletions(-)
+
+-- 
+2.56.1
+
