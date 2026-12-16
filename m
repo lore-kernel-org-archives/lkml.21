@@ -1,54 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453509;
-	b=gelKIB9L6+4zqMq3B+M3rYW8HHqOnGb49OZQCWBEsbTZ3n2MJSo7ccwdROquwFBSzQeT
-	 EklNrz8FKeOBCCTVP3zRHDbEoFdMbgL/wcTH9hlwYrzLBtEkDEvJ50Jh1O8qgwEqKIA60
-	 kxU9Qwm7FGoGShxt2T86rjVrBwkhiZXyTp02QRlBBZThwHhII0H2xIUgmAY2PkjAYqQg8
-	 8bNtE1Js1mIjIsuyGOjNGOAXi33/ihlHbpwP6hDwnW2oj16FJ8MD3eycupGf25XV9oPOH
-	 XsJFKjQCpi2FGQflHLb3R5ri5RR918V+K1fYuz7Pm74gUOuIwwSVe496RD299Pi2CYw==
+	t=1797453603;
+	b=w38TEUbu62WAjyaqThddfQNipT1GPgx+bePlfSfXsxPZdn+9pryl2nUMnejxv4G1uXtQ
+	 KD//OzU+gYuTO+r4+9fJ1oegS/6aP8aDshq4ORFyqOdsFtXc4hOrN9sn2JiiSt+XqXWzh
+	 fZiVhTC5jC3nFijMXxR8+Pzj5XC/0whms+CL2lxrg42Fys7ZdRy2n1fQ/cm/SGDhyHqjI
+	 xsFBph9yL8ZSBgbMLRUpLCmyGpPpWjq5xGI2T9Lb2hbIqdHcM8XhEg4vHGnyBA4DgOJe+
+	 cThMb6wgIgs1wpMhpxG8jMtXvKImlFzMx7Zg6N0jWMCdbs8NvkT2xHegP7QmOlAlg0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453509;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OFXkjyN5GVQ3EYu+IpLzeRGSvhMM+oBb9O/vRHfzwAA=;
-	b=uqlLfxutPhpD0pPwkMYhqAX01xROXK9QcFHR1eGTBGhA6+KlRB3djImCfbCLK/wI8dRa
-	 yFbA5LXzu0u2ptPevzCgnQh8SOg80U5Ryu55F0YvR4kCxEZ+oA5sxtznPHCG49VLdNWd1
-	 YpN/89J9OiDgHg0a/u7CPWaaCNmP87flKVrR0nBH77fs5cppDnJNUpmbMWn1wmhTihdPu
-	 +esz2lqpzDAWEzUYyvx6N+c2akV4bV30NfgGxEaSeg8QY+swAK5hHZRzeBp3JlAU1Wik6
-	 VDYtORc1GJDZllsmxZeJj5+iTvf1ITP8h2Kyi6Xgxgbu5l2gsrQSxHr41LIevl4ausw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453603;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=6hKYGeBfbTuZHh8n41YUWbmNW5/4LEbinC9PXB86WvM=;
+	b=EoYGAnikU0FkBzud+fLsb/TxuwSxrpS/46EyTT3P+AjrL/NlbwlxWPVaaDuphBe5vWbb
+	 U+LCVQAIHN9iLFVN8Isxvttgw3+V0Yo0UPq/Qst+nGtn3rKGL9S7puzpHQ2fYG7AFliDb
+	 aqE0k/cJGehu44FN+rXs7rjC6z2xGMqgnKKD7vM/ofSKtapumX6CIyzhfbvj093xeuupf
+	 DHHVLT5gRbjeAla97OUesBjj+DG9/vDbdnJEuCmjLotRYsZ3ZF8aIg2RnM96DMyU9p4nu
+	 cAWLhUB50LSJkImZEbQG3Sh/eqnMkgX2yXO2I5IG6ypulGUf/hagkg0joSMO1UuyeFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkR2f1+m;
-	arc=none smtp.remote-ip=95.215.58.143
-Received: from mta1.migadu.com (out-143.mta1.migadu.com [95.215.58.143])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LinBQeeg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B254606A69D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B254606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6151606A31D;
+	Wed, 16 Dec 2026 20:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkR2f1+m
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=OP10HXQwqEsV4jhm1xX7tvWAAA9gwvXO5mOyjwbgru4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797453506; v=1; x=1798058306;
- b=mkR2f1+mHWbiGoHAvIsUK8qLaAr5PkTQWlt68a4YcWMArMJG9fZNzkH0k+3RY9JnRO5ffZCS
- 9XYfs+TOgiIAVXZbFYn6IatHEWyItKVFhZifUfWcO3RDSS+zb+adVoPBRkFhUPUmE4DRGIs8oys
- sn3URN9u18xI6iJPH12T1l7U=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 044c7ea2608035c2;
-	Wed, 16 Dec 2026 20:38:26 +0000
-X-Mizu-Trace-ID: 044c7ea2608035c2
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0484ce15-9225-4dd8-9336-6ff1baebd1ef@linux.dev>
-Date: Wed, 16 Dec 2026 12:38:22 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LinBQeeg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411CE1F01565;
+	Wed, 16 Dec 2026 20:40:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797453603;
+	bh=6hKYGeBfbTuZHh8n41YUWbmNW5/4LEbinC9PXB86WvM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LinBQeegFcwKwnIWnbbCoG4SFa0qpW24noxvoMdH+ZG6SlnqWu4j8z9IQf4zg2DUH
+	 keaqQOFeIkWVem6IkSN/Ltot3tJpqSWaOmNb9gbeXiD4HdfVTIYfQDkLChUb5r6bsV
+	 7C+yn+E4VsYb9keW1BLv1rxeWjjtTiU6mbyN7hkLDzE5DRyTcrkezi9Pb/K9BpQV6e
+	 VgoSZCSXfv4SeT5wYxIRcEGeBX4/IBmkIxvrVu3K9rd4OXEuAecDXr12cz+WucoRLU
+	 /By3WR2xpLjtVMNoYDVuFqlEbzglAAl2wz+aL+QIi9Og0LPebAYSverG+MwUPa6n2K
+	 T21x/s6HFRG1Q==
+Subject: Re: [PATCH net-next v3 4/4] selftests: netconsole: check that targets
+ get distinct console names
+From: netdev-bot+sashiko@kernel.org
+To: chris@chrisdown.name
+Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ corbet@lwn.net, shuah@kernel.org, skhan@linuxfoundation.org,
+ gustavold@gmail.com, horms@kernel.org, rdunlap@infradead.org,
+ linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com,
+ john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com,
+ andriy.shevchenko@intel.com, sashiko-bot@kernel.org
+Date: Wed, 16 Dec 2026 20:40:01 +0000
+Message-ID: <179745360174.3136.2124148552883837083@kernel.org>
+In-Reply-To: <a804b138861822123456f462451096d3edf69e97.1797363782.git.chris@chrisdown.name>
+References: <a804b138861822123456f462451096d3edf69e97.1797363782.git.chris@chrisdown.name>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,135 +68,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
- sizing
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>, Will Deacon <will@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- =?UTF-8?B?UGV0ciBUZXNhxZnDrWs=?= <ptesarik@suse.com>
-References: <yq5awlrt3dwo.fsf@kernel.org> <yq5av77c92oo.fsf@kernel.org>
- <aseRzPshcoys7AJS@arm.com> <yq5ao6d48dqr.fsf@kernel.org>
- <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain> <yq5a8q3d9oe6.fsf@kernel.org>
- <avRKiCBs81XSYMqW@FCCLS0092175.localdomain> <yq5a33t6qrvc.fsf@kernel.org>
- <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
- <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
- <ayJE9z7gxOF4fI6Q@FCCLS0092175.localdomain>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <ayJE9z7gxOF4fI6Q@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On 12/16/26 12:22 AM, Kohei Enju wrote:
-> On 12/14 12:19, Atish Patra wrote:
->> On 11/27/26 12:32 AM, Kohei Enju wrote:
->>> On 11/12 15:43, Aneesh Kumar K.V wrote:
->>>> Kohei Enju <enju.kohei@fujitsu.com> writes:
->>>>
->>>>> Hi Aneesh,
->>>>>
->>>>> On 11/01 09:47, Aneesh Kumar K.V wrote:
->>>>> [...]
->>>>>>> Hi Aneesh,
->>>>>>>
->>>>    [ ... 35 lines skipped ... ]
->>>>
->>>>> Overall, I would prefer the dynamic sizing approach. However, I believe
->>>>> the initial pool size still matters.
->>>>>
->>>>> Also, as Catalin pointed out earlier in the following message:
->>>>>
->>>>>       https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
->>>>>
->>>>> the arm64 adjustment also reduces the target size used for dynamic
->>>>> pool allocation, since both the initial pool and dynamic allocation
->>>>> currently use default_nslabs.
->>>>>
->>>>> I am testing the patch below to decouple the initial pool size from the
->>>>> dynamic allocation target. It adds swiotlb_adjust_initial_size() for
->>>>> callers that only want to reduce the initial allocation, while keeping
->>>>> the existing swiotlb_adjust_size() semantics for callers that want to
->>>>> adjust both sizes.
->>>>>
->>>> Should we instead update the logic so that reducing the swiotlb size
->>>> leaves the dynamic allocation size unchanged, while increasing it also
->>>> bumps the dynamic allocation size?
->>> Sorry for the late response.
->>>
->>> That makes sense for the arm64 and RISC-V cases. However, for
->>> plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
->>> sure whether we also want to preserve the dynamic allocation target when
->>> reducing the initial pool size.
->>>
->>> Do we want that change on Octeon too? If not, I'd prefer a separate API
->>> so that we can preserve the existing behavior and explicitly update only
->>> the callers that need to reduce the initial pool size independently of
->>> the dynamic allocation target.
->> I tested both approaches on Nvidia Grace hardware for pKVM guests with 1G/2G
->> with ACPI.
-> Hi Atish,
->
-> Thanks for testing both approaches.
->
->> It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the
->> below warning still appears 3-4 times as the virtio-block keeps using the
->> default
->> pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the
->> workqueue.
->>
->> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 512
->> (slots), used 481 (slots)
->> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), total
->> 1024 (slots), used 929 (slots)
-> When the existing pools cannot satisfy a mapping, SWIOTLB queues the
-> worker and also tries to allocate a transient pool for that request.
-> The warning means that the DMA mapping failed on that attempt, but it
-> doesn't tell us whether the block I/O ultimately failed. Were the
-> warnings the only symptom, or did you also see I/O errors or noticeable
-> boot delays?
-Warnings are only symptoms and confusing. Since these are smaller 
-VMs(1G2/2G, 2vcpu), I did not
-see any noticeable boot delays.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-I/O error or boot failure only happens if SWIOTLB_DYNAMIC is not 
-specified or the swiotlb size is not specified in the command line 
-argument.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
->> Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall or
->> subsys_initcall) just for confidential guests (mem->cc_shared)
->> to avoid these spurious warnings ? Any other mechanism would do as well.
-> I think the initial pool size is still an open question. My earlier
-> proposal was to let arm64 reduce the initial allocation without also
-> reducing the target size for dynamic allocations. That lets us tune the
-> two independently, but it doesn't tell us how much space we need for
-> early boot I/O.
->
-> I'd be reluctant to trigger an early allocation based on mem->cc_shared
-> alone. As Will pointed out in the earlier sizing discussion [1], some
-> guests may never use the default pool. If the warnings were the only
-> symptom, I'd prefer to keep the on-demand behavior.
+- [Medium] netcons_console_name.sh reads the new per-target
+  `console_name` configfs attribute and never checks that it exists.
+- [Low] selftests: netconsole: missing distinctness check between target
+  console names
 
-Understood. So how about kicking the dynamic allocation on that first 
-mapping in a CC guest, instead of waiting for the pool to fill?
-I think restricted DMA pools never set can_grow so all devices in the 
-bounce through a restricted pool.
-But this doesn't close the race between usage and allocation fully but 
-narrow down significantly.
+--
 
-If that is not feasible as well, we should document this behavior for 
-pKVM guests with
-ACPI boot so that other users are aware of it ?
+selftests: netconsole: check that targets get distinct console names
 
-> [1] https://lore.kernel.org/all/asYiOgskwi8JYLe_@willie-the-truck/
->
-> Thanks,
-> Kohei
->
->> Happy to test it in our setup whatever approach is agreed upon.
->>
->>> Thanks,
->>> Kohei
+This adds netcons_console_name.sh. The test creates two netconsole targets
+whose names share the same seven-character prefix. It reads each target's
+console_name configfs attribute and checks that /proc/consoles lists that
+console exactly once.
+
+> diff --git a/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+> new file mode 100755
+> index 0000000000000..ce6bff4d54619
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+> @@ -0,0 +1,54 @@
+> +#!/usr/bin/env bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +
+> +# Author: Chris Down <chris@chrisdown.name>
+> +
+> +set -euo pipefail
+
+[ ... ]
+
+> +# /proc/consoles starts each line with the name and the index of a console
+> +for T in "${TARGETS[@]}"
+> +do
+> +	NAME=$(cat "${NETCONS_CONFIGFS}/${T}/console_name")
+
+[Severity: Medium]
+What happens when this test runs on a kernel that doesn't have the
+console_name attribute yet?
+
+With set -euo pipefail, the cat of the missing file ends the script with
+status 1, which is ksft_fail, not ksft_skip. The only message printed is
+cat's "No such file or directory".
+
+check_for_dependencies() in lib_netcons.sh doesn't look for console_name, so
+nothing turns a missing attribute into a skip.
+
+This would also affect stable trees that take only the "netconsole: give the
+console of each target a unique name" fix. Their console names are already
+distinct, but the test would still report FAIL. On kernels that do have the
+duplicate-name bug, the FAIL would come from the missing file and not from
+the /proc/consoles check.
+
+The other netconsole tests skip when an optional attribute is missing. Some
+examples are set_cpu_nr(), set_taskname(), set_release() and set_msgid() in
+netcons_sysdata.sh, and set_user_data() in lib_netcons.sh:
+
+netcons_sysdata.sh:set_cpu_nr() {
+	if [[ ! -f "${NETCONS_PATH}/userdata/cpu_nr_enabled" ]]
+	then
+		echo "Populate CPU configfs path not available in ${NETCONS_PATH}/userdata/cpu_nr_enabled" >&2
+		exit "${ksft_skip}"
+	fi
+	...
+}
+
+Could a similar check go in after the targets are created? For example:
+
+	if [[ ! -f "${NETCONS_CONFIGFS}/${TARGETS[0]}/console_name" ]]
+	then
+		echo "SKIP: console_name not available in configfs" >&2
+		exit "${ksft_skip}"
+	fi
+
+> +	NR_CONSOLES=$(awk -v con="${NAME}" '$1 == con' /proc/consoles | wc -l)
+> +
+> +	if [ "${NR_CONSOLES}" -ne 1 ]
+> +	then
+
+[Severity: Low]
+The commit message says the test checks that the two targets get
+distinct console names, but does the loop actually check that?
+
+Each iteration reads console_name for one target into NAME and checks
+that /proc/consoles has exactly one line for it, independently of the
+other target. Nothing compares the NAME read for the _alpha target with
+the one read for the _beta target.
+
+Suppose console_name_show() regressed and returned the same string for
+both targets, and /proc/consoles ended up with only one matching line.
+That could happen if the second registration were rejected without the
+enable write failing. Both iterations would then see NR_CONSOLES equal
+to 1, and the test would pass even though the names are not distinct.
+
+The bug fixed earlier in the series is still caught, because
+/proc/consoles then has two matching lines, so this is only a coverage
+gap. Would it be worth remembering the names already seen and failing
+if a later target reports one of them, for example with an associative
+array checked before the /proc/consoles lookup?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797363782.git.chris%40chrisdown.name
