@@ -1,103 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443588;
-	b=xKbJK511OZ+I1LYqY5c64rzqD8ljl5aoqo/L/iJrsdmxhcuts3O4yBwjsIoD2Z/Mr941
-	 CKZSaRTd2wiQ1DTinPCAmPf7XSArjtRfiIFdxbvdz7mzze7OpKpHBpiZ4k1SNBQUJSsZk
-	 W3wH8BLOIeg1+mf4f+lryFl6uTBj0K+rxozWC43bBjDZBiJUmEkvHpZZHs/S9y1tdmju3
-	 fVStZ8XpOU/epRksFF4GbagT9Yxq5SvT/e39gv2TZaE+tVqTjGhyNT4hmQuInfSRsMMT+
-	 cRq7OmF/I7hDw9atGNaN6WP1tAilPNy2pNkNHB/NqVczffeR6v2FvYnZX2GO8oB0PCQ==
+	t=1797443640;
+	b=ktpbW01xD8M5KP9sE/TU8sY2/bLlAUh7aFl6Ocr8KiPJEdt7DMWlvKfm6H6W4swO48DU
+	 N49EX1tXn0OPKb3TCb99fkYlqPwAsEqV6LJwsBJtdZCPd7ojOtCJNCDQjZj+Eg3PWgoiu
+	 z0W07PTBH4+pQlHKWZrK7e4mKMq276J/phWeSv5Mc20lD7Ycl2EtIYCMVb2gnVUZFbQAw
+	 BqDYRno694C+KjNSDOz/O2AMjeYd3/DYZCCcTsHlWfyRAmGqkNykMvSvtebCelMSQDLsi
+	 4Axh48Nny/+to3nJ42GJ3srZNwQfV/qmc+7rATIleY0fiDbvSgy6WAXUW4jk/IdXpJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443588;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
-	b=NkINDXe9Mo4sHEWj35qy5gIMYKDx5l1T2Fh+n7b1Pze/cxwXp9UfL3PVbR/zdm5otIx/
-	 SZs3ylA1CsYwbUCU3PtrDC94dSucJ2h/rb6YNk1gqoDU6DWjVvE7S4lkObzl6H/5zy2rz
-	 iWAkS2WeB7NkYcJ9OzignJJiAc+4VtD6I1lZhz+0CbSMz+wnZrmLP/ButpmpE4OmCrlRY
-	 54KFA+WSpkOGwnVMJ6ZJST6k5PUixhQyVcVGb+58nUwCiEcMD3C1RsKWH4AqgsZ5PJZRO
-	 MpvRm6wh/roE07DcEZ8OuMkAShjCqBVwidhzNHAnXK2933gDiq1mjpRiK1+Ui3r4ydQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443640;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=d8GdWY0m5hssNyfbMlqaUia66C/tS67JOsdflXz+Blg=;
+	b=n5PgydLKM3KfpDoh2fLB5cDUATzdi0+3SdOXhy2QFJw0GmJGnEIVsDnZpf0eC8RAKhom
+	 mHEOMqsEdw9pDIoeWCwGffYJxnV9SBPhb2X+JgcWIYxLDGm1EFx+oueZjj8ikAY1F6rrH
+	 7rwsAa/Mr2kU2VV3Jmd/OINrgr+N96J5GJ4CQKXBCK2t2F7jtyh/P6ZkRlKP68Gi2l3F8
+	 oxv5RzmF5t7rHTW2h1GjStTcA92qBXC+DBeerY+NOPskPT5IOs+CYo20oXQAZmHV4Hr8J
+	 Fmsdqf9bJZSrxfbX+mYtK8Phq4e+TG6tlp3q5GLw+HmF6ebycnyVme+kCk4Rv+nmhxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyvs346W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z6dl48rv;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 715CD606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5ECF606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5ECF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyvs346W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11221F01562;
-	Wed, 16 Dec 2026 17:53:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443588;
-	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yyvs346W8PgY1+E1BWNBEG/EfmCpspQLWankzUH6aD0gMfSIa/y6hRL6gwsLMPXQm
-	 7AnSumH/vn1lxa3EP4Is70RDMYDCY5sXIqJR3EoV/7zvA0Tg2MPQo41LXuA+otF7Vb
-	 RP9JvoDh4iCElYbBLHzDbc+manxI5dAgQwPtQ8fhkPY5gHSCdmTxfe6Zovja+4379e
-	 VegGQI6cFm91YBqFMaGmhpU6Y5l4J5NGhSfuY7xTr39v4pa7bnrXs+8MIdugWGPaxn
-	 Vgpg1dnPpPQXv7mppbxeAjN5tCl22FHjB0y+ogG82EwqQaUaTM6yX0/a5MtT05haF6
-	 jnMVStErghQKQ==
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 236A6F40068;
-	Wed, 16 Dec 2026 12:53:07 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 12:53:07 -0500
-X-ME-Sender: <xms:A9Aia6i1QMUp7FLHUCddLi_j4izBPWx5IeAUS3tOAOKJmOF0R3-MZA>
-    <xme:A9AiawJfRtBFVNx7Ko6OOQ95LFztPY0kEgvWHG1KoAlNgvCbfxep11oc5Kdjw_wI6
-    Up4qP6eM6JdUF-_4v6HbnDVpw6qBYVwLI5jbWDGlT7cmXQ9vP4wcUY>
-X-ME-Received: <xmr:A9Aia5VJ24j44cuuLR1gGEt_c3rgBs5b8cQUhXRZK1Zd93ODCNnN46t6aCC5RoPImy7fN8Y4saskpiFpq4hWFFm_LRJK-X5H>
-X-ME-Proxy-Cause: dmFkZTGtqT01fjrTfkqc1s82wM26hp8Tw2olYvw8zh2nwKActq4HTynlxR4Ei6mvRB6iNv
-    /BTyXfceZ4TPuXD+xVwN3R2ybSrb7UY4iuRSiF8TNZRxA98jXOmqqK1JB3+J4B68VMeTso
-    QvWmWn0MmrZMmFbwB+TCDwB5vYG68RZQuLV1ORgYlzkrZsxInQbRSOMFS15EPy41lcetWl
-    MscekU4o+Pkd5I+p7G4PGbQuTos0n0gVQocZQA5+GVe/s8ZOYRYKtEziGnxaPpWlhK8xnL
-    1L4HqfK3cc15hMycIgli6x1JYrFdYqb6tctZ3rkmvLVuUgOW3M5XDmaqAfo3Ua0ks0OWg3
-    DPO43idi7tADbarkkoPXH1prKxcOjqCO5BhPKilfwBCkwWZpgs6ykrxMCY+PakFGkbXY7f
-    ZYRinDIHGXwx4uQUz5SBnDsC7f2gHB5XnhjJJp/52ufqEXKSVQAxA2i7WNgcPigycJ1Ffc
-    hylja+7peBlBQ3jSvaQBd0LCUhFr+g+JkswL2kgv2nixQZhxR9IMOkjLC0YZAxWRYzMIJh
-    HNWZybTtYMBq7aVbGEwzTS0RzVEs2cPl1pOlbxaBo7eU/2jNepyM+RbKC25X27egdSrCMh
-    Km9N11mt6mx4GpAgNosTnIV4qNanjIB6Ptk/Ypp20zqvAagGo95v8xVKfobw
-X-ME-Proxy: <xmx:A9Aia60ThFIpv-ORA8_WVPo3BYk59iBr8ZcbSfZkQiV0bE2eqgUAMw>
-    <xmx:A9Aia-QhiTIEqs8zGwFmwHP2iDeUtxngmAyC1vmrEMZwWwgr89xUlQ>
-    <xmx:A9AiazUwwZOwp2z2eLWzjPX923fmA-H87h-URGAboEKXRxG8HY8xCQ>
-    <xmx:A9Aia1OouF1yqWEwd4ui-Nf8Qqb4Ko6vqV7KAdOfYTZQE-KfXBkssg>
-    <xmx:A9Aiay2lwyFjWvowAIhBGrxjsU189rr_p3oTRckALTdFh6mpI6wMr7EL>
-Feedback-ID: i8dbe485b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 12:53:06 -0500 (EST)
-Date: Wed, 16 Dec 2026 09:53:05 -0800
-From: Boqun Feng <boqun@kernel.org>
-To: Gary Guo <gary@garyguo.net>
-Cc: Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>, Will Deacon <will@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Lyude Paul <lyude@redhat.com>,
-	Abdiel Janulgue <abdiel.janulgue@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v6 2/4] rust: sync: atomic: add memcpy
-Message-ID: <ayLQAamnlw863AIj@tardis.local>
-References: <20261113-page-volatile-io-v6-0-5603e527c919@kernel.org>
- <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
- <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
- <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z6dl48rv
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b77be1cc6dso1951046c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:53:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797443639; x=1798048439; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d8GdWY0m5hssNyfbMlqaUia66C/tS67JOsdflXz+Blg=;
+        b=Z6dl48rvAJ0lBKo/f0nWSiR1HZnKnY7zKLoHWFpGC7yj54flVv42VM7K5F/dVqFbaM
+         ZjUctcK4m4/AXh+10HsUxgDtuqy5GmbRe6HjlkJ3nMdFrMjbjqnEB8BhVFD5HNBtntIr
+         xPDl0c/QyXGY9Y2MUsHWsgG2c9rXspFUSzKcqh+FC9gHqfT3iAU4UeU4MQDUL3eD22+e
+         eZjN5KAkVE7eDCK3Pl+FquBp86oAeIBn8lMqc7Gs7NjUtnGyn2PIVVTd7QiAk8nIdFjj
+         dU9fZcdcvnNwRZ3+C74rmoqGx2qLIioWWwnPQ8oRL9cdpWqDf6Wn2pg12TgovmwVE/Ux
+         hXZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797443639; x=1798048439;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d8GdWY0m5hssNyfbMlqaUia66C/tS67JOsdflXz+Blg=;
+        b=LZ0GfHbuEOVaWOBb7dshmJ0Oob2WhGXqeroh2XxQrLp9brY0Q0krx0+oZFbZm4G9By
+         raXZCsowicAwwUMaEmPssKJr60V6CCeTKe+qf7EvoB6zfwGUoK+EY/GHbU+l7HHpMmiy
+         LPeRjKTmMZVa3S262Jh74JFR+1jHhsZIN27lcwDtemcVQewNLhbfUJEXGnRpAaDvwqde
+         NxMFgL2RnNrAMf5hUdp+ZLkZQfhUbZai7MwDZ0zyOtWRPB+IPzrhyILELyAUxnp3PIkr
+         /6S/TJBhIloaWs04YJgnqqRW0Vo2FBe5D4u/275khyBitOdbLjsk399OEYVNvVHR7/Gi
+         PsUA==
+X-Forwarded-Encrypted: i=1; AL+hErGtid2854yuVsTFjLRA/s9BwXxNs4YIfOVK0WHKBB1I/6JIs7TAFqhl4KWoE72125gRLBM+t+se0bi7Ods=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpFZ2uLecp33mp9BRxXSJOO6q5N5hPZOIuRqwqEwNHiDSOiz6H
+	3Bw1nppLBeXhRBU2z1PyqWcm1iUo9HLCAbZUy3xgU1w3rd9kvRZSW3eOoWLs4ohN4noCj6nLMiS
+	zBA==
+X-Received: from dyfi11.prod.google.com ([2002:a05:7300:238b:b0:38a:1dc9:156b])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:2201:b0:38a:4b1b:1b3
+ with SMTP id 5a478bee46e88-38a542fb013mr5353471eec.20.1797443638437; Wed, 16
+ Dec 2026 09:53:58 -0800 (PST)
+Date: Wed, 16 Dec 2026 17:53:56 +0000
+In-Reply-To: <179742626857.3133.14554490153873412559@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,107 +78,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
+Mime-Version: 1.0
+References: <179742626857.3133.14554490153873412559@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261216175356.96733-1-elkin@google.com>
+Subject: Re: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
+From: Elkin Cruz <elkin@google.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>, virtualization@lists.linux.dev, 
+	linux-can@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, llvm@lists.linux.dev, 
+	irogers@google.com, linux-kernel@vger.kernel.org, kuba@kernel.org, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 16, 2026 at 05:40:52PM +0000, Gary Guo wrote:
-> On Mon Dec 14, 2026 at 4:49 PM GMT, Alice Ryhl wrote:
-> > On Fri, Nov 13, 2026 at 2:15 PM Andreas Hindborg <a.hindborg@kernel.org> wrote:
-> >>
-> >> Add a helper to copy `len` bytes from `src` to `dst` using byte-wise atomic
-> >> memory operations. This is the concurrent-safe counterpart of
-> >> `core::ptr::copy_nonoverlapping()` (the equivalent of standard C's
-> >> `memcpy()`). Because of the atomicity at byte level, when the copy races
-> >> with another concurrent atomic access (or when a normal read races with an
-> >> atomic read), or with an external access (from DMA or userspace), the
-> >> behavior of this function is defined: the memory is copied at (at least)
-> >> byte granularity.
-> >>
-> >> The helper is the building block for higher-level copy operations that need
-> >> to remain defined under racing accesses, such as the `SysMem` I/O backend,
-> >> which copies to and from memory that may be shared with hardware or user
-> >> space.
-> >>
-> >> The implementation forwards to the kernel's `memcpy()`, which is
-> >> implemented in a way that byte-wise atomic memory load/store instructions
-> >> are used.
-> >>
-> >> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-> >> ---
-> >>  rust/kernel/sync/atomic.rs | 36 ++++++++++++++++++++++++++++++++++++
-> >>  1 file changed, 36 insertions(+)
-> >>
-> >> diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
-> >> index 6d27898add42..d25627fa6557 100644
-> >> --- a/rust/kernel/sync/atomic.rs
-> >> +++ b/rust/kernel/sync/atomic.rs
-> >> @@ -848,3 +848,39 @@ pub unsafe fn cmpxchg<T: AtomicType, Ordering: ordering::Ordering>(
-> >>      // per LKMM.
-> >>      unsafe { Atomic::from_ptr(ptr) }.cmpxchg(old, new, o)
-> >>  }
-> >> +
-> >> +/// Copy `len` bytes from `src` to `dst` using byte-wise atomic operations.
-> >> +///
-> >> +/// This is the concurrent-safe counterpart of `core::ptr::copy_nonoverlapping()` (the equivalent
-> >> +/// of standard C's `memcpy()`). Because of the atomicity at byte level, when racing with another
-> >> +/// concurrent atomic access (or when a normal read races with an atomic read), or with an external
-> >> +/// access (from DMA or userspace), the behavior of this function is defined: the memory is copied
-> >> +/// at (at least) byte granularity.
-> >> +///
-> >> +/// Implementation note: this is currently implemented by the kernel's `memcpy()`, which is
-> >> +/// implemented in a way such that byte-wise atomic memory load/store instructions are used.
-> >> +///
-> >> +/// # Safety
-> >> +///
-> >> +/// Callers must ensure that:
-> >> +///
-> >> +/// - `src` is valid for atomic reads for `len` bytes for the duration of the call.
-> >> +/// - `dst` is valid for atomic writes for `len` bytes for the duration of the call.
-> >> +/// - The memory regions `src .. src + len` and `dst .. dst + len` do not overlap.
-> >> +#[inline]
-> >> +pub unsafe fn memcpy(src: *const u8, dst: *mut u8, len: usize) {
-> >> +    // SAFETY: By the safety requirements of this function, the following operation will not:
-> >> +    //  - Trap.
-> >> +    //  - Invalidate any reference invariants.
-> >> +    //  - Race with any operation by the Rust AM, as `bindings::memcpy` is a byte-wise atomic
-> >> +    //    operation and all operations by the Rust AM to the involved memory areas use byte-wise
-> >> +    //    atomic semantics.
-> >> +    //  - Copy between overlapping regions, which `memcpy()` does not support.
-> >> +    unsafe {
-> >> +        bindings::memcpy(
-> >> +            dst.cast::<kernel::ffi::c_void>(),
-> >> +            src.cast::<kernel::ffi::c_void>(),
-> >> +            len,
-> >> +        )
-> >> +    };
-> >
-> > It was previously believed that bindings::memcpy is not treated
-> > specially by LLVM, but it looks like that isn't the case (or if it
-> > used to be, I don't think it is anymore). Should we ask Rust about
-> > using the unstable volatile memcpy intrinsic instead?
-> 
-> I used to believe that this doesn't affect Rust, as Clang is involved in
-> lowering `memcpy` into `llvm.memcpy` intrinsics, and Rust just turns
-> `bindings::memcpy` into a `memcpy` itself (where copy_nonoverlapping would
-> generate llvm.memcpy).
-> 
-> However, it turns out that the SimplifyLibCalls pass can also make that
-> transformation, so clang is not the only thing making that transformation.
-> https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/SimplifyLibCalls.cpp
-> 
-> So if we don't have volatile memcpy intrinsic, the best way is to ensure that
-> all platforms have `_memcpy` and we call that instead.
-> 
+On 2026-12-16, netdev-bot+sashiko@kernel.org wrote:
+> - [Medium] This patch stops the crash but leaves the device un-reset on
+>   unbind after a failed resume.
 
-Do you have an example that shows `bindings::memcpy()` would be compiled
-to an intrinsic instead of a call to the our C function? Or there may be
-some discussion about it?
+Good catch Sashiko+Claude.
 
-Regards,
-Boqun
+Sending a v2.
 
-> Best,
-> Gary
+Thanks,
+Elkin
+
+pw-bot: cr
