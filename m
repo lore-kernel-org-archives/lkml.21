@@ -1,45 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456440;
-	b=ai029HMAkBqmrm/92ijLXSgEx0Y3zBgHK4EQsdgYn/MVnna+u8zp1hCWBXbCKdargYAi
-	 RnycnNf0BiD2f7xw1+fZ3mKLoZU3nzgJ5ojUOLoX022X0E8OZ83lz5v6P0XgFLe3gRhwt
-	 BIxOF0VMGzZ0LLZanBiqFCQvL8PmYFbb8wO0/uJ9SVLu8CYDotxnjnOcuag0u5yVZ/b8K
-	 t1ODHAz+LfEriLRcwMRLeLVrWSpYz1GngIzKkE+2mX/T6ntPteblx9C9VogZBYsIIYc2p
-	 f6shg2NybcvK2AWv1lKUNCI9pLCIJ3Nt6tGhOh3OnfzP7bgTrRGcrDKG37iJOWYId+Q==
+	t=1797456495;
+	b=bnS0NXHS9xcIVbVB2EyT6WCWzcKF+bsRn9JC71VHX4+BvXWBG9KMaqlhdmgHqknkp12C
+	 7clmFiKiiW7YejjQM+se8H0Rcv+2RnzE8qGRvztoTzxtSJMtpl2905nHuN5KbcswLz6Rp
+	 T+W2Cn3RY7Ngc4F5LSw2AkEo+vuO8mih9K3wY8z+omXRHfxctenFVpFoDGNAfKomIv7O9
+	 m8/gAispB0+3ghVJD3S/FA6tyDoyjBvBJ9Dspxb2/btSdFPwQKWgo2NKGRg9MztDtlAyl
+	 rvi9aFVzk8iW4O7mmQgQiK1MrPqb/pKnqHknNNabMBc7b5TFXpR3NU4qlhhtXbW9v2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456440;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=TfmkS/hIxCM1AU6GWcnJHlXhLzw/+G1ISH2uE7JC9m4=;
-	b=G1UQh6rIeQY0QNagCsAJfJwjcBFKb0SlItWuZk+slM+fqQaRH1hx3a+ouh6cjssjDZDI
-	 pgzpmpQmEulmyKRZVM5Ie1BZKUaNRul0RmoNsLhWmPv+XpJ/EuwHSwq1XBegfUrQiiVn2
-	 i2sCjT9kY/5KgwjE2uiSuZdlUH9/YjfWHcwsFLRx7SGOKs6Z5pHaO4ZVA9/D+EVxehc1O
-	 dPWGYeC2pQJfHpDxnH4aSAc/7OSiEbWpphO6yZikydxkkYx143WH5sLZtPOunhQWo5QDG
-	 6oXvxjlm2Lq64334o6pQ/Z7a2YT9c+U26MKu6lhFgWlZsmUiAuR6LYOC97wVAzM0CzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456495;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=g5/rU/MVOnubi1im3UQZdnc9yJFCkzQ/Z+hRVwig7kY=;
+	b=MF42ZxIeKyrBW3SWgL0S+s00uLiGcRd+6pkUY4y9nInyfPjyzaiAodJdqwXwwuCvYxVf
+	 IzG88MmSWvQkEtZyIL3AIQcFVXz3hWfKtX9DnmGr9QBXNhWPyJtIYKUj3OQRmOa33HF4u
+	 D85zTaEgs2NzxIiGZwcgDsZYUZd5cL847fimMjM2dNo8DUwoRE5w/u4fuevguzbK7DU+W
+	 m9Ri0OWBtkFelJ/PCAlLfmulAxR00mZwJPMi1Zjn40PfTi19sowkJRUnayWZprjA6alnW
+	 UoitiGxDzsS9udl1xtlHbLmeo0/fT8jyvmCLXKQXUZpKceZRhL78AvoB10o/VaqGVmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dja8Zx5N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PMRY/YQy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6484606A327;
-	Wed, 16 Dec 2026 21:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2BD606A338;
+	Wed, 16 Dec 2026 21:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dja8Zx5N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D171F00936;
-	Wed, 16 Dec 2026 21:27:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMRY/YQy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16F641F01562;
+	Wed, 16 Dec 2026 21:28:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456440;
-	bh=TfmkS/hIxCM1AU6GWcnJHlXhLzw/+G1ISH2uE7JC9m4=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=Dja8Zx5N8fCLH0rd4y00OOSMRVatZwNNooik7sylMVSNJH6RmVHi0DWiQFsEixR8Z
-	 h0UwmCAReT8TzibExRFYZR3pc5/8VgzRysI6N7EzHc/9BqU7t4DI1Bn67HBG6X97c1
-	 YeSua0PTnTJmql7vEgI60Di32yb3lIBNlKybTVgUvY1mKT/5PGMiYgG2JcIE2lXkn8
-	 PyvMvvtvuxQFV5wAmUyzot6icGH/Z7ji/gOYqjWfLLzQ5P7TKU0Se/06eNdOF7yvD5
-	 COGcszTCiosevbweqaZNzDBpKcMjhBVMhfZWDvo4oR46rKBz39r194uzNG9Hk+dgvn
-	 1jOoGjtfYBGTg==
+	s=k20260515; t=1797456494;
+	bh=g5/rU/MVOnubi1im3UQZdnc9yJFCkzQ/Z+hRVwig7kY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=PMRY/YQynp+dyj824ENBF3XRO/MUQCO2ZzMJuvyp5ENi2vbBGupRmBYtakS7Aorjw
+	 rBk3w9ZXqt0A8kZs3h/771tW6YETKG5xxVEKqdEteP80B+bypiecdIaU6rn0X3VJld
+	 x5nJHZJPZMlmnGUqGnX5r98SbN4bA/SP42f0hRwfKVzXhH08pzaRRJIqCod0/8D8Af
+	 AaLfAkgTeTqYMcsUteeiTZf642k+1mOlVPeCXih3yyA5w7vzUS+9ykESTuXjxnzAIy
+	 hHhN3qMcaOfgg4Zr6FUFSE6C5fJSku406+EZtcNe7rNzARde8CLk4GNb5k8aBw2WJ0
+	 9hb661JfQG/2Q==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Gregory Clement <gregory.clement@bootlin.com>, Radu  Rendec
+ <radu@rendec.net>, Alexandre Mergnat <amergnat@baylibre.com>, Fil Dunsky
+ <filipp.dunsky@gmail.com>, Ghennadi Procopciuc
+ <ghennadi.procopciuc@oss.nxp.com>, Alex Elder <elder@riscstar.com>, Mark
+ Brown <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Talel
+ Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>, Johan
+ Hovold <johan@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
+ linux-arch@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Subject: Re: [patch 5/5] Documentation: irq: Document demultiplex interrupt
+ domains
+In-Reply-To: <20261216112035.7c586323@bootlin.com>
+References: <20261211162752.390735087@kernel.org>
+ <20261211163655.960086988@kernel.org>
+ <20261216112035.7c586323@bootlin.com>
+Date: Wed, 16 Dec 2026 22:28:11 +0100
+Message-ID: <87ik0sex04.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,58 +67,23 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 22:27:14 +0100
-Message-Id: <DNMH4MMTL3GP.3I8DRY2DIWP24@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH] rust: device: fix `dead_code` expectation for
- `parent()`
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>,
- <driver-core@lists.linux.dev>, "Michal Wilczynski"
- <m.wilczynski@samsung.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
- <ukleinek@kernel.org>, "Zhi Wang" <zhiw@nvidia.com>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <patches@lists.linux.dev>,
- <stable@vger.kernel.org>
-To: "Miguel Ojeda" <ojeda@kernel.org>
-References: <20261216175714.22857-1-ojeda@kernel.org>
-In-Reply-To: <20261216175714.22857-1-ojeda@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain
 
-On Wed Dec 16, 2026 at 6:57 PM CET, Miguel Ojeda wrote:
-> The alternative is a plain `allow`, but I think Danilo wanted to catch
-> new users of this.
+On Wed, Dec 16 2026 at 11:20, Herve Codina wrote:
+> On Fri, 11 Dec 2026 17:38:36 +0100
+> Thomas Gleixner <tglx@kernel.org> wrote:
+>> +As with any other interrupt domain all resources, which are required to
+>> +publish the interrupt domain must be allocated and initialized before the
+>> +domain is created because the domain is published immediately when the
+>> +irqdomain core code successfully allocated and initialized it.
+>> +
+>> +See :ref:`Documentation/core-api/irq-domain.rst <domain_creation_and_removal_ordering>`
+>
+> Documentation/core-api/irq/irq-domain.rst (missing /irq/) ?
 
-Yeah, there should usually be an explicit generically typed relationship wh=
-en
-bus or class code needs.
+Oops. Did not notice because the link magically works...
 
-For instance, as currently implemented, PWM should use AsBusDevice. But
-eventually PWM should be converted to accept lifetime annotated device reso=
-urce
-types.
+Actually reducing it to plain 'irq_domain.rst' works too.
 
-With this - and when a class exposes its device type separately from its
-registration type (like FWCTL) - we only need to compare the device passed =
-into
-the registration as a lifetime token with the parent of the registered clas=
-s.
 
-So for FWCTL (and other classes) I think we should introduce
-
-	fn is_child_of(&self, parent: &Device) -> bool
-
-instead.
-
-I think PWM can be whitelisted for now, but the subsystem should be convert=
-ed as
-mentioned above.
