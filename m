@@ -1,104 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387701;
-	b=C6UqZznk7ZanF3LBdW5o6215jpVmnPQXY+/amHyh2IOaE8AsVfkS2BsRrrMoKNAtqVmj
-	 bHVq6rC/Y5Uyo+YExQG+tpldT/X5DpsQPZnF1/H6PxqArFTz5nYZKSZUsx/TmRjt0aRvV
-	 wd92YvgOLTEOEEJ3YDrhKA/B0IwTZzPGbwYuouc0WI+3/x/hf9s5k9yrnynPB5Zac36f0
-	 pVIG/ipaP9N0SWV6p8NEF4d6cBbInOpuqP3lwO9mP8n0ZFXrpr7ZXy7vxZdP0ZDoR/jbY
-	 76bPg/piGplIVEGDenN5Qdlvcv+0xJashqJkfIy06i88YcHoiBZ8gl56mlW7EVXckTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JxizwOtwsM568+SNjXdN0s/7bu7TaoWiRDkxuTb5BJ8=;
-	b=alt0Etm5+qyyHj9ArFexnqgWq+qsjdncFWKN+wZ5K1xRJaVxZ7YR2b7wEKx+o3CNANj+
-	 HBiou+fCvdambhdDtevUPP8T6wTC2iq9LNo3yZRF2e+W2isW6zmxEPeXbkOcBXu3BkQl+
-	 nUoFi3047MQrjLwPQ2Gl67bZF5cY2Vto1ZnmBtcnogEdOA90KqyV/3BStLJMku9xWCxjZ
-	 ETteiNHBm0tobIXmwxjzwFj00q8+Bdzk6dHU/iRnc3hnmYoorAF1n3bAphrRDSh/hoYbQ
-	 9z33OeTnc7X3QvGILpC8cjoTzS+XZdibMB8eNWZ7pUhDgM0w8LUT98TOP6NRFC8VS7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkodGaiN;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797387921;
+	b=RYv/P4Zr44Axi4rG0UzSTSD80DB9obM4HOSmzjLzxje+VtaQcq15bj/UkfdhykG1bKfz
+	 +zkFFpWPPSMbHGV3Xjzjthdh5Ebg9m4xONF9GxaRbWnIiPPYyYJVuF5lWK8hIb5qsmO1e
+	 6OzbabswoMauPvY8yhs5lbTTvMwqU62idpxXvjNc03ALYiIW5w31oO1iwgwQbm/OXce2U
+	 fYUJ8JvmZeua6PJ2TwKMdiyIEYZ7Z+G4yVLiuTLwNX8egc73VA2VC9w5ngYtXjiuR/+DC
+	 bC553p82me949EJls4yhUt8FkB/zbTbrpnjYFOiHwc3/cf+5v+wX1Nnhe67gFyHnNJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387921;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1OvaZ2kezxdyyj6pAqVOwSYvh0DfzSMYlANtmT9R4Jo=;
+	b=0EwmTT2b7fjlPL3DegCHF5HPFz42+so4O0Y03K8CRSsoRHQcceMkbS30ACzbDBipj3wF
+	 Zth+ZqSfAyqrNNu5SZnOV6qA3hm2P+buU+Iq5J8CyaEx4c6FOF4uf7ttyzSiFvXX9VF4L
+	 KbCt0c5bTX7plHI9e5NZX6LpKASGoyn+tWHzuG1OIvXKLF9BB7of7NkYYkJS94IrkBTIF
+	 2v/jCxJkK47s4uEJC+33FsAkCeJ8T0/MahfPxVerlCxmnHyEF9owCr+SIrdCuzJxKOjSa
+	 cKXa4jbc973z4uKTqx9W9g2Ko29jzbQrUGBm7EoyB8RdKreuFmBXT5CgRCfnUvaKziQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DXd9z0To;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.26
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012026.outbound.protection.outlook.com [52.101.48.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB29606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB29606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB0F606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:25:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB0F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkodGaiN
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3869f03af6aso1769566eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:21:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797387700; x=1797992500; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JxizwOtwsM568+SNjXdN0s/7bu7TaoWiRDkxuTb5BJ8=;
-        b=wkodGaiN6HD/XP9fzlUCJZB3RJfebKkH3pepntKh+tIudqBNK3184AXQTk1DG3REQy
-         NEfepHwcdafqHDng+T86cYgRMQ32lbS8LWtTyibG9f4oxtNmRZuOsxKpJG3/I7ABky5b
-         bE9q1n4Wu020Z6ZIZNDDfvyTg/Uh+6mSH7wKl2Vqey+qSB2aMKHpEShpx9XsLacC1QfW
-         0Z0Vy5TopuQMUkjsO4LmLQtUpcOQ3AuI0CGRNUUAPM5yxAlDrbjncU4V05WTS2mFIH7d
-         L96rEgz9rgKYU07LJ4qxbmlRTbeC/rpolDalx6bkhyU2rFcXRFzBSiSq64IMzNs0H8ds
-         F9hA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797387700; x=1797992500;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JxizwOtwsM568+SNjXdN0s/7bu7TaoWiRDkxuTb5BJ8=;
-        b=JD6ir4XdQjrALErX9m2aS4/W+qAu1gTD5PZka9rrddsq2lZ8hXMjngHyLOXXTSgbJi
-         JeBtEcFPFJXGKeY7pQkNRBPQwLBkWm4WaJOqYvYSfjE0pLDKJ595t4pAsjtATZXzRIsD
-         EWQD2B2I9/BcR+SkJSj304Sy9p9l2l63rHOo6KYYLYLhaChapcKfQV0T64GrM33ajS5R
-         86AqeBH7JmTiTOUaKi6yTQlGbu9jPWqyyZJdKk9aUmvp7z4FURFikjYwWV9mLawmad5V
-         VNI3ZuOwMhDcic1hQh9dHj8n+F8PSo28sTcSgVDLuMW9CVbLhKxcIcg99rVL4mKlg/MZ
-         J0uA==
-X-Forwarded-Encrypted: i=1; AL+hErFM24XuWp1upX4r8Y1kY59OWrNzks3g650tfetwmiSeoOOYqud9ruihtU1bbd4cpqQ0j2e5T5V212XhEOQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGECGNkQam/tYiUHRUrpP1ph+X09idol2Yv+GJmAqmXkF6H85fL
-	xitTIlZL7o+EwDysMnFTqW/SRZjFuiKRBeEEeiK3qPwIgRDwz+FO5j+a
-X-Gm-Gg: AZFdTZdvZTaI01ZwT3bCG+m/Cw2AO/jmUwlIWnZ9o7aqmkKuwiyd3kuTrcydomyA/hV
-	0iqXUfUBBwoSbB0fCjR4VBLzTFJ5oqCJPI2f9QO6/k2c63Xk/OsomxR5LUfqRu5aEMncghOLCGG
-	XcvL2U1K0bkvzmZLldzhmh+1aXYgK/fS43hhMocc8Ey2iSEmYdCu9fia7eEcPcBdHCEO0zNdZtU
-	AkDnC1WvR/pkgxruFe6HzcihsAgetda4SBBRi9lpie2g00rFRyOCwGYvhwrn/XwHxYw+2KtQIcj
-	pI5yDGjHMxGiyiYP/Pzj7ijNRh0jHOzxIoyF1CEjOGZ3x1AHkEF8YxkfsWAOx/sSmH7ezMYoWyn
-	p2cYfjC2OSFwp5oz459Dxp8HIrJiiItJu8QxPJla43bVV0W++lbx1Bh5ZbFsyB5VZDcVWz52QpT
-	RlSXJsgOdncZcE+cua4ZWuwtvB2zuVGVEcASYU01QbaG2IGvhov8EIY1pBEJdJ9cu99yN14Om++
-	zGECJl3I5YmZuw3DjoCbtKS69XXfY/c6QlcCnCmcCeHiOEk1bNd45dkGwoc0IV2PQOi7dFOQzgu
-	vI0vq0WATaP1bsEXJJNNwqKTIgUQ3ThL5B7T9MNdzhpaOdz1J7v1ozpywFHQzx49wkZg6IlKpcP
-	eiNvLGzjKWYUT1flcxnFF
-X-Received: by 2002:a05:7301:fc18:b0:38a:2582:f241 with SMTP id 5a478bee46e88-38a57889f5emr508349eec.8.1797387699331;
-        Tue, 15 Dec 2026 18:21:39 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm8207911eec.28.2026.12.15.18.21.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 18:21:38 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
-	Steven Price <steven.price@arm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Karunika Choo <karunika.choo@arm.com>,
-	Akash Goel <akash.goel@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH v2] drm/panthor: Let devfreq report the OPP frequency
-Date: Wed, 16 Dec 2026 02:21:25 +0000
-Message-ID: <20261216022125.2109695-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DXd9z0To
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Z8xAUClG+1nlc2X9i2jZ0670hN35ojXjE5VmvdJLlbmd6AEzyyq9WIbx+xMTckfoz63fD2inG40mGfPDZzxDIb1+hNBu1ErhE8wE/Z15MP0y0Dw5gxMsYDngiH9eAU9i8WzhlCtL+fgjd6JezgOWrfa47a68yaVRDCWfaNj4oKM9L3q+ABpRQa45mnJIBh11G8yFN1ysV6oazzOlREHVyvywPCeCi+fgeunNwmbyrB1CWsTKFbhHTuMBowec/AtkHu+HuWvtaGIiKLves83kgS2EIFGDiOlNBSYqgCV0a9evBg9ykqZ0vnCRoIPnre5ts79uPAXQ3eyWqUUBDDdapQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1OvaZ2kezxdyyj6pAqVOwSYvh0DfzSMYlANtmT9R4Jo=;
+ b=df+tJzdoVUfrhIZuhOCKey6JUjgY0WIdyIzldeWRLlTSKlCHiwWtFB3zvH5hdLzX1d79UxOpyNYtr2fHGbCPfWY+j6q8Xz2+3y3O4Uy6G90OD5/BKVX/ndPYVF9bw+ffiYq6cKfSiUEAM09Gfc1jub6aPRBSZSSRPoXESpj/GtRyiQnwe5Fb64EDxHEWpIpPF2et/IW1Is4aICmLaer+LHJOoFNzP7Bxo3zvPE9+8WODQlaSin/TI8nQkuoWcWlShOLpdoOGYt/26+N2WiGnzDK98oX6zgZCjUe/a0V5MZclizNNyee/VLyNC9L9PCfD6PzsBiuEMsjr8ov1S+tW6w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1OvaZ2kezxdyyj6pAqVOwSYvh0DfzSMYlANtmT9R4Jo=;
+ b=DXd9z0TobtqYm9JS9KWjdVH/rQ4caWAC31Et/+Z5U1+aQUcQEQpN0aH/e7NXk0HVO657dkrhCKIZD4zAlRK0iJVGj2eNVtE7AFmR+WGhZbH8jAOjd+k0r37HBmsEQlSwjduseCJMFi+ySLI2xDl7Dep+0t3MYJaVmeFA07jYRPdzOtM7afc2q4o6cdf5H3zsUmlaLY0+cvz5pP5rPrp3adhP9fKEyx75O0ZYe5wwvfkKP2x1mo4Y9SRnG6tzHjbcER8pkZbWZFvN/rbS/59HnHDMjppF57yry7L/N2KxzgbkQHNCq/OvleQz8tAUbXuPl1W9I1J48M6o1h+FRwRhzQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by DS0PR12MB8069.namprd12.prod.outlook.com (2603:10b6:8:f0::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.9; Wed, 16 Dec 2026 02:25:14 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 02:25:13 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 11:25:10 +0900
+Message-Id: <DNLSU794ZD3Z.1WY1IRYQ0C0EW@nvidia.com>
+Subject: Re: [PATCH] gpu: nova-core: gsp: add missing parameters to GSP_INIT
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Eliot Courtney" <ecourtney@nvidia.com>
+Cc: "Zhi Wang" <zhiw@nvidia.com>, <dakr@kernel.org>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+ <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+ <tmgross@umich.edu>, <jhubbard@nvidia.com>, <apopple@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>
+References: <20261214192853.2694035-1-zhiw@nvidia.com>
+ <DNL3PXQUYVS7.1UDKB8JG3ELXQ@nvidia.com>
+In-Reply-To: <DNL3PXQUYVS7.1UDKB8JG3ELXQ@nvidia.com>
+X-ClientProxiedBy: TYWPR01CA0037.jpnprd01.prod.outlook.com
+ (2603:1096:400:17f::6) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,125 +101,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS0PR12MB8069:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6a82052c-fad5-465d-0e33-08df5b1bd0cb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|23010399003|366016|1800799024|376014|7416014|56012099006|11063799006|4143699003|6133799003|3023799007|22082099003|18002099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	kYB5CZpyqpA+CIzydgXZH8nw7NC2VwKK3y3KcrmNxVmQQj19EKRVXWuAzVi1rC+jTNq+MoJnmIQUY0idMeGJ5jV7lIhU3Dmm/yvHTjXHLro9RobIqZGMRvYLM1byKmDfbZ0J0ssb1mzw2i1ZFc+TCjRXPnJlvOJXlCxaWn/gHtKzC41SOvbXKeS5j91Zx0n0NR0ILXrvUjy74nYCzZYzb1c/BNmlWOd8GzFWAhQgzzrd81U6x8+kC+zw3ozgvCczVLAi17Gucll30dyqCMvIJRXl1lOuAQflJUoINiKGTMDAGfZcB4hCNvUGSwlwGzLj+CC/2+9gn43QsxYDK/6I+u4FrXUWRDVhk4fcsqW3mWHt+t1qiXZuInVk1XRxx6El0F9lNSlRRDvXcbKPjthTjGBkVubKD0uz5yP6vZoB/hy1drFpTl0v/VrDvp4bM/rRJEuAkmonWcVRMWWJcfNjPFpEq4eMmjV0hfmkoXcBPv1XGT83pDPLtysXbG4P8HpCMhQCzwrxs2W5eLb8CUEDFU2fhXAIb8CJsoFuyhgyKxzhbxZGT39916JhS/w6YV7djMBk19AkKg4XkH40d5HUVXEz3aqvYiGsdH/gvyic5t/Ko3IC4P13rGymI57wa5cxfhVwYoTPcxaCOdLSt0YTqsUVwV3kwug3FCUB56uP9zM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(366016)(1800799024)(376014)(7416014)(56012099006)(11063799006)(4143699003)(6133799003)(3023799007)(22082099003)(18002099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TEh3bStxUVM5ZmNJR21yZklwTEZNVnIrcGxDckdURTk5VkRhL2RPK3lEL1lN?=
+ =?utf-8?B?Ny9nMllHek9KLzQwKzZ2UlVFSVViZVhXSjlnOEk5QzUvMFJXT2FLMmRMenF2?=
+ =?utf-8?B?NnF1YnVnT3QwelYrRyt1dThtdFpiRmp1QTFxdDVsc2ZvQStsT1A5SENORWty?=
+ =?utf-8?B?TGtDR3V4MVozangyZEp5T09mQi9LaCt3L2YrdTFISjk4Q3ZYTTBaUW51UHFN?=
+ =?utf-8?B?RzVwb1VCbmUxajU5R2lwZlNnclIvNzRkTVdxcnRIdjc3d2RrU1AzUFpRY2p0?=
+ =?utf-8?B?eHZ5K2RjR1hSMEp2bGM1anVLVXhMaFJvWTJ2N2Z1aXJGa01nc3pJdXIrSUxx?=
+ =?utf-8?B?UThpSlF1blI4c0FMODg1cmhKQ2Z3RWdwY0JlMVgvRjB0b005VGFpdEszM0tI?=
+ =?utf-8?B?cE51QlM3MmhOSUpLcEhwOXlUZEhCOUs2TTFGNEZJemRhNmxVeG9Ucmd5RDBF?=
+ =?utf-8?B?V2JHMnVtVWRUSDhjM1dIY1RwUmtGTUpLUjg3d2w2UVlJcVFGVzR1b2QrWjg0?=
+ =?utf-8?B?UFQ4QlUxSmpJckY0clh0SUhQcnlnMjZWa2xYRkVGOU16cFNoWVF4NHZxRTY0?=
+ =?utf-8?B?K0lOQWtTbDkveWc5VlhMaDh5ejdDN0RIMFdmNjY2N1NHbUlueVFXSDNIbGc2?=
+ =?utf-8?B?b0hMaWRSaGhsWWFqSHB3SDJ0azdiem1IMkxmNFNBTVRweTIzVDBwMEI3eTlT?=
+ =?utf-8?B?VEhpQ09qbzRGTGUzZHpZRmx4VG94NDNOVzJsVmRvc1daYVdnbDZBZEt1blNB?=
+ =?utf-8?B?RUYvZUZyRHB1enF2QVJvazQ4UlowYlFqSnI2KzZzOVNkRWFmQ1BMNlBIalRV?=
+ =?utf-8?B?WWkxYk0wbmh2Qyt1ZUxtczFOVXk1L3cyejZnT3ZRMTRYN0dtVG4vZEFhdExa?=
+ =?utf-8?B?bm84emZUMjAxbTdPTFNCVllKSWlpbUdSY2xmdlBLa2w4ZWovbnNSZS9iRUtC?=
+ =?utf-8?B?SEhGSHFWQUgrU1F0ZG56ZUpvUHhOQmJYMjFUWlRYUlNNc21ORGtHaTEwVFJJ?=
+ =?utf-8?B?YVlFRzBSN0pjZjZzSWhJSGRTL1RZL25QMnkrcU1qVlBCWm1WMExhdy9KSjNu?=
+ =?utf-8?B?UE1ScTFyU3FtTG00Z1FsLzVMUWszbHVtYjZlWkxDcEpwNFNpeVhTallLWldu?=
+ =?utf-8?B?SzZXYnBFVU00OUFLZXVsUTdDZ2h4WmgxU25nb3dWSC9DalhiZzkySTdneHNC?=
+ =?utf-8?B?VFFESjBHdHZpSlJtQmkza0IyR0lmWTZ3TURJMTJkamFQR3UydjlHbXo0emZo?=
+ =?utf-8?B?YzF3Ui9LUGJlbVRDTlB5ZWxpZm43V212L0MrWWJBVy9NbklMNGZqZUtwU3hm?=
+ =?utf-8?B?VUVDV1FmeDFzOFpGbElGV2NlaGM0T0VxTStjSWpNcFUxbUtoTW9yeUF4Rncv?=
+ =?utf-8?B?UTJuTFdMWEdyeHhUNWlnc2d1NCt4YnptcmhXVXU0YzRoNHJxYTdlQlZXUkZj?=
+ =?utf-8?B?VHh3YXA2RVJzTzQvQjlyYUtmVlhHazF2SlpOdHNWek1BejVIa3lwVmx6dk04?=
+ =?utf-8?B?YmJDUkc0ZCtUT29DNStrcXRXMDIwcUxsN0dudXAzWVpjL0l5ZFZGcUdLS0g1?=
+ =?utf-8?B?U2trMFV4WTlLUGhFMDc4WGd5THJGMU5YcWcvQlhsS25jcElBMzdGVGNxUm1U?=
+ =?utf-8?B?UzZxKytqeWsxVkVFVEdtdklsUzBvSmZKQUlUZVpoaTdraEVZMXpScXdlYU1p?=
+ =?utf-8?B?ZGFsRGNYVkp6MDNCMkhxSXhlMWJlb00wcVowU1RvUnNzUmFvZ0RxWHhjNmJr?=
+ =?utf-8?B?MDlZYlE2RzB4RS9JdE8wODd4cmczaGNza2FtbjNyRit3UTVlZm93MjVzelJl?=
+ =?utf-8?B?VVUwQTRFQ3hXaTQ2aFZaQ2xUek9zZHlGNWkvcW5aZkF4U09RQWgwNzlBYTQ4?=
+ =?utf-8?B?cnl2M1lWYVRQTC90NnRZTVBvWFFnZFhnZDkvT3ByTlJLSVZYVksxaC9XQ2x5?=
+ =?utf-8?B?dkpQUFlFSFVOMVJrQmZOTUJEVlBCOUFxdWNLa0Zwd3hhLzUxdUlydkwxQTAx?=
+ =?utf-8?B?NmNBOXJJQThXTG5ocmw0U3RNZlR0TXVLWVlzZGlyNHhkYzNTaXZEcFFKOHZ3?=
+ =?utf-8?B?UEtHdVAxZTBXZUNtWmJySGUwMHlrYkNoakRZQXJFZ3lsVThkY0RWR20vK2pr?=
+ =?utf-8?B?VUlmUkt3UmpKbmx6UFV0Z1FVSXhGays4UFdyMlM5U0N0bkRxMHJKSkZDZmU5?=
+ =?utf-8?B?K1lXaU43dTFzSHZZL2lYMTZvR2xLczdqUlhqN3RIeFNzbzc5L3JJQytvU00v?=
+ =?utf-8?B?TElqemI3dUNLdWM5MTNTZnlPQkprNlZlZG9wR3d0UEZvejBVcEwrTE9ydDZt?=
+ =?utf-8?B?Q3o2a1VOaVRtOC9vTUdIV0dkcHVZSHZtK25iRnFMYm5YcnM4VUJWcUpMSzEv?=
+ =?utf-8?Q?DOadeqySTAeJOHaJFOoAeIE9HrCxKxgnsR9D5pN+TxVsN?=
+X-MS-Exchange-AntiSpam-MessageData-1: FKoujRlcbTUZyQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a82052c-fad5-465d-0e33-08df5b1bd0cb
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 02:25:13.7626
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Tt4aHe16Kwv9h192yFztzU4r/+UBAdT+ieWilJ3GmUX1Vn4Y/ZxpbvxK0anu1obIns5xGO6lPL0YpWS7TDp7Ug==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8069
 
-Since commit 3dd4844ba04b ("drm/panthor: call into devfreq for current
-frequency"), panthor_devfreq_get_cur_freq() reports clk_get_rate() to
-devfreq. Before it, panthor had no get_cur_freq() and devfreq kept the
-OPP frequency it had set. The clock does not always run at the OPP's
-exact rate: on RK3588 six of the eight GPU OPPs miss it (400, 600, 700,
-800, 900 and 1000 MHz run at 396, 594, 594, 786.43, 850 and 850 MHz).
+On Tue Dec 15, 2026 at 3:44 PM JST, Eliot Courtney wrote:
+> On Tue Dec 15, 2026 at 4:28 AM JST, Zhi Wang wrote:
+>> The r000 GSP_INIT request omits several parameters previously sent
+>> in the r570 system information RPC.
+>>
+>> GSP-RM uses the host physical addresses of the GPU apertures to
+>> identify CPU-only mappings in memory lists. BAR0 and BAR1 matches
+>> are marked as register and framebuffer mappings, respectively.
+>> If the BAR2 address is missing, GSP-RM falls back to BAR0 + 0x700000
+>> (PRAMIN) for the instance-memory physical base.
+>>
+>> GSP-RM uses MAX_USER_VA when sign-extending non-replayable MMU fault
+>> addresses and fault addresses read from registers.
+>>
+>> Restore these five parameters in GSP_INIT to match OpenRM.
+>>
+>> Tested on TU102 (TITAN RTX) and GB206 (GeForce RTX 5060 Ti).
+>>
+>> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+>> ---
+>>  drivers/gpu/nova-core/driver.rs          |  8 ++++++++
+>>  drivers/gpu/nova-core/gsp/fw/commands.rs | 16 ++++++++++++++++
+>>  2 files changed, 24 insertions(+)
+>>
+>> diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/dri=
+ver.rs
+>> index 6b99e88e2090..8afe4e4fede6 100644
+>> --- a/drivers/gpu/nova-core/driver.rs
+>> +++ b/drivers/gpu/nova-core/driver.rs
+>> @@ -82,6 +82,14 @@ pub(crate) fn bar1_resource_index(pdev: &pci::Device<=
+Bound>) -> Result<u32> {
+>>      }
+>>  }
+>> =20
+>> +/// Returns the Linux PCI resource index that holds BAR2 for an NVIDIA =
+GPU.
+>> +///
+>> +/// Assumes the native GPU layout with 64-bit BAR1 and BAR2, so BAR2 fo=
+llows the two PCI
+>> +/// resource slots occupied by BAR1. A vGPU guest can expose 32-bit BAR=
+s.
+>> +pub(crate) fn bar2_resource_index(pdev: &pci::Device<Bound>) -> Result<=
+u32> {
+>> +    Ok(bar1_resource_index(pdev)? + 2)
+>> +}
+>
+> This overlaps with [1].
+>
+> [1]: https://lore.kernel.org/r/20261214-b4-r000-preqs-v1-1-0083b9985784@n=
+vidia.com
 
-Each time the GPU is runtime-resumed, devfreq_monitor_resume() takes
-that rate as previous_freq. The next devfreq_update_status() can't find
-it in the frequency table, so the transition and the time spent since
-are lost from trans_stat, and the log fills with
-
-  devfreq fb000000.gpu: Couldn't update frequency transition information.
-
-(237 times in one desktop boot).
-
-Drop get_cur_freq() again. Without it, devfreq reports previous_freq,
-the OPP frequency it last set, in sysfs cur_freq and its statistics.
-panthor_devfreq_get_freq() now reads the core clock itself, so fdinfo's
-drm-curfreq keeps showing the rate the GPU runs at, also when something
-other than panthor changes it, which is what the commit above was for.
-
-Fixes: 3dd4844ba04b ("drm/panthor: call into devfreq for current frequency")
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
-
-v2:
-- Drop get_cur_freq() and let devfreq report its previous_freq, instead
-  of caching the OPP frequency in panthor (Sashiko's review of v1:
-  devfreq already keeps it). No new field; 23 lines out, one in.
-  https://lore.kernel.org/all/sashiko-outbox-270099@kernel.org/
-- Subject was "Report the OPP frequency to devfreq".
-- v1: https://lore.kernel.org/all/20261215065505.2002257-1-weihong.guan@gmail.com/
-
-Based on drm-misc-next 49f94d85d7, where it is build-tested only. On
-7.4-rc6, which is what ran on hardware, panthor_devfreq_get_freq() has
-no devfreq-disabled branch, so there it keeps returning 0 without
-devfreq and reads the clock otherwise; the rest is the same.
-
-Tested on an RK3588 laptop (YourLand CodeBook), 7.4-rc6 plus its board
-patches and this one, simple_ondemand and the userspace governor:
-
-  "Couldn't update frequency transition information"  0
-      (boot, glmark2, idle, pinning; 237 in one desktop boot without)
-  sysfs cur_freq under glmark2               1000000000
-  fdinfo drm-curfreq under glmark2           850000000 Hz
-  trans_stat                                 8 transitions across load
-                                             and idle (runtime suspend
-                                             and resume between)
-  each of the 8 OPPs pinned                  cur_freq = the OPP
-
-Not run: the devfreq_disabled path; there is no devfreq device then, and
-drm-curfreq reads the clock as before.
-
-Left alone on purpose: get_dev_status() still gives the clock rate to
-the governor and to devfreq_cooling, whose power lookups want an exact
-OPP (get_perf_idx(), get_voltage()); with the power allocator they miss
-at the six OPPs above. That is the same before and after this patch and
-would be a follow-up. The 900 MHz and 1 GHz OPPs running at 850 MHz is
-a separate clock question; drm-curfreq keeps showing it.
-
-Build-tested: drm-misc-next on x86_64 (COMPILE_TEST, panthor =m, W=1,
-no warnings); arm64 on 7.4-rc6.
-
-Claude Code (Claude Opus 5.5) helped me find the bug, wrote the code
-change (the removal Sashiko suggested) and drafted the text, and ran the
-tests with me; I checked the code against the devfreq core and the
-measurements on the board.
-
- drivers/gpu/drm/panthor/panthor_devfreq.c | 24 +----------------------
- 1 file changed, 1 insertion(+), 23 deletions(-)
-
-diff --git a/drivers/gpu/drm/panthor/panthor_devfreq.c b/drivers/gpu/drm/panthor/panthor_devfreq.c
-index 8b215e24b0..9a8e399ee3 100644
---- a/drivers/gpu/drm/panthor/panthor_devfreq.c
-+++ b/drivers/gpu/drm/panthor/panthor_devfreq.c
-@@ -114,21 +114,11 @@ static int panthor_devfreq_get_dev_status(struct device *dev,
- 	return 0;
- }
- 
--static int panthor_devfreq_get_cur_freq(struct device *dev, unsigned long *freq)
--{
--	struct panthor_device *ptdev = dev_get_drvdata(dev);
--
--	*freq = clk_get_rate(ptdev->clks.core);
--
--	return 0;
--}
--
- static struct devfreq_dev_profile panthor_devfreq_profile = {
- 	.timer = DEVFREQ_TIMER_DELAYED,
- 	.polling_ms = 50, /* ~3 frames */
- 	.target = panthor_devfreq_target,
- 	.get_dev_status = panthor_devfreq_get_dev_status,
--	.get_cur_freq = panthor_devfreq_get_cur_freq,
- };
- 
- int panthor_devfreq_init(struct panthor_device *ptdev)
-@@ -323,17 +313,5 @@ void panthor_devfreq_record_idle(struct panthor_device *ptdev)
- 
- unsigned long panthor_devfreq_get_freq(struct panthor_device *ptdev)
- {
--	struct panthor_devfreq *pdevfreq = ptdev->devfreq;
--	unsigned long freq = 0;
--	int ret;
--
--	if (!pdevfreq->devfreq)
--		ret = panthor_devfreq_get_cur_freq(ptdev->base.dev, &freq);
--	else
--		ret = pdevfreq->devfreq->profile->get_cur_freq(ptdev->base.dev, &freq);
--
--	if (ret)
--		return 0;
--
--	return freq;
-+	return clk_get_rate(ptdev->clks.core);
- }
--- 
-2.47.3
-
+Yup and it doubles-down on the poor pattern introduced by
+`bar1_resource_index`. Actually after noticing that we can get rid of
+this function and its horrendous slop doccomment, I am now very eager to
+merge Eliot's patch quickly. :)
