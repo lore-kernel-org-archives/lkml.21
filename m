@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797460004;
-	b=q3x7CDO12MbKf/xpnxYvWTzrYDRjk6i8YgDKu21la5zSDLs8DFJV7eaOz1y++TGQ8GY2
-	 m8gneBCftavT5Ue5h8Sg1vr0VT/gj8PjCFf4fHMzHto21F+U211ZWyKBv9VQZRexWUN1W
-	 HVYcO4DLhQw8Ov/XvOfn64n3G3q3sfoCgOTyA8NZHAdx+MSVcJULJ+3OWtr19Lma/5TWf
-	 iypB8Qd1s0HhMfjBBmc10ZegSVvXqlJqi/3yaImVY4pLfNPjweK18tBp0DMlYec/EOugg
-	 V+RRPNyIcCQW+SeKBcAQnkgWsvw8emfz57LEEjkhAcJg+g0CVjkiAWY+VRCmIdDpwuQ==
+	b=Zz0ZCDDEw1coS/YzivH5/ef5VgMhwJga5Dw0OqlkXqgbRWUAa9FZuwTmvwVr6tx2lkmR
+	 yMbr+mQyl/Oq0pS2XFx1lDzLFuRz15nZrv+GbDNsPNwhATgiM6wB3Nd0xqdGBIdqaZQRe
+	 a4gIPsdSb8tqHL5J/U+Y1Zk04IdB3ASUv691BB9c5hiZsOXwqraHLY+HuFiJLsBT0Sm8t
+	 ++CsV+026OClazYNCnHIwbz75govOy60wclNYDRvwhPT/4XI3gFLYbIdQ3cdVQFzcgLJE
+	 LyAPv6H7NUgf+VsPZt/NNx4E2vP9YayQtxKMFQGYFWVY00CHm9bN0Wos1xgIKFw/aIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797460004;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Y96WI5+oWIOyC6XvV76DqW66FSPQZ1OCvxvPZAjfqqQ=;
-	b=FMHIUK8JcCAOyHQdhyWkzaULDwRoj78zlCm9CBV1o50z6kU6YD++Wz5mtq4QG8Qs+cYV
-	 EOdGjzXuDE3krZHlieI3T6aGe1tBhd0uEFNkmTXdWbYjH9qjqjKnKPMY1M3fnxA7Jyi16
-	 hUm4XMXXZQN0wKRcqJFaj30XhGmDe/6H45VrzxCQGBIIgaKqJxvbobDV/5BU8cVXOywHS
-	 G62C2EvkEVA4R2GQt0YkcUMBs4fAk6QdsSfb6asH8jyVaNndI42HyBT4TRfs5bkgZe+Ok
-	 h4svoXzF9Ah5/b/U4JVW2OASZLHQlicu07aXV+0NOp2Z5N94ohli2Ax/VLVIde257ZQ==
+	bh=I6w9LOlSX054h1fls3ZHUy75lpMvavTwYEhuIyWkpN0=;
+	b=PdpbvnxRIp0FcOoPAIw59PMwM9idcFaML9wrea/BYnFPyQWsevzrZLw6JS/HITOkR2q8
+	 Zuz5hEyXC89NkBy6eu9UHFhrJiQIvNcaVxLk7mKFiPdm6WOHHSXakh90tp86Ye/bU4wZ9
+	 YePT4Un1S6nNUCP5Cs9tw84K8m7ph1nPtQp+h/s6zpfxCZQ+ulXMtuWpOC2vd150KEOEy
+	 7BQ2qswSWwiM54e11nqO5OMHZJ6RSosKFIPvc7pEcZ95aoNaMHV07Hp7EUtQ26YAJEbcw
+	 ovmUca3yT76vHAeOmdlrAAdLLyadCVbdGtjB3ZYcD7qqKIt+kWujFIoADJSWNcqcMXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rKlcxqXa;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=KMtyawyW;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0D460A260C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A9860A2611
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B0D460A260C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A9860A2611
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rKlcxqXa
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=KMtyawyW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797459995;
-	bh=Y96WI5+oWIOyC6XvV76DqW66FSPQZ1OCvxvPZAjfqqQ=;
+	s=smtpout1; t=1797459996;
+	bh=I6w9LOlSX054h1fls3ZHUy75lpMvavTwYEhuIyWkpN0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=rKlcxqXa3HbrpzUet65GZhwryl24n3ah3Zc75nN+xkj2DmDv5wJwU1Er6FyizXeW4
-	 jphKB3h9YxWdi9oZigSi/TKg8+JGffmeoGJhi9rDAXafUzmxU13HlgDUb1XFaqoDSh
-	 jk8jNL2Ut0mcGWZTUOxlwCg2XnUSqwGikgAIDJRL+9K6bGuQbEM4xOUUQpMZSFcVZ+
-	 IhT/Ay6qD68kEc/3GEIuD4bF136DU9kipajVjqL2iFMkbAy+3xV24/Jm6k6lcpYWPC
-	 P0uHoM4yEueU/9U+pDKNeOUsuw+1PGT5ImPfvbrkYfAVpcLBGOAdoTnYyaDxkE8Fu6
-	 7asnTd2Sj7n4w==
+	b=KMtyawyWq2RUbnnyfx3VxudVSret67aeb+Kou5KBJQJNsGZZU2vyUxc7AA/Ym1XTI
+	 mk9UqKHbcDyi8pIjv2qXSVaIVi6zt4Xet6OM91MxFxuIdZ+y/midE666vwT3tiq0Ka
+	 xWBOvv7QsL+QuuDfZWtH5Z6gRrTGjiBLsfJckDHSYd+ZezcuD7auZrThXcwzPXghYc
+	 5fnj3oETpW4h8r9LljgmF0PbqKNFwfLF7Q9sS5kMwOsMZe9929OIQIzx9yosOmxztw
+	 89HmUy3MeTW+qHPFwabhMnOyhlWS3hURH34V12nBqOIDLq4O8mqYxcZ/stnaBp+XCY
+	 CL2vviToaHxTg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6M67YkzhMP;
-	Wed, 16 Dec 2026 17:26:35 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6N1RR8zhMS;
+	Wed, 16 Dec 2026 17:26:36 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 34/58] cgroup/cpuset: Add the helpers of a deadline check at CPU offline
-Date: Wed, 16 Dec 2026 17:26:14 -0500
-Message-ID: <20261216222630.904622-20-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 37/58] cgroup/cpuset: Refuse to take a deadline task out of its root domain
+Date: Wed, 16 Dec 2026 17:26:17 -0500
+Message-ID: <20261216222630.904622-23-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-269024@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <e01a2684ca3056f83da57cbcf48c72f880e5aec8.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269024@kernel.org>
+In-Reply-To: <sashiko-outbox-269038@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <21b9ada1929da80dfb07bd786b40e66c215ca973.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269038@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,99 +71,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can partition_populated_offline() cause unbounded hard-IRQ-off latency
-> when called from cpuset_cpus_allowed_without()?
+> Should dl_tasks_keep_cpus() intersect new_cpus
+> with task_cpu_possible_mask(task) before calling
+> dl_task_keeps_root_domain()?
 
-The reply to this question on v15 still holds. The walk visits the
-cpusets under one partition root, and skips the valid partitions below
-it. It runs only at a CPU offline, with admission control on, for a
-deadline task that loses the last CPU of its mask. When the partition
-loses its last CPU, partition_child_lost() returns before its own walk,
-so the walk runs once. The next version keeps it.
+The reply to this question on v15 still holds: a write can pass the
+check and still take a 32-bit task out of its root domain. The cover
+letter lists it under Known limits. The converse that the review names
+holds too, by reading, for a task of the top cpuset: the check can
+refuse with EBUSY a write that keeps the task in its root domain. The
+next version will state it in the cover letter, next to that limit.
 
-> Does cpuset_cpus_allowed_without() mispredict top_cpuset tasks by
-> computing pmask from top_cpuset.effective_cpus and returning true?
+> For tasks in top_cpuset, can passing an active-only new_cpus
+> mask to dl_task_keeps_root_domain() miss offline CPUs that
+> cpuset_update_tasks_cpumask() includes?
 
-Yes, by reading. The reply to this question on v15 was wrong. It said
-that such a task loses every CPU of its mask only with the last CPU of
-its root domain. The case in the review shows otherwise: the task got
-its affinity while its root domain held only that CPU, and the root
-domain grew later. cpuset does not change the mask of a task of the top
-cpuset. select_fallback_rq() then widens it to top_cpuset.cpus_allowed,
-and keeps the task in its root domain. The check predicts the effective
-CPUs of the top cpuset instead, and refuses an offline that moves no
-deadline task.
+The reply to this question on v15 still holds. The cover letter lists
+it under Known limits: a partition change that takes CPUs from the top
+cpuset can leave a task of the top cpuset in the new partition. This
+needs an offline CPU in the user affinity of the task.
 
-In the next version, cpuset_cpus_allowed_without() will return false for
-a task of the top cpuset, with the mask that select_fallback_rq() gives
-it.
+> Can dl_task_keeps_root_domain() skip PI-boosted departed deadline
+> tasks here?
 
-> When partition_populated_offline(from) returns false for a valid
-> partition root losing its last active CPU, should this loop break with
-> an empty pmask instead of climbing to parent_cs(from)?
+Yes, for the first paragraph. This is the same question as on the
+previous patch. The next version will test p->dl.dl_bw in
+dl_task_keeps_root_domain(), in place of the policy.
 
-The reply to this question on v15 still holds. cpuset has the same gap
-in partition_is_populated(). The outcome is a needless refusal of the
-offline. The cover letter lists it under Known limits.
+The second paragraph is real too. A boost takes no cpuset_mutex, so it
+can start after the check. At the check, no root domain counts a
+departed task that is not boosted, so the check accepts any mask. A
+later boost brings it back into the class. Its next wakeup or migration
+then moves its bandwidth to the root domain it runs in, with no test for
+room. That lasts until the deboost, then until the 0-lag time. The next
+version will state it in the message of this patch.
 
-> Can the second is_in_v2_mode() check and the unmarked read of
-> top_cpuset.cpus_allowed race with cpuset_bind()?
+> Can dl_tasks_keep_root_domain() avoid the extra subtree walk and
+> css_task_iter pass on single-root-domain v2 hosts and unpopulated
+> subtrees?
 
-The reply to this question on v15 still holds. cpuset_bind() runs only
-when cpuset moves to another hierarchy, and cpuset has no child cpuset
-then. KCSAN can report the plain reads. The next version keeps it.
+On cgroup v2 without isolcpus=domain, the check cannot fail, as the
+review says. But the walk skips a cpuset whose mask stays the same, with
+the cpusets below it. So it walks the tasks only of the cpusets whose
+mask changes. update_cpumasks_hier() visits those same cpusets and sets
+the mask of each of their tasks. The check has the cost of the write
+itself. The next version keeps it.
 
-> Does dl_task_in_cpuset() miss departing, dead, and PI-boosted
-> former-deadline tasks whose bandwidth is still charged across root
-> domain rebuilds?
+> Can this loop do O(N * D) cpumask recomputation inside an unbroken
+> rcu_read_lock() critical section?
 
-Yes for a boosted task. A task that left the class keeps its bandwidth
-until its 0-lag time. A boost brings it back into the class with another
-policy. dl_task_in_cpuset() then skips it, and the offline can move it
-to a root domain that did not admit it. The next version will test
-dl_task(), not the policy, in dl_task_in_cpuset().
+Yes. The v16 walk did not skip an invalid partition root whose mask
+stays the same. Below it, each cpuset computed its mask again from
+@cs, and the walk stayed in one rcu_read_lock() section. The owner of
+a delegated subtree can build a chain of such roots. A write then
+costs the square of the depth of that chain.
 
-For a departed or dead task, the task does not run in the class. The
-rebuild counts its bandwidth in the root domain of its recorded CPU,
-with no test for room, until its 0-lag time. The message of patch 12
-states this outcome for a cpuset write. An offline that makes a
-partition invalid reaches it too. The next version will state it in the
-message of "sched/deadline: Keep departing bandwidth across a root
-domain rebuild".
+The next version will give each cpuset a trial mask, dl_trial_cpus,
+computed from the trial mask of its parent. The walk will skip every
+cpuset whose mask stays the same, invalid partition roots included, with
+the cpusets below it. A write will then cost one step per cpuset whose
+mask changes. The walk drops rcu_read_lock() at each of these cpusets,
+to walk its tasks.
 
-> Does cpuset_offline_moves_dl() miss invalid local partitions that
-> cpuset_hotplug_update_tasks() will transition back to valid during CPU
-> offline?
+> Can calling dl_tasks_keep_root_domain() before
+> partition_cpus_change() spuriously reject a valid cpuset.cpus write
+> on an invalid partition root?
 
-No. The reply to this question on v15 still holds. The hotplug update
-makes such a partition valid through update_parent_effective_cpumask().
-From patch 38 on, that path runs dl_tasks_keep_without(). If a
-deadline task would leave its root domain, the partition stays invalid.
-A parent root domain that shrinks below its admitted bandwidth is the
-case of a split. The cover letter asks Juri about it.
-
-> Can cpuset_offline_moves_dl() and dl_offline_order_dependent() avoid
-> full hierarchy and task walks when no sub-partitions exist or subtrees
-> are empty?
-
-It runs only at a CPU offline, with admission control on, and only when
-some task holds deadline bandwidth. The task walks cover only the
-cpusets under the partition made invalid. The same offline already walks
-every cpuset in cpuset_handle_hotplug(), and the rebuild after it walks
-every thread. The next version keeps it.
-
-> Is calling dl_task_holds_bw() from dl_task_in_cpuset() without
-> task_rq_lock() or pi_lock a data race?
-
-The reply to this question on v15 still holds. The race with
-sched_setattr() is known: the message of patch 35 lists a task made a
-deadline task during the offline among the cases the check misses. The
-cover letter lists it under Known limits. dl_server is never set for a
-task, and dl_bw changes only with the parameters. KCSAN can report the
-read of task->policy, in cpuset.c. In the next version it is the read of
-task->prio, since dl_task_in_cpuset() tests dl_task(). It does not
-report the bitfield word: dl_task_holds_bw() reads it in kernel/sched,
-which KCSAN does not instrument. The next version keeps it.
+The reply to this question on v15 still holds. The cover letter lists
+it under Known limits: with isolcpus=domain and cpuset.cpus.exclusive
+set, such a write can get EBUSY. Writing cpuset.cpus.partition again
+makes the partition valid.
 
 Thanks,
 
