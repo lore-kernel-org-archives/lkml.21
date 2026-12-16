@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797384612;
-	b=HTVjq02YBrte9nY3VJkyFQNw3wLk7E97SWjySITgcLWnR7E0Yu98wifeNSPHIS6PWR7B
-	 xRqojW6eJldUOb1RtqMtBxKupoIvcn/0wPqiOPAai7Dy9vL8PqrJS+NmYZWYhranYeOkB
-	 w8p2gmaYRuQDK97qjHpKd20GtZ5/NaK/QC0F3ZGuSkDlpXv76Ji5BmCDvUBpE7rb4Okoe
-	 XfVfYi1QzZ1cDE1DYnsYwOkV5uLdXQN4TLwjbS1RiGd+3gRw1Mt8ATIVDgWlYDs4wqOXG
-	 QYJlFSrPpj5gNlg4jgWYHbSdlyk9jpRw+fJaN1YoIhoEDt7EihN1ukhauv+9wHock3w==
+	t=1797384614;
+	b=WCJyWal7QkcUjxIM7Eidd4Zct9es8lJVrNxoLpMDzX87W4BJWw0opoAZz9P1IWWMptCA
+	 tG/Qe3dTG3apyJjOh2vn1i4+zpnJxQwdOKMF8MuyzDMAxV0of0R8QDM3xoTA2X+SRkdM+
+	 /Bk8pW0wKx3BrmDEIyMWqamjWkz1ZDeeHdOW0kvQodR/2yIEC3KHk6oQ+pr1bzI/FlzaT
+	 7K0EK4SJBEK97Qo/h5CYv33SXlnIXVzP9pzMRRbMfV8M4dgiThd7HD+/uvTlzrBgdWuma
+	 kysjhPuObnWzXVnoiGETrAnYrUJzOcwauHdEcWFn37kXB9bbelrr0OMVvFDP4efbNSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797384612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384614;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hgULxr07D6OPDr9oSqs87SlV4D/raNaHZRCDQ6DmUF8=;
-	b=X5RuryfD3BottZgVgYWS7tkWB9ITRszN5oa4QSlJ1OhitZiogD8kBEwQSwP/j83PO6Lm
-	 KqPIOKaTI22Fqy7+8R6S3/ycMFm3VuBANt8xgiRE+OWsyTlfZMPB4HLNUvnbtoPCaTFxf
-	 CNGWddJg321uQkhyGWmH/nyUrpFasuHQHuQdZeeAFzLZ3XYudD7+6tflgTUBZNA7Qqi2U
-	 PlyXR/el4+BIjkTbYttjryHBRsBs8XOP61w3j/HMezBsPkijFdoN41aeVJ2GG8aue3cvo
-	 LKUUKD7N2woe1dZy5HOnsyIQGoyoBKteC3yNaM4hTUUGLONITtRevpRPcpPkkOg6rSA==
+	bh=h1+k6xmeVbof4J2g0toQR8jnrzOLACj5+3Oq0h6jQ4c=;
+	b=2obgRVlMgqDPDREvRuWLVMZiqXt7k3uV5HkAB5kSwn6dxFDbLh3ju5ZsVhQO/qtn00il
+	 CALmDXAfChve11Jf1TG7ktCc1YoCUPfCZcVmJ38QJouB72ELFGdmQjd86YKGV26uLBq3g
+	 kohOJwM8z/alewLu7B5II6SsC1EsyWD5zvrrqZsD0HXT2KjMT+2A41APJXN6LJpI+OSj4
+	 gYK3EINupbeGV6EJ9+TnCHHM9h9m+qJQ9lKjN8eKdXicTRYKzyz5w1eWbLEENAxpU4KKg
+	 3iYaiRm/sxdpg6wjxo4d0d5eYzELYIdeSlX8O4MKNAq5R/XVgQSQMbpEnawhfHf+zFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clhKnJtk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSW6+kbH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF01606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF706606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clhKnJtk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1381F01562;
-	Wed, 16 Dec 2026 01:30:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSW6+kbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A821F01568;
+	Wed, 16 Dec 2026 01:30:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797384612;
-	bh=hgULxr07D6OPDr9oSqs87SlV4D/raNaHZRCDQ6DmUF8=;
+	s=k20260515; t=1797384614;
+	bh=h1+k6xmeVbof4J2g0toQR8jnrzOLACj5+3Oq0h6jQ4c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=clhKnJtkLL5tm4k72Oiba9hPNdmW3vVv17WTaQWo2Sd7DSSWq3Dzcd8mY7aO1qxKn
-	 hc2ZiwQhOlV1oweIi9ZNn+RMWCexGBWndY6kh56EXiRMLNvdSZiyIEXDdvJap0JBZS
-	 zOB3K/EcnYPIX8B6TmkzNgyt+nu+ZHGA0rCFVtzKfxy0HSEWREgZKD/YCmsFA5SBCu
-	 Vj1vL5Dw9ylDMB6RoPvW1eUVyMIq0vr5QzmiEettAM8tYS7NLVzPKRfOXaXXN5wsqK
-	 Jm1e2TYJGSQ8rQldHGVk48yRSRQPqX4Vg5WNDUXTIt+9+Nw+1et5YIsF4HaXr55IjG
-	 Le8ZCwuqEITYw==
+	b=dSW6+kbHeYW6HEWqK/NBb61OXKyAfCIq1HKdt/z4d7Xg0tQ6ZUB7Xm3TvGgykE4K/
+	 l924TI/kvHUYzECZ+JdARNYNdPJWozAtcduiRTbyBZTGkqHFyNln4LIiL5REvtnwuk
+	 x4E1NC6+azgsSO9nTJXs87zRT3ASxrmYEpte9JGItr8LeChhqLMoJIVgm2ft9GmZkf
+	 3MSkw2OArxSsPpr4lxLsvpGa3grwh2dB9yig4yZLd2nib2QwbXzNo8nJB8GZFSyMfn
+	 ixp9m/0BCOlmu09G9U8EHZjZHyeeiF/zjy2uvDFFYeI5//WIAV56vyqJDLGbuUNxql
+	 OW7KtmOzMP/Iw==
 From: Danilo Krummrich <dakr@kernel.org>
 To: arnd@arndb.de,
 	gregkh@linuxfoundation.org,
@@ -51,9 +51,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-um@lists.infradead.org,
 	aws-nitro-enclaves-devel@amazon.com,
 	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH 3/8] char: misc: factor out minor cleanup
-Date: Wed, 16 Dec 2026 02:29:44 +0100
-Message-ID: <20261216012953.2904373-4-dakr@kernel.org>
+Subject: [PATCH 4/8] um: harddog: preserve errors from run_helper()
+Date: Wed, 16 Dec 2026 02:29:45 +0100
+Message-ID: <20261216012953.2904373-5-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216012953.2904373-1-dakr@kernel.org>
 References: <20261216012953.2904373-1-dakr@kernel.org>
@@ -68,73 +68,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use misc_minor_free_and_reset() on registration failure and during
-deregistration. Dynamic minors are always above MISC_DYNAMIC_MINOR, so
-the allocated minor tells us whether to reset it.
+run_helper() already returns a negative errno on failure. Negating it
+makes harddog_open() return a positive value, which triggers a warning
+in do_dentry_open() and turns the original error into -EINVAL.
+
+Pass the error through unchanged. This also fixes the sign of the errno
+printed in the error message.
+
+Returning positive error numbers would also interfere with the retry
+logic introduced in misc_open() subsequently.
 
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/char/misc.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ arch/um/drivers/harddog_user.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/char/misc.c b/drivers/char/misc.c
-index 0d91539c11d5..c95fbdeb85ed 100644
---- a/drivers/char/misc.c
-+++ b/drivers/char/misc.c
-@@ -87,9 +87,11 @@ static int misc_minor_alloc(int minor)
- 	return ret;
- }
+diff --git a/arch/um/drivers/harddog_user.c b/arch/um/drivers/harddog_user.c
+index 9ed89304975e..67359e256c0d 100644
+--- a/arch/um/drivers/harddog_user.c
++++ b/arch/um/drivers/harddog_user.c
+@@ -71,7 +71,7 @@ int start_watchdog(int *in_fd_ret, int *out_fd_ret, char *sock)
+ 	close(in_fds[1]);
  
--static void misc_minor_free(int minor)
-+static void misc_minor_free_and_reset(struct miscdevice *misc)
- {
--	ida_free(&misc_minors_ida, minor);
-+	ida_free(&misc_minors_ida, misc->minor);
-+	if (misc->minor > MISC_DYNAMIC_MINOR)
-+		misc->minor = MISC_DYNAMIC_MINOR;
- }
- 
- #ifdef CONFIG_PROC_FS
-@@ -270,7 +272,6 @@ static const struct file_operations misc_fops = {
- int misc_register(struct miscdevice *misc)
- {
- 	int err = 0;
--	bool is_dynamic = (misc->minor == MISC_DYNAMIC_MINOR);
- 
- 	if (misc->minor > MISC_DYNAMIC_MINOR) {
- 		pr_err("Invalid fixed minor %d for miscdevice '%s'\n",
-@@ -282,7 +283,7 @@ int misc_register(struct miscdevice *misc)
- 
- 	mutex_lock(&misc_mtx);
- 
--	if (is_dynamic) {
-+	if (misc->minor == MISC_DYNAMIC_MINOR) {
- 		int i = misc_minor_alloc(misc->minor);
- 
- 		if (i < 0) {
-@@ -307,10 +308,7 @@ int misc_register(struct miscdevice *misc)
- 
- 	misc->this_device = misc_device_create(misc);
- 	if (IS_ERR(misc->this_device)) {
--		misc_minor_free(misc->minor);
--		if (is_dynamic) {
--			misc->minor = MISC_DYNAMIC_MINOR;
--		}
-+		misc_minor_free_and_reset(misc);
- 		err = PTR_ERR(misc->this_device);
- 		goto out;
+ 	if (pid < 0) {
+-		err = -pid;
++		err = pid;
+ 		printk("harddog_open - run_helper failed, errno = %d\n", -err);
+ 		goto out_close_out;
  	}
-@@ -339,9 +337,7 @@ void misc_deregister(struct miscdevice *misc)
- 	mutex_lock(&misc_mtx);
- 	list_del_init(&misc->list);
- 	device_unregister(misc->this_device);
--	misc_minor_free(misc->minor);
--	if (misc->minor > MISC_DYNAMIC_MINOR)
--		misc->minor = MISC_DYNAMIC_MINOR;
-+	misc_minor_free_and_reset(misc);
- 	mutex_unlock(&misc_mtx);
- }
- EXPORT_SYMBOL(misc_deregister);
 -- 
 2.56.1
 
