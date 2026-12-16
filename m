@@ -1,90 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416005;
-	b=MzRiq8OnfxMWHn37Ax9d0ONJgyS9KMgUhZHxU3L+Fnlf/u8iN0po9M6klLQJ9Zd6VVpa
-	 2ICU04jhOAUhcHOYfPqcvq1eYiwmK8lJZAEHW4CFO8yufkVA/1uzH+HpNUxVnE4PJdcBT
-	 fCprI6+WRO5PB9QBolcfBM7mydRozXM+uzX9fMdoj2REL+Fec1d5XeiECIIuAOg5edEh+
-	 4cetTrkCDFRkeOwiHIEps0p0Dd26Y3DKGAoGspd/NIXyZhGuv8qg4VKuB4cIMYgjCNVR7
-	 jr1IogZV5ZemP4Ir0+BaIFymyfTL/Qu7JIXIyDLkv7e62zxmS/8ihQjej2H1ilcCvig==
+	t=1797415988;
+	b=tO7LAptxRqYiWDsk0Z00DP4tUiCP4jM9BIad9k6jWviEN/f3VcMUkupwEjqS+EI97K22
+	 htk64GlCxW+f5iTw8eGfp1yDd7U8/HNFFXZ7Ey9wbEDQmOYY1gA7s/KMxeolu5ETAKWOJ
+	 4dV+cI36EDe6PsSmUaU1L0tjGwrSGHW/7hjXOM3fagHMP1XaLS3UNfOc6zkDNRlR9yf85
+	 a5XnCmQnMNrdJVed+32QFAD7GmarBbYjv5zzhC0q7yAonyTJA6ZEjbyOZOGZ0tIQc31j+
+	 1or0BRNAvEQL6sc4Ftz8P6HKjtzmnCu1KdOiyqTCEc7sccp8Xvnd40d01WwTDAYR4hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416005;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=OXuSCC96OCANFFt4r3weX53bfnwU6BekYTmknSCve3A=;
-	b=ZNc3T171EylgCG5oCqjV5LueHEQrV6bz5sPP/AjSDK5+446p5B1mWIX10MUcSnZ5l/qd
-	 t65f8lT0HTItmEv4/ojNQVoCFAtMO9yVhlNJh0NzAxiC9SBsfL/74ru0dqbT5iLDTmhsS
-	 LuI6ARdf+md+xpd+Ber/CH14Yb5IwVxJyQeybCm20O3HpsZEGcxJ9jpt1Cm3LsENVoGvf
-	 IKo4NnYS1RE1xtEjT7RLQZPquDcbf4UdPhqWyupLGVU92QPpu3WHXfa+FwiLidx3mH/R4
-	 U/gBNnJDMO1t4B4HTaXcSnFoOpkQPxX2+bgf+XMH542B7dFzxTw6BX3ymuJ5sDFBVnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415988;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=ikOIP0Nqgt1a2IxDwzF9O6e5i+CwGjpoznGwUt7DKYQ=;
+	b=qn1HCJlATWIKMKnINgp0JTacrhsTVtuWqODffR7u1Pq6IDwhRflxPmy2GRi2czWb+Ni2
+	 tbnSfs3u13HIuhzX79HryBAFDE3ssJQfqPe/1AsqXMvqHmbCH6gVma6gh50UAakESEQwB
+	 ROvDbEdjk8Wv/bIguur1AnZxiqbzQezv2M2GeWBvBpRE8ETsF7hCiyno4zOHtXj6jNAU6
+	 dl4PbMGhOVZobMS5WsdT8YK6QoLRlKsitgXaSmsINFHT9N/CB42mimD/7TJcz+5VdPgAd
+	 sTpkx7sWKUSYKaOPUkm6gKyVIqIsczvclXTT01o8PmrFHJNy+sk9ECRybr4SKsysjpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=OzYpzdr2;
-	arc=none smtp.remote-ip=44.246.77.92
-Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=n3wHoNIq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cZ74r4ni;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8D2606CAE7;
-	Wed, 16 Dec 2026 10:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF8D2606CAE7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE9B606A6A5;
+	Wed, 16 Dec 2026 10:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE9B606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=OzYpzdr2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797416004; x=1828952004;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=OXuSCC96OCANFFt4r3weX53bfnwU6BekYTmknSCve3A=;
-  b=OzYpzdr2X5qtfGqujqTt35BWVcrYF4lkIPZmUT+3k4mEw9CJE4gGPNCD
-   uMsGyw1+Fu+qVpxSbza8VFg598Ur58lP+ErF3H3nzMXGL8FTb4uCKN4+1
-   zSRVKiF2AVd5GAqKsiAfGDKktzgMEtQn0xowM8i5QraOWFAl/U0gNWjkt
-   TgT+msp9EmpdhU+o1Ccd4Ppvf+R58fkJ2/gXbR0L5bIMtAM2WRv7cG1nu
-   prfMqrUzBgS+Ktv9t9FTJjOTL8LAlnSl1IXehHRXIw0yaAlVO+K193jrK
-   225nPklWcDk2qz3L0oDzk/EARLS/IItMby2ma1JDzgcnjJ+ZvLS2SV1Iu
-   w==;
-X-CSE-ConnectionGUID: dtY535NhRfGMNQd+1uE9ww==
-X-CSE-MsgGUID: EAjb1EDHTw+MzoZ/D2D1YA==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37094199"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:13:24 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:19522]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
- id b89fa2ad-dfbf-4f09-ae5e-a53d0d1581b7; Wed, 16 Dec 2026 10:13:24 +0000 (UTC)
-X-Farcaster-Flow-ID: b89fa2ad-dfbf-4f09-ae5e-a53d0d1581b7
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:13:23 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:13:20 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 30/40] nitro_enclaves: Count multiplexed interrupts under debugfs
-Date: Wed, 16 Dec 2026 09:55:06 +0000
-Message-ID: <e48e3916984557d4456d01622d9fa30f6da99910.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=n3wHoNIq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cZ74r4ni
+Date: Wed, 16 Dec 2026 10:13:01 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797415982;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ikOIP0Nqgt1a2IxDwzF9O6e5i+CwGjpoznGwUt7DKYQ=;
+	b=n3wHoNIqYWkNjlXRNGJyyeH/olV3OKx55D3bQa+UB6Q+lUrJwcn2lpvYa2N+cQ5uAF0ofc
+	aHnlRW1Owbhuk39r8OEgbOvWYCWBFKOQMudblOU1IBCowNE0r5L7+h++s//or/6nK1UF/M
+	jDLU/eeIYJbIXcJYl5EzlfkOwHdv3Bpo3DA3uUltTAZKHvv5cRZYCFh77UsSTE2UaR30D5
+	/BV786q8US42QzxZBsmlO4FDi6B0fycIOgiRbEePwI/wGulIzhgGY3sXW/LWcti4kJUw8T
+	J6t/u5bNp2wPg9f4CvRsn/hyJ5F3YT0TT7T7zippgYkBQZjr4bQR8r7rF6aaTw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797415982;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ikOIP0Nqgt1a2IxDwzF9O6e5i+CwGjpoznGwUt7DKYQ=;
+	b=cZ74r4niXLQIcDLSOxb4YI674wUj0VlAXu+hxxSmPB4TD83neHFzv9yjE8T24rbJU8gSmW
+	smolPrDz60mzf4AQ==
+From: "tip-bot2 for Dapeng Mi" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: perf/core] perf/x86/intel: Refresh LBR stack for non-PEBS LBR
+ events when needed
+Cc: Dapeng Mi <dapeng1.mi@linux.intel.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261118031453.1353625-18-dapeng1.mi@linux.intel.com>
+References: <20261118031453.1353625-18-dapeng1.mi@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,245 +79,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Message-ID: <179741598133.3929465.3123084193499936223.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-To debug event delivery of Nitro Sandboxes, count what the multiplexer
-handler and a bind do, and report it under debugfs:
+The following commit has been merged into the perf/core branch of tip:
 
-  /sys/kernel/debug/nitro_enclaves/mux_vectors
-  /sys/kernel/debug/nitro_enclaves/notifications
+Commit-ID:     94a87618147c38b707af9892c61bf7813a5d45ef
+Gitweb:        https://git.kernel.org/tip/94a87618147c38b707af9892c61bf7813a5=
+d45ef
+Author:        Dapeng Mi <dapeng1.mi@linux.intel.com>
+AuthorDate:    Wed, 18 Nov 2026 11:14:46 +08:00
+Committer:     Peter Zijlstra <peterz@infradead.org>
+CommitterDate: Wed, 16 Dec 2026 09:55:44 +01:00
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
+perf/x86/intel: Refresh LBR stack for non-PEBS LBR events when needed
+
+PEBS and non-PEBS events share the same LBR stack in cpuc->__lbr_stack.
+In the PMI handler, the non-PEBS path refreshes the LBR state before the
+PEBS buffer is drained.
+
+When PEBS and non-PEBS LBR events overflow in the same PMI, draining the
+PEBS buffer can overwrite the shared LBR stack with the PEBS snapshot.
+This leaves stale LBR data from the PEBS record in place, so userspace
+can see the wrong branch stack instead of the live LBR state at PMI
+entry.
+
+Track whether the LBR stack still contains the live state from PMI entry
+with a cpuc->lbr_stack_live flag. The flag starts out clear on each pass
+of the PMI handler and is set once the live LBR state has been read.
+Draining PEBS records with LBR data clears it again, so a non-PEBS LBR
+event re-reads the stack only when it is needed. Since the LBR state is
+frozen for the duration of PMI handling, it only needs to be read once
+for multiple non-PEBS LBR events in the same PMI.
+
+Fixes: c22497f5838c ("perf/x86/intel: Support adaptive PEBS v4")
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261118031453.1353625-18-dapeng1.mi@linux.int=
+el.com
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c |  9 ++-
- drivers/virt/nitro_enclaves/ne_pci_dev.c  | 84 +++++++++++++++++++++++
- drivers/virt/nitro_enclaves/ne_pci_dev.h  | 19 +++++
- 3 files changed, 110 insertions(+), 2 deletions(-)
+ arch/x86/events/intel/core.c | 18 ++++++++++++++----
+ arch/x86/events/intel/lbr.c  |  1 +
+ arch/x86/events/perf_event.h |  1 +
+ 3 files changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 4259dcf154f08..daee939c75e7c 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -2211,10 +2211,15 @@ static int ne_set_notify_eventfd(struct ne_enclave *ne_enclave,
- 	 * a bit with an atomic read-modify-write on the same word, so exactly
- 	 * one of the two consumes it. The bitmap words are the width the device
- 	 * writes them in, which is the width the bit numbering of the handler
--	 * is in as well.
-+	 * is in as well. Count the bit as delivered here, so that a bit this path
-+	 * takes is counted where it is taken the way one the handler takes is.
- 	 */
--	if (test_and_clear_bit(bit, (unsigned long *)ne_pci_dev->mux[vec_rel].bitmap))
-+	if (test_and_clear_bit(bit, (unsigned long *)ne_pci_dev->mux[vec_rel].bitmap)) {
-+		atomic64_inc(&ne_pci_dev->mux[vec_rel].nr_delivered);
-+		atomic64_inc(&binding->nr_signals);
-+
- 		eventfd_signal(binding->ctx);
-+	}
- 
- 	mutex_unlock(&ne_enclave->enclave_info_mutex);
- 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index e67ec15946f58..096be948cba08 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/bitops.h>
- #include <linux/cma.h>
-+#include <linux/debugfs.h>
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/err.h>
-@@ -23,6 +24,7 @@
- #include <linux/nitro_enclaves.h>
- #include <linux/nodemask.h>
- #include <linux/pci.h>
-+#include <linux/seq_file.h>
- #include <linux/sizes.h>
- #include <linux/slab.h>
- #include <linux/sysfs.h>
-@@ -658,6 +660,9 @@ static bool ne_mux_scan(struct ne_mux_vec *mux_vec)
- 			if (!binding)
- 				continue;
- 
-+			atomic64_inc(&mux_vec->nr_delivered);
-+			atomic64_inc(&binding->nr_signals);
-+
- 			eventfd_signal(binding->ctx);
- 		}
- 	}
-@@ -679,6 +684,8 @@ static irqreturn_t ne_mux_handler(int irq, void *data)
- 	struct ne_mux_vec *mux_vec = data;
- 	u32 pass = 0;
- 
-+	atomic64_inc(&mux_vec->nr_interrupts);
-+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index 3a87a51..f514c2d 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -4054,8 +4054,14 @@ static int handle_pmi_common(struct pt_regs *regs, u64=
+ status)
+=20
+ 		perf_sample_data_init(&data, 0, last_period);
+=20
+-		if (has_branch_stack(event))
++		if (has_branch_stack(event)) {
++			if (!cpuc->lbr_stack_live) {
++				intel_pmu_lbr_read(cpu_lbr_stack(cpuc),
++						   cpuc->lbr_counters);
++				cpuc->lbr_stack_live =3D true;
++			}
+ 			intel_pmu_lbr_save_brstack(&data, cpuc, event);
++		}
+=20
+ 		x86_pmu_clear_perf_regs(regs);
+ 		x86_pmu_update_perf_regs(event, &data, regs, false);
+@@ -4111,12 +4117,16 @@ static int intel_pmu_handle_irq(struct pt_regs *regs)
+=20
+ 	loops =3D 0;
+ again:
++	cpuc->lbr_stack_live =3D false;
  	/*
- 	 * xa_load() drops its own RCU read-side before it returns, so take one
- 	 * here to keep a binding alive for as long as it is dereferenced.
-@@ -707,6 +714,66 @@ static irqreturn_t ne_mux_handler(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
-+/*
-+ * The multiplexer's debugfs files, under /sys/kernel/debug/nitro_enclaves/.
-+ *
-+ *   mux_vectors		one row per pooled MSI-X vector
-+ *   notifications		one row per bound enclave notification
-+ *
-+ * A row is rendered without serialising against the handler or against a bind,
-+ * so it holds a snapshot of each counter and not one of the pool.
-+ */
-+
-+static int ne_mux_vectors_show(struct seq_file *s, void *unused)
-+{
-+	struct ne_pci_dev *ne_pci_dev = s->private;
-+	u32 i = 0;
-+
-+	seq_puts(s, "vector msix interrupts delivered max_bit\n");
-+
-+	for (i = 0; i < ne_pci_dev->mux_nr_vecs; i++) {
-+		struct ne_mux_vec *mux_vec = &ne_pci_dev->mux[i];
-+
-+		seq_printf(s, "%6u %4u %10lld %9lld %7u\n",
-+			   i, ne_pci_dev->mux_vec_base + i,
-+			   atomic64_read(&mux_vec->nr_interrupts),
-+			   atomic64_read(&mux_vec->nr_delivered),
-+			   READ_ONCE(mux_vec->max_bit));
+-	 * No need to read the LBR stack when all LBR users are PEBS events,
+-	 * since the PEBS handler updates it.
++	 * If PEBS can't record LBRs, draining PEBS can't overwrite the
++	 * LBR stack, so read it here at PMI entry. Otherwise, it is read
++	 * after PEBS draining when needed.
+ 	 */
+-	if (cpuc->lbr_users !=3D cpuc->lbr_pebs_users)
++	if (cpuc->lbr_users > 0 && !intel_pmu_has_pebs_lbr(cpuc->pmu)) {
+ 		intel_pmu_lbr_read(cpu_lbr_stack(cpuc), cpuc->lbr_counters);
++		cpuc->lbr_stack_live =3D true;
 +	}
-+
-+	return 0;
-+}
-+DEFINE_SHOW_ATTRIBUTE(ne_mux_vectors);
-+
-+static int ne_notifications_show(struct seq_file *s, void *unused)
-+{
-+	struct ne_pci_dev *ne_pci_dev = s->private;
-+	struct ne_mux_binding *binding = NULL;
-+	unsigned long notify_index = 0;
-+
-+	seq_puts(s, "index vector bit signals\n");
-+
-+	/*
-+	 * A replaced or erased binding is freed after a grace period by
-+	 * ne_mux_binding_free_rcu(), so hold the RCU read side across the walk
-+	 * the way ne_mux_handler() does. seq_printf() renders into the
-+	 * seq_file buffer and does not sleep.
-+	 */
-+	rcu_read_lock();
-+
-+	xa_for_each(&ne_pci_dev->notify_xa, notify_index, binding)
-+		seq_printf(s, "%5lu %6lu %3lu %7lld\n",
-+			   notify_index,
-+			   notify_index % ne_pci_dev->mux_nr_vecs,
-+			   notify_index / ne_pci_dev->mux_nr_vecs,
-+			   atomic64_read(&binding->nr_signals));
-+
-+	rcu_read_unlock();
-+
-+	return 0;
-+}
-+DEFINE_SHOW_ATTRIBUTE(ne_notifications);
-+
- /**
-  * ne_mux_teardown() - Take the interrupt multiplexer bitmaps back from the
-  *		       device.
-@@ -721,6 +788,16 @@ static void ne_mux_teardown(struct pci_dev *pdev)
- 	unsigned long notify_index = 0;
- 	u32 i = 0;
- 
-+	/*
-+	 * The walk in ne_notifications_show() is kept safe by the RCU read
-+	 * side against the deferred free, and not against the loop below,
-+	 * which frees the surviving bindings outright. Take the files away
-+	 * first: debugfs_remove_recursive() waits for a reader that is already
-+	 * in one.
-+	 */
-+	debugfs_remove_recursive(ne_pci_dev->debugfs_dir);
-+	ne_pci_dev->debugfs_dir = NULL;
-+
- 	if (!ne_pci_dev->mux)
- 		return;
- 
-@@ -873,6 +950,13 @@ static int ne_mux_setup(struct pci_dev *pdev)
- 		ne_pci_dev->mux[i].irq_requested = true;
- 	}
- 
-+	ne_pci_dev->debugfs_dir = debugfs_create_dir("nitro_enclaves", NULL);
-+
-+	debugfs_create_file("mux_vectors", 0400, ne_pci_dev->debugfs_dir,
-+			    ne_pci_dev, &ne_mux_vectors_fops);
-+	debugfs_create_file("notifications", 0400, ne_pci_dev->debugfs_dir,
-+			    ne_pci_dev, &ne_notifications_fops);
-+
- 	return 0;
- 
- teardown_mux:
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 75e57051843f8..3731772b51e6d 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -671,6 +671,11 @@ struct ne_slot_pool_run {
-  *				bound to, bounding the scan of @bitmap. It only
-  *				rises, so a scan reads the words of bindings that
-  *				are gone as well.
-+ * @nr_interrupts:		Interrupts this vector's handler has taken.
-+ * @nr_delivered:		Bits it has taken out of @bitmap and delivered
-+ *				to an eventfd. An interrupt can deliver several
-+ *				bits, and one that finds no bit it can deliver
-+ *				delivers none.
-  * @ne_pci_dev:			NE PCI device this vector belongs to.
-  * @vec_rel:			Index of this vector within the pool.
-  * @irq_requested:		Whether the interrupt handler of this vector is
-@@ -681,6 +686,8 @@ struct ne_slot_pool_run {
- struct ne_mux_vec {
- 	u64			*bitmap;
- 	u32			max_bit;
-+	atomic64_t		nr_interrupts;
-+	atomic64_t		nr_delivered;
- 	struct ne_pci_dev	*ne_pci_dev;
- 	u32			vec_rel;
- 	bool			irq_requested;
-@@ -693,10 +700,13 @@ struct ne_mux_vec {
-  * @rcu:			Head used to free the binding after a grace
-  *				period, so that an interrupt handler which
-  *				already loaded it can still dereference it.
-+ * @nr_signals:			Times @ctx has been signalled for this
-+ *				notification.
-  */
- struct ne_mux_binding {
- 	struct eventfd_ctx	*ctx;
- 	struct rcu_head		rcu;
-+	atomic64_t		nr_signals;
- };
- 
- /**
-@@ -708,6 +718,14 @@ struct ne_mux_binding {
-  *				the device after that.
-  * @cmd_reply_wait_q:		Wait queue for handling command reply from the
-  *				PCI device.
-+ * @debugfs_dir:		Directory holding the multiplexer's debugfs
-+ *				files. NULL until the multiplexer pool is set up
-+ *				and once it is torn down. debugfs_create_dir()
-+ *				answers with an error pointer rather than NULL
-+ *				where debugfs is not built in or the directory
-+ *				could not be made, and the calls that take it
-+ *				turn such a pointer down themselves, so it is
-+ *				kept as it came.
-  * @enclaves_list:		List of the enclaves managed by the PCI device.
-  * @enclaves_list_mutex:	Mutex for accessing the list of enclaves.
-  * @event_wq:			Work queue for handling out-of-band events
-@@ -749,6 +767,7 @@ struct ne_pci_dev {
- 	atomic_t		cmd_reply_avail;
- 	bool			failed;
- 	wait_queue_head_t	cmd_reply_wait_q;
-+	struct dentry		*debugfs_dir;
- 	struct list_head	enclaves_list;
- 	struct mutex		enclaves_list_mutex;
- 	struct workqueue_struct	*event_wq;
--- 
-2.47.1
-
+=20
+ 	/*
+ 	 * Keep the LBR state frozen throughout PMI handling so that the PMI
+diff --git a/arch/x86/events/intel/lbr.c b/arch/x86/events/intel/lbr.c
+index 3a28235..740d5a5 100644
+--- a/arch/x86/events/intel/lbr.c
++++ b/arch/x86/events/intel/lbr.c
+@@ -1317,6 +1317,7 @@ void intel_pmu_store_pebs_lbrs(struct lbr_entry *lbr)
+=20
+ 	intel_pmu_store_lbr(lbr, cpu_lbr_stack(cpuc));
+ 	intel_pmu_lbr_filter(cpuc, cpu_lbr_stack(cpuc), cpuc->lbr_counters);
++	cpuc->lbr_stack_live =3D false;
+ }
+=20
+ /*
+diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
+index 8d64bfc..4e6cf5c 100644
+--- a/arch/x86/events/perf_event.h
++++ b/arch/x86/events/perf_event.h
+@@ -525,6 +525,7 @@ struct cpu_hw_events {
+ 	/*
+ 	 * Intel LBR bits
+ 	 */
++	bool				lbr_stack_live; /* If LBR stack holds the live LBR state */
+ 	int				lbr_users;
+ 	int				lbr_pebs_users;
+ 	u64				__lbr_stack[LBR_STACK_SIZE / sizeof(u64)];
