@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797414641;
-	b=ioAvknwA/i9WKIeWb1nWNS4enZmPLAP5gKJ1rp6j+hE4tmjUzijlSHuqJ8ww8ZYiDU0D
-	 n7U23VYirwbzbO3jty2EN+oqUBoe/QNwWTyq/05iTGY3pgy36ySQuJBR/msJi2PBtvQhS
-	 iQKfoToWJDnJdJ5RmDxyriCfYj0pKOjDxzDvPeR7EyjKevNI/ToYUBCTxtIgyArczdYcN
-	 8MHOf7svzVIso0TyrpeMo2x2o5TAFBjaSXuD58MGJ52Xg4buQgbMNvpc43flnsRYeE0j4
-	 Xc6oxbSFjC98sLNU4FjaH2ttuT92MSmYIp7JZrKd6oA25uPiWQVYwWCFD/Tdey5qtcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414641;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/CHtSIzh4xxGYa4KL7c63Pir7DPUTQu8RsSUkAU/gt8=;
-	b=SPDS8zxJ3gwEuV1a44PzWTaa7efGttLziZUMs2iyPl53iB99H/xzGR+fTD6SVr/ZbNLj
-	 qW+v534i1qJNFmUXXw5S5ABX52VOd3iSXlfagCiZtuClSWGjElIIpNnrnSdFBFxNo5xvD
-	 e9+ZNQgugGuKznvbVRN3hqSXrZnm4WZ63Px2Y9EIHFncvIZGS3/nCnW52JMFn7abaIsDm
-	 GPDy2yStawQ4vE9CCa2DiIY8pMhBSt9vVfbHkn//weQH0EXkpI10WxEe/OyQfczjnvQoe
-	 hOFuKEadEOMtaDDgkSqcFCeDJ0kxzuATfvsxaN6BY46OmwtPAk4qOSbiXERo8wOfkIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=oj56UmL4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010053.outbound.protection.outlook.com [52.101.46.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797414658;
+	b=Qyr4LOIJ/8lOdeJcbOBPiF9Kykey6YW4rxb9ts4qKwv2nAKS4YbyMY0DJxEoRW0pWBhP
+	 ohUR/GpG2QWYZpqKoIBux7sgI5Cb1YoWKDV6qkKGdWLZEP1hnRvmrNd0rymNUd4ZzDc/b
+	 YorMXhUWsNDzq2nlFJB49XOXYaIW8jkn6VvrYXyx4MTdtJWxr43pgLPX6jWR+bkbquCyn
+	 7aue2z95ODPjFd1qEy05Zi+OkZ2YTuPGMrpDNP7xfZM+IwqmmWqhb9X2X6Dcm8YS/L9SL
+	 /VIZv2Y+5V/ES/10xQRWno9DxHpg2nU9GLrmCAVtRZTU59Fahup6KHLaJYrycRTV/PA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HkYZavQigCR6Vy0itWEZIWaIDVMyC4/Oj2/QZxB2enE=;
+	b=O8PjqZ6YjgqKJvKdfUy1YXIP0vZ61+DkLMIK4afFaH+5iqy6gKTDnnyQU1O7er5IPF+K
+	 gMYO3w4fGKHD5w9+XCzdMDM2DubzXQYbNptjdpYk+XjPuL4UxKA2M7j9FXAVHPKcYQzCQ
+	 +QUS55JBFeJTzGp1GzDjZ44k3ThZ+1ixoUF1p8ZmXKNf9d5o6OliCHcwfiutlz+vsiuDV
+	 k/zwwBUj0zFQnSWYYs6FNGI3XkARqP4yGsVMb+9OMuCpRi56dMImzDgbcWYj8yD5aVYu7
+	 L6K5Fc5+gU5p0TlDCEN5WK7z1rWUe30H2+bLp8EIKpcAVTkbUJVBPCqJOFQyuMDksUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RZEM6KxO;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE59606A31F;
-	Wed, 16 Dec 2026 09:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE59606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1F9606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1F9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=oj56UmL4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=afliHzJWzsTwsNyZn8AJYsKYXhj/QNXKqfsBl6q8Po3KgF8uIbVtyo5L0WikQ6UccmrG6Zl6LY+lCOX+S0O64etg/fl1+CTxCeJ3BYsCmmPF8Q6RmM4IQ8NWGkefBMbnWOkSgqnKUV+VVDNatdstVhm/aMFbKwJKxx0CKXTYTJ1brcJ9/lsIoHMeXHQOQqlExmbMufHk2Qiz+J8jR44Tcn9wy8pCgHFiWw/0I6HfdphLIY/u6DqtEdEsc67vXvSY59WSme2Nz8xUu5yWzzKjbfNaDTyBPzlZOjrG52aOnXAUXi3vmzvErUjH4Pgd1qJDcRPU60sRLbFndL3r9uAMbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/CHtSIzh4xxGYa4KL7c63Pir7DPUTQu8RsSUkAU/gt8=;
- b=YcoyhzF/bews1mEBDGPd0bmmBlvq1rJDyXGu787tVvVcQMei8BhAyQk84wTzk+zdfwFT/cbZV/32xd9YO0I0zghFfxxj5bvvnhdsnZv9FgB5E4mu/9oHmJMfNai9LIFcD276A1SFpC9AtBnxjVA3kxzdHGOtZegzJII/AQcHtUBTo3jDJyRqzsVfq8RUzqJ5Ut+iWgE2LUnrQrDcR6qt5wG6Xg3hHtXFyO+D1iAExoL3YAkMe8NyH62NzN07YfVJP07saVozAXeUNC9jwbVFkghqLXSKi6Bgs5uVwZtOi8X6PweMqGNG66YexGW6++xfX1kIyON9NK6rI6+ZmRf8GQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/CHtSIzh4xxGYa4KL7c63Pir7DPUTQu8RsSUkAU/gt8=;
- b=oj56UmL4Pq9nJes35IH03xIsfYlfckr/uQ48GAmZbeyZvHWVU2R2uJqY0M0E+euMRZAtOi6n3gjMa3tsnznr4YWTNx2jFx7VRq40ehwx/otJ7Okoyq9rXJvdiHlUlu8jTAa8hzLCWE4nWSsEmCbZvNI+JZsaEyN+j7Iez6saX5Y=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DM4PR12MB9734.namprd12.prod.outlook.com (2603:10b6:8:225::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Wed, 16 Dec
- 2026 09:50:39 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 09:50:39 +0000
-Message-ID: <84a4af11-e687-44f5-8d84-52bc4ac3130a@amd.com>
-Date: Wed, 16 Dec 2026 10:50:33 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dma-buf: Release input fences in the unwrap merge order
- test
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-To: Wentao Liang <vulab@iscas.ac.cn>
-Cc: linaro-mm-sig@lists.linaro.org, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, phasta@kernel.org, sumit.semwal@linaro.org,
- linux-kernel@vger.kernel.org, Greg KH <gregkh@linuxfoundation.org>,
- Sasha Levin <sashal@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>
-References: <20261103064457.1056056-1-vulab@iscas.ac.cn>
- <20261103-spiritual-archetypal-jellyfish-2f8fdd@quoll>
- <37102f95-d316-41b9-85c2-0f56051ff0a5@amd.com>
-Content-Language: en-US
-In-Reply-To: <37102f95-d316-41b9-85c2-0f56051ff0a5@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BL1PR13CA0141.namprd13.prod.outlook.com
- (2603:10b6:208:2bb::26) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RZEM6KxO
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so16124455e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:50:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797414656; x=1798019456; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HkYZavQigCR6Vy0itWEZIWaIDVMyC4/Oj2/QZxB2enE=;
+        b=RZEM6KxOyF80T4u7kU6d0casnS1F2Ud/aJnO7fKaj018pxcAuRo1rHfDkJbuksAz0T
+         KdjJ5vwxsh0SP9DJMgoyggsVY4QBBIDd2NAPz3l3Juf4W9ouogaSsNSVdUUQDsuDPlYg
+         m/sZGydjlApvDPWQft+SDzGjQsfuyNSFIcS7y8qMx/GBKJ7PM57Msn6rFABICPohrPfx
+         3shK0M4a1BYfq7PnxTsXrynne/R/2P7sC0YA3ujNYddeJSqepmqxHHrPAdXQGA8Cmpbt
+         kf1QG6LSbfwsLdLQ+IF3w/YbuTU856HK8Sl+XiKbPwlDgxORl1lnNuB1vvlJ01FRh7Iz
+         F4SA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414656; x=1798019456;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HkYZavQigCR6Vy0itWEZIWaIDVMyC4/Oj2/QZxB2enE=;
+        b=I/6GiOtEJcmcbk8h1iAigF84hCkvNuOvjQEjbwAQcp9L0YU5GQwakuiBTRlONwdsCV
+         bpn2sAJcHdgi8QMQmJTlz2d7beP3+B6vuwjtPdCHKyCx/2itqdynyE+ARAnAkst5dxHa
+         ylP9kdMCIPR3GTjOtwhGHhB00TUM8jraaeeq2rROvqpuBW3uAJKSIosEQ2V8h502lUdJ
+         M1osyY9pdroDW5znGGHDsG6k5FF3ReaJ3htdHF0BFbOJk7jD0crg75rswBnrilXCgxqr
+         gofbH+7DlVkQ7oTUzttPMNtLMc30bwZK9sOfQz3vSROPyuIgGOQoh8SgDLxQirGazVH5
+         QIfg==
+X-Forwarded-Encrypted: i=1; AL+hErFs6w1MQcUeRgW4Mtnl+Ug/vN4us9mH/0Kn6QHOv6lR0cW+O4dfgUGbyriductFMl3eQl+9T4rZnUj+fQM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbHjRrfdr9C3LhwYK8uYbUtxyTliGVe7b2yfAXu9kAT6oawX1Z
+	jjoukrDvoMjw3YHdR/7wUJ3fVp9D809O1ny/vnuxH9P+Mc3yO1K8Jo338dEB5+y05YE=
+X-Gm-Gg: AZFdTZdPkAVxFgZmq1/H5rlDmYpOMIQAhzD3q7TV8R8vPxBdsWat2+HB+c3Kti++u3k
+	3ifb0XpZZ+FrZIVO/deIQArI/Qjwrf0QO/OEaH8poj0TSMDZwYXe0Cdv2q2kws8rhCZOXh6GPy+
+	YuBuQJlLXK+zekXELZPpcktEWSxnPNhRQNOW+uhQCXagZnRTkMcHv23G7IPePNLNFLu91dHoK+Z
+	mG7V+5XknzZhuOjP8T/F+OS9JfKvrRtfyI9zHTgh+D6Z3pQ8JhgZlj8nC0wJ8Igrb+4nXfrnyHr
+	vB1axDRBNNFotVdLanOG4wb7j5mazmjtLCgnh24HX1jWcIbwFGs5ZfzFpHKLlx4x2JyFSGXlsyP
+	SO3nFAJfkyFPBFCQAavV8Jx3VIt4oSASTXr0qhLMpCmQCEy8xBHMh3u+4s9gYOheZhFZpZe4TeM
+	IFmUaIkirH6/prfkE1wTCBXuxK7OmYc/oN/UR91UbCr19RM7ddpCyQWG6YLhiAjvfddZPzqNcTE
+	QBwKihZ6ytPOyraihsKMl+sgtYKtgwVbPuUoN00mHdrE8UPxnUGZI3slg3BWvlL2PHkTkHsEux0
+	AG/M/9/2WIOmxia6pYS8Xrmj4/g9sEkfmbyBqd49miriawp5hbNsaY4=
+X-Received: by 2002:a05:600c:a10f:b0:4bc:6f51:e8cd with SMTP id 5b1f17b1804b1-4bd938cbd8amr26649335e9.1.1797414656394;
+        Wed, 16 Dec 2026 01:50:56 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348a0basm32628225e9.2.2026.12.16.01.50.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:50:55 -0800 (PST)
+Message-ID: <3857a0bc-99c2-45d6-a602-e7bc6f6d1463@linaro.org>
+Date: Wed, 16 Dec 2026 09:50:54 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,153 +92,271 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DM4PR12MB9734:EE_
-X-MS-Office365-Filtering-Correlation-Id: f2cacc9a-7a97-4afe-fee1-08df5b5a0a42
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|23010399003|1800799024|366016|4143699003|5023799004|11063799006|261009223027099003|261021121427099003|261021123027099003|18002099003|22082099003|56012099006|261102123227099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	N9+Gtb3gbAziVnuIZZbvBntYS0CBMXtyBdiv6PggPNI3Pg749053KG+jQGoP7jk1qrIw4qhiexPAMiwcY8kxmrsWJCZvj+oMgTIR4hO7P3Xa9JU9Ubas9vpAutqnvXDBKBtC2idwxGY5zBpxxDeeF3s1tKmcw52TRsrB4L2J2HaYKE854VjmHaJ1MwhZOzdFhaLro9TeecGyA6IOrfK6YoqTo8eto8qm3XpfVnZfVIUTFTEasE9k3LXIwkeppIi1ZeMqd1VU4cdUZ4iXqOMbi+3j6EpMjXC6OVq2KNpRA/aNFCp+yFzMd/19TqG4VKGGd1UHFXGaMEIrHx8PlFIav6EGOHUGsSxbgYmes5XhVM0talRc0JCKbD5+boasUfWRvcqbB0Pa30ARWEGPT+sSPM82kHxfgA34bxcer2d+PyMBraEPtsyPiaDq63MfmYPKd1bRZHQ2HHt+6KfNCXH02Do1plCqc5Pbi0TTLzBIGQjTkUvmdm0L5XXUptkfLzt0MD1KDjTgRPw2/4ckdMs9mXK3XufFn/lOEs4v8meVh0LUrJcvpDJCuh1PuE0y1GW8lTJFUeJ6lAQEy3mY9Uq0K6t3Z+HUWpLlkpuqqEUKeaqxW63Vyg0yU59auZ4amyHsYauQ+RxsxHxd/e/GakGjR1vbzKaMMQaWhI53s5SufG0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(366016)(4143699003)(5023799004)(11063799006)(261009223027099003)(261021121427099003)(261021123027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dE9SZHZXZzJ4RG5wN0NkQ2tabkZMYnJXck1yYTRrQ3p6eGwvTzM3ZDZwcStv?=
- =?utf-8?B?U1ovY3BGMHBwQ2ZnUHF1MTA5WGNzaVJDTlpQTTRNaGhuKzZMQTcvaHFLcHBm?=
- =?utf-8?B?UEpYMFRubGJHZWdUNFIxcGE2MXF2MjJCa1k4K3hacEp1WTl3RnF5dVNzYi9E?=
- =?utf-8?B?cTdzeVBjTk9TVDk3NFh5U2dPcUVDeFQ1Sk4yZ2Uxa0ZOTkNZL0N6NUxTRFRR?=
- =?utf-8?B?Z2o4ak1XaGVTOGhzOW5IVG1vamdQTlR3bjNvM3Z4c25WbTFFdmdlTEhZaVp3?=
- =?utf-8?B?V054ZlJvWWxaK1Q5bjdldWdmSC80ZkFJMThhL2NwQ3ZPT1JEZUkxcFIzUFVo?=
- =?utf-8?B?VmVSSEYyUWdyMFFiR3dUREN1TnhFU3RmUkFud3BFTVVvRTZWNjB6ZFNmeDlm?=
- =?utf-8?B?YXpneFpENzBRMTd5S2NJeWhldGsrbkdqZm4wN3NaaHQveFB3bk92YkhHaFlJ?=
- =?utf-8?B?QUJFdTJWbWRSeGpHWThPZnlzZSs3WE9TR3pXOWtpNDhOblF3d0RhZXJKRkhO?=
- =?utf-8?B?RTVBQ2FIVmlPUVZIcGk3VXMxbzdWSFpsdm9ub3MxVFNMUllSRnJlQ29wSGdG?=
- =?utf-8?B?NFl6RDNmeG1nbzAyZ3JhUjdxVGpnSWlwcHp1aGJMTFZ4SFFFSHRRL2tSZTRq?=
- =?utf-8?B?TnhwajhIcFdDNnp4d2hvNzB0QnJKVzZCQm9oY05yYkJ2U0FNU0lPdkpEU1U5?=
- =?utf-8?B?S0l2N0MzdXhBcCtBc1F2MHRpKzJ1d1lYNEJrQTA2R3lJQ0RDSjFJYmNBTjlx?=
- =?utf-8?B?QkluUGpHNmNXL2RiMTZYQzZoYVI5ZVRnLzZFbXFqWU0yWGFWV0RLR0pFbDRS?=
- =?utf-8?B?WU4rUTlmTE1yOXA5cEMzWE5sWXk5Yit4Q01jUER6MFhPRVY4OGJBbHVHUllu?=
- =?utf-8?B?amZvb2xxemk0bUUyR3g3RlZ6MWFNT2lHekV1cGN1NmF0bGp2cUpleUgvMk5W?=
- =?utf-8?B?MGdYOVlVUnFXdVl1QmgxTW1Kbnlhd3EycWU5elhXaGxLYjVHTXFtZktEYlFK?=
- =?utf-8?B?NnZvMklGQm56RjlnTjg0Q0NYbENsd0xYcDliTTBpT2hFbFZVbGF5Q1UvRWZL?=
- =?utf-8?B?STVYVmxmRWlDMXhZa0l5Rkh1cW4zREVvTWlWRTdYaVM5Yk56ZGVUUzdhVzln?=
- =?utf-8?B?c21jajlDU0dtRzExaFc2ZDhRL2dmMDZyM0ZoRVdlNDBlOTNtMVlDMkZOWUxw?=
- =?utf-8?B?NVhiUy9YU284U2F4NGxvT0pzTTJ1Ri9tbFhRVWRtNmM4V0Q3Rk9TclBpdFh4?=
- =?utf-8?B?TGZLU3JnZzhSVGdMMnRCVlZweUdsZFBpck1ZZ0RSZXFqMm9KUFlxVkVZUFhq?=
- =?utf-8?B?TTBTakZFbzlsMHlTV3Q1T0c0ai81bkVGeTRsdDhRcmNYNU5waVNUY1FFaTI0?=
- =?utf-8?B?dFZYSVdQSzFhcHhib2RGTVJrcFBsSE8xYVM2U2RpcnNLc1hBNDVZYmRjTFRI?=
- =?utf-8?B?U1Byczh0T2Z6d2pmbS9NOVh2VUgvTjZjSVBBWURDZERYRXdhdnFkSUtIUUs1?=
- =?utf-8?B?ZzExbWJGMkFZWnZZUzhRUnZLbTdEaEpkNmxnc3J1TXFOckgrM3hDeWIyaW13?=
- =?utf-8?B?NzdFS2dmUVhoWXAwdVFrU0pyam81N29pT1FoSnFvZEJLUW1YeFFKaUFkUDl1?=
- =?utf-8?B?dkN4V2ZyS0NDV0xDcmhsOFJVNHF6ZGVyNGFQNGlRS0hkWEd5ZVRNNnEvcitU?=
- =?utf-8?B?eG5tU3BpcHJXOFM5WG9CRFY2RlYxbkhSZVVRZE1WNzAzbUVnQnRPUHd0YWNX?=
- =?utf-8?B?NTk1Ukxtb2VpaUJDK2NrTGtUam1KY20zdXZBdjltN0wwTVBMV0x0bm1VRldo?=
- =?utf-8?B?U3JQZFBQR1dKT1JJOGJYMnphY0J5b09Fc08rcFpDYkgraUMvaUJ3bDIrd3cz?=
- =?utf-8?B?K3VRYlFVei9pSXBXbmNBdU8yTVlWVHR1K3JVV3Ruc0dSM0x1bFNTUWdQOENL?=
- =?utf-8?B?TkVGMUJ5Q3EyOVQwV1ZjbkE0MW1oV0IvOTE1MDJLV2hWOVR2STRWb3duTnRR?=
- =?utf-8?B?cDJveG1CRG1hL3ZvQW0wZWYrL2wrRWVKZExLVDk5WkdWZVNIMFd6YXlMTmNJ?=
- =?utf-8?B?d0dSbktVSEs2OTk3OUNqRDNVWHBYQUd6QUtTOGhMM1FsVXpzSGNROUpIYzZ5?=
- =?utf-8?B?d2tXYmxBRlVZRC9sTDZvM09VdFphUUYreXQ4V2FSVzRqWEx6US9hczcwekxq?=
- =?utf-8?B?Rm9LWHVQdlozRTd3N2lIaC9BSTdXYUYzcnBEVE9hSE4xMnQyTUc5eEJjNk1j?=
- =?utf-8?B?TTlSQ0c4WHdKdWd2dFZxZTBBaFcwcFZBbUorNUlkbCtGOS9jL0F1Y1p5c1lW?=
- =?utf-8?Q?RPPDxksgFwVpU5eyZ0?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f2cacc9a-7a97-4afe-fee1-08df5b5a0a42
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:50:38.9761
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: akwXZDzb43ykO2b2cJpsTan6jK7SrcaB7hYaGgK2y89x8KvDkc0F67Xdlb0YcAcK
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB9734
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 01/36] perf jit: Add address ranges to DWARF
+ compilation units
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ Leo Yan <leo.yan@arm.com>, Amir Ayupov <aaupov@fb.com>,
+ Suyash Mahar <smahar@meta.com>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, coresight@lists.linaro.org
+References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-1-ded477841da5@linaro.org>
+ <ayGV13i1gGFB_9po@google.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <ayGV13i1gGFB_9po@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 11/3/26 09:18, Christian König wrote:
-> On 11/3/26 08:27, Krzysztof Kozlowski wrote:
->>
->> On Tue, 03 Nov 2026 06:44:57 +0000, Wentao Liang wrote:
->>> The merge order test creates an array and a chain as inputs to
->>> dma_fence_unwrap_merge(). The merge takes references to the underlying
->>> fences but does not consume the input containers. The success path only
->>> puts the merged result, leaking both the input array and the outer chain,
->>> which owns the inner chain.
->>>
->>> Put the outer chain after checking the merged result and fall through to
->>> the existing array cleanup on success as well as failure.
->>>
->>> The dma-buf-fence-unwrap KUnit suite passes all 11 tests under UML.
->>>
-> 
->>> Fixes: b1cce631e61f ("dma-buf: add selftest for fence order after merge")
->>> Cc: stable@vger.kernel.org
-> 
-> Completely agree to what Krzysztof wrote below, but additionally a <256 byte memory leak in a non-production unit test is not something I would consider relevant for backporting.
-> 
-> Unless Greg or Sasha have different opinions please don't automatically send everything with CC stable@vger.kernel.org.
 
-I took the time today to go over the patch once more, test and validated it.
 
-Even if the approach is questionable this is indeed a valid cleanup, I just dropped the Fixes and CC stable tag and pushed the result to drm-misc-next.
+On 15/12/2026 19:32, Namhyung Kim wrote:
+> Hi James,
+> 
+> On Mon, Dec 14, 2026 at 03:01:06PM +0000, James Clark wrote:
+>> The JIT ELF writer emits a line table and a compilation unit containing
+>> only DW_AT_stmt_list. LLVM locates the CU by address before looking up a
+>> source line, but the CU address range isn't written into the DWARF.
+>> Therefore it can't resolve these files even though GNU addr2line could
+>> by reading the line table directly. This means that JIT src line lookups
+>> when LLVM is used.
+> 
+> You mean it fails when LLVM is used, right?
+> 
 
-Regards,
-Christian.
+Yes it should say that, will fix.
 
+>>
+>> Pass the generated code size to the debug information writer and emit
+>> DW_AT_low_pc and DW_AT_high_pc address ranges. Also mark the compilation
+>> unit as childless to match its contents.
+>>
+>> Add a test which writes JIT debug information at a nonzero runtime load
+>> address and resolves an ELF-relative address through LLVM.
+>>
+>> Fixes: c3f8644c21df ("perf report: Support LLVM for addr2line()")
+>> Signed-off-by: James Clark <james.clark@linaro.org>
+>> ---
+>>   tools/perf/tests/genelf.c      | 70 +++++++++++++++++++++++++++++++++++++++++-
+>>   tools/perf/util/genelf.c       |  2 +-
+>>   tools/perf/util/genelf.h       |  3 +-
+>>   tools/perf/util/genelf_debug.c | 22 +++++++++----
+>>   4 files changed, 88 insertions(+), 9 deletions(-)
+>>
+>> diff --git a/tools/perf/tests/genelf.c b/tools/perf/tests/genelf.c
+>> index 95f3be1b683a..4d23778c1979 100644
+>> --- a/tools/perf/tests/genelf.c
+>> +++ b/tools/perf/tests/genelf.c
+>> @@ -5,6 +5,8 @@
+>>   #include <string.h>
+>>   #include <unistd.h>
+>>   #include <linux/compiler.h>
+>> +#include <linux/kernel.h>
+>> +#include <linux/unaligned.h>
+>>   
+>>   #include "debug.h"
+>>   #include "tests.h"
+>> @@ -12,6 +14,8 @@
+>>   #ifdef HAVE_JITDUMP
+>>   #include <libelf.h>
+>>   #include "../util/genelf.h"
+>> +#include "../util/jitdump.h"
+>> +#include "../util/llvm.h"
+>>   #endif
+>>   
+>>   #define TEMPL "/tmp/perf-test-XXXXXX"
+>> @@ -50,4 +54,68 @@ static int test__jit_write_elf(struct test_suite *test __maybe_unused,
+>>   #endif
+>>   }
+>>   
+>> -DEFINE_SUITE("Test jit_write_elf", jit_write_elf);
+>> +static int test__jit_write_elf_dwarf(struct test_suite *test __maybe_unused,
+>> +				     int subtest __maybe_unused)
+>> +{
+>> +#if defined(HAVE_JITDUMP) && defined(HAVE_LIBDW_SUPPORT) && defined(HAVE_LIBLLVM_SUPPORT)
+>> +	const uint64_t load_addr = 0x12340000;
+>> +	static const char filename[] = "jit.c";
+>> +	unsigned char code[16] = { 0 };
+>> +	unsigned char debug[2 * (sizeof(struct debug_entry) + sizeof(filename))];
+>> +	struct debug_entry *entry = (struct debug_entry *)debug;
+>> +	char path[] = TEMPL;
+>> +	char *file = NULL;
+>> +	unsigned int line = 0;
+>> +	int fd, ret = TEST_FAIL;
+>> +
+>> +	/* The second row terminates the first row's source-line range. */
+>> +	for (int i = 0; i < 2; i++) {
+>> +		put_unaligned(load_addr + i * 8, &entry->addr);
+>> +		put_unaligned(42 + i, &entry->lineno);
+>> +		put_unaligned(0, &entry->discrim);
+>> +		memcpy(entry + 1, filename, sizeof(filename));
+>> +		entry = debug_entry_next(entry);
+>> +	}
+>> +
+>> +	fd = mkstemp(path);
+>> +	if (fd < 0) {
+>> +		perror("mkstemp failed");
+>> +		return TEST_FAIL;
+>> +	}
+>> +
+>> +	if (jit_write_elf(fd, load_addr, "main", code, sizeof(code),
+>> +			  debug, 2, NULL, 0, 0))
+>> +		goto out;
+>> +
+>> +	/* LLVM must find the CU from the ELF address before reading its lines. */
+>> +	if (llvm__addr2line(path, GEN_ELF_TEXT_OFFSET + 4, &file, &line,
+>> +			    NULL, false, NULL, NULL) <= 0) {
+>> +		pr_debug("LLVM could not resolve the JIT source line\n");
+>> +		goto out;
+>> +	}
+>> +	if (!file || strcmp(file, filename) || line != 42) {
+>> +		pr_debug("Unexpected JIT source line: %s:%u\n", file ?: "??", line);
+>> +		goto out;
+>> +	}
+>> +	ret = TEST_OK;
+>> +out:
+>> +	free(file);
+>> +	close(fd);
+>> +	unlink(path);
+>> +	return ret;
+>> +#else
+>> +	return TEST_SKIP;
+>> +#endif
+>> +}
+>> +
+>> +static struct test_case tests__jit_write_elf[] = {
+>> +	TEST_CASE("Write JIT ELF", jit_write_elf),
+>> +	TEST_CASE_REASON("Resolve JIT ELF source line with LLVM", jit_write_elf_dwarf,
+>> +			 "requires JIT dump, libdw and LLVM support"),
+>> +	{ .name = NULL, }
+>> +};
+>> +
+>> +struct test_suite suite__jit_write_elf = {
+>> +	.desc = "Test jit_write_elf",
+>> +	.test_cases = tests__jit_write_elf,
+>> +};
+>> diff --git a/tools/perf/util/genelf.c b/tools/perf/util/genelf.c
+>> index 14882def9704..fc145f9401d2 100644
+>> --- a/tools/perf/util/genelf.c
+>> +++ b/tools/perf/util/genelf.c
+>> @@ -449,7 +449,7 @@ jit_write_elf(int fd, uint64_t load_addr __maybe_unused, const char *sym,
+>>   
+>>   #ifdef HAVE_LIBDW_SUPPORT
+>>   	if (debug && nr_debug_entries) {
+>> -		retval = jit_add_debug_info(e, load_addr, debug, nr_debug_entries);
+>> +		retval = jit_add_debug_info(e, load_addr, csize, debug, nr_debug_entries);
+>>   		if (retval)
+>>   			goto error;
+>>   	} else
+>> diff --git a/tools/perf/util/genelf.h b/tools/perf/util/genelf.h
+>> index 9f0b875d6548..67309794239a 100644
+>> --- a/tools/perf/util/genelf.h
+>> +++ b/tools/perf/util/genelf.h
+>> @@ -10,7 +10,8 @@ int jit_write_elf(int fd, uint64_t code_addr, const char *sym,
+>>   		  void *unwinding, uint64_t unwinding_header_size, uint64_t unwinding_size);
+>>   #ifdef HAVE_LIBDW_SUPPORT
+>>   /* genelf_debug.c */
+>> -int jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries);
+>> +int jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
+>> +		       void *debug, int nr_debug_entries);
+>>   #endif
+>>   
+>>   #if   defined(__arm__)
+>> diff --git a/tools/perf/util/genelf_debug.c b/tools/perf/util/genelf_debug.c
+>> index 7d9ef43aa6ac..a124ab40f36b 100644
+>> --- a/tools/perf/util/genelf_debug.c
+>> +++ b/tools/perf/util/genelf_debug.c
+>> @@ -449,9 +449,13 @@ add_debug_abbrev(struct buffer_ext *be)
+>>   {
+>>           emit_unsigned_LEB128(be, 1);
+>>           emit_unsigned_LEB128(be, DW_TAG_compile_unit);
+>> -        emit_unsigned_LEB128(be, DW_CHILDREN_yes);
+>> +	emit_unsigned_LEB128(be, DW_CHILDREN_no);
+>>           emit_unsigned_LEB128(be, DW_AT_stmt_list);
+>>           emit_unsigned_LEB128(be, DW_FORM_data4);
+>> +	emit_unsigned_LEB128(be, DW_AT_low_pc);
+>> +	emit_unsigned_LEB128(be, DW_FORM_addr);
+>> +	emit_unsigned_LEB128(be, DW_AT_high_pc);
+>> +	emit_unsigned_LEB128(be, DW_FORM_addr);
 > 
-> Regards,
-> Christian.
+> Broken whitespaces.
 > 
->>> Assisted-by: DeepSeek-V4.1-Flash and OpenAI Codex
->>> Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
->>> ---
->>>  drivers/dma-buf/st-dma-fence-unwrap.c | 2 +-
->>>  1 file changed, 1 insertion(+), 1 deletion(-)
->>>
->>
->>
->>
->> Multiple things here:
->> 1. Your team ignored completely previous feedback. Multiple times.
->>
->> 2. You use multiple identities with this email, thus I doubt
->>    that we speak with an actual person.
->>
->> 3. Your bot does not even bother running checkpatch, right?
->>
->> 4. Nothing of this was reproduced nor tested.
->>
->> 5. Finally, the same feedback:
->> You sent multiple independent patches, to multiple independent
->> subsystems. The amount of these patches clearly suggest this was
->> AI generated and most likely not tested.
->>
->> More importantly, you sent all this work without properly organizing
->> relevant patches into patchsets. This makes reviewing difficult
->> and might cause multiple reviewers to address the same issue.
->> Replying to the entire set is impossible and requires handling each
->> patch independently, instead of applying or discarding the set.
->> Maintainers also won't see the bigger picture of your work. Quite
->> worrying.
->>
->> This is on the verge of hostile patch: bomb us with so many
->> contributions, we won't be able to handle them in efficient manner,
->> like responding ONCE to ask you to slow down.  Considering all this
->> is untested and LLM generated, I have even more doubts whether this
->> should be considered for review.
->>
->> Please read kernel documentation BEFORE posting more work. It will
->> explain you how to identify subsystems, how to organize your work per
->> subsystem (so a patchset grouping multiple patches with a short cover
->> letter), how to document usage of LLM and what you should not do
->> if this was posted in a good faith.
->>
->> Best regards,
->> Krzysztof
->>
->>
->>
->>
+> Thanks,
+> Namhyung
 > 
+> 
+
+Oops, this function has spaces for some reason. Will use spaces so it's 
+consistent.
+
+>>           emit_unsigned_LEB128(be, 0);
+>>           emit_unsigned_LEB128(be, 0);
+>>           emit_unsigned_LEB128(be, 0);
+>> @@ -459,9 +463,11 @@ add_debug_abbrev(struct buffer_ext *be)
+>>   
+>>   static void
+>>   add_compilation_unit(struct buffer_ext *be,
+>> -		     size_t offset_debug_line)
+>> +		     size_t offset_debug_line, int code_size)
+>>   {
+>>   	struct compilation_unit_header *comp_unit_header;
+>> +	uintptr_t low_pc = GEN_ELF_TEXT_OFFSET;
+>> +	uintptr_t high_pc = low_pc + code_size;
+>>   	size_t old_size = buffer_ext_size(be);
+>>   
+>>   	buffer_ext_add(be, &default_comp_unit_header,
+>> @@ -469,6 +475,9 @@ add_compilation_unit(struct buffer_ext *be,
+>>   
+>>   	emit_unsigned_LEB128(be, 1);
+>>   	emit_uword(be, offset_debug_line);
+>> +	/* DW_FORM_addr uses the address size declared in the CU header. */
+>> +	buffer_ext_add(be, &low_pc, sizeof(low_pc));
+>> +	buffer_ext_add(be, &high_pc, sizeof(high_pc));
+>>   
+>>   	comp_unit_header = buffer_ext_addr(be) + old_size;
+>>   	comp_unit_header->total_length = (buffer_ext_size(be) - old_size) -
+>> @@ -476,7 +485,7 @@ add_compilation_unit(struct buffer_ext *be,
+>>   }
+>>   
+>>   static int
+>> -jit_process_debug_info(uint64_t code_addr,
+>> +jit_process_debug_info(uint64_t code_addr, int code_size,
+>>   		       void *debug, int nr_debug_entries,
+>>   		       struct buffer_ext *dl,
+>>   		       struct buffer_ext *da,
+>> @@ -489,7 +498,7 @@ jit_process_debug_info(uint64_t code_addr,
+>>   		put_unaligned(get_unaligned(&ent->addr) - code_addr, &ent->addr);
+>>   		ent = debug_entry_next(ent);
+>>   	}
+>> -	add_compilation_unit(di, buffer_ext_size(dl));
+>> +	add_compilation_unit(di, buffer_ext_size(dl), code_size);
+>>   	add_debug_line(dl, debug, nr_debug_entries, GEN_ELF_TEXT_OFFSET);
+>>   	add_debug_abbrev(da);
+>>   	if (0) buffer_ext_dump(da, "abbrev");
+>> @@ -498,7 +507,8 @@ jit_process_debug_info(uint64_t code_addr,
+>>   }
+>>   
+>>   int
+>> -jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries)
+>> +jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
+>> +		   void *debug, int nr_debug_entries)
+>>   {
+>>   	Elf_Data *d;
+>>   	Elf_Scn *scn;
+>> @@ -510,7 +520,7 @@ jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries
+>>   	buffer_ext_init(&di);
+>>   	buffer_ext_init(&da);
+>>   
+>> -	if (jit_process_debug_info(code_addr, debug, nr_debug_entries, &dl, &da, &di))
+>> +	if (jit_process_debug_info(code_addr, code_size, debug, nr_debug_entries, &dl, &da, &di))
+>>   		goto out;
+>>   
+>>   	/*
+>>
+>> -- 
+>> 2.43.0
+>>
 
