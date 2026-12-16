@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407116;
-	b=FRS3ghp/84AX1nvICNHLKhwlUPm1viljpaLROxNr91LmJDHSnWQwWfn95ooAAoQg+498
-	 zILQk5I/3ajIGGqL1U25P+wrvw1YQJYmreh+A1GH5I663r4DpCXPdBsYhKBzJ6Vn7l2SO
-	 DwhG1wEJXyE1Ax82N90ZGmxiJ7OjE/aZBfcK5lpBmcJZrCSaB09KNbJWx49yo/3+aGV9N
-	 TXoxLgpTft+/MUjCvlYFGIxfmaDcUxH78KuDg6HiISMJS3Bmj8ptVMLXlLSwSoN1hFDgZ
-	 1auz0Yo9LEtzBuDhCogQtCdQP/kssZW4CRmUjulMSxH2iVerTotY2Dl30CDsZ66J7pQ==
+	t=1797407120;
+	b=FcJVtuzGapfL9CH1e6HEvQbSWBZrUD4nRbtfsmVhwojg1kGeXm2CKZclkqFllOJcfRJG
+	 QqdvZuJJnpc85rrLTsooIZ+rNcbcua4934B/CoWnd1j8p5g1VQ+E6V0YAUIQGi/kKPnY4
+	 gbnrJLD6kucw8OhfiUS36S42sQ5WLZfKbhNxPJV10Uv1ecbN0zHjVufUk/Fq0Z5FmvL01
+	 Jz12/HofXonS6/fGq3kQF9HbebC0egOXT+w66q4ttWmPf6lCavAwrcl5NVAB5qvmYMmUL
+	 Y+bP75i0ee7KrNyaYf16dHnfYmAju3WDyfgzc0oqbh1Cy+k+SKvbuxljDCJwdyWDCZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407120;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=cuM5MjSlFIAb76dO5n0vmdxP/HTBwds3h6xhxWP4ev8=;
-	b=tkyqJuPIesvOlTdYiTVxT0mIchO0i1osj87VAlBztZKTlrU6rvvSQpLtw60sSnFSomgN
-	 wEjThrHGy+cmdHwCIMbA6Ecv2ee8CYa2o80wE+O5m8vPLN7Z3hWjgvxTKnkZhrvpZl5Cz
-	 r6VxoDhYVvgPZQpEnyBfzxcadk+ayylfzzadPVYnhQZdBSSWccFwtrAZuvdQRb8RUYlFs
-	 lqZCLftMlOr4gJwLtNoZk6V6JiYoz4NiHCHRvZOEGv/yIbHNkN1xRT8w//UbX4UdjG6yW
-	 CcTh8Q2HYUkfIyxSy28KzNR4PEOXzlvRiz99es+rOam8qMYdJQY10IL7VNTyI0/IHUg==
+	bh=TaUgNnYEor3+RF9Ny5HtOQcTohC+s7LJvUWrjHVdu+o=;
+	b=wtmdo1W55IgaG97gNS5squAwhs9QZLv6oV7I5y9j8T2p2eGZtN/BszWyuL9itoODAYur
+	 7yh1YWc3+RF88NDXMnnYpkydjURIfdQ8dIDAz7z+mA3MXHLI1L0vxmGwgDHzUW17gpIpR
+	 jLi8VgkrXm/HH48p2T0KClJtQx+lZl8PSKriQrIjoazUB/TOlnBTq348fcDOvyPv+Hq7g
+	 rQFHOOgCcK4v+M5Fiz1fvM7X9eOwOYWpBiq57VHUrikgA7Fs6KMH3mRLRfuDWQNvcG9gc
+	 /oDJtrZyftoMjbQSI8y3yleYWosrso0X8Tc0zk395NWwejyapdTfogZPcOkWz7bvcuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ud1mkKTz;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IYZ1PdeP;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D800606A32F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D800606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689FA606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 689FA606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ud1mkKTz
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a489564e1so1321000eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IYZ1PdeP
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so2230054a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407115; x=1798011915; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797407120; x=1798011920; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cuM5MjSlFIAb76dO5n0vmdxP/HTBwds3h6xhxWP4ev8=;
-        b=Ud1mkKTzpFcDOI3rBY24ykwE5FW7oDRD1QKdWxcvYqX5iNtCpqABoJc9rVgFneIvFe
-         20TgAMH1C/NYVZDYm9PzAFF+73nx9mhXPytaKqUcdLkUWoUkAPDK8gG7yekRop4hfojv
-         O+qdt9NHOOvQ/Fi2vThwSG4fGNjUXZDMAFvDn99un3Jfbis1a2Gx74iAFULpRCHn3/Sy
-         K1P2MBh+Xtc4LUNFj7tSLxHeMTq7rb0eB14380vkIizCU8taT7/6D0NWJNcYaUAUo/eM
-         9081VAgS8q2RE+o1VzLQHrUK20OKQ0Rpj1C3M089SJ9V1k9wR6SCtBdlacD7CdNd1kmv
-         CLxQ==
+        bh=TaUgNnYEor3+RF9Ny5HtOQcTohC+s7LJvUWrjHVdu+o=;
+        b=IYZ1PdeP/tJcsqPuUZeg+rFW+uj6zsBEyXid3irN96QTdVETBCVATqmSv+GqKGK+Tq
+         eMX+FrFTttLnXNV6iXiqjpfRFLBF3FmOs3dS9CvzaWP3vsXNxc6hw+mQtNXD9vVC5p3A
+         Nrz6w8950x1cDsN4zbuuXmHE7Q8QP3yF8aUhfClY7HZ3LzjzDK0sl/YrQpzWbeYpdCdw
+         XAKTSHzFy+qZPCQjMdpHe4hUcJRVa53tn1U6w7R9Cc1T8XWBdEHUaLdIl61+gsbMbQGV
+         oNU5Cjld+Q9tEiYybEIYYf/q3FXAepH8BzRtjz994f0wx8Xf9KqNcL5859CwfD0X/bQe
+         JzUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407115; x=1798011915;
+        d=1e100.net; s=20260707; t=1797407120; x=1798011920;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cuM5MjSlFIAb76dO5n0vmdxP/HTBwds3h6xhxWP4ev8=;
-        b=BaXv21Ta4BF9u7I8e12NHInDhaKJY+iaU14A4q4ii66S51v7wrbl7tO+/fhQDuu9BG
-         f1W5uyXE7rnQryzzFepfgngmHov/dQBLP0PRIk4vJzAN0M5dX5jlZzOpiYAW8LMGKRqU
-         D9B4tHGAxAEJ3ZsJR37NO2yq7Jiyv54CjRZk+VF/CMr1GK3WbnhtfF59WYob/2NFFfYj
-         BWK9aWtOPNG9/1RV8f9W/5Tvsa1WxSh2aynaV12zE4EKZdm5fxr5mRUc9pjG4umuxzaf
-         WnPrXIT6wPOeY63yruQlWw7QBRn3ZcGzKj04AyznAIPt2s+0fIMnd+8KsmUTxjKSAArK
-         BPxA==
-X-Forwarded-Encrypted: i=1; AL+hErHVZXATrIJg+L6VIjs8L2sQ0sNnIbT2+RqOKwEsI/LPaZEt/ShNfeRzXGdnb0UlbJZDN0IEvps+2UGbCbY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvCRux8S20HRdg4uleK2zuGrN+VC1KnnnNrwsR393g7VWUgDb0
-	/vqTmRXcVMZFVHBOUPGOTyyACeOOKfxR9DHiv9UMChChuda1isC1+1C+QruqGPYmqMDq5WhOwpd
-	2s98lHSiUdQ==
-X-Received: from dybso16.prod.google.com ([2002:a05:7301:6910:b0:387:46b7:3e71])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8b2b:b0:387:13e7:d0bf
- with SMTP id 5a478bee46e88-38a576588d4mr1702735eec.12.1797407114994; Tue, 15
- Dec 2026 23:45:14 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:44:47 -0800
+        bh=TaUgNnYEor3+RF9Ny5HtOQcTohC+s7LJvUWrjHVdu+o=;
+        b=Q3kqMuBBIx5oJowgOLDytauq4V/Ln63h/Qg8qZmUKHubgwSk6oOYmDbUAACCKF5qpN
+         u3slwBh47M0fMiTDNzD24+w+4TtsqGJDGpDlv95h6nweVLcMw4UgYyxaSE4g0RAvrASF
+         20/60yWSXHqptlDAY3AkUL1R9oqmX5DXZcMtZgnP2o5zRKS7RcXwR9EHtBDvz77TH/XC
+         6Aiyl9/ZaUggG9NbF1zGFV0KmGAG7oyHUlKRFXyhAcCpVE/boL8fF3HF3SJEdSoPxCmH
+         0NRh8lkNepm4Y7fOW8FjqXmPvG7yCAhzjvvO1XGWL3yjRzTXWQVU9E65XT62dw1Mh22I
+         IVGw==
+X-Forwarded-Encrypted: i=1; AL+hErEi+pAqQUCqllyCm1KXK4nuMXWYveGSYIvYOc4WbYjMAG1cATBKbjxmhNWc2oQMppO2QALajKHQj3Un5Pw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENYYZG93czJdcGlEZ2043QHthG/7siqJijkXbsaQwSyGQXb5gl
+	Qf2ln80vkCvks6jG62E+sC5XVHLKMO86Uuf/QTBMiVeWZpZAb7N34rbE2bzO+QsoX4aBhxETz+Q
+	Ky86Ie0SHHg==
+X-Received: from pjbhi13.prod.google.com ([2002:a17:90b:30cd:b0:3b4:fbee:a0f4])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3808:b0:3ad:a462:f07f
+ with SMTP id 98e67ed59e1d1-3b94c9891d5mr1197451a91.45.1797407119468; Tue, 15
+ Dec 2026 23:45:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:48 -0800
 In-Reply-To: <20261216074458.971558-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216074458.971558-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216074458.971558-7-irogers@google.com>
-Subject: [PATCH 06/16] perf x86 evlist: Insert topdown slots per PMU and CPU map
+Message-ID: <20261216074458.971558-8-irogers@google.com>
+Subject: [PATCH 07/16] perf parse-events: Isolate parse errors across
+ multi-PMU probing
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -94,112 +95,239 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Previously, arch_evlist__add_required_events() stopped as soon as any
-slots event existed in the evlist or inserted a single slots event using
-the first topdown metric event's CPU map. When topdown metric events are
-scoped to different CPU maps (for example via cpu= or topology
-modifiers) and split into separate groups, groups without a matching
-slots leader fail perf_event_open(2) with -EINVAL.
+When parse_events_add_numeric(), parse_events_multi_pmu_add(), or
+parse_events_multi_pmu_add_or_add_pmu() probe multiple candidate PMUs,
+an individual PMU may fail while another candidate PMU succeeds (for
+example, a core-scoped modifier matching cpu_core but not cpu_atom on a
+hybrid host). Previously, errors recorded by skipped PMUs remained in
+parse_state->error and could surface as stale diagnostics if a later
+event in the same -e list failed to parse.
 
-Ensure every topdown metric event has a slots event on the same PMU and
-CPU map, inserting one per distinct (PMU, evsel->core.cpus) combination
-that lacks a matching slots event.
+Buffer errors into a temporary parse_events_error while probing
+candidates, discarding them if at least one candidate succeeds and
+splicing them back into parse_state->error only when all candidates
+fail. Also allow wildcard numeric probing in parse_events_add_numeric()
+to succeed when at least one core PMU matches.
 
-Fixes: 8dcd27b1b866 ("perf parse-events: Fix missing slots for Intel topdown metric events")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/arch/x86/util/evlist.c | 64 +++++++++++++++++++++++++------
- 1 file changed, 52 insertions(+), 12 deletions(-)
+ tools/perf/util/parse-events.c | 133 +++++++++++++++++++++++++--------
+ 1 file changed, 101 insertions(+), 32 deletions(-)
 
-diff --git a/tools/perf/arch/x86/util/evlist.c b/tools/perf/arch/x86/util/evlist.c
-index 75e9d00a1494..bed69f3dea50 100644
---- a/tools/perf/arch/x86/util/evlist.c
-+++ b/tools/perf/arch/x86/util/evlist.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <string.h>
-+#include <perf/cpumap.h>
- #include "../../../util/evlist.h"
- #include "../../../util/evsel.h"
- #include "topdown.h"
-@@ -82,26 +83,65 @@ int arch_evlist__cmp(const struct evsel *lhs, const struct evsel *rhs)
- 	return lhs->core.idx - rhs->core.idx;
+diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
+index c128896dffca..5550c15885f5 100644
+--- a/tools/perf/util/parse-events.c
++++ b/tools/perf/util/parse-events.c
+@@ -1482,6 +1482,20 @@ static int __parse_events_add_numeric(struct parse_events_state *parse_state,
+ 	return ret;
  }
  
 +/**
-+ * evsel__matches_slots() - Check if a slots event can lead a topdown metric.
-+ * @slots: Candidate topdown slots event.
-+ * @metric: Topdown metric event requiring a slots leader.
-+ *
-+ * Return: %true if @slots and @metric belong to the same PMU and have equal
-+ *         CPU maps, %false otherwise.
++ * parse_events_error__splice() - Move buffered parse errors into @dst or free them.
++ * @dst: Destination error list, or %NULL to discard @src.
++ * @src: Source error list to transfer or clean up.
 + */
-+static bool evsel__matches_slots(const struct evsel *slots,
-+				 const struct evsel *metric)
++static void parse_events_error__splice(struct parse_events_error *dst,
++				       struct parse_events_error *src)
 +{
-+	if (evsel__find_pmu(slots) != evsel__find_pmu(metric))
-+		return false;
-+
-+	return perf_cpu_map__equal(slots->core.cpus, metric->core.cpus);
++	if (dst)
++		list_splice_init(&src->list, &dst->list);
++	else
++		parse_events_error__exit(src);
 +}
 +
-+/**
-+ * arch_evlist__add_required_events() - Insert missing x86 topdown slots events.
-+ * @list: List of parsed &struct evsel entries to inspect and augment.
-+ *
-+ * On Intel CPUs with perf metrics, every topdown metric group must be led by a
-+ * slots event on the same PMU and CPU map. Insert a slots event for each
-+ * distinct (PMU, CPU map) combination that has topdown metric events without a
-+ * matching slots event.
-+ *
-+ * Return: %0 on success, or %-ENOMEM if allocating a slots event fails.
-+ */
- int arch_evlist__add_required_events(struct list_head *list)
- {
--	struct evsel *pos, *metric_event = NULL;
-+	struct evsel *pos, *slots;
- 	int idx = 0;
- 
- 	if (!topdown_sys_has_perf_metrics())
- 		return 0;
- 
-+	list_for_each_entry(pos, list, core.node)
-+		idx++;
+ int parse_events_add_numeric(struct parse_events_state *parse_state,
+ 			     struct list_head *list,
+ 			     u32 type, u64 config,
+@@ -1494,6 +1508,12 @@ int parse_events_add_numeric(struct parse_events_state *parse_state,
+ 	/* Wildcards on numeric values are only supported by core PMUs. */
+ 	if (wildcard && perf_pmus__supports_extended_type()) {
+ 		struct evsel *first_wildcard_match = NULL;
++		struct parse_events_error *orig_err = parse_state->error;
++		struct parse_events_error tmp_err;
++		int ok = 0, last_ret = 0;
 +
- 	list_for_each_entry(pos, list, core.node) {
--		if (arch_is_topdown_slots(pos)) {
--			/* Slots event already present, nothing to do. */
++		parse_events_error__init(&tmp_err);
++		parse_state->error = &tmp_err;
+ 		while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
+ 			int ret;
+ 
+@@ -1505,14 +1525,29 @@ int parse_events_add_numeric(struct parse_events_state *parse_state,
+ 							 type, pmu->type,
+ 							 config, head_config,
+ 							 first_wildcard_match);
+-			if (ret)
++			if (ret == -ENOMEM) {
++				parse_state->error = orig_err;
++				parse_events_error__exit(&tmp_err);
+ 				return ret;
++			}
++			if (ret) {
++				last_ret = ret;
++				continue;
++			}
++			ok++;
+ 			if (first_wildcard_match == NULL)
+ 				first_wildcard_match =
+ 					container_of(list->prev, struct evsel, core.node);
+ 		}
+-		if (found_supported)
 -			return 0;
-+		bool has_slots = false;
-+		int ret;
++		parse_state->error = orig_err;
++		if (ok || !last_ret) {
++			parse_events_error__exit(&tmp_err);
++			if (found_supported)
++				return 0;
++		} else {
++			parse_events_error__splice(orig_err, &tmp_err);
++			return last_ret;
++		}
+ 	}
+ 	return __parse_events_add_numeric(parse_state, list, perf_pmus__find_by_type(type),
+ 					type, /*extended_type=*/0, config, head_config,
+@@ -1712,39 +1747,54 @@ int parse_events_multi_pmu_add(struct parse_events_state *parse_state,
+ 
+ 	INIT_LIST_HEAD(list);
+ 
+-	while ((pmu = perf_pmus__scan_for_event(pmu, event_name)) != NULL) {
++	{
++		struct parse_events_error *orig_err = parse_state->error;
++		struct parse_events_error tmp_err;
+ 
+-		if (parse_events__filter_pmu(parse_state, pmu))
+-			continue;
++		parse_events_error__init(&tmp_err);
++		parse_state->error = &tmp_err;
+ 
+-		if (!perf_pmu__have_event(pmu, event_name))
+-			continue;
++		while ((pmu = perf_pmus__scan_for_event(pmu, event_name)) != NULL) {
+ 
+-		if (!parse_events_add_pmu(parse_state, list, pmu,
+-					  &parsed_terms, first_wildcard_match)) {
+-			struct strbuf sb;
++			if (parse_events__filter_pmu(parse_state, pmu))
++				continue;
+ 
+-			strbuf_init(&sb, /*hint=*/ 0);
+-			parse_events_terms__to_strbuf(&parsed_terms, &sb);
+-			pr_debug("%s -> %s/%s/\n", event_name, pmu->name, sb.buf);
+-			strbuf_release(&sb);
+-			ok++;
++			if (!perf_pmu__have_event(pmu, event_name))
++				continue;
 +
-+		if (!arch_is_topdown_metrics(pos))
-+			continue;
++			if (!parse_events_add_pmu(parse_state, list, pmu,
++						  &parsed_terms, first_wildcard_match)) {
++				struct strbuf sb;
 +
-+		list_for_each_entry(slots, list, core.node) {
-+			if (arch_is_topdown_slots(slots) &&
-+			    evsel__matches_slots(slots, pos)) {
-+				has_slots = true;
-+				break;
++				strbuf_init(&sb, /*hint=*/ 0);
++				parse_events_terms__to_strbuf(&parsed_terms, &sb);
++				pr_debug("%s -> %s/%s/\n", event_name, pmu->name, sb.buf);
++				strbuf_release(&sb);
++				ok++;
++			}
++			if (first_wildcard_match == NULL && !list_empty(list))
++				first_wildcard_match =
++					container_of(list->prev, struct evsel, core.node);
+ 		}
+-		if (first_wildcard_match == NULL && !list_empty(list))
+-			first_wildcard_match = container_of(list->prev, struct evsel, core.node);
+-	}
+ 
+-	if (parse_state->fake_pmu) {
+-		if (!parse_events_add_pmu(parse_state, list, perf_pmus__fake_pmu(), &parsed_terms,
+-					  first_wildcard_match)) {
+-			struct strbuf sb;
++		if (parse_state->fake_pmu) {
++			if (!parse_events_add_pmu(parse_state, list, perf_pmus__fake_pmu(),
++						  &parsed_terms, first_wildcard_match)) {
++				struct strbuf sb;
+ 
+-			strbuf_init(&sb, /*hint=*/ 0);
+-			parse_events_terms__to_strbuf(&parsed_terms, &sb);
+-			pr_debug("%s -> fake/%s/\n", event_name, sb.buf);
+-			strbuf_release(&sb);
+-			ok++;
++				strbuf_init(&sb, /*hint=*/ 0);
++				parse_events_terms__to_strbuf(&parsed_terms, &sb);
++				pr_debug("%s -> fake/%s/\n", event_name, sb.buf);
++				strbuf_release(&sb);
++				ok++;
 +			}
  		}
--		if (metric_event == NULL && arch_is_topdown_metrics(pos))
--			metric_event = pos;
--		idx++;
--	}
--	if (metric_event == NULL) {
--		/* No topdown metric events, nothing to do. */
--		return 0;
-+		if (has_slots)
-+			continue;
 +
-+		ret = topdown_insert_slots_event(list, ++idx, pos);
-+		if (ret)
-+			return ret;
++		parse_state->error = orig_err;
++		if (ok)
++			parse_events_error__exit(&tmp_err);
++		else
++			parse_events_error__splice(orig_err, &tmp_err);
  	}
--	return topdown_insert_slots_event(list, idx + 1, metric_event);
-+	return 0;
- }
+ 
+ out_err:
+@@ -1768,24 +1818,34 @@ int parse_events_multi_pmu_add_or_add_pmu(struct parse_events_state *parse_state
+ 	int ok = 0;
+ 	char *help;
+ 	struct evsel *first_wildcard_match = NULL;
++	struct parse_events_error *orig_err = parse_state->error;
++	struct parse_events_error tmp_err;
+ 
+ 	*listp = malloc(sizeof(**listp));
+ 	if (!*listp)
+ 		return -ENOMEM;
+ 
+ 	INIT_LIST_HEAD(*listp);
++	parse_events_error__init(&tmp_err);
++	parse_state->error = &tmp_err;
+ 
+ 	/* Attempt to add to list assuming event_or_pmu is a PMU name. */
+ 	pmu = perf_pmus__find(event_or_pmu);
+ 	if (pmu && !parse_events_add_pmu(parse_state, *listp, pmu, const_parsed_terms,
+-					 first_wildcard_match))
++					 first_wildcard_match)) {
++		parse_state->error = orig_err;
++		parse_events_error__exit(&tmp_err);
+ 		return 0;
++	}
+ 
+ 	if (parse_state->fake_pmu) {
+ 		if (!parse_events_add_pmu(parse_state, *listp, perf_pmus__fake_pmu(),
+ 					  const_parsed_terms,
+-					  first_wildcard_match))
++					  first_wildcard_match)) {
++			parse_state->error = orig_err;
++			parse_events_error__exit(&tmp_err);
+ 			return 0;
++		}
+ 	}
+ 
+ 	pmu = NULL;
+@@ -1806,14 +1866,23 @@ int parse_events_multi_pmu_add_or_add_pmu(struct parse_events_state *parse_state
+ 				container_of((*listp)->prev, struct evsel, core.node);
+ 		}
+ 	}
+-	if (ok)
++	if (ok) {
++		parse_state->error = orig_err;
++		parse_events_error__exit(&tmp_err);
+ 		return 0;
++	}
+ 
+ 	/* Failure to add, assume event_or_pmu is an event name. */
+ 	zfree(listp);
+ 	if (!parse_events_multi_pmu_add(parse_state, event_or_pmu,
+-					const_parsed_terms, listp, loc))
++					const_parsed_terms, listp, loc)) {
++		parse_state->error = orig_err;
++		parse_events_error__exit(&tmp_err);
+ 		return 0;
++	}
++
++	parse_state->error = orig_err;
++	parse_events_error__splice(orig_err, &tmp_err);
+ 
+ 	if (asprintf(&help, "Unable to find PMU or event on a PMU of '%s'", event_or_pmu) < 0)
+ 		help = NULL;
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
