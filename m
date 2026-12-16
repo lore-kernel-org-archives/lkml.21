@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452679;
-	b=UBpQTZ0pbTAH107lNF1kx9OlsQqUfPlOlItux6+26jtU5W4YJhayWVBurCHQxNAJhjcs
-	 V4IPY+uvndn9W08oHQsbLSg/Ywo/wLvYDft1lxvM01pqD1JLUuLCeI6IE5YvYFp+v3mwP
-	 R+F3/Cdwe1w2sVYiRQogRGAEPUQsVDr6BTqaDMdv2NvpV+7ljy4WKtbnO1c2vjSgp97FB
-	 C6rZEH3phnmkJkW3nj4sbJE0RHDHDIp5xIlKW4/E2QdxqtsZYYqCWQWV6gI7eNRTb+pgG
-	 wqL8JLxp/Ge7gYcqUJ+wfIFQGMQZy1nYhf5kupoXlWGKSRgsS589OvUnPeHzlY8QLdA==
+	t=1797452713;
+	b=T7x/alNMTS2srdq2j5TN39925GbAZ+Tge+7vnvPy1EYeauAjpg+WntQN+szND0FCuUY+
+	 gTCMo8lIRj62YcYPvmgGY0V9HpetrnNbDYVJ0FFpEJxkR0ASRsc0EdXZl0RJSWdkdg+qx
+	 qPDohbpA3AZcFtivf3scZTMa7dY80XkhSREzb6v+8HvMvKqK7LlPu3fc6buh54AgJ/UIF
+	 lKLZEENWYuAMipb/F0sj3nhtDCadR8jDPeURP6oqO1WNj/KWAYFA6l99YZPrvv4dzyQEg
+	 vW90a8dsqfEGmGZIoP5Sizj3cEvoBwZaAKTr1FIw0fsyIU/+exNRrMNPItAPTpPslxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452679;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7IU1bavushGn54J4cpnOtNrCyLFemSXo9M4b2UeZom4=;
-	b=lFcIxXRiY8H7O+LZ/Wtt3Tbr8PnPW2TgKVPXpMWtzyPCfSZIcvlOxyrsOs6aiGWQVS3g
-	 YoaM53VHiUbOrUjmAVoRF2zb4OJjIp6qSafPV2hUuOckCst5OSMc5f4EuaJsnby/mrcVY
-	 eTcmWH7aGL6AC8I5QBdsk24xaJcPBKgWwYxgZBkQE+SjMWaRg5Nw3re7o5Zk7UbVqjC3b
-	 t24hLuJRoaHDfK3LMXRWeCgytXAhjoDwPC6vtl93bFmh+Ybm1qkKQPv9W2NfNRCTuVt/J
-	 Y3OcPw3uEXNde4QsdzesDjFObJm4ckxGudbdz/yyGYtQWgGX0H3Fai1fR2PBuYU2L2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452713;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=URVNjfsls3XjTxIp1pnnRZ+pLrdUPwcc5tJ5h1ix+3Q=;
+	b=BsH/3lUrcIv1iF35uGxdOIWsVSttoOmFBvM8BjXXNzWgWOP2ufzdA9zXO29LGNy/wTRU
+	 f33mB1Tgk6S5O3sEn5ojxlJb0j7WFtuAnOiQFeZa+04fPJyEleCRxrOChGuBu1rzXbGNT
+	 Z4pbPoOLfwnUXlX6aAhoWhQoqswtfQ3Ja/QxCRJNabz36ovU47claUcSG53GBHq+scvP5
+	 SMYafSnR2npdJmCw4hEfnLOu95VrPuhsH5NrDSUko86BPswuzu2NJ5ybsxHU/Ybtfb3fG
+	 aMHxwVtkw78vufjFx04VZxr2OkdsDSQzodcpVXKronajkMx/5Z+SS4xBWdIwXr0jPrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVEhsx87;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bQykF0hW;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB186606A339;
-	Wed, 16 Dec 2026 20:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAA9606A691;
+	Wed, 16 Dec 2026 20:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAA9606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVEhsx87
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85531F00936;
-	Wed, 16 Dec 2026 20:24:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452679;
-	bh=7IU1bavushGn54J4cpnOtNrCyLFemSXo9M4b2UeZom4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aVEhsx87NbwroItbMqxVrS7YOC4ExmiLqT5UBsG+vYLaAdmJx/DO9FP3yFsKXOa/g
-	 PO9dhqBUfGoUs6Sa5rhLb2DFRZ4I3jDRgjDfG+Hc+e7G+aD5jHxDHIb33JFQPhpKBs
-	 W42ZX1QgHc/EqpVr4mm+Fsy7rfoOOjopn9EzYEQ4Jlgzdln9x8y1HOaRERU0K5P42O
-	 J9v5lv3mV/Voy21uqTdm2GsXQpTjBBuOGu9enDw3ii8VO5sgB6T//Zw2fuKWDKGtAa
-	 brYQP4Np3GtQBwOG3xrOvfaRC5pNTrzHdyWnL7/OQrJKnyuh5QRgeXMsRVTWrgK054
-	 iMCM8U3le+d+g==
-Date: Wed, 16 Dec 2026 14:24:37 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Hari Nagalla <hnagalla@ti.com>
-Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
-	mathieu.poirier@linaro.org, conor+dt@kernel.org, krzk+dt@kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x
- Single-CPU mode requirements
-Message-ID: <179745267710.4075335.10820246579927174328.robh@kernel.org>
-References: <20261207091133.2114692-1-hnagalla@ti.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bQykF0hW
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0C9A240E01B4;
+	Wed, 16 Dec 2026 20:25:04 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id UNUHZ9G92FbN; Wed, 16 Dec 2026 20:25:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797452701; bh=URVNjfsls3XjTxIp1pnnRZ+pLrdUPwcc5tJ5h1ix+3Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bQykF0hWMtUegribgsqZrxKqbr0ESks+9puDTCKcu0K4RVYtpDn6EY/Hjnp5Ktf40
+	 iLiKRrZSkZ0q9RyyOHDqtt3Jjl3irAyv0iMW/Y+rBXLdnYQbMFzzjf6OGwr1V9t78Z
+	 nN37rQkZeXc8YbzyEuBJ7aB2FjEZzJtBzgl/WE07oxOeye+Q7xhPhUxDfColMAW6Qm
+	 DInZ7AcS+w3UX0NKit4gQVmONNaAXfPEt+wQ2bru6a1UQ1Q3qRaqUtZ7vdxm4WPPCb
+	 KGq581bAaIpMFHwXW8TJnfnj0l2CQxyEXeEkrdw2ZjAiwRkvaq1pYPUPcIFrFonUHt
+	 lcHBnD89UIuNUWbPLtF72tYnkZF69/H3rSD3N21/ILX+dFtpj2PrPUBtWiw0CuNYIm
+	 CnECfrTyrIvM2rYRQ7+pCZuANOgdLWedU4PjNrf9/LwhuHdZPzbig6fGjcLW9TasgV
+	 f8ig+hfMuDlbWUzp7m4qHKuTZQ52L/C1oVl67K6CsqTyBoRqqFa6jpQ0ydjNm/9cCL
+	 XmpnS7yG7PVQr70+uCRhBwZ1Un1gcF/NDpEJF70vXZdPbwZAqHsxcZF9LHsS2+ksNs
+	 +mv0XA6mbhQsUWVVtPUIqm9w/om0BMTml/R2KrWPk2yatWeswzwLWXfqcvd9N1FdGZ
+	 hB25SgDFNXc4Rvro+LvxGZP4=
+Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
+	id 00BA840E021D; Wed, 16 Dec 2026 20:25:00 +0000 (UTC)
+Date: Wed, 16 Dec 2026 20:25:00 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Ajay Kaher <ajay.kaher@broadcom.com>,
+	Alexey Makhalov <alexey.makhalov@broadcom.com>,
+	Jan Kiszka <jan.kiszka@siemens.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juergen Gross <jgross@suse.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+	Michael Kelley <mhklinux@outlook.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Nikunj A Dadhania <nikunj@amd.com>,
+	Thomas Gleixner <tglx@linutronix.de>
+Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
+Message-ID: <20261216202500.GAayLznB8JjUQS647o@fat_crate.local>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <aqLv9GwBNymyHs8q@google.com>
+ <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
+ <auuJjiowddGlysWI@google.com>
+ <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
+ <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
+ <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,24 +109,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207091133.2114692-1-hnagalla@ti.com>
+In-Reply-To: <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
 
+On Wed, Dec 16, 2026 at 11:32:05AM -0800, Dave Hansen wrote:
+> I honestly can't think of another way forward. Maybe Thomas or Boris has
+> some other ideas.
 
-On Mon, 07 Dec 2026 03:11:33 -0600, Hari Nagalla wrote:
-> Improve documentation clarity for the mboxes and memory-region properties
-> by explicitly mentioning AM64x Single-CPU mode in R5F Core0 configuration.
-> 
-> The updated comment specifies that these properties are mandatory for R5F
-> Core0 in LockStep, Split, and Single-CPU modes, while for R5F Core1 they
-> are only mandatory in Split mode and unused in LockStep and single-CPU modes.
-> 
-> Signed-off-by: Hari Nagalla <hnagalla@ti.com>
-> ---
->  .../devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml    | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> 
+Looking at how overworked we all are, I don't see any solution besides
+splitting this. I have had Sean's series on my to-review list for a while now
+and it just keeps getting pushed back by other urgent sh*t.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-
+Unfortunately, I don't have a better idea here...
