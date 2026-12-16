@@ -1,95 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441029;
-	b=TsoOeY/obAumy5Fg0awY2Zo0NcBxoCQGxfPfdFxQ9OPzwdCH49S4SEjb2ep7J5P56HaE
-	 TBDRpYtPje15KHNSrpCnPSklLoP46hOPWEe6Aw7mCE2VZVap2C6D6rpvFzNHY4PdsFxRR
-	 zAQ+wWcumZMHNa6qsy0rK6dVj3qdhIZUHTm3bUBB+T4ZlPPUYB00JpNPkGJdCuxIP17tZ
-	 IuNDyTTVJGA9Ha6XYmPs2yUV1Of2enJhtvsxlgMTSPmV1YdTDQkuNkk168gxRDfzXzfYd
-	 XfDr9+Nonnf19ZamvAXj72O6LynUgaLaX8u/mN+QAsNoJ6LQjpTerglIkmLsW+V+rkg==
+	t=1797441053;
+	b=LNTHwJXv6ZpLl5u7D+k92wSPCXw9er2vbKMh0JivYQZOiXIUY4/TGNb/a/DV1wUrvsAp
+	 gtVNcEShcHrrttQTgygCYftpl0CjeGZmji0aL0K25x6CJOXNAg/VtJD31UC+dH7JIIBLx
+	 Dq9NzwdZH3hJRrSFJTaKsIPRb871h530BMPyI/ks/kKkUi/HlaIDJW7yN2K2UDLMxvD9B
+	 Ap/pvvfYFw9sFh1fj86jNZZNQ2GSZmtm29q6iP4G8v6+rDhDBVAfxfn3GR4oglGrLPND5
+	 6/SWTUgZBbs2BbRSHu23csQiwdrbqVC0qnIoZOHLCos30oc2Bs14mJoj5Kc8ARXNVyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441029;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441053;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
-	b=oKEOEB09gyFRgPG9DqmfiNO2xjGwpY5xIpLXbArnYDdZnw7lBoV4rWxvao4fIEaEKDHG
-	 vxkn/b0jjXYa+S9C41pxz3HwbDy7b63nYYcYXi+lI/COXknVbevjweWZOjV5LB6yfxBUV
-	 LhxLob5EJfVhQ7aHJe2eSlmAV8874pacgOe6vzUVBTZJBE9EHiZ2eVuyYM95LJkVH4F84
-	 7b4d7s+dlqo9++lJjA97TzJgQmqj4YFtNq8yuod7xmLCXXGEDcKjigcvO2Uanlg3mkVeb
-	 i8SmAepfRUAki7UKrpxHY+vJwIMuZAA8+UX6rYQmuRl87pRkotgCGd4+/tTuC4Pym8g==
+	bh=MwCCH3Ml54SiXm8u/VQK6FwYDT9i/Upn64JNP5FtEIw=;
+	b=4vTbq8sKS6O/c24AXLGEhoNmAU/JXG6n4NC5CPCGv31dDL2XyP+odSSZEtEov+QKGJcB
+	 g8FOAFrI/9H7Rj59i4O7Fzi8ZQGFRd9COGy6jLCdrhlfunLliTkPDJwRGqOBXOKMxzE0G
+	 7XDz2r9JkWtK0Ej8qCoVS3NbXckwom+/qJGy+pe06q3EMVsEF+rPPN9tEGEmpx3ZNJ3/Q
+	 WhyjEpBEQoHFCdPOoH6P3WHAj2hyEtSqqWjwnKkK+Z8CB/w4hIbOBaeBsnO+EyCdauMQB
+	 ay3Z5eNBl+wQrc0b2aScIUGOwEb1Oytiiik7Xg2KV+tJWDuwLUZ5eaNN7sh5ECLudWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GetYmoJb;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KV3EhK9Z;
+	arc=none smtp.remote-ip=106.10.241.83
+Received: from sonic305-20.consmr.mail.sg3.yahoo.com (sonic305-20.consmr.mail.sg3.yahoo.com [106.10.241.83])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C7C606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:10:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C7C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A8F3606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A8F3606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GetYmoJb
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38431138772so2925833eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:10:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797441027; x=1798045827; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
-        b=GetYmoJbhknz1MwASkTm08cVqnoBENjHrLNjDC9iEyJaq+eX/zzqyKuIhyu2N8blog
-         HfyEdwUtTIY3oHgpTDmFzDoRKSEIQMPgbToz4Qm1PBV6BLFPyWEC3dDUG2a2I6eWk/SU
-         EF1QmHhcX4Oygw56rpPx/fsKvhkACdIWKFM3JEPnhboQaSOdr9ufXTtDVnd9y6U1Fgid
-         AHqg0wwaP2gB1XVBlFdDa6P2NSkMud0Ax2Tr14+E/Sjm/BYcsM3WwMVqOUN2/dJ0PYV3
-         YJdWdKqjmcS4AWXhP5ogkJHaUezrL5ro5wP9CKoEps/dJbdKAOo2k6iZ/CGIN3PgtMye
-         dBBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441027; x=1798045827;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
-        b=k6o0+YHcOG2MFgzhP9Tqi1QhB3bNUYbytz1ttYUA2ClQVmk/a1fMclKO1rpXepGvL7
-         Jqw/jWcD5N6/35/rwzWB/ac1fqPEUNX8nYPEyUFE3QlZnWEG9cQ7X8Y/R8YaPW6OMcJA
-         b8fDOY6sUP7inJq7ZKN7H77dlStMNvMHjuPhxLj7gplbNdmONZkEU2XKG959DTS4UYfv
-         hMKcqaClbtGdQhWi+MJiQW2X2QwBSQe7TCnYTyIc8xC3eY5eDrI9l0RfWfcGGY0Ft3Ri
-         Q1A/aoDd00vXf1gtGaUGwR9hojy0BzA4As/La0Dw7APu9DaQ/G3EcvzfEI7j9OFlPQ6R
-         D3bw==
-X-Forwarded-Encrypted: i=1; AL+hErHrr2dKWgAPvJMdUrWMfCRFHR+F3Nj/45PxncQ8g3PgiUQwLQhAV0peqoMGcXbb1UqEHMKJ1EUYZO6kdVI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHu7PpyHR7WbwovhXhxWIViiXj3cQwCP8S1esQKV14pFGpsTsVY
-	L15AHvIUEzcCn6GcrgMb6KhQSNwx682L0kuaf9IfUeca6DiqV/pO024=
-X-Gm-Gg: AZFdTZdADWMVth86XWAZYCryIMYSUJCI70wfqN1MjsjtlUr5POlmtR2Bgfw4SB9lLHS
-	a253xM1QYSPBO0R+1QjXSjRvOXDItA8QKWE7Cfe6RxyG+rdOxeDPxyYvdBezFOKUrCi4ZwWIrfA
-	OvYPDkIZAc9k6XWW5zB5Hyw1wcOfLOFv9waFYunfvJLb6JcSdNEwKwc5zILdwLrMFvxem74Dg8G
-	1vv9qq73Njlrccqq/CSuEuI57zcFS18BHBVzM9BMCUCMznMZ/QTS+tiAwt/ujIRRqqfWlq57Rvn
-	hSj70/EWZVjgVn1P07ByB3FNrUDP0XXGbHr0GlF83D9nRG8ftb6yHyVzF5np5BVpXkzbzz1YbKc
-	RLSH+OKAligmKTTXAIW1yGfh/dJqQFbEJi43MJE1wvUytSRUZ8Vs13aqCxFuBgdMQyRdfyir/LX
-	VPbx5aWSUCZi6MrhGUNAauG/1IoutrjI4hMTnBUALxbr9BPMsrTtb64GT3ftLdc5Z/8kEJzteUf
-	ZyBdEFpW+g5N8XjF1w2RN5FjLjxoKohnJ1Syo4djhm/gdaEcUAZlksfkeHEtuiP8b7hdex6nrR6
-	mQTE37Fzlm1at7iUtqxlzigM8Prv4yEn3HwFzrcLjIbqY9KyF9WC9zVCkFglkz9up/vqfZXgQu6
-	xunztgobJ2NkCp3KXSCfB5Xr9kpoPNCOjCpY=
-X-Received: by 2002:a05:7301:9c84:b0:387:2e08:8085 with SMTP id 5a478bee46e88-38a54356fccmr4323911eec.31.1797441027145;
-        Wed, 16 Dec 2026 09:10:27 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a66bd1sm13703597eec.26.2026.12.16.09.10.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 09:10:26 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Nishanth Menon <nm@ti.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-omap@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KV3EhK9Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797441050; bh=MwCCH3Ml54SiXm8u/VQK6FwYDT9i/Upn64JNP5FtEIw=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=KV3EhK9Za1kOhaqscJuwsB8rgvOuXEyij5nz68jNTto1ezo1k3/rMdaGd2PwaZMA/xzslJxrebt
+ 1mMpDEXG3TvMIflhX57RbvQWGRA1xmNV2cj7t5CUR7Y36z5+eDFBfz6npsrZKL27l3OSsT2Cypg/q
+ IGt8EbzSZvQC6ichxznjVDHb05Elk7o4CuIX6jtMwFipiHMKjJjdALkwUz388pSYXUnEERGC0hRds
+ nhbpNIo1vCVEwUGVAfRaqqxXdEAcKr+nA/L6wGH9rMnC25b6RsQMObekVH651bEhIWCHpfnWxWO5f
+ uSx3O9dnpUeUKdIzOfDRytqIIXfXx9dFj0zw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797441050; bh=faRV96mo9GsAYaQnSpEQGo9Eg7VLnVzyacC6GDoHec+=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=L8aWmlSU6Gx16PhCaCX0wP84MSB
+ nAi9bS2iRjQo2+YXsjU+8r0VyGoVh2iU82WXTZvvZVs/wNqb8fN15HHpgF0i/5KnJOIkloz0qlEfM
+ 5Yo0nt7/BOmQB5xcbaxWnY8GWYEK+KAZqiVeGQ6yB3OXsdG0hEf2l73eH7F7rOBe/RraWs31HNwzs
+ DavjkqlhGt7iOERdv2n3w4domyWoOOipeKepEjOhE4hM6XIKwPO4qxVkgjconkLMLbVoe8kaR15ud
+ UhViQkGwFkz0eeQhKV4fSAuBDGgYoX9zy8xoyNZWE5JL9YEX+fT8EB4Mazdn4Wf780px9XB7Qowlr
+ 69G/0hg==
+X-YMail-OSG: 99hjM5AVM1lTbAC6ZRSfqnAwY1SB2hAxCmOEqHUavNSFAMmilzHmbWKiq.RRUNi
+ RtsszR19JhsUENYupj.ixLsjsyprkxOMGgnIVl6zbvwBfqGvyzLRFnbmq3opqqG3jSWcFZnTVNkB
+ WGXMaWESnMJ7ADJuiCU9QxxQu5HFakVyp4iHKAsRM6gDgaYEsIo5ginFixyqAmQ1DHKXfWNS0p8h
+ 7d2Tq.Z4SNUX_xY8ZkOlXcxnouUFRf6hviBJ0oASMmKuwJ.rFzlTiIntSneazAMhYc5.1sr6BjQF
+ h53mmfqccvF.LyhAGS.ypvguo8YVTOSzq7dnBr965zXXRK8AOEIPTF7RF1DDLW0yMZhLt82c_JUY
+ 7JNN3EPWpuqRq6Y61xfcAEJGJzqjmwyKnZ.fULQ8Q82iNwcSMEV0BspeSm8jYyrDzYMNf_O588.U
+ QlA2BlRzMqkvjnrjIYguyaiAcVEh3hmT3LI_HveLLE1C4NBMu7kk.TfI6oJ1uZS6p0z4McENeMHm
+ TBJUB7.srM0WIe9wUL6X9dYuxWpVS_cVyNy8VHeUa2jgpy0YevKyJotK4wlSvfkv_KZjRgSnaYiP
+ zAVzpvlJ9HZMlEEwyWR1Qgg5.sKpkf3ljMNFI7y3Jt7GWTZEoq966UB_jAdg3HmNxx06m5yNAaAj
+ oJd8W_7XBIKqK0zF7JeXG6.yz3QjiKwHaBqNrGpl27M4ax1JwoYppfE.lnZVlEVmF4XBFk30RGGU
+ Nej3uRFBNnPygn0vKyD6bXBAe3UIS5lMkRlQ05qixIqi8ShYGAp.9IlrwJ8v27kO81qbNvLDXfXn
+ dBSEWCYS8PUbnqtRhpg246gJ2TorPHRoou230NRaaxxCblCtpkdKVFENOBgKZGP7mPH1LmEgR2EY
+ DwmkHasaGyuYjRRh.fYlCJOTMXYkzvYhrtSgtCilCavI66OmOy0lCwfH4iET_yxEwormufJYlSBJ
+ dXdp5H3uObYBqLdB6EPbbAVV4XAtYA4nYj._irfiJFZ8CXJD2aiKfmGofRcXb0Hs7U5DcVIni_JD
+ 9AFEK69feNM2hiD4uMxo3BpsBPd5f5MrhvU6t_jaxD8sumZ3s9sNmUh03lmCxqno5u2.M0XGddzf
+ Tr1Cp05ygjfiLwiVxawV8Ehqas.MYOTMezYOpDREaBmuhdHdoJOc_er.sIeWQTJApUMyELGolHdG
+ 3buU32C_9Nukfd3w2tsjeqDDe8YUVyYKcOF6sj6bAAmhME2Kmdvzd_o6Fma5mS.RAfKBSGSIDNMZ
+ AvtETbEbLer0W93b4NqzPmC90rVmm5Plpi.W9L3H1FVf7WA8_1xew4ZWB4KNrHxw22HP3at.OBOS
+ 1tsm1gCHKwP81PBJzG64xpCBlwYdTVs4rlc1hWmZ3WZ1kKMdmSZ4VPBFOIjjm6HKSETKXtnNILWD
+ 8OgcJUahr4D3pmYXMPU0RfQ.eJFiccy3umkOMr9K0k8uvwl9xu16O.4gOFPkAFuKQgXWNRyCZaQi
+ aIO6pal00NO4qKeIjFu0iWadctuCZwfqHgE4CrUGBzS2R8H3gFelaQtUzVoD1B2Wnp_F_9znjmL_
+ uF5E4BUtYgUBo5f4tMN9_y5CIl0tYN5kqUbX5Wn_WK1pk5QkTlsrUJtV9SCLHn7bhdyHG6PCbSY9
+ NUennnVMQsWHD1F8AUcGz4dMalXmhWBhpzCaRDI8.mdK3yv8QNkjxBN0rhYN8H0kMCx2liCtpnjc
+ ohOJuYhaX3TIIO_MSaDivGtg_qv6V5wnTrzwG9Sks94bjYk7cS1nPUrxAwmaT1sm9dLPBVm1V5le
+ cyiQ3xlYDEVW_2140FMhj9blhQD7ooFX1ew5YZlyLiUh7I4YhloNMFfwFyp3cPrC4dn868JMStPn
+ FwQpThQurzYiMB2SL6yd4cRgWwl5lb4V_gHniJJKlLQnO8zABw0Vhcx2sFLbxs45QtYMeK6qxS0R
+ gh9oY3e4SQ8yOrG95dMA0vjxcKqdfPLOqbKfj1kT9woNiShecL3.P5YJeGDZ2ci7A9h97PB63IMD
+ fvIYJ8Kd.OR2jGx1_QGyaEqMNJ3eVFD8kp_tpwL1khgy5r.b8s3InvXn_4IauXNaFopBkoBTSxc9
+ uOWtYncUnKf6cZWkLFBzQObX5.eU09aU9y85Gm_wakTbqAbSKf80ft3fOxXZiX9FR1bjigxuYfaJ
+ IWv1hbeQFO67HF4m4cV8jXhPkKQjABp4.KqS295IfL9QtwtM0VzsGqXAXhpsIT8Bls8LBKeEVeg6
+ jv2osxgRKBDJbMLGsYWBELJY-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 8586d0de-a8e4-44b3-ad1f-ebde32dc816b
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 17:10:50 +0000
+Received: by hermes--production-bf1-8768df57c-qx9wx (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5545aea31fe5f24d82a9042cfa936d13;
+          Wed, 16 Dec 2026 17:10:46 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] soc: ti: pm33xx: Fix nvmem reference leak on every suspend
-Date: Thu, 17 Dec 2026 01:10:20 +0800
-Message-ID: <rc-300c-20261202-vc-291-a46a1ec08f4f@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Date: Wed, 16 Dec 2026 22:40:34 +0530
+Message-ID: <20261216171035.337836-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com> <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com> <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,86 +125,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-am33xx_pm_end() calls devm_nvmem_device_get() on the RTC class device
-(&omap_rtc->dev) on every suspend attempt, am33xx_pm_begin() does the
-same for suspend-to-RAM with off-mode enabled, and am33xx_pm_rtc_setup()
-does it once per probe. Each call takes a reference on the nvmem device
-and on the rtc-omap module and adds a devres entry to the RTC device,
-which pm33xx does not own, and nothing in pm33xx puts them. They are
-only dropped when the RTC device is deleted, so every system suspend,
-which root or a user allowed to suspend can repeat, adds one more set
-until rtc-omap is unbound.
+Hi David,
 
-Use nvmem_device_get() instead and put the nvmem device after the last
-access to the scratch registers in each function. A failed lookup takes
-no reference, so the error paths are unchanged.
+On Wed, Dec 16, 2026 at 05:22:39PM +0100, David Heidelberg wrote:
+> Do not list names here. Just say TFA1 here (or group of the codecs), if you
+> don't everyone who adds additiona TFA98xx something will update it.
 
-Fixes: 5a99ae0092fe ("soc: ti: pm33xx: AM437X: Add rtc_only with ddr in self-refresh support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm (omap2plus_defconfig), GCC 14.2, W=1, CONFIG_SOC_AM33XX=y CONFIG_AMX3_PM=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: every system suspend (echo mem > /sys/power/state, rtcwake) on an AM335x/AM437x board where pm33xx has probed with the on-chip RTC; root, or a local user allowed to suspend through logind, controls it.
-Found by our LLM-integrated static analysis tool under development.
+Agreed. v3 says "NXP TFA98xx mono class-D speaker amplifiers without a
+DSP" in the header and the module description. These chips aren't TFA1
+(that's tfa989x), so I named them by what the driver covers.
 
- drivers/soc/ti/pm33xx.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+> use C99 where suitable please
 
-diff --git a/drivers/soc/ti/pm33xx.c b/drivers/soc/ti/pm33xx.c
-index 82979122417d..fa5cf828a091 100644
---- a/drivers/soc/ti/pm33xx.c
-+++ b/drivers/soc/ti/pm33xx.c
-@@ -276,11 +276,12 @@ static int am33xx_pm_begin(suspend_state_t state)
- 	struct nvmem_device *nvmem;
- 
- 	if (state == PM_SUSPEND_MEM && pm_ops->check_off_mode_enable()) {
--		nvmem = devm_nvmem_device_get(&omap_rtc->dev,
--					      "omap_rtc_scratch0");
--		if (!IS_ERR(nvmem))
-+		nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
-+		if (!IS_ERR(nvmem)) {
- 			nvmem_device_write(nvmem, RTC_SCRATCH_MAGIC_REG * 4, 4,
- 					   (void *)&rtc_magic_val);
-+			nvmem_device_put(nvmem);
-+		}
- 		rtc_only_idle = 1;
- 	} else {
- 		rtc_only_idle = 0;
-@@ -305,7 +306,7 @@ static void am33xx_pm_end(void)
- 	u32 val = 0;
- 	struct nvmem_device *nvmem;
- 
--	nvmem = devm_nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
-+	nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
- 	if (IS_ERR(nvmem))
- 		return;
- 
-@@ -328,6 +329,7 @@ static void am33xx_pm_end(void)
- 				   (void *)&val);
- 	}
- 
-+	nvmem_device_put(nvmem);
- 	rtc_only_idle = 0;
- 
- 	pm_ops->finish_suspend();
-@@ -452,8 +454,7 @@ static int am33xx_pm_rtc_setup(void)
- 			goto err_iounmap;
- 		}
- 
--		nvmem = devm_nvmem_device_get(&omap_rtc->dev,
--					      "omap_rtc_scratch0");
-+		nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
- 		if (!IS_ERR(nvmem)) {
- 			nvmem_device_read(nvmem, RTC_SCRATCH_MAGIC_REG * 4,
- 					  4, (void *)&rtc_magic_val);
-@@ -465,6 +466,7 @@ static int am33xx_pm_rtc_setup(void)
- 			val = pm_sram->resume_address;
- 			nvmem_device_write(nvmem, RTC_SCRATCH_RESUME_REG * 4,
- 					   4, (void *)&val);
-+			nvmem_device_put(nvmem);
- 		}
- 	} else {
- 		pr_warn("PM: no-rtc available, rtc-only mode disabled.\n");
+Done in v3.
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+> Two inherited for cycles, would it make sense to call it a function here?
+
+Yes, the profile lookup is its own function in v3.
+
+> Looking more and more at it, the tfa9865 could be renamed to tfa98xx or
+> something like that. IMHO unpleasant to read, but maybe it's just my OCD...
+
+I'd rather keep tfa9865: the driver, its Kconfig symbol and module are
+already applied under that name, and tfa98xx is the name of your RFC
+driver, so the two would collide if it goes in.
+
+> case 0xa, no need for extra zeroes I guess.
+
+Done.
+
+Thanks for the review!
+
+Venkat
