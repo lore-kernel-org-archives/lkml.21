@@ -1,61 +1,103 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443518;
-	b=gAFKK9ndBMSU+X3ifXT7yNOKNNIbqAUi6/DhlXFK+1b5CDKWXr+NJazM1fBGHRCvhU4G
-	 43Wb5wgvb6NVZ8BiPImLEdTPIj2bipjcB8cLVt7lt/fJzAokteiHWPaYb7JqCmxuzJc2w
-	 TiLGrmLyt32etGH5ycEfSWcFbNGg/+okKTlfNEra+HCwWaOIQgLyga8ACo2IKa40vrv6z
-	 14TpVm0UNVvQnCLOG3ACgJsJ7p3sOnPq3n6nO+iAv+WrNsUN6UWUxSLFf0MyGi5DQ8Khb
-	 n3PAoizZZozL2f3H5q6Qgwykitaxidra06uGHRtAEkxkzDI9ldjp+4VlvBxxwk5oYJw==
+	t=1797443588;
+	b=xKbJK511OZ+I1LYqY5c64rzqD8ljl5aoqo/L/iJrsdmxhcuts3O4yBwjsIoD2Z/Mr941
+	 CKZSaRTd2wiQ1DTinPCAmPf7XSArjtRfiIFdxbvdz7mzze7OpKpHBpiZ4k1SNBQUJSsZk
+	 W3wH8BLOIeg1+mf4f+lryFl6uTBj0K+rxozWC43bBjDZBiJUmEkvHpZZHs/S9y1tdmju3
+	 fVStZ8XpOU/epRksFF4GbagT9Yxq5SvT/e39gv2TZaE+tVqTjGhyNT4hmQuInfSRsMMT+
+	 cRq7OmF/I7hDw9atGNaN6WP1tAilPNy2pNkNHB/NqVczffeR6v2FvYnZX2GO8oB0PCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443518;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mbTPA4U1PNFK6dr5FJ+CVLA+eRMBnTLlvVXf5V2HdEA=;
-	b=Ve6PzWWL2wFBn2BK1du0w7jlb6oLs8DBXy/XQ9GMASX9762octTh8dyQYPuxTbcz/plr
-	 HWFYDfR5pP7RK4f4qISmJ8sqb8rg9vTFo8r/FY+mx+3Sm0UNkHBfhwd2rgRrsvvZ4UKXS
-	 wOmYZ+6AvXo+FVuHo6EQ+9UYNwkUSXGrC2KS+K8tkaHb5aASQW4vjQwWQCb2Ux5xVEtQM
-	 W7Lw7afqRVzZ6c4vnkszAUc2mA8R7L+j3l1sgGAtVi1GujYDNlj0AAAgptSqMsbLte6Al
-	 v9ypyZ+Miq1QTeqLacP32zzxfdmmara8XKjxFs/CEOq5Wp85KfGp8TM5cDx59YADdkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443588;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
+	b=NkINDXe9Mo4sHEWj35qy5gIMYKDx5l1T2Fh+n7b1Pze/cxwXp9UfL3PVbR/zdm5otIx/
+	 SZs3ylA1CsYwbUCU3PtrDC94dSucJ2h/rb6YNk1gqoDU6DWjVvE7S4lkObzl6H/5zy2rz
+	 iWAkS2WeB7NkYcJ9OzignJJiAc+4VtD6I1lZhz+0CbSMz+wnZrmLP/ButpmpE4OmCrlRY
+	 54KFA+WSpkOGwnVMJ6ZJST6k5PUixhQyVcVGb+58nUwCiEcMD3C1RsKWH4AqgsZ5PJZRO
+	 MpvRm6wh/roE07DcEZ8OuMkAShjCqBVwidhzNHAnXK2933gDiq1mjpRiK1+Ui3r4ydQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NFto/ewx";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyvs346W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEE4606B8E1;
-	Wed, 16 Dec 2026 17:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 715CD606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFto/ewx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7071F01565;
-	Wed, 16 Dec 2026 17:51:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyvs346W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11221F01562;
+	Wed, 16 Dec 2026 17:53:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443517;
-	bh=mbTPA4U1PNFK6dr5FJ+CVLA+eRMBnTLlvVXf5V2HdEA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NFto/ewxBunZkLKVg3I0meGVM8a/51Xn8ZPVktj98bP4LUO92PV3BwMJSnbQ0QBoC
-	 BfGSBJM+xdl8YjTJA4kV5jYhjUL0y7y+g6HrWI1byGcS0U0yGluv2vKMmk5wTH3TLa
-	 CW76g1ZKbBQUFIuqn5fsbm0lS4zmbQa9+W5AGyo85JcD8z2Hr4uH+deqWsxc77P7/W
-	 S2e+20igppo6dAktZTUTQ3CeiK0snTjCa0rY3FQJU9UgpafVl2YbBIWEn6lHVZCMmf
-	 5/4/A3JgX0P97SnOJNHmLzOUbRlaDqzpdZb8jCOXkhBqYU9dTIxxJd/MY3CdIDEDkI
-	 jxuk+Cyh4KglQ==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
+	s=k20260515; t=1797443588;
+	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Yyvs346W8PgY1+E1BWNBEG/EfmCpspQLWankzUH6aD0gMfSIa/y6hRL6gwsLMPXQm
+	 7AnSumH/vn1lxa3EP4Is70RDMYDCY5sXIqJR3EoV/7zvA0Tg2MPQo41LXuA+otF7Vb
+	 RP9JvoDh4iCElYbBLHzDbc+manxI5dAgQwPtQ8fhkPY5gHSCdmTxfe6Zovja+4379e
+	 VegGQI6cFm91YBqFMaGmhpU6Y5l4J5NGhSfuY7xTr39v4pa7bnrXs+8MIdugWGPaxn
+	 Vgpg1dnPpPQXv7mppbxeAjN5tCl22FHjB0y+ogG82EwqQaUaTM6yX0/a5MtT05haF6
+	 jnMVStErghQKQ==
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 236A6F40068;
+	Wed, 16 Dec 2026 12:53:07 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 12:53:07 -0500
+X-ME-Sender: <xms:A9Aia6i1QMUp7FLHUCddLi_j4izBPWx5IeAUS3tOAOKJmOF0R3-MZA>
+    <xme:A9AiawJfRtBFVNx7Ko6OOQ95LFztPY0kEgvWHG1KoAlNgvCbfxep11oc5Kdjw_wI6
+    Up4qP6eM6JdUF-_4v6HbnDVpw6qBYVwLI5jbWDGlT7cmXQ9vP4wcUY>
+X-ME-Received: <xmr:A9Aia5VJ24j44cuuLR1gGEt_c3rgBs5b8cQUhXRZK1Zd93ODCNnN46t6aCC5RoPImy7fN8Y4saskpiFpq4hWFFm_LRJK-X5H>
+X-ME-Proxy-Cause: dmFkZTGtqT01fjrTfkqc1s82wM26hp8Tw2olYvw8zh2nwKActq4HTynlxR4Ei6mvRB6iNv
+    /BTyXfceZ4TPuXD+xVwN3R2ybSrb7UY4iuRSiF8TNZRxA98jXOmqqK1JB3+J4B68VMeTso
+    QvWmWn0MmrZMmFbwB+TCDwB5vYG68RZQuLV1ORgYlzkrZsxInQbRSOMFS15EPy41lcetWl
+    MscekU4o+Pkd5I+p7G4PGbQuTos0n0gVQocZQA5+GVe/s8ZOYRYKtEziGnxaPpWlhK8xnL
+    1L4HqfK3cc15hMycIgli6x1JYrFdYqb6tctZ3rkmvLVuUgOW3M5XDmaqAfo3Ua0ks0OWg3
+    DPO43idi7tADbarkkoPXH1prKxcOjqCO5BhPKilfwBCkwWZpgs6ykrxMCY+PakFGkbXY7f
+    ZYRinDIHGXwx4uQUz5SBnDsC7f2gHB5XnhjJJp/52ufqEXKSVQAxA2i7WNgcPigycJ1Ffc
+    hylja+7peBlBQ3jSvaQBd0LCUhFr+g+JkswL2kgv2nixQZhxR9IMOkjLC0YZAxWRYzMIJh
+    HNWZybTtYMBq7aVbGEwzTS0RzVEs2cPl1pOlbxaBo7eU/2jNepyM+RbKC25X27egdSrCMh
+    Km9N11mt6mx4GpAgNosTnIV4qNanjIB6Ptk/Ypp20zqvAagGo95v8xVKfobw
+X-ME-Proxy: <xmx:A9Aia60ThFIpv-ORA8_WVPo3BYk59iBr8ZcbSfZkQiV0bE2eqgUAMw>
+    <xmx:A9Aia-QhiTIEqs8zGwFmwHP2iDeUtxngmAyC1vmrEMZwWwgr89xUlQ>
+    <xmx:A9AiazUwwZOwp2z2eLWzjPX923fmA-H87h-URGAboEKXRxG8HY8xCQ>
+    <xmx:A9Aia1OouF1yqWEwd4ui-Nf8Qqb4Ko6vqV7KAdOfYTZQE-KfXBkssg>
+    <xmx:A9Aiay2lwyFjWvowAIhBGrxjsU189rr_p3oTRckALTdFh6mpI6wMr7EL>
+Feedback-ID: i8dbe485b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 12:53:06 -0500 (EST)
+Date: Wed, 16 Dec 2026 09:53:05 -0800
+From: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+Cc: Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>, Will Deacon <will@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v6 29/29] perf test: Add lazy symbol DSO data cache test
-Date: Wed, 16 Dec 2026 09:51:40 -0800
-Message-ID: <20261216175141.1175133-30-namhyung@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216175141.1175133-1-namhyung@kernel.org>
-References: <20261216175141.1175133-1-namhyung@kernel.org>
+	Mark Rutland <mark.rutland@arm.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	Abdiel Janulgue <abdiel.janulgue@gmail.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v6 2/4] rust: sync: atomic: add memcpy
+Message-ID: <ayLQAamnlw863AIj@tardis.local>
+References: <20261113-page-volatile-io-v6-0-5603e527c919@kernel.org>
+ <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
+ <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
+ <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,147 +107,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
 
-Add test__symbol_lazy_cache() to verify that lazy symbol loading caches
-the symtab_type fd, reopens it cleanly after dso__data_close(), serves
-cached pages even after truncating the backing file, and frees the
-symtab_type page cache (while keeping the fd open) when
-dso__named_symbols() runs.
+On Wed, Dec 16, 2026 at 05:40:52PM +0000, Gary Guo wrote:
+> On Mon Dec 14, 2026 at 4:49 PM GMT, Alice Ryhl wrote:
+> > On Fri, Nov 13, 2026 at 2:15 PM Andreas Hindborg <a.hindborg@kernel.org> wrote:
+> >>
+> >> Add a helper to copy `len` bytes from `src` to `dst` using byte-wise atomic
+> >> memory operations. This is the concurrent-safe counterpart of
+> >> `core::ptr::copy_nonoverlapping()` (the equivalent of standard C's
+> >> `memcpy()`). Because of the atomicity at byte level, when the copy races
+> >> with another concurrent atomic access (or when a normal read races with an
+> >> atomic read), or with an external access (from DMA or userspace), the
+> >> behavior of this function is defined: the memory is copied at (at least)
+> >> byte granularity.
+> >>
+> >> The helper is the building block for higher-level copy operations that need
+> >> to remain defined under racing accesses, such as the `SysMem` I/O backend,
+> >> which copies to and from memory that may be shared with hardware or user
+> >> space.
+> >>
+> >> The implementation forwards to the kernel's `memcpy()`, which is
+> >> implemented in a way that byte-wise atomic memory load/store instructions
+> >> are used.
+> >>
+> >> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> >> ---
+> >>  rust/kernel/sync/atomic.rs | 36 ++++++++++++++++++++++++++++++++++++
+> >>  1 file changed, 36 insertions(+)
+> >>
+> >> diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
+> >> index 6d27898add42..d25627fa6557 100644
+> >> --- a/rust/kernel/sync/atomic.rs
+> >> +++ b/rust/kernel/sync/atomic.rs
+> >> @@ -848,3 +848,39 @@ pub unsafe fn cmpxchg<T: AtomicType, Ordering: ordering::Ordering>(
+> >>      // per LKMM.
+> >>      unsafe { Atomic::from_ptr(ptr) }.cmpxchg(old, new, o)
+> >>  }
+> >> +
+> >> +/// Copy `len` bytes from `src` to `dst` using byte-wise atomic operations.
+> >> +///
+> >> +/// This is the concurrent-safe counterpart of `core::ptr::copy_nonoverlapping()` (the equivalent
+> >> +/// of standard C's `memcpy()`). Because of the atomicity at byte level, when racing with another
+> >> +/// concurrent atomic access (or when a normal read races with an atomic read), or with an external
+> >> +/// access (from DMA or userspace), the behavior of this function is defined: the memory is copied
+> >> +/// at (at least) byte granularity.
+> >> +///
+> >> +/// Implementation note: this is currently implemented by the kernel's `memcpy()`, which is
+> >> +/// implemented in a way such that byte-wise atomic memory load/store instructions are used.
+> >> +///
+> >> +/// # Safety
+> >> +///
+> >> +/// Callers must ensure that:
+> >> +///
+> >> +/// - `src` is valid for atomic reads for `len` bytes for the duration of the call.
+> >> +/// - `dst` is valid for atomic writes for `len` bytes for the duration of the call.
+> >> +/// - The memory regions `src .. src + len` and `dst .. dst + len` do not overlap.
+> >> +#[inline]
+> >> +pub unsafe fn memcpy(src: *const u8, dst: *mut u8, len: usize) {
+> >> +    // SAFETY: By the safety requirements of this function, the following operation will not:
+> >> +    //  - Trap.
+> >> +    //  - Invalidate any reference invariants.
+> >> +    //  - Race with any operation by the Rust AM, as `bindings::memcpy` is a byte-wise atomic
+> >> +    //    operation and all operations by the Rust AM to the involved memory areas use byte-wise
+> >> +    //    atomic semantics.
+> >> +    //  - Copy between overlapping regions, which `memcpy()` does not support.
+> >> +    unsafe {
+> >> +        bindings::memcpy(
+> >> +            dst.cast::<kernel::ffi::c_void>(),
+> >> +            src.cast::<kernel::ffi::c_void>(),
+> >> +            len,
+> >> +        )
+> >> +    };
+> >
+> > It was previously believed that bindings::memcpy is not treated
+> > specially by LLVM, but it looks like that isn't the case (or if it
+> > used to be, I don't think it is anymore). Should we ask Rust about
+> > using the unstable volatile memcpy intrinsic instead?
+> 
+> I used to believe that this doesn't affect Rust, as Clang is involved in
+> lowering `memcpy` into `llvm.memcpy` intrinsics, and Rust just turns
+> `bindings::memcpy` into a `memcpy` itself (where copy_nonoverlapping would
+> generate llvm.memcpy).
+> 
+> However, it turns out that the SimplifyLibCalls pass can also make that
+> transformation, so clang is not the only thing making that transformation.
+> https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/SimplifyLibCalls.cpp
+> 
+> So if we don't have volatile memcpy intrinsic, the best way is to ensure that
+> all platforms have `_memcpy` and we call that instead.
+> 
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
----
- tools/perf/tests/symbol-lazy.c | 108 +++++++++++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
+Do you have an example that shows `bindings::memcpy()` would be compiled
+to an intrinsic instead of a call to the our C function? Or there may be
+some discussion about it?
 
-diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
-index 820b455a6703cb83..1aa59d299f26b58d 100644
---- a/tools/perf/tests/symbol-lazy.c
-+++ b/tools/perf/tests/symbol-lazy.c
-@@ -736,6 +736,113 @@ static int test__symbol_lazy_bulk_read(struct test_suite *test __maybe_unused,
- 	return ret;
- }
- 
-+/*
-+ * Verify lazy symbol name loading uses the DSO data cache (keeping the fd open
-+ * for symtab_type, reopening after dso__data_close(), serving cached pages
-+ * after truncating the backing file, and freeing the symtab_type page cache
-+ * when dso__named_symbols() runs).
-+ */
-+static int test__symbol_lazy_cache(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	static const size_t len[] = { 10, 20, 30 };
-+	bool saved_lazy = symbol_conf.lazy_load_symbols;
-+	enum dso_binary_type type;
-+	struct lazy_fixture f;
-+	struct symbol *sym;
-+	u64 off;
-+	u8 byte;
-+	int ret = TEST_FAIL;
-+
-+	symbol_conf.lazy_load_symbols = true;
-+	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
-+		goto out;
-+
-+	type = dso__symtab_type(f.dso);
-+	if (dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should not be open before lookup\n");
-+		goto out_exit;
-+	}
-+
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
-+	if (!lazy_symbol_ok(sym, &f, 0)) {
-+		pr_debug("lookup of name 0 failed\n");
-+		goto out_exit;
-+	}
-+
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be cached open after lookup\n");
-+		goto out_exit;
-+	}
-+
-+	if (dso__data_is_open(f.dso, DSO_BINARY_TYPE__FEDORA_DEBUGINFO)) {
-+		pr_debug("unrelated binary type should not be open\n");
-+		goto out_exit;
-+	}
-+
-+	/*
-+	 * Close the cached fd and verify a subsequent lookup reopens it and
-+	 * resolves name 1.
-+	 */
-+	dso__data_close(f.dso);
-+	if (dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be closed after dso__data_close\n");
-+		goto out_exit;
-+	}
-+
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
-+	if (!lazy_symbol_ok(sym, &f, 1)) {
-+		pr_debug("lookup of name 1 failed after dso__data_close\n");
-+		goto out_exit;
-+	}
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be open again after lookup\n");
-+		goto out_exit;
-+	}
-+
-+	/* Name 2 is in the same cached page and resolves even after truncate. */
-+	sym = symbols__find(dso__symbols(f.dso), LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
-+	if (!sym || !symbol__needs_lazy_name(sym)) {
-+		pr_debug("name 2 should still be lazy\n");
-+		goto out_exit;
-+	}
-+	off = sym->name_off;
-+	if (truncate(f.path, 0) < 0) {
-+		pr_debug("truncate failed\n");
-+		goto out_exit;
-+	}
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
-+	if (!lazy_symbol_ok(sym, &f, 2)) {
-+		pr_debug("lookup of cached name 2 failed\n");
-+		goto out_exit;
-+	}
-+
-+	/*
-+	 * Before dso__named_symbols(), the cached page still serves @off even
-+	 * though the backing file is truncated.  Afterwards the page cache for
-+	 * symtab_type is freed (leaving the fd open), so reading @off hits EOF.
-+	 */
-+	if (dso__data_read_offset(f.dso, /*machine=*/NULL, type, off, &byte, 1) != 1) {
-+		pr_debug("cached page should still serve offset before named_symbols\n");
-+		goto out_exit;
-+	}
-+	dso__named_symbols(f.dso);
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should remain open after dso__named_symbols\n");
-+		goto out_exit;
-+	}
-+	if (dso__data_read_offset(f.dso, /*machine=*/NULL, type, off, &byte, 1) != 0) {
-+		pr_debug("symtab page cache should be freed after dso__named_symbols\n");
-+		goto out_exit;
-+	}
-+	ret = TEST_OK;
-+out_exit:
-+	lazy_fixture__exit(&f);
-+out:
-+	symbol_conf.lazy_load_symbols = saved_lazy;
-+	return ret;
-+}
-+
- #endif
- 
- static struct test_case tests__symbol_lazy[] = {
-@@ -746,6 +853,7 @@ static struct test_case tests__symbol_lazy[] = {
- 	TEST_CASE("Lazy and eager symbol parity", symbol_lazy_parity),
- 	TEST_CASE("Lazy symbol names after a failed open", symbol_lazy_open_failed),
- 	TEST_CASE("Lazy symbol bulk read", symbol_lazy_bulk_read),
-+	TEST_CASE("Lazy symbol names use DSO data cache", symbol_lazy_cache),
- #endif
- 	{ .name = NULL, }
- };
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Regards,
+Boqun
 
+> Best,
+> Gary
