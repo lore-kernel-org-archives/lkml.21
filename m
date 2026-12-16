@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.219
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386350;
-	b=w3yK35eaXKMBrl/mOHG8HKd6PbjAqP/aEuU8JQbxHZ1OKBNnPkUa4XRhZSl8OJIic27N
-	 ZUCr0rtb68pnrGPGRgW4tG6dFJETqxiCwM98jSNU+CBfU0o6JyuEk6PwtrUbDAQ4L1eWn
-	 oAmbDaVFf028V5MtvtyTLz+gzuz2rXiuoAy5XD4FH0LhqiaCYfBY9AVDN1MI0mxUQZ9mn
-	 q1+QYhGrayrN/6mhUSqOKuBXxhq8lHzS5QSS/S9b9AYUqro2Jt/05ViO47cW4jQrcVFf8
-	 KyaSEBu4621MD0ZuZdIL//X5nur3e3jxl99Vs3M+CcTbnEa7dvRtONNR85Ywen/xfVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386350;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=TmbXfo2MY8NDSp0kYsOhH25/POaoPhkEMbV+AUg63oI=;
-	b=aRWttRGWYDwT3+ghI1Ji0exX7oz2Rh6vMLYNXhG48BWHQOMku//et2EsZ5A7hwEGf3SE
-	 8sMx9sRZOybsWN1l7LKefrZon/ZrO+Mv0/2grfoKZcKURS/L9iSTQAKmGVWa3KeQ8sYdP
-	 D8CG/WlictrxcdxkMidx60YHdJZPHV32EblkaWeOpxIYUo4V53wSwUHmTL2f81lza81oj
-	 JifZVfjvP7KMH5a/YtV9gGHMwMJpsw3nJVP4gEGYhaNhdQ7OIOwv9hNvnhrJZaQZV6zD/
-	 EEa7hioYbNXWDyi9TzlGSfqjT30bQVaefxpFFJ5TzuSs9ht3PHQeSc2yDAQnOEvp+VQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h7wmtol5;
-	arc=none smtp.remote-ip=95.215.58.219
-Received: from mta1.migadu.com (out-219.mta1.migadu.com [95.215.58.219])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797386384;
+	b=hwKZINH3cWgWG0cUcUbZ66Z4g7DMLG/0vylSe+duxg1NzGgAN+qc1GuvQA6z4K6rF9cu
+	 YO+BRMzSu0dJwq3coafl/hdseMSV3WUkrkaeyRFJX81dg2rnmDb0t9IEzSFn+a4CMJpf6
+	 tiOfP/gGav3KV/htgsRVNBmgMq4m5xrLvPrYRoADCozYDkzxzu8jSJRb5HXL7/odAxWhY
+	 ZfmVpP1muJeX/3mL1c+ohLClsFnhvwwaQEi9cwHTecHCpHfK4oujPS6nmGt6DGqerXrki
+	 IJ++yasdLWuSgMnAL1emi6JM17IeROUe9i+SbbUv+ik6L6tUZplFEi4FXombmoZXpJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386384;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
+	b=GWpQaMC3bgMDj+7vou0R0KT4A8XSpRngR5HIgqgh5je61hJXh5ttggdxcW2f9CVROZt2
+	 +F8fdV/COwCmGwpZk1aOvrbxjZMYMDzVru1kXnWrMesRom7puCPSEe7mVKWOpTHtBm0iL
+	 jfqTWeduls0jApAfq2ZBScch14V++hNUNntlDuCjV5y5yM3v7xu/7qC7/WY5YWXcck895
+	 JC69WgjEpzkYg3QJm6QPgMvdhgVKHU2WyvWfbzOme9fa4Xm4kqzFe6b47pAhwhDr9bwAo
+	 t5J/LT/W8JgcmCkVtfxwsr1nlkxS5RFcSadAK1QCg/+NVH60UOmkDGUmZ2Hggf2zFXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Ea0TOBKX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40C6606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F40C6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F69606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:59:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28F69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h7wmtol5
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=r3TYCYPPhYipDXeTe+cgHEs152PxSkxG6QWcYUeXEVI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797386346; v=1; x=1797991146;
- b=h7wmtol59xV8Z+45Kx9tG85dTuz0x/wBEp1pmgX5wZst5RHLpIhrH4ihmH/2YVT2OaZjVUbj
- l/ahZMsl7DmNy7m89z5AcDa5up8A5YHE2I5CeWWuH3OEIbgDAUaF4O5gt3hHQbvu8IguaA+6La2
- HigUCyEaZCbrkTFEA8jWhtKw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0f2264cd2c8e79cc;
-	Wed, 16 Dec 2026 01:59:06 +0000
-X-Mizu-Trace-ID: 0f2264cd2c8e79cc
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 15 Dec 2026 20:58:48 -0500
-Subject: [PATCH v3 2/2] scsi: core: skip rcu_barrier() for hosts that never
- ran error handling
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Ea0TOBKX
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5578d07096so276804266b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:59:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797386382; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y+nF5GM8aZRybt5HyRj9wVp3nhPrZJRNrPPVz8Lgj5ev0ni7FlVCeilxqsEpEKKnkp
+         FLE+UEmAe34TM7k+OGaFEF0vWopiXK6OG5iEYkNyfqjtjjAv02OTOiAFkDRFCRaYXq3U
+         IlE2OKaaUQG2cG/tmG5zw/XrBqCxJoodvt/5hnb5f/3SvAbcTats40tG2Z6EC5R7ZZ0O
+         e0NucJ3uHr8GjYcC9WygR/T/yQvYBezIRA+FnbigH1aqx03T1lSrgg8gV9E0Q5h1SdnD
+         UU8H05GogpbtizcXI72n8y8inUAXV/JEd1kng1X6v6Lm+wzlIXtCLHoJOr95Fmoc1bfY
+         0v5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
+        fh=vcuImyLR6BcHRyno/Y06yd7Lw2k9strp2WaQMRZ5jYY=;
+        b=APq/zhckuzzqSDYCcDJT75tw+/fYr70aOrd+cC7aeJzKtWG6FJKaDKLdhTx5nJ5A/N
+         NW3G72+2QXgwsY/x15esusZtwIuKr5LDO0XO4OZJ2xjQ3lKloHiZ/8F+Wn+1/Z559Gj4
+         SIKifC1+kligOjdVcyYvv0b8GExmUtVWlUWGxgtgEc2ED816a2tQNeQa6cPMqX9azEMr
+         xmGM1eV9N8Nfty5pmLzr+CDgWxDrh8YxYYLF4q6sTdhRX8BO6/20jciWM8t73ED1BL+4
+         k91Lnqe2PWr6FzsSC9lPp/pul8rkb0XicoV5IzGzN4pCAoPlt7+z38hgZhrZNbFG4qUk
+         xcug==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797386382; x=1797991182; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
+        b=Ea0TOBKXYtBO7KdK8GmF28vgUu2hQ0RZM+HobQQfXJwfWjVxQcaaEtzkvWBh9LYOpK
+         POpiYD6YBeG8GRVpBoKCrO67/A528e7Jd5NgiIDddws3S8dgvWZuVfZQWFyGCoSd6d7Z
+         C5QmCam+MgDet9a7EBSDPbIiDGg4JErSFgxzUw+rbzVed8a/eyseZ5vwzRukTmyN/aH4
+         DIHvz8rWVIZ7o+9TqHltrKkn1qvOWyUVLSRSf/nY2+wE+25aqSfqMt4tBjUt1N/P+23Q
+         qY4rQ1X6jBPPz34aMXW96ijjLWeWJIvPMWjI2zdfpVjPS6tEdCYkiMIlL89vr/ddF3Cz
+         eLaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797386382; x=1797991182;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
+        b=EuXQImAUlPogp90WouROUyevqT8t/dBVMzhFmgMmpiZvxKgWgPbOjzH3xeSu4SG4Kz
+         fjiXdG+lj7EYP8B7Wb9dPwAXmUjSabVdsl+/GPVlj6Yuxc4wtq9j0/Bye1n+BCEN/xxN
+         4j098A//wvI6gzNOT54Djv04s0qHozPqoWYob0myXmkoGS/Y25y6IfNsTmjeCMX27mai
+         uJ1wTakmWPq2V1HScfHxAVqYhhH1jTqQtnyPOz3dT8ueMeu3RBq3x7Tyy64rbU9w35sI
+         +RKjkarWbFziICAktTiglfCahBCztE69bME1s5Ut5qyeB13Y9O8NTtgguo9gwT0bV4Mi
+         mKHA==
+X-Forwarded-Encrypted: i=1; AL+hErGBKh07CZaqhpNGdg/6qSRTlGrCgCUCdYShvakPQElD1FMIeQzYGk3jU92WbOVTkvIVgeBrIg3aZjoC69I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJ2RgOetwxW7jDEU59/ozie8eUkHx6+zeAhl7NP3rAThDHVkKe
+	pnGX6CidjcoW0+Pn1hiyfhl2b6hdYx1WCGJ6DA5a6FTVBZo3LqM19pSIFXXRZIFDucBiG0A6A6L
+	32lR6jBRjaE6F7kV9u/zYR+CflgZQG238O1NT+kw7Sw==
+X-Gm-Gg: AZFdTZemDeUBQ44YZXoxWTX6EJxLPLsCY+sVi9bp4gr6o8aaZjuyNydy2LrstwEylDq
+	Be87o8/5eYjysEoBgi2jN/tYp+Jq3AvMvSMq/F6wENy0tK7/iZDJGRrBG1s6rvoiiy7KgBhDj2x
+	aSXHlxTV8FGXIHTp9s/6LvL55C2oj/1yjEsJwzmlYcUluQMeU/4kFUfS5v6oN0RjAqAN/HwJW3X
+	tJ5YKWm0vhsy20dvp1Und1nYy4tfrnRkuP1/I24Se+toWThptMaOmK9J0GzXB+SppN0PSlgjGDK
+	ytg0cTMOkOBdNgRzfg3KkaUQAvZ8qvrIheo1iJR0LxzvJhsHYUgpYVftc4o3jBWb5z3cIFaZJ0d
+	CWPIQfgWWF4e7j9DPKEWByj7AwQh5sBGrzRGX/PPn+M43OhwEdfQnLQoE9hWEN323u9SHQW/y0p
+	9c9XVQGecbFg==
+X-Received: by 2002:a17:906:4fce:b0:c55:5ed1:4583 with SMTP id
+ a640c23a62f3a-c5674bb5557mr43913666b.7.1797386382073; Tue, 15 Dec 2026
+ 17:59:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,89 +105,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat-scsi-host-release-barrier-v3-2-f25d7211b71e@linux.dev>
-References: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
-In-Reply-To: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+References: <cover.1794437052.git.babu.moger@amd.com> <CAEEQ3wn8n6R8CTxp4Z0ZWL+PZtgThCE4wbEbx6+M4vDqV3+6fg@mail.gmail.com>
+ <e7a33d55-a988-4e80-8986-db790e3e2376@amd.com> <CAEEQ3wmfHq6txCtD20Y3PQFe4x2RV3vpyxqM-wNv7GioPi_Yjw@mail.gmail.com>
+ <dc392f68-a402-472b-a1f2-9f701b016072@amd.com>
+In-Reply-To: <dc392f68-a402-472b-a1f2-9f701b016072@amd.com>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Wed, 16 Dec 2026 09:59:26 +0800
+X-Gm-Features: Aa3M54rJC-G4zWh6Jyhoe91j3oaUoKCHwKNu4VAS6rUYEwnxD3eJIn6sLLKcSCo
+Message-ID: <CAEEQ3wkZoifo938XQnARQ2+zO9KXJnk1rRfzV6Eo-UxH4SZpUg@mail.gmail.com>
+Subject: Re: [External] [PATCH v7 00/19] x86,fs/resctrl: Add kernel-mode
+ (e.g., PLZA) support to the resctrl subsystem
+To: "Moger, Babu" <bmoger@amd.com>
+Cc: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, reinette.chatre@intel.com, 
+	ben.horgan@arm.com, Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, 
+	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
+	rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com, 
+	dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com, 
+	jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com, 
+	binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com, 
+	peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com, 
+	prathyushi.nangia@amd.com, kim.phillips@amd.com, 
+	ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-scsi_eh_scmd_add() bumps host_failed from an RCU callback, and
-scsi_host_dev_release() calls rcu_barrier() so that no such callback
-still runs when the host is freed.
+Hi Babu,
 
-The barrier runs for every host, although only hosts that had a
-command go through error handling have queued a callback. It costs
-an RCU grace period in the context that drops the last reference,
-such as an iSCSI logout, a virtio-scsi or USB storage unplug, or
-scsi_debug add_host writes.
+On Wed, Dec 16, 2026 at 6:20=E2=80=AFAM Moger, Babu <bmoger@amd.com> wrote:
+>
+> Hi Yunhui,
+>
+> On 12/15/2026 5:02 AM, yunhui cui wrote:
+> > Hi Babu,
+> >
+> > On Sat, Dec 12, 2026 at 1:18=E2=80=AFAM Babu Moger <babu.moger@amd.com>=
+ wrote:
+> >>
+> >> Hi Yunhui,
+> >>
+> >>
+> >> On 11/26/26 06:33, yunhui cui wrote:
+> >>> Hi Babu,
+> >>>
+> >>> On Thu, Nov 12, 2026 at 6:56=E2=80=AFAM Babu Moger <babu.moger@amd.co=
+m> wrote:
+> >>>>
+> >>>>
+> >>>> Hi All,
+> >>>>
+> >>>> This series adds support for AMD's Privilege-Level Zero Association =
+(PLZA),
+> >>>> which allows the CPU to use a different CLOSID and/or RMID associati=
+on
+> >>>> while executing in kernel mode than it does in user mode.
+> >>>>
+> >>>> The implementation is integrated through a generic kernel mode ("kmo=
+de")
+> >>>> framework in fs/resctrl, enabling future architectures to support si=
+milar
+> >>>> functionality without requiring changes to the core resctrl code. Th=
+e
+> >>>> intent is to provide a common infrastructure that architecture-speci=
+fic
+> >>>> implementations can hook into, minimizing future resctrl core
+> >>>> modifications.
+> >>>>
+> >>>> The features are documented in:
+> >>>>
+> >>>>      AMD64 Zen6 Platform Quality of Service (PQOS) Extensions,
+> >>>>      Publication # 69193 Revision 1.00, Issue Date March 2026
+> >>>>
+> >>>> available at https://bugzilla.kernel.org/show_bug.cgi?id=3D206537
+> >>>>
+> >>>> The patches are based on top of commit (tip/master):
+> >>>>
+> >>>>     c6279551a44c Merge branch into tip/master: 'x86/sev'
+> >>>>
+> >>>> Any feedback is appreciated.
+> >>>>
+> >>>> Background
+> >>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >>>>
+> >>>> When memory bandwidth associated with a CLOSID is aggressively throt=
+tled,
+> >>>> and a task with that CLOSID moves into kernel mode, the kernel opera=
+tions
+> >>>> are also aggressively throttled. This can stall forward progress and
+> >>>> eventually degrade overall system performance.
+> >>>>
+> >>>> Privilege-Level Zero Association (PLZA) allows the user to specify a=
+ CLOSID
+> >>>> and/or RMID for execution at Privilege Level Zero. When PLZA is enab=
+led on
+> >>>> a CPU, kernel work at PL0 uses the CLOSID and/or RMID from MSR
+> >>>> PQR_PLZA_ASSOC; otherwise, the CPU uses the CLOSID and RMID from PQR=
+_ASSOC.
+> >>>
+> >>> Could you please share any available performance data on the benefits
+> >>> of enabling PLZA on your platform?
+> >>
+> >>
+> >> This feature helps prevent priority inversions in certain cases.
+> >>
+> >> Here is the text from PATCH 1.
+> >> "When memory bandwidth associated with a CLOSID is aggressively
+> >> throttled, and a task with that CLOSID moves into kernel mode, the
+> >> kernel operations are also aggressively throttled. This can stall
+> >> forward progress and eventually degrade overall system performance."
+> >>
+> >> Sorry, I don't have any performance data for this feature.
+> >
+> > In the RFC thread you mentioned "We have seen this happening in certain
+> > workloads" -- a throttled thread holding a global kernel lock, stalling
+> > a high-priority thread -- and earlier cover letters mentioned a
+> > customer-identified issue with QoS bandwidth control.
+> >
+> > Could you describe what that workload or scenario was, and what was
+> > observed after enabling PLZA? Even a qualitative before/after (workload
+> > type, symptom, whether the stall disappeared) is fine.
+>
+> Here is the generic scenario:
+>
+> While ago, a customer reported significant increase in softirq CPU
+> utilization was observed on AMD  systems when memory bandwidth limits
+> were applied using PQoS. A network-intensive online workload was running
+> alongside a bandwidth-limited offline workload. Softirq utilization
+> increased from approximately 10% to 30%.
+>
+> We identified this as a priority inversion issue, where the
+> bandwidth-limited offline workload negatively impacted the performance
+> of the higher-priority online workload. The issue was resolved by
+> applying the same maximum memory bandwidth limit to both workloads.
 
-Record in scsi_eh_scmd_add() that a callback was queued and call
-rcu_barrier() only for such hosts.
+Thanks for sharing the customer example. Could you include it in the
+cover letter for the next revision, along with any logs or
+measurements you can share? The increase in softirq CPU utilization
+from about 10% to 30% and the workaround you described give readers a
+concrete example of the problem that motivates the series.
 
-Removing scsi_debug hosts by writing a negative count to add_host (40
-single-host and 5 sixteen-host removals per round) on a 32 vCPU VM,
-three rounds alternating both kernels, wall time per write (median of
-the round means, min-max in parentheses):
+Thanks,
+Yunhui
 
-  hosts per write  before (ms)          after (ms)           change
-                1   48.4 (46.6-51.7)    33.2 (33.1-33.9)      -31%
-               16  581.7 (467.8-595.1)  389.6 (386.7-423.2)   -33%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- drivers/scsi/hosts.c      | 5 +++--
- drivers/scsi/scsi_error.c | 1 +
- include/scsi/scsi_host.h  | 3 +++
- 3 files changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
-index e8361ba655644..04442e7bb6c27 100644
---- a/drivers/scsi/hosts.c
-+++ b/drivers/scsi/hosts.c
-@@ -355,8 +355,9 @@ static void scsi_host_dev_release(struct device *dev)
- 	enum scsi_host_state state = scsi_get_host_state(shost);
- 	struct device *parent = dev->parent;
- 
--	/* Wait for functions invoked through call_rcu(&scmd->rcu, ...) */
--	rcu_barrier();
-+	/* Wait for functions invoked through call_rcu_hurry(&scmd->rcu, ...) */
-+	if (context_unsafe(shost->eh_rcu_queued))
-+		rcu_barrier();
- 
- 	cancel_work_sync(&shost->eh_work);
- 	if (shost->tmf_work_q)
-diff --git a/drivers/scsi/scsi_error.c b/drivers/scsi/scsi_error.c
-index 5fc78210f0fa8..02c11d4e16aaf 100644
---- a/drivers/scsi/scsi_error.c
-+++ b/drivers/scsi/scsi_error.c
-@@ -342,6 +342,7 @@ void scsi_eh_scmd_add(struct scsi_cmnd *scmd)
- 
- 	scsi_eh_reset(scmd);
- 	list_add_tail(&scmd->eh_entry, &shost->eh_cmd_q);
-+	shost->eh_rcu_queued = true;
- 	spin_unlock_irqrestore(&shost->host_lock, flags);
- 	/*
- 	 * Ensure that all tasks observe the host state change before the
-diff --git a/include/scsi/scsi_host.h b/include/scsi/scsi_host.h
-index daaf1247673ff..71056336aa5c3 100644
---- a/include/scsi/scsi_host.h
-+++ b/include/scsi/scsi_host.h
-@@ -667,6 +667,9 @@ struct Scsi_Host {
- 	/* Don't resume host in EH */
- 	bool eh_noresume;
- 
-+	/* scsi_eh_scmd_add() queued an RCU callback */
-+	bool eh_rcu_queued __guarded_by(host_lock);
-+
- 	unsigned active_mode:2;
- 
- 	/*
-
--- 
-2.43.0
-
+>
+> Thanks
+> Babu
