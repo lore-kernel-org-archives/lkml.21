@@ -1,100 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390806;
-	b=IOOUjcJbGVdgULrNaoa6mCSW4XZIyyJnZHywVgNafivXhDatOnJTgA/u9YARE+chVIC1
-	 BbYcO2W1fXSMLKiuxbJEXs2WiOFWUCGJYXL28EmGRnLnwqc4SfOcqv2pyzFbhnqF3jYIc
-	 3xr3Ttk0Cxf5ZXb3DmY2ECVvoln4SYyHFoN2+zvZLGKUsSOR7E+BOa7ebohf/xYoq5IL9
-	 2rkBZVElX+TyS8vbdLucjrRTFAC3JdwpbHdiYZo77A4GOoaJH9a1QFnIJxkIYR7IclPCR
-	 U/nQ3kYO1UbsaGfaf96/NAk07U376F0QE1FNXuYU4b7ZXZflT0fEiSreyRZms7F+uTw==
+	t=1797390946;
+	b=lAIkK3gZmVGpWwEpH0yotxHvBc2gayOO28/fR6pZcZu9GFbhvdRu2gZTiQ6NrYo93QMo
+	 gWWwRiiVNQtpZqGBfAHXXBh0Rm8VpjhZKuU4uSOBloFWC5cO87C/gJBTAvHUIk6PwGOZB
+	 YoCvtndXED8AWa1YgSPq0+1BvpPgstX2tyXzPwTojiqbiVt00z/cOzXKpAXiK4NCdK7/v
+	 g5XbV0ASvmhqblmnVcWfM3W//MnZ+GIMtb9IaTx6CkLQN8GNzXWD07SZp/njyzs8RBcbB
+	 cYvusYjhf66i1JJOpLbBcq5CSkGnWLLPlSp6K+q2OtRbeGg2THFOovlc2Pjbxyrk2Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390806;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qIBggHDXytxKByZXn4OWO4icSRZCkow59ZXS4Xt11so=;
-	b=B9jsyqtClQ9WAfgTG+99KJ8V3a+mG1UY9aCEOWYgQS+CK2KYTu7rJZGnnSPw9lKGHJfm
-	 4V4hpCJIHd/E/+MbkaplyjkUH/6LvBCdMv0cUv9GDv3k8KdYRbvOTvPwfncFRDqLC7l2f
-	 R5pRIVNztgQsCQK0wYtbQuYfxDUutV9R0+0jV6wlj6EIaGJ58ybRPznVm9CB/Dr7zHxPx
-	 yT6sJneqBPQu0W/dhF1/VxViuIzPZaiAcjOrrAKOllrX4STDl32q5Pjwn9pIO/7uo2t+u
-	 ldFZLySNOiJQeNIWfrGUS0vv+IopqBBw4hGOFlJyPO+aLfLqv87pRWhuv4jjRcHn8cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390946;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=k/4BIm5hsmKS5UWdXXvGZXqrl9ryuF7/s4jryjORbPs=;
+	b=LfPmEnEJdr/olbgCZY0lXg0nNvuR+lNaVTkjbzcMY/J+rHG+2dR6qXhkrd4SqxUWhKZ2
+	 pqiFk+tnT33FJrv8zrZGBEXw3gtP83zWXIVtbx+XVHD7qVk1bVvqhVaiEZm9kPmrX8W4B
+	 6kt6LOm+QPVgvjfZYvpe9ZzqQghfoLBO/FFmpprSYFAfDJSuXbQrR+hYDDMIH9+uV7v1i
+	 RtQ1Bj/iOf08aK5E8KmacKHVv4y5YoCbSzJoOnd+oaVs235ZLKgZhdnmzNaFCCsISjsIu
+	 Lo29KenOVBd7b7Hbj27FcXQjPj7pwcLlOa1Ve6oDNNVLY6MGQskU5f8sBcq+Z3im0zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCkcfuNw;
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="EQLp/DjE";
+	arc=none smtp.remote-ip=156.224.83.104
+Received: from mail-m83104.xmail.ntesmail.com (mail-m83104.xmail.ntesmail.com [156.224.83.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8CC606A339
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:13:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8CC606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6617E606A32F;
+	Wed, 16 Dec 2026 03:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6617E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCkcfuNw
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b595601695so16981477b3.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:13:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797390805; x=1797995605; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qIBggHDXytxKByZXn4OWO4icSRZCkow59ZXS4Xt11so=;
-        b=RCkcfuNwiPZ2/3odpM+HjUS3JxPtq0Tbmp9LojpcD2c+lgQMdnFX44INmSWvciN10H
-         levrLe8tXlMAmsozUNLmweWUjvUxmscNoB1dVL/ZmCWVnvnZwO7cAJelL5MX5qUbmyGl
-         FavVgUQ0Fq3X3LlgC4FgTPf3UqVwTque+K+/+JDxuwyAJ4b5FH4fJmvCcuRZS09BnpSG
-         tkIv5wtMM8i/xg0eahNTQVA8PA3IzQgBF9eqSr+8i2MADZT/WY6YAjBF/6xT2Npypavd
-         4T0VshLoPyllMOB6tZSgc4s3VLnfS2KblYcU3XOHCYXWFkEo8HYSdoR9wMG8qABYdQ9g
-         0Q1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797390805; x=1797995605;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qIBggHDXytxKByZXn4OWO4icSRZCkow59ZXS4Xt11so=;
-        b=phl44gC6jR9K5I/z9xr483XOUc7EvjQiQG2O7ngUl4BEOExie/yTAOKK5G5pgnVFdT
-         PXpo5VEbvqvZnNThNYMxyq5Oa8sjdqOQw6Mn0uNDQYJn3OpXQ/9SSWE0KucOn+slDz9d
-         gzIDP8ARMB5mhY71gPToHRcXoTN5r1a6phjAP3GRPkvmuPCQ0d5cWVWPgo9s3oxvsXeD
-         mX+417/JpxEcX/VVOJJ02yTeiHL4Wa2J4VuZ8RB7m6Bczb4qlznJ5Vzj7bJ31gQnB9Kq
-         GI5kB4KhETQr/s8T7hyHdChBFWky0renW/QdaowfhpW6QaeXNAi0uEymZrtfqoxZHF3L
-         12mg==
-X-Forwarded-Encrypted: i=1; AL+hErGhtIOIR26AhbpzLaMaV+isSCLmlKrXYo1hRuYZEQGeLewUoQM5kBOTBiHmtJhYaHu6kC3iZlH7XLdLqDQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHysaAnAdTYx6xcPjEIbAISwr52NAxopyITDOuIEEpCvqH/ualH
-	IWs/FCGbEEJcv2Yv5CiW6xAvjvRgh2iW5yef6/XAxx38i/yoijLrEd3Q
-X-Gm-Gg: AZFdTZdArxwOiqnddxSLCj7v1GuwWmaIsNywLm4fogYz3mus2ibzRrVd7O4l1M130Qa
-	JC6fdNt4gSQo300lauM3PQlacKjhBPBKjV/XidD0iemEoaK8qzgCPtnZ2KKq5cMKhEjFgPd5q7v
-	WgGhwodDMxBsSIwJjTRfvd52uL23ngxMi4yi0ik0JL+CSXwN8P81Y8X3XxtYQfL87v2iG3WRHQk
-	UgaqqDzENo0G5rJCogzZiS3ZU5IGNm1UVqnhbWwb7/TWueeVDcnWeY2ZzFHg00aGZEX2aXMSiGP
-	aVabtmL+2KxGFjAamGMD2P5REwHXzxiE6F+jmyD0xGEETxooEs5skMdZ4UCfYWoNSdlCKMlpKI3
-	SJkVqKBrwU70wrU4AV+Ki8IUWElTTTlm0MORJrOt/tcKcG4m4a84luXVdVcDJjURtma0CLa5UAC
-	MWa5Uzn+gJz1C+O/+9FMTJBlaa1pZ80Z+UcaDTpLYWtSW63POh89Bk1lN6Hq3TKhGtrMivnTKjl
-	zEbKPlxrGmUi2aWH31Uni92PqP5JANTk5QXhOCN5L4/16/NwhZg49fOI78f9s35AHH02/XvXXXE
-	n0Mo1jC3EbAsNj408vYaq8cq2LRQ3x9NXfj1pXuBQrGYP2XbV82fjpALngVUcodjJPW5z9mxM2W
-	G6S0fAYaGXClyzLg9aMqQdXI2kYnPSncdiFpmluyMf8+MVmmZF20WpkJm4CJt6XJ+y5O/TkkSkd
-	o32Dbh5kc=
-X-Received: by 2002:a05:690c:ec3:b0:8b3:22c:b40e with SMTP id 00721157ae682-8b7bedaeff5mr2466417b3.5.1797390804743;
-        Tue, 15 Dec 2026 19:13:24 -0800 (PST)
-Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433823sm18435707b3.14.2026.12.15.19.13.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:13:23 -0800 (PST)
-From: Frank van de Pol <fvdpol@gmail.com>
-To: tiwai@suse.de,
-	perex@perex.cz
-Cc: corbet@lwn.net,
-	khan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	fvdpol@gmail.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 13/13] ALSA: jockey3: Add driver documentation
-Date: Tue, 15 Dec 2026 23:12:14 -0400
-Message-ID: <20261216031214.1454822-14-fvdpol@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216031214.1454822-1-fvdpol@gmail.com>
-References: <20261216031214.1454822-1-fvdpol@gmail.com>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=EQLp/DjE
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71166b994;
+	Wed, 16 Dec 2026 11:15:33 +0800 (GMT+08:00)
+Message-ID: <52910b9b-4eb8-4da8-ab4b-dd5870b81399@rock-chips.com>
+Date: Wed, 16 Dec 2026 11:15:31 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,279 +48,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/15] accel: rocket: Keep the IOMMU domain attached
+ across jobs
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
+ ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-6-midgy971@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-6-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27cd91ed403a7kunm83c951008d5e3d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUwZVkkdGE0aTR1OHk5NTFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=EQLp/DjE6Mj2NEcGklgK2Ni36wB1hK6HCWf3UZ7dLKJ4C8wdOkbvwl7GFb+scVzPZN9z2OKalxqFstAkNVA1t9V90F0kRAXyPrmYCLgCu95oDHbj5mnvSIpNaTevzr2SdVVGBUFwFnZdplPvmrfGjzsCAt1bvBNpEzSwWEMqcUU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=k/4BIm5hsmKS5UWdXXvGZXqrl9ryuF7/s4jryjORbPs=;
+	h=date:mime-version:subject:message-id:from;
 
-Add Documentation/sound/cards/jockey3.rst and link it from the card
-index and from the MAINTAINERS entry.
+Hi,
 
-The document describes the supported devices, the audio channel layout,
-the MIDI device, how the driver detects a stalled stream, the module
-parameters and Kconfig options, and how the driver is tested.
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
+> 
+> Attach the job's IOMMU domain only when it differs from the one already
+> attached. Re-attaching per job toggles the rk_iommu stall/reset
+> handshake on an idle NPU MMU, which is slow and noisy; keep the domain
+> attached across jobs instead. On reset, drop the attached domain to
+> force the next job to re-attach and reprogram the page-table base.
+> 
+> Adapted to v7.4-rc4's job->vm->domain (struct iommu_domain *) instead
+> of v4's rocket_iommu_domain wrapper.
+> 
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  drivers/accel/rocket/rocket_core.c | 13 ++++++++++++-
+>  drivers/accel/rocket/rocket_core.h |  1 +
+>  drivers/accel/rocket/rocket_job.c  | 30 +++++++++++++++++++++++++-----
+>  3 files changed, 38 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+> index 336354524..c8cbb96e0 100644
+> --- a/drivers/accel/rocket/rocket_core.c
+> +++ b/drivers/accel/rocket/rocket_core.c
+> @@ -13,6 +13,7 @@
+>  #include <linux/reset.h>
+>  
+>  #include "rocket_core.h"
+> +#include "rocket_drv.h"
+>  #include "rocket_job.h"
+>  
+>  int rocket_core_init(struct rocket_core *core)
+> @@ -116,9 +117,19 @@ void rocket_core_fini(struct rocket_core *core)
+>  {
+>  	pm_runtime_dont_use_autosuspend(core->dev);
+>  	pm_runtime_disable(core->dev);
+> +
+> +	/*
+> +	 * Stop the scheduler before tearing down the IOMMU so an in-flight
+> +	 * job can no longer touch the (about to be detached) domain.
+> +	 */
+> +	rocket_job_fini(core);
+> +
+> +	if (core->attached_domain) {
+> +		iommu_detach_group(NULL, core->iommu_group);
+> +		core->attached_domain = NULL;
+> +	}
+>  	iommu_group_put(core->iommu_group);
+>  	core->iommu_group = NULL;
+> -	rocket_job_fini(core);
+>  }
+>  
+>  void rocket_core_reset(struct rocket_core *core)
+> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
+> index db5f9a8a0..5a600bec2 100644
+> --- a/drivers/accel/rocket/rocket_core.h
+> +++ b/drivers/accel/rocket/rocket_core.h
+> @@ -68,6 +68,7 @@ struct rocket_core {
+>  	struct reset_control_bulk_data resets[2];
+>  
+>  	struct iommu_group *iommu_group;
+> +	struct iommu_domain *attached_domain;
+>  
+>  	struct mutex job_lock;
+>  	struct rocket_job *in_flight_job;
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+> index 10ed89725..ccd46ad59 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+> @@ -11,6 +11,7 @@
+>  #include <linux/interrupt.h>
+>  #include <linux/overflow.h>
+>  #include <linux/iommu.h>
+> +#include <linux/kref.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+>  
+> @@ -349,9 +350,22 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
+>  	if (ret < 0)
+>  		goto err_put_fences;
+>  
+> -	ret = iommu_attach_group(job->vm->domain, core->iommu_group);
+> -	if (ret < 0)
+> -		goto err_put_pm;
+> +	/*
+> +	 * Attach the job's IOMMU domain only when it differs from the one
+> +	 * already attached. Re-attaching per job toggles the rk_iommu
+> +	 * stall/reset handshake on an idle NPU MMU, which is slow and
+> +	 * noisy; keep the domain attached across jobs instead.
+> +	 */
 
-The channel map comment in jockey3.c now points at it.
+Drop this comment.
 
-Signed-off-by: Frank van de Pol <fvdpol@gmail.com>
----
- Documentation/sound/cards/index.rst   |   1 +
- Documentation/sound/cards/jockey3.rst | 212 ++++++++++++++++++++++++++
- MAINTAINERS                           |   1 +
- sound/usb/jockey3/jockey3.c           |   2 +-
- 4 files changed, 215 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/sound/cards/jockey3.rst
+> +	if (core->attached_domain != job->vm->domain) {
+> +		if (core->attached_domain)
+> +			iommu_detach_group(NULL, core->iommu_group);
+> +
+> +		ret = iommu_attach_group(job->vm->domain, core->iommu_group);
+> +		if (ret < 0)
+> +			goto err_put_pm;
 
-diff --git a/Documentation/sound/cards/index.rst b/Documentation/sound/cards/index.rst
-index e68bbb13c384b..7afea6fa88bff 100644
---- a/Documentation/sound/cards/index.rst
-+++ b/Documentation/sound/cards/index.rst
-@@ -18,4 +18,5 @@ Card-Specific Information
-    hdspm
-    serial-u16550
-    img-spdif-in
-+   jockey3
-    pcmtest
-diff --git a/Documentation/sound/cards/jockey3.rst b/Documentation/sound/cards/jockey3.rst
-new file mode 100644
-index 0000000000000..935e2bc61f379
---- /dev/null
-+++ b/Documentation/sound/cards/jockey3.rst
-@@ -0,0 +1,212 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=========================================
-+Reloop Jockey 3 DJ Controller Driver
-+=========================================
-+
-+The ``snd-reloop-jockey3`` driver supports the Reloop Jockey 3 family of USB DJ
-+controllers. These devices do not implement USB Audio Class; they use a
-+proprietary protocol from Ploytec GmbH, which this driver implements from
-+reverse engineering.
-+
-+Supported devices
-+=================
-+
-+=================================  ===========  =========
-+Device                             VID:PID      Status
-+=================================  ===========  =========
-+Reloop Jockey 3 Remix              200c:1037    Tested
-+Reloop Jockey 3 Master Edition     200c:1019    Tested
-+=================================  ===========  =========
-+
-+The Master Edition is confirmed to be protocol-compatible. The driver author
-+does not own one, but user feedback on the Master Edition has been received
-+confirming the device is fully functional with this driver.
-+
-+Audio
-+=====
-+
-+The device provides 4 playback and 6 capture channels, all S24_3LE, at 44.1,
-+48, 88.2 or 96 kHz. The sample rate is a device-wide property: if one stream is
-+already running, a second stream opening is constrained to the rate in use.
-+
-+Channel layout
-+--------------
-+
-+Playback:
-+
-+=======  ==========================
-+Channel  Signal
-+=======  ==========================
-+1-2      Master Out L/R
-+3-4      Headphone (cue) L/R
-+=======  ==========================
-+
-+Capture:
-+
-+=======  ==========================
-+Channel  Signal
-+=======  ==========================
-+1-2      Input 1 L/R
-+3-4      Input 2 L/R
-+5-6      Microphone
-+=======  ==========================
-+
-+The line inputs are only routed to the ADC when the input selector on the unit
-+is in the ``SW`` (software) position.
-+
-+The microphone is **mono**. Its balanced input stage feeds the same analog
-+signal to both converters, so channels 5 and 6 carry identical content -- though
-+not bit-identical, since each has its own ADC and picks up independent
-+converter noise. Applications may treat the pair as a stereo stream with mono
-+content, or simply use one of the two channels.
-+
-+The channel map advertised to userspace marks only the playback Master pair as
-+``FL``/``FR``, so that audio servers can identify the primary output. The
-+remaining pairs are reported as ``UNKNOWN``: they are discrete inputs and
-+outputs rather than a speaker arrangement, and giving them surround positions
-+would invite applications to route, for example, the headphone cue output to
-+rear speakers.
-+
-+Microphone level
-+----------------
-+
-+The microphone level appears to be quieter than when using the vendor
-+software. The ADC is a PCM1803A with fixed gain, and the only gain control in
-+the signal path is analog, so any additional gain must be applied digitally
-+somewhere in the vendor stack; whether that happens in the driver or in the
-+application has not been established. This driver applies no digital gain of
-+its own, so apply it in userspace if required.
-+
-+MIDI
-+====
-+
-+The control surface is exposed as a standard ALSA rawmidi device, with input
-+and output ports.
-+
-+MIDI output is multiplexed into the audio playback stream: every outgoing
-+packet reserves one byte for MIDI. As a result the playback URBs run
-+continuously whether or not any PCM stream is open, and MIDI output throughput
-+is bounded by the packet rate. The driver rate-limits MIDI output to roughly
-+2500 bytes/sec, as the device otherwise overruns its internal buffers,
-+truncates messages, and/or the control surface becomes unresponsive.
-+
-+The device does not accept MIDI Running Status, so the driver expands the
-+outgoing stream to give every message an explicit status byte.
-+
-+Sample rate
-+===========
-+
-+Changing the sample rate requires stopping the URBs, reprogramming the device
-+over the control endpoint, and restarting them. The device has one rate for
-+both directions: while one direction has a rate set, that is the only rate the
-+other one offers.
-+
-+Stall detection
-+===============
-+
-+The URBs run for as long as the device is bound, not only while a PCM stream
-+is open, because MIDI output is carried in every playback packet. There is
-+therefore no state in which a direction legitimately completes no URBs.
-+
-+Every other error path in the driver hangs off a URB completion, so a device
-+that simply stops completing them would go unnoticed. A playback stream in
-+that state does not even report an underrun, since the hardware pointer stops
-+advancing. During testing and validation such stalls have been observed,
-+rarely: the control transfers reported success, but an endpoint delivered no
-+data.
-+
-+A periodic work item checks once a second that each direction has completed
-+at least one URB with data. When one has not:
-+
-+* a single ``dev_err()`` reports the stalled direction;
-+* a running stream on it gets an xrun;
-+* preparing or starting a stream on it fails with ``EIO`` for as long as the
-+  stall lasts.
-+
-+The driver reports the stall and does not try to recover from it. Changing the
-+sample rate, a suspend and resume cycle, or replugging the device restarts the
-+streams; a device that stays stalled after that needs a power cycle. A
-+``dev_info()`` line is logged if the direction starts completing URBs again.
-+
-+Module parameters
-+=================
-+
-+The driver takes the standard ALSA ``index``, ``id`` and ``enable`` parameters.
-+
-+Kconfig
-+=======
-+
-+``CONFIG_SND_USB_JOCKEY3``
-+    Build the driver.
-+
-+``CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC``
-+    Use the portable reference implementation of the sample codec instead of
-+    the architecture-optimized one. The optimized codec is the default and is
-+    what should normally be used; the reference implementation is much slower,
-+    and exists as a readable definition of the wire format and as a fallback.
-+    This option depends on ``CONFIG_EXPERT``, and is not available with
-+    ``CONFIG_COMPILE_TEST``.
-+
-+``CONFIG_SND_USB_JOCKEY3_CODEC_KUNIT_TEST``
-+    Build the KUnit tests for the sample codec. Because the codec functions
-+    are internal to the driver, the tests are linked into the driver module
-+    rather than built as a separate one. See `Testing`_ below.
-+
-+Testing
-+=======
-+
-+The sample codec has KUnit coverage. It is worth running after any change to
-+``ploytec_codec.c``, and on any architecture the optimized codec has not been
-+exercised on before::
-+
-+    tools/testing/kunit/kunit.py run --kunitconfig=sound/usb/jockey3 \
-+        --arch=x86_64
-+
-+Running under UML needs three extra options::
-+
-+    tools/testing/kunit/kunit.py run --kunitconfig=sound/usb/jockey3 \
-+        --kconfig_add CONFIG_VIRTIO=y \
-+        --kconfig_add CONFIG_VIRTIO_UML=y \
-+        --kconfig_add CONFIG_UML_PCI_OVER_VIRTIO=y
-+
-+UML disables IOMEM by default, which puts ``CONFIG_USB`` - and with it the
-+whole of ``sound/usb`` - out of reach. ``UML_PCI_OVER_VIRTIO`` selects
-+``UML_PCI``, which brings in the IOMEM emulation that makes it selectable
-+again. These are passed on the command line rather than placed in
-+``.kunitconfig`` because they only exist under ``arch/um``, and kunit.py
-+treats a requested option it cannot satisfy as an error - so putting them in
-+the shared fragment would break configuration on every other architecture.
-+
-+Other architectures run under QEMU, which is the point of the exercise: the
-+codec assumes a little-endian sample format and reaches for 32- and 64-bit
-+words through the unaligned accessors, so word size, alignment strictness and
-+byte order all matter::
-+
-+    tools/testing/kunit/kunit.py run --kunitconfig=sound/usb/jockey3 \
-+        --arch=arm --cross_compile=arm-linux-gnueabihf-
-+
-+s390 is worth a run as the only readily available big-endian target.
-+
-+The suite has been run on um, i386, arm, arm64, riscv and s390.
-+
-+Only one of the three codec variants is compiled into any given build, so the
-+portable reference deserves a run of its own::
-+
-+    tools/testing/kunit/kunit.py run --kunitconfig=sound/usb/jockey3 \
-+        --arch=x86_64 \
-+        --kconfig_add CONFIG_EXPERT=y \
-+        --kconfig_add CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC=y
-+
-+The tests check the compiled-in variant against a declarative description of
-+the wire format rather than against a second copy of the same loops. They also
-+exploit the fact that the codec is a bit permutation, and therefore linear over
-+GF(2): one case enumerates the mapping's action on every input bit, another
-+establishes linearity, and a linear map is fully determined by its action on
-+the basis vectors.
-+
-+Further information
-+===================
-+
-+Protocol notes, USB captures and ongoing reverse-engineering work are kept at
-+https://github.com/fvdpol/alsa-jockey3.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 75415fd605c9a..08c338a41bd6b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23712,6 +23712,7 @@ M:	Frank van de Pol <fvdpol@gmail.com>
- L:	linux-sound@vger.kernel.org
- S:	Maintained
- W:	https://github.com/fvdpol/alsa-jockey3
-+F:	Documentation/sound/cards/jockey3.rst
- F:	sound/usb/jockey3/
- 
- REMOTE PROCESSOR (REMOTEPROC) SUBSYSTEM
-diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-index 6424f04fff6ad..c074e1b0a576b 100644
---- a/sound/usb/jockey3/jockey3.c
-+++ b/sound/usb/jockey3/jockey3.c
-@@ -2405,7 +2405,7 @@ static int jockey3_validate_endpoints(struct usb_interface *intf0, struct usb_in
-  * There is no equivalent notion for the inputs, so capture is left entirely
-  * unpositioned.
-  *
-- * Physical layout:
-+ * Physical layout (see Documentation/sound/cards/jockey3.rst):
-  *   Playback: 1-2 Master Out L/R, 3-4 Headphone L/R
-  *   Capture:  1-2 Input 1 L/R, 3-4 Input 2 L/R, 5-6 Microphone
-  *
+I think you should set core->attached_domain to NULL in error path.
+
+> +
+> +		core->attached_domain = job->vm->domain;
+> +	}
+>  
+>  	scoped_guard(mutex, &core->job_lock) {
+>  		core->in_flight_job = job;
+> @@ -388,7 +402,6 @@ static void rocket_job_handle_irq(struct rocket_core *core)
+>  				return;
+>  			}
+>  
+> -			iommu_detach_group(NULL, core->iommu_group);
+>  			dma_fence_signal(core->in_flight_job->done_fence);
+>  			pm_runtime_put_autosuspend(core->dev);
+>  			core->in_flight_job = NULL;
+> @@ -436,7 +449,14 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
+>  	 */
+>  	rocket_core_reset(core);
+>  
+> -	iommu_detach_group(NULL, core->iommu_group);
+> +	/*
+> +	 * The reset wipes the IOMMU page-table base, so drop the attached
+> +	 * domain to force the next job to re-attach and reprogram it.
+> +	 */
+
+Drop this comment.
+
+> +	if (core->attached_domain) {
+> +		iommu_detach_group(NULL, core->iommu_group);
+> +		core->attached_domain = NULL;
+> +	}
+>  
+>  	if (put_job_ref)
+>  		pm_runtime_put_autosuspend(core->dev);
+
 -- 
-2.47.3
-
+Best, 
+Chaoyi
