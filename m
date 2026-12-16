@@ -1,93 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.12.199.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413887;
-	b=klDBI4tliG5Spm3LllIG6jMyhNhwLQ7qlEf9LxKWz16oxRzOwc/BEZ6lN2pqEVzJ30An
-	 PMgHdpEyQpmFsM0uBfwZmnzH9KBiQ+bJ6u+D/L88k+JeflYHYhLpliuLAEMRkN5SmAbtR
-	 X2G5QVhcTpLlmvKtwlusSXA3VzzKDn8iJ5NvGUCsAPoZONAl8vM3HVFYIkBTZJoAoEpaJ
-	 6H6bwDBnp5Mm1WtAJ0Zzpp/EneZ+v1tC1pzRFDCCt4GtgmLNliHkkKpyLZFoQIHxJu2Km
-	 PIabLBlMovxNrsZfGvFhHKv8w65/PcZkZNlPQmlalxtC5/K3qqiQUkYLq4QUsdes87A==
+	t=1797413912;
+	b=GU6UXeVeC0Tx3oYwvrbvrY/O8qVxTdcc+ehETlmUY+xYNxXKnpGNIFPJnBMeYlEbSKkj
+	 KHEWZ0uO/DXAEWcv6gwryx0Ik6v4x5wfemVMP5jeeZUy8drqNapGwFfEmcQz4J6FSIPJK
+	 +raHXMOeJXFSlz/zIC4XNME1MSBGokd9p+vnLrNoyxYZ1ExcPUrR8T5/7yAa1aUOJXt4f
+	 6NYqvF6iWJU3mB2chqIUKmMnEf7WKSA408ZDAyW6NHZMt3NWJ+8uot+JvmfKLjV2j1ziy
+	 6WFxbQ+oLQeHmTJexoEiFOfbvWQ5wYyEyejoZ+RGQyhImxJsrDQwXnGGMn5qYZjGeKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=u6X0LpHqILRHA148cksUbtFFumbSZUZRqaj1Alr6neU=;
-	b=q1enXliSdK7jyrstm+dCcMKxtYYzUwwfCTE5GI3spk28dWBrQJ8YGx+SEcKHxhYpiPTn
-	 Y7CYGq0spIxMMwspKus2/olTRJjBr+6JykfCI+ZuIKzQ0DEi0CN0vUQqSvB99PLtmfDW2
-	 DVXDmbzvgUoxPzMoZkcuFx818x/KrwfktVwnjtgD41WePbeQH4E3bUPvv0/Umv4KSraVH
-	 eSWiLDZlveT+ju2D4qW238p4drSmtwFnC4dNlnkMSp4kQAyQBZn90SoB1kklIKqMsimSC
-	 pV1t2n+p4mo2R6Q/egaQIrHK6YoNorKlUvL6shquFuHXK2dsDRC/AUNAO25C9g+aa3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413912;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Date:From:To:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=Nv8q9+zn37ZdCLg0Bkew6/mxnLsJFV+yiDFmBLP6LQ4=;
+	b=gV6qtCK6qUsLxbyYUnv7Od4RTF3PWdhau8DtyT3+og+LH6vqfTkhDawmpYYrx9m3CVts
+	 x1rcRu7agfmU6jBRWahSKDypDi8KBdLlyMNUA6Kqykrgfek+XHxqXL7hwYd35QHtjGdkP
+	 L4PijggWJAUhBe5AkBH1HhbYTemFb6WeKOJ8t2TXl/UeQmgHv0Xkkq+Fh5OoVPjBIn1d6
+	 AXj+VqBnId8o+mJ6FnhtVzaDJp0Guex5cZQRCTR+dI5Onj0HEaYpixG8c8DDNbzaE+QWF
+	 m4sedsa4cv5Fq+fxSJU2y6TmT9fkEBdUxFKr2IRpOxj1AQdD1rqBW0fMgEOzqNJEWkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdQayGcB;
-	arc=none smtp.remote-ip=74.125.225.75
-Received: from mail-wr2-f11.google.com (mail-wr2-f11.google.com [74.125.225.75])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=monom.org;
+	spf=pass smtp.mailfrom=monom.org;
+	dkim=pass header.d=monom.org header.i=@monom.org header.a=ed25519-sha256 header.s=v1-ed25519-20260726 header.b=RmcA4quh;
+	dkim=pass header.d=monom.org header.i=@monom.org header.a=rsa-sha256 header.s=v1-rsa-20260726 header.b=AHkCGBjW;
+	arc=none smtp.remote-ip=49.12.199.46
+Received: from mail.nearlyone.de (mail.nearlyone.de [49.12.199.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FA8606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05FA8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE24606A31F;
+	Wed, 16 Dec 2026 09:38:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE24606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=monom.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=monom.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdQayGcB
-Received: by mail-wr2-f11.google.com with SMTP id ffacd0b85a97d-4e8d996aaecso406088f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:38:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797413885; x=1798018685; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u6X0LpHqILRHA148cksUbtFFumbSZUZRqaj1Alr6neU=;
-        b=UdQayGcBzZ+AVMGUmc5090iU140ip95IHAszg3WDV1AN7O/7I8aIvbyaNDeukOPd7W
-         B3Jmfd4m5xT9j8z0fC7kkKr190TgMa5fEXhITMd9EjtiGdIJswjGt/gT6n8qWVPjBAhz
-         YkIfvY/cYv4GyobYumfOTRomU7GQNGW62DvnOjKUIqVyGyfOQVnhqt02EtZUXUuQP8AL
-         XaID2ovuO9ssWalDKu4Rms6AuZX56nlXC0cahbiWOVG/UcCA45QVkmWhd6Xgf8FzapYj
-         +QQuu54V7JrO90Zomaqr63yNFbCvnI1ksMyNNmNVV8XUVdXtvoW05JdlMJcVBVSQHBSy
-         P6bA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797413885; x=1798018685;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u6X0LpHqILRHA148cksUbtFFumbSZUZRqaj1Alr6neU=;
-        b=rx4tFdNwg46HwharoWw4Qrk8u8s/1Xhq4KK2fXUoIHwGQmPEClFd9ypzc0ESU54/5w
-         9dPxAGpolNNjRZ6G9u/ls3OeidDfIj+soGL5V6th4g7zMkrbvf9Yt3WWxijuDjTWplkp
-         Hw2YQEwT44vKZCs9TKNM8tFGythGx8YdtuS5Zo9xNIVvQV1q2Un282nMOYB79oldmJX9
-         X9dVisnEvO64ZMegRrkOhvhCKp/x1gwvh8ZzkY6ej3cupf8beL769EojkMxo0yRZpAlC
-         G5Ee4O7UuP/e0dZZIvS0vzImfaASnPMV9PxkmRrKfIDYp32HgngBDsAKASrVpTvCCFaJ
-         rR8w==
-X-Forwarded-Encrypted: i=1; AL+hErHLq+aZMsXYl/1Fz9C7uAdyb/ckmQUHSWvl9lx5mQD4bDFakf+R+sycK+usD3bl0mTEG5Mh+mTa5OD1YoE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHByJpuWMdHPlVVrrzff9GshAzZiWwBycTvGJlFxdbaldwlbbty
-	gdaBM9KUZlNgJYZm7UNwdt6eAuF//uX0tz56MAP+tf6pBPn2OdKenf58
-X-Gm-Gg: AZFdTZc0/6oIQfwEUPwrdkzVx+HqRl7cgvwNEzLLMmrAvK9f5ry85xahEprLgR3Fs8y
-	aaGChPjkWPDyAxtcnHreegJKT5EzkqkhM5fqmoSL1AzsOUvyrMYgZAvRWibrKq2q7tAeyaI05/3
-	x8mfsheuIaykmpii/rrzmAkPMdhp3ZRoM66fHXga6MET8kNi8bK/NISnkCbxF3tkfwFW8/I1eXv
-	Yj4VrnvcycfgvfPWpiFFEwbDJ6sFNtUez9cbV7fPN8yluLOSYTn7bSqne8BQb6NmyMqwxy/FGeu
-	Uba1qThB0b6K73uAXB4Xw9Pb6mE5IBODDIR24cgRhj6/QDKfU0ym/AoPyI0GcqWIsiJSdpgBTVW
-	4XikISdbAmejSl/1M9sljNqruTZOVb4U80edXPxk+X5ZH2wyqb07I+EOiYqrSiTJj7A81Cjm/dv
-	6KPZySpBkHU//5juE3C2W8u6kRxKarYPiTOvDWPfpcR45LBCcI/Fdv+Nym2JzdYZsWMcag91giS
-	5iDXpCgHJl3o4KUjK0gmOeGlUaxJaeUygtVIpCrdadISum0XG7dF26bH9DPMqV1FGTTr7SFrF4R
-	LARO1BRktoHfvcQv1ab9+jtZF65gSncmusQkBgLOeS4mdJogM7x70wl/Dn6UBeKFMQ==
-X-Received: by 2002:a05:6000:2389:b0:4e8:34e2:b2d7 with SMTP id ffacd0b85a97d-4ea5bb7e2e6mr3864895f8f.20.1797413885216;
-        Wed, 16 Dec 2026 01:38:05 -0800 (PST)
-Received: from serhat-ubuntu.home ([151.250.47.192])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm4894554f8f.39.2026.12.16.01.38.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:38:04 -0800 (PST)
-From: Serhat Kumral <serhatkumral1@gmail.com>
-To: selvin.xavier@broadcom.com
-Cc: jgg@ziepe.ca,
-	leon@kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Serhat Kumral <serhatkumral1@gmail.com>
-Subject: [PATCH rdma-next] RDMA/ocrdma: Destroy the EQ when request_irq() fails
-Date: Wed, 16 Dec 2026 12:37:39 +0300
-Message-ID: <20261216093740.33240-1-serhatkumral1@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass header.d=monom.org header.i=@monom.org header.a=ed25519-sha256 header.s=v1-ed25519-20260726 header.b=RmcA4quh;
+	dkim=pass (2048-bit key, unprotected) header.d=monom.org header.i=@monom.org header.a=rsa-sha256 header.s=v1-rsa-20260726 header.b=AHkCGBjW
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260726; d=monom.org; c=relaxed/relaxed; r=y;
+	h=Message-ID:Subject:To:From:Date; t=1797413884; bh=Nv8q9+zn37ZdCLg0Bkew6/m
+	xnLsJFV+yiDFmBLP6LQ4=; b=RmcA4quh7/YgYf27HE37GHpJwlzVtwCknQGEzy9hj3Gexn5z4a
+	84J7095ikAjOXA3M9HqFkDtRyLohi5ORINBA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260726; d=monom.org; c=relaxed/relaxed; r=y;
+	h=Message-ID:Subject:To:From:Date; t=1797413884; bh=Nv8q9+zn37ZdCLg0Bkew6/m
+	xnLsJFV+yiDFmBLP6LQ4=; b=AHkCGBjWeA8mPuLnluW8ZGY3fKWbhvgjxbrOJj69mD2e9GHFNw
+	jnWpByFzVRdPt9rX/5bZ+mRbZjbWJ/BaGDICdKJUt9nB8hAHd2j3FVcDxHvLjXdvgLJeMOdKThA
+	jmhDxuY1ERNbe0eZBrRl1uMfg7w5pvmeBAUNutQ22wLL+PlBbrkSzity9MTAvFjK2XwXXnxl2b+
+	wNF5FTJSOr7eVOVcs07XWXF1OEYbq7pHz9gtkqJY8O+4szATMvF34mf8UOt4L85M68WsFJRl2/q
+	yFzs6iIc9Tyvm7+LrIBsp5gLmkwSkgUacYTYJzzG3bJwUUfzWEzAYAcRhIJzbsTqNMw==;
+Date: Wed, 16 Dec 2026 10:38:03 +0100
+From: Daniel Wagner <wagi@monom.org>
+To: LKML <linux-kernel@vger.kernel.org>, linux-rt-users@vger.kernel.org, 
+	stable-rt@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
+	Thomas Gleixner <tglx@linutronix.de>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <williams@redhat.com>
+Subject: [ANNOUNCE] 6.12.122-rt27
+Message-ID: <8d955f1a-35e4-40e7-b309-d0b357ef8ead@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,46 +62,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-In ocrdma_create_eqs(), if request_irq() fails for the i-th EQ, the
-function jumps to done without incrementing dev->eq_cnt. Because
-ocrdma_destroy_eqs() only cleans up EQs in the range 0 .. dev->eq_cnt - 1
-before freeing dev->eq_tbl, the i-th EQ's DMA memory and hardware EQ
-can be leaked.
+Hello RT-list!
 
-Disarm the EQ doorbell and call _ocrdma_destroy_eq() for the i-th EQ on
-the request_irq() error path before jumping to done, avoiding
-free_irq() on an unrequested IRQ.
+I'm pleased to announce the 6.12.122-rt27 stable release.
 
-A custom Smatch checker reported this issue
-by tracking create/destroy pairs on error paths.
+Changes since 6.12.121-rt26:
 
-Fixes: c88bd03ffccd ("RDMA/ocrdma: Fix to work with even a single MSI-X vector")
-Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>
+  - none
+
+The delta patch against 6.12.121-rt26 is appended below.
+
+You can get this release via the git tree at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git v6.12.122-rt27
+
+  branch: v6.12-rt
+
+Or to build 6.12.122-rt27 directly, the following patches should be applied:
+
+  https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.12.tar.xz
+
+  https://www.kernel.org/pub/linux/kernel/v6.x/patch-6.12.122.xz
+
+  https://www.kernel.org/pub/linux/kernel/projects/rt/6.12/older/patch-6.12.122-rt27.patch.xz
+
+Signing key fingerprint:
+
+  5BF6 7BC5 0826 72CA BB45  ACAE 587C 5ECA 5D0A 306C
+
+All keys used for the above files and repositories can be found on the
+following git repository:
+
+   https://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git
+
+Enjoy!
+Daniel
+
+Changes from v6.12.121-rt26:
 ---
-The checker code includes AI assistance.
-
- drivers/infiniband/hw/ocrdma/ocrdma_hw.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/infiniband/hw/ocrdma/ocrdma_hw.c b/drivers/infiniband/hw/ocrdma/ocrdma_hw.c
-index 35049d3497b1..7306a105fbf4 100644
---- a/drivers/infiniband/hw/ocrdma/ocrdma_hw.c
-+++ b/drivers/infiniband/hw/ocrdma/ocrdma_hw.c
-@@ -3101,8 +3101,11 @@ static int ocrdma_create_eqs(struct ocrdma_dev *dev)
- 		status = request_irq(irq, ocrdma_irq_handler, flags,
- 				     dev->eq_tbl[i].irq_name,
- 				     &dev->eq_tbl[i]);
--		if (status)
-+		if (status) {
-+			ocrdma_ring_eq_db(dev, dev->eq_tbl[i].q.id, false, false, 0);
-+			_ocrdma_destroy_eq(dev, &dev->eq_tbl[i]);
- 			goto done;
-+		}
- 		dev->eq_cnt += 1;
- 	}
- 	/* one eq is sufficient for data path to work */
--- 
-2.53.0
-
+Daniel Wagner (2):
+      Merge tag 'v6.12.122' into v6.12-rt
+      v6.12.122-rt27
+---
+ localversion-rt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+---
+diff --git a/localversion-rt b/localversion-rt
+index 2e9afd4a0afd..be1e37b64ad0 100644
+--- a/localversion-rt
++++ b/localversion-rt
+@@ -1 +1 @@
+--rt26
++-rt27
