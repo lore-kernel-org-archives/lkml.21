@@ -1,91 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440355;
-	b=rMixvMuaQv0AMCqAxlEROf8Mdqr2he++RD76/YJmvDI/+rEkF+fj8N6D0HRatMK0z3oA
-	 Q4USgpaDgoLAsLZtP8tCqVm050dfrdJC/KAglt7S+bjp/0FbVWs17fu46ZINjTa+13o+d
-	 edCN8Sx28eD5XiP9dTFn1S8uynZU2fD+ej3bV7g5lzikM+tO3IFLCXnzmBQPrZsI1pvt4
-	 vBGA+tMa0EhZznh8n+P2LHqUhYbmAON/2lPwtVICmSNhB8C3wRMa22aWaGJakb0WO8xQt
-	 Y7SznWbd90+gHT3STUdiK92n8HCWNS0+qopYdh/sBqPyfSu58rIqnVyGfmcKLGVR5xw==
+	t=1797440381;
+	b=Zmn5aw/X8FVhPCMKm2NHC7dKo3wbXOzdfozDn3002JohEHa0SEAiz0LFagHGrq5dkkQm
+	 qS/r85TRnqXsuJrnKm45TlYhqzw0aCUKAz+ThTHDyRqzzcoxBW1N0hnTJtYJV1E2SEowR
+	 UNwj5gYqbGFXDjMsIvKx7PYSG4m3a6Vt1Nz4dHfZeY/jTmCCb1KVXl0RZnaHAvgMLrusD
+	 b/K/5AVoi4FSX2e60tSJafg0qmQON+Mvh7V07iCAZzOhsV3t/BDGyJ1JkhhHN4yps8xSH
+	 DvfSbBCuymuRlneYytlGloUHR1ijkDLETIArNOf+v0sM94UqgURN6ppWvZVzf7SrB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440355;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6D7EYjbcJTkoR0DuUYL2aS8DjiLP+xds6/P69eyJCt8=;
-	b=vorC8CZyeVZgCvzI1p88rCAdpRfcjo79+0ogqqZwqDegyqLLBf1Cf0KV27yWK9etOA8j
-	 0qbnlSeVVywXFhVOH1jXTNhGwQjNg8ct9iSW5qpLEY5wtv85C0LiBoYaexSGzujgm50Tx
-	 zYRXvuUKa/hwYeJUjNUB33mYo37ifYucYktvYTPAZEW6X1MUHIRYkfSGBUgiMDXKHhE9G
-	 NVgB34B3NjekUVx3DSIqeGdm64MeN0v8Szk/Tm4Ly5AudRpTiOQ5Y4QPBUQyvjMMIawg5
-	 +38Uh/jzCAWMxugXz83J0CxYysbQxX5iruJpz2uYK6VCqCdfD9yWI6ogiCgJ/K9EmzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440381;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vPcaZMYnI4gaeu87zWbdCt/AbqhMMpx+2PrZIrRdhcc=;
+	b=i5UNkg52OoQwBLJ+flyeJ0GWYM0FdGN0gc8/t6+focEC8pW7ydxt98Sua16SsZJIwork
+	 m1b965LrEIr6+XuuxdzPVGqNNZ2XQSJ23tMvLir+c/QwP63hAKnlkkGhIZUsaafwmgSCx
+	 snhyfRa08S96PKkxjR3m3dS2DRRJnP5ZuR2tTy96t5twwGu60l+gnUfPybvogmOGPLlSi
+	 aMkIJVzLl0wPPmdSzVx86UZ7qp5Fu4LjHtdjB0+btteH8c/K7/Z65WVRECCnnZ3fmI6su
+	 U9JyKyFSmHjN/LrvAo2KD/cfGxz0LmccriGwj9giKf1+yY9NBoFFY265DiL3JTVYzag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ftC+ecAz;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=du6AW+Zc;
+	arc=none smtp.remote-ip=95.215.58.50
+Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AE7606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:59:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55AE7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C7F606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C7F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ftC+ecAz
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f046b0adc0so13751285ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:59:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797440355; x=1798045155; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6D7EYjbcJTkoR0DuUYL2aS8DjiLP+xds6/P69eyJCt8=;
-        b=ftC+ecAzgQLvVVaLigfr8SpVZnl1vMhjbd6mrMV8ZSYPKWNfMnornOKELyhVh/l0uB
-         9qSuaFxQYcKqsqvtQt/hk3aR5pMlZ9rxv1P9qqrjtsfXph2yp0BNWY9chG+yRu1anbJ8
-         H+C04WswZyPPoTK3+e9ev8/J2BoPZacwuI8bQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440355; x=1798045155;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6D7EYjbcJTkoR0DuUYL2aS8DjiLP+xds6/P69eyJCt8=;
-        b=HrECX+x0X2WvwdwH7zUPd1luVGHiAlD2TLNpSqUEtyAIDJS93Dg4OzSDzlNqBWPexG
-         57AFriOeRUQng4Sxnh6wyOJlg+KFeraYT7XaViqRe1Uqipa22pShRG9WcF8nVFZPE12J
-         Eg1m2mIGpx9vTv3LDN6dMu44JwGsIaBuEdnT8o7tgH6HvmXQVeOZsmnrV+lVXIZwu3UW
-         kk6GHBSD6/iKwoTDWG0ay9adXZgMMkq/PPYKlvH8GvTQZQDePaww2fp/ec0Lpfs2dqDD
-         e+fS6aT5H6jJIQ4BN0k1tayt2LSql83qMRYy47aOdvdsQx6DY+JlUR6rAN9w916uTbtY
-         SRmw==
-X-Forwarded-Encrypted: i=1; AL+hErH8SYCUpU7vBfiYzW3MULQt7vULOZO28coXiIFXXuI94+4dkq8+i1eISH6BQ6xluq6NbwSXzf+6qi0ALHE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxhxS5WH8EwtaGhqk1qLi6idIYbz4ZxG83o8ceRl9grbCDt+cb
-	j4lje5d1kJk0Pj37bVsq70ECIWf1dsBkJqf+1FgyArWlcTqUPfnbqDTSbHDVlQ8P3tdh71QwHp0
-	4qAE=
-X-Gm-Gg: AZFdTZf5eMmuXXOJv9VcPiBGRGanIswyKjJegxI6kLbp7pfJEbzCxwpxBg4DY678v3i
-	oST+Co7saXRb1gqsXwwuo1PDRjuaOm2Hx1QUCa4NOWyigz3y3BaiDQ38bpq5TNWVZKMHvcmcGqB
-	p9H3s8HvfEf9niENz1SXXeRBBB4dbd066GCC3CR6mc7W02wi/kZtYF9qvSFpXwMZAogGBRfr+Di
-	p0iQlqKWMkrjJV7lK12sG3LXn6BlBgACwUbPurboIhd8+KDHklx845PGPzuO4o2C8BPDNuZg1OX
-	Hj5GHEKSZz/biKq6CI4OKsjarHoux1sFTuCNUd+V8RyI8cj48rCqEzmgn0xwQVQRyGtUZ5X768P
-	Gs3LXrHdWnw4r3/LCWVlcreD255RFmVh8RCM9N7HkUwbu+YQonEQID6A5SSoibohs+h1VOD1U5y
-	GzpI2jo7ZLXMEMyshMZsaug0wMDq3lnNY65joBzbl2LlKXGAeCemQpUeVJT2J327HS3YlmJEfJQ
-	i3FVvLv+Zq6QWsDylQmU3xFr6vmnj+vKJFmqO3blcz7wi5lb+ie87V3Fn6k7CXbLyyWA1tvyLqd
-	f5waYWndarlNAJV3AxhzZ0onFyigu8toCOXErm/O7Os9drOKfYb/Scr3CIevy099OhPcXahLDQh
-	JsuRl7XOelAQFPauz
-X-Received: by 2002:a17:902:ec8b:b0:2f5:3332:7bcb with SMTP id d9443c01a7336-2f533327e80mr17127975ad.25.1797440354655;
-        Wed, 16 Dec 2026 08:59:14 -0800 (PST)
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com. [74.125.82.172])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509baeff3sm51673645ad.54.2026.12.16.08.59.13
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 08:59:13 -0800 (PST)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a456f1491so6048734eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:59:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGdMVGdJtb/G1xRvveLaM1WBVZZ3AX7kSnF5AmttseL6SkUIBUIXJDGDb3bfkitc6c6nAYayji6mJD/fbI=@vger.kernel.org
-X-Received: by 2002:a05:7022:b162:20b0:1b7:721e:ebeb with SMTP id
- a92af1059eb24-1b85744e649mr3428142c88.10.1797440351982; Wed, 16 Dec 2026
- 08:59:11 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=du6AW+Zc
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Gsr4IdcrfQ6BbyM3EIOgNu3a3GrmunlDMCo79QtsHwo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797440378; v=1; x=1798045178;
+ b=du6AW+ZcU9kPB+TvWOVc0NVw3nJB90RhxCvJdVvW2xNor5aDKzdFseeKblTbLXBC8rFAhdog
+ J37hhHb244AkC5lEx9Fnb4BQ/ko0u8Uvuy+k94GFl0i3OjIxjL95k4Ur8QCgBGFjprV32GYNDfp
+ w9I+6VkVWwhesRcogTi5pvN0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f36fec898edc1610;
+	Wed, 16 Dec 2026 16:59:38 +0000
+X-Mizu-Trace-ID: f36fec898edc1610
+X-Migadu-Flow: FLOW_OUT
+From: Ze Huang <huang.ze@linux.dev>
+Subject: [PATCH v2 0/4] riscv: canaan: add GPIO support for the K230
+Date: Thu, 17 Dec 2026 00:58:42 +0800
+Message-Id: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,67 +60,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261021214808.58609-1-rrangel@chromium.org> <f849dfc1-c7ab-4285-b668-b37eb15e37b4@linuxfoundation.org>
-In-Reply-To: <f849dfc1-c7ab-4285-b668-b37eb15e37b4@linuxfoundation.org>
-From: Raul Rangel <rrangel@chromium.org>
-Date: Wed, 16 Dec 2026 09:59:00 -0700
-X-Gmail-Original-Message-ID: <CAHQZ30CGhApCGEncSBwhCWWdzpPxpy8J+-RtK1-OKWHU2b=iYA@mail.gmail.com>
-X-Gm-Features: Aa3M54o-ZiOMZmYVRRCU1duDwSO57bKLgBX14x47ppj-Z6PDyuJOjtkQAfG_5Yo
-Message-ID: <CAHQZ30CGhApCGEncSBwhCWWdzpPxpy8J+-RtK1-OKWHU2b=iYA@mail.gmail.com>
-Subject: Re: [PATCH] usbip: tools: add --sockfd option to usbip attach
-To: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org, 
-	linux-usb@vger.kernel.org, Hongren Zheng <i@zenithal.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAELDImsC/22OQRKCMAxFr8JkbRyIWMGV93BcQEklKqAtdFCGu
+ 1vRpcufef/nTeDYCjvYRxNY9uKka0OgVQS6Ltozo1QhA8WkEoozfHE9hDteaRNjmeL5Lh2qyqg
+ sLTZGkYFQvVs2Mi6zx9M3u6G8sO4/Wz/C8mMI//ovBmXhGHXXNNLvI79bp2g1waddi+s7+1wcf
+ bLAP538v45PMEaTqyzXW1WRocNN2mFcV+zhNM/zG5cYeYP2AAAA
+X-Change-ID: 20261208-zehuang-k230-b4-gpio-6df684a3f62f
+To: Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Conor Dooley <conor@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Hoan Tran <hoan@os.amperecomputing.com>, Conor Dooley <conor+dt@kernel.org>, 
+ Serge Semin <fancer.lancer@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
+ Ze Huang <huang.ze@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440336; l=2476;
+ i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
+ bh=Gsr4IdcrfQ6BbyM3EIOgNu3a3GrmunlDMCo79QtsHwo=;
+ b=Mbm5GLcIuMwDQjrh3vec2VshDZS9xkedtsCIhLiJGDbe7BhHkMWoynWni5AlrkB8ow2sBXQy0
+ I+I+WdeBH7BBMndAsvG0ZHhpOyTe8l2MuaV/0QkkAZPm5ZVtzYmJ4CM
+X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
+ pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 
-On Thu, Nov 12, 2026 at 3:45=E2=80=AFPM Shuah Khan <skhan@linuxfoundation.o=
-rg> wrote:
->
-> On 10/21/26 15:48, Raul E Rangel wrote:
-> > 'usbip attach' always opens its own TCP connection to --remote. A clien=
-t
-> > that reaches the USB/IP server some other way, for example over a UNIX
-> > domain socket or a channel forwarded by a multiplexed SSH connection,
-> > therefore has to expose a listening TCP port on the local host just so
-> > usbip can connect back to it. Any local user can connect to that port
-> > while it is open.
-> >
-> > Add a '--sockfd <fd>' option (short option '-s') that attaches the
-> > device over an inherited, already-connected stream socket instead.
-> > '--sockfd' and '--remote' are mutually exclusive. Because sudo closes
-> > file descriptors >=3D 3 by default but preserves stdin, the typical
-> > invocation passes the socket as stdin:
-> >
-> >    sudo usbip attach --sockfd 0 --busid <busid>
-> >
-> > The descriptor must be a connected SOCK_STREAM socket: fstat() must
-> > report S_ISSOCK, getsockopt(SO_TYPE) must return SOCK_STREAM and
-> > getpeername() must succeed. Both AF_UNIX and AF_INET/AF_INET6 sockets
-> > are accepted, since vhci_hcd only requires a SOCK_STREAM socket. For
-> > AF_INET/AF_INET6 sockets, TCP_NODELAY and SO_KEEPALIVE are set as
-> > usbip_net_tcp_connect() does.
-> >
-> > The connection recorded in /var/run/vhci_hcd/port<N> for 'usbip port'
-> > uses the numeric peer address and port for AF_INET/AF_INET6 sockets.
-> > UNIX sockets have no port, so 'unix' and '-' are recorded instead; this
-> > keeps read_record() working and 'usbip port' shows
-> > 'usbip://unix:-/<busid>'.
-> >
-> > Update doc/usbip.8 and the usage text accordingly.
->
-> Does this patch fix a problem or does this add an enhancement?
+The K230 integrates two 32-line Synopsys DesignWare APB GPIO
+controllers. Their 64 lines are multiplexed onto the IOMUX pads with
+mux 0 selecting GPIO; each line has a dedicated PLIC interrupt.
 
-It's a new feature.
+This series describes the GPIO controllers in the device tree, reuses
+the existing DesignWare GPIO driver through a K230-specific compatible,
+and adds the pinctrl support needed to switch requested lines to GPIO
+mode. Both controllers are enabled on the CanMV-K230 board.
 
-> What doesn't work without this patch?
+The separate PMU GPIO lines are not covered by this series.
 
-It makes working with ephemeral SSH ControlMaster tunnels more ergonomic.
+Tested on a CanMV-K230 board with libgpiod.
 
->
-> thanks,
-> -- Shuah
+Signed-off-by: Ze Huang <huang.ze@linux.dev>
+---
+Changes in v2:
+- Add the canaan,k230-gpio compatible to the DT binding and GPIO nodes
+- Implement .function_is_gpio by checking that all pins in the function
+  use mux 0, so GPIO-only DT states work with strict pinctrl
+- Clear the cached pinctrl group name when a pin switches to GPIO
+- Use the divided debounce clock instead of its parent gate in the DTS
+- Link to v1: https://patch.msgid.link/20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev
 
-Thanks,
-Raul
+To: Hoan Tran <hoan@os.amperecomputing.com>
+To: Linus Walleij <linusw@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Serge Semin <fancer.lancer@gmail.com>
+To: Conor Dooley <conor@kernel.org>
+To: Paul Walmsley <pjw@kernel.org>
+To: Palmer Dabbelt <palmer@dabbelt.com>
+To: Albert Ou <aou@eecs.berkeley.edu>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-gpio@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
+
+---
+Ze Huang (4):
+      dt-bindings: gpio: dw-apb: Add Canaan K230 compatible
+      pinctrl: k230: Select GPIO mode when a line is requested
+      riscv: dts: canaan: Add GPIO controllers for K230
+      riscv: dts: canaan: Enable gpio for CanMV-K230 board
+
+ .../devicetree/bindings/gpio/snps,dw-apb-gpio.yaml |   7 +-
+ arch/riscv/boot/dts/canaan/k230-canmv.dts          |   8 ++
+ arch/riscv/boot/dts/canaan/k230.dtsi               | 112 +++++++++++++++++++++
+ drivers/pinctrl/pinctrl-k230.c                     |  44 ++++++++
+ 4 files changed, 170 insertions(+), 1 deletion(-)
+---
+base-commit: fd9230005e85472b81c1c7c16afe93dd878996b1
+change-id: 20261208-zehuang-k230-b4-gpio-6df684a3f62f
+
+Best regards,
+--  
+Ze Huang <huang.ze@linux.dev>
+
