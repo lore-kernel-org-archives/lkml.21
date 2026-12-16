@@ -1,90 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415470;
-	b=uUwGIHW1284ZBFPsMjLnC9RZOkl/hhEegC24XxpvNz6c7pV9mhfG+kfXbVgm4Rxd7vf3
-	 KahP9iT0puYUYq+R6Y1uJMBIhUVxl0ZBCNFuBPGqqDUINLoH2N8J7Ia64b+LKR5eZSh6i
-	 IoYkyBDqa7fphui9Y/JA8gI6dUyiItXZPdaC2uxGQS4vAEb/s5BBk8NlLwC1bV4ydmQ36
-	 xgLaZ5zWI3qOESBbjSMdO3p3YdoHHTN5/Ra2Yc1nE1GQM7KWH9L5vtds5VYL2cFYsMYwK
-	 K8XdyhtzCNyEmyhdrJZo6OOlkF2O/1dXzVH3+K4fcZPYrv9DjR7001jAd+seMjQqCSg==
+	t=1797415486;
+	b=u8PtHIygmgkY4aTNFWOtK56FlCab72yTlIgDvS4wp9UNZJ+GcxyDYukaOjYKuBSOPiGC
+	 jCUTDy515dSmCl7/dapyXN6Lu7DfO+6bA990Cbt8VSS6Wb6tQNWJpi3hdBDId3/qusRJc
+	 7rpTGXAqoLcAfdLmYgc3PdBUHY9y9Px5n/DCMRmJa2bOtiSX9HKdAOL6p3FN2emnawNCD
+	 D9s3J/HYOrDkBySywlcRb8h3gGbWYW+LjGwkrOPQx3z8akDe2WvdEzY4SxyjyxdvVZVNz
+	 3b5Nz8YcIE0abAHVjLxKFLhHJ69FFisoN760asYxYfl5ta8xyPuctHIAMXOAJxACjVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415470;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=NxlZ3d0PBPnk05nrYhRlkiXhE+5MZd2ltaw+yg5jqDs=;
-	b=QbQEXKcy1Q01y7wMM/OECGkErvQpa2NOfr+3AJZuJWdjaK00tEuH6IzTKU5sAUrN+GwA
-	 fEDayhaXtBsd0PHFT79VhrU4iPllIAob1LF3f3BSiKjlwx+CABg9Ya6RWZ/g8FCcXg0rc
-	 099Az2EDnbSvyKYnZGLr2Qc89SdVxJnAHGNbX9rOuMtMjw1xf3La8bdPHd26TfEkpVTPT
-	 iNXBXenf/q/oBIV7WWC+lyp+AqsPiWz9liajTocj5i0akP2YWlHfFEX8hdTPDgpKTfOsi
-	 ohRZOXYPH+CLt2h2pkhqmYAeSgu2V9C+fRyJYwe/agIggMFoaN9mlxPpVqVfSOv2KxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415486;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6xCG8ebpIpjhvi/t9dzo5I6PDGOFxSg2IW9oOMXN92I=;
+	b=x4oRElAB9QMs0h4RGByno9AK/6YhnBuwRAoH5LOwEdMFFjd5b86GxpLIe7oFARoE2/TO
+	 jFnk9FzKyITUIN2L8nPACx7N1x5ldmsQwof9x6e7qsZz5XAN+QKWCv5b6rYaxkSB0Tp8P
+	 omv4/5EO8EqfRZ0e+Ti8ZeRfbLQH6UcJz9OJRtximUh93oJKVYTs8ONf8z3wGZPBUVUno
+	 RIM8H+vF7j8zkv+mCQPGtsjLNyVBKYbZhbkkNgkYEsQ9h9KvAI/bHoZS/zCUTwNudEeLd
+	 HM0T5mwcQKQH0H3Uluem9wTXFmaYrNqWGk/e+qrmRsSxQFvAkwQ7sVgaekojTErOsHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=BVSLCT2Q;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SPJcQcSG;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A10E606A31F;
-	Wed, 16 Dec 2026 10:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A10E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A79606A320;
+	Wed, 16 Dec 2026 10:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14A79606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=BVSLCT2Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415469; x=1828951469;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=NxlZ3d0PBPnk05nrYhRlkiXhE+5MZd2ltaw+yg5jqDs=;
-  b=BVSLCT2QDHA+NTiz3kLosTf3dpebZcMGO2V+HulIIG+mzRKE2NV0TJkT
-   f+v/vGKDaqEWnifD2waflZhEEzAkuW0f/QF3rVQrOq5dXP04kmgX1u9pU
-   yzwWvatO78H8O29LkNAyinlLcuQrBvnsDa6YybwCQF81YREtG8zXI/jB2
-   TBQzmvuB8NpDV+a5bkYv4G7S8lsuLLxMlpr1ibr5SsJL6U45QnODVwIE3
-   lv2aZccIcWSUdm6gRdzCAabYVVSF77xJEYUM/VrsZxU41NCnWuDLXDl8f
-   qfD7fJwy7UFkIFMY7EKMGqZIV3VjjZxKBbsqhJ1jkmzgvZ4wr6RFAE8Qg
-   A==;
-X-CSE-ConnectionGUID: CJ9fSw4iRkWBIKiqoUInCg==
-X-CSE-MsgGUID: L/2pvvorRk+bWtqNeq+Yjg==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36853579"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:04:27 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:30791]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 40825a97-5239-4846-8197-7dceb9cd18b1; Wed, 16 Dec 2026 10:04:27 +0000 (UTC)
-X-Farcaster-Flow-ID: 40825a97-5239-4846-8197-7dceb9cd18b1
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:04:26 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:04:22 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 15/40] nitro_enclaves: Document the info page in the memory pool
-Date: Wed, 16 Dec 2026 09:54:51 +0000
-Message-ID: <03acda925a777632b56af184e7fe197847a5ffd4.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SPJcQcSG
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797415476; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=6xCG8ebpIpjhvi/t9dzo5I6PDGOFxSg2IW9oOMXN92I=;
+	b=SPJcQcSGWg5VzB2Wb92IJyXLF60ekOZOPhabDB+nh4cHw427wXHobQZ0AmLaJoi/NXi9q8AqV8d/l6+TK6CxxQIIWXSbiQT7tZz+AXOHYjcoAn/BQrtvhJMnaXSyKBKhIF4CUH3avkHuveYxItb7r6R4FeTpMJXYPnqfgEjp9cg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2I._1797415475;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2I._1797415475 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 18:04:35 +0800
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+To: stable@vger.kernel.org,
+	linux-raid@vger.kernel.org
+Cc: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Yu Kuai <yukuai@fnnas.com>,
+	Xiao Ni <xiao@kernel.org>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	Sasha Levin <sashal@kernel.org>,
+	Greg KH <gregkh@linuxfoundation.org>,
+	yunye.zhao@linux.alibaba.com,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yu Kuai <yukuai3@huawei.com>
+Subject: [PATCH 6.6.y v2 01/19] md: cleanup pers->prepare_suspend()
+Date: Wed, 16 Dec 2026 18:04:16 +0800
+Message-Id: <e2d3dbac7359878caf187380f47220c5e2cae947.1797408897.git.yunye.zhao@linux.alibaba.com>
+X-Mailer: git-send-email 2.19.1.6.gb485710b
+In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,68 +77,175 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-An info page takes one contiguous allocation from the same CMA
-reservation as enclave memory, so an admin reserving the pool needs to
-leave room for it. Document its size, that it is registered before it is
-mapped and is read-only to user space from then on, and that it keeps
-its allocation alive like a memory region does. Also say that a larger
-NE_ALLOC_MEMORY request comes back in several runs where it has to.
+From: Yu Kuai <yukuai3@huawei.com>
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
+[ Upstream commit 78b7b13f07a3ca16c03aa8bf63f51d6780e8e9e1 ]
+
+pers->prepare_suspend() is not used anymore and can be removed.
+
+Reverts following three commit:
+
+ - commit 431e61257d63 ("md: export md_is_rdwr() and is_md_suspended()")
+ - commit 3e00777d5157 ("md: add a new api prepare_suspend() in
+md_personality")
+ - commit 868bba54a3bc ("md/raid5: fix a deadlock in the case that reshape
+is interrupted")
+
+Signed-off-by: Yu Kuai <yukuai3@huawei.com>
+Signed-off-by: Song Liu <song@kernel.org>
+Link: https://lore.kernel.org/r/20231016100240.540474-1-yukuai1@huaweicloud.com
+
+[yunye: 6.6 keeps md_is_rdwr()/is_md_suspended()/enum md_ro_state inline
+ in md.h and the get_reshape_loc() structure in make_stripe_request();
+ adapted accordingly and removed the pers->prepare_suspend() call from
+ mddev_suspend(). This temporarily drops the 868bba54a3bc suspend/reshape
+ protection (6.6 still has it); restored later in this series.]
+Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- Documentation/virt/ne_overview.rst | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ drivers/md/md.c    |  8 --------
+ drivers/md/md.h    |  1 -
+ drivers/md/raid5.c | 47 ++--------------------------------------------
+ 3 files changed, 2 insertions(+), 54 deletions(-)
 
-diff --git a/Documentation/virt/ne_overview.rst b/Documentation/virt/ne_overview.rst
-index 4c4b7febaff0a..3cfc50f788433 100644
---- a/Documentation/virt/ne_overview.rst
-+++ b/Documentation/virt/ne_overview.rst
-@@ -150,10 +150,11 @@ node enables to name the node a reservation lands on. cma= needs neither, so
- on a host with one online node the driver's own select is the whole
- requirement.
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index d7fb94e14d67..860131166997 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -463,13 +463,6 @@ void mddev_suspend(struct mddev *mddev)
+ 	set_bit(MD_ALLOW_SB_UPDATE, &mddev->flags);
+ 	percpu_ref_kill(&mddev->active_io);
  
--NE_ALLOC_MEMORY on the enclave file descriptor allocates 2 MiB aligned,
--physically contiguous memory from one host NUMA node's CMA area. A request
--that area cannot serve fails with -ENOMEM, so the reservation bounds what the
--enclaves on a node can take between them.
-+NE_ALLOC_MEMORY on the enclave file descriptor allocates 2 MiB aligned memory
-+from one host NUMA node's CMA area, in one physically contiguous run where it
-+can and several where it cannot. A request that area cannot serve fails with
-+-ENOMEM, so the reservation bounds what the enclaves on a node can take
-+between them.
- It returns a file descriptor for the allocation. For an enclave whose cores
- all sit on one node the ioctl refuses any other node, so name the same node
- here and in NE_ADD_ANY_VCPU. An enclave built out of a pool that spans nodes
-@@ -195,9 +196,22 @@ a caller reaches and not for all of it. It keeps the memory reachable from the
- parent for as long as it lives, so an allocation that is only being handed to
- an enclave stays private.
+-	/*
+-	 * TODO: cleanup 'pers->prepare_suspend after all callers are replaced
+-	 * by __mddev_suspend().
+-	 */
+-	if (mddev->pers && mddev->pers->prepare_suspend)
+-		mddev->pers->prepare_suspend(mddev);
+-
+ 	wait_event(mddev->sb_wait, percpu_ref_is_zero(&mddev->active_io));
+ 	clear_bit_unlock(MD_ALLOW_SB_UPDATE, &mddev->flags);
+ 	wait_event(mddev->sb_wait, !test_bit(MD_UPDATING_SB, &mddev->flags));
+@@ -9367,7 +9360,6 @@ void md_do_sync(struct md_thread *thread)
+ 	spin_unlock(&mddev->lock);
  
-+An enclave can also have an info page: an allocation the NE PCI device writes,
-+provided to the device by NE_SET_INFO_PAGE. It does not become the enclave's
-+memory. Only the device writes it, so from NE_SET_INFO_PAGE on it is read-only
-+to user space: write() on the descriptor fails and a mapping has no write
-+access. The call fails while a mapping made before it exists, so a caller
-+maps the page after it. It is asked for as NE_MEMORY_SHARED, since a mapping is
-+the only way for the parent to read back what the device wrote. The device is
-+given one address and one length for it, so it has to be one contiguous run,
-+and 2 MiB is the only size that cannot come back split. Ask for 2 MiB per
-+enclave that will have one, on the node its cores sit on, or on every node it
-+may draw from where the pool spans nodes.
-+
- NE_SET_USER_MEMORY_REGION is unchanged and still takes the address of a
- hugetlbfs region.
+ 	wake_up(&resync_wait);
+-	wake_up(&mddev->sb_wait);
+ 	md_wakeup_thread(mddev->thread);
+ 	return;
+ }
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index 6dd9c65b1be3..ed04d35b0d8e 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -647,7 +647,6 @@ struct md_personality
+ 	int (*start_reshape) (struct mddev *mddev);
+ 	void (*finish_reshape) (struct mddev *mddev);
+ 	void (*update_reshape_pos) (struct mddev *mddev);
+-	void (*prepare_suspend) (struct mddev *mddev);
+ 	/* quiesce suspends or resumes internal processing.
+ 	 * 1 - stop new actions and wait for action io to complete
+ 	 * 0 - return to normal behaviour
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index f8fb315fcd03..bab35cb216cd 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -5956,19 +5956,6 @@ static int add_all_stripe_bios(struct r5conf *conf,
+ 	return ret;
+ }
  
--The allocation lives until the last of its descriptor, its mappings and the
--regions given from it is gone, so neither closing the descriptor nor
--unmapping takes memory away from a running enclave.
-+An allocation lives until the last of the things holding it is gone: its
-+descriptor, its mappings, the regions given from it and the enclave it is the
-+info page of. So neither closing the descriptor nor unmapping takes memory away
-+from a running enclave.
+-static bool reshape_inprogress(struct mddev *mddev)
+-{
+-	return test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+-	       test_bit(MD_RECOVERY_RUNNING, &mddev->recovery) &&
+-	       !test_bit(MD_RECOVERY_DONE, &mddev->recovery) &&
+-	       !test_bit(MD_RECOVERY_INTR, &mddev->recovery);
+-}
+-
+-static bool reshape_disabled(struct mddev *mddev)
+-{
+-	return is_md_suspended(mddev) || !md_is_rdwr(mddev);
+-}
+-
+ enum reshape_loc {
+ 	LOC_NO_RESHAPE,
+ 	LOC_AHEAD_OF_RESHAPE,
+@@ -6071,10 +6058,8 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
+ 	if (unlikely(conf->reshape_progress != MaxSector)) {
+ 		enum reshape_loc loc = get_reshape_loc(mddev, conf,
+ 						       logical_sector);
+-		if (loc == LOC_INSIDE_RESHAPE) {
+-			ret = STRIPE_SCHEDULE_AND_RETRY;
+-			goto out;
+-		}
++		if (loc == LOC_INSIDE_RESHAPE)
++			return STRIPE_SCHEDULE_AND_RETRY;
+ 		if (loc == LOC_AHEAD_OF_RESHAPE)
+ 			previous = 1;
+ 	}
+@@ -6152,15 +6137,6 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
+ 
+ out_release:
+ 	raid5_release_stripe(sh);
+-out:
+-	if (ret == STRIPE_SCHEDULE_AND_RETRY && !reshape_inprogress(mddev) &&
+-	    reshape_disabled(mddev)) {
+-		bi->bi_status = BLK_STS_IOERR;
+-		ret = STRIPE_FAIL;
+-		pr_err("md/raid456:%s: io failed across reshape position while reshape can't make progress.\n",
+-		       mdname(mddev));
+-	}
+-
+ 	return ret;
+ }
+ 
+@@ -9146,22 +9122,6 @@ static int raid5_start(struct mddev *mddev)
+ 	return r5l_start(conf->log);
+ }
+ 
+-static void raid5_prepare_suspend(struct mddev *mddev)
+-{
+-	struct r5conf *conf = mddev->private;
+-
+-	wait_event(mddev->sb_wait, !reshape_inprogress(mddev) ||
+-				    percpu_ref_is_zero(&mddev->active_io));
+-	if (percpu_ref_is_zero(&mddev->active_io))
+-		return;
+-
+-	/*
+-	 * Reshape is not in progress, and array is suspended, io that is
+-	 * waiting for reshpape can never be done.
+-	 */
+-	wake_up(&conf->wait_for_overlap);
+-}
+-
+ static struct md_personality raid6_personality =
+ {
+ 	.name		= "raid6",
+@@ -9182,7 +9142,6 @@ static struct md_personality raid6_personality =
+ 	.check_reshape	= raid6_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
+ 	.finish_reshape = raid5_finish_reshape,
+-	.prepare_suspend = raid5_prepare_suspend,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid6_takeover,
+ 	.change_consistency_policy = raid5_change_consistency_policy,
+@@ -9208,7 +9167,6 @@ static struct md_personality raid5_personality =
+ 	.check_reshape	= raid5_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
+ 	.finish_reshape = raid5_finish_reshape,
+-	.prepare_suspend = raid5_prepare_suspend,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid5_takeover,
+ 	.change_consistency_policy = raid5_change_consistency_policy,
+@@ -9235,7 +9193,6 @@ static struct md_personality raid4_personality =
+ 	.check_reshape	= raid5_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
+ 	.finish_reshape = raid5_finish_reshape,
+-	.prepare_suspend = raid5_prepare_suspend,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid4_takeover,
+ 	.change_consistency_policy = raid5_change_consistency_policy,
 -- 
-2.47.1
+2.19.1.6.gb485710b
 
