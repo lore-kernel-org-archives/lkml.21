@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434040;
-	b=03+c6Mcn9xF7rh7cTipCP+viYq2mmaw//HnBs3RPTglEOkfSEZ6EjQHI43e/x/I5tR/V
-	 abEWZ20O8Qu1SdD7wGF7NiERfcosGX8OlWsoJxZ3mzhpbJonyZe88R6epqFGcqSH6isCL
-	 isSZTUlp6rGMMNgLdJXNTNuvAMDiZeC+EJTO/orAtEeBAeZ89BQkh32zcEq0bXS74HeZh
-	 oeW8ZxTzoU9uOG0Pirql+nwW+3heC0ZhN8KUksn5q7haz3WGixolxxUh7lwbABgluZO5g
-	 WPdJqcBX0skssB0MHgPz17GLjezhHEv0ZK/GJwjNqqpwgUYFPNml2zsEHP7GYr5DWvA==
+	t=1797434043;
+	b=WLjTHTzQJGgaWG0SVzLFu77O9QsW5tNmvK85i+0n/WvtHTlnmCquGbY7hAomXWing0HI
+	 OGbM/Utt36/8yfanKu6q7jACkZ2x26WVI3JzQ2QZ4kdguVNFJI4+wzFbvTgJlvnSZtqYj
+	 sMlHeHNjTnN74ZGoTA8aEGXirqQtF4ZNUWGLNRufzA2wc7Q/kCKJBqdZwdFg9jqP6A0CU
+	 Ii5DHkr+cW4v5dPogpNDwCL7gak11w+oRbjcNRAU7xhLPELAFMApM/NEFTJ6/P4G1HDp4
+	 H+CxpdrYjAXpOBf/3SyfCPDHGrlw+BF1KrAbqgWQIYkKy3j6UFgPyxNemoB57LeFOPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434040;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=IKG26T3IoSsDn38VcRiy9uRuGEvPkkYMxdqAFN7zZa8=;
-	b=o+f/qknEi+C/Hi7HwtWDYlHs/9HHeLK60Qt5RMIPGpQH+7HF7J+fwXNVQIO8sBpxXqut
-	 wH1TO2pY1DMG2iRqXDppiFXr1BkcJmkXPpFjBDxSGIrXLYK+vc5GhQmR4nzcElBDOHCvW
-	 HW1wFOrVbqmosJZKXc6cqhlUeyHlehWjuaMMPKC9uxOwloy/Bqw112lDBJRYZjZ9Dfivo
-	 iOM15fiIIa4cpEsqwA3Cm/jWr8RwIt1RMDM3YMov/3THkQ4XzJ0augVV/TZLA52sb6oXm
-	 Xelev4Yu7Cz62qAv/libjfRmsSANLdqi+mqRvuKiGSX6B5Z1ym1/9v1sDEnD84+OMzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434043;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:From:Date:Subject:To:
+	 Cc:X-Envelope-From;
+	bh=BFxPzZKQDVSbm75XRxs7CSA2pWwRQ+yEcluH4p8SzPA=;
+	b=VO/DNtKAhrMay7BVrKssuS7mUucL7JFrCbTuoEoUdUZcoTZ3gouJSE62Gsr+1pSQNwxi
+	 cF9Bs1P84cGTLemTBInfpWRIigIQ+Hut943GvxnurvBXpK1eo+00slYVYduvGHMQxrGuf
+	 +1znoGpSZoNjM22EIgXA0LLDTyxu31nibX5dHYCPrbrZbxiodTbL6Ukixk84c7eDVt9SC
+	 BEfm8bhn4LIRAyjZ0DZLhWok593i8aVhmCWff/9ywhi8KfJHjQ2YnKYZxvfnmf1jN7eyu
+	 vdld5jL8/KoAdL5/n8+6BbcDB8rnJ1h0HEhQpktKZ5Az693LYQOfwKESyDiVEf/Vbag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sIfKeJ21;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=DtdHS3A8;
+	arc=none smtp.remote-ip=198.54.127.153
+Received: from out-2z4y-a153.jellyfish.systems (out-2z4y-a153.jellyfish.systems [198.54.127.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4EA606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4EA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CDD606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:14:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84CDD606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sIfKeJ21
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id BE536C07291
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:14:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 93BB860887;
-	Wed, 16 Dec 2026 15:13:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5A3E9103C1F43;
-	Wed, 16 Dec 2026 16:13:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797434037; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=IKG26T3IoSsDn38VcRiy9uRuGEvPkkYMxdqAFN7zZa8=;
-	b=sIfKeJ21r2wa+w/BEj/KM7mA+iAC0qvvAA4ZfTcarBE1HrnLpQiFW5ZibI4fmQs3YPF1f6
-	KXVtPk1eYGgc1ub+nrxhIbg3bglQGiJGjYudzxkoMGLe0JKtn6zaPFlhnmePNq1iulUFOh
-	PrimHg6jQ5tnjl0YhSVvgsOdeZhPsN8tKEEH3dEDchLoIsVu26sJtyZ6H+W+swUTy2jgSZ
-	KJz3F1Or2n6Pdy/awpYMTSmyDTLV+Grgje8y0IHfjr02AjLReAz4N0BK4vzqGmaBusQGn/
-	yiFx/p4mYezOeOoF1HIpE7PV8/R8uXJkS5WY1Y3yyQAmnU8GcaVsxAFSibO3xw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Teng Wu <gigadevice2025@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  Tudor Ambarus <tudor.ambarus@linaro.org>,
-  teng.wu@gigadevice.com
-Subject: Re: [PATCH 2/3] mtd: spinand: gigadevice: add continuous read op
- variants for GD5F1GM9
-In-Reply-To: <ayD9ts3u/ake83gl@gigadevice> (Teng Wu's message of "Tue, 15 Dec
-	2026 16:43:34 +0800")
-References: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
-	<ayD9ts3u/ake83gl@gigadevice>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 16:13:55 +0100
-Message-ID: <87a4m58dho.fsf@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=DtdHS3A8
+Received: from [10.18.116.108] (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jqHW407xnz8sWS;
+	Wed, 16 Dec 2026 15:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797434034;
+	bh=BFxPzZKQDVSbm75XRxs7CSA2pWwRQ+yEcluH4p8SzPA=;
+	h=From:Date:Subject:To:Cc:From;
+	b=DtdHS3A8HuGmeNlz9mGuzWb8haa/oJY4IMD/hXwnvH0dE/uN51fH9uDG1VO4lcqxZ
+	 zBlyqzu/bohLnsiY682F8An/pNPDWoglGTY+6HPrIWSajKXpHFXaMcJ0aYsCJux8IQ
+	 9cxFIpk2f1Dn7T8GHHponTfHd14cR+HPHhotb+Sh7QiBNXE3i0RdmMJN/q1KJc43bh
+	 Vc35Z7x9L2V0RXnWcYdgKWIrr1rYjLcC7VJt9iWQ9BDa/MWEFMRH2mVRcdYxqy0aqv
+	 AI002lIwEQxbFHc3q+XbZfGrgYnpi/sshudY9t/PPFUFnERCVK4Agbpeg27XvOpL1q
+	 7LQEimYGyiuEg==
+Message-ID: <11e7c5d637ab86af2942bfbc2942a74886cc44f6.1797433998.git.hi@tychen.cc>
+From: Tianyi Chen <hi@tychen.cc>
+Date: Thu, 17 Dec 2026 00:13:18 +0900
+Subject: [PATCH v2] docs: tracing: Explain how uprobes handle file replacement
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+    Steven Rostedt <rostedt@goodmis.org>
+Cc: hi@tychen.cc,
+    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+    Jonathan Corbet <corbet@lwn.net>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-trace-kernel@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+X-Envelope-From: hi@tychen.cc
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,42 +71,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
 
+Renaming a byte-for-byte copy over a probed executable leaves the
+listing in uprobe_events unchanged, but running the copy does not
+trigger the probe. Re-enabling the event makes no difference.
 
-> -		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants_1gq5,
-> -					      &write_cache_variants,
-> -					      &update_cache_variants),
-> +		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
-> +							&write_cache_variants,
-> +							&update_cache_variants,
-> +							&cont_read_cache_variants_gm9),
->  		     SPINAND_HAS_QE_BIT,
->  		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
->  				     gd5fxgm9_ecc_get_status),
-> -			SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
-> +		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
+Explain when the kernel looks up the pathname, why a hard link to the
+original can still trigger the probe, and how to trace the replacement.
 
-^^^^^^^^^^^^^^^^^^^^^
+Assisted-by: LLM
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
+---
 
->  	SPINAND_INFO("GD5F1GM9RExxG",
->  		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x81, 0x01),
->  		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
->  		     NAND_ECCREQ(8, 512),
-> -		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants_1gq5,
-> -					      &write_cache_variants,
-> -					      &update_cache_variants),
-> +		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
-> +							&write_cache_variants,
-> +							&update_cache_variants,
-> +							&cont_read_cache_variants_gm9),
->  		     SPINAND_HAS_QE_BIT,
->  		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
->  				     gd5fxgm9_ecc_get_status),
-> -			SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
-> +		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
+Notes:
+    v2: Explain how to trace only the replacement (Masami, Sashiko).
+    
+    v1: https://lore.kernel.org/r/20261214050808.2913602-1-hi@tychen.cc
 
-Spurious spacing fix here an above. I believe these were introduced in
-your earlier patch, no?
+ Documentation/trace/uprobetracer.rst | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/Documentation/trace/uprobetracer.rst b/Documentation/trace/uprobetracer.rst
+index 01f6a78..83752c9 100644
+--- a/Documentation/trace/uprobetracer.rst
++++ b/Documentation/trace/uprobetracer.rst
+@@ -18,6 +18,17 @@ current_tracer. Instead of that, add probe points via
+ However unlike kprobe-event tracer, the uprobe event interface expects the
+ user to calculate the offset of the probepoint in the object.
+ 
++The kernel looks up ``PATH`` when you define a probe. Uprobes match mappings
++by inode and file offset, so running the same executable through a hard
++link can also trigger the probe.
++
++If you rename a different file over ``PATH``, ``uprobe_events`` still shows
++the same pathname, but the probe applies to mappings of the old file.
++The kernel does not look up ``PATH`` again when you re-enable the event.
++To trace only the replacement, disable and remove the old event,
++then create and enable a new one at the appropriate offset in the
++new file.
++
+ You can also use /sys/kernel/tracing/dynamic_events instead of
+ uprobe_events. That interface will provide unified access to other
+ dynamic events too.
