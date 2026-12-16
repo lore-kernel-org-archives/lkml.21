@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414288;
-	b=nR0Mxc8TWnvlF6GJwLMD87Jv+3NBj+gaPfEUTCwqFhtT9q03TcSC1nNnDwOu/Rec9e3K
-	 rDQyV71tQB8pL9X+4tYn3Hl+8/0BWW0n8hX6qQZHrFFt4GqoWZwgnn1YRB46osgxerbOF
-	 11a7T1lE5CHoM3LxI2s4eEGqcsQm3Oo7D+dPLBqpUKUze+XH82o9PSftutuLED2nKzv66
-	 TNXakZ6tqxK9BEPGjZFXXEsMkJaVESkLBKUAsRS//e7TahZO5s9U5x7G6mJeLdoKSgyGf
-	 yWE2gOsoPiycIvx9XrrK9xn0Po10llsKnPcn37sFwB/i5lNf+8fTIwmzqunSwjUfiYg==
+	t=1797414300;
+	b=zeNSr2fNrV5qEhr4GTsjTP1fwdquPSpbruGEyzMGG17m8mInRK82NZ7sA7WYre9qht9P
+	 FTi6jLbv561ebdOMIOB1H0dIZ7Ze6bqGK18lbLLZlBDCu/N8dvuCkYyIwdRrtvYowK60p
+	 XlkVbAHmN+u/j4fRNrbYjA5VV/08PUELfvsxn01WTp9QOhmSz2WAkj40fmUkDQr1hc6Js
+	 30aveiV0t7WHuxxR/7OBhvCxU+p8CcB14YYm0yUBq1a4q5TRVflWJ7mTcLrx/JcJIM3bb
+	 kstDG6dA4RLGqzi9Q/m4vdrmvzw9brGbxk1D/vDPy1ap8YZzxgLEosjUYx3VT+Wskrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414300;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=640m0/bU5vhZOfSxsX9GErG5ZUenaEu4Vd7i96q3IYM=;
-	b=Ye60Wm40cV2VJ1tjgkCDdUDOu/CPhujxjhDclPhJnKSbSqlzWYH8GTbPI22FNUfUfj56
-	 tCbl5SH7FiSzXMa3eHe2GYMjxn13ZRgBpHF53mAOCPCVn0VsMLo9VHySnx1P4DZlmtQ5B
-	 2zPZ/hAD3lbbY36iYkeP6Sx1FjAmwK7A88VF0NVW+yGLeOoTH82b+PP4xROYXhTxiSEu/
-	 Ti9XjKZgvPPPxZ5KkaJNcPMVEp3p5rXuRODjAaUlZL56SqfDms0mlUyzi3fpw8hLHa3hX
-	 svvHZ4Wc/8hg7CBuPiz80q/4BGJyD/yB766hyuaTogxLPRLCBNC+nLtJcvYbodWYXnA==
+	bh=lE7uu/eb6Tv7ZWETOlCq+AsrKy6DgWnj1BNDppmRCcc=;
+	b=1WPZ1lVDQQcuBezeFfGMRQ9C2bl67jgrLeqgjdmAgHO4tAPodGMg+ZUssT0gPgLlhkHz
+	 MBVlbv3i1JT1hA+TRj9z2gN9XNVtKWII9e0GHFZ/ddSnif6wNzJoRd7t6nBCMqXbuZGxQ
+	 gSRIgTBfxjvjEtI5mQFWSB/8i3oiM4fypUp2g0EmhfWJFeyjG6bxJBxDVIbSCtFKyxd1A
+	 Tq7ix4ZI6P2jU1ftLD5HPdv52qiTfV5h8llcrwPxLcFsHJK68Do5upRDcvCUNPS3+J3+u
+	 h2gxqsj5v7siJ/M7fOh4PjzBYAh2aUNqA6DseNPw5f6jzJ7bbJEAMBL6TA9qrupNpeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJy8o3ay;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOdlbU97;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC512606A68F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:44:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC512606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71425606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:44:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71425606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJy8o3ay
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f4f5bf835dso13097065ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:44:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOdlbU97
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b877050391so997846a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:44:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797414287; x=1798019087; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797414299; x=1798019099; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=640m0/bU5vhZOfSxsX9GErG5ZUenaEu4Vd7i96q3IYM=;
-        b=xJy8o3aybOOWiO5ZmTVv6pz+XcNRuHhYFOCeT9JZ7eotTTVXilgh8/7LyuSKZgZ+IJ
-         oEHerv7+VqsGAeTQTMQ8DY6WekhZzbnT+Ary9jz7K8L7/qHVYM4C2snWjgrkRcVqifVg
-         153xurZkGijKZojHgggMQpspM7K9XOjfG/AO9KMsrWCQSE2D/AEdXuk4SMhQ1aqH8kst
-         9h5QJLEiJkRQGf5F4FCrkktxW/7EJLPzV710G5FejOnEfYzWLF5PcUVhXD0ZpnyTXnny
-         PfEs7pEhXjUMkdSEbmt1GCQ9RMIKxHxC7ZrInDtOu53APugoYXIaWbUcCNEX4yfvyf24
-         6Fyw==
+        bh=lE7uu/eb6Tv7ZWETOlCq+AsrKy6DgWnj1BNDppmRCcc=;
+        b=UOdlbU97IuevcnWu0AD4p5zy0pJzmbdEUk+cI/waUyTDHe4JqRKcl0al03AXfAQJxh
+         UNx70pCI2rt68DnWBFpMNXl8EGqn9VD1zker6huI1JOQBkkZ2VdS+ZbaG4EQr4YXlBL9
+         qw60X8btcL/c6tTlSc5fmZG6KBha+hakXJ3kYvxHXpDmromxmrRX0HY7QuS4ysgwVhK7
+         GUT6rZcsywoDfIQQZ/MNnYzN8f63KSqP4ixJF/TmKJN4goFTuvyKVazAtbJQjrNNK2Co
+         6HelBjLsG6o3yd5Gh4VLrEYFgLodSJfuBC2d1CcrVRJ37W8wUcI2jV2Uj689b0mwt0zQ
+         gx9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414287; x=1798019087;
+        d=1e100.net; s=20260707; t=1797414299; x=1798019099;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=640m0/bU5vhZOfSxsX9GErG5ZUenaEu4Vd7i96q3IYM=;
-        b=238dVbDTGgZAs5TGAlFr9xSbWw7gojglwzI74kKkx1hvt7hyb4+fb4WrWB/qHfUTLU
-         /kU1OM5Z9giAIzVG1k485dm7xStu9OTLqWudnW+K2nGzfh1bKWmnYim7lLYiPeDKYVcJ
-         ZpBm4sFEUWsDbPxrArq5jeRouC9qfsb1fu1u6cNDCV/D4R0Uhq9ctwnid2RhQZV5JB1h
-         q2qkq2i7XW/nDe52Qdi2AKb8zAPZl2N7asggEOfYxIrfAeFPuba75g/c+KfQ6mbsw53k
-         mLcR3agK5472rM+7iKBQqp0cqBMFNxIff2pJc9Bbk5O7dDrn82Nnju7Q2fV8t8WhdnSv
-         qePw==
-X-Forwarded-Encrypted: i=1; AL+hErFn9IRrx+Gdn3ritXUOiSEgoyuqCAAK7qSwFBc8WiUsCC5aU3AzjYnI2vCgY8/M51HowK++tThdzGV5un4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDi2E2weoCQTfGm5ZPBBdWCL8OzgkLywQmafNnUjWf8m84AUZg
-	AD4Tzj5gEP+odqP+83M3d5q7tjF0jLtd6eXC30Ww740IZw9JoOq/d8Vq
-X-Gm-Gg: AZFdTZdsNXlDaE6GFKbemfI6VtbsSRBb97bpsrzds32k7zEMqiWHxD3gschEbqbripB
-	kaEHAMwHYMBdjtZaSM1oDAqb5n2l1aZ251BLZGsBcZN0q5/Ny8jJL9gzz6X8k/pyYTFXE+B6ys2
-	ZmTxW/OiYHKVmpE0RUOoUWNZNIlYnrE4Qh/pfDwQfYK+V/e2rFfqVHjkd7NH3jXFK/Z+eLC0fBs
-	maZZppiOl6JV+FdOXKHVZjIGgZUN4rKBNwwrCz8dlMIzti0lnksYpQN6GJ3PMmNDnTfojsPtNkc
-	lMjyju92AixUxNmWRbFjztgrW4y+GOBlopGiXfrtXYO4A91PYyNb2MXv7wJjQcaI8LcxansB7jK
-	P1x5j6siqEIuwOqbFMMg3cbA+IWAKzSqtENAKAoCGdt4AvuRuQ6/YnuI65z8B0k4JEcCWi/0bXY
-	tjcKWnhhqNPhInJwLI8dE87dNr5KzR4HdUDEjAUnNkwigxfBW0kWkQLTHTILCRS5+l1w7KVP+ME
-	A4eduVrfJZKIX83EKHplj3iFGoIZwndrKtcmcx81Pem6OGF3iIsunGPCVHo2UFHmOPABGGXlW9L
-	jwnvAppEOE2QrwcmLsmRzoo052T41ny/YZk+kOf2qeI0coaj9Q13aZIMJIbI2A==
-X-Received: by 2002:a17:902:ecc4:b0:2e9:5c55:c472 with SMTP id d9443c01a7336-2f51f2bf557mr18055405ad.42.1797414287006;
-        Wed, 16 Dec 2026 01:44:47 -0800 (PST)
+        bh=lE7uu/eb6Tv7ZWETOlCq+AsrKy6DgWnj1BNDppmRCcc=;
+        b=0sctPgj4SZ7la3DyEu3/gFfkv7DE5A+JF1XNnjA/DCt0ELjX0OEYSFvT5d8u1+Yv7U
+         okXksbrsn4otCpOqrfmb9yKLTduAnElV8Sa62dt11vIiT+/r83MH9PjiygTqEK9nVDQ6
+         9XQ6axwkIh6rec3IOYwW9roPiBbYZBHD9TQZF1tdP0xq10RJJFxtLUMswHw3PXaRuIFK
+         /6K86pe7gDcm0ywJxHg4r58NFrkzoQNEBYnb7JACIs9gRUIcsN4/TuR/PUi4PddR3OsV
+         q+nkB4SWzsCiNhTBC0X38/0GC376mkQ+yO/642+f1Ib5444Khm9VrzswHSVgHcQsIX0G
+         ME8g==
+X-Forwarded-Encrypted: i=1; AL+hErE+0Dck/2yvxR0hTFw1KEkniQVgMbN3CKvktdg7eYuzBffphUkcq8j+hp7YLv0VoKdjXKaGQHQUxTwIXtE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpyNH2PWGdSsXSqJvDwxlBoBDvn67slQY5pKl47Kq9aobHTRuz
+	p/IEpl6P8xCSBrdBuU2oKOwaaPfd+Jad7q4v/ep8acSZsHVq07KbBFxv
+X-Gm-Gg: AZFdTZfEbwYMdGeGDjaqp1auOfA8zAhfPanOrBxNRI8mcIg7PSPJMrs6jZA+N2N3Z4b
+	MUQM3YfEez3RzJIA46V4OSQSTY9EzSNraS9jM3/az5p3oSq5VfX86m/11MJdEJnZNakVvOdTZwG
+	/uQ6smfJiZ1OsBwOEWor5YQWsRs5nhVvPrAxoFarZC+LV6AcULnB5wX0vRzbJyJ12KXIwseYpRB
+	Nl+fRifVzmcauVRWJ+Q1DdN6B63saLhBdiMlIeO470r6JO9o80xDj1CFVt2kVEKkPCUPitYTYn8
+	ZGsyXxeMTJL9fAVxXGrOVv8wNFGgJiHV0ROmszvu6NnarF8BdaNukZW/MpII8qQ6GkzM/MYUhva
+	UmeERicefELNs/tYx3Sw1nFnDhyiAesWabOeMLDV3Ht3YFusNQN8nQLpIuTVgTtUn5tITouWYCN
+	JQRb3bEddpRDY3C0OUTP9gY3a30P9IinakkzSQy1DGqNEhmyUP2+8hfmffkJg9Xve0AgtfKQ35/
+	EZLunxxyVpMmZ6lLx8cePZ3gWXasHGBtpbieOOI8c9mgqffoukhe8DwWJ5qAaov5ggJ7P4H95eR
+	7TqASUrMnBF/x0Uk69FXrRAeT7bIhYMo+q/NX6jLBTkTPYZJBImg049PkMAFG0Q=
+X-Received: by 2002:a17:90b:2245:b0:3b3:b636:5644 with SMTP id 98e67ed59e1d1-3b94c90c2b5mr1109176a91.12.1797414298666;
+        Wed, 16 Dec 2026 01:44:58 -0800 (PST)
 Received: from shan-YTG-XXX.. ([209.33.166.175])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9b4bbsm42539625ad.44.2026.12.16.01.44.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9b4bbsm42539625ad.44.2026.12.16.01.44.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:44:46 -0800 (PST)
+        Wed, 16 Dec 2026 01:44:58 -0800 (PST)
 From: ShanShanZhang <shanshanzhang711@gmail.com>
 To: Thomas Gleixner <tglx@kernel.org>,
 	Radu Rendec <radu@rendec.net>,
@@ -97,9 +97,9 @@ Cc: Cristian Birsan <cristian.birsan@microchip.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	linux-rt-devel@lists.linux.dev,
 	baijiaju1990@gmail.com
-Subject: [PATCH v3 2/3] serial: pic32: Free IRQs before disabling clock
-Date: Wed, 16 Dec 2026 17:43:51 +0800
-Message-ID: <20261216094352.137749-3-shanshanzhang711@gmail.com>
+Subject: [PATCH v3 3/3] serial: pic32: Allow RX and TX IRQ handlers to be threaded
+Date: Wed, 16 Dec 2026 17:43:52 +0800
+Message-ID: <20261216094352.137749-4-shanshanzhang711@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216094352.137749-1-shanshanzhang711@gmail.com>
 References: <20261216094352.137749-1-shanshanzhang711@gmail.com>
@@ -114,50 +114,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pic32_uart_shutdown() masks and disables the UART, then disables the
-peripheral clock, and only afterwards calls free_irq().  free_irq()
-synchronizes outstanding IRQ handlers, but by that time the port clock is
-already disabled.  An already-running or newly queued RX/TX handler can
-therefore access PIC32_UART_STA or PIC32_UART_TX without an enabled
-peripheral clock.
+pic32_uart_rx_interrupt() and pic32_uart_tx_interrupt() are registered
+with IRQF_NO_THREAD, so they remain in hardirq context even on
+PREEMPT_RT.  The RX handler calls uart_port_lock(), and the TX handler
+calls uart_port_lock_irqsave().  Both wrappers use struct uart_port's
+spinlock_t, which is a sleeping lock on PREEMPT_RT.  Keeping these
+handlers in hardirq therefore makes sleeping-while-atomic unavoidable.
 
-Move all free_irq() calls before clk_disable_unprepare().  This ensures
-that any outstanding handler has completed before the clock is turned
-off.  Keep the existing fault/TX/RX freeing order.
+Drop IRQF_NO_THREAD from the RX and TX interrupts so PREEMPT_RT can
+force-thread them, and so the handlers can also be threaded when
+threadirqs is requested.  The fault interrupt is a no-op, so leave it in
+hardirq context.
+
+PIC32 UART interrupts are persistent level interrupts.  The EVIC level
+chip must defer EOI until after a threaded handler has cleared the
+peripheral condition; otherwise unmasking can retrigger the interrupt.
+The preceding IRQCHIP_EOI_THREADED patch provides that behavior.
+
+pic32_uart_stop_rx() can be called by the serial core with the port lock
+held.  Once the RX handler can be threaded, disable_irq() there would
+wait for the RX thread while the thread may be waiting for the same port
+lock.  Use disable_irq_nosync() instead; later free_irq() in
+pic32_uart_shutdown() still synchronizes the handler.
+
+pic32_uart_shutdown() now frees all IRQs before disabling the peripheral
+clock, so no outstanding RX/TX thread can access UART registers after
+the clock has been turned off.
 
 Fixes: 157b9394709e ("serial: pic32_uart: Add PIC32 UART driver")
+Link: https://lore.kernel.org/all/20261213070643.144455-1-shanshanzhang711@gmail.com/
 Link: https://lore.kernel.org/all/sashiko-outbox-266387@kernel.org/
 Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 ---
 Changes in v2:
-- Free the UART IRQs before clk_disable_unprepare() so free_irq()
-  synchronizes outstanding handlers while the peripheral clock is
-  still enabled (Sashiko).
+- Remove IRQF_NO_THREAD from the RX and TX handlers so PREEMPT_RT can
+  force-thread them.
+- Use disable_irq_nosync() in pic32_uart_stop_rx() to avoid waiting
+  for the RX thread while the port lock is held (Sashiko).
 
- drivers/tty/serial/pic32_uart.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v2:
+- Add the EVIC IRQCHIP_EOI_THREADED prerequisite to the series.
+- Add the shutdown clock-ordering fix to the series.
+- Use disable_irq_nosync() in pic32_uart_stop_rx() to avoid waiting for
+  a threaded RX handler while the port lock is held (Sashiko).
+- Explain the RX/TX locking, EVIC level-IRQ, and shutdown-ordering
+  constraints.
+---
+ drivers/tty/serial/pic32_uart.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/tty/serial/pic32_uart.c b/drivers/tty/serial/pic32_uart.c
-index a645b646bf8d..b210224e1c14 100644
+index b210224e1c14..b08b789d5208 100644
 --- a/drivers/tty/serial/pic32_uart.c
 +++ b/drivers/tty/serial/pic32_uart.c
-@@ -581,7 +581,6 @@ static void pic32_uart_shutdown(struct uart_port *port)
- 	uart_port_lock_irqsave(port, &flags);
- 	pic32_uart_dsbl_and_mask(port);
- 	uart_port_unlock_irqrestore(port, flags);
--	clk_disable_unprepare(sport->clk);
+@@ -228,8 +228,12 @@ static void pic32_uart_stop_rx(struct uart_port *port)
+ {
+ 	struct pic32_sport *sport = to_pic32_sport(port);
  
- 	/* free all 3 interrupts for this UART */
- 	free_irq(sport->irq_fault, port);
-@@ -590,6 +589,8 @@ static void pic32_uart_shutdown(struct uart_port *port)
- 	kfree(sport->irq_tx_name);
- 	free_irq(sport->irq_rx, port);
- 	kfree(sport->irq_rx_name);
-+
-+	clk_disable_unprepare(sport->clk);
- }
+-	/* disable rx interrupts */
+-	disable_irq(sport->irq_rx);
++	/*
++	 * The serial core may call this callback with the port lock held.
++	 * Use disable_irq_nosync() because disable_irq() would wait for a
++	 * threaded RX handler that may be waiting for the same port lock.
++	 */
++	disable_irq_nosync(sport->irq_rx);
  
- /* serial core request to change current uart setting */
+ 	/* receiver Enable bit OFF */
+ 	pic32_uart_writel(sport, PIC32_CLR(PIC32_UART_STA),
+@@ -511,7 +515,7 @@ static int pic32_uart_startup(struct uart_port *port)
+ 	}
+ 	irq_set_status_flags(sport->irq_rx, IRQ_NOAUTOEN);
+ 	ret = request_irq(sport->irq_rx, pic32_uart_rx_interrupt,
+-			  IRQF_NO_THREAD, sport->irq_rx_name, port);
++			  0, sport->irq_rx_name, port);
+ 	if (ret) {
+ 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
+ 			__func__, sport->irq_rx, ret,
+@@ -529,7 +533,7 @@ static int pic32_uart_startup(struct uart_port *port)
+ 	}
+ 	irq_set_status_flags(sport->irq_tx, IRQ_NOAUTOEN);
+ 	ret = request_irq(sport->irq_tx, pic32_uart_tx_interrupt,
+-			  IRQF_NO_THREAD, sport->irq_tx_name, port);
++			  0, sport->irq_tx_name, port);
+ 	if (ret) {
+ 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
+ 			__func__, sport->irq_tx, ret,
 -- 
 2.43.0
 
