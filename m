@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440734;
-	b=SK/eg7yIXztlsKApY6O3WBuzIRcE5SRAbVNOZvEFK5cGTJ2LqC+zsDY8c+0bQU9Sv0UP
-	 91ORNYUuAk9l4d8qqTe2pGI3qGBBLU/Jt3Eh5IZXsotGglwkcF31oRA6/BlnuIgujo/n5
-	 Q7wS8w7Az0bxjPQyfb7y1quEW6WZ9GodtHvyTUzyMoF8TettPZcWs3dBsOYBBtjcSsXbE
-	 eSAcltAD+bNbah4jhHBHh0k2HMA7xexx8AjMw0FcmND34n3UP2MuG+Wg++Oqr8HtzKBv9
-	 4/Rdk+WMBQWIRihihXAudc+wBw/LdJ0kcVN/LVivC8VUjPX6DyLLz2UDI9Z0sZQmoHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440734;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=IUB5bndjBT4xLKLCFz0P10CD2/chyL0+6w+RfnxqmY4=;
-	b=m8tFZePVXj8KwFvdJxZ+suIPUNMrNqh36QnSAK0bDZAQ8e7Ls6QPVbQdmFPiw7NOvb7T
-	 2JUdo4UUVjjHfbonjI3gBsv6UNXyDmyztlkWuHKCKynT21j5pcbBlXz2wd8T+/pJiU+5K
-	 W4wOLdDFYGT/nOG8+9lq31pkkioUtQDrcuezqd5qUb6fgREXm2A9zM/eV8VUj7bz0vKYK
-	 1UR8Art37As6LMDKMCC6lUy6RMsoJhMUT2v02LbQK1XK31KD5rIoG8exZCnGs8T3nAVCw
-	 TcyptNJVuecw/J3SU2hu4QkWTLf2heRP//P7oY9ZFoRnzP8+A7hrmQSyusz11PhpYuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=i3q2PYgS;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797440754;
+	b=MKfKJciz+bWPCy0oLfyep9tDI6XQudyGv8MrHBU3c78UqmW3aaN6h3Ai5kqeoWPjKR07
+	 OPk3FvdypUENmHheVMSaUM2bkJMQ5uRnZZ7Dvc+Gt0ZCXcX9U5CItVsubYmOcfNKa9/8V
+	 UHyIH2pQN7+LFak+4P/7LzACSYWbJBxmCXyPnjnElvOYsnZJcz6kX4H3ZtmX6Yin1O9sV
+	 egysWugK1cwZUPg4sKqgVo1AfDGUXCb3z1+GMMwvkR7qnlSEpEBIIXGAq9iChH7a3g7CA
+	 Wg47jT8GUqmlAQopLBFTwyKif5gMKdEaCmeB5T4pQpdCLbMrayZ2x6mk3bFzjN+dv5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440754;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Sv2Oi0Xz3vp3KoAEXLcIx1HA9YBJR4LC6NpV+RP0sI0=;
+	b=rcYMGOiPA+sybNUdhGwmHV0KRulXMCeE3MbbnPS66WCrlGWqbxFDi8Nop0Xkmrfv5FFf
+	 m0qfWORpybt6zw72FX4PYXtctYiRxkv6FZKrrIvHu1B58i0BsE04nZuXs+UjCjyKt9HNO
+	 CIuqKwgtvGKLF8j4rEbW4j4cEh7mjXhduZCoejSqQseAFlf7w2EfaQ76fRnviKpqQ3FG4
+	 Ykm5MPGUcjiZl4b+eXwmvd/5hOwP5jn7X+0y8lFWpl54WlO0dn9QDadeF3RMvuHMU2Ki1
+	 6Zr1Mx/mxfeG7W7CRbfMmmF8P433Q+kU76F08yfv1FJZLDpQTwjMzB0p9X1gcuQ5ZSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YmfLTQq/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8048606A337;
+	Wed, 16 Dec 2026 17:05:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmfLTQq/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797440754;
+	b=XcCG9pLa0Pk2AeoNrJugQV16xmb1QfAfjZTPLok8ZaWh9GH0BIEWlNg8r4rXF9xSME+w
+	 xtfO7JkCGRD8UwuJOPNx4QL3M3FVl1OHLz3uj8J0qIJpmTsvV2hJWx38aMVYiZaFcGt4l
+	 yGwL3fqU4cwo8MiYr9Fw0ukI518fjKO8Z4R9JtMwu2DpIG7+JCNlnY7967pjXlKDkNzXt
+	 G4ig5+vtsWA6EeqQxIonA9m1YVE6u8N09y9Pm8kKFh6EiK6Uf20VV2wPmbFQi5EBLBby4
+	 qwBIRMgWoXrmNa9KWKDGETQmDLByT03uwAedKiovBi6mFKODtWd15YYCfB/VH3b+rdw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797440754;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Sv2Oi0Xz3vp3KoAEXLcIx1HA9YBJR4LC6NpV+RP0sI0=;
+	b=oZJUApL1bLpO8MWa5f3246OTDaYZGf0taN1UX5eDK2qvNPbjs041aTU7usX41UMzmBSB
+	 TjcmF3SK4wxRR/rZss47N9GnYMbu2O2V1mCG+/waRyqH33f0D+Lo2terFyS4EJQkEVfnq
+	 nPYaJ5iIsyvarLbARQw2akH/LWOSFc8OcO3hqoibtBrlT0OE8ijo2R/JifrTDdMPBEk0B
+	 3nN60KzPMnj56B3Ot3Z4QJjiEhfigRxFAiFpkRkjMdJ8tcnuzj2CFiUZCkuf82xWldJej
+	 qWI2HeFb1dzPQg2wWFa3TvwJHqTd8MmZjiasZJpfzaTKGr5ZANdZkXllqwlI69nSJsg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA922606A334;
-	Wed, 16 Dec 2026 17:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA922606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=i3q2PYgS
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 51049160AB0;
-	Wed, 16 Dec 2026 17:05:32 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id BA9BB2000E;
-	Wed, 16 Dec 2026 17:05:30 +0000 (UTC)
-Date: Wed, 16 Dec 2026 12:05:29 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Alexandra Petlanova Hajkova <ahajkova@redhat.com>
-Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] tools/tracing: Add ftrace-next GDB command
-Message-ID: <20261216120529.5f92fa1a@gandalf.local.home>
-In-Reply-To: <CAJVr-EOudcBqjOiBg+QRoiJdMXp2HnwW=vNQUyZzqSue5rd+VQ@mail.gmail.com>
-References: <20261213184928.619969-1-ahajkova@redhat.com>
-	<20261214092433.06a6cf0e@gandalf.local.home>
-	<CAJVr-EOudcBqjOiBg+QRoiJdMXp2HnwW=vNQUyZzqSue5rd+VQ@mail.gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by smtp.kernel.org (Postfix) with ESMTPS id EBA111F01565;
+	Wed, 16 Dec 2026 17:05:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440754;
+	bh=Sv2Oi0Xz3vp3KoAEXLcIx1HA9YBJR4LC6NpV+RP0sI0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=YmfLTQq/MTdwerE0TC9fnVKCI7eCzqv0Oq6qpoVWQ7bvvQFODK9tnE//PSmrTtTxC
+	 KdLCwxGMPot9iPcpVtWR8TvUZOKpbRLlRJslQxsX2P3Qbzhqmqb9smx+VXeEpieN/J
+	 3eukGE9yXkYtajPNL7Yc4NWkntrWR52FHrphqfgHfQiu8ldVp2Xrad+tDp3ZTG8M4m
+	 8GyingWUBxj+5hLxztgcxjCinLtBnpO2wnhcS10ENRl1cC7S8PyUvyPF36GHSgp6pi
+	 Hz5Xlc4HyIBsUTL3yVVYsQMLz/RLZtu6ZWOQHNMw/4JDByMFOAWSmPwdjEW5Baf9RL
+	 eZHusR6/SZ8rw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 77FFD54820;
+	Wed, 16 Dec 2026 17:05:53 +0000 (UTC)
+From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 12:05:53 -0500
+Subject: [PATCH net-next v2 1/2] net: ethernet: mtk_eth_soc: enable the PPE
+ MIB cache
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,152 +83,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: kp9w5zray9fkdnncfpbwbhnugfhpt1n6
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: BA9BB2000E
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+G6Regz+KZyOnfJBPHGwRfw94VP01X8do=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=IUB5bndjBT4xLKLCFz0P10CD2/chyL0+6w+RfnxqmY4=; b=i3q2PYgSh1Pu7FZnGtVc6Wzu7Guf2FyYtObDq96Ud5clV4anjwcnZDqSeN2q/mMVD6lVxMloSzdO3nRrSKXBGAPVT0qmHwhXRzXfr6OdOdEefLNByIwMHJeIS6/6RYwIlmCyTGl5tQxvDIC/p7p0tnzsOl8xCH5GppLIgQ57bpM=
-X-HE-Tag: 1797440730-419974
-X-HE-Meta: U2FsdGVkX19KVqWIUfJgJxSGcxmcq3hCqbuyPuyvlYVAJAFdvoomeFOJXWFTkIfLH5qb0N1zCTxRzH/ZC9y4HNJj4RyBBJk1lbU4PpHX7oMfXRsxpnkBvhC5Y1WSef9yKEPf4q4c27NvvmFP9bvpnWqiGVLTSPROXQIRPk3BMOXolxGrDJyvjW5fd8jHNpjPQBl4p6bL6TwIQDPa5EnyEM1pZG+P+UAGO70MoMh5eOgA0D+iqD5ZC+DIr3AuNCYe6CDGkYyXKb/26oC6/fLOzYBpEnMtt1C270ALBUXvwiPmCuknB1J+zbeMrucDAoge+ndJ8FpuaxWr47zj1RIOgjs/h221PWfy6ScJVOzOcSOXqLVoZpx28cnqvOUuzXlN8aZ1epKQl17driwPwKbYPBslzfHJ1dd5QIkGnAO21/T2orbwd7X2aoBF38rl5Hy5ZgFsDc2UbRvzCqhQkFsJJg==
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-mtk-ppe-mib-counting-v2-1-9c013ce46845@gmail.com>
+References: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+In-Reply-To: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Daniel Golle <daniel@makrotopia.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Brien Oberstein <coderbri@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440752; l=4329;
+ i=coderbri@gmail.com; h=from:subject:message-id;
+ bh=pZRYQkmLFiwP5kQKhJD1dVx+YpT4dO+5yw2SnVTOYeY=;
+ b=jYGdfxeURcUvUALPt97/hvUO7YYCLZJeVH+w8yBE4V9EeQKiR4h5lTdxmliAQT1WpCycWRzbx
+ QngM7VCSOr0AFyj3+beoad1Bl3F2k8TnBnagxm5aSAYkOFE0DZE1oLW
+X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
+ pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
+X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
+ auth_id=1844
+X-Original-From: Brien Oberstein <coderbri@gmail.com>
+Reply-To: coderbri@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 11:33:15 +0100
-Alexandra Petlanova Hajkova <ahajkova@redhat.com> wrote:
+From: Brien Oberstein <coderbri@gmail.com>
 
-> Hi Steven,
->=20
-> On Mon, Dec 14, 2026 at 3:24=E2=80=AFPM Steven Rostedt <rostedt@goodmis.o=
-rg> wrote:
-> >
-> > On Sun, 13 Dec 2026 19:49:20 +0100
-> > Alexandra H=C3=A1jkov=C3=A1 <ahajkova@redhat.com> wrote:
-> > =20
-> > > When debugging a userspace program in GDB, a failed system call shows
-> > > an error but leaves its kernel execution path out of view.
-> > >
-> > > Add ftrace-next, a GDB Python command that uses the function_graph =20
-> >
-> > Hmm "ftrace-next" is an unfortunate name as it is the same name as the
-> > branch we use for the ftrace "linux-next" tree. Well, it's
-> > "ftrace/for-next" but still very similar.
-> >
-> > The name of the command is not really an issue, but it shouldn't be the
-> > name of the director (more below). =20
->=20
->=20
-> I wasn't aware of the branch name when I started working on this command.
-> I have no problem changing both the directory and the command name. How
-> about ftrace-syscall?
+mtk_ppe_start() means to enable the MIB counter cache, but it passes
+MTK_PPE_MIB_CFG_RD_CLR, bit 1 of MIB_CFG, as the value to set in
+MIB_CACHE_CTL under the mask of bit 0, its enable bit. The update clears
+the enable bit, and bit 1 does not stay set, so the cache has been off
+on every SoC with flow accounting since accounting was added.
 
-You can keep "ftrace-next" for the command and plugin if you like, but I
-was more concerned about the directory name in tools:
+With the cache off, each packet the PPE forwards takes about 150 ns
+longer. On MT7986, a UDP flow routed through the PPE and timed with the
+receiving NIC's hardware timestamps took a median 34.262 us with the
+cache off and 34.109 us with it on, and every percentile from p10 to p99
+moved by 125 to 300 ns. The forwarding rate (tested up to 0.7 Mpps) did
+not change, and a flow's packet count stayed exact with the cache on.
 
- +++ b/tools/tracing/ftrace-next/ftrace-next.py
+Set MTK_PPE_MIB_CACHE_CTL_EN, as intended. MediaTek's own SDK driver
+sets bit 0 of this register on every SoC where it counts flows, and
+those include every SoC this driver sets up a PPE with accounting for:
+MT7622, MT7981, MT7986 and MT7988.
 
-That should be tools/tracing/gdb/ftrace-next.py
+With the cache running, mtk_ppe_stop() has to turn it off, as it does
+the entry cache. Otherwise counts still held in the cache outlive the
+stop, mtk_ppe_start() sets the enable bit again over a cache that is
+still running, and on unbind the cache stays on over a counter table
+that is then freed. Switched off at run time, MIB_CACHE_CTL reads 0x6,
+bit 2 (MTK_PPE_MIB_CACHE_CTL_FLUSH) set by the hardware, and then 0:
+the cache writes itself back as it turns off. The write-back finishes
+only while the PPE is enabled: turned off after MTK_PPE_GLO_CFG_EN is
+cleared, the cache stays at 0x6 and the wait times out. So once the
+PPE is idle, and before it is disabled, clear the enable bit and wait
+for bit 2 to clear, and the counts reach the table before anything
+can free it. MediaTek's SDK driver never turns this cache off.
 
-> >
-> > =20
-> > > tracer to record kernel execution for the selected thread during
-> > > GDB's next command. Report system call return values and call paths
-> > > with matching negative returns. =20
-> >
-> > Hmm, you normally run gdb as root?  This feature is only available for
-> > those with access to the tracefs file system, which is fo privileged us=
-ers. =20
->=20
->=20
->  I don=E2=80=99t normally run GDB as root. The command=E2=80=99s help doc=
-uments
-> remounting tracefs with the user=E2=80=99s UID so GDB can run as a normal
-> user. I realize this isn=E2=80=99t ideal either, since it grants that user
-> broad tracing access. Would you recommend a different approach to
-> permission setup?
+The bug was found by an AI coding assistant (Claude) comparing this
+driver with MediaTek's SDK driver. It was confirmed by reading the
+register back with a loadable module: MIB_CACHE_CTL read 0 on both of
+MT7986's PPEs. The latency above was measured by setting and clearing
+bit 0 at run time from the same module. With this patch applied,
+MIB_CACHE_CTL reads 0x3 on both PPEs (bit 1 is set by the hardware while
+the cache runs).
 
-It's perfectly fine to switch the UID/GID for tracefs (I do that on my
-machines). But is that something the gdb community would be OK with?
+Tested on MT7986 with OpenWrt's 6.12 kernel, with other fixes to this
+driver. The disable in mtk_ppe_stop() ran when every frame engine
+interface was taken down and brought back up, which stops and starts
+the PPEs with no reset between: MIB_CACHE_CTL read 0 on both PPEs while
+down, with no timeout, and 0x3 again after. It read 0x3 again after an
+FE reset too. Build-tested on net-next (arm64, W=1, no new
+warnings). No kernel selftest covers this hardware. The patch and
+this message were written with Claude.
 
-I would suggest to use a group (tracing) and add users to it and allow the
-group to have access. Just note that having tracing access means they can
-see an awful lot of the kernel internals.
+Fixes: 3fbe4d8c0e53 ("net: ethernet: mtk_eth_soc: ppe: add support for flow accounting")
+Signed-off-by: Brien Oberstein <coderbri@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_ppe.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Hmm, we should make it so that they only have certain access. Perhaps with
-sudo rules?
+diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+index 244522cb93d1..0601be5a8997 100644
+--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+@@ -1098,7 +1098,7 @@ void mtk_ppe_start(struct mtk_ppe *ppe)
+ 		ppe_m32(ppe, MTK_PPE_MIB_CFG, MTK_PPE_MIB_CFG_RD_CLR,
+ 			MTK_PPE_MIB_CFG_RD_CLR);
+ 		ppe_m32(ppe, MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CACHE_CTL_EN,
+-			MTK_PPE_MIB_CFG_RD_CLR);
++			MTK_PPE_MIB_CACHE_CTL_EN);
+ 	}
+ }
+ 
+@@ -1131,6 +1131,17 @@ int mtk_ppe_stop(struct mtk_ppe *ppe)
+ 	if (mtk_ppe_wait_busy(ppe))
+ 		return -ETIMEDOUT;
+ 
++	if (ppe->accounting) {
++		/* the counter cache writes its counts back to the table as it
++		 * turns off, and finishes only while the PPE is enabled
++		 */
++		ppe_clear(ppe, MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CACHE_CTL_EN);
++		if (readl_poll_timeout(ppe->base + MTK_PPE_MIB_CACHE_CTL, val,
++				       !(val & MTK_PPE_MIB_CACHE_CTL_FLUSH),
++				       20, MTK_PPE_WAIT_TIMEOUT_US))
++			dev_err(ppe->dev, "PPE MIB cache flush timed out");
++	}
++
+ 	/* disable offload engine */
+ 	ppe_clear(ppe, MTK_PPE_GLO_CFG, MTK_PPE_GLO_CFG_EN);
+ 	ppe_w32(ppe, MTK_PPE_FLOW_CFG, 0);
 
-> >
-> > =20
-> > > I'm proposing an experimental GDB Python command called ftrace-next.
-> > > GDB does not accept scripts integrating external tools into its repos=
-itory,
-> > > so I'm looking for a suitable home within the tracing tools. =20
-> >
-> > Are you familiar with the C libraries libtracefs and friends?
-> >
-> >   https://www.trace-cmd.org/Documentation/libtracefs/
-> >
-> > We could add a feature for gdb there too. Does it have to be a python s=
-cript?
-> >
-> > I would also be open for python hooks to libtracefs as well. =20
->=20
->=20
-> I haven=E2=80=99t used libtracefs before. I chose Python because it=E2=80=
-=99s a
-> natural choice for custom GDB commands. The tracing part doesn=E2=80=99t =
-have
-> to be implemented in Python. I=E2=80=99d be happy to explore Python hooks=
- to
-> libtracefs and submit my command there.
+-- 
+2.53.0
 
-That would be great!
-
->=20
->=20
-> > > +def trace_next(instance):
-> > > +    tracing_on =3D instance / "tracing_on"
-> > > +
-> > > +    try:
-> > > +        tracing_on.write_text("1\n")
-> > > +        gdb.execute("next")
-> > > +    finally:
-> > > +        tracing_on.write_text("0\n")
-> > > +
-> > > +    return (instance / "trace").read_text() =20
-> >
-> > Parsing the trace file is not recommended. We don't want to add an API =
-to
-> > the output of the trace. It does change with updates.
-> >
-> > Also, "trace_pipe" is made for reading and consuming the data as the
-> > "trace" file is an iterator and it's also not reliable while the trace =
-is running.
-> >
-> > Regardless, you really want to read the raw data from one of the:
-> >
-> >   per_cpu/cpuX/trace_pipe_raw
-> >
-> > files. libtracefs helps (using libtraceevent) to parse the raw data. Th=
-is
-> > is the most reliable ABI to the tracing data.
-> >
-> > If it has to be python, we should create a python equivalent to read th=
-is
-> > too. =20
->=20
->=20
-> Thank you for the explanation. I'm going to explore reading the raw
-> events through libtracefs and libtraceevent, using the Python bindings
-> to keep the GDB integration in Python.
-> >
-> >
-> > Interesting project none the less.
->=20
->=20
-> Thank you for your feedback,
-
-Thanks for doing this,
-
--- Steve
 
