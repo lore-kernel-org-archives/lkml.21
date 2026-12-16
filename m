@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390590;
-	b=wiHe9yikBRWrrvVFkfWv86JWEuD3dUxXPMuOAITbUXjAGATX5fYaJT/TI3eDn4lTJWRS
-	 4+lBrVlZxLHMNVafBUL9zXTpZjge0XLe3Rdw7lmgR93xvBvW/W+a9A+e17P+KagTG3bDu
-	 9aTMU0nKJTcpRw60TA5+ihONCYKPagTJG9xWn091yidsitJQ+S+9Zzt59yqRh+3yKsexf
-	 wA756+9ChNEVB3D/A23NLH21caWDovGbxXUKyryAOjKew508fQHihJvYGz6+WMsQvAVtK
-	 KSCzSt+d2HxEca64DA/nuNrhqA1Z80oB/7EZdQ9y8Dy0amqEhlaW2/7F7T6yU71E+nw==
+	t=1797390592;
+	b=KDVC3mF/WYjFOh/PWa9MggKnsiCYLIjk3cLaoVLEhTRBURTZdAqgJDXSjpsP/ofy/ejj
+	 06gkPCdy6ZaDwVfPp3jyhGrWCkaCWXrndkZkabJgunc5sHdhhPgjhko4/i7cQBMQLD3Jv
+	 wJQ3lIOUF+6HNqKHHbR2wSrVZGvDgOFy5/FIl8fpSJ0Vk0Cx8rCMuq1d7WVGpsU8wnYON
+	 C4z8ijFd7AVshe7z8J/4PG39TFijk4eA4Vflrbky0skGIeVqmSGbPQIB4seedTnHVD0/u
+	 RZoH+J47ofMuO5ydCZ0RgYRnYhDsVgEE19TEF0tZx7jRL8Eois0+e3wAxe67IyWb5Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390592;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ngozymuG7237AESzthPonZ0WJABCaKwSzJ8YJKFGlUI=;
-	b=Tizo6oZqVfYmC48gQeXNv9WhO3r1bSDW5qodGtelQ3EPi79cLEOSlFqiAzrVMz6kXWmL
-	 4NqQBm7vdhgqxILu7kkgsFm4X3wAusEqWsWOpPXYDja/zYPC6dbdgFBJNEHw2I2PR7Vpw
-	 inyE/Qfx2k6CF+y4LOPvwDpNqVg/Zi3UIRx9qpHC77B6mt8xjIYNhAiODPhmL4JTKNBVd
-	 F0NP09Lyp+g/p59CEh2/OviMykr3HHWRIY9K13ckbj2P8OfLh99IbI5LMwlohGKe3YuW8
-	 buhQA1xkZ5U/MGReZYG4BIghgZVUcfzS/TCF7+mquBPT+yIGOUh2uRkW4kM/LNPA7YQ==
+	bh=WMOEYWEqMek3iTsxP9arRGlIUlq/MnwOmPwEjXOlMMU=;
+	b=ZXlBbuoOwgDgi87xc2Ye24a859VItuNDouxqyN+tWeommfnsgna3gYvuJZZJlAr+uZk2
+	 yRMuexnKMGuZB2hY0OP6ONngyKcOWply7ANh0nx3rVot3gWBhzO1jODQVW0Z8JW1kEf27
+	 caCz/wxw1JPIva1qQzOpSmB8k2RfP4kg+PdEpuC8Cy4O2Ug4J8nErtNlop5gt84hmbE/S
+	 MTaGxg9q7VUV4YmOw2xgusu55CucDwQwAAnBiTbGpxX07Knff8YOLHsdSd3lL/v6FvOaz
+	 IKBj1rk+LgdvRbbn9wQ7bYKSeYwIf5JoY9qzEyTBZkzIqgVrnONxh57je27w1DIibDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="thIGVzN/";
-	arc=none smtp.remote-ip=115.124.28.194
-Received: from out28-194.mail.aliyun.com (out28-194.mail.aliyun.com [115.124.28.194])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FIj9Hia+;
+	arc=none smtp.remote-ip=115.124.28.49
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E59606A31F;
-	Wed, 16 Dec 2026 03:09:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E59606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0D8606A321;
+	Wed, 16 Dec 2026 03:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F0D8606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=thIGVzN/
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FIj9Hia+
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797390579; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ngozymuG7237AESzthPonZ0WJABCaKwSzJ8YJKFGlUI=;
-	b=thIGVzN/OBMba398jGMKFIx3ik66kP32EkVN9RfGGrjWgDvhC08grnE3xf7nSeeEkwKUO56g8xbbCPVHrOExelWRTzWEyN9mah0wS8zins4YsykpIilhPso47WrYdE8SJ4O4e+RTrMQMage2CFNu1AXZJV/3oWr1t7gw6vOiXQ4=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08188173|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00695041-0.00176912-0.99128;FP=16007655338505421170|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kP-.AQ7_1797390578;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kP-.AQ7_1797390578 cluster:ay29)
+	t=1797390581; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=WMOEYWEqMek3iTsxP9arRGlIUlq/MnwOmPwEjXOlMMU=;
+	b=FIj9Hia+sIux/LAmXxgXKQJzPdXj/2TpqbUqanYUaw9YGZOI1Q+NLFS9BsGvCll2s2cJFD0ggm5S6l7tXC0qoqviv4/8CRxuWVXMgoqdETs9D3ZRjNYjl9tr2Z3IrUl7MmRU0zfJ0ZzO1T7cuF2gLT5DpCsTnM+olOn13ASHyx0=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07697665|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00795561-0.00029129-0.991753;FP=8530621797223264051|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kP0aFmW_1797390580;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kP0aFmW_1797390580 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 11:09:38 +0800
+          Wed, 16 Dec 2026 11:09:40 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>
-Cc: linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] can: kvaser_usb: reject TX acknowledges for idle contexts
-Date: Wed, 16 Dec 2026 11:09:38 +0800
-Message-ID: <20261216030938.283389-1-zhugl3@xiaopeng.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	stable@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: [PATCH] watchdog: aspeed: fit the pretimeout in the interrupt field
+Date: Wed, 16 Dec 2026 11:09:39 +0800
+Message-ID: <20261216030939.283441-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214082231.52693-1-zhugl3@xiaopeng.com>
-References: <20261211090612.1807248-1-zhugl3@xiaopeng.com> <20261214082231.52693-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,63 +67,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 14/12/2026, Sashiko AI review wrote:
->
-> [Severity: Medium]
-> Does moving this block change the order of frames for legitimate
-> acknowledges, not only spurious ones?
+The driver stores the pretimeout of the watchdog in the interrupt field
+of the control register as a number of 1MHz ticks:
 
-Yes, it does. v2 kept a spurious acknowledge from injecting an error
-frame and from recovering the interface from bus-off, but it also
-changed the order in which a genuine acknowledge delivers its error
-frame, its echo and the wake-up of the TX queue. That is a change in
-behaviour for every transmission that is not needed to fix the out of
-bounds read, and it was not called out in the commit message.
+    u32 actual = pretimeout * WDT_RATE_1MHZ;
+    ...
+    wdt->ctrl |= ((actual << s) & m) | WDT_CTRL_WDT_INTR;
 
->
-> Could the idle-context check be done first under tx_contexts_lock, with the
-> one shot and restart handling kept ahead of the echo handling as before?
+The field is narrower than the register: 20 bits on the AST2500 and 22
+bits on the AST2600 and the AST2700. The pretimeout comes from user
+space, and the core only checks that it stays below the timeout of the
+watchdog. The timeout itself may be as large as UINT_MAX / 1000
+seconds, because the driver advertises max_hw_heartbeat_ms.
 
-That is what v3 does. The one shot failure handling on hydra and the
-bus-off restart handling on leaf are back where they were before the
-patch, and the only change is the idle context check under
-tx_contexts_lock, right before the echo slot is read. A spurious
-acknowledge therefore still injects an error frame, counts a TX error
-and recovers the interface from bus-off, which is what every
-acknowledge did before this patch; neither of those two blocks reads
-the echo queue, so the out of bounds read is still closed.
+A pretimeout that does not fit the field is truncated by the shift and
+the mask. On the AST2500 any value of 2 seconds or more programs a
+threshold below 1.05 seconds, while wdd->pretimeout still reports the
+value that was asked for, so the interrupt fires much earlier than the
+user asked for. The bound added by commit 62d7bde5363b ("watchdog:
+aspeed: bound the pretimeout before scaling it") keeps the
+multiplication from wrapping, but max_hw_heartbeat_ms is wider than the
+field: on the AST2500 the clamped value of 4294 seconds is still
+truncated to a threshold of 81 ms.
 
->
-> [Severity: Low]
-> This isn't a bug, but removing the CMD_EXTENDED block leaves two blank
-> lines in a row before the context assignment.
+Reject a pretimeout that the field cannot hold, as the watchdog API
+expects, instead of programming a truncated threshold.
 
-Fixed in v3, the block is back at the top of the function.
+Fixes: 9ec0b7e06835 ("watchdog: aspeed: Enable pre-timeout interrupt")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+---
+ drivers/watchdog/aspeed_wdt.c | 12 ++++++++++--
 
->
-> [Severity: High]
-> This is a pre-existing issue, but can this modulo divide by zero?
+Replaces v2 of "watchdog: aspeed: bound the pretimeout before
+scaling it", which was sent as a follow-up although v1 had been
+applied as commit 62d7bde5363b:
+https://lore.kernel.org/linux-watchdog/20261214084556.59287-1-zhugl3@xiaopeng.com/
 
-It can. Nothing in the probe path rejects a device that reports
-max_outstanding_tx == 0, and both acknowledge handlers would then
-evaluate transid % 0 in URB completion context. That is not introduced
-by this patch; I would prefer to keep this patch to the out of bounds
-read and leave that case for a separate change.
+Compiled in an arm64 allmodconfig build (zero warnings).  The thresholds
+written for a range of pretimeouts were replayed with the expressions of
+the function in a userspace program.  No AST2500 board was available and
+the change was not exercised at runtime.
 
->
-> [Severity: High]
-> This is a pre-existing issue, but this check relies on tx_contexts_lock
-> serializing echo_index and echo_skb[]. Are there writers that bypass that
-> lock while this handler can still run?
-
-Yes, and that is also pre-existing. The reset of the TX contexts in
-kvaser_usb_close() and can_flush_echo_skb() run without
-tx_contexts_lock while the RX URBs of the device are still alive, so a
-late acknowledge could race with them before this patch as well. The
-new check runs under the same lock as the echo handling it protects
-and does not change that. I'd rather leave that for a separate
-discussion as well.
-
-v3 is posted as a new thread.
-
-pw-bot: cr
+diff --git a/drivers/watchdog/aspeed_wdt.c b/drivers/watchdog/aspeed_wdt.c
+index 09cc4ff2bc2e..e5c5633af5c4 100644
+@@ -234,8 +234,16 @@
+ 	u32 s = wdt->cfg->irq_shift;
+ 	u32 m = wdt->cfg->irq_mask;
+ 
+-	if (pretimeout > wdd->max_hw_heartbeat_ms / 1000)
+-		pretimeout = wdd->max_hw_heartbeat_ms / 1000;
++	/*
++	 * The pretimeout is stored in the interrupt field of the control
++	 * register as a number of 1MHz ticks, and the field is narrower
++	 * than the register: 20 bits on the AST2500 and 22 bits on the
++	 * AST2600 and AST2700.  The shift and the mask below truncate
++	 * anything wider, and the interrupt then fires much earlier than
++	 * the user asked for.
++	 */
++	if (pretimeout > ((m >> s) / WDT_RATE_1MHZ))
++		return -EINVAL;
+ 
+ 	actual = pretimeout * WDT_RATE_1MHZ;
+ 	wdd->pretimeout = pretimeout;
