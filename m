@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.8
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797409980;
-	b=DxNFl1gj+ovfd5XjrOf9vgL6skQwiHaaDOYU6CVgNa3rOV4oXxRmFu5pCuC3LtV5lrLM
-	 Tf87KxAUQnuKbHp5BXX1WlrlFQAAqNCtbbwm8q3MjrYxn/fsyVKUE7YYC6Kqf8IClHiEd
-	 n26lgIze6Ndc7aEioNKf7V+tEyKlDvNU7IZBSUY7OsIPOKfixpQvjRbEpXCJuwMHw4CTX
-	 6VWLEUqEB3VPocxZ48zyMhRfm2i5mYIC63SlEvu7u1sRtNvQeVwaZiaTEc3jaB5oneiAA
-	 VQ/O76fi8T5NB+WAhOxqzLHTm7vFv2ZcFDI2dHJ8jewdEmnJcjg6eNR8nG9np8z4JLQ==
+	t=1797409994;
+	b=wFqIqAZIhfXRiYla+6IYusw7YtyU34G0gSj7zJYdt3ocW+CO0NojpdCKxJ39GivlvN1B
+	 V/FSDu95Lk8Wnvj3XTQNfSIfUxpZYHPusI9nf0GHDq/DqOWRbfV40ReFxyFPfj2lZyezZ
+	 FK24lAVsjHx5RNPKly02JX93JaBxEtg/sukCT+ZUpZaRp0ZDYg/WYfut9qYWRth14I6jT
+	 cwf21R/V7RqjRNZpQ797ABdF13RVez6O7WGrYNBDP9U37lPaNlij4mKcadfzTgkNaOrax
+	 Y2vcJ55T8u3Eg31z53+GEMBnrIbbjqRxyw0FeK2AjdyGzYgc8sH9U3jeB/vs7i1b0zA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409980;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WTsdVPKuWxpjFr+dqXsIFLy+rpNqGHLisJWwVax2m3E=;
-	b=OLzemEWOH3ml3eRIMV/Z0vSIu8UJ/tmRzUEY6Ygcc9VusrGXwXa5Ea6rtTezd9/WznvU
-	 nL9UZHmx1+PhXutWGbJdzdBSw8Xbyn8RWjpVuMMN+aqdvIiQvKMcc1qWV5vdL9aHuHzTZ
-	 OpboLgz3GBN+/w2Y1PILcxf5MCk69vfnWzXHIYqSPI5ktdtc/Y4ZHEna1dgLdSBU54T5g
-	 Z77ez2U2r7rAack2M2rQVKTU4wtCo+uToZ1fdJw5C1XthcvML4IbFGXZfLBSt2JnbSjBz
-	 Tf/NkD4GwlJriMwkPrNoT9nVBXpeuQGQQFNc1XWZOyH2zMYy9DMMzJkr5HR9ORkuYHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409994;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=VjlaFKP9K16QF2XRQP0Hac4xXuNNyA/1vL4Srdlm1A0=;
+	b=1zeWfgUdCfX3KyxdqoATtDUi2rE1ciYoCoKaZ32KnXiKCMD3w5L87jNmzlYx1WmR7UyS
+	 oc2IEm6TjSkTYBCW3KWa+Te77pHz/bAe4vLH8kaHg4Sbs4YLo14U692v57wvLOmTovJ5c
+	 dXpDG+zpKpnOlL3a/rwnLShNo8sJTrggNz2aDMbNjDPT9SHmhgZg86aj/TW3HRM6WA7oq
+	 nkLaYo/pjRk4qfCETEroQam8O3oikiviCmle+JkOXmcNwbW2X0lijYKbQAEz6yAHyWpzm
+	 Jh8kkdw6gpdu8NbOLmI8BpjJHl/H8lyEwVKTDde1KsSdWskiuqYugVKbcnq4bXsiW7g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=altera.com;
-	spf=pass smtp.mailfrom=altera.com;
-	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=RHCY+Oms;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.8
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012008.outbound.protection.outlook.com [52.101.53.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=g8eSBDOe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534A3606A31F;
-	Wed, 16 Dec 2026 08:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 534A3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B8E606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10B8E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=RHCY+Oms
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XpTUYyCZ43KvE92Od+jxGoGehYenAm+Le/4zB6pG1xNEoMx1NeF8gDq8IAL6UHGxuSvyMmiNbOb3THbOOy43IyPhQM0oNdLVlaEGo7zLBKK5Dyb83Bjfyv82kzERnI92iYZYCvX9XnuTz2JOB0ay66heNF+qlo0hvJ7QMAThZOYZUS2kKfQjgtqwKyUA1V2aEMuehFhSlqitdnJdZI1DU7m5M0d7i5pBI+xLKhp26GmYBU6xou/h0E0DrHdgnyRUY+oGtzjp0oJzUWSSiWtpbjFx2z7fuuMNYXv1bvt7rZu/hkdF9LD7iS+5V6kh66G9aLHl6O5JgpXIfuYVgv4QLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WTsdVPKuWxpjFr+dqXsIFLy+rpNqGHLisJWwVax2m3E=;
- b=XUtY7Vl4TksnCp8NZJ7+A00/x/CFfBIqdQQsVEns14fzSmO9/cuWXvV1E6houhRrY/6p2qXXW0WxQaQoqKeLuV9GFrPv3Q9zHEDtZf9aTALs13kWiu44Jl2qSUkeNhGbmytBS1A0+PoaVFbFvmQP92O8SUOGeQs1ilKygUY/+sLXcPMi6PFddh2gEOI+HF5c+OWzpmCTVupXog9X5Wvdsicc5OqdBuVzg9sIehEcqrJcQU+6ucDdCsxaA0Tvl8Tk8FICF7Fd7+XZfKQBf1Pt4mfJUt6iZWHnRGFDvtihjqWsZKddKt0rZ9TMx7H5kvVk2WGGQB0dthniDLODfFH2+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
- dkim=pass header.d=altera.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WTsdVPKuWxpjFr+dqXsIFLy+rpNqGHLisJWwVax2m3E=;
- b=RHCY+Omse2yoHynX4lqguqR96M8SjJp/uUWZrZ86Hfwtqnq1wHoYz/pfeWin1S4Tlv7owV96DjmgRhrrILKQUk5DopmBznAtzAB8ElYHWqutWXBRLl6hrfkTuEhBqnz/+gnDRyDlluJFWjvvGn7UMnZm0LxJ9xCMRGuT/lcVIaocrcXC+dbECEMuKHmXz2ouBddkXIGn5zMxv9tkU5/wmk0pVXCEb+aUYwwLE4dsY9P9PhBih7fEliP/MD9Zc0VaUvfVX2fEdggMzrZCkONPzTVKDRQlaSkekfkRB3ydjQwVxRv+ehQmzufgq3XU1bbBKfB0A7ZGI1oeWzIcespa6A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=altera.com;
-Received: from DS3PR03MB097838.namprd03.prod.outlook.com (2603:10b6:8:546::7)
- by CH3PR03MB724106.namprd03.prod.outlook.com (2603:10b6:610:346::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 08:32:57 +0000
-Received: from DS3PR03MB097838.namprd03.prod.outlook.com
- ([fe80::fa39:2c18:c265:1d59]) by DS3PR03MB097838.namprd03.prod.outlook.com
- ([fe80::fa39:2c18:c265:1d59%6]) with mapi id 15.21.0709.009; Wed, 16 Dec 2026
- 08:32:57 +0000
-From: hang.suan.wang@altera.com
-To: Dinh Nguyen <dinguyen@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Sean Rhodes <sean@starlabs.systems>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Steven Price <steven.price@arm.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	linux-doc@vger.kernel.org
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Olivia Mackall <olivia@selenic.com>,
-	linux-crypto@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	muhammad.nazim.amirul.nazle.asmade@altera.com,
-	tze.yee.ng@altera.com,
-	chee.nouk.phoon@altera.com,
-	genevieve.chan@altera.com,
-	adrian.ho.yin.ng@altera.com
-Subject: [PATCH v4 0/2] firmware: socfpga-fcs: add FCS random number ioctl.
-Date: Wed, 16 Dec 2026 00:32:52 -0800
-Message-Id: <20261216083254.417890-1-hang.suan.wang@altera.com>
-X-Mailer: git-send-email 2.19.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MW4PR04CA0329.namprd04.prod.outlook.com
- (2603:10b6:303:82::34) To DS3PR03MB097838.namprd03.prod.outlook.com
- (2603:10b6:8:546::7)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=g8eSBDOe
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5688a6079fso152466b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:33:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797409992; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MAF3u3YH2PZUMC1/Rp5CdlBocwTs9xxMbe6BmPZUzdPuRO1qErUEwSo9t4ZMSv/Skp
+         KTv/ESY/ru+NoBCqfhggGbmAQ5gkrUKlKsd896xktpmNyDrOdF+AdO08sfAC/lTxK96C
+         F6fzgJU0aRNvivMwBWwAqiKVPejw/0RgFufVGbrtqYs2bJDvfPqES5qIpXg6GgIEPjOK
+         XnVyHkXGKwXMkfbpj0Ym/1gf/ikjtc0fIjunPjSRGXSPXZO9dOqt7zwwsL7IYKWbN2SF
+         bfYAp9Hy2Aq+cdekcszpTthvuq52aqlvUwWM+iM63CKRyFj0TMY6f31W93svnvbexu5R
+         q0Vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VjlaFKP9K16QF2XRQP0Hac4xXuNNyA/1vL4Srdlm1A0=;
+        fh=vM4LOLzjqX6UBrnSJJ3JYvQhKXVoQVMw/rN9XH2WWH8=;
+        b=fpmSG2EhNNtXr+3GSZUyzbvBG7RnpDTeZfEXrLGsEu5n39L5Sl1M0sQYEzDDfKCJXp
+         ujYYCHHVEnAL+ePsrCDvi9aPAe7s94kUx2N0HupZ7PyP02/hitWWiprnblTEr7zCrfk1
+         s3n+YGzCQ4R/C8Sxo+q7EmFWlxQ9256a52BxJkWvYanZJ3K2PH6l+OPmEYZbX6M0ZSb2
+         mI3+96OVUuHb+S3IE8gpmwRlYoG1F07roQSSzCmH3TA2PhNRpnvEm8sVDvSsIteRIFCG
+         SWqxAqGZ/ViAXWqhKgP+ehdPvXnbSkLzuMIioV49sOAoS43k/CeYkpJPFsNk/UHEcK4K
+         34Fg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797409992; x=1798014792; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VjlaFKP9K16QF2XRQP0Hac4xXuNNyA/1vL4Srdlm1A0=;
+        b=g8eSBDOe7BSCVLMiMck6x7NWu3mrQxZLCLXlTPXXsqdv4RkHAUnPs0u6UoCiZazk7f
+         8nzfIQuvRaKGEQk6LbyWqANd6bmC+SlvO8GkjS+mBV743iVUBYExmfBPVhx1VqPZnnOS
+         ZrR2EK6cpjU303UAydi54XA4AW1a53dmGRtrhOdB8yfoXHyDkzEpKuWk+9xraWPL2Ngz
+         okobNTv0AxzibHjWZBD8amd50n57Ak7kgGANgwb7ycYn8kT02gfCwhDVymrpeoHP/RFE
+         lRrzN4yVRc3PMxSMBPaNEdIfn8E1TNi4qsiRDCY6oaatdhxlGtzs+fz6KefVRueBawLq
+         Qs4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797409992; x=1798014792;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VjlaFKP9K16QF2XRQP0Hac4xXuNNyA/1vL4Srdlm1A0=;
+        b=Fy3QPLF/1orqlopanUhr0yPnqFwd+OL18by9qiUj9EzUFWsCeGTS/LETvux6QhKhPN
+         bw+MRO8YTPrzHY67JqYiqn28O0j0cGhWmnbjmh7ghbWeZhJBVlo4cZc3Js+z5k8I3AZd
+         dX3GMrD7fK1lXoYAsGhVqF1ajqqix1lxHyRKJu0nTaNTz83YxpdUyNCnDpdqYbxuh4oE
+         DkO8WMIZgQvtnpaix4IldLT33KIXdc86Lo2RABgYgFiYQojFPZSs80Cd10lvohgIHE61
+         I0AA0hbk5Jlp/+6LO/zSs51AuAoLf3t4T/7HBGXLkt+xrxx1ddvV8VT9afovMQ13GboO
+         eZFw==
+X-Forwarded-Encrypted: i=1; AL+hErFOcNJtXb+U+KFpm+UVc7wkd3HlABWSrB8hmWcpAsI747mQPG4ZtwXBtIpFBG48Ksi1eqrBliNSUz75+tY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGEiEn79blB4VqBOXOR3wxkBqISxJIaqhGIdNS2kyUjQ9YxdmT
+	mvuPQvK/r6IBU/6NrF9mey6ppnUsM48ukVyTsOaOlcLObySURl+nvCy6n0qpbHMTI/kB5Udp6tw
+	o+hb3j83fNpx5NFtf1ukXzjCxMSMZcgSyEvieDakVFw==
+X-Gm-Gg: AZFdTZe81ZPqD/WLXHXVeI2P6uzDDuhr9RyZ5VNG7m8elMm3tLauhqrD0f0hHZjg35m
+	VmQbfdo3p32NbNv4Tci0iUHUqpidQ9tKJvP5sX09REl+rwutSA+oFwHA8eF46oiXBuFiMUwzAa+
+	gQJQJL+gHcpvVx7iqMhzLf3C0GG4UD+4NUEVnmaEuOe2B2BolbIKD3n7Y/+3Qg33ExqV3LzeEHA
+	W1ipX7dedVhHKDwtBN7e2aCd/ga+z8ShldLBNnKfvecSfzkCETR/FXEMs2o3BYRHr1KPAlQHsB1
+	7LVVrxj1WVJU2CU2yJpKKTaplIzq0IeOKGch+7EQwEqKaPHfr/4Lg8QnPZA0DOD1SzF3roUDhX0
+	wITlHMMWwGmvDHgIxxfP+lns6yWQWBNiuBZZqxpBuCVQD/aMochd9c8zgIAlp5um0IfmBCsdAdP
+	ffpRBRov04opCWmQ==
+X-Received: by 2002:a17:907:944b:b0:c55:a2bc:f847 with SMTP id
+ a640c23a62f3a-c5674a79d52mr112905366b.0.1797409992279; Wed, 16 Dec 2026
+ 00:33:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,162 +105,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS3PR03MB097838:EE_|CH3PR03MB724106:EE_
-X-MS-Office365-Filtering-Correlation-Id: c0b40e65-4b37-4f59-ff86-08df5b4f2ffd
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|56012099006|11063799006|261009223027099003|6133799003|55112099003|921020|18002099003|260925021311599003|260925021911599003|260925022911599003|261102130727099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	vT4M59OgrtYen496OCyxelCOHyY+5XuDkPJEVeCkEJE8wvS2Xqeq0GAiDuFNe2WD+YHoc6MnUn97oWDDc1+mVLjjjFxi1oahty8ZqxGcmtfut3s210VD/18/c59J07fm0GbzJSicXnr0U8u/A94XFsy6S5ma5lMxHTQsIsTNuYGi0NDTcpmOV1xfRovo1DLj0HhRgTXneoXXJEmHE1AEhqorUuXZmiASf9RNqsAmF/ls4QykTmrwnDQgrV87kkthOnHWcGcgKxNDf36yJOj4Aag3TWqihWafEc4Dl/Jzmm94kEcV06pBUL1Vgki5hoeOntelbajivAENxNXQNvSTyJLlLoOSjbJrzvXyIesBKwmuCgC8K0TY5q1OsYxTVxbFJ51kacQsVpquBjHFaHueawKxWXWtBBq7gh/5HR78TFAXMCicer+Vlr+0n644t3r6JgY2PofX6USWBRtuw8/PzYttadSZT0xnhpD/ZmAP2enhAEua97O6JmeRGkEFX3+Ip3438s0QxcYKfdVQZdl+7wQjgAkr2vVWbciqcChOBaGyqIqlba3iHvgHM1u7pTXpTEjKiWRbIoPRCJfz2T7k9jeqE1ta0dboGf0P8LiujuxcXantVFF8d/lL+tvJf2PiUOBP+705ETLgJ3UBND/R4KlEretiZ+d/5YuxbkzsGNw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS3PR03MB097838.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(6133799003)(55112099003)(921020)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261102130727099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?HHH2KGkS7GZnV5kEdovt6/bW2BGmfoMTOWxZDejqETqrmRr2nOd5Nn4u81EQ?=
- =?us-ascii?Q?ig8BR0PeCBQYE6cgM2ZPdxLF9A1bILzQd5JcKfA9MxhdrwpZNRDEzWsHf66S?=
- =?us-ascii?Q?QpuLaIPTzR5Ns7fRVAaRHZ67TS5+IHj0SgDBekFOh1mdYg3B8vCdLeXJg8TL?=
- =?us-ascii?Q?3oxgM/pWAb9KunNM/CsDT3Bvq0DoRYBpAIyoq8eukbn/TM5g6essgHuMDCH4?=
- =?us-ascii?Q?RtfpOkU+qoUFxdVQxkgs37lODirQH0m87+Echal/zqcZzlJldLCpJiecFXv5?=
- =?us-ascii?Q?4RIg/uPOSdIGYDO6AOFOyq7eJJhcbgLx+fBr6BSyVDEPH1XWXAC7tIXKeHTW?=
- =?us-ascii?Q?KxUxegOtVAm1vRO8MB246tJ9wn7wZzL7Akd8DVBZQprLj6DnFgM28lQcqtD8?=
- =?us-ascii?Q?hrQlKjzSyM983sOr0sOzLwcWleG+GUKAUDEQJHCjQfy3g7Q5UYyv6cXgy9MA?=
- =?us-ascii?Q?EU/8XZl7qVuq7ZPup0N1mAxOVSOa6X9LnlAtDYcck9kdJPO/ujGMeT9Yp/2J?=
- =?us-ascii?Q?DKb4isYNm0fCq4Qv1mE9tAbA5gzdT5PoslFWeXKLLjTH6DQN0BK27LlvCKc6?=
- =?us-ascii?Q?17c8brgsyPs0sFTfSAFTAkBooX3b9H7QG4yAz9p9Zibp3gfGAeJLvRn0IBoY?=
- =?us-ascii?Q?jptIz3lpB7PI1s3o3b7zaGC6NL1P+GdmwUMKxFMXVNINm0gQsccqP2G8Gje1?=
- =?us-ascii?Q?ZNSTmO+2/aXRcsXjfJcSH5HlKcmW7zUclKM6H0iu0IZYTHFIh25jEM7lU5o3?=
- =?us-ascii?Q?jMDc+dYGfB3zqgoaLUjjd/EeUo2nlv1gZCGjh2/L2Iv92HxhP+EZJLR8d6j+?=
- =?us-ascii?Q?Hp2x3JVM/J+6nQJ3Z1BnTerjBNskwHkoJiWw3PiRgisbh0btmlSa0TnwapWn?=
- =?us-ascii?Q?OL48sX/t7QDtgVAcDcawf4JTnG6Hstt5LXDP3gP86jx1fLUaXX0oh/hB8NfI?=
- =?us-ascii?Q?z271Bm/Jv9ljH0tQVO4/a0gKa4nF+2w3hIKL9K0noRO4jd+7PPyst+pyqA+R?=
- =?us-ascii?Q?NJXDa9l/UuMj+Pm+BxyueC2F98FEaaGDMhkzM6oB/Q9YLhsRmwj/RIxA0KxL?=
- =?us-ascii?Q?lIJ+H1F9vxJzytcrhuz1dvSqSvl5RrgnP+7+HrRm64UQwbsZiOqOtGxHUJZa?=
- =?us-ascii?Q?5CoKXGZGv6FSW+MoY4CX6P44QGGQ5l9hZtJz7Z488UfPUoBZkfYxJbMEPvU5?=
- =?us-ascii?Q?NwlGLySXq11rfkI46jJ8WXDCyxM3E2mFZiP+QpKHAbtPK1yn5LIDUM9M8Xho?=
- =?us-ascii?Q?8KT8PDb2Lkhv5CX5AVT5tFIlQQRqWk3gmzuUF9EHeSliKXrT4jsHXUtCGnen?=
- =?us-ascii?Q?/oPDM/uVX6aMuJhVPkrF8wr+tCmD53rrUWImVcLV7AVSBOs6Pp2noq9VoBcU?=
- =?us-ascii?Q?M5mg5D/Aq1hpOF7/5zGI7EsVd3FIGqZKGwI/MzwDOpTpT4VOBd2GpobXZQ5M?=
- =?us-ascii?Q?txHIFYbRBqsQGfDVTDHg5VBIj1Hwccr4FOYgBXI2EER1CkPPv7AbW2eZSfXu?=
- =?us-ascii?Q?e7RGexCJ8f3N6gL8DQws3OJfU4W4bnLGVplsRluqFzkoEOMwAog4Jb/aziky?=
- =?us-ascii?Q?wXGo6VXMXo0tksH9ZBAUXHcXzKWRtVF6f7Ub+0sG/m37DfUbXUYwihU431gr?=
- =?us-ascii?Q?BuB6onJTl603szpTIKC/o/ywvY6aUZhKu9GdmFNTMCFZ9dvxkgFAOHFavpkc?=
- =?us-ascii?Q?XtaGniayuSuVA4muylSI8t83bpNHpm6iEyvNoEZF/Nyh8mwkbuFuAsKQsP7X?=
- =?us-ascii?Q?rzOHc43pS6RdUi8EuMngJuWhR623Z+U=3D?=
-X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c0b40e65-4b37-4f59-ff86-08df5b4f2ffd
-X-MS-Exchange-CrossTenant-AuthSource: DS3PR03MB097838.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 08:32:57.6516
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MHRq2/5AWJhjow3mZwpTvQ3nvT603kj2fTaL7Wbi7Ud7xmeGMw8xBN7zcoCh/94BZ1aDgeGQXlcNubGvjXIIA8zbXVorrhaNvsDIP4Fl5xs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR03MB724106
+References: <6b204aeb.f2bb4143.1bef7e.878e@mx.google.com>
+In-Reply-To: <6b204aeb.f2bb4143.1bef7e.878e@mx.google.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Wed, 16 Dec 2026 12:33:04 +0400
+X-Gm-Features: Aa3M54pQ830Q9mz0MZJQLNbSEk6yfSYmqludUd5nsor4Dyl52w6QssTG_4D5GMQ
+Message-ID: <CAKTNdwHmi=3jKMuZBzWEVKMOvSD=zt_3Lde2OdvgjtSTQ_RdYw@mail.gmail.com>
+Subject: Re: [PATCH] arm64: dts: rockchip: Fix USB Type-A wiring on NanoPi
+ NEO3 Plus
+To: Nikolay Vostrikov <anergo@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Hang Suan Wang <hang.suan.wang@altera.com>
+Hi Nikolay,
 
-In v3 of this series, the RNG was a hw_random driver ("Add FCS Random
-Number Generator (RNG) driver"). Following the v3 review, v4 drops that
-driver and exposes the random number service as an ioctl on
-/dev/socfpga-fcs instead. The SDM RNG works only while a crypto session
-is open, and that session belongs to the file that opened it, which
-does not fit the hw_random subsystem.
+On Mon, Dec 14, 2026 at 7:59=E2=80=AFPM Nikolay Vostrikov <anergo@gmail.com=
+> wrote:
+>
+> The USB1 Type-A connector on the NanoPi NEO3 Plus is wired to OTG0.
+> Its USB 2.0 data lines go to the OTG port of the USB2 PHY used by
+> DWC3. R3922 pulls the ID pin low for host operation.
+>
+> The USB_HOST_5V switch supplies this connector, but its regulator
+> is assigned to the separate host port used by EHCI and OHCI.
+> This ties VBUS to the wrong PHY. Move phy-supply to usb2phy_otg
+> and configure DWC3 as a fixed host without the extcon reference.
+>
+> Fixes: 6782665f70d6 ("arm64: dts: rockchip: Add FriendlyElec NanoPi NEO3 =
+Plus board")
+> Link: https://wiki.friendlyelec.com/wiki/images/a/ae/NanoPi_NEO3_Plus_260=
+1_SCH.pdf#page=3D15
+> Signed-off-by: Nikolay Vostrikov <anergo@gmail.com>
+> ---
+> Hi Heiko and Jonas,
+>
+> I based this change on the Rockchip v7.5-armsoc/dts64 branch.
+> The schematic for PCB 2601 shows the SoC connections on page 7,
+> GPIO4_B5 on page 9 and the connector and power switch on page 15.
+>
+> I tested the Type-A port on a NanoPi NEO3 Plus (RK3528A, PCB 2601)
+> with OpenWrt on Linux 6.18.67 and with Linux v7.4-rc7. Both kernels
+> used the standard USB2 PHY driver. A DN2101 enumerated at 480 Mbit/s
+> and an RTL9201 USB-to-SATA bridge at 5000 Mbit/s. I tested hotplug,
+> SSD reads and a reboot with the SSD attached. I did not test the
+> Type-C data path.
+>
+> For these tests I kept the VO bus active to work around an early
+> boot failure. The separate RFC is titled "pmdomain: rockchip: Keep
+> the RK3528 VO bus active". This DTS change applies independently.
+>
+> I built the DTB on the Rockchip branch and ran dt-validate on it.
+> The only W=3D1 dtc warning concerns /soc in rk3528.dtsi and is
+> present with and without this change.
+>
+> I used OpenAI Codex to help compare the schematic with the DTS,
+> draft the change and commit message, and check the UART logs.
+>
+> Thanks,
+> Nikolay
+>
+>  arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts b/a=
+rch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+> index 26f7aa4fe1ae..24bd7ce98760 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+> @@ -78,7 +78,7 @@
+>  };
+>
+>  &usb_host0_xhci {
+> -       extcon =3D <&usb2phy>;
+> +       dr_mode =3D "host";
+>         status =3D "okay";
+>  };
+>
+> @@ -87,10 +87,10 @@
+>  };
+>
+>  &usb2phy_host {
+> -       phy-supply =3D <&usb_host_5v>;
+>         status =3D "okay";
+>  };
+>
+>  &usb2phy_otg {
+> +       phy-supply =3D <&usb_host_5v>;
 
-The SDM is the hardware security controller in Altera SoCFPGA devices. Host
-software reaches it through the existing stratix10-svc mailbox, which uses
-Arm Trusted Firmware SIP SMC calls.
+Why phy-supply though? If this regulator only feeds the connector's
+VBUS, you can use a connector node with compatible =3D "usb-a-connector"
+and vbus-supply =3D <&usb_host_5v>. It doesn't really power the PHY,
+does it?
 
-The Agilex FPGA series generator is an SP 800-90A compliant DRNG hardware
-block in the SDM, in particular, Agilex 7 is SP 800-90A compliant DRBG
-generation flow and is seeded with the TRNG hardware block.
-
-FCS_IOC_RANDOM runs on that session, next to FCS_IOC_SDOS. The same file
-must have opened it with FCS_IOC_OPEN_SESSION: the call fails with
-ENOTCONN if no session is open and EPERM if another file owns it. The
-open and close session ioctls were added in the previous series:
-https://lore.kernel.org/all/179492434088.3111216.6016447945055810112.b4-ty@kernel.org/
-
-The ATF accepts only a non-zero, 4-byte-aligned length, from 4 bytes up
-to 4080 bytes per request. The SDM writes a 12-byte header in front of
-the random data, inside that length. The kernel checks it and returns
-only the bytes after it.
-
-The series is organized as follows:
-Patch 1 (prerequisite) extends the stratix10-svc service layer with the
-FCS command codes and matching SIP SMC function IDs.
-
-Patch 2 adds FCS_IOC_RANDOM on /dev/socfpga-fcs. The FCS core learns the
-new command and passes it to the SDM.
-
-Testing:
-Built for arm64 (defconfig + CONFIG_ALTERA_SOCFPGA_FCS=m).
-Tested on an Agilex 5 SoC FPGA board
-root@testsocfpga# ./fcs_client -R dbg.bin -j 64 && hexdump -C dbg.bin
-00000000  b3 dd 35 1a cb 62 9e af  7c 18 66 a8 51 fc f0 15  |..5..b..|.f
-00000010  92 79 c5 04 81 3b a4 b3  8f 9f 62 26 e8 9c 71 fc  |.y...;....b
-00000020  09 e1 41 e1 7f 72 b1 bb  08 db f2 0c cf cc 92 d0  |..A..r.....
-00000030  ca 3a 86 b6 a9 5a 5a 41  f4 c9 ff 40 24 ab a0 00  |.:...ZZA...
-00000040
-
----
-Changes in v4:
-- Drop the hw_random driver. The Agilex 5 SDM serves random numbers
-  only inside a crypto session, which does not fit hwrng:
-  https://lore.kernel.org/all/b15fe1d0-5666-4d93-85b8-63f6ebe90421@altera.com/
-  The design for single command that call open, enquiry for random number
-  and close session is also not approachable due to the session will destroy
-  other crypto keys in the session.
-- Expose the RNG as FCS_IOC_RANDOM on /dev/socfpga-fcs, next to
-  FCS_IOC_SDOS. The caller must own the session, so the NULL-owner
-  exception in the FCS core and the symbol exports are gone and the
-  session ownership rule from the previous series is unchanged.
-- RNG code lives in drivers/firmware/socfpga-fcs-rng.c. It built into
-  the existing FCS module, so there is no new Kconfig option or
-  MAINTAINERS entry.
-- Document FCS_IOC_RANDOM in socfpga-fcs.rst and reorganize the page
-  by operation, with one userspace example per ioctl.
-- Drop the unused synchronous macro INTEL_SIP_SMC_FCS_RANDOM_NUMBER_EXT
-  in stratix10-smc.h. This driver sends
-  INTEL_SIP_SMC_ASYNC_FCS_RANDOM_NUMBER_EXT.
-
-Changes in v3:
-- Patch 1: add the missing kernel-doc description for
-  COMMAND_FCS_RANDOM_NUMBER_GEN_EXT in enum stratix10_svc_command_code,
-  reported by Sashiko:
-  https://lore.kernel.org/all/sashiko-outbox-236995@kernel.org/
-- Patch 1: no change for the Sashiko note about the unchecked
-  svc_va_to_pa() return in stratix10_svc_async_send(); see my reply
-  on the v2 thread.
-
-Changes in v2:
-- Rebase directly onto
-  git://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git
-  branch socfpga_firmware_for_v7.5 and include the base-commit trailer.
-
----
-Hang Suan Wang (2):
-  firmware: stratix10-svc: add FCS random-number command for Agilex 5
-  firmware: socfpga-fcs: add FCS_IOC_RANDOM ioctl
-
- Documentation/misc-devices/socfpga-fcs.rst    | 251 ++++++++++++------
- drivers/firmware/Makefile                     |   2 +-
- drivers/firmware/socfpga-fcs-core.c           |  24 +-
- drivers/firmware/socfpga-fcs-rng.c            | 118 ++++++++
- drivers/firmware/socfpga-fcs.c                |   2 +
- drivers/firmware/stratix10-svc.c              |   8 +
- include/linux/firmware/intel/socfpga-fcs.h    |  18 +-
- include/linux/firmware/intel/stratix10-smc.h  |  24 ++
- .../firmware/intel/stratix10-svc-client.h     |   4 +
- include/uapi/misc/socfpga-fcs-crypto.h        |  47 +++-
- 10 files changed, 403 insertions(+), 95 deletions(-)
- create mode 100644 drivers/firmware/socfpga-fcs-rng.c
-
-
-base-commit: aa5611f356a3615f6828737043ad91106aa7529f
--- 
-2.47.3
-
+Best regards,
+Alexey
