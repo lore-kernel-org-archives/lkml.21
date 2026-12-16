@@ -1,72 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444945;
-	b=qHIyk+VuY0q1NrA7aKE4DO0oZFKrlEYMa3CnVukkaI4FjImsaB+mvL3hHPeNLPzhtYpm
-	 3UbFSjqVJFsqGXCTkdtBz05JDcPnBlUoKR0uUpmnS//9pJV+ZDgTYEDQEObGO4vC+SQRT
-	 jKxQjnpl2PSpAjl7dEVnVbOGy5eG82TwR353sh25nkDQ3sKHxC/8LSRh6O70ri8W2UiaK
-	 28lipWe9tK8qzxclLRFZ23VozSYiKZ+e66xbUgWF6qryh1zOwvuGjn1n2mZnwvEmTNcwF
-	 Yqd4o0zY9NEEn7fPjd2xo+LlRhoUHJzb1t1ezv9Ro+FPGITZm1oyer1UdPwemuyNWdA==
+	t=1797444970;
+	b=iJs9y+AER0LvM/98v1HeuewD4t0f2zeCNqWje1mb5q2BqmuqjdyRTfXAvZ8k7Uk5ILT8
+	 wvsgtXeNUbLzETQwL14t3x8SEH/9+99IYD4cxufwqUBHA8dd9qz80hqDkM1QXts0Vi8OI
+	 HfjUJ2Re8Ezyha1osUMruJuC2he1F7wo+AA2pLi5LDRMTeEg39Nl+X3KvYW3n84m+x36E
+	 R3eyXjjhKFiRvt+edvNbUUPOb78aHLQjSWP9I/6yJeqQBhqJSOsvP6dYxDkIO4WnEyCdq
+	 kXymdMBIfvbhU3GbCl2S8tM5CwU//Cosc+55gZQofQ9JYjR1TJ1wyBGQkNd2oPGSRTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444945;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oupT8XOTt8orP9b1rOQciCVCZ4iBTDlwmZIWGy4Ngs4=;
-	b=1nwLIvUF3UrQSXKlcVuGxS8BfcUOxyXL1/HZg4u6La/FgjL1uHvH5GJPpfZmQmDbLRcE
-	 /iQFLLSxa4aWm+9lhcZpmCjXohIlYMFgy6sD0HFCMaQesaVqPYDammvt4/a3d4gPMQqfl
-	 W+tnsA32zv0bIPVbjHYAWH/0bqoQlLB4uN+ZNcg3WYQOIZ+U8aFkuLYykJY4Re4jZbJZ7
-	 LwtMBzSQ0218hUrjHLb2e9BsWUCgo+oY4RfJvyi2jyKQYQ5SIowubtJAAn4zbWxTefW2p
-	 WquXzvyraIxSgasckKnhr19rzzsOpk1BY+TJ2y4c6dEpQPmQ7Bbfn6rhqCgcsMwchkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444970;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=aplq8MCAxRhe9ZUuUc6fZawZrVZoxhvHTF5Dl60wX5U=;
+	b=NiqV3eigNUR7MBUXAoBSSSKK6fhMq1A8Lkn6HZDxymFURMzoDNHTNi9bd3OBCnXEC9ie
+	 hQnSmK/RmEsY3jDhFUvDQsECFoJwHH3ESUy2pgLPkyb8ExEjqNH9la5tBD8t+3nb8+kly
+	 oMHQ62LWnFCOuuxvoYKmWYXSw5biHaddHkHUhmdLSpUWmhSJofqbYJ6RcpyCcoxWr/yHR
+	 yLluof+PPUrg2OBmBsv8s6kw10PTLQhpfDFEiWu+6DfsrZDD9Y8VJYp3/tmMbJWF/ZTCI
+	 umMcZQ28V4PsLkxnyPOiJdK3l3cWh2WN0k/bm5pu98kaYpbkYUmI9UypGVChHaNaGBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV5UawPh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0cGpmIF;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F0B606A32E;
-	Wed, 16 Dec 2026 18:15:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2471606A339;
+	Wed, 16 Dec 2026 18:16:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2471606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV5UawPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72BF51F01562;
-	Wed, 16 Dec 2026 18:15:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444945;
-	bh=oupT8XOTt8orP9b1rOQciCVCZ4iBTDlwmZIWGy4Ngs4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EV5UawPhj4buPcJWQucHLgAGYEwLvC8yoJ6CcI7ixuWrDbNZ6mUv7f1JQhv6ABUr6
-	 fdfLaIeU18NMNu8M7wR0+wiMhTPfJvHyXIm7u6o1X4ZUAWn8DK83KcMQ3aqoDVFDt6
-	 P2BiLIjI4tuzI5TAticqXY+io2reqUckvqrmmuMpJ1qikCrBgIQ2tIl9RfQoWCIVW2
-	 HXxW3x7OxGweC6ZHtNQzJSlxHJUU0mHiOLg96PflDMiYhzBkD2pkQaxqiCdLqIbkls
-	 BqOlooh/pNobYyke7lRTuG02Jq9zXa6Da2e43Okgqibcph588dbfitZhSxx1YNUAtj
-	 jI9fFLk5NccRg==
-Date: Wed, 16 Dec 2026 18:15:37 +0000
-From: Conor Dooley <conor@kernel.org>
-To: gaohan@iscas.ac.cn
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org,
-	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>,
-	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH 02/12] dt-bindings: timer: snps,dw-apb-timer: Add the
- Sophgo SG2042 timer
-Message-ID: <20261216-thong-gentleman-7dc887c3b4d8@spud>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-2-f0466c2bda53@iscas.ac.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0cGpmIF
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jqMYK6RMDzKqW7;
+	Wed, 16 Dec 2026 19:16:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797444966;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aplq8MCAxRhe9ZUuUc6fZawZrVZoxhvHTF5Dl60wX5U=;
+	b=Z0cGpmIFL7u0XevLdiFhrhU2c1PFsENgxdN3FaQbwX/85JdKwjBWVZiOO+ZMPLPvGL+cw4
+	/YXjfFp5L3dbjhEeGiovc7ql8Pw6NYrXM+tuwFq3Re/EnNoq32or3HaQueAGUWkeWbs4wv
+	ObeGh2CGkh/83wTdlUJxHacCqPcjrnXEze9PQDEyvrXSsljfvCI9Qwgp/yVgGLL47ckg9Y
+	dT/pjkAqP62F+i+cdEC4VvPUkP97QI1K5n7LEfbfX7JgS3HLVkpqsHafi1tYSVTumTC7mM
+	dBSEAAoQJeuawz/bCJC32rq8rY8Lo1Hu8pz+Czn4JxDn2gtDoQd8nBKWPtACnw==
+Date: Wed, 16 Dec 2026 19:15:59 +0100
+From: Lukas Beckmann <lbckmnn@mailbox.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	x86@kernel.org
+Subject: Re: [PATCH] lib/crc: x86: Yield kernel-mode FPU section occasionally
+Message-ID: <ayLVXy4yWkw3-I8y@lukas-arch>
+References: <20261215064944.567323-1-ebiggers@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,27 +68,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="lKrdwkU17EpWU+re"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216-sg2042-pisces-v1-2-f0466c2bda53@iscas.ac.cn>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215064944.567323-1-ebiggers@kernel.org>
+X-MBO-RS-ID: 6975c1e088e26102101
+X-MBO-RS-META: gsqhupagp55qksdk86pi8a8u8pm1mf9i
 
---lKrdwkU17EpWU+re
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Mon, Dec 14, 2026 at 10:49:44PM -0800, Eric Biggers wrote:
+> Since x86 kernel-mode FPU sections are non-preemptible (and also disable
+> softirqs), limit kernel-mode FPU sections in the CRC library to 32 KiB.
+> 
+> The choice of 32 KiB stays under 20 μs (the target requested at
+> https://lore.kernel.org/r/ax-nJgz1ks7sE82U@lukas-arch/) as long as
+> throughput is at least ~1.6 GB/s, which for CRCs is quite conservative.
+> 
+> Modern x86 CPUs achieve at least ~4 bytes per cycle, now reaching up to
+> ~15 bytes per cycle with 512-bit VPCLMULQDQ.  Based on published
+> instruction timings, the worst cases are old CPUs such as Intel
+> Silvermont, Westmere, Sandy Bridge, and Ivy Bridge, and AMD Bulldozer,
+> Piledriver, and Steamroller, which are limited to roughly 0.8-1.1 bytes
+> per cycle for PCLMULQDQ-based CRCs.  Even on those CPUs at low clock
+> speeds, 32 KiB should stay near or only modestly above the 20 μs target.
+> 
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Hey Eric, 
 
---lKrdwkU17EpWU+re
-Content-Type: application/pgp-signature; name=signature.asc
+Just fyi, I ran the CRC tests and benchmarks similar to how I did for
+the SHA2 patches on the Atom x7425E (running at 2 GHz).
+There seems to be a bit more run-to-run noise.
 
------BEGIN PGP SIGNATURE-----
+Median of 9 runs, in MB/s
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLVRgAKCRB4tDGHoIJi
-0uK6AQDwiG0arRxVmmg/cUW9nFwoyCjPj9ACp3qT/nAoMSPjlQEAvdjFgvb7fsVB
-dIa9HZCLJV/clnAnFd2a3FaJ2oxpgw0=
-=DppY
------END PGP SIGNATURE-----
+len = 256
+              before   after  change
+crc32_le        8687    8508   -2.1%
+crc32c          5320    5320   +0.0%
+crc_t10dif      8075    7873   -2.5%
+crc64_be        8171    7949   -2.7%
+crc64_nvme      8894    8730   -1.8%
 
---lKrdwkU17EpWU+re--
+len = 4096
+              before   after  change
+crc32_le       15483   15447   -0.2%
+crc32c         14640   14559   -0.6%
+crc_t10dif     15182   15139   -0.3%
+crc64_be       15084   15181   +0.6%
+crc64_nvme     15461   15448   -0.1%
+
+
+len = 1048576
+              before   after  change
+crc32_le       15901   15750   -0.9%
+crc32c         14467   14221   -1.7%
+crc_t10dif     15860   15681   -1.1%
+crc64_be       15801   15656   -0.9%
+crc64_nvme     15877   15746   -0.8%
+
+FPU sections are all well under the 20 µs target.
+
+Tested-by: Lukas Beckmann <lbckmnn@mailbox.org>
+Reviewed-by: Lukas Beckmann <lbckmnn@mailbox.org>
+
+if you want them :)
+
+Thanks 
+Lukas
+
