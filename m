@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381319;
-	b=vHBIoMIp70BB83EjP6zhIoPH3CspgKjdlFD19qf0aG15hWJyP3wir88mQjl6nalTTojJ
-	 5bgAS++qYpKz61xI0VJxZTbuGLbWtO4oWY9cIHpvLY9hf4KZaMSKv+FYtEWf8KaVKwnSc
-	 f+qHI0kdR1qLzDNyIGXu6P7mEmC4WZwGfVWDdHnF1ixtnqgbdncxnNGzL3gFxBYL9uqYy
-	 +HDiS6tU6FqtlT8cjZVJ1wzhD5n2e2V+zOxLv/h5uMVFpO0PtPjQ9Rs7npq3nMuStFQ21
-	 AKNR/nKvoEyUvNolBP8oOyxUrdef28RLl5HlqA5/vzpde9eOHMITHfOWt2Iev0eDjGw==
+	t=1797381329;
+	b=RDE2olShTDuym0i4YfyzYO5KAe0vVhU6whSvn1UeNmTXvQIkqnGgkUrswUOaz17C40W8
+	 a/8KMfJML/XeqaPnsv+4NN2WS6XeugzzdtQSylS3OCQf3O7dcJO8WcscORpPo1eq2/wBT
+	 8Tb0x6ciPRCeeGVkKxBWb+9Uzpq5NitTxRHPwGeFwDMb8bZo2TuhICkJVkkEWHQHVbPh9
+	 GxOb68MLQuiHLCSg6LaH81HrVvPCWKyupXG/e3URkMkScYUvQeMFemswyGWNPUEusLwOP
+	 16PVv3O4GmbqQXnDbDT5lxKJ+Y3uDonOPy2fS+LCz2Bz3fOV5p4Tn+yEuxEyVt59Ezg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381319;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=57gB3Js/Byh3ZLM4UEYi/W4ELLwN1cVYOJc5BR/LRpo=;
-	b=Y+MHKVgw4n7qvzQM69FclBueS+EwFxRdcXLdidb4R4+ANu0mXpfy0t50+6PY4nlsmhnx
-	 TQe2zTGhjDT74I7fCu8EJFJTcetFVtTuXUL9n2JWmOUOQ8eHrMc/nLKudA8eeyMmE6pQa
-	 f8OSV7dpVZoM7RJnYNXVgSYOX4ATunCBtTKcPl6u4hCK92jcNfWkxEinX498HpIiB5Po5
-	 URuXRW4NWPJWdFJYFq5/1B+bRFhonAXrD+Y/LO//GUlVuAgekpEGIEBEwD0FJ24tZPuoB
-	 D+TG79LNNjfx1OJKOEQDWTfzpvbHQTiHN+Eg7Hy9UrO49fk7/keNjv+GT6DV3hzmUaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381329;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=WHecXn9QM1WggUwlCiKpXF2z90QlwDIBC64WpC2xd7o=;
+	b=BNJCvIjt6Nsx+WsURdvSq7724jlgzeeWgdZGDSWFVJbfCh7zKfjoHs/Z9tVSAD/p+aji
+	 PubWDz9ZuNuQVZr3zTJQOyKtZNbuFuIVfuZAkjEuA2Rsbm3CQfIdwbt0AM7T8qsMFTSuf
+	 zk6eVcjjftlsFAC5T1Ox+w2HzGhr3GYPEPgMmHspSrtyqMSipsd5DdJGxUXMDLBol7l47
+	 0LnQ+sx/9LcloN1G6I7k2uT3ylyrClWLgVMeGwu5M2DMviFNh2L2ZFv//+FeMynVeHNPP
+	 y0IL7M3GKCUxejoWFDLhqzXja+xUabT8j+4JnIfYchx+ip5NPkCRFiKzLOrY1329rxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7mF2uo0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpX8RboJ;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F43606A31D;
-	Wed, 16 Dec 2026 00:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6831606A31D;
+	Wed, 16 Dec 2026 00:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6831606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7mF2uo0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9372B1F00936;
-	Wed, 16 Dec 2026 00:35:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381318;
-	bh=57gB3Js/Byh3ZLM4UEYi/W4ELLwN1cVYOJc5BR/LRpo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=j7mF2uo0mLa6Gq8lKgdRAmY6J3DgN7tmNyw4vZXXoqKA2cV8HatbyQ25h7X6fsyw2
-	 BAi+chpQE3rM9fRyuhSzWXWgqe6zR11sqmzslXdvXko6cvVNkt+c7nlUMs4Vbh33ae
-	 NyMmIOjtOyDyqTqJhQiOzHndtny6dvg7/kwyMSmag+ITxcqeZ1a+M3tMMBU/UvOjkW
-	 HZx2tptHm1KTf3nLazpIQ+cfWfktNTFeUuWwThHS/C4BU2At4FAtR9bfJfeH4Q8HhO
-	 vt35908T9YcozghTzYS/BnyI76KmtEFMiF4WdJBX/bsTWSVXNM9WS8nI6c57dS+Fi0
-	 Q3mvpPhtPqhMQ==
-Date: Tue, 15 Dec 2026 18:35:17 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Arnd Bergmann <arnd@arndb.de>, Imre Kaloz <kaloz@kernel.org>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>
-Subject: Re: [PATCH v1] ARM: orion5x: convert to
- pci_assign_unassigned_bus_resources()
-Message-ID: <20261216003517.GA2634852@bhelgaas>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpX8RboJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797381329; x=1828917329;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=WHecXn9QM1WggUwlCiKpXF2z90QlwDIBC64WpC2xd7o=;
+  b=PpX8RboJXFQ2g2ydYcOcDyAm94qWh9ASQC/P/zClIYp5CCopT6SF8iAk
+   ai9CkfOqgUuxX/DL1XglTPCs9nRVYxF+nW1WSBnMsRELBgSHgEp8qH4km
+   OW1MBYjM5x4D2X5gmrhjaWO+Qm0e2yplTHfNq1gFltPnyoguVwKrmIqJx
+   EfZNcGU+Z0yqAUFDLvwG020DinS8wkxlrgX804ZeaHDfcyHK96zD6Bx+W
+   xUnW+vI2Zjhmiw0prDDQtL/eY+M0opNtbqtJ7TATdYzOTKETPmy18yyUX
+   l0XRdTZvHV18Ro2MSja+70o6B/i5v1RUTyEHgLHW6ID7tq8oOkU7/NfEP
+   w==;
+X-CSE-ConnectionGUID: vYTZcSuXRjmG0NdoAtOw2A==
+X-CSE-MsgGUID: ZODNIPRhSn6+Y6ncu2uZJQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6372781"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6372781"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:35:29 -0800
+X-CSE-ConnectionGUID: 3Lhh7woQTb6BYoAkFxwnww==
+X-CSE-MsgGUID: SZIfNDiqRzCgvmxqs+nmrg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17125867"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:35:26 -0800
+Date: Wed, 16 Dec 2026 02:35:24 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/5] platform/x86: huawei-wmi: Add keyboard backlight
+ support for MateBook 16s
+Message-ID: <ayHczPljwCTkABL4@ashevche-desk.local>
+References: <20261215232341.2420890-1-christophm30@gmail.com>
+ <20261215232341.2420890-3-christophm30@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,54 +85,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261212162121.2244507-1-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215232341.2420890-3-christophm30@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 12, 2026 at 11:21:21AM -0500, Sasha Levin wrote:
-> On Fri, Dec 11, 2026 at 06:32:27PM -0600, Bjorn Helgaas wrote:
-> > @@ -1013,7 +1013,7 @@ void pci_common_init(struct hw_pci *hw)
-> >  			struct pci_bus *child;
-> >
-> >  			pci_bus_size_bridges(bus);
-> > -			pci_bus_assign_resources(bus);
-> > +			pci_assign_unassigned_bus_resources(bus);
+On Wed, Dec 16, 2026 at 12:23:38AM +0100, Christoph Müllner wrote:
+> The keyboard backlight of the Huawei MateBook 16s (CREF-XX) has three
+> levels, which the EC cycles through when Fn+F3 is pressed. There is no
+> LED device for it so far, and the key ends up as an unknown scancode in
+> atkbd.
 > 
-> This is pci_common_init_dev() from bios32.c. 316c5d0daac1 ("ARM: orion5x: fold
-> plat-orion/pcie.c and hw_pci into pci.c") moved it to orion5x, and c72fca32f8d1
-> ("PCI: Add pci_bus_size_and_assign_resources()") had already converted it in
-> bios32.c:
+> Add an LED class device on top of the WMI commands 0x0602 (get level) and
+> 0x0702 (set level). The EC uses the values 0, 2 and 4 for setting the
+> level, but the level is returned in percent.
 > 
-> -			pci_bus_size_bridges(bus);
-> -			pci_bus_assign_resources(bus);
-> +			pci_bus_size_and_assign_resources(bus);
+> The EC doesn't send a WMI event when the level changes, so use an i8042
+> filter for the scancodes of Fn+F3 and report the new level with
+> led_classdev_notify_brightness_hw_changed(). This also gets rid of the
+> atkbd warnings about the unknown key.
 > 
-> The function is gone from bios32.c after the move, so the merge drops that hunk
-> and orion5x needs the same change. With pci_bus_size_bridges() left in, the
-> buses below get sized there and then once more in
-> pci_assign_unassigned_bus_resources().
-> 
-> It's the fixup I sent Mark on Tuesday, and next-20261210 had it:
-> 
-> https://lore.kernel.org/all/20261208182013.3354589-1-sashal@kernel.org/
-> 
-> The xtalk-bridge one is here, it isn't in mips-next yet:
-> 
-> https://lore.kernel.org/all/20261208182024.3355014-1-sashal@kernel.org/
+> Limit this to the tested model.
 
-pci_assign_unassigned_bus_resources() is a drop-in replacement for
-pci_bus_assign_resources() after the preceding patches queued on
-pci/resource, but I'm not 100% sure that's true *without* those
-patches.
+...
 
-So I'm a little queasy about advising Linus to make that change in
-other merge requests if they happen before the PCI merge request.
+> +	depends on SERIO_I8042 || SERIO_I8042=n
 
-I think the safest path would be for me to drop this patch:
+	depends on SERIO_I8042 if SERIO_I8042
 
-  2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()")
+...
 
-from the PCI tree and fix the remaining users in the next cycle.
-Any objections to that?
+>  	help
+>  	  This driver provides support for Huawei WMI hotkeys, battery charge
+> -	  control, fn-lock, mic-mute LED, and other extra features.
+> +	  control, fn-lock, mic-mute LED, keyboard backlight, and other extra
+> +	  features.
 
-Bjorn
+To make it scalable you can move to one item per line as a list
+
+	  This driver provides support for the following and other extra
+	  features:
+	  - Huawei WMI hotkeys
+	  - battery charge control
+	  - fn-lock
+	  - keyboard backlight
+	  - mic-mute LED
+
+>  	  To compile this driver as a module, choose M here: the module
+>  	  will be called huawei-wmi.
+
+...
+
+> +#include <linux/workqueue.h>
+
++ blank line, while at it.
+
+>  #include <acpi/battery.h>
+
+...
+
+> +static enum led_brightness huawei_wmi_kbd_backlight_get(struct led_classdev *led_cdev)
+> +{
+> +	u8 ret[0x100] = { 0 };
+
+'0' is not needed.
+
+> +	int err;
+> +
+> +	err = huawei_wmi_cmd(KBD_BACKLIGHT_GET, ret, sizeof(ret));
+> +	if (err)
+> +		return err;
+> +
+> +	/* The level is returned in percent: 0, 50 or 100 */
+> +	return min(ret[2] / 50, KBD_BACKLIGHT_MAX);
+> +}
+
+...
+
+> +static bool huawei_wmi_i8042_filter(unsigned char data, unsigned char str,
+> +				    struct serio *port, void *context)
+> +{
+> +	struct huawei_wmi *huawei = context;
+
+> +	static bool extended;
+
+I was almost about to comment the below conditional, but now I see it's static.
+For better maintenance move it outside of the function and name in the global
+namespace like huawei_wmi_i8042_extended.
+
+> +
+> +	if (str & I8042_STR_AUXDATA)
+> +		return false;
+> +
+> +	if (data == 0xe0) {
+> +		extended = true;
+> +		return true;
+> +	}
+
+> +	if (!extended)
+> +		return false;
+> +
+> +	extended = false;
+> +
+> +	switch (data) {
+> +	case KBD_BACKLIGHT_KEYDOWN:
+> +		return true;
+> +	case KBD_BACKLIGHT_KEYUP:
+> +		schedule_work(&huawei->kbd_hotkey_work);
+> +		return true;
+> +	default:
+> +		/* Pass on the filtered 0xe0 before the current byte */
+> +		serio_interrupt(port, 0xe0, 0);
+> +		return false;
+> +	}
+> +}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
