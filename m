@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416621;
-	b=D31ECUOPZtxVlbF8Xp4R8OpmxOqSjxcywUd9c5raM45ZTmZ8aJLzvoOspP3sp1HncGem
-	 W52b7xXmD60xOpJiHHtkSwufDes4ZFgD93ivLkVeG6sapRN/p/g49D8aTnCOeGLcrvo76
-	 CjPiXdE21K6SxEF7W4hJHYb5HilHyd+A7hp7LSHmO8NEeeRQNjV+HeZXzb9QqKgdbrtwq
-	 ywDYYsEUo0Ue8xix1YuDYirr9qOPvlwB8ZthrGVEcPRrc8UgJ8l6W51gx9pxiWZKGnkp+
-	 cdu4feggsvcSmT6P2gQMe6UENbmuXImdwOwJzjmEiBGcZ6PpRrbZaGMp/sld21YszdA==
+	t=1797416627;
+	b=XQOruK3KkFO9IzFdcQ6QG+FWgvokGDb+yb3ipuUDisHn6qYqWd/aHiAP0ymYHxM3GYkg
+	 jUOnCO2ZBVwO5+kizf2ARJ+dLIcoF3z26BJMX2cI+P678EsA9V+KB2bp0ZEQVKk18jNln
+	 wAjJ4sJxizLTsZjTbKDR8fwohl+nbt/482x5kr22Lp+/KabqX9z13vg8xN+uyDzqnAC5x
+	 3Sbl+JIoXxCD8J/s4b2/2IqQdUocA7dPCx99iRDbH6YjpjDRAAYf5zLUptIR0FHgB0hok
+	 MHRQwdirMyt16cLqhMEiYaVQC0Sfbuas+BTkc3XhPkoyJcWBTihLe8FHmv+Z/OLm+Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416627;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=mQweqIPq5xQNVuWbgGrP806nitFQRUWRtsSZsxaGcQg=;
-	b=uRg3GBcOOwtXtkFZlTTKCC1+0ZyIzUqfIUTvhHKojC8OMrWR5hz9LGhgeqpIu9c3Tw2s
-	 jnlo+ucUa9SQoZL4TIjWhwfauWrKWAyigwzotknE3xHFmhJ0Q4/b3rxxIjdqjt5C4v1lx
-	 cHU1bD0SIMSiC4uSGTt8POO296hjjXpOoPjd8D+uEN5jmR95fyKo7Pfv57FgAqqKOuxIq
-	 4t0WeYYhxyjISuw6lMIfFqNcn9KxRx1zsLC40bJNe2A+sJ1E+oo8kkymi7/mFSRA/LhW0
-	 1s44J9WwPGbVI4rXMIQEiPIBzBUxkBrrmdpi7STseQWebKi9AVcuC1kSaMYiPMM3HEQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=FLN2gQy9QwESYKgQAni5M6pjnNzV5OyvZHS/WfoeraM=;
+	b=Hot6lZcCwZE/lKvWFXee8TBIpJEez8PmTZ0C1boKhYcSLqzMXNGp1sjU1X95IWBNU1f8
+	 8AKEBSFAciFpWX+LASbjmn6Niy4EczASWDtd6TdLnwCZ+GtbMy0IfdWGh6FQq5yGzF/So
+	 3rPK8XrbUzh+YFeMsCrypGVTkgqAkis7zQ4ulkGRlPDuEd2JFXB+Gvb/1LBPndUedX1iU
+	 FQtQrxddDDsC8aM3E55bXkojVfu//CAbeh3yb50Mpjv6i0CHxvP47AQdsd/2lOc0pXsMP
+	 2qCmEIizFkWYraLkrWPVKi3do7YAF727cvxzBZ/F2E7YNP8ayXWLKbDstv5Nc+bdJxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--stani.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h13Sta2D;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ur4bj0B2;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26657606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26657606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C42460A3833
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C42460A3833
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--stani.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h13Sta2D
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-949b0d322fbso270296085a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:23:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ur4bj0B2
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-934963b2bc0so403869685a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:23:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797416619; x=1798021419; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mQweqIPq5xQNVuWbgGrP806nitFQRUWRtsSZsxaGcQg=;
-        b=h13Sta2DtQLtrMCcSncALbkF/bQ9gwUzVJiVAwPqZGek79BSJxvyeAKQdhJLFKcDuW
-         u0/TQvyhXwTqJCzQl9UfQOyir9YcehpSVSnMAyAR4i/km5j6ak7SAFzUQb0njyb8IYg9
-         Jmg9bQk9mDkC6VplCPRrhOXlNfG0uR6CAcB0HAwWopTmZHILOSVaoU/mv7leUvW83iBv
-         tBpsIeF3LugMDOLTW+9XGlr307aUPMdZLnL0jsT47LMTBTs9iUkod+3ZKkmk5LsEbLw5
-         s+7yuKqP7BwekRuWZk2I3f4MOUvq7GbpQE5B/KFDHkIJUP7miik2p80py5difLNe3AzB
-         tjLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416619; x=1798021419;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797416625; x=1798021425; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mQweqIPq5xQNVuWbgGrP806nitFQRUWRtsSZsxaGcQg=;
-        b=avg56yWRmfaGtPSMKKtRD9OQn80/ijReBk5fTO9Erc/+GXdsevZxuSR9MhULDV3As7
-         Rge6w2ofLTG5OdL4l2AlqpodHEjpD7C66ctLfdjIX/FyJLx40nC40rf/saq35YzxHT0Z
-         3MFc96GCxP6g3OBeApo0Zb3V7qDF6COd+RIpoTykXOV8ufGA391xf/RmiofU1y5CBt+W
-         Z31PgFv2Tm5VxTNvy/MDaycZKCUi1OrdR8qkxzk0AHEy5u6JwCD41zI7HA7dVf/NSgxY
-         R67iYuz1CDLsyjAcqbJhvQJ+Ln/vrpnDaNdwKc+uXq49UPcGY/TUpQHX2ymPHf5YPRtN
-         78xA==
-X-Forwarded-Encrypted: i=1; AL+hErFeGNWAnHpPlxPsiROzHn74AgqTH9JJiRSQZizqDHPeMI5Cg7bAVGcqXIYorosxeDFIdgHyoD0U+cAGVWg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBA3DyeDAMkLcpcjNX+fiBrq5WActzxsdK4CcaszQ1GwngqbvG
-	H5PrESmu7AkIkR1RSq5PekOaRUhDDj7I63IogGh0nAP2UYGQQI+LR6eyHjO726PBuX8l3wuwWuK
-	Fdw==
-X-Received: from qkbcx13.prod.google.com ([2002:a05:620a:51cd:b0:94a:ce95:3f95])
- (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4448:b0:94b:3ed7:2002
- with SMTP id af79cd13be357-94d80b055damr263335385a.59.1797416618810; Wed, 16
- Dec 2026 02:23:38 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:23:17 +0000
+        bh=FLN2gQy9QwESYKgQAni5M6pjnNzV5OyvZHS/WfoeraM=;
+        b=Ur4bj0B2FirI60V0pXj2eaYlkITx0pmb0BQOQ9otpRzdZ4tR0vNwWEjg17inqyr3kN
+         4lEj2iNu8n3SS3w5mXVJzQBLEpScNv8g0EPwiP7JfCzHd2LUSFdWiwS7oN39ynV3iK/z
+         kOIN1qfTs9jDGosWwlCMA+k/JtutyYqjTdH/qU7KAh7rTWTY7siTUknFh88z3MKzh0LI
+         ODadXFfTDF4uB3nIdE2o7jJTveNRxhUPYHwLwM6c7g0e8+gTbIIUwKmXdd7ij/gsj1Bb
+         vIAoM6xNG+l6j/KHAs5Yvhl6stm6uKk08Ba7HaDm0upTNO/OtROLs9XE73U04E+NiLc6
+         UKLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416625; x=1798021425;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FLN2gQy9QwESYKgQAni5M6pjnNzV5OyvZHS/WfoeraM=;
+        b=l/EPVfizkbaeiGM2AbqH5Jykla6MB4bFbbhmXd9L3fuFBpBSjUzuAPWrGq0wTRD+HZ
+         gogb96rpsQA+CpiZshG6c1fehcurp54tC/MD8npUa77DQmAXba0cKvpWS1EYk4LS5+pM
+         QDVA2VbIpooUlHscJ706LT/fybIyy5EhCEeupy4UUxYWvCn1Y4bpn8B1Cb++2ZKcL7S2
+         6FmExynT2BxCzc2PleHU4eQw703Iw2jmZqyaq2wHPy/DzbzcyaiFCJc9Il3PVacODS0g
+         s/XGWL47ODqXWsLB1PJ/J8wTwUBS00OBF63BqpInOTnPflPI4ILOzxvE7mL7zL6tdrpL
+         BbJw==
+X-Forwarded-Encrypted: i=1; AL+hErGf42Vu5mUg9a7jvlo3ONlbUVPXblV+r8Ja8qzoOhlm3sWicKLWM/z01MWnAK9wxccDnWo74UIH3mij6mQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwB5y0OX+dXLeUUyEdwpXwag8FS3W6/cSTJJVtIlMztttXlNqe
+	eypFjS9vkMni7WFFF/+LLpOw23e5iD9UMdDsu9aOWD87WCmMkfnq+AW6wNqi9oKoeOUYEvhwoek
+	Vkg==
+X-Received: from qkoj16.prod.google.com ([2002:a05:620a:4110:b0:93e:56ae:e177])
+ (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4515:b0:949:b9db:f736
+ with SMTP id af79cd13be357-94d487a0163mr426659885a.25.1797416624979; Wed, 16
+ Dec 2026 02:23:44 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:23:25 +0000
+In-Reply-To: <20261216102331.1525250-1-stani@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261216102331.1525250-1-stani@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216102331.1525250-1-stani@google.com>
-Subject: [PATCH iwl-next v2 00/14] idpf: add PSP offload support, part 1
+Message-ID: <20261216102331.1525250-9-stani@google.com>
+Subject: [PATCH iwl-next v2 08/14] idpf: psp: add support for psp key rotation
 From: Stan Iliev <stani@google.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -93,183 +97,517 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-This series adds PSP (PSP Security Protocol) [1] inline crypto offload
-to idpf, through the PSP device API of the PSP core [2]. It comes in two
-parts. This is part 1, which adds the control path.
+Add support for PSP master key rotation:
+- Introduce VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST (563),
+  struct virtchnl2_psp_rotate_keygen_request/_response,
+  VIRTCHNL2_EVENT_PSP_ROTATE_KEY (4) and
+  struct virtchnl2_psp_rotation_event/_data.
+- Implement the key_rotate PSP device op with
+  idpf_psp_rotation_request(), which fails with -EOPNOTSUPP if
+  VIRTCHNL2_CAP_PSP_REQUEST_ROTATION was not granted.
+- Make the PSP device generation follow the master key generation of
+  the CP. The CP owns the two master keys and also rotates them on its
+  own: a function may not even be allowed to request a rotation. It
+  reports the generation of the master key with each RX key and in its
+  reply to a rotation request. The PSP device generation advances when
+  that generation does, instead of only when the PSP core rotates, so
+  the generation of an association identifies the master key of its RX
+  key whoever rotated. It advances by one whatever the number of
+  rotations of the CP, as the PSP core only compares generations. The
+  RX path, in a later patch, reports for each packet the generation of
+  the master key that the key phase bit of its SPI selects: the
+  associations of a master key that the CP discarded stop matching.
+- The PSP core gives the generation to an association before the RX key
+  is allocated. If the CP rotated on its own since the last RX key, that
+  generation isn't the one of the new RX key: the allocation fails with
+  -EAGAIN, once, as the generation is updated for the next one. An RX
+  key of an older master key than the one already known is refused.
+- A rotation request that failed or timed out doesn't change the
+  generation, nor does one for which the CP doesn't report a newer
+  master key generation, which fails with -EIO. If the CP still rotated
+  after a timeout, the late reply is logged, and the rotation is handled
+  as one that the CP did on its own.
+- Handle VIRTCHNL2_EVENT_PSP_ROTATE_KEY in idpf_recv_event_msg() with
+  idpf_psp_rotation_event(), which logs the new master key generation.
+  The PSP core isn't told about the rotations it didn't request, like
+  in mlx5: the associations aren't marked stale and no notification is
+  sent. Document the limitation.
 
-The device encrypts and decrypts the PSP packets. Its control plane
-(CP) holds the master keys and the security association database
-(SADB) of the TX keys. idpf manages them with new virtchnl2 commands
-over the mailbox:
-- the CP derives an RX key from a master key and the SPI it allocates,
-  one synchronous request per rx_spi_alloc;
-- the TX keys are inserted into the SADB asynchronously, in batches of
-  up to 101 keys. The SA index that the CP returns for a key goes into
-  a TX context descriptor of each of its packets (part 2);
-- the SA indexes of the released associations are deleted in batches.
+Signed-off-by: Stan Iliev <stani@google.com>
+---
+ drivers/net/ethernet/intel/idpf/idpf_psp.c    | 129 ++++++++++++++++++
+ drivers/net/ethernet/intel/idpf/idpf_psp.h    |   6 +
+ .../net/ethernet/intel/idpf/idpf_psp_def.h    |   9 ++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 104 ++++++++++++++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |   1 +
+ .../net/ethernet/intel/idpf/idpf_virtchnl.c   |   3 +
+ include/linux/net/intel/virtchnl2.h           |  53 +++++++
+ 7 files changed, 305 insertions(+)
 
-Part 1:
-- patches 1-2 wipe the mailbox send buffers on release, as some of the
-  messages carry keys;
-- patch 3 makes the mailbox workqueue visible in sysfs, like the PSP
-  workqueue added later;
-- patches 4-6 add the PSP initialization and negotiate the crypto
-  offload capabilities and the PSP capabilities;
-- patches 7-9 implement the rx_spi_alloc, key_rotate and get_stats
-  PSP device ops;
-- patches 10-14 add the TX key state, and the insertion of the TX keys
-  into the SADB and their deletion.
-
-Part 2 makes idpf_tso() run after the splitq TX resource check,
-implements the tx_key_add and tx_key_del PSP device ops and the TX and
-RX datapath, makes the idpf netdevs "ops locked" and registers the PSP
-device. Until then, the only change visible on a device with the crypto
-offload is the capability negotiation.
-
-Both parts, 25 patches on dev-queue, are also in this branch, for those
-who want to test the whole series:
-  https://github.com/staniliev/linux.git idpf-psp-v2
-
-PSP is only enabled if the CP grants the new VIRTCHNL2_CAP_CRYPTO
-capability, idpf works as before otherwise. The crypto offload API of
-the CP uses the virtchnl2 opcodes 560 to 566, the
-VIRTCHNL2_EVENT_PSP_ROTATE_KEY event and the VIRTCHNL2_PROTO_HDR_PSP
-protocol ID.
-
-Limitations:
-- PSP version 0 (AES-GCM-128) and the splitq queue model only;
-- the RX datapath only recognizes the IPv6 PSP packet type, the only one
-  the device reports today;
-- the PSP statistics are those of the whole device: it has no per
-  function PSP counters, so they also count the PSP traffic of its other
-  functions (patch 9);
-- the CP also rotates the master keys on its own. The PSP device
-  generation follows the master key generation of the CP, so the
-  associations of a discarded master key stop matching, but such a
-  rotation isn't reported to the PSP core (no notification), as in
-  mlx5, and the RX key allocation which first sees it fails with
-  -EAGAIN, once (patch 8);
-- the PSP state doesn't survive a hard reset: the PSP device is
-  unregistered during the reset and registered again once the reset is
-  done, as in mlx5.
-
-Changes since v1 [3]:
-- rebased on the current dev-queue (v7.4-rc6), which has the deferred TX
-  key deletion of the PSP core, see part 2;
-- "idpf: psp: add support for fips compliance status" is dropped from
-  this series: it will come in a series after the PSP support, with a
-  netlink attribute instead of the log message (Daniel);
-- patch 4: say why set_config() only returns 0 (Daniel); idpf_psp_free()
-  comes with the PSP work in patch 12 and doesn't unregister the PSP
-  device (sashiko); idpf_psp_register() checks max_vports;
-- patch 5: Reviewed-by of Aleksandr;
-- patch 7: no check of the key ID of the SPI (Daniel); say why the vport
-  ID is copied (sashiko); don't wipe a reply without a buffer;
-- patch 8: the per key phase tracking moves to the RX datapath patch of
-  part 2, next to its reader (Daniel). The PSP device generation isn't
-  pinned to 0: it follows the master key generation that the CP reports,
-  see the patch and my reply to the review of v1. A rotation request
-  that times out fails, and its late reply is logged (Madhu);
-- patch 9: virtchnl2 names requested by Intel:
-  VIRTCHNL2_OP_GET_PSP_STATS, struct virtchnl2_psp_stats_request,
-  struct virtchnl2_psp_common_stats, struct virtchnl2_psp_addon_stats,
-  master_key_generation_id and active_master_key_generation_id; the OEM
-  ranges of the PSP capabilities and key domains are gone;
-- patch 9: the cached statistics are cleared when PSP is initialized
-  again, and the add-on statistics don't depend on the common ones
-  (sashiko); say that the statistics are device wide;
-- patch 11: count the SA indexes of late deletion replies once the
-  deletion request in flight settled (sashiko, Madhu);
-- patch 12: stop queueing deletions once the PSP requests are quiesced
-  for a reset, and don't cancel the PSP work on a soft reset (Madhu);
-  ignore the late insertion replies during a reset (sashiko);
-- patch 13: the timer of an insertion request is deleted under the lock
-  which the next request is published with (sashiko);
-- patch 14: the RX key allocation no longer fails when the SADB is full:
-  the PSP core also calls it for RX rekeys, which need no SADB entry.
-  The TX key of a new connection is refused instead (sashiko).
-
-Testing, of both parts on next-queue/dev-queue:
-- each patch built with W=1 (allmodconfig) with gcc, the last one also
-  with clang and with gcc without CONFIG_INET_PSP: no warnings in idpf,
-  libie, libeth and ixd, and no new kernel-doc warnings. checkpatch
-  --strict only asks for blank lines between the new virtchnl2.h
-  structures and their VIRTCHNL2_CHECK_STRUCT_LEN(), which would break
-  the style of the file;
-- tools/testing/selftests/drivers/net/psp.py between two hosts with
-  Intel IPU devices (idpf PF, PCI ID 8086:1452), in both directions, on
-  a kernel with CONFIG_PROVE_LOCKING: pass:24 fail:3 xfail:2 skip:23,
-  no lockdep report. The 3 failures are the "tx-packets unchanged"
-  checks of data_send_ipv6_exthdr: the PSP statistics of these devices
-  are device wide (see Limitations), they also move without PSP traffic
-  of the host. The other checks of these cases pass: the packets
-  with extension headers are dropped and nothing reaches the peer. The
-  skips are the IPv4 cases (no IPv4 on these hosts), PSP versions 1 to
-  3 and kTLS, the xfails need netdevsim. The routes between these hosts
-  have mtu 4220 and advmss 4108; advmss was raised to 4160 for the run,
-  as data_mss_adjust fails otherwise since commit 3c6e29760c13 ("tcp:
-  Subtract psp_sk_overhead() in __tcp_mtu_to_mss() and
-  tcp_mss_to_mtu().");
-- these hosts reach the network through a bond over the idpf netdev, so
-  psp.py ran on the bond, with a local patch (not posted) which gives
-  bonding a PSP device that forwards the PSP device ops to its slave;
-- a local test which makes the CP rotate its master keys without a
-  key-rotate request: the RX key allocation fails once with -EAGAIN, a
-  connection survives one rotation and stops receiving after the second
-  one, new connections work;
-- after the tests, the TX keys inserted into the SADB were all deleted
-  once their sockets were gone;
-- with part 1 only, the hosts boot and negotiate the crypto offload,
-  without a PSP device.
-
-  An AI coding assistant was used to rework parts of the code and of the
-  commit messages of this series after an internal review, and an AI
-  code review tool (Sashiko) reviewed the series. I reviewed and tested
-  all the changes.
-
-[1] https://raw.githubusercontent.com/google/psp/main/doc/PSP_Arch_Spec.pdf
-[2] https://docs.kernel.org/networking/psp.html
-[3] https://patchwork.ozlabs.org/project/intel-wired-lan/list/?series=534361&state=*
-
-Stan Iliev (14):
-  libie: wipe copied small send buffers on release
-  idpf: wipe mailbox send buffers on release
-  idpf: make the mailbox workqueue visible in sysfs
-  idpf: psp: add psp offload initialization
-  idpf: psp: add support for crypto capabilities
-  idpf: psp: add support for psp capabilities
-  idpf: psp: add support for psp rx key allocation
-  idpf: psp: add support for psp key rotation
-  idpf: psp: add support for psp statistics
-  idpf: psp: add psp tx key state
-  idpf: psp: add support for psp tx key deletion
-  idpf: psp: add psp work and tx key insertion completion
-  idpf: psp: add support for psp tx key insertion
-  idpf: psp: add psp tx key registration
-
- drivers/net/ethernet/intel/idpf/Makefile      |   2 +
- drivers/net/ethernet/intel/idpf/idpf.h        |  15 +
- drivers/net/ethernet/intel/idpf/idpf_lib.c    |   7 +
- drivers/net/ethernet/intel/idpf/idpf_main.c   |   5 +-
- drivers/net/ethernet/intel/idpf/idpf_psp.c    | 806 ++++++++++++++++
- drivers/net/ethernet/intel/idpf/idpf_psp.h    |  86 ++
- .../net/ethernet/intel/idpf/idpf_psp_def.h    | 188 ++++
- .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 866 ++++++++++++++++++
- .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |  22 +
- .../intel/idpf/idpf_psp_virtchnl_def.h        |  24 +
- .../net/ethernet/intel/idpf/idpf_virtchnl.c   |  24 +-
- drivers/net/ethernet/intel/libie/controlq.c   |  28 +-
- include/linux/net/intel/virtchnl2.h           | 376 ++++++++
- 13 files changed, 2440 insertions(+), 9 deletions(-)
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp.c
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp.h
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_def.h
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-
-
-base-commit: 5bf8651d89590da0b489ff56250e2b8cd3aa0cc5
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
+index 50ef5c037a38..94d508ba51f6 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
+@@ -100,6 +100,12 @@ void idpf_psp_init(struct idpf_adapter *adapter)
+ 		return;
+ 	}
+ 
++	/* The next PSP device starts at generation 0, the master keys of the
++	 * CP are learned again
++	 */
++	psp->generation = 0;
++	psp->cp_gen_valid = false;
++
+ 	/* The counters cover the time since the core init */
+ 	atomic_set(&psp->keys_allocated, 0);
+ 
+@@ -125,6 +131,51 @@ static int idpf_psp_set_config(struct psp_dev *psd, struct psp_dev_config *conf,
+ 	return 0;
+ }
+ 
++/**
++ * idpf_psp_gen_sync - Make the PSP device generation follow the CP
++ * @adapter: private data struct
++ * @psd: PSP device, locked
++ * @cp_gen: master key generation reported by the CP
++ *
++ * The CP owns the two master keys which derive the RX keys. It rotates them
++ * when the PSP device asks, see idpf_psp_key_rotate(), and on its own: a
++ * function may not even be allowed to ask. It reports the generation of the
++ * master key with each RX key, and the new one in its reply to a rotation
++ * request.
++ *
++ * The PSP device generation advances when the master key generation of the CP
++ * does, so that the generation which the PSP core gives to an association
++ * identifies the master key of its RX key, whoever rotated the master keys.
++ * It advances by one whatever the number of rotations of the CP: the PSP core
++ * only compares generations, and a multiple of the 7 bit range of the PSP
++ * device generation must not look like no rotation.
++ *
++ * Return: true if the PSP device generation advanced.
++ */
++static bool idpf_psp_gen_sync(struct idpf_adapter *adapter,
++			      struct psp_dev *psd, u32 cp_gen)
++{
++	struct idpf_adapter_psp *psp = &adapter->psp;
++
++	lockdep_assert_held(&psd->lock);
++
++	if (!psp->cp_gen_valid) {
++		psp->cp_gen = cp_gen;
++		psp->cp_gen_valid = true;
++		return false;
++	}
++
++	/* Not newer, e.g. an RX key of the master key already known */
++	if ((s32)(cp_gen - psp->cp_gen) <= 0)
++		return false;
++
++	psp->cp_gen = cp_gen;
++	psp->generation = (psp->generation + 1) & PSP_GEN_VALID_MASK;
++	psd->generation = psp->generation;
++
++	return true;
++}
++
+ /**
+  * idpf_psp_rx_spi_alloc - Allocate a PSP RX SPI and key
+  * @psd: PSP device
+@@ -135,6 +186,13 @@ static int idpf_psp_set_config(struct psp_dev *psd, struct psp_dev_config *conf,
+  * Allocate one RX key with a synchronous VIRTCHNL2_OP_PSP_ALLOCATE_KEYS
+  * request.
+  *
++ * The PSP core gave the generation of the PSP device to the association
++ * before calling this op. If the CP rotated the master keys on its own since
++ * the last RX key, that generation isn't the one of the master key of the new
++ * RX key, whose packets would be dropped: fail with -EAGAIN. The generation of
++ * the PSP device was updated, so the next allocation succeeds.
++ * An RX key of a master key older than the one already known is refused.
++ *
+  * Return: 0 on success, negative error code on failure.
+  */
+ static int idpf_psp_rx_spi_alloc(struct psp_dev *psd, u32 version,
+@@ -143,6 +201,7 @@ static int idpf_psp_rx_spi_alloc(struct psp_dev *psd, u32 version,
+ {
+ 	struct idpf_adapter *adapter = idpf_netdev_to_adapter(psd->main_netdev);
+ 	struct idpf_psp_rx_key rx_key;
++	u8 gen = psd->generation;
+ 	int err;
+ 
+ 	/* Only version 0 keys are allocated, see idpf_psp_register() */
+@@ -157,6 +216,19 @@ static int idpf_psp_rx_spi_alloc(struct psp_dev *psd, u32 version,
+ 		return err;
+ 	}
+ 
++	idpf_psp_gen_sync(adapter, psd, rx_key.generation);
++	if (rx_key.generation != adapter->psp.cp_gen) {
++		memzero_explicit(&rx_key, sizeof(rx_key));
++		NL_SET_ERR_MSG_MOD(extack, "PSP RX key of a stale master key");
++		return -EIO;
++	}
++
++	if (psd->generation != gen) {
++		memzero_explicit(&rx_key, sizeof(rx_key));
++		NL_SET_ERR_MSG_MOD(extack, "PSP master keys rotated by CP, try again");
++		return -EAGAIN;
++	}
++
+ 	key->spi = rx_key.spi;
+ 	memcpy(key->key, rx_key.key, sizeof(rx_key.key));
+ 	memzero_explicit(&rx_key, sizeof(rx_key));
+@@ -164,10 +236,67 @@ static int idpf_psp_rx_spi_alloc(struct psp_dev *psd, u32 version,
+ 	return 0;
+ }
+ 
++/**
++ * idpf_psp_key_rotate - Rotate the PSP master keys
++ * @psd: PSP device
++ * @extack: netlink extended ack for error reporting
++ *
++ * The PSP core suggests the next generation before calling this op. The
++ * generation follows the master key generation of the CP instead, see
++ * idpf_psp_gen_sync(). The rotation fails if the CP doesn't report a newer
++ * master key generation than the one already known.
++ *
++ * If the request fails, the generation doesn't change. If it timed out, the CP
++ * may still have rotated: the outcome is logged, see
++ * idpf_psp_recv_late_reply(), and a rotation is handled as one that the CP did
++ * on its own, see idpf_psp_rx_spi_alloc().
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++static int idpf_psp_key_rotate(struct psp_dev *psd,
++			       struct netlink_ext_ack *extack)
++{
++	struct idpf_adapter *adapter = idpf_netdev_to_adapter(psd->main_netdev);
++	struct idpf_adapter_psp *psp = &adapter->psp;
++	bool known = psp->cp_gen_valid;
++	u8 gen = psp->generation;
++	u32 cp_gen;
++	int err;
++
++	psd->generation = gen;
++
++	err = idpf_psp_rotation_request(adapter, &cp_gen);
++	if (err) {
++		if (err == -EOPNOTSUPP)
++			NL_SET_ERR_MSG_MOD(extack, "PSP key rotation request not granted by CP");
++		else
++			NL_SET_ERR_MSG_MOD(extack, "PSP key rotation request failed");
++
++		return err;
++	}
++
++	if (idpf_psp_gen_sync(adapter, psd, cp_gen))
++		return 0;
++
++	if (known) {
++		NL_SET_ERR_MSG_MOD(extack, "PSP master key generation not advanced by CP");
++		return -EIO;
++	}
++
++	/* The first master key generation that the CP reported, no RX key
++	 * was allocated before: the rotation still starts a new generation
++	 */
++	psp->generation = (gen + 1) & PSP_GEN_VALID_MASK;
++	psd->generation = psp->generation;
++
++	return 0;
++}
++
+ /* PSP device operations, see idpf_psp_register() */
+ static struct psp_dev_ops idpf_psp_ops = {
+ 	.set_config	= idpf_psp_set_config,
+ 	.rx_spi_alloc	= idpf_psp_rx_spi_alloc,
++	.key_rotate	= idpf_psp_key_rotate,
+ };
+ 
+ /**
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.h b/drivers/net/ethernet/intel/idpf/idpf_psp.h
+index 4b51a7acf875..f4f7dd735498 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp.h
+@@ -12,6 +12,8 @@ void idpf_psp_register(struct idpf_adapter *adapter);
+ void idpf_psp_unregister(struct idpf_adapter *adapter);
+ void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
+ 			      const struct libie_ctlq_msg *ctlq_msg);
++void idpf_psp_rotation_event(struct idpf_adapter *adapter,
++			     const struct libie_ctlq_msg *ctlq_msg);
+ 
+ #else /* !CONFIG_INET_PSP */
+ 
+@@ -23,6 +25,10 @@ static inline void
+ idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
+ 			 const struct libie_ctlq_msg *ctlq_msg) { }
+ 
++static inline void
++idpf_psp_rotation_event(struct idpf_adapter *adapter,
++			const struct libie_ctlq_msg *ctlq_msg) { }
++
+ #endif /* CONFIG_INET_PSP */
+ 
+ #endif /* !_IDPF_PSP_H_ */
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+index 5de8119959d3..f6618b564faa 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+@@ -36,6 +36,12 @@ struct idpf_psp_rx_key {
+  *	      requests are sent without vport_ctrl_lock, while a soft reset
+  *	      rewrites the vport and a hard reset frees it. Set in
+  *	      idpf_vport_alloc().
++ * @generation: PSP device generation. A copy, as the PSP core overwrites the
++ *		one of the PSP device before a key rotation.
++ * @cp_gen: master key generation of the CP that @generation stands for, see
++ *	    idpf_psp_gen_sync()
++ * @cp_gen_valid: @cp_gen is set. The three are protected by the PSP device
++ *		  lock.
+  * @keys_allocated: RX keys allocated
+  * @psp_dev: the PSP device, see idpf_psp_register()
+  * @caps: capabilities of @psp_dev
+@@ -46,6 +52,9 @@ struct idpf_adapter_psp {
+ 	u8 saidx_width;
+ 	u32 psp_caps;
+ 	u32 vport_id;
++	u8 generation;
++	u32 cp_gen;
++	bool cp_gen_valid;
+ 	atomic_t keys_allocated;
+ 	struct psp_dev *psp_dev;
+ 	struct psp_dev_caps caps;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+index 84f2bb7491d8..7be110ded7c9 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+@@ -195,6 +195,98 @@ int idpf_send_allocate_psp_key(struct idpf_adapter *adapter,
+ 	return err;
+ }
+ 
++/**
++ * idpf_psp_rotation_request - Request a PSP master key rotation
++ * @adapter: Driver specific private structure
++ * @cp_gen: filled with the master key generation of the CP after the rotation
++ *
++ * Return: 0 on success, -EOPNOTSUPP if VIRTCHNL2_CAP_PSP_REQUEST_ROTATION was
++ * not granted, other negative error code on failure.
++ */
++int idpf_psp_rotation_request(struct idpf_adapter *adapter, u32 *cp_gen)
++{
++	struct libie_ctlq_xn_send_params xn_params = {
++		.chnl_opcode	= VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST,
++		.timeout_ms	= IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC,
++	};
++	const struct virtchnl2_psp_rotate_keygen_response *resp;
++	struct virtchnl2_psp_rotate_keygen_request req = { };
++	int err;
++
++	if (!(adapter->psp.psp_caps & VIRTCHNL2_CAP_PSP_REQUEST_ROTATION))
++		return -EOPNOTSUPP;
++
++	req.vport_id = cpu_to_le32(READ_ONCE(adapter->psp.vport_id));
++	/* req.domain stays zeroed: VIRTCHNL2_PSP_DOMAIN_NONE */
++
++	err = idpf_send_mb_msg_stack(adapter, &xn_params, &req);
++	if (err) {
++		net_warn_ratelimited("%s: err %d\n", __func__, err);
++		return err;
++	}
++
++	resp = xn_params.recv_mem.iov_base;
++	if (xn_params.recv_mem.iov_len >= sizeof(*resp)) {
++		*cp_gen = le32_to_cpu(resp->master_key_generation_id);
++	} else {
++		net_warn_ratelimited("%s: invalid reply of %zu bytes\n",
++				     __func__, xn_params.recv_mem.iov_len);
++		err = -EIO;
++	}
++	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
++
++	return err;
++}
++
++/**
++ * idpf_psp_rotation_event - Handle a VIRTCHNL2_EVENT_PSP_ROTATE_KEY event
++ * @adapter: Driver specific private structure
++ * @ctlq_msg: event message, its receive buffer is released by the caller
++ *
++ * The CP rotated the master keys, it reports the generation of the new active
++ * master key, which is logged. The CP also sends the event for the rotations
++ * that the driver requested.
++ *
++ * The PSP device generation follows a rotation that the PSP core didn't
++ * request when the next RX key is allocated, see idpf_psp_rx_spi_alloc(): the
++ * associations whose master key the rotation discarded stop matching the
++ * packets of their key phase once the first RX key of the new master key is
++ * handed out. The PSP device lock, which protects the generation, can't be
++ * taken here: it is held across synchronous mailbox requests that are
++ * completed by the mailbox task running this handler.
++ *
++ * The PSP core itself is not told: these associations aren't marked stale and
++ * no key rotation notification is sent. mlx5 has the same limitation, see "no
++ * support for protecting against external rotations" in
++ * mlx5e_psp_key_rotate(). A PSP core helper for drivers, doing what
++ * psp_nl_key_rotate_doit() does after the ->key_rotate() op succeeded, would
++ * lift it.
++ */
++void idpf_psp_rotation_event(struct idpf_adapter *adapter,
++			     const struct libie_ctlq_msg *ctlq_msg)
++{
++	const struct virtchnl2_psp_rotation_event *rt_event;
++	const struct kvec *buff = &ctlq_msg->recv_mem;
++	u32 gen;
++
++	if (!idpf_is_psp_ena(adapter)) {
++		net_warn_ratelimited("PSP not enabled, ignoring PSP rotation event.\n");
++		return;
++	}
++
++	if (!buff->iov_base || buff->iov_len < sizeof(*rt_event)) {
++		net_warn_ratelimited("Invalid payload size for PSP rotation event, payload size: %zu, expected min: %zu\n",
++				     buff->iov_len, sizeof(*rt_event));
++		return;
++	}
++
++	rt_event = buff->iov_base;
++	gen = le32_to_cpu(rt_event->psp_rotate_event.active_master_key_generation_id);
++
++	net_info_ratelimited("PSP Rotation Event processed, active master key generation %u.\n",
++			     gen);
++}
++
+ /**
+  * idpf_psp_recv_late_reply - Handle a late reply to a PSP request
+  * @adapter: Driver specific private structure
+@@ -202,17 +294,29 @@ int idpf_send_allocate_psp_key(struct idpf_adapter *adapter,
+  *
+  * libie passes the replies to requests that timed out to idpf_recv_event_msg().
+  * The RX key of an allocation reply is wiped.
++ * A key rotation reply is logged: the request failed, see
++ * idpf_psp_key_rotate(), so a rotation applied late is handled as one that
++ * the CP did on its own.
+  */
+ void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
+ 			      const struct libie_ctlq_msg *ctlq_msg)
+ {
+ 	const struct kvec *buff = &ctlq_msg->recv_mem;
++	const struct virtchnl2_psp_rotate_keygen_response *rot_resp;
+ 
+ 	switch (ctlq_msg->chnl_opcode) {
+ 	case VIRTCHNL2_OP_PSP_ALLOCATE_KEYS:
+ 		if (buff->iov_base)
+ 			memzero_explicit(buff->iov_base, buff->iov_len);
+ 		break;
++	case VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST:
++		rot_resp = buff->iov_base;
++		if (ctlq_msg->chnl_retval)
++			net_warn_ratelimited("PSP key rotation failed after timeout\n");
++		else if (rot_resp && buff->iov_len >= sizeof(*rot_resp))
++			net_warn_ratelimited("PSP key rotation applied after timeout, master key generation %u\n",
++					     le32_to_cpu(rot_resp->master_key_generation_id));
++		break;
+ 	default:
+ 		break;
+ 	}
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
+index 36c8d48ca8e5..c8a92baf85d0 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
+@@ -13,5 +13,6 @@ int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
+ 			   struct virtchnl2_psp_get_caps *caps);
+ int idpf_send_allocate_psp_key(struct idpf_adapter *adapter,
+ 			       struct idpf_psp_rx_key *key);
++int idpf_psp_rotation_request(struct idpf_adapter *adapter, u32 *cp_gen);
+ 
+ #endif /* !_IDPF_PSP_VIRTCHNL_H_ */
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+index 155ef14357dd..a36e8f4c0fca 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -114,6 +114,9 @@ void idpf_recv_event_msg(struct libie_ctlq_ctx *ctx,
+ 	case VIRTCHNL2_EVENT_LINK_CHANGE:
+ 		idpf_handle_event_link(adapter, v2e);
+ 		break;
++	case VIRTCHNL2_EVENT_PSP_ROTATE_KEY:
++		idpf_psp_rotation_event(adapter, ctlq_msg);
++		break;
+ 	default:
+ 		dev_err(&adapter->pdev->dev,
+ 			"Unknown event %d from PF\n", event);
+diff --git a/include/linux/net/intel/virtchnl2.h b/include/linux/net/intel/virtchnl2.h
+index ace4cfe2b28f..9edaa9dfb3fa 100644
+--- a/include/linux/net/intel/virtchnl2.h
++++ b/include/linux/net/intel/virtchnl2.h
+@@ -86,6 +86,7 @@ enum virtchnl2_op {
+ 	VIRTCHNL2_OP_DEL_FLOW_RULE			= 553,
+ 	/* Crypto/PSP opcodes */
+ 	VIRTCHNL2_OP_PSP_ALLOCATE_KEYS			= 560,
++	VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST		= 563,
+ 	VIRTCHNL2_OP_CRYPTO_GET_CAPS			= 564,
+ 	VIRTCHNL2_OP_PSP_GET_CAPS			= 565,
+ };
+@@ -301,6 +302,7 @@ enum virtchnl2_event_codes {
+ 	VIRTCHNL2_EVENT_UNKNOWN			= 0,
+ 	VIRTCHNL2_EVENT_LINK_CHANGE		= 1,
+ 	/* Event type 2, 3 are reserved */
++	VIRTCHNL2_EVENT_PSP_ROTATE_KEY		= 4,
+ };
+ 
+ /* Transmit and Receive queue types are valid in legacy as well as split queue
+@@ -1985,4 +1987,55 @@ struct virtchnl2_psp_allocate_keys_response {
+ };
+ VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_allocate_keys_response);
+ 
++/**
++ * struct virtchnl2_psp_rotate_keygen_request - Request master key rotation
++ * @vport_id: Virtual port ID
++ * @pad: Reserved/padding
++ * @domain: Key domain, must be zero-filled if VIRTCHNL2_CAP_PSP_DOMAIN was
++ *	    not granted
++ */
++struct virtchnl2_psp_rotate_keygen_request {
++	__le32 vport_id;
++	u8 pad[4];
++	struct virtchnl2_psp_key_domain domain;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(24, virtchnl2_psp_rotate_keygen_request);
++
++/**
++ * struct virtchnl2_psp_rotate_keygen_response - Master key rotation response
++ * @vport_id: Virtual port ID
++ * @master_key_generation_id: Master key generation id
++ */
++struct virtchnl2_psp_rotate_keygen_response {
++	__le32 vport_id;
++	__le32 master_key_generation_id;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(8, virtchnl2_psp_rotate_keygen_response);
++
++/**
++ * struct virtchnl2_psp_rotation_data - Master key rotation async event payload
++ * @active_master_key_generation_id: Active master key generation id
++ * @pad: Reserved/padding
++ * @domain: Key domain
++ */
++struct virtchnl2_psp_rotation_data {
++	__le32 active_master_key_generation_id;
++	u8 pad[4];
++	struct virtchnl2_psp_key_domain domain;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(24, virtchnl2_psp_rotation_data);
++
++/**
++ * struct virtchnl2_psp_rotation_event - Master key rotation async event
++ * @event: Event opcode (VIRTCHNL2_EVENT_PSP_ROTATE_KEY = 4)
++ * @pad: Reserved/padding, aligns @psp_rotate_event to 8 bytes
++ * @psp_rotate_event: Rotation event payload
++ */
++struct virtchnl2_psp_rotation_event {
++	__le32 event;
++	u8 pad[4];
++	struct virtchnl2_psp_rotation_data psp_rotate_event;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(32, virtchnl2_psp_rotation_event);
++
+ #endif /* _VIRTCHNL_2_H_ */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
