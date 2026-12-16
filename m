@@ -1,90 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416183;
-	b=rZLiHA+EQ8Vcet/SdKZLuWByxIBjm+1h3Sxe2EIWmn3lgwoK0EzxSD64eIfUXOvFzhVX
-	 CR+PZRgdyPzqSDHFlTuSriMWYm+SnqmQTPWcTUz4k+BSrSKo+hlYxII+Lq0Qts5UjJ0A8
-	 odq+AcklIBw3SmG+nwLpXOhWDYkhWxtIjYyOzsSXvO65U2X2q6MuQZYtWSBYmTXTrogg/
-	 gA/DBLM1hXLcR0XOjeicV+S0l6KV8u+UiEnD4oMOVw512ljD8HbKfWpZfUXBkTrICIZZr
-	 arI1kqRxQH3RrXPHDDkQaMFjp/kOKdgM7smsSCWIq5IWaecB8fz0hpFkN7u9n8jsVOw==
+	t=1797416212;
+	b=AgizlIPo0YJSEgWLeUx/CANJSvfI9b7uybK3P2EtdkXJizCByd8y01LiFEUgB86knRuw
+	 KxvH+vQFIC6KgEP0Rfrxaoxjl9OPVxx7dPsADFb6QtSFXkLk4ZHTxeShKTGlwpWrMG5NF
+	 J5nXzzEQYZDUUvjoRSJBEZ3XxSVSNK047asbQsXUM2mOCW+EJpJCTS13qzyzm8fON3t4a
+	 DrUzUae6YCSEUYWa90YFUR6gFfMsbyiHnQeBuYsDe/bX/Uak2S6ZCMytbG47VUVzFmGxi
+	 4qMofW8wsOuG8TPpVCeS2u6q5WBAL29rQuqSe7FeljwoZmIMtzcjSFPLgRtsptUHZBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416183;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=VOGCCLYCSaeGU4Ea511wzw3KT5KT8ZGDvZK2ABhCHf4=;
-	b=wjAuWplaBlVuhSvdEiejYb4MLO/p1J7xAAdyeB2s5N1bCSg2tpq4A4YagsZpDfuGbSFJ
-	 X+FZhqbfnPMupszEj9nl8WgBA/yVK2VvIvXOFAHfavfuzehcqenZ0BUQGCQ8WTLsXPag9
-	 g/9q4S6xWZHOfIKvikgvpImtKKH35AD8tAxdMwHi8y1J4aSzTnv9fYgZVat+5drkMr+Yd
-	 1VU8L1MXP9xJVlRCRx+YNjETYVuay7Yc0w1TMQGy7MF/vgAN2nrh946+AVAzJJAag7hOx
-	 QbaXM+u2do2bIZTR30iulrXRVNvnKDGc8yol26pZDrLivL8r/mW+P4rXw52irXdHfUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416212;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KHSEOnVl05Ux133EoagDzUtZZh32NqpTJwtc+kOpHKQ=;
+	b=rkNm3c6xKL//SxWAD3NdG774ESyRVPmx99UMLnaP6ZCcuuHYE5M9aZx3bf15jiv9a7qN
+	 3lKLmzk4PZp55DDPT5CIjJ5QGJWCh1jX9CoFNISFqwvYQPocZzNX7IpaG7oN5DUS5oyBR
+	 8HekyNjbWOgdExvu4C3BafU7jhBpogbxaO/UvvTJ5M3S8LIGfnTnq9Q4sNEakHAm1xa8L
+	 O5w3fyjkM8gULcwU7S6p34mn9SLt3Yr5eBS0pm0PxbzwZ5mko7ktUJIKIJm4SyN05u/t9
+	 FtGiDC97x5OB9bkZhSVM3SIlR68QyIG0dp8dnKWMTanXcxr3J6udDOCDD9DP04+/U9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=EqKk4ExV;
-	arc=none smtp.remote-ip=35.83.148.184
-Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q9eJsSdQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AKUHbDVW;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F8C606A321;
-	Wed, 16 Dec 2026 10:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F8C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2277F606A32D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2277F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=EqKk4ExV
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q9eJsSdQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AKUHbDVW
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BHMm3828006
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:16:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=KHSEOnVl05Ux133EoagDzUtZ
+	Zh32NqpTJwtc+kOpHKQ=; b=Q9eJsSdQhOqFgHkpjjQic1mPifd0wYpjj5jRCD4i
+	k/TZDTMm2vEdewIZiBCFhLhvOTVwLv+/HT93+UNPjCnMYeO+S5u3DeuPmOwMEPm/
+	+VfrSMaLgDr3cMBfqC2g2XliRsgG8CWLCiUnF/61t4x9BVQJLM3D9cAUzhgy6Rjj
+	LsDCAR2Oi6/As27BD3QJ+Kb7krWQLLaRLkPqMQtDTDauQ1/dct8w3SHbT4oGvCRT
+	2PZyNFCjbaTniL7EfRalvBt7i9Mpvr3EVAuSA2mJ1/b1sp/EOxQDkWP6VenpLMFc
+	fuLhneqk6B+denUe2e3a65Nsrv9snduaoQG05O/HbWyjYA==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkb1f3ce7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:16:51 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so2645253eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:16:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797416182; x=1828952182;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=VOGCCLYCSaeGU4Ea511wzw3KT5KT8ZGDvZK2ABhCHf4=;
-  b=EqKk4ExVbOtIzsvryDO+BbHnPqapyDCVRGNEXZ8bVSOiW6qk/ZzPA5eh
-   LrSzNUViCDcdb3Fix4nkSGnEzZNGd5orhGMj/Qst1E5gpSTM4bx05UeZa
-   823Ggy0NkMgkjMIxcx4cDzTB2/S8rE0g0WmW/palhQKqJIdu9cfOr50UC
-   I/5frLeGdYkX3uxFGJcpyMmFqYpyquOLz4l8C+FRgNqViLsm3+cEemcsM
-   aTGHYqJ4xtE2fXXC8O0g5rlh3ad9eSqbW8nYUYQZbXiNUlh0h2i5e2MIn
-   qYDZz6659PO7PfusmL4zuhdxYLRwqF7GBddEDGohHwFPiMoPgn3gwenId
-   Q==;
-X-CSE-ConnectionGUID: rMfOI8tuSDqRgD9JLHh62Q==
-X-CSE-MsgGUID: cL/HfdVLSOCnDcl2Wbhp+g==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36928246"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:16:22 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:20607]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
- id 647c29b8-798d-40f3-8751-8cd4d6e1a69d; Wed, 16 Dec 2026 10:16:22 +0000 (UTC)
-X-Farcaster-Flow-ID: 647c29b8-798d-40f3-8751-8cd4d6e1a69d
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:16:21 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:16:17 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 35/40] nitro_enclaves: Add NE_ENCLAVE_DIRECT_MODE
-Date: Wed, 16 Dec 2026 09:55:11 +0000
-Message-ID: <f8f36793f8d7d4326fb98716953288461d344f98.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+        d=oss.qualcomm.com; s=google; t=1797416210; x=1798021010; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KHSEOnVl05Ux133EoagDzUtZZh32NqpTJwtc+kOpHKQ=;
+        b=AKUHbDVWUNipVyTi6WJRfAFeeQUwxYmtv1W9ODnhvIBhBvp7Wq5PQ82AULxCVoEWxy
+         vaIibkl1OguMJq+E6BbS+BI/yUtVib6uq2/lco/aP0lDkCy2KRrnJ5p2QZv9AnjmwPzE
+         JOdnUKgLVqwuz03KiBh3sQ3wtaVeBGHJ69gjvbwLYQ2dqX8TyQhbC4IAk1Y7n9OX2Yo2
+         RFVafCnUzAxY5aIXyvu7DzT0zAW/DxOrzWSvA3l5OcvIlM/ZW2r71UjhnFwu6JeYFbDK
+         alyL9sEESUyJy2yJVE46Axrep2saMWdyO0YOYQdSICp/0e+hV86HiS+dOzbW7wVpcpJ/
+         H5MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416210; x=1798021010;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KHSEOnVl05Ux133EoagDzUtZZh32NqpTJwtc+kOpHKQ=;
+        b=cRwEumazw+EMd9VSWQm/DPHtyzuMycsCVelLNut+AvgkFhrt7wYQfUYfKMUIgJBNyn
+         0wj2ZJUTtgvwm4ILYA0kqLz11YbLu7+KxU3N0Lshu8YkGEDxDugJgMSKQxwzoNIWPB+9
+         SHoXntiFxMld4ZQ8SV/igt0HTpfk8pJpkokmqVVZuDU0zMlEAwNEk0m/TBhB5lqjGF1g
+         K7Ft8F9mbgHV4paDplc8mqSJYwODg28rlc8hJMEt+Fnhp4XNPBPAbIQHicXkX2pyBPRZ
+         AM+2Y4uw/sM6qAmi0zXc1ebzGF/Prl4+T2iod0kwuBs3xBH69jkmhOn1mVnxZbct1NKZ
+         vs9A==
+X-Forwarded-Encrypted: i=1; AL+hErG8Tg6ABKSwYbUNIMcunc0l2MqhRspPUx0v5CejoYnQJMHiFVu/PTSngdvBdqfPbhrPaHYcRhon2opIuLo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEs8ijgtafrGFX8Nw/Y0YFeVHci+us+YOUQ8+EWOW0S1PrTaGqQ
+	axpZMV0iUQ0aa/hAdwRHS6ifxtFSgh29BA0kmB6Xg4DmRRMzi3CR1l3GstsWD8Dg1nSfLiXr/y4
+	RJgHHTEhTIfmiCRzgyw2IVq51YVgQ+POQAQd7vweMf/6FGU4MILf2ufvLCL5zLMnEaJE=
+X-Gm-Gg: AZFdTZc4eJxyGDu0VPPNAHQLIBm78HbgNcGycEIiClHaIFXzUxl+MoG8qpitM/U7Nxs
+	jUepSAzFGx7El4p0JQizOPzdmJNvXtesl4UwyVtmdDnY5mVcfVnXVX6zg5tWuvYpp2uZ1FLPW3b
+	N8I/oraa8m2w25/V3Unpt8jDE9QsuxPAU9OlatCJxz/tbjx2WTLir9J1/ZS4XZ/l5fMxj/w19R8
+	mFvWGfQxo6/AxBPkXF18RPfGpi6rTrl5JWBoygPG/n7lIiwja0/N4yFb4NmOpuSbxuorpV4cM7t
+	D4Et4QRJN24IYsEurKEraBPD9ihuoZHAHolnp8JAL6Qr7mANcPnXpN47yjMN3TBr3QrUDXybUTF
+	sSUboNWtGNY/DEfUtQvvn9N13B0VrTfAvJn5yRc58lrKIat66Nl45uqAapF2WFBgKdn3glcFKxo
+	wdQnvzKD6SRU4MTySUFsOp9gtPuA==
+X-Received: by 2002:a05:7022:7f1a:b0:18d:5ef2:1644 with SMTP id a92af1059eb24-1b85a76225fmr2247881c88.30.1797416209576;
+        Wed, 16 Dec 2026 02:16:49 -0800 (PST)
+X-Received: by 2002:a05:7022:7f1a:b0:18d:5ef2:1644 with SMTP id a92af1059eb24-1b85a76225fmr2247849c88.30.1797416208923;
+        Wed, 16 Dec 2026 02:16:48 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm10019407c88.5.2026.12.16.02.16.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:16:48 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:16:43 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>,
+        Bard Liao <yung-chuan.liao@linux.intel.com>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+        linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] pinctrl: qcom: lpass-lpi: Restore pin configuration
+ after LPASS power collapse
+Message-ID: <ayJlC3v7SH6pLgn1@QCOM-aGQu4IUr3Y>
+References: <20261214131721.52837-1-shengchao.guo@oss.qualcomm.com>
+ <20261214131721.52837-2-shengchao.guo@oss.qualcomm.com>
+ <009c242c-d108-472e-8cd3-1007fd88d522@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,126 +128,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <009c242c-d108-472e-8cd3-1007fd88d522@oss.qualcomm.com>
+X-Proofpoint-ORIG-GUID: 28nPAY97L0gtzrD11e1CHz0WdN9X7vqm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX4sb9pUpk6of6
+ lteiRewAGu+1FISS5iYovblrD0fkzMkxhPFsZbrMSisAt1ux6c7s5c3f7nRGv3IwP1eoaDKw7v8
+ Mi2S8bt1oJ/A9Ee5r+j4qzn13GcnhpdJO33hGB4n1aqGJwTr7OMq+OEJU0koG0G0WbiVWIcwVFq
+ Yd2IqQKXbhlwtUEK9b2yfYoHSKPy6+IqdFoi0oglYlDQKeet6wC/23sZnQP5Ad7FkB06Hix8TVQ
+ uDctDOKU6ZfDfPXKiM5IExYpyr2HKqiR00eL8/oempUn9Y6TZoQF4qbXHPkVkl6ZDZHlvthpM/t
+ c2JiyWNkyrwrY2j9lq+v00By2khAx/cAyKacbl2O4fVhf/IaVICRTJL2AkiFaE2tvzfipyJkGcG
+ umPiuBW0kUTZa6l1/TuGIMeb2aXqpEhQLEciUCvAgkO1K1rRzLyPyjum8v/btCz5kwwqiaRAbRF
+ zwA/mZlueo9L+fiNwqA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX/hVwZ5ZWILQ1
+ t7kc/wQmQqBkLWv2mBMsgBmfZ3lEfGpNlbGW0Rj4RNJSdiP9VFZZJLhAwQbLfi9iY+w/TRw1kOX
+ rFvDuTrLC96ZdJdqACH6pVMsk2BKxlU=
+X-Authority-Analysis: v=2.4 cv=HvbjiETS c=1 sm=1 tr=0 ts=6b226513 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=m7ewLvJQ0EmuEuJ9F80A:9 a=CjuIK1q_8ugA:10 a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-GUID: 28nPAY97L0gtzrD11e1CHz0WdN9X7vqm
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 adultscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ clxscore=1015 malwarescore=0 phishscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160040
 
-Nitro Sandboxes introduce a mode called direct mode, in which the parent
-keeps access to most of the memory it donates to the sandbox. This mode
-disables any attestation, but enables guest kernels that are not aware
-of the Device Memory Buffer (DMB) to work. A DMB-aware guest kernel
-places its virtqueues and buffers in memory the device provides, so the
-parent needs access to that memory only.
+On Tue, Dec 15, 2026 at 12:57:23PM +0100, Konrad Dybcio wrote:
+> On 12/14/26 2:17 PM, Shawn Guo wrote:
+> > The LPASS LPI pin controller loses its register contents when the LPASS
+> > is power collapsed, which happens when the ADSP restarts while the audio
+> > blocks are idle.
+> 
+> This is *very* specific - does it not happen if the ADSP restarts
+> while audio is playing?
 
-Add NE_ENCLAVE_DIRECT_MODE, which asks the hypervisor for a direct-mode
-slot. Allow NE_ADD_MEMORY_REGION to use an NE_MEMORY_SHARED allocation
-for a slot that carries this flag.
+I just tested. It does happen too. With the ADSP stopped during playback,
+all LPI pins read back in their reset state:
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
-v1 -> v2:
+  gpio10..gpio16: in low func0 2mA pull down
 
-  - Leave recording the launch flags to the PCIe mode patch
+But the pin controller stays runtime active across the restart then,
+since its consumers keep it busy. It is never resumed, so this patch
+never restores the pins, and the amplifiers stay unattached after the
+ADSP is back.
 
- Documentation/virt/ne_overview.rst        |  4 +++-
- drivers/virt/nitro_enclaves/ne_misc_dev.c |  7 +++++--
- drivers/virt/nitro_enclaves/ne_misc_dev.h |  3 ++-
- include/uapi/linux/nitro_enclaves.h       | 19 +++++++++++++++++--
- 4 files changed, 27 insertions(+), 6 deletions(-)
+I will send v2 that registers for the LPASS SSR notifications, check
+and restore the pins of an active pin controller once the DSP is back.
+Will drop the "while audio is idle" part from commit message.
 
-diff --git a/Documentation/virt/ne_overview.rst b/Documentation/virt/ne_overview.rst
-index 012fcb394a2ef..5984fd32ec07a 100644
---- a/Documentation/virt/ne_overview.rst
-+++ b/Documentation/virt/ne_overview.rst
-@@ -183,7 +183,9 @@ memory region per contiguous run it is made of, or fewer where runs turn out
- to be physically adjacent. It also ends writing: the memory is the enclave's
- from that point, so an image goes in first. It takes private allocations
- only, since memory the parent can still reach is not memory the enclave has
--to itself.
-+to itself. A slot allocated with NE_ENCLAVE_DIRECT_MODE asks for an enclave
-+whose memory the parent keeps access to, and takes a shared allocation as a
-+memory region.
- 
- An enclave's memory is laid out in the order its allocations are given to it,
- and the offset NE_GET_IMAGE_LOAD_INFO returns is an offset into that layout.
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 1b06d8a6097dc..efd8cfa375f7a 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -4880,9 +4880,12 @@ static int ne_add_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 	/*
- 	 * The parent may map a shared allocation and keeps any mapping it has
- 	 * for as long as the allocation lives. Memory a region is made of is
--	 * the enclave's alone.
-+	 * the enclave's alone, unless the slot was allocated for an enclave
-+	 * whose memory the parent keeps access to, which is what
-+	 * NE_ENCLAVE_DIRECT_MODE asks for.
- 	 */
--	if (mem->shared) {
-+	if (mem->shared &&
-+	    !(ne_enclave->launch_flags & NE_ENCLAVE_DIRECT_MODE)) {
- 		dev_err_ratelimited(ne_misc_dev.this_device,
- 				    "The memory region allocation is shared\n");
- 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-index bdcda83791f97..23e5908a9e8a7 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-@@ -22,7 +22,8 @@
- /*
-  * NE_ENCLAVE_FLAG_VALID_MASK - Every launch flag this kernel passes on.
-  */
--#define NE_ENCLAVE_FLAG_VALID_MASK	(NE_ENCLAVE_PCIE_MODE | \
-+#define NE_ENCLAVE_FLAG_VALID_MASK	(NE_ENCLAVE_DIRECT_MODE | \
-+					 NE_ENCLAVE_PCIE_MODE | \
- 					 NE_ENCLAVE_PCIE_VSOCK_MODE | \
- 					 NE_ENCLAVE_PCIE_VIRTIO_MODE | \
- 					 NE_ENCLAVE_PCIE_NUMA_MODE)
-diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
-index b5545365b4289..aed07a828e3e3 100644
---- a/include/uapi/linux/nitro_enclaves.h
-+++ b/include/uapi/linux/nitro_enclaves.h
-@@ -58,6 +58,17 @@
-  */
- #define NE_ENCLAVE_PCIE_MODE		(1u << 6)
- 
-+/**
-+ * NE_ENCLAVE_DIRECT_MODE - Allocate a slot whose memory the parent keeps
-+ *			    access to. The enclave produces no attestation,
-+ *			    since nothing separates its memory from the VM that
-+ *			    launched it. An %NE_MEMORY_SHARED allocation can be
-+ *			    given to such a slot as a memory region, which a
-+ *			    slot without this flag refuses. Requires
-+ *			    NE_ENCLAVE_PCIE_MODE.
-+ */
-+#define NE_ENCLAVE_DIRECT_MODE		(1u << 1)
-+
- /**
-  * NE_ENCLAVE_PCIE_VSOCK_MODE - Allocate a slot whose PCIe bus holds one
-  *				virtio-vsock device, attached before the enclave
-@@ -439,7 +450,9 @@ struct ne_add_memory_region_args {
-  *			  enclave image goes in before this call. The allocation
-  *			  has to be %NE_MEMORY_PRIVATE, since memory the parent
-  *			  can still reach is not memory the enclave has to
-- *			  itself.
-+ *			  itself, unless the slot was allocated with
-+ *			  %NE_ENCLAVE_DIRECT_MODE, which asks for an enclave
-+ *			  whose memory the parent keeps access to.
-  *			  An enclave's memory is laid out in the order its
-  *			  allocations are given to it, and the offset from
-  *			  %NE_GET_IMAGE_LOAD_INFO is an offset into that layout,
-@@ -460,7 +473,9 @@ struct ne_add_memory_region_args {
-  * * EINVAL				- The argument is shorter than @flags, or @fd
-  *					  is not a descriptor from %NE_ALLOC_MEMORY, or
-  *					  the allocation was made for another enclave,
-- *					  or the allocation is %NE_MEMORY_SHARED.
-+ *					  or the allocation is %NE_MEMORY_SHARED
-+ *					  and the slot was not allocated with
-+ *					  %NE_ENCLAVE_DIRECT_MODE.
-  * * EIO				- Current task mm is not the same as the one
-  *					  that created the enclave.
-  * * E2BIG				- The argument is longer than this kernel knows
--- 
-2.47.1
-
+Shawn
