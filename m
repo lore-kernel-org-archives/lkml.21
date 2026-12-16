@@ -1,75 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416630;
-	b=a5GJzDrc+F7Y6JhR8UFer0nQyTnIYHpMS/3j311crhHr1uDAIzGV4aYqSomGqK1h4Kv+
-	 f2wXBcH2a7Zq9hCiJqPg2yc7DG6zFPhhgzEa2798BNyLbGHGiWzC7OayT7Akw9Wj04fgg
-	 dVghLKwPJtbifz+fDW479qh3jrCprWHDf749lHkPUOEy4VFoD79UBE/8n92tuaMLD2rd4
-	 a1PehFqDHl+/xb6QaB18WkgpPIsFjmDd7QAf7nOdl53momkFljy17c8WI+xzwmZCSHNn2
-	 JM+Pf+oLmVHP0BBNoFkVdS0fkr8aoKz+17pCCQY7wN65Rqz3VtBzWgy3GcnKROL9gdw==
+	t=1797416623;
+	b=nyVRFxhL8Sk/RbRK0G4EBtjmNpTrkmuQAaPR6SCfm2CTbm93x62CFcUZE9momLodmX48
+	 ZJfq6e6biptdW+Q/+QsJfuV2CXsdrapAgaHZF0GLCa+Hao+ujvUXHgxUH99/qX1TE/F5V
+	 8ExgXFLXWq898hGPUSPMQHRcG0DFOhXhPqK/AplHTQEfyerGfj4oPaH6wRhpRFvOmmGd2
+	 1KxoIiKRW01ye5q/P5Lhw1akOfrUHeAOp3H+tnpJ30Mt8Wg0RczatQDTRfUhyyyhmN8Tc
+	 sY/s2NccCcu8wu8nQ8ILywckzEvPKqnDvvwYSeA18Cx1aPOYnkUYO32BVV+/QTlgdoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416630;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=xn7ekcX9PDoy6VO0flG5aiEJJTWmPUmblQoXcMs09qk=;
-	b=YDAGQ5AA50L4HzzYrfo4Vyk5VNMT1U8DLuChKnsfpjZFMIDzlQdB0uS1Z+YLzo2Bn+j9
-	 Ob9EIweP+yqnL/bVgmwMIQyrz/TsmdrrSOO4RgIzU9XiOA7FBoXvYNS8pxLUC+pB9e1Rp
-	 gHk9on03Rw4w6ZcDzo9XlQhhsFvcP0X+lHhqhZ4oezJqOo4UHBwMBDZVzJIS9Khdt7gV1
-	 tZx9FaV65S6QWyYv6SgScd0qe492BeEW22gm3SCPGm70v+b0XD961fEXHGxLl4A5M+utk
-	 RI8d3p0iIqyXswcdu1ILyC5llRGA+6T/ZDVVljxU43YnsWMaltvdJwssoylPHyAWZ8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416623;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=1I5kLEN1kJHt6OrW7CfwxZ8Myo1sVoW2kG6j2PMiFYM=;
+	b=Wuq4bObRoK7jF7CEpz7AI0GDsoXwg69xzNvdKCC46Cxis+6TyjFXmol91RISjGO4I2H3
+	 O+mDZX3nE2sKX5vFgERBPYHpb/ebogyhAPPdiJw+qrf4j1Gr8Ldw3vd3/PkweVkY2xGJr
+	 Esp4ixfTJ+Dg0PeY/j2ncBleaxJqo0qjT4BLiorS3u8D9kevbS/LpKw8nlDsoUqQ+70Te
+	 3wMs8jLkS1sDzjio/A5Chi1oqBfy3zXG6284AWCUMeHOjyY5cj2ShenukhtA66KOR42Cp
+	 oEsPOfg5EuB9Yv4A5SEEYcWr2KCOzIutmrh/s4cBKiC/53/GoXmFmbDFsITv9u3g3MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--stani.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cw94FfyU;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IbQU6nxa;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DD760A6F6C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18DD760A6F6C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--stani.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB74606A6B2;
+	Wed, 16 Dec 2026 10:23:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB74606A6B2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cw94FfyU
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f33438950so395755985a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:23:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IbQU6nxa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797416628; x=1798021428; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xn7ekcX9PDoy6VO0flG5aiEJJTWmPUmblQoXcMs09qk=;
-        b=Cw94FfyU7ULTEtQ8kEx9mRr9SI1d0hkhHCpOOv87cBARVyFb6kQ/4ME+hEWMDxpYDZ
-         t4NqiMP8BEHEVea3V0Le6BzU2if+SQ+EGCWtEDyWrR4fly5wpnZ/RQs1KAIyUUDbFqog
-         O96Sq+4VJ1Rd8QdKKJcsDjZcf+zl1Gpt75P2JkZE0cEoSaOjiwobr4k+CP5alfFRRIER
-         Wencz95sIHlcM1FS5httRmEVeoEVSEH8z+EEWiJM6t5l6vlcAQ/aIPP/XOtynnpUqAYG
-         UpIe9SgeRvwtJ6d2dolha0efIPKwsDOtskVloglQzbDkPjfXJNd53S/DbBklfCVya/Fc
-         VV9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416628; x=1798021428;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xn7ekcX9PDoy6VO0flG5aiEJJTWmPUmblQoXcMs09qk=;
-        b=PGmn4SOQ8G87VgxaiJ/g7CyxOXdZZH9+o+sX2Vn6bI4JOLh/jEQvVTqgZ2u50MN45f
-         ZXDo65Nxbxnpl45qLI9f3D6U3mhrdBHl9DWnxsFdm9VrlYJE9ABxEcVCECRdHFKMl0i8
-         Y3CkR82oafWjCXJxBa/vKtFI0JkGjMIk8zJ551CN6v1O3jxFjrd0myzDgYNTj6OfjZUT
-         hlE9YNBCTnQVoCCdgvUuu0dgRyJroT3fBfUHM+BEH4E13t2ZcWl8NYC30gysAoWLoX8q
-         Z7RpdlfkkmNxi53J1M3Ob05HWTGvs+jq4ke5eEgFyxs3UupFBFZKcuwXY7Zg0T8zW/w2
-         KPlQ==
-X-Forwarded-Encrypted: i=1; AL+hErFHH5g2EQ63+X0V6VE+0UBuGvHUdc5IWTNPvT4bbBvkj9s9OweiDZ8iKda/FaMq1+31DZzek8W8ldz5T/s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrMFGkBunSz/Q4RAIQ9meYsLliQ9KtHnoN7Dzx+H8t+qExfgdM
-	yHPYneMNpfikQTe2dLl0hf80EHBhR8ufCNFO5gl883g1smPf4xSQ6vHW2jgaEPMl978BS2h9AoQ
-	fvg==
-X-Received: from qvag7-n2.prod.google.com ([2002:a0c:f087:0:20b0:923:e591:a0a7])
- (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:460d:b0:949:bed0:b895
- with SMTP id af79cd13be357-94d80fe3708mr298038685a.72.1797416627946; Wed, 16
- Dec 2026 02:23:47 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:23:29 +0000
-In-Reply-To: <20261216102331.1525250-1-stani@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797416624; x=1828952624;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=1I5kLEN1kJHt6OrW7CfwxZ8Myo1sVoW2kG6j2PMiFYM=;
+  b=IbQU6nxauDjcZg4Tm2mtpHL11HcXF8JvhTElgzO6F71YWP3MI8puHORw
+   ZD85bPHkhVoKPunX0uMOrlD1WWj98MWuRNQ9OVNLY9mQAvr6Uz8F5F4ad
+   Mv2VPf3160/K/EhBHGw1e3lcbt7OG7vj7IbTHC3QuWG3foCPOU3Y3CWeE
+   ws/p8e35WHEUScS+G0cBaE6r3XwtQJUC95qjWc8Dhr6lt7MR5rK4CuaLq
+   SY+hz0F8wxulAkKh4EiFwWcTW3hBTBxNQaHshy8XZvYU+aMDUtzWOXc4z
+   q8GgGQD2momRT0rN/U/Xl5nl/AC4rRqASUG/zYFDn4ZNaLdavs2lidKqj
+   w==;
+X-CSE-ConnectionGUID: 52O+ErgNRJKqoXl7QPw1vQ==
+X-CSE-MsgGUID: ZGf5e77oSh+G7RA+UkS5bw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6501116"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6501116"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:23:43 -0800
+X-CSE-ConnectionGUID: jwqmVV+7RY6XYnX1sEUPbQ==
+X-CSE-MsgGUID: OFxYUQESStifNTSyYTB7Fw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17801835"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa006.fm.intel.com with ESMTP; 16 Dec 2026 02:23:39 -0800
+Date: Wed, 16 Dec 2026 18:10:46 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Xiaoyao Li <xiaoyao.li@intel.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org, chao.gao@intel.com,
+	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
+	kevin.tian@intel.com
+Subject: Re: [RFC PATCH 3/3] x86/tdx: Remove __tdcall_ret() and
+ __tdcall_saved_ret()
+Message-ID: <ayJjprTUQDG27mxa@yilunxu-OptiPlex-7050>
+References: <20261216085857.342240-1-xiaoyao.li@intel.com>
+ <20261216085857.342240-4-xiaoyao.li@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,683 +87,20 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216102331.1525250-1-stani@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216102331.1525250-13-stani@google.com>
-Subject: [PATCH iwl-next v2 12/14] idpf: psp: add psp work and tx key
- insertion completion
-From: Stan Iliev <stani@google.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	David Decotigny <decot@google.com>, Madhu Chittim <madhu.chittim@intel.com>, 
-	Emil Tantilov <emil.s.tantilov@intel.com>, Sridhar Samudrala <sridhar.samudrala@intel.com>, 
-	Brian Vazquez <brianvv@google.com>, Li Li <boolli@google.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Daniel Zahka <daniel.zahka@gmail.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216085857.342240-4-xiaoyao.li@intel.com>
 
-Add the PSP work and the completion of the asynchronous TX key
-insertion requests:
-- Add the PSP work on the PSP workqueue, allocated the first time PSP
-  is negotiated and destroyed by idpf_psp_free() on remove, which sends
-  the queued deletion requests. A request that couldn't be sent, e.g.
-  because no mailbox transaction was free, is sent again after
-  IDPF_PSP_RETRY_MSEC: the PSP work is a delayed work. It is cancelled
-  during a reset.
-- Introduce VIRTCHNL2_OP_PSP_INSERT_KEYS (561) and
-  struct virtchnl2_psp_insert_keys_response.
-- Add struct idpf_psp_insert_req, the context of an insertion request,
-  which holds a reference on its keys: it binds the response callback
-  to the keys the request was sent for. At most one request is in
-  flight.
-- Implement idpf_psp_tx_key_inserted(), which publishes the SA index
-  of an inserted key, and idpf_psp_tx_key_failed(). A key deleted
-  while its insertion was pending gets its SA index deleted.
-- libie calls the response callback of a request once, after the
-  reply or the timeout, except on shutdown: idpf_psp_quiesce(), called
-  after libie_ctlq_xn_shutdown() in idpf_vc_core_deinit(), fails the
-  request in flight and drops the delete queue. It also stops queueing
-  deletions until the next core init, under del_lock: the mailbox task
-  still runs, e.g. for late replies, and a deletion queued after the
-  SADB flush of the reset could delete the SA index of a new key. libie
-  only checks the timeouts in the mailbox task: a timer runs it once the
-  request timed out, so that a lost reply in mailbox interrupt mode
-  doesn't block the insertions.
-- The SA indexes of late replies, passed by libie to
-  idpf_recv_event_msg(), are queued for deletion, unless a reset or
-  remove is in progress, which flushes the SADB.
+On Wed, Dec 16, 2026 at 08:58:57AM +0000, Xiaoyao Li wrote:
+> All TDCALL users have been converted to __tdcall(), which passes and
+> returns all registers in 'struct tdx_module_args'.  Remove the now
+> unused __tdcall_ret() and __tdcall_saved_ret().
+> 
+> Leave the 'ret' and 'saved' parameters of the TDX_MODULE_CALL assembly
+> macro alone.  They are still needed by the host side SEAMCALL wrappers
+> __seamcall() and __seamcall_ret().  The same consolidation can be done
+> on the host side as a follow-up, after which the macro can be
+> simplified to always save and restore all registers.
 
-Signed-off-by: Stan Iliev <stani@google.com>
----
- drivers/net/ethernet/intel/idpf/idpf_lib.c    |   4 +
- drivers/net/ethernet/intel/idpf/idpf_main.c   |   2 +
- drivers/net/ethernet/intel/idpf/idpf_psp.c    | 238 +++++++++++++++++-
- drivers/net/ethernet/intel/idpf/idpf_psp.h    |  16 ++
- .../net/ethernet/intel/idpf/idpf_psp_def.h    |  39 ++-
- .../ethernet/intel/idpf/idpf_psp_virtchnl.c   |  57 ++++-
- .../intel/idpf/idpf_psp_virtchnl_def.h        |   3 +
- .../net/ethernet/intel/idpf/idpf_virtchnl.c   |   3 +
- include/linux/net/intel/virtchnl2.h           |  16 ++
- 9 files changed, 372 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index bb6bb1b0e666..7c68980d9a89 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -6,6 +6,7 @@
- #include "idpf_ptp.h"
- #include "xdp.h"
- #include "xsk.h"
-+#include "idpf_psp.h"
- 
- static const struct net_device_ops idpf_netdev_ops;
- 
-@@ -1757,6 +1758,9 @@ static void idpf_init_hard_reset(struct idpf_adapter *adapter)
- 
- 	dev_info(dev, "Device HW Reset initiated\n");
- 
-+	/* Stop sending PSP requests */
-+	idpf_cancel_psp_work(adapter);
-+
- 	/* Prepare for reset */
- 	if (test_bit(IDPF_HR_DRV_LOAD, adapter->flags)) {
- 		reg_ops->trigger_reset(adapter, IDPF_HR_DRV_LOAD);
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_main.c b/drivers/net/ethernet/intel/idpf/idpf_main.c
-index 566d5804c8c1..2fab58f4b02b 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_main.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
-@@ -5,6 +5,7 @@
- #include "idpf_devids.h"
- #include "idpf_devlink.h"
- #include "idpf_lan_vf_regs.h"
-+#include "idpf_psp.h"
- #include "idpf_virtchnl.h"
- 
- #define DRV_SUMMARY	"Intel(R) Infrastructure Data Path Function Linux Driver"
-@@ -180,6 +181,7 @@ static void idpf_remove(struct pci_dev *pdev)
- 	}
- 	kfree(adapter->vport_config);
- 	adapter->vport_config = NULL;
-+	idpf_psp_free(adapter);
- 	kfree(adapter->netdevs);
- 	adapter->netdevs = NULL;
- 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-index ba7e1dc567c6..26527b27678c 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-@@ -5,6 +5,100 @@
- #include "idpf_psp.h"
- #include "idpf_psp_virtchnl.h"
- 
-+/* Delay of the insert request timer after the request timeout */
-+#define IDPF_PSP_INSERT_TIMER_SLACK_MSEC	1000
-+
-+/* Delay before the PSP work sends again a request that couldn't be sent */
-+#define IDPF_PSP_RETRY_MSEC		100
-+
-+/**
-+ * idpf_queue_psp_work - Queue the PSP work
-+ * @adapter: private data struct
-+ */
-+void idpf_queue_psp_work(struct idpf_adapter *adapter)
-+{
-+	if (adapter->psp.wq)
-+		mod_delayed_work(adapter->psp.wq, &adapter->psp.work, 0);
-+}
-+
-+/**
-+ * idpf_retry_psp_work - Queue the PSP work after a request couldn't be sent
-+ * @adapter: private data struct
-+ *
-+ * The request is sent again after IDPF_PSP_RETRY_MSEC, unless the PSP work is
-+ * queued earlier.
-+ */
-+void idpf_retry_psp_work(struct idpf_adapter *adapter)
-+{
-+	if (adapter->psp.wq)
-+		queue_delayed_work(adapter->psp.wq, &adapter->psp.work,
-+				   msecs_to_jiffies(IDPF_PSP_RETRY_MSEC));
-+}
-+
-+/**
-+ * idpf_cancel_psp_work - Cancel the PSP work and wait for it to finish
-+ * @adapter: private data struct
-+ */
-+void idpf_cancel_psp_work(struct idpf_adapter *adapter)
-+{
-+	if (adapter->psp.wq)
-+		cancel_delayed_work_sync(&adapter->psp.work);
-+}
-+
-+/**
-+ * idpf_psp_work - Send the PSP key insertion and deletion requests
-+ * @work: work of struct idpf_adapter_psp
-+ *
-+ * Send at most one request of each kind. The work is queued again when there
-+ * is more to do, or after a delay when a request couldn't be sent.
-+ */
-+static void idpf_psp_work(struct work_struct *work)
-+{
-+	struct idpf_adapter *adapter = container_of(to_delayed_work(work),
-+						    struct idpf_adapter,
-+						    psp.work);
-+
-+	/* The mailbox is initialized again on reset, and released on remove
-+	 * and shutdown, see idpf_psp_quiesce()
-+	 */
-+	if (idpf_is_reset_in_prog(adapter) ||
-+	    test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
-+		return;
-+
-+	if (idpf_send_delete_psp_keys(adapter))
-+		idpf_queue_psp_work(adapter);
-+}
-+
-+/**
-+ * idpf_psp_insert_timeout - Insert request timer
-+ * @t: insert_timer of struct idpf_adapter_psp
-+ *
-+ * libie times out asynchronous requests in the mailbox task, which only runs
-+ * when the CP sends a message in mailbox interrupt mode. Run it once the insert
-+ * request in flight timed out, so that a lost reply doesn't block the key
-+ * insertions.
-+ */
-+static void idpf_psp_insert_timeout(struct timer_list *t)
-+{
-+	struct idpf_adapter_psp *psp = timer_container_of(psp, t, insert_timer);
-+	struct idpf_adapter *adapter = container_of(psp, struct idpf_adapter,
-+						    psp);
-+
-+	queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
-+}
-+
-+/**
-+ * idpf_psp_insert_timer_arm - Start the insert request timer
-+ * @adapter: private data struct
-+ * @timeout_ms: timeout of the insert request
-+ */
-+void idpf_psp_insert_timer_arm(struct idpf_adapter *adapter, u32 timeout_ms)
-+{
-+	mod_timer(&adapter->psp.insert_timer,
-+		  jiffies + msecs_to_jiffies(timeout_ms +
-+					     IDPF_PSP_INSERT_TIMER_SLACK_MSEC));
-+}
-+
- /**
-  * idpf_psp_negotiate_caps - Negotiate the crypto and PSP capabilities
-  * @adapter: private data struct
-@@ -104,13 +198,28 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- 	if (!psp->initialized) {
- 		spin_lock_init(&psp->del_lock);
- 		INIT_LIST_HEAD(&psp->del_list);
-+		INIT_DELAYED_WORK(&psp->work, idpf_psp_work);
-+		spin_lock_init(&psp->insert_lock);
-+		timer_setup(&psp->insert_timer, idpf_psp_insert_timeout, 0);
- 		psp->initialized = true;
- 	}
- 
-+	if (!psp->wq) {
-+		psp->wq = alloc_workqueue("%s-%s-psp",
-+					  WQ_UNBOUND | WQ_MEM_RECLAIM | WQ_SYSFS,
-+					  0, dev_driver_string(dev),
-+					  dev_name(dev));
-+		if (!psp->wq) {
-+			dev_warn(dev, "PSP disabled, failed to allocate the workqueue\n");
-+			return;
-+		}
-+	}
-+
- 	/* Under del_lock: a late deletion reply may be handled meanwhile */
- 	spin_lock_bh(&psp->del_lock);
- 	psp->del_in_flight = false;
- 	psp->del_late = 0;
-+	psp->del_stopped = false;
- 	atomic_set(&psp->keys_removed, 0);
- 	atomic_set(&psp->keys_lost, 0);
- 	spin_unlock_bh(&psp->del_lock);
-@@ -127,10 +236,79 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- 	/* The counters cover the time since the core init */
- 	atomic_set(&psp->keys_allocated, 0);
- 	atomic_set(&psp->del_retries, 0);
-+	atomic_set(&psp->keys_inserted, 0);
-+	atomic_set(&psp->insert_errors, 0);
-+	atomic_set(&psp->insert_late, 0);
- 
- 	WRITE_ONCE(psp->enabled, true);
- }
- 
-+/**
-+ * idpf_psp_quiesce - Stop the PSP work and drop the pending requests
-+ * @adapter: private data struct
-+ *
-+ * Called after libie_ctlq_xn_shutdown(), which discards the asynchronous
-+ * transactions without calling their response callback: the keys of the
-+ * insert request in flight are failed here. The SA indexes queued for deletion
-+ * are dropped, as the SADB is flushed by the reset or remove that follows, see
-+ * idpf_psp_queue_delete().
-+ */
-+void idpf_psp_quiesce(struct idpf_adapter *adapter)
-+{
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+	struct idpf_psp_insert_req *req;
-+	struct idpf_psp_tx_key *key, *tmp;
-+	LIST_HEAD(keys);
-+	u32 i;
-+
-+	if (!psp->wq)
-+		return;
-+
-+	cancel_delayed_work_sync(&psp->work);
-+	timer_delete_sync(&psp->insert_timer);
-+
-+	spin_lock_bh(&psp->insert_lock);
-+	req = psp->insert_req;
-+	psp->insert_req = NULL;
-+	spin_unlock_bh(&psp->insert_lock);
-+
-+	if (req) {
-+		for (i = 0; i < req->num_keys; i++) {
-+			idpf_psp_tx_key_failed(adapter, req->keys[i]);
-+			idpf_psp_tx_key_put(req->keys[i]);
-+		}
-+		kfree(req);
-+	}
-+
-+	/* The mailbox task can still queue deletions, e.g. of late insertions */
-+	spin_lock_bh(&psp->del_lock);
-+	psp->del_stopped = true;
-+	list_splice_init(&psp->del_list, &keys);
-+	spin_unlock_bh(&psp->del_lock);
-+
-+	list_for_each_entry_safe(key, tmp, &keys, del_node) {
-+		list_del_init(&key->del_node);
-+		idpf_psp_tx_key_put(key);
-+	}
-+}
-+
-+/**
-+ * idpf_psp_free - Release the PSP offload resources
-+ * @adapter: private data struct
-+ *
-+ * Called on remove, after idpf_vc_core_deinit(). The PSP device was
-+ * unregistered before.
-+ */
-+void idpf_psp_free(struct idpf_adapter *adapter)
-+{
-+	if (!adapter->psp.wq)
-+		return;
-+
-+	idpf_psp_quiesce(adapter);
-+	destroy_workqueue(adapter->psp.wq);
-+	adapter->psp.wq = NULL;
-+}
-+
- /**
-  * idpf_psp_tx_key_alloc - Allocate the state of a PSP TX key
-  *
-@@ -192,22 +370,74 @@ void idpf_psp_tx_key_put(struct idpf_psp_tx_key *key)
-  * The deletion requests are sent by the PSP work, which releases the
-  * reference taken on @key once the SA index was deleted, see
-  * idpf_send_delete_psp_keys(). No deletion is queued during a reset or
-- * remove: the SADB is flushed by the reset, and by the function reset on
-- * remove.
-+ * remove, nor once idpf_psp_quiesce() dropped the queued ones: the SADB is
-+ * flushed by the reset, and by the function reset on remove.
-  */
- void idpf_psp_queue_delete(struct idpf_adapter *adapter,
- 			   struct idpf_psp_tx_key *key)
- {
- 	struct idpf_adapter_psp *psp = &adapter->psp;
-+	bool queued;
- 
- 	if (idpf_is_reset_in_prog(adapter) ||
- 	    test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
- 		return;
- 
--	idpf_psp_tx_key_get(key);
- 	spin_lock_bh(&psp->del_lock);
--	list_add_tail(&key->del_node, &psp->del_list);
-+	queued = !psp->del_stopped;
-+	if (queued) {
-+		idpf_psp_tx_key_get(key);
-+		list_add_tail(&key->del_node, &psp->del_list);
-+	}
- 	spin_unlock_bh(&psp->del_lock);
-+
-+	if (queued)
-+		idpf_queue_psp_work(adapter);
-+}
-+
-+/**
-+ * idpf_psp_tx_key_inserted - Complete the insertion of a TX key
-+ * @adapter: private data struct
-+ * @key: TX key of an insert request
-+ * @saidx: SA index the key was inserted at, see idpf_psp_saidx_ok()
-+ *
-+ * Called from the insert response callback, must not sleep.
-+ */
-+void idpf_psp_tx_key_inserted(struct idpf_adapter *adapter,
-+			      struct idpf_psp_tx_key *key, u32 saidx)
-+{
-+	bool deleted;
-+
-+	atomic_inc(&adapter->psp.keys_inserted);
-+
-+	spin_lock_bh(&key->lock);
-+	key->hw_idx = saidx;
-+	deleted = key->idx == IDPF_PSP_IDX_DELETED;
-+	if (!deleted)
-+		WRITE_ONCE(key->idx, saidx);
-+	spin_unlock_bh(&key->lock);
-+
-+	/* The key was deleted while its insertion was pending */
-+	if (deleted)
-+		idpf_psp_queue_delete(adapter, key);
-+}
-+
-+/**
-+ * idpf_psp_tx_key_failed - Fail the insertion of a TX key
-+ * @adapter: private data struct
-+ * @key: TX key of an insert request
-+ *
-+ * Called from the insert response callback, must not sleep.
-+ */
-+void idpf_psp_tx_key_failed(struct idpf_adapter *adapter,
-+			    struct idpf_psp_tx_key *key)
-+{
-+	atomic_inc(&adapter->psp.insert_errors);
-+
-+	spin_lock_bh(&key->lock);
-+	if (key->idx == IDPF_PSP_IDX_IN_PROG)
-+		WRITE_ONCE(key->idx, IDPF_PSP_IDX_ERROR);
-+	spin_unlock_bh(&key->lock);
- }
- 
- /**
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.h b/drivers/net/ethernet/intel/idpf/idpf_psp.h
-index 1a49a4961494..0b2ae019b4a0 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp.h
-@@ -8,6 +8,7 @@
- #if IS_ENABLED(CONFIG_INET_PSP)
- 
- void idpf_psp_init(struct idpf_adapter *adapter);
-+void idpf_psp_free(struct idpf_adapter *adapter);
- void idpf_psp_register(struct idpf_adapter *adapter);
- void idpf_psp_unregister(struct idpf_adapter *adapter);
- void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
-@@ -49,9 +50,20 @@ static inline bool idpf_psp_idx_valid(u32 idx)
- void idpf_psp_queue_delete(struct idpf_adapter *adapter,
- 			   struct idpf_psp_tx_key *key);
- 
-+void idpf_queue_psp_work(struct idpf_adapter *adapter);
-+void idpf_retry_psp_work(struct idpf_adapter *adapter);
-+void idpf_cancel_psp_work(struct idpf_adapter *adapter);
-+void idpf_psp_quiesce(struct idpf_adapter *adapter);
-+void idpf_psp_insert_timer_arm(struct idpf_adapter *adapter, u32 timeout_ms);
-+void idpf_psp_tx_key_inserted(struct idpf_adapter *adapter,
-+			      struct idpf_psp_tx_key *key, u32 saidx);
-+void idpf_psp_tx_key_failed(struct idpf_adapter *adapter,
-+			    struct idpf_psp_tx_key *key);
-+
- #else /* !CONFIG_INET_PSP */
- 
- static inline void idpf_psp_init(struct idpf_adapter *adapter) { }
-+static inline void idpf_psp_free(struct idpf_adapter *adapter) { }
- static inline void idpf_psp_register(struct idpf_adapter *adapter) { }
- static inline void idpf_psp_unregister(struct idpf_adapter *adapter) { }
- 
-@@ -63,6 +75,10 @@ static inline void
- idpf_psp_rotation_event(struct idpf_adapter *adapter,
- 			const struct libie_ctlq_msg *ctlq_msg) { }
- 
-+static inline void idpf_queue_psp_work(struct idpf_adapter *adapter) { }
-+static inline void idpf_cancel_psp_work(struct idpf_adapter *adapter) { }
-+static inline void idpf_psp_quiesce(struct idpf_adapter *adapter) { }
-+
- #endif /* CONFIG_INET_PSP */
- 
- #endif /* !_IDPF_PSP_H_ */
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-index 2a3e99f3ad53..1af08092e8f8 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-@@ -6,6 +6,8 @@
- #include <linux/kref.h>
- #include <linux/list.h>
- #include <linux/spinlock.h>
-+#include <linux/timer.h>
-+#include <linux/workqueue.h>
- #include <linux/net/intel/virtchnl2.h>
- #include <net/psp.h>
- 
-@@ -52,6 +54,21 @@ struct idpf_psp_tx_key {
- 	struct rcu_head rcu;
- };
- 
-+/**
-+ * struct idpf_psp_insert_req - VIRTCHNL2_OP_PSP_INSERT_KEYS request
-+ * @adapter: adapter the request was sent for
-+ * @num_keys: number of keys in the request
-+ * @keys: keys of the request in request order, with a reference each
-+ *
-+ * The request is the context of the response callback: it binds the response
-+ * to the keys it was sent for, see idpf_psp_insert_keys_cb().
-+ */
-+struct idpf_psp_insert_req {
-+	struct idpf_adapter *adapter;
-+	u32 num_keys;
-+	struct idpf_psp_tx_key *keys[] __counted_by(num_keys);
-+};
-+
- /**
-  * struct idpf_psp_rx_key - PSP RX key allocated by the CP
-  * @spi: SPI of the key
-@@ -87,14 +104,25 @@ struct idpf_psp_rx_key {
-  *	   lock, see idpf_psp_get_stats()
-  * @initialized: the locks and lists below were initialized, the first time
-  *		 PSP was negotiated
-- * @del_lock: protects @del_list, @del_in_flight and @del_late
-+ * @del_lock: protects @del_list, @del_in_flight, @del_late and @del_stopped
-  * @del_list: TX keys whose SA index is queued for deletion
-  * @del_in_flight: a deletion request is in flight, see
-  *		   idpf_send_delete_psp_keys()
-  * @del_late: SA indexes reported deleted by late replies received while
-  *	      @del_in_flight, beyond the ones counted as lost, see
-  *	      idpf_psp_recv_late_reply()
-+ * @del_stopped: no deletion is queued, from idpf_psp_quiesce() until the next
-+ *		 core init
-+ * @wq: workqueue of @work
-+ * @work: sends the insertion and deletion requests
-+ * @insert_lock: protects @insert_req
-+ * @insert_req: the VIRTCHNL2_OP_PSP_INSERT_KEYS request in flight, if any
-+ * @insert_timer: makes the mailbox task time out a lost insert request,
-+ *		  see idpf_psp_insert_timeout()
-  * @keys_allocated: RX keys allocated
-+ * @keys_inserted: TX keys inserted into the SADB
-+ * @insert_errors: TX keys whose insertion failed
-+ * @insert_late: SA indexes of late insertion replies, queued for deletion
-  * @keys_removed: SA indexes deleted
-  * @keys_lost: SA indexes that couldn't be deleted
-  * @del_retries: SA indexes retried after a failed deletion request
-@@ -126,7 +154,16 @@ struct idpf_adapter_psp {
- 	struct list_head del_list;
- 	bool del_in_flight;
- 	u32 del_late;
-+	bool del_stopped;
-+	struct workqueue_struct *wq;
-+	struct delayed_work work;
-+	spinlock_t insert_lock;		/* protects the insertions */
-+	struct idpf_psp_insert_req *insert_req;
-+	struct timer_list insert_timer;
- 	atomic_t keys_allocated;
-+	atomic_t keys_inserted;
-+	atomic_t insert_errors;
-+	atomic_t insert_late;
- 	atomic_t keys_removed;
- 	atomic_t keys_lost;
- 	atomic_t del_retries;
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-index 6b1b48ddc200..d0b2727e4153 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-@@ -431,7 +431,8 @@ static void idpf_psp_delete_done(struct idpf_adapter *adapter,
-  *   idpf_psp_recv_late_reply(). A late reply received while the request is in
-  *   flight may be its own, once it timed out: it is counted once the request
-  *   settled, see idpf_psp_delete_settled();
-- * - a request that couldn't be sent is retried the next time the PSP work runs.
-+ * - a request that couldn't be sent is sent again after a delay, see
-+ *   idpf_retry_psp_work().
-  *
-  * Return: true if SA indexes are still queued for deletion, false otherwise.
-  */
-@@ -549,10 +550,52 @@ bool idpf_send_delete_psp_keys(struct idpf_adapter *adapter)
- 	list_splice(&batch, &psp->del_list);
- 	spin_unlock_bh(&psp->del_lock);
- 	net_warn_ratelimited("%s: request not sent: %d\n", __func__, err);
-+	idpf_retry_psp_work(adapter);
- 
- 	return false;
- }
- 
-+/**
-+ * idpf_psp_insert_late - Delete the SA indexes of a late insertion reply
-+ * @adapter: Driver specific private structure
-+ * @buff: VIRTCHNL2_OP_PSP_INSERT_KEYS reply
-+ *
-+ * The keys of the request were failed when it timed out: delete the SA indexes
-+ * they were inserted at.
-+ */
-+static void idpf_psp_insert_late(struct idpf_adapter *adapter,
-+				 const struct kvec *buff)
-+{
-+	const struct virtchnl2_psp_insert_keys_response *resp = buff->iov_base;
-+	struct idpf_psp_tx_key *key;
-+	u32 i, num_sa_indexes;
-+
-+	if (!resp || buff->iov_len < sizeof(*resp))
-+		return;
-+
-+	num_sa_indexes = min_t(size_t, le32_to_cpu(resp->num_sa_indexes),
-+			       (buff->iov_len - sizeof(*resp)) /
-+			       sizeof(resp->sa_indexes[0]));
-+
-+	for (i = 0; i < num_sa_indexes; i++) {
-+		u32 saidx = le32_to_cpu(resp->sa_indexes[i]);
-+
-+		if (!idpf_psp_saidx_ok(adapter, saidx))
-+			continue;
-+
-+		atomic_inc(&adapter->psp.insert_late);
-+		key = idpf_psp_tx_key_alloc();
-+		if (!key) {
-+			atomic_inc(&adapter->psp.keys_lost);
-+			continue;
-+		}
-+
-+		key->hw_idx = saidx;
-+		idpf_psp_queue_delete(adapter, key);
-+		idpf_psp_tx_key_put(key);
-+	}
-+}
-+
- /**
-  * idpf_psp_recv_late_reply - Handle a late reply to a PSP request
-  * @adapter: Driver specific private structure
-@@ -564,6 +607,8 @@ bool idpf_send_delete_psp_keys(struct idpf_adapter *adapter)
-  * are counted as removed. The ones beyond the SA indexes counted as lost may
-  * be the ones of the deletion request in flight: they are counted once it
-  * settled.
-+ * The SA indexes of an insertion reply are deleted, see idpf_psp_insert_late(),
-+ * unless a reset or remove is in progress, which flushes the SADB.
-  * A key rotation reply is logged: the request failed, see
-  * idpf_psp_key_rotate(), so a rotation applied late is handled as one that
-  * the CP did on its own.
-@@ -607,6 +652,16 @@ void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
- 					      U32_MAX);
- 		spin_unlock_bh(&psp->del_lock);
- 		break;
-+	case VIRTCHNL2_OP_PSP_INSERT_KEYS:
-+		/* Not during a reset or remove: the SADB is flushed, and the
-+		 * SA indexes can't be queued for deletion, see
-+		 * idpf_psp_queue_delete()
-+		 */
-+		if (idpf_is_psp_ena(adapter) && !ctlq_msg->chnl_retval &&
-+		    !idpf_is_reset_in_prog(adapter) &&
-+		    !test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
-+			idpf_psp_insert_late(adapter, buff);
-+		break;
- 	default:
- 		break;
- 	}
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-index c2be65e541be..69a61fa421e0 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-@@ -6,6 +6,9 @@
- #include <linux/net/intel/libie/controlq.h>
- #include <linux/net/intel/virtchnl2.h>
- 
-+/* Timeout of the asynchronous VIRTCHNL2_OP_PSP_INSERT_KEYS requests */
-+#define IDPF_VC_XN_PSP_RESPONSE_TIMEOUT_MSEC	(60 * 1000)
-+
- /* PSP key insertion and deletion requests must fit in one mailbox buffer,
-  * which limits the number of TX keys and SA indexes per request.
-  */
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index a36e8f4c0fca..c7e685d829d7 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -3284,6 +3284,9 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
- 	if (remove_in_prog)
- 		libie_ctlq_xn_shutdown(adapter->xnm);
- 
-+	/* The mailbox transactions were shut down in both cases */
-+	idpf_psp_quiesce(adapter);
-+
- 	cancel_delayed_work_sync(&adapter->serv_task);
- 	cancel_delayed_work_sync(&adapter->mbx_task);
- 
-diff --git a/include/linux/net/intel/virtchnl2.h b/include/linux/net/intel/virtchnl2.h
-index b3609f66761d..a0a6c840b273 100644
---- a/include/linux/net/intel/virtchnl2.h
-+++ b/include/linux/net/intel/virtchnl2.h
-@@ -86,6 +86,7 @@ enum virtchnl2_op {
- 	VIRTCHNL2_OP_DEL_FLOW_RULE			= 553,
- 	/* Crypto/PSP opcodes */
- 	VIRTCHNL2_OP_PSP_ALLOCATE_KEYS			= 560,
-+	VIRTCHNL2_OP_PSP_INSERT_KEYS			= 561,
- 	VIRTCHNL2_OP_PSP_DELETE_KEYS			= 562,
- 	VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST		= 563,
- 	VIRTCHNL2_OP_CRYPTO_GET_CAPS			= 564,
-@@ -1989,6 +1990,21 @@ struct virtchnl2_psp_allocate_keys_response {
- };
- VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_allocate_keys_response);
- 
-+/**
-+ * struct virtchnl2_psp_insert_keys_response - Insert PSP TX keys response
-+ * @vport_id: Virtual port ID
-+ * @num_sa_indexes: Number of allocated SA indexes, at most the number of keys
-+ *		    requested. On partial success the insertion stops at the
-+ *		    first failure.
-+ * @sa_indexes: Flexible array of allocated SA indexes
-+ */
-+struct virtchnl2_psp_insert_keys_response {
-+	__le32 vport_id;
-+	__le32 num_sa_indexes;
-+	__le32 sa_indexes[] __counted_by_le(num_sa_indexes);
-+};
-+VIRTCHNL2_CHECK_STRUCT_LEN(8, virtchnl2_psp_insert_keys_response);
-+
- /**
-  * struct virtchnl2_psp_delete_keys_request - Delete PSP TX keys request
-  * @vport_id: Virtual port ID
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Ah, this solves my comment in Patch 1.
