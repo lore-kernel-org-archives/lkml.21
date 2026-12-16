@@ -1,82 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413622;
-	b=hax/bdW73ZVnD733ei96TSYNRraFH/Po8Vvfqc241DN7tBREa2o0To/dipVGA0iTyAJ/
-	 fqIo0e9mfU4NFE6nAYLfYzcPhimGnTzr7OqLYXSQE4JG755l1VVOZnVCRq/D8r3sl3Xt1
-	 YJv/r/Hc9N4dmHcApHFf3Q0QaNpgz6cPMr6+CgM6CK4Oondxegl4rWwyW/5MVxnMfeTib
-	 Y7h5pJvDFYz0zyTEyGtdh4TJ1CrhTLzadr58HqC6RpA/jRQ+DA51s+W8owp61F5Nr+ijm
-	 55ADgols9QNIvqgPoZ4pDzqZuUZIIbRuJ9/h+BdAc041kCoR75NF/2rFk2ykk7khIoA==
+	t=1797413621;
+	b=XwoUqfuubDOfo9D+54c3j6pp8xcD2kNUlxyS9SjytV6sguQ2MBPxR473gADLg7pUpDI4
+	 /KXzq+mi3xIeUlGuV5MtzjJPIbPNGKkg1B55wrX23AT53st6xxbOa7+fpSoBca1mOLBxs
+	 7AqQCYTPl6eVp6Ba08s1bX7urfc40Zq7mRrsKQ0PFZnlgbArxW8TzN65GhM8VuP2+myFP
+	 fPswTAlXIjBZ/iYND2slNXkF8QW1+GGDkeCS2lOLu/n9oZsf+bggOjkyAzp6buX99Y1iZ
+	 LSJKgMnRNN2+T0qt7dITG+9VUjRSjiezFhkJhXLcpnH3WTZFNIceaJgv6VZv9aAZO3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413622;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LUgqN6o+clbVR1/o0W0F7jx8fbGYxjEVsHJFRbL8jxE=;
-	b=weS13EO/lYbPYjDx6Yt9p1dF+3naf7kaY5kqPZfWQHMWEKh+AFeH6Tr3NiWT4QqmPp8E
-	 4VA+Xg8lBSpuA5PiZ1ZotukrBQzyTtt4Yb+NGjIWftbmnIqGlQicL8rG//DCAmUwnb+oi
-	 MS2hIlH/5IqGiQRKY+zhWz0N0Q/w+VCcorqFT4j6NcGIBNZTo55+OQq1dHwq5NOYw4WLa
-	 qc2HDMqb6NLNcjcWcUNr3JCeagBauflI3GAXxw4BhJataTBTWii0SvcixdUKqNqXxT/27
-	 gCKdcjMH7gD/IrVerRTTdtJpfq5/mtiPfEDSh1k3aWzY8Yz+DiQ8ZT637NJoAWQ4NMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=Um9QHgLIJ9zATi+470s7rplOWdvmce3xWJ0lxD4HKU0=;
+	b=jVCqO+AjU67YVrY7kCbOkHENXJeaumNnABHsycaNJuiAqpnFsyhJJACQIWhzhMP0DSsP
+	 7TeM0HmdtuhWTuxLDYnxe9pfiABeaFdMqMVSYJ03hUVK6I9/oqhCPRTFIB+BvkFdqjFcV
+	 C4ep/aOeAsRcSb4O7R+r1+hvvRF2sh5Bg5/xHMqThMoLPmFTv62n9BXxQMcg16QLQMeQV
+	 NGvE5sgN7FTDUSW8fMBLGNl6ry4SSsLcRRpJYuTetD/3zfMaWbAYnSoSRPonj9Z9RHDlj
+	 vDrcww28oQ2FQLjFWrDXqwpyxfSz+yXJJh0zvnGRirIt59MR+duBa/T9MyOaxwX3V8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sCue7Mya;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=NFxZOtgP;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4074F606A324;
-	Wed, 16 Dec 2026 09:33:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4074F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C4E606A32C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C4E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sCue7Mya
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UP3Y1533901;
-	Wed, 16 Dec 2026 09:33:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LUgqN6
-	o+clbVR1/o0W0F7jx8fbGYxjEVsHJFRbL8jxE=; b=sCue7MyaGCgvmDckRcuGHw
-	qRxa/sDMOAHdFVplcTsB8BG8gbq8vErwuaXI2Bx4ZkrVoiains9Rc8GK8s47IWqL
-	xG5nNPuZC3Yahd+SpkHcte9WhyuBzpUStFrYV5QHn8OFg1NZ/7PImrIJHZiiCd//
-	yGQLHOzUeEaY6dli3JdRZjbl1lZTEX1yaH2odsJmLZznubrjX6lQA3K8l26T96l8
-	bP8Gec47k+0Im6LN5aNYDeuByv2Hu1mTLN5BDVCku97TGvhHZn6VuvWXscFvwhJI
-	zSr/Dlv5Oufv3TVUom1CaJnDJNw/ruya5wUyfx0GL/4PmeLaYFzbwN5re7tALxQw
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemn283-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 09:33:11 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JV3n1066661;
-	Wed, 16 Dec 2026 09:33:10 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k34veb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 09:33:10 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG9X5p141419158
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 09:33:05 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C689820043;
-	Wed, 16 Dec 2026 09:33:05 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8D81E20040;
-	Wed, 16 Dec 2026 09:32:58 +0000 (GMT)
-Received: from [9.39.28.232] (unknown [9.39.28.232])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 09:32:58 +0000 (GMT)
-Message-ID: <52e594c6-f96a-4cba-9848-d63b53dd90f7@linux.ibm.com>
-Date: Wed, 16 Dec 2026 15:02:57 +0530
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=NFxZOtgP
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so2646704a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:33:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797413619; x=1798018419; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Um9QHgLIJ9zATi+470s7rplOWdvmce3xWJ0lxD4HKU0=;
+        b=NFxZOtgPm+K52MUOt9UD0wfPtL5yQSH9pUVHUTCCWNMX/68IJr+uPOTDOMkpPkvBAa
+         YN8CvVgzPDbIt/GSHVcEzN2mfdWwMPHgol/WTBOuS4CgULGhLgJ+rEefRLBQ1FeAFvQD
+         jQrAeIfoNBa7PbjM9MYAcXmY27DA64gWxa0PTOPvKV5S9lcbL1DByPOYwcxkbN5ywfB/
+         nSJcLamP47uBjzQ+l9FZqr4RfBwbeoduU+bqAXDyxh0DYNbrKyAdLY/3CJXfOdbReAgG
+         GG0iqwJCv+UArLySK3P+UFjatYxeo8gffAfXM9X6chSFVcwO663pqbsJnazTOi3QUOsg
+         g/jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797413619; x=1798018419;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Um9QHgLIJ9zATi+470s7rplOWdvmce3xWJ0lxD4HKU0=;
+        b=k84MrzlTQmhN8GnRXbyNW5m89wUc5a6soi7+SFvv9YRdbkWd8/8kKfmZIe3AdD6Al/
+         8cJdQsgr6oYGD1C22ZzLuw/F2DcM+l66oS3vW4eYjcyAXTbE9DdeWFKdZApuDX7oYiz/
+         /jXbYHwIMxGpqdeK35HL4IOEReoiEgj9j5MP+Dtf+KtaKltvDG1QQ73pPUS9eqe5dXN7
+         kTaouINwqHE2WqxSg9g/vUnTFpP/BGW2c1BAO64z/5+8HP42YCZTXqqYdzb/n0qxVbHT
+         1+pnJJNGSVmNxQVyzTt9ghZx1jt5t7zcDap/4AuhPAV4dT6/QTK0l6G4mjXb8I7f0fkX
+         k7MQ==
+X-Forwarded-Encrypted: i=1; AL+hErGkQLKhz7tWxZNN7JWKPTiutQkmIxOJDdjD6Kar198LXu9wxTSzSZZmRmHZFEOYacl9PLlUC/KBbjiykZ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4zi4m4XR+HsgEAboE/CQUmcVcTs5jXsDJYv/UfyZDtyWuaXxh
+	38iptviMDcrV22XRzIMIh+KnaK2DdaOtBrQV3foTm4pn8yecRjmh/xJtHIMIk3MXsL8=
+X-Gm-Gg: AZFdTZdqV+ZJxEU9Igf+LAVifE7GdWed6Kpl10g7urFcQ5Z9/L2fH5Bb+nXqPbJiBj8
+	Mpw2hWbdx3vAhLmKzn5L/tl31S/uFhSDOnsh2UhQ3GhrNLCa3hPHqLvHib5aNOrapWV9xQO+s6L
+	47Dz1HriRVgCdfNJYVmaQsqQYLTin9WwARJcV1rxceMGjiqwoMEEDd3ojXhTOFVEXzyI8hBMIrg
+	/KbIvhYdygmEhieOnPJirh2cFjo1w7Tdd/QVg334r08ciwbWGvO4X8+1VJGnCP6RioKS20QwItR
+	kKPaz6DcJVS7vb8EybLDcQHLcq/oNr963LpSfK4pJyxF0kJYiELti+oIhMj9cZyof+enSwePW2X
+	8UISyJXJ+66dR1Eve4XiDr6NX7UPqXt+y7mQCCgNDDL69emjaPfMMA6J/4fiQGeS7Z2eQZuw3Oc
+	IBAN5tuH7WDeMdqQzKAS+ll1TGrO974jEt5Q1iLF3+WjqHhMZvm/pxHFmyWowYa90ZSyybkgJcS
+	Nd4gNh4XSvrxBiF4k1cfRs8YEf5bDET3VgQQBnJ9XtRWCblM1w3b2fWOWunmQO9gBbz3wiWaxdg
+	jRyKm4EIeYYHi8KOJdlkeFy2dEx4j0BLQ5XIdS0lS+OjOFlEcUwWKhf7CjSIh7kN/pc+29Q/mGj
+	ATWv7BbFRqxO1PXDH4E0=
+X-Received: by 2002:a05:6402:c4c9:10b0:6ba:1331:9314 with SMTP id 4fb4d7f45d1cf-6c92f210fefmr1080968a12.4.1797413618693;
+        Wed, 16 Dec 2026 01:33:38 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c971a5955fsm531922a12.27.2026.12.16.01.33.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:33:38 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,123 +88,74 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/6] virt: steal_governor: remove the minimum
- elapsed-time check
-To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-5-ynorov@nvidia.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <20261215022449.1757605-5-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzNyBTYWx0ZWRfX2y7J93QEJasf
- lpfRG++0/mwx6ybathH5VPp8Nes86z85fn8V+OsyTrvNMv6h3lB9xgguu/I7ZMAR2/Xp9AShT0G
- Ffoffw/eUEYLaDb2L2l7ot+kYZfy8Yo=
-X-Proofpoint-GUID: B2KWN0Ms8aoVDKHH942zNbe11K2F3zYB
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b225ad7 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=Ikd4Dj_1AAAA:8
- a=VnNF1IyMAAAA:8 a=Ju6JnfByJVP8HGpHArIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: PlR4cJytm-aKsUJAOmPqLzwSd9UVXzl1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzNyBTYWx0ZWRfX4XAz0P322/cr
- fFW5ByDJOG/TdhijZhE4xAfk+VuUmdWwq76cb9KAsh2jTOPG5/PtUCFUBq2cJMXQhljCdXcK/ex
- 93gEE4sAYtIOj3g9NsAGRkPvNQPSYMBJITzuog4T9s0YV+DIZmbNoIABZJ0AwCZ9ST+5DZWT4P1
- YcufCWR8o0x83LqgJ8YC4w68jWjlykAcuWA5jEmwpotHFL7KVMPycEMFGOA385S5t1051mVzZJp
- id2Q+H8hTAfcZJLIkFUALsop0uB/cD+ag4+eGhimduFfQoay/wvoFQxDI042j4WOwXUjcfm7zo9
- cVP/zGVfe8YxMrfZe0DtrC9T9pzZtzxCPrrwOE2qgviLvLYKMBH6t87mYHhAh45RSoIM7dhyeZ8
- OaKlKo52QD++m2FupOjFuE4H4pihWoNSVEKLcqZ2KpIbVIwhrA52YEfLbVrRTA51UEOwy5HVYGG
- rp9g6luCm3h0JjcAqMQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160037
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 10:33:37 +0100
+Message-Id: <DNM1Y8O2Z2UN.2WPZMZ2YEWZP3@fairphone.com>
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, "Luca Weiss"
+ <luca.weiss@fairphone.com>, =?utf-8?q?Micha=C5=82_Szczepaniak?=
+ <m.szczepaniak.000@gmail.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Joerg Roedel (AMD)"
+ <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy"
+ <robin.murphy@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Konrad Dybcio" <konradybcio@kernel.org>, "Rob Clark"
+ <robin.clark@oss.qualcomm.com>, "Bjorn Andersson" <andersson@kernel.org>
+Cc: <linux-arm-msm@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for
+ instances on MSM8974
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com> <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com> <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com> <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com> <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com> <8ca2cf12-82d6-4dd1-a426-f9ec29ae68f6@oss.qualcomm.com>
+In-Reply-To: <8ca2cf12-82d6-4dd1-a426-f9ec29ae68f6@oss.qualcomm.com>
 
-Hi Yury.
+Hi Konrad,
 
-On 12/15/26 7:54 AM, Yury Norov wrote:
-> The governor queues its worker with a sampling interval of at least
-> 100ms, so its one-millisecond elapsed-time check is redundant. The
-> existing denominator clamp already prevents division by zero when
-> calculating the steal ratio.
+On Wed Dec 16, 2026 at 10:23 AM CET, Konrad Dybcio wrote:
+> On 12/16/26 10:03 AM, Luca Weiss wrote:
+>> On Mon Dec 14, 2026 at 5:24 PM CET, Luca Weiss wrote:
+>>> On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
+>>>> On Thu Oct 15, 2026 at 9:59 PM CEST, Micha=C5=82 Szczepaniak wrote:
+>>>>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
+>>>>>
+>>>>>> Qualcomm MSM8974 platform has five SMMU instances, used by display, =
+GPU,
+>>>>>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU =
+v1
 >
+> [...]
+>
+>
+>>>> @Dmitry: I still need to try your suggestion... didn't have much time
+>>>> for this platform lately :(
+>>>
+>>> Quick self-update: tried with this diff that I made a while ago and it
+>>> works much much better! When starting up kmscube there's still a hang
+>>> but after it works.
+>>=20
+>> So I tried a bit more now, just oxili_gdsc is not enough but ".flags =3D
+>> ALWAYS_ON," for oxilicx_gdsc (which also keeps oxili_gdsc on since
+>> that's the parent) is what's making it work (with that initial hang, but
+>> still)!
+>>=20
+>> Dmitry, any clue what a proper fix would be?
+>
+> oxilicx_gdsc powers the MMU. Downstream also takes the gx(/non-cx)
+> gdsc vote on that (also on a4xx, but not on a5xx onwards)
 
-Thanks for cleanup.
+gpu_iommu already has "power-domains =3D <&mmcc OXILICX_GDSC>;" in
+Dmitry's patches, so it should already be on when required.
 
-It was likely to never happen and but safe bailout instead of taking decisions
-on small interval.
-  
-> The following patch adds a hook on hotplug events. It may trigger this
-> error path pointlessly. Just drop it.
-> 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+And oxilicx has set the parent to oxili(gx), so that one should also be
+on then.
 
+Then I'm thinking about gdsc flags but I don't see any reference in
+downstream to any flag that should be different. I think I've seen
+patches for various SoCs to change PWRSTS_OFF_ON to some other one. Not
+sure...
 
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-
-> ---
->   drivers/virt/steal_governor.c | 6 ------
->   1 file changed, 6 deletions(-)
-> 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index bd6aad75904e..311bd1ea0f20 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -220,11 +220,6 @@ static void steal_governor_loop(struct work_struct *work)
->   	now = ktime_get();
->   	delta_ns = ktime_to_ns(ktime_sub(now, sg_ctx.time));
->   
-> -	if (unlikely(delta_ns < NSEC_PER_MSEC)) {
-> -		pr_err_ratelimited("work scheduled too soon delta_ns: %llu\n", delta_ns);
-> -		goto requeue_work;
-> -	}
-> -
->   	curr_steal = get_system_steal_time();
->   	delta_steal = curr_steal > sg_ctx.steal ? curr_steal - sg_ctx.steal : 0;
->   	sg_ctx.steal = curr_steal;
-> @@ -251,7 +246,6 @@ static void steal_governor_loop(struct work_struct *work)
->   		return;
->   	}
->   
-> -requeue_work:
->   	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
->   }
->   
-
+Regards
+Luca
