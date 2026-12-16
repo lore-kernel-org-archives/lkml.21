@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447280;
-	b=CDDHgH/5jeiDe/tE300rPIjy2JJ/jxKZqfvXlwiuqevtWp+su7sqalrDB43vm2cDIhRr
-	 IY5mlh21YiWx5nRJ8eevG3kWQg4cYlKmKTUZoFxrYom/1FwBdIEaPP+yTZbd8h9VB2W8L
-	 UyYKBlofWX5/dJDstXl7ExbHToVAJPt/rvTDSRkSJ1zpw/P+MRtMTpujyRFVVeoZnm+eS
-	 Z9JkKwGiki80UAPW7Mz9TVBLw4FV0RIF1/zdKNgS5C4fAvflTL1rLtnS/ByyrcXnfSFp0
-	 WmzdnTwD5YVYSH5h2barMKpYN6eMqS5WxsBkSXQZDg6B5Woz/cIkJEm4wt0j9/4SulA==
+	t=1797447293;
+	b=itvxJ3BOdVe5VmcP5PxpMJCN9ylCvoPoNjyr/fAbjVYsuTbeVyWXG87tYo4UIuOwlwic
+	 8NdinD7ygqsuOLGBLi5Krs7Jckwh1eLKhvnjeE+MpVu89cagak3XGeu9XI9DUjVuSGfri
+	 eKbTan4f67Jzr55oje6WsFLzlGiHvZTorYOKMIaGQIFdGkkw3mIAxBlORmk5TZl8X0L61
+	 o0zp/7nXVsZLodl1d8aR4O4iCn+gcC6Tjk0lSBuO1zCQdMSiBlp2WNNacGyiOirA2s+/O
+	 EPIG4wFwpAp4238awY6zbVb3cuBwnurALNO1DB3nE8WQEvJBfQfbHj17L2SWwJ13FnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447280;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ljXeRBsXW13iOt+7EYQL+eg+/hxoMwEzxTShKHNzF/k=;
-	b=k29vgMXjb6IOLEGtngb7BRLkvg+FK25Hu8x1h+VC45QW2Ve8GTJ7ZWK4lYOWyiDRtg1C
-	 3LPnka46ydbYZpDnRkYZsKaboAoBJkbDqg1UHm+DSSL8Rt1hsEa7POPZz7m6CSCbCbGWB
-	 5orqcQfAUGLXFUPviyMMcibZdLn0V3L7rwixJ6u4yD0ZF8YLumpc6f90HJh8TgyWj/f/q
-	 RJIoMYwAY4MqJaPE+YAsmdv3CMvn9dv98P+sApaacRxomBtxFAbbV8/mvy4y2wZeB7Qan
-	 CjHFFniYCkaZhPC1nduZ5x2up9y02uv6yVDi7CsFMgnQfejX+b+CDjYjQ1H0Aory92g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447293;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kCF7h3uCyrHmyEwQ8ylmQvI1MfK94BCPYXCmgjjzZGo=;
+	b=nyePPq9IJ0pDa7WZpQF3eGpmDQzAvAjoPZ0qJN8aW3xnZeox/w0mECLEKkKC9YutVFHq
+	 q5u3486rfbsPN2hHmh+/K1nTxaJzhfiAKXvYHcNaksOKgqvgNajuQUCjhwkUwCdmXzSbS
+	 ToE2NuVX2bCIv5OMx33iBqdLxtYiFUCA/drE5ZQw58HeQgS8oqNdyf0lYRtDQVPY0oS2d
+	 Wd3SCaeFS5rH4Nbkh5V7Q4roGskLKt2GrTuQ1ZxucAWbVe+GZ8xbkzQfyHyt29/5sde8G
+	 Q17LSB3SlHVfOyCOB7oYJfmGdBLtOzEsMmThs6sH2OI/TXtuwtKQXorY1U5EvtUXFDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESoqHeVs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GPJqUNZH;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1550606A320;
-	Wed, 16 Dec 2026 18:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F892606A322;
+	Wed, 16 Dec 2026 18:54:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F892606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESoqHeVs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F731F01562;
-	Wed, 16 Dec 2026 18:54:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447280;
-	bh=ljXeRBsXW13iOt+7EYQL+eg+/hxoMwEzxTShKHNzF/k=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ESoqHeVspR6LvOCrFPkBsuCe2vLh10e/Uc5fvB9tBji9ogy5hTBCuPrTK6beJxa9z
-	 uZDurj3yeVfHUhDKbxyS+vlkrGTBlnzcHtWJMwGqtyWGuwBg6AvPcPEKCMpYsSFm/t
-	 +XwIy1e0w6gcZolql/cF5z9FHJ+dTz3KnZOenWvrbu7bgBbFCYTu1+AaMU5gcF62yG
-	 eOqfURBwgS6td36AilRb4Mc0qJg5vXI+b+Wrj6Qy2VGG4aEFC0sCHnwpue+ILrBKkY
-	 bZmJkoeeALcsvC/l42uiQdEv0KHXnPzk6GRFnF+m++Cb654a/GAiD2F9COj/IJ/9I0
-	 rgjGA7118tYaw==
-Subject: Re: [PATCH net-next v16 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
- ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 18:54:38 +0000
-Message-ID: <179744727884.3136.18156986134418819983@kernel.org>
-In-Reply-To: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
-References: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GPJqUNZH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797447292; x=1828983292;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=kCF7h3uCyrHmyEwQ8ylmQvI1MfK94BCPYXCmgjjzZGo=;
+  b=GPJqUNZH2cXjJ/d3tRoOjGM22lqlTzebEFtzQHf8LA4dtJNTXDY2FIp4
+   h8TRIIVR6liFc/wpTEPAnKXiilxOKdYh0eghs/zp56VSdBoT1h0zuHP82
+   NSMksYqse3PeKxokl29SxGm0hiypuJIsMVbEHwbumqJjwuAmm3GdYDF9R
+   h89b5/MSlyT/fu9/+7EciQfmrswNfc/AVi2Q1xPsARfsNW+FwZTU4a++Y
+   Pp7QKSQBxM9PoIYbNMgR/NHsvvaeYCtgSAfAJvv0gvwiZS2EyD0BHLnIs
+   xypbjZCjUwRHIDFpnDjX2Big8SXNFzxLDT/ktww2o6u2YgSGcvMtu7Qyq
+   g==;
+X-CSE-ConnectionGUID: k+fKTCISQ5K3mvFkaQARIg==
+X-CSE-MsgGUID: SePb+HS7TDymxCJyH/P2VQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6593474"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6593474"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:54:51 -0800
+X-CSE-ConnectionGUID: kNhLx0wpSM+Ug2xvcOnUEA==
+X-CSE-MsgGUID: awcEldPpSSGiehdCKNNbSg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17948193"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:54:49 -0800
+Message-ID: <8757a2da-e320-427c-aae5-334d30f97109@intel.com>
+Date: Wed, 16 Dec 2026 10:54:44 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,168 +73,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 03/51] x86/tsc: Ensure that TSC recalibration doesn't
+ run if TSC frequency is known
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-4-seanjc@google.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20260806233609.212337-4-seanjc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On 8/6/26 16:35, Sean Christopherson wrote:
+> When attempting TSC recalibration post-boot, which is only done for ancient
+> CPUS (P4 and K7) on SMP=n kernels, assert that the TSC frequency isn't
+> known (explicitly provided by hardware) by way of MSR or CPUID, and bail if
+> the impossible happens.  In practice, recalibration and TSC_KNOWN_FREQ are
+> mutually exclusive, as TSC_KNOWN_FREQ will only be set when running on
+> hardware that was released decades after recalibration was obsoleted, but
+> but it's hard to see that, especially when looking at just the TSC code.
+> 
+> Note, the WARN can likely be tripped by running in a virtual machine and
+> concocting an impossible CPU model, e.g. by combining a P4 signature with
+> CPUID 0x15.  This is working as intended, as such a virtual CPU model is
+> wildly out-of-spec and is not supported.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Wow. recalibrate_cpu_khz() is a real gem.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+So, practically, this code isn't even *compiled* on UP builds. If
+killing recalibrate_cpu_khz() broke anything, any SMP=y kernel would be
+broken on this hardware.
 
-- [Medium] The new binding
-  `Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml`…
-- [Low] The binding example includes `<dt-
-  bindings/reset/cortina,cs7542-reset.h>` (line 163) and uses…
-- [Low] The binding documents three GMAC Wake-on-LAN interrupts
-  (`wol0`/`wol1`/`wol2`, interrupt-names lines 77-79), but a board…
-- [Low] This one is speculative and should be put to the author as a
-  question.
+The history also makes it sounds like this may have all been to work
+around buggy BIOSes.
 
---
-
-dt-bindings: net: Add Cortina CS7542 network engine
-
-This patch adds a new YAML binding for the Cortina CS7542 network engine. It
-describes seven register windows, up to fourteen interrupts, seven resets, a
-reserved queue-manager memory region, a global syscon phandle and up to three
-ethernet-port child nodes. A oneOf also accepts a reduced three-interrupt
-layout, which the commit message describes as already in use on Almond+.
-
-Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
-
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> new file mode 100644
-> index 0000000000000..d7f78cfeb84cd
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> @@ -0,0 +1,212 @@
-
-[ ... ]
-
-> +  interrupt-names:
-> +    minItems: 3
-> +    items:
-> +      - const: eth0
-
-[ ... ]
-
-> +      - const: wol0
-> +      - const: wol1
-> +      - const: wol2
-
-[Severity: Low]
-The binding documents three Wake-on-LAN interrupts. Can a board mark the
-engine as wake-capable, though?
-
-wakeup-source is not listed under properties, so additionalProperties: false
-on the parent node rejects it. The ethernet-port nodes use
-unevaluatedProperties: false with ethernet-controller.yaml, and that schema
-does not define wakeup-source either.
-
-Other net bindings with wake support list wakeup-source explicitly, for
-example can/bosch,m_can.yaml, can/fsl,flexcan.yaml, dsa/microchip,ksz.yaml
-and realtek,rtl82xx.yaml.
-
-Should it be added here as an optional property?
-
-[ ... ]
-
-> +# Earlier descriptions list only the three GMAC receive interrupts.
-> +oneOf:
-> +  - properties:
-> +      interrupts:
-> +        maxItems: 3
-> +      interrupt-names:
-> +        maxItems: 3
-> +  - properties:
-> +      interrupts:
-> +        minItems: 14
-> +      interrupt-names:
-> +        minItems: 14
-
-[Severity: Medium]
-Is there an existing Almond+ device tree that needs this three-interrupt
-form? The commit message says:
-
-  Also accept the existing three-interrupt layout used on Almond+.
-
-There is no CS7542 or Almond+ .dts/.dtsi in the tree, either at this commit
-or at the end of the series, so there is no in-tree DTB ABI to preserve. The
-comment above the oneOf also refers to "earlier descriptions" that do not
-exist upstream.
-
-This branch works together with minItems: 3 on interrupts and
-interrupt-names. A node can then leave out 11 of the 14 interrupts the
-binding documents (xram3-8, global, dma, wol0-2) and still pass
-dt_binding_check.
-
-The three-interrupt branch matches what the driver later in the series
-uses. cs_ne_probe_port() in drivers/net/ethernet/cortina/cs752x_ne.c only
-requests the "eth%u" interrupts:
-
-    port->irq = platform_get_irq_byname(to_platform_device(dev), irqname);
-
-Shouldn't the binding describe the hardware, rather than the subset one
-driver uses today?
-
-Would an out-of-tree Almond+ DT actually match the rest of this schema? The
-three-interrupt branch still requires seven reg-names, seven resets and
-reset-names using IDs from a separate global-controls series, plus
-memory-region and cortina,global-syscon.
-
-After merge, this form has to stay valid indefinitely. Could the commit
-message name the DT it refers to and explain why it must stay valid? If no
-such DT exists, could the three-interrupt branch be dropped and the full set
-of interrupts required?
-
-> +
-> +additionalProperties: false
-
-[Severity: Low]
-This is a question, not a known problem. The network engine is a DMA bus
-master: the packet DMA and queue manager write to DDR, including the
-memory-region. However, the binding has no clocks, power-domains,
-dma-coherent or iommus properties, and additionalProperties: false rejects
-all of them.
-
-Does the CS7542 global-controls block, or anything else, gate the NI, FE,
-QM, TM or DMA clocks? Does the engine sit behind a coherent port? If either
-is true, the DT cannot describe it, and the driver depends on firmware
-leaving the clocks enabled. Adding required clocks later would break the
-ABI.
-
-The driver later in the series (cs752x_ne.c) does not use any clock APIs.
-There is also no CS7542 SoC DT or clock binding in the tree to check
-against, so I could not confirm whether the hardware has these inputs.
-
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-
-[Severity: Low]
-Will this example build under dt_binding_check?
-dt-bindings/reset/cortina,cs7542-reset.h is not in the tree at this commit
-or at the end of the series. The only Cortina dt-bindings headers are
-cortina,gemini-reset.h and cortina,gemini-clock.h.
-
-The CS7542_RESET_NI, _FE, _TM, _SCH, _QM, _DMA and _NI_XRAM identifiers
-used in the example's resets property are not defined anywhere either.
-
-The dependency on the global-controls series v7 is only mentioned below the
---- separator, which git am drops. The two series would also normally go
-through different trees.
-
-Could both series go through one tree? Alternatively, could the example use
-raw reset numbers, or could the dependency be stated clearly for the
-applying maintainer?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b%40gmail.com
+How about we just remove recalibrate_cpu_khz() entirely? It seems
+awfully like effectively dead code anyway.
