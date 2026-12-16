@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440109;
-	b=Qxf5x0F+9t10LkFNIVrtoEwec/Y5vPtX1uykNEmVigCR5x6A029zZ3t00l3jD03f//Dc
-	 A5srhVRgIcXJkpNZ8RPznFzOMOkbX+D/guMJhFJ4+gvZ0N48KwNiQpDp2q0W1GlgGhbac
-	 0zSdiYGVTIH9KVrAL4wuVrOoil6TiZ23Xh2KcWmcNlHyIPsGg7at2xbi1WDU+gILSENIS
-	 6nplGP76Nqtrn5P/Klb0a72/1cRjJHnC/HMfLyocwSKKDqx+pg/dSQZ1MwF6BezXATon9
-	 C+hvC5v0pjm5yLKagmp+gfLjEjR8LVnAALckBi5KxSl494UZ6+JM3JwNWJyC1DU8PAg==
+	t=1797440133;
+	b=MCaNMCNU0TrvJ6v5WQ5F1mCConoEd9Dfn48eRFggV2E9TAviCkRNMBDPuTgL+fn8ysUu
+	 RAZYrYqarxooUo6X/dvKkl8g03tUyPR3z0zkA7l6zYzdZhjKxJYEks2/8HfkhhyG7DqIA
+	 aYEkUoxbK4e/GEs4XM3HbszfnTlWFuw9TqT8aQL7Awnr81Xq9CAad6DHCpyTqm1aRJJaZ
+	 SmM0mc8Sbks8g+gpUYmJwRXQRbCfru7iPoOQaUMrlxO1kCkBEIYKpPTn0+9WDjzU0Dm/g
+	 eAYAQSJT3+l0dioWCG8nPx16NDaoMl1g8eCSKuseC81pjidSq3xilXloTkvJbUOE5uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440109;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=eMmgxy70UFbKXLQnw/xwnNezrOiJEgna2h6k1cR4DIM=;
-	b=m1+dBpbJhScLucW2UDOLJy1j+HCRkTMz6PUGJh1FkLqtebB0bH6telYMMfbzKNMf9MBK
-	 39ePdhev5mSZrpgaRyc7rbxXuyrvMIVg5ubfbvvzuEPADoRPuunxYa+GWgtpBGhPpacFK
-	 GnmAG+2nETrH5dvVopw4lUfZDxIJSLP+pbWhuHdTCBKSVTRNgXl6hOjr/0vtMqy2tzaq2
-	 YhcwAmYr9FsTn0WmSxP5bQnGsDLNVAxJ1YGj3U/R1i+xFf9HTm9IHWxIq3VuwKHsEqIMO
-	 f4EXw6lWM5+bZv8OvigSXI980qFFIaXRHQrV0/ElYUYC+VnMaGOAtXHVPAoYvsiwsqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440133;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XNL6yjrgNpTGU+HnMxwr0Sjd6ujUkIZEwbuNHQ57AKk=;
+	b=IJ4mK+aE5ELF3f1Zs5KMme5SVylPyksdPbpBvLnzlWkPbpNSDnK9T6TjUgXrC6Kuz7ga
+	 9Y63z6BkS17Z+Zo2hlj28R2w50O7Xexs6M14AR2DZj7eBwjJkjXYvKjWs9yW7pFd6XQ6z
+	 yDzI9SugrTGMYxZXifHiLpDCXrhpPZZrmGIt7IKxBoSQOn1S18MCqK/kGVnlCwvz80iJg
+	 ncxKLXsASjsniGdSHPfUn+077Ec9suQsgOOn48vcMM0yNWmXMhd4+tbHrn4uRT4PHiwqP
+	 7r9GPoQ2lPYWB3y+7z6BonO3eoQYHwXQxzVxlCJ1xiePPmY+sio8njGutx9r1vbwg8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ItToS71z;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqYLRRwd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3E3606A31D;
-	Wed, 16 Dec 2026 16:55:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B3E3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A87A606A320;
+	Wed, 16 Dec 2026 16:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ItToS71z
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 4CA834E419EC;
-	Wed, 16 Dec 2026 16:55:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 12EA560887;
-	Wed, 16 Dec 2026 16:55:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 83B3F103C0FF9;
-	Wed, 16 Dec 2026 17:55:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797440104; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=eMmgxy70UFbKXLQnw/xwnNezrOiJEgna2h6k1cR4DIM=;
-	b=ItToS71zXG2T8S1bk2D6vw9DOW9e97ukjx0OuLEVigxuSKyqX2wUDP5/BYMGpF79MVOXcQ
-	l5FEUVmPJxat7tfCb5eLjRISZrL1XBy3e6geqrS5L8zFdbZ7dhVnUS0P43fMQyIhubm9QM
-	tfJfUp/Z6Hu8LClnN44CCMZYn3kT/se6QtOuP4Nt62/G0cxdIzjgfdVGdRdb11i5xnHRXB
-	EghvjtVRgKxE1E6a77ObfDMPcsAMmfSJkU6haWpv0l47G9uIK2AmP2lBw7Ku/ZrUjQuAW1
-	GA79dddEZwhUA8sfgyAzIssKMssdc8txXqzytdsHu1k1uzcTAiDOaijAz4/dUA==
-Message-ID: <26aa8763-86f9-480b-a764-2cfed94cf994@bootlin.com>
-Date: Wed, 16 Dec 2026 17:55:01 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqYLRRwd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EDE91F00936;
+	Wed, 16 Dec 2026 16:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440133;
+	bh=XNL6yjrgNpTGU+HnMxwr0Sjd6ujUkIZEwbuNHQ57AKk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZqYLRRwd32r2D77bTKj9kqV/Kuw5d80SNoElXuWSjyqg071vGCuf27MdU25UPY9CX
+	 nfgBSDrxfeq3sRk9LR6I4My9IzW1jMKppLYACr3+yziTehZrx8+p/ExD4tGA4EhJ7x
+	 00l2THb6PtgPVfiy4G/FSPCoQ0/ZosFd+QNCVxPvgI29PRG5mMBxAwONkK5mSZw84D
+	 qlsDC8InWHm05wzal0F1PulwKoiCEFAhYpezPmAIvMf+Kv/wop4ooZHJBrpduhAew6
+	 +WTE8J8lvJCaOfrLyKKfnWf8reuOus1hhQ5dX8mfWvSfjs/LByy73qNPUUSZpIBJrm
+	 3FnOe9BMpURJg==
+Subject: Re: [PATCH net] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing
+ DMA buffer overwrite
+From: netdev-bot+sashiko@kernel.org
+To: jbt24@mails.tsinghua.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ andreas@gaisler.com, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 16:55:32 +0000
+Message-ID: <179744013201.3136.5890978672062863039@kernel.org>
+In-Reply-To: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,91 +63,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v14 14/15] net: phy: dp83867: Use
- genphy_loopback_no_speed()
-To: Selvamani.Rajagopal@onsemi.com, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>,
- Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Richard Cochran <richardcochran@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, Eric Dumazet <edumazet@kernel.org>,
- Piergiorgio Beruto <piergiorgio.beruto@gmail.com>,
- Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- Jerry Ray <jerry.ray@microchip.com>, Ciprian Regus <ciprian.regus@analog.com>
-References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
- <20261214-s2500-mac-phy-support-v14-14-75475944266b@onsemi.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261214-s2500-mac-phy-support-v14-14-75475944266b@onsemi.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On 12/15/26 00:38, Selvamani Rajagopal via B4 Relay wrote:
-> From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-> 
-> Replace dp83867_loopback() with genphy_loopback_no_speed(), which
-> does the same. No functional change.
-> 
-> Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+Critical: 0 · High: 1 · Medium: 0 (1) · Low: 0 (1)
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Maxime
+- [High] Live tx_buf[] slots can still be overwritten after this fix,
+  because qe_set_multicast() wakes the TX queue without checking whether…
 
-> 
-> ---
-> changes in v14
->   - No change
-> changes in v13
->   - No change
-> changes in v12
->   - No change
-> changes in v11
->   - Moved the vendor changes into its own patch.
->   - New patch in v11.
-> ---
->  drivers/net/phy/dp83867.c | 11 +----------
->  1 file changed, 1 insertion(+), 10 deletions(-)
-> 
-> diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
-> index b4b4931c6f8c..dc00484c6c7a 100644
-> --- a/drivers/net/phy/dp83867.c
-> +++ b/drivers/net/phy/dp83867.c
-> @@ -1057,15 +1057,6 @@ static void dp83867_link_change_notify(struct phy_device *phydev)
->  	}
->  }
->  
-> -static int dp83867_loopback(struct phy_device *phydev, bool enable, int speed)
-> -{
-> -	if (enable && speed)
-> -		return -EOPNOTSUPP;
-> -
-> -	return phy_modify(phydev, MII_BMCR, BMCR_LOOPBACK,
-> -			  enable ? BMCR_LOOPBACK : 0);
-> -}
-> -
->  static int
->  dp83867_led_brightness_set(struct phy_device *phydev,
->  			   u8 index, enum led_brightness brightness)
-> @@ -1291,7 +1282,7 @@ static struct phy_driver dp83867_driver[] = {
->  		.resume		= dp83867_resume,
->  
->  		.link_change_notify = dp83867_link_change_notify,
-> -		.set_loopback	= dp83867_loopback,
-> +		.set_loopback	= genphy_loopback_no_speed,
->  
->  		.led_brightness_set = dp83867_led_brightness_set,
->  		.led_hw_is_supported = dp83867_led_hw_is_supported,
-> 
+Pre-existing issues:
+- [Medium] qe_tx_timeout() in drivers/net/ethernet/sun/sunqe.c ignores
+  the return value of qe_init(qep, 1) (line 566) and always calls…
+- [Low] Stale comment in qe_start_xmit()
+  (drivers/net/ethernet/sun/sunqe.c, line 610).
 
+--
+
+net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
+
+This commit fixes the wrapped branch of TX_BUFFS_AVAIL() in sunqe.h. The
+256-entry descriptor ring has only 16 TX buffers behind it, and the macro
+now accounts for that. Before the fix, the macro overestimated free
+buffers by 240 once tx_new wrapped, so qe_start_xmit() could overwrite
+tx_buf[] slots the QEC still owned.
+
+> diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
+> index 300631e8ac0db..6e7e9dc5aa616 100644
+> --- a/drivers/net/ethernet/sun/sunqe.h
+> +++ b/drivers/net/ethernet/sun/sunqe.h
+> @@ -299,7 +299,7 @@ struct qe_txd {
+>  #define TX_BUFFS_AVAIL(qp)                                    \
+>          (((qp)->tx_old <= (qp)->tx_new) ?                     \
+>  	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
+> -			    (qp)->tx_old - (qp)->tx_new - 1)
+> +	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
+
+[Severity: High]
+The new macro arithmetic looks right. Does it fully keep in_flight below
+TX_RING_SIZE, as the commit message says?
+
+qe_start_xmit() does not check TX_BUFFS_AVAIL() before it writes into the
+buffer, so a stopped queue is the only thing protecting tx_buf[]:
+
+drivers/net/ethernet/sun/sunqe.c:qe_start_xmit() {
+    ...
+	qe_tx_reclaim(qep);
+
+	len = skb->len;
+	entry = qep->tx_new;
+
+	txbuf = &qbufs->tx_buf[entry & (TX_RING_SIZE - 1)][0];
+    ...
+	skb_copy_from_linear_data(skb, txbuf, len);
+    ...
+}
+
+qe_set_multicast() is the driver's ndo_set_rx_mode. It wakes the queue
+every time and never checks TX_BUFFS_AVAIL():
+
+drivers/net/ethernet/sun/sunqe.c:qe_set_multicast() {
+	/* Lock out others. */
+	netif_stop_queue(dev);
+    ...
+	/* Let us get going again. */
+	netif_wake_queue(dev);
+}
+
+It runs under netif_addr_lock_bh() only, not under qep->lock or the TX
+lock. An unprivileged user can reach it by joining or leaving a
+multicast group:
+
+IP_ADD_MEMBERSHIP
+  igmp_group_added()
+    ip_mc_filter_add()
+      dev_mc_add()
+        __dev_mc_add()
+          __dev_set_rx_mode()
+            qe_set_multicast()
+
+With the patched macro, qe_start_xmit() stops the queue at 15 frames in
+flight. If a multicast change wakes it, one more frame brings in_flight
+to 16 and TX_BUFFS_AVAIL() drops to -1.
+
+If a second wake comes while the ring is still full, the next frame gets
+entry = tx_old + 16, so entry & 15 == tx_old & 15.
+
+Can skb_copy_from_linear_data() then overwrite the tx_buf[] slot of
+qe_txd[tx_old], which still has TXD_OWN set?
+
+This looks like the same live buffer overwrite the commit message
+describes. Could qe_start_xmit() also stop the queue and return
+NETDEV_TX_BUSY when TX_BUFFS_AVAIL(qep) <= 0 under qep->lock? Another
+option is to have qe_set_multicast() wake the queue only when buffers
+are free.
+
+[Severity: Medium]
+This is a pre-existing issue, but qe_tx_timeout() can also wake the queue
+while the ring is still full:
+
+drivers/net/ethernet/sun/sunqe.c:qe_tx_timeout() {
+    ...
+	printk(KERN_ERR "%s: transmit timed out, resetting\n", dev->name);
+	qe_init(qep, 1);
+
+out:
+	netif_wake_queue(dev);
+}
+
+If qe_stop() fails, qe_init() returns -EAGAIN before qe_init_rings()
+runs:
+
+drivers/net/ethernet/sun/sunqe.c:qe_init() {
+    ...
+	/* Shut it up. */
+	if (qe_stop(qep))
+		return -EAGAIN;
+    ...
+}
+
+qe_stop() fails when the MACE or QEC reset bit does not clear in time.
+In that case tx_old and tx_new still describe a full ring.
+
+qe_start_xmit() has no availability check. Can each timeout with a
+failed reset let one more frame in, until the write to tx_buf[entry & 15]
+lands on a slot whose descriptor still has TXD_OWN set?
+
+This only happens after a hardware reset failure. The code does not
+show whether the QEC is still doing DMA at that point.
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the comment in
+qe_start_xmit() doesn't match what qec_interrupt() does:
+
+	if (TX_BUFFS_AVAIL(qep) <= 0) {
+		/* Halt the net queue and enable tx interrupts.
+		 * When the tx queue empties the tx irq handler
+		 * will wake up the queue and return us back to
+		 * the lazy tx reclaim scheme.
+		 */
+
+qec_interrupt() wakes the queue as soon as one buffer is reclaimed, not
+when the ring is empty:
+
+				if (TX_BUFFS_AVAIL(qep) > 0) {
+					/* Wake net queue and return to
+					 * lazy tx reclaim.
+					 */
+					netif_wake_queue(qep->dev);
+
+Could the comment be updated to match?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212162129.788304-1-jbt24%40mails.tsinghua.edu.cn
