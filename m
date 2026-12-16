@@ -1,82 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429195;
-	b=s9puk9h5r5+AEyKfTxQKVXL/hVgXTaC1tPrnerfHqKGI9mMFwASExBVIJQ+mRsiAMYrs
-	 NWrUF2czDMPw8z75JsZy6K//6FFbnKnDiRAezTdjK0uI2B3Sr7wTLoUOf2YhFLCMoUYXD
-	 CWrdK3wOqIRExuEbT6r2D3gHyFYjqPbS9YwmQmSU6JJPBuat+8aiQoeO/8QaLw6lXfUWf
-	 1pBNw2lO0+RpSCp3kah/f046VHkxLOznLM6gRxEPiXeztxNVCT/raSZ3zAOZ4f0LqrNKY
-	 rXv8qiWYTNJzEhD7jcSuLXZppZuCV0hwaEOn53yIv/tzlV5Uf7GN0mKrFl9z8CrEdAw==
+	t=1797429209;
+	b=kOaDK/GJd5ISZlzN46A5c76dPYu5T1C/HPgMUepmLQzmFy76Veds9HSrn/9YyDZMShDB
+	 ZxS3deT0sww4mbsGVHQaWQzymb7Cpc33l6CbuFt/BROgzqO4lA5GrQQcDrUPwsbDECcih
+	 7LoJuZyBsPJzlECIHiDvuoXhVUeiL5yeODm8h+do5vq/0RTy8qCWeOBTe6hv+om40Hk4s
+	 xMiCsVFaLLRdhA6NhT3kDLb84N9EM9gpHXuOIRqajA6j3fJ+qddP6VCIIZzs1EMBW/DJf
+	 OfPgKkrM/EQX8M9E51duOuFdZVxsTlAviSfA8EyLBOCDrfLEjwKl8XVCO3e77jl4Nfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429195;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429209;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=eiFGH6jGSkf3QtMUz/CcXPuYeP9y3swSz/OwtX1Jm88=;
-	b=BmMD1GDQHqUAvlKVewnnuv1UpxbfN+YuV2qr+SgHC/NGxOU3LU6ZXO5voq4ts78am0Or
-	 78E9WcemRg3E6EN/0uXq60jWENuiFH8/77iDjLvcwHwH9jO5FnoygZglFCKIY1T4bLBPb
-	 cqBtqksl4ZEV3Ec0orVBgwHvIe65lPKorSJ/FHkK+XQ8NgAYGgsFKWlukmWhH2vzAESWa
-	 K8n0OEeIV9X6a1+pPRcSspV66T1BJJEzgTHonH8hLnYfRucKWdoZjS0VC96Ly3MbatM9z
-	 bIsD7DzgjExtZ7T33/r0a8hOBJ0k8TLNqHLLhqm8PyiYESwv7qCp9CMmXjz/rFEAj0g==
+	bh=AkyKYbw85kwrHVRiTlAWgVSaB3g9tCIIKigqAcYLtIQ=;
+	b=XVb/oCWPCYCZz220HSfuilcbqacc0Z5WOuztrTCFq9j1x1QnB6cF0H5IvAvyRBVNrVFU
+	 WIE7jh0pATtonAv5XjGEs0q0wt8+2Coqt7FoavE1raiV7p1Y7CAya0wIkUPrM12YGgtEq
+	 cQExVJymuQcfmjrLwu86BVCEu69qf0SEkFzDUuZxohOuyZcnyNEbCiURmGORYnB6D6s3/
+	 2MIjrfivLqFKfdGVKgaMwNwqJtVmC/xv0Hu01xrOKmt4YIVtSZ39dUf1Uda8LlH83TdB8
+	 OkkVEFkbg8ayc7gDRDCH035jKOADdNJq82uPaJhsiJ+f5ao1W+6lpQX544UxiJ6+5oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=G9uIND+c;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=apWMT63R;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PAr1cdBV;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D95E606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D95E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3294F606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3294F606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=G9uIND+c
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0IOD3672526;
-	Wed, 16 Dec 2026 13:52:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=eiFGH6
-	jGSkf3QtMUz/CcXPuYeP9y3swSz/OwtX1Jm88=; b=G9uIND+cpbNx0pivTnwBOj
-	KZvBdsXIXTfJTskaROtUSmBz2dGE1+WAnZnWRDCBntvc8sNs9ehmtg15wKTP+rhN
-	iHZxy2/afsMsTIrluKi8StGWcTsSiJEOG12WL9kbJ0gWbyb8VJgPjMhA8OyZzhVM
-	py5abGX0dfImSaEPYjdabHRxz9mF6zfRtmrA8/m0Xrm7kaVNhzUkbsVJ9ohMqt0X
-	DJNflanVEr++TX5Z5reybRqBJNpISKIWdFyMC0RFXMsh01c2JEr3kiOXXWwlnHbo
-	RbwBGnF3JTfRCCy74uMFs9qYdujjORYhJjSBlm/8VIpGD/6qs1uUIlwHr3lsWFFQ
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmnbm4-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 13:52:50 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnU8h1297154;
-	Wed, 16 Dec 2026 13:52:50 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k35p7p-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 13:52:50 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGDqmfk33030488
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 13:52:48 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 085D320043;
-	Wed, 16 Dec 2026 13:52:48 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4AA0120040;
-	Wed, 16 Dec 2026 13:52:44 +0000 (GMT)
-Received: from [9.39.28.232] (unknown [9.39.28.232])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 13:52:44 +0000 (GMT)
-Message-ID: <e1cd8c93-0831-45ab-ac3b-5ca517f1cb51@linux.ibm.com>
-Date: Wed, 16 Dec 2026 19:22:33 +0530
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=apWMT63R;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PAr1cdBV
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb3bb3380465
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:53:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=AkyKYbw85kwrHVRiTlAWgV
+	SaB3g9tCIIKigqAcYLtIQ=; b=apWMT63Rq3x00HVZrrNB248i9P+pmGaCNr+/nz
+	Ve7BKQH/2UQmf4ToZ1V178XWSP8Vg220j00Jg2VvEfJyWt9Uwj2BflsRl+0verNm
+	xFJLF8YmEQ78l1s/CmA3eJNNM4zyiy4MguDFisU7OZGdIpqAg0B1Rm26Swe12q8o
+	M7vZlf6PQ01FrsPJ5uEAbFfYfLeBdYOTEWExOLlhEDA8KGrkomaG2hQlbVppM3HZ
+	NVjLv6pz8NknjFvszvXU0AP9dvYIxTuUkYjutf+EnosoBk//jaPzVPyMPmKfTQqg
+	EZzTTz08wwD9kJEQbsjJKVBY3UsDZxO+JvU0TexWk4/qpkgw==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9a9cn6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:53:28 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55fc89a25dcso501431cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:53:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797429206; x=1798034006; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AkyKYbw85kwrHVRiTlAWgVSaB3g9tCIIKigqAcYLtIQ=;
+        b=PAr1cdBVJ5AMlcBkXPw2CAfG3t9BwnbbgUEOBbdPuTQli4E3ToxDLNh+GFAzkvwljJ
+         6fT7a6i1DCCMbGwLc1KkDSV1nL9Z51j1Mss5ODMVbrUJnJgIkKPg/quUAI1/jgwr78GK
+         EsTxHjMZOo0WLndBcOKlepdHHYBWdTYf1vvLr2AnZU/c18WKM5S7V6q5GpvwZIBBeP17
+         KT2IYewoZ/aQtihiHCZNL2aLhkairffYmirrd9N48YVP4ZslM9sQOqceF+AN4j8jWsMP
+         4/l/6+zIi9hLfwtelw9fbWsi07JWVlXYxkSVya8uDfVizD17JjwpViryntsbQBUVHGdA
+         72xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429206; x=1798034006;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AkyKYbw85kwrHVRiTlAWgVSaB3g9tCIIKigqAcYLtIQ=;
+        b=q6tyj6LXqrK3Ni53KHk4xohZc0AQAQ3T1/sRaT7KLnSkpAVWPITS2EuhBV7z9ylBTi
+         sbJPlwCrvgp8IUxyoVgFsiYfx0295G2BYleNrUiCTRk9/9IvFDMSyAHcT4IkcNPVkxZI
+         A75ZCosJfZDTHgNsrFAxeaHJKWmtm0xv9z8CcVlAEx+RcSDLJ5kzvtKE0G51sisCk3Qx
+         wfyUPrQhEYF9jUivh4JN5tBqPwyadIqFPFD5PEKs+8ysltPlc3EJd4qBHlNF41ATsbOS
+         8WVGwm9GCe0uoJHfWPXKENH2BKbjMTN8+sTSPvJfAqTNbCNEREP1sKoZEb9zOizwo/4t
+         xnzg==
+X-Forwarded-Encrypted: i=1; AL+hErGpby2YtwpTNFIDP0yG6zoAWHtk401KcvSCftlAv/DbROQyDdQfU32OXFMqZ+F5NleW7cbMis1xRSk5xZE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwCDeWHfBOtj3ZLbRV3yXSBJmVw3cBsVEa0S07hZ4QXIi5wCrz
+	ZOphK0gPKQ4bZkeasxxC3yCKMP1phoH06tyMSZhqrHzrgcAL4Vx3tuuK3ObdLDwghnJNV9aeYgN
+	156TP+QCOMcn4GYJg6u8mL+7EiPN9+5KizIcMMpukIw4EPsOlMACbgHgHYu1UHR19HD4=
+X-Gm-Gg: AZFdTZe7Egp2SPmp0J/+gwEjKWFemWh6eTVGHzbiX35roJNfBVkJ+XfiIhm+IjYQx4p
+	1OYfR4+4p+8lYL+vSEcBeygE6C+qqWSDCALKFyTrkqTq7gXH8B6BlILUgYli3FLlbpAXjfUsIrQ
+	Z8siH6ksMDjup7DdXCTMvllZm6LKfAEk8L93yUJtLz7qQ/i0cwRa9bod6PW/5hNXLJbx6oWZV+2
+	CBfY+gnI5u+4WOXu5/EC5x79eK0B/RhUh9gK02Fesxbmpr4p8Xnqr4s1js1NkNa2BQNxpunhf6T
+	Ki2uHSP07GteRT7Pm/2oc4Y3KV2uSDBCGiJsF7G1hou10z8vpBbfq+d25TShXq72M/Dz/sgKTl1
+	/71LIJliJIcuLsnjyeWinNXn9gE328u8J0JVk8CZbTpxKKyYFOwSzTjOtFx0BWoOQrV30FQQFEx
+	Scjis5F4p1UhS7qK4+kJ/Tn+xPIWE+eEff3S5N45kERsFCXAAkC3ttEs3EyM0YMSQOitaxW0n8/
+	g==
+X-Received: by 2002:a05:622a:2292:b0:560:2a0d:8a28 with SMTP id d75a77b69052e-56048c79d60mr858571cf.2.1797429206175;
+        Wed, 16 Dec 2026 05:53:26 -0800 (PST)
+X-Received: by 2002:a05:622a:2292:b0:560:2a0d:8a28 with SMTP id d75a77b69052e-56048c79d60mr858091cf.2.1797429205492;
+        Wed, 16 Dec 2026 05:53:25 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc1d61sm110166285e9.7.2026.12.16.05.53.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:53:24 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH v4 0/7] arm64: dts: qcom: Add the Qualcomm Seca SoC and
+ Seca Ride board
+Date: Wed, 16 Dec 2026 14:53:08 +0100
+Message-Id: <20261216-seca-base-dts-v4-0-2a286681f848@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,310 +117,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/6] sched/cache: Use the RSS as the footprint floor until
- the second NUMA sweep
-To: Chen Yu <yu.c.chen@intel.com>, Jirka Hladky <jhladky@redhat.com>
-Cc: Tim Chen <tim.c.chen@linux.intel.com>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Juri Lelli
- <juri.lelli@redhat.com>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
-        Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-        linux-kernel@vger.kernel.org,
-        Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-        Jemmy Wong <jemmywong512@gmail.com>, Phil Auld <pauld@redhat.com>
-References: <cover.1796981894.git.yu.c.chen@intel.com>
- <81ac6cb001540d7041a471c3820cddbf96cfb4c4.1796981894.git.yu.c.chen@intel.com>
- <CAE4VaGBaBaZeTCfmMvW8Jm+8hAHnsiepJ33eOZ_Z+FQwNys7VQ@mail.gmail.com>
- <69e4ce56920ab98fbc3972c969bbc1f56eb9f0a8.camel@linux.intel.com>
- <7f22bdb2-1ea3-4dd4-aa48-648056bbd02e@linux.ibm.com>
- <CAE4VaGC8Ek3_k+pq1uUnjEOiDnv2SooeW3Cfb+CvNKO+2nezmA@mail.gmail.com>
- <ayKEhIygu79WYH5t@chenyu-dev>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <ayKEhIygu79WYH5t@chenyu-dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b2297b3 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=CuWYEhzpDYXpv8lK:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22
- a=88pOpNbdQZksh_ofPc4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: miFu4M9PYKn36ISp4CZg-VAIIBozb59O
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfXyffRRm2tPJMl
- paX8YBEjWVqfbMyO35ZgcAgFDqpsHMG5Ta6hfOGyLfwJl8C/IUlKTn9wxZaAGN1KC3bjHwHBe7/
- R1dtzlY8d9jtuwKsisCaChYvbgNGi70=
-X-Proofpoint-GUID: NDqyL11msPJS6yd8c24Ix8ZPbXXtE4aw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfXylDDzJrMU5jG
- MBPZzbe7oS0WqP9gx7Eb7ugVbYu1hOb5ovfkPEFJGvyNm7+cf66e44ouV+M5VOaNYZYeWaiAYWS
- hJB2jFR6wi5VMax0pggTC7jwGsiTdkMQDcoZPecxEt2fbsCq2gMl5bIWBfHbUAXLtgklsv7zzT9
- nZp0bxDLKKreK4oho2iQBZio8lMRN+YLrlQhZ/PIkU7FS/oIv0LktlzNkYdph77X5yGTyAhQtjI
- bRuffuwxIQQygZb5gvctvmh0glNAUMjG1MsD2SPJDW+JmMnDyy3ZsSxWlFxq8dgsLJAk4rXjZ0d
- DTwpFOxSpu8IQ7DLUbSL88X/UZdL+WbE+CdXUdlPNI8guLzrgurwK0DFGN6KIj6aaeH9RWJR7ND
- cByxY6L1QCd2dZaZjr7JtOydASihLqXcW4QSG2Y1FqRyDqySerjQg4AXO14YtfMJJWJEoyyUt4f
- wE4scQll4gtnVCmHnhA==
+X-B4-Tracking: v=1; b=H4sIAMSXImsC/5WT3W7bMAyFXyXw9WRIFPUXFMPeY9iFRFOJgcVuL
+ cdoUOTdJztd99NeNDcCKOB8R6R4XprCU8+l2e9emomXvvTjUAv8smvoGIcDi76rdQMSrFLgRGG
+ KIsXCopuLiEAkc9bZS2iq5nHi3D9vvO8/bvXET+eKnW+XzSal8XTq5/1u4OdZbGhQZtWfuJS4m
+ e53DzQuPLXKBevRorTtoZ/bS+zO7enwbSylfTrHnyuqrcfXd3LDyWg0BpXXRmbIEI0y9bGBgok
+ JtecEUZrNAZR2EO50IBkTdUFrna1N5OM6IpsyVjsvPdugDeakXx1QAd7pkCpWG3JI3GHGYIJBS
+ l0mR1kpZXPKTJDTq0Pt794pSdeBQZNMWr0gAEcdkJX1OiZNJjnjMgf83YOFex3+fGN9oNfyTvl
+ tPSTcNq8fZp5oHAamun4LCCksOHJJEoGGz/LeNvmci3g8XsSihBLOaBfqeMmiuptUqPQbbkNhz
+ C4llIQxfrpJZW6omcpEJGqSxBBPvBJljZqSlo3K2vkPiGvajn2Zx+myhXmBLW7/Tu8tt9vgUHc
+ qVKD17N4RN+Ci/4Io/B+iKyRJlIF8NhbjB5Dr9foLpFncRWQEAAA=
+X-Change-ID: 20261127-seca-base-dts-a2cc0ff3f802
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7250;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=Vgh2DXZ2ZhBeAcOKDvKapN5fJqe3uAviKXQOd4e93fQ=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIpfSZmOAqi/lWXtOZLsssk/hlvqco8LXLpgKi
+ tOYKCeEtISJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayKX0gAKCRAFnS7L/zaE
+ wx2OD/0agaEWijM+FXJcBpH4hfXkxG70xsg44PZtasoshENrQboxCTyhxMTw9c+PnPug/aqUrWa
+ PKs2B8P5adJsyJwv5nEZf7w3mGTCZrLE46Lpb1wM6FOq59hX0fOJ5MYHNtOepgffVLsVuLPQxkP
+ HLHUOfOZ6KDQG4HAr8Vz4yolLvuu5uZEFqhf781hrw/UxNVG1YyndmQF3/ZH26bu9vE8a8IhIW8
+ zjRXBv1YHf/y66/hKCvKfUSq/sBeLd6hnJto6Idv/DZ0rB3H8KA0oH1gfH3XiI7Zv85BtZcx1+N
+ g5UoXHGJahgJrUIBwaZct+kOKuBEXGYop620l7g6isf1bWyL/QLs7f0S8IAkGK87/nIn+cEfUYR
+ 0MAuvWD4X1G4e8ZWOJKHMuH5dqH34kVy4+/X6MKCt1cD0X0mxoabi/PnQu2EEG3M73fJM+fYawc
+ ZPyYzaxw8ASgIpJOHKaruzllUlhFpqgJ5584K0r5EFHw1+eRgl3p8xlheWnWG1xXykf2nevgBWl
+ L4+vChsYK1c+zbCuDplztHME3B+5VjkRvVsdSTdvqjOmpSAT2cQmLXhaHZTq3oCErEHNlb0K/7j
+ THX9OW0bQMrDZj/REtaKsZQv11HVApPE3VuMu5meWfMW8OA10oBF7w9bmCagYSUg/Ni7pxpQnO2
+ 6abwe5EK0OSjc1g==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b2297d8 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=APnRsbXsyVRh17_g0HIA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: 0TzD6AXZZv49VCOdUnrPOxhUh6W1aPi2
+X-Proofpoint-GUID: 0TzD6AXZZv49VCOdUnrPOxhUh6W1aPi2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfX9iVPKUS+Ez+I
+ dHBgQBble4LDub5+SGlgsYR9i9quCBRAi8D7C2nAsLIrklYJdqipS8vhLXiM1A+izL+fSBbb7IR
+ sgJMKWRQ9U6mY2JjsDObu+Tz2CgGcjw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfXz3moRsf08Em2
+ s8nwUjqmOQB41rxxUMDQIwgOoQ6F4ZMj/0FNqUKEnsCRUJUhCLW4BFYOLpWAKMF1+5DqakD3CG/
+ GIEBWmcr6NF7YGfJ9+nODAsl4Zxuh2uRRsZ7WLD1TBTzDI6JXhEIskupDIxRSj2jGzn/6jc32KE
+ HUsxLaIDKJCMwuDdI9jjiwVnxgYYvPNzFpUMF1ee9ykBbh8+2uQBm6PcXI8Fg4PNpZqt/D/Pbfn
+ KpW80pqf7HA3CaG24hP6gRP2Sw3JXjZf4h9DBh7kgwPFhQJsLwEpdO3I9Y0JhcglNWgl/QrIxbt
+ xSAxQByHTnANYY6z3aASy5xtwmPpS8/mvcrf314rVqItmvtMbcT42NrR/99HF0ZKd9ySNOkAdDd
+ cC1CUNtNDx3WoQipK3zdlKnHDcsxmPNoi0aFW9SFYNbTw0IBfwl8JSp7l3y8AJcoHF2PgbMPNE4
+ QGWjnN7kxFa37NX5j3g==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160053
+ priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
+ suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160055
 
-Hi Chen Yu, Jirka,
+Qualcomm Seca is an automotive SoC with 12 Oryon CPU cores that's a
+slightly less powerful cousin of the Nord SoC. It comes in two variants:
+the firmware-managed, gearvm-based one and the embedded Seca with
+clocks, interconnects and PHYs controlled from linux.
 
-Thanks for running the experiments and providing the data.
+Add initial device tree support for the Qualcomm Seca automotive SoC
+and the Seca Ride board in gearvm and embedded flavors:
 
-On 12/16/26 6:01 PM, Chen Yu wrote:
-> Thanks Jirka, Shrikanth, Tim for the insights,
-> 
-> On Mon, Dec 14, 2026 at 08:17:26PM +0100, Jirka Hladky wrote:
->> Hi Shrikanth,
->>
->> Thanks for looking into this.
->>
->> On Sat, Dec 12, 2026 at 4:37 PM Shrikanth Hegde wrote:
->>> Are you on powernv or powervm?
->> PowerNV, bare metal. The machine is an ic922 with 2x POWER9,
->> and the run's test properties record CPU_SCALING_DRIVER=powernv-cpufreq.
->>
->>>> stress-ng sem regresses 29% on this machine, starting at the build
->>>> whose only kernel change is CONFIG_SCHED_CACHE=y.
->>>>
->>>>     34.1 M ops/s (CAS off) -> 26.8 M ops/s (CAS on)
->>> What's your scale value?
->> The knob is left at the default, aggr_tolerance=1, so
->> get_sched_cache_scale() returns 1 for both the capacity check (mul 256)
->> and the thread-count check (mul 1).
->>
->>> With default, sd_llc_size = 4 since LLC is at SMT4 core.
->>> So effectively,
->>>          !(grp->nr_running_avg * 5 < scale * 4)
->>> So if the scale is 1, then almost always invalid_llc_nr == true.
->>> So it shouldn't aggregate.
->> The LLC spans more than one core on this machine, so the check
->> passes after all: the cache domain is a core pair, 8 CPUs.
->> lscpu (from the run's raw data):
->>
->>    POWER9, altivec supported
->>    CPU(s):                160
->>    Thread(s) per core:    4
->>    Core(s) per socket:    20
->>    Socket(s):             2
->>    L2 cache:              10 MiB (20 instances)
->>    L3 cache:              200 MiB (20 instances)
->>    NUMA node(s):          2
->>    NUMA node0 CPU(s):     0-79
->>    NUMA node8 CPU(s):     80-159
->>
->> and the first cache domain from lstopo --of console (trimmed; there
->> are 10 such domains per node, 20 in total):
->>
->>    Machine (1019GB total)
->>      Package L#0
->>        NUMANode L#0 (P#0 507GB)
->>        L3 L#0 (10MB) + L2 L#0 (512KB)
->>          L1d L#0 (32KB) + L1i L#0 (32KB) + Core L#0
->>            PU L#0 (P#0)
->>            PU L#1 (P#1)
->>            PU L#2 (P#2)
->>            PU L#3 (P#3)
->>          L1d L#1 (32KB) + L1i L#1 (32KB) + Core L#1
->>            PU L#4 (P#4)
->>            PU L#5 (P#5)
->>            PU L#6 (P#6)
->>            PU L#7 (P#7)
->>        ...
->>
->> Each L3+L2 domain holds two SMT4 cores, so a cache domain is a core
->> pair: 8 CPUs per LLC, 10 LLCs per node. sd_llc_size is 8, not 4. One
->> naming quirk you may find relevant for the cacheinfo work: hwloc
->> reports the L2 as 512KB here while lscpu/sysfs reports "L2 cache: 10
->> MiB (20 instances)", so the 10 MB slice appears under both names
->> depending on the reporting path.
->> With a stress-ng sem process keeping both its threads busy,
->> nr_running_avg settles at 1 (the integer average with divisor 2 never
->> reaches 2), so:
->>
->>    !(1 * cpu_smt_num_threads * 5 < scale * sd_llc_size)
->>     = !(1 * 4 * 5 < 1 * 8 * 4)
->>     = !(20 < 32) = false, valid
->>
->> so invalid_llc_nr() lets these processes through, and the capacity
->> check lets them through too: with llc_bytes == 0 a zero-footprint
->> process compares 0 < 0. Both gates pass, and the processes stay
->> aggregated.
->>
-> Ah, nice catch, how about:
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index c6f594f2d764..2c54ebfff40c 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -1442,6 +1442,9 @@ static bool exceed_llc_capacity(struct sched_cache_group *grp, int cpu)
->   		 * excluded.
->   		 */
->   		llc = sd->llc_bytes;
-> +		if (!llc)
-> +			return true;
-> +
->   		footprint = READ_ONCE(grp->footprint);
->   
+ - dt-bindings: Seca in the Qualcomm SoC names and the Seca Ride board
+   compatibles
+ - Base SoC device tree (seca.dtsi)
+ - Seca GearVM layer (seca-gearvm.dtsi), where a VM manages platform
+   resources as SCMI server, and the Seca Ride board (seca-ride.dts)
+ - Seca Embedded layer (seca-embedded.dtsi) where linux is in charge of
+   platform resources, and the Seca Ride Embedded board
+   (seca-ride-embedded.dts)
 
-That's only temporary and masking the issue instead no?
+Firmware managed (GearVM) device compatibles use the SA8787P part
+number while blocks described in seca.dtsi keep the "seca" prefix.
 
-Moment any arch, (powerpc) fills the info, then you will run into same issue.
+All dependencies for this series are tracked in the b4 commit.
 
->   		/*
-> -- 2.25.1
->>> with scale == 1, one shouldn't see all threads on 1 SMT4 core,
->>> while other cores are completely idle. That is expected behaviour
->>> irrespective of SMT value.
+This is v7.6 material, a lot of dependencies are still on the list but
+are unlikely to change much. This series adds basic boot-to-shell
+support and is deliberately kept small in scope, more features will be
+sent on top of this one once its in linux-next.
 
->> To be precise, the packing is node-level, not within one core: the 32
->> busy threads of 16 instances end up on node 0's 20 SMT4 cores (9.3 of
->> its 10 LLCs, 18.3 cores in run averages), with node 8 essentially
->> empty (32.0 / 0.0 placement samples). Without CAS the same run
->> spreads to 21.2 / 10.8. The cost is staying confined to half the
->> machine with SMT4 sharing.
+Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+Changes in v4:
+- Use the corrected compatible for the TCSR clock controller
+- Describe the PDP SCMI shmem as mmio-sram
+- Fix the SID mappings for QUPv3 nodes
+- Link to v3: https://patch.msgid.link/20261214-seca-base-dts-v3-0-b0409c8f564a@oss.qualcomm.com
 
-That means Cache aware scheduler is working as expected rather and
-i expect this behaviour consistent across any arch spanning multiple NUMA
-nodes then. But let me see if i see any quirks.
+Changes in v3:
+- Split the GearVM layer (seca-gearvm.dtsi) out of the Seca Ride board
+  patch into a separate patch
+- Use the SA8787P part number for the firmware-managed nodes in
+  seca-gearvm.dtsi (GENI QUP wrapper, I2C, SPI, UART, debug UART and
+  UFS) instead of qcom,secaau-*, just like Nord does with SA8797P
+- Use the qcom,sa8787p-ride and qcom,sa8787p-ride-embedded board
+  compatibles, with the qcom,seca fallback
+- Fix the case of "Seca" in the model strings
+- Update the binding dependencies
+- seca.dtsi:
+  - Shrink the PDC register span to 0x10000 (Konrad)
+  - Rename the CPU idle state label to core_off_c4, as in nord.dtsi
+    (Konrad)
+  - Make uart14 a regular GENI UART, only uart15 is the debug UART
+    (Konrad)
+  - Add the missing i2c15 and spi15 controllers (QUP2 SE1)
+  - Use the correct virtual timer interrupt for timer frame 0
+    (GIC_SPI 31 instead of 36)
+  - Cover UFS_RESET in the TLMM gpio-ranges (182 instead of 181 pins)
+  - Rename the uefi-log reserved region to uefi-log-region
+- seca-gearvm.dtsi: Add i2c15 and spi15, use the regular UART
+  compatible for uart14
+- seca-embedded.dtsi:
+  - Add the clocks, interconnects and pins for i2c15 and spi15
+  - Sort the pins of the QUP SPI pinctrl states by pin index (Konrad)
+  - Keep the QUP wrappers dma-coherent; SE DMA verified on QUP2
+    (Konrad)
+- seca-ride.dts: Fix the sleep clock frequency (32000 Hz)
+- seca-ride-embedded.dts: Describe the PMIC LDOs as RPMh regulators
+  instead of fixed regulators
+- Link to v2: https://patch.msgid.link/20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com
 
-If there is only 1 thread per core, SMT mode hardly matters.
+Changes in v2:
+- Add support for the Embedded variant of Seca
+- Add Seca to the SoC names in qcom-soc.yaml (new patch) (Krzysztof)
+- seca.dtsi:
+  - Use 0x02000153 for the domain_ss3 idle state; 0x0200c353 resets the
+    board during boot (Tyler)
+  - Fix the uart19 interrupt to GIC_SPI 587, the same as i2c19 and spi19
+    (Konrad, Sashiko)
+  - Add #address-cells and #size-cells to the I2C and SPI nodes
+    (Konrad, Sashiko)
+  - Let the bootloader fill in the memory size (Konrad, Sashiko)
+  - Add the qcom,apss-wdt-seca compatible to the watchdog
+    (Konrad, Sashiko)
+- seca-ride.dts: Drop the unused scmi0 node and the status of pdp_scmi
+  and qupv3_2, which are already enabled (Konrad, Sashiko)
+- Link to v1: https://lore.kernel.org/all/cover.1795517711.git.yadu.mg@oss.qualcomm.com/
 
->>
->> One more data point that may help: we ran the RSS-floor version of
->> these fixes (the precursor of patch 6/6, on a RHEL 9 backport of the
->> CAS series) through CI on both IC922s, and it does not recover the
->> sem loss: the patched kernel is -20..-23% vs the same backport built
->> without CONFIG_SCHED_CACHE, at both 16 and 40 instances, i.e. the
->> unpatched CAS level, while the same kernel recovers the analogous x86
->> case (lulesh on 2-socket EPYC 7542/7502: -0.7%/-0.6% vs the CAS-less
->> baseline, from -13.5%/-12.5% with CAS). So the RSS floor closes the
->> zero-estimate window on x86 but does not restore the spread on
->> Power9.
+---
+Bartosz Golaszewski (2):
+      arm64: dts: qcom: add devicetree for the Seca Embedded variant
+      arm64: dts: qcom: add devicetree for the Seca Ride Embedded board
 
-I haven;t read the series yet. trying to catch up still.
+Yadu M G (5):
+      dt-bindings: arm: qcom-soc: add Seca to Qualcomm SoC names
+      dt-bindings: arm: qcom: document Seca Ride boards
+      arm64: dts: qcom: add base devicetree for the Seca SoC
+      arm64: dts: qcom: add devicetree for the Seca GearVM variant
+      arm64: dts: qcom: add devicetree for the Seca Ride board
 
->>
->> A same-boot A/B on the unpatched backport (CAS as in v7.2, before
->> these fixes) points at where to look: with aggr_tolerance=0, where
->> both gates refuse every process (scale == 0 makes invalid_llc_nr()
->> refuse all), the threads still stay packed, while enabled=0 spreads
->> them. So a CAS path steers refused processes. From reading the code,
->> two candidates: the balancer-side checks migrate_llc_task_wrong_dst()
->> and migrate_degrades_llc() in fair.c, and the fact that the refused
->> branch of task_cache_work() resets grp->cpu but never
->> p->preferred_llc.
->>
-> It looks like there is a small window between task_cache_work() resetting
-> grp->cpu and account_mm_sched() resetting p->preferred_llc, and the benchmark
-> is sensitive to the stale p->preferred_llc. We rely on account_mm_sched() to
-> reset p->preferred_llc because it involves per-rq statistic calculation.
-> 
-> I'm curious why the RSS floor check helps recover x86 but not Power9.
-> I'll try to see if I can reproduce the issue
-> stress-ng --sem 16 --verbose --oomable --metrics-brief --no-rand-seed -t 23
-> 
+ .../devicetree/bindings/arm/qcom-soc.yaml          |    4 +-
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    6 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    2 +
+ arch/arm64/boot/dts/qcom/seca-embedded.dtsi        | 1865 +++++++++++
+ arch/arm64/boot/dts/qcom/seca-gearvm.dtsi          | 2880 ++++++++++++++++
+ arch/arm64/boot/dts/qcom/seca-ride-embedded.dts    |  163 +
+ arch/arm64/boot/dts/qcom/seca-ride.dts             |   69 +
+ arch/arm64/boot/dts/qcom/seca.dtsi                 | 3521 ++++++++++++++++++++
+ 8 files changed, 8508 insertions(+), 2 deletions(-)
+---
+base-commit: 9e5e8f647d0c85b7ee777d2b1e2ff1df9b0a6fca
+change-id: 20261127-seca-base-dts-a2cc0ff3f802
+prerequisite-message-id: <cover.1796846406.git.yadu.mg@oss.qualcomm.com>
+prerequisite-patch-id: 7399b1c51f0c1f6112ba6bc70eaf5b5dcebbcc6f
+prerequisite-patch-id: 8a1bc7e0ff73c06fffa80209a01437e9a3508bdf
+prerequisite-message-id: <5eb53455418350f2f2a515ff39c95ab438eb2a05.1796213729.git.yadu.mg@oss.qualcomm.com>
+prerequisite-patch-id: 13e83254e1811e9eace31602b8c0ccaef0088c8c
+prerequisite-message-id: <c0abcd9333f66bc8a61126bf450f808e69354fb3.1796214124.git.yadu.mg@oss.qualcomm.com>
+prerequisite-patch-id: ea118dfd714c013bfc05ec8ac3ed6c3b81b71478
+prerequisite-message-id: <b6bc35c74ced4f495954cbdfc7cf1116fbfec2fb.1796215156.git.yadu.mg@oss.qualcomm.com>
+prerequisite-patch-id: 0c65b3171a0b021e90c4e564867baeffe972de90
+prerequisite-message-id: <07d2545b5bb6bc292ea394e1683ab3c5b757fe94.1796214626.git.yadu.mg@oss.qualcomm.com>
+prerequisite-patch-id: 0ab3e46ac2932ee763320730032034428027eed2
+prerequisite-message-id: <cover.1796215830.git.yadu.mg@oss.qualcomm.com>
+prerequisite-patch-id: fba35dee2ae499084b22f7c016ef44994349fc58
+prerequisite-patch-id: ff676b22a0a3298815597ca9f346652bdb8ecacd
+prerequisite-message-id: <20261202-seca-interconnects-v2-0-627c7b0cc232@oss.qualcomm.com>
+prerequisite-patch-id: 4e6b75239147eb16140d5c7b895f526c8607026b
+prerequisite-patch-id: 96620675e2848010168e5e0fbfecc7904bbb271f
+prerequisite-message-id: <20261127-seca-ufs-phy-v1-1-75379cbdc641@oss.qualcomm.com>
+prerequisite-patch-id: 6490287ea56a052fabc7789493734f78512af0fa
+prerequisite-message-id: <20261127-seca-scsi-ufs-v1-1-4af7bb40c4aa@oss.qualcomm.com>
+prerequisite-patch-id: c5579ff9f5747748cc217ddedec8fe0af7d86fac
+prerequisite-message-id: <20261215-seca-tcsrcc-fix-name-v1-0-a2106e51f378@oss.qualcomm.com>
+prerequisite-patch-id: 43e87e951b0b4336389ad19103cb14b36b054f6c
+prerequisite-patch-id: 68428bd91eb89b4e776c10b9d8327fc94cd04132
 
-I am wondering that too. Maybe different number of --sem based on the core
-count and numa count might help.
+Best regards,
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-> Furthermore, based on your analysis, do you think migrate_degrades_llc() in
-> the LB is the offender that uses the stale p->preferred_llc and made a wrong
-> decision? If so, maybe add the grp->cpu validation before checking p->preferred_llc,
-> and also use the latest grp->cpu for p->preferred_llc when the task is enqueued.
-> If you have more clues, it would be much appreciated if we could have more
-> discussion on this symptom):
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 96e6a3b1b38c..c6f594f2d764 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -1519,12 +1519,18 @@ static void pref_llc_running_dec(struct rq *rq, struct task_struct *p)
->   		rq->nr_pref_llc_running--;
->   }
->   
-> +static int get_pref_llc(struct task_struct *p, struct sched_cache_group *grp);
-> +
->   static void account_llc_enqueue(struct rq *rq, struct task_struct *p)
->   {
->   	int pref_llc, pref_llc_queued;
->   	struct sched_domain *sd;
->   
-> -	pref_llc = p->preferred_llc;
-> +	/* use the latest grp->cpu */
-> +	pref_llc = get_pref_llc(p, rcu_dereference_all(p->sched_cache_grp));
-> +	if (pref_llc != p->preferred_llc)
-> +		WRITE_ONCE(p->preferred_llc, pref_llc);
-> +
->   	if (pref_llc < 0)
->   		return;
->   
-> @@ -11058,10 +11064,21 @@ alb_break_llc(struct lb_env *env)
->   static inline bool
->   migrate_llc_task_wrong_dst(struct task_struct *p, struct lb_env *env)
->   {
-> -	return sched_cache_enabled() &&
-> -	       (env->migration_type == migrate_llc_task ||
-> -		env->flags & LBF_ACTIVE_LB_LLC) &&
-> -	       READ_ONCE(p->preferred_llc) != llc_id(env->dst_cpu);
-> +	struct sched_cache_group *grp;
-> +
-> +	if (!sched_cache_enabled())
-> +		return false;
-> +
-> +	if (env->migration_type != migrate_llc_task &&
-> +	    !(env->flags & LBF_ACTIVE_LB_LLC))
-> +		return false;
-> +
-> +	/* if the group has invalid preferred llc, skip this task */
-> +	grp = rcu_dereference_all(p->sched_cache_grp);
-> +	if (grp && READ_ONCE(grp->cpu) < 0)
-> +		return true;
-> +
-> +	return READ_ONCE(p->preferred_llc) != llc_id(env->dst_cpu);
->   }
->   
->   /*
-> -- 2.25.1 thanks, Chenyu
->> I saw your "Move powerpc to generic cacheinfo" series today. If I read
->> the cover letter right, it is the missing data layer for exactly this:
->> with struct cpu_cacheinfo populated, llc_bytes stops being 0 and the
->> "disabled on PowerPC for now" state can retire. Two things our IC922
->> data suggests it does not cover by itself: the zero-footprint window
->> (a process that never takes NUMA faults still fails the capacity check
->> open even with a real llc_bytes, which is what the RSS-floor patch in
->> Chen Yu's series addresses), and the residual steering above, which
->> lives on the scheduler side. One thing worth testing once both series
->> meet: with a real ~10 MiB core-pair L2, the small-RSS sem processes
->> would pass the capacity check legitimately, so the packing outcome
->> will be decided by the balancer side rather than the capacity check.
->> We can apply both series as posted, without waiting for them to
->> merge, and run the combination on the IC922s: your cacheinfo series
->> first, then Chen Yu's footprint series on top, and the same-boot sem
->> A/B above (enabled 1 vs 0, and aggr_tolerance=0 for the refused-
->> process case).
->>
-
-Please try and see if that makes any difference. with cacheinfo series
-applied, you will see llc_bytes filled up.
-
->> Happy to share the placement and per-task NUMA-fault snapshots, and to
->> run any experiment you want on the IC922s.
->>
->> Jirka
->>
-
-
-I will try to run similar experiment and see if i can find something.
