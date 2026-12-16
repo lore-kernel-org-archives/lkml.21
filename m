@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430613;
-	b=ASQ/rfNMlmzWL6R9Wg3bHXVLhTjAkIjvgaIEkW8WmldPVBviYTY6P9iyJxmD+HVL4qpJ
-	 URckcLL0TOdRuqOns6AqmV3l5fH+xXsjf085V2dgmxYakYHAQuWVuZedz0hid/bHJZTRL
-	 RaExFYd4U8qly2ito3/7jIoIDGf3ETlcuh8d22RP7Bxgdssx8fenRTjwWHBZFjaKyXXv7
-	 uDf/4gCrF75MEKYfU6hW6OVFgoUkktH4JeofputHj86Fx1wmC3uzsK3AFoW0pEACVfbE5
-	 58/rGRafhFo1zf5zJYijtz/DBw2/CA88vrexSzUFECCGYGcQm9vJOSkceSEievncEyA==
+	t=1797430637;
+	b=mfV4utfCUPb+L309peLAKYKSnBcjlfKe3/MXBonBIWM5dVas7zXOsmb2YvQF3DwU1f4/
+	 k0z5E1fThcQuAwY2ZJY2zZry3C1xn4huRUrvuSwYkmh9A4aZOyoU6CygaTA17kJkHGWAP
+	 gX4hPbdQzsiYefhGuZuouJZhMXbc0qSTX6XMEDu0icl0RmMcArgAZO2RQRpKYfGLJc70O
+	 nEuibRAuf5WUjmksHtnVDCOV8Ueiizlftt4kaV3rlJqNoSbu+DIonaYotUutweXnta8mz
+	 4C3ph41A9+IYTpQ8OA1ZXzT9vr5iQ9Cdz4TxrhYPKXp/bLN5DZquECIE7JwaEkJGghQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430637;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=wo8Knre+nclqqzX621FkeDtCGhZFGy8edUOguq3qcz0=;
-	b=tmhi4BKZAubSZvyazmKJyU8L3PEQcjyn2G3hufmjaB/a7YujWmWmIygQDGi6GzrNSu2r
-	 J5ivUgVwRqPrMFZ0mYuFFF6BSIKr3V8DBrbFPIHEqpwK3wShyAOptchw7uxVvRqDowA3g
-	 f/WQDoJcaOgZMvjTNi5VH0OocBgV4XAwm3ELqOdbOfjIBZV81Fo6gPsqi4pTkfU4+BvUG
-	 OyuPAykBsOXsnNiGVPzRIryic8f71UqZFQJgdqWl2oFHiuQ/ZyFSdCeN/VHd+LpbE1avX
-	 Cympv+3r7MhFwaZLzvH6Wcx8MpT8WcCo9/NMqq9fPcmz+AOksztGr8toEwyMrgVnYhw==
+	bh=iEP66eqp5Y3eg1Ur9w73TN65va5vjitl8KEio9Dpogw=;
+	b=rwDzB4qXoFLQiVlf7VTVDl7Z7kfqYddJBmivlA3I5QGDwu5wa1GOifIxpr98WwFO/H7Z
+	 pbSznW+/tg299/WJG4Cwey1KfHiG5etc0rub6W7nmhsMYeOv47jKQtkwtT4D49Ywuy+o0
+	 4pEX76nQvgQdpT1I+0aUCXtVFRILFnfqTFYu2BU67gJrnejrZLDhiA9X/GNcyLSl+ZDBH
+	 pFwNNYBExbpZ8qHZ3fPCLLRiLKvAUEqi4khOZ3QK2+mY9sbowGsOYYB39BtUrZMd05sxx
+	 Ql/IiIjqfsHKtz0MjSSnNWgqESXYnCWsA3y9gRFtdfeB0Xlj2E2WnvKGFkU5fZW4g/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kbhL9qWB;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h8YDVcXu;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7579A606A322;
-	Wed, 16 Dec 2026 14:16:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7579A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37E9606A321;
+	Wed, 16 Dec 2026 14:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B37E9606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kbhL9qWB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h8YDVcXu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797430614; x=1828966614;
+  t=1797430636; x=1828966636;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=8IY70UIpTfAwjzSS0+2r08aMkS3qlENxQUxS2k97dRY=;
-  b=kbhL9qWB0V53+tglB5djN7wsAVAJaUN76vObstXCo5yAxWHJoXCwX6wE
-   uXfwCJrpml+Sp2cR8tI7FSIDpO16XMZObGUBpBjzath8xBO9kYPQDzYtm
-   NS9akwqxTlm5+h+dZsFYkl54PL5Pl3BfuyQ492jAOOicWhPqXadTNvnz/
-   4/9IFtGxDs8mZtQsuCOOhPXvd5hWNjx205RCamLLmPpygSmAJ2KS2/koa
-   mWxxeSYs6obc9xNSRmR8EfmqOU5bX+EEhocWK/Nu+1OGClzOBomfux9pV
-   sN+I+vK3aPFpgbYgizVlUM1PwnldHdaabCkvA5+yfQa+SnQZVbv7FYrqC
+  bh=yqp5ILMO+2JfFrEkDuR3nGG1GwCy1hu6S6xVE22MXa8=;
+  b=h8YDVcXuRDqeJplHtOUfYzt7TLADFp9e49GSfbIcI478C3KthBarqGlC
+   3zXTKyQKYr0egR3o2WxTNB62h9Sx+vgJGbDkZcAU6rFA+9yTQwvUAIfRT
+   FbL8dbtYyDj7Lsw8dWHoQG/iKPI43byVRiPFi3mVhBb2BzIxqnCbKU0ej
+   4sz2m8PyIx84gyf3baAhq/zgvuTHEx6qcKREIHQO0vnKAnXvLEOFrc3pt
+   LyMSJ2pWGmc8ZODeV9o7CCbh6VIzk98YnvrKrSCZczLVo+HTavR0kfUQg
+   n4vf+SqREa2l08YyAslUueJyJjLYiKH068uucIzCho2DkMaF1kUMp3ZrM
    A==;
-X-CSE-ConnectionGUID: CGS8N3T2QNS2M1WWqGIo/Q==
-X-CSE-MsgGUID: iU08juyYTz+SDPXWPV69LA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="722178"
+X-CSE-ConnectionGUID: 7UyLGpWMRce7oNurpp22VQ==
+X-CSE-MsgGUID: h6Jt+jKxSAmZh8l8Ywx2NA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="154325"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="722178"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:16:53 -0800
-X-CSE-ConnectionGUID: sAYqAypqTPugAE3a4Ur7nA==
-X-CSE-MsgGUID: 8swzStcWS06dvYhzV0/iPQ==
+   d="scan'208";a="154325"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:17:16 -0800
+X-CSE-ConnectionGUID: o8+JgY7WQYmKJCa/pRBDKw==
+X-CSE-MsgGUID: lx0fO39iQxiisSLFoRGc9w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17148202"
+   d="scan'208";a="17304247"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:16:50 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:17:12 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Pengyu Luo <mitltlatltl@gmail.com>, Hans de Goede <hansg@kernel.org>, 
- Lee Youngjoon <getfeus@gmail.com>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <179726664516.526.4039515463281815110.gaokun-ec-v3@gmail.com>
-References: <179726664516.526.4039515463281815110.gaokun-ec-v3@gmail.com>
-Subject: Re: [PATCH v3] platform: arm64: huawei-gaokun-ec: Reject short I2C
- transfers
-Message-Id: <179743060538.6729.17805949779305489961.b4-ty@b4>
-Date: Wed, 16 Dec 2026 16:16:45 +0200
+To: Tom Hu <huxiaoying@kylinos.cn>
+Cc: Rong Zhang <i@rong.moe>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+ "Derek J . Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261215011754.1036533-1-huxiaoying@kylinos.cn>
+References: <20261215011754.1036533-1-huxiaoying@kylinos.cn>
+Subject: Re: [PATCH v6 0/2] platform/x86: thinkpad_acpi: Fix charge
+ threshold handling
+Message-Id: <179743062753.6729.12907178177363092628.b4-ty@b4>
+Date: Wed, 16 Dec 2026 16:17:07 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,16 +87,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Tue, 15 Dec 2026 01:44:06 +0900, Lee Youngjoon wrote:
+On Tue, 15 Dec 2026 09:17:52 +0800, Tom Hu wrote:
 
-> gaokun_ec_request() issues a write followed by a read. If
-> i2c_transfer() completes zero messages, the helper logs a transfer
-> error but returns zero to its caller. If it completes just the write,
-> the helper returns one without having received a firmware status byte.
+> This series fixes two issues in the thinkpad_acpi battery charge
+> threshold handling.
 > 
-> Return -EIO for a non-negative short count. Preserve the adapter's
-> negative errno, the EC status on a complete transfer, and the delay
-> before releasing the transaction lock.
+> Patch 1 moves the cached charge_stop update after the EC has accepted
+> the new value, so a failed ACPI call no longer leaves the cache and the
+> hardware out of sync.
 > 
 > [...]
 
@@ -109,8 +109,10 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform: arm64: huawei-gaokun-ec: Reject short I2C transfers
-      commit: 3cb1dc4f0c3e71e200863661b0477ebb9411ea78
+[1/2] platform/x86: thinkpad_acpi: Update charge_stop only after it was applied
+      commit: 59619a46f2d7635a9f6f588fce5785bdd81dc8c4
+[2/2] platform/x86: thinkpad_acpi: Default charge_stop to 100 when unsupported
+      commit: 798ab5088621c82648e0d0dc5de29ca7e8653b88
 
 --
  i.
