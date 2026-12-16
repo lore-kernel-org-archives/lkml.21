@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446417;
-	b=1DNvNKxyVcs5iMr6u9YQ6KhQkytxjYQcdpIT9wki24mILTLIAyep4rCwoa3U9OFyx+Ia
-	 1SUcRpjxSHJqzNbM7AgRY3hKq2eX3cdBTjfLnAhbA54kLnK+Cak2phuchwXkUTGgjI9b3
-	 5cS4WVRA2VnHoPBlWZ1+5fZPXqiRr3jZmPkJD+1vJibQcN/gLJ9eMNZAnsC7Y8kWLKTco
-	 Z0cyBOi15aipNvqWELamFObjM8cPf45rYz7K+gy5t1Ixx/9kEaCeK5MwPQ0Yic8QZNlXo
-	 dS+ubKPHfLwOEeuNTIEZAzDxRhLvT0jYbxVHGcirZJRdFy+0viUO5enOGgFJhO5j6dg==
+	t=1797446497;
+	b=lRp89Y6n90eKrMovaBTRnB6eRUWB4aeKbS5elbtXw5GeNiCqglQSAh3RA/b0dZrOahTs
+	 7raCPYmShb68A2lhbl/2q4x/vboivFFg4ZPKBvIYy2nL2CsyBnMD029eaSvMUa1/dihNn
+	 qx7erzqDGpJ64Ul9qpBEbF1c19163nRK0DtnxrwmWIvMY6JEhCjvsorSfSpBf75YQ5stJ
+	 Mi3C78LNZtLBIWYbgsPQnzCqRGco2mLZdx7mbURJtYDhLYkqVY0ZX5KBzMxhJpAWHfMxR
+	 FxgqzalOSPUIYz4j9aqA0NxlDwO8ZFnv2B3Czn/o5m7bLdmONXEUpmWpRxoxDaXVWzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446417;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cwmEZDFfu/aEEKLg43NIGld+1YcWWUff9kzpdTXhDTY=;
-	b=HUPLGQVfWjTB3irl+2SksOCZGPYLOB90KFJ+ov2KQV0ceRm7bT2rE8PY7uUBLYPiHb/n
-	 WuUL6rbYxt2sY6pn2CbtIG6Ag0oKflbN/fMiG49tTnyWpR8+5aXwu8XU2SNJ5Yj7NPZsz
-	 GEC9DlTHqNfV3idg65shUfePfSzTs5IZU5wZmfS7SN+S9mqezlcn3QGJx865x75LOBxve
-	 FVn3DjJI90eSboFUFwLYCuJ0eYsgqm0EWnZrcftbx/NQ+O72P17Tja3kCCCN+rfnQpMBv
-	 Ddzl/5LDVDQ/JzLZzeFbpwvdWbnYXxpzlCHSGMr0RA/Zh2aXRrbeGI9ibXBFJR6PHCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446497;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ECLMzGyOJZMotvL68GgKU5FmdK7oCZ8gUroMy1Ldo7k=;
+	b=4fmx/wPjujDEggZYGF1hgHWTruCr0W9mfgA0dnbwx910H1q90ajxClIccFRowfiDdPbe
+	 ok0R0z71KlbEvRRyTLWtWv+jbW5CUHgJbqiNwUYsftJfsO2Ijvn1Nnl/5u9w/r8a/njD5
+	 Cy7BdZiWHsDAD5atXiWQdPg1hHWkDCkXAArniYA5U0B91u4gL0E87KAFvXXXKA0/ORJ1g
+	 ygbVvJH3dT3ADagAIwr8mDJnuLcVI8WVkvmCkd7EVVWp9YkxzIh+jPmD/FpX/xzBxqOfB
+	 0UGKrgVxgI+rFf5KpvzKevPKX21DKKEjHBTVIIcP1fYtAxjiNan1Xa0iaWyNPFI4gww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e5izgbpI;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Baz4VS+w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800E9606A32F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 800E9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63A4606A31D;
+	Wed, 16 Dec 2026 18:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e5izgbpI
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-49412eb1474so1465234f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:40:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797446416; x=1798051216; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cwmEZDFfu/aEEKLg43NIGld+1YcWWUff9kzpdTXhDTY=;
-        b=e5izgbpI1RQ0P8Ussk8SCeCxYMgAMMox3T4S7mv/0V/6w5q7DpPf36P8UYeKqI4YJg
-         3d7v0prK3tjpX/gSpAktln4vcys/lP+rLp/WYmVEPZWAAfm036lJw3En2rycvUpDvazV
-         WWvy9iP3W6czSPomgCYkGZkkr0vo/xsrdDPeVSwwp062JW+0tnT5ap8BVxWS7qoFwQLB
-         yvdpO+ds9Kyz9Bl+bvesS5n6Bjwa3i7p5gu+T7lber3B8TDQb2vjKWKZO1pm3p0DlAXe
-         tp+NeGzJNkXTW3REG7ZNJo1eoFZdvILFloOF3apDXs+5tMBt9tfX4d5QStcGMYOzbfX2
-         Cf0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446416; x=1798051216;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cwmEZDFfu/aEEKLg43NIGld+1YcWWUff9kzpdTXhDTY=;
-        b=zLgPMQDhAahtyDtWzmWPmr8rWdW7XVOPEgT+ZI3y4QPt6yKgIJGn3Eahh4RWEjQCte
-         OiQDnAwadst2EVjSQYf+x+0tI8wiLTZ4zeDn6bIrp6XMp6jEfNeRYaaHXYjMy0UiI1PI
-         WoLZbZ4yC6GfEduY6w7ied3qgiLU5UJRByyGsFDhTdwMYAlAJ4+Tkjs4bkb09mEdR4mL
-         ejL28vYrAX5yoD7KzQWZpuLCgAkChomu+jvjDZuvJyu95cMe5SXhbOMhjNRQY7qEIc/H
-         rADWJG2mT4Cg/blwcAbE/qHKp6a9xU0bFORRhldV9XfjiRDs0QWVm90aWdHRJJm7fA3M
-         wBCg==
-X-Forwarded-Encrypted: i=1; AL+hErFBcHDlU+TCbbVKYjt+z+8kDq/aS6bCUg4fglnS8Ur2hFp9Uio9WpUjEi9UJJn5CDF2iUgl9VtyJuW1BCM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCrnXVG1xpx4bpDFq3gI/6w+akC23B39To1HuDK/1ExNr6R9b/
-	18SgIAx9lVDQLHGZ5zi4h5q/OnkGKMogPNd3hiS7fJJuxZSI4vOVSa9v
-X-Gm-Gg: AZFdTZdFL3/5HvQUYKVHUqPwZ3ycHQyAz6zZILwPtxX18l+L4yFsTY03TcEh+GF6a/D
-	3trROMp1pW+OPCaCc5EEX7L8CIqYIsplBoAd3VzygWmlL/gT6NJecYJXvcxLjPsJG/DCAjc5jOC
-	xI4z2LrzsHQPLRTIszi6Y4M6LiLZlUbXv3olGAEWmjwG5ZNtdpYWGltzPiTZnVFXDcJ30yisB6b
-	1MvL+dxNxyAJPWflgDudt7CSpvest+a8OKPfmJPw9Sb23GzQx9g1/YPdad/RqxO/0Q8vIY1lXKp
-	BMZ2e/W0XlT+gkNvLnX8MPEvZ9msAQy5YRF1GRn46qwdhnBSpTk+7eM9T8V3T5m9qdtNGZxsbcK
-	Wf9jvIM5sXpJ9+lCHlTv5EXgROUfzi7kXNPeLae/eTefjZQH7WevmYEeCF4d0o89Rz9Vzw9djpm
-	0i2svNJJDpCmIjKcw7dZAwOYe7Yb9gRorVxoNwTMGK/LO4UKb0SW4NqhSNG/o6Kkcxf6nHerC0R
-	6U5Ka86B+xnOQ4XNB4IS2MjdDfbiA9W1I7d+b/ai0NZBt2ceHz4dKDr313kZLLEqXWEmRfoRPMW
-	0mWYj25K33FWbnFGdd3zVURbCOTj/ygzxq9rN8qQ2xDTOCTL
-X-Received: by 2002:a05:6000:29cd:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4ea5bb7df47mr5386435f8f.14.1797446415974;
-        Wed, 16 Dec 2026 10:40:15 -0800 (PST)
-Received: from fedora ([2a0e:424:1894:0:1f95:4ca9:4558:4644])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e5fsm8100461f8f.38.2026.12.16.10.40.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:40:15 -0800 (PST)
-From: Alessio Maroni <alessiomaroni0@gmail.com>
-To: yury.norov@gmail.com,
-	akpm@linux-foundation.org,
-	david@kernel.org,
-	mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com
-Cc: linux@rasmusvillemoes.dk,
-	xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	Alessio Maroni <alessiomaroni0@gmail.com>
-Subject: [PATCH v5 2/2] virtio-mem: use bitmap_empty_from() and bitmap_full_from()
-Date: Wed, 16 Dec 2026 19:40:08 +0100
-Message-ID: <20261216184008.10246-3-alessiomaroni0@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216184008.10246-1-alessiomaroni0@gmail.com>
-References: <20261216184008.10246-1-alessiomaroni0@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Baz4VS+w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F0991F00936;
+	Wed, 16 Dec 2026 18:41:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797446497;
+	bh=ECLMzGyOJZMotvL68GgKU5FmdK7oCZ8gUroMy1Ldo7k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Baz4VS+wREuTnY8vqDzm6gpGLbLOfAMtaSegZZ7pYP+/o1bVXukrhJml0jzlTnqGw
+	 kKOjXJenK6584A3JboXlaE7EsVtd2EFmVi5EmoeNoXEaxWE8rWbOI6OytGxfEp/4wy
+	 kl3J7xsUCQvfVuC+bgL3o9A1X7RjHvpviWHVrckKSha5yzKjC3JTVy4fRZ6i17VosU
+	 JYo5dG/hH2sQD4D88GqGgxkn4A7IATD0gYKcQqPsXO32JbJATT6ppwRV2VCzXlR4Pz
+	 7HecmdblWCnk0ZH4Ng842Gk7RR4KvT6YGWm0w/U5SXqsFMjQ35Gq2M+owipBqoD01z
+	 CN/sP3P8edjbA==
+Date: Wed, 16 Dec 2026 18:41:33 +0000
+From: Conor Dooley <conor@kernel.org>
+To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
+Cc: Jun Chang <jun.chang@metanoia-comm.com>, CL Wang <cl634@andestech.com>,
+	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
+	linux-spi@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/5] spi: dt-bindings: andestech,ae350-spi: add Metanoia
+ MT2824
+Message-ID: <20261216-culprit-thrift-d101bea565b7@spud>
+References: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
+ <20261216-mt2824-spi-v1-1-f588a5bd1082@bootlin.com>
+ <20261216-dominion-clustered-355c2315dbe4@spud>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,45 +65,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="QNUqj3mJi8wzXCwB"
+Content-Disposition: inline
+In-Reply-To: <20261216-dominion-clustered-355c2315dbe4@spud>
 
-Replace the open-coded bit-search checks with
-bitmap_full_from() and bitmap_empty_from().
+--QNUqj3mJi8wzXCwB
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Alessio Maroni <alessiomaroni0@gmail.com>
----
- drivers/virtio/virtio_mem.c | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+On Wed, Dec 16, 2026 at 06:38:44PM +0000, Conor Dooley wrote:
+> On Wed, Dec 16, 2026 at 03:02:21PM +0100, Beno=EEt Monin wrote:
+> > The Metanoia MT2824 integrates the Andes ATCSPI200 controller, but its
+> > integration differs from the andestech,ae350-spi reference: the DMA
+> > channels are not wired on all instances and the controller registers
+> > sit behind an additional platform (bus) clock gate. Software matching
+> > the ae350 fallback would therefore not operate the MT2824 correctly,
+> > so it gets a dedicated compatible instead of the fallback.
+> >=20
+> > The controller interrupt is optional on the MT2824, and two clocks are
+> > required: the functional "spi_ref" and the platform "pclk", along with
+> > clock-names. DMA channels are optional, but when present they must be
+> > described as a pair.
+> >=20
+> > Restrict these changes to the metanoia,mt2824-spi compatible. The
+> > andestech,ae350-spi and andestech,qilai-spi compatibles keep requiring
+> > the DMA channels and a single clock, and still do not take an interrupt.
+> >=20
+> > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
+> > ---
+> >  .../bindings/spi/andestech,ae350-spi.yaml          | 40 ++++++++++++++=
+++++++--
+> >  1 file changed, 38 insertions(+), 2 deletions(-)
+> >=20
+> > diff --git a/Documentation/devicetree/bindings/spi/andestech,ae350-spi.=
+yaml b/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
+> > index 381042e07fd0..3cb12daad480 100644
+> > --- a/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
+> > +++ b/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
+> > @@ -17,11 +17,20 @@ properties:
+> >                - andestech,qilai-spi
+> >            - const: andestech,ae350-spi
+> >        - const: andestech,ae350-spi
+> > +      - const: metanoia,mt2824-spi
+> > =20
+> >    reg:
+> >      maxItems: 1
+> > =20
+> >    clocks:
+> > +    minItems: 1
+> > +    maxItems: 2
+> > +
+> > +  clock-names:
+> > +    minItems: 1
+> > +    maxItems: 2
+> > +
+> > +  interrupts:
+> >      maxItems: 1
+> > =20
+> >    dmas:
+> > @@ -34,6 +43,9 @@ properties:
+> >        - const: tx
+> >        - const: rx
+> > =20
+> > +dependencies:
+> > +  dmas: [ dma-names ]
+> > +
+> >  patternProperties:
+> >    "@[0-9a-f]+$":
+> >      type: object
+> > @@ -50,13 +62,37 @@ patternProperties:
+> > =20
+> >  allOf:
+> >    - $ref: spi-controller.yaml#
+> > +  - if:
+> > +      properties:
+> > +        compatible:
+> > +          contains:
+> > +            const: metanoia,mt2824-spi
+> > +
+> > +    then:
+> > +      properties:
+> > +        clocks:
+> > +          minItems: 2
+> > +        clock-names:
+> > +          items:
+> > +            - const: spi_ref
+> > +            - const: pclk
+>=20
+> It's a clock by nature, don't repeat that. IMO, "ref" and "apb" would
+> suffice here.
+> Otherwise, seems okay.
 
-diff --git a/drivers/virtio/virtio_mem.c b/drivers/virtio/virtio_mem.c
-index b28d2da7d5b6..47754e838bf7 100644
---- a/drivers/virtio/virtio_mem.c
-+++ b/drivers/virtio/virtio_mem.c
-@@ -547,12 +547,7 @@ static bool virtio_mem_sbm_test_sb_plugged(struct virtio_mem *vm,
- {
- 	const int bit = virtio_mem_sbm_sb_state_bit_nr(vm, mb_id, sb_id);
- 
--	if (count == 1)
--		return test_bit(bit, vm->sbm.sb_states);
--
--	/* TODO: Helper similar to bitmap_set() */
--	return find_next_zero_bit(vm->sbm.sb_states, bit + count, bit) >=
--	       bit + count;
-+	return bitmap_full_from(vm->sbm.sb_states, bit, bit + count);
- }
- 
- /*
-@@ -564,9 +559,7 @@ static bool virtio_mem_sbm_test_sb_unplugged(struct virtio_mem *vm,
- {
- 	const int bit = virtio_mem_sbm_sb_state_bit_nr(vm, mb_id, sb_id);
- 
--	/* TODO: Helper similar to bitmap_set() */
--	return find_next_bit(vm->sbm.sb_states, bit + count, bit) >=
--	       bit + count;
-+	return bitmap_empty_from(vm->sbm.sb_states, bit, bit + count);
- }
- 
- /*
--- 
-2.56.1
+Hmm, additionally we usually want names to be defined at the top level,
+not in something specific to one device. Ideally, the first item in the
+list here would be the item shared wit the reference implementation.
+Makes me wonder though, does the ae350 implementation actually have two
+clocks inputs, but both are provided by the same source, so the
+binding's original author just said there was 1?
 
+> pw-bot: changes-requested
+>=20
+> Thanks,
+> Conor.
+>=20
+> > +      required:
+> > +        - clock-names
+> > +
+> > +    else:
+> > +      properties:
+> > +        clocks:
+> > +          maxItems: 1
+> > +        clock-names: false
+> > +        interrupts: false
+> > +      required:
+> > +        - dmas
+> > +        - dma-names
+> > =20
+> >  required:
+> >    - compatible
+> >    - reg
+> >    - clocks
+> > -  - dmas
+> > -  - dma-names
+> > =20
+> >  unevaluatedProperties: false
+> > =20
+> >=20
+> > --=20
+> > 2.56.1
+> >=20
+
+
+
+--QNUqj3mJi8wzXCwB
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLbXQAKCRB4tDGHoIJi
+0tpUAPwPc7mYG8kCyha8pHaI0Kz5rrOKB/vd9a7t2q1LJt7X6gD9E281bDjievuH
+ugsxPBuEy3rJjum4jkpA2mh39FJsAQQ=
+=GrIu
+-----END PGP SIGNATURE-----
+
+--QNUqj3mJi8wzXCwB--
