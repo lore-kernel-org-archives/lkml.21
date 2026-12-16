@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797416031;
-	b=aW1LId8eEc58ARJkosPYjN5uEsgkwu4UaSbuGdg+1I4Uzu68AgonZRbSmTPjozCqZMbM
-	 EVfIUTJarpdoA7RgA3BoBXWJnG2p/zmPTz8nv0fd4IJ/ZiDj+0hYZMi8c3Ic/R4suzY0H
-	 /RUFxGG00/MIs5Xsx21aCLg3V3becSIa82JizbyKwu3XRw7Y9leDXv6JEMxr7ahxg0lGY
-	 1D4wi1hkKVpO9hUA5HbfDowR7XLlCdcbcR5Wmmc8durogIOYo0Op4kd5fMlfd+xCOckXW
-	 PhJ45nBwOH+K0WQnBbT6wo3+aqPbsB+EF7QLULxPefeFlRMfHxJ2cTTxFge4eXJRzwQ==
+	b=Ry+Pg3TzM/uvfIg/eSzJnQxxRpLleZ9EP2MvIO6Hc3NguN6iLehu+THEmBXS43Pwz4qj
+	 4+2oo18Vjd4PM+0jZzNh0QZElTdGrmDA8SRqfpDO9AoIiJeneaaO8PVZC/qwHzlB0w0s/
+	 +sCXtu7iBrn6KiEArnkMPuI+UeEeEAA9KdYUQj4t0suA5bk+FPw9t6Z3A9yhzjEOtkzks
+	 /FMPGi1SWai4nTd+Uglm3v0jx3+5aPOrKhdCiuSGuqeKGOIJhenvjcoszMzZFprhkHpLi
+	 DhimR1oFNPRNx3U5U+azJVbkav6I3ay/KiE4L3NMUQJCdhxgYYZ+r2KDo1W7VjbNn/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797416031;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8NfpfnbSsShntaSbFzm7PWH8xl5959NFYK5U7nzqRC8=;
-	b=c89L721D2W3kBOBLJwej2ZWVCEhGuCkkEyieoNBWuA15MGx5T7LGnwcxzpEdgULXsQMN
-	 8A6p+8fWngnhWrz9FW1FYGte1sO/gE6fllwUGzSUT+swuffMSlA5qJI3xNGPB9GFiFJhz
-	 ++7Obv40erNIDJaMQxs10zZYdGTQqQDoa5xm7UCEpcnnF4pDVltv6cHyGN3DkbUQ/JMzP
-	 muxmuQHNGGlUC8ggooqkCRCfbBxVaDGSJNmGgZD50lFrSreXJQNebTpgD+7ZMvR4uVwZ6
-	 oQW0bcqMmA+tgGbn5kWllgi6y+FPd1UDb+vP5a7eDGDyilzRNKnY57NhlclmU5JCAZQ==
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=fl9Y3uutiXzTBnMl/bj6JQx9nmbD2MDjCKlCaUkmx3I=;
+	b=N/g48kbWJWLvmqdYd7Hv1NrYZkFxxeNybSmJ8/D3XRHNDYeBrcnsElDo0sTpdP4sByjx
+	 xUl1VWxcfmDa5CiikRci5FYDwrcoMmF9HbybUW/5Yqdi1sAVDBB9HsXPJ9/xl5RDR5HVu
+	 xnXWEj/rC80kdRYmU8GRBfT9fSeSaX9fyXqx1RU10MvfrgsBt+4cK/2K34NefcF88HAMF
+	 RR6rlalT9WYKHLx/bGE9oPFe8BCACyeLofS6p/gRAsvfXrt7IYY61LMDVxZz/sN6uP7BI
+	 Mp521pCcX7aU3OpQKnFELxrIUHq/J3ZpCYSVOo3duOHZjVacHd+zq0pWZGMGmocyBJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQ6kwNVf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=p+7yUZGA;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322A2606A69D;
-	Wed, 16 Dec 2026 10:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12889606A692;
+	Wed, 16 Dec 2026 10:13:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12889606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQ6kwNVf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41B321F00936;
-	Wed, 16 Dec 2026 10:13:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416030;
-	bh=8NfpfnbSsShntaSbFzm7PWH8xl5959NFYK5U7nzqRC8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HQ6kwNVfIpCiWtfYeXftiaLt/WGE/gTcALAKyPd2ufdbyf3z/mdG+EqbQW57jfUCi
-	 VplG6E4bv3NacqEDANq1Zgg56iCT/S3OjanqWgihv/bP9OUWG59YuNrTsmmE//28/Y
-	 s/D/cP0EiG2goVIbHUFIk8Ckb0ix2JACylC9hWE0WJxQIqvoy1VLH03OnBskfbWLdP
-	 J/RELmwuv03hONY6xukY0hcOqtounRwbtIgP9zJhayvgBjzYT7BS2csk5I/SRxBQWZ
-	 U8a+J+4CGOZJ1hfn59Jabwr7W5QEXm8m4ZrZBE3y1MuSEpS5va0SLIUeSreB7PcxeQ
-	 w9iflmvwv3Gnw==
-Date: Wed, 16 Dec 2026 11:13:48 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Igor Velkov <iav@iav.lv>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pwm: meson: Restore the registers after hibernation
-Message-ID: <ayJj0bqIUUdLMPA7@monoceros>
-References: <20261120-pwm-meson-hib-v1-1-606e947b2c1f@iav.lv>
- <ayEqawwE_zKpjMEK@monoceros>
- <20261215-192809-re-730f2d8b@iav.lv>
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=p+7yUZGA
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F010DA012B;
+	Wed, 16 Dec 2026 11:13:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1797416021; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=fl9Y3uutiXzTBnMl/bj6JQx9nmbD2MDjCKlCaUkmx3I=;
+	b=p+7yUZGAee6lYVyrn7YHI/ZbbRJSf2YyX9SmL8lbFnK3qiJj6U5qVx3FkcE8g2/yrM6C/m
+	HR/OKPWtdUm3Ki3zjjMiUxFyxCJMBRpOiSK5kPmNPhUCV8NkycZN9QwBQHvO2GL+OmtwWL
+	j/MRttI8cQ9lVTtHf81H/JMMKw6M5dqOEvFMakzNDH9JfJAl38t3253ysn35hhUmmYIhYq
+	XT9Y+pPjF0E7qzn8G9iVxMFrXpYHafOeXSvWelt5mSSHqz/6iV5yOuNxAvzD6X+MjQzhzb
+	vvl8RukpeNWcCQl9ino8lQ/IabUJoRgtAz3rvtsyUQW5RYXkSeouNUH/fM/V/w==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,63 +53,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ldxjs343chp2mlkf"
-Content-Disposition: inline
-In-Reply-To: <20261215-192809-re-730f2d8b@iav.lv>
+Date: Wed, 16 Dec 2026 11:13:38 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Tristram.Ha@microchip.com
+Cc: theo.lebrun@bootlin.com, Conor.Dooley@microchip.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, UNGLinuxDriver@microchip.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
+ can activate rx flow control
+In-Reply-To: <DM3PR11MB8736BFA85DFEF3A985317775EC5F2@DM3PR11MB8736.namprd11.prod.outlook.com>
+References: <20261211025047.12777-1-Tristram.Ha@microchip.com>
+ <89c5557aa4c073cb7d2c9d641c3bbba1@tipi-net.de>
+ <DM3PR11MB8736BFA85DFEF3A985317775EC5F2@DM3PR11MB8736.namprd11.prod.outlook.com>
+Message-ID: <775273b8ca1a5b615ab9e3ffd4df3467@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
+On 16.12.2026 00:41, Tristram.Ha@microchip.com wrote:
 
---ldxjs343chp2mlkf
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: meson: Restore the registers after hibernation
-MIME-Version: 1.0
+> [...]
 
-On Tue, Dec 15, 2026 at 07:31:57PM +0200, Igor Velkov wrote:
-> On Tue, Dec 15, 2026 at 13:01 +0100, Uwe Kleine-K=F6nig wrote:
-> > My expectation is that the consumer disables the PWM on suspend and
-> > reconfigures it at resume.
->=20
-> pwm-fan does that: pwm_fan_suspend() applies enabled =3D false,
-> pwm_fan_resume() calls set_pwm() with the saved value.
->=20
-> > To come back to your issue: What is the pwm consumer in your case?
->=20
-> pwm-fan on pwm_cd channel B. The fan still stays stopped after the
-> restore, because the lost bits are the channel clock: gate (bit 23) and
-> mux (bits 7:6) of REG_MISC_AB. meson_pwm_request() enables that clock
-> once, and only .free() disables it, so the gate is never enabled again;
-> .write_waveform() skips clk_set_rate() because the cached rate is
-> unchanged, so the mux is not written either. After the restore REG_MISC_A=
-B reads 0x00000002
-> (PWM_B_EN only); writing 0x008000c2 back starts the fan.
+> The mentioned commit is the one that mac_capabilities was set when the
+> phylink model was used.  The macb_mac_link_up() where rx_pause is used 
+> has
+> no problem.  The issue here is rx_pause is not set because of the wrong
+> mac_capabilities.  I have not verified that commit d7739b0b6d15 worked
+> correctly, but previous versions before phylink change did not have 
+> this
+> issue.
 
-So the minimal fix would be to just restore REG_MISC_AB and rely on the
-consumer to reapply the desired configuration on resume, right?
+IMHO cc0a75eb0375 only converted the existing Asym_Pause setting. Rx 
+pause
+is broken since d7739b0b6d15, which switched PAE from tx_pause to 
+rx_pause:
 
-> The other consumer on this board is pwm-regulator for VDDCPU on
-> pwm_AO_cd; it has no suspend/resume callbacks.
+   -             if (tx_pause)
+   +             if (rx_pause)
 
-And is pwm_AO_cd disabled on suspend (because the consumer of the
-regulator does that in its suspend callback)?
+So I think that one is the better Fixes tag.
 
-Best regards
-Uwe
+> [...]
 
---ldxjs343chp2mlkf
-Content-Type: application/pgp-signature; name="signature.asc"
+>> > +     /* MAC cannot send PAUSE frames so the correct advertisement is
+>> 
+>> It can, via NCR TPF. The driver just doesn't use it?
+>> 
+> 
+> I am not sure what you meant about able to send PAUSE frames as 
+> rx_pause
+> is only used and tx_pause is ignored in macb_mac_link_up() because the
+> hardware cannot send PAUSE frames.
+> 
+> In my hardware version that never works, and the datasheet does not
+> mention that capability.  If you can make it work maybe you can submit 
+> the
+> new code?  Then maybe this change needs to be conditionally set 
+> depending
+> on macb_config.
 
------BEGIN PGP SIGNATURE-----
+ From SAM E70 datasheet GMAC_NCR [1]:
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsiZFgACgkQj4D7WH0S
-/k7RuwgAmZXjZPR+eIowJY49QyYu7BhpJPC9g8YjoV8NZet4AqPPNwxCGXWEI6sZ
-TIij6jhCiB70thufOKGf3UUI7Ylba11Q0gaaj3iI5HtNW/BNhcbzncgiF9iLVNOi
-Rml0ACOxpGM+nyxrW9zzmCbQayWhm+d5uKNxpE3MC15cW88ZGWGnmhVBKC0MOdCW
-tXJiIxR2WTLveoGIOgTWfw69z6VKEynHH9hRUiDRU8EYImPumjakBhgiDLncisDd
-wcWIhc2pkSeSZLtU+28DmCwjT2CZgYV93eCvh5B+gN+Ww4kMfeVwl7HZWO/RyfqL
-Gkze4F7cN2PoqhhYTg4UJsoYI5FX8A==
-=9XSe
------END PGP SIGNATURE-----
+   TXPF (bit 11): Writing one to this bit causes a pause frame to be
+   transmitted.
 
---ldxjs343chp2mlkf--
+[1] 
+https://onlinedocs.microchip.com/oxy/GUID-174CB4CE-C435-49E8-BF01-3B8ABC11F056-en-US-8/GUID-4AD943F6-3B24-4329-87FC-D1447DCDFEF1.html
+
+macb.h has MACB_NCR_TPF_OFFSET. The MAC doesn't send it on its own
+though, so this probably needs some work in the driver. I can have a 
+look at this.
+
+> [...]
+
+Regards
+Nicolai
