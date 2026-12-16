@@ -1,76 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797429448;
-	b=S94iLh2rGmaCrp8cQya8FgWpNBqxt/eHknFqwSU6Ffqtla+kKKSU8rjeOUT4iMPQ9tS8
-	 PpRNmLH82COF5B1DkzxYUHrlclrhOVHJ4DZXJaGzRN0J9AExxcit13JEC0GxsaGBS556X
-	 35X7Eq7/VOFCUZjwOGQBg0R1VswZTCzyk0voZf4t3IOG5DFTeLppBhk7l9AixzyZ+TYR6
-	 kZWceHyFpS/j03sznEtJVFcIN/sgbVB18eVG2l5LkTU4K9fnsVfFpbO417RbhMIWSzb/k
-	 O517XYvH2+iBrmABaeBbCQJzX0zLywNrn8RJRaWrmHZjoNpunB6u2oiwxNqwnidz/kQ==
+	b=FDzUjw/d4a3rM+MgWcAASsoaicCHqqcj3FIjjT2YSbnEHoO9CIQ88gwU0HjCs4X0dzVl
+	 Dy6t5VbQtdI3VrvqVTZHRebKqsnqwnZGjaBh+1S4zgYioHUNgiwP+nbY5iePQy6tXkX3Z
+	 KUwk8E4AERYq7XfpuumuFKp3brED4PIJblQJofPX8yzD/8Z9hyGntyHRNtz1PnobT9MhZ
+	 IsbadjuFzGWm1tP0EUqdK5nxB4P8YT8NsNIuYb+5CfyiTJ5HchGfReGY7ozAKhXx0+N2y
+	 1b/AoTktlIHxmn6l/q1DamrFZqEOzQhEEXb8+boyJ5MT/gVuJ2VMhv8EQuK90nSYlBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797429448;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=nTVe53SDeUoSv8XWEZIZJcQQflttUQr6si4ailzrqFQ=;
-	b=Wta80ntw1ttISVQ6e6Gs+Xth3Qs8BikMJEfoXeVSsbtIWHbDpuxVV4JZ6M+oSqkag2Fo
-	 x6Kk6arbz0O0OM1To+pj/i4NPJCyW551KMCGABO0WgqXSbluFV3fJ8RpPARneD+cVw6qA
-	 BOUwwyZ5/Tkza3TTz2ISdseenbaBfqnT5y4ZO2miE0t5pXsrkdaJtgrMrAJ2P7RSgJl8A
-	 DVLWOmPdqztqVOPQwzJ7KDjWZ4U7tDR1vbMg0zPcXV+4XNLZadNugqfx7fFxA5Xz0RaQ5
-	 /0t8Wn0dYiqvY9UZVXXWz7whsLol51iIqQ237InyMo1gvisDT68xU68mwByKwPya2Rg==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=yW3tXearAHvu5d5YXbJxDjpGZH9K8D9RINuLdtUmkiM=;
+	b=yrUxzxGtcattfgFrCMZxR5H05OwabaD8cxqVezZlA9GmYA3FdFZtPB8VRzif25ACQ0xe
+	 DKqB36jzCXN9i1coRjYqGcKN4IdC5QHgW/m98qV4O4E+ufxq1kG9Bet9upL3JpEBwk+tk
+	 YFIj1ww0MY5hGkBEmfIwj3rtVb2Jt4EWUv5uHAZjoJcuLyLjwYQBghytemIGgWiGQ1gCE
+	 g+7LBbAzjVqiwmaDQKdB1cFQPOMBVnPTdsV0opjkTDjN1cgW2afzZPIgmeWW/HJf7nuE4
+	 +JZViWF83MAoRj+BJcf5ge2/7Sn2oUux9HnXNO+K7kp0EOFgvGRS7Ehvu8tY/Ab6ygQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MBJeHaYp;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gYpJVOu0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="O/0qP9R4";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E41606A32E;
-	Wed, 16 Dec 2026 13:57:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E41606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB04606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BB04606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MBJeHaYp
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8A6DC1A1ADC;
-	Wed, 16 Dec 2026 13:57:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 56A0860887;
-	Wed, 16 Dec 2026 13:57:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B7218103C1D3A;
-	Wed, 16 Dec 2026 14:57:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429444; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=nTVe53SDeUoSv8XWEZIZJcQQflttUQr6si4ailzrqFQ=;
-	b=MBJeHaYpzc+YUY3vVNqVsqFLaAQm8WUNSABwHNdVaNGOYysIJBbiRyTKNk5nxUUeqrLoiX
-	vCpW9uBzxrQ0QFa/GsfykCuHb2tfcwCIgZF3TF2U6KYxQ5109VrXAZjBkFmdESamU/+9yF
-	b4iNc6K+6geNOD4xhpDltD9ncI3OBPlqA0Rl/uhAP/iMgPXtlVsrnJ74kwkfOdhCZ6IWDr
-	f/nuaE0wBt2GJ3CY3prnoOGUwyX7TOrzvtRaGXMWYWX+BwXfDEw4VYNbalKitiRBIuMOwe
-	W8Glq/eKgqPuPr5UC/4Q3Sf4I4ssyOjwpnX/cBD6KjqaYkoSCnQqFQMgDId3ug==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,  Abel Vesa
- <abelvesa@kernel.org>,  Peng Fan <peng.fan@nxp.com>,  Stephen Boyd
- <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,  Jerome Brunet
- <jbrunet+clk@baylibre.com>,  Frank Li <Frank.Li@nxp.com>,  Sascha Hauer
- <s.hauer@pengutronix.de>,  Pengutronix Kernel Team
- <kernel@pengutronix.de>,  Fabio Estevam <festevam@gmail.com>,
-  stable@vger.kernel.org,  linux-clk@vger.kernel.org,  imx@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] clk: imx95-blk-ctl: Don't take prepare_lock in
- runtime PM callbacks
-In-Reply-To: <ayAGFOTM5NX84IrY@SMW015318> (Frank Li's message of "Mon, 14 Dec
-	2026 09:07:00 -0600")
-References: <20261214-imx95-blk-ctl-fixes-v1-0-7470d3fd7879@oss.nxp.com>
-	<20261214-imx95-blk-ctl-fixes-v1-2-7470d3fd7879@oss.nxp.com>
-	<ayAGFOTM5NX84IrY@SMW015318>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 14:57:20 +0100
-Message-ID: <87ik0tba67.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gYpJVOu0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O/0qP9R4
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb0dp102114
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:57:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	yW3tXearAHvu5d5YXbJxDjpGZH9K8D9RINuLdtUmkiM=; b=gYpJVOu060srhc1n
+	35SnPyWoPVuSKNFBmXlDkEUuC5LsSc0M+gf+SH6Hv9nI7TDnLU+vnM1h+sA5JWhX
+	s1RIC1glWebVSkSle3ObszngwdJV/H+UkwejGm83//OSBd/qI9iHylRUi8/095mO
+	CD0jucD7p0Qo7srMoahqfwA9l7MaJBoIkOXc8TeAKVpSdhiTG0GymVqKBP9f4TaK
+	AYYxP4TZ7zc1nme/x8j+aTC+wDZQaE5vnQ8Yarrnzg4WS7P66LVC6yXleqGPQAZe
+	hmL4urFXbda3/fEiH9SjOx1u57rGGLjfgLLEAtIv+arZ7M22J5SzxImA3R+SxehW
+	AJhfeA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsrp0d-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:57:26 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55e7c8ba388so2790371cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:57:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797429446; x=1798034246; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yW3tXearAHvu5d5YXbJxDjpGZH9K8D9RINuLdtUmkiM=;
+        b=O/0qP9R4vtPPcJnJbFi0SNO2X+zbM/K+zl0s4LBze8bRmHhV6cuMYEZRubXqR1mTRI
+         Nl1uFyUEczifr2sEfk9vqij7ySRXQntUhRihugdHtSi6CEwjEbU0ekdlVF2auHWOKpNA
+         yaWiPPRcmnQPVgvO4EUVgdojkrvbbQLvT+CD/rCLrfvJhTF1/grCKLLSQg+Sn0iHBKmQ
+         gvBbxhfkBHD/VIa+WVkyD91SYkRgIspFJqQx2kVsi2uUUZ2fu9WfD+xARMeWNv0zRSZk
+         aPUVAB08siwCzU8f63+q/PcEMXqINnWpwxqr4me/Kn2hX0zrqsve8LpuKmx9r0fPL1tJ
+         94vA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429446; x=1798034246;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yW3tXearAHvu5d5YXbJxDjpGZH9K8D9RINuLdtUmkiM=;
+        b=HDpdYeXvEt5RpkF1ihpOWLIOR33hMZZIUmQMJAgpU9ZriiZmqZBXDgiqBYQtoAxEK3
+         2qPiaxLsiD+xNRKZHvPtSytC+O0o7kTC/5BmBUUsw0C3UXJeXv6asUJ2H6VNz7gkUMWw
+         ffqxltE7XXXtey2K8AjI6Op4tAj1E1oL1qKMPGgTBkO/XjU96qJctWbhMLTDK9MhOHli
+         vNMm8pjiwjLzIu1DETiw+m5TQjzhiT4gRbqj8B50rK0C+SsYXXMBFnFlpZD/gYmS7XPQ
+         1NJSlRqxlJQ8YeTNqDb0bkNk8UoHlnJnOX4CDGIW4NdHWoHKn6Ipzqc2FmhSERk/XLTs
+         62Ig==
+X-Forwarded-Encrypted: i=1; AL+hErFsE3TWU39U0ELNvZRnIfLQT5aXcR8nHFkwLFcbkjuOS1F3hE81kZqhscQSO68LOuzpUR8OA8BLePuXQn8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzyN5G7ezhphp8NuH+c9OLYhJqGDExNxbFJSbW2WKAiRNIaAG0
+	XQa38M1c8wjNXpL8Yw6JBBuzO59lsXSyHDpHRS9cvW5vJlbZgh4b+pxHnvv7WtX98GaCOnj+qZc
+	zcTRS2mJR1mPpuD7lAdabpdlOoLALDZCAYxNTQg1/oXHw6aR5GUytTs7Wzsckx6Nb1Z8=
+X-Gm-Gg: AZFdTZe5LU8LJ6Dt9pwOOeepgTwDDR1kXy3V4qMC1IDTaIeLrcJAZbJNroWzKopOmVt
+	CvCE/jkGdqShZJXM/4f+GH4XREAollF6+ydfE2BgPdF8Dnf4qJp5ql3raf358pz0K09GWZHTpfz
+	c+SywelmHNuc7uwpCVPc0rB0tm/TE7jUD9C9mlgfbC4P1WzTMTvc00e1Hs6DTG/et2/7+uJYi3s
+	zh+x7VxkI0KS/J82mnSJh5EIAUUqTbfEzc/Bu9+DWeMadlY8TuAPAQHqde9hPC1ahrt9y2SpRM/
+	aKpFHDPhVZjpiljBxQlwVbXC0HWC1pzod5zvsIIgRYg05/7LOHAhRLMuKuaOvn2DOjOgcbSqS+f
+	ApDiTKPCOFjiJ1bBbVLUKoaOD/zAJqBjvKp7SIspH0A6hfK5OigjdjbhHGgOqNyozYNRI43hRXI
+	A5dIkrmw==
+X-Received: by 2002:a05:622a:8d11:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-5603dcf1f8amr50734281cf.1.1797429445612;
+        Wed, 16 Dec 2026 05:57:25 -0800 (PST)
+X-Received: by 2002:a05:622a:8d11:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-5603dcf1f8amr50733821cf.1.1797429445051;
+        Wed, 16 Dec 2026 05:57:25 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c540400a5fsm1216573e87.41.2026.12.16.05.57.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 05:57:23 -0800 (PST)
+Message-ID: <1a034dfd-a8bb-4b7c-b281-a313b325ce31@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 14:57:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,106 +116,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/3] arm64: dts: qcom: talos: Add Talos Lyra EVK board
+To: Ruchira Revdekar <ruchira.revdekar@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Avaneesh Kumar Dwivedi <avaneesh.dwivedi@oss.qualcomm.com>,
+        Akash Kumar <akakum@qti.qualcomm.com>,
+        Khalid Faisal Ansari <khalid.ansari@oss.qualcomm.com>,
+        Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>,
+        Vishnu Saini <vishsain@qti.qualcomm.com>,
+        Nirmesh Kumar Singh <nirmesh.singh@oss.qualcomm.com>
+References: <20261125-talos-lyra-evk-v2-v4-0-73d768714a5a@oss.qualcomm.com>
+ <20261125-talos-lyra-evk-v2-v4-3-73d768714a5a@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261125-talos-lyra-evk-v2-v4-3-73d768714a5a@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b2298c6 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=Jp08LuN-pfzWyRSQtiEA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-GUID: OrdM3CrcBeOLeK7RPcaWFrKa-au9-4Vd
+X-Proofpoint-ORIG-GUID: OrdM3CrcBeOLeK7RPcaWFrKa-au9-4Vd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfX0WOOz0DCzoZr
+ UNvk0zDkfUS1tq2zsE9oESQIx6zr8ffZeIhD4xYrT35Sdz49V+U1qtWVJQqQ+jZm0Oo7kXjamv1
+ i6zlRraRD57BoGU3rwn9Nk4fexm83oGI3aOnlPSgMTK/bg7p/aJD0VjErOb2gwXmZWWRixgzxEa
+ zK3teYCvuFGA0Wgl0uBUiIr5fGYprRBcWUNwSBkxfzMcAoNyQzCE6/hNNwUQ2edjhHduJs3aZY8
+ EWsfqrk3P5NZT14bZeK5sNsMpOhIm6l/4l5/mY/Pcp9Ew/VwHI6sBXe4EF8pExLMiPjmIkve2ij
+ PO5mI87Ddmb6DfAY/pDCsPKTbLJJwThB6KSNntlpmaEWVYlNqvrlt5yImb5xfmttyTGnbK++4Vs
+ 5+lriQUw8BnmoX24/F9VegleoIQC8GTJqjnHbtAUbRUagr2PRmPDCXAE2WGHcw1WA8ZRy13AfIV
+ oXL3NtSG0QKlsht/GbQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfXwIEtdSrqCnCc
+ XcRmXc4/prJMKflpcuaJbm8zlOCqi6nZJMVfYWeT3amTwjoJTDMQRtp9FT3LL5EcJVD3abq+CBI
+ cNRHqpFWELSaN8/UKoeW0leVhfgAvlI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160055
 
-Hi Frank,
+On 11/25/26 8:12 AM, Ruchira Revdekar wrote:
+> From: Avaneesh Kumar Dwivedi <avaneesh.dwivedi@oss.qualcomm.com>
+> 
+> Add the device tree for the Talos Lyra EVK platform which combines
+> the Talos Lyra EVK SoM and Lyra carrier board.
 
-On 14/12/2026 at 09:07:00 -06, Frank Li <Frank.li@oss.nxp.com> wrote:
+[...]
 
-> On Mon, Dec 14, 2026 at 02:49:27PM +0000, Laurentiu Palcu wrote:
->> The clk core runtime resumes clock provider devices with the global
->> prepare_lock held (clk_core_prepare(), clk_core_set_rate_nolock(),
->> clk_change_rate(), ...), and rpm_resume() waits for a transition of the
->
-> Add Miquel Raynal (who try to solve clock global lock problem)
+> +&mdss_dp0_out {
+> +	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000>;
+> +	remote-endpoint = <&dp0_connector_in>;
+> +};
 
-Thanks for adding me in the loop :-)
+No HBR3?
 
-Since I had two main "issues" with the CCF I was waiting for the "first"
-one to be fixed before continuing further, which should hopefully happen
-soon since there are now two acceptable solutions brought by the
-maintainers themselves.
+[...]
 
-Link: https://lore.kernel.org/all/atjBBPgt72Pug6IY@redhat.com/
-Link: https://lore.kernel.org/all/87h5icnzs9.fsf@bootlin.com/
+> +&tlmm {
+> +	dp_hot_plug_det: dp-hot-plug-det-state {
+> +		pins = "gpio104";
+> +		function = "dp_hot";
+> +		bias-disable;
+> +	};
 
->> device that is already in progress. The runtime PM callbacks of this
->> driver call clk_prepare_enable() and clk_disable_unprepare() on the APB
->> clock, so they need prepare_lock too. When such a transition runs in
->> another task than the one holding prepare_lock, the two tasks deadlock.
->> Any path that changes the runtime PM state of the CSR without holding
->> prepare_lock can be that other task: clk_disable_unused() and the
->> clk_summary and clk_dump debugfs files (clk_pm_runtime_get_all() and
->> clk_pm_runtime_put_all()), or the power/control sysfs file.
->>
->> On i.MX94 the LDB is a child of the LVDS CSR, so no device link resumes
->> the CSR before fsl_ldb_atomic_enable() prepares the LDB clock. Unblanking
->> fbcon while reading clk_summary hangs on i.MX943 EVK:
->>
->>   cat clk_summary                       echo 0 > fb0/blank
->>   clk_summary_show()                    drm_fb_helper_blank()
->>     clk_pm_runtime_get_all()              ...
->>       rpm_resume(LVDS CSR)                fsl_ldb_atomic_enable()
->>         imx95_bc_runtime_resume()           clk_prepare(ldb)
->>           clk_prepare(clk_apb)                clk_core_prepare()
->>             clk_prepare_lock()                  clk_pm_runtime_get()
->>                                                   rpm_resume(LVDS CSR)
->>                                                     waits for RPM_RESUMI=
-NG
->>
->> clk_disable_unused() takes the same path at boot. Toggling power/control
->> of the LVDS CSR instead hangs the suspend side, with pm_wq blocked on
->> prepare_lock in imx95_bc_runtime_suspend().
->>
->> The clk core can't avoid calling into runtime PM with prepare_lock held =
-as
->> long as the lock is global, see [1]. Prepare the APB clock once at probe
->> and only enable/disable it in the runtime PM callbacks, as done in
->> commit 048bbbdbf85e ("i2c: stm32f7: Do not prepare/unprepare clock
->> during runtime suspend/resume").
->>
->> With the SCMI mailbox transport, clk-scmi implements gating in
->> .prepare/.unprepare only. To still release the clock during system sleep,
->> instances using runtime PM now unprepare it in .suspend_late and prepare=
- it
->> again in .resume_early, around pm_runtime_force_suspend() and
->> pm_runtime_force_resume(). Runtime PM is disabled in these phases, so the
->> runtime PM callbacks can't run on an unprepared clock. If the clock can't
->> be prepared in .resume_early, still call pm_runtime_force_resume() to
->> enable runtime PM again, and fail runtime resume until a later system
->> resume prepares the clock. Instances without runtime PM keep the existing
->> .suspend/.resume handling. The sleep callbacks tell the two apart by
->> pdata->rpm_enabled, which relies on probe failing if runtime PM can't be
->> enabled, as done by "clk: imx95-blk-ctl: Fix runtime PM and APB clock
->> handling on probe errors".
->>
->> At runtime the APB clock now stays prepared while the CSR is runtime
->> suspended; its power domain is still turned off. With the current System
->> Manager firmware this changes nothing on i.MX94 and i.MX95: the agent is
->> not granted state control of the APB bus clocks (DISPAPB, VPUAPB, ...), =
-so
->> clk-scmi has no .prepare/.unprepare for them and the firmware keeps them
->> on. With a firmware that grants control, the clock is still released
->> during system sleep.
+This belongs in the SoC dtsi (like for kodiak and 7180)
 
-I fully understand the reason why you would like this merged, but this
-is still papering over the problem, locally. The choices made are driven
-by the whish to find a workaround and should at least be flagged as
-such.
-
->> [1] https://lore.kernel.org/all/20240325184204.745706-1-sboyd@kernel.org/
-
-Same for Marek's commit pointed above. The switch from the
-disable_unprepare() to just disable() is not motivated by the need to
-avoid sleeping as it is supposed to be, but just to avoid the lock to be
-taken. This is a workaround, not a proper fix.
-
-I have the feeling that all those situations where the choice to call
-into enable/disable instead of the full prepare/unprepare logic should
-be flagged as "to be reverted" the day the rootfs of these problems are
-properly solved.
-
-Thanks,
-Miqu=C3=A8l
+Konrad
