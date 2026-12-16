@@ -1,47 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407098;
-	b=aYz5b7yFg2gq+mm3++OTQOUCSzZpDR7Mk06pXtozl0gFYr3vWLp9pLlRFLgGMMkkIx1T
-	 ym4sCLhgwlhm+qm0gmOdOHrhfh2/vanXhmkE2KhCm/YoH9MgCCMIzt3YT0M09Mg2Egwfx
-	 yz4L4hoKmNQqSGKGLgsfSE/bFLajpZdnF5nOjwpvdlNe0jF3X6B4/wXzXwJW4EFBtVMkZ
-	 m3FYuNJZlVqozy2wo8b4NjQ+0YJ7TVirX7PsS88kJb+ZnnrvIaADt97veC8p5xzNkaclj
-	 2UvmMsUmycbdQMwrtZrT55n7FwtunguJsZ1jWKBTAU/R7XQRvOufpeEDSmm/ppDdWHA==
+	t=1797407102;
+	b=q1MkNEAPdovYlgnEdv0d1SVbPegZHK/72bFR1WQ11CdbmQsBT1UCMMgHc8hABETUqNsR
+	 d+D6LodJmouFeVp5zREvI+gzuYvVnXbQhIVIfM/943GsTh7Ol57y7WX5mFs7aP8BOFTL7
+	 zfLBPnCCLL1nmdZ4Qn0+3LuEZUgnnnV6vLA7utQ8E/0sEN7nIeN+vlib6R6G35N91iIiH
+	 a2fyNcvX48wwpYhdzK+v0BUZ89FQ3KBoEDJ5e6JyvG4u3tXF63NBZsaTHZoPcigzm6IQ4
+	 /zVfQ1w8TJpvxBN2IYEhBccnOf+ukHQiWaHsarGHLp+82RNhocij+EinXRMd5EbdmqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407098;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Vx8Wx0ELTLewps65MRqpUqrB7ZLYZb9myGb7gmPCskU=;
-	b=mE2M3mzvWy13Px9JoXEd9neMDqqd3ESOHPU5FcnxJc1wIErszC22O1ISuUAQ/T3TUu8v
-	 fy4lFQVodAy0vNtueRDk3JYCI0gPIEltW2ej/7mCxcDRk+7thNS5VKDkZshhk87kGSyAe
-	 rFEUcCd4qAIMDBc+K86Nl9s61cHE0EikHThyH/cUrcDWcd9fV4oIwLOw59raTThhoDq8L
-	 ZyLX2bunctssCl5z5z/xZIoBZTXpNJkfgzikXPP9KrPh0CVCRYY4oMq8mGztKZtCHdVcN
-	 8cEHxbdQbholOBVQrorRLFAquIffqzJiPzANyZs2rnjeXkbxShXYdTpctgg4u7xYn2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=UvWcYAwA1JCgq7Dd7mkKKUstVOpDkUictZVR+R385Uc=;
+	b=yAc1o9G6V7wAI8vU2mynR5pnGscaNPSVbTFMnUV9+cFbKdgZzydlSRcUFRitbxtjBe9D
+	 Ngqelk3o5y+gEAHBDw26N1jNPhq+c19CRzp9HEqD+hYPUmwElkvmDPic1JKQBvLpGytK5
+	 P8gUAbndCSNd/zln9S9t9nyZC1f2fPmV5RaBS5m0lfInbbCpvdUBymiVW2Zx84/5JKvjo
+	 G0xsh+A/898Z3CHM7ag6EKfTuC89ZYdX7I2ZPl6avNtkEFjiQaWIBwXUTCSu0A7J5CTrx
+	 c0RFXn8mDWG57/bgPZbpfNbTaodbmV/nH5KCJy3gZfr1/p4H8fGAZ3XqyIfko7vSJZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4U9JSFL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mXd0wiwS;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF954606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63EA606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C63EA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4U9JSFL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0FF1F00936;
-	Wed, 16 Dec 2026 07:44:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797407097;
-	bh=Vx8Wx0ELTLewps65MRqpUqrB7ZLYZb9myGb7gmPCskU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=R4U9JSFLGvqcyOw50Nv2w+otoKh1L4sq7aX4EUuecfeEfl+AanH0fMrU8g2fqPUIF
-	 sVA/ZQ/jPihcbG75ifl4M7QNhBQZDmgCqoe69QI69tVq2XitXD8XsLomfy+UtR3lTs
-	 o1PZodLp8kfXtPQfDtUyas5SoXL5p2/f4wwChEqDyrj51AS3A6xXoK/kAw3HcGIE2c
-	 1YfDEF/9KVzGPQaPiUabznYmOTfapiGWRUxwbBwA/7F2apUMJYYGkKkVbE6b5Pd3fi
-	 uNQpCSH8QKUlB5EoRNf3IrcTpSOJqGAp9iS+WeDKZbkc7xL97AAJl0EcOKO1pgmvCo
-	 zUgw+Z9G8Fylg==
-Message-ID: <7e53a5d9-a383-484e-9706-d074a711de59@kernel.org>
-Date: Wed, 16 Dec 2026 08:44:53 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mXd0wiwS
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38355b03cb8so1749056eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797407101; x=1798011901; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UvWcYAwA1JCgq7Dd7mkKKUstVOpDkUictZVR+R385Uc=;
+        b=mXd0wiwSbMeat9LEYJwFdfdVdbqEgWpW/E1G5Hw7Qw42eFMOAQbf57H9uQfyaHbeMb
+         MVAGFL4Rl+BxO4KXaPUrPFwDiZ98VQMf69C6q1qjMkGf2vri9nJ8b1TU6kDycIy9O8t8
+         SUkW+oGcHoIggsTvms1H2RWNgNCGYmuythNfzLamlUxtoJFYIkT7tj5cfTIex4dtSXUc
+         QX16ijRmFVaqpaUNo19FjhC/jajj8Y6D0oTap64pUgFcVNBB1R2ts6uiHFrkKJFV6Ifq
+         0lqDNwAzpb8cjMReAlwQeYuDvZH291waMwjyn8JWo7pHhvMtc3auDcu+f8e4fPYF09fC
+         AiQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797407101; x=1798011901;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UvWcYAwA1JCgq7Dd7mkKKUstVOpDkUictZVR+R385Uc=;
+        b=d0YUOUfMTr9fCUgHVuwHB+3rIsFdw9whFH7ZK5QnQlcrkIpKAaf2rZYKRbF7++gpWd
+         eEBXXW2CpseUkMk4iN5EoCYsBY+t2npMjzBQnj8UGjKseG8zCeHV2tOO94ESrgGvlPhA
+         Zj8y3Vcw2zz0xREjMsYNHchUcblYWwl0Ofx706OlJ2HmHCZobzISab8YOTn4vwUoiWQk
+         y7IOjMK1HFQQ5TIGaLaEYNDmBzOxOzOVqANbwXiZ03pm9CHrDk7JawA4NjQ4UJSHPpvP
+         9jSDEOxq1Blq9rtILlNS4GNjugc368azX7aoxR61Wn12SjMH0nl/FQX/t40ERML0mOgs
+         tQxA==
+X-Forwarded-Encrypted: i=1; AL+hErHnSKY1ltYTOntiM33wBmm5XCGtV6lMA4TYF1sR8ggYJLedr7Mh2tfd2N8MfsUj3gqjB3l2dZYl6Ukuj4w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnXXR7XApHxkf93+iWoCc3aY/1UZcN/BZlgFsz5dpjIrWztMNq
+	LWiEYP/MCi2onowfA4Nkmu4DBjcn91lBhjhyDktft0kzDhrED/nuD1cFs/gYDjQuJbCjgmNZ1Ha
+	yrH7x6pvrmA==
+X-Received: from dydn4.prod.google.com ([2002:a05:7300:7304:b0:386:2134:b328])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2296:b0:387:db0:ed7d
+ with SMTP id 5a478bee46e88-38a57661c32mr1677366eec.15.1797407100413; Tue, 15
+ Dec 2026 23:45:00 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:41 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,61 +75,134 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] powerpc/vdso: Add support for vDSO installation
-To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Cc: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20260710-powerpc-vdso-install-v1-0-3015af1aa354@linutronix.de>
- <20260710-powerpc-vdso-install-v1-1-3015af1aa354@linutronix.de>
- <9bc010cf-5160-4c20-b34f-93ca40d044e2@kernel.org>
- <400691d2-a96a-4b40-92ce-c997bf825396@message-id.t-8ch.de>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <400691d2-a96a-4b40-92ce-c997bf825396@message-id.t-8ch.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216074458.971558-1-irogers@google.com>
+Subject: [PATCH 00/16] perf parse-events: Add core, cluster, die, socket, and
+ node topology modifiers
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Thomas Falcon <thomas.falcon@intel.com>, 
+	Chun-Tse Shao <ctshao@google.com>, Perry Taylor <perry.taylor@intel.com>, 
+	Dapeng Mi <dapeng1.mi@intel.com>, Sandipan Das <sandipan.das@amd.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
+
+This series adds CPU topology event modifiers (core, cluster, die,
+socket, and node) modeled on the existing cpu= modifier, together with
+the supporting group-splitting, x86 topdown slots, perf stat metric
+display, and unit test changes needed to use them safely in event
+groups and metrics.
+
+Each new modifier accepts a numeric ID or range/list (for example
+amd_df/config=0x7,socket=0/, instructions/socket=0,core=0/, or
+cycles/node=0-1/) and filters the CPUs an event is opened on by
+matching core_id, cluster_id, die_id, physical_package_id, or NUMA
+node. Repeated modifiers of the same dimension are unioned, while
+distinct dimensions are intersected with each other and with the PMU's
+CPU mask (or any cpu= modifier). If a PMU defines its own sysfs format
+attribute or event alias with the same name (such as hv_24x7's "core"
+format and "core=?" parameterized aliases, arm-ccn's "node" format, or
+legacy "cpu/node/"), the PMU's definition takes precedence so existing
+events and modifiers are never shadowed or replaced.
+
+Overview of the patches:
+
+- Patches 1-2 (cpumap helpers):
+  Add cpu_map__filter() for predicate-based CPU map filtering, and make
+  cpu__setup_cpunode_map() idempotent and lazily initialized from
+  cpu__get_node() so event parsing can query NUMA nodes without prior
+  explicit setup.
+
+- Patches 3-6 (per-event CPU maps, group splitting, and topdown slots):
+  Intersect user_cpus with non-uncore pmu_cpus in __add_event() so
+  parse-time passes see effective CPUs; ensure
+  __perf_evlist__propagate_maps() initializes empty pmu_cpus even when
+  evsel->cpus is already set; track group_cpus so hardware groups split
+  when event CPUs differ; and insert x86 topdown slots events per PMU
+  and CPU map.
+
+- Patches 7-10 (parse-events plumbing and topology modifiers):
+  Isolate parse errors across multi-PMU probing; support cpu= on
+  breakpoints and reject missing values; support PE_TERM values and
+  fallback term names in PMU config; and implement core, cluster, die,
+  socket, and node modifiers with PMU format/event precedence and
+  perf-list.txt documentation.
+
+- Patches 11-12 (perf stat display for split-CPU metrics):
+  Gate the NMI watchdog hint on counters actually monitoring the queried
+  aggr_cpu_id, and cache per-evsel monitored aggregation bitmaps on
+  struct perf_stat_evsel so should_skip_zero_counter() preserves a
+  metric's primary display counter when constituent metric events
+  monitored the queried bucket without repeated evlist scans.
+
+- Patches 13-16 (tests):
+  Add unit tests for CPU-based group splitting, topology modifier
+  parsing, synthetic-sysfs PMU modifier precedence, and split-CPU
+  metric display.
+
+Testing:
+- Verified with normal and ASAN WERROR=1 builds, per-commit bisect
+  builds, checkpatch.pl, kernel-doc -none, ASAN/LSAN unit tests, and
+  perf test as root on a single-socket hybrid x86 machine (cpu_core +
+  cpu_atom).
+- Live multi-socket hardware (e.g. perf stat -a --per-socket on a 2P+
+  system) was not directly tested; multi-socket metric display behavior
+  is covered via synthetic aggregation unit tests in
+  tools/perf/tests/parse-metric.c.
+
+Tool-assisted development (Documentation/process/generated-content.rst):
+- Drafted and iterated with an AI coding assistant across the
+  implementation, kernel-doc comments, unit tests, and cover letter,
+  following design review and testing by the author.
+
+Ian Rogers (16):
+  perf cpumap: Add cpu_map__filter()
+  perf cpumap: Make cpu__setup_cpunode_map() idempotent and call lazily
+  perf parse-events: Intersect user CPUs with non-uncore PMU CPUs in
+    __add_event()
+  libperf evlist: Populate empty pmu_cpus even when evsel->cpus is set
+  perf parse-events: Split hardware groups when event CPUs differ
+  perf x86 evlist: Insert topdown slots per PMU and CPU map
+  perf parse-events: Isolate parse errors across multi-PMU probing
+  perf parse-events: Support cpu= on breakpoints and check missing
+    values
+  perf parse-events: Support PE_TERM values and fallback term names in
+    PMU config
+  perf parse-events: Add core, cluster, die, socket, and node modifiers
+  perf stat: Gate NMI watchdog hint on counter matching aggr id
+  perf stat: Check metric constituent events in
+    should_skip_zero_counter()
+  perf tests parse-events: Add tests for CPU-based group splitting
+  perf tests parse-events: Add tests for topology modifiers
+  perf tests pmu: Add tests for PMU topology modifier precedence
+  perf tests parse-metric: Test metric display with split-CPU events
+
+ tools/lib/perf/evlist.c                |  15 +-
+ tools/perf/Documentation/perf-list.txt |  20 +
+ tools/perf/arch/x86/util/evlist.c      |  64 ++-
+ tools/perf/tests/parse-events.c        | 547 ++++++++++++++++++
+ tools/perf/tests/parse-metric.c        | 220 ++++++++
+ tools/perf/tests/pmu.c                 | 308 +++++++++-
+ tools/perf/util/cpumap.c               |  85 ++-
+ tools/perf/util/cpumap.h               |   3 +
+ tools/perf/util/evsel.c                |   4 +
+ tools/perf/util/evsel.h                |   2 +
+ tools/perf/util/parse-events.c         | 754 ++++++++++++++++++++++---
+ tools/perf/util/parse-events.h         |   6 +
+ tools/perf/util/parse-events.l         |   5 +
+ tools/perf/util/parse-events.y         |  19 +
+ tools/perf/util/pmu.c                  |  26 +-
+ tools/perf/util/stat-display.c         | 339 ++++++++++-
+ tools/perf/util/stat.c                 |   8 +
+ tools/perf/util/stat.h                 |  32 +-
+ 18 files changed, 2302 insertions(+), 155 deletions(-)
 
 
+base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-Le 16/12/2026 à 08:18, Thomas Weißschuh a écrit :
-> On 2026-12-16 07:28:41+0100, Christophe Leroy (CS GROUP) wrote:
->> Le 10/07/2026 à 08:14, Thomas Weißschuh a écrit :
->>> From: Thomas Weißschuh <linux@weissschuh.net>
->>>
->>> 'make vdso_install' can install the unstripped vDSO files,
->>> so that they can be shipped to the target system for debugging purposes.
->>>
->>> Add the necessary variables so this also works on PowerPC.
->>>
->>> Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
->>> ---
->>>    arch/powerpc/Makefile | 3 +++
->>>    1 file changed, 3 insertions(+)
->>>
->>> diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
->>> index a58b1029592c..78112e032c50 100644
->>> --- a/arch/powerpc/Makefile
->>> +++ b/arch/powerpc/Makefile
->>> @@ -391,6 +391,9 @@ vdso_prepare: prepare0
->>>    		$(build)=arch/powerpc/kernel/vdso include/generated/vdso64-offsets.h)
->>>    endif
->>> +vdso-install-$(CONFIG_VDSO32)	+= arch/powerpc/kernel/vdso/vdso32.so.dbg
->>> +vdso-install-$(CONFIG_PPC64)	+= arch/powerpc/kernel/vdso/vdso64.so.dbg
->>
->> In the previous version [1] you also had a line for CONFIG_COMPAT.
->> Any reason for this difference ?
-> 
-> It matches the kconfig symbols used in arch/powerpc/kernel/Makefile.
-> CONFIG_COMPAT already selects CONFIG_VDSO32, so this is shorter.
-
-Ah, right, I missed that in first patch it was CONFIG_PPC32 and now it 
-is CONFIG_VDSO32
-
-
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-
-Christophe
