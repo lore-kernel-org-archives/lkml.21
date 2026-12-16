@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.147.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454601;
-	b=v8m18rzBxhAtY3cQRiBg3QDQO61RI5nGekLhGKdR4HkNZC81lL9aKQQltRO4v73oy4Cl
-	 HfsssMj7yNR2t0uW1jx2aduJC1nmWPdLINmyiQ5OtxgBdqqAREUK6SIKU/lqUqXN9ySv0
-	 Fht5+55x5DwccwJkqVTrMu/Qgg1NqGEJf1TQ2YAijH0+GKW5NPi9B6vMgAajWD9qkbV2+
-	 BrggQacOJmSXfWxUMF7rb+fkIXi9W+OuLNJu47Ggj0ybFAz7c2ho7aWxKV1lLqbxoeRrg
-	 lGoqI2JAauHjOoy5ucfgG5NoatugnfITyoVVZTr8C6b5fCLJAZD5TnUZSFRIfqBEKRg==
+	t=1797454603;
+	b=Ts4b7GCK2bTGovt+MxevRbQ7d51euK0mt5EY1YRyC65WYyEgg0IUVEBuX4mqU6DBmzHr
+	 3Xk/rp9iq2Ar7GB7SaCFFMTiY+GKTbMImZLspP9lTKo+xjYvrJZa0N6qcvCkgeDqvyE/A
+	 H+sAYa82RsbiSV2ddEL+3t93IvT6si52TUR30c5rVefULWGgf6wZPG4h+jSbttNiT4Gdk
+	 2meRPKGSGQGMDgRSyEPKJR/ntX6UTqEhRbGZlCB/5OmuhbSAV2lpz6mWVN6gDBrcoxc6C
+	 qKJ2kLz5V1+JdWtaYWjaWGWSqtiwZPyW78DcKDdUFMncb3yxcDuGCq9xfewt8y1ieAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454603;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:
 	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:X-HPE-SCL:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=T8hv9GL1R2ljEOwMNWNX1s6ykddgcy2HN0RCq03RzmA=;
-	b=P+jKhaU0+ZNw4fhB4LQUJjdovkV7SVkll+BR39GpDTecHv8ttm/2UhHgmmLyJNAuIHkb
-	 LKtdif+rUL8Q1BGqVqfSnUVTY1w3TjUNjlvaHwDrJTgXepiFi7HunFQ6/msZqzaUVa/Ng
-	 9O/MsDanAGr+Hf0U+2c3A8Al+8Y2SVgpfscuBniK0N3qhwjs8eulsxtuak9olojI5xIQD
-	 oc+0DCVbQd75+NzDn3PflVwpPJRyHxNqqm8ee0vhY1Uc5MJdvCQoAa8EmcGPOLQHTi1R3
-	 6H1+LgD21gKexErP4wI51fzhyJr4H2kvnbCOjGI82olpbJcWueLpzR1ovySNLjXad6g==
+	bh=afrF4gL7id1VNP+nkmtQdoYdjeXlHn/WCFKYVziieW0=;
+	b=lUd06w0Kr0WKc9cN8IVFONnqPtI5OJvNLp6b9Is5lyqA96DwzsNhhzLxfw0NIAVD1kxs
+	 jvyRWFIbJVTydOuuqCHH61BMPKjSVyjBqLxC2KjAH5C7DvyrVuqZq6+c5RTNcykbXflIH
+	 c6JqYi4l5BLdxVqgBPsIUey2NHMsNZdxg1+lO8ZH/trjN6i4VTr2B+MXh6E8/ubFKPYcJ
+	 GbiU0WwhvjNeQXQTuHH/6tWwua9xsQPwvVfwo8TlAuTGOyRFgXb/qJ79rPyfguMqnoEZH
+	 BWQs5Ad3nKX3HG+OB7Jgpku5yk2vNRx1kRV5AWUk3NHxVimVxEjMnxlrn9kTPJR4rFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hpe.com;
 	spf=pass smtp.mailfrom=hpe.com;
-	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=jta5TQbM;
+	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=K3vfClgf;
 	arc=none smtp.remote-ip=148.163.147.86
 Received: from mx0a-002e3701.pphosted.com (mx0a-002e3701.pphosted.com [148.163.147.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB77606A68B;
-	Wed, 16 Dec 2026 20:56:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB77606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74739606A33E;
+	Wed, 16 Dec 2026 20:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74739606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hpe.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hpe.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=jta5TQbM
+	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=K3vfClgf
 Received: from pps.filterd (m0134421.ppops.net [127.0.0.1])
-	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK9HUU1471780;
-	Wed, 16 Dec 2026 20:55:45 GMT
+	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK9Kir1471817;
+	Wed, 16 Dec 2026 20:55:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hpe.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pps0720; bh=T8hv9GL1R2ljE
-	OwMNWNX1s6ykddgcy2HN0RCq03RzmA=; b=jta5TQbMOPO6572exX+ALkMlrW6OF
-	LY6gf3oacVwVo+jGSV8M/bNDodM7hJM2SVIyavMhJpBX0Kplm6AGESGNdchD13DK
-	QAAeL0yibpJK/6LWv4aYirN8JJtq7nXwivnKYGl1emYODZUg0BdrU56tRKhvGrpr
-	76KicoB6qXmNp1SN4Eu9wxZ8JtCQhAzO2xaN8VTEuav/0gK6fLMbq9zWWot2Gkpt
-	nuJgc4uUaCtPbD5bzQrcgvVGWZ6NrEKDOy41slsj8hQUMqcAdmJLL8KhAk+uQC7J
-	jLRtkwGBU/+mRiha/fuDUOCedCRcQ97dnXvJwbxGOuS7A9AHpAemcDj/g==
-Received: from p1lg14880.it.hpe.com (p1lg14880.it.hpe.com [16.230.97.201])
-	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jkxdyb4ms-1
+	:mime-version:references:subject:to; s=pps0720; bh=afrF4gL7id1VN
+	P+nkmtQdoYdjeXlHn/WCFKYVziieW0=; b=K3vfClgfmGkiCxlxtI4SwaIwc++S7
+	d3mbflfe2I1QzZQwN2sa8Kn/9ZqoRuTaBdbFTNciM+99YjqdCoKXoigHBwTPF9LH
+	MkDYvyYGUq4cfywN27+YDsBXLelvGxoUOoQ5sBvSkHj8ZDi3OTd5mN46TnTy/RkN
+	xKLqursoSUuXxDcOdbiXB0MsUTZwalGgLpHb2Fg1xAxGtFQy/O23j4QitJx95bgA
+	KwOpXLvspb/JhKgy4JCU5EloqDUUEEANi+9Yp+rWdSbSrTxZ7HwTy2qVON/MbiGv
+	6REqQWBtucyHTEiS6RGIStKoWF80EvNcOcIey5lmB8f0xAwSm9myjKnZA==
+Received: from p1lg14878.it.hpe.com (p1lg14878.it.hpe.com [16.230.97.204])
+	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jkxdyb4my-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 20:55:45 +0000 (GMT)
+	Wed, 16 Dec 2026 20:55:46 +0000 (GMT)
 Received: from p1lg14885.dc01.its.hpecorp.net (unknown [10.119.18.236])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by p1lg14880.it.hpe.com (Postfix) with ESMTPS id 1B2CB800467;
-	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
+	by p1lg14878.it.hpe.com (Postfix) with ESMTPS id 1CBEB13146;
+	Wed, 16 Dec 2026 20:55:46 +0000 (UTC)
 Received: from owl.eag.rdlabs.hpecorp.net (unknown [16.231.227.36])
-	by p1lg14885.dc01.its.hpecorp.net (Postfix) with ESMTP id 75574805E8E;
-	Wed, 16 Dec 2026 20:55:42 +0000 (UTC)
+	by p1lg14885.dc01.its.hpecorp.net (Postfix) with ESMTP id A78AA805E8E;
+	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
 Received: by owl.eag.rdlabs.hpecorp.net (Postfix, from userid 200934)
-	id 7140627C05B; Wed, 16 Dec 2026 14:55:41 -0600 (CST)
+	id 617F827C06A; Wed, 16 Dec 2026 14:55:42 -0600 (CST)
 From: Steve Wahl <steve.wahl@hpe.com>
 To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
         Justin Ernst <justin.ernst@hpe.com>, Kyle Meyer <kyle.meyer@hpe.com>,
@@ -79,9 +79,9 @@ To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
         Peter Zijlstra <peterz@infradead.org>,
         Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
         platform-driver-x86@vger.kernel.org
-Subject: [PATCH 01/21] x86/platform/uv: Fix uv_gpa_to_gnode() for UV5
-Date: Wed, 16 Dec 2026 14:55:21 -0600
-Message-ID: <20261216205541.11290-2-steve.wahl@hpe.com>
+Subject: [PATCH 16/21] x86/platform/uv: Remove the write-only coherency_domain_number
+Date: Wed, 16 Dec 2026 14:55:36 -0600
+Message-ID: <20261216205541.11290-17-steve.wahl@hpe.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216205541.11290-1-steve.wahl@hpe.com>
 References: <20261216205541.11290-1-steve.wahl@hpe.com>
@@ -95,59 +95,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Dc6COftW c=1 sm=1 tr=0 ts=6b22fad1 cx=c_pps
- a=A+SOMQ4XYIH4HgQ50p3F5Q==:117 a=A+SOMQ4XYIH4HgQ50p3F5Q==:17
+X-Authority-Analysis: v=2.4 cv=Dc6COftW c=1 sm=1 tr=0 ts=6b22fad2 cx=c_pps
+ a=UObrlqRbTUrrdMEdGJ+KZA==:117 a=UObrlqRbTUrrdMEdGJ+KZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=ay80y3fxfMS_JZZz1qJy:22 a=MvuuwTCpAAAA:8 a=hbiaTdEJ_9HE6emry4kA:9
- a=zZCYzV9kfG8A:10
-X-Proofpoint-GUID: Fly2NGXdwD115Ugrm85UTKemrkFeNKhv
-X-Proofpoint-ORIG-GUID: Fly2NGXdwD115Ugrm85UTKemrkFeNKhv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX3VEKN2KmxgaR
- bpULxuepvH65JZbbFXjhXKlZD9KzaGY9GGAB9SMR71KJH8emmnGk/0GodAgXLwj9EA5mlOfq+cB
- 54Myj/tEaq5uUzyPDvtkglyLfrJYPTG21n1EMQN5po4TCf7Z6amMHc53o2WBbBRoIcJTiNqI8/3
- NVEnhbWmbIE3L0v31mOfUAQ2kue19s1DoXwkRUftB9S5z2pjhIIcM/+xT4Bom2h/qri5+tbSqd2
- 6MDoMUTL68tir39oLZRRFvbAyGNeIspg3/NTyaBMv8qrvAhY9j24O4X3Wy5MH8fU5CFfbc8Bg3j
- pxkYU7VJeTvQMmY+jJYPjXI7KaC3FGaqjH58CWILFIPH7KXYkDJ3w9F0kq5aWZCc6CRXEAfkdl0
- KNYKOxoCdmkJExLQWjBy8XUCPj9IGw5YQcex1DY6fqU8d+BknH9pbN2T1oVkNsAKZEoWo7T1Gyb
- SN6uY4ye0SPXwIRc3hg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXxfa3sgXgy8Wu
- 5sF75TQpbKkluesvKACC6ebJXySlNVhhPjGOMJ0KaI50lRhsySp1QdXMYU7L/dcbC/R3vqTQvzT
- B0dVWTGQhBPtCYKBcwsJGch3JNiO44A=
+ a=ay80y3fxfMS_JZZz1qJy:22 a=MvuuwTCpAAAA:8 a=2DCbtjarNRLxkAmFPvUA:9
+X-Proofpoint-GUID: ot5UFc5feCFWFsS1hwqJF3OLR9jpoDGO
+X-Proofpoint-ORIG-GUID: ot5UFc5feCFWFsS1hwqJF3OLR9jpoDGO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX8b0zMFUjiTJN
+ 5rWk4mnf7VTxQGM8qUbIkqTO3jGJp3j7nxu/jcUd1tzlda5sDNqJT6X+KT2HGNheqmHagEdONFs
+ WFbS8GmhBcWTaXhNx9NeLYGKlxupkses61SvmDWE0PuDq59yiN4T9sr7eE9l88gKDMO7WdqrXte
+ tDrX1BwNU6Az7uOs2RTrrl/PJIAUEBPqTLhWG3PANNpw5Nx5bb8lELDSR7ydcZ7bWiOkNld26Mv
+ QwX+0j1M09BmORirpo3v0xPOf/maNw2RV86KyhBomZurufQvWRQ41NJh6h0CmiCHplMUpdDox2Y
+ yWTIiy1SIqn5KHVLkUWY+lTJ10U2FlrpDaJ1wt+jYQYgFgGjhMwNEgUF6l3RyhYlomxFqAtRo0e
+ PG+LAPaMoRT0Q61Qgd06A/euqDsoWKnTb2uNZftm4/7qy0e81QIoPPO16g6ZCyr0DteH51MwKIO
+ 4nn1I+06VCXZNXrMtpA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX6ufOuxkqZCfy
+ vpbxa/9QPhlA1pQd4AZPe2/vLTMgxEq33AGrc5oRJPIH3a3IV7cMyekafk+tT04KT5gUijhV8V/
+ NeA5eY1a8RQIUQaEUTDxkEzbQDHyAZM=
 X-HPE-SCL: -1
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 adultscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 adultscore=0 phishscore=0 suspectscore=0
  priorityscore=1501 bulkscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160083
 
-In calculating the gnode, the UV5 nasid doesn't have any router bits.
-So the correct shift amount is not a hard coded 1, but the value
-contained in uv_hub_info->nasid_shift.
+uv_hub_info_s::coherency_domain_number is assigned once, from
+sn_coherency_id, and never read.  Its only consumer used to be the sgi-xp
+code, which needed the partition's coherency domain to build NumaLink
+addresses; that driver was removed in
 
-The upcoming addition of dashboard register access to uv_sysfs will
-use this, so it's important to have it right.
+  commit dbf69afe320e ("misc: sgi-xp: Remove SGI XP drivers")
+
+sn_coherency_id itself stays: it still backs the "coherence_id" sysfs
+attribute in the uv_sysfs driver.
+
+No functional change intended.
 
 Signed-off-by: Steve Wahl <steve.wahl@hpe.com>
 ---
- arch/x86/include/asm/uv/uv_hub.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/include/asm/uv/uv_hub.h   | 1 -
+ arch/x86/kernel/apic/x2apic_uv_x.c | 1 -
+ 2 files changed, 2 deletions(-)
 
 diff --git a/arch/x86/include/asm/uv/uv_hub.h b/arch/x86/include/asm/uv/uv_hub.h
-index ea877fd83114..da149dd1012f 100644
+index 7fa9e63fa5a9..60608aa4aabd 100644
 --- a/arch/x86/include/asm/uv/uv_hub.h
 +++ b/arch/x86/include/asm/uv/uv_hub.h
-@@ -489,7 +489,7 @@ static inline unsigned long uv_gpa_to_gnode(unsigned long gpa)
- 	if (n_lshift)
- 		return gpa >> n_lshift;
+@@ -146,7 +146,6 @@ struct uv_hub_info_s {
+ 	unsigned long		lowmem_remap_base;
+ 	unsigned short		pnode;
+ 	unsigned short		pnode_mask;
+-	unsigned short		coherency_domain_number;
+ 	unsigned short		numa_blade_id;
+ 	unsigned short		nr_possible_cpus;
+ 	unsigned short		*node_to_socket;
+diff --git a/arch/x86/kernel/apic/x2apic_uv_x.c b/arch/x86/kernel/apic/x2apic_uv_x.c
+index e9d8d25575b7..7ffe902f1d51 100644
+--- a/arch/x86/kernel/apic/x2apic_uv_x.c
++++ b/arch/x86/kernel/apic/x2apic_uv_x.c
+@@ -1617,7 +1617,6 @@ static void __init uv_system_init_hub(void)
+ 	pr_info("UV: Found %d hubs, %d nodes, %d CPUs\n", uv_num_possible_blades(), num_possible_nodes(), num_possible_cpus());
  
--	return uv_gam_range(gpa)->nasid >> 1;
-+	return uv_gam_range(gpa)->nasid >> uv_hub_info->nasid_shift;
- }
+ 	uv_bios_get_sn_info(0, &uv_type, &sn_partition_id, &sn_coherency_id, &sn_region_size, &system_serial_number);
+-	hub_info.coherency_domain_number = sn_coherency_id;
+ 	uv_rtc_init();
  
- /* gpa -> pnode */
+ 	/*
 -- 
 2.43.0
 
