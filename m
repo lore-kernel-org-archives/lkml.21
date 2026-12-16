@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411092;
-	b=QyuL491BkkceEk2QqJZ0735tgLYZRgi10VVu9X0uSMYRXiA2ebTXgr2e/XZK/kUJIQHU
-	 FQIQETqdDR+Ow3gPPZWRebqUg9XSCq2GQjOt577n1013uQc8VGYS3G604uL2y6byLjyDd
-	 fWfVCzNnC+PtHzBR8RfiomRZQrVdqY5xIanikKNLHDGIpgD3Rwk5ry/pBFQNmTdq5rIDl
-	 pjSGiAuP1tihiQjBl/L8EQRwfaOyuAGgHP6EQPa2v24rIJ5yHJJuWQDTXsMCBUjWB8XqZ
-	 REg39UIsIxVhRfU1TO1ocIR3uBor0QBA/uxz7OcsOP9qMw8LICt2xdVQeDA9KZCo4FA==
+	t=1797411191;
+	b=Cf5HQVJlxop6oq2syrse95G6fQRl8PHbMLDcCr6pe7fGwkjbk6vDguaZz1BjZ0kH/uQx
+	 uvyfo8Ysmso1rsJxUrt/zuDefSNs/1oJ5x0asa2z7ci5FDGl5HbQK8ESY+jsAW6Osn92L
+	 KQd2ZdMWO4Qh0ZiggTC7xSPrLkd27oxo9HH1CJOjWaqbNMRLW99m5TdJMwpWuZV3O9SLc
+	 ABRfZ5k85UXkhme4KglT+Slx5op+yKUqej4k3kucDRWfST2XFed5hk0jQbOG4k9IBk7Pt
+	 Miq0aOtuCLDOW3kpUkh5OsqUp9Zw5wkd4VToqIMnlGJMxtKqWGOipOUcAz5Dv5yACHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411092;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o4Q/r2QxNPqn/MojZ4bCJOZNG9npxJcqp4s3GnWpiEA=;
-	b=DPmqepX8tJLbzfexVPI0Vj+HhUi2KlRDr8l7IG40ec4wF1MVE23R/OpfE6fWYdsqZOeL
-	 fwR4rSjcDKN3/3VONsrpzRGlVmvCLlN3jrIXK7flz7OEcYv9tpnAu77MwI7dPtjNBCYXS
-	 sH4Z28TTSBJnIMQZz+3yMXttu9ikYWjUHYB4PM9kQYRenLnt2BD/+CKsR7+DTxXXH1fP1
-	 Q64HCDfap+8ChywMXcIycdyTJp3IRcZ6KuiN7UPckh007sILz0Ix25pKJ+ss7i9sIE/Wh
-	 CB8rWJketKh2cfh1DvYH4OXedhi26tFpRu/6uIqOR9qqlmgc3odxYFXdPVbEESi2fmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411191;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=SPs1WoMjFfFB92aSrg0tbRIo/WYfZxCUREQGIea25JQ=;
+	b=YcEHa1EbpmMb8pP5Xcwa0dCGiP+2Wg3L9BgkFdBzhdM7DfVahx2D6fUhNwL4iv6P3CaW
+	 Bn+AoVBb2oOQFgLesF963CL679DYIV8WB+Za3n/NyOfHVRxi5cuJsd36zQn80nka2VPwL
+	 LM6v8lFs6gx/O1TufkpfMQ1TKnLhIE2Nf1RcDf27u8K2sVsWO2W1hXCBrEqMXev2BrGYe
+	 8x8mYeMzW2uZQac9RumvrkLlK1IlpRiX/vqfMlF4ZcKRyhJxKdxkD+Czreat1q/Q5A4/F
+	 f+Mw8pDfiYYG23aYoT9uo1cs6fbFQNa3Zhks62fa3wC7/xLcUsBLNRthpFwKB0qxsYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LQ/IED5f";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asailor.org;
+	spf=pass smtp.mailfrom=rsend.asailor.org;
+	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=OKUivbSl;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=VTWw1Ozo;
+	arc=none smtp.remote-ip=54.240.11.37
+Received: from a11-37.smtp-out.amazonses.com (a11-37.smtp-out.amazonses.com [54.240.11.37])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F0B606A31F;
-	Wed, 16 Dec 2026 08:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B6B606A31F;
+	Wed, 16 Dec 2026 08:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B6B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQ/IED5f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264601F01562;
-	Wed, 16 Dec 2026 08:51:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411091;
-	bh=o4Q/r2QxNPqn/MojZ4bCJOZNG9npxJcqp4s3GnWpiEA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LQ/IED5fP2EYY4RBpF6IhVr3ZP8KMFfKfYgFo0dq+2fHZAEIXZFVlSfsiG1JIhvox
-	 7UTtI4bSTdgYURX77lZ9F5F30+khJ0r8GL9rEY4ftK3YtLCWIw0KvPWjyj0fN0ZUZI
-	 Cvi5TQ72XZPFnGOrBWzz7+5f03prMY/mRnndKkaHAFzulboY+30UDV9r7ns5zpsUb8
-	 uswu8/gfW3c7yQj+KuvqFCJFX+s8SzIOI/30838a0efblLDnPoC1I3Lb3PkjbXphud
-	 J1RwOLxKOmoSIkbR3HaKHHAy8v1dV0dX1bPkdHf6a1wur5pPt3ldssxZm/ok6KU5Sp
-	 J8Od26WDyutnA==
-Date: Wed, 16 Dec 2026 09:51:28 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Roman Linev <admin@mswin.me>
-Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	lumag@kernel.org, jonathan@marek.ca, freedreno@lists.freedesktop.org, 
-	robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org, abhinav.kumar@linux.dev, 
-	jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org, 
-	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
-	simona@ffwll.ch
-Subject: Re: [PATCH v2 1/2] dt-bindings: display/msm: Fix SC8180X DSI PHY
- selection
-Message-ID: <20261216-resourceful-fat-ara-a2adee@quoll>
-References: <20261213102549.870390-1-admin@mswin.me>
- <20261215115827.1302369-1-admin@mswin.me>
- <20261215115827.1302369-2-admin@mswin.me>
+	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=OKUivbSl;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=VTWw1Ozo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=asailor.org; t=1797411190;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=ooP8KxEzmY+8KmFeC8OoaeeGaQ84xma6UR8dzT/Sq/I=;
+	b=OKUivbSlwTys1tfTJSEf+/vJXQwhSzeijyOtsv32lPvOPKGiudTPU3s/psliiYqJ
+	qvZYKsv7WrsX2fz4bEyHBadB0ILJtShBXtuKgwi2WcbTn3A81YyWL6ICZfrJ7WIUfDt
+	kr7dOJGtbYU7DaB6lgEdcLwhMybiCNTm1mv3R/84=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797411190;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=ooP8KxEzmY+8KmFeC8OoaeeGaQ84xma6UR8dzT/Sq/I=;
+	b=VTWw1OzoxG6B0ZpOE3D/yqvn4LiotgiLoOjtnsAj+48fRzsuUiwL9eROxiMnGSL/
+	SFetPGBUlq33aQqqsn1tUdDarfoaclMNToVGWEjXXQOtLSiB726O/EMLbnChZnMyMVJ
+	xZZ+FNIjTgeal/GAnlY1cOnVbQ3JmZs9jQ5eCJhA=
+X-Mailer: git-send-email 2.56.1.windows.2
+From: Arthur Saylor <me@asailor.org>
+To: heiko@sntech.de, devicetree@vger.kernel.org
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	shawn.lin@rock-chips.com, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
+Message-ID: <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 08:53:09 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,39 +69,67 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215115827.1302369-2-admin@mswin.me>
+Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
+X-SES-Outgoing: 2026.12.16-54.240.11.37
 
-On Tue, Dec 15, 2026 at 02:58:26PM +0300, Roman Linev wrote:
-> The SC8180X MDSS binding requires the generic 7 nm DSI PHY compatible,
-> which selects the v4.1 configuration. The downstream SDMshrike display
-> description identifies both PHYs as v4.0. Using the v4.0 configuration
-> restored readable scanout on the Huawei MateBook E Go LTE.
+This series adds support for the NLnet XiGuaPi V3, an RK3568 board
+with eMMC, microSD, two RTL8211F Gigabit Ethernet PHYs, HDMI, USB,
+a PWM fan and PCIe expansion slots. The first two patches document
+the vendor prefix and board compatible. The third adapts KCrO's
+board support for mainline.
 
-So was this ever working or not? Are the devices compatible? This will
-have impact on the DTS users.
+Changes in v3:
+- Use my real name as requested=
+ by Heiko. Patch 3 retains the original
+  author's name and the sign-offs =
+from the linked commit.
+- Address Shawn Lin's review in patch 3:
+  - Model the PI6C557-05BLE as a shared 100 MHz reference clock for
+    both PCIe 3.0 controllers. GPIO0_D4 controls its supply via the
+    regulator, while the output enable is pulled high on the board.
+  - Let SDHCI detect HS200 support from its capability registers.
+  - Drop sdmmc0_det from pinctrl and keep the pull-up on the active-low
+    card-detect GPIO.
+- No changes to the binding diffs.
 
-> 
-> Allow the existing SM8150 v4.0 PHY compatible and use it in both
-> examples. Keep the old value as deprecated for existing device trees.
-> The generic 7 nm PHY schema already describes both compatibles.
-> 
-> Fixes: fd5c9b3c99da ("dt-bindings: display/msm: describe MDSS on SC8180X")
-> Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
-> Signed-off-by: Roman Linev <admin@mswin.me>
-> ---
-> An OpenAI coding assistant compared the sources and prepared this
-> change after checking the DTS correction against the parent schema.
-> 
->  Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
+Changes in v2 following Sashiko's review:
+- Keep all three regulators =
+sharing GPIO0_D4 enabled at boot and
+  during runtime.
+- Enable I2S0 for HDMI audio.
+- Allow the MMC core to power-cycle the =
+microSD card supply.
 
+The bindings and DTB passed schema validation. The =
+board booted
+Linux v7.4-rc6 with the v3 DTB from microSD into an initramfs.
+Removing and reinserting the card triggered both detection events.
+The DTB read back from the card matched the build before and after
+reinsertion. The eMMC negotiated 8-bit HS200 at 200 MHz and 1.8 V,
+and a 4 KiB read succeeded with the block device set read-only.
 
-Do not attach (thread) your patchsets to some other threads (unrelated
-or older versions). This buries them deep in the mailbox and might
-interfere with applying entire sets. See also:
-https://elixir.bootlin.com/linux/v6.16-rc2/source/Documentation/process/submitting-patches.rst#L830
+Both PCIe 3.0 root ports initialized and the clock framework reported
+100 MHz for the shared reference clock. The two slots had no endpoints
+to test link training. The PCIe 2.0 MT7925 bound to mt7925e and the
+USB modem bound to rndis_host.
 
-Best regards,
-Krzysztof
+I used Codex to help adapt the DTS, prepare=
+ the bindings and patch
+text, and collect and compare the test logs.
 
+  dt-bindings: vendor-prefixes: Add NLnet
+  dt-bindings: arm: rockchip: Add=
+ NLnet XiGuaPi V3
+  arm64: dts: rockchip: Add NLnet XiGuaPi V3
+
+Shawn's review: https://lore.kernel.org/r/7c930aa5-6111-4f04-98d9-1a0de8e2b=
+b8e@rock-chips.com
+Heiko's review: https://lore.kernel.=
+org/r/PfgBS3E0SBGJN_FiGOv9zA@sntech.de
+v2: https://lore.kernel.=
+org/r/010001a2639c7236-3ae4d8cc-1534-4f3f-b19d-a0ef3c4232f1-000000@email.=
+amazonses.com
+v1: https://lore.kernel.org/r/010001a2635f1257-8c41961d-106e-=
+416b-ad92-44090471db29-000000@email.amazonses.com
+base-commit: =
+07aa4b02beee4a457f4d96b3a26d1a51faa2538f
