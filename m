@@ -1,114 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395789;
-	b=Z5uergRSeUiSgI+aN3InAw+70unrdq9OFbY+modFXmmy5bghDLcDghLRCUFg90h9qcUi
-	 1IRSKklprj2ll69ZaYgrf7jra2LeCw4rYmSAXfJu3aaFRPpSgIHEm0lAVRnd8A3g7FqUa
-	 U5kcr0cuZ/83W4WZkXXIoRki0ZXNPYLQm0tnOZsJ0muUXkmc3TFsTFLK11551xOXT6Nco
-	 W5GpHrjglepZeXhCC/4n5CTufPev+mGRUQUReaDxazRqIQfETHp0X7Hk8RBXeWLH7q2FO
-	 SeBjGlFedqapLAkAlREcMRYZi9wDKHyrb8vHXwHuWTn3yc+OnNUwqSQJBV6IXepZGMw==
+	t=1797395801;
+	b=QchWacnN1Z/19+hskLU6MIOKNGXOuwey/s7+UnamfJ9p8kBv23SsridGpaKUOWEQG76C
+	 PnWiKWtnBp8hdqjjMafrVirOCUf4JViL449fFU+4T76yZH6hMQ79SW3ZCDrMMLZo5SjvX
+	 OiiLb+t2SEJq+fZW8DS9zLwcsA5bb8XWFb5m7QmSNUrenPPU2FIpX3yb793/boJ9GHkBD
+	 M8xh2aA4wWODSfFvm4XcUYrSnICgGbjak9hWniaciKiwGtQBCZyZWUX5WHgV1D+10Wosh
+	 let2jON6B5rqaxqEKHSN6NHgelhxGioUhzcXD8KIHk5rAUCmVx+F3L7dRMy+eiNlYxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395789;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
-	b=IPLzO2c7ZSzD/Mi0BAg0bWGnwL3gKea5Lz5or4AcxrXhjA4+7Jbqx60iSbfgl2QcAQsk
-	 pMg588+bbYd18huysSd3l6aahNFJP0Qwf9CGELBrMphC9NPJJpf7MCaL0kJl7s7h8Byth
-	 j4JGgHQzqEVjep73K6ny7axEBIs0JHujCls8bRgtOK2nDXFJqPe6mPfmteg6yZVdlX9Zr
-	 64OU/Ifd//Akg2EnZAcVB8Zo7O3NkLGcASQXOgd0x8tPeC9/tBcU7PmRbCSMlkCm5KVvJ
-	 kaXQsWfPeQV8SRr7/YCuaSfR3eJI6I1R8ZcmmZeWI2P6PPVOH3hZfX3TvthKes+grew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395801;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=DG4/6Cwj1WitNDrsRzaiaayDGs8XLpzNrg/5tmwx2wE=;
+	b=K/UyqAw1ZLQRfyjAnd3aet8KYuZwK+QHO2Lj34tbwXVBs8AtWkEhWgrskxLWzn5ihfGM
+	 19u9wTbq7DMarn1Fab+GJn71zqg2o0jQZ9qoHFTLeOZIfCnNacWax2TO1hOexT1KqWHq/
+	 zVIz+w3+L7gn0c3UN82lAHBn+MjsJfSBVPVstodD2w8FHwY1MzaJ2fjME5IdTtnA2y18L
+	 Ly+1xanuBXQCo2iOKgHe8IMSaitD4s8ENMlmbfPXMtKs3MbvOwh6sF2dBQyCyoDrxsNcZ
+	 JEiSOWEG2npaaxh3eYnxYT/U5MmDtMRBE0BIJQs3UVu75+ilnG8CdXq7es5QkPgo8kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xo3PNJ6O;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SfJfRR02;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD18606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD18606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD04606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD04606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xo3PNJ6O
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e07f81c279so1181104b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:36:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797395788; x=1798000588; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
-        b=Xo3PNJ6ONEMu92A+S9JYSuvnNmmaI6mAHNYVhygdI6soXGEzCq6vjARHmKllocc5sx
-         hF8jzcb1T9Y9ErTP7whz2u++5vjCWpOAAUpFn8H+hhiwCdVZA/X44y/AzWfYTLP9gK/n
-         EL8v/4a3r0fFY4e+kFRP/DOOnBYnNdyrdcs6mgRqWSRo7guPtAhkNCvNX1/Q15y7P+Vf
-         gYPgFg3IeyQwfPNMTyno3hgTNgYrNDX07jWig8ysWXP6IXDP4jsb32nGKc50o1d0D2ZD
-         aXa423C0/5Elw9/YPazaDy6UG5HUvuVm4x3smn9EFX8QrgGJGVKjIG4MkUWMNyyWZ0vc
-         UINA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797395788; x=1798000588;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
-        b=1QIPOfzgXZCsZQHLiEDS2e8ccktq116HwyHpYOkFNqACDuYHGCp8D7A/XJPssUI/U9
-         wWryNpiNcQFawPOZrtniXNkUBKaTXX1rb0yyh7X+kGcyZFlTXvcFi0f4ptteDcf8Dexc
-         8hRFgdHaTb82mOzBqRA+JI3ZUaR1qGCcPfvbNDvmAhvLmx1odLFGI/eIDcgCwkuuPgTv
-         nk6W65dwg91OYhWMpjBf+QjONmM0J8u0xAfvL7PxL/HkeEbcfgomH1DmKxoZjZuitg5/
-         soDVjvhL6lPpFvg75fsK7ZMM8wDQN4CayZofkJktpoqbzk0vBhpHjCpB5PTIq9iuc8Gc
-         kD4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGdsJWEUkiEBvk0xYEBDoq77gHULTISUpz4+NTaus9nPhuESaSJG2S+wLWxRS2a3fphbnlhXGa8G7M/R9s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5FDw0kC/JxWQgTxltVdY8RAKiib/99Jqh6Mqo+h7l+kiw+0cL
-	ktUyw/iXJEWjHoxvGJSqWw2v2nSczqGnTA7e47HD+ySkbVe8GBYlTZoA
-X-Gm-Gg: AZFdTZdIFGxqevHClxTfmb9MEY0hGU81D6iSIrlqrj91Qv+eUR0+mRcKbpRb7esIqFW
-	XQXShd78Sa7HnqRqUtlZo8g+Zxbmm8D2oGsnTyCl+3Q9dhw1LXBvwx6n60i6V3qdO4h8mI1X3YE
-	dRW9mAyOnXfSakAA9v2ccyTKXFeB3LBqWI3rvVB6OocwZl2u9kN/PXiwRKvQbJ0frR4Qc2MP0wd
-	ovqwQmmx/CZydO1sETKao2VAxQelKiT/LKPorW+NvswwZqgJssE/4uKaH9kv4aj0hqT/uUXT6Ii
-	IL/FrvZpTte23fBkVAOqMlzOADpbp61qOgAyjsNIfZwjvPGahfNImCAULcRsjpPpEHpDX3lvkyD
-	RqdRgLZMFu3pwioEim5yawLcIXnvKu4lSWzGrkIIqClLxV013oeXc2OpQPhgROu3FJHsmpxmhAb
-	LEA3i8Fvak+qWLIuC8UJQ/YGnRqImOQH9AEZ/1YhKlFpHt/kftZVVTGbbO4+z/FiGI6LmcG2gP6
-	xb+GIucv5q8C011dqIx9J6CZPgJMVUdPsYecbItX4jBkbBAwdWmVzr91LCm0Mcp7JuTpabYtO/i
-	J1Z3gZPpXrB4vMg2z2+WMgnjb+Xr9w5T4ex+1clHxuokhXTa5qapm49b0oQSkfiD6Rugvb4=
-X-Received: by 2002:a05:6a00:1896:b0:882:d8c4:17c9 with SMTP id d2e1a72fcca58-8f0a287d32dmr918104b3a.23.1797395788109;
-        Tue, 15 Dec 2026 20:36:28 -0800 (PST)
-Received: from hongfeng.mioffice.cn ([43.224.245.240])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a598d4fsm3715343b3a.47.2026.12.15.20.36.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:36:27 -0800 (PST)
-From: Hongfeng Chen <chenhongfeng0212@gmail.com>
-To: Barry Song <baohua@kernel.org>
-Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Jens Axboe <axboe@kernel.dk>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Minchan Kim <minchan@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Wenchao Hao <haowenchao@xiaomi.com>,
-	Wenchao Hao <haowenchao22@gmail.com>,
-	Hongfeng Chen <hongfengchen@xiaomi.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Youngjun Park <youngjun.park@lge.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
-Date: Wed, 16 Dec 2026 12:36:15 +0800
-Message-ID: <20261216043617.1294972-1-chenhongfeng0212@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
-References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com> <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SfJfRR02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DG
+	4/6Cwj1WitNDrsRzaiaayDGs8XLpzNrg/5tmwx2wE=; b=SfJfRR02KLUEd4ycJp
+	vEzSlwIgoXnQd3g+sp2/TEgGAqZA/Rg6tGky0FQwNC9Q/eJfTnHA8bTUu1AH8/VL
+	cc2JiwGCUydaDpRPZR7BCZF5hhS1mUIu0JMWvDVjh5uSSWX+JSe87wefInNaL4qz
+	i1c5y9xkShIFGhM6r1ydeqb0A=
+Received: from DESKTOP-8BCJEBG (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3v+k0FSJrmLUgOg--.14420S2;
+	Wed, 16 Dec 2026 12:36:05 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: Matthew Brost <matthew.brost@intel.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Philipp Stanner <phasta@kernel.org>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/sched: Use READ_ONCE() in spsc_queue_peek()
+Date: Wed, 16 Dec 2026 12:36:06 +0800
+Message-ID: <20261216043606.505-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,61 +69,54 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v+k0FSJrmLUgOg--.14420S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr1UCr4xtrWDGw4rZw1fJFb_yoW8Cr4kpF
+	yDGF17Z3WrKr4UtayDJry7Wr43CFnagFW7tryxG345AF1DtF4rXryrur13XFWFyrs5Ar45
+	ArWjga90qr17Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UuWl9UUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8xW1o2siFTXYuQAA34
 
-On Wed, Dec 16, 2026 at 4:51 AM Barry Song <baohua@kernel.org> wrote:
->
-> Having reviewed both patchsets, I think the following three patches
-> should go in first:
->
->   [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
->   [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
->   [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
->
-> Then, the remaining patches in Yosry's series:
->
->   [RFC PATCH 04/10] mm: zsmalloc: avoid nesting class->lock under pool->lock
->   [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
->   [RFC PATCH 06/10] mm: zsmalloc: factor out locked object resolution helper
->   [RFC PATCH 07/10] mm: zsmalloc: factor out locked object freeing helper
->   [RFC PATCH 08/10] mm: zsmalloc: support batched object freeing
->   [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
->   [RFC PATCH 10/10] mm: zswap: batch zsmalloc frees when freeing entries
->
-> and Hongfeng's series:
->
->   [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
->   [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to
-> swap_slot_free_notify()
->   [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
->   [RFC PATCH 4/4] mm/swap, arm64/mte: add arch_swap_invalidate_range()
->
-> could be combined into a single series.
+From: Yi Lu <amatri@whu.edu.cn>
 
-Hi Barry, Yosry,
+spsc_queue_push() updates queue->head via WRITE_ONCE(*tail, node) when
+pushing into an empty entity queue, and spsc_queue_pop() reads it via
+READ_ONCE(queue->head). However, spsc_queue_peek() performs a plain
+unmarked load of queue->head.
 
-I appreciate that. This plan works for me.
+When the scheduler worker pops the last job of an entity and subsequently
+calls drm_sched_rq_pop_entity() or drm_sched_can_queue(), it invokes
+spsc_queue_peek() without serializing against a concurrent producer
+calling drm_sched_entity_push_job(). That concurrent WRITE_ONCE() and
+plain load on queue->head constitutes a KCSAN data race, and callers
+dereference fields such as next_job->submit_ts and s_job->credits
+directly through the returned pointer.
 
-I will combine the rest of Yosry's series with mine into one series, on
-top of the three zswap patches once Yosry resends them. Yosry's patches
-keep his authorship.
+Use READ_ONCE(queue->head) in spsc_queue_peek() to pair properly with
+spsc_queue_push() and preserve address-dependency ordering.
 
-> I noticed quite a bit of overlap between Yosry's patch 8/10
-> ("mm: zsmalloc: support batched object freeing") and Hongfeng's
-> patch 1/4 ("mm/zsmalloc: add zs_free_batch()").
->
-> I think Hongfeng could use Yosry's implementation, perhaps with
-> a Co-developed-by tag for Hongfeng if appropriate.
+Fixes: 1b1f42d8fde4 ("drm: move amd_gpu_scheduler into common location")
+Fixes: 27105db6c63a ("drm/amdgpu: Add SPSC queue to scheduler.")
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+ include/drm/spsc_queue.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Agreed. I will use Yosry's implementation for the overlapping part, and
-move the prefetch into a separate patch with its own data.
+diff --git a/include/drm/spsc_queue.h b/include/drm/spsc_queue.h
+index ee9df8c..39bada7 100644
+--- a/include/drm/spsc_queue.h
++++ b/include/drm/spsc_queue.h
+@@ -54,7 +54,7 @@ static inline void spsc_queue_init(struct spsc_queue *queue)
+ 
+ static inline struct spsc_node *spsc_queue_peek(struct spsc_queue *queue)
+ {
+-	return queue->head;
++	return READ_ONCE(queue->head);
+ }
+ 
+ static inline int spsc_queue_count(struct spsc_queue *queue)
+-- 
+2.55.0.windows.2
 
-> As for Yosry's patch 9/10 ("mm: zsmalloc: batch size class locking
-> when freeing"), I think we still need more data from real-world
-> workloads. We could collect some data on Android to help decide
-> whether to keep this optimization in the series or drop it.
-
-I will collect data on Android phones and report back before deciding
-on patch 9/10.
-
-Thanks,
-Hongfeng
