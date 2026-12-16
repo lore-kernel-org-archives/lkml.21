@@ -1,79 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797452401;
-	b=OiOw3V/B9SS6yfJNvbPOrLG/6whHGNrC/tKofFvFVloHHXmE9EcTA2I0hrEN6l1FqBmP
-	 M6lfcEMavRtF3ImHT/26zbTGN7lD20FjOfPwvwxuLq7UFAC+c/hR7vIwTICgzb5UvFULT
-	 jVFv09qyYE5rv3mZPYVnL5NEUXUAhRdka32lY0X32mlE257AjhEE8O62xYuRSaX0vlFvq
-	 mf9SMvWGrZ0rVXaaLoU1qVBJ9JQ9csSNwVNuwoj4kR/H60IHo57jr7+hvpB8FRxHSKGNF
-	 giyPV8wQAuRuygBgH05Ri+9t0PcWUYC6uT+5+nQv5TIxr2yWTTFq+jx5GxCYVJ5gAwg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452401;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Aouft+QJyFjtipkQqenbAIXzpTW6ZKUHDB7pj0egXhg=;
-	b=L4j6mkq7VId1DT+mM6joPqLiQvowBXoxy4XmvpU8K696f0XgCf818WYucWKLi8903z2Z
-	 8iB3w6I5whzEw0xViZsm2j2GEW4osvjMQXvmXR2c/sr+9BZzXiXTz00ubdqU1hrvuG7Nm
-	 rpPDhV3egq0nH7Lrgvu37ZP/07/nlK/5rI/zQ/TYTBj5bAubJXfdyBu7uboGQNdW5Onso
-	 z1CWdCNuBSRiu1Zf424f3aOW/QXfvZ3+GSsPQ+BZUSl/htrRgS9qOKn1ENSDBzBm6tDhE
-	 X/kFhdsvYhwSikGfMC6KwQWtzyZp+JfbFvCTaqs6jGqpgFYiVS51TLV7qUbhyuIRknA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDbwXW1z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797452449;
+	b=UcjwhVxrgEChMce1gxXB7ZeIjLfr/zl6R21dWqXX/1sOAleeuCxa8B2wQCrNot3rNf6y
+	 pawVu29ya102sBFVmNsvUpal8X9nsF2fE2RNnT/VPfQ7OZFVGjAg7xBSoBv9mY14dydXq
+	 cpP6/zhtsSy3ukuTb+iH9nfzpBfTSweYXjcZGn9/XfYO6/ScDiaO0ddQ3COS1qeZ+mabF
+	 aVXmFgHqWBNal0usnppAwZ79P/eKkiF0pZG0wKm5tOj6CyOSAnD0Gcg/8NszMpZZmYdE3
+	 EAltXxouG/+c+ADdiVQIXg9eEW6oqmyz5FMnh9bUc7QhAugwPsCrRz8fe/9yxxyS0AQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452449;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=XiYdidOBXeMz6ATsAmWZLsx0k9e6mEpmEME70AQJNEQ=;
+	b=SleOTBkKGBdIT0F5iS7X1J+UF07gMiJjCBDd5+LHYaKrB5mE/Ijw8/OANU9YJ0BluUz3
+	 /GuoP98sYhubSQkXxftoh21x3kf2t+1o76GuGuMOUl0FGAxUaq8yfAAH+YmDR9kM4NtnH
+	 htuHDl0zWmc6o7DnzBy6MeWYDPoA/SSCeri8j8oQXPpRBgggcJVgsa7ahsXyz83Vv8X3g
+	 AKycq6vU8S/A3JFELZlArwWoL4dyD324fJhmcmYO//W5yjhiWFD5tMNAQHeT8jvsEw9qZ
+	 O7/ttj2KQEmYtnEDb09Y7GqIQy5Oy7kEQsYhZbeS1fd4VMgFcwMPaecGiIrB3Ei7vMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="mIfUU+u/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="nwIs/jG2";
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DACE606A6AF;
-	Wed, 16 Dec 2026 20:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BBD606A69E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55BBD606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDbwXW1z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797452401;
-	b=VaINXLE7Nu7/tbVc+ma+R7cKCgXZ9BdIDyQx2EK4qmo2aB1ZGANx+AaZb54ERPttwP1R
-	 uo7Y8gYLMmd2hoNjteTrAY/WWPQv1YisrYlwfXeTsTpuw4ZcpSRSF9KW5+2uuilwE6Dtr
-	 5emLp/1emjcAtYLLu0zHJ3jgDS9JXKpiMDrFTQikSww+/1uCZ2Xm+r2D6EneuPii0rYKr
-	 EdANc0J3DW2DDW7e0jR93dpcquHUTTa/Q2CJAEUuIMzsP6G081atPssQlO31/lHInATUX
-	 4f0P0+BZT9gtWbx58x1W929qgoyxmsDv1ZKNfbNHZW83s6aGe3Xl2Kl+D12aMp2LaaA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797452401;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Aouft+QJyFjtipkQqenbAIXzpTW6ZKUHDB7pj0egXhg=;
-	b=f1IdidoNBDlKnzXn2dQ5T+vV+qRpFn1zRoiA0uIxhm7DO1sa4PkiOxrip89erpxB/yrF
-	 iRq1HG7Hv/RxFyWRFIHE48DdhQIl4WEduOiHyWCLVoJc1AjAwcmzUzKdpTT8ijzYEPtvw
-	 A046qRRbk4udTSkOTEJ6pI0dlmglDqt7ooZZQhPYqq3MlMIdPht4qCIyWNG95HGmgrLSG
-	 BinPLuFqBVvdOQ4H01prTj7C3x8eHLR/JEK7JCqvx04d5Z6jLWy9TVAKMJTTIcwyrq15U
-	 p179QiReUOkWCmzetRuBKHo3kfx8Dn48PBfTN2U6TkD7jhbthKKsz8NuGBGruyMUIWg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A4C711F01566;
-	Wed, 16 Dec 2026 20:19:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452401;
-	bh=Aouft+QJyFjtipkQqenbAIXzpTW6ZKUHDB7pj0egXhg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aDbwXW1zEPC6Lajm+dqEDBy48T46LgqwYDm3UmdMRiJ9rggDpBo2UK7dAX11A2KDx
-	 yOGuNDhddlmto9MRvINJNzLf9pOHTbrYLBGuca082UgSrPois1FCdEkBGM6aSKC/Xq
-	 YH77FEpV8PRUuu/SB2JmTH+8s42tQOTaA3BUtcZWWUoADRZdMjoqYsQjiJPTjEahRk
-	 tbBCp44y9oGoiWGk5o+md6PslruWf1R7W0Z/mSDbHyzI0P8Aqfx6Od5RcN1BU82iui
-	 03hLmUG1aiHi5qYV6mlbTM9iF0F050ORE1KAHh+DdQ+S2SnY33/0ZsvCt4u+AHih5O
-	 fqSJ7PYd/4Zyw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2D6D7548D0;
-	Wed, 16 Dec 2026 20:19:58 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 13:19:54 -0700
-Subject: [PATCH RFC v3 4/6] tracing: Batch tracepoint updates across mass
- event enable/disable
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=mIfUU+u/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nwIs/jG2
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id D8EA913006AA
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:20:48 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:20:48 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797452443; x=1797456043; bh=Xi
+	YdidOBXeMz6ATsAmWZLsx0k9e6mEpmEME70AQJNEQ=; b=mIfUU+u/7kw+/F7he+
+	8DC0S3yAlhY6u6RGr2ogPV5eosYnUQiark2GFS6HYzB2IdzVc9Je9C9Yt4eOn8ej
+	ykynu0HRWkx512NpwSeQCmXlt9+UykPKvs4TtXIngC3UvauZ8b4VoRXoqmH4ag5m
+	hmNLVW63zt6Y54zUOzrfS39LGNo9GWqEmD/o51ofOfJ1KjKgGBEPlkCGk3SnjHtE
+	AJ4pGezBrFZiRQDB15TZ4c9iBkxh+3KmM/J8wnVX9ZXazMG8MvK6MGBy30kAcAZl
+	iUZGVQ8n7efCkXgS5mQBz2JomZtlCRfaPU0lnbsr5yxWZMe9mtI3kPZeJnHVOCHp
+	7xQw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797452443; x=1797456043; bh=XiYdidOBXeMz6ATsAmWZLsx0k9e6
+	mEpmEME70AQJNEQ=; b=nwIs/jG2mYJxaoC9KlCqhin6uWKywtOCUCgrlWR1bmis
+	tT+OtW1m9eBSV04jgEoWB0bqimrmFcoIpoweUwSVaSlLgPOColrpcqQqIIn69/L7
+	2o7234mnDtTpMv20CWeCUtGxGYToouux05zsjFHh/09N8Z07yF103e8DT5JnjTsq
+	25Lu60EKR+KLVOyCCizXyS6+5OURgAJz2px2Zx5fAg4VtQvsDcegT3aYGoSaJNKs
+	hgl8nKvsMRRWXd+qC+wzCIWNjplu+v4zvE7eJvQ0vPKuAUB05FdwC2414/c83LGA
+	RWdBIzMHhswbGzTp9efOqlbhYk/8zQK5JQlSG50YzA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797452443; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:per0YLu371XmpXsUsw5SxbuCLNnd3tEXTGD/cIvzJ17f79J
+	I2oDUF24K1Cmp1X2bZ5TdzmTBQilgO0Phl7VcflxR+xo6eBdgIOcFLjwDtHytpQr
+	X0VPG69GpyFHUhHV7rwhejp3eg+r5XAtx0l33AyOBs2Kk0z6uTC7R4a+zxXEMq8L
+	8BAgmO4bM5OSi3kXec5FoPh6hEmoVJsSDWAyKuzZLrMAoJUKPwjRC9j/4NWG4B5g
+	AQY4pglyaEKE2tSWSXcQiRGQ66tAOjGLz7ZcUV2kRXhqtL8nSVSfBtKJ//yl4L34
+	oAxFo+YeARu7k++2UBS3k8z/PxeW5jk8GcgO3TQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:lSJGwFlWcsaUEA8EUaPP1KfSiEErPFXpGeAnZHvqJB8=:jKrOu3KxrLNRLgt80ZNY3xRhkUxd4eVtNp+HSDcIE9w=;
+X-ME-Sender: <xms:mvIia-xFebpznol4cYyyV_Q7z8LrE2t2sxM_a6aDY-OaDgoDk9QqtQ>
+    <xme:mvIia1Ghk1NKG3PyoCozkXzTfYnD8mMbTRd_V-BztpfwSEe7esEjxNgOEnS_8PMMe
+    ql9b8Udfwu42JOSBBS9s5K6LCspvxE8jZdVtjQ1C-NL7cUBEJm8Pws>
+X-ME-Proxy-Cause: dmFkZTFhLD3mR6dZyKc/ansS/oq4AwnjqV3Y5T+Flqu8BprF08QMrM2bBhq9JeNd7OjIqN
+    1F4Ud0kX4gqnv4sdOr1Dw7fy+uLFEUY3Dgx/QXVOWKA61ItienW6T5HUApbOm17IrKZg19
+    sjamEblVL07sGWKQIEZxWJpIa6xtC+vytFD/8u2Pt4DgjUC0x9nu/qpjNefmVS0vwkHoPq
+    lz8TyabZg+uu/DbrnD+yr+u5xbHbOTmGn/H9E8mOmaBG/HTm3WcJjWi6YXyvF1aHNWKdV1
+    FQtdfu8vADGWU0clnOhr95NOiItWz3wFuiiW1pV9luFDHyfH0X3+B/3UoSiLjiy/doJTrr
+    PncQJd8ZVUJTsOkqdhj4aEkTpO7ThU4ujSYL0niWJM66WiMh7WDVdDZmu6paQ3cMJ+qmzb
+    TheYEOPdDeK84dB0BEJaLqmk0W7XiMwQcBcTFnurpdk7XxuI4jb35uC6j4FE2Q8ivTWkoh
+    ec5Ir2K/FGSsfzDyrw5O9uuXRAn82YMbWHLnMOHFI0Qcz3hn3+ehPM3WJApdqSK5+AHwv4
+    pynn9o4EYy6b/fioKLOu7X1UDbrXijhK7y29ajhebse/Iz8OISZcH7KbBWBsQ4HyehYe57
+    PRTw8vY6t46kj5ZBUluo2/FXIgG17y9Q5TgpQDJOtXaUFnAmgBGMNFSZYInA
+X-ME-Proxy: <xmx:mvIia8HVZUHo_MZWOTyrREb8Kyek98tjpj-AqS5h5sD5mX20j2QuOw>
+    <xmx:mvIia3ZvBO9TOJohN8tlUQBbiI0z24ZWWG75WwIIDIzxcd9T4WSCMQ>
+    <xmx:mvIiawPBOkm5f9mR8LFf9IozOKiEks4P1FhK5uw6ZIqxGGdwDqS6Wg>
+    <xmx:mvIia4zL2YU2QxOFST_ggygT3X_JIrT6b504WveHnhDtzi5GzxYeUQ>
+    <xmx:m_Iia70E2pNQVq8wMtT6GU8Mkn6MbpWv8XDMknTUs625yanlleHsirPz>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 6473EB6006E; Wed, 16 Dec 2026 15:20:42 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,275 +114,230 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-tracepoint-batch-v3-4-ec68132b0a41@gmail.com>
-References: <20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com>
-In-Reply-To: <20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
- Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797452396; l=7487;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=D/4DxOQUHvKSeIuE5JwgBLUj3O0H6Ug7b2gexmMu7qs=;
- b=h1v+AA/hbsYLGTxTBFEOBCbUQivxrKDeQZFzA0eT9XtPO7rLSi+N8WrUegHLuD/7P9KUi8eLj
- 7nAbxRT8nLPBjqejQsNKCF7DAl+phi9o1cMKGgvxp7wZT5NsOm9GXXH
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
-Content-Transfer-Encoding: 7bit
+X-ThreadId: Ag91wvT7BWfZ
+Date: Wed, 16 Dec 2026 15:20:22 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
+ "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ "Andy Lutomirski" <luto@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
+ "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
+ "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+Subject: [PATCH RFC v2 00/15] fs: add seals to open files
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Jim Cromie <jim.cromie@gmail.com>
+v1: https://lore.kernel.org/all/20261214-b4-ofd-seals-v1-0-568b92b95aa7@=
+bacik.io/
 
-__ftrace_set_clr_event_nolock() enables or disables matching trace
-events one at a time, triggering separate static_call and jump_label
-text-poke IPI sequences for every tracepoint event (hundreds to
-thousands of events on "echo 1 > events/enable" or instance teardown).
-tracing_sched_register() and tracing_sched_unregister() likewise
-toggle three scheduler tracepoints sequentially.
+v1->v2:
+- Added F_OFD_ADD_SEALS and F_OFD_GET_SEALS instead of using F_ADD_SEALS=
+, as
+  Jeff suggested.
+- Kept F_OFD_SEAL_ALL, but in a patch of its own, and F_OFD_GET_SEALS do=
+esn't
+  return it anymore.  Jeff and G=C3=BCnther would rather not have it, bu=
+t a container
+  manager that passes files to something it doesn't trust should get new=
+ seals
+  without having to be updated.
+- Only the process that opened a file can seal it now, instead of everyb=
+ody
+  with the same uid.  Otherwise a child could use it against its parent
+  (G=C3=BCnther).
+- Dropped F_OFD_SEAL_SEAL, which isn't needed anymore.
+- Added FMODE_SEALED, so ioctl(), sendto() and so on don't have to read
+  another cache line if the file doesn't have seals.
+- Made mount_setattr() fail for a sealed directory.
+- Made getsockopt() fail for SCTP's options with F_OFD_SEAL_SOCKOPT, bec=
+ause
+  one of them connects the socket.
+- Said below that fchdir() and so on fail for a sealed directory (Andy).
+- Fixed what I said about Landlock below (G=C3=BCnther).
 
-Use tracepoint_batch while preserving the existing lock order
-(event_mutex -> {sched_register_mutex | syscall_trace_lock} ->
-tracepoints_mutex):
+--- Original email ---
 
-1. Wrap tracing_sched_register() and tracing_sched_unregister() in
-   guard(tracepoint_batch)() under sched_register_mutex.
+Hello,
 
-2. Collect matching trace_event_reg() files in 256-entry chunks inside
-   __ftrace_set_clr_event_nolock() (falling back to single-event
-   updates if allocation fails), running cmdline/tgid recording
-   refcounts and non-tracepoint event callbacks outside
-   scoped_guard(tracepoint_batch) so tracepoints_mutex never nests
-   above sched_register_mutex or syscall_trace_lock.
+If you pass an fd to another task, it can do a lot more with it than you
+might want.  It can open the file again through /proc/self/fd with a
+different mode, do any ioctl, fchmod() it, connect a socket to something
+else, or leave a directory with "..".  There's no way to tell it "this i=
+s a
+handle, use it, but don't change what it is".
 
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+I want this for cells [1], which get their files from whoever creates th=
+em,
+but I think it's useful for everybody who passes fds to something that t=
+hey
+don't trust.  So this adds seals to struct file, a bit like those of a
+memfd.  Each of them takes something away from everybody who has the fil=
+e,
+and nobody can remove it:
+
+    F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
+    F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+    F_OFD_SEAL_META      changing its mode, owner, xattrs and so on
+    F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+    F_OFD_SEAL_BENEATH   leaving the directory
+    F_OFD_SEAL_ADDR      binding or connecting the socket
+    F_OFD_SEAL_SOCKOPT   changing the options of the socket
+    F_OFD_SEAL_ALL       everything above, and what we add later
+
+A sealed directory still works as a dirfd, openat() and so on just can't=
+ leave
+it.  A directory that you open with it gets the seals too.  But fchdir(),
+open_tree() and everything else that turns it into a path fails, because=
+ a
+path doesn't have seals.
+
+Landlock and seccomp are for tasks, so you'd have to set them up in every
+task that gets the file.  The only things that Landlock remembers for an
+open file are if it can be truncated and if device ioctls are allowed.
+
+FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the f=
+d.
+The seals are in struct file, so dup(), SCM_RIGHTS and so on don't have =
+to
+know about them.  The downside is that they're also for the task that ad=
+ds
+them, so if that still wants to do any of this, it has to open the file
+twice.
+
+struct file grows from 176 to 184 bytes.  That's still three cache lines=
+, and
+a bit in f_mode says if there are any seals, so nobody has to read the t=
+hird
+one for files that don't have them.
+
+struct cred grows from 184 to 192 bytes, for a cookie that says which pr=
+ocess
+opened a file.
+
+I'd like to know what you think about the whole idea, and also about:
+
+- Who can add seals.  That's the process that opened the file, also afte=
+r an
+  execve(), or one with CAP_SYS_ADMIN in the user namespace that it was =
+opened
+  in.  So an unprivileged service can't seal a socket that it got from s=
+ystemd.
+
+- /proc/pid/map_files, which F_OFD_SEAL_REOPEN doesn't cover, because you
+  need CAP_CHECKPOINT_RESTORE for it and tracers use it.
+
+Patch 12 has the details of what each seal covers.  The selftests pass w=
+ith
+KASAN and lockdep.
+
+[1] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxi=
+cpanda.com/
+
+This is against vfs.all.  Thanks,
+
+Josef
+
 ---
- kernel/trace/trace_events.c       | 149 +++++++++++++++++++++++++++++++++++++-
- kernel/trace/trace_sched_switch.c |   4 +
- 2 files changed, 151 insertions(+), 2 deletions(-)
+Josef Bacik (15):
+      cred: add a cookie for the process
+      fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
+      fs: add F_OFD_SEAL_REOPEN
+      fs: add F_OFD_SEAL_FLAGS
+      fs: add F_OFD_SEAL_META
+      fs: add F_OFD_SEAL_IOCTL
+      fs: take mount_lock in path_is_under() only if needed
+      fs: add F_OFD_SEAL_BENEATH
+      net: add F_OFD_SEAL_ADDR
+      net: add F_OFD_SEAL_SOCKOPT
+      fs: add F_OFD_SEAL_ALL
+      Documentation: describe the seals of open files
+      selftests: test the seals of open files
+      selftests: test F_OFD_SEAL_BENEATH
+      selftests: test the seals of sockets
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 394d7cde1a70..9ef7f3a392fd 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -943,6 +943,128 @@ static int ftrace_event_enable_disable(struct trace_event_file *file,
- 	return __ftrace_event_enable_disable(file, enable, 0);
- }
- 
-+#define EVENT_TP_BATCH_SIZE 256
-+
-+static int ftrace_event_enable_disable_batch(struct trace_array *tr,
-+					     struct trace_event_file **files,
-+					     unsigned int nr, int enable)
-+{
-+	unsigned int i, nr_todo = 0;
-+	int ret = 0, eret = 0;
-+	bool soft_mode;
-+
-+	switch (enable) {
-+	case 0:
-+		for (i = 0; i < nr; i++) {
-+			struct trace_event_file *file = files[i];
-+			int disable;
-+
-+			soft_mode = atomic_read(&file->sm_ref) != 0;
-+			disable = !soft_mode;
-+			if (disable && (file->flags & EVENT_FILE_FL_ENABLED)) {
-+				clear_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags);
-+				files[nr_todo++] = file;
-+			}
-+			if (soft_mode)
-+				set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+			else
-+				clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		}
-+		if (!nr_todo)
-+			break;
-+
-+		scoped_guard(tracepoint_batch) {
-+			for (i = 0; i < nr_todo; i++) {
-+				struct trace_event_file *file = files[i];
-+				struct trace_event_call *call = file->event_call;
-+
-+				ret = call->class->reg(call, TRACE_REG_UNREGISTER, file);
-+				WARN_ON_ONCE(ret);
-+			}
-+		}
-+
-+		for (i = 0; i < nr_todo; i++) {
-+			struct trace_event_file *file = files[i];
-+
-+			if (file->flags & EVENT_FILE_FL_RECORDED_CMD) {
-+				tracing_stop_cmdline_record();
-+				clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
-+			}
-+			if (file->flags & EVENT_FILE_FL_RECORDED_TGID) {
-+				tracing_stop_tgid_record();
-+				clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
-+			}
-+		}
-+		ret = 0;
-+		break;
-+
-+	case 1:
-+		for (i = 0; i < nr; i++) {
-+			struct trace_event_file *file = files[i];
-+
-+			clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+			if (!(file->flags & EVENT_FILE_FL_ENABLED))
-+				files[nr_todo++] = file;
-+		}
-+		if (!nr_todo)
-+			break;
-+
-+		for (i = 0; i < nr_todo; i++) {
-+			struct trace_event_file *file = files[i];
-+
-+			if (tr->trace_flags & TRACE_ITER(RECORD_CMD)) {
-+				tracing_start_cmdline_record();
-+				set_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
-+			}
-+			if (tr->trace_flags & TRACE_ITER(RECORD_TGID)) {
-+				tracing_start_tgid_record();
-+				set_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
-+			}
-+		}
-+
-+		scoped_guard(tracepoint_batch) {
-+			for (i = 0; i < nr_todo; i++) {
-+				struct trace_event_file *file = files[i];
-+				struct trace_event_call *call = file->event_call;
-+
-+				ret = call->class->reg(call, TRACE_REG_REGISTER, file);
-+				if (ret) {
-+					pr_info("event trace: Could not enable event %s\n",
-+						trace_event_name(call));
-+					if (!eret)
-+						eret = ret;
-+					continue;
-+				}
-+				set_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags);
-+				set_bit(EVENT_FILE_FL_WAS_ENABLED_BIT, &file->flags);
-+			}
-+		}
-+
-+		if (eret) {
-+			for (i = 0; i < nr_todo; i++) {
-+				struct trace_event_file *file = files[i];
-+
-+				if (file->flags & EVENT_FILE_FL_ENABLED)
-+					continue;
-+				if (file->flags & EVENT_FILE_FL_RECORDED_CMD) {
-+					tracing_stop_cmdline_record();
-+					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
-+				}
-+				if (file->flags & EVENT_FILE_FL_RECORDED_TGID) {
-+					tracing_stop_tgid_record();
-+					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
-+				}
-+			}
-+			ret = eret;
-+		} else {
-+			ret = 0;
-+		}
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
- #ifdef CONFIG_MODULES
- struct event_mod_load {
- 	struct list_head	list;
-@@ -1371,12 +1493,16 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 			      const char *mod, char *filter)
- {
- 	struct trace_event_file *file;
-+	struct trace_event_file **batch __free(kfree) = NULL;
- 	struct trace_event_call *call;
- 	char *module __free(kfree) = NULL;
- 	const char *name;
-+	unsigned int nr_batch = 0;
- 	int ret = -EINVAL;
- 	int eret = 0;
- 
-+	batch = kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
-+
- 	if (mod) {
- 		char *p;
- 
-@@ -1421,8 +1547,20 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 		if (filter)
- 			ret = apply_event_filter(file, filter);
- 
--		if (!filter || !ret)
--			ret = ftrace_event_enable_disable(file, set);
-+		if (!filter || !ret) {
-+			if (batch && call->class->reg == trace_event_reg) {
-+				batch[nr_batch++] = file;
-+				if (nr_batch == EVENT_TP_BATCH_SIZE) {
-+					ret = ftrace_event_enable_disable_batch(tr, batch,
-+										nr_batch, set);
-+					nr_batch = 0;
-+				} else {
-+					ret = 0;
-+				}
-+			} else {
-+				ret = ftrace_event_enable_disable(file, set);
-+			}
-+		}
- 
- 		/*
- 		 * Save the first error and return that. Some events
-@@ -1435,6 +1573,13 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 		ret = eret;
- 	}
- 
-+	if (nr_batch) {
-+		ret = ftrace_event_enable_disable_batch(tr, batch, nr_batch, set);
-+		if (ret && !eret)
-+			eret = ret;
-+		ret = eret;
-+	}
-+
- 	/*
- 	 * If this is a module setting and nothing was found,
- 	 * check if the module was loaded. If it wasn't cache it.
-diff --git a/kernel/trace/trace_sched_switch.c b/kernel/trace/trace_sched_switch.c
-index 1bd351c1fbfb..c1ca71797dd9 100644
---- a/kernel/trace/trace_sched_switch.c
-+++ b/kernel/trace/trace_sched_switch.c
-@@ -53,6 +53,8 @@ static int tracing_sched_register(void)
- {
- 	int ret;
- 
-+	guard(tracepoint_batch)();
-+
- 	ret = register_trace_sched_wakeup(probe_sched_wakeup, NULL);
- 	if (ret) {
- 		pr_info("wakeup trace: Couldn't activate tracepoint"
-@@ -84,6 +86,8 @@ static int tracing_sched_register(void)
- 
- static void tracing_sched_unregister(void)
- {
-+	guard(tracepoint_batch)();
-+
- 	unregister_trace_sched_switch(probe_sched_switch, NULL);
- 	unregister_trace_sched_wakeup_new(probe_sched_wakeup, NULL);
- 	unregister_trace_sched_wakeup(probe_sched_wakeup, NULL);
-
--- 
-2.56.1
-
-
+ Documentation/userspace-api/index.rst              |    1 +
+ Documentation/userspace-api/ofd-seals.rst          |  267 +++++
+ drivers/tty/tty_io.c                               |   13 +
+ fs/Makefile                                        |    2 +-
+ fs/autofs/autofs_i.h                               |    4 +
+ fs/exec.c                                          |   13 +-
+ fs/fcntl.c                                         |   52 +
+ fs/fhandle.c                                       |    4 +
+ fs/file_attr.c                                     |    7 +
+ fs/file_table.c                                    |    1 +
+ fs/fuse/dev.c                                      |    5 +
+ fs/ioctl.c                                         |   61 +-
+ fs/namei.c                                         |  144 ++-
+ fs/namespace.c                                     |   21 +-
+ fs/ofd_seals.c                                     |  111 ++
+ fs/open.c                                          |   15 +
+ fs/overlayfs/params.c                              |    6 +
+ fs/proc/fd.c                                       |    1 +
+ fs/stat.c                                          |    4 +-
+ fs/utimes.c                                        |    3 +
+ fs/write_streams.c                                 |    3 +
+ fs/xattr.c                                         |   11 +-
+ include/linux/cred.h                               |    1 +
+ include/linux/fs.h                                 |    5 +-
+ include/linux/namei.h                              |    5 +-
+ include/linux/ofd_seals.h                          |   26 +
+ include/linux/tty.h                                |    3 +
+ include/uapi/linux/fcntl.h                         |   16 +
+ io_uring/uring_cmd.c                               |    6 +
+ kernel/cred.c                                      |    8 +
+ kernel/sys.c                                       |    5 +
+ net/socket.c                                       |   95 +-
+ security/keys/process_keys.c                       |    1 +
+ tools/testing/selftests/Makefile                   |    1 +
+ tools/testing/selftests/ofd_seals/.gitignore       |    9 +
+ tools/testing/selftests/ofd_seals/Makefile         |    7 +
+ tools/testing/selftests/ofd_seals/addr.c           |  366 ++++++
+ tools/testing/selftests/ofd_seals/beneath.c        | 1219 +++++++++++++=
++++++++
+ tools/testing/selftests/ofd_seals/config           |   12 +
+ tools/testing/selftests/ofd_seals/flags.c          |  414 +++++++
+ tools/testing/selftests/ofd_seals/ioctl.c          |  436 +++++++
+ tools/testing/selftests/ofd_seals/meta.c           |  589 ++++++++++
+ tools/testing/selftests/ofd_seals/ofd_seals_test.h |  371 ++++++
+ tools/testing/selftests/ofd_seals/reopen.c         |  607 ++++++++++
+ tools/testing/selftests/ofd_seals/seals.c          |  523 +++++++++
+ tools/testing/selftests/ofd_seals/sock_util.h      |   68 ++
+ tools/testing/selftests/ofd_seals/sockopt.c        |  473 ++++++++
+ 47 files changed, 5985 insertions(+), 30 deletions(-)
+ create mode 100644 Documentation/userspace-api/ofd-seals.rst
+ create mode 100644 fs/ofd_seals.c
+ create mode 100644 include/linux/ofd_seals.h
+ create mode 100644 tools/testing/selftests/ofd_seals/.gitignore
+ create mode 100644 tools/testing/selftests/ofd_seals/Makefile
+ create mode 100644 tools/testing/selftests/ofd_seals/addr.c
+ create mode 100644 tools/testing/selftests/ofd_seals/beneath.c
+ create mode 100644 tools/testing/selftests/ofd_seals/config
+ create mode 100644 tools/testing/selftests/ofd_seals/flags.c
+ create mode 100644 tools/testing/selftests/ofd_seals/ioctl.c
+ create mode 100644 tools/testing/selftests/ofd_seals/meta.c
+ create mode 100644 tools/testing/selftests/ofd_seals/ofd_seals_test.h
+ create mode 100644 tools/testing/selftests/ofd_seals/reopen.c
+ create mode 100644 tools/testing/selftests/ofd_seals/seals.c
+ create mode 100644 tools/testing/selftests/ofd_seals/sock_util.h
+ create mode 100644 tools/testing/selftests/ofd_seals/sockopt.c
+---
+base-commit: 534b41ecc78558cd4c5bd32b4f92f8ba20666eae
+change-id: 20261214-b4-ofd-seals-491a8522e764
