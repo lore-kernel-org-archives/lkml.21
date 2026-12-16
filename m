@@ -1,45 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416941;
-	b=YCC0UlCcdAz6NpZ6v7d+ixjSPnU466Er6j8YBdsL6LMV5QHNcKuW7eJ5SV1PCWC8L4ha
-	 A9bFfrTqTukfVVaPxV0wbSuRLvvR4LlvT57HVM4E2ik21yWSJlFGVccPYayxtAhxZLmnx
-	 aLPnxJLbA8fsKELWuYcWBjKDdU8Jf/SWT2NzsXpd5W1YyH433p96PkuritnOIPxV/+xGF
-	 TLTM3RXe7AxwMLuVpC/RjlIys7gEw4GrwuOgVuTnfBc0RoXCenuuvzf/1mc1LX+43I02b
-	 fOfn5HH4T7J9g1uT6y3aUeXXjELPMPz0fCtxlE7G42MvJZSOhwHRZtMp+Q4b89B1yJw==
+	t=1797416947;
+	b=XXZCXJ8euZ2e8E89MIaQZa1xlWvuVa338fT4j7w0wrquElfCIJYI5N+m9p8aia8aCjJ8
+	 AVkCvY1fBcpx0xrj3W5Sat7tABygS2aNjJByhdCFKxhLk3cscCtsXmlJFMRQy7K2t9fKT
+	 EPL8rQXvcwUAxyPST95oylM0D3kh+twMCWH4kd4entJ7UD2uXnVfnoTUKVWaou4hAHmfY
+	 HoVffzlZl/t6lecLdK+eqTKkrTHFGULJjT/wNOAyY1EcTaL1wKM+K9EXQbhWN1Go+VF+U
+	 a0VlhBY1TSgmI9do5SGGfM7/ls8WBkWUga5QRe+7D56kTm1zyEzLr07IDFZX/dxbg+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416941;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=QV7Dj1RsJn7qW2412Ho96o3a1UgPgGvavfBSwbwxT9U=;
-	b=fot1i3ISmEG+v7/kLq9SSZJo3GrHg80UdvaARmVe9QiWyYlyoH2WicinUHTq5viOMNfx
-	 SCcGt9TpO6SheB1NiU+zH0+pilrewweIA3j73v6N5fc2elhHAJG9r+HUDL0ljQCWuA7Ii
-	 1wEhTv+zAhs7OSjbhGlHVXoBe8hLXBMnPr3cId/RPCO/RDBsydVxkz0EpvcxCoGNGsqAR
-	 OVk8kv/Mt8vfVxhXKWgsftF7BjHs6ueed1ry09K/57PPiyERd8go3wYWT3+w5rVGOn5W8
-	 KYU+wQEXrkcibuTWp/m/uiFkzpBg53HzwqaTtuJdlDpLFBKY96ZX7914nWc9skUEOCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416947;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=kvBvUJPNZKmQd1E/0r0hIkmwdqaJOApOM55UplMrdp4=;
+	b=eHYE68FIijlw9zLQ/IN3RM75/FFaphlqKbDzXaXTIbr+LvWnIS1UakJXdF+PjVYipWJg
+	 OwOpPlsAE+Ek63c8M/KOiyFr4LPdCmWMSwAS8/89vSkJeR8pJJ/SBsfHwuxBdzhdA+nlI
+	 G+Smc7HagrwseXrod13lTnVtZm/KJr9ywz8bpmncZcWNo34Lji0k/Tau9ULAuswun9Hcp
+	 CAYvhutnL1URXBZJqV6S7zailHTm8gCYBuE3fOg5GQdw0U/FGe0k2P4fWg6cTIYkMHdDn
+	 1iJ3FjiK/6l2/CK1c3Io0eR7UAgm8MUmxBx2V5o1X1Ts5/8Z3CQHRPdlWMVoRGIr8kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSS0d55s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZUhMCsqb;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486B9606A321;
-	Wed, 16 Dec 2026 10:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA5C606A324;
+	Wed, 16 Dec 2026 10:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA5C606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSS0d55s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 343E11F01562;
-	Wed, 16 Dec 2026 10:28:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416940;
-	bh=QV7Dj1RsJn7qW2412Ho96o3a1UgPgGvavfBSwbwxT9U=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BSS0d55sJhgl53qE3dUvn6WaRKKVfO4Dlz8oLFAMPy3cHqfqdSW5q1AZur73sXpGc
-	 NQzGChd/2CFQRFfTArGIYeXCOCopal8soKC10j0yacmNeT67clOas5wLvnXsWrKFQE
-	 4O1uUgYzE30YY2EDOPKOuXoAaifLaLGZ2l0tCO0W7OjEsKRyjV2rBPd+B3iU89Ph5h
-	 vA0EH8zQF0bDQeCf3yB/gAtcBVZ6CfJBYCe8N/CZ6XEqXrjIGswsTRHPS5uoQ2oFa8
-	 uoe6z54naFXfDJtFCQPdYIsq8yLr7kAImeZctI8TksL7szUWTQdIDxGLV83vSWTX/N
-	 SO6xB1b0NMRFA==
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZUhMCsqb
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jq9BQ4641zKm8x;
+	Wed, 16 Dec 2026 11:29:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797416942;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kvBvUJPNZKmQd1E/0r0hIkmwdqaJOApOM55UplMrdp4=;
+	b=ZUhMCsqbkhTGqfNslLpYWCZlagDAIK6eDgIizqi6INO/WxLwU5ILVNju0OVMbcfcDe2kS2
+	PlZuLcUH4RjDGsWh4x4hPy1AOgu1nRS+8mLfthoc9tpQov5OFdCod4+hT7f7HAoO91cMrL
+	CE2mt3PAWaI6gypW2hdlRZp03NtdY7SojbQsH8tpwo/2Db9Ep1oJwwtchgXDP2w5Grvw66
+	+m1/QL80jgJ1VB7xFQCWj19MS+BqUTWj3cKpl80GINI1FA2suQuaTeYumY8cRtNKvuGSJx
+	EGPi0dLPSB6yFXD8Ufjw0ZlhXczEFINnLrdOsvwgebbNemDI4QojqmyRj125OA==
+Date: Wed, 16 Dec 2026 02:29:01 -0800 (PST)
+From: Roman Kisel <vdso@mailbox.org>
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+	akpm@linux-foundation.org
+Message-ID: <2129646696.1123689.1797416941316@app.mailbox.org>
+In-Reply-To: <9e3cae51-69c7-4fd9-b131-7e2c7756aff4@linux.microsoft.com>
+References: <20261216053633.3889036-1-vdso@mailbox.org>
+ <9e3cae51-69c7-4fd9-b131-7e2c7756aff4@linux.microsoft.com>
+Subject: Re: [PATCH] mailmap: add entry for Roman Kisel
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,38 +71,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: document the Camano Top
- Level Mode Multiplexer
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261214-camano-pinctrl-v2-1-bbc722e61a6b@inferno0230.in>
-References: <20261214-camano-pinctrl-v2-0-bbc722e61a6b@inferno0230.in>
- <20261214-camano-pinctrl-v2-1-bbc722e61a6b@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:28:57 +0100
-Message-Id: <179741693738.18224.8446064707963552177.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-META: 7r5mbkepug5zi1mdx451kmho765g1geq
+X-MBO-RS-ID: 0261a5ec821e4163788
 
-On 2026-12-14 16:08 +0000, Aditya Choudhury wrote:
-> Document the Top Level Mode Multiplexer on the Camano Platform.
+
+> On 12/15/2026 9:47 PM PST Naman Jain <namjain@linux.microsoft.com> wrote:
 > 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  .../bindings/pinctrl/qcom,camano-tlmm.yaml         | 131 +++++++++++++++++++++
->  1 file changed, 131 insertions(+)
+>  
+> On 12/16/2026 11:06 AM, Roman Kisel wrote:
+> > Map my personal email to my business email (now defunct).
+> > 
+> > Signed-off-by: Roman Kisel <vdso@mailbox.org>
+> > ---
+> >   .mailmap | 1 +
+> >   1 file changed, 1 insertion(+)
+> > 
+> > diff --git a/.mailmap b/.mailmap
+> > index 3b79640629dd..9716a9900b45 100644
+> > --- a/.mailmap
+> > +++ b/.mailmap
+> > @@ -1066,3 +1066,4 @@ Zhu Yanjun <zyjzyj2000@gmail.com> <yanjunz@nvidia.com>
+> >   Zijun Hu <zijun.hu@oss.qualcomm.com> <quic_zijuhu@quicinc.com>
+> >   Zijun Hu <zijun.hu@oss.qualcomm.com> <zijuhu@codeaurora.org>
+> >   Zijun Hu <zijun_hu@htc.com>
+> > +Roman Kisel <vdso@mailbox.org> <romank@linux.microsoft.com>
+> 
+> Hi Roman,
+> The rows are alphabetically sorted in .mailmap, please move this
+> accordingly.
+> 
+> Feel free to carry my review tag in the next version.
 > 
 
-Valid Sashiko review.
+Hi Naman,
 
-Best regards,
-Krzysztof
+Will fix in v2.
+Much appreciated!
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+> Regards,
+> Naman
+
+Cheers,
+Roman
