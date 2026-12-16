@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797384607;
-	b=tjeH99yZaTRFUuF5yEL+d0onSLe6FXnh+8dGElFsSuNzjiAoSCf1jk6g9GaCPEtdMyFi
-	 ZRUpA3B2RlzL86oH7VBJc6QEkqons5qguIM5QxXuEOH67ieua6SKEaVLYnERnKyS56mUu
-	 gBYSxCW+Jq9fMuOOo/aSfgBH9qX1ufpH+RRcSiUFo9nSWSJQd5Um/br1ZREahtCOQKhkO
-	 2SV0zdYs/oaEJi8WllTsRWg32VZMume9wyJnmlb5C217slXnikirfddhojRgyY/ZCrYy/
-	 L1P6XRy6tKXLRW+e4SPjpeDZZL9Ra9mwStcdPm+iZNpP5n7tdkasjOxU8sHfAWc49TQ==
+	t=1797384609;
+	b=t+A3HzPtxSXawenPeeqDOcltHLXJvnlNnJgrzWE+zajWqDZ6KH/7cRAu2UlV9Ufdoqch
+	 beNdZXDK5SINcpqTFuAJD7GH6fRYl83sLJw0oNqEZlRiM/re8AiWF4IHGVrf4pBpKo/XN
+	 0+WSKmSOjnN2Ytl643ZLzWgtcfhRbldn86MUAhszsXg/ihpr6DfxncEs8BhwUoCYnb6/N
+	 l/3OGnvpkErxNR+sxIXfhn3nNJQfa8Q0lOO6T+5Yp93ZVUiZAhl0zhbIxasmfDugHJOWs
+	 cPnwnq0dLL/12JUMSkqiXCxuRxFp8yjj18WnWe72ttClfAPFBcGYf7R8yZ4YCJ4icNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797384607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RBoEIvqx2kzhr6HGBmnT2L1cKmae1c82kbn+de4c6pI=;
-	b=f5CRCA5dGCQm/IdNVxGRDPljL6lr0ciV/7jLJKDWswpki/i4SAGJLDMem3485q03sczy
-	 rI74pataF+YlSIMxehcmgvSDvpxdv+U+BA9D6nCVPtjFCUcKz04JT9Uwd11HtxmcLejXC
-	 pvknveuCyUJgQEXy9eB9G4f5FfKbLjIaj996pfgNRidrHs0FH2j/fiRYTGSYYJ56eMK2e
-	 UZ6B3s9pO14VqN4sw8UQfm5zkzNPfJpScFyChneAtO1uCfOK7g0UdG3dSfd1yzJmB9ZCp
-	 SnCFQbFMKDiuYIZfTVcd/H3iD5CWYLu43xVpb2E+amFWUX43xDffirwM+FSiSX1SoTw==
+	bh=RgmKQcOOJiN16MvLioHXkb6II4Fo/7Jy+/B6Y/PKkf4=;
+	b=ymPeEyfo5FYrPRAO1zgNSkbnKriD+K9WcSnuDZuF0ZWS8H9c6bccNfdYakMiBCyTAWM+
+	 YQYrrqVHjI/KETYvRbEGCnW0cdAxHkJgQMqF3SQKCEth6PimS6WhWmec1+0Ysxduezgwl
+	 g6j7f1UqsKwz+rFYp8WcIdgiay59yxVdE0cztKwHaDipfUwZGobcNkhtgcDPFKnmrykB0
+	 XFdyDDd11Q4aJvYgdu8l+ZtuzI9Z2bFqqxsjHp4oW1V//931YmgLGyYMsZfmYsX7TBoex
+	 suul2YYWamgXeXAJ+iFR8VWt55qEk3ELhBSzFd2PjNbocXh574wSmvpDIQt+GQ6qZlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Az/ei6qj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWwYPGSa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467AC606A33C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAFC606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Az/ei6qj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB21F1F00936;
-	Wed, 16 Dec 2026 01:30:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWwYPGSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C651F01562;
+	Wed, 16 Dec 2026 01:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797384607;
-	bh=RBoEIvqx2kzhr6HGBmnT2L1cKmae1c82kbn+de4c6pI=;
+	s=k20260515; t=1797384609;
+	bh=RgmKQcOOJiN16MvLioHXkb6II4Fo/7Jy+/B6Y/PKkf4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Az/ei6qjy28Tp/jV9NpWNirSIEz5y5Q/SOjL6fCwzv9qzXeWSY2buzieUG4U/967u
-	 KeZzZXyCufAEtZ3ClCRNgdZjM7naKnlXZxIXrlgKC55+Lk+ZIuDbj36ZAMUgbMqj8i
-	 FLoKi1LuSnA4ybQ/x/7fUFN4V3rUB8gSUQvLrGqCpIcWGj7+18M++0xlnkygUIcx/U
-	 0pxYQZhBOFpopgatIzb2CxaOExqhjLb1k958h9XtqJmaZxVxCWWFPQ0mgQ+7dSAZXr
-	 k39DxhBpIziLbG8UWWSwYNZiv0JxdPdtqY6UsrVPJH3c6r4JJK8csrgrMndjXPDL46
-	 iAxMJTM0SBNVg==
+	b=eWwYPGSaOJKu4IbSM1mNX+R3TJ6tuhHrStk+FcLOVO8/g9QM3zGd2TUO1Rbidi5X+
+	 iHDPdRrhUnvPsrzefaKtcJ1ns/3GikD6P2NVVpoRiflRZtiQs1UBWQQKhDvC9z8zBU
+	 grCWqZuL9xisz1H3ekirNxxCCFzjyvGkmrFw4wFbzLQLQoovOGchlWeukzyDvLitut
+	 WGGS+Vf+PBgAm1imjRvauYJ0BmwisQANqqRzru9fjzlsm/QMTARrKs6MeYphJCAyWP
+	 1p4kqrciua1bfrMjZTFhXBMwZO06P7DTWmthrpG6nXpmouK+dZUtOrFAPCw2/JfC1+
+	 Z/kMfPIwt6wVA==
 From: Danilo Krummrich <dakr@kernel.org>
 To: arnd@arndb.de,
 	gregkh@linuxfoundation.org,
@@ -51,9 +51,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-um@lists.infradead.org,
 	aws-nitro-enclaves-devel@amazon.com,
 	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH 1/8] char: misc: factor out device lookup
-Date: Wed, 16 Dec 2026 02:29:42 +0100
-Message-ID: <20261216012953.2904373-2-dakr@kernel.org>
+Subject: [PATCH 2/8] char: misc: introduce a core-owned misc_device
+Date: Wed, 16 Dec 2026 02:29:43 +0100
+Message-ID: <20261216012953.2904373-3-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216012953.2904373-1-dakr@kernel.org>
 References: <20261216012953.2904373-1-dakr@kernel.org>
@@ -68,93 +68,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both misc_open() and misc_register() look up a misc device by minor
-number. Factor out the common code into misc_find_device().
+struct miscdevice is driver-owned and serves as an object representation
+of a misc device for registration purposes only, i.e. it is best
+described as a registration descriptor. There is no guarantee about its
+lifetime beyond the misc device being registered, and its existence does
+not imply that the device is registered.
+
+In order to synchronize file operations with misc_deregister(), we need
+a place to store the corresponding synchronization primitives that
+remain valid for as long as there are open files.
+
+Introduce struct misc_device as the actual class device to provide that
+storage. Its embedded struct device replaces the
+device_create_with_groups() allocation referenced by
+miscdevice->this_device.
 
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/char/misc.c | 44 +++++++++++++++++++++++---------------------
- 1 file changed, 23 insertions(+), 21 deletions(-)
+ drivers/char/misc.c | 75 +++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 63 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/char/misc.c b/drivers/char/misc.c
-index 726516fb0a3b..532bb93bd8c1 100644
+index 532bb93bd8c1..0d91539c11d5 100644
 --- a/drivers/char/misc.c
 +++ b/drivers/char/misc.c
-@@ -115,22 +115,31 @@ static const struct seq_operations misc_seq_ops = {
- };
- #endif
+@@ -50,6 +50,17 @@
+ #include <linux/tty.h>
+ #include <linux/kmod.h>
+ #include <linux/gfp.h>
++#include <linux/slab.h>
++
++/*
++ * Core-owned class device. The driver owns the registration descriptor and
++ * keeps it valid until misc_deregister() returns. References to dev may keep
++ * this object alive beyond that point, but do not keep registration alive.
++ */
++struct misc_device {
++	struct device dev;
++	struct miscdevice *reg_desc;
++};
  
-+static struct miscdevice *misc_find_device(int minor)
+ /*
+  * Head entry for the doubly linked miscdevice list
+@@ -173,7 +184,8 @@ static int misc_open(struct inode *inode, struct file *file)
+ 
+ static char *misc_devnode(const struct device *dev, umode_t *mode)
+ {
+-	const struct miscdevice *c = dev_get_drvdata(dev);
++	const struct misc_device *mdev = container_of_const(dev, struct misc_device, dev);
++	const struct miscdevice *c = mdev->reg_desc;
+ 
+ 	if (mode && c->mode)
+ 		*mode = c->mode;
+@@ -187,6 +199,46 @@ static const struct class misc_class = {
+ 	.devnode	= misc_devnode,
+ };
+ 
++static void misc_device_release(struct device *dev)
 +{
-+	struct miscdevice *misc;
++	struct misc_device *mdev = container_of(dev, struct misc_device, dev);
 +
-+	lockdep_assert_held(&misc_mtx);
-+
-+	list_for_each_entry(misc, &misc_list, list) {
-+		if (misc->minor == minor)
-+			return misc;
-+	}
-+	return NULL;
++	kfree(mdev);
 +}
 +
- static int misc_open(struct inode *inode, struct file *file)
++static struct device *misc_device_create(struct miscdevice *misc)
++{
++	struct misc_device *mdev;
++	int err;
++
++	mdev = kzalloc_obj(*mdev);
++	if (!mdev)
++		return ERR_PTR(-ENOMEM);
++
++	mdev->reg_desc = misc;
++	device_initialize(&mdev->dev);
++	mdev->dev.devt = MKDEV(MISC_MAJOR, misc->minor);
++	mdev->dev.class = &misc_class;
++	mdev->dev.parent = misc->parent;
++	mdev->dev.groups = misc->groups;
++	mdev->dev.release = misc_device_release;
++	dev_set_drvdata(&mdev->dev, misc);
++
++	err = dev_set_name(&mdev->dev, "%s", misc->name);
++	if (err)
++		goto err_put_device;
++
++	err = device_add(&mdev->dev);
++	if (err)
++		goto err_put_device;
++
++	return &mdev->dev;
++
++err_put_device:
++	put_device(&mdev->dev);
++	return ERR_PTR(err);
++}
++
+ static const struct file_operations misc_fops = {
+ 	.owner		= THIS_MODULE,
+ 	.open		= misc_open,
+@@ -202,10 +254,14 @@ static const struct file_operations misc_fops = {
+  *	and placed in the minor field of the structure. For other cases
+  *	the minor number requested is used.
+  *
+- *	The structure passed is linked into the kernel and may not be
+- *	destroyed until it has been unregistered. By default, an open()
+- *	syscall to the device sets file->private_data to point to the
+- *	structure. Drivers don't need open in fops for this.
++ *	The caller owns @misc, which is linked into the kernel and must
++ *	remain valid until misc_deregister() returns. The associated class
++ *	device is owned by misc core and may outlive the registration if
++ *	other references to it remain. Such references do not extend the
++ *	lifetime of @misc or the driver's resources.
++ *
++ *	By default, an open() syscall to the device sets file->private_data
++ *	to point to @misc. Drivers don't need open in fops for this.
+  *
+  *	A zero is returned on success and a negative errno code for
+  *	failure.
+@@ -213,7 +269,6 @@ static const struct file_operations misc_fops = {
+ 
+ int misc_register(struct miscdevice *misc)
  {
- 	int minor = iminor(inode);
--	struct miscdevice *c = NULL, *iter;
-+	struct miscdevice *c;
- 	int err = -ENODEV;
- 	const struct file_operations *new_fops = NULL;
+-	dev_t dev;
+ 	int err = 0;
+ 	bool is_dynamic = (misc->minor == MISC_DYNAMIC_MINOR);
  
- 	mutex_lock(&misc_mtx);
- 
--	list_for_each_entry(iter, &misc_list, list) {
--		if (iter->minor != minor)
--			continue;
--		c = iter;
--		new_fops = fops_get(iter->fops);
--		break;
--	}
-+	c = misc_find_device(minor);
-+	if (c)
-+		new_fops = fops_get(c->fops);
- 
- 	/* Only request module for fixed minor code */
- 	if (!new_fops && minor < MISC_DYNAMIC_MINOR) {
-@@ -138,13 +147,9 @@ static int misc_open(struct inode *inode, struct file *file)
- 		request_module("char-major-%d-%d", MISC_MAJOR, minor);
- 		mutex_lock(&misc_mtx);
- 
--		list_for_each_entry(iter, &misc_list, list) {
--			if (iter->minor != minor)
--				continue;
--			c = iter;
--			new_fops = fops_get(iter->fops);
--			break;
--		}
-+		c = misc_find_device(minor);
-+		if (c)
-+			new_fops = fops_get(c->fops);
+@@ -250,11 +305,7 @@ int misc_register(struct miscdevice *misc)
+ 		}
  	}
  
- 	if (!new_fops)
-@@ -231,14 +236,11 @@ int misc_register(struct miscdevice *misc)
- 		}
- 		misc->minor = i;
- 	} else {
--		struct miscdevice *c;
- 		int i;
- 
--		list_for_each_entry(c, &misc_list, list) {
--			if (c->minor == misc->minor) {
--				err = -EBUSY;
--				goto out;
--			}
-+		if (misc_find_device(misc->minor)) {
-+			err = -EBUSY;
-+			goto out;
- 		}
- 
- 		i = misc_minor_alloc(misc->minor);
+-	dev = MKDEV(MISC_MAJOR, misc->minor);
+-
+-	misc->this_device =
+-		device_create_with_groups(&misc_class, misc->parent, dev,
+-					  misc, misc->groups, "%s", misc->name);
++	misc->this_device = misc_device_create(misc);
+ 	if (IS_ERR(misc->this_device)) {
+ 		misc_minor_free(misc->minor);
+ 		if (is_dynamic) {
+@@ -287,7 +338,7 @@ void misc_deregister(struct miscdevice *misc)
+ {
+ 	mutex_lock(&misc_mtx);
+ 	list_del_init(&misc->list);
+-	device_destroy(&misc_class, MKDEV(MISC_MAJOR, misc->minor));
++	device_unregister(misc->this_device);
+ 	misc_minor_free(misc->minor);
+ 	if (misc->minor > MISC_DYNAMIC_MINOR)
+ 		misc->minor = MISC_DYNAMIC_MINOR;
 -- 
 2.56.1
 
