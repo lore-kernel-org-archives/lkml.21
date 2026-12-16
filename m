@@ -1,68 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436196;
-	b=ODtvpKVnSeMLxegmmG4srfwjC7cb4c7zRYieqLwSyi/lS3WSrs69zJ+ZRWicY4cRem14
-	 PJuCaT1dX8F4BURwrhwsIJSE8pEqOI+tOpK5KXCupfvonjqyDlGpXMfImqFI7k6kdbdqg
-	 s2GQ6vtB+04ubvfxI/aqLnCODplwl1gv98W2kFxKTA66NT4X8NglBuOTAL2Xquv5ZbbzP
-	 HhyHmQoqGwOhx8W/syLUL02piv63Rtys+j4qrm9ECX6fdJJcsU/pM65wf2f2wHd7JKSNe
-	 PjZeX8qSZQQXuTUWhl+k6TdW3dR5KLvyXouryzwxjOq8pPsrOTzl4rSJweb4PR6VsMw==
+	t=1797436219;
+	b=c/snqLUEo12hbtjbC4+dSSwCuaIxXUV2/cSRxXUM7M3+PMOMlT1UO6jJkDI/aCcJzUuc
+	 Jm1TmMnySE6/shF4YxW2WEDBRu0EpciA51HftWZ8Z6ii81kO9IpLuZySdG0P3IVffSoZB
+	 GxOTEyJTY0qh33AiZOtxZw614kSLMa7cGKUhvN7BkTJGhLTYEHdWkw1jGWhLJv+3PwXo7
+	 ySYc4OdojIwpHxjG9Xkv5LxNlSc4DoeJdGVqrB5a+au/eXqJ0SfUdUmPcA2lucbvX7F8D
+	 rSJJhhaNXQraHgHtV0sGSFMc6Ycc3jk8faQuZrqu8WbJcuegAk55tMPLqfHKsTXKy3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436196;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hcpgQjroYUGad1OBVc8bHPPsB3F9c1+30vICULtPH2E=;
-	b=df1ajIrT+Iy8blGPDstGy8A0408lDoSVZYfCeqUPF6cC4ARsUVqZcdTdGV5PR2SA1xUr
-	 5OVZk2edRkB/R8MkXGVMYvv6cuUCZM1qvrlHfgWE9+4MrMMNwJytCytFRbj95KTOIoPiT
-	 f2YLE9yy+Y1GgMdLgGULbBTADXpuw1JG7k5Fdmo1kuGBtpsmA3Ip7c1xbhvrYxJsBwh8R
-	 g2/X+g/nBSmvwLET8l3zQmOeIc66JvlaQ/2OypgHOtXLzcCR4SzzUUFgJyCABjoaTfgGq
-	 2kTv/HYTH2B5o7XXH+uLqJJVwRu/FDhSIBWV57WG0/04zGg1g9z7QpdL3Wdm37o9QpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UiglAVVlMLdCcxaiO+pmmizbUOTVL2ydM2fe9O1bee4=;
+	b=k5qN4kM+xKVBy9WdyqyKk1+5CJYyHQGL435yYTzn9lOgUNhkYmZX7X8im0h0eBS56bfp
+	 GMsP+ITE5aby0TkOP+2c/3/+hRiK++mO8dIKTDzwIess+YhpJHFCIyrWUmaTZxsSTQ/Xj
+	 XJZNtwxXdSwN0cPNdBdXUjat0ItAPbGTjfCeSo6mGwDnEHD06iUCou7MriiPaJzchv+vF
+	 J8/lxOdYB9htN/DYbOcdeM5mdbREgEdRgcNqgDZCv4RdEeqpOY4LVuAcF2L52XmzKkYtb
+	 VDC+cte4nbWYUThHZfGyWaXnNdFjT4KIuP0dVfDO3MvXXjf5fWLKU0Ta87R0WWMemRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STcOkNCk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mXpUzKw0;
+	arc=none smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A414606A324;
-	Wed, 16 Dec 2026 15:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CD8606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:50:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46CD8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STcOkNCk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73E5B1F01562;
-	Wed, 16 Dec 2026 15:49:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436196;
-	bh=hcpgQjroYUGad1OBVc8bHPPsB3F9c1+30vICULtPH2E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=STcOkNCk9b0Lqz4YgaeYT7e0rFVzd55ViNX8sVswCqQ3SkD3HPkGjCfu9ytedAicp
-	 bBDcI7dc1c0BQ2BT30bbJeWuZPPkBwP60PKSTZ/xsd1sMH176KO+eCai/gSimx5tMR
-	 imQzWuuQrWp/+mn+N5wF3jZGOsKtS/+SOpmZlHMWAz3T/KSadIwpTWrIfb8Tl7vCww
-	 QBYOhz/Xqfq+0RvRQF5rNGDR4Or/z+dQBJ+su/m8emo3WRdWpu8DnTswqNSO9AW5lx
-	 zrrALcnvUiZEIt7rUzf8gkVOiLlmnqMCMQCPGckhdNAFvgvDY4pkiSTbC4snhYK3wN
-	 rlCvG8kSvL2QQ==
-From: Simon Horman <horms@kernel.org>
-To: yuanfuxie@stu.pku.edu.cn
-Cc: Simon Horman <horms@kernel.org>,
-	shenjian15@huawei.com,
-	shaojijie@huawei.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	yangshuaisong@h-partners.com,
-	kees+treewide@kernel.org,
-	chenhao418@huawei.com,
-	tanhuazhong@huawei.com,
-	linyunsheng@huawei.com,
-	lipeng321@huawei.com
-Subject: Re: [PATCH net] net: hns3: shut down timer and work in hclge_state_uninit
-Date: Wed, 16 Dec 2026 15:49:32 +0000
-Message-ID: <20261216154932.1002112-1-horms@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mXpUzKw0
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso1540829e87.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:50:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797436216; x=1798041016; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UiglAVVlMLdCcxaiO+pmmizbUOTVL2ydM2fe9O1bee4=;
+        b=mXpUzKw0Ko7Niv9umMyCE6guWDn5jL2QN5rjvRzk0p1CTsN/mLKfN44PRQWprywg2f
+         3H0vB/jo+Y8NEjBxeu+NiWeIfBq+plQ2hxaqtIejHP8N5KorIeDsnJDQTSknmWfMFpmg
+         OX+Ve8scjnhdeDZ51Xvboq4TDgIIe9nB1hkyjWeh/YUseXb+clp1sAJs73/K7qZtVxfh
+         SSxsnCwMXAb9OOckDug2WDyaMnLVM17X5uSb59ZXKww44ZWTK/2SMuFWhuHmOkSPu1nM
+         kvh2/+kG9LjptpGqtARQ8WqDy7k/AWu6D9oYqJzXI8c4gSgPjPySg9SZ6Gbifupw9MB7
+         l0Pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797436216; x=1798041016;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UiglAVVlMLdCcxaiO+pmmizbUOTVL2ydM2fe9O1bee4=;
+        b=Ce9SftoSeaAQDpa21RwmmlaAll95KnZI8zoAW3SQKaVhI0LQinl2rAmVwkit2ctVPt
+         v103JGOF8Pr92pC8RaN8HiMcj3i9ofaU2qezCK2d3FsBzPj9EdpXDt02gR3kF8pceZKI
+         mSeWeOGk/+4/OppHkbR2uT18meWBE7aamv3eZcjG1EUY2cJTlL7Ar4kTdSVMsRtXoFk5
+         hrhl+I45QguyTUPeLWZlT4TUCu1x0HYMLmVIdX/mEqiSJZQwWwqEYHirQd3S4JRVXBLm
+         2e4OERY+i2sEKnwGigWS+X+kXyHqG7KNgTPXWw8Pf6L9X6uigAcrpuSiVIbENzSAzyDL
+         36Pg==
+X-Forwarded-Encrypted: i=1; AL+hErGg4S67M8RGxq+CrZHlxAFFAWU8UVoVrmR9Ebl97VjusdTrs1ZpnNk5Nezk1d09iOTutuq3/JHmU1CGr9s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaVj1k3iFufO2VLQjmAqWfbcOgwWrgrBtPvF3GKrCYZK3DSkuh
+	o7uZKif56hcxk33Scu3kNvHF9rEtEIsmHch7UFy2hKZK9oi3b78R2srY
+X-Gm-Gg: AZFdTZcjgmiviDa0OKPpa0AFzPCjuHM7jfMycEBwOb5v+0ZQGWLKHHK+tBOh/hjFw5R
+	lWe8Am7N4suO63VSTox5iNirPLUB6dTMm51ubCu+AK/QOjYfd6O4VxygmNSMOr978sDUdd+wrmE
+	IQC/3Wngw207MkDIp5NMvrMVz2udaWLSnUJ0HQ1duZ6d1yqC2Cr1lU6qv2BdHYWJiSfPO7PISxv
+	VIJp1N23ySdaFJcspDgk+QjYYp6QjjnoFQSJ6jMQIwy/1yF5aqaRdY/CKo2UNYua+ITZdMIYqpr
+	GIZyrO0O8EwMoHqME2+h7BLI1CE6UYPiwt4wQeXic3wm8XYoYpMrJE+NzfQKL9ly7zTk/hVPmZD
+	2a78hzXZtZALAFjvsLO6PIZ7En1foA6DBDSeTreVZASQchTDnNMnFauEcFnB9pD260gmJtFR0K8
+	pmfLtR0yA1XabaCGOmFtG5dhU9Ce226LEddb6G7w2AXnKWQaE6HB+y3RMFahGUj2ojwnP5CZWhz
+	xo++iiu5kuuD0kUwipBcZc74lscs8609+rxQmCAFOldxJogOmE8akHrZOEesk3BQyhni+4RGaO0
+	kQLkyq03mnXfRSbAQZImwY6MlsvmZpuAnZRkl8o/4mUdVP98gcwdfBrd2zPig4EXY7pdGtw4Wru
+	YRfvu/9lrfv9/jzlKzHK1czDJWR0chq4=
+X-Received: by 2002:a05:6512:1148:b0:5c1:b29a:1ba3 with SMTP id 2adb3069b0e04-5c54dd1ead9mr927689e87.29.1797436216081;
+        Wed, 16 Dec 2026 07:50:16 -0800 (PST)
+Received: from xeon ([188.163.112.69])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:50:14 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v11 00/13] drm/tegra: Add support for Tegra20/Tegra30 8-bit CPU interface
+Date: Wed, 16 Dec 2026 17:49:43 +0200
+Message-ID: <20261216154956.405944-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,193 +112,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
-Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn?part=1
+The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
+that closely resembles the MIPI DBI Type B protocol and is referred to as
+'8-bit CPU'.
+
+Add MIPI DBI bus support along with 2 DBI Type B panels used in
+LG Optimus 2X which work with the 8-bit CPU interface.
+
+Convert rgb, dsi, hdmi and sor to use atomic versions of
+drm_encoder_helper_funcs needed for bridge state requesting.
+Refactor and expand DC header. Add DC parametrization options
+needed for fine tuning by bridges. Make panel parsing by
+tegra_output_probe() optional and document optional DSI port. 
+Add 8-bit CPU interface in form of a bridge linking to RGB port.
+
 ---
-net: hns3: shut down timer and work in hclge_state_uninit
+Changes in v2:
+- convert enums in the dc header into definitions list
+- add check in RGB if bridge_state is not NULL, if yes, use default flags
+- inverted FLAG_PIXDATA_SAMPLE flag setup logic since default value is set to
+  be on NEGEDGE while v1 set default to be on POSEDGE
+- 8bit-cpu schema renamed to dbi, removed compaible and set as DC child
+- expanded list of required properties
+- 8bit-cpu bridge remodelled into dbi interface as DC child
+- improve gpio handling
+- rework attach to get drvdata from parent
+- add panel supplies description
+- split panel driver into per-panel drivers
+- get DBI interface from the patent directly
 
-This commit changes hclge_state_uninit() to use timer_shutdown_sync() and
-disable_delayed_work_sync() instead of timer_delete_sync() and
-cancel_delayed_work_sync(). The goal is to stop an in-flight misc IRQ, or
-hclge_reset_event(), from re-arming reset_timer or re-queuing service_task
-after they have been drained during removal.
+I have deliberately left GPIO parsing from device tree since it seems to
+be the most convenient and mainstream method of working with GPIOs.
 
-> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> index 67327ae6cd3cd..64ed14297f055 100644
-> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> @@ -9220,9 +9220,9 @@ static void hclge_state_uninit(struct hclge_dev *hdev)
->  	set_bit(HCLGE_STATE_REMOVING, &hdev->state);
->  
->  	if (hdev->reset_timer.function)
-> -		timer_delete_sync(&hdev->reset_timer);
-> +		timer_shutdown_sync(&hdev->reset_timer);
+Changes in v3:
+- rgb: fix default bus_flags to match original behavior
+- dbi-schema: remove compatible from required props
+  remove dc@54200000 wrapper from example
+  restrict dbi nodes for tegra20/tegra30 only
+- dbi: remove unused idx from tegra_dbi_priv
+  wrap dbi registration in dc with devm_add_action_or_reset()
+  separate dbi into separate object
+  export tegra_dc_commit() and trace_dc_readl()/dc_readl()
 
-[Severity: High]
-This isn't a bug introduced by this patch, but the commit message says
-"probe failure paths do not go through it". Can the probe failure path in
-hclge_init_ae_dev() leave hdev->reset_timer pending?
+Changes in v4:
+- reorder patches to avoid errors on checking dbi schema
+- dbi schema renamed to nvidia,tegra20-dbi for consistency
+- fix DC_DISP_V_PULSE0_POSITION_* > DC_DISP_V_PULSE1_POSITION_*
+- add MODULE_ALIAS
+- swap width and height in panels
+- dropped use of init-sequence and gpios
+- dbi driver reworked to use only DC to operate pins
 
-If hw_err_reset_req is set because hardware errors already exist at init,
-the timer is armed for HCLGE_RESET_INTERVAL (10*HZ). That happens before
-the last step that can fail:
+Changes in v5:
+- added commit modelling DBI bus (suggested by Mikko Perttunen)
+- hitachi and lg panels converted to mipi_dbi_driver
+- dc header refactored and completed
+- added commit documenting DSI controller port
+- added commit which converts drm_encoder_helper_funcs to use atomic
+  enable/disable
+- added commit which makes panel parsing in tegra_output_probe() optional
+- dbi command/data converted to enum
+- dc com pins are now backed up into drivers private structure
+- magic numbers replaced with pin defines
+- dropped tegra_dc_readl() from tegra_dbi_pin_set
+- tegra_dbi_pin_set() accepts boolean third argument
+- tegra_dbi_write() second argument converted to use tegra_dbi_dc_signal enum
+- used field_get() to extract pin value
+- extended comment regarding init sequence
+- nvidia,index > generic reg property
+- adjusted tegra_dbi_atomic_enable() to properly handle shadowed registers
+- switched to use of_drm_get_bridge_by_endpoint() since panels are auto-wrapped
+  into bridge now
+- added support for mipi_dbi_host_ops
+- added resource managed helper to register DBI device and provided to DC via
+  header
+- dbi.o built with all other tegra drm files
 
-hclge_init_ae_dev() {
-	...
-	if (ae_dev->hw_err_reset_req) {
-		...
-		hclge_set_def_reset_request(ae_dev, reset_level);
-		mod_timer(&hdev->reset_timer, jiffies + HCLGE_RESET_INTERVAL);
-	}
-	...
-	ret = hclge_devlink_init(hdev);
-	if (ret)
-		goto err_ptp_uninit;
-	...
-}
+Changes in v6:
+- improved descriptions of new framework
+- mipi dbi bus commit authorship was changed with Mikko's permission
+- panel commits swapped with mipi dbi panel conversion commits
+- fixed tegra_output_probe() for hdmi
+- added CONFIG_DRM_MIPI_DBI select into CONFIG_DRM_TEGRA
+- devm_drm_bridge_add() moved into bridge probe to avoid possible issues with
+  deferred panel probing
+- setting LDC pin to V Pulse 1 moved before GPIO pin reconfiguration
+- DC_CMD_STATE_ACCESS is set to read and write in tegra_dbi_atomic_disable()
+- platform_driver_register() does not error out if driver is registered
 
-hclge_devlink_init() can return -ENOMEM if devlink_alloc() fails. None of
-the unwind labels from err_ptp_uninit down to out stop the timer, and
-hclge_state_uninit() is never reached.
+Changes in v7:
+- reduce changes in the panels when converting to mipi dbi
+- dropped of_node_get() in devm_mipi_dbi_device_register
+- remove enable()/disable() operations and add prep prev bridge flag
+- drop add DC header changes, add only strictly needed by the dbi
+- dropped tegra_dbi_iface and reg_entry enums
+- dropped reg from struct tegra_dbi_priv, com_pin_backup converted to u32
+- interface dropped from struct tegra_dbi_interface and init call added
+- BIT macro converted to PIN_UNMASK in the tegra_dbi_pin_set()
+- init functions and tegra_dbi_interface structure moved before probe
+- tegra_dbi_atomic_enable() split into pre_enable() and enable() phases
+  to squeeze interface into existing framework
+- DC_CMD_STATE_ACCESS and setting active true moved into init functions
+- reg reading moved before bridge allocation
+- reg renamed to nvidia,interface
 
-hnae3_register_ae_dev() and hns3_probe() then return the error, and devres
-frees the devm-allocated hdev. About 10 seconds later the timer fires:
+Changes in v8:
+- return of_node_get() in devm_mipi_dbi_device_register
+- add mipi_dbi_write_buffer_multi() and mipi_dbi_write_seq_multi()
+- remove return doc from void function
+- replace disable() removal in panel with mipi_dbi_write_seq_multi() conversion
+- removed of_node_get() in tegra_dc_dbi_probe() for dbi node
+- switch to drm_bridge_clear_and_put() in tegra_dbi_host_detach()
+- add check if DC is idle before reconfiguring pins
+- restored original tegra_dbi_atomic_disable() operation from v5
 
-hclge_reset_timer() {
-	struct hclge_dev *hdev = timer_container_of(hdev, t, reset_timer);
+Changes in v9:
+- store dbi node pointed in the driver's private structure
+- add tegra_dbi_stop_dc() helper
+- clarify "Set LDC pin to V Pulse 1" comment
+- add check for next_bridge != NULL in enable and disable 
+- add probe, remove and shutdown directly into mipi_dbi_device_pm_ops
+- removed match and uevent wrappers
+- fixed function documentation
+- switched to imroved PIN macros (suggested by Mikko Perttunen)
+- switched encoder->crtc into conn_state->crtc
+- switched struct tegra_dbi_pin to plain u32
+- added unified tegra_dbi_init_interface()
+- added and documented nvidia,contiguous-rgb-pins property
 
-	if (!hdev->default_reset_request)
-		return;
-	...
-	hclge_reset_event(hdev->pdev, NULL);
-}
+Changes in v10:
+- added driver check into mipi_dbi_bus_shutdown()
+- switched to PIN_VALUE_BIT and PIN_UNMASK_BIT macros
+- fixed drm helpers in encoder_disable calls of dsi, hdmi and sor
+- DISP_ALIGNMENT configuration moved into DBI bridge
+- added bus flag checks into rgb atomic_check()
+- in dbi base_color_size and disp_data_alignment are determined in
+  the attach callback based on bus_width
+- dropped nvidia,contiguous-rgb-pins property
 
-Would this read default_reset_request from freed memory and then call
-hclge_reset_event() on freed state? If hclge is unloaded first, the
-callback pointer would also refer to unloaded module text.
+Changes in v11:
+- tegra_dsi_get_state() dropped, tegra_dsi_state is passed directly to
+  tegra_dsi_configure() with co-responding adjustments
+- fixed mixing of clock and data polarity
+- tegra_dc_stop() and tegra_dc_wait_idle() add to dc.h
+- tegra_dbi_stop_dc() dropped
+- disp_data_alignment hardcoded to LSB for DBI
+- move BASE_COLOR configuration into RGB
+- documented port property of RGB
+---
 
-Should the unwind path after timer_setup() also call
-timer_shutdown_sync(&hdev->reset_timer)?
+Svyatoslav Ryhel (13):
+  drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to use MIPI DBI bus
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to
+    mipi_dbi_write_seq_multi()
+  drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
+  drm/panel: panel-lg-lh400wv3: Convert to mipi_dbi_write_seq_multi()
+  drm/tegra: dc: Add elements required by Tegra MIPI DBI
+  dt-bindings: display: tegra: Document Tegra20 DSI port
+  dt-bindings: display: tegra: Document Tegra20 RGB port
+  drm/tegra: output: Make panel parsing configurable
+  drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+  drm/tegra: rgb: Parameterize configuration based on bus flags and bus
+    width
+  dt-bindings: display: tegra: Document 8-bit CPU parallel interface
+  drm/tegra: Add support for 8-bit CPU interface
 
->  	if (hdev->service_task.work.func)
-> -		cancel_delayed_work_sync(&hdev->service_task);
-> +		disable_delayed_work_sync(&hdev->service_task);
->  }
+ .../display/tegra/nvidia,tegra20-dbi.yaml     |  97 ++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  29 +
+ .../display/tegra/nvidia,tegra20-dsi.yaml     |   6 +
+ drivers/gpu/drm/Makefile                      |   2 +-
+ drivers/gpu/drm/drm_mipi_dbi_bus.c            | 270 ++++++++++
+ .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 241 ++++-----
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c     | 121 ++---
+ drivers/gpu/drm/tegra/Kconfig                 |   1 +
+ drivers/gpu/drm/tegra/Makefile                |   1 +
+ drivers/gpu/drm/tegra/dbi.c                   | 508 ++++++++++++++++++
+ drivers/gpu/drm/tegra/dc.c                    |   8 +-
+ drivers/gpu/drm/tegra/dc.h                    | 131 ++++-
+ drivers/gpu/drm/tegra/drm.h                   |   2 +-
+ drivers/gpu/drm/tegra/dsi.c                   |  54 +-
+ drivers/gpu/drm/tegra/hdmi.c                  |  33 +-
+ drivers/gpu/drm/tegra/output.c                |  52 +-
+ drivers/gpu/drm/tegra/rgb.c                   |  95 +++-
+ drivers/gpu/drm/tegra/sor.c                   |  64 ++-
+ include/drm/drm_mipi_dbi_bus.h                | 148 +++++
+ 19 files changed, 1570 insertions(+), 293 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+ create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
+ create mode 100644 drivers/gpu/drm/tegra/dbi.c
+ create mode 100644 include/drm/drm_mipi_dbi_bus.h
 
-[Severity: Low]
-The Fixes: tag points at 7be1b9f3e99f ("net: hns3: make hclge_service
-use delayed workqueue"). Does that commit actually introduce the race
-described here?
+-- 
+2.53.0
 
-As far as I can tell, 7be1b9f3e99f only converted the periodic
-service_timer and service_task into a delayed_work. At that point,
-hclge_reset_task_schedule() still queued the separate
-hdev->rst_service_task work_struct, not hdev->service_task. That
-commit also did not touch hdev->reset_timer, or the ordering of the
-misc vector teardown in hclge_uninit_ae_dev(). This change would not
-fix anything on top of that tree, because the requeue path it closes
-does not exist there yet.
-
-The pieces this patch deals with seem to come from other commits:
-
-  - The uninit ordering, where the work is cancelled before the misc
-    vector is disabled, goes back to 466b0c00391b ("net: hns3: Add
-    support for misc interrupt").
-  - hdev->reset_timer was added by 65e41e7e6838 ("net: hns3: add
-    error handler for hclge_reset()").
-  - rst_service_task and mbx_service_task were folded into
-    service_task by 1c6dfe6fc6f7 ("net: hns3: remove mailbox and
-    reset work in hclge_main"). That is the point where
-    hclge_misc_irq_handle() -> hclge_reset_task_schedule() starts
-    re-queuing the delayed work that is being disabled here.
-
-This is aimed at net and stable, and the backport tooling uses the
-Fixes: tag to decide which trees need it. Could you recheck the
-history and pick the right commit? That would be 466b0c00391b for the
-ordering problem in general, or 1c6dfe6fc6f7 if you want to scope it
-to the unified service_task path. Should the reset_timer half also
-reference 65e41e7e6838?
-
-[Severity: High]
-This is a pre-existing issue, but is the VF version of this remove-time
-race worse than the commit message suggests? The commit message says:
-
-  The VF driver has the same pattern, with hclgevf_state_uninit() still
-  using cancel_delayed_work_sync(); this patch does not change the VF
-  driver.
-
-In hns3vf/hclgevf_main.c, hdev->reset_timer does not seem to be stopped
-anywhere:
-
-hclgevf_state_uninit() {
-	set_bit(HCLGEVF_STATE_DOWN, &hdev->state);
-	set_bit(HCLGEVF_STATE_REMOVING, &hdev->state);
-
-	if (hdev->service_task.work.func)
-		cancel_delayed_work_sync(&hdev->service_task);
-
-	mutex_destroy(&hdev->mbx_resp.mbx_mutex);
-}
-
-In hclgevf_uninit_hdev(), the misc IRQ stays live until after the
-HCLGE_MBX_VF_UNINIT message has been sent:
-
-	hclgevf_state_uninit(hdev);
-	...
-	if (test_bit(HCLGEVF_STATE_IRQ_INITED, &hdev->state)) {
-		hclgevf_misc_irq_uninit(hdev);
-		hclgevf_uninit_msi(hdev);
-	}
-
-	hclge_comm_cmd_uninit(hdev->ae_dev, &hdev->hw.hw);
-	hclgevf_devlink_uninit(hdev);
-	hclgevf_pci_uninit(hdev);
-
-A HCLGEVF_VECTOR0_EVENT_RST interrupt in that window arms the timer
-without checking HCLGEVF_STATE_REMOVING:
-
-hclgevf_misc_irq_handle() {
-	...
-	case HCLGEVF_VECTOR0_EVENT_RST:
-		mod_timer(&hdev->reset_timer,
-			  jiffies + msecs_to_jiffies(HCLGEVF_RESET_DELAY));
-	...
-}
-
-The same applies if the timer was armed just before remove started.
-
-Later, hclgevf_pci_uninit() unmaps hw.hw.io_base and devres frees hdev.
-After that, the callback can still run:
-
-hclgevf_reset_timer() {
-	...
-	hclgevf_clear_event_cause(hdev, HCLGEVF_VECTOR0_EVENT_RST);
-	hclgevf_reset_task_schedule(hdev);
-}
-
-Could this write HCLGE_COMM_VECTOR0_CMDQ_SRC_REG through the unmapped
-io_base or through freed hdev memory? The timer_list is embedded in hdev,
-so it could also stay linked in the timer wheel after the free.
-
-Separately, hclgevf_reset_task_schedule() and hclgevf_mbx_task_schedule()
-have the same unlocked check followed by mod_delayed_work() that this patch
-fixes on the PF side:
-
-	if (!test_bit(HCLGEVF_STATE_REMOVING, &hdev->state) &&
-	    test_bit(HCLGEVF_STATE_SERVICE_INITED, &hdev->state) &&
-	    !test_and_set_bit(HCLGEVF_STATE_RST_SERVICE_SCHED,
-			      &hdev->state))
-		mod_delayed_work(hclgevf_wq, &hdev->service_task, 0);
-
-This means service_task could be re-queued after cancel_delayed_work_sync()
-has returned. It would then run with mbx_mutex destroyed or hdev freed.
-
-Would it make sense to use timer_shutdown_sync(&hdev->reset_timer) and
-disable_delayed_work_sync(&hdev->service_task) in hclgevf_state_uninit()
-too? If the VF driver stays out of this patch, could the commit message say
-that the VF never stops reset_timer at all, not only that it still uses
-cancel_delayed_work_sync()?
-
->  
->  static void hclge_reset_prepare_general(struct hnae3_ae_dev *ae_dev,
