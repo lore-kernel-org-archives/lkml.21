@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417198;
-	b=vozgecrg8WNAj+Iac8KVlo/LGl39vFdHG4j2mrDQ1I9WjAVwp25vE0FVbL2F3S+OCRQ8
-	 yHGAhp0zQLaYeKqF1OPMtiklr4zdgrXk/4SI1K9e+M7bainxA9pad68arOHCErTcLcz3I
-	 XTHM3F3TJ9VYhQ1drhnUjPUk28GPju4kGiGyT6LSY/M6zQcNq/O9lIK0Z8u1pno+dr6Kj
-	 TBarmaa2Ckh1k/t4u7i0N6iMqR33GosrfQxrrsQ7JHeErD5ZZjOLEDOITant+nd3iAnt2
-	 K5bNQ/k+THujaesPZiX2InvmMqlvrRxTsVucQiUtJnd9nIyW/tDEyCnD+3TWnuBT/LQ==
+	t=1797417200;
+	b=10fL9oqK1ue0zjDRfGDI7xrf5sO/EKJATWvIdp45H9MvVoBP5V9Z5sAPzlPHpAhl9jAM
+	 O8Ihlkn8QSxav/O/dXX45uZYaXFL0UotmXq9bMR98rRyn2GBT5y8LcR7hNo4l58Eswsuv
+	 DyCSArkbMt36VteX7OJZ8RewvtjdPSXx5iLZ1kMXpsm+ciDwSg/GGAbAYVZZzBh4nryVz
+	 pjiqJxoat60emGlPwGwFYrqiwwx55uMH8HxZqYd75U7s2hxvhXQFSutHoFxeMoMdNKDWP
+	 khdE++JytW5WbQlAEGnidp8stUrMNU1wFmGXk0MGw1jIzsPEewKljhKL4PXzARnf62g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417198;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=e5ilYkoBpYXpyiXlYnjnumkxUdSM5APMZ4Nm/niDaOI=;
-	b=gssDWwzdRHOoyCeyyS3TsTH2nrhc1P7lyNiMT1ovbZSZWh/4xMEQsRHIHaNH9SRFePgE
-	 3VqDrq+2I1wOnj5UI6+XwSnPfpXwp84Qc2Elh4j525r1kqksobpBoqBhdAAKdMB6L+8YW
-	 hmsbBhyMgt283L2tOzpylwe2l6Z3h0nQxLXqNhLLzKrw9s5JphyEFQy8QAKD2Tprka/g7
-	 vQx8uMyjq0Nio9Oa4g23B9eyxgTsmOdTBphkFvWTi06B04BXevSBFkhFR93RiWbjEhnKO
-	 yQtt7lGK5UUS/WLfq8S9hqimabiu1waBt/oTS7gHUt7ppJAfeDNM8eG5UJlAkU8eXSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Mw/s4YLw1boDAjfkfwUKwMttBoz7G4Jj9MTmvhYHsis=;
+	b=rmnCQdrGAIOMPijy0T9yRwpneF4KIDGcw4bGgTIAl993DPa2rpIJSVL0zG8wQoTHg2oc
+	 nB6wGcTB9liFtvOVk8G9EqhCpkyjFabLUil8bLQN8lRBmp1++Hb8ZkxC0mRgyZIfXLuTf
+	 HdD7OO/vDui85jLr4N7u08NAyu3EvFuSEF59EGUrdVSjJhrVC7uU003eloUTe/SlqbeAL
+	 5K7LW6G/dKBLV06/CNLSMZRotS/0EBG9XYC3Pu2gGzH20ewI9IGq4wBDdJpl0kLm64Tn8
+	 7KTbWTx1laQMG7EHEJmWq38/OCsAUGRVcjJh7gBp2IhD8jxqsaZr06V4wCCpIB+NnLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kiE8u7gf;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="K90q/s4V";
+	arc=none smtp.remote-ip=74.125.225.73
+Received: from mail-wr2-f9.google.com (mail-wr2-f9.google.com [74.125.225.73])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52234606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:33:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52234606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A8F606A6AD
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A8F606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kiE8u7gf
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 01E6B1A1ADD;
-	Wed, 16 Dec 2026 10:33:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CB78960887;
-	Wed, 16 Dec 2026 10:33:16 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EB0B1103C1EE3;
-	Wed, 16 Dec 2026 11:33:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797417196; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=e5ilYkoBpYXpyiXlYnjnumkxUdSM5APMZ4Nm/niDaOI=;
-	b=kiE8u7gfZ/ql8RzDhvBiPRplYhOyBme1MHmBZVi+9lQANvYhNy8MyELkeZDDDqnC80c/rH
-	NHcez/7GEcbiMxu1qODIC3zb4nNUbnx1Op/iwWrmIEAmqUa0ZjHEJGTv5EStmsQqFdOPaB
-	qrcWLr1dnAnMT0ey7UD/X9NWLFfnJ75dZK8WoDhjH41Yv08KzRZsfKRl72SxC8WcRYPsvN
-	9KxnTIWBQ2nlOqn1uv2rMWa2YE6eBTv7pylWpBx/aq/bcSxoHRPtRuCmwvzRDqGNA9GwXp
-	6wS/KEmIklKxiYSLmyc2WuHpgy3oa/JIgNRGvQ8CkAXStRGKz3vyV93EENgs/w==
-From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-Date: Wed, 16 Dec 2026 11:32:44 +0100
-Subject: [PATCH v3 4/4] clk: metanoia: add MT2824 CFG gate driver
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K90q/s4V
+Received: by mail-wr2-f9.google.com with SMTP id ffacd0b85a97d-4e359ab6325so371174f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:33:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797417199; x=1798021999; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Mw/s4YLw1boDAjfkfwUKwMttBoz7G4Jj9MTmvhYHsis=;
+        b=K90q/s4VvXO8y39zc2ZSkPgTJMHz/OPJMx/Rs4tzUT666uZyTNcYoAC1Ua8LToVv4t
+         vKeCf7FTx6uh3hh50Gij5k9E5T+H1upRStvS7k1oTjwuHptqmvCX6Gol4W4LkNEdywBp
+         OwpEPamz9PFupZLdnAOBRYgRaipphQo7lk2rHGwZ3cqgXNiSpqa2mBE8PlMya3h+cpLA
+         rylToY19J648msHOrA4G65kWGD/ti5Sk7DjLTVq+ue2mf3lV3YjtM4THGnLr1F1JX5pj
+         JcFr3nfynPy4KOSIU8d5vH5sTGeNI6qNVBJqcxPEyS80SBgrA25uh8c53S/vqST6wMwa
+         NO4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417199; x=1798021999;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Mw/s4YLw1boDAjfkfwUKwMttBoz7G4Jj9MTmvhYHsis=;
+        b=jhoGQDO80WrFdjWyVi4rQhtNkk1/kTEQw+S9P8OFCiV+MHl3k4i58NAqDHRhoILryC
+         U+RzQf2lkMOR+DyxL57ELXqvy1kDg/HTsLrIQC/wd8qazl7EV8BrVbavEsReEQodnAFu
+         tO8hDG8CrC04gzxofeiLnDbqcS06fSTc1jrNesuTlWwI7J/yyLG8AIKEgKyT7xOiksZl
+         wyxqVPkk+ZlfTImKf0V7VKJh3chgy3XDF5nYubqj/IICDcDTxW9I5i0gUOs1uUvtJLgW
+         LrUpKP+I8H+63kC4UM6VYv7tlU9vLjuL2nCN0R76JpI3opwgQPJS6wbtioCixNZV3erc
+         JcLQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWjYOIT3vJw0WN6gmV40jw0nm5hr1odV4rWgLRfqh0DdHPnhkB5JM88lVgmPtoRn4feol6AjsB1LBuNNA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBfoK2ezjj3PrlvhyxVi5k1S86avmR4+ffjvx5YI1jvIM/9QN/
+	PsCGlZFA0dKP6EUjXSOpf8LLXy+RpfHh9DOYtCYP58w0ERlPpF46VJTs
+X-Gm-Gg: AZFdTZdDZ7Ze0fHklYeHOQlm/IaSRva+7jbZ+pu4JnPCFN63ZhD/sU+8rgClLRTdW9N
+	U7YnfikzaMvwhRRbaZZyVLwssiKKl4ffNpvsa9gSXPTIuyrBKG4oFIh87Kwo4KegipzW6ro9zok
+	Te6hlXak2bMqLx+xQILxF80kqzhFuNKiv3fRPjQjNjmeNJ9YAZTodPyzhNB938a5wEduY7kgC0/
+	K0LtrK5zwhV8YcfJE6p6TvY1C7RTu+VZRTga3VV4LxGp5/7ggQ7SB4S8hXUGnjZG207PacMj+j/
+	ai14r6EDTdtE+wRTCxI5zf1XplFCHsVXE8J95K2FFNHc0/pVM5z7ccS2s543/T//YCYN7JRLkhm
+	TDxwV3S8BXIhaHeQYeO8TaAAY7l+IWPXnXsQLQd9Vf4SC4jwWUXTu3mOV04gN/isrMGNsCPJkq1
+	w50eeoWE2hZKAl93GOPC+I/3YqVridY82p1csOyDbSKFi0d3/ycJPjO92KaM/9QrE8WWEcavPLq
+	qzmra7khJDozRhFT9XXV0N6hLSMIu0sbJT5qLJGEqnsuYQZY0nq+IM+GqgUt9i3PswDQ2DEiDJp
+	kRjrccoH8bXUsUJJg/a4By1/p3Jsfw4NQlK5146DDCEwEL2l4Oh6/m48YUir4WETaQ==
+X-Received: by 2002:a05:6000:3101:b0:4ce:4963:cbe3 with SMTP id ffacd0b85a97d-4ea7ebdc9eamr3623430f8f.17.1797417198466;
+        Wed, 16 Dec 2026 02:33:18 -0800 (PST)
+Received: from serhat-ubuntu.home ([151.250.47.192])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c819sm5647678f8f.29.2026.12.16.02.33.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:33:17 -0800 (PST)
+From: Serhat Kumral <serhatkumral1@gmail.com>
+To: selvin.xavier@broadcom.com,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Serhat Kumral <serhatkumral1@gmail.com>
+Subject: [PATCH rdma-next v2] RDMA/ocrdma: Destroy the EQ when request_irq() fails
+Date: Wed, 16 Dec 2026 13:32:53 +0300
+Message-ID: <20261216103253.13501-1-serhatkumral1@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216093740.33240-1-serhatkumral1@gmail.com>
+References: <20261216093740.33240-1-serhatkumral1@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,212 +100,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-mt2824-clk-v3-4-676473df6f0c@bootlin.com>
-References: <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
-In-Reply-To: <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
 
-Add the CFG gate provider for the MT2824. The gates are part of the CFG
-system controller and are driven by the DEVPWDN0 register. The provider
-consumes the PLL pclk/2 and pclk/4 clocks, looked up by their DT clock
-names, and exposes the peripheral gates.
+In ocrdma_create_eqs(), if request_irq() fails for the i-th EQ, the
+function jumps to done without incrementing dev->eq_cnt. Because
+ocrdma_destroy_eqs() only cleans up EQs in the range 0 .. dev->eq_cnt - 1
+before freeing dev->eq_tbl, the i-th EQ's DMA memory and hardware EQ
+can be leaked.
 
-The gates are active-high disable, with one bit per gate
-in a single 32-bit register. Use the common gate clock helper
-devm_clk_hw_register_gate_parent_data() with a spinlock to protect
-the read-modify-write of the register.
+Call _ocrdma_destroy_eq() for the i-th EQ on the request_irq() error
+path before jumping to done. Use it instead of ocrdma_destroy_eq() to
+avoid free_irq() on an IRQ that was never requested.
 
-Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
+A custom Smatch checker reported this issue by tracking create/destroy
+pairs on error paths.
+
+Fixes: c88bd03ffccd ("RDMA/ocrdma: Fix to work with even a single MSI-X vector")
+Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>
 ---
- drivers/clk/metanoia/Kconfig           |  10 +++
- drivers/clk/metanoia/Makefile          |   1 +
- drivers/clk/metanoia/clk-mt2824-gate.c | 137 +++++++++++++++++++++++++++++++++
- 3 files changed, 148 insertions(+)
+v2:
+- Drop the EQ doorbell write
 
-diff --git a/drivers/clk/metanoia/Kconfig b/drivers/clk/metanoia/Kconfig
-index 9f94e5f92203..1669f34dd7c1 100644
---- a/drivers/clk/metanoia/Kconfig
-+++ b/drivers/clk/metanoia/Kconfig
-@@ -10,3 +10,13 @@ config CLK_MT2824_PLL
- 	  MT2824 SoC. It provides the platform clocks derived from the
- 	  external reference and reports their rates from the hardware
- 	  configuration programmed by the boot firmware.
-+
-+config CLK_MT2824_GATE
-+	tristate "Metanoia MT2824 CFG clock gates"
-+	depends on CLK_MT2824_PLL || COMPILE_TEST
-+	default ARCH_METANOIA
-+	help
-+	  This driver supports the peripheral clock gates in the CFG block of
-+	  the Metanoia MT2824 SoC. The gate provider consumes the PLL
-+	  dividers and exposes one clock per peripheral, including UART,
-+	  SPI, I2C, MSHC, and other peripheral clocks.
-diff --git a/drivers/clk/metanoia/Makefile b/drivers/clk/metanoia/Makefile
-index 40df5bc0d7ed..faae3648ad5b 100644
---- a/drivers/clk/metanoia/Makefile
-+++ b/drivers/clk/metanoia/Makefile
-@@ -1,2 +1,3 @@
- # SPDX-License-Identifier: GPL-2.0-only
- obj-$(CONFIG_CLK_MT2824_PLL)	+= clk-mt2824-pll.o
-+obj-$(CONFIG_CLK_MT2824_GATE)	+= clk-mt2824-gate.o
-diff --git a/drivers/clk/metanoia/clk-mt2824-gate.c b/drivers/clk/metanoia/clk-mt2824-gate.c
-new file mode 100644
-index 000000000000..b4ec7844a5a5
---- /dev/null
-+++ b/drivers/clk/metanoia/clk-mt2824-gate.c
-@@ -0,0 +1,137 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Metanoia MT2824 CFG clock gate driver
-+ *
-+ * Copyright (C) 2026 Metanoia Communications Inc.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/overflow.h>
-+#include <linux/platform_device.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+
-+#include <dt-bindings/clock/metanoia,mt2824-cfg-clk.h>
-+
-+struct mt2824_gate_priv {
-+	spinlock_t lock; /* protects the shared gate register */
-+};
-+
-+struct mt2824_gate_data {
-+	const char *name;
-+	const char *parent;
-+	unsigned long flags;
-+	u8 id;
-+	u8 bit;
-+};
-+
-+/* CFG registers */
-+#define MT2824_CFG_DEVPWDN0		0x404
-+
-+#define MT2824_GATE(_id, _name, _bit, _parent, _flags)	\
-+	{						\
-+		.id = (_id),				\
-+		.name = (_name),			\
-+		.bit = (_bit),				\
-+		.parent = (_parent),			\
-+		.flags = (_flags),			\
-+	}
-+
-+static const struct mt2824_gate_data mt2824_gates[] = {
-+	MT2824_GATE(MT2824_CLK_GPIO,  "gpio",  0,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_DMA,   "dma",   1,  "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_QSPI,  "qspi",  2,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI0,  "spi0",  3,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI1,  "spi1",  4,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI2,  "spi2",  5,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI3,  "spi3",  6,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI4,  "spi4",  7,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI5,  "spi5",  8,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI6,  "spi6",  9,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI7,  "spi7",  10, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_I2C0,  "i2c0",  11, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_I2C1,  "i2c1",  12, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_I2C2,  "i2c2",  13, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_UART0, "uart0", 14, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_UART1, "uart1", 15, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_UART2, "uart2", 16, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_UART3, "uart3", 17, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_LVDS0, "lvds0", 18, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_LVDS1, "lvds1", 19, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_IQB,   "iqb",   20, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_DPD0,  "dpd0",  21, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_DPD1,  "dpd1",  22, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_OTG,   "otg",   26, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_MSHC,  "mshc",  27, "pclk-div4", 0),
-+};
-+
-+static int mt2824_gate_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct clk_hw_onecell_data *data;
-+	struct mt2824_gate_priv *priv;
-+	void __iomem *base;
-+	unsigned int i;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	data = devm_kzalloc(dev, struct_size(data, hws, ARRAY_SIZE(mt2824_gates)),
-+			    GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->num = ARRAY_SIZE(mt2824_gates);
-+	spin_lock_init(&priv->lock);
-+
-+	for (i = 0; i < ARRAY_SIZE(mt2824_gates); i++) {
-+		const struct mt2824_gate_data *gate = &mt2824_gates[i];
-+		const struct clk_parent_data parent_data = {
-+			.fw_name = gate->parent,
-+		};
-+		struct clk_hw *hw;
-+
-+		hw = devm_clk_hw_register_gate_parent_data(dev, gate->name,
-+							   &parent_data,
-+							   gate->flags,
-+							   base + MT2824_CFG_DEVPWDN0,
-+							   gate->bit,
-+							   CLK_GATE_SET_TO_DISABLE,
-+							   &priv->lock);
-+		if (IS_ERR(hw))
-+			return dev_err_probe(dev, PTR_ERR(hw),
-+					     "failed to register gate %s\n",
-+					     gate->name);
-+
-+		data->hws[gate->id] = hw;
-+	}
-+
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, data);
-+}
-+
-+static const struct of_device_id mt2824_gate_of_match[] = {
-+	{ .compatible = "metanoia,mt2824-cfg" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, mt2824_gate_of_match);
-+
-+static struct platform_driver mt2824_gate_driver = {
-+	.probe = mt2824_gate_probe,
-+	.driver = {
-+		.name = "clk-mt2824-gate",
-+		.of_match_table = mt2824_gate_of_match,
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+module_platform_driver(mt2824_gate_driver);
-+
-+MODULE_DESCRIPTION("Metanoia MT2824 CFG clock gate driver");
-+MODULE_LICENSE("GPL");
+The checker code includes AI assistance.
 
+ drivers/infiniband/hw/ocrdma/ocrdma_hw.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/hw/ocrdma/ocrdma_hw.c b/drivers/infiniband/hw/ocrdma/ocrdma_hw.c
+index 35049d3497b1..e04e1e0d7e6e 100644
+--- a/drivers/infiniband/hw/ocrdma/ocrdma_hw.c
++++ b/drivers/infiniband/hw/ocrdma/ocrdma_hw.c
+@@ -3101,8 +3101,10 @@ static int ocrdma_create_eqs(struct ocrdma_dev *dev)
+ 		status = request_irq(irq, ocrdma_irq_handler, flags,
+ 				     dev->eq_tbl[i].irq_name,
+ 				     &dev->eq_tbl[i]);
+-		if (status)
++		if (status) {
++			_ocrdma_destroy_eq(dev, &dev->eq_tbl[i]);
+ 			goto done;
++		}
+ 		dev->eq_cnt += 1;
+ 	}
+ 	/* one eq is sufficient for data path to work */
 -- 
-2.56.1
+2.53.0
 
