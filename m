@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.143.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.251.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797454607;
-	b=O+xw16qFe8+dS4Y2fyXpEM96/ARjItMFJ0H731tQblEj52f+8awW6zgIogmYmeJWLnIC
-	 orDgBQ5IH2GqyGkSetxaeGeexgDoM5157qu9TUC3kRzAe5jOWtUHqHcl3xpwUGFlo6nnq
-	 P0wtX/Yo8hkHYxuio+qy21ibZff14jXCSeHHQh0dpUu+/PUVCKy/zWheMqCk2sI86lCiZ
-	 DO67ylhzwliiFz0m2XXsApBbOOTvXRMKx183ob5HX6Okn+Z5VdjWVv9LupHWWlxZcShoZ
-	 v6UDR2FRXPy54BM8ADWrXpmsr8DjCEYOpml7xB2+Eod8fzMIiezkK1Y/IcpuXoDJmEA==
+	b=NGoN8YDOoE0OgOowxCsjG01KkF7JYzoqk92d+YgEmb4TdyxiAkkmVEhWibQO+W8kWM4L
+	 VZF3wMgQQzl2BjRCMicg+d+RmXWhV4Gul8x3zhtFP3HXehLTh3iIYFysQZiVesmtxnAlK
+	 gA0lymc/8MVevH1Gg+eUncU7xFAAEjIzKcs5RRi6bm+v+0etVw2W6mPfD3ZzckmcElSR7
+	 xLKRfM40reQRu9C1YpOb1agzwlkI7eF56OjSvwbSiC0mfaOWo94mJDNza3mK6/tWj15Fn
+	 Agh4WsnslZua1o2WUY2l70xZC9mDmlnIeL98qblRHULSawaKwYBHloA2N79BfiX+JfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797454607;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-HPE-SCL:X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=WyqIfmrlGEt4idJKeqXh/I9la0saeGJaTXxoVDYFqj4=;
-	b=QJ8+UcSKbZIliZBWgbTLUt9HdK0F7PpHhGlT8ZfOAt1ixNJD7UB82G6CxzA3DXNr2bVl
-	 ZqT0dPxB9Zhl2YPBSzB+wPySrSMhvZDNdkZr94dnAqTwjoE9RsVRQ+T2kO3YmcaCTU4x5
-	 BQgbOzaPTie1C8x3clX+hMXQuX31vsnRK9ULPh3c+2RxBMIQkhxFNWlAivLZJjxtQhhD3
-	 fUzFL3GpTDkmhDTA69wcDw+m6RV4fHvObzcOoFw9rTVoGbou6hvWCbTrZ7059nJ9L0Zvw
-	 /cFOy7d2VW7rVA1OUs7fJELNHfL5vZcUhWU+JjymJjWhxcjHzCRjdZBlHwEoOvwqiyA==
+	h=DMARC-Filter:Content-Type:DKIM-Signature:Date:Message-Id:Subject:Cc:
+	 From:To:Mime-Version:Content-Transfer-Encoding:References:
+	 In-Reply-To;
+	bh=hEbfDg1+Pf4mcc6xt2EgAy75aICGQb+hML36Pc8C1GU=;
+	b=XqhQv2n62giHVhr5DGzc5w0ogDuU8bxRwU1KVR26gJ8RcFZFJgUTPfzId0v2GTcn9zA+
+	 e+QgB2t+qO4GwdWiED0tS2PC6RQ8XLabsEefaXS66kimsjdi6krf7NFgVePQJhtKaJueE
+	 QzXZW5whurtIMozTCJLvLA032wmK/9ao+sBNSx3m5KS7iJsZ3OMMfQp4qAdGwRG/5oCeu
+	 en5xHhNofIh2dLN6p3mQOs18RNKeOM+QeGt1N7HY0XSB6F7g9Jb/+FNCj07kAI1Ezg2Lm
+	 kFVAoFYMO//LscJhb+9CRw2YUz0HkmKkiIRoMm3bZye/x2DsRT1Wo8/BXbxOY2e2VLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hpe.com;
-	spf=pass smtp.mailfrom=hpe.com;
-	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=BmV0mtVp;
-	arc=none smtp.remote-ip=148.163.143.35
-Received: from mx0b-002e3701.pphosted.com (mx0b-002e3701.pphosted.com [148.163.143.35])
+	dmarc=pass header.from=fhannenheim.net;
+	spf=pass smtp.mailfrom=fhannenheim.net;
+	dkim=pass header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=7A36DvH8;
+	arc=none smtp.remote-ip=188.245.251.181
+Received: from mail.fhannenheim.net (mail.fhannenheim.net [188.245.251.181])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D6560A2633;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F6760A2637;
 	Wed, 16 Dec 2026 20:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90D6560A2633
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hpe.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hpe.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F6760A2637
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fhannenheim.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fhannenheim.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=BmV0mtVp
-Received: from pps.filterd (m0150245.ppops.net [127.0.0.1])
-	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGKp2V71157513;
-	Wed, 16 Dec 2026 20:55:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hpe.com; h=
-	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pps0720; bh=WyqIfmrlGEt4i
-	dJKeqXh/I9la0saeGJaTXxoVDYFqj4=; b=BmV0mtVp/RHkydYoc6nt2qU8Vg1WB
-	Cp93w5zEcdRQAJqZ53kGTHBF6JcIIFMEL+5WinnrfoF09a97vEgxRUd1Wr9trRM9
-	dXIwkAYLXpOQ0wKhWm1NSakcZQos4NjTVB4glYLiJS5ICLTYO6e3sQXLqpSYB6y7
-	E8j1pqPnjBPdeiA2o4FMpU1QH8wrGsUeVoZH1r6odfqx7UmiynefBqTK0BJST4xt
-	POyT+J6lPjKUz2mRb2DCycWPO8b1WLEgf2OFP1XmtfHa/D6xUkDlV3VtY0ETbMxs
-	JvNl+uy3u5z1teZ3MemBZaGP+Uyz3m3bHNzyjHeNQ2fVedrLASnZ4OoPg==
-Received: from p1lg14878.it.hpe.com (p1lg14878.it.hpe.com [16.230.97.204])
-	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jm21tg1jm-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 20:55:45 +0000 (GMT)
-Received: from p1lg14886.dc01.its.hpecorp.net (unknown [10.119.18.237])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by p1lg14878.it.hpe.com (Postfix) with ESMTPS id 3071A131B6;
-	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
-Received: from owl.eag.rdlabs.hpecorp.net (unknown [16.231.227.39])
-	by p1lg14886.dc01.its.hpecorp.net (Postfix) with ESMTP id C4A5F80A815;
-	Wed, 16 Dec 2026 20:55:44 +0000 (UTC)
-Received: by owl.eag.rdlabs.hpecorp.net (Postfix, from userid 200934)
-	id 3082727C067; Wed, 16 Dec 2026 14:55:42 -0600 (CST)
-From: Steve Wahl <steve.wahl@hpe.com>
-To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
-        Justin Ernst <justin.ernst@hpe.com>, Kyle Meyer <kyle.meyer@hpe.com>,
-        Dimitri Sivanich <dimitri.sivanich@hpe.com>,
-        Russ Anderson <russ.anderson@hpe.com>,
-        Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-        Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-        "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
-        Hans de Goede <hansg@kernel.org>,
-        =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Radu Rendec <radu@rendec.net>, Sohil Mehta <sohil.mehta@intel.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>,
-        "Ahmed S. Darwish" <darwi@linutronix.de>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-        platform-driver-x86@vger.kernel.org
-Subject: [PATCH 13/21] x86/platform/uv: Remove unused hub topology helpers
-Date: Wed, 16 Dec 2026 14:55:33 -0600
-Message-ID: <20261216205541.11290-14-steve.wahl@hpe.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216205541.11290-1-steve.wahl@hpe.com>
-References: <20261216205541.11290-1-steve.wahl@hpe.com>
+	dkim=pass (1024-bit key, unprotected) header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=7A36DvH8
+Content-Type: text/plain; charset=UTF-8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fhannenheim.net;
+	s=mail; t=1797454595;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hEbfDg1+Pf4mcc6xt2EgAy75aICGQb+hML36Pc8C1GU=;
+	b=7A36DvH8vX8e1jOx90Ib2GTuKRBiUl0s/I9SaGNa3BpvcDwPyff4+aMrPwBJ5blh0uuXxZ
+	60f7jDzIIdnXYL9HK18pa926riNRoFaYSH/bOSSDvC+R56zGAMesci5/Rk54i+ogWZDTAn
+	OMuyRdImRiDhonbEcQ1+2iB5s+wzQ+U=
+Date: Wed, 16 Dec 2026 21:56:31 +0100
+Message-Id: <DNMGH3VBXIDI.1M6HEPJQQQN00@fhannenheim.net>
+Subject: Re: [PATCH RESEND v6 2/3] arm64: dts: qcom: Add
+ sm8250-oneplus-common.dtsi
+Cc: <andersson@kernel.org>, <casey.connolly@linaro.org>,
+ <conor+dt@kernel.org>, <devicetree@vger.kernel.org>, <drgitx@gmail.com>,
+ <jf.bobier@gmail.com>, <konradybcio@kernel.org>, <krzk+dt@kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <phone-devel@vger.kernel.org>, <robh@kernel.org>
+From: "Frieder Hannenheim" <mail@fhannenheim.net>
+To: "Jianfeng Liu" <liujianfeng1994@gmail.com>, <git@fhannenheim.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,169 +63,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXxPxdHzEhItDS
- jHsEWGecvbeCTl6vL92vFaN86+gXu9BFKcdieuuJz/iporcEyewPPH56yN6Wn88ORT5ZsJvopGM
- U1M2SBxpjdX+nkDeHbML7oxo2dXhv4rFiu133jlX/voGnMfox8KvcxJ62Nsdbth4nPKBpG4oR4s
- /Lx+ybkXwkH42wQ13UJ1vj2fyP+6nDBUbxHO2mbE21E9wuzHcwT+UtAP5KQh0UGeRDBce/aZhtX
- 0PlJrHY3IHUEOTCus/0q2ZsCCdPNX0gOPZVT2GIfE+fF5IY3ao2KjMnWlSJ7ic0z3J9qinoRUHi
- cSwcM1diVHs63r74g+hdqA7EmWF+jukPTv6M8Iq+kuS9wMgCzbF+wLsS180N+GQ9ZGQVO/P0XoJ
- XkBOIUtg9cbli8q8iau65xuALT7hU9Xqp/PgdpL90B27WAVDNybrQMFna2XLc4fkDDSqbgBgHh2
- BYbQ7QNpejC43gCjjxg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX2C2MaEVS7zUJ
- Ut02+BZgWARdFIhn+HjwPV0/Crr4khBRrcVImH2Q8DTi2/U202ZFVqDn9P6+LNoGHQ81U7NjBVq
- 2s2IhIVl1cO9D6p1pxSg+FP7DXjEX1o=
-X-Proofpoint-ORIG-GUID: WXtt-ZhRan1loupBIwzXGtDGsimcWYxu
-X-Proofpoint-GUID: WXtt-ZhRan1loupBIwzXGtDGsimcWYxu
-X-Authority-Analysis: v=2.4 cv=es9KXYpX c=1 sm=1 tr=0 ts=6b22fad1 cx=c_pps
- a=UObrlqRbTUrrdMEdGJ+KZA==:117 a=UObrlqRbTUrrdMEdGJ+KZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=6XKncaru_qjgLvANlS_8:22 a=MvuuwTCpAAAA:8 a=hHHiVOAG1ta4uApURi4A:9
-X-HPE-SCL: -1
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1015
- phishscore=0 impostorscore=0 malwarescore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160083
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+References: <20261207-kebab_dts-v6-2-94aecc0b5bc5@fhannenheim.net>
+ <20261216140829.3579858-1-liujianfeng1994@gmail.com>
+In-Reply-To: <20261216140829.3579858-1-liujianfeng1994@gmail.com>
 
-More <asm/uv/uv_hub.h> surface that lost its users along with the SGI XP
-and GRU drivers:
+On Wed Dec 16, 2026 at 3:08 PM CET, Jianfeng Liu wrote:
+> Hi Frieder,
+>
+>> +			clocks =3D <&dispcc DISP_CC_MDSS_AHB_CLK>,
+>
+> I hit an intermittent boot hang on a OnePlus 8T (kebab) running
+> Armbian's 7.3.8 kernel. The image combines this framebuffer node
+> with native MSM DSI support. Armbian carries a port of Caleb
+> Connolly's out-of-tree Samsung AMB655X panel driver from the
+> June 2024 OnePlus 8T series on dri-devel [1].
+>
+> The hung-task stacks suggest a deadlock. While preparing a display
+> clock, simpledrm held the clock prepare mutex and waited in runtime
+> resume via clk_pm_runtime_get(). At the same time, the MDSS runtime
+> suspend worker was waiting for that mutex in clk_unprepare(). On
+> some successful boots, msm registered first and simpledrm registered
+> later, leaving both DRM cards present after boot.
+>
+> I rebuilt and flashed an image with the clocks and MDSS_GDSC
+> power-domains properties removed from /chosen/framebuffer-0. The
+> image booted with the native display driver enabled and exposed one
+> DRM card.
+>
+> The framebuffer's clock list includes the DSI pixel and byte
+> clocks. Those references let simpledrm prepare clocks in the same
+> display pipeline that msm is trying to runtime-suspend. Could we
+> omit the framebuffer's clocks property in this series if scanout
+> survives unused-clock cleanup with only the firmware framebuffer?
+> If that setup needs the clocks, could the follow-up that enables
+> the native DSI panel also drop the framebuffer clock references?
+>
+> The upstream Elish and Samsung SM8250 device trees omit clocks and
+> power-domains from their simple-framebuffer nodes [2][3]. The Sony
+> Xperia Edo device tree carries the same clock list and documents why
+> it needs it to survive unused-clock cleanup without a panel driver
+> [4].
+>
 
- - uv_numa_blade_id() - the blade the current cpu is on.  Callers that
-   still need this ask for a specific cpu with uv_cpu_to_blade_id().
- - uv_node_to_pnode() - the PNODE behind a Linux node number.
- - uv_blade_to_memory_nid() - the node id of a blade's local memory, and
-   with it uv_hub_info->memory_nid, which was only ever set so that this
-   could report it.
- - UV_APIC_PNODE_SHIFT - a hardcoded APICID pnode shift.  The real shift
-   comes from CPUID and lives in uv_hub_info->apic_pnode_shift.
- - UV_MAX_NUMALINK_BLADES, UV_MAX_SSI_BLADES and UV_MAX_NASID_VALUE -
-   fabric sizing limits nothing checks against.  uv_num_possible_blades()
-   reports the actual count.
+Hi Jianfeng,
 
-No functional change intended.
+thanks for looking into this. The framebuffer clocks where something I did =
+not
+work on myself and I've also been having issues with it. I will drop the cl=
+ocks
+and power-domains as it seems to work correctly without them.
 
-Signed-off-by: Steve Wahl <steve.wahl@hpe.com>
----
- arch/x86/include/asm/uv/uv_hub.h   | 43 ------------------------------
- arch/x86/kernel/apic/x2apic_uv_x.c |  4 ---
- 2 files changed, 47 deletions(-)
+> The cover letter mentions follow-up series for additional hardware.
+> Are there plans to pick up Caleb's AMB655X panel series again and
+> enable the Adreno 650 GPU on kebab? Armbian also carries the board
+> DT changes to enable the GPU.
 
-diff --git a/arch/x86/include/asm/uv/uv_hub.h b/arch/x86/include/asm/uv/uv_hub.h
-index 422e6ad01ffb..181e560744e5 100644
---- a/arch/x86/include/asm/uv/uv_hub.h
-+++ b/arch/x86/include/asm/uv/uv_hub.h
-@@ -107,29 +107,6 @@
-  *	      processor APICID register.
-  */
- 
--/*
-- * Maximum number of bricks in all partitions and in all coherency domains.
-- * This is the total number of bricks accessible in the numalink fabric. It
-- * includes all C & M bricks. Routers are NOT included.
-- *
-- * This value is also the value of the maximum number of non-router NASIDs
-- * in the numalink fabric.
-- *
-- * NOTE: a brick may contain 1 or 2 OS nodes. Don't get these confused.
-- */
--#define UV_MAX_NUMALINK_BLADES	16384
--
--/*
-- * Maximum number of C/Mbricks within a software SSI (hardware may support
-- * more).
-- */
--#define UV_MAX_SSI_BLADES	256
--
--/*
-- * The largest possible NASID of a C or M brick (+ 2)
-- */
--#define UV_MAX_NASID_VALUE	(UV_MAX_NUMALINK_BLADES * 2)
--
- /* GAM (globally addressed memory) range table */
- struct uv_gam_range_s {
- 	u32	limit;		/* PA bits 56:26 (GAM_RANGE_SHFT) */
-@@ -173,7 +150,6 @@ struct uv_hub_info_s {
- 	unsigned short		coherency_domain_number;
- 	unsigned short		numa_blade_id;
- 	unsigned short		nr_possible_cpus;
--	short			memory_nid;
- 	unsigned short		*node_to_socket;
- };
- 
-@@ -335,7 +311,6 @@ union uvh_apicid {
- 	(((unsigned long)(p)) << UV_GLOBAL_MMR64_PNODE_SHIFT)
- 
- #define UVH_APICID		0x002D0E00L
--#define UV_APIC_PNODE_SHIFT	6
- 
- /* Loop through all installed blades */
- #define for_each_possible_blade(bid)		\
-@@ -527,12 +502,6 @@ static inline int uv_blade_to_node(int blade)
- 	return uv_socket_to_node(blade);
- }
- 
--/* Blade number of current cpu. Numbered 0 .. <#blades -1> */
--static inline int uv_numa_blade_id(void)
--{
--	return uv_hub_info->numa_blade_id;
--}
--
- /*
-  * Convert linux node number to the UV blade number.
-  * .. Currently for UV2 thru UV4 the node and the blade are identical.
-@@ -559,12 +528,6 @@ static inline int uv_blade_to_pnode(int bid)
- 	return s2p ? s2p[bid] : bid;
- }
- 
--/* Nid of memory node on blade. -1 if no blade-local memory */
--static inline int uv_blade_to_memory_nid(int bid)
--{
--	return uv_hub_info_list(uv_blade_to_node(bid))->memory_nid;
--}
--
- /* Determine the number of possible cpus on a blade */
- static inline int uv_blade_nr_possible_cpus(int bid)
- {
-@@ -577,12 +540,6 @@ static inline int uv_cpu_to_pnode(int cpu)
- 	return uv_cpu_hub_info(cpu)->pnode;
- }
- 
--/* Convert a linux node number to the PNODE of the blade */
--static inline int uv_node_to_pnode(int nid)
--{
--	return uv_hub_info_list(nid)->pnode;
--}
--
- /* Maximum possible number of blades */
- extern short uv_possible_blades;
- static inline int uv_num_possible_blades(void)
-diff --git a/arch/x86/kernel/apic/x2apic_uv_x.c b/arch/x86/kernel/apic/x2apic_uv_x.c
-index 2d7a05683ef7..46a841471ba0 100644
---- a/arch/x86/kernel/apic/x2apic_uv_x.c
-+++ b/arch/x86/kernel/apic/x2apic_uv_x.c
-@@ -1672,7 +1672,6 @@ static void __init uv_system_init_hub(void)
- 			new_hub->pnode = 0xffff;
- 
- 		new_hub->numa_blade_id = bid;
--		new_hub->memory_nid = NUMA_NO_NODE;
- 		new_hub->nr_possible_cpus = 0;
- 	}
- 
-@@ -1706,9 +1705,6 @@ static void __init uv_system_init_hub(void)
- 
- 		uv_cpu_info_per(cpu)->p_uv_hub_info = uv_hub_info_list_blade[bid];
- 		uv_cpu_info_per(cpu)->blade_cpu_id = uv_cpu_hub_info(cpu)->nr_possible_cpus++;
--		if (uv_cpu_hub_info(cpu)->memory_nid == NUMA_NO_NODE)
--			uv_cpu_hub_info(cpu)->memory_nid = cpu_to_node(cpu);
--
- 		if (uv_cpu_hub_info(cpu)->pnode == 0xffff)
- 			uv_cpu_hub_info(cpu)->pnode = pnode;
- 	}
--- 
-2.43.0
+Casey's initial driver had a problem with the PPS I think and couldn't rese=
+t the
+panel. I figured it out and have a working panel driver here [1]. That repo=
+ is
+also where you find the rest of my hardware enablement for kebab.
+
+- Frieder
+
+[1]: https://gitlab.nura.eco/soc/qualcomm-sm8250/linux/-/commit/672d84fb176=
+00e0e8f77769275cb9801e6e70237
+
+>
+> Thanks,
+> Jianfeng
+>
+> [1] https://marc.info/?l=3Ddri-devel&m=3D171977260119406&w=3D2
+> [2] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
+sm8250-xiaomi-elish-common.dtsi#L43-L50
+> [3] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
+sm8250-samsung-common.dtsi#L15-L22
+> [4] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
+sm8250-sony-xperia-edo.dtsi#L39-L52
+
 
