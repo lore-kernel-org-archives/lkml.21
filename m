@@ -1,86 +1,150 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397922;
-	b=vflATg7RuDu9PVGnVGa0gAVPUT/6BPGhiX+UPbWdWTH/cgSPufTLaKg4h56BWWYQv15Y
-	 ap8GIE4RCElzyD4JGUehGr3ofc8q4qdByqmqZius8i4UBKDAaqOABRzdryeeW71bBPffD
-	 IJ9t5/AoREjGySrqgZpenjihGeGFTbeanx/nGNCnSorrgS7wEJGKcawkYOJzo/crW8BYQ
-	 QzAGW8q0kswKmsCbhfIyk3/i7VdUfbKYA7h5BROLVKvI4rC7EkfPRPcMbD+uYJPkurh52
-	 pjATOghw4BSf70ZBgs5bkHoinXkkFpr6yfvrgya19bK67tjrw7O7vhYcw7NUYlDoHNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397922;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4llZbnPzBv7oS26Fm/4vglxAicEkFl+hoBG6M/Q73AE=;
-	b=rvO6kB2Rt6nXLGREj481/S8DwyzuEZn/wZJq2qMDf90TtyG6kTahqkJYld2U3n/pKU7b
-	 BwmAV6Wfoj+RGjSQzRuHcLozBeY8FVD9fWf3FQIWtwo+2aMMX+SI2f2oP2cdO2t/TAHC2
-	 bxOR5wGw5oA9i+VqKNUKU10RU+mEa6F9u/ljF5kryX7/PkMhCVru50YvtGeDaymeG4/MM
-	 cTH+GyNLX9YyfXreK1gZ91Wd5DoqInnnckTk3z5YMq7GnrHdI60tWxyI6QwjqAcX9WaP1
-	 Z/B2PnM/jszT51awspSRx6h9D824hSHU9skx4Z9PqjDBnGS6ygPBr+ply36HjYUrFZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=s0mHXTNf;
-	arc=none smtp.remote-ip=43.163.128.47
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797397961;
+	b=DoLXht4655yqL1XSAmZNlJbI2WQpFuxTRdmOO+j/2jHCih10aNm5pVVdhrPpUeVbla4Z
+	 XaJdFoLqzgfZw0tz+cf7xwOYZnrhylBp1DrlDk9aPofekAkiuT94lN/Y/XKjPVh1hvaEw
+	 4LsHaddbsK/2rYy1yXyr/ZbdLTom+QhLYfdENGjmf3LCqMwKD0lW9t5fSHralsoGkL2r/
+	 JHXkA0JZD+M2hVcpmfefqN8xRRfOaB6/2/PshwNJRItrKjjqkJ9TPxhdupQgEWVMxbPxL
+	 IZx1KoCme9DMjOtcwGosk8m90ZqfPVCQXZWZgNfsCnQZgzwxNKvhB9VIuMbAmfsEflA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397961;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=r/M0KtEzBvSjHTuL7Owm3EOPnMfCfUynoV27nBKtrOA=;
+	b=tZXniIIlWPXjTlV6tP1WthcG1mu8NjSC/LIvDMzmg2JyyurvQPrag8eqZpIknzahGO7r
+	 WEF7ArmXWCHcxlvexEJNrcI9036zgkDLecX0d32wMEGeS9CGq/FRYM/0TxcchkIM51RWK
+	 Ip0/tjbfOZWswoY7E4SzmcPVq+1BLYdEdI5pvHKusqbfV+BTUEJxCTGhaJUdPqNBwcqcP
+	 DaXtbPcFH9EEx6ppQ2zPfOscHmynnGw0JIlDRKbnB7+97OhBQEoBsg7ld0wKZJGK+qavR
+	 WqnWABPmATcNMdB3Ec7zrtXtuS6rNzVTo9plmoRjeyz6jVrRczc+ap9UMX0qQS+Prig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sfjlTWBH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.52
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012052.outbound.protection.outlook.com [52.101.53.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5571606A322;
-	Wed, 16 Dec 2026 05:12:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5571606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD957606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD957606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=s0mHXTNf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797397912;
-	bh=4llZbnPzBv7oS26Fm/4vglxAicEkFl+hoBG6M/Q73AE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s0mHXTNfex0rjZb0aWjDtI+9qintDyADfm5D7iB+8VsHsMSF7o718Ct7Omc9jtzzp
-	 81ik5PxNYA8pYBVXAozkMBppiLlWhokWWXF6sQSRScQpbFFU78qstBDTm26KFhSZL4
-	 oVm5QVjJKvMMf0P4J67aw1LWLoewXD/M3OHKMPAg=
-Received: from plucky.tail0b73e1.ts.net ([64.186.242.134])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 2C8010A2; Wed, 16 Dec 2026 13:11:08 +0800
-X-QQ-mid: xmsmtpt1797397905tcwp3ozkc
-Message-ID: <tencent_F0074C096498A9226760DCB9C145B902D407@qq.com>
-X-QQ-XMAILINFO: N3XY51QNRmxm+UOQAQuTjgfJQVf/OTWQ6yjJOfUziTQ2eCtSjubs23+vR9KGNa
-	 yEGdEb1gSTL0Ok+VY2pGm8ZOJub+12yomEnObkuss0CmsNktHTKFP+Tc8hcknxuXtZJ8wNoanYm1
-	 jn6Nh5oH2noBrOgEEJljwEPxeqZUIAWamDCIG3aPXp0fyrZ6gKQlMi/pkf8l5f7LXrm1DHRPkShz
-	 vysmXXUxgv+ai323xk2aLCbvpjEYQbzpFIA9oVT4RdBPAqt1erb35e3Jwr4qveAxiQpY21SpdnIa
-	 Z3u5EiguHCi4GsVzh8tQsqHBzWwyR7GRV8PyRSwh720RGz92cwKNLFawzEFM7sn3ObmEz7LjrL5a
-	 RT4m8zE5ZoQ2TAi5qWh6JICZ71XetrcgO2FBQyxSz+ZWApVmlVgQ/cCwlna2PbrLQ/hq8pxyRogJ
-	 SPu+i5jCSBj+XgaeVYd94P5Vh/xA25ZsDKUYoXBDq3j/6lQqPUc/y4DsscW5HZSOi+Xh8W3r5/0j
-	 5PvlkLcuAQFa162GNtAs2PDZm/5UQg+vJA5wdfGczaP9lODqi9avfKFGsp3msCxC3dq4qvSwWJEb
-	 qPP8q2CtGT/cFtsFc5Jc9/i8nw8qV4sVB7Xs4X7wZYBThvoC+TXqawAkZTYPQjncG2GO4q7edDf9
-	 XUKEUk6XtlDmkCMT/RgdtDXTMHWqqlF3tRzfn/abY5GfdK1XNjCbfb3W8PqmdeTQTb1KHbhBnamm
-	 uFbZLPv539Lu2gYrYeZ45/8SgiaQ8k6GmonGwY79bl9CwruMdp59PUls++3N6XQkLO3LuuXb9SBl
-	 5+kSJKw1H2QHEpgQwI7ZRwcyVIow5gS9G00rm1uaTmbJBjtmFJf7SlOaB8QPCOI6EXnRAU4deZ6b
-	 zmgbyMRpNDzDdd4zghfM48DQ1hjBR5nmKX76hKR3kHmxxeMXFnsg6q9itKeaxFQH22HH08M98Zus
-	 tYA3Gsy6JN+MI+Fl/rJG0tKpzA9aYHZ58SgItzY65is4OMJv8O95P/nfzwl81+DYJqWETs8lNosh
-	 3KEQ8EQdOTPiTNoArVFwUOklDxfkT60AVp3QZb905s2gauG+tBg+v2Sd0OIvh6fdKkS93ItKVpaT
-	 6zDupG/VJ9OkJY/yM/sbfIjYpQZoaxDsaDvQAqfdWYD6yhN0JN3whcqESGwjC7SpM7B4P3lJhRpz
-	 UqDoU=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Zhenchen Wang <zhenchenwang@foxmail.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	andrew+netdev@lunn.ch,
-	horms@kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhenchen Wang <zhenchenwang@foxmail.com>
-Subject: [PATCH net-next 5/5] selftests: net: test skb scrubbing across network namespaces
-Date: Tue, 15 Dec 2026 21:11:07 -0800
-X-OQ-MSGID: <20261216051107.1248419-6-zhenchenwang@foxmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
-References: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sfjlTWBH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uD5boRGUjqq6fIKSe/VHDPlpQHEW/0r7+WYEffI/PWvjuvTBZ7CMdDPPo5YdZO0y9dOFexAXcChxN6mMHlv5/a/DLACZx315L+dpma+46ZWmuYVfzEunBrrJLSkq3lGBHCKQHW2ExXfxelKSSE7fyTILPi5TycpOG1HaLUTbJMqIQ6l6iEFEQnvZ8bs5181vaJP/hywlT0+59x/Zky3S1+M84xTATZc6VI27a8gNkmPD1GzFKfeGX45eIgYvajgkxjErNlaT5oxo0K1G6RbV6X3S1gTv5bexYZZV3/nOaHge8h4kCEFjxi/naA1fiTTPwPEQdKeCvdxGsD3CRvvlEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=r/M0KtEzBvSjHTuL7Owm3EOPnMfCfUynoV27nBKtrOA=;
+ b=QkiUWy+VoSNhA8l8QR6bAs5qUrf5BCTsw8prqe+6o6Z5LCPo+3EHbuIp2Qk3EX+shVMyvn4eQrYPYZ95mMHXA+xoirY6mD34xB9CIbR3/F3XrziXsev57Pk4W6U4+if2okFcVnCrTEZ6QJi8xvkASh7l05TZIuXVGpvJ6GsT7CP5HyTwl/XR2MN+Ywm2OzmalNrrALCfZzUOH3AUW5qKO24yemBtWIxnjdkek5IaDOSF6ZlrpNIReO1SaEk/PxxRWC69Dodvcnhpd8hr5Tgacc/+QbvGcGqLFq8j8P6hqWpZ2R1ogT4ggdGxKXOecFinDs83MsBvljLVm9Lw4CUh5A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=r/M0KtEzBvSjHTuL7Owm3EOPnMfCfUynoV27nBKtrOA=;
+ b=sfjlTWBH6AXX3EHEBRePlVEasqlwqoHB7iRXYlGY+4uqlS3H/G3PJ52j9eq+y6QC0FvLp/O9q07dgaMw221CJ0I8sPiXVOwnRA+PO4PHyJr8O5u0N4IQu93niSlmxRw8ULJoxcCC0VwCwUfvlyeE9cpI8lsUKowP+xUrqM2K+uY=
+Received: from DS4PR12MB464383.namprd12.prod.outlook.com (2603:10b6:8:506::11)
+ by DS5PPF8002542C7.namprd12.prod.outlook.com (2603:10b6:f:fc00::657) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 05:12:35 +0000
+Received: from DS4PR12MB464383.namprd12.prod.outlook.com
+ ([fe80::a014:862e:20e1:de57]) by DS4PR12MB464383.namprd12.prod.outlook.com
+ ([fe80::a014:862e:20e1:de57%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 05:12:35 +0000
+From: "Agarwal, Nikhil" <nikhil.agarwal@amd.com>
+To: "Gangurde, Abhijit" <abhijit.gangurde@amd.com>, "Gupta, Nipun"
+	<Nipun.Gupta@amd.com>, "gregkh@linuxfoundation.org"
+	<gregkh@linuxfoundation.org>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Simek,
+ Michal" <michal.simek@amd.com>, "Datta, Shubhrajyoti"
+	<shubhrajyoti.datta@amd.com>, "git (AMD-Xilinx)" <git@amd.com>, "Gangurde,
+ Abhijit" <abhijit.gangurde@amd.com>, Prasanna Kumar T S M
+	<ptsm@linux.microsoft.com>
+Subject: RE: [RESEND 1/1] cdx: fix use-after-free in cdx_mcdi_process_cmd
+ after timeout
+Thread-Topic: [RESEND 1/1] cdx: fix use-after-free in cdx_mcdi_process_cmd
+ after timeout
+Thread-Index: AQHdflMUrXsrDst/RUyhfsI0p78yjLdfOunQ
+Date: Wed, 16 Dec 2026 05:12:35 +0000
+Message-ID:
+ <DS4PR12MB4643836BCEB19CC0253D4A310B9D5E2@DS4PR12MB464383.namprd12.prod.outlook.com>
+References: <20261127093720.266736-1-abhijit.gangurde@amd.com>
+In-Reply-To: <20261127093720.266736-1-abhijit.gangurde@amd.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_ActionId=d14674d7-d353-475e-8a56-5aaf239c3dee;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_ContentBits=0;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Enabled=true;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Method=Privileged;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Name=Non-Business
+ v26;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_SetDate=2026-12-16T05:11:26Z;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Tag=10,
+ 0, 1, 1;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS4PR12MB464383:EE_|DS5PPF8002542C7:EE_
+x-ms-office365-filtering-correlation-id: 5dfd2034-9008-4b7c-319f-08df5b333227
+x-ld-processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|38070700021|22082099003|18002099003|10067099003|261026121527099003|56012099006|11063799006|3023799007;
+x-microsoft-antispam-message-info:
+ VNoG4FD006cRcBApAyDR1qcqMhmCs+Zte0TRirR25YHRq4jNW2bTM9R4jsP1kO+vvdLyPdVQxK0qF0BLQrlpNpB5CED87T5UyjHUbv6mf9E4dWlgffO2uls+G32a/bIPbUH9wi3Gzvq6S8HZNqBBWl8kipPWNHMkQfJ4Hgb1dVfwaOWeBMLbiWutFPDlaHh4oW4nG4+tQAAhM69+aRQdUFMYNe3yxkklyDwIAf8veDRNVagTZRFgQeN9TuqlOIWpRW/Et6pMCUFrk9sYkmPD/RcYN62Dtc+xZKQuQ+btblp5uYby6i0LmQy322TCZSa7xRZ3nq/f7jUPED8TviTAm5c9mB1ZzeJ4EUkcVr9stF+kvakWmU8zxgkIWwEpI/AL3GEk7bdmTAmuGDBhzra+sU3LS0rigQyxNjujt7iDtOvGNfCQ4gx3QorRpASuxwD2eSmHwqjqiFC3J054H0l/q7Kwu5CgPDtJyy2SF6s5PQEwxRUxj/aaO8LEhU1z3G1brKnOaISBVIYJC4nfe88auTBf6pnC2VpDVUzj5OKjMJnAc25G0gyA+Zrm1AMvepO3/IGJgB7PdDDm+0IjU3zHmq1Pn4JmY/HSzXaVVnQshusO8Ue5Yp2KsRVn/SLjfwK2v+sXAlN4LiAMr1UBDcLYhnqn/n0j7/UczkFJ5Rx2BnrpjgyPyFwtVrrigCCycs16YTqx7Qu3I1k3Ttl6i5r2X1xRESWUobZAkl9q9qZsHGY=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB464383.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(38070700021)(22082099003)(18002099003)(10067099003)(261026121527099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?DhWWPciwba2yv8Kc/eLlGE8cyuHBxxOfwa8g7D6/cM4OJvbsws9smLkzqhyw?=
+ =?us-ascii?Q?shJIG9tlIu053yUu0DeDKBuTMEAZ0Q95TX4MIZbTMWbed5xA1T372cDGYD+M?=
+ =?us-ascii?Q?9hl0oHxux4EEhOXfqrXEdNs98H557KzGrwBmQieXS+FJKwyiVYeVlxU/Awe5?=
+ =?us-ascii?Q?ndHU7l3i5IhmheOLWZEN/XMwd3t9J3Eho2S2CnzuQtwVJlnbjdS4d5v3kyOW?=
+ =?us-ascii?Q?pfcqDFOCWU04GohOkWnHGoxL0VCsy2Ch2jFxtV58NK+/0GXTN0bRl6PvniLi?=
+ =?us-ascii?Q?rOnjQGi/wTmfB/yuieGLfDjPN3Ew3ihqrql+7kHRpvRet0pt35O4M4s7H7cR?=
+ =?us-ascii?Q?f//osMYdekgYpT1XIRTYcsC/2ngkhLMGZ8xDHcmwzi/JzW+35IpT01wjGHcv?=
+ =?us-ascii?Q?495cupsqkZee8NLQNh2EDigxPyODnknZ3Jv9/EXja8Zr3V+WQt24EgBdmfus?=
+ =?us-ascii?Q?D2Dt51ILHrc2vk3G4w+7D67wrQP/MPdUzKDvqNIA24puRCgTqEIPgXlbcXpL?=
+ =?us-ascii?Q?MuNMqLNh+5ba8A63hgGJfJ5dxNxv/YCy+2CBGy7aH11+sE6IjwhwoEZ3u88D?=
+ =?us-ascii?Q?PLlHRJD0DyX8DnSYFAxPca4nxjUmU7YVkOhpPLalN9O43mSuTAkItgDK4DBy?=
+ =?us-ascii?Q?1SfZDAY1ju6Ahq6YdLmWE6+4Y7kFgRMSZ3xyamUThNDmKtK5/VSA/1eUgvGb?=
+ =?us-ascii?Q?827w1OR2ZIuwStwrnl7UaF988jY3ng4bgCUbmJtBsldsO/x7TKVITQ4YhsH3?=
+ =?us-ascii?Q?Z51iDeL+5B+kW24qVjy7S1D4t1w6BOMa9ejMmJZXFrxw6c/pnuj9dBTmKo7E?=
+ =?us-ascii?Q?1oZzbVYFWmLU3OjgQoHrPipbdIjSox3vNjwFqXCnkcyP5NwqQdtc/WhD0y6I?=
+ =?us-ascii?Q?dMNdowVKAbPPJ7yTePiXxqzwOrrMD7yeHLzT3Otf/pFs5k4zlnmRsNkX4pu9?=
+ =?us-ascii?Q?0b0q7oZZA+ItO1xsd35F1mMaqLijFkhtlVl5o+vKTeYnVnED5ER+Qyepf8tB?=
+ =?us-ascii?Q?CpjiubMvrMby+GigBTNFwEQTXcYVijlUAvUFL3hOVGO5GNPnFkRhhTu96nlo?=
+ =?us-ascii?Q?jTaOy8UYwEGXuRTBG79GJIJhZueDiEmaWfOHZ57eSx6FhHdcrZad3HNpU2tP?=
+ =?us-ascii?Q?iso3jOG+GWC/qW7UNYCptAe+bzuxeykxdzPLZxhy08xEFZ6yv1jUDQKBxi9F?=
+ =?us-ascii?Q?ZWtA0H3eAQAETGovKKLqwMPy1M/Z6Ld7kdojbRCeI0FMKZUr7rKlVUUlVQ+B?=
+ =?us-ascii?Q?MVFtvVeb6Q/+EitT+saUpoTfMmHHHHzM7Fcjud63rKc3Fm1eWr6Ryhkruk8s?=
+ =?us-ascii?Q?YnF8euQ9tMnijjExUHNO5sISLlWkRnXIvlA0x8FMRN3sbF+uKyOg1oCEIGsF?=
+ =?us-ascii?Q?c00ct7M0pJ200sPXqMjr1/YombZcTQsP6gv5Ug8mmh6/yv0Web16ODNH3rgV?=
+ =?us-ascii?Q?jlnchS5Q0FXO/aL0bkpK1jmBFR5ukmtPKCyG3fkVFTpeo6l7/qJyBvpfTKbO?=
+ =?us-ascii?Q?p+zqIuiR8U0MyxfTIDja2l0MCZIPquaFKMCf4hm07uojOPmjOqqeR/nKNTv8?=
+ =?us-ascii?Q?Tts8p+u33f65nqUACNnQLso47l7Nw0wWxIGw+VZ75hQC3+btCRJr40LFITQm?=
+ =?us-ascii?Q?v3hD+Djs1W+o2Ul3lYBBoUb7wcL4yWi+h5o+4OpPace2+cyJsMiBmA0dCNap?=
+ =?us-ascii?Q?v2/oYJLoP95RO29l9MBSbjKrhufMRCYk8Au8m2sOODQ5Fzyu?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,271 +154,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB464383.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5dfd2034-9008-4b7c-319f-08df5b333227
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 05:12:35.2254
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 8ga7B5pDQkQYd/6NVuqGBiWHquhBBpr62jZ5t83HmRSHDxd37ErecN8zgzcCcdMq
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPF8002542C7
 
-Add a selftest for VLAN, macvlan (bridge and source) and ipvlan
-(L2). Set a mark and priority with tc on the lower device and count
-matching ICMP echo requests with nftables on the upper device. Fail
-if tc cannot install the filter, since unmarked packets could make a
-cross-namespace test pass.
 
-Expect all three echo requests to arrive with the expected mark and
-priority. Across namespaces both are zero. Within a namespace,
-macvlan and ipvlan keep both values; VLAN keeps the mark, and its
-default ingress map sets priority to zero.
+> -----Original Message-----
+> From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+> Sent: Friday, November 27, 2026 3:07 PM
+> To: Gupta, Nipun <Nipun.Gupta@amd.com>; Agarwal, Nikhil
+> <nikhil.agarwal@amd.com>
+> Cc: gregkh@linuxfoundation.org; linux-kernel@vger.kernel.org; Simek, Mich=
+al
+> <michal.simek@amd.com>; Datta, Shubhrajyoti <shubhrajyoti.datta@amd.com>;
+> git (AMD-Xilinx) <git@amd.com>; Gangurde, Abhijit
+> <abhijit.gangurde@amd.com>; Prasanna Kumar T S M
+> <ptsm@linux.microsoft.com>
+> Subject: [RESEND 1/1] cdx: fix use-after-free in cdx_mcdi_process_cmd aft=
+er
+> timeout
+>=20
+> When an MCDI command times out, cdx_mcdi_timeout_cmd() frees the cmd via
+> cdx_mcdi_remove_cmd() but does not clear mcdi->seq_held_by[] or
+> mcdi->db_held_by. If the firmware responds after the timeout,
+> cdx_mcdi_process_cmd() dereferences the freed cmd pointer leading to a us=
+e-
+> after-free.
+>=20
+> clear the seq_held_by and db_held_by in the timeout path, and add an extr=
+a kref
+> to handle the race where the response arrives concurrently with the timeo=
+ut
+> handler.
+>=20
+> Fixes: eb96b740192b ("cdx: add MCDI protocol interface for firmware inter=
+action")
+> Reviewed-by: Nikhil Agarwal <nikhil.agarwal@amd.com>
+> Co-developed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+> ---
 
-Enable CONFIG_NET_ACT_SKBEDIT for the skb edit action.
+Hi Greg,
 
-Signed-off-by: Zhenchen Wang <zhenchenwang@foxmail.com>
+Could you please pick up this patch as well via char-misc-next for the 7.5-=
+rc1 merge window?
 
----
- tools/testing/selftests/net/Makefile          |   1 +
- tools/testing/selftests/net/config            |   1 +
- .../selftests/net/upper_netns_scrub.sh        | 211 ++++++++++++++++++
- 3 files changed, 213 insertions(+)
- create mode 100755 tools/testing/selftests/net/upper_netns_scrub.sh
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 7f9f95094e0c..79f134d9d4ce 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -134,6 +134,7 @@ TEST_PROGS := \
- 	udpgso.sh \
- 	udpgso_bench.sh \
- 	unicast_extensions.sh \
-+	upper_netns_scrub.sh \
- 	veth.sh \
- 	vlan_bridge_binding.sh \
- 	vlan_hw_filter.sh \
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index 18dfb45fb914..c0044fbf0750 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -77,6 +77,7 @@ CONFIG_NET_ACT_CT=m
- CONFIG_NET_ACT_GACT=m
- CONFIG_NET_ACT_MIRRED=m
- CONFIG_NET_ACT_PEDIT=m
-+CONFIG_NET_ACT_SKBEDIT=m
- CONFIG_NET_ACT_TUNNEL_KEY=m
- CONFIG_NET_CLS_BASIC=m
- CONFIG_NET_CLS_BPF=m
-diff --git a/tools/testing/selftests/net/upper_netns_scrub.sh b/tools/testing/selftests/net/upper_netns_scrub.sh
-new file mode 100755
-index 000000000000..b0c4696d14e8
---- /dev/null
-+++ b/tools/testing/selftests/net/upper_netns_scrub.sh
-@@ -0,0 +1,211 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Send echo requests from NS_SND through veth_l in NS_LOW. Test each
-+# upper device twice, once in NS_LOW and once in a separate namespace
-+# (NS_UP).
-+#
-+# Check the mark and priority on arrival at the upper device. Both
-+# must be zero after crossing namespaces. VLAN uses its default
-+# ingress map, which sets the priority to zero in either case.
-+
-+source lib.sh
-+
-+ALL_TESTS="
-+	test_vlan
-+	test_macvlan_bridge
-+	test_macvlan_source
-+	test_ipvlan_l2
-+"
-+
-+MARK=0x1234
-+PRIO=1:2
-+UPPER_ADDR=192.0.2.2
-+SND_ADDR=192.0.2.1
-+
-+setup_counters()
-+{
-+	local ns=$1; shift
-+	local mark=$1; shift
-+	local prio=$1; shift
-+
-+	ip netns exec "$ns" nft "
-+		table ip scrub_test {
-+			chain input {
-+				type filter hook input priority 0;
-+				iifname upper icmp type echo-request jump check_skb
-+			}
-+			chain check_skb {
-+				counter comment \"all\"
-+				meta mark $mark counter comment \"mark\"
-+				meta priority $prio counter comment \"prio\"
-+			}
-+		}"
-+}
-+
-+counter_get()
-+{
-+	local rules=$1; shift
-+	local name=$1; shift
-+
-+	jq -er --arg name "$name" '.nftables[].rule |
-+		select(.comment == $name) | .expr[].counter.packets // empty' <<< "$rules"
-+}
-+
-+setup_devices()
-+{
-+	local kind=$1; shift
-+	local ns_upper=$1; shift
-+	local tx=veth_s
-+	local mac
-+
-+	ip -n "$NS_LOW" link add veth_l up type veth peer name veth_s \
-+		netns "$NS_SND" || return 1
-+	ip -n "$NS_SND" link set veth_s up || return 1
-+	# Keep the lower device from answering ARP for the upper device.
-+	ip netns exec "$NS_LOW" sysctl -qw net.ipv4.conf.all.arp_ignore=1 || return 1
-+
-+	case $kind in
-+	vlan)
-+		ip -n "$NS_SND" link add link veth_s name veth_s.10 up \
-+			type vlan id 10 || return 1
-+		tx=veth_s.10
-+		ip -n "$NS_LOW" link add link veth_l name upper type vlan id 10 || return 1
-+		# Use a distinct MAC address to exercise the PACKET_OTHERHOST
-+		# check in vlan_do_receive().
-+		ip -n "$NS_LOW" link set upper address 02:00:00:00:00:22 || return 1
-+		;;
-+	macvlan_bridge)
-+		ip -n "$NS_LOW" link add link veth_l name upper \
-+			type macvlan mode bridge || return 1
-+		;;
-+	macvlan_source)
-+		ip -n "$NS_LOW" link add link veth_l name upper \
-+			type macvlan mode source || return 1
-+		mac=$(ip -n "$NS_SND" -j link show veth_s | jq -er '.[0].address') || return 1
-+		ip -n "$NS_LOW" link set upper type macvlan macaddr add "$mac" || return 1
-+		;;
-+	ipvlan_l2)
-+		ip -n "$NS_LOW" link add link veth_l name upper \
-+			type ipvlan mode l2 || return 1
-+		;;
-+	esac
-+
-+	if [[ $ns_upper != "$NS_LOW" ]]; then
-+		ip -n "$NS_LOW" link set upper netns "$ns_upper" || return 1
-+	fi
-+	ip -n "$ns_upper" link set upper up || return 1
-+	ip -n "$ns_upper" addr add "$UPPER_ADDR/24" dev upper || return 1
-+	ip -n "$NS_SND" addr add "$SND_ADDR/24" dev "$tx"
-+}
-+
-+check_packets()
-+{
-+	local ns=$1; shift
-+	local exp_mark=$1; shift
-+	local exp_prio=$1; shift
-+	local rules all mark prio
-+
-+	ip netns exec "$NS_SND" ping -q -c 3 -i 0.1 -W 1 "$UPPER_ADDR" \
-+		> /dev/null
-+	check_err $? "ping to the upper device failed"
-+
-+	if ! rules=$(ip netns exec "$ns" nft -j list chain ip scrub_test check_skb) ||
-+	   ! all=$(counter_get "$rules" all) ||
-+	   ! mark=$(counter_get "$rules" mark) ||
-+	   ! prio=$(counter_get "$rules" prio); then
-+		check_err 1 "failed to read nftables counters"
-+		return
-+	fi
-+
-+	[[ $all == 3 ]]
-+	check_err $? "expected 3 echo requests, got $all"
-+	[[ $mark == 3 && $prio == 3 ]]
-+	check_err $? "$mark/3 requests had mark $exp_mark, $prio/3 had priority $exp_prio"
-+}
-+
-+run_case()
-+{
-+	local kind=$1; shift
-+	local where=$1; shift
-+	local exp_mark=$MARK exp_prio=$PRIO
-+	local desc="the same netns"
-+	local namespaces=(NS_SND NS_LOW)
-+	local ns_upper name
-+
-+	RET=0
-+	if [[ $where == cross ]]; then
-+		namespaces+=(NS_UP)
-+		desc="a different netns"
-+		exp_mark=0
-+		exp_prio=0:0
-+	fi
-+	if [[ $kind == vlan ]]; then
-+		exp_prio=0:0
-+	fi
-+
-+	name="$kind: upper device in $desc"
-+	if ! setup_ns "${namespaces[@]}"; then
-+		log_test_skip "$name"
-+		return
-+	fi
-+	defer cleanup_all_ns
-+	ns_upper=$NS_LOW
-+	if [[ $where == cross ]]; then
-+		ns_upper=$NS_UP
-+	fi
-+
-+	if ! setup_devices "$kind" "$ns_upper"; then
-+		check_err 1 "failed to set up devices"
-+	elif ! tc -n "$NS_LOW" qdisc add dev veth_l clsact; then
-+		check_err 1 "failed to add clsact to veth_l"
-+	elif ! tc -n "$NS_LOW" filter add dev veth_l ingress matchall \
-+			action skbedit mark "$MARK" priority "$PRIO"; then
-+		check_err 1 "failed to set mark and priority on veth_l"
-+	elif ! setup_counters "$ns_upper" "$exp_mark" "$exp_prio"; then
-+		check_err 1 "failed to set up nftables counters"
-+	else
-+		check_packets "$ns_upper" "$exp_mark" "$exp_prio"
-+	fi
-+	log_test "$name"
-+}
-+
-+test_vlan()
-+{
-+	in_defer_scope run_case vlan same
-+	in_defer_scope run_case vlan cross
-+}
-+
-+test_macvlan_bridge()
-+{
-+	in_defer_scope run_case macvlan_bridge same
-+	in_defer_scope run_case macvlan_bridge cross
-+}
-+
-+test_macvlan_source()
-+{
-+	in_defer_scope run_case macvlan_source same
-+	in_defer_scope run_case macvlan_source cross
-+}
-+
-+test_ipvlan_l2()
-+{
-+	in_defer_scope run_case ipvlan_l2 same
-+	in_defer_scope run_case ipvlan_l2 cross
-+}
-+
-+cleanup()
-+{
-+	defer_scopes_cleanup
-+}
-+
-+require_command ip
-+require_command jq
-+require_command nft
-+require_command ping
-+require_command tc
-+
-+trap cleanup EXIT
-+tests_run
-+
-+exit "$EXIT_STATUS"
--- 
-2.56.0
-
+Thanks,
+Nikhil
