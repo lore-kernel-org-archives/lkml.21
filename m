@@ -1,62 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418503;
-	b=e2c52LJRV+DsAPd1JGgQJqQjjDjxXeGYi/HvIwA0s3ENpx8LXWQIkSW+KZERM9MIt8D7
-	 jP03eoh4BoSFIS9H4vzqy6f8yLodxkJe/Ct0TwAjIZDFS8EX4Aj1Dea3+xrfrTqBJRguT
-	 vuniPbV9VGPla1W5PvR5l42KIzscOTFD1hgfOumHXVN0F3xiHv25X4S3oh/WIr41Jv1Lr
-	 yxvoh7ZdumUft7sKvqd3gOCUmSu8Ym+wByK16lKensr+LiLaEiQ0hb3i+uVC5KwDt/gJp
-	 HgstvZLi6djzPw99goI3L57oRH/2NzrEfBRxLZ7uGkDdAx6z9/zmzJYlXYYDVabgrkA==
+	t=1797418597;
+	b=WFidbchDq+YhaLBW8iMmoQsjXSXBzO1x+7PMLqzMxyVjMd6e4SOGOgNsumHvImFrXxn7
+	 TIEX7eyBmqgsWz/jyaH/jMBdQ3Z06LMU3xSln0R933pdNUAYZTVp31mGyao6I+nLVA3vh
+	 gciFqRZhqslBTTEggFJtyyVMmaYFhWpLQuZF/hom1WsbYFOM2jSvtg+QGFRuskXfaeu8z
+	 XwMPflTw+TzGoTzIlLUV8rCoUf+WZKrzMrGApvuYZaslc8Q8H3iMdqp15J5DML34ayPVX
+	 oK2a4AUzBE2jQLwS5MHEyhIjMQoKYAIClWVNAZeZVvtlDJPiDIOReeq8z1xVOnmcprg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418503;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GZXEdWgyb1L5oZA+NjBYRtMa9pWW1UaRKH6KtZUKucE=;
-	b=D2O4dfta+3RN5ASCPXaiqscL6LIMg4lWH5qzzhnTqHavSWFZU0pKQIPCDXlLiyiKspv2
-	 UkO18bOIsb1OBPxwukMZVnWzNCTiBk4H/XBaSp+O7h4AEF2UP1RcbPuatlunTp6I7yw+t
-	 aOS8ZPSYyR7d7iLMFvtt+YstoGsYNVTQUKkV3y9PyAT1Zzlg1USK/GR7PJv1EKFjMeNUV
-	 +SwRdC/fuubhq6TCwuF8V3dsZOJu/SfBQMlUC61PIN46QbAB0u+QwuEYrfSb4hnjwmmDC
-	 ekpaUrg7vC+D3+wprvXs4oN469Dm5LGcUBL/kr8hgFPjbJm825yteveXCjrrfDW0dOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418597;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=avMTfc8/UjNVb2VYVyvT4orHUUp1xwrRTpI4qwPeJd0=;
+	b=gUSCaXv+hpgewJY0WnR1QUwLDFKf43C5Jm0LuUAybmcIXIV0Rgrhv+80qFxzpoe5PkPt
+	 UOYfUgpVyQZpckcjK1MdBP902EdV638nC8JPT3lfmrji9prnjsQQvZ722V66OvDNcLHsN
+	 QTuToVT9Cihun5wU4D6zJ4IRQfcw/MSyYN/YJMbR+G86NZn1eV+/vX+ozRxq4T9xe64V0
+	 ELdI/tLsBvug0YsBOp59ohob5QnAr6B+Wc8uFSez3qh59ltP7g98CHi3x7VbQukymr2Qq
+	 ZGRVYr3+2kkj+6nPfsS7uceVXIAlIOnGvNCFCMSzIBHVHeYG8zMpHpLXD9oH6cZjH8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNo0Y0Ur;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E1iGpUSt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Dt2v91r6;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E605606A685;
-	Wed, 16 Dec 2026 10:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF200606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF200606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNo0Y0Ur
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8F71F01573;
-	Wed, 16 Dec 2026 10:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418503;
-	bh=GZXEdWgyb1L5oZA+NjBYRtMa9pWW1UaRKH6KtZUKucE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JNo0Y0UrbJbM9knuiQZloO43+EhQRNFGdOgZoqn3Oa+O29omMFFXCEsZG8AyKKh7+
-	 Qnvi3KSQIQ8W1MrQmL0TRGl7qWs81vPNeD0l5B2KXVNVzd5bhDNtsINLlPwIuAxniI
-	 tt4LqaBkBG20oIu+oI9sfxo5gd0qc5Es+pUX/hBWcL2ZRm1VWLiiP2DhxECq5b8xRX
-	 ylhuNneJmsGJWbgVRMXlBkmA+GEDBfKtqP0ZC2bogaUmsmW25bq68ANuVLWdLZg/OZ
-	 S759AapV47bjv575NyRn9oe7zZ5aXuW18FkNzXFzYZFYbUqt6D780BwHtqC6QfuPHf
-	 murIH7cPn5zTg==
-Date: Wed, 16 Dec 2026 11:54:59 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Albert Esteve <aesteve@redhat.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
-	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
-Message-ID: <ayJp7_LHLQteHGid@houat>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
- <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E1iGpUSt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Dt2v91r6
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8Awh33435772
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:56:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	avMTfc8/UjNVb2VYVyvT4orHUUp1xwrRTpI4qwPeJd0=; b=E1iGpUStuVZ6FmuK
+	ZzDE3vIhmI6ZzUzLO5fUUnhN4icD/nhTvV5lGJRAAeSbaa/o5kmz/fP1sbmbWwBe
+	AD6Kc6vtmIn/pY7W4+5LJ58ZpxpwTjRX/J9PlJWWA0vMXI9bFbYmqsk+3L6QxsED
+	7EOBHA9eZEN1dqkfNd+bUH+LszFQSdGS/ZaU6UNqed/Ri0NarWrDgBSXX5PghfP0
+	TP2KFdlAY1h8qeLmW67GsfwZHSF4G+B0FFGxOVdfZAgcs0AT6Lt+LU6NbGzjnBHg
+	Df7JP3kJGJowBhgBmvR9VCfEbpWQ9S2+A9W/gsTvLHg7emRmTpAlcjnm2/LwdL+h
+	G3j20w==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkgmh2atf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:56:36 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e0f756c8d0so1501414b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:56:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797418595; x=1798023395; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=avMTfc8/UjNVb2VYVyvT4orHUUp1xwrRTpI4qwPeJd0=;
+        b=Dt2v91r6p+Kvbt8TMf5r/Mfqv2BU8XSQOHXjuw6vUKtbeb64vwmlJn2woOndICFqa6
+         yQdmOK1dIW7kmAc3oaDkRo2b3KMHTFpR+asIbPOW2j2c3cbc8D/GOXMe72GiKU1H8+1e
+         8QbzllWVx2EF0Umloi9VnzIQCqrz8+mRgIbesg33nOMw7ZQHnOK8mPQpi/Hu6zRAWKhO
+         mvuyHxpp1MRc3lB+t3WkZgkvfK2FEpdudoF7SS6CtIIc+SbDtlFSfXzY9zBWZaVZ4mu3
+         o7xSzfO3u/oaoJdWxdew85u+ekzXLUK+179nLOvRIudsP0RQK4oqu8dbPGrmNboRr3cf
+         PPPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797418595; x=1798023395;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=avMTfc8/UjNVb2VYVyvT4orHUUp1xwrRTpI4qwPeJd0=;
+        b=DmwUmoBPYVsHFZoDmrWAnf+8tfUPaPlm1/6AVMmoQxnUobjx5qk6cx557Y4HuMy6Zi
+         nNqgCS6WfxP8z3ZulBVwoqu6dG1yhFaBJFBm1MqvfxS0oRWltkVn5G+/a/hZb18ljjfj
+         47ryzyeyNqCqQoKiMNcvg1xTNh1YPOcCBReJ0klSnYmddYN9GScPh7xqskezsbjw7rvS
+         zEkvCMtUGJqYnyen9lYEFXrtUwqZQv+MpOLTu6h1i4cpXvY2DT+HJRjIBaLfbjlhdyqR
+         smFOmiSCIApcK2QAqwDcOeSgie4iLzIKJqtC2t4Ay85Q8JC/JglfQly3/iNplGwrAcmK
+         fEIg==
+X-Forwarded-Encrypted: i=1; AL+hErH1Aq4IAsRHKnpDMNeNuVv4vVWQTRQHQOhab9yptokv7pbxPkmupb3GnK4X9BH6Nctr8aQgoJCUm87gpgc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAb3Mh/q1iCbVurJ8eVsHfPp2R8p/99YvYF99FzSQ0FBRza3OZ
+	LbKuR2yY6NoXkZpgLH2lOqCszSu9dd4l2iSKb3IxrzmDBop9QXwmYhPCqHyk6BMwI4qcpQaezlM
+	Z/lPHCIhcVFfDFL0Lxi2ErlMHPpNTGZDTHYRX4ZRNSziPl/jijqVIP4WZJ14G7PF8o2U=
+X-Gm-Gg: AZFdTZdxHa8E8u/gUq8U7HpdOsGlnvkzMg+ufa1F/LWEnP9ip1neMDnYJhd+ft8HLy5
+	EACuq0w0W+0u4lZIer7V11lnxlLic2RuwhNU8NBiD3/l0gqES6dUfOItWXhePwkoW3hNIVNH4v0
+	SSJu99f1Pbko8RkkLijk1DiwZOupbisyxlfldEP2oum4opRQnRCguIkLiuCPm+lK0dtHrPvBsbz
+	0tA23rBI4tsFxTzpNGegk36H+a2Ww9FiFOgK0hwsMVMN8ikNWyvmCZaGw0xRFBWbZWy4v41fOkO
+	Ap2m0cwx3JdFnQiLHJwLkNI67iBg9auDosb4NdGlCLoDmDLgftGRz1FO5Ibfd1ymu2zC0035sOX
+	btuKtGzq7O1C4YhC4Z+l63FivqlBjwNXp5Lb92/2n9rAjA1liEGM0NruUIV0euzc1LtOpldcO9Q
+	tin+mo6kkrlPzYTvAjYZWcBXnKS8J2dlHcAyeHum7rMNVnggbUh1Nq/yblkQb/Z26lo9K84BpDg
+	a/A
+X-Received: by 2002:a05:6a00:909f:b0:8a0:6417:8f9b with SMTP id d2e1a72fcca58-8f0a287f6dfmr1162660b3a.32.1797418595299;
+        Wed, 16 Dec 2026 02:56:35 -0800 (PST)
+X-Received: by 2002:a05:6a00:909f:b0:8a0:6417:8f9b with SMTP id d2e1a72fcca58-8f0a287f6dfmr1162654b3a.32.1797418594811;
+        Wed, 16 Dec 2026 02:56:34 -0800 (PST)
+Received: from [10.79.117.70] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm4766638b3a.53.2026.12.16.02.56.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 02:56:34 -0800 (PST)
+Message-ID: <7b753c8e-e976-40bf-9930-c56cef86bbcf@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 16:26:29 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,220 +117,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="lyhi4uzv6323eynb"
-Content-Disposition: inline
-In-Reply-To: <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7/7] arm64: dts: qcom: monaco: Enable monaco-sa7255p-ride
+ board support
+To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
+References: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
+ <20261216-monaco-gearvm-dts-v1-7-39a5230075c0@oss.qualcomm.com>
+Content-Language: en-US
+From: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+In-Reply-To: <20261216-monaco-gearvm-dts-v1-7-39a5230075c0@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: Myt8hcGO18I_Ku8Sn4fzP2zFg-HgwE-D
+X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b226e64 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=-bEA4yYpntUSsZkInmYA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-ORIG-GUID: Myt8hcGO18I_Ku8Sn4fzP2zFg-HgwE-D
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MyBTYWx0ZWRfXy7U+v3bR4n4r
+ 8uGO5KR74PerBr9xewZCPnbrw4kh+oUlEDlxWddVQ4jAnQ3Af9eUrDSibEbHK3rB2PaTkUFNn8W
+ JQIQ1gJLmmQ9hCUd/ztnkLvaCtBuz9w=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MyBTYWx0ZWRfX6QaIowQp1/UF
+ yNyHhKSl1JF6C+vSP5V67SrDt0paJRt5huv/V4U1bRf5q0zC/GJmTOOtBhaO6JyCOBjLZAaGR0c
+ bjAqqTgRiAV7g6MGNHQmrdh4Ca+ZxFZ006zfw7RycCXu0xO2GUPm0OtsWZMhryBXYnwu82LejPb
+ zQ/CpkNxK1b2nllSBdvOg17DyaYSMmFEHhaAgpGZQsDo1uUyeEnsl0q2atGZAY+YEz3MDJV0zEO
+ J0kCMZ4lvgr5ZaHBF/du7aV9gv/zil5/AvBHtNM5j6A7iw1FrRb0Nc6WwUnEfchPiWEMYsI/6RT
+ 0PkrBkMfONi1LNy7yFkVvtZB0ws1pLvDAVAgU94d27wE1bukwumooODHoTzoarYE/eLyzEUvoPG
+ rJZozDP3W2a53CuZDIxB/UQOayTaXIldj8/wU+ERiGBpVYMbUZBIivONxX8IawQar30EpURaLuZ
+ 4OJkqB3TAJwu1N+sOdw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 suspectscore=0 adultscore=0 priorityscore=1501 phishscore=0
+ bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160043
 
-
---lyhi4uzv6323eynb
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
-MIME-Version: 1.0
-
-On Wed, Dec 16, 2026 at 09:44:22AM +0100, Albert Esteve wrote:
-> Add a Rust abstraction for `struct drm_edid`, the kernel's
-> wrapper around an EDID data blob.
->=20
-> The `Edid` owns the underlying `struct drm_edid` and releases it
-> via `drm_edid_free()` in `Drop`. Reading EDID data is supported
-> over an I2C DDC adapter (`read_ddc()`), and through a custom
-> transport implementing `EdidReadBlocks` trait (`read_custom()`).
-> Additionally, `I2cAdapter::as_raw()` is made to `pub(create)` so
-> it can be passed to the C side.
->=20
-> This abstraction is needed by the DRM bridge abstractions added
-> in the following patches.
->=20
-> Signed-off-by: Albert Esteve <aesteve@redhat.com>
+On 12/16/2026 1:19 PM, Ninad Naik wrote:
+> Add initial device tree support for the Monaco SA7255P Ride board. Enable
+> UFS storage, UART7 as the serial console, I2C, SPI and UART interfaces,
+> thermal zones for PMM8654AU sensors, and SCMI protocol nodes.
+> 
+> Co-developed-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
 > ---
->  rust/bindings/bindings_helper.h |  1 +
->  rust/kernel/drm/edid.rs         | 96 +++++++++++++++++++++++++++++++++++=
-++++++
->  rust/kernel/drm/mod.rs          |  1 +
->  rust/kernel/i2c.rs              |  2 +-
->  4 files changed, 99 insertions(+), 1 deletion(-)
->=20
-> diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
-per.h
-> index 82e0806059bc..6e3a3044b909 100644
-> --- a/rust/bindings/bindings_helper.h
-> +++ b/rust/bindings/bindings_helper.h
-> @@ -33,6 +33,7 @@
->  #include <drm/drm_connector.h>
->  #include <drm/drm_device.h>
->  #include <drm/drm_drv.h>
-> +#include <drm/drm_edid.h>
->  #include <drm/drm_encoder.h>
->  #include <drm/drm_file.h>
->  #include <drm/drm_gem.h>
-> diff --git a/rust/kernel/drm/edid.rs b/rust/kernel/drm/edid.rs
-> new file mode 100644
-> index 000000000000..d536f9d6a504
-> --- /dev/null
-> +++ b/rust/kernel/drm/edid.rs
-> @@ -0,0 +1,96 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +
-> +//! DRM EDID abstraction.
-> +//!
-> +//! C header: [`include/drm/drm_edid.h`](srctree/include/drm/drm_edid.h)
-> +
-> +use crate::{
-> +    bindings,
-> +    drm::connector::Connector,
-> +    error::Result,
-> +    ffi::{c_int, c_uint, c_void},
-> +    i2c,
+>  arch/arm64/boot/dts/qcom/Makefile                |   1 +
+>  arch/arm64/boot/dts/qcom/monaco-sa7255p-ride.dts | 223 +++++++++++++++++++++++
+>  2 files changed, 224 insertions(+)
+> 
+
+[...]
+
+> +&gpll0_board_clk {
+> +	clock-frequency = <300000000>;
 > +};
-> +use core::ptr::NonNull;
 > +
-> +/// Transport for reading EDID blocks, passed to [`Edid::read_custom`].
-> +pub trait EdidReadBlocks {
-> +    /// Reads `buf.len()` bytes from EDID `block` number `block` into `b=
-uf`.
-> +    fn read_block(&mut self, buf: &mut [u8], block: u32) -> Result;
-> +}
+> +&i2c15 {
+> +	clock-frequency = <400000>;
 > +
-> +/// An EDID (`struct drm_edid`)
-> +///
-> +/// # Invariants
-> +///
-> +/// The inner pointer is always a valid, non-null pointer to an owned
-> +/// `struct drm_edid`.
-> +pub struct Edid(NonNull<bindings::drm_edid>);
+> +	status = "okay";
+> +};
 > +
-> +impl Edid {
-> +    /// Creates an owned instance from a raw pointer returned by the C E=
-DID
-> +    /// API, taking over its ownership. Returns `None` if `ptr` is NULL.
-> +    pub(crate) fn from_raw_owned(ptr: *const bindings::drm_edid) -> Opti=
-on<Self> {
-> +        NonNull::new(ptr.cast_mut()).map(Self)
-> +    }
+> +&qupv3_id_0 {
+> +	status = "okay";
+> +};
 > +
-> +    /// Read EDID using the given I2C adapter.
-> +    ///
-> +    /// The EDID may be overridden using debugfs override_edid or firmwa=
-re EDID,
-> +    /// in this priority order. Having either of them bypasses actual ED=
-ID reads.
-> +    pub fn read_ddc(connector: &Connector, ddc: &i2c::I2cAdapter) -> Opt=
-ion<Self> {
-> +        // SAFETY: `connector.as_raw()` and `ddc.as_raw()` are valid poi=
-nters
-> +        // by their type invariants. On success, ownership of the return=
-ed
-> +        // EDID is transferred to us; on failure, NULL is returned.
-> +        let ptr =3D unsafe { bindings::drm_edid_read_ddc(connector.as_ra=
-w(), ddc.as_raw()) };
-> +        Self::from_raw_owned(ptr)
-> +    }
+> +&qupv3_id_1 {
+> +	status = "okay";
+> +};
 > +
-> +    /// When the I2C adapter connected to the DDC bus is hidden behind a=
- device that
-> +    /// exposes a different interface to read EDID blocks this function =
-can be used
-> +    /// to get EDID data using a custom block read function.
-> +    ///
-> +    /// As in the general case the DDC bus is accessible by the kernel a=
-t the I2C
-> +    /// level, drivers must make all reasonable efforts to expose it as =
-an I2C
-> +    /// adapter instead of abusing this function.
-> +    ///
-> +    /// The EDID may be overridden using debugfs override_edid or firmwa=
-re EDID,
-> +    /// in this priority order. Having either of them bypasses actual ED=
-ID reads.
-> +    pub fn read_custom<R: EdidReadBlocks>(connector: &Connector, reader:=
- &mut R) -> Option<Self> {
-> +        // SAFETY: `reader` is valid for the duration of the call.
-> +        // `drm_edid_read_custom()` invokes `read_block` synchronously a=
-nd
-> +        // does not retain the context. Ownership of the returned EDID is
-> +        // transferred to us on success.
-> +        let ptr =3D unsafe {
-> +            bindings::drm_edid_read_custom(
-> +                connector.as_raw(),
-> +                Some(read_block_trampoline::<R>),
-> +                reader as *mut R as *mut c_void,
-> +            )
-> +        };
-> +        Self::from_raw_owned(ptr)
-> +    }
-
-An i2c read can fail, so Result would probably be a better choice than
-Option for both read functions?
-
-> +}
+> +&scmi3 {
+> +	status = "okay";
+> +};
 > +
-> +impl Drop for Edid {
-> +    fn drop(&mut self) {
-> +        // SAFETY: per the invariants, we own `self.0`.
-> +        unsafe { bindings::drm_edid_free(self.0.as_ptr()) };
-> +    }
-> +}
+> +&scmi9 {
+> +	status = "okay";
+> +};
 > +
-> +unsafe extern "C" fn read_block_trampoline<R: EdidReadBlocks>(
-> +    ctx: *mut c_void,
-> +    buf: *mut u8,
-> +    block: c_uint,
-> +    len: usize,
-> +) -> c_int {
-> +    // SAFETY: `ctx` is the `&mut R` we passed in, valid for this synchr=
-onous
-> +    // call; `buf` is writable for `len` bytes per the C contract.
-> +    let reader =3D unsafe { &mut *(ctx as *mut R) };
-> +    let slice =3D unsafe { core::slice::from_raw_parts_mut(buf, len) };
-> +    match reader.read_block(slice, block) {
-> +        Ok(()) =3D> 0,
-> +        Err(e) =3D> e.to_errno(),
-> +    }
-> +}
-> diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
-> index 67d97915740b..954ae3c932f1 100644
-> --- a/rust/kernel/drm/mod.rs
-> +++ b/rust/kernel/drm/mod.rs
-> @@ -5,6 +5,7 @@
->  pub mod connector;
->  pub mod device;
->  pub mod driver;
-> +pub mod edid;
->  pub mod encoder;
->  pub mod file;
->  pub mod gem;
-> diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-> index b4ff25c830fc..84bbbf71cd5d 100644
-> --- a/rust/kernel/i2c.rs
-> +++ b/rust/kernel/i2c.rs
-> @@ -379,7 +379,7 @@ pub struct I2cAdapter<Ctx: device::DeviceContext =3D =
-device::Normal>(
->  );
-> =20
->  impl<Ctx: device::DeviceContext> I2cAdapter<Ctx> {
-> -    fn as_raw(&self) -> *mut bindings::i2c_adapter {
-> +    pub(crate) fn as_raw(&self) -> *mut bindings::i2c_adapter {
->          self.0.get()
->      }
->  }
+> +&scmi10 {
+> +	status = "okay";
+> +};
+> +
+> +&scmi11 {
+> +	status = "okay";
+> +};
+> +
+> +&scmi15 {
+> +	status = "okay";
+> +};
+> +
+> +&scmi23 {
+> +	status = "okay";
+> +};
+> +
+> +&spi10 {
+> +	status = "okay";
+> +};
+> +
+> +&uart2 {
+> +	status = "okay";
+> +};
+> +
+> +&uart7 {
+> +	status = "okay";
+> +};
+> +
+> +&uart12 {
+> +	status = "okay";
+> +};
+> +
+> +&ufs_mem_hc {
+> +	status = "okay";
+> +};
+> 
 
-This should probably be in its own patch
+Most of these nodes don't have the status as disabled in the dtsi, this
+makes status="okay" redundant since it's "okay" by default.
+Please update the list accordingly
 
-Maxime
-
---lyhi4uzv6323eynb
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJt+QAKCRAnX84Zoj2+
-dhiNAX9mQyOC0medVePQ1bPJERr/7dVjoJqgXuBBuUxJaO1lu8HjEBUBUK5afyef
-BtCMEKIBf2sVxmQej0eguOyZPYNBjRWole3DyoEDjBp6L6N5YmdooZXmYm3xd5u1
-c7og8d54Sw==
-=Mo53
------END PGP SIGNATURE-----
-
---lyhi4uzv6323eynb--
