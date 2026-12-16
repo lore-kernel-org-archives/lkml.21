@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393134;
-	b=x3uCrihZ31YTwAT6G2wK3fBMhr9q3hQrJRKbS5LDDI96G3FZlaSiT60+pUFLp+bMZPTu
-	 nBoqHbF07Ae+x1UWWCiUxqI84Qklp9Nqj3vE2zbuj5MGV1lqQdgrIMQeP+TvN5I5F4NR3
-	 giDrMxoqiSC9J2laCYB0tGeDjdq226uG9EbsPRqNwva8n0DF5qwBwnMkmiozEoK0jkJ2P
-	 hqloGtAkNGO4jLg8nYkjc7Qt0QFEIWcGCWl4KMc6MkWmEgbpAFoxsMh+wbfsN6zMkSEpp
-	 1ZS58O6QENh4G23gZ6XMvxUIJrpY1Mqcs5fdrM9qkl4eFOnKOa3qrwLj3B337oEteDw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393134;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oAbZiBbs1qgJ1T58hR4tlnrfI4fTteYD+7GyJvzE+0k=;
-	b=Cz8q6Z2KUXujCOfXCF+W+WImvXo6+hMqmcWjLB3GXgqPqE+FAfybiBBqN0LSbiq5+Vyn
-	 6IDu5Z3HrfJE8FID0q0bqW5jH70Y33xVkK1EpBHo9lCz4FF6Klot4JKg0x90+hJ6V1z3i
-	 bqIZNrfNm1+vcjcfCuJpWLiqHkBcQErxMymyCI3y8Vc9FtDUB2DXD+QOQkE+zzuOq6yS5
-	 j4o2hbPPAhXgItHrMYad5SbGNhMftSgScMcZNoncgO4/hf0+n4GodFlwMs89GQM3RIkN0
-	 HidzFWkApl6WIzgAOSIH3ughrHZOVe2P0RDSjjJ38OXy4wEST6wumJwi2yus+zX+W0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=loZpvZIn;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797393167;
+	b=tTq4UCg+6XYRIQId/n+LmWQtQnNgV1bc9RGJ8bzD+zRIOaJFzo4nT3hxqaVCuiDjgtI2
+	 QsLBb/TAu/vMSBZ8JZ4uZIJBKQD+sNxVJ2ZuYcCRzijHw4lYI7IiO+POvPlCSVbPBK5V/
+	 PG1B5yPB09zuExlKFeKks1/2glku4mgTx7HJmNmasKn4cALJkgLo4GbnmVXKjDDKCkOEn
+	 r0bkuW54PlylyFaaGl2Vw+i1PVQKCU/2wSWSzs09Vc/ISIrOln2Cqg1/y7bqHuY5N878r
+	 o2845ufWlYK+ATnmOU+LWfqHviMbx3Rglk+HC+3OZOYV6g6Xe67MsNEgmo9O+yFa59Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393167;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fpyYDMaNpDn3XnR3JO878e9Ydd5J504jfsF4C5SKn2Y=;
+	b=2NC2hyIzE5epO/nrAzrlmTkigG4zscv1Sz+hUBhFej0FoMcqc1E/0ZgmxN+XU17pheGC
+	 rTU/+rbwr2lhTUkb1ZEq+vtktC5fmQOGXy5ewpe5AKpXn50uV1hjbjCowbzcYEukq0pxX
+	 XQES28vkm3DbaiJlC1qOxI/fk4fRlsKltxo7J7AXODFEMevvztI0JyHGQRcRmzAvmPv4D
+	 bUn7VSQcTo9lmFMTPoBXH4QwtlVwdcqYvcNe8P79ZJopFREDyZGNgwgm4oIqGYqf1jZyN
+	 C7KcHGV1tTPZUvZsbRMZkM4HkrH5HAXH1llk9/XDG0ElvLwH28fKemXbc7t2KNnv7+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/+tU0gD";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E5D606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:52:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/+tU0gD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797393167;
+	b=mUruvVbT09mPiLiiQ58OD5QYld/RH4omUn8FNmZ3KbJ+FbeNKdhWSjrcIT+DIRVil+GH
+	 kfErveKBvYBBHJ3Dv/KRBRW3lCRzbEjy0JktlVx28wl2cF5zvj/l5wMtq2jWzTwcQOYKf
+	 7wHUdTUytgdZ9l/9OkqWAKULqVhIZylW5dRohZ6L5qA6ekVUK18E/aMOEAjQNmTMKJeMO
+	 cLYYqgYuvfUbpdfix1baZ7u25Dj9KibIIdQQ4MCrwSlLdeVLTocaF/5SI/GOxVZ7SvoTA
+	 KiGhP3GlhcdU/kcYfP8dLgRkmiAnJusL0QdtuArNodL9smAL6xdxCBdmms4BjhehofQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797393167;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fpyYDMaNpDn3XnR3JO878e9Ydd5J504jfsF4C5SKn2Y=;
+	b=zeomqVXNVBYtF4M6d9PlTJxCdk5MFNUYb1cWcu1Qi/GgO1BsSlQ4KzfL4MAv/95vJFbs
+	 kGc+IuZrE7kfNYKcLk6jXWzFXACRVSJw+JNjTuPczJ32I5TVWuUZfuKKFS4vHX0tVKObT
+	 BoPaSesvznXXNQMwyZFYXXUDdFnKKQSnWXmoBEGMfnN/jhe+goFbn3mMP5CGib8Vj/4IP
+	 Q1fQgm0ni9AEqxgcpvCx1jo1Gcrg0fr1SAsMGAb7X0QJ7fB6OZli6ZMbKntkeeI0RqLi7
+	 TNGD+nh4R4b9qHxpYrSCmbgUm3lLHhX5ZP9c09763yyeU6iVnS1bciJzfhaoa32vUiw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92889606A32C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:52:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92889606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=loZpvZIn
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso698276a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:52:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797393133; x=1797997933; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oAbZiBbs1qgJ1T58hR4tlnrfI4fTteYD+7GyJvzE+0k=;
-        b=loZpvZInB0shH6io3FMyQDYOAMxCCHek3u/PfldfeYy08YWXZUkiup5LakxbtGicld
-         Lh7/pls+e8WetB/Xkh5jZkICwRNPkb0NKyhidZEvgOTZ4tjCOGbKrppY2eg9OhkALM8b
-         uku9/kporPJbKzbxbmQJmDMWSus2W9GagZ3IN320UD7UZO9RIhAlpi5LeCUh6lH86x4o
-         H+aBukztjZ1xwTz2G8P1YxZs4LT0BgLu19V9YaIDPQ0n43qjkODqq2+pdsesDGHjopnw
-         qS0gFWfhPps57RCwFIyTz0zMPJgATxvIO99Tf/ycCFe3VUMC2jpZvuA+cP+GjiCj65ym
-         g2IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393133; x=1797997933;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oAbZiBbs1qgJ1T58hR4tlnrfI4fTteYD+7GyJvzE+0k=;
-        b=LV7Jc5no6MkjOBX18tzhleU/IqiqND+PJDlA7/SMUhvns2GKN3oEwVaLohhgsoFEcJ
-         YIJ9jJhR+xADd31RWCMEnhBZ7ef1HuOfN05Vh9Ky5Zxdo3t7t3g29/2nVQdl0WcRi9Vg
-         y1/WTkTh6A8VJhGr5Q9bb95qoijWmd6IXtNVw13O64O2Ter8IGEoprKp+o5MDyHksJYv
-         EC6sHLdbTAXTbnstZrXM46gRFkcLR+6wVXm28rZNabreXLNV0qcbIbUBgKuySbgapfPw
-         86lcxGYH3JxfyINh027pe1XfgZzCjRHv26FmXWvxnfcsoqSUsmjq5l8M+yxV6sVnCbxj
-         +z0A==
-X-Forwarded-Encrypted: i=1; AL+hErF2Vu8qDExMvU0lqGu15Ff2wLHTb1xFTZ97GrY2ObeckI2PBAo+/sMjPngNYmHW3e7ewSdf6NgZsIWaMBY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFitG9zhphn2X2MlwhBFjjxfp8V6n+IX8PaYejHpFHRfajVnFU6
-	SghYerqSN2OTaqqFUNyAmmHLCRflvgzNPRgF/QVQB5mdaO/j8tc7MobV
-X-Gm-Gg: AZFdTZfajWt4hlOMRy3atbhB15fDWVCdsrfPO+B2U/08uiFjUP/ly+ECiIGVUw6cFnc
-	gCQoIlWduX8v7s/sQinF5DnNeoCsxU8aRBEoQdF2GEl9eOh7D9wliNTNFQib6jayiEpF5tyQ3y+
-	3j5pTFdhywous1pp0zOSKOolCDciuZPypOhkwFsBoE8VTeKzHiU+FhFPgwSH207yLDY6EwGxQdR
-	h2qX0s3zF6z3gE+OUCrB2OA3gJJ/uty1qpWOSj98npOZj81I+bhrpN9DkQZb+d9hN4P0Q7+1J5P
-	dtDH7WeUI7K2RvyFpYdLPM7d2g66JKvuvL3TWJRGhtbsZ/MOKRu5uCpcYHLwtSsScMcS2eynmd6
-	7iwB/vCtJQSZpuPOvwOjOZKoqtSsbrcbmN9+Ck/QGYnCRiaToX+qABvcraO5DxMYK34ZY9cFJnT
-	jtDNXhigB8APPdCPnRdnbUsjPuNNeWKjNnWlPiYiCGv2oTdCI3KfwvAXi1nNsgKnUyjCvlXim9I
-	eTWXMT4B4XICu/e1xDY9R/LVB48pQAlBmrxI9W8sAlP6cqIL0dXABIXVlZqyhUVlaXIg1dKD2Wv
-	bUfmqKtOaDDGk5oFBT5cQRaRKhfnq9idkDOjmBSIHzhLosGiB8mRyoo=
-X-Received: by 2002:a17:90b:4a05:b0:3ae:9944:3bf0 with SMTP id 98e67ed59e1d1-3b94c9abb2fmr735276a91.34.1797393132957;
-        Tue, 15 Dec 2026 19:52:12 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94add6d0asm842352a91.2.2026.12.15.19.52.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:52:12 -0800 (PST)
-From: "ping.li" <leeonion.muyu@gmail.com>
-To: james.morse@arm.com,
-	ben.horgan@arm.com
-Cc: reinette.chatre@intel.com,
-	fenghuay@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH 2/2] arm_mpam: apply staged configs of backing controls too
-Date: Wed, 16 Dec 2026 11:52:01 +0800
-Message-Id: <20261216035201.2924164-3-leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261216035201.2924164-1-leeonion.muyu@gmail.com>
-References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
- <20261216035201.2924164-1-leeonion.muyu@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 22F1B1F01565;
+	Wed, 16 Dec 2026 03:52:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797393167;
+	bh=fpyYDMaNpDn3XnR3JO878e9Ydd5J504jfsF4C5SKn2Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I/+tU0gDtfOjGZYfeuLHbVSuPj9T3Cl6NL61UH3+A4NJ7unFPwDlkkGYbF1b0tMYi
+	 V9nK5N7Zc+IdFlFhTLFR/I+CGE3WYcGBosfhcQriV54A6u6DLSozq5nkdivkmdDBjJ
+	 Bgowf3SKcTW+0bUu7l3g5ctC+sZegNOrha5nMQux5WqJdSoAeK6ZCHRJ9MdzmUVgJ3
+	 xSd7jqBsgBr2lB31roFfFYwuT8XQzu+wWFV45rjnx0PHTWBOf9VAFLQ69LZGBmbYjl
+	 rsmA7/tFkTGM3+8vJbrQAY5hoatlqdKXdQybx0mWfVKtpKs0gyN/6bR6RymAY588bK
+	 FtBybanDZK94w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A7ACB544CE;
+	Wed, 16 Dec 2026 03:52:45 +0000 (UTC)
+From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
+Date: Tue, 15 Dec 2026 22:50:10 -0500
+Subject: [PATCH v6 2/5] drm/amd/pm: keep smu8 sclk level lookups within the
+ enabled levels
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,49 +83,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-smu8-overdrive-v6-2-0182380f79f6@etsu.edu>
+References: <20261215-smu8-overdrive-v6-0-0182380f79f6@etsu.edu>
+In-Reply-To: <20261215-smu8-overdrive-v6-0-0182380f79f6@etsu.edu>
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797393164; l=2910;
+ i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
+ bh=L+T/LiuSw+6NIpt2sQLzfRa4fsN3FUAX/QLvPh4qTVE=;
+ b=cK3Uxi9MzIdOq7/2lx3N/MQCMmO3p6HWOG0hNCOitEKB1cgBpKq5VCnbMH3a9mIPb+lw3Stnz
+ jKCTvqNtTF9D1snbpRS5tynVY3x9D5knqf0gOLkq0Kbj2qhIRVSg07O
+X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
+ pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
+X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
+ auth_id=1469
+X-Original-From: Joshua Horne <hornejd@etsu.edu>
+Reply-To: hornejd@etsu.edu
+Content-Transfer-Encoding: 7bit
 
-From: Ping Li <leeonion.muyu@gmail.com>
+From: Joshua Horne <hornejd@etsu.edu>
 
-resctrl_arch_update_domains() iterates for_each_resource_ctrl(), which
-walks r->controls only - backing (emulated-by) controls are not in that
-list, so a native-mode schemata write was accepted by the fs (staged)
-but never applied: update_one() never ran for the native control and
-the readback kept returning the reset value. Seen on real hardware as
-a native schemata write silently not taking effect.
+smu8_get_sclk_level() turns a clock into the index of an sclk level for
+the SMU. It searches the whole VBIOS dependency table, which can list
+more levels than the SMU enables (PPSMC_MSG_GetMaxSclkLevel), so a clock
+above the highest enabled level selects a level the SMU does not enable.
 
-Also iterate the emulated_by list when applying staged configs; staging
-(have_new_ctrl) decides what actually gets applied. Same pattern as the
-add/remove_cpu_ctrl_domain() handling of backing-control domains.
+The clocks looked up stay within the enabled levels as long as those
+keep their VBIOS clocks: DC rounds the display's minimum engine clock up
+to one of the levels it gets from smu8_get_clock_by_type(), which
+reports only the enabled ones. Overdrive support for smu8, which follows
+in this series, can lower the enabled levels, and DCE 11.0 reads the
+levels only once, when its resources are constructed. Search only the
+enabled levels, so that the hidden levels never take part in a lookup.
 
-Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+This needs "drm/amd/pm: keep smu8 sclk level lookups within the table".
+
+Signed-off-by: Joshua Horne <hornejd@etsu.edu>
 ---
- drivers/resctrl/mpam_resctrl.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 7717e597b975..59d0a1ee7ceb 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1631,9 +1631,18 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
- 	 * controls? How to communicate to user space?
- 	 */
- 	for_each_resource_ctrl(ctrl, r) {
-+		struct resctrl_ctrl *em_ctrl;
-+
- 		err = _resctrl_arch_update_domains(r, ctrl, closid);
- 		if (err)
- 			return err;
-+
-+		/* backing controls are not in r->controls; staging gates what is applied */
-+		list_for_each_entry(em_ctrl, &ctrl->emulated_by, entry) {
-+			err = _resctrl_arch_update_domains(r, em_ctrl, closid);
-+			if (err)
-+				return err;
-+		}
- 	}
+diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+index 4fe4dd4ee007..0451988231fe 100644
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+@@ -96,17 +96,30 @@ static uint32_t smu8_get_eclk_level(struct pp_hwmgr *hwmgr,
+ 	return i;
+ }
  
- 	return 0;
++static uint32_t smu8_get_max_sclk_level(struct pp_hwmgr *hwmgr);
++
+ static uint32_t smu8_get_sclk_level(struct pp_hwmgr *hwmgr,
+ 				uint32_t clock, uint32_t msg)
+ {
+ 	int i = 0;
+ 	struct phm_clock_voltage_dependency_table *table =
+ 				hwmgr->dyn_state.vddc_dependency_on_sclk;
++	uint32_t count;
++
++	/*
++	 * Select only levels that the SMU enables, as the VBIOS table can list
++	 * more. If smu8_get_max_sclk_level() returns 0, which only an SMU reply
++	 * of 0xffffffff causes, use the whole table, as smu8_init_sclk_limit()
++	 * does.
++	 */
++	count = min(table->count, smu8_get_max_sclk_level(hwmgr));
++	if (!count)
++		count = table->count;
+ 
+ 	switch (msg) {
+ 	case PPSMC_MSG_SetSclkSoftMin:
+ 	case PPSMC_MSG_SetSclkHardMin:
+-		for (i = 0; i < (int)table->count; i++) {
++		for (i = 0; i < (int)count; i++) {
+ 			if (clock <= table->entries[i].clk)
+ 				break;
+ 		}
+@@ -114,7 +127,7 @@ static uint32_t smu8_get_sclk_level(struct pp_hwmgr *hwmgr,
+ 
+ 	case PPSMC_MSG_SetSclkSoftMax:
+ 	case PPSMC_MSG_SetSclkHardMax:
+-		for (i = table->count - 1; i >= 0; i--) {
++		for (i = count - 1; i >= 0; i--) {
+ 			if (clock >= table->entries[i].clk)
+ 				break;
+ 		}
+@@ -123,7 +136,7 @@ static uint32_t smu8_get_sclk_level(struct pp_hwmgr *hwmgr,
+ 	default:
+ 		break;
+ 	}
+-	return clamp_t(int, i, 0, table->count - 1);
++	return clamp_t(int, i, 0, count - 1);
+ }
+ 
+ static uint32_t smu8_get_uvd_level(struct pp_hwmgr *hwmgr,
+
 -- 
-2.34.1
+2.56.1
+
 
