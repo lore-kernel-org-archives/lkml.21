@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797450445;
-	b=xPFhawauSzs9Y66tAU5a9HOfqtE9cy6MRPWiAWlyF+d33PP5BqxGiEFAbFSIkEjI4K/y
-	 MOMLNu3kSf+5xVfEmqHYWSNXUcPwibn8r+rs4aYxP9iEyOhJ7HdHGu/h9b+JPa8ayUpoc
-	 vUIPwPN8vm56lOiSpC2Bd0lACA6dXooVxuCUR8q/VGZU9Z5RJg51oj3eU6qsX8Nzw/OLj
-	 +4Q3r+6GrB6l8cQD7GhDf0JHxdCn/WmW9BkQgDBKsXF0+SYwMAT8quNJlHZ4CDax2QM2G
-	 BXxLwqZ07GTshULasdUi3NpghCV8Obs8wpzPjBywhN+Fohy1d9PMUrTg+ydnV8CaRHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450445;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
-	b=flw1Cc4E45xc0aY5uUyim+Je+SDZTZG9HyttTd11Ml/iwyIQtuVGKy2ZrPIfvBidIVl9
-	 6pvp29zHpvpORub7oOe8eMBPp0m0hIBA0Vfb5ee/e0JXf3bHhBYiHlyBR2BPOYKp9hkZU
-	 JAIAsxptiEuWyWPK+IMTRaO61hYRuffo7G9Kv8wFqY337qm41DGee+R8PZ4Vb23BsXvv9
-	 7NBCYBhbRpnlavglxUZlcptOWmh0Wtjbt7n3j2iRAgvuAOWT7VtTLYrp3QksyIQK+jY0l
-	 yas4SdCqvWmU/fc/5CF+5fQoObfvfnNpHAr5KLwev/MSB62qkuPIwP03pfrC2Ryjzqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amT+HRtY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F16606A32D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:47:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amT+HRtY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797450444;
-	b=AoamNDPzAMxdYAoHzhc/KHuOqb9HBOhMcO5tiwtkokXADzYXs8wXGlkhhxcdrylrqzBc
-	 Nbtt4Y2RB6/hhCjSUoqXkm3ofWy+FKgEnqR3vsiUBcUYwqMMNM1u2ajJf4+kxGQQ08Ysl
-	 fAZt40XENSJLQAv++awiRqJW1TgRB4LHNUb/aHmuRXMA6bK3+OeNqDqFIu6uOI30izO2z
-	 YxAVsX4YZ6EJZX8FWEloH9zufLAme7NquwrMTtd42YE56zS/XHxFw4NdsHtUUdT5zUPJf
-	 JVdrPmZ30TnA03bNXo/tqcOt6ypyUaqXu0Fb3N6yyGuwK2sVRM5oA95FtS4xTk0xX6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797450444;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
-	b=Dy0GWz+UQkmOFtrjFzSgmBV8borYIAJm46B572iYh8beInPXb/EVq6AZ9qnYEZEjHSNc
-	 IuM96AoNdc7Glixjo21blNt/FULPjEHxjEgPmj2YC7Hevy39oMzPQZLNRLXVXeZ1A49wF
-	 XmbXL69UauO0OPxVHHGzm4uZhKIGcwUMhZw1JXPg+RjXJQnpTRx4dXqtoEw8iyZhTuuCC
-	 qmhFnVeDiDiKivIcbfPBKIf5beItQVV62Pe0G6SARBhV8KEWA37/nbalg7OjWLOb2UVms
-	 J1F6E6EYTWIL0HzmsL5mczD28lElqdiR/4LIKTujYf5UQrZm8AIIPNCbmARuhBLCWAQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797450449;
+	b=RmTMovdzL/lcOqpegPx4DRUCZy2G6F+32QUyW6YBctWx+M9re3yirnS3lDkwPy+/KSKF
+	 1w8D+QRQhIz7zcHrJKcPocYdo2Vb/E5Zf8Xw6Qa5mCVay6thiWAhkWtTiI/9MLYis4g4H
+	 snD58aBmp/sZ5AtedNz2hxHrtogSTX0xcbgDRSv6nOiIo+Crk5MDsDGfA145dr3TgG4KH
+	 74dWm2X93G92V2sQNZCdn3DR+vMxWSiIYtslJe9Tzq/pbgzrVWglC/mWgnBodXcYqb/np
+	 +I7wEqbF+fmtkLDN3O85SSIe4XCzpGLIM9whK/CZuN9Bj4u7VDym9V25i64kpPMi2sg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450449;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3hddL/YSqrnpCbi3JPPMQI+7DE2ekvGD+0LZnegZqp4=;
+	b=NeN4P2KqM7ikhfxCF6kltxXR5FUPhigPlfUA0Rw+f39iAjESNTJZYsKcrQHkz2/Gx77h
+	 h+1MH37+2CQDV6Oa/a04h9ovPwMEyyXsofhioqgvKiquGFF6WP9wgIX975DMbfD09Kvr9
+	 ZTY1AZ5a036NUgGwL+iECrwNYCULabFE0a/r+eD9XnHQB/m8Hj8N3eHyz+s1ES5j472dt
+	 TCKIY3Pm2T+cymfmA+15SENYv4Ctw0tEJ0Iz65fVsUdzsqMuXD8YIvtILsJqPH5Bmesea
+	 xUxPVRQOc2QUJIi8rwWUleSOk2AX8HTOPUF871+zVgRZt7gc1tw+kwsxyc/iTl5HxiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="bk3+6i3/";
+	arc=none smtp.remote-ip=79.135.106.28
+Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D67F61F00936;
-	Wed, 16 Dec 2026 19:47:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797450444;
-	bh=w8P1ArlBBxla5HU/qS2B2PcMgLEq3zwZp6kL8sQkw98=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=amT+HRtYwDoQr2612eUkT2JyfC+DNldYEU17VgIzE9TYHiWFMv8OyvTFyb3sQ4hF6
-	 5rI2Cd1DhKW1wrilpwQb7zAXUjBU4unM8Px7roH2MuJedvhxv92p/0lNQSM1ILQ4dY
-	 oAnbRyHoPjO5M96ZDWxqyiM164z2/3rvj4MH1+71tgBjmfHMqgTNxiOFUnFB2oNzoR
-	 IKNiQFVuT4poZUcd9KxjNP6t5Ym1TVMKyE5SFpKpvbY3QCCoy4p0KXS3PpIyV+hNEv
-	 7eJh2wXvN6dHVhn8LP517fLVBX4niZIjPpa48yfVtAND0thSTohbteRhIOOPwCzg+/
-	 WMdkQwGZhQiiQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67CC7548AE;
-	Wed, 16 Dec 2026 19:47:23 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 12:47:22 -0700
-Subject: [PATCH v2 2/2] drm/print,dyndbg: restore __drm_debug to uint from
- ulong
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A76606A320;
+	Wed, 16 Dec 2026 19:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A76606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=bk3+6i3/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797450436; x=1797709636;
+	bh=3hddL/YSqrnpCbi3JPPMQI+7DE2ekvGD+0LZnegZqp4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=bk3+6i3/nBe7LT+qAPyP4N0v4atMOuTRMsriZ329DHjkBnuncFmjmw/6ji0/YzfN5
+	 Z15CXB/2tHKmG+oUU1KlkNio+CCpdpUmdSeFmruOybhSl2VYQ/14/yUsxoqgEdQ96j
+	 939s6i6jqef1ra3OlIO4TTOsGceB83a3RPuOVZ9LQOMgwiBy911nyhGBcdizT6dol/
+	 jYW/HfClewHqnG+PwAQSNP1KlkAMTuie0wI3C9aP5PA04qgV5CpoiwMTabRk1L423T
+	 tbMfKgbUOP1tsA38odWhFAQoJcMNgMFz/S8hZlDLzLAEpMJXIpLc5QZDuewAgD3do1
+	 7qkCIGKhYyGlg==
+Date: Wed, 16 Dec 2026 19:47:06 +0000
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, angelogioacchino.delregno@collabora.com, sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, matthias.bgg@gmail.com, p.zabel@pengutronix.de, ehristev@kernel.org, chun-jie.chen@mediatek.com, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
+Message-ID: <tXhSn7llKV2eNi4VbDRhWusJs2wZ4fa6Q-aADtfxhf1FO3RL4iRJcjXXFpDPcIrVZT9zux2cy4ZmheYm5NZ0VoJ7F-mx63EgYTtjY_JsSOk=@protonmail.com>
+In-Reply-To: <20261216193252.855398-1-venkat.yadlapati@yahoo.com>
+References: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com> <20261216193252.855398-1-venkat.yadlapati@yahoo.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 869797b7034f6abe74cb88619687f9ad0e459bcd
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,160 +64,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-drm-print-rd-mostly-v2-2-64906b347d03@gmail.com>
-References: <20261216-drm-print-rd-mostly-v2-0-64906b347d03@gmail.com>
-In-Reply-To: <20261216-drm-print-rd-mostly-v2-0-64906b347d03@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jason Baron <jbaron@akamai.com>, Andrew Morton <akpm@linux-foundation.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797450442; l=5086;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=eas3Enj72cy5HyxvJIJLFk8ksG6u9MHGL2Mg4irO398=;
- b=gwhpDGKpItVFWiuKfRWnsHs3ORZwYwTiG2EUWL4aSLZXnqRi9hRJnjJx5QdrWUWSozx396+lt
- NLkDU/6ZMoYCyZPA2vcSodG/lJ2/NXrsx05GJcO3vSbauTP33Gh2lG9
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Jim Cromie <jim.cromie@gmail.com>
+On Wednesday, December 16th, 2026 at 9:33 PM, Venkat Yadlapati <venkat.yadl=
+apati@yahoo.com> wrote:
 
-Restore __drm_debug and struct ddebug_class_param.bits to uint from
-ulong; 64 flags is more than we will ever need, and is not effectively
-usable with the interface:
+> Hi Roman,
+>=20
+> On Tuesday, December 15th, 2026, Roman Vivchar wrote:
+> > Hi,
+>=20
+> Thanks a lot for the detailed review. v2 is out, rebased on clk-next
+> and with you on Cc:
+> https://lore.kernel.org/r/20261217-aries-clk-v2-0-139ceab08d3f@yahoo.com
+>=20
+> >> +=09PLL(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, MMPLL_CON3, 0xff000000=
+,
+> >> +=09    HAVE_RST_BAR | PLL_AO, BIT(23), 22, MMPLL_CON1, 24, 0, 0, 0,
+> >> +=09    MMPLL_CON1, 0),
+> >
+> > Why this PLL is marked with PLL_AO?
+>=20
+> The MediaTek kernel votes for mmpll, univpll and imgpll through a
+> hardware voter. I had used PLL_AO in place of that. In v2:
+>=20
+>  - imgpll loses PLL_AO. Only muxes that Linux enables itself use it.
+>  - mmpll and univpll keep it, with a comment. mem_sub_sel is controlled
+>    by firmware and never enabled by Linux, and it can select either PLL,
+>    so nothing else would keep them running.
+>=20
+> >> +=09PLL(CLK_APMIXED_MPLL, "mpll", MPLL_CON0, MPLL_CON3, 0, PLL_AO, 0, =
+22,
+> >> +=09    MPLL_CON1, 24, 0, 0, 0, MPLL_CON1, 0),
+> >> +=09PLL(CLK_APMIXED_IMGPLL, "imgpll", IMGPLL_CON0, IMGPLL_CON3, 0, PLL=
+_AO
+> >
+> > Same.
+>=20
+> No topckgen mux uses mpll, so Linux has nothing to manage there. v2
+> doesn't register it.
+>=20
+> > This SoC has no apmixed gates?
+>=20
+> Not that I can find. The MediaTek kernel for MT6983 registers only PLLs
+> in apmixedsys, while MT8188 and MT8195 have the SSUSB 26 MHz enable
+> there.
 
-  # 64 bits would be unwieldy here
-  echo 0x12345678 > /sys/module/drm/parameters/debug
+There might be some random writel in the downstream... but given the
+complexity of newer SoCs... this is probably controlled by the bootloader
+or coprocessor.
 
-drm_debug_bitmap.bits points at extern __drm_debug so dyndbg updates
-it as shared state for drm_debug_enabled() and other ad-hoc debug
-checks outside classmaps' remit. That pointer coupling requires
-__drm_debug, module_param_named(..., uint), and
-ddebug_class_param.bits to change together in one commit.
+> > I don't think this needs comment in the driver. You can put Link: tag i=
+n
+> > the commit message for vendor driver reference.
+>=20
+> Done in v2.
+>=20
+> > Split to dt-bindings/{clock,reset}/mediatek,mt6983-infracfg-ao.h
+>=20
+> Done in v2: one clock header per block, plus reset headers for
+> infracfg_ao and for the two ufscfg blocks.
+>=20
+> > Remove _ck suffix in both bindings and name. The _ck in their downstrea=
+m
+> > simply means 'clock'. Same for _rg.
+>=20
+> Done in v2. This gives apll12_divN and tl_p1_sel. The fmem gate is gone
+> entirely, see below.
+>=20
+> >> +=09/* I2C bus clock, not part of the I2C binding */
+> >
+> > Should the binding allow this clock instead?
+>=20
+> perao_iic and perao_ssusb_pclk are bus clocks of the whole I2C wrapper
+> and of the SSUSB APB interface, not of a single controller. As on MT8196,
+> v2 doesn't register them, so they stay as the bootloader left them, and
+> nothing is marked critical.
+>=20
+> > Is clk26m a correct parent? If it's 250M, then it should be some PLL
+> > divider.
+>=20
+> The MediaTek kernel says clk26m too, which can't be right for a 250 MHz
+> clock. It most likely comes from the PCIe PHY. Nothing uses PCIe on this
+> SoC yet, so v2 drops the PCIe gates. They can come back with PCIe support
+> and a correct parent.
+>=20
+> > Is the ulposc clock defined anywhere?
+>=20
+> Only as a fixed-clock in the board DT, which isn't part of this series.
+> v2 registers the 260 MHz oscillator in topckgen, as MT8188 does.
+>=20
+> > These look identical. Consider having single disp_parents and then usin=
+g
+> > it for disp and disp1 muxes. Same applies to other parents.
+>=20
+> Done in v2, for all identical arrays in topckgen and vlpckgen.
+>=20
+> > Don't abuse CLK_IS_CRITICAL for this. You can tell users to use
+> > clk_ignore_unused until the DT is mature, or model it as power domain,
+> > since mediatek driver allows to bind clocks for these.
+>=20
+> The MM_INFRA power domain already takes mminfra_sel in the DT, so v2
+> just drops the flag.
+>=20
+> v2 has no CLK_IS_CRITICAL at all:
+>=20
+>  - As on MT8196, the bus muxes and the muxes of firmware-run blocks are
+>    registered without their gate.
+>  - The infracfg_ao gates used only by the secure world and the memory
+>    subsystem aren't registered.
+>=20
+> I also booted without clk_ignore_unused, which I hadn't done before. Thre=
+e
+> more muxes must stay on, so v2 registers them without their gate too:
+>=20
+>  - mcu_acp_sel: turning it off hangs the SoC at once.
+>  - peri_hf_fmem_sel: turning it off hangs the SoC at once.
+>  - ap2conn_host_sel: turning it off makes the connectivity power domain's
+>    bus protection time out.
+>=20
+> >> +=09/* DVFS resource controller, not handled by Linux */
+> >
+> > Is it? There's dvfsrc driver, unless you mean some coprocessor (SSPM or=
+ SPM
+> > )
+> > controls it.
+>=20
+> You're right, the comment is wrong: mtk-dvfsrc exists, and its binding
+> takes this clock. It doesn't support MT6983 yet, though, so nothing would
+> enable dvfsrc_sel. Until it does, v2 registers dvfsrc_sel without its
+> gate, as MT8196 does. Once MT6983 support lands in mtk-dvfsrc, it can
+> become a normal gate that the dvfsrc node consumes.
 
-Accordingly, update lib/dynamic_debug.c to pass the local unsigned
-long `old_bits` to ddebug_apply_class_bitmap() (which uses
-test_bit()), format with 0x%x in param_get_dyndbg_classes(), and
-shrink DD_SYS_WRAP's backing variable in lib/test_dynamic_debug.c to
-unsigned int.
+I think it would be painful update clock drivers with each peripheral.
+I can't tell if it works, but you can say that DT needs clk_ignore_unused
+in the commit message or add bootargs property in the DT with this kernel
+option. Perhaps someone else has better idea.
 
-Fixes: b9400852c080 ("dyndbg: add drm.debug style (drm/parameters/debug) bitmap support")
-Fixes: f158936b60a7 ("drm: POC drm on dyndbg - use in core, 2 helpers, 3 drivers.")
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
- drivers/gpu/drm/drm_print.c   | 4 ++--
- include/drm/drm_print.h       | 2 +-
- include/linux/dynamic_debug.h | 2 +-
- lib/dynamic_debug.c           | 8 +++++---
- lib/test_dynamic_debug.c      | 2 +-
- 5 files changed, 10 insertions(+), 8 deletions(-)
+Best regards,
+Roman
 
-diff --git a/drivers/gpu/drm/drm_print.c b/drivers/gpu/drm/drm_print.c
-index 50cdeb1b15e2..2e7685849f44 100644
---- a/drivers/gpu/drm/drm_print.c
-+++ b/drivers/gpu/drm/drm_print.c
-@@ -40,7 +40,7 @@
-  * __drm_debug: Enable debug output.
-  * Bitmask of DRM_UT_x. See include/drm/drm_print.h for details.
-  */
--unsigned long __drm_debug __read_mostly;
-+unsigned int __drm_debug __read_mostly;
- EXPORT_SYMBOL(__drm_debug);
- 
- MODULE_PARM_DESC(debug, "Enable debug output, where each bit enables a debug category.\n"
-@@ -56,7 +56,7 @@ MODULE_PARM_DESC(debug, "Enable debug output, where each bit enables a debug cat
- "\t\tBit 9 (0x200) will enable DRMRES messages (managed resources code)");
- 
- #if !defined(CONFIG_DRM_USE_DYNAMIC_DEBUG)
--module_param_named(debug, __drm_debug, ulong, 0600);
-+module_param_named(debug, __drm_debug, uint, 0600);
- #else
- /* classnames must match vals of enum drm_debug_category */
- DECLARE_DYNDBG_CLASSMAP(drm_debug_classes, DD_CLASS_TYPE_DISJOINT_BITS, 0,
-diff --git a/include/drm/drm_print.h b/include/drm/drm_print.h
-index 0805903c093b..d3c302a770e9 100644
---- a/include/drm/drm_print.h
-+++ b/include/drm/drm_print.h
-@@ -39,7 +39,7 @@ struct drm_device;
- struct seq_file;
- 
- /* Do *not* use outside of drm_print.[ch]! */
--extern unsigned long __drm_debug;
-+extern unsigned int __drm_debug;
- 
- /**
-  * DOC: print
-diff --git a/include/linux/dynamic_debug.h b/include/linux/dynamic_debug.h
-index 05743900a116..dc21e3a8e86f 100644
---- a/include/linux/dynamic_debug.h
-+++ b/include/linux/dynamic_debug.h
-@@ -124,7 +124,7 @@ struct _ddebug_info {
- 
- struct ddebug_class_param {
- 	union {
--		unsigned long *bits;
-+		unsigned int *bits;
- 		unsigned int *lvl;
- 	};
- 	char flags[8];
-diff --git a/lib/dynamic_debug.c b/lib/dynamic_debug.c
-index 18a71a9108d3..644f87d6969c 100644
---- a/lib/dynamic_debug.c
-+++ b/lib/dynamic_debug.c
-@@ -681,8 +681,9 @@ static int param_set_dyndbg_classnames(const char *instr, const struct kernel_pa
- 				continue;
- 			}
- 			curr_bits ^= BIT(cls_id);
--			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, dcp->bits);
-+			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, &old_bits);
- 			*dcp->bits = curr_bits;
-+			old_bits = curr_bits;
- 			v2pr_info("%s: changed bit %d:%s\n", KP_NAME(kp), cls_id,
- 				  map->class_names[cls_id]);
- 			break;
-@@ -754,7 +755,8 @@ int param_set_dyndbg_classes(const char *instr, const struct kernel_param *kp)
- 			inrep &= CLASSMAP_BITMASK(map->length);
- 		}
- 		v2pr_info("bits:%lx > %s\n", inrep, KP_NAME(kp));
--		totct += ddebug_apply_class_bitmap(dcp, &inrep, dcp->bits);
-+		old_bits = *dcp->bits;
-+		totct += ddebug_apply_class_bitmap(dcp, &inrep, &old_bits);
- 		*dcp->bits = inrep;
- 		break;
- 	case DD_CLASS_TYPE_LEVEL_NUM:
-@@ -796,7 +798,7 @@ int param_get_dyndbg_classes(char *buffer, const struct kernel_param *kp)
- 
- 	case DD_CLASS_TYPE_DISJOINT_NAMES:
- 	case DD_CLASS_TYPE_DISJOINT_BITS:
--		return scnprintf(buffer, PAGE_SIZE, "0x%lx\n", *dcp->bits);
-+		return scnprintf(buffer, PAGE_SIZE, "0x%x\n", *dcp->bits);
- 
- 	case DD_CLASS_TYPE_LEVEL_NAMES:
- 	case DD_CLASS_TYPE_LEVEL_NUM:
-diff --git a/lib/test_dynamic_debug.c b/lib/test_dynamic_debug.c
-index 77c2a669b6af..2fb9b3889f67 100644
---- a/lib/test_dynamic_debug.c
-+++ b/lib/test_dynamic_debug.c
-@@ -40,7 +40,7 @@ module_param_cb(do_prints, &param_ops_do_prints, NULL, 0600);
-  * - tie together sysname, mapname, bitsname, flagsname
-  */
- #define DD_SYS_WRAP(_model, _flags)					\
--	static unsigned long bits_##_model;				\
-+	static unsigned int bits_##_model;				\
- 	static struct ddebug_class_param _flags##_model = {		\
- 		.bits = &bits_##_model,					\
- 		.flags = #_flags,					\
-
--- 
-2.56.1
-
-
+> >> +=09/* system timer (arch timer) */
+> >
+> > Are you sure about '(arch timer)' part? I think it's downstream comment=
+,
+> > but systimer doesn't feed arch timer on older SoCs.
+>=20
+> No. It came from a downstream comment, and v2 removes it.
+>=20
+> Best regards,
+> Venkat
+>
