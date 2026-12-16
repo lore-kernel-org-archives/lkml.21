@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381998;
-	b=i/Z39mjfb7ayAvr0qN1oOkDDXpdoXxzo3IEpkqf8jcNhAKhhigjCAXvsFRINT+OrcQFI
-	 OOVLv6Jjfp6OCV+zg60BAsKxK7Hq63OY68NGUleyIiGci4KUHc0fb28omzcv2ZU2Ztnl5
-	 lMqK2m7U/W6ruiNc+leMcDTbYj/6KDTqh29BAtABr+9bFsFX2ankricpEungcshWxzZ/T
-	 jdiaFjaziWjYtkzhfiMnL/QtK5DYaCV+rgerVbzS5s5K8yzIdx/lil1wyU5h6uwOlo3aq
-	 iRJZ9Oa59ff+zmlpr+Vx48/+RLkMe+3oqvgwcjiXhvElW14tjM5Bv/sLlVyx07MGvAQ==
+	t=1797381995;
+	b=ZiuCa2Wf75W1X3p+VbsaODxAxswNXqeIgO9U9UgoIcCD1cbTS0mBov61O40T5wAzUOMc
+	 OkRdzWOZB3f//WF0lPl72mOipi+u7TBf2YLtc+uXdtdvfFih/vf1oklwSxk8WTXilpur9
+	 pilT3NQ1R0OToxFArYX+HzlQW6uIb00FUlVpBNVWao2p1Tf5J1Qefnv7mvaKyLCgf7vyh
+	 YrQTxks1rqjr8BAktO2oyRzPYWxlvs3Rz+mC4slhPifCGkXiy9adLhFQYmfSiRs/8YYLz
+	 oOrOiqoxsTdj9p2tt4hQT35/czzpPuxoW3LxcQI2LQPwZjcn7NEOJqELzfPiQrPG+wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381995;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qSAa0NnQVQB3qbE4vIzxnKL9TLgLfWnwGEIeEwcbcYk=;
-	b=ozXd2O8j0fKRSJow4TcXpVBl8Vo9qjKOQ5QZY7bcrBVia5mzyEIfX5XTPai5KagHkEZQ
-	 MN4lKjgyeHOMZhPeLCyMRTd6vKBspcp3OliPXtFtGbPDSddb8K7aNx3ca5EXMWmlPc7Ij
-	 Po/2ahehdDPZUUZ3ogguf9LjJlmuuvhLoRRlAyMLH9o7vFuyjrAXdiyjj0MNw5YiaVGa9
-	 gBGMWw3owpxlYkMuzMUyf0Fc97EmpzWjnh/WvTmaX5OvHDQiWv+Jzk0zfKNleYJUhAPje
-	 i0olbh/2QJCpROUocHRXQU3IMoJnIBH/n/QQblUftyHRRkxmkbrP4kGYBkC9KfFPWQQ==
+	bh=zrO7cnKQhIA+F5I3eyLV+NcdNNM+CX/oKi0DrFcCRL4=;
+	b=c8yv+YLgOz2i0phofh2XUXDLAgS63cym36RYzZxgvNDNpZGRQzk8N/8Dc3WX70a1c8Gh
+	 7jxhfSr3hq1a+/2hWxgICyyFcoosS3khL9mG3WPeMj0nxW41nln37jII/ls9fBKn5HMPw
+	 1AUKpYSyNP+NH7WIrd2Gz/VyjH0aJ0p6qVccPtDKofM8DppF6WKwtma2F5PaTkDrhl4Wo
+	 5qAWYGdJgQke44DWAU8iOO63b0bK+k/dwyAepCBQn8tuoDKcIZRdeQNFQJFJG5gQu1aCU
+	 yc9rarBQ6miuW4PU5oHHmT+vdPJ9gfFy7rzJNEY0J8lWQzHwHXxvKsS8QJ7AIi8nXzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=As5wbZUM;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C2M9l+kF;
 	arc=none smtp.remote-ip=192.198.163.4
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8615060A3801;
-	Wed, 16 Dec 2026 00:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8615060A3801
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B62E606A6BD;
+	Wed, 16 Dec 2026 00:46:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B62E606A6BD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=As5wbZUM
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C2M9l+kF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797381998; x=1828917998;
+  t=1797381995; x=1828917995;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=E9Hqj8zZrYe6du4IN7JNcF7GwdU3tefjK4B73bquUh8=;
-  b=As5wbZUMvxrgErpDYqNvN572WuPCIoy9IwivWNLNNEj04zrhI8plWWx2
-   ft2/24e79MIDRg00c7iGZbXf4uh008xX8h4N61F9JofWI27upM48N3UyW
-   D++nL6BLmiTwrlg7+wMlTyW5zb8bz2nG+v5yPfuX+WSgn8SdRFo0k2WkX
-   OZBhBbgHXkJ2HtmS3gTmDyiXpBVfaAJr9vO2chSj8eBU+qmE3xXF6x32r
-   KcBg9tdt+QytxCtKoI0HV5FALI2oPDgonCUAVgfHhmv1kBuOO1stKcp0T
-   KlDog7XPSlgoiiWcxbPKdH1DEHD559rpPAnWHCe5vIjiBbhtJNtZFaUxG
+  bh=eY57cem4dXOjFtHEONgNY8ud4HGiDsasZxODT84FP38=;
+  b=C2M9l+kFa2el7zIXrAV7De66fJVy21dmPa5mr/gNHIrF0W4MMAFPBQ7w
+   /mTCxHW2IIZEfWZFLWNPEnCmYvrVTdGfPcXBZJU0ptk+HY+hacBKMK63v
+   zTnzu+dHPofhMRqKz3ilJ6U1CGFlIj7uJAnzBI61BeStseEPFcERf/ZCV
+   e3j5tBj9Q25xmKXd0i4CzRvUacDTsVLKpooDlPgylePCO+uSy9G/EyCot
+   X7BB/v8FVLcTATh5dQ3NjBYiUuindBbjMKqtwr7lBU3wWG+MWMnfC8wdN
+   3+wovPrhuoIt62BMjow9CxpMWhmVeR3cxoN/qpUgV+eSrbLGUpMGpF9tF
    w==;
-X-CSE-ConnectionGUID: krfS9467Q5CPsgBUCGhTFg==
-X-CSE-MsgGUID: Mf9wk8MwThegmS8aCX1Tuw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220430"
+X-CSE-ConnectionGUID: Rx9tkopuSA6KHnribhQo1A==
+X-CSE-MsgGUID: Z0p36+iFTveIXsrkBXWz9g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220362"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="1220430"
+   d="scan'208";a="1220362"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:37 -0800
-X-CSE-ConnectionGUID: ixptY9qGRWmQpu0fI8OCJw==
-X-CSE-MsgGUID: Yo23MqBxROO3jrx6AF0gMQ==
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:34 -0800
+X-CSE-ConnectionGUID: UWzBXsStQbivA5h9vyxe+w==
+X-CSE-MsgGUID: ksG6pkr+TJCAiLjjQl2OPQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17084849"
+   d="scan'208";a="17084817"
 Received: from jf.intel.com ([10.165.154.102])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:37 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:34 -0800
 From: Ehab Ababneh <ehab.ababneh@intel.com>
 To: ilpo.jarvinen@linux.intel.com,
 	hansg@kernel.org,
@@ -80,9 +80,9 @@ Cc: ashok.raj.linux@gmail.com,
 	linux-trace-kernel@vger.kernel.org,
 	peterz@infradead.org,
 	sathyanarayanan.kuppuswamy@linux.intel.com
-Subject: [PATCH v4 18/18] Documentation/ABI: Update IFS ABI doc
-Date: Tue, 15 Dec 2026 17:48:53 -0700
-Message-ID: <20261216004853.429364-19-ehab.ababneh@intel.com>
+Subject: [PATCH v4 11/18] platform/x86/intel/ifs: Move setting the scan test result into a helper
+Date: Tue, 15 Dec 2026 17:48:46 -0700
+Message-ID: <20261216004853.429364-12-ehab.ababneh@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216004853.429364-1-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
@@ -97,86 +97,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
+Move the code that sets the scan test result at the end of
+ifs_test_core() into a new helper, update_test_result().
 
-Add documentation for the new sysfs interfaces {status, details,
-addnl_details, cpus_ran}_list.
+A following patch records the scan results of every CPU in the test
+group, and this helper is where it sets the result of each of them.
 
-Signed-off-by: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
+No functional change intended.
+
 Signed-off-by: Ehab Ababneh <ehab.ababneh@intel.com>
 Tested-by: Yi Lai <yi1.lai@intel.com>
 ---
- .../ABI/testing/sysfs-platform-intel-ifs      | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
+ drivers/platform/x86/intel/ifs/runtest.c | 31 +++++++++++++++---------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-platform-intel-ifs b/Documentation/ABI/testing/sysfs-platform-intel-ifs
-index 2b922c2cd821..4f65f08eacb7 100644
---- a/Documentation/ABI/testing/sysfs-platform-intel-ifs
-+++ b/Documentation/ABI/testing/sysfs-platform-intel-ifs
-@@ -22,6 +22,10 @@ KernelVersion:	6.2
- Contact:	"Jithu Joseph" <jithu.joseph@intel.com>
- Description:	The status of the last test. It can be one of "pass", "fail"
- 		or "untested".
-+		When the test ran on a group of CPUs (see cpus_ran_list), it
-+		is "pass" only if all of them passed. Otherwise it is "fail"
-+		if any CPU failed, or "untested" if any CPU was not fully
-+		tested. status_list shows the result of each CPU.
- Devices:	all
+diff --git a/drivers/platform/x86/intel/ifs/runtest.c b/drivers/platform/x86/intel/ifs/runtest.c
+index d06b8678ea94..14e7f3838525 100644
+--- a/drivers/platform/x86/intel/ifs/runtest.c
++++ b/drivers/platform/x86/intel/ifs/runtest.c
+@@ -234,6 +234,24 @@ static int doscan(void *data)
+ 	return 0;
+ }
  
- What:		/sys/devices/virtual/misc/intel_ifs_<N>/details
-@@ -31,6 +35,8 @@ Contact:	"Jithu Joseph" <jithu.joseph@intel.com>
- Description:	Additional information regarding the last test. The details file reports
- 		the hex value of the STATUS MSR for this test. Note that the error_code field
- 		may contain driver defined software code not defined in the Intel SDM.
-+		When a group test did not pass, the details are for the first
-+		CPU with the reported status (see details_list).
- Devices:	all
++/* Set the result of the test from the scan status of @cpu */
++static void update_test_result(struct device *dev, int cpu, union ifs_status status)
++{
++	struct ifs_data *ifsd = ifs_get_data(dev);
++
++	ifsd->scan_details = status.data;
++
++	if (status.signature_error) {
++		ifsd->status = SCAN_TEST_FAIL;
++		message_fail(dev, cpu, status);
++	} else if (status.control_error || status.error_code) {
++		ifsd->status = SCAN_NOT_TESTED;
++		message_not_tested(dev, cpu, status);
++	} else {
++		ifsd->status = SCAN_TEST_PASS;
++	}
++}
++
+ /*
+  * Use stop_core_cpuslocked() to synchronize writing to MSR_ACTIVATE_SCAN
+  * on all threads of the core to be tested. Loop if necessary to complete
+@@ -306,18 +324,7 @@ static void ifs_test_core(int cpu, struct device *dev)
+ 		}
+ 	}
  
- What:		/sys/devices/virtual/misc/intel_ifs_<N>/image_version
-@@ -56,3 +62,43 @@ Description:	Write a number to load an IFS test image.
- 		Reading the file will provide the suffix of the currently loaded IFS test image.
- 		This file is present only for device instances where a test image is applicable.
- Devices:	intel_ifs_0
-+
-+What:		/sys/devices/virtual/misc/intel_ifs_<N>/cpus_ran_list
-+Date:		Dec 2026
-+KernelVersion:	7.5
-+Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
-+Description:	The CPU list of the last test. These CPUs share the same SCAN
-+		test engine.
-+		A rejected run_test write (e.g. for an offline CPU, or with no
-+		test image loaded) runs no test and leaves this file unchanged.
-+Devices:	intel_ifs_0
-+
-+What:		/sys/devices/virtual/misc/intel_ifs_<N>/status_list
-+Date:		Dec 2026
-+KernelVersion:	7.5
-+Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
-+Description:	The status list of the last test for CPUs sharing the same
-+		SCAN test engine.
-+		A rejected run_test write (e.g. for an offline CPU, or with no
-+		test image loaded) runs no test and leaves this file unchanged.
-+Devices:	intel_ifs_0
-+
-+What:		/sys/devices/virtual/misc/intel_ifs_<N>/details_list
-+Date:		Dec 2026
-+KernelVersion:	7.5
-+Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
-+Description:	The detail status list of the last test for CPUs sharing the
-+		same SCAN test engine.
-+		A rejected run_test write (e.g. for an offline CPU, or with no
-+		test image loaded) runs no test and leaves this file unchanged.
-+Devices:	intel_ifs_0
-+
-+What:		/sys/devices/virtual/misc/intel_ifs_<N>/addnl_details_list
-+Date:		Dec 2026
-+KernelVersion:	7.5
-+Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
-+Description:	The additional detail status list of the last test for CPUs
-+		sharing the same SCAN test engine.
-+		A rejected run_test write (e.g. for an offline CPU, or with no
-+		test image loaded) runs no test and leaves this file unchanged.
-+Devices:	intel_ifs_0
+-	/* Update status for this core */
+-	ifsd->scan_details = status.data;
+-
+-	if (status.signature_error) {
+-		ifsd->status = SCAN_TEST_FAIL;
+-		message_fail(dev, cpu, status);
+-	} else if (status.control_error || status.error_code) {
+-		ifsd->status = SCAN_NOT_TESTED;
+-		message_not_tested(dev, cpu, status);
+-	} else {
+-		ifsd->status = SCAN_TEST_PASS;
+-	}
++	update_test_result(dev, cpu, status);
+ }
+ 
+ static int do_array_test(void *data)
 -- 
 2.43.0
 
