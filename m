@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435590;
-	b=Jcala7EKHE/7gm9ooOFDtbSEDQdmnF5py8GXK/TRLwvX4mIbmMawpZAljWHbPC2sH7rd
-	 Fydxc8Hq42MjRG0E0WELJWUwuUIMPCfnLOrs4CjC4kb0gJXma1i0fK2q6RHiICYAIRb0w
-	 XlJ8i2I2rUWiCU+cU3CM0K8BHojJWDgQMdljmbV9sSMe38hI3DdL0t3oHuvzH9WV4boB8
-	 ASXo7w7y8aiMzrkc0TLVFFkkAd1c+ZN2Invu0o5tzefD7WOhFYcDSN2oYApH2CJkj2uZa
-	 OafjFeaBDIPzPmWY/2yKsF3Z6fH1qC0o2eqo7lROkgBt25BMXTNUN7GPI19enUfhJMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435590;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VBjhSwoOaoqCPSPKv8pZLXrwft4eQFoX6tEFxib/bgA=;
-	b=RGpF9Y+jlscOp1GQ4Io9ihDHuMZV+H5DRj485/jogLfNHqlzcCoKhqZmYUaYFSgl9kL8
-	 7kTTGSKi/9RQ/8I/SZbphUNzOm1kDoPCLP3bYjiD4OUctGcabODWkodOZ059IkV+WB7xL
-	 f/6RPB9hDnp9m1MbZLi9QMGcqxESvs0jOxpBQa5hI7P7OOcCM6MvbKGen6ASKe11yp3iu
-	 fyXGbxzdQz1vycovi1SAcir60TOHIGCJNSMNyEzGI0GNFZKhTCQUFP6wO5Ow5HpFTCPIF
-	 c0/u1r2WfBipeTEKoASdxy7mxfPxlynJZ0ixkCGV1nLwMgGrz3h7ZQmFEUl3KGGDiIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTfNtZRi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797435599;
+	b=MuKI4FuQ1RD4Ljaw6ZyyR1Wit99DuiwZSIuy9cMUPRvqwx4vxDD9kkKshM+6tdSk2UTC
+	 MWETp9ODO/sLEQlpr39SW+leQ85hH7yLeH7wiXdjZHrvyBEIC9GZLsU129yzQynphgPxH
+	 dhqw836LgFtvLZCf5Z7RttgLCCxeLv7VsWerRf0zoUOyzvrMAj2OAHs3YJ2v05OtU9fPU
+	 EzfYHFOR12n+E3CvhSRU23v3BuR6uZNoNBZXQAEu8ryccDvglhDqSlfoOwuTpwQAK940g
+	 /5+llVBqx8fqeMX5RmpFSm6WWoIAUMEzhyrzKFm+MjeiHo3CZ4xuE5zrF0vXQ7g1aWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435599;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=w42wsqaoPXJK56bcaPhvcoStL3tJ8ZZ/zGFyvAs8D+8=;
+	b=qFU4A2qRi8zhmsWEtKa/g9x2KtCXZmiFhw6lFYct5gRID1NPZhT0akkokevomBSLfqkc
+	 UCDf32mQ9OZoGfODdrH/k0adUcydgPRcKPUysOvnKBl2kcI4hs5dDg989bgG4Vqs3jHZo
+	 58Ehoc6xXZrLri1z3JsGhvE8xwX0cIOhJF4RD95mroTddIDmhodyo/DnM/+Ze8rF8ND5Q
+	 e9Lue3rfzoZDlLabBu4HiF1/zDxloo+M5nY+Dp1zZsOx/2EFsX7rAtDcLb3yn/MK7RL/r
+	 DgzoIY9boIi+BelAKRL4NWqCgxx+mfQkfnONfqle1z6XWAC0KJmMei6ArrDY+HgrlsA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rBNocsM7;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8ACE606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8ACE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BD8606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BD8606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTfNtZRi
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5604077255bso7987601cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:39:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797435589; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dm54k3get8k9UE+nazgCWoTHfBKYqv+33YiSTxDjV/AF/buksx+Uf3q6IlvnDKhrFh
-         fPUcN5RaoF0p4PIxNqJQdOzlpTzNaeG7KO4RnP4ieNlQKimFnBtXrkGh42acaVuwSih1
-         2gyI6nm9tOAxD5AABft73d2NFtGgi+I8A3B9sVRG9K/eWELgFpvDb5QhWIHPicxrq3C6
-         o7yipoXgijRmgdU+sVuTuP1ZK22Zdg45+JevFNo+np8cN2y6Sc7+umBfK5nebKDs/fUy
-         dHETbTumh0mgTs72C6l2JFRe+wnzB9Mgv+MxNC1RX2GP4VGp4VNrDPPLBUwgb5aQYCSy
-         vWiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VBjhSwoOaoqCPSPKv8pZLXrwft4eQFoX6tEFxib/bgA=;
-        fh=cxvFTxPOLN8tk8JSjrunqMuMYNAb0HyO/SjHt3qHwrs=;
-        b=LkKWDcqrbE5MUoxhV8u8P34zxO0N0Zbz68xXMFXFEIdLd+4WsshQQXnCPbZhPjna7a
-         GIiAsXRL2MPw+rnJ+fY6HazL61s8EMYih0ZoAh+HdwZgYirglOq6FWuo9ApSEdnec1sE
-         7oGPCE6BTuw3jYRhrUxVSGhnwsUei3mE6LPICE6fDKbcXVZwQyyGnnvQB8ylVJwoGubK
-         ZRDAEMuSc9f8gbBd3adL+0mxkkltrLL/p43B8Tck9CTYoWc55m3B/MeDLJsvBuV3Z/zY
-         o+Qr1vrBzd+WJOpNY8T6dS4bg4wjREehmHTab2aqKuY11lWV02QIksGGZ3iv9SQDJQTg
-         MmuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797435589; x=1798040389; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VBjhSwoOaoqCPSPKv8pZLXrwft4eQFoX6tEFxib/bgA=;
-        b=XTfNtZRitGsk2yEcDuxk5V2pyibdMV2WVoFmvF1tWTUSPeblkgNuDRIPd6R4JslCA3
-         yHPcqCrPnLP/uVIchMd4IpvNRFt8o3Oie7b4f5GPctc3t4lV6DOX9ZV6ZehhuyZ1fWaR
-         NXl89U56KgidMygaKYJ7z24/IoLtKVwTwzIHV8RYVhXResevnUjG1sb/MMsX2eoRhUtM
-         9Jy+KrdBXs0b25v2WJwpxYEDNIPZw3cik+n92Uox00dqCdjq3/sADfposYj1/vc0j87x
-         bill3YjeB8pGk+G5jqgFDjPE02aCTQLnckm0xDDYIRlFMWipgkfxxIuefLm2cmzOmOr3
-         0ATg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435589; x=1798040389;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VBjhSwoOaoqCPSPKv8pZLXrwft4eQFoX6tEFxib/bgA=;
-        b=y3B6/I1I37VptI0PjFZZLApOyrICgGx2/8XAFHVDdIwhzp23gMGZ1y2tdXC8351ueP
-         EkdGm79fMKzWez+WcPRHokTx7X9xhXv8LRTWrauLRCd3Bvhz0BD58qFsOrN8/90WFUJZ
-         juNz3LQlvJUCR21akIP3Q45wHfNWSIeShzjQF9cAbsBbxNI1mgyMZASow3VFVHusI0vU
-         To8HWUxjzKqJicsHCguZtEH/uh1jTgpB2f8hcewWEfpmCChBwTV7FcqmMVNaLA5nAMca
-         kcp7vpRIPROjQaN9D7jDSbewiEGa27hAiMK1DQ2f5y60v8Zys2PbOAwhvCfo2itkKJ/R
-         cB9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFLohccstDYD3Xfuc0he7BaQ2c2svZ4IYLSpJKv1m6l3v6KLKg44QoE/q2Wk+ShiQfAmttBdUpzjtHiufU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEm+REGySWsuImj2H2ePw7eo9MaJK1QmTfwWHtqFJ6KlxGKDoG9
-	kWgxaFXaqE0DN1rGfDjB0rUdQwjEaKNyi/UV82lMIpItJYq3QR1FsXcMfkPKO8ltUlF4JauXOKX
-	Sr79Uak3XLnO/6kcYWPayz6nQ0Nkc+4o=
-X-Gm-Gg: AZFdTZc6ojqPX+CKHzTdg6c9IbzFmMiTAVhZfaK50ViQdpMaXiXXtOpqNWBRI+gFfcg
-	TTbBtPFqh95zj6CUyNLKcb+eR9/LDPFSD5sbzEDzYx91fD22vcIwQwx5QlJVKvNG4c2tY7t/O/A
-	HoxsBXFhzjbcb6ww5dNShyfJXhbMT10Wgf+CvmNJWUTjPFvw2QWm2w99mJ1H9rwy9865AVEjTK6
-	d87TIHqg1Hgg8BQknqqLM/u+XhXxlHS4cONrxuXoFcfaLDO4oz3UBiyrbfkTwKM8b2bh9mYzhyh
-	9L6Tmp+aTgwrttbx+wHM5DmluxmO+GcABGoDoukwQ64coQHuxSTW4yDlrIGgfr9XNQ6w9W6N4oo
-	FiSw5AgaZbgXULPL0YurA64jlmYBIjvEca0CsGOGH7m3uXBbZhqUxqG8Kvg8A8qJNHKM2HeWgiM
-	c=
-X-Received: by 2002:a05:622a:8c9:b0:560:4203:6aab with SMTP id
- d75a77b69052e-560420373abmr30296731cf.15.1797435588586; Wed, 16 Dec 2026
- 07:39:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rBNocsM7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797435586; x=1797694786;
+	bh=w42wsqaoPXJK56bcaPhvcoStL3tJ8ZZ/zGFyvAs8D+8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rBNocsM7njFaQ6kkrxMXNhrH+ZJfh3jytWU8uRjOGStG/UAXZ4tCzdT51z3TiTvTc
+	 GrKjT44WqFq41Ay0BrEjzeRFaIejaaJpsXmkgkybqjUJ6QNQXpkmT3QU3TC1qmmqsi
+	 Tvr6/iVLeZfdQLPcTZf10L1veryv3x9tjlZRviomo7ExQqO6KGMuDG07bmh5tr8T13
+	 BW2bekIonN4yJVIC5Zy7EkKLyh4cC9fKNdE7//0hBmMtV9+wdpIf4WSNMWPy4bPlwW
+	 TGELL+wuKEVan6EPh2dNHVkQnNU4oMWGUvD2+3B+7Owq9dlGVsBCdbWgJ+h2GssR4n
+	 QadbyUYnkJSdA==
+Date: Wed, 16 Dec 2026 15:39:43 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Zaeem Mohamed <zaeem.mohamed@amd.com>, Ovidiu Bunea <ovidiu.bunea@amd.com>, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, Duncan Ma <duncan.ma@amd.com>, Alex Hung <alex.hung@amd.com>, Charlene Liu <charlene.liu@amd.com>, Roman Li <Roman.Li@amd.com>
+From: Ali Burak Sert <lckt0@protonmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>, stable@vger.kernel.org
+Subject: [PATCH v2 3/3] drm/amd/display: Bound the DCN 3.5 and 4.2 SMU response waits
+Message-ID: <20261216-dmub-bound-waits-v2-3-2dbea3e09f00@protonmail.com>
+In-Reply-To: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
+References: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
+Feedback-ID: 43716506:user:proton
+X-Pm-Message-ID: 6e17d3d964f1aef10977741f7367886cba54a0a9
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,62 +64,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211100320.55882-1-trevor.wu@mediatek.com>
-In-Reply-To: <20261211100320.55882-1-trevor.wu@mediatek.com>
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-Date: Thu, 17 Dec 2026 00:39:38 +0900
-X-Gm-Features: Aa3M54q7HcmIQoXwfecjmM-p8WFUCLY2t2wnuDm9eUEzGF6aTmZwgruBp1pHysc
-Message-ID: <CAKr_iV7VU=uwkZMZ5f9c=431DvgAd5yRMwSfpec3tqj44tEc4g@mail.gmail.com>
-Subject: Re: [PATCH 00/15] ASoC: mediatek: add MT8901 audio support
-To: Trevor Wu <trevor.wu@mediatek.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, 
-	linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, Weiyi Hsieh <weiyi.hsieh@mediatek.com>, 
-	David Cemin <dcemin@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Trevor,
+[Why]
+dcn35_smu_wait_for_response() and dcn42_smu_wait_for_response() poll the
+SMU response register up to max_retries times. When disable_timeout is
+set, each iteration also does:
 
-On Fri, Dec 11, 2026 at 7:03=E2=80=AFPM Trevor Wu <trevor.wu@mediatek.com> =
-wrote:
->
-> This series adds audio support for the MediaTek MT8901 SoC. The audio
-> front end (AFE) is described by ACPI and its memory interfaces are
-> connected to SoundWire links, so the series adds the AFE platform
-> driver, a SoundWire DAI, and a machine driver for boards whose codecs
-> are attached through SoundWire without a DSP.
+=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+=09=09max_retries++;
+=09} while (max_retries--);
 
-This patch has been applied by Mark Brown [1],
-but I have some questions for you.
+The increment cancels the decrement, so the loop only exits when the SMU
+answers. If it never answers, the caller busy-waits in udelay(10)
+forever. disable_timeout is set by default on DCN 3.5, 3.6, 4.2 and 4.2b,
+so this affects production systems, not only debug builds.
 
-1. Why were Sashiko's comments not addressed?
+Removing the increment alone is not enough. The callers pass 2000000
+retries of 10 us, which is about 20 seconds per wait, and
+dcn35_smu_send_msg_with_param() waits a second time on timeout. This
+value has been in dcn35_smu.c since DCN 3.5 support was added, but it
+never had an effect because the flag cancelled it. It is above the
+10 second hard lockup threshold, and these messages can be sent with
+interrupts disabled. The other DCN SMU helpers (dcn31, dcn314, dcn315
+and dcn316) pass 200000, about 2 seconds.
 
-Sashiko's comments were useful. Some of them point out potential bugs,
-while others suggested code quality improvements.
-Have you reviewed them?
+[How]
+Remove the increment and use the same 200000-retry bound as the other
+DCN SMU helpers. A slow SMU is still waited for. An SMU that does not
+respond now ends the wait, and the send_msg functions take their
+existing timeout paths.
 
-2. What about S32_LE?
+The worst case for one dcn35_smu_send_msg_with_param() call becomes
+about 6 seconds: the wait before sending, the wait after sending, and
+the second wait on timeout.
 
-NVIDIA reports that S32_LE causes severe distortion [2].
-Have you tested it on your hardware?
+Fixes: cc6201b773f1 ("drm/amd/display: Add disable timeout option")
+Fixes: bd096a56da7c ("drm/amd/display: Add dcn42 DC resources")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
+---
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c | 9 +++------
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c | 9 +++------
+ 2 files changed, 6 insertions(+), 12 deletions(-)
 
-3. What about jack playback routing?
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c b/dri=
+vers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+index 9d8f81c3d..66bb48c12 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+@@ -125,9 +125,6 @@ static uint32_t dcn35_smu_wait_for_response(struct clk_=
+mgr_internal *clk_mgr, un
+ =09=09=09msleep(delay_us/1000);
+ =09=09else if (delay_us > 0)
+ =09=09=09udelay(delay_us);
+-
+-=09=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+-=09=09=09max_retries++;
+ =09} while (max_retries--);
+=20
+ =09return res_val;
+@@ -139,7 +136,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ {
+ =09uint32_t result;
+=20
+-=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09ASSERT(result =3D=3D VBIOSSMC_Result_OK);
+=20
+ =09if (result !=3D VBIOSSMC_Result_OK) {
+@@ -158,7 +155,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ =09/* Trigger the message transaction by writing the message ID */
+ =09REG_WRITE(MP1_SMN_C2PMSG_67, msg_id);
+=20
+-=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result =3D=3D VBIOSSMC_Result_Failed) {
+ =09=09if (msg_id =3D=3D VBIOSSMC_MSG_TransferTableDram2Smu &&
+@@ -173,7 +170,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+=20
+ =09if (IS_SMU_TIMEOUT(result)) {
+ =09=09ASSERT(0);
+-=09=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09=09//dm_helpers_smu_timeout(CTX, msg_id, param, 10 * 200000);
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+ =09}
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c b/dri=
+vers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+index 5e8d979f2..7f994a3f5 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+@@ -117,9 +117,6 @@ static uint32_t dcn42_smu_wait_for_response(struct clk_=
+mgr_internal *clk_mgr,
+ =09=09=09msleep(delay_us/1000);
+ =09=09else if (delay_us > 0)
+ =09=09=09udelay(delay_us);
+-
+-=09=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+-=09=09=09max_retries++;
+ =09} while (max_retries--);
+=20
+ =09return res_val;
+@@ -131,7 +128,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ {
+ =09uint32_t result;
+=20
+-=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result !=3D DALSMC_Result_OK) {
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+@@ -149,7 +146,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ =09/* Trigger the message transaction by writing the message ID */
+ =09REG_WRITE(DAL_MSG_REG, msg_id);
+=20
+-=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result =3D=3D DALSMC_Result_Failed) {
+ =09=09if (msg_id =3D=3D DALSMC_MSG_TransferTableDram2Smu &&
+@@ -162,7 +159,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+=20
+ =09if (IS_SMU_TIMEOUT(result)) {
+ =09=09ASSERT(0);
+-=09=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09=09//dm_helpers_smu_timeout(CTX, msg_id, param, 10 * 200000);
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+ =09}
 
-NVIDIA reports that the current DP allocation breaks jack playback on
-single-link systems [3].
+--=20
+2.56.1
 
-Do you plan to send follow-up patches for these issues?
 
-[1] https://lore.kernel.org/all/179735671902.5619.17136034217708297842.b4-t=
-y@b4/
-[2] https://github.com/NVIDIA/NV-Kernels/pull/567/changes/d6c46e9a934ea2356=
-80dafa13ac0f132afe60ae0
-[3] https://github.com/NVIDIA/NV-Kernels/pull/567/changes/94e6c7676f41c6e76=
-025b9e0fb345ba807fb6853
 
-Best regards,
-Akari
