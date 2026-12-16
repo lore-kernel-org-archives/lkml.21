@@ -1,117 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417180;
-	b=WbkvCLmNN8hzrQv2Vn5BLAxIz8vlCHOvK0wGQDY4vbyidRg5d95fNm+AwfUWhP0PzwPq
-	 2k3t+4IYjbHsJkjdk2dMf7S9t6aUSfMHq/no/o3nKRm6aMGQKqlzzrHR3gcYRZ5BYn+Cw
-	 1HZU/3cBFsABbhNfQI9Z4p3isi5dNgElBsS0eHEhqa6T+VdE1EMcKT9vPsLrfmGNffy+n
-	 YePQwyFXJLPlER2eHr4VIQ8rp6+dRwhKb0r2uwqWf2y273O02GwlbLVvkLffS57cKoMS3
-	 oIBIxYmsSJp1YvxWtiBxMMSXfxVHHDIgN3tWWIlKXD7wgLjVxE0yEr3m1V60H8nNBXw==
+	t=1797417189;
+	b=xKPdjNlpqH44a62cS9Ba2esuNDchxwgj7NFlJcLCSkNQTrLSVVPoPsEXu1Nk+rd63qPS
+	 Jjk+q3Hdfq2U1HXoCHaNwf80ULWjD99Sehb2yxGGJxobE8IUuOZr1PCg0SFKihvqufN89
+	 9BgiZC/4//0yjSyCml+nwqQBhUP20TCihVfaqgQnNTC9LPEx5B9xDrbk2immqs0aXNIW7
+	 kFQKpeFGDG3+ZURDqZYGlkT+N/4dfJihKKwytzR5uEW+U1efC1p05bdroBF/+AaOf11Pp
+	 pOdO+7AAGh8yTTnTMTDMI1OMCHoVpPHGslBPG6liDlr4k89Wbb9FCIl1eSnvqvi027w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417180;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iqI23iLlZC3r1a2TmyY5rvs8rubynmZ77j2kJp+Oja0=;
-	b=kQwygKyN5K/RPr3ltNPnYcuYV5du77VGF6Yb+KvH7GsGLAcrvbvrWw2/GeaC3vEM0aMA
-	 F07LRWveP7j4FWNz1RZGf55/c86CjW7cuyCUEbSmZn3pW7BPPybVeeskMp3032nEK9IxL
-	 rKYoiNJWLgp+8EuZfcL+frZKCgV+l7iY3un31G2D7valg7Ru46jvm8vNHhCr3+7Z52MRr
-	 nM+ONib3GWaJ5SHBzPIJUezy6SHRz/Mh88QAvoLSpyAnssM++x5SzJTgv3e3u44ceXPsS
-	 k452Wpt5ceDi9eTf2ZR5oYxCmI7Eud3d9oX0PGC78C3hscY8NB6tFCg/kso0UeordWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417189;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=0CtDqPf4WWGiuHoq3DfCdI6tCzB7V+4hWn1x+6VOLGs=;
+	b=geYsGSQmg6kfYFK1EcaQXmgHGmEsL14V4lZM7Wh22t80QctGHICs7hR8gWgFXWzyStf4
+	 +mQX9753SQJrb77U8lswgHTdy15BiC2uxlENxSlSpOYA7mM+Q3ZueIpRRnHDD8t7cEKbu
+	 i9wIR/reccyyDVY4sjuQrP/dbb7ele1y+2DffEKdq4RJHbG4nJfkdvvYh8Ppv+A85vCm2
+	 7h+43ZxjAiipkKaQZp9aAequ+LhYYIuAPmg9tQzxtMGUD+4Aw+56ZXHZrsnzAhCK8p+vi
+	 8Icq5tYpz77Ibs2kziGHayBt7sWJP9DKkPS1SgQCHVbDxpQvsqeyuhbdUguZoQJhfhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=mswin.me;
-	spf=none smtp.mailfrom=mswin.me;
-	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="sDMy16/n";
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dQHiyK6U;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA02606A33C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEA02606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mswin.me
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mswin.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD1D606A32C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD1D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sDMy16/n
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso2266701a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:32:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797417178; x=1798021978; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iqI23iLlZC3r1a2TmyY5rvs8rubynmZ77j2kJp+Oja0=;
-        b=sDMy16/ngZVcB+rpPLvtn7i8zxQYQ6byOaWtXoSHqcHlEfZN5cYoYaO7RDZtSIhitE
-         7QXUEprSf3Cbkz2vvYqQUsjewQ7PJbBFREyfI6RnXS6kX6MVG3KqRjAnzxDKB9zMwYZx
-         j4COUiY1BsGR0GdpIPNAi/eVhE0NZPLuN/81U9fl5Ut8wgfkByjkhvvrokVjFB1HQKf7
-         U4PqYzK4bm4smvtIqdBQhv5ZihTlUys7aP4JzNH4OC+Q/n6FbdFS46217re3oIozDnxi
-         XJKGtOI9MR4wrM1kKuhAWWztWGG00ohTE4mDOlBlNpvA3qyoL7ktP/XKeqmI+AnXpKTR
-         nZ8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417178; x=1798021978;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iqI23iLlZC3r1a2TmyY5rvs8rubynmZ77j2kJp+Oja0=;
-        b=n1RYoNOP+Aonut7J4APxz5sGyKy/blXK02i0MaLb69hNPnbMYlmoedQt+CKiSgV3zV
-         SRunnWD3KvSimMzn+pHBLGExR10pUlC4STq06E8t36ap5FwFXz9UIYMPp9lRnvr07riY
-         pGIDw9xYWRmx7R1+e7H7XuG0zJtL2HTxmp6XOHf18QgIt7odB1PVAqSLtVFcBL2tb580
-         YhSG3MABWghZ+ohklSKPdfvqtAlf84cfK2KL3D3uR+JzbHVwM0OkwVj7rcMW8PaznFKf
-         ALu0JrSXM1+WCXfphRxg6XzXpNkrKmHeIyHmggP3bV6we5re1KQFGWKCJ63B4FJwKNCh
-         QOpw==
-X-Forwarded-Encrypted: i=1; AL+hErGJywfkGM29mns8PDIS2V1mL8PuAuFUpK/lZKabONkZQQ52mF80gWNFGpmxM8MEvSOnKJpUd7A7MayzMmU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5XOlJ3pPXR+uZqPCd/tQdbPX6rHHsHk+6Fh2qXblfyfwW7qkh
-	h6cuLn/r/EPkCn9ebjAfd25cQgYFiRfTd36W9nTFLIwtubK9hiYA1Y+AoJxdAU5IVrM=
-X-Gm-Gg: AZFdTZfOmQPPbCzROwTKCPkoh2U+/AcewJ+lK0v/v/eT2rCJixGDEjSgYhllusQkZ5k
-	2aXDaQdCt2qgHzu+28r1RoVxcMJHLQJ+glmePeKgG1oSOCifim6BjwAaR7sOVl1IBkFyZUK5ZDA
-	e7hzq8BETZTm3lqalvcjMNz0RVx/jT4byq02JqpViftCMJe1bHJvR7puA+Hq6shI8enUo9+j4wA
-	VIiyQUPOxIpbmiS2ntI1lReDv9lYYT1KeOCebY/YH8k5U1TC8x+/3fMxs9iMyPELQ3i3kZhJwEI
-	FbkCDvK89sIHU9yQfBiG8dQqDUPYh1vWdV2TNtTutYQoR4QYgAH9ZCIzKGVBNU9Z3Q+dTMQYSPK
-	oWMMmqK6XcMA2HK5kndDgAscqEW172SuJ4fPMfpQEwbQqSbgZyQ7OtT/sm/cHk1x7nb4qiUoaAQ
-	C38v9OG9jtloAlwoE0ozWBXX98oyvFi2lBGTeKhpbdz83HRnYAWEzOIHGKsX0gT4QiMh/3TUiBp
-	Iz0zNF3A9xZxhWr1JI6YaWn5svP5ykVu+EedgIb7A9lI5Ds4ccxhopuF/2jymx/56qOS0b+BRg8
-	cAyJO4ssT/lYbiSeQ+HmvUoN4NorlsRaNXzZPQ==
-X-Received: by 2002:a05:6402:4594:b0:6bd:304c:688f with SMTP id 4fb4d7f45d1cf-6c96048dfbcmr1151011a12.8.1797417177669;
-        Wed, 16 Dec 2026 02:32:57 -0800 (PST)
-Received: from zephyr.guest.lc ([169.40.129.30])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b286d2sm1607006a12.17.2026.12.16.02.32.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:32:57 -0800 (PST)
-From: Roman Linev <admin@mswin.me>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vkoul@kernel.org,
-	neil.armstrong@linaro.org,
-	mani@kernel.org,
-	linux-phy@lists.infradead.org,
-	jonathan@marek.ca,
-	lumag@kernel.org,
-	freedreno@lists.freedesktop.org,
-	robin.clark@oss.qualcomm.com,
-	dri-devel@lists.freedesktop.org,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch
-Subject: [PATCH v3 3/3] arm64: dts: qcom: sc8180x: Select the v4.0 DSI PHYs
-Date: Wed, 16 Dec 2026 13:32:43 +0300
-Message-ID: <20261216103243.345527-4-admin@mswin.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216103243.345527-1-admin@mswin.me>
-References: <20261216103243.345527-1-admin@mswin.me>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dQHiyK6U
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0617A1A1ADD;
+	Wed, 16 Dec 2026 10:33:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CCCCE60887;
+	Wed, 16 Dec 2026 10:33:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9F763103C1E93;
+	Wed, 16 Dec 2026 11:32:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797417185; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=0CtDqPf4WWGiuHoq3DfCdI6tCzB7V+4hWn1x+6VOLGs=;
+	b=dQHiyK6UfMZyiDXSKAHOwTrCpjpy2+J0s+s0cklzGOW/fjjs7viNfrbQ2gE3trSq9/A9A+
+	AebNOmCAtMe3GH7HZapN+Z8A8xT5coUzjw5v14CeS7NMzJKaZRv1vbPuwwM4tk7OzTDao7
+	XCCr+3ZFVNs22KCqLd2Pk0sxH91dM+reI0c0U1gukj4uBno25Beu5e0wEwJPXMV1/qEaIF
+	G6IR9RBtZEPNdHm6u8mXbYQpNPnEVUoIawRi0kt26ksPZ0ApsnHZ7IBjrq6BAs1rxjQlAK
+	GaIuDktNikK4OZLZG5AQvOsDg53MMnB0PGxnwbzzYm8PCQ2Wo7XTBVaCha0+8w==
+From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+Subject: [PATCH v3 0/4] clk: metanoia: add MT2824 clock support
+Date: Wed, 16 Dec 2026 11:32:40 +0100
+Message-Id: <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,67 +62,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAMhoImsC/1WN0Q6CIBhGX8VxHQ1+QbGr3qN1kQhJpTQgVnO+e
+ 6A3enm275xvQl45ozw6FRNyKhpv7JigPBRI9rfxrrDpEiMgUFEKFR4CCGBYvp6YSMHLmlWgqUJ
+ JeDulzXeJXa4r+0/7UDLkQl70xgfrfstbpHm3hoGSbThSTHDZNoKLhtVUNOfW2vAy41HaAeV0h
+ K3MdjIkWWkuOk6hJlrv5Xme/80yvrX1AAAA
+X-Change-ID: 20261126-mt2824-clk-0c8537462f1e
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Both SC8180X DSI PHYs are v4.0, as described in the downstream
-SDMshrike device tree. The generic qcom,dsi-phy-7nm compatible selects
-the v4.1 configuration in the MSM DSI PHY driver. On the Huawei
-MateBook E Go LTE this leaves the panel displaying noise even though
-both DSI hosts bind and the CRTC is active.
+Add the clock controller support for the Metanoia MT2824 SoC as two
+providers:
 
-Use the SC8180X compatible with qcom,dsi-phy-7nm-8150 as the fallback
-for both PHYs. The SM8150 v4.0 settings restore readable output at
-1600x2560 at 60 Hz.
+ - PLL: decodes the platform clock rates from the live PLL
+   registers. It provides pclk, pclk/2, pclk/4 and the PLL out3 clock. The
+   boot firmware programs the PLL and the driver only decodes the rates.
 
-Fixes: 494dec9b6f54 ("arm64: dts: qcom: sc8180x: Add display and gpu nodes")
-Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
-Signed-off-by: Roman Linev <admin@mswin.me>
+ - CFG gates: the clock gates are provided directly by the shared CFG
+   system controller ("metanoia,mt2824-cfg", a syscon). They consume
+   pclk/2 and pclk/4 and are controlled by the DEVPWDN0 register.
+
+The rates and gate behaviour were verified on the MT5824 EVB, with pclk
+at 900 MHz and PLL out3 at 180 MHz, from an external reference clock at
+20 MHz.
+
+In the initial series introducing support for the MT2824 [1], the clocks
+were defined as "fixed-clock" and this series sets out to address that,
+by providing a proper clock tree based on the hardware.
+
+The bindings use the "metanoia" vendor prefix and the Kconfig uses
+ARCH_METANOIA, both added by the upcoming SoC DTS series. The drivers
+can be built with COMPILE_TEST until then. A branch holding the vendor
+prefix and Kconfig entry is available at [2].
+
+A branch with the series is available at [3].
+
+This series is based on v7.4-rc1.
+
+[1]: https://lore.kernel.org/all/20261106-mt2824-v1-0-86087eaf5af4@bootlin.com/
+[2]: https://gitlab.com/metanoia-comm/mosart/public/linux/-/tree/b4/mt2824-prereq
+[3]: https://gitlab.com/metanoia-comm/mosart/public/linux/-/tree/b4/mt2824-clk
+
+Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
 ---
-v3: Put the SC8180X compatible first on both PHYs, as suggested by
-    Krzysztof Kozlowski.
+Changes in v3:
+- merge the CFG clock gates into the parent metanoia,mt2824-cfg syscon node
+  and replace the separate CFG gate binding with the combined parent binding
+  (Conor, Sashiko)
+- move the clk/metanoia Makefile entry after meson/ (Sashiko)
+- keep the FBDIV remainder before adding the DSM fractional part in
+  mt2824_pll_recalc_rate() (Sashiko)
+- minor wording cleanup in the PLL binding
+- Link to v2: https://patch.msgid.link/20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com
 
-The visual comparison used a local board DT on v7.4-rc3 with the
-SM8150 compatible alone. A probe-time PLL warning remained.
+Changes in v2:
+- use devm_clk_hw_register_gate_parent_data() and drop the regmap from the
+  gate driver, which also removes the missing REGMAP_MMIO dependency
+  (Sashiko)
+- drop the unneeded <linux/mod_devicetable.h> includes (Uwe)
+- move the clock count macros out of the DT binding headers (Conor,
+  Sashiko)
+- drop the fixed-clock node from the PLL binding example (Conor, Sashiko)
+- reword the PLL binding description to not claim the rates are read-only
+  (Conor)
+- allow building the gate driver under COMPILE_TEST without the PLL driver
+- Link to v1: https://patch.msgid.link/20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com
 
-With both local PHY compatible overrides removed, the only changes
-from the previously booted gaokun2 tree were the two compatible
-properties. Both PHYs remained enabled.
+---
+Benoît Monin (4):
+      dt-bindings: clock: add Metanoia MT2824 PLL
+      dt-bindings: clock: add Metanoia MT2824 CFG system controller
+      clk: metanoia: add MT2824 PLL driver
+      clk: metanoia: add MT2824 CFG gate driver
 
-An arm64 QEMU test on linux-qclaptops b46f2b89ca3d unflattened the
-DTBs as detached trees and used the registered msm_dsi_phy driver's
-match table. For each PHY, of_device_get_match_data() returned the
-same configuration pointer for v3 and the previously booted DTB.
-The old generic compatible selected v4.1. The SC8180X string alone
-did not match. This did not exercise PHY probe, PLL lock or scanout.
-The v3 pair has not been tested on the tablet.
+ .../bindings/clock/metanoia,mt2824-cfg.yaml        |  62 ++++++
+ .../bindings/clock/metanoia,mt2824-pll.yaml        |  51 +++++
+ drivers/clk/Kconfig                                |   1 +
+ drivers/clk/Makefile                               |   1 +
+ drivers/clk/metanoia/Kconfig                       |  22 +++
+ drivers/clk/metanoia/Makefile                      |   3 +
+ drivers/clk/metanoia/clk-mt2824-gate.c             | 137 ++++++++++++++
+ drivers/clk/metanoia/clk-mt2824-pll.c              | 210 +++++++++++++++++++++
+ .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    |  35 ++++
+ include/dt-bindings/clock/metanoia,mt2824-pll.h    |  14 ++
+ 10 files changed, 536 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261126-mt2824-clk-0c8537462f1e
 
-An OpenAI coding assistant compared the sources and test records,
-prepared this patch and message, and ran the host and QEMU checks.
+Best regards,
+--  
+Benoît Monin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
- arch/arm64/boot/dts/qcom/sc8180x.dtsi | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-index bbdca7d0..1b8e2417 100644
---- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-@@ -3183,7 +3183,8 @@ opp-358000000 {
- 			};
- 
- 			mdss_dsi0_phy: phy@ae94400 {
--				compatible = "qcom,dsi-phy-7nm";
-+				compatible = "qcom,sc8180x-dsi-phy-7nm",
-+					     "qcom,dsi-phy-7nm-8150";
- 				reg = <0 0x0ae94400 0 0x200>,
- 				      <0 0x0ae94600 0 0x280>,
- 				      <0 0x0ae94900 0 0x260>;
-@@ -3253,7 +3254,8 @@ mdss_dsi1_out: endpoint {
- 			};
- 
- 			mdss_dsi1_phy: phy@ae96400 {
--				compatible = "qcom,dsi-phy-7nm";
-+				compatible = "qcom,sc8180x-dsi-phy-7nm",
-+					     "qcom,dsi-phy-7nm-8150";
- 				reg = <0 0x0ae96400 0 0x200>,
- 				      <0 0x0ae96600 0 0x280>,
- 				      <0 0x0ae96900 0 0x260>;
