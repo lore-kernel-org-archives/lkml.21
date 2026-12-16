@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417171;
-	b=dbQjkNpYvwL1459nHij/RmL64nJhiokgTODpiTFBYEqC0S5MwrD/8ZE8f4XOYovx+jTS
-	 WytAEc1MuKaHNaS4puwm2gPuv82R2s767BjHUpSMEULLUZHvGI8qELVKrHYKZ0QsFNuzn
-	 aEkjlUNwLfcFx98Itm4vtGZUHh8jTdV6QfXLNKV+sGesAQi+xUnbFyj38IywxeWsPhVUM
-	 jTXzSWSE/KvLJrRsgPVTQz7O0cFACOwwgQUobYLRnEozZwWvNU+m54CLqRK12/ueRODZT
-	 /R/xs3zoFJZa+Y/qaxR6nYzEOXM6L4g+TmWa1aLakAMSUZE5xCFWTOmzEfN1DrxNNFQ==
+	t=1797417173;
+	b=ZwnchByzObnUaq9PXowBoXEsRjbQnDuXecdZBJpIg7BLQ1NAnSkdbWBZcnDDJZHr8DbH
+	 djRWJRL2O/OcECMpgdOHpcVmjzML9ZAKIDN+L0DtgkelzMQKg8GBsFIDQZf/3B3IkazXq
+	 M3vBXfIwDxzmdkD1Oh8NNXy7SS47ejdS7wgFqu2pbtIlFVFuvH9J9KhjS66ZzJgY3wXKX
+	 93mAFh7bcc06nuAejZ2Vm+H4xZWRNnPMMXBngfKtVOwUHJcoq0LcdxyRBUaY7dfXeBHFW
+	 Op1gJ5JM5Y9pJVTw8lTpRIa5D0yTH3K4mHIdUGsX8cLKP3moMErloVXx1Z5q3VLGLMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417173;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/qNWvEM2PeOqUQG/PSBvDf3EJpwUACx9FtG7AKQSsv8=;
-	b=iCRpCEiQ/TCTUiPjQYHRfhKH1LEfMWRARK74ody8msiVNEK6wfxu5haGw2so7syxmt1q
-	 jeJDNy73mCnT/Z/ik2RFeGTz5gw5EIjUZHcCsVS9HFSvdnpRyun2Wa1598xG/sTKqtvfZ
-	 JzyV/vw1aW16N4pUMOcG5UtNLzVEKwUOI4rfhS5xpR2oExDvb5MZcJ+FBBVSwqNK5Kc2h
-	 HxBFSb2IlmOoPMm5MeI1qVo2dcDqKPbaRzsrC8zGm0+1bR+Rx3Q/B45GTdw6k/4bhdISU
-	 L3aaDlgoWa+VxPioPdVXS89aX84kOPflo/3h/uEalasntBeq+myvPycx1sVshR/1sYQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dLx8TwNDN35rKn2XcP1/n/a4R/kSwC1sC3EZHE25ODg=;
+	b=1sO08ELwWs1B+JalRhKkyOKeVeG3VDQNj9Pn0GBGG0dWdB6RTemzhBZCzvC7JRca+p/5
+	 HOt6ehIsfsIXnIrATKAEb8qDcLXbGfLNKzAmfSViOOEMCMX234aCgYioovtGHl01XM8x5
+	 YRVC+k9h0kvqJ99fxylRv+atWSnPCZmgcLgl9jYYUSDuepSpDkKUfXEVeolPysL1NvbBd
+	 6addzVzkwrt2tJcHGCvMFIdT5Af8GyqP00BvZWyvfOF4rSLZHvWKAEz98J4KDKTEVO04g
+	 9O7spRi7NGYBK5KpXNicmDKB9+C72Ng6NqnQTriogi1NGUIeckwJxhvrJPE1dFWV7mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=mswin.me;
 	spf=none smtp.mailfrom=mswin.me;
-	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CfLoQpAA;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=in10R3xx;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7721A606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:32:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7721A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4457B606A331
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:32:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4457B606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mswin.me
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mswin.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CfLoQpAA
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so2051599a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:32:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=in10R3xx
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so2499228a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:32:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797417169; x=1798021969; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/qNWvEM2PeOqUQG/PSBvDf3EJpwUACx9FtG7AKQSsv8=;
-        b=CfLoQpAABnMpquWXnhjjtZrXTqOwSjWS8gIkzUlQ3jXM0l2Ku2mwifpwtR5+mVp7Zj
-         /mT2DQ7JR90GNoSpnavzMAraOHPgIj8van/Ld22P2FcQAznRem8tCxvQDU72sygNw8Vq
-         b7xZR006a7W9sjQIaotOPuufysBimAdTgARC/IyDO8Tw/I8Orlz5p1ch8czRamK96sUR
-         xE0G6yEM6eDamjb413c46qo1d23bQbr8aWN+Wtkubr8UFuBKtCyQnH6nwgbs/qm53ObO
-         6uijxrW1Em5WWCUQCEkVYCc4YY+RJ+DzR6XP/PmIm5fbW9og4pvHi5p0abBwUPOX+TTj
-         f+jQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417169; x=1798021969;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797417171; x=1798021971; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/qNWvEM2PeOqUQG/PSBvDf3EJpwUACx9FtG7AKQSsv8=;
-        b=Tgz3g7kwvEf+Lbr0FfWLUOcal1QOsnH2iliHWHS+S/xIWAs8AwFcbBy8XHucVwKOi6
-         8vTNazaZosJWtgJ0xXx4pL5F67MsyV4Gj+jtg0u5X/hIENpvVdFGfub373y7h+bA0d7e
-         LlnJ6LMgAmSe7zgFnJ8+xqYXFhj7vfdrxZ0In49PED27uxqc/765N0fCnX/5MAlcflZT
-         mrNK1YZyy+CENZdqiE4i0S6QVxKGs0VR2mzlwO3Y1ST65kbVv26fpYLP3fmxUYEp9wHL
-         yCyuFp39tVfnYDo98fkUxa+pVGvFp5P7M4UJiskBXQ2oBxnmVck8RxixKtrB9VXWqjH6
-         elQA==
-X-Forwarded-Encrypted: i=1; AL+hErE68uy3ku0CurLauoTcyXY/473THZYXhicF8UhceepfjATnh021B/RHUrJvtz6VvnpjqfmAu3OKsEZyV+I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYBjkUIyewI2i7POwFL8FK9BsQfO4En2jv2CnOWv5SZ9Li9v8K
-	jG4yjxC8u0sKhOUtb2UuaEyqbvy4R1H5ZCoid0jkrRlZO7VUJdJ801HnrxlzxIU7rBk=
-X-Gm-Gg: AZFdTZdto5fp6OGyQAYnjmUiR5YF6vDKa01KmFWFF39vtH9RcRbLXjtRHbjrc5xoif4
-	wPqkV90/jEflD08PHE8nlRnEcrKWxJ2aAwOSJurKVnOyLGUk71ouPD95UByBJGGM3Zl1w1lH7XK
-	LrKqfSyyPyHyR0kVa/Vt7ShaZLs+T+9pS9V5vivUN4QHpgp9aGHxrxDbFUCHh4/Pfk2G8oRGhdh
-	zUzwyBooA9Jy/X+02wE8KL+ZZcBLSngsfSguTy98CRdWiGfolOFKBH1u+WSCQ2BvNmeOLB5EO7s
-	KSya1cJ/kNbDuROeBqennl4C34p+WAImnk/i14og4TF/Bp8e2eVHr5kyio+CF2UHSr1yDZ0Q33N
-	492TFmuno2j+khtcdDr4OVACfU+QUXo46WEk8nEYZ1ZYokUxJQudRJHwUxcbtxs22kox2057iBf
-	hPU2NyMmimYbFaTzNosuqXkgEJOsf5hy+R1pBipjhSFDkIQmS+ChM4olokLOhKwrEzBtZB/drQW
-	lD+Z1vMn33K1yQ3eRn/smyq5nTW3eAkDm2CVTzB3uI13YBwkoFuDrVuoh0ytXWbBgocB9+DsE4s
-	qk5lb3cRSWmYcwIs2y5es+7eipNK1Uz9l1rxgw==
-X-Received: by 2002:a05:6402:3646:b0:6c9:11c2:3baa with SMTP id 4fb4d7f45d1cf-6c9616da309mr1148114a12.23.1797417167654;
-        Wed, 16 Dec 2026 02:32:47 -0800 (PST)
+        bh=dLx8TwNDN35rKn2XcP1/n/a4R/kSwC1sC3EZHE25ODg=;
+        b=in10R3xxG7tHj3xMTANo4Wxf/mcYf5DJECWp+WBsSIPHAYLP7ojpkh7PGtROLOMxyu
+         2MOfqdTV4LzmM18KiMu/pelVcUIfp3EidwfE7606GwG1kOlLuX8JUsBWIuldSOwTTH/j
+         uPFYM+FaqDWrnaSyhMZRxfvq5sTaejVE75Cr/IKjJP/FkzBOsPAe6WV3BImwrnn6L8dm
+         NydWutkeZq9PN1JC+M3RTwYSLLa036BkaU0zeL6hQ5K0L11RGd6dGHWxNhiE2mCgZv8N
+         TaYxTUmP5ATHlGnTYs2Uj2d9Tn6WNkjqg8lr0baxTPL8X1yhEBL24db57lqKBq34L4J/
+         39wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417171; x=1798021971;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dLx8TwNDN35rKn2XcP1/n/a4R/kSwC1sC3EZHE25ODg=;
+        b=illtT2SZ0hLh8fxYd3On/yzSvR68mKOvljQGQmpRVi6IJRunaVpyXufjKwdBiiFFb7
+         sPZfh6vAhfrURpYJMMcPukdOXHIjDqznepUEuetENJExH3NyEbM/8qr5n6RR9/PrIiBu
+         EneAKKd0/6bfo64oRzIWg9PzHAuCEuzFnLPSMzVpiv0mjixBG3ULiYa6gdnPDGD1gPCX
+         FONL7nSsD/UfLO60Dv7oYcuRN9J1Ye1IfT0URvnzokG8P6RJ+Igz4/0921bTPgxP6/qi
+         vrd+ZXxPWEgH0okz6a1i8xsfv5pwIkWnEBrcVlQ6jeamMoUqSJ2gsvGDodfF+VcwF+el
+         8H8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHtYd7rSl+zDMOyoNRb55r/8m5FrGfRKT1tl8ioS7rTDs3FDcVWMoWfiWsYCneYuA3OeTZ+kmLmdfiNrHI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPO0200con5WSstiFaJiPuX4S+5V2i32zgh6mQsplp4Ox5p/ma
+	j/BXMhkMcT/z016slQ6IZ1sQ7wQmjMUCmziBiBSspBHOC6NDGshXtoOrhf/0K90jJ3m95KsZg68
+	p5ps29UH7Nw==
+X-Gm-Gg: AZFdTZcei2MAtZOTiBa+EyrjpDuvq6Ya3mHDFjfFJYfXX/6UQRPda1jGSNLZePZIalE
+	GZJJxdUpk08KJPRa8BK3Gf+voKJQENgQ68ghZrvUwAuNPw3PrhD0kfNt05RSMpU64IZij2T/RVM
+	Exq+z3M4qT5fZKm9lqctCaX1bHf3HW2atq/FoLKIMdT2bRE5EFJpc9nunw2Bb9LVqiVqLuBZict
+	Kbypc0cg1/UitL5+CqCgJZISr6TQx+hdeZJiLPdYRplsvSwagYQ5dKwAeabgG7ngLQd0QaFwaJ5
+	50T32V143B42suxKQPmp+65xXHiE0GaiqydpAGc8JyhDvnqhrAAPYqfaNWZmCghcc9nS1qp31Y/
+	SnEKWdiwj/438w6BGnQI/bxfGyELgVBup30i1Kl10km4p2DI0fw+jUcvuIxoTlyvCUxnU3dvDif
+	QlpBSZLln9e712XSEExauK30FKt1sMXvK5GmyrDNLBOhCfX0CKElcDRyvJi88sT1kBLpKDCbBBr
+	KkWTgO9rbXcuq6s6VDg60r+Pe0UCrX9NCL0p/PCluTS42lVKh/hvFU1bqVKe7hNdE4XnbcDb/08
+	9qeAvjsccmVYtejPGBYexwkgUh14h5Vs5/rGVQ==
+X-Received: by 2002:a05:6402:13cd:b0:6bc:703f:63d3 with SMTP id 4fb4d7f45d1cf-6c95af41628mr1171385a12.0.1797417171137;
+        Wed, 16 Dec 2026 02:32:51 -0800 (PST)
 Received: from zephyr.guest.lc ([169.40.129.30])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b286d2sm1607006a12.17.2026.12.16.02.32.44
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b286d2sm1607006a12.17.2026.12.16.02.32.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:32:46 -0800 (PST)
+        Wed, 16 Dec 2026 02:32:50 -0800 (PST)
 From: Roman Linev <admin@mswin.me>
 To: andersson@kernel.org,
 	konradybcio@kernel.org
@@ -105,10 +107,12 @@ Cc: abelvesa@kernel.org,
 	tzimmermann@suse.de,
 	airlied@gmail.com,
 	simona@ffwll.ch
-Subject: [PATCH v3 0/3] arm64: dts: qcom: sc8180x: Correct the DSI PHY revision
-Date: Wed, 16 Dec 2026 13:32:40 +0300
-Message-ID: <20261216103243.345527-1-admin@mswin.me>
+Subject: [PATCH v3 1/3] dt-bindings: phy: qcom,dsi-phy-7nm: Add SC8180X
+Date: Wed, 16 Dec 2026 13:32:41 +0300
+Message-ID: <20261216103243.345527-2-admin@mswin.me>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216103243.345527-1-admin@mswin.me>
+References: <20261216103243.345527-1-admin@mswin.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,60 +124,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the Huawei MateBook E Go LTE (gaokun2), both DSI hosts bound and
-the CRTC was active, but the panel showed noise. The downstream
-SDMshrike device tree describes both PHYs as v4.0. Switching from the
-v4.1 settings to the SM8150 v4.0 settings restored readable output.
+SC8180X has two 7 nm DSI PHYs. The downstream SDMshrike device tree
+identifies both as v4.0, the same revision as on SM8150. Using the
+SM8150 PHY configuration restored readable output on the Huawei
+MateBook E Go LTE.
 
-I know of no working SC8180X DSI user of the old compatible. The two
-in-tree boards, Qualcomm Primus and Lenovo Flex 5G, use eDP and leave
-both DSI PHYs disabled. The series does not change driver matching
-for old DTBs. A board using DSI needs an updated DTB to get the fix.
+Document the SC8180X compatible with qcom,dsi-phy-7nm-8150 as its
+fallback.
 
-Patch 1 documents the SC8180X PHY with an SM8150 fallback. Patch 2
-requires the SC8180X compatible in the MDSS binding. Patch 3 updates
-both PHYs without enabling them. Can the series go through the
-Qualcomm tree after PHY, DT and DRM/MSM review?
+Suggested-by: Krzysztof Kozlowski <krzk@kernel.org>
+Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
+Signed-off-by: Roman Linev <admin@mswin.me>
+---
+New in v3. An OpenAI coding assistant compared the PHY descriptions,
+prepared this patch and message, and ran the host checks.
 
-On the tablet, the visual comparison used a local board DT on v7.4-rc3
-at 1600x2560, 60 Hz. A probe-time PLL warning remained. A separate
-boot on linux-qclaptops b46f2b89ca3d confirmed the live DT and active
-DRM mode with the board PHY overrides removed. Both runs used
-qcom,dsi-phy-7nm-8150 alone for the working case.
+ Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-In an arm64 QEMU guest running linux-qclaptops b46f2b89ca3d, the MSM
-driver selected the same v4.0 configuration for both PHYs with the v3
-pair as with the SM8150 compatible alone. This checked matching on
-detached device trees, not PHY programming or panel output. The v3
-pair has not been booted on the tablet.
-
-An OpenAI coding assistant compared the sources and trial records,
-ran the earlier automated follow-up boot, prepared this revision from
-the review comments and ran the QEMU test. Host checks covered both
-bindings and the Primus, Flex 5G and local gaokun2 DTBs.
-
-Changes in v3:
-- Add a PHY binding patch for the SC8180X compatible with an SM8150
-  fallback, as suggested by Krzysztof Kozlowski.
-- Use that pair in the MDSS examples and DTSI. Drop the deprecated
-  alternative and explain the impact on existing DTS users.
-- Link to v2 here rather than threading the series under it.
-
-Changes in v2:
-- Lead with the PHY revision in the DTS commit message and move the
-  tool disclosures below the separators. No diff changes.
-
-v2: https://lore.kernel.org/r/20261215115827.1302369-1-admin@mswin.me
-v1: https://lore.kernel.org/r/20261213102549.870390-1-admin@mswin.me
-
-Roman Linev (3):
-  dt-bindings: phy: qcom,dsi-phy-7nm: Add SC8180X
-  dt-bindings: display/msm: Fix SC8180X DSI PHY selection
-  arm64: dts: qcom: sc8180x: Select the v4.0 DSI PHYs
-
- .../devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml   | 9 ++++++---
- Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml  | 4 ++++
- arch/arm64/boot/dts/qcom/sc8180x.dtsi                        | 6 ++++--
- 3 files changed, 14 insertions(+), 5 deletions(-)
-
-base-commit: 457855803966543b2fa0d6407e87df50820ec572
+diff --git a/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml b/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
+index f397ba3f..d6358daf 100644
+--- a/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
++++ b/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
+@@ -39,6 +39,10 @@ properties:
+               - qcom,qcs8300-dsi-phy-5nm
+               - qcom,sc8280xp-dsi-phy-5nm
+           - const: qcom,sa8775p-dsi-phy-5nm
++      - items:
++          - enum:
++              - qcom,sc8180x-dsi-phy-7nm
++          - const: qcom,dsi-phy-7nm-8150
+ 
+   reg:
+     items:
