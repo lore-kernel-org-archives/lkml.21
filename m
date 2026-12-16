@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400414;
-	b=1u2+L3jSKYsYHWc0MiJw1uytXJNb/VTUzNBUw0yAwh3uLUjdu8y08nv06IUYJNssaHHP
-	 vp6xCWJcX6rgTD54QhuLs75i+RcxMTBrGCJEl3RlAfQ1nHOCgLkj5JPQDsEUadRypm0yB
-	 Ld6ZucehsJGt+7DboEtYDVGffrB74IUvY5eWzd7aY0E4j15UHIYqttBqryIByldUhf7YD
-	 uaO+TRErKCCuVZ/Pkac5xFCBTUGD7lP94DcsGg+yvmntLl9AJQoplB2Ocld5Sla/4gAxv
-	 CB/8YXQEfQJsT/NAoA7gjovjyxRVOg5xdEpezaQQQw3cOhH3KIuBPEY5UESQWXEdxtw==
+	t=1797400417;
+	b=ySJ5yRCPegNPGFH/bob8tHsKa4+O3uRyFaig95HKh7halofACCw+S16uAsNi29/kezJ6
+	 eTXBwvcmHIBXulInbLwZl3T/g24LzuZ0fgreH5hZyZnxi2y8/WTHoqUKFVRBIgX+Nr+F+
+	 NOpnkerircgEl1rBLWAN/a+LzVCKrHrP89CQl8Io2AGkmT1daKuXuBg3oHB/lydoZ8dD8
+	 fxc7Qb0RoIBCK1zxOPMkFiusN5AL3+Y8pN2xVuXklJenbNzgcqS2xezw9PS0LY7WuxT3Y
+	 /THjoQoyFDM31Tz4Wo3dEG0t7wEa0f6eFjKLP4SshX2dg4dyFJkdNlgfbw3VV1JqFtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=OxzkP/D5GR4xKWhWkGNcQZNGdpF4CEZ97HNnNQDXUkI=;
-	b=XDlW9Vuh9FtbyqNse4JHs2B1wrw1hOGBgO0tZCF5V5HuIjv575cPLPWW9/0x+SitO9HP
-	 W5e0H7iq2qghQtHSwx1HPkUbjXXjDzhsXEK0BcBTVyCJVa6OlNHNsIixwWf0mxBSY81sL
-	 P4iAqdUPxT7986zTcfpKH3YCAiZ9M4LCCGtD5x33iFANlCRjUUeOvaSf5ymyDDRGLgf82
-	 TRXmhW70BWnan5gjpaXcfx09kzSEQu0Kz78fY/iZAl6warNSosbR0AHnNouAoljNEj9/1
-	 bQRXr8gkp28lSkgcSGOFgTKsmDTe4YB1Gsi2gwJtFYEl8hL2JxM0SyAA1nBA4qsO0QQ==
+	bh=YcppKMJHLzUl7HA/vx4GDZCpE318rgSJNRP5P9FjneU=;
+	b=RoGwgbxnIbmJc+kOkmrWZCmNMwn1MbMqQV6PUgkqovM5l92qh67yyGgPVZBsUs/zkT5f
+	 GE9Yu8Wc5vsq4IB0Mf1O/ihp0yqhD8K5exkSj586Ggu5l/AH4phlVeRLOP77QvCx7Q+iy
+	 ykr2oxJylHCr/rdCVtMPD6zGIDtKdK6muFjnEEb6A9vjQYQSqGY67N9QxN0Fshh5nVSUB
+	 6aHw1a1UyNjrdr4VW9iOSYU4joAOb05OpLCldgl0G19et0SXKfTRe+ttvWekWxNLJbDjr
+	 eIuJC8uRXSk61v7mB+r3zo/IMlFkJF1nOgxYT88zECpvi9DTnAL2MrbSZDUVQtY5Cfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQrh54hU;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dPOqMUyI;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B80E606A33F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:53:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B80E606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C7E606A32D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:53:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C7E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQrh54hU
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso976496c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:53:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dPOqMUyI
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4cc89e86e4dso2165365b6e.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:53:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400413; x=1798005213; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400416; x=1798005216; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OxzkP/D5GR4xKWhWkGNcQZNGdpF4CEZ97HNnNQDXUkI=;
-        b=kQrh54hU1HkPP2wEQQC0AY80nA8mgYShNF4GLRZqugE5TLZ9EhBZemdf29mcqybfgH
-         eTri/JTeT9i9zY82abJlAEisFO/KhKt9kJWxzSPoWEwbmi82DAKwjvD0/WaZChckpGzS
-         1xlwhHIR6GYktHIXE3+LyeZBU2vJw3ewdQrpz598V7ZhURE1+JAK8KQqAUlwa4N1sulG
-         KxQ6HqlXblJ14iOM0KzxYAiYqIEN9pDPabme8xuaAFpS/gJtfu0pa8rMXWs5ZxDaYyK4
-         6xBfhXI4awtDEakw5vb59faDxpKnP/eB7kgL6H+OP41xx1CQHSDOqyXgjizQoFEuK5VP
-         07Lw==
+        bh=YcppKMJHLzUl7HA/vx4GDZCpE318rgSJNRP5P9FjneU=;
+        b=dPOqMUyIaNy3oW8N/eB9TSDaQnfZdoYvFxOvEG593oYdfiEK8voLeXCy0jDypHzvIo
+         J7XWPSzFPbhDxMSgLtfiujuwljVJquZ9rj3O5+EX1ZTY7CMnhPGddPScZHjd6W4iGOwz
+         0erYBrgNpPXV2SpQgFi8aRjMUvrQIZDp6wLKUddyXJHJQzEQp/SeK+btdy/JaPO9kVr0
+         BvuNxQdf+DXZzw5ixeoN3ArPS57D5c5bsLlLScA6gmILtlFqibzbyZ/kaDN03dcOXjC+
+         alRoUjRLwMe2b/8x5Hfg4EQ+pgi2eNR2B9qSy79JyLeQcNzLFMPxI4BcdNcZ87i52Uq/
+         P/gQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400413; x=1798005213;
+        d=1e100.net; s=20260707; t=1797400416; x=1798005216;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OxzkP/D5GR4xKWhWkGNcQZNGdpF4CEZ97HNnNQDXUkI=;
-        b=lnn4nI6H5vdX5i+JVTuhIo/EWGB/QWbmOpiRw9aGgZI6BS788ehT82A5u0h0fnjgIR
-         MahPFaK1hBJy9RNprxFpUrLELgYVZWW/0i48zz9zNQJNgCqC87LyfWurh1TJadVwRwXN
-         RNlZhR7Bh/eFhlBmbkGX9JfXYKyVQJoh8uBKcfC3vRusNPo6DMfXh3dLSZL1NJHfLm8x
-         gL3TKC+2sR8axA23c4iVb344bCz/eUWdJyf7G0dsDc1YByn5JlGoUFeDNr3FjZ3dJLtD
-         bGG1sJTWQ1VvbtIGp8M1oWvDphYNl+4yc7ZfN2OPgbdqM0vaxo7BIqsCS3WApMDjwiYB
-         Nopg==
-X-Forwarded-Encrypted: i=1; AL+hErGuJJ0S8WDOgRpGv9gJqskyw5UsNDjTq3enbYdyipXyfB5/VVF84RmtVBQojUwcpXYAELZ0iYn/ROyjizw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWT77/t1JhA//EV0j1wNlWZZFAkO7UMuRSfq2lr2ARZ4ENzl2k
-	SytAnQriLAqxoWjs74ziOzqtAXHhdbVr1UKIn7Ag/mBcdqUwDvbdTFNycZBBQiHKxd0JHug54Sz
-	ej5LmAHGZKg==
-X-Received: from dlbur6-n2.prod.google.com ([2002:a05:7022:ea46:20b0:1b3:b6c4:6fd4])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:6981:10b0:1b2:42db:8a54
- with SMTP id a92af1059eb24-1b8ec5b8be1mr1119013c88.23.1797400412993; Tue, 15
- Dec 2026 21:53:32 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:52:55 -0800
+        bh=YcppKMJHLzUl7HA/vx4GDZCpE318rgSJNRP5P9FjneU=;
+        b=KJ/zar5U7YZvWlCKrtzUMBqZZMJ0PaWgap1Oacg8JYKSwSRmlFGMP7hiSKJU70xYng
+         qdxrhnhfO0yMNEWyurl2+lEEayyLq65e+iW0JsxTynVg6oy7aQJz8s+32tOim8fiD+lT
+         iMzpfZ7Xd0kfR6BC9gREfs0hMO/LOJG1NxByo59orO8/jiBDDTSEXj03XvOd/03Qx/gF
+         Kspp3YIcpYxhX5jm/YY6/Wvq/KqzBqBiTPXNIoGwB9nAx3ENaF/uHjDtG/Qe37OSnemY
+         Gtkk47MoVdM4DfgOj0/PWJM2PJJcAuZs38EPZwmOrnWtDVIIPXcVuQyIH5satjA60lnn
+         7/sg==
+X-Forwarded-Encrypted: i=1; AL+hErFN3vCI9BlLUSudVXqsPMDdLW1m/lnnM0yTe97Eke8jkmVVEnRadqIfPnc4HEjuPP9R0oqNirVXflxYWGE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhFGBXK3W+blrR/SNhGfU4c0vijHn+8kTanv69thoAK60NtWlv
+	Emf9SRtCuZwszH8FgkQXlN3mBsdJuymGKpWIbbUBxnrVpBH65ha1gczeVEyXDIpH0IcOTuYIjNV
+	15YhOOvsK6w==
+X-Received: from oapr4-n1.prod.google.com ([2002:a05:6871:eb84:10b0:4bc:4be0:8187])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1992:b0:4b2:8d7b:41b8
+ with SMTP id 5614622812f47-581f1ddc7c4mr1896420b6e.18.1797400416165; Tue, 15
+ Dec 2026 21:53:36 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:52:56 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-7-irogers@google.com>
-Subject: [PATCH v14 06/24] perf disasm: Avoid storing cross-DSO symbol
- pointers in ins_operands
+Message-ID: <20261216055313.281856-8-irogers@google.com>
+Subject: [PATCH v14 07/24] perf thread: Keep addr_location alive across
+ dso__data_read_offset() in thread__memcpy()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -94,218 +94,45 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-call__parse(), jump__parse(), symbol__parse_objdump_line(), and the
-arch-specific call/jump parsers resolve branch targets via
-maps__find_ams(), store the raw target.ms.sym pointer in
-ops->target.sym, and immediately release the target map/DSO reference
-with addr_map_symbol__exit().
+thread__memcpy() called addr_location__exit(&al) before
+dso__data_read_offset(dso, machine, offset, buf, len). Dropping the
+al.map reference releases the caller's reference on dso, so a concurrent
+unmap and DSO eviction or deletion can free dso while
+dso__data_read_offset() is still accessing it.
 
-When a target resolves to a symbol in another DSO, nothing keeps that
-DSO's symbol table alive for the lifetime of the struct disasm_line.
-If that target DSO later has its symbol table shrunk or evicted once
-its remaining references drop, later disassembly formatting
-(call__scnprintf(), jump__scnprintf()), TUI navigation
-(annotate_browser__callq()), or data type annotation
-(update_insn_state()) can dereference a freed struct symbol. Taking a
-strong dso__get() reference on the target DSO from struct disasm_line
-would instead introduce intra-DSO and cross-DSO reference count cycles
-that leak unpurged annotations on dsos__purge().
+Keep al alive across dso__data_read_offset() and call
+addr_location__exit(&al) after the read completes.
 
-Introduce ins_operands__set_target_sym() to only store ops->target.sym
-when the target symbol belongs to the same DSO as the annotated symbol
-(which stays pinned while annotated and matches annotate_browser__callq()'s
-assumption that target_ms.map == ms->map). For cross-DSO targets, clear
-ops->target.sym and copy sym->name into ops->target.name instead, and
-update jump__scnprintf() and jump__delete() to print and free
-ops->target.name.
-
-Fixes: 696703af37a2 ("perf annotate: Find 'call' instruction target symbol at parsing time")
+Fixes: 0dd5041c9a0e ("perf addr_location: Add init/exit/copy functions")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../perf/util/annotate-arch/annotate-alpha.c  |  2 +-
- .../util/annotate-arch/annotate-loongarch.c   |  4 +-
- tools/perf/util/annotate-arch/annotate-s390.c |  2 +-
- tools/perf/util/disasm.c                      | 56 ++++++++++++++++---
- tools/perf/util/disasm.h                      |  4 ++
- 5 files changed, 57 insertions(+), 11 deletions(-)
+ tools/perf/util/thread.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/annotate-arch/annotate-alpha.c b/tools/perf/util/annotate-arch/annotate-alpha.c
-index ccb13e2338a2..284abf3449c0 100644
---- a/tools/perf/util/annotate-arch/annotate-alpha.c
-+++ b/tools/perf/util/annotate-arch/annotate-alpha.c
-@@ -89,7 +89,7 @@ static int alpha_call__parse(const struct arch *arch, struct ins_operands *ops,
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map,
- 			      map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
+diff --git a/tools/perf/util/thread.c b/tools/perf/util/thread.c
+index 8fa5fac9a8e7..4e85f6b599e7 100644
+--- a/tools/perf/util/thread.c
++++ b/tools/perf/util/thread.c
+@@ -673,6 +673,7 @@ int thread__memcpy(struct thread *thread, struct machine *machine,
+ 	struct addr_location al;
+ 	struct dso *dso;
+ 	long offset;
++	int ret;
  
- 	addr_map_symbol__exit(&target);
- 	return 0;
-diff --git a/tools/perf/util/annotate-arch/annotate-loongarch.c b/tools/perf/util/annotate-arch/annotate-loongarch.c
-index a949b4392dd4..2ccdb0508ae9 100644
---- a/tools/perf/util/annotate-arch/annotate-loongarch.c
-+++ b/tools/perf/util/annotate-arch/annotate-loongarch.c
-@@ -57,7 +57,7 @@ static int loongarch_call__parse(const struct arch *arch, struct ins_operands *o
+ 	if (machine__kernel_ip(machine, ip))
+ 		cpumode = PERF_RECORD_MISC_KERNEL;
+@@ -694,9 +695,10 @@ int thread__memcpy(struct thread *thread, struct machine *machine,
+ 	if (is64bit)
+ 		*is64bit = dso__is_64_bit(dso);
  
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
++	ret = dso__data_read_offset(dso, machine, offset, buf, len);
+ 	addr_location__exit(&al);
  
- 	addr_map_symbol__exit(&target);
- 	return 0;
-@@ -101,7 +101,7 @@ static int loongarch_jump__parse(const struct arch *arch, struct ins_operands *o
- 
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
- 
- 	if (!ops->target.outside) {
- 		ops->target.offset = target.addr - start;
-diff --git a/tools/perf/util/annotate-arch/annotate-s390.c b/tools/perf/util/annotate-arch/annotate-s390.c
-index af9cabd0a586..4f706fdbf93b 100644
---- a/tools/perf/util/annotate-arch/annotate-s390.c
-+++ b/tools/perf/util/annotate-arch/annotate-s390.c
-@@ -52,7 +52,7 @@ static int s390_call__parse(const struct arch *arch, struct ins_operands *ops,
- 
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
- 
- 	addr_map_symbol__exit(&target);
- 	return 0;
-diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
-index f0dcecfa8679..4d780c4889db 100644
---- a/tools/perf/util/disasm.c
-+++ b/tools/perf/util/disasm.c
-@@ -221,6 +221,40 @@ bool arch__is_arm64(const struct arch *arch)
- 	return arch->id.e_machine == EM_AARCH64;
+-	return dso__data_read_offset(dso, machine, offset, buf, len);
++	return ret;
  }
  
-+void ins_operands__set_target_sym(struct ins_operands *ops,
-+				  struct map *src_map,
-+				  struct map *target_map,
-+				  struct symbol *sym)
-+{
-+	if (!sym) {
-+		ops->target.sym = NULL;
-+		return;
-+	}
-+
-+	if (src_map && target_map && map__dso(src_map) &&
-+	    RC_CHK_EQUAL(map__dso(src_map), map__dso(target_map))) {
-+		ops->target.sym = sym;
-+		return;
-+	}
-+
-+	/*
-+	 * Cross-DSO targets must not store a raw struct symbol * (the target
-+	 * DSO's symbol table may be shrunk or evicted once target_map is put,
-+	 * and taking a strong dso__get() here would create reference cycles).
-+	 * Copy the target name instead; formatting and data-type analysis fall
-+	 * back to ops->target.name, and TUI navigation only targets src_map.
-+	 */
-+	ops->target.sym = NULL;
-+	if (sym->name) {
-+		char *name = strdup(sym->name);
-+
-+		if (name) {
-+			free(ops->target.name);
-+			ops->target.name = name;
-+		}
-+	}
-+}
-+
- static void ins_ops__delete(struct ins_operands *ops)
- {
- 	if (ops == NULL)
-@@ -291,7 +325,7 @@ static int call__parse(const struct arch *arch, struct ins_operands *ops, struct
- 
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
- 
- 	addr_map_symbol__exit(&target);
- 	return 0;
-@@ -431,7 +465,7 @@ static int jump__parse(const struct arch *arch, struct ins_operands *ops, struct
- 	 */
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
- 
- 	if (!ops->target.outside) {
- 		ops->target.offset = target.addr - start;
-@@ -451,8 +485,12 @@ int jump__scnprintf(const struct ins *ins, char *bf, size_t size,
- 	if (!ops->target.addr || ops->target.offset < 0)
- 		return ins__raw_scnprintf(ins, bf, size, ops, max_ins_name);
- 
--	if (ops->target.outside && ops->target.sym != NULL)
--		return scnprintf(bf, size, "%-*s %s", max_ins_name, ins->name, ops->target.sym->name);
-+	if (ops->target.outside) {
-+		const char *name = ops->target.sym ? ops->target.sym->name : ops->target.name;
-+
-+		if (name != NULL)
-+			return scnprintf(bf, size, "%-*s %s", max_ins_name, ins->name, name);
-+	}
- 
- 	c = strchr(ops->raw, ',');
- 	c = validate_comma(c, ops);
-@@ -476,12 +514,15 @@ int jump__scnprintf(const struct ins *ins, char *bf, size_t size,
- 			 ops->target.offset);
- }
- 
--void jump__delete(struct ins_operands *ops __maybe_unused)
-+void jump__delete(struct ins_operands *ops)
- {
- 	/*
- 	 * The ops->jump.raw_comment and ops->jump.raw_func_start belong to the
- 	 * raw string, don't free them.
- 	 */
-+	if (ops == NULL)
-+		return;
-+	zfree(&ops->target.name);
- }
- 
- const struct ins_ops jump_ops = {
-@@ -1123,7 +1164,8 @@ static int symbol__parse_objdump_line(struct symbol *sym,
- 	}
- 
- 	/* kcore has no symbols, so add the call target symbol */
--	if (dl->ins.ops && ins__is_call(&dl->ins) && !dl->ops.target.sym) {
-+	if (dl->ins.ops && ins__is_call(&dl->ins) &&
-+	    !dl->ops.target.sym && !dl->ops.target.name) {
- 		struct addr_map_symbol target = {
- 			.addr = dl->ops.target.addr,
- 			.ms = { .map = map__get(map), },
-@@ -1131,7 +1173,7 @@ static int symbol__parse_objdump_line(struct symbol *sym,
- 
- 		if (!maps__find_ams(thread__maps(args->ms->thread), &target) &&
- 		    target.ms.sym->start == target.al_addr)
--			dl->ops.target.sym = target.ms.sym;
-+			ins_operands__set_target_sym(&dl->ops, map, target.ms.map, target.ms.sym);
- 
- 		addr_map_symbol__exit(&target);
- 	}
-diff --git a/tools/perf/util/disasm.h b/tools/perf/util/disasm.h
-index 7a1c889f2c50..6e45a716ba30 100644
---- a/tools/perf/util/disasm.h
-+++ b/tools/perf/util/disasm.h
-@@ -167,6 +167,10 @@ int jump__scnprintf(const struct ins *ins, char *bf, size_t size,
- int mov__scnprintf(const struct ins *ins, char *bf, size_t size,
- 		   struct ins_operands *ops, int max_ins_name);
- 
-+void ins_operands__set_target_sym(struct ins_operands *ops,
-+				  struct map *src_map,
-+				  struct map *target_map,
-+				  struct symbol *sym);
- void jump__delete(struct ins_operands *ops);
- 
- int symbol__disassemble(struct symbol *sym, struct annotate_args *args);
+ void thread__free_stitch_list(struct thread *thread)
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
