@@ -1,105 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414732;
-	b=Ubhk65U+i4ReV/tSDVrIEAej+xZjo9QoFcyHOKHoI/U2kx3e700JxQtqPcSxdU5xqIrY
-	 W50BFDIF3Lvb2RpzL9lXjTVqtc3OVIHrYXL9Z6DLg/3+/4xRP/fQMTVmOmAx4/tmYCnYU
-	 P7Fpeb8eJ5CPJkjQ62703Tt+rYrePDr1SBthbeFhmBl+DbMZnrptTcHszov1K68RJ58WS
-	 l/Z1WMVqNnt+OtvHmdTUvj7VEzf/B5Qaw0/snX002pfOPPFosESFm808nCSpDAzawL+JT
-	 NqejjvLPgd9yWnDsz9Um0SbDt8vzXhdh5s8Zcbae8fr2hdiefQkmULIHOzWjZwW14mg==
+	t=1797414733;
+	b=FsoE2UniaBptKXWdfERghSAxjGb955ypRFirsJUQbNgTjRBLCIF9qTsC7c5Hgv2L5K+v
+	 EgA65q1yaWqEkVSHb9/AspDXU3k5LQHaiSoTeuOnCQEisdbRyYEgyg0agL5ycvensCzok
+	 1E2feaIdLHBzXfk0a9tQPKp/gOa6EsVvndJG1wbRNhG9EpKhdtjllQoDgU4YWtPsh0wVa
+	 HqXyL6hUHoAwG4cqu9knyOstcL8KND2GqHduOXw12bRFBi7jmgvqDr35Ai3M2XM1scSio
+	 qvfdXMITfgzr6Yuh0ubtftEDiDnOzOIUPJoF9L2M/qrrIRfNSN81nkrpcMSKbYsu5rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414733;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uy5X4GEwMk5hy746h5aBJT3f3fc8PaRt5LWO02z6GCo=;
-	b=tuWRdTHsOk73vqAAQTzDOe3W45Nohx51H6J2JHbJOCbP1YXTDwE2hEVbGdJJjSnryemk
-	 AbJ8B1Uo2E//eSgvUEuEM+dK2+6Ge6XApQPBAjiVL6IDNw1AIo8pfgcj2docnqCLcZp7H
-	 K+eXGRlCKjBgDw1aPGvqcK4ZfK7KReB1Oo2ZJcAS+PpXSYOB7+Pp8kR5lxsK2T9XeLqe5
-	 MHEVoDpQiir7NZGJlNXgHJA1RBeqwKyGgEemmmWM5kDjZRak50UItsdjgoR/zBcCp0eZO
-	 5sBBVC06KOoR6JKsSUdSjiXGMH1trUW2Y5NlGopCaVJ+tdXkmM88RIkcpKcZwwi5r4w==
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=NDdzTUHmo72g5RJH+FYiORBaHzD3WNghny7/DnDqqTo=;
+	b=FFU1nvAWr0p35L3E5uExb4bxkorPAC0xXddQ70ZtndPWtIrvP979QXEy4yLv56kOd/kT
+	 MWFg/0FhSqUBpYUK4gz3/SEaSQCFpVbrmzk+9OzJU/LfErQrc7HC4ZUceKDfwyXRt+PRe
+	 bJI/ZmKdqJx4d1bCV518A8aj8DO1IGNu9/wiKslenboTnlZE+9w+9KnYAcggCuqCYsp/Z
+	 FJ8ZVlSkqAWqW/Myas8hLJ3bIxVpwQ14Asdr++LDAvj2B7mPRI4I6CQmGeA5/SF9yyhbm
+	 y8kCykmVntW7iHE9vWhSG08DEQ3LxQPMbvGHiWzecff2vpRvtyi2EtzlBz7Yby1dqgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6qS26Fp;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qgIPSMxq;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A4B9606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 224B7606A33A
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A4B9606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 224B7606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6qS26Fp
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so819232b3a.0
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qgIPSMxq
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1371480f8f.0
         for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:52:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797414732; x=1798019532; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uy5X4GEwMk5hy746h5aBJT3f3fc8PaRt5LWO02z6GCo=;
-        b=T6qS26FpDY//jLu9KXphy3vVrHSinPWbtCzv5gtlJr64SSLHiXdcDSVviORVMVtUtM
-         QXqNTYUNvBClTz76wPd789xCibH67lfPHfzzIYV15ZwhKvbrl6kF03Evy3RfbQnxC1oa
-         u8IGvrTjIaEwLHNXIPNyXkS5Y79JtteGkq1dlr+5jCNAJDFue/UHSG7KSTrU+I2Uoy8/
-         JfavkpDK3Xx2ZEO0emYZa+u9wgUg3uXvhrPBT60kuj03CUh8Pjv6gUULYzrpe/nRst9G
-         Xh4b0AvRLCftiEEA+2D8uof4zZLSuhkjxGo1wW1/w2N6ZDXTnTG6lguRcQl6AT/2VuPt
-         lrcQ==
+        d=chrisdown.name; s=google; t=1797414731; x=1798019531; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NDdzTUHmo72g5RJH+FYiORBaHzD3WNghny7/DnDqqTo=;
+        b=qgIPSMxqC/wk3LyilgANVkJTMOvzEDrB7CvI8qh76XctVO4D0cnUXbhgSjBDNMjEF5
+         KGBT/O8+KkJ+1DVvHvIGxJFaagplkyXL2XPPtNypY6KTut7qtoHw5ULGa+ROYiwQUatC
+         Ciu7LyAMSvPldEKUjVqj6THHFG25Aj3QSpTUc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414732; x=1798019532;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uy5X4GEwMk5hy746h5aBJT3f3fc8PaRt5LWO02z6GCo=;
-        b=Qj13EW2kGbRPWOz8Xj7P0R4FiScgJyyYWcMjVn71PtbaL6XMcnh5romj+N+bQUQmQN
-         2IfIC8ZDhJ/iudGLvBl6bUHaDuV//X4+rkwNCO0seI6jm87tHcghdgE4EBZa9z81we+J
-         PE/60IKP3p8kZ9WZNC2ds/KSQcvi/bQAcG/logXvsSwWnExwu7TmofPVI+rqOvXcdyBE
-         LKtgJ7OEFgmChZB0e7FRgUK2x3EBSBMYtfo7un4pES663y2mJ7j5IOvPN2fsOe6KMc03
-         lQIgA+z/u94/u2prt6Sbyuz1KJRsVo6AxhbIt1sRthLJ58gBngCHQRlFCjjx8lyS0M5O
-         mMZA==
-X-Forwarded-Encrypted: i=1; AL+hErHu3KYRKwYEl8i8KjAHin/bxNNj6G4an7TmcjzxBOqDdUrEVwweSwHGo2sFA0LSe2QvuyJrbd+AnKLRmoE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtLC2oiHhKv4J7xvPtTFz+8wyCDhTHeuTeb48PMlFcl0fllCjv
-	J1u2hy93C8aAtuw3GFhAwXCTyTJRx+wSvjOGEzN6wU+B0T0UJIZ9eTtI
-X-Gm-Gg: AZFdTZfmGCv/FICEf160+XL1BdTy1pJZv2JwJ3g4X0YrYOgNzpHssnvs+d/UrB4tcGe
-	1pl/3bGUigESvzyN6asKMVmCM4uf50VZqotOP745bMCQ/IUV3zR54Hiq3y750XglnHpI+g+CeVA
-	niP14ZMwQLOjRFczFD9CdrS4lGXSvufgZunyCgn7G65wd7EqFGeTJxvYI2yzTvzdXUT6bJe2ieJ
-	xnX4ArSpD8ErcPOViBsXDg87HNYu2S4DMQkA2TKYSixucpEMckEDlWsj3SrBZDppX1+9MdOsFzN
-	FrzMwpZrZNXAEuE5oAsClfzdrY7aNobaCJExkYolMSaGijdHu2Ej4JiEHVtkQP78rrmhGL6HRJA
-	2oZeZ4u4x8E8oATpf7hclAr6JuC3s1Wt+JbPP/EliyaMwfeKktMtN7ormHIkrGXaDC9dwNb9Nzv
-	G6LMSjEjmemlsjDurhCat796ZxMFsl0rKy3cUxX5GlrdA5+N2+npp+pDfnz7Pbup1jf7Ah1kCZd
-	eJfaYYlT4UxqW1lHBC2qG4D08V2+Ae7fb3qXTxzR6j9F41W4Ceg82e7XiaWJn3aPlstBBrRzpAH
-	RJ26LnVttqSQ+Gnmfp+oiTfEukd7Kr16APZ+Uo4+zw==
-X-Received: by 2002:a05:6a00:4086:b0:8b6:594d:7031 with SMTP id d2e1a72fcca58-8f0a38fe3bfmr1327157b3a.59.1797414731440;
+        d=1e100.net; s=20260707; t=1797414731; x=1798019531;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NDdzTUHmo72g5RJH+FYiORBaHzD3WNghny7/DnDqqTo=;
+        b=Kro4pHHhTXZAby1apRmVftovM6deb44GjTzC3lbUbBbetAnOWAysVaEYmilPKHPMsK
+         Z/oq4Owx+1X/Z/He91/+zKjiUb4AbkBB4PvDAi68/rTUBs/cSD9F1B19HSHobOtKUaVr
+         5YNk/gECb3B2NdhZM68pdt0WQDvWpTql7FsiCz8q0ED4DZM0Qx0OoJo9kF+vYqHI41U6
+         C6SDsxJyyO1Zryp7RvJcKnRBt7efQCRKgjgpUJUapM5B++7Qs9s9iZXoJGlVmVb34mly
+         Y8Zygp5lcJUWVsHtMJTvsjCf3jravPjohpVNitKQPUiNhIVCE7hRvywRJyTTX4aiAyG8
+         cmUg==
+X-Forwarded-Encrypted: i=1; AL+hErEzJyyj1mqiaoyVFiH7H/xIOR16cxsLKpBCk+HSJ19HOxAx3TbA4PRaE0kF3nTlc7YFEqeX03XHwAvMXwY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEe+s6uZZWIbgrSfpt9ymm7kWxUn/Hdppi0y2omXwaj6gp19bsv
+	N/Wtmfzi7QaiXVmnAAiU/Y2Zr1kAmTe2p7XZNTj58isHkrobvpAnKXFuBCw852aexBA=
+X-Gm-Gg: AZFdTZccX4/kD1lKrMQBheHRW8YxiBaGiA8Z4SE8ustuTtud1BugX3iXQHYq6TjJqCG
+	AjI7dRBFawIofi3Pn/vKyCVtWQoTB5IQMAhHb73aT3dou9W2o3Y9k6FnH4+3kkGN/nsV0MfGm3e
+	9gTg35FEmfSpfwtqxvqTR7zSYfQGCSm082jGRyNw2u0jLxfQbT5fBdXc30smoDWVCRfQ/rbTSuZ
+	u1nWULNf0lduis+T2FbJiKCRtvKaoUd7xoICakmiDPKH+BBfdwoPMPpGmZmwe48n4RsvulapqRq
+	JtIREimi+hQTdnwoCCeH736LoQHRirYQxkbZA1j74FLx3sLyNMYXqrLgYgaQ9nnquhgPsy9uiAr
+	VZvlqzBgLl4nZE0C2DarZ55srROc7ZzfvzffpYTwGTWH0IWJLed2BP9o7fp0TrNNNeBcbsjCoZH
+	mb/xn7Kr47q09XED+iesXqkmpjnyGo8xjTGD7UePiYhGAmjJumCeloSlM29LWApSxIexXBazmdV
+	HBIQww6t3u0Le16IZdqfotRkeSndtHIX+7DDCxZX+d3o4yk5x9YOvSTwU5V1JTgExXb5kusQKvI
+	XpDJGPunxgR2v3By2woOgaZyiHBpH+VH8VYZrhweiy0ZxoWdwZ3/1Jb13OxO8z/Tz8SY66gyMsS
+	lPG5/mm03RJT1CrHkQXZtxIrpKvnw4J/E+Qcviui2nMjzjKiG3oDJ+CHbss0e4lCQFhgLnMxuqp
+	ZKlo0lE9sK+K0VMeCZSECz+ktAqjkOh6XdTMPP3tZ3Iqb0CL41Pu0Uwnx3yWHGIgzR8DLkNDq/R
+	NBpv7mnhPyiYqkWOmvPGgl5OlqR/BoCmYHZ7v8cCfRtgWx50t6CeNrCmaK50y541A==
+X-Received: by 2002:a05:6000:388:b0:492:ac00:b3b7 with SMTP id ffacd0b85a97d-4ea7e8f82e5mr3061084f8f.27.1797414731482;
         Wed, 16 Dec 2026 01:52:11 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f8ac8sm4783607b3a.23.2026.12.16.01.52.09
+Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4654905f8f.40.2026.12.16.01.52.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:52:11 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PATCH v27 3/3] perf stat: Refuse a group mixing tool and kernel events
-Date: Wed, 16 Dec 2026 09:52:00 +0000
-Message-ID: <20261216095200.2230078-4-takano32@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216095200.2230078-1-takano32@gmail.com>
-References: <20261216042858.1914294-1-takano32@gmail.com>
- <20261216095200.2230078-1-takano32@gmail.com>
+        Wed, 16 Dec 2026 01:52:10 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:52:09 +0000
+Message-ID: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim sends
+ a FORGET
+To: Miklos Szeredi <miklos@szeredi.hu>,
+    German Maglione <gmaglione@redhat.com>,
+    Vivek Goyal <vgoyal@redhat.com>,
+    Stefan Hajnoczi <stefanha@redhat.com>
+Cc: =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+    fuse-devel@lists.linux.dev,
+    virtualization@lists.linux.dev,
+    linux-fsdevel@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    liwang@kylinos.cn,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,460 +103,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-A tool event has no event in the kernel: user_time and system_time read
-/proc/stat, or /proc/<pid>/stat for a workload, and duration_time keeps
-its value in perf itself.  perf-list(1) says events from different PMUs
-cannot be grouped except for some software events, and the tool PMU
-counts as software, so a tool event stays in the group the user wrote.
-hwmon and drm events are from PMUs perf does not open with
-perf_event_open() either.  A strong group that mixes one of them with an
-event perf opens cannot be counted: perf stat used to print the events,
-and leave part of the group uncounted, and exit 0.  It now
-refuses the group before the workload starts:
+While running memory pressure tests in VMs with a virtiofs root for
+another series, I saw this warning from both kswapd and direct reclaim:
 
-  $ perf stat -e '{user_time,cycles}' -- sleep 0.05
-  A tool event cannot be grouped with kernel events: user_time
-  Put it outside the braces, as in
-  -e '{cycles,instructions},duration_time'.
+    WARNING: mm/page_alloc.c:4837 at __alloc_frozen_pages_noprof+0x1766/0x1900, CPU#1: sh/3712
+    Call Trace:
+     new_slab+0x1e7/0x2d0
+     refill_objects+0xdf/0x2f0
+     __pcs_replace_empty_main+0x215/0x430
+     __kmalloc_cache_noprof+0x330/0x380
+     virtio_fs_send_forget+0x39/0x90
+     evict+0x133/0x2e0
+     dentry_kill+0x99/0x330
+     shrink_dentry_list+0x87/0xf0
+     prune_dcache_sb+0x59/0x80
+     super_cache_scan+0x17b/0x200
+     shrink_slab+0x209/0x4a0
+     shrink_node+0x29a/0x6b0
+     do_try_to_free_pages+0xc0/0x3f0
+     try_to_free_pages+0xe5/0x200
 
-A weak group (:W) that mixes them is split instead, whatever the order:
-the whole group is detached before the open loop sees it, so the events
-are opened separately.  A weak group holding a member that cannot be
-taken out of it, such as an Intel topdown counter, is refused like a
-strong one.  A group that holds no event perf opens is accepted, and a
-group the parser already splits because its members resolve to
-different PMUs never reaches the check as a mixed group.
+I reproduced this in a guest by looking up about 200k files on the
+virtiofs root, then growing a SCHED_FIFO task's anonymous memory with a
+SCHED_FIFO spinner on another CPU, so that the hiprio completion work
+runs late and FORGETs pile up.
 
-The check runs before the workload is started and before
-evlist__create_maps(), which removes an event whose PMU CPUs do not
-intersect -C, and before evlist__check_cpu_maps(), so -p, -C and -a take
-the same decision and neither map pass takes an event out before the
-check sees it.
-It classifies the members of every group whose leader is still in the
-evlist in a linear pass, checks the leaders in a second pass, and
-detaches the weak groups marked there in a third, so --for-each-cgroup
-clones do not cost O(N^2) with a stale nr_members.
+The reason is that virtio_fs_send_forget() allocates the FORGET request
+with GFP_NOFS | __GFP_NOFAIL, and the dcache shrinker gets there through
+fuse_evict_inode(). Reclaim runs with PF_MEMALLOC, so once the reserves
+are empty that allocation can't reclaim anything itself and can only
+loop until someone else frees memory.
 
-Fixes: 6828d6929b76 ("perf evsel: Refactor tool events")
-Suggested-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Let's allocate the request without __GFP_NOFAIL, and if that fails, hand
+the link to the hiprio dispatch worker.
+
+Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
-v27: Address the Sashiko review of v26 and a four-way review of the first v27.
+ fs/fuse/virtio_fs.c | 66 ++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 51 insertions(+), 15 deletions(-)
 
-     Run the check before evlist__create_maps(), set EINVAL in get_group_fd()
-     only when the leader was supported, and take a skipped event out of its
-     group in perf record so leader->nr_members stays right.
-
- tools/perf/Documentation/perf-stat.txt    |  10 ++
- tools/perf/builtin-stat.c                 | 195 ++++++++++++++++++++++
- tools/perf/tests/shell/stat+tool_group.sh | 162 ++++++++++++++++++
- 3 files changed, 367 insertions(+)
- create mode 100755 tools/perf/tests/shell/stat+tool_group.sh
-
-diff --git a/tools/perf/Documentation/perf-stat.txt b/tools/perf/Documentation/perf-stat.txt
-index 8ea17da89976..c833a177c802 100644
---- a/tools/perf/Documentation/perf-stat.txt
-+++ b/tools/perf/Documentation/perf-stat.txt
-@@ -65,6 +65,16 @@ report::
- 	Multiple PMU instances are typical for uncore PMUs, so the prefix
- 	'uncore_' is also ignored when performing this match.
- 
-+	Tool events such as duration_time and user_time are read by perf
-+	stat itself and have no event in the kernel; a hwmon event reads a
-+	sysfs file and a drm event reads /proc/<pid>/fdinfo.  None of them
-+	is opened with perf_event_open().  A strong group that mixes one
-+	of them with an event perf opens with perf_event_open() is
-+	refused, whatever the order, as in -e '{user_time,cycles}' and
-+	-e '{cycles,duration_time}'; a weak group (:W) that mixes them is
-+	split, so the events are counted separately.  Put the event
-+	outside the braces instead, as in
-+	-e '{cycles,instructions},duration_time'.
- 
- -i::
- --no-inherit::
-diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index 37752d6bfef4..c2edb1ad9ade 100644
---- a/tools/perf/builtin-stat.c
-+++ b/tools/perf/builtin-stat.c
-@@ -2469,6 +2469,195 @@ static int parse_tpebs_mode(const struct option *opt, const char *str,
- }
- #endif // HAVE_ARCH_X86_64_SUPPORT
- 
-+/*
-+ * An event perf does not open with perf_event_open has no event in the
-+ * kernel: a tool event like user_time is read from a file such as
-+ * /proc/stat or computed in perf itself, hwmon reads a sysfs file, and
-+ * drm reads /proc/<pid>/fdinfo.  A group that mixes one with an event
-+ * the kernel opens cannot be counted: get_group_fd() has no group fd to
-+ * hand to the members when the leader is such an event, and with a
-+ * kernel event as the leader the members do open but the group read is
-+ * rejected as the kernel knows only the members it opened.  perf stat
-+ * used to leave the rest of the group uncounted in both cases, when the
-+ * CPU maps had not split the group first; refuse the group instead.  A
-+ * group with no event the kernel opens is left alone, as perf reads
-+ * each event in it.  A weak group (:W) says to fall back to opening the
-+ * events separately, so a mixed weak group is split here before the
-+ * open loop sees it.
-+ */
-+struct group_check {
-+	struct evsel *unopened;
-+	struct evsel *leader;
-+	bool has_kernel;
-+	bool weak;
-+	bool must_stay;
-+	bool split;
-+};
-+
-+static int check_unopened_in_group(struct evlist *evlist)
-+{
-+	struct evsel *evsel;
-+	struct group_check *groups;
-+	int nr_entries = evlist__nr_entries(evlist);
-+	int i;
-+
-+	/*
-+	 * Classify the members of every group whose leader is still in the
-+	 * evlist in a single pass, then check the leaders in a second pass.
-+	 * evlist__expand_cgroup() clones every group once per cgroup, and
-+	 * perf_evlist__remove() can unlink a member without decrementing
-+	 * leader->core.nr_members, so walking from each leader until
-+	 * nr_members are seen would degrade to O(N^2) when a cloned group
-+	 * has a stale count; the passes over the evlist below are linear
-+	 * and do not use nr_members as a bound or rely on adjacency.
-+	 *
-+	 * The set of events perf does not open is the members from a PMU
-+	 * that is not opened with perf_event_open(), plus a retire-latency
-+	 * event when it is the leader: the TPEBS reader takes it out of
-+	 * the group read and it takes no group fd, so as a member it sits
-+	 * in the group while as a leader it leaves the members without a
-+	 * descriptor to open with.  The check has to look at every group:
-+	 * the parser keeps a tool event in a group led by an event from a
-+	 * PMU that is not a software PMU, as the member then takes the PMU
-+	 * name of the leader, so a group led by an event perf opens can
-+	 * mix them too.  A strong group is refused as a whole with the
-+	 * name of the first member at fault in evlist order; a weak group
-+	 * (:W) is split instead.
-+	 */
-+	if (nr_entries < 2)
-+		return 0;
-+
-+	groups = calloc(nr_entries, sizeof(*groups));
-+	if (!groups) {
-+		pr_err("Failed to allocate memory for the group check\n");
-+		return -ENOMEM;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct evsel *leader = evsel__leader(evsel);
-+		struct group_check *g;
-+
-+		/*
-+		 * __perf_evlist__propagate_maps() keeps core.idx contiguous
-+		 * when it removes an evsel, so a leader still in the evlist
-+		 * has 0 <= core.idx < nr_entries.  A member whose leader was
-+		 * unlinked from the evlist is skipped here; the check only
-+		 * applies to groups whose leader is in the evlist.
-+		 */
-+		if (!leader || leader->core.nr_members < 2)
-+			continue;
-+		if (list_empty(&leader->core.node) ||
-+		    leader->core.idx < 0 || leader->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[leader->core.idx];
-+
-+		/*
-+		 * A retire-latency event is read by the TPEBS reader and
-+		 * takes no group fd, so as a member it sits in the group
-+		 * like any other; as a leader it leaves its members
-+		 * without a descriptor to open with, which is the case to
-+		 * refuse.
-+		 */
-+		if (evsel__is_non_perf_event_open_pmu(evsel) ||
-+		    (evsel == leader && evsel__is_retire_lat(evsel))) {
-+			if (!g->unopened)
-+				g->unopened = evsel;
-+		} else if (!evsel__is_retire_lat(evsel)) {
-+			g->has_kernel = true;
-+			/*
-+			 * Take the weak flag from the kernel members: the
-+			 * x86 sort keeps a group merged under a metric
-+			 * leader from passing weak_group down to them.
-+			 */
-+			g->weak |= evsel->weak_group;
-+		}
-+
-+		/*
-+		 * evsel__remove_from_group() leaves such a member in the
-+		 * group, so a weak group holding one cannot be split.
-+		 */
-+		if (evsel != leader && arch_evsel__must_be_in_group(evsel))
-+			g->must_stay = true;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct group_check *g;
-+
-+		if (!evsel__is_group_leader(evsel) || evsel->core.nr_members < 2)
-+			continue;
-+		if (evsel->core.idx < 0 || evsel->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[evsel->core.idx];
-+		if (!g->has_kernel || !g->unopened)
-+			continue;
-+
-+		/*
-+		 * A weak group (:W) says to fall back to opening the
-+		 * events separately when they cannot be grouped.  Split
-+		 * the whole group here, before the open loop sees it, so
-+		 * the first open pass opens every event on its own and no
-+		 * member is left in the middle of the group's span.
-+		 * reset_group is not set, as the group is not being
-+		 * retried.  A member that must stay in the group, such as
-+		 * an Intel topdown counter, cannot be detached, so such
-+		 * a group is refused like a strong one.
-+		 */
-+		if (g->weak && !g->must_stay) {
-+			g->split = true;
-+			g->leader = evsel;
-+			continue;
-+		}
-+
-+		if (g->weak) {
-+			pr_err("A weak group with an event that must stay in it cannot be split: %s\n",
-+			       evsel__name(g->unopened));
-+			pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+			free(groups);
-+			return -EINVAL;
-+		}
-+
-+		if (evsel__is_tool(g->unopened)) {
-+			pr_err("A tool event cannot be grouped with kernel events: %s\n",
-+			       evsel__name(g->unopened));
-+		} else {
-+			pr_err("An event perf does not open cannot be grouped with kernel events: %s\n",
-+			       evsel__name(g->unopened));
-+		}
-+		pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+		free(groups);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Detach every member of the groups marked for splitting in one
-+	 * linear pass over the evlist: the array is indexed by the leader
-+	 * idx, so --for-each-cgroup clones do not turn this into a
-+	 * nested scan.
-+	 */
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct evsel *leader = evsel__leader(evsel);
-+		struct group_check *g;
-+
-+		if (!leader || evsel == leader)
-+			continue;
-+		if (list_empty(&leader->core.node) ||
-+		    leader->core.idx < 0 || leader->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[leader->core.idx];
-+		if (!g->split)
-+			continue;
-+		evsel__remove_from_group(evsel, leader);
-+	}
-+
-+	for (i = 0; i < nr_entries; i++) {
-+		if (groups[i].split)
-+			groups[i].leader->core.nr_members = 0;
-+	}
-+
-+	free(groups);
-+	return 0;
-+}
-+
- int cmd_stat(int argc, const char **argv)
- {
- 	struct opt_aggr_mode opt_mode = {};
-@@ -2932,6 +3121,12 @@ int cmd_stat(int argc, const char **argv)
- 			counter->core.requires_cpu = true;
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index 6ddb2f181a16..f6d5d6914224 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -52,6 +52,7 @@ struct virtio_fs_vq {
+ 	struct work_struct done_work;
+ 	struct list_head queued_reqs;
+ 	struct list_head end_reqs;	/* End these requests */
++	struct fuse_forget_link *deferred_forgets; /* Left to dispatch_work */
+ 	struct work_struct dispatch_work;
+ 	struct fuse_dev *fud;
+ 	bool connected;
+@@ -609,6 +610,22 @@ static void virtio_fs_request_dispatch_work(struct work_struct *work)
  	}
+ }
  
-+	err = check_unopened_in_group(evsel_list);
-+	if (err) {
-+		status = err;
-+		goto out;
++static void virtio_fs_init_forget(struct virtio_fs_forget *forget,
++				  struct fuse_forget_link *link, u64 unique)
++{
++	struct virtio_fs_forget_req *req = &forget->req;
++
++	req->ih = (struct fuse_in_header){
++		.opcode = FUSE_FORGET,
++		.nodeid = link->forget_one.nodeid,
++		.unique = unique,
++		.len = sizeof(*req),
++	};
++	req->arg = (struct fuse_forget_in){
++		.nlookup = link->forget_one.nlookup,
++	};
++}
++
+ /*
+  * Returns 1 if queue is full and sender should wait a bit before sending
+  * next request, 0 otherwise.
+@@ -673,9 +690,27 @@ out:
+ static void virtio_fs_hiprio_dispatch_work(struct work_struct *work)
+ {
+ 	struct virtio_fs_forget *forget;
++	struct fuse_forget_link *link, *next;
+ 	struct virtio_fs_vq *fsvq = container_of(work, struct virtio_fs_vq,
+ 						 dispatch_work);
+ 	pr_debug("virtio-fs: worker %s called.\n", __func__);
++
++	spin_lock(&fsvq->lock);
++	link = fsvq->deferred_forgets;
++	fsvq->deferred_forgets = NULL;
++	spin_unlock(&fsvq->lock);
++
++	for (; link; link = next) {
++		next = link->next;
++		forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
++		virtio_fs_init_forget(forget, link,
++				      fuse_get_unique(&fsvq->fud->chan->iq));
++		kfree(link);
++		spin_lock(&fsvq->lock);
++		list_add_tail(&forget->list, &fsvq->queued_reqs);
++		spin_unlock(&fsvq->lock);
 +	}
 +
- 	if (evlist__create_maps(evsel_list, &target) < 0) {
- 		if (target__has_task(&target)) {
- 			pr_err("Problems finding threads of monitor\n");
-diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests/shell/stat+tool_group.sh
-new file mode 100755
-index 000000000000..1dcb7a1193f8
---- /dev/null
-+++ b/tools/perf/tests/shell/stat+tool_group.sh
-@@ -0,0 +1,162 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf stat event groups mixing tool events and kernel events (no_mlock)
-+
-+set -e
-+export LC_ALL=C
-+
-+out=
-+stderr=
-+err=0
-+skipped=0
-+
-+cleanup() {
-+  rm -f "${out}" "${stderr}"
-+
-+  trap - EXIT TERM INT
-+}
-+
-+trap_cleanup() {
-+  echo "Unexpected signal in ${FUNCNAME[1]}"
-+  cleanup
-+  exit 1
-+}
-+trap trap_cleanup EXIT TERM INT
-+
-+out=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+stderr=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+
-+# A tool event has no event in the kernel: perf reads it from a file such
-+# as /proc/stat, or computes it in perf itself, so it cannot be counted in
-+# a group that is opened with perf_event_open().  A strong group that
-+# mixes one with an event perf opens is refused, whatever the order; a
-+# weak group (:W) is split and the events are counted separately.
-+
-+counted() {
-+  local name="$1" pattern
-+
-+  pattern="^[[:space:]]*[0-9][0-9,.]*[[:space:]]+([^/ ]+/)?(${name})"
-+  pattern="${pattern}([/:][^ ]*)?([[:space:]]+\\([^)]*%\\))?[[:space:]]*$"
-+  grep -qE "${pattern}" "${out}"
-+}
-+
-+syswide=1
-+if ! perf stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
-+  syswide=0
-+fi
-+
-+refused() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat refuses ${group}"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 22 ]; then
-+    echo "perf stat did not refuse ${group} (${rc})  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+    return
-+  fi
-+  if ! grep -q "cannot be grouped with kernel events: ${tool}" "${stderr}"; then
-+    echo "perf stat refused ${group} without naming ${tool}  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+  if ! grep -q "Put it outside the braces" "${stderr}"; then
-+    echo "perf stat refused ${group} without the hint  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+}
-+
-+split() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat splits weak ${group}"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 0 ]; then
-+    echo "perf stat failed on weak ${group} (${rc})  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+    return
-+  fi
-+  if ! counted "${tool}"; then
-+    echo "perf stat did not count ${tool} in weak ${group}  [Failed]"
-+    cat "${out}"
-+    err=1
-+  fi
-+}
-+
-+refused '{user_time,cycles}' user_time
-+refused '{cycles,user_time}' user_time
-+refused '{duration_time,cycles}' duration_time
-+refused '{cycles,duration_time}' duration_time
-+
-+split '{user_time,cycles}:W' user_time
-+split '{cycles,user_time}:W' user_time
-+split '{duration_time,cycles}:W' duration_time
-+split '{cycles,duration_time}:W' duration_time
-+
-+cpu=$(awk -F'[-,]' '{print $1; exit}' /sys/devices/system/cpu/online 2>/dev/null)
-+if [ -n "${cpu}" ]; then
-+  refused '{user_time,cycles}' user_time -C "${cpu}"
-+  split '{user_time,cycles}:W' user_time -C "${cpu}"
-+else
-+  echo "No online CPU, cannot test -C  [Skipped]"
-+  skipped=$((skipped + 1))
-+fi
-+
-+refused '{user_time,cycles}' user_time -p $$
-+
-+if [ "${syswide}" = 0 ]; then
-+  echo "perf stat cannot use -a here  [Skipped]"
-+  skipped=$((skipped + 1))
-+else
-+  refused '{user_time,cycles}' user_time -a
-+  split '{user_time,cycles}:W' user_time -a
-+fi
-+
-+echo "Testing that a tool-only group is accepted"
-+if ! perf stat -e '{user_time,system_time}' -o "${out}" -- true 2> "${stderr}"; then
-+  echo "perf stat rejected a tool-only group  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+elif ! counted user_time || ! counted system_time; then
-+  echo "perf stat did not count both tool events  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that a tool event on its own is accepted"
-+if ! perf stat -e user_time -o "${out}" -- true; then
-+  echo "perf stat rejected a tool event on its own  [Failed]"
-+  err=1
-+elif ! counted user_time; then
-+  echo "perf stat did not print user_time  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that the default events still work"
-+rc=0
-+perf stat -o "${out}" -- true 2> "${stderr}" || rc=$?
-+if [ "${rc}" != 0 ]; then
-+  echo "perf stat failed on default events (${rc})  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+fi
-+
-+cleanup
-+
-+if [ "${err}" = 0 ] && [ "${skipped}" -gt 0 ]; then
-+  echo "perf stat tool event group test [Success] (${skipped} skipped)"
-+elif [ "${err}" = 0 ]; then
-+  echo "perf stat tool event group test [Success]"
-+else
-+  echo "perf stat tool event group test [Failed]"
-+fi
-+
-+exit "${err}"
+ 	while (1) {
+ 		spin_lock(&fsvq->lock);
+ 		forget = list_first_entry_or_null(&fsvq->queued_reqs,
+@@ -1299,25 +1334,26 @@ static struct virtio_driver virtio_fs_driver = {
+ static void virtio_fs_send_forget(struct fuse_iqueue *fiq, struct fuse_forget_link *link)
+ {
+ 	struct virtio_fs_forget *forget;
+-	struct virtio_fs_forget_req *req;
+ 	struct virtio_fs *fs = fiq->priv;
+ 	struct virtio_fs_vq *fsvq = &fs->vqs[VQ_HIPRIO];
+-	u64 unique = fuse_get_unique(fiq);
+-
+-	/* Allocate a buffer for the request */
+-	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
+-	req = &forget->req;
+ 
+-	req->ih = (struct fuse_in_header){
+-		.opcode = FUSE_FORGET,
+-		.nodeid = link->forget_one.nodeid,
+-		.unique = unique,
+-		.len = sizeof(*req),
+-	};
+-	req->arg = (struct fuse_forget_in){
+-		.nlookup = link->forget_one.nlookup,
+-	};
++	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOWARN);
++	if (!forget) {
++		spin_lock(&fsvq->lock);
++		if (!fsvq->connected) {
++			spin_unlock(&fsvq->lock);
++			kfree(link);
++			return;
++		}
++		link->next = fsvq->deferred_forgets;
++		fsvq->deferred_forgets = link;
++		inc_in_flight_req(fsvq);
++		schedule_work(&fsvq->dispatch_work);
++		spin_unlock(&fsvq->lock);
++		return;
++	}
+ 
++	virtio_fs_init_forget(forget, link, fuse_get_unique(fiq));
+ 	send_forget_request(fsvq, forget, false);
+ 	kfree(link);
+ }
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.53.0
+2.56.1
 
