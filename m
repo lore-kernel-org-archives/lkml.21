@@ -1,60 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411569;
-	b=5a0vN5LQAdRuEVaZSOgok3OG/1HZoJlA9Pjk169CIYpYIv6ltUsMhphK1S4iXFc/IwpN
-	 kyOqSQ7zMWr7GdqqWsXyJABucM5SkmO27qnOzRVSZhQ/SHIFdPzglzHVU737B2pqKp15p
-	 d8+NmvkMRuSH5qyQ6SOajABeyXU1bTjU4fUrYFGJe0Mu3M67Bsog77XtPHMmc1cjshwek
-	 DzNx7nLY7mRrmiKkgNU0MQ4UlWhgQh0GMpvLeafWFi2xWgXoPopLhEEQrWQVGrFpLcDEK
-	 mIS6Eny4Q5DKsPwKc1jB59ZxrKYTwsdELQb4Mb4JSL3StYieTQROFxsZtCEfeJ/HMPA==
+	t=1797411596;
+	b=K4hZZkwHhCwD71GklphUfMSZA1f8zwOVMrDeZKknBojBhue9dzz29eRg+/6CEp0q/3cO
+	 YRNvpTWoYJn8WPALJJBfF7TeQVMtQnZZaQvSHN+gS41YgxkA4UWfIVxGlS6dBlNZ5+h4E
+	 ksPb9N2O7HrSQt4xPDiLSLZXZhUCf39zIx3YVVBpUl6yejTWPVtKVDW/g+f4wTEBcgfbz
+	 rWURvTrpqz/12S7PM9HzpYQuv9vyZINVejojh4CZMYsqPXCQLasijghzi/Qqw2HEZswem
+	 9qH/9OhwaOH29jwMmIsKevYWmBWlFiC3mwlDylfhoMb1kGSR7/tuQiQ3aweQTMoBD0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411569;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=AmXARmeoYlMOPFsg9D7zm0yqpSiurAbD8FYyDiGZJDA=;
-	b=Z4iQP5ODvfcErrhH8qQ0zphcDR2tBt6wo8K6YC0w+K/DSK4QZnafunpMUH0vl+BpIoJ5
-	 fx/7b2pJxT7kM6maVC5jjd61LwaiWwaRULH5z/DL28FVuOYfjSuSTMhRzp/scZc22psUT
-	 HMW8G6bh2Rfx35VXMgv9zWDCe8n3lOOUJKWtd5BSj/fZVq7ZWAxf2O5JfXXC6AzCrAK9i
-	 sYJkxFKM3Tode3v/j3kgVUsWB/5FN6103N7fIC2kAFg+a/RswKwSs9tP9TkYI9ld6MIqR
-	 4D89UyqDco8c9Y+hdlPXZoNx7XhjvPXt4SkNDUtLVwIsXq4PlnqmWAzdG5ruo8GzaWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411596;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QP27Rf4yaR/oO4CNB9/x8sWI8w2rDeRNPG5Ny4OuF1I=;
+	b=KDLnZZW97/B1b4+6LYnAEoDtQhrQMKurpNPWzMqCC9AeU6oxhXsvOAQV/XksmM9qZVQw
+	 hdWNaMv0j2LDNNPn9/JhwX0srwoUcCLAAUrVMDXDyi0ukNsUQSnFavHr0GZUAevRs7c78
+	 VLJUKZCU2/iNx8T8Wc3KaMOZifYKprzoFR+IU0a/SXkE0ygjhBpDWs0b1PQ0TBOTcTSKo
+	 SL33tN+JL9u2IatqwI0kndFI6N/tW+C50fbLt1M0gJ9tERQbLrD6LPAtE23njv/P5KbV0
+	 UofkqnwYBqEGPm5J00eVGYc8EkgO/4yYNpYpYQltFmfijxAvncWP1xSgsoukgOKQWfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Xr8WvR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=FWwda1CM;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6DD606A31F;
-	Wed, 16 Dec 2026 08:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A059606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A059606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Xr8WvR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D10141F00936;
-	Wed, 16 Dec 2026 08:59:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411568;
-	bh=AmXARmeoYlMOPFsg9D7zm0yqpSiurAbD8FYyDiGZJDA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h+Xr8WvRBcAdxS+KbimjswfrRUI/6E79xEok97avUl4cp89+NciMcSDhNwP3Plwq/
-	 jip5HTIC22oMIYSh/YGYpFgXtVHYXh+ZxC94BBEnj6r0WkY65hmG905uj7FB3jvZb6
-	 u1/x4Pz+SA8jX9ApI7ZpwHblQqNPJ8OHjdUREIFgsnjqE8FcX790AKwM8wwYPR+QXw
-	 dIBSG4QkOSZ3b0DFprAp22PXJzgUvmgumaXx0ioCpUPa5Rs49Jno/vBTb/f10lgrNc
-	 bRLrgbNpHiwQ9gsoxZi28mZklY65kXCAAFzZaVRA+NIES+kvUG6Cxk1eZZs9shn5QX
-	 y2dhLHNJXEfLQ==
-Date: Wed, 16 Dec 2026 09:59:18 +0100
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, 
-	horms@kernel.org, jjohnson@kernel.org, edumazet@kernel.org, 
-	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, ath12k@lists.infradead.org, 
-	andersson@kernel.org, christopher.lew@oss.qualcomm.com, deepak.singh@oss.qualcomm.com, 
-	raj.bhagat@oss.qualcomm.com, juha-matti.tilli@iki.fi, jeff.hugo@oss.qualcomm.com, 
-	daizhuang.bai@oss.qualcomm.com, jeff.johnson@oss.qualcomm.com
-Subject: Re: [PATCH net-next v6 1/4] net: qrtr: Allow the host QRTR to assign
- a unique node id
-Message-ID: <q5gas4iq4sr6s7poprng7iidfsm7c6jofbfwhng5cm2prq4gvb@rbim3t7hfhxg>
-References: <20261114-qrtr-multi-ep-v6-1-2eb9885659e2@oss.qualcomm.com>
- <179478985187.3136.15328141866524028119@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=FWwda1CM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797411594;
+	bh=G9SwD4rItPeRHnckEDP2w+ZLYgY+aa7ofzTXoXPj+/Y=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=FWwda1CMr3NqyljP29fw4J+WduzZqUFMtM4cNxlLZRTjQFdl/c1gXJu430q1CwK2R
+	 Z6U/Awp3ldJX7Sp+sC95OD+ig3R5ZhwLBaQxnDRCOXueCn20cpMmPj/krnGJMlVZGm
+	 sBybz+Mexvjph3ArpBtGkzrMqppMIaOHUkOExPl1LMSj3BQGuaMlVDiu7chKoy+vg4
+	 mB/R4oNS9naRfxtWl09/ZGD0XIjCYlAV3owcGITgb/you0iXQMMBNAAdeieGo3eepX
+	 JZJkRi+eY9NlzY6U1XoawlLiEBEo5i35t1EGPAix8chkbHv1qcn14zoWlHJU3F0G2O
+	 Haz3MmB5/vj3g==
+Received: from fedora-25.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C92DE17E0223;
+	Wed, 16 Dec 2026 09:59:53 +0100 (CET)
+Date: Wed, 16 Dec 2026 09:59:48 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Dracen W <dracen1111@gmail.com>
+Cc: Steven Price <steven.price@arm.com>, =?UTF-8?B?QWRyacOhbg==?= Larumbe
+ <adrian.larumbe@collabora.com>, Rob Herring <robh@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] drm/panfrost: add SUBMIT2 ioctl with timeline
+ syncobj support
+Message-ID: <20261216095948.2df4d8e0@fedora-25.home>
+In-Reply-To: <20261216052702.79263-1-dracen1111@gmail.com>
+References: <20261216052702.79263-1-dracen1111@gmail.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,55 +72,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179478985187.3136.15328141866524028119@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 16, 2026 at 12:44:11AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issue(s) to consider.
+Hi Dracen,
+
+First of all, thanks for this contribution.
+
+On Wed, 16 Dec 2026 13:27:00 +0800
+Dracen W <dracen1111@gmail.com> wrote:
+
+> Panfrost's existing DRM_IOCTL_PANFROST_SUBMIT interface only takes an
+> array of binary wait syncobj handles and a single binary out_sync
+> handle, so userspace cannot submit jobs with 64-bit timeline syncobj
+> wait or signal points directly.  As a result, panfrost has remained
+> without DRIVER_SYNCOBJ_TIMELINE and Mesa panvk on JM GPUs (arch < 10)
+> currently masks out VK_SYNC_FEATURE_TIMELINE and emulates timeline
+> semaphores in userspace, while Wayland explicit sync
+> (wp_linux_drm_syncobj_v1) also benefits from native kernel timeline
+> syncobj support.
 > 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 3
+> This RFC proposes a minimal, incremental DRM_IOCTL_PANFROST_SUBMIT2
+> UAPI modeled after drm/panthor's extensible sync_op design:
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> - Patch 1 factors out BO lookup (panfrost_lookup_bos()) and job
+>   allocation/initialization (panfrost_job_create()) from
+>   panfrost_ioctl_submit() with no functional change to legacy SUBMIT.
+> - Patch 2 adds DRM_IOCTL_PANFROST_SUBMIT2 (0x0e), struct
+>   drm_panfrost_sync_op (16 bytes, stride-extensible via
+>   copy_struct_from_user()), and struct drm_panfrost_submit2 (48 bytes,
+>   reusing panfrost 1.5's jm_ctx_handle), unwraps container wait fences
+>   via dma_fence_unwrap_for_each() to preserve drm_sched deduplication
+>   and pipelining, pre-allocates dma_fence_chain nodes before
+>   panfrost_job_push(), bumps driver minor 1.7 -> 1.8, and advertises
+>   DRIVER_SYNCOBJ_TIMELINE.
+
+Unfortunately, timeline syncobj is just one of the KMD features we'd
+need to make panvk(JM) on par with panvk(CSF). To achieve that, Adrian
+has recently been working on a panfrost 2.0 uAPI [1] (still WIP) that
+would resemble the panthor uAPI with:
+
+- VM_BIND support so userspace can manage VAs
+- [not implemented yet] async VM_BIND to support vkQueueBindSparse()
+- a new submit ioctl embracing the explicit sync model that recent
+  drivers have adopted. That is, no more BO passing, and any number of
+  sync out/in objects
+- [not implemented yet] a submit ioctl allowing us to submit multiple
+  jobs across the fragment/vertex-compute queues so we don't need a
+  gazillion SUBMITs on a single vkQueueSubmit()
+- [not implemented yet] long term, we also probably want transparent
+  reclaim to replace MADVISE [not]
+
+The reason it's taken us so long is that we want to make sure contexts
+using the 1.x uAPI can cohabit with contexts using the 2.x one, and for
+this to be possible, we need some sort of glue to express some of the
+1.x features/submission-model in term of 2.x.
+
+Also, another long term goal we have is to somehow consolidate some
+aspects of the code into a common lib that panthor/panfrost would use.
+VM and BO handling seems like perfect candidate for instance. The way
+we prepare a batch submission in panfrost 2.x and panthor is also
+to look similar, some we can provide helpers to simplify things.
+
 > 
-> - [Medium] A failed node-id insert now drops the packet, where the old
->   code still delivered it, and a dropped HELLO is never recovered.
-
-Node id insertion can genuinely fail when there is a conflict. And when that
-conflict happens, dropping the packet and further is the way to go until the
-conflict gets resolved at the remote end. Continuing is not preferred.
-
-> - [Medium] In AUTO mode, nid and ep_nid can end up different, which the
->   commit message says cannot happen, and the rewrite logic then…
-
-Fixed in v7.
-
-> - [Low] The TX path now uses node->ep_nid as the destination, but the
->   readiness guard still checks node->nid, so packets can go out…
-
-Fixed in v7.
-
-> - [Low] The new control-packet handling is keyed on the QRTR header type
->   (cb->type), but the consumer acts on the payload cmd field.
-
-The driver was using 'cb->type' as a check in multiple places before this
-series. So this concern is not new and can be fixed separately.
-
-> - [Low] The struct qrtr_node kernel-doc describes @ep_nid as the
->   "endpoint's own node id as received", but qrtr_endpoint_post() latches…
+> Relationship to the 2021 batch-submit series & RFC questions
+> ------------------------------------------------------------
 > 
+> This builds on the motivation of Boris Brezillon's earlier 2021 series
+> [1], where submit queues (4/7) have since been superseded upstream by
+> panfrost 1.5's JM_CTX_{CREATE,DESTROY} ioctls.  Rather than bundling
+> multiple large UAPI changes at once, this RFC intentionally keeps the
+> scope focused on timeline syncobj submission while keeping the struct
+> extensible (sync_op_stride + reserved flags).
+> 
+> Before sending a non-RFC v1, feedback on two UAPI questions would be
+> very welcome:
+> 
+> 1. Is a minimal single-job SUBMIT2 ioctl (reusing jm_ctx_handle and
+>    panfrost's existing BO handle list) preferred for JM panfrost, or
+>    would maintainers prefer per-BO access flags (READ / WRITE /
+>    NO_IMPLICIT_SYNC) and/or multi-job batching folded into SUBMIT2 so
+>    we do not need another submit ioctl later?
+> 2. Is bumping minor 1.7 -> 1.8 and gating Mesa panvk native timeline
+>    support on driver version >= 1.8 the preferred discovery mechanism?
+>    (Note: if another pending series claims 1.8 first, this can rebase
+>    to 1.9.)
 
-Fixed.
+I realize that the scope of this patchset is smaller than what Adrian
+is working on, which in some way is good, and if is wasn't introducing
+a SUBMIT2 ioctl, I guess I wouldn't be opposed to the idea. But adding a
+SUBMIT2 that only partially covers our final goal means we'd need to
+introduce SUBMIT3 later on while still maintaining support for SUBMIT2,
+and that just feels unnecessary maintenance burden if we all agree that
+the panthor submission/VM model is what we want to aim for.
 
-pw-bot: cr
+Maybe you and Adrian can team up to finish/stabilize the panthor 2.0
+thing he's been working on instead.
 
-- Mani
+Regards,
 
--- 
-மணிவண்ணன் சதாசிவம்
+Boris
+
+[1]https://gitlab.collabora.com/alarumbe/drm-misc/-/commits/panfrost-vmbind-heaps
