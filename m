@@ -1,86 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417220;
-	b=Y+axyB0KnUxgXbTYjotHj8H+BeJoxm85J+K5ENTCV813nneGJHg7m2UzBFKA38BKDlhQ
-	 ahngQ8s5r/kswAv4Y07/osRnajXjP8/60aeeRA2tNC/pPzn1NPPCtv/O4eUhIoJZIlwb5
-	 dlEdisS1AmwPbmWi119wmUiPCopN4wBokmbXbAvCW8c8SexuPkFGdSBXUlYu5WiYINDVi
-	 w1uirL/PJ3qx3kSAn1coi3j5pD0dE+BKFnOOwbfQJ+aF9LUB1nMREDL+PRgduHwrbMZsF
-	 CQ0RjG2d0Dv0a6SCj5U5CRvBkIgZnFJ7fj/stC/7Rffr81kL4GjDZHdfyqtedFpXKNA==
+	t=1797417261;
+	b=lyJpDPSMNTzJgwFbN4dOyPF2XOun9VgPEMUBWySmFIjesmogCg5zIcafF/KyjXZU+t0W
+	 nC+sOZjEhgoX6/pnqbNFS4PONfcJlQyjD7NuH5DPPLT2lDwJhLmjZYHT5TzojS9VhPZTC
+	 HGF4MGykfcWbFXBZsdA6uqxjG7OUA2s9hp23Gzb+bgbIO3gaxCwCieKJTl8bR1mM7EW5g
+	 s/qionTOL1RcRdn/uuHJEeiZX/f0FmhVuUtauZ7x15VOf9+a0n1hOmhgFyhQ5pZrTOADf
+	 CTTy2S8sDDIp5ARWAOD8aX/eweghLMvxi1tlk9dsXRx5k9qpJ2/yL5zKyP2oQLQ2JoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
-	b=rJ3RID7uQXGTlSz3r1dqDvTgJ2xIglAAqw19Q4fupccXsw1Kb1uQUPFauLsM3fcGYsDV
-	 4mMDg9RoHc9Be4O+zFXVCMHlt4/SK9sd1owTk8mKC2Ice+uSQn8V5TyFQcERy+ZizsNBK
-	 tBQGQhbIXMwSm5hcb1g9O9XWsNpoZgnh3XcCBKNgNQLDWjWmPu2nUfWJ0dKq2Hpr+FktI
-	 ADe33LIgCWt9d7xn64kA9Plp7ZUESs8gZaQxHmEYyylIRJ29+DZBP2Ye071WKZqVF8SeX
-	 pcQjG40/fUKBbOK29K0b0R1XWsdnH/7lZGuUTog4CjhdrghmPFn+nUyAVoEBYmNHYoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417261;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bWiN+mR529kV5isZb4K9wWW1zXgvvDCBsX+DqNFbqeE=;
+	b=bdJJMjP07D2JLj0uNnk+Qk/Pawla93Bfmvbi9d46ylegEQuT3crod09agGALYnkDU58e
+	 Ewr/rRS0fIA6+5mbvByb+5V52IPZ4ZcjK4l2smzpZ3Q9Gb3uRXEBOOMptQL1oC4UEYiLe
+	 kefnEBnbHHs+JnVy5a6vaDtTFy8eo7OfKwETu4eWb7IxSHrcCSbuSm2zOij2kFllPeC/y
+	 04S/0iXyf6kPwAsk66cAO58UuNzx3jgNJP4HkpinFTjXIieaQEEI//PoL1Duh3N39tT3Z
+	 XT9q95FwyrmVUXUyLZspg1QlKToaswo9PY87krs956j2bdkDbG8tpInVfXZucUGRK3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qIrUHVCh;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=yEP5taKK;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E3FD606A326
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E3FD606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25106606A32C;
+	Wed, 16 Dec 2026 10:34:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25106606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qIrUHVCh
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so635894f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:33:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797417218; x=1798022018; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
-        b=qIrUHVChR1igztgOzhZJcW4pEE3O+Ka5i50tf6yFRh8UYQ7jxnU3uz9q+0lX9B3nWS
-         mhpYGy93hQL+91gqt7Rr/x/2WqCFv/SQ8+PwSs0lnlHQxnLJoSFB6QhiyM6gPYfsguRU
-         cWYIfUXOUZ/DMe6vyD2Lfko89x/bI7mcNbeV/PDmnY04hA8UXMKVWEqPqxMRgZ2O1Gbr
-         JPg4okyhhew1BAW1ynHQiDWlQ87yBcDHc314E2SWi5YdYfOGONQwjueM4yBH6NLNRjCA
-         NnOOp8IQ4kyWAr4AcOOVekCdhDyPT3o6se8XrFqprRdrrCYIvyhZ4rVtLAi1tPAOjDU7
-         huAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417218; x=1798022018;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
-        b=iuDvrTN3S6TUg66CPoL6WqtHTW1i9rsrLqY7jora5y3kVlgJkL9lcAPCqUA4ifaE8t
-         gA7OfLFJZFIN9zoFElo+g40fymvjf0/7vbb3mUfPnB0CZ/KPMx1NHBrEcselSIzrwqBg
-         AnCpcbjqWQjCoXo6iFehgE6FWVHlMIgM5Is3d98pNYA7pzDch78DlraEkbQlFujoAEhC
-         HJ8zsPOrI+qreH8+a8gu5eyiIQz2bb0rc8PU+9lqJNyWK2yR0weNatS87PtjW6YK4etY
-         ChgshDmsdalZi3F9DdIam8MIny0ORkj5+oj3o5En6Vz3vx/l3AOOuwKzVQD5R1sruIB0
-         ggxA==
-X-Forwarded-Encrypted: i=1; AL+hErHroBcYFa7uBZn40npbJh6JKfmnnxUkc1qUUZjbmNUEyce1y2nrz7bjT3q/nB4TInbOPRaviMWLKYJnYtc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNs4aDyeoe8Mh7hjZO8UcdqZjxLZUbDqjPxaXgaAn6vHFL6ovd
-	Mmer44oZRRT2gMPjg0TBGXOKsI+7oM2A+hJwR1mnbh6vN2GImT4sWwCdC5w7jX1eFN0=
-X-Gm-Gg: AZFdTZd5jqONbToaj21q15kTt+VJANIgwTYXPcwJAyTqqhB+LGoWqdPTF5H8m2iI4XO
-	HMLPS136t3Xd7Z3dA6pcwR1kZMg9lfpFvlwZlP+C6F4ivgl3RXXRNNuBQOZ96BkKvYtyL4pXqdC
-	sAbxTkbwGD6Zv0q2GSTSYzGd+ccQf7uf/eYtA8DMwlp4Wi9bXkuybHCIUKSqkwbZ5gqkcVOrnjF
-	dK3DzucsOD6AS+hm7vv/rTn+un+Z+XC/U2pEDXglYkJsY4ENydnc3B3YMeaDZxSl1FVBU21AEiL
-	JTpf0Ibq3UBHR/MBGyyZnLinsZV4khat+cs1MIa2Pl9f37c2W2hjuW+hNw0zrVr6mlyVatmiGyU
-	jeW7Y6lXBgSHwTaAw0mjsdR/zlCZoZL1v2IVrPWQRhxwN2A7ARUVCuXkDNr3uHjN4Qr3HFbOQ29
-	tme/nJvUdTp4oHxTy5EvTtNGDoz5u4QGm7yoQ/QMiR17A1JCIrDYqr5d2r9A5yTtUiVRgjdn298
-	2TcnI4aWdgXAnT4oPzbNo3V5OoKbRLaJs0WE+XrZrNkVVQSSaFYAH0xNcsvbUIZyYAJHXs/6zCC
-	XruxlgGxTay/HShooS5NaCMnjPpRMU+fOUYyZDrQ+V3LMhttnjmxmrg=
-X-Received: by 2002:a05:6000:2f85:b0:492:b221:ac38 with SMTP id ffacd0b85a97d-4ea7f0a8421mr4061560f8f.26.1797417218100;
-        Wed, 16 Dec 2026 02:33:38 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm4563307f8f.41.2026.12.16.02.33.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 02:33:37 -0800 (PST)
-Message-ID: <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
-Date: Wed, 16 Dec 2026 10:33:36 +0000
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=yEP5taKK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=bWiN+mR529kV5isZb4K9wWW1zXgvvDCBsX+DqNFbqeE=; b=yEP5taKK75lk92lVgtfNe7a5GE
+	asTJggN8g8GyJaES8rLlPDCvNR82V1kgmrKwDlYP732c+KcR42vy1MhLSxgVfRzMLFv/sQixIquEm
+	i506cgVT3CPCsaTrjNEXVKOKYet+VhOZsF5PXixob+RLdkunEWp+1rf9Z3gqu9N1DE0NJ60KgqByH
+	EHUEM78mTCGT6LWCvSDiUq3PeGphnURTNWPzLov4KDapMPaSS2BlGrXVWaLkaUU9tBuj6THiEVEOY
+	A5rlVNBj62GsgmOMYIfSYyx7ILxBVPE8pH9mSHdzM3dszt6ha0K0mTjMai36HvsEEMd5TXBjonF4r
+	V7djuPei1eK7LOsG/HAvSthVIUjp/fecMCxyfN8DTTDHEKUFfQhuQSD3Fc4I8tQ8O2boHQMA+iR2I
+	Z8QUxRBxIwHA9HYwHG8YTlpSfWpU+WcRSYdpQx/2lYlt03Fdan3sHbfbLZR5u7R0iIMVhJRez4V/h
+	bGEJ4rxxlnBNfx1vUwuSx9mf;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdmJg-00000003Ww6-0kd6;
+	Wed, 16 Dec 2026 10:33:01 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 20/23] smb: client: don't let compound_send_recv() clean up after a response
+Date: Wed, 16 Dec 2026 11:29:39 +0100
+Message-ID: <f9d17d6681e7f3e4900e54f9c4320ca86cff55cd.1797416283.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797416283.git.metze@samba.org>
+References: <cover.1797416283.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,107 +75,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
-From: James Clark <james.clark@linaro.org>
-To: Namhyung Kim <namhyung@kernel.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- Leo Yan <leo.yan@arm.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- coresight@lists.linaro.org
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
- <ayHHX0tHyEpvAlb7@google.com>
- <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
-Content-Language: en-US
-In-Reply-To: <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+Like cifs_call_async(), compound_send_recv() puts the mids on
+pending_mid_q before it sends the requests, and the send can fail after
+the requests reached the server, e.g. smbd_send() while it waits for
+the send completions. Then the demultiplex thread may already have
+found a mid of a response and called its callback, which adds the
+credits granted by the server and decrements in_flight. The error path
+then removes the mids and returns the credits of the requests again:
 
+CPU0                              cifsd
+compound_send_recv()
+  smb_send_rqst()
+                                  smb2_find_mid()
+                                  cifs_compound_last_callback()
+                                    add_credits()
+  returns an error
+  revert_current_mid()
+  delete_mid()
+  add_credits()                   <-- in_flight decremented twice
 
-On 16/12/2026 10:18, James Clark wrote:
-> 
-> 
-> On 15/12/2026 23:03, Namhyung Kim wrote:
->> On Mon, Dec 14, 2026 at 03:01:33PM +0000, James Clark wrote:
->>> The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
->>> re-orders timestamps to come before context packets. This is needed in
->>> Perf because the context must be processed after the Perf events for
->>> that process.
->>>
->>> There is also the new API to clear the program image cache which we will
->>> use in a later commit.
->>
->> It seems opencsd 1.9.0 was released this month.  Isn't it a too tight
->> requirement?  Many users may lose the support with this change.  Are you
->> really ok with that?
->>
->> Thanks,
->> Namhyung
->>
-> 
-> I think no distro is compiling with OpenCSD, people are only making 
-> their own builds of Perf, so they should be able to pull and build the 
-> new version pretty easily. If it was in distros, I agree we'd have to 
-> wait for the OpenCSD package to be updated there first. Unless there is 
-> one distro or Perf release that I'm not aware of doing it?
-> 
-> We did discuss a fallback for old versions, but after the refactor it 
-> would basically be broken. The only way to fix it would be to have both 
-> refactored and old versions of the decoder in Perf at the same time.
-> 
-> It might be an annoyance but this is a one off big change, and it's 
-> worth the temporary pain IMO.
-> 
+That decrements in_flight twice, which leaves it too low and warns about
+a zero in_flight in smb2_add_credits() and underflows if nothing else
+is in flight.
 
-Sorry Debian does link with it. We might have to add a fallback.
+After a failed send only remove the mids, if none of them was found or
+dequeued by someone else or got an interim response, everyone else
+takes a reference or dequeues them under mid_queue_lock. Otherwise wait
+for the responses like after a successful send and always ask for a
+reconnect, which completes the remaining mids, like it does for a
+connection that breaks after a successful send, as a failed send
+doesn't always ask for it itself, e.g. not for -EAGAIN from smbd_send()
+after the requests were posted. Responses that are lost to that
+reconnect complete their mids with MID_RETRY_NEEDED, then the caller
+replays the requests, as after a successful send.
 
->>>
->>> Signed-off-by: James Clark <james.clark@linaro.org>
->>> ---
->>>   tools/build/feature/test-libopencsd.c | 4 ++--
->>>   tools/perf/Makefile.config            | 2 +-
->>>   2 files changed, 3 insertions(+), 3 deletions(-)
->>>
->>> diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/ 
->>> feature/test-libopencsd.c
->>> index 4cfcef9da3e4..cf4f086960f3 100644
->>> --- a/tools/build/feature/test-libopencsd.c
->>> +++ b/tools/build/feature/test-libopencsd.c
->>> @@ -4,9 +4,9 @@
->>>   /*
->>>    * Check OpenCSD library version is sufficient to provide required 
->>> features
->>>    */
->>> -#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
->>> +#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
->>>   #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
->>> -#error "OpenCSD >= 1.2.1 is required"
->>> +#error "OpenCSD >= 1.9.0 is required"
->>>   #endif
->>>   int main(void)
->>> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
->>> index 576afb8ebfb6..45f6d54197b5 100644
->>> --- a/tools/perf/Makefile.config
->>> +++ b/tools/perf/Makefile.config
->>> @@ -534,7 +534,7 @@ ifdef CORESIGHT
->>>         endif
->>>       endif
->>>     else
->>> -    $(error Error: No libopencsd library found or the version is not 
->>> up-to-date. Please install recent libopencsd to build with CORESIGHT=1)
->>> +    $(error Error: No libopencsd library found or the version is not 
->>> up-to-date. Please install libopencsd >= 1.9.0 to build with 
->>> CORESIGHT=1)
->>>     endif
->>>   endif
->>>
->>> -- 
->>> 2.43.0
->>>
-> 
+A request without a response (CIFS_NO_SRV_RSP), the SMB1 oplock
+release, has the same problem also after a successful send: it returned
+the credits right away and only removed the mid at the end, without
+cifs_server_lock(), so a reconnect or the exit that dequeued the mid in
+between called the callback, which returned the credits a second time
+and let in_flight underflow. Check it in the same way under
+cifs_server_lock() right after the send, so that a reconnect can't
+dequeue it in between anymore, and wait for the callback of a mid that
+was handed over nevertheless, e.g. by the exit, which returns the
+credits, instead of removing the mid under the demultiplex thread. The
+oplock release then returns the result of the callback, e.g. -EAGAIN or
+-EHOSTDOWN instead of 0, which cifs_oplock_break() only logs.
+
+This uses the helpers from "smb: client: don't let cifs_call_async()
+clean up after a handled response" and logs the case at FYI level.
+
+Fixes: ee258d79159a ("CIFS: Move credit processing to mid callbacks for SMB3")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/transport.c | 62 +++++++++++++++++++++++++++++++++------
+ 1 file changed, 53 insertions(+), 9 deletions(-)
+
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index 157b8caa4696..f6ed7bdbd55a 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -1094,6 +1094,7 @@ __compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ 		{ .value = 0, .instance = 0 }
+ 	};
+ 	unsigned int instance;
++	bool handed_over = false;
+ 	char *buf;
+ 
+ 	optype = flags & CIFS_OP_MASK;
+@@ -1185,23 +1186,66 @@ __compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ 	for (i = 0; i < num_rqst; i++)
+ 		cifs_save_when_sent(mid[i]);
+ 
+-	if (rc < 0) {
+-		revert_current_mid(server, num_rqst);
+-		server->sequence_number -= 2;
++	if (rc < 0 || (flags & CIFS_NO_SRV_RSP)) {
++		bool send_failed = rc < 0;
++
++		/*
++		 * Like in __cifs_call_async(), the send may fail after
++		 * the requests reached the server, e.g. -EAGAIN from
++		 * smbd_send() after they were posted, then the
++		 * demultiplex thread may already have found or dequeued
++		 * a mid and called its callback, which returns the
++		 * credits of the response, or got an interim response.
++		 * The same can happen to an oplock release without a
++		 * response (CIFS_NO_SRV_RSP, only used by SMB1, where
++		 * the demultiplex thread always dequeues a mid it found
++		 * or reconnects) after a successful send. Only if that
++		 * didn't happen for any of them, we remove them and
++		 * return the credits below. Otherwise we wait for the
++		 * callbacks, which return them, like after a successful
++		 * send, after a failed send the reconnect we ask for
++		 * completes the remaining mids.
++		 */
++		spin_lock(&server->mid_queue_lock);
+ 		for (i = 0; i < num_rqst; i++) {
+-			delete_mid(server, mid[i]);
+-			cancelled_mid[i] = true;
++			/* only the reference of the request */
++			if (cifs_mid_handed_over_locked(server, mid[i], 1))
++				handed_over = true;
+ 		}
+-		cond_sock_shutdown(server);
++		if (!handed_over) {
++			for (i = 0; i < num_rqst; i++)
++				__delete_mid_locked(server, mid[i]);
++		}
++		spin_unlock(&server->mid_queue_lock);
++
++		if (handed_over) {
++			cifs_server_dbg(FYI, "send returned %d, but a mid was already handed over\n",
++					rc);
++			if (send_failed)
++				cifs_signal_cifsd_for_reconnect(server, false);
++			rc = 0;
++		} else {
++			if (send_failed) {
++				revert_current_mid(server, num_rqst);
++				server->sequence_number -= 2;
++			}
++			for (i = 0; i < num_rqst; i++) {
++				release_mid(server, mid[i]);
++				cancelled_mid[i] = true;
++			}
++		}
++		if (send_failed)
++			cond_sock_shutdown(server);
+ 	}
+ 
+ 	cifs_server_unlock(server);
+ 
+ 	/*
+-	 * If sending failed for some reason or it is an oplock break that we
+-	 * will not receive a response to - return credits back
++	 * Return the credits of the removed mids, after a failed send or
++	 * for an oplock release that we will not receive a response to,
++	 * the callbacks of handed over mids return them.
+ 	 */
+-	if (rc < 0 || (flags & CIFS_NO_SRV_RSP)) {
++	if (rc < 0 || (!handed_over && (flags & CIFS_NO_SRV_RSP))) {
+ 		for (i = 0; i < num_rqst; i++)
+ 			add_credits(server, &credits[i], optype);
+ 		goto out;
+-- 
+2.43.0
 
