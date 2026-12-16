@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420913;
-	b=vVycq5r9DbIMBtQQS+MdUMO2hGj/My7g2EJrnopAYhxuWi1/gMdqlCDJGSu6cer1B2DH
-	 fYsmZCtSO8n4FywyDwfewAH6FyL4qSAm2UMwrvYEAI6D2dOXm5CBQVm4A4BKa1YNSCcx8
-	 FluSC7nigyq7f9nfjwnjQ6wgmQ1FTKdGxhrrKFz/UJ4Oz5FONewYl08JtSTUBWirl08nr
-	 W9RCW5J48gkherltOz+65wzgvDyZJV7V8Z0VOda+Yjy7Cup5yqtVbKQSvnu4P9OK4MJjh
-	 Zk84ak1XdQyaYWhERm5VNhTd21lA51yrjrKeoxEgeswFM03mJIGFZ8QntShE1rIbXIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420913;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=KvvXv3zqlSnJtcg6ka5Y2plgIswqUVdrc//212pEeU4=;
-	b=NBCux1Ukm9IPM2L7505yyoVC/ijUbS8arp09G5dcFZAZWfZ+Iyeh0dCN2J+SMi5kvajN
-	 B0iuc0uja8odSHNH0EFyRQhUrnAZC3Z0V1rjhNG2vzz5E88FB8uazAiXCExF0TC6oDCxU
-	 bh94GWCBk0zHVgIbu2mj7izrQFJR6Q6l9bQGYbtKw4g3dFbs/O8SlqkJQNAv8Orki8kDn
-	 z+7v7PJUJa504lyijKDM4j0aMrC2Fvl5nB0csUvLyrtw0X9IYNPW0wECf5LeqnkuIdrb8
-	 ZQ9Z54ajrUFaDbKrAHu4eoFMlssZVIYw6dRJZQ4FDFxwqTFaya7ZRzq+/cAhXirxcvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TBhuUpiS;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.40
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797420935;
+	b=Gm5a7rvIv7Y34vrRNwH4GiSm527RFJAjkWLRPAAUGDkNEzm3QouNs58kZOIryVX/cg3V
+	 VbCYxL4IsbTJMyXAqEhVK3EwKdn/Tp1i/2UOe3UcAyHpjDwxuP4PQBuhYr61oshl62dDs
+	 CL7B4Cxk1Ll8TXiQs4P2gaip/NkwIHbvaq2SRJ8KLn5X7RozED5UqopBbWZAfeI1jd8Cm
+	 koRqYTEOEksqO5yIMx0NYfKsBHMMXaxcQy52Cs6ODGC2b71ShB4wLiw/vOtUfvw4OZsKy
+	 QJ68dlXkDap2PYugLD75rEZ5DM1R/m43lyREbMClzXlocwP23gi7Pqs5gFiveWkahkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420935;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mBZlV1aZnXijixCHJf4FtVQDfK8g4hI/PI7zBhbuKlw=;
+	b=iNMANwVYLMaKODZL9krthpE2OtaR1KHV7zR6runDmGMKDBKwfZRSL4inOBF2KCqqjUPD
+	 nZcKl7TwiJFz1UsPZlh7nEV8EgTNqn48O1HZmtAFlvKbFbq6WC8dYi+COzfaEgCE5pAo0
+	 zGqbz6EriorF+/C56jdQBnuLuUP1aMD5A4SLuLMU2Qo+mIS3hj0X3CXOSsAltVp5ySmn/
+	 3q8Wr3Q00LllllvVsbeNqv4ycsqT22/2GPxjxOFuYGPNqPatpKQFDtdZOvvOnNI8o9wBb
+	 IfwKBLOQuscCutpxR7W/xzV4Lt2/Qdey18KEmcnJauR1XeS0qNI23043wosTniAHqHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GgxiVXpZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.40
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012040.outbound.protection.outlook.com [40.107.209.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCBD9606A327
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCBD9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C464606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C464606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TBhuUpiS
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0621eec70so16480485ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:35:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797420912; x=1798025712; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KvvXv3zqlSnJtcg6ka5Y2plgIswqUVdrc//212pEeU4=;
-        b=TBhuUpiSDb9JgtmS3HHIVfMtdqMW1SXYm7s+CgAolzh/9ygUzolhAGPFDOuXKAMm+8
-         thTH1u/bQupM/c56uAnEoshZZZNxqDZXZYtiyYOmyp6PXfgoN61ooCp52xgMAaLSPn9I
-         8kePeRqfRREPK1w4/XNvpg9eJbuFWlJqjBawlbCJh552eskhcqDCorbsRY6bjfVZWgMl
-         GBdwlWxXvPMf6quAZsitqufHY5fVdpZuGcfaVbED5wKEliQ1mpsf79l0rKhJ62chNAu6
-         Pj1N6QY9iy/Hm5QHl+lH+wNJWMKzUMQKxVLLR1OeDvrUtkDqifZ+Ruvcgieswiw9gb9a
-         Ml7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420912; x=1798025712;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KvvXv3zqlSnJtcg6ka5Y2plgIswqUVdrc//212pEeU4=;
-        b=0vapbYTIAmxiTmdrME3KMGtB8mpol8pSqNX9oIPwxmqdfxFq36Ozd8ti2qvjuQpxEO
-         Vb5EWzOBBWDfzjCopcnZi1HPcJLMbqvgMY7drIxKse7BAnybkzStS0pmUdhenRFFPbdk
-         UoYA2X/DYmfrAkmoAuD7RQW7XGBleNS0107p0eDfSHzy8mSrmsZAYTuXlVCfedmY7Qyt
-         yjYnpcdfe+6OJNN9l4PmeXLkSGofbN+MO7AEwcNohw76NYGK1VupbzffJmeotkkauaM4
-         evOwfwQoAQHGlaGDQ5eX+hzaFDKA5Q2l2/SoxV7PUmG3/ezIYvNcuOkVtda22ux7Rrve
-         1gMA==
-X-Forwarded-Encrypted: i=1; AL+hErG7SBBDkE2rCC1lTi65GD8IwIbGarlh+J8aWfDE1E42Pu6srZvxuLVuH0pgwZVq6jhiKISWRnY1unBv988=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeU/ZQneVn6vTiC4hRKicA0oMuw0iPbVahVWZKFJtidROAmmSy
-	Xh7c+onwQgd0bL3qB8FQuLL8CiCY/yPTceDUae0pmImie0TB/A1RdzKz
-X-Gm-Gg: AZFdTZdRLnwxKV177PLwKEVdESmc3ZehfKYEZ0nklZ9Uq+3US/v4+3jVG+IwJsl37iT
-	yR7s/NPyUg/Yig0//7eK9jAErSsIJLa+zydne6P8LjorUUUzVLIyFUkxntuIJuLYE3NOLhF2P78
-	lQsmwrixxV/d1Ey9Xa9sYdDMZNZopGnH31O4sloaq4e3o4QxEj07HuJbdi8dJX00iKuforANnyY
-	r2VL4bRKGhvrCnvAir7PWp0/9WZIcuvGNz32QLUNsdDYK2lGunsSOyMacPQbyvBu9/1zsLESAo/
-	ujY04N/g0bfmQy+pyPszI9VJay8KVcruO1nGRCH0wLcWRFp/Ao8xGqMlC8jJqLFdxD4Fkf7/dLg
-	KU6HV7yMgWxo+ECBUyPLNZucjtc8kKWeQpAb9Ilh5ImFKd6xrAT9KAVU9CaecEfKmheOz++oVuc
-	Ievydh2kVz8VD5Vxb4AHUbNkPIvaPw3ERQrAhEcM734zxyMT90BJOUGRdn3MP3I5oMiync0qxEb
-	pdGSken47w+V6ew0xPnMv4laiZMFR7QnbtdXSTcUyIxXWVObS4ZMqboDz8gRq/6UkeNwrstYbPX
-	Ctj9ZygVRvhaSZkbkWljXS2R3MnjL/6ON5JQhWrXluYtYhgze0lKwog=
-X-Received: by 2002:a17:902:f78c:b0:2f4:66a0:905e with SMTP id d9443c01a7336-2f51ff5c330mr20788725ad.15.1797420912093;
-        Wed, 16 Dec 2026 03:35:12 -0800 (PST)
-Received: from [127.0.1.1] ([2001:fb1:d9:ff42:dddf:39c6:d718:98e9])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a563a5sm48720735ad.28.2026.12.16.03.35.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:35:11 -0800 (PST)
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-Date: Wed, 16 Dec 2026 18:34:28 +0700
-Subject: [PATCH 4/4] crypto: sun8i-ce - enable hmac(sha256) on H6/H616
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GgxiVXpZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WCjYXOYMaldr/3wX5PwQ3BHfWxcrF7ry39cUIHi2DKxbBc4DLkoB0BuZsiy5/V+zYs6O4Z7YZJc/muf95aOoTOiUVUdXuGgeCCZI5aMEP46A8dqgWMYj0G9JbA1Bb4m6Uc64cwUt10CpiFDt5ryLUm68UfhyC4X7ZICKHDuIhaCBStgMInqG4I3HIhElSRUThEZLG058ZATOvbDSubOTIdmtNqKYk9acrgdcd/ZM5ABxhCjQjk6KTNTRXw47n33NTlWlfhXOa2mvX/PyQx1I9/XruA2zNrHLe0r47u9rzrucZJ/XK6fQThuKDGrdrDP0YMdXhbfFRVU+LwBDfwmPaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mBZlV1aZnXijixCHJf4FtVQDfK8g4hI/PI7zBhbuKlw=;
+ b=fQCnVuf5Zymb7d9sixJVsGOmaTrNBwy5enSIGfJmATUsKPsIr4VHN08NMQMIntgeTlhmKlAOpRt1Q/08renON+dMNQzdLfyL6fZmCfXKPLRjDrjCsW0yB9/ngiDdbPkKQZw67AGFnZKkIw5jVfaTHfYgwomLRunYZoL+8l4p46Pg1hC8rWG6zjizwZ4JWFwuKBzMSlqpstDclv+oDJagCCNW4sEBkTNlKM5FSP748kyVzv561L4sF6f/FtFfiHEGJd+P5UeFO3vAF9go5pnfUaGMHuJefg1F1iRZ2eGwow6HdYjPoFTRSvWq6BdIKhv22cNPCVkrRd9E1BSTeL8FWA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mBZlV1aZnXijixCHJf4FtVQDfK8g4hI/PI7zBhbuKlw=;
+ b=GgxiVXpZdVoVzIbvOJ6AZyGojpD4dObiGK0aEPgjKVA6CzZwNdVG/8VBmwdgy851/JfuGkWH+Wqm47/HwQf7fDxJO4RoRojQVqm5b08nydoUA+o5s/yWWuF+f8XdlzHQJ1KUuKwW2C36899H5QhwhAuPz0n8AnGETRsxWxbrUUg=
+Received: from DM6PR08CA0054.namprd08.prod.outlook.com (2603:10b6:5:1e0::28)
+ by PH7PR12MB9125.namprd12.prod.outlook.com (2603:10b6:510:2f4::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 11:35:32 +0000
+Received: from CH7PEPF00000016.namprd21.prod.outlook.com
+ (2603:10b6:5:1e0:cafe::8) by DM6PR08CA0054.outlook.office365.com
+ (2603:10b6:5:1e0::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 11:35:31 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CH7PEPF00000016.mail.protection.outlook.com (10.167.244.165) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.3 via Frontend Transport; Wed, 16 Dec 2026 11:35:31 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 05:35:28 -0600
+From: Vishal Badole <Vishal.Badole@amd.com>
+To: <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <x86@kernel.org>, <hpa@zytor.com>
+CC: <mario.limonciello@amd.com>, <linux-kernel@vger.kernel.org>, Vishal Badole
+	<Vishal.Badole@amd.com>, <stable@kernel.org>
+Subject: [PATCH] x86/topology: Read AMD CPU type when the CPUID leaf is available
+Date: Wed, 16 Dec 2026 17:04:52 +0530
+Message-ID: <20261216113452.3218876-1-Vishal.Badole@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,204 +105,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-hmac-v1-4-c8228105579b@gmail.com>
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
-In-Reply-To: <20261216-hmac-v1-0-c8228105579b@gmail.com>
-To: Corentin Labbe <clabbe.montjoie@gmail.com>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420894; l=6512;
- i=woradorn.laon@gmail.com; s=20261216; h=from:subject:message-id;
- bh=b9+DJTxCbyFkZJcWYoY4PP4c7pmIwffBHQuxT/b+4HQ=;
- b=8MxGBv85PUeQ/Z/5SbvXOHDBcVR9IG+RLEEfuykjsoIP7nT8l5U+fLbF/hv3vHNNkyp7DJCqk
- 1uTodA54w1MD2Y1cywejhqXUdwlopTpplR8Tt/n7PZBCkcl4mqhhQ3b
-X-Developer-Key: i=woradorn.laon@gmail.com; a=ed25519;
- pk=09CG5tPzKdbxTZ2p/lBj8R4qtV1fkOfvb7kxtXCzPdw=
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH7PEPF00000016:EE_|PH7PR12MB9125:EE_
+X-MS-Office365-Filtering-Correlation-Id: a7a284d4-fab1-44a6-cd67-08df5b68b144
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|56012099006|11063799006|18002099003|261021123027099003|261022105027099003|261026140227099003|261028144727099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	DNYq9BKligeyzynYvLwL0kg9zPxxpp/Rfs60DSAN2oUMiD9WoqPFmWv56wdA84EsMOJEWk4rVd6lzak/FDiBE6O++n8GfCxJtHHQCne1x4duxZoKBmsSy6qEX6mapTj7Jb7qa3g8jj5nPsVhBruvlFBhGWRCSwge9Ev6lGsiSes4NACsCGOzdnxfnpNHWREfN11sOvcNuZVgxpyirj1KHpMSt6a0PKX0cDFo/77u+YAQkboSuKx4sO2mcuf67dm4AYHDY39AJsm+CM/UZTkL07HTS6QL+EPvIXQ8LtNhweYTc86YrNuEyel7LUZzzLay/D75/TBqzmybfzcST7IqqDPKDqlZR6SOnzx1dAqGzlWfiSa6GB1Z+fq1UYVDywdYyUTNBAF0v2LDe5vAenLRLzqMBc2kmcIXh5oYmGyer3yz1MN8d/UsXcUSy9hN791MMSklasyfV0cuf/5Dzd2ti7HNx6h2JQuOJaf4mcBjXgjPGxVbRQDka6Ivk/pLafg9VwfWvKpgurgTTkIve2s2egOwvQlTpJEhqTNywE5JnWV26lAzNj36igZyViDvZ3HaOXPZGG7aZVaKgZlvz6leMW3AnPrxnD/DkVzmmxb1ztNW4JdSAeTqh2NQrXTN/I3rcMPVlsOzpbsO7kUzGdOSHAa/4KCOvxc0VPVGp5N1LaFUzBQpjH1WN6wB7zGmI2gk94e6ek9nPvYrqaD1oILTcQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(18002099003)(261021123027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	S00kJ0lSWI5nkKfTp9maZX1zlMM1cwK0fmcjX4NjvGs+c/1dvm30V9TdZCDZMq+/ND6N5qZI3ouN10CFb8gR34LT9sQQY8TnpOiInWcmo8e1v3r5T3fMb7ke+ZvzOcaoUuMaAuf/wk/UuzNEPrqNS051LDp00Wk8ouLts8ab9tzFY0AhOvrmVQslEeBNBcL+az+PwR4d2bflSmqqJxDCVDNCAfGWsf/vTUtlc9qnwo53Ovaqs+c/DFkJqucCaB0UoZsO2+v/TdywVbaUc0vhN/chNa2p14vI0vgOd0IhIVILB6QfAq03YyLcHMUG7O0p+P9j3+gTs2mZeWVPyNs5SSV9LYhYpg4gxHRtiEevaovqOHeWmMf+aOEfQNVrBO21+8COZDiphVtLOhFAomYNIHOsWyZ+ST6LS6FOM3/JL1KYwkJy0ujuX4U9OaRoMfoT
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:35:31.8155
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7a284d4-fab1-44a6-cd67-08df5b68b144
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH7PEPF00000016.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9125
 
-Add hardware-accelerated hmac(sha256) support for Allwinner H6/H616 Crypto
-Engine.
+AMD processors can report a core type in CPUID leaf 0x80000026 without
+advertising heterogeneous cores. However, parse_topology_amd() requires
+X86_FEATURE_AMD_HTR_CORES before initializing the cached CPU type.
 
-The H6/H616 CE computes HMAC-SHA256 using the same hardware pipeline as
-HMAC-SHA256.
+This leaves topo.cpu_type as TOPO_CPU_TYPE_UNKNOWN on the reported Zen 6
+system with heterogeneous-core support disabled. Consumers of the cached
+type cannot identify its performance cores, and CPU-type-specific
+x86_cpu_id entries do not match.
 
-Signed-off-by: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+Check the maximum extended CPUID leaf instead, and initialize both the
+hardware and generic CPU types when leaf 0x80000026 is available.
+
+Fixes: 598ebce64c4c ("x86/topo: Map vendor CPU types to generic Linux such types")
+Cc: stable@kernel.org # 7.3+
+Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
 ---
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c | 47 +++++++++++++++++++----
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c | 10 ++++-
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h      |  5 ++-
- 3 files changed, 53 insertions(+), 9 deletions(-)
+ arch/x86/kernel/cpu/topology_amd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-index 41d58982e03f..380a6a2deb34 100644
---- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-+++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-@@ -39,7 +39,7 @@ static const struct ce_variant ce_h3_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ALG_SHA384, CE_ALG_SHA512, CE_ID_NOTSUPP,
-+		CE_ALG_SHA384, CE_ALG_SHA512, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -55,7 +55,7 @@ static const struct ce_variant ce_h5_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
-+		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -71,7 +71,7 @@ static const struct ce_variant ce_h6_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ALG_SHA384, CE_ALG_SHA512, CE_ALG_HMAC_SHA1,
-+		CE_ALG_SHA384, CE_ALG_SHA512, CE_ALG_HMAC_SHA1, CE_ALG_HMAC_SHA256,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -92,7 +92,7 @@ static const struct ce_variant ce_h616_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ALG_SHA384, CE_ALG_SHA512, CE_ALG_HMAC_SHA1,
-+		CE_ALG_SHA384, CE_ALG_SHA512, CE_ALG_HMAC_SHA1, CE_ALG_HMAC_SHA256,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -115,7 +115,7 @@ static const struct ce_variant ce_a64_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
-+		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -131,7 +131,7 @@ static const struct ce_variant ce_d1_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ALG_SHA384, CE_ALG_SHA512, CE_ID_NOTSUPP,
-+		CE_ALG_SHA384, CE_ALG_SHA512, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -149,7 +149,7 @@ static const struct ce_variant ce_r40_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
-+		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -638,6 +638,39 @@ static struct sun8i_ce_alg_template ce_algs[] = {
- 		.do_one_request = sun8i_ce_hash_run,
- 	},
- },
-+{	.type = CRYPTO_ALG_TYPE_AHASH,
-+	.ce_algo_id = CE_ID_HASH_HMAC_SHA256,
-+	.alg.hash.base = {
-+		.init = sun8i_ce_hash_init,
-+		.update = sun8i_ce_hash_update,
-+		.final = sun8i_ce_hash_final,
-+		.finup = sun8i_ce_hash_finup,
-+		.digest = sun8i_ce_hash_digest,
-+		.export = sun8i_ce_hash_export,
-+		.import = sun8i_ce_hash_import,
-+		.init_tfm = sun8i_ce_hash_init_tfm,
-+		.exit_tfm = sun8i_ce_hash_exit_tfm,
-+		.setkey = sun8i_ce_hmac_setkey,
-+		.halg = {
-+			.digestsize = SHA256_DIGEST_SIZE,
-+			.statesize = sizeof(struct sha256_state),
-+			.base = {
-+				.cra_name = "hmac(sha256)",
-+				.cra_driver_name = "hmac-sha256-sun8i-ce",
-+				.cra_priority = 300,
-+				.cra_flags = CRYPTO_ALG_TYPE_AHASH |
-+					CRYPTO_ALG_ASYNC |
-+					CRYPTO_ALG_NEED_FALLBACK,
-+				.cra_blocksize = SHA256_BLOCK_SIZE,
-+				.cra_ctxsize = sizeof(struct sun8i_ce_hash_tfm_ctx),
-+				.cra_module = THIS_MODULE,
-+			}
-+		}
-+	},
-+	.alg.hash.op = {
-+		.do_one_request = sun8i_ce_hash_run,
-+	},
-+},
- #endif
- };
+diff --git a/arch/x86/kernel/cpu/topology_amd.c b/arch/x86/kernel/cpu/topology_amd.c
+index c5a6944df86a..4bfdfe98adaa 100644
+--- a/arch/x86/kernel/cpu/topology_amd.c
++++ b/arch/x86/kernel/cpu/topology_amd.c
+@@ -177,7 +177,7 @@ static void topoext_fixup(struct topo_scan *tscan)
  
-diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-index af1444541088..e9737d7fb9b6 100644
---- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-+++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-@@ -40,11 +40,19 @@ int sun8i_ce_hmac_setkey(struct crypto_ahash *tfm, const u8 *inkey,
- 			unsigned int keylen)
+ static void parse_topology_amd(struct topo_scan *tscan)
  {
- 	struct sun8i_ce_hash_tfm_ctx *tfmctx = crypto_ahash_ctx(tfm);
-+	struct ahash_alg *alg = __crypto_ahash_alg(tfm->base.__crt_alg);
-+	struct sun8i_ce_alg_template *algt;
- 	unsigned int bs = crypto_ahash_blocksize(tfm);
- 	unsigned int digestsize = crypto_ahash_digestsize(tfm);
- 
-+	algt = container_of(alg, struct sun8i_ce_alg_template, alg.hash.base);
-+
- 	if (keylen > bs) {
--		sha1(inkey, keylen, tfmctx->key);
-+		if (algt->ce_algo_id == CE_ID_HASH_HMAC_SHA1)
-+			sha1(inkey, keylen, tfmctx->key);
-+		else
-+			sha256(inkey, keylen, tfmctx->key);
-+
- 		tfmctx->keylen = digestsize;
- 	} else {
- 		memcpy(tfmctx->key, inkey, keylen);
-diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-index c438cdb6af71..b8311f24744b 100644
---- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-+++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-@@ -58,6 +58,7 @@
- #define CE_ALG_SHA384           20
- #define CE_ALG_SHA512           21
- #define CE_ALG_HMAC_SHA1        22
-+#define CE_ALG_HMAC_SHA256      23
- #define CE_ALG_TRNG		48
- #define CE_ALG_TRNG_V2		0x1c
- 
-@@ -76,7 +77,8 @@
- #define CE_ID_HASH_SHA384	4
- #define CE_ID_HASH_SHA512	5
- #define CE_ID_HASH_HMAC_SHA1	6
--#define CE_ID_HASH_MAX		7
-+#define CE_ID_HASH_HMAC_SHA256	7
-+#define CE_ID_HASH_MAX		8
- 
- #define CE_ID_OP_ECB	0
- #define CE_ID_OP_CBC	1
-@@ -384,6 +386,7 @@ static inline bool sun8i_ce_hash_is_hmac(u32 ce_algo_id)
- {
- 	switch (ce_algo_id) {
- 	case CE_ID_HASH_HMAC_SHA1:
-+	case CE_ID_HASH_HMAC_SHA256:
- 		return true;
- 	default:
- 		return false;
-
+-	if (cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES)) {
++	if (tscan->c->extended_cpuid_level >= 0x80000026) {
+ 		tscan->c->topo.hw_cpu_type = cpuid_ebx(0x80000026);
+ 		tscan->c->topo.cpu_type    = get_topology_cpu_type(tscan->c);
+ 	}
 -- 
-2.53.0
+2.34.1
 
