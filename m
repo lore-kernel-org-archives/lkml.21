@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459952;
-	b=06joq3GFPIMKvQTnrntG025ZMx6/oF4dXKBqC7fIuhXavdm4LbdRjyAnRtIRZFyQb/3R
-	 tmhfjd84TkkijDSyEtQuqdFIdukTuL1zaquO47WvUzxQQPot35PTEvWgaCz8m1ceIofsm
-	 t8s/37h5mF2+T1zhUd2gV2hD+u/MafRtzdyzlzJQJGYWNDEPe4jfgQpl5EetzwJU2JSr1
-	 AgnUBdYNee57NeBIRHzkGevIYxYP3N50acPTr2+YtWNeD1Aw3WtNDVnJHH/WJaA0WpT37
-	 HsqsjzfFR4WYIPXRWMWRj84IR3fiId9BFhQzIvWFOY8QJIxGq0eq4rRnPVXyaXiBNRA==
+	t=1797460001;
+	b=sOsYBr/9iiaGy4sjJKGRZclzEfohTtIS0aeJM6w4qTcorBJqIkux///3ZlhWYR5fEAXb
+	 KWkdlL4QqXPRG1T9ksCgKNv9mw5zDT94HM0hHmfZAumeqUBldHQA/dpLnvR5dmGr2mgTM
+	 Siq7E3JHCCo3ogwBJJvvQMCLAbya+q0egurQx6h6gIE6ZdQbsONLOlccGh0eB5ybNUwRW
+	 Ixf98nnw1Eon68kbjIY7etCeP239rsLLbjXPTvyv+Wk4pTdVeR0ou8LU73uOHe4OzPgfO
+	 /DWUvfe+aNdMs6k9DORzAuILJNN1MEDH68khTIWe6dbxSs+U2ZtT3WcS5i1BQyDoy8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459952;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
-	b=MhZSnUJnKyvwkcU0uXxpIEVjIVicGkUqjsIl2c65xavjqaRXdjvaBSKVoMDhKZH3qUxr
-	 4gBhl/6CCAifzd3Y3dSrgZ2nv3jOH7dlzSsMySIiLPp//cOBpg+i53mJrYLf+Cr3b3nue
-	 gXZQsoi+xgSfgRVcN2sXPysOYzYa6bSp2PQEU9M1tODhq/CRooSKynKx05oa9ON5YYkWg
-	 CVDYd+7l85oYg9irC/1S3+BFct5bvNtIzF9p76WgC7lQvPTHgUBRQDv/heKsHPnKU8BnS
-	 QUTuawlJGcPGfWjHE+TiR9VimFIaxu0WaCNq1EUGXgwjvgqcqaADq+0WpT6PwGv1AoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460001;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=F954RB6llHIUWuB3lTC+qCfqNrpwynsZPXha8T99VmI=;
+	b=OakECFGepZsuatDkX7qbc8b8LZcZNlmHfxpqwd8zmpSOHlCopmBi4GJApbKwePlS3/rx
+	 OPgejQ5ulRnGMCwUbDHNqdoeM407BGf+aI3E1O0cSAp7X8k+UpzNYhQKN9EQmWjCw4Z43
+	 ERF6RrVliKIPBWQWSuI8ve5W4OSo5LbybEAPSSXhzWfZT4uM9HHsK8JPwNzpbw/0YmPAu
+	 /gPPJe+5kU9nzaGu6RT2rB2m3lc9bAisO06NUcxpJ61SCufjFy753TfJbdL+vw8jL+v/w
+	 A2ajSgFE+wFWiz04zVwhFhdkOjh9tNk6qaRz7fKFMow7LS+X7S1SsO36KArr9clV70g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pLiW+x5e;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1DC606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F982606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F982606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E731B1F0156F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797459951;
-	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=npEhjdDL3Sl/vBsR22lhSASvKE6biLzMoc3jRwyMcnOnvzLrOEr4F0xPMcbWq1koD
-	 caFYpAMgMXyZuqtfyuopB94uVF7pzk5cpoQzNjCSIspHw2F4P1erNhdkY5gjKGvG9e
-	 5ivSj0Dl7oKYmApeJJmHnaqq7w3XOQJ59+VX5ouYrch7wsx1lsTbPnDPEJnb4sA4Fn
-	 zY13yjl9BsvYUznFt74j8ODlT39VNYLtvRpvcoFwgkCAuYzxO0ldnyYve/kzxBV+GR
-	 4JSTYN1juiogOxA8++Eh3AODCMISVzvm8GVC+FJXuHhy8XMIde8QiC1S1EN0teVLhq
-	 FApG1xUb/MkxA==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so1455131fa.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:25:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGfkiL/W4od1ddOPPf0358NAKmz+Z9YD/HxhP7FMvNpKzY+3jPUTaQ1RTI47zmi34v55KE1ETZKBOII42w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEue2mOy9sXADHq5HAf2ItLwlRt3O29p9TBya422//Hl+WIzjkH
-	Rn1tYse4iw6GgyW97r2hX4MPGRtk8e7o6MENI1qQMkk4Fy7HwW2hskGIKE1fKGpH+8k2gt+xIPJ
-	5hh2rk2Fm98PBIk2LwZfHw8Q8Z4BKwoKGeiRTSrU+
-X-Received: by 2002:a05:6512:110c:b0:5c3:3ec5:8ee3 with SMTP id
- 2adb3069b0e04-5c55ae8ecaamr2557e87.37.1797459950309; Wed, 16 Dec 2026
- 14:25:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pLiW+x5e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797459993;
+	bh=F954RB6llHIUWuB3lTC+qCfqNrpwynsZPXha8T99VmI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=pLiW+x5esZ/pxG2HeEBbNZZUm5ncrlvyovclE6lFVEV5dhE4hOdGdaxk/gFlj2qst
+	 WxsFy94yPNm6RvAoay4Ls2vzEZwwxmsuQH46Mr9Pm/xbAPrzI+SbLJ8ZJ9SdzooeKm
+	 4Dl8G0mH2bV4Q5sHlbsM7XLYQ+tPg4/4NJ3hovB6nYKnY+U1ogF6My8SXuvHXQKsb1
+	 Sr7AASPDkifQ+rOGBQaeJOJFqePdlZOvtiL/Hr4u/lvumAgzFZ2BfT7lA2GpcCHQr8
+	 neaweinfuxgVNjPV36pwtbWhOjJtqEEyo3cfjZ8b9/QnhqPBaHClxb+hoXCqGcNDMz
+	 BC9tL16Ow17Ug==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6K5CyNzhRJ;
+	Wed, 16 Dec 2026 17:26:33 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-rt-devel@lists.linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the chain
+Date: Wed, 16 Dec 2026 17:25:55 -0500
+Message-ID: <20261216222630.904622-1-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-268803@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268803@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,110 +69,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io> <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
- <1797454996.4f95cbce3746e521@bacik.io>
-In-Reply-To: <1797454996.4f95cbce3746e521@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 14:25:38 -0800
-X-Gmail-Original-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-X-Gm-Features: Aa3M54q8_CAz7oI2GbTaECX2GWbboLLaJpZ6M_wAkbivgXSxjvLfUIuTodJUa9o
-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-To: Josef Bacik <josef@bacik.io>
-Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 2:07=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> On Wed, Dec 16, 2026 at 12:32:30PM -0800, Andy Lutomirski wrote:
-> > Doesn't the fact that execve doesn't change it (and setuid doesn't
-> > change it, etc) seem like a further indication that this design is
-> > problematic?
->
-> You're right about execve().  The new program didn't open the file, it
-> inherited it, just like a child does.  It already gets a new process keyr=
-ing
-> there, so in v3 it'll get a new cookie too.
->
-> setuid() should keep it.  That's still the same program, and it did open =
-the
-> file.
+> Can walking the chain unconditionally for any dl_prio() task
+> repeatedly postpone a runnable lock owner's deadline and refill its
+> CBS runtime?
 
-I don't get it.
+The reply to this question on v15 still holds. The walk refills O from
+its donor: a deadline of now plus the dl_deadline of the donor, and its
+full runtime. On tip, a no-op sched_setscheduler() already does this to
+the boosted task M itself, through __setscheduler_dl_pi(). The caller
+needs the right to change the scheduling of M.
 
-Scenario A:
+The next version replaces this patch with "rtmutex: Do not stop the
+chain walk early at a deadline task". That patch keeps this test in
+rt_mutex_adjust_pi(). It does not pass the change of donor down from
+__sched_setscheduler(). Its message gives the reason: proxy execution
+should replace the donor. The code added to the chain walk would then be
+removed again. With equal deadlines, the walk stays bounded by the
+chain, as any walk.
 
-fd =3D open(whatever);
-if (fork() =3D=3D 0) {
-  //  hey, I'm the child
-  seal;  <- not allowed
-}
+Thanks,
 
-Okay, I guess if I open it, I'd better be the one to seal it.
-
-Scenario B:
-
-fd =3D open(whatever);
-if (fork() > 0) {
-  //  hey, I'm the parent
-  seal;  <- allowed!
-}
-
-Okay, maybe, but surely the right thing to do is to seal the file
-right after opening it.
-
-Scenario C:
-
-fd =3D open(whatever);
-int pid =3D fork();
-if (pid > 0) {
-  setuid(10);  // drop privileges (and check return value!)
-
-  // I'm the now-unprivileged parent!
-  seal;  <-- allowed!
-} else if (pid =3D=3D 0) {
-  // I'm the privileged child.
-  // use the fd.
-}
-
-To me, this makes no sense at all.  You could check the whole cred,
-but I think this is getting a bit silly.
-
-I still think that there are two models that actually make sense:
-
-1. If you want a restricted OFD, use a new syscall/API to create a
-restricted OFD.  This completely sidesteps all possible issues where
-we need to understand what happens if you seal an OFD that someone
-else is using.
-
-2. Only allow sealing an OFD if it has no other users.
-
-The issues in #1 are actually real, IMO.  If I seal metadata, then
-read the metadata, then I would like to be able to rely on the
-metadata not subsequently changing via the OFD.  But if we allow
-seal-after-create, then I don't think this actually holds, as the
-fchmod caller might check the seal, sleep, and then update metadata.
-
-
-There's a reason that my brain dump does not permit actually mutating
-an *existing* capability into a more restrictive capability.
-
---Andy
+Mathieu
