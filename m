@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797404449;
-	b=QMNTzZJvnXTogJ1iyHWZ4okhq83VO9y/ticCMhL5aJ4zFTU1FzSayFXOzj58+uKfjblG
-	 uuyj4zCRG//AS2YOVSY0MfkwDw7Gly+lEt0QqW6PSHzJHCCm4jC4kdesqTMs5ku06JLRS
-	 pLPcDr6MB996GRplLhJa8b3N5/7dCcCJPLiHUpMhMUcHWJuyPiSHgTyUx4S8Qa5msBFgq
-	 QK8XKcEfzjnWpkQ1BqODJJDcnvdvsc4t09Y+H8YIZvdPoYmzYRSRSUZYtur8f0C7BEt5v
-	 ym+DwStQdfoYbY86j/xV4bkBwyJpQmWjM5NIc3Ds8XX7FI/QqCkiIkjBl4cU6ckYgnw==
+	t=1797404480;
+	b=o/+6VKN6g++a5qiatm41IWUn2hj69s1eWNB8V3v+QPjXUSvFqLHAByFP7DgjbVu74EPA
+	 XSXLLc+J63ZVS3iheFtZIP1/3OoGOkGyxluiBqY1Wvyt1bB9xFrBq1Sl68vwXt1kZzFep
+	 eG+AHSYfFRiiQZrigWMscwIDG+qQgKF9qiDg9FmjIMgK0o+S3LQF2MS4E3YzaC7cIJOm3
+	 4S/sTitSm7H7xyM8TkF6qfXXYgV0mcL8TxcIyzapiD1reL/AutLfftzbxkoYLWqtGHOhy
+	 N5yvjZ/q6ehlwYpHVMCZJwqZGLipX4haYarEHc5uA1eGRtjv8F7HdKjMiejmv1BmEkQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404480;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GU0rG4TxJoFJs/LoUq6x/DboT563J2UvC9fPgVkOdfo=;
-	b=OqqFXphA0sg9AGQmMUSxD9TkNOi2PZrM3o8jhliwVnmGPVemjq8MPKkOJyoWFpCJ+G1C
-	 /nHSyRDmiLS1X+SsfKrAsEb1cZRog1dCtzy4AY5udwpN+xdl3iZvJSQA5dL/uGThuvMhC
-	 wLmavZwRyr3wy5ZcAhKGUmnH7pvG3QaZxD428KWzCOcL1Kd4+EIzsU3w54du1lzf1YUja
-	 Cwt+OFkLDjak8ZOQoo9EZte5AxRj1s9YnEiiG3peClldN96DbI2TlKcf5kpRprhy7GvOX
-	 gFSTBSs/UwpKDlrYSQMrICeifC/j4CuK6FxsxbMhqWwJ0X9Hewe5ZUKx/vRzsN93Hyw==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=M7tkCuSPpaJcx0r3dKTM3dIIGc9fRGJqX2eZFGtWHtc=;
+	b=C5rbu9u0Z+0FMgkb2+dcDlSR7Wn5vmbi8TRYgy0h4Klawir5pOu175TWsmgbGI1k/6LD
+	 6uOf1HIlgQfOhBXKyWenD2DuVNLvATJC5qk7je/eDBDQJspB4xXsgnQ68yO91fAZE45ir
+	 5FxqKQylsYX24bm7o/CS7K1DuxPl7Fk2NMcQP/tEsUqBiHNZrbY2in63uvckFu4PVMjRo
+	 Lwn8NJO/bzlufMZ6DSgYr9HSn+G8yWpJXwJEVZ5jlQoEBMQw4NUaqpO1ntSIUX1M2TED5
+	 a8vQEH49A73XWgC1VcuD54qnvqcwF8Zoho2X4rOYHA+f1v1ihF5Bjo5Y8yYPuesvsCw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F1qEZSqD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mqHNZwyg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F3D606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F3D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB45606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB45606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F1qEZSqD
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a18d15c4cso2487680eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:00:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797404448; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mqHNZwyg
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4f4095a7aso19106947b3.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:01:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797404479; cv=none;
         d=google.com; s=arc-20260327;
-        b=g3F12qwSHG9LNnkZeLbvO4vn2yySQeCoNHAQcS4Q2Y4S1panTgvRXIXTF6f+t6DO12
-         4uVWqs4bV3YPAXzer2zb5jVDOkfbXql3Pl8BfY7Kmp296nWI6BXWXgq6Pj/PUiAKiC33
-         4hs2wW7umM5aRBhywkYxBgxPEWP6plf1cu+yC3oC2fdOf2ENBdABjsm+c4pylftOtJWm
-         TI1YUDmXeek9TbO73DUjo7Pq72yD7g/LWvKKPBum5dbyOmfHVjWIUFPmnCTL4dsYfiyZ
-         k9w+P7OzXspU09oeWT3SG7HxSRmehFZLKIj0ILEVmTv86JsBUccWSw6WCmiH+4IXH4jQ
-         w6wg==
+        b=P+PrPihdKkjisc1oqFCveJ0kazKADxEJAehyDJ3WiPywUBb1ILTwwf3vSde9Ml8ZVD
+         4CFwS0sRL3Zzf/dgFmO5apUOuKbaYIB0lV/0RB2BfXQbJfkmg3vNoKz1jo3u1O/9HMyM
+         PjZXEcRaXZgc9Ul4zn/PcYL2dMp95qcu55QQpCjTpVj+fWLVIY5RjJnxZiivBUVFINLZ
+         RKxmtrGbsIx4mdxfGZe4CmnEBL1+XjvrXBEUIqSn1l524AUqGxI3uCVqSsffMlAJGDmC
+         6yEh02scyjmW/brp1uxXDU8Xsz4RbUQdOIhrINp18X3kIMX4XdbDBBQMvkyF+aK51vNE
+         wcdg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GU0rG4TxJoFJs/LoUq6x/DboT563J2UvC9fPgVkOdfo=;
-        fh=WIdLoqn73qlGnx/ntuqixJSZiEaZB7dX8xHyNzEwuS0=;
-        b=qGr5DlureTWmsSVs6I0ti7SQPIcbNjDw0HkusefBCduBYEZsh9BRQQ2y9yXGp18T0m
-         MXPCZ7cOI2bmtTZQr9lpCe+duNLGOzlfynlrRgVUL4fC7df2cXdSvMEK6iMpBu2qFoiK
-         X8LxGWdfve2VxFjf/9TbPJsYaKlGIzeQRHwjH3eO7CyDBN2oeeFu5OUAziOcuTF16MgA
-         N+1Ac+NCVI5iWJSC049S7xTdjCM0QWHUuJJMNo8iMiMMdj7ZQZLNgbfdQb0XKcja5zRD
-         Wg42FYgJ+YJitlnxWWIRFP7JQiYFVNkDIpPKrXvPpu7FJmEKiKwp28RCkj7q4WNKbOzx
-         BaBA==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=M7tkCuSPpaJcx0r3dKTM3dIIGc9fRGJqX2eZFGtWHtc=;
+        fh=9Rzvkf5aKcUV7jNS1gGjLbw5l+XG4PnIv1YO5OU5I6U=;
+        b=hKtm8cvsaeoyxh4zsqOWMrI3WMZ/Xd4Qz46vNZ4xUQEQJP1KYJcXJ5ZqmH/WGcNbvt
+         xnkBkA1QnsTcrMAd7KTDpfBkpATabQ9eUV2MBDFj1S4OiUoRfdkT97b9wrJWU6Gp3W3J
+         Jh0twVvy/St6FKMW+mqObpzbMtI//HkPrSAVhDjXk/AGZWda/DIOEhLhwyOnj0l5cVmC
+         4TVZG4LQXQDszLwzrrznPAQdMOiBSne4xcd4WWHMJprI8MXF7qUyxpr5elfh9eNVceun
+         xNaEz+dHPKb5PAO0g4SfsYE6FMeJedXrp1HAvDuJqNnmIMsBrS/VNEohriZ+0tka4vsX
+         zdig==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797404448; x=1798009248; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GU0rG4TxJoFJs/LoUq6x/DboT563J2UvC9fPgVkOdfo=;
-        b=F1qEZSqD1CVeCAwNO08WyJ0dQIdDdaLwLkKqhY+xduGxfSpb3ok7DTkUwk2jCKEe9x
-         e/8hJvtCD7fDxCVV28nz05yz64m9mQ2dI4sDuEs4BP9dx906w/6sqH32Y+8fd6hejb8A
-         BT3B0XPE4BNM+Z1nukKJgBzDBR3G/R8aI7xqhqTynBlqnEHgIGvrUMFtRgPyPK6jSGx8
-         SV6Q99trklkhgp10bm8G/cXubbhINU2MCo6zBtCWfH9UeQ19TEStLbhDwTgzltr6q+tU
-         jU4MZVVYP+FJW4800ADGHmNf7iXw0vE/vdfYvmCI2mQMWsBzPe6HyM2sWJSmQSZxxJ9I
-         CMLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797404448; x=1798009248;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797404479; x=1798009279; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GU0rG4TxJoFJs/LoUq6x/DboT563J2UvC9fPgVkOdfo=;
-        b=Zh41baVdRGau/YHcoLVmtWJ016YWf3+uqr1aSqrkVfwEVBprJR458OGhXxI8G8/bWP
-         1y0+FDoL1RM/2u/9s1yDKjDmfwlLDPNsgMTDE12lvtJmrSy/tA0ZRvLUQM0agkOBDPBm
-         Mw+aXhdcfjziW5eMd3TN+dVldKtoIIyARMyh9m2Kn6Gv5JMxqNi9Gz+FcxMrjbMIMJhl
-         +yXmLT1q/noQ2OMLcCOkOoHB4qMJm8wfPOdvaZr7MN5W8dxkTSibfQH729O2vT6N+iBo
-         scRUJLjKEfpysNKCf/Y8oEswSpmtQUWW3R/SFMCnUXfwXJ3EaR/eJHWY6sL9iZlhKJLa
-         wDhA==
-X-Forwarded-Encrypted: i=1; AL+hErE965kddPrf9AtscEIqpm5BdaC76gGWL70D7aY+8GtHsdgMgjNXkk0lXsdTBw1Aux1jg+pEx9BER9KAFJ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbaTsDZ9Tek58z8fHsBKdlfHWwNDbokIFIbq7vqlJxqtG2NqN8
-	aNsoONjhp2a+aYsX0HTgxNtYeTjmDxH6GOA5s4fRlvwkCiCyTLhxweBmHRMR2GuQGgJaSRWDu0U
-	FT1J7fiVYU5pkdibQwrJNXokUuVKssik=
-X-Gm-Gg: AZFdTZcitRzUrHZRBqP9a+tnjt01nMtxbGniqoxOvyoMdskWkTiqhJ5JSGO+kanbkKo
-	lwQVD7m2zDMInOcGApeGVqkEZfQgRGYnbtcVzXtdr2H5oSxppUKe3vmmylCbDBzxwxZ5OR3QMw2
-	UFgfq22U1P7TEJ30ahyIuUoh/nmMvDE0mdmPX2eh/98zci+sLWwgIkJyVzmr4AdO1yK4AzJICbP
-	iHcZzvbCEDaQVruFzt4AHzcEHB9PiDvNUDtE32jAY+iJCXLpa/aKKERRF6VYNJbs4PjVYvUhmEH
-	tz+Ct8mpQDwrm+7jnH4ZdZBPImJlgQzBGU5SZ7eYrcVRswP4+b1KETJBUAxTZ0njg7lOJFtiNcd
-	D8hxqx+/1ZDhsjgL4h4TSUXLQwKyTko9KtafCjOjStBxN6u7vouDPsEe6dQLglj6Qxr/RwS2upO
-	oajAubHVTIkK1AyY4r
-X-Received: by 2002:a05:7300:4306:b0:386:1e2e:ce0a with SMTP id
- 5a478bee46e88-38a543371ecmr2403625eec.27.1797404447821; Tue, 15 Dec 2026
- 23:00:47 -0800 (PST)
+        bh=M7tkCuSPpaJcx0r3dKTM3dIIGc9fRGJqX2eZFGtWHtc=;
+        b=mqHNZwyg7g1Zsy5xW+E9aFQy3sGh2MD8KFtHIAet0rz/EIbQtn4LjVKkFwd6JQhKCR
+         UV/Z6m3yGpDr5Jk2VHZLzWNHTizslvdA/owXSC2YaJDaVmWN0mCuJ9mumZlJHNCHnLw9
+         ncajSO83eicwoZg0v1f3EVqtClcBqi+GJHgACyNH4hcYjcC43jPhCTPFxIPALj+WkkXJ
+         MZ1m+yXrdrde3NNk3qTkcJMvgAfMgPHMfB5GHCc2eyR5lwXtrtIcabElOoSSI1FlLDob
+         a6svjnARFnVHL1k/4XmQyorl+RtetTo7w43XC9yC4u+My/HWWVtdzb92WNAkgTYGHEWM
+         T0yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797404479; x=1798009279;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M7tkCuSPpaJcx0r3dKTM3dIIGc9fRGJqX2eZFGtWHtc=;
+        b=WwXvJ0Wli6oM1ptaIQ63MaUVoQ2Q5cxyWAZTAeC35a1KgoGs80tCS6zuM3qSFQZnIU
+         qmEo+MOR8P5MJAYG5iwwVy/I795ik0Pp3JPBKW1hQN/1zsWjArIRfa3o61ScYT847CWd
+         ztLWpv3lLWcTld19R/w9n3dIDssTpoOrNqsbAQdvVvi6LVkZdz+Irkw0Hn6TSQocyp1t
+         KECViexQ9p+joLH3rNWL8IpwPUoUbaXkg3LGCTqA/84a/vZKVq9GinKzCAsgz5175XgA
+         UbHU/Az+wWqBBJ3QS0eV0LE7KjVmMw5nVWHCIWkPplMInygXSQ8KkKcRAdNEF6zzWjjF
+         A20Q==
+X-Forwarded-Encrypted: i=1; AL+hErHsYnBR3duIQ+MiLYGXMUPjLqN278fi3md00rDltZy/sYQbewmRp0hX2Npdd8mxx9kgk08g23607ixzOL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwIsD8I25sjn0Wp0xUDZgay6BUU2GZzr6B3hh5LtNHe+WpshU5
+	pxxDDGB8U6fwK0DI52ecXSMauGhh8DJbpKssVfIfSMKXVV2N25TXmK3U1n6RxascEAqyQ3dsWSt
+	GS7bbq+EbT+4JTNJo7z8AuVNn+wkAvmE=
+X-Gm-Gg: AZFdTZeSmwViQnM05jq+YKZ934ibOaBMxJHBEpa55G8oHZLgmvXhfq6dpfFfaaNg3Nx
+	qreWGMc/vJfWapgrwnG39tu0qaWhATG9aQhgzBKG34/hPtujAb9Nd6n+2JSDtEmtlpdcNTOhBWm
+	JdL8c1u7KkFClM4h4z/FcB9T4j3v2aqRWoN+d9Iw2JuKvJyokHKLuQARQlwZYXFQU3zdJJ2pU8s
+	mNX+FsxTR/HNoa+w98cmCAvWdCF9hsvjt5ZNKC5tGf8JmdStton0bAncyTp6VCdY9lMTZ066Skx
+	0+F2ebPZYzq/A0euSNEorXTdZXJfBDJ8i5wHc/WpBhCp84lR6xjayMbdzL9Z6fB8/u1xXm2bPpC
+	XdawzF06LiiDu2r8RBdOmdL20hDDKEGfVv/M7m2mxMRbYDi1ZVb6eOfo=
+X-Received: by 2002:a53:d016:0:b0:677:d023:49e3 with SMTP id
+ 956f58d0204a3-680a44ab6e1mr592279d50.65.1797404478739; Tue, 15 Dec 2026
+ 23:01:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,63 +103,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216062550.2959-2-23159100078@stu.xidian.edu.cn>
-In-Reply-To: <20261216062550.2959-2-23159100078@stu.xidian.edu.cn>
-From: Elad Nachman <eladv6@gmail.com>
-Date: Wed, 16 Dec 2026 09:00:36 +0200
-X-Gm-Features: Aa3M54qs56EmOVKXM0K6e-yhdK_QK8Rfm5OlmaTuV8itv1tq8I-bd7YfN9c-rq4
-Message-ID: <CACXF7qkL_a5RvTX+T3mREe4GGgGkA3DDdRcqbQkc8LQC7XfO8A@mail.gmail.com>
-Subject: Re: [PATCH] net: marvell: prestera: Destroy the hardware FIB table
- only once
-To: Shuo Qin <23159100078@stu.xidian.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Bin Yu <byu@xidian.edu.cn>, XinCheng Wang <26031212453@stu.xidian.edu.cn>
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+In-Reply-To: <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+From: Jin Jo <jinjooo0321@gmail.com>
+Date: Wed, 16 Dec 2026 16:01:06 +0900
+X-Gm-Features: Aa3M54p72rackUrJA2ms5pSB90KEEftgUNCK89t8nG2UmqPuu9COKCC6b-bsAr8
+Message-ID: <CAJBmuSizR_UREyFTY-rcRpA0D2Wj7LaCXZTJD3hmdcCJkGjP3Q@mail.gmail.com>
+Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
+ non-CMA -> CMA migration)
+To: david@kernel.org
+Cc: tarunsahu@google.com, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
+	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org, 
+	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>, 
+	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Kairui Song <kasong@tencent.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 8:27=E2=80=AFAM Shuo Qin <23159100078@stu.xidian.ed=
-u.cn> wrote:
->Code review of prestera_router_hw_fini() showed that it calls
->rhashtable_free_and_destroy() on fib_ht and then rhashtable_destroy()
->on the same table. The latter calls the former again and accesses
->bucket storage that has already been freed.
->
->Remove the redundant rhashtable_destroy() call. Keep the first call
->so prestera_fib_node_destroy_ht_cb() still releases each FIB node.
->The nexthop group and neighbour tables have separate lifetimes.
->AI assisted with review and drafting. Compile-tested on x86_64 only.
->
->Link: https://lore.kernel.org/r/178952253180.22033.10137454952622538480@ke=
-rnel.org
->Fixes: 1e7313e83ef7 ("net: marvell: prestera: Add cleanup of allocated fib=
-_nodes")
->Cc: stable@vger.kernel.org
->Co-developed-by: Bin Yu <byu@xidian.edu.cn>
->Signed-off-by: Bin Yu <byu@xidian.edu.cn>
->Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
->---
-> drivers/net/ethernet/marvell/prestera/prestera_router_hw.c | 1 -
-> 1 file changed, 1 deletion(-)
->
->diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c b/=
-drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
->index ccf6cf98920f2f5fbe93aae3b28e0c81610be37d..63d34468abe49760f7b587acc4=
-66523f088c5ce9 100644
->--- a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
->+++ b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
->@@ -102,7 +102,6 @@ void prestera_router_hw_fini(struct prestera_switch *s=
-w)
->                                    prestera_fib_node_destroy_ht_cb, sw);
->        WARN_ON(!list_empty(&sw->router->vr_list));
->        WARN_ON(!list_empty(&sw->router->rif_entry_list));
->-       rhashtable_destroy(&sw->router->fib_ht);
->        rhashtable_destroy(&sw->router->nexthop_group_ht);
->        rhashtable_destroy(&sw->router->nh_neigh_ht);
-> }
->--
->2.34.1
->
+Hi David,
 
-Reviewed-by: Elad Nachman <eladv6@gmail.com>
+
+> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+> unmovable memory?
+>
+> Or is this really only a CMA problem?
+
+This does not appear to be specific to CMA.
+
+A similar issue was reproduced on an unmodified v7.4-rc7
+kernel with CMA disabled (x86-64 QEMU, 3 GiB RAM, one NUMA
+node, movablecore=1G, no swap and THP disabled).
+
+After anonymous allocations fell back to ZONE_NORMAL, the
+initial allocations in ZONE_MOVABLE were released. Memory
+pressure was then induced through page table allocations.
+
+All three runs hit OOM during an order-0 page table allocation.
+The last complete samples before OOM showed:
+
+ - ZONE_NORMAL free:               2-3 MiB
+ - ZONE_MOVABLE free:          953-966 MiB
+ - Tracked anon in ZONE_NORMAL:  ~500 MiB
+
+No migration of the tracked anonymous pages to ZONE_MOVABLE
+was observed via /proc/self/pagemap.
+
+Georgi recently proposed an RFC [1] addressing a similar zone
+imbalance after memory hotplug. The above reproduces a similar
+imbalance without memory hotplug.
+
+[1] https://lore.kernel.org/linux-mm/20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com/
+
+Thanks,
+Jin Jo
+
+
+
+On Mon, 07 Dec 2026 10:36:42 +0100, "David Hildenbrand (Arm)"
+<david@kernel.org> wrote:
+> On 12/3/26 18:58, tarunsahu@google.com wrote:
+> >
+> > Hi all,
+>
+> Hi,
+>
+> >
+> > I would like to start a discussion on whether migration of movable
+> > memory to CMA area support is useful for others or not.
+>
+> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+> unmovable memory?
+>
+> Or is this really only a CMA problem?
+>
+> --
+> Cheers,
+>
+> David
