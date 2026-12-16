@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797399878;
-	b=a8ydlo1XoyCdOOA0dQCxc8VUobP7rzKENO2HyJCKvD8CbsunQUAZrqX4Ic38Y9RJecwP
-	 2mVm2wBDX77040eORjnc62e78fvYM60nD2eEeKxQ1j9dOyay+AGo8EBxeUeN567tY3K+r
-	 tRGobcWYVlyrhmjIBqQl+qpJkIdtEyldl6KpN1qelRQwtkWFyZdRezb7yBN1qKnDQjLKm
-	 q2ZBLT8MFbZuXSqO1eLk2TdxIx//QDBukTmTWZabMmLXif813AndviBkgLF21ZzQAL1PF
-	 ViDX9dHn2cyaqSOCdTCrJgWYMj+TxhtTB88hGEeC9dp5m739YDcT3nRwXle124BX9og==
+	b=hvT10YmNkpHAYwB3PN/0RSxftADCtYlrrHfTAgp/0DBz+Xd2RYY0dU/xNI/JyI21McEu
+	 kr4luT17b9Z1XhIf2lWaqIwO1PNCWNKB2O55hxJr/dnmk349Fz9MtESkWm27ctr4dKQex
+	 XR51QO7NOcUTobMfCAbRSInompVugo6wviInyvUN+2S/mSZPtuxeayK+dTGvLH9Ebothy
+	 +spZIOJ19uPnjG4O4zJKdM9vid4NAenmatxlEV7FKnUfrG8t4ysifnGWGLXbSgZ1Ho2X4
+	 hG/B/Y3eSqSkMrldQiCCfDwzu8mni3wYoyuvW35gCdMlHVE4q5DR+uhK09057L+IH0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797399878;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Q101RlCTcRB4Hh7ssZtGkl2UFOnW4tZFBdbHLvuscWM=;
-	b=4gPlQxASCLQpLO0XdQLY0j/3i5t2DrvtOFlHlHi6WX2P9wwvFA+kAmCUVjj99KbwU2wA
-	 lcxJTzB6aws4mE0GBodV9y/JcuvYFrhB1Kb8r25a2bsA6nZaOuLeb363Re+Kus/sSCZr1
-	 zSWgNifKtYUY+HSk0wImw6srv9wbaCZdBsrKUaELSYRXjAOIIzV4rul0hndMBlF8KzpbS
-	 oVC+krGtuYQE57cjQcIYERXxAlHy0in/d99O6bqEKlsXi8tiReyWh1ZPtTi6LcWAOYups
-	 sGppbFQ9RpF3B8XwZ8Mw7BMt9vmBA4j3I4L9omyBz0dnb9oyLKaDXEckUxPU5zt1bWg==
+	bh=xGD6bZzX0eG33Pela8tfJ0Izgr1CCRCO7VQqbG55cQ4=;
+	b=aPKcvgs6sifm1vSrY4OfOmQevBKKYotoBFbkxo4/AjNy9N43h9jaGQ9/0xxZsSfGlP7S
+	 5YSpUBcP/KF85/W1tjkIHeoNzK0koWCeGCEP8WhrpCX2bQ7fM0gNiUdLpN/R65q84o4z3
+	 Udv6D2NShqJcl03Q5pH56T6KQpFyY+mGc4oKr6kKw75K+3/ecFY+61ePOxnKc5/BUFTnR
+	 fDEJKmSULuKxa13bv/bNmmvBN8nYPwzn673/jAaOOiXT4ddsnOvYytFGJuo72bHsCtcdO
+	 8dOgJ/lNLVD0PpqI+R8k3EcJa+BSStuUoXArVLXODcqQnXHSgFKCRa5vpN3Nlby7Pug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nflsF6uP;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SetT889V;
 	arc=none smtp.remote-ip=192.198.163.8
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC47606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:44:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFC47606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8BF606A329
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:44:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8BF606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nflsF6uP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SetT889V
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797399877; x=1828935877;
+  t=1797399878; x=1828935878;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Q101RlCTcRB4Hh7ssZtGkl2UFOnW4tZFBdbHLvuscWM=;
-  b=nflsF6uPVrBClANudBxj+U2wBfE7CElOFO8inMnPCB+z/OZxRlzcoGif
-   Y/FabUmnqpzwAQzXR+tpB4YESzM+YxwEt2JOG2xbaBCl0K32i/YT5f+Bo
-   CITHo/ZNNXQbDGDSWzAwbHi/JStHme85lnVu+Sd9eD6rLhXLChgerBHu7
-   EPkPgYSK8eNCROvaRV8nR30mmlWl0tevL23SgaGfY1Laz5DxVz4dUIzlh
-   BngKXvhOaUeR9FHVbpqq5joSs0QgwrslgkJrAndMXjEeqnqVoEe/efGE4
-   M9f9Ihn62bfwvGIBlKUeoVKopSE4F9cSDI3D9GXFlwcT3Kdb9/IzHykkA
-   g==;
-X-CSE-ConnectionGUID: 73LwnOMeQYqTVGP86zn5Xg==
-X-CSE-MsgGUID: M470MuqAQGWHOfkoLNduuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354444"
+  bh=xGD6bZzX0eG33Pela8tfJ0Izgr1CCRCO7VQqbG55cQ4=;
+  b=SetT889VrdFyquZrMouFiQtnP+6/XPnY/Mtb0V0cpyxSGv20lFKOztUt
+   jp9kz9NfAz/Y/mAwL6npynvzbcK62nKq+FYX+ALuckV/3Ah1ssU1KLFpb
+   B+5fSEmZYMxgsUMMoa5Ame4Ph6zPkJ1XU/PhxKe0d0pqd0Yv02kgUg4Si
+   mIxSRSL3Db+dSmGcmKL32StrrGmqT0xCowLONBl7oC+pm3pcXIiTVPBiY
+   hOpDV3KyzMHyEG8cRTlRYD9X7vz8bZrgkNd9FC+R0+cbG9teC2QHuJE7K
+   zYFXKnHpur1164Y72eC2LHfZ88XzW/DSMz9S/hYRj5CCk+RePPV4s7M3T
+   A==;
+X-CSE-ConnectionGUID: n9UJednzSmGoOEH9XQq6Bw==
+X-CSE-MsgGUID: YwocQxi3QQSijE+4i4hRLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354454"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6354444"
+   d="scan'208";a="6354454"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
   by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:35 -0800
-X-CSE-ConnectionGUID: DIHlP4oJSL6jR+WnfQhCEg==
-X-CSE-MsgGUID: A4w4e2PVQkC3mCK5tAJ7Eg==
+X-CSE-ConnectionGUID: U7r6BlW4RFOJOL3F+tvPzg==
+X-CSE-MsgGUID: rc36CFkcSemLNSfWwdim3w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17339176"
+   d="scan'208";a="17339179"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:35 -0800
 From: Matthew Brost <matthew.brost@intel.com>
@@ -77,9 +77,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v9 01/29] drm/ttm/pool: Allow backing off reclaim at the beneficial order
-Date: Tue, 15 Dec 2026 21:44:01 -0800
-Message-Id: <20261216054429.1443990-2-matthew.brost@intel.com>
+Subject: [PATCH v9 02/29] drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
+Date: Tue, 15 Dec 2026 21:44:02 -0800
+Message-Id: <20261216054429.1443990-3-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
@@ -95,21 +95,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allocating at the pool's beneficial order normally uses
-__GFP_RETRY_MAYFAIL to push hard for a contiguous high-order page. When
-beneficial-order allocations have recently been failing, this retry just
-burns CPU cycles in reclaim/compaction before falling back to a smaller
-order anyway.
+TTM records the allocation order of a multi-order page in page->private at
+allocation time. For pools that do not use dma_alloc the order is stored
+directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
+instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
+order to walk a populated ttm_tt one chunk at a time, but cannot rely on
+folio_order(): TTM allocates high-order pages with alloc_pages_node()
+without __GFP_COMP, so they are not compound and folio_order() always
+returns 0.
 
-Add a beneficial_reclaim_backoff flag to struct ttm_operation_ctx and
-plumb it through to ttm_pool_alloc_page(). When set, the beneficial
-order is treated like the orders we already consider not worth stalling
-for: __GFP_RECLAIM is cleared so the allocation skips reclaim/compaction
-entirely, and the __GFP_NORETRY clearing / __GFP_RETRY_MAYFAIL promotion
-is skipped. Together this makes the allocator back off quickly to a
-smaller order instead of stalling.
+Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
+recorded in page->private. It is only valid for pages from a pool that does
+not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
+device init time, so callers know from their device configuration that this
+helper applies. Use it from the existing internal ttm_pool_page_order() to
+keep a single source of truth.
 
-This is a no-op until a caller opts in.
+v4:
+ - const struct page (Niranjana)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -125,69 +128,69 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 12 ++++++++----
- include/drm/ttm/ttm_bo.h       |  7 +++++++
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
+ include/drm/ttm/ttm_pool.h     |  2 ++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 6894536e85ce..16fd125d7375 100644
+index 16fd125d7375..c6fbcdba9bdb 100644
 --- a/drivers/gpu/drm/ttm/ttm_pool.c
 +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -160,7 +160,8 @@ static int ttm_pool_nid(struct ttm_pool *pool)
+@@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigned long num_to_free)
+ 	return num_pages;
+ }
  
- /* Allocate pages of size 1 << order with the given gfp_flags */
- static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
--					unsigned int order)
-+					unsigned int order,
-+					bool beneficial_reclaim_backoff)
++/**
++ * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM page
++ * @p: The page to query.
++ *
++ * Return the allocation order that the TTM pool allocator recorded in
++ * @p->private at allocation time. This only works for pages that were
++ * allocated from a pool which does *not* use dma_alloc (i.e. pages backed by
++ * alloc_pages_node()), where TTM stores the order directly in page->private.
++ *
++ * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
++ * pointer and this helper must not be used. Whether a TTM device uses
++ * dma_alloc is fixed at ttm device init time, so callers are expected to know
++ * from their TTM device configuration that their pages are not dma_alloc
++ * backed before using this helper.
++ *
++ * Return: The allocation order of the page.
++ */
++unsigned int ttm_pool_page_order_nodma(const struct page *p)
++{
++	return p->private;
++}
++EXPORT_SYMBOL(ttm_pool_page_order_nodma);
++
+ /* Return the allocation order based for a page */
+ static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
  {
- 	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
- 	unsigned long attr = DMA_ATTR_FORCE_CONTIGUOUS;
-@@ -180,10 +181,12 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
- 	 * Do not add latency to the allocation path for allocations orders
- 	 * device tolds us do not bring them additional performance gains.
- 	 */
--	if (order && beneficial_order && order != beneficial_order)
-+	if (order && beneficial_order &&
-+	    (beneficial_reclaim_backoff || order != beneficial_order))
- 		gfp_flags &= ~__GFP_RECLAIM;
- 
--	if (beneficial_order && order == beneficial_order) {
-+	if (!beneficial_reclaim_backoff &&
-+	    beneficial_order && order == beneficial_order) {
- 		gfp_flags &= ~__GFP_NORETRY;
- 		gfp_flags |= __GFP_RETRY_MAYFAIL;
+@@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
+ 		return dma->vaddr & ~PAGE_MASK;
  	}
-@@ -830,7 +833,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		if (!p) {
- 			page_caching = ttm_cached;
- 			allow_pools = false;
--			p = ttm_pool_alloc_page(pool, gfp_flags, order);
-+			p = ttm_pool_alloc_page(pool, gfp_flags, order,
-+						ctx->beneficial_reclaim_backoff);
- 		}
- 		/* If that fails, lower the order if possible and retry. */
- 		if (!p) {
-diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-index 53d130a02111..cd3d3980dbce 100644
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -187,6 +187,13 @@ struct ttm_operation_ctx {
- 	 * when multiple BOs share the same reservation object @resv.
- 	 */
- 	bool allow_res_evict;
-+	/**
-+	 * @beneficial_reclaim_backoff: Back off from direct reclaim at the
-+	 * pool's beneficial order. Useful when beneficial-order allocation has
-+	 * recently been failing, to avoid burning CPU cycles in
-+	 * reclaim/compaction before falling back to a smaller order anyway.
-+	 */
-+	bool beneficial_reclaim_backoff;
- 	/**
- 	 * @resv: Reservation object to be used together with
- 	 * @allow_res_evict.
+ 
+-	return p->private;
++	return ttm_pool_page_order_nodma(p);
+ }
+ 
+ /*
+diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
+index bb6347e5b297..429f4f987a19 100644
+--- a/include/drm/ttm/ttm_pool.h
++++ b/include/drm/ttm/ttm_pool.h
+@@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *ttm,
+ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			       const struct ttm_operation_ctx *ctx);
+ 
++unsigned int ttm_pool_page_order_nodma(const struct page *p);
++
+ int ttm_pool_mgr_init(void);
+ void ttm_pool_mgr_fini(void);
+ 
 -- 
 2.34.1
 
