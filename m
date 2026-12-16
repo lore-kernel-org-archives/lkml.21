@@ -1,55 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439068;
-	b=nFEw/lmB5OzQm6uyWAv79z/DkiQDSSYrCuiP1wjOwoMy2nuR3ZxE+B3+G34COW6o/Kd/
-	 bHIgqhj0LOON3tbKDspQa2B1Z8O0+oBMBKPt38CRI0uNK/W+eUyG98uIUN+fE54N1PkAU
-	 2NT5HPMbFs8N4GxMF/bcO5sMkv0vkeSRLZH7HOJ3A3tDCf4BjCauVtcyQ7lt642sFIpU+
-	 pSJPX/3xqbfE5oWrsOhtuqEPsTL8uesDyiF2Xb2pvQgTPWI9OJENPndbsNKF8gpUsOgtr
-	 deTLjWyrFHNYpYR0ZvkKwhlPE8NWmdcFUIpEGqVjTzxIP+acigPKFg7oNcKLZJqY5ag==
+	t=1797439105;
+	b=sg9L9qx8QlKeE1LHgZOBJqlX53JoF0kbE3SAFgyLljl8RY11xFH7mMw7h64xiRdy4GLq
+	 FZpsPUtohkXU7psrEn3zo7drlhr8o7oxFvQ+J+Ad/az0xwi9bshsadJo+QKyRw5TQZGal
+	 ZLx90pNZuwj1Q+CwaarGicVZvFHaozSZjT/ubJIZp3B2xcnCQBU1dOucKXydg98PuLVJg
+	 +57KYMryQZdyQHlACIjOp9xgyfS3XmdNSpwa6WR1zVdtloG4ODTJopCP5HsHCK9zA/GbN
+	 nyCrb/yt3D9cX8pvtHCxvUOar2ckC2/NzL1i9qqFsEzh2dzLGZXS5FZXzbSAaqbsVpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439068;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8PQkI34rxjkFGa8mp6gw9aw9HsAYiR94Ejy0szCBh2w=;
-	b=L4/1u0TfecvyE1b4qzA6m/rdkJM/9o6lYpYD72156tJRrbBWwJWYbA/gLhrS8UTpwmcS
-	 dRJ8GH1jQrPUFOAcgPK6lH6oi2UEAU/w7+ybHllfe82EX/I+Bl/bamc0NYw9+L9+wc0yi
-	 gbtem6THybgmFT/sK+9YSU3GCDM77zy5lYnvA50QnPONHDDlVmo40rzo1YXTqsgyspPBX
-	 mHPhAwingwTI9lrVb2SZlPvGtMmvcNteVJCi8hkXZOT6gP+fkSDk9SL6uLG+xsllQFmMh
-	 YzeISp3P49UL9UMwpM5sBh56PId8/Xu9wFCvU2T1/48wXDAqSM0vyM+JtIJGWkZOC1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439105;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WopnT5UUEsxIQV3zyBcgWUVJ3eOuofQ1YLKINyOLtzs=;
+	b=qKs/dYN4QV84bn0lZuUAESQS1wyHM6exmBmh6jDQ1oUTNoOVAHHHNNjyggIfPlsoVAX8
+	 qjfgMHYcvhTAfYer1wF++uO1eGluuGwHD9yy2ZAP4AsRwb0wz9oGsN87jArU4N/4+Ph0c
+	 U2u0tKVtRB/ZEfhw1hoF4oYui0XlI74rmy7c35JwrOttSp0rtcyLDwvy8A5+PzA2lwyDl
+	 dW/f6ZdHSoamG8Xd3OsTEvAorZoJdPldXsPgxlL7Xkxp2sG352/rBNxmA9Al5NI6roiPS
+	 K9WMb2UZXctWvaVPUW7qNzis1hPypiA4/bBvd7C0GthpnAz2dnBMXcgLJqSnjcW8qZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCXisiCn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TJhLMll1;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DF0606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE50D606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE50D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCXisiCn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D411D1F01572
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:37:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439067;
-	bh=8PQkI34rxjkFGa8mp6gw9aw9HsAYiR94Ejy0szCBh2w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gCXisiCnDl+k/zAS0d0KahzFd4fiT1mpoXoamG893XVTz1Z7DGKXgnaXoVqs6HbVL
-	 FDfE02yQkkXvQqZT1V8a7tqsjtr6hzJgvT2JYFKOfMb+qaRPW1yaJnct+ytXCBrSXb
-	 INMjVgl5KjPViBxbRkeSVHV9X8jXxAIjytpQ5MOXXH/jCfwTgxMX+vCg2XBGbjQg8w
-	 ORWWoL8FZAaMZBoiI5fCFSyUYRMiF2yMx7k1S4FnPOZvT6aqc17tDE2EVXA363PlXZ
-	 Sh/Z1oKufUWhmTS924xbad0CaIq9X4j729h/y4JL/hjqnkCFPV722StQKn189bkdsk
-	 CS5pdP5so5lpg==
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5235be7be9so345157866b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:37:47 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGLTHK7niK9/xCRdAOGmxJFO8obgjCZKKrwEmUnKizfzdCGAx2CJxjrMayIFFZ5DeePD9UFn3BC862Gbog=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGub7XGQ5GcRs9wZzEOb6BInmcBBu+rCXbUM+PHghmpmqtBP3+U
-	r8gjEtjRMEnHHkTNS19FtqqY/cNsS8xs49Wfh2BJ/aDJl4PR5FX0gE8a9B5yTFEZ7gxWxlOMtfx
-	DkzOQ0FZugJH7hkDGxbW47hdsen+KsWs=
-X-Received: by 2002:a17:907:2d9e:b0:c56:9055:25d7 with SMTP id
- a640c23a62f3a-c56905527b4mr74736166b.15.1797439066775; Wed, 16 Dec 2026
- 08:37:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TJhLMll1
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so18768985e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:38:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797439103; x=1798043903; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WopnT5UUEsxIQV3zyBcgWUVJ3eOuofQ1YLKINyOLtzs=;
+        b=TJhLMll1t8HiyD9TMNPtBErGnmUyBXAFETtDuJ3Qj80iTrM9/rXpZIQ7P9+5Qi1bg7
+         GKCzh5SKGk3VLRcYW0z04g6ojC+594autBS0s444VVuZ+wLa259O8esL5dLpdXo4ABiD
+         88RObyicVv1eHDdW1AYi7P3GAsw2VwcN/cB1yUtCiTwhbmoBC6rMPQRwJ8ZwPqIAiRPA
+         SZoavlE8N3S9dkDWzoLHr3EUUF+5CZWi1qqSvFn7rodteAKU756p929zDsvtdk9SiT98
+         p3Te+2Xt7L/wlIIzdT8KxYN9TKOLvQoxz32kWbVpaReZX6BRVZZYf6oKFJajtiLcb9xK
+         ORHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797439103; x=1798043903;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WopnT5UUEsxIQV3zyBcgWUVJ3eOuofQ1YLKINyOLtzs=;
+        b=eDuzDeGKEKFeM2leikRQ319YE9K6UyHYjdgqsyQ/SCpdWRfpPsifC4/3xAJFvOosPw
+         fwjR4uJ4I5qC+vHmP9XwlHP3+Bpk2d4ORmK1qFm4TQqhsfDuHVUCs4jsQzxQd9OUEiw/
+         BACVk95pkZb5q8vqTjLbjgpUUKO9bEYQVR3R4NAgLJGM2yrDaJDXSP2SYIbBbSVdBYV8
+         aECNhNZ+TEiOBjphO48OQRMxcU1DIUlLC10GKxSZhrSO6SkyBHIuraA/ZLm6oTfUlIDU
+         Y+UNR4JMsmOW1lVKkap2RdJmg3yJw0hxubqhr6hiO4QR+IWGPZCzwtWlJMvjrp2wbDYi
+         WevQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRF1nBhiGIc+k4nk+HSdUzGsHpGsv7S+LqgSf/+qBwLxttoITzz/n88XsJdM+Z+eOB7+5G3UVpkXYMwl0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVZ08RCtdLMyALHsQ+WKk9k7T4DvbdC09yTPAD99kBZbwiE9KW
+	WJTkKIV31HVHWWoKBnH3rAJtFJPtftZ1U4lxfWCN0Aj3pDVKuEzLLDKjJJriCLoWLMI=
+X-Gm-Gg: AZFdTZdKZ84zZp5LwoIdR4hDkVufVvIuwhAjvywMOZ6b+AzsALn/MEKo6ep/Q1V8w34
+	RY7uOFKpWqy8txYiHg4GVouSBzp0d4Tdo9i45YW/Evdz1rHuj3R/T+dGnuadBeezqt5zRufa7rt
+	OaFWrvklrZcalL/qFvAfXAcq6LImfSeKnFI79MGjAOVP0oW/0gB4BhtDxDTquuSem+Hkva3nY9D
+	oai6jVdUFUXc84JY2SoKBuTxBkG0gzMwyHu3eF4+rsqhm/3DRt4aua1sbG3kymvJwINvDZeaDcp
+	0oO6ry9qa/Q84uarVfMDCRwX7fJiUjTJncWUI1/uGp9MYLVvNMHp34FnTY80Qm+JmNCeiUZu/0v
+	I6HVqGVOGiOPNsBeev1SsNoFa1zXOFo39NOI2eswSQvEqrVGfebOXXHYlltoLUnXFlQSxFDwOR6
+	1cYreOmmXtYla14QUOM7BGC5BoVR2lXPpcvhC17MedOyJVlVdc3IxVnV9qlYMku4rS4NZiyGTE9
+	CXdSEsITKZ4rrF+LhGBjO9jf3tGucj98lsXWZm/3Rk6QCQq7/JgBuFQbO2Br/YVb7AeeGJJt36V
+	dIUV61tIFb2Aza0xOx2c98ZdpuxYadAACLbsinfl8VxUXI9Tdg==
+X-Received: by 2002:a05:600c:a10d:b0:4bd:9759:e2d with SMTP id 5b1f17b1804b1-4bd9759104emr26525295e9.2.1797439103035;
+        Wed, 16 Dec 2026 08:38:23 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd928130efsm53522955e9.0.2026.12.16.08.38.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:38:22 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Wed, 16 Dec 2026 17:42:28 +0100
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Andrea della Porta <andrea.porta@suse.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/28] dmaengine: bcm2835: Support dma flags for
+ multi-beat burst
+Message-ID: <ayK_dMIvqaPo8fMX@apocalypse>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-6-andrea.porta@suse.com>
+ <axCioYSJjW4EAXd8@SMW015318>
+ <axqVdCya06yQCp6s@apocalypse>
+ <axxwzJPaGfaXOhBM@SMW015318>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,77 +117,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-In-Reply-To: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 08:37:33 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
-X-Gm-Features: Aa3M54q6ozjYwSb4dQpgVkC4w1Z27lq5VAQG9wex1u1oTI_sWi9KSeZGnPZLTwc
-Message-ID: <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
-Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Meta kernel team <kernel-team@meta.com>, 
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
-	Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axxwzJPaGfaXOhBM@SMW015318>
 
-On Wed, Dec 16, 2026 at 7:45=E2=80=AFAM Shakeel Butt <shakeel.butt@linux.de=
-v> wrote:
->
-> syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
-> disabled, __remove_mapping() can free swap entries through
-> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
-> zswap_invalidate(). When that drops the last reference to an old zswap
-> pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
-> warns because IRQs are disabled.
->
-> __remove_mapping() takes the swap cluster lock with IRQs disabled when
-> it removes a swap cache folio. The lock itself doesn't need this, as it
-> is never taken from IRQ context. The only reason is __memcg1_swapout(),
-> which requires its caller to disable IRQs.
->
-> Only one part of __memcg1_swapout() needs IRQs disabled: the update of
-> the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
-> memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
-> and the uncharge path can update the same counters from IRQ context.
-> The rest of the function is safe with IRQs enabled.
->
-> So disable IRQs around these updates inside __memcg1_swapout(), as
-> memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
-> replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
-> where spin_lock_irq() does not disable IRQs, and
-> VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
->
-> Then take the swap cluster lock in __remove_mapping() without disabling
-> IRQs, and drop the IRQ requirement from the comments of
-> __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
-> lock needs IRQs disabled. workingset_eviction() only does atomic
-> updates, the swap cache stats use the IRQ-safe helpers, and
-> swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
-> enabled. Reclaim now removes a swap cache folio with IRQs enabled,
-> apart from the cgroup v1 event counter update.
->
-> VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
-> CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
->
-> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize=
- layer")
-> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
-> Tested-by: Masaharu Noguchi <nogunix@gmail.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Hi Frank,
 
-LGTM, thanks:
+On 15:53 Fri 11 Dec     , Frank Li wrote:
+> On Thu, Dec 10, 2026 at 01:05:08PM +0100, Andrea della Porta wrote:
+> > Hi Frank,
+> >
+> > On 16:58 Wed 02 Dec     , Frank Li wrote:
+> > > On Fri, Nov 27, 2026 at 01:21:55PM +0100, Andrea della Porta wrote:
+> > > > From: Dom Cobley <popcornmix@gmail.com>
+> > > >
+> > > > Use bit 30 of the dreq value to enable multi-beat bursts on a channel.
+> > > > This improves DMA performance and is required for HDMI audio.
+> > > >
+> > > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
+> > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > > > ---
+> > > >  drivers/dma/bcm2835-dma.c | 12 ++++++++----
+> > > >  1 file changed, 8 insertions(+), 4 deletions(-)
+> > > >
+> > > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> > > > index 7bd1fbb2c36d..d65a93be5fa1 100644
+> > > > --- a/drivers/dma/bcm2835-dma.c
+> > > > +++ b/drivers/dma/bcm2835-dma.c
+> > > > @@ -165,6 +165,8 @@ struct bcm2835_desc {
+> > > >  			BCM2835_DMA_S_WIDTH : 0)
+> > > >  #define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
+> > > >  		      BCM2835_DMA_D_WIDTH : 0)
+> > > > +#define BURST_LENGTH(x) (((x) & BCM2835_DMA_FLAG_BURST) ? \
+> > > > +			 BCM2835_DMA_BURST_LENGTH(3) : 0)
+> > >
+> > > look like burst length is 2bit, why only use at bit30 to controller it?
+> >
+> > Actually, the burst length is 4 bits. I agree this is a little ackish (just
+> > like all the other flags added to the DREQ cell of the DMA node, as already
+> > pointed out by Stefan), and we should change thisi to allow for all the possible
+> > burst values.
+> > Moreover, this is the right moment to do the changes, before freezing the DT
+> > bindings which are ABI: those flags are documented there. Regarding this, it
+> > would be great to have a feedback from a maintainer to this:
+> > https://lore.kernel.org/all/axa_JW8F6yQPeZHX@apocalypse/ - should we move the
+> > flags out of DREQ cell adding a new dma cell? And in case we want to add the
+> > new cell, should we maintain the downstream encoding as a (undocumented) fallback?
+> 
+> New cell look better.
 
-Reviewed-by: Yosry Ahmed <yosry@kernel.org>
+Ack.
 
-Aside: I also wonder if shmem_replace_folio() should be disabling IRQs
-while locking the swap cluster.
+> 
+> >
+> > We should also ponder about the cons, and I'm not only referring to
+> > compatibility with downstream, which is a desirable 'feature' from the
+> > user perspective. Please see below.
+> >
+> > >
+> > > why not use dma_slave_config to set burst length?
+> >
+> > We can easily implement the maxburst field passed via dma_slave_config, maybe
+> > falling back to the proposed ackish beahaviour (if we decide compatibility
+> > is important) in case maxburst is not set by the consumer.
+> 
+> I perfer use standard dma_slave_config()
+
+Fine. I'll fix all the affected drivers then. For all changes, I'll assume
+the kernel can't be used with downstream DT.
+
+Regards,
+Andrea
+
+> 
+> Frank
+> 
+> >
+> > In that case though, we'll have to fix all the consumer drivers:
+> >
+> > - bcm2835-i2s.c: it sets maxburst=2 but DREQ threshold to 1, which is a bug
+> >   to be fixed.
+> > - spi-bcm2835.c: dma_slave_config is allocated on stack and maxburst field
+> >   are not initialized, so the DMA controller will set arbitrary value for
+> >   the burst, causing all sorts of havoc.
+> > - vc4_hdmi.c: it also currently sets maxburst=2, we should adjust that value
+> >   based on the SoC: 1 beat on BCM28* and 4 beats on BCM27*, presumably
+> >   discriminating based on compatible.
+> >
+> >
+> > I think all the aforementioned issue are quite easy to be fixed, please let
+> > me know what your preferences are.
+> >
+> > Many thanks,
+> > Andrea
+> >
+> > >
+> > > Frank
+> > >
+> > > >
+> > > >  /* debug register bits */
+> > > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
+> > > > @@ -630,7 +632,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
+> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > > >  	struct bcm2835_desc *d;
+> > > >  	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
+> > > > -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> > > >  	u32 extra = BCM2835_DMA_INT_EN;
+> > > >  	size_t max_len = bcm2835_dma_max_frame_length(c);
+> > > >  	size_t frames;
+> > > > @@ -661,8 +664,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
+> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > > >  	struct bcm2835_desc *d;
+> > > >  	dma_addr_t src = 0, dst = 0;
+> > > > -	u32 info = WAIT_RESP(c->dreq) |
+> > > > -		   WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > > > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> > > >  	u32 extra = BCM2835_DMA_INT_EN;
+> > > >  	size_t frames;
+> > > >
+> > > > @@ -714,7 +717,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
+> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > > >  	struct bcm2835_desc *d;
+> > > >  	dma_addr_t src, dst;
+> > > > -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > > > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> > > >  	u32 extra = 0;
+> > > >  	size_t max_len = bcm2835_dma_max_frame_length(c);
+> > > >  	size_t frames;
+> > > > --
+> > > > 2.51.0
+> > > >
