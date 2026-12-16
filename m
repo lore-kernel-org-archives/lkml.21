@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797405491;
-	b=2ZPeNolrPZ3Vfhcx1g4Fk0aMqljM0HvOW/2ks681PJjVStmXCYFWLPXQVjf0r/4G0o4X
-	 Gay/sIM5ro9lCogcWGaMk5H+ow4YXIEyvF69aPS/SDlfeHKhWPICr2uMfcIQjEp7E1R9z
-	 G3Rucl8+T0kjRSCswrWHhVq16zuvX9JkmdFa3bIRjhw8PVkKKd0cYXojFU8EjYRzbLy8B
-	 9AKZOxNgfwHSQTaOsX0+V8ayR23c/PM0ke/kEN9aSbG6fCda0dJ6TXOkDQPykKyQMiIMI
-	 2YdSboXpktVzYE0YWFRYCL9JN1/hO2+MBISneEkHi/lGdD84lzxRfEKNAiRKo1jViVg==
+	b=1AgwyaNhlD4KaXQoxfxfYzJvK7FNgkrF8jEv4mUYpF8MWzKhamzLTfqxQi3TumPfcp/c
+	 mQWFG32XYo6dYj9pm0U28Wirmr8b88afvSzZf1LSMtCgDG0LWfFlyHTHFwDDKUqCcoIuO
+	 IeoG39NhJSAZd81iN5B9ox50hG9kgj935SY53+apOW98dbET8XhrNeKVEg5l7+szb97wF
+	 jSkaOUYIMLoYdBTUpUuAvsIbpSSRLwghcsnj8DoWMMiHgUXnhb6Sa+fqsZRhgjCcxtd1Z
+	 BaREz18ySjzoA1TaXkSRR5MjHHPH6+tEKjWeo6PBQpXQXC0yo8DaRRxr5D5kIJhK+dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797405491;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -26,56 +26,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=tcdmLIHZKg15+Z9WHLlL3C3RZPQ7n1QfZfKIMi01FdE=;
-	b=Moyj87UdS5rVbmGHlxYw3jr3Z+J8U+j3AR+e9RlWp2dRvlF7GAwBYQmbz/rgZJUFXKn8
-	 F7wsfVhr3IgniyUrPMaFY/KPnr3x448lkdD5n/Ilo607eecPgKdZrqmk7TaH1fgoX9Yjz
-	 Tw4LMLXwT2AzZpDDnDaVTDm8d7weRmrqNyy2PZ9sxRMUUQyoHB9d5DVSoIGnOdfcHNVVh
-	 eomVhpeEN6iWmqc42gGHJijjrcw2+ukS21S0IjJyWONpjpD3Fw6n9lxmtYSxazAliCGQX
-	 b6VjKGqlt80KYRPXEnvg1L6w0yOSkckZrpx/kzBGVgEE/nVaPRvyHfTyYZArBsZ7bmg==
+	bh=cf3qEfVonJQQNH4S8R7mqbRCtpGS9KIIT4Tjj6waNi8=;
+	b=f2/efaDcvpeNJqpmMb/L4t6mZx2AOmpMQBsDupPquNFwuxvMhE8qkT3OFd0f0a8NZyJW
+	 fqywh3QeQXn5qzf0OBhrpIqUmb97OzVsXBYGcDOZzmeSY8dWHTZbr2aIXPHw4ZjA05i+z
+	 jNyxprHS84beykpRPeH91sxaENqg54t9wBkZqiaeu8MuN1EAZZ+xn6LAIMJQeMqzs6tQr
+	 PSasmdpzzlELcewP5AR+Vi29ZpbJVz/ToszlmYj0wfJiUwGY+mWunNQXvxNSOuFRn/oQZ
+	 c2omJDV+kCwzkRVfPk3Zs5JNR+SQ9dIadgSIERL0U18/nHg0rj8p+jsfS7+qy8xTKTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=qdMOkmNr;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=DL34s8cm;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=ZusVx91e;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=WDDiWCSr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390C9606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0A8606A69C
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 390C9606A699
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0A8606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=qdMOkmNr;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=DL34s8cm
-Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BG6rEvB3233141;
-	Wed, 16 Dec 2026 01:17:47 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=ZusVx91e;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=WDDiWCSr
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BG6qxpD1681313;
+	Wed, 16 Dec 2026 01:17:48 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=tcdmLIHZKg15+
-	Z9WHLlL3C3RZPQ7n1QfZfKIMi01FdE=; b=qdMOkmNrDCaqURf9UMHBYvCTySyOW
-	1FWD2RnN0G7zjiNvbbWwh8DH3bP67WuDBDLKqVodiMl/4drLmHsf6Dl8rkl1jfBz
-	F7b5ACIqgYwXGzOMnZCSdOs/XeI5kjGb/xm10rjYvk8dDBZuj8gKB4SSKl7hrOct
-	fE1KrR/BcTl5Af4V7tZzNkVRUJF0QS5uL+h9DCQLcM3YHnXd42Thtp+7zHzkVXZZ
-	6L7cX8/Kzc2bOppcPNuoX934ANuaRDRoBllUKG2HMv7niADJPkqVvcwkEjhDyJ/g
-	qeVwuGqpstwn332+bOWNsb1MByfCCuLOIfl8L71JwNiyvKTv3CBqSAqrA==
-Received: from ph0pr06cu001.outbound.protection.outlook.com (mail-westus3azon11011040.outbound.protection.outlook.com [40.107.208.40])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4jkgq1hqjv-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=cf3qEfVonJQQNH4S8R7mqbRCtpGS9KIIT4Tjj6waN
+	i8=; b=ZusVx91eEc6znHn+YHM8IreEeXUwpbHdyDWscAd1xC2jg89mJ/DpTjGKX
+	KNIV+PuFbFwwEFkwdusieqkE22iA4MEZry5XDxE0sJYu4kMRiNAaisSIvUlAGhVK
+	TyJ4HeeF0wxq1T/YJDa++8Qa2w00FSxxjezfIWLQ0URAOgy1/k7xm+5Pvyf4fKjT
+	UWdwdzCmHNX45fV3W7e7ZxS6UqL+TK84/Lc0Ti59+mWDllu4uIH2u61S+3bDIsSy
+	epkJExwp12yDmOu6MGqYYDczeod0tphWbV+aUcVVscQs36gHWPSn7bP8kdTEvDoj
+	ei9wiINTfkC7lhGDv+xY560x62IVw==
+Received: from sj2pr03cu001.outbound.protection.outlook.com (mail-westusazon11012038.outbound.protection.outlook.com [52.101.43.38])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4jkgq39r6r-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 01:17:47 -0600 (CST)
+	Wed, 16 Dec 2026 01:17:48 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=m5imcuCpzPrmBlWZP/mcIvTkSUO0S5DlYiwb85g/1TvcN1rreaVLLNjWfeknvpqjuhZbylpaqcXuDEWu1tzfustaTMJ0Bx7PKUFvD2r9EIioEIRiEwQDzL0d3809mQxGdnDI6ar+FfnXUzHuOxR3g07LX+2QhSv/6i9YNVEZtE7ueoQnuYzMLzpQY8NXYX98aNoL6CIFxKS8L+HX2q0uBxAASC/hOoo/CD+IUokpjy4Eg948BycHVF0vO2RnE9b6XK22lDPbKPxF33rgzTcyY1ldHPH6A/L25kUChdN+TAxiA64Z2iV7TGkNoFCYbM+PCVjI+AKn4GMdHP+PZCyUVw==
+ b=uzZHEDuu4CzPxrN/fFO7rxM6Du+kNl0Ul4Nnp849gcfLc5MxZPEKB+ijSs5Sv8TZK4e1/qpYTpts+/S+CiK+z3An9Lvv8i8WGsQXFD19cQneYs1qOCko0a7Jv3DDoqRabeUi3DL93XZyvyYp2Q7UethUO7hON13qPK/k0GmJzg//h/ouk+/6rrVv+BAV9QmAuxCtHE4PfFVB4MR+qmjQxLQNPZER5lBsNB6FoAXmsVD8CbB70OPdOSFx1WHCGP4V4WJs9CRwhBZ9ECik4nKLFC3HHVicYujJvUeKok3WjZOvSmg4B7e1nU6H+vl6BMUr8Nwvdbb8hRxACXKgYTnjeQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tcdmLIHZKg15+Z9WHLlL3C3RZPQ7n1QfZfKIMi01FdE=;
- b=BOLFxsUkhGesWuUR1v0xWZlndOPYTj0VXff4IOyIp3jootQuGiX4SCowLrbM8zfYK649nrStEqmQ3GxPd608cVYGqSfp5b8WFVfy9d8di2bYvQYGwVF+ZP9GvYq1gE3l6hWhZmelywn27k+3CsVtNVxCRGX0wXdWvLzN09TOo8fc43NZ6cUBFDEkFQwg+TsHByhaa/955TDeSm0Yg+VuVJ8t7BVOz/g/D642xnnu4odFUs2kSyC0ZqPoXXEIjNt7pG2q0nB166hPfBMnhofRI/cnOm/Bhto2YpkZG1txs4cgRd16W7Dm276/D5yqpsw9ch8yF4jRzt9RjJvu5MUuHg==
+ bh=cf3qEfVonJQQNH4S8R7mqbRCtpGS9KIIT4Tjj6waNi8=;
+ b=Rp9ygN1xV3dkR2JgjOTPieoMGGV/+4SYvCwzGPWOas/BacL1vSs1fA3ddpk1tE6afMMwTJyNrXsohr5H7UglL9gbAFxBjZX1UhfR+8WgRri73sQdZV6eIvmhYs03+e2WYl1M9crysbOzEsxK4Kp1NhCam3fWo0Zx5teQ+u1LQZqIL9JGyUmpmfNgTQqTGah2OJDqNHWlKd1Ol9Y6G0OPTUkXnQ4BH6NPu7Qut7vu2Dkvw73FPBedr2rSpYytd9LSo4JE+Dvt8RRL24HXJsL1e0m4Mb9PXXJPbtQydrGXDgMytSxS2am0KaV4URyhz0hHn6OKi8SkWkHiZbVpjgqLwQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  198.47.21.195) smtp.rcpttodomain=phytec.de smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
@@ -83,18 +84,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tcdmLIHZKg15+Z9WHLlL3C3RZPQ7n1QfZfKIMi01FdE=;
- b=DL34s8cmnXxDysiN6aT9291nmCTbLiv4ddHgJl9kKpYsua5jWgrGkYNTsFHJVULT01QP3+Bl2qSxz9okNPvDSEMnwOlTBarfd/zzj9Crz71QLrfhel1ILeUuO10E22naOfN/U8LhF8N3qDyvUgKlnwmjNLBooISRIiBKI4EyzJA=
-Received: from MN2PR04CA0010.namprd04.prod.outlook.com (2603:10b6:208:d4::17)
- by IA1PR10MB7516.namprd10.prod.outlook.com (2603:10b6:208:44f::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
- 2026 07:17:42 +0000
-Received: from IA0PEPF00000038.namprd03.prod.outlook.com
- (2603:10b6:208:d4:cafe::35) by MN2PR04CA0010.outlook.office365.com
- (2603:10b6:208:d4::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 07:17:42 +0000
+ bh=cf3qEfVonJQQNH4S8R7mqbRCtpGS9KIIT4Tjj6waNi8=;
+ b=WDDiWCSr2HtfiZ5OLBD45VZZI6KpPTt0m2z4D3roQwXsVrP/mWWcC8bur5HQ0K8xRmUYpenuNVwgZeTLpf1UAu65pv3edRAjmuUtJVdLlb7hMeNXnv+0FhpcWK31oSgJHHsL27+GZ1rFY7JQLnwbkSnuMJYTWEVyeA8OrShVjIc=
+Received: from BL8PEPF000000A9.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:20f:fc04::6e8) by IA5PR10MB998092.namprd10.prod.outlook.com
+ (2603:10b6:208:603::22) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 07:17:44 +0000
+Received: from IA0PEPF00000039.namprd03.prod.outlook.com
+ (2603:10b6:20f:fc04::166) by BL8PEPF000000A9.outlook.office365.com
+ (2603:10b6:20f:fc04::6e8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
+ 16 Dec 2026 07:17:44 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
@@ -102,24 +103,24 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.21.195 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
 Received: from flwvzet201.ext.ti.com (198.47.21.195) by
- IA0PEPF00000038.mail.protection.outlook.com (10.167.249.69) with Microsoft
+ IA0PEPF00000039.mail.protection.outlook.com (10.167.249.70) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 07:17:40 +0000
-Received: from DFLE206.ent.ti.com (10.64.6.64) by flwvzet201.ext.ti.com
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 07:17:42 +0000
+Received: from DFLE204.ent.ti.com (10.64.6.62) by flwvzet201.ext.ti.com
  (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
  2026 01:17:03 -0600
-Received: from DFLE210.ent.ti.com (10.64.6.68) by DFLE206.ent.ti.com
- (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
+Received: from DFLE202.ent.ti.com (10.64.6.60) by DFLE204.ent.ti.com
+ (10.64.6.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
  2026 01:17:03 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE210.ent.ti.com
- (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE202.ent.ti.com
+ (10.64.6.60) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
  Transport; Wed, 16 Dec 2026 01:17:03 -0600
 Received: from localhost (mz02jj9v.dhcp.ti.com [128.247.75.230])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BG7H2hO4011542;
-	Wed, 16 Dec 2026 01:17:02 -0600
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BG7H3uR3099396;
+	Wed, 16 Dec 2026 01:17:03 -0600
 From: Sen Wang <sen@ti.com>
 To: <dri-devel@lists.freedesktop.org>
 CC: Sen Wang <sen@ti.com>, <linux-kernel@vger.kernel.org>,
@@ -140,10 +141,12 @@ CC: Sen Wang <sen@ti.com>, <linux-kernel@vger.kernel.org>,
         Wadim Egorov <w.egorov@phytec.de>,
         "Devarsh
  Thakkar" <devarsht@ti.com>
-Subject: [PATCH v3 00/10] drm/bridge: sii902x: Add HDMI helpers and power management
-Date: Wed, 16 Dec 2026 01:15:44 -0600
-Message-ID: <20261216071555.3538537-1-sen@ti.com>
+Subject: [PATCH v3 08/10] drm/bridge: sii902x: Restore audio configuration on system resume
+Date: Wed, 16 Dec 2026 01:15:52 -0600
+Message-ID: <20261216071555.3538537-9-sen@ti.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216071555.3538537-1-sen@ti.com>
+References: <20261216071555.3538537-1-sen@ti.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -157,114 +160,327 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000038:EE_|IA1PR10MB7516:EE_
-X-MS-Office365-Filtering-Correlation-Id: f691f1c5-a411-4286-7379-08df5b44abd3
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000039:EE_|IA5PR10MB998092:EE_
+X-MS-Office365-Filtering-Correlation-Id: adba1b0b-a593-41cf-e188-08df5b44acdc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|7416014|376014|82310400026|18002099003|10067099003|261021121427099003|261021123027099003|261022113327099003|261022105027099003|261009221727099003|261009221227099003|261009220027099003|261009223327099003|261022075727099003|261009223027099003|261026140227099003|261028144727099003|261102123227099003|6133799003|56012099006|13003099007;
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|7416014|56012099006|6133799003|18002099003|22082099003|261026121527099003|261026140227099003|261021130227099003|261026135527099003|261022113327099003|261026130827099003|261021133027099003|261021121427099003|261021135927099003|261022115727099003|261022105027099003|261021123027099003|261028144727099003|261022075727099003|261102123227099003|261009223027099003|261009221227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	/BRPrB1GafZkbHF4MeRki2CGfrACN2jnZU/nRq4ykVi/s2Gt1jCeV9RZi82an/A6EEvQV3oo4i5l1uDljOzybdc6dkBP7fCynugJnuhhf90ABnr7bWhRUCjUH7lTYbvTqSqfL+IfvzQw1L/bfn4ulSEN626kM1//YfSoGrLz42Lpzk+WlC2b42oWmmejK4PhaO6KzNAk1KVACri1dYnjvZK+tX6jMEHLlQoPwng3qK2WQWfPXXnuDahhuR3MqwYCWMMY8k3FTzDPmn5YJBr7ABUKk4hEmEd/L/1Xeixb8ZWJLP3e87fIjzSl5OhXrwapKBohwGSaymA+8Z3OZOM4GFTLtJFi2gaJIQZSJCIdDDwGU6uBfD1/T+qOaDHkb/sQ6EqdGWMIHe475XYeWDDn2DBeB78hXtGKoy0B1CM3486nMh2m0G4vC/8dydRlW7SRDKNjiRqjrSO1WE3gIhZbfh2MYRywteyaE72MGCCKfLo6/VXyHqCqcmkc+ut6lsmgPVwTZ4wfCJ7aT6ZohuFqJRfXh0+rtd+am0UBHcbuNPv4hgxsSUMiIsE4myInwISnCxlQVmr2hVou5vZRYkehjko7EE67uimBpJynrhsvYmqnMhJGMceRug1SVvSieCZPO2LCnCIBfvYA5H6EhvFbGQ==
+	m/YwNxsEkT9SOwfgeRIDyzgfQtNi8jqhzoX204ZmYSsveuxbXjkUh29k6ttF8n+Vsb5AFHowoIlgo/UodA858ihPgcpxZjVyAIR5pqrzfGedt/5SNgTTjmzpuGJao6sfkecmmGVk3dHbxlYn3rw993NjYlToLPTRlgXcHT7wevYxlNyUkma+Ak4WOyy9QPdint6noB70tAMYEasR6VJlanaZNbtGwAjas9hVGf2AZZZV7qczO7q6+1uutR63tKpp0pvZ/q0Jc5N/bzZBT13g7S08TItcTzadt84UAWT8uWkvFmKMR4BqjvhD3yB/n1ttmkzHkgAFTJruJpEi179k6kZNRXUR7jM3uqeDvh6fvPoOMluzYDjiIK49pvOOiHn+vAMDPS2OZ9uU6rZKQ7REia2h7Dd+gN8CY/aup9spMGEHPV1j91E/7kxA/VvsEDcmUqEI+wuNx+BIq8eka61bZZUQzwHoCwdQkB9juMJWkzGFYaoNIjg2cor0cMB3Catmn/bC6MIpAOpcLBhRRfqWkxR27MXdxBMGsa+6jcP8RdmAORZImMu1PbcmVLSNJFJs23FoXf2ig7HfH8oGYKquV0da1LQggnHm6Ont4C5orUCis8AT7g1Vq6Q3CXD1o32lKdoM4OwLHVvMy+c1RGD2H6BShhTWQpvBa4XOJDxdm0wHrKS/P7A+r5dTR3NbnZFSRa7y8EFh+eh4htlXfdLiVQ==
 X-Forefront-Antispam-Report:
-	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(7416014)(376014)(82310400026)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261022113327099003)(261022105027099003)(261009221727099003)(261009221227099003)(261009220027099003)(261009223327099003)(261022075727099003)(261009223027099003)(261026140227099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(13003099007);DIR:OUT;SFP:1101;
+	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(7416014)(56012099006)(6133799003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261021130227099003)(261026135527099003)(261022113327099003)(261026130827099003)(261021133027099003)(261021121427099003)(261021135927099003)(261022115727099003)(261022105027099003)(261021123027099003)(261028144727099003)(261022075727099003)(261102123227099003)(261009223027099003)(261009221227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Wbs56xiZj6aC9YdK7g5dVPKYfJ5ZeCPlipymLprG0kSvCD6ATI2z3o76Bdod3dCJueYQWYx1ZRZjwkt2AbGEQZnuuaGXB/1wS8blGmvjBtfUakoqVuymYETlx99b2oDVWMt478tV/x1OAtzHG/tAP8fgpCzoLkssHtSuhNC52clet/HTNZiCDontkpeqx2+EnKkcg48u5D8IeSiZH47bPkRpZzyom0wI79hS+/kfBHCQlKYJi6WWMG5WeeGUZ3WYGP+jyg9dz3V1FMnoXEXjEzWEZf/MosxBumTHa5R3oWu0385vYf3/YZMF8OMYSFodNxbO7b+3BPFuGof0iDraTc+c90/HmXngNr/buucQYypFBfx9SlZSPBuNd5aKszOD9EOTRW+f98aDwJczxcBoCVBt6kDMoOQNKSBiae9XDvymMbPQSJjfGRgDLqeGkQUg
+	Er/f0MxceYNDf6iaom+va8fe767u9YSfKCLY/rwm/pOFIjMl90OYi0DWuw3RV+Y+NjsIzAfPQOvICCdZC1Ni0cg9y2hqXH3b4Jv0d/aYzw+iiw9QKRJRzks5D/5UPv1e4d0clr7vlYPHqJ02iaQtKWnDXOkqwN+oItuHemj5FhAcnB+grdRb1vA9ckD88oBNRwaxF57UUW32zwjOSuP+gkfGt5aQx5mU6C7qWTvXDdLtBJNe09vqoH1m2a7uFzhrZQPFr8bGuSqb32+O1rGaN0v4kugcv8S2mwwiBcl4AtJeguUAe2ZY/lzBV+VPce+BAi+I6xYv/T0CJoycpGkVYHoBYJXp6wEFm8BKxh2Mx6eR7GD3nDsNDsqblNCfh72+JYrTkGqM6vyJE6G9rVUPmB5DMGDKhYAPU53osbaqoqTQswWcKDb858fQXMUaCdWu
 X-Exchange-RoutingPolicyChecked:
-	nmqD3Zwv6cTFqyLpxvK5rfdcRv0aB45hEqpwtsQEFBKdeJQN+9h5owE3Ubxl48qShNNxWugNDLW39QQab4+X23twxdfqrhY1R5GG2NUikZXVIWh3FWAtsIVY02rLN2zBXAyQe01lrXTcJy8pXJ9wkddNhQNGfXY4xEOqZ6v/lyVtd0dEkM/uYC/yE85QeTAQ82WUYY4UaD0MduZrHq2soZfPicC8rMikigEUfDH9TIyUH6ON57JslilCfF+FsPkgHAtxCMRdM+QuThos/g/e8v7uWxXHKZISybpWOaG184LAMex/67v9xpYlfeC60ngB7zHL2vVa6sVnjIrsgBunsw==
+	Vl36VXuPn2jveiBBcdgbGJiQMyyIBAPQm9rgW/gJvqnQyGso3ChTm7A4tKQutzWc+KBwje50dK3QUz8DeM9ge5KiVhBOShyDcCcd6vUC2uFeWlnv1c+DFteuezvfMT5D6ZxwWr7DiR/rPKlk2y5uF34zua3jd5PqZol6QGsBkfr0CKczUiKocTmA/8UJ0Mai48qormzTx0g8t8Dl117OchRQIK8h9cBZrFKx9tG/2VzU6S9oEiBP08buumpDLbpbi8f5VeL1CXLRXd8AezEl7+Xt1vtCwenokKp9WOsxwxhc6iTaoVmOLyNPgdI98JyOJeqCufp1EasDNW9T1sr2bw==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 07:17:40.7333
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 07:17:42.4821
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f691f1c5-a411-4286-7379-08df5b44abd3
+X-MS-Exchange-CrossTenant-Network-Message-Id: adba1b0b-a593-41cf-e188-08df5b44acdc
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000038.namprd03.prod.outlook.com
+	IA0PEPF00000039.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR10MB7516
-X-Proofpoint-ORIG-GUID: jkFK84WVP0WU8oc9zLDxxdbUrvWM7xbb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfXxIGxkRc70BkU
- J+sLmCqcXn1j+SI0F5itqrUjkO4XSMCzWOyTaneoeKrpzq4kOb0Phj+7m24T2l59BVMVo+KtQms
- PRl+H8ZZiAizz94HdUW6VPSgFquYfDc=
-X-Authority-Analysis: v=2.4 cv=W5GtxhWk c=1 sm=1 tr=0 ts=6b223b1b cx=c_pps
- a=SygfnsF0+onPdWEB+AKh+Q==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA5PR10MB998092
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfX8x7YqhRS1GSB
+ Z+3RPNXmARtkRtLeFUcHry7WTWzumXrlo10ERkLb2QTn3bENDTm0lrmBo7Xu0WdWJrIkKGSwOVS
+ 3zTm4jh2qBb/DrZlSdlX1ehz+ze+k3CamJElLujiHX02ID4alQC/rZaF90sOSmg48Lkwq96S1Po
+ vF2Yb3jVGrzzg6kQ6VEFRFdOnBqAzJtFEe/B26IZ44LvYha/3HLcMkxp7QJnlqLK2QHxGHgkPiQ
+ 4EnHEVcw1CHrO7MPifdHSgPnOvAzJ4+nDO1t0xBpuKnYwE8WUUh8wTNYh9EeNvIr6XAY3HDtPu/
+ qE2/Ga2r3MO6NQYqnHuIeMIZgIxtqdtGRWIpn/8jLeZVqDYfL4ITQkkoquvw3f5BHj8ba56IiaE
+ rm7xUIKlRvgI8RQfp0qANR4ZezhZEI09SV0Ileq5mTmJf07gYea19Ffoj8sI7lYjkQ8incuFI7K
+ 0TLloJ1Y25bpCXvBP7Q==
+X-Proofpoint-ORIG-GUID: 9DHAFoIwYYyC1vX8jwKk2O-pMdU8p_v6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfXwArKG0OHIbEX
+ UaZ3YfGNpmch/7wKlOX6gsAXXc3EFKQBquJ8BKdkfHnoxOxDUUpl7RdtBTQ/wFljvCrG1nWhfuR
+ OLZzkH44syPiqvli4o42ck6L7VTDsnM=
+X-Authority-Analysis: v=2.4 cv=eLaGH3p1 c=1 sm=1 tr=0 ts=6b223b1c cx=c_pps
+ a=MTA8SzjkfSP6DqtUeP+PaQ==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=gO1vWkAQAl3rybz1DQOp:22
- a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8 a=FClljh1oxXukOt96otYA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfX4a38xjZfyn8s
- jANOJk4TBFrOKNsn8O3ck7sRLf5Idnt6W33X96BbjLOuZdo9D65+IQjjkau28e+R42mVY+wPJPp
- C6xPHh1YAtDU7EzQCVetc8ExVZtu/UgvUaHP+7w1iooArOA8np7yntWEcxqjsp3ENK6Iu6R/KYv
- 46xr/P41RNDOrlBsSRou4w9HLji+DVF8G2FwQ6kicZwVSJk/V41cLIVEgOFqTIJ8/v4pBf7LYA2
- LdiDGDOSgn7xag1RKcMErx8ye6kYyBP3judj+O94vjwsjx7beyTGa65g44VwQO92Ps/Js/qP9KK
- tx+QMAKcKsoOk6wdkcOR1YDoaN8Ui8R1eosovWW6EHnfteGMrviDl3YIzeQgA0OQRT20zOQjuXu
- cnV04pip6nvh1KAZ/TupGWnd+xbRaIWtPVSKLUGyPjYFL8IllKDiAFbY5USXj3roNafaB/bgOS9
- d11YTId1QXb+EADkBmg==
-X-Proofpoint-GUID: jkFK84WVP0WU8oc9zLDxxdbUrvWM7xbb
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
+ a=sozttTNsAAAA:8 a=kW__7Kt5GstjsImsn9gA:9
+X-Proofpoint-GUID: 9DHAFoIwYYyC1vX8jwKk2O-pMdU8p_v6
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 spamscore=0 adultscore=0 bulkscore=0
- malwarescore=0 suspectscore=0 lowpriorityscore=0 impostorscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ priorityscore=1501 malwarescore=0 suspectscore=0 clxscore=1015
+ impostorscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0 adultscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612160028
 
-This series converts the sii902x driver to the HDMI connector helpers,
-adds system suspend and resume support, and puts the chip in its lowest
-power state (D3 cold) while no sink is connected, with some prerequisites.
+When the chip lose power during system sleep, an audio stream that was
+running at suspend resumes without the proper I2S input, audio
+configuration and channel status setup. Platforms whose PCM driver
+supports SNDRV_PCM_INFO_RESUME only get a trigger on resume, so the
+codec prepare and hw_params callbacks do not run again to reprogram the
+chip.
 
-  Patch 1 is a minor bugfix found during development.
+Keep the stream configuration in the driver when it is programmed,
+write it from sii902x_audio_write_config() in the hdmi-codec hw_params
+callback, in hdmi_audio_prepare and on resume, and gate the audio mclk off
+across suspend for an active stream.
 
-  Patch 2-5 is the preparation, to tidy up reset and hotplug events,
-  as well as abstracting helpers and change video mode flow.
+Also, hdmi_audio_prepare now returns errors from the register writes
+instead of ignoring them.
 
-  Patch 6 converts the bridge to DRM_BRIDGE_OP_HDMI.
+Signed-off-by: Sen Wang <sen@ti.com>
+---
+ drivers/gpu/drm/bridge/sii902x.c | 157 +++++++++++++++++++++----------
+ 1 file changed, 106 insertions(+), 51 deletions(-)
 
-  Patch 7 and 8 implements the system suspend pm.
-
-  Patch 9 implements hpd_enable and disable, so that patch 10 could
-  implement and enable D3 power state which depends on it.
-
-Tested on the SK-AM62x (tidss, bridge connector) with an HDMI monitor,
-also with each patch triaged to ensure standalone functionality.
-
-Changes in v3:
-- Rework of the single suspend/resume patch into a series.
-- Convert to the HDMI connector helpers first, so that the audio
-  infoframe and the video mode are written again on the next enable
-  instead of being saved and restored.
-- Report hotplug only on a status change, which fixes the black screen
-  seen after resumes.
-- Implement hpd_enable and hpd_disable.
-- Use D3 Cold while unplugged and in system sleep, as discussed in v2.
-- Retry the TPI enable write after a reset.
-- Link to v2: https://lore.kernel.org/all/20260401013758.4149091-1-sen@ti.com/
-
-Changes in v2:
-- Save and restore TPI mode and the interrupt enable on suspend and
-  resume, reset the chip when TPI mode was lost, and restore the audio
-  registers and mclk when audio was active.
-- Link to v1: https://lore.kernel.org/all/20260211211018.149916-1-sen@ti.com/
-
-Sen Wang (10):
-  drm/bridge: sii902x: Fix input_fmts leak for an unsupported bus width
-  drm/bridge: sii902x: Retry enabling TPI mode after reset
-  drm/bridge: sii902x: Report each connection change once
-  drm/bridge: sii902x: Extract helpers for power state, interrupts and audio
-  drm/bridge: sii902x: Program the video mode from atomic_enable instead
-  drm/bridge: sii902x: Convert to DRM_BRIDGE_OP_HDMI
-  drm/bridge: sii902x: Adds initial system pm support
-  drm/bridge: sii902x: Restore audio configuration on system resume
-  drm/bridge: sii902x: Implement hpd_enable and hpd_disable
-  drm/bridge: sii902x: Enter D3 while unplugged or in system sleep
-
- drivers/gpu/drm/bridge/Kconfig   |   2 +
- drivers/gpu/drm/bridge/sii902x.c | 911 +++++++++++++++++++++++++++----
- 2 files changed, 797 insertions(+), 116 deletions(-)
-
-
-base-commit: 851a478fa1ef6e63f5260d8fa6b228d9ca893952
+diff --git a/drivers/gpu/drm/bridge/sii902x.c b/drivers/gpu/drm/bridge/sii902x.c
+index f9a9ff82761c..832d78f9c447 100644
+--- a/drivers/gpu/drm/bridge/sii902x.c
++++ b/drivers/gpu/drm/bridge/sii902x.c
+@@ -192,6 +192,14 @@ struct sii902x {
+ 		struct platform_device *pdev;
+ 		struct clk *mclk;
+ 		u32 i2s_fifo_sequence[4];
++		/* Stream configuration, rewritten on system resume */
++		bool active;
++		u8 config_byte2;
++		u8 i2s_config;
++		u8 config_byte3;
++		u8 strm_hdr[SII902X_TPI_I2S_STRM_HDR_SIZE];
++		u8 infoframe[HDMI_INFOFRAME_SIZE(AUDIO)];
++		int infoframe_len;
+ 	} audio;
+ };
+ 
+@@ -659,6 +667,9 @@ static int sii902x_mute(struct sii902x *sii902x, bool mute)
+ 
+ 	dev_dbg(dev, "%s: %s\n", __func__, mute ? "Muted" : "Unmuted");
+ 
++	sii902x->audio.config_byte2 &= ~SII902X_TPI_AUDIO_MUTE_ENABLE;
++	sii902x->audio.config_byte2 |= val;
++
+ 	return regmap_update_bits(sii902x->regmap,
+ 				  SII902X_TPI_AUDIO_CONFIG_BYTE2_REG,
+ 				  SII902X_TPI_AUDIO_MUTE_ENABLE, val);
+@@ -786,15 +797,60 @@ static int sii902x_audio_get_config(struct device *dev,
+ 	return 0;
+ }
+ 
++static int sii902x_audio_write_config(struct sii902x *sii902x)
++{
++	struct sii902x_audio *audio = &sii902x->audio;
++	int i, ret;
++
++	ret = regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE2_REG,
++			   audio->config_byte2);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(sii902x->regmap, SII902X_TPI_I2S_INPUT_CONFIG_REG,
++			   audio->i2s_config);
++	if (ret)
++		return ret;
++
++	for (i = 0; i < ARRAY_SIZE(audio->i2s_fifo_sequence) &&
++	     audio->i2s_fifo_sequence[i]; i++) {
++		ret = regmap_write(sii902x->regmap,
++				   SII902X_TPI_I2S_ENABLE_MAPPING_REG,
++				   audio->i2s_fifo_sequence[i]);
++		if (ret)
++			return ret;
++	}
++
++	ret = regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE3_REG,
++			   audio->config_byte3);
++	if (ret)
++		return ret;
++
++	ret = regmap_bulk_write(sii902x->regmap, SII902X_TPI_I2S_STRM_HDR_BASE,
++				audio->strm_hdr, sizeof(audio->strm_hdr));
++	if (ret)
++		return ret;
++
++	if (audio->infoframe_len > 0) {
++		ret = regmap_bulk_write(sii902x->regmap,
++					SII902X_TPI_MISC_INFOFRAME_BASE,
++					audio->infoframe,
++					audio->infoframe_len);
++		if (ret)
++			return ret;
++	}
++
++	return sii902x_audio_decode_l0(sii902x);
++}
++
+ static int sii902x_audio_hw_params(struct device *dev, void *data,
+ 				   struct hdmi_codec_daifmt *daifmt,
+ 				   struct hdmi_codec_params *params)
+ {
+ 	struct sii902x *sii902x = dev_get_drvdata(dev);
+ 	u8 i2s_config_reg, config_byte2_reg, config_byte3_reg;
+-	u8 infoframe_buf[HDMI_INFOFRAME_SIZE(AUDIO)];
+ 	unsigned long mclk_rate;
+-	int i, ret;
++	int ret;
+ 
+ 	ret = sii902x_audio_get_config(dev, daifmt, params, &i2s_config_reg,
+ 				       &config_byte2_reg, &config_byte3_reg);
+@@ -818,56 +874,28 @@ static int sii902x_audio_hw_params(struct device *dev, void *data,
+ 
+ 	mutex_lock(&sii902x->mutex);
+ 
+-	ret = regmap_write(sii902x->regmap,
+-			   SII902X_TPI_AUDIO_CONFIG_BYTE2_REG,
+-			   config_byte2_reg);
+-	if (ret < 0)
+-		goto out;
+-
+-	ret = regmap_write(sii902x->regmap, SII902X_TPI_I2S_INPUT_CONFIG_REG,
+-			   i2s_config_reg);
+-	if (ret)
+-		goto out;
+-
+-	for (i = 0; i < ARRAY_SIZE(sii902x->audio.i2s_fifo_sequence) &&
+-		    sii902x->audio.i2s_fifo_sequence[i]; i++)
+-		regmap_write(sii902x->regmap,
+-			     SII902X_TPI_I2S_ENABLE_MAPPING_REG,
+-			     sii902x->audio.i2s_fifo_sequence[i]);
+-
+-	ret = regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE3_REG,
+-			   config_byte3_reg);
+-	if (ret)
+-		goto out;
+-
+-	ret = regmap_bulk_write(sii902x->regmap, SII902X_TPI_I2S_STRM_HDR_BASE,
+-				params->iec.status,
+-				min((size_t) SII902X_TPI_I2S_STRM_HDR_SIZE,
+-				    sizeof(params->iec.status)));
+-	if (ret)
+-		goto out;
+-
+-	ret = hdmi_audio_infoframe_pack(&params->cea, infoframe_buf,
+-					sizeof(infoframe_buf));
++	ret = hdmi_audio_infoframe_pack(&params->cea, sii902x->audio.infoframe,
++					sizeof(sii902x->audio.infoframe));
+ 	if (ret < 0) {
+ 		dev_err(dev, "%s: Failed to pack audio infoframe: %d\n",
+ 			__func__, ret);
+ 		goto out;
+ 	}
+ 
+-	ret = regmap_bulk_write(sii902x->regmap,
+-				SII902X_TPI_MISC_INFOFRAME_BASE,
+-				infoframe_buf,
+-				min(ret, SII902X_TPI_MISC_INFOFRAME_SIZE));
+-	if (ret)
+-		goto out;
++	sii902x->audio.infoframe_len = min(ret, SII902X_TPI_MISC_INFOFRAME_SIZE);
++	sii902x->audio.config_byte2 = config_byte2_reg;
++	sii902x->audio.i2s_config = i2s_config_reg;
++	sii902x->audio.config_byte3 = config_byte3_reg;
++	memcpy(sii902x->audio.strm_hdr, params->iec.status,
++	       sizeof(sii902x->audio.strm_hdr));
+ 
+-	ret = sii902x_audio_decode_l0(sii902x);
++	ret = sii902x_audio_write_config(sii902x);
+ 	if (ret)
+ 		goto out;
+ 
+ 	dev_dbg(dev, "%s: hdmi audio enabled\n", __func__);
+ out:
++	sii902x->audio.active = !ret;
+ 	mutex_unlock(&sii902x->mutex);
+ 
+ 	if (ret) {
+@@ -885,6 +913,7 @@ static void sii902x_audio_shutdown(struct device *dev, void *data)
+ 
+ 	mutex_lock(&sii902x->mutex);
+ 
++	sii902x->audio.active = false;
+ 	regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE2_REG,
+ 		     SII902X_TPI_AUDIO_INTERFACE_DISABLE);
+ 
+@@ -1166,19 +1195,22 @@ static int sii902x_hdmi_audio_prepare(struct drm_bridge *bridge,
+ 
+ 	mutex_lock(&sii902x->mutex);
+ 
+-	regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE2_REG,
+-		     config_byte2_reg);
+-	regmap_write(sii902x->regmap, SII902X_TPI_I2S_INPUT_CONFIG_REG,
+-		     i2s_config_reg);
+-	regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE3_REG,
+-		     config_byte3_reg);
+-	regmap_bulk_write(sii902x->regmap, SII902X_TPI_I2S_STRM_HDR_BASE,
+-			  hparms->iec.status,
+-			  min((size_t)SII902X_TPI_I2S_STRM_HDR_SIZE,
+-			      sizeof(hparms->iec.status)));
++	sii902x->audio.config_byte2 = config_byte2_reg;
++	sii902x->audio.i2s_config = i2s_config_reg;
++	sii902x->audio.config_byte3 = config_byte3_reg;
++	memcpy(sii902x->audio.strm_hdr, hparms->iec.status,
++	       sizeof(sii902x->audio.strm_hdr));
++	/* The HDMI connector helpers write the audio infoframe */
++	sii902x->audio.infoframe_len = 0;
++
++	ret = sii902x_audio_write_config(sii902x);
++	sii902x->audio.active = !ret;
+ 
+ 	mutex_unlock(&sii902x->mutex);
+ 
++	if (ret)
++		return ret;
++
+ 	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector,
+ 								       &hparms->cea);
+ }
+@@ -1189,6 +1221,7 @@ static void sii902x_hdmi_audio_shutdown(struct drm_bridge *bridge,
+ 	struct sii902x *sii902x = bridge_to_sii902x(bridge);
+ 
+ 	mutex_lock(&sii902x->mutex);
++	sii902x->audio.active = false;
+ 	regmap_write(sii902x->regmap, SII902X_TPI_AUDIO_CONFIG_BYTE2_REG,
+ 		     SII902X_TPI_AUDIO_INTERFACE_DISABLE);
+ 	mutex_unlock(&sii902x->mutex);
+@@ -1582,6 +1615,11 @@ static int sii902x_suspend(struct device *dev)
+ 	if (sii902x->i2c->irq > 0)
+ 		disable_irq(sii902x->i2c->irq);
+ 
++	mutex_lock(&sii902x->mutex);
++	if (sii902x->audio.active)
++		clk_disable_unprepare(sii902x->audio.mclk);
++	mutex_unlock(&sii902x->mutex);
++
+ 	return 0;
+ }
+ 
+@@ -1594,8 +1632,25 @@ static int sii902x_resume(struct device *dev)
+ 	mutex_lock(&sii902x->mutex);
+ 	sii902x_reset(sii902x);
+ 	ret = sii902x_enable_tpi(sii902x);
+-	if (ret)
++	if (ret) {
+ 		dev_err(dev, "failed to restore TPI mode: %d\n", ret);
++		goto out;
++	}
++
++	if (sii902x->audio.active) {
++		ret = clk_prepare_enable(sii902x->audio.mclk);
++		if (ret) {
++			sii902x->audio.active = false;
++			dev_err(dev, "failed to enable mclk: %d\n", ret);
++			goto out;
++		}
++
++		ret = sii902x_audio_write_config(sii902x);
++		if (ret)
++			dev_err(dev, "failed to restore audio: %d\n", ret);
++	}
++
++out:
+ 	mutex_unlock(&sii902x->mutex);
+ 
+ 	if (sii902x->i2c->irq > 0)
 -- 
-2.56.1
+2.43.0
+
