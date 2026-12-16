@@ -1,104 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409450;
-	b=s7BYjiirvPu5w5lQs6uNhHTP985zw/JZmK90lrAdFj5Bqtekdzm371LPm9QLPeq7u/e9
-	 gY6TgysdCpojppp4NBDZMjgsf87aT6Q5TsCnjQK0cHC6vhddZXtPYiKX0nsGv+UKJDh4m
-	 4iN28BlwWUtvoOJFGdCx82QnfIacvlnvJmt4lwTGoQerX2g+V8twsVn3MTHMPLIjMFn/h
-	 mX70LAuMsQWTLr1ENngXjCOUeDlxI+cvHonW+kHeGHJl0EdP0FeW5hLY/hi49yw4b5pgF
-	 YRLqADHE/f0veHD+eGhWc3B6PIxZymUvTOb6maw0O9jjhBxdSIN3sMRjTKIDHyXyBnQ==
+	t=1797409472;
+	b=wOdigLdSRcKta0AxnVhwD1Q98o02l1kOh4U3wtHuC68Ab9AQTD1laHEdEbrw22IvEc6n
+	 E5iIkHBzPr5J8u08cXnKKswpdOjmWUSfVLbYJq6SQg7RZ+s73uYdJU2ODzEzJ5Yi8mtEY
+	 tqRDQSNgYEID0m8UU21pdVQjBEJbbExoJPj9MG+wilCK2O8ijX0shQlmvnZjBqYlbJGUL
+	 ARGW9rLcKxWySe8xmgfywAEY6xocMD5xHR9VO+h7C7zSfk5xCTMoDAEvKtqvyuCn2QMmF
+	 axqKvMfCaZrAuWY91R4lu3pThnbZXJAv0Jq+F8ffPmkL7ZeA1l6OopuhlX7qVa/+WGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Rn659o2jhMYDEv5sOGCL6uQnKIl6Uf9bEXykvhPCr5A=;
-	b=JB7utaoKKStPMLv6kv6bA9NVnIHRpFsG8l1Y1WW65IDZrrRZUkZU7d6eo1pygd/Gx48n
-	 0eD/Vx/oOScqJoPBxoOUmpdmd8NUYauWI4uZI2VRJKOG9UrBgKjzi1Vo2pMMN1P4kjkuu
-	 HfZus9JcexkBm0U5aPvKN2+m2NzYNzsnMB4TtAjujeY7Fedob5MpnZzpayMjhViX2fzXE
-	 iRDQVrDowFyCQM6wtggbMjqo69taaCDL748j7qddXMbXeVIbyYuWoYWeaOFEIuKIvXcV0
-	 MIWGUYX88CPbnb023CMJeGchAq2of4IEtRo/g5VlJDHKDnbtx7fBmivwXEmX7A/to3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409472;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VWPRneT9H2EeyaZXMhTu8Mv7iKEWFV+dnt3qMDdNvOE=;
+	b=dA6E6/4D/4D1wyA7Ty2maA3tArQrrn7L81w4eu+RUatLG9OLZW1QfFEVK6vGi4tNgEpY
+	 YbN3dUNV3JPxXGA36Fzo1YkSJWzR4O8t8WcaxCZQnxqTiW6FN73yc+YZaVNWjZtbZdP2X
+	 lpgUxx1jE+AbFRdfw3gAHTf6bwTzOUu9cJA0l5e3oHVbTmn6eAMnaSJ05DX+jeOnVeBQQ
+	 jxAJiG3XIBrex/pznaghJgYgiQWCAGogOQWSdQXL5UBJeTRRj+Xaag+GlY2zXjnt9ja/H
+	 zL7k9T4DRRYGwMtDh9xhk1OT9p9C0zejRTNdEOIKl8NV/KiDcmnjrZLd673Y6624KIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=EPLJLMl6;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jekvaqXL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6C6606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD6C6606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88F1606A31F;
+	Wed, 16 Dec 2026 08:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=EPLJLMl6
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc28257948so15860325e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:24:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797409448; x=1798014248; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Rn659o2jhMYDEv5sOGCL6uQnKIl6Uf9bEXykvhPCr5A=;
-        b=EPLJLMl6IeNs1KugUKv4A5uszgQhydAyUYxK7t84U0ciC+ttpj5ewlw8kEksO/3vAi
-         wkb8+fL0pBHoCBe0+/I+jgUk0SAwp32MBLXoB3rCelzCDmU4BHiw+TXy7y1EcIBVwsp3
-         SDFgHy7ZK3QONtUKwaJV7TqXrdYfIIX8nsYwk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797409448; x=1798014248;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rn659o2jhMYDEv5sOGCL6uQnKIl6Uf9bEXykvhPCr5A=;
-        b=LFx4ylJbz4uquapzCWTGPQaG9lRzOs+iy+JFdPfon7ghfKE7IV79tQG6UTRu7eUEXJ
-         8WT3gDIekVegQne9xEwZk6Wl6uCrbi/Ohp9E1eQZq91bFTksifluqvffa+Rpysv2iIEa
-         SS9kd746LYnG0ZPGAen/zCrTa59hU9Q38wjH9u/8D/bKNVYw/CGOVsTgwdy+cvaEl36k
-         WpMEUWmIU8RaEdgmHgawRJ6pRmrOIemvCaaC/W2ngUJUAjnrecKP7AHQfXjU/y6QKwIv
-         OGaUI1BLJTUA5fFvO8bgkFyVyXazwK9ERmrPypaXvwv2gDDwNM41en8xwhCzzebfQgdE
-         nNFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEcQTvnqLmDU+Zn23EtOx97G5kv9aibFocySYvT3YReQQMJPwcQ/yBKjsrlbh4SySAcxyIHV0PJvgTy9cw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyXSsGljex45nX9Oz1q82ZwPCd9BwHcJv5Ii0rOMl2uXmjsYny
-	bByqoBO8iLCxatMH5m7d1ga82KHIFSDJT9kASmek6ICS35Lq032yr2reRmsKHGrc+KM=
-X-Gm-Gg: AZFdTZdwSOmAByvTWc8VDhP+bSmpiotv1ZvdmXa7o1ZipQk6sE/S9YkFkmHRNcgTtdI
-	fy1a/4M1bwNcH42fANtiWdKTvPdaCvqUTqgwudx0eqXVW7wVOQ8IrOU1CWabRlN9OshUWSco9Kn
-	oi3bSb63Y8xzqZvgabwqclfzlhiTwLgYvbHP5T3RKFPkptYOTuFxZKibSswdHnfX1yvRw5U/eJY
-	9TdPiIiLtSGD4BKXq9W/kZmKUL/yIzCVZlP8iYVvFGABOpXTdqXrOUtpeS7hRPIe1we7ROJtUHo
-	IqVfbmHwMdxeGSHrw7Jd1CMA64Uiwpc6flmDW7cG1YDa0bMoGhFd3brbfSJGJGIa3U8GdmSed61
-	1QwFhMtMYjU/C5kQ+ZGxX02j6aePzWFV9ctcKjkZ0O72Kr8fZrfuGJyZxRL5B1PXv3INsALAhnw
-	KnCAm9HRDMK3Lh6guXFQ8aqPfY7A4Wnll087iSJvcWbOgmYzt1yYRqG3YjkjWZEhhxBBQHq9kSx
-	rzERIGnCy91bwGISjbjSgJrwoDESmSVTpow8eOzbbcPi45byosI2Tc8qtgp3na0Upgx60JlPvzl
-	uAwhYVOtSL2jNg7dtKpqgUF9rNuWVes5qDGhQopcy1J+2An7Fn+uYn0ZOPydumWIJKsVdZhgM1s
-	UOOrOYkYriGyh3r+VNEvgj9gsV7id9PWacdkw504Rmkwh+V/TqQrnMq77L6BhC+F4scrQPBszKS
-	Vumg/JLFYVdmH/tdUhDtDj9xGaz8nGGKyxeYUpkyXN4p+xAeC5VsaG61KofidEpmLCJi023iAl7
-	fVC+AgCLh9LBxqrVkn1L6+F2vB6fPcXJ8/l0qcQ9FJICTFUorpoFqPRvgBJt8DZpw==
-X-Received: by 2002:a05:600d:6510:10b0:4bd:971e:bdff with SMTP id 5b1f17b1804b1-4bd971ebe94mr952085e9.20.1797409447976;
-        Wed, 16 Dec 2026 00:24:07 -0800 (PST)
-Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm120624535e9.13.2026.12.16.00.24.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:24:07 -0800 (PST)
-Date: Wed, 16 Dec 2026 08:24:04 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
- Gustavo Luiz Duarte <gustavold@gmail.com>, Simon Horman <horms@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
- netdev@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, pmladek@suse.com, john.ogness@linutronix.de,
- printk@lists.linux.dev, kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
- target a unique name
-In-Reply-To: <ayHftEEAiiK_Qp8q@ashevche-desk.local>
-References: <cover.1797363782.git.chris@chrisdown.name>
- <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
- <ayHftEEAiiK_Qp8q@ashevche-desk.local>
-Message-ID: <ayJKpBwWfTEwUjnf@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jekvaqXL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CC4D1F00936;
+	Wed, 16 Dec 2026 08:24:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409472;
+	bh=VWPRneT9H2EeyaZXMhTu8Mv7iKEWFV+dnt3qMDdNvOE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jekvaqXL2ukTDF2wSSxijP+VxTQ4P4eYr6mZnQQ8EvPNjG09z3Rs0WVX0cdZ6mTvC
+	 X+u0f0yJsgs9E2YXG/IZzkJ+otKWOkKlg4qs8g5xzB1Sm3nOfzngMc1g9mkkmXKF7N
+	 TWMTtnStMOSfKF6EwNg8qFFaAJ8wpKdhyG+Sv7LMtpBPBPRJW68T5FfhtCuFnW6f2K
+	 3O0RVlnl+ljJtlEQ9w7J70gwD3+OsCLkE3ap3wCpVfqBx55ULQJKbTU34PzIO/xXVF
+	 v48e4TZmvMw+jXso/gvtBzt8kfiak7uImV2H/vqirZ+Sqin0TJNSVhUzxOjDa8fkkh
+	 bqxZzOrDeLtnw==
+Message-ID: <f01dfd37-85c7-4578-a77e-5a60219e8002@kernel.org>
+Date: Wed, 16 Dec 2026 09:24:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,38 +51,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Subject: Re: [PATCH 06/11] iio: ABI: add power, current and energy attributes
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+ linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Vincent Guittot <vincent.guittot@linaro.org>
+References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
+ <20261215-s2mpg1x-odpm-v1-6-4e28d6b77caf@linaro.org>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261215-s2mpg1x-odpm-v1-6-4e28d6b77caf@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Andy,
+On 15-Dec-26 16:44, André Draszik wrote:
+> in_powerY_scale, in_energyY_scale,
+> in_currentY_sampling_frequency_available, the label attributes, and the
+> indexed buffer scan-element attributes for current, power and energy
+> channels are missing from the ABI documentation. Existing drivers create
+> the scale and label attributes, ad74413r creates
+> in_currentY_sampling_frequency_available, and buffered multi-channel
+> power monitors create the indexed scan-element attributes too.
+> 
+> Add them next to the entries they belong to.
+> 
+> Signed-off-by: André Draszik <andre.draszik@linaro.org>
+> ---
 
-Andy Shevchenko writes:
->> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
->> -	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
->> -		 name);
->
->Is this a potential ABI breakage?
+Reviewed-by: Joshua Crofts <crofts@kernel.org> 
 
-Not really, since netcons_<name> only came in with 0d97bae9abbe
-("netconsole: register one console per target"), which is in net-next and
-hasn't been in a release yet. In every release so far the console has been
-netcon0 (or netcon_ext0 for extended targets), and 0d97bae9abbe already
-changed that. So as long as this lands in the same release as 0d97bae9abbe,
-users go straight from netcon0 to netcons_<index>.
+-- 
+Kind regards,
+Joshua Crofts
 
-There's also not much that could depend on the name. netconsole's consoles
-are enabled without any console= matching logic and they have no tty behind
-them, so this only really shows up in:
-
-1. /proc/consoles
-2. the "console [...] enabled" message
-3. the name of the printer thread
-
-The first thing to use it as a key would be /sys/class/console from my
-per-console loglevel series (which (unfortunately!) isn't merged), so now
-is the time rather than later.
-
-Thanks!
-
-Chris
