@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393821;
-	b=YYng/QdDByNFyWkGeUjMudCT7m1LVaR9ezu2RwZP+ARmDjv/WLxGISvaZx9oPoXZxI78
-	 g15nq1EqDgQ9TcSn9huJX0K2AYcaTcr2YRXFiyi8aJbKu4pec3JQBEf8Vd1CIhkF/NZdM
-	 S5Sn96jediYHCpC+Yc/QItFmBfDHP8b8nqOFuZhBh1+66N5FGXlbhjJb1vdY6J109G6EG
-	 TI+0v7j78KXXDDyIRxx3gAuIgCABeRk9WPogji63o+K1omJtSEmDuU48M+IqW3lbRY+2N
-	 UFhW5RXyAijOnc/puCCF6HDiz9kkiKlJNBPzc8oaXmWHeVqW1PXkAgb7D2sXaE1aT1w==
+	t=1797393824;
+	b=INJDmnzGPxDRbDJKGHpZI/YU96nuBReVpQENmBSqmqe99keXb2RDB7SzZA/546xhtcrA
+	 WT6yOIY3SUdCersWiXaMRTYonaoW6q861tT4o3Tk9jafolLbT6yz35XqFkNNA+wl6g9pN
+	 D1/RogoSPn02/HBnqABJnGejotQDEypq0aQ8j/uDnf440EoTuSGSCuK/PsqKRa0+hN7CH
+	 EWvsvMvKF+cxMttVV5BgZw8Ampp94G9X+hugYal8phuFex8XuXxA0+yw33XTtkqHwk4C6
+	 /1qveIyFHjIy20n0gRh4AAvDHLCL3MN2hFBrHAYwlZaz6zzdUp6a/MBTb9By3Rl3Itg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393824;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ku+CNhO/+9zUTa+JRhOpj86+sePMVzbexNJ+PGKY6GU=;
-	b=huClJVKX251t1hde+r4iyEGcAWtUZucujvaz54jwAIYmZ2DSrak95wEKd+MmRJzmEQa4
-	 kwrOQ4W0uQycpOrniC8AqVZZ5LyFq5JtsC5KTg7swQByvlAw0tbaBCsuJnw1S+SKcv5fG
-	 5Fk175GlyW/aUWsbkGdabIEDnzlgZQ3wrTDBayKLVBi8HFoSE1Igj8T1Sh/lQoWFUqJg3
-	 zvC5O7WjuMSRPzlXRTbvK20ldDaCs1//o8VNEzk3huXzLWvA6vFGsx7F7bTPQj/ANrqwT
-	 qi1zCyM802BEQ1GECAt2S1m6Fng5vVPL6/qk0AsbphV6LUzN3HtBx9iQppqIpplBQ7A==
+	bh=iOCsK+cklrVOnU8Y3taHwflQ4A/g/nsOXTkXfB7aO/8=;
+	b=aKm8wl+H1M9+s6D+NxMvbMojUhMHOqcwaeolLisiAZtgC8Lb/psJvi0nLjg3cJTOlPK7
+	 IR9K6ewkuY4AtCB4VtSZc+2mPOsxcVRoe5r/BqAgdp1JdKDj8U0lOOzap0QQuwNt483B7
+	 BXA/56SBjcNt6OupVRDGgd1z9i+Vrm38LKXVlPmTmQnt13wBVIfwWbWViR8vgRf+/MGGg
+	 IS/Z9RgN6ODQslXQClsatN8WlkPsy4841wD1r8bQrJzO8Caay0abigNt3UiKmJv6LwuEi
+	 9+FKD8ZXDk+77hp0Hf6T70mkxf1meyWT/1msYgTFWkLeoDbPaCV/G7uPH2pCaEJQQaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/9ODqXn";
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eiE0nSS3;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E94606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:03:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E94606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAFF606A331
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAFF606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/9ODqXn
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38431138772so1997650eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:03:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eiE0nSS3
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a4e434818so841578eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:03:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797393820; x=1797998620; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797393823; x=1797998623; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ku+CNhO/+9zUTa+JRhOpj86+sePMVzbexNJ+PGKY6GU=;
-        b=p/9ODqXnPFv5AWGC9J2dXyvwAcXgFbxHTRYgSpLfPsL8hBUld7poui5F1q0r7SArtx
-         WTHOGueU8Xf2gwl5MGi2GsiUMoWdFZnl0yzMGkptjiUwZskChz6g0I/3jXCpDVsa4yKo
-         lOJDf/YupDZZbEyFxqrSWeyipkKkWsRFw2khRPWCNni4+QaiKDqkhQsVuu6MlTRY7yPi
-         6tFIgxo7ja93xsKoeHwZ+FJjZPES1+zKaQ15ctjz2DH3yQp104zA75/G2nMZouElLsXi
-         aoUXGEap7915XxkvoE0gJbnmXIJeYvut1s2c2bbV0lBmgfe51aI1/E0oLMqv90BsRZam
-         JyJw==
+        bh=iOCsK+cklrVOnU8Y3taHwflQ4A/g/nsOXTkXfB7aO/8=;
+        b=eiE0nSS3ETFgXptm0KOUF73ZItM3eEc+BQP+TRKxUUYpuhc7TEMFJGOg+jbft7KPYo
+         G+PbkYr9DTn1elinchCvOjcjS6l0g18pi6+HC7A6kIg3ycPx/fNEaY6oxOpz1xkeaNUM
+         vYpj4FlC8h0T6OHN5sTN+biV264KtS/r7yKPXfQuABFBkj+MLr6GzSoSoHMoPIfp9EsL
+         03V0/2lRVtifpHiHjTVn5e3nMsiM7pQB5M66+k1DBAx2WMUQwT7ShtXcfFHfbeYD2l4q
+         dNeglU4OKm0cOMuYcN3SET5aByTZLg/zIQk7Mg1gSfInUmhlGHQw8kFClLIUAaGolhXP
+         cYLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393820; x=1797998620;
+        d=1e100.net; s=20260707; t=1797393823; x=1797998623;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ku+CNhO/+9zUTa+JRhOpj86+sePMVzbexNJ+PGKY6GU=;
-        b=k79WBr8Vz8p5InqUy0hf5lTrsH+2JrgAgew3aE3x0CWvUoZXXq8nDwQKCqFJVkP7bs
-         veO1YH9gyAdtoduGMBF2+z7lznKYYDdqvsPlMdUtgOCKikBoKgXgy9iJbXMhqDz6nCbF
-         lEvdX25zx2qiHltjQq3t1uyE/uyYmAW3j6XTp8HqoYeD9YeRjVzWtTFVinAkgkXTIflj
-         c+MnDMT53Lip3YUVqdheQFGYywjFdr10z55yk8auw/w23B/eYcNbrJD753yEtCelT9Ka
-         wreTLFVLVP8mkVhT6su6zR9/Qn4BQashQr11KA6w0RXxePJUSp6w9MAwX3/FJ5ptAGBp
-         K6uQ==
-X-Forwarded-Encrypted: i=1; AL+hErGju3VyeH6uujpp4myq0TJqZ4bV5N0ezOIQ22H/o3wUqrVTQMgPvFNTJVaD2W5VuAeABa7vk7GxcS3eKMA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAZjXIScRCBCOJRuwWasVql3hip549mJa1Lsp0UAihIH2ROuaQ
-	E3iXE0Vs0ty7g+OJgzZm38FEcydr+P5Ct11scvUEpRSsQ4UyCen31fyb
-X-Gm-Gg: AZFdTZdnHdGQ9LH98i2iHXp62T9JHDCAmyGed9AqaGKcnNqTRrenYciNH4PPAD1O9vQ
-	OoR/0QWzgDKRNdElI9oAhLUHYXQUoq/RotmV0yHgS0N7Q/FOkLR8ruGd6upyARrpvudw+G8cHOf
-	qKFiVupE+pi4+T22uM37gP/18jIG9UdJFCPDQQR8xMz/lYqd3WQ0lsfIEoDLpEa/AyK+RwG2asl
-	8pUii2ai8C8Bd723GmUsj70lQTQiD7dTy7DfgF/hcA2/8/04jYOI4YRB32IBl4Dv57NRyhfwYwr
-	Lfu2MSBoTBi9NPvUom7o6HLux1wSwuZ+dhNtrZnBm9Ed3iKkL9ZkiW8aV4eh4/gQODaRlRV95r/
-	Mmr0XIIvHME1h+HLqVuZzVJoloaKKS8T4HH0HGGqVio0vwziZJSNXzZ9T9AmkwN4s3SoPwVHlOX
-	qclg98pOGVxoVvV2s1Vo8Sb6n/1zFSFvzXClqyQnOmEnLr8EDVLHKOV9UO7J16NxWNfjTY8nIEY
-	z7Tf/PcpVOOltgfhcEnGe27EOabd3uS5GPXfakJ/mm/EeCPtJDXMm6CzTc3jqkuFK1b7Pg9+I6E
-	x0IOeidVTYCkhXe01qnPxBUbsYNQjHLUQwdeyo3/VR3RAVcbEfP+o72liTgQI4Z6wOV9Zrj92rj
-	Cjg==
-X-Received: by 2002:a05:7300:8189:b0:376:203e:7d7b with SMTP id 5a478bee46e88-38a53e31837mr2041820eec.2.1797393819721;
-        Tue, 15 Dec 2026 20:03:39 -0800 (PST)
+        bh=iOCsK+cklrVOnU8Y3taHwflQ4A/g/nsOXTkXfB7aO/8=;
+        b=gDHT/+a2NR3VX+drJx7vIFc+p374c3wCi/KhfU2bfffp105O8hTvhqJlvTrvRMIvIv
+         texQzwjgSuqwB7w0FKAIMT2ml7QhzYq8O+n+BMYOldvthkZiJ48dcwgT9ozhPYcVmZ8x
+         Hv7kayVs7G1SwjsWt3HyvNSLP6SgIPIw2bulhxAyscmNkZqKC66kFr51QM22WiJSzPsC
+         BhOU4sr2ZgXSfqB2Yy11tAn7i/XV+pECwjESpWm9BDzaQWL8/kwwgIh5wwaNL65ubect
+         gVznDQ9qgbRC8OIHxzGZ4sj+e4xhPHWMYAqPsx9/PJC0Cct5fjVBqZ1pPuU0Qipwkw+J
+         Yg5g==
+X-Forwarded-Encrypted: i=1; AL+hErETUjvo8H0scurXu0pWGE1Ah0DCvs6+Ry144KtKpFZBXwydS05F5xSKrAVz5B12GXgV2bx87sBJlHKpEhQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9cHS6kfr7csPD+Q7n5B4gQDf4wwGAwFVRwGtAG1TmwzazblUi
+	WnRnJbpT0N8fQST81xY3rzYKXGhfje1hB6284kn8FS+qc/J9dZBQL8J3
+X-Gm-Gg: AZFdTZdfIEzifaGeKxZB4Lq92HPDQOBcZFjXXGXNeJoR9yWRxqFGmBZm6fV2x3BQvp6
+	s7Gg3UgC58kW+vyboqwkLgIl0LhapzIoJS/n69VdcUyHGeJ58U0JfHhAkryaz/OJdVmPv41n0wX
+	sI6EAHZKkwsQM3AsaMFm23KzhidPmORXeq41DKjMhaCBQim09XCW+l4b9n36X87/GjMjo6lFABR
+	GJ4TCpOvwsbEXJ+3zNVrevyFcfd8YJwWRac6lfnjCWHhABqoYyQPWZcemwGePYLEdyQjCFfFQrb
+	UZQm/EWxsBbQ5ed7ju5tla9MAOlAkRWpqSBy/szRK1PMPZraNurPLDRoWZ6A1d3pyFlTwIUo3JF
+	nX0dri35P+21EeFcydtrPfZTkwJXLVV2Gu7BBU1wAWE3WQOgCgg6SE/EzEgHLKD1FoZ0cJ3gP5q
+	icOchvRFSL52dunZLN/VcZXhJWdT5gRayRlnnYPgsBGJ20aygQXpLv9VQ9BQQ/fgmZU2aVx3yjj
+	KBKzXNwtqzsLCCw7R1thFhceV77FUvFo77p7240IhG+fiP3vPUYsVEfiOMe/ZCpLG4P9F3L6YTN
+	wwOYKxCjw2S5Y5/nd2d6YMIFU7Phv3y/7H03WEny/93Hp8zehlG+pfA0sAG7tAYYVEv0ZRhYG7g
+	xoyCeDn4mtRqd9Hg6ixPAGUk=
+X-Received: by 2002:a05:7301:d595:b0:387:3d8a:d7f6 with SMTP id 5a478bee46e88-38a570dabb2mr943919eec.0.1797393822652;
+        Tue, 15 Dec 2026 20:03:42 -0800 (PST)
 Received: from Desktop ([182.161.246.158])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a65e3bsm8722314eec.25.2026.12.15.20.03.37
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a65e3bsm8722314eec.25.2026.12.15.20.03.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:03:39 -0800 (PST)
+        Tue, 15 Dec 2026 20:03:42 -0800 (PST)
 From: JunYoung Lee <ljyoung04@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>
@@ -93,9 +93,9 @@ Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	JunYoung Lee <ljyoung04@gmail.com>
-Subject: [PATCH v4 1/3] perf/core: Don't report a kernel IP for exclude_kernel events
-Date: Wed, 16 Dec 2026 13:03:30 +0900
-Message-ID: <20261216040332.7195-2-ljyoung04@gmail.com>
+Subject: [PATCH v4 2/3] perf/core: Don't look up a guest IP in the host page tables
+Date: Wed, 16 Dec 2026 13:03:31 +0900
+Message-ID: <20261216040332.7195-3-ljyoung04@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216040332.7195-1-ljyoung04@gmail.com>
 References: <20261216040332.7195-1-ljyoung04@gmail.com>
@@ -110,119 +110,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-perf_instruction_pointer() hides the IP of an exclude_kernel event only
-when the sample was not taken in user mode. A user mode IP can still be
-a kernel address. On x86, a data breakpoint on the memory operand of an
-indirect "jmp *mem" traps after the jump, so the user mode trap frame
-holds the kernel jump target.
+For a guest sample, data->ip is the IP of the guest.
+PERF_SAMPLE_CODE_PAGE_SIZE looks it up in the host page tables as if it
+were a host address, so the reported page size says nothing about the
+guest code.
 
-PERF_SAMPLE_CODE_PAGE_SIZE then reports the page size at that kernel
-address. Where the page tables of a process also map the kernel, as on
-x86, this lets an unprivileged user find the kernel image and the direct
-map despite KASLR.
+It can also leak host state. A guest can run at any IP, including the
+address of a host kernel mapping, and a guest in user mode is sampled
+even with exclude_kernel set. On x86 this lets an unprivileged user who
+can run a guest (access to /dev/kvm) find the host kernel image and the
+direct map despite KASLR.
 
-For exclude_kernel events, also return 0 for a user mode IP at or above
-TASK_SIZE_MAX. IPs in the gate area (the x86-64 vsyscall page, the ARM
-kuser helpers page) are kept: they are above TASK_SIZE_MAX, but they are
-valid user IPs.
+Report a code page size of 0 for guest samples. The guest IP itself is
+reported as before.
 
-Samples taken through the guest callbacks are not changed here. The next
-patch deals with them.
-
-The problem was found with the help of an AI coding assistant (Claude).
+The problem was found by the Sashiko AI review of an earlier version of
+this series.
 
 Fixes: 995f088efebe ("perf/core: Add support for PERF_SAMPLE_CODE_PAGE_SIZE")
 Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
 Cc: stable@vger.kernel.org
 ---
-Changes in v4 (all from the Sashiko AI review of v3):
-- Leave guest samples alone. v3 compared guest IPs with the host
-  TASK_SIZE_MAX; their page size is now handled in the new patch 2/3.
-- Read the IP only after the exclude_kernel and user mode checks, as
-  before this patch.
-- Keep IPs in the gate area.
+New in v4. v3 instead hid guest IPs at or above the host TASK_SIZE_MAX
+in perf_instruction_pointer(). That also hid valid guest IPs (5-level
+guest on a 4-level host) and still looked up all other guest IPs in the
+host page tables (Sashiko AI review of v3).
 
-Changes in v3:
-- Apply the check to guest IPs too (dropped again in v4).
+Tested on v7.4-rc7 (same setup as patch 1/3) with nested KVM, a vCPU at
+CPL3 and a cycles event with exclude_guest=0:
+- uid 65534 in the kvm group, exclude_kernel=1: guest IPs equal to the
+  host _stext, the host _stext + 2M, an unmapped host kernel address and
+  a user address are all reported as before, each with
+  code_page_size=0. Without this patch the first two report 2M and the
+  third 0.
+- root with exclude_kernel=0: guest samples report the guest IP and
+  size 0. Host kernel samples of the same event still report 2M.
 
-Changes in v2:
-- Filter the kernel IP in perf_instruction_pointer() instead of in
-  perf_get_page_size() (Peter).
-- Move the bad pmd fix to its own patch (Peter).
-- Shorten the changelog.
+The extra should_sample_guest() call is only made for events that ask
+for PERF_SAMPLE_CODE_PAGE_SIZE.
 
-Tested on v7.4-rc7 (0c2bc7e77f8a), x86-64, KASLR on, in a KVM guest on
-an AMD host, perf_event_paranoid=2:
-- uid 65534: kernel addresses give ip=0 and code_page_size=0, and a scan
-  of the kernel image and direct map windows finds nothing. User
-  addresses and cpu-clock samples (all user IPs, 4K) are unchanged.
-  The vsyscall page (vsyscall=xonly) keeps its IP, with
-  code_page_size=0.
-- root with exclude_kernel=0: _stext still reports its IP and 2M.
+Not covered:
+- PERF_SAMPLE_DATA_PAGE_SIZE, which this series does not change.
+- s390, which does not use the guest callbacks: its guest IPs come from
+  perf_arch_instruction_pointer(), are only reported to events without
+  exclude_kernel, and are still looked up.
 
-kernel/events/core.o builds without new warnings (W=1) for x86_64
-(gcc 13.3) and, with clang 19, for i386, arm64, arm (multi_v7 with and
-without LPAE, and a nommu config), powerpc (32 and 64 bit), riscv (64
-bit and nommu), s390, loongarch, mips (32 and 64 bit) and hexagon.
+should_sample_guest() exists since v6.13. Older stable trees need a
+backport, which I will send once this is merged.
 
-Not tested at run time: anything but x86-64. The ARM kuser helpers case
-was checked by reading the code only.
-
-An exclude_kernel event pays one more compare for each user mode
-sample. Other events are not affected.
-
-The jump target still shows up in PERF_SAMPLE_REGS_USER and in user
-callchains. User space chose that value, and nothing looks it up in the
-page tables.
-
-Stable trees before v6.13 do not have the generic
-perf_instruction_pointer() and need the same check where
-perf_prepare_sample() sets data->ip.
-
-A reproducer is available on request.
-
- kernel/events/core.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ kernel/events/core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868..6212f9b88 100644
+index 6212f9b88..a7b6f42ed 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -7893,6 +7893,8 @@ unsigned long perf_misc_flags(struct perf_event *event,
- unsigned long perf_instruction_pointer(struct perf_event *event,
- 				       struct pt_regs *regs)
- {
-+	unsigned long ip;
-+
- 	/*
- 	 * Hardware skid can lead to a scenario where a PMI is
- 	 * delivered after the CPU has already entered kernel mode.
-@@ -7905,8 +7907,23 @@ unsigned long perf_instruction_pointer(struct perf_event *event,
- 			0 : perf_guest_get_ip();
+@@ -9025,7 +9025,9 @@ void perf_prepare_sample(struct perf_sample_data *data,
  	}
  
--	return event->attr.exclude_kernel && !user_mode(regs) ?
--		0 : perf_arch_instruction_pointer(regs);
-+	if (!event->attr.exclude_kernel)
-+		return perf_arch_instruction_pointer(regs);
-+
-+	if (!user_mode(regs))
-+		return 0;
-+
-+	/*
-+	 * A user mode IP can still be a kernel address, for example
-+	 * when a debug trap is taken right after a jump to a kernel
-+	 * address.  Hide that as well.  Only the gate area has valid
-+	 * user IPs at or above TASK_SIZE_MAX.
-+	 */
-+	ip = perf_arch_instruction_pointer(regs);
-+	if (ip >= TASK_SIZE_MAX && !in_gate_area_no_mm(ip))
-+		return 0;
-+
-+	return ip;
- }
+ 	if (filtered_sample_type & PERF_SAMPLE_CODE_PAGE_SIZE) {
+-		data->code_page_size = perf_get_page_size(data->ip);
++		/* A guest IP is not an address in the host page tables. */
++		data->code_page_size = should_sample_guest(event) ? 0 :
++				       perf_get_page_size(data->ip);
+ 		data->sample_flags |= PERF_SAMPLE_CODE_PAGE_SIZE;
+ 	}
  
- u64 __weak perf_reg_value(struct pt_regs *regs, int idx)
 
 base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
