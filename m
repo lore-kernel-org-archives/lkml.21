@@ -1,66 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438245;
-	b=LjHQ6mH6ut5pMblX95oGSPm06t5ylpPJZFcavT1qjimePLVNa14KbxTSwBRdDAnZoiFU
-	 A+tcKXerYDd/VqjfXI/BSxAwRPUcRCD5hwUpDbogJv9gqlSGWHB88KqxiRke51m8kRgHc
-	 JHnj8hyRUfRE+W70k6tVZYxrJm3kGRTu40LBmjeso/Vvc2QHDcl47dKyBlPkvCVtQHom8
-	 HCJfHeI9SZmCIKjQm74x0ByuFIsCnQam4BG921upymtYoH412Nz4Ba6pqNH904gNt8I6Z
-	 FiqOLf3SO8xtUIicWO2L6iINhfQXaF0zZSG3TGWghwfAt9OD2XjYtLZj122zPfo7pdA==
+	t=1797438305;
+	b=x7TaVPO600xxD3UIMTngzwBkAxHpeK5d7pyxsbPhqn4PW1yDbY8+vRIHHLw0m5RVcLpz
+	 x8QXHl43gzGIur1rBGfbtUngSk6vfeZ9oESsTpKDC/qOFjx3mSzapOikn9DgyCAqW9CSJ
+	 MytdDV+96+FiUme+94f4AVZZDpHzYf7zUxXfRcjEE4o3zIlb6LRRVbzyFM+QB/J3sisaz
+	 NWb971jh1m1tT/zLkH/M6Fk2cwPwKNf2Ve5R9BxxWh4BGNiINkb6w3BkGs7CHrSLQTLGo
+	 I0TngOaYEqjh4U/Zi1gxF1m3HxIizbTVt2CtyQguB0tO8LG3aHIoOaMJAdiidRd3ixg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dPQFpUWvBj9e9asAvclramSIRQ7hJYfAaKcsA5qLqDI=;
-	b=0gcWPKwp0tH91at4OFESXWo+gSsXn3SjxX5Ea0MLGBPsDdYgt1HZnrJ+lm3fEDb2SZ+m
-	 +Dn7lMp5otlVg08cKkDFIJyLgII6vHyHhTYjAooOQi9AZybBi8H0Fk17e/KF9R0pswkwc
-	 VcnA7ae3x9b6bTH+RQyRzfnPFR7ywYcbiShGaHA5mHm0YKU2dTMPyfxjF+30ZmT92fPnJ
-	 DofdLdclKKPDtinqD2/X/BQxs2TUVUPcBLO3qS4HEL6F+cFM6ny9cg8fGuSd1sHPjJ95B
-	 uYalYCk4kZQu+rBo81OHkJHyVbzmM7iGprwTrqnFuAdJ6Tm//rUswIiNUe7kYc1y2ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438305;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=A++w6MtGNZA748hnO+nTWWCznDZ/lTmbvnwqfaL8vNc=;
+	b=cxul4rWvl5+Zeqkd8Eu0DBqzCKYJacdfFQVYeevX0kYqum068xy+E7ZrppPrwZh7v8PF
+	 ng/MTN/ovbl1Cmw1t7XBSzqy6aS44j5fdaogRcnmk/8v2lTWqGFXVi3ppknceh1MwcXpc
+	 CBRus1CwcLzeoAjYa/UNBWmnzJUk5tUjpzsZmVZ9Gnac18QG8QRRaAmColJw50KXT/ye5
+	 2JdwEiKbjaMQZSwdZ+7umKJR+6WG/+UTJvr7aPacihvcYrPBRNATAKCkuO2TcCzGpl/b1
+	 +uXO8l8Ef51Rkw6HEC7l+b333GnpaYSD5PjFundkgEDwlTPaYF+PpOvKF7j3NO1NQ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Bk0E0OA1;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qfAbEbPi;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9F4606A31D;
-	Wed, 16 Dec 2026 16:24:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC9F4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05A7606A31D;
+	Wed, 16 Dec 2026 16:25:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05A7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Bk0E0OA1
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqK441lKLzlfcq0;
-	Wed, 16 Dec 2026 16:24:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797438242; x=1800030243; bh=dPQFpUWvBj9e9asAvclramSI
-	RQ7hJYfAaKcsA5qLqDI=; b=Bk0E0OA1fVgnWXWCAnKZO5POurSlGndFqLsBkZfu
-	alveS0Ky3xlm77rtJsn4IXslewF2oKxnc+dsIyf9hsUIqNBZMvIvfmZhM7hQbm3d
-	W/fa3PEO+9sbWftl4w4JzjnfysmN+Xx6M1gSX2Uf1NtOwYNEI8Oxc+SYidcEGvMv
-	QN12OP+NofSVs6kwwPbX6kyW3Nr8dnlA4m24g5kKSYwEl9st937kPPVNFCl2EpHx
-	3HuDtNrgr5Y6niNGAHyZ5T8ZjAjZfoT/OPEpYE4zvZxlNIYAgO+EVPVt5XhnI6N8
-	vs8e/blrvQt4LwRcEURsg92LlDZXdsI2wNWb4XadrhLlyg==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id HrxT13Asr0Xx; Wed, 16 Dec 2026 16:24:02 +0000 (UTC)
-Received: from [100.71.29.13] (unknown [104.133.198.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqK420z9Czlgy0Z;
-	Wed, 16 Dec 2026 16:24:02 +0000 (UTC)
-Message-ID: <412fd279-2618-4abe-92d4-0bcaea772d44@acm.org>
-Date: Wed, 16 Dec 2026 08:23:59 -0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qfAbEbPi
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 019801A1AE1;
+	Wed, 16 Dec 2026 16:25:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BF13660887;
+	Wed, 16 Dec 2026 16:25:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37F4A103C1F71;
+	Wed, 16 Dec 2026 17:24:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797438301; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=A++w6MtGNZA748hnO+nTWWCznDZ/lTmbvnwqfaL8vNc=;
+	b=qfAbEbPiOxQAOiVbwH2cR+O9a0rQoBm8PDibY4oVdlabratMoCuNe9uWYGfAmI072S4D+J
+	NzyF/WKTR0ZyWR+pJq3/7XHCp33CkrqWHSLDPvwT4hjP4siFlZlWN6NSzFijm1c26AtPYE
+	kHQQat76sozoINjXeiXRUGLtgjQleOxqzgGfr21EU7uSZ6+QWPRKEUcLHpxn5f/OkKiC3p
+	tDG9KcfhafokZfSqaywmZtFVMqz7FB2WQ4gPXuDX2Dl25ECWKdi+TJmeXrWDbON7IdyuHY
+	Y+gYlgH+FPGiq0BqINqlwivRIYEvPyytyqsnY2LWAZ7crHRMMe8R7SNsCLNjlA==
+Date: Wed, 16 Dec 2026 17:24:56 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: David Gibson <david@gibson.dropbear.id.au>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, Kieran Bingham
+ <kieran.bingham@ideasonboard.com>, Frank Li <Frank.Li@nxp.com>, David
+ Lechner <dlechner@baylibre.com>, Ayush Singh <ayush@beagleboard.org>, Geert
+ Uytterhoeven <geert@linux-m68k.org>, devicetree-compiler@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree-spec@vger.kernel.org, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
+ <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v4 02/22] tests: Add a test for fdt_root_offset()
+Message-ID: <20261216172456.4d0812a8@bootlin.com>
+In-Reply-To: <ayDWirKCgxXvlJNW@gractus.seuss>
+References: <20261126112239.636284-1-herve.codina@bootlin.com>
+	<20261126112239.636284-3-herve.codina@bootlin.com>
+	<ayDWirKCgxXvlJNW@gractus.seuss>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,25 +81,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] lib: Make LIBMULTIPATH invisible
-To: Geert Uytterhoeven <geert@kernel.org>,
- "Martin K . Petersen" <mkp@kernel.org>,
- "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
- John Garry <john.garry@linux.dev>, Hannes Reinecke <hare@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
- Geert Uytterhoeven <geert+renesas@glider.be>
-References: <1e0a30d0d022221b407e7befd6b27bfdd7735ef1.1797412016.git.geert+renesas@glider.be>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <1e0a30d0d022221b407e7befd6b27bfdd7735ef1.1797412016.git.geert+renesas@glider.be>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/16/26 1:09 AM, Geert Uytterhoeven wrote:
-> The multipath block driver library is used by SCSI multipath support.
-> It is already auto-enabled when needed, so there is no need to make
-> LIBMULTIPATH visible, unless when compile-testing.
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Hi David,
 
+On Tue, 15 Dec 2026 16:56:39 +1100
+David Gibson <david@gibson.dropbear.id.au> wrote:
+
+> On Thu, Nov 26, 2026 at 12:22:19PM +0100, Herve Codina wrote:
+> > The fdt_root_offset() function has been recently introduced.
+> > 
+> > Add a specific test for this function.  
+> 
+> One nit noted below.  This can be folded into the first patch.
+
+Ok, will be folded in the next iteration.
+
+> 
+> > 
+> > Signed-off-by: Herve Codina <herve.codina@bootlin.com>
+> > ---
+> >  tests/.gitignore     |  1 +
+> >  tests/Makefile.tests |  4 ++--
+> >  tests/meson.build    |  2 ++
+> >  tests/root_offset.c  | 45 +++++++++++++++++++++++++++++++++++++++++
+> >  tests/run_tests.sh   |  3 +++
+> >  tests/treegen.c      | 48 ++++++++++++++++++++++++++++++++++++++++++++
+> >  6 files changed, 101 insertions(+), 2 deletions(-)
+> >  create mode 100644 tests/root_offset.c
+> > 
+
+...
+
+> > +/* Tree with the root node at the offset 12 */
+> > +static struct buf make_root_offset_12(void)
+> > +{
+> > +	struct buf b = buf_init();
+> > +	size_t hdr;
+> > +	size_t p_int, p_sn_int;
+> > +
+> > +	hdr = emit_fdt_header(&b);
+> > +	emit_align(&b, 8);
+> > +
+> > +	emit_rsvmap_empty(&b, hdr);
+> > +	emit_rsvmap_empty(&b, hdr);  
+> 
+> Why two calls to emit_rsvmap_empty()?
+
+Oops, my mistake.
+
+Will be fixed in the next iteration.
+
+Best regards,
+Hervé
