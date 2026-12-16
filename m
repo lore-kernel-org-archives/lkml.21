@@ -1,57 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412653;
-	b=Z7DH/B4xIi3XLzML4xhqDUfRsTmwGIjL1srkD3PwWRNv9BD1xWsKMl3E8RIKe6rX2JuG
-	 rNPPG+xCSLtoZVwxTj2mHItSuEx8QSzTGKqdwJqPugzb1kDIvVCmHz4eH8Nz5AGiLurMd
-	 absMdAkIWqopmOjyrK6BJnVny6p+WjtQ0JjX9jgsrte9e8hUYN13rOIIoDPEmqSbYOV3+
-	 6FHBlxFPiPnubOAzh5bvuU4XYBQqyQ3KnDIgcChz4uu6DEHHMrLnOc/Reg+wcKaVEI4Ic
-	 ljcxHWk3sF0D3xaTcP4lnaRZMyRLXS5sOv2ScjdPrPr+MdtECu6DenkQXevcHr68tBg==
+	t=1797412722;
+	b=3NIiSPbKSV1zqkLBIb95U1T4YeXjM6DCer746XB+HT4pmSkDDjP5xwDy9SCTlMNjShHl
+	 8iCYu2vSeQ/P3YJL87xXA6VUvxL9v2KZwX8yRnUUe2yFPEbYPKhDA6TyYvnvprnPIoqLf
+	 7fBpiLpLxFLgeK0PMa7tVKGuaNE6AIITm86WFCBKXy+/BmiYfEjAGV26iu2CQxQLjdMVt
+	 VutKkF7zYQWs9pBoY8J6Ij8bPceDVkFiPv8KJEJFRH/R7U9AVGYXrnkmKWqK3PLofWgbb
+	 I+LrJ1lTa5Q097t3+9OjjXqknPLMJAb2ktsH7nf/qThmkm0LVnkdzU28OeH583xvx+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412653;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O3hy2n6l3mFFMGno6LRLiUjzaMUrWl4Vsnme0oTFuy0=;
-	b=FisN8nrBYrFTB1u0vq/e1KjBN4YpXo11ub56rPPBb5BYJySTtqQ7wzb2Ry4v9zPfaxcm
-	 LE+/fXu0ozTllhsmnKN2HdoxDqtl/9K0IT38jvpnx7Vum5TotYaEic/VlV01Z51vuCRk3
-	 mhM5HTnKeEp9PwKjzczOkplBIi9s5eBmdEMmJA5KA1R5MocF9c/Tbm1oE/IHeF8vHYRJ0
-	 Kf+2QN9rYdB4EpbuLxbuhn3a9lEw5Kk94m37fmGC7DN3qsywcFm046iNg6/EHH7fESqdi
-	 lAE7xZVcHh7eZKfLlHb9CRCPONYJsLiqJneR2Hul8763McFpTk8fIegcrguX2JbKKrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412722;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=mo8+rNQrvQo/l2qujX97Iv5OIjkp7Cso6EFbsg5jLII=;
+	b=W60wMNTMZ/CLLb9+jgcDSIdsGfC1648CHrnhfEZbtCM7qjULKbyRKlhSs5Up4LOdmH1Y
+	 VQyxXl2EOw7WBiGXQohR1QXgXaSW7PwDGlvVjxQWYCV5FkUUzSEg8GGBu3cuLI+XwV5Ei
+	 OXWee7/iFpjCzXci77pR3Iml8xoS2dDnaKkHX2KQ/q0tt/rO4Q3xBTWxgfFf1CPvYW2OC
+	 0N8s7OSEHZZEFEuaz2A2/postJoz4r7sVcQjggLlgNYd3pQ6SrsCgZrjnkbT9QnHcCKvL
+	 0s+Y0NNKnbfxTMXBayatYa7bat1WsgVNcSZOY2m3S69J4VkpKZdauSNMft2HgVsbPhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBvdYm9X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CFru4WEx;
+	arc=none smtp.remote-ip=160.236.53.30
+Received: from mail-m1602365330.xmail.ntesmail.com (mail-m1602365330.xmail.ntesmail.com [160.236.53.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD529606A31F;
-	Wed, 16 Dec 2026 09:17:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8C8606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:18:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8C8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBvdYm9X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88D131F00936;
-	Wed, 16 Dec 2026 09:17:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412653;
-	bh=O3hy2n6l3mFFMGno6LRLiUjzaMUrWl4Vsnme0oTFuy0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hBvdYm9Xlxl0Hv8RlXsEZihdljOo5707eWEo0z4+ZtN6ja7/MxkgOPS8Cl2YDRyKV
-	 GH8CRoKZM9YQsS9Tz/hhooQsMQgtzH7nVZMjUrrDzwYIAiTYPFG3JjghvXJYesRyga
-	 YcPfeeAmA4M5IrBp7oKKoWoZnW/qJL1qXk+XJ3NlzpaYYZNelOW+UPTzRI8ay0dBti
-	 P3+tc95whrOss7mRrzUs3kX2nt7t9lfPFcv9xCHnOc61DeEWefdoUCVoQR62ebnDyj
-	 3I9M6SAeAf6lML09lowcBjFfORWgiC7psSbosYInEJP7EF+SPDVCLj4z7j+LrtD0dG
-	 V8v1TvOdlAhLA==
-Date: Wed, 16 Dec 2026 10:17:30 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Moteen Shah <m-shah@ti.com>
-Cc: conor+dt@kernel.org, robh@kernel.org, krzk+dt@kernel.org, nm@ti.com, 
-	ssantosh@kernel.org, u-kumar1@ti.com, gehariprasath@ti.com, vigneshr@ti.com, 
-	afd@ti.com, a-limaye@ti.com, y-abhilashchandra@ti.com, johan@kernel.org, 
-	kees@kernel.org, jm@ti.com, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v5 4/4] soc: ti: Add TDA54 SCM configuration syscon
- support
-Message-ID: <20261216-olivine-grebe-of-symmetry-4c841f@quoll>
-References: <20261215135147.1094419-1-m-shah@ti.com>
- <20261215135147.1094419-5-m-shah@ti.com>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CFru4WEx
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71244feef;
+	Wed, 16 Dec 2026 17:18:28 +0800 (GMT+08:00)
+Message-ID: <76c21597-ddf8-4b0f-bd97-1d2d3d662c07@rock-chips.com>
+Date: Wed, 16 Dec 2026 17:18:27 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,24 +48,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215135147.1094419-5-m-shah@ti.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/rockchip: vop2: Check dclk rate in
+ vop2_crtc_atomic_check()
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Chaoyi Chen <kernel@airkyi.com>, Sandy Huang <hjc@rock-chips.com>,
+ =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
+ <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
+ <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com>
+ <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com>
+ <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
+ <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa27e255ee403a7kunmc220c0c5930046
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT04YVklLQ0JNS0sfShhPTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=CFru4WExhDitRmnQLhR0PKhVD4GjfCb8DW2T5E4KADnfzbdNXsdcSsARD/KQ7zw5Dpqe4FCxjs4BWGnyqPPFCrJNFc5AWGmsKY1KIRSOlqQPOtHA9HquTK5pLJjarT72Z8coQ/g+l+hUJXnJFDScwHKD9qXZbVUzlPdXFlAh8mY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=mo8+rNQrvQo/l2qujX97Iv5OIjkp7Cso6EFbsg5jLII=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, Dec 15, 2026 at 07:21:47PM +0530, Moteen Shah wrote:
-> Add the TDA54 SCM configuration driver providing access to the SCM register
-> space through regmap/syscon.
+On 12/16/2026 4:55 PM, Chaoyi Chen wrote:
+> On 12/16/2026 4:41 PM, Alexey Charkov wrote:
+>> On Wed, Dec 16, 2026 at 12:32 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
+>>>
+>>> Hi Alexey,
+>>>
+>>> On 12/16/2026 4:24 PM, Alexey Charkov wrote:
+>>>> Hi Chaoyi,
+>>>>
+>>>> On Tue, Dec 15, 2026 at 3:44 PM Chaoyi Chen <kernel@airkyi.com> wrote:
+>>>>>
+>>>>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>>>>>
+>>>>> HDMI and DP generally require an accurate pixel clock, otherwise it
+>>>>> may cause display glitches.
+>>>>>
+>>>>> Let's check it in vop2_crtc_atomic_check().
+>>>>>
+>>>>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>>>>> ---
+>>>>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 29 ++++++++++++++++++++++++++++
+>>>>>  1 file changed, 29 insertions(+)
+>>>>>
+>>>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>>>>> index 76d151b8bc52..16c0e4ae24d1 100644
+>>>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>>>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>>>>> @@ -2053,6 +2053,31 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
+>>>>>         return 0;
+>>>>>  }
+>>>>>
+>>>>> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
+>>>>> +                                       struct drm_crtc *crtc,
+>>>>> +                                       struct drm_atomic_commit *state,
+>>>>> +                                       struct drm_crtc_state *crtc_state)
+>>>>> +{
+>>>>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
+>>>>> +       unsigned long request_rate, round_rate;
+>>>>> +
+>>>>> +       if (crtc_state->active &&
+>>>>> +           drm_atomic_crtc_needs_modeset(crtc_state) &&
+>>>>> +           (vcstate->output_type == DRM_MODE_CONNECTOR_HDMIA ||
+>>>>> +            vcstate->output_type == DRM_MODE_CONNECTOR_DisplayPort)) {
+>>>>> +               request_rate = crtc_state->mode.clock;
+>>>>> +               round_rate = clk_round_rate(vp->dclk, request_rate * 1000) / 1000;
+>>>>> +               if (round_rate != request_rate) {
+>>>>
+>>>> This looks overly strict. I'm pretty sure the VESA spec allows for a
+>>>> ~0.5% tolerance around the requested rate, so this check will fail on
+>>>> perfectly workable pixel clocks for weird display modes (i.e. not 594,
+>>>> not 1188 but some obscure non-round rate - I've run into a lot of
+>>>> those when sampling a dozen of different monitors my colleagues had
+>>>> access to).
+>>>>
+>>>> Should the check be on a range around the requested rate instead? In
+>>>> my testing, up to ~0.2% deviation worked fine, but not necessarily
+>>>> 0.5%. This is important because we only use a table lookup for PLL
+>>>> rates in Linux, lacking the automatic parameter calculation that the
+>>>> vendor kernel and U-Boot use. We cannot realistically anticipate the
+>>>> parameters for every single obscure dclk rate that every display
+>>>> vendor decided to include in their EDID.
+>>>>
+>>>
+>>> Yes, the current implementation is still quite rough. The main reason
+>>> I did this is that the HDMI PLL can basically generate any frequencies
+>>> we want . I will relax the requirements in the next version.
+>>
+>> HDMI yes, but DP less so, as it relies on a system PLL for its dclk
+>> sourcing. Furthermore, our current defaults leave the dclk parents at
+>> a shared system PLL rather than a dedicated fractional PLL, which
+>> further complicates things for DP. In my local Flipper tree I'm
+>> reparenting RK3576 VP0/VP1 dclks onto VPLL. This has been working fine
+>> for some months in our testing, so I'll probably send patches for that
+>> after the merge window (though I can't vouch for other SoCs).
+>>
 > 
-> The driver handles proxy-based register access and SCM unlock/claim
-> handling, and registers TDA54 SoC information using the common K3 SoC
-> info helper exported by k3-socinfo, for which the TDA54 part number is
-> added to the SoC ID table.
+> What patch are you referring to? Do you mean adding some special
+> frequency points to the PLL table?
 > 
-> Default the option to m on ARCH_K3, so that the driver gets built for TDA54
-> boards without requiring a defconfig change.
+>> For HDMI I would expect that this check always passes anyway - doesn't it?
+>>
+> 
+> Basically yes. More generally, it depends on whether the parent clock can be
+> assigned to the HDMI PLL.
+> 
 
-Where is the DTS patch?
+And no.. If pixel clock > 600MHz，the HDMI PLL will be used by FRL,
+so in that case we have to use the CRU like VPLL.
 
-Best regards,
-Krzysztof
+-- 
+Best, 
+Chaoyi
 
