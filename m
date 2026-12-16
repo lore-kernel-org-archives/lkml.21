@@ -1,73 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447678;
-	b=pD+WxhfnjHtFbiAp7xmhoqKNh4az0DrmC9FIY3sxBcOS4JZZRSj97kOpbfGxWSSLk5dk
-	 Z9qBDgUz3Vx6ftp3AddsowOCX2WT1sYvcV+g7KoFV6KBT51xdlxy4CNnc9SoxU+W2EexO
-	 GVP4NmnZfTzyrfgk+k6kPIT04KFjC/7muDuOc0/dIvEqK1al26R5fNBlW54vc7TUniimp
-	 K1f6kZRPxy1NBGzmB1Grt2Rnb8Y0HMtqPkEya9DdRf/ulaMNsPtBV8Fu9RcZRR1TkUAKN
-	 psebQAMCG84L0jy+orxx4XfwlYxS4qpZaLmTb6NrZkpmNKAvpbxgOgEmUaIjtioZ56A==
+	t=1797447790;
+	b=rjGaAdjM63bUT3YKHKWpkkgWu/T2RL3/DZSsYiqH+SpggHG9Wvw2OICdC2U2Ec97kjti
+	 DOF3DZZivH4SuEY4bhWQtiKVwwdK+d8k1U3z1DGr70pKdIWE1W8c6yG2z9RRkzJdDGDhz
+	 l8pu21LR9jv4DRfP75z74e5zuwimXcHzOytfk+6fvwp0V8ErYOfmibOwmU7oKrhGXuD8f
+	 Se842unVH9wf0bjPG5f28hp/BJyH14HWSsZthj+24U4nNjgvTSCr6YY+fyKMfK51HJES7
+	 FQSuE+uRUGQugb72XhMu4/EdzUI5cJ27sG/AwZWhAyAtoSh20uZMFHhVSVAdbAZjtUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447678;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=bRgLK04RGfNz0P2YZsAQa0/IGiH/H588kL8HFwgo82s=;
-	b=5Y338p/PaEsw7udB2gSBoa9lnmowMZTPd66eoiJn9VbEJ650/7FlWeobfKKBr8BTz7O5
-	 ofWB0oINaG7VQyl6B7pYNECUOYuZ+7JPY81eyPAXODDh7wWyzjuH/N4oP5wP9S9eMHTU3
-	 M7Ve+ZFmRGaA/NnH6Rq8I6aq8L8EdwaxsedVbfdPdwOTWCI0I9PZmMQTVCN6N4LbIyBMu
-	 9y2tdXOFLZbQIH0qpyxQMxtEfgLHUMsYhsKQgQJVrfJrQ5PZCYcTTwjfKz/BUw1VtWFTk
-	 XVXVJ9+HI/5asYsV6kLLOGq7D5o1w7kb3V7gUmoXaGtu8mPXI/sL9jDn0MiAh5Gd4WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=hBBkALZ2lwvexZj8r78tt+JPwvQvYIIahF9IMTGPSSw=;
+	b=whXSXaaa5cEox+h5tbSm9BjIUCcfEQ7hjPDb2fkWFiNRsdBY+g+7z8DwqKfnuAfiK5a+
+	 B2dRQzEFI5ApILS0F8e8jqjDLGd66bnxeGnJtLBQN5wem23BXoBqei75XgZugiy7XhTYo
+	 rA03wgtP6hl5nK/b46cKv81gBq+3S42VVbMEXoKCi7DyX+cF39nuQqwyRxyg97W/slHvK
+	 S1sK/fYmeqtPg9PFF2Ryz6k/9kthYrvgQr2cEd4Eop7GZ49YvRD03vc7ceAfhbvhYpDtY
+	 xY1pB6UN0agu3B93OMk2eDqK4m7vLxki5InnCRu4KF81toRjcg9d1ReQOUxzgT5zALw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtbbgxqM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=iasmk2CU;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20DF606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:01:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F6E7606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F6E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtbbgxqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E57C1F00936;
-	Wed, 16 Dec 2026 19:01:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447678;
-	bh=bRgLK04RGfNz0P2YZsAQa0/IGiH/H588kL8HFwgo82s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jtbbgxqMI8uy3SK6YquHnb4tLyGqWLd1bSdTJfqL1SO0vxADB3DwjcyyW6vm+btlJ
-	 xyJylGb+q0oPyLrMnHSir6BYvV66r+zCh2eEngfxCLSU54zNA9EmJdOZJwQQcou2Nf
-	 EdeLpBcN3mq3Fd/Dwtt1pga/8R1WaZ2oXWbHZH2+JvabKnElDQDPbatUouZLL1XHEL
-	 aXNUCFVMl9YFdNQ5e1B84g7WhbJMohlaRHdITSBfMjT/XtLsDyPsWhv9rZZ3BxqY1K
-	 K8dImF7lEzv0yuJoL30g/SQcc/i1WtQpPgwO6z8KP04b4YbVJjhwnZyCwbMlHqmCov
-	 N0vUJK5P6i52g==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 8E68A780043;
-	Wed, 16 Dec 2026 14:01:17 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 14:01:17 -0500
-X-ME-Sender: <xms:_d8ia5p8L2ZASIIDSrmy0ieMm5LLzQVTc2YVn99AQrE38u3OIi564g>
-    <xme:_d8ia2c9sXEBz9DwmK0-prCKTGpmClElWACFYLwUPWbfgK7gvuvnKRxqB6zy7IClP
-    wEP_5VjoEY-uInNShRABrzfAVXTI3r281TG0LwasIq5JJbMA5HhdJE>
-X-ME-Proxy-Cause: dmFkZTGiyi0EmpGi6FGvh9RrepZEAkJloRbxoGHv+9NDjgQ+22Jc48loFLwuFo2jnPJZiZ
-    1heRua/Zf8GadBkSDrZba9UVv/2oHvO2WL6I1dtsf+0rmJ9HlEV/kpeOBgNroy6exhMz1i
-    187mcEv1370pYZ8WLtk3zNjgb5qic9zB0Qmp2/5RuDrzMfIKq3rMKemMUwG7OGucg7iLWy
-    J+tjoiPuy3pvQb1LoIjRqDN8/53fYunXmJzbL16nXW3LJ2xeB3cNKm+EclaYErwsNjlpRK
-    esYXt4why6ChdaMn7KvdrYMeXSDfqrV5DkWa2nPpZjJE4UXCaZmC7vaKroUj8GHJypC3ew
-    vBPb1u0QZBgUpt++J6GrkJ8KJ9KOh54ur+6IFugGmOx9jFTOoaHueSTxRtCawmTEnnfGN8
-    ZiozUjIDPViNLHfby3uoHAsTAVqS5ncPB/dFm7zvOSHjxO2/8zZmnep0lf25AtoOY4C5Yb
-    0vp09tlNl2JlPRIC7UZND2pDLorJMoeG0b4lsGPg3Da76Dqe1fIWQ3FbVWjMkbRLLTen/V
-    b/JAYFYgFJkunnaypC456o49T/ReeU8HaaOZ4FNBYzhRLvXl6NGFezpbgDIR7Cdv7Yx8XA
-    toXXkP7GxwfmZGQ5RDOfm3/Re19BBha8D7cKldI62TIXmAHuosDT0cF3izFQ
-X-ME-Proxy: <xmx:_d8ia4PwcKYckDqX-IayTwvRJcFmOtxJssbzHX5gYsNT8M5C3uNqSg>
-    <xmx:_d8iawhXnttxyEj9Cz-VI-nsro8dPm3koUPDUbbUpujSi5nd_a3S1w>
-    <xmx:_d8ia-jUhjaR1mihkYi6ryO_2Ebg9Y3JJWYNv_BfNGRWlaayl76fwA>
-    <xmx:_d8ia3Loj_v5wRoiUVign-gZfugC-lU1vdrgVckQ-BAzRTU1VkKWrg>
-    <xmx:_d8ia1lyzVVlL294AmvMWbevB8SmO33j6f08NwMvDehpLm_0vNWOiYOv>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 53E79F6008E; Wed, 16 Dec 2026 14:01:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=iasmk2CU
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1874643f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:03:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797447789; x=1798052589; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hBBkALZ2lwvexZj8r78tt+JPwvQvYIIahF9IMTGPSSw=;
+        b=iasmk2CUmrcxNLV7+X9Pbc0VWyGCQWPYWGnqtYhew9foy10pUcQq0JYs9ufwOwSuYy
+         i/FBsII5voS4Y1QQR+ku63dsyK+F/dbVGYUMBs+t5S35PWj4+Z1HjeV5jg16LxTDEVVb
+         mjCfJ+WMEYyDw3DkgG91VmnWNbe1ou5ek3860=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797447789; x=1798052589;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hBBkALZ2lwvexZj8r78tt+JPwvQvYIIahF9IMTGPSSw=;
+        b=ncLQjEnYInlVo0fEiZ1xgFAujlz8tls8ickO5yAstVRc0T/BTLSGcqFVbA6Tltzsir
+         sPg15JwAYSdQkAcu8nMP212cfV12N4O5+mXJ24gXXgwl9ep36PTBY9G/tAfPeIMLicDw
+         t7nlQNRgAM4HRFYCCCaa7T02ZEpmAi/YCEzc1+1OPop3cyFDHZj9NuuS5kRMpt6XY34G
+         alIvSKzh7piP6tCNeJwsx5QrWy0LiSixJddMznUedNJctLLxv6UD8vBlkIXljuSqQl93
+         E+XWC/FPw7NRTL69KO+ZBVJIMLpca3bULPp5BKSgMKfgLpw3HYrNJGjq49AyzD/1DDdw
+         z8ig==
+X-Forwarded-Encrypted: i=1; AL+hErGHcn/K2YXZCx0f/PpKbuab6k+UMBj/IU7NXz/KtUC5EhnCFszwB5MeeCApcF7Ejnvs7ADjQiWwu34atpo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEw58xYrt+mWAyZoCbrOyOeVTmniBTRRey66NNneD6VQEQ6++c2
+	ZNHlpeYq+dYFBeOHxTNUeBxR9y7NV/y0ii+A6fXkOscl2UitNVRqjG8uDrRT1ulKve8=
+X-Gm-Gg: AZFdTZfaOUlSpsgv6PhDHj778A9AHs6M9XgyPFL8PhZRq8Q1ViXoVaF9VPBBgoYoE39
+	zqkB1v4atKHYkEMBgjiYe9HbiWC5+IcGo5vEGVTl2Bw3gq8X4ZLVA5BuFAhM0slu6/Q6bg182X7
+	OdItwFp0AQf1bryyXZc59z15FdT9vCPwHf2ss3CfD+p12utoU7/jvFJAM+3enFVDwQgJnbwsZVT
+	YS6boJvXZtm+im9wkcRgn5Lf40XKi4DAWIZVGElBXhhmoZ1LMVNLjy29PDVnQceBOYAznAvVZkj
+	Y6T0kAo2qJklyF/CzxV8nN4PkK2Q23A19KZeWmDyndWy9tfGy8ZYU5QYCQHAEa+XrWWrySIjWUB
+	Sybf3k2j4ldivi+6pYo3BvOfZdWg3XKEeC3RLqhkw3KIzwXFMrmKRlXiWe0EG4W/yTfHDPBKEoj
+	hvnnKCxgEJmZ2losh73Lf0SEN/Fv9mGny7jskgB8pHrqwwbI8X7RbeWP3h1efUlLCjSYFBly2gy
+	rC2dPbYP8Vo1cdtrYyr+DsG/jX0YVgRvKdJ2OBIu7RFSPnesXt0XxLqgjn9KtQlZlWXDscaoDv4
+	RcF2TaSiDQwT2Mpw7u+SseTXgtXJ4DwUaoaxJOJllDexPkKCqHfTcH4NqHUE7wuNookK4pVcQ4P
+	uoHZdfT3EuvrdONB4Zhkp3pmODLvn78dOhkO5RMEwTYFiZqcija3qIXTBLuzW23xAK0mIAL7NH5
+	TaORH7JBcgrU/jQRdVy79f9ElZ2/UFIut1H9VMBKz4F33wKknA9l60UtCmE3hWGM7Qiav5drnUh
+	/DDQEFeI2mBsysNy6IswzA/yY4WRFc0iVH4PaE2vwqccfwWtIc=
+X-Received: by 2002:a05:6000:184a:b0:4eb:b895:f01c with SMTP id ffacd0b85a97d-4ebb895f0f5mr916841f8f.53.1797447788384;
+        Wed, 16 Dec 2026 11:03:08 -0800 (PST)
+Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm7714856f8f.53.2026.12.16.11.03.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 11:03:07 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:03:06 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Samiullah Khawaja <skhawaja@google.com>
+Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Pratyush Yadav <pratyush@kernel.org>, David Matlack <dmatlack@google.com>,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] liveupdate: Serialize the number of files using an FLB
+In-Reply-To: <20261216010411.1220204-1-skhawaja@google.com>
+References: <20261216010411.1220204-1-skhawaja@google.com>
+Message-ID: <ayLgasbsQEZZdj1P@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,45 +98,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A2SaBTqpr617
-Date: Wed, 16 Dec 2026 14:00:57 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: syzbot <syzbot+5fd970d204dd5e944326@syzkaller.appspotmail.com>
-Cc: amir73il@gmail.com, asmadeus@codewreck.org, dennylin0707@gmail.com,
- ericvh@kernel.org, linux-kernel@vger.kernel.org,
- linux-unionfs@vger.kernel.org, lucho@ionkov.net, miklos@szeredi.hu,
- syzkaller-bugs@googlegroups.com, v9fs@lists.linux.dev
-Message-Id: <1797428446.1.2.0@kernel.org>
-In-Reply-To: <6b228efb.4d0c2b3a.33b95a.0006.GAE@google.com>
-References: <6b228efb.4d0c2b3a.33b95a.0006.GAE@google.com>
-Subject: Re: [syzbot] [v9fs?] [overlayfs?] WARNING in ovl_create_real (5)
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Wed, Dec 16, 2026, at 8:15 AM, syzbot wrote:
-> The issue was bisected by AI to:
->
-> commit e803c82dcdd15e87b48fca1ea8d2cfe6a7ed83d4
-> Author: Chris Mason <mason@kernel.org>
-> Date:   Fri Oct 16 21:17:21 2026 +0000
->
->     ovl: fix whiteout creation in casefolded directories
+Hi Samiullah,
 
-My commit is why unlink hits this warning now, but it looks like the bug
-is in 9p.  With my commit reverted, a plain ln on the overlay hits the
-same warning.
+Thanks, I've reproduced .finish() going AWOL in the next kernel when
+holding liveupdate_flb_get_outgoing() across kexec, and have verified that
+this patch fixes it.
 
-Removing a lower file was already broken with a 9p2000.u upper.  Without
-my commit, rm returns 0 and leaves the file there.  With it, rm fails
-with EXDEV, because 9p2000.u can't rename across directories.
+But that said isn't it basically the same in intent as this patch from
+Pasha [0]?
 
-[ ... ]
+Chris
 
-> AI patch candidate, your feedback is welcome:
-> 9p: instantiate target dentry in v9fs_vfs_link()
-> https://lore.kernel.org/all/51afa3ac-24c3-43a0-9ed4-1993635fe9c6@mail.kernel.org/T/
-
-The bots tested this one, and it gets rid of the warning for both ln
-and rm.
-
--chris
+[0]: https://lore.kernel.org/all/20261118212845.2855249-5-pasha.tatashin@soleen.com/
