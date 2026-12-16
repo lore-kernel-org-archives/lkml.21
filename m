@@ -1,113 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797462963;
-	b=pnKQnsQHuv6DgUVS2dn2T3Cy2KVGazbfGiSMBDtQWDBFir68hZbrevMwoMHJ71pJ4snw
-	 +RLkZzPrCfcyhvMIzwFPOuJtDj+K/nEIRjUk8/g8hP4MfsiugEIVF/tmslf+8EipIFqIW
-	 FLD14TFI40eTE4HZSrRB2VB8lmUeqjkUzD/fvLzopUm+TLKLSR5Amm+vKj83s8xlcmEgQ
-	 xxaW2iKWyfEGfyznamaOQc+frWtpUCRxDoIqZzOGZOpjCmIrlEXsgAWX0wPGUMBhEDdGV
-	 v9q/WrQl+mauIJTES1PFVXBpF49Aae0V1lYj/Uz7UDHq6zIYiM+aiSXEd1kpvf2RN6w==
+	t=1797462965;
+	b=K+QPcVxjB2iYOOd/vDy2UCDncpYBB40972RjAdAnqQXESRiW+vpdFwifKSETau8RDs0E
+	 DyfomtcefKIazDauHaxMJRRNPj+TR1qtMzjBDq/puf/il/PmdrPS5m8tLezVxRUUKqtt1
+	 iJxvOo+29yraOum3AwxfJ16EA1femu/UDLrMDxIp1wtpGeeVSw5PLsGMxlr1bp9cHWl2E
+	 KLNOmj2+f7A+epHI4xn3PWCTzbkNdMbuV1eFB2pD37wv+V+eGTSb81O4EpSKyU+Ji82qA
+	 WiByx+gWebcpyTjWuBkijGLRzUnWxFOv5sEIi+1gmhNH1uXDyFGEbrd0zgn0LU6UVpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462965;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=QbouOWR+8JTtVRR0nfCvxAZZwDE1Wo/4ThcLUOOrazo=;
-	b=BsFwF5l5yrG4kvtEhZ7D+7plcGrGTqhtvRbB/bMfNv4lnG8SL9q1Dx69PzCGDjxvfsxM
-	 0PLmbfhik+zGSFnmW3jcQUEorI0khVp7zxkX3VzSwKNz9iTlkY06eJurcr3nzREb+2Gp4
-	 lwgjHZ8qVpvSg02/wQbwVj6R56Vxu277o5JmLADcbzZZK7ZR45xY2MsCIqC62H+X2l7db
-	 8LqK9VyJhTnCl82QA1x1Kv6gTxyNZ6i/fzQX7R6Vy4nfA3JVPRyqu9MmgZKXkmtDYwNIF
-	 56b9ZvV32G3yMrdSoxVrQTVIRyek8qU1NtlN7eQx+1P01dNu50N48vg75aP/pJil+3w==
+	bh=oyvaF589hy0YhnqKA9dpa9/21zdae4d7xiAjVKawmFo=;
+	b=3ozmcsvqkUGAZIC1v1nQlEHvtv/4A6FoZdH6LQYBT/pxlbWNtWFVVLTJd+9b7oztRJjy
+	 jTwIEutNKH4RhVV3G6WzX6tgUD70H/lZEMu3A3F6MD1i5b0isQf+/0Tt9zbpjvjpmWuOS
+	 4S2ro5SXbv4O/cYb3qwsQNTENHPpbm2p9b8ERGjsbjkwFax9AmwXywodq4P1iySuAT7Tf
+	 VTuEbMZp3bwFkST/4owkLClP5+K6bXp0Z2CWHyHlckYWL/S7tJM8A/SUaMyknz71sTqn8
+	 qahgSbAgIVLmR0NhQJ0etCbITZjkx+tITU7wIdE2iMqs/0JIXf/+NMXzfEqLPNDtg4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Zfpf5A1r;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MKDMrxLP;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DxzEyC4V;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gvMvbfBw;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221C3606A6A0
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221C3606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4EDC606A6AC
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4EDC606A6AC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Zfpf5A1r;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MKDMrxLP
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK6Z8T854769
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:16:02 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DxzEyC4V;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gvMvbfBw
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK6dPM1242345
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:16:04 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	QbouOWR+8JTtVRR0nfCvxAZZwDE1Wo/4ThcLUOOrazo=; b=Zfpf5A1rcqllREQW
-	9RfCgXz0mkNoilJ1sL1nktWYrU6+OtRIfxxkx6Ies9dMU5Q9Ea5woMIdVC9rcb0P
-	KM502DjTKLs/XH5KuLGf82Tr7gbK3ieUqcPjaLT+MyS0pozohbDzogYN3Xong+lz
-	0nBUkx1d2xx8cEcHsaY9Ao8G/HLeecD9I4D7dPseXkGS9CQr3yDM9czfMpnkPGxb
-	4MyPx5CtZvflKgaK/yc+THs6wdm1N47W1cAWlZHKLavvZ+YHRS8J6B203yH5Un39
-	E2TLyz/jeKsruSlUiiqR0tx/fz2ypes8WbzMzUFmZ2AxXPZFRsBRQt2Cn+mGXKub
-	tWfMEQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxqxhe7s-1
+	oyvaF589hy0YhnqKA9dpa9/21zdae4d7xiAjVKawmFo=; b=DxzEyC4VzyTEbnxp
+	F0oUdwWMMBfwH2ssgsaiYsMHmCrm9JDgJ6W0AcdQ42yDApE7AGQDTeIcSOo/jvAq
+	HZnBGvgahGkDaNbZqPnYZS0lUpJ5bAwvT98rCelVD4JWDRKOoQYOCDEI82942RN8
+	N1CUrU9VOlvLAiLJ1izxknd8eWyWmW2KiFFNKNyG5Os+H57KrOom7L9UyxtFvfN7
+	+VG3SUjKJas8B75BJbaWR2zD/idt+C8wFS9+BXWOfL9zBnldcKPHN9Z9Q1IbanSu
+	62z4R+SbwBDl1tZwGP8dhq+XkOg2IZfMo9Hu/LB3O3nxegfTt0n97nF3zMYlVrKl
+	CoF1pw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsty4m-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:16:02 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94a37bdbae0so42370885a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:16:02 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:16:04 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f3969a2a7so29867685a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:16:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797462961; x=1798067761; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797462963; x=1798067763; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QbouOWR+8JTtVRR0nfCvxAZZwDE1Wo/4ThcLUOOrazo=;
-        b=MKDMrxLPZ9gR8DsO1wPpEzumNaruuuJXd4/F37rfE/4G4xmexx84sF4HKgo114zZdo
-         ZRaQHklbW+o8ciqRiHtlG8Zk4Naxmt3MeG5l5kmjgxXm+7EQUXQxbBQ+5BplNFL7ZysY
-         4mjtjRsI9CCwCvVa5MufQ02VaV46T5x5WIM0KPXw1La3pIVZvBS8QB9/BkbgIaCpwpI7
-         0t8fRdpmj4IaD40LzQpmlq+aDcBMvD7cn+gtZ1lBrzN2KdqIW3NM2m4lCnQtqb0LTCzS
-         DSRs9sHadFk5PgdsfyE0CglOj8m7oH1XgaSonte6AvXVqFWow7uOghOMvEadlV9uUAte
-         YVtw==
+        bh=oyvaF589hy0YhnqKA9dpa9/21zdae4d7xiAjVKawmFo=;
+        b=gvMvbfBwko6VcrDK5QcixtCUxmAGL07YQLHalrfktDeHE0DATJLujGLVp0THD2QEBD
+         7qQZo3GwFd3RDARs3QiIbh9/Z0JXhyx+BJpmnInnYIj4hnrp0E1zsAq1Ytb5YMx2sSx1
+         6phffYBXQSPB8nLWxTLOwm3AsgLQW7ff/o2+rznY/+xilgyNQwVo/Ron+VS+2FoEuH+T
+         REgOysVEn/6rKRwG5D/zveLK+5FKJrCvwpk5RIU3xBtXe6WvXQrbsomJ1vqEaAt7a2Ug
+         Yyhe1rYq+mLzGXMDXqjvF0KCs489msMMyp/Ctm4dNdaIwZJsUG+/UfdoVs5/SK+y+GiD
+         SArQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797462961; x=1798067761;
+        d=1e100.net; s=20260707; t=1797462963; x=1798067763;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QbouOWR+8JTtVRR0nfCvxAZZwDE1Wo/4ThcLUOOrazo=;
-        b=k1nNzirgkRRzzDsb07/dwzmJpDQPsbwYxBDrkiL15Y5UqqZrszR39B7RtDmDp5cauP
-         WVe6W920ZPcU1vZgAENA3iTfT77RGAMBtv30fpS9sZcMZrkqqtDpBScEGEzKGP4q+wYK
-         0kTj5CHFqR+X5Wa5AcjGSmEyrAZQKgVdqVcZdmW4SrCQUyF2q4MkGfz9f0PLJQi4mIUV
-         rbnJYThXijeWs3gG9MxNccsRCOo3RvcxqNrB6TugY5CfBqAU8eRVYXzV5D6VStBMHJK5
-         y/ywTV7tNnkkApzwcSPOr3uKPNqcQwF1nlBHaDkEbyh+F43zb0fwYYusaVtpu4Ns8K5c
-         aDUQ==
-X-Forwarded-Encrypted: i=1; AL+hErFI8dmw076L9K8Cr9L0gZ+qyV7xx0EvpA/PXuGclTTpDGA//Ng2NNtG8A31bM8C81TYiuNbCk24A9y3mdo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqiaoAsVz5w9WL2jDE3wPDYh8T130nntfpRgKgZhVJ1O6CZR+V
-	6fr8s4g9ym4ARPf16hND7tjc3i6orDFuYnxmAv+1gk4l0B9+OjD/WVZozsBsJQXaAwOAzt0/o6C
-	DJxD6NUkKZsoopYTjnh6N6GkY13H/ocLxVtylwhcLkdpezb4bTRnrpROohvku9THyv1LFkbFUq1
-	A=
-X-Gm-Gg: AZFdTZduG0L5os8HbcxZj3GyduigQz5tNp3SdcvUFLW6ukkI0qb7WvRwBaOoNOATrom
-	LV9Kmec3n+GJ12I8XXu0nc+aUERfy+GisCFKmx5E03ZqvzS5ah6G3id/DiaiSrVzvTX3WEPrBne
-	rfvpm7c6QoyYzB2aKG1xMbdTGfiLjylaxx4kwB4qNedvKwFO3dniMmAJUc+EDaQVa5nXda+sBIP
-	jqemi1i05Wdk7L0ubL1+zi4mSwG1jaM0VDHfZy+j39KeyN+nQOp1BtiZteEuJTtkcxpicjwpt1Q
-	ZXuqvsCmk9yp3fbNI01OEKFh8sOYGHdaKmB/bZbUbIGR/SgEgQoLGjmY72/+pT8rC2PFjlVcSpu
-	yUbOaEKf2VlEc2kPpmUV7SUlneVHRnExOmybb8fepYOQufZ05NsdPL2jur/1ug4DWBkmI6O4+b4
-	HKI6t/FsdpoMbMMun4QTpfFeGdax2X8LPqiSLqCdQkY7qmLQAYgB1lhf2zTVT/lp9kpT5AbMq5
-X-Received: by 2002:a05:620a:4001:b0:949:5e61:97f with SMTP id af79cd13be357-94edce1b263mr78113485a.69.1797462960962;
-        Wed, 16 Dec 2026 15:16:00 -0800 (PST)
-X-Received: by 2002:a05:620a:4001:b0:949:5e61:97f with SMTP id af79cd13be357-94edce1b263mr78105785a.69.1797462960414;
-        Wed, 16 Dec 2026 15:16:00 -0800 (PST)
+        bh=oyvaF589hy0YhnqKA9dpa9/21zdae4d7xiAjVKawmFo=;
+        b=N0fv+rWc4ycMVFFn0Bh5PLyruPho5tdl/QADsGxcM03eSxFc8o2nSiQp8XT3FI9o13
+         lMSCMm0NiG5mMYjNBIHFQ9v1PvOoo+08GfPjOObU+kEU5AR8t54Ge+jKQU1ngoZF5Xrb
+         HEM6fMyGcLaFidzHtzuWsier4io0HV8QU4UuImgZ89fCSHjuT86qx66tw7bLJmiURYHa
+         99bpmYaL1E2h/QKSS/gQ1yBK3VPeLH+Kn5PqfHByDdg8wh8LCpv+kh044jY6Mkeav03K
+         pOQOyrKT0tAelJBegRKjsVkNc8C7cp7nHWZA9vWdh77n5blz0j7fRSzfd2H3vICu1ABi
+         kopw==
+X-Forwarded-Encrypted: i=1; AL+hErFbSoNHyn88I/uzj42FJ8mIqdFpGm0YHUdBtdJHNnItoNvS45AXC7nqR8KP7XlnrU6+uJzzBTIMrf/Er/g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4/USgEoEE1jOcnuBbw9dfH1yI2G43rAnMB4SjMTmGxpfKTjd4
+	uFFCGHFEF+O39nBarNLfjGzKqNEnf1PjJ7BSpM3feSZkq/ACC70yR+MKD4WCCPkHHcod6fIjJZF
+	xr3lASj2g4ej3+8TZVQQVhFLQyvBy3nZxawYIdDpO2/W/o2CjNrgmks67bmFmhEAPY35Ofp11I6
+	Y=
+X-Gm-Gg: AZFdTZcXIaftdRS14EF4QjI5XKuysmH/FCkNrJoLtr+kvYKgE7+wNiSWGDy39gRUBx/
+	OwUezGsTjai6DwLLKpiqhosP3VBIbC1hWlaX3w/xXYstxVhLWMvArtZn3dUHOk5dvcwWWXMX/IX
+	C0UplhRxNYfZbuJiSZBCR9w54uFSiAain33JGZfyJgrQiUTuUzRAgy1EW0XXZKsryvbq//ffrbx
+	0XimzZEj1xVhuVi3hAhMbA9vHFbz/OVHYf1DgRwYE6082fx7HvuhrN5pneo/iuH3m8ixcWpAuEs
+	D5RyoPFi1jdfMqb0vdWNdf63cqUZpqlw90FGDhZepImh9oMv2nQRB9AF0lasbqklELTbD2U/SVz
+	qFF/MTbP2ZoKc6R7Q/UnF4NNlu6IWFHh2njodZcE9BOQ7RYjlUXLPAptUEiW25DHj42wCbPQqIO
+	LmfVol59VmS93+BRz0OMqvEd9pz0Cabn90jyXV+LJiq4DRF3zUZ7ZQgi3iAbgD7zsbYdXhmsTs
+X-Received: by 2002:a05:620a:a88c:10b0:93e:592d:f5a2 with SMTP id af79cd13be357-94ed761b258mr62043585a.11.1797462962662;
+        Wed, 16 Dec 2026 15:16:02 -0800 (PST)
+X-Received: by 2002:a05:620a:a88c:10b0:93e:592d:f5a2 with SMTP id af79cd13be357-94ed761b258mr62037285a.11.1797462962020;
+        Wed, 16 Dec 2026 15:16:02 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043b238sm1439337e87.70.2026.12.16.15.15.58
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043b238sm1439337e87.70.2026.12.16.15.16.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 15:15:58 -0800 (PST)
+        Wed, 16 Dec 2026 15:16:00 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 01:14:57 +0200
-Subject: [PATCH 26/27] media: iris: decode streams down to 96x96 on AR50LT
+Date: Thu, 17 Dec 2026 01:14:58 +0200
+Subject: [PATCH 27/27] media: iris: report VP9 visible-size changes on
+ AR50LT firmware
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +120,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-iris-gen1-fixes-v1-26-8ee658176c5f@oss.qualcomm.com>
+Message-Id: <20261217-iris-gen1-fixes-v1-27-8ee658176c5f@oss.qualcomm.com>
 References: <20261217-iris-gen1-fixes-v1-0-8ee658176c5f@oss.qualcomm.com>
 In-Reply-To: <20261217-iris-gen1-fixes-v1-0-8ee658176c5f@oss.qualcomm.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
@@ -135,157 +136,592 @@ To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5329;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=19638;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=K5gRQnosUufesZZszXtk3XYFKDPzyIZmtsXl7Iz3dmY=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIxt1GZheMzT2UCoabxXnvcAUxVBfObXd/gPUo
- fUvZK0w6HOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayMbdQAKCRCLPIo+Aiko
- 1ZWuB/wOgjyKarhaVQXvRnAxGeVs68NsxH2k6ZJVNvBw7N8HJ/oqUy6lASLc09uU9uaUawbGuZV
- OVPn5q0ffNsNxzqWQ6mfghypBhdewwC3HyLQ2WjsLVAY6D6LGAOQU5EqTgUMBYVPJksgNiMsvHz
- KGsAwB1fZGD+PHNOdiJWPS0ATHDtOPr8RnSi0zSy7h+sfU6ZGaahAMLE5zkflLXYOl0nH62XXw2
- btKrlBJRIYnBLlRupqHnOk22mAEBm0HuOt8so3CbodViXqQZfoLDAvP4mozXiozIOj4NtLlde3C
- YQJiYBgqGiRHoBNpvI7kLznooMDaBROyBksBIoHcPM1duiOO
+ bh=7Xv54wzUVU/ymXvyQb7gaB6PmoSOmq76NJo3LrijE4o=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIxt2DzX4Uk4Cj3S4kk+2Sgc5+Cl1e3q7/abib
+ r3WaJSKA3uJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayMbdgAKCRCLPIo+Aiko
+ 1eyFB/48SOA2GyHIXMPfyyoMZkTSe9Q6XCavAQ+Etc8/s4Xp7BzIHVKtentduIsYKYMaEHby8li
+ fb88dgVNHqM1+wRvir+EMDc5u7+hkv3nPsBEXDA88M0j7wAyi3ARM/sFegxMJsfnyfPxtJ0ADBf
+ ju5Oa2dXENhPLLkF29rC7iXQ9cbjUtKT6HWN5xqtYDiJxdqf8OkiOfUUsrZF+daXMmL5Yi9LM9z
+ SVxdVahtr4Mj8jFCombnq3b3grTluRfYO5oiyzuWk/AfweWf3rX52A/uJPFMRWAAt4i7+dcu6En
+ eZ9N9MEDO1ghWKowzBT4Lb7lHg1sZd+7N6YxqMQ6dBT6xxRe
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: RGBgjk216DkJPvwkeoGpGoSqa_C58P6L
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX9QOJGlQD9y7K
- c1jQbRuovYcxQiWCPJpmOHmbycybcy3XB7T2yEyjwChplnv/NJJ27KV2iKp/8Cd7qjUMTazHHvH
- WMkWjQWRhzzCGYqWJ25U2ctITKqvTc0=
-X-Authority-Analysis: v=2.4 cv=dIszC+Zb c=1 sm=1 tr=0 ts=6b231bb2 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b231bb4 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=XtCv2XaKaBfMw8MkulwA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX+TR6bAjNiSH4
- NfmgxpT6qtfhwCRJzZLhnksNhszdiEsEtE2c7yhF6Yz/I9+K83J5YgYmSvnlZ9nFUdRcU90ibRF
- kjulyT6Od/ZjlRS4mbc1230vMIaIvUuoyRXzmksKCqoQCCQnNFpvp6A6BCHdexuCuIygW3mXW8g
- aNpsodnSPVFGFxu/vf7ymFK0jj7nErocQXOIHiNmDEVfpnKM8fHFvO2giNvTtIUsj4r0M9nw7Ol
- TMc0Do65ZAwmfHllPov5yMBleMD2IK7D7pnnrsusX6CwkTI3y4JJf5UJTTkNjwC6U51qqo/gBmH
- 3beTHrvvr6wznz95EfTGIJ7CVu0dksZ7T/nO10P1DOt6vMC1UCVLnI+Rz0QQ8UMd+trN/IoKbhw
- 3NeOXvweBPi8pdlUHTInpg/L6jwPh/wEDZ2PqNZLBS/gIyGKii7DwRquG9uSrs0j2Qlfz6nE+yJ
- X/Sy+MAiYY98bcp6+KA==
-X-Proofpoint-ORIG-GUID: RGBgjk216DkJPvwkeoGpGoSqa_C58P6L
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=T7Ju2IpopX1xBRQFf68A:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: 0cStkxGajGB4m5ct97ZeHYM10keJp3C_
+X-Proofpoint-ORIG-GUID: 0cStkxGajGB4m5ct97ZeHYM10keJp3C_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX68pYHKTFBPN8
+ kByxMNw3rAu77Ta3ZSITWe6nCicIF7VYShfmsxl/szPV3W3+ip4om92isJdEmbo4cn+BVgrHT1s
+ QdZ+aWVicJOMAogMid8PDhrOXOKqhiZ2BGavhPz5dgU3WgANWjPdvPsvuuyMqhF/T9FnrO0kxuM
+ OoVv/PVhcTp3Miq/xPlXDWr9MrVqc/ylamC3POrpqyPnjhkhxuXiYCJEWRltQAIQzs4FVV8p1mm
+ 5o7wo7TCAqXIVcUQ4aO+ihl/ulqxVVW54EHjKrenlZXrjzz83dvM8JHIDuymKieg8KXffSP79xh
+ eJtE8nJfRBV69t+yiE6I3pajq6rJGk1KgrkCi6KfXkJoP2wuxjIGWMgicHeV9Nq9YmMAp4+AgGj
+ 27+L+opXkFPAt7OJHr5xxfsghFCoiEmjYiZyyIp9EfAGGHRR15gtPlX3mXWoCgwNZ1W5KZDG7hg
+ lYF7jBg82b6nMkg83+w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX1R9bmibt4z5c
+ yZAPDVbNKYfqCaoDcmzlVFLaP0Y/vIdZI+UfaN/oIrz9b/7n/D6P61lSytkA52EJEUGZ3/nj3L4
+ bp/w9XNA/nHQmY4pGtCQbxOkUIdQ/4M=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 phishscore=0 adultscore=0
+ impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160092
 
-iris refuses to decode anything smaller than 128x128 on AR50LT, but the
-decoder handles smaller streams: the vendor driver allows 96x96 for
-decoding on this SoC, and H.264, HEVC and VP9 streams down to 96x96
-decode correctly with both the Gen1 and the Gen2 firmware.
+The AR50LT firmware doesn't send a sequence change event for a VP9
+inter-frame resize that fits the current buffers. It returns the smaller
+frames with the new size only in the fill-buffer done message, so clients
+keep showing them with the old visible area. Streams also start that way:
+the firmware reports a 320x184 sequence for a 320x180 stream.
 
-The encoder can't follow, as the Gen1 firmware fails to encode anything
-narrower than 128 pixels. Add an optional decoder-only minimum frame
-size and use it for AR50LT.
+The change can't be pushed through the firmware, as flushing it while it
+keeps decoding crashes or wedges it. The frame layout doesn't change
+though, only the visible area does, so handle it in the driver: update
+the crop, send the source change event and go through the stateful
+decoder sequence without the firmware, holding the new frames back until
+the client restarts decoding. Frames held when the client stops the
+capture queue are copied out and handed back after the restart, instead
+of flushing the firmware.
 
+FFmpeg sends V4L2_DEC_CMD_START before it dequeues the LAST buffer and
+then stops on the EPIPE that LAST gets after START. Turn a LAST buffer
+that is still waiting to be dequeued into an empty error buffer instead.
+
+Fixes: e53f8feb2e40 ("media: iris: implement support for the Agatti platform")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/iris/iris_platform_common.h     |  2 ++
- drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c |  2 ++
- drivers/media/platform/qcom/iris/iris_utils.c               | 13 +++++++++++++
- drivers/media/platform/qcom/iris/iris_utils.h               |  1 +
- drivers/media/platform/qcom/iris/iris_vb2.c                 |  3 +--
- drivers/media/platform/qcom/iris/iris_vidc.c                |  3 +--
- 6 files changed, 20 insertions(+), 4 deletions(-)
+ .../platform/qcom/iris/iris_hfi_gen1_command.c     |  37 ++++
+ .../platform/qcom/iris/iris_hfi_gen1_response.c    |  47 ++++
+ drivers/media/platform/qcom/iris/iris_instance.h   |  22 ++
+ drivers/media/platform/qcom/iris/iris_vb2.c        |   2 +
+ drivers/media/platform/qcom/iris/iris_vdec.c       | 246 ++++++++++++++++++++-
+ drivers/media/platform/qcom/iris/iris_vdec.h       |   7 +
+ drivers/media/platform/qcom/iris/iris_vidc.c       |   1 +
+ 7 files changed, 361 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-index cddab9a9c375..f8d25dac7fb7 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_common.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
-@@ -117,6 +117,8 @@ struct platform_inst_caps {
- 	u32 max_frame_width;
- 	u32 min_frame_height;
- 	u32 max_frame_height;
-+	u32 min_dec_frame_width;
-+	u32 min_dec_frame_height;
- 	u32 max_mbpf;
- 	u32 mb_cycles_vsp;
- 	u32 mb_cycles_vpp;
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
-index 43460b82ae77..7498c4049f68 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
-+++ b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
-@@ -75,6 +75,8 @@ static struct platform_inst_caps platform_inst_cap_ar50lt = {
- 	.max_frame_width = 1920,
- 	.min_frame_height = 128,
- 	.max_frame_height = 1920,
-+	.min_dec_frame_width = 96,
-+	.min_dec_frame_height = 96,
- 	.max_mbpf = (1920 * 1088) / 256,
- 	.mb_cycles_vpp = 440,
- 	.mb_cycles_fw = 733003,
-diff --git a/drivers/media/platform/qcom/iris/iris_utils.c b/drivers/media/platform/qcom/iris/iris_utils.c
-index 595e934a2078..2437e08dbfcd 100644
---- a/drivers/media/platform/qcom/iris/iris_utils.c
-+++ b/drivers/media/platform/qcom/iris/iris_utils.c
-@@ -32,6 +32,19 @@ int iris_get_mbpf(struct iris_inst *inst)
- 	return NUM_MBS_PER_FRAME(height, width);
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+index a84c16fcdb6b..955ac1ca6019 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+@@ -3,9 +3,13 @@
+  * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+  */
+ 
++#include <media/v4l2-mem2mem.h>
++
++#include "iris_buffer.h"
+ #include "iris_hfi_gen1.h"
+ #include "iris_hfi_gen1_defines.h"
+ #include "iris_instance.h"
++#include "iris_vdec.h"
+ #include "iris_vpu_buffer.h"
+ 
+ static u32 iris_hfi_gen1_buf_type_from_driver(enum iris_buffer_type buffer_type)
+@@ -190,6 +194,7 @@ static int iris_hfi_gen1_session_stop(struct iris_inst *inst, u32 plane)
+ {
+ 	struct hfi_session_flush_pkt flush_pkt;
+ 	struct hfi_session_pkt pkt;
++	bool crop_cancel = false;
+ 	u32 flush_type = 0;
+ 	int ret = 0;
+ 
+@@ -200,6 +205,31 @@ static int iris_hfi_gen1_session_stop(struct iris_inst *inst, u32 plane)
+ 			else if (V4L2_TYPE_IS_CAPTURE(plane))
+ 				flush_type = HFI_FLUSH_OUTPUT;
+ 
++			if (V4L2_TYPE_IS_CAPTURE(plane) && inst->drc_crop_only) {
++				struct v4l2_m2m_buffer *mb;
++				u32 fw_owned = 0;
++
++				v4l2_m2m_for_each_dst_buf(inst->m2m_ctx, mb)
++					if (to_iris_buffer(&mb->vb)->attr & BUF_ATTR_QUEUED)
++						fw_owned++;
++
++				inst->crop_last = NULL;
++				inst->drc_crop_only = false;
++				if (!fw_owned) {
++					iris_vdec_save_pending(inst);
++					inst->drc_crop_stopped = true;
++					return 0;
++				}
++			}
++
++			crop_cancel = inst->drc_crop_only;
++			iris_vdec_free_pending(inst);
++			inst->crop_last = NULL;
++			inst->drc_crop_only = false;
++			inst->drc_crop_stopped = false;
++			inst->frame_width = 0;
++			inst->frame_height = 0;
++
+ 			reinit_completion(&inst->flush_completion);
+ 
+ 			flush_pkt.shdr.hdr.size = sizeof(struct hfi_session_flush_pkt);
+@@ -212,6 +242,13 @@ static int iris_hfi_gen1_session_stop(struct iris_inst *inst, u32 plane)
+ 				inst->flush_responses_pending++;
+ 				ret = iris_wait_for_session_response(inst, true);
+ 			}
++
++			if (crop_cancel) {
++				iris_inst_change_sub_state(inst, IRIS_INST_SUB_DRC |
++							   IRIS_INST_SUB_DRC_LAST, 0);
++				if (V4L2_TYPE_IS_OUTPUT(plane))
++					iris_queue_deferred_buffers(inst, BUF_OUTPUT);
++			}
+ 		} else if (inst->sub_state & IRIS_INST_SUB_LOAD_RESOURCES) {
+ 			reinit_completion(&inst->flush_completion);
+ 
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+index 256bf720cf06..bdf2cc700c68 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+@@ -183,6 +183,9 @@ static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
+ 
+ 	inst->first_ipsc_received = true;
+ 
++	if (inst->drc_crop_only || inst->drc_crop_stopped || inst->nr_pending)
++		iris_vdec_cancel_crop(inst);
++
+ 	ret = iris_inst_sub_state_change_drc(inst);
+ 	if (ret)
+ 		return;
+@@ -207,6 +210,9 @@ static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
+ 
+ 	iris_hfi_gen1_read_changed_params(inst, pkt);
+ 
++	inst->frame_width = inst->fmt_src->fmt.pix_mp.width;
++	inst->frame_height = inst->fmt_src->fmt.pix_mp.height;
++
+ 	if (inst->state != IRIS_INST_ERROR && !(inst->sub_state & IRIS_INST_SUB_FIRST_IPSC)) {
+ 		reinit_completion(&inst->flush_completion);
+ 
+@@ -399,6 +405,36 @@ static void iris_hfi_gen1_session_etb_done(struct iris_inst *inst, void *packet)
+ 	dev_err(inst->core->dev, "error in etb done\n");
  }
  
-+void iris_get_min_frame_size(struct iris_inst *inst, u32 *width, u32 *height)
++/*
++ * The firmware doesn't report a VP9 inter-frame resize that fits in the
++ * current buffers, and it can't be flushed while it keeps decoding.  The new
++ * frames are laid out like the old ones, so only the visible area changes.
++ */
++static bool iris_hfi_gen1_crop_changed(struct iris_inst *inst, u32 width, u32 height)
 +{
-+	const struct platform_inst_caps *caps = inst->core->iris_platform_data->inst_caps;
++	if (inst->codec != V4L2_PIX_FMT_VP9 || !width || !height ||
++	    inst->state != IRIS_INST_STREAMING ||
++	    inst->sub_state & (IRIS_INST_SUB_DRC | IRIS_INST_SUB_DRAIN))
++		return false;
 +
-+	*width = caps->min_frame_width;
-+	*height = caps->min_frame_height;
-+
-+	if (inst->domain == DECODER && caps->min_dec_frame_width) {
-+		*width = caps->min_dec_frame_width;
-+		*height = caps->min_dec_frame_height;
++	if (!inst->frame_width) {
++		inst->frame_width = width;
++		inst->frame_height = height;
++		return false;
 +	}
++
++	if ((width == inst->frame_width && height == inst->frame_height) ||
++	    !iris_vdec_crop_fits(inst, width, height))
++		return false;
++
++	if (iris_inst_change_sub_state(inst, 0, IRIS_INST_SUB_DRC | IRIS_INST_SUB_DRC_LAST))
++		return false;
++
++	iris_vdec_crop_start(inst, width, height);
++
++	return true;
 +}
 +
- bool iris_split_mode_enabled(struct iris_inst *inst)
+ static void iris_hfi_gen1_session_ftb_done(struct iris_inst *inst, void *packet)
  {
- 	return inst->fmt_dst->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_NV12 ||
-diff --git a/drivers/media/platform/qcom/iris/iris_utils.h b/drivers/media/platform/qcom/iris/iris_utils.h
-index be23acc0e848..b6e61e7c9758 100644
---- a/drivers/media/platform/qcom/iris/iris_utils.h
-+++ b/drivers/media/platform/qcom/iris/iris_utils.h
-@@ -44,6 +44,7 @@ static inline enum iris_buffer_type iris_v4l2_type_to_driver(u32 type)
- bool iris_res_is_less_than(u32 width, u32 height,
- 			   u32 ref_width, u32 ref_height);
- int iris_get_mbpf(struct iris_inst *inst);
-+void iris_get_min_frame_size(struct iris_inst *inst, u32 *width, u32 *height);
- bool iris_split_mode_enabled(struct iris_inst *inst);
- bool iris_fmt_is_8bit(u32 pixelformat);
- bool iris_fmt_is_10bit(u32 pixelformat);
+ 	struct hfi_msg_session_fbd_uncompressed_plane0_pkt *uncom_pkt = packet;
+@@ -556,6 +592,17 @@ static void iris_hfi_gen1_session_ftb_done(struct iris_inst *inst, void *packet)
+ 
+ 	buf->flags |= flags;
+ 
++	if (inst->domain == DECODER && buf->type == BUF_OUTPUT &&
++	    !(buf->flags & V4L2_BUF_FLAG_LAST) && filled_len &&
++	    (inst->drc_crop_only || inst->nr_pending ||
++	     iris_hfi_gen1_crop_changed(inst, uncom_pkt->frame_width,
++					uncom_pkt->frame_height)) &&
++	    iris_vdec_hold_frame(inst, buf, uncom_pkt->frame_width, uncom_pkt->frame_height))
++		return;
++
++	if (inst->drc_crop_only && buf->flags & V4L2_BUF_FLAG_LAST)
++		inst->crop_last = &buf->vb2;
++
+ 	iris_vb2_buffer_done(inst, buf);
+ 
+ 	return;
+diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
+index c206a501e71e..849769172db1 100644
+--- a/drivers/media/platform/qcom/iris/iris_instance.h
++++ b/drivers/media/platform/qcom/iris/iris_instance.h
+@@ -50,6 +50,13 @@ struct iris_hfi_session_ops;
+  * @first_ipsc_received: the first sequence change event has been received
+  * @capture_setup_pending: capture is streaming, but not set up in the firmware yet
+  * @drc_sufficient: the last resolution change fits in the current buffers
++ * @drc_crop_only: a resolution change that only moved the visible area is pending
++ * @drc_crop_stopped: capture was stopped during a visible-area-only change without a flush
++ * @frame_width: picture width the firmware reported with the last decoded frame
++ * @frame_height: picture height the firmware reported with the last decoded frame
++ * @crop_last: empty LAST buffer returned for a visible-area-only resolution change
++ * @nr_pending: number of decoded frames waiting for the client to restart decoding
++ * @pending: decoded frames, in decode order, waiting for the client to restart decoding
+  * @max_input_data_size: max size of input data
+  * @power: structure of power info
+  * @icc_data: structure of interconnect data
+@@ -103,6 +110,21 @@ struct iris_inst {
+ 	bool				first_ipsc_received;
+ 	bool				capture_setup_pending;
+ 	bool				drc_sufficient;
++	bool				drc_crop_only;
++	bool				drc_crop_stopped;
++	u32				frame_width;
++	u32				frame_height;
++	struct vb2_v4l2_buffer		*crop_last;
++	u32				nr_pending;
++	struct iris_pending_frame {
++		struct iris_buffer	*buf;
++		void			*data;
++		u32			size;
++		u64			timestamp;
++		u32			flags;
++		u32			width;
++		u32			height;
++	}				pending[VIDEO_MAX_FRAME];
+ 	size_t				max_input_data_size;
+ 	struct iris_inst_power		power;
+ 	struct icc_vote_data		icc_data;
 diff --git a/drivers/media/platform/qcom/iris/iris_vb2.c b/drivers/media/platform/qcom/iris/iris_vb2.c
-index 6e0a09bc756b..bb3acb846a7e 100644
+index bb3acb846a7e..53bc790f4c5d 100644
 --- a/drivers/media/platform/qcom/iris/iris_vb2.c
 +++ b/drivers/media/platform/qcom/iris/iris_vb2.c
-@@ -37,9 +37,8 @@ static int iris_check_resolution_supported(struct iris_inst *inst)
- 	width = inst->fmt_src->fmt.pix_mp.width;
- 	height = inst->fmt_src->fmt.pix_mp.height;
+@@ -342,6 +342,8 @@ void iris_vb2_buf_queue(struct vb2_buffer *vb2)
+ 			vbuf->sequence = inst->sequence_cap++;
+ 			vbuf->field = V4L2_FIELD_NONE;
+ 			vb2_set_plane_payload(vb2, 0, 0);
++			if (inst->drc_crop_only)
++				inst->crop_last = vbuf;
+ 			v4l2_m2m_buf_done(vbuf, VB2_BUF_STATE_DONE);
+ 			if (!(inst->sub_state & IRIS_INST_SUB_DRC_LAST) &&
+ 			    !v4l2_m2m_has_stopped(m2m_ctx)) {
+diff --git a/drivers/media/platform/qcom/iris/iris_vdec.c b/drivers/media/platform/qcom/iris/iris_vdec.c
+index d77e9f6e6488..de05f99614fe 100644
+--- a/drivers/media/platform/qcom/iris/iris_vdec.c
++++ b/drivers/media/platform/qcom/iris/iris_vdec.c
+@@ -366,6 +366,214 @@ void iris_vdec_src_change(struct iris_inst *inst)
+ 	v4l2_event_queue_fh(&inst->fh, &event);
+ }
  
--	min_width = caps->min_frame_width;
-+	iris_get_min_frame_size(inst, &min_width, &min_height);
- 	max_width = caps->max_frame_width;
--	min_height = caps->min_frame_height;
- 	max_height = caps->max_frame_height;
++bool iris_vdec_crop_fits(struct iris_inst *inst, u32 width, u32 height)
++{
++	struct v4l2_pix_format_mplane *pixmp_op = &inst->fmt_dst->fmt.pix_mp;
++
++	return width <= pixmp_op->width && height <= pixmp_op->height;
++}
++
++void iris_vdec_cancel_crop(struct iris_inst *inst)
++{
++	iris_vdec_free_pending(inst);
++	inst->crop_last = NULL;
++	inst->drc_crop_only = false;
++	inst->drc_crop_stopped = false;
++	iris_inst_change_sub_state(inst, IRIS_INST_SUB_DRC | IRIS_INST_SUB_DRC_LAST, 0);
++}
++
++void iris_vdec_crop_start(struct iris_inst *inst, u32 width, u32 height)
++{
++	struct v4l2_pix_format_mplane *pixmp_ip = &inst->fmt_src->fmt.pix_mp;
++
++	inst->frame_width = width;
++	inst->frame_height = height;
++	pixmp_ip->width = width;
++	pixmp_ip->height = height;
++	inst->crop.left = 0;
++	inst->crop.top = 0;
++	inst->crop.width = width;
++	inst->crop.height = height;
++	inst->drc_crop_only = true;
++	inst->last_buffer_dequeued = false;
++	iris_vdec_src_change(inst);
++}
++
++static bool iris_vdec_copy_frame(struct iris_buffer *buf, struct iris_pending_frame *f)
++{
++	void *vaddr = vb2_plane_vaddr(&buf->vb2.vb2_buf, 0);
++
++	if (!vaddr || !buf->data_size)
++		return false;
++
++	f->data = kvmalloc(buf->data_size, GFP_KERNEL);
++	if (!f->data)
++		return false;
++
++	memcpy(f->data, vaddr + buf->data_offset, buf->data_size);
++	f->size = buf->data_size;
++	f->timestamp = buf->timestamp;
++	f->flags = buf->flags & ~V4L2_BUF_FLAG_LAST;
++	f->buf = NULL;
++
++	return true;
++}
++
++static struct iris_buffer *iris_vdec_first_deferred(struct iris_inst *inst)
++{
++	struct v4l2_m2m_buffer *mb;
++
++	v4l2_m2m_for_each_dst_buf(inst->m2m_ctx, mb) {
++		struct iris_buffer *b = to_iris_buffer(&mb->vb);
++
++		if (b->attr & BUF_ATTR_DEFERRED)
++			return b;
++	}
++
++	return NULL;
++}
++
++/*
++ * Holding the frame in the last capture buffer the client has given us would
++ * leave no buffer to signal LAST with, so keep a copy and return it empty.
++ */
++bool iris_vdec_hold_frame(struct iris_inst *inst, struct iris_buffer *buf, u32 width, u32 height)
++{
++	struct iris_pending_frame *f;
++	struct v4l2_m2m_buffer *mb;
++	bool last_free = true;
++
++	if (inst->nr_pending >= ARRAY_SIZE(inst->pending))
++		return false;
++
++	f = &inst->pending[inst->nr_pending];
++	f->width = width;
++	f->height = height;
++
++	if (inst->drc_crop_only) {
++		v4l2_m2m_for_each_dst_buf(inst->m2m_ctx, mb) {
++			struct iris_buffer *b = to_iris_buffer(&mb->vb);
++
++			if (b != buf && b->attr & (BUF_ATTR_QUEUED | BUF_ATTR_DEFERRED)) {
++				last_free = false;
++				break;
++			}
++		}
++	} else {
++		last_free = false;
++	}
++
++	if (last_free && iris_vdec_copy_frame(buf, f)) {
++		inst->nr_pending++;
++		buf->data_size = 0;
++		buf->flags |= V4L2_BUF_FLAG_LAST;
++		return false;
++	}
++
++	f->buf = buf;
++	f->data = NULL;
++	inst->nr_pending++;
++
++	return true;
++}
++
++void iris_vdec_save_pending(struct iris_inst *inst)
++{
++	u32 i, n = 0;
++
++	for (i = 0; i < inst->nr_pending; i++) {
++		struct iris_pending_frame *f = &inst->pending[i];
++
++		if (f->buf && !iris_vdec_copy_frame(f->buf, f))
++			continue;
++		inst->pending[n++] = *f;
++	}
++	inst->nr_pending = n;
++}
++
++void iris_vdec_free_pending(struct iris_inst *inst)
++{
++	u32 i;
++
++	for (i = 0; i < inst->nr_pending; i++) {
++		struct iris_pending_frame *f = &inst->pending[i];
++
++		if (f->buf) {
++			f->buf->flags |= V4L2_BUF_FLAG_ERROR;
++			iris_vb2_buffer_done(inst, f->buf);
++		}
++		kvfree(f->data);
++	}
++	inst->nr_pending = 0;
++}
++
++static void iris_vdec_return_last(struct iris_inst *inst, struct iris_buffer *buf)
++{
++	struct vb2_v4l2_buffer *vbuf = &buf->vb2;
++
++	buf->attr &= ~BUF_ATTR_DEFERRED;
++	v4l2_m2m_dst_buf_remove_by_buf(inst->m2m_ctx, vbuf);
++	vbuf->flags |= V4L2_BUF_FLAG_LAST;
++	vbuf->sequence = inst->sequence_cap++;
++	vbuf->field = V4L2_FIELD_NONE;
++	vb2_set_plane_payload(&vbuf->vb2_buf, 0, 0);
++	inst->crop_last = vbuf;
++	inst->last_buffer_dequeued = true;
++	v4l2_m2m_buf_done(vbuf, VB2_BUF_STATE_DONE);
++}
++
++int iris_vdec_release_pending(struct iris_inst *inst)
++{
++	struct iris_buffer *dst;
++	int ret;
++
++	while (inst->nr_pending) {
++		struct iris_pending_frame *f = &inst->pending[0];
++
++		if ((f->width != inst->frame_width || f->height != inst->frame_height) &&
++		    iris_vdec_crop_fits(inst, f->width, f->height)) {
++			ret = iris_inst_change_sub_state(inst, 0, IRIS_INST_SUB_DRC |
++							 IRIS_INST_SUB_DRC_LAST);
++			if (ret)
++				return ret;
++			iris_vdec_crop_start(inst, f->width, f->height);
++			dst = iris_vdec_first_deferred(inst);
++			if (dst)
++				iris_vdec_return_last(inst, dst);
++			return 0;
++		}
++
++		if (f->buf) {
++			iris_vb2_buffer_done(inst, f->buf);
++		} else {
++			void *vaddr;
++
++			dst = iris_vdec_first_deferred(inst);
++			if (!dst || vb2_plane_size(&dst->vb2.vb2_buf, 0) < f->size)
++				return 0;
++
++			vaddr = vb2_plane_vaddr(&dst->vb2.vb2_buf, 0);
++			if (!vaddr)
++				return 0;
++
++			memcpy(vaddr, f->data, f->size);
++			kvfree(f->data);
++			dst->data_offset = 0;
++			dst->data_size = f->size;
++			dst->timestamp = f->timestamp;
++			dst->flags = f->flags;
++			dst->attr &= ~BUF_ATTR_DEFERRED;
++			iris_vb2_buffer_done(inst, dst);
++		}
++
++		inst->nr_pending--;
++		memmove(&inst->pending[0], &inst->pending[1],
++			inst->nr_pending * sizeof(inst->pending[0]));
++	}
++
++	return iris_queue_deferred_buffers(inst, BUF_OUTPUT);
++}
++
+ int iris_vdec_streamon_input(struct iris_inst *inst)
+ {
+ 	int ret;
+@@ -402,6 +610,19 @@ int iris_vdec_streamon_output(struct iris_inst *inst)
+ 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
+ 	int ret;
  
- 	if (!(min_width <= width && width <= max_width) ||
++	if (inst->drc_crop_stopped) {
++		inst->drc_crop_stopped = false;
++		ret = iris_inst_state_change_streamon(inst, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
++		if (ret)
++			return ret;
++		inst->last_buffer_dequeued = false;
++		ret = iris_inst_change_sub_state(inst, IRIS_INST_SUB_DRC | IRIS_INST_SUB_DRC_LAST |
++						 IRIS_INST_SUB_OUTPUT_PAUSE, 0);
++		if (ret)
++			return ret;
++		return iris_vdec_release_pending(inst);
++	}
++
+ 	ret = hfi_ops->session_set_config_params(inst, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+ 	if (ret)
+ 		return ret;
+@@ -453,11 +674,17 @@ int iris_vdec_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
+ 
+ 	q = v4l2_m2m_get_vq(inst->m2m_ctx, vb2->type);
+ 	if (!vb2_is_streaming(q) ||
+-	    (buf->type == BUF_OUTPUT && inst->capture_setup_pending)) {
++	    (buf->type == BUF_OUTPUT &&
++	     (inst->capture_setup_pending || inst->drc_crop_only))) {
+ 		buf->attr |= BUF_ATTR_DEFERRED;
+ 		return 0;
+ 	}
+ 
++	if (buf->type == BUF_OUTPUT && inst->nr_pending) {
++		buf->attr |= BUF_ATTR_DEFERRED;
++		return iris_vdec_release_pending(inst);
++	}
++
+ 	if (buf->type == BUF_INPUT) {
+ 		cur_buf_ns = ktime_get_ns();
+ 
+@@ -514,6 +741,23 @@ int iris_vdec_start_cmd(struct iris_inst *inst)
+ 		vb2_clear_last_buffer_dequeued(dst_vq);
+ 		clear_sub_state = IRIS_INST_SUB_DRC | IRIS_INST_SUB_DRC_LAST;
+ 
++		if (inst->drc_crop_only) {
++			inst->drc_crop_only = false;
++			inst->last_buffer_dequeued = false;
++			if (inst->crop_last &&
++			    inst->crop_last->vb2_buf.state == VB2_BUF_STATE_DONE) {
++				inst->crop_last->flags &= ~V4L2_BUF_FLAG_LAST;
++				inst->crop_last->flags |= V4L2_BUF_FLAG_ERROR;
++			}
++			inst->crop_last = NULL;
++
++			ret = iris_inst_change_sub_state(inst, clear_sub_state, 0);
++			if (ret)
++				return ret;
++
++			return iris_vdec_release_pending(inst);
++		}
++
+ 		if (inst->flush_responses_pending) {
+ 			ret = iris_wait_for_session_response(inst, true);
+ 			if (ret)
+diff --git a/drivers/media/platform/qcom/iris/iris_vdec.h b/drivers/media/platform/qcom/iris/iris_vdec.h
+index ceb0d9133a5c..c1a186c85a09 100644
+--- a/drivers/media/platform/qcom/iris/iris_vdec.h
++++ b/drivers/media/platform/qcom/iris/iris_vdec.h
+@@ -15,6 +15,13 @@ int iris_vdec_s_fmt(struct iris_inst *inst, struct v4l2_format *f);
+ int iris_vdec_validate_format(struct iris_inst *inst, u32 pixelformat);
+ int iris_vdec_subscribe_event(struct iris_inst *inst, const struct v4l2_event_subscription *sub);
+ void iris_vdec_src_change(struct iris_inst *inst);
++bool iris_vdec_crop_fits(struct iris_inst *inst, u32 width, u32 height);
++void iris_vdec_cancel_crop(struct iris_inst *inst);
++void iris_vdec_crop_start(struct iris_inst *inst, u32 width, u32 height);
++bool iris_vdec_hold_frame(struct iris_inst *inst, struct iris_buffer *buf, u32 width, u32 height);
++void iris_vdec_save_pending(struct iris_inst *inst);
++void iris_vdec_free_pending(struct iris_inst *inst);
++int iris_vdec_release_pending(struct iris_inst *inst);
+ int iris_vdec_streamon_input(struct iris_inst *inst);
+ int iris_vdec_streamon_output(struct iris_inst *inst);
+ int iris_vdec_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf);
 diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media/platform/qcom/iris/iris_vidc.c
-index 0f4513864684..efc2d9c4b895 100644
+index efc2d9c4b895..dbc7ccccb048 100644
 --- a/drivers/media/platform/qcom/iris/iris_vidc.c
 +++ b/drivers/media/platform/qcom/iris/iris_vidc.c
-@@ -411,10 +411,9 @@ static int iris_enum_framesizes(struct file *filp, void *fh,
- 	caps = inst->core->iris_platform_data->inst_caps;
- 
- 	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
--	fsize->stepwise.min_width = caps->min_frame_width;
-+	iris_get_min_frame_size(inst, &fsize->stepwise.min_width, &fsize->stepwise.min_height);
- 	fsize->stepwise.max_width = caps->max_frame_width;
- 	fsize->stepwise.step_width = STEP_WIDTH;
--	fsize->stepwise.min_height = caps->min_frame_height;
- 	fsize->stepwise.max_height = caps->max_frame_height;
- 	fsize->stepwise.step_height = STEP_HEIGHT;
- 
+@@ -310,6 +310,7 @@ int iris_close(struct file *filp)
+ 	vb2_streamoff(src_q, src_q->type);
+ 	mutex_lock(&inst->lock);
+ 	iris_session_close(inst);
++	iris_vdec_free_pending(inst);
+ 	iris_inst_change_state(inst, IRIS_INST_DEINIT);
+ 	iris_v4l2_fh_deinit(inst, filp);
+ 	iris_destroy_all_internal_buffers(inst, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
 
 -- 
 2.47.3
