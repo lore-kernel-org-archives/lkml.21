@@ -1,54 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412120;
-	b=jbf9bn7UJp/VqIY8aAnDo2bbhZFBSTjltB56Jvou7HvMIDPKaKPLKIGi3aF+SBjQ38tL
-	 z5CvnOGt0+a1nmahhB9cqThjwRayIbHeNQLDPfR3TZSZ0v2JFNkouMdQr11zLbVbuM08n
-	 CDPSUz8naCD4CGhtETwzon7cgIEIuYN8mSW9WEmYNtcoad6OcQRwzgyKzb//YKkOBrOBg
-	 AptdZL0ZlFtctFX1YaSXmV7t5nmuNxsFU+wAtoxq5+v30y4lLzjwuTYuqkoAUj4EQwaiY
-	 18s2CXUYAdpS9OuqqFQaK3JoyFQVRI+HEyBkswsGF+6/E+KIffOTbbydcoQnQ1MQt5Q==
+	t=1797412124;
+	b=waotFHnWUQ5SIXV6ybjDOO0pRoi2G3Vzc3hfzSJQiL8F1h9QKr+magGqvw8BpZPVPIPK
+	 vS3cOnagTOaa3zDv7ygfBbi7HvputPXwo3a8DifxDEeuvigKyMvfJjELp6Xtb7jHTww22
+	 Fy3x9WZTcfLqm7M83YlCr8/2llxUs3Ni6YRyqPQedoMJcc28Lhn8wSGEzE4ftrhuGxDD4
+	 P3JUvAUqHD2vbY1HkMLwmeE3qWbgN0UlNXn5N6ST1kB3sE83xDd/QWy9SPAf7ecbGK1lR
+	 ZoXZ0ZmgfWfBnY/jQMsxqxpS8ep0OI2b+sABFhRjpJWzOtxUnmq1dNJxTM3zpKR33lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412120;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=53bDPv00Mp5CJpT4sZp/dMbNXHSFor6hepPpdO3tHpg=;
-	b=RCaB/A5+gf0TC2S6eH07x/qTz9go9vLFj4yt/2UPRLF4kAQdiw6jbxO/OYYC7Hn4QLXG
-	 3w9EKERsipSmkMu1EEkXo60EwMF1NPiF+3FI7oLEqkvzxtXCxOOxvOAM2fPylV8Crp5xP
-	 oGV1xqwCGR5Luiit7mFWcx05DFb30UMaTnZXXl7p279+CoEY4SiFJW6qnPrVp/vWj/C0z
-	 wtPaGhWJS0GGNeTOL8Fo/F2+ueGny0uVByckGudl+fO2JwwzYiRvJFbJOszYw9WAggx/V
-	 ARWQtDO8fzYo70UCYQqASqaJ+EootAh6cU4/gwlLRjN74Rnop16uABrH1AmTOzzCx1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412124;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=swfUjHwbXlEKutQldg5trp9YAswX1GCzlzf2q3IJ3nU=;
+	b=hzkG+fxEucyX9D0MZCDMQkh0gGmT5H02bnsDVaC5VVknTdImYlcrCwSac9FMz8mOqJMI
+	 eHdjdoFik6fHAU8Ym/znxTl47RFTFn2OZLH3OtCvgGfQ9RhiBvHePeKy6KAgwjRKcJKVB
+	 xvQvS2n3kKZZ8UqWf+N6ECrngAIu7FizI10fA+VGluxGz6OpNW+fj97yhJ4C1pkMxo9zA
+	 N831FSfB+J2DvaUXOtANPuEYveiQ64Gsh0+GV2ndBhtPKvpN3weDyxlNtLB1gZrpA2C1R
+	 4lqGCOXjwF2vUbpYLVezdoJwR6LQGH+RNooxGFFw71Leoug6n3UZFgGJepZ9AfH+wuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9wnGbuB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pE14bi15;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77489606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:08:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FB7606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FB7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9wnGbuB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EA1D1F01562
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:08:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412120;
-	bh=53bDPv00Mp5CJpT4sZp/dMbNXHSFor6hepPpdO3tHpg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=h9wnGbuB2g5Tr+IoT01YbLs90acIrXlVBkJ9GeeSbKPAfifpknxEOu7oVP7bXoFRH
-	 U00Fp2+VIqIcI40KaBz6K4g11UCOCBvHGEBv57Hmek9zGboYqNgmhxAU8vwQY58Vuo
-	 b8L4tgxSy8OO6Ei0ybE9eEjqBM1dYez2k39hKx5aZZFkSOy0skZaOBqtY/zmwXyq6H
-	 ocjoYnjxpVngZ1QW3uPw+AAyw8IOlTt/MhlfpGw/vvZqd7QyWYtFeQhKw8mnklEY8I
-	 +SLWcI6++KqMn2qKS+F43kJqaDKG3oYjAeYe0mkMkaxXWPLyl1dFjeEetgRVj2r2Zu
-	 73tJvP82R4sJg==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b0399a8e99so16268481fa.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:08:40 -0800 (PST)
-X-Gm-Message-State: AB4q+uGmV4Da9mynxFu5GNdv1xUIczVE+wayULhSHhNKIbSKhH/Repew
-	fGVJ2P4OGghjAGnWh80APa1IDVUfe8mQeqafeQ0398qzngHDoBsWYDv3EXPboO6PI3LDbIUEy+L
-	RHvNlG4Bqd+qNdf8znz108z1HiQdg5FY=
-X-Received: by 2002:a05:6512:31d5:b0:5bf:fd1e:1677 with SMTP id
- 2adb3069b0e04-5c54bff6ed4mr565043e87.63.1797412119083; Wed, 16 Dec 2026
- 01:08:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pE14bi15
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 47F59C0728D;
+	Wed, 16 Dec 2026 09:08:58 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 354C960887;
+	Wed, 16 Dec 2026 09:08:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A37DB103C1E8C;
+	Wed, 16 Dec 2026 10:08:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797412119; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=swfUjHwbXlEKutQldg5trp9YAswX1GCzlzf2q3IJ3nU=;
+	b=pE14bi15vM3Nx5gpSJkXCpfmg/iv64GyWbW9py6+9Q2LLSeYgWLAqLjXkSwhTFC2ar8YgE
+	OjnaR4oVEVfT4q9HKrjTV9iTMa3782seIvl+87NuwtGUW+xafnlyj60fMWVKdqDfXgPfzG
+	o0m4E5rutotIxCGSXdNLyXedc+zL9DpHyb9BnV77QW3zEiHk/FzSr/Nzp4d/raR+q2IFVg
+	h1q3PmvztAnvqXWak7hvE/c4GLlkHES4ut2BHQVCsYFZrha6s1tb3mBTyhAg80tzT/ICGq
+	YX8pF4n6IpuHBFQ8ScjM70bHVz5lqfJfxdYqPJ2yZCKRCrYmxKj6Za5y4oOY0w==
+From: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Breno Leitao <leitao@debian.org>,
+	matttbe@kernel.org
+Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>,
+	thomas.petazzoni@bootlin.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH RESEND net v2] selftests: drv-net: pause: ensure the link partner sees the link when probed
+Date: Wed, 16 Dec 2026 10:08:27 +0100
+Message-ID: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,67 +81,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214151840.16672-1-jszhang@kernel.org> <CAD++jLknPjSHuXF4k9kL3pewe1OGCT+DqzuY54j_a+-gR4+P-w@mail.gmail.com>
- <ayE5H-CRIfVhO5EL@xhacker>
-In-Reply-To: <ayE5H-CRIfVhO5EL@xhacker>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 10:08:26 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkiXifE6hu+CBZPY09YazVJaJ7fnJxWB9jp3z4jJxSr=Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rgUI9MH-qdr6FzQSKuBzq3gufqRNFdxeaJE3mHsGiJa9pNYXDn0CS1msY
-Message-ID: <CAD++jLkiXifE6hu+CBZPY09YazVJaJ7fnJxWB9jp3z4jJxSr=Q@mail.gmail.com>
-Subject: Re: [PATCH v3 0/4] pinctrl: berlin: add Synaptics SL2610 support
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	David Laight <david.laight.linux@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Jisheng,
+When probing for the kselftest remote in the Pause test, we try to
+detect if it is directly connected to the DUT, or if it's reached
+through switches.
 
-On Tue, Dec 15, 2026 at 2:17=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> =
-wrote:
+For that, we trigger a renegotiation on the DUT, and check if the link
+flaps on the remote end. The current implementation may hit a race
+condition if the link flap happens so fast that we don't see it when
+checking on the remote.
 
-> Ref:
-> [1] https://lore.kernel.org/linux-arm-kernel/20261204140732.31223-6-jszha=
-ng@kernel.org/
+Let's rework the logic by measuring the number of link state changes on
+the remote, then triggering the renegotiation, then re-checking on the
+remote if the link change counter has changed, or changes within the
+timeout window.
 
-Thanks I see now.
+While at it, do a small refactor to store the "get the link change
+counter" command into at dedicated variable that we re-use afterwards.
 
-> > 2. Can you show me an example of a device tree using this
-> > pin control stuff?
->
-> Here are they.
->
->     syscon@e5025000 {
->         compatible =3D "syna,sl2610-mcu-syscon", "syscon";
->         reg =3D <0xe5025000 0x1000>;
->         #clock-cells =3D <1>;
->         #reset-cells =3D <1>;
->         clocks =3D <&osc>;
->
->         i2c0-pmux {
->             function =3D "tw0";
->             groups =3D "SM_GPIO12", "SM_GPIO13";
->         };
->     };
->
->     syscon@f7e10000 {
->         compatible =3D "syna,sl2610-soc-syscon", "syscon";
->         reg =3D <0xf7e10000 0x10000>;
->         #clock-cells =3D <1>;
->         #reset-cells =3D <1>;
->         clocks =3D <&osc>;
->
->         i2c2-pmux {
->             function =3D "tw2";
->             groups =3D "GPIO23", "GPIO24";
->             bias-pull-up;
->         };
+This has been found while running the stmmac kernel selftest suite
+between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
+renegotiation happened too fast to reliably see it on the intel card
+side.
 
-I see this is part of the bindings in [1].
+Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
+Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
+---
+Sorry for the resend, it seems this one has been lost in the
+flood, it's required to get the pause tests to pass and for
+the EEE series too.
 
-Since this structure depends on the bindings I need the DT maintainers
-to ACK that binding before I can merge the pin control driver.
+ tools/testing/selftests/drivers/net/hw/pause.py | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Yours,
-Linus Walleij
+diff --git a/tools/testing/selftests/drivers/net/hw/pause.py b/tools/testing/selftests/drivers/net/hw/pause.py
+index a18d3d7f2653..4f7b1652ba10 100755
+--- a/tools/testing/selftests/drivers/net/hw/pause.py
++++ b/tools/testing/selftests/drivers/net/hw/pause.py
+@@ -8,6 +8,7 @@ Driver-related behavior tests for Pause-based Flow Control.
+ import errno
+ import json
+ import os
++import time
+ 
+ from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
+ from lib.py import NetDrvEpEnv
+@@ -99,8 +100,8 @@ def controllable_lp(cfg):
+     if controllable is not None:
+         return controllable
+ 
+-    before = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
+-                     host=cfg.remote).stdout)
++    carrier_changes_cmd = f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes"
++    before = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
+ 
+     ret, _ = ethtool_ret(f"-r {cfg.ifname}", is_get=False)
+     if ret != 0:
+@@ -108,8 +109,14 @@ def controllable_lp(cfg):
+ 
+     wait_for_aneg(cfg, link_drop=True)
+ 
+-    cfg.lp_controllable = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
+-                                  host=cfg.remote).stdout) > before
++    link_changed = False
++    end = time.monotonic() + 5
++    while not link_changed and time.monotonic() < end:
++        time.sleep(0.1)
++        after = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
++        link_changed = after > before
++
++    cfg.lp_controllable = link_changed
+     return cfg.lp_controllable
+ 
+ def require_controllable_lp(cfg):
+-- 
+2.56.1
+
