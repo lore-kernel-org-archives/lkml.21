@@ -1,69 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410726;
-	b=2vGggGW1IBFxZSr922QhbzMjoih6ZTlfxFPZK1ql9uOftC2NyKtMZyn7ge27bmfUGRIa
-	 sfoKed4o+Fo2XJ6JEavanClLvAcivp314vmmMpzSWkul1HX22AEJzIuzHaHHMcWJLz0Ev
-	 r5cWeODpLSFMHiT3+VO8Qy/U/OBYAehXz4h4lZ6OFGTq3JQU6sq/B3OnNfgmng7CC7JQH
-	 pmk1JZQFfAshKaBCuh8YgYtzwsNvRyEpIdoBo+78+Sn1TC2xwNRRbuJj8FyAlkPH04oHJ
-	 le9kthjWb8LODnRTUKKI2zPSW7+78GM/8u3/s09VryNipoVftsmO9zYPZYlSFOKq6Ew==
+	t=1797410744;
+	b=Xgv97crktzbwdPB7epHFP4MJio+0Zi5s8iBmnZYNWIUUPw12EkqR+6BwRe7KfcijuH3C
+	 J9tvxfFr1v+7f2levxJwTLexlrmiIsYyzbUD+zdkDI8I7FnecYiyTx32yWqZTFhhLP/LQ
+	 d/wi/oAVSUTA3glBV8CwVxAOnk1iF+sswOvQSicsAfm/noPDREcZxbOxcdzcPH0pfqOlx
+	 YejsMpH44xySFTCVW3BZPbGOXCQG96erBiW/PwZ9XeU6//jGe8SSVQsQ+eq6q0zKMFR12
+	 tUOcJ+20X8BQO0dCOP9h6VEPT/KMksEJ6laDV9QZaBILUpAQgL4FOV+56gP5SmFdhjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410726;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
-	 X-Scanned-By;
-	bh=o7k6p9S3JSFZW6TcEtnRlLmVg/QkLw8caVuuMKc1QiI=;
-	b=QdhN2p36BKfMKUtkzxu7xxHFxCGRKOX6aW24HBB+wRW1FXotowbK8QbsfqEN7q1WOSkg
-	 dlYsw1DDDfoSqUbpA/gUUGNuR2bJybCoMVcv2V/JUCqf++VDHFI6qWihDEXz9tVvfEaZ+
-	 t89Czd6OtOzwYPzA0y4ohq/p+4pGbvFeibIzQspxkB0nOuB/a7RtxPLEKqsV6hdTRDi22
-	 ZA0jFPuJ+2l5F67mpFqT3jHfSu2qMWC8NWMmmg5rQS0VC7degh9YRZo8hLsSeuizflW5e
-	 eDrYj56zcer7yfP1lh3ZV6/iCMjdQT7SQuk0lkTh0IBM3F3XHvkhGv71HBvpui2Xoyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410744;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=pQDgujTcaEC0qWeOtMeQXSYxMNllqvTE0F9kHLz4Onk=;
+	b=NkeImVuNphEggyzuJ5mKvWvjzFebK0gmx7SDzG0Lt2w7ZAyCHFFJPuZ5VKvnoBtJRDv6
+	 drqCGQ4VG/dM5vqv66KmAlTPNBuH+gv2yHxSoJTOgoK5TgWECZZyzgGpYc45lltjXv3EZ
+	 e29T7riMFUIQVKt1AAjjmTNK3qlcEZM9tL3QqPftWf8kFsRwKr7E+3+qLu6WzijHAvLru
+	 fK8PM+stAfbioLvgmmfHy+KdDAeLzsed7g5JhxwmXQMl872ZW5jRlf57FLdd4K2+h8yoP
+	 Wcg0Bk/Y8bSfZLjN7Gzf1Hmot3er9Gpbl8tzC0eytf6VR6KnD6vN/uTbsiSVDSuugmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cv48EJoq;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=BsBIMIHS;
+	arc=none smtp.remote-ip=68.232.139.117
+Received: from esa4.hc1455-7.c3s2.iphmx.com (esa4.hc1455-7.c3s2.iphmx.com [68.232.139.117])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07BD606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D07BD606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976BB606A31F;
+	Wed, 16 Dec 2026 08:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 976BB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cv48EJoq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797410725;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o7k6p9S3JSFZW6TcEtnRlLmVg/QkLw8caVuuMKc1QiI=;
-	b=cv48EJoqM0cJuURClhkk51D1+Jyqxu4NTYmlkIRrIV0d+6FAoU81/7/mjjoOGnIuizHzxm
-	yfpMb1vr9fcNsD9ErSOoUgjzEbIogbmMGGUjf+iMdxuzvYJzQk9Ktw9uq1/pp6p8DVKQCh
-	WRgi94pw07Z7qfgPQ9dn06qKS1MJT9s=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-224-b3sZR-3VOqCk0ERXhBAC_g-1; Wed,
- 16 Dec 2026 08:45:18 +0000
-X-MC-Unique: b3sZR-3VOqCk0ERXhBAC_g-1
-X-Mimecast-MFC-AGG-ID: b3sZR-3VOqCk0ERXhBAC_g_1797410715
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=BsBIMIHS
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797410743; x=1828946743;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=GJJ/rmpnfJ6qK4DxQCAsCYHm6uLRcHl5PcAFYkglWmc=;
+  b=BsBIMIHSlkIWVc/BYtXxGXoAkkm606J5qYP7UNpB5EORIIukaIE6DC7c
+   3ClZYMwA9w2T/6MGTHGcK0aZeEMJHK3Y9/0gK9m/xklgGfGzxJy8aq+cQ
+   NVD9oc3JekN5vUNgXy1WqS4dXa2YjdB+a/8jVAPzvakEhIooeBpuvDDQd
+   qDd+qfBQyY5dCQ0Ei5PNxjSyD7z22nbAVfUfhdhdlTHyVetCqoPI46JXq
+   BC8hYuFFDDoMz13M71GTsTDE5O4on8F4MY1quRaDZN94PIJ55HOsYiVbn
+   aKck+iwombRuNMGTbHQQ27SIy4ALPUPu7GrlZqyHIcTTCTXquA4+4h4jY
+   Q==;
+X-CSE-ConnectionGUID: ADbOqAw7SNC9BkUmkMH9sw==
+X-CSE-MsgGUID: yiYoQdrcTHOa0iNuRCkL4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="265188058"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794841200"; 
+   d="scan'208";a="265188058"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa4.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 17:45:42 +0900
+Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 74D9F180044F;
-	Wed, 16 Dec 2026 08:45:15 +0000 (UTC)
-Received: from aesteve-thinkpadp1gen8.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C0E35180034C;
-	Wed, 16 Dec 2026 08:45:09 +0000 (UTC)
-From: Albert Esteve <aesteve@redhat.com>
-Date: Wed, 16 Dec 2026 09:44:25 +0100
-Subject: [PATCH 7/7] rust: drm: add KUnit tests for bridge
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 036BF10000D4;
+	Wed, 16 Dec 2026 08:45:42 +0000 (UTC)
+Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id B07051000393;
+	Wed, 16 Dec 2026 08:45:41 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.9.238.150])
+	by az2uksmom3.o.css.fujitsu.com (Postfix) with SMTP id AEC3310005C6;
+	Wed, 16 Dec 2026 08:45:37 +0000 (UTC)
+Date: Wed, 16 Dec 2026 17:45:35 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+	Vladimir Murzin <vladimir.murzin@arm.com>
+Cc: Yu Zhao <yuzhao@google.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, liulhong617 <liulhong617@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
+Message-ID: <ayJMRt_gwmNqAbVf@FCCLS0092175.localdomain>
+References: <20261211011419.3785272-1-yuzhao@google.com>
+ <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
+ <ayFnLzHvpB8I-nyc@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,229 +90,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-drm_bridge_bindings-v1-7-6d6239c260c0@redhat.com>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
-In-Reply-To: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Igor Korotin <igor.korotin@linux.dev>
-Cc: rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- Albert Esteve <aesteve@redhat.com>, mripard@kernel.org, 
- luca.ceresoli@bootlin.com
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410662; l=6231;
- i=aesteve@redhat.com; s=20260827; h=from:subject:message-id;
- bh=V+pGEb5xKdmWWRSHv9iiPZkayb8a8HNcZb9ocEiqOKA=;
- b=aaY6vhFuyPwtlKHKemQC5jokLgMfjmMh5KN3g7OdjXNLOThuH+aF6rFVd+jXWpA6FaNca/YcX
- fh+6qid/onCAG7tDGA3QWF/9RkrDV/FKQ978LMbmiO10ZIZgbEvc92+
-X-Developer-Key: i=aesteve@redhat.com; a=ed25519;
- pk=zI2RBeZgocwYm3AkJW4CtjoJnKoDZrfBl1xe5Ed6h+U=
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ayFnLzHvpB8I-nyc@arm.com>
 
-Add a test module to verify basic data type conversions,
-layout and ops derivation. The tests cover:
+On 12/15 16:13, Catalin Marinas wrote:
+> On Mon, Dec 14, 2026 at 01:26:51PM +0000, Vladimir Murzin wrote:
+> > On 12/11/26 01:14, Yu Zhao wrote:
+> > > Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
+> > > reserved memory") rounds each memblock range inward to page boundaries
+> > > in map_mem(), so that a no-map reserved-memory region that isn't page
+> > > aligned doesn't end up in the linear map.
+> > > 
+> > > However, the sub-page fragments that this leaves unmapped at either end
+> > > of a range are still free in memblock. An early memblock allocation can
+> > > then return memory that isn't in the linear map, and the kernel faults
+> > > on the first access to it. For example, a 128-byte no-map region at
+> > > 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
+> > > unmapped but free, and the kernel crashed early in boot when it zeroed
+> > > memory that alloc_reserved_mem_array() got from there. The page
+> > > allocator isn't affected, as memblock_free_all() only frees whole pages.
+> > > 
+> > > Reserve the unmapped fragments in map_mem(), so that memblock doesn't
+> > > allocate from them.
+> > > 
+> > > Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
+> > > Cc: stable@vger.kernel.org # v7.3+
+> > > Signed-off-by: Yu Zhao <yuzhao@google.com>
+> > 
+> > There is another issue with sub-page NOMAP still remains [1] open.
+> > 
+> > Ard, Mike,
+> > 
+> > It seems that conversation on [1] ended up without any conclusion, or I've
+> > missed something?
+> > 
+> > [1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vladimir.murzin@arm.com/
+> 
+> I'd rather go with Ard's suggestion of rounding outwards in
+> memblock_mark_nomap(). IIUC it fixes both this crash and the
+> pfn_is_map_memory() problem. With the rounding in place, I think we
+> could also revert 7ace06a01efa.
 
-- ConnectorType, ConnectorStatus and ModeStatus: TryFrom conversion
-  for valid values and also out-of-range invalid inputs.
-- BridgeContainer: layout invariants (offset, alignment, size) on
-  which Bridge::new relies on for memory access.
-- ops_flags: the derivation of drm_bridge->ops from the hooks a
-  BridgeFuncs implementation provides, using dummy implementations
-  with and without hooks to check that exactly the expected
-  operation flags are set.
+Hi all,
 
-Tests are gated on CONFIG_RUST_DRM_BRIDGE_KUNIT_TEST.
+I ran into the same underlying issue in arm64_rsi_setup_memory(). In my
+case, a sub-page no-map region caused
+rsi_set_memory_range_protected_safe() to fail, and the kernel panicked.
 
-Signed-off-by: Albert Esteve <aesteve@redhat.com>
----
- rust/kernel/Kconfig.test  |  10 ++++
- rust/kernel/drm/bridge.rs | 144 ++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 154 insertions(+)
+This is another reason to round no-map ranges outwards to page
+boundaries in memblock_mark_nomap(), as Ard suggested, rather than
+handling these cases individually.
 
-diff --git a/rust/kernel/Kconfig.test b/rust/kernel/Kconfig.test
-index 3bf4194f28c7..70a26ec44e56 100644
---- a/rust/kernel/Kconfig.test
-+++ b/rust/kernel/Kconfig.test
-@@ -104,4 +104,14 @@ config RUST_TIME_KUNIT_TEST
- 
- 	  If unsure, say N.
- 
-+config RUST_DRM_BRIDGE_KUNIT_TEST
-+	bool "KUnit tests for Rust bridge API" if !KUNIT_ALL_TESTS
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This option enables KUnit tests for the Rust bridge API.
-+	  These are only for development and testing, not for regular
-+	  kernel use cases.
-+
-+	  If unsure, say N.
-+
- endif
-diff --git a/rust/kernel/drm/bridge.rs b/rust/kernel/drm/bridge.rs
-index 00b7e54b55bd..864c9319ba72 100644
---- a/rust/kernel/drm/bridge.rs
-+++ b/rust/kernel/drm/bridge.rs
-@@ -1118,3 +1118,147 @@ fn drop(&mut self) {
-         unsafe { bindings::drm_bridge_remove(self.0.as_raw()) };
-     }
- }
-+
-+#[cfg(CONFIG_RUST_DRM_BRIDGE_KUNIT_TEST)]
-+#[macros::kunit_tests(rust_kernel_drm_bridge)]
-+mod tests {
-+    use super::*;
-+    use core::mem::{align_of, offset_of, size_of, ManuallyDrop, MaybeUninit};
-+
-+    struct TestData {
-+        _ptr: *const u8,
-+        _byte: u8,
-+    }
-+
-+    #[test]
-+    fn bridge_container_layout() {
-+        assert_eq!(offset_of!(BridgeContainer<TestData>, data), 0);
-+
-+        assert_eq!(size_of::<ManuallyDrop<TestData>>(), size_of::<TestData>());
-+
-+        let bridge_offset = offset_of!(BridgeContainer<TestData>, bridge);
-+        assert_eq!(
-+            bridge_offset % align_of::<MaybeUninit<bindings::drm_bridge>>(),
-+            0
-+        );
-+
-+        assert!(
-+            size_of::<BridgeContainer<TestData>>()
-+                >= bridge_offset + size_of::<bindings::drm_bridge>()
-+        );
-+    }
-+
-+    #[test]
-+    fn connector_type() {
-+        // Test valid values.
-+        assert!(matches!(
-+            ConnectorType::try_from(0),
-+            Ok(ConnectorType::Unknown)
-+        ));
-+        assert!(matches!(
-+            ConnectorType::try_from(10),
-+            Ok(ConnectorType::DisplayPort)
-+        ));
-+        assert!(matches!(
-+            ConnectorType::try_from(14),
-+            Ok(ConnectorType::eDP)
-+        ));
-+        assert!(matches!(
-+            ConnectorType::try_from(16),
-+            Ok(ConnectorType::DSI)
-+        ));
-+        assert!(matches!(
-+            ConnectorType::try_from(20),
-+            Ok(ConnectorType::USB)
-+        ));
-+
-+        // Test invalid values.
-+        assert!(ConnectorType::try_from(21).is_err());
-+    }
-+
-+    #[test]
-+    fn connector_status() {
-+        // Test valid values.
-+        assert!(matches!(
-+            ConnectorStatus::try_from(1),
-+            Ok(ConnectorStatus::Connected)
-+        ));
-+        assert!(matches!(
-+            ConnectorStatus::try_from(2),
-+            Ok(ConnectorStatus::Disconnected)
-+        ));
-+        assert!(matches!(
-+            ConnectorStatus::try_from(3),
-+            Ok(ConnectorStatus::Unknown)
-+        ));
-+
-+        // Test invalid values.
-+        assert!(ConnectorStatus::try_from(0).is_err());
-+        assert!(ConnectorStatus::try_from(4).is_err());
-+    }
-+
-+    #[test]
-+    fn mode_status() {
-+        // Test valid values.
-+        assert!(matches!(ModeStatus::try_from(0), Ok(ModeStatus::Ok)));
-+        assert!(matches!(ModeStatus::try_from(1), Ok(ModeStatus::Hsync)));
-+        assert!(matches!(ModeStatus::try_from(36), Ok(ModeStatus::No420)));
-+        assert!(matches!(ModeStatus::try_from(-3), Ok(ModeStatus::Stale)));
-+        assert!(matches!(ModeStatus::try_from(-2), Ok(ModeStatus::Bad)));
-+        assert!(matches!(ModeStatus::try_from(-1), Ok(ModeStatus::Error)));
-+
-+        // Test invalid values.
-+        assert!(ModeStatus::try_from(37).is_err());
-+        assert!(ModeStatus::try_from(-4).is_err());
-+    }
-+
-+    struct NoOps;
-+    #[vtable]
-+    impl BridgeFuncs for NoOps {}
-+
-+    struct DetectOnly;
-+    #[vtable]
-+    impl BridgeFuncs for DetectOnly {
-+        fn detect(&self, _bridge: &Bridge, _connector: &Connector) -> ConnectorStatus {
-+            ConnectorStatus::Connected
-+        }
-+    }
-+
-+    struct AllOps;
-+    #[vtable]
-+    impl BridgeFuncs for AllOps {
-+        fn detect(&self, _bridge: &Bridge, _connector: &Connector) -> ConnectorStatus {
-+            ConnectorStatus::Connected
-+        }
-+
-+        fn edid_read(&self, _bridge: &Bridge, _connector: &Connector) -> Option<Edid> {
-+            None
-+        }
-+
-+        fn get_modes(&self, _bridge: &Bridge, _connector: &Connector) -> Result<i32> {
-+            Ok(0)
-+        }
-+
-+        fn hpd_enable(&self, _bridge: &Bridge) {}
-+
-+        fn hpd_disable(&self, _bridge: &Bridge) {}
-+    }
-+
-+    #[test]
-+    fn ops_flags() {
-+        assert_eq!(BridgeFuncsVTable::<NoOps>::ops(), 0);
-+
-+        assert_eq!(
-+            BridgeFuncsVTable::<DetectOnly>::ops(),
-+            bindings::drm_bridge_ops_DRM_BRIDGE_OP_DETECT
-+        );
-+
-+        assert_eq!(
-+            BridgeFuncsVTable::<AllOps>::ops(),
-+            bindings::drm_bridge_ops_DRM_BRIDGE_OP_DETECT
-+                | bindings::drm_bridge_ops_DRM_BRIDGE_OP_EDID
-+                | bindings::drm_bridge_ops_DRM_BRIDGE_OP_MODES
-+                | bindings::drm_bridge_ops_DRM_BRIDGE_OP_HPD
-+        );
-+    }
-+}
+Is anyone already working on a patch for this?
 
--- 
-2.55.0
-
+Thanks,
+Kohei
