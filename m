@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439773;
-	b=ul5hKSbdK9oYNA4P+DV2d7wuIrJT2oXuC/fbV5s1r5KXv4/hnCA616JM8N2nLgGmzoQS
-	 wlKB/DmM7MuQteB0sADCw/JcUMEmqsodmXBrbgBXg06t6dAiw8+wk3BA7C98PL7iZH8RP
-	 Miec9CrIyyO3uAFSTblEY3/5o3e6pjSnE8JUJVNHXOyfG95683d/YHZ1l71VywZHvS33y
-	 x9ZVg4noQncVsCRKG2Bi/efpvwK8GaWnzd3GIHfUG5Vlevq5yiP84CxipgASQlKOzEm4Z
-	 rzdiNHIx3GQ74dcxAI3c8LamLqM1e56bh/0yAKb2TRp3z9r0i6tXfhPxMC6xO5GkQyA==
+	t=1797439912;
+	b=Q14DruNv6Pia0Z5Vfi5cxLBOx8Y+tpVAcfwRoypvbookkg7jdS2DtFwd6Vxmmwf3PzN/
+	 X4PmHhDwABgnqfFu2DD+Wz9zgwkwp3kPh9RUIKGAwynUxCsdWyFWiOrsSi8Q8aqRP4K+t
+	 SOwmWbMSCdpjTI56uVfKx954TnmOXuDQlIuYFizPiADTa1G0848Gael6buLLgetyAdO8C
+	 BlDvaWEw53arZGWjlWIKKisvlK3BWYjnPCjiWC0eTxmu2PCFS+8rIEkLs6Ykk/iZZHxwl
+	 6yJqdYeVw/N4pKmtfDIZNupbrj/W2hmYY/mxgwEjZ/Ep95VraxhWUiJiIZRZVMVkIzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439773;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
-	b=MrVlbWYcF0sekc4k8NG+cCym6wed2c3mJt6V92iaJ1LrSElsRZuqVL3VJuUwOs0WwHm9
-	 l5wqg8gejloRAZ52Qu5XkzgdbaTqkeoDxnAsMxT3eO9UDoNH+klPQGc+A6lLSAUpUFd/u
-	 +YUT7qxA7WYnNdWUmSFkNFPOZrAw/VWBUQUiYRvEZtJE0VmWaWiWWXAQRTVpfaUXveDIK
-	 BzLtkNdUXHUJhjq64u8JHtF8A6pHFGO7n9RhFRHWLHQR92Atjd8Tm+b6Nau/h3fa+HTsF
-	 ohZl9GBfI7xyGwWivoSLuadM/86SGqHN0RO9zH6OPYn8t2i8UxDMETlFjFOJqciA8LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439912;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YfigH7/aP4iesUwCDxtxz6wKoLr6hoEkUiSmNl690tw=;
+	b=WJ4d/Y0TDCyYfwEzDID9X4g9TUBLK3HRgFuReI22G6FqYvosipw1DHDTzESMV8belWz2
+	 T0GlsqT6k21TumCKJkU5V6oQWLBCEviEfaxaK2KBtiJWBc0gY7q9kxB6j/GLRRgd6ekDv
+	 JCxSbCdC+CwEeJdqA3nlpfXDEuHQddNWKhBmDEA7+NBC5mgv68JFBtXvEtLrFF1QqUd9+
+	 gQ1NDpgVoiwLthVs6J/8c38qmfcrZWNRGmlQdA9g91LsAhDH2krl56jbDKCBV0yOShuTe
+	 nVOmqYJOAjAIQSETArF4vroPmSHPcF7GQm29Aa7TLPqsbhdhrYwALOkFovaRbYxHn5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0jwOo7v;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD6F606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D04C606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D04C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650C31F0156E
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439773;
-	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Un+f61T2Pl92k0evB/Tg1V4RtT1D4mDoWdIfUcJbZfxa2/q9RtPSj3HUjCN50rFvs
-	 xiU7ZEDVw7guAoCM0YW9mjA6Sri3Kc8irwejAC6vIZ1FDpkRF2k8vOKyl4YyREu2WC
-	 rMSLwU8/OATMqU1YKQl0nMJoJDEjV631/pfYmlvh6CfpWBLo4eXFrfLbpy3n+8g2eU
-	 QDGibTYbM+l2UkuO9HCZZ+WT+QPX1w1maaWeyamLNHym2Tq4b6yjLRcK+duXiKQG3w
-	 mpuAK/K2zS3qeGwq3MUP5wd2DCzTcj3pQ5nr07ilR/bwxPGY66gLnOvyEPtvuZGXrv
-	 vHT7k2KM/RRug==
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso2710793a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:49:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGLGfBRJLXM0YzvcnVUXVPq/XRcVH47WVLf5v8AO8mBYtgOHkv1eSY7uBbKal0UCkHk5uxHO8/WRlH0DBI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVIctKTYRnZ++yvuAu/io3oMU9SPOdJstMe/jok+UVZ2osP+Aq
-	wLOYh4netF3CpWzbyxqtbK1vCThiiChDe+qgilWE8Gb1DAmpsjuOmiFwXCQTccsjgG3RBDzL93q
-	arHAugU6LcTOzE3lr/as8lSm7HakIvow=
-X-Received: by 2002:a17:907:94c5:b0:c55:8652:d132 with SMTP id
- a640c23a62f3a-c5675015584mr228416266b.28.1797439772315; Wed, 16 Dec 2026
- 08:49:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0jwOo7v
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3ea79807fso250772a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:51:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797439911; x=1798044711; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YfigH7/aP4iesUwCDxtxz6wKoLr6hoEkUiSmNl690tw=;
+        b=S0jwOo7v1nNO+G9ytW3bLXm5OqMdh4aiB630e/KKtotOsR443hsDV2faIXiTtl/vKo
+         dBkzHqcVG37Dol6UpoWCL5wRSNJKkxaYWSvdA681w7EGgAQv17+JBkbcUY7eGnS2A5Xk
+         V8n6o2zikeXly00MHI6Opzow45j47p1v1J/r1bcPuNVljSDnn+9Vh9URG8wsOzeW2bQH
+         LxdlMQfMNSRNwFITq0StUzEyj/4NTGvfldm3K6QspWpTZWaods9Lo4ZHfnwE2DKddm5C
+         mrqIwJAyVJVD6C35d5lQHm/3QXS2XT0ixHvhXx8+anHiQsnUKIX3FMD2PE4S9nHht+OC
+         kY4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797439911; x=1798044711;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YfigH7/aP4iesUwCDxtxz6wKoLr6hoEkUiSmNl690tw=;
+        b=04s+egNfHyXc5rDW8LQG3fD4FT4gNJAQZEVuD636ypltVsf6ptcJygbhQRK0X5kqj0
+         KkbCdgbjPgPAy8tzsUgPFfNnzzrwdP9Ct64wasVVmP/aWNCl4GntBfRM7Q9OKmZ15QFZ
+         qoiUCzZL3xGYgXIZAoX3qKHl/zc2wcc2cOVImy2Aac/M0v5uyIqdjGAfc2w//E31Ruko
+         61Bb5R/EAmSQQ0nG3igRLn4CLbpWV13pNJR+1m/pkySafNPdqJA5el3RK7UZr41GxfiX
+         YM1aFC6x0BaG6wK6P5l50fMjd90gKLKuNObuHOeu3Yjn6zQM1ILFA7jyB3ugyU7Bt6jN
+         t/wQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTj/iI1gCgo2tq3ctJcm7yoxfqsALVhQXY/xMzlyZjzLGUn0DQq5AFr/Z/KR5oo/rokFAKrKTyAWeUiL0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQK1r/kJkVdb7rs1j7/IFk31+fTZc9DtdZT2039wW6E62Zpz9+
+	7fpS3jkH0pHvzyuEMBqz6BB86DaWyrW7hnuwrguv75KQ/Q7HD8zjLgs=
+X-Gm-Gg: AZFdTZfIYs6qyPgjuITzi1LZAwJnzRWwavtRAfKaDTfYp4TwjyVXJ8oj1K3KdbOghCp
+	nEVNIw4apqJeFCWIHSeD0CN9tPBrk3iBNqn9kY4vgOrneorPe7EvBCx8VvlapdmIyNzCkDl4mUw
+	DA/Dub9z485HU3aWRHvtnX0l/lvOalrUwCVi0fEsf+zD518hpsymyzAqa1Pbpr8FFu0A+ovUjWI
+	a81YtZjJZwF1eFYweB3NxdeOswV/7MvDsa+J0k6hJ8jA8zvfS6+9dnnLkfyoKAL8FkWgfWBB/IF
+	nDPpgPXYlInkRd7fK/Yz60YC2qchQR1Lr2Bu4h1i+ivgbPK/V45ROW9HQh4GXWFhM4dVKl8iJDo
+	kUMVy+KOrCnjINxKB0NqPJ/NLK9oPO1GUFsZrejspw5vf1TGWhCAP33vwLdpivx7jT3Jlq4mCnu
+	0Jj5rH0JZ7BQMjJtdueR0pedy0v6tLHW5VwNklNkGt0Y1osGzNcbGFKfsWLqu/qcAhGWnIExHGV
+	pKazieDwElhk45iTS9lvBgDyKNF8bCNsnHNrJXrISKtYR6+acgt+ZmTP2dXqnKDg9tiI0vaIgoI
+	Pt1bkcHfqY6LmT6NHlFh1VE6vS2/hrXfKsEVxtTBaP0CmDKzei/bztve1gf+EuzNalqpKcdDzf7
+	AUlpVBY5fZi0DrA==
+X-Received: by 2002:a05:6a20:958f:b0:3fa:6e4a:a31b with SMTP id adf61e73a8af0-428316d5a2cmr3754495637.51.1797439911050;
+        Wed, 16 Dec 2026 08:51:51 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf90c99sm3229672a12.28.2026.12.16.08.51.47
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 08:51:50 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Iyappan Subramanian <iyappan@os.amperecomputing.com>,
+	Keyur Chudgar <keyur@os.amperecomputing.com>,
+	Quan Nguyen <quan@os.amperecomputing.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: xgene: release the SFP/RXLOS GPIO on remove and probe failure
+Date: Thu, 17 Dec 2026 00:51:44 +0800
+Message-ID: <rc-900-20261201-vc-503-c0a8c5be4dd5@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,97 +104,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com>
- <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com>
- <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com>
- <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com> <20261216025221.14837-1-lianux.mm@gmail.com>
-In-Reply-To: <20261216025221.14837-1-lianux.mm@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 08:49:19 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
-X-Gm-Features: Aa3M54obkeWE-qOLMX4umlt437pcJmhMFYjUwSMHM2EXUYp-r3HChL7C9vd5OK4
-Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
-Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: Nhat Pham <nphamcs@gmail.com>, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, 
-	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
-	herbert@gondor.apana.org.au, davem@davemloft.net, 
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 6:52=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> Hi Yosry,
->
-> On Tue, Dec 15, 2026 at 11:24:29AM -0800, Yosry Ahmed wrote:
-> > It would be interesting to see how real data from production workloads
-> > is disturbed across classes.
->
-> I suspect sandboxes running similar workloads often have anonymous
-> pages with similar data layouts. With zstd, those pages can compress
-> to similar sizes and put a lot of pressure on one class->lock.
->
-> I'll work with our sandbox teams to test this on production workloads
-> and compare the distribution of objects with contention per class.
->
-> > Do you mean collect the data statically, or dynamically shard classes
-> > at runtime?
->
-> I initially thought picking one class to shard at pool creation would
-> be enough. That's what my prototype does today.
->
-> What changed my mind was a test where four classes each held about a
-> quarter of the objects. The 1568-byte class accounted for 42% of the
-> sampled lock acquisition time during reclaim. During refaults, the
-> 816-byte class took the largest share at 50%.
->
-> So yes, I'd like to explore adjusting the number of shards at runtime
-> based on sustained contention on each class.
+On XGMII ports with rxlos-gpios or sfp-gpios, xgene_enet_gpiod_get()
+and the link work's xgene_enet_gpio_lookup() request the line with
+gpiod_get(), but neither xgene_enet_remove() nor the probe error path
+ever calls gpiod_put(). After an unbind, a module reload or a probe
+failure past that point, the line stays requested and keeps a reference
+on its gpio_device and on the GPIO provider module. The next probe can
+no longer request it (-EBUSY), so the port silently loses the SFP
+rx-loss check and reports the link from the MAC status register alone.
+Root can trigger this with unbind/bind or a module reload, e.g. on APM
+Mustang.
 
-That makes sense, it surely depends on the workload.
+Put the descriptor, if one is held, before free_netdev() on the probe
+error path and in xgene_enet_remove(). The link work cannot run at
+either point: it is first scheduled from ndo_open and then re-arms
+itself, and ndo_stop stops it with cancel_delayed_work_sync() before
+unregister_netdev() returns.
 
->
-> > [...] However, sharding classes like that will often come
-> > with fragmentation so we need to take that into consideration.
->
-> I did see extra fragmentation. For the 288-byte class I mentioned
-> earlier, four shards used 40 KiB more than the minimum needed to pack
-> the same objects into one unsharded class. That's just after the
-> initial fill.
->
-> In a separate test with the 32-byte class, I started with 131,072
-> objects and repeatedly faulted half of them back in and swapped them
-> out again. On the 12th pass, with 65,536 objects still in zram, I got
-> these counts of 4 KiB pages (median of three runs).
->
->                              1 shard   4 shards   Difference
-> Before compaction                822        953     +524 KiB
-> After explicit compaction        512        514       +8 KiB
->
-> The gap varied with the access pattern. Across all 12 passes, the
-> median at half occupancy was 1,024 pages in both cases. I haven't
-> measured the latency cost of compaction yet.
->
-> > [...] I would honestly
-> > start by looking into the current locking schemes and if they can be
-> > changed or optimized to get similar results without sharding.
->
-> That makes sense. I'll look at the critical sections in zs_store()
-> and zs_free() first and see how much we can gain without sharding.
->
-> I'll share what I find as I go, including any early results from the
-> sandbox tests. I'd be happy to compare notes with you and Sergey
-> anytime.
+Fixes: 27ecf87c8a9d ("drivers: net: xgene: Poll link status via GPIO")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_NET_XGENE=m, CONFIG_ARCH_XGENE=y, CONFIG_GPIOLIB=y (object only, no new warnings).
+Not runtime-tested.
+The path runs when root unbinds/rebinds or reloads xgene-enet on an XGMII port with rxlos-gpios or sfp-gpios (in-tree: apm-mustang.dts), or when probe fails after the GPIO request (device data).
+Found by our LLM-integrated static analysis tool under development.
 
-I have an RFC out that batches class->lock in zs_free(), maybe check
-it out, we are looking for extra data about how often a batch would
-have objects in the same class in production workloads:
-https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.org/
+ drivers/net/ethernet/apm/xgene/xgene_enet_main.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-While looking into this I vaguely remember checking what operations we
-do under class->lock, and I think perhaps some things can be moved out
-of the lock, but I don't remember and I didn't look too closely.
+diff --git a/drivers/net/ethernet/apm/xgene/xgene_enet_main.c b/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
+index 35ea9a024736..0e3be3a7d6e1 100644
+--- a/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
++++ b/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
+@@ -1674,6 +1674,12 @@ static void xgene_enet_gpiod_get(struct xgene_enet_pdata *pdata)
+ 		pdata->sfp_rdy = gpiod_get(dev, "sfp", GPIOD_IN);
+ }
+ 
++static void xgene_enet_gpiod_put(struct xgene_enet_pdata *pdata)
++{
++	if (!IS_ERR_OR_NULL(pdata->sfp_rdy))
++		gpiod_put(pdata->sfp_rdy);
++}
++
+ static int xgene_enet_get_resources(struct xgene_enet_pdata *pdata)
+ {
+ 	struct platform_device *pdev;
+@@ -2105,6 +2111,7 @@ static int xgene_enet_probe(struct platform_device *pdev)
+ 	else if (phy_interface_mode_is_rgmii(pdata->phy_mode))
+ 		xgene_enet_mdio_remove(pdata);
+ err:
++	xgene_enet_gpiod_put(pdata);
+ 	free_netdev(ndev);
+ 	return ret;
+ }
+@@ -2130,6 +2137,7 @@ static void xgene_enet_remove(struct platform_device *pdev)
+ 	unregister_netdev(ndev);
+ 	xgene_enet_delete_desc_rings(pdata);
+ 	pdata->port_ops->shutdown(pdata);
++	xgene_enet_gpiod_put(pdata);
+ 	free_netdev(ndev);
+ }
+ 
+
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
