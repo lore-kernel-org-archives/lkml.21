@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797424508;
-	b=DGgR5XS/+80qLoPcCScqn9WL8Vqx/qN/wgja5CddFuxICu/mem0TUHZDaQWY/+i+iez8
-	 gXRlKj/Byk57wDfipCr8t6AmZMV1Je+SeslmfA7W62z2raOcdK4dRtXo0k8rn2xte98s3
-	 WDuFuksy2Q9GtSOLFMDPUpOiDPREvQLwTA3ZIOt1nWSlvivOJCl4lP8P98w++DqpL2O2R
-	 xbOtolINBaRnpTm1aFD3NdOtujWmJ54rgs7tOU8EruzzCz1cr8OmPEUy1K2Li60dGUgIm
-	 WHKhH7tCSeJeaAB7wuY4oUOYMRKpA+hATBoPsz1HYR147witOUoIrHXyjZbmp6nuE6w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424508;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HE7zXQQNG4bqOCnZGJVV/AdZ4EfKKq153lnd4hW99w8=;
-	b=NS1P46y7xz5PylVGz+CPICwJJFXEIfjx8qVsBhCbnrAB87X8zqalIiyT5h1w95F7zpOl
-	 wdhiOJw85mH3t6xSgwQQmE452OI8W1diT35ziGX4ERMVJ9+xfh9wPb2QDY64IQ/D6XZnx
-	 dtCUfAv9I389eEdVH6bnqiXOQEDGne3T3V4h5vUyWP3qooqdevhMHgHEGoN8Vaz+AKJjC
-	 WiNvcxAUzpxmszbGY2xK2OKd0HO1wwTqbKHdUPIYlMGEJPlVfBE6D425Lf4ibqNdihc6i
-	 g/0DKzemxxooYGuzcURRXFekiCD0XrsXPNC3y+jW5d1jryXYJ5gpnakDYwPfybb2C0A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=W1mFB3Mg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.67
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013067.outbound.protection.outlook.com [40.93.201.67])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797424532;
+	b=oGzTrbb7V34RW7t7Hq8K7J29htGqr7WWfwyrNBVuLk07BRzdHYeT/po+bxx9pkz+L+AD
+	 Vba4WZxhWNnu+/6VD379xagTygA/J2fiMvZTII5u+sUU0+FL3ncQdFdlMj1TXeTMfA8jB
+	 cP+NVelATVpyWCxKzpQjrd9rTisl5dcfoa7m/d4lohMNlGTv7EjeS/JRyovYJOgE1+Ewv
+	 dFMiuHIHwx52ogAFySs6cc6DhD8habzEUuLLfYot0gFjAVo0J+STX7JhbzQ8cbXyiM9RZ
+	 bueBUhNnWYS0apraIfZWHRBfJsf9TSU0ydcaE53OcO5Bj+prynqFe5yvqH0wi3rJfvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424532;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cQQ3S6sIzW+XRdVUIDyRvGrzrglWWWpVeA+lo4t5TQU=;
+	b=LH37Jz1B1wMUWhWS2kqupNnffJO4I2I0Sy5Mso5TLMoCditu562SsLupWDnZjEX6amt4
+	 kkzfNgBx+BDAGCuvYy3HIa2HNpyNzNOBBf9l/0I+MVKfyVUYf49k5xmXdX39/hbp187I8
+	 dPhTWuU09WuPXRP4inBn+QrWQ67nW2oO+1S/XFEenxFugtanoDeLX3SyFzrL5xQCtj6IG
+	 fHHjraXwYRZ+kwzu7sccFMViUv8WXwW8LIbiasje/LB6ltoGL9dmK6v+SmBvUtbTFuyBO
+	 JnjEzlPK/rjkt04V6n/O4jggWDMU8iKl2z3e0PwfH4hIlj6DIkLhQgTkpRGCFcHmfWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0aUl2t9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E37606A31D;
-	Wed, 16 Dec 2026 12:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E37606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A21606A333;
+	Wed, 16 Dec 2026 12:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=W1mFB3Mg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=g0mhPD42q4t45qMFw1IBtnr+/3z7PW1sWlmCybbjmzhvIrnS5tl1tTCVdjgYj+862RLsNNGJrvfWBBkgAHGI406Q0quF49fhQIG6NFf0eO9O1zoZhBvnHQsejiksmgcgc0gxX5lp965wz39VSYAUkuy3f6LHNGYaFFaN4E0Wi/xe+LAMaEh53RywdvttK3CG0zIUddUsl2e2N7G7MNnQI1ausP7B/jD7vkDnW9XTv7yHH4S45hfEZ0hy/216VSnXqoOuFzN33QWM5u4yptM5ClfvvtW2afBIaOrB4JF5eOuWhCwHJ0oTq0B9a22IoGo07IljK8phF0hBP5xfDRKgfg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HE7zXQQNG4bqOCnZGJVV/AdZ4EfKKq153lnd4hW99w8=;
- b=v2/NVMGJ3qXVPJe6gj9PlnvpbXE84mkrl4t0WWfhiF5oji5jYdk/9oaO6PziEu2oIeVpQ9h0F5nTt6p50AdJslNpGB3V+h/6LPjcIm0nmNk0Dm3pSDD0VqgyaAXoqYiK9uRKLFoced4xvv9Jc/2AeEZ+PJak/rFHaWIF0aNQvj6LbXGpj1Dzlb4xuJypW8gQyTrGlTKAFyDFZvmrDNzXWMsRx4lzbUE2bzx8Kv/ZbbK9bqO5gYMCKymNSsoJxgntZPjL8DjfGm24XJrRuvktpvST9kb0kr1TmgkOPaWD56ecH88SET6LzV9CnTpKvjgIC+Ora1rZyEjLoixR9kvCNQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HE7zXQQNG4bqOCnZGJVV/AdZ4EfKKq153lnd4hW99w8=;
- b=W1mFB3MgeIwAle3WEEeVTO+mlaWdCrXod6YX8xuy53TE2E1ytlCoGkyQsIpcUv8ozrc2bTSWcpS9ERRCKZBZnloSaog2WsyWCvIQ3ekRZDJTutGpxqT8j+p4oTDkiX4iJwur5C2Qj5lJKXeb9n+YR+XI5UfUBLwhi8IdzoR9pW8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SACPR12MB069464.namprd12.prod.outlook.com
- (2603:10b6:806:541::5) by DS3PR12MB524383.namprd12.prod.outlook.com
- (2603:10b6:8:608::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 12:35:03 +0000
-Received: from SACPR12MB069464.namprd12.prod.outlook.com
- ([fe80::890d:2b20:66fc:7b42]) by SACPR12MB069464.namprd12.prod.outlook.com
- ([fe80::890d:2b20:66fc:7b42%4]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 12:35:02 +0000
-Message-ID: <b4ef7bd8-b200-4161-ba1a-6a046446aa03@amd.com>
-Date: Wed, 16 Dec 2026 18:04:54 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/3] net: macb: Disable copying received pause
- frames to memory
-To: Nicolai Buchwitz <nb@tipi-net.de>
-Cc: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Conor Dooley <conor.dooley@microchip.com>,
- Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, git@amd.com, vineeth.karumanchi@amd.com
-References: <20261215103115.3694808-1-tarun.maddipatlavenkatasaikrishna@amd.com>
- <20261215103115.3694808-3-tarun.maddipatlavenkatasaikrishna@amd.com>
- <acf266cbba057547484200e814f46145@tipi-net.de>
-Content-Language: en-US
-From: "Maddipatla Venkata Sai Krishna, Tarun"
- <tarun.maddipatlavenkatasaikrishna@amd.com>
-In-Reply-To: <acf266cbba057547484200e814f46145@tipi-net.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0aUl2t9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91C041F00936;
+	Wed, 16 Dec 2026 12:35:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797424532;
+	bh=cQQ3S6sIzW+XRdVUIDyRvGrzrglWWWpVeA+lo4t5TQU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=g0aUl2t91E3nI/akN1PUJmgciZVhaKx+PBWQ9zG8JrS6RSl7bg5MHDx6m+o7KhQid
+	 Djq4u7vEzJrPUb7/YG0Kyc0rY2ww/M4YFCLn6m6cZMw9jN8nOSKngPCtV36TeS+TCb
+	 q8mnQjdWthw4hrDNjzDC3K5xNIOgS9PKAzowmz7o+ygLWDg642AdficHh2JET5jfkN
+	 eN4i3oosaxy3vnwmGbTkJj1ExB/70APaFep9mDotCbDZ4IKrKqsKNSPvnpkZs5YcrY
+	 jNfI6Ta4yIyT11QM+O17uzjIIQQ3pDKRS8veEb6+7hjI0VefG4Nx79qR9skwpx3czs
+	 /bMwTV9E56nsQ==
+Subject: Re: [PATCH net 2/2] selftests: net: test tunnel metadata after the
+ link netns of a device
+From: netdev-bot+sashiko@kernel.org
+To: vjardin@free.fr
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, shuah@kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Wed, 16 Dec 2026 12:35:31 +0000
+Message-ID: <179742453111.3136.2611788839263744854@kernel.org>
+In-Reply-To: <20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-2-99ce1c07e215@free.fr>
+References: <20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-2-99ce1c07e215@free.fr>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: PN4P287CA0084.INDP287.PROD.OUTLOOK.COM
- (2603:1096:c01:26b::17) To SACPR12MB069464.namprd12.prod.outlook.com
- (2603:10b6:806:541::5)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,94 +64,277 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SACPR12MB069464:EE_|DS3PR12MB524383:EE_
-X-MS-Office365-Filtering-Correlation-Id: fbe19466-ff69-4f6a-7529-08df5b710159
-X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|18002099003|22082099003|10067099003|261022105027099003|261021135927099003|261021121427099003|261028144727099003|261026140227099003|261102123227099003|11063799006|5023799004|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	X/+/sgrIb3UanHgnvwComrDjSgA61RO4miGKnylZFKxCci8/M/CJda+FlH/ArsbVzO3LcyjWFbdN7EUezzeXmnUBPAVagGmjgNwMoWrgDws1qrQkWIFYi4Nf4kVCF4HtCRRTOD6/qWUd+vsVs2hzqWTuLh75BwJ+UitJB13wMQBLPP90YPo4jID5d4qRKjodcfz02un8s2TpqNAZDyM3HUh6L4M/3W1Nx4y/G0jyi9+vxW084hq8nHMCXgIYFcJ1pQunx8nis3YM7gk86GSjFH3aOI3lbtcvw91/95Z4SrmpCm9vMOfSb4ijJk8H3vuF082MoD1lRdhsM6fVaqxEgktVri2LeuQ/R3j2b/OXhYmAzECEfgeAbyPLzyOFzl8bZGb0geqjHiQ9SjeWM0f5PAbZOHHJrYteBBKysbBRVJyB5ambl7X8jGaPchLE564bjZcW+FNGAxNmGqeuyHKq7WHBAjDOmCGrxzfbnDzg/yw333b267ZFI7UJM2PcozXOj7eEFjhT4BREetTa010B4cxvNrm80NZI8iX+x9wEYrYk8KhgqcTwgzk1omuV2Q+3FRiVDCmMbPF2kn5xpYydomOO+5ZAwV1BQsNbUC0N8fiMPZLLxlQGMCeRN6W5Zi5XXsAfpogZwhyMGkhOJsaakLqnGlPwbS1e/I9qMc2OE/Q=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SACPR12MB069464.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021135927099003)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003)(11063799006)(5023799004)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SXFGOTI0UDlxZjl0ZmU3QUh6eUcwWnBkeWJpSm5MSHNjZzM5ZFd4Sk1nckFL?=
- =?utf-8?B?WkpVSTdsOEJyS1h1MEZ4NnBON2g0bFBoY1M2cmgrQmxLNG5zV3UyR0FDd01Y?=
- =?utf-8?B?RFNCcFJSb0hhcDZSVEM3YjhnK3RaMi9abzlpcW9ucmJBV3lReFl0aEVWTVpj?=
- =?utf-8?B?SlRMN1FObENheCtTT0FYcnE2Z1h5ZmNoblM3MjhITDRSZ1ZmSU1LZW9naHA1?=
- =?utf-8?B?Y2M4M1BJUWNBUFZOelQ2UVc4S1VLZGRWbXNZeDdQTTYxcjVrbHFtMkhGRTZW?=
- =?utf-8?B?ZlZxMmlDWklObytRdEQveUx3Rk5Ec2ZjMEpXN29wRHY3dm5ZQlNvdjdIYUVq?=
- =?utf-8?B?Sy8zVkZST3RMcGhmZWVlWE9DUXpzQjV2WTRtdzAvRTh6M0w1aUVEcVlnMFdG?=
- =?utf-8?B?OXlheXF2cGF6QnpZV0pOalMxa0UyRDZocmNGeWNXbkh6cExzWlNIS2JDOGc4?=
- =?utf-8?B?c1hPdzJYbnRlR3R4U0dsNXpZY05LSTcxcWZBL1Rab1JjTmVYdWg3cjkybTBL?=
- =?utf-8?B?aklJNTVsbVhaMU0wMWdvV3I1U29IT3RhdXpHOGlGN0RiRUM3cjQrc2Izendn?=
- =?utf-8?B?SjhOWWRDaG9aNXVXU2lhR0o4L0szWkVwUVQ5MFlTd0dTcE5FQndhU2RkR1Qv?=
- =?utf-8?B?TWVZQmU2dTBuTnUwcEpkVG1pUHEvYkd5OWZkVjJkRXRDTGxTNVBxSjl2WWVP?=
- =?utf-8?B?ellKZHhQaEdES003YzYzODR2c1loajdpSXBXTk5JeEM1SWJrM1NCc2dJMG4x?=
- =?utf-8?B?aDl5d05Ta1ROUU12Ny9MdUNKYzllQzNNaU0yK29pc094dTZjL04zY2RaMlFM?=
- =?utf-8?B?c1NsYlhSV3ZnZnRLeEp1TEE3RVpyeXBwVmp4UkQwYWVhNjBiUWt3Z2k2b3dK?=
- =?utf-8?B?SEtod3NxMjJ5WVhnS0Q4a3B2dTdRbEtuTlp4Wm9qeXpVRk5ab0tPTGFtVUt1?=
- =?utf-8?B?NWFqWUhrM1BsalFPdzNNNG9xMTZTYktqV0lLNzBEZmFBNlVQUlg0eU5QRlM0?=
- =?utf-8?B?VTdXKytuVlc4Z1E1YmZMaHkrZXB4MHgvNjkxenhlSENJeTNNWDFsTzUyc3A2?=
- =?utf-8?B?cE1kZzRGU2svVHhJTFU5YXNudkhXMW5UQjVBVXVoaEIxQVR1eVF3TmkrcVNp?=
- =?utf-8?B?cWZnYktadmhodFZUa0dFa1V0cDhLV01nbHRFUkUxNkVwSm1NZndpbUcvL08x?=
- =?utf-8?B?THBvNTRLendBYnkzZTk5RS8ySVZuUlZKQzdXZVpGcVFrWmxFNVdPTkpsVFFY?=
- =?utf-8?B?WDloL1lZU3RDaTVET2dmSTNoNklIUUc5QXNYREZkVzJjUXIybjlTdGEwVTVn?=
- =?utf-8?B?WGJyRjhMQzlNdDBoN3drVDdBUGRqVWUwaGtYVjZMSDMrRDhmbnpRelplNFMy?=
- =?utf-8?B?ci9vUHVrZklQRWUvU0F3S0lTTEFyT2lKei9lWUc4eFVTWHpGSWRxa2RCWmcw?=
- =?utf-8?B?OFhzcTBZZ3ZNOXFvTlZxTERabVducEJKMTZrSHZESFcvZDhRNkM1OTh0cEtz?=
- =?utf-8?B?VnVHWEFXbnB0NEo1czlXOFQ0bDBiaUZKRGE5ZUkzRVBia1NOS0Q2K3VuRmZm?=
- =?utf-8?B?NkR2UjhpWEVSUDVqUUdteVQ3S3ozN2JUZmxhaTBGZnExaGVaa3JpVWROQ2dD?=
- =?utf-8?B?R3pZSXoxbXJpZlZQcHlYS1JmaTVNYmdseWlySXI5amtDdDRnYzhlUTFkckJS?=
- =?utf-8?B?MUM4ZDZzNzJWdTczKzhZMWRZWVluakJVTWZZY29QVWZSM2J5VjcwQmdjMlpm?=
- =?utf-8?B?SCtjOW9RcTBvdFhCWnhGb2pNWWJaZUJVYXNwb1hFL01MRUpRMXFvZmVhZHlH?=
- =?utf-8?B?MjN3dTVVR1B2WWFCbnFoU2RoNEUyYWhSNVlxeUNObjRxYk5UQm5LL1JMQSt3?=
- =?utf-8?B?eTJFZTNWMGRSdkZxc1VoQUx6TVd1T0hpQU5CRmhiUlZyTG1ETGVHN0kvTVpt?=
- =?utf-8?B?OS9ud3R0VjJRZyt3K0lrV0F3ZVNOVG9KNEpCcHZrREZHSXpWdVpsOHAzb2Vw?=
- =?utf-8?B?T1gvaVJFbnZQa0FrY0RwQjlPM1h1TVY4bVpxSzQ5TExNdmkzV0NVdkVZaWJa?=
- =?utf-8?B?dWVkQThLZE55a3ExSGtSbGU5a243NXpwQ0JDSFZHSDBZUUdwYklDQ3FjREdu?=
- =?utf-8?B?YUVpQkxsR3UzSGwvR05Ib3ZCck9KZ0xIYVZIbVVQU2JRc0V2bk9JRmJidXlV?=
- =?utf-8?B?dFM0cWxtZkErQnRJT3BBUTFhV0J5RGhNSVRWWVZ5cU1tYmZQTDVjUU1oUTYy?=
- =?utf-8?B?NVRBZ0d4Ui9IYitkNU9sbzRSZkFWV3B5eVp0WVNHclkwaVprd05xVzlEQmE1?=
- =?utf-8?B?WGRSK3hSeUl4TDZhTkMyQ0k4UmdERXlWQnZDdzVMTE5YeGFoNUQ5Zz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fbe19466-ff69-4f6a-7529-08df5b710159
-X-MS-Exchange-CrossTenant-AuthSource: SACPR12MB069464.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:35:02.5068
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: e8m+8ylvBNfToGhavQWYre0iNPxtetDHScKLoUyYxX24Y21aGLQqaGG400i52PhnodCgGueA6zi8k9MWb0RCQA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR12MB524383
 
-Hi Nicolai,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On 12/15/2026 8:57 PM, Nicolai Buchwitz wrote:
-> On 15.12.2026 11:31, Tarun Maddipatla wrote:
-> 
->> [...]
-> 
->> @@ -990,6 +990,8 @@ static void macb_mac_link_up(struct phylink_config 
->> *config,
->>
->>              if (speed == SPEED_1000)
->>                  ctrl |= GEM_BIT(GBE);
->> +
->> +            ctrl |= GEM_BIT(DCPF);
-> 
-> With rx pause off, pause frames are now dropped without any action. Set 
-> DCPF only with PAE?
-> 
-Okay I will make this modification.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
->> [...]
-> 
-> Regards
-> Nicolai
-Regards,
-Tarun
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new regression test
+  tools/testing/selftests/net/udp_tunnel_md_netns.sh reports `ok`…
+- [Medium] selftests: net: unchecked setup() commands and missing
+  ksft_skip checks
+- [Low] In udp_tunnel_md_netns.sh, whether the bug triggers at all
+  depends on fixed sleeps.
+
+--
+
+selftests: net: test tunnel metadata after the link netns of a device
+
+This adds udp_tunnel_md_netns.sh. The script moves a bareudp device from
+netns "under" to netns "over" and attaches a tc tunnel_key action with an
+IPv6 remote in "over". It then deletes "under", creates and deletes more
+netns until the struct net of "under" is freed, and deletes the action,
+noting that only KASAN can report the bug.
+
+> diff --git a/tools/testing/selftests/net/udp_tunnel_md_netns.sh b/tools/testing/selftests/net/udp_tunnel_md_netns.sh
+> new file mode 100755
+> index 0000000000000..f896df71afb93
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/udp_tunnel_md_netns.sh
+> @@ -0,0 +1,86 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
+> +#
+> +# A bareudp device that is made in the netns "under" and lives in the netns
+> +# "over" sends from "under". In "over", a tc tunnel_key action gives its
+> +# packets an IPv6 remote. "under" goes first, then the action: the tunnel
+> +# metadata of the action must not have kept a route of "under".
+
+[ ... ]
+
+> +RET=0
+> +
+> +ip netns exec "$over" ping -q -c "$PACKETS" -i 0.2 -W 1 10.1.0.2 > /dev/null
+> +(( $(tx_packets) >= PACKETS ))
+> +check_err $? "the tunnel does not send"
+> +
+> +cleanup_ns "$under"
+> +busywait "$BUSYWAIT_TIMEOUT" bash -c \
+> +	"! ip -n $over link show dev bareudp0 > /dev/null 2>&1"
+> +check_err $? "the device outlives its link netns"
+> +
+> +for ((i = 0; i < ROUNDS; i++)); do
+> +	setup_ns tmp || break
+> +	cleanup_ns "$tmp"
+> +	sleep 2
+> +done
+
+[Severity: Low]
+Does anything here confirm that the struct net of "under" has been freed
+before the action is deleted?
+
+In net/core/net_namespace.c, cleanup_net() does not free the struct net
+itself. net_passive_dec() puts it on defer_free_list. The next
+cleanup_net() run then frees it in net_complete_free(), after
+rcu_barrier().
+
+The busywait above only shows that cleanup_net() of "under" got as far as
+bareudp_exit_rtnl_net(). cleanup_ns() in lib.sh only waits for the name to
+disappear from "ip netns list".
+
+So each round of this loop queues another cleanup_net() on netns_wq, and
+the fixed sleep 2 is all that covers it.
+
+The same applies to the sleep 2 after "tc filter del". It is the only wait
+for the chained RCU callbacks that end in dst_destroy().
+
+On a slow or loaded KASAN VM, could the bug be missed without any sign? Or
+could the splat appear after the script exits, so that a harness scanning
+dmesg blames the next test?
+
+> +
+> +tc -n "$over" filter del dev t0 egress
+> +check_err $? "the action is not deleted"
+> +sleep 2
+> +
+> +log_test "Tunnel metadata of a tc action after the link netns of its device"
+
+[Severity: Medium]
+Can this test fail on a kernel without the udp_tunnel6_dst_cache_usable()
+fix in net/ipv6/ip6_udp_tunnel.c?
+
+All three check_err() calls seem to pass on an unfixed kernel as well:
+
+- the first udp_tunnel6_dst_lookup() succeeds, so tx_packets reaches
+  PACKETS either way
+- bareudp_exit_rtnl_net() of "under" calls __bareudp_dellink() either way,
+  so bareudp0 goes away
+- "tc filter del" returns 0 either way
+
+The use-after-free happens later and asynchronously. The flower filter is
+destroyed from an rcu_work, and then:
+
+tunnel_key_release_params()
+  dst_release()
+    ... dst_destroy()
+      metadata_dst_free()
+        dst_cache_destroy()
+          dst_release() of the cached IPv6 rt
+
+A second call_rcu then runs dst_destroy() on that rt. It reads dst->ops,
+which points into the freed "under" struct net. This all runs in RCU
+softirq after the tc command has returned.
+
+The script never reads dmesg. tools/testing/selftests/net/config does not
+enable CONFIG_KASAN.
+
+log_test() only checks RET, and only check_err() sets RET. With the
+in-tree config, this reports success even when the fix is reverted. The
+same happens on a KASAN kernel without panic_on_warn or kasan.fault=panic.
+
+The header comment says the tunnel metadata of the action must not have
+kept a route of "under". Nothing in the script checks that.
+
+Could the script compare dmesg before and after the test for "BUG: KASAN"
+or "use-after-free"? Alternatively, it could skip when KASAN is not
+enabled. Either way, the result would then depend on whether the fix is
+applied.
+
+> +
+> +exit "$EXIT_STATUS"
+
+[ ... ]
+
+> @@ -0,0 +1,86 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
+> +#
+> +# A bareudp device that is made in the netns "under" and lives in the netns
+> +# "over" sends from "under". In "over", a tc tunnel_key action gives its
+> +# packets an IPv6 remote. "under" goes first, then the action: the tunnel
+> +# metadata of the action must not have kept a route of "under".
+> +
+> +# shellcheck disable=SC2154
+> +source lib.sh
+> +
+> +PORT=6635
+> +PACKETS=3
+> +ROUNDS=3
+> +
+> +tx_packets()
+> +{
+> +	ip netns exec "$over" cat /sys/class/net/bareudp0/statistics/tx_packets
+> +}
+> +
+> +setup()
+> +{
+> +	setup_ns under over || return
+> +
+> +	ip -n "$under" link add d0 type dummy
+> +	ip -n "$under" link set d0 up
+> +	ip -n "$under" addr add 2001:db8:1::1/64 dev d0 nodad
+> +
+> +	if ! ip -n "$under" link add bareudp0 type bareudp dstport "$PORT" \
+> +			ethertype ip; then
+> +		echo "SKIP: no bareudp device (kernel or iproute2)"
+> +		return "$ksft_skip"
+> +	fi
+> +	ip -n "$under" link set bareudp0 netns "$over" || return
+> +	ip -n "$over" link set bareudp0 up
+> +
+> +	ip -n "$over" link add t0 type dummy
+> +	ip -n "$over" link set t0 up
+> +	ip -n "$over" addr add 10.1.0.1/24 dev t0
+> +	tc -n "$over" qdisc add dev t0 clsact
+> +	tc -n "$over" filter add dev t0 egress protocol ip flower \
+> +		action tunnel_key set src_ip 2001:db8:1::1 \
+> +			dst_ip 2001:db8:1::2 id 1 \
+> +		action mirred egress redirect dev bareudp0
+> +}
+> +
+> +## Main
+> +
+> +require_command tc
+> +
+> +trap cleanup_all_ns EXIT
+> +
+> +setup
+> +ret=$?
+> +if (( ret == ksft_skip )); then
+> +	exit "$ksft_skip"
+> +elif (( ret )); then
+> +	echo "FAIL: the setup of the test failed"
+> +	exit "$ksft_fail"
+> +fi
+> +
+> +RET=0
+> +
+> +ip netns exec "$over" ping -q -c "$PACKETS" -i 0.2 -W 1 10.1.0.2 > /dev/null
+> +(( $(tx_packets) >= PACKETS ))
+> +check_err $? "the tunnel does not send"
+> +
+> +cleanup_ns "$under"
+> +busywait "$BUSYWAIT_TIMEOUT" bash -c \
+> +	"! ip -n $over link show dev bareudp0 > /dev/null 2>&1"
+> +check_err $? "the device outlives its link netns"
+> +
+> +for ((i = 0; i < ROUNDS; i++)); do
+> +	setup_ns tmp || break
+> +	cleanup_ns "$tmp"
+> +	sleep 2
+> +done
+> +
+> +tc -n "$over" filter del dev t0 egress
+> +check_err $? "the action is not deleted"
+> +sleep 2
+> +
+> +log_test "Tunnel metadata of a tc action after the link netns of its device"
+> +
+> +exit "$EXIT_STATUS"
+>
+
+[Severity: Medium]
+Can setup() return 0 when part of the setup has failed? And can it
+return ksft_fail when a feature is simply missing?
+
+The script does not use set -e. The only commands checked in setup()
+are setup_ns, the bareudp link add and the move of bareudp0 to "over".
+Everything else falls through, and setup() returns the status of its
+last command, the tc filter add.
+
+So a failure of any of these is hidden as long as the tc filter add
+succeeds:
+
+- the IPv6 address add on d0
+- the link set up of bareudp0 or t0
+- the 10.1.0.1/24 address add on t0
+
+The IPv6 case is easy to hit with CONFIG_IPV6=n or ipv6.disable=1.
+bareudp_create_sock() falls back to AF_INET when ipv6_mod_enabled() is
+false, so bareudp0 still comes up. tunnel_key_init() builds the IPv6
+metadata with __ipv6_tun_set_dst() regardless. setup() then returns 0,
+and the test fails later with "the tunnel does not send", which points
+away from the real cause.
+
+In the other direction, these are all modules in the net selftests
+config, just like CONFIG_BAREUDP:
+
+- CONFIG_DUMMY
+- CONFIG_NET_SCH_INGRESS
+- CONFIG_NET_CLS_FLOWER
+- CONFIG_NET_ACT_TUNNEL_KEY
+- CONFIG_NET_ACT_MIRRED
+
+If one of them is not available, the tc filter add fails with its own
+exit code rather than ksft_skip. main then prints "FAIL: the setup of
+the test failed" and exits with ksft_fail. Only a missing bareudp gets
+a SKIP with a reason.
+
+Similarly, require_command checks tc but not ping, which the test also
+needs.
+
+Would it make sense to add || return to each of these commands? A
+missing IPv6, dummy or tc feature could then become a SKIP with a
+reason, the way the bareudp link add already does.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-0-99ce1c07e215%40free.fr
