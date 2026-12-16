@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389255;
-	b=206Xai71XWnB15brc1/ZoaP+3htJRQaym6LM0bF+DdP4XVhYluy/L78LCAewKmgLtF/n
-	 HDALwd9Ktpg6aFCwwhYweSKEuB8WelUShRgBfaRrTOH9NyuKUxa+/yt9ojvH3elWe/BVq
-	 m9ID7cgNMattAPqb7QL4kLlFCy+sdUh1bLl8HC/7txF70eUyRnvgSgyQWlW5n/VBbuC56
-	 iWB8PEXDv3QY8yfYfSCEV/UjGCaENxxuoX5ZswGnC6RhH42jDceTGoV8pmkruVaMsIzuo
-	 8ej0Pt5M0boKRup0Lb1V5Td6QcAx22Anl21Wlbw/vx/7AbgMFhM4vOp4zOQz0MYfVxQ==
+	t=1797389256;
+	b=A9Q42FrVpYTGLE3BZTTnBCvxMYmUZTVNx4NCbhYoyZlviUQdfgU2X/PAdfLzNNnSfKkS
+	 UMdGpW3dyHCBiSXzprOVFBJDYpmM/XXXX/Z3iJvW8ZAXPUjh3T3atNF2FddIFNnpiENhY
+	 mbIXyLcOom7K2Bol9YfhhQK8w7QxmRKGd3kYFSmdgQzfmILZZBrPME/pDYCrv7giXZyTS
+	 FbnnMm0QhP7n5icuSAmuwy3J6+3KjOGohW1P3gnKF+VrbykjgIkG2AW2mOmXlTIuVecqe
+	 KabCsYcdit8zSspLElmlXlu8Xli8asdvmlr0CWDNhbslrS8BppEv5ethwcyXtyTNS8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389256;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=W0coVcuDAz92FClaPCeONnNELRO6a+EkTDMZCNqTSN0=;
-	b=QIB4m2+NkSamMUweW1zLMendhzn1fW95brUyPl0XXniztG6+KpR+6NQCuvK6/pgXf44x
-	 7VoAbllRkma5j8jWj/N6e0Ufn/aqFuX99clAFrGKK5aepRYKLlnpdt+arxSDg+eOvuRkh
-	 VlR+uQzNVkrWzdEBH8TVAFzsGUV01A31UnXq+0Hm56D/OocD52VOZejxnRxZZV2rW9T2U
-	 Erwi8fXqmOY1rX3yqb/RJ61xYv4f1lcgAJypQI/5HTlEkNz/ucao+GL4iY27xNtmiFrz9
-	 q+ERSZ9hEsP76b7Uqmhp/8qdlqjVm3o9XyTve79XCLUhPysl2QzP5HkUcRddoKOF65A==
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=pYyuPfK+i/O3gPzq8rBU6Jup10xFfEUKThdULG/1k1w=;
+	b=dTBZrDZZlMrXUBqS/aV92/9ws2vqwWodrhaLFVsMypMDNnOX7RdlV1tg13gtwurG8WSu
+	 LgN/k25cSCtU4xUIrgtCA+pgjdGVFV3gKCXiRgLgrdWs4rAg44PB2q7HOJval2d9yMyTG
+	 /Z07Yc/pbtY0fEAYvT+zTDAc4ynT+5OU3g4v1KPTMWo+wccD3F826DTWFKNx4VkAZ6ne+
+	 16zlEavOleRj/PBe2FDTNDXN4n/2K0DgCGUQ9ij6tkzt4qlYLjwvjtjC00v7/HpPZRYBo
+	 5dqXwx9Rut4t2vbjMehlcXnpxyu4QQuBS3PLEct9rexMrR9JSZ98VtT3YzB307aBh+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LJvPMUGC;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=tcHy0dcF;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E813606A31D;
-	Wed, 16 Dec 2026 02:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E813606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F73D606A321;
+	Wed, 16 Dec 2026 02:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F73D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LJvPMUGC
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2keqhF414603, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=tcHy0dcF
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2kd8hB414597, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797389200; bh=W0coVcuDAz92FClaPCeONnNELRO6a+EkTDMZCNqTSN0=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=LJvPMUGCufUaRu4dCseKLY1VeQnBaW4DMs46bPY6NYQmBDQ5kKx92VS/yh3oeijGL
-	 DzEGwXPMqrVZeV+WGgENCF08B59890uGAh0Sum49tC5kxO5iq5cwmNULQPutYSRDwR
-	 1zHb/hEEY+rXn8UwYyPc+VPouqtKbIuP/8FPs4AQPG7suaE1YTL1XxkIP3qNP3/zB9
-	 uoQHiCWDN5wCBCjnMZT79EOmgPvcemSrKU+Uu4ZARF3wofmUItRdLDAZl63QizMRTC
-	 srsJ2krBEMpnBUFDbE8tvag5zMQ273p3qChKObKoiSf8YMACuV8lOEK1WrQr7Y3QUD
-	 0mleafWIgNiug==
+	t=1797389199; bh=pYyuPfK+i/O3gPzq8rBU6Jup10xFfEUKThdULG/1k1w=;
+	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	b=tcHy0dcFxdUL8hfMwg93Z3FMxV5V71M/6VNe5+P/6kbo2kLir6xQe97kJnN7r808u
+	 cbj5GEeYdx+X3A3nHMtlkmUtWdmVVn4WKA/cdlV9obH+nwLvXqWCAsVyDKZ72fmlwD
+	 +qhOiqHYrePksoI6tQl4wQShP3SHBiCYSnRsXiXOGkVHfv/8l5AwtQjsrSo2btLDI9
+	 qkLq5D+guuMin0ncMMqnhTFJqSv75Ke0CukDeEx8vK/bpEp8R38pewaugU4Bkqdiy6
+	 NHPy8ULjNiwPOXHuh6kK8253338OAwqMk3He/RaKR7WasvfB94Mu8zT2Z/3e7NdtJ2
+	 gJs8LTjlOCsQw==
 Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2keqhF414603
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2kd8hB414597
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 10:46:40 +0800
+	Wed, 16 Dec 2026 10:46:39 +0800
 Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
  RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
@@ -64,12 +64,10 @@ CC: <linux-clk@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-realtek-soc@lists.infradead.org>, <james.tai@realtek.com>,
 	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
 	<eleanor.lin@realtek.com>
-Subject: [PATCH v18 2/9] clk: realtek: Introduce common probe()
-Date: Wed, 16 Dec 2026 10:46:32 +0800
-Message-ID: <20261216024639.3411373-3-eleanor.lin@realtek.com>
+Subject: [PATCH v18 0/9] clk: realtek: Add RTD1625 clock support
+Date: Wed, 16 Dec 2026 10:46:30 +0800
+Message-ID: <20261216024639.3411373-1-eleanor.lin@realtek.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216024639.3411373-1-eleanor.lin@realtek.com>
-References: <20261216024639.3411373-1-eleanor.lin@realtek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,243 +80,126 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-From: Cheng-Yu Lee <cylee12@realtek.com>
+Hello,
 
-Add rtk_clk_probe() to set up the shared regmap, register clock hardware,
-and add the clock provider.
+This patch series adds the clock controller support for Realtek's
+RTD1625 SoC platform.
 
-Additionally, if the "#reset-cells" property is present in the device tree,
-it creates and registers an auxiliary device using the provided aux_name.
-This allows the dedicated reset driver to bind to this device, enabling
-both clock and reset drivers to share the same regmap.
+Because the reset controllers share the same register space with the
+clock controllers on this platform, we utilize the Auxiliary Bus framework
+to decouple them. The clock controllers act as the primary devices,
+registering the reset controllers as auxiliary devices.
 
-Signed-off-by: Cheng-Yu Lee <cylee12@realtek.com>
-Co-developed-by: Yu-Chun Lin <eleanor.lin@realtek.com>
-Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+The series includes:
+1. Device Tree Bindings:
+   - Add bindings for the Realtek RTD1625 Clock & Reset Controllers.
+
+2. Clock Subsystem Infrastructure:
+   - Introduce a common probe, and add support for basic clocks including
+     PLLs, gate clocks, mux clocks, and MMC-tuned PLLs.
+
+3. Clock Platform Drivers:
+   - Add the clock controller drivers for RTD1625-CRT and RTD1625-ISO.
+   - These drivers provide the clock sources and instantiate the
+     corresponding auxiliary reset devices.
+
+Best regards,
+Yu-Chun Lin
 ---
 Changes in v18:
-- None.
----
- MAINTAINERS                          |  1 +
- drivers/clk/Kconfig                  |  1 +
- drivers/clk/Makefile                 |  1 +
- drivers/clk/realtek/Kconfig          | 22 ++++++++
- drivers/clk/realtek/Makefile         |  4 ++
- drivers/clk/realtek/clk-rtk-common.c | 84 ++++++++++++++++++++++++++++
- drivers/clk/realtek/clk-rtk-common.h | 37 ++++++++++++
- 7 files changed, 150 insertions(+)
+Patch 1 (dt-binding):
+- Add Krzysztof's reviewed-by tag.
+
+Patch 3 (PLL):
+- Change the frequency-ready poll interval from 1us to 10us.
+- Split each power-on sequence into seq_power_on and seq_post_power_on,
+and moved the usleep_range() into .prepare(). The MMIO regmap keeps its
+fast, spinlocked path instead of having to allow sleeping callers.
+- If the PLL never reports ready, .prepare() now runs the power-off sequence.
+
+Patch 6 (MMC PLL):
+- Dropped linux/limits.h from freq_table.c.
+
+Patch 7 (CRT):
+- Dropped CLK_GET_RATE_NOCACHE from all PLLs. It was carried over from the vendor
+tree out of habit.
+- Add comment explaining why the 5 gates use CLK_IS_CRITICAL.
+- Split each power-on sequence at the 200us delay into seq_power_on and
+seq_post_power_on
+
+v17: https://lore.kernel.org/lkml/20261124023558.4088635-1-eleanor.lin@realtek.com/
+v16: https://lore.kernel.org/lkml/20261112052544.555563-1-eleanor.lin@realtek.com/
+v15: https://lore.kernel.org/lkml/20261002074331.3066919-1-eleanor.lin@realtek.com/
+v14: https://lore.kernel.org/lkml/20260901072446.2563145-1-eleanor.lin@realtek.com/
+v13: https://lore.kernel.org/lkml/20260812020009.3480538-1-eleanor.lin@realtek.com/
+v12: https://lore.kernel.org/lkml/20260804163807.1285869-1-eleanor.lin@realtek.com/
+v11: https://lore.kernel.org/lkml/20260728142806.1954638-1-eleanor.lin@realtek.com/
+v10: https://lore.kernel.org/lkml/20260713155630.3054636-1-eleanor.lin@realtek.com/
+v9: https://lore.kernel.org/lkml/20260624112940.3475605-1-eleanor.lin@realtek.com/
+v8: https://lore.kernel.org/lkml/20260610080824.255063-1-eleanor.lin@realtek.com/
+v7: https://lore.kernel.org/lkml/20260508111641.3192177-1-eleanor.lin@realtek.com/
+v6: https://lore.kernel.org/lkml/20260402073957.2742459-1-eleanor.lin@realtek.com/
+v5: https://lore.kernel.org/lkml/20260324025332.3416977-1-eleanor.lin@realtek.com/
+v4: https://lore.kernel.org/lkml/20260313081100.596224-1-eleanor.lin@realtek.com/
+v3: https://lore.kernel.org/lkml/20260122110857.12995-1-eleanor.lin@realtek.com/
+v2: https://lore.kernel.org/lkml/20260113112333.821-1-eleanor.lin@realtek.com/
+v1: https://lore.kernel.org/lkml/20251229075313.27254-1-eleanor.lin@realtek.com/
+
+Cheng-Yu Lee (7):
+  clk: realtek: Introduce common probe()
+  clk: realtek: Add support for phase locked loops (PLLs)
+  clk: realtek: Add support for gate clock
+  clk: realtek: Add support for mux clock
+  clk: realtek: Add support for MMC-tuned PLL clocks
+  clk: realtek: Add RTD1625-CRT clock controller driver
+  clk: realtek: Add RTD1625-ISO clock controller driver
+
+Yu-Chun Lin (2):
+  dt-bindings: clock: Add Realtek RTD1625 Clock & Reset Controller
+  arm64: dts: realtek: Add clock support for RTD1625
+
+ .../bindings/clock/realtek,rtd1625-clk.yaml   |  93 ++
+ MAINTAINERS                                   |   7 +
+ arch/arm64/boot/dts/realtek/kent.dtsi         |  41 +
+ drivers/clk/Kconfig                           |   1 +
+ drivers/clk/Makefile                          |   1 +
+ drivers/clk/realtek/Kconfig                   |  39 +
+ drivers/clk/realtek/Makefile                  |  12 +
+ drivers/clk/realtek/clk-regmap-gate.c         |  59 ++
+ drivers/clk/realtek/clk-regmap-gate.h         |  54 ++
+ drivers/clk/realtek/clk-regmap-mux.c          |  40 +
+ drivers/clk/realtek/clk-regmap-mux.h          |  42 +
+ drivers/clk/realtek/clk-regmap-pll-mmc.c      | 443 +++++++++
+ drivers/clk/realtek/clk-regmap-pll-mmc.h      |  69 ++
+ drivers/clk/realtek/clk-regmap-pll.c          | 201 ++++
+ drivers/clk/realtek/clk-regmap-pll.h          |  47 +
+ drivers/clk/realtek/clk-rtd1625-crt.c         | 898 ++++++++++++++++++
+ drivers/clk/realtek/clk-rtd1625-iso.c         | 140 +++
+ drivers/clk/realtek/clk-rtk-common.c          |  84 ++
+ drivers/clk/realtek/clk-rtk-common.h          |  37 +
+ drivers/clk/realtek/freq_table.c              |  38 +
+ drivers/clk/realtek/freq_table.h              |  45 +
+ .../dt-bindings/clock/realtek,rtd1625-clk.h   | 166 ++++
+ 22 files changed, 2557 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/clock/realtek,rtd1625-clk.yaml
  create mode 100644 drivers/clk/realtek/Kconfig
  create mode 100644 drivers/clk/realtek/Makefile
+ create mode 100644 drivers/clk/realtek/clk-regmap-gate.c
+ create mode 100644 drivers/clk/realtek/clk-regmap-gate.h
+ create mode 100644 drivers/clk/realtek/clk-regmap-mux.c
+ create mode 100644 drivers/clk/realtek/clk-regmap-mux.h
+ create mode 100644 drivers/clk/realtek/clk-regmap-pll-mmc.c
+ create mode 100644 drivers/clk/realtek/clk-regmap-pll-mmc.h
+ create mode 100644 drivers/clk/realtek/clk-regmap-pll.c
+ create mode 100644 drivers/clk/realtek/clk-regmap-pll.h
+ create mode 100644 drivers/clk/realtek/clk-rtd1625-crt.c
+ create mode 100644 drivers/clk/realtek/clk-rtd1625-iso.c
  create mode 100644 drivers/clk/realtek/clk-rtk-common.c
  create mode 100644 drivers/clk/realtek/clk-rtk-common.h
+ create mode 100644 drivers/clk/realtek/freq_table.c
+ create mode 100644 drivers/clk/realtek/freq_table.h
+ create mode 100644 include/dt-bindings/clock/realtek,rtd1625-clk.h
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c51f9fc157c8..54873a33038b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23541,6 +23541,7 @@ REALTEK CLOCK DRIVERS
- M:	Cheng-Yu Lee <cylee12@realtek.com>
- M:	Yu-Chun Lin <eleanor.lin@realtek.com>
- S:	Supported
-+F:	drivers/clk/realtek/*
- F:	include/dt-bindings/clock/realtek*
- 
- REALTEK OTTO WATCHDOG
-diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-index 37a8e35d4178..eb9256459251 100644
---- a/drivers/clk/Kconfig
-+++ b/drivers/clk/Kconfig
-@@ -532,6 +532,7 @@ source "drivers/clk/nuvoton/Kconfig"
- source "drivers/clk/pistachio/Kconfig"
- source "drivers/clk/qcom/Kconfig"
- source "drivers/clk/ralink/Kconfig"
-+source "drivers/clk/realtek/Kconfig"
- source "drivers/clk/renesas/Kconfig"
- source "drivers/clk/rockchip/Kconfig"
- source "drivers/clk/samsung/Kconfig"
-diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-index 52d138d4ffc8..3930bf20667b 100644
---- a/drivers/clk/Makefile
-+++ b/drivers/clk/Makefile
-@@ -156,6 +156,7 @@ obj-$(CONFIG_COMMON_CLK_PISTACHIO)	+= pistachio/
- obj-$(CONFIG_COMMON_CLK_PXA)		+= pxa/
- obj-$(CONFIG_COMMON_CLK_QCOM)		+= qcom/
- obj-y					+= ralink/
-+obj-$(CONFIG_COMMON_CLK_REALTEK)	+= realtek/
- obj-y					+= renesas/
- obj-$(CONFIG_COMMON_CLK_ROCKCHIP)	+= rockchip/
- obj-$(CONFIG_COMMON_CLK_SAMSUNG)	+= samsung/
-diff --git a/drivers/clk/realtek/Kconfig b/drivers/clk/realtek/Kconfig
-new file mode 100644
-index 000000000000..fc16fd71c50b
---- /dev/null
-+++ b/drivers/clk/realtek/Kconfig
-@@ -0,0 +1,22 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config COMMON_CLK_REALTEK
-+	tristate "Clock driver for Realtek SoCs"
-+	depends on ARCH_REALTEK || COMPILE_TEST
-+	default ARCH_REALTEK
-+	help
-+	  Enable the common clock framework infrastructure for Realtek
-+	  system-on-chip platforms.
-+
-+	  This provides the base support required by individual Realtek
-+	  clock controller drivers to expose clocks to peripheral devices.
-+
-+	  If you have a Realtek-based platform, say Y.
-+
-+if COMMON_CLK_REALTEK
-+
-+config RTK_CLK_COMMON
-+	tristate
-+	select AUXILIARY_BUS
-+	select REGMAP_MMIO
-+
-+endif
-diff --git a/drivers/clk/realtek/Makefile b/drivers/clk/realtek/Makefile
-new file mode 100644
-index 000000000000..13000ed4ba11
---- /dev/null
-+++ b/drivers/clk/realtek/Makefile
-@@ -0,0 +1,4 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_RTK_CLK_COMMON) += clk-rtk.o
-+
-+clk-rtk-y += clk-rtk-common.o
-diff --git a/drivers/clk/realtek/clk-rtk-common.c b/drivers/clk/realtek/clk-rtk-common.c
-new file mode 100644
-index 000000000000..7df6d04bb95a
---- /dev/null
-+++ b/drivers/clk/realtek/clk-rtk-common.c
-@@ -0,0 +1,84 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2019-2026 Realtek Semiconductor Corporation
-+ * Author: Cheng-Yu Lee <cylee12@realtek.com>
-+ */
-+
-+#include <linux/auxiliary_bus.h>
-+#include <linux/device.h>
-+#include <linux/export.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include "clk-rtk-common.h"
-+
-+static int rtk_reset_controller_register(struct device *dev, const char *aux_name,
-+					 struct regmap *map)
-+{
-+	struct auxiliary_device *adev;
-+
-+	if (!of_property_present(dev->of_node, "#reset-cells"))
-+		return 0;
-+
-+	if (!aux_name) {
-+		dev_err(dev, "DTS requires reset controller, but aux_name is missing\n");
-+		return -EINVAL;
-+	}
-+
-+	adev = devm_auxiliary_device_create(dev, aux_name, (void *)map);
-+	if (!adev)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+static const struct regmap_config rtk_clk_regmap_config = {
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+};
-+
-+int rtk_clk_probe(struct platform_device *pdev, const struct rtk_clk_desc *desc)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct regmap *regmap;
-+	void __iomem *base;
-+	struct clk_hw *hw;
-+	int i, ret;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	regmap = devm_regmap_init_mmio(dev, base, &rtk_clk_regmap_config);
-+	if (IS_ERR(regmap))
-+		return PTR_ERR(regmap);
-+
-+	for (i = 0; i < desc->num_clks; i++)
-+		desc->clks[i]->regmap = regmap;
-+
-+	for (i = 0; i < desc->clk_data->num; i++) {
-+		hw = desc->clk_data->hws[i];
-+		if (!hw)
-+			continue;
-+
-+		ret = devm_clk_hw_register(dev, hw);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "failed to register hw of clk%d\n", i);
-+	}
-+
-+	ret = rtk_reset_controller_register(dev, desc->aux_name, regmap);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to register reset controller\n");
-+
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
-+					  desc->clk_data);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to add clock provider\n");
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_NS_GPL(rtk_clk_probe, "CLK_REALTEK");
-+
-+MODULE_DESCRIPTION("Realtek clock infrastructure");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/realtek/clk-rtk-common.h b/drivers/clk/realtek/clk-rtk-common.h
-new file mode 100644
-index 000000000000..ff9eb7bfff7b
---- /dev/null
-+++ b/drivers/clk/realtek/clk-rtk-common.h
-@@ -0,0 +1,37 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2016-2026 Realtek Semiconductor Corporation
-+ * Author: Cheng-Yu Lee <cylee12@realtek.com>
-+ */
-+
-+#ifndef __CLK_REALTEK_COMMON_H
-+#define __CLK_REALTEK_COMMON_H
-+
-+#include <linux/clk-provider.h>
-+
-+#define __rtk_clk_regmap_hw(_p) ((_p)->hw)
-+
-+struct device;
-+struct platform_device;
-+struct regmap;
-+
-+struct rtk_clk_regmap {
-+	struct clk_hw hw;
-+	struct regmap *regmap;
-+};
-+
-+struct rtk_clk_desc {
-+	struct clk_hw_onecell_data *clk_data;
-+	struct rtk_clk_regmap **clks;
-+	size_t num_clks;
-+	const char *aux_name;
-+};
-+
-+static inline struct rtk_clk_regmap *to_rtk_clk_regmap(struct clk_hw *hw)
-+{
-+	return container_of(hw, struct rtk_clk_regmap, hw);
-+}
-+
-+int rtk_clk_probe(struct platform_device *pdev, const struct rtk_clk_desc *desc);
-+
-+#endif /* __CLK_REALTEK_COMMON_H */
 -- 
 2.43.0
 
