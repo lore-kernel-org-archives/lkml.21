@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.100.38.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412732;
-	b=1PVgR8emovKP4cegHPTyqEFn+LrHtNuwSFxUaGBFGqVSfuXjU7KeWM0PO9AtqgBNXx67
-	 9g/6QDclLT2uETPk+yjGAnXBXCwUiuHX+2ZbXgopzPZw4r7kngoQY4B7m7EMVUidHmp33
-	 +iWiPlbS+g8YxKnSucnqjczvIbRgViDgWbFSbX1eDd3Mo5z8GNDkspRlEIRSlxSyaA+UQ
-	 eOA8avcBoRIOQ9ytAqGBB87SEjrBdSeO3O6ilimGOrAKuSlXw2C/mP6hILciy4ovNC/Pk
-	 XSxL9PD5Mlk1a4Gf53IMfLLZemJBBHz3Ieu5FTu6Z1uAkHgsPlBoxe1Safq9tg2Zqjg==
+	t=1797412778;
+	b=TveU+98e59Hk1+gHZ9Lg+I/uMcY/VMz1cSn+OFmGpjUpViKEX0Gzl9idB5+BpmBrj0o9
+	 PUlk16DMBrySS+3eBAF3X5uJZoP+lXn9eNopQKKaK1QMZFPQMdGnoNgge2OOZvPKpK3af
+	 SMWqYIUkVQ6AfPC/2t9o3mnktM4XyQw0I336oz5fLTiOTKjpry9LrvelyOVCX7JWQvFoG
+	 R2R91MLRC+vaSoU6VxN3cUeCnoXsuSXihSi/mlW6ACJM0WNub8L/x9Wwshna6Os7T3PEm
+	 YNiHjnQigk8xCvdPQXJxbSrSrPB5StVxajWFezn+MRVkgxi/BBheOVjFKcQVIJWgi0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412732;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=sYQaism1A0TaYdDEstsid5jkoyso+6UmNIR70pvWVTA=;
-	b=YYpZEX32cXwKPEG70G5gF1TlT4O80k0LEi9a2zy+uNUjbvh2OBvSYT0PjBebWQmFWAuD
-	 TmG5n/SSsqAoHCW4qBi6poSXC1RYFbUdRbU7OvWz+XtaEiq6MtDt/ja/GTJUAHQsrUWxt
-	 tdKmoGqmXJhltfCsbLHW7V2lZwOS2eGgGGIzF6i+HSdSMtiXqz7hJLl0CtrqI7ohIyxJs
-	 lGKmwzvVDXigOMnnK8Wb4l59jH9ruWulcPfL5ZcK7leCgxb3Szwmt88RfOX9Zs0i++GV5
-	 XfLuJgOhtHVyLgHSxkoVgXnTDYeHovTdwAhYAjEbbv6+zDrrTAH2b6wcSzqgFfsky4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412778;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Rspamd-UID:X-Rspamd-UID;
+	bh=0DN4H2/eudhGZ1eDP1mPpDQVSjqNERQXF5DFzlCkrcE=;
+	b=uiy4aO3oX/eAj4s7jZKEaDfwmm4Fgy915hk6/quDRGXyM2vgV+/3HRTYDp/9HkWOwdG8
+	 9bOEuKZZoxHAvGJ2fbSdTH1N1OHL//w+JODvbXBbwpAzNKJl8uhQU603cA74RKa/kv19D
+	 KgJV7exEccWdjUxkMbASShSxtDC7wXU0wWvqVSi7m9zqfpwmyreq6iFrSSuIPuvuqnivk
+	 vY3xrfhN5ULkHjLNTFy5QMKfIFJoOqrXFyrFbftIUVgrRT27t6raPvVkN5SxabVMg8/Eg
+	 /mrL3rEZ40ge9Qp1Rmd7lt1qr4bOm9Tmd0I9LlY4JptiyVfDzkTj0BmVNO5yFlGMzbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.net;
-	spf=pass smtp.mailfrom=posteo.net;
-	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=dGKkiD8R;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=uni-hamburg.de;
+	spf=pass smtp.mailfrom=uni-hamburg.de;
+	dkim=pass header.d=uni-hamburg.de header.i=@uni-hamburg.de header.a=rsa-sha256 header.s=rrzs003 header.b=hNGh5alf;
+	arc=none smtp.remote-ip=134.100.38.114
+Received: from mailout.rrz.uni-hamburg.de (mxchg04.rrz.uni-hamburg.de [134.100.38.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA17606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA17606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A5D606A320;
+	Wed, 16 Dec 2026 09:19:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A5D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uni-hamburg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uni-hamburg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=dGKkiD8R
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 6D39F240103
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:18:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
-	s=1984.8680eb; t=1797412723;
-	bh=sYQaism1A0TaYdDEstsid5jkoyso+6UmNIR70pvWVTA=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=dGKkiD8RZ62JqtGJMEOFTt3J5L1IfMAlJTfpKnzVCUcoR/Xz0tUsNQ9A9OSKxj27u
-	 h33K2fER40tdAMuGua0Tes56LvulBCWHnyCx6DqnBSZIqJOTRuTKUQGV3XevwJlzdl
-	 OuVJx4hj8S1k90SzGvf+pccoR1dzuD8SGIdQ9R2dWyCGDjjBWXfv+3lAe2CVFVEEgW
-	 0l5gFyvXwbK1g941Aqdp96z8gwngKpilIazkaOzOLGT0JciLOuWUQsrxO5u8o4a83m
-	 xBDtItpFhazsWQWmuAMKwidn0oLPe8QGhdtm2oZ95bOFA4pkdoS5UySd+QatB9U4xM
-	 oqUWxFTfybuiw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jq7dG3wZTz6txs;
-	Wed, 16 Dec 2026 10:18:42 +0100 (CET)
-From: Joscha Loos <j.loos@posteo.net>
-To: linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Joscha Loos <j.loos@posteo.net>
-Subject: [PATCH] iio: buffer-dma: reset next_dequeue when buffer is enabled
-Date: Wed, 16 Dec 2026 09:18:43 +0000
-Message-ID: <20261216091838.1713731-1-j.loos@posteo.net>
+	dkim=pass (2048-bit key) header.d=uni-hamburg.de header.i=@uni-hamburg.de header.a=rsa-sha256 header.s=rrzs003 header.b=hNGh5alf
+Received: from mailout.rrz.uni-hamburg.de (mxchg04.rrz.uni-hamburg.de [134.100.38.114])
+	by mxchg04.rrz.uni-hamburg.de (Postfix) with ESMTPS id 4jq7f70vtDzLlgm;
+	Wed, 16 Dec 2026 10:19:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uni-hamburg.de;
+	s=rrzs003; t=1797412767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0DN4H2/eudhGZ1eDP1mPpDQVSjqNERQXF5DFzlCkrcE=;
+	b=hNGh5alfktyNMfRBVtJoIBXcgbpvfxGVEYbqzwDXLBJkigR8AeNgpbDt5cW0tQRRGEiQBH
+	e2FvD12DIoOzq1tTtmCCQJ1lue6z1i0fM9VkB5lTq3J50p3Hzw9aPDa2yleKsoXBLx8y+Q
+	JkKQHLdOHVDJQyPnyWQvu9ypjHWdUs2RKTsd0jup2Zk7t8GdNexGE/B25DhGK9dK/wEZ+k
+	EdtoIm28jof+CHpwx1VNoeVW6Q6rtA2uT/brO5L318a7kvlijsjyPlh8fT5ojpEvgn6pzj
+	mozaxt6sZ21dCbvgp0LFIUdxQZ5iD7C0p+YV97gWILQ/4d+NofEa4A4ESbrESQ==
+Received: from exchange.uni-hamburg.de (EX-S-MR06.uni-hamburg.de [134.100.84.89])
+	by mxchg04.rrz.uni-hamburg.de (Postfix) with ESMTPS id 4jq7f64z24zLlXt;
+	Wed, 16 Dec 2026 10:19:26 +0100 (CET)
+Received: from plasteblaster (134.100.32.91) by EX-S-MR06.uni-hamburg.de
+ (134.100.84.89) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
+ 2026 10:19:25 +0100
+Date: Wed, 16 Dec 2026 10:19:24 +0100
+From: "Dr. Thomas Orgis" <thomas.orgis@uni-hamburg.de>
+To: Balbir Singh <balbirs@nvidia.com>
+CC: Bradley Morgan <bradley.morgan@linux.dev>, Andrew Morton
+	<akpm@linux-foundation.org>, <linux-kernel@vger.kernel.org>,
+	<linux-mm@kvack.org>, <linux-kselftest@vger.kernel.org>, Balbir Singh
+	<bsingharora@gmail.com>, Oleg Nesterov <oleg@redhat.com>, Yiyang Chen
+	<cyyzero16@gmail.com>, Shuah Khan <shuah@kernel.org>
+Subject: Re: [RFC PATCH v2 1/3] taskstats: add TGID lifetime task counter,
+ version 18
+Message-ID: <20261216101924.24baf1b0@plasteblaster>
+In-Reply-To: <d23840ab-2eae-44fa-bcad-d4a27032c719@nvidia.com>
+References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
+	<20261215112109.2101048-2-bradley.morgan@linux.dev>
+	<d23840ab-2eae-44fa-bcad-d4a27032c719@nvidia.com>
+Organization: =?UTF-8?B?VW5pdmVyc2l0w6R0?= Hamburg
+X-Mailer: Claws Mail 4.0.0 (GTK+ 3.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,61 +82,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: EX-S-MR08.uni-hamburg.de (134.100.84.91) To
+ EX-S-MR06.uni-hamburg.de (134.100.84.89)
+X-Rspamd-UID: b4b044
+X-Rspamd-UID: 3092bf
 
-When a DMA buffer is enabled, queue->fileio.next_dequeue indicates
-which of the fileio blocks will be read next. The DMA controller on
-the other side (e.g. an FPGA DMAC), however, always (re-)starts
-writing into the first allocated block whenever it is reinitialized.
+Am Wed, 16 Dec 2026 14:09:41 +1100
+schrieb Balbir Singh <balbirs@nvidia.com>:
 
-If userspace has previously done an odd number of refill() calls on
-the buffer, queue->fileio.next_dequeue is left pointing at the second
-block. If the IIO buffer is then destroyed and recreated -- which
-reinitializes the DMA controller but not queue->fileio, since the
-queue itself persists -- fileio ends up reading starting from the
-second block while the DMA controller starts writing into the first
-one. Userspace then reads stale/incorrect samples with no indication
-anything went wrong.
+>=20
+> Also, what is the use case for total tasks ever?
 
-Reproduce:
- 1. Open an IIO buffer, call refill() an odd number of times
-    (e.g. 5), then close the buffer without an even-numbered refill.
- 2. Recreate the IIO buffer. This reinitializes the DMA controller,
-    which starts writing to block 0 again, but queue->fileio.next_dequeue
-    is still 1 from the previous session.
- 3. Read from the buffer: fileio returns block 1 first, which the DMA
-    controller has not yet written for this session -- buffers are
-    effectively swapped.
+=46rom my perspective, I want to be able to tell if a program utilizes
+our HPC CPU cores with many threads or with many processes, if a
+compute job starts lots of short-lived processes or few longer-lived
+processes that spawn many tasks. This has implications on job
+efficiency and also can help during troubleshooting, for example to
+know which parallelization mechanism (OpenMPI or multithreading) was in
+use.
 
-Fix this by resetting queue->fileio.next_dequeue to 0 in
-iio_dma_buffer_enable(), matching the DMA controller's own behavior
-of always starting at the first block.
+By summing detailed task stats, I could be able to dig deeper and
+compute mean/minimal multithreading, thread lifetime, to tell apart
+openmp-style worker (pool) threads that live over the whole time of the
+process from (less efficient, usually) ad-hoc short-lived threads. But
+right now, just the total count of parallelism is good enough. The
+accumulated CPU time and thread count already tell a story.
 
-Fixes: ee9ec4904695 ("iio: buffer-dma: Get rid of outgoing queue")
-Signed-off-by: Joscha Loos <j.loos@posteo.net>
----
- drivers/iio/buffer/industrialio-buffer-dma.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/iio/buffer/industrialio-buffer-dma.c b/drivers/iio/buffer/industrialio-buffer-dma.c
-index 1daac23087a7..d634251268bd 100644
---- a/drivers/iio/buffer/industrialio-buffer-dma.c
-+++ b/drivers/iio/buffer/industrialio-buffer-dma.c
-@@ -486,6 +486,14 @@ int iio_dma_buffer_enable(struct iio_buffer *buffer, struct iio_dev *indio_dev)
- 
- 	guard(mutex)(&queue->lock);
- 	queue->active = true;
-+
-+	/*
-+	 * The DMA controller always (re-)starts writing into the first
-+	 * block, so make sure fileio starts reading from there as well,
-+	 * even if it was left pointing elsewhere by a previous session.
-+	 */
-+	queue->fileio.next_dequeue = 0;
-+
- 	list_for_each_entry_safe(block, _block, &queue->incoming, head) {
- 		list_del(&block->head);
- 		iio_dma_buffer_submit_block(queue, block);
--- 
-2.54.0
+Alrighty then,
 
+Thomas
+
+--=20
+Dr. Thomas Orgis
+HPC @ Universit=C3=A4t Hamburg
