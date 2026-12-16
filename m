@@ -1,95 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391106;
-	b=LVoD6FtsBzDVYJbvsUpTlSoJIyVY6R2JG+qWz913s+Fm/bq4nhWWOdFvoZ7dKHwktHZ4
-	 Xsg1ZMdbRvLX8vgrlD8/N5BTmCYaNwnLAAcnAVX92roQGi8BwPu1SW5AsvslooI4+JSCD
-	 qL0IhyW7m+pRUYW3fs27R/s8aNTurtsaIquXOct0LXk1yIgqVn0mqa5BoY8gvHM2jhjgC
-	 6KpSFTa8vg7drit3ozYko/Vb1SBgVP1tDngBvKn8XRNjH4YUNbWc0ea71JqArZXHlvQKi
-	 UJB8K/pDQBJcal4iJfVrkJtpD64mf9aU9Wr/rTwNUD1inee619VGoNu1KQftwjzfNnQ==
+	t=1797391170;
+	b=F9gY40uebvZkJgtCowJWU84L7F1ctfQRh5gWmA9aUGV8UL/jn9+bkz6InwZlvvTNHK8u
+	 h9CCvFN1YwYEwHf8tQEJeK9lo9lICGx5qiERW/5Dz/ZjCPL8z4movTpJcBXnGwzJCwger
+	 tSF5gedpJ3EVJGK4sMLKSdqMEWgzJO+licHFlOZ9jqdqV96QP8z8r6x5Zg5MWb+x6pzoC
+	 VDCSU9fU67xJseUDdIicLLOzM/CaKb83LeozH30o0PiCs4r1Z3xUNVts9ObsSlBZQBTIm
+	 9+pWC6qkfmUTIj+X192GP3ZHRKQcjNcSqZ11qK0uKerCGGkd0LhlwRkmJcHdKgHScIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391106;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=as32tpEWrlXy/I7VTjT2zTS9YhFz0en3Euw/7WXY8tE=;
-	b=Cr67FDVQ0UccuNN1UwSAZYiEi8e8NXEVhNAySYhQvNK1N9A4pVy4JGJCkmcNpQCFj146
-	 /xsuMW7n9xYM33Zs487xsTECCc641iaFi8dA7/4dewH8M9MmgnPU+xVN4oPXt53PWeNad
-	 hxf01CsEPoc+rA88EMGzFpZlrkeIptqLRyGA42Lzz5zDgRmwmLcWbPla8WN77Wmrslfyk
-	 5h6VCvOhNv/oKDvSZz+S+l+OEEn0MAgo5ilbs5HgnWSBTJLR7oeEnyEvT6xV6yFRs/63a
-	 PfdqupdUTgxumKpxVeJLLiBiG2eRw02pgcbra5ipKBiwXCZ/nUW2nr47NHwSJZv86JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391170;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=h0b2KH1OCPw76dqiAOef6LTtsOKzBhvsuFdcy+FpVxs=;
+	b=aenjA9h+sMEudwaLxnx/MYXcfD6/tD+0TklAb2cbodBs5ejYonodiYs+WfSZh6SXulG7
+	 vA5qam1EWlTckf3k2gQTiav8+FS28LPZ7JxLA1XmjAZJcJvde0ru97Yqe+t+6MjaqazSb
+	 kAGIgqn6t++obdgaUjwXEe/84BC6ADf5lzljdJDDmXlwM57RAWg3gXTYqOJHTbx1fFPwY
+	 z5UYjGTRu8ko+CWZ/iB2XadIg+FHdHd0qMGMjRmn0yPWsHind+spL7vtF2S2gRo2ztXUd
+	 eJX3AF5jPQs3DMutMv9VgVOSIzz7AM778VU77JAUmyudnmPRfgjh+LcN1z/NTiwBoaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kXSJ9M2T;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Il97CDof;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2738A606A32F;
-	Wed, 16 Dec 2026 03:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2738A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6246606A31D;
+	Wed, 16 Dec 2026 03:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6246606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kXSJ9M2T
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20cMX2335866;
-	Wed, 16 Dec 2026 03:18:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=as32tp
-	EWrlXy/I7VTjT2zTS9YhFz0en3Euw/7WXY8tE=; b=kXSJ9M2Tf+ahrFCh7r2Hdm
-	FQgVJcisnSoDYPSZrEPayi8GHkpyENOIAwwhogn1VW3ddfDDNjxBUId5zzHD/Qdi
-	Qc1SPZNPcxXbNNXsJDKkQXdEuRaFRMF4pDWcVtoLmPlyVyX4Yh+4YDsLvCO7J5u2
-	F0/pFwhbiw18/78KuZnlvkMC3KC+IOl60y2f6bAKmc/QeimhnbgncivbdvuQ1Hn7
-	1x587Vd9wUy43dxH5zG8/XtZnNqXwfmCFUDO5SKGfH/nAXWRnH2Qn2IKcmzd1HTG
-	yoyXq5yZo52AYGt1/oSXtbfNpbIso8jSVV7FxPSqplUK93Rcj3C1uBjYx6KuWwTQ
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbkav0-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1nHJH3265784;
-	Wed, 16 Dec 2026 03:18:00 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk4ptbkq0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:00 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3HxMs33948380
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 03:17:59 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id EAA5B5805A;
-	Wed, 16 Dec 2026 03:17:58 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B8DB658056;
-	Wed, 16 Dec 2026 03:17:50 +0000 (GMT)
-Received: from Linuxdev.damusercontent.com (unknown [9.43.48.174])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 03:17:50 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
-        Frank.Li@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-        kuba@kernel.org, pabeni@redhat.com, Eric Dumazet <edumazet@kernel.org>,
-        Julian Braha <julianbraha@gmail.com>
-Cc: kernel-janitors@vger.kernel.org, linusw@kernel.org, kees@kernel.org,
-        colin.i.king@gmail.com, rosenp@gmail.com, joao@joaoff.com,
-        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-        dmaengine@vger.kernel.org
-Subject: Re: [PATCH v3] powerpc: remove dead 440SP code
-Date: Wed, 16 Dec 2026 08:47:48 +0530
-Message-ID: <179739038670.235156.13141073096851907474.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260901152341.1219343-1-julianbraha@gmail.com>
-References: <20260901152341.1219343-1-julianbraha@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Il97CDof
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797391169; x=1828927169;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=h0b2KH1OCPw76dqiAOef6LTtsOKzBhvsuFdcy+FpVxs=;
+  b=Il97CDofaSgC8tNy2ufYleIE3AZhdy8hgZg33QwAoqGhYEJyJHBAlbUh
+   KNV5zTR0iAuF6kNKSjVKcRC6uTj6I9AEc+nNso0zfWLiMPp3SFki3q3t0
+   pkFY9sP8s7BU4jJJ91X0Qv/+nqNuymdGyAUGr+ftFeJzPvF3PRUjRZBI6
+   IjV50rKX84s55fOurFBfLXv669KZYPm79EGhp+ic4nh4wVe2wfIszyFXp
+   aZDB9mHVyb8D+hG0nkjGazMu05+GTP0YM/VJa/p94/W9nG4z8eCZH8oRl
+   5O7x5I0NrLtGdcu/NZ4SLRb3JDOVO+1YV6ytmxKyxodi4BcBstCrwQzA0
+   A==;
+X-CSE-ConnectionGUID: sQEHWgqDSK63WZ4zaIwPow==
+X-CSE-MsgGUID: W0WfruyRSmiHFg6vpqm9zg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6437094"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6437094"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 19:19:28 -0800
+X-CSE-ConnectionGUID: NJAkKTezScKAfxoPMKePvg==
+X-CSE-MsgGUID: MVtq+cgBTc+gaONxiXDXzg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17412928"
+Received: from soc-5cg2134p5m.clients.intel.com (HELO [10.238.3.131]) ([10.238.3.131])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 19:19:22 -0800
+Message-ID: <0b35bdf9-b804-4394-847f-a84d09cebd5a@linux.intel.com>
+Date: Wed, 16 Dec 2026 11:19:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,51 +72,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: BgpcTRIYINRacxdV_HwsA2JyQZEW9PzT
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b2202e9 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=EtFXi7UknMbE2cXFzUIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfX6CK2w/I1e5Fq
- plZil78lgoXDOkicPSP8DWtZRUjleRMcedyCzMPfPCl7ej7HeoRRKxJ8RRY9HBMz4gOw3afSqLi
- CHqh0AhNiBSqfD6u6+ZK/RHyO9za2QQQ1y2qVsxwU61t+2K3nIfdor1hy2GyEr4VthYo//XRN8X
- 9vLGXXQNy1lKAwP3ofLVHHq38c84xwUIiDxlHycsOmJX9a6xDmcfoQta5/jOlT8cTmhPYU8L9Jw
- ezE0Ra21bT1BxOAKfqKTMu45MRzXNLBPqAAiUsK+DukHWFw19H31X7AbGnWLTmEVrSkFsP0VjG3
- 896o3e8XqdyRbnFyaMCvqaOPLdB2aEXk3sokApyTde9E0EdWhE6nZBm/MCMpzBt48+iPZ+EVFhn
- UIep90jH47yBMLSUGR9BbSUd+GR0DuEWqf7efbsnttRqg1L+s6lkVfGUzr49UytyfZEWPqez0PO
- kHy4x67qW+IInl7YaXg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXyYMvIt8LRe07
- xBUf8eRyzaf654rOkytVCFW1z+JqkBDpjUEVtTb9+NcYqFz3MYD69rXWth2Z5osZvzd7xnkMSa6
- knxL9aCtm1IbRdWnnjhcg5gisSQWo04=
-X-Proofpoint-GUID: Y7wq13u78dVKmevgOvTUAKxFxG0bZftZ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160011
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
+To: Peter Fang <peter.fang@intel.com>
+Cc: Nikolay Borisov <nik.borisov@suse.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev,
+ kvm@vger.kernel.org, Xu Yilun <yilun.xu@linux.intel.com>,
+ Jason Gunthorpe <jgg@nvidia.com>,
+ Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
+ <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+ Sohil Mehta <sohil.mehta@intel.com>, Adrian Hunter
+ <adrian.hunter@intel.com>, Kishen Maloor <kishen.maloor@intel.com>,
+ Elena Reshetova <elena.reshetova@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-2-peter.fang@intel.com>
+ <02b242bb-088a-42b1-8760-87483a36ecff@suse.com> <axn76QgLsAWX2p8J@intel.com>
+ <dab133b2-ccc3-4000-addb-9c8891a9cf76@suse.com> <axprYApj8Efd694S@intel.com>
+Content-Language: en-US
+From: Binbin Wu <binbin.wu@linux.intel.com>
+In-Reply-To: <axprYApj8Efd694S@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, 01 Sep 2026 16:23:41 +0100, Julian Braha wrote:
-> The 440SP config option can never be enabled, making all references to it
-> dead code.
+On 12/10/2026 5:05 PM, Peter Fang wrote:
+> On Thu, Dec 10, 2026 at 08:45:25AM +0200, Nikolay Borisov wrote:
+>>>>
+>>>> According to the spec if there are no more linked entries then the last
+>>>> entry must contain NULL_PA(-1) this is currently misssing from this code. So
+>>>> even if you make the LLM fix it or use the version I provided the NULL_PA
+>>>> handling must be added, because otherwise the TDX module might go off the
+>>>> rails.
+>>>
+>>> Yeah, my previous versions were more conservative about this so this
+>>> used to write NULL_PA to all the unused entries. The ABI spec [1] also
+>>> says the length can be supplied separately and the TDX module will know
+>>> how to walk the list. So in this version I just let the module do the
+>>> right thing since the length is provided in R11.
+>>>
+>>> [1] Intel TDX Module ABI specification, Section "Physical Memory
+>>>       Management Types"
+>>
+>> So 3.5.3.3 states:
+>>
+>> HPA_LINKED_LIST is a linked list of 4KB pages, each containing 512 8-byte
+>> HPA_LIST_ENTRY entries.
+>>
+>> The first 511 entries point to 4KB-aligned pages. The last entry, if
+>> applicable, contains a link to the next HPA_LINKED_LIST
+>> page. This link is a shared HPA. If there is no next HPA_LINKED_LIST page,
+>> the link contains NULL_PA (-1).
+>>
+>> The number of applicable entries in the list may be implied by a separate
+>> parameter, e.g., specifying the total size of data
+>> contained in the set of 4KB pages pointed by the list. If such parameter is
+>> not provided, unused entries must be set to NULL_PA (-1).
+>>
+>>
+>>
+>> So the 2nd paragraph states that if there are no more linked entries NULL_PA
+>> has to be set. And the 3rd paragraph is what you described. I can see why
+>> having a separate parameter is sufficient but then this makes the spec
+>> somewhat ambiguous. Unfortunately the spec is written in such a way so as to
+>> give leeway for interpretation. I guess not having the NULL_PA is fine,
+>> however I think this aspect must be specifically called out in the
+>> changelog.
 > 
-> The only board using CONFIG_440SP was IBM LUAN, which was commented out by
-> commit f65573314e4e ("[POWERPC] Re-organize Kconfig code for 4xx in
-> arch/powerpc") then removed by commit ff5f483f3091 ("powerpc: 4xx: remove
-> commented out Kconfig entries").
+> Yeah totally agree. I'll add that to my next changelog. And I'll raise
+> this with the TDX module team to improve the language here. Thanks for
+> pointing this out.
 > 
-> [...]
+> BTW I confirmed with the module team and not setting NULL_PA in this
+> case is indeed fine. But this needs to be clear in the spec as well.
 
-Applied to powerpc/next.
+Chao's [PATCH v6 0/9] TDX: P-SEAMLDR: Support large TDX modules and 
+sigstructs has been queued by Dave.
+https://lore.kernel.org/kvm/20261210135704.43196-1-chao.gao@intel.com/
 
-[1/1] powerpc: remove dead 440SP code
-      https://git.kernel.org/powerpc/c/a7c161e1b165b281726b5d016b70318a8d478fba
+HPA_LINKED_LIST has essentially the same structure as 
+seamldr_tail_pages. Could you check if we can consolidate these two 
+cases, and whether doing so improves readability or makes it worse?
 
-cheers
+> 
+>>
+>>
+> 
+
