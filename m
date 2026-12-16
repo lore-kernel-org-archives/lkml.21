@@ -1,106 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.64
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797390732;
-	b=uJqe5yaPZ0XHCwKhzO+Y4wsnG4VHUzP8J1vgUamfl6BSpTkoxgoM82B2R+4kfzRWr5gQ
-	 A/icsYG6m5tBjX3XX4XlaH8c1RXGmZVzNpQqBH+ajo2Npv6FUT0z4c22phYjnq66m9/yh
-	 Dx72G88g1HN8mR3K/P3ohqKOlXtgnN2v+2frez9AsWJKhzQ6cCAKEYqp8tKtoARnrWCcT
-	 2D1ALAJOeEQvVX4s5OhEOgn9dMQO5tMhqujFwXnn3Jc+j92onh3AhH1sHdpHazdxHQU5M
-	 lsComEMoxF35niXKcbPOYhw7ixFxpL044hNyNw9HTINejhmwOB7/u796W8Az5iZqt9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390732;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/Ys0sBWnKWvioGO5WJdlqs4d4hKKkKYu4PNLzVmpevc=;
-	b=hLLN/Oa9GUSfrk3IS06TiwsROPWXKz12LiNoqdvK5lPgUsaHbXEV5wQojpO2EWEAeFNA
-	 U7M2uEsM9wc8w0vlpgZWNLcfvZoTbHa/VowUgdvvjNlap7SkIWo4FByTxRyQOKdnEMm+b
-	 TZ8DydcrmwiF3LOekib4oMEJ9AHDU6m47YbOWLL+SWyZ/gA40lNo16gxa+HF4PxukVhxx
-	 d5AMKsOzJRMtuddaAEpvahzabE7HCmAv5PVZWJmNjJbunyJcFBMvpu8YzbjPzWfV5fYgD
-	 C7btMUH7pYbD6bhx8F/d0n7eW2uoAd0rPGBTyUWl79Ep30VJILbneHdVWdO+fQ7UQHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=la2qSWQC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.64
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012064.outbound.protection.outlook.com [52.101.43.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797390746;
+	b=jMF+zKvX94ONSRJHtkaaxDbjiMkQ4ty0aozNxna3CT9wIuTj8H5+346WgZJUrmMhGaWc
+	 2HJipMMEACgKQBKDibjyBWVP+Ah8Rmtpbj/vX7sRM+aOduc0JKfP+KGOYnvqf4HZg1q6F
+	 5V7TpXZXFzz9ana1mCJ6x28pq6AokSI2vbcf9zc9MYucDQYFfPXC3ot9JGkcuM2ZvUFkp
+	 wrynnyGOHZUK6Gasyzju8kkwvGOlSn1Uddp3iKfUd79Guf9gdQus5heIbikNqAx+qznLg
+	 XUs1XOVqk/XrIXR56rPhDGhyfYdrNuMJiR3eFCyMSWnvdIK6FcfjKdgblmV50IiOFkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390746;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XPqZfotYvYCXcRA8ExBkSQhqxpBcnYsvCfMhUTWnAss=;
+	b=mzx9cWv/XfDTmgLdPec8TXGvfmJ/5Uw6NAgR4OJ0Y+yiB0ScN/Ck/Z8jEELQYmz81LPS
+	 u/Z2sql8qWmPKC2wLKk1v0vCGU4qkz5De48eYUFW9BfIhkxfU7lc/ifqzxfjyVmI6tTqW
+	 6T7XzoaYi3m7c+Or63c5P/lUTw34piRy20BXcHKrGJlwKuAS8PB7+B2rqQqrZEfcmwrYM
+	 tI6V2Vi1i2dOmrgxVA5xeJ9KB/I0P43vyhnPH2oNnqCvllq1x+FCJwZaykTEtmznNr1Hj
+	 JOUAcHm64/ia+eelDvcIv4nL2y9H11A4AhghulYMoBq0SHhFraqIkk0PtCbbJl/Uhmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rSZFNJtD;
+	arc=none smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E9A606A329;
-	Wed, 16 Dec 2026 03:12:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E9A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F0A606A32C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:12:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64F0A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=la2qSWQC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CAjxV0IzHmKIhsiBMyyVE5EUnk+yMI9lQOXLenHkPj2VYQAx9f5dla0695lgObsbx7OLktq7IYMeY7S51Q4UBvS8D6uVX5otMY57t8Zp6t5FV0OjpryrPZEeef33egsTM4UMuTg6/DHw5dnKVNLVBz9HVR6EgMwvYn9iX+LXDwemziZbxe3KD5pe8nh2Uyk5gnWcocErf7/QJGmPqbxyH2G0pbU4f7Brr/IrNvhhqlTm+W0XC9UAYGl4e+8FA8PegQJpx7o5rAbEoMpNZ+fqTAyJweWK2MSyasboBKdtVzFyuI6XhwhBypUWRPPLJ9Sh1MB+KUvCP1WOz9IDGqZF4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/Ys0sBWnKWvioGO5WJdlqs4d4hKKkKYu4PNLzVmpevc=;
- b=svYWPij9aifIlEtNHeVFrnm2xqhuxYWYEFFq9vPhWcOEUuHzPNr6QjNJZ2u+RNQ0J8pvOI8grQeLkjdeLWmG6KY6zfzZfqi8GcJ9wm5f1585vmFLIanpIajHSD70LHe9zTPLAGNiJMieVfu8WzocxlKUs254XAr9bwnZbtrHOub18K3m80ThqWoUH9LKigKB+SYEPLac5xsnAOglgpeZHKu2vouDH/Z3DZXANiG5tfPgqg6ot3lUbV4JKvWECaUJhOgWqSgM6xP30QQIJz/LkuNxMyYdi8Ms2cgsgHq/U3wRw57HXdrask9Oda1ZynKRCwP3lRwIN5CpCtIyQ0a0mw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/Ys0sBWnKWvioGO5WJdlqs4d4hKKkKYu4PNLzVmpevc=;
- b=la2qSWQCxlyxShxqeXLdqD5uQQqokaHFwV4oPP3NTfu4ipehkj8q67G2tR0bcWQlk5sz4HPuGJzrT8Qa0UiNjJOnuVC+3HRXpL2rLSOE0xldD+HovwYY0126tZlIELBAmGSRBuXXAt9I1sW21xDdIJ4+6Fkn5OoTvIYAHAsQNevbLw2Z4t5uZgOJWtVOGMEwHx7AMpkCKYrDuecVOcVyg1yWlef6nR0g1kiSe6/88R594FKQl3ANl/b1s6NOEoY1a06kLZBbq5QtDsOzVMQNq59iYpaa3qNm9cg87TwoXSKcF4Dxkq8o7eynkXb4Q7kjwchZbj3GO0AsiseQJsKNMw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by IA0PR12MB7649.namprd12.prod.outlook.com (2603:10b6:208:437::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 03:12:03 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 03:12:03 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-Date: Wed, 16 Dec 2026 12:11:27 +0900
-Subject: [PATCH v3 6/6] drm/nouveau/tegra: Keep the fuse clock enabled
- while the GPU is powered
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
-References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
-In-Reply-To: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Lyude Paul <lyude@redhat.com>, 
- Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
- Mikko Perttunen <mperttunen@nvidia.com>, 
- Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16-dev
-X-ClientProxiedBy: OS7PR01CA0036.jpnprd01.prod.outlook.com
- (2603:1096:604:257::10) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rSZFNJtD
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b4e2fcc300so16585007b3.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:12:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797390743; x=1797995543; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XPqZfotYvYCXcRA8ExBkSQhqxpBcnYsvCfMhUTWnAss=;
+        b=rSZFNJtDcwQU8vFxg+HPLKoEikIp8ETQ1PWNKmJYra8eMlexZfIcYsYPaG4LuAKl9F
+         7VHDi0v3M5cYIdGtXjI4svKcA7w4sO7sS9q510iYJWCzwcKWhbxi29vzjrp1+DxCXYKR
+         gTg2/d272VGr2zF0Z1UdinxY9Tz22kWvoDOqdYY4jC046PlwaHzDgXqkMmvo8XFZaTrE
+         qGN2Q0LRokjmGSz0JJYs0mk/rKS7KUFSqb+qw6jIp11WF92V6j3Sm+pgs+LzkcEHtzA7
+         d7e0ENV+B7VfpcvWYh2/ccR8bNfyQ3d26lVAwImUIO/8xWaatKwLIjD1TCG94pnEgYfF
+         FD9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797390743; x=1797995543;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XPqZfotYvYCXcRA8ExBkSQhqxpBcnYsvCfMhUTWnAss=;
+        b=wwfQiN4WTZ5fQ6CPxY9EcnQTU6DLGiHVRV9g5ezZt+VT/poALkz2Qd0/cBv3vj6SKW
+         edtS4VPtsRCFUJuVsClVA20WulSG9YhJ+jBpPeri/Vkm0m2+v1bSwHWr/6cksyaaUgzi
+         HGGNIKI6u/QsGMU/fGhTlKanTA9lM/M6WemotCpXgR52BlR3WHhQ8FRkrnvTKDYACORj
+         tV7p1mED2lqT3kghFSteiZ7IQdMxq2j3IkzAJ0N4eOaVky46l4yCRAhKwhAzqvb8EXei
+         9Vf3FUCk1+J+0N7UmoyZ0P0tzPLO99GW3IZiBOIQr+wHF43Rgba8VuKKK6sIg6HtdjEv
+         78JQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCe9UzfQtCoPYTM5LHPJfnl/PR7uptb3BmUWZkeN3Cfe9C5cFnaql3WGAeUKE3DIhkPnshWOE49vvqvRY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoPLC50sSRUxTBP2EUbgCEaaeB6LrSnMELt0LJEqcwtROYFiq0
+	LVH0E6uJXAfMBxTxhs4CBSBPqww+0eHSAAB2E+mOxutkM8CJ7VkIxrRS
+X-Gm-Gg: AZFdTZc0U+/Is3Gdo120jMTbTWx7bvJbEDMouF6Bq2/eUaSxdfKs4tMKdzNQwvGlUtv
+	RjXVSyHbMebLiVw/ZAoONrOuvSOT3/HY+stZWZSShy6jinAfKlI71P1b/eH1KXC6d5x/1Jw1Zf+
+	DdajyC/hGizaltrELnRuEqO+a34/4/3cRfzVDgN7idBmVFet9VDLHz9YOZpzITZ6JZXpZ7cbTDZ
+	xGFrgzSBXtBJbLsQTgonHe//clGp/CEJI7wMLiFkmYjJUPOwytM6WbT2LnZjNBuyUO4IskE0vN7
+	2um83Mj0A6ab1DK2EIrFcQ9JA+lQEGaWzCfNRXX6qdEMxub4vdSS9hniFq43uT/vEqPrVwRzVgC
+	XQthg7NgSEgdOtS4yYMDWHWP1AA73AQ+iFoM7IkTTZeYW+GdQsw9bEuquIWO8mDRRzG99nwq01h
+	E5xviY5pyKi911n2B/F1gZrSnzDgiszwyOgeSXOoUdABjumlyUqoy2uG8b/xsaflaub6jTMTE4u
+	R2zWjFPpjbWRKYpaqA3obyt5fGhUYO7GRv+kQ5MtS/2I81vSfrTynhhzMcXmcDNiKJlTV0Xchd0
+	KMX0kTReq1nyC+IkxUZC/zwzl5m5PlLkbVxrzyyiWU5XKOxIYP/OMTCaL0YuhTWaBb/GpLzCta6
+	eP9qVHrO9ElUKXNsszKgQI+lNbsipPYUVDiUYYaW4Aa21KK05E5QzVFpy8x36jIdGfNj5tgaRjI
+	mQ61OR2PLtlnUBY1AO3sGVwLNn8hvi
+X-Received: by 2002:a05:690c:e650:10b0:8b4:a39e:484a with SMTP id 00721157ae682-8b7bedb3165mr1813947b3.3.1797390743205;
+        Tue, 15 Dec 2026 19:12:23 -0800 (PST)
+Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433823sm18435707b3.14.2026.12.15.19.12.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 19:12:22 -0800 (PST)
+From: Frank van de Pol <fvdpol@gmail.com>
+To: tiwai@suse.de,
+	perex@perex.cz
+Cc: corbet@lwn.net,
+	khan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	fvdpol@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 00/13] ALSA: jockey3: Add support for Reloop Jockey 3 DJ controllers
+Date: Tue, 15 Dec 2026 23:12:01 -0400
+Message-ID: <20261216031214.1454822-1-fvdpol@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,184 +101,241 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|IA0PR12MB7649:EE_
-X-MS-Office365-Filtering-Correlation-Id: 365dabf6-e985-4ab8-adc7-08df5b225ba5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|10070799003|23010399003|366016|1800799024|261021121427099003|11063799006|261026121527099003|261022105027099003|261021123027099003|261009223027099003|261026140227099003|921020|18002099003|22082099003|260925022911599003|56012099006|260925021311599003|260925021911599003|261102123227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	sBihlDKf6vKjmkJnPtaHOrfYXwdPzl2KecLzSRf1EXtdHdphKVhAspj+rR9NXifKK3EQl2Hb6VlpKBJtChdfrpBUg5Kf7UklWpLIYt5Qs5QrqHCJueQL1ZU0F2WYurizcuIS5Gn8/3ntjICXqYmFYJcPavzgszDrp/MWiedqOlun3hjEGVNdPIza1mK15ubvjsRQGAbNRIwuin6WVfMIvS6jnRYXZtnBgNlZymTV4/1plGIU3j5NVBRzt3ElPJF+uNOwwdfXlJZRAc2KtZEUr1CMp+dqETlzvVnPcFUbDXV6WAswC9kG2lx5RAAcuw2GPObv9JkpbrLBnVw9X2gKPO7YhkO9EiXsdOEZT+H8IB2vWwQFp2GoMOuRaAltstRsPmCsCcv9riAcrABehCfGuy7bw4ZnepdzY0jptl6jaLiMJfDPd2FMTx3LtuLUyRYFRuWW/ficI+b4o2u159tXJdI5kUXWQ4HTL8hPPeqg0pmkMPK5Mn5pTJ2xq79GSpjdxZelV6kJJHmHNQajQb3dcLjMQwr0PB6TH5OyNt2ER7woIt15jijjZM9OmW0X1dIpU6LBsK/d+hI8vvuqYeywr8c/UDysTDzJQMrPh9/s0BN8CV/9WWax9i35hT6JpxEPzrHow77b4Nc+B/vsWgZ8Ex6AvIehcJ+qpOc1bcX5O1vZSQMQhZT0rza9+kGk68LKR5cvfDY23yDhWVf1kWiDMg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(23010399003)(366016)(1800799024)(261021121427099003)(11063799006)(261026121527099003)(261022105027099003)(261021123027099003)(261009223027099003)(261026140227099003)(921020)(18002099003)(22082099003)(260925022911599003)(56012099006)(260925021311599003)(260925021911599003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TjRKNVdqRTFJSmZpaENLWWwwTlFKd3gxYVVPSStTWit5cEJsWXRzaHM2dDh6?=
- =?utf-8?B?NzlkRzQwdFdaVlZhdFdTa3k2clZWTHBnZjRuQm4vYlZOdUdaM05mWjI3eVF4?=
- =?utf-8?B?OUxWcjJ1Nkl0SnJNZDFFVU8vL2FYMWZtbGN5aHBONW90dXRsMVNjNFBSckFn?=
- =?utf-8?B?WVdnQlJhb0lndDNMMUJ3eXN2ZExoeGNvZEFFWjREN041TFpxak04emlNd1FJ?=
- =?utf-8?B?a000M2prT08zZ2hpM1M5cjJSUDlkbWxsSDhkeGJ0MTRscVZpeFA2QnVQcHFm?=
- =?utf-8?B?SkdpRWxJY1BlZnMzY3pHM3dEUnN0eDBubkc0ZkN4RFdrNWpBZHFoTWpQa0pK?=
- =?utf-8?B?cmxBNE43K2ZZbHBsM3BDM01RbzZjcjJsMzZHRTZ4dTNSaXo3b0VmMGMra1BT?=
- =?utf-8?B?cEJ1RlpjSzdWYzZUNmRnOWt0VXFVWVY2eGwyd3Z1V1ZiRGNqY2xvS04wUHli?=
- =?utf-8?B?Nkg1cjd0UEhtcnhGQ0pGcjlrMDYwaXM3Q0gyUE5lZk50OFNWczZXNWx3ekJl?=
- =?utf-8?B?T3R1OGdiS0hPYlFzbFRTUUhtQUZlZ3dQNWE1cnpyclZLVnVRSkgwMnVVTERP?=
- =?utf-8?B?bzdsN2xFSDhiSnF3Nng1VmJ1STlmRzdLeVBYb1NhK2tOUVhZUGFMTTRMNkxs?=
- =?utf-8?B?aU9xR3FFWUowbzI0OUdmckZ1YU1VZ25xaVZrc3Rqdk0zSG10Z3dlWDlmTzJS?=
- =?utf-8?B?NTVKTWcxcGFWaURDbi9DcnJidlBCcWJwWktRZEhURUR5Qk51c3Z1eU10blhN?=
- =?utf-8?B?Tmhjak8wS1c1WjRkQnE5S0FrQWxvK3Q5U1RORXpiaHZ3Z0hGRFF6Z1k3Rjc2?=
- =?utf-8?B?UVZOY3ZHam9iZzc2bU9TLytwUzlscGI2MjRNcG5Yd2NVemRqR0pTdDFuSXlS?=
- =?utf-8?B?M0dFVUpyS2VLcGsxRHF1WEJyNmRUWVQwSktKTnViK3dIeTlRdFVVRXc5RUNm?=
- =?utf-8?B?ZXg2YStpVUNSUXVBTTZIUjFJY0NDaS85bmFIYnEzclZhK284alE3MHd1SlEw?=
- =?utf-8?B?d2g0RWJheGNTTDZWNlQyWXYrVFdjbXFLSVQweFpFUkJBMXA1VDg4cjlHYTFG?=
- =?utf-8?B?b2luY0FkVUtPVVpEeUF1c201Y2djVWRRdGdhWUFPd3JFU1YwaFBtMVAzNk9h?=
- =?utf-8?B?NkhHOTUyYm1FVHcrQkZVZEZJdGc2dzhITS9tNHBjd1lJZTBVa0l3YnpWTXVM?=
- =?utf-8?B?dVg4M2tqUDJFcDVFYWZCSHNlbFp1bFhJajN2VHp6c052SC92Y1lpUWdRbTZM?=
- =?utf-8?B?NUdadUZkWlVyQnhwaCtUVk01bXRsVUZBTTlOK21XdFpnb1FZSWRpc0FRUTV0?=
- =?utf-8?B?c1hOUC9GM2JMUTg1bkF5cWpaWXhNTW9IaXNsT09qQXplb0hFc3hieUR5Wmtt?=
- =?utf-8?B?VnMrM0VZZWNZd21EalJyd2lFcWhFd1Y4dTJ5YkNBZ3daYzEwMm1iSnM5YkEz?=
- =?utf-8?B?eVhMZ2NuMDRSQUhxK3FVemNpenEwQzY2Vzh2QUV6dW05ZDVScWdWaUhQcnFT?=
- =?utf-8?B?WVI3NnBZSElROFBBRG1LTTlHWkVpZlJQWElFbEhvSGZmeXpxb29oUjViOHFM?=
- =?utf-8?B?dVpWL3l2d29sVmdVZTh4TzQ5RSt6Wmk2ZHBORlV1MGpna1dKMHVNL0FTZ0Ns?=
- =?utf-8?B?SS9FTWE2ZlE5elFrRDZKUzhMRGRON1c4TWxPQzBFdk55YjFncWFtS2hRQ2l2?=
- =?utf-8?B?M2RnQmxnR3N2STZUVTh3eWNtN1ZieEJ6TzcwOFEyVk8zZHhaMmpMcGRqMXpC?=
- =?utf-8?B?U2s2N2g0Qk1hWTJJTDlqS1N6NEtac25MNk1rYlFDU1RHeFlQMVFxVVdxaDZq?=
- =?utf-8?B?dEVvZTJzYU1ZdnFmVXBCQ1owL2YrSmliNVB4MFdCdVlDb3MxNUtxbWI0YVF3?=
- =?utf-8?B?N3BIaTZ0ZVVKZmFTYTF0WTFmenZJRDA2WUZnMlgveldEeXc3eGJIcDJRT2xv?=
- =?utf-8?B?bVZzRytlRzlLY1p1eTNRREdZNWc0WExGZ0R0NUhjdVhuRmpKMk1kcUVNYUhs?=
- =?utf-8?B?S3FKa05EU1FXWEhVS3VJV01uUHRIM0tDYVhuejcyajU1Yjd6YWh1VG9kbG0w?=
- =?utf-8?B?RldpdVVPQXRQdGpQUElQTVEycDJRQSsrK1p3T0NNV1d2TWdNQTNLbWRnOUlW?=
- =?utf-8?B?cXMvN3pHR3pSTmtqbWh5WHdXOXhKNExTenRCWlROZmZDYkM3Z0pGSnJId3Rn?=
- =?utf-8?B?bktBQzViWXJRWEg0cnBZZ3JHSnBjUC9ac0V0QmJET3orT3czNWF6UVBhRGRD?=
- =?utf-8?B?bGVtc3BSUjQra1Z3QzJsVStZMWgxOHYzZkZrYUR0RnZhWEVkUjIxdTZjdUR4?=
- =?utf-8?B?NElhUEpLSFlUQW85VXJQSWhKTGZLbEJVeWRqOFFkNjFpUWNkdVowdUl5VlQx?=
- =?utf-8?Q?ezR47QvHDlVPWrT2/MGUOuhDf5GFw65qwkpGDAcwnN2qz?=
-X-MS-Exchange-AntiSpam-MessageData-1: NkE6PRp+qc3aFQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 365dabf6-e985-4ab8-adc7-08df5b225ba5
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 03:12:03.6518
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: j6e0EMuPFE3BRXnqPuzupnkAXz+jByPL0jbGSefnrHRWKHIQ4ifrxaExMovhS5JqtuhFaWMJky5ZgZoxITLJ0A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7649
+Content-Transfer-Encoding: 8bit
 
-From: Sasha Levin <sashal@kernel.org>
+Hi Takashi, Jaroslav, and the ALSA community,
 
-Since the GPU on the Jetson TX1 was enabled in commit d1b725476104
-("arm64: tegra: p2180: Explicitly enable GPU"), nouveau often fails to
-bring up the GM20B. Either BOOT_0 reads back garbage ("unknown chipset
-(5ffefa47)"), or PRI reads of the GPC PLL time out ("MMIO read of
-00000000 FAULT at 137000 [ TIMEOUT ]"), or the first register reads in
-nvkm_device_ctor() stall until an asynchronous SError. How often depends
-on the board; one board fails on every boot.
+v7 fixes what the public Sashiko review of v6 found, and the order of the
+MAINTAINERS entry that Randy pointed out. The design is the same as in v6:
+the basic driver, with a check that reports a stalled stream and no
+recovery from it.
 
-nouveau powers the GPU up with the fuse clock gated: since commit
-24a15252ff04 ("soc/tegra: fuse: Add runtime PM support"), the Tegra fuse
-driver only enables that clock around its own fuse reads. NVIDIA's
-downstream nvgpu driver enables the fuse clock along with the other GPU
-clocks whenever the GPU is powered. Do the same: take an optional "fuse"
-clock and keep it enabled from before the GPU rail is turned on until
-after it is turned off. The clock is optional so that device trees that
-lack it keep working as before.
+Sashiko reported 38 findings on v6.  28 are fixed here, among them both
+it rated High, and one more in part.  Two were on normal paths, not
+error paths: changing the packets per URB while URBs of the old size
+were still queued (patch 7), and a stream opened while the other
+direction held a rate staying pinned to that rate (patch 9).  The test
+suite has a case for each now; both fail on v6 and pass on v7.  The
+findings not fixed, and why, are listed after the changes.
 
-Tested on eight Jetson TX1 devkits, on mainline and on v6.18. Without
-this patch, the GPU failed to come up in 27 of 109 boots; with it, in 11
-of 291, none of them with a garbage BOOT_0. On the board that failed on
-every boot, 38 of 40 boots now succeed. The remaining failures are
-mostly a register read that stalls until an SError; wherever the console
-shows when, nouveau had already finished probing. Such stalls also occur
-without this patch and are a separate problem. The Jetson Nano, which
-shares the Tegra210 GPU node, still works (24 of 24 boots).
+Link: https://lore.kernel.org/all/20261214182100.412414-1-fvdpol@gmail.com/
 
-Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
-Tested-by: Mikko Perttunen <mperttunen@nvidia.com> # GV11B
-Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
----
- drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h  |  1 +
- drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c | 22 ++++++++++++++++------
- 2 files changed, 17 insertions(+), 6 deletions(-)
+Changes v6 -> v7:
 
-diff --git a/drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h b/drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h
-index 6aaa30ef167f..0189043382d0 100644
---- a/drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h
-@@ -15,6 +15,7 @@ struct nvkm_device_tegra {
- 	struct clk *clk;
- 	struct clk *clk_ref;
- 	struct clk *clk_pwr;
-+	struct clk *clk_fuse;
- 
- 	struct regulator *vdd;
- 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c b/drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c
-index 3c8d0878891a..74b292659ee9 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c
-@@ -32,6 +32,10 @@ nvkm_device_tegra_power_up(struct nvkm_device_tegra *tdev)
- {
- 	int ret;
- 
-+	ret = clk_prepare_enable(tdev->clk_fuse);
-+	if (ret)
-+		return ret;
-+
- 	if (tdev->vdd) {
- 		ret = regulator_enable(tdev->vdd);
- 		if (ret)
-@@ -76,26 +80,26 @@ nvkm_device_tegra_power_up(struct nvkm_device_tegra *tdev)
- 	if (tdev->vdd)
- 		regulator_disable(tdev->vdd);
- err_power:
-+	clk_disable_unprepare(tdev->clk_fuse);
- 	return ret;
- }
- 
- static int
- nvkm_device_tegra_power_down(struct nvkm_device_tegra *tdev)
- {
--	int ret;
-+	int ret = 0;
- 
- 	clk_disable_unprepare(tdev->clk_pwr);
- 	clk_disable_unprepare(tdev->clk_ref);
- 	clk_disable_unprepare(tdev->clk);
- 	udelay(10);
- 
--	if (tdev->vdd) {
-+	if (tdev->vdd)
- 		ret = regulator_disable(tdev->vdd);
--		if (ret)
--			return ret;
--	}
- 
--	return 0;
-+	clk_disable_unprepare(tdev->clk_fuse);
-+
-+	return ret;
- }
- 
- static void
-@@ -308,6 +312,12 @@ nvkm_device_tegra_new(const struct nvkm_device_tegra_func *func,
- 		goto free;
- 	}
- 
-+	tdev->clk_fuse = devm_clk_get_optional(&pdev->dev, "fuse");
-+	if (IS_ERR(tdev->clk_fuse)) {
-+		ret = PTR_ERR(tdev->clk_fuse);
-+		goto free;
-+	}
-+
- 	tdev->pmc = devm_tegra_pmc_get(&pdev->dev);
- 	if (IS_ERR(tdev->pmc)) {
- 		ret = PTR_ERR(tdev->pmc);
+ - Rate switching (patch 9):
+   - take the USB device lock with usb_lock_device_for_reset(), which
+     gives up when the device is leaving; waiting for it in .hw_params
+     could deadlock against a disconnect;
+   - offer a stream only the rate the other direction holds, through a hw
+     rule as usb-audio does, instead of pinning it at open;
+   - keep a stream's own claim on the rate when .hw_params refuses a
+     different one;
+   - program the rate again after a failed rate change, resume or reset,
+     even when it is the same rate (also patches 2 and 11);
+   - set SNDRV_PCM_INFO_JOINT_DUPLEX.
+ - Packets per URB (patch 7): URBs still queued at the old count move no
+   PCM data, so a stream runs at the right pace from its first frame. This
+   replaces the v6 limit on the packets taken from a capture URB.
+ - Stall reporting (patches 3, 4 and 8): a direction that gave up after too
+   many URB errors counts as stalled at once, and starting a stream on it
+   fails, not only preparing it. .sync_stop waits for the URB callbacks
+   without a timeout.
+ - Device reset (patch 12): stop the URBs before reporting the xrun.
+ - Shorter lock hold times: fill an idle playback URB with silence after
+   dropping the stream spinlock, not under it (patches 3 and 7), and take
+   midi_lock once per playback URB instead of once per packet (patch 10).
+ - Codec (patch 6):
+   - allmodconfig builds the optimized codec instead of the portable one;
+   - the encoder tables are constant data, so the module init and exit
+     functions are gone;
+   - the decoder prefetches the next frame of captured data;
+   - the performance table in ploytec_codec.c is measured in the kernel.
+ - Documentation (patch 13): correct the KUnit commands, and describe the
+   rate rule and the stall reporting as they are now.
+ - Smaller: do not log a firmware version that could not be read, drop
+   the unused n_shift, take midi_lock once per MIDI IN completion, and
+   correct some comments.
+ - MAINTAINERS: entry moved into alphabetical order (Randy Dunlap).
+ - Drop the "Assisted-by: LLM" trailers; see "Use of an LLM" below.
+ - Rebase on the current for-next.
 
+Sashiko findings not fixed:
+
+ - The playback delay of the URB ring (patch 7): see "Known limitations".
+ - URBs resubmitted with the stream spinlock held (patch 2): on purpose.
+   The lock orders the resubmit against jockey3_stop_urbs(), so no URB
+   goes back on the anchor after the stop has emptied it.
+ - Encoding and decoding with the stream spinlock held (patch 7): the
+   codec works on the ALSA buffer at the position that .trigger and
+   .pointer read under that lock. At eight packets per URB this takes
+   19 us (encode) and 30 us (decode) per URB on a Raspberry Pi 1B+, the
+   slowest machine tested, 1.4 and 3.8 us on a Pi 4, and at most 1.3 us
+   on x86. The silence fill of the same finding is fixed, see above.
+ - Two atomic operations on a diagnostic URB counter (patch 2), and a
+   wake_up() that finds no waiter (patches 3 and 4), on every completion.
+   They are uncontended, and run once per URB: up to 1,500 times a second
+   at 96 kHz with eight packets per URB, 12,000 with the smallest periods.
+   Avoiding them would make the counting harder to check, for a cost no
+   measurement shows.
+ - A capture URB shorter than one packet does not count towards the URB
+   error limit (patch 4). It is logged, and it does not count as a
+   completion either, so the stall check (patch 8) reports the stream.
+ - Interface 0 stays at alt setting 1 after a failed probe (patch 1). The
+   next probe selects alt 1 itself, and the endpoints carry no transfers
+   meanwhile. Setting alt 0 on a device that has just failed its handshake
+   would mostly cost a control timeout.
+ - post_reset returns 0 even when bringing the device up failed (patch 12):
+   on purpose. A non-zero return makes the USB core unbind and probe again,
+   which takes the card away from its users. The failure is logged, the
+   next .hw_params programs the device again (new in v7), and a ring that
+   stays silent is reported by the stall check.
+ - post_reset on a device that a failed resume left suspended (patch 12):
+   it takes a failed resume followed by a manual reset, and then costs log
+   messages and a reported stall, nothing more.
+
+The KUnit tests (patch 5) are unchanged from v6. 
+
+The series adds 6132 lines (v6: 6111), and jockey3.c is 2904 lines (v6:
+2869).
+
+Known limitations:
+
+ - Playback: the ring of 8 URBs holds up to 14.5 ms of audio at 44.1 kHz
+   ahead of the device, and ALSA is not told about this delay.  Patch 7
+   describes it.  A follow-up is planned will size the ring to the
+   buffer and report the remaining delay.
+ - The device stops sending capture data when the playback stream ends.
+   So when playback gives up after URB errors, capture stalls as well.
+   The stall check reports both, and a rate change restarts both. I found
+   this with injected URB errors; it fits what I know of the firmware.
+
+How the series is split (as in v6):
+
+   1  probe skeleton: device IDs, endpoint checks, the Ploytec
+      initialization handshake, a card with no devices
+   2  bulk streams: the three URB rings, running with idle payloads
+   3  PCM playback, with the portable encoder
+   4  PCM capture, with the portable decoder
+   5  KUnit tests for the codec
+   6  optimized 64-bit and 32-bit codec variants
+   7  several packets per URB
+   8  detection of a stalled stream
+   9  sample rate switching
+  10  MIDI
+  11  power management
+  12  keeping the card across a device reset
+  13  documentation
+
+Notes on the split:
+
+ - Every patch builds on x86_64, i386, arm64 and armhf clean at W=1, and
+   is kernel-doc clean. The KUnit suite passes at every step from patch 5
+   on, and from patch 6 on for both the optimized and the portable codec.
+ - checkpatch --strict reports nothing.
+ - The rate is fixed at 44.1 kHz until patch 9. Two function arguments
+   (bounce_alt0 in patch 1 and cold_init in patch 2) get their second
+   caller there.
+ - The optimized codec is hard to verify by reading. That is why the KUnit
+   tests check it against a separate description of the wire format, and
+   not against the codec's own code.
+
+Use of an LLM:
+
+ - This driver was developed with the help of LLM coding assistants (mainly
+   Claude, also Gemini), over many sessions rather than from a few prompts.
+   They were used for all parts of the series: the driver code, the KUnit
+   tests, the comments and documentation, the commit messages and this
+   cover letter. They also helped to analyze the USB traces, build an
+   automated testing framework, and review the patches before sending.
+ - The USB captures and the testing on the hardware are mine, and so are
+   the design decisions. I have reviewed the code, and I am responsible
+   for it.
+ - v4 to v6 carried "Assisted-by: LLM", in the form Takashi asked for on
+   v4. The kernel has since dropped the tag from its documentation and from
+   checkpatch (commit 1e035297ffda, "docs: remove Assisted-by references"),
+   and asks for this information in the cover letter instead, so v7 has no
+   such trailer. I am happy to add it back if you prefer.
+
+Testing, on 7.4.0-rc6 kernels. The Raspberry Pi and i386 runs predate
+two small locking changes (patches 3 and 10); the notebook run below
+repeated the functional suite, under lockdep, with the final code, plus
+30 minutes of sustained MIDI OUT.
+
+ - Dell Latitude 5540 (i7-1370P), debug config with KASAN, lockdep and
+   kmemleak: the functional test suite with 100 rate changes, suspend
+   (s2idle) idle and during playback, unplug and replug during playback,
+   and a usbfs reset during playback, which kept the card with one xrun.
+   No KASAN or lockdep report, and nothing from the driver in kmemleak.
+ - Raspberry Pi 4 (arm64), production config: the functional test suite
+   without suspend, power cuts while streaming, and the two new cases
+   above. With URB errors injected by a test build, a running stream got
+   its xrun within 15 ms, prepare and start failed, and a rate change
+   brought the direction back.
+ - Raspberry Pi 1B+ (armhf, ARMv6), production config: the smoke suite,
+   the rate rule case, and the injected URB errors. One playback clock
+   measurement failed, with underruns, because the single 700 MHz core
+   was too busy; that machine has done this before.
+ - HP EliteDesk (i5-6500), booted as i386, production config: the
+   functional test suite with 100 rate changes and S3 suspend. This is the
+   32-bit codec on x86.
+
+
+Looking forward to any feedback and hope the driver is getting in an
+state acceptable for inclusion.
+
+Best regards,
+Frank
+
+
+Frank van de Pol (13):
+  ALSA: jockey3: Add probe skeleton for Reloop Jockey 3 DJ controllers
+  ALSA: jockey3: Start the bulk streams
+  ALSA: jockey3: Add PCM playback
+  ALSA: jockey3: Add PCM capture
+  ALSA: jockey3: Add KUnit tests for the Ploytec codec
+  ALSA: jockey3: Add optimized codec variants
+  ALSA: jockey3: Coalesce several packets into one URB
+  ALSA: jockey3: Report a stalled stream
+  ALSA: jockey3: Add sample rate switching
+  ALSA: jockey3: Add MIDI support
+  ALSA: jockey3: Add power management
+  ALSA: jockey3: Keep the card across a device reset
+  ALSA: jockey3: Add driver documentation
+
+ Documentation/sound/cards/index.rst           |    1 +
+ Documentation/sound/cards/jockey3.rst         |  212 ++
+ MAINTAINERS                                   |    8 +
+ sound/usb/Kconfig                             |    1 +
+ sound/usb/Makefile                            |    1 +
+ sound/usb/jockey3/.kunitconfig                |   13 +
+ sound/usb/jockey3/Kconfig                     |   60 +
+ sound/usb/jockey3/Makefile                    |    7 +
+ sound/usb/jockey3/jockey3.c                   | 2904 +++++++++++++++++
+ sound/usb/jockey3/ploytec_codec.c             |  670 ++++
+ sound/usb/jockey3/ploytec_codec.h             |   34 +
+ sound/usb/jockey3/ploytec_codec_kunit.c       |  884 +++++
+ .../usb/jockey3/ploytec_codec_test_vectors.h  |  793 +++++
+ sound/usb/jockey3/ploytec_midi.c              |   81 +
+ sound/usb/jockey3/ploytec_midi.h              |   33 +
+ sound/usb/jockey3/ploytec_proto.c             |  354 ++
+ sound/usb/jockey3/ploytec_proto.h             |   76 +
+ 17 files changed, 6132 insertions(+)
+ create mode 100644 Documentation/sound/cards/jockey3.rst
+ create mode 100644 sound/usb/jockey3/.kunitconfig
+ create mode 100644 sound/usb/jockey3/Kconfig
+ create mode 100644 sound/usb/jockey3/Makefile
+ create mode 100644 sound/usb/jockey3/jockey3.c
+ create mode 100644 sound/usb/jockey3/ploytec_codec.c
+ create mode 100644 sound/usb/jockey3/ploytec_codec.h
+ create mode 100644 sound/usb/jockey3/ploytec_codec_kunit.c
+ create mode 100644 sound/usb/jockey3/ploytec_codec_test_vectors.h
+ create mode 100644 sound/usb/jockey3/ploytec_midi.c
+ create mode 100644 sound/usb/jockey3/ploytec_midi.h
+ create mode 100644 sound/usb/jockey3/ploytec_proto.c
+ create mode 100644 sound/usb/jockey3/ploytec_proto.h
+
+
+base-commit: e6dbeaf573d11043052c0ea0dbfeb47885263aef
 -- 
-2.56.1
+2.47.3
 
