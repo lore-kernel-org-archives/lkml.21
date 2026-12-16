@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797436965;
-	b=u94XkjkXZlTGNT62fnL0NGbN0DrNMWmorG21E5MWWRiW330Hm6Pm72k/xhmYTLpzHq9Z
-	 z503Hq3siS1X3kIZ/SdsNQt5qd922KkN2dql7k8EGe0qmaVhldNedjdeyW7dHovyeQyyO
-	 lywu183k8vcaMak5PmAfvwALl8OQ8QFThye/xkYU3OHzxxKdssMEkOsd+EM9XwT2bjGWc
-	 di64X/RHK5vN+ebrUqQJbaTMD4l3jYRLiTpECFTmuNsKSZXeSFxk+Qk1NPHxxAVHX4TO4
-	 JaJvjB3c98FY5Kc0Gj2G5jm47OEEtZPjmGPhkNiVU9eZcnpucNsYZ08azfoEqIR7YPA==
+	t=1797436967;
+	b=V9IBdMJjfWZ9SACJyGaxr6NjXXh1zyupa+TTfs3GDNj3o/8DQlrELpPN7hDiZ6ue/gDP
+	 RSHvcxY3bswsxNnMqQhd2/jzpd/KIZsXxuRSdlKvUqMLDdVFJI/jsc8WjuSoTlhWLYhhg
+	 1WhwqivZq2jwdDc6HVv3W3Og6qhJ7zIxEiv6BRCVGoV3wds89exrnjLB3AO9rF26s8xvE
+	 wRs9AyMB174EIlEP7xcWK3u/MSfa86uWW8kvgeCOaDmGoiSlY7pwGTs/jcwVig6nGnikF
+	 H31VyblAgGfplX8S8BTVRFFdPR8j4vu6i5FSLoDCqiJ92LmN1NNPWenRso+NyZcUXnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436967;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tNsIC1QFCZlo/j87Q6ngtrkRHXHb6S+5eO0sYF5ZOrE=;
-	b=anhFeP0CK9CYIVUXfeYn0xmKundcIl0FoN1+4xPszTFM+zdHwXa3Kx2Ko7qz30uzy5IT
-	 0Nk759GT1aHJepsHBdHGLCA4kK9VOAGwImXcVZ7+nAcdUUWFaNtJk4vA6R3fiT+Ayo9X/
-	 /WyTpcVc0tCeb5Hk8LYgK0qYehHbt1edMSm+Sb5/G6ARhzJnGfYPhT22GZ+58b4pWixbw
-	 EJJzDQy/DX9gOL9JiktIczozUETKa/hKoIntzsc/ar+btoAUiMePaiUuw0k+u7pntxhbo
-	 d+nEYLC9RXpqHBf2xzaL+Oj/HlLGvkivoi6It/rQyCevJIAYZ19DEkq90qTLHGKLLYw==
+	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=;
+	b=e8Lyf8w2uWgh3y1a1iLKLGMS/f/thKJR321lFTx7zojPIkSRObnmHqYRqPDQ3rV1qaAl
+	 QUXhKVTjvspX3gSN1rrUX3EA2lkSCQhqAe/tIfhI7mTGjnbnx2LSJ7obVRDWke/ckRj2Y
+	 Yo1fXOXWaZhMv82P8K+kREEe4mnG5Y3NpGK5n6JGGyUMOhP+UVvzDpe9mWeK7r4Zf3POE
+	 7ZTLJOWbsVDquHq7FMwC8TfVtKMzVFzNmbiCt3ZCpHcXWnVP0/UyDlwtbzXJK+t169ebo
+	 4Rhyp0OXcB7s4DdzGWqvLZijjyNika+1f8tVexSkCuj48djFVuAXwkdTydZ133UJGtQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVA3dcqY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9izgDKv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30DB606A333;
-	Wed, 16 Dec 2026 16:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29BC606A6B0;
+	Wed, 16 Dec 2026 16:02:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVA3dcqY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9izgDKv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797436965;
-	b=NUoCgwGedZC+tgzISkWSGfjdvHUHN0f1pXuAAXI2cfCXvTmLI91wvQamQ5/Te2J26wc9
-	 kiOLjxsVKBdoTq42kwSXCjUgCw6TyBb226TnX4yqFUjBRvfFjxI6Ke3PaLmp5BQ5bxGJb
-	 IkHPN6gu56tyysxWM63jYCNkh7a00jI7QthhoGuUETGA3VaLZbRjwjvgpVK6eW1a3dx1Z
-	 4IEk+RgQtihnAvsD9V4ft8jEZwdTWHtqdzvatvzztF6Q68zeeYxnKNcwdgsaojLJtkGwm
-	 iyN9N4R4chvStVn187kH/2bLiPsUeHSR+rp3cLKs35F3lw1NcAE6dijNXMiHazlhiZw==
+	t=1797436967;
+	b=u5dD+ZUoy4rSQ4046iRlUDjynuDHmShzsPAwk0HicnTSvAHUPksmdN0LPI3Pj8u4Iqxe
+	 W3hOiWfQk5kIjcraOHjNmuSs00S+EK2p6uDYVubWSKOL2NYdwrFqWyprPEiGtjnqV02CE
+	 Mn79v5IgOMoLjv0sHk2Q6eijFGb7Qk2zAs6p7bzC3rNWWgsqEyjc57bLIYsXNHuDDZNjM
+	 gRGW1bRxBWjgT+k/76ZdIuANBLZqBMSWErhoHNNOzTSP0jT1trOqerzuhqNxsOKas/5YH
+	 MOIwGdvmZV3BYCnFck9bY6wQgt/8KlZ1HFUxzd32eUcAprI29P4oXugJqOszSnM6LPQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797436965;
+	c=relaxed/relaxed; t=1797436967;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tNsIC1QFCZlo/j87Q6ngtrkRHXHb6S+5eO0sYF5ZOrE=;
-	b=xiLGE+4ppZS47Lq8mvf3iRmisF1+Cojnf8S3uj7fKFJX2NLj8Nr+WixVVd8VL2ikzB6b
-	 0GEkWqeQ+MW3UdKOJDFTYtqzZHM2BBkjQvNCKl7yE0gQ/ZRN5jXysE2IEmvITPxfQNYLv
-	 pGNJfPxfVB5ccvMMBt0RhDQ0slLtd5KVOxz+T7iwq7wm2F6BBofJDME1GrLyQZm5OE7ix
-	 2iLCrJlYtTwlgiDk86Eco4MXljpeqXxUfEIsgWFH9yN2/pt83pKY5nf5EpcgHAncBXpon
-	 3C1J3WMgOQhU+yCjL7fzn0/wjn3v6HtAkcaAH8QelbvCggnDf9XpP+tj91xJisvZ2NA==
+	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=;
+	b=ycMoYnXkJlJQF1wz9+M1kXMk3WcwxhqkvmJRJJD12JbtKlNHFYSqUYtusEPzStyhMz6l
+	 JjU+S9QJV65RfD6vUxgI1SDZQ3jGIFqQEHHGdcK8fsb682y/H12XxRHBsbuLgigjnEKZs
+	 CD/EbqvRqcolW918hsx7oo/go1pqRagR6Adc0xuFXwJJpWmQgfz/NjRy0YgWuBwAyHahS
+	 KcnA0oSadtwDDz6sxITYTXzgeZ/uEI9BEfYFF7SnCrAjPSuVBvv4cCaP/+NEzMaR768ca
+	 uRRxAyFzAkfLs5OVllrmeczglPV/+wiICYVC6leEBHMmIGPRAS+vpCTp6gkofLx/SbQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5403D1F01566;
-	Wed, 16 Dec 2026 16:02:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 907601F01577;
+	Wed, 16 Dec 2026 16:02:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436965;
-	bh=tNsIC1QFCZlo/j87Q6ngtrkRHXHb6S+5eO0sYF5ZOrE=;
+	s=k20260515; t=1797436967;
+	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JVA3dcqYevmV+1ePBEya8ik21ry7tl0CiLer6eiz5pKEjmjL7Q+I7n6HhNnnUNpo7
-	 2uREA2BsWwjIwm+0KmmecfmIhrVKhoQLya6H/mK7W2LbSP7p7gyNCXSH/it6cmh1A6
-	 qgS9IuOmK6eql6FYAhuO/NJroen9L8/hUfJmCHOWq8l/j4go7j1+v/PxJ/RWwfDiSk
-	 ftPomXQNYYIPJrJBhhS8vTzhcPrp6tdxF7iL0zYXAAQzzVLNL0at2PGPqQJGerDKEr
-	 D+hm8+7jI17RUvPdxM2N81Awq2fPAOH8xc1DZ6iLbKBSWVtC/pXuUQis3R0TnxKI/2
-	 bxIdZmi2J51MQ==
+	b=C9izgDKvdTm1w1KRhP8WGJQcYE3S+bh0poW1703h735H3IqFClwyu7GOP8XyyhCGe
+	 S+O2wXYK3vlWziQJx2fjm8WUjN6wEPf7bmBpxadmH7kukGaPW38argPNJN6jQr6n52
+	 SNqyEYB/je3A37eQT9imnxTvvmPnJKJ7y9mrtLF0kLVgsXfDqYw7CkP540ME5jvE8s
+	 bXXskyQSFtYCUONRSdmm8/5S3iN6B9UDGNMzkTbV7HEkOoH2orR0/KlrVTojreFUUg
+	 cb0/gHlfWJT+6Zo0+b9P5s1abq6gZMyF9F+iIS551NwkjAim/0qDqtmh9m4zQNRKw0
+	 Z5yMzPn25sfwQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D5ECF547C9;
-	Wed, 16 Dec 2026 16:02:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 20DBA547ED;
+	Wed, 16 Dec 2026 16:02:46 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Wed, 16 Dec 2026 21:32:42 +0530
-Subject: [PATCH v2 02/14] ASoC: mediatek: mt8192: Restore the AFE registers
- after system sleep
+Date: Wed, 16 Dec 2026 21:32:52 +0530
+Subject: [PATCH v2 12/14] ASoC: codecs: tfa9865: Get the chip data from the
+ match table
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-aries-audio-v2-2-1bfa21fab238@yahoo.com>
+Message-Id: <20261216-aries-audio-v2-12-1bfa21fab238@yahoo.com>
 References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
 In-Reply-To: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -102,11 +102,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436961; l=2490;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436961; l=4397;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=GdQJj68Btz6K46Oh1AKRxCHjSr8WFB43bkwDnweMiHc=;
- b=fA7J439tW9m2a7WR857V7WSdc1TTRXYjN/Zr4Z3d0wrBYUDTd+NbC1e93iKLu3oyuIv2Vy+bL
- NwzfLLEHaasA0QuTUHMSrSHMqQ50T+fZgxYrtZJm25m0iXaM0sel/ul
+ bh=yXn9vQsQ5KSpyHI5sUplYCzsv1of6BdUCCiIXDZZEKQ=;
+ b=UKsFgBQOrpyhfN1PhyrQUcpZwkrdhZNeHjUBUGxM3H+L9tyVJqUhAeRoU1r9E/+VTOOZzMpXO
+ clgIOmDS4xrBLwb7E8d7BeJuNGxjLxmAITAUKSqGNb2FhgvHN3pLdHY
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -117,71 +117,132 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The AFE only has runtime PM callbacks. When a stream is open across a
-system suspend, the device stays runtime active, so its registers are
-neither cached nor marked dirty, but its power domain is still turned
-off. On resume nothing restores them, and the resumed stream doesn't
-move:
+Move the identification and initialization of the TFA9865 into a
+callback, and take it, the regmap configuration and the component and
+DAI drivers from the OF match data, to support more chips of the family.
 
-  mt8192-audio 1e100000.syscon:audio-controller: hw_ptr or hw_base = 0 err
+No functional change.
 
-Force the runtime suspend and resume in the late system sleep phase,
-after the card has suspended its streams, so that the registers go
-through the register cache like on a runtime suspend.
-
-The end address registers of the memory interfaces are volatile, so the
-cache doesn't restore them, and a resumed stream is only prepared again,
-not set up with hw_params(). Write the buffer addresses back on resume,
-or the DMA runs past the end of the buffer.
-
-Fixes: 125ab5d588b0 ("ASoC: mediatek: mt8192: add platform driver")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ sound/soc/codecs/tfa9865.c | 75 ++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 53 insertions(+), 22 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index d8d75b0b8bdc..ac3d719e62e6 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -2322,7 +2322,37 @@ static const struct of_device_id mt8192_afe_pcm_dt_match[] = {
+diff --git a/sound/soc/codecs/tfa9865.c b/sound/soc/codecs/tfa9865.c
+index ca1a458e6f65..37d51769a9a6 100644
+--- a/sound/soc/codecs/tfa9865.c
++++ b/sound/soc/codecs/tfa9865.c
+@@ -64,6 +64,14 @@ struct tfa9865 {
+ 	bool unmuted;
  };
- MODULE_DEVICE_TABLE(of, mt8192_afe_pcm_dt_match);
  
-+static int mt8192_afe_resume(struct device *dev)
-+{
-+	struct mtk_base_afe *afe = dev_get_drvdata(dev);
-+	int i, ret;
++struct tfa9865_data {
++	const struct regmap_config *regmap_config;
++	const struct snd_soc_component_driver *component;
++	struct snd_soc_dai_driver *dai;
++	/* identifies the chip and brings it to its initial state */
++	int (*init)(struct tfa9865 *tfa9865, struct device *dev);
++};
 +
-+	ret = pm_runtime_force_resume(dev);
-+	if (ret || pm_runtime_status_suspended(dev))
+ /*
+  * The amplifier is enabled only while the output path is powered and the
+  * stream is unmuted. Enabling it before the I2S clocks run makes it pop.
+@@ -322,13 +330,53 @@ static int tfa9865_init(struct tfa9865 *tfa9865)
+ 	return regmap_set_bits(regmap, TFA9865_SYS_CTRL1, TFA9865_SYS_CTRL1_MANSCONF);
+ }
+ 
++static int tfa9865_b0_setup(struct tfa9865 *tfa9865, struct device *dev)
++{
++	unsigned int val, devrev;
++	int ret;
++
++	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read revision number\n");
++
++	if (FIELD_GET(TFA9865_REVISIONNUMBER_FAM, val) != TFA9865_FAMILY ||
++	    FIELD_GET(TFA9865_REVISIONNUMBER_REV, val) != TFA9865_REVISION)
++		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
++
++	ret = regmap_read(tfa9865->regmap, TFA9865_DEVICE_INFO, &val);
++	if (ret)
 +		return ret;
 +
-+	/*
-+	 * The cache restored the memory interfaces, except their volatile
-+	 * end address registers. A suspended stream is only prepared again,
-+	 * so write the buffer addresses of the open streams back here.
-+	 */
-+	for (i = 0; i < afe->memif_size; i++) {
-+		struct mtk_base_afe_memif *memif = &afe->memif[i];
++	/* Only the B0 init sequence is known */
++	devrev = FIELD_GET(TFA9865_DEVICE_INFO_DEVREV, val);
++	if (((devrev >> 2) & 0x3) != 1 || (devrev & 0xf0))
++		return dev_err_probe(dev, -ENODEV, "unsupported device revision %#x\n", devrev);
 +
-+		if (!memif->substream || !memif->dma_bytes)
-+			continue;
-+
-+		ret = mtk_memif_set_addr(afe, i, memif->dma_area,
-+					 memif->dma_addr, memif->dma_bytes);
-+		if (ret)
-+			return ret;
-+	}
++	ret = tfa9865_init(tfa9865);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize\n");
 +
 +	return 0;
 +}
 +
- static const struct dev_pm_ops mt8192_afe_pm_ops = {
-+	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, mt8192_afe_resume)
- 	RUNTIME_PM_OPS(mt8192_afe_runtime_suspend,
- 		       mt8192_afe_runtime_resume, NULL)
++static const struct tfa9865_data tfa9865_data = {
++	.regmap_config = &tfa9865_regmap,
++	.component = &tfa9865_component,
++	.dai = &tfa9865_dai,
++	.init = tfa9865_b0_setup,
++};
++
+ static int tfa9865_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct device *dev = &i2c->dev;
++	const struct tfa9865_data *data;
+ 	struct tfa9865 *tfa9865;
+-	unsigned int val, devrev;
+ 	int ret;
+ 
++	data = i2c_get_match_data(i2c);
++	if (!data)
++		return -ENODEV;
++
+ 	tfa9865 = devm_kzalloc(dev, sizeof(*tfa9865), GFP_KERNEL);
+ 	if (!tfa9865)
+ 		return -ENOMEM;
+@@ -353,36 +401,19 @@ static int tfa9865_i2c_probe(struct i2c_client *i2c)
+ 		usleep_range(1000, 2000);
+ 	}
+ 
+-	tfa9865->regmap = devm_regmap_init_i2c(i2c, &tfa9865_regmap);
++	tfa9865->regmap = devm_regmap_init_i2c(i2c, data->regmap_config);
+ 	if (IS_ERR(tfa9865->regmap))
+ 		return PTR_ERR(tfa9865->regmap);
+ 
+-	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to read revision number\n");
+-
+-	if (FIELD_GET(TFA9865_REVISIONNUMBER_FAM, val) != TFA9865_FAMILY ||
+-	    FIELD_GET(TFA9865_REVISIONNUMBER_REV, val) != TFA9865_REVISION)
+-		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
+-
+-	ret = regmap_read(tfa9865->regmap, TFA9865_DEVICE_INFO, &val);
++	ret = data->init(tfa9865, dev);
+ 	if (ret)
+ 		return ret;
+ 
+-	/* Only the B0 init sequence is known */
+-	devrev = FIELD_GET(TFA9865_DEVICE_INFO_DEVREV, val);
+-	if (((devrev >> 2) & 0x3) != 1 || (devrev & 0xf0))
+-		return dev_err_probe(dev, -ENODEV, "unsupported device revision %#x\n", devrev);
+-
+-	ret = tfa9865_init(tfa9865);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to initialize\n");
+-
+-	return devm_snd_soc_register_component(dev, &tfa9865_component, &tfa9865_dai, 1);
++	return devm_snd_soc_register_component(dev, data->component, data->dai, 1);
+ }
+ 
+ static const struct of_device_id tfa9865_of_match[] = {
+-	{ .compatible = "nxp,tfa9865" },
++	{ .compatible = "nxp,tfa9865", .data = &tfa9865_data },
+ 	{ }
  };
+ MODULE_DEVICE_TABLE(of, tfa9865_of_match);
 
 -- 
 2.56.1
