@@ -1,68 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428009;
-	b=cZbo/t79eA8xBQrjAnmGj0ME9sK0Rv6h2Ah961Aqj2Ksf9eoAWxuocNEVzdXKBXkuvJI
-	 JZSWUhps4Pa0WCqKxAGu2L7jYY/1Ys1zv2dQWwxU7VeefiMsZhGEEQtoFmjtwSpAIKzi0
-	 4p7yeIptBIsCLFcT+vfigAXaJ9P419naoNGrjwy5NwWz1dByLdRswp4oopTAcQ4tJEb1r
-	 avITnjcYf3inXcNBgbnVoJhk420KFFvlggW70J6uUIyGlJc5zeHANqPEqed3cPq1J/MNS
-	 ncpbXYFvVPuCXJtrcwA89L6PXJlJrbwBXK/gQS8ec0kV++G37B8UetpMDbtTSM8r/8Q==
+	t=1797428036;
+	b=xBNg9LY2X5+Hd/Ld2VOIUu/ECee7UWWEmIN6ImRCoypJNUoonMdA50K9GuCJVWXerPe3
+	 Kk19Jh7guw+o+mKMtggO3qnwj9gJjIs92aBAIo/73J3JePkGlTNSpuWggJvDLtRCiKbaZ
+	 Pj6k3FsNpZEEv+pyeMIlBM1KZpZADSK+uyxs7RdAUAHdM6uud0xfKPAcZkmdnVk750Ok1
+	 h+AwSp6Xm0hYxkKczM2iKH1mj0/CsR1YTiOXscloCQyIonk5Tkg4on38L+ECnRQTzDXgp
+	 uADO5IJLCUXdSyh9/rSyMSUebkvJpiM7bRpJ7kkTsW7RHYxN52BbxIHiFI5s9Jd9I3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428009;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428036;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=d60Kv1Oniivt2tpMlBep6HnNAlRRrtac/WZ5WjMuhmA=;
-	b=scWfGFiD4rprrhTizqWEFu4dUGIsJ0/4x4IgWlq4/K+nrWhkmb3m9HPtQSUNKI6h4Vzt
-	 1yDd4BBOf2dGq/1eBgTHkO8WDMVgc3gdR9yAXsj4pA+qk9V4Yiuq7rtVraymj2T60nKyc
-	 3SmamVegeql4r+Y+mdKgacUmcSf0k8I9WaDdf1hqz4keZClFR/38V/82xzUWFsywtXKuB
-	 9mOrELX4jFLGdMJATH9tHXt4/qsmlZ0+q99by24RMp9meK3pbQCWOO3dfXHuFr5EmUD1U
-	 OabPXXM/0JdhRJ28e3cqDySnr0Jy4W6Q8rscaVlol9+Ts4JfjIBzbv5psUrMLwt0HBg==
+	bh=JH/cBTKByKFoBlcjJe956eEFLJZNNxFWmJlen55plw4=;
+	b=SJmWIXpiWh63n6Qxy++DV1CvWvDpAAktOWIdpu/dDj+9Gtpn7q/avwPU/N4mwu/+MvVW
+	 jbAle69Ra5tOtTECx6btOJQdtbr8vROK8Boyfu+ZAfsXM79ivmxAf+64VhefzMmb93XIt
+	 bG8O8vmGtjPFwhHOPLlI1rVaIEYVo0HmMHa222RtDN5NSamOam+gPs0UEe8HRBPUcrwrk
+	 OijDGXaF4fqKNOiihF7GpQXaUDJ0OheDYIMD4NmEEbZZ+Y+1DbvXSVjFFzPkyZirW+gMq
+	 WsC7IOq1vQqNgdOuPCmB9MiHUKmYgljdOyTt54Dt+Pf0o8320Frfnfi7ozfGH4viz8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=scnBXLRg;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=giv0DUyk;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=UHrFEG+Q;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AF4606A31D;
-	Wed, 16 Dec 2026 13:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30AF4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F644606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F644606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=scnBXLRg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=d60Kv1Oniivt2tpMlBep6HnNAlRRrtac/WZ5WjMuhmA=; b=scnBXLRgpTft8haeMB/nEqXJzg
-	5EkcRFJZUYATbDA2vOZygP2+F0oRbJe0j24pT3hU+1qeP23gkCFz528515sAR8ePKSKPGCE3e7+5h
-	h5uMg0KoFnRQr+J7s5824bwCDbsg07VL6h6882+BlIg9nSIjjv4vUS+ED8zcO1rPNmCo=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdp89-005Us0-8B; Wed, 16 Dec 2026 14:33:17 +0100
-Date: Wed, 16 Dec 2026 14:33:17 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v7 3/3] net: phy: acx00: report receive
- statistics
-Message-ID: <8454f306-8224-49fe-83a3-e30460462090@lunn.ch>
-References: <20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669@gmail.com>
- <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=giv0DUyk;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=UHrFEG+Q
+Date: Wed, 16 Dec 2026 14:33:49 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797428031;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JH/cBTKByKFoBlcjJe956eEFLJZNNxFWmJlen55plw4=;
+	b=giv0DUyk5I6If/HTRxrwLDOcgepq8CUEsrX2ZhS+R63N+jgK0hkNpk983kk7H2K2Y98oL7
+	IXfjAiTVLtiIKRnq/obl9349csVWuROB2LzJY+e4ShViq5+cQAxgBTUt418QX7DP8KSxZ1
+	IfigQZk/qraLRjuFLUN0fMm+xrSzYczNXtUSgm/b3W1zMwIctuJUYMqn8C743kOE8m5/gm
+	6Z50jBKr8aBv6ZIhyqHwMs4YTgTOHNHUogly4tNU0yk77NZy+emPHX+YHe/Ky0Xx1CA872
+	EzESPZfyAc3qlLpic0TgoGfDzt6Ha9DkVfQ+Ozx6WNNfM5YOnDswrG/ZTdimrw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797428031;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JH/cBTKByKFoBlcjJe956eEFLJZNNxFWmJlen55plw4=;
+	b=UHrFEG+QljXGjp5oqhEVxCB1g/MOMk3sUdtvTzoJrg2Zl6sfPQp7Ob2+wDvlrLNEG5VgdE
+	bQRwLyMQw1N1BQAg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Michael Schanne <mschanne@kns.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Todd Leitzel <tleitzel@kns.com>
+Subject: Re: [PATCH v4] Revert "uio: use threaded interrupts"
+Message-ID: <20261216133349.kNtmYUYV@linutronix.de>
+References: <20261125163554.aO63UBKf@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,51 +75,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com>
+In-Reply-To: <20261125163554.aO63UBKf@linutronix.de>
 
-> +static int __acx00_ephy_update_stats(struct phy_device *phydev)
-> +{
-> +	struct acx00_ephy_priv *priv = phydev->priv;
-> +	u32 counts[ACX00_NUM_STATS];
-> +	ktime_t start;
-> +	ktime_t now;
-> +	int oldpage;
-> +	int valid;
-> +	int i;
-> +
-> +	lockdep_assert_held(&priv->state_lock);
-> +
-> +	if (!priv->stats_active)
-> +		return 0;
-> +
-> +	start = ktime_get_boottime();
-> +	oldpage = phy_select_page(phydev, ACX00_PAGE_9);
-> +	if (oldpage < 0)
-> +		return phy_restore_page(phydev, oldpage, oldpage);
+On 2026-11-25 17:35:55 [+0100], To linux-rt-devel@lists.linux.dev wrote:
+> From: Michael Schanne <mschanne@kns.com>
+> 
+> This reverts commit f8a27dfa4b82d442af1c0645a5acc70cc97c67f6.
+> 
+> The patch claims to fix the issue with nested interrupts by using
+> request_threaded_irq(). Should an IRQ be nested, then __setup_irq() will
+> overwrite the primary handler, and the submitted uio_interrupt_handler()
+> will not be called (only the threaded handler).
+> On non-nested interrupts, both handlers are installed and work
+> properly. In forced threaded environments, such as PREEMPT_RT, it
+> results in two threads, adding additional overhead.
+> 
+> Therefore revert the change.
+> 
+> Fixes: f8a27dfa4b82d ("uio: use threaded interrupts")
+> Signed-off-by: Michael Schanne <mschanne@kns.com>
+> Acked-by: Chris Packham <chris.packham@alliedtelesis.co.nz>
+> Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+> Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-I guess this is LLM induced. You should consider that
-phy_select_page() either works, or it does not. In general in Linux,
-if a function fails, it should clean up before returning. So either
-the new page is selected, or the old page is selected and there is an
-error. Just return the error.
+Greg, could you please apply this one?
 
-The LLM currently does not understand fatal errors, there is no
-recovery, the hardware is dead, which if phy_select_page() fails is
-what has happened.
-
-In general, don't make the code more complex trying to read with
-phy/mdio read/write errors. If it happens, the hardware is dead, there
-is nothing you can do other than return the error.
-
->  {
->  	lockdep_assert_held(&priv->state_lock);
->  
-> +	/* Even a failed power-off can have reset the hardware counter. */
-> +	priv->stats_active = false;
-> +	priv->stats_valid = 0;
-
-How can a power off fail, in a non fatal way?
-
-	Andrew
+Sebastian
