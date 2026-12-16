@@ -1,82 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397981;
-	b=FjQIoyX5QKeX0JvlMb2/DNGQKbxvNFZhsoQOePYmt85OgsSeaFAawWEKLvOCkihht3b3
-	 RbVv09lUqjW/l5ZYjyPKu3rp8HDB3IYKvixLPCydeD+8V5SPCaCcm8gVM5FidBs0E/lBQ
-	 cJMJReNRBTB0p3t90ahOBpGY0efSIVW2RGlAGlEWaa5QV6NToJqL3wF4ZgwE1YUj2ZWWe
-	 2mpk69f704qd/t5wV3zsfBHeOxqZBy6vywIrqpXBfvm3fL0cLLpANcCUk8c1V7EZWa0Vk
-	 g6WgQSeKWqzkwIcbLGETYoz9o6zFQvL0+JiqLyJyt1sf3ZPeECcPp5HarrN0P4+v/cg==
+	t=1797398291;
+	b=4IRn/6EQ4n5fVuIgrgTPDYAajkXb6xHwhCmFfx//K/cQSFyRDXc0WI6yS7Eit3LC5qDw
+	 HyJNMjXtbwxNOmGVoWyXGw4I3+JyyQtUtmYkaM2usHTiy66WAfkh4hZO6w+2FIl7OxwI9
+	 Cv+eYWyLjGkMzNpMzcvA0QLEbtMk5CJ01dghyDG5N8W851TAnMW32D+sFB/O5QKBC01hX
+	 bjtJ3Fpa3BqXQ32M+9Q1PoSuD5SPQmQm8RCIEMK/1mxWnry3GAv/3YmcjYd8aWCC+HuuX
+	 p0TW1VcGb7C7OgF0bGvbuqQzI+gCmAtyB3usb8aocbZz5fr26tFThR+iPYcayyOB2Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397981;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=W8twSt2lmp+AqIvNqnT8z3BmmUGirOpnTM+EaxZyTww=;
-	b=0ZqthG6WkuRkYqNduRi1FWsbTbpVoLG3LiNunFD9xNd5ZYCdixknawQvm5od3IHD2rlJ
-	 ErNa+BgLviA66FSa+/1pKnVWn+B1i6JtYDuhUT9A0wGyZrYBYDnQF6VLCSp0z/1fK3/2q
-	 Z/hMCx4UarfiWsO94SBt8DeDfi1zmZWCptLO681uEpmUcOiQ/BwhCx9rvdwB4GvBORZ0X
-	 SWHHXuAIrsXc+iWDZAYch5M0dgnpwW7rn2qzq24W8zMkqELq7WYHRGz8g7cZaT5p7sC4F
-	 cXLPkKNGXITqNqDITnFvqoDwOrcy5UKTo5A4ZcZ4XwisCK0gvYQ4hKPDW73jDXzMm4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398291;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Is74Qs0G/NO8Bj3+GjEmGKiCWw87KsLsjxhIAsRD+v8=;
+	b=t4MFFYamIYXGRSYBGxMyCOpz1yQ/NxW9MaW/5GT9fUYD8PaSDXnK0XXU8HGc7reA96ZN
+	 b9HKch0hR5SzJDMTCKFMYS7ipADyUaiHD4JdUBLockzMi+MUmpM9ML4uWjB08Ei0NP1t9
+	 XLqPhK97DsU8S5zZ5b+lIPkswfjdnDsay7SAptj+FJ75UCjxJbHJ4UsppU1mI+r9H5M+8
+	 lUpsX6iCUQkDFpG/i/Y5EoZJYMRNRMjCfXigH7m9xe98OH1dQ6eCytezpu91gqwL85+yC
+	 AgEsNepnwioytARLM4cdhesOrso0Dy0fLk+de75wmzcOEJMGk5GEAER4m0jOiYZIOkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QmjTutHs;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tB7Im9oa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240F2606A31D;
-	Wed, 16 Dec 2026 05:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F19C606A31D;
+	Wed, 16 Dec 2026 05:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QmjTutHs
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG208qX2334996;
-	Wed, 16 Dec 2026 05:12:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=W8twSt
-	2lmp+AqIvNqnT8z3BmmUGirOpnTM+EaxZyTww=; b=QmjTutHskJR/6W3HpeG8vd
-	lVkQFUOIlmONBT/UxIft7yfR+LXelt7oJ5DVm4QwEu+0ZsZbfvELkjqQ9uj0QqGP
-	eYL8XE8lyvj8yrvopRtvMXQR52LvX/BOgakbAyJe1vseEGJNs6i1g1pn71ID2cuj
-	c/R2AJiPh8lMb3bhTugCPVk2DFTN978p8dnSow29PxVrS/ui10dwRuD/09gb5J3a
-	3+LGwPv2cXztfgj8FriB4OI2Dg+SjlcOD5k6pP5YvpN3wt1EZBEi743eOftKQu6r
-	p0HX/x7JJFx0S+wrLQug/iaYTF7I45FlIALqjb1aM/CcxWT3OjCLmkZ5VqLfkl0g
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwc8ca-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 05:12:39 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1nLNa647884;
-	Wed, 16 Dec 2026 05:12:38 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k34472-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 05:12:38 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG5CapT15794722
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 05:12:37 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F1CD158063;
-	Wed, 16 Dec 2026 05:12:35 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8F63458056;
-	Wed, 16 Dec 2026 05:12:27 +0000 (GMT)
-Received: from [9.43.99.195] (unknown [9.43.99.195])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 05:12:26 +0000 (GMT)
-Message-ID: <3d1493e0-6586-44f9-81b0-d1a800df90ee@linux.ibm.com>
-Date: Wed, 16 Dec 2026 10:42:24 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tB7Im9oa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0E2C1F01562;
+	Wed, 16 Dec 2026 05:18:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797398290;
+	bh=Is74Qs0G/NO8Bj3+GjEmGKiCWw87KsLsjxhIAsRD+v8=;
+	h=Date:From:To:Cc:Subject;
+	b=tB7Im9oaCEKhktgBzw4jrRQbusylZF1x+1wSgGP+c1Mtuuwrox7ETj0osllJhJTZ8
+	 ffGvzm4eQhqCwEf8VZeG7VtOboEAuZ/5OPNx+HC1Kp8VjnRIdO1lhUG49gJ2Wya6Mm
+	 dqzpYQzZKRsNIfNfl0+EhPppHBV6OdRnH6iF/IPQ=
+Date: Tue, 15 Dec 2026 21:18:10 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: David Hildenbrand <david@kernel.org>
+Cc: linux-mm@kvack.org, mm-commits@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [GIT PULL] mm.git MM updates for 7.5-rc1, second batch
+Message-Id: <20261215211810.b9a46f1cc30610e419f33b1b@linux-foundation.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,628 +52,549 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 2/4] powerpc/pseries/eeh: Implement RTAS-based EEH
- error injection
-From: Sourabh Jain <sourabhjain@linux.ibm.com>
-To: Narayana Murty N <nnmlinux@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        "Oliver O'Halloran" <oohall@gmail.com>,
-        Timothy Pearson <tpearson@raptorengineering.com>,
-        Alex Williamson <alex@shazbot.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin
- <npiggin@gmail.com>,
-        Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org, sbhat@linux.ibm.com,
-        harshpb@linux.ibm.com
-References: <20261123102237.95860-6-nnmlinux@linux.ibm.com>
- <20261123102237.95860-8-nnmlinux@linux.ibm.com>
- <d9a9c743-ed90-442f-9ce2-a91d901fa081@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <d9a9c743-ed90-442f-9ce2-a91d901fa081@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b221dc7 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=87d89iti-kCIxf9WzTcA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=O8hF6Hzn-FEA:10
-X-Proofpoint-ORIG-GUID: aNz-n5mmKdfuIomyuecJewEIeP1UERBh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxOSBTYWx0ZWRfXz6GNh8PNr+2j
- uRknRODRdhLy+kRO5qIG2Qw0Hc5TPON2AevHl0NEYUAl3Gf6NPZMSw/kG43iEoQCunjyPlbFsEh
- RMCJ3lx2z6+6R27qZs/l9NaUrwDqPfA=
-X-Proofpoint-GUID: FhSdOAt2Y4M3NXWq_6WYbp57pxgbqk7t
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxOSBTYWx0ZWRfX46S6sG7jfgS5
- kQrh3FPmeosgDm8uxeJItrEBY6NTXaUq9Hu0dFTWNVujPt1Lo7igL5YzM9MZGN8EExPUMQrKHWR
- IGSQc4w5PwP6eYKFPxNYBI/HbgiO40cjFWOYX2Kz3yVomHBVwaKn8DCEy3y0/4uffS0RIjljLvy
- /qCdWZYjqRtVAxIALKT4BDr7aeJ7eNrNiynQ8m7vXL+W/ZR0qh4aEJXz1iviLNoY/Day+cdkxY+
- SUN3Or0qmD+O5oj9CCiRnPQ54B9h2xH4husVd5U5vkl+3LUEOYmmpWBDuWPDZ3W9ywF9ORR091i
- HXVTeBx/+6cORN90S/HPABgiVdZ7IVUJ1r0iZi+AV4lTMFk0iTRcHOOvDNtHV5AR6HZUCWnEY4n
- 6si1+icL7d4GPkxtJgVcO5fSubv3Y8SWxXlBm/+xG7en64RSfekQnRMEe85lJ5/9/2NWYHusKTT
- LZrDY/0uKGzYRb4vwSQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160019
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello Narayana,
 
-On 15/12/26 20:19, Sourabh Jain wrote:
->
->
-> On 23/11/26 15:52, Narayana Murty N wrote:
->> pseries_eeh_err_inject() only emulates MMIO errors in software and
->> ignores the address and mask.  Use the PAPR RTAS services
->> ibm,open-errinjct, ibm,errinjct and ibm,close-errinjct instead, so the
->> platform raises the error for a given IOA bus address.
->>
->> EEH_ERR_TYPE_32 and EEH_ERR_TYPE_64 select the ioa-bus-error and
->> ioa-bus-error-64 classes and the matching parameter buffer layout.  The
->> class token is read from the "ibm,errinjct-tokens" property of /rtas; if
->> the class is not advertised the request fails with -EOPNOTSUPP. The
->> buffer comes from the RTAS work area allocator, and the session is 
->> closed
->> on every exit path after a successful open.  A mutex serializes sessions
->> started through this backend.  Statuses specific to these services, such
->> as "already open", are mapped to errno locally; rtas_error_rc() is
->> unchanged.
->>
->> For memory and I/O load/store functions the address must be a PCI bus
->> address within an assigned standard BAR (BAR0-BAR5) of the matching 
->> type,
->> memory or I/O, of a device in the PE.  pci_lock_rescan_remove() protects
->> the PE device list walk and snapshots the PE address and BUID before
->> releasing the lock and opening the RTAS session.  Config-space and DMA
->> functions, and requests with address and mask both zero, are not 
->> checked.
->> The mask is passed to firmware unchanged.
->>
->> Remove eeh_pe_inject_mmio_error().  eeh_break_device() is now used 
->> only by
->> debugfs, so build it only with CONFIG_DEBUG_FS.
-> [...]
->> Firmware without the ERRINJCT services or class token no longer gets the
->> software-emulated injection; the request fails with -ENODEV or
->> -EOPNOTSUPP.
->>
->> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
->> ---
->>   arch/powerpc/include/asm/eeh.h               |  26 +-
->>   arch/powerpc/kernel/eeh.c                    |  10 +-
->>   arch/powerpc/platforms/pseries/eeh_pseries.c | 334 +++++++++++++++++--
->>   3 files changed, 338 insertions(+), 32 deletions(-)
->>
->> diff --git a/arch/powerpc/include/asm/eeh.h 
->> b/arch/powerpc/include/asm/eeh.h
->> index b7ebb4ac2c71..f7743dcf75a4 100644
->> --- a/arch/powerpc/include/asm/eeh.h
->> +++ b/arch/powerpc/include/asm/eeh.h
->> @@ -9,6 +9,7 @@
->>   #ifdef __KERNEL__
->>     #include <linux/init.h>
->> +#include <linux/ioport.h>
->>   #include <linux/list.h>
->>   #include <linux/string.h>
->>   #include <linux/time.h>
->> @@ -310,7 +311,30 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, 
->> bool include_passed);
->>   int eeh_pe_configure(struct eeh_pe *pe);
->>   int eeh_pe_inject_err(struct eeh_pe *pe, int type, int func,
->>                 unsigned long addr, unsigned long mask);
->> -int eeh_pe_inject_mmio_error(struct pci_dev *pdev);
->> +
->> +/*
->> + * Return the resource type (IORESOURCE_MEM or IORESOURCE_IO) of the 
->> BAR that
->> + * error function @func addresses, or 0 if it does not take a BAR 
->> address.
->> + * Config-space functions take a config register offset and DMA 
->> functions
->> + * take a DMA address.
->> + */
->> +static inline unsigned long eeh_err_func_to_res_type(int func)
->> +{
->> +    switch (func) {
->> +    case EEH_ERR_FUNC_LD_MEM_ADDR:
->> +    case EEH_ERR_FUNC_LD_MEM_DATA:
->> +    case EEH_ERR_FUNC_ST_MEM_ADDR:
->> +    case EEH_ERR_FUNC_ST_MEM_DATA:
->> +        return IORESOURCE_MEM;
->> +    case EEH_ERR_FUNC_LD_IO_ADDR:
->> +    case EEH_ERR_FUNC_LD_IO_DATA:
->> +    case EEH_ERR_FUNC_ST_IO_ADDR:
->> +    case EEH_ERR_FUNC_ST_IO_DATA:
->> +        return IORESOURCE_IO;
->> +    default:
->> +        return 0;
->> +    }
->> +}
-> [...]
->>     /**
->>    * EEH_POSSIBLE_ERROR() -- test for possible MMIO failure.
->> diff --git a/arch/powerpc/kernel/eeh.c b/arch/powerpc/kernel/eeh.c
->> index 2d7898ef6b8c..d4c018849787 100644
->> --- a/arch/powerpc/kernel/eeh.c
->> +++ b/arch/powerpc/kernel/eeh.c
->> @@ -1571,6 +1571,8 @@ static int proc_eeh_show(struct seq_file *m, 
->> void *v)
->>   }
->>   #endif /* CONFIG_PROC_FS */
->>   +#ifdef CONFIG_DEBUG_FS
->> +
->>   static int eeh_break_device(struct pci_dev *pdev)
->>   {
->>       struct resource *bar = NULL;
->> @@ -1664,14 +1666,6 @@ static int eeh_break_device(struct pci_dev *pdev)
->>       return 0;
->>   }
->>   -int eeh_pe_inject_mmio_error(struct pci_dev *pdev)
->> -{
->> -    return eeh_break_device(pdev);
->> -}
->> -
->> -#ifdef CONFIG_DEBUG_FS
->> -
->> -
->>   static struct pci_dev *eeh_debug_lookup_pdev(struct file *filp,
->>                            const char __user *user_buf,
->>                            size_t count, loff_t *ppos)
->> diff --git a/arch/powerpc/platforms/pseries/eeh_pseries.c 
->> b/arch/powerpc/platforms/pseries/eeh_pseries.c
->> index b12ef382fec7..c8466017d1e4 100644
->> --- a/arch/powerpc/platforms/pseries/eeh_pseries.c
->> +++ b/arch/powerpc/platforms/pseries/eeh_pseries.c
->> @@ -17,13 +17,17 @@
->>   #include <linux/export.h>
->>   #include <linux/init.h>
->>   #include <linux/list.h>
->> +#include <linux/mutex.h>
->>   #include <linux/of.h>
->>   #include <linux/pci.h>
->>   #include <linux/proc_fs.h>
->>   #include <linux/rbtree.h>
->>   #include <linux/sched.h>
->>   #include <linux/seq_file.h>
->> +#include <linux/sizes.h>
->>   #include <linux/spinlock.h>
-> [...]
->> +#include <linux/string.h>
->> +#include <linux/unaligned.h>
->>   #include <linux/crash_dump.h>
->>     #include <asm/eeh.h>
->> @@ -32,6 +36,7 @@
->>   #include <asm/machdep.h>
->>   #include <asm/ppc-pci.h>
->>   #include <asm/rtas.h>
->> +#include <asm/rtas-work-area.h>
->>     /* RTAS tokens */
->>   static int ibm_set_eeh_option;
->> @@ -786,41 +791,324 @@ static int pseries_notify_resume(struct 
->> eeh_dev *edev)
->>   }
->>   #endif
->>   +/* Size of the ibm,errinjct work buffer */
->> +#define RTAS_ERRINJCT_BUF_SIZE            SZ_1K
->> +
->> +/*
->> + * Look up the ibm,errinjct class token for a generic EEH error type 
->> in the
->> + * "ibm,errinjct-tokens" property of the /rtas node.  The property is a
->> + * packed list of (NUL-terminated class name, big-endian 32-bit token)
->> + * entries, so tokens are not necessarily aligned.
->> + *
->> + * rtas.dev holds a reference on the /rtas node for the life of the 
->> system,
->> + * so none is taken here.
->> + *
->> + * Return: 0 and *@token set on success, -EINVAL for an unsupported 
->> @type,
->> + * -EOPNOTSUPP if fixrmware does not advertise the class, -EIO if the
->> + * property is malformed.
->> + */
->> +static int pseries_eeh_get_errinjct_token(int type, u32 *token)
->
-> Should we use rtas_token() instead?
+David, please merge this followup batch of merge window material.
 
-Is there a specific reason for reading the token from the device tree 
-instead of
-using rtas_function_token()?
+This is the messy bit.  Numerous rejects against other MM trees which
+you've already encountered and dealt with.  And I'm presently seeing
+five upcoming conflicts versus non-MM trees.  Those, along with Mark
+and Sasha's resolutions are:
 
->
->> +{
->> +    const char *name, *p;
->> +    size_t namelen, remaining;
->> +    int len;
->> +
->> +    switch (type) {
->> +    case EEH_ERR_TYPE_32:
->> +        name = "ioa-bus-error";
->> +        break;
->> +    case EEH_ERR_TYPE_64:
->> +        name = "ioa-bus-error-64";
->> +        break;
->> +    default:
->> +        return -EINVAL;
->> +    }
->> +
->> +    p = of_get_property(rtas.dev, "ibm,errinjct-tokens", &len);
->> +    if (!p)
->> +        return -EOPNOTSUPP;
->> +
->> +    for (remaining = len; remaining; ) {
->> +        namelen = strnlen(p, remaining);
->> +
->> +        /* Need the NUL terminator and a whole token after it. */
->> +        if (namelen == remaining ||
->> +            remaining - namelen - 1 < sizeof(u32)) {
->> +            pr_warn_once("EEH: malformed ibm,errinjct-tokens\n");
->> +            return -EIO;
->> +        }
->> +
->> +        if (!strcmp(p, name)) {
->> +            *token = get_unaligned_be32(p + namelen + 1);
->> +            return 0;
->> +        }
->> +
->> +        namelen += 1 + sizeof(u32);
->> +        p += namelen;
->> +        remaining -= namelen;
->> +    }
->> +
->> +    return -EOPNOTSUPP;
->> +}
-> [...]
->> +
->> +/*
->> + * Return true if @addr, a PCI bus address, lies within an assigned, 
->> enabled
->> + * standard BAR (BAR0-BAR5) of @pdev whose resource type is @res_type.
->> + * Expansion ROM, SR-IOV resources and bridge windows are not 
->> supported.
->> + *
->> + * On pseries, unassigned BARs are zero-based and flagged 
->> IORESOURCE_UNSET,
->> + * so they would otherwise translate to a bus range starting at zero.
->> + */
->> +static bool addr_in_pdev_bars(struct pci_dev *pdev, unsigned long 
->> res_type,
->> +                  unsigned long addr)
->> +{
->> +    struct pci_bus_region region;
->> +    struct resource *res;
->> +    resource_size_t len;
->> +    int bar;
->> +
->> +    for (bar = 0; bar < PCI_STD_NUM_BARS; bar++) {
->> +        res = &pdev->resource[bar];
->> +
->> +        if (resource_type(res) != res_type)
->> +            continue;
->> +
->> +        if (res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED))
->> +            continue;
->> +
->> +        len = pci_resource_len(pdev, bar);
->> +        if (!len)
->> +            continue;
->
->
-> IIRC you mentioned pcibios_resource_to_bus() is not needed in v6 and 
-> region.start and region.end is good enough. So I would recommend the 
-> below check to be something like:
-> if (in_range(addr, region.start, resource_size(region)))
->     return true;
->
->
-> - Sourabh Jain
->
->> +
->> +        pcibios_resource_to_bus(pdev->bus, &region, res);
->> +        if (addr >= region.start && addr - region.start < len)
->> +            return true;
->> +    }
->> +
->> +    return false;
->> +}
->> +
->> +/*
->> + * Check that @addr, a PCI bus address, lies within a standard BAR 
->> of type
->> + * @res_type of a device in @pe. Must be called with 
->> pci_lock_rescan_remove()
->> + * held to protect PE device list traversal and PCI resource 
->> consistency.
->> + */
->> +static int validate_addr_in_pe(struct eeh_pe *pe, unsigned long 
->> res_type,
->> +                   unsigned long addr)
->> +{
->> +    struct eeh_dev *edev, *tmp;
->> +    struct pci_dev *pdev;
->> +
->> +    eeh_pe_for_each_dev(pe, edev, tmp) {
->> +        pdev = eeh_dev_to_pci_dev(edev);
->> +        if (pdev && addr_in_pdev_bars(pdev, res_type, addr))
->> +            return 0;
->> +    }
->> +
->> +    pr_debug("EEH: addr 0x%lx is not within any matching BAR of the 
->> PE\n",
->> +         addr);
->> +    return -EINVAL;
->> +}
->> +
->> +/*
->> + * Fill the ibm,errinjct work buffer.  The layout depends on the 
->> generic EEH
->> + * error type, not on the firmware class token.  @addr is a PCI bus 
->> address
->> + * and @mask is passed to firmware unchanged.  Word layouts are 
->> defined by
->> + * PAPR for ioa-bus-error and ioa-bus-error-64.
->> + */
->> +static void prepare_errinjct_buffer(void *buf, u32 pe_addr, u64 
->> buid, int type,
->> +                    int func, unsigned long addr,
->> +                    unsigned long mask)
->> +{
->> +    __be64 *buf64 = buf;
->> +    __be32 *buf32 = buf;
->> +
->> +    memset(buf, 0, RTAS_ERRINJCT_BUF_SIZE);
->> +
->> +    switch (type) {
->> +    case EEH_ERR_TYPE_32:
->> +        buf32[0] = cpu_to_be32((u32)addr);
->> +        buf32[1] = cpu_to_be32((u32)mask);
->> +        buf32[2] = cpu_to_be32(pe_addr);
->> +        buf32[3] = cpu_to_be32(BUID_HI(buid));
->> +        buf32[4] = cpu_to_be32(BUID_LO(buid));
->> +        buf32[5] = cpu_to_be32(func);
->> +        break;
->> +    case EEH_ERR_TYPE_64:
->> +        buf64[0] = cpu_to_be64(addr);
->> +        buf64[1] = cpu_to_be64(mask);
->> +        buf32[4] = cpu_to_be32(pe_addr);
->> +        buf32[5] = cpu_to_be32(BUID_HI(buid));
->> +        buf32[6] = cpu_to_be32(BUID_LO(buid));
->> +        buf32[7] = cpu_to_be32(func);
->> +        break;
->> +    }
->> +
->> +    pr_debug("EEH: errinjct buffer: type=%d func=%d addr=0x%lx 
->> mask=0x%lx\n",
->> +         type, func, addr, mask);
->> +}
->> +
->> +/*
->> + * PAPR allows only one open ERRINJCT session: while one is open,
->> + * ibm,open-errinjct returns -4 ("already open") to any other 
->> caller.  Hold
->> + * this mutex across open/inject/close so concurrent requests 
->> through this
->> + * backend run one after another instead of failing.  It does not 
->> exclude
->> + * direct sys_rtas() users of the same facility, who still get the 
->> firmware
->> + * status.
->> + */
->> +static DEFINE_MUTEX(errinjct_mutex);
->> +
->> +/*
->> + * Map an ibm,{open,errinjct,close}-errinjct status to an errno.  
->> rtas_error_rc()
->> + * does not know the statuses specific to these services, so the 
->> mapping is
->> + * local.  A -1 may be a firmware hardware error or a kernel 
->> lockdown denial,
->> + * which rtas_call() does not distinguish, so it is reported as -EIO.
->> + */
->> +static int pseries_errinjct_errno(const char *op, int rc, bool is_open)
->> +{
->> +    pr_debug("EEH: %s failed: status=%d\n", op, rc);
->> +
->> +    switch (rc) {
->> +    case RTAS_HARDWARE_ERROR:
->> +        return -EIO;
->> +    case RTAS_INVALID_PARAMETER:
->> +        return -EINVAL;
->> +    case -4:
->> +        /* open: already open; others: not the opener, or not open */
->> +        return is_open ? -EBUSY : -EIO;
->> +    case -5:
->> +        /* open: PCI error injection is not available */
->> +        if (is_open)
->> +            return -EOPNOTSUPP;
->> +        fallthrough;
->> +    default:
->> +        pr_warn_ratelimited("EEH: %s failed: unexpected status %d\n",
->> +                    op, rc);
->> +        return -ERANGE;
->> +    }
->> +}
->> +
->>   /**
->>    * pseries_eeh_err_inject - Inject specified error to the indicated PE
->>    * @pe: the indicated PE
->> - * @type: error type
->> - * @func: specific error type
->> - * @addr: address
->> - * @mask: address mask
->> - * The routine is called to inject specified error, which is
->> - * determined by @type and @func, to the indicated PE
->> + * @type: generic EEH error type (EEH_ERR_TYPE_32 or EEH_ERR_TYPE_64)
->> + * @func: error function (EEH_ERR_FUNC_*)
->> + * @addr: address; its meaning depends on @func
->> + * @mask: address mask, passed to firmware unchanged
->> + *
->> + * Inject the error using the RTAS ibm,open-errinjct, ibm,errinjct and
->> + * ibm,close-errinjct sequence, with the ibm,errinjct class token 
->> taken from
->> + * the "ibm,errinjct-tokens" property.
->> + *
->> + * For memory and I/O load/store functions @addr is a PCI bus 
->> address within
->> + * a standard BAR (BAR0-BAR5) of the matching resource type (memory 
->> or I/O)
->> + * of a device in the PE; otherwise -EINVAL is returned. Expansion ROM,
->> + * SR-IOV resources and bridge windows are not supported. This 
->> includes @addr
->> + * of zero with a non-zero @mask. Config-space and DMA functions 
->> pass @addr
->> + * through unchanged. A request with @addr and @mask both zero 
->> carries no
->> + * address and is passed through. EEH_ERR_TYPE_32 uses 32-bit 
->> address and
->> + * mask words and EEH_ERR_TYPE_64 uses 64-bit ones.
->> + *
->> + * pci_lock_rescan_remove() is held while validating device BARs and
->> + * snapshotting PE configuration parameters, but is released before
->> + * acquiring errinjct_mutex and entering RTAS to avoid holding the 
->> global
->> + * rescan/remove lock across firmware latency.
->> + *
->> + * Return: 0 on success, negative errno on failure.
->>    */
->>   static int pseries_eeh_err_inject(struct eeh_pe *pe, int type, int 
->> func,
->>                     unsigned long addr, unsigned long mask)
->>   {
->> -    struct    eeh_dev    *pdev;
->> +    int open_token, errinjct_token, close_token;
->> +    struct rtas_work_area *area;
->> +    unsigned long res_type;
->> +    int session_token;
->> +    u32 class_token;
->> +    u32 pe_addr;
->> +    u64 buid;
->> +    int close_rc;
->> +    int rc;
->>   -    /* Check on PCI error type */
->> -    if (type != EEH_ERR_TYPE_32 && type != EEH_ERR_TYPE_64)
->> +    if (!pe || !pe->phb)
->>           return -EINVAL; 
-[...]
->>   -    switch (func) {
->> -    case EEH_ERR_FUNC_LD_MEM_ADDR:
->> -    case EEH_ERR_FUNC_LD_MEM_DATA:
->> -    case EEH_ERR_FUNC_ST_MEM_ADDR:
->> -    case EEH_ERR_FUNC_ST_MEM_DATA:
->> -        /* injects a MMIO error for all pdev's belonging to PE */
->> -        pci_lock_rescan_remove();
->> -        list_for_each_entry(pdev, &pe->edevs, entry)
->> -            eeh_pe_inject_mmio_error(pdev->pdev);
->> -        pci_unlock_rescan_remove();
->> -        break;
->> -    default:
->> -        return -ERANGE;
->> +    if (func < EEH_ERR_FUNC_MIN || func > EEH_ERR_FUNC_MAX)
->> +        return -EINVAL;
->> +
->> +    rc = pseries_eeh_get_errinjct_token(type, &class_token);
->> +    if (rc)
->> +        return rc;
->> +
->> +    /* The 32-bit buffer format carries 32-bit address and mask 
->> words. */
->> +    if (type == EEH_ERR_TYPE_32 &&
->> +        (upper_32_bits(addr) || upper_32_bits(mask)))
->> +        return -EINVAL;
->> +
->> +    res_type = eeh_err_func_to_res_type(func);
->> +
->> +    pci_lock_rescan_remove();
->> +    if (res_type && (addr || mask)) {
->> +        rc = validate_addr_in_pe(pe, res_type, addr);
->> +        if (rc) {
->> +            pci_unlock_rescan_remove();
->> +            return rc;
->> +        }
->>       }
->>   -    return 0;
->> +    pe_addr = pe->addr;
->> +    buid = pe->phb->buid;
->> +    pci_unlock_rescan_remove();
->> +
->> +    open_token = rtas_function_token(RTAS_FN_IBM_OPEN_ERRINJCT);
->> +    errinjct_token = rtas_function_token(RTAS_FN_IBM_ERRINJCT);
->> +    close_token = rtas_function_token(RTAS_FN_IBM_CLOSE_ERRINJCT);
->> +
->> +    if (open_token == RTAS_UNKNOWN_SERVICE ||
->> +        errinjct_token == RTAS_UNKNOWN_SERVICE ||
->> +        close_token == RTAS_UNKNOWN_SERVICE)
->> +        return -ENODEV;
->> +
->> +    mutex_lock(&errinjct_mutex);
+fs/super.c, vs fs-next tree:
+https://lore.kernel.org/axAWVwYB_NkDYXFa@sirena.org.uk/
 
-Instead of defining a new lock for errinjct, could we use the
-rtas_function lock mechanism? Pointing the .lock of open-errinjct,
-errinjct and close-errinjct at one shared mutex would serialize them.
+kernel/fork.c, vs fs-next tree:
+https://lore.kernel.org/ayAFeRxgM0RAyQjm@sirena.org.uk/
 
-Using the rtas_function lock keeps serialization in one place (the table),
-so sys_rtas and in-kernel callers share the same lock automatically, with
-no separate lock. It also protects an in-kernel errinject sequence from
-interleaving with sys_rtas calls from userspace.
+mm/alloc_tag.c, vs fs-next tree:
+https://lore.kernel.org/ayAFbiq0ReugLA_F@sirena.org.uk/
 
-Refer to the commit below for more details on per-RTAS-function locking:
-adf7a019e5f8 ("powerpc/rtas: Facilitate high-level call sequences")
+tools/testing/selftests/cgroup/test_memcontrol.c, vs cgroup tree:
+https://lore.kernel.org/ayAoMsUpNdgoESEg@sirena.org.uk/
 
-- Sourabh Jain
+mm/alloc_tag, vs fs-next tree:
+https://lore.kernel.org/20261213184407.1714862-1-sashal@kernel.org
 
->> +
->> +    do {
->> +        rc = rtas_call(open_token, 0, 2, &session_token);
->> +    } while (rtas_busy_delay(rc));
->> +
->> +    if (rc) {
->> +        rc = pseries_errinjct_errno("ibm,open-errinjct", rc, true);
->> +        goto out_unlock;
->> +    }
->> +
->> +    /* ibm,errinjct takes the physical address of a 1KB work buffer. */
->> +    area = rtas_work_area_alloc(RTAS_ERRINJCT_BUF_SIZE);
->> +    prepare_errinjct_buffer(rtas_work_area_raw_buf(area), pe_addr, 
->> buid,
->> +                type, func, addr, mask);
->> +
->> +    do {
->> +        rc = rtas_call(errinjct_token, 3, 1, NULL, class_token,
->> +                   session_token, rtas_work_area_phys(area));
->> +    } while (rtas_busy_delay(rc));
->> +
->> +    if (rc)
->> +        rc = pseries_errinjct_errno("ibm,errinjct", rc, false);
->> +
->> +    rtas_work_area_free(area);
->> +
->> +    /* Always close the session; keep the injection status if it 
->> failed. */
->> +    do {
->> +        close_rc = rtas_call(close_token, 1, 1, NULL, session_token);
->> +    } while (rtas_busy_delay(close_rc));
->> +
->> +    if (close_rc) {
->> +        close_rc = pseries_errinjct_errno("ibm,close-errinjct",
->> +                          close_rc, false);
->> +        if (!rc)
->> +            rc = close_rc;
->> +    }
->> +
->> +out_unlock:
->> +    mutex_unlock(&errinjct_mutex);
->> +    return rc;
->>   }
->>     static struct eeh_ops pseries_eeh_ops = {
->
+
+Thanks.
+
+
+The following changes since commit 7e88edffe8d5810a4e2d64e6d46741918ce0ab80:
+
+  selftests: cgroup: don't report success when socket() fails in tcp_client() (2026-12-12 00:50:16 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm tags/mm-stable-2026-12-15-20-58
+
+for you to fetch changes up to 68d9de88d78d51fdc175aef5cb7b8be61336bc86:
+
+  selftests: cgroup: fix pipe fd leak in test_memcg_sock() (2026-12-15 16:27:12 -0800)
+
+----------------------------------------------------------------
+mm.git review status for mm-stable-2026-12-15..mm-stable
+
+Everything:
+
+Total patches:       174
+Fixes: tags:         76
+cc:stable patches:   39
+Reviews/patch:       2.03
+Reviewed rate:       89%
+
+Excluding DAMON:
+
+Total patches:       171
+Fixes: tags:         73
+cc:stable patches:   37
+Reviews/patch:       2.02
+Reviewed rate:       89%
+
+Excluding DAMON and selftests:
+
+Total patches:       169
+Fixes: tags:         72
+cc:stable patches:   36
+Reviews/patch:       2.03
+Reviewed rate:       89%
+
+Summary of patch series in this merge:
+
+- "mm/mglru: frequency guided promotion (MGLRU-FG) and flag cleanup"
+  (Kairui Song):
+
+  Use access frequency to promote hot folios to younger generations.
+  Improve active working set estimates and free up a page flag.
+
+- "mm: Centralize vmemmap optimization code" (Muchun Song):
+
+  Move the vmemmap remapping and shared tail page code out of hugetlb and
+  sparse-vmemmap so other users can share it.
+
+- "mm: mglru: fix swappiness behavior" (Barry Song (Xiaomi)):
+
+  Use swappiness and refault rates to decide how much anonymous and file
+  memory to scan.  Allow reclaim to reach the youngest generation under
+  pressure to avoid premature OOMs.
+
+- "alloc_tag: Introduce selective tracing for MAP" (Abhishek Bapat):
+
+  Allow userspace to select allocation sites via /proc/allocinfo and trace
+  individual allocations and frees at those sites.
+
+- "mm/hugetlb: various fixes (2)" (David Hildenbrand (Arm)):
+
+  Fix hugetlb reservation leaks, races involving shared PMD tables and a
+  deadlock between hole punching and memory failure handling.  Correct
+  several errors in hugetlb and cgroup accounting.
+
+- "mm/vmscan: move tracepoints to mm/ and add MGLRU tracepoints"
+  (Ridong Chen):
+
+  Add tracepoints for MGLRU scanning and aging so we can tell which memcg
+  and generations reclaim is working on and how much it scanned.
+
+- "mm: Generalize HVO vmemmap population" (Muchun Song):
+
+  Teach the generic vmemmap code to handle PMD mappings spanning sections.
+  Use it on powerpc radix and fix uninitialized struct pages for
+  ZONE_DEVICE memory.
+
+- "mm: continue vma_flags_t conversion" (Lorenzo Stoakes (ARM)):
+
+  Convert more VMA flag users in core MM, procfs, coredumps, uprobes, perf
+  and the security modules to the bitmap interfaces.
+
+- "mm/vma: ensure VMA flag operations are constant-folded"
+  (Lorenzo Stoakes (ARM)):
+
+  Get GCC and Clang to fold operations on constant VMA flags at compile
+  time instead of building the bitmap on the stack at runtime.
+
+- "alloc_tag: fixes for module tag area handling and the show_mem()
+  report" (Suren Baghdasaryan):
+
+  Fix error handling and leaks when reserving and releasing module tag
+  areas.  Avoid unsafe locking when show_mem() reports allocation
+  profiling data from interrupt context.
+
+- "mm: batch of (urgentish?) fixes in oomk, cachestat, dev-migrate,
+  percpu" (Lorenzo Stoakes (ARM)):
+
+  Avoid killing a second process while the first OOM victim still has
+  pages queued for freeing.  Fix cachestat() counts across folio splits
+  and collapse, and spurious per-CPU allocation failures.
+
+- "mm: multi-gen LRU: reduce memcg rotation overhead" (Max Kellermann):
+
+  Make insertion at the tail of the memcg list constant time and avoid
+  unnecessary rotations.  Fix soft lockups and RCU stalls on machines with
+  tens of thousands of cgroups.
+
+- "mm/mglru: deactivate anon folios into the oldest generation"
+  (Ridong Chen):
+
+  Put deactivated anonymous folios in the oldest generation so MADV_COLD
+  and DAMOS_LRU_DEPRIO move them closer to eviction.
+
+- "mm: kmemleak: fix the disable-time cleanup races" (Catalin Marinas):
+
+  Serialize cleanup with concurrent changes to the object tree and stop
+  dumping object contents once kmemleak has stopped tracking frees.
+
+- "MAINTAINERS: remove inactive mm maintainers and reviewers"
+  (Lorenzo Stoakes (ARM)):
+
+  Update the MM entries to remove inactive maintainers and reviewers from
+  the lists of people to whom patches are sent.
+
+- "mm/mglru: fix a few reclaim issues" (Barry Song (Xiaomi)):
+
+  Account for reparented folios outside the parent's generation range,
+  avoid a reclaim versus compaction deadlock and restore vmpressure
+  notifications for global reclaim.
+
+- "mm/damon: fix infinite folio walk loops from PHYS_PFN() info loss"
+  (SJ Park):
+
+  Avoid looping forever when walking physical address ranges whose page
+  frame numbers won't fit in an unsigned long on some 32-bit systems.
+
+- "userfaultfd: UFFDIO_MOVE fixes" (Mike Rapoport (Microsoft)):
+
+  Keep clean THPs clean across UFFDIO_MOVE so MADV_FREE still works.
+  Treat write-protected holes as holes instead of failing with -EFAULT.
+
+Summary of the 30 singletons in this merge:
+
+Fix a deadlock between legacy memcg reclaim and filesystem freeze and a
+livelock when offlining a memcg under MGLRU.  Avoid OOM kills in idle
+cgroups during zswap writeback.  Prevent silent data loss after a hugetlb
+copy-on-write failure followed by a VMA split or mremap().  Widen mm_count
+to avoid freeing an mm still in use on 64-bit machines.
+
+Prefetching folios during MGLRU scanning improved random 4K pread()
+throughput by 6.1% in an eight-thread test on an arm64 tablet with all
+threads reclaiming from the same memcg.
+
+----------------------------------------------------------------
+Abhishek Bapat (5):
+      alloc_tag: add trace events for tracing allocations
+      alloc_tag: introduce IOCTLs to toggle allocation tracepoints
+      alloc_tag: add a flags field to allocinfo_filter
+      alloc_tag: extend allocinfo_filter to support tracing queries
+      alloc_tag: add a test for trace state toggle and filtering
+
+Adrian Huang (Lenovo) (1):
+      mm/early_ioremap: remove unnecessary KERN_WARNING
+
+Andrew Morton (1):
+      mips: rename unroll() to avoid a Clang loop pragma collision
+
+Aveline Noir (1):
+      mm/hugetlb: serialize subpool release with folio reserve restoration
+
+Barry Song (Xiaomi) (7):
+      mm/mglru: avoid placing rejected folios below populated gen
+      mm/mglru: run aging when one type is drained
+      mm/mglru: restrict eviction accounting to eligible zones
+      mm/mglru: reduce LRU lock contention by shrinking folio batches in inc_min_seq
+      mm/mglru: make swappiness=1 file reclaim more aggressive
+      mm/swap: remove unused swap_entry_order()
+      mm/mglru: allow drained aging at extreme swappiness under higher pressure
+
+Bo Zhang (1):
+      mm/mglru: avoid scan anon while swapcache is low for GFP_NOIO allocation
+
+Catalin Marinas (3):
+      mm: kmemleak: take kmemleak_lock in the disable-time object cleanup
+      mm: kmemleak: do not hex dump objects once free tracking has stopped
+      mm: kmemleak: annotate the lockless accesses to the enable flags
+
+Chris Mason (18):
+      mm: cachestat: count each page only once
+      mm: cachestat: restart the walk after each entry
+      percpu: queue the balance work on an unbound workqueue
+      mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+      mm/mglru: count all generations as evictable
+      mm/mglru: test PG_lru before taking a folio reference
+      mm/mglru: report root reclaim to memory.pressure_level
+      mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+      hugetlbfs: fix deadlock between hole punching and memory failure
+      hugetlbfs: recheck the vma range after the lock wait
+      mm/hugetlb: don't zap non-present entries when unmapping a folio
+      hugetlbfs: seal SHM_HUGETLB files against growth
+      mm/hugetlb: unshare PMDs of a split VMA if allocating its lock fails
+      mm/hugetlb_cgroup: track in-use folios per cgroup
+      mm/hugetlb: resolve protnone faults without a uffd bit
+      mm/execmem: make sure freed memory is removed from busy_areas
+      mm: make mm_count an atomic_long_t
+      mm/mglru: reparent without aging the parent memcg
+
+Chuanhua Han (1):
+      mm/mglru: fix the outdated can_swap field of the aging command
+
+David Hildenbrand (Arm) (25):
+      mm/hugetlb: restore the reservation if vma_needs_reservation() fails
+      mm/hugetlb: restore the reservation when racing with another reservation
+      mm/hugetlb: return the reservation to the subpool on error
+      mm/hugetlb: report reservations that we actually added from hugetlb_reserve_pages()
+      mm/hugetlb: keep HPAGE_RESV_UNMAPPED when forking
+      mm/hugetlb: always mark new page cache folios migratable
+      mm/memfd: mark new hugetlb folios migratable
+      mm/hugetlb: free surplus folios of other nodes on free
+      mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
+      fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
+      hugetlbfs: fix integer overflow when punching holes
+      hugetlbfs: don't zero poisoned pages in a hole punch
+      hugetlbfs: don't overflow the pseudo VMA address in fallocate()
+      hugetlbfs: don't overflow the end of the unmap range on 32-bit
+      mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON
+      hugetlbfs: zero all hugetlbfs-specific fields of new inodes
+      mm/rmap: don't fail unmapping hugetlb folios from private VMAs
+      mm/hugetlb: only check PMD table sharing for PMD-sized folios
+      mm/migrate: check hugetlb PMD sharing in move_pages()
+      mm/hugetlb: don't share page tables of a VMA during mprotect()
+      mm/hugetlb: don't unshare PMDs without PMD table sharing
+      mm/hugetlb: count migration entries at fork and unmap
+      mm/hugetlb: stop accounting HugetlbPages once PMD tables were shared
+      mm/hugetlb_cgroup: charge faults to mm->owner
+      mailmap: map old mail addresses of active MM contributors
+
+Enze Li (1):
+      mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
+
+Gaofei Lyu (2):
+      mm/mglru: run aging when pages are rare outside the youngest gen
+      mm/mglru: avoid prolonged anon reclaim with swappiness=200
+
+Harry Yoo (Meta) (1):
+      mm: memcg: always move nr_pages on reparenting for all zones
+
+Hongfu Li (1):
+      mm/hugetlb: always wait for free_hpage_work in test_pages_isolated()
+
+Hui Zhu (1):
+      Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
+
+Jianyue Wu (1):
+      mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
+
+Jin Huang (1):
+      selftests: cgroup: fix pipe fd leak in test_memcg_sock()
+
+Kairui Song (25):
+      mm/mglru: report evictable sizes per type
+      mm/mglru: extract lruvec_populated_min_seq() helper
+      mm/mglru: reclaim from the oldest populated gen
+      mm/mglru: lift the forced protection of reclaimer
+      mm/mglru: skip zones above reclaim_idx instead of rotating them
+      mm/mglru: return for unavailable anon reclaim earlier
+      mm/mglru: balance anon and file scan budget by refault rate
+      mm/mglru: lift youngest gen protection for higher priority
+      mm/memcontrol: allow update of LRU statistic without holding LRU lock
+      mm/memcontrol: avoid potential counter leak when reparenting local stats
+      mm/memcg: add folio-based lruvec live helper
+      mm/mglru: make generation page counters atomic
+      mm/mglru: frequency guided workingset promotion (MGLRU-FG)
+      mm/mglru: make folio lru referenced times count a generic API
+      mm/mglru: move add/del LRU size accounting out of lru_gen_update_size()
+      mm/mglru, gup: mark folios referenced via a fast helper
+      mm/mglru, smaps: convert to LRU refs based operations for MGLRU
+      mm/damon: convert to LRU refs based operations for MGLRU
+      mm/khugepaged: convert to LRU refs based operations for MGLRU
+      mm/madvise: adapt for LRU refs based operations for MGLRU
+      mm: factor out folio_mark_accessed_vma()
+      mm/huge_memory: mark folio as accessed more accurately on split
+      mm/mglru: make PG_workingset helpers work based on folio LRU refs
+      mm/mglru: folio LRU refs based active/inactive number accounting
+      mm/mglru: make folio_inc_lru_refs lruvec lockless
+
+Lorenzo Stoakes (ARM) (28):
+      mm/vma: fix mk_vma_flags() failing to constant-fold
+      mm/vma: ensure constant-folding of VMA flag operations
+      mm/mmap: free gathered pages before MMF_OOM_SKIP
+      percpu: fix contig hints that are too low
+      percpu: search the whole reserved chunk
+      mm/filemap: convert fault and readahead logic to use vma_flags_t
+      mm/madvise: convert madvise_vma_behavior() to use vma_flags_t
+      mm: convert miscellaneous VMA flag tests to use vma_flags_t
+      fs/proc/task_mmu: convert VMA flag tests to use vma_flags_t
+      fs/coredump: convert vma_dump_size() to use vma_flags_t
+      uprobes: convert VMA flag tests to use vma_flags_t
+      perf: convert VMA flag tests to use vma_flags_t
+      apparmor: convert VMA flag tests to use vma_flags_t
+      ima: convert VMA flag tests to use vma_flags_t
+      ipe: convert VMA flag tests to use vma_flags_t
+      MAINTAINERS: remove inactive per-cpu maintainers
+      MAINTAINERS: remove inactive memory failure reviewer
+      MAINTAINERS: remove inactive GUP reviewers
+      MAINTAINERS: remove inactive migration reviewers
+      MAINTAINERS: remove inactive MGLRU reviewers
+      MAINTAINERS: remove inactive swap reviewer
+      MAINTAINERS: remove inactive KSM reviewer
+      MAINTAINERS: remove inactive slab reviewers
+      MAINTAINERS: remove inactive zswap reviewer
+      MAINTAINERS: remove inactive KHO reviewer
+      MAINTAINERS: remove inactive THP reviewers
+      MAINTAINERS: remove inactive VMA reviewers
+      MAINTAINERS: remove inactive rmap reviewer
+
+Max Kellermann (5):
+      include/linux/rculist_nulls: add hlist_nulls_add_behind_last_rcu()
+      mm/vmscan: move code to lru_gen_{add,del}_memcg()
+      mm/mglru: cache the last memcg node, make tail insertion constant time
+      mm/mglru: avoid redundant rotations of young memcgs
+      mm/mglru: reschedule between memcg reclaim attempts
+
+Mike Rapoport (Microsoft) (3):
+      userfaultfd: keep clean THPs clean in UFFDIO_MOVE
+      userfaultfd: move write-protected holes like holes in UFFDIO_MOVE
+      MAINTAINERS: add tree for execmem, secretmem and userfaultfd
+
+Mingyu Li (1):
+      mm/hugetlb: restore -ENOMEM on UFFDIO_COPY allocation failure
+
+Muchun Song (16):
+      mm/sparse-vmemmap: use page-table constructors for runtime tables
+      mm/sparse-vmemmap: align page-table helpers with core MM
+      mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
+      mm/sparse-vmemmap: support PMD mappings spanning sections
+      powerpc/mm: remove radix-specific vmemmap PMD overrides
+      powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+      powerpc/mm: reuse generic HVO vmemmap population
+      mm/hugetlb_vmemmap: generalize the self-hosted vmemmap comment
+      mm/hugetlb_vmemmap: rename vmemmap page list helpers
+      mm/hugetlb_vmemmap: rename vmemmap remap lock helpers
+      mm/vmemmap-optimization: move folio vmemmap remapping helpers
+      mm/vmemmap-optimization: move common helpers out of sparse-vmemmap
+      mm/vmemmap-optimization: make vmemmap_shared_tail_page() static
+      MAINTAINERS: add vmemmap optimization reviewers
+      mm/hugetlb_vmemmap: disable HVO with KMSAN
+      mm/vmemmap-optimization: remove the single replacement page assumption
+
+Nikolai Dokutovich (1):
+      percpu: add kernel-doc summary for pcpu_block_refresh_hint()
+
+Ridong Chen (12):
+      mm/memcontrol: drop unused vmscan tracepoint include
+      mm/vmscan: move vmscan tracepoints to a local header
+      mm/vmscan: move struct scan_control to a dedicated header
+      mm/vmscan: pass scan_control to the vmscan tracepoints
+      mm/mglru: add tracepoint for scan_folios()
+      mm/mglru: add lruvec_gen_size() helper
+      mm/mglru: add tracepoint for aging
+      mm/mglru: pass a seq range to lru_gen_add_folio()
+      mm/mglru: deactivate anon folios into the oldest generation
+      mm/mglru: rename the generation offset in lru_gen_folio_seq()
+      mm/mglru: skip the flags cmpxchg when nothing changes
+      mm/mglru: prefetch the previous folio in scan_folios()
+
+SJ Park (2):
+      mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
+      mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
+
+Suren Baghdasaryan (3):
+      alloc_tag: preserve the error when reserving a module tag area fails
+      alloc_tag: do not leak module tag areas when removing them fails
+      mm/show_mem: avoid unsafe locking when reporting allocation profiling
+
+Tejun Heo (1):
+      mm/vmscan: fix legacy memcg reclaim deadlock against filesystem freeze
+
+Uladzislau Rezki (Sony) (1):
+      mm/vmalloc: fix __GFP_NOFAIL retry after mapping failure
+
+Warren Xiong (1):
+      selftests/mm: check errno for MAP_FIXED_NOREPLACE collisions
+
+Xuewen Wang (1):
+      lib/test_vmalloc: check vrealloc page counts and data ranges
+
+Yosry Ahmed (3):
+      mm: zswap: rename mem_cgroup_zswap_writeback_enabled()
+      mm: zswap: add folio_memcg_zswap_writeback_enabled()
+      mm: zswap: avoid OOM kills during zswap writeback
+
+ .mailmap                                           |   78 +-
+ CREDITS                                            |    5 +
+ Documentation/admin-guide/mm/multigen_lru.rst      |   23 +-
+ Documentation/filesystems/proc.rst                 |    3 +-
+ Documentation/mm/allocation-profiling.rst          |   73 +
+ Documentation/mm/hugetlbfs_reserv.rst              |    4 +-
+ MAINTAINERS                                        |   37 +-
+ arch/mips/include/asm/r4kcache.h                   |    2 +-
+ arch/mips/include/asm/unroll.h                     |    2 +-
+ arch/powerpc/kvm/book3s_hv_uvmem.c                 |   10 +-
+ arch/powerpc/mm/book3s64/radix_pgtable.c           |  167 +--
+ arch/x86/kernel/tboot.c                            |    2 +-
+ drivers/firmware/efi/efi.c                         |    2 +-
+ fs/Kconfig                                         |    1 +
+ fs/btrfs/compression.c                             |    1 +
+ fs/coredump.c                                      |   16 +-
+ fs/erofs/zdata.c                                   |    3 +-
+ fs/hugetlbfs/inode.c                               |   56 +-
+ fs/proc/task_mmu.c                                 |   60 +-
+ fs/proc/task_nommu.c                               |    4 +-
+ fs/super.c                                         |    7 +
+ include/linux/alloc_tag.h                          |  114 +-
+ include/linux/codetag.h                            |    5 +-
+ include/linux/fs/super.h                           |    1 +
+ include/linux/huge_mm.h                            |    4 +-
+ include/linux/hugetlb.h                            |   26 +-
+ include/linux/hugetlb_cgroup.h                     |   30 +-
+ include/linux/ksm.h                                |    4 +-
+ include/linux/leafops.h                            |   11 +
+ include/linux/memcontrol.h                         |   86 +-
+ include/linux/mm.h                                 |  111 +-
+ include/linux/mm_inline.h                          |  456 ++++--
+ include/linux/mm_types.h                           |   20 +-
+ include/linux/mmzone.h                             |  165 ++-
+ include/linux/oom.h                                |    9 +
+ include/linux/page-flags.h                         |    2 -
+ include/linux/rculist_nulls.h                      |   36 +-
+ include/linux/sched/mm.h                           |    8 +-
+ include/linux/userfaultfd_k.h                      |   24 +-
+ include/linux/vmemmap-optimization.h               |   41 +-
+ include/trace/events/alloc_tag.h                   |  122 ++
+ include/uapi/linux/alloc_tag.h                     |   37 +-
+ kernel/bounds.c                                    |    2 +-
+ kernel/events/core.c                               |   26 +-
+ kernel/events/uprobes.c                            |   12 +-
+ kernel/fork.c                                      |    2 +-
+ lib/test_hmm.c                                     |    4 +-
+ lib/test_vmalloc.c                                 |  104 +-
+ mm/Makefile                                        |    2 +
+ mm/alloc_tag.c                                     |  276 +++-
+ mm/damon/core.c                                    |   15 +-
+ mm/damon/paddr.c                                   |   11 +-
+ mm/damon/vaddr.c                                   |    2 +-
+ mm/debug.c                                         |    4 +-
+ mm/early_ioremap.c                                 |    2 +-
+ mm/execmem.c                                       |   18 +-
+ mm/filemap.c                                       |   70 +-
+ mm/folio.c                                         |  114 +-
+ mm/gup.c                                           |    6 +-
+ mm/hmm.c                                           |   10 +-
+ mm/huge_memory.c                                   |   18 +-
+ mm/hugetlb.c                                       |  446 ++++--
+ mm/hugetlb_cgroup.c                                |   66 +-
+ mm/hugetlb_cma.c                                   |    1 +
+ mm/hugetlb_vmemmap.c                               |  406 +-----
+ mm/hugetlb_vmemmap.h                               |   24 -
+ mm/init-mm.c                                       |    2 +-
+ mm/internal.h                                      |    3 +-
+ mm/khugepaged.c                                    |   12 +-
+ mm/kmemleak.c                                      |   73 +-
+ mm/ksm.c                                           |    8 +-
+ mm/madvise.c                                       |   99 +-
+ mm/memcontrol.c                                    |   44 +-
+ mm/memfd.c                                         |    1 +
+ mm/memory.c                                        |    4 +-
+ mm/mempolicy.c                                     |    6 +-
+ mm/migrate.c                                       |   33 +-
+ mm/mmap.c                                          |    9 +-
+ mm/mmap_lock.c                                     |    6 +-
+ mm/mmu_notifier.c                                  |    4 +-
+ mm/mremap.c                                        |    2 +-
+ mm/msync.c                                         |    4 +-
+ mm/oom_kill.c                                      |    8 +-
+ mm/page_alloc.c                                    |    4 +-
+ mm/page_io.c                                       |    6 +-
+ mm/pagewalk.c                                      |    2 +-
+ mm/percpu.c                                        |   84 +-
+ mm/rmap.c                                          |   10 +-
+ mm/show_mem.c                                      |   35 +-
+ mm/shrinker.c                                      |    2 +-
+ mm/slub.c                                          |    6 +-
+ mm/sparse-vmemmap.c                                |  320 ++---
+ mm/swap.h                                          |    2 -
+ include/trace/events/vmscan.h => mm/trace_vmscan.h |  198 ++-
+ mm/userfaultfd.c                                   |    2 +-
+ mm/vma.c                                           |    2 +-
+ mm/vma.h                                           |    6 +-
+ mm/vmalloc.c                                       |    6 +-
+ mm/vmemmap-optimization.c                          |  560 ++++++++
+ mm/vmscan.c                                        | 1471 ++++++++++++--------
+ mm/vmscan.h                                        |  135 ++
+ mm/workingset.c                                    |   47 +-
+ mm/zswap.c                                         |   36 +-
+ security/apparmor/lsm.c                            |    2 +-
+ security/integrity/ima/ima_main.c                  |    2 +-
+ security/ipe/hooks.c                               |    2 +-
+ .../selftests/alloc_tag/allocinfo_ioctl_test.c     |  114 +-
+ tools/testing/selftests/cgroup/test_memcontrol.c   |    9 +-
+ tools/testing/selftests/mm/map_fixed_noreplace.c   |    8 +
+ tools/testing/vma/include/dup.h                    |   98 +-
+ tools/testing/vma/include/stubs.h                  |    6 +-
+ 111 files changed, 4474 insertions(+), 2528 deletions(-)
+ create mode 100644 include/trace/events/alloc_tag.h
+ rename include/trace/events/vmscan.h => mm/trace_vmscan.h (75%)
+ create mode 100644 mm/vmemmap-optimization.c
+ create mode 100644 mm/vmscan.h
+
 
