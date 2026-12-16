@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456124;
-	b=GzaGHE6hnyswAR0vQ3tgGIQ6Klf7GbI2w1hf0NCVVVWOGwGimsGQRW89E4+AHyQR3F1y
-	 /0INZVSw4mANCFRPe2/je4MqrLvEoBEIp8CfaOqjqlVXGNbpal8Z4waIYpblqSW66Ezq1
-	 NDNy189aKW6p8vZLwYQRzDvkbnsFHr2T587ki/JB45rspRNuq0yjBBvgPOQA3zVJ2V9Z9
-	 ZnJaaZQV0qi8uxvqAElPuWNAasfMbCYNvqmTx0tRJPi28pC6rAEs2VevrLG3A5oenYmJu
-	 AsLAmnLEL3uzpRPOx6d5fwWPZNSzIcN792AKl9VvQDCA4c3Lsi+hg2H72YsvrZMc53w==
+	t=1797456207;
+	b=uvYOoxECsyh9O6A4mOHxGhF9NLXkxij738dZnNulfqH6FasTThga+D5MjPwn3fIjw3NS
+	 dWKEvnxujUF2QvLT4HnEue+s2Zakd6DDZQ/0WJfCpvmh7iMcF6gCjcKKegLgfBBeCasoQ
+	 uQ4EG5qqvhbnwF1uJL65qIislSx+Z13kd5u7LwQxzmK/uezWJqWYKWsVjB/M9OMb3d7UO
+	 gDtr0rQtAqJTg+WdJBLnm0exUhwOYDpOWPikfgFD4omaeK73ZhvG7Yh3QJCJ7aemcH9yW
+	 Zu+m9C9TyxvdqAFIfcsUmSm0z65mGi3Ue+Io9ZBiUEdqzDq+HK89ZrT/hJosOeBQR+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456124;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=USaRpFrZQ0+bNtg711RSPqOPeZYRXzl4jb710Kq/K5s=;
-	b=PUL04Sq7StbzvTrxWc6X9V33ywbzN/Hf9klAtra3lYQUk58oQPj63FkYYeG3V+wtVNgh
-	 9zO+WIjzUo0qh+yzQx2/0qdlCaR11LG7uVTHyD74997+TT+cv+P0Qv0H1uroh/qydMCs8
-	 MlE8njYbf7mv3UOvlOInNBtAkfZPOMkJXk1RDw0itt8dcUSzEqcwBavxqvd8NS8B+wjJ6
-	 i8eO8n5RkcjYpHgTJ8etiycQa4+JNQTtt5XQnYx301yXkyqXpM4TFdZaKh3CAvbeiDCto
-	 p5n7dJ/VNWvZLuCkDcstWCkGTVQybSWcGZVxXrUoX0TarKDstwYlbiYCSStMV3lBkdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456207;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2DmFk4rxlr/ykGyuhV69HTy7tm8RwaSlTGi+U9gN4+I=;
+	b=iQ9JfwrpiECvWMK/BG3Jy3d1SSllozj/qW3VRFkt3O5Gix5YeY9PrrOdJSGi64FSVWbO
+	 VsBvuBqkdqv39m/g5sSfW0j85zLCDKdsZWvdX+2M+AVErwXLzeCvtGDJsdYdNFidYz3oe
+	 GSOdD/G1yOe6oW4++qwKfW9YBaklUv/krVNZXWONDNDdDqJV53AgL83sqGuTszs4QsOeW
+	 gfELWsAd8N86ZlZnNdQ9sMAVDzBXSR+wfBD9nXYPvbS93BHNHsEzPC+oh0rKd8HBE/OoQ
+	 QThXuP16U56e8NWNKstMdU/dgoitgl60UfKEoDxXryBoPN2YMqQLL6IbhH3E7x5C97A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=NsS7d9p6;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7+3RnU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E45606A321;
-	Wed, 16 Dec 2026 21:22:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20E45606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0C9606A33E;
+	Wed, 16 Dec 2026 21:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=NsS7d9p6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=USaRpFrZQ0+bNtg711RSPqOPeZYRXzl4jb710Kq/K5s=; t=1797456123; x=2112816123; 
-	b=NsS7d9p6NW6wU9bGTzf6opa45q/bjkH8rXl+RTBe1BNwoCIh8H8xDksZAhXFVooqshXlPBOPpI8
-	JyNYE7qd0n34qq4NnrWooMUcJThrHCWc/io9nxJS3r3rztgGZuI8QajDIT8Ss2rGFxeiMYiCn3VUr
-	0fFmwm0KjMtgzABLv0NpCyYAOskFvbEHpSEZZhlyPoEj0/ZLt7wV4PcUYTtmPrw20FofBd0hBPh++
-	lxBwKsFR23qXMegsFmWZWMmeH1YlOlamICK7QOlzbtjnjgiltMwHQM8lWlz/JgS72DdFJC/TSGiVd
-	mKmwj2shTC2vX7ffVHmW6oX6AnEPHOOuqM1A==;
-Received: from [191.19.134.178] (helo=[192.168.15.100])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <andrealmeid@igalia.com>)
-	id 1xdwRl-000000071VG-2GVJ;
-	Wed, 16 Dec 2026 22:22:01 +0100
-From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Wed, 16 Dec 2026 18:21:18 -0300
-Subject: [PATCH v10 9/9] selftests: bpf: Adapt test for new command name
- length
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7+3RnU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 951AE1F01565;
+	Wed, 16 Dec 2026 21:23:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797456207;
+	bh=2DmFk4rxlr/ykGyuhV69HTy7tm8RwaSlTGi+U9gN4+I=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ax7+3RnU5YD/eG6F5v4eilTmZdbam0BpBNU6AZtG1FQAp3bitMX6R+0HqmICHoY8t
+	 lTNrubPwoIyK7tSjyJV/Ss04kVzW1tUAqpaaleaNnB9oIOgB7XbmTVBPzDLX4vlyqc
+	 jyu/0riH7YGSOJ7VfBfGtH3eJSsU8xewgxi4WaN/MrTF1ud9mFblsdKE8U6W+HsYjp
+	 n9tTZo1gS4PMhYKODxfwqD2HfE9WuRjWFigzATx165nN0UOXZGm0odwXKY5Lc+76vA
+	 8EUrTw4uN0gzuhT9oa38YwvDRrce4uzLvPeZwyazyOgbF1l0q8r12WUHeHuk1QL+m+
+	 dl6oomB1AVO+w==
+Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
+ network namespace
+From: netdev-bot+sashiko@kernel.org
+To: bobbyeshleman@meta.com
+Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, stefanha@redhat.com, mst@redhat.com,
+ jasowangio@gmail.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
+ shuah@kernel.org, rdunlap@infradead.org, donald.hunter@gmail.com,
+ edumazet@kernel.org, georgezhang@vmware.com, acking@vmware.com,
+ dtor@vmware.com, willemb@google.com, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com,
+ bobbyeshleman@gmail.com
+Date: Wed, 16 Dec 2026 21:23:25 +0000
+Message-ID: <179745620512.3136.4399623573633333377@kernel.org>
+In-Reply-To: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
+References: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,90 +71,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-tonyk-long_name-v10-9-84c6c6e7172c@igalia.com>
-References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
-In-Reply-To: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, 
- Shuah Khan <shuah@kernel.org>, willy@infradead.org, 
- mathieu.desnoyers@efficios.com, David Laight <david.laight.linux@gmail.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, akpm@linux-foundation.org, 
- Yafang Shao <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, 
- arnaldo.melo@gmail.com, Petr Mladek <pmladek@suse.com>
-Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org, 
- linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-X-Mailer: b4 0.15.2
 
-Growing task_struct::comm to 64 bytes in vmlinux BTF breaks bpf selftests,
-specially the ones that tries to make out of bounds access:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-- task_access_comm1: a 17-byte read of task->comm is now in bounds
-- task_access_comm2: a 16-byte read at task->comm + 1 is now in
-  bounds
-- kernel_btf_array_out_of_bounds: a variable-offset access in [0, 31]
-  is now in bounds
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
-Add TASK_COMM_EXT_LEN to the bound limits to make the tests accessing out
-of bounds memory again.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: André Almeida <andrealmeid@igalia.com>
----
- tools/testing/selftests/bpf/progs/task_kfunc_failure.c        | 4 ++--
- tools/testing/selftests/bpf/progs/verifier_btf_array_access.c | 5 +++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+- [Medium] After this patch, VSOCK_CMD_DEV_NETNS_SET can move the virtio-
+  vsock device into a local-mode netns.
+- [Medium] The commit message says sockets cut off by an assign are
+  stopped from sending because virtio_transport_send_pkt_info() returns…
+- [Medium] virtio_transport_send_skb()
+  (net/vmw_vsock/virtio_transport.c:153-155) now picks the vsockmon tap…
 
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_failure.c b/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
-index 12c8ac6099ca..992d0cf86249 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
-@@ -320,7 +320,7 @@ SEC("tp_btf/task_newtask")
- __failure __msg("access beyond the end of member comm")
- int BPF_PROG(task_access_comm1, struct task_struct *task, u64 clone_flags)
- {
--	bpf_strncmp(task->comm, 17, "foo");
-+	bpf_strncmp(task->comm, TASK_COMM_EXT_LEN + 1, "foo");
- 	return 0;
- }
- 
-@@ -328,7 +328,7 @@ SEC("tp_btf/task_newtask")
- __failure __msg("access beyond the end of member comm")
- int BPF_PROG(task_access_comm2, struct task_struct *task, u64 clone_flags)
- {
--	bpf_strncmp(task->comm + 1, 16, "foo");
-+	bpf_strncmp(task->comm + 1, TASK_COMM_EXT_LEN, "foo");
- 	return 0;
- }
- 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c b/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
-index 9dc2c9a5f8b7..af7b08dec824 100644
---- a/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
-@@ -348,7 +348,7 @@ int kernel_btf_array_in_bounds(void *ctx)
- 	return val;
- }
- 
--/* task->comm[i], i in [0, 31]: max offset runs past comm. */
-+/* task->comm[i], i in [64, 127]: min offset runs past comm. */
- SEC("syscall")
- __failure
- __msg("invalid variable offset access into struct task_struct")
-@@ -363,7 +363,8 @@ int kernel_btf_array_out_of_bounds(void *ctx)
- 	r1 = %[task];						\
- 	r1 += %[off];						\
- 	r2 = %[i];						\
--	r2 &= 31;						\
-+	r2 &= 63;						\
-+	r2 += 64;						\
- 	r1 += r2;						\
- 	%[val] = *(u8 *)(r1 + 0);				\
- "	: [val] "=r"(val)
+--
+
+vsock/virtio: support guest device network namespace
+
+This makes the virtio-vsock device assignable to a network namespace by
+setting .netns_assign_allow, and lets stream and seqpacket sockets from
+any netns that can reach the device use it. The rx path re-reads the
+assigned netns per packet, and the handshake paths now go through
+vsock_maybe_set_connected(). virtio_transport_send_pkt_info() refuses to
+send from a netns that can no longer reach the device.
+
+> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> index 1ddb6839a8fbe..ba90815362120 100644
+> --- a/net/vmw_vsock/virtio_transport.c
+> +++ b/net/vmw_vsock/virtio_transport.c
+> @@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	virtio_transport_deliver_tap_pkt(skb, NULL);
+> +	rcu_read_lock();
+> +	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
+> +	rcu_read_unlock();
+>  	return 0;
+>  }
+
+[Severity: Medium]
+
+This takes the tap netns for a TX packet from the netns the device is
+assigned to when the skb is added to the vq. It does not use the netns
+that produced the skb. Can this deliver one namespace's packets to
+another namespace's vsockmon taps?
+
+virtio_transport_send_pkt() ignores its net argument and may defer the
+skb to vsock->send_pkt_queue. Suppose a socket in netns A queues skbs
+there, for example because the TX vq is full or tx_lock is contended.
+VSOCK_CMD_DEV_NETNS_SET then moves the device to local-mode netns B, and
+vsock_g2h_net_assign() does not purge the queue. Later:
+
+virtio_transport_send_pkt_work()
+  virtio_transport_send_skb()
+    virtio_transport_deliver_tap_pkt(skb, B)
+      __vsock_deliver_tap()
+        if (!vsock_net_check_mode(dev_net(tmp->dev), net))
+            continue;
+
+B is in local mode, so this matches only B's own vsockmon devices. B's
+taps then get clones of A's packets, payload included. Before this
+patch the TX tap call passed NULL, so a local-mode netns never saw this
+traffic.
+
+Anyone with CAP_NET_ADMIN over B, such as container root in its own user
+ns, could create a vsockmon device in B ahead of time.
+
+Could the tap netns come from sock_net(skb->sk) when skb->sk is set? Or
+could the in-flight packets of the reset sockets be purged or filtered
+on assign?
+
+[ ... ]
+
+> @@ -587,6 +589,7 @@ static struct virtio_transport virtio_transport = {
+>  		.seqpacket_has_data       = virtio_transport_seqpacket_has_data,
+>  
+>  		.msgzerocopy_allow        = virtio_transport_msgzerocopy_allow,
+> +		.netns_assign_allow       = true,
+
+[Severity: Medium]
+
+With this set, VSOCK_CMD_DEV_NETNS_SET can move the device into a
+local-mode netns. vsock_g2h_net_assign() then sweeps the connected
+sockets with vsock_g2h_reset_unreachable_sk(). Is the host peer of those
+connections ever told they were reset?
+
+The sweep changes only local state:
+
+net/vmw_vsock/af_vsock.c:vsock_g2h_reset_unreachable_sk() {
+    ...
+	sk->sk_state = TCP_CLOSE;
+	sk->sk_err = ECONNRESET;
+	sk_error_report(sk);
+}
+
+When the guest application later closes the socket,
+virtio_transport_release()->virtio_transport_close() returns early for
+TCP_CLOSE:
+
+	if (!(sk->sk_state == TCP_ESTABLISHED ||
+	      sk->sk_state == TCP_CLOSING))
+		return true;
+
+So neither a SHUTDOWN nor a RST goes out. The new check in
+virtio_transport_send_pkt_info() also returns -ENETUNREACH for anything
+else the socket tries to send, including virtio_transport_reset().
+
+The host side stays ESTABLISHED. It only finds out if it sends on that
+tuple, because then virtio_transport_reset_no_sock() replies with a RST.
+A host application that only reads, such as a server blocked in recv()
+or poll() waiting for the guest's next request, would wait forever and
+keep the connection open.
+
+The v3 changelog says the sweep RST was dropped on purpose. Still, the
+device keeps working after the move, unlike a real unplug. This patch
+also sends a RST to the host when it aborts a handshake in
+virtio_transport_recv_listen() and virtio_transport_recv_connecting().
+
+Should the sweep also tell the host about the established connections it
+drops?
+
+[ ... ]
+
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 027fe41c676aa..c8049dd80cbcd 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+
+[ ... ]
+
+> @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+>  	if (unlikely(!t_ops))
+>  		return -EFAULT;
+>  
+> +	if (!vsock_g2h_reachable_sk(vsk))
+> +		return -ENETUNREACH;
+> +
+
+[Severity: Medium]
+
+The commit message says this check stops sockets reset by an assign
+from sending. Is one lockless check before the send loop enough to keep
+data from the old netns off the device?
+
+The check runs once, before the per-skb loop that calls
+t_ops->send_pkt(). Take a sender in global netns A that holds
+lock_sock:
+
+CPU1 (sender in A)               CPU2 (assign to local netns B)
+virtio_transport_send_pkt_info()
+  vsock_g2h_reachable_sk() true
+                                 vsock_g2h_net_assign()
+                                   vsock_g2h_net_swap()
+                                   vsock_for_each_connected_socket(
+                                     vsock_g2h_reset_unreachable_sk)
+  do {
+    virtio_transport_alloc_skb()
+    t_ops->send_pkt()
+  } while (rest_len);
+
+The sweep does not take lock_sock, and nothing waits for a grace period
+between the swap and the sweep. The remaining iterations keep sending.
+virtio_transport_send_pkt() checks only the_virtio_vsock and the
+destination CID before it queues the skb.
+
+There is a second case. skbs from A that are already on
+vsock->send_pkt_queue at assign time (for example, TX vq full) are
+drained later by virtio_transport_send_pkt_work(), with no reachability
+filter. The assign path does not call virtio_transport_purge_skbs() or
+cancel_pkt for the sockets it resets.
+
+The sweep sends no RST, so the host still treats these connections as
+live and accepts the data. Data from A keeps reaching a device that
+local-mode netns B now owns.
+
+The unplug path is stricter. virtio_vsock_remove() clears
+the_virtio_vsock and calls synchronize_rcu() before teardown, and
+send_pkt() checks the_virtio_vsock for every skb.
+
+Does the assign path need a similar step, along with purging the queued
+skbs of the sockets it resets?
+
+[ ... ]
 
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-vsock-guest-ns-v9-0-6b4dce2b822a%40meta.com
