@@ -1,81 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459825;
-	b=sAF2/0ALabhS3LJlN/aoFYNjLqCSPPyKoka0ua3GzwFyJN5ylyJj1rUWPFda/q9xnus9
-	 ljyKlo1LXqCXFBGV7MGX90E2WpWKTUe7wUXrrqRx+FZur13If3y27uZFAIShDueRG1sXy
-	 scwCGGzONhZ6meAueWp5U2ciu6vyWSreYYN3drhuC3Vk4Qu4DtewMe7RNlo/eZHSRz2oL
-	 Ww/TBpWSQTrof6f4L6rqsKAty+319aQy033WsNiI3PuoCcdxV5iKgbvPcdpKtW/TF9J1d
-	 4JQke2IuR60GGyYzSXV0RdUdpFu61tqJJ9ao54e+tNLV9tlRJ+pJQD6wyRRDCVPfTzQ==
+	t=1797459952;
+	b=06joq3GFPIMKvQTnrntG025ZMx6/oF4dXKBqC7fIuhXavdm4LbdRjyAnRtIRZFyQb/3R
+	 tmhfjd84TkkijDSyEtQuqdFIdukTuL1zaquO47WvUzxQQPot35PTEvWgaCz8m1ceIofsm
+	 t8s/37h5mF2+T1zhUd2gV2hD+u/MafRtzdyzlzJQJGYWNDEPe4jfgQpl5EetzwJU2JSr1
+	 AgnUBdYNee57NeBIRHzkGevIYxYP3N50acPTr2+YtWNeD1Aw3WtNDVnJHH/WJaA0WpT37
+	 HsqsjzfFR4WYIPXRWMWRj84IR3fiId9BFhQzIvWFOY8QJIxGq0eq4rRnPVXyaXiBNRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459825;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=LseI79J0SAEHjjsXy6RtTuZM03KUdLaAWH9pd8ZHfqE=;
-	b=ehhi97mh1M1ykS9y/q1yxAutdr2Urxi973kgvset0YIuHGqxTYTBufbwmolq5cGS7z4V
-	 h72C96LFJe5P8NOKxTRd6E559MfmErb0IVHzH5L2UA82Md/dFGZy7a4ZTAbaQ50jqNavX
-	 vvj1dZgMQIe/gBhXQm9lmuOkligpJl/rGgzAM1mTv7hTVzezQBGW2dwnneg07HSRo2KZG
-	 0Lg3utWhiwCktWHleIb/XVTNtG16UDkTnJ+HM7pdAjqXBU/K/JvM5lF31os7YwTAQdaeC
-	 vu8IIABOshrgiDAItH0LasSxKmvLn0LhlpMa8z4MCqWhRjE9RAGLPUALbdvlGELeRLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459952;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
+	b=MhZSnUJnKyvwkcU0uXxpIEVjIVicGkUqjsIl2c65xavjqaRXdjvaBSKVoMDhKZH3qUxr
+	 4gBhl/6CCAifzd3Y3dSrgZ2nv3jOH7dlzSsMySIiLPp//cOBpg+i53mJrYLf+Cr3b3nue
+	 gXZQsoi+xgSfgRVcN2sXPysOYzYa6bSp2PQEU9M1tODhq/CRooSKynKx05oa9ON5YYkWg
+	 CVDYd+7l85oYg9irC/1S3+BFct5bvNtIzF9p76WgC7lQvPTHgUBRQDv/heKsHPnKU8BnS
+	 QUTuawlJGcPGfWjHE+TiR9VimFIaxu0WaCNq1EUGXgwjvgqcqaADq+0WpT6PwGv1AoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G8GYvGv2;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BDA606A326
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55BDA606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1DC606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G8GYvGv2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797459824;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LseI79J0SAEHjjsXy6RtTuZM03KUdLaAWH9pd8ZHfqE=;
-	b=G8GYvGv2n1oxazhaIaocmJG1apm6RI7f16XuFFR7MuzCtzfVPbaEY8voWQBoucQPmc/rGD
-	I+RLlJMcgMufnCWHrbabRfqZjkT8nkXIjHybSEvAGcbv25eQUiP5WgIPtDGnVPCR1fjYXc
-	e6X9Qg1S+S48vAQ89Slw1LdmsdENV9w=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-250-NQJf1wGlM4qUCbHxsOBL4w-1; Wed,
- 16 Dec 2026 22:23:40 +0000
-X-MC-Unique: NQJf1wGlM4qUCbHxsOBL4w-1
-X-Mimecast-MFC-AGG-ID: NQJf1wGlM4qUCbHxsOBL4w_1797459818
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6656619560A7;
-	Wed, 16 Dec 2026 22:23:38 +0000 (UTC)
-Received: from acaringi-thinkpadx1carbongen12.rmtbr.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 63FD8180047A;
-	Wed, 16 Dec 2026 22:23:34 +0000 (UTC)
-From: Augusto Caringi <acaringi@redhat.com>
-To: stf_xl@wp.pl
-Cc: linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com,
-	atomlin@atomlin.com,
-	hdegoede@redhat.com,
-	jforbes@redhat.com
-Subject: Re: [PATCH v4 0/3] module/kallsyms: sort function symbols
-Date: Wed, 16 Dec 2026 19:23:32 -0300
-Message-ID: <20261216222332.4074592-1-acaringi@redhat.com>
-In-Reply-To: <20261211071623.20407-1-stf_xl@wp.pl>
-References: <20261211071623.20407-1-stf_xl@wp.pl>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E731B1F0156F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:25:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797459951;
+	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=npEhjdDL3Sl/vBsR22lhSASvKE6biLzMoc3jRwyMcnOnvzLrOEr4F0xPMcbWq1koD
+	 caFYpAMgMXyZuqtfyuopB94uVF7pzk5cpoQzNjCSIspHw2F4P1erNhdkY5gjKGvG9e
+	 5ivSj0Dl7oKYmApeJJmHnaqq7w3XOQJ59+VX5ouYrch7wsx1lsTbPnDPEJnb4sA4Fn
+	 zY13yjl9BsvYUznFt74j8ODlT39VNYLtvRpvcoFwgkCAuYzxO0ldnyYve/kzxBV+GR
+	 4JSTYN1juiogOxA8++Eh3AODCMISVzvm8GVC+FJXuHhy8XMIde8QiC1S1EN0teVLhq
+	 FApG1xUb/MkxA==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so1455131fa.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:25:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGfkiL/W4od1ddOPPf0358NAKmz+Z9YD/HxhP7FMvNpKzY+3jPUTaQ1RTI47zmi34v55KE1ETZKBOII42w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEue2mOy9sXADHq5HAf2ItLwlRt3O29p9TBya422//Hl+WIzjkH
+	Rn1tYse4iw6GgyW97r2hX4MPGRtk8e7o6MENI1qQMkk4Fy7HwW2hskGIKE1fKGpH+8k2gt+xIPJ
+	5hh2rk2Fm98PBIk2LwZfHw8Q8Z4BKwoKGeiRTSrU+
+X-Received: by 2002:a05:6512:110c:b0:5c3:3ec5:8ee3 with SMTP id
+ 2adb3069b0e04-5c55ae8ecaamr2557e87.37.1797459950309; Wed, 16 Dec 2026
+ 14:25:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,33 +59,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io> <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
+ <1797454996.4f95cbce3746e521@bacik.io>
+In-Reply-To: <1797454996.4f95cbce3746e521@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Wed, 16 Dec 2026 14:25:38 -0800
+X-Gmail-Original-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
+X-Gm-Features: Aa3M54q8_CAz7oI2GbTaECX2GWbboLLaJpZ6M_wAkbivgXSxjvLfUIuTodJUa9o
+Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
+To: Josef Bacik <josef@bacik.io>
+Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
+	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
+	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
+	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
+	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Stanislaw,
+On Wed, Dec 16, 2026 at 2:07=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+>
+> On Wed, Dec 16, 2026 at 12:32:30PM -0800, Andy Lutomirski wrote:
+> > Doesn't the fact that execve doesn't change it (and setuid doesn't
+> > change it, etc) seem like a further indication that this design is
+> > problematic?
+>
+> You're right about execve().  The new program didn't open the file, it
+> inherited it, just like a child does.  It already gets a new process keyr=
+ing
+> there, so in v3 it'll get a new cookie too.
+>
+> setuid() should keep it.  That's still the same program, and it did open =
+the
+> file.
 
-We recently investigated a user report[1] of amdgpu taking ~7 seconds to
-load on Fedora 45, which led us independently to the same root cause your
-series addresses.
+I don't get it.
 
-Profiling with perf during `modprobe amdgpu` showed find_kallsyms_symbol()
-being called repeatedly from the ftrace_module_enable() ->
-test_for_valid_rec() path. amdgpu has ~19,000 ftrace records and a
-76,467-entry symbol table, resulting in roughly 1.47 billion linear scan
-iterations just during module enable.
+Scenario A:
 
-We tested a proof-of-concept binary search fix and got the following results:
+fd =3D open(whatever);
+if (fork() =3D=3D 0) {
+  //  hey, I'm the child
+  seal;  <- not allowed
+}
 
-  - Ryzen 5 5500U VM: 3.1s -> 1.2s (~2.6x)
-  - AMD bobcat (slow cores, tested by Hans de Goede): 42s -> 3.5s (~12x)
+Okay, I guess if I open it, I'd better be the one to seal it.
 
-This confirms your series is addressing a real and significant bottleneck.
+Scenario B:
 
-One observation: patch 2/3 notes up to 4% load time overhead for small
-modules in warm-cache tests. You may want to consider skipping index
-construction for modules below a symbol count threshold, since the linear
-scan is already fast for small tables and the index building cost is not
-recovered. We used 2000 symbols as a threshold in our prototype.
+fd =3D open(whatever);
+if (fork() > 0) {
+  //  hey, I'm the parent
+  seal;  <- allowed!
+}
 
-[1] https://bugzilla.redhat.com/show_bug.cgi?id=2597673
+Okay, maybe, but surely the right thing to do is to seal the file
+right after opening it.
 
+Scenario C:
+
+fd =3D open(whatever);
+int pid =3D fork();
+if (pid > 0) {
+  setuid(10);  // drop privileges (and check return value!)
+
+  // I'm the now-unprivileged parent!
+  seal;  <-- allowed!
+} else if (pid =3D=3D 0) {
+  // I'm the privileged child.
+  // use the fd.
+}
+
+To me, this makes no sense at all.  You could check the whole cred,
+but I think this is getting a bit silly.
+
+I still think that there are two models that actually make sense:
+
+1. If you want a restricted OFD, use a new syscall/API to create a
+restricted OFD.  This completely sidesteps all possible issues where
+we need to understand what happens if you seal an OFD that someone
+else is using.
+
+2. Only allow sealing an OFD if it has no other users.
+
+The issues in #1 are actually real, IMO.  If I seal metadata, then
+read the metadata, then I would like to be able to rely on the
+metadata not subsequently changing via the OFD.  But if we allow
+seal-after-create, then I don't think this actually holds, as the
+fchmod caller might check the seal, sleep, and then update metadata.
+
+
+There's a reason that my brain dump does not permit actually mutating
+an *existing* capability into a more restrictive capability.
+
+--Andy
