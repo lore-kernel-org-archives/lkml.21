@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797443730;
-	b=sTtFUOXNR0Ljr4XD/5Kk0s4DVd61B46C2V2XfkOhxua48VqD7th/K1iW0gc0K9GCyCI9
-	 tL/TZokfjA15WWS/S/uBmgLDo6h2H1+4zbhoBeAlcXBq5STy/aOVMsuNnoJvSX5UggOBA
-	 6HIrUnPtNJIZtvGNPRF2IHi/njrYGkHDweN3xEtDK7T4Hx4SorSiT8HVPNo6bF8MsTWl5
-	 ZksDMN299L9wWAF4rvYuxqtz3vbuMFDM4q+FdhoM/PRETXwcl7WE2dt80WA7x/ubWICPz
-	 tC8ibXkEwwr0KQPAMXikl8WlNOKejZS1GOtoNuG30ihgXR0Rcrcggr0droh6HdPxd9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443730;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=b+dxwvTRgw6HgRj7KxsZA2stGMblYPmo0mPeURaD6Og=;
-	b=E2coL9hjmOv5Kvm5UBIuBwzIqKsxM2Mi7zbXDH/dwUsMZ/IxBazw6YA9QYl+FbYd4hwT
-	 SaOTaOIb8nliZXg9SpkCOacNXGsmFDA86rZIsAu68Lj+5h6kxWpT2pzK92fW8XSDgmvC8
-	 nsdkzQPTCsU8wF04J2VNCwB5FND2L7ox5rx6do2dqv8VY9KknZS7frh6AZmGANAOxcAq8
-	 eyHTqDOaUy48lZqmRMsnKivmxJzz/SqY3KF4H2C2dECQ0QqUXReJsVtnIRj+WP+KN/5D7
-	 xQvo+mnLKk2/PznSZAdkxSVyNkaIsJN9yTXjwomq+xtR2zWFpVXVkwsELa6cqE4KKnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=KPWG26Dp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797443819;
+	b=enUbHt1hBQiAr7k1JWFErzKmBeKHrGDiLA2evS58zf59rAj+2YfaYqR66N2ffIKRZRUK
+	 Aqq14n7O8BYj6dmhAP9EXgUxyzU8O0L2sY3w0tyRcnZOQFUpfrgYO0QgGMR5rpD64tXB9
+	 R2vLMvfEzVCotuzNhAY94f+rVTdhJm+T7j1KSDdKR4/CJMVa4UtPHTekFcPi7uAC7SKx8
+	 Ru8QyQbeOie26gQ32+4vcsXprack1yWRlWYcmrD7mSXyPuic23cFxURB9LaNp9eMkn5xj
+	 AWa9iqWN6yvjjqCNAhOCu2+RnsS3297LcXQ1UCwhdnpZxjj/l8Zd5s9UoOkbuJwQ7rQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443819;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+	b=3he/VYWqVcBsEU4HWGRZAznhfp2KUQG67De4Wllw9q7uWTXJnMda0uVyv6EN5KC3ZKMW
+	 RlIi4BENia6Z7UqDM8Hr/ONPulFC7EOd7Ot56LZGiANCRerOan//q6ZjOcZHkVfJryr78
+	 yCy4bu1YoUuY/KnVZKfr5YX/oD2Ti0HMetzFotSr51UzxKxCjpMLOSrsWF3Tj40d3c3ZP
+	 HmruJ699yIqDVMsL4pM4hVjb6y42tgOdENux67t5fec5I1OI6neYig3HLXXP7tw/1VCx/
+	 AJzdTgkSRJB1Q2wWGZtkVyOfkf5FjpOkOf2gIomtcJZEpSbTOBHJJq+gNrHd+33n//g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=u90+xmNX;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE8F606A338;
-	Wed, 16 Dec 2026 17:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE8F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BD1606A680
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7BD1606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=KPWG26Dp
-ARC-Seal: i=1; a=rsa-sha256; t=1797443672; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=nWDfKn40CZPyv1I95M3fHTO/luWKyXTbC3E0LabnGCy9HSXheDh+fbOcbgtbtWZ0D60nKqLdS+8WFfXbcWebCO5YFssaObD+bJJ4Ygv7rUnFg+nblMNCRlFjO88aVgHcWmb9A7UUHDPe017d2u5pNpJ6XUUBXk0WoD4bBFCvMKw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797443672; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=b+dxwvTRgw6HgRj7KxsZA2stGMblYPmo0mPeURaD6Og=; 
-	b=e4uD58o6c+w7kkKMTjHrJHG5gqhkDYoSyNoObft4b3tG5p2j45FjiVosTrBgh8U0Vfu8sQWCubdeJPUV9XfhuUb231WO/Xi014kKoK5uY7cmt2mGdK6linPxqkWDBc3DK8RqpaJ4nf09qBvU5V8WEFt6fGfsz1uodlbSlQ1uDIE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=KPWG26DpKIMlNx7jpDYTNTffUZjC+Nz4JYhUtZZrLPJ+KEDxjLgR0MgUeO8j90iuD26+plCxDkPhw2h7StNLasKTldXiOdbriMPKvDkFPaL/n+OkXIXdwwF2UKf0Nny07BEPZpNQYQbgZbh3mfich5+Ku4wTL9E7rwo84L8xSfn0OyYd2PEJiEw5a/oO/9hwrVhWhSP10OY+YvVDDYvnWtsiPeDwlD/a73a7IcQRqOFjN+gb3DZWIl5+jNJ7Yl3GSNEz7teWmM6ts6zLP7phXHtTJqiEkEgE3vSmgKzgCiGRR0Zo2kBE52D2sS3lcsbba+W/X5vaq+c9+8+VR/kL+A==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=b+dxwvTRgw6HgRj7KxsZA2stGMblYPmo0mPeURaD6Og=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797443670556891.2024718851548;
-	Wed, 16 Dec 2026 09:54:30 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Thu, 17 Dec 2026 01:53:46 +0800
-Subject: [PATCH v2 6/6] platform/x86: ideapad-laptop: Report battery
- manufacture date
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=u90+xmNX
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94a7badcc59so203380385a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:56:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797443817; x=1798048617; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+        b=u90+xmNX52R6I4LS6FNsF+DPVPkqk5d5N/coEWQzJOF57rHV4Ip9fTFZ7cRWp3C+FG
+         kTe9OT9J8bFCRN37z673ybJrJBFbnhnQ4hC9oKG6cL5arpsIsrW+9INMJtx0bq/xEJJ1
+         oxMJtE8V+QLm2k6KVUuo5sk3HByO2JgrHK4PrUhfVxBESJu/81H1U87jLqWuKPUFj09f
+         f7BDkGDl1UupdG0Ac+FqCk5Hc88rrLD0deconjlWhsUUmDIyY6lb6iNRgRfP2UJ8I9wT
+         4Ptk459qAsaTSxDIRs+EFwvJinXt0lhU0GVXfO10d+sMkZvIGEaMRryslS0qq7TEmC75
+         q5vA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797443817; x=1798048617;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+        b=ZWkGYWwD8j+vf+M4jIa89W8dzZ5TjUt5iNktfY6FAE7iqm9nt5yj/CwM+syCLX0cWm
+         tV4r5E3h3Ku4k8QKRgThOOTxrvkaa3HSETT3KivYYwmofbv1FJg7dtceG4KwQ0rvQI0J
+         w4uUp6LdUfueMvApuBSJn4R1z077u1XPjmWDcfBj8wjIKy7kF0u1+yVXTKvoSFGRJ1kk
+         EE8kadPAKPqkBBWFFH39cxDT2KFT80bspqFpY4ZJTyFr4D5C4WZoKELSC0QOpIX/ildR
+         bAYueDcKiDiDn0pIOZH/N8pdea5h/JE/wFX14G03A9lw3Ma2mHVdoeisq70JFZRBGDvA
+         6D7A==
+X-Forwarded-Encrypted: i=1; AL+hErHTwJfDw31I5BMmnMdzfw2S8ScmUftIdH0WX040n/ZSgGUOyX4Buf2hXUIaTtTW05y+Wfd9rFTRp2wozVo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmqX4JNRIxGDQVxWKiuyx3Yldfhd9k6Nm7/ZgY8ViQPDMXqHYT
+	Rj4+zAtJEtkoS0UtWnauAs01QD2RJfSF22G+1GlRKTXokVntymwVa7Oy4f+LUzKAXNA=
+X-Gm-Gg: AZFdTZeWf0gY7YRuLPyEZuYrzAB32geWNvDTmO9ohx1QDw9M+7mQHTHxH2cjOu0lRN1
+	4YcLWTcyRUcx07zNZ1pCZ+QZuzvl4yLaTf75hL9uEstvyzKkSNca7F6XCtIkzPoToft/a9UvS4a
+	uz/Rv0mdb7y6L4VblPFlpRw/h3XoSfBnOukHISsf+sR3Uqs4VoTMmbQZVbmTPxrFcLbSVNEWT2g
+	wRtcr1/Wrt71RYrcacETD/r+nuD39u4J9SqiYmC5MN3G0DczkCqU8BEpQxXtmNAxy9F+Fu+qX3X
+	q6RMcGlwT+f5PUh+oaCXdka5GPOpn4vCZSJZc/0le5vojL2lx2+Cy0jRRvVvKwa0fqwu0cKiRCC
+	N5GposA/OLNNlFViAMYYRKiMEg8Hzz4SZ0jhPOPk6+zs2aWjxXmejYcR0mlYO4+1YaZn/T5Y17U
+	tMP5ov7fsSw3rrGHimIsNbwT+SYxbj/sZD7varO5/SF4OBlg6/Kp8gJaajSBMcxmxvCz90giqTM
+	v3fHWJL3snTN7EElWPCuR5xUhRY8kbI/wXA8Mhx7BSPD5DurMVfs9dncJv2EuUhg3fPoejIPmWr
+	fEMGYxekuEXCcu+a8vryluyz5euPxokHZpdPSOY+Xfhb9z7To2gYwLkSh7dCeHitVeaQfaBA9uJ
+	kjDss7TfROwReZ6BbomX4mKF09HI=
+X-Received: by 2002:a05:620a:408c:b0:94b:5b51:c346 with SMTP id af79cd13be357-94d487a122cmr652929985a.24.1797443817397;
+        Wed, 16 Dec 2026 09:56:57 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f174353sm226176385a.41.2026.12.16.09.56.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:56:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,183 +91,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-ideapad-battery-temp-v2-6-c7378a8f3574@rong.moe>
-References: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
-In-Reply-To: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
-To: Ike Panhc <ikepanhc@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Rong Zhang <i@rong.moe>
-X-Mailer: b4 0.17-dev-a1972
-X-ZohoMailClient: External
+Subject: Re: [RFC PATCH 1/2] mm/migrate: allow migration target allocation
+ to be capped at a zone
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
+ linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com, 
+ peterx@redhat.com, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
+ mhocko@suse.com, tatashin@kernel.org, pratyush@kernel.org, 
+ linmiaohe@huawei.com, nao.horiguchi@gmail.com, osalvador@suse.de, 
+ gourry@gourry.net, ziy@nvidia.com, joshua.hahnjy@gmail.com, 
+ rakie.kim@sk.com, ying.huang@linux.alibaba.com, matthew.brost@intel.com, 
+ byungchul@sk.com, apopple@nvidia.com, hannes@cmpxchg.org, surenb@google.com, 
+ brendan.jackman@linux.dev, harry@kernel.org, kasong@tencent.com, 
+ baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, 
+ axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, 
+ baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-cxl@vger.kernel.org, sudaraja@quicinc.com, sukadev@quicinc.com, 
+ pdaly@quicinc.com, obabatun@quicinc.com, djakov@kernel.org
+In-Reply-To: <20261215113757.1239042-2-georgi.djakov@oss.qualcomm.com>
+References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+ <20261215113757.1239042-2-georgi.djakov@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:56:55 -0500
+Message-Id: <179744381594.1830275.737200575510357968.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-From: Sourajyoti Basak <wiz28@protonmail.com>
+On 2026-12-15 03:37 -0800, Georgi Djakov wrote:
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index ba7732389a84..64f515bcc00c 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -2336,9 +2336,35 @@ struct folio *alloc_migration_target(struct folio *src, unsigned long private)
+>  		gfp_mask |= GFP_TRANSHUGE;
+>  		order = folio_order(src);
+>  	}
+> -	zidx = folio_zonenum(src);
+> -	if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
+> -		gfp_mask |= __GFP_HIGHMEM;
+> +
+> +	if (mtc->zone_idx != MTC_NO_ZONE_CONSTRAINT) {
+> +		/*
+> +		 * The caller requested a specific destination zone ceiling.
+> +		 * Reselect the gfp zone bits so that gfp_zone() yields that
+> +		 * zone; the allocator still falls back to lower zones if the
+> +		 * ceiling zone is full.
+> +		 */
+> +		gfp_mask &= ~GFP_ZONEMASK;
+> +		if (mtc->zone_idx >= ZONE_MOVABLE)
+> +			gfp_mask |= __GFP_HIGHMEM | __GFP_MOVABLE;
+> +#ifdef CONFIG_HIGHMEM
+> +		else if (mtc->zone_idx == ZONE_HIGHMEM)
+> +			gfp_mask |= __GFP_HIGHMEM;
+> +#endif
+> +#ifdef CONFIG_ZONE_DMA32
+> +		else if (mtc->zone_idx == ZONE_DMA32)
+> +			gfp_mask |= __GFP_DMA32;
+> +#endif
+> +#ifdef CONFIG_ZONE_DMA
+> +		else if (mtc->zone_idx == ZONE_DMA)
+> +			gfp_mask |= __GFP_DMA;
+> +#endif
+> +		/* else: ZONE_NORMAL ceiling, no zone bits needed */
+> +	} else {
+> +		zidx = folio_zonenum(src);
+> +		if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
+> +			gfp_mask |= __GFP_HIGHMEM;
+> +	}
+>  
+>  	return __folio_alloc(gfp_mask, order, nid, mtc->nmask);
+>  }
 
-The GSBI buffer also holds the date the battery was manufactured. Expose
-it through the manufacture_year, manufacture_month and manufacture_day
-power supply properties.
+Maybe i'm missing something, but i fail to see how this isn't solved by
+the caller just passing these gfp flags directly in the mtc rather than
+having the extra field which then just selects these gfp flags anyway.
 
-The date is packed into one 16-bit word: the day in bits 4-0, the month
-in bits 8-5 and the years since 1980 in bits 15-9. Once extracted,
-validate the date with rtc_valid_tm(), which is always available on
-CONFIG_X86 builds. Years before 2016 are rejected.
-
-Probe the date word independently of the temperature word and add a
-separate date feature descriptor, so unsupported date properties are not
-advertised.
-
-Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
-Co-developed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Rong Zhang <i@rong.moe>
----
-Sourajyoti Basak: tested on Lenovo IdeaPad 3 15ALC6 (82KU). The device's
-only battery is BAT0.
-Rong Zhang: tested on Lenovo ThinkBook 14 G7+ ASP (21Q4). The device's
-only battery is BAT1.
----
-Changes in v2:
-- Take over the patch.
-- Probe the GSBI date word independently of the temperature word.
-- Return -ENODATA if the word is missing and -EINVAL if the date is not
-  plausible.
-- Add manufacture date as a feature descriptor to the per-battery power
-  supply extension only when supported.
-- Validate dates with rtc_valid_tm() instead of open-coded checks.
-- Reject years before 2016.
-- Massage the commit message.
----
- drivers/platform/x86/lenovo/ideapad-laptop.c | 64 ++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
-
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 297131de403a..bc10b56b1611 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -14,6 +14,7 @@
- #include <linux/bitfield.h>
- #include <linux/bitmap.h>
- #include <linux/bitops.h>
-+#include <linux/bits.h>
- #include <linux/bug.h>
- #include <linux/byteorder/generic.h>
- #include <linux/cleanup.h>
-@@ -42,6 +43,7 @@
- #include <linux/power_supply.h>
- #include <linux/printk.h>
- #include <linux/rfkill.h>
-+#include <linux/rtc.h>
- #include <linux/seq_file.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
-@@ -212,6 +214,12 @@ struct ideapad_gsbi_data {
- 
- /* Word indexes in the GSBI buffer */
- #define IDEAPAD_GSBI_TEMP_INDEX 7
-+#define IDEAPAD_GSBI_DATE_INDEX 8
-+
-+/* Manufacture date word in the GSBI buffer: day, month, year since 1980 */
-+#define IDEAPAD_GSBI_DATE_YEAR GENMASK(15, 9)
-+#define IDEAPAD_GSBI_DATE_MONTH GENMASK(8, 5)
-+#define IDEAPAD_GSBI_DATE_DAY GENMASK(4, 0)
- 
- struct ideapad_dytc_priv {
- 	enum platform_profile_option current_profile;
-@@ -493,6 +501,46 @@ static int eval_gsbi_word(acpi_handle handle, u8 index, unsigned int word_index,
- 	return 0;
- }
- 
-+static int ideapad_gsbi_get_date(struct ideapad_private *priv, u8 index,
-+				 int *year, int *month, int *day)
-+{
-+	struct rtc_time tm = {};
-+	int err, y, m, d;
-+	u16 word;
-+
-+	err = eval_gsbi_word(priv->adev->handle, index, IDEAPAD_GSBI_DATE_INDEX, &word);
-+	if (err)
-+		return err;
-+
-+	y = FIELD_GET(IDEAPAD_GSBI_DATE_YEAR, word) + 1980;
-+	m = FIELD_GET(IDEAPAD_GSBI_DATE_MONTH, word);
-+	d = FIELD_GET(IDEAPAD_GSBI_DATE_DAY, word);
-+
-+	/*
-+	 * No rechargeable battery still working could be that old, and at that
-+	 * time the GSBI method hasn't emerged.
-+	 */
-+	if (y < 2016)
-+		return -EINVAL;
-+
-+	tm.tm_year = y - 1900;
-+	tm.tm_mon = m - 1;
-+	tm.tm_mday = d;
-+
-+	err = rtc_valid_tm(&tm);
-+	if (err)
-+		return err;
-+
-+	if (year)
-+		*year = y;
-+	if (month)
-+		*month = m;
-+	if (day)
-+		*day = d;
-+
-+	return 0;
-+}
-+
- static int eval_vpcw(acpi_handle handle, unsigned long cmd, unsigned long data)
- {
- 	union acpi_object in_obj[] = {
-@@ -2628,6 +2676,12 @@ static int ideapad_psy_ext_get_prop(struct power_supply *psy, const struct power
- 		/* Deci-kelvin with a 273 offset to deci-degrees Celsius */
- 		val->intval = word - 2730;
- 		return 0;
-+	case POWER_SUPPLY_PROP_MANUFACTURE_YEAR:
-+		return ideapad_gsbi_get_date(priv, data->index, &val->intval, NULL, NULL);
-+	case POWER_SUPPLY_PROP_MANUFACTURE_MONTH:
-+		return ideapad_gsbi_get_date(priv, data->index, NULL, &val->intval, NULL);
-+	case POWER_SUPPLY_PROP_MANUFACTURE_DAY:
-+		return ideapad_gsbi_get_date(priv, data->index, NULL, NULL, &val->intval);
- 	default:
- 		return -EINVAL;
- 	}
-@@ -2650,6 +2704,7 @@ enum ideapad_battery_ext_feat {
- 	IDEAPAD_BAT_EXT_FEAT_CHARGE,
- 	IDEAPAD_BAT_EXT_FEAT_RAPID,
- 	IDEAPAD_BAT_EXT_FEAT_TEMP,
-+	IDEAPAD_BAT_EXT_FEAT_DATE,
- 
- 	NR_IDEAPAD_BAT_EXT_FEATURES,
- };
-@@ -2679,6 +2734,11 @@ static const struct ideapad_battery_ext_desc ideapad_battery_ext_descs[] = {
- 	[IDEAPAD_BAT_EXT_FEAT_TEMP] = {
- 		IDEAPAD_BAT_EXT_PROPS(POWER_SUPPLY_PROP_TEMP),
- 	},
-+	[IDEAPAD_BAT_EXT_FEAT_DATE] = {
-+		IDEAPAD_BAT_EXT_PROPS(POWER_SUPPLY_PROP_MANUFACTURE_YEAR,
-+				      POWER_SUPPLY_PROP_MANUFACTURE_MONTH,
-+				      POWER_SUPPLY_PROP_MANUFACTURE_DAY),
-+	},
- };
- 
- static int ideapad_battery_check(struct ideapad_private *priv)
-@@ -2768,6 +2828,10 @@ static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery
- 		if (index != U8_MAX &&
- 		    !eval_gsbi_word(priv->adev->handle, index, IDEAPAD_GSBI_TEMP_INDEX, &word))
- 			__set_bit(IDEAPAD_BAT_EXT_FEAT_TEMP, battery_features);
-+
-+		if (index != U8_MAX &&
-+		    !ideapad_gsbi_get_date(priv, index, NULL, NULL, NULL))
-+			__set_bit(IDEAPAD_BAT_EXT_FEAT_DATE, battery_features);
- 	}
- 
- 	/* None of our business. */
+If the issue is that core migration overrides certain values
+unexpectedly, we should fix that shouldn't we?
 
 -- 
-2.55.0
-
+Gregory Price (Meta) <gourry@gourry.net>
