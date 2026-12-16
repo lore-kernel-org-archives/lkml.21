@@ -1,59 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401379;
-	b=iN65wQMBuTcT0YQbZKtxSbHLTdsOziiLORRc++wGYvVT4CMigSAugPiG5IE9WyOhFGNx
-	 9uvKhwGdGTpKTvP4rU6VxmBcRpVg1cUGznp96To87EQpBwLKGmfkTXwMzu7E0Y9S2PKfe
-	 d6Z6T25zl5xvDgT3V1HgDmM/yx1Mjrcv6S2VKlaET20fMVkRgzZh+QUcoCzOL3SVT/f/6
-	 ihfTbEQRg2/2E/vWiAZeng6YOlQMJ097KlZK8w0vjVUe4B8la0zEoks7OgMe4Vj+8gh/N
-	 R1MVjOgNnPG+7wsInO12FEaD3BUNyoo7O9SMEcF04EbX8NpxNUorQweUd8GYn+MZV3Q==
+	t=1797401389;
+	b=qJHLoJ+9uJ1/qLvImkAMdRhAjQXYuzdS39JZoEhMy8npql7q0YmFcIfyZxRuurLgEHQw
+	 pvYlljCOkunwv781BC9MxsrYB8jayHI+5w1jrxG8BgJWKhD/WoIZiV5oAXzyEA2PdHtvI
+	 QEjOsyCn55XZXjZzCyH3qzMGxGZ+4+XOiW47Dt60Q1+779ATR/7QXTeOCDKR7n442BepC
+	 RzxKY+9+B6fla/FIB67OVZ7gg8gywXiMzTZYHpR32lXZIr5ftEidtgGAXBpTfId1fUXjd
+	 zs/42s9/OuZ2NoDk7FB4WvST88SAcViVHaVKhHaFhzwb61Piw/Gj2RrQhR4AZCv7Fgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401379;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=hhwO8+HHq9lNKS3W+WyL2ormOb2EAT4Lq2unoFXzDRA=;
-	b=LPQ2BtXyrbxcYoAdWcsK0G+Itsv3qCZnEGiqnlY0+5X7MAKnru7FguQ2ZXv6BD4q49oW
-	 kNsgcDZ+zfMN6EDXWU5zo1ixWaI+JD3HUF1uu5QQN+cTBrGkG5AsIddqoORUDrLJLa9ju
-	 l/0Lmb/N4PQbEAinD7DUQV08zvn0dMUzXLRLV8sl4SpC0nOKUXMNMwdVAnZSStBNLrWkJ
-	 bmgtw57rUcACIP8XTujSPv3o24Dc6jALBZp5GDCpy2iuSXaJveMrCYQWAggv4U0g72Npr
-	 uoB80+DuHINdpeHaoVf2XaRBoE9VWP8NtNo/bBPsW/dH9RZ1KvIc6/Zt0D4IilNaxhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401389;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ka4LHPBv1vDj2ONHGslO3QMfh1dSoPtLNMXyJ3VX/zM=;
+	b=WrZxhnscjEvulELT1cYoFfYQVAy4NQM/Tpnxuns67I9Vsp+rt+pp1Z2Rup6TJhO5Leui
+	 o9ySkjVs8EFSf+eXYGcTexB7FNP9Xf/cUwAAQ1jRINc4e2HmnltPkkLK0oOg1VXARRNUS
+	 Xz5qya8tkNieTnL+7g8gUR6dzDyu5tNNMOZqWu+7Ml60JTfm6y3VhCOgcCYsWhoTmXCON
+	 V3NWwy+43orf6nSUHxW2qBXQC7hnO/i+SOxKOVGg6ECzWxMxzl5dEM7dqFHrEuVTmjeXk
+	 D/6czuxLPHHHKq2NMaYgJcaINh4zfAey5XPFAgMYOhCrY3Xkap2nuMl0IpZEXR4OOpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KVowcOM1;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QH5ORgY2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66D5606A31D;
-	Wed, 16 Dec 2026 06:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C66D5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04CE606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KVowcOM1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=hh
-	wO8+HHq9lNKS3W+WyL2ormOb2EAT4Lq2unoFXzDRA=; b=KVowcOM1Etoxjvxau7
-	Wax/4fNdhCYghJpVMsSBY4xHW4ubXlHzo7r6BAbDQmHa6OOl2nzsdl0oNPWURLku
-	FAhYFn0jbD6VpcdsxRzZd2W8peB7RvmI3OBEB/FwGkHCR0Ww+O1ggpGX7AVHoN7e
-	w+UcYmf83WfFTsGWEFjAcJ0gQ=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3PzAPKyJrHUuhLQ--.6759S2;
-	Wed, 16 Dec 2026 14:09:20 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] wifi: rtlwifi: pci: free TRX ring resources in err_free_rings
-Date: Wed, 16 Dec 2026 14:09:21 +0800
-Message-ID: <20261216060921.405-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QH5ORgY2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0587B1F01568;
+	Wed, 16 Dec 2026 06:09:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797401389;
+	bh=Ka4LHPBv1vDj2ONHGslO3QMfh1dSoPtLNMXyJ3VX/zM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QH5ORgY2iOUU3Xq5QvdpjQe5YHkUiAvn/F0OH3aOYLxx5PsUtlFjKDYJaxoKFG5p9
+	 IMKjXgelR3QwiLBOjL5j/6ceX0ctbcQ7TRMNwPIulf/7+olkoIc4PN0CPRiYIGr4ph
+	 IfIghUXt6YN9qhnYp7k9jAPIh2LtEFAtBxaMYatbIwoi7hs54Fs8Ez87b8v2ZANmAk
+	 tUaiQf6kQLOVfft63dxpsmj+PQDD6bEDNjDgtSazvP+RYNq5rfZsmJKMiAieNkQONK
+	 0QeKHFg3pNkYLLD8mbOWuKOeVqoTyeFXVDByvbLD+FQ76vpcXBhrhvLGRgINtnyF2w
+	 WHny7md5A078g==
+Message-ID: <f76749a5-de58-463b-8f38-9072629ea59e@kernel.org>
+Date: Wed, 16 Dec 2026 07:09:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,205 +51,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] powerpc/85xx: corenet: add fsl,ifc to device ids
+To: Alexander Wilhelm <alexander.wilhelm@westermo.com>,
+ Scott Wood <oss@buserror.net>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Frank Li <Frank.Li@nxp.com>,
+ Li Yang <leoyang.li@nxp.com>
+Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ Pawel Dembicki <paweldembicki@gmail.com>
+References: <20261021-powerpc-corenet-fsl-ifc-v1-1-81c3984db460@westermo.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261021-powerpc-corenet-fsl-ifc-v1-1-81c3984db460@westermo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgD3PzAPKyJrHUuhLQ--.6759S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtw4UXFyDXry7ArW3tw4ktFb_yoWxZFyUpF
-	WYga1DKFy0yryUArWktF1fAF1YyF4rJa97W3y7Kw10kFWavFnYgF9Fkr42qFWUurWDWr4a
-	vw4I9anxXr45WFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jxZ2-UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC9BAyIGsiKxAIDAAA3A
 
-From: Yi Lu <amatri@whu.edu.cn>
 
-TRX ring initialization can leak coherent DMA buffers and RX SKBs when
-a descriptor ring fails the 0xFF alignment check or when RX ring setup
-fails midway, and err_free_rings returns positive 1 instead of a
-negative error code.
 
-Record TX ring allocations before the alignment checks and release
-partially initialized RX and TX rings via _rtl_pci_deinit_trx_ring() on
-error with NULL checks on descriptor rings.
+Le 21/10/2026 à 08:19, Alexander Wilhelm a écrit :
+> [Vous ne recevez pas souvent de courriers de alexander.wilhelm@westermo.com. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> Commit 0bf51cc9e9e5 ("powerpc: dts: mpc85xx: remove simple-bus compatible
+> from ifc node") removed "simple-bus" from the IFC nodes. Commit
+> 25957f7c3dac ("powerpc/85xx: Add fsl,ifc to common device ids") restored
+> the probing only for boards using mpc85xx_common_ids.
+> 
+> CoreNet platforms (T1023, T1040/T1042, T2081, ...) use their own
+> of_device_ids table in corenet_generic.c. The IFC node is a direct child of
+> the root there, so without a matching entry no platform device is created
+> for it and its NOR/NAND children are never probed. As a result /proc/mtd
+> stays empty.
+> 
+> Add "fsl,ifc" to the CoreNet device ids so that of_platform_bus_probe
+> populates the IFC node and its children again.
+> 
+> Fixes: 0bf51cc9e9e5 ("powerpc: dts: mpc85xx: remove simple-bus compatible from ifc node")
+> Assisted-by: claude-opus-5.5
+> Signed-off-by: Alexander Wilhelm <alexander.wilhelm@westermo.com>
 
-Fixes: 0c8173385e54 ("rtl8192ce: Add new driver")
-Fixes: 38506ecefab9 ("rtlwifi: rtl_pci: Start modification for new drivers")
-Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
----
-v2: https://lore.kernel.org/r/20261214074813.398-1-cod2643377464@163.com
-v1: https://lore.kernel.org/r/20261213074634.379-1-cod2643377464@163.com
-Changes in v3:
-- Shorten commit message to focus on why the fix is needed (Ping-Ke Shih).
-- Call _rtl_pci_deinit_trx_ring() in err_free_rings and minimize the
-  diff in _rtl_pci_free_rx_ring() and _rtl_pci_init_tx_ring() (Ping-Ke Shih).
+This patch is redundant with 
+https://patchwork.ozlabs.org/project/linuxppc-dev/patch/20260922210531.1103068-2-paweldembicki@gmail.com/
 
-Changes in v2:
-- Consolidate TX and RX ring error cleanup in err_free_rings (Ping-Ke Shih).
-- Propagate negative ret from err_free_rings instead of returning 1.
- drivers/net/wireless/realtek/rtlwifi/pci.c | 76 +++++++++++-----------
- 1 file changed, 38 insertions(+), 38 deletions(-)
+Keeping the oldest one in patchwork as this patch doesn't credit 
+original author.
 
-diff --git a/drivers/net/wireless/realtek/rtlwifi/pci.c b/drivers/net/wireless/realtek/rtlwifi/pci.c
-index d3b79d0..26d9313 100644
---- a/drivers/net/wireless/realtek/rtlwifi/pci.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/pci.c
-@@ -1164,12 +1164,17 @@ static int _rtl_pci_init_tx_ring(struct ieee80211_hw *hw,
- 	u32 nextdescaddress;
- 	int i;
- 
-+	rtlpci->tx_ring[prio].entries = entries;
-+
- 	/* alloc tx buffer desc for new trx flow*/
- 	if (rtlpriv->use_new_trx_flow) {
- 		buffer_desc =
- 		   dma_alloc_coherent(&rtlpci->pdev->dev,
- 				      sizeof(*buffer_desc) * entries,
- 				      &buffer_desc_dma, GFP_KERNEL);
-+		rtlpci->tx_ring[prio].buffer_desc = buffer_desc;
-+		if (buffer_desc)
-+			rtlpci->tx_ring[prio].buffer_desc_dma = buffer_desc_dma;
- 
- 		if (!buffer_desc || (unsigned long)buffer_desc & 0xFF) {
- 			pr_err("Cannot allocate TX ring (prio = %d)\n",
-@@ -1177,9 +1182,6 @@ static int _rtl_pci_init_tx_ring(struct ieee80211_hw *hw,
- 			return -ENOMEM;
- 		}
- 
--		rtlpci->tx_ring[prio].buffer_desc = buffer_desc;
--		rtlpci->tx_ring[prio].buffer_desc_dma = buffer_desc_dma;
--
- 		rtlpci->tx_ring[prio].cur_tx_rp = 0;
- 		rtlpci->tx_ring[prio].cur_tx_wp = 0;
- 	}
-@@ -1187,17 +1189,16 @@ static int _rtl_pci_init_tx_ring(struct ieee80211_hw *hw,
- 	/* alloc dma for this ring */
- 	desc = dma_alloc_coherent(&rtlpci->pdev->dev, sizeof(*desc) * entries,
- 				  &desc_dma, GFP_KERNEL);
-+	rtlpci->tx_ring[prio].desc = desc;
-+	if (desc)
-+		rtlpci->tx_ring[prio].dma = desc_dma;
- 
- 	if (!desc || (unsigned long)desc & 0xFF) {
- 		pr_err("Cannot allocate TX ring (prio = %d)\n", prio);
- 		return -ENOMEM;
- 	}
- 
--	rtlpci->tx_ring[prio].desc = desc;
--	rtlpci->tx_ring[prio].dma = desc_dma;
--
- 	rtlpci->tx_ring[prio].idx = 0;
--	rtlpci->tx_ring[prio].entries = entries;
- 	skb_queue_head_init(&rtlpci->tx_ring[prio].queue);
- 
- 	rtl_dbg(rtlpriv, COMP_INIT, DBG_LOUD, "queue:%d, ring_addr:%p\n",
-@@ -1304,11 +1305,13 @@ static void _rtl_pci_free_tx_ring(struct ieee80211_hw *hw,
- 	}
- 
- 	/* free dma of this ring */
--	dma_free_coherent(&rtlpci->pdev->dev,
--			  sizeof(*ring->desc) * ring->entries, ring->desc,
--			  ring->dma);
--	ring->desc = NULL;
--	if (rtlpriv->use_new_trx_flow) {
-+	if (ring->desc) {
-+		dma_free_coherent(&rtlpci->pdev->dev,
-+				  sizeof(*ring->desc) * ring->entries,
-+				  ring->desc, ring->dma);
-+		ring->desc = NULL;
-+	}
-+	if (rtlpriv->use_new_trx_flow && ring->buffer_desc) {
- 		dma_free_coherent(&rtlpci->pdev->dev,
- 				  sizeof(*ring->buffer_desc) * ring->entries,
- 				  ring->buffer_desc, ring->buffer_desc_dma);
-@@ -1331,17 +1334,20 @@ static void _rtl_pci_free_rx_ring(struct ieee80211_hw *hw, int rxring_idx)
- 		dma_unmap_single(&rtlpci->pdev->dev, *((dma_addr_t *)skb->cb),
- 				 rtlpci->rxbuffersize, DMA_FROM_DEVICE);
- 		kfree_skb(skb);
-+		rtlpci->rx_ring[rxring_idx].rx_buf[i] = NULL;
- 	}
- 
- 	/* free dma of this ring */
--	if (rtlpriv->use_new_trx_flow) {
-+	if (rtlpriv->use_new_trx_flow &&
-+	    rtlpci->rx_ring[rxring_idx].buffer_desc) {
- 		dma_free_coherent(&rtlpci->pdev->dev,
- 				  sizeof(*rtlpci->rx_ring[rxring_idx].buffer_desc) *
- 				  rtlpci->rxringcount,
- 				  rtlpci->rx_ring[rxring_idx].buffer_desc,
- 				  rtlpci->rx_ring[rxring_idx].dma);
- 		rtlpci->rx_ring[rxring_idx].buffer_desc = NULL;
--	} else {
-+	} else if (!rtlpriv->use_new_trx_flow &&
-+		   rtlpci->rx_ring[rxring_idx].desc) {
- 		dma_free_coherent(&rtlpci->pdev->dev,
- 				  sizeof(*rtlpci->rx_ring[rxring_idx].desc) *
- 				  rtlpci->rxringcount,
-@@ -1351,6 +1357,21 @@ static void _rtl_pci_free_rx_ring(struct ieee80211_hw *hw, int rxring_idx)
- 	}
- }
- 
-+static int _rtl_pci_deinit_trx_ring(struct ieee80211_hw *hw)
-+{
-+	u32 i, rxring_idx;
-+
-+	/*free rx rings */
-+	for (rxring_idx = 0; rxring_idx < RTL_PCI_MAX_RX_QUEUE; rxring_idx++)
-+		_rtl_pci_free_rx_ring(hw, rxring_idx);
-+
-+	/*free tx rings */
-+	for (i = 0; i < RTL_PCI_MAX_TX_QUEUE_COUNT; i++)
-+		_rtl_pci_free_tx_ring(hw, i);
-+
-+	return 0;
-+}
-+
- static int _rtl_pci_init_trx_ring(struct ieee80211_hw *hw)
- {
- 	struct rtl_pci *rtlpci = rtl_pcidev(rtl_pcipriv(hw));
-@@ -1363,7 +1384,7 @@ static int _rtl_pci_init_trx_ring(struct ieee80211_hw *hw)
- 	for (rxring_idx = 0; rxring_idx < RTL_PCI_MAX_RX_QUEUE; rxring_idx++) {
- 		ret = _rtl_pci_init_rx_ring(hw, rxring_idx);
- 		if (ret)
--			return ret;
-+			goto err_free_rings;
- 	}
- 
- 	for (i = 0; i < RTL_PCI_MAX_TX_QUEUE_COUNT; i++) {
-@@ -1375,30 +1396,9 @@ static int _rtl_pci_init_trx_ring(struct ieee80211_hw *hw)
- 	return 0;
- 
- err_free_rings:
--	for (rxring_idx = 0; rxring_idx < RTL_PCI_MAX_RX_QUEUE; rxring_idx++)
--		_rtl_pci_free_rx_ring(hw, rxring_idx);
--
--	for (i = 0; i < RTL_PCI_MAX_TX_QUEUE_COUNT; i++)
--		if (rtlpci->tx_ring[i].desc ||
--		    rtlpci->tx_ring[i].buffer_desc)
--			_rtl_pci_free_tx_ring(hw, i);
--
--	return 1;
--}
--
--static int _rtl_pci_deinit_trx_ring(struct ieee80211_hw *hw)
--{
--	u32 i, rxring_idx;
--
--	/*free rx rings */
--	for (rxring_idx = 0; rxring_idx < RTL_PCI_MAX_RX_QUEUE; rxring_idx++)
--		_rtl_pci_free_rx_ring(hw, rxring_idx);
--
--	/*free tx rings */
--	for (i = 0; i < RTL_PCI_MAX_TX_QUEUE_COUNT; i++)
--		_rtl_pci_free_tx_ring(hw, i);
-+	_rtl_pci_deinit_trx_ring(hw);
- 
--	return 0;
-+	return ret;
- }
- 
- int rtl_pci_reset_trx_ring(struct ieee80211_hw *hw)
--- 
-2.43.0
+> ---
+>   arch/powerpc/platforms/85xx/corenet_generic.c | 3 +++
+>   1 file changed, 3 insertions(+)
+> 
+> diff --git a/arch/powerpc/platforms/85xx/corenet_generic.c b/arch/powerpc/platforms/85xx/corenet_generic.c
+> index c44400e95f55..881fd25cad10 100644
+> --- a/arch/powerpc/platforms/85xx/corenet_generic.c
+> +++ b/arch/powerpc/platforms/85xx/corenet_generic.c
+> @@ -91,6 +91,9 @@ static const struct of_device_id of_device_ids[] = {
+>          {
+>                  .compatible     = "fsl,qe",
+>          },
+> +       {
+> +               .compatible     = "fsl,ifc",
+> +       },
+>          /* The following two are for the Freescale hypervisor */
+>          {
+>                  .name           = "hypervisor",
+> 
+> ---
+> base-commit: 2c455ddca7827ad8fa3a64fdbf5a60efb928b46a
+> change-id: 20261021-powerpc-corenet-fsl-ifc-215c32e2bee2
+> 
+> Best regards,
+> --
+> Alexander Wilhelm <alexander.wilhelm@westermo.com>
+> 
 
