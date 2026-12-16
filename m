@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797408790;
-	b=wIKwth6wEl+4p0HEVV/bmTtPuGBOaSVim9VxQOy20S3m6PfM2lky5UBjXKP8aTBXDasl
-	 jinV8spNB52Und2W0j95rBdKe5YHofAsXMOEtVHCBV6myAOWc6DSm7/5vCJ9hMqce+4W2
-	 9whfrpxyZ7wCAGgjFfxMXrS3nPnnHNq9fuN557pBSap7aSkIYvINutqfa9i6zxr1a37/V
-	 AzNMH/v+DEjxB/oC1K2M6SSLoUETYQGL7viYL3NJ/QC1VgF3jod+zrRiv4smd6u9HQEbc
-	 vwcobAbt36J84tWU5hVP5jsFSGTERvhaGgpCtXd3Rv1CfMA5T8RsHh4UpARUQ9EtJHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408790;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lcWOgTddDp7xil3d/JNKEDJK0wEUMmgtrDjNeCyxgok=;
-	b=mO9iRmlIu/irQw5Tl9Q4++5pGSsCLsZCNWJqjbXL1YwfOBQzBSg4jB40HoV16QSsxiMz
-	 EKeehuXLb3ZB7H6A91J2UcETXrrghhSklxfBjZitFaefcFsUjEQ3TlzWNV+2mrqqdkrUz
-	 oI07AeMjuL1UyQf7rGObgkqwKLhhxS9an4lHMqfYv5v/I6qWLCFxLswYf+15ES6kxz5PB
-	 KmL/lpK/5WwtzHYVqDxKHxNovVhltDqqzyaLrU7LILYbih5r+lmIHplW/TJV9FbRM5hAG
-	 +gL2MUu5yjgz+ODuNlsZJUeUI9Pfhao1XVgUuIzv2fv/U9T0919M+XbcfuaWgnQYG2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7RfWXls;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFB8606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:13:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7RfWXls
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797408790;
-	b=lTFZsU6huU0OJ876ZjZLqzQeUv9p8dC5t26y2CWHAEYMCvluFTuJZk3jaIj1teYmAj0F
-	 pxLX7DwEOg/UkaCf3bbNXRHfWJMHEV2p1baJu7mgiEJcVo+o7+NOwzqMu86GfGWkyZ3wh
-	 1nQQvCb9WUNzAdVb/IaUyBGDwTK/ugZRk/WeoWQN1eUO0YNy4yd+jy0/Tuq6PAmtIdh6g
-	 S6d5NhekZQheArCOUAJ0Ylkgc34F+GAB1YbxH1mDUbgDXRPE1xlit3NeNzyvpRQ+GYK4P
-	 i9VktcxARjef0nFlQzySW6sNwAbh4fOycTzWOvjTvKJXjRaUSEMPYz391e/EurzgKog==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797408790;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lcWOgTddDp7xil3d/JNKEDJK0wEUMmgtrDjNeCyxgok=;
-	b=iqA4jLIYxBVLqzY0NvrynrkV1OGaUWtqeKFdnEJiNR5rmhBDJJftJmxHbWPakrBSV6NY
-	 VNShBTYgpE3vDh4Xdb47pfdKTZhQQNyY47YfYzgNsf2btXLmfITwzlhECiFLOtkvJRHD0
-	 f5DzBcJpNGB58H6ZLYOHC755usMnEpm/lhTouuEXOqhJ3cs7IV1DJw6iFXUgfXtGM7W4a
-	 vQQ++WeqR4NF2uN9+H/WDyjNYuBg3p3huHCk/VIvVGY9xYz1fvrmwQkCToj5uVpXjBaF9
-	 aOZDsxnEoNqHrR3hyOev16YpF2A17Inp/0P/M5xl1/z1ZfW0a1vI6wrBi/PwXKLSuWA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797408832;
+	b=ntON7PnkiE5v3387PjKWHq6xQUKh+zBwoD0IArLfYy6EuOim1NMTJQYU/9Z+jbW4/gy2
+	 IsLDcYgSHknY30UoJE6b8XdrAxEB6WE2+jQQKrx9VudA0562xZnUEUNBa+Z+KDrRM3Zkk
+	 49gh++M/uuP9XwTh8Mdz6QOP+6wyU2NW97ofQIzfBZo5n4DZgvD1SrurOCrfzD3eGl4QG
+	 Jh0/nR63OD3nmzW+VCI6yIl3zg3jMYZmhMxY6JYOEjTHIXLyMQt1TOU7GuHeWrNYlyJRM
+	 PWSYZcwaBiHcQcJ9kI0tSNA46zXB9wGsLpOZycGVVBEYy2EVT6aBkQiuh8j1WSLGz3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408832;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7MmzZdEqSWKPPCYC9W/kXoOZhGq+wUeOnEHFpAwd678=;
+	b=enwJRaokPFNyo+nlqertZghh/n7TjsBRE58i/xPbeHkqMYeJylaQL80xibr5s5MUYPw6
+	 sO81L8kaOJ/de8TNcZ9jeL8EjIwtFxaU0a3xPAJyIj2BcCy340ye9gkI1OsZ7aPefM9o3
+	 cGwcrPcAuj2MJdGCRXcnCHYC6m1pZQcAj+iwL2YvbgfjEJQkaa6B+If43k4OSyyW2peGa
+	 nAtoR/FatQ52+e5d9fUOGJzn7Z2ABoYRAaYAuTYBvJbcocxgZ6L9vwn6iBDX5/GRg58bW
+	 wdBbNjYFNm7flCf8falsFNa4vfM0l5h4sP+Bo1A0cEnboYCLkv/2YFS1ac3hj83cGiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0I423pq6;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9855A1F00936;
-	Wed, 16 Dec 2026 08:13:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408790;
-	bh=lcWOgTddDp7xil3d/JNKEDJK0wEUMmgtrDjNeCyxgok=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=k7RfWXlsrM9ozfnIXOTBKLXftRKIGwBeCitrXkvS1AEmKa19wPvZueYQwmozuxUX7
-	 U8g7zz1AZDp7XoL63JphVwll9FRkgsXpIpw9d0SC8Ja/nrtxkKJqn5UOR9ahCII7BD
-	 E8aPiQPMG1zRTJ9U825H8LDk11HV74Pn5/tGnGDxhDbpePx1kK4OjrhqddeEWOlGrx
-	 HgOhEudJZxv9UMsmXaXUpR+h++wEYL3Iwq4NYfboOtw6pE1/4zEye0wmaHDq2k1oYK
-	 vmbQv3YjzQ38sqVQtChWVnQX1KpmKDUIUuMSn8uEiGv2Sc4l7/fF60iM86DdEJ6i6c
-	 aLsfwGAl8QY1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 28E0854558;
-	Wed, 16 Dec 2026 08:13:09 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 11:13:07 +0300
-Subject: [PATCH] drm/amd/display: Don't destroy a NULL delayed_hpd_wq in
- amdgpu_dm_fini()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35406606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35406606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0I423pq6
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so1522407e87.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:13:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797408830; x=1798013630; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7MmzZdEqSWKPPCYC9W/kXoOZhGq+wUeOnEHFpAwd678=;
+        b=0I423pq6SUJl6UYxx9W9YKzq51Nc2f3s472ak0tnheT3HLa/vulL/vsw4tDEgluV5R
+         qtCTKSq7EVk539uqU3/GH3WOUy3ScG0Xq0zePkGsk+b3VjZ6t8AlUwyd54F3VNO2U+kK
+         q1y97LrB33y1uswXvVpQXQSEgK5+ODV62bPAzscli3PsdjoH1+pw2Vu9TFxqE6WPl/YM
+         1OACGAvc0Gb+fxL5pfD+vK1QQsqDwhuPSQ8n+u1V6LJYx153vtBa5laa3ZuYJvh0LTU+
+         kOtoeJzFbpUfa48jtLs5mnpJK3Ppk86f7HM/tQUCVion6brHu1pEZ//JtRR0kIAAEUXR
+         1YXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797408830; x=1798013630;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7MmzZdEqSWKPPCYC9W/kXoOZhGq+wUeOnEHFpAwd678=;
+        b=eiE3q+rw91LWXFUX0u9W/yZp+IfAHZbsZ+uvjVJ24vBO0U++SFoHdR9A6RnLy5QDdg
+         ukuuEgq6NaVM+PKPkOGm69pdM/YjXOTxuVVCOsm9wWTgUGepK/iV2R+1pbGw5qOp6T48
+         WrOpLQ+ddNzZKEEuH9yofvRu9ZV6RxElggLeyQbOnxpylDSum31fGMvlXrjQhGY3DkrQ
+         cbs9AW5KyQpp1ipU6CE1QaoQqzu+Kg8z3RpECgkDEL7s5tUI+kthqiBFCnwQ1YNPtC0S
+         MXjzdF7okLIWesVPrTexF+ZnKvLQTXabRDjVl9RvyFrqNFxF8PKWQsdJpPSGTaUze1xV
+         xPrA==
+X-Forwarded-Encrypted: i=1; AL+hErE4pJNwQOc1U/ZaaxYt2XGTZBLQZs5asCtgPP6wMHj7B0f6g1IjVlmHlBkRT9I7QfnDAcAcILr/K1wX5Fg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3/x2zeDcZsd9XISb7lFn6w77JHZjpLqu0II0E4V51knpPlY2H
+	kkLe10S5g9LCX8BeFEzRGq6N3AC7zvFCYHs9GO8ZGpxByp5aB6XJ2K44
+X-Gm-Gg: AZFdTZcBFBEVOcxCcu2CY2um5Mmb0wjRKr+pOlOgI7X2/RrszAqphYjXNzEVMq5oAyk
+	0GrxHUenVdM2Hy/pu8wRxHI+IT16SKOFBy2GLZSeKVuyAqUIE3JczQ7JsWOmTlRyOER1XFAeHFF
+	43bqSsrOoUGVC7UJfRb0DqoyvPgFO3IdmGIpJeSsJ582zC6yvesE0IgAcpnHJccUBvz9p+4jA0f
+	vVy/5B+2LS8ixx9eUQb2Vt4Y7TfWc3co+cM4TKF4YyYhQUlE6tqM/tySKovpOvOnskwQW5/Sef1
+	g5/Gmw/gEiH9ZRnOGwG3XOavBQ83D48qMO/T7NIa7smirWhSuJIPFYb79+26X0fHg00+pFFdXRf
+	MCQwuE1veDuUm9K9y89D/+xqPxRswOa2tX4dD509jjn23ccro/DnMIdVvOS83qsQEFYfx//j1rh
+	0TPsH7I1F3kWWhlYMD6/7Z22G0ooBsis2JagkWrH51Cn+Aa/MHA8YNIlQsXiqFLCeazr0BJHKVC
+	vuAjoYXINIyiVmkxAlozzY+2i+jSa1t7Lgg5uOc/MF7hj9XlG2BaHyjsc3VpBhiUql+23oUrWLA
+	hFIQSW/InCxI8yTaCS9yrtLpNPoBfWjxDyK9ywlWYWvzBnlXENGtGE59UBK+va+0hsFZ662HfgR
+	jaKef+OqHnhR4CkZ+uTAcqloiZWRZ
+X-Received: by 2002:a05:6512:684:b0:5c3:b24a:1e34 with SMTP id 2adb3069b0e04-5c54bee48cemr511527e87.35.1797408830184;
+        Wed, 16 Dec 2026 00:13:50 -0800 (PST)
+Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2580sm1067638e87.25.2026.12.16.00.13.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 00:13:49 -0800 (PST)
+From: Jingbo Fan <fanjingbo1@gmail.com>
+To: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: Seongjae Jeong <jsjlee1020@gmail.com>,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	stable@kernel.org
+Subject: [PATCH] f2fs: wait for node writeback completion under FSYNC_MODE_STRICT
+Date: Wed, 16 Dec 2026 16:13:36 +0800
+Message-Id: <20261216081336.21537-1-fanjingbo1@gmail.com>
+X-Mailer: git-send-email 2.40.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,93 +98,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-dm-fini-hpd-wq-v1-1-f81714843530@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqAIBAF0KsMf91AGrTwKtHCcqxZZKVQQXj3o
- HeA96JIVilw9CLLpUX3BEemIcyrT4uwBjiCbW1vrOk5bBw1Ka9H4PtkMdF3k7dtJxEN4cgS9fn
- DYaz1A9rKR8xgAAAA
-X-Change-ID: 20261216-dm-fini-hpd-wq-e1fa3ba203ef
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797408788; l=2443;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=pDDGCLKvCt+HxUuqjum9X1SVEMu6/u/X+XDAchd2dNs=;
- b=9ZY3Sc/9+foqllaKLAO+MP/Zo4wcgCScAm4m3OfUSo9VOIAncifUkN19ndQSHzQCkhrEwtCFh
- e7bWubz+OjlD3CSLDUKRVpfdaZrqeUUic9o81z+TJfsQuJWIwSOUck1
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Eren Özen <erenozen@protonmail.com>
+Commit 278799151646 ("f2fs: fix to force keeping write barrier for strict
+fsync mode") and commit a9a497935abc ("f2fs: fix to use atomic write for
+strict fsync on the inode update path") overwrite the local `atomic`
+parameter to `true` inside f2fs_do_sync_file() so that
+f2fs_fsync_node_caches() submits the last dnode bio with
+REQ_PREFLUSH | REQ_FUA.
 
-On ASICs with DMUB outbox support, amdgpu_dm_init() allocates
-adev->dm.dmub_notify and creates adev->dm.delayed_hpd_wq late in init.
-If a step after dc_create() fails before the workqueue exists (e.g.
-dm_dmub_hw_init(), or creating the hpd_rx workqueue or delayed_hpd_wq
-itself), the error path calls amdgpu_dm_fini() with delayed_hpd_wq
-still NULL.
+However, mutating `atomic` for regular fsync()/fdatasync() calls also
+causes f2fs_do_sync_file() to skip two required steps later in the same
+function:
 
-amdgpu_dm_fini() guards the teardown with dc_enable_dmub_notifications(),
-the same capability check as in init, not a check that the workqueue
-exists, so it calls destroy_workqueue(NULL) and oopses.
+1. `if (!atomic)` skips f2fs_wait_on_node_caches_writeback(sbi, seq_id).
+   Because f2fs_fsync_node_caches() submits the node bio asynchronously,
+   fsync()/fdatasync() returns 0 to userspace before the
+   REQ_PREFLUSH | REQ_FUA node bio (or its emulated PREFLUSH -> WRITE ->
+   POSTFLUSH sequence on devices without native FUA such as virtio-blk)
+   completes on media. A sudden power loss right after fsync() returns 0
+   silently loses the acknowledged append, and any -EIO writeback error
+   surfaced upon bio completion via f2fs_cp_error() in
+   f2fs_wait_on_node_caches_writeback() is never reported.
 
-Check the pointer instead, as amdgpu_dm_fini() already does for
-vblank_control_workqueue and hdmi_frl_status_polling_wq. kfree()
-accepts NULL, so dmub_notify needs no check.
+2. At `flush_out:`, `if (!atomic && ...)` skips f2fs_issue_flush() even
+   when last_fsync_dnode() returned NULL (seq_id unchanged, e.g.
+   background writeback already flushed the dirty node page without
+   REQ_FUA, including on a `goto sync_nodes;` retry pass after
+   f2fs_need_inode_block_update()).
 
-Fixes: e27c41d5b068 ("drm/amd/display: Support for DMUB HPD interrupt handling")
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
+This can be reproduced on QEMU microvm with an asynchronous throttled
+virtio-blk device (`cache=none,aio=threads,throttling.iops-write=5`)
+mounted with `-o fsync_mode=strict`:
+- Before this patch (with a9a497935abc): fsync() after a 16 KiB append
+  returns 0 in ~200 ms (data writeback only, 0 ms wait for the node bio).
+  An immediate hard power-cut (SIGKILL) right after fsync() returns 0
+  leaves the file at 64 bytes instead of 16448 bytes after remount.
+- After this patch: fsync() blocks ~400 ms until the node bio completes,
+  and an immediate hard power-cut preserves all 16448 bytes while keeping
+  strict OPU write-barrier ordering intact.
+
+Keep `atomic` untouched for regular fsync()/fdatasync() and pass a
+separate `bool atomic_node = atomic` to f2fs_fsync_node_caches(), so
+f2fs_wait_on_node_caches_writeback() always executes. Track
+`fua_submitted = atomic_node && seq_id != prev_seq_id` per `sync_nodes:`
+pass so `flush_out:` elides f2fs_issue_flush() only when the final pass
+actually submitted a REQ_PREFLUSH | REQ_FUA node bio.
+
+Fixes: 278799151646 ("f2fs: fix to force keeping write barrier for strict fsync mode")
+Fixes: a9a497935abc ("f2fs: fix to use atomic write for strict fsync on the inode update path")
+Cc: stable@kernel.org
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
 ---
-Not runtime-tested: it needs a probe failure (e.g. with failslab), which
-I could not inject on my only machine. Build-tested with W=1; the
-amdgpu_dm KUnit suite still passes, but no test reaches amdgpu_dm_fini().
+Notes for maintainers / stable backports (not part of commit message):
 
-Timur, with "drm/amd/display: Always create delayed HPD work queue"
-(dropped for now) the old check would also leak the queue on ASICs
-without outbox support; the pointer check covers that too.
+- Base tree: jaegeuk/f2fs.git `dev` (0d74b4b56758, 2026-12-16).
+- Empirical testbed: QEMU latency & SIGKILL verification ran on Linux
+  6.12.122 with a9a497935abc and 4c9dc6e8b04f applied; the identical
+  control flow in f2fs_do_sync_file() was verified against
+  jaegeuk/f2fs.git `dev` (0d74b4b56758).
+- Stable 6.12.y note: backporting a9a497935abc together with this fix
+  also requires commit 4c9dc6e8b04f ("f2fs: wait for node writeback on
+  the first fsync after a checkpoint", changing `sbi->fsync_seg_id++` to
+  `++sbi->fsync_seg_id`) so the very first strict fsync after a
+  checkpoint receives a non-zero `seq_id` and is waited on.
 
-An AI coding assistant helped analyse the code, test and draft this
-patch.
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ fs/f2fs/file.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 83eb5a7a15c6..9de21cabac23 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -1031,9 +1031,9 @@ static void amdgpu_dm_fini(struct amdgpu_device *adev)
- 	if (adev->dm.dc) {
- 		dc_deinit_callbacks(adev->dm.dc);
- 		dc_dmub_srv_destroy(&adev->dm.dc->ctx->dmub_srv);
--		if (dc_enable_dmub_notifications(adev->dm.dc)) {
--			kfree(adev->dm.dmub_notify);
--			adev->dm.dmub_notify = NULL;
-+		kfree(adev->dm.dmub_notify);
-+		adev->dm.dmub_notify = NULL;
-+		if (adev->dm.delayed_hpd_wq) {
- 			destroy_workqueue(adev->dm.delayed_hpd_wq);
- 			adev->dm.delayed_hpd_wq = NULL;
- 		}
-
----
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-change-id: 20261216-dm-fini-hpd-wq-e1fa3ba203ef
-
-Best regards,
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 6993c30..e3901f3 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -408,7 +408,10 @@ static int f2fs_do_sync_file(struct file *file, loff_t start, loff_t end,
+ 	int ret = 0;
+ 	enum cp_reason_type cp_reason = 0;
+ 	unsigned int seq_id = 0;
++	unsigned int prev_seq_id;
+ 	bool has_append;
++	bool atomic_node = atomic;
++	bool fua_submitted = false;
+ 
+ 	if (unlikely(f2fs_readonly(inode->i_sb)))
+ 		return 0;
+@@ -442,7 +445,7 @@ static int f2fs_do_sync_file(struct file *file, loff_t start, loff_t end,
+ 	 */
+ 	if (!atomic && has_append &&
+ 	    F2FS_OPTION(sbi).fsync_mode == FSYNC_MODE_STRICT)
+-		atomic = true;
++		atomic_node = true;
+ 
+ 	/* if the inode is dirty, let's recover all the time */
+ 	if (!f2fs_skip_inode_update(inode, datasync)) {
+@@ -489,11 +492,13 @@ go_write:
+ 		goto out;
+ 	}
+ sync_nodes:
++	prev_seq_id = seq_id;
+ 	atomic_inc(&sbi->wb_sync_req[NODE]);
+-	ret = f2fs_fsync_node_caches(sbi, inode, atomic, &seq_id);
++	ret = f2fs_fsync_node_caches(sbi, inode, atomic_node, &seq_id);
+ 	atomic_dec(&sbi->wb_sync_req[NODE]);
+ 	if (ret)
+ 		goto out;
++	fua_submitted = atomic_node && seq_id != prev_seq_id;
+ 
+ 	/* if cp_error was enabled, we should avoid infinite loop */
+ 	if (unlikely(f2fs_cp_error(sbi))) {
+@@ -533,7 +538,8 @@ sync_nodes:
+ 	f2fs_remove_ino_entry(sbi, ino, APPEND_INO);
+ 	clear_inode_flag(inode, FI_APPEND_WRITE);
+ flush_out:
+-	if (!atomic && F2FS_OPTION(sbi).fsync_mode != FSYNC_MODE_NOBARRIER)
++	if (!atomic && !fua_submitted &&
++	    F2FS_OPTION(sbi).fsync_mode != FSYNC_MODE_NOBARRIER)
+ 		ret = f2fs_issue_flush(sbi, inode->i_ino);
+ 	if (!ret) {
+ 		f2fs_remove_ino_entry(sbi, ino, UPDATE_INO);
 -- 
-Eren Özen <erenozen@protonmail.com>
-
+2.40.0
 
