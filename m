@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408234;
-	b=tn5jyVcbMab1cVsjL1puZGztI/Eb1uIpTX2TEhtt3HLdwHzLX6gm9vrULyYExjx42j+f
-	 o1sZmPChB35fYW0cZ1hGAoY17UcyAZPfz8MNTwruG3ra3tNJ1PgLAYU1clOP9XD7ul6/i
-	 XrktHaesROlZJP/DL0f0e2oqV2JSRUYcabZJNifoW30d1ZiD+jl2YwFiL3h2B/PQxrhW9
-	 MnQEAPrKh1W2kW+aS0RSdgA6phxkt25xtrbC7fqzrry0usp4Qs8ej+4RLWAOUZE7jqckm
-	 z152pjvxZG+XuO0n9d/9fwKZfBu1ANbbhMGadXyrV8uIiF1A2dn2QLLDY6Ro+0LjCdg==
+	t=1797408236;
+	b=UttFKoP4f4QUseOk1PXDq6D2tjKb4yQc+yudcSe4KDYXLc0Ad00gMNXA7QUkf6CyEHqP
+	 f8GRKG8b4jpgoWXlsJ6pViobhYbGUgJfrT3c01v+6cYDGwkwUYaRWwxOSCGY75r7uJWGr
+	 ktM15fDtcWSHEFX01USfyz+7ezvz2vhKz52blRteZxgGUS2UZ8pKzjFKyJt5/eQB0SwAP
+	 q+GUyAYhMnZQXIurw9Lhct+fQJwXeIzsOo69H+mUFZXMTTPVFk/rNd3Jw75w/yOhmmbqg
+	 jvMyk4xwYOuIie2AoJZ0+RCkwEEuC7hVBOBBRDYRJAqvgjUvXocmIu7rTYdgUj9ZKow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408236;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=mEdyDfpSnjiNi75pwVvixguKB8znmyWxwcul3WuSZHo=;
-	b=DanZc8re34i3jjoUupdpxri6mgCghi1JIRT488YCcHaSdRspgakuiWobH5AtT8/nnJyi
-	 oKSLRHeMHYWak6XQjKhmXlL/w5QJ9mGkjYwVJHTtiig36QfWZIffGAxxnfVYKSNxfvPNE
-	 WeYTP0WzM4L9wpj3TqSCIoiahWKDaCMpxPxPhYJMygM67NEg2bEeF8OQZEsBJK9Ecpp3Q
-	 2oRgBN1iz+J760+3yuJNoqP3cKfK8aUcPBPGr/3AyRYqGe8sCYlIn6hl1dyD9NVWzUEJX
-	 qYeCLpgvT091FFt1n+Izw2JZ9F+FvGdOhcr9Ij19qlHO1V3ptOPJFNUqCOWDUwA/yTg==
+	bh=ycRWiFXg0BAS0C/SpXRO690kem4jEEjOXNfAbVzVOlM=;
+	b=nkjuk+lCf3R87S4Wh8G7NaOyT44zgzcyO+SmwJwS1cZI4+B6XugCIW8pUzGiXx0H5/5x
+	 qIUR3z/m4vcxJtkWoy4l1c3g95zg4lB5J3KGXXZKTjlVNNZPwf2mX1F9OEmABMg2e6y8R
+	 0gc0/ERIOgpt3BeqEJpP6HjyfD2QZL1Co7Dp8szUCu9l1sMiROyFoAl6kyXnn9w5mtgVP
+	 ncVvBdPv2zmBttfdx2OzNlhJQ/UbDXLIAqCEO8BDjky/4h5Hx996wYhn7rAp4NN/NUfeL
+	 AlxhG3uShm+Sh7Sg1b/mkz1xoNpKf2/PzymQoD6Sx36v/UXIPYSfsIYv6ao4wxGUi4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lCg+iCE3;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KvvgqZ5j;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aMgSZjNa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OkS92YS2;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3EF606A6B7
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A3EF606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168BC606A680
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168BC606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lCg+iCE3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KvvgqZ5j
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7baB92148113
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:53 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aMgSZjNa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OkS92YS2
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7t3Kg2956258
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:55 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=mEdyDfpSnji
-	Ni75pwVvixguKB8znmyWxwcul3WuSZHo=; b=lCg+iCE3mlqHTJxxtXnIUGOhrvr
-	ouJloCPzP3OAF+9YqvWNJLXGerpsVlUwfW8btcskI9QBLLRgu/eVOGT33Nxo95dK
-	O9t3INDW2K0Uo+MYVPpJ0uIUvaABh9VBKIQfGM7sO5J1DdkGd+pd8ymp5L/JTbaQ
-	kyqJ4SdBHZK4MRzxRP8ncSTk89+IJrXNPt1jNHztD8WwbAu55C9urzVEiVIcRd80
-	0K3miDoWa2Usb2XZQs1S+DlqLwb88lVpnp9641bQAAnAcr39ks/tIH4GcVuwSqD0
-	3QIAPYNqaPtPhj9kPado9Ra19XCxWlxhxp2fk8cVR77OEKxvKC1/0s/K5Qw==
-Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7sp22-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=ycRWiFXg0BA
+	S0C/SpXRO690kem4jEEjOXNfAbVzVOlM=; b=aMgSZjNabv9g1pqIe8E6ZIhjnTs
+	26nhE9WfK97RPV+Kn66nchhi305v9sOUQxGyXimx5BiWNZ5Q2Wch2wQM8E1B/h2u
+	BgLLN2f3MRxuNl6EvSnr2Dq5Wz9wx0z/vPllhJnktzyr9bPCLzR8lDJODGjcbYFQ
+	8ZFY7812m00hIEeL7XVb+YacVbFlNbPOP8AcSnXZQsN6/4H2cMRe3DQ+BencctL6
+	QSe30wiOtbWDosbOEQR/osLtKOlLrKGQt46rs/WTOECrxdazsc0bvOwbUmoFb5Oo
+	doYz8cmv5I+V5dx1XbsTHur50HvpNuIlyKXlr+1KzRhISuKT41rpKQ1+Kiw==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs1bsy-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:53 +0000 (GMT)
-Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-98a829c43f3so352193241.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:03:53 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:55 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7dbb4655b2eso310228137.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:03:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797408233; x=1798013033; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797408234; x=1798013034; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mEdyDfpSnjiNi75pwVvixguKB8znmyWxwcul3WuSZHo=;
-        b=KvvgqZ5jfY9Uz/+qlNoxTVzK7mHRv3KDqPSB/x8ehn/0US3EpWdKzHibgTZlhXPPrt
-         UhgJiCu8c1R4MgsnhQnH4FgDlFfwN1x9wcRQ7hFaNICTNTHtFVA81ZDSa1ZBI5xBaS7J
-         VoHJBEKifQfttG6ruGWD8uebnxRQO4m3wRhnCm9fOZaUVAJIUR/bA+8mNjZNNPJJJYGW
-         FSEvWegXnTvsJudJxwNmrSUtwKPJMygOiVbvxoy/9jGCo2YNRMoldprsZq0Sl+ru9rJH
-         IbC66MuTDzIrjoGxMoVJ9yVdzUIHqTm0zErpr3s5H2hESy8ip4oEoy3z1W7SPkW1s3E2
-         llaQ==
+        bh=ycRWiFXg0BAS0C/SpXRO690kem4jEEjOXNfAbVzVOlM=;
+        b=OkS92YS2XrHnK5tyMSL9KlhYHcBWt2JgcXWxEK5L9ObJnUxn3Ls2oXyN5IZcqmp9SK
+         sWSsxJjsyzuKjT3tuIt3kmfsMCQVr9X0ZaUwHOJq5L4ixMh/xDq4zxtY/4bJbaGtxPPb
+         ADLsf18QPdCT4XjtU+EMOFPbI6jGwc2GQtILL99m+tvgD9/ptYh+NOhCSbiNu8ZImbbD
+         9r5sg3EJO9d8bBlmqwW5IHvw25uXSC3kiT5LoHOe5P6fdnDQqu6bjmS9BiD/Ibzc52/R
+         G47L1bJTV4+yFIIywV+uSfn0DGq0XvctnWw6mLq3tNw/Hxf849/r1uX6hDZfFnyOWtPK
+         CuOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408233; x=1798013033;
+        d=1e100.net; s=20260707; t=1797408234; x=1798013034;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mEdyDfpSnjiNi75pwVvixguKB8znmyWxwcul3WuSZHo=;
-        b=CwEnoFuSXSPR17FP7tPM+hPweRI7ZQpVZenhQSggJigZ/KX/w37OmqTPXjOCKYMKq0
-         pDguA247BzS823E66oldEQCzgcGMxZFEIostHh/YbUwViAdoLBtTaakEOyD8ch2xbl7p
-         AnNAR7xNZgh2DA3K/4L0nXqAoS/Tqqxvc1YN7to82kpNiwNpjPv93vp2+RyWM8tcvSzm
-         531Qli80rDyGSX/45m3E+nRmqu2VMAdj+IFm5lVVTSJl5e0pDvXGIu22nddhKEQISTyL
-         xmkJVcYHJnXvaQj4y2Ws1OahuIKk6rRJO4m8XApG09+WDz21wdLUftNUv1kQ0+JKhkce
-         ADcg==
-X-Forwarded-Encrypted: i=1; AL+hErHuJP9EhFE5e9N0G0mquOuYEQjdAK9dYyVwfk9t+1H1GGhIQe8RVxxtbe8SyBkY7b8eCJIPrZK5jxRan9U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuwO97yVoULHG+rNREGoVoaac71zKw0NUZy68LwwEXIrG/mXrm
-	zaAbhpERyChjPONV4A1+DLBALKTKRaR/J/KFAmBOVYcFtx5+WNZaz6DgvziON7pJkUOoauhIDTx
-	dBp8SbVKA4vhQdMRDjGI95G3kYvpX0hHKgzcB3YZcaXkil38vMHOqtwpQINEGgsbSqec=
-X-Gm-Gg: AZFdTZf36yT39RrjFoJQ367yWv8q4Tu70ohBWNeYd4TKNaaImq3AZ9NVRvOKYiLbdbd
-	BIHwBXSfY0RQt/t9h8sfYdTK/dKJbO1cJ+uiaD+VDbTJLmZcUK5GkF/tymEh7QtC1DKNgc8RKXR
-	yhFLWt0OAsApnto9XQ9luvqDlnKwhXxmRHjjxHNUJwfeA5PtceWbWlOxMlaqzzVesQJR27QnpJX
-	Fj9lP/w31kDMjcu1yLMhGKj12KIHrq2gjE9vChc/mBU1qbLRVd9qWV+4X5BdeFm+wikww1Jn0Ps
-	yowv/1VRZJ/zI/AC4Gfwd6eC3voYFY1XXsbrPJEUkCOoP0bAcow8Hp2ig+Dwmv+PtUhih7ybfqU
-	Ak/NHer3zUfZ4DWiVzQzRibcA/8N7cRYokmOly/fGfguK6bIBxN9yem90H3UqperXzMdjgC+0vt
-	s=
-X-Received: by 2002:a05:6102:dd0:b0:7db:341e:8da8 with SMTP id ada2fe7eead31-7dbd25a25f5mr440437137.21.1797408232681;
-        Wed, 16 Dec 2026 00:03:52 -0800 (PST)
-X-Received: by 2002:a05:6102:dd0:b0:7db:341e:8da8 with SMTP id ada2fe7eead31-7dbd25a25f5mr440426137.21.1797408232104;
-        Wed, 16 Dec 2026 00:03:52 -0800 (PST)
+        bh=ycRWiFXg0BAS0C/SpXRO690kem4jEEjOXNfAbVzVOlM=;
+        b=lu+MF0PqmClybqr0A3ulYB2BWlHuRlGZLDByw6A3wXvImsJd2tJqwz+DO6WiDBzAgo
+         ZQhkwKcm3sOHWQqwvKbGFsbPMd3ReVo68bxfYaUMvwFj/GYS1XJfthq+cziQEI2XRMhd
+         a7CxaTBvo6Loh9qG8AkqyCixR1MW+mCEcLEZIVZZdBEo7fa1qHY/gtijbBsNNV1OJcNy
+         CJYOFQaM54pmImQVy5IpexrLQZXLK+HY9zMVWSqnQhHSsmCKDjs0s8LxNpBv/7DgCg6X
+         0CZdnfdGgAJIyhfby1F4bcc1OSjs1JgoDOr7PdAs97nLZxshMFbqUeOIrlW6iUcuARTK
+         w07Q==
+X-Forwarded-Encrypted: i=1; AL+hErFAZzkio5OdGGXli2u+7/9FRY6972Wiq6tdNEnJyCVwkQSgBf/wzKSUWlSLM62QPqB2jdXi6sZO+uOwiCk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcAuRwbDCmZs6OaUA8rdrTF0mSkR0QNA9d66+8VqeVuj6AunE6
+	zYgAff+X2goQHTKgipkLkDU/i+4ewezMZe5Fbt6cJ2nMfY3ja8sPPKi6qgzUFpxz/TCbAja2AXw
+	v3y+YrtxAAcQBNxv4s8R/NeZ2AvCiLQnkHyZjMtg8yhuLO6xBdftHanZqRPSx/IXF/gI=
+X-Gm-Gg: AZFdTZcVgNwZV62I3xsi21DuxaBsNhbcZIqsUaA0cYio6DX30mgHlPqRq3yFzxs0iD6
+	dGByi+7J/PHMgo1m5y63yloiumW4039dWHOWv9+paBRTIyLmFLL+yjSWL7s5MqDmVqj9SEgwl4o
+	yIbUzcfGMgVWS7SUN3A9fzJYesQh115ZE5iH67UWPeTQBPt8bLZovu9TteFuA2IENL21TgwFZxb
+	/7oGMRjGrJ6rtsPI1fammD4HqorUaMe4T34Rov0I4RntF4H2ATQauUZ/FomPOKAIuBR/aLgieOR
+	d0vxasgupEBpewfW91BVxnW3CHWp13d3xYh6DPyeclQdA4K9Tw4l8xvdz8kCeCIAdaybev6q8v5
+	cufaMI77a6BQpYnHFaCTficWQinFnX0TdBNS1lMsHRqzBhAwBLAm5diq+IHcRsBSeFdPZkPkFs5
+	U=
+X-Received: by 2002:a05:6102:2923:b0:7db:2f58:6641 with SMTP id ada2fe7eead31-7dbd258d247mr399362137.33.1797408234230;
+        Wed, 16 Dec 2026 00:03:54 -0800 (PST)
+X-Received: by 2002:a05:6102:2923:b0:7db:2f58:6641 with SMTP id ada2fe7eead31-7dbd258d247mr399347137.33.1797408233741;
+        Wed, 16 Dec 2026 00:03:53 -0800 (PST)
 Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.03.50
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.03.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:03:51 -0800 (PST)
+        Wed, 16 Dec 2026 00:03:53 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
@@ -117,10 +117,11 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
         linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
         linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
         Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH v6 06/25] ASoC: dt-bindings: qcom,wsa883x: allow one sound DAI cell
-Date: Wed, 16 Dec 2026 08:03:04 +0000
-Message-ID: <20261216080323.19893-7-srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v6 07/25] ASoC: codecs: wsa884x: add VI sense capture DAI
+Date: Wed, 16 Dec 2026 08:03:05 +0000
+Message-ID: <20261216080323.19893-8-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
@@ -134,58 +135,256 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfXzrib2p3yyA8u
- UqyLSzjIeI6zDmfO+bU/Lxyu8Ip6qThyOWE7IbI7KW1WGH6TmuaR1Ql/V+8Z+IgPCH72r+gGSk8
- 13Dw+vsR+F/pNCH8pwMs/OUNuepFiY5aHsrndadsPWw9N6LiN+qzZSCjUgcX4nslCzhD3PJhEDx
- rJk1uBSMYKG0psCpDlw5GNydCxYGYnPC73wgU+hMXG5kt7QTI8gwV8DM/DLO6E1Yv+FaQV6tPBF
- j1OVYuCxk3/jzXNyQyhHdGbmMInezdA+jQhnP/q9LK6Qh/7lq8BlMsNz7Ua09Vr/Z6yx3OJLpue
- XvMEbqQaXmQ+mjftXMrSxfvyA7V5ycq8E3pGhSuGVfy3Njg3HrQlc7cYZoreaxvmPdetK+0pv4r
- IlpuJkUmRVvyGweg9hHO78cqcbiObKSxZlXZGIvo6bmnHLvz8NMoUxodn+HPEkjTXIpBkuhdeyU
- DRWRxG0UHDqA/4UjK4w==
-X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b2245e9 cx=c_pps
- a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b2245eb cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=OvKpkuo21zVkkKGiR0gA:9 a=1WsBpfsz9X-RYQiigVTh:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX+n6mIGDMk0eY
- +GudRSQWdis0pQeAntF/MFyZpMfFeQ1GLHNSGftLAiLHPqUquxYpqlbYxaYvgnBZ6COrPRijciH
- W2AvJCmJtJJ0yFUd8YHrLLL2dON2xIU=
-X-Proofpoint-ORIG-GUID: pJEiPdTSPbHV71JTvkeDI2_BGxFIKcQp
-X-Proofpoint-GUID: pJEiPdTSPbHV71JTvkeDI2_BGxFIKcQp
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=mD6ITISG3cOiDhduhQgA:9 a=-aSRE8QhW-JAV6biHavz:22
+X-Proofpoint-ORIG-GUID: bNTaRnnbNxy9IcZhWItv-XHk_4ciKVUT
+X-Proofpoint-GUID: bNTaRnnbNxy9IcZhWItv-XHk_4ciKVUT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX3nEMsCWofBZB
+ fptjdySlK8RFbJVGInLauAR2cJBlr/m4m+aEThE22EWWE0g2tqUsOEz2O/wkY7zUcuoFDfwXav/
+ exXBgOVj5/4cW2IMiQqKijm6uQVaXOQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX4Gh9pJZ4FaSs
+ dsM5DFEZw5ufNjqw2D+1ZJ+BuOg8DhbmKM6XZcjpq4PEuQMwBpSCJSpu84Vhlm6enyvh3wx9Rp6
+ srhpGPV/8Fw6/JR1pk9zDxnref4VtlDHKTp3pIEBQi3VVqyYowEQi2Aid+xjCcMmgjma5KHmNYK
+ Kcf6z3PeiMdkP2jeAQe4w9m/biP1VnCXXkWdpN9IH+USjYc3PJzcq11ilkmjKLDKefQ0i+ILXSH
+ yjIaOMQ4WqbrRqAdiqtXMMYfQs9SgujEqZkFZrQbbPLl4xMX9LLswcqPlAa9iCc2UjTI80YtyAe
+ C8NEkfXJUZBqIWjQqGAoQbqFW+YyI5LDmzOwI1T4n10Y21xR91CmjaqfIttuUdm1LKyGHTOyFAk
+ 17wVGP63ri306BWn7XwJh4D+nNyPq7OQTw7aniks6KOZxuiq8XdrUGxIyK9Vy34CAZTUn6Pc74f
+ 05hmCDcye9l/Lhy41Dg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160031
 
-Mirror the wsa8840 binding: boards that wire up the VI sense capture
-DAI must address playback and capture separately, so permit
-#sound-dai-cells = 1.
+From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
+The VI sense port carries the voltage and current sense data that DSP
+speaker protection needs, but it is described as a sink port next to
+the playback ports and has no DAI, so nothing can capture from it.
+
+Make it a source port with its own capture DAI, ops and stream runtime,
+and leave it out of the playback port list. sdw_get_slave_dpn_prop()
+searches the sink port properties by count, so pack that array densely
+now that VI sense is no longer in it.
+
+Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/sound/qcom,wsa883x.yaml | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ sound/soc/codecs/wsa884x.c | 95 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 80 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,wsa883x.yaml b/Documentation/devicetree/bindings/sound/qcom,wsa883x.yaml
-index 098f1df62c8c..c60b3fc3c023 100644
---- a/Documentation/devicetree/bindings/sound/qcom,wsa883x.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,wsa883x.yaml
-@@ -48,7 +48,10 @@ properties:
-     const: 0
+diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+index f58ce92c46d4..0409e7c5357f 100644
+--- a/sound/soc/codecs/wsa884x.c
++++ b/sound/soc/codecs/wsa884x.c
+@@ -732,8 +732,11 @@ struct wsa884x_priv {
+ 	struct regulator_bulk_data supplies[WSA884X_SUPPLIES_NUM];
+ 	struct sdw_slave *slave;
+ 	struct sdw_stream_config sconfig;
++	struct sdw_stream_config vi_sconfig;
+ 	struct sdw_stream_runtime *sruntime;
++	struct sdw_stream_runtime *vi_sruntime;
+ 	struct sdw_port_config port_config[WSA884X_MAX_SWR_PORTS];
++	struct sdw_port_config vi_port_config;
+ 	struct gpio_desc *sd_n;
+ 	struct reset_control *sd_reset;
+ 	bool port_prepared[WSA884X_MAX_SWR_PORTS];
+@@ -822,8 +825,8 @@ enum wsa884x_mode {
+ static const struct soc_enum wsa884x_dev_mode_enum =
+ 	SOC_ENUM_SINGLE_EXT(ARRAY_SIZE(wsa884x_dev_mode_text), wsa884x_dev_mode_text);
  
-   '#sound-dai-cells':
--    const: 0
-+    enum: [0, 1]
-+    description:
-+      Must be 1 on boards which use the VI sense capture DAI, so that the
-+      playback and capture DAIs can be addressed separately.
+-static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+-	[WSA884X_PORT_DAC] = {
++static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS - 1] = {
++	{
+ 		.num = WSA884X_PORT_DAC + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+@@ -831,7 +834,7 @@ static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+ 	},
+-	[WSA884X_PORT_COMP] = {
++	{
+ 		.num = WSA884X_PORT_COMP + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+@@ -839,7 +842,7 @@ static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+ 	},
+-	[WSA884X_PORT_BOOST] = {
++	{
+ 		.num = WSA884X_PORT_BOOST + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+@@ -847,7 +850,7 @@ static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+ 	},
+-	[WSA884X_PORT_PBR] = {
++	{
+ 		.num = WSA884X_PORT_PBR + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+@@ -855,22 +858,25 @@ static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+ 	},
+-	[WSA884X_PORT_VISENSE] = {
+-		.num = WSA884X_PORT_VISENSE + 1,
++	{
++		.num = WSA884X_PORT_CPS + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+-		.max_ch = 2,
++		.max_ch = 1,
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+-	},
+-	[WSA884X_PORT_CPS] = {
+-		.num = WSA884X_PORT_CPS + 1,
++	}
++};
++
++static struct sdw_dpn_prop wsa884x_src_dpn_prop[] = {
++	{
++		.num = WSA884X_PORT_VISENSE + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+-		.max_ch = 1,
++		.max_ch = 2,
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+-	}
++	},
+ };
  
- required:
-   - compatible
+ static const struct sdw_port_config wsa884x_pconfig[WSA884X_MAX_SWR_PORTS] = {
+@@ -892,6 +898,7 @@ static const struct sdw_port_config wsa884x_pconfig[WSA884X_MAX_SWR_PORTS] = {
+ 	},
+ 	[WSA884X_PORT_VISENSE] = {
+ 		.num = WSA884X_PORT_VISENSE + 1,
++		/* V and I sense pair */
+ 		.ch_mask = 0x3,
+ 	},
+ 	[WSA884X_PORT_CPS] = {
+@@ -1767,6 +1774,27 @@ static const struct snd_soc_component_driver wsa884x_component_drv = {
+ 	.num_dapm_routes = ARRAY_SIZE(wsa884x_audio_map),
+ };
+ 
++static int wsa884x_vi_hw_params(struct snd_pcm_substream *substream,
++				struct snd_pcm_hw_params *params,
++				struct snd_soc_dai *dai)
++{
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dai->dev);
++
++	if (!wsa884x->port_enable[WSA884X_PORT_VISENSE])
++		return 0;
++
++	wsa884x->vi_port_config = wsa884x_pconfig[WSA884X_PORT_VISENSE];
++	wsa884x->vi_sconfig.frame_rate = params_rate(params);
++	wsa884x->vi_sconfig.ch_count = 2;
++	wsa884x->vi_sconfig.bps = 1;
++	wsa884x->vi_sconfig.type = SDW_STREAM_PDM;
++	wsa884x->vi_sconfig.direction = SDW_DATA_DIR_TX;
++
++	return sdw_stream_add_slave(wsa884x->slave, &wsa884x->vi_sconfig,
++				    &wsa884x->vi_port_config, 1,
++				    wsa884x->vi_sruntime);
++}
++
+ static int wsa884x_hw_params(struct snd_pcm_substream *substream,
+ 			     struct snd_pcm_hw_params *params,
+ 			     struct snd_soc_dai *dai)
+@@ -1776,6 +1804,9 @@ static int wsa884x_hw_params(struct snd_pcm_substream *substream,
+ 
+ 	wsa884x->active_ports = 0;
+ 	for (i = 0; i < WSA884X_MAX_SWR_PORTS; i++) {
++		/* VISENSE is driven by the separate VI capture DAI */
++		if (i == WSA884X_PORT_VISENSE)
++			continue;
+ 		if (!wsa884x->port_enable[i])
+ 			continue;
+ 
+@@ -1800,6 +1831,16 @@ static int wsa884x_hw_free(struct snd_pcm_substream *substream,
+ 	return 0;
+ }
+ 
++static int wsa884x_vi_hw_free(struct snd_pcm_substream *substream,
++			      struct snd_soc_dai *dai)
++{
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dai->dev);
++
++	sdw_stream_remove_slave(wsa884x->slave, wsa884x->vi_sruntime);
++
++	return 0;
++}
++
+ static int wsa884x_mute_stream(struct snd_soc_dai *dai, int mute, int stream)
+ {
+ 	struct snd_soc_component *component = dai->component;
+@@ -1829,11 +1870,20 @@ static int wsa884x_set_stream(struct snd_soc_dai *dai,
+ {
+ 	struct wsa884x_priv *wsa884x = dev_get_drvdata(dai->dev);
+ 
+-	wsa884x->sruntime = stream;
++	if (direction == SNDRV_PCM_STREAM_CAPTURE)
++		wsa884x->vi_sruntime = stream;
++	else
++		wsa884x->sruntime = stream;
+ 
+ 	return 0;
+ }
+ 
++static const struct snd_soc_dai_ops wsa884x_vi_dai_ops = {
++	.hw_params = wsa884x_vi_hw_params,
++	.hw_free = wsa884x_vi_hw_free,
++	.set_stream = wsa884x_set_stream,
++};
++
+ static const struct snd_soc_dai_ops wsa884x_dai_ops = {
+ 	.hw_params = wsa884x_hw_params,
+ 	.hw_free = wsa884x_hw_free,
+@@ -1856,6 +1906,19 @@ static struct snd_soc_dai_driver wsa884x_dais[] = {
+ 		},
+ 		.ops = &wsa884x_dai_ops,
+ 	},
++	{
++		.name = "VI",
++		.capture = {
++			.stream_name = "VI Capture",
++			.rates = WSA884X_RATES | WSA884X_FRAC_RATES,
++			.formats = WSA884X_FORMATS,
++			.rate_min = 8000,
++			.rate_max = 384000,
++			.channels_min = 2,
++			.channels_max = 2,
++		},
++		.ops = &wsa884x_vi_dai_ops,
++	},
+ };
+ 
+ static int wsa884x_get_temp(struct wsa884x_priv *wsa884x, long *temp)
+@@ -2091,9 +2154,11 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+ 					WSA884X_MAX_SWR_PORTS))
+ 		dev_dbg(dev, "Static Port mapping not specified\n");
+ 
+-	pdev->prop.sink_ports = GENMASK(WSA884X_MAX_SWR_PORTS - 1, 0);
++	pdev->prop.sink_ports = GENMASK(WSA884X_MAX_SWR_PORTS - 1, 0) & ~BIT(WSA884X_PORT_VISENSE);
++	pdev->prop.source_ports = BIT(WSA884X_PORT_VISENSE);
+ 	pdev->prop.simple_clk_stop_capable = true;
+ 	pdev->prop.sink_dpn_prop = wsa884x_sink_dpn_prop;
++	pdev->prop.src_dpn_prop = wsa884x_src_dpn_prop;
+ 	pdev->prop.scp_int1_mask = SDW_SCP_INT1_BUS_CLASH | SDW_SCP_INT1_PARITY;
+ 
+ 	wsa884x_reset_deassert(wsa884x);
 -- 
 2.53.0
 
