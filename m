@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797464995;
-	b=HeT+ytxrzpy5qIRglabbrqFyqmhL+HgOn8ULd+AsXoMg2s1mSJg1efUNyPr30B5KtBqp
-	 Kzr4h2bzbMYK1lGoU7vqksFvO1dwzL30ZdNIA9eLNvN4zhkpRGvyEHsCeYkWvcXCT3vYr
-	 56emUOOrPn84Bk6KfH301xWS6rMpizHvXSrF7qpAh3tjXQQZHgeB+kLlJOIO3Z6gGCRNc
-	 lpWzXwl+cwVm9/rkR2A1A0JDznoeCPirfrcxopTl5UjVRJKN5itZtAPfAQR/z5vncJMYF
-	 C8SvGL5a4i/ZN+9s+ki07a0augWEds2j74MdqMXbXxhJx6K9JHPlBZv59osRBomyiXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464995;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797465094;
+	b=cp3olK4fKQqYa1AQeH3x/9sqNUN8H43qtaB96tVRlul5h+xKW8Oayp//3AqkRh/ejbCt
+	 M+Fzzd2J+0srw3zsAQygUpkSD4mepPGqkj/S3zQhPHr+DHc+mCtZ9RntwGXA+BU4wN35W
+	 G97OwEFF0HSSRR2pkGzQqRWb8e33lwuZj50mAlX0DCd/B4ipa92bjMhniFetov0Ftz4qZ
+	 2utP1Z82wqInk3QxUAMIEG2CalauRShYVDHlbE6REOxh/Gasrj8sKFvSZm16ZXLNmAFIZ
+	 COtAZjEF585xvyPiK1UmlS+s9uaLYK6otTLkFoKOZNms3biwtOsFOxq2+P3BeTUxCJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797465094;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9Aw6SZ/jeo4EDjp8ZzF6dw/la49USsWjOia6TlkCM5o=;
-	b=n7b1htQWCNzI+5UqKoQ7CnEo5EfdGPzs7Odn829gnRB9HBqZ0tTyAP3/ioYZpLwuaQgP
-	 Qu3HYyH90xQibhFNrBsxJtUB8ZX6nU+lQ15W2uvYjaqo/svNGUPPnll/KoKcNCkyAGqN3
-	 qmiwoN5772S9VV+CDFcvTRsvspkOQU5vAkIZnIW+NayYUMORCRV9lWewTTg8foljDDCff
-	 UrTKorpFaUfIjsHaTawEn93OMoFQAj8HsTS7YAynOnDocIUmmCgiNW9OD/Wm4kjJN9Q+H
-	 hGfrigDh+IzJOo4kCYYI0Y/r6VMx3PU8iKkHDhmSwnFyfmwQNrarRw+75nFBLiBnkzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nexthop.ai;
-	spf=pass smtp.mailfrom=nexthop.ai;
-	dkim=pass header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=WytLGWOy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7+dkO6ZGuyyfvA/a0wi1Ac3BGE/mTi2MUM1VdQlmMFo=;
+	b=n2tRNvt3KctNo/llS3UXeOJt5sMyWBCnLmjOKHdVCGQl5fvY/pT0yzU9UjsLwMbzOmF1
+	 VtKoTqJ0eVBatfimuwByn/dKFlXuYC7QYA7suSUliVCyOS6s7XAp8EfYMBvXbag7oYQVq
+	 eoUzQFL67grHDRU76/ws9Qn+xRRq2myVEPoQJWDTPj97GwuT8x9yfdczD9kZWvS4lnHTl
+	 DIuGbD3c382JNGNJOgfWpboBEH8zIZyHIiBLvlJl6djTNfZe9VTzKSuQLCqs8Wv1fiVab
+	 m4iwh5FlaxkAVcWDPDYmSUqQUVRBCHliCfOYAtyjJJThASoY4cZNqUNsKoS2WK5dwQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQngtSU+;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D19F606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:49:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D19F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexthop.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexthop.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF511606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:51:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF511606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=WytLGWOy
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-68081eb31cfso135065d50.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:49:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797464994; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SxAX6GrLy38mLDI1xQx0T/B1Vste78wDqi0J9WqRz0ZTqn1pDc1itVDbnAZghe4TLE
-         cD4Y8FZi/9rU3FYZcPlX1+WgxZ3pOWAUesJ2hTOgJf3EE00YHCp2z4g/LsvQfZTBz+xX
-         X4Gj4wS/gUfzhZ1/KvuCeddpqlkUvjd9xLBuM9ERhkkHa2E9WsujGLf7vJf9e9CXEIQ9
-         xTeFlAdk1XiIZdjxLgqeRUcV8/c+rPUiJr3srFHFYsCbM5SXK1Ip+5jLYOzJ4W/nAEAx
-         bvADO8AS7LDEqkIdWggDWaXZ+G35zz5kPmWhVtyXD9tNC6wQgt0YYQi0Z36p8GhPMPI6
-         FLbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9Aw6SZ/jeo4EDjp8ZzF6dw/la49USsWjOia6TlkCM5o=;
-        fh=C5UAv+jcB3Re4XDFONOFdUqEZ+HIC05yHfn7Cdw8lLc=;
-        b=TH6PeYjajrGA2pbNvEccJqAcwI0vPNCYe5WeRjnbeAgD6rdMN8o0Ez7HN3HQr08L2q
-         rccVM/JtaSS5WHsqT+/H7iQRMqyEdoVUhMkieep2LzTuCYuA2Ef4KpSm131H4keWpEWx
-         HsBtmjZ2kDRVQodoNr1naTMkei6+OItlGUUEF79DoWO1wSEOYAIj0Zyk/qnX0YbOGzRg
-         STROCXZgfNP/MonvHqDFC7b8Vn/F7ikc2Tci8l2BRwSyVSDFaTCZlW+TpG+XfDG1Jtmx
-         w4vAoQgrHgMIhgW1NPTXy+Rn37ko7nok37+LbJksdNhHyvtyuOWJaMvRIUoCGjrUhzWF
-         1FXg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQngtSU+
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55ece5e9717so2281401cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:51:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nexthop.ai; s=google; t=1797464994; x=1798069794; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9Aw6SZ/jeo4EDjp8ZzF6dw/la49USsWjOia6TlkCM5o=;
-        b=WytLGWOyEUNqPkvFjzgQZ7oBjwVUAR9ziHiTULuwIXcmPlwQ20k8a7/paB3CxdM886
-         m8eVTbKiAhSp7TagWPSqyca8R/+LWoznYzl7437KhmiZ/lAMkd+3W0WGL0DAS2x7CNIx
-         yj152Augtb7h1jFhT0+DXl0AAUVdOpvkFX5CmOaAHc0bcMoLL9X5WzWu4U5G5Uv56uHV
-         /WOpuCiea7GyPGPQ4K9bs5BLeAR3IUX5cOCq95MW41USBpGnw34n1bsqYbTLzOAz6OUW
-         SYC1+75+jU7fXIEYl9ObCwfyNmmuaZCp889uIgf333XVwxcPcIFaski9GX8YU02hW0Ot
-         X7NA==
+        d=gmail.com; s=20260707; t=1797465093; x=1798069893; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7+dkO6ZGuyyfvA/a0wi1Ac3BGE/mTi2MUM1VdQlmMFo=;
+        b=SQngtSU+21PlSNX2NuBAJLMc+pcKCnYzCndXYtV6sjAMsfa7+fp0ritCe7yAyREMZt
+         hssRGCvXzEBxze0FV5etxqnGv72h1Xocu9oW6/jGM7aMcZFSRw9Kpr8PwO61jdC5KxVH
+         gVC2REobkUHAD8Hfsox1lqxnCkPG1PvzVlnANOTfVoKBIGwshkEQ/JGZMSFtMrJMsBRW
+         HjYZYsMKBcD+9PQH5F8y39BI4hYmRpGu3uTRS6l+7JNQzVf0JLIeFl++aoO/YmETyeOY
+         p3kzEykS8oAehSaE2Y8YFiBp6VBtcG4KvEOGa73jYISraTrKl0WxKDwvxB/i2a47wyVE
+         KAaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797464994; x=1798069794;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Aw6SZ/jeo4EDjp8ZzF6dw/la49USsWjOia6TlkCM5o=;
-        b=XZGfyp8XsTDtE8lvVIm+Cg/OMRfVgC7+kiW4yb2a/1HQN8NNWIwoOz8zZ8fhQqpQh9
-         yXe76997J+1kTsCymBHXV+9JQW3c+oYzPlXqmfyL8LRtQ4LDdxYpcRxvzzYkzbWBVVdy
-         gOkbiYGMuaPcnuXhefNlm7X1nOGHghu7wD3JV6QvZwkOVcpkMSdWJsfGX4TR61Nxjj2k
-         1n89h5VUXcasaL+HY4ZGJl9t8UEqZvNUl6ftEgGy296ZdfWYB+PRmh8XzwT09kxJop0Q
-         /uQfg2CwQaRm1kBvwq0/8N8nv3kymPgnhtMfamCRn3KQSNULj6YEwQ1knHwN+e8MQufj
-         Bfcw==
-X-Forwarded-Encrypted: i=1; AL+hErEe7PeereHd5RM1zJDVEQBP5RiFFLOZ0OEEBAv8m0S2GvmwJab6MnaSKAlhmDzMzr5GQz8QwiGmK+S2vkk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6z5JYrnBN6RzF7LS/F1nlf05RLXMxD+HkOSY8Oom7A8UwpPYn
-	dTe+h2rhSEmvL9Ym/OiBuBWAmghUMgcSQ3Vu4iry9SeLcVGz2/FC22fR5w6aMbh5DGdaHF9O9FI
-	9obb3f69Z12H7dcYlqvwrDVQhTv0h2V2qfHFJ0iK5PA==
-X-Gm-Gg: AZFdTZf7Agk2KQNjOZ+zL/lf6WeEhctW7jgX1bcnQ2WqUWapMlNxEzEND6qucTqj4wq
-	NE7mFLgWH2mpIpay+6ZN69IqSiDedpZpyjz1dMZwxtj3pf7/0dLuq6yDt46rLRaGnvzfv0lyny2
-	kMRZCIDxWUE+upk9TC1Pm91uM1SjIdLJoA7fPU42VqAt4wam7bgLItJCwdaALxlCdZJ6uwstLoV
-	Vr574X/0+g+nBkfK+u0V8dodIpMJKvj661PMnJ3QrTp7iFpvld7GdoQGJYD368ePYU0a0Y8K877
-	RUsE1oGuPzt9cGEi1/9Got7J/3Wse5UhpeIxx9W+nfbRe6J9e7KivPWj68oRbQM1q1CxPsVst4/
-	DmTnV9aQ+BXOkZybXVUFsS6veH3r64qh731wqOeX8diqyOK3VFjyY1kh3CRnWrZ/LnIK3wH8nC7
-	77mQLRwbWwD4tFdw==
-X-Received: by 2002:a05:690e:1686:b0:680:a710:b0f1 with SMTP id
- 956f58d0204a3-680bd5ac871mr46915d50.55.1797464994516; Wed, 16 Dec 2026
- 15:49:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797465093; x=1798069893;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7+dkO6ZGuyyfvA/a0wi1Ac3BGE/mTi2MUM1VdQlmMFo=;
+        b=13vWeEJtwcl5Sju0a9KrdCQiUDxmUCo5Kc8dHV50lOx9VVCBH5b3oI7GHbCL2S3LkP
+         Wb9LZ1Y4zuSma4u+ykAMZpXfwoxZRnKt+It/bV2SQRswscq3c0iCxYVTNj5PfcgwgPKg
+         Pt2E9+Tk/JCiW95GHT/Q5qQg1X/lWtJLmMYjNVKEBDfKMZ4v0Hdhy3i0QX9e4p5EQOrj
+         hg1Z5HEo/Awal3AYqi0JCAwXbQbVleiyZoHL/DVcTJJ88JD7gkT9yCZQRTpuEW8FckLJ
+         3lGrojxIZTw2f6npWJNk4EJAvV5+8ia+l/rkIW+pVEB00VG/H4fCr+13suQp4SqjfqHp
+         xn8w==
+X-Forwarded-Encrypted: i=1; AL+hErGKhlV9Qb6+vctWl2yH/cmOlf3up24b7gnv3Py7lsAAzo8dg9SIMCLOr4R40jh1JCXhrbo9rvAkn0D9CT4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfrVZdzohovqlmYFYNGLVYM+OjmLJQkMN0w6s8pi9i70fe8dAh
+	cBUkJFQCXxnLZoiug+Hi4yixuiyI8JsqtJdbslOR0HUwc8myrBHUS3GM
+X-Gm-Gg: AZFdTZcrpAtMTpFWsIS0pHteirDxR94f8Adybx/bicHByV7+n6FJ0kNwU3AEx7HKrR3
+	fnpVFXHcx+tqSAx9LcUsBX0gOGXVTkeg2gBCXB1JhV6f5TBfEuHvwbcGnP7WNDfIPiSVeKm8yWQ
+	Y0kt5UJ6DY7Vwo4oeCbLbm0sjn8+HsB249oo6OcD4F+LS7RzcCTbZ0Xskvxc2N3ehBva8ag03oS
+	qk7wfSlLFboqdddfEhKkmXJoca58foQf4CTMx3NRrSiZ/aS9+NDCEnoFlimX485IuQS/cgxF5ze
+	583m8jWZ2tIjEs6oRJsWXFDolB81nVg/MkO1JrG8WM8MIGWOHb5v2eZa9KctxoV4SSCEKDC5k0o
+	u1gDPWFVIqNSrgAkPG24pZewGv/af+wWPsR56SbVtA8nSf8rOe2k61zz8bvu7GCu3aucnDgPPe4
+	F8Y9sTr512hnCIT2Zgt0WjEIgx//L8Wtw4jg80NekE0TCKLyV7xVzgpiLtf7j8WP3I7fR3+rCey
+	e/YkjqUtC9AR3wgZWov9UWsews/fPyrVRvv6fJ3ni2aT8+rvCmtqRjfEylgcHBlCF+a2lF250xG
+	CkEywR9tMXZjtsU57RKA9RI0sA5AqtrZyWMuOp6OJREs3i/PDWO8XfTrF6Ea7tzrfs/OXnw95DA
+	Bmxao7J+TjyNGH6fU04t6//It89SCcEgWINebOivF2QR696H2i2k=
+X-Received: by 2002:ac8:5f09:0:b0:560:1f4d:d469 with SMTP id d75a77b69052e-56048db5059mr30269291cf.38.1797465092838;
+        Wed, 16 Dec 2026 15:51:32 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243587327esm30954376d6.45.2026.12.16.15.51.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 15:51:32 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifei Gao <gyf161023@gmail.com>
+Subject: [PATCH] ALSA: hda: beep: Cancel beep work at disconnect when beep is  disabled
+Date: Wed, 16 Dec 2026 23:51:20 +0000
+Message-ID: <20261216235127.69506-1-gyf161023@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,62 +97,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
- <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
- <axjS0mZGabl_AzvD@google.com> <CAAv61uR1oPjoUd1rM5RYcx7oPQUcXCfaJB3xb1t00yHfJTV=rw@mail.gmail.com>
- <CAAVpQUD37tHbW-sGu+dmgRjAxdnL7R7zqL5YEmT0FQku4ZNchw@mail.gmail.com>
-In-Reply-To: <CAAVpQUD37tHbW-sGu+dmgRjAxdnL7R7zqL5YEmT0FQku4ZNchw@mail.gmail.com>
-From: Kalash Nainwal <kalash@nexthop.ai>
-Date: Wed, 16 Dec 2026 16:49:42 -0700
-X-Gm-Features: Aa3M54qrqItQrh_Dd25VF1jkLvFmr24HYyamc8FSaggAziVGJatU4JC1WI2RD4Q
-Message-ID: <CAAv61uR3OxFGyEkLMV7dhc6YNU9HVktS=+Snm2Au-Qsd2E7-yw@mail.gmail.com>
-Subject: Re: [PATCH net-next v4 1/2] tcp: prefer a device-bound listener over
- an unbound SO_REUSEPORT one
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Neal Cardwell <ncardwell@google.com>, Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 12:32=E2=80=AFAM Kuniyuki Iwashima <kuniyu@google.c=
-om> wrote:
->
-> On Wed, Dec 9, 2026 at 7:52=E2=80=AFAM Kalash Nainwal <kalash@nexthop.ai>=
- wrote:
-> >
-> > On Tue, Dec 8, 2026 at 9:42=E2=80=AFPM Kuniyuki Iwashima <kuniyu@google=
-.com> wrote:
-> > >
-> > > On Fri, 04 Dec 2026 22:06:14 -0700, Kalash Nainwal wrote:
-> > > > compute_score() scores a listener bound to a device higher than an
-> > > > unbound one, but inet_lhash2_lookup() and inet6_lhash2_lookup() ret=
-urn
-> > > > the SO_REUSEPORT pick of the first socket that beats the current be=
-st
-> > >
-> > > This has been raised multiple times, and I have local
-> > > patches to address this and related issues more cleanly,
-> > > so let me post that.
-> > >
-> >
-> > Thanks Kuniyuki, I am fine with that. Could you please add me to your
-> > patch threads so that I can locally test your patches in our local envi=
-ronment?
->
-> Sorry, I noticed that I forgot to CC you just after sending the series.
->
-> Please check this.
-> https://lore.kernel.org/netdev/20261216072809.1914227-1-kuniyu@google.com=
-/T/#t
+snd_hda_beep_event() queues beep->beep_work for every SND_BELL and
+SND_TONE event, whether or not the beep is enabled. The work is
+cancelled only in turn_off_beep(), and beep_dev_disconnect() calls that
+only when beep->enabled is set. beep_dev_free() then frees the hda_beep
+object.
 
-Thanks! This patch fixes the issue for me and my testcases are passing
-with this.
-I will keep an eye on when this gets merged.
+An event that arrives while the beep is disabled, shortly before the
+codec is removed, can therefore leave the work pending. It then runs
+after the kfree() and reads beep->enabled from freed memory.
 
--Kalash
+Cancel the work in beep_dev_disconnect() regardless of the enabled
+state. The input device is already gone at that point, so the work
+cannot be queued again.
+
+Fixes: 4c8d695cb9bc ("ALSA: hda: beep: Simplify keep-power-at-enable behavior")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yifei Gao <gyf161023@gmail.com>
+---
+ sound/hda/common/beep.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/sound/hda/common/beep.c b/sound/hda/common/beep.c
+index 4cb21ec9035c..f2a5a7767505 100644
+--- a/sound/hda/common/beep.c
++++ b/sound/hda/common/beep.c
+@@ -178,6 +178,8 @@ static int beep_dev_disconnect(struct snd_device *device)
+ 		input_unregister_device(beep->dev);
+ 	else
+ 		input_free_device(beep->dev);
++	/* the work may be queued even while the beep is disabled */
++	cancel_work_sync(&beep->beep_work);
+ 	if (beep->enabled)
+ 		turn_off_beep(beep);
+ 	return 0;
+-- 
+2.34.1
+
