@@ -1,45 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415285;
-	b=DoVfoDylfZVwKJ9AfgqHxD24H+56QxJ4ap1mJZrqJIR9I/FI3sfJAR16uP7hA7tFUd1T
-	 cAtV6IMu0LI27J0Qfcge0rpue4co3CWU+EEQYNf97r1w7VTTybJ5Bl67+l6jC93wawKoK
-	 4Ma0JjcoH+IY8kTC4aT8wBHdtvzGSHtVlqipSWV7upFJVWLQvIvjIAAQ46WNUV/VxXKFa
-	 Luino9xx8SvATGbaYuuKdbbds2lgyV3++GKP8ABZ1AL25auxerfroYtkdNqnMSIK1JLoP
-	 6ZJJ63mOMilgi/QaYteF2JL+CXzD2r3QKQxS498uDp5W0dACPkys5LDaTj1pqq3Zm6g==
+	t=1797415293;
+	b=48oIXDdsj5PsHRhrPBeAadgIXilrytJmwYMzfKFYCZK+Ogmq8NTSH3zignHJ9U4SnJLn
+	 HWcv2sBmT44mFfaIfWfef/8TXcXVqxDE+kBmJKX7ju2sZxXowx/e0rydiuj+37Xb2DPDm
+	 kxVpbpvhd4IC2+n4txDearQztlde501EwkItLt9naQbzZJCc32wqkCHBfRrNQC1ilMvQU
+	 BiDgJ42a+u6wABs5SQ2gmYYFVI3wKPNMh3SQJ5RtlShknuvtx60Lsm+0IFsrQH+hrr1OL
+	 yeTDiHZQ7R6a9rba8LIeetHAaRIIijYmN6nXNw+pGqE16phJ2PHyb6QvPTX2xe8YmRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415285;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=uUtRWh7k6s0GYDh8U/qwNZcTelYhVazHG0wfN/RvBns=;
-	b=4dQUc2YAHhhOGbg/YDu42CMzB9hnebFf1ty6px6WUWAycW2TA2997yaBo6/iY6G7gsnT
-	 VOF96CfkOcqFo5GE1aVU3M4h8HW880XdsDgE+HMRzbFm2c5kzm/q5twGh4fQptjhbL906
-	 rU1fJtx3mhYJ2T+QI7YG8gqrXGj9jv0HeQ/Ff2XVRfjJasSeG+eZYZQbXhQB+unQ4KRPB
-	 rsRkoAi/iCqM2jZ+oNh6DnjlCfM/fOKGlILMpvItLtAE2C8wEfzL3iVUcYcdiyy4lAjtp
-	 /qTdAe7RZnWxxUTtciNp/UxFX4X0mJJPdlKguwcLUviteKFjlq5Ta6Yl/TfwfgWt4bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415293;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=IJDuRVvSKNKtygbGWH10JB3vAZyPyPRnEPkGp6GofA0=;
+	b=zl9Fh3v3pn6mQ5r14ECLqJy6h5Dj08Vebt3dBJHdhqGNAD7DzlqyrVSCwN55YNW50EO/
+	 nF/eBrikZvqsSj+68LmrxDSrM1HpZOnfQQydroHjM1VJ0EpEU9UpBAP1PMItqdTAuMHFL
+	 O1aNI26kWBc5MbwU/YbTihg8ZAHcciyQPx7csLW2ObIqlfcHMEbSCmT4GCsPjeZd7YZKk
+	 LUaYYCam2xxfyJ8Pd7ds0L+kxiyqPeGrOFwS5JJnv6aT59xG55REL9l+QMf/tLtsTQADP
+	 MEa/sp+8qlpgdWSN+mAjuxmdFFWMi8Rh4/mzZf00B/OJrnC4vNNHtfNcpZXiiJ1/G3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCS9MVM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=mZsFbH0N;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1F3606A31F;
-	Wed, 16 Dec 2026 10:01:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABFA8606A337;
+	Wed, 16 Dec 2026 10:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABFA8606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCS9MVM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2F11F00936;
-	Wed, 16 Dec 2026 10:01:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415285;
-	bh=uUtRWh7k6s0GYDh8U/qwNZcTelYhVazHG0wfN/RvBns=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=SaCS9MVMdD12Eo6YRhRnQnHJ8APQKedYb7uTvsYkls2p1PvculyEMw/6Q2byDmNkl
-	 sVPydHhShK/nH5taKJUFI3fCBxOlsCEGG3d4cyX/dlapxJlbTzo1aVuotLJHRdexBC
-	 vz/bFWhpJh5jYfG+Y1hVXG4rQWoLOSKmEY9XPEF/a7/LUU3e/tdnXDeJ+/Wy60LQo0
-	 x1EgHFyqq/++n4vGNZofOL7w0ZkwMRH/DxcJFEQvseYcKOwWViLp/hLt33mfGT4Q66
-	 076TL5VtLGlHBEKXbzrfJMtQBYtXRropwLs94FxrjWRWGs5gYH/QWY/HxrBKKAyfUa
-	 p0UP0Ha+qo4TQ==
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=mZsFbH0N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415292; x=1828951292;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=IJDuRVvSKNKtygbGWH10JB3vAZyPyPRnEPkGp6GofA0=;
+  b=mZsFbH0Ne6nV5AhQx140qhEriNxMD0MTnlhCdcuOaIqyDixgWdpyveT9
+   ZcvUiJv48VxKwMC+9V8s9/+WtsAE40LkfYoo5OgHPtJKDBSA9n5TZN6xR
+   6TsKMqL5JdgmG+8X1K/6mmgRyy+lcNbJNhp+FC4ZavXfr/27Uksif/BIm
+   yBFOppKxu3gvZafvzkLhYXhTEDg5iHI5RxEutH05Cy0nDCgyIwtWTUSGo
+   gB7Qu8wugs9DgQTx1WK08JCb9NZnuQ+wQi8S0Kw2R+YrkKMcRwzCMFWHL
+   RyZXkXwZ6XoxHgE2yy3hJNWOuWrQYYyxMtlAPg4RJJPlPdVskKjgO83I3
+   Q==;
+X-CSE-ConnectionGUID: b0AF8EADRpqQnKvbKVkZhQ==
+X-CSE-MsgGUID: Lep2ic9mQhSkvn/7tPKcww==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="37044796"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:01:28 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:12988]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
+ id ef680987-20dc-4fab-9280-77ed0caeb51f; Wed, 16 Dec 2026 10:01:27 +0000 (UTC)
+X-Farcaster-Flow-ID: ef680987-20dc-4fab-9280-77ed0caeb51f
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:01:27 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:01:23 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 10/40] nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
+Date: Wed, 16 Dec 2026 09:54:46 +0000
+Message-ID: <988d9332a9e21acffbfb3d19537233900e454fa1.1797067767.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,60 +94,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/6] dt-bindings: gpu: nvidia,gk20a: Require the
- fuse clock
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Lyude Paul <lyude@redhat.com>, 
- Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
- Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
-References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
- <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
-Date: Wed, 16 Dec 2026 11:01:22 +0100
-Message-Id: <179741528213.27955.6364819737692268504.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 2026-12-16 12:11 +0900, Mikko Perttunen wrote:
-> From: Sasha Levin <sashal@kernel.org>
-> 
-> The GM20B on Tegra210 often fails to initialize unless the fuse clock
-> is running while the GPU is powered, and the GPUs on the other Tegra
-> generations are expected to have the same requirement. Tegra194 already
-> describes the fuse clock for its GV11B.
-> 
-> Make the fuse clock required for all of them, and list the exact clocks
-> for each GPU instead of allowing either the reference or the fuse clock
-> as the third one: GM20B takes the fuse clock after its reference clock,
-> the others take it after the GPU and power clocks.
-> 
-> The nouveau driver keeps treating the fuse clock as optional, so device
-> trees that lack it continue to work as before.
-> 
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> Co-developed-by: Mikko Perttunen <mperttunen@nvidia.com>
-> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-> ---
->  .../devicetree/bindings/gpu/nvidia,gk20a.yaml      | 54 +++++++++++++++++-----
->  1 file changed, 42 insertions(+), 12 deletions(-)
+In preparation to support Nitro Sandboxes, whose properties the
+hypervisor needs before it allocates a slot, add NE_CREATE_VM2. It takes
+a word of launch flags for the slot. The slot id comes back in the
+same struct ne_create_vm_args.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+No flag is defined in this patch, so any set bit fails with
+-NE_ERR_INVALID_FLAG_VALUE.
 
-Best regards,
-Krzysztof
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+v1 -> v2:
 
+  - Say "flags" instead of "flag word" in the uapi documentation
+
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 53 +++++++++++++++++++++--
+ include/uapi/linux/nitro_enclaves.h       | 48 ++++++++++++++++++++
+ 2 files changed, 97 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index 3aa63c09434ed..9b0b31ab6214d 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -2576,6 +2576,8 @@ static const struct file_operations ne_enclave_fops = {
+  *			  enclave file descriptor to be further used for enclave
+  *			  resources handling e.g. memory regions and CPUs.
+  * @ne_pci_dev :	Private data associated with the PCI device.
++ * @flags:		Launch-time flag word from NE_CREATE_VM2, or zero when
++ *			the caller used the flag-less NE_CREATE_VM.
+  * @slot_uid:		User pointer to store the generated unique slot id
+  *			associated with an enclave to.
+  *
+@@ -2585,7 +2587,8 @@ static const struct file_operations ne_enclave_fops = {
+  * * Enclave fd on success.
+  * * Negative return value on failure.
+  */
+-static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 __user *slot_uid)
++static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
++			      u64 __user *slot_uid)
+ {
+ 	struct ne_pci_dev_cmd_reply cmd_reply = {};
+ 	int enclave_fd = -1;
+@@ -2596,6 +2599,13 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 __user *slot_ui
+ 	int rc = -EINVAL;
+ 	struct slot_alloc_req slot_alloc_req = {};
+ 
++	if (flags) {
++		dev_err_ratelimited(ne_misc_dev.this_device,
++				    "Unknown launch flag bit set 0x%llx\n", flags);
++
++		return -NE_ERR_INVALID_FLAG_VALUE;
++	}
++
+ 	mutex_lock(&ne_cpu_pool.mutex);
+ 
+ 	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
+@@ -2750,7 +2760,44 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		if (ne_pci_dev) {
+ 			rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
+ 			if (!rc) {
+-				rc = ne_create_vm_ioctl(ne_pci_dev, slot_uid);
++				rc = ne_create_vm_ioctl(ne_pci_dev, 0, slot_uid);
++				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++			}
++		}
++
++		up_read(&ne_devs.lock);
++
++		return rc;
++	}
++	}
++
++	/* Extensible Argument ioctls */
++	switch (NE_EA_IOCTL(cmd)) {
++	case NE_EA_IOCTL(NE_CREATE_VM2): {
++		struct ne_create_vm_args args;
++		struct ne_create_vm_args __user *uargs = (void __user *)arg;
++		unsigned int usize = _IOC_SIZE(cmd);
++		struct ne_pci_dev *ne_pci_dev;
++		int rc;
++
++		if (usize < offsetofend(struct ne_create_vm_args, slot_uid))
++			return -EINVAL;
++
++		rc = copy_struct_from_user(&args, sizeof(args), uargs, usize);
++		if (rc)
++			return rc;
++
++		rc = down_read_killable(&ne_devs.lock);
++		if (rc)
++			return rc;
++
++		rc = -ENODEV;
++		ne_pci_dev = ne_devs.ne_pci_dev;
++		if (ne_pci_dev) {
++			rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
++			if (!rc) {
++				rc = ne_create_vm_ioctl(ne_pci_dev, args.flags,
++							&uargs->slot_uid);
+ 				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+ 			}
+ 		}
+@@ -2763,8 +2810,6 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 	default:
+ 		return -ENOTTY;
+ 	}
+-
+-	return 0;
+ }
+ 
+ /*
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 7797dabc5c18f..51ee0ec411981 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -46,6 +46,54 @@
+  */
+ #define NE_CREATE_VM			_IOR(0xAE, 0x20, __u64)
+ 
++/**
++ * struct ne_create_vm_args - NE_CREATE_VM2 argument (in / out).
++ * @flags:	Launch flags (in). Flags select properties of the
++ *		enclave slot that the hypervisor has to know at allocation
++ *		time. NE_ENCLAVE_DEBUG_MODE stays a start-time property and
++ *		is rejected here.
++ * @slot_uid:	Generated unique slot id associated with an enclave (out).
++ */
++struct ne_create_vm_args {
++	__u64	flags;
++	__u64	slot_uid;
++};
++
++/**
++ * NE_CREATE_VM2 - As NE_CREATE_VM, additionally taking launch flags.
++ *		   The flags carry properties of the slot that have to
++ *		   be decided when the slot is allocated rather than when the
++ *		   enclave starts.
++ *
++ *		   NE_CREATE_VM continues to work; calling it is equivalent
++ *		   to calling NE_CREATE_VM2 with zero flags.
++ *
++ *		   The argument is read with copy_struct_from_user(), so a
++ *		   caller built against a header that predates a field this
++ *		   kernel knows leaves that field zero, and a caller that
++ *		   sets a field this kernel does not know is refused.
++ *
++ * Context: Process context.
++ * Return:
++ * * Enclave file descriptor		- As for NE_CREATE_VM.
++ * *  -1				- There was a failure in the ioctl logic.
++ * On failure, errno is set to:
++ * * ENODEV				- The NE PCI device is not available.
++ * * EFAULT				- Argument read or write failure.
++ * * NE_ERR_INVALID_FLAG_VALUE		- Unknown flag bit set, or
++ *					  NE_ENCLAVE_DEBUG_MODE set.
++ * * EINVAL				- The argument stops before @slot_uid.
++ * * E2BIG				- The argument carries a field this kernel
++ *					  does not know, set to a non-zero value.
++ * * ENOMEM				- Memory allocation failure for internal
++ *					  bookkeeping variables.
++ * * NE_ERR_NO_CPUS_AVAIL_IN_POOL	- No NE CPU pool set / no CPUs available
++ *					  in the pool.
++ * * Error codes from get_unused_fd_flags() and anon_inode_getfile().
++ * * Error codes from the NE PCI device request.
++ */
++#define NE_CREATE_VM2			_IOWR(0xAE, 0x30, struct ne_create_vm_args)
++
+ /**
+  * NE_ADD_VCPU - The command is used to set a vCPU for an enclave. The vCPU can
+  *		 be auto-chosen from the NE CPU pool or it can be set by the
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.47.1
+
