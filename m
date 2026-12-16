@@ -1,77 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420949;
-	b=dD0m5A/zc4fOPcb7SFiCSeg1K194ppFZ007Vyi6Hz2BFStXQ0i21YNtzpBOWXmz0lnrT
-	 np7hirfizG7b5pbZPUjMfe1no/giJJp/F70BP1xzN3t+efMuexUtZJZOIM/ms6QiWygAc
-	 zm87DqHnH5vIo1a4QfEewvc1SqR9eYu2HLN5UbRpYGec9MNQj34olI0GxNtTznb43y/oa
-	 t3E9DToFjdG7bear6Pp3YaTZsDGYb2jcm8Rr3yrQNLisKMYXDJ7oC39Gh99vc68NMevXJ
-	 8G8PoSlyDyv4p2j/ePbJY2U38RhjC733arIxO09kQbulJdCOzbdG2LkoeM97rriwHbw==
+	t=1797420955;
+	b=O/VS/E0pUq3K/enV7QBvv4CVyE65DsHtpeFTv9avhDKY+rMr5kzs/uruyTR2DsFpyNIs
+	 VUZoVSewT+1aVKDApvigenaRN7he+WzvGg4HwzPt+u31NnAgwI3l7rBrOK22QqH07eu/Y
+	 h3P6VL4LHEeCoe7infmlKD23eXqGsPhByntsrRisrLUcF7a312ziJKYjGhZCjATUARtzD
+	 c2lXeHAd7rqC7TWfEQhacL8XwGJhrMnjy9oBy8qmPkb68vUJIdgn2uLTXGOKXEnHWF/Rl
+	 WZbS+aezX/C019v4gIxgIXT0kJpRsl2Untm/LYth4ymK6algqXL93uBTp3Wj2YhLvog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420955;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=fZfbpIybE+pbyhUteNDeb3DmyPy32QxrqZguNV3mB9M=;
-	b=Z+WBe2T+Uzam3Dsd5raIj/NQmQcd5pEqt0ipHYilQol/OWEEACjs1S2FPJS5QIJgvBEc
-	 uIvU25mCBc7ab49aovS3F0+6Xsl5fWJSzcyBhKxP2ZZFdbbOTi+zC02QUac7XZ+41Si0I
-	 gcK6EIHCpZjaAuA28ExdOpJwuJWPwefyGOjW4wmL9DQtTnqFR1nEfWI8QCjUD5QILn2EM
-	 4eQs+sR3jI2sgbqM+W1sTZEPAQ+GQYfG/Kz2W8oLIkr1a63kaPaciGiNkJsqcSYADas4H
-	 mP4APKFUyXjYR/9k5Q1RikMluT+BtoDmVv4eckoTw5kp9zhKAKiG7FkO9hlXq1lCImQ==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
+	b=SuWp/4LcF88q1UT41KF0LSeuugWNecZJ4Qt58bf+nhPy3SJMQtLirNoifbD/uqG+QqIU
+	 ToLejLFujDoq9nbqrfEykKCESAYy2i+LzbutwmgIwslGwYlW665D0Xc1mccIJDF7R9Ymu
+	 uaIqoB5hyMQgVD6EldnLs2d/L+mTqMytDzKbLaUhGYP55FkBboM2St0LFM2cQk8s3/t2v
+	 1z6JrlyX7gO/d2fCecES/crXlMxo6or5OileWY8FXdCa8b8+hWrahA+IcyPUGgUR17lY+
+	 MxcZOcAyorZZHXq9suAi9C2CS3eIOafXoYxk3VN27FvNY/f2R+ES0ZWBktIVv8FC+uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DgoKZhhe;
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e;
 	arc=none smtp.remote-ip=192.198.163.16
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA112606A31D;
-	Wed, 16 Dec 2026 11:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA112606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7B8606A31D;
+	Wed, 16 Dec 2026 11:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DgoKZhhe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797420949; x=1828956949;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=fZfbpIybE+pbyhUteNDeb3DmyPy32QxrqZguNV3mB9M=;
-  b=DgoKZhheV5XXEP3IXjgbd7Ukf94MfunqUpMZVvkE/nCVzOfOWEZm8ftF
-   eDNQhFWpaLpt/DXCCiHnUOmm7CYY/McfdIA9focZ2otDr4VmlLQ5fch7b
-   wDuOyPAidFf1quHxUWRdb5Iw2jl1DEBctG3CyKLccOIwUeelIDq4p142S
-   FNYfGzlsVv236uQ4S++mQsffCRMWSs5ixdFqwDABe2mx7sp4LdVBWjtxM
-   ewpVqfsvA9T+uP94a67pBVwHdsql53Uh+aE9cUJA7VzqqDy0H5kmWsofB
-   WVLH1Nwq9TMhBL8M/TysKOqDF8qs8ptQmVOWfGqKnkD1ewTZG6x2Av4Fr
-   Q==;
-X-CSE-ConnectionGUID: oSBQ/LzgSuCTgAi3DPajtQ==
-X-CSE-MsgGUID: 070wYCLUSiOQ9sZh4hiuGw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6526778"
+  t=1797420956; x=1828956956;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
+  b=T+4WXj3eKTCmZ6nBBHd6HcX7kXsE0ZPH1jvuQGoMzIEtFQq1zwUEHU8k
+   LLnr448epaeZy3n4RfFxfTZGn3FTV88ilM5wwW8TsXgouolKcX2ZBKUpn
+   BnVrq/YGIVMY7Y0lCGpl3MAfGtdaMqD3mj4HNKAj/lq0WnGxIMoMJFfLk
+   Y61cF2+QlerbOc6bvYwLcVtawQkTl4wiF7U7EjdkiE56vdBoQPj7OGoSN
+   QeUL3kVZ+QeXS+Kl8hVFQ2sLFeN1yfbvQy8mM9C7a7hM9Zi3dPJJJYB27
+   lNHgr/zstMaOtgt5yfe0VoF+gBcFLRWrilAISVTnZ2iqB2G9gWsOPXozH
+   w==;
+X-CSE-ConnectionGUID: /hUxd5cIQ2+LUf6m2A57fQ==
+X-CSE-MsgGUID: WGqS3jwGSjaLvmPqFlGC7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6526792"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6526778"
+   d="scan'208";a="6526792"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:49 -0800
-X-CSE-ConnectionGUID: sAD9Ix/LTHK/seI7PfK0Vg==
-X-CSE-MsgGUID: 14U1CGRqT+WH1b28ua/RSA==
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:55 -0800
+X-CSE-ConnectionGUID: yuWwBR48SXeSQNdl7w40OQ==
+X-CSE-MsgGUID: AFEz1r9pRF2iafi7mSUFjg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17816696"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:46 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 16 Dec 2026 13:35:42 +0200 (EET)
-To: Lukas Wunner <lukas@wunner.de>
-cc: Priyank Rathod <rathodpriyank@google.com>, 
-    Bjorn Helgaas <bhelgaas@google.com>, 
-    Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
-    linux-pci@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] PCI/DPC: Avoid NULL pointer dereference if Root Port
- has no subordinate bus
-In-Reply-To: <ayJtUyhQTkdEKJKw@wunner.de>
-Message-ID: <f7a5807c-a63c-595c-7454-88a11b11253f@linux.intel.com>
-References: <20261216040921.1060098-2-rathodpriyank@google.com> <ayJtUyhQTkdEKJKw@wunner.de>
+   d="scan'208";a="17816702"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:49 -0800
+Date: Wed, 16 Dec 2026 13:35:46 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
+ target a unique name
+Message-ID: <ayJ3kk6knKngb8NR@ashevche-desk.local>
+References: <cover.1797363782.git.chris@chrisdown.name>
+ <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
+ <ayHftEEAiiK_Qp8q@ashevche-desk.local>
+ <ayJKpBwWfTEwUjnf@chrisdown.name>
+ <ayJXFtReS0gBtPGd@ashevche-desk.local>
+ <ayJbtNe3XTUDfMOz@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,25 +96,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJbtNe3XTUDfMOz@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, 16 Dec 2026, Lukas Wunner wrote:
-
-> On Wed, Dec 16, 2026 at 04:09:22AM +0000, Priyank Rathod wrote:
-> > dpc_process_rp_pio_error() dereferences pdev->subordinate to determine
-> > whether the TLP log was captured in Flit mode.  A Root Port may have no
-> > subordinate bus, e.g. when bus number allocation failed during
-> > enumeration, in which case an RP PIO error dereferences a NULL pointer.
-> > 
-> > - Treat the TLP log as non-Flit if there is no subordinate bus.
+On Wed, Dec 16, 2026 at 09:36:52AM +0000, Chris Down wrote:
+> Andy Shevchenko writes:
+> >So, everything that depends on it from user space will be broken.
 > 
-> This means that an incorrect TLP Log may be dumped if allocation of
-> struct pci_bus failed.  I guess that's better than crashing, but I'm
-> wondering if it should be dumped at all in such situations?  Is a
-> TLP Log useful if its correctness isn't guaranteed?  (Honest question.)
+> Hmm? The renaming in general comes from 0d97bae9abbe ("netconsole: register
+> one console per target") and not from this series. Or are you referring to
+> something else?
 
-I was actually wondering the same thing, when I saw this patch.
+So, this series renames it again, right?
+
+> The commit message for that series already says that console=netcon0 no
+> longer refers to netconsole and shows the new /proc/consoles output.
+
+But does it clearly say that it's a deliberate ABI breakage with expectation
+that nobody relies on it so far? Sorry, the thread is gone from my mailbox
+I need to retrieve it to read again.
+
+> Or did I miss your point?
 
 -- 
- i.
+With Best Regards,
+Andy Shevchenko
+
 
