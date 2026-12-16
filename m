@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430281;
-	b=YEyyWOT+WK8L5z0sDrfOOZN7lxTPEaocGEi0rz4YQl3ojBygK9fIu7yepnUc0uo1RYwJ
-	 xv5CAKTWXajThwORhEicSALw7nTHOh3Xdr9vcX0yLguW4o0ViFnMK5OGfaMrteQXwd+fh
-	 Zeg+LTHDOnw2K63103ZZHPEv4FLN8rLVksPf4NUU2vshNzdOIP3xyjvoYr6nOTVxTI+gX
-	 6f79DrpMKfrYDtpxQae4sXpphB3punARWHUgrP5vxhaJP7SNEgpXP+dTO8kBCGaSovUvv
-	 RibUDFgLloLbZEHN1zkdoPobpJecO9fedZAukujLrDMPMBaF/Ot5Zar2GUQioNpTQtg==
+	t=1797430330;
+	b=oK8CwvR0o5qyWNuctPO2+L8ryMa93Nz/DZneJCFtXhoOXzCOBuHHovkiTnU4o6BTLHxT
+	 XCoJQrwLzt08EG89ZqOqKNSyBorHr/5rGs+czYGhDauXI8JRU/2YkhtDM4MGLV+g2zlQI
+	 MT/4VXo8xkcdWUSnUwzz8OUL7l75j6hIdKil4wP2rM1/bsUeepje3VlJFKy6Rd2B3ptHZ
+	 /ZjSMBDpz9Cusu63AM1XZ9cm7E6MvQguymmIJlB1tWC3e09BLPg+d54HuWNxx6wUCoOPo
+	 KrtW0DKIv1VW0WU016ezadrb29QwFdKH+8czYn8+1xbtv0RTzaP8qiTd5lZ0jxDD49Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430281;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=xGpZ85MedhoULFqQ2TaX+GQSuqXbVwbr30b8uHr1G8w=;
-	b=B0ucFczyrKC0Xu2MIOCgGYvVcRKXDjMkC+gtxSVCt1AYXPrweIYLZj2z3JXpoVlmNy7I
-	 JpZq/2ivrJfUoP2MzY8Q9IEo04CjLd08JT9+wYY/WCjj76n+9G3nwoZIio7jjjMpzZIgZ
-	 qVbO7zhx/H1Kdg0Dd/YvwLds+O7+/0Xa6mcs9nP8QD4aVFgaCLm48ICqzxDszSInTZuVt
-	 6VCu3Ptox71d29JtqBHcsj3PoEDIsUp9zE9sLn1XoHft8FWHAXPrrYAAwz8B0pqNmU232
-	 E9EYMj/yIclNIy4S21SiCLRir4yOU2U4PSt9AyOg5QgBY9wHTk2ZhWdZMmM0lF4SDLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430330;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Rl8yCYypPdSSet1p8gxXHw+zUpIjm13sTe3wyxAR0ew=;
+	b=j655FKmVtTtQ8X3kiyllQ1NeGLZtF9uNy38YC8yzFz7X+cUcQFn2d2HSdDJgs2h0rUZU
+	 r+CDXgTpuG1GoTRjs7XQ2BMHveKnMP3ObIzEIS0D/2afgujE3YfOzzOqpIKc5c+yjsTfN
+	 NkQluFe0Dpx6/sywOqi0wsswnfYezg2/gdK295jaDccpx/lFYe/3AZyNXE91d+2/HvvQr
+	 5vMdL+bRB8skQthmXdKaS4lOTNKvoMiRKLZe3szMIrV8u3KeLV/mzaQtYBo1LbgqbksoD
+	 sDFCUVeLepv9ZDqGAzFkOu5PyNibPruLTXRooHn/XqdeMBESCk/1UgWI7H5hpi2Y4dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HgHjcbhI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bVcARdWd;
-	arc=none smtp.remote-ip=103.168.172.140
-Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hs8xfuu3;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD14A606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD14A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 304F2606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 304F2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HgHjcbhI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bVcARdWd
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id ED2EA1380310
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:11:19 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 09:11:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797430271;
-	 x=1797433871; bh=xGpZ85MedhoULFqQ2TaX+GQSuqXbVwbr30b8uHr1G8w=; b=
-	HgHjcbhIH8Zj0LTgRVCbPGSUBHAUUg03S2DgFdD2cz6VuV8KpOl1/33cL4lnmUB1
-	jHVw3QibMW+PCP5jAVP6xYhDNAdEJCWxa+A3IgHaPGaa4hsJXWUVr/IcO5QDK7dQ
-	NXCKM4jROQPD1eQrSpV5ei2I3XyIC2TN000bRKlIXmFg0SCehPCmnbrPACeIwK+j
-	cdcYdiHLKNJOhgHXZOPsmmRO0AnwOn6ABJF31ydgUNjLjjB06gtimS/mrJpkxAOn
-	hjtU4Bw7T/q1RCB7KbE9L6GCaRUpBmYkM11JChqcyEZA8H28yV+oWOIWoypB2FbG
-	9sKP12iCstSS4XUCvzAowg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797430271; x=
-	1797433871; bh=xGpZ85MedhoULFqQ2TaX+GQSuqXbVwbr30b8uHr1G8w=; b=b
-	VcARdWda/rU9J3ZdBYO6EB1MWXtucE1UI42KijRSUUdLFe3Izirn1RByHqZKow01
-	8+7SYbzMWVlRDEMQOsxlv4obw0CXY506KWBz3QCF+LcPZjGgBi228Uyxzc5c7d6K
-	RKFBs1GziV2rmBdj/2uKuZ5JVw5sOViDjdAcnz86deBHEb15XKav5QSNXEz4YZEw
-	eQF7rthQcpT8gfBxXu0ZY3S7TrcUjZxQyy3YnvZwMosr0JBIBjuz066Md3WShvbh
-	jlXzC8xQ9aE6ZXj4zjGIKZ/c9PS1HEB+7pBfzZvsS3WCwdTqmIyJtVTafSdDZhci
-	gCtiWVKLFD3E+1ldHXZVw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797430271; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:JGZnriDwriZUWmKZikSuBEou1fbo5wEVwh9ewgJYnbT71o6
-	LMVinuLu/N7jzvPgLADnp7wIbhk2ztFJdXv5jqYcDyDX41v32pLsY1uD00HMIwFY
-	xTHQinvh5wTb7EQFAtYwNDlDhcDNA4hpS2rlTYwy3pzgGe4y7RR2Jl/ZswW6aroy
-	LrKaXy5/P9vcamA22YZOd+kkQkli73Ru73CQRitKUaeE49Dq9mU2SkTfc3eXyLSq
-	zHMjyTKrR6R+EEkQEve7RKVP8Q2EWBfaX+Nw/SDltfkmCjoXn4dRalPYPbj5l/fe
-	sGam4yXUdMi5d90mzBDFLPXUa95m0RVWvafHa6Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:XzlZWuDS99kAMJtNhZV1LTgkG6HZzJuklxT3JIbqjN0=:H/wt0tSezwaVj4iaVpzvFLKcKzr9OiyqFPZxK3lZR1g=;
-X-ME-Sender: <xms:-Jsia050tqjhBvfxSBZPmiNSI51aNRxjVqv58J83eb2JY0qCXQ2jXw>
-    <xme:-JsiawttpHn44uYvcKzHA39FoaxkCU8BBIYhs4JAxoEBieTMACxibx1pBM9tRsbtv
-    BclxnDY30f1BdUP1pSrA8dyNvFUhbvJDbyU2lC2APi2p5O_bypTea1w>
-X-ME-Proxy-Cause: dmFkZTGVQYcIjs9dCsnTM3QqA0choRzoHH7WkpEX5wmI8o6ypRgxuymT7fpG2IUcJRKI/x
-    eEzYd2iibFUcBfAKf4h41Hm878inLtMLn3BwFB3mNeVZTUlU5DlKSBUJ5ltHZRPU+6dfkg
-    skvTqbJOPH2MpMED/Y+7S/Wf6MhJaZGWQlQw2k0k2BdNqyyS6N0jyZBquq11BFt9oebU7D
-    1LSKFPxTHAlFnuQwX+HVINcsZyLO1uQk6lPMN5oDhMTq9Gys6QZgAVQmNRxCVGsDCyEyr2
-    AbnOzEDZCY/i+ckoLdC24CWauybbFJj/JbaffqurOCUZCnYv4TVv+B28wcwxFvsbGltQAw
-    6XU6mKxq1d2RHHQCR5pT6+YY11DjtZ0SKxgLBDSMIfwx7dj2FnsN5IA/6UZOwTVrNySNut
-    Z3HRIwVKTc1wqmdv9ZHokPe2a8zFdj0z/0sTJFC1Vq+unye2dVerzVrhkWG7ONesegqyyA
-    NSEYO7iQrAWMKG0EfHni4FQO/PA2XHIftCDlJV7DzTEhmwWdQCs6Lw44DquUkqmDPwYE0I
-    u22gC23WpKFXKtsUH6mrwetSEiCC2roCv//yTPe7C1DKi/oJhwL4DDqTn1bbEJXCvm+njW
-    ZXuBLQyt1ByRuRk3Bac6oNR6V4+FASLvSQHDnsIL5adW5Hkot6T7Z1G+2Nzw
-X-ME-Proxy: <xmx:-5siaxIQKvSAAvDTw0X_7CpuodW7ZlWD7cPE9-DR1B72LuatwzHJ2Q>
-    <xmx:-5sia3qrrNeFc2IEiVmqajHE56ubFPnYL6jHmQ2lLuY9OdkuVvOUXA>
-    <xmx:-5sia2o8Mh0DGuu39quX5otD0DqceI6iluZFZ2M2dDPgrY1Nl7nb8Q>
-    <xmx:-5sia1G8z0krRHnR0E15VwWj7k_cImmHV1ryuRxmZGBDYWyW7IuEVg>
-    <xmx:_psiazudlotQvOIsJwzgESnFkyD7e-dzpCtIacbmrFmqG6rBlHyB69c9>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 01F89F8009C; Wed, 16 Dec 2026 09:11:03 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hs8xfuu3
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-49412eb1474so1252917f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:12:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797430328; x=1798035128; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rl8yCYypPdSSet1p8gxXHw+zUpIjm13sTe3wyxAR0ew=;
+        b=hs8xfuu3raw59fRx4VRf+igajSPIm/P/DsTPzMzG7Mhw3V/7jUVSN4id0e1VYqIrsg
+         KxJnPotJMuXrGm84p2PCIOv1dRi4Zwt90eCrEJ/prsrMfm3nVRsKVqmnH/Zq0Tz6IfAV
+         7cAZC08+BGf7p/rQnSVhfhlvYpPHoQKwQwX8LhloMocJBp3Z1Ba3arxPwXD6fi2hMsU2
+         s7qlT30wcLYEpPn4oAP5uY8QPkyQovb1lsBw+OZHyWlRewKaopwrocoUVOSJ9nyrd2nb
+         Q6wDZUfsiRSdiZDLS99oe1ZpdnO77ApDfcgVw6MvdcMj+xV8IsROEIl91VHgQV2+o7f4
+         Ghww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430328; x=1798035128;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rl8yCYypPdSSet1p8gxXHw+zUpIjm13sTe3wyxAR0ew=;
+        b=DIkYTAwrPwcsOJGO9UQdJxhhNyBgEUUWes0/nN067/U1wUOB5wBalaEfXEWESikdHB
+         Vr+D++/ZNJWFIXzHOWKtj2leBLXAcQvUHJX88z9hINEQ2w/ArkuIEugSDLmLOLQO0BMj
+         J0N+hFxugc7gkBfS40gsAYlAdpxzprVVx0QFYRUp8jqsIlRROrs3KJxRo0kUO9zw5H4r
+         MCJ0diE4WeacX124QTaybCGVxoUMcerzkbSLcLSv7wxrK7Hq58Zk6hNYHTElL3+a91y9
+         kvWapSF7MRDEu5cWmw/8/TffI24hVWgsr8NaA3q7Fqj8KJgAUIr5sxJgJyP9IBV6mo5q
+         YsFA==
+X-Forwarded-Encrypted: i=1; AL+hErFJHjSYXXl89k4I1bM/P5KEvauwNHij9FR/DTmTCFU1WnGW9gXDlARuow7dwd+rLa+bCPz/+JW0JMmxS4w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUHu3St1SAs4rO69KJTCtufRemlcE3Yjs0W7YzpnnTtrdQv8Qh
+	ILxoK4+R4rH1vT+lP+d8TGvB7vfBgDjyoVWR6BRJzPQaIsNw8Q9gL2k2rARNMmb1/Yw=
+X-Gm-Gg: AZFdTZdciSc7kPNPqWWftiIkrTfF5j9WAtgM9CmHU2bI/rs5LvLK9HUkkK/fVTv+8ZB
+	HX/KRyHvrkf24u1xX01RSKh537AuB0bN4fcPMMTjaEOH7tRy8nrcNe5Ve7KQVwTtY2+6oPjBEEW
+	d6gsiJLbidrWGDwbxHmnOcSG+Rybb58Ss7pZb9YnjnxX3eXCD9iN78SeRnyp9G5ExjwhhageS8Y
+	2oroNtuM7IrUlgJrWJKoCIfwo5e+KnCp5hADuwrTjnXMQ12fg6xC+RjcsXmGSszr7GgrqUfBs4L
+	x4leMCGtNjQ72UPBrfUIdnDkDludQlM/zIFnCn0xXEVHC7jQPEbTs7uFhffSTwwE/fofNHcBmnn
+	tzz7+da/XMEFhLTAjv+bNKt6YroQQEWl3kDFOOc6ZNuC8iCbqHdLE+Gsf+m/e5kx8lsMHYWnBvS
+	hObx8GDa+Pfu0IENXcjSnE/Z4wbSN7Q4cXGE0+wy5odeR4wrOQwvABOLnPbis6lgavstfr+vZkr
+	BM4lpaVJXbQBQDt7hJAYzm5NK2rNqgovABmuRRfBJwVeu4VrH6Jv8Y8gL5PRmk7iZn6knZRsdVG
+	auD6R6M7sv9J8AkHBIJ0uKObMtEJPyrtPKcKV/5tEFqOws0OzisAWKFJf4HCgulQ3GPybAlF2Q=
+	=
+X-Received: by 2002:a05:6000:220a:b0:4eb:65e7:b4b6 with SMTP id ffacd0b85a97d-4eb65e7b678mr1048156f8f.44.1797430328585;
+        Wed, 16 Dec 2026 06:12:08 -0800 (PST)
+Received: from [192.168.3.100] ([151.42.79.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm6143076f8f.8.2026.12.16.06.12.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 06:12:08 -0800 (PST)
+Message-ID: <57d9c35a-bad8-4943-9aba-54d9a2eed65b@baylibre.com>
+Date: Wed, 16 Dec 2026 15:12:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,53 +92,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AcUxM5qHoIiJ
-Date: Wed, 16 Dec 2026 15:10:43 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
- "Claudiu Beznea" <claudiu.beznea.uj@bp.renesas.com>,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
- "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Frank Li" <Frank.Li@nxp.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Linus Walleij" <linusw@kernel.org>
-Message-Id: <3f390580-6a10-4128-a4ba-5af2aa2860e1@app.fastmail.com>
-In-Reply-To: 
- <20261209-divo-ssgrlpcsrc-2966-i3c-v4-5-6e3098ede5b7@renesas.com>
-References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
- <20261209-divo-ssgrlpcsrc-2966-i3c-v4-5-6e3098ede5b7@renesas.com>
-Subject: Re: [PATCH v4 5/6] pinctrl: renesas: rzg2l: Add RZ/G3L support for selecting
- I3C power source
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 0/7] ASoC: meson: gx: add base support for I2S audio
+ input
+Content-Language: en-US
+To: Mark Brown <broonie@kernel.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Liam Girdwood
+ <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
+ <c18f254a-cdcb-4a1f-867c-0130a2003e70@sirena.org.uk>
+From: Valerio Setti <vsetti@baylibre.com>
+In-Reply-To: <c18f254a-cdcb-4a1f-867c-0130a2003e70@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 9, 2026, at 12:37, Diogo Ivo wrote:
-> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
-> pin controller provides a register to select between these two options.
-> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
-> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
-> power source on RZ/G3L SoC.
->
-> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+On 12/16/26 1:03 PM, Mark Brown wrote:
+> On Wed, Dec 16, 2026 at 12:16:18PM +0100, Valerio Setti wrote:
+>> This series is the 2nd part of the initial RFC [1] proposed to add audio
+>> input support to the Meson GX SoCs. After the AIU reshaping series [2] that
+>> has recently been merged, this one adds the audio input path itself.
+> 
+> This doesn't apply against current code, please check and resend.
 
-Thanks, will queue in renesas-pinctrl for v7.6.
+Oh, I'm really sorry, I didn't noticed that you already applied the 
+series to 'for-7.5' branch.
+I will update the series and just send the difference.
+Thanks for the notification.
 
-Gr{oetje,eeting}s,
+-- 
+Valerio
 
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
