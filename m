@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438354;
-	b=HYGnp1SieC7SclVgl/QMnbOHLYuy/KOWYLp/F4H/1xThS64/2VMdHS9KBmd6VADpuWOB
-	 V5geWIlfc3Kq2z1zYDJSbte7yQrKx57iUZ+wJnIIvPnxClfUT0GZjdoEpCXQiiDxNI9td
-	 IelwSi2+ioe2V8xGsNkg/fofZsVm1D6B3kSW9Gb9h08x0qcDufetL3xS5Cj3LxhnOEBUv
-	 T7dy8/2gfmjZvH4mN9wYH7+vMsS4bdEl/uRfjY1/lIB9QCBw4NeZX2aFhRu1lLCjvkmDl
-	 /7Cd3F/vUheHOoca/4r1H9QpC4+5xHXYT9PjKHLpx7YMGcvkufUXaP/5H4WKkpL42Tw==
+	t=1797438398;
+	b=hMYdJjFlVUSC9/JCuO+q7T21LzyBfC5Tjq02ME7X5JceQAbWtkDltg1GsIPZj52o1vYa
+	 yNaFTVCFOd3k6ULNAHmaP1/Xn6pGyAqLP+zoahF3sZGST1VrrjhlX4vj3e0LdRPx0cZQk
+	 xJtvmBCyO4mWvOB+OzcoN1fmXWQp3JV5ZN+SLM8v4twjjm4Bw8WtizGod0i+vqFyYpv6n
+	 4Kpx5vt2PVmJlSWtvDhj6WHJMKmKzdJt258cJAo/Ph7Z1cyG6spRqV5Qo0m9Vm7tImGbj
+	 r2FJ+oYb5k7Fnu0agKPsAlajA2d3StSmSrwp5TxFAXAExKhFi+vLrQoyofVhonNdoWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438354;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=XoinqkKpqQpjcaEL0KpwEO/VufMPmeej7jtw7tuN5KGXw2xtyApRT9E0rAvS12CsDw9K
-	 GYOHJLbMm8ZGtpI06YCqAvTO0Li6dsCoXidMItxzEXJt2Z4/U2yGxVFz1wQUQb/EOTuZL
-	 dezSzck1Q1UUGc3lOyG6zTYMfTK4XIJSyBxluQMbLEVoA/OdkRa09HoFklpxkgJ8VYHFo
-	 ztWNbhtLdMg3qB5JDsWE02NcgaiG3r956JzkPfYbqp+Q5ABebn3mgYTQSebLJpLtt7wJJ
-	 GkIQGhkNTxEad7l5ZN0J4t5i1BMIELZc2svt9OQts2hzkMd2QUYQXTeTYNeUPopYUfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438398;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=4NUEbncVdWriuuUmW9IZjFYGA8r4mVusW1JgkcrcTsg=;
+	b=pM1SCl5mrVG02ghm9Sx0gfc3bq/zuVHxGBBw04TRR1g4cR4lngKp5BIAM2VYsvWUjfDt
+	 v3n6uF8HomR+ktPG7jYD9VkXdu/Xpgf/NlSZKYufD1ytuLABgjBrlYadmBIKTZ2KIi2wp
+	 0h3G9n5eKkhOblZm/sSssKoqcybX9rk4Ee+57Uleen1wwzZSuTzjhT5Ya5Ejf2hH8VENj
+	 41QT32l7sPk9oos7deeRuxO4enVc87A4GwtaMMJmto0OZPWhpnr8azNo+spnpS+XwRHcm
+	 kt5dB9B4QfzfWyhiUEM1A3MJZVivM8k9R9c7KZYCh8UFCv9UZjsTYlmtU0W2e1AcDrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Z/RSTEXt";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Z/RSTEXt";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VPNUgaGP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VRCDZEBy;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD04606A31D;
-	Wed, 16 Dec 2026 16:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD04606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9645606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:26:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9645606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z/RSTEXt;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z/RSTEXt
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id AB1EF1F822;
-	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797438351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=ExPSPgp87Zfia79Ecftvs+HmR73Ii5dvazhq/3ulUYK2YVXPdjWy8Vd0Njv2o73ORFpbL2
-	r332Nd/iXx92hsc2zM+Du2T9rtoOl/xlWcYbW9Vhenmo0ZfGKn/q79EYXlUrKSrmQPpYz7
-	Qg0/pIiWkgSnfoonDx2GpuoxbS3C1MM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797438351;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=Z/RSTEXtf+f6zBKwBFDvQLqofBIa2KrNiLED5BFL70hdRYz6xI3v3ViBqDqUdAZZgzcGZx
-	QIP8cFaZCbN3hMAA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797438351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=ExPSPgp87Zfia79Ecftvs+HmR73Ii5dvazhq/3ulUYK2YVXPdjWy8Vd0Njv2o73ORFpbL2
-	r332Nd/iXx92hsc2zM+Du2T9rtoOl/xlWcYbW9Vhenmo0ZfGKn/q79EYXlUrKSrmQPpYz7
-	Qg0/pIiWkgSnfoonDx2GpuoxbS3C1MM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797438351;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=Z/RSTEXtf+f6zBKwBFDvQLqofBIa2KrNiLED5BFL70hdRYz6xI3v3ViBqDqUdAZZgzcGZx
-	QIP8cFaZCbN3hMAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9181113505;
-	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Af0CIY+7ImslHgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 16:25:51 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 3772A13D9F0; Wed, 16 Dec 2026 17:25:51 +0100 (CET)
-Date: Wed, 16 Dec 2026 17:25:51 +0100
-From: Jan Kara <jack@suse.cz>
-To: Theodore Tso <tytso@mit.edu>
-Cc: Jan Kara <jack@suse.cz>, Lingxing Guo <lingxing.guo@linux.dev>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
-Message-ID: <kc56qvbeywk3o36co6yvggfk4337ivhzhckxrccc7ekgoivwlq@5hcekv3qzvac>
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261210085302.1836366-1-lingxing.guo@linux.dev>
- <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
- <ayIt9YfJQh8igazl@mit.edu>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VPNUgaGP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VRCDZEBy
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFp6kT1970417
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:26:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	4NUEbncVdWriuuUmW9IZjFYGA8r4mVusW1JgkcrcTsg=; b=VPNUgaGPFK3cr3J2
+	arveynh/NKGWT1Gd8r/9dXIMaXVaeK7B8uR53VFCoC5c7nNZI4atLalTtI6k+4jb
+	XR8EzDXaPpg4q2acFBd3Yrpxe02fGRsHo0ZQF4uS6anz5m1zue6JUs/FqVCmGcaM
+	FXvxTHj04FxE9I+YCn1NQvktO/h8wJAvKOO72LItd3huWb+1QNuwfEE1Y3rT3NP3
+	DEg1zC8oymOsdV91rL8aXyHagV8/MTCE1etLAvQur5n+PFBxu5XiQUEEmYa8uPkd
+	34NCyKtlv8I/Zj+KBbHoiowIZ+ynL5lf5qWVqYKFSpNH82Paift/Nf5TkqNllyrG
+	b6T+uQ==
+Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9h0hq4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:26:36 +0000 (GMT)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9a12aa8ec06so21128241.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:26:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797438396; x=1798043196; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4NUEbncVdWriuuUmW9IZjFYGA8r4mVusW1JgkcrcTsg=;
+        b=VRCDZEBycjlK2ymIyQ9qKsTClpy47x9xOvZ7k0dxGL1VbtbYC1kF8aL4fz0f0oLmiT
+         MGZPD11bC9O5H9y5YjoVMDLIy9v7s9DgcBu/PrdxR9OPTZvVOe8deTphsFwPpY6gjJf+
+         ZoXWDFemt1YJwxsezr7PJ/92UW1mN9Jc15u/hPV7DZfJcgET51WOUUUAD0f+m87QQ+bW
+         bHAlSulaWzXNZYZ9BFLcmhpjqUdJXBABnj1Egk3wGj9ZUapSziS5DPGhm7N4vRh9a/2w
+         q+ny3CSR4a9iXtrNrkU7xecQEkZ/Qe/sNoNmrbrPBCJquuGPI+Btq7I9xalBXyyD+064
+         J8zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797438396; x=1798043196;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4NUEbncVdWriuuUmW9IZjFYGA8r4mVusW1JgkcrcTsg=;
+        b=KgcNBYAOlcNsCs+UdkmW44MyBfpECbihgdEJf4SMdo7jXWYNzKQ6VlXYYPj0r22hsC
+         s6zRncIfZRR1h+iPYzxfQ/IZjec31fQAXMXpeaIZgS937a4oSm/N7ADlMFCQe2Gxurde
+         1SNwOjCh3vSmTzmul5P3rtcRhlAtMnY+/PSkk+e9Ow4Kbw/BhvID6wuEcgDyggIX6tPu
+         4RC/mP8lE/+jb6UP9u8Yax59nq/SaEN2l+aJdpRufJsogG48lZyCNJdDEN44mX8MxpLw
+         TIFdgl3wIXn7FnRUv2jpWhyCMtB05gvKSi5LNfy6fkdP+ohceAFqlMBplV9I7mkbIRhs
+         i9gQ==
+X-Forwarded-Encrypted: i=1; AL+hErHkz8nHTt/LbXYkrZ3T+deexaazOd6egLfil4A68lBBATRZkUZdx39MlZcF9hqyXmslXQQ+0OlkpyK/SMI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzRgYQ2ZwveisNArlgAb5NMm5njCf7zZ4mVtSjuHNo+v7AhBzx
+	THlHHMY5IeSigrC3vuz4wGBNoriPf44dZy8Lp+gQl5TVkU4uVLlsZixvVpDe0bZg28H2/l8h/6Q
+	n9TP4UjY0/buUdPOkI71uAiugb3xMUW2cNyIyTozzfjIhMnCQ/JPuRbjgqjFPDG4VTy7OUKuccs
+	Y=
+X-Gm-Gg: AZFdTZelkXvjD/W4KNwDi6sNpz2O+XVHSNG3fXNx+Te+XoWJLtdqlbQVIQHmkP5CMAe
+	Ppri1SCFcht1lz8plvfWT++PEPQFRGoE5ksLgTKmD/mmRJh610Tk+5EquAzY2hhP2T0Vl8A30yB
+	t+bdoHHIMtuiGQgRVSWQjT+wPEnFJ+UpdLJa1DJoZhke2uJVfb8WmJnMOHsHvZNKModdq9abD9g
+	LJyO+X3d5Y9mHn7EAjqtrUjDzBrDaFJGqUQPRY7fTeXQFMlhEuRR743XxvfzzxKyu1DI6vkbCQm
+	XgdULoQsVGY7I4UnJJbmWJvqJnXfoVBVKgQe7PzJZIsNW4GiLwkC69H5arvYEitN6se7UI/mYbN
+	4RvmBd+El7XyHr3mPPgeMs3joxJOgt8b1yacA1G5pbpDjqYguur6DOqnLdsh8aKpPuak6pqKsTl
+	/CGkBbmA==
+X-Received: by 2002:a05:6102:a18b:10b0:7db:1f42:1139 with SMTP id ada2fe7eead31-7dbd020e398mr1537846137.2.1797438395963;
+        Wed, 16 Dec 2026 08:26:35 -0800 (PST)
+X-Received: by 2002:a05:6102:a18b:10b0:7db:1f42:1139 with SMTP id ada2fe7eead31-7dbd020e398mr1537808137.2.1797438395484;
+        Wed, 16 Dec 2026 08:26:35 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c9b89630bcsm666753a12.23.2026.12.16.08.26.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 08:26:33 -0800 (PST)
+Message-ID: <4223fab8-13ea-4bfe-8ccd-73dc75b5a4ec@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 17:26:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,95 +117,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayIt9YfJQh8igazl@mit.edu>
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[16];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[suse.cz,linux.dev,dilger.ca,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,goodmis.org,kernel.org,efficios.com,vger.kernel.org];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -11.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] arm64: dts: qcom: hamoa: add labels to the CPU
+ thermal zones
+To: "Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261205224621.950012-1-ingo.kubbilun@gmail.com>
+ <20261205224621.950012-2-ingo.kubbilun@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261205224621.950012-2-ingo.kubbilun@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX0ODu27VU4dbc
+ wSxHv3OzE5S5UTuam8eZrMaDWgrdWhN6eAjQX+gOg8B5izwtRYb/OQnwFCGgzcEXSGRL+mwBrjf
+ 9iM8umcIEhC/EGteTKolG7F7PdsU3tBTjRiWyt+TSA2OE1vX+z27Y7PmVL0N7BiMMWmYnrHTL+s
+ pqSAOsEr8pr7L/8dJXCKOYAI4MuKd85dN+zRWp7xDoBY/t8P4Ps1bTVYZMqB6VrCFroeyuW4rzJ
+ eOdvkfLWX6+WpLWUevyxUHV/FxtzKeoWZ/5RD3vB7J9CM3X6XIjAjmjCu1pLxPrNbylSH8Uq0rj
+ a3K6yKceswf23VErBt8bSm0C01T/s/AEicqgNMsjGDHV3mq0tCNPxr9KEb97/6o8UMbyR6Ki+cB
+ rOg1zzMG8880YMt7GqEQckBiUTy9V+qh9ElHKgV4P2zp8giBl17u0DHkD9C5zG2oHON3sKHHIzq
+ mKF3jQruvBQi81N/HEw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX73maE3kK3SoK
+ ayF6gXpM/CvPpIoLIyew7QklDp6aLSUPHylYUTczI+01RRk2uObYPZUoW9C6Fyfj1MS4SHRAcQ5
+ dnjZ0HAaOgpSV0lwLBdpo7cx94fYd1s=
+X-Authority-Analysis: v=2.4 cv=Xv5vqlF9 c=1 sm=1 tr=0 ts=6b22bbbc cx=c_pps
+ a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=8KxdPC1K-hfj7rwQTngA:9 a=QEXdDO2ut3YA:10 a=TD8TdBvy0hsOASGTdmB-:22
+X-Proofpoint-ORIG-GUID: 4OfBZA2tpunPcPI_rjn32h9MDKVWBf7l
+X-Proofpoint-GUID: 4OfBZA2tpunPcPI_rjn32h9MDKVWBf7l
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 malwarescore=0
+ adultscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
 
-On Wed 16-12-26 01:45:40, Theodore Tso wrote:
-> On Tue, Dec 15, 2026 at 03:00:52PM -0500, Jan Kara wrote:
-> > > Add the NON_EXTENT reason and report the missing counters in the fast
-> > > commit statistics tracepoint. Extend KUnit coverage for directory
-> > > formats, create-only updates, whiteouts and ineligible TID tracking.
-> > 
-> > Adding tests is good but:
-> > 1) The functionality that's easy to test from shell / with xfs_io etc.
-> > should go to fstests.
-> > 
-> > 2) Tests should be a separate commit not to clutter this patch with kernel
-> > functional changes.
+On 12/5/26 11:45 PM, Ingo A. Kubbilun wrote:
+> Board device trees that add trip points or cooling maps to the CPU
+> thermal zones currently have to reference them by path. Add labels so
+> they can be referenced directly.
 > 
-> So there are tradeoffs here.  KUnit tests are much faster to run that
-> xfstests --- it's one of the reasons why for things which can be
-> tested easily using unit tests.  Even if your LLM (with the
-> appropriate agentic skills / instructions) can automatically build
-> S390 kernels and run them under qemu to catch big-endian bugs, or run
-> kvm-xfstests[1], it's *slow* compared to KUnit tests.  (And the AI
-> Slop patches coming from security labs don't seem to care about
-> correctness or verification.  Sigh...)
-> 
-> [1] https://github.com/tytso/teds-kernel-skills/blob/main/skills/kvm-xfstests/SKILL.md
+> An AI coding assistant (Anthropic Claude) drafted this change; I
+> reviewed it and checked that all qcom DTBs still build.
 
-Yeah, I understand your reasons, they are valid, but it's not only that
-fstests are easier to review but also they are easier to generalize for
-other filesystems / other filesystem configurations. As you say it's a
-tradeoff...
+This is something that should go under the --- line to not end
+up forever in the git log
 
-> It is true that the KUnit tests are are much harder to review.  The
-> way I've been dealing with it is a do first pass I filter out the test
-> code, using a script like mbox_filterdiff.py (see attached).  One of
-> the reasons why I've been keeping the fix+test in the same patch is
-> makes it easier to cherry pick or reorder patches, and it also reduces
-> the sheer *number* of commits.
-> 
-> For example, in the course of generating KUnit tests for jbd2, the
-> incidental bugs found while the LLM wrote the KUnit tests, resulted 30
-> bug fix commits, and then when I ran that 30 patch series against
-> Sashiko, it found another 11 pre-existing issues which I also fixed
-> up, for a total of 41 bug fix commits to jbd2.  So the bug fixes found
-> in the course of agentically creating the KUnit test was nearly 3
-> times as many as the commits for the needed to implment the KUnit
-> tests.
-> 
-> I'm still in the process of validating those bug fixes commits and
-> deduping them against the patches that have come in recently, and I'll
-> look at trying to split up the bug fixes themes which can go in
-> separate a few patch series.  But doubling the number of patches (and
-> hence e-mails to linux-ext4) isn't necessarily a feature...
-
-I'm not convinced doubling the number of patches is really a problem (at
-least it's less annoying for me than having to filter patches through a
-complex script ;) and the separation of tests also has the advantage that
-one can just quickly skim through test patches whereas I pay much more
-attention to kernel code changes. But I guess preferences can differ.
-
-								Honza
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Konrad
