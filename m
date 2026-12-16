@@ -1,52 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425447;
-	b=MLv/KPERCTy6s+9pgSmhZGLB7MUhDhdLoKF8MqmB+natNRNnRZKTvOyxnIaqAMZbQ0NN
-	 0rdz7gCyGCMZGO9ZvalumbvA2WmBqmo9DdagmEtr/N38ebucCkcu5bDoJyJzQO3lrfN1i
-	 9zssO+k1zJUPu6xq6w10WCXrBROtJEpTvMX/PISJ/eI1HfVWlJVJabFHscF8SDCeG9ndg
-	 dA4a0tSJdSMwyxSPkILVzRzwvjSy8laO1y8VN/og/cbDO1lWt042ay6aTeW9z/8MHyKuA
-	 QiCsFz/kgmyMgdejlhynve167WuKcv2/f0l2WR1MCtln7yrWwKjJ6oRXEY+SbJ5ADuA==
+	t=1797425523;
+	b=QjH8Cxt5bmuG9MwuamxXXpLPJG0omE9LzHGwsEboF6WIBSLjfMjGmKPDI/pHZUdGPoto
+	 Y5GjPdCFr9bpMmyK9blq3oXMyq/cRCSf9z2NV0MwVOs9Hmpi0OmOQpZoDhhWpXYcPkwYx
+	 fcvRV7IlMKPShpdlrOqKrL65eCG0Y0yiab3VZqzYZ2aoBX6SK+LpwsK5eIqF2LVChD5bp
+	 Vii8xg8MfsyRyeJ6mhQVRH0BYmOrqQljvp2fSmmyQPM20KCBgSKNk2/Atr6rnTH+uQXC5
+	 WPkEKBaoEZO38a18Nb4mkEvJpe62yexfQmvbYzkNNMJF1l4w5FJubTpQbvXrw8gJfzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425523;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=Sqllj4PA1j09S3z6gLfIo4S4lvqwJqkAX9wD9Q6TUtY=;
-	b=A9gYaPnrwW6LmSZolsPLekQ29c79vguA8JZHTVyw565G6y0oiJ49jfNwwLMtEVJzFOAl
-	 fu73qiIXP6ityGE10zE1+JX6G4zyNJM9wwld21R0Wpi65/PRxTmArvyLMhO3yh7NdC+i2
-	 wKkg4uwAZPcRZooge3cP+P9U5gcPvPwMGbh/ucFD6MjkKDvVpSsnb64HE+1FYEdQSfzgo
-	 mpPqw86viGAPhWsrCdsGEtrZxGqCpq9vDf6uVhrLbRxMZKwOES0IcpkgkJukzyHko4gHc
-	 tOazB2vvUftorBaegk4o2q7yJ+Bblk5k9FNH8Gg0Z4b+oaC2ShhpXcrM1yjTJULimPA==
+	bh=g/we8SKSJuI0uqSjL6aBKke87rCCSu+X5sXnRT2yx4o=;
+	b=5Xztksx1l3oNXC7EHo55KHJs1fQgvqs37zGhkPJVmS74Z4e9Fm2+pa/QgvYX5P99GBfE
+	 uVpDqzxIfKghxf6lSXmZaOhtEBbzFPxHgMbvzoHuVRyGEN8jilwRDAi/t/qUVW6zQCFYf
+	 I6oWOxkZJaEYGnT62BZHe2EyAm0q70q/z1nDYCo/tP+1LJFC+dxzZxZ0rAcJEtq9PgUvP
+	 dkJnBKs5fOUolBnj1IqSiAerqqBjdXjwiOs2xcNe7rxW0QzGXGTQJxsA8qNNBvGdi1A6q
+	 bhvRHqYiV0kRKZ0dM6ITcoWh/nmQBm8BRorcpmkD5yDfWdHeyx0O4cLOcqQ4v43GrtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gzoFVFe6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mlx5ECLW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7610F606A31D;
-	Wed, 16 Dec 2026 12:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF11606A320;
+	Wed, 16 Dec 2026 12:52:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gzoFVFe6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17D511F00936;
-	Wed, 16 Dec 2026 12:50:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mlx5ECLW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B71F1F00936;
+	Wed, 16 Dec 2026 12:52:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425447;
-	bh=Sqllj4PA1j09S3z6gLfIo4S4lvqwJqkAX9wD9Q6TUtY=;
+	s=k20260515; t=1797425523;
+	bh=g/we8SKSJuI0uqSjL6aBKke87rCCSu+X5sXnRT2yx4o=;
 	h=Date:From:To:Cc:Subject;
-	b=gzoFVFe6Pyz+0ievj05rTvSeI0sZfmgnFAvUm5fgPBYQpel57uU1805OsMBhMLEB+
-	 khbDvLdfYCBwjyk5OyTIkn7cbnlpeAhKd0TmGVi1BxR+sNYrBem/8Zb3rAV3VSBKfa
-	 41tYAHwtX3TEsxhU3+BoNgEbqYsb0axoyhXE78wkex7DgRHX7JGEcxX+mFtZArMeLI
-	 gdQkMy2elpyDgD63F48LE4xdh+FyIXnCcgUw3TXUMXvyLqTGmOqlPloHrIbTtMXybO
-	 X57ci5LJ1M3Nt/4oyaISYTnoAJLFSpERrYEGBc4mQmrWKD67ujBRunw8CYFJNHhxU5
-	 2VrhSikhoAUUQ==
-Date: Wed, 16 Dec 2026 12:50:43 +0000
+	b=Mlx5ECLWnJ1bbGhQ3RxAkskCmcpE76Ov7UE5uSfNAI03Z1gSoxBvDgujc/5f/WFo6
+	 SyPA1xziWim4Gw8XhzCW2zgqvjjCi6bAyGAd+RjLjYJYglYR+Dz2ZBEv6zMga+p291
+	 RG2sgP+NOVwwUj3I9mjU2qLhxttHcxGFf3l98dJryo87+vUv74O32gBPLwz2qbY050
+	 ZQp8kzQm1mkniAp96Q2T+jX5+AHjHRS87O3+3zj9ssO+ukV2J3LV8pdIBtsr7cSWGX
+	 fWIG6nQd/vjk/rXY9OkxtvQ4EBYTtVeErpvhZbLYlXMQC9IK7j1YkcX7TF+2766Enw
+	 bAH99O2qs0Yeg==
+Date: Wed, 16 Dec 2026 12:51:58 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Simona Vetter <simona.vetter@ffwll.ch>,
-	Intel Graphics <intel-gfx@lists.freedesktop.org>,
-	DRI <dri-devel@lists.freedesktop.org>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Fixes tags need work in the drm-misc tree
-Message-ID: <ayKJI4vaHkgelah4@sirena.org.uk>
+To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Networking <netdev@vger.kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Harshitha Prem <harshitha.prem@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Wei Zhang <wei.zhang@oss.qualcomm.com>
+Subject: linux-next: manual merge of the net-next tree with the mm tree
+Message-ID: <ayKJbmIlKN0EQOR6@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,39 +65,114 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="WjerFrNtujzQCKGr"
+	protocol="application/pgp-signature"; boundary="AqwBjpxn24G3DZVU"
 Content-Disposition: inline
 
 
---WjerFrNtujzQCKGr
-Content-Type: text/plain; charset=us-ascii
+--AqwBjpxn24G3DZVU
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-In commit
+Hi all,
 
-  d0fa875da6215 ("drm/msm/dp: validate modes against the trained link, not the sink's claim")
+Today's linux-next merge of the net-next tree got a conflict in:
 
-Fixes tag
+  .mailmap
 
-  Fixes: c943b4948b58 ("drm/msm/dp: add displayPort driver support"
+between commit:
 
-has these problem(s):
+  a1a23fafd3f83 ("mailmap: map old mail addresses of active MM contributors=
+")
 
-  - Subject has leading but no trailing parentheses
+=66rom the mm tree and commits:
 
---WjerFrNtujzQCKGr
+  dc9bb276b40fa (".mailmap: add entry for Harshitha Prem")
+  a682859874922 (".mailmap: add entry for Wei Zhang")
+
+=66rom the net-next tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc .mailmap
+index 5cf986f61883f,f948e0570af52..0000000000000
+--- a/.mailmap
++++ b/.mailmap
+@@@ -423,9 -389,9 +424,10 @@@ Hans Verkuil <hverkuil@kernel.org> <han
+  Hao Ge <hao.ge@linux.dev> <gehao@kylinos.cn>
+  Haowen Bai <baihaowen88@gmail.com> <baihaowen@meizu.com>
+  Haowen Bai <baihaowen88@gmail.com> <calvin.bai@ugreen.com>
+ -Harry Yoo <harry.yoo@oracle.com> <42.hyeyoo@gmail.com>
+ +Harry Yoo <harry@kernel.org> <42.hyeyoo@gmail.com>
+  Harry Yoo <harry@kernel.org> <harry.yoo@oracle.com>
+ +Harry Yoo <harry@kernel.org> <hyeonggon.yoo@sk.com>
++ Harshitha Prem <harshitha.prem@oss.qualcomm.com> <quic_hprem@quicinc.com>
+  Heiko Carstens <hca@linux.ibm.com> <h.carstens@de.ibm.com>
+  Heiko Carstens <hca@linux.ibm.com> <heiko.carstens@de.ibm.com>
+  Heiko Stuebner <heiko@sntech.de> <heiko.stuebner@bqreaders.com>
+@@@ -581,9 -526,10 +585,11 @@@ Kairui Song <kasong@tencent.com> <kason
+  Kalle Valo <kvalo@kernel.org> <kvalo@codeaurora.org>
+  Kalle Valo <kvalo@kernel.org> <quic_kvalo@quicinc.com>
+  Kalyan Thota <quic_kalyant@quicinc.com> <kalyan_t@codeaurora.org>
+- Karthikeyan Periyasamy <quic_periyasa@quicinc.com> <periyasa@codeaurora.o=
+rg>
++ Kang Yang <kang.yang@oss.qualcomm.com> <quic_kangyang@quicinc.com>
++ Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com> <periyas=
+a@codeaurora.org>
++ Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com> <quic_pe=
+riyasa@quicinc.com>
+  Kathiravan T <quic_kathirav@quicinc.com> <kathirav@codeaurora.org>
+ +Kavita Kavita <kavita.kavita@oss.qualcomm.com> <quic_kkavita@quicinc.com>
+  Kay Sievers <kay.sievers@vrfy.org>
+  Kees Cook <kees@kernel.org> <kees.cook@canonical.com>
+  Kees Cook <kees@kernel.org> <keescook@chromium.org>
+@@@ -828,14 -769,11 +834,16 @@@ Oliver Upton <oupton@kernel.org> <oupto
+  Oliver Upton <oupton@kernel.org> <oliver.upton@linux.dev>
+  Ondrej Mosn=C3=A1=C4=8Dek <omosnacek@gmail.com> <omosnace@redhat.com>
+  Ond=C5=99ej Jirman <megi@xff.cz> <megous@megous.com>
+ +Oscar Salvador <osalvador@suse.de> <osalvador.vilardaga@gmail.com>
+ +Oscar Salvador <osalvador@suse.de> <osalvador@techadventures.net>
+  Oza Pawandeep <quic_poza@quicinc.com> <poza@codeaurora.org>
++ P Praneesh <praneesh.p@oss.qualcomm.com> <ppranees@codeaurora.org>
++ P Praneesh <praneesh.p@oss.qualcomm.com> <quic_ppranees@quicinc.com>
+  Pali Roh=C3=A1r <pali@kernel.org> <pali.rohar@gmail.com>
+  Paolo 'Blaisorblade' Giarrusso <blaisorblade@yahoo.it>
+ +Pasha Tatashin <tatashin@kernel.org> <pasha.tatashin@oracle.com>
+ +Pasha Tatashin <tatashin@kernel.org> <pavel.tatashin@microsoft.com>
+ +Pasha Tatashin <tatashin@kernel.org> <pasha.tatashin@soleen.com>
+  Patrick Mochel <mochel@digitalimplant.org>
+  Paul Burton <paulburton@kernel.org> <paul.burton@imgtec.com>
+  Paul Burton <paulburton@kernel.org> <paul.burton@mips.com>
+@@@ -1125,9 -1056,7 +1139,10 @@@ Wang Yibo <wangyibo@kylinos.cn> <szwyb1
+  WangYuli <wangyuli@aosc.io> <wangyl5933@chinaunicom.cn>
+  WangYuli <wangyuli@aosc.io> <wangyuli@deepin.org>
+  Wei Wang <weiwan@google.com> <weibunny@fb.com>
+ +Wei Yang <richard.weiyang@gmail.com> <richard.weiyang@linux.alibaba.com>
+ +Wei Yang <richard.weiyang@gmail.com> <richardw.yang@linux.intel.com>
+ +Wei Yang <richard.weiyang@gmail.com> <weiyang@linux.vnet.ibm.com>
++ Wei Zhang <wei.zhang@oss.qualcomm.com> <quic_stonez@quicinc.com>
+  Weiwen Hu <huweiwen@linux.alibaba.com> <sehuww@mail.scut.edu.cn>
+  WeiXiong Liao <gmpy.liaowx@gmail.com> <liaoweixiong@allwinnertech.com>
+  Wen Gong <quic_wgong@quicinc.com> <wgong@codeaurora.org>
+
+--AqwBjpxn24G3DZVU
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsiiSIACgkQJNaLcl1U
-h9CqSgf/aOLiEx87YSmsUcLTAyUKxNvma2/659a8m2TaOxJTm05pq/efxhIR73Xg
-waU92vvH0O6tkxSYSc/qI/JMMU9P/DtDDE0p4pHzw6/U3C5Z/fjZGlm6tfGZTr50
-30mVvUEPpgwYft+r3Y3LRVGDusQQ/GVHEVQGgFssqlHcNnpig9DkJ9IStD/QP1ze
-V2H46hZkM0PG+9kr5Xc2NZtx2mzGUqESPt9+QYrCvoQT6qg4f0Jepc+WuDU7cn5u
-SgGxbEwq8YcqjbQKQvZcTo+BgC9umQNdrPS+MRyHtWyZ0LuVjPvqSec9O9X+UQTB
-JnWOdHFTfXLuR6OuU2gB7pW30Wwtmg==
-=PETr
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsiiW0ACgkQJNaLcl1U
+h9DdqAf/ZDIR+ICSV24ac7NGM8b99N6sGXH6hufnXm4/itaD9l5sG8351oJ/QjRf
+HeAkpTnQ6ZDN3f4pSq2Mh5x/C5pwYpPO+bxteotEvWA9W1zCsjPE0AFunbH/rVlv
+CDUFs1cF2S8q77e1kBCN0ycyEKibioXAzNiKVAvBjvkjdMIllmF6E4AIl+OmQT1e
+XqilQq0Z4nhAamD7N+8GYUdm7CntafMDTAr/pUqtxn9Li2807ICi+a+IpjkEWkyc
+VgHVWYjM8IjyacZEURCy+g9cgoYsvRYl+b8uVk5IZp98PORrVWX7vCIO1afuG3+W
+Up/bSFUkQ+O8/2LsqAsgt2Sms6wUwg==
+=TGi3
 -----END PGP SIGNATURE-----
 
---WjerFrNtujzQCKGr--
+--AqwBjpxn24G3DZVU--
