@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455212;
-	b=Mr5xHga504psKSXUKYx5cPV6miOadehzHcnTsQFwSlLIA9Rx1rSO2QuT8fpdd1jdIQq6
-	 A3aTVDv+kwWzv58Z7eR884cyh2lDEpoGxSfVXb7Ue6YyA/zVqHdqxuHiZXdWw7tRNttT7
-	 L9RoL1fc5GErIAxZGbgvaHnx8d1hHBGvhqKsq5fVaI3dQyQ8N/4krBqc+WQtlaVXkzbRT
-	 eSbpkY1fi3kOoeNp6PI5/XG87NRKC9pPokGjK5YGuEyYvEKwaT7ggPXSFAN87mtiQGUqr
-	 W7zurS11GPPra4j1P6hzjTuncojjJXixnjKkAB9EiIm6Iz4uet5+DwRDDqd2ZRUw4Ew==
+	t=1797455244;
+	b=zgG9U++1GhtoChz47jWQJZGur2u3ssPCC5IxluIZmX+nIfbMlAL0c5RIpx3bknICTmZt
+	 vuVWEGmLRgVEnOeKKl2+fDYjLoNt+5y48KcazvN1GJ10UseOgk3LSlxAC1tpUTKC9GSrG
+	 Qg6suOcwKOMyNZ801xPk1rGZhw5CiTYAKYZLAHBdWpPxbDT5YJGaeN9ClkO9lDa+SRD1O
+	 yzTcwQUBLbA/Q8LOJIYf8hKuBi6RaLfQlxyswhYJZDKnmsNVntCvKB7tVyun77tOFNBUU
+	 N6lfDk75UBoAy+lsRKFvRiLlO1q3Y0LOu4Coz7ltf3EgnBp5utEqAhz3+8bLQ+ZYYKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=;
-	b=wVT7uv6FC3jhyTynmdjAxCOpWzZKqrzHKPycuktsL3cMmMuqdyohbOCsIZ/Po+nS4O6q
-	 QNqn8ae07bVN2Jljk/8NP0PnMywuN6OIeQlC0J8ZaPAGljRqKoRuyF7azUNy5IjsZ8WsH
-	 ON0aQBfvmXCxYG4DxBE0gZac+r9PM127RQh0/h+dioVfeoAUV7UknudI7BogcY5xJb9qG
-	 pBSZUL6F9Q9xpm1OB5vpzA6DZTiUfQDnhn6qGXlyOGz5vJMmhu/lVhpEIncHlPDwjFHFd
-	 ST2S/Sb41jOwBrNBrWvPYHI6XSEhbGoFO5IjNleG2wk5Cc3BazII9XmjK9R4PB1Kt6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455244;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=F+6ZJSayUucWc0CiPkNfV5g+EOFAsLfdarsm9eO2b8E=;
+	b=1gUvvZ7OKFm3XqyVxKd4Ajd7u02URqji3V/iVrdqz5cF0xoEB0BQ/IZJwqQubAceIZST
+	 T9ZqzqlkdYsg6KAKv9ykLX7xAvlP969c0xoXCjhuUUYD6L/prU/3HrbGvI6H0PSWw4iB3
+	 xaXgnAaS8AJwmzahecrhaX0jJ9MJtxUaJs9llTwJZCRqdp/xN99AAD/c2URoYTp04NqaL
+	 7BtyhNIW1bpYPRuqKdmvloYEpn08wcBRyRifqORV0SV5+nWzZgTcjSQl8cM9vSbAMNXxB
+	 qeiucUSy1SDUbz83/zK8fHX+czTvboMCcMLwNbssFpAH5SFowFoxE0Sr+X2gtqmFxoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qQ+Dp+Yf;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvnYZlpx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F479606A338
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:06:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F479606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C86606A339
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:07:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qQ+Dp+Yf
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f429e7f22eso14695ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:06:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797455211; x=1798060011; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=;
-        b=qQ+Dp+YfHBoc5YzCbW5Llvc3AfW7n0zgQhBya3ivMslnZEdbll3ogQN0J3/KFIgL0w
-         gvBU2etLy9H8+iv20kqKnZaoScxDwIM4ig4QY8fUgqHQyR9xcB+5NYS+rmW+QcbC5DXv
-         g6c47n42a54p59rYF4LkaZ6c35pun752w6hCYluKF+smBdv0V7F9GpLlNyQ6qsBqIvlV
-         65n3qLxT8YeIn3J5UVKr/qabT5KkZbHRll0yq+miZloB0VIGscOF7uqQPVRjA10FJjeZ
-         hHto0pFBNqbO9i4y63b0QNQY/OD36uyY/MCWUXOxgL5m2acfmizSWt1fPVRjWIggh1wE
-         B/0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797455211; x=1798060011;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=;
-        b=dVWt3Ms7CWT+FwvNoM18IkMllJIE3bM6r0748jSXEskL24Hta/AORiawcJ7uKZtUmh
-         aJ2JCk1Kjt8DuS59c0+qmybBlymHNL5Gu2V/fKl8NIvDORHmmm/z1MNSr0qr8btfdcZm
-         4A/Tmz32q0nMqfD/E8bvNFsVxNrwpm8i5/47pb1LiAaZQ9J18fmisAkpB/BVXNdu8Bgv
-         klXYC5UHVM52UsJGuJ+PFdIMwKwwV9wkMSKtJq/mYQcF3G22Pn4kdRJhcqEkRvEzVEE3
-         28hJzyuOxrRodS+eF2bvTFhXfkaHoqznCPYIuT3gA1fSp8uIYaO0wayKTo/rWep85akS
-         cPYw==
-X-Forwarded-Encrypted: i=1; AL+hErHHzrFZCLJBlOUF5cSH8Us3sIn1gufi88GMYoHwr+OTFQMGiNhSwge+jGWUrkPs8n6BO2fTe+tjo2T85q4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSnNBSC/szD89+dvbd1+WY6EF6smVPWge4G+Igxb0iTc0MXbBd
-	MfGeUIGlx1vaFXctW9O5mD/A4dEsCOui9Mwd0u/tjAZk1UvVpjBtZgS6Faewfwu0BA==
-X-Gm-Gg: AZFdTZcOB6jdGCO8mK9wKWSpAPkWfYDOYBXwOR34GK5Uae54lQb0/KitUFiYEysF5r7
-	fIMr39eYixlqpYrsm3TRYR6CoFwD4UooDkwYkiFqAIvRzteoWqiJ18dIXleoeFaiXogz83WKhxu
-	/IcMYqn5wuaMp4ELWOXJIA2nK8Y5UXZKoijMKUmmRLX2WcExfMAOk46xUENNOnzSm3kwQu3EGar
-	kzBZsvy3iFeW9LbjQhfCs0ECV18CFRyakMDrroD9gNaIKNtt7nfdd2mFRiXZXZLx0iOG1my57xg
-	6JA9NZrAkZf0fPwYijcHLbUEltneKjNHQVDnLQ45ula4QXz9A7j6EKjM37V8KSWcBE7zbyIjLs4
-	5RARIYEGTiKrQaKrLfIDSQ5+tI9kMGhLJjyAAgH7k85U4LvOiqpaxxoFMEcMGTRbJya2Rz9KUHL
-	hQ56HRKcsFy7iFnpxHvCgQCZ78uiYLlukw+SETq0Bk/Ao3qlg2b0gaDaEVtsMWOzVo2ZwCvAHxT
-	7sNWMmwtRZ9WUQUzqG+rX6ybIqzgIayZSyrEWAnj/kAhJ9Ekv76vEjo776uNZVwA7EitMIKoJgI
-	Hs3WIwSILXpNnEKOLCDUkDJ2U371C37dvpursek7txMm7Sg7Qu8ktctNFPSmurjSis7lnFFOrzE
-	z+YiSit5b4IgdsZRy/5oi84w5yRtLDdikVWkHDdNCTUUgdIOdcd9mCC/7ULOMSvmb
-X-Received: by 2002:a17:902:f683:b0:2e5:9bdf:6b65 with SMTP id d9443c01a7336-2f53d93da46mr897015ad.0.1797455210832;
-        Wed, 16 Dec 2026 13:06:50 -0800 (PST)
-Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c3a3sm6128243b3a.5.2026.12.16.13.06.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:06:50 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:06:47 +0000
-From: Samiullah Khawaja <skhawaja@google.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, David Matlack <dmatlack@google.com>, kexec@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] liveupdate: Serialize the number of files using an FLB
-Message-ID: <ayL8OcNuyCXTCpuB@google.com>
-References: <20261216010411.1220204-1-skhawaja@google.com>
- <ayLgasbsQEZZdj1P@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvnYZlpx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C3CE1F0156A
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:07:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797455244;
+	bh=F+6ZJSayUucWc0CiPkNfV5g+EOFAsLfdarsm9eO2b8E=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=GvnYZlpxKL0N/blDQMfw8Qs/UwUO/GDk5Hqtqm6kmcl0EXB/gfwio0kPN8/q3f2Pl
+	 UCLdoAGfp7xb/E3JnbiSnWExlbNh9FVPTZxDkLNvp52XgbntSIZOGK4nRZgAvybihn
+	 mRqEOctFAeS+PLhozCLbXYVq5DXbkSHpj1cupjOkqzt4mKB5mENOr45XVI1wevLM/m
+	 zKBvcRx0bJRoFSrho5Mno9KXbHwyMOweO6A+Yzv0Pd1x72dQMRL068s59gT1UHxzC3
+	 Gds5p4lUUejXVmb+3VxvCgvyYvUo/s3LUkr0g2jhcTIL8WD3Vk9/ZBg6V7W6+zDFpg
+	 G+i9Mx6Kykg3g==
+Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-50a5ee7e950so16761fac.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:07:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHNnNXL6SDbtH3KykaO6rQTJwO5Mm70l2WIFs4EKt7BQ+LKmUwR+/h13xVa2kjUh/kqDdv/x04CkhJvRhw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4Rm9Z9/ZYRH7e1GNDNuOBwhUUEZtcIA9xdE0Ws1+/EHKvA9FW
+	XMZXvyxavz1jpEzApJ0zMszH/kLegjz6L1BjRL/u+Eo4PFbr3fNOpyuaRkdOJQknWN+txjfHQvp
+	Q9z0sXX3mnVnstA9TznkcCiPZD93t/D8=
+X-Received: by 2002:a05:6871:807:b0:4ba:3af1:7033 with SMTP id
+ 586e51a60fabf-508c64431ebmr3979050fac.42.1797455243381; Wed, 16 Dec 2026
+ 13:07:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,30 +59,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <ayLgasbsQEZZdj1P@chrisdown.name>
+References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital> <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
+In-Reply-To: <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
+From: Eric Dumazet <edumazet@kernel.org>
+Date: Wed, 16 Dec 2026 22:07:12 +0100
+X-Gmail-Original-Message-ID: <CAL4Wiip0DjNydVcnx1aF5H6Y-1sMWV--DW0kae1FqxG9ba5vtw@mail.gmail.com>
+X-Gm-Features: Aa3M54o92i48VDVH8ws2WJkTy6w1Xyh0HeTkPtXbcXMEXvQjDKemmKP7AYoin3c
+Message-ID: <CAL4Wiip0DjNydVcnx1aF5H6Y-1sMWV--DW0kae1FqxG9ba5vtw@mail.gmail.com>
+Subject: Re: [PATCH net 2/2] selftests/net: packetdrill: add a TSecr test for
+ ACKs of a request socket
+To: tobias@hueske.digital
+Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 07:03:06PM +0000, Chris Down wrote:
->Hi Samiullah,
+Le lun. 14 d=C3=A9c. 2026 =C3=A0 19:45, Tobias Wiesing via B4 Relay
+<devnull+tobias.hueske.digital@kernel.org> a =C3=A9crit :
 >
->Thanks, I've reproduced .finish() going AWOL in the next kernel when
->holding liveupdate_flb_get_outgoing() across kexec, and have verified that
->this patch fixes it.
+> From: Tobias Wiesing <tobias@hueske.digital>
+>
+> A request socket held in SYN_RECV by TCP_DEFER_ACCEPT answers a
+> keepalive probe with an ACK that carries a new TSval. Data that echoes
+> it must complete the connection.
+>
+> Without the previous patch the data is dropped and accept() returns
+> EAGAIN, for ipv4, ipv4-mapped-ipv6 and ipv6.
+>
+> Signed-off-by: Tobias Wiesing <tobias@hueske.digital>
+> ---
 
-Thanks for testing.
->
->But that said isn't it basically the same in intent as this patch from
->Pasha [0]?
-
-I think that patch is moving the FLB serialization early out of reboot
-so it can be done in early freeze, so intent is maybe different. Also I
-looked at the code and it seems it is still using the shared count, so
-that might not fix it.
->
->Chris
->
->[0]: https://lore.kernel.org/all/20261118212845.2855249-5-pasha.tatashin@soleen.com/
-
-Thanks,
-Sami
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
