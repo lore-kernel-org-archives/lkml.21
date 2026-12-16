@@ -1,89 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421427;
-	b=DAIivLPZN1SYHtPkElcoDnt+GSIrOGe50zTDtiwxdPcdamd2sR7N+ney5HI+zImsMror
-	 FlovnThiovoNdZgw8LkZ+DHyvrvHZ+iK3R3EfioIs9ywqnk3gp9PVEdmlW2APdlGowHYC
-	 BQg0XeV5wVRcs5+/uqLl5CpZ0yTHlV0MAT+z1B81PaQ+ugj/Y1Pq2LRrgY9JSJD5xUgN1
-	 8YVbhiEn2CAqLOOcYR/3WI8Oc2ABmy3xVcQ3vj8JRS8fE48J7hetPuZUCZcob26AuI8Hw
-	 /0KM7HEcAX7PgxAC8IyqWySVB5NHibXdOYTG4ORbJxZJ9WfBCgv45aUE8epoIHpr2Bg==
+	t=1797421487;
+	b=jmtz1ysS73W1G6+N04GV3gsDZtN56KRaFM3duXBRDOes1goHFXXg+bQ+Ech8fmOa1+Nc
+	 Mv5X0eYzdnTFfflbMtP2Mv5tMYv/bL9aKTG11zOognxmWQeC9lIj4JBkfKMLzQJjoBH1S
+	 N+WJwK1VcqOlMFPeXolRCEK3ZXvQgw56zc0H3DAQhwey1PlIShRobQEEikYZqQhdTRHsI
+	 iQyXZSSzls3wZyUF7zPENwOb7kCQp9oYu1SSclE5RBjccu6meSgJEZIJwIWZ1cNwud/Fm
+	 VyUHdC5ZAkF0d8nZ26w446j19sdw6mtbYnRa1mYleXackDsFbTrz0JVovIIfC2OK/Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421427;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nvbXokpkANcw3JYxBu2Rm4lAge8ef8I9FlkzJSb23as=;
-	b=Uy792yzUYXXpDie9I4iaolOEwThdYDZ0dt5/SE1XIVs0wkQljPPwCdIjWKPtoUDpWrr0
-	 iNFUokCS5+rFFDt/XxZ/8ffeOv47isYjrxB974jqHG//Lmcgn0D15DtxYVcMhE+W0Cx7x
-	 w/zIoAvEwZiS6CJC0E+81TgDdbgjsVC8jZyRR3WQze5eVEwwB/Na0wlx3s2QUSZG7L4Hb
-	 XZcwXkeQtf3pBepFUE5J4thOYDhcu65Gjs6onuh1u5me+1Jb0J6/eDirtI2dzWPc41TAG
-	 mqfzUONhHzmyZu7hazZK7YaVBB+QkVFohQ3rZxrV3OrWLmbabQfdqy/XN+ophN7z5dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421487;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=/WFHm08t0kvvm+Ta6Jolia6HrL/uo2G2DLBOyZssAhg=;
+	b=XTypeUvN/69Faf1F/CFsFz/UunDKt1eZbcf/Neb5y2XTbELCfdCYqJTDK84giqlrXqPV
+	 JAI0kO+jnOFXG0xCJ/Ea9Ox0luFedD3g/4QPg25H4GZJuI0vcragDkyyz3FEVmhMki5tj
+	 IRYLzuT9pRmXlSFY2DX9J8oCPYK/KJiSJCZJzdPyplFCYeVbspOmipJSM0rTOoAuH7zyE
+	 8C5DY0ytgP1ROu7t0o56mTXIY72SqGx7hlKljW5ovZzWfQ4lO3biJFAJax+FFPeL0XNYC
+	 /FgbhALZ4hLdYyh+aZwLaiNhNJI/YKfQSX41ZklUGW9ezm6aS3xcGIOzCe/4CFhjpIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IdebG6Ml;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWPPPXnk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F9D606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:43:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F9D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DEB606A31D;
+	Wed, 16 Dec 2026 11:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IdebG6Ml
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491846221ffso1323325f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:43:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797421424; x=1798026224; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nvbXokpkANcw3JYxBu2Rm4lAge8ef8I9FlkzJSb23as=;
-        b=IdebG6Mljv0NE6DGiZU4h3KZmZIZ4f97B7KCApy6p6M3CPAHA2HSEFobNSJ5tSKDLa
-         5nECa5wDTVrt2tRDbqE2jYT61uYLGX9RkHQ2JdEeTFj4eJclnP2WfLI7HacHEw3qwWuU
-         bvKy5A8eVtk6nnaFCz4gPMFiptVAAIo8KCDP1P62nz/4sRJdY3KDZAzADEDy+CClbHvF
-         sgZK9B65wuuAzby2tUrkjymH/ZHU7vHjwjEZ8rCwu08jpvj1Vg2xgEjx+IolYoZU7Svb
-         mMnTfQ/80Qz7+V40dEENaMNfcbWrbN+AcuhrI1RdRWq48sIFB8aWZ3CMcQruzkz39o6N
-         wnqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797421424; x=1798026224;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nvbXokpkANcw3JYxBu2Rm4lAge8ef8I9FlkzJSb23as=;
-        b=m8qWQa4VoKqO/CFeaJRp6UDJFZ0hkCmCts5U6TBme9CTtIQSxECiyusxmfjoYsWp7X
-         p1/dxE++ijz4yB4e9P7ZpdwS0Wy8Mw+KjrDipOZCetNfaW2DckQf6gwhWVgbQSp6m/a2
-         KBfugwdUkav+fxcWwsg9Dk8u+L7YeNIk2W77A8mrQBRDdRa+aPot/CbYVP6cz+4Ixp0J
-         QDudx28EyMIwS8LL9Xf96pXhK6a4dk6VWDL2mnpF5dEF9CYPfuUuIQsncvghfnbbZUhI
-         3j/9Vlzbz8vTqNAzqVXNIQFPQwEHAGCUzsaOy8V3MqToVuePtl7bQwqOTiaZ69naasdM
-         bBdQ==
-X-Forwarded-Encrypted: i=1; AL+hErE8XFXpM2oq5nAeWMqri4HeoblcDr9DB5vM2AXR8t8Ie7e3rfKwq/2Ui/jflpUy4nheKaPbVvGsl7tTsC4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEknLH9+J6M4wwQ9XrGWgHdAgGRhuEXOfczAZN2f/kaDe5/Usys
-	XD5E+NTausoLCgBoeUNYC9zFHFOupR2JtYPg3RJjK1BVWS2AsgG+woTAYr19ikQtRW8=
-X-Gm-Gg: AZFdTZeQHJgv6Vh5jphFgw7uMGlx+pEt9fvz/HQlGBrLb3NR13kTTsh2H72FtcInxp8
-	6Rx+lpuHhIO0BLhkWlLn2dTNfjaXJST2DsQ3JQKqZ3oGE8i6lz3z205equ7ZUFZEo97xZmNvXn5
-	+pFDtAQDeVGlN6jYlVVV194Kf/JMWVQgyympjUzuYPfvnXb9Ucr22MoStVelj90xQ9FmSfyvBF4
-	SQDaCvV9MP++7eZedjHSR8u384K258R8NIL1E+rY3jjq8fUp4d+TLfsmYsX83WMRm88/3E6PCaa
-	KGGELsUqShzP86+1qeDnEeXWimpH4UUJOi9wbbY/AgWfAZAqD1qu/jwX2mQuOsED7tgAaJQR5IB
-	2Q1+YuNTY8d3Pyqrl4QsBCMM0ElPZrRlsNqfYO1hd7ADsXnAoo1t5KFVQ2FrsTbBVkZLc+vgu/b
-	sXxsXCQ3IFjV7DwJz0Xi/FftDrpZpRX78aaoumaRfZjdwRybu6NzX+9fgyrjEyGaqFsErrga8L0
-	YtLAUvxwHZ9lK341fY5X67hOi2GZjy4QeFAZ0CtsQGkZL4Hm0bN1vO1EjHmiFN/hG4Z57ETh+4j
-	E6vUHaf7wpX1eaS+lpVsXCShsQjc3uToQ5ncZOV5iKHkdpswM/QnlMMxrZKb7efrc0qDqHAyBd9
-	vLO/F
-X-Received: by 2002:a05:6000:4b1a:b0:4a6:d298:8328 with SMTP id ffacd0b85a97d-4ea5cea91a0mr4767218f8f.54.1797421424333;
-        Wed, 16 Dec 2026 03:43:44 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm4626922f8f.43.2026.12.16.03.43.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:43:43 -0800 (PST)
-Message-ID: <e2b7bf5b-1abe-4625-a574-c2dd7e51df40@linaro.org>
-Date: Wed, 16 Dec 2026 13:43:41 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWPPPXnk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909231F01562;
+	Wed, 16 Dec 2026 11:44:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797421487;
+	bh=/WFHm08t0kvvm+Ta6Jolia6HrL/uo2G2DLBOyZssAhg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QWPPPXnkPDxIBndqM01zSTEDEvZT+V1cOajI2jkWN1Pbttagsvb6YainVTE8XV/Xw
+	 SV63E3PTy4hOmem7AvmaxL+ZZv3XnbAGO3aUkrbrVEB13obRmIrYPDDECsdEG/7+oO
+	 rwF2nPDuHfS4lSUa1KCWlzZK0q9TvLSW611CAGmoUpQaD7Tiw/+IN7b+8SNwhCpEKQ
+	 hdJSZJrdjXzq2SGS7SrsEeHGqGpl0R4Z9lYPoQL8Eb5W1hF4ZNOZVp2znPSKEBGx99
+	 s0r/m0NgqcFRuW7Iu3c97RWRRyfQeOEDntpRk9th4KmY0zdli2l4sDi/taqLK0VKjA
+	 TRRAP4oxGHkVw==
+Date: Wed, 16 Dec 2026 11:44:34 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Graeme Gregory <gg@slimlogic.co.uk>,
+	Eduardo Candelaria <jedu@slimlogic.co.uk>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>, linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] regulator: tps65910: Fix OOB read and bit shift in
+ external sleep config
+Message-ID: <868cbc9c-5039-4657-a466-652e541e992a@sirena.org.uk>
+References: <20261213174258.3583965-1-lee@kernel.org>
+ <179727868471.34690.10297018807437620157.b4-ty@b4>
+ <20261216091406.GJ87716@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,79 +68,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/7] thermal/drivers/samsung: acpm-tmu: OR pending bits
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-5-46402d9fa4d8@linaro.org>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-5-46402d9fa4d8@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
- 
-> -static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
-> +static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
-
-nit: now that it returns the bits, acpm_tmu_get_and_clear_pending_irq()
-would say so
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yEaHDLsAfUKaajIm"
+Content-Disposition: inline
+In-Reply-To: <20261216091406.GJ87716@kernel.org>
+X-Cookie: Auction:
 
 
->  {
->  	struct acpm_tmu_priv *priv = sensor->priv;
->  	const struct acpm_tmu_ops *ops = &priv->handle->ops->tmu;
->  	unsigned long mask = sensor->group->mask;
-> -	bool pending_irq = false;
-> +	u32 pending = 0;
->  	int i, ret;
->  	u32 val;
->  
-> @@ -433,16 +433,13 @@ static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
->  	for_each_set_bit(i, &mask, EXYNOS_TMU_SENSORS_MAX_COUNT) {
->  		ret = regmap_field_read(priv->regmap_fields[i], &val);
->  		if (ret)
-> -			return false;
-> +			return 0;
->  
-> -		if (val) {
-> -			pending_irq = true;
-> -			break;
-> -		}
-> +		pending |= val;
->  	}
->  
-> -	if (!pending_irq)
-> -		return false;
-> +	if (!pending)
-> +		return 0;
->  
->  	ret = ops->clear_tz_irq(priv->handle, priv->mbox_chan_id,
->  				sensor->group->id);
-> @@ -450,10 +447,10 @@ static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
->  		dev_err_ratelimited(priv->dev,
->  				    "Sensor %u: failed to clear IRQ (%d)\n",
->  				    sensor->group->id, ret);
-> -		return false;
-> +		return 0;
+--yEaHDLsAfUKaajIm
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-nit: if the clear fails, the bits are still pending, but returning 0
-makes the handler return IRQ_NONE. The level IRQ refires and retries,
-which is fine for a one-off failure, but repeated failures get the
-line disabled as spurious.
+On Wed, Dec 16, 2026 at 09:14:06AM +0000, Lee Jones wrote:
+> On Mon, 14 Dec 2026, Mark Brown wrote:
 
-Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+> > > regulator: tps65910: Fix OOB read and bit shift in external sleep config
+
+> > Applied to
+
+> >    https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+
+> Did you mean to apply this?  I thought you had review comments?
+
+I did, you should fix the binding too but a change there is not going to
+change the code.
+
+--yEaHDLsAfUKaajIm
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsieaEACgkQJNaLcl1U
+h9Ax7gf/dYky8Zq4DhnTcLulFSv3G1a1isIw8ajwmTNFcKJotGYo/+aCkw/MUVkt
+g4rQpaO2FVDCnllLZAmpNUNK4p62ApXiQCq9ba2ujpbOL4fSs09nsdhlRxF3FV1K
+VTC+l3AfLwr6prd3MmWyymvtMLKHZazr2DPIhLAOXeUbh6FVeVqvSKJWecO1E8Br
+mLg673bOKTO8q1D/h2hkogFTEDUaymEZpO3iC56hngUGLBZuQnUZWH9y0wAzk9qs
+Huu9X6Mkd8xZsP5nzU7EVqSLavsx3CrpfGaWPlmDejPTGmaMkQ26EH6CVUczSLjm
+GYbzXQso6Dc6mD3HyZh8BixzeKyLlw==
+=TSKp
+-----END PGP SIGNATURE-----
+
+--yEaHDLsAfUKaajIm--
