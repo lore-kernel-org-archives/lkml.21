@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425873;
-	b=0hfgGBvmq/mPtG/tlaR5VtiH57bUvWeNevCtG4f0mUYAgHiivZUMOFrmS1hiDLgch/PU
-	 iTepidoQfRpK48Djs66Etde4kkHcyisZWGGauQKQifxQ/KKF8AdU3uMYG4WCezKG3W5sM
-	 zV68tmg7/NJvq3t2d/Pa0ECmdvENNoyJeOYOmwoRm4IfGTyuyyIqV+NiRWQzy3DONn6xF
-	 84tYSdPmbE/eANgt/Rugx1xmiPc4GzsmPYtXtljGnNiayLK0zx34GODZLVMqak+LMG0H4
-	 QF73Gf4zl3xTaESedD4jjf62elyk0CZt5YyloHmMVUgfeekwLEIvBC6pbvXpAVvi1/w==
+	t=1797425881;
+	b=H9RHhKxofR6czzeC1A5j2pjqG20g7vj8DfMbtnGY3nrzFlJuomLECTA6LoERkxQbV1hz
+	 31o9XAnzMeoj+VkVltTHM9fd/sRGIFrQ23scItkra1b57ZJcoqSUqwFXjaJAUryw3CEHH
+	 aG8ZNEDZP9rap+dHvSVPr2SBDwNQQu17BBbpxk54bbNiBfiMbxr9RuVIhAgnYULJNBQx0
+	 /e8xgwi3sORKAsMvt4lmFJOj20b7dPugELfgON5Y3AjWKi3xtkjX2+onksWSXob6Tgztg
+	 ZyBMMU9l4RiZl8Qyte+1AN7Aeut424rEUZQ6Pmc5OOJFCLYsshuP9wwZRYC6RXayPCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425873;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Bqe/+Fs+fUbGg6hGBGKDF5Yo3iHQIt8zBCmNwEZB4Zg=;
-	b=gldvhQGhAa8BgSQaIDgJYTzEBRrYCezFatOxj6wQrvyk3b4lBoFGbrwiq3rZGUCTKE7u
-	 GHBNPFjY96VLp6zQV4Jg1TTKgJzC6xlGx0VBYd2gpDA+WuaOz8ssp8Cb26sl3xFmNYvZO
-	 WtlUBqduh0lK6D+nWU5Ga5eQ3L8BTkjMRARySeZQFJky+1e8x4nzAl76r2K3Y/pFRmLtv
-	 fpH81XbUbZGuBS6xH8XlwvaA1oiu565szU0gwQZEHTJQJ+xSzIdoZtwS46odh2aiNS7Z8
-	 2KUqhToUhQX1rDBLWBWC6F4MXUY/IJOh1gd9Xoql0hbLdRbjmSoDVhQrmhYCR/fH7hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425881;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=Xv1IpCGlIOIxI0VqJybDSSbqUOFsVj1V/9oQIkXATvo=;
+	b=Dhi6EHxFo8ch6onVMqh0ESR2etYwjVYsSYXXigEY7dE9WVidCEYsI9o0mPaaVho9pkZc
+	 mLUoYlGyFSjbBsMQwO0TdVXqrEHWZEm/PYRtJDn4J79tQ+UEt3+DfzFfqigGUp+75P7u7
+	 YpdDzMfKSajEZcG5bbUj/StZ8tNea4f3OWIU1JyN/wF8x5KTtKj+x4z+fNohPj8IKpzAo
+	 T3oFHIsct/e/T7MNmTmijT0nf7pTsClRdUINbNgYSlc28VIxVJCoNGOhIGxED/sv56DZQ
+	 WwSCfZFf10Yh+QDtSnEH51JZY10OckEGzT73SwJbTRW9KjtEQqfwimiIDZtkhK2MNNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z31ZtofJ;
-	arc=none smtp.remote-ip=91.218.175.11
-Received: from mta0.migadu.com (out-11.mta0.migadu.com [91.218.175.11])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MD4/XyHf";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E634606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E634606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD83606A31D;
+	Wed, 16 Dec 2026 12:58:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z31ZtofJ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=X/md9qt5QDRIp4UqUm8X3JS1WacdLJhvB+//78YWUIU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797425870; v=1; x=1798030670;
- b=Z31ZtofJ1jdN0OgYkznrBd9Umsb0UWThMVtCHpzoBfDIFjSUzTub1deud0gJKjVMcu5HpsLA
- qQD5cS/lUwdq7/Zp9w7cksRxFugrL71IT4TmOeDkVzYn0q0bhgqORQREefPr/qYAaD7U9P8SUij
- dTItFrcXKADJs4QN8s8CalgI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2e63be081ea9da92;
-	Wed, 16 Dec 2026 12:57:49 +0000
-X-Mizu-Trace-ID: 2e63be081ea9da92
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <76e8151e-6ad8-44ef-a9f9-7fe3ce0f8e8f@linux.dev>
-Date: Wed, 16 Dec 2026 20:57:29 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MD4/XyHf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4754A1F00936;
+	Wed, 16 Dec 2026 12:57:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797425880;
+	bh=Xv1IpCGlIOIxI0VqJybDSSbqUOFsVj1V/9oQIkXATvo=;
+	h=Date:From:To:Cc:Subject;
+	b=MD4/XyHf3QNxtz/I6rVFSfOAsPfIrb2TO3CRLHrsseWFVOdUC00nLWwXR3kw8+9SW
+	 S9ZeOIlVljYVq97JmKSrFhZRoGZ4f4vWhIx3654+cjXxBlHQTNJs+X6xJ9O91697Do
+	 jGdctxtqSduB4Qs8ZLWDoknJD0tpr1n6l0AyaCUPITPlpqlMLRI65nHt7RikGPn8Rk
+	 X9WrNBJtqOpnpCW/TC6q7Y+OjbmlgrsNjLeOY6bnXkYqS4riVLL2rgzkiHiYyHFaw+
+	 O7pXcefcz6bhI0sTalmqyFjsdUMIEo3QxvbIfZimJI6SmPlyrfaf2akCUerfbmMZhg
+	 n+4iQI0MRwj7w==
+Date: Wed, 16 Dec 2026 12:57:56 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Takashi Iwai <tiwai@suse.de>
+Cc: Kevin Cuperus <cuperus.kevin@hotmail.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Stephan Lensky <linux@slensky.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
+Subject: linux-next: manual merge of the sound tree with the pm tree
+Message-ID: <ayKK1ECqBRTQWvIU@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,100 +60,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting
- memcg
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>, David Hildenbrand <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Yu Zhao <yuzhao@google.com>,
- Kalesh Singh <kaleshsingh@google.com>, Suren Baghdasaryan
- <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Ridong Chen <chenridong@xiaomi.com>
-References: <20261211073611.3162162-1-ridong.chen@linux.dev>
- <4c75cd3a-b8c4-40dc-a029-6e23fbfdb6f0@linux.alibaba.com>
- <a7559979-0ec6-4220-ac96-3afaa8583ca8@linux.dev>
-In-Reply-To: <a7559979-0ec6-4220-ac96-3afaa8583ca8@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gYcV4+odBL9Mg+MZ"
+Content-Disposition: inline
 
 
+--gYcV4+odBL9Mg+MZ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 12/16/2026 8:28 PM, Ridong Chen wrote:
-> 
-> 
-> On 12/14/2026 4:11 PM, Baolin Wang wrote:
->>
->>
->> On 12/11/26 3:36 PM, Ridong Chen wrote:
->>> From: Ridong Chen <chenridong@xiaomi.com>
->>>
->>> lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
->>> decoded from the shadow entry matches the lruvec of the refaulting
->>> folio.  When a folio is evicted from one memcg and faulted back in from
->>> another, the refault is dropped from the statistics entirely.  This
->>> happens whenever file pages are shared between memcgs, and also when
->>> the evicting memcg has been removed in the meantime: its private ID is
->>> gone, so the shadow resolves to the root lruvec.
->>>
->>> The classic LRU accounts the refault to the memcg that owns the folio
->>> now and only uses the shadow's memcg for the activation decision.
->>> Reading a 200M file in memcg A, reclaiming it, then reading it again
->>> from a sibling memcg B gives:
->>>
->>>                                workingset_refault_file
->>>                             classic   MGLRU   MGLRU, patched
->>>    A kept                    +48648      +0          +48643
->>>    A removed                 +48648      +0          +48643
->>>    read back in A            +48648  +48643          +48643
->>>
->>> Userspace that watches refaults to detect thrashing, such as Android's
->>> LMKD, does not see these refaults.
->>>
->>> Account the refault to the folio's lruvec before looking at the shadow,
->>> like workingset_refault() does.  The per-tier refault stats and the
->>> workingset handling still require the lruvec the folio was evicted
->>> from, since they feed that lruvec's PID controller together with its
->>> eviction stats.
->>>
->>> Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
->>> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
->>> ---
->>
->> Good catch. But I don't think the right Fixes tag is 3af0191a594d, as the 
->> problem already existed before that commit. So I think it should be:
->>
->> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
->>
-> 
-> Hi Baolin,
-> 
-> You're right. I built ac35a4902374 and ran the same test on it: a file
-> read in memcg A, reclaimed, then read back from a sibling memcg B
-> (with A kept or removed) gives +0 workingset_refault_file, while
-> reading it back in A gives about +33K. So the refault was already
-> dropped there, and 3af0191a594d only moved the counter before the
-> recency check.
-> 
-> I'll change the tag to
-> 
-> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-> 
-> in the next version. Thanks for the review!
-> 
-Hi Baolin,
+Hi all,
 
-Andrew has already updated the Fixes tag to ac35a4902374 in
-mm-unstable, so there is no need for a next version.
+Today's linux-next merge of the sound tree got a conflict in:
 
--- 
-Best regards
-Ridong
+  drivers/acpi/scan.c
 
+between commit:
+
+  6af49746dad26 ("ACPI/platform: Add MAX98390 to serial-multi-instantiate")
+
+=66rom the sound tree and commit:
+
+  7a3eb8c45ff17 ("ACPI: Use named initializers for acpi_device_id arrays")
+
+=66rom the pm tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc drivers/acpi/scan.c
+index 491765ce9b3a2,88fc8de616908..0000000000000
+--- a/drivers/acpi/scan.c
++++ b/drivers/acpi/scan.c
+@@@ -1821,20 -1821,22 +1821,22 @@@ static bool acpi_device_enumeration_by_
+  	 * by the drivers/platform/x86/serial-multi-instantiate.c driver, which
+  	 * knows which client device id to use for each resource.
+  	 */
+ -		{"AWDZ8399", },
+ -		{"BSG1160", },
+ -		{"BSG2150", },
+ -		{"CSC3551", },
+ -		{"CSC3554", },
+ -		{"CSC3556", },
+ -		{"CSC3557", },
+ -		{"INT33FE", },
+ -		{"INT3515", },
+ -		{"TXNW2781", },
+ +		{ .id =3D "AWDZ8399" },
+ +		{ .id =3D "BSG1160" },
+ +		{ .id =3D "BSG2150" },
+ +		{ .id =3D "CSC3551" },
+ +		{ .id =3D "CSC3554" },
+ +		{ .id =3D "CSC3556" },
+ +		{ .id =3D "CSC3557" },
+ +		{ .id =3D "INT33FE" },
+ +		{ .id =3D "INT3515" },
+ +		{ .id =3D "TXNW2781" },
+  		/* Non-conforming _HID for Cirrus Logic already released */
+ -		{"CLSA0100", },
+ -		{"CLSA0101", },
+ -		{"CLSA0102", },
+ +		{ .id =3D "CLSA0100" },
+ +		{ .id =3D "CLSA0101" },
+ +		{ .id =3D "CLSA0102" },
++ 		/* Non-conforming _HID for MAX98390 already released by Samsung */
+ -		{"MAX98390", },
+++		{ .id =3D "MAX98390", },
+  	/*
+  	 * Some ACPI devs contain SerialBus resources even though they are not
+  	 * attached to a serial bus at all.
+
+--gYcV4+odBL9Mg+MZ
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsiitQACgkQJNaLcl1U
+h9DSBQf+JAZziFaw29t0LWRosorMXh8zPAWq4wpbILbTqv4reK0RXzDfn1CbkrE+
+eOy0Ye4uTJatqGnMjUDSGiTnn0jJ4RpIXPi6ox6SSWpOb2YkTDmlwaBk4gaRW174
+28I5qfkxK+Ed8pEqZMjv6joBwtVoC6/r5IdmfsR7eB2souTTRWJE4AJwupVQ4JXQ
+15wkHwnv2IQ9h3CcMrt/epTQ3NRimFIfKEnymZOfIrEDgMlj/pC/skTJji0ZDGO6
+lmm4TUyAAvgsQzwYdoxPWH6SFqqtc9Erl4+wmejz8VO8EGDshUhF4hl7Uh8OtXAz
+S5sxm0FHQGQ3FoRGgc8YFhst55QfUg==
+=FmWL
+-----END PGP SIGNATURE-----
+
+--gYcV4+odBL9Mg+MZ--
