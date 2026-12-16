@@ -1,71 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418201;
-	b=M9O+XEj0fSahoZXH6sitCUc38t/TiSDDRWBAU7eMXQrCovOJ82vGBOUCU7ESWNw1nPhy
-	 +6iYL3jeJd4yrt2R20YFeQhsWTJTcPKtmYSXib2EWvseOSlOyJB0kSJsUYLhFnRNC8OB/
-	 SlNpxalRtsrKY2rYMKOQ+gxNFQqdSmyhoj72dz4DKmg5ieuI6rV2nyONKpEATY62A5xT8
-	 59efUnXj6w65w3n0DB00oxTEfO6ODLvQ/cBwMe1SFbjTI0xYKyO2Tvv8f7FcyOLXBlq3N
-	 BbJpMCuuqVLzx4abX+h3iBlVn51ojif9JZcGrjj5WeEJrDsbRQ3qpK82k8SNRmeGxew==
+	t=1797418237;
+	b=H/WKU/pemf+igsXDB6PIpbwZRkERnZAnrTB+MOBKpjlpnRCkhcvGAJiJuF8D6PU6sJA+
+	 imPBaKyDVQiuVgh1ttaLICzFxDaxlseMrTQG2GPHWoaGxyXOqLqPxExmQLGGKCpXZ9Mqe
+	 W3FMbhDCeVG56mEnBcqDd7VKB8Rum9iODj9di22AUzF4rjEpZFSS+YzZMe5CYAOUqGC3X
+	 XzqIFMSeaOBeWoANCLxUZu/Zjm5qPeisvPjpsgQ6TR5rh2EAFExU8Ktz+6hN54b1TUDW6
+	 B9dRSxiPwrI3KUpspHNwsRnCPf5/lRixl3c8e8vanNU1oSFQPHzNGc0aSD5jODW/lhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418201;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vmsaK6PQWNxHt6m/1aczjx+f6XkgvD5EyaNVImTp3F8=;
-	b=cq6xWIPRDtA2KzNt5KIEYNlj8Kbvp3KfWOZ1IdSZunEf/W3LeGmPfRE/0rK7KgB7Q6uX
-	 qLJTt77rpG0MpfsmujHu0kdrxykI66IIT9fUgpam0Y+HfkpKBYUgt6nSyGzqDgrBZQXJA
-	 BUhXjWiLbQ64qxGdKCHjEO3gM+3YVzyHu5NVB3GIo6CtpLASKyHui5c0yZIFYHUGG6yuX
-	 ZZA4iiU7y5nH0eBv5y0FNfTThsbrrVv5i6TQjlMYlpi6inAFj0VzaqBVjWw9TWxS6a3xk
-	 4Q6VquOzXikTVCXTcTig9lAvhrZJZeNJtc/3twCpcztrI+Ly30VQyDPN9lNG1V+h5LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418237;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Zcy/tgOyhwPO48BidjYj3SgHanIj6iRl0YchL/J+Tp4=;
+	b=vPaG/WBY5nL3FlwUFm0pvCzP8WJfkOwE2Gpke1zDU5xhl0EemMUo2O9WosTPTeGgfrzm
+	 fHdzD1LfUqUwFev0zEOB6s4V3rks7yPP4S7LrDeD64HIj2jwcfBDYGnnuDqhBDWxljl8c
+	 dCJs98tOfNcIDiQC/aQHbi/mJcpxq1P+9Ta9TXYLtt6TB/0g6aN/wseQUw0fxT+iydC5v
+	 lbnBsjmnPaWl2FVPFVy1QDtOrWu4aZ4UvpEzGFe8gk0ErTeVwDn98bCXwJNydrctGl395
+	 Zg9o19m1u0DMuBzOO2gMH/fYJFtCMxf+ZKuiNY4nW/jw8k888MWjnqRECWxrmTcfpRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FrmsmjhJ;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFA2606A32C;
-	Wed, 16 Dec 2026 10:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EFA2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jq9df47LYz20S5;
-	Wed, 16 Dec 2026 18:49:10 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id E5D2B4056B;
-	Wed, 16 Dec 2026 18:49:51 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.50.85.155])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZjHbCJr3LYtBQ--.8987S6;
-	Wed, 16 Dec 2026 18:49:51 +0800 (CST)
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-To: linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Cc: linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	agruenba@redhat.com,
-	tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	hch@infradead.org,
-	brauner@kernel.org,
-	yi.zhang@huawei.com,
-	yi.zhang@huaweicloud.com,
-	yizhang089@gmail.com,
-	chengzhihao1@huawei.com,
-	yangerkun@huawei.com,
-	yukuai@fnnas.com
-Subject: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered path
-Date: Wed, 16 Dec 2026 18:39:10 +0800
-Message-ID: <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB290606A322;
+	Wed, 16 Dec 2026 10:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB290606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FrmsmjhJ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 626221A1ADD;
+	Wed, 16 Dec 2026 10:50:35 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 313F560887;
+	Wed, 16 Dec 2026 10:50:35 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 59029103C0FE9;
+	Wed, 16 Dec 2026 11:50:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797418233; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Zcy/tgOyhwPO48BidjYj3SgHanIj6iRl0YchL/J+Tp4=;
+	b=FrmsmjhJtpUsYyf1EaQa4cRP899nuullrS7uqMlNoQH4jqzGXizY2/ynJ5SrPeTiS2ij7u
+	f12SuYHv04NbXaazqWe42wnm+weXsVdJNRv7+Ut1NT0uKpyTYCik1jEErWiEgsIciTWZHw
+	oMG3kCee6EbobaehiMJDE/du3mCydZhbGGoD8O4GqnIJIn2sA5+LofnjrQDupmsqiU316z
+	tgDjVS8sDc4bGcAywdO94GoaEx+jusnHt1dQCMFpNDEYFPTOnCcwPh2j+N9qi36EDhsz9a
+	MNjq4xWI8IC1eG8Bwu7cgI855ZazoLxxl8eGgkEe2cvV5BVAs9V72Lh86l81Bg==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: theo.lebrun@bootlin.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Madalin Bucur <madalin.bucur@nxp.com>,
+	Marcin Wojtas <marcin.s.wojtas@gmail.com>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	kernel-team@meta.com,
+	Stanislav Fomichev <sdf.kernel@gmail.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	bjorn@kernel.org,
+	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
+	thomas.petazzoni@bootlin.com,
+	alexis.lothore@bootlin.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next 1/5] net: mvneta: Don't set the carrier state off when stopping the MAC
+Date: Wed, 16 Dec 2026 11:50:10 +0100
+Message-ID: <20261216105015.599270-2-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
+References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,87 +92,31 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgBnUZjHbCJr3LYtBQ--.8987S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxZr1fJr4DGry5XFW3ArW8WFg_yoW5XFy8pF
-	98Kw45GrWDX3s09r1xXw1xXr1YyayxJ3y5Ca4fG3ZxCrW5G34a9F4UK3WjyFsxJrZ3Xa4I
-	qF4j9F4UW3W5C3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmY14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
-	8EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS
-	0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2
-	IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0
-	Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kIc2
-	xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
-	JVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67
-	kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY
-	6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjTRNiSHDUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Zhang Yi <yi.zhang@huawei.com>
+mvneta uses phylink, which takes care of managing the link state.
 
-iomap can now materialize the ifs when partially invalidating a dirty
-folio, but a folio without private data is skipped by
-truncate_inode_partial_folio() before ->invalidate_folio() is called.
+Remove the leftover "netif_carrier_off" upon stopping the device, this
+should have zero impact on the behaviour.
 
-Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
-so that iomap_invalidate_folio() is invoked and can clear the invalidated
-range. Clear the flag in ext4_disable_buffered_iomap() when the inode
-leaves the iomap path.
-
-Note that the flag is mapping-wide, so folio_needs_release() now returns
-true for every folio of the mapping and filemap_release_folio() no
-longer short-circuits to true for a folio without an ifs. Instead, it
-reaches iomap_release_folio(), which returns false while the folio is
-dirty and calls ifs_free() otherwise. One side effect is that a dirty
-folio without an ifs can therefore no longer be split, though this is
-also consistent with the traditional buffer_head path, so it should not
-be much of a problem. Most of the other paths that could be affected
-already test for dirty folios themselves, so there is no practical
-impact there. Clean folios are unaffected since ifs_free() is safe with
-or without an ifs.
-
-Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- fs/ext4/inode.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/net/ethernet/marvell/mvneta.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d31..0a4793c7f71b9 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -6260,6 +6260,16 @@ void ext4_enable_buffered_iomap(struct inode *inode)
+diff --git a/drivers/net/ethernet/marvell/mvneta.c b/drivers/net/ethernet/marvell/mvneta.c
+index ef6465ce78a2..5ee8776d6817 100644
+--- a/drivers/net/ethernet/marvell/mvneta.c
++++ b/drivers/net/ethernet/marvell/mvneta.c
+@@ -3861,8 +3861,6 @@ static void mvneta_stop_dev(struct mvneta_port *pp)
+ 		napi_disable(&pp->napi);
+ 	}
  
- 	ext4_set_inode_state(inode, EXT4_STATE_BUFFERED_IOMAP);
+-	netif_carrier_off(pp->dev);
+-
+ 	mvneta_port_down(pp);
+ 	netif_tx_stop_all_queues(pp->dev);
  
-+	/*
-+	 * Let partial invalidation of a dirty folio without an ifs reach
-+	 * iomap_invalidate_folio(), which can create the ifs and clear the
-+	 * dirty bits of the invalidated range, and avoid the race between
-+	 * partial punch and writeback, which could otherwise write to freed
-+	 * and reused blocks and corrupt data.  DAX doesn't use that path.
-+	 */
-+	if (!IS_DAX(inode))
-+		mapping_set_release_always(inode->i_mapping);
-+
- 	/*
- 	 * Install the iomap end_io handler on the shared conversion
- 	 * work.  This is safe at inode initialization and during the
-@@ -6274,6 +6284,9 @@ static void ext4_disable_buffered_iomap(struct inode *inode)
- {
- 	ext4_clear_inode_state(inode, EXT4_STATE_BUFFERED_IOMAP);
- 
-+	/* AS_RELEASE_ALWAYS is only needed while the iomap path is used. */
-+	mapping_clear_release_always(inode->i_mapping);
-+
- 	/*
- 	 * Reinstall the buffer_head end_io handler on the shared
- 	 * conversion work.  This is safe during the buffered I/O path
 -- 
-2.52.0
+2.56.1
 
