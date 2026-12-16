@@ -1,99 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797442236;
-	b=skU4/X2xnl9Z/faTXMbljkWwML1lt0p+i0R4vZDmUcO2Jp/Sf8nMO03PZlNDVJ8PlYRU
-	 HAKqi8shC1xOl9tPJjD2nSlbRWl9toVs5ADlulohm5/hLeUUCvC6bzLxRqj1/8gz8vHhf
-	 c2OAkC6xsMMo9XhbAUJDTVg6CjyHlnsdY7yJ3gnnMpnvABlBMtAjOFr3Ovdc1pyaLPCnd
-	 7lDQCRFAwngcGCXfJ6p+0g/85u/1qCr71lLeNwlnsSiSqiTDOMJ/5fjYHsj3A3E9hmQCS
-	 lImyLBGnKUZ1mnWAOqVulRnx19pw6Q4XCAMapsECN2gNYqSDZjnCWfBfY0vvfbiJLiw==
+	t=1797442319;
+	b=QTkoSqwCb1pO0lSz1Ph86TmsCGOCEP1+ZUXJ2dFgVWVEjdFuPxFDm48zAkg6md8CZGC4
+	 yCd811MGvCHfob0tn8ycayN/PPrzFlBauQG3QA2PgIEf1Hj4+cgmB+8B77xK/NipYvzTi
+	 hwFDx1jullGDf2EEq6QkD1VfO4GrryqHM4ziiAg4WHmQXdjyoHX8UgdYzgirs+o8yBe+K
+	 kUpHDzp5c9WOILMZKevBRGLlA/nNowCNPx+M6WKTPvxfT7/LZ4lB7XZmVMymzSr8FBQoF
+	 l2WDX89euEQ5D/5hX2Bps0ULcE0r7BlZN0CiZZEQJSK7Cz/WnlMv9rcF4S9JCXvt7cg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+bqB8Xze3bndpScpE1+nZODYAECsxAEXgjA7eU7T2Io=;
-	b=36tC1RyHGDiG8iPjkOqlvynkq5zvqqWfP8amdpQ8tZHlQfNuqBi6+C/mumgr6P3EAaVd
-	 Zrxgm+YqeSt2G++QXIEzcSZwnzbN8VXqjM6dQ9QwUkQyok6k5GFhXhg2/KSQAuX5DO62D
-	 sPsTM0B9VwdtHzTQz/Uuiz+elBxj3AcaS+4uccpVtrxGEgzZqxvMDqIBiAWngs1BqvU7r
-	 teQqTHcwpeRcths73LPPDfonDgrRZ3nWA5qBkhShOfGQtRgOJozXz6jKS9IPxfueiT999
-	 ehD6amT2NcGc9LMSf9FTJ758bbOa4jcu1QexzYP8/Bl0lAa8bPoDiz3EXFs11BIsifQ==
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vLP7IizXb9tZ/38ZlTDebSZ8ckwMk5xK9Qac74OD/iU=;
+	b=fGPZyfaIqIunxgsftyKPuhyTOguwOk0wB00380X9g5WdaPMUomY0tOjLDWAv8BToHmF8
+	 g2qHSGIXKPN0RpWqYErIxAFd1sttA+y5RefBHPlcbXb/g3H1obpTDsbDIRazNjV3C+1Bw
+	 Rua3OiKHN0/rkD07UAM7prJ3EokRLGzjooBsCKF2k0kJn77kSW7GkAZYPTRMRk7Z0xzqz
+	 Ucn5F3M6mCS2lhfsLEG7iXZE8KUKqYU3JsTb0suuzqdSMhoXLZvXLsx70fIwT/dpvRY07
+	 l2taJmsz7Q5Wul/7aWJFuk3702ysPX0rufIKBgKQw9OvNW5FNEfBkFEKKMEZ0s90mew==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HO3XaeOR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MpenF9TF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
+Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967CD606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 967CD606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3AB606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:31:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD3AB606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HO3XaeOR
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b7c4178744so9036277b3.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:30:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797442234; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MpenF9TF
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99e145569c6so485881241.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:31:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797442318; cv=none;
         d=google.com; s=arc-20260327;
-        b=Q2iruXNAVFkd2dLChFsPJxeAMnNKYlXqG2jIsMw1OXfxpeJPwMeIH9iEwje3FiKWSs
-         0aUKcKzE8W1jxSOYItL96+0mQAaW27j2XJnrisgm+9K8KPITOCAl19+/KkYtvSlvnMP2
-         dhqaaa2UP3tRhwu79DxPkxsB8kNt92zL9689gFWmpeGQcm+oyWFIfZkLdNi+vqJSXy0n
-         4WTPqPVtcGGHptZfbkNVeYMIiOERfSPvB5vwePNmzERMeLTZ5c9RVIrovOr4CLOhNCn5
-         ee7nh+7MAnVHqWniHQwpybH84lsroosE+ok6elCMd8WLZZ8URkNMdTuk2lQQembAbePt
-         3S1g==
+        b=oQctFIlQpDSNkYlqLMLMSZ20Mo6UWwIzUKsBeN1qHSHIu6jlMjKSSyl2pNpkykwacZ
+         Pn8o/8jdgZeRQhPDH/hc0wxrkNFfgJxWZjE5+jdZi16af+On45uQiOVt7iuZo3E/5WYX
+         LhNOWEX981TSd8SJQVvAeomtT31Y1KpZjkAUM5oiNn1q2bqwHSVkPpEuI2f4HnLl+M2b
+         v7cskO1Sdut3vCReParVKJyJVoFQflgCpyo07wXOrXESO37cO+wh+miBMi1NLJMi4zHV
+         2e02KBEyeIxvkqcbLtqXqzFEF8xD+ovl/rJD3eGe3ciOKchKwa+9M+yQdD3UKV+rEZEE
+         /OBQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+bqB8Xze3bndpScpE1+nZODYAECsxAEXgjA7eU7T2Io=;
-        fh=TGcyEWmKZ8RB3JgblgJmxlBn9EgPsBcQQEPxVTHR3IQ=;
-        b=oB/5dLmJHug9sPGkSLOnRV+zJesEewK97RvTlkSwOeVqBnFCJ3JLhxBfDzQ7asMZwL
-         GJNcMYCNAqsMf/Nwu1kXBcN6YG5qyg7IA47naWxpQ6dTg1QyU1OMI3d5hmEt6325ytgh
-         clbDoiabTMhsG/LVHgWfPTursyAz/mddrlkGzIMEkmFwb2wovTX/QTjgCOFAPNZV9X3D
-         8B0ahf2xYdGukCgiQTMU6+adgfamWDlDEks1A86Hjm7xkhydu3X6YeZwH1Q1o5IF6CI5
-         vQLiIUFyh8z2hAWMYnUIG/fygbnSXAXwZWNCNt7Qra1FPOMq440Px81ktmTFXw1Sg8Zl
-         Ggiw==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vLP7IizXb9tZ/38ZlTDebSZ8ckwMk5xK9Qac74OD/iU=;
+        fh=13j1FD0XRumGCwUeb9KZ/vMWA2RO97GzNxoARyYsRqo=;
+        b=iVov5ngoDVmX23ji4XwjENgbuko52ShVpyzk4mBWC67C0w8B2+oAxIauZQVdLyiiWX
+         m55JDdNuFM3utyI5XSvmkWRt1xMRL2grazN7vSTQJj0YUxMlDhDfOcOPhUP/yj4jmjYT
+         Zz8h34cyfNu1GA4zP7XACJkevqliI4oMcqdbIodjsWz26rltR2HJrNJkDO4Xa1955e3R
+         uBttzDx/PW5uFZFseq957ppVC7V1c9x3vO20fDlFCcCjhPVxdu7uCCrkOqRmaTGQRcDq
+         cIg8cZNQsCspDfXHcugL6L9VPgAkQoqUXXUP4F6YWP39knRdRSJUWlZxxFooD+tJQytZ
+         vLWA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442234; x=1798047034; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+bqB8Xze3bndpScpE1+nZODYAECsxAEXgjA7eU7T2Io=;
-        b=HO3XaeORy+kdMTW+b8II5k/P1kV0OvBlbs/ufBYNWkHcyCFvf9jRgt6wfrn3Hh6Tl8
-         py5NtBgcgyvRby2IqtQIfMJjh2AJGvIQpLhye2TB/Noc2aqDd3DfOdDLhX1LPtwF5JgA
-         Zvp32mPC/7107IqwOXJeQEMoX5vez9t0zpFXYyXFi2GlJX8Vy47yRYaamamzmsbfMIPr
-         h/7jWg2hblefvUceVAZxE3Qz1+3v7cxISECrwEwI7bFsBZdqFzXrZnMyuPvoKeNNVfZK
-         pC5x4P1AV8hXzjf//X7EeTj11GYmKNmANDch1nRtBu3928g1E0kijiF8v27nJRyqt/VX
-         84yg==
+        d=gmail.com; s=20260707; t=1797442318; x=1798047118; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vLP7IizXb9tZ/38ZlTDebSZ8ckwMk5xK9Qac74OD/iU=;
+        b=MpenF9TFIu72YpARQQ5RSGV8lsT8q+owt/BoUmGe9zPE40yfY29kq4weGnY/GTMxm4
+         jeJjMFEMbfo1Uh5VgbnS0qCANW+jdRmiw/a29bQ+LRm+WyEpvqVQjwQ/GQS4gtqDE80K
+         IW17hqJrofS6ZftUb14CuWQeNttw1oTJeCn99wDd5WpIv1ZsGkr8ZawO+VyHLLVoFnTb
+         E7EwuDKSx/OnwDnwz2uoGbDR6phKBkLZObLUGSoyGgDqbKm8rqyhExCikzmncGAgqRub
+         c+snhjFlcvfgLW0CB+NBpQKqISTqX1gO8vKZRpGtUGoQghqv1aonDCVbG6MgQg++zVEy
+         nOvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442234; x=1798047034;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+bqB8Xze3bndpScpE1+nZODYAECsxAEXgjA7eU7T2Io=;
-        b=VIWbgn/FhNrDbbNJpIcPXNS3KEq3jkfN1uB/QFM2RIfgNqmilQ/auqPJSE75BJWfWn
-         Ge92zwpIdiYqpcJUmkjmSh7tlBnqopheQ20dyQ5WXxP7R/+xbl/MiZQvX3AkKh459+5i
-         SCrmggCKmqSM8qm1LtfqJZsoq+irY9d1JoHSeu4Xj2m8Nxo7ysXt80HiTS1YZZOf+mUH
-         PZ6APIDqf6MwI4sq3DWZ8hl4xk2p41rnqU/P9lIdicggeRU68CN/R6Shau1Zw8Qy4Vgj
-         nIuYLP25D7mlC5h0hqkpW1Kg4qvVpkx1jYLg05N/kcFWooUkhZcVY+fXx+nW2uQQkgqw
-         D1rA==
-X-Forwarded-Encrypted: i=1; AL+hErEqYPw4vD3JUn5tDrAt/a5zvS/6g0o1+md/3+bJnsBlaMqkXjSqlyTdruBTXC5Qb5iMHtu2ebA8GqDi6eg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCdUl0CvooD84exFpq0wXXWAkjEzcFpRQE7ZHn8IUMcR5yDHoX
-	zyWUVG7J3X2sC+A9ropAoWxCCSB0pIT4fv2oq0pDRcVh1daONr9lnA048aVqqRe0zp/9611ZFHe
-	fV8LooxWJ8JtFrfYGaBZPTb9/UpjDIA0=
-X-Gm-Gg: AZFdTZereyaiMmE3174mig+iNqRZl8OvuKLim0t5DCrYZpaKv3iLa+OKEy0Tg7YVoRQ
-	0W0L0XFo4qmAHM8BL/yV8nCk3gmhHWX82dROQQK+vYg9l0SMDFBRitCICKDL4YJ4u8VrIAILhwS
-	GGI1fqjE43QDSHYpSMosOhjIrrDryB1tSvldciUCpD6zgmf3J8WHSCGA0ESiOlb9l41k2INwa9g
-	GenVodoAQ3YnLFb+ZQ2WSTQLeamKoWF5tGxw4/s6a1usbcWtluuJ4ef0GivAanPnO0uhaaKaBPQ
-	JrZsj5nzEaz4268sQgxloCH6QVHy0ErJQpfBn2DqwOdWhjiFkmJg0FUBUHj84bkkZq9XRZLcoUL
-	goX39jmDQI9oog8BOF0exY5nSbuensTG23Pjxk6NxHsnm62aWLFFqJZ5M2EY=
-X-Received: by 2002:a05:690e:1348:b0:67d:ba77:6efa with SMTP id
- 956f58d0204a3-680a5a7cfd2mr1059555d50.59.1797442234222; Wed, 16 Dec 2026
- 09:30:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797442318; x=1798047118;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vLP7IizXb9tZ/38ZlTDebSZ8ckwMk5xK9Qac74OD/iU=;
+        b=SIICjuQPN5P7quJBIq7fR4s49nxJC2pt8H4+77Sp5HgYuhiEOIGYx1nzlv3m1GN2ht
+         MMmeqz4vICnxXfrqSkCaPIY6W2EbS0R+SKepsWzpN80E3jD85BJo39bQyZIbtTb4Fyj6
+         DzCtOHzjPQkNcyEOQwpoxsdmMD68I/H9nPEdDUYEiiXOe2T3zgAKapV/AlGOUY8GWnn+
+         qLR1mLIq2A+bLtVFewSIu2xkVu7bpBb3rWtxtfT6nEOFTFfkdOtIWVUOwqtXraf+BoTu
+         8Fn2hMTHRKLtnBWwc68lEB026rMS2Y3QDE3CSkIqkvFm7JIaMDUV8BxbIsrpvL+yPGpo
+         sy5A==
+X-Forwarded-Encrypted: i=1; AL+hErEmBQEaB7IlFbEzbI8Ncwr+/OtY/NPB1feKwsq3Q6wc32uT1dypC3z3CPyC8dMRQ1gvZAKMaTxFO5Nl9bc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAY017s1b5abMYSZnhdqKEbbwYA62J19Gz69l/jU+6j3fYLTGz
+	EjPBbf6g6mmY2T3uhY/Hm7JSDbefZ25KRJNb20DyHy2SgaPohbSxYxGpRnjlQkzJ5FVw66Reev5
+	U0FGsS+3SZnUEzZsY+NyuC5dD2ABWT1Q=
+X-Gm-Gg: AZFdTZfYQ9fIy5DW7yH4A12CJ3qdB9bqwsIMQOkyQtOFO9VAgtO+8yy0zqBdJbmF54h
+	FJJqHTN//QrD1H2CJlfn5pKbnaVHzCJf6Uv4Vs2Ndpm9ipBGv+eBnJRUXDCs18L8/Ij3XboXaw5
+	NsxawLCS7uZ406CWwiM/7ju+D70/bfJ1VjBe7AjjV5HNRIA31JA1YBVHweQps7TpYfYtwfpZGLD
+	F6GRtND0X9BjSEX/kKDfxSs0FJnbziPCj7uAdlHgHFSB9aSo3bINu273KDb72lG7m8MCIt8kT+3
+	CBOjGm0AxBLxk0h7QQDiwtuAFDv64VhT0Q4gd1NLQtVvRClNHyWXSz4KCfcmZC5e6kuelEOpzVr
+	NJFQzLA8uimWaQ8GdhfBiSjBJbsrbSgOveRk+ZmUkiFUUR8B30AQOKF1129X44vjhQw6T1EQFQW
+	ncCmHhIxOT7FOo+Pa/Wc6CLi8YAC7OrtS85uJcMiYVErbU7knBBTxMqzN0q6nvH9H9mUCfJHo6N
+	MfsS9wKj+UY7OPCLNbZPpqGyBLjL6kEL6DdxrMMAEXC4MeGyP7hvkoMowmbjaGQw3vLo+k51g==
+X-Received: by 2002:a05:6122:6b83:10b0:5f1:9ff7:f424 with SMTP id
+ 71dfb90a1353d-5f1ab6aacf1mr1555634e0c.15.1797442317542; Wed, 16 Dec 2026
+ 09:31:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,37 +106,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-mtk-ppe-mib-counting-v1-2-ed2b00f6ffc3@gmail.com> <179740248428.3136.3156921193530140172@kernel.org>
-In-Reply-To: <179740248428.3136.3156921193530140172@kernel.org>
-From: coderbri coderbri <coderbri@gmail.com>
-Date: Wed, 16 Dec 2026 12:30:21 -0500
-X-Gm-Features: Aa3M54pi_n_HEArMslXWjuQp8V9KIA_WN5OPNnGmZnSwCZhqeZiZSRBRenTyDkY
-Message-ID: <CAMpyy8qYQtWjNthRKW0j+OqxT-r-nQkOBy1ZVou=J=mMfKZbdg@mail.gmail.com>
-Subject: Re: [PATCH net-next 2/2] net: ethernet: mtk_eth_soc: set MIB counting
- before a PPE entry binds
-To: netdev-bot+sashiko@kernel.org
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
-	daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local> <2026121609-stinging-audio-9594@gregkh>
+ <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com> <2026121630-duct-subduing-f71a@gregkh>
+In-Reply-To: <2026121630-duct-subduing-f71a@gregkh>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 16 Dec 2026 10:31:46 -0700
+X-Gm-Features: Aa3M54qr-4dQiJxILlYtCwwjsx0jhTsaIEFjwQyIDGgsAhMb5HjebEu386UXdIk
+Message-ID: <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and DMA handling
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Jisheng Zhang <jszhang@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>, 
+	Raul E Rangel <rrangel@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>, "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, 
+	Vinod Koul <vkoul@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Ferry Toth <ftoth@exalondelft.nl>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Keeping <jkeeping@inmusicbrands.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> With this reordering, which ib1 does mtk_foe_entry_ib2() look at when it
-> picks the ib2 word?
+On Wed, Dec 16, 2026 at 9:17=E2=80=AFAM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> On Wed, Dec 16, 2026 at 09:01:33AM -0700, James Hilliard wrote:
+> > > Yeah, frankly I'm just ignoring these as it seems like nothing is bei=
+ng
+> > > tested locally and they are using us for a CI service for some reason=
+.
+> >
+> > I have been testing with local sashiko runs as well, but it doesn't
+> > seem to always match up well with the public version running on the
+> > list, that could be due to different model configurations though.
+>
+> Perhaps, also due to not good enough testing?
 
-[...]
+There are currently a very large amount of correctness issues that
+sashiko and other tools flag in this subsystem, fixing them all at the
+same time is obviously not feasible.
 
-> Would it work to set MIB_CNT in entry's ib2 before the memcpy()?
+I can easily find more bugs that need fixing, the hard part is finding
+a good boundary for scoping fixes so that they are reviewable and
+so that they don't trigger Sashiko for pre-existing issues that should
+be addressed separately.
 
-Yes. With ib1 written after the bit, mtk_foe_entry_ib2() reads the
-slot's previous ib1, and a type that puts ib2 elsewhere sends the bit
-into another word. v2 sets the bit in the entry before the memcpy(), so
-its offset comes from the new entry's type. That is also how MediaTek's
-SDK driver stages it. Tested on MT7986: every freshly bound test flow
-had the bit set in its ib2 and was counted.
+> > > Perhaps a LLM gone rogue?
+> >
+> > You asked me to combine many of the patches into a single series which
+> > seems to have made the sashiko bot more prone to picking up additional
+> > pre-existing issues in surrounding code. I had kept patches split up be=
+fore
+> > to narrow the scope of the issues sashiko picks up.
+>
+> Putting things in a series shouldn't have messed with sashiko, as the
+> underlying issue is still there.
 
-v2:
-https://lore.kernel.org/r/20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com
+I looked into how Sashiko handles this. While it reviews each patch
+individually, it uses the state of the tree before the entire series
+as its baseline for determining whether an issue is pre-existing. So
+in practice it actually does mess with sashiko in a very significant way
+that's somewhat non-obvious.
 
-pw-bot: cr
+Sashiko has some rules to try and prevent flagging pre-existing
+issues but AFAIU when I put patches in a series Sashiko then effectively
+widens the scope of the regression analysis for each individual patch to
+effectively everything the entire series, even when the patches are not
+particularly related. This may not seem like it should be a big difference
+but in practice it is as Sashiko is so good at identifying bugs.
+
+This widening of the scope is particularly problematic here due to there
+being many pre-existing issues in this subsystem and also many existing
+issues even in other subsystems(i.e DMA subsystem) that then get
+flagged when the regression analysis for each patch is actually being
+done against the changes in the entire series.
+
+> The point is you are "churning" out patches faster than we can review
+> them, which implies that you are not actually testing them and they are
+> being created by a llm, not a person :(
+
+Avoiding this is exactly why I was isolating patches as much as possible
+and not putting many of them in a series originally. It's significantly mor=
+e
+difficult to avoid Sashiko related churn when unrelated bug fixes are put
+into a series due to how Sashiko works. It also greatly increases the
+quantity of patches on the mailing list since I'm then re-spinning an entir=
+e
+series even if I'm just fixing one issue in one specific patch.
+
+I actually was the one who added support to Sashiko for b4 dependency
+resolution to make it easier to keep unrelated bug fixes more narrowly
+scoped while still allowing for stacking of further changes that touch code
+which has pre-existing bugs on top of smaller isolated independent fixes.
+
+I don't know why you wanted me to combine the patches here into a series
+when they didn't conflict and were addressing different correctness bugs.
+
+I had carefully designed my original fix scoping and patch splits to isolat=
+e
+fixes and make them easier to review, combining them all like you asked
+kind of broke a lot of that.
+
+>
+> Take some time off, relax, there's no rush here.
+>
+> thanks,
+>
+> greg k-h
