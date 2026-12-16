@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.135.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797462055;
-	b=XeG1G+mWfZMZEI+T239KZ+EwHr/3kNHFptLZWCqo9Eiof3kXtdPa8OlNha5UZ9MLkqJL
-	 cZ7zGgrCQV+Mgy66f62vFH6nrbDWrT1S8yBPvvoTJ01vt9X39U8JYvij6Ne94xVu20um7
-	 hiC+3WRR7UnbCAAoyePYibReWaDEw6O7sArBXnljv1aE10eZvJBJrlbeN93HqXhAMKgIa
-	 jiqDwMTHekNKMQWkM8cTt0R+cAa8GvE7pJ72z1f7QrKiMFsbSAWbayqKhuD3zUxMdwnxa
-	 0fVCRMlUIPXOV6q34Bdmuu/7DEb0ncdECaXwrc+I393lFXt9dFTiyQHXNxopv1NJtag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462055;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-Talos-CUID:X-Talos-MUID:Received:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IOSYSuCWIW6QfbYkTGrua2c0V3s2/OI8hluzf+mwcn4=;
-	b=Cj01Ltml4qCJsk5fTKL8dUhlFnlhK6ZabUxQ/h6eOrlHQmbFTqd9NFMS+BQheRY4T0Yq
-	 l/uOpXJwuWLu9+0ogCYUeWtHnMy6wjbsl7PHfmzoTSwnaS7CL177xH55AaNZ0E+5ZHMv5
-	 WHw42Jl0ffJUOsfRZU1Lhzk6XSVIJDru3/jSbOR57Tl5iquAOPLIzpTxD9vjzsf37t/QZ
-	 4Tsx69X0a0qvyOoNQJfVPqeUekfmpVzQCRntAwcubyFhuE4bb2GuAoaFNLpPTSntcpDCk
-	 tmLQwRO+gJUq8Hz7g+bk6BBe1uvkCqajETho6oiy8ijFTDKBa0OYVPLoOSS3Glj1TVA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uwaterloo.ca;
-	spf=pass smtp.mailfrom=uwaterloo.ca;
-	dkim=pass header.d=uwaterloo.ca header.i=@uwaterloo.ca header.a=rsa-sha256 header.s=ces2 header.b=PN7SAQY8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.135.51
-Received: from esa.hc503-62.ca.iphmx.com (esa.hc503-62.ca.iphmx.com [216.71.135.51])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4684606A32A;
-	Wed, 16 Dec 2026 23:00:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4684606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uwaterloo.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uwaterloo.ca
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797462147;
+	b=ele7yXSus98RMSNXxxIChDQTlrwe4KkYdEZfFDIuvo6CLKcN26+LBaD55Ug5PcF9/Xy6
+	 uO0f/0Xa9ED3hauRu6zVXf+DASxmvvE0BOqf4TDv2ktQD3b8csVlwtRyFJlkyznNJjL/t
+	 fki8m+4M21gF8sWe2bV3OfooUBWjE1hx85PzJee85kAa8rLXvGINFJY0aYhkoTWxBT8u7
+	 nQYfwb2v0F3Ir5bxX4PW0KDvmDIqA6l2i+fT89/8Utz8KkgRmFjGrlX36RJyfPI1cMC7B
+	 DgwwaRq0fsCRWfcdCWNzex404S7aLESwDS3kPyWlfyTOsOlJ+y+w8PeR9A6O0AAnMxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462147;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=uIhaD9l+HNpfBfQt2oJHWocyzYdOUDS79INjeqJNHUQ=;
+	b=FANlJiplUtMNx5TVfT8uQ+Q4XFYULYryP13Vhessvf5irh7ISPXCIyhzS6gvw60rscZ5
+	 sBTxURBdFpC9Xb9BViqZcztHOy2DtK0qIxKi7eQQk0owTorJI/QB4t/7oqWunqNC0iZ9D
+	 Qvo0LWOu5fA9KWhT1yP8dpebyZmrrZWN32G0MLYXbZveXqrH5xefCbtpz0QRxdt9pDFlB
+	 8OHf56Alvyn9xmG/DUKpvSZXlqcauJMOkh0PkV97p7dqLR7UmGd2wZjKhRrD2Rhvym+w+
+	 zxRB8TeELICSyQt+3eZnzWVKvClcWzN/6LxyiT2N1yW/jLZ8DGKBQMNtTVYiB8T966g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=LrPsqlmF;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC91606A326;
+	Wed, 16 Dec 2026 23:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC91606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uwaterloo.ca header.i=@uwaterloo.ca header.a=rsa-sha256 header.s=ces2 header.b=PN7SAQY8
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=uwaterloo.ca; i=@uwaterloo.ca; q=dns/txt; s=ces2;
-  t=1797462055; x=1828998055;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=wo49dJRAEFr3on37yf3cG+JaQZYfTx8o7vLLUE4JKF4=;
-  b=PN7SAQY8E6VvmoGmD5XS7y/tQW0NKaC4iSWwWFMW+VP4aIj4zplTB+r+
-   5giCwX7EgDySGRmNihN6p2pX7M6kU+LOeZo9XPa8CLdsvH4TIX56FoSM0
-   HXN02PAlBypyIkxEekc1yCLPzip0lJjoOfYJbDQTDw3Qbdxc7XUSytTQ5
-   U=;
-X-CSE-ConnectionGUID: O4lj+fH7QkieQutME3FKFw==
-X-CSE-MsgGUID: IuZcLkPrSAyvZyApyxeEJQ==
-X-Talos-CUID: =?us-ascii?q?9a23=3Ai78kfWqGT27pdczPCSZ7evHmUed5dn+ewlePGky?=
- =?us-ascii?q?5BF90VJi4EnGz1rwxxg=3D=3D?=
-X-Talos-MUID: =?us-ascii?q?9a23=3AOssoZQ4aGXFeAunsbEaPS4HcxoxJ/palLEM1i64?=
- =?us-ascii?q?vqte2JAVoKieQoRaOF9o=3D?=
-Received: from mail-canadacentralazon11021134.outbound.protection.outlook.com (HELO YT5PR01CU002.outbound.protection.outlook.com) ([40.107.192.134])
-  by ob1.hc503-62.ca.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 18:00:48 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AjvqQbTCp6petMIwrKgIPFdk8hgC2sRx8bkUzqOggLsStb0+Zug1KXNjDJxQzMKx8PbTJvXCIj99RvC0qMENv3ZW9rnSfYu1gi88uDdFQV0fJszwj3PUenZvlCo/myz0JskEVh+PEKQMxoAz3nHbb70VgF822xc2YMhn8jMabILUxAgEQ0NwIB2uTMEgc25328GxM6fn+W8n68m5+uWAPwPNNgb8Cj1IsOsGg/C74k8nOQQf6Rt+3C4dHzEtc0memOvuk4cO1Vds1/hq4XUqhZHYmMWxx6VqSfdYQmNiftEPhjxEaBsuqWYpSWvDbfXH3qyl5bXondBBtlcCCpE4LA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IOSYSuCWIW6QfbYkTGrua2c0V3s2/OI8hluzf+mwcn4=;
- b=G3MTyqlPctL4BQrS4QJzSWm35YDLvC+9V/jqHI55BWNjCuGvBqCDGqcPYUMGNwHy3e1V595OrjVE8md0Kaz/VTbraCZGoCEQkN8fdahalgTEEOMvyOS0qhF/1AHiV18tL5eQkzh7/Kfr2d01VVPYfSS4HNxAgudZHryDapkqYvVjg0IqesnAIMIUjIzbWeyIAFghP4P55QpR0lMTn37SNllxBnu6bfTldmBWkMY2fQiCeWOaJn12RFdvvPfZQPsUvV4m/L4KlsKskJzDOrgvuo0ao9FDH6Lom/oM+ixCzoe+5nh1iTNs2AHz3/T3qvFq+ZAg3wZK/zB9TsdZmkzzxg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=uwaterloo.ca; dmarc=pass action=none header.from=uwaterloo.ca;
- dkim=pass header.d=uwaterloo.ca; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=uwaterloo.ca;
-Received: from YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:17c::24) by YT2PR01MB526277.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1ca::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 23:00:47 +0000
-Received: from YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::b6d9:6c24:ae98:688]) by YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::b6d9:6c24:ae98:688%5]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 23:00:47 +0000
-From: Martin Karsten <mkarsten@uwaterloo.ca>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Alireza Salamat <alireza.salamat@uwaterloo.ca>,
-	Joe Damato <joe@dama.to>,
-	Martin Karsten <mkarsten@uwaterloo.ca>,
-	io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] io_uring/napi: add IRQ suspension support
-Date: Wed, 16 Dec 2026 17:59:58 -0500
-Message-ID: <20261216230003.65545-3-mkarsten@uwaterloo.ca>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216230003.65545-1-mkarsten@uwaterloo.ca>
-References: <20261216230003.65545-1-mkarsten@uwaterloo.ca>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MA3P292CA0001.ESPP292.PROD.OUTLOOK.COM
- (2603:10a6:250:2c::7) To YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:17c::24)
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=LrPsqlmF
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 6EAFD534020B;
+	Thu, 17 Dec 2026 00:02:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797462143;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=uIhaD9l+HNpfBfQt2oJHWocyzYdOUDS79INjeqJNHUQ=;
+	b=LrPsqlmF6EmYRPiR3Dk/RXFwCFv+CZ1zJ22QyzDiPpI984lme1IOoCamDvq/RRcKvgNRwJ
+	DdJZ1pFxQ+X8BRt7ZN+417i2RGb2qXVn3mWmNLaAXcvms/9bn0tB7SQixqdrhMKS/SfAcI
+	iFcS8ulOleIRc7A7OSlYO5zl1mD6Uk0=
+Message-ID: <3a07515a-96c0-45aa-9266-39861d4969d2@ixit.cz>
+Date: Thu, 17 Dec 2026 00:02:23 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,367 +60,372 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT5PR01MB11875:EE_|YT2PR01MB526277:EE_
-X-MS-Office365-Filtering-Correlation-Id: a3ea6b09-8aca-429c-db15-08df5bc86be7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|786006|56012099006|11063799006|261009223327099003|261009220027099003|261009221727099003|261009221227099003|261009223027099003|22082099003|18002099003|261102123227099003|261021123027099003|261026140227099003|261022105027099003|261021121427099003|261026121527099003|261022075727099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	65m9e18vR812BSXJj5yX9qdVU9i82fqRo31lvWSIES21vpCW4HoFwoxHElwYE0pG9J0j3SQyiBA9n18kdlFlVw4w6tgFOsX5pqdHyVogob7CyqNKXPlt6EMqV4Ehi6Npfz7jEqrbxegTOQ3QW19CWIR9ha8ysaqJbpm6RxMyJnUIcO6gOdzGzefJ8fmkHLMEaGdQ4cQH3lrlW3lNcm6gsGjWezBIqoUiJz3A75Y0SsSkjbtBMb+bRjguZjnHlq2l8HA86Vzs81bEFaIhBGgDi2+k6BHEa408sHQV++pWJwfyRe7f1c5NJ7M24CMlkhwu0xSdnG5zLgiwuvVQU5YpQk/2LvMmu/PX4msmpUrvasQ8Etw8bsUTvfZ6EZ7nhZ38Lsd/BsP3ALbHazC1jG7zTGd/Pl5qL/Hia8PFt200pIx2BLMUMwO69C78vrY7RwiC8pK6ZuBqyz3VSq2+vUIUbGtp3EE3BJBaHkDBW+C8woEh4Hh/vemGmGyBKqQLfBc6Bq6/OC23MmDZ4uud4hBTyCyFjYOdQZ3HPoaVxxL/86nX4KglydxMe+PxEr4z6Dp78WnkahgEwc+cfsM48bzUakKIlY35mZAWTF6UPdMGZLMC0k5MvjqyV8n/B26mL15uWrG0BAymxF8OHzzSAaq7lcK8AwBfrj8vtWI1bE2LLeQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(786006)(56012099006)(11063799006)(261009223327099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6KBlsKlxNS9vYAcm3Cd8CzuDDmnGfzcThj/okeISRwcTb4KVjM+muS/4m8k4?=
- =?us-ascii?Q?nWcj9rTWcjWOPya2Knark6QdKYc/SEu2Nx7SZ8coKt69oMZ2ylPJxCinFQRo?=
- =?us-ascii?Q?TIbh8ULRuEyGRSD87WWEyIO/1qD/38ekmD/yYmhvDbORq6itKFU0RnS7vrt1?=
- =?us-ascii?Q?qAvYNd50kXFyMZIdinhaXmaZPPB1DmIhIm8dhoCjZHmvXh1W9nnGRlPriryk?=
- =?us-ascii?Q?otqDB66k0FleXwHOb5orEwsP8+xIvQ6NrK6JBM/IEJg1H6WaUiiHYqgGaEGA?=
- =?us-ascii?Q?VODc+C03yYj7Nsn0znou1KYNiDaF3PQik0DF/zsgXZYMarzpV+goWNS2s6Rh?=
- =?us-ascii?Q?HsAKmhThcVc+PCrEmLIeC5wvKTmf0wKc1zsQ7KlU/MCKdZX9liwxaYHcXKzG?=
- =?us-ascii?Q?gi4QIZTcWkocu9OVjK9ZcMknqBrCSCH9stdXyWuZ9ov4uzJwZrHZC8veWORM?=
- =?us-ascii?Q?jmIB4c6Q+RgkRkK8FZebeEj8wJG9r951oBFxAPNSiH4iwQweVRf1dP0AE92x?=
- =?us-ascii?Q?cr7VuwNxYmc5AIc/MxoaxvFfHEUdQ+ZyEZn2idItQSu52omk8sd/FnwRzLMl?=
- =?us-ascii?Q?fSLFVVDPHEYiiCdO9kKRt5MUJkrmFFudo3/wq8HRizMmEcRI8yPilK3eg/GE?=
- =?us-ascii?Q?RrxILhBRCYG+VQf6vmcOwpEJaMG+XczVGYXQXOkjMa+/9KJ0I/wdthkicEYM?=
- =?us-ascii?Q?JQ74tRHmmRxMvZw3l9bjPrfyMdxRAViH5kC1WFQybNvyKBaX2+itPMzAhuTt?=
- =?us-ascii?Q?8GjS0ACi24bc9ql6jbHK/xuqccbMplN/RyJIgSerKRTv8OW/69swAkcNULDp?=
- =?us-ascii?Q?w47d8CM7SNbIk7234OLm9pEMyh2AH01BFnTBbRClS5fx63CDYKffcbrKIoTc?=
- =?us-ascii?Q?WJqNnOfFyJvexERcF0RjRJtmOOcTE8XNHzhKJqtb/6F4ZuZLdBZn5GYWOcBE?=
- =?us-ascii?Q?Gf6GVIb5vfzlxy++fUAEFoANo1Cc08gwQ2amGfPqilTFIQlKSPsOMhIA420h?=
- =?us-ascii?Q?DMke6E2Z5MTzkHyY3ExqbrTgUp/ZIqRHR8fPKSS+iFdpe9oVIR7gHoAHwbPb?=
- =?us-ascii?Q?U/1+6TtnZX7XoTjbH/BT7HhV9v5BEbBxFDQpA4rfUAQt2aHyp+amF9/O1b25?=
- =?us-ascii?Q?SXUGygdzWYwN+CMIjZFiqkHPB3EEzzyZYT7OcOt+w1gcn0lj5jvlRgM7eurr?=
- =?us-ascii?Q?rgKgW63i7UCDEhDjtEn/ps8wPZn4QBV7uz92pmROW3m/+jQj2KBmxGEHg5RW?=
- =?us-ascii?Q?CEktSCijdgMBQHLrjk6WPq3qNQ3xGBvHIb6oW32fPlXfU9cUHYboKDx2q6mR?=
- =?us-ascii?Q?CgWwP5PZ4JPpEPlQEJL//PdCpJ3cTuZWUjqTW4cWDkJTc7Mi2gljiKRXoACl?=
- =?us-ascii?Q?2WXeIPm2BCe2RjwmTDaLJbgiWt3kT3MhQ2qsnYeqdko1Y/H0U71lplV5eS1+?=
- =?us-ascii?Q?BHy0Oalh2mgXejcvsfAhQPDhRm6xmss/5qc+D8X+l97+mCdVoj3i+S0f9Jsr?=
- =?us-ascii?Q?gJn9/Sk5JyYOQXBQnOPfVkm8/ybquH7tPED2R1cRigW/gaZkLgwZud1Ik87u?=
- =?us-ascii?Q?lVRwTzTjZMQ/296UAchYOJ7duvyEAAr8xR/5VwuhKtSzgcTXh/FfdED93vBK?=
- =?us-ascii?Q?LVVkOah7F/YHG1JG8e1KXA3ZEzO6jmYE4UTSx4Q4n9Ht4rt5Sd88VQ4rQnan?=
- =?us-ascii?Q?eQGAUC2ldKrPVvM8ZQri7h+E6tDtUa8ncW5T3sT+ogXVOHhfZsaTuTqHoZtV?=
- =?us-ascii?Q?aW7SGCCOiA=3D=3D?=
-X-Exchange-RoutingPolicyChecked:
-	mqrVeu2FS3ygDaTX6k+9BVsLkDMl8lpk8mv7yPhxKHnJuZJfY9cpjohs7Ciy8OfeuCwfwqjppXH3W3WsJdJSVmo1zcLLjTmSj2s30gPHY4/TUlBIVZwkLoHcfqG4wwaGcRv4KI7riUkAyRwTbj51slzlmiUgYa3MK+y3xkPcP5RXVNy1L4DHZt8w/JrIluFJEbqK+MuAahfETUQD2gWWAAhLU0/PsrtwGm4lDVyeZQ72zinEB+VN8F/mSzjCRDB3Gzq6WecCXCofGzbILdT7EJqL2Pqv4BaTfTU4hhVJaRQW+NtgecnM0lFh3hTbF06ZIRXarq+6dfoLrzPIc2zpnw==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	rsUwBHBIxQ/A22GksDS8E2GQi9rYcG7X4bvMlMFGjsdW4Q81mnvjoE+IlzikwC2trMxrHtIqyaJZDqC5UQ8Ye8vck+Nwv9P6erpqbsEyN5KWD98Y3dSlMikADk5W62bXogcFUS/pw83fvX9q7whe3TNDB210/+X0SGPAVIGuO5TaU1M6ln1PAZqoez/NnqtLgZtv4N9uxDxiohcZ2BUcBH7MUHasg0pQcVldKDvFADTk4w/XOMgJGV77XLyZ1wxoouW25CH5TWbNQ64VmhSVvOl5rF4JRD+lbrNUOKQtxP7SbLmgZs8Mh8gVRpEe8Gs+TaC+uhrEoAMFFiisGgaVSfvhlRMDrInawYDEOV9ocKCU0vcZSEQeiArX+OwzTy2oCGgY0L2HKknesjVebLu26l8TsErwnXYPJSpeV108qayW/MkTeNfzqNNO6FlLXwzC1OwDtOvqC9p7Nsdh9xLqKmEK2x15dEluxN8/6Cmaxs0s6yJEya0mnKKewjw6XUfk4kmG/QUFnmoZbRODRfqUfb6M0Qb158oxlwt0x7DXtGXq6zPdRjFEue2Vd1Sqsy7Iv9OJk8RlTC+6h4ywZRAHiIhaz24Vv3XoHSCj8ViOcw0Jhs4cSGgUVluBImDNRaP9
-X-OriginatorOrg: uwaterloo.ca
-X-MS-Exchange-CrossTenant-Network-Message-Id: a3ea6b09-8aca-429c-db15-08df5bc86be7
-X-MS-Exchange-CrossTenant-AuthSource: YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 23:00:47.2752
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 723a5a87-f39a-4a22-9247-3fc240c01396
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 541O9E2H8d9ZjWpJDca6pJlApm6FfnJ+rfM3T2o6pnjR7nHZOj2g0DHIcj6Rgb/ZQ9/+eRQUwZnHoMzlNjxXtg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PR01MB526277
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/10] dt-bindings: power: supply: Add Qualcomm Gen3 fuel
+ gauge
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Richard Acayan <mailingradian@gmail.com>,
+ Alexey Minnekhanov <alexeymin@minlexx.ru>, linux-arm-msm@vger.kernel.org,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org
+References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
+ <20261209-qcom-ported-fuel-gauge-v1-1-44e9c345ec53@ixit.cz>
+ <20261209-relaxed-resourceful-numbat-5fe5da@quoll>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261209-relaxed-resourceful-numbat-5fe5da@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Alireza Salamat <alireza.salamat@uwaterloo.ca>
+On 09/12/2026 08:43, Krzysztof Kozlowski wrote:
+> On Wed, Dec 09, 2026 at 02:15:50AM +0100, David Heidelberg wrote:
+>> Add device-tree binding schema for the Qualcomm 3rd generation fuel gauge
+>> hardware found in PMI8998 and PM660 SPMI PMICs.
+> 
+> This was already sent a year ago, so please keep versioning correct and
+> implement feedback already received.
+> 
+> https://lore.kernel.org/all/20251124-pmi8998_fuel_gauge-v1-1-dd3791f61478@ixit.cz/
 
-When a CQ wait returns with completions, refresh the IRQ-suspension timer
-for the ring's tracked NAPI instances.
+Yes, but not this one. This is original version from Joel, but as Konrad pointed 
+out, it was very incomplete, so I rather based new version on original QCOM FG 
+driver.
 
-Resume NAPI processing before sleeping and when tracked entries are
-deleted or freed. On unregister, resume before clearing prefer_busy_poll.
-Leave SQPOLL rings unchanged. For those rings, the SQ thread does the
-NAPI busy polling, not the task waiting on the CQ.
+I'll definitely checkout the review comments again, it's possible there is some 
+comment which also applies here.
 
-Resume NAPI before checking for signals. Resuming can run NET_RX_SOFTIRQ
-and queue task work without waking the submitter. If NAPI was resumed,
-retry the wait loop so that queued task work is processed before sleeping
-or returning due to a signal. Track whether NAPI has been resumed to avoid
-resuming it repeatedly during the same wait.
+Rest of your review is incorporatedinto next version.
 
-Resume IRQs in io_napi_free() before taking ctx->napi_lock. This also
-covers re-registration: the old NAPI IDs and busy-poll preference
-are still available even though tracking is already marked inactive.
-
-Co-developed-by: Martin Karsten <mkarsten@uwaterloo.ca>
-Signed-off-by: Martin Karsten <mkarsten@uwaterloo.ca>
-Signed-off-by: Alireza Salamat <alireza.salamat@uwaterloo.ca>
----
- io_uring/io_uring.h |  1 +
- io_uring/napi.c     | 53 ++++++++++++++++++++++++++++++++++++++++++---
- io_uring/napi.h     | 43 ++++++++++++++++++++++++++++++++++++
- io_uring/wait.c     | 30 ++++++++++++++++++++-----
- 4 files changed, 119 insertions(+), 8 deletions(-)
-
-diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
-index d5a9534a4bb0..fabe1566f0ca 100644
---- a/io_uring/io_uring.h
-+++ b/io_uring/io_uring.h
-@@ -142,6 +142,7 @@ struct io_wait_queue {
- 	ktime_t napi_busy_poll_dt;
- 	ktime_t napi_busy_poll_end;
- 	bool napi_prefer_busy_poll;
-+	bool napi_resumed;
- #endif
- };
- 
-diff --git a/io_uring/napi.c b/io_uring/napi.c
-index 40dbb8f62dd6..d2abd24a3338 100644
---- a/io_uring/napi.c
-+++ b/io_uring/napi.c
-@@ -19,6 +19,39 @@ struct io_napi_entry {
- 	struct rcu_head		rcu;
- };
- 
-+void __io_napi_suspend_irqs(struct io_ring_ctx *ctx)
-+{
-+	u8 mode = READ_ONCE(ctx->napi_track_mode);
-+	struct io_napi_entry *entry;
-+
-+	if (ctx->flags & IORING_SETUP_SQPOLL)
-+		return;
-+	if (mode == IO_URING_NAPI_TRACKING_INACTIVE ||
-+	    !READ_ONCE(ctx->napi_prefer_busy_poll))
-+		return;
-+
-+	scoped_guard(rcu) {
-+		list_for_each_entry_rcu(entry, &ctx->napi_list, list)
-+			napi_suspend_irqs(entry->napi_id);
-+	}
-+}
-+
-+bool __io_napi_resume_irqs(struct io_ring_ctx *ctx)
-+{
-+	struct io_napi_entry *entry;
-+
-+	if (ctx->flags & IORING_SETUP_SQPOLL)
-+		return false;
-+	if (!READ_ONCE(ctx->napi_prefer_busy_poll))
-+		return false;
-+
-+	scoped_guard(rcu) {
-+		list_for_each_entry_rcu(entry, &ctx->napi_list, list)
-+			napi_resume_irqs(entry->napi_id);
-+	}
-+	return true;
-+}
-+
- static struct io_napi_entry *io_napi_hash_find(struct hlist_head *hash_list,
- 					       unsigned int napi_id)
- {
-@@ -107,11 +140,18 @@ static void __io_napi_remove_stale(struct io_ring_ctx *ctx)
- {
- 	struct io_napi_entry *e, *next;
- 
--	guard(spinlock)(&ctx->napi_lock);
-+	/*
-+	 * Keep BHs disabled so napi_resume_irqs() cannot run softirqs
-+	 * until napi_lock is released.
-+	 */
-+	guard(spinlock_bh)(&ctx->napi_lock);
- 	list_for_each_entry_safe(e, next, &ctx->napi_list, list) {
- 		if (time_after(jiffies, READ_ONCE(e->timeout))) {
- 			list_del_rcu(&e->list);
- 			hash_del_rcu(&e->node);
-+			if (!(ctx->flags & IORING_SETUP_SQPOLL) &&
-+			    READ_ONCE(ctx->napi_prefer_busy_poll))
-+				napi_resume_irqs(e->napi_id);
- 			kfree_rcu(e, rcu);
- 		}
- 	}
-@@ -254,6 +294,8 @@ void io_napi_free(struct io_ring_ctx *ctx)
- {
- 	struct io_napi_entry *e, *next;
- 
-+	io_napi_resume_irqs(ctx);
-+
- 	guard(spinlock)(&ctx->napi_lock);
- 	list_for_each_entry_safe(e, next, &ctx->napi_list, list) {
- 		hash_del_rcu(&e->node);
-@@ -299,6 +341,7 @@ int io_register_napi(struct io_ring_ctx *ctx, void __user *arg)
- 		.busy_poll_budget = ctx->napi_busy_poll_budget,
- 	};
- 	struct io_uring_napi napi;
-+	int ret;
- 
- 	if (ctx->flags & IORING_SETUP_IOPOLL)
- 		return -EINVAL;
-@@ -328,7 +371,11 @@ int io_register_napi(struct io_ring_ctx *ctx, void __user *arg)
- 	case IO_URING_NAPI_STATIC_DEL_ID:
- 		if (curr.op_param != IO_URING_NAPI_TRACKING_STATIC)
- 			return -EINVAL;
--		return __io_napi_del_id(ctx, napi.op_param);
-+		ret = __io_napi_del_id(ctx, napi.op_param);
-+		if (!ret && !(ctx->flags & IORING_SETUP_SQPOLL) &&
-+		    READ_ONCE(ctx->napi_prefer_busy_poll))
-+			napi_resume_irqs(napi.op_param);
-+		return ret;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -354,10 +401,10 @@ int io_unregister_napi(struct io_ring_ctx *ctx, void __user *arg)
- 		return -EFAULT;
- 
- 	WRITE_ONCE(ctx->napi_track_mode, IO_URING_NAPI_TRACKING_INACTIVE);
-+	io_napi_free(ctx);
- 	WRITE_ONCE(ctx->napi_busy_poll_dt, 0);
- 	WRITE_ONCE(ctx->napi_prefer_busy_poll, false);
- 	WRITE_ONCE(ctx->napi_busy_poll_budget, 0);
--	io_napi_free(ctx);
- 	return 0;
- }
- 
-diff --git a/io_uring/napi.h b/io_uring/napi.h
-index e0aecccc5065..a562ab6ccb51 100644
---- a/io_uring/napi.h
-+++ b/io_uring/napi.h
-@@ -18,6 +18,9 @@ int io_unregister_napi(struct io_ring_ctx *ctx, void __user *arg);
- int __io_napi_add_id(struct io_ring_ctx *ctx, unsigned int napi_id,
- 		     unsigned int mode);
- 
-+void __io_napi_suspend_irqs(struct io_ring_ctx *ctx);
-+bool __io_napi_resume_irqs(struct io_ring_ctx *ctx);
-+
- void __io_napi_busy_loop(struct io_ring_ctx *ctx, struct io_wait_queue *iowq);
- int io_napi_sqpoll_busy_poll(struct io_ring_ctx *ctx);
- 
-@@ -29,11 +32,35 @@ static inline bool io_napi(struct io_ring_ctx *ctx)
- static inline void io_napi_busy_loop(struct io_ring_ctx *ctx,
- 				     struct io_wait_queue *iowq)
- {
-+	iowq->napi_resumed = false;
- 	if (!io_napi(ctx))
- 		return;
- 	__io_napi_busy_loop(ctx, iowq);
- }
- 
-+static inline void io_napi_suspend_irqs(struct io_ring_ctx *ctx)
-+{
-+	if (!io_napi(ctx))
-+		return;
-+	__io_napi_suspend_irqs(ctx);
-+}
-+
-+static inline bool io_napi_resume_irqs(struct io_ring_ctx *ctx)
-+{
-+	if (!io_napi(ctx))
-+		return false;
-+	return __io_napi_resume_irqs(ctx);
-+}
-+
-+static inline bool io_napi_resume_irqs_wait(struct io_ring_ctx *ctx,
-+					     struct io_wait_queue *iowq)
-+{
-+	if (!io_napi(ctx) || iowq->napi_resumed)
-+		return false;
-+	iowq->napi_resumed = __io_napi_resume_irqs(ctx);
-+	return iowq->napi_resumed;
-+}
-+
- /*
-  * io_napi_add() - Add napi id to the busy poll list
-  * @req: pointer to io_kiocb request
-@@ -62,6 +89,22 @@ static inline void io_napi_init(struct io_ring_ctx *ctx)
- static inline void io_napi_free(struct io_ring_ctx *ctx)
- {
- }
-+
-+static inline void io_napi_suspend_irqs(struct io_ring_ctx *ctx)
-+{
-+}
-+
-+static inline bool io_napi_resume_irqs(struct io_ring_ctx *ctx)
-+{
-+	return false;
-+}
-+
-+static inline bool io_napi_resume_irqs_wait(struct io_ring_ctx *ctx,
-+					     struct io_wait_queue *iowq)
-+{
-+	return false;
-+}
-+
- static inline int io_register_napi(struct io_ring_ctx *ctx, void __user *arg)
- {
- 	return -EOPNOTSUPP;
-diff --git a/io_uring/wait.c b/io_uring/wait.c
-index b4ed1ddfeca1..841af92f6abf 100644
---- a/io_uring/wait.c
-+++ b/io_uring/wait.c
-@@ -200,11 +200,18 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
- 		return 1;
- 	if (unlikely(task_work_pending(current)))
- 		return 1;
--	if (unlikely(task_sigpending(current)))
--		return -EINTR;
- 	if (unlikely(io_should_wake(iowq)))
- 		return 0;
- 
-+	/*
-+	 * Only resume NAPI when we're really going to sleep. That can run
-+	 * softirqs and queue task_work without a wakeup, so go around again.
-+	 */
-+	if (io_napi_resume_irqs_wait(ctx, iowq))
-+		return 1;
-+	if (unlikely(task_sigpending(current)))
-+		return -EINTR;
-+
- 	return __io_cqring_wait_schedule(ctx, iowq, ext_arg, start_time);
- }
- 
-@@ -215,14 +222,19 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 	struct ext_arg ext_arg = { .argsz = argsz };
- 	struct io_rings *rings = ctx->rings;
- 	struct io_wait_queue iowq;
-+	unsigned int events;
- 	ktime_t start_time;
- 	int ret, nr_wait;
- 
- 	ret = io_get_ext_arg(ctx, flags, argp, &ext_arg);
- 	if (unlikely(ret))
- 		return ret;
--	if (READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head) >= min_events)
-+	events = READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head);
-+	if (events >= min_events) {
-+		if (events)
-+			io_napi_suspend_irqs(ctx);
- 		return 0;
-+	}
- 
- 	init_waitqueue_func_entry(&iowq.wq, io_wake_function);
- 	iowq.wq.private = current;
-@@ -334,7 +346,10 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 		finish_wait(&ctx->cq_wait, &iowq.wq);
- 	restore_saved_sigmask_unless(ret == -EINTR);
- 
--	return READ_ONCE(rings->cq.head) == READ_ONCE(rings->cq.tail) ? ret : 0;
-+	if (READ_ONCE(rings->cq.head) == READ_ONCE(rings->cq.tail))
-+		return ret;
-+	io_napi_suspend_irqs(ctx);
-+	return 0;
- }
- 
- /*
-@@ -349,6 +364,7 @@ int io_cqring_wait(struct io_ring_ctx *ctx, unsigned int min_events, u32 flags,
- 		   const void __user *argp, size_t argsz, bool tw_ran)
- {
- 	struct io_rings *rings;
-+	unsigned int events;
- 
- 	min_events = min(min_events, ctx->cq_entries);
- 
-@@ -368,8 +384,12 @@ int io_cqring_wait(struct io_ring_ctx *ctx, unsigned int min_events, u32 flags,
- 
- 	/* Common for submit-and-wait: don't set up wait state if we're done */
- 	rings = ctx->rings;
--	if (READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head) >= min_events)
-+	events = READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head);
-+	if (events >= min_events) {
-+		if (events)
-+			io_napi_suspend_irqs(ctx);
- 		return 0;
-+	}
- 
- 	return __io_cqring_wait(ctx, min_events, flags, argp, argsz);
- }
--- 
-2.56.1
+David>
+>>
+>> Describe all three core SPMI peripherals (BATT_SOC, BATT_INFO, MEM_IF),
+>> the three direct-mapped SRAM DMA partitions on PMI8998 (DMA0-DMA2), all
+>> 16 hardware interrupts, the RRADC IIO channels (batt-id, plus die-temp on
+>> PM660 for TSMC oscillator calibration), and optional board-specific
+>> thermistor coefficient and current-sensing source properties.
+>>
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>> ---
+>>   .../bindings/power/supply/qcom,pmi8998-fg.yaml     | 219 +++++++++++++++++++++
+>>   MAINTAINERS                                        |   7 +
+>>   2 files changed, 226 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
+>> new file mode 100644
+>> index 0000000000000..1e2f4562dd3e2
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
+>> @@ -0,0 +1,219 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/power/supply/qcom,pmi8998-fg.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Qualcomm Gen3 SPMI PMIC Fuel Gauge
+>> +
+>> +maintainers:
+>> +  - David Heidelberg <david@ixit.cz>
+>> +
+>> +description:
+>> +  Qualcomm 3rd generation fuel gauge hardware found in PMI8998 and PM660
+>> +  SPMI PMICs. It consists of battery state-of-charge (BATT_SOC), battery
+>> +  information (BATT_INFO), and SRAM memory interface (MEM_IF) peripherals,
+>> +  plus direct-mapped SRAM DMA partitions (DMA0-DMA2) on PMI8998.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    enum:
+>> +      - qcom,pmi8998-fg
+>> +      - qcom,pm660-fg
+>> +
+>> +  reg:
+>> +    minItems: 3
+>> +    maxItems: 6
+>> +
+>> +  reg-names:
+>> +    minItems: 3
+>> +    maxItems: 6
+> 
+> List names here with minItems.
+> 
+>> +
+>> +  interrupts:
+>> +    items:
+>> +      - description: State-of-charge algorithm cycle update
+>> +      - description: First state-of-charge estimate ready
+>> +      - description: Battery state-of-charge delta
+>> +      - description: Monotonic state-of-charge delta
+>> +      - description: Monotonic state-of-charge low threshold
+>> +      - description: Monotonic state-of-charge empty threshold
+>> +      - description: Monotonic state-of-charge high threshold
+>> +      - description: Monotonic state-of-charge full threshold
+>> +      - description: Predicted battery voltage delta
+>> +      - description: Battery voltage low threshold
+>> +      - description: Battery ESR delta
+>> +      - description: Battery missing detection
+>> +      - description: Battery temperature delta
+>> +      - description: Interleaved memory access ready
+>> +      - description: Memory interface exception
+>> +      - description: Direct memory access grant
+>> +
+>> +  interrupt-names:
+>> +    items:
+>> +      - const: soc-update
+>> +      - const: soc-ready
+>> +      - const: bsoc-delta
+>> +      - const: msoc-delta
+>> +      - const: msoc-low
+>> +      - const: msoc-empty
+>> +      - const: msoc-high
+>> +      - const: msoc-full
+>> +      - const: vbatt-pred-delta
+>> +      - const: vbatt-low
+>> +      - const: esr-delta
+>> +      - const: batt-missing
+>> +      - const: batt-temp-delta
+>> +      - const: ima-rdy
+>> +      - const: mem-xcp
+>> +      - const: dma-grant
+>> +
+>> +  io-channels:
+>> +    minItems: 1
+>> +    maxItems: 2
+>> +
+>> +  io-channel-names:
+>> +    minItems: 1
+>> +    maxItems: 2
+>> +
+>> +  qcom,battery-thermal-coefficients:
+>> +    $ref: /schemas/types.yaml#/definitions/uint8-array
+>> +    minItems: 3
+>> +    maxItems: 3
+>> +    description:
+>> +      Three hardware coefficients (C1, C2, C3) characterizing the battery
+>> +      pack NTC thermistor curve, programmed into BATT_INFO_THERM_C1..C3.
+>> +      When omitted, the bootloader-configured values are preserved.
+>> +
+>> +  qcom,ibatt-sensing-source:
+>> +    $ref: /schemas/types.yaml#/definitions/string
+>> +    enum:
+>> +      - batfet
+>> +      - external-rsense
+>> +      - batfet-smb
+>> +    description:
+>> +      Battery current sensing path configured in BATT_INFO_IBATT_SENSING_CFG:
+>> +      "batfet" for single-charger BATFET sensing, "external-rsense" for an
+>> +      external sense resistor, or "batfet-smb" for parallel SMB charger
+>> +      sensing. When omitted, the bootloader-configured setting is preserved.
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - reg-names
+>> +  - interrupts
+>> +  - interrupt-names
+>> +  - io-channels
+>> +  - io-channel-names
+>> +  - monitored-battery
+>> +
+>> +allOf:
+>> +  - $ref: /schemas/power/supply/power-supply.yaml#
+>> +  - if:
+>> +      properties:
+>> +        compatible:
+>> +          contains:
+>> +            const: qcom,pmi8998-fg
+>> +    then:
+>> +      properties:
+>> +        reg:
+>> +          items:
+>> +            - description: FG_BATT_SOC peripheral base
+>> +            - description: FG_BATT_INFO peripheral base
+>> +            - description: FG_MEM_IF peripheral base
+>> +            - description: FG_DMA0 SRAM system partition base
+>> +            - description: FG_DMA1 SRAM battery profile partition base
+>> +            - description: FG_DMA2 SRAM scratchpad partition base
+>> +        reg-names:
+> 
+> minItems
+> 
+>> +          items:
+>> +            - const: batt-soc
+>> +            - const: batt-info
+>> +            - const: mem-if
+>> +            - const: dma0
+>> +            - const: dma1
+>> +            - const: dma2
+>> +        io-channels:
+>> +          items:
+>> +            - description: RRADC battery ID resistance channel
+>> +        io-channel-names:
+>> +          items:
+>> +            - const: batt-id
+>> +  - if:
+>> +      properties:
+>> +        compatible:
+>> +          contains:
+>> +            const: qcom,pm660-fg
+>> +    then:
+>> +      properties:
+>> +        reg:
+>> +          items:
+>> +            - description: FG_BATT_SOC peripheral base
+>> +            - description: FG_BATT_INFO peripheral base
+>> +            - description: FG_MEM_IF peripheral base
+>> +        reg-names:
+> 
+> maxItems
+> 
+>> +          items:
+>> +            - const: batt-soc
+>> +            - const: batt-info
+>> +            - const: mem-if
+>> +        io-channels:
+>> +          items:
+>> +            - description: RRADC battery ID resistance channel
+>> +            - description: RRADC PMIC die temperature channel for oscillator calibration
+>> +        io-channel-names:
+>> +          items:
+>> +            - const: batt-id
+>> +            - const: die-temp
+>> +
+>> +unevaluatedProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/interrupt-controller/irq.h>
+>> +
+>> +    battery: battery {
+>> +        compatible = "simple-battery";
+>> +        charge-full-design-microamp-hours = <4000000>;
+>> +        voltage-min-design-microvolt = <3400000>;
+>> +        voltage-max-design-microvolt = <4400000>;
+>> +    };
+> 
+> Drop node
+> 
+>> +
+>> +    pmic {
+>> +        #address-cells = <1>;
+>> +        #size-cells = <0>;
+>> +
+>> +        fuel-gauge@4000 {
+>> +            compatible = "qcom,pmi8998-fg";
+>> +            reg = <0x4000>, <0x4100>, <0x4400>, <0x4800>, <0x4900>, <0x4a00>;
+>> +            reg-names = "batt-soc", "batt-info", "mem-if", "dma0", "dma1", "dma2";
+>> +
+>> +            interrupts = <0x2 0x40 0x0 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x40 0x1 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x40 0x2 IRQ_TYPE_EDGE_RISING>,
+>> +                         <0x2 0x40 0x3 IRQ_TYPE_EDGE_RISING>,
+>> +                         <0x2 0x40 0x4 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x40 0x5 IRQ_TYPE_EDGE_RISING>,
+>> +                         <0x2 0x40 0x6 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x40 0x7 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x41 0x0 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x41 0x1 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x41 0x2 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x41 0x3 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x41 0x6 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
+>> +                         <0x2 0x44 0x2 IRQ_TYPE_EDGE_RISING>;
+>> +            interrupt-names = "soc-update", "soc-ready", "bsoc-delta", "msoc-delta",
+>> +                              "msoc-low", "msoc-empty", "msoc-high", "msoc-full",
+>> +                              "vbatt-pred-delta", "vbatt-low", "esr-delta",
+>> +                              "batt-missing", "batt-temp-delta",
+>> +                              "ima-rdy", "mem-xcp", "dma-grant";
+>> +
+>> +            io-channels = <&pmi8998_rradc 0>;
+>> +            io-channel-names = "batt-id";
+>> +
+>> +            monitored-battery = <&battery>;
+>> +            power-supplies = <&pmi8998_charger>;
+>> +
+>> +            qcom,battery-thermal-coefficients = [9d 50 ff];
+>> +            qcom,ibatt-sensing-source = "batfet";
+>> +        };
+>> +    };
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 4ce4a9725d01b..62ab4db33cbe7 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -23385,16 +23385,23 @@ M:	Srinivas Kandagatla <srini@kernel.org>
+>>   R:	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+>>   L:	linux-arm-msm@vger.kernel.org
+>>   L:	dri-devel@lists.freedesktop.org
+>>   S:	Maintained
+>>   F:	Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+>>   F:	drivers/misc/fastrpc.c
+>>   F:	include/uapi/misc/fastrpc.h
+>>   
+>> +QUALCOMM GEN3 FUEL GAUGE DRIVER
+>> +M:	David Heidelberg <david@ixit.cz>
+>> +L:	linux-arm-msm@vger.kernel.org
+>> +L:	linux-pm@vger.kernel.org
+>> +S:	Maintained
+>> +F:	Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
+>> +
+>>   QUALCOMM HAMOA EMBEDDED CONTROLLER DRIVER
+>>   M:	Anvesh Jain P <anvesh.p@oss.qualcomm.com>
+>>   M:	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
+>>   L:	linux-arm-msm@vger.kernel.org
+>>   S:	Maintained
+>>   F:	Documentation/devicetree/bindings/embedded-controller/qcom,hamoa-crd-ec.yaml
+>>   F:	drivers/platform/arm64/qcom-hamoa-ec.c
+>>   
+>>
+>> -- 
+>> 2.55.0
+>>
 
