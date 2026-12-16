@@ -1,112 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415887;
-	b=P28KtN//7pYYFpKluASHH9nWLEPrySsv+pVNla5dXbdcfv8ZtDz9CxVtw1OUqNY1aTSS
-	 YzB+tYMekTGiPRsyGVMRxWRjxQ1xysJOD8txcPDCOJsAGGDcSFcgME1Ix2Dw1illd7bfM
-	 3qZSravnzpagrD8SSEFAwit5hYBiMmiY4B4fveqD2eKe+6bbPAVwk+jCj443EPUOg9M9w
-	 CtWijdlirW8RBzG6Z38ysSU2QLEM2VP+n2sYAWi6MXbz7y7JP75MfeEEz3AqdVB2Fz9pB
-	 uoRo/90Im4Xw0MOjrzXAdUajtgShiUY1+jjWOrB8qGiMb+Bf+s0pXD8AEq7Jo8PGpJA==
+	t=1797415898;
+	b=JtzlISKrK8WTqmKxpydzHCQ3Qvkp1gXeYQfuYNh4gaHcCzRA/OolI+b+8+R5RgNiD98Q
+	 nulHf0LX3rXIT8Q+es7bo99kwYlKICeaoNydvmG3qHsG2r+BgNAMzizUrXeryh4pj2KaM
+	 zJMSRtBXTu5BAVHr79nHJib9SUwdG1LHzZMVFm8w7avAraNmaN5mWWDEE/Ytx1ktqtsAF
+	 AFSejjrkJGd6eteHxCqihQEIIf+1gL03b3TxXgj6Zq3apd4gx3Oggs5rWfPKcoujbPwjo
+	 xgKcge09ic911stIGCCcEcDl3d3nASkOJYsGPqyT5JCW5x7+2+HFQ+TWl49YyNILE1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415887;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2/5bdymiMnpkjA8wqqkcp5blC0SF8ONiEUL4885NFA4=;
-	b=5AU9SHUQWjgPwk21nxxRzZFqQUXUhbbpm5EyzC/LhzHxNWlZdezv+1hqSXIMEOCgwhfk
-	 JTxN4tDS+se917Lm7sJKBftl5zrhqGFrbbt8nXNpH0bE27babbcmPGxRR8qb8/lPIOUax
-	 1qpDAfKgK5tugbCWnNrBHtrVCuOrNy5zqvfM4PCiO2NFugeYN8/3DZ2UZqnPhVWITMRiI
-	 WsOG29eFRoKFzoy9jp2B2au0nof4GYs2Ue5xUkC9SgdLqCT4AnRVLR+a0bJlevyFiasOq
-	 is8fjyLva0cimdlpjOy+zyJM5RS5ylq3kboPNXR+AgppqDOTeCVgBVVBdfFWWzA1CZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415898;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=bw1+eDgIXuADdinFAUKL02ds7A8W2bzuSxdVkxSabvg=;
+	b=NYYer+J/KblwNu/4hZQCb+JSAhmOXIqnH+tJ8icZIsFBd9DJLmZrPdwNhjD13tzSc+jc
+	 XcVuuPoKOyJS7DP4p4ZDFbQyx1R7QHCX3BH3rWDLfNzdbpnZISlEfy4jgs1aLXKUs7hxD
+	 X8JHOHBhWrZK7GXvbcMgQ0/wvG+Pm6X5XLwDihEAKjX7xV2WcQMSZkJWPGu1myWmxdIt0
+	 pmbeDCJ5ANtiNwqLeIHJZkelOB/S1ZF80vKWQJbQ5nCmuYM0gz9AepDesM44jv+dFX0BP
+	 Kko21fGvxqrHqKHjpuVhR8DLJcEthxbKwPHPW8wLT6kcQdm0xOPpCXB+Fo42Tvp1Qhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k8oQ6UVw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="f/KY/MVE";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fVy1ueB9;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0921E606A32C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:11:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0921E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4FE606A31F;
+	Wed, 16 Dec 2026 10:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4FE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k8oQ6UVw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f/KY/MVE
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8C10S939858
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:11:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2/5bdymiMnpkjA8wqqkcp5blC0SF8ONiEUL4885NFA4=; b=k8oQ6UVw9S+eCZSs
-	zXANI/WkDUItDJY968Vy99Zi2OOojC840pAnRHYMawCKAlJUvXPoLlTUC4s8zZcL
-	YtdDipnO7CaQvntK83K0zZh6CS45La68aOs+IB5N0fXxnjANZfOiq2T9CxNUM+Ho
-	TspyhEJAkVsrUOmdP5cFtf779QXfafhkbSGlnbDYok/M1jr4pi9bWKvg25XQCA/A
-	rB7BirbcKvy6HaMd46hdGMSaYIgSDrYxaykwhN2tKQ5yRL1rqaI9oxKSZPUOlv4I
-	QiqfAhPugEmgoaDKQeVLvFlqJ6CxwAmnlWxKw/q/Eq2Y/FWNM0mMUk3Q++1WYwZW
-	qcDoBg==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbp5b32g-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:11:26 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55e7c8ba388so2372861cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:11:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fVy1ueB9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797415885; x=1798020685; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2/5bdymiMnpkjA8wqqkcp5blC0SF8ONiEUL4885NFA4=;
-        b=f/KY/MVEEQfMVgVYZh/5wTOOqvEUWYRRee4NQtWANvaYOtxsEBzcY/FDktZMN87aPS
-         +1zK8CTjysT/dFOWYtmo/FMx9il8FTLrp/hnAQqrgT0PnaTu4n7JVSXgR5sj6NX0R7xj
-         nS42KnvZ5g2RPmdAS5Fiyw++kNPwlWOIcjhgp4yx9wc1CNG8i1s8rFdzJdUXs78KYdJE
-         UFkU01EVAqZ6ptpSU9gTg5mYI9/IhjImd30Igy/IafYrYATjp6kzBkkU+YL6VQMpzoKk
-         4xXvWlb42O/h50ePWQGng1leEY3pPogJn0Ij/N5DFGZ8w6ucVStlh+ogwAlKW/uxSuDK
-         HMMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797415885; x=1798020685;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2/5bdymiMnpkjA8wqqkcp5blC0SF8ONiEUL4885NFA4=;
-        b=DlQZzJfjhnwN2ym/Zln+uNj5NmjXS4R4xelO/gjZwmcw3P0b0BdTx01infbuaaYyaD
-         VdwUCfP1i5HoHd8t1jTVfkankn1LYFIGtpr9VKQKWEnoeJEgjuaa654s23f1MSALA/L2
-         xlPJIft9dMf+8Z0XY1HAPt7G1uoFFNrTfDPF/0SPvC5Va/bQTnUTph7nLqlXtCtkCDvS
-         18ixFvOnJFA6v74jqRSq4F8UeZaftM1LXjJ4zjcUH7PfY5M6B9CMh6whunlIGjOWkM6x
-         E03qghv/bIup7wCQ/x7MQxRXKmk6tPWxIBaRnvGR/UVmb/K3lV01fwj/kXP2PhWqx+n1
-         +uQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHsFmQVJGQJ68T1XeYPMRmx5L2sGgRx9AIUwSc9OyUjf5weML45gCwUl+8OryS/zRWxb1G8Ip+XlUTo8Ik=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHf5PMax4Tmq1qnn1sYzMiX+FFWoPTiE4wRdizH17An9hb0H89
-	9AUeD+UZgDhUIiCXA/i2H1LWOh7uInPwhXNE+Fw0nPMlCJemVH+Tm+XMCNCqlaqt/yzQ/lW5xH+
-	0UVyiJUhz6sfes7cf09ihiBsQXH7ele43bIqUGNCzPRyZhEy/7W2pw74cKEZC1v45REQ=
-X-Gm-Gg: AZFdTZfvERkTE0iST4xsmvd5ErdKjiPbqrlypEZBcrvyBqLAW9oI7nlQ5hj47ueZ/Jf
-	y8vDQOCh+DtRsvYUs58NgCymYyoBtI63WLxeBme/MPzaJ5arThWLOABRTTBBsFSdy87wIjbObOf
-	EBkhUpF8TB/heouRZ3HQoSoaPi+xuzQv1KDcSLwP0TcIhmyEsSbul//WGdfOZAznAb6TepwPKOI
-	+8/Q7vrpmYEWFK1NHAwOT7WynELhTtfk9kQuOAHqcTpKLsLbF5w6nKoUwcXVkylfUBFdx58mzQW
-	WPoaMwqQV2mpfm6W/QPgoUIZcnSs2VtxoFFmP2IN6HWBXJAIW12FuWM6yb5oKY12VhqWm02B6z4
-	ELrYL3KNj2vr1l5pLB1kRP7PrqMbBxydE7DRGbDT3Tu84+E14Vvu4M2ooOzLbe2UJi6D44SiiQD
-	rwzmWjig==
-X-Received: by 2002:a05:622a:8b17:b0:55c:c4:1f20 with SMTP id d75a77b69052e-5603ddde5f6mr38769881cf.4.1797415885122;
-        Wed, 16 Dec 2026 02:11:25 -0800 (PST)
-X-Received: by 2002:a05:622a:8b17:b0:55c:c4:1f20 with SMTP id d75a77b69052e-5603ddde5f6mr38769231cf.4.1797415884529;
-        Wed, 16 Dec 2026 02:11:24 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef6cbfsm63867166b.80.2026.12.16.02.11.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 02:11:23 -0800 (PST)
-Message-ID: <2ce79e46-62e0-473a-bc04-726d6c2a59a4@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 11:11:19 +0100
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415897; x=1828951897;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=bw1+eDgIXuADdinFAUKL02ds7A8W2bzuSxdVkxSabvg=;
+  b=fVy1ueB9cK40xNKhejhS6noLTBJxe8Gf2EVxm8VpWTo3eyTopWdgukxH
+   ytkM70UbnoAkCTu4KLpStnh9Kk/Dkld2IBmAxRIJPE+eCq8sj/w7PWH1p
+   YtknyF9RWvZ5etGNwHfGEoEKrVLuyPqmDOnlhy236C02MTh3GsxIQPNKX
+   5yXjM0p6ihk/UlExbc3xYM5H3zkSUDqtNEBgeU5GcD0NZOKhSLIvXW8+t
+   UyVnRn1hB5JJoBncx2vaUswO4Q4QRtcoPvpT39ao8wGrXYAVXrRox6oct
+   H1wotaOams42W4cB+CMZLSonUBV39uoODzmH95ksrtuVYAHrNY+xvBFxI
+   w==;
+X-CSE-ConnectionGUID: m8SrhFgvR2K8rMkNx++XYQ==
+X-CSE-MsgGUID: cEEnOzrPQ6WKIWL74GM3wQ==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36854317"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:11:37 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:3692]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
+ id 8b48076e-a120-453f-93ac-eafc4fb65efc; Wed, 16 Dec 2026 10:11:37 +0000 (UTC)
+X-Farcaster-Flow-ID: 8b48076e-a120-453f-93ac-eafc4fb65efc
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:11:36 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:11:31 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 27/40] nitro_enclaves: Dispatch multiplexed interrupts to per-queue bindings
+Date: Wed, 16 Dec 2026 09:55:03 +0000
+Message-ID: <8c83227f3d195f9126924fd91a1f808eba5c5982.1797067768.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,84 +94,366 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 23/25] arm64: dts: qcom: glymur-crd: add WSA speaker
- protection VI feedback
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Shuah Khan
- <skhan@linuxfoundation.org>, William <william@mantly.vip>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-24-srinivas.kandagatla@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261216080323.19893-24-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX/xCEWdYAySE3
- ugXeE7XDsJf8a9GPHMQc/pjjQZH4wdenlLvSs8pua/nJ/ZLB+lG92kcwzW8/HhjwRQcmdHuR2Nn
- GpHr7Ys9Z7HpuuRONnMBsBuj+MG447M=
-X-Proofpoint-GUID: D9gfIeuW0AgvXKzk61u7he41VP_R6PVM
-X-Proofpoint-ORIG-GUID: D9gfIeuW0AgvXKzk61u7he41VP_R6PVM
-X-Authority-Analysis: v=2.4 cv=PddqFShd c=1 sm=1 tr=0 ts=6b2263ce cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=S_RkyD8Rk7zy_3mzJ0gA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX8nWTAp465VAg
- RjsvwLbkAHfGhu8vDkXYmmT7sJfkFJXKt6bk02gnwQndHxKSQB+yGc6kEqIi4gD4jckdssE6/cX
- YvUWwx3njxxl1ng0+3qlTdp+5OrEzyho9Lv/9fAfyDhXnmTXqKLYWylHprtEVoC6T324ZwjDgiw
- hddY/25t/MLhnes1J+xjztxysaT+MLU3Y38vDU7LwuKZPVsz3VntzTGR7iMZI+FYCeyp2Mwt80Y
- rINm7ZZ81009mwL/x3PLW7JxP0KFFa61wFND5yQoH7LvaYjF5XXH19dQ1C99jdQiIyVX0KxGgkB
- SSrJa8fhAA39PQWotIUbgTvx5/Dbdb9m7Yi1C1u0kAh8mK6NP5TGiY6wtmHvZI9LYGhSwCMIbln
- AnRGmHmhqswBCOnEIq4/HzKd7WUJf01gunPfdUV89WRX1147UVqb7O3NK0ni0brsBwbFbz75EWe
- WD7ciZRVtExQjZrv4Aw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 lowpriorityscore=0 bulkscore=0 suspectscore=0
- adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160040
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 12/16/26 9:03 AM, Srinivas Kandagatla wrote:
-> From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-> 
-> Add the V/I sense DAIs of the four WSA8845 speakers, the SoundWire VI
-> ports and the WSA macro VI capture DAIs to the WSA Playback link, for
-> speaker protection. The speakers now expose two DAIs, so give them a
-> '#sound-dai-cells' of 1 and address the playback DAI explicitly.
-> 
-> The playback-side WSA SPKR codec DAIs sit next to the speaker-
-> protection VI capture-side DAIs on both WSA (left) and WSA2 (right)
-> buses on the same WSA Playback link. One MM1 playback open brings up
-> both chains via the machine driver's multi_direction_codecs flag; the
-> SP<->SP_VI control link in the topology handles the DSP-side pairing.
-> 
-> Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> ---
+Nitro Sandboxes provide a way for user space to receive
+per-device-virtqueue events. These are multiplexed through a
+nitro_enclaves device built-in interrupt multiplexer. Implement logic to
+support this multiplexer and distribute the respective interrupt events.
 
-Sashiko has 2 concerns for each DT patch
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_pci_dev.c | 179 ++++++++++++++++++++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h |  47 ++++++
+ 2 files changed, 225 insertions(+), 1 deletion(-)
 
-https://sashiko.dev/#/message/20261216080323.19893-24-srinivas.kandagatla%40oss.qualcomm.com
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index fbee1bca520cc..1b0b866f9f6d7 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -7,6 +7,7 @@
+  * DOC: Nitro Enclaves (NE) PCI device driver.
+  */
+ 
++#include <linux/bitops.h>
+ #include <linux/cma.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
+@@ -27,6 +28,7 @@
+ #include <linux/sysfs.h>
+ #include <linux/types.h>
+ #include <linux/wait.h>
++#include <linux/xarray.h>
+ 
+ #include "ne_misc_dev.h"
+ #include "ne_pci_dev.h"
+@@ -560,6 +562,129 @@ static void ne_teardown_msix(struct pci_dev *pdev)
+ 	pci_free_irq_vectors(pdev);
+ }
+ 
++/**
++ * ne_mux_binding_rcu_free() - RCU callback freeing one enclave queue binding.
++ * @head:	RCU head of the binding to free.
++ *
++ * Context: Softirq or process context.
++ */
++static void ne_mux_binding_rcu_free(struct rcu_head *head)
++{
++	struct ne_mux_binding *binding = container_of(head,
++						      struct ne_mux_binding,
++						      rcu);
++
++	eventfd_ctx_put(binding->ctx);
++
++	kfree(binding);
++}
++
++void ne_mux_binding_free_rcu(struct ne_mux_binding *binding)
++{
++	call_rcu(&binding->rcu, ne_mux_binding_rcu_free);
++}
++
++/**
++ * ne_mux_scan() - Deliver the bits set in the bitmap of a pooled vector that it
++ *		   has a binding for.
++ * @mux_vec:	Multiplexer state of the pooled vector.
++ *
++ * A bit leaves the bitmap by the same atomic read-modify-write that decides to
++ * deliver it, so a bit this vector has no binding for stays set. It is left set
++ * on purpose: a queue can be kicked before user space has bound an eventfd to
++ * it, and a bit taken out of the bitmap on the strength of a binding that is not
++ * there yet is a kick nobody can ever be told about. The bit waits instead, and
++ * the bind of that queue takes it and delivers it.
++ *
++ * So a set bit is consumed at most once, and exactly once if a scan finds a
++ * binding for it or a bind for its index runs. A bit whose index is never bound
++ * is consumed never, and stays set until the page is reclaimed when the device
++ * unbinds. A bit whose bind is still coming looks the same to the driver, so it
++ * holds both.
++ *
++ * The bound only ever rises, so a scan reads every word a binding has reached
++ * into and not only the words the bindings of the moment need.
++ *
++ * Context: Interrupt context. Called with the RCU read-side held.
++ * Return:
++ * * true if the scan found no bit it could deliver, false if it found at least
++ *   one.
++ */
++static bool ne_mux_scan(struct ne_mux_vec *mux_vec)
++{
++	struct ne_pci_dev *ne_pci_dev = mux_vec->ne_pci_dev;
++	u32 bits_per_word = BITS_PER_TYPE(*mux_vec->bitmap);
++	u32 nr_words = READ_ONCE(mux_vec->max_bit) / bits_per_word + 1;
++	bool empty = true;
++	u32 i = 0;
++
++	for (i = 0; i < nr_words; i++) {
++		u64 word = READ_ONCE(mux_vec->bitmap[i]);
++
++		while (word) {
++			u32 bit = i * bits_per_word + __ffs64(word);
++			unsigned long notify_index = bit * ne_pci_dev->mux_nr_vecs +
++						     mux_vec->vec_rel;
++			struct ne_mux_binding *binding = NULL;
++
++			word &= word - 1;
++
++			binding = xa_load(&ne_pci_dev->notify_xa, notify_index);
++			if (!binding)
++				continue;
++
++			empty = false;
++
++			if (test_and_clear_bit(bit, (unsigned long *)mux_vec->bitmap))
++				eventfd_signal(binding->ctx);
++		}
++	}
++
++	return empty;
++}
++
++/**
++ * ne_mux_handler() - Interrupt handler for one pooled MSI-X vector.
++ * @irq:	Interrupt line the pooled vector is on.
++ * @data:	Multiplexer state of the pooled vector.
++ *
++ * Context: Interrupt context.
++ * Return:
++ * * IRQ_HANDLED on interrupt handled.
++ */
++static irqreturn_t ne_mux_handler(int irq, void *data)
++{
++	struct ne_mux_vec *mux_vec = data;
++	u32 pass = 0;
++
++	/*
++	 * xa_load() drops its own RCU read-side before it returns, so take one
++	 * here to keep a binding alive for as long as it is dereferenced.
++	 */
++	rcu_read_lock();
++
++	/*
++	 * The device sets a bit and then raises the interrupt, and one interrupt
++	 * can stand for several bits, so a scan can miss a bit set while it runs
++	 * or one past the bound it read. The device raises for every bit it sets
++	 * whatever the bitmap holds, so such a bit has an interrupt of its own
++	 * still to come and reaches its eventfd on that one. Scanning again,
++	 * reading the bound again, delivers it on this interrupt instead, so stop
++	 * on the first scan that delivers nothing. Stopping on an empty bitmap
++	 * instead would wait for a read a bit no bind is coming for never gives.
++	 * NE_MUX_MAX_PASSES caps the scans either way, so a device that goes on
++	 * setting bits cannot hold the handler.
++	 */
++	do {
++		if (ne_mux_scan(mux_vec))
++			break;
++	} while (++pass < NE_MUX_MAX_PASSES);
++
++	rcu_read_unlock();
++
++	return IRQ_HANDLED;
++}
++
+ /**
+  * ne_mux_teardown() - Take the interrupt multiplexer bitmaps back from the
+  *		       device.
+@@ -570,6 +695,8 @@ static void ne_teardown_msix(struct pci_dev *pdev)
+ static void ne_mux_teardown(struct pci_dev *pdev)
+ {
+ 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
++	struct ne_mux_binding *binding = NULL;
++	unsigned long notify_index = 0;
+ 	u32 i = 0;
+ 
+ 	if (!ne_pci_dev->mux)
+@@ -577,13 +704,40 @@ static void ne_mux_teardown(struct pci_dev *pdev)
+ 
+ 	iowrite32(NE_MUX_SHUTDOWN_ON, ne_pci_dev->iomem_base + NE_MUX_SHUTDOWN);
+ 
+-	for (i = 0; i < ne_pci_dev->mux_nr_vecs; i++)
++	for (i = 0; i < ne_pci_dev->mux_nr_vecs; i++) {
++		if (!ne_pci_dev->mux[i].bitmap)
++			continue;
++
++		if (ne_pci_dev->mux[i].irq_requested)
++			free_irq(pci_irq_vector(pdev,
++						ne_pci_dev->mux_vec_base + i),
++				 &ne_pci_dev->mux[i]);
++
+ 		free_page((unsigned long)ne_pci_dev->mux[i].bitmap);
++	}
+ 
+ 	kfree(ne_pci_dev->mux);
+ 
+ 	ne_pci_dev->mux = NULL;
+ 	ne_pci_dev->mux_nr_vecs = 0;
++
++	xa_for_each(&ne_pci_dev->notify_xa, notify_index, binding) {
++		xa_erase(&ne_pci_dev->notify_xa, notify_index);
++
++		eventfd_ctx_put(binding->ctx);
++
++		kfree(binding);
++	}
++
++	/*
++	 * Freeing the handlers above quiesced the readers that hold no lock,
++	 * and the loop above freed every binding that outlived them. Wait for
++	 * the callbacks a replaced binding already queued, so that none of
++	 * them runs once the module text is gone.
++	 */
++	rcu_barrier();
++
++	xa_destroy(&ne_pci_dev->notify_xa);
+ }
+ 
+ /**
+@@ -640,8 +794,11 @@ static int ne_mux_setup(struct pci_dev *pdev)
+ 	ne_pci_dev->mux_nr_vecs = nr_vecs;
+ 	ne_pci_dev->mux_vec_base = vec_base;
+ 
++	xa_init(&ne_pci_dev->notify_xa);
++
+ 	for (i = 0; i < nr_vecs; i++) {
+ 		u16 donate_err = 0;
++		int irq = 0;
+ 
+ 		ne_pci_dev->mux[i].bitmap = (u64 *)get_zeroed_page(GFP_KERNEL);
+ 		if (!ne_pci_dev->mux[i].bitmap) {
+@@ -672,6 +829,26 @@ static int ne_mux_setup(struct pci_dev *pdev)
+ 
+ 			goto teardown_mux;
+ 		}
++
++		ne_pci_dev->mux[i].ne_pci_dev = ne_pci_dev;
++		ne_pci_dev->mux[i].vec_rel = i;
++
++		irq = pci_irq_vector(pdev, vec_base + i);
++		if (irq < 0) {
++			rc = irq;
++
++			goto teardown_mux;
++		}
++
++		rc = request_irq(irq, ne_mux_handler, 0, "enclave_mux",
++				 &ne_pci_dev->mux[i]);
++		if (rc < 0) {
++			dev_err(&pdev->dev, "Error in request irq mux [rc=%d]\n", rc);
++
++			goto teardown_mux;
++		}
++
++		ne_pci_dev->mux[i].irq_requested = true;
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index 35388fa1aed6d..eeea9573926b0 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -9,14 +9,17 @@
+ #include <linux/atomic.h>
+ #include <linux/bits.h>
+ #include <linux/build_bug.h>
++#include <linux/eventfd.h>
+ #include <linux/list.h>
+ #include <linux/mutex.h>
+ #include <linux/pci.h>
+ #include <linux/pci_ids.h>
++#include <linux/rcupdate.h>
+ #include <linux/rwsem.h>
+ #include <linux/sched.h>
+ #include <linux/stddef.h>
+ #include <linux/wait.h>
++#include <linux/xarray.h>
+ 
+ /**
+  * DOC: Nitro Enclaves (NE) PCI device
+@@ -203,6 +206,12 @@
+ static_assert(NE_MUX_MAX_BITS / BITS_PER_TYPE(u64) * sizeof(u64) <= PAGE_SIZE,
+ 	      "the bitmap of a pooled vector has to fit its donated page");
+ 
++/**
++ * NE_MUX_MAX_PASSES - Largest number of times the handler of a pooled vector
++ *		       scans its bitmap in one interrupt.
++ */
++#define NE_MUX_MAX_PASSES	(4)
++
+ /**
+  * enum ne_pci_dev_cmd_type - Device command types.
+  * @INVALID_CMD:		Invalid command.
+@@ -650,9 +659,35 @@ struct ne_slot_pool_run {
+  * @bitmap:			Page-sized bitmap in which the device sets a bit
+  *				for every enclave queue that signalled through
+  *				this vector.
++ * @max_bit:			Highest bitmap bit an enclave queue has been
++ *				bound to, bounding the scan of @bitmap. It only
++ *				rises, so a scan reads the words of bindings that
++ *				are gone as well.
++ * @ne_pci_dev:			NE PCI device this vector belongs to.
++ * @vec_rel:			Index of this vector within the pool.
++ * @irq_requested:		Whether the interrupt handler of this vector is
++ *				installed, which is not implied by @bitmap: a
++ *				vector whose bitmap the device already owns may
++ *				have no handler yet.
+  */
+ struct ne_mux_vec {
+ 	u64			*bitmap;
++	u32			max_bit;
++	struct ne_pci_dev	*ne_pci_dev;
++	u32			vec_rel;
++	bool			irq_requested;
++};
++
++/**
++ * struct ne_mux_binding - Eventfd bound to one enclave queue.
++ * @ctx:			Eventfd signalled when the queue is kicked.
++ * @rcu:			Head used to free the binding after a grace
++ *				period, so that an interrupt handler which
++ *				already loaded it can still dereference it.
++ */
++struct ne_mux_binding {
++	struct eventfd_ctx	*ctx;
++	struct rcu_head		rcu;
+ };
+ 
+ /**
+@@ -674,6 +709,8 @@ struct ne_mux_vec {
+  *				capability, and with it the multiplexer and slot
+  *				pool registers.
+  * @iomem_base :		MMIO region of the PCI device.
++ * @notify_xa:			Enclave queue bindings, keyed by the notify index of
++ *				the queue.
+  * @mux:			Per-pooled-vector interrupt multiplexer state.
+  * @mux_nr_vecs:		Number of MSI-X vectors in the interrupt
+  *				multiplexer pool.
+@@ -708,6 +745,7 @@ struct ne_pci_dev {
+ 	struct workqueue_struct	*event_wq;
+ 	bool			has_vendor_cap;
+ 	void __iomem		*iomem_base;
++	struct xarray		notify_xa;
+ 	struct ne_mux_vec	*mux;
+ 	u32			mux_nr_vecs;
+ 	u32			mux_vec_base;
+@@ -793,6 +831,15 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
+ 		  struct ne_pci_dev_cmd_reply *cmd_reply,
+ 		  size_t cmd_reply_size);
+ 
++/**
++ * ne_mux_binding_free_rcu() - Free an enclave queue binding after a grace
++ *			       period.
++ * @binding:	Binding that has been removed from the queue bindings xarray.
++ *
++ * Context: Process context.
++ */
++void ne_mux_binding_free_rcu(struct ne_mux_binding *binding);
++
+ /* Nitro Enclaves (NE) PCI device driver */
+ extern struct pci_driver ne_pci_driver;
+ 
+-- 
+2.47.1
 
-Konrad
