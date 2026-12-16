@@ -1,114 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438660;
-	b=AWxWEPIRa+gC1jAY04TIwd9I8MkpqF5qn53NK8XTiL2r6neZvHH0evVgjmpDwWSmIiTo
-	 xr5+e6ow8lrLee3eu5RXBVMwZAfD+HA/sTz80fKM6QuvSNuusECZIcvyCfSFO3qYzVOzF
-	 yKOWqPoGPMRZ66va+WUxjJOr1KGj0VMImDDxSQgTPAzPEibH5Avo/ElFvzwMtq1RX4NOS
-	 ty25UYU8EMaZ34JC0EJFDgThsNu3/m6xIcyrzzXwM1jfMASGrWuntlXtBc9YfHOWfhi32
-	 HmITxIYVRvPCey+6NCA6t0uLIN8652wo8ld8NDxUw02OumVQCcOrJg90BGEmQKIDFoA==
+	t=1797438672;
+	b=4KWToXraqeWlF1ylRD3PlNhiLz1SQuWu/k2wPIU4cQTC0tm295X8kutb6M8ROUCulnK8
+	 N4IvJaD+zN+ZB+e6+vq/V89DfNS/3rLaz6i23ovhlPYR9Zs+Lq3H9RK/q/quhxM072cxQ
+	 7HoxomzQ95TcfnjxPDWEhzZ/vx5BL7tq6XIf18ZYi0wtR937ciAcxwyIb7YDfazJMoJHa
+	 avt03KcLDAjbDXCV/1WFDxFljVxcbliCDN+5CqrKecdx/hgVaBbh1CVN3hPuEdBGh1cgM
+	 +MbSwtEIEMnYnzFgdmf7E/M/Ztoc1gQzmb0vVxu2CS57RMLaLeRq0Pl7i7fgCz5XRQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cGf1eD1lODSpbSgJEEY6nx/13Rql3tG3fQl4lvgy3kA=;
-	b=jTP7unjOk81JeWvNQah3UQa4f1DXAIyo6UnqRu8BivJObnabrOCA2NxXPhCrCbrV3mwx
-	 aQlBQ1ZSIXB3+GyVOahUNbw9RdnwOU1Yvgt9j5i/3eiijwOT9bbE3YhQpIrTtRVJHEIqW
-	 sJ2BCp+nQx0biZpc2pg0noRRA4yY9h1qhGhU//+2yf+CuYjXEPkQlE86uVd1fAuuWA1vE
-	 DcXpMxyv7UtY1iRZ9/LpPo7rSsuUUq47s0VM1xIbaqqW4+2lTH1GUcqsBUk52UdixKuSc
-	 9t4DQcdWFTZdDS4kPZtv6YixYuowv0biDJ/YTBTGuF6jEUzOGz6ZYqAjELcUjWuzbug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438672;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HHVsIj0RuOxwXETWW41IJcBf/CmGBVbThWHIQXVA+GM=;
+	b=G63wS8L78vSYUT1duFd7lIk74+knVy6CfQJvEvpEK8tFU553GIFSKAxxrK782XuVVeBa
+	 5W7341JkiZfOXQsW2RBSmiiTLVsh5cDgYF2d0hYdMc2htSgO8BVSkHk7UZXAW/v3TnP/v
+	 aOCssMSu2pwsKcsFcW+w5CyCtU5Hk4mVO1KZdJLjgYI36nFbOt8wtrCS8KZjrrCbzr1+u
+	 NlWqT4SGPU5xcRnIf8aQsUX/5zpNcmblSOdW7kxG3OeLPjVdg2vOcc/FiN3KqImIJyLER
+	 XYIOmdsJOVfcbRESpOs08dpm7ztS4KBoLf7C3jaC8oIhGz2t8NlTwzWEM0uYmIsb1MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VBqUs76H;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TsEGKovY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LSA3BNOa;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A50606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:30:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A50606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC14606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC14606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VBqUs76H
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1165803f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:30:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TsEGKovY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LSA3BNOa
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFowN7667564
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:31:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	HHVsIj0RuOxwXETWW41IJcBf/CmGBVbThWHIQXVA+GM=; b=TsEGKovY9/Xm6m1A
+	i2JiOISWewXTveW2GcAdE6t9Ibk6BiULAbk0ja2FycKJZyr16NUcukwqnsnzXeCu
+	e6hSqZ92jSI6euhveeKRaXS7oNq01QajEwoFmDEgHIZ1Hp9hCw4UDq18vgoSO9JY
+	ajGF398wU0gyqGRYjaiQX615ZVCiAcdqAVWR+t3xF6sbX5dBn0Y9J+3kgRJVoWhJ
+	X8OGq+cMyvvlTf96CnWc9dy8zdI5n2TxprX3Ls7fcehvx6URPX1ZeIcLl9H0VkVu
+	vu3fwYt1RSweeFbaCVvq6a+YivbGN0d2CM+EJb6nlu5q0pZvCkbgcgI/Nnuoy9pf
+	mehVpQ==
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscssax7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:31:10 +0000 (GMT)
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f0282786c5so170755e0c.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:31:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797438658; x=1798043458; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cGf1eD1lODSpbSgJEEY6nx/13Rql3tG3fQl4lvgy3kA=;
-        b=VBqUs76HpIKQ4Engpe0q0YKqu8sPTCUsnUeZ0BM7U9l/VuMKkFhyQK9HqE4jyE6Mbw
-         z4XDFhPZnO3Z+tqsB/TLuOLOjP3alVJeblAm5+U4e8hj5/uBkzVlHUV5XdwEtm7Ps7ch
-         p9f4Ld8nCa3CwYGiL6d6bjHHIlyn4ax4mEHuScfmS0U/LFDMTlp1rnVa2ZBdZlnk0Hxz
-         /1i7X8ylP0LcQ3gxVaSkNQ5hAl1SukRsLuwvW8rTCwo1b5PsmonuU5wYVhjLdMSXEyJf
-         SsmK7drYbxvTHz+0IUe4uRO8jX4JT9gD3s/3VDYKrlG9AKM7HxqnsOMTDgMMu59wNcDe
-         MCbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438658; x=1798043458;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797438670; x=1798043470; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cGf1eD1lODSpbSgJEEY6nx/13Rql3tG3fQl4lvgy3kA=;
-        b=re+VJscVf+/WnIRx9zwNA1su0cAvG8hnbAEluUC+AS+CNg1VTD6DmAkFWxQwZRhsK5
-         FK9CA5a9i4Dpj6gJ7LVvlijrA4w5lSCEUI5CuxFaDIIT1MWciDzsrmwg3LzN/tYmUIBL
-         da81zTMwyJ9Vl/ZqxX5mveeJuChC6p7UI3KYQpACgd2KdIw967v1A7Hc+zArLMvD5/u9
-         iiVUKHoMVkZ3xuGfihefuaDMlt40ZuoDGl/M15fjajYRrkz/m2s0RjiXan71Ef/9/Q15
-         4Ujzx+jGFA3fuprxA5ak0KvPgseqNySuNwOGmIv+lND8/8Wya4QOUBuAOamvf/QNvLFT
-         7LsA==
-X-Forwarded-Encrypted: i=1; AL+hErERFlDU2wd0+/G7NCVEwxf1fhE0+QHcWUP45Gh5zmi5OCWIGWprWKDnX9z+YUFFDroYHpq7irYsrbZbIWs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkKlIVbcuYJjS95xe/iIMi9TNq1Ct9RA3i4CPOK5D6giIHX6bx
-	n878AI09gjiHIh90mgot3povXMyBSBYk72HX3AGZ41P8EswBCns35oiOY4U9ixEiWnA=
-X-Gm-Gg: AZFdTZdNdNBnfgfyC6MbOS1ofWeH/JedgdYOqad9S5HpasHPcTktfTn6BjyCUpwigh+
-	9MFZ4f5EVx4Uv8ehCK3cmS1r2QWDtEQZgAWNcs4AJhVVd+v/cOIb5e33kl8BWqn9JQZacIxrAQc
-	QO6cc3sDdpBF+0qeLUULxd211IUkTpmJXqXp8Lc3z07KjSYwGjQc1C5c2j/ZIf3ojaxOPUCrVBK
-	MERV3GT6gHhijA46WspjiU6o3+bWX9gq3pPDq5ukmwJVD8k4zQvQ5ZD59TZS/hLIBYxu9bwwtY+
-	sAaL4WgbkQkNnsYKRn6muBr/dhAKUb+VeUFFixEqYDFrpRVs39Kk9VFVbngFIz9KN/aopv0NmJL
-	7bi7ubY789BLVFq3tOws8NpDyUvVTYhRIwMItOKaiQ/AEjjBqx94t8zKbzc5uDC4w2mhFGz/VSo
-	3pGq1aHpuYb4fZjNWJHMXVMlBw5acVbwiBYkSVt9fwatoHE1zJkHlhSGJSKrGvwF9gpCmzt51fR
-	E+TLfmisBuC7f5pMhUHE/xd/k0V9cOF9SBXAFm5Y9Lc2UxtYOIcOHwSRT86fWaieHtlxs1UYMJP
-	zQSfx2qSu9TbNCxsa9mLzhESdVan7r6OYLoFupmTTKLKKOy3Sg==
-X-Received: by 2002:a05:6000:4211:b0:492:3176:3d6f with SMTP id ffacd0b85a97d-4ea5de0967dmr6275122f8f.47.1797438658208;
-        Wed, 16 Dec 2026 08:30:58 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c819sm8009802f8f.29.2026.12.16.08.30.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:30:57 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Wed, 16 Dec 2026 17:35:03 +0100
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 04/28] dmaengine: bcm2835: Add NO_WAIT_RESP,
- DMA_WIDE_SOURCE and DMA_WIDE_DEST flag
-Message-ID: <ayK9t9H5s7O3nAnu@apocalypse>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-5-andrea.porta@suse.com>
- <axChhqXuweWTVyNN@SMW015318>
- <axliy_W_3n4D_MB-@apocalypse>
- <axlqLPbuTvcK6c_t@apocalypse>
- <axxxP6H1wmOuK6mN@SMW015318>
+        bh=HHVsIj0RuOxwXETWW41IJcBf/CmGBVbThWHIQXVA+GM=;
+        b=LSA3BNOaPpGNbY4ej5Dh2aSxNu6UO2LWAE4ZDZqPcdFH23bblbFW838+cbP4WLMkt5
+         dfcBD+0u8LC9BftTn6Vi56TXE6EM+8ZAlGZGAbTU1RxEypClRcibYjYPi0fy8q0I9SsP
+         FWYo+u7K8AAkqvfQQfVPy9eKRok7iWtjnX6XZhB9bzclxttdDzRVOE0QdRbHSMoMZmeI
+         YQx6bXLzdW1uRray8hEPP9eOV/hbS4sVkrwDFF0m4p1cTW7LG0Ipl1MuMIBVzkhh0P4F
+         yG5Dll9EaWSONlZo3D/ydHMiOvQDvkTca2M833MuKKr4rZTVbtsJc8Zj4i8NAFQ7RUhu
+         /OSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797438670; x=1798043470;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HHVsIj0RuOxwXETWW41IJcBf/CmGBVbThWHIQXVA+GM=;
+        b=JCpfgIDhBGtN8tibno4omTrq0Bpy84uRIKZQZMvmtlcYvn0nE+2bNVAlAaw/Ih1gbP
+         eEdFdZ+fskUVcYV3nxgJTfNNLPc6la0UGfWfsF3mRAY7r0Do/C58DY3fUdeC63nIYtFa
+         QJBA++NA+XrVTCmVq3duTBveP0wiEURijbGcyIrFYlO20OBJZOs195dyNAm2GAbWoMzy
+         tZyqi0Xj3RM8vnXk2xu50Gdkedh2Iv/BISD1oGfvsuTmq9/6z+uMZCKBwlYg9iswn54m
+         Vf/nK3q+yAiT7UBGqJpGZEyZ68JrbFu/MC/WgI/pQH4yZXLkB6p94MiFGQ3sE2D9uM+j
+         wQJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLSofzAru5o0G7alXTbhw0SKlnCJtMThrF5X9ntKtbg9e5nKwU0hx5U4SZVtiJDQqFLbBsZzPE0NKWo98=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEG3WM5sgWdDHHEyjaZbfKWY0LW6Leu/wiYNyAc4p2CVoWjVYP5
+	y6vxonnzv2smDUQ70Q9ARG4OYoi+LoyPDgIrmIS6iOEb33OSq8tESSKeB5ao04Jydgddzpi25dz
+	Qs57MOutVB0jYmsIO34tEM+uUAmFKZ+26dddWd/nvZUt3kDadf48LN0Euexn0Jn/lIm0=
+X-Gm-Gg: AZFdTZc7zl0A+K94vYNtMvCw764sjbLCck9AuMjJZqlGyyZPSxmlAGZnthJcbh/x+kk
+	vXXcnDOZbDXRGNOHZwIrPlEvwhPXb77+ISW5GnaOA7U+9TVgoII/t07NLcmUQcjuo4baENCzz74
+	Ry5+IK80bbsvSb4Uptqr+f3bqPsqIQnNcBbs9nvYVyF07yeDeJ13DBuFPSFLoB8U27CDElX1OyT
+	rAxoXTzzfvU281pvI9FX+rUAkg9DOydCIsKpDwZ1VrhgL4BTOo1HOSiA05l2Id/ytCyhiyiOZQp
+	mhamYPG7yHYvtPZdMjkx/hHkAHt00zDz1+z6paLhCVKov53hAubc5cgDJzZFgjCHOt8pZ38Idu2
+	8twC328dsJxHpLC/5Kx8NanKWj2h+6vpqXKUbeUhh+mUJHjdJdvTtf/N4eMcSNxXX0qBs2QOOhe
+	C2v4GrKA==
+X-Received: by 2002:ac5:cdb2:0:b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f1ab6c0712mr1815234e0c.5.1797438669682;
+        Wed, 16 Dec 2026 08:31:09 -0800 (PST)
+X-Received: by 2002:ac5:cdb2:0:b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f1ab6c0712mr1815190e0c.5.1797438669135;
+        Wed, 16 Dec 2026 08:31:09 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e901f1sm95425766b.19.2026.12.16.08.31.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 08:31:08 -0800 (PST)
+Message-ID: <1501f285-5ac7-4c6e-82b6-29e6e14a7d42@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 17:31:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,99 +116,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axxxP6H1wmOuK6mN@SMW015318>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: add ASUS Vivobook S16 S3607QA
+ (X1P42100)
+To: "Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261205224621.950012-1-ingo.kubbilun@gmail.com>
+ <20261205224621.950012-3-ingo.kubbilun@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261205224621.950012-3-ingo.kubbilun@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b22bcce cx=c_pps
+ a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=eEmxqzp-_tUZlMh8pKAA:9 a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22
+X-Proofpoint-GUID: Lq1LtWYbUi-sy4rdl4qbEuyVUpo_-DAZ
+X-Proofpoint-ORIG-GUID: Lq1LtWYbUi-sy4rdl4qbEuyVUpo_-DAZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX00n5F2YW0TtV
+ FXGulVzjSdf3FTci6KS4uRuny2vyit6kV3ecPGj/pQKcepk7o5x6reHLcmnC2F4zahYdjaoadxN
+ kEEcMwQbH0o7y4ZmTULzj4/uxbit4tIymKKsiBKVa7C2Pr+iJQO8Jp2JKNwaQxdrdLk34HBn/5D
+ Dgci19brxSna6tOA/Hhzt0jZBfeRtrCHZhT+Aph9cZEItHMvUkVwv5yg+q3O9Ke8Zo91wdS/de5
+ C+A9hOZeh9uELKni1fsH52m+dZn6RGh8FKC9oG+wZ3Uu37obj3ViBvokDQu1LbAzk/yRYFKbEWQ
+ UIT1fqnOooRTBOgTVfqC6GgVUSWZmHxJ0HjYOPK+yNMk9B95BvFDDHs+u5TJ6od5TMxQW7eung6
+ DcL9SyXHn+EDJ0eaFxUUk5dBNyLeiaNUyA/SICpHtcwxvBWdS0Ur45Z9HGOgVdSAuz+mhxyXo/F
+ mVQdYZIpuVXcLxn4Caw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfXxafxE1NwmS5N
+ o5YWYJ3Ag0wxp2iM6AwEVGSsHnsotZ9x4j44Q+9RktMSqMh6ovTWftp9aWKnC/ipBsRpmgIMEqk
+ UsvN/RbH++rf1A4A4DfXvLRf+LNDn30=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
 
-Hi Frank,
+On 12/5/26 11:45 PM, Ingo A. Kubbilun wrote:
+> Add the device tree for the ASUS Vivobook S 16 S3607QA, a 16" laptop
+> based on the Snapdragon X X1-26-100 (X1P42100, Purwa): BOE eDP panel
+> with PMIC PWM backlight, Adreno X1-45, WCN6855 NFA765 Wi-Fi/BT,
+> 2x WSA8845 speakers and a WCD9385 headset codec, NVMe, USB-A, USB-C
+> and HDMI. Also add the EL2 variant.
 
-On 15:55 Fri 11 Dec     , Frank Li wrote:
-> On Wed, Dec 09, 2026 at 03:48:12PM +0100, Andrea della Porta wrote:
-> > Hi again,
-> >
-> > On 15:16 Wed 09 Dec     , Andrea della Porta wrote:
-> > > Hi Frank,
-> > >
-> > > On 16:53 Wed 02 Dec     , Frank Li wrote:
-> > > > On Fri, Nov 27, 2026 at 01:21:54PM +0100, Andrea della Porta wrote:
-> > > > > From: Phil Elwell <phil@raspberrypi.com>
-> > > > >
-> > > > > Use bit 27 of the dreq value (the DREQ cell of the DT DMA specifier) to
-> > > > > request that the WAIT_RESP bit is not set.
-> > > > >
-> > > > > Use bits 24 and 25 of the dreq value to request that wide source reads
-> > > > > or wide dest writes are required.
-> > > > >
-> > > > > These bits are only interpreted by the driver, which translates them
-> > > > > into the corresponding bits of the TI register (or of the info field of
-> > > > > the control blocks): they are never written to the hardware as they
-> > > > > are.
-> > > > >
-> > > > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> > > > > Signed-off-by: Phil Elwell <phil@raspberrypi.com>
-> > > > > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > > ---
-> > > > >  drivers/dma/bcm2835-dma.c | 22 ++++++++++++++++++----
-> > > > >  1 file changed, 18 insertions(+), 4 deletions(-)
-> > > > >
-> > > > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> > > > > index 5a9854a3c08e..7bd1fbb2c36d 100644
-> > > > > --- a/drivers/dma/bcm2835-dma.c
-> > > > > +++ b/drivers/dma/bcm2835-dma.c
-> > > > > @@ -154,6 +154,18 @@ struct bcm2835_desc {
-> > > > >  				      BCM2835_DMA_FLAG_WAIT_FOR_WRITES | \
-> > > > >  				      BCM2835_DMA_FLAG_DIS_DEBUG))
-> > > > >
-> > > > > +/*
-> > > > > + * Flags of the DMA specifier to be translated into TI register bits. They
-> > > > > + * are never written to the TI register as they are, as they occupy bits
-> > > > > + * which are either reserved or have a different meaning there.
-> > > > > + */
-> > > > > +#define WAIT_RESP(x) (((x) & BCM2835_DMA_FLAG_NO_WAIT_RESP) ? \
-> > > > > +		      0 : BCM2835_DMA_WAIT_RESP)
-> > > > > +#define WIDE_SOURCE(x) (((x) & BCM2835_DMA_FLAG_WIDE_SOURCE) ? \
-> > > > > +			BCM2835_DMA_S_WIDTH : 0)
-> > > > > +#define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
-> > > > > +		      BCM2835_DMA_D_WIDTH : 0)
-> > > > > +
-> > > > >  /* debug register bits */
-> > > > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> > > > >  #define BCM2835_DMA_DEBUG_FIFO_ERR		BIT(1)
-> > > > > @@ -617,8 +629,9 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
-> > > > >  {
-> > > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > > > >  	struct bcm2835_desc *d;
-> > > > > -	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC;
-> > > > > -	u32 extra = BCM2835_DMA_INT_EN | BCM2835_DMA_WAIT_RESP;
-> > > > > +	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> > > > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > > > +	u32 extra = BCM2835_DMA_INT_EN;
-> > > >
-> > > > why remove BCM2835_DMA_WAIT_RESP?  or previous is wrong for extra?
-> > >
-> > > You're right, there's no point in moving WAIT_RESP in info. Even though
-> > > it should only result in a performance issue (waiting for the response
-> > > on all frames instead of only on the last one), there's no point in doing
-> > > that.
-> >
-> > ... or so I thought. Checking downstream though, I've found that
-> > there is one specific commit that fixes exactly this (moving the WAIT_RESP
-> > flag from extra to info), for no spcified reason.
-> > I guess that not waiting for the response from every frame on a multi
-> > frames mem2mem transaction could led to instability (or maybe saturation)
-> > on the bus. After all, waiting for the response is already done in slave_sg
-> > and cyclica as well.
-> >
-> > This fix is needed though, maybe it's better to split this patch into a
-> > separate one dealing with only this bug.
-> 
-> Yes, don't mix change, otherwise we don't know the reason why need such
-> change.
+[...]
 
-Ack, I'll split into two patches in the next release, thanks!
 
-Andrea
+> +	sound {
+> +		compatible = "qcom,x1e80100-sndcard";
+> +		model = "X1P42100-ASUS-Vivobook-S16";
+> +		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
+> +				"SpkrRight IN", "WSA WSA_SPK2 OUT",
+> +				"IN1_HPHL", "HPHL_OUT",
+> +				"IN2_HPHR", "HPHR_OUT",
+> +				"AMIC2", "MIC BIAS2",
+> +				"VA DMIC0", "MIC BIAS1",
+> +				"VA DMIC1", "MIC BIAS1",
+> +				"VA DMIC0", "VA MIC BIAS1",
+> +				"VA DMIC1", "VA MIC BIAS1",
 
-> 
-> Frank
+see
+
+Fixes: b49e37de8e70 ("arm64: dts: qcom: x1e80100-crd: Drop duplicate DMIC supplies")
+
+[...]
+
+
+> +&cpu0_0_btm_thermal {
+> +	polling-delay-passive = <250>;
+> +
+> +	trips {
+> +		cpu0_0_btm_alert: cpu-alert {
+> +			temperature = <90000>;
+> +			hysteresis = <2000>;
+> +			type = "passive";
+> +		};
+> +	};
+> +
+> +	cooling-maps {
+> +		map0 {
+> +			trip = <&cpu0_0_btm_alert>;
+> +			cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+> +						 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+> +						 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+> +						 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+
+All the '<'s should be aligned. But as sashiko suggests, you could
+drop this and instead wire up a skin temperature sensor
+(thermistor read out via a PMIC ADC)
+
+[...]
+
+> +&i2c3 {
+> +	clock-frequency = <400000>;
+> +	status = "okay";
+
+Keep a \n before 'status' please, file-wide
+
+Konrad
