@@ -1,102 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435992;
-	b=l0zx7hFOuYO9BNGDvzIyyzY3TRxMww28UUYZHg1WwM6iFvjKmIQB2gc6tr70YbQ2fZIN
-	 Otd5F9mo00SE/9ZoApCK+k472g8r8xx9De9Os6KpMxNl6b82Y1s2Av67oZhHqZNy+XPME
-	 dn9inCXDpjyiZPQBUduzsQ0irY00E0tr+TbEmOxK4py4O3dBknsbejVdFTNJH2R2OnJd9
-	 Y7pI8c+Tolj0OgNDThON47HxGhIchZ/52NKsVfKElspmIQsNC/HdYeb8BCZ6nCec0F76Y
-	 75rBBtcL1t7wIQS2wk+8e/bSYIa0Tcj0gAq1elSuqh2JxAZHN0LQeYijGZJpsvObMUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=liM+R3MyO8hDhpz0B3+XCYuBrUTT1A4yjSkODbOiEuI=;
-	b=wDnQfbYbzaRduE5SEiHNuItsQ9ePCSuRFElb8JKJqXWUrgGPbv4hMcvmeO5LYve2oyPo
-	 OrCqdqvZcsSdNk6MJn/vbObooAEpKuq0eXF/6VLboaYdW5S+bhGD2uP3Xcv1inkPHTCvu
-	 gMg3x2zHhDeY09Spu+xOzEzFotztUbafBE/cKPV9BcGltuSNMw3MmGRDmzv8QhrdPjDvh
-	 Rxmi0mJGZwO9K/8ZkN47zzuVFYdyEXBWpfqiM957lvH+9SXsclZ5ua4AR+mTdIwWYVP9y
-	 O6nNCi4nawEe+VCHb2EjllrvTugIklC04IjmHDl5GXcuqn+wi/NdtbD3yMsgckNDTXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nadox.se;
-	spf=pass smtp.mailfrom=nadox.se;
-	dkim=pass header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=V9ItNKW6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797436015;
+	b=J4ASk6xdLqf8a9mX0eMsb3MpC3XDbJ0WrNk1g5Bpe0pp6QCV6rtKAydQIn87DYaUIh/J
+	 NpXeHRaDRIX80QM14BWro90e1HWMhadJmeir74xx2+XclYUlRh9aKDAbONJMMEEU7RWV7
+	 4ZQSx84qopwqsCAb/2BXW9l7OAwi66cL6JFgzTd+ruIE5vc0KKjO9CGZER4UoWG+eKxM0
+	 DdXEU91mGavdZMLHq8ph76Qup+avUHzYebHDnBncn7njvP2tmg7Kjmr80sPNOk3ZRBgEf
+	 x6lTOZCpnvHbLHFNhgKwiGTr9b/HEvzVba7KkXI+zB32jIZjmMvdt/Hsp1oAltyHMKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436015;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3kpmRdCyNWXoR2A6Pix84bi2KzhlhIIvxYTtnD1WOsw=;
+	b=YJgLo3wClGPIwxNPffZocMv4b5DyJm0XM78j2E9zuM6ICPNbA+ScCUOQSB7zT4CvqRj9
+	 LcQ/Zsn0Z6Y8p/xBUC9cePQe3wNcgH8fGuOd461svhpArH2JFuGJcWQ2zYZ+uXbWqC0QV
+	 9qVQ3Eqh7odbZx1Ybomj612s013ijVOpjukBNKJyttj9uGgRJaIDOe1n05FldCE3SgkfS
+	 j0rNwdgBuHprmwstWnq8g9hWVWIvAWK601gj7pQIO9e6fo8GKZ9ePicdVVx0pymXmMuDG
+	 cRDXBInaxZVbJO+xyDOVJhLCIFOs4htoDSfAulCHazX6SUysGshsQHCqUWyiA9IaaWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71697606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71697606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nadox.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nadox.se
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=V9ItNKW6
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so2821490a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:46:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797435991; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ST4M+iCkwDLo6wFrvd8EdfvuIOI5NqwItB7+oomPPWokTzr2v0TE6ODS3DwsvQA4oz
-         iqj/cdc0CX0zLf+7Be7obKvZuQ6rWGHbKxY/nFoSpVi63iFWp7mbvabxCfvQUHHzHpdc
-         6YLYz4JXA1K4J8xKb5Zq7SZUjxidFvZcfxn18rFGIdD6IjE4FUSmR7HWL+ZX8HD99Mgh
-         l6aRZ7gV9aUuZITjYqJmuU5VW/2oM+mvqRlLqWkn6U/sho68TMe7N8pHhzgoda7bK0nS
-         oY1JbdFLsTzJuKGAJE1sjRKW/QGnGxJD9KPO1PHSZsEEoMrXtC6Puf+oyaEY6M3wB+RA
-         Y8hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=liM+R3MyO8hDhpz0B3+XCYuBrUTT1A4yjSkODbOiEuI=;
-        fh=v9BJNnTt7L0Ra6BsT0HJKeR/km5a4FBZ0fXya8dewNw=;
-        b=qi+PU+QFp7nWLGY4Zcs7Hr1avcLZ2JfQJE5ySxQu8z/txDI1ICacy0Q4Q7m049QBit
-         euVS9vznCpvBr7+XXTgA/NGW4xGTxfQQUQPXlPYN4jUSjrDtl8tI7IZIHwlyIMnCcTj4
-         azItt09Mm2GSXUVpnSkf40XxsVK3HJkXSjS8fD3Rxh9A3PBFJBM2iiMKEUc+ytvBA70d
-         n958u1pJ3m+DDc6eRC5MOJTUG+Opp78Spaj8DarvcBN0aWAVxGqPladq+b5Vo9/ZYq0B
-         fh20fKiMjT9ifoc3E/wwBL0PMx9RJWP/OF3NiCYRSGdzlx6CwlM670gLj08PY5sclFgj
-         X7mQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nadox.se; s=google; t=1797435991; x=1798040791; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=liM+R3MyO8hDhpz0B3+XCYuBrUTT1A4yjSkODbOiEuI=;
-        b=V9ItNKW6DNY6iGMDU84nGumdo9hyoWvwfuDaTiehsWajx1dx1U+Fz3dm1w7I8qlyfN
-         XzwsaHbEs8McYyg1hzakLzS1lnWojPxLioSD5E50KwfH6bHEE8oqZYB/ZAWf0r/FvQhT
-         cTK4CcUE6ekHbUOGOP13YprkU0NrfwjK6zkIsKmYTNb6L9x0rBPLjYaRj1RmP6aBDPN5
-         tmdSNu2LJa55ZLMsDEW0r35osxkhniNjaGTaDocNPxDfemPR26UezFCOAV0hL5krXMpX
-         bGIJG1BfTIFRc0WFsW3guYsflkkZ/niLF54dAmCIuxKOYwggZOjx6/ce45NO8upkBcsX
-         3prA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA63606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:46:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA63606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so127644f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:46:54 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435991; x=1798040791;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797436013; x=1798040813;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=liM+R3MyO8hDhpz0B3+XCYuBrUTT1A4yjSkODbOiEuI=;
-        b=ki/4LW/qPcwlvagEIzE6QYgRi4hISsK+hWxpqVToI+KicWOeJiPBCm13daQfCOQnmN
-         jzWVICweVBSiB0ai+lBdyINlUjDnObNSU3P46uw2WRjeDzyklWKungJFmQoVPnrn3A75
-         pgs0Eemvb+YECzSgBwSUKiJwz0WbhlapVUGQYcG5K0sCJfkMJ/m8RJHAvHX40NPe0mD7
-         RGsY7lXkROyqLWYNVbEUrr81kstOSgLvAKBGCvVYL7OXRpMJiB1XzzS3SprA4FTIB3gw
-         nNXhstSnJf0w1kAnDe4YCPRKL8+gDr4f9DpYh6+pZfDshklJk9nU7Oifxi3fUDrBe6SU
-         cMrA==
-X-Forwarded-Encrypted: i=1; AL+hErFnGsnCAAxILw1W/Umjze/Wnyx5dSVa8iTrOpwnFecWCrG19Z/d6q4iNuSJL2klGpvFjxb/gYacU3iyxU8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHllFRoDzsmAZSh8QvP5A6110c6q15tUcAQjBniDeymPkoOwCTw
-	Qi1OA5Czwt0Oa7V/xYrFa1U1nPedqT5xtB7PylhJzCWllLhbYg0zJOcjwP8ExvIGk1spwHjHQzA
-	oFOTsgrDeK0txqAvUdGQlc4lnuUTC7IzmyWMCru8h
-X-Gm-Gg: AZFdTZfWV+dps/9U98xKKqPPmAGZNf11e+harbH8Uzk6Xr37Rk/m/zvB9WJ6Kq7l1Wh
-	MUPcDZ5p1LLj7cYQs9nNlUpyMtSMrDTJFNVWyJcteH/xHJwZgoY2YbHhhGklDn52hnQ6c59gd1a
-	dVrM2yf8G3ve9jaBy+aBpCoa1Uyz8K68tRj/7189cVrDDSoSvunhDygo1CKcbUfOjUZC5RxzFrp
-	OHdYOj2PBsrkF/GNFXkjSYX/ubRU0T8dcV9/DG/tB3prtvUctGt05EOI3qsIzlNW4lsQkXLZMOc
-	CdsyQ9fcLJX07w7toEBAWKsnEHA9bnvvpBmShmzf+ZFQ/xorRANju5uYE/x3mPvPSom2EPGRkgU
-	2HOw53Pq2HouKA00x0TlJRtqToCnP28gKqXm3ezPezTNt13PUU2k6/Ga43dBWpuwb64pVefW4cp
-	Bx7lxn/J+cYy5RbpLUWVGAnfOz96Sowg9I0oRotoXjJQrt7jGTIV6lK0eVFUwqy9ua4+tcfVpNi
-	U+1
-X-Received: by 2002:a05:6402:c4c7:10b0:6bb:1354:220f with SMTP id
- 4fb4d7f45d1cf-6c934777422mr1786083a12.36.1797435990552; Wed, 16 Dec 2026
- 07:46:30 -0800 (PST)
+        bh=3kpmRdCyNWXoR2A6Pix84bi2KzhlhIIvxYTtnD1WOsw=;
+        b=PwTKhJglwRatf8iIpZie9QQaELPXTHDAxDhzMsElMwoibSoj+L8KEx7cpIzItSUCPr
+         AmsBkxv9eZR6BW5cKN+hBE8AZAkXlIWisMJx7940fKRPh9oqCS/jncVj+PqipxJl4rgs
+         eYEhGLcQMk9AZ6elByvMdh0mP2NFKJIFoScpeDXqR8+5AAHv5QQ7kyUsP4WuV4z/W3ds
+         /17JZ5FydxdE0Y7An2aRyVRuussb2Rg+xW3rTVh7b3wVGPmYCb3VIViWKQFnQkPIcl7E
+         aXry8AcvWWObQT7gBHp+LSio+jscLYA+S1+1uCrzM9LXmXpMmq+8s8RMW0rZ16wxcaf1
+         UCDQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlmsPE6Lm0z81cJG7GY27k7yJRBYL5xxTAF5N4r213NedOo86n94W4tJQJnHMw+8hmQf/nqf42Gbpy1pc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6EbHGcnlD/THV1d7477cJt8WhfR0grs+pJ1kLTxFb8ggsv1/a
+	ZEnQFFIqaFeSIAYkjJaKTeMf/g9PucgnosRxhb/3X/BDh9Ikl7hDTHam
+X-Gm-Gg: AZFdTZc/3QBcmnfJctcqeYkaNfU48cTSSYeJg8WjUW4fiGXSQHvDrR7+lL2++TmK5Q3
+	16N53QiIFfKWCHXHOTuSNFDsdSmHVQcEmFBQSqmK60+iQgJoIm8XAlybpuMjOd+AYjFZ920CJ6m
+	xJ/52ABb6xlNbAtHBjcWJRcjr7umxRCL5Pe9PNIjQF9qAXv82QGHYe80Ozfre5qmMrKs7kSM8VZ
+	h+oiaXcrXYcFJuZ1SYFOBfGMfbv8LXFRqmVb/bhNNbkMUT1B5fFmhWHe0I9oy/lUD1+sxEXnraW
+	dpiN4G/yqZ7ANTxm/fCbdPKaQuvxRlLSEuNUcenX3Hk6IBhAmD/jn6BF2Br1eF9mNobWNuPxEZC
+	+knmpUAOlEwT+22wH2i2h/rzL2XOzVdeoqsl+QWaVL5m9HoKes+0I04zxXFmqTJWKXwAOeoRMHf
+	xoooLWh4P6+CgNLtQM/4LkG6DYBaB3hH5/Kl3U3ugKG42gJYMnD7Lj4UcDuy1I3Kb61UcTX+AUg
+	XxeogvJbDzzUKM5OgaVVYtMFGBUtLpW9MBjCSpn4xePcyrc5gfQjlVeNaOsBkpZGW6qH23iOV4H
+	EnzM98N1xIE3xR/rC+auO68xfmbmfHfqw5l8QvxPUFF18SzhbdJT7tGnkE51LuJnk4JvFFGykIt
+	zIVVYAv0TqhozYWZ4lkfdoUWXw4RkWgFFXnH1kriQ6XnhbQ==
+X-Received: by 2002:a05:6000:2709:b0:4a7:a8f:5297 with SMTP id ffacd0b85a97d-4eb8483ec17mr766742f8f.19.1797436013376;
+        Wed, 16 Dec 2026 07:46:53 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c76csm6251570f8f.28.2026.12.16.07.46.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:46:52 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Lee Jones <lee@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>,
+	Jian Hu <jian.hu@amlogic.com>,
+	Jianxin Pan <jianxin.pan@amlogic.com>,
+	Ronald Claveau <linux-kernel-dev@aliel.fr>,
+	linux-amlogic@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali GPU
+Date: Wed, 16 Dec 2026 15:46:50 +0000
+Message-ID: <20261216154650.1406363-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
+References: <20261213100421.907799-1-tanure@linux.com> <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,74 +112,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
- <ayFwANyYfKsZjL6X@houat> <ayHVL1xZ4MGd1wvF@intel.com> <ayKTmVsDMMVlN7VK@houat>
-In-Reply-To: <ayKTmVsDMMVlN7VK@houat>
-From: =?UTF-8?Q?Andr=C3=A9_Jerleke_=2D_NaDox?= <andre@nadox.se>
-Date: Wed, 16 Dec 2026 16:46:17 +0100
-X-Gm-Features: Aa3M54risl1tJwG-66ZzUiNW-_hBNhTCb5n6gzIK0ljtqvn0WXZkDYnmGIJchsU
-Message-ID: <CAMN5SjazqzCqioA7FN4boaGH8mzu0qz8EFkm8wMFZkohandweg@mail.gmail.com>
-Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc" changes
-To: mripard@kernel.org, ville.syrjala@linux.intel.com
-Cc: michel.daenzer@mailbox.org, nicolas.frattaroli@collabora.com, 
-	harry.wentland@amd.com, maarten.lankhorst@linux.intel.com, 
-	tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
-	dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 02:37:38PM +0100, Maxime Ripard wrote:
-> I'm not really sure we need to push it to the drivers either. We have
-> plenty of drivers and the majority will screw it up given the chance. I
-> don't dispute removing it from _check_modeset() though if you feel it's
-> necessary, but we'll need another helper that most drivers will use
-> without thinking about it.
+Hi Neil,
 
-I think most drivers already have that helper: it is
-drm_atomic_helper_connector_hdmi_check(). It sets mode_changed when the
-output bpc changes, so it only asks for a modeset when the new max bpc
-really changes something.
+On 12/14/26 09:51, Neil Armstrong wrote:
+> It would be better to reuse the current drm/meson by making it more
+> modular, try to move the current GX/G12 code into callbacks and implement
+> the T7 with this.
 
-I went through all the connectors that have the property today:
+OK, I will do that. I compared the registers: of the 81 VPU registers in
+the T7 driver that meson_registers.h also defines, 79 have the same
+address as on G12A. Only the two OSD scaler control registers moved. So
+most of the T7 VPU code is already in drm/meson, and the T7 part becomes
+small: the encoder routing through the secure monitor, the per-OSD
+colour matrix, the OSD blend and scaler setup, and the video clocks
+through CCF.
 
-- drmm_connector_hdmi_init() users (vc4, sun4i, and every bridge driver
-through drm_bridge_connector): they all call
-drm_atomic_helper_connector_hdmi_check()
-- meson: the range is 8 to 8, so the value can't change
-- i915, amdgpu and dw-hdmi: these attach the property themselves and
-need their own check
+My plan:
+1. A refactor with no functional change: a per-SoC ops structure in the
+   match data replaces the meson_vpu_is_compatible() checks in the
+   plane, CRTC, VIU, VPP and HDMI encoder code. I can test G12 on a VIM3
+   (G12B). I have no GX board, so I would need help to test GXBB, GXL
+   and GXM.
+2. T7 VPU support as one more set of callbacks.
 
-So only those three need a driver change. In v2 each of them gets a few
-lines in its connector .atomic_check(), and the helper change comes last
-so nothing breaks in between. For amdgpu, v2 also covers MST
-connectors, in dm_dp_mst_atomic_check(). I also document in the
-"max bpc" property docs that a driver which attaches the property by
-hand has to check it.
+I would base this on Ronald's CCF series, because it also changes
+meson_drv.c, meson_vclk.c and the VPU binding. Is that fine with you, or
+should I wait until it is merged?
 
-v2 adds KUnit tests for the HDMI helper and for amdgpu. They fail
-without the change and pass with it.
+> Separate nodes, as today for GX/G12.
 
-I tested v2 with i915 on my ThinkPad X1 Carbon Gen 6 (Kaby Lake), with
-KWin and drm.debug on:
+OK. The T7 HDMI transmitter becomes its own node and a drm_bridge driver
+(DRM_BRIDGE_OP_HDMI), linked to VPU port 1 and to an hdmi-connector
+node. The HDMI PLL and video clock setup stays on the VPU side, as
+meson_encoder_hdmi does today.
 
-- eDP, 8 bpc panel: max bpc 10 to 8 is now a fastset and the panel
-stays on. 8 to 6 and 6 to 8 are still full modesets, as they should
-be, since pipe_bpp changes. The panel no longer goes dark when KWin
-starts.
-- HDMI monitor: max bpc 10 to 8 and back are fastsets, no modeset.
-- Two DP MST monitors on a Thunderbolt 3 dock: max bpc 8 to 6 on one
-of them is a full modeset on its pipe and only a fastset on the
-other MST pipe, so the other monitor stays on. No warnings in dmesg.
+Other changes for the next version:
+- The T7 HDMI TX PHY has its own register block in the analog control
+  area, accessed by MMIO, so I would keep it as a separate PHY driver.
+  If you and Martin prefer it inside phy-meson-hdmi-tx.c once Ronald's
+  series lands, I can move it there.
+- The clock patches (HDMI PLL fix, video, VPU and HDMI TX clocks) go to
+  their own series. My vid-pll-div patch does the same as Ronald's
+  03/18, so I drop it and use his.
+- The cursor plane comes later, as a separate patch.
 
-If you'd prefer a small shared helper for drivers that attach the
-property by hand, for example drm_atomic_helper_connector_max_bpc_check(),
-I can add it and use it in those three drivers. Should I post v2 as it
-is, or with the shared helper?
-
-Ville, I left connectors_changed alone in v2. Renaming it to
-routing_changed touches 23 files, in the core and in eight drivers, so
-I think it should be a separate series, not part of this one.
-
-
-Andr=C3=A9
+Thanks,
+Lucas
