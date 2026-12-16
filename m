@@ -1,134 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430847;
-	b=U5yeStLBMLzcwOBOZSe+3RrUsbroKF14XRLn18URtJHpGi8QM/0Y2GsgGa4QBgvge6+k
-	 puKgaPwkmGH4csAZxHkdrSbisbTH20xC1D4f6tM16IpN+XfVjw1vPFlBMXvIUoceXRVRj
-	 5CDjVNLXITNQ4FwLfbv/F6kHrF7QIp8rrOSgio4Dzz7OqICMxjEzPJ6au0ACXwgQtgEID
-	 3yxtet8kesClgEhHNsJxeJOhCgDGkT8u8Az3+DD7+pbX1fkcFZhXlE/wq8HpC8x/e5YMG
-	 EGqvfSM/8Ld2OOVO1Pom9qaeHxC+5XwRXNmeREhaMn+7avPad3+66Ruih/nWRtRFZ8A==
+	t=1797430857;
+	b=aGf4GH3Vy2jmNDiZoAiNKkY0TFcpG7Fpv6+utn/jhF+iolBVkIhgza23Vp47XpE0wd1E
+	 rljiQAD2VXHWCGGlRc/T1pEniuIKsT+COOubw96cu5p1yanbtY4ayZtL5+/SV3x9Y0M1x
+	 73Swl8p7DhosI5SPK9jlG8eWB9RNCRPXKLZ74AjH55SvHiqMgeSdtGeLKYL9sxZWy8XpF
+	 KyjAUT8ooHJFHHfHZUZvP2nl54dI35AYRAzT52i8z/lxNvinXGayWBzGvAMn5ufQKHel1
+	 r4Be5r+qA22nel4WSMpzVfEhWDlrs0/gQBA18TEyhIwm/QBnUNmw+s4naOL/VAxTEIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430847;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=+9Ph4gezMIWzQ4Nt8w9RConPp45a3TIZcNyE3M61J3M=;
-	b=xfhm6s4jJhWpjIJYdk1owO+FlL+OrVgW1rn+tS7NFTH2O9RyDDW4piIj+JfpxFap2AFp
-	 5P3LYGqXMSjdsoRf8lc3DstK5C3ft7Win2fno11ZAjH2JNc+VkvhazrgIE4g0XLwxLd02
-	 NPr286il7w6YD5/tYjkYSeC9Gz25kw6zYwi9HjYsvVdn4v8htTIZja6nt38quElBnaCQ0
-	 d6mTYD12IaGj5vj3TzpDYtInrNl9hm2EaP1QL2xPURjQECf+LWlwb/UTkG03kqkPZiNR6
-	 sxuSos+AmB+GrfDZkjtW3WpFieta4UWY16kZK2stfP7uFLU1OwfLClZ6cA2tyITzZRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430857;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LS1c25TaJr47jE7D2eYEWfT+lmznH2EicZ6gHnSuB8A=;
+	b=vUx1oLwaBTrzhlF25F+JFQmk9puwTgzMWHRURv0KB+oDyi+SAhDzuH3zWirapul+okNv
+	 Ru3wKYK94E9uwveES65m3FvcmYaBYbSokMA4TAfs7Nugmso2+ovaJReoONn6rYiDrdeGA
+	 rSents2CDon2qmEWhXCh6/y4jXT57b7JLD+uv1i8Ex48DO9PcegkFqLMCFpjL14HAUCe9
+	 VIjl4O+2NsKa+Tog3FsKeZdyKGbFf0yDYOkaw1nVuAttYxfZuzsFJvW93zehwq74GTBG3
+	 8HGFz1Sg58AsvXq4JikhsAcWVRJdZbBxnCbRIw2VdU8gXhBIonQ3KvNDVEHiQ5XESvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I84La/3e";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PXy5n93P;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NfY5jDoX;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F80606A31D;
-	Wed, 16 Dec 2026 14:20:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A3D606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A3D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I84La/3e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F5F1F01567;
-	Wed, 16 Dec 2026 14:20:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430847;
-	bh=+9Ph4gezMIWzQ4Nt8w9RConPp45a3TIZcNyE3M61J3M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=I84La/3exbcJeQuzsQUR/K7aL1PPewroJsgL+Kcl8N5JIGeTbIEBV8i5yGqUNa10b
-	 4CU9Dn8o2GYZZwHuBkCB29ly/HW9zzxfrEh2HBjv0BXytD8SIoP6EbakxXpFeA5+A6
-	 /IUrxehTvVq+ZhuF3ldaXrZCH6+obmrdmzou583fkbahdAlTnKxIOiJPorVWZQ/x3i
-	 DR6MFWgOq23Rtw9geQ2BRWV67i5rPj/GcnGyAclxLXawIkfsgLvSLbLp2NbxKfujvL
-	 hecwtH3W3FAzgW6TJ7nNvn048W70pMh5Ch1IU6CXKhaRcK7wldv/Aqgx95OMqSg+Em
-	 66mqiPQV48OAA==
-Message-ID: <d0fbe98c7ca3c59ba244afd7310fd3f41f4f5b97.camel@kernel.org>
-Subject: Re: [PATCH v2] fuse: check the file's errseq cursor in fuse_flush()
-From: Jeff Layton <jlayton@kernel.org>
-To: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>, miklos@szeredi.hu, 
-	joannelkoong@gmail.com
-Cc: fuse-devel@lists.linux.dev, regressions@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Eric Yun Lin Chiang
- <ericyunlinchiang@gmail.com>
-Date: Wed, 16 Dec 2026 09:20:44 -0500
-In-Reply-To: <20261216124658.524628-1-kurath0307@icloud.com>
-References: <20261201100323.2958149-1-kurath0307@icloud.com>
-	 <20261216124658.524628-1-kurath0307@icloud.com>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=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
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PXy5n93P;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NfY5jDoX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797430855;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LS1c25TaJr47jE7D2eYEWfT+lmznH2EicZ6gHnSuB8A=;
+	b=PXy5n93PttgjK/J0yJmIUYLAZH72A4x53DLamC+5wbWZimSVK+IYSsz2iHNih9r7cENxeg
+	efC8U4agWEqJ3ui+Ataa50imBgCCLnwTi06IFm7vUBDWvVrQJYTIhaPrEb4V86b2jZNw1I
+	phO6CC0obd5km+mmGoNngAFVW103gDY=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-551-MXqSWg22NTCz-6HFUIVg9w-1; Wed, 16 Dec 2026 14:20:53 +0000
+X-MC-Unique: MXqSWg22NTCz-6HFUIVg9w-1
+X-Mimecast-MFC-AGG-ID: MXqSWg22NTCz-6HFUIVg9w_1797430852
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so22597565e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:20:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797430852; x=1798035652; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LS1c25TaJr47jE7D2eYEWfT+lmznH2EicZ6gHnSuB8A=;
+        b=NfY5jDoXVuJ+DAFrg9DuyqmpeR4yrsOrjY6PXgbn7bw7+McUHXNZEVubUqdUSkLrg1
+         WZcnDy9D5gfZeR1+2A+x3T505TDABwPPcd6EaQccGxxCMNv6SKQE0eZ8DLWyU7H98BoR
+         0O7ro+Eg01Njg4cA9k5BzLpMrB5/S31EQN96FbAPgdfInJHqK4jMceF7zo3Cdba+C5++
+         raUOKXdtyxaOy+Q0TsfNyVC+yr/YZ5R/3pB+slKGg2AzCBxoETe55BucHQGNz0RPviR5
+         It5/7UaajTyvT15+n0PWmHQbooXGGbFrArPjnnjPpdaSp2/G6gIsQmnjQ5cWVnaKUFGI
+         F4DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430852; x=1798035652;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LS1c25TaJr47jE7D2eYEWfT+lmznH2EicZ6gHnSuB8A=;
+        b=UReQdLUPx4jlcYzUxxlPieqJgrZtRRfng+9ERMXa8upgTFQ/umU5RbuxcashwY/ZFN
+         miYj35VnfriXfTaxThdO75OTvLfddDJzA2BFa9O+cMgMYkYFYgVszdb0KWeIOf4yIwer
+         g5ClhUnlc66mSyrTAyy8T9zfly4KKfuX4eCHgxFiBp47MHLTOFGlcw20YLpiDbdf5Mii
+         BMUqpxHEUcZJdYEyeTaNOJoxj3jVKka7OInAvR0lVzc7bwIZlZEP5yTKuyXzpqIuctFa
+         PUZT7YXPnFgHxxpmJ/ViT0bOO3MjUwhCWLPaVj0hgk+4kPVC87Mvzf/KJF5tkKCFAUSj
+         AauA==
+X-Forwarded-Encrypted: i=1; AL+hErHTgb9Y4g8rJyvCDb8UeH03oFd6tX174Wdcj82riI0N6n78ExQWY0OMvFz6ZTPACDTFtjVPHOUU0w9prtw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAzMPTAl76HOIqRJxXCJ2UXqbrfEhDD9LjXMKNYYXDzfC82iFk
+	6cZ0ZvaZgF8B+hUKUAONIMb6IRz9w24MNCUmA2FTYoIWR5ljKBpqx4IjC61E/3gmJMfEluYJ740
+	a0x1lSFgrkxI7Jn2LrQDNyxs3G7bkE6PnliKW2WPCISsmSXnknO2XSW4twxzLi+u9cA==
+X-Gm-Gg: AZFdTZd7ZXN7EywMAsU7er9nj1EgjcgzdMC/lDh6idUUG+eCIoVa0x4lvzod9YKJPBY
+	8kW8yOJr+wfDVvRS6rr7M0MJRjji/RDufQCnXBxR/xfKRzyXz3BOYgkQjMNGaELWlb8Wr6FEDch
+	dqXy3b6PZE0sE754YKu+8M4kcsszm8UnTc+G6pgzXisYavp5yXKal2VgFQr85iq5O7g0FRuLGGJ
+	uCaPdQeLHptpQoluFx73XPgbw/xdO6CLnCI2LBAq1rnhnnFwEF5Gos8Lba7KF30HsGa6Uv0jBCk
+	uET+lWeroffXnAIaGlH1sCGwLB88DBEG0971t7YW4emg5NFu/T/q4g6A1gLNTLETVD6adOuHDgB
+	YPl/dztYOy43zIiCOegrtwWTgfCfgj/SvXQE+KZLz5F6gPbhyey+xrhd3o+/h57PlaAMguWj8+Q
+	lzLoya/AVa5iaHqA==
+X-Received: by 2002:a05:6000:420d:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4ea7f47fdb1mr5891881f8f.31.1797430851788;
+        Wed, 16 Dec 2026 06:20:51 -0800 (PST)
+X-Received: by 2002:a05:6000:420d:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4ea7f47fdb1mr5891808f8f.31.1797430851339;
+        Wed, 16 Dec 2026 06:20:51 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm6061737f8f.51.2026.12.16.06.20.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:20:50 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:20:48 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 10/58] sched/deadline: Clear the default root domain
+ in a rebuild of the accounting
+Message-ID: <ayKeQA_Bw9MrP41C@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <f3e7cbea0a2d3974cbe8b9c9c9809dd8d26348a0.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,97 +129,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f3e7cbea0a2d3974cbe8b9c9c9809dd8d26348a0.1797258820.git.mathieu.desnoyers@efficios.com>
 
-On Wed, 2026-12-16 at 20:46 +0800, Yuxiang (Kurath) Ji wrote:
-> fuse_flush() reports a write-back error at close() through the
-> mapping's AS_EIO/AS_ENOSPC flags.  Another call whose write-out waits
-> for the data and checks those flags clears them, and the close() that
-> follows returns 0.  Since commit 0c58a97f919c ("fuse: remove tmp folio
-> for writebacks and internal rb tree") the write-back of a page ends
-> only when the server has answered, so these write-outs now take the
-> error of data written just before them:
->=20
->  - the write-out before a SETATTR that changes mode, owner or times
->    (fuse_do_setattr()), for futimens() and fchmod();
->  - fuse_writeback_range(), for copy_file_range() with the file as
->    source or destination and for fallocate() with PUNCH_HOLE or
->    ZERO_RANGE.
->=20
-> Before that commit the same happened when background write-back had
-> failed before the write-out, and it still happens after an fsync()
-> through another file.  A program that treats a failure to set times
-> as cosmetic, such as mv across file systems, then takes its data for
-> stored and removes the source.
->=20
-> Check the file's errseq cursor as well, for a file opened for writing,
-> so that close() reports the error whichever call took it from the
-> flags.  Check it without advancing it: a duplicate or a forked child
-> shares the file, and its close must not take the error from the
-> writer's fsync().
->=20
-> Found with a test FUSE file system that fails write-back requests, and
-> reproduced with fuse-overlayfs over a full upper directory.  Assisted
-> by Claude Code.
->=20
-> Tested on v7.4-rc7 in an x86_64 KVM guest with fuse-overlayfs 1.16
-> over a full tmpfs: close() now returns ENOSPC after each of the calls
-> above, after a failed background write-back followed by futimens(),
-> and after an fsync() through another file, where it returned 0; mv
-> reports the failed close, exits 1 and keeps its source.  A close()
-> after the writer's own fsync() still returns 0, and the writer's
-> fsync() still returns ENOSPC after a duplicate's close, a child's
-> close or a child's exit.  A program that checks both the attribute
-> call and close() sees the error from both.
->=20
-> Fixes: 0c58a97f919c ("fuse: remove tmp folio for writebacks and internal =
-rb tree")
-> Closes: https://lore.kernel.org/r/20261201100323.2958149-1-kurath0307@icl=
-oud.com/
-> Suggested-by: Joanne Koong <joannelkoong@gmail.com>
-> Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
+Hello,
+
+On 14/12/26 09:44, Mathieu Desnoyers wrote:
+> rq_attach_root() adds the bandwidth of the CPU's fair and ext servers to
+> the root domain that the CPU joins. It does not take it out of the one
+> it leaves. This works because each rebuild of the sched domains ends
+> with a rebuild of the accounting. It clears and counts again every root
+> domain which holds a CPU. The other old root domains are freed.
+> 
+> def_root_domain is never freed. A rebuild passes each CPU of a root
+> domain it destroys through def_root_domain. Before
+> commit 2ff899e35164 ("sched/deadline: Rebuild root domain accounting
+> after every update"), the rebuild of the accounting always cleared
+> def_root_domain. Now it is cleared only when an offline or isolated CPU
+> stays in it. Otherwise its total_bw grows at each rebuild.
+> 
+> A server admission on a CPU in def_root_domain, during a later rebuild,
+> can then fail. In testing on tip sched/core, a loop made and unmade a
+> partition root. Meanwhile, about 46% of the writes to a fair server's
+> runtime in debugfs failed with EBUSY. Loading scx_simple failed too.
+> Unloading it warned "failed to re-attach fair_server on CPU N". The fair
+> tasks of that CPU then have no server, so a busy real-time task would
+> starve them.
+> 
+> Fix this by clearing def_root_domain in the rebuild when no CPU is left
+> in it. With this patch, no admission failed in the same loops.
+> 
+> rq_attach_root() could instead take the bandwidth out of the old root
+> domain. But whether that root domain counts the server depends on which
+> CPUs were active at its last clear and at the attach. A wrong
+> subtraction would wrap total_bw below 0. The root domain would then
+> refuse small admissions and accept large ones.
+> 
+> Without CONFIG_CPUSETS, nothing clears def_root_domain, also before
+> 2ff899e35164. This patch changes nothing there. "sched/deadline:
+> Rebuild the root domains' accounting from the task list", later in this
+> series, fixes that case.
+> 
+> Fixes: 2ff899e35164 ("sched/deadline: Rebuild root domain accounting after every update")
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org
 > ---
->=20
-> Notes:
->     v2: check the file's errseq cursor in fuse_flush() instead of keeping
->     the error on the mapping in fuse_do_setattr() (Joanne Koong); this
->     also covers copy_file_range() and fallocate() (Eric Yun Lin Chiang)
->     and a failed background write-back.
->     v1: https://lore.kernel.org/r/20261201101031.2981145-1-kurath0307@icl=
-oud.com/
->=20
->  fs/fuse/file.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
->=20
-> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-> index c64b2a8b5..2780322fc 100644
-> --- a/fs/fuse/file.c
-> +++ b/fs/fuse/file.c
-> @@ -492,6 +492,17 @@ static int fuse_flush(struct file *file, fl_owner_t =
-id)
->  =09=09return err;
-> =20
->  =09err =3D filemap_check_errors(file->f_mapping);
-> +=09/*
-> +=09 * A write-out made for another call (before a SETATTR, in
-> +=09 * fuse_writeback_range(), or for an fsync() through another file) ma=
-y
-> +=09 * have taken a write-back error from the mapping's flags.  The file'=
-s
-> +=09 * errseq cursor still sees it.  Check it without advancing it, so th=
-at
-> +=09 * the close of a duplicate or of a forked child does not take the
-> +=09 * error from the writer's fsync().
-> +=09 */
-> +=09if (file->f_mode & FMODE_WRITE)
-> +=09=09err =3D filemap_check_wb_err(file->f_mapping,
-> +=09=09=09=09=09   READ_ONCE(file->f_wb_err)) ?: err;
->  =09if (err)
->  =09=09return err;
-> =20
 
-This shouldn't hurt anything, but personally, I think we should
-discourage reporting errors at close() in all filesystems. It's
-confusing since it can never work everywhere and gives userland a false
-sense of security.
---=20
-Jeff Layton <jlayton@kernel.org>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+
+Thanks,
+Juri
