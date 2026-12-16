@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797460004;
-	b=gy/v/QiZn68u7tm3qOyjgBAoK7s71nN/ageajPj9juQK2zOtlLBaqRu3iW3kQF6FYLZ7
-	 FeJNUbQ0LzAnK+v/Qtm7HjUNTyer6wKm40ETxsIyVQQ0f4Puda91Ls6KAz2o00PVKFvmI
-	 Z8ER7LsX1jINSSeDdRO1/hvkBs9xPmFDtjgvOtUaU9nXKMgnUDL1CcQKiTzq3Ec2S9T4G
-	 UW7v700loSnwE2EqOwomiPFwf6xwki8i7+q0cE+DyB0ffDQT0npI92uWwA4Lxx2YLjXEI
-	 +oe4rqVttO0zJC7/eS/07d1ZQAHdkKudSB6wyTSvPv5PkUaJ48xFazK0uK3nH477FDg==
+	b=gtPrgzwIfR71M9bYpYtZUj0yvNRTai1Mzky0QBDgBXpFgkMH6NwnheTxEisA7PACV2XR
+	 nH/bbEGgCy1zBlz1tThtwfx6+wbXwb40YDJjm0Q3yTwcV+ZuA4BY8DZ4sVtfZbLxqYgki
+	 N0Pc4npvWQRcq9RGWe3yEikBr34962bJvjJa2+MzMRibReRwENL/YJ3BEwPjB/4TNJ1tQ
+	 pZUb+m34KGbae1k4AE0LMJkic+46yXZcbb9BiKv8wy8jo2n/rUlKDy4BaCn5jfapX9XLm
+	 aQfJ0qDyVLoDNKB1UVd6dV+DQ9qBdiPhBMfeVpdjuDHByA80i6aXUMwqeyMluCDwnIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797460004;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=c0lx8bBa+aSrqV1UMEXDK4ag/NDkeJYBVmYwDudpWcI=;
-	b=TgrdliavkQaUHbZaCvtldCTWr/WVqM0XrTXkQ7gXPry1V+vZcToEuz94r8gpkH3rrCrC
-	 dLW77HcTKUykpId6qE3XMJabShtzIbqLBbxqfVOmrC91FusOhoAd5mXGC3ePE8KwQfHvv
-	 bAmkzgp32wHfmQq8vqj2/jToIWNXnuqqi/DjX+UID1v2uYzE4TsVjKhHeI+z+axkQX1AN
-	 mSXwIWNnLR/fpX5Y2PtN6Gl2X3YB58M90Qmr0gLBm21LVyeYJko3+TOchoK/HkxIh8u1Y
-	 ite6aEjjD8xRFR/rBrsZYGKFlLJe97k1U9xsq/xpooQFk9HgiTxK0q9z85F05J5vmbg==
+	bh=OPfMz1Jum0Iz+SwHnADP7cBDw/ZaGTsLKqMsJepFKi0=;
+	b=ELrwU/jDNejMW97EG1L5FAp1wSf6ySEYYk69pT10MsdyYGfyhAOLKeiB45HRX7tWeu+h
+	 yuDzC0/Dp3nEWfCK7a7HpExKKPuMs9+rQ8oJu3vYtzn2pf8wf54At223DTJF0TohwKSeC
+	 vF2oynJ/yYKgeB6M3481myW0VdzhiCo5p1lUCbcebdD7/cI5mrosnePKZ/IVLv23DI8WQ
+	 EzqcJLhW5pUUToCTe4j0IJTZCH2f8pbNkfabmuGL46/9pRZveZmXGVMFC1werD1Ve1syU
+	 m2JvBIBDnHk3jGG9Caui2dMljxj3j04fLAahv1kx+iLGUXPfLConjcvzAGow2+qSiww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=n05dNkC7;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=AXUFNBC1;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68F060A2612
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBF0606A69E
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B68F060A2612
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEBF0606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=n05dNkC7
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=AXUFNBC1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797459996;
-	bh=c0lx8bBa+aSrqV1UMEXDK4ag/NDkeJYBVmYwDudpWcI=;
+	bh=OPfMz1Jum0Iz+SwHnADP7cBDw/ZaGTsLKqMsJepFKi0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=n05dNkC7gNMpfkJdJXEpTXGO+aCFu9MnYk4enZ8SGgmAStqW7uPC2+mU+w5kw8Jhu
-	 BolEqjfbX5e1fX5w1klLfaNyiUW6B1hj1+LfabgIY5wMtG3UaWYjln40ELZkZMk1Sz
-	 pb7CdQQbJPX6yZSkEJXEL9HItxxqB0/1rmsvEtM+lYzoqU3mr4ANX2JnemdByuIXUw
-	 YB9Cvg51bnJKa9VUR34HSm3M5pd/yFc4uuFXZjktUJRP6q0SOBSTkfTJBDhaKquzb6
-	 xRVTvnNG1hws6cI2ILh8MUnEXOd8eb/VS2a195hPtCHIBhJToBcN5cdLAHgWuN5EsH
-	 OpIf70BpUaWAA==
+	b=AXUFNBC1RC0l+EiMuR5MvlZrROkQGd9VQj5w4zErGBXuSUWg9qjS/HBbKQSDC/sxV
+	 N14302/ZeQrarNXG+QOgTNssAXI1IwawWz5AQH9I8wTsLZIuE0s+U7CrxJetRmTXcG
+	 Z/TyxEBQZgjYU/sWb1Gb+rJHq5dhAF/WR2JHIk6f16fzUFJXc8Fe+DPxw6sNb/TmOA
+	 LXYQCsV5+78DXPrs3T26klp6qgV0H6Ve0iclYheNeIHCJkJd88Q1NYtnOAMyVNvma/
+	 0LNKrjZH3yzGBdJ9sGnEuCDcluxgAdOdfyp23NO5hrqCULmMz9S2YtRCemPJJpSQH3
+	 G/tuf/KcA0C+A==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6N0dnlzhMR;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6N4ltWzhMX;
 	Wed, 16 Dec 2026 17:26:36 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 36/58] sched/deadline: Add dl_task_keeps_root_domain()
-Date: Wed, 16 Dec 2026 17:26:16 -0500
-Message-ID: <20261216222630.904622-22-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 48/58] sched/deadline: Keep the debt of a task across a change of parameters
+Date: Wed, 16 Dec 2026 17:26:21 -0500
+Message-ID: <20261216222630.904622-27-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-269008@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <64f5da71ef206341ec09bea66b632d3c5b4879a2.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269008@kernel.org>
+In-Reply-To: <sashiko-outbox-269145@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <bcc94406dc077164822c100a4d806e5d95c39dbc.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269145@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,74 +71,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> In dl_cpu_last_of_task() (called from dl_bw_deactivate() and added
-> in commit "sched/deadline: Refuse an offline that moves a task
-> to another root domain"), can filtering on task_has_dl_policy(p)
-> skip priority-inheritance-boosted tasks that still hold deadline
-> bandwidth?
+> Can this, together with dl_task_timer() and dl_release_params(),
+> throttle a departed constrained task for an extra unused period when
+> it re-enters SCHED_DEADLINE?
 
-Yes. This is the same question as one on the previous patch. The next
-version will test p->dl.dl_bw in dl_cpu_last_of_task(), in place of the
-policy.
+The reply to this question on v15 still holds. dl_task_timer() refills
+the departed throttled task, and moves its period to the next one. The
+release keeps that deadline. A task that comes back before it waits
+until the end of a period it never ran in. Only the task itself is
+affected. The cover letter lists this cause under Known limits.
 
-> Can !task_has_dl_policy(p) skip priority-inheritance-boosted former
-> deadline tasks that still hold bandwidth?
+> Is deriving release from *deadline - old_deadline valid after a PI
+> boost and deboost?
 
-Yes. A departed task that a boost brings back has the class and the
-bandwidth, but not the policy. A cpuset write can then take it to
-another root domain. There, dl_task_move_bw() adds its bandwidth with no
-test for room. In the next version, dl_task_keeps_root_domain() will
-test p->dl.dl_bw in place of the policy. dl_task_bw_span() then tests
-the class, under pi_lock.
+No, it is not. After a deboost, the deadline can come from the relative
+deadline of the donor. The release is then off by the difference of the
+two relative deadlines. Only the task, and tasks that wait on its locks,
+are affected. *start is not the release either: after a change that lets
+the job go on, the next period and the job differ by design.
 
-> Is the unlocked plain read of p->policy in task_has_dl_policy(p)
-> a data race with concurrent policy changes?
+The next version will record the release in the task, when a period
+starts. dl_setattr_place() will use that record. A boosted task refills
+from its donor, so its own job keeps its release.
 
-KCSAN does not report it: the read is in kernel/sched, where the
-Makefile sets KCSAN_SANITIZE := n. The answer of the test does not
-change either. __sched_setscheduler() takes cpuset_mutex for every
-change into or out of SCHED_DEADLINE, and the caller holds it. The next
-version no longer reads the policy there: it reads p->dl.dl_bw with
-READ_ONCE(). dl_bw becomes non-zero only under cpuset_mutex. A release
-can clear it during the check, which then gives the outcome of a check
-made just before.
+> Can adding up to DL_SETATTR_WAIT_MAX (2^62) to zerolag wrap past now +
+> 2^63 and drop the task's debt?
 
-> Can checking TASK_DEAD before acquiring p->pi_lock race with an
-> exiting deadline task clearing its parameters?
+The reply to this question on v15 still holds. The start of the period
+stays within about DL_SETATTR_WAIT_MAX of now, and the term of an
+overrun is capped at DL_SETATTR_WAIT_MAX too. A wrap needs both near
+their caps. The period start gets near its cap only after about 10^9
+changes of a constrained dl_deadline, at the default period limit. The
+next version does not change this.
 
-Yes, as in the reply on v15. But KCSAN does not report it, unlike what
-that reply said: the read is in kernel/sched, which KCSAN does not
-instrument. The outcome is that of a cpuset write made just before the
-exit. It can get EBUSY, and the same write passes once the task is gone.
-The next version keeps it.
+> Should this release + dl_period floor be guarded by (keep || used ||
+> debt) like the constrained-job check right below it?
 
-> Should dl_task_keeps_root_domain() intersect new_mask and user
-> with task_cpu_possible_mask(p)?
+Yes, by reading. The comment states "Two releases are at least dl_period
+apart" for every job. But a job that never ran put no demand in any
+window, so the floor protects no other task. A sleeping task with a full
+unused runtime then waits until release + dl_period at its wakeup. It
+loses up to one dl_period of service. Only the task, and tasks that wait
+on its locks, are affected. The next version will state it in the
+message of this patch.
 
-This is known for arm64 with mismatched 32-bit EL0. The cover letter
-lists under Known limits that the cpuset check tests CPUs that the task
-cannot run on. A write can then pass the check and still take the task
-out of its root domain. The converse holds too, by reading, for a task
-of the top cpuset: the check can test a narrower set than the task gets,
-and refuse with EBUSY a write that keeps the task in its root domain.
-The next version will state it in the cover letter, next to that limit.
+The rt_mutex part does not happen. A blocked task counts as awake. With
+its runtime unused, it keeps no runtime only if its deadline under the
+new parameters has passed. A blocked task with a passed deadline exists
+on tip sched/core too.
 
-> Does dl_tasks_hold_bw() race with sched_rt_handler() when admission
-> control is toggled?
+> Can capping next at DL_SETATTR_WAIT_MAX (1ULL << 62, ~146 years)
+> permanently pin struct task_struct and root-domain bandwidth after the
+> task leaves SCHED_DEADLINE or exits?
 
-Yes. The outcome is that of a write made with admission control off,
-which finishes after the sysctl turns it back on. That is known. The
-message of this patch states that a change made with admission control
-off can take a task out of its root domain, and that the bandwidth of
-the task follows it at its next wakeup.
+Yes, by reading. The message of this patch states both parts. A task in
+debt that leaves the class stays counted until the debt is repaid.
+Repeated changes of a constrained dl_deadline delay the next period, and
+only the cap bounds the delay. Together, the bandwidth and the
+task_struct stay held as long as the delay. That needs CAP_SYS_NICE, and
+about 10^9 pairs of changes at the default period limit. In the next
+version, the message will also state that the bandwidth stays counted
+during the delay.
 
-A write of -1 does not fail, by reading. With -1, both
-sched_rt_global_validate() and sched_dl_global_validate() accept the
-infinite runtime, so nothing rolls back.
+> Can setting *deadline far in the future here overflow
+> dl_entity_overflow() and update_dl_revised_wakeup(), breaking CBS
+> throttling?
 
-The plain read of sysctl_sched_rt_runtime in dl_bandwidth_enabled() is
-the same as on tip, for example in dl_task_check_affinity(). The next
-version keeps it.
+Yes. A debt counted at a tiny dl_runtime puts the deadline days ahead.
+At the deboost, dl_entity_overflow() multiplies that time by dl_runtime.
+The product sets the sign bit, and gives a false overflow. A constrained
+task then gets its density times that time as runtime, up to about 4.9
+hours.
+
+The next version will fix it in two places. dl_entity_overflow() will
+report no overflow when the deadline is at least dl_deadline ahead and
+the product does not fit in an s64. And sched_setattr() on a boosted
+task will record the parameters of the period it keeps. The first
+enqueue after the deboost will fit that period to the new parameters, as
+sched_setattr() does for a task that is not boosted. In the example, the
+next period then comes 1.27s after the deboost, not 43 days.
+
+> Can zeroing *runtime and pushing *deadline ahead for a sleeping task
+> leave it unreplenished with its debt-delayed deadline if it is
+> PI-boosted before waking up?
+
+The reply to this question on v15 still holds. A boost that starts while
+the task sleeps leaves its own deadline in place, and the debt moved
+that deadline later. The task then waits longer behind tasks with an
+earlier deadline. The cover letter lists it under Known limits.
+
+> When dl_setattr_period() unthrottles a queued, non-running task, is
+> push balancing or rescheduling missing?
+
+The reply to this question on v15 still holds. The new period starts at
+now, so the new deadline equals the old one only by chance. With a new
+deadline, prio_changed_dl() reschedules the CPU when the task should
+preempt. Nothing pushes the task to another CPU. A replenishment in
+rt_mutex_setprio() has the same gap on tip sched/core. The next version
+keeps it.
+
+> Does reusing dl_new_params here misfit the period or leave a stale
+> dl_new_params set across multi-step sched_setattr() calls?
+
+The boosted part is fixed in the next version. sched_setattr() on a
+boosted task will record the parameters of the period it keeps. A later
+sched_setattr() fits the period with those, and so does the first
+enqueue after the deboost.
+
+The other parts hold as in the reply on v15, but for the release case
+only at the first sched_setattr() after the release. That call sees an
+old dl_runtime of 0, and leaves dl_new_params set. A second
+sched_setattr() while the task still sleeps then fits the kept deadline
+and period start as if they came from the parameters of the first call.
+Only the task itself is affected. The next version does not change this.
 
 Thanks,
 
