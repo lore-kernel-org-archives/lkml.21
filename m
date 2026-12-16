@@ -1,94 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406303;
-	b=FM677X+9akHxjKK29mnhzBe6dAP9NY6rwWcKVzzQ9mA9FB71kYhdv8V9qcykoxMSH+37
-	 wTIYZVGdrTQWyrV4dBX2uPYhRXu7ksCoXkHqjhPurZEdP52haMqE8A8qlJCT0UeYf6Q/5
-	 DXrger3HpwS9gIXOpqRxY7HjF/G9va0MxO5SB2lyviOR43rxZIVpRvYG146WrMivJmIv3
-	 H7jXCpGSHC5DR3BdtMlHpZF5k4/XpY5GZEsoHlN1ffOSCUceIkK27AQ9A0DoyTMTh909X
-	 lPF1phg08zF857imfYCuh3boU6S98Di7zp+BYD1trXGRTrxsq8f4AaAfrP9dnCYDmhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406303;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797406356;
+	b=wqniMMmuC+XdfNPilDlFT13N/Idv5ut2ZJyj+CPzpb6gEBQ7E2bJ1ieNPQ6zhViuHIyU
+	 fDpFGjNrxU3fN834BlUVjK9JskWLaY9XF8qGGWN0uCuMQ9D09pnVcDunSwPXE3Wz6YPNL
+	 NiFmxRiYgigD1ml9v0sOsqNM4k18ZXuZdyLOtucqn/p5O8ueSlPfy8512sMb1/HJ5mHpJ
+	 39Ab2lWhHWSvyCiqyQ9Kwu+RnQcN+copJyy4r+NdOy27w9fu1IsHCxhNmgFcPhee5+nZj
+	 wZFjTWBSrdkdMrYz5U+jXF02FHsUx9PmGsLvxlWzYfu+FMzGXxoci4EmHS5odn0YcUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406356;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EYRiipe7jdBn2EI7WDpWYFHyOLopF4I8UrvNDs48MHE=;
-	b=hqdDBdd7eo2Z2237e3mzc8YhuTs076AaJEFDKt0/xO78Vm3ouzwpJV4I/39zxwf5zmIL
-	 6Z0F9uprILdc2Sk8LKGXNxtcul3WUwh1ENINSGQ7XGt3+A6ZvDoufWTDWrGH+6AhZ5jy3
-	 vLgyqZI8Ks2C3pfDjwYbJctVXcRoTXc5HfGtxQx8Zy4VCB0YOznpgcMkCpKjH2oW2VLWW
-	 SDDsbz3rRRdzu3zBFLLmaER4rKDWbIw+u5RDRCXZqukIezC10V3vulkvtIPyIFfymQzj6
-	 w7zmo6re9bFH7lSCUeapL5+mRjq0gpGKYEMK2YSPV0PiTfFtLhK+x1FXe1hT2x6UVLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPQyuyLh;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=y+ojAVdtn76t+OWyvwjnChOph43WH/LuPXEvjelwB/8=;
+	b=XPyknE7B1SaIr8AYO8emYeaVMJClsoijyjDh79GZNB7B7gpdudUTVnXTvG5GeQfBW90t
+	 4wBWF1ZE/a1x0ea8xx8QGTT44Rc2bRxqpjMHqd9lU5/uVBt/AImMCK+6ev9NMqHENdmT0
+	 JzeFoU40l0NNIuctdvVkuvnDkqoDMoSdTEb0G83ERDeHmNEFVpjFgxEjWE/cxTKzBbjKm
+	 aKyrVLKuSlZtKNjnpN+rqqzji8qlOnRGz+Zoh7msn5t4elE9PecnPJrcn6QJCUn2BtUVV
+	 zR0C4UmPcYIzfPV3X6daqai1zV2TwwxeIxKGaKYQr1pPdgGfnGaD9dzxe3pKnRQkSjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="hoqD/NZz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE75606A68C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE75606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42387606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42387606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPQyuyLh
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0213202fdso10043595ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:31:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hoqD/NZz
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1562498c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:32:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797406355; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TN/11Kc5RqFMmEkygYcj+NW4lb4/vTvqTvZZqujU17VM8nxKwyjiS3GgLNGfa3PKTk
+         AE39z9/AWnqS9+WTcZy2DrgiRnw8fsPybrqmtf680DkELmSJDygTze5t4Vlk8Ro++iFy
+         mduxrR4+U8GdkBHtYXDW+7xXA+KTu4wDUQWGt1HLenwinyFW/bn2CEx/ikjku8EvHqlX
+         qE2TBsJeAXDiZrJ7nckiCWOuK5fp7eghwTAKuzYMgqCJ7yGSkgBPaB8nhvI5Ki9xa2pg
+         nzvxl8m5M9EIlQY3xygVe7B7NrP/qeBhhjpOtuUXf41pT6+NylhNua0KMsSkDIG9t/OX
+         r77w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=y+ojAVdtn76t+OWyvwjnChOph43WH/LuPXEvjelwB/8=;
+        fh=3EbgP91rnplE7emVpjmEkSBzZ4K1+jU+gbJ/2J4mPRk=;
+        b=FSfE7gybGOeOMUd6Vty5nbDtHNk9DgyVNL8n6z9ayHZgdgkxyR/MvMBXD5sXpvq6dB
+         cU+2J6oflkIkYhVQOkYUyfkqEsFKiQ+SFdHJQxtoCj7asxhVjuSF5Art9YpqCe8RuYbB
+         lamqSIKxWByYX8g+i6bmmyQaPdUjaFLvTMFQK5z8BIW1GESYJG5ENewR2G0Y3El6yL+7
+         BH8m/q4JBgZuolsKFAQCMoMHDMJtJv5yc3kHYi+LLpqYATZlLrKeAH7d2Ej800dKZLeY
+         3foVskDVxvCIB5DRPH6/w9YQQZHGGk+9OCPtiL3DzAdvqFY921me0d6k6GY5O27PZY+m
+         bN0A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797406301; x=1798011101; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EYRiipe7jdBn2EI7WDpWYFHyOLopF4I8UrvNDs48MHE=;
-        b=YPQyuyLh7Uz+xLUwtqZa3F/hNrBB5WB3mUDdUJ+z1skqcrz/RHgN718Fe8j0WrTb37
-         jK3VzuRPHqYSl9JSHJeGp9+EYaCZVps4KiITPGHfycZmxiGg6Z/nRguroufS9OG8T9pZ
-         t02aDPBv8D4jMu3uOa/ZI3lle5D83a549thwKx+Au7GSqfS4EnHULyikqhNhF7MLc8Qk
-         X3k8DueSuiqtE3e4hSQFrdZ3YaksqB/HuI1VpoUEAYh3cfMjStfukTDFTZXNTFbnDCec
-         mc+PcRQX/K2yNVF1YFXSS0SKCR6Oo+Jom0GhDNjml/AgOHiab546MdjgoMcOSHPR2RLO
-         Bvxw==
+        d=google.com; s=20260707; t=1797406355; x=1798011155; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y+ojAVdtn76t+OWyvwjnChOph43WH/LuPXEvjelwB/8=;
+        b=hoqD/NZz2yFTXJ8Yfwq4GgT0s7YFPc/USZ2885mCAwhF/z3I0/SbL4YeqC7rqBO+76
+         Q4ENz7Nh9GQRCGnP8twGhMdVJskAq+lN0lLUCJFxeUWVnp3HEgFbchlTJ3Alv59Dcgrh
+         uVQkvPn1L5xcvC91iJwDaI1HHqb/d0urocUTvtO//GNNhd6z6Pm/NLmysKB2Bfi81tvw
+         DJBljgSMITx9QPd84EUhTOFZCTFH5dqjnQyBVpx8cpcZGnNYi32KWwKAjbfW2HllE/xt
+         jSHpz81Dcb8I3NTi79QkA6rJiyXQpZRAyKecpHC9qm/l05aYEZWJItJc3Wd2aJ5niDXO
+         tyRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797406301; x=1798011101;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EYRiipe7jdBn2EI7WDpWYFHyOLopF4I8UrvNDs48MHE=;
-        b=nAKCSvhFYkG5Y2wDVF3xpLRdvfKzCh0vYtpYvOCHdMtFRLkQuSXincO/CyprlWJx4F
-         pmFKGbsQPaF2FaezCRMzqIU2jl0BvIQJ9isHfOkxSJ1R34MHjroh6fku0hqemHYlF2eP
-         4D2FNOsT6NE4HuG0r9ikcZ4Qgar435JEtHRwHsVT9wSDeTBwM/1TtaV4+1PiXpletcqQ
-         E3iP33vW8GqwndtarD2weCEzqKBWoj/nyep45TRsV3TS4QcnQoVXvbYg5YBRJSXV1v5s
-         xx3pPiHVkLLGZGMnZrh0Mq/fEvJiO3VHGyq7kLmTXHH2zaE921hXLsDRkzIJ+ZWehFCd
-         LYRQ==
-X-Forwarded-Encrypted: i=1; AL+hErGtRSS/cwlBCiecEnobEGgWL1qCaL4KguOvAxDmWeMrbUsYC1Eg55as6ZNGwRMjY24Hi39pzYCcTuYOoQo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBRTTEFOZV3MMvYCUmkrWY9pPstbKDvsov9XnzZIZRKMpzSbIX
-	etkMqFthY12sb6VdNtMaQU+fb3RmX3yUtNbTpedGyyIxMqx1e5/LywxI
-X-Gm-Gg: AZFdTZcZ54/NI4uX0ZfmIGdz6GDOmBjyFqCOeGK8Z/3ZA28uc+NG732abks+UrUsneM
-	MjatTf+M47+3r2xQ9sCSIJWA7GEszPN95MhABgm8psxC7m0iHIdmkpqNcebaurrcPW8/hIA0l0M
-	RRdP3blYeIAmzgV+CFcjqV3zy94Yenx8vtu+mPGcLgSyDYfR9V1b+X1p5KWMPFYiCoZW72xm7Cx
-	I5GiHgzU6CDLTRLOsJIob0tK0luvwXrH/o24QeEaxNgfV8FS1vEj0HE0x92SX5eO1k/sSFZUF5R
-	DtDmEFLzyvEX+j2uPIEBFQzsuzMBuS9isRH0XJdbCTiVKPsb6QMC6DgyazMpjz0v1+nwck/Sczg
-	RMln4Jwp2m821rgZ8+jQEhJlkCAlSTavtoojXepZ8+xmy27GCBe04h/oYDIqWO8fd5Tw2dEP+rI
-	X09z7SMDEeRtUJEXW0/78xEG/G/lPEQSZj300Cx+m8Tl6h9+gFxY4uxj8FSI/xi3Toy8bdSlJ8S
-	UhHbQ3DHQONX/V8nOSSalW8gMGUa7xgDWVHL7jqMiZxNbQdpJ15Ls3zlvvbIBx2X9945wsciY6G
-	9Kfy2yPe6010KXlrX556ylh6JTTje0xap/flFW6VTxaoc6BBbADzpmv8y+QvYZP5nu0Z2wmh5GL
-	N880=
-X-Received: by 2002:a17:903:1107:b0:2f5:319:a2f6 with SMTP id d9443c01a7336-2f51feeda5emr17146035ad.46.1797406300891;
-        Tue, 15 Dec 2026 23:31:40 -0800 (PST)
-Received: from localhost.localdomain ([103.150.184.35])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5319ac029sm4344425ad.56.2026.12.15.23.31.38
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 23:31:40 -0800 (PST)
-From: Liu Zhenlong <dragonliu2018@gmail.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Liu Zhenlong <dragonliu2018@gmail.com>
-Subject: [PATCH] tracing/filter: avoid redundant strlen() in pointer string filters
-Date: Wed, 16 Dec 2026 15:31:22 +0800
-Message-ID: <20261216073122.72937-1-dragonliu2018@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        d=1e100.net; s=20260707; t=1797406355; x=1798011155;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y+ojAVdtn76t+OWyvwjnChOph43WH/LuPXEvjelwB/8=;
+        b=SKZBEd0ED0+Gt/0sZ04Z3DR2F6Rl5p5yCXCHWlivN9Q0tSGcmGHD0S3N2+GZPUj3o5
+         beqFEKO1Y6l6gEZIxoUzWvHFuC83TpX2VNeGJOYcaeqbsPFltBFHmQqjM4HvHMtj2SyJ
+         jG3SZmcf5/YYP07UEJCKkJidyILADHHmfLrh9etK6CLEteL0wDRcKwQ+AoD2Ghmhyiqe
+         OyKNlz5VA7FiGeKRoqvQ0UJ9ei1st28MvMfBOPfoSHAEyIakpg0+6U1H3BwXccNDbQn5
+         H4VvnifDlh7yckEKooBQIi8cNODZNmH07w2vcFUr0vBlQwajW9auodZOzkYiL7ACbiDO
+         Kgrw==
+X-Forwarded-Encrypted: i=1; AL+hErGPvyaEnYphba75Onqo4vEWopUgckfOGaWuXxn0r0VA6c23jna4xtbB4hMMNxrRn7pdgFj9htFPFPYmrWw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoXAzEEpsmZqnUXKe/E8dN4bI6perTYxipABq+vxovwuOHgvqu
+	kgro4jcrqyIth2NcvhTQpmZHnCa1RK1W8s6FvM+unbI/G5HIYCI+SlRAYFFwTReEMrAdZbLIjjm
+	Qblj6xHY714ixu/HpB30Wr4UtQvPCES1J1xRmG3Ki
+X-Gm-Gg: AZFdTZexStLnrGR5BHuQJgM691sSA/OTVB2DoOHL/PrWytY8sZxacWkYlsb1aGWCii7
+	DQAHbgNAZu3c5J3u/HF1Y4UJScOwCIM+qHLnLJkS+FGdOIA5UO6GyzjrRK1xmYduUEKYHID9pqE
+	lZjwlgbnjPDmac3mzM7PdAmc0vNc+jqG40AjcXieFhR30bvesMLJWmCKCsW2BIUGH6VSolnZxF1
+	rwqTVsCzOTqHx/U9KZndhcXvBFQNT5mW5hAfchRBFt8ZxRJC3Gy4yJHxo4c2XgI7n18UvgWpOH/
+	xTpSYlxOhygcUOWiePvovYBVnCht5WBip+LCu7XkMxxxEr6W/Yx2NaXguPCw8VjmMT89lMFiyVN
+	9VRHayiAJwtIL7opUK8lj7ihDcqjq1p3ZNRR+GHUJ+mcCgj9b3o04wzxFwEYmplTAHejSeYVTNQ
+	aczQ3zSIUZwLS3Gzcb2s148FXabLMC1YRfLZu429lGeqdQnCrWimQFBJAVh6gGNodD/elLBjr4J
+	lBwBEd0MG3ljCtaBINrCi2QfBir
+X-Received: by 2002:a05:7023:e4a:20b0:1b6:1fd3:dece with SMTP id
+ a92af1059eb24-1b857c0654dmr1970430c88.7.1797406354418; Tue, 15 Dec 2026
+ 23:32:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,126 +106,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
+ <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
+ <axjS0mZGabl_AzvD@google.com> <CAAv61uR1oPjoUd1rM5RYcx7oPQUcXCfaJB3xb1t00yHfJTV=rw@mail.gmail.com>
+In-Reply-To: <CAAv61uR1oPjoUd1rM5RYcx7oPQUcXCfaJB3xb1t00yHfJTV=rw@mail.gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Date: Tue, 15 Dec 2026 23:32:23 -0800
+X-Gm-Features: Aa3M54r7Fi_tUZio9TQO_MTdbJbKKE9ym2pLpqmEJ6Mq7VNc-ZfSYP433kR5eG8
+Message-ID: <CAAVpQUD37tHbW-sGu+dmgRjAxdnL7R7zqL5YEmT0FQku4ZNchw@mail.gmail.com>
+Subject: Re: [PATCH net-next v4 1/2] tcp: prefer a device-bound listener over
+ an unbound SO_REUSEPORT one
+To: Kalash Nainwal <kalash@nexthop.ai>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	Neal Cardwell <ncardwell@google.com>, Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Pointer string filters (char * fields and .ustring) copy the string into
-a per-CPU buffer with strncpy_from_kernel_nofault() or
-strncpy_from_user_nofault(), and then call strlen() on the copy to get
-the length for the regex matcher.
+On Wed, Dec 9, 2026 at 7:52=E2=80=AFAM Kalash Nainwal <kalash@nexthop.ai> w=
+rote:
+>
+> On Tue, Dec 8, 2026 at 9:42=E2=80=AFPM Kuniyuki Iwashima <kuniyu@google.c=
+om> wrote:
+> >
+> > On Fri, 04 Dec 2026 22:06:14 -0700, Kalash Nainwal wrote:
+> > > compute_score() scores a listener bound to a device higher than an
+> > > unbound one, but inet_lhash2_lookup() and inet6_lhash2_lookup() retur=
+n
+> > > the SO_REUSEPORT pick of the first socket that beats the current best
+> >
+> > This has been raised multiple times, and I have local
+> > patches to address this and related issues more cleanly,
+> > so let me post that.
+> >
+>
+> Thanks Kuniyuki, I am fine with that. Could you please add me to your
+> patch threads so that I can locally test your patches in our local enviro=
+nment?
 
-Both helpers already return the number of bytes copied, including the
-trailing NUL, so it is exactly the length filter_pchar() needs.
-Propagate that value to the matcher and drop the strlen(). This saves one
-linear scan of up to USTRING_BUF_SIZE bytes per predicate evaluation.
+Sorry, I noticed that I forgot to CC you just after sending the series.
 
-Compile-tested with gcc 14.2.0 (x86_64 defconfig, W=1). Not runtime-tested,
-as my build environment cannot boot the kernel.
-
-Signed-off-by: Liu Zhenlong <dragonliu2018@gmail.com>
----
- kernel/trace/trace_events_filter.c | 29 ++++++++++++++++++-----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
-
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 2b040131fd90..096b50056be0 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -803,10 +803,11 @@ struct ustring_buffer {
- 
- static __percpu struct ustring_buffer *ustring_per_cpu;
- 
--static __always_inline char *test_string(char *str)
-+static __always_inline char *test_string(char *str, int *len)
- {
- 	struct ustring_buffer *ubuf;
- 	char *kstr;
-+	long copied;
- 
- 	if (!ustring_per_cpu)
- 		return NULL;
-@@ -815,16 +816,19 @@ static __always_inline char *test_string(char *str)
- 	kstr = ubuf->buffer;
- 
- 	/* For safety, do not trust the string pointer */
--	if (strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE) < 0)
-+	copied = strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE);
-+	if (copied < 0)
- 		return NULL;
-+	*len = copied;
- 	return kstr;
- }
- 
--static __always_inline char *test_ustring(char *str)
-+static __always_inline char *test_ustring(char *str, int *len)
- {
- 	struct ustring_buffer *ubuf;
- 	char __user *ustr;
- 	char *kstr;
-+	long copied;
- 
- 	if (!ustring_per_cpu)
- 		return NULL;
-@@ -834,8 +838,10 @@ static __always_inline char *test_ustring(char *str)
- 
- 	/* user space address? */
- 	ustr = (char __user *)str;
--	if (strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE) < 0)
-+	copied = strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE);
-+	if (copied < 0)
- 		return NULL;
-+	*len = copied;
- 
- 	return kstr;
- }
-@@ -853,12 +859,11 @@ static int filter_pred_string(struct filter_pred *pred, void *event)
- 	return match;
- }
- 
--static __always_inline int filter_pchar(struct filter_pred *pred, char *str)
-+static __always_inline int filter_pchar(struct filter_pred *pred, char *str,
-+					int len)
- {
- 	int cmp, match;
--	int len;
- 
--	len = strlen(str) + 1;	/* including tailing '\0' */
- 	cmp = pred->regex->match(str, pred->regex, len);
- 
- 	match = cmp ^ pred->not;
-@@ -870,12 +875,13 @@ static int filter_pred_pchar(struct filter_pred *pred, void *event)
- {
- 	char **addr = (char **)(event + pred->offset);
- 	char *str;
-+	int len;
- 
--	str = test_string(*addr);
-+	str = test_string(*addr, &len);
- 	if (!str)
- 		return 0;
- 
--	return filter_pchar(pred, str);
-+	return filter_pchar(pred, str, len);
- }
- 
- /* Filter predicate for char * pointers in user space*/
-@@ -883,12 +889,13 @@ static int filter_pred_pchar_user(struct filter_pred *pred, void *event)
- {
- 	char **addr = (char **)(event + pred->offset);
- 	char *str;
-+	int len;
- 
--	str = test_ustring(*addr);
-+	str = test_ustring(*addr, &len);
- 	if (!str)
- 		return 0;
- 
--	return filter_pchar(pred, str);
-+	return filter_pchar(pred, str, len);
- }
- 
- static __always_inline int filter_dyn_string(struct filter_pred *pred,
-
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
--- 
-2.55.0
-
+Please check this.
+https://lore.kernel.org/netdev/20261216072809.1914227-1-kuniyu@google.com/T=
+/#t
