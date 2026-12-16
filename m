@@ -1,71 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379231;
-	b=OXWgs0RwMQgyeiZCf9YFbOI0Bk4cMl204ZP3Y3e9RXiF5ytAaHeNmq7wCReX2vuzmAwQ
-	 op6JgOJ8dWB8SdVP86ofPR+r0wGmqR+c2lNDshGejNNGCS0y8WTJkkeYtMisXmORqsrke
-	 fXIuk+QOFiDL5uPZShdXs7pQruQAot4boWvI/ltCkBNgPXENetIgB1Oc9T3k/0mAkcxg3
-	 GSBhWhITu/1C/qoDVnXVMsWG9AX+4UwWVrmdY3R9Q1ji40IoQLT5vd0Mgk47L8NDuKP+Z
-	 q6EihMxvouBwkd5kDqcsqvGmOdxAAZQaXgdLdltNFdlfn9V0Wt8PpqBGVmTIvVOsVMQ==
+	t=1797379384;
+	b=vOmGrHhijBOlYjRGHIHMc3LxQlRy3wB7BLA8wUYa8Kwa/crbAseKQlaj23Zdnx0yknP1
+	 pY+ZpExAiJvFsOff/iN6m3xCTReqQJtOX8NCUmRb/tms8UEWHRbVNtTu4kyABnfkhLIG5
+	 115l26l4Ph0VNmPuecN2JycL9ZXSJofM8qDiLIjIXuO+LhPK71C0gg7wzFa1jBdybAY3z
+	 blRZiSrUPbV4GDAw8XKNKwO9btDW5Th6XRdLhzj9F5OXagHDsoj6EascyFdWFOdaUl06k
+	 iri7VRODremHJ17nFpZx+J0vvqcTf1o72iKowhGl4Gm9NzERL7gTi6qcePWvgky5S/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379231;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
-	b=N/CfW9cmDkyoNjLOPIwdZ1sVBiYevD6kT47w789NkMtldYbyQPu6L2kzHgc+XUwFUNv7
-	 uFRP2seyOgYdDtk69YkeoCeccVzmbhBvD4ebBNm9NFwCNcH517xPzd8ddPmq/GjBuUbTw
-	 rlovxpmg2aJTnGNhKSZVOlbBNACAAEW8gdjuqxPx4ZlVa4WVnT1MmYbkV9E0nN3JHoLxP
-	 UxmT1kfSs3L9VGpNY0veF+uGBUT1djRiC96z3YY2cxL5jUMKN4PDN8zNpMnJB8BBGwKMj
-	 fYOCLv1NYcd+O4uC7W95u/bB7qzyGcLNG4RNlD25Eaji4+UFgojVbM2turvbT3nTXcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379384;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Patchwork-Hint:Organization;
+	bh=nADsbeKDBGeUUs+kvKSrn10HY5Nzdz8JbtHFWRi29jg=;
+	b=Pz8AN4QjYSPgPX9R3AE2fZ9bOrT7a0jJxwZQfB4mmkpOVjcli+sNBVGt3NtiHpn+oACy
+	 jdlIrwiKlQcA/HGwmIPvEvDfPUq7OR6V2YhNd1a1F8Mo0gzHQKdfNXLXNnIDJjj6rTHbU
+	 MVtyDbE+GBHdGcV9nBZrFoOUURbK85HxfOAXlQNPfA7nn+csJhiQi7EkgDoB7ZTDgfW6q
+	 bLyTibGJ+Hbi6yvSfWaqBDmAsSHIcmcmlBnpb8KFtLCulyFxDCz/Hh4ZAnquZgukSKXec
+	 JE2pwSWEnXdZprEcq1iShv1+Tlb2yi8dL16oxkwHOYq6orbkhK8YhVGR8Z7aA8/l1Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WAKMi7IN;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63CC606A31D;
-	Wed, 16 Dec 2026 00:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AE5606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:03:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0AE5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A5D1F00936;
-	Wed, 16 Dec 2026 00:00:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WAKMi7IN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797379231;
-	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mbXRvaistLH//QrF8XJKT0Q2DB5ccURIP4jtcewbVMNfDESpYIZGgVN3r7XgEkmt2
-	 Dt63OhlSfKPCjloSCBtVyg6VgvzgH4yHNipQ39pHCFD1BB8W/BoOTOPKi3zo5W/MIO
-	 sLHGHUEVCrUNZVhZJVUY7McaWX2FEzwNXFZ7hpz4=
-Date: Tue, 15 Dec 2026 16:00:29 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Barry Song <baohua@kernel.org>
-Cc: Baoquan He <baoquan.he@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Dave Chinner <david@fromorbit.com>, David
- Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng
- <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Lorenzo
- Stoakes <ljs@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Muchun Song <muchun.song@linux.dev>,
- Kairui Song <kasong@tencent.com>, Axel Rasmussen
- <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu
- <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-trace-kernel@vger.kernel.org,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>, "open list:BPF [MISC]:Keyword:(?:b|_)bpf(?:b|_)"
- <bpf@vger.kernel.org>, Ridong Chen <chenridong@xiaomi.com>
-Subject: Re: [PATCH v7 7/7] mm/mglru: add tracepoint for aging
-Message-Id: <20261215160029.d50f620308ca5e3dc4e14ede@linux-foundation.org>
-In-Reply-To: <CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
-References: <20261104130817.849089-1-ridong.chen@linux.dev>
-	<20261104130817.849089-8-ridong.chen@linux.dev>
-	<CAGsJ_4y_Ay0mYO3ic72oepjtW6KYf2sKRXEHb3Ff8uwKrOJZjQ@mail.gmail.com>
-	<4f830c30-f99c-4f75-851b-1a3f6d1342b1@linux.dev>
-	<auvisj8NeTJ8FunG@MiWiFi-R3L-srv>
-	<CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797379383; x=1828915383;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=nADsbeKDBGeUUs+kvKSrn10HY5Nzdz8JbtHFWRi29jg=;
+  b=WAKMi7INBkBbX25JwTqJOuJjjeZfAdZVds6yNmw3c2Pm0g9waukH/XLE
+   8pi70NcQJCedKHLi80+nVI3/R9lx471p0DoJeNG7n9ChUnivRSAJ6EqOx
+   Rsv8AR4/VjJl219c9qer8puv4t4DKytP97B+fk1Njs4iJUtIj9E2A++AH
+   uOM/t3btm3U+wg15tdzAODaT1OFwbDfIf8oTNNyDvU8i4M9/OkKidDWhJ
+   2U900iGw2xoZsSNrK76Rnqn7YfXWVL9MYNMbuA6lX1KI9PnMtwxjjRBZB
+   eQYlIUGIw0fQ4kb4p+djvMSSwcH9gQda7GWmhNvi7s9FsT3wNjtY8gFkP
+   g==;
+X-CSE-ConnectionGUID: ZSwsbVKQSqm7eoCrioG/tg==
+X-CSE-MsgGUID: 1ryx8rOlS0qoTTlYvAnNmw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6424891"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6424891"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:03:02 -0800
+X-CSE-ConnectionGUID: 691YrbTdQ1iwst8INoHDlQ==
+X-CSE-MsgGUID: 51feQ7IWR72Ra0Je8KpAFA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="16963258"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.187])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:02:59 -0800
+Date: Wed, 16 Dec 2026 02:02:55 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: andre@nadox.se, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
+ changes
+Message-ID: <ayHVL1xZ4MGd1wvF@intel.com>
+References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
+ <ayFwANyYfKsZjL6X@houat>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,37 +83,69 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayFwANyYfKsZjL6X@houat>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 
-On Thu, 5 Nov 2026 11:33:50 +0800 Barry Song <baohua@kernel.org> wrote:
-
-> > > Updating it would be fine with me, but I'd slightly prefer the current
-> > > output, to keep it consistent with the debugfs lru_gen_full file. It
-> > > also prints a fixed window of MAX_NR_GENS generations from the oldest
-> > > to the newest, marking the ones below min_seq with 'x'. The event
-> > > reports anon_min_seq and file_min_seq in place of the 'x', so the
-> > > generations that don't exist can still be told apart, and they always
-> > > read 0. Keeping the same window and order makes it easy to compare the
-> > > event with debugfs, e.g. when looking at both while debugging.
-> > >
-> > > That said, if others such as Baolin, Baoquan or Kairui also prefer
-> > > printing only the existing generations from the youngest to the
-> > > oldest, I'm happy to send another version with that change.
-> >
-> > I like oldest -> youngest a little better because when I am thinking
-> > about MGLRU logic in my mind, I would put min_seq in the left, max_seq
-> > in the right, then wrap around from right to left.
-> >
+On Tue, Dec 15, 2026 at 05:54:15PM +0100, Maxime Ripard wrote:
+> On Tue, Dec 15, 2026 at 12:09:50PM +0100, André Jerleke via B4 Relay wrote:
+> > From: André Jerleke <andre@nadox.se>
+> > 
+> > If "max bpc" changes, connectors_changed gets set, and that always
+> > causes a full modeset. i915 and amdgpu compare the old and the new state
+> > and skip modesets that aren't needed, but they only clear mode_changed,
+> > so it doesn't help in this case.
 > 
-> OK. We have both left-handed and right-handed people
-> in the world. Somehow, I feel like a right-handed person
-> trying to write with my left hand when reading from
-> oldest to youngest. But I'm perfectly fine with that!
-> 
-> Thanks for sharing your thoughts, Ridong and Baoquan!
+> Then it might be what we need to fix.
 
-I don't bekieve anything came of this.  Someone please send a hotfix
-against 7.5-rcX in January if we want to alter this presentation in
-7.5.
+connectors_changed really was added just to differentiate routing
+changes from other updates. The naming wasn't great though which
+probably has lead to people misusing it for other things as well.
+
+The idea was that connectors_changed only gets flagged for things that
+really need a full modeset, while mode_changed (another bad name given
+how it gets used these days) gets flagged for things that nominally
+require a full modeset, but the driver may be able to optimize away.
+
+Having two flags that basically do the same thing doesn't make much
+real sense. So I'm thinking the cleanest thing would be to rename
+connectors_changed to routing_changed and only set it for routing
+changes in the core/helpers. Or if people want to keep some kind of
+"some state changed on the connectors" flag for whatever reason
+then just add a separate routing_changed flag.
+
+Also I don't think drm_atomic_helper_check_modeset() should even
+be checking these properties itself, but rather it should leave
+them to the connector's .atomic_check() to figure out (just
+like we do for all other properties).
+
+link_status perhaps should stay in drm_atomic_helper_check_modeset()
+since the way to fix a bad link is to do a full modeset, so all
+drivers will need to handle it in the same way.
+
+> 
+> > KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
+> > of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, so
+> > the output stays the same. Still, the panel turns off for about a
+> > second, right before the login screen shows up.
+> > 
+> > Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
+> > already does if the output bpc changes.
+> 
+> That's not the same thing though. max_bpc is the upper limit userspace
+> sets. output_bpc is the actual value used.
+> 
+> As far as I'm concerned, the connector did change but the mode didn't
+> necessarily. So it's not really where it should be fixed imo, if it even
+> needs to be fixed.
+> 
+> Maxime
+
+-- 
+Ville Syrjälä
+Intel
