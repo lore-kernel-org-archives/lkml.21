@@ -1,62 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434885;
-	b=RU8g4sZLvums5jyiI8efdyb2gdAg0C8/5XzxFyWXE7U1om9nigfqpJzTwdkaNOsGCUai
-	 KhtzKUG5idyAq1WdFp8UJNRs28kOooMy608ChZJv2XGtQSUodBnTitbcm48RSaqNQad8p
-	 VXrXDKiWoKoSvgfg6i/CXqMSrwipi3WXAn6eN5k8t6AnCUPWB2sIp/cnE/FQtghTvbTEf
-	 ebHXc1N37leHDycOaeVmRyRkeGfiEubZEyL2koXqwyO6F8hrHM9v9iw49K1579TWnVx0C
-	 XIyYp3+dbo+hPw4MkY6cCBpsC5hhpq1m2XmlVloUHT9Ct8FLVfjT32jJJkqjNOFLneg==
+	t=1797434892;
+	b=qFF7049tNfjXL+jfTImicoG/0wapxVa81HrY83z45F0OHxuJ/Z9vMwFT1f340VOo8U08
+	 nvnmxzrljgtJMZxv6+c/pr3kF3UbMBMoyZLXVU13YwOAXILCNNLxUCmUlbQPAhRiBNIft
+	 W/WgM2zG7FU8vX02RB+wIunKpFlTAzr0+ePmXtBIxrx2Ql/VSvVSEdqyeq1W+PxsAC7Dn
+	 Msy8BFzLLEC16Ju4vEoOU/ssKqaS5h+J+95R/kUbqcQTPM3MHre5kcpeviJ1AUGpk9kB2
+	 AuK6T1PXhG5F6rxsiTTbm9PeAjWUtJRf4tKC8U+aj8UaF68zuh6YiEz/WI6SSIbY18g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434885;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
-	b=EZDnGhMXcog06XmmyJXryaDvb/TNuRGIaxKEpht/WAPtTynZkeQxLdlaKdHGR8h5dZ6O
-	 Gk7R7AraHjpXs4vIjhN/kmuJwUPH6SdKTwGZV9+EZtIlLqdf1/SsbtvLmxdrVs2NmtKIo
-	 oBZhRFgNaCbcQ8y93AxnzfBAW5O5btg8rx957NCKkTZSBnM4z7SyFCTNWgcBwLSpTx6Bk
-	 /mohzSBIDJYRWKZhqljp+nALH1MH11KpqqFtXov1IS+LaW8WmpskKcf9cuLSU/mCir96S
-	 9EyYfpbj1eSxK7bxm8BlKUyw6rNfyLlsq/pQzAeNPv24gQHhtVn1/PmL/uwyWrDA/EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434892;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=GuRwXkwDnzs0E+dpZexC2QHcZku41U5ugOeapFlrdtQ=;
+	b=HzTw0o+z4NYZ7QzZThBa/PUMrOgqlHlkjf5bup4HiBp2ho0xyhAuYc69ygH8zYMEXrMR
+	 jDdayRj5kumEccVBub/kWzqoZwyOes1dYk1hvd40nJVe+VTC9oonsXL5ssKxMeNJ4k4uU
+	 WlT2fPlgzi1yOntZ6f0w6qqpwniYmEmaSfUgA7sKX7cncNh8gXWD8saT8n6c+l/c8sNwJ
+	 7AW/zJVKfgraxq97sxzZjLc1rlIcFxvOyyBXd3a5f+PICPlA/ECdrvT+eSQBRss60709n
+	 FKgTVl9rPBBUTyOSS4YEkb7XkZMGvIzH2AIGoFxD9MjaPyVuZykR132q7n9vIFuicTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrJbPZyS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA48606A31D;
-	Wed, 16 Dec 2026 15:28:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED256606A320;
+	Wed, 16 Dec 2026 15:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC0B1F00936;
-	Wed, 16 Dec 2026 15:28:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434884;
-	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nbHhCCUmNdjFIPxS2xmhE0i3zG6eCUYQj0dvnYWdaGRvGVoRpH+ku8vnt4iCpeuGD
-	 SvLryaa8TrucoUxG/vp+ydH7vvqnn0fimsQcF9ANfzaAIi1tSMD+KrV8MmCUly+js7
-	 9Vplp+/s/8w+vQc+6SPxvFfnNgqn+7GrRCwGkw4I=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Subject: [PATCH 7.3 0504/1124] can: flexcan: Fix probing for m68k/coldfire
-Date: Wed, 16 Dec 2026 15:44:05 +0100
-Message-ID: <20261216145355.102909550@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrJbPZyS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DD091F00936;
+	Wed, 16 Dec 2026 15:28:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797434891;
+	bh=GuRwXkwDnzs0E+dpZexC2QHcZku41U5ugOeapFlrdtQ=;
+	h=Date:From:To:cc:Subject;
+	b=ZrJbPZySa/ec8p1dfXqmEmhGoynYd7Q5RP+iP6auuG14Z3zgYM38tqQyH+k937a1m
+	 Nnc2PP5hMSzt1t3N0+nX/oCBRzKk1DOW3RUuFafayx99BBgg0R/VcIVD5FouZFMZH+
+	 w7QeT8Y1bc/6QgZG08pO9EY/IUo8GDghRhtQiguv6GHRO5jbqSHLP2M3No35Oytqw9
+	 AFH32drVlL/KiMGpE8pm3cuTC2bBs24mpVEAmBWuXYyctehRaJ26qDuFX15WJiikuW
+	 JupWEjipDUBQ4E+M/PeLYpWDwRItVndyGdC9p8eT5YRRvP82wQdoQyY+B52IHlbLBg
+	 K+7q+/tDHb52g==
+Date: Wed, 16 Dec 2026 16:28:09 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: linux-input@vger.kernel.org
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org
+Subject: [PATCH] HID: hidraw: fix hidraw_instance() race with disconnect
+Message-ID: <r72s23r6-2pss-r286-338p-4p4r529n8057@xreary.bet>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,75 +54,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+From: Jiri Kosina <jkosina@suse.com>
 
-------------------
+hidraw_instance() reads hdev->hidraw twice, once for the NULL check and 
+once to dereference it, without any protection.
 
-From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+A concurrent hidraw_disconnect() can clear the pointer in between, which 
+turns the dereference into a NULL pointer dereference, or can drop the 
+last reference so that drop_ref() frees the object while it is being read.
 
-commit 8691992932377570ec79cbeb2ce5f24748bfe698 upstream.
+Load the pointer once with READ_ONCE() and do the access inside an RCU
+read-side critical section. drop_ref() frees via kfree_rcu(), so the RCU
+grace period keeps the object alive for the duration of the access. This
+matches how hidraw_report_event() already reads hid->hidraw.
 
-When determining the device details was reworked in commit 5e6c3454b405
-("net: can: Use device_get_match_data()") there was no replacement for
-the previous handling of non-of instantiated devices via the device's
-id_entry which then results in a NULL pointer exception. The only
-in-tree provider of such a device is arch/m68k/coldfire/device.c.
-
-Given the id_table only contains a single entry just hardcode the result
-of `platform_get_device_id(pdev)->driver_data` and drop the unused
-assignment to .driver_data from the table.
-
-While touching the id table, drop the unusual comma after the terminator
-entry.
-
-Fixes: 5e6c3454b405 ("net: can: Use device_get_match_data()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
-Link: https://patch.msgid.link/20260618140147.142489-2-u.kleine-koenig@baylibre.com
-Cc: Vincent Mailhol <mailhol@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: ede179fbd571 ("HID: hidraw: Introduce hidraw_instance() helper")
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 ---
- drivers/net/can/flexcan/flexcan-core.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/hid/hidraw.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
---- a/drivers/net/can/flexcan/flexcan-core.c
-+++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -2077,10 +2077,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
- static const struct platform_device_id flexcan_id_table[] = {
- 	{
- 		.name = "flexcan-mcf5441x",
--		.driver_data = (kernel_ulong_t)&fsl_mcf5441x_devtype_data,
- 	}, {
- 		/* sentinel */
--	},
-+	}
- };
- MODULE_DEVICE_TABLE(platform, flexcan_id_table);
+diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
+index 1a2ba9f81f31..8892fbe4d9dd 100644
+--- a/drivers/hid/hidraw.c
++++ b/drivers/hid/hidraw.c
+@@ -773,10 +773,21 @@ void hidraw_disconnect(struct hid_device *hid)
+  */
+ int hidraw_instance(const struct hid_device *hdev)
+ {
+-	if ((hdev->claimed & HID_CLAIMED_HIDRAW) && hdev->hidraw)
+-		return ((struct hidraw *)hdev->hidraw)->minor;
++	struct hidraw *hidraw;
++	int minor = -ENODEV;
++
++	/*
++	 * hidraw_disconnect() can clear hdev->hidraw and free the object
++	 * concurrently: load the pointer once and stay in an RCU read-side
++	 * section so it cannot go away under us.
++	 */
++	rcu_read_lock();
++	hidraw = READ_ONCE(hdev->hidraw);
++	if ((hdev->claimed & HID_CLAIMED_HIDRAW) && hidraw)
++		minor = hidraw->minor;
++	rcu_read_unlock();
  
-@@ -2148,6 +2147,15 @@ static int flexcan_probe(struct platform
- 		return PTR_ERR(regs);
- 
- 	devtype_data = device_get_match_data(&pdev->dev);
-+	if (!devtype_data)
-+		/*
-+		 * If the device was instantiated via the traditional platform
-+		 * mechanisms (i.e. not by device tree), device_get_match_data()
-+		 * returns NULL. The only remaining such device is mcf_flexcan0
-+		 * (defined in arch/m68k/coldfire/device.c). Pick the right
-+		 * device type for that.
-+		 */
-+		devtype_data = &fsl_mcf5441x_devtype_data;
- 
- 	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
- 	    !((devtype_data->quirks &
+-	return -ENODEV;
++	return minor;
+ }
+ EXPORT_SYMBOL_GPL(hidraw_instance);
 
+-- 
+Jiri Kosina
+SUSE Labs
 
