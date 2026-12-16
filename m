@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428512;
-	b=lYuYXCED+IAOGNHX3xeD5kEOSEtU0FUve1LXifG9ZPqzj+PQMX+ZLCaG2dlf3BGriRcb
-	 bypJi5tDOfUgeorBfAi8fAZX3wbHVtS1GGsuKkMASAcBa7dMBAf9qa19O8qs7nMjXweOR
-	 I0St6AcOuJLSjPw8qNlzmXgQji0A6NEpMWuFUvULME6K12fUXdItwV/qKI4CextFVdN7j
-	 19VzEbPRM+hXC/NB50r5I2jvel3KFl4tN1kvC8du8o5sm2NYHftbdvqAx2RsKWbo/nxP4
-	 rlnXhyhFmlqt6048GaHvU9IkMicxHJQzQ6ORKr6ysx2I3YYSwNZJjIZd25AXWwOyzWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428512;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=xIkLe5QZzL78279phR2wNsd4lMGBia/RmGetGDtUWAM=;
-	b=I3gMYJDfRiF0jp7C0nebfoUvFJf2qgD475p8eseU635ffSVDT/DEgHQuwJPZ8AnvHlYT
-	 GccHdzJh/wNxEPH0hovy8J8lwbwa89i3QNU1j5R10X/A8jpzue/wz6WDN8ot9XtHpfWvg
-	 EcnjrF6PsadP7J5nOmMliTbQn5zYppBOZscqEJkX5VbB2D+QgocwTzaKqsQXBB9kRjTE0
-	 LLt6Nh0ZQbpp1JoBgqb+eYn54bSDhP9mHvTkKq+63TOYAgsZai8Lc0524KQ45NILVez0/
-	 vHJcB+sOUiUs+LtpBiWDPhMHyzayoBaKSj0IUpz4bgefA2Z0EGyj/Pamw+nqWXpUIlQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRijiPBt;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797428540;
+	b=czJqx4rW0iULtHqHNd9+uvn3V/NwASAz35S9oaPJGRqeeEdV5r6YYBHiG18CZ/8pQE/4
+	 Yj+eWaDMWkmdOW54DKLl3iz5LBpQlQv+v8qYWDvl8HyL/6IVX0XaDuSmwiLm6dF/HuOhn
+	 2UeE7aUvMvuxwl6/SdWXkMvCz+hP4OGOSmtYdqLGO8L9NGDQgt1snkqC9jjo6o+UVVDO2
+	 u9s7+Go9KUAa65h8VRPBWHd61BUjP8JXfL7rCOHCK734CwQuZqd/IvPCm4TW6zdA82uhi
+	 p35Q7EMPtd3Rs51rRKQkm7VFBj8HX9NORxk93sdQP5dQOmQLkG6tCZhPNbVqi0vL57w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
+	b=HYUSF8q4j9w1ErHqRc6N7/w9PzQODkXnRfZbY6ZvcRtbOd9EvNjmp4o/n9CCqWeKdI2r
+	 J0hVgVbhl6UancC8owlLSlM5cE8hTgmbhOv4zZxthuA5e7fYUvuSNvCnotF/vlxRkz2BE
+	 8ElYxrluHazW6LlNzqLg7EI8O9c81tUExKCcdNKzYX+ghD5mnnFvDS/QY6qmea07GFRqT
+	 Lz6WqZ3VRJRC5rNIhg+2AqKeyMCdTQvOAJAjbyf0rKiS0Zysi1v1d3uFpWoR8OBpQ+cvr
+	 c4tM5JE0F6diCzCcTefKED2xFn+rh7hBLffeumnUEOreAb9CoHeIYT43RAyXLI4SlLQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cloud.ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=cloud.ionos.com header.i=@cloud.ionos.com header.a=rsa-sha256 header.s=google header.b=MgRyrIlK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AE1606A31D;
-	Wed, 16 Dec 2026 13:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3AE1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34173606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34173606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cloud.ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRijiPBt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 0053D4E419DF;
-	Wed, 16 Dec 2026 13:41:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C619660887;
-	Wed, 16 Dec 2026 13:41:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 88ABC103C1127;
-	Wed, 16 Dec 2026 14:41:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797428504; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=xIkLe5QZzL78279phR2wNsd4lMGBia/RmGetGDtUWAM=;
-	b=RRijiPBt/zuM6cnr0SpxbcrfSJO9k/SxNxG1YWFjzccQ/KM1lH9qy7sDN7kCXaH3gPzB+2
-	vzxUWYvrxK7ihrkJVlhuciHdjy+wwjST4vBU9mL4jwwa+vRhMkcp9z5oeoV2seL/7gyjiu
-	c/vkkNm6MPo3uJwgz/im1w0ATJTndlw/XqpSrHXxadnIXSFhdKfhkSXegQKlpOeoFBTMrp
-	RCSSx3qN+9WKZx6HuP5xlAQZhedHb6DYo31GXu0hnlOy+fUyt3AOsMEPAiNhiG/+ajWBdq
-	65TDnsyGHs6sOWhmB7YhSTo5j6dybdICL2bhwrcI7Tq9quJSMpcUYtq2oEPSKA==
-Message-ID: <489c27e5-727a-4954-9224-908063c0dd35@bootlin.com>
-Date: Wed, 16 Dec 2026 14:41:38 +0100
+	dkim=pass (2048-bit key) header.d=cloud.ionos.com header.i=@cloud.ionos.com header.a=rsa-sha256 header.s=google header.b=MgRyrIlK
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b87040a20bso270359a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:42:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797428537; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WubGJHb54JIp057QGQSF3+wBOYsn6KkBvqGbZNZxS1giZ78EixSXJTQXcREbCgVMPw
+         gloC+VtWfcnkhy0mgTrq+8dM5nfLMuJ+HdMD6XKjA7ZAJ7FitsaNheonU+1Vl+HdIaNR
+         J+UN/gcWfbuwqfSv5TtGwhri2nfbie5XOBhFYJcaT2S5SO50VYG41GJDLxugKKfZIHgi
+         t8ICuFphjnozrkK75vzZBmGa7xRey3drEgsHa4Aw8uxmkba4nihodRwmQjmPP4P/JW1B
+         qVgmAkw5daC0ube+EZ1ObMGXqU2/J95WnRkPJTYuM8OKIYZ2Ui9Yb9JjaM0xTC7uYTpa
+         O/NA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
+        fh=l9fhD2/vYltxHV+0SYQjTuTfO9gx6x92Tr4a1+RSr6g=;
+        b=sIohwz1XPPmPni0RxwkNhV1tJqyfw8E9ylvhRoMmKY36GO32Q+SK2ddEeqd5Ljt4jI
+         VE3aCOF/ZkxK7Cm1B3uaRVeK1A95LkcQNnlaENgXsib90q/tBTymNFtTyNook5ogXAYU
+         MpcaERGs6OKlgBJFACXdZ159cYQWCPBC0keSdAeNzgxaLwysTBggZrnvSh18is7L2B7Y
+         AYY8nZhblMyzP/OdQD48n+MQYZC/mf6PnU09e3jjRdMXurBX6BcEDl2FoKm0/sqNEGKA
+         JBNxuZ9exTliVBwi/pUK666jXToucG6ga93EpzYYwj+NWiH+WFXZ8Ztvc0bV6QHrnWFD
+         PlbA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloud.ionos.com; s=google; t=1797428537; x=1798033337; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
+        b=MgRyrIlKhMK60VfrCvsolH8fdX0/3Yn26nTSunc6BgNuRXOknhgQcZv/0H1CQVWxcW
+         FRJCtQjrLw/jGtZVj/TfWhlaTmZMoIKR2s5t0kgJ0mO3fglQ0PPEbLJk13QkfN4pvrwT
+         5lgCmQ8HvmPwA17TMna44IOaNUKO33khtyfukTMQNrEkH5GAD01YQo5D6Cf+U7fjzawB
+         OVpnvSnsnnpBd0OtDcgtTSdNAtDws8rBC1ZHQ5rjy+GeVxHyGwa6kZ7wAR3Go60dPpty
+         eR/8DCm48oZwhWF7MZ9w9nmCdBWi0qMcRw81yvmLb6TGnTmAxt97WFdK0q8i38QUQ6Vk
+         dNhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797428537; x=1798033337;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
+        b=i1FRa1W9m/oxbi4lJ+2HIE7N7Vk2l40YwDkU8VYGjiIBhRtiagd4ObFrZhRHP+rKB8
+         MOucdGlRuNaU3VzfzPsA5vcaPIOqRbgWZ8j64K+G7aUHme0DAAJi93+1iXImz263b1x+
+         Dl0bErElC5djvEiqig30YuQS4ER5QUAjCHj87FBT4Mkjid0++G9ZmV83Xzjy0E5gCeSq
+         kMCwz9WZTBw96v1kLD25EhJBlAThOuk3ypTc9GXDdtEU3T6AK2MIP9zvlwa2fqsT6MaY
+         yMYw6PWcFUtjawKFoBlq+0FGRfMQQKAbp+Bas5lRAAhla8vqIypT4BY2HeRgh8695OBf
+         axBw==
+X-Forwarded-Encrypted: i=1; AL+hErGI/oaGj2aRXIiZ96C7pkUuVBDybx5gUHhRHGQLinIfPoC0boDHZbN675cjw4kgQa1Mad8XkuLL8ULOYWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZGFIhCVwysbavBfyMiiJ0i7Z7u20qrYuTo/n5UFyjZ1RirBJP
+	xkUdyJBdv2C79N0R/0tMQLHaYU0PwWwICuqDaZgsqRStH6+RWqoaBL34O2A2Dj3/zF5QIrqr1zj
+	IAn3IK0UrwAyABL4T5z4okRQrh8lRugJWghAEdEw9cQ==
+X-Gm-Gg: AZFdTZeM0ZAx4g1WBDoGALIOwtj9NDYe1QGQj6DyTOkm0+yDtXvDeQM6lFDLFuVBBuA
+	nuhv67Ua+yubYLWTRSczQ88snwIKvy83ElQ1ZixzMVs7+RP1GvGBPpGkejpR5T+Ad57mG8aIU4V
+	ow1/nDdQ1PNI+8BOzPcvm7p16ewSFRCxWZZf9/vdK50rHDgxQPkemC9wp3LeUcfS6XUDfZA3gBZ
+	ajN+bvDifowXSH6ejLEUcSbitDO7NhzEl6a/cLgAKB7nnva5Ox1eEe37x4A59DlrLLRQ0MxdJgS
+	/BoW0cIxRJ1RdubuTZz7Y3nqQwNw5oOxGTLg0QMjNspkA1tqQnVGhvaSHZQwjN7EuthjUUrK26x
+	PMVr10d9FolwAGuCNOeClTCUAYwjnl18rOUf9p1oKTS9zCcjrQHKyfQMuaQ==
+X-Received: by 2002:a17:906:2814:b0:c55:71e9:cd85 with SMTP id
+ a640c23a62f3a-c566e432953mr281833166b.1.1797428537512; Wed, 16 Dec 2026
+ 05:42:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,81 +104,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v3 02/10] net: pse-pd: Add a voltage check to
- avoid integer overflow
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
- maxime.chevallier@bootlin.com,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org, Netdev Sashiko <netdev-bot+sashiko@kernel.org>
-References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
- <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
- <20261216132833.54ac9775@pumpkin>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261216132833.54ac9775@pumpkin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261216104908.609655-1-jinpu.wang@ionos.com> <20261216104908.609655-2-jinpu.wang@ionos.com>
+ <20261216131331.GB3279@lst.de>
+In-Reply-To: <20261216131331.GB3279@lst.de>
+From: Jinpu Wang <jinpu.wang@cloud.ionos.com>
+Date: Wed, 16 Dec 2026 14:42:06 +0100
+X-Gm-Features: Aa3M54rz_3RSkuxdrqTS_nAcfY1aNY4nijirevScXEWmU07urWOE2kGqAaFqpzE
+Message-ID: <CAMGffEn1SB8TVYRTJgiLfF3BQF0gvkEL2qi+-d_iAZ=0JRBihA@mail.gmail.com>
+Subject: Re: [PATCH v5 1/2] block: suspend bio based disks around queue limits updates
+To: Christoph Hellwig <hch@lst.de>
+Cc: Yu Kuai <yukuai@fygo.io>, Song Liu <song@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Li Nan <linan122@huawei.com>, Xiao Ni <xni@redhat.com>, linux-raid@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 12/16/26 14:28, David Laight wrote:
-> On Tue, 15 Dec 2026 10:49:57 +0100
-> "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com> wrote:
-> 
->> The calculation of uA in pse_pi_get/set_current_limit() can overflow an
->> int if the power is at its maximum of 99900 mW and the voltage is below
->> 46.5 mV. As the PoE standard specifies the operating voltage to be
->> between 44 V and 57 V, this overflow is highly theoretical. Let's still
->> fix it in the code to avoid such an issue.
->>
->> Reported-by: Netdev Sashiko <netdev-bot+sashiko@kernel.org>
->> Link: https://lore.kernel.org/all/179686506770.3148.2838849342671972061@kernel.org/
->> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
->> ---
->>
->> Changes in v3:
->> - New patch
->> ---
->>   drivers/net/pse-pd/pse_core.c | 14 ++++++++++++++
->>   include/linux/pse-pd/pse.h    |  2 ++
->>   2 files changed, 16 insertions(+)
->>
->> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
->> index ae31175921a07..515a0e0026cb9 100644
->> --- a/drivers/net/pse-pd/pse_core.c
->> +++ b/drivers/net/pse-pd/pse_core.c
->> @@ -785,6 +785,11 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
->>   	}
->>   	if (ret < 0)
->>   		goto out;
->> +	if (ret < MIN_PI_UV) {
->> +		dev_err(pcdev->dev, "Voltage too low\n");
->> +		ret = -ERANGE;
->> +		goto out;
->> +	}
-> 
-> There is a check for 0 a bit higher up.
-> Why not merge them?
-> And put both the read value and the limit into the error message.
-> 
-> If the read voltage is a measured voltage then I'd also allow values
-> that are 'a bit low'.
-> It isn't entirely helpful to say 'error' when resistive losses have
-> reduced the voltage to 43V.
-Yes I know this wasn't the best idea. I will remove this patch and 
-saturate the result of pse_mW_to_uA() to INT_MAX directly instead.
-
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+On Wed, Dec 16, 2026 at 2:13=E2=80=AFPM Christoph Hellwig <hch@lst.de> wrot=
+e:
+>
+> On Wed, Dec 16, 2026 at 11:49:07AM +0100, Jack Wang wrote:
+> > From: Jack Wang <jinpu.wang@cloud.ionos.com>
+> >
+> > queue_attr_store() freezes the queue under q->limits_lock. For md this =
+can
+> > deadlock: a bio parked while the array is suspended still holds a
+> > q_usage_counter reference, so the freeze waits for it, while the suspen=
+der
+> > waits for reconfig_mutex held by md_start_sync(), which waits for
+> > q->limits_lock.
+> >
+> > Add optional ->suspend() and ->resume() block_device_operations. When
+> > present, queue_attr_store() and the integrity flag_store() suspend the =
+disk
+> > before taking q->limits_lock and commit the limits without freezing the
+> > queue. Other disks behave as before.
+>
+> I don't think adding new methods here is an all that good idea.
+> We really should look into making queue freezing work for real for
+> bio based drivers - i.e. don't drop the freeze protection after the
+> call to ->submit_bio, but find a way to do it on I/O completion.
+>
+Thanks for suggestion, Chirstoph!
+IIUC, you want to hold q_usage_counter until bio complete, so we may
+need per bio work at completion in  a bi_end_io hook?  that would not
+remove deadlock we saw above, so md still need some lock-ordering
+fixes we tried in v2
