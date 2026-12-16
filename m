@@ -1,82 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437944;
-	b=dKy44OpfvCgTKSdq8W6FNqOODm1Eoxtosbfr6+CCWjvnHBCgyW9Inebg2sHME18HEeWj
-	 +7ofLHpMig6JKv/Xmq/T57v+lLje5vCEDr6+3STH76pG+WS5VNgdZ4LqEBpD90BLhIvOY
-	 moxCTliXnBr7VRvpwPkIDlaPYYfu2tnSKCrOAKhXt5RVUAkav5iPcm/B01obFVlhgXM3B
-	 8g5z0NGK42X+kIYKJrR8EPwLYfSeSLvOY1I1JdtsUKy3+9FbhFSjYdkcNhi/FKwWUg8gX
-	 2zskuvqCTV4hfD7Q6Op81aytavW8AQ00Bw/qtPy3/Ng14ZCSh0RmcrrY1kFAuvWh50g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437944;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WtZJ/yUNPDGQVYyUiZF+tahcgR8N8iH5d4E8Bpirrn0=;
-	b=OUMXDpUafrgWAp9H4zBgPBxIYOEOJW6332reep/lNSwUNuWuVawAgQTuewrSiEsahNvm
-	 5WiAk1OP70laAU4n2Vjt6SFA4vNxwOZKR+gqp35XwTR4x/rVGIJyww2R9zwEDcGMb7Do3
-	 Z0KrVgHV0HHST130SiaRRf4cwu9dKWcZvK8cT8di/87GmssJjfPpsyuJDYM9E2gTWQbqX
-	 6i87t0l6mvyXfVt1lg3FoRxFJpdFmkS7YbRuqQAlUgKqOo61oHsjIyoumokQyyvUHRsjT
-	 xjDWgeeBnVWElq2duoUanmm+cnST0uCbSIu22cvtwMGG85KNYhbCEDtq4uBOPMzf81Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UFOQTDYD;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83016606A691;
-	Wed, 16 Dec 2026 16:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83016606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797437963;
+	b=L0ZHUzk0Ea+7P68ntjZ+xKbOpeLixwuzVgRzKRcjGC2G3D5ODCQyVYJU+ZL0l2+j+D4s
+	 iE4iHviFMJBeyF8BaSST0wqih1tFc5zYm/cZgzPRE7QxdYpN2sotgOPG3omBm2KXo439x
+	 HESVJC+Axm4OM2iX6E4SmDZ6vjRwek38KgdTD8Bxb9+MylD97T1mPYTM1hiNeEKC6F4IC
+	 1vtRoax9A0kbon7Qm7o0H5Uxkrf3LqMP2ZOY9By/65efvDbUry2wOLh/PmP9zrH93EGBP
+	 4NPBvHvuxGL/5zsyULFo/RkTXq/lnQ6NBJnt9EYxgRbAkBCDWGLyA3F0gW1r07I5Y2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437963;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=rVM97LB0enGCk2/Npdch1z/CYU1IpfKi//CxOgWxpDg=;
+	b=n45owlxlUF4J1hQL3IxQwp9wBibg80us0hBuL69V1NS+5vadXX/+umrQX/8yDiFpekOe
+	 Vba2XsJw9wxf/z8mLelbMW2ZE6cmJXVsi4aEEpvsQirvmJU1TfJbxzmiAAGk9MAc7gFNT
+	 nF3dVTuYyd+zyENB+Ym/If6sT17A4Dp1cX6pLXdsJ1/t1GVBRzvM3rBKsS7u+Updfewa2
+	 DljT7BHvpAIomJNLqBR0SjQwj6eowaHh+LOk+HBkrTkinIR1HPnnIY5yzEnR/nE8pDJm6
+	 LtY39tmn4fLdeM3qKgQ9NE+VyQEtDGbqJ1sWqdZcZ5AVDOuTFtwJiC/QhlwaK1dTWEw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=JzXsLsZw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5E8606A320;
+	Wed, 16 Dec 2026 16:19:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E5E8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UFOQTDYD
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 38CE916F8;
-	Wed, 16 Dec 2026 08:19:00 -0800 (PST)
-Received: from e122027.arm.com (unknown [10.57.33.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C36543F871;
-	Wed, 16 Dec 2026 08:18:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797437942; bh=EUdh63DTdsL0VeIhaWAPEP08Wjy/FRV4rolErGitd2E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=UFOQTDYDLRMvo8wZO3OkhiRnqS/WvjZUEE5EPZEHUWle/TyKTOR0iXV+ymU8qJf/p
-	 QYlGs8OH4My7gEew3QeI07qj4bplkzEaKaCcsTDQYuW34GWTdaBrmkpYT2p4spktvk
-	 j02BW8U8BrZ5SCHnX8rZsOYkbx8GaDtTGgRl1f3s=
-From: Steven Price <steven.price@arm.com>
-To: kvm@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	James Morse <james.morse@arm.com>,
-	Oliver Upton <oliver.upton@linux.dev>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Christoffer Dall <christoffer.dall@arm.com>,
-	Fuad Tabba <tabba@google.com>,
-	linux-coco@lists.linux.dev,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Alper Gun <alpergun@google.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Emi Kisanuki <fj0570is@fujitsu.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	WeiLin.Chang@arm.com,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	Steven Price <steven.price@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU operations
-Date: Wed, 16 Dec 2026 16:17:46 +0000
-Message-ID: <20261216161749.161009-13-steven.price@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
-References: <20261216161749.161009-1-steven.price@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=JzXsLsZw
+ARC-Seal: i=1; a=rsa-sha256; t=1797437946; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KZWcp5tsVGB2WZcxjuvGBnhJdDeNivrMz3synte2yRxF6nv9K259K5EJB62DvtGKGww7P+fq9i9ID9DUBmnp56403T5CNgzTmm6qkDlyBtpfsiSl+KETQCAmT6j9x3b2UpRfSO9GEcugj9qdfjkTYxJpe/L+WcluSUv506pnNNY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797437946; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=rVM97LB0enGCk2/Npdch1z/CYU1IpfKi//CxOgWxpDg=; 
+	b=R/wV+IbOOGpVBFIIu7I9yIGpqO7O/XYjHs6G/6YKpX1lpf5SxMZlDWYr8bem2lv3S/qc+dc+9tLe+xU7QAU+nowNIOXARKkGTilVwZ7YW50XDBZCoe2UPQzNs7S7vB8456hYUFC175WjIs29JC6Rap0Lzavn2qzXhbTJrzVcIM0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=JzXsLsZwpkCGfotHqwJ2DzbD5HLKzLPq0iMBPEG1GTxJkAhLuBMUU13574NKDDAgO7csj7wCJp/cFsY+KjwtBt/T+GUg293S3IdWYIRsy036gOUJPde+OJy/2YTi3yh4rW6Tu+QjmVTnq9riSf/dYYOGIEIk3SwD2XwmiPdmrvlNeu9hURfOVt3b/cA3uNLKJUROhIkw5ZOXQ6+ZCizk3+zUPh+t420rhriQr6FVAQ+n7mpMJsF41ZtYK2Wpn9GEm2NEUTIOYue8nbtkJss32q+fL56Q0IZgHRqsyz5X7UDMQOdTXRr6MGK6GGcCaLb5Xvu4N09YfprjKk7tU8LRIQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=rVM97LB0enGCk2/Npdch1z/CYU1IpfKi//CxOgWxpDg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797437942289892.860873129678;
+	Wed, 16 Dec 2026 08:19:02 -0800 (PST)
+Message-ID: <015f16651ebf6615f2d13b8a5a61dc068d4ed8d8.camel@rong.moe>
+Subject: Re: [PATCH 0/2] platform/x86: ideapad-laptop: Add battery
+ temperature and manufacture date
+From: Rong Zhang <i@rong.moe>
+To: wizard28 <wiz28@protonmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"
+	 <derekjohn.clark@gmail.com>, Ike Panhc <ikepanhc@gmail.com>, Hans de Goede
+	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
+	 <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+In-Reply-To: <AmnXPg8yQjryfaHz1PbiaRbbeSM_d0OEomOMnutYNgD8vuGw3-K43Buf1VQCynNNGFW78-Qp8NtvlRJip9ec2Hm8bSl-x4JvBkoAyTJH7co=@protonmail.com>
+References: <20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com>
+	 <7a9f8312efeded305a32dbd480a3ad81e475e3a6.camel@rong.moe>
+	 <AmnXPg8yQjryfaHz1PbiaRbbeSM_d0OEomOMnutYNgD8vuGw3-K43Buf1VQCynNNGFW78-Qp8NtvlRJip9ec2Hm8bSl-x4JvBkoAyTJH7co=@protonmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 00:13:55 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,151 +73,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
+Hi Sourajyoti,
 
-Register the Realm stage-2 MMU operations now that the RMM mapping and
-unmapping helpers are available. Route unmapping through the RMM, and
-use the Realm-specific fault handler for Realm memory faults.
+On Wed, 2026-12-16 at 16:05 +0000, wizard28 wrote:
+> On Wednesday, December 16th, 2026 at 6:57 PM, Rong Zhang <i@rong.moe> wro=
+te:
+>=20
+> > FWIW I've started to test this series since yesterday. It overfit BAT0
+> > and hence didn't work on my device whose battery is BAT1. I am not in
+> > favor of adding an additional battery extension either. As a byproduct
+> > of making this series work on my device, I will take over the series
+> > and resolve all concerns from Sshiko (they crashed my kernel!) as well
+> > as refactoring the existing battery extension to make it scalable.
+>=20
+> Hi Rong,
+>=20
+> Thank you for testing this. Patch 1/2 says it only extends BAT0 because
+> that is the only battery name I could test, so it should not
+> attach to a battery named BAT1.
+>=20
+> I'm fine with dropping the second extension and folding this into the
+> existing one as I mentioned in the cover letter.
+>=20
+> Could you share the oops or dmesg from the crash? If your machine has
+> no battery named BAT0, my series should not have registered anything,
+> so I would like to understand what triggered it.
+>=20
+> I'm happy for you to take it from here, as you have the BAT1 machine and
+> a plan for the refactor. This is my first series, so I'd also welcome
+> any pointers on what I should have done differently. I can test your
+> version on my 82KU which has a single battery named BAT0 and review it
+> if that helps. The GSBI details from my series (temperature offset, date
+> decoding, buffer length) should carry over.
+>=20
+> If you reuse my code, could you credit me with a Co-developed-by tag
+> (or keep me as the author of the patches you build on)?
 
-The RMM handles TLB invalidation when stage-2 mappings change, so the
-host has no separate TLB flush to perform. Realm stage-2 does not
-support access flags, including for shared IPAs.
+I will retain your authorship of the two patches with my Co-developed-by.
+Refactor patches will be under my authorship.
 
-Realm teardown destroys non-root RTTs through RMI. After successful
-undelegation, the Realm stage-2 destruction callback frees the root RTT
-pages. On teardown failure, it releases host bookkeeping but retains
-references to pages that may remain delegated.
-
-Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-Signed-off-by: Steven Price <steven.price@arm.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
----
-Changes since v7:
-- Move the protected-VM access-flag fault check into the new
-  preparatory patch.
-
-Changes since v6:
-- Warn and reject an unexpected Realm access-flag fault.
-
-Changes since v5:
-- Move protected VM debugfs handling into the VM flavour patch.
-
-Changes since v4:
-- Omit Realm stage-2 debugfs dumps because the host cannot access RTTs.
-
-Changes since v3:
-- Register realm_mem_abort() as the Realm stage-2 fault handler.
-
-Changes since v2:
-- Move common stage-2 destruction dispatch to a separate patch;
-  retain the Realm-specific destruction callback here.
----
- arch/arm64/kvm/mmu.c | 47 ++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 45 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 6a8d3515704a..4678c9cd4bcc 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -191,6 +191,12 @@ static int kvm_vm_flush_remote_tlbs(struct kvm *kvm)
- 	return 0;
- }
- 
-+static int realm_flush_remote_tlbs(struct kvm *kvm)
-+{
-+	/* Nothing to do here, RMM does the job */
-+	return 0;
-+}
-+
- /**
-  * kvm_arch_flush_remote_tlbs() - flush all VM TLB entries for v7/8
-  * @kvm:	pointer to kvm structure.
-@@ -218,6 +224,13 @@ static int kvm_vm_flush_remote_tlbs_range(struct kvm *kvm,
- 	return 0;
- }
- 
-+static int realm_flush_remote_tlbs_range(struct kvm *kvm,
-+					 gfn_t gfn, u64 nr_pages)
-+{
-+	/* Nothing to do here, RMM does the job */
-+	return 0;
-+}
-+
- int kvm_arch_flush_remote_tlbs_range(struct kvm *kvm,
- 				     gfn_t gfn, u64 nr_pages)
- {
-@@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
- {
- }
- 
-+static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
-+				     phys_addr_t start, u64 size, bool may_block,
-+				     enum kvm_gfn_range_filter filter)
-+{
-+	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-+
-+	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
-+}
-+
- /*
-  * Unmapping vs dcache management:
-  *
-@@ -1054,6 +1076,17 @@ static void pkvm_stage2_destroy(struct kvm_pgtable *pgt)
- 	pkvm_pgtable_stage2_destroy_pgd(pgt);
- }
- 
-+static void realm_stage2_destroy(struct kvm_pgtable *pgt)
-+{
-+	/*
-+	 * Realm RTTs are inaccessible to the host and may contain stale data
-+	 * after the RMM has released them. The non-root RTTs are explicitly
-+	 * destroyed through RMI before the RD is destroyed; only the root PGD
-+	 * pages remain to be freed here.
-+	 */
-+	kvm_pgtable_stage2_destroy_pgd(pgt);
-+}
-+
- static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
- {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(pgt->mmu);
-@@ -2480,7 +2513,7 @@ static int kvm_vm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- 		return user_mem_abort(s2fd, NULL, kvm_s2_fault_map);
- }
- 
--static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
-+static int realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- {
- 	struct kvm *kvm = s2fd->vcpu->kvm;
- 
-@@ -3363,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
- 	.vm_mem_abort			= kvm_vm_mem_abort,
- };
- 
-+static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
-+	.vm_stage2_destroy		= realm_stage2_destroy,
-+	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
-+	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
-+	.vm_age_gfn			= no_age_gfn,
-+	.vm_test_age_gfn		= no_age_gfn,
-+	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
-+	.vm_mem_abort			= realm_mem_abort,
-+};
-+
- #define KVM_VM_S2_OPS(flavor, ops)		\
- 		[(flavor)] = &(ops)
- 
-@@ -3371,7 +3414,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
- 	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
--	[VM_REALM] = NULL,
-+	KVM_VM_S2_OPS(VM_REALM, realm_vm_s2_ops),
- };
- 
- static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
--- 
-2.43.0
-
+Thanks,
+Rong
