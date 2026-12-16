@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405962;
-	b=Uq0xvezPrTuMtGrWwNwFL21B6H3JlrFqT5tC1ypxTnCVCIjv+IPuEMwi9EhPqOqHTaZK
-	 gMYo6/w6qWHT00EU36BlsTgOK9xaJjbP0pBR9nd6osHXMz3gTg3Yg+uhHdcxfUmLGHqCP
-	 Z+X5rbjFaVX7x/tzNUfij8YX8eVCTMYzZMKAWJowy3K0poIrNd9YxdWgtG6wFWCmfEwEH
-	 +YnJvQiOQE+bZ5/o5EAsBsALFAks6MVIOldHwX6l5ZSNzVBDqILyx5qfEf28W+4LjeH71
-	 i5hknJhDAkTDE/+C0VS1HhL8b0cSpVSJRmUNJ+lKs+izuPAuEBGTkRhS7tlISqtAbZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405962;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hHspg5+chO+WunxbU9LCNiIDAGtqIJnyCO1Tvt1r7GA=;
-	b=G5of+WvOlpHMceZvDl6IjiZHSyh7Zk+Mqz5Ysf0kBGFp2OYYCQO2578aJOCBkL/8QYvb
-	 qjhN7n51k3S0u+dmAwK79FpmdtbT9Jhaf1Ta8+WWFgun9fUIEwlnxnpqNGE4dS9KMKpKk
-	 w/24ZqNHQcOaDJK2UB2DqlZ3Awu/nOtoG4e0g2lXBTWFjtEiZXafe04rF7nLr/hbUPRgE
-	 bL5VO2B6oSzzt+ywdvV6/Da4A3Xp9RE8GpNvDFkj+zl6XMVRJvDv8SdUkpKfIX2FBtoJm
-	 exuL2nAg2rDFCgSyQS0Wvs6waOJjr9RGVPkLKn8nTZpemYu1JcS4rwBaN/0ZqimlZgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kljHsUd0;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797405986;
+	b=iN6SPqqnZ1Nl7VL5p4A//1/9EjVl3jOF3jjUF9PuK/MaYCVD7hwH2CfeV1pTWmeIz5Fn
+	 I4dUDN9qtcYqauy24dknmZf1SCsFkG5wDZSW0phKqnviyve9b4s3lo4qoLi4/RqgdQ5n9
+	 q9iyMtIu3otZpxhTl4+GQ1hrHzNqpYiYJA096Iz52nNN+y0jHA16Z8UhbgwqFSiAgXOMr
+	 EbtLj+3l0jOXXjEJJwFXd6QW/barT8JIyOyouJom3FEs4ir3bQclu8yy8581TgzUKmooF
+	 ed8H38is/OOIcDn08WdGdWXxjFeF8BFuUGZZKtC+xXtWJ7mbKdTMIL8URMrQ8g4oMvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405986;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+	b=19vyBwf3mSlsmns8N4WIAN2WAaLSY4rHS1rClDVCRzlBmN0eX6wo/P1cx7MGhJMFqPM9
+	 UQg5dRdED8GuOba910wbAgi9kuQ9WKYqGJxx7Ohss4CeU394h+I5EsWMPSQlOMsDay8ke
+	 vagUlMs1brKHq3aTrW8dSszdDMD21VEDNDKn4yXtYP5Pjm6AgJxrL5st0w5X1DaeB4bci
+	 coj/FIxfRthpERZRe4r4kim4svToQL5ak50Z1QGyfWrO2azQvM1imPi/R1F6yJ3RHlp6m
+	 g2qZd/UgyMWum1L9lAYGWkfYTJBRk53a7G9xOm42997wTmyfTrM4CRTC3kAdBBWM7QQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLHWOFn6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF82606A31D;
-	Wed, 16 Dec 2026 07:26:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF82606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A56606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A56606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kljHsUd0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLHWOFn6
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-721abbc688fso39660eaf.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:26:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797405985; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p75b4XTtjUUEQFk4LlX3LDsxy6aOinVleL7nN4HE72DL8ft/p4d7sVh/zp5NJG95s4
+         y+dmUqtenQ8/RAyNrdc/AbAixAXqQLQL1wPMjj3QmxpRv8W3fFtONs8So5LVce3Xl39D
+         HLlUhD30llzSS+ikBrZxb5AOLtcLdy/WlZXiv8idKRtXaeu7cWPNmcW5Pfiy//jB6cPe
+         Dd+bJC0EezFJWNGuoWAw3VIPJGcCJ1c4vCDO7+5lcLKBJJoVVBDmmBjHNbzpZSIZlstj
+         r8M7sHpyr8NeLAA7azuen2JixBOc1P9z4l0jPq/RSEEr2rrRMxx67wU/hvJ/oXOYXEPS
+         nmpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        fh=dK0hspqcqVQv0R9UBJAZ9Jz5SoC5eERHda4Ru2dBMfE=;
+        b=ZCLSaaRDRnSuPDjxaRxPO//FWm2DwVvImBeOOVPa917pnA0nXPdm0jB1p4/cp0u4hj
+         Hxhu4spr8ZkZsODGiiyHV5UhQPxOvTnejejRvSMprh2iwjTTLnZpvqFB4Bi7nBQua8vc
+         j9UohSAUILuUcTvWQrB7BeNO+qLP38gqury4tMHo9GOKvcCjqceeY1zwuX5rB0q1vw6/
+         +iXawCujsCkOqrdk0HusY8iRf+d6nSnaL4jAV/EFPQfALUU9mWBFluL/zTzNIjlpP2sF
+         orveAvjkSsn7IcKkewq7tBZq9dUIHNjR9x2swXR7nfsqCATYucKGnIqFP835UPH56Oq/
+         TMWA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797405962; x=1828941962;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=hHspg5+chO+WunxbU9LCNiIDAGtqIJnyCO1Tvt1r7GA=;
-  b=kljHsUd0BmGGr3XPAkA2di6eGQx4T6V3DXZ61sWtQbVdqhTmyLdgN18F
-   yBCK7TOBYt/pL/sVacQG+tZyOGO83xLgLZGz9YVHGoKmEVYCGjb1VsHr4
-   3EMYQYBs7ln1Jau7aGlWsD2MN7Byg9uU//PlAxvfACbFPYVmz8yI7lqza
-   f20QRqPH+UN2qcsZhKXO5Imq3D2HofkiQsIHwCBXjkIoJ96Z8i8NDBHFA
-   KRifFseHZi/a+QX0txIXiVddGL/ZHERNCRdYITz96PGIC0WVOfz2Z8aTf
-   Nm+PzLh+XTX2cIC/6f7tSID+JyGJFeVQK2f24TCGvMT2Bmy4QOKTZoD4T
-   Q==;
-X-CSE-ConnectionGUID: +0Js41vxRl+JSvOShIdCuw==
-X-CSE-MsgGUID: XdCT8bADS8mcJB9lWpEisA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6405573"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6405573"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:26:01 -0800
-X-CSE-ConnectionGUID: aT/9eLW/TpiCo65KsScv3g==
-X-CSE-MsgGUID: sQHn7VGzRzGALOwFh6fqMg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19253601"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:25:57 -0800
-Message-ID: <7a6a137d-27d3-4b08-a8be-39e332d3a782@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:25:53 +0800
+        d=gmail.com; s=20260707; t=1797405985; x=1798010785; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        b=JLHWOFn6JpT6TuUZAFyXR5l8po76O0/n91eDddWFs32gsWPQEnrbUrJer+dFW2upgw
+         dCIAGdgR+ikKHPpRAS9f3DslpfxY3WEWP1ZG5s9f4lWhZHq5ShFw0GHBJ7ko2OqNvc4Z
+         ctvnaHJjxBERQ5p7zotVg+7PtcZn8VN6TVrUY8cM/q3Wpy8ljM3T9kLRm5Wp6KoZDRaw
+         I/P+CCRD4xjm1h+unbEwkrJf2cdOZtdAF+xIxhlsVuRpo/ePJf6ADjMv4+4wutZ4HBym
+         SQLHxZ/gH7AbtBWxHi0e+j5aXDxIp4zalU5rBiNNzuKO/X+QefL/EZRXpCNqX9l/9yqG
+         xP7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797405985; x=1798010785;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        b=04uv02G8Rn976z7PBJ5g3aHG8K0Qbc9FxyneHFbhGBx24iywqNse0jwnUvFV5KdD+M
+         kpfCNfNlZyU94OBjSp98iNE0Tg6junIoosZUBfgBEpflnukThOh77U4bPeaGPo2t5ONR
+         RM7SHwfDmi8cOBtZywaHoP513178iyq7Un1UBjmhGZsu3EGbLcT1/vJeBr037L9I9Bsh
+         Tm163VnFAbEDB4zrG21Aj7ObSBDZNnVkUh82USMYHspCxEmBZjLPPZ2RS+GI2digqYMP
+         LpZ7IYeXGIK9JTv6z6mQes59hyLRwnOz/BSxUnN2YkcrzYSsjVw6Z7wSfAzJuvU/IB6o
+         nWaw==
+X-Forwarded-Encrypted: i=1; AL+hErFfKD251XKznDPGU3omUrDRgAqyTbZa5ItyAZjLt6Wnb+cZII4Bc3bf1Juq5XKqyGnCYyPoI8bC6RAeaAA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhRQikcKi9NMXEE5v8jCAS8+uDALtm8n5ReVL1p/33JTIVpkG8
+	Joe+Ojg1t0R2wRY23JdcaSS3XBP/YCY13GzQ6Jnssj2w/wyyzQ2oavJVhtParj9sOAielY2gdO1
+	buGldnKBA1Uk303LiGYuk3WYPy9knnfA=
+X-Gm-Gg: AZFdTZcgqGWQmYqFaYOHE+aKY0q5GF9EGsbYkgNpmBDbIx67a1/M8MKEXRNRWHDdmZP
+	UbwfDrjZiPAQE9rvHCvSzb6bGk+weDRUHUenBPl7/C3uD6ETdnjVg//ZZ8m5iWpANZuqTHnjgtC
+	y00d98huFEqL1XrFSaWht+mjN4d5EOXhGZ5HDiF2lHEV61Fc2dyKgUHIh8Z0olGjDTWDmKcogVk
+	3qQEr86g9sy1boFdiZYa89lFmX7ApakbAolqruTLbEqAEPsFCQUL8h4Jve/EEQBcjn0NaHzpFPy
+	3pu89Rq4AuSkv2QnrJfgz5YRKpLv3+wxUCsgj9jLW0bvxLuhwWFbkLC8bNJP56RQHV/OQASfb10
+	kPqdpZJaujelgA2biudky4bHit3d5pmi6R6DO/upCU3iH0hXuo5C6pwDSoBN1XWgCb68vkUXXz5
+	8V+X+wz67HxyoVW3G6t+xaImON4bFeL5j8eD5wAYAf5sDq1GI=
+X-Received: by 2002:a05:6820:624:b0:716:d887:17c6 with SMTP id
+ 006d021491bc7-71fe49e348emr1237722eaf.10.1797405985413; Tue, 15 Dec 2026
+ 23:26:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,128 +104,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 3/4] perf/core: Do not start a throttled event from
- perf_adjust_period()
-To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
- <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, Ravi Bangoria <ravi.bangoria@amd.com>
-References: <20261215064712.2176-1-john3@mailbox.org>
- <20261215064712.2176-4-john3@mailbox.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261215064712.2176-4-john3@mailbox.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSW5NmM6i3NanagqRQgHJAoNK7hQjVaU80V4BTT9n8f7yg@mail.gmail.com>
+ <20261214072718.2754386-1-wafgo01@gmail.com>
+In-Reply-To: <20261214072718.2754386-1-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Tue, 15 Dec 2026 23:25:49 -0800
+X-Gm-Features: Aa3M54pc4W8EoWKY5mDSy1pKeTuoE12sH01r_B4LXwVFs6D4fPM5_3fp5nBHMJI
+Message-ID: <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-wireless@vger.kernel.org, 
+	Arend van Spriel <arend.vanspriel@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Ulf Hansson <ulfh@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	bcm-kernel-feedback-list@broadcom.com, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Sun, 13 Dec 2026 at 23:27, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> Hi Jie,
+>
+> On Sun, Dec 13, 2026 at 12:38:17PM -0800, Jie Feng wrote:
+> > I have something similar, but completely clean room, not sure if
+> > disassembly is going to be a problem.
+>
+> It is not a two-team clean room. I read the disassembly of wl.ko and
+> compared with register dumps of the running vendor driver. I did not
+> use vendor source code. If this is a problem for upstream, I want to
+> know it early, so maintainers please say so.
+>
+> > Very big patch, recommend splitting it into:
+> >
+> > 1. pmb support
+> > 2. bcma support
+> > 3. small wifi driver.
+>
+> Agreed. v2 will be three series: bcm-pmb, bcma (with the brcm,bus-axi
+> binding), and the driver as RFC with the DT nodes.
+>
+> > - I have set of patches in
+> > https://github.com/openwrt/openwrt/pull/27323/changes/4d3fd7e6dee27e214276e145f0f855e48d082869
+>
+> I looked at them. We fix the same three things (revision >= 128, slave
+> port at 0, window translation), only the code is different. Mine also
+> resets the second master wrapper and pulses FGC for d11 rev 128-132,
+> the 802.11 core needs both here. Two bcma series for the same fix make
+> no sense. Do you plan to send yours to wireless-next soon? Then I can
+> rebase on yours and send only the wrapper and FGC parts on top.
+> Otherwise I send mine and Cc you. Which way do you prefer?
+Doesn't make sense to have two people send it. You can add my
+signed-off-by for the patches I put on openwrt.
 
-On 12/15/2026 2:47 PM, Oancea Catalin wrote:
-> __perf_event_account_interrupt() can throttle an event, which stops
-> it, and then adjusts the period of an event in frequency mode. When
-> the period left is more than eight times the new period,
-> perf_adjust_period() stops the event and starts it again. The event
-> then runs and takes samples while it is throttled, and the unthrottle
-> of its group starts it a second time.
+> For PMB I extend the existing bcm-pmb driver (PMC3 keyhole for the
+> two WLAN domains). Your bcmbca-pmb in OpenWrt is a different driver,
+> so I keep the mainline one unless the pmdomain people want something
+> else.
 >
-> Tell perf_adjust_period() that the event is stopped already, as the
-> tick does for an event which it has stopped itself. The period is
-> still adjusted.
+> > Naming wise, it doesn't use brcmutil and the structure looks very
+> > b43-like, recommend putting it out of brcm80211, and beside b43, maybe
+> > change the name to b67 like b43?
 >
-> This was found in review. The x86 drivers do not get there: they set
-> the period up before they report the overflow, so the period left is
-> not above the period, and one adjustment lowers the period by an
-> eighth at most. Judging by the code, s390 cf_diag events do get
-> there, because they keep the period left at the value given at open.
-> That was not tested.
+> Fine with me, I have no strong opinion. I keep brcmax for v2 and
+> rename/move it when Arend or Johannes say where it should go.
 >
-> With the condition forced by a test-only change, in a KVM guest on a
-> Ryzen 9 7945HX at one sample per tick: without the fix a cycles event
-> took 240 samples while it was throttled, and as the sibling of
-> another event it made x86_pmu_start() warn at the next unthrottle.
-> With the fix it took no such sample and there was no warning.
->
-> An AI coding assistant (Claude Code) was used in the analysis and in
-> writing the patch.
->
-> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-> Reported-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-> Closes: https://lore.kernel.org/all/ce0ace09-9e77-4082-9909-1d59e987401b@linux.intel.com/
-> Signed-off-by: Oancea Catalin <john3@mailbox.org>
-> Cc: stable@vger.kernel.org
-> ---
-> No change since v6. Dapeng found this in his review of v5 2/8.
->
-> I could not reach it on x86. All x86 handlers, PEBS and IBS included,
-> set the period up before perf_event_overflow(), software events keep
-> the period left at or below zero, and hrtimer events are not in
-> frequency mode.
->
-> Of the other architectures, s390 cf_diag gets there by the code:
-> cfdiag_event_init2() sets the period left once, from
-> attr.sample_period, frequency mode is not rejected, and each
-> adjustment lowers the period by an eighth. I have no s390 machine and
-> did not test that.
->
-> The test of the changelog, on 09a36f3815fa with patches 1 and 2 and
-> with patches 1 to 3: for every third event which was just throttled,
-> the period left is set far above eight periods before the adjustment.
-> A cycles event in frequency mode is opened again every 100 ms, for 8
-> seconds.
->
->  - Without a group: 160 forced cases and 240 samples between a
->    THROTTLE record and its UNTHROTTLE without the fix; 318 forced
->    cases and no such sample with it.
->  - As the sibling of a counting leader, counting the kernel too, so
->    that it overflows again before the irq_work and is stopped at
->    once: 146 forced cases and the warning in x86_pmu_start() without
->    the fix; 79 forced cases and no warning with it.
->
-> Stable trees which do not have 67b34211a9eb ("perf/core: Use the
-> elapsed period for frequency-mode period adjustment") have
-> hwc->last_period as the third argument of that call. Nothing else
-> differs.
->
-> The fix covers the event which was throttled in this call. A sibling
-> which a group throttle stopped earlier would get here with a return
-> value of 0, if its driver still reported an overflow for it. The x86
-> handlers skip a counter which is not active.
->
->  kernel/events/core.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index ffb52184a65c..bc8e55d23fbe 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -10959,8 +10959,12 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
->  
->  		hwc->freq_time_stamp = now;
->  
-> +		/*
-> +		 * An event which was throttled above is stopped. Tell that to
-> +		 * perf_adjust_period(), which would stop it and start it again.
-> +		 */
->  		if (delta > 0 && delta < 2*TICK_NSEC)
-> -			perf_adjust_period(event, delta, period, true);
-> +			perf_adjust_period(event, delta, period, !ret);
-
-It works in the previous implementation since the events have already
-really stopped. But in the new approach which defers the throttle in
-irq_work, if perf_adjust_period() is called before the throttle, then
-skipping the stop()/start() and only updating the hwc->sample_period may
-corrupt the subsequent event count update.
-
-Thanks.
-
-
->  	}
->  
->  	return ret;
+> Thanks,
+> Wadim
