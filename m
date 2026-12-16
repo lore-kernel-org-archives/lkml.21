@@ -1,120 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455708;
-	b=IdpHbB8IR+Csi8cX+2OJW8XnizLlyffccGsrSYpvkfYqpJfkPSnD6pW1gwgsgjU1exya
-	 aJHfBwmd9jtOwxl+1ba5MhYZ/uQdetNVai8ED53r8jpGHa/z96uewamsdQebxNYDcYy2p
-	 evJktFccDAOA+4jiZM3PQ3ansy9cFuRM5lZdj918yASybc+lG36eqEI/UeOApESXBcyDn
-	 OF1bSfIquvQwMQeLKmopzvaS0eQJsH5WNDROJiT2EvBoDPet1FWy67PeLc6I1SgRHWhch
-	 12971hl2SxzMX3HCYqSxPcmgnPb/qksE1a0woIgAzU1nL0xlCKxTYhg3KlyPrEle0jg==
+	t=1797455714;
+	b=uJUQfHztnwK9LUHKGsSXi/UfKxynE6usC7cqp6zjj1NM/O+FVL02zRGpuancLxXch/Ai
+	 wytHxPrFFh/TmgKpG/mB/VcRCQvkwriXNRZ1VcTe/4jNXwYvUchlaLQDVemhqbEBiTw4p
+	 SQ/EejLo2+JcfTiSxRIyxcHoZczarHIVT6v3Pgj4LZCvb3DD4ZlsaJ5QsZBXej1+l8dEu
+	 TanLwrB/EmfKIHeU4KFTtE4ctS+BSVTyMnCKCAHE8rGYCRkL7u+MsZXmXUKeLPgFuiRsK
+	 cAZzr3OdWGZ8q2Tg5pvaH8dZG6wvHBlcKn3XAs3nTyaHMGb5/gK37CESc8ZEDqO4stQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455708;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5hZRGumFGvp72Jkzp6uaa4PkGqO0KlzPDDRIjpZ6JAA=;
-	b=vPC1XalCw9A9vekQsX2o13yyaiJ6XXhxerbxVbd2/jP5H4NXeoFV2dl1O9IaNcOBrzMa
-	 y64S3xow3emuotcSft/gGlZt5MOW9ZgHebYhFDPY74Rn8LtuUPTdIXkbGGW7sO/stSW80
-	 GRnLB0dEwI5kONNgGF3zIxXYdgPqX4XT8AOtaQkeCG2FiNAHo9uDQeEHSbviUpAicIC3E
-	 dPlkvWHRCifP7beWbFvC5iLXC5rGx9XBEy/PtXRQgwESquySWRl0TJ1HES9isSgGsLa+g
-	 FCJxe3sxqMbZ/ZeqeXdLuERYSTpdR+D1KBaQSPXifUjGe0x5Y1jrFxWVRm6BSaPYOkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455714;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=pyEoV16Jjzxvfmb4ckOQSH4h86Z2HZ56DBwLFHAjsHY=;
+	b=SLjr4WMW94MNBLD3BJZs3r3JGRT28I7EcBvZEKLnahAEVUbHSxEcuXbZrqQoCpgaV9jY
+	 ysFbTKn/+w7IFkvvKzLFEb9SDmnKbu4w6ktMIA2iLMzmNZv7uN9cY/YfvyBwcSAGiVlnP
+	 vgQWqb9p2RMm+rSKL3lM51V7HjVOtZ10IfUUaG/KZCpiOHK8f7KMsVd+HueDlxr9OCTOR
+	 u0jLMi19rowjEWMs09ODD0CuBZLW6ToxdjxxN6TmNMs1/JHQ1fyMhNCgzeoiXMxRNtC02
+	 eX0u6n9lytZPDDXRimiBrlhWm9HnsbF8mxkTGO3jp2WrVewwm8NAR0cCjnQ4Uz6mmOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g5RlQr4D;
-	arc=none smtp.remote-ip=106.10.241.141
-Received: from sonic306-21.consmr.mail.sg3.yahoo.com (sonic306-21.consmr.mail.sg3.yahoo.com [106.10.241.141])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F69606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F69606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rbBCEWVs;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98F7B606A685
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98F7B606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g5RlQr4D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797455705; bh=5hZRGumFGvp72Jkzp6uaa4PkGqO0KlzPDDRIjpZ6JAA=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=g5RlQr4DYFGRA3Vq5lvXnpuc/emhQYss47lQjnQ7TKHrHug9wmDMIGoWOfGBa2oa2fgVhPDtLG4
- pJGprwbiYX03hqb853oncJWfGzapdc5VgYsaTPDwgLSsPFx91O8Cn0cVbqM8fVl9GYuThl6wXTQY4
- G3MgMLsUe2Dc0SaI1YGmtXfQkSjL7g6sbWBfyb36udQV0vVngbeZDkOzGvQ9RvQC4aBSI9xRrqWuc
- 0l5meijM+de7Y4dBrO+JnAy+2F5EdI2vOZEHRZ1CFkzDkCwL/+g+hNR2STBBmSTmY44LSWkTxgBW+
- WTnmpkQqKzUzO3hj8v0SF01M+1idPYyW8EgA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797455705; bh=LRKzW0l0MWByuem3i5SFtL0ho9ozP4hCuIoXnZgsXEH=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=n+AvA4ZkaXe7BllosUYW4LlETMt
- 5TgAdSKIQ5xoryEZ3DEsTqt/Rhnwfp5RpQHQU/CxB9p6B1a+kNBwD+/x5X+32tvKQiMfJasodL6do
- AmlvQhHLyy25mbvsubhWimoZ0AD077uGKBaEBbEMxpQegA2/MH/fjjHz7utDwb5rWeO3zpOgybPnP
- Z70nU9PRmw1gCnMKCumq1Whz5R+Ky1dxx5OF59xafHQVnLLjTUiD0j7/DxhGF9OiDHzO1RmvA2pFv
- Wnf25ZC6RF8yqDLaHQGCmv3bHFjktfZ2nJaWsSdUC/wwj8mxidGQ6vGIwC3HLtWfCT1TW1iFre4HW
- Itp4Rtw==
-X-YMail-OSG: x_6qQ6cVM1l7llUcbjfssyuS2ut82.3haI5LpVaQF8WtZnaBThNqqMMhllsLQhj
- o7YEW01KsBHWqXC7FziBi2it2T3SN.48EOms9mIAlTVsCyak0N5ifR2z9UGTh_NIcdnW9ey7jvj.
- Scur4hY9ajf8i.Wd8zgSVNqiuf9VvIG_QtsylglXr17ilbghgUfElSkWBwtpvaknZWahni08QyWk
- _LfUp8GlRcDzWHehquksdJlziVo.rw.p8DN8UgpRGhGjhmr1dm58cJatDkNH0vLEt1C8yVmay7eu
- CGN96TPbEqpdmTyAoR6jFJ7720Q904HZivkNAfmDaxiJDqS1Kc4d4tYEqDj7_6jo7q3WuuDrgsgQ
- wd0hVISlSbkA0u1l5Kau1e1.7yQhngl2wwtdT1FY_naMTf4q_vfRy0V3QH8yUk.lZa3TrHFlixvi
- KBURgkjfA8yUwCaLrfa5VdIM3X2_O3CdK0ipJy7JEFHceUnVMzkd_BRrZowwl.ZvpXh6DGr2OZ1Q
- nAeRU.nhrN6mGEjFhw0tnpYnh0miFZZ7rpf7AIQEzxVp1zfllNn.SSI73Ks9X3Sy4UCTvks8Po7l
- xIBAo0D0BihUdUix5_TuVZ1..IrjKVdfq_CkkoRWztXMktGeF_NQRzwQh3yAfO3P.KSU1xycU_AP
- jwo9_5yZFrctJhPTJVx.LmzlWpK7S.Pbw2cCBGLkQVF_aqsdUN4AQ._2U53FOyqGXthOwLyw49oA
- SqrHLIGla_O.jR5XIQgnIJsNPTh1XgD8M.kJRuTQg_QgEM6xVJqKnIb0zq.8OuLIN8Mx4X35PiYO
- kuU82R7Oh2WGCL3q_7pFJCaQ9q5JnYHGz55yQE.T89bayjp2KK042fW.sxtZb6tHl2qstYd5JAcb
- woJxJCZHq7fJg3g7ArcUUdGlJL_UDymotvl2QH1LFfJ8Y.HgquNwkWWKxR_KnH9JX4bum.XCWDne
- KHACpeM.4TG5ND0levi8NC5RBMeOoj1mdyCuAe9fIvrjlzBm9tTE_VmoykiI8.NJ4mYprntvfefY
- SLU8sUR1_SCAxabkjIHcKihxKOzYEYlVhIwhPheOGdiQsOZ97hfH29oGnYOFbzN2px9WJhqCIdGn
- fvgSvngnvvR_fo0epglCBJNFCVwWP9VgEkkE56T6JaA3CoxMXjVcMK7qXmiXiB6ZoTM8WAVARwA.
- X6oxe.EMVdJ315nR4JWNYjpavFXyn_KaD9XnSdhmg5ADwxRFZlpfyXwq92OxXKFe6KS96jBjjWR_
- CfHatyyN.eyXIYvyKFLMQ4eq1wFWRpnlin6LeuYZejxRHb5bQpuiQu5Sx2I2qm_idp4O6h3mBSw5
- WycQ.2LF4sBu0s8ixyjgaVlJAd.iXAaEv4cCj4xiNxHRd4AhZZ_74ZDbGzKdKxRouWRskaWPNGz.
- aaIKppFf_UcoyUSv3_7ZjL2BtBFmdWwE5ygqRUZv3ZKjkbljBK9jtxd1YlNsFEvtq9kMTFPfTV8f
- hbq8xSXlu8Nn.FxyYVDt8aKJFqG4_5aNHF52CTiGAYGQAjg1XezXue8ICxb6gb8II5uWuuczEQPU
- 9UeQJk1PoVhedApoVBohRwdu7La9fMuJ8gwcf2Bwz4rb6v2Q8smCsZ.vGVWU97w_itukPR8Vs_99
- BYrHEpdrllnR0GRHNg_5cSE1n9N2egJN27DrHiCSaFqHMEp9Tx8UDuL7N2e6zUqP.TYZSBPUXh9r
- x3Kfk5q7EUR9yOqOLkkqe3VfxcPV3sEDZaWXrjInzGAKZeXrUKfUhEgA5rWgRKRhRoUSKU_67Oti
- yoj_LJrOBQvhBY9QcZuPPNxM6vgMvZRuqo6ka3y1WkwyOto5n9I0fJDesGQt5CHh1XWcwiKwJuw4
- FfFGxNnCcUrYwr17E0uSJVzNX_K_9O2qFrFsk3Z0TS7yf18WiIJkKDYDiiqCEh3HbNo2bE8wyBtT
- IaSLPYbaVZryhmXu11obSPVoFq8l6w7BfIQG25uRPZFba32BzWlvn3pEqp2KCu7KuOgYTOZueMT1
- 3R1ojYsKLB3Rifo01_PYuhgdNGq5MsOvSNB5_qqJDFJnpo.g0G9aBT7miNP0jy_oDML1e7JHV3OO
- 0gLJv2bVdtmXvhUqhid73z2houlMjlej0f0yDtMj4Q8u9Tb7DQvvD7DpbCfZGARDEQlOZTnbJ03P
- MhWUyyQj7P1uGtnlU9_D5FR8icdupGUesub.hP_TjyhW_DWrAeu_KayjpqbRTw_vr3VbrlYsh7aq
- pn0X0p3TpTLutFDelDqfAHzSH4w--
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 44b46036-4850-4b3f-af14-a1029e6f6c7c
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 21:15:05 +0000
-Received: by hermes--production-sg3-5ff9d6888d-7dddj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID d455c8120faa65386463a231ee56d5f9;
-          Wed, 16 Dec 2026 21:15:03 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jiaxin Yu <jiaxin.yu@mediatek.com>,
-	Shane Chien <shane.chien@mediatek.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org,
-	Stephan Gerhold <stephan@gerhold.net>
-Subject: Re: [PATCH v3 15/16] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
-Date: Thu, 17 Dec 2026 02:44:55 +0530
-Message-ID: <20261216211456.1160778-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <558b4d7b-5b46-4219-8606-d28af8d76ad3@ixit.cz>
-References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com> <20261217-aries-audio-v3-15-d756b6ec56c3@yahoo.com> <558b4d7b-5b46-4219-8606-d28af8d76ad3@ixit.cz>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rbBCEWVs
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 41BD5176C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:15:08 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B742D3F632
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:15:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797455710; bh=/Xana0WRe5uUFagIYHqi0g4XXiByjCvTim3p2qGJiCk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rbBCEWVsw+KTgbpzLhutddmdRGpcMxgfikYnULsSuzWEwoxGcy/G8qUOS8axb2aAw
+	 sfy8AEnkKb1Gakq3UGY3JrMrdK/8rmjRMPgOcUxggc5T5DpOvweWh+WTLhP/WDvDcD
+	 qnMlAmxBP5L1jeegzvjsnNO+7KBF3HdV6Tb1s0Zg=
+Date: Wed, 16 Dec 2026 21:14:50 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
+	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
+Subject: Re: [PATCH v5 4/5] drm/panthor: Add CIX Sky1 compatible
+Message-ID: <ayL_Snv46D5WCqrz@e142607>
+References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
+ <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,28 +67,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
 
-Hi David,
+On Wed, Dec 16, 2026 at 08:32:25PM +0800, Cunyuan Liu wrote:
+> Add a match entry and SoC data for the Mali GPU on CIX Sky1 using the
+> cix,sky1-mali compatible string.
+> 
+> Set devfreq_disabled because Sky1 SCMI firmware performance levels also
+> encode shader-core counts and are not mapped to Panthor OPPs yet.
+> 
+> Set sysc_alloc_disabled because devices on the Sky1 MMHUB bus cannot
+> access the system-level cache, so GPU accesses must not allocate into
+> the system-level cache while keeping GPU L2 caching.
+> 
+> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
 
-On Wed, Dec 16, 2026 at 10:04:23PM +0100, David Heidelberg wrote:
-> Please don't send another revision:
->
-> 1. when you didn't addressed or replied to the comments (case of this patch)
-> 2. when there wasn't enough time for a developers to review your code - please
-> read [1].
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
-I'm extremely sorry for spamming the lists with this series. When the
-Sashiko findings on v2 came in, I couldn't stop myself from fixing them
-and sent v3 right away, much too soon after v2. I'll wait for the
-reviews of this version before sending another one.
+Best regards,
+Liviu
 
-I replied to your v2 comments here:
-https://lore.kernel.org/all/20261216171035.337836-1-venkat.yadlapati@yahoo.com/
+> ---
+>  drivers/gpu/drm/panthor/panthor_drv.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> index 94320799d5d7..882a7ec51d94 100644
+> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> @@ -1877,6 +1877,11 @@ static struct attribute *panthor_attrs[] = {
+>  
+>  ATTRIBUTE_GROUPS(panthor);
+>  
+> +static const struct panthor_soc_data soc_data_cix_sky1 = {
+> +	.devfreq_disabled = true,
+> +	.sysc_alloc_disabled = true,
+> +};
+> +
+>  static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
+>  	.asn_hash_enable = true,
+>  	.asn_hash = { 0xb, 0xe, 0x0, },
+> @@ -1887,6 +1892,7 @@ static const struct panthor_soc_data soc_data_gen5_am = {
+>  };
+>  
+>  static const struct of_device_id dt_match[] = {
+> +	{ .compatible = "cix,sky1-mali", .data = &soc_data_cix_sky1, },
+>  	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
+>  	{ .compatible = "rockchip,rk3588-mali" },
+>  	{ .compatible = "arm,mali-valhall-csf" },
+> -- 
+> 2.53.0
+> 
 
-The file header names the family in v3, but the Kconfig prompt and
-help text still list the chips. The next version will name the family
-there too.
-
-Thanks,
-Venkat
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
