@@ -1,63 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454366;
-	b=s7EDtoNVVQFEjeVx++mQSs5+brUS7niFAlIYUJ9StoweeNfBgVh62IE20txzGcDx9Cx8
-	 7xHcsdGj31ISag1+5kfSaQaBpyOMTbw9Xi1dQRGzrHB6/mocuctd0IMp3rYo4ysxgmPt7
-	 KnN0gdxMW/jm+GmYpMoOURXpAsHBJctRTLwYzgktEfxGgfYhvRzH10QXiUDG9c8K/i7Mm
-	 Bmf6kpF8u9ZVeAYg00OkE+Ss8pquXDiOS/wMkbE/pblG7Oxkw7/Sr7B4G+swdVuRGWiTg
-	 Mlxs5zJ3fczmqdJJwWXfUGYsc+Cw0XOVNXwFazC5IroEIMrFJ8cOFoPi/7ezrsTDhow==
+	t=1797454438;
+	b=QHGNn/n5DDWrfOF20u+Fu9cdYPPLOvkUj/8dovoCitH01vIvBK3SBJhkuqv6o40io7fd
+	 ofrQtAAOtddcB3viPRcZpCx4/VuO7rvMZbxEdpLx2zk/X9TRZ180xQwCSKJvlVH1vKvuT
+	 4DfRaDvGcfxgcG0TgngXqw4DIM5gYFSzpc9KlhP8bnaDk5yhuVm37QA/kwZLm0G4GMkdu
+	 3UqnGtyrm2eQKQse+8W+KBIr+kTy5DtUuSutSmoJz1xCB8VEdo0GAx8egX78r+sEGre0Z
+	 dNgWUM963yx+8PjyKhs7i1Xsf5+5KK26NQ02T/5KXJEb4dhqC668KWcjzcOCuRZcoyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454366;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yyQprxfobOsiJsHlVkpaqhDqjv3IC1TIcb4wAh/WDK8=;
-	b=TvRoQobSkZosmSSnIklNO0yMZntJfHHbgRXNAhGiz5IJ9KOCaOXzGfsHHkpIrBsEEYFK
-	 OMrf74UOE/NOK6vFaCAv+Zxfevzh5cu1MUXAvM4Nu8Gne1GPVmn41L4aN5Um5Xe+3PDoo
-	 fgdglXwMZnB7d1eUZi+N/J3Wlx8F7nk6bWYbMru/Km68Wy685OvXayTsBdZD20qR3DEwX
-	 H5MxtXIBmQFF1lND5tOvRvhJPnZ3NklxvjhpE5m6/z8Q3tkDzHlDRw5uma+uHfa+SU0FX
-	 LCfsYZ5W1VIeZET3mKtpab1e+jB322Dk+RgOHKzHFV5hjitTq9McRxDZe1XUXQOhM5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454438;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pKFTsvw/RvhGYBZhlQkGxQiqbuD4xR24LKtrLeRPn/E=;
+	b=1FXRScP8VE8s0WFCM/zhNVXez65vM66o87KUy+kfNfM/lt6jHfuWlur9STMp1rdh/cbc
+	 RUQQh0UKK1w+JcREbPJ+I4SCfFKKtYUFcqv/i71DR7RJdvlhIRZRfFdF2aWQ4hr9i8w6Q
+	 B7VLLZwqO8+R77F4f4dWd9u65qymA5glk0bkTNS+Ergr+BAd09nHh1bT+xYp90HWVVual
+	 7rrWUwe96wnMy4049NYFM8xJ6DnhJCSgze6IPogWt4JIfwfpiQwqYUYS+5fQd5Szqr0/w
+	 zXqd0J7kjTZEbNfFi3XE8Rm1Upi4X7tke2pW1YerbrvPleUXcUmNl9IeCokBggx5s1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwJh6Jts;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fc3UuMPi;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="TCs/uTtv";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB4960A2611;
-	Wed, 16 Dec 2026 20:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397E8606A33F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:53:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 397E8606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwJh6Jts
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BE881F01573;
-	Wed, 16 Dec 2026 20:52:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454365;
-	bh=yyQprxfobOsiJsHlVkpaqhDqjv3IC1TIcb4wAh/WDK8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fwJh6JtsQ+jsmjSxQ+hwQaNEe6w5luflSUnmZUVKoB5dasQwxJt8rKwDG/sKSMfBE
-	 VGX19HcMIWFDNmgWy7If9rJpuS5beLwfJZ+ZG8zaRJ9odkNwF/y7zuBroKN60lmxZu
-	 f7gxER/b0xNE4Np8o9DN32Arf0MTH3Sku8lZbrmEjV9dTVneNBA6Bdgt6WTOZme6IV
-	 uTgInq1miIMxXWDZYfsBrQ+pCrQUxKJV54cO2xHCW40PrYbFlKkMRXpfr+v1lwbZrL
-	 RzDvi7cb89UVk/UrEEufSonMRDSX6ygcsEDZwdtFQdY3zJQtgHSZg/+DGh7Vl4Q9+K
-	 v6MwxvUDSwaew==
-From: PJ Waskiewicz <ppwaskie@kernel.org>
-To: linux-cxl@vger.kernel.org,
-	dave.jiang@intel.com,
-	jic23@kernel.org
-Cc: dave@stgolabs.net,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com,
-	iweiny@kernel.org,
-	ming.li@zohomail.com,
-	benjamin.cheatham@amd.com,
-	icheng@nvidia.com,
-	alejandro.lucero-palau@amd.com,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 6/6] cxl/test: Exercise Type-2 release and recreation
-Date: Wed, 16 Dec 2026 12:52:34 -0800
-Message-ID: <20261216205237.499403-7-ppwaskie@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216205237.499403-1-ppwaskie@kernel.org>
-References: <20261216205237.499403-1-ppwaskie@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fc3UuMPi;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TCs/uTtv
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK6qGA4079949
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:53:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	pKFTsvw/RvhGYBZhlQkGxQiqbuD4xR24LKtrLeRPn/E=; b=Fc3UuMPiM3VCzQB5
+	DxTfb3uxnjMSOKxv0Kz2dhpQEYyBv3QzjOKnrLMy8tLfgyZPecWM/drgh6CMgZHC
+	KtbcP4CN9D9wtq2kCR81vJBHCMbEAW2cYSwsVYjUEjhwKCPrys6a9Zur0xP465lC
+	nXcWM5uG3dHPJhwU6LKrXfXGx0KUDIIrogr0j7vbVFHFMFlDxgrJk/86eF1U19No
+	KhX7ATR5xOYC4p0lMIR/bK46LoT94Xs0GcdYBFH6GlSB4htWmdyRjNkTjNvKVrjg
+	U9RABWmIyt246kQm4bV3W2a49zCsGOwu0E6ljI2fLUXUoBqtxlxpUx/dGDxEl/GK
+	rtyW2w==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46jyc8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:53:57 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-9a1868f1d81so105684241.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:53:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797454436; x=1798059236; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pKFTsvw/RvhGYBZhlQkGxQiqbuD4xR24LKtrLeRPn/E=;
+        b=TCs/uTtveBl3v3KexiS0/89FVNa2Ut08/XmBytjnIrFR46Db50io/T93k/oo89GvE7
+         bzK5gpq6iKKujy5RcKW9T1RAE17JhmS+w7bRY0GjMwU0OwC36rHO92+xqqkvcoU+OZm5
+         5SnOIZXKjsSLOJsULvjif7f3dhqNqHFvJuP186pRknHv4QRa6R9Sn3lqTPnpnm0o0nGg
+         6r4gmftBDlhYxRO6Rdfjxj8jHfHae/9HXyajDzEdJIzkirAtlwTgSyAmeQ5o+JaA/t4c
+         CTcXund2jMpPE1LXDz7z9uJyHXs45pxThxaX+RM2PIRohh0OFzY30tvzt0+fhitiLw/2
+         tIQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797454436; x=1798059236;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pKFTsvw/RvhGYBZhlQkGxQiqbuD4xR24LKtrLeRPn/E=;
+        b=VDZmhhutzhC17/ew/BIl60LN/LW1xIwRj3zokvw8SC+gKSoE/5TBNRGdUMDeAjfOtZ
+         iLtBeLyQxoBZJAorYsWT3zN/8Ed70OVygjcJJxjKBX0XjoWjpN2AjlRRhu1qkBwrGplV
+         Dnk8FMeb2f3JdA59cgZol1UR6kwxzoKLHVHsbJdursM5M6PPagJJJ3v6yvVsP3Tc8j8E
+         6KvsOsT8A3U7S1UPapLSStrTO025sKrNofgZAZATWfYNPgZKfcACmFGs1bSzaNRyuyze
+         qqE7PlOtRD3BUVnVhDZqERasj+NTA5MUfV3yh8QbOD384O44kfDQOCUn/koECcTMmR9w
+         4HFg==
+X-Forwarded-Encrypted: i=1; AL+hErHzT4OmsxIO2GM7MSNdYGgWPaFopHG48zcNnHWXEEuu0KsPFSXe5PyMibslj3a4IRusijVCW0XZl3HWt6o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZpqtX1o126gft5Yb4PL4BQ6/PDwwoBVD6Qv2NFILvLC73qQbh
+	8Zdqb5xQO36h6ebmSQYb3JlH3JAmvk52bm/TQWieNt04/ncfGaCEKxwDRAZsn2fZk8LRAAsF2LE
+	IgHxMRLdmzpwGqTVhgwh6rL7vCpC6SIC8PdkZLSMZSQiH28MgwB5nNhIaZBIzU48yXKI=
+X-Gm-Gg: AZFdTZcoP8/dERN8RAZT+TThHWK1bGl/hh0DGyzVBmX2Bwua8xRwacj/BedJZykH1ca
+	sIA4myjX5YQ9MPb7mgXlig0NbT/FDdD/Hv8Lf/XlBLubae9tQe+P2HMR3mEPplI7CCvft19jH2w
+	AsyPZk/SHNcIx8HWv6nSxqZZ6swwqeKHnb/E8aNDNDxD3vUFX89I5XKFIHhpiemgMwRidtiDOQC
+	9ibl4zxB5TXraIYWzVMhvskwDEBJLT7LIktVFPfMW+vMOyj/g3NBfgLfrQoKY4RVjOfDOGUqRIc
+	JXGzDB0O2Tw1bMjCaysc/eCZxPp48vQZW2DNsZiR/KKCGl9FLs5bh6b7yNw6jqkrHsGFbsPeBO4
+	3oPuEXooOWqQhCaAAaH+kHFBA7R6SHdUV0VLal9/wQCX3AP4wLXpDkshUI/qOEv1B9oLuJiH7/J
+	z8X0+eELV8NLanmSXAvCrZCw9J8ycKUfiGzSOIhlBt5G8ffOPLdGt6yMTxq9O/H0ULOXIYVnAC/
+	tloQn/1R7z6Hw==
+X-Received: by 2002:a05:6102:2c0b:b0:7db:38e7:a6f2 with SMTP id ada2fe7eead31-7dbd205c39cmr1392551137.1.1797454436370;
+        Wed, 16 Dec 2026 12:53:56 -0800 (PST)
+X-Received: by 2002:a05:6102:2c0b:b0:7db:38e7:a6f2 with SMTP id ada2fe7eead31-7dbd205c39cmr1392544137.1.1797454435879;
+        Wed, 16 Dec 2026 12:53:55 -0800 (PST)
+Received: from localhost (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm7841425f8f.58.2026.12.16.12.53.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 12:53:55 -0800 (PST)
+From: =?utf-8?q?Lo=C3=AFc_Minier?= <loic.minier@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 21:53:35 +0100
+Subject: [PATCH 1/4] remoteproc: qcom: Add a helper to get the SSR name of
+ a remote processor
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,271 +118,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261216-b4-fastrpc-ssr-defer-v1-1-f8c02fdbc0e1@oss.qualcomm.com>
+References: <20261216-b4-fastrpc-ssr-defer-v1-0-f8c02fdbc0e1@oss.qualcomm.com>
+In-Reply-To: <20261216-b4-fastrpc-ssr-defer-v1-0-f8c02fdbc0e1@oss.qualcomm.com>
+To: arnd@arndb.de, gregkh@linuxfoundation.org, andersson@kernel.org,
+        ekansh.gupta@oss.qualcomm.com, anandu.e@oss.qualcomm.com,
+        srini@kernel.org, jianping.li@oss.qualcomm.com,
+        mathieu.poirier@linaro.org
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        shengchao.guo@oss.qualcomm.com, linux-kernel@vger.kernel.org,
+        regressions@lists.linux.dev, dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3281;
+ i=loic.minier@oss.qualcomm.com; h=from:subject:message-id;
+ bh=xp7U1loY/KK6pmFngHnEHo2eUWmCx72cC4sHO3x9y00=;
+ b=owEBbQKS/ZANAwAKAfEUCEwIYRERAcsmYgBrIvpb5QPjkiBlKVTR4FpsTg9yfjKE5wTfkhDf4
+ aLiZZG94ReJAjMEAAEKAB0WIQTqch7pmdMTXwhg5UXxFAhMCGEREQUCayL6WwAKCRDxFAhMCGER
+ EZOgD/0YtFvcX9veVsJTDK79ZCW/Af3l/4aLMBXXwC5xlJwy9JKsSbbk7ktpZqVlrW7qG4YfLq3
+ 9X2OVDusU6DfmDB8VoYDSQH9u5ZdCBEin3h8t0gWzLwEwlhXCBHtxaXkWoVp5DjAjHn9E5fmylN
+ PQ3TFEhu4IPjAHU/2KhQIz3rft45+WfNUM/mn1A5Z2Amu6tQQGMsq4d1FcQcinMeREN6XBjHMlL
+ nCw28Hs4V2EQvadYa9Qd1oE2xgjEJRWA2ZdS9rpdVrf2wABqreN3Hm+6rFyPSmN85v7gN4hAY/0
+ 3ggMnyJXp+fTkdqEUFJDSw+J20Dpc6cw4Nfg6N1rdo87rFbCjcv8g+ZI1PW39GMNCoC79kJ7i3n
+ bvbSYbVTZne3BpzRBiTu64aETtp2HFBoYzkRGS6ApsDJipugTyNGyCKMXK0KOvVPBrIX51BKJQF
+ EVGfFQjZWgQPWaPdLsav8xtXMeRWPfmqdxeDj1P+N56+KTtOvjcj/nZLDgJg2+j20zqECYX6SOd
+ ymj2HC5Exrs4KYnKwNScJfiL40XFSTix2yPppKfgHH6e76YJp0EB6OWbHwszdkmBrNU0UR/qVs9
+ CLkE/wiRYEe4IzwnsyjLkbUXCmiB3YCcJrlijmi856LbGYD7DL/SfTWgxyHJYKjZ7ZujRJ6lHLP
+ jcnhnx6F/3j0n2Q==
+X-Developer-Key: i=loic.minier@oss.qualcomm.com; a=openpgp;
+ fpr=EA721EE999D3135F0860E545F114084C08611111
+X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b22fa65 cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=mpKhjw5kR-zmzE6V:21 a=xqWC_Br6kY4A:10
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=AzTlluPnwXtcn1ImYSQA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=o1xkdb1NAhiiM49bd1HK:22
+X-Proofpoint-GUID: VYXQHjVEdIRQSKz1FsgAEE_fEH9eTHm5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX9HPrfuV1o3ua
+ WlmxGZsF3g+Rx3SOEwJu9itASENQL083bWVF8dhrFhzwG6A3X/16K3uvByJcOotS8rJ9m9YyGGK
+ lwm3GOakkDYxzQy2urQj0rlgBEgbwnE=
+X-Proofpoint-ORIG-GUID: VYXQHjVEdIRQSKz1FsgAEE_fEH9eTHm5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX4UCdOgvgloQo
+ UPkp1UktICYbXhZPYG1+aKkYHkP59lwURbuA7706m9+Y77fgDUXIw6mr3DLEJcAV4343xPNLZz1
+ bWu41bedqU7nlHubJ6ePoj9kps6M3O4DZ0/eoRjMMC3Ydd/3Ma6Q2ayhR/UQa0/ro0ZWS2MIoA4
+ pwdpRl0G6rhIeBQlSRVUYa8OObpAAbgTDNWgk6ynwr/QDCjQcGSbRNDyGXOpEKUcVT48AUbQf+l
+ POBS23GEgazRWfxaYIwH9r/iv/4CjNJguqvwGabwxFg5/C8jKRjPjEzrMDJEyAkwseDhb85ST06
+ buJ7TqeAQ3R/2LGiSahWKVwJUIneogj27yhEc/+TH4HMsDY5tSu775r79w1L222rBHLQhcibj09
+ 0tXFBHo7Z7wxTiLzKCvb7d3D32yO9mFNIncQLRbzsFek4V/GfqM3V5ZLTAw7CZE7voRODJzjKsG
+ kIcIlV12diMQyJ48HSw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160083
 
-Exercise release and recreation on the firmware-adopted and explicitly
-registered mock accelerators without detaching their memdevs.
+Clients register for the SSR events of a remote processor with
+qcom_register_ssr_notifier(), by the SSR name its remoteproc driver
+defines. The device tree doesn't carry this name, and the labels it has
+for the processor don't match it reliably: e.g. on SC8280XP, the glink
+edge of the first NSP is labeled "nsp0" and its FastRPC channel "cdsp",
+while its SSR name is "cdsp0"; on Nord, the glink edges of the four CDSPs
+are all labeled "cdsp". The current users hardcode the name of the one
+processor they care about.
 
-Check that attachment reports no region after release, that recreation
-allocates the requested size, and that the DPA pool survives the cycles.
-Test a 256 MiB mapping and leave each accelerator with the size that its
-probe expects. For the accelerator that registers separately, validate an
-existing mapping if present and create one only when the endpoint is
-empty.
+Add qcom_rproc_ssr_name(), which returns the SSR name of the remote
+processor that a device is a child of, such as an rpmsg device of its
+glink edge, so a driver that serves channels of several remote
+processors can find their SSR events.
 
-The first accelerator now releases its firmware mapping. Let the mock
-firmware program it again ahead of each enumeration, unless preserved
-programming is replayed. Key the saved decoders of a provider's endpoint
-by the provider device, because its memdev does not survive a rebind.
-
-Signed-off-by: PJ Waskiewicz <ppwaskie@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Loïc Minier <loic.minier@oss.qualcomm.com>
 ---
- tools/testing/cxl/test/accel.c | 133 ++++++++++++++++++++++++++-------
- tools/testing/cxl/test/cxl.c   |  34 +++++++--
- 2 files changed, 135 insertions(+), 32 deletions(-)
+ drivers/remoteproc/qcom_common.c      | 28 ++++++++++++++++++++++++++++
+ include/linux/remoteproc/qcom_rproc.h |  7 +++++++
+ 2 files changed, 35 insertions(+)
 
-diff --git a/tools/testing/cxl/test/accel.c b/tools/testing/cxl/test/accel.c
-index ee2f0edec4c4..ff342406728d 100644
---- a/tools/testing/cxl/test/accel.c
-+++ b/tools/testing/cxl/test/accel.c
-@@ -9,6 +9,8 @@
- #include <cxl/mailbox.h>
- #include <cxlmem.h>
+diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_common.c
+index 5294e327f158..5cd4045b3369 100644
+--- a/drivers/remoteproc/qcom_common.c
++++ b/drivers/remoteproc/qcom_common.c
+@@ -528,6 +528,34 @@ void qcom_add_ssr_subdev(struct rproc *rproc, struct qcom_rproc_ssr *ssr,
+ }
+ EXPORT_SYMBOL_GPL(qcom_add_ssr_subdev);
  
-+#define MOCK_ACCEL_DPA_CAPACITY SZ_1G
-+
- struct mock_cxl_accel {
- 	struct cxl_dev_state cxlds;
- 	struct cxl_memdev *cxlmd;
-@@ -20,6 +22,103 @@ struct mock_cxl_accel {
-  */
- static DEFINE_MUTEX(mock_accel_region_lock);
- 
-+static int mock_accel_check_range(struct cxl_memdev *cxlmd,
-+				  struct range *range, u64 size)
-+{
-+	if (range->start > range->end || range_len(range) != size) {
-+		dev_err(&cxlmd->dev, "invalid HPA range %pra (expected %llu bytes)\n",
-+			range, size);
-+		return -ERANGE;
-+	}
-+	return 0;
-+}
-+
-+static int mock_accel_expect_empty(struct cxl_memdev *cxlmd)
-+{
-+	struct range range = { };
-+	int rc;
-+
-+	rc = devm_cxl_attach_mem_region(cxlmd, &range);
-+	if (rc != -ENXIO) {
-+		dev_err(&cxlmd->dev, "empty attach returned %d (expected -ENXIO)\n", rc);
-+		return -EINVAL;
-+	}
-+	if (range_len(&range)) {
-+		dev_err(&cxlmd->dev, "empty attach returned nonempty range %pra\n", &range);
-+		return -ERANGE;
-+	}
-+	return 0;
-+}
-+
-+static int mock_accel_create_region(struct cxl_memdev *cxlmd, u64 size,
-+				    struct range *range)
-+{
-+	int rc;
-+
-+	rc = devm_cxl_create_ram_region(cxlmd, size);
-+	if (rc)
-+		return dev_err_probe(&cxlmd->dev, rc, "region creation failed\n");
-+	rc = devm_cxl_attach_mem_region(cxlmd, range);
-+	if (rc)
-+		return dev_err_probe(&cxlmd->dev, rc, "region attach failed\n");
-+	return mock_accel_check_range(cxlmd, range, size);
-+}
-+
-+static int mock_accel_release_region(struct cxl_memdev *cxlmd)
-+{
-+	struct cxl_dev_state *cxlds = cxlmd->cxlds;
-+	int rc;
-+
-+	rc = cxl_release_mem_region(cxlmd);
-+	if (rc)
-+		return dev_err_probe(&cxlmd->dev, rc, "region release failed\n");
-+	if (!device_is_registered(&cxlmd->dev) || cxlmd->cxlds != cxlds ||
-+	    resource_size(&cxlds->dpa_res) != MOCK_ACCEL_DPA_CAPACITY ||
-+	    cxl_part_size(cxlds, CXL_PARTMODE_RAM) != MOCK_ACCEL_DPA_CAPACITY) {
-+		dev_err(&cxlmd->dev, "region release changed memdev or capacity pool\n");
-+		return -EINVAL;
-+	}
-+	return mock_accel_expect_empty(cxlmd);
-+}
-+
-+static int mock_accel_cycle_regions(struct cxl_memdev *cxlmd, u64 size,
-+				    struct range *range)
-+{
-+	int rc;
-+
-+	for (int i = 0; i < 2; i++) {
-+		rc = mock_accel_release_region(cxlmd);
-+		if (rc)
-+			return rc;
-+		/* Test a partial mapping, then restore the size used on reprobe. */
-+		rc = mock_accel_create_region(cxlmd, i ? size : SZ_256M, range);
-+		if (rc)
-+			return rc;
-+	}
-+	return 0;
-+}
-+
-+static struct cxl_memdev *mock_accel_register(struct cxl_dev_state *cxlds,
-+					      int id, u64 size, struct range *range)
-+{
-+	struct cxl_memdev *cxlmd;
-+	int rc;
-+
-+	/* Keep the firmware-configured accelerator on the legacy API. */
-+	if (id == 0)
-+		return devm_cxl_probe_mem(cxlds, range);
-+	cxlmd = devm_cxl_register_mem(cxlds);
-+	if (IS_ERR(cxlmd))
-+		return cxlmd;
-+	rc = devm_cxl_attach_mem_region(cxlmd, range);
-+	if (rc == -ENXIO) {
-+		if (range_len(range))
-+			return ERR_PTR(-ERANGE);
-+		rc = mock_accel_create_region(cxlmd, size, range);
-+	}
-+	return rc ? ERR_PTR(rc) : cxlmd;
-+}
-+
- static int cxl_mock_accel_probe(struct platform_device *pdev)
- {
- 	struct mock_cxl_accel *cxl_accel;
-@@ -39,39 +138,21 @@ static int cxl_mock_accel_probe(struct platform_device *pdev)
- 
- 	cxlds = &cxl_accel->cxlds;
- 	cxlds->media_ready = true;
--	rc = cxl_set_capacity(cxlds, SZ_1G);
-+	rc = cxl_set_capacity(cxlds, MOCK_ACCEL_DPA_CAPACITY);
- 	if (rc)
- 		return rc;
- 
- 	guard(mutex)(&mock_accel_region_lock);
--	/* Keep the firmware-configured accelerator on the legacy API. */
--	if (pdev->id == 0)
--		cxlmd = devm_cxl_probe_mem(cxlds, &mock_range);
--	else
--		cxlmd = devm_cxl_register_mem(cxlds);
-+	cxlmd = mock_accel_register(cxlds, pdev->id, region_size, &mock_range);
- 	if (IS_ERR(cxlmd))
- 		return PTR_ERR(cxlmd);
- 
--	if (pdev->id != 0) {
--		rc = devm_cxl_attach_mem_region(cxlmd, &mock_range);
--		if (rc == -ENXIO) {
--			/* The provider chooses to map half its volatile capacity. */
--			rc = devm_cxl_create_ram_region(cxlmd, region_size);
--			if (rc)
--				return rc;
--			rc = devm_cxl_attach_mem_region(cxlmd, &mock_range);
--		}
--		if (rc)
--			return rc;
--	}
--
--	if (mock_range.start > mock_range.end ||
--	    range_len(&mock_range) != region_size) {
--		dev_err(dev,
--			"accelerator%d returned invalid HPA range %pra (expected %llu bytes)\n",
--			pdev->id, &mock_range, region_size);
--		return -ERANGE;
--	}
-+	rc = mock_accel_check_range(cxlmd, &mock_range, region_size);
-+	if (rc)
-+		return rc;
-+	rc = mock_accel_cycle_regions(cxlmd, region_size, &mock_range);
-+	if (rc)
-+		return rc;
- 	cxl_accel->cxlmd = cxlmd;
- 
- 	dev_dbg(dev, "Probed mock accelerator with range %pra\n", &mock_range);
-diff --git a/tools/testing/cxl/test/cxl.c b/tools/testing/cxl/test/cxl.c
-index e1f7252c745a..113a27dacbe9 100644
---- a/tools/testing/cxl/test/cxl.c
-+++ b/tools/testing/cxl/test/cxl.c
-@@ -94,9 +94,9 @@ static struct platform_device *cxl_mem_finer_gran[NR_CXL_FINER_GRAN_DPORTS];
-  * to be replayed as if firmware had provided the region at enumeration
-  * time.
-  *
-- * Entries are keyed by a stable port identity (port->uport_dev) combined
-- * with the decoder id. Decoder state is saved at initialization and
-- * updated on commit and reset.
-+ * Entries are keyed by a stable port identity combined with the decoder
-+ * id, see cxld_registry_index(). Decoder state is saved at initialization
-+ * and updated on commit and reset.
-  *
-  * On re-enumeration mock_init_hdm_decoder() consults this registry to
-  * restore enabled decoders. Disabled decoders are reinitialized to a
-@@ -1127,8 +1127,12 @@ static int map_targets(struct device *dev, void *data)
-  * in cxl_test, so use that as the port identity and pack the local decoder
-  * id into the low bits.
-  *
-+ * The exception is an endpoint whose memdev belongs to a provider driver.
-+ * Detaching that memdev unbinds the provider, and the next bind allocates a
-+ * new memdev. Identify those endpoints by the provider's device instead.
++/**
++ * qcom_rproc_ssr_name() - SSR name of the remote processor of a device
++ * @dev:	device below a remoteproc, e.g. an rpmsg device of its glink edge
 + *
-  * The key is formed as:
-- *     ((unsigned long)port->uport_dev << 4) | cxld->id
-+ *     ((unsigned long)identity << 4) | cxld->id
-  *
-  * The low bits hold the decoder id (which must fit in 4 bits) while
-  * the remaining bits identify the upstream port. This key is only used
-@@ -1137,10 +1141,14 @@ static int map_targets(struct device *dev, void *data)
- static unsigned long cxld_registry_index(struct cxl_decoder *cxld)
- {
- 	struct cxl_port *port = to_cxl_port(cxld->dev.parent);
-+	struct device *dev = port->uport_dev;
++ * The SSR name of a remote processor is defined by its remoteproc driver and
++ * may differ from the names of its other devices, such as its glink edge or
++ * the clients of its channels.
++ *
++ * Return: the name to pass to qcom_register_ssr_notifier() for the SSR events
++ * of the remote processor that @dev is a child of, or NULL if there is none.
++ */
++const char *qcom_rproc_ssr_name(struct device *dev)
++{
++	struct rproc_subdev *subdev;
++	struct rproc *rproc;
 +
-+	if (is_cxl_endpoint(port) && to_cxl_memdev(dev)->attach)
-+		dev = dev->parent;
++	rproc = rproc_get_by_child(dev);
++	if (!rproc)
++		return NULL;
++
++	list_for_each_entry(subdev, &rproc->subdevs, node)
++		if (subdev->prepare == ssr_notify_prepare)
++			return to_ssr_subdev(subdev)->info->name;
++
++	return NULL;
++}
++EXPORT_SYMBOL_GPL(qcom_rproc_ssr_name);
++
+ /**
+  * qcom_remove_ssr_subdev() - remove subdevice as restart notification source
+  * @rproc:	rproc handle
+diff --git a/include/linux/remoteproc/qcom_rproc.h b/include/linux/remoteproc/qcom_rproc.h
+index 82b211518136..f855d5722551 100644
+--- a/include/linux/remoteproc/qcom_rproc.h
++++ b/include/linux/remoteproc/qcom_rproc.h
+@@ -1,6 +1,7 @@
+ #ifndef __QCOM_RPROC_H__
+ #define __QCOM_RPROC_H__
  
- 	dev_WARN_ONCE(&port->dev, cxld->id >= 16,
- 		      "decoder id:%d out of range\n", cxld->id);
--	return (((unsigned long)port->uport_dev) << 4) | cxld->id;
-+	return (((unsigned long)dev) << 4) | cxld->id;
++struct device;
+ struct notifier_block;
+ 
+ /**
+@@ -28,6 +29,7 @@ struct qcom_ssr_notify_data {
+ 
+ void *qcom_register_ssr_notifier(const char *name, struct notifier_block *nb);
+ int qcom_unregister_ssr_notifier(void *notify, struct notifier_block *nb);
++const char *qcom_rproc_ssr_name(struct device *dev);
+ 
+ #else
+ 
+@@ -43,6 +45,11 @@ static inline int qcom_unregister_ssr_notifier(void *notify,
+ 	return 0;
  }
  
- struct cxl_test_decoder {
-@@ -1508,6 +1516,16 @@ static enum cxld_init_type get_decoder_init_type(struct cxl_decoder *cxld,
- 	    cxld->id == 0)
- 		return MOCK_DECODER_INIT_TYPE2_MANUAL;
- 
-+	/*
-+	 * Firmware configures the first accelerator ahead of every enumeration,
-+	 * so a mapping released by an earlier bind does not stay released. Only
-+	 * preserved programming takes precedence over the firmware mapping.
-+	 */
-+	if (found_td && type2_test && is_endpoint_decoder(&cxld->dev) &&
-+	    pdev->id == 0 && cxld->id == 0 &&
-+	    !(found_td->cxled.cxld.flags & CXL_DECODER_F_ENABLE))
-+		found_td = NULL;
++static inline const char *qcom_rproc_ssr_name(struct device *dev)
++{
++	return NULL;
++}
 +
- 	if (found_td)
- 		return MOCK_DECODER_INIT_SAVED;
+ #endif
  
-@@ -1604,7 +1622,11 @@ static void mock_init_hdm_type2_cxled(struct cxl_endpoint_decoder *cxled,
- 	cxld->reset_prepare = mock_decoder_reset_prepare;
- 	cxld->reset = mock_decoder_reset;
- 
--	WARN_ON_ONCE(!cxld_registry_new(cxld));
-+	/* An entry already exists when firmware replaces a released mapping. */
-+	if (cxld_registry_find(cxld))
-+		cxld_registry_update(cxld);
-+	else
-+		WARN_ON_ONCE(!cxld_registry_new(cxld));
- 	/*
- 	 * Now that endpoint decoder is set up, walk up the hierarchy
- 	 * and setup the root port decoder targeting @cxlmd.
+ #endif
+
 -- 
-2.56.1
+2.53.0
 
