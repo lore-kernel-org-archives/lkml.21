@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435094;
-	b=w8ZksN3OeoOldFcc3B1mRnBdrMGaZVIS5Lqh4RTng7XqMuOIPeielJnzKlsd85YtmxJT
-	 XKth+5z6w+cXN7ceW0Ejpcj3G3bx1jdSPmiEE+8ZFhhBoiJIwdC73XBj86MpHx5JRN20c
-	 htHKxStz8WePAArETNfsNGt8LP0yQJS1FdWMbUFeVMwWXBKsGBan7xqy1zbpwEuRP8H+j
-	 +/miGIc9MGy1mmDoj5XBPOPyditMDuOJ/BgDwL/bxCR5zNqXF3gZmaBFSw1F3/e2Fhghy
-	 Io1YQuxLxgxGH0TFc1rNpIrQhwVdCmYTqZ6e44Acuj8aVG/rP1xJ6im66n7fRbT8h0Q==
+	t=1797435097;
+	b=nlIru+X3+aag5b58MeyIM5M4H+dlja2t+n9CpHhbRVov1b5ypxS6x1ojnx97r0y9aC0w
+	 qg6265tgFB2m3C13ozcjHNSrYrKR3mdIrT1h4ngFDn4Foa72OtyBbuOoafHxaZxQlfJwB
+	 dKEYuqmMwFIzbKW5uHM0FcDzLUYYbIG+PR9KsdcNM/UqKNV1FA3/kFlPwNb5+Td3LaqLM
+	 wah6y8DsOrRIqkPHI1HK3qRNamDdGSf3S14HN2bk/ZJgW9UAqwU7pviKTgn8ydOsCNx/O
+	 4OCYUd9PjODAnFrCllzC4fltN9zuVHNqleIQXTk/9KzOMoWosLb/+gHtg0RtFdIfDuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435094;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=B4y+wmh8a5lCsAIC+A4V9WLJloQK1duYp6H19Th3yIk=;
-	b=gOsGzzC6ON6rhJTmrtosPH59RMugHIHNNkKDVPQLcsPcBAh1aq+kKvyn7a9JLK0qcci4
-	 pdy5+dUqs9q7nlzvqujU3nGfnF6gviwtKaPMnmkUZZw5l0qv3cx29yOxe2S7ezZKdxvbc
-	 wywKhTiKys3Cet8cbDN4Ffky8cgz/+ZbZKlb2yFeOK791BtTQ4sbnVjzR7inv4D7kJZPr
-	 YTaMzF/kD6JdQE7/RPCpdJzIRYNjpOwOMLJJY+cn3VwTL5bXhZLvVpRwcs4YXfgNS+c89
-	 Yd8Gz0hPvDH+pTFZgt4tvAsw4xTtG/D5T/v+qOLbraCfv/btUkuiV5kWK0jndxcyXfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435097;
+	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
+	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=YbB4uTSTASpZ9cbxCwLjLa5fZKv6r4IzAA5zFLCuATE=;
+	b=AcNrv86G5I8ynh/lDFMsXhwgfpxRUfVE4ICxjmjFSlr32MqHtSzgI3LiazoEMI2FON9F
+	 aMYncTa6rzHGdY7ZvA236l/nTac7oWNQ6PPv1qQLB07Ul5FfgwjCijdJtLvPNXrjcSgYi
+	 kFfUojicQW0iSWrzHi9KulZuvNIo7A/xph4uxzYEKp2K97vj52QmBwC+skImuhCa/DYUe
+	 o4nYjqRKVJy2cbAQuyFob0PeklliPFWOB2btMCla6cHa9f6aISUAM4m6nMBSHXo/Fe2q6
+	 43aZP5RUnKN/vwhAPjE5exf/nHsXq0WaclgmSHhaoIckqrouvA7EWHN30h0bJhq07SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HRIPqlfo;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mowerk.net;
+	spf=none smtp.mailfrom=mowerk.net;
+	arc=none smtp.remote-ip=92.204.71.224
+Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.224])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CC3606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25CC3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HRIPqlfo
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-490b7266f7bso174011f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:31:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797435092; x=1798039892; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B4y+wmh8a5lCsAIC+A4V9WLJloQK1duYp6H19Th3yIk=;
-        b=HRIPqlfoR6GCh0PxDLpijg9CyxdsNnbGxLrQZE9ZU7NVp42X4OZ5UbNBuJ18RUxg5a
-         1s+0OJXfo8O3SzIxzlfDiv1OUPlcNh9DukFW7DqMG/CCvhj0lwBvAljAbLUuNZ8FRqOT
-         rDNeJ1bdHDMnFDQhF21wrhRpljrO1r1D0McUgka1kMVCI83WJPgjXavBnYaqJXDxgPUy
-         ZHbsrz/wgVx1Rr5H6t1C3K5ynIUqRtcI7sEUKCN91+vpVX8Lx/gVjGiaNZAzaeh8TcDD
-         rVleAxRolZhnOuhGqenF7CSUPQmHQoksKgWAnAftGa0gG/5DDNhwuJj7aAICiFceRWQq
-         EG7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435092; x=1798039892;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=B4y+wmh8a5lCsAIC+A4V9WLJloQK1duYp6H19Th3yIk=;
-        b=wlCHyluBzRxZDLrms8K7loJGizAXqrG0z2erUfDYlXlnbW0EoEZoV4V8d/y4Q4aZMv
-         /cRRCZJ9ZYOtMhJeYKwB3dSrbQwKaha2A5kvNYl4kCN+ueqgb4gTF1494HjRK6M/b8l4
-         kD/KcFEEhykJqiL+KMRz+qr1MJ+Aw5asM+vPgIf5m9SpW6ohE6Y8uJZOHIhfRpxO/9If
-         lcUnjXTx8W3w46fS2IHdKc8c8Two7tnNNpgfiBKYNTM5LQ/WJ8KxoxeoSLrmonIrr69C
-         otZUbR09iY107XsPa3ucvqJ+/o2RhF3MLF1omzHdcFsdSBqVh/7Epuir1ggbtLds7zta
-         FjCQ==
-X-Forwarded-Encrypted: i=1; AL+hErGbQ0KqDy+ZxnVa6eA6TP0qk9O3CQdjRvxL3nYxR+LAuni0eE41Cptz6Nr6UOcrc0bJEHrxc5k2xmVyl+g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEA36ClzT6R01+7JqZiIjEG77gITjvm9V4dFvkv2fFJsLkbtcJc
-	d+P50cxx28rS4zkl1zZNl2xbt4/mW0ZXNcf4ZYD3nOU5KenSLXhQGjKm
-X-Gm-Gg: AZFdTZf8E8bD2KbbT0kpsmjaMaJzlms8tFY9gF7P4JQiTuVGs53pot+buWhJXs4fyMw
-	i4nmHXb6qltOjmofrEuwjiSaylDoE4/RUFfTyzhQITmMMQsQZ5f4Jxsya8wtvVLmd0cInmOFwxE
-	i2qTYpbNpeUVNXg4ZhOr5q7SAQv3xVQW7luJRt/3BbHIVAkAWsiIRf0KZQolmFdIRuEw238xgo0
-	eLX6MAFuRyhggPCZ0FHug1OjYIlipL4hEcgxYKWNABZlklUrUcLt65F0Ph6MgqKvFk8Anqe7Ogo
-	RecQIN2DCSfCusdnEbIzn5zIOJcw25sBPUdTUSUNUJmjhDQMLeGvWvIGQKLxJDHqCoINxS1vXrh
-	0LGuJKARRIs4Al+0sqwvbxXWNbgJy5+QoLw4G6d4iJiXqhU/IffBQRtyp6snkfDEWTSRPAES5B/
-	/y0++XTNaB+MIvBte/71HL9qh78o/f2DE1lnTOUi/tYQj+zAEkXJn9dtsnf1F+7ZB4H9wJ+8oL9
-	F6yd1QKoaEcw99XElhjghiCTfaZQzC3H4r8YeKLQzkUy3UjJGGhg8WUCNkSFrM1OEHCWFcS9A06
-	L+h0EfSNgF8+eewTd7gGZL1egOtoIz2LFTWtvqB/ZXGOYvdFegQLqIUiyNUgdm8U8tXqb23k+TR
-	Q9Ff4StqY+VAmEJzxq0uQ7dM4
-X-Received: by 2002:a05:600d:82e1:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bd92cfd462mr46180975e9.1.1797435092332;
-        Wed, 16 Dec 2026 07:31:32 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:21ce:a87c:f7a1:3d77])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm48385365e9.4.2026.12.16.07.31.31
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:31:31 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: david@ixit.cz,
-	oe-linux-nfc@lists.linux.dev,
-	kuba@kernel.org,
-	krzk@kernel.org,
-	johan@kernel.org,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: [PATCH net v3 0/2] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
-Date: Wed, 16 Dec 2026 18:31:24 +0300
-Message-ID: <20261216153126.53277-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876C8606A336
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876C8606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
+Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
+	by : HOSTING RELAY : with ESMTPS
+	id dqxXxKNjG8RljdqxXxxmlR; Wed, 16 Dec 2026 15:30:28 +0000
+X-SECURESERVER-ACCT: 92.205.189.64
+X-CMAE-Analysis: v=2.4 cv=b7UncdGx c=1 sm=1 tr=0 ts=6b22ae94
+ a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
+ a=-38Avk4fAAAA:8 a=5RtTYH0BPXgAEbjWlp0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=qEJGOrSQMkVTVZfT2C9t:22
+Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
+	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id 57B893C0;
+	Wed, 16 Dec 2026 15:30:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
+	s=default; t=1797435027;
+	bh=YbB4uTSTASpZ9cbxCwLjLa5fZKv6r4IzAA5zFLCuATE=; h=From:To:Subject;
+	b=X7igR2X7LSaVX+BnBvu/VbDy8/trdnYiRi5dC8ZMMjklDtn5a8BiPLPzUc2a2EuGi
+	 YuPzOHvkMOcXF5dICLZbM1is38hGOo0qNJrLNfCMAV9T1Ca51SetpnZdiZjaFC94Fp
+	 NNIihwgKq8cL4PJKBZDOJxrytiv07edm3vaLYNELVcLp6b5rMH1uHn8tz0BMv1Qckz
+	 p0puXMZcV1f7IYrKaYq7x9B/bb6juug4eUTjHEoOxOBq9UUeTs5zG3i8W9BrD4utb0
+	 whpTwHJLlPOZekAoT+iLUGgERZ2xty6q+xjrqsojyRW75vRCVwrKdIldF9i4QGHGmS
+	 pPinsciPLJzgw==
+Authentication-Results: 64.189.205.92.host.secureserver.net;
+	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
+Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
+From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Joonhoe Kim <26rote@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: codecs: wcd937x: read the SoundWire port switches per channel
+Date: Wed, 16 Dec 2026 16:30:11 +0100
+Message-ID: <20261216153011.3599287-1-mo@mowerk.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,43 +80,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfDX+04bq9ckdfNBFngxckozQXnoRrWSqJEnW3em1YCkdmhjUulHe1YDgglUGN5hi75iCJJZCCQtGo+vYUEY5GnZK4coV/YCxLOjr0Og00UVQXLxPalV5
+ JIrWcqbRjRNbdxHONNap0w102bSwzKYL80p/ynyOnXyZaIsZscmLWgZJhXSYSDS6PkLTtmgJiUbEpSFNmo2P3PL1hB32DhiJBMA+31aEdt9GimYKdxOkxeUW
+ xNhZlfnxZO5qMOFO/dBj0yggUOlY35AMXZG1hst4natvE3oJWDc9NnI1f9xKhHMuwM4qQ5UEd3BmhiZO9SyO1E7RJ6sy95/EOLgCx9D/rIZRZC2fHOFrqMIa
+ pA4/oVT+HeAgHRKCD4r65r8lC8lFfrPPEmoUbSfuA6EgtPsnYXv1W4GL6egMmoNczEt8tN0s3ytsNlhEj2I/naYIohauPmKH0EVYEY3PPAdh2ohyXJg=
 
-nfcmrvl_bulk_complete() and nfcmrvl_resume() test NFCMRVL_NCI_RUNNING
-in the wrong flags word. Patch 2 fixes that.
+The "HPHL/HPHR", "ADCn" and "DMICn" switches are channels of shared
+SoundWire ports, but wcd937x_get_swr_port() reports a per-port flag.
+Once one channel of a port is switched on, its sibling reads back as on
+too:
 
-With patch 2, nfcmrvl_bulk_complete() dereferences drv_data->priv on
-every completion. Probe sets drv_data->priv only after the NFC device
-is registered, so a bulk URB can complete while it is still NULL.
-Patch 1 closes that window first.
+  amixer cset name='DMIC0 Switch' on   -> DMIC0 and DMIC1 Switch read "on"
 
-Compile tested only, with W=1 and sparse.
+Setting the other one then looks like a no-op to userspace, and
+"alsactl store" saves both as on.
 
-Changes in v3:
-- Patch 2: reworded the commit message after Sashiko review. It no
-  longer claims to fix the state after a failed resume: RX stays
-  stopped until reopen, as in btusb, and that is a separate issue.
-  No code change.
-- v2: https://lore.kernel.org/netdev/20261212212514.38464-1-ahmetbilalyazicioglu@gmail.com/
+Read the channel's own bit in the port's channel mask instead, drop the
+now unused port_enable[] and return 0 from the put handler when the
+switch does not change, as done for wcd939x in commit e7860dc5d8d4
+("ASoC: codecs: wcd939x: read the SoundWire port switches per channel").
 
-Changes in v2:
-- New patch 1: set drv_data->priv in nfcmrvl_usb_nci_open() before
-  submitting bulk URBs. Sashiko pointed out that v1 widened this race.
-- Patch 2: same code as v1; the changelog now explains why the
-  dereference is safe.
-- v1: https://lore.kernel.org/netdev/20261209213840.37140-1-ahmetbilalyazicioglu@gmail.com/
+Fixes: 82be8c62a38c ("ASoC: codecs: wcd937x: add basic controls")
+Signed-off-by: Timo Könnecke <mo@mowerk.net>
+---
 
-This series is independent of these nfcmrvl patches, and they apply
-in any order:
-https://lore.kernel.org/netdev/20261207082901.75050-1-ahmetbilalyazicioglu@gmail.com/
-https://lore.kernel.org/netdev/20261210215701.55858-1-ahmetbilalyazicioglu@gmail.com/
+Notes:
+    The fix was ported from the wcd939x one with an AI coding assistant
+    (Claude).
+    
+    Tested on a F(x)tec Pro1-X (SM6115, WCD9370), 7.4-rc5 based: for each
+    pair of channels on one port, switch both off, A on, B on, A off, and
+    read both back with amixer after each step.
+    
+    Without the patch, HPHL/HPHR, DMIC0/DMIC1, DMIC2/DMIC3 and DMIC4/DMIC5
+    read off/off, on/on, on/on, off/off. With it, off/off, on/off, on/on,
+    off/on, so each switch reads its own state. ADC2 and ADC3 still move
+    together, both are mapped to the same channel of the ADC_2_3 port in
+    wcd937x-sdw.c, so that is expected.
 
-Bilal Yazıcıoğlu (2):
-  nfc: nfcmrvl: set drv_data->priv before submitting bulk URBs
-  nfc: nfcmrvl: test NCI_RUNNING in priv->flags
+ sound/soc/codecs/wcd937x.c | 10 ++++------
+ sound/soc/codecs/wcd937x.h |  1 -
+ 2 files changed, 4 insertions(+), 7 deletions(-)
 
- drivers/nfc/nfcmrvl/usb.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
+diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
+index 2ae226fbc5d4..a675882eb4f8 100644
+--- a/sound/soc/codecs/wcd937x.c
++++ b/sound/soc/codecs/wcd937x.c
+@@ -1342,7 +1342,8 @@ static int wcd937x_get_swr_port(struct snd_kcontrol *kcontrol,
+ 	wcd = wcd937x->sdw_priv[dai_id];
+ 	portidx = wcd->ch_info[ch_idx].port_num;
+ 
+-	ucontrol->value.integer.value[0] = wcd->port_enable[portidx];
++	ucontrol->value.integer.value[0] =
++		!!(wcd->port_config[portidx - 1].ch_mask & wcd->ch_info[ch_idx].ch_mask);
+ 
+ 	return 0;
+ }
+@@ -1363,14 +1364,11 @@ static int wcd937x_set_swr_port(struct snd_kcontrol *kcontrol,
+ 
+ 	portidx = wcd->ch_info[ch_idx].port_num;
+ 
+-	enable = ucontrol->value.integer.value[0];
++	enable = !!ucontrol->value.integer.value[0];
+ 
+-	if (enable == wcd->port_enable[portidx]) {
+-		wcd937x_connect_port(wcd, portidx, ch_idx, enable);
++	if (enable == !!(wcd->port_config[portidx - 1].ch_mask & wcd->ch_info[ch_idx].ch_mask))
+ 		return 0;
+-	}
+ 
+-	wcd->port_enable[portidx] = enable;
+ 	wcd937x_connect_port(wcd, portidx, ch_idx, enable);
+ 
+ 	return 1;
+diff --git a/sound/soc/codecs/wcd937x.h b/sound/soc/codecs/wcd937x.h
+index af217eae493e..774b13477f36 100644
+--- a/sound/soc/codecs/wcd937x.h
++++ b/sound/soc/codecs/wcd937x.h
+@@ -515,7 +515,6 @@ struct wcd937x_sdw_priv {
+ 	struct sdw_stream_runtime *sruntime;
+ 	struct sdw_port_config port_config[WCD937X_MAX_SWR_PORTS];
+ 	struct wcd_sdw_ch_info *ch_info;
+-	bool port_enable[WCD937X_MAX_SWR_CH_IDS];
+ 	unsigned int master_channel_map[SDW_MAX_PORTS];
+ 	int active_ports;
+ 	int num_ports;
 -- 
-2.56.0
+2.56.1
 
