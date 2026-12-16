@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426372;
-	b=f+yTeRc7rd4s7PaXNWtEVGO6JxVtoiY+K6oF/E0fIb7nk36XNJdl/B6o4hkK8LakaatV
-	 Hl4bluCBq5ZfGlwHTR5bwVktjfcxoL9Dri3SXPg7AGoLs7tUGK43vDrA+0/N7hWMcYBF3
-	 yyhmIw48N4T+Yz1s+JXYEQw2mDilxt/7x94/hOQFbkLJ6EmxwUYFWGbJcoed15aOQ+ttD
-	 DDZJFRqo5AMv4sl3arMdErNCeSgNPKbmU8jA3KbbxVU7eSp3XJLInsnWVxSpM8ct8qnjb
-	 COOvgF9Ar9uA4eAjU4X1eRm4UTHlNYliW1Jmoe938NjFDWiXQyA5KAKi1LNuQSvwzaQ==
+	t=1797426383;
+	b=lC06GmB698dV4h74Aievt1CcPixSMU59ObTr2pKUk2q1S1H3VkwSRoZU6+zVcWX4vK8W
+	 Nnb1+sEPAxYaKbEdwptkDjue7mZBdJKV5YPlry6u/aJnnGdSqKq9mYNWDaT9CinQTt9Ow
+	 6+M9uUZYZ8X6S6uvPiYHkDDlGD2NhN/M3TRZALTmkGaGnTRkOFvrG3X66glLa4bDKXJp9
+	 RgVH3ap9FEMY1eu65yhgDCf8BtPPi24oFauj6QLQSK7ru30VZfceLIP/uV/UH0g9nVFRr
+	 UnE4k9S/U7CPiBpN9aXRXl7fNVZ05n7Mz+ivh0ns4al4h7BoDpfzBQMvcjVP/iqLMxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426383;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VFUbBOm20S2d/kyEEUunb94rWv3BfjJBgd8qxHk56BA=;
-	b=0SeXZ14oiPvLdNjhwzbkNKhqSZlnZYric5IZ0CSm8J9tYGYWCL+R1LouT5ubWv+I6wOO
-	 2p67mcesXoTDxGiM1xhfJDKLRmCTbtFUkGl0kiLSSgUeFr+kyHQGh3gy0vtEszSZTDvZB
-	 s+jyIP/u8d1UvbX3dn+zKLC34M4O45uh0khpWhFXG5Q56PjqfDKo+m1Z5658cqUBwyl0e
-	 0RQhffTLvixfJ8JVj6oTd8HqL+d+a5bLaa0X59I4qW+aTqVPp/l/7ozPiu+9VsCpsiSJm
-	 vLB952iVWFUrjbUxYZZkr5qpEIkilAglnyhM44pkfRb2IAT2ukBL25HC5x27rGH15dg==
+	bh=WCwulDLcybD8TGDz6TlEDBKCCkFrGLFW7UMBqGSMhAs=;
+	b=xEGdHLmaqbZ+Xsoc6HS0fKR52WRTWs93x6bzJU6JqABnv25lkquybCYu41eN9LZ6t1T+
+	 Z31ZvvFcjwsc1A3PdZut3xOJ5RLs4R+Upeqhq+Sf/MHcwxgoIN5dNtHPZH894R63NV4JT
+	 mX5KHUB1hoohGj2rgT9O+blAqMN7IHpsJROU7tx0oY7wXz4TMg3sd/29sICg+fcep1Ldf
+	 JdmNC5d07aS9h1yrPIaBJ6iOz13HsfoFLee1YEH9V9mEztBjTyz1FyZlUqIlJDZaK5quJ
+	 YhD9ffvAovmT7o7eBQuv0y76gFZGa6aowNKiP0P0cdk9YJfc0nPejeSmi7RZMzXT1Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fl+ThfB1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMLqzvL3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89439606A31D;
-	Wed, 16 Dec 2026 13:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD45C606A31D;
+	Wed, 16 Dec 2026 13:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fl+ThfB1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E92B1F00936;
-	Wed, 16 Dec 2026 13:06:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMLqzvL3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6CEF1F00936;
+	Wed, 16 Dec 2026 13:06:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426372;
-	bh=VFUbBOm20S2d/kyEEUunb94rWv3BfjJBgd8qxHk56BA=;
+	s=k20260515; t=1797426383;
+	bh=WCwulDLcybD8TGDz6TlEDBKCCkFrGLFW7UMBqGSMhAs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fl+ThfB1n+OpjRbCeQh/gf8XoEKeaaPLWnF3qBinJwSDQJzo642mw/ZDA+8KR9iRO
-	 nPqZhq6K29TA+NVKcotKcRZRxHkq9uCatiT0sWQOO7Vxy077r6SXP/OxMRVDfD+cpC
-	 Nu0tZGZudYrIiEqtlynjA47eU2pW24p73c/bEP9gyPu1PFwoI6N2j1QZnN/HOn6EWr
-	 +XcRyQ7E0Iz2k+/mRH9LR2YfvrvIXeKhfQuNP/4rtPIskwgEorir7SU5Ivny8djsQu
-	 hKsxbh/Dp/N++iHCZSC93fJuAhy5v2De3HhwIqspUWcxjD6PJmyS5xub2qmPiOI56r
-	 q4ny0YpvV38dQ==
-Date: Wed, 16 Dec 2026 13:06:07 +0000
-From: Lee Jones <lee@kernel.org>
-To: Volodymyr Chapman <volodymyrchapman@gmail.com>
-Cc: andriy.shevchenko@intel.com, pavel@kernel.org, griffin@kroah.com,
-	hansg@kernel.org, andy@kernel.org, linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] leds: flash: Add driver for the TI LM3554
-Message-ID: <20261216130607.GO87716@kernel.org>
-References: <20261116180809.26946-1-volodymyrchapman@gmail.com>
- <20261117175745.11897-1-volodymyrchapman@gmail.com>
- <av1Ugv6BQYC3PS4Q@ashevche-desk.local>
- <20261209195516.11494-1-volodymyrchapman@gmail.com>
+	b=mMLqzvL3aiHXvtpdglyphALv5Nm6+FkAI9ekwRW9aqOMVx+f82VGPOmpvFGn0o9Dd
+	 p4kPaBvL34l72TDwMIqAyZtmtz7vGFAymr0IsJQ+8Mx7aDh/czJCJWAe/3x4n6EqFn
+	 hCCe2Hxy8/CnaIdYFDVEg7S47096FU4XpOfv9jRtRwhRgSPyO/yGhSu8YJaYNffJZA
+	 5xM8na6pcZfUiQ/1UF88drldYagg3ZDleMIX2P70T5aMAa7U3hiJ4gQX5BJ/wZWCQE
+	 +8aMSCUidCrYJSELfPLPLgM7HmczRj6WHaFV7xUHgTr6yobvqyis8en4EgDORpnqiR
+	 16W9sfHetYn/A==
+Date: Wed, 16 Dec 2026 13:06:16 +0000
+From: Will Deacon <will@kernel.org>
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Cc: bwicaksono@nvidia.com, mark.rutland@arm.com,
+	ilkka@os.amperecomputing.com, jonathan.cameron@huawei.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org
+Subject: Re: [PATCH] perf: nvidia: Fix C2C OUT_STATUS register offset
+Message-ID: <ayKMyEXokCsWObqI@willie-the-truck>
+References: <MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
+ <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,39 +62,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209195516.11494-1-volodymyrchapman@gmail.com>
+In-Reply-To: <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
 
-On Wed, 09 Dec 2026, Volodymyr Chapman wrote:
+On Tue, Dec 15, 2026 at 10:26:58AM +0800, Jiangtian Feng wrote:
+> C2C_IN_WR_REQ_CNTR is a 64-bit counter whose low and high halves are at
+> 0x88c and 0x890. The current OUT_STATUS offset aliases the counter high
+> half, so status reads return counter data instead of the output status.
+> 
+> Set C2C_OUT_STATUS to its actual 0x894 offset. Leave the IN_WR_REQ
+> counter layout and 64-bit hi-lo-hi reads unchanged.
+> 
+> Qoder, an AI coding assistant, identified the register overlap and helped
+> prepare and validate the fix. Besar Wicaksono confirmed the register layout
+> and the original offset mistake.
+> 
+> Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
+> 
+> Link: https://lore.kernel.org/MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com/
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>  drivers/perf/nvidia_t410_c2c_pmu.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
+> index 1fc2adeb7195..8130dac67154 100644
+> --- a/drivers/perf/nvidia_t410_c2c_pmu.c
+> +++ b/drivers/perf/nvidia_t410_c2c_pmu.c
+> @@ -48,7 +48,7 @@
+>  #define C2C_IN_RD_REQ_CNTR          0x87c
+>  #define C2C_IN_WR_CUM_OUTS_CNTR     0x884
+>  #define C2C_IN_WR_REQ_CNTR          0x88c
+> -#define C2C_OUT_STATUS              0x890
+> +#define C2C_OUT_STATUS              0x894
+>  #define C2C_OUT_RD_CUM_OUTS_CNTR    0x898
+>  #define C2C_OUT_RD_REQ_CNTR         0x8a0
+>  #define C2C_OUT_WR_CUM_OUTS_CNTR    0x8a8
 
-> Hi Andy,
-> 
-> On Wed, Nov 18, 2026 at 09:32:18AM +0200, Andy Shevchenko wrote:
-> > Since lm355x has no fwnode support, I think we have no users for it
-> > in kernel (there are no users of platform data either).
-> >
-> > I would move the driver to the flash subfolder (and rename it back to lm3556
-> > as all those 'x' variants showed quite a confusion for the users and developers
-> > as we noticed in IIO and have now even requirement to not make any driver names
-> > with wildcard in it) and develop necessary support.
-> >
-> > Also the documentation Documentation/leds/leds-lm3556.rst needs to be amended.
-> 
-> Thanks, that makes sense to me. If Lee and Pavel agree, v2 would be a
-> series along these lines:
-> 
->  1. move leds-lm355x.c to drivers/leds/flash/ and rename it to
->     leds-lm3556.c (and the Kconfig symbol to LEDS_LM3556)
->  2. drop the platform data, which has no users, and read the
->     configuration from device properties instead
->  3. add the HWEN enable GPIO
->  4. register the flash and torch as a flash LED class device
->  5. add the ACPI ID for the LM3554 on the ThinkPad 10
->  6. update Documentation/leds/leds-lm3556.rst
-> 
-> I only have LM3554 hardware, so the LM3554 parts would be tested on the
-> ThinkPad 10, and the LM3556 parts only build-tested.
+b4 can't deal with this being in reply to the series, so I'll apply it
+manually.
 
-Sounds reasonable to me.
+Thanks.
 
--- 
-Lee Jones
+Will
