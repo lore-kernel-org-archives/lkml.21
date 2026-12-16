@@ -1,45 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415338;
-	b=GK/LhPHN5UrS6z4AC2T9ffXGLdhtpdq+z1SrBdwUXfWw6crX2qYRpEc25q9nKQ+0xbRM
-	 9wN25ITJV6RZ17kjLoGpo6PedmUUapJB9wNaV9l1t9ZdYPegBrK6cOCD3DCiG03IAwdYM
-	 bIvYYaEXb0I3+lp93ZagpEGH5TD+EDujy/K/w3D+6ibcDc60FwnVd2/txn11+a8lLd+ww
-	 gOoctlZ3PGH/A7NaYO16bh7xv7A2zqP+eHbRhTLa9r0N7fAY8cJz7cnZAPGm5m5KY4jFl
-	 1Ao4HFDBgqP10I3qg2ZW9/gKjd0vpT2rFzfeJB63DX9O4AGGIRp/NWMHAxRrILw0a1A==
+	t=1797415360;
+	b=GU1SiBeG0dBcW2/bTq3+xHYQ7kGzk8fMqUTBgTxKGifs6PnJFfVr643bLV33upx31INH
+	 NdzVdEJrEW76w7yXSj4BhFg/nkW1ah3XZBdNNBcvUZaBT6W50sRMjIn9Aj+/Dt0QK0rXa
+	 7+Wfa1kTVtOLILl2ZMwt0sc1Hx4sf3gaLqGKmvA+IIg/tTJ9g2fZg8mIT2YAXvVtgp9Z3
+	 jMj/8iLs74KA5Z2XIkS7ViR4hHVtbbeRxzBSrFA1YSJ4P2/lw6Yi308oBgDWJy0VAQKG2
+	 0QN+NyOyUbIxmepuXbR4V9EoY5WPVHPvZXwjfK/2Mxd3fYhiJE/4Wm85sUoI59Zgsbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415338;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=n/g5X++Yb8xJ43wzu2jmsVVSHxqQ6OVcEjQ02OUoioQ=;
-	b=jzZWYPdZ+W2CvkYZ35K4nyDupZn9pa0ygnRxLISpRbDWv5iyePzYgwK38PBS/3oIw1tk
-	 fOEasCsX8GkbHR78wu5GY4KxKaoRPcIPEI2je7kWUtriIUsfuMISvxxi0BgQFJo+0qTsK
-	 WnguQ4XGq8HyG3tAuP7DlGtAZxqsFDNn6Oj4n4LJyAamMm7VmLPeGyaRWfhMJnxvfU75O
-	 syS+KPcnXIGgxCy/pdQmc7gfVqjedCDc1Uud/CuW1O7UKLRbd0Es+Kfe8n+nrnr8uPEQR
-	 iuaXoWUK1cDptwMHHCl5515Zw625YEwSVD8V4z23pMgdduDmZeQTYqBhtU0qY/xUTJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415360;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=BJhMxwVj/JYWulXaG9IAHpNkXsr4psZxfeXsPj6DBYE=;
+	b=ya4zu9pW7DD5yB8xB9Nd2OD9WWF3gBVkgOM8Nybypv1R1JQMeNHcYDmX9beV/gNbm7ob
+	 rFe19qiVjyFtUC/+ZQQlxY6Mk7h1obJUaQePJlyQGQC8GdOtf3e4sU8kXg7Xo2CMuGoPz
+	 JkVEh8jtojcCVlvtWqGmvafoz/WnXBIuugEdDVUcYo/rjcikXVu+18IuB2P7/x9Ixd2rX
+	 tCkXcPmmYJHYzkytFF5DVRUKQF8lkk9bAFU86oWg+bOeAhhuhGNAQul6DKZmcuDcRQYro
+	 FM+cnIf1XTQBIbjDLeNgC8r8Ig9NeGKBnongPihepvnGqw3yWCE3J1SauKEfwPNPzcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6ajVGi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=opSLsvpp;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759D8606A320;
-	Wed, 16 Dec 2026 10:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4290606A31F;
+	Wed, 16 Dec 2026 10:02:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4290606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6ajVGi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503DA1F0156B;
-	Wed, 16 Dec 2026 10:02:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415338;
-	bh=n/g5X++Yb8xJ43wzu2jmsVVSHxqQ6OVcEjQ02OUoioQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=AL6ajVGiX5q+XLx16fyS1ORaY8hwYNE2RNJJ7eOt2rSO6jsITtWRo9tTa0Cnuk/xY
-	 Nnyp2ECC10+hA2BWoIrmHszf06ChJnTTbcScWwn9zV8KdO1yMiwTPLmzsVFXwhSk7B
-	 +/YxxHg59WY7cCq4YrauLWK5oLzvC7B+hJKrtEPJpcuHnG1ngB+0Wbqdc+PM4/4yi2
-	 mUoyU4wqCNBPgV7RqMfUEVeC0AnkJ88yD+4Q60nQoZbCdoKbuVmD2m8wTO3kh+XIau
-	 qmGe773njXfjYveA9oqNwshKoAiMITpFpsiIBxNai1TFp0phnIhLoNW4zK/qmBRwm1
-	 uBEAM9QAaBVfw==
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=opSLsvpp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415359; x=1828951359;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=BJhMxwVj/JYWulXaG9IAHpNkXsr4psZxfeXsPj6DBYE=;
+  b=opSLsvppd0KyE95aw6uB4hqaikJElU3MkfqiCeejnDBxOzZrgVAevs2a
+   ykCCESWbAwebtvQoF/HziXVa/J3ziFrIg11Vg72IBqCmg+oM4rTMSRmyQ
+   F1kM7KdH1NX4BAiT4MIE6FeYjlsvYVzhhJB/4I9Jpko1kwxvECKhp2OBY
+   uH2sVQEnLcDaic8UKFhYsuqyM3t32Qw1/Y7K6dwCugzPBGJ95hWhc0NiF
+   e+S+os3dQK35DyfzjxNqPFGttvQGMckKr3R21F/9xvnTK/Gz6At0aCnkU
+   IU1DSlliGpu1RNcwV+56YGqJ5KpV+5s1MGKCjQpNgYvUnkqrngavKx6mJ
+   Q==;
+X-CSE-ConnectionGUID: TzvHDrDmSA6WAB710I+NnA==
+X-CSE-MsgGUID: aLm9VJcnSOyUGUK5CY4MVQ==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="37193022"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:02:39 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:28425]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id 203dc1c3-09e9-4a66-846f-b33412461373; Wed, 16 Dec 2026 10:02:39 +0000 (UTC)
+X-Farcaster-Flow-ID: 203dc1c3-09e9-4a66-846f-b33412461373
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:02:38 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:02:35 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 12/40] nitro_enclaves: Name the device's error codes in the UAPI header
+Date: Wed, 16 Dec 2026 09:54:48 +0000
+Message-ID: <758bdd141d134bf1554981997d6fbd4ee70d25e2.1797067767.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,81 +94,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 6/6] drm/nouveau/tegra: Keep the fuse clock enabled
- while the GPU is powered
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Lyude Paul <lyude@redhat.com>, 
- Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
- Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
-References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
- <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
-Date: Wed, 16 Dec 2026 11:02:14 +0100
-Message-Id: <179741533463.27955.10520770394334168404.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 2026-12-16 12:11 +0900, Mikko Perttunen wrote:
-> From: Sasha Levin <sashal@kernel.org>
-> 
-> Since the GPU on the Jetson TX1 was enabled in commit d1b725476104
-> ("arm64: tegra: p2180: Explicitly enable GPU"), nouveau often fails to
-> bring up the GM20B. Either BOOT_0 reads back garbage ("unknown chipset
-> (5ffefa47)"), or PRI reads of the GPC PLL time out ("MMIO read of
-> 00000000 FAULT at 137000 [ TIMEOUT ]"), or the first register reads in
-> nvkm_device_ctor() stall until an asynchronous SError. How often depends
-> on the board; one board fails on every boot.
-> 
-> nouveau powers the GPU up with the fuse clock gated: since commit
-> 24a15252ff04 ("soc/tegra: fuse: Add runtime PM support"), the Tegra fuse
-> driver only enables that clock around its own fuse reads. NVIDIA's
-> downstream nvgpu driver enables the fuse clock along with the other GPU
-> clocks whenever the GPU is powered. Do the same: take an optional "fuse"
-> clock and keep it enabled from before the GPU rail is turned on until
-> after it is turned off. The clock is optional so that device trees that
-> lack it keep working as before.
-> 
-> Tested on eight Jetson TX1 devkits, on mainline and on v6.18. Without
-> this patch, the GPU failed to come up in 27 of 109 boots; with it, in 11
-> of 291, none of them with a garbage BOOT_0. On the board that failed on
-> every boot, 38 of 40 boots now succeed. The remaining failures are
-> mostly a register read that stalls until an SError; wherever the console
-> shows when, nouveau had already finished probing. Such stalls also occur
-> without this patch and are a separate problem. The Jetson Nano, which
-> shares the Tegra210 GPU node, still works (24 of 24 boots).
-> 
-> Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+The nitro_enclaves device refuses a command with an errno or with an
+NE_ERR_ code, which ne_do_request() passes on to user space as it is.
+The codes of its own that the device returns start at 276, after the
+driver's, and we want the device to be able to add more of them later.
 
-IMO, your SoB implies that. We do not review our own commits usually.
+Name the device's codes in the header, so that a caller can tell for
+example a refused flag from an invalid slot, and document three ranges:
+the driver's original codes from 256, the device's codes from 276 to
+511, and codes only the driver returns from 1024. That way new codes on
+either side never collide. 511 stays below the kernel-internal error
+codes, and 1024 well below MAX_ERRNO, so user space reads every code as
+an error.
 
-> Tested-by: Mikko Perttunen <mperttunen@nvidia.com> # GV11B
-> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-> ---
->  drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h  |  1 +
->  drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c | 22 ++++++++++++++++------
->  2 files changed, 17 insertions(+), 6 deletions(-)
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ include/uapi/linux/nitro_enclaves.h | 142 ++++++++++++++++++++++++++++
+ 1 file changed, 142 insertions(+)
 
-Except that:
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 53425c7cf4a26..cbec4525bdb01 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -566,6 +566,148 @@ struct ne_add_memory_region_args {
+  */
+ #define NE_ERR_INVALID_ENCLAVE_CID		(275)
+ 
++/**
++ * DOC: NE error code ranges
++ *
++ * The NE_ERR_ codes come from three ranges:
++ *
++ * * 256 to 275 - The driver's original codes. The NE PCI device also
++ *   returns NE_ERR_MEM_MAX_REGIONS, with the same meaning.
++ * * 276 to 511 - Codes the NE PCI device returns. The driver passes them on
++ *   to the caller unchanged, and the device adds new codes upward from the
++ *   last one defined here. The range ends below the kernel-internal error
++ *   codes, which start at 512.
++ * * 1024 and above - Codes only the driver returns, added upward from 1024.
++ */
++
++/**
++ * NE_ERR_INVALID_FLAGS - The command's reserved flags field was not zero.
++ */
++#define NE_ERR_INVALID_FLAGS			(276)
++/**
++ * NE_ERR_INVALID_ALIGNMENT - An address or a size the command carries is
++ *			      misaligned or too small.
++ */
++#define NE_ERR_INVALID_ALIGNMENT		(277)
++/**
++ * NE_ERR_INVALID_SIZE - A size or count the command carries is zero, too large
++ *			 or too short.
++ */
++#define NE_ERR_INVALID_SIZE			(278)
++/**
++ * NE_ERR_INVALID_SLOT - The slot the command names does not exist.
++ */
++#define NE_ERR_INVALID_SLOT			(279)
++/**
++ * NE_ERR_INVALID_DEVICE - The command names a device, an address or a memory
++ *			   range the device does not accept.
++ */
++#define NE_ERR_INVALID_DEVICE			(280)
++/**
++ * NE_ERR_TOO_MANY_DEVICES - The enclave already has as many devices as it may.
++ */
++#define NE_ERR_TOO_MANY_DEVICES			(281)
++/**
++ * NE_ERR_TOO_MANY_VQS - The device already has as many queues as it may.
++ */
++#define NE_ERR_TOO_MANY_VQS			(282)
++/**
++ * NE_ERR_NO_RESOURCES - The device could not put together something of its own
++ *			 that the command needs.
++ */
++#define NE_ERR_NO_RESOURCES			(283)
++/**
++ * NE_ERR_ALREADY_EXISTS - The slot already has what the command gives it.
++ */
++#define NE_ERR_ALREADY_EXISTS			(284)
++/**
++ * NE_ERR_MISSING_INFO_PAGE - The slot has no info page, or the one it has is too
++ *			      small for what the command writes there.
++ */
++#define NE_ERR_MISSING_INFO_PAGE		(285)
++/**
++ * NE_ERR_INVALID_FLAG - A flag bit the device does not know, or does not allow
++ *			 here, was set.
++ */
++#define NE_ERR_INVALID_FLAG			(286)
++/**
++ * NE_ERR_RESERVED_FLAG - A reserved flag bit was set.
++ */
++#define NE_ERR_RESERVED_FLAG			(287)
++/**
++ * NE_ERR_MISSING_PCIE - A flag that depends on the PCIe flag was set without it.
++ */
++#define NE_ERR_MISSING_PCIE			(288)
++/**
++ * NE_ERR_INCOMPATIBLE_FLAGS - The flags asked for cannot be had together.
++ */
++#define NE_ERR_INCOMPATIBLE_FLAGS		(289)
++/**
++ * NE_ERR_EIF_FLAG_MISMATCH - The image's matched flags are not the ones the
++ *			      enclave was started with.
++ */
++#define NE_ERR_EIF_FLAG_MISMATCH		(290)
++/**
++ * NE_ERR_DEVICE_DISALLOWED - The device type asked for is not allowed.
++ */
++#define NE_ERR_DEVICE_DISALLOWED		(291)
++/**
++ * NE_ERR_HOTPLUG_DISABLED - The enclave does not take devices once it is
++ *			     running.
++ */
++#define NE_ERR_HOTPLUG_DISABLED			(292)
++/**
++ * NE_ERR_BAD_EIF - The enclave image is missing, or did not pass validation when
++ *		    the enclave was started.
++ */
++#define NE_ERR_BAD_EIF				(293)
++/**
++ * NE_ERR_MISSING_PCIE_VIRTIO - A flag that depends on the virtio-PCIe flag was
++ *				set without it.
++ */
++#define NE_ERR_MISSING_PCIE_VIRTIO		(294)
++/**
++ * NE_ERR_BAD_PAYLOAD_VERSION - The request's payload version is one the device
++ *				does not take.
++ */
++#define NE_ERR_BAD_PAYLOAD_VERSION		(295)
++/**
++ * NE_ERR_INFO_VECTORS_EXHAUSTED - No notification vector is left.
++ */
++#define NE_ERR_INFO_VECTORS_EXHAUSTED		(296)
++/**
++ * NE_ERR_TOO_MANY_ENCLAVES - The instance already has as many enclaves as its
++ *			      quota allows. A terminal answer: neither
++ *			      resending the command nor donating more memory
++ *			      changes it.
++ */
++#define NE_ERR_TOO_MANY_ENCLAVES		(297)
++/**
++ * NE_ERR_NO_MEM_SLOTS_ON_NODE - The memory budget of one NUMA node is used up,
++ *				 which -ENOSPC does not distinguish from the
++ *				 budget as a whole.
++ */
++#define NE_ERR_NO_MEM_SLOTS_ON_NODE		(298)
++/**
++ * NE_ERR_NUMA_SPAN - The enclave's CPUs and memory span more than one host NUMA
++ *		      node, and the enclave was not set up to span nodes.
++ */
++#define NE_ERR_NUMA_SPAN			(299)
++/**
++ * NE_ERR_NUMA_ALIGNMENT - The memory of a guest NUMA node other than the last
++ *			   is not a multiple of the guest's memory section size.
++ */
++#define NE_ERR_NUMA_ALIGNMENT			(300)
++/**
++ * NE_ERR_LOW_RAM_TOO_SMALL - The lowest contiguous run of enclave memory is too
++ *			      small for the boot layout the enclave needs.
++ */
++#define NE_ERR_LOW_RAM_TOO_SMALL		(301)
++/**
++ * NE_ERR_ZERO_REGION - The enclave's memory layout has a region of size zero.
++ */
++#define NE_ERR_ZERO_REGION			(302)
++
+ /**
+  * DOC: Image load info flags
+  */
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.47.1
+
