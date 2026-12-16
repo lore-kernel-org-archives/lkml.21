@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393131;
-	b=QHow9App4mwvnyiAuvjtZrGFjGUj6uZfyCGlA3QFjiu9AEXXzM9FUshKePLp93dp1i9e
-	 KrcXjPTfyuynoOoh3aWu8U/SxIfyfe9nK9HbX0SfUfc8ZSKXGmKlScztOyPTibs7XRplM
-	 gsld5yxRbI4ui0s4Uaam31yBYfOV/0iZpcAyH87BBnS/Nz3+IpQwATNjpKC7YNlnsU6kC
-	 pFMBqoRcOrULdgMdhquJOB6PcXK8urPvxrmaPOJcdE9s0cIxSflokMcjJTi0EdeQxJuXQ
-	 FSqjlZ9z51cwhsZiFVbnudh9KWbTNfMS1bQU+SZIspJ54qMnQihoHAhp8aNPmaAlqRw==
+	t=1797393134;
+	b=x3uCrihZ31YTwAT6G2wK3fBMhr9q3hQrJRKbS5LDDI96G3FZlaSiT60+pUFLp+bMZPTu
+	 nBoqHbF07Ae+x1UWWCiUxqI84Qklp9Nqj3vE2zbuj5MGV1lqQdgrIMQeP+TvN5I5F4NR3
+	 giDrMxoqiSC9J2laCYB0tGeDjdq226uG9EbsPRqNwva8n0DF5qwBwnMkmiozEoK0jkJ2P
+	 hqloGtAkNGO4jLg8nYkjc7Qt0QFEIWcGCWl4KMc6MkWmEgbpAFoxsMh+wbfsN6zMkSEpp
+	 1ZS58O6QENh4G23gZ6XMvxUIJrpY1Mqcs5fdrM9qkl4eFOnKOa3qrwLj3B337oEteDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=trmzF8gCovFW0OAn0J5HsnmIUpkRm/+xo6ehpLwYVVw=;
-	b=lRS96fCBA5HcaKJCZIjhsGuQO5srvug86l80TphlSNPkb1O0X/We6ELNBDVpJSu3fKBj
-	 yKM6J5lFDHzwOHP60JNAEE8KQADCZ9/ubUv+vTI3JrXWNvaAUF3oaAh5IGVs/iYPH2ezM
-	 pG4xfeWn+iE6tlFqfNoATQiVXz7tjWCmSjjCA0YSJqVz/FU1BLBPQb/j+PE+D1Eo0M23Q
-	 ixHiGqQBZea1pfPBuqgPUh8PuTlAluFosVmSv+EsPTBltIkQExmO3bFjXhaTD38uXWCtR
-	 RBL8MQ5LVNOEwW73IyapYzOOE2pdntyNNrOY8jQMw0T8vwe/rgQ/KF8NyO/x5oURzBA==
+	bh=oAbZiBbs1qgJ1T58hR4tlnrfI4fTteYD+7GyJvzE+0k=;
+	b=Cz8q6Z2KUXujCOfXCF+W+WImvXo6+hMqmcWjLB3GXgqPqE+FAfybiBBqN0LSbiq5+Vyn
+	 6IDu5Z3HrfJE8FID0q0bqW5jH70Y33xVkK1EpBHo9lCz4FF6Klot4JKg0x90+hJ6V1z3i
+	 bqIZNrfNm1+vcjcfCuJpWLiqHkBcQErxMymyCI3y8Vc9FtDUB2DXD+QOQkE+zzuOq6yS5
+	 j4o2hbPPAhXgItHrMYad5SbGNhMftSgScMcZNoncgO4/hf0+n4GodFlwMs89GQM3RIkN0
+	 HidzFWkApl6WIzgAOSIH3ughrHZOVe2P0RDSjjJ38OXy4wEST6wumJwi2yus+zX+W0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9qipeF+;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=loZpvZIn;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA37606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FA37606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92889606A32C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:52:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92889606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9qipeF+
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso998682a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:52:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=loZpvZIn
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso698276a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:52:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797393130; x=1797997930; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797393133; x=1797997933; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=trmzF8gCovFW0OAn0J5HsnmIUpkRm/+xo6ehpLwYVVw=;
-        b=u9qipeF+tULJtr1yE5sXCzm1hwJJVJerQ27OV3fOECECYrPbjVbdBYtXZdZPqTw8Do
-         emrSC7rC87jJzk642tL4K83Z9KWBYW4GcUtigoNTxRNM8rogkQZ0USqD4dDkgjhNp9Ue
-         lflYkV55D3slV7qe1CymHJ7t3peXcPa3mCAxcb53XQn2Zx27JElRmCYgr2rQ0S9rqgrB
-         CiPTL3NNy/OqeUsWrpg9CMm8Hg8updfNtJtt4dgLJ6BYqHh/xfXHimp3OWHRcaFopMEz
-         2PCf8hWrpoAhGexhj7gSULqpO+ackNUOJgknhFM/up7KK99tDf1cq0C8h+DrqShMqDjC
-         Wx4w==
+        bh=oAbZiBbs1qgJ1T58hR4tlnrfI4fTteYD+7GyJvzE+0k=;
+        b=loZpvZInB0shH6io3FMyQDYOAMxCCHek3u/PfldfeYy08YWXZUkiup5LakxbtGicld
+         Lh7/pls+e8WetB/Xkh5jZkICwRNPkb0NKyhidZEvgOTZ4tjCOGbKrppY2eg9OhkALM8b
+         uku9/kporPJbKzbxbmQJmDMWSus2W9GagZ3IN320UD7UZO9RIhAlpi5LeCUh6lH86x4o
+         H+aBukztjZ1xwTz2G8P1YxZs4LT0BgLu19V9YaIDPQ0n43qjkODqq2+pdsesDGHjopnw
+         qS0gFWfhPps57RCwFIyTz0zMPJgATxvIO99Tf/ycCFe3VUMC2jpZvuA+cP+GjiCj65ym
+         g2IQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393130; x=1797997930;
+        d=1e100.net; s=20260707; t=1797393133; x=1797997933;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=trmzF8gCovFW0OAn0J5HsnmIUpkRm/+xo6ehpLwYVVw=;
-        b=owxe3HgT47NtX+HS2L4/FhF6AOoGWB1V8KuTPVuVSIT5gg35k9u4HgTVKo1o9DJuQk
-         YpiCRDLLScY8L9Lo385rWXH9CSbEdRlsaeQvZsvCwuKgVUQD6I4cRIdV5rveNragY/PK
-         tH0fVE9xezOOurM59aRHwtK6AqlEqkT+8hzWH5svOke61G5JVO54w631XkbGraQSlmiB
-         F9uZa5MQ9m5/2+jTseM9ITtFlDaC8tAqGo+40SJVGgDZbkEx1mrXRwexdjP16fm/Byt7
-         PbmuJQjCaCOLYjO7ii1lDB60D53udlKwWZZsTWE+5jaJ8gnXTBI2NwDuzn/qAlvpAZwh
-         EnHA==
-X-Forwarded-Encrypted: i=1; AL+hErF7Dl976YdXhCjTe3BOL7Ac/hv5m6BgvGvjg+PvSnc02FNhW0TIIzmHECqVoiSjYQ1Py1+AWDuOiANAN8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPRTFQKXt0R6VVyRLFiTe871sZB/kH485vXpj6Z2+2QbkgHv3h
-	3Rh2l6WoqFGSHyAvDjF9GSG3ly33kDWdLzXZnbZCn8YtA/m2CuypVRC+
-X-Gm-Gg: AZFdTZcHaK4+vABXU7ZcBYcNRaMzSnxcb8GQkoucnk7ciOEC6b0b0TLbVuK3xUwougS
-	apNojFAfC/hYzUs+goXnvLIRqcyX/b1teoB6GHUNPrgNMFSOwnthtpERCM3WWPT8izT/zgZOASS
-	nTw5iZ+NcA2OkczXIPsZhnoMrKmBEv6UjCxQHwc0167o0QKxVJyW/ZzVepNpGvXaJLEMmO3UIMe
-	u8owinI3ly9JDmTSaw1TBtxsaONAqniFi1o6wt9cyqyvRrH8TKgGyWIIqi/I4HY06KQQgKdWz7B
-	O7bzcIU5YX6k/Jkv5VyuVbcD4GMHe8xFhrTqcAPOHt1m7DWoI6qtpqTaovw9FOEeGTcmbFrHFGq
-	d7hVwreVJijlQ6SmaZl3cIfPBzyOFzAlE9nGGn9iKLxw3icDwWyNuBjUwT5YunsloyNyEx9PwyM
-	yTSs7y3EbdFOESd/oOUycowQJoqo4OyolTVEkMVUW/GQc7qKzqrNUFUw0DppI8hJLcUvyuACMlz
-	USCzNu0don0MbHD2NJtzABVG+wMY5+Qi/fxGjhpELo4wPsYXUQO1hxmbvmc8kgPKuSHcmNTGSd0
-	ijGQQ75wGU1M4EmWOhSyws/HE9gr5aSamWAmP7t1w+d+/i584y+zTiQ=
-X-Received: by 2002:a17:90a:e7c1:b0:3b7:e593:a377 with SMTP id 98e67ed59e1d1-3b94c9477d3mr662567a91.28.1797393130371;
-        Tue, 15 Dec 2026 19:52:10 -0800 (PST)
+        bh=oAbZiBbs1qgJ1T58hR4tlnrfI4fTteYD+7GyJvzE+0k=;
+        b=LV7Jc5no6MkjOBX18tzhleU/IqiqND+PJDlA7/SMUhvns2GKN3oEwVaLohhgsoFEcJ
+         YIJ9jJhR+xADd31RWCMEnhBZ7ef1HuOfN05Vh9Ky5Zxdo3t7t3g29/2nVQdl0WcRi9Vg
+         y1/WTkTh6A8VJhGr5Q9bb95qoijWmd6IXtNVw13O64O2Ter8IGEoprKp+o5MDyHksJYv
+         EC6sHLdbTAXTbnstZrXM46gRFkcLR+6wVXm28rZNabreXLNV0qcbIbUBgKuySbgapfPw
+         86lcxGYH3JxfyINh027pe1XfgZzCjRHv26FmXWvxnfcsoqSUsmjq5l8M+yxV6sVnCbxj
+         +z0A==
+X-Forwarded-Encrypted: i=1; AL+hErF2Vu8qDExMvU0lqGu15Ff2wLHTb1xFTZ97GrY2ObeckI2PBAo+/sMjPngNYmHW3e7ewSdf6NgZsIWaMBY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFitG9zhphn2X2MlwhBFjjxfp8V6n+IX8PaYejHpFHRfajVnFU6
+	SghYerqSN2OTaqqFUNyAmmHLCRflvgzNPRgF/QVQB5mdaO/j8tc7MobV
+X-Gm-Gg: AZFdTZfajWt4hlOMRy3atbhB15fDWVCdsrfPO+B2U/08uiFjUP/ly+ECiIGVUw6cFnc
+	gCQoIlWduX8v7s/sQinF5DnNeoCsxU8aRBEoQdF2GEl9eOh7D9wliNTNFQib6jayiEpF5tyQ3y+
+	3j5pTFdhywous1pp0zOSKOolCDciuZPypOhkwFsBoE8VTeKzHiU+FhFPgwSH207yLDY6EwGxQdR
+	h2qX0s3zF6z3gE+OUCrB2OA3gJJ/uty1qpWOSj98npOZj81I+bhrpN9DkQZb+d9hN4P0Q7+1J5P
+	dtDH7WeUI7K2RvyFpYdLPM7d2g66JKvuvL3TWJRGhtbsZ/MOKRu5uCpcYHLwtSsScMcS2eynmd6
+	7iwB/vCtJQSZpuPOvwOjOZKoqtSsbrcbmN9+Ck/QGYnCRiaToX+qABvcraO5DxMYK34ZY9cFJnT
+	jtDNXhigB8APPdCPnRdnbUsjPuNNeWKjNnWlPiYiCGv2oTdCI3KfwvAXi1nNsgKnUyjCvlXim9I
+	eTWXMT4B4XICu/e1xDY9R/LVB48pQAlBmrxI9W8sAlP6cqIL0dXABIXVlZqyhUVlaXIg1dKD2Wv
+	bUfmqKtOaDDGk5oFBT5cQRaRKhfnq9idkDOjmBSIHzhLosGiB8mRyoo=
+X-Received: by 2002:a17:90b:4a05:b0:3ae:9944:3bf0 with SMTP id 98e67ed59e1d1-3b94c9abb2fmr735276a91.34.1797393132957;
+        Tue, 15 Dec 2026 19:52:12 -0800 (PST)
 Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94add6d0asm842352a91.2.2026.12.15.19.52.07
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94add6d0asm842352a91.2.2026.12.15.19.52.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:52:10 -0800 (PST)
+        Tue, 15 Dec 2026 19:52:12 -0800 (PST)
 From: "ping.li" <leeonion.muyu@gmail.com>
 To: james.morse@arm.com,
 	ben.horgan@arm.com
@@ -85,9 +85,9 @@ Cc: reinette.chatre@intel.com,
 	fenghuay@nvidia.com,
 	linux-kernel@vger.kernel.org,
 	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH 1/2] arm_mpam: register native MB_L3_MAX control for the MB resource
-Date: Wed, 16 Dec 2026 11:52:00 +0800
-Message-Id: <20261216035201.2924164-2-leeonion.muyu@gmail.com>
+Subject: [PATCH 2/2] arm_mpam: apply staged configs of backing controls too
+Date: Wed, 16 Dec 2026 11:52:01 +0800
+Message-Id: <20261216035201.2924164-3-leeonion.muyu@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216035201.2924164-1-leeonion.muyu@gmail.com>
 References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
@@ -105,159 +105,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Ping Li <leeonion.muyu@gmail.com>
 
-The generic control framework only offers 'native' control mode when a
-legacy control has backing controls in its emulated_by list. The MPAM
-driver registers only the default percent control, so this list stays
-empty and MPAM systems boot with control_mode [legacy] and no native
-option.
+resctrl_arch_update_domains() iterates for_each_resource_ctrl(), which
+walks r->controls only - backing (emulated-by) controls are not in that
+list, so a native-mode schemata write was accepted by the fs (staged)
+but never applied: update_one() never ran for the native control and
+the readback kept returning the reset value. Seen on real hardware as
+a native schemata write silently not taking effect.
 
-Register the missing backing control of the legacy percent 'MB'
-control: MBW_MAX itself. MPAMCFG_MBW_MAX is a fraction of the
-theoretical peak bandwidth (fract16), so the control is declared
-proportional with resolution 65536 - a native schemata value is the
-raw MBW_MAX threshold the hardware takes, with no percent conversion
-and no platform calibration needed to use it.
-
-- mpam_resctrl_control_init(): register the MAX control in the legacy
-  MB control's emulated_by, so it is only exposed in native mode.
-- resctrl_arch_update_one()/resctrl_arch_get_config(): dispatch by
-  control name; the native control stores and returns the raw value.
-- add/remove_cpu_ctrl_domain(): create and offline domains for backing
-  controls. They are not in r->controls, so for_each_resource_ctrl()
-  skips them; the domains share the component with the backed control.
-
-PoC-quality: values of the legacy and native control share one
-mpam_config (one hardware register, two views).
+Also iterate the emulated_by list when applying staged configs; staging
+(have_new_ctrl) decides what actually gets applied. Same pattern as the
+add/remove_cpu_ctrl_domain() handling of backing-control domains.
 
 Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
 ---
- drivers/resctrl/mpam_resctrl.c | 71 +++++++++++++++++++++++++++++++++-
- 1 file changed, 69 insertions(+), 2 deletions(-)
+ drivers/resctrl/mpam_resctrl.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 6da8eed215c7..7717e597b975 100644
+index 7717e597b975..59d0a1ee7ceb 100644
 --- a/drivers/resctrl/mpam_resctrl.c
 +++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1290,6 +1290,37 @@ static int mpam_resctrl_control_init(struct mpam_resctrl_res *res)
- 		r->name = "MB";
- 		r->alloc_scope = RESCTRL_L3_CACHE;
- 		r->alloc_capable = true;
-+
-+		/*
-+		 * Backing control of the percent 'MB' control: only
-+		 * exposed in 'native' mode, hence emulated_by not r->controls.
-+		 */
-+		if (mpam_has_feature(mpam_feat_mbw_max, cprops)) {
-+			struct mpam_resctrl_ctrl *nmax;
-+
-+			nmax = kzalloc_obj(*nmax);
-+			if (!nmax)
-+				return -ENOMEM;
-+
-+			nmax->r_ctrl.type = RESCTRL_CTRL_SCALAR;
-+			nmax->r_ctrl.name = RESCTRL_CTRL_NAME_MAX;
-+			nmax->r_ctrl.scope = RESCTRL_L3_CACHE;
-+			INIT_LIST_HEAD_RCU(&nmax->r_ctrl.domains);
-+			INIT_LIST_HEAD(&nmax->r_ctrl.emulated_by);
-+
-+			__set_bit(RESCTRL_SCALAR_FLAG_LINEAR,
-+				  nmax->r_ctrl.scalar.flags);
-+			nmax->r_ctrl.scalar.min = 0;
-+			nmax->r_ctrl.scalar.max = MPAMCFG_MBW_MAX_MAX;
-+			nmax->r_ctrl.scalar.gran = 1;
-+			nmax->r_ctrl.scalar.resolution = MPAMCFG_MBW_MAX_MAX + 1;
-+			nmax->r_ctrl.scalar.scale = 1;
-+			nmax->r_ctrl.scalar.unit = RESCTRL_CTRL_UNIT_ALL;
-+			nmax->r_ctrl.scalar.reset_val = MPAMCFG_MBW_MAX_MAX;
-+
-+			list_add_tail(&nmax->r_ctrl.entry,
-+				      &mpam_ctrl->r_ctrl.emulated_by);
-+		}
- 		break;
- 	default:
- 		return -EINVAL;
-@@ -1474,6 +1505,8 @@ u32 resctrl_arch_get_config(struct rdt_resource *r, struct resctrl_ctrl *ctrl,
- 	case mpam_feat_cpor_part:
- 		return cfg->cpbm;
- 	case mpam_feat_mbw_max:
-+		if (ctrl->name == RESCTRL_CTRL_NAME_MAX)
-+			return cfg->mbw_max;
- 		return mbw_max_to_percent(cfg->mbw_max, cprops);
- 	default:
- 		return resctrl_get_default_ctrlval(ctrl);
-@@ -1528,7 +1561,10 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct resctrl_ctrl *ctrl,
- 		break;
- 	case RDT_RESOURCE_MBA:
- 		if (mpam_has_feature(mpam_feat_mbw_max, cprops)) {
--			cfg.mbw_max = percent_to_mbw_max(cfg_val, cprops);
-+			if (ctrl->name == RESCTRL_CTRL_NAME_MAX)
-+				cfg.mbw_max = cfg_val;
-+			else
-+				cfg.mbw_max = percent_to_mbw_max(cfg_val, cprops);
- 			mpam_set_feature(mpam_feat_mbw_max, &cfg);
- 			break;
- 		}
-@@ -1823,6 +1859,8 @@ static void mpam_resctrl_add_cpu_ctrl_domain(unsigned int cpu,
- 		return;
- 
+@@ -1631,9 +1631,18 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
+ 	 * controls? How to communicate to user space?
+ 	 */
  	for_each_resource_ctrl(ctrl, r) {
 +		struct resctrl_ctrl *em_ctrl;
 +
- 		dom = mpam_resctrl_get_ctrl_domain_from_cpu(cpu, ctrl);
- 		if (dom) {
- 			mpam_resctrl_online_domain_hdr(cpu, &dom->resctrl_ctrl_dom.hdr);
-@@ -1834,6 +1872,22 @@ static void mpam_resctrl_add_cpu_ctrl_domain(unsigned int cpu,
- 			if (mpam_resctrl_setup_ctrl_domain(cpu, r, ctrl, comp, dom))
- 				kfree(dom);
- 		}
+ 		err = _resctrl_arch_update_domains(r, ctrl, closid);
+ 		if (err)
+ 			return err;
 +
-+		/* backing controls share the component they back */
++		/* backing controls are not in r->controls; staging gates what is applied */
 +		list_for_each_entry(em_ctrl, &ctrl->emulated_by, entry) {
-+			dom = mpam_resctrl_get_ctrl_domain_from_cpu(cpu, em_ctrl);
-+			if (dom) {
-+				mpam_resctrl_online_domain_hdr(cpu, &dom->resctrl_ctrl_dom.hdr);
-+				continue;
-+			}
-+
-+			dom = kzalloc_node(sizeof(*dom), GFP_KERNEL, cpu_to_node(cpu));
-+			if (!dom)
-+				continue;
-+
-+			if (mpam_resctrl_setup_ctrl_domain(cpu, r, em_ctrl, comp, dom))
-+				kfree(dom);
++			err = _resctrl_arch_update_domains(r, em_ctrl, closid);
++			if (err)
++				return err;
 +		}
  	}
- }
  
-@@ -1869,7 +1923,8 @@ static void mpam_resctrl_remove_cpu_ctrl_domain(unsigned int cpu,
- 	lockdep_assert_held(&domain_list_lock);
- 
- 	for_each_resource_ctrl(ctrl, r) {
--		/* The domain may be missing if its setup failed. */
-+		struct resctrl_ctrl *em_ctrl;
-+
- 		dom = mpam_resctrl_get_ctrl_domain_from_cpu(cpu, ctrl);
- 		if (dom) {
- 			if (mpam_resctrl_offline_domain_hdr(cpu, &dom->resctrl_ctrl_dom.hdr)) {
-@@ -1877,6 +1932,18 @@ static void mpam_resctrl_remove_cpu_ctrl_domain(unsigned int cpu,
- 				kfree(dom);
- 			}
- 		}
-+
-+		/* backing controls have their own domains, see add_cpu_ctrl_domain() */
-+		list_for_each_entry(em_ctrl, &ctrl->emulated_by, entry) {
-+			dom = mpam_resctrl_get_ctrl_domain_from_cpu(cpu, em_ctrl);
-+			if (!dom)
-+				continue;
-+
-+			if (mpam_resctrl_offline_domain_hdr(cpu, &dom->resctrl_ctrl_dom.hdr)) {
-+				resctrl_offline_ctrl_domain(r, em_ctrl, &dom->resctrl_ctrl_dom);
-+				kfree(dom);
-+			}
-+		}
- 	}
- }
- 
+ 	return 0;
 -- 
 2.34.1
 
