@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396544;
-	b=LVNm1tRHNBiF2inXR0uHi20SV+O2Tau1qunYhHagVnqKDkLcLSTWanDKeKTnQVOKhpfB
-	 +/4l/h2ENqYPiGCGP65nmYhvwDReA6WTfQAZCOdhnrgNxhH8NbE0AkqtuX2Om1VkYS1V1
-	 g1HwbIi5s9v23EU+YoRCnAU/oTK8c3RLthBzROzhzOdWWdnUb854yLJMsDRzcjtKRYVsB
-	 BR5uR9MbQcbQsDj7cko2+F5kTmgJn4fFShVngjAS302682BDfq7pN8HtOsqHD4wc8ZuJf
-	 WBI+JJ21ymIa6QDSy/HDN2bHkcjexL5YhOiBfGjbmC/mxpuTxn/Qr1FGSkEh8Y/tJJg==
+	t=1797396586;
+	b=pDXWeW/Ewg0bcVAMPotbvyuuW+FvfHrYsadn52Xz06ZKELMsPhs9fLpQWybOLam1w5AG
+	 s7wCPmfXNfLeaLmRRMLztPZ+C0KPhFSJ26B6lRF0ABQj8Aj2FqFgOrGlUvC3PjJLGA/a7
+	 Yv8qcyeAbSzM++SR0jD8sKi0d8Oc6UNA1yeCyGElWLFr3nSKoYmlNy2fqI7QtK6gri1fp
+	 g+picPgkG1F3Bk+1uDkEZivQZmaGkRBSjSHnulBEg57lhnwT01taySRvt9mU2aODeYhIY
+	 4Tqp0rhupP7+rZP6lsZQeMsCoQrsq50uhMpvRUguamDtNeFr1ERo251Koh7GfPL+0MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396544;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=Y/7ocHTvasp/2dz+074EB2Ryi0ZA4vp/hTK3/FEN5jk=;
-	b=Ico20mt9zlBKewwS0+axXa3JCgoXhvlYeicYYuZ9QL+KF0wWfChKTRuD2e+MF5ittBLI
-	 eaFJJsJbheJKsVtjd16FQxLEuyY47q6B0bQWFjcvWoZh9BYeMtyo8+YrsXF8lSthC09fo
-	 G3m+T7czG9OFDWMU3GYwWdqzABQ7k9OfwBdcS7c24RdoW2jJ9scd7M5o1mRYO2LPwyU/F
-	 JEz70nOndf+8D/tGlQ/FXtPJ/n6f8bzQ/AZMnk45JJrRkenRKyHOuTA2TsZlj28o5MC5S
-	 ZkOoQcuXFPv4uyphacXCq5dC+8ogzYuBDDNL7LOZkTx+R6DMX3eE7J8/LPplyP9vmdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396586;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0LsLvsuLoBBRIYqkfnZ9P7dMN9Qu4VYytbakA0hOj4c=;
+	b=P/YbskSLY35fr0JJgxNxcm+UvWiwGK0mvZl6fzvG6xHfBvXCHstedXiiFxrlm4dobXfC
+	 OQ/7XZIQlTjmaWqyC3kJhztUGZ2mRVN+2Edq5rP7jgcOzQtVG3t20oPW3fNC0SwUPmRBQ
+	 Ct59x61CSCySCHGgWMl8YWXFqB4rf7bZQoJ42TSArV5NJNIjzEDcAXyfpjXY7vClRLTFm
+	 TFom+v17lfbMQeIXdt0QQ2Q5Kr6cmTCJsa12xUf7vvo8QcQlBqlakee/Z9I+24NvjwSqJ
+	 +94nZdFqwIfVqheaCdYw03UvnUP/Av83XDgB2IqlRzYTfYIi0um/MtfPXjWAas919oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ydw13e3q;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97022606A32E;
-	Wed, 16 Dec 2026 04:49:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97022606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ydw13e3q
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jq1f420K7z8vZY;
-	Wed, 16 Dec 2026 05:49:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797396540;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Y/7ocHTvasp/2dz+074EB2Ryi0ZA4vp/hTK3/FEN5jk=;
-	b=ydw13e3qaqvCOxlkw1eGO3ldDsuJs8vj0y9Tm3LUwV7iunjCKstVvVb4V+MiBXkOv5TVAt
-	u26URyIwtcWXCALsy2mSYisIsNomNLNZWR1XfaeVj/WNeKHG/dISqhjxHq/zbb1a0gTg/u
-	xYc+d0kwdowSWxsQPAVfCioRpC5r0kZgnO95mhxcZpxoNLHy2Q1pa0fhg9QUOCQOQaHM+T
-	3ajieBGeO704QeCTsrY7vqjq42sDWbJ/GD/j/fpKgR6gSNg/+hEu0wk98N1kl1zpqSzLRr
-	TO8y6pMdPVF7EdJfD7zjGuNC2K1oruXMZhqGUg8aM9BpJZ/zh2Yr7jzvyOXsIg==
-Message-ID: <19421525-4faa-4809-b488-680f57a16b16@mailbox.org>
-Date: Tue, 15 Dec 2026 17:02:29 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664E4606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 664E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797396577; x=1797655777;
+	bh=0LsLvsuLoBBRIYqkfnZ9P7dMN9Qu4VYytbakA0hOj4c=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=PFKfVIOY5Lcq2kvbcoLQKnmCxomOhFeW4OuLGor3hxdRe+SGcccFiDvbjc0GYS/Ex
+	 d0bBWPBYVcbluXVFxtTj1J3ThbzpsCjqQodkb6DEmoqen3p07yene7SLPDbe65raKk
+	 eFWnGd/FwzqvrPZVYAXCzwNSvuAQtYvq35MrcbmDr5ywPzfhl5APUqLav3n+iuMD2j
+	 ImHORseAYJKG13Ff59vvzSE8aBLRWoorgZ3v6/XHE0iUWqtyn5LwIEUeGmLHtQV3wk
+	 CDEV1Rsf1c0eUTglhmkTj6erllHR1NFs2aVG5X2jBlBXwjaztrhKswFEeUeEwT7I9H
+	 A/7yqwgdR4oCQ==
+Date: Wed, 16 Dec 2026 04:49:32 +0000
+To: John Hubbard <jhubbard@nvidia.com>
+From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
+Cc: Gary Guo <gary@garyguo.net>, Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of transmute::FromBytes
+Message-ID: <H0Of-0Sv6GAj8d6UmFSpRx3nRq5fjIXEM5DU1ItT7sjDX43-qfBmDi09JVkpOLwvjOGaGMx1NKsHqEfs5UceBPAQm9JhX4VEuQZn5minogg=@protonmail.com>
+In-Reply-To: <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
+References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com> <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com> <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net> <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
+Feedback-ID: 139501482:user:proton
+X-Pm-Message-ID: 583218a718365f2c17777750fc9587717ffdd29f
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,50 +61,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car
- Gen5 DWC3 xHCI USB controller
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-usb@vger.kernel.org
-References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
- <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
- <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
- <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
- <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
- <394c0e3b-a3d5-41ff-85b3-9cc42b10f23f@app.fastmail.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <394c0e3b-a3d5-41ff-85b3-9cc42b10f23f@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: 42bb01587f6e9287ec8
-X-MBO-RS-META: bp1mj7sznfmqtjy5jocmmuax5cuww5n9
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/15/26 9:25 AM, Geert Uytterhoeven wrote:
+Hi all,
 
-Hello Geert,
+Thank you both for your responses, I really appreciate it. I understand
+the concern around AI-generated code, especially since nobody here knows
+me. I never try to send anything that is purely AI-written, I always
+review, and I am honest about any usage. I'll be sure to introduce
+myself on Zulip and check before sending patches in the future.
 
->> It seems we might have a problem with the remap driver though. In case
->> of the remap driver, the module clock gating is handled in the power
->> domain, while in the aforementioned example case, the module clock
->> gating is handled in the clocks. The dwc3 driver requires the module
->> clock to be ungated early in probe, which it achieves by enabling the
->> clocks in its probe function ; but with clocks ungated via power domain,
->> I think the driver needs to be patched to force-enable the power domain
->> early on too ? Is there some mechanism to achieve this (we cannot enable
->> and use runtime PM since not all of the components used in runtime
->> resume are initialized yet) ?
+I did want to test this, however the only GPU I have access to at this
+very moment is an RTX 50 series card, which does not boot through
+FWSEC. I do have an Ampere card somewhere that I can hook up later for
+future use and to test this patch if that is still wanted.
+
+Thank you!
+Adam
+
+On Tuesday, December 15th, 2026 at 2:14 PM, John Hubbard <jhubbard@nvidia.c=
+om> wrote:
+
+> On 12/15/26 2:11 AM, Gary Guo wrote:
+> > On Tue Dec 15, 2026 at 2:48 AM GMT, John Hubbard wrote:
+> >> On 12/13/26 8:28 PM, Adam Elkerkouri via B4 Relay wrote:
+> >>> From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
+> >>>
+> >>> Replace the manual `unsafe impl`s of `transmute::{FromBytes, AsBytes}=
+`
+> >>> with `zerocopy` derives, and switch callers to `ref_from_prefix()` an=
+d
+> >>> `mut_from_prefix()`. This lets the compiler check the layout instead =
+of
+> >>> relying on `SAFETY` comments. No functional change intended.
+> >>>
+> >>> Converted using Claude. I have reviewed and compiled, I have not
+> >>> runtime-tested.
+> >>
+> >> This is a device driver. Runtime testing, even if only on one particul=
+ar
+> >> GPU, is a big part of the value of a patch to a this device driver. If
+> >> you are going to contribute to this project, I expect you to at least
+> >> least take the time to test whatever it is that you've posted.
+> >
+> > I wouldn't encourage doing that for many other changes, especially Nova=
+-targeted
+> > ones, but this one is part of RfL core cleanup (see the referenced GitH=
+ub issue)
+> > and for tree-wide changes it's often reasonable to only do human review=
+ + build
+> > testing. I often do that for tree-wide changes that affect Nova and Tyr=
+ and I
+> > have no way of testing Tyr at all.
+>=20
+> Yes, agreed. My response here is aimed at a patch that is purely AI-gener=
+ated,
+> by a new contributor who has never communicated with the community at all=
+,
+> and who hasn't done any testing either. There is a steady trickle of this
+> kind of "contribution" attempt, and I think a slightly higher bar might
+> help. Maybe.
+>=20
+> thanks,
+> --
+> John Hubbard
+>=20
+> >
+> > This change looks fair mechanical and it does look fine.
+> >
+> > Best,
+> > Gary
+> >
+> >>
+> >> If that's somehow too hard, then please consider looking at some other
+> >> project to send patches to.
+> >>
+> >> Also, some prior communication with the community can also ease the
+> >> way. It helps people figure out where a patch fits, in the spectrum
+> >> from "drive-by AI-generated noise", to "a human actually thought about
+> >> this and it is reasonable".
+> >>
+> >> thanks,
+> >
+>=20
+>=20
 > 
-> If a driver needs to work on a variety of platforms, and power
-> management is abstracted using Runtime PM on at least one of these
-> platforms, it must start the device using pm_runtime_resume_and_get()
-> before accessing any hardware components.  Manual clock control only
-> won't do.
-I sent [PATCH] usb: dwc3: dwc3-generic-plat: Assure PD enabled during 
-probe , which should address that for the generic glue.
