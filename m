@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797454814;
-	b=qHEjU8hIIkBu0rwUMZ2nwI1bPyQ6uCFIkuaCxEjO+k9pLmAJMyqY/SJqt25HCBNe5APe
-	 sfa8DIL/xApStp2uuTRQUA2pcs42nv9fhwBD43hDVO6HvqkCVjzp8Br/3XJAAq/J4EXRm
-	 akfT9RMzJkBdlH13PswQH7PbYaiAmQAuVmv5szTrD6vvdRJ+FViLq2IvETXQD/8bGTaNi
-	 4F31H/MnX86tpUUgtHs1apv9zgLlh+7jk9Nu8T/g+PDjoweh4rD8ksyfWEFaQszJ9tmuU
-	 WhCs5a6POEmVU3nKvK/JvnDeDt46bMoezfES5V71kz3hTc6PE+7uyHEUflVpFMSpd7A==
+	t=1797454815;
+	b=aVb1NnhWFrT9I9YAnu/U1C1L4z6u0V0CyfttXMvEsDhmlMEWHaZZErgtggkFjmCsjyVs
+	 Lk1BID/v6f0GuVcwp6ps567P/9AqJrT12+GPVCXe9JS26AdMfj1BlxM/+MWxni9UTAv33
+	 otsQe2rwz0d2A9o/giLYcK2+LyR7xJY5bgXoCNkY3upl6EltBQjUCgvlZUmTMq9MGtfps
+	 QAKTEcfJSbK/8VczSKtgO+y+iIf7+CLijdsNjIcyCrUaj/SaA/7+h9oyu1b4H03tk7ojc
+	 xsj3ab4yO88EOl8Q4WS27IWEZC9+gTKNialwuzVAO4vDK6rzlkxWJW4OYp+gIoBEOnA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454815;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=;
-	b=fvCLprMVAtN6D9MW250Hmur72x4aivQ07xGr/sTQZmhUTHuFWMz8j849c7OEVKmh/I7+
-	 Vm9cQruHM8Ru0o8QioyCQmTS/VgdJzlq59Ayd9hPrZBLZVvGnlCz/ZA9cOqEljB3mdewe
-	 DlPjuUk2XQKSFUyCu3L/2Hb1rcb6vzKAtUzIyzOCue4Y3QxETJyz/7qVY27NwHxXMXcAu
-	 bxJ9XVO3lrgHAyeMVovyCZ6aOcZbtueQZ+tZb/XVaZpWxGu32t8ubH5npuhtBQkefeGWp
-	 BeEhf0pXkPw+PKUJ8IjkCfisr/NIsFZXtD3W/kEz5OSCpw8K3yNPRKPJFaFGTOQb5rQ==
+	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=;
+	b=IHp9/gDqbiTjRP8bnrWUTPy8iEZCceZ5gHj/xKGHbRvoM6UH9dQ5Wwqv+iyQScL+q7ig
+	 ZCExYu0QGtKSaLnw1Qiz39I82QbX7uIMLuM6+/MPjD6P1pB5QVrjih2tA8a10uoBEGWaZ
+	 eP6aBZUz+O0OVFPOLRgQIyezm/Gnq2P59NA01T25mfoql3p3/S3Q3ZeZmhKeEu3g8R9iM
+	 Je1vVxvS+WG4CXevUOpjdiqJzMHKCoy5eYwh5F3VMeEEOyOg1rkOUUsK3irtq6twkLsZ9
+	 39fhD94t+FbMsSzRqYlTKYtv3yr4b03IyZtjEz7AWs4cm5yyVaFjs9TUUlceGN9Pf4w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/aPEgDj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKLWBsaK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8409606A680;
-	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EB1606A695;
+	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/aPEgDj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKLWBsaK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454814;
-	b=cgcV8U6K2WPJaPEOCHtuLJjvIv+u9XbTEKGUNljGlGXqqpPS9SYN9TkCjKB8LMCiEjpg
-	 rvU+Q66EBtRFEnggrSZ4ryv/YKqG9bELfE518b7xGiDbBJjQPbNlGm7eVSh+1AdB+aKsX
-	 s3Up7bksT7yDdcN5O7hPmWBU0afPt+IEw9G8ne/zn3PetRKDN3AZ4l1SyjdcxmfFp7Sc/
-	 JR3VFiu8olzhtSofvwrwZTqQP8Dhp2u6SSaadq0IjCrBS0DI75/vfNOm+HOFZ+spaq7Nr
-	 5jxALkjn882yw9HZL2zNAyr1fvoooE8ETg6pqVWvYPpN0OjsmpK6IyefWb1beQnowEQ==
+	t=1797454815;
+	b=R0ZGYoZbWLa7kNg0dFHmWSIBLk5hAlyi2M8XRkp2+TC+cYCLzmUGfwjm4s21HaSMxAAv
+	 iWeZGiFTscFDicBLZiUMjJ+RW86Vwl60lMWBogFW4REPDnspND4dB0ZDLD6URMqIWogiV
+	 otP1xivUUkRZgX5/tkMI1uyWAtawlEWr3plyk28o48sS5AYiW5wN4Ut7XtewOPPt8+wco
+	 tQjrUX8qgMePvdZK3+fu4g0EZ5bLTVk/knEYe+hX2o5dk+qZReKvADTDbTrPEg3aJVUQ9
+	 eMMDXLKXHDSouz034PqlyE51UlnzeLrpUrSP0h2c5c6JUBAJ88fpa4CoDlLXIFIHLGw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454814;
+	c=relaxed/relaxed; t=1797454815;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=;
-	b=CQMfse19heR4FTvWewq78tCLuXdHPNfbIvMQN09EEX7If/gou8alH9R1hgACp9NTXLjk
-	 kELWUCAS8FyEC27VYHKL5sBqpO+Wh6mKQLD9CR+C+dnYYBhiTQcdL2NguXPeedXG9rT6z
-	 xtfyDpPCwXNH+G5Z6stvg//86XM33PfPg8hc75YQ67HmJbWu59wbWi6106v4zDk/uHBfJ
-	 lltRA5Y4RW5qeuaGA8glbBHQnQZIBHjz/FvBkKPDVVNXCkcIOnStaAMUd029DSRnboGwT
-	 NazXIX3BbkL0Q4ZwxoB+UlPbVMpMhvQ1Jga5nlVJBu+jJFkyXzeKq07b6XqRZ0eKN/Q==
+	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=;
+	b=XufuiwtPuiL9AV7Dd+4ml4zg52zbQ4IBn1P8+vRnH5bar/N6BKNvHomi0zkAqYYA2PSC
+	 DnQQ1raEUa7wT4XpCj8e6M33R2Xi3e78rYjG8XKBc5QFM7kDpYCDsKbXANFiHhTGUfeeS
+	 a0P40e3h5sdo6fS5/SiyslydmiCORU1x59oJJi9dXAU6sNkWKhXTFR1QRw40+kiln7lL/
+	 Ehslquo4YbbPBL3OXAP/4hGIoCk0XieDUnGQDn1dY27mqWRt3/HbQgYwonKesGZxwMY7J
+	 BGxuAIDiYiC8Pgime6ascY/K/XGRS8dq9Is1XVLAfOtyk1hCA+44bc9sXU41KHSnsMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E598E1F0156D;
-	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A8DFA1F01572;
+	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454814;
-	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=;
+	s=k20260515; t=1797454815;
+	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=h/aPEgDjtzZpmzQ4PjNovQ0sYCeAeJxUsJECLAQU2S0FoTdDOF8ocV1inJPSfVwXs
-	 L7p40CBn+UrL3U5n1Z6trGdqWjchh1gVctB00hg7SjOFRQM+5t4HJ2OPQGfO8WEh8K
-	 KmQiDCem/6Zb+KQS28fYrYCxqoWsQPjZlnt/xScUK9lbbjyySdKdafwqzw++lzxMgB
-	 UM3ioMTBkqhSU4BPLc/3NZi08KJ8a7rpwx0jmDy7CKGL3W23YJ0MY1KAUrtMYGoTJy
-	 GN3XEmitGU33FcZlqi5VGE2G+GlKonu1QV2SDa0BPdsFm3He415B9erxV3Gv5bybll
-	 LISeNDpf+rICA==
+	b=PKLWBsaKJ+54OqWsKzs8GvK9Ly7EBmtl7OQcwqSZQn6hxoJuH742i6T7zSVaRH5SH
+	 pRRJTL+/19iUPXFRmIKt4BPrNkp2Ii8bVVJiCzti3hPBI9AmCbtK6Z05K21lQ9CU15
+	 TSbalA2hzyzJtVBmgxik7rNeuFSEQFlX9zqoRR1Hs4/zjeOn2QdLsCX+0hn/1H7cOX
+	 qPD529Bge8cvH2jrtZ3XybUzPygloxjSVUdZbG5z68WlX2iHzhebDz5eLWkCe8UF/0
+	 QY7TTwmD71LsiFPXRRmBmwoHc+OrnbCsTWEUn2x/YWNd9gMWlNsBQF+HgA7u8Iagox
+	 DSL1B20QwaDxA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 71D47548FF;
-	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3493A5490A;
+	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:13 +0530
-Subject: [PATCH v3 04/16] ALSA: memalloc: Look up the SRAM pool by the
- generic sram property
+Date: Thu, 17 Dec 2026 02:30:16 +0530
+Subject: [PATCH v3 07/16] ASoC: dt-bindings: nxp,tfa9865: Add TFA9873 and
+ TFA9874
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-4-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-7-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -102,11 +102,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=1109;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=2283;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=fvhlFec+l+mye8PyaOo3K8y4nJ3a+6rkokea/a3voiA=;
- b=wPBuw5dopxRl4DJt8WcAgAsm4MsjKpnjgzrRUqIE+WEyFGY4kJVY8UYEW0b4QW0+/jO7pDEOA
- 3qp7Axvjw/WAe/iecRooFtZTzrNdEG+0Yf3Ft/4ta8SaxDAK7S78KzL
+ bh=lT/IVhaewGMXQiIrUMINg7eZO/6v0/hnX666oPiuIzU=;
+ b=5mzlbuqubRqeIgmLRVkwuMVmWGTmwidpngXupuu+FVAO6GlUMlvgWkeCP+CHqFpIHXX/aq4Zf
+ k8UnZ4QsrwIAUKuAJztmi/LntCqKF5bRFiwGr1pCVMmd979HGjLyBhC
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -117,34 +117,74 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The SRAM buffer allocator gets its pool from an "iram" property. That
-was never documented as a generic property, while "sram" is the one
-in the dtschema SRAM consumer binding.
+The TFA9873 and TFA9874 are mono class-D speaker amplifiers of the same
+family as the TFA9865, with the same control interface and supplies.
 
-Look up "sram" first and keep "iram" as a fallback, so that new
-bindings can use the generic property and existing device trees still
-work.
+Unlike the TFA9865 ones, their board settings come from an NXP container
+file, which firmware-name can name.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/core/memalloc.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../devicetree/bindings/sound/nxp,tfa9865.yaml     | 29 ++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/sound/core/memalloc.c b/sound/core/memalloc.c
-index 8fec4a8fd219..8eeeba123494 100644
---- a/sound/core/memalloc.c
-+++ b/sound/core/memalloc.c
-@@ -430,7 +430,10 @@ static void *snd_dma_iram_alloc(struct snd_dma_buffer *dmab, size_t size)
- 	void *p;
+diff --git a/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml b/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
+index ff8fd35d9d10..6a7ccf7cb44d 100644
+--- a/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
++++ b/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
+@@ -4,22 +4,35 @@
+ $id: http://devicetree.org/schemas/sound/nxp,tfa9865.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
  
- 	if (dev->of_node) {
--		pool = of_gen_pool_get(dev->of_node, "iram", 0);
-+		/* "sram" is the generic property, "iram" the older one */
-+		pool = of_gen_pool_get(dev->of_node, "sram", 0);
-+		if (!pool)
-+			pool = of_gen_pool_get(dev->of_node, "iram", 0);
- 		/* Assign the pool into private_data field */
- 		dmab->private_data = pool;
+-title: NXP/Goodix TFA9865 Audio Amplifier
++title: NXP/Goodix TFA9865, TFA9873 and TFA9874 Audio Amplifiers
+ 
+ maintainers:
+   - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ 
+ description:
+-  The TFA9865 is a mono class-D speaker amplifier with an integrated boost
+-  converter and voltage/current sensing. It is controlled over I2C and
+-  receives audio over I2S/TDM.
++  The TFA9865, TFA9873 and TFA9874 are mono class-D speaker amplifiers with
++  an integrated boost converter and voltage/current sensing, and no on-chip
++  DSP. They are controlled over I2C and receive audio over I2S/TDM. The
++  board specific settings of the TFA9873 and TFA9874 come from an NXP
++  container file.
+ 
+ allOf:
+   - $ref: dai-common.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: nxp,tfa9865
++    then:
++      properties:
++        firmware-name: false
+ 
+ properties:
+   compatible:
+-    const: nxp,tfa9865
++    enum:
++      - nxp,tfa9865
++      - nxp,tfa9873
++      - nxp,tfa9874
+ 
+   reg:
+     maxItems: 1
+@@ -33,6 +46,12 @@ properties:
+   vddd-supply:
+     description: Digital supply (1.8 V)
+ 
++  firmware-name:
++    maxItems: 1
++    description:
++      Name of the NXP container file holding the board settings, if not
++      tfa98xx.cnt.
++
+   '#sound-dai-cells':
+     const: 0
  
 
 -- 
