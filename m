@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416700;
-	b=28SWTJwteY9xVfD2wB2skDVHqICeRYhO9ektK8bMkRLmzh3yMIPpr/+gbkzR4Aq04E01
-	 WrzRJ6usNH7ctd8eTUCu656Ts0gISb76VNVc042kIedgxf2z7zxiTM2XzZUIYi0oxSzHP
-	 11KiCkC8meJmDUYcX7uBa9SwrdT4zyLdGBTCXUahSTR9d+3JImJAdx4A70d7AZ1bO5fSC
-	 3tj9Ops04qr2eotnDQ9qwnYp+/IngkQjVSUhOOijIQ2dH9d8OFAH/8bfrWsQ8oRjT5nxu
-	 oKoZ0AclvcGXBXhIg7qmmzEIHum59s+eIMOlFJy+DoJbPYpFmJoeXs3D1s8Qx3BscWg==
+	t=1797416716;
+	b=rYhPpqZxrA6ea7e/hp/Uqv37QIujvK0dzTHiKO1/RlT9bJVk6AGE9Wyj14qi9eK48oJz
+	 rFc10Ll3xqhcF5Dozl5XCrrWXxFA3O6LBlm5BVMq6BVt9P8ymnpk74hEIcxhiNZ6Dj4OB
+	 kEwjFxriPFxoDiK2UBxCl7tpz+pEU3ULcgrZlHlCRogJk1OqvvYnYczJKhYlCNQTAkhV9
+	 9OqXVE9+grjSfqhd0ReV+0ujf+GvMQctx9hTyYzJL0awZ58WgHqSV9f6CrpMSAFoOjaXF
+	 EyuN5CJA/LnAjdpwHcbqgJ27/jSqC+wNG8J+kn46KJrGCe3nWKjkhm2VV+cclIpwyVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416700;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1FLIFGkhwMDdcxsnB40lq2ySoFfPOhHzGqQOKeaRL0Y=;
-	b=r5THd21ekwDPC6cmuWCIA8bE0ggbUb6UtPdr15bpvgzaftA7ym2IVwf7sap/YVFfd/2o
-	 Akt9+VLX4BGU0hCeNy7LGdtxNOLW3sFMK/uoVmD6O80jhWxu0Rx5dNPAOzY8aMl/7HeXK
-	 kEruHbAuHTziOXl98cpvy31A6CNIu6Qn9Q2+rJ+CBvW3sXDUbHo9rs0mQIR0/W+HTtWNh
-	 811wOfEDK5FTRkc+5Cs7jLLlg2t3RwPIQhLu2elhkZ9oJHO7jM2eUfw7xMH/FrGcEUrwB
-	 o8UW0xYzGfuQoz/QkPJkTWRSRD/4EHLB/Gt21sZVzDjwHkz18aIRQYDyVxcs9Yll+Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416716;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=9mxm8+bzOTD3jtGejM+E/tJUrsYlUnqJrUwaC/niWcs=;
+	b=34zEFAsGRvLuDM8IDdC0i23tH2x3AXCbJFKrTeYXh+zhCT49n4qTyI0Whl04PKbjdTQI
+	 mJXzWjdP7W5UX/9grPjxyp5QKFLSkpXWXZ5YPHpN6hvFnAEwylcVXEogGQkx/IMRFZIhJ
+	 1uutDOhJAluZR1IF/M7kHHamiN2L8gZlvN+1Hr0P2NafIT/Wu5q4SbwWgC0nhaLhaswZc
+	 726DYa8fz2akpn07zfPu35ss/RqeoP29+cNh6rg4AgYmFYhF09Qw7dE8tKTWxw0wmuNUM
+	 bp/1JUEYBbr0HprM83k/vnIxLTkpSgpKKkXrzGwdEQS4Y4y9Qg06fbMb3EPgpknItkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3MeyzuN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aI3qYrj3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D70B606A6B6;
-	Wed, 16 Dec 2026 10:25:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DEB61606A33F;
+	Wed, 16 Dec 2026 10:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3MeyzuN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CE451F01567;
-	Wed, 16 Dec 2026 10:24:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aI3qYrj3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DA8541F00936;
+	Wed, 16 Dec 2026 10:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416700;
-	bh=1FLIFGkhwMDdcxsnB40lq2ySoFfPOhHzGqQOKeaRL0Y=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=c3MeyzuNfuteSebMkqPmd3hk0MWl25xXMNLsExDqXXYYZn9zXbvD2d2DYKeF2TebU
-	 +z0gzihOrLzTZW69NO/SAoMApEtvsXW3PCk/PUUB2FUNr51kPVoTicQ9dqYasNXQUC
-	 FJtNzTwJejSDYeQRWzI15LkH/e//6qKrkO3E1MrX4rWZj0ynNukVByo/oFpYh0pfJn
-	 PIjmI+PrsYjnNF4XxAbJPJcp6n9CIAb6aoibFKDX4c0TkTiwg6gufn9AEtGGo/fnUD
-	 uuUd7N7p1ecNosidJ7+gPlAiAJ0MpIgwQc0fnNG7knN8w0YLBkvw9RlfX+qQU4uMM+
-	 IcP2uZ2+vd3IQ==
-Subject: Re: [PATCH net-next v3 10/10] net: pse-pd: tps23881: Add support for
- Vdd and Vpwr power supply
-From: netdev-bot+sashiko@kernel.org
-To: kory.maincent@bootlin.com
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Date: Wed, 16 Dec 2026 10:24:58 +0000
-Message-ID: <179741669856.3136.3634894959186753412@kernel.org>
-In-Reply-To: <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
-References: <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797416716;
+	bh=9mxm8+bzOTD3jtGejM+E/tJUrsYlUnqJrUwaC/niWcs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aI3qYrj34duZlYeGMiLliS0LpJLcabnUDCmjx9Ti4zoIRXq/rddDxGI1ZeFQOo3c2
+	 Gcr51OLAYPEl9Wof2Uqaqw/U/2qLSIMpFQAK3Ep0kURLE2HE1WSWSkPjJ34y5k2lXu
+	 t75OLc+OVPFeWTSe7uwJgaRyz840qZtjLVbr8URpnUA/aoCrHhdN7bxqD4ievJyVOB
+	 n9tb5CI1xf115zZd/jnYADo5VqWzQdpeKveQxOh9ltiRuBRCcQC+FcrKSqq0AbNBrZ
+	 i2eiwJvaOk+NzvD8mmNs8swg5rNQvI4bWV6K3D/ahjXUTOm/9XaO9CXkzNFa9B90hU
+	 gFf/rtA8htJlw==
+Date: Wed, 16 Dec 2026 11:25:12 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Pufan Jin <cyan2254650260@gmail.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/6] gpiolib: add gpio_device_find_by_reference()
+Message-ID: <cfl2cqs3nz6fiprm5hgcpr3i7tvdrrpdepzooh2lmi4ldt4fm5@nvgtculwd7fq>
+References: <20261213185656.204894-1-cyan2254650260@gmail.com>
+ <20261213185656.204894-2-cyan2254650260@gmail.com>
+ <CAD++jL=fp+7C1_=Fy54E6S-OfS4LBojBFernhQ0_vJiyPXwUxg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,98 +61,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jL=fp+7C1_=Fy54E6S-OfS4LBojBFernhQ0_vJiyPXwUxg@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 09:27:52AM +0100, Linus Walleij wrote:
+> Hi Pufan,
+> 
+> thanks for your patch!
+> 
+> On Sun, Dec 13, 2026 at 7:57 PM Pufan Jin <cyan2254650260@gmail.com> wrote:
+> 
+> > Consumers outside gpiolib such as the reset subsystem parse firmware
+> > GPIO reference properties and need the target gpio_device, chip-relative
+> > hardware offset, and Linux lookup flags. Doing this outside gpiolib
+> > cannot run a controller's of_xlate() callback or apply OF flag quirks
+> > and translation.
+> 
+> And that is good because the library provides encapsulation.
+> https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)
+> 
+> > +++ b/include/linux/gpio/driver.h
+> > @@ -836,6 +836,11 @@ const char *gpio_device_get_label(struct gpio_device *gdev);
+> >
+> >  struct gpio_device *gpio_device_find_by_label(const char *label);
+> >  struct gpio_device *gpio_device_find_by_fwnode(const struct fwnode_handle *fwnode);
+> > +struct gpio_device *
+> > +gpio_device_find_by_reference(const struct fwnode_handle *fwnode,
+> > +                             const char *propname,
+> > +                             struct fwnode_reference_args *args,
+> > +                             unsigned int *offset, unsigned long *lflags);
+> 
+> What about no.
+> 
+> We need to find a way for gpiolib to either do what is required internally
+> or expose the desired functionality without exposing gpiolib internals.
+> 
+> This is just one big hack.
+>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Ha! I actually wasn't against this general direction. We do seem to need
+this translation outside of GPIOLIB and since calling of_xlate()
+directly would be that "breaking of encapsulation", I came up with this
+as the next best thing and suggested it under a previous version.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Would you mind elaborating on why you think this is a bad idea and what
+your alternative suggestion is?
 
-- [Medium] Without a reset GPIO, nothing turns the PIs off before the
-  controller's vdd/vpwr supplies are disabled on unbind.
-
---
-
-net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
-
-This commit adds support for the vdd and vpwr supplies of the TPS23881.
-Both are enabled at probe time with devm_regulator_bulk_get_enable(). The
-commit also moves the 50ms post power-on delay out of the reset GPIO
-block, so the delay now runs whether or not a reset GPIO exists.
-
-> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-> index 1b868e9aa3be3..de78cca508772 100644
-> --- a/drivers/net/pse-pd/tps23881.c
-> +++ b/drivers/net/pse-pd/tps23881.c
-
-[ ... ]
-
-> @@ -1469,6 +1471,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->  	if (!priv)
->  		return -ENOMEM;
->  
-> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-> +					     regulators);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret,
-> +				     "Failed to enable regulators\n");
-> +
->  	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
->  	if (IS_ERR(reset))
->  		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
-
-[Severity: Medium]
-If there is no reset GPIO, what turns the PIs off before these supplies
-are disabled?
-
-The regulators are the first devm resource acquired in
-tps23881_i2c_probe(), so devm disables vdd and vpwr last on unbind. The
-only step that powers the ports down before that is the
-tps23881_reset_assert() action. It is only registered inside the reset
-block:
-
-	if (reset) {
-		...
-		ret = devm_add_action_or_reset(dev, tps23881_reset_assert,
-					       reset);
-
-The previous patch in this series ("net: pse-pd: tps23881: Add reset
-assert action on unregister") explains why that step matters:
-
-  "The reset must be asserted to turn off the PIs before powering off the
-  controller, to avoid possible back-powering."
-
-Nothing else seems to cover the case without a reset GPIO:
-
-  - ti,tps23881.yaml only requires compatible, reg and interrupts. A DT
-    with vdd-supply and vpwr-supply but no reset-gpios is valid.
-  - The i2c_driver has no .remove or .shutdown callback.
-  - pse_controller_unregister() sets unregistering, disables the IRQ,
-    unlinks the controller, cancels ntf_work, flushes the power domains
-    and frees the kfifo. It never writes TPS23881_REG_PW_EN to power the
-    ports down.
-
-With at least one PI powered, unbind would then tear down in this order:
-
-  devm_pse_controller_register release -> pse_controller_unregister()
-  (no reset action registered)
-  devm_regulator_bulk_get_enable release -> vdd and vpwr disabled
-
-Can VDD be cut here while the ports are still delivering power? That is
-the back-powering case the series is trying to avoid. VPWR would also
-stay up if it is shared, always-on, or still held by enabled PI
-regulator consumers.
-
-One option is to disable the ports over I2C, or register a devm action
-unconditionally, before the supplies are released. Otherwise, could the
-commit message say that this configuration is not covered?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-feat_tps23861-v3-0-a6c9edeaf9e8%40bootlin.com
+Bart
