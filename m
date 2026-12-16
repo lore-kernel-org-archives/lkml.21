@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381994;
-	b=UC8lXIFYWZAgCn56r9x9N7v7CqpIcWpUf322vTb2JV6vUiiOn8egtJQ9pA0YnstfL0vV
-	 5p7udfl8vus69f8i3kW7pI8VhwpXJETxYwJ8z6wIRz6m/7EqOzLAuBr8sfnTjYdiUjrS6
-	 iioHKC9NRDqWFgELbVgp5l/S5X4TA6Obq8jCznn/NZX9x6vWRiP70vOf+sZKc878VtsR2
-	 nv7znTs23Uk5BFJh/EO2tODiDdCiVta6KjfiL6+c99SICYjPaHa6rSzQg7uvvs8mGB14a
-	 yp2+4Mvtng3Fo831aKulKqWPJmKghiKo2bBxOubDKYS4dqt9V6HAq4A813veg+u7deg==
+	t=1797381998;
+	b=i/Z39mjfb7ayAvr0qN1oOkDDXpdoXxzo3IEpkqf8jcNhAKhhigjCAXvsFRINT+OrcQFI
+	 OOVLv6Jjfp6OCV+zg60BAsKxK7Hq63OY68NGUleyIiGci4KUHc0fb28omzcv2ZU2Ztnl5
+	 lMqK2m7U/W6ruiNc+leMcDTbYj/6KDTqh29BAtABr+9bFsFX2ankricpEungcshWxzZ/T
+	 jdiaFjaziWjYtkzhfiMnL/QtK5DYaCV+rgerVbzS5s5K8yzIdx/lil1wyU5h6uwOlo3aq
+	 iRJZ9Oa59ff+zmlpr+Vx48/+RLkMe+3oqvgwcjiXhvElW14tjM5Bv/sLlVyx07MGvAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381998;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Z/9hO62wt/spfph1G+y9jdM9eI94AuZ2So1vezemraM=;
-	b=lekiCmeGnNfzqIkorx0ooL6HQ2HJBogy1w/x68Oy7I0A/K8eHqbXv5981J5CSfrGKgue
-	 J4JTAwrzJb3SiOwWsLaERpz2MIVjQ9QA4XIfr3J90YDWcCqlZg8LESf70UtVYU+uNSFok
-	 FZxbpIhDh+QtS7ASmKgwn8/3KEPz5KaI59ZD+OuPdcKMMjyacarB9qVDONIazrRwl1eag
-	 lnbZ6t8ewZb82dT3gYbepjpQ1ucjzQ3egG4NQ0fig15VQCuobsIaqmQf83dH2eHs9lmq3
-	 9O/VsgOrhO0cXEX7ADIJGtfGdc8Ib3UlJFiPQ2FKINmoKUAAs7vctwSze/dvKWO/+DA==
+	 Content-Transfer-Encoding;
+	bh=qSAa0NnQVQB3qbE4vIzxnKL9TLgLfWnwGEIeEwcbcYk=;
+	b=ozXd2O8j0fKRSJow4TcXpVBl8Vo9qjKOQ5QZY7bcrBVia5mzyEIfX5XTPai5KagHkEZQ
+	 MN4lKjgyeHOMZhPeLCyMRTd6vKBspcp3OliPXtFtGbPDSddb8K7aNx3ca5EXMWmlPc7Ij
+	 Po/2ahehdDPZUUZ3ogguf9LjJlmuuvhLoRRlAyMLH9o7vFuyjrAXdiyjj0MNw5YiaVGa9
+	 gBGMWw3owpxlYkMuzMUyf0Fc97EmpzWjnh/WvTmaX5OvHDQiWv+Jzk0zfKNleYJUhAPje
+	 i0olbh/2QJCpROUocHRXQU3IMoJnIBH/n/QQblUftyHRRkxmkbrP4kGYBkC9KfFPWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEOBoo06;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=As5wbZUM;
 	arc=none smtp.remote-ip=192.198.163.4
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6B0606A6A2;
-	Wed, 16 Dec 2026 00:46:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE6B0606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8615060A3801;
+	Wed, 16 Dec 2026 00:46:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8615060A3801
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEOBoo06
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=As5wbZUM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797381994; x=1828917994;
+  t=1797381998; x=1828917998;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=jAyAyZOjW9bD8DH+vZfOTUeV6ccw1yhEYj4fum1P4RQ=;
-  b=GEOBoo06svYHsv6oIc1SiLqgKBw2LuuFcm4bJtw/j8AXh9vfipm5z7Wk
-   Lq5OoQNTHm6OqavL3NNyMeduNp6+dUvzJ3Yl138LffpfwFPaardI/Qo8K
-   f5I01ARJzqaCwMaT8WuJRddnNWy/7o16sSCOJFEthRoqA7bAU/h6VpXhh
-   1x5Ito0wloIGKJ1uUcsDQXbVnWPq3TLlLORkqGYhlBiisoBQbKMh0KXUz
-   /UbirNDbHamCH6vQQo0dbbcCRxDWOZEpoFtnWMwGxSd33yHOew39HZuLX
-   DHV6N7qwbDU6OTMnOXuawMfuW0TEbkXwTYhNyKkIuOh3OL8Zs7gt5zUJ+
-   g==;
-X-CSE-ConnectionGUID: G38kW/5IS8+nIZjOrGK1wA==
-X-CSE-MsgGUID: AgElxAdfQSun2JAhauoneQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220334"
+  bh=E9Hqj8zZrYe6du4IN7JNcF7GwdU3tefjK4B73bquUh8=;
+  b=As5wbZUMvxrgErpDYqNvN572WuPCIoy9IwivWNLNNEj04zrhI8plWWx2
+   ft2/24e79MIDRg00c7iGZbXf4uh008xX8h4N61F9JofWI27upM48N3UyW
+   D++nL6BLmiTwrlg7+wMlTyW5zb8bz2nG+v5yPfuX+WSgn8SdRFo0k2WkX
+   OZBhBbgHXkJ2HtmS3gTmDyiXpBVfaAJr9vO2chSj8eBU+qmE3xXF6x32r
+   KcBg9tdt+QytxCtKoI0HV5FALI2oPDgonCUAVgfHhmv1kBuOO1stKcp0T
+   KlDog7XPSlgoiiWcxbPKdH1DEHD559rpPAnWHCe5vIjiBbhtJNtZFaUxG
+   w==;
+X-CSE-ConnectionGUID: krfS9467Q5CPsgBUCGhTFg==
+X-CSE-MsgGUID: Mf9wk8MwThegmS8aCX1Tuw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220430"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="1220334"
+   d="scan'208";a="1220430"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:33 -0800
-X-CSE-ConnectionGUID: aX3PRQ54TQKF9s4e9BasLg==
-X-CSE-MsgGUID: SQ5tqmBeS7yI7hBGGNGaaQ==
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:37 -0800
+X-CSE-ConnectionGUID: ixptY9qGRWmQpu0fI8OCJw==
+X-CSE-MsgGUID: Yo23MqBxROO3jrx6AF0gMQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17084802"
+   d="scan'208";a="17084849"
 Received: from jf.intel.com ([10.165.154.102])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:33 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:37 -0800
 From: Ehab Ababneh <ehab.ababneh@intel.com>
 To: ilpo.jarvinen@linux.intel.com,
 	hansg@kernel.org,
@@ -80,9 +80,9 @@ Cc: ashok.raj.linux@gmail.com,
 	linux-trace-kernel@vger.kernel.org,
 	peterz@infradead.org,
 	sathyanarayanan.kuppuswamy@linux.intel.com
-Subject: [PATCH v4 08/18] platform/x86/intel/ifs: Enumerate the bit to determine if CPUs need to join for IFS tests
-Date: Tue, 15 Dec 2026 17:48:43 -0700
-Message-ID: <20261216004853.429364-9-ehab.ababneh@intel.com>
+Subject: [PATCH v4 18/18] Documentation/ABI: Update IFS ABI doc
+Date: Tue, 15 Dec 2026 17:48:53 -0700
+Message-ID: <20261216004853.429364-19-ehab.ababneh@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216004853.429364-1-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
@@ -95,88 +95,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jithu Joseph <jithu.joseph@intel.com>
+From: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
 
-Starting with Granite Rapids (GNR), bit 21 (ALL_LP_JOIN_NEEDED) of
-MSR_INTEGRITY_CAPABILITIES register [1] indicates whether all CPUs sharing
-the scan test engine need to be tested together. These CPUs must join
-using MSR_ACTIVATE_SCAN.
+Add documentation for the new sysfs interfaces {status, details,
+addnl_details, cpus_ran}_list.
 
-Add an enumeration of bit 21 to determine if CPUs need to join to run IFS
-tests together.
-
-[1] Vol. 4 "Table 2-56. Additional MSRs Supported by the Intel® Xeon® 6
-    P-Core Processors" in the Intel Software Developers' Manual, March
-    2025.
-
-Signed-off-by: Jithu Joseph <jithu.joseph@intel.com>
+Signed-off-by: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
 Signed-off-by: Ehab Ababneh <ehab.ababneh@intel.com>
 Tested-by: Yi Lai <yi1.lai@intel.com>
 ---
- arch/x86/include/asm/msr-index.h      |  2 ++
- drivers/platform/x86/intel/ifs/core.c | 12 ++++++++++++
- drivers/platform/x86/intel/ifs/ifs.h  |  2 ++
- 3 files changed, 16 insertions(+)
+ .../ABI/testing/sysfs-platform-intel-ifs      | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
 
-diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
-index fcf58e1b381f..9224b55e1f07 100644
---- a/arch/x86/include/asm/msr-index.h
-+++ b/arch/x86/include/asm/msr-index.h
-@@ -283,6 +283,8 @@
- #define MSR_INTEGRITY_CAPS_PERIODIC_SCAN_BIST_BIT	4
- #define MSR_INTEGRITY_CAPS_PERIODIC_SCAN_BIST		BIT(MSR_INTEGRITY_CAPS_PERIODIC_SCAN_BIST_BIT)
- #define MSR_INTEGRITY_CAPS_SAF_GEN_MASK			GENMASK_ULL(10, 9)
-+#define MSR_INTEGRITY_CAPS_ALL_LP_JOIN_BIT		21
-+#define MSR_INTEGRITY_CAPS_ALL_LP_JOIN			BIT(MSR_INTEGRITY_CAPS_ALL_LP_JOIN_BIT)
+diff --git a/Documentation/ABI/testing/sysfs-platform-intel-ifs b/Documentation/ABI/testing/sysfs-platform-intel-ifs
+index 2b922c2cd821..4f65f08eacb7 100644
+--- a/Documentation/ABI/testing/sysfs-platform-intel-ifs
++++ b/Documentation/ABI/testing/sysfs-platform-intel-ifs
+@@ -22,6 +22,10 @@ KernelVersion:	6.2
+ Contact:	"Jithu Joseph" <jithu.joseph@intel.com>
+ Description:	The status of the last test. It can be one of "pass", "fail"
+ 		or "untested".
++		When the test ran on a group of CPUs (see cpus_ran_list), it
++		is "pass" only if all of them passed. Otherwise it is "fail"
++		if any CPU failed, or "untested" if any CPU was not fully
++		tested. status_list shows the result of each CPU.
+ Devices:	all
  
- #define MSR_LBR_NHM_FROM		0x00000680
- #define MSR_LBR_NHM_TO			0x000006c0
-diff --git a/drivers/platform/x86/intel/ifs/core.c b/drivers/platform/x86/intel/ifs/core.c
-index 85a04ecc9dbe..f2d2caab0479 100644
---- a/drivers/platform/x86/intel/ifs/core.c
-+++ b/drivers/platform/x86/intel/ifs/core.c
-@@ -110,6 +110,18 @@ static int __init ifs_init(void)
- 			continue;
- 		ifs_devices[i].rw_data.generation = FIELD_GET(MSR_INTEGRITY_CAPS_SAF_GEN_MASK,
- 							      msrval);
-+		/*
-+		 * For Sapphire Rapids and Emerald Rapids (SAF_GEN=0), the ALL_LP_JOIN
-+		 * indicator is unavailable. However, all the threads within a core still
-+		 * need to run IFS simultaneously, so the variable 'all_lp_join' is
-+		 * forced to true.
-+		 *
-+		 * For Granite Rapids and later generations (SAF_GEN=2), the ALL_LP_JOIN
-+		 * indicator is available, the variable 'all_lp_join' is determined by
-+		 * this indicator.
-+		 */
-+		ifs_devices[i].rw_data.all_lp_join = ifs_devices[i].rw_data.generation ?
-+						(msrval & MSR_INTEGRITY_CAPS_ALL_LP_JOIN) : true;
- 		ifs_devices[i].rw_data.array_gen = (u32)m->driver_data;
- 		ret = misc_register(&ifs_devices[i].misc);
- 		if (ret)
-diff --git a/drivers/platform/x86/intel/ifs/ifs.h b/drivers/platform/x86/intel/ifs/ifs.h
-index f52287745366..814ebac10a5d 100644
---- a/drivers/platform/x86/intel/ifs/ifs.h
-+++ b/drivers/platform/x86/intel/ifs/ifs.h
-@@ -295,6 +295,7 @@ struct ifs_test_msrs {
-  * @generation: IFS test generation enumerated by hardware
-  * @chunk_size: size of a test chunk
-  * @array_gen: test generation of array test
-+ * @all_lp_join: all logical processors join test
-  */
- struct ifs_data {
- 	int	loaded_version;
-@@ -307,6 +308,7 @@ struct ifs_data {
- 	u32	generation;
- 	u32	chunk_size;
- 	u32	array_gen;
-+	bool	all_lp_join;
- };
+ What:		/sys/devices/virtual/misc/intel_ifs_<N>/details
+@@ -31,6 +35,8 @@ Contact:	"Jithu Joseph" <jithu.joseph@intel.com>
+ Description:	Additional information regarding the last test. The details file reports
+ 		the hex value of the STATUS MSR for this test. Note that the error_code field
+ 		may contain driver defined software code not defined in the Intel SDM.
++		When a group test did not pass, the details are for the first
++		CPU with the reported status (see details_list).
+ Devices:	all
  
- struct ifs_work {
+ What:		/sys/devices/virtual/misc/intel_ifs_<N>/image_version
+@@ -56,3 +62,43 @@ Description:	Write a number to load an IFS test image.
+ 		Reading the file will provide the suffix of the currently loaded IFS test image.
+ 		This file is present only for device instances where a test image is applicable.
+ Devices:	intel_ifs_0
++
++What:		/sys/devices/virtual/misc/intel_ifs_<N>/cpus_ran_list
++Date:		Dec 2026
++KernelVersion:	7.5
++Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
++Description:	The CPU list of the last test. These CPUs share the same SCAN
++		test engine.
++		A rejected run_test write (e.g. for an offline CPU, or with no
++		test image loaded) runs no test and leaves this file unchanged.
++Devices:	intel_ifs_0
++
++What:		/sys/devices/virtual/misc/intel_ifs_<N>/status_list
++Date:		Dec 2026
++KernelVersion:	7.5
++Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
++Description:	The status list of the last test for CPUs sharing the same
++		SCAN test engine.
++		A rejected run_test write (e.g. for an offline CPU, or with no
++		test image loaded) runs no test and leaves this file unchanged.
++Devices:	intel_ifs_0
++
++What:		/sys/devices/virtual/misc/intel_ifs_<N>/details_list
++Date:		Dec 2026
++KernelVersion:	7.5
++Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
++Description:	The detail status list of the last test for CPUs sharing the
++		same SCAN test engine.
++		A rejected run_test write (e.g. for an offline CPU, or with no
++		test image loaded) runs no test and leaves this file unchanged.
++Devices:	intel_ifs_0
++
++What:		/sys/devices/virtual/misc/intel_ifs_<N>/addnl_details_list
++Date:		Dec 2026
++KernelVersion:	7.5
++Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
++Description:	The additional detail status list of the last test for CPUs
++		sharing the same SCAN test engine.
++		A rejected run_test write (e.g. for an offline CPU, or with no
++		test image loaded) runs no test and leaves this file unchanged.
++Devices:	intel_ifs_0
 -- 
 2.43.0
 
