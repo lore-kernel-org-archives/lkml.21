@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410535;
-	b=voQR9I1GPeb8vgxOUKHrwpfhxVJt8Sv4J/rDwwu21LWnzhJnIWoZFgUTLMADUnzvsGEz
-	 Nb0MrfArtE0i3dXO+sj8TZvO0NDiRTOTGtt6B7yIYQ2w/VsDvTFRYqONKvPYU04/FUduk
-	 acbT3bmy0bS1aYyvCgWfe8Iypnq9+k/sO2II0pESHVApe86LcVye4cnW/sUN45biS5rmL
-	 kk0o53vR0VWLg8e2EluxISsIfHEHmRuqVzIXf/X4m0vgmsGzR4Irl13sD+Vy1Lzofkusp
-	 1Hy4ns8WAUxXMixCdphpsKyZaDC2K90ReLOFMbOGHmjl6/2ZeHQyhiUhmLFxluwGC5Q==
+	t=1797410574;
+	b=QjCYcLRL+dy5tVl8s97mizS0/qxOSbYiBKtrmKgNci9zOH/DqWUz5MSFFwUKjTa2N4ri
+	 S/EoT/qdnsIr7CgRWKuvnPeGLxGQo0dM/byVR+GlqMekAJnOT+3j2/R1rkqB/BQgN+RIC
+	 6DARF4cdyeQCnoUgy3+rPXtlJiCwRpGE5c96zrACsbhjIOSi2RyJtL3C/UByiPk9IWdWS
+	 /H4x3tAwkfumErME+HBr82aPf1og26JycrmyhT0c4NuOrMvIEVt5cnpD5awo/GIF4fQlr
+	 gWL3+0VNDGY0778t11pQc8k/iaksJUbf11ndv9LjUsX5vb8MVTB5vfvKTfk2oIROkGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410535;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=BQk8PLLVf9xnA+aaW6Ys6f16zY/1b8MHxgfJSsX6UE0=;
-	b=n19999n6bwlAkFrHie/kVkF6UClkk4CggTJCjjx5g5XhZ/SptaxWFiwREol7vpNaJZOE
-	 BER7aCLO3lnJ8Bc9zYCOJ0rPqIKGzh7k+FmGbFzpfeyjzYVM4J5KFCpnsveSbOSRdBpYK
-	 V4Bz0BoBrF4LJ+/W+zNTo3iCJlaeAaKDmj3t03rz1gDnXKzq4oo+DarmoaDVRvvh+rldu
-	 w5MAfoj72idzWX6fz62liXMas96O8pP+ChZog4fcawBJT6hKWbVce6qpnwHVOMI1Uhkqb
-	 Xn1idFblxObsv7hgFjt4ENSpADMaKOM+l7R962OKzUPmnajnmPq5oqbJ2T3azBY8oxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410574;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=E2Pyn8+E78k1GNScbgCj0KBcBe8Ynlp55Ouc0J1LDXc=;
+	b=jevEDHDlUOxUVifzbyFMVyxiQz1lqcYYbDJTkYcQxsr/G5wXn+Xw3AGbMq803W/HG4ZS
+	 kklcRDZXmcY22tMmqGXhWKB15oRCUF+3gEdadkkWWywUtiaQBBJu0bcEU2srLW3zlbce6
+	 6ZS0F08XSwKtWiqs29rduAj0ArRz1TsIJ8z3TpzO7bwiripWFKYh0XUU5gHO3Cuynqqq/
+	 xvniwkEI/D+8PdOjXqBdju5Fpi4bFcrFM8AcY0Df96mgskqivibuO6ntMNYyiv4HM8XED
+	 W1qVmITAO0yRm8btTQN8OwZMXdHrJS0DA6XjKqGBhuMumikWHMC0uUmqjeIJ+qHjbTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KYyTRR3p;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhVm96Ik;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52D0606A31F;
-	Wed, 16 Dec 2026 08:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D52D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0083606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KYyTRR3p
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=BQk8PLLVf9xnA+aaW6Ys6f16zY/1b8MHxgfJSsX6UE0=; b=KYyTRR3ptmDAEDYmcQ94hHKaLx
-	arkXA5um4bpiwb2Ep0td0O0Aq9q3dlhmlixbBUKrbdCdsZcuW+FqhhVE0UlbARcyZE40lTsE/sp/b
-	4sC2WatHn+LKQGFNT9n+6lWVYep+/9MaOpjrdo0G8CAdFu9D5A9zrt0Bb76sfP3MNZSKwijeJsXHh
-	7pjCVfjUS2f6P7B3BCMYOgVQo2JKCYhQcMVMgYIUpTstfiZnO91j6TlMs45D9EhQw6dLOVLxmrhIv
-	5YBqW39aDHE6YyLmKZtnQCFR8H9DPm0CaXPxtEr3UODeQ4edmOPlBPaMteO6H9F7ODYV0v9FMFQ6X
-	Eb48oBgw==;
-Received: from sslproxy04.your-server.de ([78.46.152.42])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xdkaN-000KhX-08;
-	Wed, 16 Dec 2026 09:42:07 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xdkaM-000LKA-1t;
-	Wed, 16 Dec 2026 09:42:06 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- linux-arm-kernel@lists.infradead.org
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Dong Aisheng <aisheng.dong@nxp.com>,
- Jacky Bai <ping.bai@nxp.com>, LnxRevLi@nxp.com, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Stefan Ghetu <stefan.ghetu@nxp.com>, Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: Re: [PATCH] soc: imx: Report i.MX6QP in the SoC device attributes
-Date: Wed, 16 Dec 2026 09:42:04 +0100
-Message-ID: <4491484.mvXUDI8C0e@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <20261215125033.2253286-1-stefan.ghetu@nxp.com>
-References: <20261215125033.2253286-1-stefan.ghetu@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhVm96Ik
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F811F01567
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:42:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797410574;
+	bh=E2Pyn8+E78k1GNScbgCj0KBcBe8Ynlp55Ouc0J1LDXc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MhVm96IkNm5C0TKXb+AkVYRmYmGJp7Y0LJQ3D/0WdU3eLmpWPzizONx521onugbD7
+	 +C51CJS/IUBpeqhFQAZ9dCN1VAlbxGtez/IK2qqh2x+VyWia9sab/loKwTrVfk1m9Q
+	 YeJOAuv6HfRu3JKvk31vQPDzbD3I8tiZxpC5rMdN3GZ8tbvQsKFXcJ/9AdBXO8luSP
+	 PPYOAFVWzqlg9qU10r0znoL8iOOcmjJoLL1CfVm1G1xk1Nkw9GrMoVwgIWlpzHm4+r
+	 9CZL/4q+D0L5iYC/FZL0oYYK6CY6cpAKILMUdZoWuJiG1bfedBzALimnvnFHmZHz6g
+	 i23mzfphe5oWg==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b471f641e1so19453001fa.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:42:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG9DqhZdlC8ts3pr8Q6jqJF9bI9vGQ34jLGdrSOA9LfHlV1ZWwGbZgCRbH5Za5KtPTt+Ky5wdamvmrtalE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6JSrh/mRNrLJgYur4jtnMZ0QqD9NFuXLLKqXogP8Z5jKojCkC
+	WbL19w8AWJQ8G9gM7tZMUPr5THrCtIKFgfOWsOV6raHQOoLE1D5iHMQPeCI2JLDPGYEzmLYyKy5
+	ivkgjAP/mRJp/Duhoje55HM4AdyQI6uU=
+X-Received: by 2002:a05:651c:a163:b0:3b0:4980:a11b with SMTP id
+ 38308e7fff4ca-3ba0b0ce815mr3686161fa.28.1797410573444; Wed, 16 Dec 2026
+ 00:42:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,94 +59,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com> <20261210135627.1031-2-laurentiumihalcea111@gmail.com>
+In-Reply-To: <20261210135627.1031-2-laurentiumihalcea111@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 09:42:40 +0100
+X-Gmail-Original-Message-ID: <CAD++jLk1mC3A-dk7QVqb8fLhiGVewJSAOKzgBsDV0R2nUiKuvQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rAuJ998Z3R9yMWYGkaB-CAI42YY1r7W8W4TZafMrjZ0eZirzA4beamNN0
+Message-ID: <CAD++jLk1mC3A-dk7QVqb8fLhiGVewJSAOKzgBsDV0R2nUiKuvQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] ASoC: wm8962: implement GPIO .get/.direction_input callbacks
+To: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Charles Keepax <ckeepax@opensource.cirrus.com>, 
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com, cosmin.stoica@nxp.com, 
+	patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28213/Wed Dec 16 07:28:45 2026)
 
-Hi,
+On Thu, Dec 10, 2026 at 2:58=E2=80=AFPM Laurentiu Mihalcea
+<laurentiumihalcea111@gmail.com> wrote:
 
-Am Dienstag, 15. Dezember 2026, 13:50:33 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Stefan Ghetu:
-> From: Jacky Bai <ping.bai@nxp.com>
->=20
-> i.MX6QP identifies itself as i.MX6Q with a silicon revision of 2.0 or
-> later. imx6q_init_machine() already handles this when printing the
-> silicon revision at boot, but the SoC device registered by
-> imx_soc_device_init() still reports "i.MX6Q" in
-> /sys/devices/soc0/soc_id together with the raw i.MX6Q revision.
->=20
-> Report "i.MX6QP" as soc_id on these parts and apply the same revision
-> adjustment, so that the sysfs attributes match the boot message.
->=20
-> This changes the soc_id and revision reported to userspace on i.MX6QP.
-> No in-kernel soc_device_match() user matches on "i.MX6Q", so drivers
-> are not affected.
+> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+>
+> The WM8962 codec provides two GPIO pins: GPIO5 and GPIO6, which can be
+> used as inputs. Implement the GPIO .get callback to allow consumers to
+> make use of them. Also implement the .direction_input callback to allow
+> consumers to set the pin's GPIO function and direction to input using the
+> GPIO API (instead of gpio-cfg).
+>
+> One important detail to remember is that the .get callback will not
+> function correctly if the input pins have debouncing enabled and DBCLK
+> is not enabled. In particular, for MR-NAVQ95 where GPIO5 is used for
+> headphone detection (LOW =3D unplugged, HIGH =3D plugged), what would hap=
+pen
+> is the get() function would always return 0 even if the headphones were
+> plugged in. This would happen whenever DBCLK wasn't enabled (or, rather,
+> when SYSCLK wasn't enabled since DBCLK should be enabled automatically).
+>
+> We might be able to get around the aforementioned limitation by force
+> enabling SYSCLK before reading the pin's state. See TODO from the code.
+>
+> Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
 
-That about the i.MX6DP?
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Best regards
-Alexander
-
->=20
-> Signed-off-by: Jacky Bai <ping.bai@nxp.com>
-> Signed-off-by: Dong Aisheng <aisheng.dong@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
->  drivers/soc/imx/soc-imx.c | 16 +++++++++++++---
->  1 file changed, 13 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/soc/imx/soc-imx.c b/drivers/soc/imx/soc-imx.c
-> index 504ebce18793a..08763b11777ec 100644
-> --- a/drivers/soc/imx/soc-imx.c
-> +++ b/drivers/soc/imx/soc-imx.c
-> @@ -31,6 +31,7 @@ static int __init imx_soc_device_init(void)
->  	struct device_node *root;
->  	struct regmap *ocotp =3D NULL;
->  	const char *soc_id;
-> +	u32 soc_rev =3D imx_get_soc_revision();
->  	u64 soc_uid =3D 0;
->  	u32 val;
->  	int ret;
-> @@ -96,7 +97,16 @@ static int __init imx_soc_device_init(void)
->  		break;
->  	case MXC_CPU_IMX6Q:
->  		ocotp_compat =3D "fsl,imx6q-ocotp";
-> -		soc_id =3D "i.MX6Q";
-> +		/*
-> +		 * SoCs that identify as i.MX6Q >=3D rev 2.0 are really i.MX6QP,
-> +		 * with i.MX6QP revision =3D i.MX6Q revision - (1, 0).
-> +		 */
-> +		if (soc_rev >=3D IMX_CHIP_REVISION_2_0) {
-> +			soc_id =3D "i.MX6QP";
-> +			soc_rev -=3D 0x10;
-> +		} else {
-> +			soc_id =3D "i.MX6Q";
-> +		}
->  		break;
->  	case MXC_CPU_IMX6UL:
->  		ocotp_compat =3D "fsl,imx6ul-ocotp";
-> @@ -179,8 +189,8 @@ static int __init imx_soc_device_init(void)
->  	}
-> =20
->  	soc_dev_attr->revision =3D kasprintf(GFP_KERNEL, "%d.%d",
-> -					   (imx_get_soc_revision() >> 4) & 0xf,
-> -					   imx_get_soc_revision() & 0xf);
-> +					   (soc_rev >> 4) & 0xf,
-> +					   soc_rev & 0xf);
->  	if (!soc_dev_attr->revision) {
->  		ret =3D -ENOMEM;
->  		goto free_soc;
->=20
-> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
->=20
-
-
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
-
-
+Yours,
+Linus Walleij
