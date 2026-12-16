@@ -1,61 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425279;
-	b=lx38HkndaLu/SCNtxR9xLcWhROAH/k1FmM1XC70gpT528BdCpRkeLMoJvPXwojMYHsB3
-	 VC1aadrwgCDdE1b+6kahqYpS0KrBvkuAPZu8f/WaHciIMdqzo/Gj5IP+uo+6ZMTaXw3Tj
-	 PgOPOvSm3AohvOtKCIYlpG0q3Oj+c+qAGwVvlMMpP02UZBBY61ajeH2Unvj4ceElER4Ag
-	 XTykcW+3rt2X4w++9vmTuSC8TI9xGZR4TwriiYw8a9lcW9wDmxOuYIvjn9Zpf4/uK0ULe
-	 XoQFMQuVt5EBed8MY0nMQSOI4OVsYQtHmce4VKcg9UIhRfPQtgsWBQq2jjlO9XheNGw==
+	t=1797425292;
+	b=qGZR0DLia7ynBtXZ9OWyEIuFdsiaU2b/VOlTyVzv1XTHnTI5nWlDyuzxev1Xf/e7EZOr
+	 +cKCaurksxgwBx/5w2RoB8/WjA3AZytmZtPwKWlSmYNLqO9cqoD35lrTBzWCbQCPlYkg4
+	 wXN0BLBK8dvXyizlGY8hLdTa13H/c8nYTilodaAaVVNfvQqRJQ4XJxC8Kqbn2UlZFE4BI
+	 v0sJlN2he3JySbCV+CycfCQ/Q7sjczdBf+b66XJHXfxIkRCWwpO1yMnwMnbEouq7vRvEh
+	 ruCZNbRx6CllnAaUZe7jFiLkP/YkiOknWb9KdSMgPosPbuf1P0tcfTz1wP8Jv0n5xwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425279;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=TwosmGoBLKBzFtKJumRpYjUMpbCofjch8sTE/jO2Gzc=;
-	b=wBlRJ9Wx+OGec2sGpnszs7X0HKVhYcZuKrqAEI0aCvUz/Poztqd2nxEDbfVwMX0SQ+2d
-	 iByzG5STWVcQBgHXDnqHMRKoWEjFByIfRCSnKMjfQcxfWhwhKtYJUoX+3ozdtCafUStsb
-	 D2P7tpjk6MuAS1BXHix9t01628xmwkBDHbUioQvMG/khE25qRD7/wTHEUl6GSpS9OTUke
-	 SNQ/koAYCIiy45zUKFIg0LDxBAogpRRSnVQD/cuHYMPJqrinJK/zfiiP2CSJ8CmNIIfMq
-	 B7FbMHmeGN7VzszV1YeMHV2fBDQavEuTFgT8IptVekbTZgdpwcGGvCSyf33HQLpODYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425292;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8E/os+PJyvAY8jpzEk7zhZIJmDtCTMpVy6ataujavro=;
+	b=ZLwnqDN/k2cneZ4n41ubU8GAGMrTixnZKvPkZ0kM+SFP+h2g3dPRT8bsuuWYjSeP2JbM
+	 Lx/JUh504H1qxMisSqm/u7/TIP8D/X8wc5sB76njkSWWFfYsXGQuzX7wY30poixj9Q7ZC
+	 J28sZ2i/gL/tJ/Us/OeSO0xCl5QLHbJMgokMbgmdtzItSQZSmvGaJxi004XgK1wJhp2iN
+	 FInRjcIbHKi3UQOE9e/1UVesXVzdP0ZiKk0//Q853UO8rJGbgRlrTxwdAD3SP3Zxs43R5
+	 wWpIf3VPtho/96g7jEq0lFsFTUnlQRzKYsn+9YuxO3/aemJk/a+3mYiJ0N8FUM+OEgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MURMqVwA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MsmQPaoj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c+9KmfTK;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64998606A339;
-	Wed, 16 Dec 2026 12:47:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DFC606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:48:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DFC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MURMqVwA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 492371F01566;
-	Wed, 16 Dec 2026 12:47:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425279;
-	bh=TwosmGoBLKBzFtKJumRpYjUMpbCofjch8sTE/jO2Gzc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MURMqVwAWn4wsOBzeGIBPJEhG/pbMhC359YuxGxKxUwsCwt2fLGTfnRmXjfSGA8wv
-	 DZBzuEpYMGjRImhSZyVVt5yqXjhrA6m3VfJHaufXKU06DveBTW3t7cGWSpd2WGIonr
-	 DT7CJ7TMGKB+IXYMN5rjrKdFTLOHHWx38gclk4yggeRK30ROCHBrywl5maDCiUqxU0
-	 96+uu/E9/Khf9YaZFqLdAXzRpmsBsfB1Eq+4ToGtr67bRxRQNmyMxauREVOdlNwFAk
-	 EAoKbZ5an6voiwVuUJdpthAUw5yhbJlCEeqCYYHY+J6bADQBa8NmK/5fsTbomY9G2x
-	 oX9q3BTSIrCYQ==
-Subject: Re: [PATCH net-next v3 3/3] net: multicast: account device records
- created by sockets to memcg
-From: netdev-bot+sashiko@kernel.org
-To: x-professor@outlook.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, hannes@cmpxchg.org, mhocko@kernel.org,
- roman.gushchin@linux.dev, shakeel.butt@linux.dev, muchun.song@linux.dev,
- cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:47:57 +0000
-Message-ID: <179742527785.3136.18180087019779336233@kernel.org>
-In-Reply-To: <20261213144523.2577371-4-x-professor@outlook.com>
-References: <20261213144523.2577371-4-x-professor@outlook.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MsmQPaoj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c+9KmfTK
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbMgu2030862
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:48:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8E/os+PJyvAY8jpzEk7zhZIJmDtCTMpVy6ataujavro=; b=MsmQPaojtfFd5Nvg
+	2rTMVFCmzzPX8n3p6kRKu8yDa9wphjYlxQvcv/M4pJKzB5D8q8/Rznt8/Ca1T6+O
+	RfDTWiMDTXyYkVytxemwXIUuYlP2AqGeIgtRbYuO+zAatZwPRaOMfo0ekUIs9Bnl
+	LAEtVMtxVXJRrJbB7uDZTsttvtlw4FQCaB++TL2wdKwhqxOCRgdb18/kbdvOwbLh
+	Y/Lv7+07Omfpeu/Q8W0RkEjE0oLafEaH7O4Ln8NPqnRtr04GiRDZMqAf4DkmYXC1
+	CZ/RjLvyAicj5J/P7pyZqO0lAMHdePcMaNlgB7ctMLrqCnwkN/prnLNty8fo+D1v
+	SAeucw==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhhjjgwe-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:48:11 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55ece5baa1eso2739581cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:48:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797425290; x=1798030090; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8E/os+PJyvAY8jpzEk7zhZIJmDtCTMpVy6ataujavro=;
+        b=c+9KmfTKf9hevGTEd0+DiuKPgJ6dkSEfMS+Sc5DnUt8oJJLOl93c2JL0KG3wIy2VfD
+         /UIRKkjREd3PyRK+QWmbjT/MjiBikKsMVHlq1b97jFD4kvnGJZdyLPuY9nSfvVOC/XuO
+         PR1542pffWjQ8pBU0dLrY0BaGoaKCscOO5pLCYWeMgJvktm6mHXVKUSQvOrjv8po0+E9
+         imIqy/sE4+/74LfrfiOhGgFGZip0M0XbO9FKHWs4f2de8paONZIWYRs4awbHxifY2L5J
+         vDYPwRcqdpCCSlFmWOxy6BaeORYtxXxnv3zJLmkqQ5wsX3SSyuS+815KFUfoJuKp+eRc
+         K4Aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797425290; x=1798030090;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8E/os+PJyvAY8jpzEk7zhZIJmDtCTMpVy6ataujavro=;
+        b=trEm77FO8MxbIi+j58qiEKut4v3ch6PtEwvigdLamKtOBKbFR6oQq+TiG3CMuJkm0p
+         LGmJlb73D567Y2ozTth+d8bW+w/iQIaBi8Niz/WiiasRDDnKh18gyP6TqWNgzQ2FLDsh
+         5flAc7kQdkFt+byMlp5A4HhRd2Xh28cX2BkHt7tzuYnZvd0DdFl+BSNVxMct913z2EQS
+         3OOpHa70Qg5GXMCLKDwUTd41BYxMy03l0LhtfVaiU7lF4bTuizPZkcgS7w9tNoqeL6EK
+         Lh5ZKi9LYT9cEK88t/LygSsBEkAKEt3Z2VEOqu3sA6wlXWUSjz01AGbTox8IYH3Z2BEO
+         Of4A==
+X-Forwarded-Encrypted: i=1; AL+hErFuE1PqxnrVGohV+CgnBURtcbq/YTAgvKzjzUpjxwRmfrC+liFKwuTG6zaVMCTDjZKkEwLNiu8x/jNzbk8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoJip88OTR6xKSpREUOybEr6mdig9zxUfeVdrQZZfNEXfDJCmQ
+	bn4QGou1CEQGsRNNUNFgmdK6Foijy+Xn9hozpHx5LC0GA93Upug9ublwSjengAW/OGrU5Bti/2x
+	e32RNiG0p+Ybv8h8TAUw1j9W+Nvg5z2xKRfgRuvdVuSoQcxwFaL9Oizywm/ISuUFUdzUDIXe/Xv
+	0=
+X-Gm-Gg: AZFdTZeHGXfttEuC95EMdaRwlN8Ox2kK72nV3/C75e3hKq1SKW41flKzLDxlHdbyiDE
+	IF7zC5rD3zR489vYQsyy/FHdC8XKA3gDVq86VuXvVtRSs6z5AdtWkWDzD52sgxrdO+chXFnLicP
+	ADcWjkyTZoLPEadVzGfQ6nUqbS0pf9N/AMbcJCsFQzI9BL+9ic9/Hj05xRh8QJNiKNEB1oPJblO
+	yWzr561xTPkrVshkfZlo4jljr2KjZuCdVVl4cG7bztYWILEKkGvrztqhtj76VcMIX50HZysin78
+	JzOeYz0zwbaIkRMmD51faYPvR2tGB+Xes4rxHh/yIw38sTNe0kozQ64S3V/VIeWhDAJoRDR+kS9
+	6IDVVFLiIZwsFx1xiJAfmkpkTvJ+V5kvHAhAml+A1hy5kPVE2qB7Y1JptdEsmtV02WjE67RHVyW
+	yMfZeNiA==
+X-Received: by 2002:a05:622a:8595:b0:538:40e2:ba55 with SMTP id d75a77b69052e-5603dae6231mr48028631cf.0.1797425290361;
+        Wed, 16 Dec 2026 04:48:10 -0800 (PST)
+X-Received: by 2002:a05:622a:8595:b0:538:40e2:ba55 with SMTP id d75a77b69052e-5603dae6231mr48028301cf.0.1797425289931;
+        Wed, 16 Dec 2026 04:48:09 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb2c0bsm76149066b.45.2026.12.16.04.48.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:48:09 -0800 (PST)
+Message-ID: <3ea44c05-0536-4072-b9ba-23bfeaa3cc1e@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 13:48:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,299 +117,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 05/11] arm64: dts: qcom: ipq5210: Add C3 CPU idle state
+To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261106-08-dts-v8-0-d91401955039@oss.qualcomm.com>
+ <20261106-08-dts-v8-5-d91401955039@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261106-08-dts-v8-5-d91401955039@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: -NFBjqQ0_Cw5lvuAwnk7Ql_JZCz_Hnu9
+X-Proofpoint-ORIG-GUID: -NFBjqQ0_Cw5lvuAwnk7Ql_JZCz_Hnu9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX2QltiCfsZwMG
+ O7wsyxbnOE1+F/7RXZpytYeqmWnIPLWKcCzHWef4p+/mQ+ofidmXdYsr6KvlJMk5fF2RmkdfsdL
+ 0lnvZcrmb0ME4mXccanf4OVMK7btsnc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX1ud6Hivnh4Uc
+ DNpUmSkQegFDh2q3mtEaLP4PHqv+QuKR3YxG2Nslvq6EzuIw3Nnyi4PN/FDE/hprrDwZOrUumSx
+ 9AK59HIuGjxh7WExYkvDWOrmKmjJ9BbrE9n0UiVdhdqDsbovF5NAJbgPqFgvEmsx1IwW2Shx8AE
+ CbOZALvvOGlqqfA2QfoNtsks1F9LQEWwAMLjH/CxrwKr8h5gKjz8d68ZCIsyxW6v20E2Jnsu/Fs
+ 2D1aC97VRdfFu0QBZ6NjnEpsG5SrbdV8Eef/NJKYS9Zk6t3J7gU4TUgplULaY1Y6Q+yegvLWVDs
+ QQYzKCXC0l6SyL3f1nMjnyYyfTE4yJQ4Zc3CMc2FaObGaJHZWJRf5dpsK2CUw1mkCBHy/MARkp2
+ e1CYIvspiVSJoSs95kTfpqbm1vANN+4oRlGzD0muhwf1n3gMpwZUmaSczUHgNGM5vNL4MkHMsHw
+ OVEBkDIswmNWjY8ygsA==
+X-Authority-Analysis: v=2.4 cv=M/bYuCws c=1 sm=1 tr=0 ts=6b22888b cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=nrBEOW1yvF5CWuHdwYQA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 adultscore=0 malwarescore=0 spamscore=0
+ suspectscore=0 impostorscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160050
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On 11/6/26 10:20 AM, Varadarajan Narayanan wrote:
+> Add the PSCI-backed C3 idle state for the Cortex-A53 CPUs and wire it to
+> all CPU nodes.
+> 
+> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+> ---
 
-Critical: 0 · High: 2 · Medium: 1 · Low: 1
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] net: igmp: blocking memcg pre-allocation loop in ip_mc_add_src()
-  under RTNL
-- [High] net: multicast: device-down tombstones bypass memcg in
-  ip/ipv6_mc_down()
-- [Medium] Deleted group and source records are now allocated with
-  GFP_NOWAIT | __GFP_ACCOUNT on every socket-driven leave, close and…
-- [Low] In net/ipv6/mcast.c ip6_mc_add_src(), sf_setstate() now gets `gfp
-  & __GFP_ACCOUNT ?
-
---
-
-net: multicast: account device records created by sockets to memcg
-
-This patch charges the IPv4 and IPv6 multicast group records, source
-entries and deleted (tomb) records that socket operations create to the
-memory cgroup. Group and source records use GFP_KERNEL_ACCOUNT. Deleted
-group and source records from socket operations use
-GFP_NOWAIT | __GFP_ACCOUNT and are skipped if the allocation fails.
-
-> diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-> index 27ba0cdcc3424..20ac35e8b3fbe 100644
-> --- a/net/ipv4/igmp.c
-> +++ b/net/ipv4/igmp.c
-
-[ ... ]
-
-> @@ -2477,7 +2503,8 @@ int ip_mc_leave_group(struct sock *sk, struct ip_mreqn *imr)
->  		*imlp = iml->next_rcu;
->  
->  		if (in_dev)
-> -			ip_mc_dec_group(in_dev, group);
-> +			__ip_mc_dec_group(in_dev, group,
-> +					  GFP_NOWAIT | __GFP_ACCOUNT);
->  
->  		/* decrease mem now to avoid the memleak warning */
->  		atomic_sub(sizeof(*iml), &sk->sk_omem_alloc);
-
-[Severity: Medium]
-Could leave reports now be lost much more often than before?
-
-ip_mc_leave_group() and ip_mc_drop_socket() used to call
-ip_mc_dec_group(), which passes GFP_KERNEL. With that flag the tomb
-record in igmpv3_add_delrec() practically never failed.
-
-GFP_NOWAIT | __GFP_ACCOUNT cannot reclaim. Once the cgroup is at
-memory.max and the per-cpu stock is used up, try_charge_memcg() fails
-the charge, even when the usage is reclaimable page cache:
-
-mm/memcontrol.c:try_charge_memcg() {
-    ...
-	if (!gfpflags_allow_blocking(gfp_mask))
-		goto nomem;
-    ...
-nomem:
-    ...
-	if (!(gfp_mask & (__GFP_NOFAIL | __GFP_HIGH))) {
-		ret = -ENOMEM;
-    ...
-}
-
-For IPv4 the call chain is:
-
-ip_mc_leave_group() / ip_mc_drop_socket()
-  __ip_mc_dec_group(..., GFP_NOWAIT | __GFP_ACCOUNT)
-    __igmp_group_dropped()
-      igmpv3_add_delrec()    <- returns early when the allocation fails
-
-For IPv6 it is:
-
-__ipv6_sock_mc_drop()
-  __ipv6_dev_mc_dec(..., GFP_NOWAIT | __GFP_ACCOUNT)
-    igmp6_group_dropped()
-      igmp6_leave_group()
-        mld_add_delrec()     <- returns early when the allocation fails
-
-igmpv3_send_cr() builds TO_IN/BLOCK records only from in_dev->mc_tomb.
-So no leave report is sent, and the upstream router or snooping switch
-keeps forwarding the group until its membership interval expires (about
-260 seconds by default).
-
-The test notes below the commit message say that closing a socket with
-8,000 memberships in a cgroup kept at memory.max by page cache left
-4,271 IPv4 and 2,847 IPv6 groups without a deleted record. That looks
-like a common steady state for containers, not a corner case.
-
-The same downgrade also affects ordinary source filter changes, not only
-leave and close. ip_mc_del_src() and ip6_mc_del_src() hardcode
-sf_setstate(pmc, GFP_NOWAIT | __GFP_ACCOUNT). ip_mc_del1_src() and
-ip6_mc_del1_src() allocate dpsf the same way. These paths are reached
-from IP_DROP_SOURCE_MEMBERSHIP / IP_UNBLOCK_SOURCE through
-ip_mc_source(), and from ip_mc_msfilter() / ip6_mc_msfilter() when the
-old list is removed.
-
-When dpsf cannot be allocated in ip_mc_del1_src(), rv stays 0, so
-changerec can stay 0 and no report is scheduled at all.
-
-Before this patch, IPv4 ip_mc_del1_src() and sf_setstate() used
-GFP_ATOMIC, which includes __GFP_HIGH. IPv6 ip6_mc_del1_src() and
-mld_add_delrec() used GFP_KERNEL, so tasks that are not in a limited
-memcg also lose direct reclaim there now.
-
-The commit message says:
-
-  "That also happens while the cgroup is at memory.max with reclaimable
-  page cache, mostly when a socket with many memberships is closed."
-
-Its rationale covers leave and close under RTNL or mc_lock, and
-do_exit(). It does not cover the setsockopt source filter paths or the
-kernel users that call the leave functions (VXLAN, TIPC, address
-auto-join).
-
-Could these records be kept reliable while still being charged, for
-example with a bounded fallback, or by leaving the tomb records
-uncharged?
-
-[ ... ]
-
-> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-> index a9f2e474fad05..0dcc4501df177 100644
-> --- a/net/ipv6/mcast.c
-> +++ b/net/ipv6/mcast.c
-
-[ ... ]
-
-> @@ -2609,7 +2619,7 @@ static int ip6_mc_add_src(struct inet6_dev *idev, const struct in6_addr *pmca,
->  			   pmc->mca_sfcount[sfmode] + 1);
->  	err = 0;
->  	for (i = 0; i < sfcount; i++) {
-> -		err = ip6_mc_add1_src(pmc, sfmode, &psfsrc[i]);
-> +		err = ip6_mc_add1_src(pmc, sfmode, &psfsrc[i], gfp);
->  		if (err)
->  			break;
->  	}
-> @@ -2636,7 +2646,8 @@ static int ip6_mc_add_src(struct inet6_dev *idev, const struct in6_addr *pmca,
->  		for_each_psf_mclock(pmc, psf)
->  			psf->sf_crcount = 0;
->  		mld_ifc_event(idev);
-> -	} else if (sf_setstate(pmc)) {
-> +	} else if (sf_setstate(pmc, gfp & __GFP_ACCOUNT ?
-> +			       GFP_NOWAIT | __GFP_ACCOUNT : GFP_KERNEL)) {
->  		mld_ifc_event(idev);
->  	}
->  	return err;
-
-[Severity: High]
-Does this loop do more allocation under RTNL than it needs to?
-
-Every caller of ip_mc_add_src() holds RTNL: ip_mc_msfilter() and
-ip_mc_source() under do_ip_setsockopt(), and ____ip_mc_inc_group() on
-the join path. The loop now allocates sfcount ip_sf_list entries with
-the caller's GFP_KERNEL_ACCOUNT before pmc is looked up, and before it
-is known how many of the sources are already on pmc->sources.
-
-For IP_MSFILTER and MCAST_MSFILTER, sfcount is newpsl->sl_count, which
-is only bounded by net.ipv4.igmp_max_msf and net.core.optmem_max. Both
-can be raised from inside an unprivileged user and network namespace.
-ip_mc_msfilter() calls ip_mc_add_src() with the whole new list before
-ip_mc_del_src() removes the old one. So when a filter is replaced by a
-list that overlaps the current one, most of the preallocated entries
-are never linked in and are freed again at out_free. The same happens
-when pmc is not found and -ESRCH is returned, which ip_mc_source()
-treats as non-fatal.
-
-Each 4-byte source address costs a 64-byte slab object charged to the
-memcg. When the cgroup is above memory.high and the task's
-memcg_nr_pages_over_high exceeds MEMCG_CHARGE_BATCH, a blocking charge
-handles the overage inline:
-
-mm/memcontrol.c:try_charge_memcg() {
-    ...
-	if (current->memcg_nr_pages_over_high > MEMCG_CHARGE_BATCH &&
-	    !(current->flags & PF_MEMALLOC) &&
-	    gfpflags_allow_blocking(gfp_mask))
-		__mem_cgroup_handle_over_high(gfp_mask);
-    ...
-}
-
-That runs reclaim_high() and can sleep in schedule_timeout_killable()
-for up to MEMCG_MAX_HIGH_DELAY_JIFFIES (2 seconds), here with RTNL
-held. With a raised igmp_max_msf, one setsockopt(IP_MSFILTER) charges
-megabytes of ip_sf_list entries and can go through this path several
-times. It can be repeated with the same source list without any net
-memory growth. RTNL is global, so link, address and route changes in
-every namespace, including init_net, stall in the meantime.
-
-Before this patch, ip_mc_add1_src() only allocated an entry for a
-missing source, with uncharged GFP_ATOMIC, so it never entered memcg
-reclaim or throttling. The commit message moves the leave and close
-paths to GFP_NOWAIT to avoid reclaim and throttling under RTNL, and the
-add side seems to bring the same problem back in a larger form.
-
-Near memory.max the unconditional preallocation can also fail with
--ENOBUFS, reclaim, or invoke the memcg OOM killer for a filter update
-that needs no new entry at all.
-
-Could the preallocation be limited to the sources that are actually
-missing? For example, the missing sources could be counted under
-pmc->lock, the shortfall allocated after dropping the lock, and the
-loop retried if the list changed.
-
-[Severity: Low]
-Is GFP_NOWAIT needed for these records on the add side?
-
-ip6_mc_add_src() runs under idev->mc_lock, which is a mutex. The
-setsockopt paths that reach it do not hold RTNL:
-
-  - __ipv6_dev_mc_inc(), when joining an existing group
-  - ip6_mc_source(), for MCAST_JOIN_SOURCE_GROUP and MCAST_BLOCK_SOURCE
-  - ip6_mc_msfilter()
-
-A few lines above, ip6_mc_add1_src() gets the caller's full
-GFP_KERNEL_ACCOUNT, so it can sleep and reclaim.
-
-Before this patch, sf_setstate() used kmalloc_obj(*dpsf), which is
-GFP_KERNEL. Now, if the charge fails at memory.max, sf_setstate() does
-this:
-
-	dpsf = kmalloc_obj(*dpsf, gfp);
-	if (!dpsf)
-		continue;
-
-The MLDv2 state change record for a source whose state just changed is
-then never created. For example, a new any-source join on an EXCLUDE
-mode group that un-blocks a source would not send ALLOW_NEW_SOURCES.
-The router keeps its stale state until the next general query.
-
-The commit message's do_exit() and leave/close rationale does not seem
-to apply to a setsockopt add. Also, "no source addition failed" in the
-test notes seems to cover ip6_mc_add1_src() but not these records.
-
-Could the add paths pass gfp to sf_setstate() unchanged?
-
-[ ... ]
-
-> @@ -2811,7 +2822,7 @@ void ipv6_mc_unmap(struct inet6_dev *idev)
->  
->  	mutex_lock(&idev->mc_lock);
->  	for_each_mc_mclock(idev, i)
-> -		igmp6_group_dropped(i);
-> +		igmp6_group_dropped(i, GFP_KERNEL);
->  	mutex_unlock(&idev->mc_lock);
->  }
->  
-
-[Severity: High]
-Are deleted group records of socket-joined groups still created
-uncharged when the device goes down?
-
-ipv6_mc_down() and ipv6_mc_unmap() pass GFP_KERNEL here, so
-igmp6_group_dropped() reaches mld_add_delrec() with GFP_KERNEL. It
-allocates an uncharged ifmcaddr6 on idev->mc_tomb for every group on
-idev->mc_list, including the groups that sockets joined and that
-mca_alloc() now charges. IPv4 behaves the same way: ip_mc_down() and
-ip_mc_unmap() call igmp_group_dropped(), which hardcodes
-__igmp_group_dropped(im, GFP_KERNEL), so igmpv3_add_delrec() puts an
-uncharged ip_mc_list on in_dev->mc_tomb.
-
-After that, ip_mc_down() clears mr_ifc_count and deletes mr_ifc_timer,
-and ipv6_mc_down() calls mld_ifc_stop_work(), but neither frees the
-tomb list. ip_mc_up() and ipv6_mc_up() only remove tombs that match a
-group still on mc_list. Inside an unprivileged user and network
-namespace, a task can:
-
-  bring a dummy device up
-  join N groups from a socket       <- charged group records
-  bring the device down             <- N uncharged tombs
-  close the socket                  <- charged records are freed
-  bring the device up and down again before the ifc timer or work has
-  counted the tombs' crcount down to zero
-
-The uncharged tombs then stay on mc_tomb until the device is destroyed,
-while the cgroup's usage drops back to almost nothing. Repeating this,
-or using more devices, grows slab outside memory.max. That is the
-kind of growth this patch sets out to charge.
-
-These tombs were uncharged before this patch as well, and the commit
-message says that link events keep their current flags. But these
-records are copies of groups that sockets created and that are now
-charged. Is this gap intended? Should these tombs be charged like the
-group they copy, or should the down path release them once no report
-can be sent for them anymore?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213144523.2577371-1-x-professor%40outlook.com
+Konrad
