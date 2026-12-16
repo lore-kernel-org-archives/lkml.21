@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797437248;
-	b=jyhHkjEOP5I+ah20AJIO+jT9iPWgR8JkXO19LPZIcih58VwWUiWxmPmX8pieeNkAP5LF
-	 unQCMsq6xOjpXS0cr9kNh5JWLZyxyvaT0WincNk7T4NGNItfjeUjGmCvW5q1wolxZ3cXx
-	 rclVSoffUb0WbuwtBn9zjG0mcYnPz+pqVS879C4YdlGsFTvhbpHHCzGnM5z2upuXMBQx6
-	 v66JZdTtWZmG37IgGqeYcOK/jyxsEj6EWekqwfhauFuw7eantan2K+rypjlclgftN6FnR
-	 FmhKxOu/OG/b7cHumT2T39qqrDGqVv/O31ftOkaK/D9kCNnKGA2qBgJyDIvnKfmABAw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437248;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=L7aVdCt1qGFzWA1Nzk3NmSMlwQ+9gw1fX6zwx0waR9Y=;
-	b=WSxoWB5dtxLJyAYCd4Ewq8FT9+t5sQ+n91F8FNPoF+Fz21ZjBL1AeYPqgmD7dgL37iag
-	 XItMBiPecK3Wf9pmSVlKVTe8bMWHVOdTe1uecduSmE+ZnfZkMpJ3eFsbHddlOe49i0XZ9
-	 oVLa/zl2bxh9b7xV9cdmeJU9RAKaOB0QUgAoul7pZpOEuJTtjAcf/kgkdB3gKJDG2ULI+
-	 WxoodTemFo8MJfPlPevV5oLFxbBXHoWMIdQGsH4HFKbHUCfx63tQ8xj2zWuylc79enVhq
-	 MsRXFc1QModbwhLBp8lnfw7Xot9sZI76WhdWwLH/iaQpOLUDqUkeGD8UlUw13YUUADA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZV6mcQuE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797437250;
+	b=5YuIvAsO20pMSgqZFlrgzvdh9X73tI1Pa2YY8Bu/a5ojqWcXjQRLvsCqOExksJAN3aFI
+	 TPON4e+VwLfn9Ci7g/fBpeNn69U+N23E03wEzqATwI/jecJLuh9hrS6+HzGOPsUAWP+wo
+	 o+syUGbsI0FfPXZntiNnewlE/PduNvq245uWcTw8JvPwwE0ixUE89a1sqdM5bfWKD/IC8
+	 wef5dHLZdIynHtl4TPPAvTIhSWo1mmPT/l5ySXwvkXj1I55z1K1eyu7ffnGcYjB0WvN+r
+	 gPJa3oUJndFzHaBol18T+Nv0WtmdIBG804p19oqshr1cZypJqiJakvHqe4EeltnDZsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437250;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Yw1Nl4Bj0/1oFvybn2LKt9ZAmJHT0p7B+Pxp00vPgU4=;
+	b=P86xYS5n81HPIHKDADS0Cwmts1eee+kuZ7DkucQdm1UCvLsFxQph/3u/ZNCWJtrmO9Kf
+	 mv6GQPhdDW/N50oRe4v/tR3OnRq3xYfx9LTLSzX121nE51WQCnkp7IBAkMci0jb/2uXto
+	 K8iTvK77khbxdkbTVTFdIEjV98+jmOSovUEKKoewidHL0KRwY9FjI5OetnpuKaz2IVqM/
+	 Znf3UK01UzRvTcTpldHCVknzE90KfVKks1MdCyNN4mgEsXJqnhflQVQgHhFd7p5NrDnbY
+	 NStD2uj94w0P/N+iePraIzChbypTfpzGVn+bnXPZigLCQTEcHtW8QUC5cfThYvhPwDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ig3e0dNJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3E860A2623
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3E860A2623
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4360160A2635;
+	Wed, 16 Dec 2026 16:07:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZV6mcQuE
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-91e7fc8265aso20933136d6.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:07:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797437246; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nBYrtRZ+56ArGZCRmSS6GoAxcUTxfLBtFJdvtr3ArJr9JodZhlC/tRhlNRQPUXCvbR
-         4aTMCCwomHAL8Y71pnEVeKG7RnwqvRfrCneOT3LnB5kcY6Xv6+B8EqBALf2PnVaHKkpf
-         IqPt8LyAb8E2SYI/Of69i6LvsVw0CqIpvvLuHThTxKFbbfF1iydao0YaaQV1LA27DHMo
-         VZ+kCxvr2L6GCMFG4ovhb6tNa86JjLLmYv9JxJJWyqVpyUnHwsUiOr85XxNYC7WDwpaZ
-         Y9HKmagaFeaBH577CVdri1WHkC5GrG6c7Vn39I3T4JjEtXwYLL6nUP5jRqNLdH395cYw
-         kQug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=L7aVdCt1qGFzWA1Nzk3NmSMlwQ+9gw1fX6zwx0waR9Y=;
-        fh=kQtmwja7yT3ISyG8DYp/qhOg2eLIlQS2N10S7Ax+k2E=;
-        b=YgWTxeUq6xtzcwvQXVJW4nrPke4JPsLN9xu8+dE8DjM4hIk2Y+Io/rz9zXOGwZaImF
-         eELR+q0F2YMrCsT5S7vcWEvMaW+pnnKGKw0NJgtK2+D8i4AQwik41bynKUiEwARTCqOe
-         SwaWbpG7/4h5+g6yp4sVt+4zcbn+UNpQ/12CnS1LlLHMHL3z1/68utORDPEh9enBrhrA
-         vHgMjEtSWzTCkjBIttgAZmpuQYI4lDh3bgebmfGVqiauCxgAmM8ojsam5vGyH5KP3VGs
-         xnPlX1G9JnLL7w9+bk8NL9qWhU/jYBSo26O3BiqnhtliPvDa/uzMXKT5qQ2qhE6bwDe/
-         NdKg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797437246; x=1798042046; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L7aVdCt1qGFzWA1Nzk3NmSMlwQ+9gw1fX6zwx0waR9Y=;
-        b=ZV6mcQuE8nFWb43rxjgBNP7Dxq6J8qvR3ueL0CC+Z3Zepxl/WNLDfMRvcgGFqB/ub0
-         LtoqAY3xpVeN7QmhCwYD2gZxvQTOE3DXkEqyiWbfD7d9ehf+I1rGSkSf6Dq1EnlrAySQ
-         1T20KyziI3PnbjK8GIMgtl8P9roKewbmmNR7IwStFQJt6/uft0urdZBIRxf+H1idbx3a
-         cj9UC0lrLx/0LtVyJiSTG8O31yNURuFdKonloCfK4vqoc+QOrI4u/3mXn9eOGyqlbVZ1
-         tWGPEE5XZoTYYLwq1EHyiGiSpyZn8eO1wBP1AvMfNocS3f2e5UvHHbIBT40ociepGiG8
-         R+hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437246; x=1798042046;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L7aVdCt1qGFzWA1Nzk3NmSMlwQ+9gw1fX6zwx0waR9Y=;
-        b=RRXSSVnirQXo3g1SRsV38GCP6N6AFj0f0IsaReTcD23+dXQPwmU22irlWRNEXv9IPh
-         pqqRCkt851NjNvIHCcIoD3lsUGxUUUpPDZeD2h0b81KXsIW0I4pabL5t9FI/H22yHeLR
-         5roWXc+mgRJyDnCPNyRBp9FD2LGlktYNYHl9XyAAIz2srUTSFf9aJZB4wDXAMajp6PAB
-         uW1LX5HMmlZNghE93rLQd+QlAFEHir0KdRNIwOP/ui+6rJDN4sHAxEeeWCpIxTyNl1QI
-         /7OQ2nZNDwnmkm6HoMla2ptsa6xHvVDxemi3oBl79IuWOC5j32xNu91wN1pqGriMrkY1
-         r+HQ==
-X-Gm-Message-State: AB4q+uGhTFNOn3XPA5P4qDtYi4DnlM8XSeZcEMsFAD01bMb+3QnW4hXU
-	ixqkHcwaITsZJ5ZXaastKZ/Xg/VpRGe35+Wvev8NHDnigEcFzo7y0WIDAvGqApW1Yi9oP1yOhfu
-	efgciU1mYM6//gCuT0fjMNsIhb6P9BP0=
-X-Gm-Gg: AZFdTZfmQ/TxF6pKp58rMQO083YqKTd4/UjvphB2WcmzySJL8RH+kOgD09nHaj6Yf/l
-	V3Mr8LIInwb2ANLIhTXKM2BtWF4hMAU/aaifey6eikx0QRT1ao7YRoamxVd00OCW4Eu+Sx3cYDm
-	g2MOLdhcp4NmZt9DVjEY5ywm6hT8/qD65p9SfhmaBGQOXl1DcRfZBFFCIilDgv65llc+frOgLYR
-	xJB0fj0SUHakag4vklw4hAGb26ePYE3fmm0S30/IczTMnuRWIOrVOdcFtaq9Tf+O/YvxkMWlloS
-	olnVbzrbAJxCDh2aVDa3mU61wE8oAcAbCF9hJrgM3rv7SZUdNmbjq07CZV8gaSDM0qgnOkfvEQC
-	xq7dibTf7+8cLxMZkwvdtL8z+fJ5+kbxT0jjGuLJ2j6tmFjTFAXdF6kucw0FQlaqepuJ6TGmIZ7
-	X3rL5VZMjJeDYpBLyUObYZ6vi/IiS1QNcK7XemJexONSTMaFLYIknNwboKpiYm4pqFJxUqaGeFx
-	k3DxIs+pnSKN772dUS9aquIyv24qG/D3haf
-X-Received: by 2002:a05:6214:20ed:b0:923:c8f8:b7f4 with SMTP id
- 6a1803df08f44-9243581e7camr58455066d6.17.1797437246383; Wed, 16 Dec 2026
- 08:07:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ig3e0dNJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73DC81F0156B;
+	Wed, 16 Dec 2026 16:07:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437249;
+	bh=Yw1Nl4Bj0/1oFvybn2LKt9ZAmJHT0p7B+Pxp00vPgU4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ig3e0dNJ4/OA0umO+eoXrZmz/+3FxekNChOdTG814zAeeatt1vtNhtILn2gHIvjge
+	 ExpNQB/UYFZi8CETS65tZAAXzXhXGVU+7Ga1Lduilkemo21y2s4dzRywH1K/4ZAdjO
+	 z09ni/Hsa0xCbGiCbFLffDtWhiiSfHqDROIM73tk1cfkKWzj9vfFOoQkqPjJQ1Vm4F
+	 Atypi141MmTZzZ74jTq5n538S3+scJrMnzPFbgzBTMporBifMgN9mJW7rnP4HhXNzO
+	 9cIZt+itBTrf4sFs5nBGj3lXXWs+XaRAqI+PWtZYS7BSHbUspe05lIHQugmpzj+b/K
+	 cP/7g9MX9BVlA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v4 5/6] tracing/hist: Do not call event_trigger_unregister() on hist_trigger_enable() failure
+Date: Thu, 17 Dec 2026 01:07:27 +0900
+Message-ID: <20261216144524.46878-6-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261216144524.46878-1-mhiramat@kernel.org>
+References: <20261216144524.46878-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,68 +58,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216152913.51fb22c6@pumpkin>
-In-Reply-To: <20261216152913.51fb22c6@pumpkin>
-From: Uros Bizjak <ubizjak@gmail.com>
-Date: Wed, 16 Dec 2026 17:07:15 +0100
-X-Gm-Features: Aa3M54qjlujR-SxuF0spW8QFK5NsOPVWgVLursrKo5I1tdVxX5eJrp7vSSh9kD4
-Message-ID: <CAFULd4Y_Abca0Jh+xy1rn3aNux4c=0wGeHvHaTgY0atm9iMXNA@mail.gmail.com>
-Subject: Re: gcc sometimes spills the value of asm "m" constraint arguments to stack
-To: David Laight <david.laight.linux@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, x86@kernel.org, 
-	Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Nick Desaulniers <ndesaulniers@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 4:29=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> The kernel contains many functions that access memory from inline asm.
-> A trivial example:
-> long f1(long *p)
-> {
->         long v;
->         asm ("mov %[p],%[v]" : [v] "=3D&r" (v) : [p] "m" (*p));
->         return v;
-> }
-> which generates the expected:
-> f1:
->         mov (%rdi),%rax
->         ret
->
-> However if you stop gcc using the register that contains the pointer
-> rather than move the pointer to a different register it can spill
-> the value to the stack.
-> So:
-> long f2(long *p)
-> {
->         register long v asm("rdi");
->         asm ("mov %[p],%[v]" : [v] "=3D&r" (v) : [p] "m" (*p));
->         return v;
-> }
-> generates the unwanted:
-> f2:
->         movq    (%rdi), %rax
->         movq    %rax, -8(%rsp)
->         mov -8(%rsp),%rdi
->         movq    %rdi, %rax
->         ret
+Commit 92383cef6679 ("tracing: Undo the registration when enabling the
+histogram trigger fails") made event_hist_trigger_parse() call
+event_trigger_unregister() when hist_trigger_enable() fails, which in
+turn calls trace_event_trigger_enable_disable(file, 0) to compensate for
+the tm_ref and sm_ref leaks on registration failure.
 
-This is an LRA (register allocator) bug, and it is wrong-code rather
-than a missed optimization: when an earlyclobber hard-register output
-conflicts with the address of an "m" input, LRA reloads the memory's
-value into a stack slot instead of reloading its address.
+Now that trace_event_trigger_enable_disable() rolls back file->tm_ref
+and file->sm_ref itself on failure, calling event_trigger_unregister()
+from event_hist_trigger_parse() double-decrements and underflows both
+refcounts and can trigger an unmatched trace_buffered_event_disable().
+In addition, hist_trigger_enable() currently masks the real registration
+error with -1 (-EPERM).
 
-The workaround is to use a single-register constraint instead of a
-register asm variable:
+Unlink the trigger and update the cond flag directly in
+hist_trigger_enable() on failure, propagate the real error code, and
+release filter buffering and trigger_data at out_unreg instead of calling
+event_trigger_unregister().
 
-long v;
-asm ("mov %[p],%[v]" : [v] "=3D&D" (v) : [p] "m" (*p));
+Fixes: 92383cef6679 ("tracing: Undo the registration when enabling the histogram trigger fails")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+Changes in v4:
+ - Split trace_events_hist.c changes out of v3 [4/4] into a separate
+   patch.
+ - Keep `goto out_unreg;` in event_hist_trigger_parse() and place the
+   cleanup there.
+ - Refine the commit description.
 
-I will submit a GCC PR for the issue.
+ kernel/trace/trace_events_hist.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-Uros.
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index 7f5ec9ff19e5..3c018d4cdcfc 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6704,18 +6704,17 @@ static int hist_register_trigger(char *glob,
+ static int hist_trigger_enable(struct event_trigger_data *data,
+ 			       struct trace_event_file *file)
+ {
+-	int ret = 0;
++	int ret;
+ 
+ 	list_add_tail_rcu(&data->list, &file->triggers);
+ 
+ 	update_cond_flag(file);
+ 
+-	/*
+-	 * On failure the caller undoes the registration, and
+-	 * hist_unregister_trigger() can only find the trigger here.
+-	 */
+-	if (trace_event_trigger_enable_disable(file, 1) < 0)
+-		ret--;
++	ret = trace_event_trigger_enable_disable(file, 1);
++	if (ret < 0) {
++		list_del_rcu(&data->list);
++		update_cond_flag(file);
++	}
+ 
+ 	return ret;
+ }
+@@ -7004,8 +7003,11 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
+ 
+ 	return ret;
+  out_unreg:
+-	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
+-	/* The unregister frees trigger_data, skip out_free */
++	hist_data = trigger_data->private_data;
++	if (hist_data->enable_timestamps)
++		tracing_set_filter_buffering(file->tr, false);
++	if (trigger_data->cmd_ops->free)
++		trigger_data->cmd_ops->free(trigger_data);
+ 	goto out;
+  out_free:
+ 	remove_hist_vars(hist_data);
+-- 
+2.43.0
+
