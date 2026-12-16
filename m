@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797422691;
-	b=KEfiHVTjhGW+z53XbW4StOT55goXzCjF5wGzgNbwpXfyZlCuHlTB1iA9C6dm/oYxMAdP
-	 9IXoAWwDvzNaWEVbDXAVgv2sHjQf6MHATwhgx26wqmC307aA31K6+znMT3Osuo6JC2tNy
-	 twJwtMPXx7nYKhPBt9hQGhPvZm/jShWciGeevUxX+tcf45CeqmYDGuZhfBHxlQIqlVFjq
-	 DbZEJRsG8yOpkz0m5TMBdnD9hmJZpnfZjRlvVSbLD3V0LAbG9lpYZI0PQOlHQFaTVa2j7
-	 Fn7nsnBM4XEtmm/Xdltxphc06dz5ehQytSaJGHxcz9IlyWRIeiA2lKrYYjMhZKwKYuQ==
+	b=cgEvfH2BAxWi1vdF3R4wS63UIXfXGMfcKUewJFc0XwF9MltUa/al7jeij5vX7xaes/Ey
+	 M6VJb9dStaU2VSG+rMMPmqktLN/TYiPej4hwpdKPWFwd4DtOJEkktw5D1f2jQ5lv9lucN
+	 RnvvTi8gmi+3fqxoQj29l65j4Ff2HvNDWo+eJC9+G6QoS5py5FG3DvjswrVM9fSSnrI9p
+	 ZNsoAi0thHCEyl9xVoczPaHOkm8AHefvSTA1ysZUR/BSbk84YS5+RFV0BeZVWpL9MSan0
+	 xdJ/+/uiK0Fd9zSforbDrKsa5z5EdyK8ZIEXgIpL5ZbjIlPfkIXcN3La0uARq0hc8jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797422691;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=QWKulUoNEHLFATv2ksF+lwAQa8BWxWueT3fCe5T0GKY=;
-	b=0uC029CmO0cD/4JRE9kFsgHgTc+SlPpzq0C2Vje5D/JNU2mhruxc5MrdtT3mo1iUgZ96
-	 pTvxHXqIdXqkyulRdj22BDk3dMYciEOT66jfahK9a8wqAjTTBweC3q4phcOaKEoflv3M2
-	 XExwoVOehIvvbetIz+BkM69F5o9Mlm5hXqkcQJuSezo824AM6utM8bHVEbJxumEgk/XPk
-	 WboqDz5CLTYsGt8VcP18CghV4lR9j/2uxwsSVBpgmhDw94oYxOriMbTy50iainXh+V/Bk
-	 JVmBCSqNYW/7HvogZsFVoEmHKvebBE9JTGFxwLyv4p5K44sdMCAZe8L5GAKsqrAxA9w==
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=WC3025YmPBQztS8lRbYqVqr3exbnqXlXP3yMi9tqwQE=;
+	b=4pk8mrwqGwnZtA6UN3CCWzrAGPirIgc/jR/ZP1HpsE5LbJWD5btjN80mSMOpZO6oaNLd
+	 mYIv8t6y4LDnun1PJFZgBz4fg5Sn6fTbYBMTg2H/AY+BnJO3zkTC55CiUN6r3+neCEIO8
+	 VSQhUcKAYvFNYwP1gUbxPh4R7XyWYpElRRRoKJWTfh/mMRGkUakzlAhUcfhrJVNcNEby9
+	 JgmJQb0cdqs+0H6rGpqGEk2U8AAPEm0S97FeKc9YPQTCCym1saMq2394jW/HqiT3QxDFE
+	 AFS1lUNH8w5XroUd8Uc0UzQuo4mUDKvuDBhd9WqzRdtLIhrlJtQrRJnkjJsQZkOslrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gI4xMTjM;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=F7GxgOVL;
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 871D5606A697;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE09606A68F;
 	Wed, 16 Dec 2026 12:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 871D5606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE09606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gI4xMTjM
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=F7GxgOVL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
   t=1797422691; x=1828958691;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=QWKulUoNEHLFATv2ksF+lwAQa8BWxWueT3fCe5T0GKY=;
-  b=gI4xMTjMmH6llJMPeArR047QWB2fTrkcIwbXG6IgL2haHE/318rKPuKA
-   Z0ei4zrR5e9mSpaSx7L5TcnHGuYLYOiZ0zvKSWhUcY0gDeA8qB+2V/gE+
-   BGSOP4H4CgLt9CUGpG3Yr5sUybu1XRrJEXg2ZrWoSUKrRLsyWnMy5u24E
-   eaKY0k3lLC1owMcMqFup3YfeHhphmna2Im6HVIiWcdfxmTl403XLJpo6f
-   qYIa5alpt4vnTDU1pAtDu5pyJFkbTzKDQD+nf5f2Kq80jzRoSRdbuO+Pt
-   B5uFIf6/4dZx9p9toDG/UBmfDPvOsTdZZWxf+XaPo9GybRYtZmgilUKLL
-   g==;
-X-CSE-ConnectionGUID: b2GrW4jCTEuMFwCqg/X99g==
-X-CSE-MsgGUID: 5nCQCNJEQ2mHMJSY8RICFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6529170"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6529170"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:04:43 -0800
-X-CSE-ConnectionGUID: QOJ0NEzPQtmO3gZwNpggGQ==
-X-CSE-MsgGUID: SGo8s4+yTRym4bmnsA/4TQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17413382"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:04:40 -0800
-Date: Wed, 16 Dec 2026 14:04:37 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v3 2/9] iio: adc: ad7793: sort includes alphabetically
-Message-ID: <ayJ-VbyOREjnuYin@ashevche-desk.local>
-References: <20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com>
- <20261216-iio-adi-legacy-platdata-v3-2-e1f7fe5e40b4@analog.com>
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=WC3025YmPBQztS8lRbYqVqr3exbnqXlXP3yMi9tqwQE=;
+  b=F7GxgOVL+N4hdp6QnGjjzYVpqYP7PJ3SbqPUorzze3o3EEPY3E1i8DXV
+   gKmcnuUjPtfzRoLwZpEWiVnxPR8N+gCgTdao+/fPPGw8+FqSAr0rpdzH/
+   k8ModCCtCa8flwwHa8jQT3dpJX4OoAvruBYKfqXfNVbDRSKAPh1V7/D5C
+   HI1B+Hu38Ep5ZZof4PQgID2nuf+PNyAQ5oq2bHrLliPGjq5jW8py5TTvA
+   h4NSi0mov9HgZtQ4tGkN1/anu7kwsF3qU79cqRgIP6uzc/tJeg5rTScwO
+   fIMG4zeskG54ww4e+wPA1TVT908/mKUilnMWK2wDdprq1dqAhmN+f+Zkw
+   w==;
+X-CSE-ConnectionGUID: //DzoxJ7QumtV+KfojOPIw==
+X-CSE-MsgGUID: sAGHLrVEQRutrIGzAQn14g==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="36660750"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:04:48 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:7306]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id ef218a60-27b5-49cc-9154-5b1ef7f429b4; Wed, 16 Dec 2026 12:04:48 +0000 (UTC)
+X-Farcaster-Flow-ID: ef218a60-27b5-49cc-9154-5b1ef7f429b4
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 12:04:48 +0000
+Received: from dev-dsk-avivb-1a-8cc559d6.eu-west-1.amazon.com (172.19.102.34)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 12:04:46 +0000
+From: Aviv Bakal <avivb@amazon.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+CC: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, "Lukas
+ Wunner" <lukas@wunner.de>, Kuppuswamy Sathyanarayanan
+	<sathyanarayanan.kuppuswamy@linux.intel.com>, Bjoern Doebel
+	<doebel@amazon.de>, <linux-pci@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Zeev Zilberman <zeev@amazon.com>,
+	<stable@vger.kernel.org>
+Subject: [PATCH v3 2/3] PCI/PM: Let EARLY fixups mark PME from D3hot/D3cold as broken
+Date: Wed, 16 Dec 2026 14:04:35 +0200
+Message-ID: <20261216120436.3025160-3-avivb@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261216120436.3025160-1-avivb@amazon.com>
+References: <20261216120436.3025160-1-avivb@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,47 +88,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-2-e1f7fe5e40b4@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Wed, Dec 16, 2026 at 11:12:32AM +0000, Nuno Sá wrote:
-> Sort each group of includes alphabetically, so that the following
-> changes can add new ones in the right place.
-> 
-> No functional change.
+Some devices advertise PME from D3hot or D3cold but do not send it.
+pci_pm_init() reads PME_Support after the EARLY fixups and computes
+bridge_d3 from it, so a FINAL fixup that clears pme_support comes too
+late: bridge_d3 has already been computed from the advertised value.
 
-There are a couple of nit-picks below, after addressing them
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Add a no_pme_d3 bit that an EARLY fixup can set, and have
+pci_pm_init() drop the D3hot and D3cold bits when it reads PME_Support
+for a device that has it set.
 
-...
+Suggested-by: Lukas Wunner <lukas@wunner.de>
+Cc: stable@vger.kernel.org # 7.3.x
+Co-developed-by: Zeev Zilberman <zeev@amazon.com>
+Signed-off-by: Zeev Zilberman <zeev@amazon.com>
+Signed-off-by: Aviv Bakal <avivb@amazon.com>
+---
+ drivers/pci/pci.c   | 2 ++
+ include/linux/pci.h | 1 +
+ 2 files changed, 3 insertions(+)
 
-> +#include <linux/iio/adc/ad_sigma_delta.h>
-
-This is too specific one, it doesn't belong iio group as is.
-So, leave it as is.
-
-> +#include <linux/iio/buffer.h>
->  #include <linux/iio/iio.h>
->  #include <linux/iio/sysfs.h>
-> -#include <linux/iio/buffer.h>
->  #include <linux/iio/trigger.h>
->  #include <linux/iio/trigger_consumer.h>
->  #include <linux/iio/triggered_buffer.h>
-
-With the above, add a blank line here...
-
-> -#include <linux/iio/adc/ad_sigma_delta.h>
-
-...and here.
-
->  #include <linux/platform_data/ad7793.h>
-
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 20eedbce0029..77c5f6da5d9a 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -3268,6 +3268,8 @@ void pci_pm_init(struct pci_dev *dev)
+ 	}
+ 
+ 	pmc &= PCI_PM_CAP_PME_MASK;
++	if (dev->no_pme_d3)
++		pmc &= ~(PCI_PM_CAP_PME_D3hot | PCI_PM_CAP_PME_D3cold);
+ 	if (pmc) {
+ 		pci_info(dev, "PME# supported from%s%s%s%s%s\n",
+ 			 (pmc & PCI_PM_CAP_PME_D0) ? " D0" : "",
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index aa3765a20a96..fefc82ef8d0b 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -419,6 +419,7 @@ struct pci_dev {
+ 	unsigned int	d2_support:1;	/* Low power state D2 is supported */
+ 	unsigned int	no_d1d2:1;	/* D1 and D2 are forbidden */
+ 	unsigned int	no_d3cold:1;	/* D3cold is forbidden */
++	unsigned int	no_pme_d3:1;	/* PME from D3hot/D3cold doesn't work */
+ 	unsigned int	bridge_d3:1;	/* Allow D3 for bridge */
+ 	unsigned int	d3cold_allowed:1;	/* D3cold is allowed by user */
+ 	unsigned int	mmio_always_on:1;	/* Disallow turning off io/mem
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.50.1
 
