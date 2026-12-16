@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447469;
-	b=UYuARbg/PruWZO/5MJukE3XqadZ8OZNaYtNqgeAs16F++KHqsGiUirh2ep2gwfxs9j4Z
-	 zRUm8jFCXglNorHVNeKzXfJTzByCkM7MFQiswJC93BgNVxCW3+2x06BI2PDOcQBS7xFsR
-	 UUhff+eEZCjUlj96oMvH/3mD+MgSVG/eg1ZaE+PDIvz+RtHFBh1aelVhCCOXjFi52bY+O
-	 cJfV1nEwar8udKR0Dpt7qMZhQqzRg4txU4RkE3YHiF0bYkK84UDMAOo5P8cVltadUHHoa
-	 45W3pyyZs9wV0qaSJc+MqAXAiX94xkvfnz6Z2DyN0A4PvcmMjrzKHiTUVEYfYoCrBvg==
+	t=1797447543;
+	b=kWEHvL9Mu5qrRIOeNLf1y8mnm12pXcsO+7dO8EFaAS/daUacKIyre9KPaJgCxYFQU95e
+	 QbcA7AHLPrpCjTDVmz9L1vPo7rSXhuOPipbl8YWOhXdQkE75aUXTaGXKLmnU/8+8bRE4c
+	 IKjvzBRhDcvji968Q1BlZ73/Vh3TzKOB5MtK9dEXIFOzufXL7ueXu3+cEK4Ou8CE/rJSV
+	 /Zd5msFA4LPoOHBCRdin/Ub36LVf9pTV+DMW1N2m9pkeYxnWaYKZNBNlZVNM7VjIdcx20
+	 j+2vu6IFZTxbGk5qyko/u163GC1AtAQT1wwrGiA/pU/MP/O2sMTQrQ206fj4xFN019w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447469;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=n+H8MgvBXSxGrSt874smKNPNyNX0OldfJMvaESWClvU=;
-	b=N1dwqqtiH0z4RJn5MlPW1DG7CvRVoa27eZJKfkj3Lb4ep9d0A8bkroG9fepSU5OZg09l
-	 WeHEVKwsvEJM6xUxls+RbKLNepBndukSs2NjbrqQl9Z3dNJO7DMtbVaxNAHQU+luVQm4H
-	 LzI43PkL74GXBLjCElWPlShr/LaHZdjIoADF4Wv1cHEDKS272XJZAY73OqaWC7hBpkiPC
-	 vITfVN5pXN97wLSvf+1HntsWKEFPV3eBk+TDbDJmr5zU6CKeEqWFfYXW69p4FPScpvpkz
-	 86grMCw0uuCrFdKoXpuU4zajBcCIsqQQrpK4U4QQunD+kn47WDwnFU3wP4gD2EPf2TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447543;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZKichylIECV7EZUWIkhNnj03etdHcsYJdGniajcQbnA=;
+	b=emJjTXOqPmVwAXzyeltu7fOFDTXrvKt0HLo8+uSCDRmo9htIbiI5Ot+0o/LYoNUMXqH0
+	 h2GpD/gzqrTxSTKPd66sCrSqexcuVta2xZqWiqRbGIOPqYz+s9vEx2q9AdL64rbyasebJ
+	 kS0dHz0wdUpInDF3EUJ623/wR0Z4y3KPEzj1I9FQvwFi7MBeNdLf+3AXSYVTNvyvmToPB
+	 UYo6066aaSeae49YD8t7QpiCIzGb3qD6daqgtkdFIfRW7lAOBxHi0Yjm1Bfjnw/XjdxcQ
+	 h7xveg4D7Z+c5M0V3Cf8Ut2+27lk0LkBMaRgqBnVozrbo4yE6odg8c4EBSxXf4Y09yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=p5YkbSR6;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZE7Sy1u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8A5606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB8A5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54C8606A31D;
+	Wed, 16 Dec 2026 18:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=p5YkbSR6
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso15101335e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:57:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797447467; x=1798052267; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=n+H8MgvBXSxGrSt874smKNPNyNX0OldfJMvaESWClvU=;
-        b=p5YkbSR6SZc+s8tuTd1Lsw0zx4XTHL5yi9CDgvheaRd21aS/kxbgqrs5+yYrGAULJb
-         uzZRdwOvLkhs+1JBwPvhIfI7t6oqBj04H8fAA4smtnutnm0CU9iu/ZvtDC51VhUU495C
-         9O5F2jwgiJCqFc0TXdISflIwhfq3Czl4qvMq4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797447467; x=1798052267;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n+H8MgvBXSxGrSt874smKNPNyNX0OldfJMvaESWClvU=;
-        b=fjyHN429gW1AlXlvfXNlzJEuOFOAKtsAu4mXj244G9O3OkPelppYQo/njqsC7w9hL8
-         PA6bSvoS95iWG8XqKzBfqbwwKYf7RamGFwQJHGjYn+YEsSac8lf0CNXK8+4yqSQr6JUZ
-         eE/t9DeRQIHirO8PjMlZdV0q+UqdKgvai8Ww2mMd3yL8rgP0PTEnqKjxj25wYlVKOX5t
-         x4ghHV1dsiSeYw/W6IrATAj4Q5C8Zjf+NqJbgXXvH8ldU1/mijFCaIDiapqKMq9Tkqk6
-         Xhyrxbs+grDdrT2rKO2ldVA958ll0Oa+CEIMrjksQw4moljjFI+gn6qkkfRQtXgKFgiP
-         K91w==
-X-Forwarded-Encrypted: i=1; AL+hErF+cSQiH4riXmzTFTTR1saUDwmQeRAi3yPBChE4cooD6L6ltiKCKy8rFA6KI+ZoJwBeV2g06Wi+argecxE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/vnXWZNc8oodpGgo46UuX0xN0YRgpCaDodj2J/NFPkd36aurp
-	hpvZ/qt3DbsWuhQr6i5XvSR6EQ+9OXZXI6f6s3LOB2g1pvxnUoDWt+j665PfnKdpCW8=
-X-Gm-Gg: AZFdTZc8WIWI4PNGxS+ExjlKRf6LBl6/kWRmJ8HA9aFy2LI/yWsBtpxx+6hH7fXTRSe
-	RQCH4dePd7RNsNA/S5LSbBTBthYKD4BkLP6VcFz5GjYGtOXlrQuz+Fz95WPe0lptm4Lhb5+LE2S
-	PIuPbItS0CrY2ovYetuOLvUXGFAYFDJX5QSWRiZEYqMvjDWZhHnKRJYnYATXa5pj8lF1X15vb2Q
-	zx42D9iXAUzeMgjfC7h0fXLcTxCerpZb2vf31DKuPaFVwsBEWOXSK6gdVLqV62AqeYXJOwJFDic
-	dT73ANfF8Pog5MxFPFCwGMpARR2YFkPwPcTEd91OQbadw84n/xoSXNcabHs2ujLuy2/msuzH7Bt
-	1KmSnSvKk6QC1OllTd03WSn2s9c8oP5hVBBCyOR6GXTdKxSV3WdbOADzwYeB5JcsGxSdUa+pS2Z
-	xzvH+r5mu4lKfefWKr9Wf+PQhy5UCgnt9i76FKSqDr6NDHcukl9j7yPiNVTEuMkH+H7SEKMeBpt
-	uuQRbIlivUvm/jUyQVVxkuYQ/2bnRf34Z93p+o4uTiKVdxBTGGV6rp1SmJ6DyImWV1B7gi+KvND
-	DjbCY3Z5fziGrVIxigFLdvxYxsbVDea4dxKVKT12GxmIoLf1e2dpNP36nU2NP37F5lrJLNml+uy
-	rlFsyEjHloW3Js3ctGsS7/2ZGx1Cx6UoI3hpiSx2uennvrV/zcFpe9jmUSTBjG26odMS3MLJjlU
-	IB/Atwi7sAJZ38cK6Yki6weMVDI/jMFJOwLjjD4I0WdKgihPaPfU5Se25BcfVohGc6qvd2jG9Fl
-	gR9gZbmIRX6NdYzFpM+WeLHlLzf/wRrzukneGpmZzw9MCn8
-X-Received: by 2002:a05:600c:1d15:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bd92e52052mr72557715e9.33.1797447467035;
-        Wed, 16 Dec 2026 10:57:47 -0800 (PST)
-Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93496beasm47282905e9.5.2026.12.16.10.57.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:57:46 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:57:44 +0000
-From: Chris Down <chris@chrisdown.name>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Jason Wessel <jason.wessel@windriver.com>,
- Daniel Thompson <danielt@kernel.org>, Doug Anderson <dianders@chromium.org>,
- kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- Nir Lichtman <nir@lichtman.org>, kernel-team@meta.com
-Subject: Re: [PATCH] kdb: Stop kdb_setenv() allocating memory inside the
- debugger
-In-Reply-To: <20261216095930.2b0974de@pumpkin>
-References: <244851da347beddfa2ec6523df9e3ceacf5e5146.1797371809.git.chris@chrisdown.name>
- <20261216095930.2b0974de@pumpkin>
-Message-ID: <ayLfKKwVlpd3IRaw@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZE7Sy1u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B6AE1F00936;
+	Wed, 16 Dec 2026 18:59:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447543;
+	bh=ZKichylIECV7EZUWIkhNnj03etdHcsYJdGniajcQbnA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JZE7Sy1ur/vASFnIp7j5I4kK+K03SPBk7ojG9RgGb1AsHx24CTH5R9e7+ow3GP/y0
+	 Xp6RNTHXfXFEXVAzBvtfvHT1HxQiL14ErT18zEDkesBKkqvWNBAGrKtp763J0GRuS0
+	 fm8bfpWPrR6mu9KNMlW6jyp/lttq/9Qi41tQef0GPQEEkB4/N1VrNDorZzrjeeX1Ib
+	 64CjvMpCeah0WpUWkVUlZcN849K81KVOYFLgyd5srpPGN4i/NzDV4Iux5QqsXdPmoS
+	 1o/73N8VxQ6+86aMd8YwIoVCu/mb3gliq7eJq/XiW1s8pObBvhxl6RYBtAIt4MOfML
+	 EFjce7uNo5sxg==
+Date: Wed, 16 Dec 2026 18:58:59 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: Add SigmaStar SSD20xD pin
+ controller
+Message-ID: <20261216-mortuary-wobble-8d26449cf9d5@spud>
+References: <20261216093224.1123412-1-angelo.compagnucci@gmail.com>
+ <20261216093224.1123412-2-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,29 +64,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="0x5TjUuI0hEtqhLX"
+Content-Disposition: inline
+In-Reply-To: <20261216093224.1123412-2-angelo.compagnucci@gmail.com>
+
+--0x5TjUuI0hEtqhLX
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: quoted-printable
 
-Hi David,
+On Wed, Dec 16, 2026 at 10:32:23AM +0100, Angelo Compagnucci wrote:
+> Add a binding for the pin controller in the CHIPTOP block of the
+> SigmaStar SSD201 and SSD202D SoCs.
+>=20
+> Each peripheral has a mode field that selects one of a few sets of
+> pads. A function is a peripheral. A group is one value of its mode
+> field, named like the datasheet field: UART1_MODE =3D 4 is "uart1_mode4".
+>=20
+> Only the modes whose pads are bonded on the SSD20xD package are listed.
+> Mode 0 gives the pads back to the GPIO controller, so it has no group.
+>=20
+> The compatible names the SSD20xD family, like sstar,ssd20xd-gpio and
+> sstar,ssd20xd-timer. The SSD201 and SSD202D report the same chip ID
+> and differ in the DRAM in the package (64 MB of DDR2 and 128 MB of
+> DDR3). Their device trees already share one dtsi, so a compatible per
+> SoC would not tell them apart.
+>=20
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+> Changes in v2:
+> - Add the file to the ARM/MStar entry of MAINTAINERS.
+> - Explain mode 0 and the family compatible in the commit message.
+>=20
+>  .../pinctrl/sstar,ssd20xd-pinctrl.yaml        | 88 +++++++++++++++++++
+>  MAINTAINERS                                   |  1 +
+>  2 files changed, 89 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/pinctrl/sstar,ssd20=
+xd-pinctrl.yaml
+>=20
+> diff --git a/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinc=
+trl.yaml b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.=
+yaml
+> new file mode 100644
+> index 0000000000000..a59ba5bebb3f1
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
+> @@ -0,0 +1,88 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/pinctrl/sstar,ssd20xd-pinctrl.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: SigmaStar SSD20xD pin controller
+> +
+> +maintainers:
+> +  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> +
+> +description: |
+> +  The CHIPTOP block of the SigmaStar SSD201 and SSD202D SoCs routes each
 
-Thanks for the review!
+SoC names do not match the compatible, which is a big red flag.
+Each integration needs a specific compatible with no wild cards.
+pw-bot: changes-requested
 
-David Laight writes:
->Why not change the above to char __env[31][256] ?
+Thanks,
+Conor.
 
-Sure, that's simpler. The only difference I could imagine is that it's now
-in .bss instead of .data, but I doubt anyone really cares about that. I'll
-do it that way in v2.
+> +  peripheral to one of a few sets of pads. Every peripheral has a mode
+> +  field: 0 leaves its pads to the GPIO controller, any other value selec=
+ts
+> +  one set of pads.
+> +
+> +  A function is a peripheral. A group is one mode of that peripheral and
+> +  is named <function>_mode<n>, where n is the value of its mode field.
+> +
+> +properties:
+> +  compatible:
+> +    const: sstar,ssd20xd-pinctrl
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +patternProperties:
+> +  '-pins$':
+> +    type: object
+> +    $ref: pinmux-node.yaml#
+> +    additionalProperties: false
+> +
+> +    properties:
+> +      function:
+> +        enum: [ fuart, uart0, uart1, uart2, pwm0, pwm1, pwm2, pwm3, sdio=
+, i2c0,
+> +                i2c1, pm_spicz2, spi0, bt1120, ttl, tx_mipi, eth0, eth1,=
+ ej,
+> +                dmic, i2s ]
+> +
+> +      groups:
+> +        maxItems: 1
+> +        items:
+> +          enum: [ fuart_mode1, fuart_mode2, fuart_mode3, fuart_mode4,
+> +                  fuart_mode5, fuart_mode6, fuart_mode7, uart0_mode1,
+> +                  uart0_mode2, uart0_mode3, uart0_mode4, uart1_mode1,
+> +                  uart1_mode2, uart1_mode3, uart1_mode4, uart2_mode1,
+> +                  uart2_mode2, uart2_mode4, pwm0_mode1, pwm0_mode2, pwm0=
+_mode3,
+> +                  pwm0_mode4, pwm0_mode5, pwm1_mode1, pwm1_mode2, pwm1_m=
+ode3,
+> +                  pwm1_mode4, pwm2_mode1, pwm2_mode2, pwm2_mode4, pwm2_m=
+ode5,
+> +                  pwm2_mode6, pwm3_mode1, pwm3_mode2, pwm3_mode3, pwm3_m=
+ode4,
+> +                  pwm3_mode5, sdio_mode1, sdio_mode2, i2c0_mode2, i2c0_m=
+ode3,
+> +                  i2c0_mode4, i2c1_mode1, i2c1_mode3, i2c1_mode4, i2c1_m=
+ode5,
+> +                  pm_spicz2_mode1, pm_spicz2_mode2, spi0_mode1, spi0_mod=
+e2,
+> +                  spi0_mode3, spi0_mode4, spi0_mode5, spi0_mode6, bt1120=
+_mode1,
+> +                  bt1120_mode2, ttl_mode1, ttl_mode2, ttl_mode3, ttl_mod=
+e4,
+> +                  ttl_mode5, ttl_mode6, ttl_mode7, ttl_mode8, ttl_mode9,
+> +                  ttl_mode10, ttl_mode11, ttl_mode12, ttl_mode13, tx_mip=
+i_mode1,
+> +                  tx_mipi_mode2, eth0_mode1, eth1_mode1, eth1_mode2, eth=
+1_mode3,
+> +                  eth1_mode4, eth1_mode5, eth1_mode6, eth1_mode7, eth1_m=
+ode8,
+> +                  eth1_mode9, ej_mode1, ej_mode2, ej_mode3, dmic_mode1,
+> +                  dmic_mode3, dmic_mode4, i2s_mode1, i2s_mode2, i2s_mode=
+3 ]
+> +
+> +    required:
+> +      - function
+> +      - groups
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    pinctrl@203c00 {
+> +        compatible =3D "sstar,ssd20xd-pinctrl";
+> +        reg =3D <0x203c00 0x200>;
+> +
+> +        uart1-pins {
+> +            function =3D "uart1";
+> +            groups =3D "uart1_mode4";
+> +        };
+> +
+> +        sdio-pins {
+> +            function =3D "sdio";
+> +            groups =3D "sdio_mode1";
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d8493a7a2c692..52b064c9bcc18 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -3331,6 +3331,7 @@ T:	git https://github.com/linux-chenxing/linux.git
+>  F:	Documentation/devicetree/bindings/arm/mstar/*
+>  F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
+>  F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
+> +F:	Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
+>  F:	arch/arm/boot/dts/sigmastar/
+>  F:	arch/arm/mach-mstar/
+>  F:	drivers/clk/mstar/
+> --=20
+> 2.53.0
+>=20
 
->(I don't actually see why CMD_BUFLEN should have anything to do with the
->max length on an env string.)
+--0x5TjUuI0hEtqhLX
+Content-Type: application/pgp-signature; name=signature.asc
 
-Tell me if I'm missing something, but kdb_parse() has to fit every token of
-that line into a CMD_BUFLEN buffer, no? PROMPT is also formatted into
-kdb_prompt_str, which is CMD_BUFLEN too. Why not keep them unified as
-CMD_BUFLEN?
+-----BEGIN PGP SIGNATURE-----
 
-Thanks!
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLfcwAKCRB4tDGHoIJi
+0vmPAP49BXEvsBaeE0zSu/IpS67Wa4KjG7IiGxY/TSQKqQFdBgEAmD/Uc3AtT3UM
+9oV4KfYx9R0TT2gKWnhg/0KlLfVKQwM=
+=0rnA
+-----END PGP SIGNATURE-----
 
-Chris
+--0x5TjUuI0hEtqhLX--
