@@ -1,77 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438802;
-	b=b6WpY7rVc5C9yiolvGEJC2VUKWcpls2X2vosr/klrFtG+ju28DOIeXrXIp30sp/bbyfm
-	 V60SJD0ApxbVaC8aFNmRymiwRmsDKAHwdWEVtmeONwpXPxJrlq6dK6tCeURYO46LaLZVd
-	 i5Yh9SLyzMiIA5Qdnn6lJV1jiqaeHmWu/nggRfv881BJHAGL4aDjunT+RZACeRHwh3CzC
-	 YcZd+DLE1baY5GCe/NNhF2zZu4D+4RKLDP60hiGzYAS2UWBs48MarbXC+vo8ZR7+bvAqC
-	 U2g7rPGFPLCxssSgKq1Zuiua6t92FoECXmZYraQDVqRDJwA7EIiZfJ/+erFPc1hcZNQ==
+	t=1797438843;
+	b=aYwnTAGDVsAlfncdnI2LohbKXBJM3sFxPT16vpX1tEVJ29YMo3WMU/b2ohLVUyZ9z2rR
+	 8R9dUG7u1WRsPbbdMxFVKuZxpKvXQSmnEWfpWan0gJEKdNf9Apd1nfefgYvEQu0RO/ZjQ
+	 pyy6gwO9jyStcp0bhU2W+1kV6jTVueiH4/PdnZwGVR48w4/eevqH0dnMRds/yP5WnBF4T
+	 ZpnkTJCUqRySaUsP+I+l//arjF46SQ4ECy5zyB/tP7hYxiFGG72OB5OW73oQ4K7aQaOVD
+	 N1+HlA9Nq/5qf7qfeFzDdESlMLRS9msaSocwfwSEejYO9e+pKXc+gGubObeYy7oVnEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438802;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=9JEVQU+w95q+dNZ21rw1z51T5byLzFg36OVdoZ25ua8=;
-	b=kD6vNNvuzAaPgzv3JzDJK9IIz0cFHN2lr4eNaOVfnOe/MawJR3jnH9eCnFiajSnFgUla
-	 aBzF/+bZGssDsD2WuI/JtJNVb9w3QWVp4TLnOcBQLKq3Btn9Gy+RWQOuXAoxOSHCtj7Ch
-	 gd5GJh0FFvc5tHb+JwC7ErdBzoMWUM+gWZzw1ZabI/eUL4MdPCFQ5SyHp3FZCHfl2NTRw
-	 jAPAXFQMSkAN1wxqCsxQiHmFDOQ0MdTEyXSRiDPOq0K6j8Ef4D22GBwGaemVcHCB1SC7i
-	 O2cMoyFj35WWofSYgwvbTd/p8YAdZ1JYtNRWDfJV2IsaMZ2C0Rqgcrt/5u5s0KpTFww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438843;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oKyuMdZteLz5V5+uq29xyjjDDT6b3OnISwWigGVEsKs=;
+	b=kt7bbRRc2yVIfnUU6lzYjW0eRaDDJ0g9r2hSkcefjRm74l6mfVV4qz0XWtzC5VFW+fmL
+	 La4NwEGzbQ8Z1OvIetOoo/7qb//EZZ5GL3oULSI8An725Xc8D9deOdJTl9HfhbwUdKsd3
+	 c77Wph1HioKQ3EiJ3oCRnoj77GXHi5aG9sWNk/dclmeZwrUpCZbYzSQotblDYWthjfwfS
+	 RBBgpghHv8Fu4ZsOWd+mDhRtg52YeEFaxsoMyWgp9fjAnqOd1v186u5v8Xd2PGLpHc+t2
+	 FfT+j4h1B2/fVwf5ypoZbenHW11gu5fQcmw1IHIzAzoX6pP6Xwzo7ygmcewP67XmBzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lNAN7bNj;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ocecZAyp;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6B9606A320;
-	Wed, 16 Dec 2026 16:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D6B9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED70E606A31D;
+	Wed, 16 Dec 2026 16:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED70E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lNAN7bNj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797438801; x=1828974801;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9JEVQU+w95q+dNZ21rw1z51T5byLzFg36OVdoZ25ua8=;
-  b=lNAN7bNjg+vkPj3QRKjlluWrPZZzlMwS4/yOg7nEc8zB5TJWlc1YOLJb
-   0YhCTpoW9cN/7q1TJDjrucaeKBKppTFVwVZsIk7oVpxi9BbLoCahhXi0t
-   aB9dF0uqHN8ZImgXAqMCTDreOQHc1rywIy7J/Tw59XLnn/9hVUv+56frR
-   bNQu2FnGFNbRHYlEbQunEjJnLnUXRtKXWle+gTg4+x/EXyTtvu/SRAg9k
-   98vei6jb8BC34Jt4syYIAXfZPknzp+tHO9OhiLDsC4JpjUpkcN7T9O7UU
-   wqkZYvEAacvIVrnLB1wYQkwsWQ9sVL1hnNHz4ZQ69NbmVSbTkER3PQR5W
-   w==;
-X-CSE-ConnectionGUID: KZuPLCkGSh6DebXLIGdFrw==
-X-CSE-MsgGUID: /b73nSp7RN+MF7q9WLvOWQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6468003"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6468003"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:33:21 -0800
-X-CSE-ConnectionGUID: 5KqcdL9XTBudmQvuiZQv9w==
-X-CSE-MsgGUID: JvPwxExqQWSBpwYjMM2BcQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17629938"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:33:19 -0800
-Date: Wed, 16 Dec 2026 18:33:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Minwoo Choi <binast.c@proton.me>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-serial@vger.kernel.org" <linux-serial@vger.kernel.org>
-Subject: Re: [PATCH] serial: 8250_pxa: unprepare clock when UART properties
- fail
-Message-ID: <ayK9TakuKPDhhiGO@ashevche-desk.local>
-References: <vfl2Q3AtcJmufMZce4BbTw1b1pe4RIJ6HfHimrghccmc6vBaZzph_exXbS2RfDO267J_-GTfOazEHbrcK00xta76Dv91kKV_QJBbcVTunic=@proton.me>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ocecZAyp
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqKHZ3J2tzlfh91;
+	Wed, 16 Dec 2026 16:34:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797438839; x=1800030840; bh=oKyuMdZteLz5V5+uq29xyjjD
+	DT6b3OnISwWigGVEsKs=; b=ocecZAypfI1K4xE6xmtWAxl/BbQAMOPGlmo8cK3f
+	rBqGZNA9yYg/1gqnWmXqLYEqbjQaKighuP24Nn0eCjMQvByNQ6ZLV32DYTtaNxjf
+	Af5yvFPPs4ncj9Jn9nnh3YjcLlGZq+xFLai3mz2zT3NuO9czkqD9q5g7OGxVHBlk
+	9Qeau0I0UM+CCcgZO6FamrhweqMKQhwo76nU2bbvlID3sElhaa3rliYtD6g2h+H8
+	Z8mw5yMJt2h3Np9aBMk3ZfDzelPFpifWV2Nnsn5I7I52Pjhtg9ynj4RdnUq8e5/r
+	hTLF5lPLJoioqpnaLdG01P79BtvdNhpW+U5wRMeVECvh0g==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id s3dZmNWfLhqr; Wed, 16 Dec 2026 16:33:59 +0000 (UTC)
+Received: from [100.71.29.13] (unknown [104.133.198.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqKHV6h8lzlgy4t;
+	Wed, 16 Dec 2026 16:33:58 +0000 (UTC)
+Message-ID: <58f87014-321d-4f3c-b611-20f8e4355165@acm.org>
+Date: Wed, 16 Dec 2026 08:33:58 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,42 +70,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <vfl2Q3AtcJmufMZce4BbTw1b1pe4RIJ6HfHimrghccmc6vBaZzph_exXbS2RfDO267J_-GTfOazEHbrcK00xta76Dv91kKV_QJBbcVTunic=@proton.me>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scsi: scsi_debug: Reject FORMAT MEDIUM on non-tape
+ devices
+To: Zhao Gongyi <zhaogongyi@bytedance.com>, mkp@kernel.org
+Cc: James.Bottomley@HansenPartnership.com, Kai.Makisara@kolumbus.fi,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261216035824.85032-1-zhaogongyi@bytedance.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261216035824.85032-1-zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 01:47:08PM +0000, Minwoo Choi wrote:
-> serial_pxa_probe() prepares the UART clock before reading port
-> properties. If the IRQ provider is not ready, that read returns
-> -EPROBE_DEFER directly and leaves the clock prepared. A later probe
-> attempt can then add another prepare reference.
-> 
-> Use the existing clock cleanup label for this error. A KUnit test with
-> an unresolved IRQ domain confirms the clock stays prepared before the
-> change and is unprepared afterward.
+On 12/16/26 11:58 AM, Zhao Gongyi wrote:
+ > diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+ > index c5c4312e23aac..fa2dbbd48dfbe 100644
+ > --- a/drivers/scsi/scsi_debug.c
+ > +++ b/drivers/scsi/scsi_debug.c
+ > @@ -3719,6 +3719,10 @@ static int resp_format_medium(struct scsi_cmnd 
+*scp,
+ >  	int res = 0;
+ >  	unsigned char *cmd = scp->cmnd;
+ >
+ > +	if (scp->device->type != TYPE_TAPE) {
+ > +		mk_sense_invalid_opcode(scp);
+ > +		return check_condition_result;
+ > +	}
+ >  	if (cmd[2] > 2) {
+ >  		mk_sense_invalid_fld(scp, SDEB_IN_DATA, 2, -1);
+ >  		return check_condition_result;
 
-> OpenAI Codex assisted with source analysis, code and commit-message
-> drafting, and KUnit test preparation. KUnit was run in QEMU.
-> 
-> Fixes: cc6628f07e0d ("serial: 8250_pxa: Switch to use uart_read_port_properties()")
-> 
+Limiting this check to resp_format_medium() leaves the root cause in
+scsi_debug_queuecommand() unfixed: when oip->num_attached == 0,
+scsi_debug_queuecommand() still skips checking (devsel & oip->devsel).
 
-Same comments as per another patch you sent. Avoid sending bunch of them until you
-settled with proper commit message style / wording / et cetera. It will reduce the
-unneeded burden.
+As a result, the other DS_SSC leaf entries in opcode_info_arr[] are
+still dispatched on non-tape devices (where devip->tape_blocks[0] is
+NULL and devip->tape_eop[0] is 0), and three of them still hit NULL
+pointer dereferences:
 
-...
+- WRITE FILEMARKS(6) (0x10) in resp_write_filemarks(): tape_eop[0] - 1
+   underflows to UINT_MAX, so (devip->tape_blocks[partition] + pos)->fl_size
+   dereferences NULL (both when count > 0 and when count == 0).
+- SPACE(6) (0x11) in resp_space(): blp = devip->tape_blocks[partition] + pos
+   is NULL and blp->fl_size is dereferenced for code 0 (count > 0),
+   code 1 (count > 0), and code 3 (EOD).
+- ERASE(6) (0x19) in resp_erase(): blp = devip->tape_blocks[partition] + pos
+   is NULL and blp->fl_size = TAPE_BLOCK_EOD_FLAG dereferences NULL.
 
->  	if (ret)
-> -		return ret;
-> +		goto err_clk;
+In addition, READ BLOCK LIMITS(6) (0x05), LOCATE(10) (0x2b), and
+REWIND (0x01) are still accepted on non-tape devices, and DS_NO_SSC leaf
+commands (e.g. READ CAPACITY(10), UNMAP, COMPARE AND WRITE, ATOMIC
+WRITE(16), and WRITE SCATTERED(16)) are still accepted on tapes, even
+though resp_rsup_opcodes() already filters leaf entries via oip->devsel.
 
-The better fix is to use devm_clk_get_prepared().
+Your v1 patch hit a LOG SENSE failure on tape drives only because
+SDEB_I_LOG_SENSE (0x4d) in opcode_info_arr[] was given DS_NO_SSC by
+commit eaa326f5a8e8 ("scsi: scsi_debug: Enable different command
+definitions for different device types"), even though LOG SENSE is also
+valid for tape devices (which currently causes REPORT SUPPORTED
+OPERATION CODES to omit 0x4d on tapes as well).
 
--- 
-With Best Regards,
-Andy Shevchenko
+For v3, could you please:
+1. Restore the (devsel & oip->devsel) == 0 check for leaf entries in
+    scsi_debug_queuecommand().
+2. Change SDEB_I_LOG_SENSE in opcode_info_arr[] from DS_NO_SSC to DS_ALL
+    (and check whether SDEB_I_WRITE_BUFFER should also be DS_ALL).
+3. Point the Fixes tag to commit eaa326f5a8e8 ("scsi: scsi_debug:
+    Enable different command definitions for different device types").
 
+Thanks,
 
+Bart.
