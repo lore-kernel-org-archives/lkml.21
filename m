@@ -1,136 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383298;
-	b=q6EBFrEwOthdKJuh8OM9pSG33k12ri4J0mN1gehjtNcyAzoEnm4cNkS9TBcFSr0FNtLx
-	 wnYy8jQkUBy7A8P+HenokjoIsKPj9jQva0hFn4g2mGO/rygMr8U0E0Cf89j0n3ZwVHy6d
-	 y/T7fcTvyZgI/DqOhxlTzJ6NN+4Ls6fix/ixiSlSIhuF0UfMFcq7xbnPT9Kds2W8PxS/c
-	 WRfZB1ZUbbXgWF56Nys9HhApEvZcbI1nIm2sY4xHs1KkRAxMbkvwvaLuUlyi9RJ/lqmQL
-	 39eGM6GrAd0CspxOJYzrEW8dCL6zPy71ynHdVLstCPx/6U5jE26KABz7PjT8VOMFx7Q==
+	t=1797383293;
+	b=2FHgLlu9u1h7VH1N/Kpts/qQWF1p4EpFa1pBt8H4N5Bg/wp11OTS4QAC8Zhj09h8Krre
+	 Yy+58KC0ZMJ/90wQgknGcaSH9EwV71XsVRgQfd7PnMyn5nY5fvn74IaLK1W6m9rxMLFQJ
+	 Ni4tZNl2FalmYONWuQE2lL2LiPYwSY5NF54BR5Gx0FT7QHMKYOmfCz0r0w0Ic3qEqJScv
+	 v04mCmFrMeYmlSqzKk8LmCnXzR1N63O+nuG6MCiu81qqFQYrOsDHNRrBUgU7rNnulauol
+	 +b3TFHnWzlcrXLZBrTgArIRSmanwYh9o1i0PcSj+kNeu7dAFcx1YMiAoVgS8VqWxJxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383298;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=pcrBJYJuwouKVC/3h1Am9F+Mw6xpDGVroZHnt0uy2CU=;
-	b=TtdbUJcLHhbWXcdQBGB7DnM1WfkUGuU2D/OZgF/0yqAkZ2LLCcZotdL3SuKb+r8RVjTx
-	 f9gJgqrVWWDw/i0NWA3zJXxqEDKL/bIOep4ZDhNfnfY/mTuPJ6GHbfCMCG6CI2NIx82xW
-	 tW9B3m0tdZJFxg7qLz7fFQsVv48640ZKdzPLDPVCwHDX7yphtCtPqMCEsYsG+qHGRyOCt
-	 2Py8Iqs+HceEnVdx5cvVz8/IBUlF75sgOD7e46/7PZ4L8p5OxPbrCrdvDl4n73ntlcSaa
-	 DbWbvrBzZWS4PivhEaEnhNhbj/XEJmJMIxOz6u6n46LOKR40RQzi5pxCH02K/CrO2Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383293;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5+p16ToUXJi5mXm2wvN2spLK4Fk8rGL11+dFXvzIy6o=;
+	b=jw2dmkmciaSXR7M9jXWD0YrLQLc6a9IrnEshm8sMjisK9cNXe5LTmJTW/vCwig4zgGXN
+	 6fLr7BGCgtLLwo47Vhvwfdup4iHeR36reqss9xXVNDfJOi3HyD5UkRcRaKkdEdevmq0EJ
+	 aabrOodNfLShLzNlfllx8ErbutTKU62ekbs5FPORhrUxPMucIrYbjMjGnCsZX/J2UT1OF
+	 XYt8wle1bSlLX7VtaYq8bgyRXaWLWyNPv5pHRjxB5R+wWowt/o7Kmb5iWNUoacbqm5XQg
+	 NhX1aRGKsdPMIclPt3bJhO6WTgRdz6pI4qE6/azxwoClcAeKtTLoZEYaNRMiSa3lJKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E74Dg6IY;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QLNa37Og;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AD9606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AD9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D10606A31D;
+	Wed, 16 Dec 2026 01:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81D10606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E74Dg6IY
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b360828905so14540167b3.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:08:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QLNa37Og
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797383296; x=1797988096; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pcrBJYJuwouKVC/3h1Am9F+Mw6xpDGVroZHnt0uy2CU=;
-        b=E74Dg6IYEMuXhJlPq6Cu0d9+cR7G70JoXntrWRePCLeiGfjHDsP4m8gf8whnIl0KNi
-         r9M3p1sZLU+ZgA510McVQXUJ6DeSiAkBzOXrzI+5zTkkxMxUcdxLSBoJrC9ULL/SBAm6
-         mqUNshDwppjwaONbVHp2bh1hPmgyQ8sblPhRkIqMWBqq7AU6taC0/meVuwQvtRaozMEm
-         iwnVPbqnd0hnSi5pHMlAG4kClCztIMCU0zA8U/GLttG/Tii5YNDqMjhHMxJjBzSloWpM
-         nB0n3OTkC5vNcBI0Jf7W+CbJhXyRT8XTnqwtX7HK8ooAXDMt8IcCj8PRwEWOAXLLQvlP
-         eS/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797383296; x=1797988096;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pcrBJYJuwouKVC/3h1Am9F+Mw6xpDGVroZHnt0uy2CU=;
-        b=xn/BXNr1mohMfzSyafI9GACXNy1QNl8mLzVUVRslWNbfUtOOzL7l+C2vEl+iSJrCS+
-         KXK5dNb53zfiD8pp3BC6DM/KUWYNk33nINWi/U4EQpFCAUlsjErN4nfzB+6GwCAFcz8n
-         teNiN/V7vbxjD4z+lBhdJWZHG0ckqywEQ1hFZ4eOBDRU3A1dCIzoaia1/Z50d2cKc3i8
-         f4Te3L1nswpQE//xNdkhfkr2NNaiX7UaFoJKQEyn3FTdtj1jcCGiVZ15Bz1FhqofxloZ
-         /0A+f5OO51dKL0G6S0IF0vp/DwFLiGEpZsiNvXhipBHJLB3q5QRN7UC1N2ni7Dqweh0L
-         0u7A==
-X-Forwarded-Encrypted: i=1; AL+hErGlR4Ri83ZrUVWeggGbuYnzsrD3RO/Ttab1Zus3rXh+KS6UoCfHWBtJZC1ppGnx6OnJIyedTSuMspEtfok=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzmuHWpWtCd/xK/G8kA33yf4Lz9Hqqd7NyeGRz+6WQoPG+B+5S
-	hMXTHlOUN5CLWUj1i8u4jd6VuQdJKB+cvbCkv7eBezklXeTSpouwe/Wg09RNRhRrfLg=
-X-Gm-Gg: AZFdTZcNiUQ5fl7YB0cZpDbrCOzdGoKM5oBL4nHUiwm7wlbHMWmCzO1GwHQyoo00cYE
-	ZzrlRLAznI39Pt4yU7NKSppku/+ccGFo9j/8Ws9JTUeioeIjYC5NaOOB07bEV/sN5plTJZ1XpBW
-	/swokgfxE4aGX9M3LCWrXua9D/8CfYezXT9ZY57bk9HXu1Xq84ZE3ddhwsnLN8t0rQqO0yNErIP
-	vUiuMQIx4qsNFl/QAMl/HreGuKWX25n9/H42IM8SZ3Np483i0zPxOyJzmx3SJ3wT6yF1wO5TFtG
-	RRc2uryIVYUgPF8gWnWz4vHydx95yqmIU+kJumWh/ZEUBIlCu56DHPzorRiUXo2HqzouwFCiIUU
-	Qmk7dkli8BRMbqDN9/VMLtot8VC+oTenTGbp6+WKgOitqnl3GZVu6lxkv3cEIAU4Fsju7Vh2TfM
-	qJ1YJpl6xgVjQ9Gj/1p9wsATHO2NVQiyWaVTHsR6/0Q64OcwJcq2SAbbivHgvV6De0rUzZLZDwG
-	MlifbxPEHjXqubc1neAqvyP4WztMtA3nwBfIO2FJbiC896g9v9pfMJ4LIQFuIdsGnYG1x6dVEk0
-	FMfweqlcuK/rKEp6yyR6gz9Jc99IM9RLtTZrjrn7tVVktm+vGawKXaSjbYJu3lRLuCWDQeLg1xD
-	LB5aXj2SgmeubExzEECCKlIfaMieqUwfbQV5MfoI1/J7NSCh3Iav3pLrMXe7s0WIHid1pvszvKp
-	VQS1mPC9SKt0VvkWfq
-X-Received: by 2002:a05:690c:a40a:10b0:8b4:aa69:a777 with SMTP id 00721157ae682-8b7bed8bba1mr1030087b3.16.1797383296194;
-        Tue, 15 Dec 2026 17:08:16 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:98a2:b0d2:672c:983? ([2600:1700:6476:1430:98a2:b0d2:672c:983])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a84492e4sm17337867b3.16.2026.12.15.17.08.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:08:15 -0800 (PST)
-Message-ID: <92e37d827d6b8a81d46f7fac817c42b47534f8bb.camel@dubeyko.com>
-Subject: Re: [PATCH v7 3/3] hfsplus: return the error of inserting a new
- extent record
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
-	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
-Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>, Andrew Morton
-	 <akpm@linux-foundation.org>, Eric Sandeen <sandeen@redhat.com>, Christoph
- Hellwig <hch@tuxera.com>, Alexey Khoroshilov <khoroshilov@ispras.ru>, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 17:08:13 -0800
-In-Reply-To: <fa52f081cc04de01f1e0d8062e35ec9da7d4c93d.1797297023.git.kyuwon.cho@skku.edu>
-References: <cover.1797297023.git.kyuwon.cho@skku.edu>
-	 <fa52f081cc04de01f1e0d8062e35ec9da7d4c93d.1797297023.git.kyuwon.cho@skku.edu>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797383293; x=1828919293;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=5+p16ToUXJi5mXm2wvN2spLK4Fk8rGL11+dFXvzIy6o=;
+  b=QLNa37OgqupsZrLp6Ctl4jHrfmoCDt904Zk1kye8no13v0ZhZjHrGFhi
+   k2xuzEvs2sAK3y15Qs5NE8XuZsYIJu7Onc3iibnUQR7hbc9rbit0p+d4D
+   4uSDcFRqs/qf1trskRRia9ivROUu9kHi9mhIJg1w0k7Vr8fGDQyAE/V9G
+   TVWEyDfU+tyfTrgyfbGn/BnMNyw9ytxBaoGY1DdNhqiHfEeWT6DaAADts
+   cHXnyoGwCFc5J0F4E3OhxnAvo4kmwk2/amFAA4JRFxfcid4OYGSVXoQ07
+   isHzFYc35UXTyTAMzqooueGZxbKpfhJ9UeNENBM5NcTt0gGIB9YtRTqml
+   Q==;
+X-CSE-ConnectionGUID: byQKAIHvRnasO9ua+aKGSQ==
+X-CSE-MsgGUID: Tw7JrD7KSG+Z0lB6jVnhNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6587112"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6587112"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:08:12 -0800
+X-CSE-ConnectionGUID: RSzIWAKDQImmwOdBZIi0Xg==
+X-CSE-MsgGUID: yKOyLLYwQKqKshg0VJz5CA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17427072"
+Received: from spr.sh.intel.com ([10.112.230.239])
+  by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 17:08:07 -0800
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Eranian Stephane <eranian@google.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@intel.com>,
+	Zide Chen <zide.chen@intel.com>,
+	Falcon Thomas <thomas.falcon@intel.com>,
+	Xudong Hao <xudong.hao@intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Michael Petlan <mpetlan@redhat.com>
+Subject: [PATCH] perf/x86/intel: Require PMU v6+ for Auto Counter Reload (ACR)
+Date: Wed, 16 Dec 2026 09:00:00 +0800
+Message-Id: <20261216010000.687194-1-dapeng1.mi@linux.intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,52 +91,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 2026-12-15 at 19:47 +0900, Kyuwon Cho wrote:
-> __hfsplus_ext_write_extent() ignores the result of hfs_brec_insert()
-> and clears HFSPLUS_EXT_NEW and HFSPLUS_EXT_DIRTY even when the insert
-> failed. The extent record is then taken as written although it is not
-> in the extents tree: the error does not reach the caller, and since
-> the
-> next lookup of the record fails, later writes to the file fail with
-> -ENOENT instead of the error of the insert.
->=20
-> Return the error and keep the record marked as new and dirty, as
-> __hfs_ext_write_extent() does in HFS.
->=20
-> Fixes: d7a475d0c4a2 ("hfsplus: add error propagation to
-> __hfsplus_ext_write_extent()")
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> =C2=A0fs/hfsplus/extents.c | 6 ++++--
-> =C2=A01 file changed, 4 insertions(+), 2 deletions(-)
->=20
-> diff --git a/fs/hfsplus/extents.c b/fs/hfsplus/extents.c
-> index f910699338e5..73c4107f8204 100644
-> --- a/fs/hfsplus/extents.c
-> +++ b/fs/hfsplus/extents.c
-> @@ -105,8 +105,10 @@ static int __hfsplus_ext_write_extent(struct
-> inode *inode,
-> =C2=A0		res =3D hfs_bmap_reserve(fd->tree, fd->tree->depth +
-> 1);
-> =C2=A0		if (res)
-> =C2=A0			return res;
-> -		hfs_brec_insert(fd, hip->cached_extents,
-> -				sizeof(hfsplus_extent_rec));
-> +		res =3D hfs_brec_insert(fd, hip->cached_extents,
-> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sizeof(hfsplus_extent_rec));
-> +		if (res)
-> +			return res;
-> =C2=A0		hip->extent_state &=3D ~(HFSPLUS_EXT_DIRTY |
-> HFSPLUS_EXT_NEW);
-> =C2=A0	} else {
-> =C2=A0		if (res)
+Auto Counter Reload (ACR) relies on the PMU v6 *_CFG_B and *_CFG_C MSRs
+as well as PMU v6+ infrastructure (dynamic constraints, late_setup, and
+v6 MSR aliasing/address offsets).
 
-Looks good.
+Currently, ACR enumeration only checks the CPUID ACR sub-leaf without
+checking the PMU version. On ArrowLake-H (ARL-H), which reports PMU v5
+while enumerating ACR only on E-cores, ACR is enabled even though the PMU
+v6 infrastructure is never initialized. This can cause a kernel crash
+when ACR events are created and scheduled on E-cores.
 
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Since perf currently cannot enable the PMU v6 MSRs selectively per core
+type, restrict ACR enumeration to PMU v6 and later.
 
-Thanks,
-Slava.
+Fixes: 1856c6c2f841 ("perf/x86/intel: Add CPUID enumeration for the auto counter reload")
+Reported-by: Michael Petlan <mpetlan@redhat.com>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+---
+ arch/x86/events/intel/core.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index 4004ff31ddc4..0f353beab045 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -6339,7 +6339,14 @@ static void update_pmu_cap_from_perfmonext(struct pmu *pmu)
+ 		cntrs_mask = counter_mask(eax, ebx);
+ 	}
+ 
+-	if (eax_0.split.acr_subleaf) {
++	/*
++	 * ACR needs the *_CFG_B and *_CFG_C MSRs, which only exist from
++	 * PMU v6 on. ARL-H reports PMU v5 but enumerates ACR on its
++	 * Skymont E-cores, while its Crestmont low-power E-cores lack
++	 * these MSRs. Perf currently cannot enable the PMU v6 MSRs
++	 * selectively per core type, so ignore ACR on pre-v6 PMUs.
++	 */
++	if (x86_pmu.version >= 6 && eax_0.split.acr_subleaf) {
+ 		cpuid_count(ARCH_PERFMON_EXT_LEAF, ARCH_PERFMON_ACR_LEAF,
+ 			    &eax, &ebx, &ecx, &edx);
+ 		/* The mask of the counters which can be reloaded */
+
+base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
+-- 
+2.34.1
+
