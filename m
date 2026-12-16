@@ -1,67 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428551;
-	b=DhtozYA6t9Pf4wrMcTU7qwPbMFHeevtM0+yFzpSljXganR42GizLn8uKnCzOMTAjmhlJ
-	 5sBxXSJ6kdqWHQ1pYHbRrREBcNmsCVpKSLN4ONAqHTmuIBeVJUdYAG49jIhET9suwoTJC
-	 Y9VOkGhvbyaw432VuQ3mJEy8VzShwic2Cvk3kApv+s0JhCSAq1GcWXNHk/CMeqNLOckEu
-	 ehf7jnN837eFNUhwxfcoRJoTKp6mmF1KeIk/xhyWd54lpteH/plF36naS495MUuTUGpNk
-	 76gOsQ6baNisRDl2rnVania41ZzWgfxSYgvl8LXqlfBfKdy5ci1EK1nuztrY7FH7tsw==
+	t=1797428569;
+	b=srOEANtQd15PI1yqh3djJkOAosKGLJqeLTbIiIE9xv2xgCkiEeiPDLgJUs4Rb6OzCag3
+	 5ypwCwMnjo42cjg458tzCxabyAU5In1NuMEm86OPmaElROj3YXud3exSgCnGcA3ZxamAg
+	 GBNNfhs3zUsQVG3JvTK6StIZ3Ek/dYYu0XTtTittvGli2lnnwMhTYaoysgHgvURnpAkI/
+	 /7dj6OBFWQ8GLvRGZionoUHlWAbvCR0gUA8tX95okxlDCMHrIWOkwQdiGomjp72+ytOrb
+	 KzQJCFy4ND0IR2GpYBL184+dq82wUb6KqLROjM0VIvLCTy0ght3SGVZYAaT2Gf5ox1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428551;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cz+XhX5pQsdWBZ9qTJKT+AUvsNCWUwrtvWFauAjkxUM=;
-	b=vTc0TUB5YH8+NRgjOtU2tE6uteQQwPvIAjFSeCfUrUvPmsUEkbIV4rtjvFdw0ZboZNnG
-	 +5D0zOAxSFk9Opz2rLzOvUXt5a05Oz2iW/HIbUo9HswaB18m//gTVK1KWrVvUWleNP6Tq
-	 raNqsTzKz6RHbxSYEQDqZRRGWCos6w7p0CpD2Vdc/miFBAsqeRo9zt3L+/ZJHWfqPPDeQ
-	 JcnLrJvJfi2wcGznaf4isVXsHxq9Z+3ehflLiDlNvHcVJp2JboPRubA/7q/rJaao5tl0n
-	 sYSSu8TShI1+3EmCUeTtqrOlPJGQxxfDtc3lTeGpjkYDbX6yhKYDSBwZyY38Uwg0KUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428569;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mmiXCe11bwUmtc98cNaOKb2axK/4HVaZ0Vu/H/3LfU0=;
+	b=t2eS2q5OW4mCOgy4Pg6liUXZvVoW1oTtCFzj/GQugTZnT2Klo94a64Jef1+g6xiVOVDv
+	 cmXJRRfW3iZPV4Ho/edO/id+7ASRNjBL8qB+Ue3U7vYw7yxvJeKWGbfUypwD6yYrSv8jG
+	 iTI8YTbqbFIiqM6+V/tJ0IsuH75YFExm3faDAJhl2HfoO0cvasPMLKePX2JiuiahsUUpe
+	 v31JUdwdtOwzctJGPzjNQZhbpxoXGNeaSwTzoBYLv/6i+K3fS/ZcI7BFdPTdYNoXGTrLu
+	 LKFougUIf6ANuxMHcWAlP5tbNqjoF92s+nmeoLgIacn18H8t7HXx5ms+Stg6WTtZ5og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=OD0OXCtK;
-	arc=none smtp.remote-ip=51.250.60.163
-Received: from forward103d.mail.yandex.net (forward103d.mail.yandex.net [51.250.60.163])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=br5L74w0;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9048A606A321;
-	Wed, 16 Dec 2026 13:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9048A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450C4606A320;
+	Wed, 16 Dec 2026 13:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450C4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=OD0OXCtK
-Received: from mail-nwsmtp-smtp-production-main-84 (mail-nwsmtp-smtp-production-main-84.yp-c.yandex.net)
-	by forward103d.mail.yandex.net (postfix) with ESMTPS id 2CBDCC0073;
-	Wed, 16 Dec 2026 16:42:18 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-84 with ESMTPSA id BgZRFiVXiiE0-Qh0QOGmF;
-	Wed, 16 Dec 2026 16:42:17 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797428537; bh=cz+XhX5pQsdWBZ9qTJKT+AUvsNCWUwrtvWFauAjkxUM=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=OD0OXCtK8wuawvsupEOhPTzyyRYn3avpYkudmOIlipoNW6N7J/6c+QtsfXa9aLgsY
-	 s8m/2RuYv6AWExKGwZYL5IA2ZUc04voUChAKfcBBEvQVCOTlWPg6DjWewW2QP055qu
-	 aNwfPZhFctczr5k5DO53IF1TKcXia6eBD/AxtGzw=
-Authentication-Results: mail-nwsmtp-smtp-production-main-84; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Nikita Dubrovskih <testname142@gmail.com>,
-	Cian Ruane <cian.ruane1@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v10 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Date: Wed, 16 Dec 2026 16:42:06 +0300
-Message-ID: <20261216134211.61142-1-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=br5L74w0
+Received: from localhost (localhost [127.0.0.1])
+	by inva130.nxp.com (Postfix) with ESMTP id CA52E6000094;
+	Wed, 16 Dec 2026 14:42:41 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id y2cTK123jDAs; Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
+	by inva130.nxp.com (Postfix) with ESMTP id 7595D6000096;
+	Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 7595D6000096
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1797428560;
+	bh=mmiXCe11bwUmtc98cNaOKb2axK/4HVaZ0Vu/H/3LfU0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=br5L74w0+qrFNrK2zRGG+zeykMO66TI1Gc1r4P4gZN86qAnwcMVT5XosQPY1kJsX/
+	 Ef+EOAb+YFwSksaJAyR1Dl26+3CtLKqa3hsIpSwIEXQ17mkzyoLIg8I+DpNrcWsWtV
+	 ODDGVrr5x2yicweVX4IXW+o68dWFnoQvchQsutftncrt8UhimmGZmR0I0/yNUwUfmH
+	 xL1Pc1Xi4unoVUjq54Psbz6TzXh2zAKkbw3LnxULMb1MtmJQANO0fOfHFoRvBYWy5B
+	 2USp0cxu6fJxgTvyMuePA8FxEEVSe8qxX/EWfw20GA7qHU1s73E1EWx9FBEZkaI8c3
+	 bF6I8NhxlzSZw==
+Received: from lsv051416.swis.nl-cdc01.nxp.com (lsv051416.swis.nl-cdc01.nxp.com [10.168.48.122])
+	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id 2F40E20351;
+	Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+Date: Wed, 16 Dec 2026 14:42:40 +0100
+From: Jan Petrous <jan.petrous@oss.nxp.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>,
+	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>,
+	NXP S32 Linux Team <s32@nxp.com>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bogdan Hamciuc <bogdan.hamciuc@nxp.com>,
+	Ionut Vicovan <ionut.vicovan@nxp.com>, Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Chester Lin <chester62515@gmail.com>,
+	Matthias Brugger <mbrugger@suse.com>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
+	netdev@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-pci@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH RFC v4 03/15] dt-bindings: PCI: nxp,s32g-pcie: One PHY
+ per lane
+Message-ID: <ayKVUNsYY9ER+U5+@lsv051416.swis.nl-cdc01.nxp.com>
+References: <20261125-s32g_serdes-v4-0-3bfe0589be8d@oss.nxp.com>
+ <20261125-s32g_serdes-v4-3-3bfe0589be8d@oss.nxp.com>
+ <awcKsk6KvpnNTbaj@SMW015318>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,93 +109,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awcKsk6KvpnNTbaj@SMW015318>
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
+Hi Frank,
 
-This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
-WMI/ACPI features in huawei-wmi and honor-fmi:
+On Wed, Nov 25, 2026 at 10:20:02AM -0600, Frank Li wrote:
+> On Wed, Nov 25, 2026 at 10:33:45AM +0100, Jan Petrous via B4 Relay wrote:
+> > From: "Jan Petrous (OSS)" <jan.petrous@oss.nxp.com>
+> >
+> > The SerDes binding describes a link with one phys entry per lane,
+> > <lane PHY_TYPE_PCIE 0 0>. Allow up to two entries on the root port, and
+> > make the example reference lane 0 that way.
+> >
+> > Signed-off-by: Jan Petrous (OSS) <jan.petrous@oss.nxp.com>
+> > ---
+> >  Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml | 6 ++++--
+> >  1 file changed, 4 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml b/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > index 66a050028278..b90d169f57ed 100644
+> > --- a/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > +++ b/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > @@ -57,7 +57,9 @@ properties:
+> >          maxItems: 1
+> >
+> >        phys:
+> > -        maxItems: 1
+> > +        minItems: 1
+> > +        maxItems: 2
+> > +        description: One entry per SerDes lane of the link.
+> 
+> Needn't such description, that's native means for phys.
+> 
+Ok, I will drop the description in v5 and keep minItems/maxItems.
 
-1. Reorder probe and error cleanup without changing existing behavior.
-2. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
-   and KEY_TOUCHPAD_OFF.
-3. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
-   with hardware-change notifications (0x2b1-0x2b4) and the stop_timeout
-   sysfs attribute (\GKBT/\SKBT) with ABI documentation.
-4. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
-5. Add DRA-XX to the existing drivers/hwmon/honor-fmi.c driver, using
-   the direct ACPI \GFNS interface shared with FMI-XX.
-
-Changes in v10:
-- Rebase onto pdx86/for-next (including commit 9568b9489 "platform/x86:
-  huawei-wmi: Add keyboard backlight support").
-- Reuse HWMI_BUF_SIZE, struct huawei_wmi.kbd_cdev and
-  huawei_wmi_kbd_backlight_setup(), keeping the existing \GLIV/\SLIV
-  quirk path intact alongside \GKBM/\SKBM probing.
-- Cache wmi_has_guid(HWMI_METHOD_GUID) in huawei_wmi_probe() so the
-  err_input unwind path stays consistent if acpi-wmi is unbound in
-  parallel (Sashiko review).
-
-Changes in v9:
-- Split probe/error-cleanup rearrangement into a separate prep patch.
-- Name the keyboard event range and the raw value/argument offsets.
-- Use get_unaligned_le16()/put_unaligned_le16() for timeout values.
-- Replace the custom timeout parser with sscanf(), preserve strict
-  trailing-input validation and reject the unreachable day suffix.
-- Add the required includes, remove unnecessary initializations and use
-  longer brightness variable names.
-- Set LED_RETAIN_AT_SHUTDOWN on platform::kbd_backlight so shutdown/unbind
-  leaves the EC backlight state untouched.
-
-Changes in v8:
-- Drop LED_CORE_SUSPENDRESUME and leave the keyboard EC state untouched
-  during suspend/resume. Testing showed that the firmware itself preserves
-  HIGH, OFF and the raw AUTO mode across s2idle.
-
-Changes in v7:
-- Let LED core manage suspend/resume through LED_CORE_SUSPENDRESUME.
-- Do not touch led_access or cached brightness from the WMI notification
-  handler.
-
-Changes in v6:
-- Use the public led_classdev_suspend() and led_classdev_resume() helpers
-  instead of direct workqueue access.
-- Preserve the raw EC mode through the LED brightness callback.
-
-Changes in v5:
-- Add DRA-XX to Documentation/hwmon/honor-fmi.rst.
-- Add Nikita Dubrovskih, the honor-fmi maintainer, to Cc.
-- Replace the malformed standalone Webmail messages with a complete series
-  sent using git send-email.
-
-Changes in v4:
-- Move GFNS fan support to the existing drivers/hwmon/honor-fmi.c and
-  preserve the honor_fmi chip name, avoiding a competing hwmon ABI.
-
-The platform_profile patch remains separate from this series in favor of
-Fuwei Xie's v5 implementation, which has been tested on DRA-XX.
-
-The v10 series has been compile-tested against pdx86/for-next. The timeout
-parser passed 20 valid/invalid test cases. The unchanged PM behavior was
-previously tested on DRA-XX with HIGH, OFF and raw AUTO across s2idle.
-
-Link: https://lore.kernel.org/all/20261216053053.22756-1-denis@mfthesun.ru/
-
-Denis Yakovlev (5):
-  platform/x86: huawei-wmi: reorder probe and error cleanup
-  platform/x86: huawei-wmi: add touchpad toggle keys
-  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-  platform/x86: huawei-wmi: add refresh rate toggle key
-  hwmon: honor-fmi: add DRA-XX fan support
-
- .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
- Documentation/hwmon/honor-fmi.rst             |   3 +-
- drivers/hwmon/Kconfig                         |   4 +-
- drivers/hwmon/honor-fmi.c                     |  10 +-
- drivers/platform/x86/huawei-wmi.c             | 291 +++++++++++++++++-
- 5 files changed, 300 insertions(+), 20 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-
--- 
-2.53.0
+Thanks,
+Jan
 
