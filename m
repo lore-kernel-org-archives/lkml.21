@@ -1,78 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433779;
-	b=Z/+u/vpua32oQIkIaPPxtaPGjXAAh7rlXKrKb0MPehSKKyjt4PlOJgzB67JqF/4zZD8K
-	 lcJiLmJCnkw5UkYzWBFUuURtaM3o0wKkzUi7Qa1k6zSXcl5H08Ct4mRANxwrSG2syxFL1
-	 eRYwDF4XLpqzYM8Gcgs7ZWqchi9aMTcHdmarnqETFa/OmxnAIgTYeSjkJ4TKPtY6ZW4Vj
-	 NDjOuUVgsDSm20zzLv03bk7bO0MNyRrpqQZsceHbFmsaTP76ioPOghyaMzOe9ClmBjFc6
-	 s64kLFNJ26gpr4z+QcjFY+pYUF19s3RGoAe388jQek+hUiM5Fo4QR3Z/39TmiTO4BGA==
+	t=1797433818;
+	b=QoScbDMtfPosA5D8eRGOxdXBIDQJf1wZ4GbxVInf8YLoqJKad7sGEWO3GxF2yO5qOxoy
+	 e0j/G0qV40JQYeI5hlQ53unm6ytunwK+DvFRi8YlI6i0QQ99Povddv84yq8SrYkfNL2Iw
+	 eulvPYrAMiBzAnj5gNRorWYTaDiv9StjHd2wfyhBfFsmd4xWjcYs1F7KgEBVnS44SMt0N
+	 EsCChwGbphGs8vv4aa6Z+RTuonu5HJ70/C3MLdhRgU2c3fgvEXMIvLtCAWpNbPYVm9A54
+	 TH72K6VhHkIb+G5Y22rtUud6h1Gf9Ib62PlqTLgu/9W2NF7PBYmKQwL3zPFrb4C/0yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433779;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=xDlRh7yP6u6A1FDAgtOjci51A9aZFuZ7PQzIcUAPCm0=;
-	b=MIjjltEvkMr5H3bKn6Z/mpi+4qWOGa9Xw/NdzpVRBUFWri2XbT2yVG2WXrU1hnDmoAL7
-	 B+NhyqKiIlNnnhQ8ADe0/x8ikpO9tgveoimpoPfZi8pCGukhfYG2DmSiwqbstarglDgzG
-	 u0WAfhrLSwZuqEGJN84QoyyRlmFb7hqW2HXiIKytedhw9RZuC8QFsYe+2OtGFzxbup4ig
-	 XHN160Qv36/i2OeKAPGcJAqIX5IzVlSY190w/0HbJYdkjNKuCtwYs5HD3cnY7cwURg/hH
-	 YPI7WXuZ45YFM/DS7OAlhWJbhleEFe2glAqCnQ/UM8OLsAT/9Nb4g3jtcVq+C8+zgKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433818;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=6k+W2ZWKXSjKtZVShU2sGUCao38oGW0WdFVzuR2GMZE=;
+	b=1RuIuNXyF1hAEz1OnkZOafUN5df0FEcN/EHMJyC5EsMBT+/l4LJd1c3tLRIZGG0oo6ci
+	 Ab3BzihKCtBQSGYPCWm8LjKLNiBDuD542lzQ2BrpLCyDLtMyB6/o53xShmhikgypF1s8M
+	 ZeVHtO/gL90Xvej96QakceB/8ttG6ErENy50Kf2GI3FmN//fUjphMujN13ncskYsra2cX
+	 kYUUWfz1Wh7be1qsLbg42nerwaLoYmekYUlfGsuWefp3zK7xpRXAqb2pU7wbg0n5Om29S
+	 hBDEQGoiqDLI0p3bzwDp+iQ3iNkvQALYXNVQJ38XooYAvjYoBR/5e4FY4gRIi8Ruk1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QDlNW94q;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kubik.pl;
+	spf=pass smtp.mailfrom=kubik.pl;
+	arc=none smtp.remote-ip=213.239.133.36
+Received: from mail-e681.seohost-mail.eu (mail-e681.seohost-mail.eu [213.239.133.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90EB8606A320;
-	Wed, 16 Dec 2026 15:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90EB8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QDlNW94q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797433778; x=1828969778;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=3VHXCp7Cp8Rzy4kc7e72DbxYL7R0641ogiDarvHQEsI=;
-  b=QDlNW94qC6ZoSmEY7X+akpT76XtwGEQ8EbB8nhsO9ROjCZvGU6qlybN2
-   UELSggx8EPhgVgbX8i+fijR7qpumYfCPkg1l2tYUCGeb/0Z2c3QBkXvno
-   AW7+D9uMGX0flwplPdisaX1S4aslFs1osRrWYd2TmOcUhiV6yvq7hX4xK
-   Wl4OWLXjp0j9ke85gpPM0o4HA7qZxWbmHb2lA3UPwFfehj/dvWeJzgR+b
-   ViGKMbeiXA0z7aGOZtw0wUeTQwZdEkINYm/HKje26r3EXLmnt0WXaXnAZ
-   GyxCOx7/fOUysc7Fer/5RbgKN8VFuUdjeerxue9aDUz4IdJw6z/GeFf5V
-   Q==;
-X-CSE-ConnectionGUID: 0kgwIdcATCSfCUdj4c6nOA==
-X-CSE-MsgGUID: cGDNJTelSmK7xeLiMGndWg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="155046"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="155046"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:09:37 -0800
-X-CSE-ConnectionGUID: oR5Ne6VfQo6+9t5As3LLbg==
-X-CSE-MsgGUID: a5I4LkjNRCCQ/L5VUnU5pg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17427689"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:09:35 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Slava Birin <slavabirin1@yandex.ru>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Anton Khirnov <anton@khirnov.net>
-In-Reply-To: <20261212-asus-wmi-fn-f-profile-v1-1-59460d9fc2c3@yandex.ru>
-References: <20261212-asus-wmi-fn-f-profile-v1-1-59460d9fc2c3@yandex.ru>
-Subject: Re: [PATCH] platform/asus: asus-wmi: Cycle platform profile on
- Fn+F (0x9d)
-Message-Id: <179743377098.10648.5974770234516103790.b4-ty@b4>
-Date: Wed, 16 Dec 2026 17:09:30 +0200
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6245606A322;
+	Wed, 16 Dec 2026 15:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6245606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
+Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
+	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <piotr@kubik.pl>)
+	id 1xdqdq-00000002IZ9-3dBA;
+	Wed, 16 Dec 2026 16:10:06 +0100
+From: Piotr Kubik <piotr@kubik.pl>
+To: Gleb Pesin <dormancygrace@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Frank Wunderlich <frank-w@public-files.de>,
+	=?UTF-8?q?Ar=C4=B1n=C3=A7=20=C3=9CNAL?= <arinc.unal@arinc9.com>,
+	John Crispin <john@phrozen.org>,
+	Michael Lee <igvtee@gmail.com>,
+	Stefan Roese <sr@denx.de>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	bpf@vger.kernel.org,
+	Piotr Kubik <piotr@kubik.pl>
+Subject: Re: [PATCH net 2/3] net: ethernet: mtk_eth_soc: track DMA ownership per MAC
+Date: Wed, 16 Dec 2026 16:08:53 +0100
+Message-ID: <20261216150853.3120865-1-piotr@kubik.pl>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
+References: <20261215-mtk-eth-resource-fixes-v1-0-e5e84e87f940@gmail.com> <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,40 +79,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: piotr@kubik.pl
 
-On Sat, 12 Dec 2026 00:19:32 +0100, Slava Birin wrote:
+On Tue, 15 Dec 2026 00:12:32 +0000, Gleb Pesin wrote:
+> MAC keeps its reference and NAPI until its own close. I did not
+> test the failure on multi-MAC hardware or run kernel selftests.
 
-> On the ASUS Vivobook 15 M1502YA, the Fn+F fan/performance hotkey emits
-> WMI event code 0x9d. Commit 3c75dc44ad11 ("platform/x86: asus-wmi: map
-> more keys on ExpertBook B9") mapped 0x9d to KEY_FN_F, so pressing it
-> only reports a key event without changing the platform profile.
-> 
-> Call platform_profile_cycle() on 0x9d when the system uses
-> ASUS_WMI_DEVID_THROTTLE_THERMAL_POLICY_VIVO, matching how asus-wmi
-> already intercepts 0x99 (KEY_PHONE) and 0xae (KEY_FN_F5; see
-> commit 601eb4c8e150 ("platform/x86: asus-wmi: Modify behaviour of Fn+F5
-> fan key")). Systems without Vivo thermal policy keep reporting
-> KEY_FN_F.
-> 
-> [...]
+I tested patches 1/3 and 2/3 on an MT7988 board with two running
+GMACs: one with a fixed 10GBASE-R link to an external switch, and one
+USXGMII port with an Aquantia PHY and no link partner. The kernel is a
+vendor 6.18.60 tree with the two patches backported. Its mtk_open()
+and mtk_stop() differ from net (an RSS block and early returns for an
+Ethernet mux), so this is not a test of net itself.
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+A test-only change makes one step of the reopen in mtk_pending_work()
+fail once, and a local debugfs trigger starts the reset:
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+- mtk_open() of the second GMAC returns -ENODEV in place of the PHY
+  connect. Without the patches, the next transmit on the first GMAC
+  oopses in the TX path (pc in mtk_tx_map_set_txd(), a vendor helper
+  called from mtk_start_xmit()) and the kernel panics. With the
+  patches, the first GMAC keeps passing traffic, the second one is
+  closed, and "ip link set <dev> up" opens it again and attaches its
+  PHY.
 
-The list of commits applied:
-[1/1] platform/asus: asus-wmi: Cycle platform profile on Fn+F (0x9d)
-      commit: 14d4d49ed486d30fc4f54c22d04ec50f249d58e8
+- mtk_start_dma() returns -ENOMEM. Without the patches, the kernel
+  prints "refcount_t: underflow; use-after-free." and then
+  "refcount_t: saturated; leaking memory.", and the next ifup of the
+  first GMAC panics in the same place. With the patches, no warning
+  appears, and the GMAC passes traffic again after the ifup.
 
---
- i.
+The code of patch 1/3 runs only on NETSYS v1, so this board does not
+exercise it. Not tested: the XDP path, mtk_remove(), NETSYS v1 and v2
+SoCs, and a real allocation or PHY failure.
 
+An AI code review agent found the same fault in November, while it
+reviewed a local change to the frame-engine reset. The fault was then
+reproduced on the same kind of board with the same fault injection,
+and I had a local patch with the same approach, so I dropped it in
+favour of this series.
+
+The test of this series was done with Claude Code (Claude Opus 5.5)
+under my direction: it ported patches 1/3 and 2/3 to the vendor tree,
+built and flashed the images, ran both cases with and without the
+patches.
+
+Tested-by: Piotr Kubik <piotr@kubik.pl>
