@@ -1,59 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423516;
-	b=kkCCNESbzCbp+GDsvfcmsafVr6NGmwK13EZTkbFu277BCmnh9JZY6ddbua6FmF8Me7yp
-	 3rzanghaiV3iQePswFiWSVbY5fJ9sNW+QFrbs9iSCA19l6NajeLwwbo/UWvDqaIVyFH1Z
-	 Vk6jGLgIKigOlvdc46/08TllLF/BM5RovGHmM8q1csVsY+irNRHSytOncPCdAXnp8pXSV
-	 GdmZmx4woN/NnUMLKxZPxl84w1cVUfJiMy0o4StuD0JQCvmMCgSY1DupXgwAY3Z46vsGB
-	 5EfQOuF4oDp3dTZOo3FCcNBufDQPJsbUsN5eW9JJygNMeoU2ucMHPTc5ejZy6h/L3dg==
+	t=1797423524;
+	b=oh2xqZReEiKulg3ZIvTkzQGLJqt7se34yhuXXcgSMcfT4xHnKZwuJbBN5Cnt8rUpPV2C
+	 /84AHNuhZCOIMFdVdxD27maz1pGzbCMcTQJlLEcWdMxF8aFsbZhmTxpkxRW0qTEPVG4ef
+	 U6a1ZVJqm1dUNaLMvX0v0tma083YqGQWpLz5s3ruAGR0pLpDUk1iQs+uo/25Sr2PNgK24
+	 HplKnzbedb2ZEe7OJ5UVO4LWENGUZLrECYd4YZ6q27CnD9g4k+LqQbHgLJFz9UzbXZy+0
+	 YbAzMoDPc65ePmz6jc8Lu4e4xOgQY5Qm8z5ThspWrwIdIWtVLT1ElFJ1UTK3RXxZQUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423516;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=sjB/7Rc7mx+qmonMNQPQm4AMJsUupJ/5OkJSx7j/w3s=;
-	b=UF9i1rL+TMWy2qTyZqM0OMWOGMN7JS/upvWN+jhW7GP88hNOUgSpslzMmzzvy/KBKBB+
-	 ZPS/Z2NZzKjP9n6ezpRXk1ypeVRdWRtYFXLEm/BqgXpwsAckv709+x8q5jjYxSzt9E//l
-	 9+fsL2P6lIbzOJycWI2hPMd8slE8krJ5YGXeaJ0jMzWMAGpFHq7fLPn5MZ2X84E0AyBvC
-	 TyMQi/zJk5WdwSeYy5zuoCpqE7uP+o0RoeNSfTS2YuM0mW1fuFzn58JakM6fYmOPiB8XJ
-	 JjNPO/YI2fP0UIodtzg92T5o8BTOGRN19GSDeNOwk8lY6iBtN4xpce+4VJ0ddfbAkTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423524;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=k5uYlKahSSoKYoaXQ3A1gzbCIpRyJ7VT/4iQqtMlQLw=;
+	b=e+C7VX6qGQG1glkAzkllRNmwlx7/a/izNt9tvV5xL7nL8qCBDol738M6h1+ENExR677K
+	 TpGXOqkmTcuC7HDY8IKGG5Gwdr7dYawdUtJsJiErLsBMqRls10BAdXwj+qKklJIYNqN54
+	 udeD33xW4RWinDprU3Rtu/a9igmmiNc+/w2r2lViN119xwuMZDacsm3LgbmdMu1rYUz97
+	 ttxErmclFyjNVxNXeGsNp+Jfp2uf9KkWhZRV7qT1jL9o6p3FGsKDZZcCRJUDu8iih5v0b
+	 mAzqEfLTotER5AEWBAkgN+2I2Uc2qv0XjM9YevYt5X3k0/pjayk4+dfkLusPqfs2Hyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8l++OEi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cTXPaieg;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8989606A322;
-	Wed, 16 Dec 2026 12:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D20606A32F;
+	Wed, 16 Dec 2026 12:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D20606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8l++OEi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBCFE1F01562;
-	Wed, 16 Dec 2026 12:18:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423516;
-	bh=sjB/7Rc7mx+qmonMNQPQm4AMJsUupJ/5OkJSx7j/w3s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L8l++OEiLy3JZtW/fqAMT0nXyclirPImgK0mnrXj6r8J2zmazAhkycJXpMZh+zAzU
-	 AN8Vm0Nx8KlZw7E0PaFNml/B43i4yGXY4cNiC/sc3lZLGg4FCSZ9uKUCsk9vXKdYEW
-	 hbztdXzvGrnwlvKIUOCEY/MhnHWjmaKhKk1SFujkYmFh9G4XwLctKot3A8P5DgIocR
-	 yy/XltPFxWXLsB2224eFIazmX2hhvNMqkY7nwnzTI0NlzEzISP81RUfmsUdrVqNs0+
-	 MlKL2Wq0tiXYpevzTQ3qNiGOW3EU1DAc7bIhni/ZuxNcElPmHlt4LkpsHd/meaYWC8
-	 yYkFqPRAZVzlQ==
-Date: Wed, 16 Dec 2026 12:18:32 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] arm64/fpsimd: signal: Require ZA context when
- restoring ZT context
-Message-ID: <7b414def-2b30-422d-9e22-8bbd9de3fabd@sirena.org.uk>
-References: <20261110221836.3265929-1-bradley.morgan@linux.dev>
- <20261110221836.3265929-2-bradley.morgan@linux.dev>
- <ee1998f2-69dc-419a-b388-dd4e08cc68d6@sirena.org.uk>
- <ayJ_5Rllw2va3CUw@J2N7QTR9R3.cambridge.arm.com>
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cTXPaieg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797423523; x=1828959523;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=k5uYlKahSSoKYoaXQ3A1gzbCIpRyJ7VT/4iQqtMlQLw=;
+  b=cTXPaiegDJ5hg9K7/SRxwlibitjw+lHdFcQrkPaQt5FI3sxAJ1GcWIOL
+   B0Kxst8Bzymk48NB0r6EwNzSb+WaQD4O0+BHrwHCuQFUZAuGhZfKdJ0xN
+   8qm5GthcfapdqXiNcui5otYVe9rGI6qlafujSRy1dupMLJBmLMwmkkhDL
+   7F+84IrH40c8W1orgTZgFq91PZJH/gUm0/1lW/UVN3nri/huwKTlMIrC8
+   daBBvhCDT3diS/oiCkvgcDkMEng34521x/+UeAuuD7uUJkLuDFPCHY/ww
+   oYlcpeikotIc9CXQgSqxNU9a9l5qPiEf1Jxgl0yRNxb9RZ14ucuOr7y7Q
+   A==;
+X-CSE-ConnectionGUID: kIJ6DnKeRRuV9s2z4mBIdA==
+X-CSE-MsgGUID: nEKXS3kVRqGPKY2UpE2EWQ==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37057456"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:18:41 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:25330]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
+ id 6ac251b1-52c8-4da5-80f9-1568ba40ebaf; Wed, 16 Dec 2026 12:18:41 +0000 (UTC)
+X-Farcaster-Flow-ID: 6ac251b1-52c8-4da5-80f9-1568ba40ebaf
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 12:18:40 +0000
+Received: from dev-dsk-avivb-1a-8cc559d6.eu-west-1.amazon.com (172.19.102.34)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 12:18:39 +0000
+From: Aviv Bakal <avivb@amazon.com>
+To: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+CC: Bjorn Helgaas <bhelgaas@google.com>, Manivannan Sadhasivam
+	<manivannan.sadhasivam@oss.qualcomm.com>, Lukas Wunner <lukas@wunner.de>,
+	Bjoern Doebel <doebel@amazon.de>, <linux-pci@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Zeev Zilberman <zeev@amazon.com>
+Subject: Re: [PATCH v2 1/3] PCI/PM: Honor PCI_DEV_FLAGS_NO_D3 in pci_bridge_d3_possible()
+Date: Wed, 16 Dec 2026 14:18:32 +0200
+Message-ID: <20261216121832.3037227-1-avivb@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <e80768e9-b906-4381-9ba5-4d8afc877524@linux.intel.com>
+References: <20261116165110.2773301-1-avivb@amazon.com> <20261116165110.2773301-2-avivb@amazon.com> <e80768e9-b906-4381-9ba5-4d8afc877524@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,49 +86,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="PwviX1nrYW7vrvJD"
-Content-Disposition: inline
-In-Reply-To: <ayJ_5Rllw2va3CUw@J2N7QTR9R3.cambridge.arm.com>
-X-Cookie: Auction:
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
+On 11/16/26, Kuppuswamy Sathyanarayanan wrote:
+> This ignores quirk_plx_pex_no_d3(). It is the only other quirk that
+> sets NO_D3 on a PCIe port, and it is a FINAL fixup.
 
---PwviX1nrYW7vrvJD
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thanks, good catch. v3 drops the NO_D3 approach, so this no longer
+applies:
 
-On Wed, Dec 16, 2026 at 12:11:17PM +0000, Mark Rutland wrote:
-> On Mon, Nov 16, 2026 at 10:48:26PM +0000, Mark Brown wrote:
+https://lore.kernel.org/all/20261216120436.3025160-1-avivb@amazon.com/
 
-> > I supposed there's an argument that the signal handler might've intended
-> > this but still, this does feel more sensible:
-
-> > though as the Sashiko report identifies we still leave ZA untouched if
-> > both ZA and ZT are omitted from the signal frame.=20
-
-> For the benefit of others, I don't think there is any real problem here.
-
-Yeah, I don't think it's a particular issue either way.
-
-> Given all that, I don't think any code needs to change. The
-> documentation is simply wrong.
-
-I agree that documenting the current behaviour works just well.
-
---PwviX1nrYW7vrvJD
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsigZcACgkQJNaLcl1U
-h9D2wwf+O5Z7oxSKcNYU5KJEvJWktab26kyE9+9xRh1PX5Nd7Od6V0seqk6bkdmt
-5B0WeyF5EhG8tljPIpBoddlvbxcN1nSaemtoqePrcZaL/laiN/8EVU79lPV6phVe
-EVXTijMit8jQroD4Zw3mQE9mAeeAJUWWhQVX/NliGRb3LvQHCbfjs/zphvfDBsPf
-kxLaRwxKfoWAI4VTaUPbM6u7f3BOXQhqMmG5Oo2PyT8OM09JMolJ3KeKp+UDO5a0
-lYtVvRCQWSNYOu9q3ibGhpnphvqMphr7clMLTFE8/vetn7mOoUstGm5SZVrTkAJ2
-8MAiHtyRStp5e4wE1bDKY/RTdQ2Huw==
-=bOF7
------END PGP SIGNATURE-----
-
---PwviX1nrYW7vrvJD--
+Thanks,
+Aviv
