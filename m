@@ -1,78 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463083;
-	b=xrejl1jOVxWkLsCqd6UHD7Rj1soEfwqB/ZT9ril/OuuAFwMToFDfJxSB4XNF8sjZMqNw
-	 w9scAWT5tUV56zkbl6DPAfFYxRYN2gxJi38OLWmyXpYZPHEKTh7yvG5ZxPX/U8ZOuCP1n
-	 EgQ8FwHjHEWoztehdXXr+kohGCKMhnuDctID/eHcFhfK9YYedP0d+/k5rDjTt4aJuKTVW
-	 NHqRH1LvOeJ6wMZVsX7fbeRzPt8taUTTGEUbZYrWMHmbVawthd77YLIUbOJ4BIZb4EqlD
-	 6DtWqdttaa7cEnYNLW9CkpQs681lPZPiqq2AXKgMZNjjkKXhNfpq0+aIAJi1jSI6Wuw==
+	t=1797463135;
+	b=0tKiiJrSYs0DqIfJ0jMWtHogJFPTM0C41Wb2IFUmgWV6MZwkadiUYlBecTBdGHdhXy8g
+	 ExFdgAeSfFxQRQsSTvfgJ7ahZ13eopeGZC/G4vFCzhTeoHqkjYyGrds1B94QYKwkHmkCF
+	 3xi1/7bnbBIXIYpbr728118WQdfaQQHgkMGXRpNuQmoBEmOsWvhP+h7B2oVfwn7AN0RHx
+	 1iaooff2DnHpWJ8jdDU2BRimatLge1H/LRW3XVr4/zE52dJuz972IBUkpJCJN6I4MT18h
+	 /csQwXvb9jxvhw3rgJ0Xgni1b3U9FdrRp7i2hglh+CnLr/9tWm1qAmYIE6eoLi0daIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463083;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=jiQvbtwIQXYw0xxr9XUNXA6CU0GMvZ6i6RKCXKF113o=;
-	b=D83UvbmJ7ICo+C/pLtLb3RvmLsGjqd9QXAUfVmLYpYQ1u4UWUv2UKt/MFBjMI4AT743B
-	 blmpabtCY2vgyQNdKaaAtWE0TEKaURiKheci7OjaJOIIR4Ez6paD4xr/yMPw9XjwWYcAe
-	 spS5sCYhwSigpuuTe98lyZQJc0wAdb9xKBhkQWGoDe23SXZa9SG2DTNjXOdQ3qbaDh5Ah
-	 t2K0QQzQLmjsUZ1JEdbmUMCU5+ifbcv1p7CtjzK9YL6Xi1xYG3dN0SYhepcuAmbtt+ieC
-	 wMpTjd8wQLnfV89c5dtczAQ+Q1hRkH359OqjrgSxxZPvvf0xg0ePt21rU4/3ROICcFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fiCQmzwzTqVYUocPhL3jnql0jtqja63GZxmK0WSFwHM=;
+	b=d57i/TgpCIOaLbzowRgwGcGtrBheQl7BVRKZgD8109KfwUua/CHDR0w/zGQGGKvDI8As
+	 jyWuO3xk96bqBjwyTe+Oibrw7o/LqS5dDGAJIZEXl9XWxrT+TjtnRWIQKQb1+BB+X26be
+	 u00xY5PMY+9cWwuvsLownc7Kv9Yx0+CUq9mPoowmuxB2VBCo9PRbMAeGe/sNxt0C+E48E
+	 TIgKeeGVV/MMwNjybQqPztsOJaEob4SoI1jUGdXH+9UJ66Ev3KJleIiB9It4EI5a44N62
+	 yCddpc5uhA5TwDCtD2sYlYpZ3pe7cAIliqNwqGRj11k24w8sLORSn4IPEjs7Dx6K3PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j2x3SKHp;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=WhYIkiJd;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7DD606A31D;
-	Wed, 16 Dec 2026 23:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC7DD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E52606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E52606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j2x3SKHp
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=WhYIkiJd
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-8629ef8613aso23539a34.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:18:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797463082; x=1828999082;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=jiQvbtwIQXYw0xxr9XUNXA6CU0GMvZ6i6RKCXKF113o=;
-  b=j2x3SKHpJInEfKtQyjaKl/n1srYkgvmEtkImTg913qO3w6nhbW1yvSlJ
-   GJ0g+hOelFJE5lcLAB4dik56ATT//AQq/bUItfmivzcrM5BMvAa1k3RKq
-   3CaDUDXFVJDx9LBw1lwVuoncY0/S3UsMeVdom3rLBAijLdcfLuUXLjjqY
-   iN/gJ8+a3y+6Zjen2Mk4yyKlW2x9l6QOCEWOBgO+9P/KyJQ9E1/XJarlO
-   pTxYHDKBjm1gNqZlfZT/E5PCj/E9Loodng3BC1mBKmTZowrB4KprfpgSQ
-   xC8KMCUbPEHXBq4gFXG6FuXuUpz/MqUI7wKdBTR1Z2n+jsAS021/eY6tS
-   Q==;
-X-CSE-ConnectionGUID: g7bRgmnNQ+WgAW/ihT3V6Q==
-X-CSE-MsgGUID: Fp1/SF8vSi25X5c4NYyS9w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6496824"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6496824"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:18:01 -0800
-X-CSE-ConnectionGUID: Cx3rEt5/Ta6pBQukJ2xpvQ==
-X-CSE-MsgGUID: dd1PzYvxQ4SgDSe8kN2ZfQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18192070"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:17:58 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Thu, 17 Dec 2026 01:17:54 +0200 (EET)
-To: Bjorn Helgaas <helgaas@kernel.org>
-cc: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>, 
-    Arnd Bergmann <arnd@arndb.de>, Imre Kaloz <kaloz@kernel.org>, 
-    Florian Fainelli <f.fainelli@gmail.com>, 
-    Thomas Bogendoerfer <tsbogend@alpha.franken.de>, linux-pci@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Subject: Re: [PATCH v1] ARM: orion5x: convert to
- pci_assign_unassigned_bus_resources()
-In-Reply-To: <20261216225804.GA2721816@bhelgaas>
-Message-ID: <d61e7f2b-a335-0873-943d-dcd62cbef828@linux.intel.com>
-References: <20261216225804.GA2721816@bhelgaas>
+        d=linuxfoundation.org; s=google; t=1797463133; x=1798067933; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fiCQmzwzTqVYUocPhL3jnql0jtqja63GZxmK0WSFwHM=;
+        b=WhYIkiJd+SUz1tkql+7h6DcSAnSBTNTbKFk1DjB64q3Zxec0XkfvmVkC4bshmj9S/G
+         /2LJDdY0PYINfVgLNHCRGilTP5PFNKIPYGRINYvtyRimz9pGTkom0NxRhvhUe/+SqS0h
+         Xz806zSKH+det8n7pvO+n212KMyroxiaiGBI0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797463133; x=1798067933;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fiCQmzwzTqVYUocPhL3jnql0jtqja63GZxmK0WSFwHM=;
+        b=NcgpKw4ASppnlsuwnkgxCesmRZlJwiJdNgtgYQygrNT5/ouMbR9kZl50e2tfw65emC
+         n8qSJAoKBFmZ6Scp3wov0X3niMyeudBFYKFL3oy6CYYIsFweUfqCBXoAbz2mCuWva0pg
+         nco7ALoiZdQUdmKr4N5vSY/xE7m9WrAh0nLHq5g7q8onqSXQIwY+JE2M0OvkGGL3z96y
+         eL4uQBJD2qoVg4YwV+/RMQkoieWxu4f6z4mupNgWEHegPstyiYsOgK5ipogpu6h2zOo5
+         RknRR00TXwG0UaEsd46HuVlIUGCEO+svFFxwI8ljq0tw4JRjgwVaA7DGalTdl10jNPdN
+         OhKg==
+X-Forwarded-Encrypted: i=1; AL+hErFzIhmzQwwwfNSn5QFCy1oabT0Lvg5oDkthljrLqPeUENNpc7pqvxSemUp4z0ENb630xxc6eQWI66MDvCU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHODHVCkhiXSriQLj2dikZab0BohudlNtMsLLJhJe/5IdGUzED+
+	+wgBwwFGrXdZ17/LqQ7UtrI0zwOAX4OY/AbUY/EZBAiedHxI0Z3zXk4M0nwFDb6gybF2D0x568R
+	Amj5oULs=
+X-Gm-Gg: AZFdTZew1Mdf6113kt9oczSSQ1UmcOYs7MtROIAwpWhyvcc7W0HPi07H1t4mAEmKQY3
+	HyjT8EsSt6MaPW6TVixcrP36QV18+fp4D4DimWlM56nVaW+WO0OIzp9JnGLhmUTJegUYqZRFaep
+	J+l1Trur4OQ63w6gdL9ftdAQXEj7CsD7RTToxbwxSqokzjY6aqLijZanAxYfbmjLKltE7hwpcqs
+	1vOUXBFI1Jg9xwkMwRyYWYE3oC8QcEzoEeRyA0qiZ1gZEMjVAwg7qpaiM8UNOI84zHsDMFLrxjf
+	TU74JGjARQKiwrAYwDz3DqiU/vmS3llDUnqnffa0oUuYVBW2KtGqdGFJueyY4XantgosrXxICsY
+	7EljtOSc/rp0Lz7yx8Bz2wZU1/UnaOoamb2JTed2pxfPS/vOWdEHl5RmcJ69IOHFs5I84hn9/AY
+	H7WR6VssPsv1diE5ptWYgiYjrc99suCj2GIM16dRXCpAWuWR7LU8+kj/ttHkpIHa+k4uqONTstG
+	K9ewJ0wGVOs1vdKSgiqCyuxmIgDfRUXtkGmuG+/MSw+Qy1CyHY9rtj8ddibdx3qxzcQKY2gnVQq
+	SOFusrot6gS2wL9/HxlE+8orj/6vIrNHmQZ+Sb2Yslj3TXc1pkx7ihDA/Ipx
+X-Received: by 2002:a05:6830:4387:b0:804:d4b0:a36 with SMTP id 46e09a7af769-8663043d6femr109986a34.27.1797463133500;
+        Wed, 16 Dec 2026 15:18:53 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596180b11sm7231685a34.12.2026.12.16.15.18.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 15:18:53 -0800 (PST)
+Message-ID: <890c63a0-1bba-4b2e-8a37-fe3e015a42fd@linuxfoundation.org>
+Date: Wed, 16 Dec 2026 16:18:50 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,107 +90,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1230069945-1797463074=:1179"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On 12/16/26 07:37, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.69 release.
+> There are 986 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Fri, 18 Dec 2026 14:51:43 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.69-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
+> 
+Compiled and booted on my test system. No dmesg regressions.
 
---8323328-1230069945-1797463074=:1179
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Tested-by: Shuah Khan <skhan@linuxfoundation.org>
 
-On Wed, 16 Dec 2026, Bjorn Helgaas wrote:
+thanks,
+-- Shuah
 
-> On Thu, Dec 17, 2026 at 12:46:45AM +0200, Ilpo J=C3=A4rvinen wrote:
-> > On Tue, 15 Dec 2026, Bjorn Helgaas wrote:
-> > > On Sat, Dec 12, 2026 at 11:21:21AM -0500, Sasha Levin wrote:
-> > > > On Fri, Dec 11, 2026 at 06:32:27PM -0600, Bjorn Helgaas wrote:
-> > > > > @@ -1013,7 +1013,7 @@ void pci_common_init(struct hw_pci *hw)
-> > > > >  =09=09=09struct pci_bus *child;
-> > > > >
-> > > > >  =09=09=09pci_bus_size_bridges(bus);
-> > > > > -=09=09=09pci_bus_assign_resources(bus);
-> > > > > +=09=09=09pci_assign_unassigned_bus_resources(bus);
-> > > >=20
-> > > > This is pci_common_init_dev() from bios32.c. 316c5d0daac1 ("ARM: or=
-ion5x: fold
-> > > > plat-orion/pcie.c and hw_pci into pci.c") moved it to orion5x, and =
-c72fca32f8d1
-> > > > ("PCI: Add pci_bus_size_and_assign_resources()") had already conver=
-ted it in
-> > > > bios32.c:
-> > > >=20
-> > > > -=09=09=09pci_bus_size_bridges(bus);
-> > > > -=09=09=09pci_bus_assign_resources(bus);
-> > > > +=09=09=09pci_bus_size_and_assign_resources(bus);
-> > > >=20
-> > > > The function is gone from bios32.c after the move, so the merge dro=
-ps that hunk
-> > > > and orion5x needs the same change. With pci_bus_size_bridges() left=
- in, the
-> > > > buses below get sized there and then once more in
-> > > > pci_assign_unassigned_bus_resources().
-> > > >=20
-> > > > It's the fixup I sent Mark on Tuesday, and next-20261210 had it:
-> > > >=20
-> > > > https://lore.kernel.org/all/20261208182013.3354589-1-sashal@kernel.=
-org/
-> > > >=20
-> > > > The xtalk-bridge one is here, it isn't in mips-next yet:
-> > > >=20
-> > > > https://lore.kernel.org/all/20261208182024.3355014-1-sashal@kernel.=
-org/
-> > >=20
-> > > pci_assign_unassigned_bus_resources() is a drop-in replacement for
-> > > pci_bus_assign_resources() after the preceding patches queued on
-> > > pci/resource,
-> >=20
-> > Yes and no. pci_bus_size_and_assign_resources() is 1:1 replacement for=
-=20
-> > the combination of those two calls.
-> >=20
-> > > but I'm not 100% sure that's true *without* those patches.
-> >=20
-> > These are not the same:
-> >=20
-> > void pci_assign_unassigned_slot_resources(struct pci_bus *bus, u16 slot=
-)
-> > =09...
-> >         __pci_bus_assign_resources(bus, &add_list, NULL);
-> >=20
-> > void pci_bus_size_and_assign_resources(struct pci_bus *bus)
-> > =09...
-> >         __pci_bus_assign_resources(bus, NULL, NULL);
-> >=20
-> > (Also, pci_bus_size_and_assign_resources() sizes the bus itself.)
-> >=20
-> >=20
-> > That add_list difference is half-dead already though.
-> >=20
-> > Once all its deps have been accepted first (a few more series to send=
-=20
-> > still besides the already inflight ones ;-)), my pending work already h=
-as=20
-> > a nice little 35 patch (currently) series that rewrites the fitting and=
-=20
-> > assignment passes (finally making it somewhat tractable for mere mortal=
-s).
-> >=20
-> > In that process also the NULL add_list is eliminated entirely.
->=20
-> So is it OK if I drop this:
->=20
-> > >   2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()")
->=20
-> and let you sort it out in the next cycle?
 
-Lets drop it, its too much hassle for the merge window otherwise.
 
-(I ASSUMED nobody would be touching these code paths but apparently I was=
-=20
-very very wrong.)
-
---=20
- i.
-
---8323328-1230069945-1797463074=:1179--
