@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426033;
-	b=ge2BwhEuV0slTjcqagBzxkkJtYeh5T3bd/xe9cb23XCCdnnwkJGgRguDB/YHbMpmuZ6c
-	 9zr1rH8+zfhTaZNdrdbhrDwhXlSCp5vHJjrXMsZcuokbTywjcCcvjGrrWN7W+0Fixl3UR
-	 r9NOZLsaw1+Xv9nogGKeQnsr56ZgKOc+Qr6RATyU2ZomM0mYQKgwG/L+9n6Vzm9ysMKeE
-	 OF8GtikcJok57VHh+97oo6rXOEhsy1BuYvTKpIfmZzjfKeF7PEngAoFHu2MofOubTAJgf
-	 qKcPIYku0K4vYrEZgLbQlsws1okEgRF/Xfo4LmOw50NtLeQ3ZSNJ89BW4TYv+RhJVJQ==
+	t=1797426075;
+	b=AjWLtgAVCL8ZbrjNShF7Ljiaq5wW0goj8Z/ARRfKF7u8oVqOwbs6AH1Hw0dVK4/CK8bX
+	 wiAdu9pqC4Dh0mGNX3lApciTV50LcM+hhQqnryZnZhxAGGqKITaq9S7rqbapYexKRnl5l
+	 ojCigvBLP3wrI3pZbBW7PT/GaikklAEMAsgdBvdm6J1GHPbqc8WQw6mbeYb1QVtKvK52r
+	 zHjjm5X6was14XHXRosbP+/W51nnBD5H1IT05e1hn2xj02Jwuz63FawkbvGlTQd5hyxjx
+	 mson3rlC9SaPXpq3QYma6aVq38ZSh+WwIyjOxaDiR5L5WB9Xx+1jLgxpQsn67mwZAHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426033;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KyTP+WwgsHooBWY2tiKOoOLLLCd8gGmdCX/tDtqqMPw=;
-	b=KA63NNBx5uqPldNwbUhIEuBsSH8YNHvE4YgBqYHECxMoxwQuDb7/wnuHTR+FDDBAW6p9
-	 6N4WR0OsDs9HDU9PiRphDgKbSd+kFrX8InfKXVP9vk01pk/0ofv7uJBrU60thAOGtt1Hm
-	 t9Bbu9qEch127EQvYf97bJSJQHWcNdVS9ZhM3c8+7RVmKGGhiVsOR9FSuJ75QnFpXLyNt
-	 17eHqYYZohkneTdIeeuuxeALYbsd++3q8pZ3qAZ/KGJaepMUN14lsNpPXnAyrDGou44Ef
-	 K9bqpRuIYpoULiFm3sDGzF/20U5wlHU+BjfHABy1enw2MkxiLEPWaO5socEum3jvF6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426075;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=G1aY7VNwhuBjUmqE0/XT+t1GKGPjhhIQ8xp6Uk7Flzs=;
+	b=AjV1+/6PDdshzfarrDTcXoZ8FpnLLlteh983Rrsqdp0dg3fopXmXQwT8ntGzTtD7Kg4W
+	 qrQHMam1+Iierky/UkV2COGWreFmcKpLoga1KjiWdyB6UGp0Pbs4XD2tsOCzuH8RF12Tt
+	 8SLcXHz4kWI7eFYEadYyLx324nB0cDCFadGPsL+lPOKtJx/ldx8gCgVg69H2Bh+pz8cGo
+	 Zm/giJziAPDjC6bqeEzPVz2XXihz4JDrGTcsplyAr2/ZBgvUyAzCP0fcOU7J6iaUzdsaS
+	 J2oeOzQ3TxhqJJnYrY+yHD9da88c82H/34HdGrvT0Hb85120sqJDcfvYHtJNjC5DeBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Z4iUd+gH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Zcy0JIFY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mSqZLme6;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC31606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC31606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB210606A31D;
+	Wed, 16 Dec 2026 13:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB210606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Z4iUd+gH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Zcy0JIFY
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb6cC3380530
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:00:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KyTP+WwgsHooBWY2tiKOoOLLLCd8gGmdCX/tDtqqMPw=; b=Z4iUd+gHTZHGBiku
-	4UtbgGw406h8hKlkgTdeXdZkt7GzauirxWpq0H0Tly34YwZQBp9GAGOM7ctn9dSF
-	GsUuasTQLwLeW529nWm7na61lKiAHGFVlyfrgOOytBE9bHwVF1ppqgjCQ6SWEFhx
-	I9PLv7yI/XETKrjOiSnpOrG5G2ztNoJ0T3d6TkcN2WJYZ+tQGmR6baoR5btkGbhO
-	68ulHGhArgTU2cNRIP+qOJkKexjR43sYRkheHFUBr+NSaWciwP6VVo0r24HG4lEn
-	Xi1GQApYAbvXlYF06/3rc9budRvbTbcRu0//aVddVb5zi/ALhNvTU+qXvUACMm9Q
-	he8XNA==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9a960s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:00:32 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-56033a7dc23so2436591cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:00:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mSqZLme6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797426031; x=1798030831; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KyTP+WwgsHooBWY2tiKOoOLLLCd8gGmdCX/tDtqqMPw=;
-        b=Zcy0JIFYNkgV0aJiXZs7OI7R8VAj7WwXKnijCK13/jNWFfoHbDwZB87/AKTbdnaPdI
-         9HyacE+LHPgGORw4W6Yh/4aHpqWYc2qD3yahD5ZKAlntSoW2GbLGUnIM1rtlNRmel61b
-         4KLb3QXRifLL6bM6xLALjDzlN65/bAzzkQyUH4r94BD34fVup0jXW4+Btw+9IUkwbQ2A
-         TXtA/VKCpqaiDIxz2chKefsGfEHFiRvPDaSvzCIyntKcIHHM+OmuCibPOPEAJviT19wI
-         bnhTt4Bnrc2w3rsnWw5iFJd36DMYJIt7eAfU25EK/15ddyBGlRL9HrmYsMbasz+k3IUH
-         3QUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797426031; x=1798030831;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KyTP+WwgsHooBWY2tiKOoOLLLCd8gGmdCX/tDtqqMPw=;
-        b=uDOrWIfcaYFi9RgWol+M6wUCeMNgO6jC/pWvbCDgZxfwFCvjPNYgX/mg4mM2vGRiGp
-         Ea9/FWVQfe0ih9nO9dGRiEShoyz/vftSVVuO0z9FWt/mk+xLURrmnm2q/ai6WKCizDoE
-         Kcm1Jt8FLjaGaWkvhw0M+Tgcs9vFwZLjoJUjwwllIovfumXtqRJobOCKh0PPjQPG+8iC
-         0rae/6pKWYEqnzSsC193Dg0MeA7TTIRKPQKtSu2ObWng38DQ/WB/KJ+knuBOWx//UTfC
-         5lHzhg0Btl8tCgMNYCObqFIpvBI3gyXhwLI8fCRS1iHUCa3bbgqIL+FPss4lr2MLHNPJ
-         EG7w==
-X-Forwarded-Encrypted: i=1; AL+hErFXX/BhmOnhQ7+Wv/UKoDoLeuPf9TIwXU5TvI/JdwolAjkgaX9mI+/xL6QgY1LQlTSdQhXe+lYujsg3IMY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZ5Sar5JHAZoDicx4Ccy2EgCO9NvoN7ULVxQHoOsRVpr5YhnCK
-	UzKi8RHre9J5dJniBKgZky+UM63Gk+r+t2NqEkXhuvL0T4zZF9LHkaE77cdeak0piKTgtTOsfEA
-	gCoBUxtKvODbbmW5OKROP7VcmrN0/5o0RWYCzT/TqOwGb6Vd8x16NTu0K/8Rtw05+dQI=
-X-Gm-Gg: AZFdTZf7UpasY+FsdSOVijnYKHQZ0hbtuWcE67lLJ8ncXwYvk0C0d9yt2daa/zx/4Zh
-	rJptkzDvjZWSPuKAD6YDmM1ecOqAGqGn64i2NwK4BBnhH+4W1i1hOL217MoabKvdhHeIczCOnai
-	GBIx3U0RVpbJTqO260shaNZrFRAMq92S2j61bnN+ADvcmVsH/EYyuI+77mWlvAp2PLI8ay77IlV
-	Mfia9DiTHAlyJqyFc05h3t5iuXLGRMFm1sWOMoYUAc1gCGZRR0mc2QnXZEkYk8twfMmyA+wSZfd
-	ddiCpIw0uOu1vMQ3LhxsHfdDUyJBDJO4Sb98XH59EiP80aHyyZEu8GbOTRqrkW9q5l+DBYXBwNx
-	TRz7iG8UYxuwZ7o2Qw/RgyDW0ngvbztdXcM5Fhawfrt+Hsgx/B7cHVusQsU/Ib6aVS2g=
-X-Received: by 2002:a05:622a:8595:b0:538:40e2:ba55 with SMTP id d75a77b69052e-5603dae6231mr48554621cf.0.1797426029485;
-        Wed, 16 Dec 2026 05:00:29 -0800 (PST)
-X-Received: by 2002:a05:622a:8595:b0:538:40e2:ba55 with SMTP id d75a77b69052e-5603dae6231mr48548911cf.0.1797426025691;
-        Wed, 16 Dec 2026 05:00:25 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef5eacsm76678266b.71.2026.12.16.05.00.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 05:00:24 -0800 (PST)
-Message-ID: <ca8e1fe0-b849-4301-8363-66d4b528f2c2@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 14:00:22 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797426074; x=1828962074;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=G1aY7VNwhuBjUmqE0/XT+t1GKGPjhhIQ8xp6Uk7Flzs=;
+  b=mSqZLme6l0jXZMzJaycUKYYUU708xYrrc4pdRLS1LcklKxYjfH/xjeiG
+   diUOV0nP6a8ci8ih1ubH7irctlOluJJoVovaLly9yHW7D6C1TzKuycuXT
+   nLF0PfLpHEOeeonYEDiUOlOdQ0oLk9CQ9cxEUXaq1BU32XKvqeeIQH25Q
+   syto/esyBq7rGMNC5AptjhnTE3xed7n3Clw2uCEo9RzPdZpX4sT99x1M3
+   Y8z5KMdrbzTW/SabqeL7AR5ERCgHHmZIuWumY7fC9+nyS3XgPq8Z3ySCV
+   vSi5RI+CGLkKv/11HdLJ73tq4X7lJZPgXnfELJV9Jg9xqsXu+yCIInH9e
+   g==;
+X-CSE-ConnectionGUID: 0GQ15ANXShS0oId/JQHaOA==
+X-CSE-MsgGUID: Sj3sFGCtRTmCAAjFzGFujA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6467859"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6467859"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:01:14 -0800
+X-CSE-ConnectionGUID: kjm6et3qSJuzcY/8OHs8sA==
+X-CSE-MsgGUID: lvyzfiGfSNKpxpEgLd5veA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17261159"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:01:11 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 16 Dec 2026 15:01:08 +0200 (EET)
+To: Ziqiang Xia <xiazq123666@gmail.com>
+cc: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+    Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, linux-hwmon@vger.kernel.org
+Subject: Re: [PATCH v4 0/2] platform/x86: Add Emdoor Intel EWMI platform
+ driver
+In-Reply-To: <20261214-emdoor-intel-wmi-rfc-v4-0-220a659792f9@gmail.com>
+Message-ID: <cee38fd0-b085-7f67-5a3a-bc1dc1e3af50@linux.intel.com>
+References: <20261214-emdoor-intel-wmi-rfc-v4-0-220a659792f9@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,91 +80,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 2/2] arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo
- Legion Y700 Gen4, a Qualcomm SM8750-based tablet
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>, andersson@kernel.org,
-        konradybcio@kernel.org
-Cc: abelvesa@kernel.org, mitltlatltl@gmail.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261126052057.1544590-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261126052057.1544590-3-xiaqinghuan@mail.ustc.edu.cn>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261126052057.1544590-3-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b228b70 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=Zmd0VXE0YId7WjPWGW4A:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-ORIG-GUID: -i3RGraeCqg_p_-Af8iHdAHRNub7M_rJ
-X-Proofpoint-GUID: -i3RGraeCqg_p_-Af8iHdAHRNub7M_rJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX7ynBxwPIMuho
- NqdNMi5KDkSA3rusEJIOJoxt8E+PHKh4A6eM5Lyp+NL0Q0+8Wi9UjUqGoyGZwPkPBluWjaQ+HOz
- lsJkuchkJyTOQyupJdyKgEQPn1pLrtM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX8FzkIRHENyhQ
- DAinANNi8PK/rkSoK3D8sIIUDPW/3DbGcXrvkEBI9a0ntiQ7oIGxVz9VUWE1RR1hQ7x3gYbWRZU
- Hhpoxmu2x24VuP5eGNnicQDP3Nh6p+GMXyrOCUCpnwhXVfjAmDH0X5gGuBidemCobRA1PdGZSxn
- YGCCALJem+T6hYYD+/k19L0Rf+E9a6bLlvs50L4ROHWwFSq+5fu9ZrKcVxabnMziQED9uunp5Cv
- ooRvG2rv/fF6FxPoJ35MWG9Oo/6ldYWcGrAM36b90UbQudB1O5NJc85WDUlTtoCkBwvbj96OL0R
- OtpI+i0XWov7ZaXL6ivFOIOywPPTrgqaxnoV+PteVgPPPR1kEf5xtvUl9brNJJ6bl/ORS58s1fp
- aKujEvI7vPUXFUg1yvIes/6D8LKYM6NBrYAO2R33BajQ6+sDPKwHgWPkPdEof1ExWIfrXaqrYV+
- O0mk94xPnA6XP5V5DAg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
- suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160051
+Content-Type: multipart/mixed; boundary="8323328-1470246555-1797426068=:1179"
 
-On 11/26/26 6:20 AM, Qianhui Xu wrote:
-> The Lenovo Legion Y700 Gen4 (TB322FC) is an SM8750 tablet.  Add its
-> devicetree with the board compatible, the chassis type, the GPIOs the boot
-> firmware reserves and the board clocks, which the SM8750 dtsi consumes: the
-> XO and sleep clocks and the two divided CXO derivatives, as on the other
-> SM8750 boards.
-> 
-> The camera devices are powered by a WL2868C camera PMIC on i2c10: LDO1
-> feeds the rear sensor DVDD, LDO2 the front sensor DVDD, LDO3 the front
-> sensor AVDD, LDO4 the rear sensor AVDD, LDO5 the VCM VDD, LDO7 the DOVDD of
-> both sensors and the VCM VDDIO, all at fixed voltages including the offsets
-> programmed by the stock firmware.  LDO6 is not wired out on this board.
-> 
-> The camera PMIC has five inputs on this board: VSYS, which powers its
-> control logic and its I2C interface, and VIN12, VIN34, VIN5 and VIN7, which
-> feed the LDOs in use.  The SPMI PMICs that generate those rails are not
-> described yet, so all five are modelled as one always-on fixed regulator
-> standing in for them; the board's actual input wiring is not documented in
-> the sources this file was derived from.  VIN6 is left out together with
-> LDO6.
-> 
-> This is one logical action - "add this new hardware" - so the board and the
-> regulators it carries are described in a single commit.
-> 
-> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323328-1470246555-1797426068=:1179
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+
+On Mon, 14 Dec 2026, Ziqiang Xia via B4 Relay wrote:
+
+> This series adds a pure-WMI Linux platform driver for the Intel EWMI
+> (\_SB.EWMI) interface found on Emdoor-based Intel laptops, verified on
+> the MECHREVO Wujie 14 2026 (WUJIE Series-Lark4-LNL, Intel Core Ultra 5
+> 226V Lunar Lake, BIOS EM_LNL326_V1.0.19).
+>=20
+> In response to review feedback on RFC v1 regarding direct EC register
+> access, v2 removes every ec_read() call and every board/BIOS-specific EC
+> offset so the driver operates strictly through standard ACPI WMI methods
+> (WMCD and _WED(0xD0)) using wmi_driver / wmidev_invoke_method(), gated
+> by WMI GUID and WMCD GVER protocol version 1.0.1.0:
+> - Dual fan tachometers (fan1_input, fan2_input) via hwmon (WMCD GFNS)
+> - Platform profile (balanced / performance) via WMCD GPFM / SPFM,
+>   synced with Fn+X hardware profile-switch events
+> - Read-only touchpad_enabled sysfs attribute via WMCD GTPS (0x03/0x07)
+> - Sparse keymap input reporting for _WED(0xD0) hotkey events
+>=20
+> Notes on firmware quirks and dropped RFC v1 features:
+> - Legacy WMAA-WMCB methods on this DSDT allocate an 8-byte Local0 inside
+>   AML and define CreateField(Local0, 0x20, 0x3F, RES3), aborting with
+>   AE_AML_BUFFER_LIMIT regardless of input buffer size; they are unused.
+> - EC temperature sensors (TSR1..TSR4) are dropped because TSR2..TSR4 are
+>   already exposed via int3403_thermal (SEN2..SEN4 under \_SB.IETM) and
+>   CPU temperature is already covered by coretemp / x86_pkg_temp / TCPU.
+> - fn_lock / win_lock (EC5D 20 ms mailbox race) and auto_power_on (WMCC
+>   write-only with EC 0xF5 readback) are dropped so v2 has zero direct EC
+>   access and zero per-BIOS DMI tables.
+> - SPFM (0x03/0x0a) arms ZZTT/TIZZ before Notify(IETM, 0x88) and before
+>   writing EC5F, so an EC scan during the notify can consume a stale EC5F
+>   and return RTNC=3D0 without updating PPMD (or return RTNC=3D1). The dri=
+ver
+>   verifies WMCD 0x03/0x09 readback and reissues the absolute mode up to
+>   3 times using pure WMI calls.
+> - Sanitized ACPI tables (DSDT + SSDT1..SSDT28, Windows licensing table
+>   omitted) and decoded ewmi.mof are available at:
+>   https://gist.github.com/winddd666/8f739d1cab5beb503f606093ade10d65
+>=20
+> Signed-off-by: Ziqiang Xia <xiazq123666@gmail.com>
 > ---
+> Changes in v4 (thanks to Ilpo J=C3=A4rvinen for the review):
+> - Add explicit <linux/build_bug.h> include for static_assert().
+> - Return -EIO instead of -EPROTO on unexpected firmware values in
+>   touchpad_enabled_show() and ewmi_profile_get().
+> - Return -EINVAL instead of -EOPNOTSUPP for out-of-range hwmon channels
+>   in ewmi_hwmon_read() and ewmi_hwmon_read_string().
+> - Deduplicate the profile readback check in ewmi_profile_set() with a
+>   bounded loop (EWMI_PROFILE_READBACKS).
+> - Move devm_work_autocancel() after devm_platform_profile_register() in
+>   ewmi_method_probe() to avoid a teardown use-after-free.
+> - Rename struct ewmi_event *priv to ev in ewmi_event_probe() and
+>   ewmi_event_notify() to differentiate it from struct ewmi_method *priv.
+> - Link to v3: https://patch.msgid.link/20261126-emdoor-intel-wmi-rfc-v3-0=
+-7dfbb70f04a9@gmail.com
 
-This device tree seems a bit useless as-is - no USB, no serial,
-no framebuffer
+Please check sashiko's comments.
 
+--
+ i.
 
-> +		regulators {
-> +			/* Voltages include the offsets programmed by stock firmware. */
-
-This comment is superfluous
-
-[...]
-
-> +&tlmm {
-> +	gpio-reserved-ranges = <39 1>, <74 1>;
-
-Do we know what they correspond do? It's commongly NFC eSE, FP
-scanner etc. If you do, please add a comment like the one in
-glymur-crd.dtsi
-
-Konrad
+> Changes in v3 (thanks to Ilpo J=C3=A4rvinen for the detailed review):
+> - ABI doc: update KernelVersion from 7.4 to 7.5.
+> - Replace EWMI_FAN_COUNT with ARRAY_SIZE(ewmi_fan_labels) and add explici=
+t
+>   headers (<linux/array_size.h>, <linux/dev_printk.h>,
+>   <linux/devm-helpers.h>, <linux/stddef.h>).
+> - Use __free(kfree) with in-place declaration for the WMCD reply buffer.
+> - Replace magic numbers (WMCD groups/commands, profile modes, event codes=
+)
+>   with named defines.
+> - Switch mutex_init() to devm_mutex_init() and INIT_WORK() to
+>   devm_work_autocancel() with proper error handling.
+> - Move version-query error handling inside scoped_guard(mutex, ...).
+> - Use 1-based retry counter in ewmi_profile_set() to drop + 1 adjustments=
+,
+>   align ewmi_hwmon_read_string() early-return flow with ewmi_hwmon_read()=
+,
+>   relocate the profile skip comment, and add blank lines / braces for
+>   multiline blocks.
+> - Populate semantic keycodes (KEY_RESERVED, KEY_KBDILLUMTOGGLE, KEY_FN_ES=
+C)
+>   on KE_IGNORE entries in ewmi_keymap[].
+> - Link to v2: https://patch.msgid.link/20261123-emdoor-intel-wmi-rfc-v2-0=
+-3f4a03095f2e@gmail.com
+>=20
+> Changes in v2:
+> - Drop RFC prefix.
+> - Remove all direct ec_read() calls, ACPI_EC dependency, and per-BIOS
+>   DMI/EC offset tables (drop temp_regs, fn_lock, win_lock, and
+>   auto_power_on / WMCC driver).
+> - Keep the driver strictly pure WMI (WMCD + _WED(0xD0)) using WMI GUID
+>   matching and WMCD GVER (1.0.1.0) protocol version validation.
+> - Update ABI documentation, Kconfig, and commit descriptions accordingly.
+> - Link to v1: https://patch.msgid.link/20261113-emdoor-intel-wmi-rfc-v1-0=
+-d77ecf23693b@gmail.com
+>=20
+> To: Armin Wolf <W_Armin@gmx.de>
+> To: Ziqiang Xia <xiazq123666@gmail.com>
+> To: Hans de Goede <hansg@kernel.org>
+> To: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+> To: Guenter Roeck <linux@roeck-us.net>
+> Cc: platform-driver-x86@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-hwmon@vger.kernel.org
+>=20
+> ---
+> Ziqiang Xia (2):
+>       Documentation: ABI: testing: Add emdoor-intel-wmi sysfs ABI
+>       platform/x86: Add Emdoor Intel EWMI platform driver
+>=20
+>  .../ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi  |   7 +
+>  MAINTAINERS                                        |   7 +
+>  drivers/platform/x86/Kconfig                       |  16 +
+>  drivers/platform/x86/Makefile                      |   1 +
+>  drivers/platform/x86/emdoor-intel-wmi.c            | 562 +++++++++++++++=
+++++++
+>  5 files changed, 593 insertions(+)
+> ---
+> base-commit: 5680519168f65666d2c03cc6ed8fe2b7052aee12
+> change-id: 20261113-emdoor-intel-wmi-rfc-2173530b3df6
+>=20
+> Best regards,
+> -- =20
+> Ziqiang Xia <xiazq123666@gmail.com>
+>=20
+>=20
+--8323328-1470246555-1797426068=:1179--
