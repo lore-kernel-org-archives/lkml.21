@@ -1,68 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426823;
-	b=XlYNEQKx+1LyuD+SoS42FU4QYuUWy46nwQdkNW0EHHotj7MwoDlGAXX36mn9ZkP3ojN0
-	 KZxYnqMj1RVk/l+JGXWwxWB+DzxslGCcXulvqkoUw15OZBspMf/pFwbzOQiyq5/AqjjZE
-	 t0L+ioYM0DcEOQFqii3nOnlnjriHDLQHlYRb5bJxz41UlMDFnm+3mtV0XqcbTnMXIGOk0
-	 IILih7HHF/qIqEU91Zjk0qxd24fJ1xAXfmm+Erm4kLCw18eIiuUA8iJ/gJ31oN+g2rIsq
-	 PTKYWnwFLMpf9OdJwCFHUq7GDaAuIY7beHsnsJ3m+g6B93zWwvLL06sdlP9yphjij7g==
+	t=1797426819;
+	b=1hCnJXGox6czdSCwMAOkBYvrX7RdRK6e7cl5nYE0dHhWSjv9p5O5MolckZSG/GFp89dx
+	 drMU9CTPqsH4/7jWbIT+KSKx6NboL24Ww56dXmU06Pv61VWkci6FU//6I0hhYRJ8Kiate
+	 JsDer1K4PEvT0ycha7CDK9dcDjoyZsSwLpt1H5ZwYObHPsZqb0Efev2qgO6k5X6Sat0np
+	 knRf9mi07UnlOrRV6b4KQPwKm8GpaLvY7f8sTW4blFwIi98yu/66Fspe5mWzN4dWNAahK
+	 eTg7/vGQ025DPJdmLDGRSLSVkNfLjd1oBot7Vd1Yyur8k8fbQvWsRP81h9JoFDA64CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426823;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZNND4K2/7JIgZC6Fn78R4PumQn1a6RrZ/RKfbMO1GmA=;
-	b=RRomhDMvAhW8qk6WnDz/QOApRnBYpZS3tyYI7q3WKGkTSGAJNFi4Wd6sH4HADZBYy6n5
-	 0TVOiIamY1tGCkGdJEhNq3iletvFJ2BK/h+9uLbkfOtwj6HOQD5Qnts6duVHNNZzQ2URL
-	 zcWdKXnOJNdftIQ/X66CfZFJ2A2fUK8hfIrANiOBaZKVnSvDsWODVyJQ1AgGQOZRzKH8n
-	 0QEPP2np5h1ucn0l9nlDrMr3GvCQAKVFPmnvKWzXEF/ep5PoA+VHpf6D7PfWqkT5miLBR
-	 AgWT4W+CLe7d7EvqFHsIzhEErGjyhxi3NG+SuEzvSHuDzDEhp2dVyyS0wB/cR4MoyEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426819;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=LqSm/cb1EKc9rD8+Nrsjp16Ho5RPSRLzMvKw1X+7Xm4=;
+	b=NM0tYU/QVFM7ZVywGZ2ScxmAELnlnX6UykGvQuV4njv6HAX6OxpEL77mpPmTjdBjU5bL
+	 Rrxd5QZ0tsciP66QTQF9pDNXPBUeHWqakFx0J4ouqo4geMZ0fP95VnKHiw49q1F25AF1l
+	 G6PAKwVwX9gwZMEaQH/LTVygdBZYJvsjCPFbtHxWqXrj4mo81H+85g30l5DUqCrL6mE19
+	 /E/4a2sNORp6k5FRjuabhj+kUq5guYYhTkqdd3cho+FC2+YPmHKsKz6YhSXoNTghpUhDJ
+	 IeKq7PHOlITBM48lFXnd5DuEanN+opILmwDE278FzAxkllKX9W24VK87dtb4dmqq0Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCNSIlIA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B50A606A33C;
-	Wed, 16 Dec 2026 13:13:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCNSIlIA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2609A1F01568;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86A2606A68B;
 	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426823;
-	bh=ZNND4K2/7JIgZC6Fn78R4PumQn1a6RrZ/RKfbMO1GmA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CCNSIlIA5dtWmaaxNDbFgreBMiOzxjYn8HXG1yNbS5fRYtKm5jrz4JPxdYsVRYheg
-	 qy5JpbK6eZNh4JVNawWP4VLpHMXvfi871MVH9lgC21WCcBI+zfWMJKlQz5kKDtONPH
-	 jk4WLP96NVmw9ZF+T6KGessQ8M4N97tIx6OcN74Za5CwkBfYVQxwoeGyrs++5b87K4
-	 tHk49fIEmjp/uNY0nOfCxZdeODKpRmmpJ/Jz/DJEEGk0AzEXD+qZEVOmi/oNBYPFHm
-	 FVKNY1SbncRsPsUfG8dMF+SQznSMoyRQt2ZDiBQFsy8KGWV6YW2FAIib1w6qohtNSw
-	 bImn+H91dJQqA==
-Date: Wed, 16 Dec 2026 13:13:34 +0000
-From: Will Deacon <will@kernel.org>
-To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Subject: Re: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for
- FUJITSU-MONAKA Erratum E#030001
-Message-ID: <ayKOftiBboFbiEgj@willie-the-truck>
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86A2606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 6184B68D32; Wed, 16 Dec 2026 14:13:32 +0100 (CET)
+Date: Wed, 16 Dec 2026 14:13:31 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Jack Wang <jinpu.wang@ionos.com>
+Cc: Yu Kuai <yukuai@fygo.io>, Song Liu <song@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Li Nan <linan122@huawei.com>, Xiao Ni <xni@redhat.com>,
+	linux-raid@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jack Wang <jinpu.wang@cloud.ionos.com>
+Subject: Re: [PATCH v5 1/2] block: suspend bio based disks around queue
+ limits updates
+Message-ID: <20261216131331.GB3279@lst.de>
+References: <20261216104908.609655-1-jinpu.wang@ionos.com> <20261216104908.609655-2-jinpu.wang@ionos.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,68 +54,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
+In-Reply-To: <20261216104908.609655-2-jinpu.wang@ionos.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Fri, Nov 27, 2026 at 02:36:31PM +0900, Tomohiro Misono wrote:
-> FUJITSU-MONAKA Erratum E#030001 affects FUJITSU-MONAKA CPU
-> when using TLBI range operations.
+On Wed, Dec 16, 2026 at 11:49:07AM +0100, Jack Wang wrote:
+> From: Jack Wang <jinpu.wang@cloud.ionos.com>
 > 
-> On affected FUJITSU-MONAKA CPUs, range-based TLBI operations
-> targeting a VA or IPA may fail to invalidate TLB entries when
-> addr[34:29] == all 1 && addr[28:0] == 0 for 512MB mappings.
-> The affected instructions are:
->   RVA[L]E{1,2,3}*, RVAA[L]E1*, and RIPAS2[L]E1*.
+> queue_attr_store() freezes the queue under q->limits_lock. For md this can
+> deadlock: a bio parked while the array is suspended still holds a
+> q_usage_counter reference, so the freeze waits for it, while the suspender
+> waits for reconfig_mutex held by md_start_sync(), which waits for
+> q->limits_lock.
 > 
-> Work around the erratum by dropping TLB range capability from
-> ID_AA64ISAR0_EL1 before detecting system capability. This means
-> TLB range operations are disabled on both host and guest.
-> 
-> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-> 
-> ---
-> Changes in v4:
->  - rework patch to drop TLB range capability from ID_AA64ISAR0_EL1
->    before detecting system capability so that both KVM/pKVM sees
->    the sanitized reg value
-> Changes in v3:
->  - disable TLB range operations on both host and guest
->  - use ERRATA_MIDR_ALL_VERSIONS macro
-> ---
->  Documentation/arch/arm64/silicon-errata.rst |  2 ++
->  arch/arm64/Kconfig                          | 18 ++++++++++++++++++
->  arch/arm64/include/asm/cpucaps.h            |  2 ++
->  arch/arm64/kernel/cpu_errata.c              |  7 +++++++
->  arch/arm64/kernel/cpufeature.c              | 17 +++++++++++++++++
->  arch/arm64/tools/cpucaps                    |  1 +
->  6 files changed, 47 insertions(+)
+> Add optional ->suspend() and ->resume() block_device_operations. When
+> present, queue_attr_store() and the integrity flag_store() suspend the disk
+> before taking q->limits_lock and commit the limits without freezing the
+> queue. Other disks behave as before.
 
-[...]
+I don't think adding new methods here is an all that good idea.
+We really should look into making queue freezing work for real for
+bio based drivers - i.e. don't drop the freeze protection after the
+call to ->submit_bio, but find a way to do it on I/O completion.
 
-> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-> index a8a1a73ba1b8..caeb72935f2c 100644
-> --- a/arch/arm64/kernel/cpufeature.c
-> +++ b/arch/arm64/kernel/cpufeature.c
-> @@ -3998,8 +3998,25 @@ void __init setup_boot_cpu_features(void)
->  	setup_boot_cpu_capabilities();
->  }
->  
-> +static void __init apply_fujitsu_030001_workaround(void)
-> +{
-> +	struct arm64_ftr_reg *regp;
-> +	u64 val;
-> +
-> +	if (!cpus_have_cap(ARM64_WORKAROUND_FUJITSU_030001))
-> +		return;
-> +
-> +	regp = get_arm64_ftr_reg(SYS_ID_AA64ISAR0_EL1);
-> +	/* disable TLBI range operation */
-> +	val = regp->sys_val & ~ID_AA64ISAR0_EL1_TLB_MASK;
-> +	val |= SYS_FIELD_PREP_ENUM(ID_AA64ISAR0_EL1, TLB, OS);
-> +	update_cpu_ftr_reg(regp, val);
-> +}
-
-I think we should do this with an erratum entry that is checked when
-probing for range invalidation support. See how has_useable_cnp() checks
-for ARM64_WORKAROUND_DISABLE_CNP.
-
-Will
