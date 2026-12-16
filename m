@@ -1,64 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429345;
-	b=GUR8Aj00nDKg7OUZ9yAmiFo3fY/HaD3GKQDbuBx+zsHa5JSN3sdp1oWs/eixhlOjiNTY
-	 Nt44arKMu2oHSRH4T934O0OwJyZSYTVCtqPJ9fZmLlkL+DSM+SjfV0oeQiRhXQCWkR/EG
-	 sDgMUfhIcGR9ayZ+Ex7EMn89AqQMOTKUpdvsjqpwBE5ZB54z+ZHH1/vWVqYhE/3lN//vu
-	 ryjgIqQii14I9J5847KvkJw96d2L+2FoQzHUZwXEb+vh2dg4Ofw3Gjw4iiQag9rraahdF
-	 IwzyUVVnXJxhdDI5XOqkIGBqyTSicO3shLzXvnGIDiJM16Iwt1J11Rl4k6ZFHTLQb/Q==
+	t=1797429360;
+	b=T3epMCf2pN85IqTJHb5Cm0Y81nFBaNKEiOSo1cS4GrA3gNVOR1rJP1oHdo5Ws+73Wf9e
+	 OHdnPdpb1kgHj+OQYPXKLBy7bdkRxmXL/5AlkFCMciirzEBXUCD+ZygY+zCi5L1jDHYme
+	 qvpI4Ph5yHaAXqps7FzQWY2J1AftYyZPlYZUr2UMiDIXlmcFkZarIGk0PIMp6rAOlNNDs
+	 Bj9thGRQVQbiq4gnnUDU5zSHo0f5kk+wvDLn5FTev3p9tlYahoT/QwHXaunvx6WjP9198
+	 j6ugBkTdLgsNzFStJ0lxZz30YNnvV0+05oELsd/g9O7pxXNFtgOKgV0wMHYJppQRyGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429345;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=E5GuOuam+VcPU/YKaHp5HPaW6wX6E/myIeen/zcALQg=;
-	b=leICejWiV3Zlqoi1Qp9edGSBcYDHR7BOkpsw//bkFvY+Oo92ZKH3Qzs8CjAnaUdbua9c
-	 1qwSACdWdLvQQymXayecErMT5g3Thxy6SSz9QIrfiCBz53+t9knRqL19LSIfDjOeVlY/M
-	 0LphrjMnvPzvINQyjXZJbAENEiH+iS/QMo0OKXWI+9zqavRr4xzpyM2ye1wfMkEbSEWlk
-	 QaBcyIpr5Um0Crjb03PxYoBeRAn6CHdUD+NPsW4ox/vyKDkHvyQjE5kLM6hb2EiXyRtVd
-	 8K0YvQTCFEHOFSZR5DZ57dSgKYMKgFGupNOvqZVzUKIO+vRwl3VyOguCsJwHH8edpBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429360;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
+	b=G+UXwHID8+xXdBKC6w+1gdpVjo1ux1N9OLncpBFYKa3isvyNB8r/fzIPkOwo8WORE4kY
+	 hZVUJ4ayd6oPl/yo1GyAUWbHeXqUOYsEukVIqC/o3fZBWKgkF8YxfU+xxqfD23MI4dRUv
+	 F2VaiiH0eczPPPeHYZ1yABQiQooMwr9SDGgPiHmlCOPdNCOH3+oNP2dNXq88T6SyCb+Cx
+	 8HQ9nATyfC9O+fU9P+CXzvRyKpOg2KRh7Qcla1Jub8qMlGxBHfoRrwffqRE2F0Vc2BQF6
+	 dAK+gf7/dCECkgKuOAVJ3rLoiv6glpgF9TzE71xD5lk/qiQuJ4ziRrKjk/kZvZU+alg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgXkAFhe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zG/VX+Ym";
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907CF606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88928606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:56:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88928606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgXkAFhe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40861F00936;
-	Wed, 16 Dec 2026 13:55:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429345;
-	bh=E5GuOuam+VcPU/YKaHp5HPaW6wX6E/myIeen/zcALQg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZgXkAFhemuoJR4f4xI0GE1hiFyn2+4pBzDjNcQ9RMoAWe5R6GvzlkXBJPHBWNEVrT
-	 cYlPcYwF6HSr7v5W/keQkuAVklIHKk8l9bAhUZneLlh1vO6Szbx18y+kJDbkVVOL7x
-	 /SlTQxBCpToTNITl9q1+JdDx0GVS+IH8YVKNxJH7PmKL6jlIJ9uzMomN/gMJ2/WcCy
-	 paaUaF5GtZzXxbzOaMejZ8vYEBRJB7TAP8Vdzq5+NDSY4UvjXGR03L10F6dpGZBeyU
-	 /KktXE5BAkIApXUq+WbHCkHj7FVGuvesKHMTTlDNpwHVbCDXW14gxyxpA58ZtlU/pJ
-	 FiMMnx1yFze2g==
-Date: Wed, 16 Dec 2026 14:55:42 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: Michal Blaszczyk <michalblk@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Kuba Piecuch <jpiecuch@google.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] sched/deadline: Update the tick dependency when a
- dl_server is (de)queued
-Message-ID: <ayKYXigrL58GtAGT@localhost.localdomain>
-References: <20261215153044.1181809-1-michalblk@google.com>
- <ayFw4o0fSD4_ZzGW@jlelli-thinkpadt14gen4.remote.csb>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zG/VX+Ym
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0326b7c07so1745455ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:56:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797429360; x=1798034160; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
+        b=zG/VX+YmyzSfyNW77SnQMFI/DTq4QgVFGCATG6f4fmcX6Ld4KMeI9F+YbhojtOz88U
+         dOSXBAnX4rmLTlO4XRGJlwG7diqtxiuSuliNaI3ao6uqVjsVyc919ySI5yHj3KFvKX/C
+         +QvoLVr8Iv286nZ2wIx0HZRMdwT41jrQvhiw2ww3QC1NmsICGJR1zlriS6GAhJ9IJDSy
+         VQXRkdp/J7Asne3cLO4VVxcR/EZ/fDsxJutr1mKFpEQkmJ0uIuwisZW05bKnzHOads9M
+         9r2yEkFR47F1BjC0oRPgbqB+1FUAv3LV5E3EcJGHuMSQZQLDr/vS3L57jaSIrvjAdbnZ
+         u/RQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429360; x=1798034160;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
+        b=tRNnSr4YTDDKCC+eftHfwsMOcWF1WhRbWBmpyFimxR1oD+6nUt6UqtID45qLmD9pn0
+         GEEvYM8Sp7XJMfxmr73IQdt5lVVU0q6T6Z8U35kZV5ldKT0ppzjUXq7K9PHhfo4dYtRZ
+         qZyubVplOK4aM/Oc//AYA/W605fBu0f2JmLkLNLAcDwO3AH8PHoLB4uuMEDEaLUMR4o3
+         cnkae2KKCuNF/nU9RvIX/3Wzg/AWrjAmaoHn31+k43ekbm/29dxgc3BxLicDPo69hhRX
+         hNkM6DrG9OUqlbXpqOUQ8NKgX74YyiNdQetEkHTB1jn6MFgSbMjzwhomByOKGUpazwrk
+         bpMw==
+X-Forwarded-Encrypted: i=1; AL+hErH8SKnMOw0rehU50yPPwo7g8ANUzp0x++bSx7SwCJOMTyPxH4aQc1QrTBdh5un13uZC66tAFW1fIpwg/f8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGX42TBvo0iAKubzyh9c17H7CY9QUWpHNQ4T3ze2GslkzyW8/4V
+	go5K8x+Bn3mupsG35+MoUBVojtOWn227OqzMXfHqeRk6spjVs9rc9oo5
+X-Gm-Gg: AZFdTZcufpmNWV6Y0cFDhUi9NwiZ0w+//sxVxNMTl6wrGHcUpS5Jje+GszCqw7reXZL
+	VvvO2RFoNEl9YCZiomZykBCcIiwFO3m3JJ6xXIivBxmdcxZk3Bq0JQ5Q63F/ZeDi61QrmrwVR90
+	aGcJjWEsilarNfN0xVdOHnTvqIR8ocpq4w/VHqVXZBiEbAXi7pXpCGGiV2m7hWRTMHTwHkt9P+l
+	QASWXfKXgIkm2wT2/6jryAG6TcmKbi9G8YJeDnx7w5INtRqanX4xjF5r7lLit6I5CAUUIjjFsQe
+	h8t+KzX3GqBd80RIlDA9nEv0Jz3i+cFZgXBlNcziCBl1DUkjtWnxBis5KGhOe5PfyT8n6T3fatC
+	z9uqFZtmsucxyEg9kD3/KGgzsoWpLqv4RwAPYwx7t3pToBel9iI1ZSZPQBBQIFmagk9T3Pk/7HP
+	7RUg6ZVvBvOJi9urhm1F+pwRwut/jITQX29DEklSYCP4pWT6w4Zxl4L4LxRBRWZouK5GUG+zwCp
+	dHV4gCrLx4a8fSGaVJar1/E0HPm+uQVgibiqLCOhC7hCYUCzGmkHLQn40VyTFV6bWVKC3LQf4Va
+	yZmZByBSreRX2FpmFcxW0qrMDdIvsv1iiQQqTmqa8X8o/jyxGwWp9uzxsayUqOLc2IOnrhXf2OL
+	008QnAQ==
+X-Received: by 2002:a17:903:2cf:b0:2dd:b95a:e1db with SMTP id d9443c01a7336-2f51f245806mr40250575ad.3.1797429359774;
+        Wed, 16 Dec 2026 05:55:59 -0800 (PST)
+Received: from lima-ssd.hitronhub.home ([104.28.255.57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e50sm48601555ad.26.2026.12.16.05.55.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:55:59 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Keith Busch <kbusch@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] zram: set dma alignment to page size without partial I/O
+Date: Wed, 16 Dec 2026 21:55:48 +0800
+Message-ID: <20261216135548.226368-1-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,92 +101,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayFw4o0fSD4_ZzGW@jlelli-thinkpadt14gen4.remote.csb>
 
-Le Tue, Dec 15, 2026 at 05:54:58PM +0100, Juri Lelli a écrit :
-> Hello,
-> 
-> On 15/12/26 15:30, Michal Blaszczyk wrote:
-> > Commit 52d15521eb75 ("sched/deadline: Don't count nr_running for dl_server
-> > proxy tasks") fixed a CPU hotplug stall by no longer counting dl_servers in
-> > rq->nr_running: inc_dl_tasks() and dec_dl_tasks() skip add_nr_running()
-> > and sub_nr_running() for them. Those helpers also update the tick
-> > dependency, so since then nothing re-evaluates it when a server is queued
-> > or dequeued, although a queued server still counts in
-> > rq->dl.dl_nr_running, which sched_can_stop_tick() checks first.
-> > 
-> > If the dependency is evaluated while a server is queued, e.g. when a task
-> > is enqueued or dequeued, TICK_DEP_BIT_SCHED gets set and stays set after
-> > the server is dequeued, until something else updates the dependency. On a
-> > nohz_full CPU running a single task that could run tickless, nothing may
-> > do that for a long time and the tick keeps running at HZ.
-> > 
-> > This is easy to hit with sched_ext: a task with SCX_SLICE_INF on a
-> > nohz_full CPU runs tickless until a per-CPU kworker runs there. The kworker
-> > starts the fair server; once the server's zero-laxity timer fires while the
-> > CPU is busy with the EXT task, the server is queued, and the kworker's next
-> > wakeup sets the dependency. After the server is dequeued, the tick keeps
-> > running. In a 4-vCPU QEMU guest with nohz_full=1-3 and HZ=1000, one
-> > CPU-bound EXT task with SCX_SLICE_INF pinned to CPU 2 (scx_simple) takes
-> > 333-1009 local timer interrupts/s, varying from run to run, after
-> > "echo 1 > /proc/sys/vm/stat_refresh" (which queues work on every CPU),
-> > and even before it, as kworkers run on the CPU periodically. With this
-> > patch it takes 0-1/s. A single CPU-bound CFS task wasn't affected in this
-> > test.
-> > 
-> > Restore the tick dependency update for servers in inc_dl_tasks() and
-> > dec_dl_tasks(). Servers are still not counted in rq->nr_running, which is
-> > what fixed the hotplug stall, so the stall doesn't come back. As
-> > before the nr_running change, a queued server keeps the tick running on
-> > a nohz_full CPU, consistent with how sched_can_stop_tick() treats
-> > dl_nr_running.
-> > 
-> > Skip the update on an offline rq. sched_cpu_dying() stops the fair and
-> > ext servers after CPUHP_AP_SMPCFD_DYING has flushed the CPU's irq_work
-> > and CPUHP_AP_TICK_DYING has cleared its tick dependency mask. With both
-> > servers queued, stopping the first one would see the other in
-> > dl_nr_running, set the dependency and queue the local nohz_full kick
-> > irq_work, which then doesn't run: it stays pending, so after the CPU
-> > comes back online its nohz_full kicks are lost until some other irq_work
-> > runs there. rq->online is already cleared by then
-> > (sched_cpu_deactivate()), and the tick dependency of an offline CPU
-> > doesn't matter.
-> > 
-> > Fixes: 52d15521eb75 ("sched/deadline: Don't count nr_running for dl_server proxy tasks")
-> > Signed-off-by: Michal Blaszczyk <michalblk@google.com>
-> > ---
-> > 
-> > Notes:
-> >     v2:
-> >     - Skip the tick dependency update for servers on an offline rq:
-> >       sched_cpu_dying() stops them after CPUHP_AP_SMPCFD_DYING and
-> >       CPUHP_AP_TICK_DYING, so a kick queued there would stay pending
-> >       (Sashiko, Juri).
-> >     - Drop the Change-Id.
-> >     - Rebase onto tip/sched/core.
-> >     
-> >     v1: https://lore.kernel.org/all/20261209111510.346562-1-michalblk@google.com/
-> >     
-> >     An alternative to the rq->online check would be for
-> >     tick_nohz_dep_set_cpu() not to kick an offline CPU (cpu_online() is
-> >     already false when sched_cpu_dying() runs), which would cover any caller.
-> >     I kept the change local to the dl_server path since that is the only
-> >     caller known to get there; happy to move it if that's preferred.
-> 
-> Local is fine with me for the fix; hardening the tick side can come
-> separately if Frederic wants it.
+With 4K pages, zram has no partial I/O: it reads and writes each
+bio_vec as a whole page. A write stores all of bv_page, and a read
+fills all of it, whatever bv_offset and bv_len are. The queue limits
+don't say so. The DMA alignment is the default of 511, so direct I/O
+from a buffer that starts 512 bytes into a page passes the block layer
+checks and reaches zram as bio_vecs that start or end inside a page.
+The write then succeeds and stores the wrong data, and the read
+changes memory before and after the buffer.
 
-Checking rq->online looks good.
+Set the DMA alignment to the page size when there is no partial I/O,
+so that the block layer rejects such buffers.
 
-Setting a scheduler dependency to an offline CPU which, by definition, doesn't
-have any task queued, doesn't make sense anyway. But yes, we could add a warning
-if that happens.
+Fixes: bf8d08532bc1 ("iomap: add support for dma aligned direct-io")
+Fixes: b1a000d3b8ec ("block: relax direct io memory alignment")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+---
+Reproducer, on a kernel with 4K pages:
 
-Thanks.
+  echo 64M > /sys/block/zram0/disksize
+  fio --name=zram --filename=/dev/zram0 --rw=write --bs=4k --size=1M \
+      --direct=1 --ioengine=psync --verify=crc32c --mem_align=512 \
+      --do_verify=0
+  fio --name=zram --filename=/dev/zram0 --rw=write --bs=4k --size=1M \
+      --direct=1 --ioengine=psync --verify=crc32c --verify_only
 
+Before: the write succeeds, and the check fails on the first block:
+"verify: bad magic header 9f3c, wanted acca at file /dev/zram0
+offset 0, length 4096". After: the write fails with EINVAL.
+
+Tested on arm64 with 4K pages, in a virtme-ng guest, on Linus' master:
+
+- zram0 reports a dma_alignment of 511 before and 4095 after.
+- The fio test above with psync, libaio and io_uring: wrong data
+  before, EINVAL after.
+- O_DIRECT of 64 KiB from buffers 0, 4, 512 and 2048 bytes into a
+  page, written and read back. Before: 512 and 2048 write wrong data,
+  and a read into such a buffer also changes the bytes before the
+  buffer and right after it. After: 512 and 2048 get EINVAL. 0 works
+  and 4 gets EINVAL, before and after.
+- ext4 on zram: a 32 MiB buffered copy and 32 MiB of page-aligned
+  O_DIRECT read back the same, before and after.
+
+io_uring with registered buffers still gets through:
+__blkdev_direct_IO_async() sets a bvec iterator on the bio without
+the alignment check that bio_iov_iter_get_pages() does. That is a
+block layer issue and not part of this patch.
+
+With 64K pages ZRAM_PARTIAL_IO is defined, and the new initializer
+is compiled out (checked in the preprocessed zram_drv.c).
+
+Mike Snitzer posted a patch that makes zram handle such bio_vecs
+itself [1]. This one only declares the limit zram has today, as
+commit 0d92a3eaa672 ("null_blk: set dma alignment to logical block
+size") did for null_blk.
+
+[1] https://lore.kernel.org/r/20260908163448.30841-3-snitzer@kernel.org
+
+W=1 builds of drivers/block/zram/zram_drv.o with gcc for arm64 (4K
+and 64K pages) and with clang for x86_64 have no warnings.
+
+Claude Code (Claude Opus 5.5, an AI coding assistant) found this
+while looking into an nvmet bug for me, wrote this patch and this
+changelog, and ran the tests above. I reviewed them.
+
+ drivers/block/zram/zram_drv.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index ab064c84b092..d8ac7c1489d7 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -3069,6 +3069,13 @@ static int zram_add(void)
+ 		.physical_block_size		= PAGE_SIZE,
+ 		.io_min				= PAGE_SIZE,
+ 		.io_opt				= PAGE_SIZE,
++#ifndef ZRAM_PARTIAL_IO
++		/*
++		 * Without partial I/O, zram reads and writes each bio_vec as a
++		 * whole page, so its memory has to be page aligned.
++		 */
++		.dma_alignment			= PAGE_SIZE - 1,
++#endif
+ 		.max_hw_discard_sectors		= UINT_MAX,
+ 		/*
+ 		 * zram_bio_discard() will clear all logical blocks if logical
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
-Frederic Weisbecker
-SUSE Labs
+2.53.0
+
