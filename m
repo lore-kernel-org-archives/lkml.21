@@ -1,108 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420969;
-	b=ZtEhYIMwWavZ8ql7DO8tRSi/BX+Uc1KiezHaMfh/yohVdoCBrvySuw2cJFL9RITMcPdX
-	 Rz/3xldnvwCuUl3ssxJjhreDV+8YSPFlvnkn+6lhfnhHauBuykUYazCtyiF5eWScttS5Z
-	 IZFz8n2jOW7J3UHT7P4gToJ7a6enTRvuvSKVQzQMkMouvhi4mB4UbgTLCH5jxs6V4AL+Y
-	 hpy3f+sqcFN9GOQJhIDEYnYhOO7JfuJPKPQznYKAexQ7+HbXJHGb3kDANg46NfbeoVl/o
-	 x2dWvdbZHLEBrzLJn0XZ5r/VUAdrH2ghnjmwol+Va893q/WhmiowurYSUYIuNniuzBw==
+	t=1797421159;
+	b=1SyFV9o/ZW3YQmSpAch8F9UK1z1k8HKD71a2RZdOiJPvIdxvUFvMW014kY76B+ZdTdUR
+	 4A9LF4BLtzm2ok/tUN1vY3o3P1g74tT3tmBBElZOWlHThdrCxLoNWjVXZEBHNyCUJ4+xE
+	 RqioSIg21BCqa7fTWaaEKLTwGhOWgDhYalvloqgTWX1vNjYaFp//7NYo5PkGmfgQDRdXO
+	 BfCUsNRIE5xxvVCBNqgRvDM9Dfc8/qbpoN12ibPldJQ8Dz6ccnlVZjT5QuEMqSQ3ntfOr
+	 YJ90DX+BdOKl9q/EbaKso3fvf0G9VnjIIjkKMeIPL9moutuZbeXEhEkUf1ElNRnEaxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421159;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6yiqpR6Ut5CIYwjQxknRCnwjMqryn147A9lBdAQc/T0=;
-	b=ComFc0o3hQO2rM5/cy0Bk3oG5y3m4Qe/WVT3kAxxw8cc5tCI6amcWsoyeVCfIP13lAcH
-	 DctJnAhy1N4ZWv4EOk21qsHvfovptw8f7HAvNzrYZppeirEEfPKqVO1oQ3dOhy7UHf1hj
-	 b3ObL0JJ41MDhunCp0wPkxRjH+tPtJGWnqlmtOoAcQccokUOPgrKQLCiJRtfMd+Szckp7
-	 yblgaevjJf6W3UtcR8I50BfV6sb4jy08fI3xOYe6KND0vXgRi28M8qhgvs+GsdvDy0PHO
-	 aaAfRNSpNq4/Xx2dZlvqt89gfJFRjwGxMbgE/2B4Ksls5ne92VKV9aV/pJEHhR8WZQw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=da3raA/JKqDzWHibp2W+z+C9KNo1TOo8z9Ddgt+qaHo=;
+	b=b49Yqf50IrYsUFjxtTGg/bpDGX2DGsJE+zBfnPgHkyJndnR4HHDOeDmH7tufgLXtlQKF
+	 jR7HpQMxis64koH6Obc5ed3YoE5SFEJX9qN9HRKkfVAymPNWr331RqIpeyNkRoF0DGACg
+	 oSwKWDSxEK/TZ9Hq62frSoxcT72nxC5yhJNBBw0C5S55PmRxI/UmQoBzfgAiX4dr95unU
+	 T6RoAmdSdpWGiLp9pOlR49u3Bs2Z8In1cB4Uo2GK7vgsUfKf4/XnsvPVZf1+PGslbwjAB
+	 iuWPE5cOQMCu99ZIZr+AF1Xwcsj7qTdhbvdYXsbxgHl3uMrqwdnN3cp3D2anjgPjP0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CplAadXQ;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=none header.from=readmodwrite.com;
+	spf=none smtp.mailfrom=readmodwrite.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CjPpdRgO;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C40C606A687
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:36:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C40C606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED34606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED34606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CplAadXQ
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4370713eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:36:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CjPpdRgO
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so1324519f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:39:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797420968; x=1798025768; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6yiqpR6Ut5CIYwjQxknRCnwjMqryn147A9lBdAQc/T0=;
-        b=CplAadXQmAqG40+jo+O7G2k+QOW1oF8wItEpURazCbGyP0zjnSc/KZ3+e/fdLPFDlX
-         6/VdrT6HofZ/Psm13yMdLIcdudda9e/lCE26+PE+jnoHTrf2U4rltToiLjfP7Q2vKCb6
-         tynQBN8GYN4ugL3H8o/SkMykRKwRCAUXfbQfHInKQlScx5wI/Z+y2rTjqfOMr6uiys1H
-         i0hnFiuiV5nvk0EngDfN48eIkaJFLcTZLBxIpqunsn774S/gmaQ5xkcNc6rozqzGI37m
-         cpKeY+azYgV1lkTO6q8HMK0jmAHXEySNJrhb4Y/WTuT85V+tcBVQcXsUu7+YyJaE4MEr
-         TNiQ==
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797421158; x=1798025958; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=da3raA/JKqDzWHibp2W+z+C9KNo1TOo8z9Ddgt+qaHo=;
+        b=CjPpdRgO9DFLcUxEyEfPFSOiwCennjd2EZPnbOq2sfvMiWbrGLGp1Rfxo8gGVAnHBJ
+         xmZozTKvuc4dvBzgYg+OQ4LAMJ3FSfiuPcP+aLrkXZMa1RooWtArp2im8fzRJyQIVotf
+         k5h2r574U9CKfiqtxWa4VDKMGEUXzLqnKc2vMhmVYH1YpTtoBkzIvXhGUBDh4wqN4Vbd
+         fWN0wDsSkWU8AU5j92vLZBagxXkb8+wuHZAn1KHEosy+GcBCELMAw/QnNEGRlncAFryI
+         VH0aaitCkg3+62jybZBOZ/fEag1LP8LAEs7dwmdcBB5WDbvfl2Drzt6qH2BL4u5HTCRu
+         IVGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420968; x=1798025768;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6yiqpR6Ut5CIYwjQxknRCnwjMqryn147A9lBdAQc/T0=;
-        b=pVnrYj7rI0s2yyqv4vQdFBHbPh95i5ZEMS3bC2UwBf0vJ6FCfXogbxA7DHJplr2uUN
-         uquX5GNXPfrQd0TjGCK56acTeS/V++RG99OVLl/q6IZ/AlF4vaMIJYZyWucs/VWmge59
-         LymDz5KZQzjPGUnEOCmFfwhtw8gkUo5SdquzvUOY62KBsK2LbTLqBdIKirYWKtuWEXn5
-         XenjKqcg/bwr12HMUofCY/8W5MDL0WDS1vzfacsjg0GB4q/IOXc1cRqm23TZINSeISJO
-         Q4ZEqCZquilGAhAUF1MUgK6wWSBe4Ns2ZICFbkQ8Ze03CovQtyZtnshsl7ed4plkJPEL
-         34CA==
-X-Forwarded-Encrypted: i=1; AL+hErHtVcnIps68y0lTw+MrZ8ru5V4uVkuf9gPY38h4/8pSZrYeiw9ogfhdmKturXYjqwQZpm68U5QW0yccu2s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcu+zAc8M4AMxRSr3VYjehfsZBmiUhinaPerAkrWB4I3mkRZkP
-	0AUSEHM60hasOlRkFrelt1c6JbjveI71JxsD38CKHpkl9Y6HNCZInooH
-X-Gm-Gg: AZFdTZfWepfkrKKSfKakCH9vroP1ccvlMrNZfZ3b5DaFtUO0/B5Kic4V3NYZUu3WPBd
-	Uiog08Oyj+WL9COZ4ENvkQJg7Hf2puELa0PrSkr6G/CieliX34uVOIE3EZ/56NW5VG06d0UD4h5
-	cvV6xmTc11fI8pFEDF1ZFkndveURFYF6Mdn4PRhn9nprw3OQqTW7oIddNgkDg1et/3A90QkrCMC
-	PLuu2JHPB5bVtZ8L79AAh2TmJBsBUInLpDzfs0BfyMuchjqvGYAmOb2lW3Bjy/BUCMB7nsWYaMN
-	Q58NEeqxrhghi5gsFOP7HMPUBRgt2mz5PylOVyXBbi9drvv+U0u9BNvTJ6Rj7o3HhEReVdJnxiq
-	Qn0KQHETAY/Z8FxgPDzygdOnT5CSFY1ytViTn7JJ+4JezXru3pEYGt0UiKuq1Gfc+sCSQ/B2rQW
-	JmuX4by39gOQwXKVo7/3VVOwcANTvKWSq5X2ymljV+RCERbNu+G6LXy1E6NUu8YGU44FIUGLU3e
-	/Y5nAG3XVOi+NOXXaMv6aa2iJQ8asqV3lZytr/ERdG+wMF5ywnfyJcuNLGsdpU867ggJJJeBgnE
-	yRPfcqBvIdnbt5jfINiievU/JVSN3GvMJdAukPrW+0QYnT7ASawW/wWNCF9JhCFcMu5wO62nWfo
-	zwe0ZKA==
-X-Received: by 2002:a05:7301:9c90:b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38a57804f17mr2534019eec.31.1797420968336;
-        Wed, 16 Dec 2026 03:36:08 -0800 (PST)
-Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:8842:f437:1e12:8a3c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm952961eec.2.2026.12.16.03.36.05
+        d=1e100.net; s=20260707; t=1797421158; x=1798025958;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=da3raA/JKqDzWHibp2W+z+C9KNo1TOo8z9Ddgt+qaHo=;
+        b=0ylT2O5k8ACl4WYZLtpDBm2kBDbUJn1PGQk8vsdPIRxbED6qqHga3Pe0GEdSubaaFN
+         7Iy6Ru8SsnTEMlXulkxixnqI+P1Ti6KBzBtRbTPvM4pPihMlWiHTRUJUmlG2eIGr8N0P
+         cX5h6H3MpiqnzWH6mJsWIj7PIqcfMg53Gd4LDVagemWGfL2DwF7VcBepay+n33Rtghnp
+         Rq2Tx988/Sg9ygACXcIQ39aXf4vSVC/+TWbmowXjw8AVP4QkfxSTsrQsyPJ6qxufdmRS
+         rJo5CuErYdTkWZHsDQ1d1uHUB+2hykUDSm3qXgoBypMRWrOlHS4OWnt/Ab1nk8rinarg
+         OR0A==
+X-Forwarded-Encrypted: i=1; AL+hErFRnKaNKx2nKuf+8AM2qR3jGTtTwUrqqtXrd+gohikVrliCIYQF8GcFPxykmjO2mHMpIRSOMspb9A8y4rM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMLlTd7ndpbtJzvPyLwJVb+t4GlJWSvjNuin1KOr2o5mxzcv1C
+	BMs9qrkTLG2ISrkVFWpTNCR7nY2wAHX6X6K7pBevn//cdaQexSAkz3qVfTcVpjI1HsQ=
+X-Gm-Gg: AZFdTZd2aH1fUxMXiwO/GVaznBZDnNtB4ZlR9e9S2XWExbVMSuTCOfsRsdRzKJoFWyL
+	RQlSN9UG/NmAqwc/vLA5nVmv5v+VspNBy/NjVgXEhSnqJfQxuJPSl7JYhcrvZibwawYzhRigCmV
+	3DEsPScwjl9oU/Yr2Q90ZQcR3GeWflgxhQFnxygSlbvc8GC7N5+gdhau8SRYlIOyMslr5oGyo6b
+	pWknAKhb+/8Rdeio/sNHZJ7acFw3QIZLHG2aBoJgrAoz071lWCGI5eyE+jpmFro2LEROd0KSsln
+	K2FtbdjKzzJzMLjqL9g71zJ0tuxcApewj0M9DSTy1MRdIjaVeYkAnzpy4Eu8Op27r6TdiojD85d
+	N4z2lbFDyr8gDe/Yo25olmTbXN4q7Ws0H96FNXexFZpLt/yJ0WQKyTnoCunWeqkDtExsvPpzv+M
+	0V6UOkwhvBIR56JtcsYVZiHGEpzaH9tOxzFfcTXe9pziDOQNKY2gzEXOuyvJnYFPwJgvZ+esCtA
+	pkNGYqdO6A46laIFDKawRJJgdomDS8k02kGwl+eIt1hhaCMD2TrrgifmzDtr+ke2FvS0dhwAftW
+	kuSFyZoujnR2ZTojaTyWvpmrJVX6j5SwuLkAsKktxAuYirQvAtDRMziSUw==
+X-Received: by 2002:a05:6000:184b:b0:4b7:66fb:b092 with SMTP id ffacd0b85a97d-4ea7fc2cb7dmr3646417f8f.48.1797421157519;
+        Wed, 16 Dec 2026 03:39:17 -0800 (PST)
+Received: from localhost ([2a09:bac6:37aa:ebe::178:1e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5cad0e11sm5343092f8f.56.2026.12.16.03.39.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:36:07 -0800 (PST)
-From: Shigeaki Asai <asai.6265@gmail.com>
-To: busanna.reddy@oss.qualcomm.com
-Cc: abhinav.kumar@linux.dev,
-	bod@kernel.org,
-	bryan.odonoghue@linaro.org,
-	deepa.madivalara@oss.qualcomm.com,
-	dikshita.agarwal@oss.qualcomm.com,
-	hverkuil+cisco@kernel.org,
-	hverkuil@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	mchehab@kernel.org,
-	quic_vnagar@quicinc.com,
-	stable@vger.kernel.org,
-	stefan.schmidt@linaro.org,
-	vikash.garodia@oss.qualcomm.com,
-	Shigeaki Asai <asai.6265@gmail.com>
-Subject: Re: [PATCH v3 0/3] media: iris: Fix issues exposed during decoder seek
-Date: Wed, 16 Dec 2026 20:35:14 +0900
-Message-ID: <20261216113514.4095376-1-asai.6265@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261125-fix_dec_seek-v3-0-66c9889def2a@oss.qualcomm.com>
-References: <20261125-fix_dec_seek-v3-0-66c9889def2a@oss.qualcomm.com>
+        Wed, 16 Dec 2026 03:39:16 -0800 (PST)
+Date: Wed, 16 Dec 2026 11:39:16 +0000
+From: Matt Fleming <matt@readmodwrite.com>
+To: Alexander Potapenko <glider@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Marco Elver <elver@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Oscar Salvador <osalvador@suse.de>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Jani Nikula <jani.nikula@intel.com>, 
+	Jan Kiszka <jan.kiszka@siemens.com>, Kieran Bingham <kbingham@kernel.org>, 
+	Omar Sandoval <osandov@osandov.com>, Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
+	kernel-team@cloudflare.com
+Subject: Re: [PATCH v5 04/10] kmsan: use stack_depot_fetch_into() for origin
+ reports
+Message-ID: <ayJ4P0vAxhms1wF8@mfleming-Dell-Pro-Max-14-Premium-MA14250>
+References: <20261207133807.3175503-1-matt@readmodwrite.com>
+ <20261207133807.3175503-5-matt@readmodwrite.com>
+ <CAG_fn=X-3GqCjG0F56BxtjOyZ9iY4ZYc22SN7n5kMksD+WyGSg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,31 +110,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAG_fn=X-3GqCjG0F56BxtjOyZ9iY4ZYc22SN7n5kMksD+WyGSg@mail.gmail.com>
 
-On 11/25/26 11:10, Vishnu Reddy wrote:
-> This series fixes the issues observed during decoder seek operations.
+On Tue, Dec 15, 2026 at 06:16:19PM +0100, Alexander Potapenko wrote:
+> >
+> > Update test_stackdepot_roundtrip() to use caller-owned storage while
+> > retaining its frame-count and kmsan_check_memory() checks. This verifies
+> > that the copy-out API returns initialized entries to instrumented callers.
+> >
+> > Signed-off-by: Caleb Kan <ckan@cloudflare.com>
+> > [mfleming: reworded for compressed frames]
+> > Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+> 
+> Reviewed-by: Alexander Potapenko <glider@google.com>
+> 
+> 
+> > -void kmsan_print_origin(depot_stack_handle_t origin)
+> > +static void kmsan_print_origin_with_buf(depot_stack_handle_t origin,
+> > +                                       unsigned long *entries)
+> 
+> Would it make sense to explicitly pass the number of entries here?
 
-Tested on a Radxa Dragon Q6A (QCS6490), kernel 7.4-rc6 + the Radxa Dragon
-Q6A DTS series v3, BOOT.MXF.1.0.1-00549-KODIAKWP-1 version boot firmware.
-Video firmware: qcom/vpu/vpu20_p1_gen2_s6.mbn (Gen2),
-                QC_IMAGE_VERSION_STRING=vfw-3.4:rel0059-6b205d3781e0dbd192a3ba6fb1ef00733bac58a8
-
-- Without patches:
-  Seeking in Kodi (using FFmpeg's h264_v4l2m2m or vp9_v4l2m2m) caused
-  playback to stop for both H.264 and VP9.
-- With patches:
-  The following scenarios all worked correctly for H.264, VP9 and HEVC
-  10-bit (hevc_v4l2m2m):
-  - Seeking 6 times, followed by playback to the end.
-  - Seeking 3 times, followed by stopping midway.
-- Note:
-  V4L2_EVENT_SOURCE_CHANGE no longer occurs after seeking (checked with
-  H.264); there are no errors or warnings related to "iris" in dmesg.
-
-I used Claude (AI) to help check my English.
-
-Tested-by: Shigeaki Asai <asai.6265@gmail.com>
-
-Thanks,
-Shigeaki
+Yep, that's a good idea.
