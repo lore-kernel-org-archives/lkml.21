@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387146;
-	b=k6qpXhnfZJQVUWT29sNCdKn4AuKAGIUnps9gN2I3U0pQEtsLFpEvhTtVJ0ZcS8P0asuP
-	 EQG2v8d2UxdsqPpLOZVbnU9PUKZEZ4nMxEP61BeieTZR8eLao7+faKG4OR4Ajn0n6+abT
-	 DCT/Vhb37rHqDv91tDGMaZc4xVnZK5GbIf93miy78abDzv22xvriKCgLNuCNgVazx14sl
-	 6/CPWuUTjPGogpnrln/NCV5a7r+9R0PNwDyIs/x3N0qoa1XTlOnobhGscBGyg05Bb8LEt
-	 QjhgAsQDWT01ABCD/gLsqjiT1N9fv0yQ+wyELu2ormt79HjwXSTqNwct1YAAYzgZOWg==
+	t=1797387147;
+	b=mxJg0QZuWEjZTSLvdJBltD0A0zW+iz8f9Mq7TtxylpziUnzm7fK7Kk/+Gw+C8/g/wjXj
+	 w/O3DJ7kdAHC04SPcqVH7dqWGgmRx+dBJ5v1le0KRiBSjC/CnpVbDtGL9eHEbqBF9lazX
+	 YekfkuVBx1oFk//f2UkOlWCAnPm7MC/quZ3Co7Zh/oY8uzIQ5L6cKQLsTcIC7h+XwS/lX
+	 mMAckHvCgJHped6Qw6n/pNp00SidGRkfOVQ4yhQt3sju9Bff0Ht+Y4guGtLCGG93ccMsz
+	 kpr7FBdMenCX8NAJ+bCQmzFQYLGx/ylb0C6b+P0yGI5rQf1OytBpJkqvk/EZpUG4phg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387147;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j+uG4ZZOD+zTqzaEK2+J6nNoERNe3b1fwGC5b2H8ggk=;
-	b=f7C3CWERcWdCrUQXoME7/xP6xY0kzlpdhyjww7fvFrqxVPEEcya0uh+y9eyVTJBudsFf
-	 nAFdDoJL2Vtq5ugKNwzdUSQTDAK7DB3GtinkfrAG3UvNagT7Mc+zLnzVsEG50Yx4ProMS
-	 ZetOrV3Z3J8kcBGv5smEN59NPnP+TM/b0Ai7qVf7uRTNPif0js49lF8LC8NjhbnGh4xKs
-	 0ZKUE4gUKCoTkw/WHckzLCy1kY4Db1kNSMCfdUUBqk+QImRntceLH6RGngeLQVLwdyjS+
-	 6uCpcoe2eorPS8GiwLsChRDGgcpgYV8YgxjWV+94pb6lJ0l1Br0GQYnNNZ8VTNscORA==
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2Ahnef68bxSJ6c08jWV/5217NYERBClcqfHGgpFOoCo=;
+	b=Hzgu8vF4M8k7HLA51vvFwfwfpy7OlSyeNcWNx44c8s+b9eBmdQt5z+V/7SJTp8H1Ye/f
+	 Gow160q5Mc8uqGRIYJitDsvrbhZwWyqXiAyPgsiIg9sHf+Jpxa83cINJGztIOa71tZYnL
+	 uESWCgfqagBDApyqhadJC9co7W40Y0TQXbtwH2+umgysTxth+L0d1IHHoKEMg32W5Hi3U
+	 +q8AlkiqZZUXs+Pw/VHxGgqdAzJ01uUwkONPJn1gn9cI2ogJYSTe2I0E2rNkpinX0s1OS
+	 Ch+PlEFynNxOj66i3V/6GnszQvodTcJkD6xizeT0xaOeeVLrYqBn7RJZvUevQx3qVhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=y2nLpqnZ;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=W1L6jqnc;
-	arc=none smtp.remote-ip=125.209.209.79
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.79])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=vOIbJNst;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=HwQXr5fZ;
+	arc=none smtp.remote-ip=125.209.209.78
+Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0C4606A32D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:12:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0C4606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81971606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:12:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81971606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=y2nLpqnZ;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=W1L6jqnc
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=vOIbJNst;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=HwQXr5fZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
 	s=s20171120; t=1797387138;
-	bh=7u/+L4sZD2PH73oDy630S3Zg3r4xB1WOThfCHdLr6HY=;
+	bh=CEDv2lEFxafFF5DPeMLfeQ1N9npySE+DPdRSH/A8FA8=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=y2nLpqnZSnq3xWNoZdRcHM+GOQ0yGsZS1qaDHmsG62xDpE+VSkCC9Gr3iHaeXzsob
-	 Ygc2wXg5/KcFmjm0Q9GtsIi+/GmX+JyIv7f24hyLIhcMizmrlIZFAsthFhQK13KWR5
-	 W5A/YyADug4f3i6Zd8K3j9TrlJHtwVxooifMtersjdDalAw2c+7ImYNnYG36GjFj0j
-	 W7fUCIIrO9uV9pWpeIApRnFoPvV/6XHtnk5dLfq/r4zYR/6/P0jEEQpiEjZsMjR2Ku
-	 y4DgyPLUfokOEHJhpqzi04gBuZPCc/i8ECYDQiLdCTg3QdZ3h1D1o0f9HIprXXp00L
-	 HRt/FkJyXj3UA==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id RAt8vlcWT3GCtO5mB0g5wA
+	b=vOIbJNste6k4cV5vfCyjIKrzUTYCc9f3wlFBjhtBIf4xPvm+sqqr3WFo4LyXMVmFV
+	 Sy28uxp40nrepkaLc9Epp3EO8NL5+uHf/8Y+tNgBZFk2Fftz1ciGfMjeIHrgIKiWmj
+	 xp/Bil+XbqPk1lo7YFgCk7NYn89+VFDRd22ZYMzo097amTHfgtMgfLWQxPL1MpGiG/
+	 MbX+YTqxhQxARlZQakiHhqkEKPGBMbus8c6cyoi6dsBeN60ktYrQnmcV8/S1hcYKc4
+	 +KjVrAaytKnhNMDES6G3aWLDc+of1QsKd9YxAYVLVJIeIxW9YkgjIbPC+61ihhxGxA
+	 X1qSax3sMxwoA==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost105.wmail.worksmobile.com with ESMTP id r+yhiiNeQ6mPWUrrSgDvJA
   for <linux-kernel@vger.kernel.org>;
   Wed, 16 Dec 2026 02:12:18 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797387138; bh=7u/+L4sZD2PH73oDy630S3Zg3r4xB1WOThfCHdLr6HY=;
+	t=1797387138; bh=CEDv2lEFxafFF5DPeMLfeQ1N9npySE+DPdRSH/A8FA8=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=W1L6jqncubx1dK1QPUOvf7RSlvY51LF/HvYMmK5c/0P25VlgzOgGxhVf0VsAi1FJ3
-	 TNUMj7/yU/o6Q8n5lYwoskgYR9ThYrOAHM5JMSzGsnlQwnOo2yTZsC5FoQLBb6scqq
-	 m6jczphOloihmvGlHKNjHhdlzfUz3cKvo/CgWi5BiqK8sYlKsGRcL2/46QfQUnG75h
-	 ijn1HjnCCE/oW/AjD+egH0BUAgPBp6EbfwErpM3r/etDYP0xmpEQ1K1zsAEVbPu7hM
-	 Hizok2UIMZkMGDTyjbP/9DFwI3x9822T5ikxN/Z2H8GMczsD8Y/YaBVZbmm5yc3yRF
-	 0jIKMAbHYxTbQ==
-X-Session-ID: 2kjpxMSbRRyTwS7RLv2K+g
+	b=HwQXr5fZ85Asrd4dlZhuqnYtUmVbpR2xaVWfhdqmoPJpcxrATwP2O/rbnpzV9cIf0
+	 gjoaTk/lbR9mxjJXM3Lf5ede/N8aAHBf3Qu1a/7KbuqDxDGNhwJAT2DfMz7feV8+qO
+	 gprtFtWRYjve955QytZZDPZ593QHRywfxfkyO6HGzN/ynziECI45p2XEmHAnfN/V+B
+	 d1kgyQ6LEeoKUjBz17gVftA61dfFOYo5Fa74MOQeE5g84P2rFWCHSTJWsjqyng0HOx
+	 fMmsFVdZIKdfYxeQoQK56xJCn5ZhA5MoXMwgZyA+VWdOciMsH8/wYf48GvDHhfN3Qg
+	 cEq2wtgFJZoXQ==
+X-Session-ID: NFTxbZQCQ8+8RlB6tj54yw
 X-Works-Send-Opt: wXYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAiYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: gdb9KqblFqJZ+HmXKqbd+6E=
+X-Works-Smtp-Source: gdn9KqblFqJZ+Hm/Kqbd+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id 2kjpxMSbRRyTwS7RLv2K+g
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id NFTxbZQCQ8+8RlB6tj54yw
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Wed, 16 Dec 2026 02:12:17 -0000
+  Wed, 16 Dec 2026 02:12:18 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Jan Kara <jack@suse.cz>
 Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/2] udf: fix extent insertion error handling
-Date: Wed, 16 Dec 2026 11:12:15 +0900
-Message-ID: <179738695259.345079.1648717225738042228@skku.edu>
+Subject: [PATCH v3 1/2] udf: reserve an extent slot before insertion
+Date: Wed, 16 Dec 2026 11:12:16 +0900
+Message-ID: <179738695259.345079.8259155716146068808@skku.edu>
+In-Reply-To: <179738695259.345079.1648717225738042228@skku.edu>
+References: <179738695259.345079.1648717225738042228@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,54 +88,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Make extent insertion reserve its slot before it changes the existing
-extent list, then release a block allocated by inode_getblk() when the
-extent update fails without changing the list.
+udf_insert_aext() shifts allocation descriptors before it asks
+udf_add_aext() to append the displaced final extent. If allocating an
+indirect allocation extent fails, the existing list has already been
+changed and loses its tail.
 
-Changes in v3:
-- Reorder the series: freeing the new block is only safe once a failed
-  insertion leaves the extent list untouched.
-- 1/2: Remember the last extent while walking to the end of the list. The
-  walk can end by following a pointer to an empty indirect block, which
-  truncation leaves behind, and v2 then linked that block to itself and
-  dropped the last extent (Sashiko).
-- 1/2: Cast etype to u32 before shifting it into the extent length
-  (Sashiko).
-- 2/2: Free the block only if udf_update_extents() failed before changing
-  the extent list. After a partial update the block may already be
-  recorded, and udf_write_failed() would then free it a second time
-  (Sashiko).
+Walk to the end first and append a copy of the final extent to reserve one
+descriptor slot. Once that succeeds, walk from the insertion point again
+and shift each extent into the already reserved space.
 
-Changes in v2:
-- Split the inode_getblk() error handling into a separate patch.
-- Free a newly allocated block on every extent update error.
-- Reserve space by appending the last extent, then walk from the insertion
-  point and shift each extent once.
+Remember the final extent while walking: the call that ends the walk can
+step through a pointer to an empty indirect block, which truncation may
+leave behind, and overwrite the returned extent with that pointer.
 
-Based on linux-fs for_next (abbda5f6ed81). Tested with the original
-ENOSPC case, which no longer warns in udf_truncate_extents() and leaves
-the block free, with an insertion in front of an empty indirect block and
-with a second insertion failing after the new block was recorded. Random
-sparse writes and truncates read back correctly after a remount, and
-mkudffs and other sample UDF images still mount, read and write.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+ fs/udf/inode.c | 40 +++++++++++++++++++++++++++++++---------
+ 1 file changed, 31 insertions(+), 9 deletions(-)
 
-v2: https://lore.kernel.org/all/179667007695.285824.9843629107973857081@skku.edu/
-Review of v2: https://lore.kernel.org/all/5qpwcbdblcdjnjqwc3cjgsdns4t6j6jhliq6mttf3pjq2rvktz@nvebjod2ebcd/
-Sashiko review of v2: https://sashiko.dev/#/patchset/179667007695.285824.9843629107973857081@skku.edu
-v1: https://lore.kernel.org/all/179614474316.1073625.8098996749392452258@skku.edu/
-Review of v1: https://lore.kernel.org/all/jki3ff3wuffczgpu4tk5pj6pebcjlhjx6sihmbb222zkf7k7jq@ody5rjswjkj5/
-
-This issue was found by an LLM-guided test generator used in our research prototype.
-
-Kyuwon Cho (2):
-  udf: reserve an extent slot before insertion
-  udf: free allocated block on extent update failure
-
- fs/udf/inode.c | 67 ++++++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 54 insertions(+), 13 deletions(-)
-
-
-base-commit: abbda5f6ed818452dbee0b069474816ec8b90581
+diff --git a/fs/udf/inode.c b/fs/udf/inode.c
+index 8f1f7c3da725..d69079fdf5c7 100644
+--- a/fs/udf/inode.c
++++ b/fs/udf/inode.c
+@@ -2380,24 +2380,46 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
+ static int udf_insert_aext(struct inode *inode, struct extent_position epos,
+ 			   struct kernel_lb_addr neloc, uint32_t nelen)
+ {
+-	struct kernel_lb_addr oeloc;
+-	uint32_t oelen;
++	struct extent_position end = epos;
++	struct kernel_lb_addr eloc, oeloc = neloc;
++	u32 elen, oelen = nelen;
++	unsigned int nr_extents = 0;
++	unsigned int i;
+ 	int8_t etype;
+ 	int ret;
+ 
+-	if (epos.bh)
++	if (epos.bh) {
+ 		get_bh(epos.bh);
++		get_bh(end.bh);
++	}
+ 
+-	while (1) {
++	while ((ret = udf_next_aext(inode, &end, &eloc, &elen,
++				    &etype, 1)) > 0) {
++		oeloc = eloc;
++		oelen = ((uint32_t)etype << 30) | elen;
++		nr_extents++;
++	}
++	if (ret < 0)
++		goto out;
++
++	ret = udf_add_aext(inode, &end, &oeloc, oelen, 1);
++	if (ret < 0 || !nr_extents)
++		goto out;
++
++	for (i = 0; i < nr_extents; i++) {
+ 		ret = udf_next_aext(inode, &epos, &oeloc, &oelen, &etype, 0);
+-		if (ret <= 0)
+-			break;
++		if (ret <= 0) {
++			if (!ret)
++				ret = -EFSCORRUPTED;
++			goto out;
++		}
+ 		udf_write_aext(inode, &epos, &neloc, nelen, 1);
+ 		neloc = oeloc;
+-		nelen = (etype << 30) | oelen;
++		nelen = ((uint32_t)etype << 30) | oelen;
+ 	}
+-	if (ret == 0)
+-		ret = udf_add_aext(inode, &epos, &neloc, nelen, 1);
++	ret = 0;
++out:
++	brelse(end.bh);
+ 	brelse(epos.bh);
+ 
+ 	return ret;
 -- 
 2.43.0
 
