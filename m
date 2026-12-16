@@ -1,109 +1,109 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452284;
-	b=kq20WsSepuy8Lik0WBbSHM2LO9SwmLI87n2NzPP7RKt0/BEpH5jPtHwdHWKrRHh2tyIQ
-	 czpQtaOT1Dor75O+sHi/l54THKCqR0VHutIt67z7TReJubthbN5LpLRLr+pDY3EkI1WXg
-	 yRFLsjb1zDPLXzN7YJz9jkISEw+poo4bpZrXalzoHT9K5qrqKR4FhvD4HtOLADPnBO2L6
-	 HGmtz+Vc5A/seZAWHU3L/e9rF7cFocbAfrAw8qyxVY4EwCM9St0yGLcA1lZ2bBoqEbYk+
-	 uE0yUqHpubBrtVNkVUrqvi8uVUD6D0mFxgubYQWConUUKFHaNgLJOJ0WHlWP9VY1qUA==
+	t=1797452287;
+	b=cTHq93rWCB2m7XMEZYEsSJTHhtsGv5nWKp0+mNCDxYngCmC20AILvINi6tTK8PE7NiOi
+	 dAN0hKefQK9MNcbmzPeU6EIbNWK7q0Q8u6TsyhUA5Q6USRTpLYMLoRQKGn26MTm/f/niC
+	 ory6YyQSokZdrn0LgR0ZqZ4gPqxufNhaYwVLbRsjWpE6MIDJhePIAT55r2YydhKLwyJ9Y
+	 dgEjEraXlkPZlFEHa1krSSc5W+uPXWwLtqpOym3W6NbdjNtVj4xvjwW7RfGC0twGe+rhO
+	 pUJPz/2bx29PwSxEDWxWYW5eJBDxLMGXm5/tRMHlECWFiNG30Chj3ReIqFjv/VRxmEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452287;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=YkyOfEzXgfUqH/tj0uao7etwGwtfCzfgsdntyCtMMoA=;
-	b=S3L/QGRhIT1ACqLXJ9ba/BuczLqWjf3uh8cVHpaA1mAIpRVEK3uJxpgBGqT6/nJjwKYm
-	 mW0VE+alIINry4hwAmwCGjgQEU6eivbsD6BDHNIPE5bPmYypYJUSMVB8BsaG9UGyI1At9
-	 Z5bM/x6/PgZ7Vw11mYS5PwLdqRrIqV/9EU3nThKeqgcD6Mg33ChR/9HdFjC1c+Np/y9PW
-	 6QeAJwM1JDTwOZ1j5QNEG+cqZ1Swh5xfnQ3UnEQJqfvsmCQjJ5T0WnKWm8DE77x553Cuc
-	 NRKKO6QeAFizGnaj+K3B6q2IL14sijWHkFlbwWaI8rVn04NpoR0PulcCXrjFFl2GN5g==
+	bh=sc3RxihWw0luYzKkIIzoQ2IiZ23x9z7dMWctInuRAz8=;
+	b=PS5eagqS2tbXAcgd0pSpKo5vNocwMb5jZ3qpKWOZLetRkU1fkfrVCuQmldlMWRPpR41+
+	 YcHFSRms05hmM9y6aGjhP9X7tl5VyhYjeZX1aGw1Kkvsm6+Za4BfMHTsQZIfWx01cy96C
+	 OeqcaCk2CkscoZESqODQc4bwz9grvLdbRHSet3/TMMMx+uo7TEjZjGTI7aDXp36oHBSH2
+	 OOiFFt3qyd0OLdXTGg3yY2UpkzeeHLoTnOhJiYomBT+qaJE1F4d4G7uaguF9L12Pftd72
+	 2BFARh7H0XdUarcOWiZm9hB1xJxfF/RR+bfOWI5FRswOpfPe8Xhj8wCgPi/IQVcoUwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Ua58WHIM;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jAjdPJX+;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=MUDQVvds;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="zTIB/c9p";
 	arc=none smtp.remote-ip=202.12.124.143
 Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45442606A6B4
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45442606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF79606A69C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF79606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Ua58WHIM;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jAjdPJX+
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=MUDQVvds;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zTIB/c9p
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id C705F1300182
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:18:02 -0500 (EST)
+	by mailflow.stl.internal (Postfix) with ESMTP id 711A41300187
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:17:56 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:18:02 -0500
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:17:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797452281; x=1797455881; bh=Yk
-	yOfEzXgfUqH/tj0uao7etwGwtfCzfgsdntyCtMMoA=; b=Ua58WHIMQUfokatITA
-	Gs+YnJL/3fLGuSf40P0WsUh+XlxWtHvIhsALu4TRw0iqg/54/wMqMVacuuPwhovM
-	lSj0BgOygkVmAQJ9dI7Yg2tfZt6XDEHZgjDutSojI9aXAS7GPIZeQTYiEOxgd+jl
-	E1bY4IAckoa0n3YTEa0EumAzooDByfsxwAJSBdO7inBGnt6rMhRC0GCC/7kSV8A+
-	WLy89FmsTKh3MZ4rt0x9n7UpGc8DNor8K4dpZYubRH85iql03QmRA8V0c8pC+04B
-	nbplBgAuvUAlLbttDBLLtRj+P7V3rDhxVCg3s6kEK8tG3fBzse8Pa5t5gBdflnP8
-	fcgg==
+	:subject:subject:to:to; s=fm1; t=1797452275; x=1797455875; bh=sc
+	3RxihWw0luYzKkIIzoQ2IiZ23x9z7dMWctInuRAz8=; b=MUDQVvds9X1T9A1ecS
+	9ST04AElNlXkvgnSbST/d9BsJ+i59eTy0h4RfEHPPD/PDNV0jnl/igFDZHH0AbjB
+	n2mG5kvvUcGHMC79x1guSfIOljghvvvTNFX1xUXBenOxjGnDUiVzpNYnsVvy4fvg
+	Xjzmr/OMVvagKx+nR2IYs/tiZHe5efWk7NxBVxjqT9dN4rg33bx+mBNGT49zczF9
+	nf0eMYbWJV8jXjGm0tyjKBcgc81N0KjGrDx8VkfcGdRKLhIaV5EMuUbSZXW0HXOE
+	NOt13A2OPUjrU/NKaNx/lY8wftSe8//ERwDiV+u9k24wdbfI3xFBBqx1ibhuOvnf
+	7Cvg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
 	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797452281; x=1797455881; bh=YkyOfEzXgfUqH/tj0uao7etwGwtf
-	CzfgsdntyCtMMoA=; b=jAjdPJX+Mu6PtKH8musDBwDB/Kb5cBp0MFYqGwx550Mb
-	SjPp8mG00dHG2pcrceN9miNdgj/oyp/I2SkhPneM8l5Afo/kyGOjCLAVWMgKvE3h
-	d1wcjOKDL1vChbWktB+tjIawJ/amwfKVW11MOHhHD76BwB2Va4lt70rqFUQxRO4a
-	EBye6AcN9wx77NWjTOBZ4LJiREuk/UWl5mxitpXkLtgGwiK6tecrgMWF4c0KxVDb
-	gkzNlt+pjtgeEddwhw2wERohMXv/ghioCTyI/bqTtmMpuTd8TPwOwikgVpJ7nw4R
-	T4+mvLX9HVQNxR2kgF9+o4rWjPBgx8ZcwSYXN2prPA==
+	fm1; t=1797452275; x=1797455875; bh=sc3RxihWw0luYzKkIIzoQ2IiZ23x
+	9z7dMWctInuRAz8=; b=zTIB/c9pAaGHUaWfvkQgYpmL6eT4o1aSp+SJ4htOuBCQ
+	uotIDEcDU2OTYPxoI7528l2eSdhM4dnFInhxwW5F5nvyqNBYeHy6tpT51NRijKJq
+	mMRTYZUcQio3Gpj8on6XrFwx0f1UeNIjrPKvp8JROt2kjuDOWU0z5cUKMSlWgp80
+	0n6hcUEOo9fOLKfPoKmsfelHGSk2DrK7xmZNbHi4k2UGPVFnDoVwAWYR4DDSnycu
+	Ft8jIRwP0A3ODJgv72H0xkWYccCEtwdJinnsMEYKEwGsm863Qyn53Jc3n39HwlMA
+	qmWiQAvmZxMXlX3Hg/t7NJBmTLWxeFW4ATFHkajGOg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452281; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797452275; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:FAZ3o1oQvVIyIspkWuUhnBbgnIMGOHcK6dqbiWqxPnAYqGw
-	n2vINSc21nq9cLvsDTH9haSLgES9b6qs045Sk+FU84cByltU/wGsW/00fyqvuKXu
-	clr+r0QNQ1zcNNN+rBJcSHGE65y3+QMgQ28dQdbQ7WmAhLXzTn28kdu+qFNyqJ+V
-	vBlRAgfSoM9NUhLO3MhDG2IUzRmRqvgHiBTZzvKipjWX6eUBMeIN9JnJT9qiCIrj
-	n8H/QnPYB0nALMLer/jSl0FLgusEuhkhAAFEV7KQGFq1cLAF/ZX5RudDp/qlBhcz
-	T4Cz5+SaoA4t1GscleIrfQRMuOJEIBT9Ek912HQ==;
+	s=fm1:rsa-sha256:IlUftAZcam2bAJtQ42M2EHPQwIqVLkrEubz15+/iehZF3ND
+	AORu/tUSo4sfO+jtMj/wSY2ii5TOdy/PeHBQ7A8Njmkl6O20eeaxO7DhVaf6Sh3d
+	a8gw+BwOKFD4B1h5HYm7BF7pJ9eZBsVvNN9OBaHVwD0gtsd1S+aB3p0hYc0WZztv
+	Gb2PdfXkvXvsgdI4IsaJjoUDtO2KQ2NxrY44eBI5X3+UneCSW1I5UOTJ+fGqSwic
+	2yWR6aXYZlwj3cCgqCN9/T3Wwc2gYaNw0RDuLTVCAO/XyWWxPHoQOCl9J/qhJHOq
+	BXjWr3liHlXkY/23qtuL4MONeHKGBUCbwU0OVXA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=10;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:HworyhgcStNKz14c/8D1fKGjE1HohEvLKjT/9W8YpWo=:yA/maIpyJp4hX5gwhSIBjP3coquktcQs8B29jXhoY+8=;
-X-ME-Sender: <xms:-PEia97N_raFuIaD05YQn1fD23TVGF5rVga46io2DmpOhJdjaI5crQ>
-    <xme:-PEia1vvqf-FvSKwnFW3TGkzaFg_iytp8oHHsMMtWQZ04Jh-J-e3JXJbJdWTfz3LD
-    zePPEUtfp_NFkovFr5jOjedqVi3w6AJIhz9CYqRmOLBhbcBkCBF8LqG>
-X-ME-Proxy-Cause: dmFkZTFlQ4lBQEDILbHfCZsFQ2xHjWxftEt/7TrGOkv8aQorqde5s908PkvlWRSpbhhFzR
-    LI7TDfu0QRRi6GlGmoPAcFHa8fFW9qDQ5x6EbfbYThXQ4VvyBWcZksOBX2XbH7BWF3FS3M
-    EsSbox5+bzVl/2xDoQizRr9F6imBp2kNb/Uzo7KxOrHo58A7bdaShVwpL0maJ7lSDZaxSt
-    k2fhR0gLxnONfKDs8XyQ8YOwGPwnHW6oove/DSwTF36A1Ey6uqqWMdQdINzFx4Rg1L9NCs
-    769FIloH5ro1Fb6AT9JMBrYX9Lcjp+rrA4+dQxnek//nCp9AUa68feMa4C2VVrxonrlLpk
-    D/gtasWiqp6ZfQr8X0Kq4pVayxTpmEodyqYkPRn50zvmIYittYynsR4xR4CJrd0Do/NLlu
-    YErPKOrCLYlXJVVnbjW8+IfVQ7RPKoDkspgZqbnrEPK1Z9yXCpQnKybl1mOzbB8NrNCXpl
-    qIISzbdVaJJMjyX3OeF4R5J5FVcrjT/kPOVKpk+Sv6BsxyrJTICCTOl0TxBkrZUAguBPTQ
-    qeDUIkmfrFjYH4a4879SQHPHx+XyIXoULt4vImPXxTiGt3uzx/M5mIcqde0m8/UMKkmI/G
-    UxbYIu6rPjBtS+GVYSmkegWf1FRrJyFav1MYZwxAeG+Rqq1eSUoKG2s2wOkg
-X-ME-Proxy: <xmx:-PEia8i4qaPN6cPvHv6-fR7DMiskTJu1LwYhYUQos-R8k6tIkyKsdg>
-    <xmx:-PEiawerPUKU7qxT7Swew3hyeQPQpd9mdbvcLcTiDhjoFiZVukqhzA>
-    <xmx:-PEia3kvSeCBVjvB0jLDW8-c5rPogGHRjceTohGSQ2EfD2yp-A5QzQ>
-    <xmx:-PEiaxvTiAyIwM_jvTursMVswFBDAHg1v30_V2MdsEM80uzc311xjA>
-    <xmx:-fEia-AAQFuKlSeIbDwcwuQD_5x0WwY-UcM2cbTVK1GH_j6myivYWJRK>
+Message-Instance: m=1; h=sha256:j5O6hQaX2+veifEvBZ9jA2FuG2W1k8W7B/LUX+FB5KY=:0LPvw+pEN0lZ+NlG4QoX9Rz0LrRqsBktEgLu241mFhg=;
+X-ME-Sender: <xms:8vEia4mlFAUtaOtqvlk_oc2hZalAnG7kZeGIfuk9mw1zYj7pluJ1lA>
+    <xme:8vEiayplXvo6IRCkltWJJoT8-WAnB5ObsqYaf2CWpSbNLdX1b3z-R7jsY9G-2OrZC
+    PrSiz7sFCMYXD_jm6pLS2BLY-ZvxlqxZrZEabiJ13ZwMNmfEndDniE>
+X-ME-Proxy-Cause: dmFkZTFh2ftxj+xG15Jvmk3qVgEPbvz2FUqWxRu7JHPURh6xvQeE8/vvWkMVrqKn0rG7HA
+    ilv0orhz/EIfDWHLJTDX1U3FCfEsWsb8hJt/1CkmpkO6tV+UmJa1RB6JsTX+zl8kAL5hxx
+    tV64k5WVMschMG13f/YqLuvJOfaxKUpX10pCVcBPPCVADyqLywqSMBw/5KgA2Z9r7Fwp0R
+    hQce11SLBZRHo/Dxq5cCB7bfiGgMZkUkhUGnb00cgfnMWPHBOCb5YUWLLia4LbDquJ9Nwp
+    4HZIbQnnhHDPUFIFxnk4wIdGHhlL7HRXQWgCEd0Y6/uW2xYrBhB0wupaavAnOtcb8XOdf8
+    tooq83Yztdf6alu1ZnzMwT/EgMfC7kcknSoUVfF4+aJomY7r74DoXrrm8pqoMH3jumJ57t
+    KGZVeIvqzJDnpM44J9P2XyFRzbg2IoJZL5pPVRfxFr4OBYdXnFr/xK2XZeXyLJcUqo/0K2
+    WDGp1yg5JPZC3Pao67vuf/KN/gb6mgC++NigXrvrI7nX48g6aW4O/gE5+0lB+sZoy1NxOr
+    kUk8cwTx/kcb6uJ7HVf0sDc52nqc0FKoWrtazDda1/pTcpXbwfNIMz11QOY+SRHHQ6OBeC
+    ELjmPn/zw7kaTiA8+SfUvryCpeuURYAL5CXfx3LLHOw9dnPHeJ++QZ/3N9nA
+X-ME-Proxy: <xmx:8vEia_7fJiZTuVdUG1momYDymTguenWbtm98MKdfN--a3UNsR_3Gzw>
+    <xmx:8vEia-6w3GKQ23EA0V7cyt2d-GteFVa2dZiNM63swxtMWeUbwCiv5A>
+    <xmx:8vEia9G3kwb9jqYV2oBlfdCj1Ysgk-7xPsWkZUElRtRF09CmaHI2cA>
+    <xmx:8vEia-UHbxfxP-6o-vvyG6fRviH9aYWDdymhU4yh1hukmrBPWAAFdg>
+    <xmx:8_Eia8VuvXY5KHw0ZykqkHbn-yGd0UBkzTu_zR8PSfsVMMl467uhe-qD>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id D886AB6006E; Wed, 16 Dec 2026 15:18:00 -0500 (EST)
+	id AB66AB6006E; Wed, 16 Dec 2026 15:17:54 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -114,41 +114,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AN89cfypHZOo
-Date: Wed, 16 Dec 2026 15:17:40 -0500
+X-ThreadId: ApRlyPfEQTVo
+Date: Wed, 16 Dec 2026 15:17:34 -0500
 From: "Josef Bacik" <josef@bacik.io>
-To: "Andreas Gruenbacher" <agruenba@redhat.com>
-Cc: "Alexander Mikhalitsyn" <alex@amutable.com>, gfs2@lists.linux.dev,
+To: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Seth Forshee" <sforshee@kernel.org>,
+ "Alexander Mikhalitsyn" <alex@amutable.com>, linux-fsdevel@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Message-Id: <20261215-b4-gfs2-quota-hash-v1-1-cbfa3c30a880@bacik.io>
-Subject: [PATCH] gfs2: hash the quota id instead of struct kqid
+Message-Id: <20261215-b4-rename-whiteout-v1-1-5e646a093c03@bacik.io>
+Subject: [PATCH] fs: refuse RENAME_WHITEOUT if the caller isn't mapped
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-gfs2_qd_hash() hashes all the bytes of struct kqid.  That only works
-because it doesn't have any padding.  If somebody makes kuid_t bigger,
-there'd be padding, and the same id could end up in different buckets.
+may_create_dentry() makes sure that the caller's fsuid and fsgid are
+mapped in the filesystem, but vfs_rename() only calls it if there's no
+target.  RENAME_WHITEOUT always creates an inode though.  For example, on
+an idmapped mount, a user who isn't mapped can rename a file over another
+one and leave a whiteout without a valid owner.  Then nobody can unlink it
+until root changes the owner, they just get -EOVERFLOW.
 
-Hash the id and the type instead.  No functional change.
+Check the caller's ids for RENAME_WHITEOUT too.
 
+Fixes: 036d523641c6 ("vfs: Don't create inodes with a uid or gid unknown to the vfs")
 Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- fs/gfs2/quota.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/namei.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/fs/gfs2/quota.c b/fs/gfs2/quota.c
-index b2984fb7b35c3..ade7e341be3fb 100644
---- a/fs/gfs2/quota.c
-+++ b/fs/gfs2/quota.c
-@@ -88,7 +88,7 @@ static unsigned int gfs2_qd_hash(const struct gfs2_sbd *sdp,
- 	unsigned int h;
+diff --git a/fs/namei.c b/fs/namei.c
+index 895dfe2a9ef8b..78c8bae0c00ec 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -6231,6 +6231,11 @@ int vfs_rename(struct renamedata *rd)
+ 	if (error)
+ 		return error;
  
- 	h = jhash(&sdp, sizeof(struct gfs2_sbd *), 0);
--	h = jhash(&qid, sizeof(struct kqid), h);
-+	h = jhash_2words(from_kqid(&init_user_ns, qid), qid.type, h);
++	/* The whiteout is a new inode that the caller owns. */
++	if ((flags & RENAME_WHITEOUT) &&
++	    !fsuidgid_has_mapping(old_dir->i_sb, rd->mnt_idmap))
++		return -EOVERFLOW;
++
+ 	if (!old_dir->i_op->rename)
+ 		return -EPERM;
  
- 	return h & GFS2_QD_HASH_MASK;
- }
 ---
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261215-b4-gfs2-quota-hash-1ce700f487af
+base-commit: 4ee2c390d71c910f9d981bd18b895e6b85f572b4
+change-id: 20261215-b4-rename-whiteout-824271c706e1
