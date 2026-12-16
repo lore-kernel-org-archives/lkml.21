@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797460004;
-	b=5NiHXSgDkoGBAq9PYmjzACxe2flnLRsKxIdDvLlisnSrxaP7X5ApJIiJJ75zxn2u/1fp
-	 U4MdT+WW5Ssnu2C5ZJ1SHbtDRRM+2Q2AUC0rgbIiFYvrDF7b7OLH5xy41RxfFoXHNB2nT
-	 VKfZoudTbAQ6IJmjuQkuAX3c92++hArretr5URWPkt4w86Jpze9dfjSBxpSMBybJe2HKE
-	 owxwLRi+g0w5/ij6tR8rosw/wwAshE08wDe6NvYjKenbQRqrzMkl+zUE3g4lBr96M05yh
-	 D8FTM1Q8OVRd9tcSQSKAZXq9URdWICYt4RVPtx//eN8bxDGgRXxna8X5397lN8NeqPg==
+	b=ZR7VGppGy11UBFvxmUaAQbYcntjGXVaq/abxezJuzIKZ3ZJj1JBLRd3Ml+31VI/rvnsg
+	 zzcW7mGM2mLWXfdp0Jc80DoDy6+GaoCo556r4nfp9akOsGuBghYRrOFnKOdGe6r1kSF1k
+	 3G95hMGTizIQU2fYmaCiSbqgFszahltRwQnHl1WBnLff/0d0lKR66qHbRaCo/EymlPhwH
+	 bjlCkeYerEUv3DSYmGAFnBJPdM1vETOats1Z48gc0Jm+1LOKQ4j1uGw5xGbpaGXBxE2uj
+	 uuBUCbrEequ8z/mmDp1vw9xi889Xz3GYMUaeTEmUEQ5auGBvVT764+b9Fe9Q6D9qA6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797460004;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bdwxHOiNmGsBLh6HsV2NZMNNjrZRVX2YVW3yAfmFI9Y=;
-	b=Vdp3uSgMgZQZF6zURZIicxX54xKmmuAXTauSdaW28li1SvpCPFXCTkLeylPWVDDQoP8M
-	 BYW0striUAaLmuKFfA5Adf6ovC8TyBzBxyX8TPERR4cvkemlUCVq8oYCntE0jP8kVrKgi
-	 npmdy2Gtx2fI5EtXoNBTQB8w5E+BAjEz78tW9ZBxhgEswEfzMiZ2q4KEAA/kmNQufAsXJ
-	 Mt3qOML5XFFgfA0ethzwtBz1OdS7QvBdgI4/MAjrSL9CZpUOHdFsXVwwD5Xk3RnoZ30lO
-	 gsK6yEcln8XWhG36gkNeETs7QjOJC4NKtjF1dUwjyrHfsP2Z38xh0PGEqX3ubcd5zWw==
+	bh=pMqPFdR4zKebXrPcz+/ABKnDnD7w80SH+M84ihTfODI=;
+	b=02iuKzRKoe9OWkdJvkawmlUYZlhzNaJLdzpji+xNuArdh9m4zo1pVUShuma90yq9Rwaa
+	 aq1xF+N0jM+X5/ieqsJSSlZhsVvcdUJrExA47BpR8cy2KN42IBLUgKBHV22EP1lu25rcu
+	 MO3ZUJB5aidSUJYByvbwFvYIUCaKQr9hbl2AyMidcRbCRLOAGNwjahX8hFCWCjo6hYVH9
+	 H1LoL0qq6ZUoRgVPhrE4QVi7qSXLz7TCjrtRKxF46ii3AHSw1fIlf+N7DvczCSc+xC1ht
+	 vbn/P2Bt9O3x6nP+mK+RvnFpaSV0xaFeIWoHypj484mdK50XxhUN2wkFWUsraMa6hew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="l740TTk/";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LsliOW9N;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C9D60A2614
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAAF60A2616
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C9D60A2614
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBAAF60A2616
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=l740TTk/
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LsliOW9N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797459996;
-	bh=bdwxHOiNmGsBLh6HsV2NZMNNjrZRVX2YVW3yAfmFI9Y=;
+	bh=pMqPFdR4zKebXrPcz+/ABKnDnD7w80SH+M84ihTfODI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=l740TTk/Bq6m9xvY7GL/j+XW4hVSZqRqHz6nj4oHk7JR0KuHOIYzCDgTNtpj2YDcV
-	 rT/eXzXzpyNZryTnS+CWunKJ2JvignTy8EusL0AX6SxGHrXiHmNsbk8FGglU9qscU7
-	 muBrJkvMmvCWZFCxshrLfK+qNV0gQQKqKxltikUqDtExDby6s8HfEGlcgDXkOQwPD9
-	 q1n3W9QXaJWoYxDnvH5bj+t3kDVmALs1JhD3DxUnNnbSLVjIDxhfuNpJ10yQJLsT3y
-	 z3r5c3KAUPIQT/zF38hrJ1smcwQwCOYSnn3IopziBUcjnloAZPAcSpXSqWJ+h4eNoN
-	 7x6cE1KjKWw+w==
+	b=LsliOW9NFtfkiAwZNR1uImihup2hjMs83MuOOcfnthsUbldA5yq3ix0VLm4LWLPOW
+	 anDYjrBoB/Zn403Qe1IRgzD47gNDyw9Pwm6XLnOgoMzZXsGgTAQoCzEkipV+jrIWZs
+	 0GCvsTSGidIZFJ0LuJ4r9tOr1are5pz9KsamXodsim96UTfyhqlqB4deyJZht9aAPh
+	 qd9v9M5I6RnjU7GBV4h4PhSqcYQmWHA5vZZan9bHJoFc+CBy+wGphJSQZcJJ29XN6w
+	 5kJFf7M48QI5jwEb+EO+E1qGrU/JY9B0a74d6Ogxx7PgcyaZzRPw80TAzMG4zBBuCc
+	 UwdciiqkDftAw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6N3y49zhMW;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6N2HsKzhMT;
 	Wed, 16 Dec 2026 17:26:36 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 41/58] sched/deadline: Cancel the replenishment timer with the parameters
-Date: Wed, 16 Dec 2026 17:26:20 -0500
-Message-ID: <20261216222630.904622-26-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 38/58] cgroup/cpuset: Refuse a partition change that moves a deadline task
+Date: Wed, 16 Dec 2026 17:26:18 -0500
+Message-ID: <20261216222630.904622-24-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-269061@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <137d95b9231ae392e40b8c1c32763681b6bd442f.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269061@kernel.org>
+In-Reply-To: <sashiko-outbox-269075@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <5372e65af29b05cb706b3f97416500627819b768.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269075@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,24 +71,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can cancel_replenish_timer() leave dl_se->dl_timer queued when an
-> earlier dl_task_timer() callback is still running on another CPU?
+> Should xcpus be subtracted from pending when root is PRS_ROOT?
 
-Yes, by reading. hrtimer_try_to_cancel() returns -1 while the handler
-runs, even if the timer is queued again. The window is from
-task_rq_unlock() in dl_task_timer() to the end of __run_hrtimer(), so
-CPU1 must stall there. In that window, the task, just refilled, must
-yield. The yield throttles it with runtime left, and arms the timer
-again. Another thread must then make it SCHED_OTHER after its 0-lag
-time. The timer then stays queued after the release. If the task comes
-back and throttles before the timer fires, its refill comes at the time
-of the old reservation. If the timer fires on a task out of the class,
-it drops its reference: nothing leaks.
+No. CPU 0 in @pending changes nothing: the new mask of a task of the
+parent never holds a CPU of @xcpus. CPU 2 keeps the task, because the
+rebuild puts it in the root domain of the top cpuset.
 
-By reading, the case where the handler has not taken the rq lock yet
-does not get there. The re-arm with runtime left needs a yield, and a
-task throttled for this handler does not run. The next version will
-state the window in the message of this patch.
+The outcome in the review can still happen, by reading. Before the
+rebuild, the update of the task's mask moves the task off CPU 0. Its
+root domain then spans none of its CPUs, so the move can pick CPU 1, in
+def_root_domain. The bandwidth of the task follows it there with no test
+for room. The rebuild then counts it there. The next version will state
+it in the message of this patch, among the cases left open.
+
+> Can gives contain isolated CPUs from a PRS_ISOLATED child of a
+> PRS_ROOT partition?
+
+Yes, by reading, as in the reply on v15. The message of this patch lists
+this write among the cases it leaves open: a write that makes a root
+partition give back to its parent the CPUs of an isolated child
+partition. The next version does not change this.
+
+> What happens when a housekeeping CPU comes online and an invalid
+> partition becomes valid again?
+
+The reply to this question on v15 still holds. The check runs before the
+rebuild, and sees the new CPU in the span of def_root_domain. The
+rebuild at the end of the hotplug update then moves that CPU to the root
+domain of the top cpuset. The cover letter lists it under Known limits.
+
+> Can both loops prune unchanged non-partition subtrees with pos_css =
+> css_rightmost_descendant(pos_css), matching
+> dl_tasks_keep_root_domain()?
+
+Yes. In the next version, each cpuset will have a trial mask, computed
+from the trial mask of its parent. Both loops will then skip a cpuset
+whose mask stays the same, with the cpusets below it. They will walk an
+invalid partition root as a member. A write then costs one step per
+cpuset whose mask changes.
+
+> Can a cpuset.cpus.exclusive write on a non-partition member ancestor
+> bypass deadline checks for a descendant remote partition?
+
+Yes, by reading, on both paths:
+- A pure shrink of the remote partition gives CPUs back to the top
+  cpuset with no check. dl_tasks_keep_given_back() checks only a write
+  to the partition itself.
+- A failed expansion makes the remote partition invalid.
+  dl_tasks_keep_parts_below() checks a child partition only if it loses
+  all the CPUs offered.
+
+In the next version, a cpuset.cpus.exclusive write on a member will
+check the remote partitions below it. The check will compute the new
+exclusive CPUs of each cpuset below the one written, from the top down.
+So it will also check a partition two or more levels down.
+
+> Does keeping cs->effective_xcpus populated for an invalid local
+> partition with exclusive_cpus set cause CPU hotplug to repeat this
+> scan on every subsequent hotplug event?
+
+Yes. At each hotplug event, cpuset tries again to make such a partition
+valid, and the check runs with each try. It runs only while a task holds
+deadline bandwidth, and hotplug needs root. In the next version, the
+walk will skip the cpusets whose masks do not change. The next version
+keeps the retry.
+
+> Can passing an unvalidated tmp->addmask to dl_tasks_keep_without()
+> cause a regression returning -EBUSY when the write should simply
+> invalidate cs?
+
+Yes, by reading. dl_tasks_keep_given_back() takes the CPUs of @addmask
+out of the parent, but this write never takes them. In the example, the
+task keeps CPUs 0, 2 and 3. The check sees it with CPU 1 only, and the
+write fails with EBUSY. Without the check, cpuset makes the partition
+invalid with PERR_NOCPUS. No deadline task moves, and no bandwidth is
+miscounted.
+
+The message lists an EBUSY of this kind only for a task that would keep
+only the CPUs given back. The next version will add this write to the
+list in the message of writes that move no deadline task but get a new
+outcome.
+
+> For a remote partition, does passing top_cpuset's mask directly as
+> parent_cpus ignore intermediate non-partition ancestors?
+
+Yes. The message of this patch lists it among the cases it leaves open:
+for a write that makes a remote partition invalid, the estimate takes
+the CPUs of the top cpuset, and ignores the cpusets in between. The
+cover letter lists it under Known limits. The next version does not
+change this.
+
+> Is raw trialcs->cpus_allowed safe to use for gets when cs is a member
+> cpuset?
+
+It is one of the two estimates that the comment of
+dl_tasks_keep_parts_below() names: below a member cpuset, an invalid
+partition gets the new cpuset.cpus of that cpuset. The message lists the
+wrong estimates among the cases it leaves open.
+
+The empty cpuset.cpus of the review is a clear case of a wrong estimate.
+The check then sees no CPU for the invalid partition, and the write
+fails with EBUSY. The next version will add this write to the list in
+the message of writes that move no deadline task but get a new outcome.
+
+> Can dl_tasks_keep_parts_below() return true early when
+> cs->effective_xcpus is empty or equal to trialcs->effective_xcpus?
+
+The walk does work only at a valid partition root below @cs. It checks
+tasks only for a partition that the write makes invalid. So its cost is
+that of the walk of update_cpumasks_hier() in the same write. The next
+version keeps it.
+
+> Does skipping !gone partitions here miss invalidations of immediate
+> child remote partitions and nested grandchild partitions?
+
+Yes, by reading, as in the reply on v15. The failed update of a child
+remote partition is the second path of the question above on remote
+partitions. In the next version, the check will compute the new
+exclusive CPUs of each cpuset below the one written, from the top down.
+It will then check the remote partitions below the cpuset written, at
+any depth.
+
+> Can the invalidation check be computed once instead of repeating
+> dl_tasks_keep_without() up to four times on a single partition write?
+
+The reply to this question on v15 still holds. A write to cpuset.cpus is
+a control path. Computing the checks once would mean passing results
+through update_parent_effective_cpumask() and remote_cpus_update(). In
+the next version, each walk will skip the cpusets whose masks do not
+change. The next version keeps the repeated checks.
 
 Thanks,
 
