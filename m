@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455160;
-	b=jlD2wT9g1vHTkqSgAEuB1aUYVIBNduCpAcexFg9VAsIWlymKIEgyPImNcbTBdql3KOHl
-	 RiIerfpAZ36bja88vBW3yi91+4r/W/vfD0FijUM9hKVC10yB+qBgV6+btsd198bwksTel
-	 RLZoX817+gp6386tVEKRORnv0A1gl7+p84yWpQb9t52GZA281bmcOOqBe4DMk+ZZ8CDQp
-	 kRCIfeTlydSwQu+zRs31mWpZn7nLpOaUENHFHMyRTvDHzvHu0WabHgPQ/ZwWHz63W8xXd
-	 YXfyejcoqEyhGiYZQawaYjDJHxYC6NW2GwxfbeIXTMuWpg+wa3FxZ8olnewhQCo4aog==
+	t=1797455212;
+	b=Mr5xHga504psKSXUKYx5cPV6miOadehzHcnTsQFwSlLIA9Rx1rSO2QuT8fpdd1jdIQq6
+	 A3aTVDv+kwWzv58Z7eR884cyh2lDEpoGxSfVXb7Ue6YyA/zVqHdqxuHiZXdWw7tRNttT7
+	 L9RoL1fc5GErIAxZGbgvaHnx8d1hHBGvhqKsq5fVaI3dQyQ8N/4krBqc+WQtlaVXkzbRT
+	 eSbpkY1fi3kOoeNp6PI5/XG87NRKC9pPokGjK5YGuEyYvEKwaT7ggPXSFAN87mtiQGUqr
+	 W7zurS11GPPra4j1P6hzjTuncojjJXixnjKkAB9EiIm6Iz4uet5+DwRDDqd2ZRUw4Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455160;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=f85CdvwpTSQxOZDNjSAltIEld3STmcDc6V6ePdzntW8=;
-	b=AVGykLqsQwJsTPBx7YNfmts6Ebx3duNX7auVCbHxw5sZ1a2IEuCuQY7wWHJbkfPOxdy0
-	 mYFLEomPlpi28/XHZVaiG8jdlJslDIxCwntuXiLcTAxYck9YsvMLsi6zl02cQYC1aZgsL
-	 3LEPHY2SFfOwbGnUJ3b3o42FEY6e2+uz6uzY1Ir8QqHLavr2seQg6c6YwSC4DRH1XUNlP
-	 YoLETPDijJTYtz5gLQ2Afx+ieJhYRJRFWClLdFykmtPNf2wwYy+b0ArUfa/z+jvumeI7/
-	 LJhh2rYUNFdYXxcLjfFEDbn84ljtFWfNoipvVuDjYHKrU0dGLSk8vU1c5ba+WmnzjIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455212;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=;
+	b=wVT7uv6FC3jhyTynmdjAxCOpWzZKqrzHKPycuktsL3cMmMuqdyohbOCsIZ/Po+nS4O6q
+	 QNqn8ae07bVN2Jljk/8NP0PnMywuN6OIeQlC0J8ZaPAGljRqKoRuyF7azUNy5IjsZ8WsH
+	 ON0aQBfvmXCxYG4DxBE0gZac+r9PM127RQh0/h+dioVfeoAUV7UknudI7BogcY5xJb9qG
+	 pBSZUL6F9Q9xpm1OB5vpzA6DZTiUfQDnhn6qGXlyOGz5vJMmhu/lVhpEIncHlPDwjFHFd
+	 ST2S/Sb41jOwBrNBrWvPYHI6XSEhbGoFO5IjNleG2wk5Cc3BazII9XmjK9R4PB1Kt6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH6nhqr2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qQ+Dp+Yf;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC8A606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:06:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F479606A338
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F479606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH6nhqr2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2591F01568
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:06:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797455160;
-	bh=f85CdvwpTSQxOZDNjSAltIEld3STmcDc6V6ePdzntW8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BH6nhqr2RBmzKb65xgLVZ+KJj2/vY/Ce/vuXSTudEaSvkdSIwl92UBJE2CZnhHcXU
-	 3HCikSxeWpAMgORawgAewWrqH7eXmwN3MW2AhVvMp62/ZuWt4kzKBwmiT2jwABbZuM
-	 KsRQ9qtk45efn0KOwsKtxJ2rXjcSPb7/6mapR759KPYaDCK4WxNmdvhSx25bJA/1dC
-	 faGtJqAnIY2GMRYxhxEYLJsHEsxY4Yv0MBsra/0Iox4SBc21/LYULtr5cnXTBs+JUp
-	 Xex04SANGk/RdtzF3muM/PxT8flcdrv3Q+TTalQGkJdtRQSBrN/r8Im2WheSzkbvIy
-	 EcuG/fN5xuoZA==
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-50a3033c316so31716fac.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:06:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGYhGEQm7A0VH/UzvPeyFIXo2Swd3p8fUEXJF6Tly9hnnQ/53jmFR3OtWyg7FHsR1etPk3bthy7K30pTSo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFc+FC89TL5YAo9N9Pr6vFYkXf4NAgjAEEkLGKuLd1n+gPIoC0g
-	p6Heyf5yIHf7fcAREhujbYVZepPDGK924iXYzGbIuStESLcxxrVxg4RD7JFnIjBWXmZ8k0+JoZf
-	TmT2YVHo0mUXa16XyTGkQ7jN3IqTd5cs=
-X-Received: by 2002:a05:6870:7999:b0:485:d31b:775c with SMTP id
- 586e51a60fabf-508c5483c75mr3775929fac.26.1797455159971; Wed, 16 Dec 2026
- 13:05:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qQ+Dp+Yf
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f429e7f22eso14695ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:06:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797455211; x=1798060011; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=;
+        b=qQ+Dp+YfHBoc5YzCbW5Llvc3AfW7n0zgQhBya3ivMslnZEdbll3ogQN0J3/KFIgL0w
+         gvBU2etLy9H8+iv20kqKnZaoScxDwIM4ig4QY8fUgqHQyR9xcB+5NYS+rmW+QcbC5DXv
+         g6c47n42a54p59rYF4LkaZ6c35pun752w6hCYluKF+smBdv0V7F9GpLlNyQ6qsBqIvlV
+         65n3qLxT8YeIn3J5UVKr/qabT5KkZbHRll0yq+miZloB0VIGscOF7uqQPVRjA10FJjeZ
+         hHto0pFBNqbO9i4y63b0QNQY/OD36uyY/MCWUXOxgL5m2acfmizSWt1fPVRjWIggh1wE
+         B/0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797455211; x=1798060011;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=;
+        b=dVWt3Ms7CWT+FwvNoM18IkMllJIE3bM6r0748jSXEskL24Hta/AORiawcJ7uKZtUmh
+         aJ2JCk1Kjt8DuS59c0+qmybBlymHNL5Gu2V/fKl8NIvDORHmmm/z1MNSr0qr8btfdcZm
+         4A/Tmz32q0nMqfD/E8bvNFsVxNrwpm8i5/47pb1LiAaZQ9J18fmisAkpB/BVXNdu8Bgv
+         klXYC5UHVM52UsJGuJ+PFdIMwKwwV9wkMSKtJq/mYQcF3G22Pn4kdRJhcqEkRvEzVEE3
+         28hJzyuOxrRodS+eF2bvTFhXfkaHoqznCPYIuT3gA1fSp8uIYaO0wayKTo/rWep85akS
+         cPYw==
+X-Forwarded-Encrypted: i=1; AL+hErHHzrFZCLJBlOUF5cSH8Us3sIn1gufi88GMYoHwr+OTFQMGiNhSwge+jGWUrkPs8n6BO2fTe+tjo2T85q4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSnNBSC/szD89+dvbd1+WY6EF6smVPWge4G+Igxb0iTc0MXbBd
+	MfGeUIGlx1vaFXctW9O5mD/A4dEsCOui9Mwd0u/tjAZk1UvVpjBtZgS6Faewfwu0BA==
+X-Gm-Gg: AZFdTZcOB6jdGCO8mK9wKWSpAPkWfYDOYBXwOR34GK5Uae54lQb0/KitUFiYEysF5r7
+	fIMr39eYixlqpYrsm3TRYR6CoFwD4UooDkwYkiFqAIvRzteoWqiJ18dIXleoeFaiXogz83WKhxu
+	/IcMYqn5wuaMp4ELWOXJIA2nK8Y5UXZKoijMKUmmRLX2WcExfMAOk46xUENNOnzSm3kwQu3EGar
+	kzBZsvy3iFeW9LbjQhfCs0ECV18CFRyakMDrroD9gNaIKNtt7nfdd2mFRiXZXZLx0iOG1my57xg
+	6JA9NZrAkZf0fPwYijcHLbUEltneKjNHQVDnLQ45ula4QXz9A7j6EKjM37V8KSWcBE7zbyIjLs4
+	5RARIYEGTiKrQaKrLfIDSQ5+tI9kMGhLJjyAAgH7k85U4LvOiqpaxxoFMEcMGTRbJya2Rz9KUHL
+	hQ56HRKcsFy7iFnpxHvCgQCZ78uiYLlukw+SETq0Bk/Ao3qlg2b0gaDaEVtsMWOzVo2ZwCvAHxT
+	7sNWMmwtRZ9WUQUzqG+rX6ybIqzgIayZSyrEWAnj/kAhJ9Ekv76vEjo776uNZVwA7EitMIKoJgI
+	Hs3WIwSILXpNnEKOLCDUkDJ2U371C37dvpursek7txMm7Sg7Qu8ktctNFPSmurjSis7lnFFOrzE
+	z+YiSit5b4IgdsZRy/5oi84w5yRtLDdikVWkHDdNCTUUgdIOdcd9mCC/7ULOMSvmb
+X-Received: by 2002:a17:902:f683:b0:2e5:9bdf:6b65 with SMTP id d9443c01a7336-2f53d93da46mr897015ad.0.1797455210832;
+        Wed, 16 Dec 2026 13:06:50 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c3a3sm6128243b3a.5.2026.12.16.13.06.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:06:50 -0800 (PST)
+Date: Wed, 16 Dec 2026 21:06:47 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, David Matlack <dmatlack@google.com>, kexec@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] liveupdate: Serialize the number of files using an FLB
+Message-ID: <ayL8OcNuyCXTCpuB@google.com>
+References: <20261216010411.1220204-1-skhawaja@google.com>
+ <ayLgasbsQEZZdj1P@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,64 +99,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital> <20261214-tsecr-reqsk-ack-v1-1-de83533e284d@hueske.digital>
-In-Reply-To: <20261214-tsecr-reqsk-ack-v1-1-de83533e284d@hueske.digital>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 22:05:48 +0100
-X-Gmail-Original-Message-ID: <CAL4Wiio+XNZkaXfy7jESkqi6hgLBzouM6T_CA+_3+zEdhWzx_A@mail.gmail.com>
-X-Gm-Features: Aa3M54r7MZqhy11WCj44K9EVfVyzwc_X5Bn5W2LKFLulM-VKxohuAtgHkspWcvI
-Message-ID: <CAL4Wiio+XNZkaXfy7jESkqi6hgLBzouM6T_CA+_3+zEdhWzx_A@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] tcp: record the TSval of ACKs sent by a request socket
-To: tobias@hueske.digital
-Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <ayLgasbsQEZZdj1P@chrisdown.name>
 
-Le lun. 14 d=C3=A9c. 2026 =C3=A0 19:45, Tobias Wiesing via B4 Relay
-<devnull+tobias.hueske.digital@kernel.org> a =C3=A9crit :
+On Wed, Dec 16, 2026 at 07:03:06PM +0000, Chris Down wrote:
+>Hi Samiullah,
 >
-> From: Tobias Wiesing <tobias@hueske.digital>
->
-> Since commit 3ba075278c11 ("tcp: be less liberal in TSEcr received
-> while in SYN_RECV state"), tcp_check_req() drops a segment whose TSecr
-> is not between snt_tsval_first and snt_tsval_last, the TSvals of the
-> SYNACKs sent. A request socket also sends ACKs: for an out-of-window or
-> PAWS-rejected segment, and as the challenge ACK on such a drop. These
-> carry the current TSval, which is not recorded. A peer that echoes it
-> is then dropped (TcpExtTSEcrRejected) until it retransmits with an
-> older TSecr after the next SYNACK.
->
-> Without TCP_DEFER_ACCEPT the request rarely outlives the third ACK, and
-> the next SYNACK retransmit follows soon. With it, the bare third ACK is
-> dropped, the request stays in SYN_RECV and no SYNACK is retransmitted
-> before the defer period ends. A client that sends a keepalive probe on
-> the idle connection gets such an ACK, and its first request is not
-> taken before its first retransmit after that SYNACK, which comes 31 s
-> after the connect for TCP_DEFER_ACCEPT of 30 s, Apache's default on
-> Linux.
->
-> A listener with TCP_DEFER_ACCEPT of 30 s, a client with SO_KEEPALIVE
-> and TCP_KEEPIDLE of 2 s that sends its request after 4 s idle, on
-> 7.4-rc7:
->
->   before: request read after 52.75 s, TcpExtTSEcrRejected +9
->   after:  request read after  0.02 s, TcpExtTSEcrRejected +0
->
-> Record the TSval of these ACKs in snt_tsval_last. The accepted range
-> stays between the first SYNACK and now, which SYNACK retransmits reach
-> as well. A reqsk ACK that races a SYNACK retransmit may store the older
-> of two TSvals; the echo of the newer one is then dropped once, as with
-> two racing SYNACKs today.
->
-> Fixes: 3ba075278c11 ("tcp: be less liberal in TSEcr received while in SYN=
-_RECV state")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tobias Wiesing <tobias@hueske.digital>
+>Thanks, I've reproduced .finish() going AWOL in the next kernel when
+>holding liveupdate_flb_get_outgoing() across kexec, and have verified that
+>this patch fixes it.
 
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Thanks for testing.
+>
+>But that said isn't it basically the same in intent as this patch from
+>Pasha [0]?
 
-Thanks.
+I think that patch is moving the FLB serialization early out of reboot
+so it can be done in early freeze, so intent is maybe different. Also I
+looked at the code and it seems it is still using the shared count, so
+that might not fix it.
+>
+>Chris
+>
+>[0]: https://lore.kernel.org/all/20261118212845.2855249-5-pasha.tatashin@soleen.com/
+
+Thanks,
+Sami
