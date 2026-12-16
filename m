@@ -1,105 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451116;
-	b=3mcYnh2Q9yQh9kBYiIAxTu+prP1gNf22/DNVw6yKK/F83y0/ZojhhM/Fs3I2Dpdz1/6y
-	 pC0cgAhfFnDUauxhlhwkYbKoF3ajklFy25GIPw69pKlzFI3ToluwyxCk62zfoIqyZYKWI
-	 qdQR0hmJ+RPoWAbEcT6+mW7yXDRN32s7qHQfxlajMEFo/E5CUiSpkikLqvTcEz8OaaTnq
-	 mH3eos2zhQUzbXpkZKbKce630UEcheSabTjOQ69GKzdWi8H6TTenJPFbkFI31LjHp/Ewb
-	 X1vba+K2ujiPye97wvmdPiXOfVjp7c+y38yJjX5u5V//94NrCigdRXYCQkueS9YAX/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3omTpQAJ+eNFXehuZAsEwmz4ryF66CwApWI9fmN5dao=;
-	b=CiVw9P4GPcT0hhAVpvNdmcN+3sUU9QwfG3WR7l+Z6PMsd3HNZdfvNP9LaPBmFI/HJKu9
-	 b7oi/2ZvWM/Oka84G+1eGPxcLI34yoU3Vwmhtgk4aWOlljFZmaj88dyZ1h49FbCp818LY
-	 zxdXsMuGN9cqnQ6Oq1eziIFg+tqRV+uIz/vw9gcQHSURZQN7qibX34t6mJl+Zv7dxZM8C
-	 GhKZgKpt6DkaCSWBzgjyPHBwWcN67fxtghDNt9rNPFxzRHXgzG9OgZ6TuiLuANRgQFihM
-	 pW51AA27bR2BfIaJqqkVvsf+d1mtYuuUTPpa9KTdBYZv/ifztYeUhhkYzyzGYsJjE9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RpCIQqDR;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797451118;
+	b=QW5Emrr5WckO3vYcGCkUpooFYy6IACoSGBS4zSA1b91ODETvNV9G1gm30UHvbt9EOsI5
+	 qKiTTEAFrfHkE6xrf07cNGdNGTFDQkIHtIw0Njt5C+pYbqvSnP5yNgjKIIQ2gYdrhKato
+	 cOxU6vzXAZYvMgDYnokNdBKMwkW4zWk9UknXO2WGtdFSgDz6rDBwCtOYW1BKqX/VZ+jaY
+	 TEAuc1pUKAeNnaKcO14/cHQSDfSAc5H88UEaxdELVebTbprk+bFZEYASgfN6JnAZSyTc6
+	 OnR/cTx3U2rdvY+y32t9KL1fZ0dmBV33ldQpPZlpm5bwvMYMswVq7JfLhu4VmdkXEkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451118;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=BaKvRfK7qs4fyay4zNyFKp9lHGB32Qem21FhLnnR1XQ=;
+	b=vbJO+jpyE3EYPiZzqR71aQo0dLc/bLBkylmKeHmLFL0A104E2Y+J9UptjYmH7Ajv4Ygm
+	 aeB5HNHCujxl9EWymd4wAalyenbsVBPgNZLDadf95Z0eWXBfOLXGtWwAmQy9rFUVACuKw
+	 3kr3Pj/JyQmvGTZM5+PDNgju8TIXvgu9nB6bSA5hH1KOisgbqhcZWFA9JpsUzKvhI5Ze6
+	 t/nY5FJ13j3nhNBpSCrPfXEA1waVAVA48nLG6h1UPPhtKVthKjCw/pAvgq2zp/ogM0tHS
+	 grNHJIPh+gjrM0WcLLG99k0wSzXoxG1wpVnqHEEnDSfsaEgb9EwKbzPNpfMyWhCHWmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tq20PO16;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.70
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013070.outbound.protection.outlook.com [40.107.159.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 855A8606A338
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 855A8606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91777606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91777606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RpCIQqDR
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so1538306b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:58:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797451116; x=1798055916; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3omTpQAJ+eNFXehuZAsEwmz4ryF66CwApWI9fmN5dao=;
-        b=RpCIQqDRPEct9gfSSU26gFc96jXDjQsiWmFWuooLAoirUjAgJ7S+w4HSRg7F/WUF0s
-         ha81GEwF6rg7tIiQl5ua5t4Qgt5UEG0gpVTrWj/WgxWMFtxFkpz+zedns20S9JE3nYLT
-         AZvZnUIf1zQ7+yLiIKKoogmmu9AD1LavcirmDt0p1GYX6UKSJTHqJa5ovbnAUzonsfsf
-         TiDqy+Zh5pKwSLSdsh0pI1FwkFd81+IVsCWyoXq8I80MaXmMe3RFti0SNTY8bsgcuJyl
-         JfQvfUeEGdpg/2DAkOCIa/QCDuMfRGChxo/xAbv8zfVFQEVJQRyZ57UGeU1Fy/TzNHtL
-         hdXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797451116; x=1798055916;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3omTpQAJ+eNFXehuZAsEwmz4ryF66CwApWI9fmN5dao=;
-        b=APJ3UEOORB1+BiHSj4BkzubGXGVxh7I00Mj8VLjNZJi9O4e0CQO0Mt8C3EIW0Gt1jb
-         32YYcNw0bj9CxnRE29ftyXTyrDaIB1orOb1yxtqxuPkVP9suiMdCxa9UO+ZtW/Wt7vIU
-         y6lX7TCj8785kFlM7gbzGoEPxcAbDEAbbsbUFPxG9VKy1M6JlDXAWPXWXZEjp67jXcHw
-         jXlQDoa+GDJ/bmiuOVlfhzGRBHhJM5D+mEWUIxjboBj4+231j+/WEqNrbFzJqrxCYawy
-         6kiuaYttClemOZR7Ee0pr+7c2jx/xX0HGK1o76XZsGnuvcF4loiE25zV8Pw+tFcBppiO
-         kgcQ==
-X-Forwarded-Encrypted: i=1; AL+hErEzZPeSHLBM+9xcPcAXpIRqmvxOxxcVqT88pTofOn2P+gbnt9OUBKuOyOk2jyNVUU6xANZLj7Rx9Osf/uo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcCLWUYjc/bY/HNLAgjU/wqvF03gtG7p2Ajh3NCl8fOYJZwwkh
-	7vimdDxfFWQuxF0keqkNeATlGSSs+gYOtcdJdxFwSy0JLa4i8R7d6GNB
-X-Gm-Gg: AZFdTZeHsayC/n6ntIokpU7XFDVu5XlSMqLVjsIYIJiJdq/B1sy1jldtWIu3oVSnuBZ
-	ElsuoQgEtxt+SGVc9ZqgWqW6LPS3uXL8ZLtlE48GNU1YzuiJ6rcWX217dAiMMAJ9PlWhvVbFKaY
-	+z+/UuSDBKO3EtPDBLhGpVngmPSI6U0pmDwwYtjeMONa8eS8Yb73StIMuY//J3bRnLo9zBGNAQF
-	fQ+ADxJfWNPWsJKZj11ZvHeInxklqjbnyZPvroVmyfOMbxhV87TPpG9Xv0/Rdi7DZg3D8SwbWRB
-	OhfjZ8ndmn+mk4btEMHZJACFJ4MNnAV/hTmgZgjZxV9J7YOqeYt0WC30GxGHJsCSCTB8tdoiuCE
-	F1APPLmsxV3hVbceufSNuxddbJlTE8er6XOsvdqhOFSQc2WLM2w0DoBnC9pN1SWLieCphiU3Mxm
-	crajj5NPquAcLo1pMuC1HyMEc9UkpaQ3ys1VkI50P587UKvXhwntK4X1CHmr7gk7sm8o7MX8p/o
-	eR4pcl203s8k0rqLXQt/UQuVl9vQxxCri3EVZ9uiiy4SR3OBC3gBD/ZIq5dOA+L3NBzNUEm5pVm
-	nj4V+fu8TpzYUUlbM2ESZj6huXJkzCNxlDL2q6no4g==
-X-Received: by 2002:a17:90b:3d88:b0:3b9:48d9:45d7 with SMTP id 98e67ed59e1d1-3b94c9e47edmr3042606a91.57.1797451115679;
-        Wed, 16 Dec 2026 11:58:35 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b951712b8esm5212664a91.1.2026.12.16.11.58.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 11:58:35 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PATCH v28 1/3] perf evsel: Handle a group leader without a descriptor
-Date: Wed, 16 Dec 2026 19:58:27 +0000
-Message-ID: <20261216195829.2632064-2-takano32@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216195829.2632064-1-takano32@gmail.com>
-References: <20261216095200.2230078-1-takano32@gmail.com>
- <20261216195829.2632064-1-takano32@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tq20PO16
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rpq5KSivIsRvWVADEyoVMURFaFZwFXPnVRaZPswakmsgoy/Wd7LLpFeW8QUOu9oK/4VfUUBBIMvi6hh9OUktlxlz8cEnLciM6mjXU7SV5eZ501vqNdYXksyXCdJHW6c0qEhdXWkyOgn5w7VUu/TvNgWbRj+H9MmJ7aFGU//W2E/h6/dANFmV9PrK/uiPoC13Srdjbr7IzWVOsm2ORwTEvi+RoFQ62j76JFDqC5+SdFMIspL4/tROfNtuPtvLnHjGGtXu6TbPByN9fyOg8/TlFLATs06YypyojcoJhvqhZoBcozAG2Tr8qev7LY3X8PY3ct7tf54vNQwoDfrED2pFrw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BaKvRfK7qs4fyay4zNyFKp9lHGB32Qem21FhLnnR1XQ=;
+ b=WCFGWewHBe0vhsBgxr7kLLnPEU+gGFoarL9Ltd0G0EqsSspkcoOb55nbiy81z35ndAp3ARhA54fcIWVGkizljj+YXeEf27aLIqLTs5atjSloX7i5k2khKvSCQNCDuw+1VxH1AtWTWNr3GGFQMoCqWejyUfaLr1ybbGxhPV9LJrLlfORY79wSZm+AsdUhF0vE3L2PrPE/Qzr4YVRfQxAsI33YjWnMhRB17DnPPqQjGByKLvds7RCuQSuqJhNKAZPif4TOEKIRSTzLahkxIwOjJiAWuZLkQEGlAT2nQ812K2o3xD2f5b3WeiOfaI5kfkNXI1FWjp/gwrbZHOgkMomDAA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BaKvRfK7qs4fyay4zNyFKp9lHGB32Qem21FhLnnR1XQ=;
+ b=tq20PO16Wl27m8gtmfm5PyO44a1BjwGhKolQR/dayovygKi6VACuBumDNnT2ObNk25qTClE03QdEQvnT1CLxUp7zcc0JtkIh54jyzipI6seNlEdt0HL8Cwxpz47VLLFe6Z0YgO2jYY3XM8zxsPUU5YmdqYHFC+cBpsZ4EYQKAaHMB0cOtInpju34M2TJ7oimJ4wSqxlgsvaTgJUWLuWxQhJxlqo25FLfTToWpPWCX936wiwGJ0YVmKm9uqXj3A6OnbpTVAgMVXdmRm2Nv1VGNs47qjoyOmq2LM0127z0P3Y5s0nCbhl6WfTQ1Rsn7+mJudSMrRlQWkyILItWkOtlRA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV1PR04MB10822.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 19:58:33 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 19:58:33 +0000
+Date: Wed, 16 Dec 2026 14:58:27 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Manikandan Muralidharan <manikandan.m@microchip.com>
+Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
+	adrian.hunter@intel.com, Jm_Liao@asmedia.com.tw,
+	Patrick_Yen@asmedia.com.tw, linux-kernel@vger.kernel.org,
+	linux-i3c@lists.infradead.org, Guruvendra.Punugupati@amd.com,
+	krishnamoorthi.m@amd.com, Shyam-sundar.S-k@amd.com
+Subject: Re: [PATCH v2 2/4] i3c: mipi-i3c-hci: convert match data to a
+ structure
+Message-ID: <ayLtY4K3RsAbE89K@lizhi-Precision-Tower-5810>
+References: <20261216092455.954446-1-manikandan.m@microchip.com>
+ <20261216092455.954446-3-manikandan.m@microchip.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216092455.954446-3-manikandan.m@microchip.com>
+X-ClientProxiedBy: CPH0EPF000005E7.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::631) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,204 +98,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB10822:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: cdd27e9b-1cbd-4d68-b420-f492e1680a1b
+request-id: f749b648-f116-4dfa-a1ce-08df5baef6ae
+X-MS-Office365-Filtering-Correlation-Id: f749b648-f116-4dfa-a1ce-08df5baef6ae
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|376014|7416014|366016|18002099003|18092099006|22082099003|261021121427099003|261022075727099003|10067099003|261009223027099003|261102123227099003|261026121527099003|6133799003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	iUdYyC7Lcz9lMeEB52R/Ue7Yd21GXFr5YQYukKjSxxFaD38+w8tJYqRpNDOjYnkJxNaKgm2EqkooPkSB/TUR4+UYZRIaLsJ4pJRdKbhTJHOhF0u3K7xr0ydA+Z3v+oYtTkpShbO87tDY1ky61IiesSSksqj9eScq9dtAE2PpnS3IyblkhBmLMufCnrkA63oZuIY/s0jXttjlhrMIZPUNjxOnXiIocRTylRszBWwUCza+9Xa1JkwGgGvFy7aMHuRmh2GjDpzBRfVDkRRy4aEdOOiRS83p00liZfunFjE1Z2JNq/wrSfVCxRiPXtToL0J1KqYWsYCCiuY09dZTv9jHMIm1yXKEN9W2+A3oFFWszfc4vd1aPRE+d9vHwzuNVh932wkgOvvFL5W0OtrGRfHxa2jH+ojsOCFl9LuwM1ibV97phhxVExSWIkK3lI5rlgblSAkMUL0y7FP7D4DKrt5Gb6/xQaIQuaKHyPvs5lnEqJpq4q1nB1MZ7k6lSCUfhFimDYX+6mgaaFO3t3A2ldH6FhOGzTRmZASg/NA0MoNgcOEcMMc8S7JdkNXvMu3ugpd+sXAIE0Whf4auRulJWPDnExRHzlN81LwieJaonso4OeTiRHIjXG4XHVh1rnBqfBK284aaWwk/eX0P9I/0LW6BjeGbuzRUs3sIm2TySd1dkNA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(376014)(7416014)(366016)(18002099003)(18092099006)(22082099003)(261021121427099003)(261022075727099003)(10067099003)(261009223027099003)(261102123227099003)(261026121527099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?FySwb4hMZIg4/MjVWTd1pqc3ziPIkp7et3cwlrzp26VrpbJChARyBEG+Yhqf?=
+ =?us-ascii?Q?ggBzEweq7/8D9DLekHHvmtpMOG5QJuoaQWU7Ws2uM1/xOVCcw0O/BipCo3Q7?=
+ =?us-ascii?Q?mlTu8J73aae0Vx2Tx3Q1iMuZs5c656C79fWwJ/BG8iIB+AYpR0EDcm+wWL1b?=
+ =?us-ascii?Q?8LDQdXEMefK96W4Q41czrRIW0OyfBiLd6roKqOnDEXNLoGYoHehlut9ietN7?=
+ =?us-ascii?Q?gXnHbNrZ84IHWkAis7GoXEyEGQbn8nutehf33ZO1sDrmnmrFFO2goAoXqzf7?=
+ =?us-ascii?Q?eU4BoXIGytkSRs6YhuoZCg3hTWYdvJbEo/sCQQF2trxlp2a73Y3zuOOMiqGi?=
+ =?us-ascii?Q?d/52R8s+TZRJt1Vz15DcBriZ3FuAW+m+SkJi0B64VHMYv5bUeFwXiL6OzUf7?=
+ =?us-ascii?Q?Y8chi2kMeGNbXAPkjL+7NmOeRVNZz2hxtoy86f05cZcTiBpINfTKzzj6ON05?=
+ =?us-ascii?Q?/toJAgseZa0V+RWpza2ybzcDkumNl8eefXYG3k75oKKESnBmQfPhuY0BHo40?=
+ =?us-ascii?Q?Zbzxr7ShbSo/tvCYmyVH1S9EU7jBcBYNXk3HZKwuLTsb6lM9VSxd4YDFUgA0?=
+ =?us-ascii?Q?X1mUQFUujECS7xWFYQr1WnwzZtQlh9NqJsKIymrV1+iZXcjHmpDqbIH72kH/?=
+ =?us-ascii?Q?FIiuB2D8ctJk+dlD+nZkLSe6zsvV9W6MpEsZpgX4RlVp7M7OiiyygoGfTGD4?=
+ =?us-ascii?Q?YSJ3VlnfUcRGO4PUy9VH+nsNhQiTxv3qkkjHciYB7kw5iKsuJL00EPVyVe9U?=
+ =?us-ascii?Q?mx7nV5Kyfn24nRnBG7Mdcdwx2haLysxaj/2bwgF5nSa87T4e+yQr6GRf41Gy?=
+ =?us-ascii?Q?Rfl+nUe1GGud3IWrhE3ZsVNPz7gOSVFGuNJEZxbsVUggxPsxuqX7ToDvzDKj?=
+ =?us-ascii?Q?RvGrRfWymUFk1bxvITYTpxLwlY+AdhFP8r5G/ExBo2YJp52VArTGsdML10nE?=
+ =?us-ascii?Q?6ByN1AZZ+oKzrVjP4Kr7PevEc2OXXDxZZIEgZRDBJtWV4oGg/rXSsElYTWBS?=
+ =?us-ascii?Q?bJ51BWqeC0fuNZDnRa6jXl0v49laxnEzCBEPQYBuwV6ptXdA1b0c+TqN8ptd?=
+ =?us-ascii?Q?aVf/8AcGeGr4QOD0ygOE7lpsIUuz4B/EU/trg8yt/ScCxyq4Uw7e9WRaGxq0?=
+ =?us-ascii?Q?7UU52ZMDqzJZ9jPNFuGAxtdgkbeH7a0xuVWKZOyD8dQt2InWFOGTHkwAGtIp?=
+ =?us-ascii?Q?bIwx4uKryFPiQDub7OxdiCfeiFx10OcGEQQGaYbL2WadFb3WhfWxjwx6JwMx?=
+ =?us-ascii?Q?+9swUZgRhKuF7dxdAEywMd24fRChv9oCP302uQQA1T1mgpEVKvQZdFoV8OqT?=
+ =?us-ascii?Q?JoN2ufuXWJ2csS0EE+6HEJXmfU00mErZO5fEhfpR2FT3QbxC8w+uqC5YnZwi?=
+ =?us-ascii?Q?x/kWGH24FJ+3NGAtQ0H3wbzQHmSpYS0SGNh9w87LeYrsZZ0riHjBtPas8VAs?=
+ =?us-ascii?Q?mkkDDoOu70k3KsFtdOI9L0bKY0A3mpaj2QGNv488ajQc2Q7pZ7eRZe0ZV29l?=
+ =?us-ascii?Q?VS5yGcBm5hLd1Ed1fbo5V2Dn/Rd1hF3SfUvQNcvwrWjxUSyLqTC/A4x1H7Fg?=
+ =?us-ascii?Q?Z0ZxFgnNO5xBdWZXbGubXr2XkUKGmEAK+hJh6uufNa3Ud+C9AekdTy2WSr3g?=
+ =?us-ascii?Q?mmwfE6mJmigQtRBo/JwpfmxwdHBQkDwVLAaMdd+vOx61jzCWQUH2qQp0Nt1i?=
+ =?us-ascii?Q?F56aXN0KtzlsxXo6BNdN9AK6BgHvJSG83O7nnaoEMHqMxyk5asYqAnMDCsYy?=
+ =?us-ascii?Q?ljRPnllFLq9ds24r7FKFaAH3gulDoNBnAAOXW/rUMlz3U02Ko+1v?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f749b648-f116-4dfa-a1ce-08df5baef6ae
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:58:33.3146
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dQTvZ5lJbFoSp9oj/nAww4V9p4Tb1rbQNmAirdcKSy3nAtZDums5YnVstbLjsXf51kQzz1hv0RaBmbCOXZ8NkFLd0KocHvKr3yz6GxHfLLdx1NiX43Wp3ZQ1A5fxyQnw
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10822
 
-get_group_fd() required the leader to be already open and asserted
-BUG_ON(!leader->core.fd).  A tool event keeps at most a procfs
-descriptor, hwmon keeps a sysfs one and drm keeps none, and a
-retire-latency event keeps none either: none of them is opened with
-perf_event_open(), so such a leader has no group fd to hand to the
-members.
+On Wed, Dec 16, 2026 at 02:54:53PM +0530, Manikandan Muralidharan wrote:
+> Introduce struct i3c_hci_drvdata to carry the per platform quirks and
+> the QUEUE_THLD_CTRL response buffer threshold in the match data, instead
+> of a bare quirk mask. Use it for the OF, ACPI and platform device ID
+> tables, and fall back to a default with the threshold set to 1 for
+> entries without match data.
+>
+> hci->quirks is still kept as a separate field since HCI_QUIRK_RAW_CCC is
+> set at runtime from the extended capabilities.
+>
+> No functional change.
+>
+> Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
+> ---
+...
+> diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
+> index 6a5b1f9875e1..177918631fbf 100644
+> --- a/drivers/i3c/master/mipi-i3c-hci/hci.h
+> +++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
+> @@ -77,6 +77,7 @@ struct i3c_hci {
+>  	u8 version_minor;
+>  	u8 revision;
+>  	u8 dyn_addr;
+> +	u8 resp_buf_thld;
 
-Return -2 for a leader perf does not open, and for a leader whose
-descriptor array is NULL, as the open loop expects.  Report EINVAL for
-a leader that was supported and so has no group fd to give, and the
-error the leader failed with otherwise.  To carry that error across
-calls that clobber errno (evsel__open_strerror() reads sysfs, and a
--EINVAL from evsel__tool_pmu_open() does not set errno at all), record
-it in evsel->open_err from the error evsel__open_cpu() returned and
-hand it back on the -2 paths.  A -1 returned by evsel__tpebs_open() is
-not an errno; record EIO for it.  Return the same error from the group_fd
-== -2 path of evsel__open_cpu() as -errno instead of a hardcoded
--EINVAL.  Preserve errno across the debug message that reports -2, as
-pr_debug() may clobber it.
+save i3c_hci_drvdata pointer, in case need more drvdata information.
 
-evsel__enable*() and evsel__disable*() walk the members of a mixed PMU
-group in userspace.  A member that was never opened, or whose open
-failed and freed its descriptor array, has nothing to enable or disable.
-Treat a non-tool event without a descriptor array as a successful
-no-op in these four functions, so the check covers a leader and its
-members alike instead of repeating it in each member loop, and the
-member walk still runs when the leader itself has no descriptor.
+Frank
 
-Fixes: 0b18bced5444 ("perf tool_pmu: Make tool PMU events respect enable/disable")
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
----
-v28: Address the Sashiko review of v27 and a four-way review of the first v28.
-
-     Record the open error of a group leader in its evsel and hand it back
-     on the group_fd == -2 path instead of relying on ambient errno, and
-     guard the cpu probe in the shell test from set -e.
-
- tools/perf/util/evsel.c | 73 +++++++++++++++++++++++++++++++++++++----
- tools/perf/util/evsel.h |  1 +
- 2 files changed, 67 insertions(+), 7 deletions(-)
-
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index d060fca8090f..ded2254bb041 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -1906,6 +1906,8 @@ int evsel__enable_cpu(struct evsel *evsel, int cpu_map_idx)
- 
- 	if (evsel__is_tool(evsel))
- 		err = evsel__tool_pmu_enable_cpu(evsel, cpu_map_idx);
-+	else if (!evsel->core.fd)
-+		err = 0;
- 	else
- 		err = perf_evsel__enable_cpu(&evsel->core, cpu_map_idx);
- 
-@@ -1938,6 +1940,8 @@ int evsel__enable(struct evsel *evsel)
- 
- 	if (evsel__is_tool(evsel))
- 		err = evsel__tool_pmu_enable(evsel);
-+	else if (!evsel->core.fd)
-+		err = 0;
- 	else
- 		err = perf_evsel__enable(&evsel->core);
- 
-@@ -1976,6 +1980,8 @@ int evsel__disable_cpu(struct evsel *evsel, int cpu_map_idx)
- 
- 	if (evsel__is_tool(evsel))
- 		err = evsel__tool_pmu_disable_cpu(evsel, cpu_map_idx);
-+	else if (!evsel->core.fd)
-+		err = 0;
- 	else
- 		err = perf_evsel__disable_cpu(&evsel->core, cpu_map_idx);
- 
-@@ -2007,6 +2013,8 @@ int evsel__disable(struct evsel *evsel)
- 
- 	if (evsel__is_tool(evsel))
- 		err = evsel__tool_pmu_disable(evsel);
-+	else if (!evsel->core.fd)
-+		err = 0;
- 	else
- 		err = perf_evsel__disable(&evsel->core);
- 
-@@ -2365,16 +2373,47 @@ static int evsel__hybrid_group_cpu_map_idx(struct evsel *evsel, int cpu_map_idx)
- static int get_group_fd(struct evsel *evsel, int cpu_map_idx, int thread)
- {
- 	struct evsel *leader = evsel__leader(evsel);
-+	int leader_err = leader->open_err ? leader->open_err : EINVAL;
- 	int fd;
- 
- 	if (!evsel->supported || evsel__is_group_leader(evsel))
- 		return -1;
- 
- 	/*
--	 * Leader must be already processed/open,
--	 * if not it's a bug.
-+	 * Leader must already be processed/open, unless it is one of the
-+	 * events perf reads itself: a tool event keeps a procfs descriptor
-+	 * or none, and a retire-latency event keeps none.  Both are refused
-+	 * below rather than treated as a bug.
-+	 *
-+	 * errno is not a reliable carrier here: evsel__open_strerror() can
-+	 * read sysfs files before a member is opened, and a failure like
-+	 * evsel__tool_pmu_open() returning -EINVAL does not set it.  Use
-+	 * the error the leader's open recorded instead, and EINVAL for a
-+	 * leader that was supported and so has no group fd to give.
- 	 */
--	BUG_ON(!leader->core.fd);
-+	if (evsel__is_non_perf_event_open_pmu(leader)) {
-+		/*
-+		 * A tool event has no perf_event_open() descriptor, or has
-+		 * only a procfs one (user_time, system_time); hwmon keeps a
-+		 * sysfs one and drm keeps none.  None of them can be a group
-+		 * fd for the members.  builtin-stat.c decides on the weak
-+		 * group split from errno.
-+		 */
-+		errno = leader->supported ? EINVAL : leader_err;
-+		return -2;
-+	}
-+	/*
-+	 * A leader that was never opened, or whose open freed its
-+	 * descriptor, has no group fd to hand out.  A retire-latency
-+	 * leader is read by the TPEBS reader rather than opened, and a
-+	 * weak group keeps it, so report it the way the open loop
-+	 * expects instead of reading the NULL array.  A leader that
-+	 * failed to open reports the error it failed with.
-+	 */
-+	if (!leader->core.fd) {
-+		errno = leader->supported ? EINVAL : leader_err;
-+		return -2;
-+	}
- 
- 	cpu_map_idx = evsel__hybrid_group_cpu_map_idx(evsel, cpu_map_idx);
- 	if (cpu_map_idx == -1)
-@@ -2385,9 +2424,17 @@ static int get_group_fd(struct evsel *evsel, int cpu_map_idx, int thread)
- 
- 	/*
- 	 * When the leader has been skipped, return -2 to distinguish from no
--	 * group leader case.
-+	 * group leader case.  Report the error the leader failed with: a
-+	 * strong group that failed with EACCES has to keep reporting the
-+	 * perf_event_paranoid diagnostic, and a weak group whose leader was
-+	 * skipped is not split by an open that never ran.
- 	 */
--	return fd == -1 ? -2 : fd;
-+	if (fd == -1) {
-+		errno = leader->supported ? EINVAL : leader_err;
-+		return -2;
-+	}
-+
-+	return fd;
- }
- 
- static void evsel__remove_fd(struct evsel *pos, int nr_cpus, int nr_threads, int thread_idx)
-@@ -3093,8 +3140,12 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
- 			group_fd = get_group_fd(evsel, idx, thread);
- 
- 			if (group_fd == -2) {
-+				int saved_errno = errno;
-+
- 				pr_debug("broken group leader for %s\n", evsel->name);
--				err = -EINVAL;
-+				/* pr_debug() may clobber errno the caller needs */
-+				errno = saved_errno;
-+				err = -errno;
- 				goto out_close;
- 			}
- 
-@@ -3183,8 +3234,16 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
- 	evsel__close_fds(evsel, start_cpu_map_idx, idx, thread, nthreads);
- 	errno = old_errno;
- out:
--	if (err)
-+	if (err) {
- 		evsel->supported = false;
-+		/*
-+		 * evsel__tpebs_open() returns -1 on its internal errors;
-+		 * that is not an errno, so do not turn it into EPERM.
-+		 */
-+		evsel->open_err = err == -1 ? EIO : -err;
-+	} else {
-+		evsel->open_err = 0;
-+	}
- 	return err;
- }
- 
-diff --git a/tools/perf/util/evsel.h b/tools/perf/util/evsel.h
-index 53f3641b66e1..92ef674d861f 100644
---- a/tools/perf/util/evsel.h
-+++ b/tools/perf/util/evsel.h
-@@ -137,6 +137,7 @@ struct evsel {
- 	u8			probe_type:3;
- 	struct hashmap		*per_pkg_mask;
- 	int			err;
-+	int			open_err;
- 	int			script_output_type;
- 	struct {
- 		evsel__sb_cb_t	*cb;
--- 
-2.53.0
-
+>  	u32 vendor_mipi_id;
+>  	u32 vendor_version_id;
+>  	u32 vendor_product_id;
+> @@ -168,6 +169,12 @@ struct i3c_hci_dev_data {
+>  	void *ibi_data;
+>  };
+>
+> +/* Per compatible match data */
+> +struct i3c_hci_drvdata {
+> +	u32 quirks;		/* initial value of i3c_hci.quirks */
+> +	u8 resp_buf_thld;	/* QUEUE_THLD_CTRL.RESP_BUF_THLD set by the PIO init */
+> +};
+> +
+>  /* list of quirks */
+>  #define HCI_QUIRK_RAW_CCC	BIT(1)	/* CCC framing must be explicit */
+>  #define HCI_QUIRK_PIO_MODE	BIT(2)  /* Set PIO mode for AMD platforms */
+> diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
+> index 439578a6eb54..c0452883acc1 100644
+> --- a/drivers/i3c/master/mipi-i3c-hci/pio.c
+> +++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
+> @@ -194,7 +194,7 @@ static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
+>  	pio->max_ibi_thresh = clamp_val(ibi_val/2, 1, 63);
+>  	val = FIELD_PREP(QUEUE_IBI_STATUS_THLD, 1) |
+>  	      FIELD_PREP(QUEUE_IBI_DATA_THLD, pio->max_ibi_thresh) |
+> -	      FIELD_PREP(QUEUE_RESP_BUF_THLD, 1) |
+> +	      FIELD_PREP(QUEUE_RESP_BUF_THLD, hci->resp_buf_thld) |
+>  	      FIELD_PREP(QUEUE_CMD_EMPTY_BUF_THLD, 1);
+>  	pio_reg_write(QUEUE_THLD_CTRL, val);
+>  	pio->reg_queue_thresh = val;
+> --
+> 2.43.0
+>
