@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418880;
-	b=uTcmZMWaCA8CPyKUnVKUahYs+BcBvcZLgt9YLiTZCC4IZZXuqGJ76i4CuZy9HYdPPr8b
-	 VzP4HmD0sBLl83COT4S2ovp1kE/QDRUL/+O+Uj3Uu0ck3gFOVZLZm7uDH3/SMRv8ppJhk
-	 imhKE1Krn0l2HIkEFZ59cfilGVlxPimFqWzZkR7DEy7dIQzG/tehAS+n5BsKg2ew0Uj3w
-	 f7tXOZGQ1dljK5jZGJ01ChSi5Zd38fSUsHzqBmp2Tki94ovR7IPfaLbzYLk1m+eSu0YGA
-	 SgjncLi223BAARyreBVzxG3wC+8+84/0UQAit3f1SKwjRCgB6INOqJ87hUTcY7314dw==
+	t=1797418893;
+	b=MrON76yS89+5Rf6fInwUBgD/lUqlQ3n3wET2h4AJX4U3bPS56GzOKrBtg3Itz+jwdaUE
+	 kwGoVno/Pu3zXWP3KhRf413QYcrb0jzp3416/exvIMM8mcYvR0HKKmThYRd7zWB1CJNzA
+	 4OO7cecPX+r/VuwZnA6L4jEmEho+MMgXu0w7KMOeCKcUEJ7uhB1WwnpXcCfKLvTCChKkM
+	 NIWatP9V1RiKr1mcN9qeBipyv203B1lSjazTG3ZnatiGQfmpCqro8ydIgla9BhXesai08
+	 1qsBdCafkFL43xkht4yOicPjwKr3JD/l3Z82xB0yEyiLa5LsncIFbpMlU6KkF7eLocQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418880;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AEd2q14xofmx/Xju44s0b1iluC38JdMs4fO4s4f39kU=;
-	b=J2BVpehnhRWgpOK0SlRnP8slKGsji8zTh/ucCbxSknG9E+kEsyHDP4Xadh6PIiQZjUAW
-	 94Mr6UD/aHdZU6gfXKJT4LGslWZdYmYxBe96TG1AJl9Jw9CMZI2APzfuwSwapnVmY8mHx
-	 qbJeynjw8fBrdVfCg+WQ/y+osnzfSMLzPakyWU6izVV2jP2tgOhGvKUEL7RgpgzM+Q7En
-	 Uub7OLFlGdyUUHkD4NUiBSdZC2vEBXvgOua94aBMbzSv1D0+ovkywpOaFd1Sz6uyCs5S+
-	 UdSDQ+seytbtjyuU81KkEW7X0l6PwwVgtxvdj/ubvMthD7qpnqNiDRhl0spp0Yt2wZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418893;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=VBXsOL5fjfOwN2UvsB/ylNDdwCfSkJDbs9ldFFlnOck=;
+	b=SRW5SA9gtcq9Mq9fAVHnEQ6PHjoocisrKYFywXYBePltz6XYNWCm/2HjPMWjZruyBsL+
+	 dunr7/+AzEq6g2dXfCTC9963AJG0ZAXki16Y8j4lFpjzx/YPeiAVItkCeCYGwlO8E4oMB
+	 vJy0qQFjsZ9qyCCT37gLSWo5f4fVC0qMTjCw1kc5fhpt+Tiyq85WVgCdCiddPVXAlHfpx
+	 jAZk8UGapOGuaCDkjJ490enyhBzqBaNAa6EI6PebxdrQZTxyeKSvZd6cC1B+5BpEmJzsd
+	 UpqDJeHJojeBaGTvZHlMZIaZz7mBvPgYDN3vAtum9ivhupodar6hP1GTjNvzbtmsd2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Aqq10t6c;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BDDF6606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:01:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDDF6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nGziBeam;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8519606A31F;
+	Wed, 16 Dec 2026 11:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8519606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Aqq10t6c
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 77C88143D;
-	Wed, 16 Dec 2026 03:01:09 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.93.60])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 776693F628;
-	Wed, 16 Dec 2026 03:01:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797418872; bh=rIs5wdltf8VW0gNBQH4ZFlPUwzQ356izbdiDiFu60mI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Aqq10t6c3nb0hgakpCBt6AGwBeFtfQKHYNN/8GaD5fwRcR3d2wEHolhI3aXkzv3Rj
-	 4QxwSNcBpNic2uFm/2dKR73/Jgddi7lHK9EBsr4Iu786pzvbwO+QiO255ru9XIFqp7
-	 ozckhPVJ2f4yFEgbqoyhkjB1aN8KF76RQ/EMkP8k=
-Message-ID: <b2ad23ed-ab06-4bfb-a916-1454e927fdd4@arm.com>
-Date: Wed, 16 Dec 2026 11:01:08 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nGziBeam
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5FE1C4E419E0;
+	Wed, 16 Dec 2026 11:01:31 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3458660887;
+	Wed, 16 Dec 2026 11:01:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 60DEE103C1DB4;
+	Wed, 16 Dec 2026 12:01:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797418890; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=VBXsOL5fjfOwN2UvsB/ylNDdwCfSkJDbs9ldFFlnOck=;
+	b=nGziBeamy0cn5hoK2Ad2vKFTxXrco42Kz0s1y+Ezf5eKzl+t80ddmTAMCoP6Hl1NFxXK3g
+	P9t3eNM9ZB1AXAw2Gehz11v94T+ezBJX+Zk0ontPKgjblzRW+nMV5iiyUOZCww7dx/BBob
+	PSkk11c4xNaFtDm5sdDUhKA19zk3KU7pNEQdn2JkbBpr7D1dOpwMgzsJKXFfJ9sWWlbAi9
+	XXrHUJ6ZR9fyak+VtCWTwAXp8rDYPnRzLJmZiUFYjj3HpeUDBuG7v3MXiUoIRAyFJO9Qf+
+	ztp5TRZv9DpnjER5IuHGULklCa971cystVhtCoZ/K/xixp37191L5uJEfVmy1A==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Jacky Huang <ychuang570808@gmail.com>,  Shan-Chun Hung
+ <schung@nuvoton.com>,  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+  Steam Lin <stlin2@winbond.com>,  linux-spi@vger.kernel.org,
+  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] spi: ma35d1-qspi: reschedule during long PIO transfers
+In-Reply-To: <8e654b1f-061d-413a-8c75-267687cbda63@sirena.org.uk> (Mark
+	Brown's message of "Fri, 11 Dec 2026 12:36:18 +0000")
+References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
+	<20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
+	<179692142444.176092.15328537165369399840.b4-review@b4>
+	<e04176cd-7539-4cf6-b4a3-081c37304c80@nuvoton.com>
+	<8e654b1f-061d-413a-8c75-267687cbda63@sirena.org.uk>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 12:01:26 +0100
+Message-ID: <874icdebg9.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,193 +77,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH 1/2] arm_mpam: register native MB_L3_MAX control for the
- MB resource
-To: "ping.li" <leeonion.muyu@gmail.com>, james.morse@arm.com
-Cc: reinette.chatre@intel.com, fenghuay@nvidia.com,
- linux-kernel@vger.kernel.org
-References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
- <20261216035201.2924164-1-leeonion.muyu@gmail.com>
- <20261216035201.2924164-2-leeonion.muyu@gmail.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261216035201.2924164-2-leeonion.muyu@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Ping,
+Hi Mark,
 
-Thanks for the patches. It's good to demonstrate that the emulated controls work on MPAM.
+On 11/12/2026 at 12:36:18 GMT, Mark Brown <broonie@kernel.org> wrote:
 
-On 16/12/2026 03:52, ping.li wrote:
-> From: Ping Li <leeonion.muyu@gmail.com>
-> 
-> The generic control framework only offers 'native' control mode when a
-> legacy control has backing controls in its emulated_by list. The MPAM
-> driver registers only the default percent control, so this list stays
-> empty and MPAM systems boot with control_mode [legacy] and no native
-> option.
-> 
-> Register the missing backing control of the legacy percent 'MB'
-> control: MBW_MAX itself. MPAMCFG_MBW_MAX is a fraction of the
-> theoretical peak bandwidth (fract16), so the control is declared
-> proportional with resolution 65536 - a native schemata value is the
-> raw MBW_MAX threshold the hardware takes, with no percent conversion
-> and no platform calibration needed to use it.
-> 
-> - mpam_resctrl_control_init(): register the MAX control in the legacy
->   MB control's emulated_by, so it is only exposed in native mode.
-> - resctrl_arch_update_one()/resctrl_arch_get_config(): dispatch by
->   control name; the native control stores and returns the raw value.
-> - add/remove_cpu_ctrl_domain(): create and offline domains for backing
->   controls. They are not in r->controls, so for_each_resource_ctrl()
->   skips them; the domains share the component with the backed control.
-> 
-> PoC-quality: values of the legacy and native control share one
-> mpam_config (one hardware register, two views).
-> 
-> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
-> ---
->  drivers/resctrl/mpam_resctrl.c | 71 +++++++++++++++++++++++++++++++++-
->  1 file changed, 69 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-> index 6da8eed215c7..7717e597b975 100644
-> --- a/drivers/resctrl/mpam_resctrl.c
-> +++ b/drivers/resctrl/mpam_resctrl.c
-> @@ -1290,6 +1290,37 @@ static int mpam_resctrl_control_init(struct mpam_resctrl_res *res)
->  		r->name = "MB";
->  		r->alloc_scope = RESCTRL_L3_CACHE;
->  		r->alloc_capable = true;
-> +
-> +		/*
-> +		 * Backing control of the percent 'MB' control: only
-> +		 * exposed in 'native' mode, hence emulated_by not r->controls.
-> +		 */
-> +		if (mpam_has_feature(mpam_feat_mbw_max, cprops)) {
-> +			struct mpam_resctrl_ctrl *nmax;
-> +
-> +			nmax = kzalloc_obj(*nmax);
-> +			if (!nmax)
-> +				return -ENOMEM;
-> +
-> +			nmax->r_ctrl.type = RESCTRL_CTRL_SCALAR;
-> +			nmax->r_ctrl.name = RESCTRL_CTRL_NAME_MAX;
-> +			nmax->r_ctrl.scope = RESCTRL_L3_CACHE;
-> +			INIT_LIST_HEAD_RCU(&nmax->r_ctrl.domains);
-> +			INIT_LIST_HEAD(&nmax->r_ctrl.emulated_by);
-> +
-> +			__set_bit(RESCTRL_SCALAR_FLAG_LINEAR,
-> +				  nmax->r_ctrl.scalar.flags);
-> +			nmax->r_ctrl.scalar.min = 0;
-> +			nmax->r_ctrl.scalar.max = MPAMCFG_MBW_MAX_MAX;
-> +			nmax->r_ctrl.scalar.gran = 1;
-> +			nmax->r_ctrl.scalar.resolution = MPAMCFG_MBW_MAX_MAX + 1;
+> On Fri, Dec 11, 2026 at 01:19:51PM +0800, Jacky Huang wrote:
+>
+>> > > +             if (i && !(i % NUVOTON_QSPI_MAX_TRANSFER_SIZE))
+>> > > +                     cond_resched();
+>
+>> > This won't trigger for NUVOTON_QSPI_MAX_TRANSFER_SIZE or smaller
+>> > transfers but the driver asks the core to split the message into chunks
+>> > of that size so it should never trigger.
+>
+>> Thanks for taking a look. I agree that the condition won't be reached on=
+ the
+>> regular SPI message path, where the core splits transfers into chunks of
+>> at most 4 KiB.
+>
+>> For supported SPI-mem operations with native CS, spi_mem_exec_op()
+>> calls the controller's ->exec_op() directly, bypassing that splitting.
+>> With patch 1/3 applied, the driver passes the entire data phase to
+>> nuvoton_qspi_txrx(),
+>> so a data phase larger than 4 KiB can reach i =3D=3D 4096 and call
+>> cond_resched().
+>
+>> Since that's the path this patch is meant to cover, I think the code can
+>> stay as is.
+>
+> You just need to pick a slightly different number (say subtract 1) here.
 
-The resolution should be dependent on what the hardware on the particular platform supports rather than the finest
-granularity that the architecture permits.
+Are you sure about that? I tend to agree with Jacky. Regular SPI
+transfers are not concerned by this, it is mostly to allow scheduling on
+big spi-mem transfers (several pages, up to a block). In this path,
+spi_split_transfers_maxsize() is not called. The only size limitation
+that was enforced (through spi_mem_adjust_op_size()) has been dropped in
+patch 1/3.
 
-The native MB_<>_MAX control can be handled much the same as the cache maximum control which I have a prototype of here
-[1]. (Based on Reinette's previous rfc) I'll have a look at rebasing but please let me know if you have any comments or
-concerns with this approach.
+On a 2x 4kiB pages transfer, I would expect this condition to trigger
+exactly once (essentially in the middle). With the condition changed to
+4095 it would trigger twice (and also once near the end of each single
+page transfer, which is clearly not what I expect).
 
-[1] https://gitlab.arm.com/linux-arm/linux-bh/-/commit/01eeb5f752e8026dcd8e6b8ecd7c9b7fcaed0de0
+Maybe I am overlooking something but I do not think the spi-mem path is
+splitting transfers and the condition should likely stay as-is.
 
 Thanks,
-
-Ben
-
-> +			nmax->r_ctrl.scalar.scale = 1;
-> +			nmax->r_ctrl.scalar.unit = RESCTRL_CTRL_UNIT_ALL;
-> +			nmax->r_ctrl.scalar.reset_val = MPAMCFG_MBW_MAX_MAX;
-> +
-> +			list_add_tail(&nmax->r_ctrl.entry,
-> +				      &mpam_ctrl->r_ctrl.emulated_by);
-> +		}
->  		break;
->  	default:
->  		return -EINVAL;
-> @@ -1474,6 +1505,8 @@ u32 resctrl_arch_get_config(struct rdt_resource *r, struct resctrl_ctrl *ctrl,
->  	case mpam_feat_cpor_part:
->  		return cfg->cpbm;
->  	case mpam_feat_mbw_max:
-> +		if (ctrl->name == RESCTRL_CTRL_NAME_MAX)
-> +			return cfg->mbw_max;
->  		return mbw_max_to_percent(cfg->mbw_max, cprops);
->  	default:
->  		return resctrl_get_default_ctrlval(ctrl);
-> @@ -1528,7 +1561,10 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct resctrl_ctrl *ctrl,
->  		break;
->  	case RDT_RESOURCE_MBA:
->  		if (mpam_has_feature(mpam_feat_mbw_max, cprops)) {
-> -			cfg.mbw_max = percent_to_mbw_max(cfg_val, cprops);
-> +			if (ctrl->name == RESCTRL_CTRL_NAME_MAX)
-> +				cfg.mbw_max = cfg_val;
-> +			else
-> +				cfg.mbw_max = percent_to_mbw_max(cfg_val, cprops);
->  			mpam_set_feature(mpam_feat_mbw_max, &cfg);
->  			break;
->  		}
-> @@ -1823,6 +1859,8 @@ static void mpam_resctrl_add_cpu_ctrl_domain(unsigned int cpu,
->  		return;
->  
->  	for_each_resource_ctrl(ctrl, r) {
-> +		struct resctrl_ctrl *em_ctrl;
-> +
->  		dom = mpam_resctrl_get_ctrl_domain_from_cpu(cpu, ctrl);
->  		if (dom) {
->  			mpam_resctrl_online_domain_hdr(cpu, &dom->resctrl_ctrl_dom.hdr);
-> @@ -1834,6 +1872,22 @@ static void mpam_resctrl_add_cpu_ctrl_domain(unsigned int cpu,
->  			if (mpam_resctrl_setup_ctrl_domain(cpu, r, ctrl, comp, dom))
->  				kfree(dom);
->  		}
-> +
-> +		/* backing controls share the component they back */
-> +		list_for_each_entry(em_ctrl, &ctrl->emulated_by, entry) {
-> +			dom = mpam_resctrl_get_ctrl_domain_from_cpu(cpu, em_ctrl);
-> +			if (dom) {
-> +				mpam_resctrl_online_domain_hdr(cpu, &dom->resctrl_ctrl_dom.hdr);
-> +				continue;
-> +			}
-> +
-> +			dom = kzalloc_node(sizeof(*dom), GFP_KERNEL, cpu_to_node(cpu));
-> +			if (!dom)
-> +				continue;
-> +
-> +			if (mpam_resctrl_setup_ctrl_domain(cpu, r, em_ctrl, comp, dom))
-> +				kfree(dom);
-> +		}
->  	}
->  }
->  
-> @@ -1869,7 +1923,8 @@ static void mpam_resctrl_remove_cpu_ctrl_domain(unsigned int cpu,
->  	lockdep_assert_held(&domain_list_lock);
->  
->  	for_each_resource_ctrl(ctrl, r) {
-> -		/* The domain may be missing if its setup failed. */
-> +		struct resctrl_ctrl *em_ctrl;
-> +
->  		dom = mpam_resctrl_get_ctrl_domain_from_cpu(cpu, ctrl);
->  		if (dom) {
->  			if (mpam_resctrl_offline_domain_hdr(cpu, &dom->resctrl_ctrl_dom.hdr)) {
-> @@ -1877,6 +1932,18 @@ static void mpam_resctrl_remove_cpu_ctrl_domain(unsigned int cpu,
->  				kfree(dom);
->  			}
->  		}
-> +
-> +		/* backing controls have their own domains, see add_cpu_ctrl_domain() */
-> +		list_for_each_entry(em_ctrl, &ctrl->emulated_by, entry) {
-> +			dom = mpam_resctrl_get_ctrl_domain_from_cpu(cpu, em_ctrl);
-> +			if (!dom)
-> +				continue;
-> +
-> +			if (mpam_resctrl_offline_domain_hdr(cpu, &dom->resctrl_ctrl_dom.hdr)) {
-> +				resctrl_offline_ctrl_domain(r, em_ctrl, &dom->resctrl_ctrl_dom);
-> +				kfree(dom);
-> +			}
-> +		}
->  	}
->  }
->  
-
+Miqu=C3=A8l
