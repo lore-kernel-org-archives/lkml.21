@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433324;
-	b=C6HYyiaXyXdfKCDMDT2KspeGJe6Sw3TUjwpF35ODFKNUgKgZ0SbKckCRTqlbigMY/7DX
-	 acDh2no2pp5u97hqzB8oCNipNRF65tIGBhgB9EWuXKVKEKlbhIgg3MoQyffU+z9xOiUGP
-	 8m0bxoLfxMgOJqy6sB5Js8euVYVnN38DDu9rc0K+itVe7nMoCygGBcxM8Fn+keaiD7aFu
-	 GOTeTTWCfrVXafJqVVmDf9/0Pl1bwiLanW5GxlDm2cHCPHlhYkgCCHVpMJk+9bv14jFue
-	 ZOFhg2YFa+K1nO6ji+HIuKzFOPY5UVK15kbZoHbi2bZRnbpit75h17mOAbahLxSvxSw==
+	t=1797433422;
+	b=cVfrj6gwcTBGCyReEdDlKmfJeP1TF3PvNWpFjY3ZRPB6haR5cJQ5TjBgGa5byI86OG5M
+	 ixsj8MjVnLjXL5WpfIqnOOjyCI3RPzQcFEG2pu9n6JXBcS4FoeJlfjCdJaVlbhvGOLLzZ
+	 Gs/IidCP4Chpmh5AQAk05LqKaacVLSFCgEKwom1NFFfwh8sC1NDNlI+ysR2MQneqS9M2k
+	 sNs3/DozWU3qRSZS+6vQWe6RNVUr5mA1OB1FgibBcd/+/FSZOa1+HqogbJfEPRmjmJy3h
+	 fyWHIkryEPx6H9RHELs8ZcSGp9ITDrpJJyHUbV8RPa3Ginn2brWmx3jWaO6VDPgUBSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433324;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EdSPRty9H3RsJfNd5F/GmOHi6tX2KIJbAQEjzlHuxIs=;
-	b=WLJfbgpy47DNY5b10czn7PQECXecsz5E9TZ78NK4Yqqb3hrMrgk5m5ZNmOC9/LoVYcHg
-	 gfDNlrMop2Oz0w0jbPjKjPqpzuKI8nJbKlpT9W4b+m07M8GJbsA6+krALo3pbCYa1MsZF
-	 4O3RANtvFusUNVTOtXw5MvDB/4cS7tsTsQ3+UDqCj/o692MElqsKmib027uxzpm1OMd9v
-	 jFmWRAyPCTESuXsq/weyNEDmyzUB8FpTf5D1XqKPo+ieXRQOfNCUK+5xjdKxAIOz78o4p
-	 fXz2FILQb2VYwqqOKuLEMOP/aMipEsJOqIUeTTscjZO70kD+UIKrQIKPnG8+2/2g+jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433422;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zQttNUZ7vCESYDXLByYv01tbmW2gYgu4ESHhTWU7l0M=;
+	b=mKp0LxWvENgqbmwh9cLAaprLJp5R6MH0tAubHxrDv2ECx+5MXzFzkfRQNCqHFsbl5CiV
+	 qdfE4iqDALZTD5Zv2BPBL+rBMtQAr2HFX/1DiaV8s710niSrdOnrursqKoZF1Ta8u/jBZ
+	 i4DVa59Dzxg+Fd1OtkAsp+sPoEQz5/RZt9YvXh+leJSOU1InSO6o509vCbfZQyoDnoDsb
+	 1HMZl4aSzOkNlNLQ/FrGfm7G6ATWo/JFIwQ9kWw83FyJcNOuWOpktSwk5j7iuXjr0LkOP
+	 mlzoqsBH/ZuKjyoCSDz49BY3BZostxL2xDYYlRW92b30T/I4PpznBqD1aFnYZHgjxvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XlJeP5kT;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zz3clP07;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDA3606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDA3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D5E606A320;
+	Wed, 16 Dec 2026 15:03:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XlJeP5kT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797433310; x=1797692510;
-	bh=EdSPRty9H3RsJfNd5F/GmOHi6tX2KIJbAQEjzlHuxIs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=XlJeP5kTAfAknYdMbaL7AyJP06//GAtvpl37qNGSigWQm6biZuRQnGf2yK7uloFCT
-	 WlAFHxbXhZDV9RAeeicQYXi/K6996MI/j+ngUTHN0gOaR1cWqEfppNN2jZVQ3jv9cb
-	 Yh+pJ3VZUkPc0TAqlrKN6gmlepXV6Ow5WkWNbT7j99aWbsfMRe0hu1f6Mv18v4AOfA
-	 Y2PfBwz3luO3mX4gIdflTp64r4V+Na3EybflxXeIPzUG92S5FLks2+3uNIv2pF/BwY
-	 o2Cmrfmgt3puFXq0rrUtMujSGExQFbQe5/mHnVIQH+gljB0YDCqIxfofQLA2xexjPU
-	 Rx7C9mOkSR0/Q==
-Date: Wed, 16 Dec 2026 15:01:38 +0000
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-From: Ali Burak Sert <lckt0@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>, stable@vger.kernel.org, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
-Subject: [PATCH 0/2] drm/amd/display: Bound the waits that disable_timeout makes infinite
-Message-ID: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
-Feedback-ID: 43716506:user:proton
-X-Pm-Message-ID: a10246f09a803ca5dc96c1672a1117c65920ab6a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zz3clP07
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98B501F00936;
+	Wed, 16 Dec 2026 15:03:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797433422;
+	bh=zQttNUZ7vCESYDXLByYv01tbmW2gYgu4ESHhTWU7l0M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Zz3clP071NaOQ40A3vixrOqIYxUsZy0g2zdfmOqI9khS72xYUl/BtXcg/ewZgOtMy
+	 qog8RlNVGCEQQj9LR4X7HE1ie0fSCc1RY4CVxbYZtAbIScG7xDEAifsGC846j82okf
+	 hoLcK2nLkaYJP5G+nOSQ2qzTo/L9Pa//+mJzfLTQ+uxy45FEvoFheuyrip8d/ePyJk
+	 jzWprDzgjLKCASkLfGDIJSvNcKocOTNhJeD3DRI7fQVvt6/Ph7LmIG4lwxqx+ZPfKQ
+	 J+Ep866xfsge4Jc8XjSrTjt3Yl7/+FcmbOgOde2bGb7Ej4wsiYi9FXcGJaRr6O9vca
+	 qetrj36/YG8kA==
+Date: Wed, 16 Dec 2026 15:03:33 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Wandun Chen <chenwandun1@gmail.com>
+Cc: david@kernel.org, vbabka@kernel.org, rostedt@goodmis.org, 
+	hannes@cmpxchg.org, akpm@linux-foundation.org, bigeasy@linutronix.de, 
+	clrkwllms@kernel.org, hughd@google.com, Alexander.Krabler@kuka.com, liam@infradead.org, 
+	rppt@kernel.org, mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, 
+	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	surenb@google.com, brendan.jackman@linux.dev, ziy@nvidia.com, 
+	matthew.brost@intel.com, joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net, 
+	apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	riel@surriel.com, harry@kernel.org, lance.yang@linux.dev, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
+ memory
+Message-ID: <ayKeXJm8JEflohvJ@gremlin>
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,71 +66,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216041725.3378564-1-chenwandun1@gmail.com>
 
-On DCN 3.5, 3.6, 4.2 and 4.2b, debug.disable_timeout is set by default.
-With that flag set, seven waits in the display driver retry with no upper
-limit: five DMUB waits in dc_dmub_srv.c and the SMU response waits in
-dcn35_smu.c and dcn42_smu.c. If the firmware never answers, the driver
-spins forever. The timeout and the error handling written for that case
-are never reached.
+Sigh. NAK. This is annoying.
 
-I hit this on an ASUS ROG Zephyrus G14 (Ryzen AI 9 465 / Radeon 880M,
-DCN 3.5). The machine froze completely four times in ten days. One trace
-shows dc_dmub_srv_wait_for_idle() spinning for over 20 minutes while
-holding the DC lock. Another shows the same wait, entered with
-interrupts disabled from the vblank control worker, triggering the NMI
-hard lockup detector and then a cascade of soft lockups on every CPU.
-Details are in patch 1.
+Firstly, it's -rc7 and the v2 was last sent in July. And it's right before
+the holidays.
 
-The series keeps the intent of 7c70e60fbf4b ("drm/amd/display: Disable
-DMCUB timeout for DCN35"): the driver still waits out a slow DMCUB
-instead of continuing while IPS may still be active. It only adds an
-upper bound, so that firmware that has stopped responding is logged and
-handled instead of taking the whole system down.
+Secondly, you don't give any numbers or actual use-cases to back anything
+up.
 
- - Patch 1 bounds the five DMUB waits with a 2 second time budget, which
-   is 20 times the default per-call timeout.
- - Patch 2 stops the flag from cancelling the SMU retry counter. This
-   restores the bound that every other DCN SMU wait already has.
+Thirdly, I reviewed the v2 and asked for a bunch of things, and you've not
+done them. That's just really not how you do upstream, Wandun.
 
-The two patches are independent and can be applied separately.
+For one you've kept the sysctl that I argued against strongly (...!)
 
-Testing:
- - Built against amd-staging-drm-next (e7b61e848) with clang and W=3D1, no
-   new warnings. checkpatch --strict is clean apart from "unknown commit
-   id" notes, which come from a shallow clone. Both Fixes: ids were
-   checked against mainline.
- - An equivalent change, backported to 7.2, has been in daily use on
-   the affected laptop since September 2026, with no freezes since.
- - The DMUB hang itself has not recurred in that period, so the new
-   error path has not yet been exercised on real hardware. With a
-   responsive DMCUB, behaviour is unchanged: each loop exits on its first
-   iteration.
+It feels like you've just gone off and reworked this arbitrarily, ignoring
+most of the substantive community feedback, and given how limited that time
+is that's very annoying.
 
-I can provide the full hard lockup and hung task logs, or test further
-patches on this machine, if that helps.
+The fact you talk about PTL locks somehow implying VMA stabilisation
+also suggests a worrying lack of understanding here.
 
-Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
----
-Ali Burak Sert (2):
-      drm/amd/display: Bound DMUB waits when disable_timeout is set
-      drm/amd/display: Stop disable_timeout from cancelling the SMU retry c=
-ount
+And getting Claude to look at this, there's a ton of problems too,
+i.e. this version is just broken right now.
 
- .../drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c   |  3 --
- .../drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c   |  3 --
- drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c       | 59 +++++++++++++++++-=
-----
- 3 files changed, 45 insertions(+), 20 deletions(-)
----
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-change-id: 20261216-dmub-bound-waits-b0ca7be5270b
+As a result, please read
+https://docs.kernel.org/process/generated-content.html :
 
-Best regards,
--- =20
-Ali Burak Sert <lckt0@protonmail.com>
+	"If tools permit you to generate a contribution automatically, expect
+	 additional scrutiny in proportion to how much of it was generated.
 
+	As with the output of any tooling, the result may be incorrect or
+	inappropriate. You are expected to understand and to be able to
+	defend everything you submit.
 
+	If you are unable to do so, then do not submit the resulting changes.
 
+	If you do so anyway, maintainers are entitled to reject your series
+	without detailed review."
+
+Either way, do please refrain from resending this until next cycle at the
+earliest, and then only as an RFC _with feedback addressed properly_.
+
+And ensure you have your own end-to-end understanding of this work, as
+above, I am concerned that you do not.
+
+--
+Cheers, Lorenzo
