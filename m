@@ -1,58 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457441;
-	b=Bue2QlRJgXYn5dEFWdDJL4+SV9V74+ujMg0lZzaLIjWaSmqnjj0Q5MI3fcYEy3v1NaJc
-	 PSXuTE9S9CbduwG7I+g/iA3MnfrniCuqySTXF6spaxHWbcD67N5mp8yu1/eUqjPIWOLGl
-	 irJav86FWauZqvvAXmQGiRcRfBE+STGx0pxiPS6/KamsUb+PeALFFUhIwCYhgGP1iJ6p1
-	 Bje9q4XyYRPqCpfnJG2qanJaIMhB5AjzwEqx9GGGMT6RLoT71cOt9s36zZpXzRbWTAlK5
-	 ULfEqcwzyF9eHwX4p/6iJl8giKNRloalQKJxtn88Xu5ng3o/8z+Yf6aGoXBdmVfupvg==
+	t=1797457449;
+	b=U1Oi1V/oBVA5dP5c5aqV12xj0vrPe018oeUd7L7dWi+npmLIW9ysRxVLX5OpENXoecOP
+	 ReP9cWgW0y73DOh09i62MciMjW5i87KFTZ6z5gW/vs9O4sBzIyCErVHfFQLfkEEslwRLH
+	 D03NwQ2NSpewG8wzP1YvyH2J//4zh6k/hZYqbiPquI28JbiSIN+sw+SA4Xf+dVNaywAFi
+	 ByDwQ5x01xB1tjnvLGIjT1Anxk5Cify1WbPcG9o2nFFaPfJlFRWaFkchuQQssMZbVlEzt
+	 e9x4dUw3vZwRmq4WyFTrB/o+dmM6XqU8MxN7CYGLn9UtsxQOEkH03S0L5Uy8BGBWRlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457441;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=zNCFofxYSchnPOENjZrD+Co4Tij8bP+CV8zE7LFlGu4=;
-	b=Djjk3ikCPDTmzS7V1GbY/Qf8B5HsGEoh8ADOWW6bJWbZXYhqnDTgcwFkn107Q2ncSYll
-	 0QO7XtMm63/VrLyGc/Ok12MB7VtBl/U52pDwgQRvtyTWeUl0ag0EsFD3towwUNqgaLZtF
-	 foaP17E49Xi68a1OYub+pX1XoqaqRG06vwG+LgEtcnRWPSduDAZwETEe2B2WZtlwvJ0Dh
-	 cjS+978exSe45c0Y6lLh3F04Rf3dTi0eTXxL5H/iV5ugDopVXJ4R4Z0Z7rxgubxoLxORl
-	 QjaPTYmrEL71uNsxmF+ZtCtQ6b9rCWxNgZQHfGZ9/oz5v0CcMXCu93uTKsNgm3HGlpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457449;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=h3fcdb5g32/PbMIcHEvnXrMbXNxWHE6YFdjLDySKzNk=;
+	b=VrJXU35AMh/w13mOMRJ8OfjZt1ifQKf0xr9FMycZqVsroNa1uMdUTKopNZDh77C0buXV
+	 5crwjT4NNyH/FD9cWUwUWVcYJQWNa0xtgDCsGj3lATCrETGfbgR1cB1VVZ5Sh3M1hGZiB
+	 wufPEgxPPBibMrJqROkwNcbnl5yTPspkq0I5HYQalVr573KZ6FHSDGpLRuromA9KVXdsS
+	 xaurehj2xpANmq3E8s8nsiASDjegJhjmhaXCWgFhqgf8DUums9WQNBN3dq2krrTWtRIgv
+	 XOHekImZ+IYmD2g1nxcRZ8JzwnAa0RM7ntDGNUH8Ul3s3y+n5SFQ2jYQF/TThXawM2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b="S/OJ3908";
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Lyt50SFK;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687F0606A68A;
-	Wed, 16 Dec 2026 21:43:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 687F0606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BA5606A68D;
+	Wed, 16 Dec 2026 21:44:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51BA5606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=S/OJ3908
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797457424; bh=c4t8wpI7MoD5/Wlyxf6w0ikt7K9XRNG8umv0TRRYblw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=S/OJ39086HETxCGb9qNzevKk7WX2BnnDhjvykkJVPOSmIZydpANfk015t28aoe3zc
-	 1CIq1EsBhSSDPuC2E+LFFri2IkfH4knpPelXOJ4TwR1rLCfSmqSVZhNkdpPpgHvFBO
-	 33kHZ9ugI0NCbA6yV9eEF84wQrMcBZn4hF0x8m1gZ0Q+ZpEzATxK4IcvAJeBtEhEMJ
-	 I88WcEhXePACNbj1EBeH7Fe+KRadnEbV4BK5GLN8bdhkGj9PuJ1IMW2z9T5dnkjGpc
-	 4U/wSJfxuq+MAoMezB2SSVYjIcZXnOvWDUZ85g/cRLJpLH8v2IwJ7ScJQ+ZoAD6aA8
-	 mxHQA2lhsn8Dg==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 8C24E3FC; Wed, 16 Dec 2026 15:43:44 -0600 (CST)
-Date: Wed, 16 Dec 2026 15:43:44 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Josef Bacik <josef@bacik.io>
-Cc: Micah Morton <mortonm@chromium.org>, Paul Moore <paul@paul-moore.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] safesetid: don't print the raw value of a kuid_t
-Message-ID: <ayMGEE8umU+y4T4s@hallyn.com>
-References: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Lyt50SFK
+Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK7Sdj1427963;
+	Wed, 16 Dec 2026 13:43:41 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=h3fcdb5g32/PbMIcHEvnXrMbXNxWHE6YFdjLD
+	ySKzNk=; b=Lyt50SFKJTlsXMuZkSr5eidcK5V7nloKjiVxYNrpNpRm6BnnJGi//
+	ro6+TygNm4tLVXwYFS3Ht7UcJXYTZgyEYj+dmel69CFENUk0QFKzy5im5UIccdBY
+	93aEp4nWwMMiik5UxFeLtMLJ/LZNizncw+sp0lV/Iy474k/xghkRH9bTVRCIA0Gm
+	I64ls0lkQEDultMJMKTGuyqRoQJJw2vulW1O26ysPS+9FIKKE++9B/m07j63cQkf
+	PuAZnMdiuRHQRCCmtaWxNxKruLCPMDEtANx6SJ/zKERd8qZXjdzW/1IIJnn8zLO9
+	tesPwdoTIyM/FujRPmiBP5JNs2Li9e9PA==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jka9ftdbq-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 16 Dec 2026 13:43:40 -0800 (PST)
+Received: from localhost (2620:10d:c0a9:76::dac1) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
+ 2026 21:43:39 +0000
+Date: Wed, 16 Dec 2026 13:43:39 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
+        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
+        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
+        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
+        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
+        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
+        <willemb@google.com>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
+        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
+        <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v9 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <ayMGCzWaZ35ZHiA3@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
+ <179745620302.3136.16837259850928421689@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,89 +86,343 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Disposition: inline
-In-Reply-To: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179745620302.3136.16837259850928421689@kernel.org>
+X-Proofpoint-ORIG-GUID: Bc0EPURvjBe4lGaSWslcRtEMfr-cmuEt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NiBTYWx0ZWRfX7+hHT6n+qSxC
+ Vw/U2boSbRSiY3y3IA2AD7K2/mgPeq71hfwOZRZTRpAKYaq6Ew9eih4iElDgP8CHyreG0+ISvO+
+ sAvv4t906cbtd1JUE0WeLrancy58q38=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NiBTYWx0ZWRfX03hkmZgcoijO
+ RVCD57peNcZyCJN3BiLY7AfJuuVsb/ka6+uFbu/XOevSa162oAgaWezYxq6JG7tJIwhvbxz4wIY
+ gbQ5L5tdrHcIk4B7cRXRbmMZ5TRzLSbWe9CjuKFweWRXm5a34UH4OOHBDD9K09DX1h91MgflNMD
+ MpJuOTvBAHdj6qfozFoE2dXHsDoAma0480kzDZ6ZbwWDkN4lYZhntWPIvvShGgh6kk/hPz26maM
+ 2ibDC9TyahqkaxHpQDNta9kvLb+7ElnJAKREagaFm3OX4gGtrQ8ptUWvJJXnXDEme1jioZPJL/q
+ 3DqxxrX2jKqXMYs+lkZ8pDFf7L2FR2A5xOSCV6Naj3aJBFjP1KWlw/8ftGMkEVSTxz/DCUxHvp8
+ qhVtrw8bWK9yztXGNj939n1m199jrJga1SzFp0g+/+9aioNIhx9jEHOckRdLn2Pkc0TKEcJ+QN4
+ IJtJoIi0v6lNs7RDhFA==
+X-Authority-Analysis: v=2.4 cv=XvNvqlF9 c=1 sm=1 tr=0 ts=6b23060c cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=9R54UkLUAAAA:8
+ a=VabnemYjAAAA:8 a=VwQbUJbxAAAA:8 a=ubk0NpIsidG_aNJGrIwA:9 a=3ZKOabzyN94A:10
+ a=wPNLvfGTeEIA:10 a=YTcpBFlVQWkNscrzJ_Dz:22 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-GUID: Bc0EPURvjBe4lGaSWslcRtEMfr-cmuEt
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 
-On Wed, Dec 16, 2026 at 03:18:45PM -0500, Josef Bacik wrote:
-> The warnings of SafeSetID have the raw values of a kuid_t and a kgid_t,
-> which only happen to be the ids in the initial user namespace.
+On Wed, Dec 16, 2026 at 09:23:23PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
 > 
-> Use from_kuid() and from_kgid() instead.  No functional change.
-
-Given that these are going to syslog, which presumably is read from
-init_user_ns, I would think the kuid would be the most useful?
-
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
->  security/safesetid/lsm.c        | 16 ++++++++++------
->  security/safesetid/securityfs.c |  8 ++++----
->  2 files changed, 14 insertions(+), 10 deletions(-)
+> Critical: 0 � High: 0 � Medium: 1 � Low: 0
 > 
-> diff --git a/security/safesetid/lsm.c b/security/safesetid/lsm.c
-> index d5fb949050dd8..2e52898ce75cd 100644
-> --- a/security/safesetid/lsm.c
-> +++ b/security/safesetid/lsm.c
-> @@ -118,7 +118,7 @@ static int safesetid_security_capable(const struct cred *cred,
->  		 * set*uid() (e.g. setting up userns uid mappings).
->  		 */
->  		pr_warn("Operation requires CAP_SETUID, which is not available to UID %u for operations besides approved set*uid transitions\n",
-> -			__kuid_val(cred->uid));
-> +			from_kuid(&init_user_ns, cred->uid));
->  		return -EPERM;
->  	case CAP_SETGID:
->  		/*
-> @@ -132,7 +132,7 @@ static int safesetid_security_capable(const struct cred *cred,
->  		 * set*gid() (e.g. setting up userns gid mappings).
->  		 */
->  		pr_warn("Operation requires CAP_SETGID, which is not available to GID %u for operations besides approved set*gid transitions\n",
-> -			__kgid_val(cred->gid));
-> +			from_kgid(&init_user_ns, cred->gid));
->  		return -EPERM;
->  	default:
->  		/* Error, the only capabilities were checking for is CAP_SETUID/GID */
-> @@ -171,12 +171,16 @@ static bool id_permitted_for_cred(const struct cred *old, kid_t new_id, enum set
->  	if (!permitted) {
->  		if (new_type == UID) {
->  			pr_warn("UID transition ((%d,%d,%d) -> %d) blocked\n",
-> -				__kuid_val(old->uid), __kuid_val(old->euid),
-> -				__kuid_val(old->suid), __kuid_val(new_id.uid));
-> +				from_kuid(&init_user_ns, old->uid),
-> +				from_kuid(&init_user_ns, old->euid),
-> +				from_kuid(&init_user_ns, old->suid),
-> +				from_kuid(&init_user_ns, new_id.uid));
->  		} else if (new_type == GID) {
->  			pr_warn("GID transition ((%d,%d,%d) -> %d) blocked\n",
-> -				__kgid_val(old->gid), __kgid_val(old->egid),
-> -				__kgid_val(old->sgid), __kgid_val(new_id.gid));
-> +				from_kgid(&init_user_ns, old->gid),
-> +				from_kgid(&init_user_ns, old->egid),
-> +				from_kgid(&init_user_ns, old->sgid),
-> +				from_kgid(&init_user_ns, new_id.gid));
->  		} else /* Error, new_type is an invalid type */
->  			return false;
->  	}
-> diff --git a/security/safesetid/securityfs.c b/security/safesetid/securityfs.c
-> index a71e548065a9d..945ace17e5705 100644
-> --- a/security/safesetid/securityfs.c
-> +++ b/security/safesetid/securityfs.c
-> @@ -105,12 +105,12 @@ static int verify_ruleset(struct setid_ruleset *pol)
->  		if (_setid_policy_lookup(pol, rule->dst_id, INVALID_ID) == SIDPOL_DEFAULT) {
->  			if (pol->type == UID) {
->  				pr_warn("insecure policy detected: uid %d is constrained but transitively unconstrained through uid %d\n",
-> -					__kuid_val(rule->src_id.uid),
-> -					__kuid_val(rule->dst_id.uid));
-> +					from_kuid(&init_user_ns, rule->src_id.uid),
-> +					from_kuid(&init_user_ns, rule->dst_id.uid));
->  			} else if (pol->type == GID) {
->  				pr_warn("insecure policy detected: gid %d is constrained but transitively unconstrained through gid %d\n",
-> -					__kgid_val(rule->src_id.gid),
-> -					__kgid_val(rule->dst_id.gid));
-> +					from_kgid(&init_user_ns, rule->src_id.gid),
-> +					from_kgid(&init_user_ns, rule->dst_id.gid));
->  			} else { /* pol->type is an invalid type */
->  				res = -EINVAL;
->  				return res;
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261215-b4-safesetid-ids-7c2002b82d2b
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] vsock: vsock_g2h_reset_unreachable_sk() TCP_CLOSE races with
+>   vsock_connect()
+> 
+> --
+> 
+> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> > --- a/net/vmw_vsock/af_vsock.c
+> > +++ b/net/vmw_vsock/af_vsock.c
+> > @@ -742,7 +837,240 @@ bool vsock_find_cid(unsigned int cid)
+> >  
+> >  	return false;
+> >  }
+> > -EXPORT_SYMBOL_GPL(vsock_find_cid);
+> > +EXPORT_SYMBOL_GPL(__vsock_find_cid);
+> > +
+> > +static bool vsock_find_cid(struct net *net, unsigned int cid)
+> > +{
+> > +	bool found;
+> > +
+> > +	mutex_lock(&vsock_register_mutex);
+> > +	found = __vsock_find_cid(net, cid);
+> > +	mutex_unlock(&vsock_register_mutex);
+> > +
+> > +	return found;
+> > +}
+> > +
+> > +/* Return the namespace the g2h device is assigned to, with a reference held.
+> > + *
+> > + * The assignment itself holds a reference, so the namespace cannot be going
+> > + * away here and this never fails.
+> > + */
+> > +struct net *vsock_g2h_net_get(netns_tracker *tracker)
+> > +{
+> > +	struct net *net;
+> > +
+> > +	rcu_read_lock();
+> > +	net = rcu_dereference(vsock_g2h_net);
+> > +	get_net_track(net, tracker, GFP_ATOMIC);
+> > +	rcu_read_unlock();
+> > +
+> > +	return net;
+> > +}
+> > +EXPORT_SYMBOL_GPL(vsock_g2h_net_get);
+> > +
+> > +/* True if @net is still the namespace the device is assigned to. Cheap enough
+> > + * to call per packet on the RX path.
+> > + */
+> > +bool vsock_g2h_net_eq(const struct net *net)
+> > +{
+> > +	return rcu_access_pointer(vsock_g2h_net) == net;
+> > +}
+> > +EXPORT_SYMBOL_GPL(vsock_g2h_net_eq);
+> > +
+> > +bool vsock_g2h_net_reachable(struct net *net)
+> > +{
+> > +	bool reachable;
+> > +
+> > +	rcu_read_lock();
+> > +	reachable = vsock_net_check_mode(net, rcu_dereference(vsock_g2h_net));
+> > +	rcu_read_unlock();
+> > +
+> > +	return reachable;
+> > +}
+> > +EXPORT_SYMBOL_GPL(vsock_g2h_net_reachable);
+> > +
+> > +static bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
+> > +{
+> > +	if (!vsock_net_assignable(vsk->transport))
+> > +		return true;
+> > +
+> > +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+> > +}
+> > +
+> > +/* Move @vsk to TCP_ESTABLISHED and into the connected table, unless the device
+> > + * has moved to a namespace @vsk cannot reach. Returns false without doing
+> > + * either in that case.
+> > + *
+> > + * The reset sweep walks the same table under the same lock, so an assign
+> > + * cannot land between the check and the insert: either the sweep finds @vsk
+> > + * and resets it, or @vsk is never added.
+> > + */
+> > +bool vsock_maybe_set_connected(struct vsock_sock *vsk)
+> > +{
+> > +	struct list_head *list;
+> > +	bool reachable;
+> > +
+> > +	list = vsock_connected_sockets(&vsk->remote_addr, &vsk->local_addr);
+> > +
+> > +	spin_lock_bh(&vsock_table_lock);
+> > +	reachable = vsock_g2h_reachable_sk(vsk);
+> > +	if (reachable) {
+> > +		sk_vsock(vsk)->sk_state = TCP_ESTABLISHED;
+> > +		__vsock_insert_connected(list, vsk);
+> > +	}
+> > +	spin_unlock_bh(&vsock_table_lock);
+> > +
+> > +	return reachable;
+> > +}
+> > +EXPORT_SYMBOL_GPL(vsock_maybe_set_connected);
+> > +
+> > +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
+> > + * device does (see virtio_vsock_reset_sock()).
+> > + */
+> > +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
+> > +{
+> > +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
+> > +		return;
+> > +
+> > +	sk->sk_state = TCP_CLOSE;
+> > +	sk->sk_err = ECONNRESET;
+> > +	sk_error_report(sk);
+> > +}
+> > +
+> > +/* Point the g2h device at @net, taking the reference that keeps @net alive,
+> > + * and return the namespace it leaves behind.
+> > + */
+> > +static struct net *vsock_g2h_net_swap(struct net *net, netns_tracker *old)
+> > +{
+> > +	lockdep_assert_held(&vsock_register_mutex);
+> > +
+> > +	*old = vsock_g2h_net_tracker;
+> > +	get_net_track(net, &vsock_g2h_net_tracker, GFP_KERNEL);
+> > +
+> > +	return rcu_replace_pointer(vsock_g2h_net, net,
+> > +				   lockdep_is_held(&vsock_register_mutex));
+> > +}
+> > +
+> > +/* Drop the namespace the device just left, once the readers that may still
+> > + * see it in vsock_g2h_net_get() are gone. Runs without the mutex held.
+> > + */
+> > +static void vsock_g2h_net_release(struct net *old, netns_tracker *tracker)
+> > +{
+> > +	synchronize_rcu();
+> > +	put_net_track(old, tracker);
+> > +}
+> > +
+> > +/* Report @g2h as an nsid relative to the caller. With @hide_unreachable, a
+> > + * caller that cannot reach @g2h is told NETNSA_NSID_NOT_ASSIGNED instead.
+> > + */
+> > +static int vsock_nl_dev_netns_fill(struct sk_buff *msg, struct genl_info *info,
+> > +				   struct net *g2h, bool hide_unreachable)
+> > +{
+> > +	struct net *net = genl_info_net(info);
+> > +	bool equal;
+> > +	void *hdr;
+> > +	s32 id;
+> > +
+> > +	lockdep_assert_held(&vsock_register_mutex);
+> > +
+> > +	equal = net_eq(net, g2h);
+> > +	if (!equal) {
+> > +		if (hide_unreachable && vsock_net_assignable(transport_g2h) &&
+> > +		    !vsock_net_check_mode(net, g2h))
+> > +			id = NETNSA_NSID_NOT_ASSIGNED;
+> > +		else
+> > +			id = peernet2id_alloc(net, g2h, GFP_KERNEL);
+> > +	}
+> > +
+> > +	hdr = genlmsg_iput(msg, info);
+> > +	if (!hdr)
+> > +		return -EMSGSIZE;
+> > +
+> > +	if (!equal && nla_put_s32(msg, VSOCK_A_NETNS_ID, id)) {
+> > +		genlmsg_cancel(msg, hdr);
+> > +		return -EMSGSIZE;
+> > +	}
+> > +
+> > +	genlmsg_end(msg, hdr);
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +/* Move the g2h device to @net, which keeps @net alive until the device leaves
+> > + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
+> > + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
+> > + * the device's CID.
+> > + */
+> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
+> > +				struct genl_info *info)
+> > +{
+> > +	struct netlink_ext_ack *extack = info->extack;
+> > +	netns_tracker old_tracker;
+> > +	struct net *old;
+> > +	int ret;
+> > +
+> > +	mutex_lock(&vsock_register_mutex);
+> > +
+> > +	ret = -ENODEV;
+> > +	if (!transport_g2h) {
+> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EOPNOTSUPP;
+> > +	if (!vsock_net_assignable(transport_g2h)) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded guest-to-host transport does not support namespace assignment");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded host-to-guest transport cannot check the device's CID");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EADDRINUSE;
+> > +	if (transport_h2g &&
+> > +	    transport_h2g->has_remote_cid(net,
+> > +					  transport_g2h->get_local_cid())) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "a guest in the target namespace already uses the device's CID");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	/* The caller picked @net, so tell it where the device went even if it
+> > +	 * cannot reach it there.
+> > +	 */
+> > +	ret = vsock_nl_dev_netns_fill(msg, info, net, false);
+> > +	if (ret)
+> > +		goto unlock;
+> > +
+> > +	ret = genlmsg_reply(msg, info);
+> > +	msg = NULL;
+> > +	if (ret)
+> > +		goto unlock;
+> > +
+> > +	old = vsock_g2h_net_swap(net, &old_tracker);
+> > +
+> > +	/* See vsock_maybe_set_connected() comment about synchronizing with
+> > +	 * connecting sockets.
+> > +	 */
+> > +	vsock_for_each_connected_socket(transport_g2h,
+> > +					vsock_g2h_reset_unreachable_sk);
+> > +
+> > +	mutex_unlock(&vsock_register_mutex);
+> > +
+> > +	vsock_g2h_net_release(old, &old_tracker);
+> > +
+> > +	return 0;
+> > +
+> > +unlock:
+> > +	mutex_unlock(&vsock_register_mutex);
+> > +	nlmsg_free(msg);
+> > +
+> > +	return ret;
+> > +}
+> >  
+> >  static struct sock *vsock_dequeue_accept(struct sock *listener)
+> >  {
+> 
+> [Severity: Medium]
+> Can this race with a connect() that is just completing?
+> 
+> virtio_transport_recv_connecting() calls vsock_maybe_set_connected(),
+> which moves the socket to TCP_ESTABLISHED and links it into
+> vsock_connected_table. It then sets sock->state to SS_CONNECTED and
+> wakes the sleeper in vsock_connect(). Suppose an assign runs before
+> vsock_connect() looks at sk_state again. Then
+> vsock_g2h_reset_unreachable_sk() overwrites sk_state with TCP_CLOSE and
+> sets sk_err. It does this without lock_sock(), so it can also land
+> after vsock_connect() has retaken the lock.
+> 
+> vsock_connect() then fails its TCP_ESTABLISHED/TCP_CLOSING check. It
+> leaves through sock_error() (or the signal/timeout branch) and sets
+> sock->state back to SS_UNCONNECTED. The socket is still linked in
+> vsock_connected_table and still has vsk->transport set, so userspace can
+> connect() it again:
+> 
+> - with the same G2H transport, vsock_assign_transport() returns early
+>   without calling ->release(). remote_addr is rewritten while the
+>   socket is hashed, and __vsock_insert_connected() does a second
+>   list_add() of vsk->connected_table. That corrupts the table and leaks
+>   the sock_hold() reference.
+> 
+> - with a different transport, ->release() and ->destruct() free
+>   vsk->trans while TX skbs queued after the connection was established
+>   are still in flight. virtio_transport_consume_skb_sent() then
+>   dereferences the freed or NULL vsk->trans.
+> 
+> The signal/timeout branch also calls vsock_transport_cancel_pkt(). That
+> may now purge OP_RW data rather than the OP_REQUEST it expects. The
+> SS_UNCONNECTED state also lets listen() run on a socket that is still in
+> the connected table.
+> 
+> This needs CAP_NET_ADMIN in init_user_ns and a narrow window, but the
+> end result is list corruption or a use-after-free. The changelog says
+> vsock_connect_close() was split into its own patch to stop exactly this
+> sock->state reset, but I can't find it in this series or the base tree.
+> Is it meant to be a prerequisite? If not, should vsock_connect() treat a
+> socket that already reached SS_CONNECTED as established, instead of
+> handling the ECONNRESET as a failed connect?
+> 
+> -- 
+> Sashiko AI review � https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-vsock-guest-ns-v9-0-6b4dce2b822a%40meta.com
+
+Yes, a2966c7be52f ("vsock: only undo SS_CONNECTING when connect()
+fails") in net and net-next.
+
+Best,
+Bobby
