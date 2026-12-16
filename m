@@ -1,77 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393747;
-	b=h8XwoMgD2LUWLb/mo5HajSewPDT6MMtpCFYQRncD/wN9RTSR7PVtVaEM1DKG4aWhZ/nV
-	 wcHttSVrt+gUrW78RsLiFV2k+YHvcoVo/oevXgDfgaghemEsiQIkS02nmX4VNsZCiEQIB
-	 rv8H71tLHSZCvRfBtafs9fDrz1tlOkEHrNFGX9zDyJikDzP/HAl2POoS1P52z6/3D7pyD
-	 7luyn4uFkjf23VPeeu+Q1bwz1nUr1CZq9ga0wSpkG+QOj8ILT6FkqauYb68ztuaoR/RnV
-	 6igOyzLC7cpIG3s97Xs/7Ms5+LqpkLxdNm1P4+VQKsTYyvoXGqeuxWkf8Zoe6jDtHTQ==
+	t=1797393818;
+	b=O8vvEjzXpdz4SL8tOM+uECWXb8QWUc4VI1Lh2gl3j/fWJQS2uCXZN6KgNLZJEUa4kXNO
+	 0StjSdIWWIXa8hn/4l9b0TfH4KsAjOh0lfgpcHLmzeofBmRcnQUbljN4HgM9yyMvonh7N
+	 zh4N1v88QtSyBhvn9JBJLcUh4Dy9VBwd9CNzWxmKOAwoRZYbQVlNQLmnJiwGYMd2irWcG
+	 OQuqbF4/gFNejN3KMcTRH3WE1tXAeZZv/YaVRQL57yNWJIN3hq7fF1WLN9RWDGw06otXl
+	 mlch++eJVawCP5D7y8vZHf1OFZv3M7AERKGYwC2wQEjIggjANQ6EkMkGESaZOmQykNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393747;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6DwVIjJnOu6nZN18qMTUPAaB6qLWPbf5q4zzTDn4yr8=;
-	b=von4CefO0f/mWPJBiKnErlsM9B/dYG5gXGKctrettF27mR/lMFdqwkk+X5j+fqJJeDYa
-	 x+Y3whzBz3EVOF4n1IibynXp/kpIjiJ+eTw+MWFqaoNNXqdGYUZCxqVIM54kjbbil9G4/
-	 8Ynda5T98fQw+niLJrjA+yIT3AsvJJJENrGFPwB+1BgAMRU4S6vkrRj7+3b1J9bMoJ4aR
-	 bPN0S5j/HThFjDsu3Wn0hakF7Dfzf+1ncreyDmUf/ZZIE04oUX9VeVJhzlaQXzKHGq1U3
-	 PIHuszhvUhMyEAcENzT8yY8J8rKumeBwY1PYhrXJlEiPRXUitz3PAt7DKa7d6Nh/xgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393818;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=c6fYlXvY4dXqRCeFZ/6Y3fuJP6GKG3s30IywNfgjDXQ=;
+	b=m+zSHIvFtCN/Fej7/0llm83EeORpXFyogGEDPffAjwWAHHSrldw7oHWcxH4PSrDuI00n
+	 w1tVDbdhfEvbMmyZ2Ings/3cwyQe0bSH4AOzIAr9bB2VNGtpE9bWx6YwfePmdr7DvnA5t
+	 KyWcxv2Lm/KNBLLR6gZRuLTViG8TjfxBtT5/XgwyC1OcNRrEM9VVm2dyogspNXxe5LYC3
+	 x3cUyK/l2rQJrNgPh3O29hfRM3Mki/6ilQUpoEFrZzJoWYpVKryyU3HheOnL7pZYpZGyc
+	 TVIDjDhl/5XT015r213gryGPcREHBlNRSURct/H3d0ERjfCz2HVfax+Fvn9xzvlM5jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=P9mq00qA;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHqKA8wY;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC29606A31F;
-	Wed, 16 Dec 2026 04:02:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC29606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B741E606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:03:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B741E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=P9mq00qA
-X-UUID: 7d69c1cef90511f1a7aecdb2598be72c-20261216
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=6DwVIjJnOu6nZN18qMTUPAaB6qLWPbf5q4zzTDn4yr8=;
-	b=P9mq00qAajGxYYVc60MG/sVShzE4DkEmVOUnxAOLurDsgWcls5AdurTQ+7+JfxLK19OAL0Ha9laMTNWucetJybZtd7SbdOAryZxNbYxcViSJ7kdjDhqvdJTVknD88r1916u6Vr8JSX+t/2UvcF67BJkQ9TqIwfLVfbvGn0fKy4Q=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:12133dcd-f0ab-4e2e-beba-7b790e96064b,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:3b94bb98-2f49-4fd2-a5fd-a7c6ed5fb12e,B
-	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
-	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
-	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7d69c1cef90511f1a7aecdb2598be72c-20261216
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
-	(envelope-from <qian.hu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1522272870; Wed, 16 Dec 2026 12:02:19 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 12:02:18 +0800
-Received: from gcnsap22.gcn.mediatek.inc (10.17.81.23) by
- mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 12:02:17 +0800
-From: Qian Hu <qian.hu@mediatek.com>
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>
-CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<srv_heupstream@mediatek.com>, <chuanbing.xiang@mediatek.com>
-Subject: [PATCH net] ipv4: protect skb->dev access in ip_mc_output()
-Date: Wed, 16 Dec 2026 12:01:58 +0800
-Message-ID: <179739371847.2042252.6746823699297904987@mediatek.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHqKA8wY
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a18d15c4cso2318284eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:03:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797393817; x=1797998617; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c6fYlXvY4dXqRCeFZ/6Y3fuJP6GKG3s30IywNfgjDXQ=;
+        b=ZHqKA8wYkBmK6y9yrwaS4GbuwsbATNkSlb4sN06M9XAscVXbRYnolch71WX+rnD79P
+         eTWXFMtwFqqo7ju92b9ZJgNoeZuhKcpfrq1rN1AO3KiUuLVHpqqt5NW4CKwyRDc2wnc2
+         umXTSPZ8rxz7JcGecUcMWJ8RbKXDOJDrMHJLo9775d0TlePQItVnOmc2gS2DqvUZCG8Y
+         pc9UrPnB0y1KOSvhY8Qsdz8bB7VL3NGKi5s8qsbXp2ion78zO4LL+5JgI0od/RVyPapW
+         DiSJfDBBWL8nWkezGkhtUNIYVrDD8a68xhamuQ7etMbRb5zZntsshCfxL85FiUcAslX1
+         Hu0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797393817; x=1797998617;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c6fYlXvY4dXqRCeFZ/6Y3fuJP6GKG3s30IywNfgjDXQ=;
+        b=JXg3mU6c373ttPYHage9EDaTQm2TnnjnYdhD6+fXtbBAqpGoLFEeBCtLOpQgWgN30U
+         KUkMx+k9oYRLUYfJPZ+gh5dNj3GFSQFZrH4ie2qUtwAcTFgvwTzkTXUJdgVJZUlaDgOW
+         QH/z/LCAxrjqu4+ZZfE0KYIb/A1E+tKucu0w3FuvLCiMCV6sfnP7hKpGrLFYtsVsOoRI
+         a6ZG0XQ9qlTYsRjfEYpNhXHsucJmFMBy6UXBJmV6WChJSMikFm/BWtE0qTL91RoSKKc/
+         NfjhhI3oXOB6pn02eHYjZRF3FVT/uxow/+bFVSAhx23wVdnooXmtu5qiE6vALBP675uH
+         wQFw==
+X-Forwarded-Encrypted: i=1; AL+hErG980WV3jp/8aiy3EqZRs3NpEmgI2WoIaynSrHgsMJtF7rKRkF4jNRn8P/oB4yl0Kqq3dRPei7xPEhPWHM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErhNvRV1wa1BFuHkb9BJKoAsnUvYmqAMk8MLS5/xoh0NdcxqV1
+	HshQvO4+xqouH6QjKF00H+kW6+uui23kB8BBKhSfAI1ijKmiBhTkw/b2
+X-Gm-Gg: AZFdTZckKhhhfjN3Zro3v91oXIHwcqDHZ3zmVQ4JILjoJNmbnpqfyJf0kUhazH/VIku
+	Ift7RqXvvsQnz4+DygGgqXzB2NrzSKfgxhP94ltu9xdQV4mS2hbFMb2NdLhfcezDJfXo4eEZpm+
+	Lv3zRVGCGLxDAp2Gh55BkTwogt90r2JdlU2bWw0DsLiAxKRdUhhyS0TJP9vPOptm7YkqIrAp21P
+	q4+dt+F+H+DkTraMihrciukWEZhlGyH1Z0ifOsSt0/ezGoVJPmke8/Y79aQaDDviUbhu7f7PteC
+	66s9qdLDIhnZK4rGBLfHmcKe+S6+1x9qqBzME6oWaQPTk2Ygmxiy1OBNm1Dw0mox9K/SV6FvEoO
+	O88e3BifkQQfbHIt9bKYKneIaDtsiFSbN3WRVNiZGHmg4JAWXW5NcIPY1Kr8ueXNx+MBKsEyQav
+	fKe96JxcAhWdOfsDHAXT+7IVo4SMiDIuWQsGDzMCmKpFMFVEZQStlr3vw9zQBdz8xIpRi4pjN7U
+	vH9fBBf/0CdYwuTtDn9IpozV1Kaq3T9Jk5MY14QOmS/flyYGlvZlF7cQeMhMN1fW0b8ZipOilX/
+	fo5PLlnf6tLqxHZ1xMIZcg++O6Tu2jMp7XaqGcEKHmuI2vUuAhx+dXLFdnZ1RGWKxCguATsMWrQ
+	gA/E=
+X-Received: by 2002:a05:7300:640a:b0:389:a95f:28ed with SMTP id 5a478bee46e88-38a540bd02cmr2136377eec.11.1797393816769;
+        Tue, 15 Dec 2026 20:03:36 -0800 (PST)
+Received: from Desktop ([182.161.246.158])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a65e3bsm8722314eec.25.2026.12.15.20.03.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 20:03:36 -0800 (PST)
+From: JunYoung Lee <ljyoung04@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	JunYoung Lee <ljyoung04@gmail.com>
+Subject: [PATCH v4 0/3] perf/core: Fix code page size leaks and espfix hang
+Date: Wed, 16 Dec 2026 13:03:29 +0900
+Message-ID: <20261216040332.7195-1-ljyoung04@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,64 +105,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 
-SW4gaXBfbWNfb3V0cHV0KCksIHNrYi0+ZGV2IGlzIGFzc2lnbmVkIGRpcmVjdGx5IGZyb20gcnQt
-PmRzdC5kZXYgd2l0aG91dA0KaG9sZGluZyBhbiBSQ1UgcmVhZCBsb2NrLiBEdXJpbmcgY29uY3Vy
-cmVudCBkZXZpY2UgdW5yZWdpc3RyYXRpb24sIHRoZQ0Kcm91dGUncyBkZXZpY2UgcG9pbnRlciBj
-YW4gYmUgcmVwbGFjZWQgd2l0aCBibGFja2hvbGVfbmV0ZGV2IGFuZCBpdHMNCnJlZmVyZW5jZSB0
-byB0aGUgb2xkIG5ldF9kZXZpY2UgZHJvcHBlZCB3aGlsZSBpcF9tY19vdXRwdXQoKSBpcyBzdGls
-bA0KdXNpbmcgc2tiLT5kZXYuDQoNCkluIHRoZSBtdWx0aWNhc3QgYW5kIGJyb2FkY2FzdCBsb29w
-YmFjayBwYXRocywgaXBfbWNfZmluaXNoX291dHB1dCgpDQpyZXBsYWNlcyB0aGUgY2xvbmVkIHNr
-YidzIGRzdCB3aXRoIGEgbG9vcGJhY2sgcm91dGUgd2hpbGUga2VlcGluZyB0aGUNCm9yaWdpbmFs
-IHNrYi0+ZGV2LCBhbmQgcGFzc2VzIHRoZSBza2IgdG8gZGV2X2xvb3BiYWNrX3htaXQoKSAtPiBu
-ZXRpZl9yeCgpLg0KV2l0aCBSUFMgZW5hYmxlZCwgZ2V0X3Jwc19jcHUoKSB0aGVuIGFjY2Vzc2Vz
-IGRldi0+X3J4IG9uIHRoZSBzdGFsZSBvcg0KZnJlZWQgbmV0X2RldmljZSwgbGVhZGluZyB0byBh
-IGtlcm5lbCBwYW5pYy4NCg0KVGhlIGZvbGxvd2luZyBOVUxMIHBvaW50ZXIgZGVyZWZlcmVuY2Ug
-YXQgb2Zmc2V0IDB4NDggd2FzIG9ic2VydmVkIG9uIGENCjYuMSBrZXJuZWwgZHVyaW5nIGNvbmN1
-cnJlbnQgVURQIGJyb2FkY2FzdCB0cmFuc21pc3Npb24gYW5kIEFQIGludGVyZmFjZQ0KdW5yZWdp
-c3RyYXRpb246DQoNCiAgQ2FsbCB0cmFjZToNCiAgIGdldF9ycHNfY3B1KzB4NDgvMHgyNDQNCiAg
-IG5ldGlmX3J4X2ludGVybmFsKzB4MTNjLzB4MTc0DQogICBuZXRpZl9yeCsweDRjLzB4MTRjDQog
-ICBkZXZfbG9vcGJhY2tfeG1pdCsweDExMC8weDEyOA0KICAgaXBfbWNfZmluaXNoX291dHB1dCsw
-eDgwLzB4MTM4DQogICBpcF9tY19vdXRwdXQrMHgxNzAvMHgzMDgNCiAgIGlwX3NlbmRfc2tiKzB4
-NjgvMHgxMDANCiAgIHVkcF9zZW5kX3NrYisweDFjNC8weDM4NA0KICAgdWRwX3NlbmRtc2crMHg3
-YzAvMHg4YTgNCiAgIHVkcHY2X3NlbmRtc2crMHgxZTgvMHhiNzQNCiAgIGluZXQ2X3NlbmRtc2cr
-MHg1Yy8weDdjDQogICBfX3N5c19zZW5kdG8rMHgxNzgvMHgxZTgNCiAgIF9fYXJtNjRfc3lzX3Nl
-bmR0bysweDI4LzB4M2MNCg0KVXNlIHNrYl9kc3RfZGV2X3JjdSgpIHVuZGVyIGFuIFJDVSByZWFk
-IGxvY2sgY292ZXJpbmcgdGhlIHN5bmNocm9ub3VzDQpsb29wYmFjayBhbmQgb3V0cHV0IHBhdGhz
-IChpbmNsdWRpbmcgdGhlIHR0bCA9PSAwIGVhcmx5IHJldHVybiksIG1hdGNoaW5nDQp0aGUgcmVh
-ZC1zaWRlIHByb3RlY3Rpb24gYWRkZWQgdG8gaXBfb3V0cHV0KCkgaW4gY29tbWl0IDFkYmYxZDU5
-MGQxMA0KKCJuZXQ6IEFkZCBsb2NraW5nIHRvIHByb3RlY3Qgc2tiLT5kZXYgYWNjZXNzIGluIGlw
-X291dHB1dCIpLCBhbmQgYWxyZWFkeQ0KcHJlc2VudCBmb3IgSVB2NiBtdWx0aWNhc3QgbG9vcGJh
-Y2sgdmlhIGlwNl9vdXRwdXQoKS4NCg0KU2lnbmVkLW9mZi1ieTogUWlhbiBIdSA8cWlhbi5odUBt
-ZWRpYXRlay5jb20+DQotLS0NCiBuZXQvaXB2NC9pcF9vdXRwdXQuYyB8IDE5ICsrKysrKysrKysr
-Ky0tLS0tLS0NCiAxIGZpbGUgY2hhbmdlZCwgMTIgaW5zZXJ0aW9ucygrKSwgNyBkZWxldGlvbnMo
-LSkNCg0KZGlmZiAtLWdpdCBhL25ldC9pcHY0L2lwX291dHB1dC5jIGIvbmV0L2lwdjQvaXBfb3V0
-cHV0LmMNCmluZGV4IDk0YTQwZTdlZC4uNWM2MGMxYjQ5IDEwMDY0NA0KLS0tIGEvbmV0L2lwdjQv
-aXBfb3V0cHV0LmMNCisrKyBiL25ldC9pcHY0L2lwX291dHB1dC5jDQpAQCAtMzY3LDEyICszNjcs
-MTMgQEAgc3RhdGljIGludCBpcF9tY19maW5pc2hfb3V0cHV0KHN0cnVjdCBuZXQgKm5ldCwgc3Ry
-dWN0IHNvY2sgKnNrLA0KIGludCBpcF9tY19vdXRwdXQoc3RydWN0IG5ldCAqbmV0LCBzdHJ1Y3Qg
-c29jayAqc2ssIHN0cnVjdCBza19idWZmICpza2IpDQogew0KIAlzdHJ1Y3QgcnRhYmxlICpydCA9
-IHNrYl9ydGFibGUoc2tiKTsNCi0Jc3RydWN0IG5ldF9kZXZpY2UgKmRldiA9IHJ0LT5kc3QuZGV2
-Ow0KKwlpbnQgcmV0Ow0KIA0KIAkvKg0KIAkgKglJZiB0aGUgaW5kaWNhdGVkIGludGVyZmFjZSBp
-cyB1cCBhbmQgcnVubmluZywgc2VuZCB0aGUgcGFja2V0Lg0KIAkgKi8NCi0Jc2tiLT5kZXYgPSBk
-ZXY7DQorCXJjdV9yZWFkX2xvY2soKTsNCisJc2tiLT5kZXYgPSBza2JfZHN0X2Rldl9yY3Uoc2ti
-KTsNCiAJc2tiLT5wcm90b2NvbCA9IGh0b25zKEVUSF9QX0lQKTsNCiANCiAJLyoNCkBAIC00MDYs
-NyArNDA3LDggQEAgaW50IGlwX21jX291dHB1dChzdHJ1Y3QgbmV0ICpuZXQsIHN0cnVjdCBzb2Nr
-ICpzaywgc3RydWN0IHNrX2J1ZmYgKnNrYikNCiANCiAJCWlmIChpcF9oZHIoc2tiKS0+dHRsID09
-IDApIHsNCiAJCQlrZnJlZV9za2Ioc2tiKTsNCi0JCQlyZXR1cm4gMDsNCisJCQlyZXQgPSAwOw0K
-KwkJCWdvdG8gb3V0X3VubG9jazsNCiAJCX0NCiAJfQ0KIA0KQEAgLTQxOCwxMCArNDIwLDEzIEBA
-IGludCBpcF9tY19vdXRwdXQoc3RydWN0IG5ldCAqbmV0LCBzdHJ1Y3Qgc29jayAqc2ssIHN0cnVj
-dCBza19idWZmICpza2IpDQogCQkJCWlwX21jX2ZpbmlzaF9vdXRwdXQpOw0KIAl9DQogDQotCXJl
-dHVybiBORl9IT09LX0NPTkQoTkZQUk9UT19JUFY0LCBORl9JTkVUX1BPU1RfUk9VVElORywNCi0J
-CQkgICAgbmV0LCBzaywgc2tiLCBOVUxMLCBza2ItPmRldiwNCi0JCQkgICAgaXBfZmluaXNoX291
-dHB1dCwNCi0JCQkgICAgIShJUENCKHNrYiktPmZsYWdzICYgSVBTS0JfUkVST1VURUQpKTsNCisJ
-cmV0ID0gTkZfSE9PS19DT05EKE5GUFJPVE9fSVBWNCwgTkZfSU5FVF9QT1NUX1JPVVRJTkcsDQor
-CQkJICAgbmV0LCBzaywgc2tiLCBOVUxMLCBza2ItPmRldiwNCisJCQkgICBpcF9maW5pc2hfb3V0
-cHV0LA0KKwkJCSAgICEoSVBDQihza2IpLT5mbGFncyAmIElQU0tCX1JFUk9VVEVEKSk7DQorb3V0
-X3VubG9jazoNCisJcmN1X3JlYWRfdW5sb2NrKCk7DQorCXJldHVybiByZXQ7DQogfQ0KIA0KIGlu
-dCBpcF9vdXRwdXQoc3RydWN0IG5ldCAqbmV0LCBzdHJ1Y3Qgc29jayAqc2ssIHN0cnVjdCBza19i
-dWZmICpza2IpDQoNCmJhc2UtY29tbWl0OiA0ZjVmY2YyOGVmNDBkMWRhMGU2ZDdmZDgzMzQ1MDBh
-MWQ5NmI5MTY1
+Patches 1 and 2 close two ways to learn kernel page sizes through
+PERF_SAMPLE_CODE_PAGE_SIZE, which on x86 breaks KASLR: a kernel address
+as the IP of a user mode sample (patch 1), and a guest IP that is looked
+up in the host page tables (patch 2). Patch 3 fixes the endless page
+table walk on a bad pmd (espfix). Without patch 1 an unprivileged user
+can trigger it; with patch 1, events allowed to profile the kernel
+still can.
 
+v3: https://lore.kernel.org/all/20261214043722.109440-1-ljyoung04@gmail.com/
+v2: https://lore.kernel.org/all/20261202115902.586760-1-ljyoung04@gmail.com/
+v1: https://lore.kernel.org/all/20261202063433.279947-1-ljyoung04@gmail.com/
+
+Changes in v4:
+- Patch 1 no longer touches guest samples. v3 compared guest IPs with
+  the host TASK_SIZE_MAX. That hid valid guest IPs and still left the
+  other guest IPs to be looked up in the host page tables. The new
+  patch 2 reports a code page size of 0 for guest samples instead and
+  leaves the guest IP alone (Sashiko AI review).
+- Patch 1 reads the IP only after the exclude_kernel and user mode
+  checks again (Sashiko AI review).
+- Patch 1 keeps IPs in the gate area (x86-64 vsyscall page, ARM kuser
+  helpers page) (Sashiko AI review).
+- Patch 3 checks for a bad entry at every level of the walk (Peter). The
+  checks come after the leaf check of each level, see the notes in the
+  patch. It also returns 0 when pte_offset_map() fails instead of trying
+  again (Sashiko AI review).
+- Rebased on v7.4-rc7.
+
+Changes in v3:
+- Patch 1 also filtered guest IPs (Sashiko AI review of v2).
+
+Changes in v2:
+- Filter the kernel IP in perf_instruction_pointer(), where data->ip is
+  set, instead of in perf_get_page_size() (Peter).
+- Split the bad pmd fix into its own patch (Peter).
+- Shorter changelogs.
+
+The problems in patches 1 and 3 were found with an AI coding assistant
+(Claude), the one in patch 2 by the Sashiko AI review of v2. Claude also
+drafted the patches and changelogs. The tests listed in each patch were
+run on the kernels described there.
+
+JunYoung Lee (3):
+  perf/core: Don't report a kernel IP for exclude_kernel events
+  perf/core: Don't look up a guest IP in the host page tables
+  perf/core: Don't loop forever on a bad pmd in perf_get_pgtable_size()
+
+ kernel/events/core.c | 44 +++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 39 insertions(+), 5 deletions(-)
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1
