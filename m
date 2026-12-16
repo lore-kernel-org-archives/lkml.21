@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440163;
-	b=b4fPgl2ox8iNmaaNd02tepyDKj7HW6+IM+gv6wHl0h/OHKxPJ5uh3MxJLpyqSq70DDrW
-	 ZE1rk2uMgziwH+sXgsnHgcdNRKKE8Vh/frSZ5kmDuIoHY92rI1pVY34uKSPv4BtZi8sbO
-	 llVg2nXM71QjnSAFc1Ficrsk5fGttAJKNE4SMsMHbPsdet6yf1jeOnEq11hXpwOuVvLFZ
-	 /QWRRIXZG/1LTBXMWX9q1T4VXWZz58GkhkzBF/oBlry5Cmyq/Tet0QQsyQG4rwrqyTOS+
-	 k3itN8NAX2bBlt3/+vYXibPdrf98phwXds5IfJUnedeQXgB8doRt9dvDyZQfOPcbbkQ==
+	t=1797440174;
+	b=OMcUFAXOprId7LMwA6CsTmNyd7ZWupxgCUPlnc4vC6raMM9IvNNbn0BYxW9fVi+27a0s
+	 K5JPbf75BXXAvsEO/iBiTgY7+DiMsBrGpH07grsiRXz+q//sSqcEUsy+q+K03Dl/r0Ewj
+	 mMNBOrrcJPlIl97rv+K87pn+vCToDrXdJLBV8J+fT7eccm/26Ve2A7c1d/CD8W1TV6wHh
+	 CYMyvOSZ4+liTjWvoxIe/d0hC47j6MMwvdjU3Xg0D7x3saJRZ3+VwxJCN2uWAiFbGwjZD
+	 jpNrNbvDDguK4WselSqhs0/DK52FucI+e8QsfDrkwAsj0xZe3zgd3DnjnTwwIrZlSsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440174;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=jOQlDB+obh2uDd/dZNWjEkv52g8DUiJu6bQhpvr1JKo=;
-	b=FUI6x6nwEy5DEKJ74cGOhdFZdPXtYQDs2DWUTVx/EnkxEzJB0EUaXFKb66HljGnzvG7r
-	 hMhYxp2Csc8mUp5J5+2uwTIl8f655DV8owzQ8KqY+3jgGsCmlekluL7+lOaRXsFK4TmsY
-	 5Sv41YMF4RxE7rcjUk4rxN6oUcsNvNj9UEcPZn7KREuskj+pSnqoJ8SMu9oq026u/CPMy
-	 51HVdrOCRoWRXHwtUNXuCHZsgvdlyIJZuHX17NEWmIrLpNM0kGhYdZSlS/wtuavKyufN8
-	 GwsE27aK3EEEToNW4AsEL9l7XDOx3Tcwacko4qw2+APiFxO0v8OowLQEDJ1O/QUDw2A==
+	bh=Rj/RZy2EuHmUtPS9ZM+rjSWa0nsJfPP7VezbyJuwPgo=;
+	b=bG8yWieFBxdzP3sWD+i09PZeIdaImhf/aPppBEWvvlAVEgJ/ndd2GHXPHwR+SAl+FfPQ
+	 KOqgO+iikbfND/RCLm7rQJ5yfyDeHMwASjupgZ5CKZUB3pVv/ZzIt/QE17bOOYqFLVViD
+	 QunECBzUpV8f24MpYE95v9qeLG1q4lrPtxYElL9b+mZVSg9mxO63+cqwQdoYY5BoUZgUc
+	 TUVa1kpYIoLXT3LZc2fx+UdY4lvqKXz73Z12ICSE4gzuIoKkvaf5iwGD8UFmq/TIWlKmd
+	 oOp05cqYV+LXP5myW3H/mWIiQAOo7eoW+VKkGObJ+wJR97AS1veRx0Lqvx7o45gvwig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaTjjQYD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c699Tw8u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7802606A327;
-	Wed, 16 Dec 2026 16:56:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F134B606A68C;
+	Wed, 16 Dec 2026 16:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaTjjQYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F1A1F00936;
-	Wed, 16 Dec 2026 16:56:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c699Tw8u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D23BD1F01565;
+	Wed, 16 Dec 2026 16:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440162;
-	bh=jOQlDB+obh2uDd/dZNWjEkv52g8DUiJu6bQhpvr1JKo=;
+	s=k20260515; t=1797440173;
+	bh=Rj/RZy2EuHmUtPS9ZM+rjSWa0nsJfPP7VezbyJuwPgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VaTjjQYDaaX3YB6x0bCUFG3yVcGdNT+jLNWZUOJaSG6CaZK37wKbk7JZhxeiiA8GA
-	 Q2hH2ViZ8jKSQvzAWnzn1vQnN8eoOv16bboPDsYqUIq4zUBsI3yAYHmCrCq2+NoUTQ
-	 Vsu1Cx1cLdpx79voABxgqAHLuYTIjmlcAvCM+FL0y2EJW/x1l0z8/hwmYGsEtfyvps
-	 aGCvd1T9gPoip/0k21pAa6ReSS0FrYjLf4zNT0kS2ZnFRudnAbO3xSP7K7j+jfGRQW
-	 /CRWqqhfnY8aW6fYQOCrL5R7q4qGkxwm2PRJd+ueW1bjHlahGrkJdWp08oInHIy977
-	 9LWr2bQKbnDQQ==
+	b=c699Tw8uQ/+ysptYjUxVoDVQLBqlOW80x2ShitfxcMtSmC2jWhUaXE9mLyttJcOzG
+	 NzAig/mN/ZsCmJRT1jVTmyPgJSXMLXVEb7wnTK7uV2nCMkqIYUVev00KBdnJQbtS/E
+	 gOFF+s4WYe9FhVDBtD4Bhy/L86PnzrPC9XrCgx+HCnqiwZvZ2NBYv+9972DHnGqurG
+	 jMaziR4TgwszkEU6Z7Gw/eYYBHS9drT957FJTYdHGrR+VQ1idTk3N5LZiChPrW/vQW
+	 +VNwaeg8IlwqSbpDVkQulgvL2K9M9apEuDxRbdwdPw9YdUO3rK5INXGB5+bmwhpLpa
+	 wHGYij2wgainA==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH v2 04/19] USB: serial: Register USB drivers with their owning module
-Date: Wed, 16 Dec 2026 18:55:24 +0200
-Message-ID: <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+Subject: [PATCH v2 02/19] Bluetooth: btusb: Fix MediaTek ISO claim locking
+Date: Wed, 16 Dec 2026 18:55:22 +0200
+Message-ID: <20261216-usb-fixes-v2-2-a9e33604eecc@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
@@ -97,71 +97,113 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-The USB-serial core allocates each USB driver on behalf of its serial
-module, which deregisters and frees it during module exit. Registering
-through usb_register() instead identifies the USB-serial core as its
-owner, so a module reference does not retain the driver's allocation.
+MediaTek ISO claims are performed from HCI setup work outside USB probe.
+Locking only the interface does not protect the claim against teardown
+of the parent device. Unconditionally waiting for the parent lock can
+deadlock with disconnect while it drains the setup work.
 
-Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-Keep the module name separate from the USB driver name so built-in drivers
-also link to the correct module.
+Resume the interface before acquiring the parent lock and use bounded
+retries to keep the interface locked while claiming it. Propagate resume
+and lock failures to setup, since controller setup requires the parent
+device. Keep a failed claim non-fatal: MT7663 and MT7668 leave interface
+2 to Wi-Fi.
 
-Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+Fixes: ceac1cb0259d ("Bluetooth: btusb: mediatek: add ISO data transmission functions")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/serial/usb-serial.c | 6 ++++--
- include/linux/usb/serial.h      | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ drivers/bluetooth/btusb_main.c | 53 +++++++++++++++++++++++++++++-------------
+ 1 file changed, 37 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 4a19621f08ba..8d5c98f37b70 100644
---- a/drivers/usb/serial/usb-serial.c
-+++ b/drivers/usb/serial/usb-serial.c
-@@ -1512,6 +1512,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-  * __usb_serial_register_drivers - register drivers for a usb-serial module
-  * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
-  * @owner: owning module
-+ * @mod_name: name of the module containing the serial drivers
-  * @name: name of the usb_driver for this set of @serial_drivers
-  * @id_table: list of all devices this @serial_drivers set binds to
-  *
-@@ -1519,7 +1520,8 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-  * creates a struct usb_driver with the name @name and id_table of @id_table.
-  */
- int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
--				  struct module *owner, const char *name,
-+				  struct module *owner, const char *mod_name,
-+				  const char *name,
- 				  const struct usb_device_id *id_table)
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 95398e2ca098..935db139176b 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -2995,40 +2995,54 @@ static int btusb_recv_event_realtek(struct hci_dev *hdev, struct sk_buff *skb)
+ 	return hci_recv_frame(hdev, skb);
+ }
+ 
+-static void btusb_mtk_claim_iso_intf(struct btusb_data *data)
++#define BTUSB_MTK_ISO_LOCK_TRIES	5
++static int btusb_mtk_claim_iso_intf(struct btusb_data *data)
  {
- 	int rc;
-@@ -1559,7 +1561,7 @@ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers
- 		}
+ 	struct btmtk_data *btmtk_data;
+-	int err;
++	int err, i;
+ 
+ 	if (!data->hdev)
+-		return;
++		return 0;
+ 
+ 	btmtk_data = hci_get_priv(data->hdev);
+ 	if (!btmtk_data)
+-		return;
++		return 0;
+ 
+ 	if (!btmtk_data->isopkt_intf) {
+ 		bt_dev_err(data->hdev, "Can't claim NULL iso interface");
+-		return;
++		return 0;
  	}
  
--	rc = usb_register(udriver);
-+	rc = usb_register_driver(udriver, owner, mod_name);
- 	if (rc)
- 		goto err_free_driver;
+-	/*
+-	 * The function usb_driver_claim_interface() is documented to need
+-	 * locks held if it's not called from a probe routine. The code here
+-	 * is called from the hci_power_on workqueue, so grab the lock.
+-	 */
++	err = usb_autopm_get_interface(data->intf);
++	if (err)
++		return err;
++
++	/* Disconnect may hold the parent lock while waiting for this work. */
++	for (i = 0; i < BTUSB_MTK_ISO_LOCK_TRIES; i++) {
++		err = usb_lock_device_for_reset(data->udev, data->intf);
++		if (err != -EBUSY)
++			break;
++	}
++	if (err)
++		goto put_interface;
++
+ 	device_lock(&btmtk_data->isopkt_intf->dev);
+ 	err = usb_driver_claim_interface(&btusb_driver,
+ 					 btmtk_data->isopkt_intf, data);
+ 	device_unlock(&btmtk_data->isopkt_intf->dev);
+-	if (err < 0) {
+-		btmtk_data->isopkt_intf = NULL;
++	if (err) {
++		/* MT7663 and MT7668 leave interface 2 to Wi-Fi. */
+ 		bt_dev_err(data->hdev, "Failed to claim iso interface: %d", err);
+-		return;
++		err = 0;
++	} else {
++		init_usb_anchor(&btmtk_data->isopkt_anchor);
++		set_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags);
+ 	}
  
-diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
-index 5866f19d3c7b..85003b847794 100644
---- a/include/linux/usb/serial.h
-+++ b/include/linux/usb/serial.h
-@@ -321,9 +321,11 @@ struct usb_serial_driver {
- 	container_of(d, struct usb_serial_driver, driver)
+-	set_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags);
+-	init_usb_anchor(&btmtk_data->isopkt_anchor);
++	usb_unlock_device(data->udev);
++put_interface:
++	usb_autopm_put_interface(data->intf);
++	return err;
+ }
  
- #define usb_serial_register_drivers(serial_drivers, name, id_table) \
--	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, name, id_table)
-+	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, \
-+				      KBUILD_MODNAME, name, id_table)
- int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
--				  struct module *owner, const char *name,
-+				  struct module *owner, const char *mod_name,
-+				  const char *name,
- 				  const struct usb_device_id *id_table);
- void usb_serial_deregister_drivers(struct usb_serial_driver *const serial_drivers[]);
- void usb_serial_port_softint(struct usb_serial_port *port);
+ static void btusb_mtk_release_iso_intf(struct hci_dev *hdev)
+@@ -3171,7 +3185,14 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
+ 	/* Claim ISO data interface and endpoint */
+ 	if (!test_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags)) {
+ 		btmtk_data->isopkt_intf = usb_ifnum_to_if(data->udev, MTK_ISO_IFNUM);
+-		btusb_mtk_claim_iso_intf(data);
++		err = btusb_mtk_claim_iso_intf(data);
++		if (!test_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags))
++			btmtk_data->isopkt_intf = NULL;
++		if (err) {
++			bt_dev_err(hdev, "Failed to resume or lock iso interface: %d",
++				   err);
++			return err;
++		}
+ 	}
+ 
+ 	err = btmtk_usb_setup(hdev);
 
 -- 
 2.56.1
