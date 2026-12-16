@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425243;
-	b=mBye7spsupu2I/tWf/ynaebd1tJYk5N0IEEcfbSsBhH3kP9PAH/P0yOmEn6QXMDRS51O
-	 lPlalCDv3Sqoe0qVxbI8Vq2ljfm4XY0E6IrYE+MS4mZM04xrnp6R/LUhk5+90i/0IDjDM
-	 HFKYImpI+vxDhHChi3lUvvY6j6OOfJkLnrRS4//+uim9zOVutXVi0dURKGn+TwtKNopMC
-	 2bwwI3VNpwy5Qm2k+fXJjPGuk2n4TS2A19wX39ND+boEwrp08uhWI4Le48he70zsiqSQW
-	 vAwTb6Ojzjkc462bqOQP3oZOHxfPQ0gdzpxmK0MWS/nwUtRaeYHBTOZVqMZCsF4Kziw==
+	t=1797425277;
+	b=WoF19ETIuQwKYWXjj1sn3LOh1yO5jdbWy0MqES+bPF3rpcfzK2L3Ke+jt3rcRoc4Rt7S
+	 q9l6vl3ZagYjlFr3lZ7Kd6/HjZrCFnAveqiypaMGcwYaW7fQ8u/a9sfmGbzHmGfAO2GBP
+	 pVoT52aJSNzaS9n0ofOT9EdjNcCYy3shLt9j7VH2x9fYZC5HRnW8SuNuhB3rZ2AHI56T3
+	 YSmmpp+FFQ+pJ8/CyAD8cnYtNLWMZ80qoCghtNUSNIhoJ7WQQJdcOhnftkIlPaTeWqMzK
+	 t9bnhkQAgTijKh+3dvY/mAsTEdb/z05KKGR9im6Vg23PqWaJYxI0N8yePCzeEhuOgRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425243;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=VxMhXRRHjaKZ/0yo5OuKZLWqcNNTdfgiMLSp70VsG0g=;
-	b=mKWHVaTBE0pANTxmcE1o2pZ8G7jvdvXJ0CzNg7YeToUJgGJJY1XzhWxf+QWEr+De0F6S
-	 fhTIiTaYO8+oneW+y8+PQElpwlLOq4h9mvPyohFknBwszp30Bwtx3+PriZbPEznZZ9J+3
-	 pbF7QQAfVh3hIlHr24TGZmqqZyfWeq1nZwMzbtpKY4tgy3ccBbFwVV+78G1QI2Sn7f72z
-	 9dSpFn8Yf6IYWeLXksnjbd/uNuYGbnaw12AKrsT8iEJFfuFE7o+Chd6dqrD/Etj+mPA3X
-	 yz72x22tJHy3cN9qGdHNtAxV3IU52ile3UfmIN1P//aZiB/A6vgg/yDkOhztQmCw4nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425277;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Z+TkDMbg0TO/LSK25JZCMJ7evWjc7XHwMXWuQV1nP0A=;
+	b=5j0qrV293ZdCgN4jQ61Af5iopPH3+Cc2dMuln+j2whi2rPtnbYFmrYCqvIGykZA4sdSz
+	 IdUWOvCh8G5QS/7VHdo50+AEtigohhS20oKdrfymSk76nb0Q3AhgSm2rJIzmU+JgOeAN2
+	 UXpkfpNLxl8J2YhsGYmv06Jof7/2FiXzst4xOBmVYHSo0FITBxpBQCOOthum+GhtzZ697
+	 7AmGqprxkdOfDzACYm0fZKfJCJPHMj2vWrQ4BQy2fpChuunFo2umK8bnDN1nYZgrUR7YJ
+	 TUpUn1HfW3glscXTdOrPymGlySCco/vyIZzBeLeB/LhZ8UtqdeU5e0hOBVMpBUJf+lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wYoEceLb;
-	arc=none smtp.remote-ip=57.103.72.75
-Received: from outbound.ms.icloud.com (ms-2005b-snip4-2.eps.apple.com [57.103.72.75])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgmoDx4m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55ABA606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55ABA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32CE606A31D;
+	Wed, 16 Dec 2026 12:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wYoEceLb
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPS id 166EF1800237;
-	Wed, 16 Dec 2026 12:47:18 +0000 (UTC)
-X-ICL-RepId: 01a27ee4-932c-71d5-a8d5-dd39a543823b
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797425241; x=1828961241; bh=VxMhXRRHjaKZ/0yo5OuKZLWqcNNTdfgiMLSp70VsG0g=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=wYoEceLb0bTQgTOJBns3s7mTfCOhKiO6kAcqNYfbKRmvZ4pYP/NhKUyernRm7TCTzIDoqApYlleNfK8Uo3125zFd2O5etH/6iQYUQ4gBmRvELqN9mQKvRdofv2RSbNqF9dts/of1ccWYmlRoQTwOKq3dk9RzU91JqZy2PFOW4iG01jGmJFXqYdVNjUY46B3xjMMdVeBLtJ8W+8BgKSPG0iPQ/VBIZJMh8vh2HZCP+fD6Hq3DFHJNW6kyutmBcTCh8+dvGwwlB6OcFywTygFUb+q4UgSJr1mFDTXCtiI2BMkQR5UlK2i0Qv+wpqiIHGYwtiIkX/Y3FmFd8NDduNE/0A==
-Received: from fedora (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPSA id 044E61802283;
-	Wed, 16 Dec 2026 12:47:12 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: miklos@szeredi.hu,
-	joannelkoong@gmail.com
-Cc: jlayton@kernel.org,
-	fuse-devel@lists.linux.dev,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Subject: [PATCH v2] fuse: check the file's errseq cursor in fuse_flush()
-Date: Wed, 16 Dec 2026 20:46:58 +0800
-Message-ID: <20261216124658.524628-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201100323.2958149-1-kurath0307@icloud.com>
-References: <20261201100323.2958149-1-kurath0307@icloud.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgmoDx4m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EBAA1F00936;
+	Wed, 16 Dec 2026 12:47:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797425277;
+	bh=Z+TkDMbg0TO/LSK25JZCMJ7evWjc7XHwMXWuQV1nP0A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UgmoDx4mwZkVIaKx0iN9uPF1bVb7LZsb45idmpfpiiVIsDfB9JYmoWSvsPS0dj3md
+	 3xpd4C5kgkpGko66Cm8XQsOPBTLZIX0UcPK315oygZmnfWYUVqwDtsx0ihkrLycNu/
+	 qBSJ+MgoFwMKixCZkHxPYXn5UmFB2zTBePimE8UVYvn/DQnH9Hko+7InnddRI9oPxn
+	 CTQyyRWCCBTQsUCUG9X29CWBRtupVw6oCTe5DUPHwNIcg9XOF67If77UO7QSFwgDPT
+	 7BYrd0CbRnRU8CCG7axo7Ea8Loa4a9Oybik2cmSpx6oI5rkZLsfo3PoWSlbih4zKwC
+	 8Jl/GlFa83oIQ==
+Subject: Re: [PATCH net-next v3 1/3] net: multicast: keep source filter state
+ when adding a source fails
+From: netdev-bot+sashiko@kernel.org
+To: x-professor@outlook.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, hannes@cmpxchg.org, mhocko@kernel.org,
+ roman.gushchin@linux.dev, shakeel.butt@linux.dev, muchun.song@linux.dev,
+ cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 12:47:56 +0000
+Message-ID: <179742527614.3136.10201175267494311712@kernel.org>
+In-Reply-To: <20261213144523.2577371-2-x-professor@outlook.com>
+References: <20261213144523.2577371-2-x-professor@outlook.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,123 +65,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: GFkQo6VkTbjxLdLm4r6hpHcTGqJ_nfFJ
-X-Authority-Info-Out: v=2.4 cv=Du/Da2/+ c=1 sm=1 tr=0 ts=6b228858
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22
- a=__9QxtVTdCNDNBp0H-tI:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8 a=pGLkceISAAAA:8
- a=qlH5jJQ--GXQXiI9uTkA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX6rBYmJXg2AAi
- Ae5jqzHDczYoiKPSXItY33rl3gfACOnOIqZ8oe0d/N8sTzHL2bEYlcCeJxBJEe553B9skt5xKkh
- SfxeSYOdFD5NU0XM3n7PyYjs82rQFyz2drU1ezy8EZxAuTt0+OFGlQmjR2KDSyGgnKTnE8XlRZb
- 1gHFEeQfRqqB/a6hgSha+QH8Z3AgUZ9uK0BvN7IY8T1LfYOFBCVdBIwOZ9AD+hJVtRfPfyZABBA
- IKJqN4bMH2aS6D3hIeUz0dY0rDRZ3yuFS30CEnKvlWOn+rW4zVF4gBiCQCSloZomuJrhXMOBXlA
- b8wr77Ae49jDPxGzBbgImEilUxaZVIw2lSekpKkLBTyx+Q/DDO3bKUg6Pl14+U=
-X-Proofpoint-GUID: GFkQo6VkTbjxLdLm4r6hpHcTGqJ_nfFJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX5vZCh+Oq0jrf
- mVEkjCrAn+iYQ/GL++/9eUFyYUGZDR+w85vP9DG3zSapdWDXnQigY54vke1cUwCl+7HPJIvUE90
- f2TJGBczkcDxTvF3WB+AtdoF3rQvpVo=
-X-JNJ: AAAAAAABmIL8enU/OoFGMOIUVdUZKtRDTp+HKI7uGn4ZPWgZqy6QoTBl9aAvd01A+3Ltds
- Ww2zho8KP7mO2QZUUjQ3NfOTMuU1xkFqS2tB2KLOwTc90M+BigA58hN0kiDCBLk90cRdaF
- 5Np0kjFIKKEElR3JAb4QPFNEMptSg3zIlvTVZ25P24z1UzSuXBu0WJsvMBTCeU5Du7wS0N
- uVyOTU3ghfaJuk0HFaerU6321NGBqNOS1or2xGLb8/YBAYlgAJ4wnwoIwgITp7DlIhTGhp
- EBVXLWiE4iLoKFiqk+4hcVKWleAj3FcBydpaZ7QOIbn/69FVZ2zkH3b60cC2KKzqft9C4q
- pavsWj8udsTUV/rXbQ1mtwUNeIbebvVpv6VRSVYQPgHTgB3FBuZ+C4ERVC08/58fOZxUL4
- Yj9CfHsKbC4ig1ongA12hsV401im7IHTW64BGbSSFU5mHNzZc9Lv7GPTMCGFBxZhPZWJYX
- 4gntlvfQwaRw/aWh/SkVzNL0LNpEHk7ha471ZMqXk2e1vMa6TQpRTjnXoYR1Y38XeMRBHC
- hYgrC2PSzVmjzDAhLyBC0rQx03FkZ7DozxrMOGauKZmK9sRB6giv1B1Z4LCPrBuFJ0/VEr
- jn3i4vh4zVJ7e4JJqJeo128W6DRXm6evLfnF83ek+Tfpd8oILIR5pBHIJzc/Dt8aVBTn+E
- 4nQz2FcF6a75obbKdI+GTjQ/W5oOehrDxNV9WibCV+N1IOr1LS4/e+jdLAXobrzHDBbCn1
- N2lSjLKKO0QOx8xNWeKRRcVWVQyz4L4gRRO7oCrOcsQcNm48q0c4HhkcBez9AGgiKOht/C
- F2dAxy693ft2Yf5mz8soBW9+3hNFtUEb9V5z+lq54rr4fIMe/gZgeRmfvVIux/NtIqCQJ4
- MwUcNFzoZYtymt8t+zk+BNN8dM00VaDP4c8RQQDA+StReQ13+K/hxJZpIMRGXd4eOV/E/u
- 5yguHrr2LcH6QfFcfea/W9Vkder2VsgvvTyJRCeW+FlLozNg15nrh6DNY+NkgWrf4MfwoA
- z6ZhVp2GufbDDsXNsKeMRrV+OdyS9YoLsCQcnkCNUXUpSlqDQb+BvDA8a9gV7nzqqfAJa1
- P+eN09Y4nDsg7b47U0aVeKOqiOOK3kRDoQlZhZofVknlUTWI7Fo7P4Lb2vKunidI8RmsuS
- Wb3hpXzFbOFIJCKoTrCArrpatRYhbfe02aYBQ7ySB2faSBL8ezgm/v250a6N9J3nk/+PYq
- BNrmZPcChXYaotkks4NQiz6xPTq8Vt6OLt045rfID4GZ5TOMU+t4YJmPKVe6EVuKdXXFol
- xxlNZbAVrcuHw=
 
-fuse_flush() reports a write-back error at close() through the
-mapping's AS_EIO/AS_ENOSPC flags.  Another call whose write-out waits
-for the data and checks those flags clears them, and the close() that
-follows returns 0.  Since commit 0c58a97f919c ("fuse: remove tmp folio
-for writebacks and internal rb tree") the write-back of a page ends
-only when the server has answered, so these write-outs now take the
-error of data written just before them:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
- - the write-out before a SETATTR that changes mode, owner or times
-   (fuse_do_setattr()), for futimens() and fchmod();
- - fuse_writeback_range(), for copy_file_range() with the file as
-   source or destination and for fallocate() with PUNCH_HOLE or
-   ZERO_RANGE.
+Low priority / nit picks for your consideration:
 
-Before that commit the same happened when background write-back had
-failed before the write-out, and it still happens after an fsync()
-through another file.  A program that treats a failure to set times
-as cosmetic, such as mv across file systems, then takes its data for
-stored and removes the source.
+- [Low] The patch fixes a user-visible bug but has no Fixes: tag and no
+  Cc: stable.
+- [Low] The patch makes -ESRCH from ip_mc_add_src() an expected, non-
+  fatal result.
 
-Check the file's errseq cursor as well, for a file opened for writing,
-so that close() reports the error whichever call took it from the
-flags.  Check it without advancing it: a duplicate or a forked child
-shares the file, and its close must not take the error from the
-writer's fsync().
+--
 
-Found with a test FUSE file system that fails write-back requests, and
-reproduced with fuse-overlayfs over a full upper directory.  Assisted
-by Claude Code.
+net: multicast: keep source filter state when adding a source fails
 
-Tested on v7.4-rc7 in an x86_64 KVM guest with fuse-overlayfs 1.16
-over a full tmpfs: close() now returns ENOSPC after each of the calls
-above, after a failed background write-back followed by futimens(),
-and after an fsync() through another file, where it returned 0; mv
-reports the failed close, exits 1 and keeps its source.  A close()
-after the writer's own fsync() still returns 0, and the writer's
-fsync() still returns ENOSPC after a duplicate's close, a child's
-close or a child's exit.  A program that checks both the attribute
-call and close() sees the error from both.
+This patch changes ip_mc_source() and ip6_mc_source() to allocate the
+socket source list before changing any state. The mode switch for an empty
+filter now happens in the same ip_mc_add_src()/ip6_mc_add_src() call that
+adds the first source, and device update errors are returned except for
+-ESRCH. If the source cannot be added, the setsockopt() callers also drop
+a membership they created in the same call.
 
-Fixes: 0c58a97f919c ("fuse: remove tmp folio for writebacks and internal rb tree")
-Closes: https://lore.kernel.org/r/20261201100323.2958149-1-kurath0307@icloud.com/
-Suggested-by: Joanne Koong <joannelkoong@gmail.com>
-Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
----
+> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
 
-Notes:
-    v2: check the file's errseq cursor in fuse_flush() instead of keeping
-    the error on the mapping in fuse_do_setattr() (Joanne Koong); this
-    also covers copy_file_range() and fallocate() (Eric Yun Lin Chiang)
-    and a failed background write-back.
-    v1: https://lore.kernel.org/r/20261201101031.2981145-1-kurath0307@icloud.com/
+[Severity: Low]
+Should this have a Fixes: tag and Cc: stable?
 
- fs/fuse/file.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+The commit message describes a reproducible loss of multicast reception
+after a failed MCAST_JOIN_SOURCE_GROUP:
 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index c64b2a8b5..2780322fc 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -492,6 +492,17 @@ static int fuse_flush(struct file *file, fl_owner_t id)
- 		return err;
- 
- 	err = filemap_check_errors(file->f_mapping);
-+	/*
-+	 * A write-out made for another call (before a SETATTR, in
-+	 * fuse_writeback_range(), or for an fsync() through another file) may
-+	 * have taken a write-back error from the mapping's flags.  The file's
-+	 * errseq cursor still sees it.  Check it without advancing it, so that
-+	 * the close of a duplicate or of a forked child does not take the
-+	 * error from the writer's fsync().
-+	 */
-+	if (file->f_mode & FMODE_WRITE)
-+		err = filemap_check_wb_err(file->f_mapping,
-+					   READ_ONCE(file->f_wb_err)) ?: err;
- 	if (err)
- 		return err;
- 
+    in a QEMU guest it received 4 of 4 datagrams before the call and 0
+    of 4 after it.
+
+The mode switch done before sock_kmalloc() and the ignored return value of
+ip_mc_add_src()/ip6_mc_add_src() both go back to the original
+implementation. The patch does not depend on the memcg accounting patches
+that follow it, so it looks like a backport candidate. The tag block has
+only Signed-off-by.
+
+> diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
+> index 1af7d6dc5271f..3c414524d53ac 100644
+> --- a/net/ipv4/igmp.c
+> +++ b/net/ipv4/igmp.c
+
+[ ... ]
+
+> @@ -2629,9 +2621,22 @@ int ip_mc_source(int add, int omode, struct sock *sk, struct
+>  	}
+>  	newpsl->sl_addr[i - 1] = mreqs->imr_sourceaddr;
+>  
+> -	/* update the interface list */
+> -	ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 1,
+> -		&mreqs->imr_sourceaddr, 1);
+> +	/* update the interface list; an empty filter takes the new mode
+> +	 * together with its first source
+> +	 */
+> +	err = ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 1,
+> +			    &mreqs->imr_sourceaddr, pmc->sfmode == omode);
+> +	/* -ESRCH: no device entry for the group, update the socket only */
+> +	if (err && err != -ESRCH) {
+
+[Severity: Low]
+This isn't a bug, but the callees that return -ESRCH still describe that
+return as a bug.
+
+In net/ipv4/igmp.c, both ip_mc_add_src() and ip_mc_del_src() have:
+
+    if (!pmc) {
+        /* MCA not found?? bug */
+        rcu_read_unlock();
+        return -ESRCH;
+    }
+
+ip_mc_source() now treats -ESRCH from ip_mc_add_src() as an expected case
+(the MTU cycle described in the commit message). The new mode switch code
+can also reach the same path through ip_mc_del_src().
+
+Could those comments be updated to match the new contract? A later change
+that trusts the callee comment and adds a WARN or changes the return code
+would break this -ESRCH exception.
+
+ip6_mc_add_src() and ip6_mc_del_src() in net/ipv6/mcast.c don't document
+this contract at all, while ip6_mc_source() now relies on it the same way.
+
+> +		sock_kfree_s(sk, newpsl,
+> +			     struct_size(newpsl, sl_addr, newpsl->sl_max));
+> +		goto done;
+> +	}
+> +	if (pmc->sfmode != omode) {
+> +		ip_mc_del_src(in_dev, &mreqs->imr_multiaddr, pmc->sfmode, 0,
+> +			      NULL, 0);
+> +		pmc->sfmode = omode;
+> +	}
+
+[ ... ]
+
+> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
+> index 03138d1d850d2..da456f006f859 100644
+> --- a/net/ipv6/mcast.c
+> +++ b/net/ipv6/mcast.c
+
+[ ... ]
+
+> @@ -485,8 +478,21 @@ int ip6_mc_source(int add, int omode, struct sock *sk,
+>  	}
+>  	newpsl->sl_addr[i - 1] = *source;
+>  
+> -	/* update the interface list */
+> -	ip6_mc_add_src(idev, group, omode, 1, source, 1);
+> +	/* update the interface list; an empty filter takes the new mode
+> +	 * together with its first source
+> +	 */
+> +	err = ip6_mc_add_src(idev, group, omode, 1, source,
+> +			     pmc->sfmode == omode);
+> +	/* -ESRCH: no device entry for the group, update the socket only */
+> +	if (err && err != -ESRCH) {
+
+[ ... ]
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213144523.2577371-1-x-professor%40outlook.com
