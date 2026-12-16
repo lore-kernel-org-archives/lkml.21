@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437236;
-	b=U3PFs3j6jvWWACrjqOihkiLllN60r/+lupPIdR4S3XprMzhASk57zbpHaoY6p/8q/jAO
-	 WRzng9UtS/loEHort4tMmDLbN5XReHxhvWRLE4iF6A65hARGwvh6UULd77Zuy5Z4B97fy
-	 2MtFJF/QYRE+Bk7E8un1qPrPhdBUWnspvO7rEali8G9AyLOvyUSV5K4pltoxyfEbgy87Q
-	 1ZfyTo/lBdfWch73SrxZUR5bq+rbiVGuWzTKDkbVuAoKM5j8/c7jcax14cmtcJ6+mZfv9
-	 N1+g9gt19z+i9IDNq62VQpfOVajzhNs3UyNutS3SnIhOE50Drmtr+cBZ9x7zKUL47BA==
+	t=1797437239;
+	b=ch2R343eaDc9cUKiWOnWjqWe4QrbSOK2JfpY79hW4Ef4ug6saf9j/UppjlfHezD8QhdC
+	 Ev/40rRig49iYheqtdE2QbQ/ss92Nqd+OPpREwAX53ASuBQxBgSNxIvRtUbr5DlZS4VLC
+	 j3ncp2/5mhQkl8XK0d3n0JChJuJ+2RLehnyksHqOruEsoFinAyCikQJqCHk3tuU0NOtUf
+	 wTSdDyC6j26/MYwoNLDNZuklaHVSuoavdOzXDuJEMkjw4xMcCzXqnDOk0lphcnLrvXcuc
+	 G1ETG5vfwPezaV3oFgluMMHFJmBGoceKmgN4CXZwu1Za0Kl9I4+16nd4fZIEzT2azLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437236;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437239;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=I9zFpp6tuGWGa5oW5nPrwiqRb+FQYc2/ybCoI/E14Fw=;
-	b=BzSxNJ6cY4juZUoZCbdQGEeWSwtADjgXJk51Qahzt4XQOpBV/NARWgTI9QTT2AktYdSj
-	 BemC/o2bTu8EOoBlsNTci2EipiAUPqtKCgaPlU1zAL9YeJJE9KsZfKK0dMw51tn1zqXm3
-	 fiQJH/lqc4m6DhExzM1C1mkBa8D01aAqDbdvc+ilYkcCcUIO9NfTbU+FsYnREh7UJvbRj
-	 1MuIjq+h74O3pX92s4QRzpKtrnlxSwaqv73JOgx575cIq3FFpxQFCzBPQ6pYhwaxKms8F
-	 RGDpCkCc5xXpRnySKkQCHCpmya1ypWOlkxPDiGch4/KbdSK0iyDWuG04umq2fB+P87g==
+	bh=ZZ2FXWQhTPw4BBdXEf2wEMy5O2gSNQE+WVkQAer0pP4=;
+	b=s4hJgaS3xJ/G7JXxAxmRdE+Q+1Djumsr2Tc5T+968/GWS4HalQAWBeZGXlKedTMs9YKV
+	 o02ewH7abAY4VldoQm+c7qhoq2RkDex4M2XT6P/A/oeKlYv9HN3TGUck/IkoeEwORL99c
+	 9dPuQPXBydsgRrlAlSIAOwE/rn2FFXNl7c6gTVDlWLKz8qL9NfVZw6I8858tUIBAAlTJW
+	 RVVAKX1YXFjMrxqEyVUVmYqZ/wYfBfwTxrK8cWCqfa+xOK6m6xhLu0Foe6use079d8W7y
+	 eWgnchd8X8HR8NDkXkb/LlVIbIeI3WJdIFMolfK3jkB+1QKfy48EQBzsk6YrG11jz5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NXb5kClI;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=PCVAGabQ;
-	arc=none smtp.remote-ip=125.209.209.51
-Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEtZMVVm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53A3606A6A2
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53A3606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CEF606A6A2;
+	Wed, 16 Dec 2026 16:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NXb5kClI;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=PCVAGabQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1797437227;
-	bh=j9Bf6bitj3jyad/ciIxjrrAIhaLfzf4WJuFGjaRbHY4=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=NXb5kClIUH1Rn73dHWzkjAhPF+e1GE2z8pKl0B2Va5ArahN0VwjyopydgVt2RBOwR
-	 yxcMlrsjZa1twnAmUsuoWu/CNVmAxHh8+vHnSiAXHlhvvQ+VNxZq5cHU91dtetpyXq
-	 kz1SFgKMBK2mlzUmxxb27OcDikj2Koy/Mhlj2b9Oe2UDGTl6qP0ZIpktfKz/Vns+qQ
-	 Mmpq3Wb2i96dkUlcY51XLci8rt5+XPXTGGEpyCdebb18XdnMbIVW9O1uaT6RTp7aqy
-	 7g2p7XE5ow0hL26JXYRB2KPr8xnLecaiP1tAeb0BrMMM2ZnRi0fVsm7Sh5CrKBqPF/
-	 pV1OLcbND25lA==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id d7sNmt+DQle3wwIP7uruKg
-  for <linux-kernel@vger.kernel.org>;
-  Wed, 16 Dec 2026 16:07:07 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797437227; bh=j9Bf6bitj3jyad/ciIxjrrAIhaLfzf4WJuFGjaRbHY4=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=PCVAGabQEfv/suozxHP4ENPHZINB4ZqWf4MJfKt/HwbsOD+n8tCpPVjh9kG430TFV
-	 Wtguav9f1e8WabwllFgkMonp2hFRP9xD/gi+sdmlRQ3kTbkYs/ikiRZdc+XCUPV36o
-	 PzW8inN7tjlFJuIyQkKt7w4glx5mygDn/x01ciQrydm5lqi7D1HVtjeL3BKlMX3rbT
-	 YdGZZnnWc/bamtxOcuR9qbCSM8eMAYtJ8E1uWuzzQ32xjtObcm7yIJOZu/nIzo/KJQ
-	 VQ2z5tAzji4KEwWqXnuztJz+s/KpYY/HxYfyPwY/O0LZgnKoPyG4VEwetj4peDHlON
-	 1nBl7VHqH6wmQ==
-X-Session-ID: wKzYknjuSZStPWl4RMw8+A
-X-Works-Send-Opt: w/bXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA3YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: YdKmFAblFqJZ+HmrKo2d+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id wKzYknjuSZStPWl4RMw8+A
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Wed, 16 Dec 2026 16:07:06 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Dave Kleikamp <shaggy@kernel.org>
-Cc: jfs-discussion@lists.sourceforge.net,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RESEND] jfs: validate directory entry name slot chains
-Date: Thu, 17 Dec 2026 01:07:06 +0900
-Message-ID: <179743653918.1705249.15836874269447013909@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEtZMVVm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9AD51F00936;
+	Wed, 16 Dec 2026 16:07:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437239;
+	bh=ZZ2FXWQhTPw4BBdXEf2wEMy5O2gSNQE+WVkQAer0pP4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MEtZMVVmx2/6d5DYsMPgiUanxhOGvrfOpc+C/SAAlRpWHFrQaXB5hXEui5tvIqdv/
+	 pMGX2B4AoDDlD+liG8vaF6v5ER0pPypnJadgP2djN943BesJisbFMjn1ei1QkMvzQg
+	 wGpjidegQdGOQE8+cxX7O8zqMJYBlc7sK5tfqoDluTFaxLvGxePLtWeJTKp625x/uo
+	 4Zg5mVQjWr9QjzpfZPA4jHh+YVem33h12y71B6Zf1CqlG3/hOUulLeHgXiCHLkfOmp
+	 9LuFsLvMPzvGyambtkACMYDbUlIpBXjUmMjIdVLt+BuD2hbhc5uYDt/4DabReqPQv2
+	 PLRRQGmNwShLw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v4 3/6] tracing: Roll back soft-mode refs on register failure
+Date: Thu, 17 Dec 2026 01:07:16 +0900
+Message-ID: <20261216144524.46878-4-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261216144524.46878-1-mhiramat@kernel.org>
+References: <20261216144524.46878-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,157 +58,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-check_dtpage() validates sorted table entry heads and the free list, but
-not continuation slots used by entry names. A corrupt external directory
-page can give a long name a negative next slot. ciCompare() then follows
-it outside the slot array:
+In __ftrace_event_enable_disable(), when enabling an event in soft mode
+(soft_disable == 1), file->sm_ref is incremented,
+trace_buffered_event_enable() is called, and
+EVENT_FILE_FL_SOFT_DISABLED_BIT is set before calling
+call->class->reg(call, TRACE_REG_REGISTER, file). If reg() fails, none of
+these soft-mode updates are rolled back.
 
-  UBSAN: array-index-out-of-bounds in fs/jfs/jfs_dtree.c:3462:34
-  index -128 is out of range for type 'dtslot [128]'
-  Call Trace:
-   dtSearch (fs/jfs/jfs_dtree.c:3462 fs/jfs/jfs_dtree.c:642)
-   jfs_lookup (fs/jfs/namei.c:1464)
-   lookup_open (fs/namei.c:4536)
-   path_openat (fs/namei.c:4774 fs/namei.c:5013)
+Leaking trace_buffered_event_ref permanently pins the per-CPU temporary
+event pages, and leaking file->sm_ref allows a subsequent soft-mode enable
+on the same file to bypass TRACE_REG_REGISTER via the refcount fast path
+(sm_ref > 1). Moreover, if the event is later enabled and the trace
+instance is removed, event_trace_del_tracer() sees a stale sm_ref > 0,
+skips TRACE_REG_UNREGISTER, and frees trace_event_file while it is still
+linked to the event, causing a use-after-free.
 
-Pass the directory-index mode to the page validator so it can determine
-the leaf head capacity. Walk each name chain, reject slots that are out
-of the data area or already in use, and require the final slot to
-terminate the chain.
+Deferring trace_buffered_event_enable() until after call->class->reg()
+succeeds also avoids per-CPU page allocation and IPI/RCU teardown under
+event_mutex on failure; trace_event_buffer_lock_reserve() safely falls
+back to __trace_buffer_lock_reserve() when trace_buffered_event is NULL.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Reproducer (using trace-events-sample module to fail register_fprobe()):
+
+  cd /sys/kernel/tracing
+  modprobe trace-events-sample
+  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
+  rmmod trace-events-sample
+  mkdir instances/B
+  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
+  cat instances/B/events/fprobes/testfp/enable
+  modprobe trace-events-sample
+  echo 1 > instances/B/events/fprobes/testfp/enable
+  rmdir instances/B
+  sleep 2
+  echo > dynamic_events
+
+Before:
+  1) After the failed trigger write (-ENOENT),
+     `cat instances/B/events/fprobes/testfp/enable` prints:
+       0*
+  2) `rmdir instances/B` skips TRACE_REG_UNREGISTER due to stale
+     sm_ref == 1 and frees trace_event_file while it is still linked to
+     testfp, causing a use-after-free when sample_timer_cb fires and
+     leaving `echo > dynamic_events` failing with -EBUSY.
+
+Expected:
+  1) After the failed trigger write (-ENOENT),
+     `cat instances/B/events/fprobes/testfp/enable` prints:
+       0
+  2) `rmdir instances/B` cleanly unregisters testfp before freeing
+     trace_event_file, and `echo > dynamic_events` succeeds with no
+     warnings or use-after-free.
+
+Defer trace_buffered_event_enable() until after registration succeeds,
+and clear EVENT_FILE_FL_SOFT_DISABLED_BIT and decrement file->sm_ref on
+registration failure.
+
+Fixes: 1cf4c0732db3 ("tracing: Modify soft-mode only if there's no other referrer")
+Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
-RESEND: no changes. The first posting on 2 Dec 2026 went only to
-jfs-discussion, which lore.kernel.org does not archive, so this adds
-linux-fsdevel and LKML. It still applies to mainline 0f2b538a0e69.
+Changes in v4:
+ - Split trace_events.c soft-mode rollback out of v3 [4/4] into a
+   separate patch and update the commit description and reproducer.
+Changes in v2:
+ - Defer trace_buffered_event_enable() until after call->class->reg()
+   succeeds to avoid per-CPU page and IPI/RCU teardown churn on error.
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+ kernel/trace/trace_events.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-The reproducer creates and mounts a crafted JFS image, then looks up a
-name in an external directory leaf whose continuation index is invalid.
-Mounting the image requires root in the initial namespace.
-
-The patch was tested on v7.4-rc5 and rebased onto mainline commit
-693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard IRQs
-disabled"), where it also builds successfully.
-
- fs/jfs/jfs_dtree.c | 50 +++++++++++++++++++++++++++++++++++++++++++---
- fs/jfs/jfs_dtree.h |  2 --
- 2 files changed, 47 insertions(+), 5 deletions(-)
-
-diff --git a/fs/jfs/jfs_dtree.c b/fs/jfs/jfs_dtree.c
-index 8ce6e4458cc2..0d64fcf491df 100644
---- a/fs/jfs/jfs_dtree.c
-+++ b/fs/jfs/jfs_dtree.c
-@@ -115,7 +115,7 @@ struct dtsplit {
- do {									\
- 	BT_GETPAGE(IP, BN, MP, dtpage_t, SIZE, P, RC, i_dtroot);	\
- 	if (!(RC)) {							\
--		if ((BN) && !check_dtpage(P)) {				\
-+		if ((BN) && !check_dtpage(P, DO_INDEX(IP))) {		\
- 			BT_PUTPAGE(MP);					\
- 			jfs_error((IP)->i_sb,				\
- 				  "DT_GETPAGE: dtree page corrupt\n");	\
-@@ -134,6 +134,8 @@ do {									\
- /*
-  * forward references
-  */
-+static bool check_dtpage(dtpage_t *p, bool indexed);
-+
- static int dtSplitUp(tid_t tid, struct inode *ip,
- 		     struct dtsplit * split, struct btstack * btstack);
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index f33fd00d2604..294f1688a8b1 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -884,12 +884,8 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
+ 		 */
+ 		if (!soft_disable)
+ 			clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
+-		else {
+-			if (atomic_inc_return(&file->sm_ref) > 1)
+-				break;
+-			/* Enable use of trace_buffered_event */
+-			trace_buffered_event_enable();
+-		}
++		else if (atomic_inc_return(&file->sm_ref) > 1)
++			break;
  
-@@ -4381,7 +4383,7 @@ bool check_dtroot(dtroot_t *p)
- 	return true;
- }
- 
--bool check_dtpage(dtpage_t *p)
-+static bool check_dtpage(dtpage_t *p, bool indexed)
- {
- 	DECLARE_BITMAP(bitmap, DTPAGEMAXSLOT) = {0};
- 	const int stblsize = ((PSIZE >> L2DTSLOTSIZE) + 31) >> L2DTSLOTSIZE;
-@@ -4436,6 +4438,10 @@ bool check_dtpage(dtpage_t *p)
+ 		if (!(file->flags & EVENT_FILE_FL_ENABLED)) {
+ 			bool cmd = false, tgid = false;
+@@ -922,6 +918,11 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
+ 						  &file->flags);
+ 					tracing_stop_tgid_record();
+ 				}
++				if (soft_disable) {
++					clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
++						  &file->flags);
++					atomic_dec(&file->sm_ref);
++				}
+ 				pr_info("event trace: Could not enable event "
+ 					"%s\n", trace_event_name(call));
+ 				break;
+@@ -931,6 +932,9 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
+ 			/* WAS_ENABLED gets set but never cleared. */
+ 			set_bit(EVENT_FILE_FL_WAS_ENABLED_BIT, &file->flags);
  		}
- 
- 		/* The last node in the free list must terminate with next = -1 */
-+		if (unlikely(__test_and_set_bit(fsi, bitmap))) {
-+			jfs_err("duplicate index%d in slot in dtpage\n", fsi);
-+			return false;
-+		}
- 		if (unlikely(p->slot[fsi].next != -1)) {
- 			jfs_err("Bad next:%d of the last slot in dtpage\n",
- 					p->slot[fsi].next);
-@@ -4464,9 +4470,11 @@ bool check_dtpage(dtpage_t *p)
- 	 */
- 	for (i = 0; i < p->header.nextindex; i++) {
- 		int idx = DT_GETSTBL(p)[i];
-+		int next;
-+		unsigned int headlen, namlen;
- 
- 		/* Check if index is out of valid data slot range */
--		if (unlikely(idx < 1 || idx >= DTPAGEMAXSLOT)) {
-+		if (unlikely(idx < 1 || idx >= p->header.stblindex)) {
- 			jfs_err("Bad stbl[%d] index:%d (stblindex %d) in dtpage\n",
- 					i, idx, p->header.stblindex);
- 			return false;
-@@ -4477,6 +4485,42 @@ bool check_dtpage(dtpage_t *p)
- 			jfs_err("Duplicate index:%d in stbl of dtpage\n", idx);
- 			return false;
- 		}
-+
-+		if (p->header.flag & BT_LEAF) {
-+			struct ldtentry *entry = (struct ldtentry *)&p->slot[idx];
-+
-+			next = entry->next;
-+			namlen = entry->namlen;
-+			headlen = indexed ? DTLHDRDATALEN :
-+					DTLHDRDATALEN_LEGACY;
-+		} else {
-+			struct idtentry *entry = (struct idtentry *)&p->slot[idx];
-+
-+			next = entry->next;
-+			namlen = entry->namlen;
-+			headlen = DTIHDRDATALEN;
-+		}
-+
-+		namlen -= min(namlen, headlen);
-+		while (namlen) {
-+			if (unlikely(next < 1 || next >= p->header.stblindex)) {
-+				jfs_err("Bad next:%d in dtpage entry %d\n", next, idx);
-+				return false;
-+			}
-+			if (unlikely(__test_and_set_bit(next, bitmap))) {
-+				jfs_err("Duplicate index:%d in dtpage entry %d\n",
-+					next, idx);
-+				return false;
-+			}
-+
-+			namlen -= min_t(unsigned int, namlen, DTSLOTDATALEN);
-+			next = p->slot[next].next;
-+		}
-+
-+		if (unlikely(next != -1)) {
-+			jfs_err("Bad final next:%d in dtpage entry %d\n", next, idx);
-+			return false;
-+		}
++		if (soft_disable)
++			/* Enable use of trace_buffered_event */
++			trace_buffered_event_enable();
+ 		break;
  	}
  
- 	return true;
-diff --git a/fs/jfs/jfs_dtree.h b/fs/jfs/jfs_dtree.h
-index dfc87b6690a9..94dc16123c87 100644
---- a/fs/jfs/jfs_dtree.h
-+++ b/fs/jfs/jfs_dtree.h
-@@ -255,6 +255,4 @@ extern int dtModify(tid_t tid, struct inode *ip, struct component_name * key,
- extern int jfs_readdir(struct file *file, struct dir_context *ctx);
- 
- extern bool check_dtroot(dtroot_t *p);
--
--extern bool check_dtpage(dtpage_t *p);
- #endif				/* !_H_JFS_DTREE */
 -- 
 2.43.0
 
