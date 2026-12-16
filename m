@@ -1,58 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417396;
-	b=CdxQH7sGltsHxbDi7Y3UI5DFQr5cZG8ar7bKeau5oApDeasQqpytWaiwLiAKz2jC8Lwd
-	 T+JWCeNFEX6xHXU39nzyRdDN/Fv+NLqcb+xhN73r33THvsxOdZYzwpOd62sSOo87KetZr
-	 OTaQDjB4QrKigbhlFmBZ1fwMNUSJkdKQNeuHQX7mQW4QOT6AZSOzqUW5IhQyDvuEcKtgb
-	 3l8iJKAHoEsn35U+uPpKMJE8/ZFuSNwd8hTlr6C9cPUNPfM1169NWLKvoIQeurMaroR4T
-	 hZdBXpfpSJ/X86HOtDp+N7OdKYOh0BnnTcMT1UQpDAurduiDKvTYbr5rfS2blgcjvqg==
+	t=1797417399;
+	b=S+HC3oKmdWZbaXN5nt32lIR7oHdRY2k68JDjroxvbUGF9fEtSGen8bn5oUQGs1duGVrp
+	 R2Xzr5sp3PeBrbG1f/gfqw11ZNPtGzt2h4ULzyEyCz88/CfVWOaIZrzjL/AFwgQ+1TeRG
+	 bs4giYAtwqAget8iFkjj6fsYmwLwkyrWW42r+W9P8RDUKPL5lsF225E40AYWdEO7GHu+b
+	 RR1s9bMqCMtNGXHEocr1TpToDenQRLJ9YAG4ViBgNWH0g/cnJjy4M3XfqwPnKqszRvZdC
+	 Yh6DLT+EyCIc1UsDtgRIgywqGHeRqjiYUZLgsHP87RihXnLeOKWkdplfTiUQhUj4vmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417396;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=6M93RHjCdDFdTVJD4LR/oaH40qRlSSJ7cDZM2khhp14=;
-	b=FkJ+t/Iw32lnSzlG6tbadSHPoKCN6S5xfW+6rPGIwx2CXY+8Kwh7KG9LeQddQL2m9bBM
-	 X+IXlVkdx4WyFmkC9gu5OiicmhB2io0aRim+bCkETjl7vMkh5vSxOH+Z3OUZhwI+rk4Ou
-	 RSWd7iHS+d4MrEh3n29Gi9oCANmN7A5f80wDuMCFNll4hGgeuWydLdi7mJS0YzRFhNUe2
-	 ySp6Yip4qmkHwbNQxNTwQ+ecWJUbb1ZYcDqjBYvFqBS65DTE5kV55G29gJup8mM/3SJgM
-	 tysIAwxA4H4JwEYhM9suuhLMFVoaJvsM+AoZ26cCGSohTspzphvZRuGAC8WUvcmk+Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417399;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/sCkJj+BzqFPmXtRmuLls9P72JwHOA7mohWzObep8Xc=;
+	b=yOwlpuNYY1hobSmguHmbqTMAIMqgo7bPr0BYS8iePgX0Pbf7joWeysF8S+Ru13aPeyCF
+	 E2MyaWr+Mtgndx74GFQuJzhE/s3pqIQF/A6Qonyj+cy/uIpoGQcAjhLVz5+Kr0weu1ZB5
+	 8wuwj4yMKjzj85EqJze8ECYLfg6s8ZYsqwidSGjwcKHTFTUbvfO2xv8ShWlZaB71qufsD
+	 aUDoob/ratqNgykvL6yZsXmvzhph2hr0e+lkPcB2+PsO/hNCgsz0OVFpB6GpFY1M6i1nf
+	 dr5UREMjNkrU+AEp8xDkm+yARoxV1n43m5GKrbUbhyYkxYbQ/6kkzBnjUjlTyXxKxLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F24lLiVY;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=NpdlcZKB;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE9E606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE9E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28868606A682;
+	Wed, 16 Dec 2026 10:36:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28868606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F24lLiVY
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 6E8F21A1ADE;
-	Wed, 16 Dec 2026 10:36:34 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 305B16088C;
-	Wed, 16 Dec 2026 10:36:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AF20E103C1E93;
-	Wed, 16 Dec 2026 11:36:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797417388; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=6M93RHjCdDFdTVJD4LR/oaH40qRlSSJ7cDZM2khhp14=;
-	b=F24lLiVY8Iv0s5s5PymTx8PcBpcukSBjb/0a46EonEpoBJoaGYbTkfWAbQYp1efyCr0G8R
-	hcTX6aW2XiM0R3y2b8b3zehAneMBxsj9zGte9ake2HSyHFyyuauYHScWvQNkSHMtKZZv3t
-	fxRET+uGfB6oGE7nmT9rFXVvAx0Ra2KzrgZfZ29/0LoObXWRNwPdAq7VHNSOplUudP01lm
-	O3+ThYi21wNLcVCbLDeiU4Rc6PzuuhTWNu0N256GHqR1rQEAYl8CfZcj3OAL4xY0+SENCV
-	1Ttkp+kuY6JzdqUeVYAdqm2KyVltkBCValSnc8JLw0lCYrdicZiRVEFbSr0Rhg==
-Message-ID: <0a0a5e01-4f7f-4029-8a3e-5fb353ab77f9@bootlin.com>
-Date: Wed, 16 Dec 2026 11:36:22 +0100
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=NpdlcZKB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=/sCkJj+BzqFPmXtRmuLls9P72JwHOA7mohWzObep8Xc=; b=NpdlcZKB2n9fKeNeQwgixWKEUu
+	X4cuvYresa63TSdD/vCv7HZEcgWGbmsocePnw/afKNoqntPY8qacKq6SEf/lSb6m2VgTMUWGSO4t0
+	6zhX6BAvna2IiSrLHivO7xb4RqhCf1Bm2nEF+sKhkZ2X6xb4UvanAgk5fhdl8LYbdWJpk5AGPWDXc
+	fayRbUNEd7I0y2w9BB+1DGD0tcx2x9sUsN6pmT700K0u5Jkt5DPqjVWqAHNkTCyUhDXxJetXfZn+Y
+	XIzuImIq2rQw3nf3+//nXaQ6frvPc7zW8Upl06qlpwlvjA+RsRpz8UFI1L3ergqKGT/wSf7gbceZC
+	u/9KRVt3tNOYcVu/DCrnbQWzgx/D+ryG+oyYRgQYGW5BpE35mE9gIT9RZXVcOZlKDPy+SWvkSQqyO
+	5PGHGTW6uCQxll7+NIfkpiqX6qZSq0lmRtfFFE8aACy0rArNWRvbRZMtYb+714VLLqvOZrvJP7ZcM
+	ffH/mnqN5BRPWc6H/B8gyEBT;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdmJr-00000003WwZ-30ud;
+	Wed, 16 Dec 2026 10:33:13 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 21/23] smb: client: don't read from or reuse a failed socket
+Date: Wed, 16 Dec 2026 11:29:40 +0100
+Message-ID: <d0bbfd85058894524cb0e04800a75f052151b069.1797416283.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797416283.git.metze@samba.org>
+References: <cover.1797416283.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,78 +75,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v3 09/10] net: pse-pd: tps23881: Add reset assert
- action on unregister
-To: netdev-bot+sashiko@kernel.org
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-References: <20261215-feat_tps23861-v3-9-a6c9edeaf9e8@bootlin.com>
- <179741669685.3136.10508386293296976840@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179741669685.3136.10508386293296976840@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+If the server answers the NEGOTIATE with an RFC1002 negative session
+response, is_smb_response() calls cifs_reconnect_once(). If its only
+reconnect attempt fails in kernel_connect(), generic_ip_connect()
+released the socket and set server->ssocket to NULL, the server stays
+in CifsNeedReconnect and cifsd continues to read from server->ssocket,
+so sock_recvmsg() dereferences NULL. The same happens, also for SMB
+Direct without server->smbd_conn, if a failed read of an encrypted
+response made cifsd reconnect, the reconnect stopped as the server is
+exiting and receive_encrypted_read() then discards the rest of the PDU.
 
+Let cifs_readv_from_socket() reconnect instead of reading, if there's
+no transport.
 
-On 12/16/26 11:24, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] This patch exists to make sure the TPS23881 PIs are turned off
->    before the controller loses power, so that back-powering cannot happen.
-> 
-> --
-> 
-> net: pse-pd: tps23881: Add reset assert action on unregister
-> 
-> This commit adds a devm action that asserts the TPS23881 reset GPIO on
-> unregister. The goal is to turn the PIs off before the controller loses
-> power, so that back-powering cannot happen. It prepares for a later patch
-> in the series that adds Vdd and Vpwr supply handling.
-> 
->> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
->> index 4fb8f72ba49c5..1b868e9aa3be3 100644
->> --- a/drivers/net/pse-pd/tps23881.c
->> +++ b/drivers/net/pse-pd/tps23881.c
-> 
-> [ ... ]
-> 
->> @@ -1470,6 +1477,10 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->>   		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
->>   		usleep_range(5, 10);
->>   		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
->> +		ret = devm_add_action_or_reset(dev, tps23881_reset_assert,
->> +					       reset);
->> +		if (ret)
->> +			return ret;
-> 
-> [Severity: Medium]
-> The commit message says:
-> 
->    "The reset must be asserted to turn off the PIs before powering off the
->    controller, to avoid possible back-powering."
-> 
-> What turns the PIs off when the board has no reset GPIO?
+If bind_socket() or ip_rfc1001_connect() failed, the socket was kept,
+bound or connected, and the next attempt reused it, so that
+bind_socket() failed with -EINVAL again and again with srcaddr=, or
+kernel_connect() with -EISCONN. Release it like after a failed
+kernel_connect(), which is safe now.
 
-Nothing, and this is intended as explain in my sashiko reply.
+Fixes: 665e18794804 ("cifs: Improve handling of NetBIOS packets")
+Fixes: a9f1b85e5ba8 ("CIFS: Simplify ipv*_connect functions into one (try #4)")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/connect.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
+
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 204c94880a91..4b5d9b553044 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1054,7 +1054,21 @@ cifs_readv_from_socket(struct TCP_Server_Info *server, struct msghdr *smb_msg)
+ 
+ 		if (server_unresponsive(server))
+ 			return -ECONNABORTED;
+-		if (cifs_rdma_enabled(server) && server->smbd_conn)
++
++		/*
++		 * A failed attempt of cifs_reconnect_once(), see
++		 * is_smb_response(), or a reconnect that stopped as the
++		 * server is exiting, after which receive_encrypted_read()
++		 * still discards the rest of the PDU, leaves no transport
++		 * behind, reconnect instead of reading from it.
++		 */
++		if (cifs_rdma_enabled(server) ? !server->smbd_conn :
++						!server->ssocket) {
++			cifs_reconnect(server, false);
++			return -ECONNABORTED;
++		}
++
++		if (cifs_rdma_enabled(server))
+ 			length = smbd_recv(server->smbd_conn, smb_msg);
+ 		else
+ 			length = sock_recvmsg(server->ssocket, smb_msg, 0);
+@@ -3795,7 +3809,7 @@ generic_ip_connect(struct TCP_Server_Info *server)
+ 
+ 	rc = bind_socket(server);
+ 	if (rc < 0)
+-		return rc;
++		goto release;
+ 
+ 	/*
+ 	 * Eventually check for other socket options to change from
+@@ -3825,9 +3839,7 @@ generic_ip_connect(struct TCP_Server_Info *server)
+ 	if (rc < 0) {
+ 		cifs_dbg(FYI, "Error %d connecting to server\n", rc);
+ 		trace_smb3_connect_err(server->hostname, server->conn_id, &server->dstaddr, rc);
+-		sock_release(socket);
+-		server->ssocket = NULL;
+-		return rc;
++		goto release;
+ 	}
+ 	trace_smb3_connect_done(server->hostname, server->conn_id, &server->dstaddr);
+ 
+@@ -3841,8 +3853,19 @@ generic_ip_connect(struct TCP_Server_Info *server)
+ 	    server->rfc1001_sessinit == 1 ||
+ 	    (server->rfc1001_sessinit == -1 && sport == htons(RFC1001_PORT)))
+ 		rc = ip_rfc1001_connect(server);
++	if (rc < 0)
++		goto release;
+ 
+ 	return rc;
++
++release:
++	/*
++	 * Don't let the next attempt reuse a socket that is already bound
++	 * or connected, bind_socket() or kernel_connect() would fail then.
++	 */
++	sock_release(server->ssocket);
++	server->ssocket = NULL;
++	return rc;
+ }
+ 
+ static int
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+2.43.0
 
