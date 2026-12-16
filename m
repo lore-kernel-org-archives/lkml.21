@@ -1,98 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427567;
-	b=PD/XCD/oeJbtx1Lbsapf33gEWeEr/NdUdZFZhuE5vcSMXXR6xFhXJGtaYx6/Y3DswLQ1
-	 eIURvg2PLckV0UOEeHhFwZPUjF0eYjAuiNzhNPAOU3WMWG5uJR/oCJZtx/4YrPABo2LJ0
-	 RZnKGESyYtyfxBEr7anoKSSH3gHtqCIoDEAyRu9U0MTX7OgyYnoJ6yZxdxSlNUcjdozXP
-	 q1Wh4/SHgPT4CFjkxRZ6zLFnopzQsor5EeaUhFcnDhrGG2tMkSurJZJh1iJ+DKa1P5VXe
-	 530yW3IgrfdO/YnHx7N/TVfFuoGO8SauXD0Ym6RR2Z95vBy2/Lfu7MT6OVePdOAaM2g==
+	t=1797427612;
+	b=NUveO1fBMDb+5iH8Qyhj2ckyjGiugcC3tEKXTbsnaVdUgIw9mwtry3SjLQQXUsU+odK9
+	 FFDQMHRxfM4jv2v4suF5PNJpjURcWtKi9CI+TVtiUvXBorieC2jbm1D0YSrKX36EnoWNF
+	 HMgtj1hBj/1jicx85xuQwg1aR6dDOVSMMkgqnJ6tEBvjz7FDS0vumEGVkphcJ/WlaTKGf
+	 6FnfdFULUPCldVM6wRH75Et09wxN8a6bRmgd5j2+ZMD7rPXWEoogRm+Wfw6brgVNqYyQI
+	 hheRNs/80+nvRvc1kNeCUoFqQRQEanKxKLGoOxwDg6RwhHgfk64FyLFN9ntwIFlTk2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uc7b5OPh+97UFm6Q11r0yfKhXshES+lab0zEs0HwNhI=;
-	b=HOSUcbRVegvrdxpjb3htGMUbxoghm7kFWTTd97rv0PBPHYjYVBbNzNL3WHzTbVThW4ip
-	 2gDa22LJEdGy4RJ8wfPZ2lYzz3WK7TpvpbmgjiwzY0vTHJ9ctUkG3HP/xHhgv5FFav1df
-	 3L/zax4hndUSxurOERlVane8K7LDRKEOZZt7be15mX7aNppFujCOGOdO+WEpk7+GJwijZ
-	 nccQRkOVIFDRphevlKWXWiTZ4mdqlK0Sk7fEvpCKOwZJtJ5qeDvpVS9mYvi2n7uJw+lNL
-	 W+d8QyQLnWMGZrLYLRj4WCwgcAcGkf5n+fK6Vp6u/JhpPNR68SU9GCOq9Ipa1M8ruLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427612;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J+cDRFqxrbXk68TqaB6zCQmJDShBUhdMoJfHFg7FZ6M=;
+	b=1BUmpUnY8pJgxaCS9JbIfG+VVHiQqbz9ztaHZtoxxiH2EAJhrS6SQMy/n32rXYT/47WA
+	 lFDgePuyZV8FY74+E6VrqiGdG+tDJNlxZr5lcRIaqfpwj1l6BLKXJZgFZXj3Rqwq1CcTN
+	 oO/HET9wKiHj2mbSKslydBLXnVDwp3niTBegudW9Y1gnSIihelhOMy5LCtZYKBFfnIx4m
+	 dpK1HufYI35jRHY3D4Y8f3amt+qxxfOQgg8Dn1FSKP4WqBRjbpFOXCR0ED+Ahky6Ne9//
+	 kmNam3vMAsXFyT0rxZYVS/k+jIHyeQP7O/8PTXkf165Yhpvp+qmN2i2EA2ISI+ltUoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQZADTRN;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Py+GI7UU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13849606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:26:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13849606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F3A606A31D;
+	Wed, 16 Dec 2026 13:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQZADTRN
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b2f59de176so1281551b3a.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:26:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797427566; x=1798032366; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uc7b5OPh+97UFm6Q11r0yfKhXshES+lab0zEs0HwNhI=;
-        b=wQZADTRNzAQbWkk9UvWotoM7MyG5iFZqBYdlr+SjsGY2GIuS9MDigNWwGjMH0wSWtE
-         QqRXQl+uJpZIfE8EDum5hns2VVxiG9R3oCqhHUasjat9z6PRJQglQoL55drUmUW8qiKd
-         O3hFgccbzGVfFNjks/7oVlJUhb3YPeEDx+5EKECwTlo0swwioVJKtK5TDagGFYr9U6aT
-         sxKnaZiS89zT0r2WVAwO5AUQjXmuzIiWwXPyDZPEZo9DfGH//qdY+D6ZGeGFg6rM9imT
-         cEsIml4/xnEQa6a6/V8bvGeuR1jrthupPqJ6AWVmikuNXcaq9laTQciJ/jY4ag3RI3bZ
-         BGVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797427566; x=1798032366;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uc7b5OPh+97UFm6Q11r0yfKhXshES+lab0zEs0HwNhI=;
-        b=kgNd8szgP4fm3gUDoJ+3JF/w3ClmVoMxmZ+TJJQRwXOb6LA/+KTwp5egZGowhKvnQn
-         /TeAr/pTncCa0oxgOKBBBgoHSbdev8X+sNx8ox508Y/XJk/5PYQdSN6ip86SHtySkLLI
-         doLz/rVS3P3bsyKJ2Y7veWogdlvzRV4WBVQB0magR8FivpIL4Qh6Ohzd/vmPTxqB7/+V
-         G1V48GdC3dvCptBTzwEYlRKEcszDFM6VWYiCZnnkF+/mB2pLzAn20Ki12CRnI+/+Ukk/
-         Yj6gkyx2fUSO88dfRvHPV0HLHZsq8pdD67rrib8J6xLDUchw58LMT/cqsz1mtpgjfB0k
-         EvOg==
-X-Forwarded-Encrypted: i=1; AL+hErFHHdDd8+LzpL4dN+bUjjwXsz/8cK9bD29NEJ/OMHpmieKvFKXvxTUZBkJN97xySYGBB+TQgit3h2kbvek=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6ZPLjLmhqPCv72kRlglDlMzj2ScFZccrJjJjCkd6SgwSZshXa
-	SYrLZEOpT9tgXq5BIsmXbpnvO9XWoUc7weTuyx4JIeYkf3TgeKJmF+BS
-X-Gm-Gg: AZFdTZfgy8q+8w0sqlTqaWRfSzgANFcnopYsg9xtt6qbC5bx5u1lXKEpzQrHWrTWmQF
-	wkRt+cp7H/vW0woGZUwNpfrKTj07ZXltvMgDAFiA/QF9lCii1A6yTF/Y98CdSIE5bgLZVxD4tec
-	rRGEodr1mehqXF01NgZJRFay575g17Zjlemn42yqYnfKnD/Hl7bFO/ZYvkjbLSisO1eQs74l3kY
-	yduCB1GSgcl97YP0FqTcbYlfM+H2UF7z7qDgecGs6i4FrndT+FTGBMA1LVMxcbR4qMMph+TD+9t
-	R1tUxA+jnYOiBrFYHapBbbn5YR5Zx2p4HIoPV8QmgB8OlRQmvMcEQ4+N0f9K0DDfTitJAYp3DB1
-	5frRxE05GwyiJwL16egfyFckQTy34rpWp2AV0Uk9Sbkgnf3pDMxtsFlK5cX1f5r1/mpxxRlQcLc
-	j+FkMZSBCTu4P/1ciHvXyw1JxI4Z4wbCt0fwwVOI6L/p9ew1ArNyPR4ErRx7/s1lACSvU0QyxvW
-	UR08AwbC0lM/oBEb1wR5Eah8WoM0S3O+s83wS88Q8ZdTQNF5C4jtwwY+uiy3i8Sdg37qVHEEjnd
-	RzTagF1YMQHw1IFY3X5gaHVM4J8XjQKuZkEzMLB61IWxEUolk7WSrs+ElkhUqgEgySWwQA1Q1Td
-	ABjomhYGOAi8khCo7739/73YyRMmPnxNYZlfcUm0G27dpRq+AO9zi/3mBfWL4HTzy68aIHVuTkx
-	0Z3ehhV6a4Ik/P8ZrDha5Xl0eJ8h7w
-X-Received: by 2002:a05:6a00:2e04:b0:8e4:311f:4f3e with SMTP id d2e1a72fcca58-8f0a45af29amr2079973b3a.52.1797427566076;
-        Wed, 16 Dec 2026 05:26:06 -0800 (PST)
-Received: from archlinux.am.students.amrita.edu ([202.164.151.178])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a2b0f34sm5407089b3a.41.2026.12.16.05.26.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:26:05 -0800 (PST)
-From: AnandajithS <anandajiths2006@gmail.com>
-To: hansg@kernel.org,
-	mchehab@kernel.org,
-	sakari.ailus@linux.intel.com,
-	andy@kernel.org,
-	gregkh@linuxfoundation.org
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	AnandajithS <anandajiths2006@gmail.com>
-Subject: [PATCH] media: atomisp: Remove unused version header
-Date: Wed, 16 Dec 2026 18:55:14 +0530
-Message-ID: <20261216132522.10586-1-anandajiths2006@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Py+GI7UU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B571F01562;
+	Wed, 16 Dec 2026 13:26:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797427612;
+	bh=J+cDRFqxrbXk68TqaB6zCQmJDShBUhdMoJfHFg7FZ6M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Py+GI7UUWBx9mb0aAp0VLx95mfQFSW+maj7E9x0oFIXy7gFxSiyxVaNAcnddwQQ5Q
+	 /z2hoe/rQMOsF33oGecMPXmSlucYuYsnUFz1zoP9p/xnxAkU9WecFCerUFVSJnj/Lb
+	 hryijkZm56XqGHmVEKRE2IDfxccE44hwT+FJ5/bakY+6I1BOEcn06tDngCFUqPrgWE
+	 IDVUCYggWbQEBXsa/JoZLqERAtqHP0wudyG5PrBqqc0rNvHYSspM+9TBFQwQmVatkt
+	 iYI3JU52OsqLjbcrhzw3QZoxWuGYoi3knm/BHuPF4bKG7bmzLWg2HpcGwsNR3zTEWj
+	 vo0KcUWYQxM0A==
+Date: Wed, 16 Dec 2026 14:26:50 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net-next v2 2/2] net: airoha: npu: attach passive devfreq
+ scaling
+Message-ID: <ayKRmrbGn4A7qKsu@lore-desk>
+References: <20261216063717.1771359-1-ansuelsmth@gmail.com>
+ <20261216063717.1771359-3-ansuelsmth@gmail.com>
+ <ayKO32b5kfNxaWAM@lore-desk>
+ <6b228ffe.8311a98b.14f5e6.9dff@mx.google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,50 +68,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3eJcIrdv9y0pJmWM"
+Content-Disposition: inline
+In-Reply-To: <6b228ffe.8311a98b.14f5e6.9dff@mx.google.com>
 
-Remove the unused version.h header and its include from hive_types.h
+--3eJcIrdv9y0pJmWM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: AnandajithS <anandajiths2006@gmail.com>
----
- drivers/staging/media/atomisp/pci/hive_types.h |  2 --
- drivers/staging/media/atomisp/pci/version.h    | 12 ------------
- 2 files changed, 14 deletions(-)
- delete mode 100644 drivers/staging/media/atomisp/pci/version.h
+> On Wed, Dec 16, 2026 at 02:15:11PM +0100, Lorenzo Bianconi wrote:
+> > > The NPU can scale to different operating state from idle to normal to
+> > > turbo. Attach a passive devfreq that will scale the NPU frequency wit=
+h the
+> > > CPU with the use of OPP table and opp-required properties.
+> > >=20
+> > > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> > > ---
+> > >  drivers/net/ethernet/airoha/airoha_npu.c  | 60 +++++++++++++++++++++=
++-
+> > >  include/linux/soc/airoha/airoha_offload.h |  3 ++
+> > >  2 files changed, 62 insertions(+), 1 deletion(-)
+> > >=20
+> > > diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/e=
+thernet/airoha/airoha_npu.c
+> > > index 4d3195eb00f7..107b2ed61273 100644
+> > > --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> > > +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> > > @@ -12,6 +12,8 @@
+> > >  #include <linux/of_platform.h>
+> > >  #include <linux/of_reserved_mem.h>
+> > >  #include <linux/regmap.h>
+> > > +#include <linux/pm_opp.h>
+> > > +#include <linux/clk.h>
+> > > =20
+> > >  #include "airoha_eth.h"
+> > > =20
+> > > @@ -656,6 +658,62 @@ void airoha_npu_put(struct airoha_npu *npu)
+> > >  }
+> > >  EXPORT_SYMBOL_GPL(airoha_npu_put);
+> > > =20
+> > > +static int airoha_npu_devfreq_get_cur_freq(struct device *dev, unsig=
+ned long *freq)
+> > > +{
+> > > +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
+> > > +
+> > > +	*freq =3D clk_get_rate(npu->clk);
+> > > +
+> > > +	return 0;
+> > > +}
+> > > +
+> > > +static int airoha_npu_devfreq_target(struct device *dev, unsigned lo=
+ng *freq,
+> > > +				     u32 flags)
+> > > +{
+> > > +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
+> > > +
+> > > +	return clk_set_rate(npu->clk, *freq);
+> > > +}
+> > > +
+> > > +static int airoha_npu_devfreq_get_dev_status(struct device *dev,
+> > > +					     struct devfreq_dev_status *stat)
+> > > +{
+> > > +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
+> > > +
+> > > +	stat->busy_time =3D 0;
+> > > +	stat->total_time =3D 0;
+> > > +	stat->current_frequency =3D clk_get_rate(npu->clk);
+> > > +
+> > > +	return 0;
+> > > +}
+> > > +
+> > > +static struct devfreq_dev_profile airoha_npu_devfreq_profile =3D {
+> > > +	.target =3D airoha_npu_devfreq_target,
+> > > +	.get_dev_status =3D airoha_npu_devfreq_get_dev_status,
+> > > +	.get_cur_freq =3D airoha_npu_devfreq_get_cur_freq
+> > > +};
+> > > +
+> > > +static int airoha_npu_devfreq_probe(struct device *dev)
+> > > +{
+> > > +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
+> > > +	struct devfreq *devfreq;
+> > > +	int ret;
+> > > +
+> > > +	npu->clk =3D devm_clk_get_optional_enabled(dev, NULL);
+> > > +	if (IS_ERR(npu->clk))
+> > > +		return dev_err_probe(dev, PTR_ERR(npu->clk), "failed to get clk\n"=
+);
+> > > +
+> > > +	ret =3D devm_pm_opp_of_add_table(dev);
+> >=20
+> > I guess this change is not backward compatible since the device probe w=
+ill fail
+> > if the OPP table is not defined, right?
+> >
+>=20
+> Yes you are right... The idea is that if clock is there then OPP should be
+> also there. Maybe I can update the DT patch and make it a required
+> property?
 
-diff --git a/drivers/staging/media/atomisp/pci/hive_types.h b/drivers/staging/media/atomisp/pci/hive_types.h
-index c5c5ce3f2228..471b09bf391f 100644
---- a/drivers/staging/media/atomisp/pci/hive_types.h
-+++ b/drivers/staging/media/atomisp/pci/hive_types.h
-@@ -7,8 +7,6 @@
- #ifndef _HRT_HIVE_TYPES_H
- #define _HRT_HIVE_TYPES_H
- 
--#include "version.h"
--
- /* boolean data type */
- typedef unsigned int hive_bool;
- #define hive_false 0
-diff --git a/drivers/staging/media/atomisp/pci/version.h b/drivers/staging/media/atomisp/pci/version.h
-deleted file mode 100644
-index 90688034c491..000000000000
---- a/drivers/staging/media/atomisp/pci/version.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * Support for Intel Camera Imaging ISP subsystem.
-- * Copyright (c) 2015, Intel Corporation.
-- */
--
--#ifndef HRT_VERSION_H
--#define HRT_VERSION_H
--#define HRT_VERSION_MAJOR 1
--#define HRT_VERSION_MINOR 4
--#define HRT_VERSION 1_4
--#endif
+I do not think this is acceptable, you can't do any assumption about dts he=
+re
+:)
 
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
--- 
-2.56.1
+>=20
+> But still I think code should account this right? So -ENODEV should be
+> ignored and return early...=20
 
+Yes, I guess that's fine
+
+Regards,
+Lorenzo
+
+> =20
+> >=20
+> > > +	if (ret)
+> > > +		return dev_err_probe(dev, ret, "failed to parse NPU freq threshold=
+s\n");
+> > > +
+> > > +	npu->gov_data.parent_type =3D CPUFREQ_PARENT_DEV;
+> > > +	devfreq =3D devm_devfreq_add_device(dev, &airoha_npu_devfreq_profil=
+e,
+> > > +					  DEVFREQ_GOV_PASSIVE, &npu->gov_data);
+> > > +
+> > > +	return PTR_ERR_OR_ZERO(devfreq);
+> > > +}
+> > > +
+> > >  static const struct airoha_npu_soc_data en7581_npu_soc_data =3D {
+> > >  	.fw_rv32 =3D {
+> > >  		.name =3D NPU_EN7581_FIRMWARE_RV32,
+> > > @@ -804,7 +862,7 @@ static int airoha_npu_probe(struct platform_devic=
+e *pdev)
+> > > =20
+> > >  	platform_set_drvdata(pdev, npu);
+> > > =20
+> > > -	return 0;
+> > > +	return airoha_npu_devfreq_probe(dev);
+> > >  }
+> > > =20
+> > >  static struct platform_driver airoha_npu_driver =3D {
+> > > diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linu=
+x/soc/airoha/airoha_offload.h
+> > > index 7589fccfeef6..ac776dc31487 100644
+> > > --- a/include/linux/soc/airoha/airoha_offload.h
+> > > +++ b/include/linux/soc/airoha/airoha_offload.h
+> > > @@ -6,6 +6,7 @@
+> > >  #ifndef AIROHA_OFFLOAD_H
+> > >  #define AIROHA_OFFLOAD_H
+> > > =20
+> > > +#include <linux/devfreq.h>
+> > >  #include <linux/skbuff.h>
+> > >  #include <linux/spinlock.h>
+> > >  #include <linux/workqueue.h>
+> > > @@ -167,6 +168,8 @@ struct airoha_npu {
+> > >  #if (IS_BUILTIN(CONFIG_NET_AIROHA_NPU) || IS_MODULE(CONFIG_NET_AIROH=
+A_NPU))
+> > >  	struct device *dev;
+> > >  	struct regmap *regmap;
+> > > +	struct clk *clk;
+> > > +	struct devfreq_passive_data gov_data;
+> > > =20
+> > >  	struct airoha_npu_core {
+> > >  		struct airoha_npu *npu;
+> > > --=20
+> > > 2.55.0
+> > >=20
+>=20
+>=20
+>=20
+> --=20
+> 	Ansuel
+
+--3eJcIrdv9y0pJmWM
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayKRmgAKCRA6cBh0uS2t
+rAw1AQDpUYS61E2nK+eS/1H7VermRktTGEgaWyFsXmvgUCNqPAEAt/A/lJAFEHp5
+3FHVuJXU1SkZmHXUwuD15Ngyt0X63A8=
+=09Kr
+-----END PGP SIGNATURE-----
+
+--3eJcIrdv9y0pJmWM--
