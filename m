@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391098;
-	b=X9ICmBigxqLfHiU5sGSkQg1/hi3mJknfwJeVTLPUBZfEyeBd9DCxEx6j1c6i8T2CDohb
-	 iUwNoAggssLbz4Yk+Fw0DhjmUymot1GiEhE8zSXqNnoMY7IofLuKBdGSOPRViQFR3ZDDN
-	 d9hm8d4yVnFgpXEMJ0bZ6pF2WhBLDwy8uWLqeZHcukI0n+lV7kzTlNN8cgKkuklhjbPz7
-	 +EebDiGID8DVXaKJIyIf1nkEp24c14Sz7gyU2gfhcGBK3d8DubU3GeMSj/lyshEWh1mpE
-	 iYwR36BsJJqS46g7T6zQqNwK6i2bXF3rZK7FW8UpMddxCtt5ZUt2Qcfif+2ens1+l6g==
+	t=1797391105;
+	b=tBBH3653PU1bjJVzefYtvuDRffmiunMNy+64ryGYRMDpfqZj/S7NFo3oDAL+C5/X8eqx
+	 jTOewsuJquTBRiMwGjV0elLALVVulfAYvoPgi58JyT352dl8lO9hDOZQjn78Lo2PrYAzg
+	 +uWaq23wcF72Vw9dfIc1sgRgnZ++rpbO01iwWU3xXmCD6aIDBcwp4GtAoScdrFi2ppsyQ
+	 SDoKKmhxxPmpizI7vUHorGxlLt3EWGNbJ26BWHjcoerCecLjDqImeIBg0QJhEdZLLV0TS
+	 s1vBsvrFmKJAxhw4CagncyiAgu+mbsgtCNmVyiX7E8Cf6052+DQ/sraO1aLnckQIn1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391105;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8zHu+tCNSer+YKE/GKMDvuOSC6mOkLV+k+fy259d1CY=;
-	b=0QIIrbgIHOjLgHoL9JcQ0ZHnESwoXLqImRoATZvtkvfLWBf9QLh0v6duVnYExkHR6HVB
-	 N7uJocO7XA7k7n4n+Egf9VtOVZZXmwmK1kFgz5NZu1gixHaUREq/ARUF59R3CNUF8bYDl
-	 JHyyDEtinpmWIblZNeU3wkmyWRfh154s9VSTwoFGXm+sK0wo8VUQKcJt3KweVuD1xfHSV
-	 /xvIEdvOdbNLO0Pxa5QIRGh5z7PnYh6UWIJKl8MCuROH9a/KxWgPx7U2hzvRg+Sirxrwx
-	 JBFVQFhqto04/KqqdyA2QEnXK8z9HmjZvavvfhQkpewXTuVPon9i3+6jzEGi9iI0Nmw==
+	bh=LINYlMLVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=;
+	b=0tMPDzPAEzx/4LbagkFSH5i63WlzP+PTvSZ4vYXHf+2J+UkNpEgBdBG5strgFh4/nkJC
+	 bxPY2B0YLejuDqA5WB62A5qWIfQKfZrqN8kmRjwKKev4OSU935IAqv4gMVHQxd0GlxRoR
+	 ve9WgOAW/kBOhG5TdRaYIMWGz39S0sGvNyS9wN99AmhwdECFebdvxXe9NzemgckWCgpMi
+	 0KDjJ2jR06OBAhGab+f0nq82Il00kr2mcgRF0OHtWrAKID3BF/r18FLOpo+ooB72ACfcZ
+	 RxmDu1lloCJgQALb/sliIrPkfelB4BtkdkC5BOYxH+ubgvp0/n41hERpTEYIH9NXh5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MR39GJ+I;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F29606A326
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:18:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07F29606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B385606A31F;
+	Wed, 16 Dec 2026 03:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B385606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MR39GJ+I
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20BuV676799;
-	Wed, 16 Dec 2026 03:18:15 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20OU82395871;
+	Wed, 16 Dec 2026 03:18:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=8zHu+t
-	CNSer+YKE/GKMDvuOSC6mOkLV+k+fy259d1CY=; b=MR39GJ+ITS7VzNg6USpu+7
-	Bz4OUP7Oxtc8//BajDSuOqxopc+1PffXf7uaaPm5pZpjogNIoMd1sgWBwU5XbIrh
-	J+oNLEYb7E7AxgLzJ6B0kLxYurWcHUoKAby47BzlON6uEbS3rdviCtuN3d+FnwkX
-	8Khz5Y4VS7K71bzN47Xml1x+Xd2SviIAsc/1mFA9d/0eEUYglNt8iN58i5IO39Br
-	JEzWP5QEHbphQ1aLh7hH1X6VIzRobvyeM3PadqCdR7RwooAi9p50hAcZBrG8vCCd
-	Np4jGrPOVgRh8gteVg9W3WQzr4s8VvERqxgM7HZ9ql4NJ3zie1A7PMZe3FL4ZP0w
+	:message-id:mime-version:references:subject:to; s=pp1; bh=LINYlM
+	LVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=; b=K1zNIgIcS5cS4jgkFK36/8
+	B7wRZVjZczHpU5HDyF6m6Y/eLFRMUGBmsyhDiDuY0D9mF4vVGFEPfyzT5OYgw9TI
+	O27oXWK/mpg3oYg8h6f8NfLCTwz+9/gXZCy18mGHTMNlnY95NYjT4Q2y5QjUbsFx
+	cOc9dWglJ1XKru+bNjqPBju4h6yqBihygoe4YsJ8y9uDt3oS8T4jaFvR4vFhh2ib
+	byBV3FOYAPysb9EjUS8ZDNklVR8XHF9wxXeaJvl2Z2t3GDQ8iNK1vUDNuKr7RUMa
+	9CPjmRadx2Fq2TXuOhxRB625MzyByKrBasFUCZ5kdeh01ZBfeHW8MAUinxw1jCYA
 	==
 Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemkyqf-1
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmkb5a-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:14 +0000 (GMT)
+	Wed, 16 Dec 2026 03:18:10 +0000 (GMT)
 Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1nJaB2257228;
-	Wed, 16 Dec 2026 03:18:13 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb927s-1
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1ndRn2257645;
+	Wed, 16 Dec 2026 03:18:09 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb927n-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:13 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3IDE013894146
+	Wed, 16 Dec 2026 03:18:09 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3I8ne18875062
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 03:18:13 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A7B4458059;
-	Wed, 16 Dec 2026 03:18:12 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B2D0658058;
-	Wed, 16 Dec 2026 03:18:10 +0000 (GMT)
+	Wed, 16 Dec 2026 03:18:08 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2CCEC5806F;
+	Wed, 16 Dec 2026 03:18:08 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7C64758068;
+	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
 Received: from Linuxdev.damusercontent.com (unknown [9.43.48.174])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 03:18:10 +0000 (GMT)
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
 From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org, Rosen Penev <rosenp@gmail.com>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] macintosh: macio_asic: fix macio_add_one_device() kernel-doc
-Date: Wed, 16 Dec 2026 08:48:08 +0530
-Message-ID: <179739038674.235156.12203010688987479568.b4-ty@linux.ibm.com>
+To: Michael Ellerman <mpe@ellerman.id.au>,
+        Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+        =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+        Andrew Lunn <andrew@lunn.ch>, devicetree@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: Re: [PATCH] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
+Date: Wed, 16 Dec 2026 08:47:59 +0530
+Message-ID: <179739038674.235156.10176914810459128574.b4-ty@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261004234025.524281-1-rosenp@gmail.com>
-References: <20261004234025.524281-1-rosenp@gmail.com>
+In-Reply-To: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
+References: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,46 +106,48 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXxpT0VLtAxX9v
- LY6wBFaiPrL/cXsHz/a3X7O3A0z0VF8eFoUF16cSA4GTflN2XP/388nrQYhNnh/ah/EcM5CRjsL
- RYM/1OYYegt3L+0Dfhz8XhD4x1HLCX4=
-X-Proofpoint-GUID: 1Y2IaNzHfz_Bs6xhEfQhzZ2sU1B9u-Iz
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2202f6 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b2202f2 cx=c_pps
  a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=sfL2TY24jDsjuPgrUuYA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: hujzPELmYvkt1Qi-06OyASL-tiIw9axd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXxIno4tFxefgq
- BZT85wNMlSU2vTqrXb3QDRoqN/blT+o9vGaMnQ4yAz5T2WTx3QviAxw0OsGWUiNpYYUlNeQpuh2
- buJOcNv1SPjCpTLRVmb0LfAt6qrQmHolIIWtMQCDmu/Pv6I5N6AXBqaqmxFrpJ/Z9Nk/PCvIFin
- AOiKtESHrpKnuPi5CVPmABEfgqmui7Ca537a5AH6cs13oDMvUjD3ut7OpL9zEq6ISpYXCFdKRET
- DyaLbBLKRH9RUPGd9ZwaDFx00mMUTOkbhO1gEzqCVCcv9IV66QSMkghcZMZBtNbMbk1EwnVcJUj
- BfOFyRNkXiltw8OD0mE8k2wRFFeVz2ocfN56Zr6dEnEVmfSQiVqwEZoikK3/IYcFbqkmRbdNY4W
- mbTTo0VC4aA6LY6A0hMOD+r6Km/wmr3QEwcGcp1CTlXhTl1N67PbWXBhsjh/1nH/e4HJka7zlRE
- Z8QeEUVwQBLAVJ+bO5g==
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=jLwNSzrLI3J3wEE-Nw4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: 8xeAY2lol68GIUV2eCboRJj6_Gxq3tV_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXzXLJPgfEIu6z
+ F8gt9ZULRM5koiENZPIxpyU8OY7E+qypWi+GNb7rw7XEX9US5Vb5OgrNsromcv0t0xmbSWpUBsq
+ Hrv5EuHxWS8e8nGENhqBdE+XVkd/e4U=
+X-Proofpoint-GUID: xolzgdHxoJgMznbr1Me-bMoW57DZ7ftL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXxeZOtMv1Wc1+
+ zcmHrbh5WY8QjoLinVOV1bW11uiRSetn4zb47bSYisa9UZAEQQ4yI/UQdWQ1BUhDoTnbSYy2hiq
+ PQvhy2F0b0isQ/JFaSZwX2L3bhWXpjQ7ZKfO5D7Ms0WRI5ZWgxoU+oCEoTs/++Npzuhvs81oZjZ
+ 4LQ6o8hYSqE1WnXIgQwXOusuPrdNOpzSteLOa73APNRnTgAcCyVWHgA4TVeV/zjg93peQ7XCsoV
+ 2iAaS4t1QAWkMTbitbYWFRVbYKcJAbGmxS6sBcRE/10m2a3TeG1gZu6jn3CnIiHxdzV0cVmLJtJ
+ F0Xr74ngq3GevXSjNvb6eyuk2Sr2Dbv5WjxYPAijSQch1HVEduvHgDijhVCnjjFXbEz02N9xChz
+ pgEAIb3DUvNt3nwsEiOl1YYVDGIo6iR5/A413n1Vssb8i08EqlN2yS5VlmScO27aYUoGERWDT6R
+ clf6TWstC4q046afsAg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160011
+ clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160011
 
-On Sun, 04 Oct 2026 16:40:25 -0700, Rosen Penev wrote:
-> The kernel-doc comment for macio_add_one_device() does not describe
-> @parent and @parent_res or the return value, and describes @in_bay as
-> a flag although it is the media-bay device the new device sits in.
+On Sun, 18 Oct 2026 03:53:11 +0200, Josef Schlehofer wrote:
+> The QCA8337's integrated PHYs are visible on the same MDIO bus as the
+> KSZ9031, at addresses 0–4. Since they are not described in the device
+> tree, qca8k accesses them through the switch's MDIO master.
 > 
-> Document the missing parameters and the return value, and correct the
-> @in_bay description.
+> Describe the PHYs and reference them from the switch ports so phylib
+> accesses them directly through the MDIO bus. This fixes intermittent
+> WAN link recovery failures on Turris 1.x.
 > 
 > [...]
 
 Applied to powerpc/next.
 
-[1/1] macintosh: macio_asic: fix macio_add_one_device() kernel-doc
-      https://git.kernel.org/powerpc/c/c51088c7e925a64dedbe0b22ff6360385fcee86e
+[1/1] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
+      https://git.kernel.org/powerpc/c/4db0ccf57cab7e34694d26a346c5793a7586a1b1
 
 cheers
