@@ -1,75 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415989;
-	b=nWlROYRFFCmOfXkfKbd0z+zO+g8VOyUB/biCzPtYN9KQ0I4xw42nKh2+PzmJpGJDcT7H
-	 GQOQDUCtretU6sFZdy1hLgRzx0zsBewZUIgWlXeFnJ3o95hCJGriYou9o7d8drOS3Jf+j
-	 eJRmblXgbQAStHG+bzDgtej4Syu9BuzWZbu32/jSLXf4diKQHOXLOkcwM5matKXlYEyDa
-	 Sk0Yr3GvLXB4VylsE+E2iMylBgLINXKlB6xahsVBbghfLOS6qSeb0M97WNNc89blYHNd1
-	 z+arN2JsD6xKHzJBoKS9Y5pCTA3p//+zQCjw+r0s8ZXkaXgukTLLTdH6BKMdG0GbBJg==
+	t=1797415991;
+	b=vYBDzgnrCKbEDKrKuKy77+cNeWmt2N+7p0d7AgBWeNVKyAIYa4zgNN7aK8+iQ08siM3v
+	 u5g7Ul+p0rOY1FrjCpzHGh2wpH3BikHaDEjf4uHGLL/B6HTWLrYZMw1VfFGsqGeVoW4DN
+	 Ox+ll4CMvBkZtrZVXnQC3PSO17FKELi8au6rPRc088ZUjsie1WlR8ltddvSTS39poDc1m
+	 YW26CcoMZtpHqZE29E34/3ytJkFZESzLM3nxaGUwkUlR3FcWjXSO6mAwnGTErMc1f95BM
+	 QBUQW+dVj2+Wvwit3UlNC6GOgRlGdcOLxA75QOif1Tb8RP1juhkdbYsGA0z4asOpiQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415991;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=me1/CjLSMTNECQ0MeEEhaAQqFXHTAD1hPDXmDyZ2XpA=;
-	b=MLIOY4rUXliF/vZ6rKA9/sIhH7vT0VUKQJ5flaHf3a4kE6yECTpMY1aB8xXJj06r8Mhl
-	 n07EIjsgtLnUEGaqKJhoRsk8pavrBB4Q5yTO6TPnH7qQ6H54kbhoS8rEzzg7SOUZ9+c50
-	 NxdbL8HoF3B1XTmH2YieCI/dMcPsejWW0Thb5m6wBzuKxEm3A+OCHsPCvpSIPiOvZwypL
-	 r5YPRaK0ZgxeILijCEsmFVT+t7hgXyMwYVxNp9a39MbMVyOOzuFbCtpTFzgq/wzIIlIUM
-	 BUObEp6z8Dj3LkhJDpO0BDvdEI3OHkSVvqePu3scF7j74bvjtivB+EtlSTE/FNIKcYQ==
+	bh=3SPYzlbP8JqNWs0p/lgRUaQPULyxJGpLfMTnbAoIUP4=;
+	b=iVcG8Fs6stNR5H/4JDBEEHW6+xvu4Ue7ERMnJiFKDuVNtCPh+wO8qLcMZXQBxItvYadl
+	 YNbjdG3WukGlSaNsTmCByQR38EyVWyvZJ9C6KJkFMEYCtB5thaJWRAk9I9TQbQR01KvVF
+	 zOQAvfCTCrsYHoRAZOm6LHlqzzY4wzfDFJTPnwn3ehusdCMkTklOVXdHrwPzC9aguhzws
+	 b/ERe9GbPkE6ffvQkjFHNL9ACakZF6ziAANkd5RlbHwWnu9KHZkO9nNIIIyEWyfEb1fJa
+	 eavv+JNAA6Mly6jB8GCZX46ZErHS2BfXNOav7XzC0Z94yVmd9VflfFncE2dX9V6KA3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ox+h5XnI;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3CHRMzUs;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rEZTmWB1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=65XoXP5N;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F12606A6BF;
-	Wed, 16 Dec 2026 10:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0F12606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD642606A333;
+	Wed, 16 Dec 2026 10:13:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD642606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ox+h5XnI;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3CHRMzUs
-Date: Wed, 16 Dec 2026 10:13:04 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rEZTmWB1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=65XoXP5N
+Date: Wed, 16 Dec 2026 10:13:07 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797415984;
+	s=2020; t=1797415988;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=me1/CjLSMTNECQ0MeEEhaAQqFXHTAD1hPDXmDyZ2XpA=;
-	b=ox+h5XnI9IrejtRtj7zpaGpNBZunUFhwJrFs/oGkiFgzEZhy5vMpFQiKxPGCuVIEdHONr8
-	BLWcbpiUs8m+PuZrDI8vFFUDqyXwSsF7GUcrmyXPP0pz+WMnd5T2QjdaX+Is/Len51ugDx
-	LEwyJE05cXwIJzip/7gC3OZ4cJZra+F82nNHuq/B/iDy3S+nbu+uJ4y9Vgl7Eb7A7827X4
-	bPKukxxw83FCk1Bi61FiPvO3BtwFMitZmPo41JY3HZI8b1INPYH5rGmOLG7yaZ33K4M1Sj
-	PQe42h8NTX97Mm9k7NKBkTa+VqznYRurdghWjKcOs3kUwhPn/cwfx53AcaLymQ==
+	bh=3SPYzlbP8JqNWs0p/lgRUaQPULyxJGpLfMTnbAoIUP4=;
+	b=rEZTmWB1rZkfxEyF61yXynicgXsTVc462Bb05aJI9R5PBruPuDh18A9EIvLK4bjnFQvBrH
+	ISmiUjkpEPzpfY+IYnHwBNaOf/oCHJuNb1Vsvqd0JMFQKKXETjBNVNvxzqdBari5WMAMOF
+	i6M4XhPj1sOorqDUMUGhND0J1LlF36JsbW8eLnr1XafpW0TKpD/l2X0aUp6hkIpcO/Ly4J
+	dpOSwPU756EQTw0tV98dkP7YitBfdJS4Ex96oNDI5wBLUhQb8Y18bQCK7CeVvftX2hfe9Y
+	+FX2TIrFj+eyniVRcq0uqc0bod2QvG4u0Clm8Nfw7HhP3A8J282lfEZPHS+GFw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797415984;
+	s=2020e; t=1797415988;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=me1/CjLSMTNECQ0MeEEhaAQqFXHTAD1hPDXmDyZ2XpA=;
-	b=3CHRMzUsdQlDdnLb5Wfkm37HyQ9xlAJ7sWzOHTmN65FLDUJMcj7fAx4XVgwh6Q/6DJiPk3
-	jn+R6I4zvQXFdGDQ==
-From: "tip-bot2 for Dapeng Mi" <tip-bot2@linutronix.de>
+	bh=3SPYzlbP8JqNWs0p/lgRUaQPULyxJGpLfMTnbAoIUP4=;
+	b=65XoXP5NPzvToqTll2eqsw7ElEDSC6g5w+WHqbjSAms2bvFv0rFz3jiBUr8fR3wMa+XMKP
+	eo6d2be21YwyUJDA==
+From: "tip-bot2 for Zide Chen" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: perf/core] perf/x86/intel: Validate LBR XSAVE state before
- updating LBR stack
-Cc: Dapeng Mi <dapeng1.mi@linux.intel.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, x86@kernel.org,
+Subject:
+ [tip: perf/core] perf/x86/intel/uncore: Fix PCU filter band mask calculation
+Cc: Zide Chen <zide.chen@intel.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Dapeng Mi <dapeng1.mi@linux.intel.com>, x86@kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261118031453.1353625-3-dapeng1.mi@linux.intel.com>
-References: <20261118031453.1353625-3-dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261215193523.985078-3-zide.chen@intel.com>
+References: <20261215193523.985078-3-zide.chen@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,7 +80,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179741598455.3929465.15530957121035054450.tip-bot2@tip-bot2>
+Message-ID: <179741598773.3929465.4526213480886304870.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,62 +90,80 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the perf/core branch of tip:
 
-Commit-ID:     308e2d835a2bf3c004b6fb6af876a91665917b8d
-Gitweb:        https://git.kernel.org/tip/308e2d835a2bf3c004b6fb6af876a916659=
-17b8d
-Author:        Dapeng Mi <dapeng1.mi@linux.intel.com>
-AuthorDate:    Wed, 18 Nov 2026 11:14:31 +08:00
+Commit-ID:     bdcfc2dfe8af3cdf6233b3b060b6e5441834c7f1
+Gitweb:        https://git.kernel.org/tip/bdcfc2dfe8af3cdf6233b3b060b6e544183=
+4c7f1
+Author:        Zide Chen <zide.chen@intel.com>
+AuthorDate:    Tue, 15 Dec 2026 12:35:11 -07:00
 Committer:     Peter Zijlstra <peterz@infradead.org>
-CommitterDate: Wed, 16 Dec 2026 09:55:39 +01:00
+CommitterDate: Wed, 16 Dec 2026 09:55:35 +01:00
 
-perf/x86/intel: Validate LBR XSAVE state before updating LBR stack
+perf/x86/intel/uncore: Fix PCU filter band mask calculation
 
-intel_pmu_arch_lbr_read_xsave() did not verify whether LBR data was
-actually present in the XSAVE area. When the LBR state was in the INIT
-state, the hardware might not have written valid data to the XSAVE
-buffer, allowing stale or incomplete data to be cached.
+In hswep_pcu_hw_config() and snr_pcu_hw_config(), the filter band mask
+is calculated as (0xff << reg1->idx) instead of
+(0xff << (reg1->idx * 8)). Consequently, bits 9-15 of filter band 1 are
+dropped, and filter bands 2 and 3 are completely cleared to zero.
 
-Add an explicit presence check for the LBR XSAVE state before updating
-the cached LBR stack. Also clear the cached LBR stack in
-intel_pmu_lbr_reset() to prevent stale entries from being reused across
-context switches and similar transitions.
+Turn the unused SNBEP_PCU_MSR_PMON_BOX_FILTER_MASK constant into a
+per-band mask macro to correct the shift calculation across the PCU
+callbacks, and use 0xffULL to avoid signed integer overflow on band 3.
 
-Fixes: c085fb877467 ("perf/x86/intel/lbr: Support XSAVES for arch LBR read")
-Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Fixes: e735b9db12d7 ("perf/x86/intel/uncore: Add Haswell-EP uncore support")
+Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridg=
+e server")
+Signed-off-by: Zide Chen <zide.chen@intel.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261118031453.1353625-3-dapeng1.mi@linux.inte=
-l.com
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Link: https://patch.msgid.link/20261215193523.985078-3-zide.chen@intel.com
 ---
- arch/x86/events/intel/lbr.c |  9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ arch/x86/events/intel/uncore_snbep.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/arch/x86/events/intel/lbr.c b/arch/x86/events/intel/lbr.c
-index 0b446d8..3d41385 100644
---- a/arch/x86/events/intel/lbr.c
-+++ b/arch/x86/events/intel/lbr.c
-@@ -198,6 +198,7 @@ void intel_pmu_lbr_reset(void)
+diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/unc=
+ore_snbep.c
+index a921b54..e1c0982 100644
+--- a/arch/x86/events/intel/uncore_snbep.c
++++ b/arch/x86/events/intel/uncore_snbep.c
+@@ -113,7 +113,7 @@
+ #define SNBEP_PCU_MSR_PMON_CTL0			0xc30
+ #define SNBEP_PCU_MSR_PMON_BOX_CTL		0xc24
+ #define SNBEP_PCU_MSR_PMON_BOX_FILTER		0xc34
+-#define SNBEP_PCU_MSR_PMON_BOX_FILTER_MASK	0xffffffff
++#define SNBEP_PCU_MSR_PMON_BOX_FILTER_MASK(idx)	(0xffULL << ((idx) * 8))
+ #define SNBEP_PCU_MSR_CORE_C3_CTR		0x3fc
+ #define SNBEP_PCU_MSR_CORE_C6_CTR		0x3fd
 =20
- 	x86_pmu.lbr_reset();
-=20
-+	cpuc->lbr_stack.nr =3D 0;
- 	cpuc->last_task_ctx =3D NULL;
- 	cpuc->last_log_id =3D 0;
- 	if (!cpu_feature_enabled(X86_FEATURE_ARCH_LBR) && cpuc->lbr_select)
-@@ -1010,9 +1011,15 @@ static void intel_pmu_arch_lbr_read_xsave(struct cpu_h=
-w_events *cpuc)
- 		intel_pmu_store_lbr(cpuc, NULL);
- 		return;
+@@ -1130,7 +1130,8 @@ static int snbep_pcu_hw_config(struct intel_uncore_box =
+*box, struct perf_event *
+ 	if (ev_sel >=3D 0xb && ev_sel <=3D 0xe) {
+ 		reg1->reg =3D SNBEP_PCU_MSR_PMON_BOX_FILTER;
+ 		reg1->idx =3D ev_sel - 0xb;
+-		reg1->config =3D event->attr.config1 & (0xff << (reg1->idx * 8));
++		reg1->config =3D event->attr.config1 &
++			       SNBEP_PCU_MSR_PMON_BOX_FILTER_MASK(reg1->idx);
  	}
-+	xsave->header.xfeatures =3D 0;
- 	xsaves(&xsave->xsave, XFEATURE_MASK_LBR);
-=20
--	intel_pmu_store_lbr(cpuc, xsave->lbr.entries);
-+	if (xsave->header.xfeatures & XFEATURE_MASK_LBR) {
-+		intel_pmu_store_lbr(cpuc, xsave->lbr.entries);
-+	} else {
-+		/* Clear the LBR stack to avoid leaking stale entries. */
-+		cpuc->lbr_stack.nr =3D 0;
-+	}
+ 	return 0;
  }
-=20
- void intel_pmu_lbr_read(void)
+@@ -2853,7 +2854,8 @@ static int hswep_pcu_hw_config(struct intel_uncore_box =
+*box, struct perf_event *
+ 	if (ev_sel >=3D 0xb && ev_sel <=3D 0xe) {
+ 		reg1->reg =3D HSWEP_PCU_MSR_PMON_BOX_FILTER;
+ 		reg1->idx =3D ev_sel - 0xb;
+-		reg1->config =3D event->attr.config1 & (0xff << reg1->idx);
++		reg1->config =3D event->attr.config1 &
++			       SNBEP_PCU_MSR_PMON_BOX_FILTER_MASK(reg1->idx);
+ 	}
+ 	return 0;
+ }
+@@ -4763,7 +4765,8 @@ static int snr_pcu_hw_config(struct intel_uncore_box *b=
+ox, struct perf_event *ev
+ 	if (ev_sel >=3D 0xb && ev_sel <=3D 0xe) {
+ 		reg1->reg =3D SNR_PCU_MSR_PMON_BOX_FILTER;
+ 		reg1->idx =3D ev_sel - 0xb;
+-		reg1->config =3D event->attr.config1 & (0xff << reg1->idx);
++		reg1->config =3D event->attr.config1 &
++			       SNBEP_PCU_MSR_PMON_BOX_FILTER_MASK(reg1->idx);
+ 	}
+ 	return 0;
+ }
