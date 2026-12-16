@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463885;
-	b=M0CxHh2JWpBuHX35mUfrO4Uor7HZ2at2MNKIknMOYr3rGJ3I1dx5t9RP5npuSLbTpkKG
-	 ncYTvBjTtyNV/T41Vvbco0LQY/CxotZ6iPi/Kqhr7oNdjhPCQoG/0mwx5dgUJM4pJgcFa
-	 kbGj/9mIIBNFNTylElVlN0XwEN05Sc17PduNda9O+u+OiS1jum7cm7MEQllGqGeytYNK4
-	 LOQ/qAyGC8ib1Y64GtBrqOJytaaW8gRCNk608D2xppXaKh3BEIOOdgZFFmNjBxLFKmZmo
-	 Qh0rRhGXpjcnipHqkUR/3Ln79zF8ItAbbPGuYjdSFsSplr8OD4kI8GRNKicQyV2Icrg==
+	t=1797463897;
+	b=HkHsMwyE7HPhg4daySjkKfv5q9U51RUYaeprMeLDLrX6eQ0bDS6nlx7r6ZfbsP7IB8ey
+	 OE5Q3hQzX7HBCDhaw6LabP1hcugR3vjKTNFJrzEICSRG0rRtwQKx7sDN4ReCAH69BnCB5
+	 cztFFd0m1nm16ppsLYFD7wKRKOwZF6h8X5MnpUfP0A+HGpYz/+Ly0qbf00dkuETL+sOZ8
+	 L15rgX6WVl4DcOWzOxhqiivPPlqSQMj3EGPd523OcADYsyyXvQl+t3GArnJ0/uWO6laov
+	 vUOGzuNw6FECjZFJg9GtiSOry0qmfJz77zw6LwH6dn0v7uTJbiNrBT118KysweXr+4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463897;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OmQjZXVojY7exGGwVZs6V1N+BdzoCYg0H/oBntbUB0Q=;
-	b=T9gbMrFcDpQhOqilMzfbRuBTPn8M7Jbs17w4UOqVM2GMOwXl13UCHnPtoqliEUIKXcXl
-	 H8Ve1+O8FNKqzuH+aIpvbL5RMAG6r5Kh1baWvQkPLWPDaNmun5RkAYmg0tdfq5ir6n929
-	 0C80axE//DTFJXsXvnr/bpWYQHJQ/0UtxFcDhvW5uft32YIrSNi9tMD3hfmoy7N7s5QS9
-	 mEMmeB/FZiBilvJKfHTm4hGh6YNeLRmGbb8M9+Wo4sQ0wGlv3XZGL8JcDsZsyuLuTWO4h
-	 UmMSMG4JBIsuc1bkJ0ztwxbTxESUuHMwK+sE43yzLwZRRA6uLvfTd55nHlaAVg3FZ0w==
+	bh=vr17S0CDiJ9oWtVczsF8hupOSYJCQ+kfgyuhRm2YSTg=;
+	b=C6rRPLn4PyOAv+8dVMFdpI7cx3WCYuwxO+VxQFxBdNHR3UVqv+wOX+p+PiilKi8RJPgg
+	 obESf3/ENFJeSHIWOVZL5jSE02IBi5BQ0JmzjKpmJaBx1vDHfP8Z/Gqb5tSj3sKAIq0tz
+	 DjIi1Lop90a+gCLeHqeDYt7+0MWw0cZfwTAQUqp0yYCYF8Z+mZcFiCXO62asB3L/v7mhN
+	 QVS6aARLE012MEfOY5KwBky7f93Z10ump0zOKs6K0r2EXqZaagKgc7nz/5z7/Muvz9blf
+	 vlK9jXyZINUr/ye9g+LGIbs8mI/inROvRnzHiq20TqF4QaE2PE6oeMBmVufgOLhAwzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq+0QOzR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WI6vQi/R";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15472606A31D;
-	Wed, 16 Dec 2026 23:31:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F0F606A31D;
+	Wed, 16 Dec 2026 23:31:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq+0QOzR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3371F00936;
-	Wed, 16 Dec 2026 23:31:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WI6vQi/R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CBD1F00936;
+	Wed, 16 Dec 2026 23:31:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797463884;
-	bh=OmQjZXVojY7exGGwVZs6V1N+BdzoCYg0H/oBntbUB0Q=;
+	s=k20260515; t=1797463896;
+	bh=vr17S0CDiJ9oWtVczsF8hupOSYJCQ+kfgyuhRm2YSTg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Yq+0QOzRcR08ZC6p+D4t9BpU4WCaKeCzBlIdOQckjvwi7Doj3DQzQ9TTZbqtwNeIh
-	 9QDxZqtLtwUlOnayjb62xuIGmKT4IkzrebvYO5SzqDBuwD1Af6asGBJByhvw1atHN8
-	 vvM6j3e7V2ACfqIFVXj2tNjLZ9ehZgn+kBF/pvJ83WSyOsGLcNE8yrrFs7ldfqXVms
-	 UXx99OiMsBH411JNHE8XJMhvtYWeXWZ7eihIO1aHMB27Zta4PFR+op8QBriFpgcGtp
-	 zXEDHeWBxsqAIiGKFmabKhxU+KbAepPla1As470xGL93VWAXJgvvbb9raejCo11V8p
-	 Qxuk0ptgJjh4A==
-Date: Wed, 16 Dec 2026 15:31:23 -0800
+	b=WI6vQi/RipwRxf/C+6f/iIqPqcUU/WIdDRbGhlV7GRSW/AQH2hYhR+thcIHeM/230
+	 K5IMPnD+LTXE2BQ7r6z98cNjpsiWEXkZyuJysc5TF5RcX1gQrCYLwBpcsx4Y2VxQQq
+	 lIrglMtMDubBikOvJdRtIbY+VVJ4YyTax7JCvTHvUKKR1M1p4AXoKGAMRJ0xNhZwWj
+	 43oh5Jz6Dq6yza/6mad1JCuaGsiiWmS5i+8Gy/KcihzgGh9dv9IsuZiR03gf1cTdi5
+	 9kfI5e+2dj3h3vKCdl0P7Ya13kTL5DkF6wXBAgv1ldM1fnZD7729te0/i9ii25Nnrc
+	 Y6L34hmBmMsoA==
+Date: Wed, 16 Dec 2026 15:31:35 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, "David S .
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, Wei
- Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>, Ioana Ciornei
- <ioana.ciornei@nxp.com>, Willem de Bruijn
- <willemdebruijn.kernel@gmail.com>, imx@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 net 0/4] ENETC GSO fixes
-Message-ID: <20261216153123.77422c1b@kernel.org>
-In-Reply-To: <20261118235055.1225115-1-vladimir.oltean@nxp.com>
-References: <20261118235055.1225115-1-vladimir.oltean@nxp.com>
+To: Roland Waltersson <roland.waltersson@netinsight.net>
+Cc: Francois Romieu <romieu@fr.zoreil.com>, "netdev@vger.kernel.org"
+ <netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Paolo
+ Abeni <pabeni@redhat.com>, Kai-Heng Feng <kai.heng.feng@canonical.com>,
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] net: via-velocity: Stop the device on shutdown
+Message-ID: <20261216153135.419a8f5b@kernel.org>
+In-Reply-To: <IA0PR17MB668711363A5BE04D1BC3C76B9E792@IA0PR17MB6687.namprd17.prod.outlook.com>
+References: <IA0PR17MB668711363A5BE04D1BC3C76B9E792@IA0PR17MB6687.namprd17.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,9 +65,9 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 19 Nov 2026 01:50:51 +0200 Vladimir Oltean wrote:
-> Subject: [PATCH v2 net 0/4] ENETC GSO fixes
+On Thu, 19 Nov 2026 12:47:17 +0000 Roland Waltersson wrote:
+> The driver has no .shutdown hook, so on reboot, power off or kexec the
+> chip is left running after device_shutdown(): it keeps receiving
+> packets into its RX rings by DMA and raising its interrupt.
 
-Looks like this was missed due to combination of maintainer vacations
-and aggressive cleanup of patchwork queue. I'm going to queue these
-to net-next, given how close we are to final. Applied, thanks!
+Applied, thanks.
