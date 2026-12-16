@@ -1,59 +1,175 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410316;
-	b=i85ECYotqaQLmrEOFeU/szqHEvQCGMc5zSJHjdI3TGVtL4Ra6XvmdbqWpdcNNK03LKZR
-	 Bh6yZR0kGEk1iFUag78ZGL2hOm62ry2VDNrgma4Y89ZYBU8BRkVtT5510F0/2GU6nAPPG
-	 sbeaM9SiDVOCEB0MHflGD9/SK9OU3M23ZtnBauSeBToJ+dP4DGPH7XC4BuYPtthpuCU7r
-	 dOhXORIYF4xF7g1UzD3Zv51Q8iBTJuKxi9aH8xNsmjMCsNO9gP2okKNAKHvQFV1z4bI2L
-	 dMHf5aDQSF60Q4YlPtNkxi0Oxuobf1lr5Fjo8YBsuWU156fBKwTofqXPUXBO++0jnFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410316;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gnTs+T1ud6RVmI2bKuJ96edBWCxJXSNYpEv4dQenW2E=;
-	b=5Uun40LPjIA1dlRYOjxVH6YwKmlura4feLwmvYwdYeBLYKXaVR3XAbVqGu0Tq/aDocAR
-	 InajNhZX39/jdEsdD05ftKO2bGkOcOGzg1gJOQGsycnidD4cNHFNGS6CMW26f7TgFPQyH
-	 HaQpXPrt07K/oS/7lHInsQf2Rhclmk7mDFidHaHivpIQURuwdHYeqzMdf+F7Jb3I4QFyP
-	 bRyCXkxObWNI7YegsJsOGXPoQu/NbBlfTrJCrJPrH1Dn8NrnIFaLg/w1L1d00AyGFUaI9
-	 hyIpCvugj+Rfna2xLbtvsEtyAYvc4vQ1WHzUKc7qjThkc7PrqLLtYEgcVa/mRbNG5TA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpxxLxWO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797410373;
+	b=q6VRXlrAkbezUpgeOqXoHu2uuvnWVf2NjkflC3Bv5agho4gfGBGAi0cPqtYAUnuxQrlo
+	 SBW0BoKvPs1apd7pkfucc70cBdMNYErfmTdMGdCnv3tC6r6jEAvWDSlG2TR5/W8GN/gaz
+	 vl5InL5++fPQCOIB2N2D7DpkARZi1JN279r/fqOQ0LD58aUaggKDnDvi+OgNHVUv39sw/
+	 6JXG6qwlpvma2ajNFe2x57Co4RJF+bYM+a5NyD0dUpHDYwps7tQiK9C4Glc3zcOfOARMk
+	 pEXK317Qjuw/YDlz28RcSHwC+g80FHHy8LLnfltmIVHajXcsxAbuPbC9XY1uyGT+UDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410373;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=5JVMbyP0XuAgEqyJGHrRs6TzratSOVv5Q6ipCId6UqE=;
+	b=rKPklk+j+6UV3gQ2II8aamxoT0somLcgG4qum1HUK3JCBMI9njWUTTY+eWWWKFmB+Y6g
+	 RAx46I5/XGP4hB6pYQIGzYlSciGpbQ95Pl4s/5DIyD/+priYCJUtxaDPl7MouI7/43nFE
+	 QI9evovkQJzKjd1Z1q/khbd+ztd1ncDjv7dImpwe1SBjRMiKrSRYaW0OhEi/uBIdwguGW
+	 /ouXy8sPGgiX/wYUse80UqPedsYeX7Prm+0/U5Ahjbw2e9gk7k3q88FbWryK7ZYGLdcNi
+	 N8IoOC8BQncH5Hdc5tkhPyr8j4vf89cYlnLIJChzdQw5BqorayHyC9iQu4Dli7PrboQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=moxlH4Y4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE864606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE16606A31F;
+	Wed, 16 Dec 2026 08:39:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDE16606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpxxLxWO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26DD1F00936;
-	Wed, 16 Dec 2026 08:38:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410316;
-	bh=gnTs+T1ud6RVmI2bKuJ96edBWCxJXSNYpEv4dQenW2E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kpxxLxWOVUkoJQ+elQft0oVnxUUMX9sXY0V1LgQgewR4FyS+f8QEuaUvCzS2pAPFA
-	 L8HJe6Z9cWm4DENM4oRPbthYgYoXOVqrhsz05C11s7/SN/wh5CPRdH5HozZv9BbUyU
-	 BMNurzOBvPh6FLQwoGU+v3ZbasuQ0h/LA31WgTsdsqOPLEEgeRQd0GsQAvMIokXoQ5
-	 LQGbFzjfo47OWC/T0gTdV+c4yZYSrjleqE62ga7801h8FvLybebmHdmHppu5pJS2cR
-	 wwkV1tQRexTEkIeI9iPWvQYbYZKFQhh9Co9KLMfBTx7BwDYD8ELUVgOJzD3K0rwUXY
-	 ITrdAyAwRyIng==
-Date: Wed, 16 Dec 2026 09:38:33 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Sen Wang <sen@ti.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Wadim Egorov <w.egorov@phytec.de>, Devarsh Thakkar <devarsht@ti.com>
-Subject: Re: [PATCH v3 06/10] drm/bridge: sii902x: Convert to
- DRM_BRIDGE_OP_HDMI
-Message-ID: <ayJM3gI5zYTayyiA@houat>
-References: <20261216071555.3538537-1-sen@ti.com>
- <20261216071555.3538537-7-sen@ti.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=moxlH4Y4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797410372; x=1828946372;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=5JVMbyP0XuAgEqyJGHrRs6TzratSOVv5Q6ipCId6UqE=;
+  b=moxlH4Y4fQ3p4FHQbywi+kyhxKhy861Y1Lmr6K1lo/4MbtbzmKovA0zq
+   fPDdNVH6kN4KTBm9dGvdzb36vAUiUK8YGgHv4VHwb8j2rmA5Ye19tMVGQ
+   opuscXxJJ3GGHGJxaSMDXcoxbtSbjK/C6sWkBiI59nxNE+DP7ShpKY1Nu
+   IT5ME6bMxLRlwlNV2/BNbBWXbcipKFDIHdnBUSDtuKmzsTEVQAzurcQFP
+   OYEOW8qsWAv9qsRgHSMwT5E9+V1QGmA6782uM8fLk+0bLYrW2imAV5LcC
+   MKFVhne0K5RUALN1y1n9TRyEj9RpozsCflSu30PgFhsP48ekaXop1+i0F
+   g==;
+X-CSE-ConnectionGUID: mtalGVLETDGPJGlkO4rSMw==
+X-CSE-MsgGUID: YVPz8j14RwKtKgBMSZmpAQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488713"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6488713"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:39:31 -0800
+X-CSE-ConnectionGUID: NOBNxxYrQkiJQ+TYH6hgmg==
+X-CSE-MsgGUID: Nnrc8qg+T9ORB4Jv9synLg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="8804259"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:39:31 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 00:39:30 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 00:39:30 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.5) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 00:39:29 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hfZ0CS0F+Xhp41/CU2+EzdV5629xOce7449JWEolJRTf8ZakMwoat5Qk/ri6ku+/maPk++oeYiZawaGOXZNdCMqy5XT09DRjotM20ESPrC7Y/sRBn0XmSha6ymY8bakz+pn38QzRFwwlgWEjHxiAp3/omth6MmPCY24T9rmbdojiHhWQJhTSkhhMyOoska2zHDKRb/SZxDbXo4evUPaS+7A4BkzfrTB+PsV7/1uluRGYJECJGhLqM6fud3TdSbSNB/Kt0vEbrpBauhaeO2wXIJ7GH6o2UBImfZzUxhn4L8OcC+875h7dT1tG+5rkW20mhk3GICK0TfGGN475WjiLuw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5JVMbyP0XuAgEqyJGHrRs6TzratSOVv5Q6ipCId6UqE=;
+ b=RyKpdnH7Nra7GY8l1e/HRxwaBQ3L244D6GtZX9/+hU2Az2qwlLt4UNspB8XBP69yKFmB+FkRSXlcDv6Qg9LzBIvOapA8NtDfh3c7pGslnYVKPLJJUAo4mcp/Cw8OPwRL+9o+6mdB+d8J5DU9XqWPIlEcXppfg113tCp3kNsnHNkYsoZ+2YVCZAyqFgIrzc2g4dJkIkkrXp/sAxt5RoEYPpHttSTz/WfB1SGDV4OgkaI3qYYk4CIVJhA/r7B1f0O21g81Zk6oj2069q+k0vsUMYj3Spa6XmnYVi65T9l6C/22TM3pfj3SBYMiEWC3OJ4kzDnkvKVf+NXt4tEHfSj+cQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SJ0PR11MB7704.namprd11.prod.outlook.com (2603:10b6:a03:4e7::5)
+ by CY8PR11MB6841.namprd11.prod.outlook.com (2603:10b6:930:62::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 08:39:22 +0000
+Received: from SJ0PR11MB7704.namprd11.prod.outlook.com
+ ([fe80::a8b5:7722:c11b:63c5]) by SJ0PR11MB7704.namprd11.prod.outlook.com
+ ([fe80::a8b5:7722:c11b:63c5%6]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
+ 08:39:21 +0000
+From: "Xu, Even" <even.xu@intel.com>
+To: Emfox Zhou <emfox@debian.org>, "Sun, Xinpeng" <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
+Subject: RE: [PATCH v12 1/6] HID: intel-thc-hid: intel-thc: Add two APIs for
+ IPTS mode
+Thread-Topic: [PATCH v12 1/6] HID: intel-thc-hid: intel-thc: Add two APIs for
+ IPTS mode
+Thread-Index: AQHdiVB9zCl2s8ozRkm4FgR7mkxfYbdfVgRQ
+Date: Wed, 16 Dec 2026 08:39:21 +0000
+Message-ID: <SJ0PR11MB7704150E97F24AF2DEC56828F45E2@SJ0PR11MB7704.namprd11.prod.outlook.com>
+References: <cover.1796968819.git.emfox@debian.org>
+ <20261211091726.724817-1-emfox@debian.org>
+In-Reply-To: <20261211091726.724817-1-emfox@debian.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ0PR11MB7704:EE_|CY8PR11MB6841:EE_
+x-ms-office365-filtering-correlation-id: f6c072ef-eec2-4a4f-90a8-08df5b5014df
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|38070700021|261102130727099003|10067099003|261022105027099003|261022075727099003|261022113327099003|261028144727099003|261026130827099003|261021135927099003|261022115727099003|261026140227099003|261026121527099003|261021130227099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|6133799003|4143699003|5023799004|11063799006|56012099006;
+x-microsoft-antispam-message-info: mBEwUjHC7HfP9kkzhdcmALxHlxS3FsgC6dyHBWOkLkomL8WMALzenm+Zqvf8I8iapb1NJXWVBWyOHw8RRPr6sVmapoflzECasXDQ+de/FJhHU1oT2uA9Tq32xuBrCGktGSsEFIaqsUHLwZHn0uemz9+Vb0cuIh5cRC/fX62EpnuiUw5YcNf8R1a69+lzO6Brp0+1Sh7dQ2aUfQeBz2mz80M5oUg1z/tUKt8J1316wjbGxSqgpaWpPrec16tajhVbsXY3qZxE5DGSu1+JvozuasgoR/32VgFV6pmxnDaFw6Ox7NEVGWz0B8tMJjm1rYeBQqpVXNL8siitlLOmdMJ+XqNoJmwYEBRmjswIuxsNZc7tvGo/6iG/vxI5vnVjYoKc+y4l1QTbVPVVRywIFVkdVZgdYwozROhb6WwpxdreFwvomWoR1YhzDYwqWKVgO8W8DhjkBASbmYlNIGHyq4KlB/bkdtjosKz8LGvzP6yey0Zcpa3/w1rbyb5v0qF5pYrkcGpcZz8Oknfx7W9AhkX9MXWnDxZyLVUNF2yYV5simQ/Z5JrP2B5XflVRmEBRCqjDUBv3GsBXJ5nStqeevDNeg3s/4EFU0OY0sAsJj4/ZlTdSkNBf4tCDds7Ug6nK21yDvuxFcT5RhdU8219wiqnkloXceiqctwIPynmgvYA2Iez/MfvL8DGfRt7pmLyqotUgglUUcgqRd1dYGYvYJBbo8eP9R6VRpajYdPjlX8QSn0M=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(38070700021)(261102130727099003)(10067099003)(261022105027099003)(261022075727099003)(261022113327099003)(261028144727099003)(261026130827099003)(261021135927099003)(261022115727099003)(261026140227099003)(261026121527099003)(261021130227099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?vBT6pzSscGkIROdX5YEpwlijrSWEAGdgUqiws+ZigBzRNnIryD5q4gBPufkO?=
+ =?us-ascii?Q?Qm/8pbSPmP/xRji0gc2Jx17X5S1aDvVxL9XZsvV9hDCLwmKdfS4fw682vsvv?=
+ =?us-ascii?Q?3kqwuySCBTNhWautm9cbO65HNC/LESOQYrmp6fwp/VO1QVVK+ZxYGPuHoreZ?=
+ =?us-ascii?Q?duyBUrFsOYcsTagL+RPBwcJU2EbxvBfSmksmkB4/NCtfVAhiaRnTO9PgNk3i?=
+ =?us-ascii?Q?NYF9GamRo4vqRERKdZXx2jr34cV/rNIQR3Yy/0Dvetfkh/1LKg3lVATsAP6J?=
+ =?us-ascii?Q?9bTPPvICyCb5uq/8BJEvdRHXPgy8LFviJ5mNWP9vFbGbuf5sttKgXg9oSFGj?=
+ =?us-ascii?Q?RQW1fs94hvfn5j3W0mpy41paFHRXqgzcN/JNWmeulMXqjpOSc7IkEiDW8Xmi?=
+ =?us-ascii?Q?8mLtAap2H+RsDAgqw0Q5z4PhicvENS7WsrWtHNXcNWehEN2jv5MocHqH1/hh?=
+ =?us-ascii?Q?W4G1TdVPMyz91TwakNGFmvF8g7Oj6qi0PRILpVtrF3aL1v54+5RvPGn46Me+?=
+ =?us-ascii?Q?hWzz0cVMSqdApSMMsC9FfxDyhIczZD7L1xD6c6YVzKuiV1GsTnVmA5KQJ2fL?=
+ =?us-ascii?Q?rUFhJ/HcpEua5tqOG33VZ0jhEI+fafkWhxT5Y11tBqWM/1vLLGEa6asAbxxb?=
+ =?us-ascii?Q?SGJ+K4lsjQs38aYhpTDOIqDBiFtsmIKAjf6FT9s68Lcq7iw8fZbNSBXST/s0?=
+ =?us-ascii?Q?AA5UL/RbLMD9WlsXUTzbZ4XxSLwybaRa93FRLv6Ri/GGX+pP/zNyUCebuWq+?=
+ =?us-ascii?Q?m8fSgbmsmXXrBCyTRS7b1sChrbLLu0OeyZCY3oUlP5nNdjS+llqR2BruFn+9?=
+ =?us-ascii?Q?qf+INhtEn1/QV31UXoY4f9+vos+NXdrEwLJQaRDErXEfWuYnA2rQ7ZMjsVKw?=
+ =?us-ascii?Q?AXrJUGDwNREuCqRywN2udHjv/nNA0gSMtS0lJhcScNi2kPNAR+5KBbMECHrg?=
+ =?us-ascii?Q?dyOZ7UOcSX1q/VwSpT43OnGh+OgpSS2ZPjqTEud/28N+W1gOWYwvzlic+QhG?=
+ =?us-ascii?Q?N1w7myi1Q7JlG9gmJFMkkU9Tytgm2TB8Vbk3iez7cH8M4cwsG80hdOxF+P9U?=
+ =?us-ascii?Q?mz4OyDyiDQTDBS8BrZweJY+UsvFZwRdNgIj2Q3PwKm17Tx8i5pO7lxv+pFXN?=
+ =?us-ascii?Q?J8UJkhmPDbPpArqlAt1OfqCVzlnB94B4A4MqPngnzDjHQZSvmBRe7VS+xT5B?=
+ =?us-ascii?Q?H272uhSUv02To276ZGSyyGO045elt07gfdD+OkdtfVu1fuMwL3xwndh8o4Ey?=
+ =?us-ascii?Q?b7M1h5oIxvO1KY8WHfcgZRO681LuBU1JdEus7VTV2IY/Z/ZcUPUkxMVbvkch?=
+ =?us-ascii?Q?Eweg1tfAR9QQ5WgxhFKH/lF3uiILRaakoqDFYgXC28cvIAQ/AqJOQX/2gyFB?=
+ =?us-ascii?Q?ktmAyukmZoQARajvfK91yBAXXZO3X+GNS8ImVDpf6/5NVCxubIcT1m4HgE/K?=
+ =?us-ascii?Q?FDbrSdsJeeo8vVbcf8O9VfHdZGZCY0jvzk+lHzcwGXHAwYKExJLNJb4L6XcD?=
+ =?us-ascii?Q?4xCeluHYLYvgtITad9LNXwBAn3hdjp/2vfbNjDfg8AoXklokTHvCNacDhm5Y?=
+ =?us-ascii?Q?4WUz91b6MtxmZlDzttlPeEl/SXlPagHqbXt72KZT4/SOJZoZNrYVSQ0DBRlZ?=
+ =?us-ascii?Q?BTTHqefKJDRtZ3ma1Pi7hVEZpO/p0QVYtcPyHTCk2MCkobUV4hYMPMrmqAIA?=
+ =?us-ascii?Q?KBjrcf/igeNam+3HDZBRKqXlewYJxnAD6LwQgHAemFZBA4Mi?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,263 +179,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="5hu3i6ahjeg5vyfu"
-Content-Disposition: inline
-In-Reply-To: <20261216071555.3538537-7-sen@ti.com>
+X-Exchange-RoutingPolicyChecked: CrCciIKVcnmRtescFhG+mJuS3Ft8Z8Vb4GPzhOIzfh+M3eMfhsn4AoyHKHD/3m5eReZeAytq1YLIskJECHolIGvyR0RwUPfm1Fj7z+LwUoUx2+qqoh8h/q5BhOa0+OABmqHQYBDaMW/wqeWP5zRMeHSe/KL58prQk/9MPLSR/g27Yw/rgcG1FPCpIVbcmTFxIA6jUK0n3RODZi3GkcKhZm2ck3phid3sS/iF42Y6yTKUl0DArvZV5y30xkygq3LTNLQNeAgUXbvhWVcgGv2gllSRUGT3siJzvnqe1SUXo5LrhQA4ZxnhWOPqExpYRwlGATMRZ2hDNSblltI24MJMLQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB7704.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f6c072ef-eec2-4a4f-90a8-08df5b5014df
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 08:39:21.5352
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Ftz8G7MLUwwdzdq4RvxueJwTLmXN+L66PCFFVVyJOzj+YpGHl4EH29f9FH4ll3sjRSqeoswnmkjrP+9ULxDUbw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB6841
+X-OriginatorOrg: intel.com
 
 
---5hu3i6ahjeg5vyfu
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3 06/10] drm/bridge: sii902x: Convert to
- DRM_BRIDGE_OP_HDMI
-MIME-Version: 1.0
 
-On Wed, Dec 16, 2026 at 01:15:50AM -0600, Sen Wang wrote:
-> When the display driver attaches the bridge with
-> DRM_BRIDGE_ATTACH_NO_CONNECTOR, the bridge still builds the AVI
-> InfoFrame reports the ELD from its own struct, which is currently empty.
-> The AVI InfoFrame ignores the sink's EDID, and ALSA gets an empty ELD.
+> -----Original Message-----
+> From: Emfox Zhou <emfox@debian.org>
+> Sent: Friday, December 11, 2026 5:17 PM
+> To: Xu, Even <even.xu@intel.com>; Sun, Xinpeng <xinpeng.sun@intel.com>; J=
+iri
+> Kosina <jikos@kernel.org>; Benjamin Tissoires <bentiss@kernel.org>
+> Cc: linux-input@vger.kernel.org; linux-kernel@vger.kernel.org; linux-
+> doc@vger.kernel.org
+> Subject: [PATCH v12 1/6] HID: intel-thc-hid: intel-thc: Add two APIs for =
+IPTS mode
 >=20
-> Therefore use DRM_BRIDGE_OP_HDMI, and DRM_BRIDGE_OP_HDMI_AUDIO when audio
-> is described in dt, so that the bridge connector builds the InfoFrams from
-> its own state and registers the audio codec with the sink's ELD.
+> Add thc_supported() and thc_tic_reset() to allow backends to check the po=
+rt
+> capability and control the touch controller reset pin.
 >=20
-> This patch adds the required callbacks for DRM_BRIDGE_OP_HDMI/AUDIO,
-> namely:
->=20
-> - hdmi_tmds_char_rate_valid
-> - AVI, HDMI and Audio InfoFrame write and clear
-> - hdmi_audio startup, prepare, shutdown and mute_stream
->=20
-> As well as the bridge vendor/product strings, and the Kconfig selects for
-> the helper.
->=20
-> Signed-off-by: Sen Wang <sen@ti.com>
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
 > ---
->  drivers/gpu/drm/bridge/Kconfig   |   2 +
->  drivers/gpu/drm/bridge/sii902x.c | 247 +++++++++++++++++++++++++++++--
->  2 files changed, 233 insertions(+), 16 deletions(-)
+>  .../intel-thc-hid/intel-thc/intel-thc-dev.c   | 55 +++++++++++++++++++
+>  .../intel-thc-hid/intel-thc/intel-thc-dev.h   |  2 +
+>  2 files changed, 57 insertions(+)
 >=20
-> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kcon=
-fig
-> index c7da6b02d7b6..76dbabccbcd1 100644
-> --- a/drivers/gpu/drm/bridge/Kconfig
-> +++ b/drivers/gpu/drm/bridge/Kconfig
-> @@ -321,6 +321,8 @@ config DRM_SIL_SII8620
->  config DRM_SII902X
->  	tristate "Silicon Image sii902x RGB/HDMI bridge"
->  	depends on OF
-> +	select DRM_DISPLAY_HDMI_STATE_HELPER
-> +	select DRM_DISPLAY_HELPER
->  	select DRM_KMS_HELPER
->  	select REGMAP_I2C
->  	select I2C_MUX
-> diff --git a/drivers/gpu/drm/bridge/sii902x.c b/drivers/gpu/drm/bridge/si=
-i902x.c
-> index 440539dfd0ea..3e793274d0a7 100644
-> --- a/drivers/gpu/drm/bridge/sii902x.c
-> +++ b/drivers/gpu/drm/bridge/sii902x.c
-> @@ -21,6 +21,7 @@
->  #include <linux/regulator/consumer.h>
->  #include <linux/clk.h>
-> =20
-> +#include <drm/display/drm_hdmi_state_helper.h>
->  #include <drm/drm_atomic_helper.h>
->  #include <drm/drm_bridge.h>
->  #include <drm/drm_drv.h>
-> @@ -396,6 +397,10 @@ static void sii902x_set_video_mode(struct sii902x *s=
-ii902x,
->  	if (ret)
->  		goto out;
-> =20
-> +	/* The HDMI connector helpers write the infoframes for the bridge conne=
-ctor */
-> +	if (!sii902x->connector.dev)
-> +		goto out;
+> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dev.c b/driver=
+s/hid/intel-
+> thc-hid/intel-thc/intel-thc-dev.c
+> index 03d3b60b3..67541ea22 100644
+> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dev.c
+> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dev.c
+> @@ -1111,6 +1111,61 @@ int thc_port_select(struct thc_device *dev, enum
+> thc_port_type port_type)  }  EXPORT_SYMBOL_NS_GPL(thc_port_select,
+> "INTEL_THC");
+>=20
+> +/**
+> + * thc_supported - Tell whether the port has a touch device interface
+> + * @dev: THC device context
+> + * @supported: Set to whether the port can drive a device
+> + *
+> + * Read the capability bit of the port control register. A port that is
+> +not
+> + * supported answers nothing on the bus, so this is worth asking before
+> +the
+> + * port is brought up.
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int thc_supported(struct thc_device *dev, bool *supported) {
+> +	u32 ctrl;
+> +	int ret;
 > +
-
-Why would this condition be false?
-
->  	ret =3D drm_hdmi_avi_infoframe_from_display_mode(&frame,
->  						       &sii902x->connector, adj);
->  	if (ret < 0) {
-> @@ -444,6 +449,9 @@ static void sii902x_bridge_atomic_enable(struct drm_b=
-ridge *bridge,
-> =20
->  	sii902x_set_video_mode(sii902x, &crtc_state->adjusted_mode);
-> =20
-> +	if (connector->hdmi.funcs)
-> +		drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
+> +	ret =3D regmap_read(dev->thc_regmap, THC_M_PRT_CONTROL_OFFSET,
+> &ctrl);
+> +	if (ret)
+> +		return ret;
 > +
-
-Ditto
-
->  	mutex_lock(&sii902x->mutex);
-> =20
->  	regmap_update_bits(sii902x->regmap, SII902X_SYS_CTRL_DATA,
-> @@ -464,9 +472,16 @@ static int sii902x_bridge_attach(struct drm_bridge *=
-bridge,
->  	struct drm_device *drm =3D bridge->dev;
->  	int ret;
-> =20
-> -	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)
-> +	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR) {
-> +		/* The bridge connector registers its own HDMI codec */
-> +		if (!IS_ERR_OR_NULL(sii902x->audio.pdev)) {
-> +			platform_device_unregister(sii902x->audio.pdev);
-> +			sii902x->audio.pdev =3D NULL;
-> +		}
-> +
->  		return drm_bridge_attach(encoder, sii902x->bridge.next_bridge,
->  					 bridge, flags);
-> +	}
-> =20
->  	drm_connector_helper_add(&sii902x->connector,
->  				 &sii902x_connector_helper_funcs);
-> @@ -583,20 +598,6 @@ sii902x_bridge_mode_valid(struct drm_bridge *bridge,
->  	return MODE_OK;
->  }
-> =20
-> -static const struct drm_bridge_funcs sii902x_bridge_funcs =3D {
-> -	.attach =3D sii902x_bridge_attach,
-> -	.atomic_disable =3D sii902x_bridge_atomic_disable,
-> -	.atomic_enable =3D sii902x_bridge_atomic_enable,
-> -	.detect =3D sii902x_bridge_detect,
-> -	.edid_read =3D sii902x_bridge_edid_read,
-> -	.atomic_create_state =3D drm_atomic_helper_bridge_create_state,
-> -	.atomic_duplicate_state =3D drm_atomic_helper_bridge_duplicate_state,
-> -	.atomic_destroy_state =3D drm_atomic_helper_bridge_destroy_state,
-> -	.atomic_get_input_bus_fmts =3D sii902x_bridge_atomic_get_input_bus_fmts,
-> -	.atomic_check =3D sii902x_bridge_atomic_check,
-> -	.mode_valid =3D sii902x_bridge_mode_valid,
-> -};
-> -
->  static int sii902x_mute(struct sii902x *sii902x, bool mute)
->  {
->  	struct device *dev =3D &sii902x->i2c->dev;
-> @@ -966,6 +967,10 @@ static int sii902x_audio_codec_init(struct sii902x *=
-sii902x,
->  		return PTR_ERR(sii902x->audio.mclk);
->  	}
-> =20
-> +	sii902x->bridge.hdmi_audio_dev =3D dev;
-> +	sii902x->bridge.hdmi_audio_max_i2s_playback_channels =3D 2 * num_lanes;
-> +	sii902x->bridge.hdmi_audio_dai_port =3D SII902X_AUDIO_PORT_INDEX;
-> +
->  	sii902x->audio.pdev =3D platform_device_register_data(
->  		dev, HDMI_CODEC_DRV_NAME, PLATFORM_DEVID_AUTO,
->  		&codec_data, sizeof(codec_data));
-> @@ -973,6 +978,209 @@ static int sii902x_audio_codec_init(struct sii902x =
-*sii902x,
->  	return PTR_ERR_OR_ZERO(sii902x->audio.pdev);
->  }
-> =20
-> +static enum drm_mode_status
-> +sii902x_bridge_hdmi_tmds_char_rate_valid(const struct drm_bridge *bridge,
-> +					 const struct drm_display_mode *mode,
-> +					 unsigned long long tmds_rate)
-> +{
-> +	if (tmds_rate < SII902X_MIN_PIXEL_CLOCK_KHZ * 1000ULL)
-> +		return MODE_CLOCK_LOW;
-> +
-> +	if (tmds_rate > SII902X_MAX_PIXEL_CLOCK_KHZ * 1000ULL)
-> +		return MODE_CLOCK_HIGH;
-> +
-> +	return MODE_OK;
-> +}
-
-These will be filtered out already. You can drop it.
-
-> +
-> +static int sii902x_bridge_hdmi_write_avi_infoframe(struct drm_bridge *br=
-idge,
-> +						   const u8 *buffer, size_t len)
-> +{
-> +	struct sii902x *sii902x =3D bridge_to_sii902x(bridge);
-> +
-> +	/* Do not send the infoframe header, but keep the CRC field. */
-> +	mutex_lock(&sii902x->mutex);
-> +	regmap_bulk_write(sii902x->regmap, SII902X_TPI_AVI_INFOFRAME,
-> +			  buffer + HDMI_INFOFRAME_HEADER_SIZE - 1,
-> +			  min_t(size_t, len - HDMI_INFOFRAME_HEADER_SIZE + 1,
-> +				HDMI_AVI_INFOFRAME_SIZE + 1));
-> +	mutex_unlock(&sii902x->mutex);
+> +	*supported =3D ctrl & THC_M_PRT_CONTROL_PORT_SUPPORTED;
 > +
 > +	return 0;
 > +}
+> +EXPORT_SYMBOL_NS_GPL(thc_supported, "INTEL_THC");
 > +
-> +static int sii902x_bridge_hdmi_clear_avi_infoframe(struct drm_bridge *br=
-idge)
-> +{
-> +	struct sii902x *sii902x =3D bridge_to_sii902x(bridge);
-> +	u8 buf[HDMI_AVI_INFOFRAME_SIZE + 1] =3D { 0 };
+> +/**
+> + * thc_tic_reset - Control the touch IC reset
+> + * @dev: THC device context
+> + * @hold: True to keep the touch IC in reset, false to reset and
+> +release it
+> + *
+> + * Assert the touch IC reset. If @hold is false, wait at least 1 ms
+> + * before releasing it.
+> + *
+> + * Context: May sleep when @hold is false.
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int thc_tic_reset(struct thc_device *dev, bool hold) {
+> +	int ret;
 > +
-> +	mutex_lock(&sii902x->mutex);
-> +	regmap_bulk_write(sii902x->regmap, SII902X_TPI_AVI_INFOFRAME,
-> +			  buf, sizeof(buf));
-> +	mutex_unlock(&sii902x->mutex);
+> +	/* DEVRST: 0 asserts the reset, 1 releases it. */
+> +	ret =3D regmap_write_bits(dev->thc_regmap,
+> THC_M_PRT_CONTROL_OFFSET,
+> +				THC_M_PRT_CONTROL_DEVRST, 0);
+> +	if (ret || hold)
+> +		return ret;
 > +
-> +	return 0;
+> +	usleep_range(1000, 2000);
+> +
+> +	return regmap_write_bits(dev->thc_regmap,
+> THC_M_PRT_CONTROL_OFFSET,
+> +				 THC_M_PRT_CONTROL_DEVRST,
+> +				 THC_M_PRT_CONTROL_DEVRST);
 > +}
+> +EXPORT_SYMBOL_NS_GPL(thc_tic_reset, "INTEL_THC");
 > +
-> +static int sii902x_bridge_hdmi_write_audio_infoframe(struct drm_bridge *=
-bridge,
-> +						     const u8 *buffer,
-> +						     size_t len)
-> +{
-> +	struct sii902x *sii902x =3D bridge_to_sii902x(bridge);
-> +
-> +	mutex_lock(&sii902x->mutex);
-> +	regmap_bulk_write(sii902x->regmap, SII902X_TPI_MISC_INFOFRAME_BASE,
-> +			  buffer, min_t(size_t, len,
-> +					SII902X_TPI_MISC_INFOFRAME_SIZE));
-> +	mutex_unlock(&sii902x->mutex);
-> +
-> +	return 0;
-> +}
-> +
-> +static int sii902x_bridge_hdmi_clear_audio_infoframe(struct drm_bridge *=
-bridge)
-> +{
-> +	struct sii902x *sii902x =3D bridge_to_sii902x(bridge);
-> +	u8 buf[SII902X_TPI_MISC_INFOFRAME_SIZE] =3D { 0 };
-> +
-> +	mutex_lock(&sii902x->mutex);
-> +	regmap_bulk_write(sii902x->regmap, SII902X_TPI_MISC_INFOFRAME_BASE,
-> +			  buf, sizeof(buf));
-> +	mutex_unlock(&sii902x->mutex);
-> +
-> +	return 0;
-> +}
-> +
-> +/* The audio infoframe uses the only misc infoframe buffer, so no HDMI V=
-SIF */
-> +static int sii902x_bridge_hdmi_write_hdmi_infoframe(struct drm_bridge *b=
-ridge,
-> +						    const u8 *buffer,
-> +						    size_t len)
-> +{
-> +	return 0;
-> +}
+>  /* 125 MHz / (8 * N), with the low frequency bit set. */
+>  #define THC_SPI_FREQUENCY_2M2	2232143
+>  #define THC_SPI_FREQUENCY_2M6	2604167
+> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dev.h b/driver=
+s/hid/intel-
+> thc-hid/intel-thc/intel-thc-dev.h
+> index be8a9605d..1b392c6b5 100644
+> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dev.h
+> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dev.h
+> @@ -135,6 +135,8 @@ void thc_ltr_unconfig(struct thc_device *dev);
+>  u32 thc_int_cause_read(struct thc_device *dev);  int
+> thc_interrupt_handler(struct thc_device *dev);  int thc_port_select(struc=
+t
+> thc_device *dev, enum thc_port_type port_type);
+> +int thc_tic_reset(struct thc_device *dev, bool hold); int
+> +thc_supported(struct thc_device *dev, bool *supported);
+>  int thc_spi_read_config(struct thc_device *dev, u32 spi_freq_val,
+>  			u32 io_mode, u32 opcode, u32 spi_rd_mps);  int
+> thc_spi_write_config(struct thc_device *dev, u32 spi_freq_val,
 
-I don't think that's true? My understanding is that you can write up to
-7 infoframes in the misc infoframe register, including audio and VSIF
+Reviewed-by: Even Xu <even.xu@intel.com>
 
-Maxime
-
---5hu3i6ahjeg5vyfu
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJOBAAKCRAnX84Zoj2+
-djWqAYCiDOirXUVou84rDuZPTCNtmQ3yWGHD4LRz4rkHdDf4sCEx3ODT+61+1Etd
-owMVmCoBfRcJn1+BKQo0fZHDB2BmlzwbHAnSsiMIit1ObRhY/7niVJXLbV2ibjOw
-/LroZBsYmw==
-=WhP3
------END PGP SIGNATURE-----
-
---5hu3i6ahjeg5vyfu--
