@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797429930;
-	b=RCO/73s0fA1O19Inf+9nxzBx8PT46jhIpPZ6fzpey2MXjnCHXiJPmsuPU3BhCc+7WP4D
-	 6UiDzIRGeMyOUeOSEcNs/J22R8KmBNBN1gAbH+/jl0IlbMYkh3/sEfmG4rmL4i7INahFg
-	 hgP/HovGyp2QV7LhrB97yE9dJoRY1+T92/hUvZ9au6+AIMiQ4QC6G2zrXQeRJlLSZ91da
-	 RZLWNUyLsWsVZJlGZSzP8trqMt2YSLzDftK9AMjfWWK8m5OpcsowH+tcJlVKhppxzc63J
-	 b0ChC0UDlhWKEHsZku1f0q+hnMV7FhsV3scqPI2GJiQ5zHYQC8f+Ya21BaGKnTK7bSg==
+	b=M/5Up0Z1nD97vnR84x2gStL6KdTpQghxYYejebAPH1yj3K/NOF2IcpS9ZoJSejKXYDsW
+	 u4zEWrG6KWnFt3CZeYwmyvukwWvs+wmifOekknLoQGBdV0DjZV5U79E/UaaMXbEQL9qqF
+	 nBy2K4Ud7zmZfEjAzIJJS1YV0DZ2jRZyjU3AfDOIj7LIR+9NZhalF7/7LwSX+0i74Lqpd
+	 cVBQZ8+5zR/OIDh/Nfc6o83dUtjluVBD57uuzoceWxs4BXEdeBqvg282k/+EjjP2zHpzy
+	 TKveZkxB8sJsoZT2SglWTGoFSYsLoq4L9sd5DfUgBp78NtGP8KiYNqmtEyoqlz9SZNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797429930;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=muFDnpWgZ91jE6+Cr9UHXP+hFQDtQcKuYdlsBxnUHqg=;
-	b=5NCeqitsCT0aSOPbLd5eXVsW9rZ1Sttgm7Vp5MGX6SBZiqnVUkFezXM706Zx9hL8vXR4
-	 HJYvNXwxLj4ntFWs0Iy6f/aZOxNEA+S1XKUZWVodEF7n4fYPxlNfa9oIehee4N+wQZHmu
-	 JbOVRN5Bl7N/PnkjJAk34funTkt3YLjJXdePOUzN9ragC1JjWS3gZfEJL5zPL3ECvbMsU
-	 Lyscz1PTkaAmpG61uAy7+P1nQ29v0FSIsSyAqe7m3/uLw/brDFAP56m+thCcl2djhk2d0
-	 hkYTXFdxLsWjQS7tJvOpYpqARMRQuMTTdCo8HV2DqZwMG9xwmtcloYyd2Z0KOFzTclA==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=mYr6LLbrSJ4tMS6qoBdyLIwt+oDvku9msMdjoXX0B7Q=;
+	b=JCnquINJ9r171Ngonve1q5ZeKkQ0gXLTNOqtNcpUMLv++hwk1g6b30qB5qkCMDdZd3uX
+	 LSLY19cwCbUQahDTgy/C7d0y0nnVLcmxLmCqWw7bv5D8o4K9RM2QbH/KX9SThlYsQdPCE
+	 SCDOM24Y33rRJCPplWvHGNJbgFWCe1jQkjaK3UQWurShBY6sO/9X0T3Ty0rTe5vTt/GFO
+	 LkPC9/so95aQ0ymFy1bALvo6xqrnZgcuU/frUR3wl9jj7WD/wi51Ax43lD5If6IoobXwe
+	 sdrbr8cc5p24Evgh9rGWvjNilNPICOpO9WYGuHFccKsgkqAbjE0e0LftJgBSwQth2MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=6vrh5pdo3vhlxbk2lypykxv5ni.protonmail2 header.b=xq41uCxa;
-	arc=none smtp.remote-ip=185.70.43.167
-Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EUED4wQq;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51E2606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E51E2606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC67606A324;
+	Wed, 16 Dec 2026 14:05:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AC67606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=6vrh5pdo3vhlxbk2lypykxv5ni.protonmail2 header.b=xq41uCxa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=6vrh5pdo3vhlxbk2lypykxv5ni.protonmail2; t=1797429918;
-	x=1797689118; bh=muFDnpWgZ91jE6+Cr9UHXP+hFQDtQcKuYdlsBxnUHqg=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=xq41uCxa+y4gcE5+ZKfDpgU6H4H5tP0R72BSi7ToC1COtAT3HBtUhpROo0NYs3elw
-	 5yvXgzGPwJTkxEXbd7mQGAvIfpKGWo2wP44GMeOG8yTchhCVsTZ9U2odTsR7rfimor
-	 wIJA2j9k6kUDUuAILpCOXUjZ6hbRESLFyrqurq7XF0se6qZ/CLhi6q2u+kW+eGINbe
-	 8Kbflhfka+F//ETmpGO5/Gvlfhu5eisPmB8oFEESLYPpJeaYHwCqiSNqx07ZTHLsAp
-	 nj3ZAsZ4iRl5CPBgNTiTRfC2dZ78Go9Y8xkIcz50yvnHzwfboW8yvHbM1ZErAb18Xr
-	 TCFz+zFifSv/Q==
-Date: Wed, 16 Dec 2026 14:05:13 +0000
-To: Liam Girdwood <lgirdwood@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, Alexandre Mergnat <amergnat@baylibre.com>
-Subject: [PATCH] ASoC: mediatek: mt8365: Balance runtime PM on component registration failure
-Message-ID: <gQMQu7FsLkXoQFXPvo95YHgExy6JB79DjV26buJHC8xCDzpr7hSjvGHtSjOsmtoyJhbPmMO_ABY-pCUGNzrE4yI08i4K1ytOw1QqBDGc4ss=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 32e940cee0a0969f30f1a2b21bf8b91c5d3684ba
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EUED4wQq
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0A31F1A1ADC;
+	Wed, 16 Dec 2026 14:05:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D25E360887;
+	Wed, 16 Dec 2026 14:05:28 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2A97C103C1D48;
+	Wed, 16 Dec 2026 15:05:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797429927; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=mYr6LLbrSJ4tMS6qoBdyLIwt+oDvku9msMdjoXX0B7Q=;
+	b=EUED4wQqMqycsTWcEso3k+CyRI2QokL6/IhhMEmkvcLZIEGOtqlrVtnQvmuU2CvQl7qAfD
+	bDZpY+BJE9PDK9eewyoL616ihPghMahWiW2zrsuaR4/aZq3Z10ny7pwAvERmwsVZz3eTgT
+	+cIJjijn0WjZ9t8njZeQBAjF3lXbYbQW8/QQJcdKTqYY/7Zax2fF0yoTKmEKOzaz88ZjFN
+	F2jZtfUQInH1Lrz3VEt9N+c16sEDcLCooqV1dpi3R3xVi4vPYXF2IrcM96QCGz/yqkCcG+
+	lZuq/p+9Kk5jf17OIO3M3tzeknhVzLxc3htPwUaDEux7/4YeXFx4392vm2VICw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Nickolay Goppen <setotau@mainlining.org>
+Cc: Vinod Koul <vkoul@kernel.org>,  Frank Li <Frank.Li@kernel.org>,
+  Jonathan Corbet <corbet@lwn.net>,  Shuah Khan
+ <skhan@linuxfoundation.org>,  Randy Dunlap <rdunlap@infradead.org>,
+  Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  dmaengine@vger.kernel.org,  linux-doc@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  linux-arm-msm@vger.kernel.org,
+  linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v3 0/3] dmaengine: Add support for immediate commands
+In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+	(Nickolay Goppen's message of "Fri, 11 Dec 2026 00:13:05 +0300")
+References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 15:05:23 +0100
+Message-ID: <871p7hb9ss.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,56 +78,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-MT8365 AFE probe takes a runtime PM reference before registering the
-component. Registration failure leaves that reference and the top clock
-gate enabled.
+Hi,
 
-Check the resume result and, on registration failure, close the clock gate
-and put the runtime PM reference while suspending. A QEMU KUnit test
-checks the usage count.
+On 11/12/2026 at 00:13:05 +03, Nickolay Goppen <setotau@mainlining.org> wro=
+te:
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+> The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
+> send and receive packets from the AP. It also uses BAM to receive
+> commands from the AP (and possibly the modem). These commands are
+> encoded as "Immediate Commands".
 
-Fixes: e1991d102bc2 ("ASoC: mediatek: mt8365: Add the AFE driver support")
+How should these patches be applied? Can I take the mtd patch alone or
+will it break? If I cannot, hopefully the first dma patch can be applied
+this cycle, otherwise I'll need an immutable tag.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/soc/mediatek/mt8365/mt8365-afe-pcm.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/sound/soc/mediatek/mt8365/mt8365-afe-pcm.c b/sound/soc/mediate=
-k/mt8365/mt8365-afe-pcm.c
-index 7e5c9ffb83147a7b391eec60276bd563477f356a..4ae7ae149fcd231ff92f7cd199f=
-4cd6540002e68 100644
---- a/sound/soc/mediatek/mt8365/mt8365-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8365/mt8365-afe-pcm.c
-@@ -2208,7 +2208,9 @@ static int mt8365_afe_pcm_dev_probe(struct platform_d=
-evice *pdev)
- =09if (ret)
- =09=09return ret;
-=20
--=09pm_runtime_get_sync(&pdev->dev);
-+=09ret =3D pm_runtime_resume_and_get(&pdev->dev);
-+=09if (ret)
-+=09=09return ret;
- =09afe->reg_back_up_list =3D mt8365_afe_backup_list;
- =09afe->reg_back_up_list_num =3D ARRAY_SIZE(mt8365_afe_backup_list);
- =09afe->runtime_resume =3D mt8365_afe_runtime_resume;
-@@ -2228,6 +2230,8 @@ static int mt8365_afe_pcm_dev_probe(struct platform_d=
-evice *pdev)
- =09=09=09=09=09      afe->num_dai_drivers);
- =09if (ret) {
- =09=09dev_warn(dev, "err_platform\n");
-+=09=09mt8365_afe_disable_top_cg(afe, MT8365_TOP_CG_AFE);
-+=09=09pm_runtime_put_sync_suspend(&pdev->dev);
- =09=09return ret;
- =09}
-=20
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
-
-
+Thanks,
+Miqu=C3=A8l
