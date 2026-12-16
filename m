@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413118;
-	b=07n1WV4sYYHNgrKenYH8VOcEmkYmbRMNftu9mVxqtE+KOfHoN6yWU8QumhaeL+/CjA5K
-	 6+xMQbDrczKipJaaWAqxku9YJEIM05TqINo2WpAAzgLpwI4kGsJ2PIA+Ww54Sb97RMIGj
-	 GbF6Mr/6gpo07Q4PVvSmfyc8uHcswVB7rW86l7NlXWOBQOyOaNg+s1EFohFuRqNTEUeHr
-	 UxmgMgiDVFE90LVYaGGA70oltHr71gnAEHpH2rSiLVGsEFb/TE19aMtUf8BQm4U33qnv5
-	 y8W/QoLz0vezFn2vk3FQ6LllUMP1cVTWhD51AR5g1Pc/QqfMWv37hPq90/f/zfBBccw==
+	t=1797413126;
+	b=nr2ut/SaM1SEw+E+HQDGLMTKASQSc/uHiOGN2H6BJloAWhnPNiFHHwt0DGZgGSe+TDPH
+	 Vekzq6eXmKas1VMF7iTLCGEIw+hJvYmhUn21y4YZOtSWmnPgpUYme5I5p/VJ175uJNc1M
+	 f6YFyeSWi5W/f0zkiS/lLF18tAQcClu0PENeGpSI+a//I2cfb1ozSZK8E4KQXtcoOnXb8
+	 IwJI/VrXBohIUfxOzNWgCRZIsXkFyVjY/QknjQEZ2Q3S1ntFMw8+0+YHbldUr0bR4iyZ/
+	 IfUAxsk9A9Rt+DYchO2iFBY+V2tMG/x5c5CUy2FV4fGd5DnEa3K4LQt2SCIrR1lxH8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413126;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=GCFZKGEKpkjF/hoZHDlDk94eg/wX+HpskHu0F3+b6Zs=;
-	b=LHmx75M5ndFMG0V0awoy1TjLQOcWGB5c1v3ZyoLJGSbpeXj+sG5zXR1dZslu7dIDenIK
-	 MH3gPEbBaJAJPgoPTH0+HJLmN7vAkT5XjZqkmWv3EN1G+knt0RQyFQTNLK7k4NpGOYtX5
-	 jrGTIU/HTzVFUrTab7z+GlQW3fTGclBiQnCpQJMdwx4B7QjcCNp5nzq+h2tkB/8QugqQG
-	 5awufdk2pw4Aj7L4Bc455gi9l7WZfkEAQlLLRjeabsW5iJXMxf5JgBdkW46hmCriptKSR
-	 HVbZsG6/F8HBQnz0KhBeJ88Zhb/0Us9scJCicaOHdBjPY3+DJs2g4C4V/ySHUDxOvGw==
+	bh=iWF2al7dHfG02Uq0l6kFZu1K4rTwqUCqdXEH3aed/gg=;
+	b=TyTTft7U/AvQGbwAa3+udd7qDNNt7i2HLxq1HApys+0KRFwvGyen9gzf2Yv+lBFl5hzj
+	 tYwc7g7h+pLa24XAAtFo2DmNuBj3mS+AvgrXgKng5utfUsTLU6zizBxD6k9/21C5S+3BT
+	 vE7wzhOKYQGiPPXvMYhIQ7oCo3GKoFO53dnEMDEhBg92vmvj+K13Hjk13ARC5lnxwxUkz
+	 BhGA2lMmQ65g4ZYo7vDfTa2EAco2FrpXxB9pxjPGcOk99ixjmxg/8KYiBWdEnPzzP6p+5
+	 kdEdJsBDHzUgWKV1mIzJ7NDVZcY3ucCNXAI4lqu/lyBjVYa7vZ1jHW2BTcuEr6r++9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=sy8gF8nh;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=MFRDBjl6;
 	arc=none smtp.remote-ip=68.232.154.123
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5338606A326
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5338606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65ACC606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:25:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65ACC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=sy8gF8nh
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=MFRDBjl6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797413126; x=1828949126;
+  t=1797413135; x=1828949135;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=mx8CS81vS1BByxlQTOTRpVfIgoe7m03tsFDcumyd4kE=;
-  b=sy8gF8nhjzL6q6J47abi23bxMpTE0A7aauuj22errLOTv2cSQxTQWhUp
-   FDXpDS3/Jp1PIeVaixSmHQWWYuBjvNyEb9FkOC44ppugPEOPMGxeJ60A2
-   GuiYpPn4yjZI7d35/Ng5McdSL8BhlF6pePrSPdv9sy6MfMqXqK7/G2IhL
-   rWt3mlkGPIwKAV4e+VVkWlMWMt9yI3Vq7qyCwaJT1si+109lZ3OmxNjpo
-   G5gUb3EQYLYrcsZmheV4iqk8jGHCIVupVUW5VJSHg9JfryDF33Bw1O6aM
-   +WFhPq+Tq0BPVc7sElEqxwGPCUK8nc+EyJwnwFgt/CBL1A6e/bfWnEBTL
-   A==;
-X-CSE-ConnectionGUID: pafJJVhkSlC01w/1tU30Lw==
-X-CSE-MsgGUID: +IAZkmsHS9eG34GLD5CtFg==
+  bh=w4KEMl5QKFqqDzk1UsgjtvzsqauaiTg1273drVJEBYw=;
+  b=MFRDBjl6qeOUlyT6mvBQpw8On+tDPLdwGscVZVgu/tkbaR70D9lknOrH
+   14jNhunVXRNroXm9nEy6lwuHkfTeiwfc4P90UPBkzjJYRl2xpDGV5mKeK
+   DRAJe+97LKUN3Cy1DrW81/xGEENWfjlGkbflpL87x0adCjkkNgmVd5P89
+   xqGn/RjaFbG+RWIdl9NEj64K+Ofge7E34xL5kjAoANr06B7mqbS+sW8sZ
+   a9w8bSeBLYvXc6L+fPsId298x19CmqcNao2hNpFm3pOzqucJAtne1oZML
+   2aK36JatVU0/V9B6uOTYzNznLC40gczEWU/wLqSLuz6NFaQ8tIL/oYmSo
+   g==;
+X-CSE-ConnectionGUID: D/M1oTwBSyCyNV33RE2Uuw==
+X-CSE-MsgGUID: MqPNWgviS0iE9LqDFBePJQ==
 X-IronPort-AV: E=Sophos;i="6.29,106,1794898800"; 
-   d="scan'208";a="66974564"
+   d="scan'208";a="66974573"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 16 Dec 2026 02:25:26 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:25:34 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 16 Dec 2026 02:25:16 -0700
+ 15.2.2562.57; Wed, 16 Dec 2026 02:25:24 -0700
 Received: from che-ll-i67131.microchip.com (10.10.85.11) by
  chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 16 Dec 2026 02:25:12 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 16 Dec 2026 02:25:21 -0700
 From: Manikandan Muralidharan <manikandan.m@microchip.com>
 To: <alexandre.belloni@bootlin.com>, <Frank.Li@nxp.com>,
 	<adrian.hunter@intel.com>, <Jm_Liao@asmedia.com.tw>,
@@ -69,9 +69,9 @@ To: <alexandre.belloni@bootlin.com>, <Frank.Li@nxp.com>,
 CC: <Guruvendra.Punugupati@amd.com>, <krishnamoorthi.m@amd.com>,
 	<Shyam-sundar.S-k@amd.com>, Manikandan Muralidharan
 	<manikandan.m@microchip.com>
-Subject: [PATCH v2 2/4] i3c: mipi-i3c-hci: convert match data to a structure
-Date: Wed, 16 Dec 2026 14:54:53 +0530
-Message-ID: <20261216092455.954446-3-manikandan.m@microchip.com>
+Subject: [PATCH v2 4/4] i3c: mipi-i3c-hci: set the response buffer threshold from match data
+Date: Wed, 16 Dec 2026 14:54:55 +0530
+Message-ID: <20261216092455.954446-5-manikandan.m@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216092455.954446-1-manikandan.m@microchip.com>
 References: <20261216092455.954446-1-manikandan.m@microchip.com>
@@ -87,162 +87,110 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-Introduce struct i3c_hci_drvdata to carry the per platform quirks and
-the QUEUE_THLD_CTRL response buffer threshold in the match data, instead
-of a bare quirk mask. Use it for the OF, ACPI and platform device ID
-tables, and fall back to a default with the threshold set to 1 for
-entries without match data.
+Set the QUEUE_THLD_CTRL response buffer threshold to 0 in the match data
+of the AMD AMDI5017 and Microchip SAMA7D65 controllers and program it
+from __hci_pio_init(), instead of clearing it after the PIO init with
+amd_set_resp_buf_thld() under HCI_QUIRK_RESP_BUF_THLD.
 
-hci->quirks is still kept as a separate field since HCI_QUIRK_RAW_CCC is
-set at runtime from the extended capabilities.
+Both controllers count RESP_BUF_THLD as N+1 entries, so a threshold of 1
+delays the response interrupt until two responses are queued.
 
-No functional change.
+amd_set_resp_buf_thld() clears the field only in the register and not in
+the cached copy pio->reg_queue_thresh, which hci_pio_set_ibi_thresh()
+writes back for an IBI segment of 8 or more payload bytes and sets the
+threshold back to 1. It also uses the absolute offset 0xD0, which is
+valid only when the PIO section starts at 0xC0.
+
+Remove HCI_QUIRK_RESP_BUF_THLD and amd_set_resp_buf_thld().
 
 Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
 ---
- drivers/i3c/master/mipi-i3c-hci/core.c | 57 +++++++++++++++++++-------
- drivers/i3c/master/mipi-i3c-hci/hci.h  |  7 ++++
- drivers/i3c/master/mipi-i3c-hci/pio.c  |  2 +-
- 3 files changed, 50 insertions(+), 16 deletions(-)
+ drivers/i3c/master/mipi-i3c-hci/core.c       | 14 ++++----------
+ drivers/i3c/master/mipi-i3c-hci/hci.h        |  2 --
+ drivers/i3c/master/mipi-i3c-hci/hci_quirks.c | 11 -----------
+ 3 files changed, 4 insertions(+), 23 deletions(-)
 
 diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-index 23853ca134fb..a6da3e283f6d 100644
+index 9c8e45d220e2..0c8455a2751d 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/core.c
 +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-@@ -1183,9 +1183,39 @@ static int i3c_hci_init(struct i3c_hci *hci)
- 	return i3c_hci_reset_and_init(hci);
- }
+@@ -186,10 +186,6 @@ static int i3c_hci_bus_init(struct i3c_master_controller *m)
+ 	if (ret)
+ 		return ret;
  
-+static const struct i3c_hci_drvdata i3c_hci_default_drvdata = {
-+	.resp_buf_thld = 1,
-+};
-+
-+static const struct i3c_hci_drvdata mchp_sama7d65_drvdata = {
-+	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
-+		  HCI_QUIRK_RESP_BUF_THLD,
-+	.resp_buf_thld = 1,
-+};
-+
-+static const struct i3c_hci_drvdata amd_i3c_drvdata = {
-+	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
-+		  HCI_QUIRK_RESP_BUF_THLD,
-+	.resp_buf_thld = 1,
-+};
-+
-+static const struct i3c_hci_drvdata intel_lpss_drvdata = {
-+	.quirks = HCI_QUIRK_RPM_ALLOWED | HCI_QUIRK_RPM_IBI_ALLOWED |
-+		  HCI_QUIRK_RPM_PARENT_MANAGED |
-+		  HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET |
-+		  HCI_QUIRK_DMA_REQUIRES_HC_ABORT,
-+	.resp_buf_thld = 1,
-+};
-+
-+static const struct i3c_hci_drvdata amd_pt_drvdata = {
-+	.quirks = HCI_QUIRK_RPM_ALLOWED,
-+	.resp_buf_thld = 1,
-+};
-+
- static int i3c_hci_probe(struct platform_device *pdev)
- {
- 	const struct mipi_i3c_hci_platform_data *pdata = pdev->dev.platform_data;
-+	const struct i3c_hci_drvdata *drvdata;
- 	struct clk_bulk_data *clks;
- 	struct i3c_hci *hci;
- 	int irq, ret;
-@@ -1218,9 +1248,14 @@ static int i3c_hci_probe(struct platform_device *pdev)
- 	/* temporary for dev_printk's, to be replaced in i3c_master_register */
- 	hci->master.dev.init_name = dev_name(&pdev->dev);
+-	/* Set RESP_BUF_THLD to 0(n) to get 1(n+1) response */
+-	if (hci->quirks & HCI_QUIRK_RESP_BUF_THLD)
+-		amd_set_resp_buf_thld(hci);
+-
+ 	scoped_guard(spinlock_irqsave, &hci->lock)
+ 		hci->irq_inactive = false;
  
--	hci->quirks = (unsigned long)device_get_match_data(&pdev->dev);
--	if (!hci->quirks && platform_get_device_id(pdev))
--		hci->quirks = platform_get_device_id(pdev)->driver_data;
-+	drvdata = device_get_match_data(&pdev->dev);
-+	if (!drvdata && platform_get_device_id(pdev))
-+		drvdata = (const void *)platform_get_device_id(pdev)->driver_data;
-+	if (!drvdata)
-+		drvdata = &i3c_hci_default_drvdata;
-+
-+	hci->quirks = drvdata->quirks;
-+	hci->resp_buf_thld = drvdata->resp_buf_thld;
- 
- 	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &clks);
- 	if (ret < 0)
-@@ -1267,17 +1302,13 @@ static void i3c_hci_remove(struct platform_device *pdev)
- 
- static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
- 	{ .compatible = "mipi-i3c-hci", },
--	{ .compatible = "microchip,sama7d65-i3c-hci",
--	  .data = (void *)(ulong)(HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
--				  HCI_QUIRK_RESP_BUF_THLD) },
-+	{ .compatible = "microchip,sama7d65-i3c-hci", .data = &mchp_sama7d65_drvdata },
- 	{},
+@@ -1199,15 +1195,13 @@ static const struct i3c_hci_drvdata i3c_hci_default_drvdata = {
  };
- MODULE_DEVICE_TABLE(of, i3c_hci_of_match);
  
- static const struct acpi_device_id i3c_hci_acpi_match[] = {
--	{ .id = "AMDI5017",
--	  .driver_data = HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
--					 HCI_QUIRK_RESP_BUF_THLD },
-+	{ .id = "AMDI5017", .driver_data = (kernel_ulong_t)&amd_i3c_drvdata },
- 	{ }
+ static const struct i3c_hci_drvdata mchp_sama7d65_drvdata = {
+-	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_MCHP_OD_PP_TIMING |
+-		  HCI_QUIRK_RESP_BUF_THLD,
+-	.resp_buf_thld = 1,
++	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_MCHP_OD_PP_TIMING,
++	.resp_buf_thld = 0,
  };
- MODULE_DEVICE_TABLE(acpi, i3c_hci_acpi_match);
-@@ -1285,15 +1316,11 @@ MODULE_DEVICE_TABLE(acpi, i3c_hci_acpi_match);
- static const struct platform_device_id i3c_hci_driver_ids[] = {
- 	{
- 		.name = "intel-lpss-i3c",
--		.driver_data = HCI_QUIRK_RPM_ALLOWED |
--			HCI_QUIRK_RPM_IBI_ALLOWED |
--			HCI_QUIRK_RPM_PARENT_MANAGED |
--			HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET |
--			HCI_QUIRK_DMA_REQUIRES_HC_ABORT,
-+		.driver_data = (kernel_ulong_t)&intel_lpss_drvdata,
- 	},
- 	{
- 		.name = "amd-pt-i3c-hci",
--		.driver_data = HCI_QUIRK_RPM_ALLOWED,
-+		.driver_data = (kernel_ulong_t)&amd_pt_drvdata,
- 	},
- 	{ /* sentinel */ }
+ 
+ static const struct i3c_hci_drvdata amd_i3c_drvdata = {
+-	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
+-		  HCI_QUIRK_RESP_BUF_THLD,
+-	.resp_buf_thld = 1,
++	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING,
++	.resp_buf_thld = 0,
  };
+ 
+ static const struct i3c_hci_drvdata intel_lpss_drvdata = {
 diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-index 6a5b1f9875e1..177918631fbf 100644
+index 7583fa0473dd..950a7b30d471 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/hci.h
 +++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-@@ -77,6 +77,7 @@ struct i3c_hci {
- 	u8 version_minor;
- 	u8 revision;
- 	u8 dyn_addr;
-+	u8 resp_buf_thld;
- 	u32 vendor_mipi_id;
- 	u32 vendor_version_id;
- 	u32 vendor_product_id;
-@@ -168,6 +169,12 @@ struct i3c_hci_dev_data {
- 	void *ibi_data;
- };
- 
-+/* Per compatible match data */
-+struct i3c_hci_drvdata {
-+	u32 quirks;		/* initial value of i3c_hci.quirks */
-+	u8 resp_buf_thld;	/* QUEUE_THLD_CTRL.RESP_BUF_THLD set by the PIO init */
-+};
-+
- /* list of quirks */
+@@ -181,7 +181,6 @@ struct i3c_hci_drvdata {
  #define HCI_QUIRK_RAW_CCC	BIT(1)	/* CCC framing must be explicit */
  #define HCI_QUIRK_PIO_MODE	BIT(2)  /* Set PIO mode for AMD platforms */
-diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-index 439578a6eb54..c0452883acc1 100644
---- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-@@ -194,7 +194,7 @@ static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
- 	pio->max_ibi_thresh = clamp_val(ibi_val/2, 1, 63);
- 	val = FIELD_PREP(QUEUE_IBI_STATUS_THLD, 1) |
- 	      FIELD_PREP(QUEUE_IBI_DATA_THLD, pio->max_ibi_thresh) |
--	      FIELD_PREP(QUEUE_RESP_BUF_THLD, 1) |
-+	      FIELD_PREP(QUEUE_RESP_BUF_THLD, hci->resp_buf_thld) |
- 	      FIELD_PREP(QUEUE_CMD_EMPTY_BUF_THLD, 1);
- 	pio_reg_write(QUEUE_THLD_CTRL, val);
- 	pio->reg_queue_thresh = val;
+ #define HCI_QUIRK_OD_PP_TIMING		BIT(3)  /* Set OD and PP timings for AMD platforms */
+-#define HCI_QUIRK_RESP_BUF_THLD		BIT(4)  /* Set resp buf thld to 0 for AMD platforms */
+ #define HCI_QUIRK_RPM_ALLOWED		BIT(5)  /* Runtime PM allowed */
+ #define HCI_QUIRK_RPM_IBI_ALLOWED	BIT(6)  /* IBI and Hot-Join allowed while runtime suspended */
+ #define HCI_QUIRK_RPM_PARENT_MANAGED	BIT(7)  /* Runtime PM managed by parent device */
+@@ -200,7 +199,6 @@ void mipi_i3c_hci_pio_reset(struct i3c_hci *hci);
+ void mipi_i3c_hci_pio_reset_all_queues(struct i3c_hci *hci);
+ void mipi_i3c_hci_dct_index_reset(struct i3c_hci *hci);
+ void amd_set_od_pp_timing(struct i3c_hci *hci);
+-void amd_set_resp_buf_thld(struct i3c_hci *hci);
+ int mchp_cfg_od_pp_timing(struct i3c_hci *hci);
+ void i3c_hci_sync_irq_inactive(struct i3c_hci *hci);
+ int i3c_hci_process_xfer(struct i3c_hci *hci, struct hci_xfer *xfer, int n);
+diff --git a/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c b/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
+index 646de0d9f5c5..6f981250ff94 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
++++ b/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
+@@ -17,8 +17,6 @@
+ #define AMD_SCL_I3C_OD_TIMING          0x00cf00cf
+ #define AMD_SCL_I3C_PP_TIMING          0x00160016
+ 
+-#define QUEUE_THLD_CTRL                0xD0
+-
+ void amd_set_od_pp_timing(struct i3c_hci *hci)
+ {
+ 	u32 data;
+@@ -30,12 +28,3 @@ void amd_set_od_pp_timing(struct i3c_hci *hci)
+ 	data |= W0_MASK(18, 16);
+ 	reg_write(HCI_SDA_HOLD_SWITCH_DLY_TIMING, data);
+ }
+-
+-void amd_set_resp_buf_thld(struct i3c_hci *hci)
+-{
+-	u32 data;
+-
+-	data = reg_read(QUEUE_THLD_CTRL);
+-	data = data & ~W0_MASK(15, 8);
+-	reg_write(QUEUE_THLD_CTRL, data);
+-}
 -- 
 2.43.0
 
