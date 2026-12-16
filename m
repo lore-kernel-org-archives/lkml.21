@@ -1,111 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452476;
-	b=qnwdqiUMrQDgaIr1Y7qmYr78GM9YULA6JQtMC83yLBei9p74A93csqPEfeUFIc8hmLjM
-	 uLFLkWACFV/w4XlykAW/MMRrJzDjuiTvb7NftOofioq98U9De2dhOuWspDpGrrFyTPb9+
-	 BCTQRXjMbPP3QDqRa6VWnSqysFWj55qSLCHY56syZTqm3EZUKjoMrTWJdOJAVmjZhnFse
-	 wBvDVV+Wbh1HJTOUNWxe8xSavGzRLnwNp+sA652+2Uuqip2Tujn5SsbYgTNK4PDEJe60Q
-	 qolqFlcRQtcijcyXfn3R9fdQjz/ImUQg3vQlr9eQZJTwRh71OnbSyow795Fd+xQXYHg==
+	t=1797452482;
+	b=g9/ewGLXOSiCrv5aBtNj72LS+AgHgdS+57hVhsXQznV+uyobVlmtoGGqaMfrO15vbqRv
+	 WBIfQjC0FpdCmGJvBIrEOJB38m9qISU7dfy9LXA17OLGDQBXMqn7mRih81l+hnaRRv56B
+	 UE9k7so/LUPg2hlYzQOA+VtsMm0Nnur3JBgxeGoC5kMdd0hR9fOiLwdTUuQjEz0PlscCF
+	 w08rTX4V6kpaA8Hua5bRNgQl0NBp3Ujf1TfXb5yhmixruimE4IImYdiIa6L4Pw4kK0/NE
+	 I16URuCBvQUUfsOuyERbAh1/T8IMcszlDd8d3KmoXPs4H77S9qKmNRjiF0oIf8J+9Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452476;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=eZ52uh1xtL6VIAyyq982/4uGbFQhTMSCDOc9w5ye73M=;
-	b=kQJwEm3nqvE28/OQZTgWnJyYzdPaO/K2S+lOkC7VEMX/yyAk08av4obrL7TwXAEwCqOp
-	 ZOcXW63H1PiKwVYm+eHaVhLmt+bC6II2N/6fNTUQfUUQS2QC0C+OObhMuarq3A1ztCqww
-	 RDerLt3r9QiNKJ4AKn9J5LCCU+AZj09dYVznsAw5XS655zX0mB8tfVo0nkuwcJGs1VIh8
-	 NbVh9xVIIc884yM7WHk1vdTYiHuSB6WULVBlGqHPnSb9yQ6z8tPKU9ZDXHLOrH8k9xQT1
-	 TwxcASztI+VfgcWwiuk+0lj2GiiBl5UT4C2YJS5bNoaAI9I9+hPe2liB2no9TJjYuDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452482;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+	b=iwKz4BtxYelQ+nLxL5/Ggdfyv++oRoq0UefhAxXM/ZUQXaMyU4DxlcSoillaSpAAb9W1
+	 RmXTb5GIlMff5mkwncB+GqSAxqvKzVm1WdrAasUWis4Cn37KWDI+n4fLsYqHmmKP+9Kj3
+	 fnTpHm1Lad6VUS9NNSCm0jd2MQpUHGUGAY+j/joVfvCJ7dxWi3ntLSNTwuj2aBD1s7WTU
+	 CVreriajpd3ZW9ThA4bHxYHs3JmYq0GTTngO6hl4SqdVkWvMsyB/GYBYk3Eeu++3nacEH
+	 IVyo1kuAGOcKWOBX3hqq2GlrDpQAj20Abahxa2aTxNKpKajkgrDEC3Aw6PDFLajQ2sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Rm+pPVWI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l1CB9bWw;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905A660A3807
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905A660A3807
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051A060A380B;
+	Wed, 16 Dec 2026 20:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051A060A380B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Rm+pPVWI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l1CB9bWw
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailflow.stl.internal (Postfix) with ESMTP id 2190D130073D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:21:06 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-11.internal (MEProxy); Wed, 16 Dec 2026 15:21:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452460;
-	 x=1797456060; bh=eZ52uh1xtL6VIAyyq982/4uGbFQhTMSCDOc9w5ye73M=; b=
-	Rm+pPVWI7rfKWOMvjwvbnmRfXr+eZY6q+/gz9mT0yael0VIDKp41LlhFCS0kSQFv
-	TlUzB0wj3OThObF3zt3W0Ucbzx7vaTDggUkJL9d1gyNPm61kGujQcyYNC+aWk4EX
-	JLm+aAOo9ynqhKrUQBoQWK0znvJGgK+Xyf8WFkw08m6n2VI7m6/MJuiatoO0Plc/
-	DGV2dMBFOye3hq910nt5E7nKdc9PvLtqMMrAEmd+vNstgIxrkAUJxdu1T+drF/mO
-	J3EwARoXkL9pokFtN/65czwkh+2/XGUBwdGWaIARZhI4SAKsNLwgMR70cKYlWKGH
-	O+mbPpsIg4i8j0S3jQci/A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452460; x=
-	1797456060; bh=eZ52uh1xtL6VIAyyq982/4uGbFQhTMSCDOc9w5ye73M=; b=l
-	1CB9bWweOAlCY1ea6SR8s5jXEizcoetTq/P6j5Gj4Med/RYaCNHIWxVX358Y/zMc
-	0gFYsLOw3PYuQh+2KgrKuF3SnLvyFfiS19qYETED9q4SCqcHNNWdnQHC2+3AqGk3
-	GjEdlDbW4qYZpORBYnIJrJZuW5f+OozqK3x3rzDfTNlM/4QTy1bUiv3lGw8Z+NAT
-	KzmuQAuvJJBTXGamfjNmSOSG+p6M9IbcYSz2YPHIZGDhFl7GXW7Z+405C8eQL5Jk
-	HM5y251B1iC7sWJeUQ5MfseheD3usL7dNBeVORIR+Macp8yZBHVKp4EUCho20d6j
-	u4lrY9AhI6zTGtiL8owEQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452460; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:lRUHZPO1SYYnUCjEa329IucU2EqWGUWfp990sinGOO7mMEP
-	V4yrLBD1CcVgkZoLMYiX1zRuDBYzfqKCZwkg0OAdjYw7/kUMi6rHoWsmeRCcY0Zf
-	QgZfHWSv8qZD5idtAZQ2AIp6GGilgnVb+2M9XwYxomfdEqdRIRp/w1Kb1+ugPunM
-	l2i97g20cTn1/4rnWKUnXJfivWO8MAiH2wdxqd++UF8hT8tMBi20sbryDsOiXpA2
-	A2lhJ5MMaoOPY19CBm7z3GgcZtSWTn8PFRKWL3LRlEJgr4i3DwO37JvTYpu/hvAs
-	7ldc0EPzdEsXNl/49Gm3HgHLQJ4LkkOqIlbjeCw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:uZz1AqIUlnoueRtFx6wTIZqbTqgFrSiw4tL8UAiZMXc=:kd9h49XHI+ql6wp/G0h3e7snGDQy8RyVwFeE5boq7Nw=;
-X-ME-Sender: <xms:rPIiayXbA59KO_8iyg4SEFt6dxkH6R4806QabXZiUh_Utrfx-awHYQ>
-    <xme:rPIia1AZ9i4uyN-Mr-fe3YTLYNcOArzud3CGON9M2o0c9v7knMkhQcC3JGifHEVjM
-    iPB0RJ0AjpbZhEg1O379IIMmp4rocv9_IeTXsYs1N0mjVe72fZsHYc>
-X-ME-Proxy-Cause: dmFkZTG2aucEuZLcOdl4iGNpZ4MlcfT2tOIjWdwo1CzS3h+bWbJLIKGNnceyc8OyGSRkc2
-    0e0yJmh3SDCmg+K/OPuF0NJrpPEcHUCJdwM0ehp3YbY68Vfv100llrVmcg6I7RUnUQZX9A
-    0uCSvIc49zd5OWAauhYYioLazm4mx2h5iiPMqKPJEByOOxURmO8GxeY3M2JY16nM3wgWVC
-    NBxgQJwx0KML3USqTSJkAeE7llNy5zIhvvR9KvqlJGBBEbDUEvdyTjgE7Y8BMqWQI6evxW
-    6gja4nNl5ORYgju7PcCjsz2rgct9ke6oDGcm0GZRdJIb20oww7/4UxEA72R5p/+nhthng6
-    aDhhV0Hze+JnP0qJuJVy1LScQgQHJ7JFJKlrr4x/8h1G7tEifjpS+yNsIjnqN0RJelAKQO
-    zlqXT9IJ9PK+2xfRV/68+IGBHRE4oYcpl+GhTj35hvUaO2+H9Dg+kCR1KJGN9MdJuc/GkT
-    Tbs7oaXfm19ZXjnQZwghsmrjWGYRgS4xLAZaC1sExnpCNaVglARyxRBPQu4hLyAa1W0I6B
-    BwXvcI6x++NPfmYSa29sjxMWkrc8JG77pkSnDpROguRgIRVcvTLbLojkHp9JEpcuXK4uKp
-    G6fjXoqNeQksX9YMb9XQbGMYlWknOFksB1gjwbRtR2RMA4V3Rd6od4UAAbKw
-X-ME-Proxy: <xmx:rPIiaxQrYdeulaZj6Q2q9VjDusEPsv2A1n6e4XZv6_af_giYLo68xQ>
-    <xmx:rPIia3pHyqo0z0FfR-UNAJNFPmd_UrHDP8ut3OjHsneGWTqU7C8eiQ>
-    <xmx:rPIia3snZoe3O-BvEizJQXMUXGvC9-E1LW6efak-q9n9bbWmJQ8pvQ>
-    <xmx:rPIia9JhKo5At4m7b4cp3nuVOXHhXKZLH6oV790aDCxhzsb8hpanlQ>
-    <xmx:rPIiawzJSVh2enczAWntxMk7ZdIZveLrA3pzwetzVSNN1_iUCOJtZakz>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 81A2FB60072; Wed, 16 Dec 2026 15:21:00 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797452479; x=1828988479;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+  b=OBIzrrkKaMOhyfYzjbsEGJXYt8dxzm5xkZZqo2PX8X/TJMv2TI113nj3
+   HYxb4V8NTVYfEu3aI5loIwduCEhDr+OX5652rheEPGeOSP+7PeGUfvlJM
+   uVPGw3Jxu+W76aDcwYKFSuoe7BwXJFe2J61fjRY3XfYjIJ3X1NvKm72Qe
+   bm3oNOicLptGSDEyfPSCd6MLBzFa+QozCyOONvvwwVWIEt+Ho4Y2sfnhT
+   u8PxPysvhiD9S4uALTaa+ze+8xCdBMTbK2DGoVhk12dwo7U4ybm3r8oku
+   HYP92lvG+/WjHI/eLu+PN9s853lMwuevF3gfs0a9hmODEjr8+zt9qoLh+
+   g==;
+X-CSE-ConnectionGUID: S+DDfVCVS8K92HMPMisc0Q==
+X-CSE-MsgGUID: 0ffodIcyQ5yKDHfA0OjUNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464428"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6464428"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:21:17 -0800
+X-CSE-ConnectionGUID: CTvy6T20RkuY2luKxXAGtw==
+X-CSE-MsgGUID: STxtqlmLTC+0MenSMka6Zg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17407042"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 12:21:10 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdvUo-00000000Lop-3bdS;
+	Wed, 16 Dec 2026 20:21:06 +0000
+Date: Thu, 17 Dec 2026 04:21:02 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	David Hildenbrand <david@redhat.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
+Message-ID: <20261217040829.uiu4UWBL-lkp@intel.com>
+References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,233 +100,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ag91wvT7BWfZ
-Date: Wed, 16 Dec 2026 15:20:40 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
- "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
- "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- "Andy Lutomirski" <luto@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261216-b4-ofd-seals-v2-6-96cfcda62dbf@bacik.io>
-In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-Subject: [PATCH RFC v2 06/15] fs: add F_OFD_SEAL_IOCTL
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 
-A task that's only supposed to read and write a file can also use it for
-all the ioctls that the driver has, for example to reconfigure a tap
-device.
+Hi Michael,
 
-Add F_OFD_SEAL_IOCTL, which makes ioctl() fail with EPERM before the file
-system or the driver sees it.  IORING_OP_URING_CMD fails as well, except
-for sockets, where it's for socket calls.
+kernel test robot noticed the following build errors:
 
-Only a few ioctls that don't do any harm still work, such as FIONBIO,
-FIONREAD and those that isatty() needs.  Some drivers just look at the
-number of an ioctl, so FIONREAD and the tty ones could mean something else
-to them.  So only let these through to files that are known to have them,
-and add file_is_tty() for that.
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261215]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- drivers/tty/tty_io.c       | 13 ++++++++++
- fs/ioctl.c                 | 52 ++++++++++++++++++++++++++++++++++++++
- fs/ofd_seals.c             |  2 +-
- include/linux/tty.h        |  3 +++
- include/uapi/linux/fcntl.h |  1 +
- io_uring/uring_cmd.c       |  6 +++++
- 6 files changed, 76 insertions(+), 1 deletion(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
+base:   linus/master
+patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
+patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/reproduce)
 
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 150052f6d9dbf..b111c880b86b3 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -739,6 +739,19 @@ int tty_hung_up_p(struct file *filp)
- }
- EXPORT_SYMBOL(tty_hung_up_p);
- 
-+/**
-+ * file_is_tty - is an open file a tty?
-+ * @filp: the open file
-+ *
-+ * Return: true if @filp is a tty, even if it was hung up
-+ */
-+bool file_is_tty(const struct file *filp)
-+{
-+	const struct file_operations *f_op = READ_ONCE(filp->f_op);
-+
-+	return f_op->unlocked_ioctl == tty_ioctl || f_op == &hung_up_tty_fops;
-+}
-+
- void __stop_tty(struct tty_struct *tty)
- {
- 	if (tty->flow.stopped)
-diff --git a/fs/ioctl.c b/fs/ioctl.c
-index b3a9eee7f1d73..95b29f8e41a0f 100644
---- a/fs/ioctl.c
-+++ b/fs/ioctl.c
-@@ -24,6 +24,8 @@
- #include <linux/fscrypt.h>
- #include <linux/fileattr.h>
- #include <linux/ofd_seals.h>
-+#include <linux/termios.h>
-+#include <linux/tty.h>
- 
- #include "internal.h"
- 
-@@ -590,6 +592,48 @@ static int do_vfs_ioctl(struct file *filp, unsigned int fd,
- 	return -ENOIOCTLCMD;
- }
- 
-+/*
-+ * F_OFD_SEAL_IOCTL only allows what is known to be harmless, so that it also
-+ * covers the commands that somebody adds later.
-+ */
-+static int ioctl_sealed(const struct file *filp, unsigned int cmd)
-+{
-+	const struct inode *inode;
-+
-+	if (!file_sealed(filp, F_OFD_SEAL_IOCTL))
-+		return 0;
-+
-+	switch (cmd) {
-+	case FIOCLEX:
-+	case FIONCLEX:
-+	case FIONBIO:
-+	case FIOQSIZE:
-+	case FIGETBSZ:
-+	case FS_IOC_FIEMAP:
-+		return 0;
-+	/*
-+	 * Some drivers only look at the number of a command, so the rest is
-+	 * only for files that are known to mean the same thing by it.
-+	 */
-+	case FIONREAD:
-+		inode = file_inode(filp);
-+		if ((S_ISREG(inode->i_mode) && !IS_ANON_FILE(inode)) ||
-+		    S_ISFIFO(inode->i_mode) || S_ISSOCK(inode->i_mode) ||
-+		    file_is_tty(filp))
-+			return 0;
-+		return -EPERM;
-+	/* isatty() and the window size */
-+	case TCGETS:
-+#ifdef TCGETS2
-+	case TCGETS2:
-+#endif
-+	case TIOCGWINSZ:
-+		return file_is_tty(filp) ? 0 : -ENOTTY;
-+	default:
-+		return -EPERM;
-+	}
-+}
-+
- SYSCALL_DEFINE3(ioctl, unsigned int, fd, unsigned int, cmd, unsigned long, arg)
- {
- 	CLASS(fd, f)(fd);
-@@ -602,6 +646,10 @@ SYSCALL_DEFINE3(ioctl, unsigned int, fd, unsigned int, cmd, unsigned long, arg)
- 	if (error)
- 		return error;
- 
-+	error = ioctl_sealed(fd_file(f), cmd);
-+	if (error)
-+		return error;
-+
- 	error = do_vfs_ioctl(fd_file(f), fd, cmd, arg);
- 	if (error == -ENOIOCTLCMD)
- 		error = vfs_ioctl(fd_file(f), cmd, arg);
-@@ -658,6 +706,10 @@ COMPAT_SYSCALL_DEFINE3(ioctl, unsigned int, fd, unsigned int, cmd,
- 	if (error)
- 		return error;
- 
-+	error = ioctl_sealed(fd_file(f), cmd);
-+	if (error)
-+		return error;
-+
- 	switch (cmd) {
- 	/* FICLONE takes an int argument, so don't use compat_ptr() */
- 	case FICLONE:
-diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-index 275bbe6f3ed73..b652e6d0ade56 100644
---- a/fs/ofd_seals.c
-+++ b/fs/ofd_seals.c
-@@ -18,7 +18,7 @@
- #include <linux/user_namespace.h>
- 
- #define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS | \
--				 F_OFD_SEAL_META)
-+				 F_OFD_SEAL_IOCTL | F_OFD_SEAL_META)
- 
- /*
-  * The seals that this kind of file takes.  A directory takes none, because
-diff --git a/include/linux/tty.h b/include/linux/tty.h
-index 833bb7b97cebb..21075273e11e7 100644
---- a/include/linux/tty.h
-+++ b/include/linux/tty.h
-@@ -351,7 +351,10 @@ struct tty_struct *tty_kopen_exclusive(dev_t device);
- struct tty_struct *tty_kopen_shared(dev_t device);
- void tty_kclose(struct tty_struct *tty);
- int tty_dev_name_to_number(const char *name, dev_t *number);
-+bool file_is_tty(const struct file *filp);
- #else
-+static inline bool file_is_tty(const struct file *filp)
-+{ return false; }
- static inline void tty_kref_put(struct tty_struct *tty)
- { }
- static inline struct pid *tty_get_pgrp(struct tty_struct *tty)
-diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-index 8a73f8989ce5b..54f3bdd6c2996 100644
---- a/include/uapi/linux/fcntl.h
-+++ b/include/uapi/linux/fcntl.h
-@@ -101,6 +101,7 @@ struct delegation {
- #define F_OFD_SEAL_REOPEN	0x0002	/* prevent opening the file again */
- #define F_OFD_SEAL_FLAGS	0x0004	/* prevent changes of the file flags */
- #define F_OFD_SEAL_META		0x0008	/* prevent changes of the inode */
-+#define F_OFD_SEAL_IOCTL	0x0010	/* prevent most ioctls */
- 
- /*
-  * Types of directory notifications that may be requested.
-diff --git a/io_uring/uring_cmd.c b/io_uring/uring_cmd.c
-index b5486b56ee0c7..9e10faf16dbbd 100644
---- a/io_uring/uring_cmd.c
-+++ b/io_uring/uring_cmd.c
-@@ -5,6 +5,7 @@
- #include <linux/io_uring/cmd.h>
- #include <linux/security.h>
- #include <linux/nospec.h>
-+#include <linux/ofd_seals.h>
- 
- #include <uapi/linux/io_uring.h>
- 
-@@ -237,6 +238,11 @@ int io_uring_cmd(struct io_kiocb *req, unsigned int issue_flags)
- 	if (ret)
- 		return ret;
- 
-+	/* For a socket, these are socket calls and not ioctls. */
-+	if (file_sealed(file, F_OFD_SEAL_IOCTL) &&
-+	    !S_ISSOCK(file_inode(file)->i_mode))
-+		return -EPERM;
-+
- 	if (ctx->flags & IORING_SETUP_SQE128 ||
- 	    req->opcode == IORING_OP_URING_CMD128)
- 		issue_flags |= IO_URING_F_SQE128;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040829.uiu4UWBL-lkp@intel.com/
 
+All errors (new ones prefixed by >>):
+
+>> kernel/power/snapshot.c:1280:4: error: call to undeclared function 'ClearPageReported'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1280 |                         ClearPageReported(page);
+         |                         ^
+   kernel/power/snapshot.c:1280:4: note: did you mean '__ClearPageReported'?
+   include/linux/page-flags.h:687:1: note: '__ClearPageReported' declared here
+     687 | __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
+         | ^
+   include/linux/page-flags.h:481:2: note: expanded from macro '__PAGEFLAG'
+     481 |         __CLEARPAGEFLAG(uname, lname, policy)
+         |         ^
+   include/linux/page-flags.h:460:29: note: expanded from macro '__CLEARPAGEFLAG'
+     460 | static __always_inline void __ClearPage##uname(struct page *page)       \
+         |                             ^
+   <scratch space>:105:1: note: expanded from here
+     105 | __ClearPageReported
+         | ^
+   1 error generated.
+
+
+vim +/ClearPageReported +1280 kernel/power/snapshot.c
+
+  1243	
+  1244	static void mark_free_pages(struct zone *zone)
+  1245	{
+  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
+  1247		struct list_head *free_list;
+  1248		unsigned long flags;
+  1249		unsigned int order;
+  1250		struct page *page;
+  1251	
+  1252		if (zone_is_empty(zone))
+  1253			return;
+  1254	
+  1255		spin_lock_irqsave(&zone->lock, flags);
+  1256	
+  1257		max_zone_pfn = zone_end_pfn(zone);
+  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
+  1259			page = pfn_to_page(pfn);
+  1260	
+  1261			if (!--page_count) {
+  1262				touch_nmi_watchdog();
+  1263				page_count = WD_PAGE_COUNT;
+  1264			}
+  1265	
+  1266			if (page_zone(page) != zone)
+  1267				continue;
+  1268	
+  1269			if (!swsusp_page_is_forbidden(page))
+  1270				swsusp_unset_page_free(page);
+  1271		}
+  1272	
+  1273		for_each_free_list(free_list, zone, order) {
+  1274			list_for_each_entry(page, free_list, buddy_list) {
+  1275				unsigned long i;
+  1276	
+  1277				/*
+  1278				 * Free page contents are not preserved across hibernation.
+  1279				 */
+> 1280				ClearPageReported(page);
+  1281	
+  1282				pfn = page_to_pfn(page);
+  1283				for (i = 0; i < (1UL << order); i++) {
+  1284					if (!--page_count) {
+  1285						touch_nmi_watchdog();
+  1286						page_count = WD_PAGE_COUNT;
+  1287					}
+  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
+  1289				}
+  1290			}
+  1291		}
+  1292		spin_unlock_irqrestore(&zone->lock, flags);
+  1293	}
+  1294	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
