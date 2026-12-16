@@ -1,59 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424717;
-	b=D9X4oYHc3Lr0h7Xl8PVvWjDrxgwDXvLF4BzjwQmlzGCa6ORIoqsGd3H9+cv9X7H6kGqR
-	 ypSj6Y020yN5MZGauN+/BWpCKN2J9zedJcvNf11xwPi9j0maKpfOeLKXRTBXyfaXWnaTZ
-	 i+LEirzX6mzeHpNA+KZBno5v4T390m0zO0IQAfXyuabjI9UJKi++AUZwZRWJE1b5umUyJ
-	 O3x3Gy7G5keUflhy+HmA5JYrWXuoKyhICaEIS91yFbIEpWO9NH/GDswRi7Oggx27Akw9T
-	 Je9lbwn/erLGDgt76/Wut6qnRHu3krE/KZbBTXbNTmOKFivh86OdFYBCRxXa9ExJhlA==
+	t=1797424737;
+	b=0XPpNWNLdAYk1PxTI0K/9TyCOzfY/H5+s5I47cjANR/I5fX19xoC59GNuAHNfZqq3nQz
+	 XMDuUWXVafhBo3/oocSCC1TMmOppkct8NGSAgtDJ2JkYHKK49dX+yo4CCDonuD8i+s4/N
+	 JPZxQ7hu3Ro2ITrwqPP20xiqyhqOXzR6BjLuJXHy3heg8HYAxdFb8C900SQ+wCWt3Kfv2
+	 si8KyYRByCSHxT7JQt70q33TzgnSdxJJrBLsK8G789QnKwnPNBiEAIQJjMSjhcZaAMbLJ
+	 AZMM8L7PY1NGm+jZMlbbzrh902JnvujFadP8K2p7B1+G+7TszsP0Xq8YQummsvRHu2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424717;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=mbfx7NI/jlMAZv2RMCKVUd/lSTMuoIYHS7yrDuA+lhA=;
-	b=oU6JyeMZ+BVlaAPeAk1nB/pcspja0cnVkdN5FurQWp1WamsTITzeeOTBWkjpp7ZPzmNI
-	 t/oprFOIo/QiPOCLUPSRc0YBxjCjf9EzzKgFS99v9HfOSsEgSAXEQqFJXYXyfmMXUIE5P
-	 V91/hf+3gwlkX/ulhy2Id/0+pMvHiSTSxK2EDE7bKEOAlIcKLhT3VwwS0OOzM13jZLwyi
-	 T94tB36oKy50SSA+HsRLGpQ0Gc/7QpwnOyfS0KC5jxj91PIilziC15TLJlb/hg4Pl9uAd
-	 mxkOy0tPeIknZx7u3GI9Pxw6piY0KjCqfgsPIzO3G+CClXRQkd5jhD0WHqdX/pAdGjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424737;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7wb+Ho5G7DksE4+EEiKBTETSLEgrTr+Y3uaktlfbYsM=;
+	b=sz1/K/UEP9sA1/gWpqr+xNmXeUN9QZHyU7VCmBnCj32pD9SqaN4tRvOG7CHCTNIkCaBy
+	 2hlR/jrdfhcLoD84xg1oz1nfTVxkaNWRPsxvBGfze799hID/Z8yxgRO3jR8JfZFQLUftY
+	 DKuTjx+uS943KTuHmS210Qgqprait/EpWJFQoLKqoFFQvd7BaTIj1S+Y1bzEOaIpTUd5w
+	 AF27DqsEhIBpTqwVfnGVvHSXtOdAkEGsq7x528FfjCcX+6bSxmNCkjiPGvUGKXnncLPSF
+	 Z8MYfnPWw3sFdfviNpmt7mJqNxSAzVKzM1y2leOKoULhKl8EEm2bN7ahRjjHeM5GLgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Coe5or54;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ktsHLO6E;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9ngSAn9;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF48606A329;
-	Wed, 16 Dec 2026 12:38:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4076606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:38:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4076606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Coe5or54
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29CE81F00936;
-	Wed, 16 Dec 2026 12:38:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797424717;
-	bh=mbfx7NI/jlMAZv2RMCKVUd/lSTMuoIYHS7yrDuA+lhA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Coe5or54fzTeRXrTvGXGbKAHPYz34vS8HehHjw50W6odOPLJPhtov0dk10/Qs3vRV
-	 UJcpcMuWQqGUDC4o4PZ9UMXsUCB7kFSNQoMkedCADLpJJT7ujTL3JV3NAOAg2Nuykt
-	 H/QPyRMyOZ/bNPgs1koPA/G9b2gwXWJqtZ+yGBCeentD8SkYFqOUMoYKpaRRkYbRdA
-	 I3D0nqX3zHilTsPJ7NGztAjrbD8ORBJm+QY/D/OpLLcZ2sXa5SShGbyrBpRUh9O7Qx
-	 yJHP5ZIezDHkZmNW29DUbRNqeUaV4QS0LCC7EtXnfLQImOHh7SPHp4R2NJgxzXGxHH
-	 f/eKLC6VCQLmw==
-Subject: Re: [PATCH net 4/4] net: pse-pd: pd692x0: restore the firmware state
- when prepare fails
-From: netdev-bot+sashiko@kernel.org
-To: github@szelinsky.de
-Cc: kory.maincent@bootlin.com, o.rempel@pengutronix.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:38:36 +0000
-Message-ID: <179742471675.3136.2831325888071336452@kernel.org>
-In-Reply-To: <20261212203813.2704048-5-github@szelinsky.de>
-References: <20261212203813.2704048-5-github@szelinsky.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ktsHLO6E;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9ngSAn9
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbgng900168
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:38:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	7wb+Ho5G7DksE4+EEiKBTETSLEgrTr+Y3uaktlfbYsM=; b=ktsHLO6EM6wqP2te
+	q6vwGEtMtiIZjb6mjwsn0UZG9V4TZP4EAV0418tsjSRYRcW2j3BZbO1gluThEjvJ
+	eLx818OdBf4JQnlbVc5l9i5MTyn8najf+18q7sVSpSNPRFqgwfrn5lsyNUkNzsgy
+	xRGc6NeDYLqCyBaTm+7z/HPtAB12j/AnA/9h7kj5fR0id6VWrEhftvk1iwO5SIBj
+	NU1YGX5Hg1id38yv2W8mcJsoqnPV70s9/PdvMszWyiBEseH8jp/0ELNbbPNmOTkt
+	xkvFrDxdNY2rD7tehQHpKviSkgOevdIvkZpK+yC9nFRFU4uwMZyyLMvLCuRJRZVh
+	UGvIaQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkmw1su6g-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:38:52 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55ece5baa1eso2720721cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:38:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797424731; x=1798029531; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7wb+Ho5G7DksE4+EEiKBTETSLEgrTr+Y3uaktlfbYsM=;
+        b=h9ngSAn9w8W7sJDrjzDXIzjlO769YzhYQuUDbxKtM3Zmwt1utgG4K2VfdkOCQhmXSx
+         ZuD1HFwArifeM1wCZH8PdZoo1BUbRrvTm+71b8Ge6h0/Vk+0xyRMlGJ6q8vMr/Uaig7+
+         WrhYUCkeVCFufpHR6ZWHUZBU8KJZmhkkpxUssGjWBzcF9OshY6klF7VigwHhUqeAfNoh
+         BxWD2p7AScAjjg2J0ARhYbr+5zRxpJWPLxupNdaF+t5UkSrDJWuv3VbFR2vHfvQktwrF
+         CS9OPqqq9Q6a/mEB4Dnn+xaI3BtW+YPtkmkIKwABaUyfT6i0eKCjKS+TZ6Z7rVkkfJgU
+         vmVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797424731; x=1798029531;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7wb+Ho5G7DksE4+EEiKBTETSLEgrTr+Y3uaktlfbYsM=;
+        b=MJjcVZVy64oPFyXhfLeC0IUECjnqPPgeSmPQ2E74guJuDU1adrIwL4lpYAtw24VXX0
+         oTbGAUfqY+JTBvfNN6ziWI9FqGEZlpS5MPqfvB//KzvSQIA0jUyoMb9BLTPRG/2pFO4b
+         vsg+tIPhGHP1QD38ISvuV2I2uKJLiz0U1yvN8r4mRjEGj2spwCFk+Ao8gThIgWEr48jN
+         C2JIXZUXVP3+iYjqZOv/NZ+9mczTDCOjnVEvgvyMkv6b7+vRRIkEdMPHdz8M/tRb3squ
+         EKmcISXndcSywA7JQ2FomHysPTBkQUyCj8p0A7ERJMnxNe5k6WL1e8fPBJbFEcKaQuXY
+         JIjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFx5mJvSYJ9gUPl9CvO2kVZDvOk8bo4fjGeffrftnXlCPmkj/FJza1m0Q93NczvwUvCC541ZYLEjRsUshc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEilmLxINQwBtBHjCgNfKtc/4o9VvjEbBQEJIhQHV3SJo+EoUyI
+	iZNuDQEiKotqIOijFhf19wJ0ViaqzFoWPO88vQtFR5n7gi6bsdgmMKqMFWYkgyfbjbcjmqboWoa
+	F/G6vQ4meqA94YmNxPUJ9H6Jhs8RuLXjX9MwqKYF7KCXyGNKvII45iws3MFKiEnmxotQ=
+X-Gm-Gg: AZFdTZcrurh0vAGWZH73z5/JXRLuJgfzx35wMgSpacl7c4nxrG6Yr3hcWNH2bNjc3DX
+	3IZrrvk470vvf9437iQL2ObTFws4qyVCzt1SzF34K2Ks57iHyV4WqfK9ZH3GOdkE6TyBG/JSW47
+	gm6mALasMOD0AK8ctyukalKrlc6MHn5md9PnTDD0iIpvOgWrjQBAVdOjF0O2UGk2p2Nvt7YvqES
+	Glufy0hBvDfn1p7J5gpIkZZSMuYPt0KKbLWIk3dXWcK01g3O6JWBNt2ZPWnX0zhoS8tP/4WI1uR
+	nyYdqtZgbd9GNQ1R8W/CNzWH0wU0g8x2OGo2Qc+0LlVoqM6/A49JGcidKvpg+wOGfzGJnGTGi/j
+	vMGXq8ARXWnd7Sofot5fMlPwShf7pq1nYN2wEnhCnzOuZ9NcD6v5X3P1L76ei2DXnBkgAVuWfsb
+	sy6hSPBw==
+X-Received: by 2002:a05:622a:8c6:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-5603de02fa0mr57802501cf.5.1797424730951;
+        Wed, 16 Dec 2026 04:38:50 -0800 (PST)
+X-Received: by 2002:a05:622a:8c6:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-5603de02fa0mr57801811cf.5.1797424730226;
+        Wed, 16 Dec 2026 04:38:50 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8036260f5sm1835443a12.2.2026.12.16.04.38.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:38:49 -0800 (PST)
+Message-ID: <65efeea7-be7d-40a7-aa85-cb7293aad1f5@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 13:38:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,106 +116,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] platform: arm64: Add a driver for the EC of the ASUS
+ Zenbook A14 UX3407QA
+To: Alexandru Serdeliuc <serdeliuk@yahoo.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>,
+        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
+ <20261216-b4-asus-hamoa-ec-v1-2-54a0ac6944de@yahoo.com>
+ <f13ada18-ddbb-4135-8dab-b1653004a7ba@oss.qualcomm.com>
+ <e6e83126-47cd-4884-ab88-e5ded4c72d1d@yahoo.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <e6e83126-47cd-4884-ab88-e5ded4c72d1d@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX8I8eBxzCi9wD
+ T5LUHteJ4XhGgvN6RfKImKOlRGoV3Gtg0vT0jFieliOHS3+dSJtvkM/yqlOB6j4R/YvD0wgova1
+ +zEGDRpcigsGWXRKUJbFDb2LzrmSkFdzAiSR1XXzNGcWLmIKZ3ba0LphiMTBM91UKHSAh/bL5cP
+ X2+LjObWZvrKMA74YDGPeLwrh9ZcjXYzGFmL+f2BMc/F/kiQiZB8FgmVzuWcE2ZAGmye4Gwwtge
+ 4hw+3wPqQx+Dkqqpb4YJoXatJAr9uBcTPswsHL4tRtjNKHnTLKEnkiC9Ah3ttblS0tXl+YRzx4g
+ b4XWkKi0FkODSSMzi8XZnkuOIWuz5wNqEJu1VIGXyEll081haWOOZrFQx8puCJyAmC9GiQbNSNM
+ vYOvEeZiutI6byFNIQGfEUz+RS8MBc5jqf7CxZzqjnOJV6aVWXKPONeh5SYtHjV57KJrZuA78Ly
+ y1rHBrpLxNi6gwCLdpg==
+X-Proofpoint-ORIG-GUID: 0AMPv_yM-Sz4rMFk_VVeQ-8wyLlyzZ5B
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX0HK8RpEiJHrh
+ BXEmRAcfnIM4fz3nEKnImcKCcTd5v9oMCBPVV8fVhu8z9pdan8nOwdZIbo4awuSF05aMCaVYV2+
+ zGvusp0Pb621uffBhNn3omuK9WJee38=
+X-Proofpoint-GUID: 0AMPv_yM-Sz4rMFk_VVeQ-8wyLlyzZ5B
+X-Authority-Analysis: v=2.4 cv=LpcHWXdc c=1 sm=1 tr=0 ts=6b22865c cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=PwCngG6mf6fvt25k:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=k95cKpEHDzzcfcEyQQgA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 impostorscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160050
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 12/16/26 1:33 PM, Alexandru Serdeliuc wrote:
+> Hi Konrad,
+> 
+> Thanks, that part of the commit message is wrong, the temperature page
+> is there with a different layout. This series only does the backlight
+> as the temperature part is not ready for submission, so in v2 I will
+> just say that 0x76 is missing.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Please try to do it all at once. Modifying bindings in the future
+to accomodate that will be difficult.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c), a
-  failed PD692X0_MSG_DOWNLOAD_CMD exchange (pd692x0_sendrecv_msg()…
-
---
-
-net: pse-pd: pd692x0: restore the firmware state when prepare fails
-
-When sending "ENTR" or the download command fails, this patch makes
-pd692x0_fw_prepare() set fw_state back to its previous value. The
-firmware upload core does not call cleanup after a failed prepare, so
-without this the driver stays in PD692X0_FW_PREPARE and all ops return
--EBUSY.
-
-> diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
-> index a06a038d42165..389d5241e5c6d 100644
-> --- a/drivers/net/pse-pd/pd692x0.c
-> +++ b/drivers/net/pse-pd/pd692x0.c
-
-[ ... ]
-
-> @@ -1581,7 +1583,8 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
->  			dev_err(&client->dev,
->  				"Failed to enter programming mode (%pe)\n",
->  				ERR_PTR(ret));
-> -			return FW_UPLOAD_ERR_RW_ERROR;
-> +			ret = FW_UPLOAD_ERR_RW_ERROR;
-> +			goto err_restore;
->  		}
->  	}
-
-[Severity: Medium]
-
-Can this turn normal PSE ops back on while the controller is in the
-bootloader?
-
-pd692x0_sendrecv_msg() can fail even after the controller has accepted
-PD692X0_MSG_DOWNLOAD_CMD. One way this happens is the communication loss
-path in pd692x0_recv_msg():
-
-pd692x0_sendrecv_msg()
-  pd692x0_send_msg()          /* DOWNLOAD_CMD */
-  pd692x0_recv_msg()
-    pd692x0_try_recv_msg()    /* no reply */
-    pd692x0_send_msg()        /* DOWNLOAD_CMD again */
-    msleep(10000);
-    pd692x0_send_msg()        /* DOWNLOAD_CMD a third time */
-    pd692x0_try_recv_msg()    /* no reply */
-    pd692x0_reset()           /* normal-protocol PD692X0_MSG_RESET */
-
-Another way is the driver reading the bootloader's "TPE\r\n" as a frame.
-pd692x0_try_recv_msg() accepts any non-zero first byte:
-
-	i2c_master_recv(client, (u8 *)buf, sizeof(*buf));
-	if (buf->key)
-		return 0;
-
-With key 'T' and echo 'P', the echo check in pd692x0_sendrecv_msg() then
-fails with -EIO, and the TPE token is gone.
-
-In both cases err_restore now does:
-
-	priv->fw_state = last_fw_state;
-
-If last_fw_state was PD692X0_FW_OK, pd692x0_fw_unavailable() returns 0.
-pi_enable, pi_disable, get_admin_state and the other ops then send
-normal-protocol frames to a controller that may be in programming mode.
-Before this patch, the stuck PREPARE state kept these ops off the device
-with -EBUSY.
-
-Those ops could then fail with -EIO, or stall for more than 10 seconds in
-pd692x0_recv_msg() while holding pcdev.lock (and rtnl when called from
-ethtool).
-
-Could the restore be made conditional? For example, if the reply looks
-like it came from the bootloader (buf starts with "TPE", or a short
-pd692x0_fw_recv_resp() for "TPE\r\n" succeeds), the code could go to
-err_out so the bootloader gets "RST". If the mode can't be determined,
-keeping a blocking state such as PREPARE or BROKEN would keep the ops
-disabled.
-
-The commit message says:
-
-    The download command error path does not reset the controller first,
-    as the "TPE" timeout path does.
-
-On the lost reply path, pd692x0_recv_msg() has already sent the download
-command two more times and sent a normal-mode reset before it returns.
-Could the commit message mention this as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212203813.2704048-1-github%40szelinsky.de
+Konrad
