@@ -1,51 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405918;
-	b=e0Rt5BWensK503uZzun+pgsk1VYcTMKyVFqlqOkehlvD8ZGqnAThhfK1/cC8AixTaBYg
-	 hruQX2uW6k2i8vGZOxtFxeUt7YhJbo1DXaRQBtEbc7S0WC9xGuwVLiGIRhM27f55Axyb9
-	 w8OUdvb+IRQ+kpsRHN/uWjFG8rQ8JWarscnpu6NAuu4iJUqlvSDjQ6OxDLCHDKlCnkVDt
-	 8mpSBI49MJxZz7z9FKl2fN9pAn7AuAGadLwTTweFvd+xtMISd0Je5YEn8ZgycuVtQ30bY
-	 iVmPxwCMQ2Y75uiSLskU3Zd4NmAXGSlIZ3OvjYn1BDgHfIYsUFKP4LRMMXXml8k9q2A==
+	t=1797405962;
+	b=Uq0xvezPrTuMtGrWwNwFL21B6H3JlrFqT5tC1ypxTnCVCIjv+IPuEMwi9EhPqOqHTaZK
+	 gMYo6/w6qWHT00EU36BlsTgOK9xaJjbP0pBR9nd6osHXMz3gTg3Yg+uhHdcxfUmLGHqCP
+	 Z+X5rbjFaVX7x/tzNUfij8YX8eVCTMYzZMKAWJowy3K0poIrNd9YxdWgtG6wFWCmfEwEH
+	 +YnJvQiOQE+bZ5/o5EAsBsALFAks6MVIOldHwX6l5ZSNzVBDqILyx5qfEf28W+4LjeH71
+	 i5hknJhDAkTDE/+C0VS1HhL8b0cSpVSJRmUNJ+lKs+izuPAuEBGTkRhS7tlISqtAbZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405918;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:References:
-	 Subject:Mime-Version:Content-Type:To:From:X-Lms-Return-Path:Cc:
-	 X-Mailer:In-Reply-To:X-Original-From:Date:Message-Id;
-	bh=Njt+Ibq7GpJaejMsXUkRhhs0esJD5CAV4WHlzB86qZA=;
-	b=vtM3ih5ZiIpHBwg/w7sCKXGHDf5LfDPnAPLybsks9xuVwe43odDtGt5+86S/1OYIYNNS
-	 Oen03ZrmNMmW0nQsUMZsHTpjiGsvnIeRg8qU88bd2ZW8y4QPHiWOUrvwLEDL8/Zb9NPp5
-	 byorv6j5DEO5ZzxCxFVrniC7uNFRWNxen0Ez+W+Qtv1+YYIoPAA1QtH40IUftOwzLMilP
-	 UC+xaYasr8KoAMFHSWUYiL+RuicdU53tvyds1Uka5vO5Em5UOD4gHF9Tx4GbjQM6wUlm0
-	 g8vjN/kqKMJYGMUhFIWBXl0loydCD2I5xJlTJ38U68rJIUwEESPz4AdcYl7UAQCKERw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405962;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=hHspg5+chO+WunxbU9LCNiIDAGtqIJnyCO1Tvt1r7GA=;
+	b=G5of+WvOlpHMceZvDl6IjiZHSyh7Zk+Mqz5Ysf0kBGFp2OYYCQO2578aJOCBkL/8QYvb
+	 qjhN7n51k3S0u+dmAwK79FpmdtbT9Jhaf1Ta8+WWFgun9fUIEwlnxnpqNGE4dS9KMKpKk
+	 w/24ZqNHQcOaDJK2UB2DqlZ3Awu/nOtoG4e0g2lXBTWFjtEiZXafe04rF7nLr/hbUPRgE
+	 bL5VO2B6oSzzt+ywdvV6/Da4A3Xp9RE8GpNvDFkj+zl6XMVRJvDv8SdUkpKfIX2FBtoJm
+	 exuL2nAg2rDFCgSyQS0Wvs6waOJjr9RGVPkLKn8nTZpemYu1JcS4rwBaN/0ZqimlZgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OzkzPlj6;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kljHsUd0;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF63606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF63606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF82606A31D;
+	Wed, 16 Dec 2026 07:26:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF82606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OzkzPlj6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797405913; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Njt+Ibq7GpJaejMsXUkRhhs0esJD5CAV4WHlzB86qZA=;
- b=OzkzPlj6k4q92PKjhkyQSXwtv2VTBImL3wT7AHeHccaVra0CVwxttAxeYIWkF9RPvY+LOg
- 7NvnllkoHD7nlVaPx34TbJWeR+WEblsf9oI8l+cd80H0yj9aPUk0gwNnaYSPuo6V1N1ZXZ
- HzJhEPa/bEpkFq5AoPF3p/1JEGSmQwxMJOvvcXE1Ck69oB6vWIXpCKD37DfQ3oBKmhD71C
- n0nI7D2cocPQZ6JoNGGXTvgsO+K7jZJtjyhdEwzJtd9/iSge7L+kN7/8fN+KMVrYr349Wr
- VptR05CzOblrmM0uRPio9eDG4lpRsCmaf4OvkBNqIOYvVeRCrLOWxpYi55RkRA==
-Content-Transfer-Encoding: 7bit
-References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop> <20261215090414.1567292-1-changfengnan@bytedance.com> <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kljHsUd0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797405962; x=1828941962;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=hHspg5+chO+WunxbU9LCNiIDAGtqIJnyCO1Tvt1r7GA=;
+  b=kljHsUd0BmGGr3XPAkA2di6eGQx4T6V3DXZ61sWtQbVdqhTmyLdgN18F
+   yBCK7TOBYt/pL/sVacQG+tZyOGO83xLgLZGz9YVHGoKmEVYCGjb1VsHr4
+   3EMYQYBs7ln1Jau7aGlWsD2MN7Byg9uU//PlAxvfACbFPYVmz8yI7lqza
+   f20QRqPH+UN2qcsZhKXO5Imq3D2HofkiQsIHwCBXjkIoJ96Z8i8NDBHFA
+   KRifFseHZi/a+QX0txIXiVddGL/ZHERNCRdYITz96PGIC0WVOfz2Z8aTf
+   Nm+PzLh+XTX2cIC/6f7tSID+JyGJFeVQK2f24TCGvMT2Bmy4QOKTZoD4T
+   Q==;
+X-CSE-ConnectionGUID: +0Js41vxRl+JSvOShIdCuw==
+X-CSE-MsgGUID: XdCT8bADS8mcJB9lWpEisA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6405573"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6405573"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:26:01 -0800
+X-CSE-ConnectionGUID: aT/9eLW/TpiCo65KsScv3g==
+X-CSE-MsgGUID: sQHn7VGzRzGALOwFh6fqMg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19253601"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:25:57 -0800
+Message-ID: <7a6a137d-27d3-4b08-a8be-39e332d3a782@linux.intel.com>
+Date: Wed, 16 Dec 2026 15:25:53 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,82 +71,129 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 3/4] perf/core: Do not start a throttled event from
+ perf_adjust_period()
+To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
+ <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>
+Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
+ <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Ravi Bangoria <ravi.bangoria@amd.com>
+References: <20261215064712.2176-1-john3@mailbox.org>
+ <20261215064712.2176-4-john3@mailbox.org>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261215064712.2176-4-john3@mailbox.org>
 Content-Type: text/plain; charset=UTF-8
-To: "Paul E. McKenney" <paulmck@kernel.org>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b223cd7+af5957+vger.kernel.org+changfengnan@bytedance.com>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-Date: Wed, 16 Dec 2026 07:24:54 +0000
-Message-Id: <20261216072454.2659889-1-changfengnan@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-Hi Paul,
 
-On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
-> On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
-> > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-> > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-> > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-> > for PREEMPT_RT) looks like a low-risk, small change with a direct win
-> > for server deployments that are fine with non-preemptible RCU.
+On 12/15/2026 2:47 PM, Oancea Catalin wrote:
+> __perf_event_account_interrupt() can throttle an event, which stops
+> it, and then adjusts the period of an event in frequency mode. When
+> the period left is more than eight times the new period,
+> perf_adjust_period() stops the event and starts it again. The event
+> then runs and takes samples while it is throttled, and the unthrottle
+> of its group starts it a second time.
 >
-> Fair enough, and please see below for an alleged (untested) patch.
-> As you say, the actual patch is straightforward, but it does increase
-> RCU's Kconfig space and is also provides another way for users to mess
-> up their kernel builds.
+> Tell perf_adjust_period() that the event is stopped already, as the
+> tick does for an event which it has stopped itself. The period is
+> still adjusted.
 >
-> But if this change helps real users running real workloads, and the
-> inlining we discuss below (which does not increase RCU's Kconfig space)
-> does not suffice, we definitely need to look into this.
-
-Agreed -- improving the default PREEMPT_RCU fast path via inlining
-avoids adding another Kconfig combination, so it makes sense to look
-at that first.
-
-One small note on the Kconfig diff below in case it is needed later:
-since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
-PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
-PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
-"if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
-PREEMPT_RCU).
-
-> > On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-> > and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-> > relatively low, so a few percent of per-core CPU overhead may still
-> > matter under multi-core load.  If helpful, I can also try to get
-> > multi-core CPU-bound SMP numbers using multiple drives or null_blk.
+> This was found in review. The x86 drivers do not get there: they set
+> the period up before they report the overflow, so the period left is
+> not above the period, and one adjustment lowers the period by an
+> eighth at most. Judging by the code, s390 cf_diag events do get
+> there, because they keep the period left at the value given at open.
+> That was not tested.
 >
-> Here also, the big question is "will this matter to a real workload
-> that people actually run?"  Which means that we do need measurements
-> from real workloads.
+> With the condition forced by a test-only change, in a KVM guest on a
+> Ryzen 9 7945HX at one sample per tick: without the fix a cycles event
+> took 240 samples while it was throttled, and as the sibling of
+> another event it made x86_pmu_start() warn at the next unthrottle.
+> With the fix it took no such sample and there was no warning.
 >
-> So, do people do single-core runs of these NVMe SSD workloads in real
-> life?  If not, then we need measurements from a real-world setup.
+> An AI coding assistant (Claude Code) was used in the analysis and in
+> writing the patch.
+>
+> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+> Reported-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+> Closes: https://lore.kernel.org/all/ce0ace09-9e77-4082-9909-1d59e987401b@linux.intel.com/
+> Signed-off-by: Oancea Catalin <john3@mailbox.org>
+> Cc: stable@vger.kernel.org
+> ---
+> No change since v6. Dapeng found this in his review of v5 2/8.
+>
+> I could not reach it on x86. All x86 handlers, PEBS and IBS included,
+> set the period up before perf_event_overflow(), software events keep
+> the period left at or below zero, and hrtimer events are not in
+> frequency mode.
+>
+> Of the other architectures, s390 cf_diag gets there by the code:
+> cfdiag_event_init2() sets the period left once, from
+> attr.sample_period, frequency mode is not rejected, and each
+> adjustment lowers the period by an eighth. I have no s390 machine and
+> did not test that.
+>
+> The test of the changelog, on 09a36f3815fa with patches 1 and 2 and
+> with patches 1 to 3: for every third event which was just throttled,
+> the period left is set far above eight periods before the adjustment.
+> A cycles event in frequency mode is opened again every 100 ms, for 8
+> seconds.
+>
+>  - Without a group: 160 forced cases and 240 samples between a
+>    THROTTLE record and its UNTHROTTLE without the fix; 318 forced
+>    cases and no such sample with it.
+>  - As the sibling of a counting leader, counting the kernel too, so
+>    that it overflows again before the irq_work and is stopped at
+>    once: 146 forced cases and the warning in x86_pmu_start() without
+>    the fix; 79 forced cases and no warning with it.
+>
+> Stable trees which do not have 67b34211a9eb ("perf/core: Use the
+> elapsed period for frequency-mode period adjustment") have
+> hwc->last_period as the third argument of that call. Nothing else
+> differs.
+>
+> The fix covers the event which was throttled in this call. A sibling
+> which a group throttle stopped earlier would get here with a return
+> value of 0, if its driver still reported an overflow for it. The x86
+> handlers skip a counter which is not active.
+>
+>  kernel/events/core.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+>
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index ffb52184a65c..bc8e55d23fbe 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -10959,8 +10959,12 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
+>  
+>  		hwc->freq_time_stamp = now;
+>  
+> +		/*
+> +		 * An event which was throttled above is stopped. Tell that to
+> +		 * perf_adjust_period(), which would stop it and start it again.
+> +		 */
+>  		if (delta > 0 && delta < 2*TICK_NSEC)
+> -			perf_adjust_period(event, delta, period, true);
+> +			perf_adjust_period(event, delta, period, !ret);
 
-Yes, we do run that pattern in production: a common setup in our
-storage servers is one dedicated I/O thread per NVMe drive, pinned to
-a single CPU core.  So the per-core I/O hot path overhead directly
-translates to per-drive IOPS / CPU efficiency in real deployments,
-even though the overall server is an SMP system with multiple drives.
+It works in the previous implementation since the events have already
+really stopped. But in the new approach which defers the throttle in
+irq_work, if perf_adjust_period() is called before the throttle, then
+skipping the stop()/start() and only updating the hwc->sample_period may
+corrupt the subsequent event count update.
 
-> Assuming we get (or already have) hard data justifying this change from
-> real-world workloads, would you like to implement this?  Or would you
-> prefer that I do so?
+Thanks.
 
-I'm not familiar enough with RCU internals and I have other work on my
-plate at the moment, so I would prefer that you implement it.  If you
-put together a patch (or prototype) for inlining __rcu_read_lock() and
-__rcu_read_unlock(), I'd be happy to test it on our NVMe storage
-workloads and report back the end-to-end numbers.  If needed, I can
-also run tests closer to real-world storage workloads rather than just
-raw t/io_uring.
 
-Thanks,
-Fengnan
+>  	}
+>  
+>  	return ret;
