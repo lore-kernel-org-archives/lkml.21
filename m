@@ -1,67 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416947;
-	b=XXZCXJ8euZ2e8E89MIaQZa1xlWvuVa338fT4j7w0wrquElfCIJYI5N+m9p8aia8aCjJ8
-	 AVkCvY1fBcpx0xrj3W5Sat7tABygS2aNjJByhdCFKxhLk3cscCtsXmlJFMRQy7K2t9fKT
-	 EPL8rQXvcwUAxyPST95oylM0D3kh+twMCWH4kd4entJ7UD2uXnVfnoTUKVWaou4hAHmfY
-	 HoVffzlZl/t6lecLdK+eqTKkrTHFGULJjT/wNOAyY1EcTaL1wKM+K9EXQbhWN1Go+VF+U
-	 a0VlhBY1TSgmI9do5SGGfM7/ls8WBkWUga5QRe+7D56kTm1zyEzLr07IDFZX/dxbg+w==
+	t=1797416970;
+	b=NubP5ZwSk35ESSrJ6PzOsYQlA+7ULVzfs1uvfmQxCJZkHCk8b8xAdNQoa0+ALcu3JBc3
+	 m2QHE0zBTEvHib5lDyy1iIteYtc2Jm+qbVe2Rq7Wjeu5FAg/9j19eF6nEFn6Tq+yGDx/S
+	 3bDpBWYZl5uiJggKNjk2AzODV0yCGgE/GjFv0nC7PY2HJ3GUAtxPFs3eTVRAjTE4I7uDp
+	 w9s+Q5iivTr85Y/Ib0RoEKZKMcR3JqG+FlNt3RG8n479DeZqxjLEXd6HqUTy6Nto/wYRw
+	 b16ozsalo76fioMNO0X2XCzmMteSqyquJNC4p90lhgtKacT7FF0ZE6xgt95hb0O43rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416947;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=kvBvUJPNZKmQd1E/0r0hIkmwdqaJOApOM55UplMrdp4=;
-	b=eHYE68FIijlw9zLQ/IN3RM75/FFaphlqKbDzXaXTIbr+LvWnIS1UakJXdF+PjVYipWJg
-	 OwOpPlsAE+Ek63c8M/KOiyFr4LPdCmWMSwAS8/89vSkJeR8pJJ/SBsfHwuxBdzhdA+nlI
-	 G+Smc7HagrwseXrod13lTnVtZm/KJr9ywz8bpmncZcWNo34Lji0k/Tau9ULAuswun9Hcp
-	 CAYvhutnL1URXBZJqV6S7zailHTm8gCYBuE3fOg5GQdw0U/FGe0k2P4fWg6cTIYkMHdDn
-	 1iJ3FjiK/6l2/CK1c3Io0eR7UAgm8MUmxBx2V5o1X1Ts5/8Z3CQHRPdlWMVoRGIr8kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416970;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QdJBmY1lkt6A2vZrDvagn4J74nUttZQ11MplYlWf56w=;
+	b=VNVrUBwC+8xWQpZVneLchUdX5DN90mQchSGxfbjOp5L/KfHdhR0ipHLpxUF1jkv23DX/
+	 so3I1Ds5BAtu9x2+cZDMooUY71viLPHmzBZ94xVyQdMpeM9SZU34Men4SNpxuDfYdGvlZ
+	 VXRUmJAboJGoZC8OoLHAu8A+0i7oSTvCBnYsIPNkmfyMt9TEhMwvR/GZGcfvabZCJ+NQZ
+	 B5mMS0uv9yTCFmizypOf4W1td7xR4ewuqp8aojAqiJatoE9a78AUEuRYlPCRK8cpU8PZC
+	 sEHE7PXZOEEWRboiIrVwFeSUOvbSuDDoRaHbBudGGgcOytZRF1/pTcF0I8gzsqdBqPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZUhMCsqb;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQAscfAG;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA5C606A324;
-	Wed, 16 Dec 2026 10:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA5C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889DF606A327
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:29:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 889DF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZUhMCsqb
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jq9BQ4641zKm8x;
-	Wed, 16 Dec 2026 11:29:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797416942;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kvBvUJPNZKmQd1E/0r0hIkmwdqaJOApOM55UplMrdp4=;
-	b=ZUhMCsqbkhTGqfNslLpYWCZlagDAIK6eDgIizqi6INO/WxLwU5ILVNju0OVMbcfcDe2kS2
-	PlZuLcUH4RjDGsWh4x4hPy1AOgu1nRS+8mLfthoc9tpQov5OFdCod4+hT7f7HAoO91cMrL
-	CE2mt3PAWaI6gypW2hdlRZp03NtdY7SojbQsH8tpwo/2Db9Ep1oJwwtchgXDP2w5Grvw66
-	+m1/QL80jgJ1VB7xFQCWj19MS+BqUTWj3cKpl80GINI1FA2suQuaTeYumY8cRtNKvuGSJx
-	EGPi0dLPSB6yFXD8Ufjw0ZlhXczEFINnLrdOsvwgebbNemDI4QojqmyRj125OA==
-Date: Wed, 16 Dec 2026 02:29:01 -0800 (PST)
-From: Roman Kisel <vdso@mailbox.org>
-To: Naman Jain <namjain@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
-	akpm@linux-foundation.org
-Message-ID: <2129646696.1123689.1797416941316@app.mailbox.org>
-In-Reply-To: <9e3cae51-69c7-4fd9-b131-7e2c7756aff4@linux.microsoft.com>
-References: <20261216053633.3889036-1-vdso@mailbox.org>
- <9e3cae51-69c7-4fd9-b131-7e2c7756aff4@linux.microsoft.com>
-Subject: Re: [PATCH] mailmap: add entry for Roman Kisel
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQAscfAG
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so15096965e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:29:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797416968; x=1798021768; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QdJBmY1lkt6A2vZrDvagn4J74nUttZQ11MplYlWf56w=;
+        b=PQAscfAG15z0Nqe2cmzPJZLHZr4pAM32hZGONzImoZO3AaH0S2NOxmB59hPjrnKqvb
+         Z7tLVxx/xOzwyWU+QSfplFqv8ULJBZ0veNd9ig+8/Mvvaa00OxnVVJgi/CXUikRcjgWX
+         28bePUwZ42n/sLrBh74ih2x09WwNxobplztME3BdNXCJgj77e/b3RG2UGnDgsIUIJNK1
+         zwwFG28GymatHJOQ8mjLTrgj8vDq1AQmaWY/7xaZGWvgsr4Uv9wNGA537bBKG9Zen8IN
+         SeZaD/3/0Ijm97lek0vYfuN4VqQ7MnRqf5Cj8vZoKmwJTPkc069kCSZSpk7rLoC6SXjF
+         vkow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416968; x=1798021768;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QdJBmY1lkt6A2vZrDvagn4J74nUttZQ11MplYlWf56w=;
+        b=TkB/gWLKBNlc35dXbXc8bQX6XVAR+rs6pWoEt5mtX0ps1ET8+Z97Ebyz5aO5CFt4DI
+         8+sYu/wJgbeNMp7TgR6e7StKunl6ba9D/2BUH4xgw6y/gWZV3Cw1GLdum3U+qB5Nyjct
+         Ru6WwlzcvS5GefogyEQCx7CjqNWxgp6wNpp4PUF/odaMuVdq+9y+R4H21QCZQOsm7nAu
+         tgYc6NVE44h/ESKjZ7XXwoCiUYHXXCmd7zbbCdKE2DTjfGigg1Je3At5Up6lMb01Vjro
+         gu31uo5xg2tlSiegGro6fhaWTrfAAmSbHOTNSiwSbQFz8L4notaLoTnzpM/9KTMeNYvp
+         xaJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXJ5TfPrvrDKrpk70kjqU20/QnCMvZgpBmodNT+0ZoAlqJX8g/SZSPtYQnAzpi8D/WUexcWSJnLIH87LA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEk+u8D6E8YcREg6huPFfw6p3Zev8dtG1TCuxJs4LWQqO3w2WRx
+	LR7/n/Uwvu7SA718WuEHCrgZuZDroLfVVNmPRLDxR+Z4qPYiCDW4PHbk
+X-Gm-Gg: AZFdTZe3zYBZKgwZUIEDKQLOVKSEAAYKXPYmrjh9dK7E5NAc3+V/oDMWdDLZwbeFahQ
+	QMgFMDFeXnMBxUXVdFCJ2XGpbaGT7bDmt2uN0h7+EXlnMTFTXIW1469oyW2KnC3W22UY8FFRUx4
+	/o5JpwNdnDuEGMAcHH2oM/q3XkWzB2mdhlfQPgEMoIw3oPF+EmKhIfP/2FXFufMpUWDC76tU5eT
+	pJXEboB9cZ0byJBCZ6CgK8jU0rH1lNqTJXQxk/4IqCRL8BWQWrC8OV2pMYZRGnpqx1V7sEOAdjB
+	S7PQAY3kGwKSQN2MjWtdhbQZaEX+7HoS/5O5VZyHo9vghEddZDB1IoLa5xuz6F2GzNHYOSOZFiZ
+	co72MzTJNA/V6n2f9xuKLhRIeNbnxOBYiiaa6OaSBdMfBsSdkLkSo+3dshh7J9YY4XQHZBWrlIU
+	CbgHa9rAC/434mhJ4rtiama4Snk6jQahIiAruFO8Z26r0InE7NgU1uXDaU6/3mKBdlTiao9cmmd
+	3sBXUFfkKw88jyfhQjbLEmXvTW7ydo+slrsOuWEKNuWt2MzgRJsYoIsjpZy4enyd74BR4J9EooC
+	Ru2gtM2UatgAudiNQD7VZ+zVeVoHLNcJkh6zAJqEYkJkElim0mN3qstinSBmtopWnVy34Tyksmf
+	KrjkAvcAl8xa6NLaVX4C9yiW8UG6yU0iU
+X-Received: by 2002:a05:600c:6384:b0:4bd:910d:f003 with SMTP id 5b1f17b1804b1-4bd936bdf7cmr33930145e9.5.1797416967815;
+        Wed, 16 Dec 2026 02:29:27 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1b24sm144981775e9.11.2026.12.16.02.29.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:29:27 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:29:26 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
+ <jeevitha@linux.ibm.com>, Samir Mulani <samir@linux.ibm.com>,
+ linux-mm@kvack.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael
+ Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan
+ Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Zi Yan <ziy@nvidia.com>, "Kiryl Shutsemau (Meta)"
+ <kas@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, Usama Arif
+ <usama.arif@linux.dev>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH v2 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261216102926.7ba25896@pumpkin>
+In-Reply-To: <20261210134202.1595683-2-nysal@linux.ibm.com>
+References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+	<20261210134202.1595683-2-nysal@linux.ibm.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,51 +110,226 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-MBO-RS-META: 7r5mbkepug5zi1mdx451kmho765g1geq
-X-MBO-RS-ID: 0261a5ec821e4163788
 
+On Thu, 10 Dec 2026 19:11:47 +0530
+"Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
 
-> On 12/15/2026 9:47 PM PST Naman Jain <namjain@linux.microsoft.com> wrote:
+> Implement arch_cmpxchg128() and arch_cmpxchg128_local() for 64-bit
+> little-endian PowerPC (POWER8 and later) using the lqarx and stqcx.
+> instructions.
 > 
+> This enables HAVE_CMPXCHG_DOUBLE, which allows SLUB to use the lockless
+> __update_freelist_fast() path and provides kmalloc_nolock() required by
+> BPF task-local storage and arena allocations.
+> 
+> Select HAVE_ALIGNED_STRUCT_PAGE to ensure 16-byte alignment for struct
+> page as required by quadword load/store instructions.
+> 
+> The lqarx and stqcx. instructions require a consecutive even/odd
+> register pair, with the most significant 64 bits in the even register
+> and the least significant 64 bits in the odd register. Leverage GCC's
+> PTI mode variable attribute to allow the compiler to allocate suitable
+> register pairs. On little-endian, the halves are swapped to match the
+> memory layout.
+> 
+> Link: https://github.com/linuxppc/issues/issues/463
+> Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
+> Link: https://github.com/llvm/llvm-project/issues/246292
+> Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+> ---
+>  arch/powerpc/Kconfig                   | 11 ++++
+>  arch/powerpc/include/asm/cmpxchg.h     | 78 ++++++++++++++++++++++++++
+>  arch/powerpc/platforms/Kconfig.cputype |  4 ++
+>  3 files changed, 93 insertions(+)
+> 
+> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+> index c3b6cd655606..fc6350c733d2 100644
+> --- a/arch/powerpc/Kconfig
+> +++ b/arch/powerpc/Kconfig
+> @@ -15,6 +15,12 @@ config CC_HAS_PCREL
+>  	# do pcrel yet.
+>  	def_bool PPC64 && CC_IS_GCC && $(cc-option, -mcpu=power10 -mpcrel)
 >  
-> On 12/16/2026 11:06 AM, Roman Kisel wrote:
-> > Map my personal email to my business email (now defunct).
-> > 
-> > Signed-off-by: Roman Kisel <vdso@mailbox.org>
-> > ---
-> >   .mailmap | 1 +
-> >   1 file changed, 1 insertion(+)
-> > 
-> > diff --git a/.mailmap b/.mailmap
-> > index 3b79640629dd..9716a9900b45 100644
-> > --- a/.mailmap
-> > +++ b/.mailmap
-> > @@ -1066,3 +1066,4 @@ Zhu Yanjun <zyjzyj2000@gmail.com> <yanjunz@nvidia.com>
-> >   Zijun Hu <zijun.hu@oss.qualcomm.com> <quic_zijuhu@quicinc.com>
-> >   Zijun Hu <zijun.hu@oss.qualcomm.com> <zijuhu@codeaurora.org>
-> >   Zijun Hu <zijun_hu@htc.com>
-> > +Roman Kisel <vdso@mailbox.org> <romank@linux.microsoft.com>
-> 
-> Hi Roman,
-> The rows are alphabetically sorted in .mailmap, please move this
-> accordingly.
-> 
-> Feel free to carry my review tag in the next version.
-> 
+> +config CC_HAS_PTI_MODE_VAR_ATTR
+> +	def_bool $(success,echo 'void foo(void) { unsigned __int128 u128 __attribute__((__mode__(PTI))); }' | $(CC) $(CLANG_FLAGS) -x c - -c -o /dev/null)
+> +	# gcc: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895 - first fixed in
+> +	# 17.0.0, backported in 16.2.0, 15.4.0, and 14.5.0
+> +	# clang: not supported - https://github.com/llvm/llvm-project/issues/246292
+> +
+>  config 32BIT
+>  	bool
+>  	default y if PPC32
+> @@ -214,6 +220,7 @@ config PPC
+>  	select GENERIC_PCI_IOMAP		if PCI
+>  	select GENERIC_SMP_IDLE_THREAD
+>  	select HAS_IOPORT			if PCI
+> +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+>  	select HAVE_ARCH_AUDITSYSCALL
+>  	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
+>  	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
+> @@ -234,6 +241,7 @@ config PPC
+>  	select HAVE_ARCH_SECCOMP_FILTER
+>  	select HAVE_ARCH_TRACEHOOK
+>  	select HAVE_ASM_MODVERSIONS
+> +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+>  	select HAVE_CONTEXT_TRACKING_USER
+>  	select HAVE_C_RECORDMCOUNT
+>  	select HAVE_DEBUG_KMEMLEAK
+> @@ -341,6 +349,9 @@ config PPC_BARRIER_NOSPEC
+>  config PPC_HAS_LBARX_LHARX
+>  	bool
+>  
+> +config PPC_HAS_LQARX
+> +	bool
+> +
+>  config EARLY_PRINTK
+>  	bool
+>  	default y
+> diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/asm/cmpxchg.h
+> index dbb50c06f0bf..f57478ccdfff 100644
+> --- a/arch/powerpc/include/asm/cmpxchg.h
+> +++ b/arch/powerpc/include/asm/cmpxchg.h
+> @@ -6,6 +6,7 @@
+>  #include <linux/compiler.h>
+>  #include <asm/synch.h>
+>  #include <linux/bug.h>
+> +#include <linux/types.h>
+>  
+>  #ifdef __BIG_ENDIAN
+>  #define BITOFF_CAL(size, off)	((sizeof(u32) - size - off) * BITS_PER_BYTE)
+> @@ -617,6 +618,83 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, unsigned long new)
+>  }
+>  #endif
+>  
+> +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> +
+> +union __u128_halves {
+> +	u128 full;
+> +	struct {
+> +		u64 low, high;
+> +	};
+> +};
+> +
+> +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
+> +static __always_inline u128					\
+> +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> +{								\
+> +	/*							\
+> +	 * lqarx/stqcx. require a consecutive even/odd register \
+> +	 * pair for the operand, where the most and least	\
+> +	 * significant 64-bits are in the even and odd		\
+> +	 * registers respectively (Big-endian register layout). \
+> +	 * PTI mode attribute gets us a register pair that	\
+> +	 * meets these conditions. The field names in the below	\
+> +	 * union refer to the register pair view, not memory	\
+> +	 * order.						\
+> +	 */							\
+> +	union {							\
+> +		u128 full __mode(PTI);				\
+> +		struct {					\
+> +			u64 high, low;				\
+> +		};						\
+> +	} tmp, ret;						\
+> +								\
+> +	__asm__ __volatile__ (					\
+> +	entry_mb						\
+> +"1:     lqarx   %[ret],0,%[ptr]\n"				\
+> +"       xor     %L[tmp],%L[ret],%[old]\n"			\
+> +"       xor     %[tmp],%[ret],%L[old]\n"			\
+> +"       or.     %[tmp],%[tmp],%L[tmp]\n"			\
+> +"       bne-    2f\n"						\
+> +"       mr      %L[tmp],%[new]\n"				\
+> +"       mr      %[tmp],%L[new]\n"				\
+> +"       stqcx.  %[tmp],0,%[ptr]\n"				\
+> +"       bne-    1b\n"						\
+> +	exit_mb							\
+> +"2:\n"								\
+> +	: [ret] "=&r" (ret.full),                               \
+> +	  [tmp] "=&r" (tmp.full), "+m" (*p)                     \
 
-Hi Naman,
+What is the "+m" (*p) expected to achieve?
+If it did what you thought it meant is would need to be "=m"
+otherwise the compiler might discard a write to *p before statement.
+However I've seen gcc spill the value of a parameter to stack
+for an "m" input parameter. If it did that for an output parameter
+it would copy the uninitialised stack back over *p.
+(I failed to get it to spill an output parameter.)
 
-Will fix in v2.
-Much appreciated!
+In any case the "memory" clobber ensures everything is fine
+and is unlikely to generate extra register spills.
 
-> Regards,
-> Naman
+David
 
-Cheers,
-Roman
+> +	: [ptr] "r" (p),					\
+> +	  [old] "r" (old),					\
+> +	  [new] "r" (new)					\
+> +	: "cc", "memory");					\
+> +								\
+> +	union __u128_halves retval = {				\
+> +		.low  = ret.low,				\
+> +		.high = ret.high				\
+> +	};							\
+> +	return retval.full;					\
+> +}
+> +
+> +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+> +__CMPXCHG128(_local, ,)
+> +
+> +#undef __CMPXCHG128
+> +
+> +#define system_has_cmpxchg128() 1
+> +
+> +#define arch_cmpxchg128(ptr, o, n)				\
+> +({								\
+> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> +	__cmpxchg_u128((ptr), (o), (n));			\
+> +})
+> +
+> +#define arch_cmpxchg128_local(ptr, o, n)			\
+> +({								\
+> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> +	__cmpxchg_u128_local((ptr), (o), (n));			\
+> +})
+> +#endif
+> +
+>  static __always_inline unsigned long
+>  __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
+>  	  unsigned int size)
+> diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
+> index f0adbf7ecb7f..f9b5e22dba36 100644
+> --- a/arch/powerpc/platforms/Kconfig.cputype
+> +++ b/arch/powerpc/platforms/Kconfig.cputype
+> @@ -129,6 +129,7 @@ config POWERPC64_CPU
+>  	select ARCH_HAS_FAST_MULTIPLIER if CPU_LITTLE_ENDIAN
+>  	select PPC_64S_HASH_MMU
+>  	select PPC_HAS_LBARX_LHARX if CPU_LITTLE_ENDIAN
+> +	select PPC_HAS_LQARX if CPU_LITTLE_ENDIAN
+>  
+>  config POWERPC_CPU
+>  	bool "Generic 32 bits powerpc"
+> @@ -163,12 +164,14 @@ config POWER8_CPU
+>  	select ARCH_HAS_FAST_MULTIPLIER
+>  	select PPC_64S_HASH_MMU
+>  	select PPC_HAS_LBARX_LHARX
+> +	select PPC_HAS_LQARX
+>  
+>  config POWER9_CPU
+>  	bool "POWER9"
+>  	depends on PPC_BOOK3S_64
+>  	select ARCH_HAS_FAST_MULTIPLIER
+>  	select PPC_HAS_LBARX_LHARX
+> +	select PPC_HAS_LQARX
+>  
+>  config POWER10_CPU
+>  	bool "POWER10"
+> @@ -176,6 +179,7 @@ config POWER10_CPU
+>  	select ARCH_HAS_FAST_MULTIPLIER
+>  	select PPC_HAVE_PREFIXED_SUPPORT
+>  	select PPC_HAVE_PCREL_SUPPORT
+> +	select PPC_HAS_LQARX
+>  
+>  config E5500_CPU
+>  	bool "Freescale e5500"
+
