@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431847;
-	b=qLTU05i1AXPHtRb9KCjyuxk36QEOOf6rxLGeeED2+8bR1yxudN4CZvb7xpjL0etg12eL
-	 JNxSq9Q1kGM9kQS2okPi16/auQO2TZO2PbB2buoFYpSEjro6poMY1GDEGNARBadBYBpDj
-	 9vZLpXbM/H3s93q5i/aBTzRAsUPNJ/Bpaz6J7HtY+WJ+tmCxpuGAt8H2n4J9Q1xqsf8am
-	 2scJ7G6jpm/0yrfSwROutfEpHlcCRW2H42eMHzd15tzguq1bZiT+5rJ+RirWvfd/kULGH
-	 yzLNH5mS7DePFfHI3G/7uTZFQraHfGuJOm29C25xEN5xUZZaLyQi9W42RDbfUU/KRmw==
+	t=1797431855;
+	b=Jz8YdauUUCFsu5fLcgKQqLdsbhrGEaYU30JOtn5wiVzz/C33YD5PrtxwJgaYAU8+QqO2
+	 T9csaJBWlnjVWEv1pQ4mHPlgnciL+yoF2H8yu9wi85TVPAPmGLagBmn0SVWdoaRnV/U0/
+	 8nhnP88BpgbSvJR1fXjH+t7ADCtk1yz6tbUkXrNL6+bSvRggIVvHqpJnJynHNjDKYNsX8
+	 PiENYQdd0RvP2IS9HSSv9sYrxXfi3iSfR2HwEdbKgJCBe6d4UtozsQIRCj8BnO2CPhYhj
+	 gpuG5AXVFv99KqLrmJ+k/IL/bzpoKaPqm9oc6c1XzvsYwNtH3hEZKm+FQpGuIREyvJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431847;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+uVM+J8eYECTmCy3L5q1b38DW4hlXrpy2GatcRDKOIw=;
-	b=4EO62Dp5HQ8xakMlVXVSqlySSnl7AR8nQA6SGeDbovG1wpCobV0MvSOHT7jlIoLvuweE
-	 Y805un0AXm5wxk4Ic6oGuDB7eLzB52TM5w87ldQdAILOj5ZcO9GPTb6INtbfHiuPMEfio
-	 NRmKxx0CuKumTC+Sead1JPnYMD/qS6J8+nEM1IvYmnae/H4RxH50zoxtm2ASIvXyS5gte
-	 9XhCE6DFqv+wZa9cfzbB3l8M8BE96dCjIunnz1hivJJsMpEepSoBeHQVH2s5knieFF5LS
-	 iX8+9TvJHKR5wEgU7EzJm/qX3B9rIs/GnV4fIUOM+Viy2m9f8yuAvGtiUxiwUfYQr4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431855;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=/j2cw+WxtdK1iWT/seQDkzMo3BwKO3JWDGewyGqcvCo=;
+	b=VAdMzJGxQ6A1UPHJkzGCo+Ov6kaA8WhOJa2OOLA/rUATBfCjpCvlnGutEu3bVHmdJ6Uf
+	 3pzcjDL/Ry0/m+bTyT/J3hkMekRZZJQGy/nKhXwZqz88Q1O3Qhgy/ITQXpi5nbeUd3KYl
+	 m5BWuvphnfsXM63e/swSmqjSW63jjYNQiTP6SSf2O3SFZFEAg7+PuGWJnmSLPU6fW9/j7
+	 AVl4icoH0PkfdCE3JMP01yvYMYcwlVOncszyHvTaCQ1g9HeCe6hlxmJwDpv/QiQVJHYea
+	 s0qOUwEPvycCHUaH/ggJ6S12jC6UWY9rBrgWwTNOIJHoKJTkRrWlvpnHXNXKO3hZ81A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2QRsCyX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UAxiHioO;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EE3606A31D;
-	Wed, 16 Dec 2026 14:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBFD606A320;
+	Wed, 16 Dec 2026 14:37:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFBFD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2QRsCyX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F2C1F00936;
-	Wed, 16 Dec 2026 14:37:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431847;
-	bh=+uVM+J8eYECTmCy3L5q1b38DW4hlXrpy2GatcRDKOIw=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=J2QRsCyXffQA5qJoCHBd4cDGRh60FgtRHMDISNjgBqL+zpBP8SVWM1CE/adeCoWD8
-	 v0abtv0rQ23J64YtlB0mn8bmy6kQLqwQxbstBRtcsdQeQjGAitQL7SmIqg/TGYitiE
-	 B58Jos5BFj09dlAS7bsJI3XhuiS/HhqjU+fLDVReGArvPT/0ONq1LPo0KT5zhOeEbR
-	 OBcJa3s5XgIQHFXEZwpM2WWUHOTOPrNhIKBSzxdkbNqyxYeCfp07wbkbKYa+zjPNXv
-	 jZDxqsJX1NKoHbsFjQsu9r6Wc6zIH3TjpS0JzWRg/OhEYCmSeMJNwUz+nSPFWLv2OQ
-	 h42+VCWFkDSmw==
-Date: Wed, 16 Dec 2026 15:37:24 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: =?ISO-8859-15?Q?Ignacio_Gallegos_S=E1nchez?= <igallaecus@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    =?ISO-8859-15?Q?Jose_Villase=F1or_Montfort?= <pepemontfort@gmail.com>, 
-    Alec Hall <signshop.alec@gmail.com>, 
-    =?ISO-8859-15?Q?Jos=E9_Exp=F3sito?= <jose.exposito89@gmail.com>, 
-    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] HID: magicmouse: avoid NULL deref in raw_event without
- an input device
-In-Reply-To: <20261216120211.549467-1-igallaecus@gmail.com>
-Message-ID: <qn26qsn8-282p-n1s9-8761-506p2p603q20@xreary.bet>
-References: <20261216120211.549467-1-igallaecus@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UAxiHioO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id DCC8DC07290;
+	Wed, 16 Dec 2026 14:37:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B419860887;
+	Wed, 16 Dec 2026 14:37:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6308F103C1EB5;
+	Wed, 16 Dec 2026 15:37:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797431847; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/j2cw+WxtdK1iWT/seQDkzMo3BwKO3JWDGewyGqcvCo=;
+	b=UAxiHioO52/wSiTlYwmV57MtjD/GFOe9L087LcDA3WOKa7qD95gBSxbXC70jjiQ8KB+4JU
+	3fVSfrKRlI49qzeD+OgFu05MzALkMsEqGTD6GqKAjIExwwpowD+FtqQlwE5VqmcZDQI5A4
+	LuWukik7uMllHrgW81uS9IAETSdopY9tgURkjCqzGkbBoviyem9g+cPwMmynrr2rfUdxLo
+	SwLgdERc4oEzjM0WQ8eD7y4ZfcUZ7i5n8uvtPlb1/jKgDyHo8aH/HACbrxE93NGGO8SF9R
+	tGIhuClV3ce7TBlSYoNiVM2u73CQ83Hm7irsVa5i1ERjvzD26y+XbM8uZ1JLpA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Cc: alex.aring@gmail.com,  shyckless@gmail.com,  linux-wpan@vger.kernel.org,
+  pabeni@redhat.com,  edumazet@kernel.org,  andrew+netdev@lunn.ch,
+  davem@davemloft.net,  linux-kernel@vger.kernel.org,
+  michael.hennerich@analog.com,  horms@kernel.org,  netdev@vger.kernel.org,
+  kuba@kernel.org
+Subject: Re: [PATCH wpan v2 3/3] mac802154: Hold the RTNL while the scan
+ worker restarts the device
+In-Reply-To: <20261214-wpan-v2-3-c4688fefa57a@gmail.com> (Suyuan Wang via's
+	message of "Mon, 14 Dec 2026 17:26:03 +0000")
+References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
+	<20261214-wpan-v2-3-c4688fefa57a@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 15:37:22 +0100
+Message-ID: <87bj6l9tr1.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,73 +76,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 16 Dec 2026, Ignacio Gallegos S=C3=A1nchez wrote:
+On 14/12/2026 at 17:26:03 GMT, Suyuan Wang via B4 Relay <devnull+shyckless.=
+gmail.com@kernel.org> wrote:
 
-> From: Jose Villase=C3=B1or Montfort <pepemontfort@gmail.com>
->=20
-> __magicmouse_raw_event() dereferences msc->input (input->id.product, and
-> through magicmouse_emit_touch() and magicmouse_emit_buttons()) without
-> checking it for NULL. msc->input is only set by ->input_mapping when
-> hid-input creates an input device, and magicmouse_probe() clears it
-> again when the HID core did not claim one.
->=20
-> magicmouse_probe() has an "input not registered" check that fails the
-> probe when msc->input is NULL, but the USB Magic Mouse 2 / Magic
-> Trackpad 2 path returns 0 before reaching it. Real hardware ends up in
-> that state: a USB Magic Trackpad 2 exposes four HID interfaces and only
-> the first two register an input, and a USB-C Magic Trackpad (05ac:0324)
-> exposes three with the same split. The remaining interfaces are
-> vendor-defined, are claimed as hiddev/hidraw only, and stay bound to
-> this driver with msc->input =3D=3D NULL.
->=20
-> ->raw_event is called for every incoming report whose report ID is
-> declared in the descriptor, before hid_report_raw_event() and regardless
-> of HID_CLAIMED_INPUT. A report in that state with one of the IDs the
-> driver parses (0x02, 0x12, 0x28, 0x29, 0x31, or a 0xf7 double report
-> wrapping them) that passes the size checks dereferences a NULL pointer.
-> A device that binds this driver by presenting an Apple USB VID/PID, with
-> a report descriptor that does not produce an input device, reaches it
-> with a single report. Emulated with uhid (BUS_USB, 05ac:0265, one
-> vendor-defined collection declaring report 0x02, then a 12-byte report
-> 0x02):
->=20
->   KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
->   RIP: 0010:__magicmouse_raw_event.isra.0+0x1f1/0xf20
->   Call Trace:
->    __hid_input_report.constprop.0
->    uhid_char_write
->    vfs_write
->    ksys_write
->    do_syscall_64
->=20
-> The ->event half of the same problem was fixed by commit 5b66b65cfd6f
-> ("HID: magicmouse: fix null pointer dereference in magicmouse_event()").
->=20
-> Bail out of ->raw_event when msc->input is NULL and leave the report to
-> the generic HID paths, which is what those interfaces get today.
-> Rejecting the bind in magicmouse_probe() instead would unbind interfaces
-> that a healthy device legitimately exposes and drop their hidraw nodes.
->=20
-> Fixes: 0b91b4e4dae6 ("HID: magicmouse: Report battery level over USB")
-> Suggested-by: Alec Hall <signshop.alec@gmail.com>
-> Link: https://lore.kernel.org/linux-input/20260714102540.3EB2E1F000E9@smt=
-p.kernel.org/
-> Link: https://lore.kernel.org/linux-input/20260728072554.47069-1-signshop=
-=2Ealec@gmail.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jose Villase=C3=B1or Montfort <pepemontfort@gmail.com>
-> Reviewed-by: Alec Hall <signshop.alec@gmail.com>
-> Tested-by: Alec Hall <signshop.alec@gmail.com>
-> [ignacio: rebased onto __magicmouse_raw_event(), dropped the ->event
->  hunk already fixed by 5b66b65cfd6f, reworded the changelog accordingly]
-> Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+>
+> mac802154_scan_worker() stops the device without the RTNL, and then
+> takes the RTNL separately to set the channel and to start the device.
+> Aborting a scan runs mac802154_scan_cleanup_locked() under the RTNL.
+> That function does not wait for a running worker, and it also stops and
+> starts the device. The two can mix in several ways:
 
-Applied, thanks.
+Should we wait for all workers to be stopped there before acquiring the
+RTNL? I don't like much the idea of covering this whole worker using the
+rtnl. What I mean is in the cleanup:
+- wait all workers to finish
+- acquire rtnl
+- make sure all workers are done
 
---=20
-Jiri Kosina
-SUSE Labs
-
+Thanks,
+Miqu=C3=A8l
