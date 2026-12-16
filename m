@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414023;
-	b=e3OE87UYJQ9oYacPZn2Szdsr32ooboFb1tcVYfsQEAYH3SIz/AgF2lLQcqa2Z6aGgi8+
-	 aWEMSmrOLcvxZhnJh6jJ+X3fRvvVOWeWZG21ZYt6lWtNf3H47BEiK63iCnvdlfwyk9BmK
-	 kCXSOiAw7+vWIWdoEZoQVgwOhkW+wxrCy/H3pxKfhIKNgQY3Q+HEG9ae2/JBGsz7woc+A
-	 qqJvgmT2oKwUdkllmf4eJ+K3rmFybg355M6iomFpP/4wJr9EG9mYPtvllKLIAPBXiM+k8
-	 7G1u7cYhuiwq7cSLGP78hIRyV/cAlryT9FpVlDSXi+xDwJsnLLa+6s8MdCOx528nodQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414023;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8zmqK4efN1moTAbhp12Z5HaaIVR96yt5ghn85cf03s8=;
-	b=KUjJCBS1kYpvNNpXaSKD+ijs2zLhHMY+YCC2Reu2Xti1L/3uD7ZH8H/3sFBAzAE0v2ke
-	 RvzVwZ1T/6LdE+pAiCLRjGYhUve+VNXkXDL5uGSzLVT5sxhw/cXScdTin9QXGfPt/Zbfz
-	 4w7MMSXCc2ZPjMgEMhr2tLJA3+Ux8la1hVIZpgpQgmpIOL8ry9I4fExbJbKWAaoVcFu8P
-	 61ksTqPhpn0dOWTG919tE2zTqVtIxLWrIN2u5jeti6JUuEow3u8Rwo3MS0IHONx9CLIpv
-	 KcaWkFQ/If+kWAiO4G3W1ez5kjd757FGPc0joUnX0o84lES5Rs00024jDgw3pkvm3yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCmqtdn6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797414056;
+	b=b9KkNrQKoR+J+F1kwj0JPPlyzSqC2rR3VTXt1rSg6YMMKBoO44uwAO/XitB38/wK54iA
+	 88CVx45/jqh3PPTGLWdEDUFoqhQHoxJsUnC/79haDB+iO8MO5bB6jrfoILeydFiaH2+RW
+	 /aWLch+ndu+27O3aJ96MVp98Cevu4tL0BVPG4wUDis04ubP/8wKVYYk/ILAfR6WJwqLqR
+	 szZm6LkqBmX3ZBCb73Xq20hW0+J0VCp8Nm1m0N72qJ90XtBkJZtIN585rH/tIcSPWOpuC
+	 37q6bm4S4z1KvzqkXC3vylzPTU4mYWY46sdVL+8jxVoxBWjXjSGc2dgo6GmeEFddjzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414056;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
+	b=T5Hkqi2rJCAGD49mCUZvWsMA4+cccPrwb0OzyKHmEqW5L+imMux4seGXvUB9/p+hof/a
+	 iHtKmY1jouQAbYv6MZt9ploZSzYWejMcQ6Sey7fQhhmpx6krtmMxtLxcPjIftjaYceNC1
+	 /TDVearImJbAZMzr5aJoYBnjTRyga+DAkrd66624f8xqz68pf/VJfdTF1EB+0me/fbZTR
+	 vrNYGhbpACfVDeR2YUYISNqa2wZ7oC07fD6CKMjamP74fltSFutbqrY3cJDtsAlw8drvo
+	 F0axEk5bZXkwOUzqCb6p+LzFRAtjXqfmL2oLQHHo1ekC3Lzg0W8ofR+I7sRyeQp607Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWRJ5mOr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8F5606A31F;
-	Wed, 16 Dec 2026 09:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07DD606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07DD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCmqtdn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2B7E1F00936;
-	Wed, 16 Dec 2026 09:40:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797414022;
-	bh=8zmqK4efN1moTAbhp12Z5HaaIVR96yt5ghn85cf03s8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BCmqtdn6KPGAUTe0KBvgsGCqyPbA3AQfBMqWcg0DkETH1Lz7FuFGnFuQuaBiLVSCv
-	 4pYdxY25uxlBMsx864h0jI77HHX1alRR7OECXJ4wIOLEHpryN8MvI5sdyTNxoyqKSl
-	 S4Ad9WSWvhF6VOq4BoSp4EBHu2lbLrGs5jURvBPiFsK4JfZWJYP1ww9a+4ABJcQyE4
-	 lnu5gmJh6/kfh3ySy5+8XOQQMDEO+k79lu2+inCwQ75WEXgwwnUokG49s2w4mSUb3x
-	 5uJz3SkFMS5QZVZ1hV4YDQhtWZ5o1tHWqe9vZaDXiIOX1D//zjLERRStyoAT1y3OHl
-	 sgQ5sG0kgDtfg==
-Message-ID: <sashiko-outbox-272656@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] soc: airoha: Add EN7581 GPIO system controller
- provider
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216092222.125513-1-shanshanzhang711@gmail.com>
-References: <20261216092222.125513-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWRJ5mOr
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f048bc09d7so41765ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:40:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797414055; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UsXw9mpZq1b0hTvjELBex6SWBwyuZQWhjtnxYxnM2vdF/o9P/YrBsaNXPmyeFtJEpc
+         ad538LPL3QuMipzl3bgaYIqJxNOfWrl9GusvWpMkWkj0JqhdOrCPWY+dEObcbhcwO00y
+         odrlkmOe0q6OOqOIp1oNWQ1fnKXbBmJY35ovKh6fw+y7sG3C/d2SMMSAVolQ6byK9BMh
+         UNxwifgfWRaTiytABF6tXMJ6dt1yctKzFL6EAnOnqPwsnTsbFI/88Yvzat16B25l/Xzq
+         uJKdHiUzxclkse01eIINonYr+vYqlEKUBc3CoWTM+80eAykKIvZnfnIw4Mg2+GrkITYR
+         Z6yg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
+        fh=VvR7UY2ritY8qvYOKZ32Y+GnXVnfQItU6ir43oIInXY=;
+        b=L3ioKYRGvrvyxTlMrlOaAhTEZwSyqp5us9acy5IrHwmtydmR/0ZGwUqufg1WtOnJOD
+         QWIImWI9exsEgZYytfniN4Cs1EBPjVs7MZ0IvsDb91rWxcOrbKbkas5sjIhHGYuqFF6f
+         zLH/OFl1PeerD7CP+v7dRxumycvVdjCIFHO6joTeFL7AHOBMIjv41PtayBJVsZrPOnWi
+         NaEuvxP9nc/V4xPbncqRy0BeHfb23c36aF1N11JlCrJujDaM2Kv2+0mpmUGrAAhLMFiF
+         jUJ6OQRXGnKJ/9xFjE4/A/chdo3kzdi8SpHrYRWPzXL2wCBkMum38pjXBcK1QPPErgZQ
+         7MOw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797414055; x=1798018855; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
+        b=oWRJ5mOrMydC7AEtvy0mLKx5tr6enqwgiclvAV17O0bAQ3hcAnWRXvbE127Lf7XlpS
+         fIU6g3w2PhjG6PkBtdc0/L6k8j7NiH6fw7nAUx8W+sDcPV5sXxzdSH684GpbLAjUbQgN
+         oSIcycAewGz/KQPRjud5aE8igDvsj91+NwjLRmQVthNNLx2MIHcZTuRVQPb/4Holku7n
+         V7HEOtafZlds6hwWtVxVSB4+W613p1sBXl4j11/RMd3TB9IgTTdfmM5tsNJFzH52UE/4
+         3TkzAqAcWS4S5uH7xJWhfJcpfp8sXTYWAqks34eFKR8Jv16TV9f2jydSz5bvAcEsGV/J
+         +xYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414055; x=1798018855;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
+        b=0fQh/w/hJja07IozWrjsWOgzka5/tb4VoyPFOYgxiNS7hD0CfA+NR7oNrej0a8qlO2
+         qEpUJLdZ/O3AYgcT/GLg1eqQmAn+eBYl5B6apGoLfP0puFn87caSeeXdD19EvYxTWvWH
+         sPTRkN1IeqxqUV2VzirLCxWrtaBrVzergGbbtfFRmHNIZ+1mzDKsdsUfSrIVeE4w50+u
+         4rggb+nagKjOx1tBKHRlxQ9GmSDf14dlK+eiB8AsC2BTlr9RBZQRKlpuIo03uIq09axH
+         7V6zSGEz6Q//LYRlU4qa8VH0zyEHcQJkqXbUS1Tk+6MaAX89ZwAlRJb1zJHtZEodddiw
+         FaGw==
+X-Forwarded-Encrypted: i=1; AL+hErFZExpnsECpVciUtiB08t2SHeOhN6LE6ARwqOvyMiwTYVFlXjmXu9yPR52Qfp7zelmJg4U7jnyf6L8ltNk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0cdNRvxNw2ubzoa4xVQSQE1LJaNNlloHmoqBwC2JT/6xi5y/f
+	gTUHOUr6Uh9HamHIeNB2IrPgxgFatyAft6+j2jL60aW6FXZgt201Iv8PI44wco57jkj49/iDF0w
+	qAZL0GZg3X2Z1yBTz5M2w1AYqO+Sx/bfXOkdxZvNp
+X-Gm-Gg: AZFdTZfi6yiV9/6UiJGLD+yRPmTtZCF48O9Hz6kLwAoiFuEv5SHVzjrs9ILsqFcY9cH
+	ggPQS00ABiOME2tEyELFlXrNJeOct6rYSrWrDfs+3NxAk+md+TD/OFAE8DD9wU/55O27wQ0Kqnb
+	JWAjne5wYNtvr4CPo+n0hZPu2dbT/grUvolmTQpdQau3SOREp8iTgnV37udUZLMoxOLePb6sTRZ
+	M2EhN3o/h85uQIwU+Fhk8JAUbzpC/q1nAqZJSwCZRpp97ZuCPoqGzg85RnUzyYNPV5pLyOoEMRw
+	Ul+y8Xh2f4dcxVy8wMr+ol7P00Pmo1Oxjxym2YiI9BBhdCKfBbhoGTOQGEVwV1+Dy/9IFBv1rjQ
+	NiN59rsw7lWC1gs4mUhvNMpI4fSsJxDKkabHhLf/iE473k+QPi+gj8yycg3NGradTClmlMP5bDD
+	UXoXFsU3wuoL0q9P61
+X-Received: by 2002:a17:903:3c66:b0:2f1:b89c:159f with SMTP id
+ d9443c01a7336-2f5207c69a2mr2101775ad.36.1797414054483; Wed, 16 Dec 2026
+ 01:40:54 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,94 +104,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 09:40:22 +0000
+References: <20261117145522.1910636-1-stani@google.com> <20261117145522.1910636-9-stani@google.com>
+ <DMXSBWB0425F.1NVVQK5JZ4IIW@gmail.com>
+In-Reply-To: <DMXSBWB0425F.1NVVQK5JZ4IIW@gmail.com>
+From: Stan Iliev <stani@google.com>
+Date: Wed, 16 Dec 2026 04:40:42 -0500
+X-Gm-Features: Aa3M54qY6-cektZw0Qbigs2wwjTeg9GXM2YNv39IWrWePd2hUxFbJ2HOtUjM0XM
+Message-ID: <CAMGmCKfngRCoE8bYyNWtUH51NSO_Q1nr6X6DFbWVj72XaefpzA@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 08/15] idpf: psp: add support for psp rx key allocation
+To: Daniel Zahka <daniel.zahka@gmail.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	David Decotigny <decot@google.com>, Madhu Chittim <madhu.chittim@intel.com>, 
+	Emil Tantilov <emil.s.tantilov@intel.com>, Sridhar Samudrala <sridhar.samudrala@intel.com>, 
+	Brian Vazquez <brianvv@google.com>, Li Li <boolli@google.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] soc: airoha: Kconfig allows disabling AIROHA_EN7581_SYSCTL
-  with pinctrl
-- [Medium] soc: airoha: missing airoha,an7589-gpio-sysctl match and
-  Kconfig doc mismatch
---
+On Tue Nov 17, 2026 at 3:57 PM EST, Daniel Zahka wrote:
+>> + if (!(spi & PSP_SPI_KEY_ID)) {
+>> + net_warn_ratelimited("%s: invalid SPI %#x\n", __func__, spi);
+>> + err = -EIO;
+>
+> nit: seems a bit defensive not to trust the fw to provide a valid SPI.
+> No issues with keeping it around though.
 
-commit c2b08fc907fc91ea917c4fdc756f5b3ffdd0de95
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+Agreed, I'll drop it in v2.
 
-soc: airoha: Add EN7581 GPIO system controller provider
-
-This commit adds a built-in subsys_platform_driver for the Airoha EN7581
-GPIO system controller to register a raw-spinlock regmap before the
-pinctrl and PWM children probe, and makes PINCTRL_AIROHA default to y on
-ARM64 ARCH_AIROHA.
-
-[ ... ]
-
-> diff --git a/drivers/soc/airoha/Kconfig b/drivers/soc/airoha/Kconfig
-> new file mode 100644
-> index 0000000000000..587f805026faa
-> --- /dev/null
-> +++ b/drivers/soc/airoha/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config AIROHA_EN7581_SYSCTL
-> +	bool "Airoha EN7581 GPIO system controller"
-> +	depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_TEST)
-> +	select MFD_SYSCON
-> +	select REGMAP_MMIO
-> +	default ARM64 && ARCH_AIROHA
-
-[Severity: Medium]
-Can AIROHA_EN7581_SYSCTL be disabled on ARM64 ARCH_AIROHA while
-PINCTRL_AIROHA_AN7581 is enabled?
-
-Because the option has an unconditional prompt and PINCTRL_AIROHA_AN7581
-does not depend on it, a custom config can set AIROHA_EN7581_SYSCTL=3Dn.
-airoha_pinctrl_probe() then falls back through device_node_to_regmap() to
-of_syscon_register(), creating a regmap with a regular spinlock_t.
-
-When GPIO interrupts run, airoha_irq_unmask(), airoha_irq_mask(), and
-airoha_irq_ack() acquire that spinlock_t under raw desc->lock, causing
-CONFIG_PROVE_RAW_LOCK_NESTING splats and sleeping-in-atomic bugs on
-PREEMPT_RT.
-
-Restricting the prompt to "if COMPILE_TEST" (or enforcing a dependency
-from PINCTRL_AIROHA_AN7581) would prevent disabling the provider on native
-builds.
-
-[ ... ]
-
-> diff --git a/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c b/drivers/soc=
-/airoha/airoha-en7581-gpio-sysctl.c
-> new file mode 100644
-> index 0000000000000..ca062244aab82
-> --- /dev/null
-> +++ b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-
-[ ... ]
-
-> +static const struct of_device_id airoha_en7581_gpio_sysctl_of_match[] =
-=3D {
-> +	{ .compatible =3D "airoha,en7581-gpio-sysctl" },
-> +	{ }
-> +};
-
-[Severity: Medium]
-Should this match table also include "airoha,an7589-gpio-sysctl"?
-
-The in-tree airoha,an7589-gpio-sysctl.yaml binding defines that compatible
-as a syscon/simple-mfd parent for an7589_pinctrl_driver, which probes via
-airoha_pinctrl_probe() and fetches the parent regmap the same way.
-
-Without a match entry here, AN7589 falls back to of_syscon_register() with
-a regular spinlock_t and hits the same raw-lock nesting bug in the GPIO
-irq_chip callbacks on PREEMPT_RT.  Because probe already derives
-max_register from the resource size, it can handle AN7589's 0x100 window.
-
-Also, the commit message lists only AN7581/AN7563/AN7583 as defaulting to
-y on arm64, omitting PINCTRL_AIROHA_AN7589, which is also implied by
-PINCTRL_AIROHA and now defaults to y on ARM64 ARCH_AIROHA.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216092222.1255=
-13-1-shanshanzhang711@gmail.com?part=3D1
+Stan
