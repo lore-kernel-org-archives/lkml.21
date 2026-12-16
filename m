@@ -1,76 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395139;
-	b=IW7O5oAyAQbEysCeRYlUFFmDAF82bc/SkVPGwiyHVDZO+mw0jR3fjfxhB/f3phOn5cdo
-	 eiCB3zWHOa0/LjwGhKMnqG0PDTfIYjHIkZIofBB9p9QtdiJtAMu9oM6YXhj5Dku+gKTzB
-	 GTd1jL2wJCaszxnoEbVyQWtHNjJrxEJLR5k3N2ASdlo+S7CmjJxWkn9mXgQljixAmdIZG
-	 FPBx1VSlF6wEfdXNuEmiRv1iV3NmCD7YtQKTrhlGMYtk8YGEe6J4HCIfpLYIIvlMg6PBK
-	 RZfwOsdNeizX1o22T54E3bmB8fhQL7lYGFrZzUVRUaDS+2xzt5FUHd48HLX7e0XcNkA==
+	t=1797395281;
+	b=To2MQg0h6LXIGDKT6tJ1grq1Z+/O+Mf1uoDBMDzpFpZJS5VTRqUop6oPTRa6ajv2KDCZ
+	 USaWEiwgvLRd0yIeJtVmEZCJA2opF1rkYC4nUAm7jJixIGlGB+dOHnkOArPlNcAp3em36
+	 wSSy4aSyhkWQbawPbBQFT5VMpHYK5J5nGgz/zr/iVO03ArGsGoYeRkOZBmAbJV0tc+ePV
+	 Mjs8mZWw0Qoo3bjSFa3CS/HAD7HJrg7RAy8moRoybiVePbkxEblRGHfuUPON8SIrJGYn4
+	 tOf1s0y8iNO3y7M6bd8nqy9JhuClO5e2Xh3R9UiGNsU7LH79db9vv9zH01+pLq9np9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395139;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Reply-To:Date:
-	 In-Reply-To:Mime-Version:References:X-Mailer:Message-ID:Subject:From:
-	 To:Cc:Content-Type;
-	bh=JE1HTHS8laL4+gCFL0NomoY4jhyTnPx6t+jbkqG/l6Q=;
-	b=cmGhxgK7l9BW3tpdCwOJJNC7ICJ+34R/sXW+A+Ok7T0xf/NW9GfakWKO+vhdQO85HnwD
-	 nQH+sXcDnfKOG7qwf88XRqKNrS1aRUL/UFil35bnY+UQBA8CnCOllFyEm81Jw6iIp2k0h
-	 ZTIOUho2RggRQvxEQiY/mADpq1xIfPmQ1GQ5+bZ0FvFxbD2YFm7RiNFCoQPg/hJm8Er3E
-	 RjfCZYfMK/a4KymXrjwC0VYRb3KcZvyCmPu1vg8526j+zGrr9WtHLwlz6gpp/b7S9X94d
-	 nDHvLyyyhNefqykaNrRXhQ65n5frfEqqYTjeB/z8adsaNDxd3bs0QwiMLxNDg8XCIKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395281;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=5M6hDJmhjfAcKvomAfTVd12AYbedCfqPE0ZOj0bz5Z8=;
+	b=yWINeiJySxwK+vdk7MnpMc4LRhFbXjwWO+Cl7iid48DK17W7v2YK6lpTcvYZNcy395js
+	 vgYhh/RXhfAToc6ygaHm+nKkCy5hjindnzc0sOhifI8WUrvl01yEwWucfADDrpBn6l02Z
+	 tLHOdwAa8K+9J7oonYIqrZVNsftYnIwcj2dmjNBxiPgrZZqRm/kXEsgaDD/8jK8DseXt0
+	 ZtNqXRpEKJi5Bu+6OdBVmDoxbIKPmNmsZBUEuQ8nSQ7MduKcQgNmYWAyeUaUVReJvm1Ck
+	 DIpnvuTu/RRB5I+OojtqVOf6NfOetFw+yKsiB0wjbsDWeNy50UQu2fS3XBzTjRw8evA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ur1UNa3j;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi3rr0nd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C5660A261F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C5660A261F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF38606A31D;
+	Wed, 16 Dec 2026 04:28:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ur1UNa3j
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0651873abso19403575ad.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797395139; x=1797999939; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:reply-to:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JE1HTHS8laL4+gCFL0NomoY4jhyTnPx6t+jbkqG/l6Q=;
-        b=Ur1UNa3jQtp1/yX0AmWHZtsAjuVZKtrn970jlQykkABOgmPNpTwqBxRf2JggBPtJiR
-         ac1pIaBDPrEVY0LHTOupVqZkFIF05Y/JAB0GbbLcnLy2Gx2uaAqkh38UUOvo2mKVpOrw
-         vqeUhvrL8ngN9CwDvmnM07pmw8MchcEcRga7y92lR+yepaBzP7nm7JoAqV+J6UgEwP4w
-         bkNBH/AYHMndW3rdUFCR4LqVSx48QcFPP8m6JuIkFeXhFkL+a3/HprJUuybSGBd3Q0/T
-         ntf6QDxncDv3SjMgs5wts7iXHlBQiKRmVBNZr7YUjoCjf8/Tc6ZCwIBRw6AsLMpRRUvA
-         n98g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797395139; x=1797999939;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:reply-to:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JE1HTHS8laL4+gCFL0NomoY4jhyTnPx6t+jbkqG/l6Q=;
-        b=S9xAIJMNdHLe6zpeZ8v9r0IeeIi35St09V2kVIzzcLRsr0SMMxTHtdFPEkBOR6Ijuq
-         ZXAdIVhgecGxLPB9Xsg+63X+LMXqP6E87JyZjX2RgqRmJg3ZptJkM5mH2SXK5CQUFPR8
-         HACpx+EqB60EO0QyLR5FZN/B81p9R5c82uDAeF2L+lH63GUvnXTkYg0ck48/mnUesokZ
-         KPey7GsoI7gZRYhcyB46YWp4MxtNbZGz0zM9FTfx2XBCxZms1ftLQ2M2AvDREd41YOgm
-         TBS46diT/gDeBqbF3IvO19VxgCcD6MMSI7jaK4dgvbBAdKv8kpnPsXfH+vnLfz3XMtN0
-         oqyw==
-X-Forwarded-Encrypted: i=1; AL+hErFIi0cpdUPwqbJu5kobSj2HUdRDjGuDVJCxbSLHd+VvB6bLxAVesE7TqQm/HSD7YS/NWfzh0d1/K0YuikY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFO9raYKJA65k4+OsExRZGs7MbbCpF81KafUItOyMdMnvxJ9lV2
-	+NucBfKXOxAcFv7buGiUvZyQIdfpm2cmfyZCiNqYa94NQuykNvujNjyc5fF2MJcX5uE4/ZyZw2e
-	bSdCUqA==
-X-Received: from plkb8.prod.google.com ([2002:a17:903:fa8:b0:2f4:c5d4:2937])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2f86:b0:2f3:eaae:72bd
- with SMTP id d9443c01a7336-2f51f2de61fmr12012925ad.60.1797395138788; Tue, 15
- Dec 2026 20:25:38 -0800 (PST)
-Reply-To: Sean Christopherson <seanjc@google.com>
-Date: Tue, 15 Dec 2026 20:25:25 -0800
-In-Reply-To: <20261216042525.65520-1-seanjc@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi3rr0nd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7BBB1F00936;
+	Wed, 16 Dec 2026 04:27:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797395281;
+	bh=5M6hDJmhjfAcKvomAfTVd12AYbedCfqPE0ZOj0bz5Z8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Fi3rr0ndFXatbpvVGgLcbinZM7kIulet+coMDYdWqSXf6ijx9GJAuKy0SI+BHgII+
+	 Z7XuQXMdzqvbbvHxpFWSfCJp9PaniSqJOFi84uoXe6vFuqh0znGDlwEG4f/YoQ228V
+	 jSvZUF6FkdIkPQUBi7vFrCi5VB4qlaF7XFLGkSqkjC1XtWZhSe4Uv1kRnPud2cRuKk
+	 BAW88kUWfXkfolh1w1RJbaMPorN5JaJ5JBhB8IjN6EgyA10/H9pOB2s1MPwYtaDuhL
+	 73ojSmIopja1cwMS4XD3oOoAULrbOoDYL2T6aG8lH7+ac/F1UGwOXc1hP8yj+3iaND
+	 4Z6/UHjzeXrCQ==
+Content-Type: multipart/mixed; boundary="===============5806181763994620647=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,96 +48,108 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216042525.65520-1-seanjc@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216042525.65520-8-seanjc@google.com>
-Subject: [GIT PULL] KVM: x86: VMX and TDX changes for 7.5
-From: Sean Christopherson <seanjc@google.com>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Sean Christopherson <seanjc@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Message-Id: <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
+In-Reply-To: <20261216034126.786115-5-jp.kobryn@linux.dev>
+References: <20261216034126.786115-5-jp.kobryn@linux.dev>
+Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork() with busy mmap_lock
+From: bot+bpf-ci@kernel.org
+To: jp.kobryn@linux.dev,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,oleg@redhat.com,peterz@infradead.org,ljs@kernel.org,jannh@google.com
+Cc: alexei.starovoitov@gmail.com,eddyz87@gmail.com,memxor@gmail.com,mhiramat@kernel.org,jolsa@kernel.org,akpm@linux-foundation.org,liam@infradead.org,surenb@google.com,david@kernel.org,vbabka@kernel.org,hughd@google.com,kees@kernel.org,mingo@redhat.com,tglx@kernel.org,x86@kernel.org,gourry@gourry.net,martin.kelly@crowdstrike.com,andrey.grodzovsky@crowdstrike.com,linux-open-source@crowdstrike.com,linux-trace-kernel@vger.kernel.org,linux-mm@kvack.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 16 Dec 2026 04:27:57 +0000 (UTC)
 
-This has a conflict with the s/WARN_ON/WARN_ON_ONCE cleanup from the 'misc'
-branch.  This one drops a WARN in free_loaded_vmcs(); just do the same when
-resolving the conflict.
+--===============5806181763994620647==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+> selftests/bpf: Test uprobes and fork() with busy mmap_lock
 
-  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+TL;DR: Test issue: the fork_inherit subtest may deadlock, freezing fork()
+system-wide, on kernels without the dup_mmap_sem fix, and rarely on fixed
+ones, instead of failing cleanly.
 
-are available in the Git repository at:
+> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+> new file mode 100644
+> index 000000000000..b82f80d17e99
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
 
-  https://github.com/kvm-x86/linux.git tags/kvm-x86-vmx-7.5
+[ ... ]
 
-for you to fetch changes up to 7bdbbe4fdda069a79be8af6f10e52157fbb3a128:
+> +static void test_fork_inherit(struct uprobe_busy_mm *skel)
+> +{
 
-  KVM: TDX: Validate userspace CPUID input for KVM_TDX_INIT_VM (2026-11-17 16:32:24 -0800)
+[ ... ]
 
-----------------------------------------------------------------
-KVM VMX changes for 7.5
+> +	detacher = fork();
+> +	if (detacher == 0) {
+> +		struct uffd_msg msg;
+> +
+> +		struct pollfd pfd = {
+> +			.fd = uffd,
+> +			.events = POLLIN
+> +		};
+> +
+> +		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
+> +		poll(&pfd, 1, TIMEOUT_NS / 1000000);
+> +		bpf_link__destroy(link);
+> +		/* Resume fork(). */
+> +		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
+> +	}
 
- - Fix a handful of misc TDX bugs.
+[ ... ]
 
- - Validate the CPUID info from userspace for TDX VMs, so that KVM doesn't
-   inadvertantly let userspace enable KVM-unsupported features in the
-   TDX-Module.
+> +	child = fork();
+> +	if (child == 0) {
+> +		uprobe_busy_mm_func();
+> +		_exit(0);
+> +	}
 
- - Fix bugs in KVM's emulation of LMSW for L2.
+On a kernel that does not have 2df4875c5ca8 ("uprobes: Replace
+dup_mmap_sem with per-file synchronization"), for example an older kernel
+or one with that commit reverted, can this subtest deadlock instead of
+failing?
 
- - Fix misc bugs all over the place.
+The parent's fork() runs dup_mm(), which takes percpu_down_read(&dup_mmap_sem)
+via uprobe_start_dup_mmap().  Before the old dup_mm() reaches
+uprobe_end_dup_mmap(), dup_mmap() ends in dup_userfaultfd_complete(), which
+sleeps in userfaultfd_event_wait_completion() until the UFFD_EVENT_FORK
+message is read.
 
-----------------------------------------------------------------
-Amirmohammad Eftekhar (1):
-      KVM: nVMX: Nullify cached vmcs12 pointers if entering VMX operation fails
+Only the detacher reads it, and it first calls bpf_link__destroy(link):
 
-Binbin Wu (5):
-      KVM: TDX: Charge misc cgroup before allocating HKID
-      KVM: TDX: Track configurable CPUID bits allowed by KVM
-      KVM: TDX: Add CORE_CAPABILITIES to the allowlist
-      KVM: TDX: Report only KVM-allowed CPUID bits in KVM_TDX_CAPABILITIES
-      KVM: TDX: Validate userspace CPUID input for KVM_TDX_INIT_VM
+bpf_link__destroy()
+  bpf_uprobe_multi_link_release()
+    uprobe_unregister_nosync()
+      register_for_each_vma()
+        percpu_down_write(&dup_mmap_sem)
 
-Changyuan Lyu (1):
-      KVM: TDX: Set SIGNIFCANT_INDEX flag as appropriate when filling CPUID entries
+That waits uninterruptibly for the parent's read hold, so the
+read(uffd, &msg, sizeof(msg)) that would resume fork() is never reached.
 
-Mahmoud Abumandour (3):
-      KVM: nVMX: Honor L1-owned CR0 bits when emulating intercepted LMSW for L2
-      KVM: nVMX: Synthesize #GP if L2 writes a "bad" CR0 value via LMSW
-      KVM: selftests: Verify KVM handling of L1-owned CR0 bits on writes from L2
+The pending writer also blocks every later fork() on the machine in
+percpu_down_read().  The test_progs watchdog sends SIGSEGV to the main
+thread on WD_KILL, but main() installs crash_handler for SIGSEGV, and the
+TASK_KILLABLE wait in userfaultfd_event_wait_completion() is not woken.
+The run hangs until something sends SIGKILL to test_progs.
 
-Mushahid Hussain (1):
-      KVM: nVMX: Clear stale vmcs02 sync flag in free_nested()
+The same structure can also hang on a fixed kernel in an unlikely case.
+If the detacher's poll() times out before the fork event is queued, its
+read() returns EAGAIN and it exits.  The parent's uffd keeps the context
+alive, so the later fork() waits forever.
 
-Peng Hao (1):
-      KVM: VMX: Remove redundant CPU_BASED_TPR_SHADOW check in nested_vmx_check_tpr_shadow_controls()
+The fork_not_blocked and attach_not_blocked subtests fail cleanly when the
+behaviour is wrong.  Should fork_inherit also resume fork() regardless of
+what the detach does?  For example, the detacher could run
+bpf_link__destroy() in a thread and read the uffd message after a bounded
+wait, so that an unfixed kernel gives a failed assertion rather than a
+system-wide fork() freeze.
 
-Sean Christopherson (12):
-      KVM: TDX: Ratelimit the "EPT Violation on pending acceptance page" warning
-      KVM: x86: Add a helper to prepare vcpu->run for a SHUTDOWN exit to userspace
-      KVM: TDX: Synthesize SHUTDOWN instead of returning -EIO on unhandled EPT violation
-      KVM: nVMX: Preserve L1-owned bits in CR{0,4} read shadows
-      KVM: nVMX: Take full ownership of the post-VMXON CR{0,4} must-be-1 bits
-      KVM: VMX: Re-pend KVM_REQ_APIC_PAGE_RELOAD if getting backing pfn fails
-      KVM: nVMX: Do eVMCS consistency check on secondary controls iff they're enable
-      KVM: nVMX: Do eVMCS consistency check on VMFUNC controls iff they're enable
-      KVM: TDX: Reject KVM_TDX_INIT_VM if indexed CPUID functions don't match
-      KVM: VMX: Clear vmx->fail before exiting to userspace on failed VM-Enter
-      KVM: VMX: Dedup VM-Enter error handling for VM-Fail and VM-Exit
-      KVM: nVMX: Save shadow VMCS when getting nested state iff L2 is active
 
- Documentation/virt/kvm/api.rst                     |   9 +-
- arch/x86/kvm/regs.c                                |   6 -
- arch/x86/kvm/regs.h                                |   1 -
- arch/x86/kvm/svm/svm.c                             |   3 +-
- arch/x86/kvm/vmx/hyperv.c                          |  12 +-
- arch/x86/kvm/vmx/nested.c                          |  36 +--
- arch/x86/kvm/vmx/tdx.c                             | 319 ++++++++++++++++++---
- arch/x86/kvm/vmx/vmx.c                             |  75 +++--
- arch/x86/kvm/x86.c                                 |   3 +-
- include/linux/kvm_host.h                           |   8 +
- .../testing/selftests/kvm/include/x86/processor.h  |   5 +
- .../testing/selftests/kvm/x86/feature_msrs_test.c  |   2 +-
- .../selftests/kvm/x86/nested_exceptions_test.c     |  73 +++++
- 13 files changed, 421 insertions(+), 131 deletions(-)
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49714871859
+--===============5806181763994620647==--
