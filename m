@@ -1,99 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428268;
-	b=Mfy3iXFSYY+I+GdQAw4m0qhoCByz+D9o+4QCVSA1jGFCjWLcPPitg3c62YKbTFKdGvbr
-	 Kb9cw81VLaTi4WE2Alj1scRbBZgPRWZfW/UuAil0EiDOO4xbkqqT0hoAIFvH6Jz/E9tyl
-	 Lm98YczdHPL1fpzGzB4UL8Ue5OTJnPkqhx6aWyp6zcMBrBAkeJg6lRV5d5hfRQLZYz6Xt
-	 Bszs2r6tBoTtlYJ4YRqCGEBHFoyy/osJcNZbOVEHuuj6iR9eJvrLKdyGUNzb+/FvlAXav
-	 EsoDo37E0mIW6a026dd+cs9tOyyvUomssl9hCIHD3YtCLQyORls+lglGhPyccwVlr+g==
+	t=1797428306;
+	b=yBVbAcoa3ReHMGm+cNAmujTQwYb/9WHAZnrqQKSjr2rYym0LzdtDEItnUfRsA/brzRJK
+	 V4Mqng/JaqB6fA8H9MsVyZ1Y9wB/3/xUr4X+iKv3IrtQ7obedYveG+zNOJiyi0d274hKV
+	 yKM0vCut+YYiQGm9ktf6VMod+J+mdSWQqYuipnm8q4fXHYFxh08UzxxOpeK2acO/2SLzH
+	 CgpJI8YkO4SKhmwOfYIPBuao46ApSl6YpDvEF7ZexcBCLrsT+kzDrcH8eg5vPKS3zYASw
+	 AR0IFRZBGp5UX/8GCosZ9BOyZIPxvzero/edtsOATPrGdFC9/xNZYhtUduL5hdG9nBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428268;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=iHzbWMot93NOndO6ZHss4fDzwqYotGRdEimtMGS7E50=;
-	b=GaivJiBfX93p74eOQP8vMRKWK342Mtw0p0QAZcpkGtS2vLKBZ+mbx1LyxCnlHOuDZhQg
-	 0GwVpLLrAsEIHJLMJMOV0BLzBpg3XOzeWRJsJJW+C1DC3grtvKn1O6sDRkEni+0mapAee
-	 mFodSRSKjYrwjxjEno3WWx0d8of4C61SuEIQi99AaPjZY5IcdCaf/o0SLEt1GbGgScA11
-	 k+0fXd4tF5BqD1OI0a6br7H3ECfrEiD8XIBo7VCXDO5qlXfRm0XEGgiW+hiNGyqDpB3BQ
-	 YTWgmxYQyZQgVtspUjgITog0fCJNOk6ELBMiWJ25Kei7qaUUctrf15OwnjOhgWiz9+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428306;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=G3Oj95qL0KD/VPRINvx86gQjhTisne+jopuobn9B/N4=;
+	b=Q9Rp6yjb404xxllOjp9wFzBSg/+Y2/A4uzvaO3EZ2kNk8qNLx3uX/pthcNn2WRCL7Kbr
+	 Yhk9JH7y0QsMu2g7sJoslzGT+lDVkgurggQkiPfFzCutv5JXq09POWMajngctb7UvI9Tc
+	 RMKZAgdHUPBsgT0wvp19VkHJoPPisA5sE01m4vKaG35lIzhGAIo1lQX/WgO2x/deotPmy
+	 1KdvU89GY6WlG+uLuIPTo9T+fdHWFT/POBOg0POPXu13glx6HiiQr9khyN6KpA6LFrnme
+	 afxDouLCOhBYL2PYqZadAj9QRIS1smtSb5/gA88U1xAt7iHi6af6tQxnHT8tp7xzYww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="TrCgODZ/";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NMdiLPvU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Pv4PqsLH;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACDA606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:37:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DACDA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1509B606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1509B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TrCgODZ/
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so16636375e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:37:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NMdiLPvU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Pv4PqsLH
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbLxP258930
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:38:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	G3Oj95qL0KD/VPRINvx86gQjhTisne+jopuobn9B/N4=; b=NMdiLPvUZvGbRdMj
+	MRPqJ3RhCnCh8IdV8DW4Jz6mF4N8e7m0/2YBRcyv/iBt10Dm0YFaCh/7/6AfO83k
+	4Hbqt144ATVyhAcu40pf8QCvYh5y66kpOpaLRE6xK0suXU/xZxcGmHP+mZkmfJ87
+	HPZbXdnmAG6N1IKA6hFEVrGtrZZO5chQLQWadX+zVjcsOdEvf3WST4d+/l89wl5P
+	kcmUjVs+px2+TM/Osl6QyD8jbs5ed6SLD9UZ8kxLhzvBwww9jCGjqOvUQVyCeVNh
+	UGYrRGBHYMNYNBEO9tHBqTWlvOYsFjwULf5ttmQ3ko1USSIQIDuGEQtxlUW0yDnZ
+	smJT3Q==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0gykg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:38:24 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94e38b1d393so3754485a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:38:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797428266; x=1798033066; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iHzbWMot93NOndO6ZHss4fDzwqYotGRdEimtMGS7E50=;
-        b=TrCgODZ/VvAYjwFrySgkgI1SUwUIh2Xa3H7qN5FJ5EQrLANPWkObeYt0h8nW9Tmgqb
-         sIvKH6H5X3dspJHkRgLKSMCh+/e1fExuxD0FkY5Ohrn/kjwn368Ny3cvHX+fBRy/U7gI
-         GkLWCADXnGmA+e0KUj2uGdDhsPu2ZG/exyu71HPSZ9DuSnMCkJNgQuEPE3pRJdc404ec
-         zsaQy1kJJXeM/r3yrZYGDAUqosLy+rJm3lgn/mFhsXu+3gsTHZLtw6HFScg7RKdIYSiI
-         mLD7cY1V+f5keKHrHiWWOUf2OqHW1ghmGZ/TU5H//v6vnjMmop1n/HnaDVBaT+HpyDKT
-         jeMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797428266; x=1798033066;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797428304; x=1798033104; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iHzbWMot93NOndO6ZHss4fDzwqYotGRdEimtMGS7E50=;
-        b=jNezmvJZVP3I/nQblgl5UIQBfEapOfmTSyPZxhphS4wemTtiB/OspuzQPXJk+ZZxAv
-         LnibPXC2rnF7WHZ7nMzNf1ltR5xQ5WjqWmlJuJymGKJstWrD76MDgivPV+FncuK1AXoz
-         GnOGelnHfsO5mn1cTvqztVoFzgI9iHO4mqCTGVua1zLcED9w+1iyqRYq7TbaU+7EyAmJ
-         biz1hARItmEaXvCQUSoqLxxt/MnWK+slLgQiTekDF011KwNJachkCZbveKTGGwBF0y6l
-         UCMMp9FpJJEUu4tHAevBpo3WW2An9h2rO+UP+O9lmBQmRSUL+hIZczd3sr9yntmfECE3
-         79/w==
-X-Gm-Message-State: AB4q+uFQSEebz1xVVEfBCEpVw+if8HVw074tF6z2nkm1PqtAhF+qV91o
-	FGrD2IBs5OL0GjCN0YEb7eV9nwDKUCiB6Ng6yOuwDUDiQTYf5JwxkcFb846pOhZOEFc=
-X-Gm-Gg: AZFdTZdw4Cu8LvdZxSnlPyjQfHBlDI2aXnI7RXO1frwa0AOizuf4IzTmtZcoblw4SJx
-	09eZZOvv6qL/IfmWKvryHLOxF+PRjBa5AJDdV1lDZ2F6wSiAwhAxy3eXFP2cdZvr8JC1BMLOvIZ
-	ZBqG8hei38TvdY6EivZ/FKFd7NsdJeXkty96bBSIhFipSRU6OaoHANIPjhLaHlzEdBwWWPxxP1/
-	OpyfnZkNdcxa9Ke7WXtD74ySi7YIF3Dv13RHdDfQ1lhbp3tEylmxCMcM3YRi47KwPlbHwxZaX33
-	cn12DtPxbC9p+7CPx8hOhTBw5SMhIy0GhwB5AOmp4VjKEK9/QHu9hg4YhA5nYx1k458v0XrXA4k
-	O2JvsTEGV1FgA5y03DFRewyozTCJygBL37DQOcQZpbYJQyWZ5FYzSn9PgyfR/Iq6vUDYpZXeKd4
-	7V9gRVmLLyWzj/1t0TAFItM99H3sehVi4MfoxNKwyVStf1ezpw26CI9JR6doe5nfbOA/Lpe1Rjf
-	QhEboWoEbFagyzw5HxE4KKzN978ZX375SJfwlClTJx1OIKNK3pZwWAkohzBAbExp5Qsu2qjGlYU
-	eAQs7ylbNGLYz98RXgh8BD5D3fcBfSD8xpqzBcwUg/lRE+u2cIJa
-X-Received: by 2002:a05:600c:3b18:b0:4bd:980f:53c0 with SMTP id 5b1f17b1804b1-4bd980f55cemr9933775e9.26.1797428266202;
-        Wed, 16 Dec 2026 05:37:46 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccc00b5sm6122156f8f.59.2026.12.16.05.37.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:37:45 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:37:43 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
-	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 00/18] printk: console: Per-console loglevels
-Message-ID: <ayKUJxABGgdCBE_8@pathway.suse.cz>
-References: <cover.1796617059.git.chris@chrisdown.name>
+        bh=G3Oj95qL0KD/VPRINvx86gQjhTisne+jopuobn9B/N4=;
+        b=Pv4PqsLHcYifYrDoXaN4HjVZfGmBuZh7QGm9s4Uk7I/69/YfnNkH+Uvj/UZkTagPxR
+         MlvWGnKSl6nuQHK+JNwXza7wf+tO8iwt13adXBEaP3TIOTmd7bL6meLzfqRY0r8tYOnp
+         pIgIV/IZZGOAhrLCqHYfAt3xmIRJ1jBrolws2aQkuiAeFD3ObNffZ4+YQK+trZibivtV
+         vc2xTlzw9KZVnHP4qqD9T8L4S7osrXXdb9WG9WD4KeIA5zFOQuo53SSAgV9KDjeam2Xm
+         pPd72J3uKHvOy8N0uWeUZ66ETifhPu61vCI1Fv088iABGquuu+NrCgUIdcV8bsCBY5P6
+         pgPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797428304; x=1798033104;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G3Oj95qL0KD/VPRINvx86gQjhTisne+jopuobn9B/N4=;
+        b=ZljDVbeD5MqMn3yx32abI9Ea+2S3AfHw07AUZKsGW1Q0JVQ05zYzR7/EQopOhyuxTC
+         s77zDXpQVdy7tDnwAuVbil/ZjROP84CcdK3m5w9yAkAjwIF4XGX6KKHAE2xryAybH/k2
+         Op+P4IvdN7arbG/CJUI5NKGiqpqWHpoyOGpYu5oSvmyGErFI2jbQLTY9xlUK6KtNT6Md
+         hxbu1u8B7BPlc8QD7yA72UX1Na7QHQwkc+dOC81VfGY+7ZhxT01rJIqOX8M3gzMRPg7t
+         lOhJ+AkVw19JT6WgIaIOgrvbdwqPKJfZvgz7HcCd49B1JsPeCXW9WG4jD6Mq65CzrX44
+         /4iw==
+X-Forwarded-Encrypted: i=1; AL+hErG8TZHMHwXA1DEozFWQE2slxAxu/LOFKwzrrPJDSgW86Q6r6gzBKmlmFCQpEIGFI9dj5QBJgSlDTeUsNts=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyCe6/EyKMqWVrUzvSNeB3CzWg/OnhRJiNNG0xAv4MBpSK33t4
+	X5TvVgEYNU8G0CHv+Qwu5Q1TbJLTOEVJaWPc+6Jvle+VoPB+Ed9nBQdtCm4RsPmGx9GPHccqyFP
+	EqLVsDOymdz+FQGhowJHHnyfWFDHoPsgvvkvSBvMLll3ltxWJQG+di+fIm3LV/yaMPk4=
+X-Gm-Gg: AZFdTZeEnGC5xFUulO2KtPq76wSVeKR/tNuU7XJVyQbB5YE/hL7ewqBbRrg3oBXxmpU
+	LYLV4r4wSRUV6dEjswLxo07A9wL50XLC7iAcQsCLwvNxdau/torgAZ0fBBBgspJTHTwJXIuCjti
+	vttCrELZbc5ZJtzxK0C+brBraH76dpvNCslWI1EsZqGFogrfe3dXD5et8icRpUfLzeWpdYueTYt
+	t7Yf3Lj3lq/3zjgiYundP/nTBlPgavWrzQJMemL90rTMa3tl4gEZUaWiiDTE8MmmD+/1L8SWuhL
+	JN+KGLPcC/hOPyKfBjq+yudl23d/oDS2SN3t87y8U3HJTdfjij9pntgTvsx/nINoIDCQcJuUMK6
+	owxPNtYGa8v+eEX0NYNYSpRaLL6vwAakNkmZEcLTEN2pUIvRWlqimKBz13qe0z5qfRHsijTBxW7
+	cLtVHZ4w==
+X-Received: by 2002:a05:620a:2403:20b0:94b:7909:b201 with SMTP id af79cd13be357-94d49c05617mr413502185a.4.1797428304108;
+        Wed, 16 Dec 2026 05:38:24 -0800 (PST)
+X-Received: by 2002:a05:620a:2403:20b0:94b:7909:b201 with SMTP id af79cd13be357-94d49c05617mr413497885a.4.1797428303622;
+        Wed, 16 Dec 2026 05:38:23 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8fe53b4e6sm1083537a12.22.2026.12.16.05.38.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 05:38:22 -0800 (PST)
+Message-ID: <58ab300a-e5fd-425f-97b5-9ca26cfe56b5@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 14:38:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,85 +116,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796617059.git.chris@chrisdown.name>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 05/11] drm/msm/dp: avoid synchronous runtime PM put
+ from HPD IRQ thread
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov
+ <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+        Xiangxu Yin <xiangxu.yin@oss.qualcomm.com>,
+        Dale Whinham <daleyo@gmail.com>, Stephen Boyd <swboyd@chromium.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
+ <20261202234640.9379-6-gianfranco.mariotti94@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261202234640.9379-6-gianfranco.mariotti94@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: f9vbnToRBwLpMM1AtuCe2xvzPI1Alwri
+X-Proofpoint-GUID: f9vbnToRBwLpMM1AtuCe2xvzPI1Alwri
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b229450 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=gxl3bz0cAAAA:8 a=pGLkceISAAAA:8 a=fS2nM5CqOGkhJeq0KvQA:9 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22 a=kiRiLd-pWN9FGgpmzFdl:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NCBTYWx0ZWRfX9Wr7OdspapuX
+ FKFSzm1aCSq4YMUn51jRY4CzoroRgMEhh9SJWIkHU6BxH6gnwtrw13jpYddtUMP6RVFhe8fR8w0
+ qlYZL46d/beY7wP6tFpItcF4JmQKi4g=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NCBTYWx0ZWRfX3Wg2LLc5u+ov
+ DE7qHFPPWnuBtuQD0MqrgVxUMLtNmMOnJX97ziOVcUJ8ZP6bYjcqlUt1pA4yZBjQTpHDnjKIPVN
+ 0VHBC1RYdPz9B8fUvCbMQNiAJaPabd9DF1SAeh4rhWiSfrTaXVACRTaI0R4nLqzZ2fyVYAQoYlA
+ E9WLdV3bPGKMpdk+HA2WUEFj3/4G5g3NDHbKIb2Olz1BvmNhB1oO0zxabq7CHPP+N140bl7w1ie
+ WLl624bkAV7/r/np1DDLkerPwGJ0SkzUMnktcKEWSIFo1NRwJMP47ze2be8tUi9eDV3poWldZ/2
+ W9IwMVmdHk7KMjtGKmKCRiQoJE2jBa2NNtQzZpG2Ge3TqJJ0XyOQIhpRjVOXzIjpF75PcYjuAdo
+ ZPklPIpwTy9TSNIuCt8SWHZRby9KD4bX/eJiJUJn07aCxmto1XWo+eT6SRzNc589ld4WBapofry
+ d2dOyfFg+i/gzYJI/xw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160054
 
-On Sun 2026-12-06 20:24:56, Chris Down wrote:
-> Consoles can have vastly different latencies and throughputs. For
-> example, writing a message to the serial console can take on the order
-> of tens of milliseconds to get the UART to successfully write a message.
-> While this might be fine for a single, one-off message, this can cause
-> significant application-level stalls in situations where the kernel
-> writes large amounts of information to the console.
+On 12/3/26 12:46 AM, Gianfranco Mariotti wrote:
+> msm_dp_pm_runtime_suspend() calls disable_irq(dp->irq). When
+> msm_dp_hpd_unplug_handle() or msm_dp_bridge_hpd_notify() executes from
+> msm_dp_display_irq_thread() (i.e. inside dp->irq's own threaded IRQ
+> handler) and drops the last runtime PM reference via
+> pm_runtime_put_sync(), runtime suspend runs synchronously on the IRQ
+> thread and deadlocks in disable_irq(dp->irq) waiting for the currently
+> executing IRQ thread to finish.
 > 
-> This means that while you might want to send at least INFO level
-> messages to (for example) netconsole, which is relatively fast, you may
-> only want to send at least WARN level messages to the serial console.
-> This permits debugging using the serial console in cases that netconsole
-> doesn't receive messages during particularly bad system issues, while
-> still keeping the noise low enough to avoid inducing latency in
-> userspace applications.
+> Use asynchronous pm_runtime_put() in msm_dp_hpd_unplug_handle() and
+> msm_dp_bridge_hpd_notify().
 > 
-> This series makes that possible by giving each console its own
-> loglevel, which can be set at boot with console=ttyS0,loglevel:3 or at
-> runtime in /sys/class/console/ttyS0/loglevel. Consoles without one keep
-> using the global loglevel, which now has its own sysctl in
-> kernel.console_loglevel, and kernel.printk is deprecated in favour of
-> it.
-
-> This is based on printk/for-next, without the preferred console cleanup
-> [0]. Patches 3, 5 and 14 conflict with it in __add_preferred_console()
-> and try_enable_preferred_console(), and I'll rebase them once the cleanup
-> is queued.
+> Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
+> Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
+> Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz> # x1p42100-lenovo-ideacentre-mini
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+> ---
+>  drivers/gpu/drm/msm/dp/dp_display.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> There are currently two other pending changes touching the same code.
-> Xuanqiang's fix for kernel.printk writes made while console logging is
-> off [1] changes the same do_syslog() cases as patches 8, 11 and 15 with
-> a lock of its own, and I'll rebase onto it if it goes in first.
+> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+> index d522b7d254b4..1b179596d796 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_display.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
+> @@ -495,7 +495,7 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+>  			dp->link->sink_count);
+>  
+>  	if (dp->plugged) {
+> -		pm_runtime_put_sync(&pdev->dev);
+> +		pm_runtime_put(&pdev->dev);
+>  		dp->plugged = false;
+>  	}
+>  
+> @@ -1633,5 +1633,5 @@ void msm_dp_bridge_hpd_notify(struct drm_bridge *bridge,
+>  		msm_dp_hpd_unplug_handle(dp);
+>  	}
 
-It might make sense to implement this change first. I proposed
-introducing "force_minimum_loglevel" variable instead of messing
-with the global loglevel. I believe that it might help to solve
-some Sashiko complains about the related code in this patch
-series.
+My LLM has the following comments:
 
-> John's sync mode series [2] has its own find_and_remove_console_option(),
-> which also takes options without a value, so patch 14 can switch to it.
+The unplug_handle() hunk does nothing. From hpd_notify() the caller
+holds its own PM ref, so that put is never the last one. The only
+other caller is eDP post_disable, which is process context. Drop it.
 
-Yup.
+The hpd_notify() hunk fixes only half of the problem. The hpd_disable
+callback runs before drm_bridge_hpd_disable() takes hpd_mutex, so it
+races with the IRQ thread:
 
-> Petr, John, there's one thing I'd like your view on. An oops or panic
-> only raises the global loglevel through console_verbose(), so a console
-> with a quiet loglevel of its own, such as 4, still filters most of an
-> oops, which is printed at the default message loglevel. This series only
-> documents that. Would you rather these paths also override per-console
-> loglevels, as sysrq output does? I'd prefer to do that as a follow-up.
+ a) The thread is already in hpd_notify() and holds a ref.
+    hpd_disable()'s put_sync isn't the last, the thread's final
+    put_sync is, so suspend runs in the thread and disable_irq() waits
+    on itself. Your patch fixes this one.
 
-Great catch! I think that we want to do it everywhere
-console_verbose() is used. So we could do:
+ b) hpd_disable() drops the last ref first. Suspend runs and
+    disable_irq() waits for the thread. The thread is blocked in
+    pm_runtime_resume_and_get() at the top of hpd_notify(), waiting for
+    that suspend to finish. ABBA. Your patch doesn't touch this one.
 
---- a/kernel/printk/printk.c
-+++ b/kernel/printk/printk.c
-@@ -3148,7 +3152,7 @@ static bool printk_console_no_auto_verbose;
- void console_verbose(void)
- {
- 	if (console_loglevel && !printk_console_no_auto_verbose)
--		console_loglevel = CONSOLE_LOGLEVEL_MOTORMOUTH;
-+		printk_force_console_enter();
- }
- EXPORT_SYMBOL_GPL(console_verbose);
+Making the put async papers over (a) and leaves (b). The thing to fix
+is the ordering in msm_dp_bridge_hpd_disable(): mask the interrupt,
+synchronize_irq() so the thread has finished, and only then drop the
+ref. Something like:
 
+	msm_dp_aux_hpd_intr_disable(dp->aux);
+	synchronize_irq(dp->irq);
+	msm_dp_aux_hpd_disable(dp->aux);
+	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
 
-Otherwise, I have finished the review. I feel a relief that Sashiko did
-not find any significant problem with using the sysfs-related API.
+With that, the thread can't be running when suspend starts, and the
+async put in hpd_notify() is no longer needed. Check what locks callers
+of drm_bridge_hpd_disable() hold. The thread takes connector locks via
+the hpd callback, so synchronize_irq() mustn't be called under any of
+them.
 
-Let's see what Sashiko says about the next version. I guess that
-it might be hard to make it fully happy because we read several
-variables without locking. But I think that we could ignore
-less critical races. The handling was always racy. And the loglevels
-are manipulated only rarely in practice. So some races are rather
-theoretical.
-
-Best Regards,
-Petr
+Konrad
