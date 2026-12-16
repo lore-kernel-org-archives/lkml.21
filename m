@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416698;
-	b=TNWmF77llFzhqfanImiUwlhQ4wVPbgbhyZOiM6nnCK70SbPdZAFL5wVKUaAGmhj4rahx
-	 IkblzDU1/2kCUbxVMTjGAmJe94KBhQKdzL5KM3vbB3HdIxbA2y8ub5Jb8kppo7wW7TXQl
-	 j7xavU1jzJxzThAIf/64ZY0e3bAAYjaFMZDUnqF+j4u/kOGiDJE+PcU/BnCCD79pEZRiX
-	 9f6/Oz/bRFYc3yhOoaxSMYmNkwncoubzNEhzbGdmFjk2SScOgdChaxEjT4fBZqD1rNNZI
-	 +9G29q20A0ejgCTQ2UYP26xC4iwzdedklRGzplP1AZGZ/ZGST+aBNu9KN7g9ZbQ66Dw==
+	t=1797416700;
+	b=28SWTJwteY9xVfD2wB2skDVHqICeRYhO9ektK8bMkRLmzh3yMIPpr/+gbkzR4Aq04E01
+	 WrzRJ6usNH7ctd8eTUCu656Ts0gISb76VNVc042kIedgxf2z7zxiTM2XzZUIYi0oxSzHP
+	 11KiCkC8meJmDUYcX7uBa9SwrdT4zyLdGBTCXUahSTR9d+3JImJAdx4A70d7AZ1bO5fSC
+	 3tj9Ops04qr2eotnDQ9qwnYp+/IngkQjVSUhOOijIQ2dH9d8OFAH/8bfrWsQ8oRjT5nxu
+	 oKoZ0AclvcGXBXhIg7qmmzEIHum59s+eIMOlFJy+DoJbPYpFmJoeXs3D1s8Qx3BscWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416700;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=83vIv4JUWDUKf7GkUy7krjVFuNTQQctoEyn0Gymj0dI=;
-	b=EJQLp6kqdo+aFbeHTugaGwxWKyMmSzWizDhtsf6yWJ41VQOjxsg+HgDsboEPYqAWvK94
-	 vrI9uTZLyYrAHP3YsfErrTVOW315D7xGgx07r8xrz4Fdyyi4jIMqoiyZ7LuTl4EXbd4fq
-	 UeGRugdDtOnz3vYSbso+ECz+PZ2yBPGsVo7tNec7yRLH+xy8wyr7riyudwV9a/NRL6h7M
-	 bxr8WiH/8y7r1rDVmzUVHncELTWZZhI4eTdBKSuLRYu7QCa4f2h102kJlBrvzqrimSJci
-	 4n9xydz5vO2YHB07oRkBJrtR82eAyk6dTlIgUtTiEOU1uv8ddUYeMPCd5+Y6PT9P3Uw==
+	bh=1FLIFGkhwMDdcxsnB40lq2ySoFfPOhHzGqQOKeaRL0Y=;
+	b=r5THd21ekwDPC6cmuWCIA8bE0ggbUb6UtPdr15bpvgzaftA7ym2IVwf7sap/YVFfd/2o
+	 Akt9+VLX4BGU0hCeNy7LGdtxNOLW3sFMK/uoVmD6O80jhWxu0Rx5dNPAOzY8aMl/7HeXK
+	 kEruHbAuHTziOXl98cpvy31A6CNIu6Qn9Q2+rJ+CBvW3sXDUbHo9rs0mQIR0/W+HTtWNh
+	 811wOfEDK5FTRkc+5Cs7jLLlg2t3RwPIQhLu2elhkZ9oJHO7jM2eUfw7xMH/FrGcEUrwB
+	 o8UW0xYzGfuQoz/QkPJkTWRSRD/4EHLB/Gt21sZVzDjwHkz18aIRQYDyVxcs9Yll+Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7IkaCaC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3MeyzuN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7BE606A6B0;
-	Wed, 16 Dec 2026 10:24:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D70B606A6B6;
+	Wed, 16 Dec 2026 10:25:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7IkaCaC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571D71F01568;
-	Wed, 16 Dec 2026 10:24:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3MeyzuN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CE451F01567;
+	Wed, 16 Dec 2026 10:24:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416698;
-	bh=83vIv4JUWDUKf7GkUy7krjVFuNTQQctoEyn0Gymj0dI=;
+	s=k20260515; t=1797416700;
+	bh=1FLIFGkhwMDdcxsnB40lq2ySoFfPOhHzGqQOKeaRL0Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=A7IkaCaCkO/cWqz6qVCnYo6axiHcqtw9K+NioI8uLTjTZwEeJrGRIPmEsfVis+gzT
-	 /iVzoAumS0wT9IMnaQNyAnIbEmCuRNoBV16Lktt5jPHVZM7SSK3HALrQ63aJJRhDnk
-	 JyEt6hXDmjN4wZcwYlhYuwm+sb3NX9tEY3XKg8QijYiHQmmoZZEHWGVVATFEBmSHnS
-	 pUGD2+BxZyc4YjqMwclbBvYtoycgrFFBKWZhCvQxA45nYKLvhIUKVH/AbbMK+pKtDX
-	 c2YnUAIR75hUVQZw0sVF55ORZnoNgHwnGlS/4gfS0BRdYaf+D8gfs6/WMqQZD4VdTJ
-	 erAki0K48OuHg==
-Subject: Re: [PATCH net-next v3 09/10] net: pse-pd: tps23881: Add reset assert
- action on unregister
+	b=c3MeyzuNfuteSebMkqPmd3hk0MWl25xXMNLsExDqXXYYZn9zXbvD2d2DYKeF2TebU
+	 +z0gzihOrLzTZW69NO/SAoMApEtvsXW3PCk/PUUB2FUNr51kPVoTicQ9dqYasNXQUC
+	 FJtNzTwJejSDYeQRWzI15LkH/e//6qKrkO3E1MrX4rWZj0ynNukVByo/oFpYh0pfJn
+	 PIjmI+PrsYjnNF4XxAbJPJcp6n9CIAb6aoibFKDX4c0TkTiwg6gufn9AEtGGo/fnUD
+	 uuUd7N7p1ecNosidJ7+gPlAiAJ0MpIgwQc0fnNG7knN8w0YLBkvw9RlfX+qQU4uMM+
+	 IcP2uZ2+vd3IQ==
+Subject: Re: [PATCH net-next v3 10/10] net: pse-pd: tps23881: Add support for
+ Vdd and Vpwr power supply
 From: netdev-bot+sashiko@kernel.org
 To: kory.maincent@bootlin.com
 Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -50,10 +50,10 @@ Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
  maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Date: Wed, 16 Dec 2026 10:24:56 +0000
-Message-ID: <179741669685.3136.10508386293296976840@kernel.org>
-In-Reply-To: <20261215-feat_tps23861-v3-9-a6c9edeaf9e8@bootlin.com>
-References: <20261215-feat_tps23861-v3-9-a6c9edeaf9e8@bootlin.com>
+Date: Wed, 16 Dec 2026 10:24:58 +0000
+Message-ID: <179741669856.3136.3634894959186753412@kernel.org>
+In-Reply-To: <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
+References: <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,78 +78,86 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch exists to make sure the TPS23881 PIs are turned off
-  before the controller loses power, so that back-powering cannot happen.
+- [Medium] Without a reset GPIO, nothing turns the PIs off before the
+  controller's vdd/vpwr supplies are disabled on unbind.
 
 --
 
-net: pse-pd: tps23881: Add reset assert action on unregister
+net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
 
-This commit adds a devm action that asserts the TPS23881 reset GPIO on
-unregister. The goal is to turn the PIs off before the controller loses
-power, so that back-powering cannot happen. It prepares for a later patch
-in the series that adds Vdd and Vpwr supply handling.
+This commit adds support for the vdd and vpwr supplies of the TPS23881.
+Both are enabled at probe time with devm_regulator_bulk_get_enable(). The
+commit also moves the 50ms post power-on delay out of the reset GPIO
+block, so the delay now runs whether or not a reset GPIO exists.
 
 > diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-> index 4fb8f72ba49c5..1b868e9aa3be3 100644
+> index 1b868e9aa3be3..de78cca508772 100644
 > --- a/drivers/net/pse-pd/tps23881.c
 > +++ b/drivers/net/pse-pd/tps23881.c
 
 [ ... ]
 
-> @@ -1470,6 +1477,10 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->  		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
->  		usleep_range(5, 10);
->  		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
-> +		ret = devm_add_action_or_reset(dev, tps23881_reset_assert,
-> +					       reset);
-> +		if (ret)
-> +			return ret;
+> @@ -1469,6 +1471,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>  	if (!priv)
+>  		return -ENOMEM;
+>  
+> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
+> +					     regulators);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "Failed to enable regulators\n");
+> +
+>  	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+>  	if (IS_ERR(reset))
+>  		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
 
 [Severity: Medium]
-The commit message says:
+If there is no reset GPIO, what turns the PIs off before these supplies
+are disabled?
+
+The regulators are the first devm resource acquired in
+tps23881_i2c_probe(), so devm disables vdd and vpwr last on unbind. The
+only step that powers the ports down before that is the
+tps23881_reset_assert() action. It is only registered inside the reset
+block:
+
+	if (reset) {
+		...
+		ret = devm_add_action_or_reset(dev, tps23881_reset_assert,
+					       reset);
+
+The previous patch in this series ("net: pse-pd: tps23881: Add reset
+assert action on unregister") explains why that step matters:
 
   "The reset must be asserted to turn off the PIs before powering off the
   controller, to avoid possible back-powering."
 
-What turns the PIs off when the board has no reset GPIO?
+Nothing else seems to cover the case without a reset GPIO:
 
-The reset comes from devm_gpiod_get_optional(), and the
-tps23881_reset_assert() action is only registered inside the if (reset)
-block. With no reset-gpios in DT, nothing turns the PIs off on unbind. The
-same is true when a later probe step fails, for example a wrong DEVID, an
-SRAM firmware load failure, a devm_pse_controller_register() failure or
-an IRQ setup failure.
+  - ti,tps23881.yaml only requires compatible, reg and interrupts. A DT
+    with vdd-supply and vpwr-supply but no reset-gpios is valid.
+  - The i2c_driver has no .remove or .shutdown callback.
+  - pse_controller_unregister() sets unregistering, disables the IRQ,
+    unlinks the controller, cancels ntf_work, flushes the power domains
+    and frees the kfifo. It never writes TPS23881_REG_PW_EN to power the
+    ports down.
 
-pse_controller_unregister() in pse_core.c does not turn them off either:
+With at least one PI powered, unbind would then tear down in this order:
 
-drivers/net/pse-pd/pse_core.c:pse_controller_unregister() {
-    ...
-	if (pcdev->irq)
-		disable_irq(pcdev->irq);
-	...
-	cancel_work_sync(&pcdev->ntf_work);
-	pse_flush_pw_ds(pcdev);
-	kfifo_free(&pcdev->ntf_fifo);
-}
+  devm_pse_controller_register release -> pse_controller_unregister()
+  (no reset action registered)
+  devm_regulator_bulk_get_enable release -> vdd and vpwr disabled
 
-It never writes PWOFF to TPS23881_REG_PW_EN, and it never sets
-TPS23881_REG_OP_MODE to off.
+Can VDD be cut here while the ports are still delivering power? That is
+the back-powering case the series is trying to avoid. VPWR would also
+stay up if it is shared, always-on, or still held by enabled PI
+regulator consumers.
 
-The last patch in the series, "net: pse-pd: tps23881: Add support for Vdd
-and Vpwr power supply", calls devm_regulator_bulk_get_enable() for "vdd"
-and "vpwr" before the reset handling, whether or not a reset GPIO exists.
-Devres runs in reverse order. On a board that has vdd-supply and
-vpwr-supply but no reset-gpios, teardown would then disable the supplies
-while the channels may still be enabled.
+One option is to disable the ports over I2C, or register a devm action
+unconditionally, before the supplies are released. Otherwise, could the
+commit message say that this configuration is not covered?
 
-tps23881_pi_disable() already turns channels off over I2C by writing
-TPS23881_REG_PW_EN. Could a similar I2C fallback write PWOFF to all
-channels when reset is NULL, so the same ordering holds on those boards?
-
->  
->  		/* TPS23880 datasheet indicates the minimum time after power on reset
->  		 * should be 20ms, but the document describing how to load SRAM ("How
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-feat_tps23861-v3-0-a6c9edeaf9e8%40bootlin.com
