@@ -1,73 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434124;
-	b=yWsUkFC0rAsO2ePy5VuWu3azIK9li7hfyp3ijs0VGev020t9RPtAT8gp29rfxVUXOhDY
-	 ZDyBKfsaXIfKZoDUyfV3o71fOf5ED296T4td7CgKdWgW8PkVUYtyBVh/6u6dspk/JcWOt
-	 Q8POH2pJdR1CUKb6ccg+b3jhugH9C3yirXojJGv//3L+PvobKOV79Mt/Aht/ed8CXiO//
-	 fFHnYW+6ZNkPb+VZhgTcCvu9MfRRM1D0IQrbNtB7AHz8figEoUI1xD1diMYKw+Watg+OI
-	 /R1BniJUd0aKUIF4F+Psz6LnhSFYZeJBOOwo+FcOs05dkMyaW8XCZ8/dMjWX6wz/Qww==
+	t=1797434146;
+	b=mb4kXUusVAUMtJi0Z/KcNQUD6tFDjX1u1F+mI1m9vvREOHcgL4JXKVbRWUnFuCbb/H1L
+	 tYRYiMGsnEesjOtaH37OBBe51kvuI8QJNhlQFq9ODCI5wXbk54X+Kbwcfa6YJrQWdS1+L
+	 0Z+uJwHsnhIgfRBVnU6Uq1HlwF2lQgeNkyN6kf9vEPedvWtcktIMkFEf1un5gQ+f5ZEip
+	 uglMJFwo0r+W+vuWjm9KayltEAizZd+5IXOJ/zdjWcgMSJNdH4OOcGxKl9Aj8VXhP+xsy
+	 16oswFnt1vC/DvZ6Yn5b0qV35Bi5JTCCym6c9+PtSibxyhTAsPliDBnxQ66c2qybarw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434146;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=QRTzZ4q/nBKdeKs5/wd4t1WVelWK3W0K2Py785V4/pA=;
-	b=5A8s9+5iu9eUrvLE6YWQbxv4D4rK55gtOWKzVs1h3uzlour2NL38rI2W2OlLaw9DImJf
-	 UNdsqBHllNEz2hOIITIxhV7Ku84dqQ3kpW8/zelhDZeMHVC0wQWvXeqFcBm7pG2VHrR6Z
-	 apfQ+MIl0Coo/SXXJ1Ld6NQR2GKPqhI0HfD37uWeZ1TfhQw2NirSB38gzoZo3UmRPnh/c
-	 2UPbRgb8p6WGUJJV8VCW5G0cDdkNGfjcFSaQKLL6lUxa2tcViyuJf4rmUAcwgUw627kS/
-	 h85eSCHPkO4raxZqOoyXilpkmJBU80xxd1nljFDa0U79nkzEcrs/Iu67eCzQi+s3E9w==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A6b9Q/DFNmpC2vgP29aRH8i5wAKc+5yLwADrB0F3s1A=;
+	b=saGjXv/INcWeQZSod1kpz/Yf61ZfGdAMEUqynTgjP2tD3B3NH+SkV+3x+2lcPbN1DHHY
+	 qiAULGfeO04EEAihgS6mBfuZ9A+wNKR7gTeHhEpjJzE3EWdc4lr1mODPl+xBykBK/k1f6
+	 JBSwtrqzVx+jash8rKo6loW8NgDOWzTQUQRNNf3qwB8bS743HpSHm59grFFNEYuWnccCD
+	 e45K+BPjZkTvEUB/DdpCue3aOMYUM+7zL/6ZXNOPW0PmDZ+CL8c7d9qx27CCRVJ6nluqr
+	 GQDPd/QQIWZBI6jrYNHoL3EbsVbtscgmTDeOncXf7rj+ODZxheRp4kSTvqwvMiy7Zyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFg9JO5u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgM9YsBz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147AF606A322;
-	Wed, 16 Dec 2026 15:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9A583606A320;
+	Wed, 16 Dec 2026 15:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFg9JO5u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08D5C1F00936;
-	Wed, 16 Dec 2026 15:15:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgM9YsBz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5336E1F01566;
+	Wed, 16 Dec 2026 15:15:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434123;
-	bh=QRTzZ4q/nBKdeKs5/wd4t1WVelWK3W0K2Py785V4/pA=;
+	s=k20260515; t=1797434146;
+	bh=A6b9Q/DFNmpC2vgP29aRH8i5wAKc+5yLwADrB0F3s1A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AFg9JO5ud0mfx2698ObQBcaX/7qt/NwtflJxQM6KqGmM5/L8vHUvOkq21ocIKk/Sw
-	 91tQSSxxHQnY7/xff59OWSZdX7UqEsXloRGsCTwI6jzTRi3nR6Lv/LRcNWyAtYs/HV
-	 Dg5qY7pGe6WwhPCrjyMMdGwr6oz2y7482ZkW/EqnQ9mEFVHFesy/gUmCljNvvZSdq6
-	 pJRpKzoK4wBaZ4amXjGFRzj6isvhaWbf1YdQhae5oi8AWeT+WVmbOkKntki++tWszK
-	 2pgfr0gTUu1PFCxGI3F3Z5jQIeIQVcT7iUqvp3aBKjD9bMXu0XWt/+gMcidO3dHDRj
-	 jvXKLBgqVBQPg==
-Date: Wed, 16 Dec 2026 15:15:16 +0000
-From: Lee Jones <lee@kernel.org>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>,
-	Andrew Bresticker <abrestic@chromium.org>,
-	Andrew Davis <afd@ti.com>,
-	Ezequiel Garcia <ezequiel.garcia@imgtec.com>,
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
-	Grant Erickson <marathon96@gmail.com>, imx@lists.linux.dev,
-	Joachim Eastwood <manabian@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-pwm@vger.kernel.org,
-	Lokesh Vutla <lokeshvutla@ti.com>,
-	Naidu Tellapati <naidu.tellapati@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	NeilBrown <neil@brown.name>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Sai Masarapu <Sai.Masarapu@imgtec.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
-	Xiubo Li <Li.Xiubo@freescale.com>
-Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
-Message-ID: <20261216151516.GS87716@kernel.org>
-References: <20261210201114.3564859-1-lee@kernel.org>
- <ayJ_Nt2-GykWCyDI@monoceros>
+	b=WgM9YsBzOcMof8grVZRbTblKQRuRF7BkSqK8DjP9McDy3VRuu9KDSzc4ihXbWmATQ
+	 cWVWk3bwtWCdrNf7BMX0THQXYopvj0Q8nh9v58L1+bPbypg1hjaA1B81Svo0XFRPgV
+	 bFayO8Sth7UZ1T6yqf4TaznzbGE/TapR0J0IRH2/Y2n3GJoorMmKnFmOVZLijJNMbN
+	 UnxF/wbedjp5wjlW7N7dGGjH0l1pLGcK5eyUD7RFe8aCWEDUsJxlBvQILLFQZ6h0CG
+	 tZmDdsWnapwsVecsyelNealKIMecaik3jZVNyGEsl6m4IDN9JMYk+OsQ2vPaV5vf5e
+	 tx9TLnQ5MwL/Q==
+Date: Wed, 16 Dec 2026 16:15:42 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Tzung-Bi Shih <tzungbi@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Linus Walleij <linusw@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <pjxhkjxl6qd54mljkhojoc6sson2du4udabfk4drx4vfyfkhvh@6lkcscbmeszs>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,28 +60,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayJ_Nt2-GykWCyDI@monoceros>
+In-Reply-To: <20261207033612.161242-1-tzungbi@kernel.org>
 
-On Wed, 16 Dec 2026, Uwe Kleine-König wrote:
-
-> Hello,
+On Mon, Dec 07, 2026 at 11:36:08AM +0800, Tzung-Bi Shih wrote:
+> This series introduces the "revocable" mechanism, a synchronization
+> primitive designed to prevent Use-After-Free errors.
 > 
-> On Thu, Dec 10, 2026 at 08:10:42PM +0000, Lee Jones wrote:
-> > Lee Jones (5):
-> >   pwm: mxs: Return early when disabling and fix error-path clock leak
-> >   pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
-> >   pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
-> >   pwm: tiehrpwm: Enable runtime PM before registering PWM chip
-> >   pwm: img: Unregister PWM chip before disabling runtime PM and clocks
+> - Patch 1 introduces the revocable which is an implementation of ideas
+>   from the talk [1][2].
 > 
-> Applied patches #1-#4. #5 has feedback by Sashiko which (I think)
-> contains a valid concern. As noted separately I dropped the stable tag
-> on two of the patches, please disagree in reply to there if applicable.
+> - Patch 2 adds KUnit test cases.
+> 
+> - Patch 3 transitions the UAF prevention logic within the GPIO core
+>   (gpiolib) to use the "revocable" mechanism.
+> 
+>   The existing code aims to prevent UAF issues when the underlying GPIO
+>   chip is removed.  The patch replaces that custom logic with the
+>   generic "revocable" API, which is designed to handle such lifecycle
+>   dependencies.  There should be no changes in behavior.
+> 
+> - Patch 4 transitions the reset controller framework to use the
+>   "revocable" mechanism.
+>
 
-No problem from me.  Thanks.
+...
 
--- 
-Lee Jones
+Regardless of where the discussion goes - this code encapsulates what we
+already do in several places in the kernel in a convenient API and as such,
+I don't see why we would reject it.
+
+Acked-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
+> 
+> Tzung-Bi Shih (4):
+>   revocable: Revocable resource management
+>   revocable: Add KUnit test cases
+
+The Ack is for the two commits above.
+
+>   gpio: Leverage revocable for accessing struct gpio_chip
+
+This must not be queued that late into the cycle, so please leave it to
+me until at least the next cycle.
+
+>   reset: Leverage revocable for accessing struct reset_controller_dev
+> 
+
+Bart
