@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414834;
-	b=2KKvTDUbu/OIlAN2ijEm7AU3pczkehkjHxvsdUhtIri/XaR7hFHHx7W+xB27PIRhJQWE
-	 L0b5ghxghOs3srfFGLU5lv41ZeV2Fo/go0Mc5iAEEMxPdjOhvv6CETW833rj0lisRzyGo
-	 /LxTMiK0JnwlcT2KWbqFkxbQyXLjtuKyn0L0pM7iPVLTPPhRbMv7TvX58oAdg+99JqDga
-	 T4MrzwQ4h/FWiHYgHY7vwl6rUGUP/raz6zlhvTHYO69whcprWh+GWyKgB/ZijhU/41Iue
-	 4mC8Fpe0RuZFRkEWYO9YgJ2hVGOcVCAebxF4DYTpQxoaNCx/kDyTMO61NOX9c0hVa5g==
+	t=1797414831;
+	b=fFEbZSCleSG9IkaEEXAGoa0gmKgus2LD+cDxpFG+X02dORHeXcVk1U+HRBcV+OfzMsh5
+	 JZs5O0ACKeQKHmJWpg7SlW833dDyWVAgjs1XUde/mjRfdWeW8NN1Fbp3wlNAx+kiuKTjI
+	 NHmleti6u2g9cF0EvvTA7Xnu4/5E/ISLsGfSPe0x7uYCIMJaiHMDDebVtUHP6+/ZDzFWY
+	 2XJexLfdyDyjP9SIyTHEt2ODtAnfH+e4Hd/opjXmvRglPKrlW6e4HEU67lsC40bWiN/rl
+	 YJ/SaAli+lRZC5lK+HK+87j1QXnEdiMh1DY6CmkAQwiCL8FyIvaRA8NkSnP6MlMa7tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414831;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0DR6u+MByDIWOuev9dLMgN4yAJ1nqrqSO1vSkbzN5kA=;
-	b=ioAQlh9o1hc8GKxaivFnTc0F0qL1BZnmSEQuVmy3OY6rOdf6dxEuVeMYgEBgHWvv6reP
-	 pxxHKOvFhRXqLYRTsf9xzlB7WxSIQPhg3XvkLcF+lTG5RdTix6w2m8bVqMa6uLGc8ODEB
-	 BW1jAzD3RY9MjeiNi+Q5j+cy8oTKoVyUwt+JbZVlP+EQw04stamEylpM5luzEcn1M3BVT
-	 3Wz0KGrjBronNpAWzSUzdBVvgC5MZU+uR4DSGCE5tZEmWno+B20vQtZrHSqQ/FX9JfXF9
-	 rXSC7BACOaJHJnnN4ZvHIUl9vPaRoXzv2CoHN2bXUw9xx0ZU5RfWetmB7Afnz7yRV+w==
+	bh=qUuTTdbt6v7AoJO/OuRnTc9emB/FSUy0x2SrhixuOCg=;
+	b=Nm3zwfqzIbq+is7Miu7cG5+HWDzu3wyV2rJ3WkyEeHpAg/XPwglcEt2DJlKZEfiVY2Ol
+	 2hyVhD+5YFuutAGSYgc76I7cSIfZ0reE5R5MADM9VmgKr6basfk8fduZfsqfGsiKeeW6H
+	 2E3WBbUHAosWxb5WWizkLfsBX+rGvGum5nf1NMYz+pSvLxUzNV8wcLDJVm7xxXj4BLDXw
+	 kon+QaQPorNs7oPPV9qFKyGP7OCJxqpkqxocoH0OcJuEp11DvAxK/UV2NLixtlcujtUDN
+	 FNnu+ghXT7iU3K3vgC/8MdYuHVfAPGYudZCpnwrtBdYD+ODDKH95m2lQM6I5XjwmdAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhNjVOYl;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qk6UTDRj;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B3260A3813
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B3260A3813
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BF860A2603
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:53:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8BF860A2603
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhNjVOYl
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so16523485e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:53:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qk6UTDRj
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so1076464f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:53:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797414833; x=1798019633; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797414829; x=1798019629; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0DR6u+MByDIWOuev9dLMgN4yAJ1nqrqSO1vSkbzN5kA=;
-        b=GhNjVOYldIAjmU8Tk8+cxHl0P4JrA8Q8ZnMu9a5ZdHO/B6eVB/EQB5PNpOKtIX6D4m
-         rRLc7wmBAhkQUOEvvvU9QA3TR82Sx0u9UDmtYmbY6Cl7hIiqxdLWHfM6IpJloDjOyjZv
-         LKWrHgbSLRczZgHRuxxpuGiv7e3AhlFADfGvsGBQlU69LAXQTyF7WXR6bD/asFLUMayj
-         E6UH7h69cx52HaLPOlrVyLXCrtKE+U8UdyBMp33jwHupi5rD/9iu4PcQeOv+WkCLhOco
-         5bLqnIh0fZ7vdPFdZAoSWkBzWauuv9SfEmZt4gQsk4DmcLmC/aLuOHE1pFQ4wmyWYisD
-         7ZzQ==
+        bh=qUuTTdbt6v7AoJO/OuRnTc9emB/FSUy0x2SrhixuOCg=;
+        b=Qk6UTDRj1wEk5mh+odG0f5PhQ9VG4HGklI0PmXz8y65aniEZz7/XcCCKZVgKv+JeV/
+         3z6BZSnfUXIOab/QlETn1vDrp+f2fp4WVuTq2kxExRcyRWegI/Uej++InZ5Hlese3npu
+         Mi/PSpJoiy+8CeXkSnxfPitKOAifm0kR5N/RuhSmfuY16mHpmMCG6+BPzVKmAbXs6CjH
+         xL7x7OM004HnwOb/BjAOPTTSvXkeuXYu6edCBs/rpcAMOn7jY5kiwY6Qc645RzaBnXEH
+         g60PHp5NsfMf3pkO0V8kn8HAi4Kh/eAJ1ZRxnzLFpmxV39qajXgrPRCKxla3gnMEg4WT
+         80uQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414833; x=1798019633;
+        d=1e100.net; s=20260707; t=1797414829; x=1798019629;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0DR6u+MByDIWOuev9dLMgN4yAJ1nqrqSO1vSkbzN5kA=;
-        b=StlujX4pqIlhra2Q2wNBLjs8F83z59DYvjTc84AN4WHXDQpyLsjEOCMjk1prXkqIg7
-         G2BoSD6/nElvSFecYVdZ4BoKelJvOLfbecCBHlZ39Ous7HMF7Dc48B9vWRJPB8XG+jO+
-         0cu6GZkLcDK04KNAPoJw+uywiF97y1WEnaxM2gvij+RJJumhTa3OR1ZCM57zFBQc836m
-         O8hnyLDLR4XPle0LoN+WifO8VWEa4zrqxiWdx5ESbp7OKh1oX2tKJmjclB/K6JNwL4nb
-         AalyOUQT/YC0cb7beKQgE1IdHKKA2dsLSuhWnnlb5iacIGPY/LSf1V24VmN17zLXenF3
-         PRjw==
-X-Gm-Message-State: AB4q+uGMTcy3pDhYIDN4EmAHxp9U6e5HNiOj3b6AKpxq0JtnYlaF2yXc
-	SUE6dqxShxYC0x5wURG+vMdKG2oDo8EJhY7HwqQe03iFnR3UtfKGbd+ljk6JSpuF
-X-Gm-Gg: AZFdTZcMt6bvAMAaHiXZANSyp0KMePWfJ7Ks/9XXPE0mBMs5or0HONJowzJblBRD1Wn
-	0o3TVYfE6GGmwmsXWXMG0GigSOVi1CenIPKhTGENdsuYQmvpL/DBcp/xlR9nvEeJ4Cokr/Lco6J
-	trd8AHuT1ESiw061umgqpT5b4YrK9wVaoxeyif3L8PCWdCZ8u6gYXdwUvFbJsyTUmkR9HAdNei1
-	vcoB3Q2mBSY/2vWn3X2awhtWcY9xtEzWJy/WpujQSoE5tDQr2yzjjKIZdrCXJqjNsoyva1YOz70
-	p16A04l6x2Q0qPzd+7mp6fcY2bwNkZxB9jFNXIIqw/H8MOrIUW9oAgB/m5a742X+q/0UU/dbS9m
-	KjohyxX/enf8oPn6EtsT6xq9sM5F9dbQX9eS8Rg/B+FKo4EPAKIMLTUIHmhIpx9vf3moQkeoxgq
-	MZL7CpFQlPW/QHrt6lhQ/Mb+FUzo/an0qaMIoyFMgHRT4py3e3hFlVgt3paQNTn+/A7D/xSvgaN
-	kKscIMfxfsvZkeRZusb34sbMN921u8OiOvljony2c+T0xOfPIT2s80m7dLXjqUppjnKthmEIiAF
-	4QYw0OoDMXilluQmOzNsHojNiisqmpIkei7FYeKs2OXxgSJGh5TQCZ9Ik7pdHK7sl3vo0W4U5V/
-	cR2T55TGJJC49NMif9+yb
-X-Received: by 2002:a05:600d:8402:b0:4bd:9417:dc50 with SMTP id 5b1f17b1804b1-4bd9417dd9amr19977255e9.15.1797414832655;
-        Wed, 16 Dec 2026 01:53:52 -0800 (PST)
+        bh=qUuTTdbt6v7AoJO/OuRnTc9emB/FSUy0x2SrhixuOCg=;
+        b=JDdIeDV1zJVYpgKrb5x0AUEw3AnuiR14tzCMFoneYkFtdQP4IxO6wSFwK7MzEc/owM
+         zujkqRY/EwkSrk7kRkKFB2dOi6G9nOoMO3BNGmwXnKXP7L9Xap3MdtpooASscxc1eICo
+         8Hp7DJK/Fv4UCnVejoQcDEWaKxlNaJLCUhrMp9voKbuarGQJHvGTiYunmlIFp7aYFAjP
+         aPrC0gtg5eghz0ngeC75o1vePe417t6wdQrripD688ZvrU5S2gYYoe5xDNnl2/QuU2jL
+         QvOLFCV/Qi0V/o1koOjlCKBVgPI+wdIyY/nzM0Xx8gIUVHm9UaF/0fmDpJk0Nl5PCDLl
+         IIlw==
+X-Gm-Message-State: AB4q+uGF+1MDzqBA/j8aVO8wd0L5WiUj8KJVmN6x0RK/MGFIF5/7Ctf4
+	GoFuGtjpigZE7VNsVqQ/RBQq64X6TnDVB8Oi2OQwRER4FWT/WzsP4wNNURc+UAXf
+X-Gm-Gg: AZFdTZeg4r0Iw0Fv/KDbRbEh3p1hbFR/LAhzUhMX72xJF32y66u7ww1RQUqZikQZjhH
+	X8AbaDN4aF+h934P/XW5airUoLOkwpcrTqRKRGEO2AJU0ND4DWKaWLz7Mz66eRmUdn1lV3L0whx
+	8SS7CPpCvQLwh7zlcROiQMIgZ55dipOgQvG3S0bbPDMyebL1Fu91O+69bW8Kr+pt+/ORDDXALkg
+	tfnLJK3aHCVkbGR6k3JO8GI+zZpP92Rs614a/TthMkv1zutqMiW3mJF8tPskkzV3gxr7pdyJoXz
+	YYo9RMH7QM4RcBfvmzMFfgV3Yu+ZbwbTuEkJCrXh6bGMaq4TYRSDMYoYayIBZCTcfMvHekUIQkO
+	cxgWh4go7Ald+IhAL5EH+aawP6Ml86od2z5lDnAJLK9eGSnfW6GUTdeuDVy8pNat1hQHzoE5kM6
+	2lWqP3XszIyG/5F/juwEURiMbZK+ZoEEYuPyi2EtIm1sMJeunQVVutw7j1iqRJuCZmEM0CEWtzY
+	IW2rcx8CE3lBLZ2tDlQEyZwjJH4jrJVa5a1xhELATPRe49HAJ5+eyPtfyf0zLU0nBxwWpEry6ar
+	kIMsB4O5yGDlGN7YzrytUc2OUChSt9rbv/LvNYJlh28y50RV2S1rvCZkEEziTjkou4qWXRmnYS8
+	qsRTRWtvE688oxYTY2BCcoAG9RkawtuPEXv1pPg9Zrg==
+X-Received: by 2002:a05:600c:4e14:b0:4bd:83a7:2ff4 with SMTP id 5b1f17b1804b1-4bd92cfd228mr38891585e9.11.1797414829232;
+        Wed, 16 Dec 2026 01:53:49 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.52
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:53:52 -0800 (PST)
+        Wed, 16 Dec 2026 01:53:48 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
@@ -93,9 +93,9 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Simon Xue <xxm@rock-chips.com>,
 	Jiaxing Hu <gahing@gahingwoo.com>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
-Date: Wed, 16 Dec 2026 10:53:43 +0100
-Message-Id: <20261216095343.2504526-14-midgy971@gmail.com>
+Subject: [PATCH 08/13] accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+Date: Wed, 16 Dec 2026 10:53:38 +0100
+Message-Id: <20261216095343.2504526-9-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -108,93 +108,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
-bus, so the page tables themselves must live below 4 GiB; with the
-generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
-with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
-The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
-allocation and the DMA mask need constraining.
+On a job timeout the NPU AXI master can be left wedged with
+outstanding transactions. rocket_reset() detached the IOMMU group
+before resetting the hardware, so iommu_detach_group() ->
+__iommu_group_set_core_domain() asked the rk_iommu to stall and wait
+for the in-flight transactions to drain. They never did, the stall
+request timed out (-ETIMEDOUT) and the IOMMU core WARNed:
 
-Select the ops through the match table instead of overriding them in
-probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
-fallback compatible, so an of_device_is_compatible() check in probe
-would downgrade those SoCs to the RK3568 ops as well. List
-"rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
-v2 ops) ahead of "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
-a 32-bit DMA mask); of_match_device() picks the first table entry
-matching any compatible, so each SoC gets the right ops. Matching on
-the IOMMU node's own compatible also covers RK3566 boards, which share
-the rk356x device tree nodes.
+  WARNING: drivers/iommu/iommu.c:157 __iommu_group_set_core_domain
+    iommu_detach_group
+    rocket_reset
+    rocket_job_timedout
 
-Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
+Assert the core reset first: it quiesces the AXI master so the
+following IOMMU detach completes cleanly. Move the detach after
+rocket_core_reset() and out of the job_lock (it does not touch
+in_flight_job).
+
+While at it, close two races around the reset: hold a runtime PM
+reference across rocket_core_reset() so autosuspend cannot gate the
+clocks while the reset lines are asserted, and make
+rocket_ioctl_create_bo() fail with -EAGAIN while a reset is pending on
+any core, so a concurrent iommu_map_sgtable() cannot issue IOMMU MMIO
+while the AHB/AXI reset is asserted.
+
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/iommu/rockchip-iommu.c | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+ drivers/accel/rocket/rocket_gem.c | 14 ++++++++++++++
+ drivers/accel/rocket/rocket_job.c | 17 +++++++++++++----
+ 2 files changed, 27 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index 1fa3110b1..020efe642 100644
---- a/drivers/iommu/rockchip-iommu.c
-+++ b/drivers/iommu/rockchip-iommu.c
-@@ -1214,6 +1214,9 @@ static const struct iommu_ops rk_iommu_ops = {
- 	}
- };
+diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
+index 8f802df3e..7ce991771 100644
+--- a/drivers/accel/rocket/rocket_gem.c
++++ b/drivers/accel/rocket/rocket_gem.c
+@@ -65,7 +65,9 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ 	struct rocket_gem_object *rkt_obj;
+ 	struct drm_gem_object *gem_obj;
+ 	struct rocket_vm *vm;
++	struct rocket_device *rdev = to_rocket_device(dev);
+ 	struct sg_table *sgt;
++	unsigned int i;
+ 	int ret;
  
-+static struct rk_iommu_ops iommu_data_ops_v2;
-+static struct rk_iommu_ops iommu_data_ops_v2_rk3568;
-+
- static int rk_iommu_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -1233,6 +1236,7 @@ static int rk_iommu_probe(struct platform_device *pdev)
- 	iommu->num_mmu = 0;
+ 	shmem_obj = drm_gem_shmem_create(dev, args->size);
+@@ -94,6 +96,18 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ 	if (ret)
+ 		goto err;
  
- 	iommu->rk_ops = of_device_get_match_data(dev);
-+
- 	if (!iommu->rk_ops)
- 		return -ENOENT;
- 
-@@ -1370,13 +1374,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
- 	.gfp_flags = 0,
- };
- 
-+/*
-+ * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
-+ * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
-+ * mask is kept at 32 bits for the same reason.  The PTEs themselves can
-+ * still carry a 40-bit PA (see rk_mk_pte_v2).
-+ */
-+static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
-+	.pt_address = &rk_dte_pt_address_v2,
-+	.mk_dtentries = &rk_mk_dte_v2,
-+	.mk_ptentries = &rk_mk_pte_v2,
-+	.dma_bit_mask = DMA_BIT_MASK(32),
-+	.gfp_flags = GFP_DMA32,
-+};
-+
- static const struct of_device_id rk_iommu_dt_ids[] = {
- 	{	.compatible = "rockchip,iommu",
- 		.data = &iommu_data_ops_v1,
- 	},
--	{	.compatible = "rockchip,rk3568-iommu",
 +	/*
-+	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
-+	 * compatible, and of_match_device() picks the first table entry
-+	 * matching any compatible, so list them explicitly to keep them on
-+	 * the plain v2 ops.
++	 * Don't program the IOMMU while a reset is pending on any core:
++	 * rocket_core_reset() asserts the AHB/AXI lines and concurrent IOMMU
++	 * MMIO can be lost.  Fail with -EAGAIN so userspace retries.
 +	 */
-+	{	.compatible = "rockchip,rk3576-iommu",
- 		.data = &iommu_data_ops_v2,
- 	},
-+	{	.compatible = "rockchip,rk3588-iommu",
-+		.data = &iommu_data_ops_v2,
-+	},
-+	{	.compatible = "rockchip,rk3568-iommu",
-+		.data = &iommu_data_ops_v2_rk3568,
-+	},
- 	{ /* sentinel */ }
- };
++	for (i = 0; i < rdev->num_cores; i++) {
++		if (atomic_read(&rdev->cores[i].reset.pending)) {
++			ret = -EAGAIN;
++			goto err_remove_node;
++		}
++	}
++
+ 	ret = iommu_map_sgtable(vm->domain,
+ 				rkt_obj->mm.start,
+ 				shmem_obj->sgt,
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 454d465a3..288bd6452 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -399,7 +399,7 @@ static void rocket_job_handle_irq(struct rocket_core *core)
+ static void
+ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
+ {
+-	bool put_job_ref;
++	bool put_job_ref, pm_active;
  
+ 	if (!atomic_read(&core->reset.pending))
+ 		return;
+@@ -424,13 +424,22 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
+ 	scoped_guard(mutex, &core->job_lock) {
+ 		put_job_ref = core->in_flight_job;
+ 
+-		iommu_detach_group(NULL, core->iommu_group);
+-
+ 		core->in_flight_job = NULL;
+ 	}
+ 
+-	/* Proceed with reset now. */
++	/*
++	 * Reset first: a wedged AXI master would make the IOMMU detach stall
++	 * time out.  Hold a runtime PM reference while asserting the reset
++	 * lines so autosuspend cannot gate the clocks mid-reset.  The reset
++	 * also wipes the page-table base, so the domain is detached below to
++	 * force re-attach.
++	 */
++	pm_active = pm_runtime_get_if_active(core->dev) > 0;
+ 	rocket_core_reset(core);
++	if (pm_active)
++		pm_runtime_put_autosuspend(core->dev);
++
++	iommu_detach_group(NULL, core->iommu_group);
+ 
+ 	if (put_job_ref)
+ 		pm_runtime_put_autosuspend(core->dev);
 -- 
 2.39.5
 
