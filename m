@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415487;
-	b=vMr3x1PJPo9jEZorpodxYTZ7quE9wiToT4bsJdeB2xaHMC6bFo/27Lr/FGo6o+ZqKjR9
-	 zXhZ0K6UDjo5nbzdgqo2hQuWuGmFvVMHPNAEe94f3PNc+wa3Hj2X6yBHdmQMBPFbawzGs
-	 P/gnRo5AUp5zG3Zfq4ZF/q4S12aC2eVUjVob0ShEBpj53462AAHUcKaG173kABJb33EF2
-	 vH329efIkHeiRj9cWCFFumnaz+EX1k3gpDv9CKW7aRokRsiI4q3kZgbgK+37i5eecLTgq
-	 pYQzXx7PmP/uVpfZWAgFURDjfJRe6UuQUpW/ufkhxQSOVqqhZLDkKBkhrrhRnaJv2lA==
+	t=1797415492;
+	b=qIUQxXrDdKVbdWs/2IQkTM5sG2/wbL0uuokKto25QIlPUZ21yXzc8JBsqEb/vEQ4XGUo
+	 cHes6yq7vwJBbKKwPPcIHsNFYcgv4BbqA/xVd44NXpnip79hQjjmPOn5Dx3YqXkL1PkoK
+	 CdbQXrGqL6uAubSSGDImsvP6sUR6sQi9MzHeuPM88oJ7S2Ke8ZauPY156NpPup53Ihjgv
+	 YetgQdcbLfGjn8IoH81zcOmPuN6XST/x60DYRXadIMfy1gid2E7EjsWWscErogX7pyid6
+	 CjSP1zHSR/QOlHojrd+HoL3/XADg+4Z/q8Yw0nc7V3c1AqkwoiZnEcHfan/oLAUw/cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415487;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qv9wr68FJzSW9XlNaNtDDhg7lOwfOMlv2Fzmzvf6bdQ=;
-	b=hqhz+MGLIfU/KL+fAM3ZgENWehdTUJxe0Mlmk7Q1eJlXA9HEveXfvxyQ9Bi6EuH25+2x
-	 7r6HUU/2BZvv5AZg70itEzi08TVCURXoKm7JPNJi2RuuVOHhFh8cVE4RULZ8/BNWsObDi
-	 65zLREVeQvcrXeba0DNBu5qEnpHDGh7GvCqxa4qsD9z602KBjw5RwbRixyvc0YC486RvZ
-	 8bwemsAmjAX5O4wD0gzzndGRR5OAZmxEXaY64jOI1TVHMrWcOv/mpyfY2k49BriEP1/E8
-	 amsVigTsv5k5kU9id2i31dnARrgzal2aRq6gmoG/1vD37sLhSEIbZC866ch9AyaLSvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415492;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=CvjyaIiqldYKsPwCyYKZQBbnzua7awRLrH02YE+ZH/w=;
+	b=H23YfZeYV7PDClwjF7ULBK20Fogbyk2IMmNPn1OT+f3XkCfaNolvqbPYXSp9fpQqc3ex
+	 +tve58fCRdXy7r9tT17A0d5Bf/fw5shuabfREryl1QO/OhbjLZ7lDdDlbdTE9oukDRvTn
+	 5e6YI72DQ0OpafxcMbx1i/c6w8LOMeBbzXftvpkusuhn+kaqFA2+FP2GVajTcOupHyDbd
+	 W+n+V/Sw/qr63lYr2l6KcORPxTfnTa71sEZojI60798YDxjvO1RUc72UgfUwcaW0Igeup
+	 utHf6sByqqJPgoOp2YXcz1APL4i5XZjSBkDPFbtXWxyJ1bhcDukkR2Vggv3IPaFtu2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cFsYDemW;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jlqUYwHD;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BA3606A329;
-	Wed, 16 Dec 2026 10:04:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9BA3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4443460A382F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4443460A382F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cFsYDemW
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797415478; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=qv9wr68FJzSW9XlNaNtDDhg7lOwfOMlv2Fzmzvf6bdQ=;
-	b=cFsYDemWfyV5lvfMSRfbC+d9lb43MFfYmfoi+Roc4ZQsZF66oXztysN74yOtkbWstsu9nokGgKlFCTqq2dRUHkYJ42+pxyOraLonMrzCUhKjtk3DWBYqEc11+FMVY+qBB7IOahBDwy0Hh73ep01T2GEwD7a+MR6GkaEBQnD9iLw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2It_1797415477;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2It_1797415477 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:37 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: stable@vger.kernel.org,
-	linux-raid@vger.kernel.org
-Cc: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Yu Kuai <yukuai@fnnas.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Sasha Levin <sashal@kernel.org>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	yunye.zhao@linux.alibaba.com,
-	dm-devel@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jlqUYwHD
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 8BB314E419E0;
+	Wed, 16 Dec 2026 10:04:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4739E60887;
+	Wed, 16 Dec 2026 10:04:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9C05F103C1EDE;
+	Wed, 16 Dec 2026 11:04:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797415489; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=CvjyaIiqldYKsPwCyYKZQBbnzua7awRLrH02YE+ZH/w=;
+	b=jlqUYwHD7I1Z8GNE5+3G6Lack5E2avuab58TpBdsfaQ2x6iBsMraKs8DJs23OycHqmeZi4
+	aJaNw+bmER6tLda4H2lPhxRL/hNL96+yjvWLJbWYIGHc8xuh7BkycYP73vKiVyyshfCKOa
+	GF4ZVWzufXEvnigt7cfQCVYzYk4xndLEsi09esAlsmiiW7SnsgofBZXR1pFTF2EUmUCGlu
+	/IpUQzajlbmPaQhee00qNeV1lL8H+qjE4NP8H5n+bN7cYk8NlqV22VnY0wn3EhfcB2fSvc
+	QE1IVBzIExEkYnZt9TjNDBHYBom5doYHNf3KWrY2a1Uzh4HENftA/LvccMdr9g==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yu Kuai <yukuai3@huawei.com>
-Subject: [PATCH 6.6.y v2 04/19] md: Make sure md_do_sync() will set MD_RECOVERY_DONE
-Date: Wed, 16 Dec 2026 18:04:19 +0800
-Message-Id: <74769d719f08e62e48bd4efb4d8ba468d61efc83.1797408897.git.yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
-References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+	George Cherian <gcherian@marvell.com>,
+	Sujeet Baranwal <sbaranwal@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v11 1/2] dt-bindings: mailbox: add Marvell MHU
+Date: Wed, 16 Dec 2026 11:04:34 +0100
+Message-ID: <20261216100435.56135-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,67 +79,142 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Yu Kuai <yukuai3@huawei.com>
+From: George Cherian <gcherian@marvell.com>
 
-[ Upstream commit 82ec0ae59d02e89164b24c0cc8e4e50de78b5fd6 ]
+Marvell Message Handling Unit is a mailbox controller present in
+Marvell OcteonTx and OcteonTX2 SoC family.
 
-stop_sync_thread() will interrupt md_do_sync(), and md_do_sync() must
-set MD_RECOVERY_DONE, so that follow up md_check_recovery() will
-unregister sync_thread, clear MD_RECOVERY_RUNNING and wake up
-stop_sync_thread().
-
-If MD_RECOVERY_WAIT is set or the array is read-only, md_do_sync() will
-return without setting MD_RECOVERY_DONE, and after commit f52f5c71f3d4
-("md: fix stopping sync thread"), dm-raid switch from
-md_reap_sync_thread() to stop_sync_thread() to unregister sync_thread
-from md_stop() and md_stop_writes(), causing the test
-shell/lvconvert-raid-reshape.sh hang.
-
-We shouldn't switch back to md_reap_sync_thread() because it's
-problematic in the first place. Fix the problem by making sure
-md_do_sync() will set MD_RECOVERY_DONE.
-
-Reported-by: Mikulas Patocka <mpatocka@redhat.com>
-Closes: https://lore.kernel.org/all/ece2b06f-d647-6613-a534-ff4c9bec1142@redhat.com/
-Fixes: d5d885fd514f ("md: introduce new personality funciton start()")
-Fixes: 5fd6c1dce06e ("[PATCH] md: allow checkpoint of recovery with version-1 superblock")
-Fixes: f52f5c71f3d4 ("md: fix stopping sync thread")
-Cc: stable@vger.kernel.org # v6.7+
-Signed-off-by: Yu Kuai <yukuai3@huawei.com>
-Signed-off-by: Song Liu <song@kernel.org>
-Link: https://lore.kernel.org/r/20240201092559.910982-4-yukuai1@huaweicloud.com
-
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+Signed-off-by: George Cherian <gcherian@marvell.com>
+Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- drivers/md/md.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 94d149ca93f6..c6a894968deb 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -8962,12 +8962,16 @@ void md_do_sync(struct md_thread *thread)
- 	int ret;
- 
- 	/* just incase thread restarts... */
--	if (test_bit(MD_RECOVERY_DONE, &mddev->recovery) ||
--	    test_bit(MD_RECOVERY_WAIT, &mddev->recovery))
-+	if (test_bit(MD_RECOVERY_DONE, &mddev->recovery))
- 		return;
--	if (!md_is_rdwr(mddev)) {/* never try to sync a read-only array */
+v11: No change
+
+v10: Add Krzysztof's R-b
+
+v9:
+- Put 'device_type' before reg/ranges
+
+v8:
+- Rework IP description message
+- Only use "pci177d,a067" compatible string. The other ones did not add
+  any value.
+- Moved the DT example's reg/ranges property before #address-cells and
+  #size-cells.
+
+v7:
+- Drop part of the description which was too implementation-specific
+- Reference /schemas/pci/pci-device.yaml and set unevaluatedProperties: false
+- Rename top-level node in example to pcie@0 and add device_type = "pci"
+- Use "pci177d,a067" as the base compatible string
+
+v6: Make OcteonTX2/CN10K fall back to OcteonTX
+
+v5: Add a marvell,mhu base string, since the MHU units in the
+    OcteonTX/TX2/CN10K are basically the same thing, or maybe even the
+    exact same thing.
+
+v3-v4: No change
+
+v2:
+ - Fix binding path in MAINTAINERS file
+ - Move MAINTAINERS entry so that it's in alphabetical order
+ - Fix formatting of DT example
+---
+ .../bindings/mailbox/marvell,mhu.yaml         | 61 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+
+diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+new file mode 100644
+index 000000000000..fa77ef639615
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/marvell,mhu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+	if (test_bit(MD_RECOVERY_INTR, &mddev->recovery))
-+		goto skip;
++title: Marvell Message Handling Unit
 +
-+	if (test_bit(MD_RECOVERY_WAIT, &mddev->recovery) ||
-+	    !md_is_rdwr(mddev)) {/* never try to sync a read-only array */
- 		set_bit(MD_RECOVERY_INTR, &mddev->recovery);
--		return;
-+		goto skip;
- 	}
++maintainers:
++  - Sujeet Baranwal <sbaranwal@marvell.com>
++  - George Cherian <gcherian@marvell.com>
++
++description:
++  The Control-Processors Cluster (CPC) provides Arm-platform specification
++  entities for managing the system. One of the CPC processors is the System
++  Control Processor (SCP). The SCP is responsible, among others, for booting
++  the chip, clock and power initialization, controlling power consumption
++  through DVFS, monitoring temperature sensors and controlling AVS. The SCP,
++  as each XCP, contains mailboxes for software-to-software communications.
++  Mailbox writes cause an interrupt to the local XCP core or to the AP.
++  The AP-SCP Message Handling Unit (MHU) provides the mailbox communication
++  mechanism to the system, and is generally used to provide an implementation
++  of SCMI.
++
++properties:
++  compatible:
++    const: pci177d,a067
++
++  reg:
++    maxItems: 1
++
++  "#mbox-cells":
++    description: Index of the channel
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - "#mbox-cells"
++
++allOf:
++  - $ref: /schemas/pci/pci-device.yaml
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    pcie@0 {
++        device_type = "pci";
++        reg = <0x0 0x0>;
++        ranges = <0x03000000 0x0 0x0 0x0 0x0 0x100000>;
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        mailbox@1c,0 {
++            compatible = "pci177d,a067";
++            reg = <0xe000 0x0 0x0 0 0>;
++            #mbox-cells = <1>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index aaa778b95277..0d575f85283b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16187,6 +16187,12 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ S:	Maintained
+ F:	arch/arm64/boot/dts/marvell/armada-8040-mcbin.dts
  
- 	if (mddev_is_clustered(mddev)) {
++MARVELL MHU MAILBOX DRIVER
++M:	Sujeet Baranwal <sbaranwal@marvell.com>
++M:	George Cherian <gcherian@marvell.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++
+ MARVELL MV643XX ETHERNET DRIVER
+ M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+ L:	netdev@vger.kernel.org
 -- 
-2.19.1.6.gb485710b
+2.47.3
 
