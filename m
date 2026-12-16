@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797460004;
-	b=N3LuY3p5Tj6qyRR+GjPd5Lkga9XMyQvmW+AmmZO4ykZh1V91au7TeEeMknldUKvMPtRo
-	 /9qhLaepUBBbUP9YkyfStNWUD7HVAfaX/BH3Z5Jm9htY6LUpWhSjvEH5WgO87taPPvPIV
-	 P6bdDKL+J7YDxPcNRl/nGkIRhedSaJwfdENMUeJ9RgoD93xQtHMNNHGnqgYsL84jMQVdT
-	 MQeXMhDMag8PVIUJiPKRiBi2QbpVxM4nX3L8iAxD2PXzhpOhMrBhf/1xdUqcGXsZWTVQK
-	 xjHARL1Wousz6zR4+J8Q2KJL4MnQf6aB7V5F0xkiA3UUPo2kV1++Kvr3Nk76oocBDhQ==
+	b=1wTbZKMzkx9u374KEAwkJusTxJ+PKxZEaJgOj8DlMTefwILwPwBBR36lUowr7O2xW7VO
+	 m+pwF2ToIp21waKbbfodpT+3USoRf60jznXkOB4JKi33R7dv1Vha137aolqeDfUggYcMU
+	 LWVhzxYVhfU1F8A78C9EM9WUbbwe9p0PqmZjYhpB8PNEoyWkm9z9wWCXQmzrB19mlJND1
+	 L9pwRnZd7/lULoR8V/zHliX7fGJjk9TElzRVbsoNFl+G3SKNVM0g/pd6GSg8kzNYaQknx
+	 PIH18itOciQ4xSN7HuDx7XL+wAUobe1pV5yGlIdFwHz9HdGeQHipf8YUaVFQcs6u+Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797460004;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DKNJ7uR3jRTRaLQ+N73lcO6xXyHJ2hz4WFvw+MBanoI=;
-	b=jyhcGd0zfFxzVh81KBMZR4Gs/1n25QTHDKNQB+jYms6IdDn3pqqEaIOqiG9OiIqyMCbz
-	 FDTvYx45mbOn8McF6ES4B1daP8pClxT379Bb+BN2TghTNP/tK0NGgtXczaMwmNGjm7dCb
-	 m2mABLiJs6Zv5eMtfBbXVa3KzpPnubu1zhw4/SKsRRinNeR46MqmIZQtrMxmRe7Ex/Er4
-	 l2Wr4RJCHzIOHOZLWQIsurWVZC2nYNTRGnBzkaLdA/i7n+p7HWnhST0g2crhZ3nvMTfHS
-	 5A6qT5GbeA3palA2LXySfs8LOWxeyNdOCf/R4AhIJHV6NMBFrzbvkMTKcM/D6vSPgsg==
+	bh=wP9xEAbvRqQgotfIltlHGy2YzkSZ09I6VwUJFs4MX7o=;
+	b=j4+auITFRxn7xz7wprkhTVBHWVfgsETX7J8Uis+zYWXe/IQ0C4UyiZ36LvDE5Gjwo6Fq
+	 zWi4oJbL7phmH1MZDOY1jTNwVcO4yzBUxWsYfBbR45nrMHwjoV4FUwXs7Yv+LDM48Jz/u
+	 wcA4kcyjHdQw2mrYdLyPGkPX3kAdKNIWcLsHwsC1VHLvs9QzUqBA8ZeGgoFeU7Er4HlWm
+	 CWfhiFWJFjgAoNoZfhd4wmMhO7EoiAvXowwkJw2dnq0bn0bcoBZNyqIbBL3rDZHT4y+xv
+	 ELVtDJfted/khrKcAD5rx0XT2MKV3OhWwyDOjU2LDuX58Meg7aXnEC+cqnZLnLHCmeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=XwKk6bNK;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=jT1DIgV2;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9891D60A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9587660A2607
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9891D60A2608
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9587660A2607
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=XwKk6bNK
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=jT1DIgV2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797459995;
-	bh=DKNJ7uR3jRTRaLQ+N73lcO6xXyHJ2hz4WFvw+MBanoI=;
+	bh=wP9xEAbvRqQgotfIltlHGy2YzkSZ09I6VwUJFs4MX7o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=XwKk6bNKTvLgtQ8a7JMWwsz9JN8BZ7sJQXxfpN8sqUEQ9InLyHv9pp6LVdsx/kI0T
-	 bkwvFQip9Q45NRc0MW3CRdMrK3HeKbK74OhXD5vhqFF3Bngd5TJL3W1vV3za3m6jgn
-	 BmG/pTwfkcRUIzSq7Pg1r5vSNUjp96RAydEZHOaMDpheDxVHMuprFxtuFWCteY6LaB
-	 Hfu+7duWCSf2Fkl9ab0QK4HxdGSnHtAzsfsTKsx+FpbRkX9zusUmN+OHPRicekpyjz
-	 qRio8L1eOpwYDNTfywfE1hMwZeNvygRaIteVOnQu7cz9yCZWEbz27NGmyLOztzznku
-	 Epr2534zNX0SA==
+	b=jT1DIgV2YzjBC8UQwtnQqmWeFdIUXX/8cvAVClJS6L1X5P0KrPEY4PesZS99wzBQc
+	 XgcM0osY8q9R0OeTaLeYVWSi8foMkid+yHO5WHQ2c5rF1gqTE2+K3zVJ6u2WYMk1kZ
+	 N/Ri/CurewfvPJxNCrCz6G6A0e14SbJGftDYO0FC6MO9nvypEw7mMRVRRwPD8Vh487
+	 UlSluC2pSvEStA/NapVoQflrDziuJNo/F8W+8C/secGTtyBwjzQ3pMhqTX6GlFTG6y
+	 hp66WWJBbjyyYha1U5ZyA0YlhLs0tI8QvIhe971hKSJZsl0XoI5FCP0PcCtE7jQvZF
+	 QyPHwndKB7T1Q==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6M5LqHzh54;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6M4bQYzh53;
 	Wed, 16 Dec 2026 17:26:35 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 33/58] sched/deadline: Keep a task in the root domain that counts its bandwidth
-Date: Wed, 16 Dec 2026 17:26:13 -0500
-Message-ID: <20261216222630.904622-19-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 32/58] sched/deadline: Move a task's bandwidth to the root domain it runs in
+Date: Wed, 16 Dec 2026 17:26:12 -0500
+Message-ID: <20261216222630.904622-18-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-268997@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <5e82e26bb80cc8ab5eb7ea11dd29e95d6a588f2e.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268997@kernel.org>
+In-Reply-To: <sashiko-outbox-269001@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <4b5bad71690e081c66f05cdcc494cf7f37247ce2.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269001@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,79 +71,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Should the dl_task_bw_span() calls in __set_cpus_allowed_ptr_locked()
-> and __select_fallback_rq() be guarded by unlikely(dl_task(p))?
+> Does placing dl_bw_gen, dl_bw_rebuild_seq, and dl_bw_walking
+> alongside dl_departed_lock and dl_nr_bw_tasks in .bss introduce false
+> sharing on SCHED_DEADLINE wakeups and migrations?
 
-For a task that is not a deadline task, the cost is one call, one
-acquire load and the read of a line that is rarely written. On x86 the
-acquire load is a plain load. These paths already hold the rq lock and
-update the mask. The next version keeps it.
+The reply to this question on v15 still holds. The writes to that line
+come at an admission, a departure, a release, a move to another root
+domain and a rebuild. These are rare next to wakeups. The next version
+keeps the layout.
 
-> Why check cpumask_subset(msk, task_cpu_possible_mask(p)) instead of
-> intersecting msk with task_cpu_possible_mask(p)?
+> When dl_bw_move_blocked(p) skips moving bandwidth here (or in
+> dl_task_bw_elsewhere() and dl_task_move_bw()), does
+> dl_task_rebuild_cpu() actually count the task in the root domain where
+> it is running?
 
-The reply to this question on v15 still holds. On arm64 with mismatched
-32-bit EL0, the task gives up its root domain when one of its CPUs
-cannot run it, even if another one can. With admission control on, patch
-35 refuses most such offlines. A suspend, admission control off, or a
-task of the top cpuset whose user affinity holds only the CPU that goes
-offline still reaches it. The cover letter lists it under Known limits.
+No, not in that case. The task stays counted in the housekeeping root
+domain while it runs in def_root_domain, until its next wakeup, move or
+rebuild. The message of patch 31 states it as a limit, and the cover
+letter asks Juri about this window.
 
-> Can this fallback leave a runnable task with an all-offline
-> p->cpus_mask?
+The comment below the guard holds. During the walk,
+dl_bw_move_blocked() lets the move through for a task that the rebuild
+left out. The walk then finds its dl_bw_gen current.
 
-Yes. The bug is older than this patch. On tip, when no CPU of its mask
-is active, dl_task_offline_migration() also moves the task to an active
-CPU outside its mask. It warns if admission control is on. It does not
-change the mask. A later migrate_enable() then fails to restore
-cpus_ptr, and an offline of that CPU reaches BUG() in
-select_fallback_rq().
+> Can dl_task_bw_elsewhere() move a task's bandwidth into
+> def_root_domain while a newly activating CPU is not yet attached to
+> its final root domain?
 
-The next version will fix it in a patch of its own, before this one,
-with Cc: stable: "sched/deadline: Give a task moved off an offline CPU
-an active mask". dl_task_offline_migration() will give such a task the
-CPUs of its cpuset, or else task_cpu_fallback_mask(), as
-select_fallback_rq() does. This patch then only keeps the task in its
-root domain. Its message will also drop the claim that only a suspend or
-an offline without admission control reaches this fallback. A task of
-the top cpuset whose user affinity holds only the CPU that goes offline
-reaches it too.
+The reply to this question on v15 still holds. The move can happen, but
+the counts follow the task. In that window, the task runs in
+def_root_domain, which then counts it, and dl_bw_def records that side.
+The rebuild counts the task on that side, on a CPU of its mask in
+def_root_domain if it has one. Its wakeups then keep it in that root
+domain (patch 33). What is left is a move into def_root_domain with no
+test for room. The cover letter lists it under Known limits.
 
-> Does cpumask_first_and(cpu_active_mask, span) also need to intersect
-> task_cpu_possible_mask(p)?
+> Should dl_task_bw_elsewhere() and dl_task_move_bw() check
+> task_has_dl_policy(p) so a PI-boosted non-deadline task cannot move
+> its departing bandwidth across root domains?
 
-Yes, in v16, on arm64 with mismatched 32-bit EL0. The next version will
-reach this pick only for a task whose mask has no active CPU, and will
-then give the task a new mask first. Both masks it can take, from the
-cpuset or from task_cpu_fallback_mask(), hold only CPUs that the task
-can run on. The span will be used only if the task can run on all its
-CPUs. Otherwise the task will go to an active CPU of its new mask.
+No. The reply to this question on v15 still holds. The bandwidth moves
+with the task, as for any deadline task. The old root domain no longer
+runs the task, and the new one counts it until the 0-lag time. The new
+one gets it with no test for room. The cover letter lists that under
+Known limits.
 
-> Can reading the live rd->span from dl_task_bw_span() race with a
-> concurrent sched-domain rebuild?
+> Can dl_task_bw_elsewhere() pair a stale dl_bw_cpu with an updated
+> dl_bw_gen and skip a needed bandwidth move?
 
-Yes. The reply to this question on v15 still holds: the task can then
-move to another root domain during a rebuild, and the rebuild counts it
-there with no test for room. The cover letter asks Juri about that
-window. In the next version, the task will no longer run outside its
-mask here. It will get a new mask, and its CPU will come from that mask
-or from a copy of the span. The copy fails if a rebuild started. The
-next version does not change the rest.
+Yes. The reply to this question on v15 still holds. The task then runs
+in one root domain while the other one counts it, until its next wakeup,
+move or rebuild. The cover letter lists this race in its question to
+Juri on that window. The next version does not change this.
 
-> Can this unconditional dl_task_bw_span() lookup on the WF_TTWU fast
-> path be avoided on single-root-domain systems?
+> Does reading cpu_rq(bw_cpu)->rd on every SCHED_DEADLINE wakeup and
+> migration cause remote cacheline bouncing even on a
+> single-root-domain system?
 
-The reply to this question on v15 still holds. It adds a few reads at
-each wakeup of a deadline task, with no lock and no write. On x86,
-neither barrier emits a fence. The next version keeps it.
+The reply to this question on v15 still holds. It adds one read of the
+rq of the CPU recorded with the task, which can miss the cache. It takes
+no lock and writes nothing. The next version keeps it.
 
-> Does falling back to cpumask_first_and_and() here bypass cpudl and
-> capacity checks?
+> Can dl_task_move_bw() race with cpuset_can_attach() and cause
+> cpuset_reserve_dl_bw() to double-count the task's bandwidth and
+> spuriously return -EBUSY?
 
-Yes. The reply to this question on v15 still holds. This applies only
-when the CPU picked is outside the root domain that counts the task: a
-mask that spans two root domains. There, staying in the root domain that
-admitted the task comes first. The next version keeps it.
+Yes, by reading. dl_task_move_bw() does not look at the reservation. If
+the task runs in the destination root domain between the reservation and
+cpuset_reserve_dl_bw(), dl_bw_alloc() tests that root domain with the
+task counted twice. The attach then fails with EBUSY if the root domain
+fits the task once but not twice. The accounting stays right: when the
+reservation passes, set_cpus_allowed_dl() moves nothing, and the whole
+reservation is given back. Patch 33 keeps the task in the root domain
+that counts it. So this needs a task that a rebuild left out, or one
+that already runs outside that root domain. The next version will state
+it in the message of this patch.
 
 Thanks,
 
