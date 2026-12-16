@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797420961;
-	b=QRhlhTRZ/6U+Ovt/tzjmZ/0BJJgNlSHlyWgPetbadDU74MbewOCOr2Q/7Kb01nPMMjlx
-	 lhYykvK7sPNHLtmnvIaEzGALj4+yD0RZ31BgFOS/e2dBLhC0bULeAJh3XMKYUbZ5S3GE2
-	 4NC6WxGLMcNgva3kItT0RV2OPKpQjWXilu3+51MDc/dc1JlJiiE+699KjQbP7krYFxeCt
-	 diDXsgU2EtKQsyGifh4HLRTOu++mUgA+QoEtoyzWZR9pavGWnuNW0y6Cnk9JnLVwzfTFq
-	 PJ7Um6mxQ7SpBg8JohwTVZZYWzjroxQ8MvPSWUFKIR3QovzvlOjOetDz3bctcsNnIcA==
+	b=1G3ygGzl1nRlAqYCwS7Hf3rSKHAVaJHLAj/06vLk7HI3PMsml4bi2zYmT4/YjlyKQti0
+	 BHvRFW2CZPGxfltJoiOgPRIg9VKEOl87+HdpHd9jDemkNv5xWR4CxdWmG7Ly5d7c7bkNp
+	 RAudUBZx6zu1dKXoRcl5ZL3YeAkCV3IQ0XnL1RgD4k1SYFx3Qr7k4LmL94jHu3u6PUf6d
+	 YXBu2eUtm2iVhw/msQG8BciKrrrx/klMPNvcQY0yqUhgd2stp9O+Z1XuFVMJ4eodTx2zx
+	 oRgfcv1yzBB8GJefubNwDwgFEDkemx6kOsSS2S2Ft1Kf7XK8MhdVazA/i1UROK9LUCw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797420961;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ciY3t0761tTzjKmsDlrlzPMTmDs2Yroswz5IIJihK6I=;
-	b=NR5pgbhNtSUwd/uu8h5odMRz6F4MaFiw+4BDq5SXFL2lm448cOiZsf553smnQbdVqsFq
-	 EBSjZ0Qdz/eXJvsraWbdWsZI2ybGfNddXB3bS0I/w4MEvWSKZfO0XM9BegvXEj+CcglnJ
-	 dgSmDjsYWniCYhafWfXsRFmSArxTv0k4SRHcX+yPbbZfTM5gR3Fq5M2TiZ9mP0NzajwOK
-	 IkVYxy7cYl5G7UYhmY0RR25VT8iOoQSPLgMajT1B9024mb5+mRuu9DQkJdtiYy2fD4joS
-	 YTZ8YsXYvn0Ffpq4dfbW63vRdb1VUqyy3D8bghdExGnXTP7Ic82cRBtSK2qq3b8k54Q==
+	bh=+cME9EJ137mbCskyXkjNLuTvmwA89AUjIOjesO9Ooq8=;
+	b=x8snlLFwfHeeBlYN6dvVRDg2BuqKFRRk9cCDR+oyT3PAfpZQRZKqpgcseQs/T1TwBd+b
+	 MGJIjQ/V5/ru404ctvIJ4wy5aZd6Jx/FbeNEJLZRq1bTiDJcRbvVaeT5z6xK1GN018Swc
+	 PWmLLOuC+YGyGM4SAmWw5zUBZ2UGL6NenklTVMmSXioLnagwBSGd2hJPbRjb+lNHO2i3z
+	 um5DzKNk3bSyv6xAqEexa7EcCcMkTrRfmEHT1l4QO7YoX72JGxzYfoRyA796hCH9EmQiu
+	 AjvrhRDP+mjKejyBquudl1UWNHz8cO7cQKIxeHzg90MwXJFKIfXPOuFW5AXQio4kwkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAs3Pw9p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDocrCL2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEB5606A691;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7613E606A33A;
 	Wed, 16 Dec 2026 11:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAs3Pw9p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDocrCL2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797420961;
-	b=Eh8hmYZQEmmBUuihiOkhWKGzLI6Lvb44VqxuKZCPhjBE+BScHZyqZTIYFjLg17m9b2Hh
-	 cBzNtneRLOn+wXXTisDlXczOYACVimJTI62qPV5iX4qCNLf5G3GN058ThtQj4iMpBePK/
-	 sNbBbGcblACx1FGhF2weMBfQoYD5PHB12osiFoO5UmUPW9rPCDAWyfkEfgTOMWngnDqOK
-	 1M98hrOb9+oEyH8Zb73YPjRAl5u83q65R449Thx1a8C5IHnCMtqKqGByPANQG/dWywWts
-	 1jCMlkV3YOtVNg2AgZ2E3RxnHIvWbmA/NHnk9ooi+SjHWcF1kErzYnYQD49c4T2I+5g==
+	b=11D4hI6X2ce1MEp+SYs6+qHQHOUsmNGIUsnYLhQInZ7k6hV1ruUVJ+9l/AqwJ4n75nTU
+	 CsBmfDIiLmxlJrICt+XhDftWb3M5DuaPBnOwvMNc5QzfSz7HhFKLD4/jKBiOHDhlZ5qoO
+	 uLJyyqQgdGt0pniUYlfc3GS43aOqgLAFfKzQrzyxyN0uLYKe0X1SFLvJ/bR9f/7nGsJN8
+	 XXwZNlF6+HwZkym9LRIJzP+Q++CZlJEZKXnwYOvBLgqfAN4RYVy4De9AXZQxapdbj+YBW
+	 T6588WuNH+hwU7+tl34JD28Na7J2gvnIy69FUOaNRmIXZFivTDrTiEVxfmaYu9ikiaw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797420961;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ciY3t0761tTzjKmsDlrlzPMTmDs2Yroswz5IIJihK6I=;
-	b=xe9Ct3z4wvN+vUL6zFOK4iPJkwgM3CHnYzavQ0Wzj9Wc6jjgWpUltegS3pKzfmOTKCKf
-	 +fbC8B3nEcVBEmpeMXd3LPVND7eMsz/Aiqa9ufxuKFKoysjfe4vAJkOCLNjOHARRFyar1
-	 yL03F1yTnRWywpMnxf2d/QrAHf1jeZtwcGagF6NhRCLY+eL5qLS3JgqO+XTUqlhDQ7ex6
-	 mdxIRpuXJmqE69NcIfVgIs2fJtq0TvgI/MBWQ6nTCOcW714jG4hxMSjvf0+J/vMQCQh+Q
-	 uRULbFAHoICSOhkbjlRtf2VMjLGD1fDjaP+qi7DX0Q3+EXhYe5uahdMdXdItB3wC93Q==
+	bh=+cME9EJ137mbCskyXkjNLuTvmwA89AUjIOjesO9Ooq8=;
+	b=eU+QD5SbSO0PZ4BDst0cNqR8g9MdlEckZ8JilAtAw1cr7OjCEd3m6WGlxERMHQrb1Xm8
+	 gAILN6as3d3p+korrzi3bSZBSi64yWI65qG7aReKOg7T12+e5r+QonNG4IZ6PFDBJun/y
+	 OADoM8uTq9PLjzc/F0R0EaPJxLGmhDh9M4WO4oEm5eQ1obG4rl6O6s+nagMehzyGYrWYV
+	 7fiEW+bSfCV7FXFosLlc4DGL0x0rksEfC6UzriXn6LctH8wCRIt9uwkXjAkF5292EQWFQ
+	 r2BMfBipJXHHxqoYp7Xa0uVTYmNR4h0IVQEyjDxsU1gYtUHZDAy8CgKgeQZlcRar8tw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 76C1C1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id B1BA21F01567;
 	Wed, 16 Dec 2026 11:36:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797420961;
-	bh=ciY3t0761tTzjKmsDlrlzPMTmDs2Yroswz5IIJihK6I=;
+	bh=+cME9EJ137mbCskyXkjNLuTvmwA89AUjIOjesO9Ooq8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oAs3Pw9p3aoM44atKhri0C0z01pkSGKIP7DqHLDdBaMRIUkMwzcXiKJv7GMvGv3dp
-	 l0AyP5xpNPYHzMLkWuZyivD51lFMaSttO8nCgM1wVyADXhXvFQ2xRXg4Mz988z+Qlk
-	 qTaDtakJnrA8wN4zv3NnLNm9daVS2TuK8OwjjngIzUX7VScIzkAl0FFTjyHzERrdGY
-	 SzsnO/GVfGk5k9nFk/hQNZ7EcbNnaKb8VAJInIaBNzcKgGTsyeChfExqekYp90B5Fh
-	 aXD1skHdNAF35CVQGlObYqFszIBTNAAlZYp+fpNBVCslWa7h4fPcSGg9aOz7N4fRW6
-	 0rUl+Z6lda/+Q==
+	b=iDocrCL2vxK4hz2ti4dZf0Ong/FucoBwMXlsDq2B+vxZk4QRHqft3GMWsDfPru9uL
+	 PKrryFOTGYUg6+mppw1/MCvN1pqUwUwyfpCckU5FQ52K1uvDoSvIfwFjscGNy/Utzk
+	 2DMnLpcF25FP9i6v2WfBb53sI+cKAuBXljMWNpT6GsRLqZpA6fSZDa49FHKD0xnjZL
+	 hSyAW0EKrYueBhZ1WP6g2nUiBhlzBRmNJhHRJ36KfK9o4KmbL8zZs+7O0T5pU1S1v3
+	 jIphIh5qQouRN04Rd8vMm4ekwsRwwxT5scRTZZBDOL/BVYEY6vpmxdCWYW65WVcWrp
+	 StHxGZrd1hHyA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 02FD15466A;
+	by lkml.kernel.org (Postfix) with ESMTP id 3E84A54672;
 	Wed, 16 Dec 2026 11:36:00 +0000 (UTC)
 From: Alexandru Marc Serdeliuc via B4 Relay <devnull+serdeliuk.yahoo.com@kernel.org>
-Date: Wed, 16 Dec 2026 12:37:03 +0100
-Subject: [PATCH 2/3] platform: arm64: Add a driver for the EC of the ASUS
- Zenbook A14 UX3407QA
+Date: Wed, 16 Dec 2026 12:37:04 +0100
+Subject: [PATCH 3/3] arm64: dts: qcom: x1p42100-asus-zenbook-a14: Add the
+ embedded controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-b4-asus-hamoa-ec-v1-2-54a0ac6944de@yahoo.com>
+Message-Id: <20261216-b4-asus-hamoa-ec-v1-3-54a0ac6944de@yahoo.com>
 References: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
 In-Reply-To: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,11 +97,11 @@ Cc: platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797421021; l=12584;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797421021; l=976;
  i=serdeliuk@yahoo.com; s=20240326; h=from:subject:message-id;
- bh=gxvH3uxxw9Jq9cGNY07mFOSU3C+8RATNXmMh1srpT70=;
- b=Z0Td3VEe8Sp0GE0CcydUTeSGXDtksZJxh4uS9SpQVnpbxfuUOWrS72WLynE/CBIRu2+n4sEb4
- +ZRHkH8elqFA2vWFJda1VfLGgy67ErPw4MfbH094NzJamaS/K0xFR8k
+ bh=57KCuGZoGu3foa3Fkkr3yPCYOfDlii7GTOgdXb8H7QE=;
+ b=wPhS72m76yX2lYLooeGlFlOjgyDTlQASpzM+eHYmvIf+GW9k6QpRBlCDpSbJG1qIurFpA8A78
+ kuo4PQlGNNSAAekWrnSN41dwxVS4jRUbGSpGbn4uOz9OQpP0pqL2G76
 X-Developer-Key: i=serdeliuk@yahoo.com; a=ed25519;
  pk=aWyveUE11qfDOOlRIFayXukrNn39BvZ9k9uq94dAsgY=
 X-Endpoint-Received: by B4 Relay for serdeliuk@yahoo.com/20240326 with
@@ -112,416 +112,32 @@ Content-Transfer-Encoding: 7bit
 
 From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 
-The Zenbook A14 with a Snapdragon X1 (UX3407QA) has an ITE embedded
-controller with ASUS firmware at 0x5b. It is the same custom ASUS
-interface that asus-glymur-ec uses on the Snapdragon X2 models, but the
-Qualcomm derived interface at 0x76 is missing. Its version, event, RAM
-and temperature reads return 0xff or wrong values on this machine, so
-asus-glymur-ec cannot be used.
-
-Add a driver for the keyboard backlight. The mailbox access and the
-backlight commands are the same as in asus-glymur-ec.
-
-The backlight key (Fn+F4) arrives from the HID keyboard as
-KEY_KBDILLUMTOGGLE, so userspace could only switch the light off and on.
-Watch for the key with an input handler, step through the four levels
-like asus-wmi does on x86, and report the new level with
-LED_BRIGHT_HW_CHANGED.
-
-Tested on a UX3407QA with GNOME, including suspend and resume.
+Describe the embedded controller at 0x5b on i2c5. It is added only for
+the X1P42100 variant (UX3407QA), the one it was tested on.
 
 Signed-off-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 ---
- MAINTAINERS                            |   7 +
- drivers/platform/arm64/Kconfig         |  15 ++
- drivers/platform/arm64/Makefile        |   1 +
- drivers/platform/arm64/asus-hamoa-ec.c | 322 +++++++++++++++++++++++++++++++++
- 4 files changed, 345 insertions(+)
+ arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14.dtsi | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4554c68108289c910b8ba1d336a1d8237a..713db73ee5dc20abc3c95793750ea95b540797b2 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4255,6 +4255,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	drivers/hwmon/asus_wmi_sensors.c
+diff --git a/arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14.dtsi b/arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14.dtsi
+index b5226c1ae370a1278c476941d0d037b3e1318f90..8f55fd2a5fe27e16c6557ca70d6342c67bddc17f 100644
+--- a/arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14.dtsi
++++ b/arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14.dtsi
+@@ -86,6 +86,13 @@ &gpu_zap_shader {
+ 	firmware-name = "qcom/x1p42100/ASUSTeK/zenbook-a14/qcdxkmsucpurwa.mbn";
+ };
  
-+ASUS ZENBOOK A14 (SNAPDRAGON X1) EMBEDDED CONTROLLER DRIVER
-+M:	Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
-+L:	platform-driver-x86@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/embedded-controller/asus,zenbook-a14-ux3407qa-ec.yaml
-+F:	drivers/platform/arm64/asus-hamoa-ec.c
-+
- ASYMMETRIC KEYS
- M:	David Howells <dhowells@redhat.com>
- M:	Lukas Wunner <lukas@wunner.de>
-diff --git a/drivers/platform/arm64/Kconfig b/drivers/platform/arm64/Kconfig
-index 3f879410b311f5d172d08e765c85c3c296aa1f59..055cd40fae8efd5c82f41044c505ac6a692661ea 100644
---- a/drivers/platform/arm64/Kconfig
-+++ b/drivers/platform/arm64/Kconfig
-@@ -33,6 +33,21 @@ config EC_ACER_ASPIRE1
- 	  laptop where this information is not properly exposed via the
- 	  standard ACPI devices.
- 
-+config EC_ASUS_HAMOA
-+	tristate "ASUS Zenbook A14 (Snapdragon X1) Embedded Controller driver"
-+	depends on ARCH_QCOM || COMPILE_TEST
-+	depends on I2C
-+	depends on INPUT
-+	select NEW_LEDS
-+	select LEDS_CLASS
-+	help
-+	  Say M or Y here to enable the EC driver for the ASUS Zenbook A14
-+	  with a Snapdragon X1 (UX3407QA). It provides the keyboard backlight,
-+	  with Fn+F4 stepping through its levels.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called asus-hamoa-ec.
-+
- config EC_ASUS_GLYMUR
- 	tristate "ASUS Zenbook A16 (Qualcomm) Embedded Controller driver"
- 	depends on ARCH_QCOM || COMPILE_TEST
-diff --git a/drivers/platform/arm64/Makefile b/drivers/platform/arm64/Makefile
-index 3bc3d4669c27bdd097945e406a2c20495d3cb1fc..05ce840afc85b0a40479e423862d45f9362486d2 100644
---- a/drivers/platform/arm64/Makefile
-+++ b/drivers/platform/arm64/Makefile
-@@ -7,6 +7,7 @@
- 
- obj-$(CONFIG_EC_ACER_ASPIRE1)	+= acer-aspire1-ec.o
- obj-$(CONFIG_EC_ASUS_GLYMUR) += asus-glymur-ec.o
-+obj-$(CONFIG_EC_ASUS_HAMOA) += asus-hamoa-ec.o
- obj-$(CONFIG_EC_HUAWEI_GAOKUN)	+= huawei-gaokun-ec.o
- obj-$(CONFIG_EC_LENOVO_YOGA_C630) += lenovo-yoga-c630.o
- obj-$(CONFIG_EC_LENOVO_THINKPAD_T14S) += lenovo-thinkpad-t14s.o
-diff --git a/drivers/platform/arm64/asus-hamoa-ec.c b/drivers/platform/arm64/asus-hamoa-ec.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..875d0b56005b637df8a43327edca1535aff8ce5c
---- /dev/null
-+++ b/drivers/platform/arm64/asus-hamoa-ec.c
-@@ -0,0 +1,322 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Embedded Controller driver for the ASUS Zenbook A14 with a Snapdragon X1
-+ * (UX3407QA).
-+ *
-+ * The EC is an ITE chip with ASUS firmware. It has a single I2C interface at
-+ * 0x5b, the same one as the custom ASUS interface on the Snapdragon X2 models
-+ * (see asus-glymur-ec.c, which this driver is based on). The Qualcomm derived
-+ * interface at 0x76 of the X2 models does not exist here.
-+ *
-+ * Registers are read and written in pages: write the page and the register
-+ * to 0x10, then read or write the data byte at 0x11. Commands go through a
-+ * mailbox on page 0xc4, the same way the ACPI tables of the laptop do it.
-+ */
-+
-+#include <linux/cleanup.h>
-+#include <linux/container_of.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/i2c.h>
-+#include <linux/input.h>
-+#include <linux/leds.h>
-+#include <linux/lockdep.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/slab.h>
-+
-+#define ASUS_EC_REQ_REG			0x10
-+#define ASUS_EC_RESP_REG		0x11
-+
-+#define ASUS_EC_PAGE_MAILBOX		0xc4
-+ #define ASUS_EC_MBOX_REG_CMD		0x30
-+ #define ASUS_EC_MBOX_REG_SUBCMD	0x31
-+ #define ASUS_EC_MBOX_REG_DATA		0x32
-+
-+#define ASUS_EC_MBOX_CMD_KBD		0x01
-+ #define ASUS_EC_MBOX_SUBCMD_KBD_EN	0x81
-+  #define ASUS_EC_MBOX_DATA_KBD_EN	0x04
-+ #define ASUS_EC_MBOX_SUBCMD_KBD_LVL	0x87
-+
-+#define ASUS_EC_KBD_MAX_BRIGHTNESS	3
-+
-+static const u8 asus_ec_kbd_levels[] = {
-+	[0] = 0x00,
-+	[1] = 0x55,
-+	[2] = 0xaa,
-+	[3] = 0xff,
++&i2c5 {
++	embedded-controller@5b {
++		compatible = "asus,zenbook-a14-ux3407qa-ec";
++		reg = <0x5b>;
++	};
 +};
 +
-+struct asus_ec {
-+	struct i2c_client *client;
-+	/* Serializes all EC access, a mailbox command takes several transfers */
-+	struct mutex lock;
-+	struct led_classdev kbd_led;
-+	struct input_handler kbd_handler;
-+};
-+
-+static int asus_ec_readb(struct asus_ec *ec, u8 page, u8 reg, u8 *out)
-+{
-+	u8 sel[2] = { page, reg };
-+	int ret;
-+
-+	lockdep_assert_held(&ec->lock);
-+
-+	ret = i2c_smbus_write_i2c_block_data(ec->client, ASUS_EC_REQ_REG,
-+					     sizeof(sel), sel);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = i2c_smbus_read_byte_data(ec->client, ASUS_EC_RESP_REG);
-+	if (ret < 0)
-+		return ret;
-+
-+	*out = ret;
-+
-+	return 0;
-+}
-+
-+static int asus_ec_writeb(struct asus_ec *ec, u8 page, u8 reg, u8 data)
-+{
-+	u8 sel[2] = { page, reg };
-+	int ret;
-+
-+	lockdep_assert_held(&ec->lock);
-+
-+	ret = i2c_smbus_write_i2c_block_data(ec->client, ASUS_EC_REQ_REG,
-+					     sizeof(sel), sel);
-+	if (ret < 0)
-+		return ret;
-+
-+	return i2c_smbus_write_byte_data(ec->client, ASUS_EC_RESP_REG, data);
-+}
-+
-+static int asus_ec_wait_mailbox(struct asus_ec *ec)
-+{
-+	int ret, tries;
-+	u8 status;
-+
-+	lockdep_assert_held(&ec->lock);
-+
-+	for (tries = 5; tries > 0; tries--) {
-+		ret = asus_ec_readb(ec, ASUS_EC_PAGE_MAILBOX,
-+				    ASUS_EC_MBOX_REG_CMD, &status);
-+		if (ret < 0)
-+			return ret;
-+		if (!status)
-+			return 0;
-+		usleep_range(5000, 6000);
-+	}
-+
-+	return -ETIMEDOUT;
-+}
-+
-+static int asus_ec_mailbox_write(struct asus_ec *ec, u8 cmd, u8 sub, u8 data)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&ec->lock);
-+
-+	ret = asus_ec_wait_mailbox(ec);
-+	if (ret < 0)
-+		return ret == -ETIMEDOUT ? -EBUSY : ret;
-+
-+	ret = asus_ec_writeb(ec, ASUS_EC_PAGE_MAILBOX, ASUS_EC_MBOX_REG_SUBCMD, sub);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = asus_ec_writeb(ec, ASUS_EC_PAGE_MAILBOX, ASUS_EC_MBOX_REG_DATA, data);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = asus_ec_writeb(ec, ASUS_EC_PAGE_MAILBOX, ASUS_EC_MBOX_REG_CMD, cmd);
-+	if (ret < 0)
-+		return ret;
-+
-+	return asus_ec_wait_mailbox(ec);
-+}
-+
-+static int asus_ec_kbd_led_set(struct led_classdev *led,
-+			       enum led_brightness brightness)
-+{
-+	struct asus_ec *ec = container_of(led, struct asus_ec, kbd_led);
-+	int ret;
-+
-+	if (brightness > ASUS_EC_KBD_MAX_BRIGHTNESS)
-+		brightness = ASUS_EC_KBD_MAX_BRIGHTNESS;
-+
-+	guard(mutex)(&ec->lock);
-+
-+	/* Take the backlight over from the HID side of the EC */
-+	ret = asus_ec_mailbox_write(ec, ASUS_EC_MBOX_CMD_KBD,
-+				    ASUS_EC_MBOX_SUBCMD_KBD_EN,
-+				    ASUS_EC_MBOX_DATA_KBD_EN);
-+	if (ret < 0)
-+		return ret;
-+
-+	return asus_ec_mailbox_write(ec, ASUS_EC_MBOX_CMD_KBD,
-+				     ASUS_EC_MBOX_SUBCMD_KBD_LVL,
-+				     asus_ec_kbd_levels[brightness]);
-+}
-+
-+/*
-+ * The backlight key comes from the HID keyboard, not from the EC. Watch for
-+ * it on the input devices, go one level up and from the highest back to off,
-+ * and keep the key from userspace, so it does not toggle the light as well.
-+ */
-+static bool asus_ec_kbd_filter(struct input_handle *handle, unsigned int type,
-+			       unsigned int code, int value)
-+{
-+	struct asus_ec *ec = handle->private;
-+	struct led_classdev *led = &ec->kbd_led;
-+	unsigned int level;
-+
-+	if (type != EV_KEY || code != KEY_KBDILLUMTOGGLE)
-+		return false;
-+
-+	if (value == 1) {
-+		level = (led->brightness + 1) % (led->max_brightness + 1);
-+		led_set_brightness(led, level);
-+		led_classdev_notify_brightness_hw_changed(led, level);
-+	}
-+
-+	return true;
-+}
-+
-+static int asus_ec_kbd_connect(struct input_handler *handler,
-+			       struct input_dev *dev,
-+			       const struct input_device_id *id)
-+{
-+	struct input_handle *handle;
-+	int ret;
-+
-+	handle = kzalloc_obj(*handle, GFP_KERNEL);
-+	if (!handle)
-+		return -ENOMEM;
-+
-+	handle->dev = dev;
-+	handle->handler = handler;
-+	handle->name = handler->name;
-+	handle->private = container_of(handler, struct asus_ec, kbd_handler);
-+
-+	ret = input_register_handle(handle);
-+	if (ret)
-+		goto err_free;
-+
-+	ret = input_open_device(handle);
-+	if (ret)
-+		goto err_unregister;
-+
-+	return 0;
-+
-+err_unregister:
-+	input_unregister_handle(handle);
-+err_free:
-+	kfree(handle);
-+	return ret;
-+}
-+
-+static void asus_ec_kbd_disconnect(struct input_handle *handle)
-+{
-+	input_close_device(handle);
-+	input_unregister_handle(handle);
-+	kfree(handle);
-+}
-+
-+static const struct input_device_id asus_ec_kbd_ids[] = {
-+	{
-+		.flags = INPUT_DEVICE_ID_MATCH_EVBIT | INPUT_DEVICE_ID_MATCH_KEYBIT,
-+		.evbit = { BIT_MASK(EV_KEY) },
-+		.keybit = { [BIT_WORD(KEY_KBDILLUMTOGGLE)] = BIT_MASK(KEY_KBDILLUMTOGGLE) },
-+	},
-+	{}
-+};
-+
-+static void asus_ec_kbd_handler_unregister(void *data)
-+{
-+	input_unregister_handler(data);
-+}
-+
-+static int asus_ec_kbd_handler_register(struct device *dev, struct asus_ec *ec)
-+{
-+	int ret;
-+
-+	ec->kbd_handler.filter = asus_ec_kbd_filter;
-+	ec->kbd_handler.connect = asus_ec_kbd_connect;
-+	ec->kbd_handler.disconnect = asus_ec_kbd_disconnect;
-+	ec->kbd_handler.name = "asus-hamoa-ec";
-+	ec->kbd_handler.id_table = asus_ec_kbd_ids;
-+
-+	ret = input_register_handler(&ec->kbd_handler);
-+	if (ret)
-+		return ret;
-+
-+	return devm_add_action_or_reset(dev, asus_ec_kbd_handler_unregister,
-+					&ec->kbd_handler);
-+}
-+
-+static int asus_hamoa_ec_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct asus_ec *ec;
-+	int ret;
-+
-+	ec = devm_kzalloc_obj(dev, *ec);
-+	if (!ec)
-+		return -ENOMEM;
-+
-+	ec->client = client;
-+	i2c_set_clientdata(client, ec);
-+
-+	ret = devm_mutex_init(dev, &ec->lock);
-+	if (ret)
-+		return ret;
-+
-+	/* Make sure the EC answers before registering anything */
-+	scoped_guard(mutex, &ec->lock)
-+		ret = asus_ec_wait_mailbox(ec);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "EC mailbox not ready\n");
-+
-+	ec->kbd_led.name = "asus::kbd_backlight";
-+	ec->kbd_led.max_brightness = ASUS_EC_KBD_MAX_BRIGHTNESS;
-+	ec->kbd_led.brightness_set_blocking = asus_ec_kbd_led_set;
-+	ec->kbd_led.flags = LED_CORE_SUSPENDRESUME | LED_BRIGHT_HW_CHANGED;
-+
-+	ret = devm_led_classdev_register(dev, &ec->kbd_led);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to register keyboard LED\n");
-+
-+	ret = asus_ec_kbd_handler_register(dev, ec);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to watch the backlight key\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id asus_hamoa_ec_of_match[] = {
-+	{ .compatible = "asus,zenbook-a14-ux3407qa-ec" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, asus_hamoa_ec_of_match);
-+
-+static const struct i2c_device_id asus_hamoa_ec_id[] = {
-+	{ "asus-hamoa-ec" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(i2c, asus_hamoa_ec_id);
-+
-+static struct i2c_driver asus_hamoa_ec_driver = {
-+	.driver = {
-+		.name = "asus-hamoa-ec",
-+		.of_match_table = asus_hamoa_ec_of_match,
-+	},
-+	.probe = asus_hamoa_ec_probe,
-+	.id_table = asus_hamoa_ec_id,
-+};
-+module_i2c_driver(asus_hamoa_ec_driver);
-+
-+MODULE_AUTHOR("Alexandru Marc Serdeliuc");
-+MODULE_DESCRIPTION("ASUS Zenbook A14 (Snapdragon X1) Embedded Controller driver");
-+MODULE_LICENSE("GPL");
+ &pcie4_port0 {
+ 	wifi@0 {
+ 		compatible = "pci17cb,1103";
 
 -- 
 2.51.0
