@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453657;
-	b=nPAZc7EFRgofdCBELqXHbjlorWbZMSOZ8YATeTTCBHiW6mVH83KU7+H3kDlwDT8I636D
-	 BjqPHi4RUveiaoeWQLlWIlLj13Gel8n4d0cHefBufTAhQewYA2u/KwkC7ZkxSabPt+/nP
-	 2+b8xKbyd78hQzY8Hw9BPH1CWaSa1keAfc46lvXzrPY3D3Wzb7nOtsyokCqITBdQFxwTX
-	 ZiLPyElRfk9W1JZPImKerKR4RKsVn5cTcLFZX7tPTm+AaMNjhhOCosyJN0MZ9e9VZLkiu
-	 SLsf8OYlFWfh5giDyf8EF8xJn5lJwJgGFngUGtP41V3Ad0KAA9lJe2xxhVXqqQ8kTHQ==
+	t=1797453659;
+	b=4kJJgjoKTLhzDUmF6LjhGxfNrQy8oJIHHe+/suB9tIKfb1GovAkTt3sbD5gAnIX9gObu
+	 BDk9MpMBTE+ytRncC9ubqKMy+mlJYOymePgEZhxMBwyKh4cxU/Om7aOvJECTnDDPgIAY4
+	 EbXEfL3XkdDjyOfdINm8xrSEpX9XWQdQHSv6vlyOALn9F7RUwwZJhPFc6BMPq+b/6JhQg
+	 lToLkIs26Cf1S64Si1L54qC5dgP1uipCy9B00vY7T5OWFztal14GcLLa8fPV5dcJaE0wx
+	 UzZrU5Wyr/W5qbi6vjq7DLJGzSHnMPkCxYw90aChbfQyaWOyk4WaVb4TQzzlFxtZW0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453657;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4IVgpcGWu7F8iB5H9GN0aP0v09ClD+alUPEGXP/mHWI=;
-	b=MWZdvKbhEsvdvtAg/i6TdN5v0GVud1MIfTliivsa8cKr9yf8vrN+zOf3ANJFOt28ET7y
-	 kRez83ELc7o3CgGn5c8qL+VhXTAw4A9juji9YGdA/ZWLWDhjaXKJaR0iC5OsFHwEwP+6P
-	 iN16cdP10ytbz2EvvOeF5bSnHZGBg5/lcIEvLnhQKQrtH1ts61UyIQ25WoRSkl9YmxSR3
-	 SZubOyzUZhsGPke6DbnItNoOKWvO6BtxjFOSKSn2xmdzZagrwEkXkAmCGOwqesDoJ18S/
-	 dEXMdM7w0bH1gwCAQtijUuHHJ6FeS+WVSqqSza7Amotg+c3SgGsaYWycVy/aXDuUyVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453659;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kmkEBM625SmNQom0vijJijh2xv1pg0F7cJxIdID377g=;
+	b=wH2nT4TjWX0+28N4VezOM1utGnLkz6Gm4sR134nDSuMlCU1DnM2EXmImDqA1Ew0hhuxW
+	 KvGprOP4Z9ezGfBl6apK9yAud0lMnMwM86dGhbwFTId6ZRKGI0CHDkdcqcT7LPGbzvmyh
+	 C1/eOF/RwdL+X8kDOE9ARODVmVUuCCbg23eybc+ZjNyseqqRh7YnEJ6TYkoFVm9nu1xy4
+	 plXw2lP1BFsd0jVnkrNx8uZZxiYADNUlkraARqS17Vs3WwHy0wxWAg7SVw7OfDtcpR2YY
+	 MyRD2k7mE/BOJu7PwDBWx2aSQf4+JdJnkbE6ILfF56mikMtnoXEvkDORb076LIVIEjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=gGVJ2SoX;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VQefr9Ph;
+	arc=none smtp.remote-ip=91.218.175.46
+Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9FF606A6A0;
-	Wed, 16 Dec 2026 20:40:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F9FF606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD75606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD75606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=gGVJ2SoX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=4IVgpcGWu7F8iB5H9GN0aP0v09ClD+alUPEGXP/mHWI=; b=gGVJ2SoX1WEBD78dcSLNtXXQp/
-	Z0dEpgO3McqLl0zTQzs/NSI3vZf3XN+fm8Su7cY8HG56nLz6uyF9iOMXUKURrpghW1WxE2ykuwr3a
-	p4gvFaHVfTXpd9dhg1E2QW6K7xtu1JmugwRlfBeAlM5u1ODtYyGqAcEKA5YQ9TzySZq65jh2HygFS
-	Jy7iujT/1JCc0yyj6xaW6DT1Jrs7ERtLkkSBja4r8QlX6HeOH7a+yok+mouirU7dQE5R1Gj7rpSdh
-	Ht40YYWZN3uUKkpYO+13A0pzlmiGbgCDQAtVrlpWiYIpgKaNk0LETlegJly5pAAN4QsfmYdZ0RvYx
-	lLL+LB9OZJIzrwTNVMLjVBEfm8Clmuo2jOrM/GzlDr1KME+wyUBrf8lPzgUU1oMmEvx6PRcP5+ta3
-	gOVdnBKrRvPv8AAmEAe9wRXrEwiOxusXilO07p8qMFPB5JKOLSBWJiuxPW6AMSVszP94K1XXc/528
-	U/UyScnbgv5tFTUGgcR01dcK;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xdvnu-00000003og4-1DvG;
-	Wed, 16 Dec 2026 20:40:50 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Eduard Zateev <hackerowskiy@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 05/24] smb: client: let the decrypt offload work hold a TCP_Server_Info reference
-Date: Wed, 16 Dec 2026 21:39:36 +0100
-Message-ID: <c39179219b2996ec7ff2bcf94223ba94a32591b5.1797453367.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797453367.git.metze@samba.org>
-References: <cover.1797453367.git.metze@samba.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VQefr9Ph
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XF615EsEEJn0lJuq+8odfCvxPbQg4zcECIjofS3XatY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797453655; v=1; x=1798058455;
+ b=VQefr9Ph2q1BvLbwt4jvXNqskcIvSnKSRg8n7wcNRqG42jtBDiVa3oK64sDrUkYgf1x3pMjL
+ 4612xLmHTPL02iaj3RZRwcbsPZ5/07Xx+LMgLzObj1Z/+2xxKHUK5p+3Ah98lWf3j6GcIRp1NI7
+ xxtqlVMfX30LTGCiuhshxdEo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fc7e7da34de9970b;
+	Wed, 16 Dec 2026 20:40:54 +0000
+X-Mizu-Trace-ID: fc7e7da34de9970b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fd7d58e2-83bb-461d-9bb9-73de94a2864e@linux.dev>
+Date: Wed, 16 Dec 2026 20:40:54 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,82 +58,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] sched/fair: Ignore marginal capacity gaps in asym idle
+ selection
+To: Andrea Righi <arighi@nvidia.com>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>, Chen Yu <yu.c.chen@intel.com>,
+ Arnav Aghav <aghav@meta.com>, James Buck <jbuck2005.linux@outlook.com>,
+ linux-kernel@vger.kernel.org
+References: <20261216174419.2427463-1-arighi@nvidia.com>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <20261216174419.2427463-1-arighi@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-receive_encrypted_read() queues smb2_decrypt_offload() on decrypt_wq
-with a bare server pointer. The work doesn't own a mid reference until
-smb2_find_dequeue_mid() found the mid, but it uses the server before
-that for decrypt_raw_data() and server->lstrp.
 
-clean_demultiplex_info() doesn't wait for decrypt_wq, so cifsd can
-drop its server reference, which can be the last one, before the work
-runs or while it runs.
 
-Take a server reference before queueing the work and drop it at the
-end of the work.
+On 16/12/2026 09:44, Andrea Righi wrote:
+> On asym CPU capacity systems, util_fits_cpu() requires a ~20% margin
+> between the task utilization and the CPU capacity. When CPU capacities
+> differ by only a few percent, tasks with utilization above ~80% can't
+> fit on any CPU.
+> 
+> Such a task never passes asym_fits_cpu(), so select_idle_sibling() skips
+> all its fast paths (target, prev, recent_used_cpu) and every wakeup
+> falls back to select_idle_capacity(), which scans the whole
+> sd_asym_cpucapacity domain looking for the idle CPU with the largest
+> capacity. That costs scan time and drags the task to whichever CPU
+> happens to have a slightly higher capacity, regardless of cache
+> locality, while the load balancer would never move the task for such a
+> small difference (capacity_greater() requires a ~5% margin to migrate a
+> misfit task).
+> 
+> Treat a CPU as a fit for the idle selection when no CPU the task is
+> allowed to run on is capacity_greater() than it. Use capacity_of(), so a
+> CPU under significant RT/IRQ/thermal pressure is still not considered a
+> fit. On systems with clearly distinct capacities (e.g., big.LITTLE)
+> smaller CPUs are not affected, a heavy task simply stops the scan at the
+> first idle big CPU instead of scanning the whole domain for an equally
+> big one.
+> 
+> Tested on an NVIDIA Vera system (2 sockets x 88 cores x SMT2, CPPC
+> capacities between 999 and 1024), 10 rounds:
+> 
+>                                         before     after
+>   schbench -m 4 -t 22           (rps)     6862      7134
+>                        wake p99 (us)       910        31
+>   schbench -m 4 -t 44           (rps)    12799     13853
+>                        wake p99 (us)      2209        69
+>   schbench -m 4 -t 88           (rps)    12299     12321
+>                        wake p99 (us)       802       628
+>   hackbench pipe   -g 8         (s)       7.21      5.12
+>   hackbench thread -g 8         (s)       8.43      7.73
+>   hackbench thread -g 16        (s)      15.75     15.31
+> 
+> Signed-off-by: Andrea Righi <arighi@nvidia.com>
+> ---
+>  kernel/sched/fair.c | 46 +++++++++++++++++++++++++++++++++++++--------
+>  1 file changed, 38 insertions(+), 8 deletions(-)
+> 
 
-Fixes: 482c117c6dbe ("smb: client: hold server info until cifsd exits")
-Fixes: 35cf94a39728 ("smb3: allow parallelizing decryption of reads")
-Cc: stable@vger.kernel.org
-Cc: Eduard Zateev <hackerowskiy@gmail.com>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/client/smb2ops.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 91a32920aeab..a9c8f9974635 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5416,6 +5416,21 @@ static void smb2_decrypt_offload(struct work_struct *work)
- }
- 
- 
-+/*
-+ * The worker runs independently of cifsd, which can exit and drop its
-+ * server reference meanwhile, so receive_encrypted_read() takes one for
-+ * the worker, which is dropped after smb2_decrypt_offload() freed dw.
-+ */
-+static void smb2_decrypt_offload_work(struct work_struct *work)
-+{
-+	struct smb2_decrypt_work *dw = container_of(work,
-+				struct smb2_decrypt_work, decrypt);
-+	struct TCP_Server_Info *server = dw->server;
-+
-+	smb2_decrypt_offload(work);
-+	cifs_tcp_server_put(server);
-+}
-+
- static int
- receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
- 		       int *num_mids)
-@@ -5431,7 +5446,7 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
- 	dw = kzalloc_obj(struct smb2_decrypt_work);
- 	if (!dw)
- 		return -ENOMEM;
--	INIT_WORK(&dw->decrypt, smb2_decrypt_offload);
-+	INIT_WORK(&dw->decrypt, smb2_decrypt_offload_work);
- 	dw->server = server;
- 
- 	*num_mids = 1;
-@@ -5491,6 +5506,8 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
- 		dw->buf = server->smallbuf;
- 		server->smallbuf = (char *)cifs_small_buf_get();
- 
-+		/* dropped by smb2_decrypt_offload_work() */
-+		cifs_tcp_server_get(server);
- 		queue_work(decrypt_wq, &dw->decrypt);
- 		*num_mids = 0; /* worker thread takes care of finding mid */
- 		return -1;
--- 
-2.43.0
+Tested on NVIDIA Grace (72 cores, no SMT, CPPC capacities 1004-1024).
+No regressions in schbench or hackbench. In these runs it rarely
+triggers, because task util stays below the fits_capacity() threshold,
+so it doesn't change Grace's idle-hit rate.
+
+Tested-by: Usama Arif <usama.arif@linux.dev>
+
+
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index 96e6a3b1b38ca..e0de112008a2c 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -8998,6 +8998,33 @@ enum asym_fits_state {
+>  	ASYM_IDLE_CORE_BIAS = -3,
+>  };
+>  
+> +/*
+> + * util_fits_cpu() for idle CPU selection on asymmetric CPU capacity systems.
+> + *
+> + * A task that does not fit @cpu is still considered a fit when no CPU it is
+> + * allowed to run on is meaningfully bigger, by the same margin the load
+> + * balancer requires to move a misfit task (see capacity_greater()): looking
+> + * further cannot give the task more capacity, it only costs scan time and
+> + * cache locality.
+> + *
+> + * Without this, when CPU capacities differ only by a few percent, a task with
+> + * a utilization above ~80% fits no CPU at all: it never takes the fast paths
+> + * of select_idle_sibling() and every wakeup scans the whole asym domain to
+> + * chase the biggest idle CPU.
+> + */
+> +static inline int asym_idle_fits_cpu(struct task_struct *p, unsigned long util,
+> +				     unsigned long util_min,
+> +				     unsigned long util_max, int cpu)
+> +{
+> +	int fits = util_fits_cpu(util, util_min, util_max, cpu);
+> +
+> +	if (fits <= 0 && p->max_allowed_capacity &&
+> +	    !capacity_greater(p->max_allowed_capacity, capacity_of(cpu)))
+> +		fits = 1;
+> +
+> +	return fits;
+> +}
+> +
+>  /*
+>   * Scan the asym_capacity domain for idle CPUs; pick the first idle one on which
+>   * the task fits. If no CPU is big enough, but there are idle ones, try to
+> @@ -9050,7 +9077,7 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
+>  		if (!choose_idle_cpu(cpu, p))
+>  			continue;
+>  
+> -		fits = util_fits_cpu(task_util, util_min, util_max, cpu);
+> +		fits = asym_idle_fits_cpu(p, task_util, util_min, util_max, cpu);
+>  
+>  		/*
+>  		 * Perfect fit: capacity satisfies util + uclamp and the CPU
+> @@ -9120,7 +9147,8 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
+>  	return best_cpu;
+>  }
+>  
+> -static inline bool asym_fits_cpu(unsigned long util,
+> +static inline bool asym_fits_cpu(struct task_struct *p,
+> +				 unsigned long util,
+>  				 unsigned long util_min,
+>  				 unsigned long util_max,
+>  				 int cpu)
+> @@ -9128,7 +9156,9 @@ static inline bool asym_fits_cpu(unsigned long util,
+>  	if (sched_asym_cpucap_active()) {
+>  		/*
+>  		 * Return true only if the cpu fully fits the task requirements
+> -		 * which include the utilization and the performance hints.
+> +		 * which include the utilization and the performance hints, or
+> +		 * if no CPU the task can run on is meaningfully bigger (see
+> +		 * asym_idle_fits_cpu()).
+>  		 *
+>  		 * When SMT is active, also require that the core has no busy
+>  		 * siblings.
+> @@ -9139,7 +9169,7 @@ static inline bool asym_fits_cpu(unsigned long util,
+>  		 * NO_ASYM path does not do.
+>  		 */
+>  		return (!sched_smt_active() || is_core_idle(cpu)) &&
+> -		       (util_fits_cpu(util, util_min, util_max, cpu) > 0);
+> +		       (asym_idle_fits_cpu(p, util, util_min, util_max, cpu) > 0);
+>  	}
+>  
+>  	return true;
+> @@ -9172,7 +9202,7 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target)
+>  	lockdep_assert_irqs_disabled();
+>  
+>  	if (choose_idle_cpu(target, p) &&
+> -	    asym_fits_cpu(task_util, util_min, util_max, target))
+> +	    asym_fits_cpu(p, task_util, util_min, util_max, target))
+>  		goto select_smt_priority;
+>  
+>  	/*
+> @@ -9180,7 +9210,7 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target)
+>  	 */
+>  	if (prev != target && cpus_share_cache(prev, target) &&
+>  	    choose_idle_cpu(prev, p) &&
+> -	    asym_fits_cpu(task_util, util_min, util_max, prev)) {
+> +	    asym_fits_cpu(p, task_util, util_min, util_max, prev)) {
+>  
+>  		if (!static_branch_unlikely(&sched_cluster_active) ||
+>  		    cpus_share_resources(prev, target)) {
+> @@ -9203,7 +9233,7 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target)
+>  	    in_task() &&
+>  	    prev == smp_processor_id() &&
+>  	    this_rq()->nr_running <= 1 &&
+> -	    asym_fits_cpu(task_util, util_min, util_max, prev)) {
+> +	    asym_fits_cpu(p, task_util, util_min, util_max, prev)) {
+>  		target = prev;
+>  		goto select_smt_priority;
+>  	}
+> @@ -9216,7 +9246,7 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target)
+>  	    cpus_share_cache(recent_used_cpu, target) &&
+>  	    choose_idle_cpu(recent_used_cpu, p) &&
+>  	    cpumask_test_cpu(recent_used_cpu, p->cpus_ptr) &&
+> -	    asym_fits_cpu(task_util, util_min, util_max, recent_used_cpu)) {
+> +	    asym_fits_cpu(p, task_util, util_min, util_max, recent_used_cpu)) {
+>  
+>  		if (!static_branch_unlikely(&sched_cluster_active) ||
+>  		    cpus_share_resources(recent_used_cpu, target)) {
 
