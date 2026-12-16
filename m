@@ -1,55 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444722;
-	b=yN8Bgaz7+s9FL3lVUoi0eufxSXrAWhsWfb6VYaiti7OtjYl0QR/gq+qvIzARxyBTkL8n
-	 L55wNuZLVkJ/xeOdAwvT53nOASgnSdccy9+knxnTM0bjpnYh1sV3dDeZHfz+pFxSyavGU
-	 8Wvu3X73aqrS92vuL32mlYpeNzRcMOfbwReSwa7w1StM6f9/spFK9fYCqIlq+4vUV1T5/
-	 BmqcMfVVqLaWClpsLPFo/qyvIAnog//lzJ7FeXbflIX55hYaeEn/7ed2Hh3MjehKgRGmR
-	 k9+K1Qqof2UKHJ9e3LyoZYGSAmFd8ZAOTriR4lbMogWMVS4kg+0shQepiWTtyZNOjCw==
+	t=1797444723;
+	b=ykZmgbZYWDBDWvxFTY7PEJIECC2MLJKXzT2jqn4sMSWor+BOok7tIQ3dsri0bj4HNTzz
+	 Y20IJ6rKnRuEZPtfejEH7kSrhzD1r8/SHVlqm1W+sT+j6i8DUp89yCoEPdiJD/dtAmBDj
+	 Xr8iZ8kzH3enkFnuVrtVBaI/xNMjLAxLSsjjWgC+bvsuzhr2bbkh8+xgq/DEvveYUP8mP
+	 fQ5LHrH5WJiaBwWVPW63oKXY50VPMUQbgDsclNs3w6XUSkVzhA6AlnFLpsW/fq6hiPBsh
+	 Z8S8QE9DSIYsB7+GEQeqj6RGruhvGU1VtQ5K4mb2/cZCfTaG2KFelv8xOdeJBKHSnJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444722;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=D5/VSz1bcX4hj2RilbisY4yZ01jN6+L2Q1BvUvKkE6Q=;
-	b=1rd4jhv51l0LesZ91yNEIAaQeToteBqtK7ERz51dUZE1PrQ0EcWNULhkkPgaNJXcdMkK
-	 Elqo1DSwTPI0vM9xcchXr8473KYzhNGMnV45GQlUwLWz8vI/8+Uff2qw3MfqwuTXcLpQw
-	 PR2LukwiF4RBypEZyuo26Wri3au3exJ7R/qHPBIpUVUxLGwiWWYvqHfDNUBDAKHKsmGxy
-	 GJ+tHhThAcEbK/EbwDcWuC8kaJs59ynaMWsrcS5gY5Z+Nts59AYXVAkt/4sc7m54jeEYE
-	 DFptWPmNfo1JUNw/rJ6QtnPoafjOZjS47wFYV21ApV60ZyjmzPMZRwqqFN7UiQ+9eVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444723;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
+	b=SakyqJbhRv5c9/NgooInQr5JObwr8rGXwpKam/DbsHG7FiE02NTgYpmKnhwiUZuaNyc4
+	 AkeQhpqlPj3BL67oSAlFoctZtrCnhg3ldBCJgEfoOcQBnWgZViAlY5QwQACvb+5gBH53U
+	 tHhAxsnYucQE/qzFfb6Mphoteyjqqc60LlnLoA6sbCpE+BDrcvCU3iPkwMS/L6jii/TIS
+	 5frGCQncbitJ1hdLoDiFBP9hG5Nt/BhEoER84qn6jlQ9CF76iCgO8bKwJ5cYYAVX5/loX
+	 kHP1tyX7XGOCE4SGAbr52jhoc/yXNzg2Y0QSj/vwuXu2b9GrBHylIQpDBo0iNNQ2tzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMd3sd2n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3+eAfkN;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88156606A6A3
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F5B606A6A6
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F5B606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMd3sd2n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603981F01572
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444722;
-	bh=D5/VSz1bcX4hj2RilbisY4yZ01jN6+L2Q1BvUvKkE6Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=QMd3sd2nwgUOiMkp+GWhyBI1NtrRHFwQshtXLNhaQHYHkvu3M/3BTWpl/1XmOsdDU
-	 ZbMPVoVJ1X+i8mnVySreZWy5kEGQYzKRmPla8n/eU8q+GU8W5R4FYTeTaiyjTlJS25
-	 mowY2ZKC1QdRbKa5M2ZUMJs+6BMbM3wLfwSoQODavQZiSnuAqLN/pJOQ22BQjfqUMM
-	 AX5A09FVEA4SqXMUoQcE5O0zoqSAhpeaIB7ctTuc1hlNyaueE9pmplbJHL8QeULGhB
-	 ebnRuMR6YiAhXPC1Gd0MV/d8FUgOc9Kwp3Nrg6ddSZelpCTM2wdRXMln0DcEAvojmN
-	 c7ET/V4FJUAbA==
-Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-50a5ee7e950so387773fac.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:12:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG3Sg09GDOcsHK+hiVY88+Jo3lML0SDTqAKBsbuzZykWwsUrPRSy1IAO5OUfc+0p56KRvsr+OJuNpeNeY0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMHA+vdqYVhHgsVCrlLB0KPRuj9oPxb/arbWoiCKyj0HSLT/Ah
-	ureXl1zNDOBolYd8U/k6tVZjHQpRKhIZTjOcdVKymZfxxTGkRk4lBCWOV+2KNT3VKq50Wf6BjCA
-	WoWPUyRwoLTloORpIYFFI6/9RuguzIjM=
-X-Received: by 2002:a05:6820:1f13:b0:71c:b9ea:632a with SMTP id
- 006d021491bc7-71f6bd185bamr2646755eaf.71.1797444721389; Wed, 16 Dec 2026
- 10:12:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3+eAfkN
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1486749a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:11:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797444717; x=1798049517; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
+        b=k3+eAfkNXB/gXgcxEQKYc6XfZd7R6kqd2SNcbc3W1sWb4YQOs77bDPiuysCvkwRata
+         aYcsp+nU2guLo46aObqQhR4mEiVbCi9ytn6gAv7Cz6Xv2YcHhKMHJtqYM4mW8tHxDy4j
+         GEXja+SwXjsw5j7Urv2yf4yNYpxT8M3nENMhB2F97h+wydFcyAmrYvfsobUt2NujgULe
+         jRPjw12u2BLZKchlpDIydVtJRsbcOggXLa0AnJsPupEZjtjSUixdNjsTjTIjpNMeh4rg
+         leNUAqjKZAb3u2YOYVVzHiyXAKCYC/ba5/7h/9bUrjUqxksQmJ3bo6tqpu35bH+Brzub
+         Fh+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797444717; x=1798049517;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
+        b=l4XwPnUjtou+nc5JvF49I81cBQ+7PaKjjAQ/ZTeFjnSE7wKo95AclyGTAfjAGQ7JFr
+         BkEKzkTiBLhvGiBbFBiq0fhoHcZcM9w98CxCkBug3R13Pbrrfwz54H4MbrRQ5piWPBxi
+         RlYCAZvVvwOkHmONuVe+y7ewUuyJ53T/nm7/6fD8qXaNFvHvMX07etzYRKpGrK7REs4y
+         KkYE7t8hS0fIZ9BoejxiBznIs1J+CAv4b0ogBmeonIasGcTLxy+wnsaNjRWWQ7Y2fnci
+         3a2FHOhtelnszDGtedUFURnTiDQ9cxJWJkHU5F2JhGf469jnPlUPxX6/WlR8GJJWCV67
+         8DBA==
+X-Forwarded-Encrypted: i=1; AL+hErGlCeWR5xezwjycmothNthKJCDS6j8iobJccAntVeAfHQHBNYz9IWY84oD/4fxYLMpzHNagzPl9zkfBbdk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3Qw9EZlAWC4B4MKnEV/nirhpSP3NKJgCEmocRIS5paCuQrebQ
+	0/WrnzHY7F1g1hn//rJHZ74iXYqru5U6V354IAPiqa4IzrHrZaqt6k8M
+X-Gm-Gg: AZFdTZeNlpJWKp4gMNVVHK0Y/s3irtD8ocF4USYaPpakABu6Jtqx1JfRpWV9vHkcCad
+	GLC3dfEGC/wRtQC/f7vp5ym3zXBnyETtLKbD27PnzbZQJxNPuEt8KXcrht5lLMWlkmeaQBH2/oG
+	HHR2HQyKIjxCtsz0wZs6KP2CP7K5RasZwG9t1FSbEooPAFe2dXshH1Mgg0JRn4ocM1D5FstALGp
+	5f4qfufdsgzl/jnIzpBrYIxcERrlNG0R0GhT2Nf39Eod+Jc/RE9sWXmlJUDMbOpvjyYfUozKYVq
+	3g/wrbRt/rl6xiXUZP0p6BYQ2dOy7147ENWzpq1x0hej5EQAg0jD/ePA2x1Y8haAQpa6w2+V/6g
+	+GpD1XHCwqiwFai24goGyOXS7ncWNgobAdn002ijEcUk/vUUkZ40ynSO2+UIr4AalitNhjn3p4C
+	ITIZwgcUnHjtY1kRyuevX2ns0l8JKv7Sd93EcGnYCBCIX692jFErxXG9ef3+BUVmA2dzH6PgERN
+	RO3TZBtVL0lQoXt2qZcDa2N/E8T5NgwbOENIg/yWF+I9aqVYvrQK6Y1+U8RQyRNa4kjcTMhnhjp
+	bj9PMesLspyWN5yja8T0+UHYcb2C4pX4RijKht4SiRaJHUpf
+X-Received: by 2002:a17:90b:1c07:b0:3b5:c67f:1aad with SMTP id 98e67ed59e1d1-3b94c96d77bmr2798874a91.21.1797444716492;
+        Wed, 16 Dec 2026 10:11:56 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:25cd::3c4:16])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef7e7sm11611360a91.13.2026.12.16.10.11.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 10:11:56 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+	Keenan Dong <keenanat2000@gmail.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
+Date: Thu, 17 Dec 2026 02:11:36 +0800
+Message-ID: <20261216181137.9736-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,182 +119,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev> <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
-In-Reply-To: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 19:11:50 +0100
-X-Gmail-Original-Message-ID: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pHcshdPOBDUhrcnqNDTjuy7FwB7moN3ZHEUQIGaAXchKh-exRt_LV7YkI
-Message-ID: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in ip_finish_output2()
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>, 
-	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Le lun. 14 d=C3=A9c. 2026 =C3=A0 03:03, Xuanqiang Luo <xuanqiang.luo@linux.=
-dev> a =C3=A9crit :
->
-> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->
-> ip_neigh_gw4() passes the address of its by-value @daddr argument to
-> __neigh_create() when the lockless lookup finds no neighbour.
->
-> Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=3D=
-y)
-> into its callers, ip_finish_output2() being the one in the transmit path
-> of every IPv4 packet, although creating a neighbour is rare compared to
-> finding one.
->
-> Change ip_neigh_gw4() to take a pointer to the address, like
-> ip_neigh_gw6(). All callers have the address in the route, in the packet,
-> in static storage or in another object that is not on their stack.
->
-> Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
-> that the lookup and the creation are no longer inlined twice there.
->
-> Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
-> address is now given to ip_neigh_gw4().
->
-> Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
-> canary for other reasons.
->
-> $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
-> add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
-> Function                                     old     new   delta
-> nf_flow_offload_ip_hook                     2065    2068      +3
-> ip_do_fragment                              1441    1425     -16
-> skb_do_redirect                             4529    4446     -83
-> ipv4_dst_neigh_lookup                        684     587     -97
-> vrf_finish_output                           1614    1345    -269
-> ip_finish_output2                           1775    1471    -304
-> Total: Before=3D24077656, After=3D24076890, chg -0.00%
->
-> Reviewed-by: Simon Horman <horms@kernel.org>
-> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> ---
->  include/linux/filter.h           |  2 +-
->  include/net/route.h              | 16 ++++++++--------
->  net/core/filter.c                |  6 ++++--
->  net/ipv4/route.c                 | 15 +++++++--------
->  net/netfilter/nf_flow_table_ip.c |  4 +++-
->  5 files changed, 23 insertions(+), 20 deletions(-)
->
-> diff --git a/include/linux/filter.h b/include/linux/filter.h
-> index 84d770aea722..71002d80b91d 100644
-> --- a/include/linux/filter.h
-> +++ b/include/linux/filter.h
-> @@ -871,7 +871,7 @@ struct bpf_skb_data_end {
->  struct bpf_nh_params {
->         u32 nh_family;
->         union {
-> -               u32 ipv4_nh;
-> +               __be32 ipv4_nh;
->                 struct in6_addr ipv6_nh;
->         };
->  };
-> diff --git a/include/net/route.h b/include/net/route.h
-> index 3fccd31eb74d..1571e1c6082c 100644
-> --- a/include/net/route.h
-> +++ b/include/net/route.h
-> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst=
-_entry *dst)
->  }
->
->  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
-> -                                            __be32 daddr)
-> +                                            const __be32 *daddr)
->  {
->         struct neighbour *neigh;
->
-> -       neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-> +       neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
->         if (unlikely(!neigh)) {
->                 struct neigh_table *tbl =3D arp_table(dev_net(dev));
->
-> -               neigh =3D __neigh_create(tbl, &daddr, dev, false);
-> +               neigh =3D __neigh_create(tbl, daddr, dev, false);
->         }
+memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
+checking that its caller may write to them. udmabuf and a writable
+IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
+checks that the file is open for writing, and iommufd ignores the write
+seals.
 
-I think Sashiko is right on this one [1].
+Treat every pin as a write and apply the checks of a new shared writable
+mapping: EACCES if the file is not open for reading and writing or is
+append-only, EPERM if it is sealed against writing. i_mmap_writable
+stays raised for the duration of the call, so F_SEAL_WRITE cannot be
+added before the folios are pinned. After that, memfd_add_seals() sees
+the pins.
 
-rt->rt_gw4 can be changed while we only hold rcu_read_lock():
-when an ICMP redirect is received, update_or_create_fnhe() calls
-fill_route_from_fnhe() on the cached fnhe_rth_input / fnhe_rth_output
-routes, and rt->rt_gw4 is overwritten in place, under fnhe_lock.
+udmabuf exports a dma-buf that its importers may write, and already
+refuses write-sealed memfds. For iommufd, a read-only
+IOMMU_IOAS_MAP_FILE of a file that is not open for writing, is
+append-only or is write-sealed now fails too.
 
-Before this patch, rt->rt_gw4 was read once, and both the lookup and
-___neigh_create() were using this private copy.
+memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
+its own references to hand the contents to the next kernel and never
+writes through them.
 
-After it, ___neigh_create() reads rt->rt_gw4 again, in
-trace_neigh_create() and more importantly in
+Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
+there, where Jason Gunthorpe asked for the check to live in
+memfd_pin_folios(). David Hildenbrand and Christian König asked for
+every pin to count as a write.
 
-memcpy(n->primary_key, pkey, key_len);
+The udmabuf case was found with the AI coding assistant Claude, which
+was also used to write the patch and this text.
 
-key_len is not a constant, so nothing guarantees a single 4-byte load
-here. In theory we could insert in arp_tbl a neighbour for an address
-that is neither the old gateway nor the new one.
+Fixes: fbb0de795078 ("Add udmabuf misc device")
+Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+Reported-by: Yiming Qian <yimingqian591@gmail.com>
+Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+Reported-by: Keenan Dong <keenanat2000@gmail.com>
+Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+Suggested-by: David Hildenbrand <david@kernel.org>
+Suggested-by: Christian König <christian.koenig@amd.com>
+Cc: stable@vger.kernel.org # 6.11.x
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+---
+v3:
+- no flag: every pin is checked as a write, so udmabuf, iommufd and
+  include/linux/mm.h are unchanged (Christian, David)
+- EACCES for an append-only file (Sashiko) and, as in do_mmap(), for a
+  file not open for reading
+- argument checks run first (Sashiko)
+- v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
+- v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
 
-The window is tiny, but there is no good reason to add this, and a much
-smaller patch avoids both the canary and the issue.
+Jason, this means a read-only IOMMU_IOAS_MAP_FILE fails for a file that
+is not open for writing, is append-only or is write-sealed. QEMU's
+iommufd backend maps every shared, fd-backed RAM block with
+IOMMU_IOAS_MAP_FILE, readable only for read-only sections, so a guest
+with memory-backend-file,share=on,readonly=on on tmpfs or hugetlbfs
+would fail to map its devices. If that has to keep working, I'll bring
+back v2's flag.
 
-Please keep the current ip_neigh_gw4(dev, __be32 daddr) prototype, and
-only move the slow path out of line, something like (untested):
+Based on next-20261211 and tested in QEMU. The udmabuf and iommufd
+selftests give the same results with and without the patch: udmabuf
+passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
+236 tests, every file mapping test among them, and fails 5
+(area_auto_iova in four variants and reserved_overflow).
 
-/* net/ipv4/arp.c */
-struct neighbour *ip_neigh_gw4_create(struct net_device *dev, __be32 daddr)
-{
-return __neigh_create(arp_table(dev_net(dev)), &daddr, dev, false);
-}
-EXPORT_SYMBOL(ip_neigh_gw4_create);
+I have more tests, which I can send privately. udmabuf refuses a file
+not open for reading, a file not open for writing and an append-only
+memfd with EACCES. iommufd refuses a read-only file with EACCES and a
+file sealed with F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM, and
+F_SEAL_WRITE fails with EBUSY while a mapping pins the file. All pass
+with the patch. Without it, the udmabuf cases and the read-only iommufd
+case fail.
 
-/* include/net/route.h */
-static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
-    __be32 daddr)
-{
-struct neighbour *neigh;
+The check runs at pin time, so on an IOAS without a domain
+IOMMU_IOAS_MAP_FILE still succeeds for a read-only file, and the error
+comes when a domain is attached. An error from the ioctl itself would
+need a separate check in iommufd.
 
-neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-if (unlikely(!neigh))
-neigh =3D ip_neigh_gw4_create(dev, daddr);
+Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
+different fix there.
 
-return neigh;
-}
+ mm/gup.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-(The export is needed, ip_neigh_gw4() and ip_neigh_for_gw() are used
-from modules.)
+diff --git a/mm/gup.c b/mm/gup.c
+index ace9e68..6b920da 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
+ }
+ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+ 
++/*
++ * Applies the access and seal checks of a new shared writable mapping of
++ * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot be
++ * added until the caller lowers it with mapping_unmap_writable(). After that,
++ * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
++ */
++static int memfd_pin_writable(struct file *memfd)
++{
++	int seals = memfd_get_seals(memfd);
++
++	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
++	    IS_APPEND(file_inode(memfd)))
++		return -EACCES;
++	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
++		return -EPERM;
++	return mapping_map_writable(memfd->f_mapping);
++}
++
+ /**
+  * memfd_pin_folios() - pin folios associated with a memfd
+  * @memfd:      the memfd whose folios are to be pinned
+@@ -3620,6 +3638,11 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+  * would be controlled by the userspace. This behavior is effectively the
+  * same as using FOLL_LONGTERM with other GUP APIs.
+  *
++ * The folios are pinned for writing, so the rules of a new shared writable
++ * mapping apply: the call fails with -EACCES if @memfd is not open for reading
++ * and writing or is append-only, and with -EPERM if it is sealed against
++ * writing.
++ *
+  * Returns number of folios pinned, which could be less than @max_folios
+  * as it depends on the folio sizes that cover the range [start, end].
+  * If no folios were pinned, it returns -errno.
+@@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 	if (end >= i_size_read(file_inode(memfd)))
+ 		return -EINVAL;
+ 
++	ret = memfd_pin_writable(memfd);
++	if (ret)
++		return ret;
++
+ 	if (is_file_hugepages(memfd)) {
+ 		h = hstate_file(memfd);
+ 		pgshift = huge_page_shift(h);
+@@ -3746,10 +3773,12 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 	} while (ret == -EAGAIN);
+ 
+ 	memalloc_pin_restore(flags);
++	mapping_unmap_writable(memfd->f_mapping);
+ 	return ret ? ret : nr_folios;
+ err:
+ 	memalloc_pin_restore(flags);
+ 	unpin_folios(folios, nr_folios);
++	mapping_unmap_writable(memfd->f_mapping);
+ 
+ 	return ret;
+ }
+-- 
+2.56.1
 
-The address of @daddr is only taken in the out of line helper, so
-ip_finish_output2() and friends no longer need a canary, and the
-creation path is no longer duplicated in each caller.
-
-Then there is no need for:
-
-- the static const __be32 in bpf_out_neigh_v4()
-- the bpf_nh_params.ipv4_nh type change
-- open-coding rt_nexthop() in nf_flow_queue_xmit4()
-- the changes in ipv4_dst_neigh_lookup()
-
-Calling ip_neigh_gw4() once in ip_neigh_for_gw() is still fine if this
-helps the generated code, but this could be a separate patch.
-
-[1] https://lore.kernel.org/netdev/179744053738.3136.4752608148687368101@ke=
-rnel.org/
-
-pw-bot: cr
