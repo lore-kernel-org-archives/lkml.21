@@ -1,163 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797420400;
-	b=KTiwHS0InNU3rgHGyUUwF+Nq8K35xNTNeUvmzcHSi+tqg0kEM9EzGXEbaciBgVr68znG
-	 KqdUXz0155VcCMB+dsKd+0mAHf3+KudzfrLnRq82gqP70jhgVc6O5Bzl3JnHThuGt2lny
-	 NirS3zDQpU6WmS09cAUO6s+xIRO4kOQgBKQvK4aG23mWlR14GknHKe5ocm80OGTEgh0eb
-	 ZGTeyjjUlxLgkpWR8lAvjZb6oWF7X7fx53fQqLjcl39FzsN7Hk4eyDCNk27sbJwgRczHy
-	 Xtz3v582wOrDMvPr6MQ6XTnYV4XzDjCeh35vbq98YyMAExjKrwdDxAjelPY+4xUf0WQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420400;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Q7WBMDwoxjnW/v8WnVmE+Qj5bgu0xidRnp75V8Fcg04=;
-	b=HbRnRY3n7zvM1O2Xfkfx/WlflslkS+5hnNaLX86de1DdabMW7MMzpDN1Q9Nj3CuQVu9N
-	 +ccKvFf29TqSjXY2iJzZIkzfAh8WiDCRnPuPcf10mymh2gJLQsCWyjbGVB58WwA/A2mrA
-	 kOlkcwMDQw6aSU1Sj2HJJZZbQZUviBnPB15w9yqUdzRNEE8Y6hMnENNpFRVbQ+S2tYSqH
-	 NPDlNNLcRrhpzma8QD8sSD2/PwZuy+5X2xnDSWFi/qUEfErAhTqSZmyNaX9p1SRutsUnZ
-	 Xrm7L3v583KL6mAUtUQuc7eTNaDK6eyk0hltS1tjYy7X59RBpNTLIDOD5PoABB2A5UA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fsLfVrlA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.16
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012016.outbound.protection.outlook.com [52.103.11.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F67606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F67606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797420404;
+	b=Kjffv0azE0biUQs3zWZ2bS/OeYEGXPDyADCBa2x+VFC4VxDkz/YZwSF+QzYGtYnjPnpY
+	 n04S6i2uHaVR910V2fpsFZ9Qa8x86DYp6DFVFnTPQ01uIEq/X8AogojQUSCIw2sG9dVVp
+	 XXSvJNWMOgCJNN4bd/gw3NxAzOhF85WTmwONjcj3vIyqN9arB7ENhudIKR3qyx12JgLwk
+	 DwnBOzphGKrgt45L2nMHca4V+FgCV9N0NrQmSN21ZgY210KkuzqJ2ahsfajhvlA0MNgJk
+	 F4LdaNPv4Wn75iCi6Qq+D5QPj3BYnSfEQFPJFb9ZQ2gK4vogo8ctDIVtuN+kcAjxgZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420404;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=x2SAjeDsi+0EgfGBNZo6SLEbzxKfpa8nzrIjB9gmmOk=;
+	b=Gg9JVocYSZl6LW03enZ3/zQwwxfVO5Mmjlncfs0AsJtZnrvLYiuTlNpjCofggTR6m8Qi
+	 wOOveIfADtZgMKr0ZlbpjuV9QH04mhsgKZy1fJg7gLG1SX6Jwhljg5UCvEkHG5jQUMH1E
+	 T+JcFmC37pPQjBmzkb6vZlpv5Sq8ZZPS7BelS7F53yXHp2bs2nu9ENBpbKFV9VwSfH0HX
+	 r2gMcZmSi+qHjXLmVMK1YgC2L5pzxcFVYNDTe4xcLNHw+vKd0e8415O0pFqY2HJDxNlLI
+	 ZV9eERqQqxCB/R9OqABgQvWRUPu1XK2ff7WeWN7HpOppspV/vh6Jkam4+ABFMCEdIXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AIuQIWyq;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27DFE606A32D;
+	Wed, 16 Dec 2026 11:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27DFE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fsLfVrlA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pAn6pv5J2Gw+UH+LzkLHCrhiyU/wgh3sJlt5KMePIoEqhZXXi2bWoiETS6YePuikBktmEEwbjNJTW7OntnpjmIdA19umyMujIaJH2OgW8phbSCd0rRiwHBBtX8mATT8OJWAWZR8jATAZaCHVwHV040rSOBqKT/Jj/ux49vrk6ojB9vYHc42WylpBjxrgkSumqv3UEECfh3ht1NpkeWhgbBVMJ0SY/ZV9ct9csiimsyE6xus7dkBW/IFSsI7I7f54xMMCEhxeNzTHQ5OLL5Kwe4ri63Ew9pbUzASE8tXVAEKHxRRw9u9ulw3fiUEyv5+L8jA/wo5fkqkMc+QZr2QHcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Q7WBMDwoxjnW/v8WnVmE+Qj5bgu0xidRnp75V8Fcg04=;
- b=sw6OgBLQ1JTWWndDJM8JBS+D0NO4JMTTBsgQQzPX3bbrpnlOUlHiCD827s3XSNKciB6+HJr9g1OSznBsJvRXrWNFVd426wo4K45jhnkWybepjD2OjX0ghaRX1KLl2ERoDTcB2yTdOAUCOEghja8D3mGpLN4LGk72Emdy7JEsIGobiGYUSWUqxNF8nj5/qh+ry3/zy5ChXpaxwdDIgk6q8oNLMX+sm/QAZxEakZpHuWhHXt4wfzr27CHZl/jdrLSnSGm5I/LT9paRLHbXfsPZaZHAhcPwlgO+4JQrHyjxHziv8LHDmjNAa+anR1omnexOzNOG/HMnXG/MFEU9H4Hk/g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Q7WBMDwoxjnW/v8WnVmE+Qj5bgu0xidRnp75V8Fcg04=;
- b=fsLfVrlA1F/Y7dN+GHMGhSeXKJXeSxXes3lfIcmlW/rzH9d/T/J+u1kFoNm9tfEFbPFSi5YqgEIkz3h7DhVdB3lDGD2zAjkinobaE7uZ6V6Tpr4IiMjowYH+hLbfu+d1x9taLOZlq0ytVFeNsUEk4UUu54nP+j7n2droMkFEQeSkZOu7hGLKThK7xJUUhmkz2hqrtF+aX+vyzSc//60AUmETYhYqGkttzpnpyakufT+2NJqy5jUbXP3cScUE8s06KoACdGuNocLnhJ6W9iyihB7lLC4DexChksVmX/+cMgLiyv1Om7RUIUEZfUl2Tt4RCA0q+fvXQLzHj4H6ECnCuw==
-Received: from DM5PR20MB2134.namprd20.prod.outlook.com (2603:10b6:4:b1::39) by
- SA1PR20MB6103.namprd20.prod.outlook.com (2603:10b6:806:336::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 11:26:37 +0000
-Received: from DM5PR20MB2134.namprd20.prod.outlook.com
- ([fe80::e2cb:726e:b28:262f]) by DM5PR20MB2134.namprd20.prod.outlook.com
- ([fe80::e2cb:726e:b28:262f%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 11:26:37 +0000
-From: lite luna <NicoleBarnes6102@outlook.com>
-To: "akpm@linux-foundation.org" <akpm@linux-foundation.org>,
-	"david@kernel.org" <david@kernel.org>, "liam@infradead.org"
-	<liam@infradead.org>, "vbabka@kernel.org" <vbabka@kernel.org>,
-	"rppt@kernel.org" <rppt@kernel.org>, "mhocko@suse.com" <mhocko@suse.com>
-CC: "linux-mm@kvack.org" <linux-mm@kvack.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH v2] mm/cma_debug: use debugfs_create_u32() for order_per_bit
-Thread-Topic: [PATCH v2] mm/cma_debug: use debugfs_create_u32() for
- order_per_bit
-Thread-Index: AQHdjU+ZeZygqnLfck+kEsRLRVMAcg==
-Date: Wed, 16 Dec 2026 11:26:37 +0000
-Message-ID:
- <DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM5PR20MB2134:EE_|SA1PR20MB6103:EE_
-x-ms-office365-filtering-correlation-id: 2df798d7-8159-48e7-1c62-08df5b677282
-x-microsoft-antispam:
- BCL:0;ARA:14566002|24121999003|8060799015|8062599012|31061999003|22091999003|15080799012|15030799006|19110799012|25010399006|19101099003|4140399003|26121999007|440099028|3412199025|102099032|12091999003|40105399003|52005399003|260806224601699006;
-x-microsoft-antispam-message-info:
- =?gb2312?B?QnJrRkVVS2UycHpQMUdLYXh1RzJRMlliSHFCRlRncUJWdk0rOTNtOTRXb2FP?=
- =?gb2312?B?WlNJTFJ1d01zNERxR2NrVkpFb0ZML0dwOUJ5K3UwSTc1YTk4eFk3RGczbUJW?=
- =?gb2312?B?Tms5aEtaZjFYZ2hxVXpvRmdBVnVLa2I0ZS9PUHBZNllKN0lMejBWUTVRMWRK?=
- =?gb2312?B?SmNRejZIMzA1dGVWSlVlY3ZBTXlyTTMzVkxhbGI5RmdRUldHSUFYYW9xT0N1?=
- =?gb2312?B?QmFkZTNoR0crSXVpQkpxZ3Ziek1Ua2ZCVDZYYTJmbHU4Zzl0c1h3SncyRDFj?=
- =?gb2312?B?SmRmTnN2Y3owK0FZUzhYQ0lkZW5TZXJHTW1KOEUzTTRCWVViTU5SOGd4K3JI?=
- =?gb2312?B?TWxWdVpoQUpqQXVBbUxZVCtvRFp0UVNsS0JIT201aG9YMUM3TERic2RXUFJC?=
- =?gb2312?B?VGdnanB0b1RyYlNhdXdTb25qd3V3WUdSQjZpNVl2dWl5TElMdDhmWE9tM0Fv?=
- =?gb2312?B?VWg4MnFKWWtFTWp6VU5DWWUyWTl3elVQMHlBeE0vK0pTK3kvUkdidzE3V2xU?=
- =?gb2312?B?RUxuOXp0UEE5NDBaUHBCbzRNY1pvWGZPTS81YmZLWkcxTmRPOENkZGxtNlM5?=
- =?gb2312?B?UnYwSDhlZ0xBam9KUG9lci9hSnpUWXdJUXI2dzlObDFzNXc1TU9OS1VqVVJH?=
- =?gb2312?B?S1o2VHlNUkJMQjRUb05yczhEYmVwRHczeXhrNm5qWUFNdHh1cUNSdTRwaWln?=
- =?gb2312?B?eWtWWm1YcWs2UGFkTi95RWxvTXhQTDA0VjVBTVdtTXdQWWhRWDE5NUZKcmpS?=
- =?gb2312?B?eklicjRmc3F5SVI1ZE55bDd5Z1dvSnR1NXNEODNIV1V4T1lnd29PZ2dmWDlM?=
- =?gb2312?B?TGpQMkloMXNURHZCT0VIYWI3RHk2T0ZwT2RsMTlVSmpSVDBhMGFPZ2hmOThv?=
- =?gb2312?B?VW15T0FzL1BPbW1XeDZ4Q1FVWkF5bUJJcFVmNGNHNEdia3U4UVA0MHI5RzJI?=
- =?gb2312?B?Q2IxWjJpNFVNT3ZVWVJSeWIyTk9LT2FEUlFJUDRTbExqUDhiaWJZRHVQcXNJ?=
- =?gb2312?B?eTVhV0tKR1FHbXNCR0NkRzltMHBVZkFRbEIzTUNCWWJjZ3lNazhQNEJHVmNC?=
- =?gb2312?B?bzV5d2toRkU0OVpOSUFJUjk2cUxPNktNWHlZRm4vajkrRThoeHUvYjVtRjNR?=
- =?gb2312?B?bmErekZRcU5kalRPRzZPTTRUR2VGdnQ2YWt0MVRVZUtMK1Nyb3FPdytUcmtT?=
- =?gb2312?B?R0JqdC9rOVZWQXREWHN4SDFzSVd4U2hNUHNLRHFRR2FLU1VYRWZyRjVXSGdt?=
- =?gb2312?B?NHB2aUFsK3NPQlJobnN2Wkcvd2w0Z3Fpb2d3aExvRG04dlZDNkNrWDh2WUxT?=
- =?gb2312?B?bzlKMmlmV1VrdlkwMHRoZGc3U2NpWWR4WGtWWUtuL3BsYURiSnVFaGREZUxn?=
- =?gb2312?B?ZTBtWkZITlNuZkJ5ZEwwYzFlSzN3OTV6MllJUG5IeGFZbVFGNFhhUXZnMFg4?=
- =?gb2312?B?bXVrYmNlam1mZDJBVTFnWVVlWHRzSUQ0a1JZS0Q2WUErMS9oeTl5b2RaWU9D?=
- =?gb2312?B?TnBXRHkra2lGci9IemlkdU9QNXFKWFA3UFVFNlVoMU00ZmVBQlc1dWUxSG5s?=
- =?gb2312?B?MDZ3UT09?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?gb2312?B?RVZoRnB2REIrVHBkcGNSTXoyYXdQZDBNbXBjaUdQVVA5dWhQdWIxbTk0aUR1?=
- =?gb2312?B?bDRicFNnczdzWFlpQUREOSsyZ1BDMEZhc1daTXZpUzJYT0twWGVVTnNEMnJ6?=
- =?gb2312?B?REpBUUxBVmZ3OHpZSGk4SHllcXVpdzNLdGFSd0g2a0ZuOWkrWElkRTRxSnpV?=
- =?gb2312?B?SG9TUVZsSXIvd2orcGNodXFsOXhaU3dwNDNGZ2l3QmhLdGl0dE5BQ1NDbVlI?=
- =?gb2312?B?a0psZEdVczRsa2FISFUrUzZoUWRiV0hGR0NndDZJU2dyNCtXMjE4T2lEc1pP?=
- =?gb2312?B?SkxHK0x5cnUvQmp3RzFjNWhIcjRSVU5pbVIzMy9iOGZwaVlva29LV0ppaWw5?=
- =?gb2312?B?UFZTeTZXSmwzQ2gzNlJBaXVUY05DV04wcnk4RG9qcmZTSkw1aTdCK0tzaHB5?=
- =?gb2312?B?eVE3TE5mdm8zbmdGS3dPQUxLNlJpK0E3dmZhbGxYVXhUY3E0M1VnK2hiTHdm?=
- =?gb2312?B?cFloRDZGNy9LdTNCMEN6MTF6K2pVWmFsdks2UWpYNW80SnVIU0VCaWVpMzcw?=
- =?gb2312?B?cXFyd2drVHVaM2x0VnhkTHRzT1pBSVNCUmFEVVBOcUI5ZGYxeUw5VXRURVhj?=
- =?gb2312?B?YXdicTdKZFFQRDJmOEVtdzBGZUd1RGhWQ3VIUkFnd1Q2Z0RUVjBBU1ZHdGRr?=
- =?gb2312?B?K2IzY2VTMlZ2YUwzbEwvNVI1YWQreWpTTzdRUlk5eGhzYnJYUFZjcTEwajRE?=
- =?gb2312?B?MEt5TDRzOSsyZXRBTEdQLytnbzR0TXROTFdBWTdtS1FqZEFwMVFGTyt6NXRX?=
- =?gb2312?B?MlMxck41d3hCcVk3ZlIvN3B1MmI3TGtweVhlbU1nUVE3eVp0QTRkaDZXU0pa?=
- =?gb2312?B?b3J2SHIxUUNySzQzcTBwUUlOMnl6TkRwcnljTHdqN21qZit4Ymd2SnhxaUtn?=
- =?gb2312?B?QkFIV25wSDBhVUg2OUk0b2FSSHdCZnhHTzNXSk1QN1RIaWtQRGVnVExTdjVy?=
- =?gb2312?B?R1IzMjk5Q3BzRW80SFBCVkdDeFhHT25teCt1a0dtYmN2QkQ5TkYvZEx2KzlC?=
- =?gb2312?B?aFBwN293RmJpTURkWmNSMEZxUjcwMkg0c3pvbm9WOExXanJGajU3L1EwY0d1?=
- =?gb2312?B?eFBSdTM0SGd3MFdTOHRsbWllTW44R3FqTm1Hbnc1TFFYNFpKbytjcXFHWk9q?=
- =?gb2312?B?QTF0c1BUUXJFR0NpYVJ5RHY1emwzcDFQYkF0VlZYYTI2V3g1L0xFenJ3SWZI?=
- =?gb2312?B?NzhVTWhuY05CZDNMdGV6aFFIL1ZrVC9nWHVXMndBSk1rRWs4ZUxMcFM2SnVx?=
- =?gb2312?B?Ri92MURNeEdVdEp6a1dYWE0yamNONlBFblBSeFFWa3l6aThlU1diait4bzZN?=
- =?gb2312?B?bjJaUGN5QUhLUVdMbXI2YWdvVlV2QzJidWdmaFlMSk0xb1I1YU04aVJENDVk?=
- =?gb2312?B?L2djeFhYSmpXUmJzRzd6YkVKR05Hd2xoZC8wazJHMmJLeWhTcW14dGYzQ3V4?=
- =?gb2312?B?eXphc1E5cDNPRXQxOElqYkhPVWJSUWdFeGdtRVVsQ2h4UkpkajJSN0x0Ynl2?=
- =?gb2312?B?cUV2WGVUeFFxd1ZlZHJ0SXd4R0haTTBIclBOR1c5c3hUV1RwbVo0WmJoN3V5?=
- =?gb2312?B?cTR5dFEvOCtVTlpZZERyWGhoN1dkWlpzMFBwQ2oxeWgwZTRQZzUwdmw3Tzc4?=
- =?gb2312?B?N213SEo0SHM5NGxKdTBVRHY3TStvcDdEVWM3bjUrclhOVkg3YXc4cHdVSVFy?=
- =?gb2312?B?UnhsRmpVekVENit1Zzc2N0pmRmdyZ0ZjTkYzOTQ1ZTM0RnNtOHJJbjdOMkNn?=
- =?gb2312?B?YjExK0wwMngwbUVKQ2kyZ1VQQm9iZG82V2dXMm1ONU00TklkT2xHYVc1cG1Y?=
- =?gb2312?B?a0tVbGNXYnowY05sdTJYUGVROFQ2VW8rVTZrUmlZUW1iNmtvUnJEdEh2Zmdv?=
- =?gb2312?Q?FmsstbZQ93fRn?=
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AIuQIWyq
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 86066143D;
+	Wed, 16 Dec 2026 03:26:39 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.93.60])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E8A13F86F;
+	Wed, 16 Dec 2026 03:26:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797420402; bh=2EQlvekuvB0mko4KWlAenERBMipPckRH/kWFbGWDPCc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AIuQIWyqJwxDxShaprJ0P4WWnl/4R0Q0V9kkCSnXRvyjPiQcR6DI2ClkTS0/JBS++
+	 4aDxyMufuymzz+t6zpF/VCk7Ptx6X3eRzmZuR/HgGBm31ftO3yxFxDgjDIS/KZqJvD
+	 oQ2cBr4ZrdmOSq/FG+hw0kZZLW4yl0X58n+tBgOA=
+Message-ID: <103139a8-77d1-4b47-b69a-260f32da7b79@arm.com>
+Date: Wed, 16 Dec 2026 11:26:32 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -167,51 +53,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM5PR20MB2134.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2df798d7-8159-48e7-1c62-08df5b677282
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 11:26:37.0399
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR20MB6103
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v6 4/6] arm_mpam: Add support for memory controller MSC on
+ DT platforms
+To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
+ Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
+ Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, "ping.li" <leeonion.muyu@gmail.com>
+Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
+ <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+ trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+ ganapatrao.kulkarni@oss.qualcomm.com,
+ Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+ Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+ devicetree@vger.kernel.org
+References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
+ <20261214-mpam-resctrl-dt-knp-support-v6-4-d66399ede171@oss.qualcomm.com>
+ <9edcc425-0884-49bf-8402-0f435af052d0@arm.com>
+ <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
+ <4b579e41-56a4-4561-8186-b82f87cd38a2@arm.com>
+ <bd277f56-2230-4028-960e-5b4ca1c1da0f@oss.qualcomm.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <bd277f56-2230-4028-960e-5b4ca1c1da0f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-RnJvbTogbHVuYSBjaGFuIDxuaWNvbGViYXJuZXM2MTAyQG91dGxvb2suY29tPgoKY21hX2RlYnVn
-ZnNfYWRkX29uZSgpIHJlZ2lzdGVycyB0aGUgb3JkZXJfcGVyX2JpdCBkZWJ1Z2ZzIGZpbGUgd2l0
-aApjbWFfZGVidWdmc19mb3BzIGFuZCBwYXNzZXMgJmNtYS0+b3JkZXJfcGVyX2JpdCBhcyBwcml2
-YXRlIGRhdGEuCmNtYV9kZWJ1Z2ZzX2dldCgpIGNhc3RzIHRoYXQgcG9pbnRlciB0byB1bnNpZ25l
-ZCBsb25nICogYW5kIHJlYWRzIGFuCnVuc2lnbmVkIGxvbmcsIHdoaWxlIHN0cnVjdCBjbWEgZGVm
-aW5lcyBvcmRlcl9wZXJfYml0IGFzIHVuc2lnbmVkIGludC4KCk9uIDY0LWJpdCBhcmNoaXRlY3R1
-cmVzLCByZWFkaW5nIG9yZGVyX3Blcl9iaXQgcGVyZm9ybXMgYW4gOC1ieXRlIGxvYWQKZnJvbSBh
-IDQtYnl0ZSBmaWVsZCBhbmQgcmVhZHMgNCBieXRlcyBwYXN0IG9yZGVyX3Blcl9iaXQgaW50byB0
-aGUKYWRqYWNlbnQgc3BpbmxvY2tfdCBsb2NrLiBVc2Vyc3BhY2Ugc2VlcyBjb3JydXB0ZWQgbm9u
-LXplcm8gdmFsdWVzIHRoYXQKY2hhbmdlIGFmdGVyIGxvY2sgYWNxdWlzaXRpb25zIG9uIHRoYXQg
-Q01BIGFyZWEuCgpVc2UgZGVidWdmc19jcmVhdGVfdTMyKCkgZm9yIG9yZGVyX3Blcl9iaXQgc28g
-ZGVidWdmcyBwZXJmb3JtcyBhIDMyLWJpdApyZWFkIGFuZCBrZWVwcyB0aGUgc2FtZSBkZWNpbWFs
-IG91dHB1dCBmb3JtYXQuCgpGaXhlczogMjhiMjRjMWZjOGMyICgibW06IGNtYTogZGVidWdmcyBp
-bnRlcmZhY2UiKQpSZXZpZXdlZC1ieTogRGF2aWQgSGlsZGVuYnJhbmQgKEFybSkgPGRhdmlkQGtl
-cm5lbC5vcmc+ClNpZ25lZC1vZmYtYnk6IGx1bmEgY2hhbiA8bmljb2xlYmFybmVzNjEwMkBvdXRs
-b29rLmNvbT4KLS0tCkNoYW5nZXMgaW4gdjI6Ci0gVXBkYXRlIGF1dGhvciBhbmQgU2lnbmVkLW9m
-Zi1ieSBuYW1lLgotIEFkZCBSZXZpZXdlZC1ieSBmcm9tIERhdmlkIEhpbGRlbmJyYW5kLgoKVGVz
-dGVkIG9uIFJJU0MtViA2NC1iaXQgUUVNVSB2aXJ0IHdpdGggY21hPTE2TSwgQ09ORklHX0tBU0FO
-PXksIGFuZApDT05GSUdfREVCVUdfU1BJTkxPQ0s9biBieSByZWFkaW5nIG9yZGVyX3Blcl9iaXQg
-YWNyb3NzIENNQSBkZWJ1Z2ZzCnVzZWQsIG1heGNodW5rLCBhbGxvYywgYW5kIGZyZWUgb3BlcmF0
-aW9ucy4KCiBtbS9jbWFfZGVidWcuYyB8IDMgKy0tCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRp
-b24oKyksIDIgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvbW0vY21hX2RlYnVnLmMgYi9tbS9j
-bWFfZGVidWcuYwppbmRleCA1MjNiYTRhMGYuLmMyNWVkNDk1YyAxMDA2NDQKLS0tIGEvbW0vY21h
-X2RlYnVnLmMKKysrIGIvbW0vY21hX2RlYnVnLmMKQEAgLTE3MCw4ICsxNzAsNyBAQCBzdGF0aWMg
-dm9pZCBjbWFfZGVidWdmc19hZGRfb25lKHN0cnVjdCBjbWEgKmNtYSwgc3RydWN0IGRlbnRyeSAq
-cm9vdF9kZW50cnkpCiAJZGVidWdmc19jcmVhdGVfZmlsZSgiYWxsb2MiLCAwMjAwLCB0bXAsIGNt
-YSwgJmNtYV9hbGxvY19mb3BzKTsKIAlkZWJ1Z2ZzX2NyZWF0ZV9maWxlKCJmcmVlIiwgMDIwMCwg
-dG1wLCBjbWEsICZjbWFfZnJlZV9mb3BzKTsKIAlkZWJ1Z2ZzX2NyZWF0ZV9maWxlKCJjb3VudCIs
-IDA0NDQsIHRtcCwgJmNtYS0+Y291bnQsICZjbWFfZGVidWdmc19mb3BzKTsKLQlkZWJ1Z2ZzX2Ny
-ZWF0ZV9maWxlKCJvcmRlcl9wZXJfYml0IiwgMDQ0NCwgdG1wLAotCQkJICAgICZjbWEtPm9yZGVy
-X3Blcl9iaXQsICZjbWFfZGVidWdmc19mb3BzKTsKKwlkZWJ1Z2ZzX2NyZWF0ZV91MzIoIm9yZGVy
-X3Blcl9iaXQiLCAwNDQ0LCB0bXAsICZjbWEtPm9yZGVyX3Blcl9iaXQpOwogCWRlYnVnZnNfY3Jl
-YXRlX2ZpbGUoInVzZWQiLCAwNDQ0LCB0bXAsIGNtYSwgJmNtYV91c2VkX2ZvcHMpOwogCWRlYnVn
-ZnNfY3JlYXRlX2ZpbGUoIm1heGNodW5rIiwgMDQ0NCwgdG1wLCBjbWEsICZjbWFfbWF4Y2h1bmtf
-Zm9wcyk7CiAKCmJhc2UtY29tbWl0OiAwYzJiYzdlNzdmOGE0NjEyNWQ2ZGEzN2EwNDg2MTJmZTdk
-ZDRiZTI0Cg==
+Hi Yin,
+
+On 16/12/2026 10:17, Yin Li wrote:
+> 
+> 
+> On 12/16/2026 5:52 PM, Ben Horgan wrote:
+>> Hi Yin,
+>>
+>> On 16/12/2026 01:45, Yin Li wrote:
+>>>
+>>>
+>>> On 12/15/2026 6:57 PM, Ben Horgan wrote:
+>>>> Hi Yin,
+>>>>
+>>>> On 14/12/2026 14:55, Yin Li wrote:
+>>>>> From: Shanker Donthineni <sdonthineni@nvidia.com>
+>>>>>
+>>>>> The MPAM DT path only handles cache MSCs. Memory-controller MSCs
+>>>>> cannot be probed yet.
+>>>>>
+>>>>> Add support to discover memory-controller MSCs from the device tree:
+>>>>> derive the component id from the NUMA node and create a 'memory' class
+>>>>> RIS, and treat a memory parent as accessible from all CPUs.
+>>>>>
+>>>>> Signed-off-by: Shanker Donthineni <sdonthineni@nvidia.com>
+>>>>> [ morse: split out of a bigger patch, added affinity piece ]
+>>>>> Signed-off-by: James Morse <james.morse@arm.com>
+>>>>> [ Yin Li: fix context offset conflicts; use u32 instead of unsigned long
+>>>>>     for component_id and compare against ~0U; drop the arm,mpam-memory
+>>>>>     handling (a phandle to an external memory node), unsupported by
+>>>>>     arm,mpam-msc.yaml ]
+>>>>> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
+>>>>> Tested-by: Ping Li <leeonion.muyu@gmail.com>
+>>>>> ---
+>>>>>    drivers/resctrl/mpam_devices.c | 44 ++++++++++++++++++++++++++++--------------
+>>>>>    1 file changed, 29 insertions(+), 15 deletions(-)
+>>>>>
+>>>>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+>>>>> index bc8d45a3a392..51cb7e691e1a 100644
+>>>>> --- a/drivers/resctrl/mpam_devices.c
+>>>>> +++ b/drivers/resctrl/mpam_devices.c
+>>>>> @@ -366,33 +366,45 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
+>>>>>                      u8 ris_idx)
+>>>>>    {
+>>>>>        int err = 0;
+>>>>> -    u32 level = 0;
+>>>>> -    u32 cache_id;
+>>>>> +    u32 class_id = 0;
+>>>>> +    u32 component_id = 0;
+>>>>>        struct device *dev = &msc->pdev->dev;
+>>>>> +    enum mpam_class_types type = MPAM_CLASS_UNKNOWN;
+>>>>>        struct device_node *cache __free(device_node) = NULL;
+>>>>>        struct device_node *parent __free(device_node) = of_get_parent(np);
+>>>>>          if (of_device_is_compatible(parent, "cache")) {
+>>>>>            cache = of_node_get(parent);
+>>>>> +        type = MPAM_CLASS_CACHE;
+>>>>> +    } else if (of_device_is_compatible(np, "arm,mpam-memory-controller-msc")) {
+>>>>> +        type = MPAM_CLASS_MEMORY;
+>>>>>        } else {
+>>>>> -        /* For now, only caches are supported */
+>>>>> -        cache = NULL;
+>>>>> -        return err;
+>>>>> -    }
+>>>>> -
+>>>>> -    err = of_property_read_u32(cache, "cache-level", &level);
+>>>>> -    if (err) {
+>>>>> -        dev_err_once(dev, "Failed to read cache-level\n");
+>>>>> +        /*
+>>>>> +         * For now, only caches and memory controllers are
+>>>>> +         * supported.
+>>>>> +         */
+>>>>>            return err;
+>>>>>        }
+>>>>>    -    cache_id = cache_of_calculate_id(cache);
+>>>>> -    if (cache_id == ~0U) {
+>>>>> -        dev_err_once(dev, "Failed to calculate cache-id\n");
+>>>>> -        return -ENOENT;
+>>>>> +    /* Determine the class and component ids, based on type. */
+>>>>> +    if (type == MPAM_CLASS_CACHE) {
+>>>>> +        err = of_property_read_u32(cache, "cache-level", &class_id);
+>>>>> +        if (err) {
+>>>>> +            dev_err_once(dev, "Failed to read cache-level\n");
+>>>>> +            return err;
+>>>>> +        }
+>>>>> +        component_id = cache_of_calculate_id(cache);
+>>>>> +        if (component_id == ~0U) {
+>>>>> +            dev_err_once(dev, "Failed to calculate cache-id\n");
+>>>>> +            return -ENOENT;
+>>>>> +        }
+>>>>> +    } else if (type == MPAM_CLASS_MEMORY) {
+>>>>> +        err = of_node_to_nid(np);
+>>>>> +        component_id = (err == NUMA_NO_NODE) ? 0 : err;
+>>>>> +        class_id = MPAM_CLASS_ID_DEFAULT;
+>>>>>        }
+>>>>>    -    return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
+>>>>> +    return mpam_ris_create(msc, ris_idx, type, class_id, component_id);
+>>>>>    }
+>>>>>      static int mpam_dt_parse_resources(struct mpam_msc *msc, void *ignored)
+>>>>> @@ -2543,6 +2555,8 @@ static void update_msc_accessibility(struct mpam_msc *msc)
+>>>>>        } else {
+>>>>>            if (of_device_is_compatible(parent, "cache"))
+>>>>>                get_cpumask_from_cache(parent, &msc->accessibility);
+>>>>> +        else if (of_device_is_compatible(parent, "memory"))
+>>>>> +            cpumask_copy(&msc->accessibility, cpu_possible_mask);
+>>>>
+>>>> How does this work? I thought you were allowing the memory MSC to be at root level.
+>>>>
+>>>
+>>> Hi Ben,
+>>>
+>>> Yes, this series supports memory-controller MSCs only as direct children of the DT root, as shown in the binding
+>>> example. The existing root-level path in update_msc_accessibility() handles them, so they never reach this branch.
+>>
+>> What's the benefit of having a special case for MSC at memory controller under root rather than having them always under
+>> memory? Do you have a DT system with an MSC at the memory controller. I think we need a dts to justify this addition to
+>> the binding.
+>>
+> 
+> Hi Ben, Ping
+> 
+> Ping posted the DTS excerpt below in the v4 discussion. On his SoC,
+> the MSC sits on the DDR egress path and has its own MMIO window. It
+> isn't a sub-block of the memory controller, so the DTS places it
+> directly under the root rather than under a /memory node:
+> 
+>     ddr_msc: msc@2238000 {
+>         compatible = "<vendor>,<soc>-ddr-qos",
+>                  "arm,mpam-memory-controller-msc",
+>                  "arm,mpam-msc";
+>         reg = <0x0 0x02238000 0x0 0x1000>;
+>         arm,not-ready-us = <10>;
+>     };
+> 
+> https://lore.kernel.org/all/20261105055347.947416-1-leeonion.muyu@gmail.com/
+> 
+> Ping tested on this hardware and confirmed that the MSC probes from
+> DT and that bandwidth allocation and mbm_total_bytes monitoring work
+> through resctrl.
+> https://lore.kernel.org/all/20261111130457.4143667-1-leeonion.muyu@gmail.com/
+> 
+> If you'd like a board DTS patch as well, I'll check with Ping whether
+> he can post one.
+
+It would be good if there is one. I expect it's still at the experimenting on fpgas stage though. I am not going to
+impose any extra prerequisites for new DT bindings over what is imposed by the DT maintainers but I was under the
+impression that fpga wouldn't count as a real user. Please let me know if I've interpreted the situation correctly or not.
+
+Thanks,
+
+Ben
+
+> 
+> Thanks,
+> Yin
+> 
+> 
+>> Thanks,
+>>
+>> Ben
+>>
+>>>
+>>> I missed the "memory" parent check. I'll drop it in v7.
+>>>
+>>> Thanks,
+>>> Yin
+>>>
+>>>> Thanks,
+>>>>
+>>>> Ben
+>>>>
+>>>>>            else
+>>>>>                dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
+>>>>>        }
+>>>>>
+>>>>
+>>>
+>>
+> 
+
