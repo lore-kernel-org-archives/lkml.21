@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413289;
-	b=CGAk5BC5O0Pe69DoqJauOIoq1SHxqi3lRLIDWIvsTJuM4c4YVI2lIwA1SW8ixCsVBjj2
-	 uspeSUcCUkACMRfRZnnZABefA6XFldlYir9AdKCVOwOLo/Eywtp2UVC70LlCet/sRMQ6n
-	 wyQTNHsPwf+wdq9wTAPsm7JI3nVvFUwRrdszVr9UOg8pjX+g/L/e6EletSZ6pl1Qv5eWG
-	 OFIKaipMeaCVluCaB08hUKmG1/soiULpwzodMsGxtbCgSg9ekC7NWfo8UZUHOttEBdXj7
-	 WklWMX7DJBTTLKApa3woCzxg7AT1677Z0POuAmkqA/0WOb861DHM4nsS2mQEG2HYtyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413289;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QH8ubDIUNUS8oXH1Ch8mLt8uzNB2bD1TMjqnGp5MKDE=;
-	b=F2XuUi8djTual4Pz8y7wRkY8dj8Qlee7HI3A+1UmYkDXfFQ3zhqCOs3e4cVvrC6dFJkX
-	 rEl9LtVugB8aN1HCNWWJHzvlFamyN9DDkdf57fIhhBqKCpVvmod0YSCF4uhjuAuojLqVK
-	 C5d0xW0BawxjkU7Rcm15n+TSottY1EagMcseYh4JhGv9ppLeZ8CJLchU1WpPlpir+7UtT
-	 Gh6yCIQHNZicp51jK2P3xgsb4MNCz2jCVmJrHLqlXpPaUmBSmUE7eborQFlrqimUQ7Awk
-	 Ou+GbEP5bqigyOk5wUXo5290Ds36y8kaFiySiiMp3MUW95/Z1at9kcjPFtMnJ4cp7rQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wbcjl62osbdm3ggtqsgxwkxhai.protonmail2 header.b=W+Gaqen8;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797413472;
+	b=F0CoicYqQmbA5siwtY79P5y3+cJYOj36X4XhsjRi9yj5diDIZy5oi15j56Uy/VneEzu+
+	 cvVAoTAdPj7s0sJ970x1ca0AK2m3/0VnfiYuN4i+IDmkplTwiM0Pde/9BpyeS7/+KCVBG
+	 qXCEiCMk4fp1TYS4qf4jd3JL4yhn2QBjf81RqCokFtaktUJuCRkTtT4sEgag64fWVMsna
+	 N1BgUoZFj5VbtcaPo3J5URjzNS7ki6JhlT05lc821zZYYsmwjP30kGzoDiIydHPOmWqpJ
+	 g3Q5soPTVbJYKca8+bsQf+CwOW4bQ0U1p/9FC8rxlp5Z6ixTE0P2Gtas7m5Za3w+NAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413472;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QOKDKIj40oZANkn8HyNTSZyWVypGq65NOuzl/r93fzQ=;
+	b=mPESUPGTpbozCiizp9OPwOtFMfb/LSExqcdGSwwS0gvX8cV/pfbzirsva9nEJeWfOPo6
+	 KP3/4iRLjawdGBfd2Dwwq5c4iHvjYp0fr/hkF6WjVebtVRpeNWJ0u9ihvCBD5oLLewQSY
+	 jJTD7cBKof9JGeLJJjItWvHSO0uuQQQhtdzrQ6xlkkddPAKAtXwh3Nv558/WYxqGFLnA6
+	 qR9KGXySl92YmmceWcv7pQLcpREUmfgmXFgwmAHAR5+RT0e+uT935v/oWC8xLwhWdTOQi
+	 BY07U80YO83NWNG+EFN+d73uyDWBLvc4LlWH/nsmr0/ZmP4cblX/Ogv715sKPVQnK8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rstI3msG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.18
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012018.outbound.protection.outlook.com [52.101.66.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6619D606A31F;
-	Wed, 16 Dec 2026 09:28:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6619D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C690606A320;
+	Wed, 16 Dec 2026 09:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C690606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wbcjl62osbdm3ggtqsgxwkxhai.protonmail2 header.b=W+Gaqen8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=wbcjl62osbdm3ggtqsgxwkxhai.protonmail2; t=1797413285;
-	x=1797672485; bh=QH8ubDIUNUS8oXH1Ch8mLt8uzNB2bD1TMjqnGp5MKDE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=W+Gaqen8RRMblu1/row/cP3KPzo9VRiDmXyW/aup5eWC8OdKeaivH6RXcEZop2Z08
-	 fp4tlX1seXkAxrqmcY/iNMjy9h9GkhD09P7NlelYvnEK7DL8cWaPUqQrV+gG6RYjr3
-	 rZYvv2kZGhZkUQu5iM5C+Bbzw7s5HC81Jkd0UoJmE9D8/Czi/3P4PObk9zHco5PZIy
-	 gNpWio/iQxuIIy6E32Mblq2KzrE7olXgfaNZqQMTMPwzx5buhdCE2JBARU3gOSv5ar
-	 4on7mPESlbaqa+asz3zwlo7KpljVu9zVw81UBbzbfMSO6KCJm1iQc5UJ3DzP07xbPx
-	 q+cjtz59Txc/A==
-Date: Wed, 16 Dec 2026 09:27:57 +0000
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-From: Vaibhav Agarwal <nekosite@proton.me>
-Cc: Jiri Kosina <jikos@kernel.org>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, contectforbusiness@proton.me
-Subject: [PATCH v2] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in probe
-Message-ID: <20261216092746.1616-1-nekosite@proton.me>
-In-Reply-To: <20261215075325.1404-1-nekosite@proton.me>
-References: <20261215075325.1404-1-nekosite@proton.me>
-Feedback-ID: 226871521:user:proton
-X-Pm-Message-ID: d02e6ef21beda67e0180c26c8cd6c57d5f41d4d0
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rstI3msG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ArEBI30Yq+yQppnM4XDy+6UB0AYVw8W7HVWEHC3YrwqtbhoPrm3IJcY1CkEa2fYq52DMIPpvULD1RG2KQXCX3qvwoFwoiL22fFyT2u+NCWCBUzLu0ZPkNeRiT/JKX0zwG7idRbwxDhMVlwDrnljxyqMzJ8kEmrIKsxuGHPz90r9BHB4mzW8I3r+U38EjAn9XYYZLBmBvwXYGCU7w/78O4tjkUNx/mzGUSe+wtcC40dLlDJZ+IEES/0mld9hB7AE4Os8Zzr2Pu//azZSHSCgFa0Pat6p+o80cFuDhVjc+jUX+Vy6J2Muz//Zn53lxSwHVVeixOe/ZcAz++FgdUJN0+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QOKDKIj40oZANkn8HyNTSZyWVypGq65NOuzl/r93fzQ=;
+ b=DNOPEdFBO/sr1WcwZ8aS0JLsQzSu/El501HsUF0kyLONlktXOjM54yWs1iHK+WKooVCvjBwOTB4JQN9lsm7jiC+DDXPQRDLnG/66NRVw2amQFQE/RC+/t8ykdE4Kr5rYFMTAoMzpNsD0hrWO9FqJ/eLOK418enyOLSuJ0UBIPljIk7rdWOQj8uB7L4d282d+wW00iLvlkmVbdfya+qsWkkdMflkOSv7rZpN4nWX0Zpque8mj8Tsmi5XJKgBkrNvDpecDUk55tIpQ4kBDS29nzhlaHkJOyAKb5RAy6lVmcTXqjRe2RMbqnjp+vWuoQM9ANrDkuY/AolAXKcvEK4Ja7Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QOKDKIj40oZANkn8HyNTSZyWVypGq65NOuzl/r93fzQ=;
+ b=rstI3msGoNEpo2HgDEwyVpCnXXN5yF0oTDP7OF4F0aW9PHLlNKKOBGbzXLHy/w/0drEW3IRNkWXx8RWiSskLa7v6bUyCV4J2Zj2+fIQO9L4btL87sn8Teh0tMousSaEqpAcqtPRHfB0y5cFgWltyjMKXFBmobFJlQfVhw6hq2kQ7U6xD40F0zwfufKeauowxjfyHOKebWEyGSxMlBmGhPteAyrTb8s7o5yF0UdZavSWbqWs5H2iEM61x39WKdmNNqrKU+r5sXG6TbryrwZv4Y/pow8HkA04dQLZS/OzRgfPTipDgGeHBbX/2yAQkDUaXHiGhIgFEI7zuKKpeACbTlw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
+ by PA1PR04MB10627.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 09:31:08 +0000
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 09:31:07 +0000
+Date: Wed, 16 Dec 2026 17:27:50 +0800
+From: Xu Yang <xu.yang_2@oss.nxp.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org, 
+	Frank.Li@nxp.com, s.hauer@pengutronix.de, kernel@pengutronix.de, 
+	festevam@gmail.com, linux-usb@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, jun.li@nxp.com
+Subject: Re: [PATCH v2 1/2] usb: dwc3: wait for the port to leave RxDetect
+ before xHCI reset
+Message-ID: <qbplb6i244gbo5qgzgyrcsn5tj7wlhpemzorgiv5b4u3vxnmhm@e47jvnpsuj4l>
+References: <20261215111009.3748103-1-xu.yang_2@oss.nxp.com>
+ <20261215111009.3748103-2-xu.yang_2@oss.nxp.com>
+ <ayFXFS91caAzI0kk@SMW015318>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayFXFS91caAzI0kk@SMW015318>
+X-ClientProxiedBy: AS4P189CA0037.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dd::8) To PAXPR04MB9422.eurprd04.prod.outlook.com
+ (2603:10a6:102:2b4::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,72 +98,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|PA1PR04MB10627:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 01c86a91-5f41-4b91-9a9c-20412de6367c
+request-id: cc36972e-3bf7-4cc9-da79-08df5b574ff3
+X-MS-Office365-Filtering-Correlation-Id: cc36972e-3bf7-4cc9-da79-08df5b574ff3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|19092799006|366016|376014|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|261021121427099003|261102123227099003|261022105027099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	zzu75P9cPRZootqsH5EGN8Y4YwzbZOEJekkuCh1VSK+qP8n27miVNNpyyTrN2wBuu1HX18kezTHZKwsveuHT7C86Q4bLVoCkHDFJLv5RnlPYAgf2DZJlrTJWoxECwH/vaW7tLn/cAGWb1m5dEkF9/EKrpA/skZdX7RPUhljeKhgIPkQ1o3VWLeH4OjO1wz0G/gb0khdrXUZ1+1vpicYMKJkaEmDCrySX61S2EJQGOJtuTJbUK61gKDhX+LlwkgKzxltP0NjSgn2HyhFQbbJJKoBLZNTWdU7OFtp01HuxjM9svi7n0+eSBKxgy3j+Pa1xdi1noCP/VjuI51GHlTM/2Kn7oKTJIYSeG+1krKTF9f0DB7CzTX4qLoBMCYpsXo6cJAPkRnFNKH0p5idq1tB6ITqGRWaBcPhCB0ZwP7D99s8L4G8g2c0rdgbJZvW2iyI2ThIdMzelCScAThkYn6YnyiDwnqajspFNM21mSC2oKSWkDB5jQxTf5jPnutPcYWCskuwx4msOXrpMdC4CEhBt4c2/K3KadfjHgIKejy+BSrJhhl9sE3RNcMWuTcoG/OtCsy2PrVfUO6yfHLh7rDpc9gnXyOBqyUywjGWqKYDlyCdxWb1lUsVTBidsn84Kl1hPnfhOxDilLYuw0nBYsaytmBTwI6A56dGldr5td17Fid8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?vOche7HnrP0//kSFHXAsyst0a6S1dfyCRuvTTVL7k3wRjGaR4tr1hXGUKdQW?=
+ =?us-ascii?Q?oFnkLiWaeLBmKl5pXThOCowwlF8A84nxk08YbDIlfKPC6gB6F4cAhDI+i40D?=
+ =?us-ascii?Q?dm/yhY7Dzl5Oc3ZzCO7s4UHqo9AomZjh1N/PsfmkkYw8xAcVy1Z3nL4c+Zu3?=
+ =?us-ascii?Q?kiC2fxwCMDPmR4NZAMKQw1hKWOM69YeYjiG3O861mNdw/MJglHscIcBPL6FX?=
+ =?us-ascii?Q?K2UC3mm1mnaOTnMVeSATEINvVzLdf8S+xdUfSoTibKGK21Lr5N6isUCuFqGf?=
+ =?us-ascii?Q?KlBoKWFR3ZB+7Kkglf8O1NnNwJE1gFys49ItMKxXluLH6vEYJtLqbcm0/LQC?=
+ =?us-ascii?Q?e1uBpobPSlYqdvNlMUB4/pGUQpJAYaqHHyjHCTzk8uYoZi/ghzoovBr8VDlc?=
+ =?us-ascii?Q?kVQpEhf2OhoLsFFgfKozA38W6bbgzLZOW/SkjG+U/lG9Xoq+3fl3umMeSenr?=
+ =?us-ascii?Q?o5KU+eFB2W01l365HOVW8LK+El1GwzsVPlZkIch/+wzmZqVrajBSKbkPdajm?=
+ =?us-ascii?Q?SbeMWTbQ4Rt1e/8yo3NdmHcu2b3LHlyJSxL885cCd357qECLLh9WxdBE3paW?=
+ =?us-ascii?Q?HsqMo+Zp88FlRiBpl6ofWjOCunjkT3DyTJ9gysxvYgASzja/caeI4peUko1C?=
+ =?us-ascii?Q?hGpxeJw7/nVMCCLH01pHsCJMSe1p+65zePM0MxFgwta6cUWOFaLMxtb3cNU3?=
+ =?us-ascii?Q?o34V0klxCMkSlhm7Pl4UhwaP2v9zXlQ+xlL/p14eB1W73HcRgBMMcBtDn4GL?=
+ =?us-ascii?Q?Y6TObJoVGbn0j3rE47Y5A2q0kP5qN19mTZTcAGbl2ToSrmCB1ZfBwoD2RrF3?=
+ =?us-ascii?Q?ct7ocOC5BskwRViNyDUyz80KLrC4gqAdFNFGPXLc+xjSfer4+HP6D8QPCsMA?=
+ =?us-ascii?Q?vmoA2/Q2FWd2wxerD1CtXnQ2enbWf1nDXBWBonLXujqgC7R0+gfDYZ9omMrh?=
+ =?us-ascii?Q?fsh5Vn5R4CoBkLKNsU8qIzE3z2Q6M2ObMJqDqSADUDuOnPigxxR0PIS4gMdh?=
+ =?us-ascii?Q?Vy1B/x30tNMixZonIHGvDgaZ1acxG7OMkAsebgkN/tbz7l+GUkfY7cVmu4Ju?=
+ =?us-ascii?Q?qJmM1lFGluUKomqsdL5vt84kvk/c+Tn23Qn2Dgvfh8Jnsc0BQKgzQaT1Xbra?=
+ =?us-ascii?Q?SwiYGvprr5qZCOejwzelPbK4q9PnNBpLxkXYe8/ZbuNmzsBFvsD848wO0vWe?=
+ =?us-ascii?Q?OzbWXzqt/qoZ45YgyEiQKFXbcmZVFx9mRoEkvmIeAuj192FwUOTaIeK0OU4l?=
+ =?us-ascii?Q?EDC0g/kjkP17qB4T1F3rOblFzZJ3TtFL4joqx5zUaJPWoE4HoDpTwdLaTdaL?=
+ =?us-ascii?Q?AKOG7UlAn1+dC8xzclRzkTrj4Zv4LhTCIos2kIaQGUZHNw2UX4SyDusKDvaq?=
+ =?us-ascii?Q?4RBkXaSX5l3Qs+z3VWLqKCXMvjrd4NCz9MAqzr4n6pO0uNFu/29nvXShargA?=
+ =?us-ascii?Q?Os9bnykWy9axUo9CvJXZnFapvSpnix5eRiz5Q2S4/y8HCd6RgiFu2IWt9/Kx?=
+ =?us-ascii?Q?Wf/z0p0oZZIjj/zKT2n2NNtEs3DfzLMgoCF3DmoPZ/LMInLMKTW2CutdX7Mt?=
+ =?us-ascii?Q?A3EvxVwQXLBMk0nOnY6fjdsC7+HwqJ5E8VO0+USjLt6FvSAzWq38AIELuBHY?=
+ =?us-ascii?Q?sGcFrtKjoDzYfe1wAIx4E+43mM+PAxYwDfBhNHHkbB25yEbj9u7Yhr7Gqm9e?=
+ =?us-ascii?Q?oJTZKZDliww3TOn3Wjy63l4JfU+h9Tnds7XFmNOwno1YTXz326JpvG2FiDgs?=
+ =?us-ascii?Q?wnFE+X6PCFRjdM/cNAotdYK/WcuXq9K49h+XV/tXEWVspAB+yPyN?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cc36972e-3bf7-4cc9-da79-08df5b574ff3
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:31:07.4002
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yDsqpTE90h6YXaou3EtMgGQI0Xh7obfcaBGRBeOL70Q7flJ5b34Ao1RL8skBKltEB+irUelwRt7idhOdpL/O5HpzlXA56BOPFpftjkamKurGb0I24/9YcNKKrwQgiJeo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10627
 
-From: Vaibhav Agarwal <contectforbusiness@proton.me>
+On Tue, Dec 15, 2026 at 09:04:53AM -0600, Frank Li wrote:
+> On Tue, Dec 15, 2026 at 07:10:08PM +0800, Xu Yang wrote:
+> > From: Xu Yang <xu.yang_2@nxp.com>
+> >
+> > When the host controller loses power during system suspend, the port
+> > state is not retained. After power is restored, the port starts in the
+> > Disconnected (RxDetect) state instead of its previous Enabled (U3)
+> > state.
+> >
+> > After the controller is switched back to host mode, testing on an i.MX8/9
+> > SoC shows that it takes about 2 ms for the port to leave RxDetect and
+> > enter Polling. If xHCI is reset while the port is still in RxDetect, the
+> > port does not issue a Warm Reset.
+> >
+> > This prevents the link from recovering because the USB3 device may
+> > still be in U3. Once the port enters Polling, it sends LFPS.Polling, but
+> > the device does not respond as expected. After three Polling attempts,
+> > each taking about 360 ms (tPollingLFPSTimeout), the controller reports
+> > the device as disconnected.
+> >
+> > If xHCI is reset after the port has entered Polling, the port issues a
+> > Warm Reset and the link recovers quickly after the device responds.
+> >
+> > Add a 2 ms delay through the xHCI resume quirk before resetting xHCI.
+> > This allows the port to leave RxDetect so that a Warm Reset can be
+> > issued, avoiding an unnecessary device disconnect during system
+> > resume.
+> >
+> > Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+> >
+> > ---
+> > Changes in v2:
+> >  - rebase to latest usb-testing branch
+> >  - Add it to newly added dwc3_xhci_resume_quirk()
+> > ---
+> >  drivers/usb/dwc3/host.c | 10 ++++++++++
+> >  1 file changed, 10 insertions(+)
+> >
+> > diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+> > index 8c38b1119198..4e9278364ee6 100644
+> > --- a/drivers/usb/dwc3/host.c
+> > +++ b/drivers/usb/dwc3/host.c
+> > @@ -83,6 +83,16 @@ static int dwc3_xhci_resume_quirk(struct usb_hcd *hcd)
+> >  	hcd_to_xhci_priv(hcd)->power_lost = dwc->xhci_power_lost;
+> >  	dwc->xhci_power_lost = 0;
+> >
+> > +	if (!device_may_wakeup(dwc->dev) || dwc->needs_full_reinit) {
+> > +		/*
+> > +		 * The port needs some time to leave RxDetect after host mode
+> > +		 * is restored. Delay the xHCI reset until the port can enter
+> > +		 * Polling, allowing a Warm Reset to recover the USB3 link.
+> > +		 * The following value is tested with i.MX8/9 Soc.
+> > +		 */
+> > +		usleep_range(2000, 2500);
+> 
+> fsleep(), any register read to check RxDetect?
 
-ish_probe() maps BAR 0 with pcim_iomap_regions() into
-hw->mem_addr and later accesses it with raw readl()/
-writel() via ish_reg_read()/ish_reg_write(); the first
-access during probe init is readl() of IPC_REG_HOST_COMM.
-If BAR 0 is an I/O port BAR, pci_iomap() returns a port
-cookie rather than an MMIO mapping, and readl()
-dereferences that tiny cookie instead of issuing port I/O,
-faulting in probe.
+Thanks for your suggestion. Will use fsleep().
 
-Normal PCI ID matching never binds this driver to such a
-device, but driver_override can force it: the dummy
-override id gives ent->driver_data =3D=3D 0, which merely
-selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
-BAR type is never validated, so probe still proceeds.
+Check RxDetect will complicate the logic, because there may or not a device
+being attached to the port and may be more than 1 port on the roothub.
+For me, it's a improvement and not required to capture the exact moment when
+the link leaves RxDetect.
 
-Reject the device with -ENODEV unless BAR 0 is
-IORESOURCE_MEM, checked after pcim_enable_device() and
-before pci_set_master() and before the BAR is mapped,
-well before pci_alloc_irq_vectors() and any raw register
-access. This mirrors the existing validation in
-xillybus_pcie and the analogous ioat fix (ioat/xillybus
-pattern), which place the same check between enabling the
-device and mapping its BAR.
+Thanks,
+Xu Yang
 
-No Fixes tag: this driver never validated the BAR type, and
-no introducing commit is claimed. No syzbot report exists for
-this driver; this is a proactive fix for the same pattern.
-
-Testing: reproduced in QEMU (GitHub Actions run
-https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
-force-binding intel_ish_ipc via driver_override to the
-ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
-page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
-the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
-0x38); with this patch the probe rejects the device with
--ENODEV and no fault. checkpatch --strict: 0 errors;
-git apply --check clean. Harness:
-https://github.com/thisisforlearn/kproof
-
-Fixes: ae02e5d40d5f ("HID: intel-ish-hid: ipc layer")
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
----
- drivers/hid/intel-ish-hid/ipc/pci-ish.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/hid/intel-ish-hid/ipc/pci-ish.c b/drivers/hid/intel-is=
-h-hid/ipc/pci-ish.c
-index e7196e4..031bc5d 100644
---- a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-+++ b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-@@ -196,6 +196,11 @@ static int ish_probe(struct pci_dev *pdev, const struc=
-t pci_device_id *ent)
- =09=09return ret;
- =09}
-=20
-+=09if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
-+=09=09dev_err(dev, "ISH: BAR 0 is not IORESOURCE_MEM\n");
-+=09=09return -ENODEV;
-+=09}
-+
- =09/* set PCI host mastering */
- =09pci_set_master(pdev);
-=20
-
+> 
+> Frank
+> 
+> > +	}
+> > +
+> >  	return 0;
+> >  }
+> >
+> > --
+> > 2.34.1
+> >
+> >
