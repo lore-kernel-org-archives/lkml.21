@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797405072;
-	b=HZkVnNAm0qexDY+u1TPOUPdon3KJv+4RvJHcAZ1k+f3Y1+m0EmZ3UyqHrtJ3IDb+pE0g
-	 2Vr8l3xFtWolSM+M73xCL7vNyD9lyy+Dn+EMKVxLDxAf0adP6XYpvqYVpvC02aS2o8qIc
-	 jyqv+/OzGlP5NHf4AmABYr9qtAaScSpPyIhRfRgWsykgAryUIDAJFC4Fh+89FrHRxxuYn
-	 2P5oSPxd5S4czx03k76ZpP/p83l2/i2K8EZ1Qim9WVU90DR4e+wbzqvwJZndfk4L74Ldm
-	 FOvrMir+LBJWz4Obgoiat6Dare/wTQptcvBV6+je3Bztcbz0DwCWcLLIDANp7RqNMnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405072;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
-	b=Qjh54KnnOPGtLrJMhrl6VIXJy6s7dzM7GArUbN1OM6tcYo/xBH2ABR9n95G84jkTyGya
-	 2G0E3gYIObSEMOuUPnIsHAscppvSKUvgyo//eqk1WqGYzbSOUMnjAcDYr3QUE36jsGguE
-	 MXpkkxrRgsgo1SNgSyWuUAwK9jP9SkffF7siwiiISFK0sA5unNHxLDBeklpGI6ox/69uo
-	 4IlM6fcwL3+Yk+MhFc+1cQ4rBLY5DYjF8VA/YrbzYVG1dEBenbFMQ20g21O59UNfEaMML
-	 T9apV7dWpZ7HZ71TcZIP/xcpIXz3gIzhNXLK9b78Flwqxrx4DEcoBLUCLVAacTHvpiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeOZ9GU0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63E5606A31D;
-	Wed, 16 Dec 2026 07:11:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeOZ9GU0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797405072;
-	b=D8bRS5BqAKE6+G1sZQyzGBEGS5yxc9RS1dO+D+5sBHoGHTWAcgs28WO+xoK66nwO5M7j
-	 C7pdAxawVzOpOL1qRMkUFKQUbSGr9Bn6uyrogoiGjsDHOQdVGAmPAAnmhH+2ql0OheA84
-	 y0ry7UK8y4yj62PGYHwCMPKip+9kXaYeOFXZSuXrKBQ3sxgerVbesvoA2GOEwEJBdTtJ5
-	 P6R54hX81zKC5XRJ7DjI4tiqhtJtwU+nKy5CYs3fCqa3YnQUYsjkUQQBe8XBWZcIHq+i4
-	 vnCa6YmPDvoVlo/lOwYxbcv8aXcARXQ+zYQeCEJSrVSB2LvTM6eAKjpnj/D9MkN+B1A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797405072;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
-	b=riX+v7gwHX6gOLtE98fR04MzXQkIqhj9oVRjH6Q9mp4lTM07iMt2yx+sAIpjcMTkoiN8
-	 zYVD5K28VApcMYZlU4SO4KNL6+wNMKm5+n4E8Hb7MarMeG3swLGEDH5j5ZMR+sDCjbFQa
-	 hLuZM2W1iF7bjKwsXDEz/L+cM/wqe+dOT+CTDGyTRy4Wl8be7AGr4fEEXGtOMltWSL5pJ
-	 sSb4aPxqrcvPpvJ0DIbxbJNh1tTlPRKeYL5SLEP2su2nkvcvyVfmD2wwqTvT7uQ4ri96S
-	 VKZrhW7dt43vsUsqDI3mc3VArD1pgiSbUcAKED58vVGEjzLQxJdy7EII3H/61sHwX2Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797405106;
+	b=EkxQHoGQLAJhtC6QXf9bErCbpYvCLAZQgB6ZLdYQ77SAc32VzMIUOGsogA3Osj3nI+Sk
+	 wH1ucaxOqsbbymEreZJ/1+cWq8m11gjBPR1puQXoW+sQv+I9PS2HQroY7uPyR6whPdJkr
+	 hMOwRw3WRSM+BJ9N4+mtqkRW1MKwt1/9FM5iZ9YJ/r4+vqU+aI6d+CrZmSIqFxEZTj7ei
+	 PEi63bRzPAmrWwWwO9oJu0nH86XCMM4vyRf8qp+CRRzRqhsZUDhVOg14gRNrg9t2JTyrY
+	 ZeOTo9VILqf6tciu2HXPQaMZS1gBR8D6NwXRyN6dWrRrlO6LQ5h9LEoXpAdLfqM6ImQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405106;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HMrcSrMbM5ebgpJKC5IFUKqieFa/qIa9pbAsjeMjM78=;
+	b=m+t6FQSXkKnrvweWjSVdoImnXeeuAjwSU29zsQ5274SldzB/clbkdpfHvsWg2P8rTK0m
+	 QvW3HYfCXOL9cBHqowH+xc1koifQrCs/kVKPgXYiSwcVyCQxq+E/UYJRQ03hS4cWARzta
+	 HvaQznocuIapYhc3NMsSJDdBn4G9pF1hlRXy3O9RuH2AKJBup1lsqjVm9Xfu9h6YM/7yK
+	 wHNoUaTKKuU3IbO7q2O17neDzV+b20wdqOvUEEAz34S1cWgo6VOSwuvYdUlmA4s25A3t0
+	 0N7wRibbZPcu5k5O2dwEY7sQQxpzM/OX8rKG2P4AH+cwibIUeY9F9Y+odV5nxRhDyxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETvguR8f;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D97BE1F00936;
-	Wed, 16 Dec 2026 07:11:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797405072;
-	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IeOZ9GU0uywszBW5TS1+Ws5f0nt4SCjAh88YWE2uLjGWqzvrW4dmiwCK7duP/hj/d
-	 fZJfVZBOQqYCVmOAG97oCSlW10G0g6IJObqA7gC2ym01u9p+gobrtwTVgkNgxc7qp7
-	 FkbJSYq6A9cItB1n5GXvwCsthCIqBAFeV+zIkqKtcPNo+zmmYFgiJaFoZ9RhYiRDXH
-	 6eYwpcUywQPJwYylhmb4PLjPap60rRnjgv2wQwHv4PvsGJwbwo68+hSlNxJmM0iJId
-	 CwRh6jOakI1LOOrhEHgA58qOsOKBSrMMiVI3H8TJK+hIlU/GjcfKQtYHgUxSFWYw5K
-	 TziuOEAbaQwww==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3FEA25453D;
-	Wed, 16 Dec 2026 07:11:11 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 14:11:10 +0700
-Subject: [PATCH] media: stm32: dcmi: Clear prepared flag in buf_cleanup
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDF3606A31D;
+	Wed, 16 Dec 2026 07:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDF3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETvguR8f
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20PXs2335628;
+	Wed, 16 Dec 2026 07:11:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=HMrcSr
+	MbM5ebgpJKC5IFUKqieFa/qIa9pbAsjeMjM78=; b=ETvguR8fBIrEzUNaF4MOt1
+	+qssAzB5Qp19dwAiq9DdxRPnqu5d6gYDX4i/NMkLWpRr1pDsIxr5coKtc7yzV1wF
+	AYH/RZck7rWThckmo9rWFO5Ssz6SHufZ1buuE8l+DvPGa9o0cpInytxppdGPbwAQ
+	yDswMaOpEJS/4f1TbuWx9HgNm67yApRT9E2pSeYB1jhek/yQJrm48TED7gURaWWT
+	vxNMjYMDI0P37IamnSf839Zb/a7jqqPJsUK5EQvWoK+oiz2GzdPc+nyMz2m5hjW0
+	Q0XbG1buP93lbBPejw34vlodgq8egz8kAEh9qKJQYBVvQB0OhHrSdO1WkUNARmyw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbkxeh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:11:12 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG70FeC2985633;
+	Wed, 16 Dec 2026 07:11:12 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf81fh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:11:12 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7B7BK44892520
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 07:11:08 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C88252004B;
+	Wed, 16 Dec 2026 07:11:07 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1862720043;
+	Wed, 16 Dec 2026 07:10:51 +0000 (GMT)
+Received: from [9.39.28.209] (unknown [9.39.28.209])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 07:10:50 +0000 (GMT)
+Message-ID: <be130014-3796-4274-aff9-6ee9799d686c@linux.ibm.com>
+Date: Wed, 16 Dec 2026 12:40:50 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,92 +86,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-kbug-l2557-v1-1-33002bef6db6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAI05ImsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Mz3eyk0nTdHCNTU3PdxGRjcxMTixSzFHMjJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAFXBbZ5uAAAA
-X-Change-ID: 20261216-kbug-l2557-ac37448d6d72
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>, 
- Alain Volmat <alain.volmat@foss.st.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- linux-media@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797405070; l=2358;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=4ISRHt6jzY9BvSk3Ug/PVZnGGeguMe9/tFse0STI+8Q=;
- b=CBE+AThXSLP+Q5M8j9mp12YBfsQB2pI9szT9lryC+28xHsRReNAhOv5Av3kOgkXhKhWmrD4lx
- Jye01NdfTM7DXDDRJ0GOAS82aUGl2U1uWuIR9bN4rpr1mv+irIqCVj6
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-2-ynorov@nvidia.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: Z01Zk5EaBqxtK95FdiYbFzaYZfhqOhoI
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b223991 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=mEYHcMWIA2-6HVJa0OsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyNyBTYWx0ZWRfX7UwOOt8Gyv1/
+ eVMM0ZX0msV5lJnVpxmvTfm0IeSu3Ytt1vGy2+MkMJbQi6piN0puXOs58FcbRfp3wMe2GCRbPGD
+ DEfSyQxiQeb7ZV4eQK4lBkNMPwzMKEfhi3y9GWSXaVz/a7S/fMtfIEKYUxuRkspcVhRSuRO4jkJ
+ +PD87vh8a1Gp1RA6C3qH/RPgkFI2PsTk+7WXUWyeJ+l6Ri9RhYbt/U2hpVOF5zVsPGrC90q9uv3
+ sUlH7uOmRh4MN/41MIX4EKXM1rY2NSwlaKbFq6Clu+bkf7IVD6D1T39tWSEn6bAjyks7NjDTyo3
+ Zk3cV3pFshQo094CzosQmZML2J293EyEaiswTlHmZ8EecJ1zxjLu6do07duodJc1rDTM1XJIBiI
+ KLUehAVt1GmiVk3u9VVz2q2mtqieI5ePMrfXySuQAWRrUNjhTzXD08M6HBOz1GIilTR30spRtTK
+ TBqROv4F0VvX1le+CxA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyNyBTYWx0ZWRfXy6MG/Ki8WhWP
+ PhEZY/oloGKClAIJDrzM3ETIQFg4FPG7DLRTj4qW/lWajbCtouhMx48Na5x8wOjs/aFVXpHngLS
+ qRWnrCHRMeUh8d4enFAqDRaBA5j80fI=
+X-Proofpoint-GUID: 1GEhZzlpzntt3n3CFg9-cXsqyAE--Gfv
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160027
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-dcmi_buf_cleanup() frees the DMA descriptors and sg tables of a buffer
-but leaves buf->prepared set. When a DMABUF buffer is queued again with
-a different dmabuf, vb2 calls buf_cleanup and then buf_prepare on the
-same buffer, and dcmi_buf_prepare() skips the rebuild. The freed
-descriptors are then submitted, causing a use-after-free, and the
-capture is still written to the address of the previous dmabuf. The
-descriptors are freed a second time when the buffer is released.
 
-Clear buf->prepared in dcmi_buf_cleanup().
+On 12/15/26 7:54 AM, Yury Norov wrote:
+> The scheduler needs to restore the preferred CPU mask when CPU hotplug
+> removes the last preferred CPU. Move the steal governor's reset helper
+> into cpumask.h so the scheduler can use it in the following patch.
+> 
+> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
+> to restore all active CPUs as preferred.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   drivers/virt/steal_governor.c | 16 +++++-----------
+>   include/linux/cpumask.h       | 13 +++++++++++++
+>   2 files changed, 18 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+> index 81e5089ba824..99bebd3dee8c 100644
+> --- a/drivers/virt/steal_governor.c
+> +++ b/drivers/virt/steal_governor.c
+> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
+>   	.low_threshold	=	200,	/* 2% */
+>   };
+>   
+> -static void restore_preferred_to_active(void)
+> -{
+> -	int cpu;
+> -
+> -	guard(cpus_read_lock)();
+> -	for_each_cpu(cpu, cpu_active_mask)
+> -		set_cpu_preferred(cpu, true);
+> -}
+> -
+>   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
+>   {
+>   	unsigned int interval;
+> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
+>   	 * module restores to active if CPU hotplug breaks those assumptions.
+>   	 */
+>   	if (!preferred_cpus_valid()) {
+> -		restore_preferred_to_active();
+> +		guard(cpus_read_lock)();
+> +
+> +		reset_preferred_cpumask();
+>   		return;
+>   	}
+>   
+> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
+>   static void __exit steal_governor_exit(void)
+>   {
+>   	disable_delayed_work_sync(&sg_ctx.work);
+> -	restore_preferred_to_active();
+> +	guard(cpus_read_lock)();
+> +	reset_preferred_cpumask();
+>   	pr_info("disabled\n");
+>   }
+>   
+> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
+> index bf89bb3f30f6..b13d099474bc 100644
+> --- a/include/linux/cpumask.h
+> +++ b/include/linux/cpumask.h
+> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
+>   #define set_cpu_preferred(cpu, preferred) do { } while (0)
+>   #endif
+>   
+> +/**
+> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
+> + *
+> + * Callers must serialize against CPU hotplug and other preferred cpumask
+> + * writers.
+> + */
+> +static inline void reset_preferred_cpumask(void)
+> +{
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
+> +#endif
+> +}
+> +
 
-Not tested on STM32 hardware. Tested under KASAN in a KVM guest with
-models of the DCMI registers, the DMA engine (built on virt-dma, like
-stm32-dma) and the sensor. On the unpatched kernel, queueing a buffer
-with a different dmabuf gives a slab-use-after-free in
-dcmi_start_capture(), then an oops in vchan_tx_submit() on the poisoned
-list node or, with CONFIG_DEBUG_LIST, a list_del corruption warning and
-the next frame written to the old dmabuf. On the patched kernel every
-frame lands in the dmabuf that was queued and KASAN reports nothing.
+I guess it is better to use set_cpu_preferred over the mask to avoid any
+data race or torn reads as we had earlier.
 
-Found by a static analysis tool.
+(IIRC sashiko had warned of such cases when i had it as cpumask_copy
+and I see it has warned of similar one now)
 
-Fixes: 9b6f6208f40d ("media: stm32: dcmi: only create dma descriptor once at buf_prepare")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/media/platform/st/stm32/stm32-dcmi.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/media/platform/st/stm32/stm32-dcmi.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmi.c b/drivers/media/platform/st/stm32/stm32-dcmi.c
-index 3d774cb4907b..3e1de0a34425 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmi.c
-+++ b/drivers/media/platform/st/stm32/stm32-dcmi.c
-@@ -647,6 +647,8 @@ static void dcmi_buf_cleanup(struct vb2_buffer *vb)
- 		dev_err(dcmi->dev, "%s: Failed to free the mdma descriptor (0x%x)\n",
- 			__func__, ret);
- 	sg_free_table(&buf->sgt);
-+
-+	buf->prepared = false;
- }
- 
- static void dcmi_buf_queue(struct vb2_buffer *vb)
-
----
-base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
-change-id: 20261216-kbug-l2557-ac37448d6d72
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+>   void set_cpu_online(unsigned int cpu, bool online);
+>   void set_cpu_possible(unsigned int cpu, bool possible);
+>   
 
