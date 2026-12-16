@@ -1,64 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434025;
-	b=IAxuKWiywshj25Nd3UPGuWumW2E4jvbIVVPMq4fvPLs32s1kHiUmHLumH18vaQkEPDdA
-	 0TTublpH8wYSKIymnAtvYxf+6YYJ1/xiI+r0Oflqy4UZztCR0MxJZnRYjN/tpujBuQ/Ia
-	 KNL6JT0Pz/IX/pF+Eq6H6PbceF4m3cQvZiSqk8qopLLu1XeNu24eHmnyA62oK6M1Z3u0t
-	 uqZ9kfT1u9f7JEYt/6rubyq3JJmBhj3sGlFKcId08iOWEq0JFlfwqHhJR2l+f9Forbpre
-	 rh0HOVPFB3BfAj4nRo7S5/FPwDhqQiM5+d2GtQc7MPCkfR4HOJ0X/z5s2DmeWGZaDbA==
+	t=1797434040;
+	b=03+c6Mcn9xF7rh7cTipCP+viYq2mmaw//HnBs3RPTglEOkfSEZ6EjQHI43e/x/I5tR/V
+	 abEWZ20O8Qu1SdD7wGF7NiERfcosGX8OlWsoJxZ3mzhpbJonyZe88R6epqFGcqSH6isCL
+	 isSZTUlp6rGMMNgLdJXNTNuvAMDiZeC+EJTO/orAtEeBAeZ89BQkh32zcEq0bXS74HeZh
+	 oeW8ZxTzoU9uOG0Pirql+nwW+3heC0ZhN8KUksn5q7haz3WGixolxxUh7lwbABgluZO5g
+	 WPdJqcBX0skssB0MHgPz17GLjezhHEv0ZK/GJwjNqqpwgUYFPNml2zsEHP7GYr5DWvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434025;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FRkcJz8UKt8d52wQI7oQ+DZahTjd7HcUSWEVL5iOLDQ=;
-	b=gyDK65uMyfWLL1h3zMjYdyUneF6ia+kxiyViQjNko4smpzsPeuYTLbnhe+a6LE1QWOM0
-	 neQBjZ1UDf1Z4CD1onf3RIaPX5A+rPlpRx6uodJSgyjajUn4bAnOqql/E3++o/KxN5OCN
-	 FiwX/Amzt97x0SYDEOxNLaFxwBCTxr74tIbb3CwjwRLBZCYJli0xLCYKRdh4L+Ty7Ep8q
-	 G6J5KGAaQXnBtPkI0veKs3EcHCPRfBP5Y3hinsh6jg16zYnRxgITr4qUHjCWpEPh+Y+d5
-	 94y3smRwCW0n8mAgQjhVvu74uznBXtLkYMIHG38xlDRozQXyyixIor+U72e/ucBwd6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434040;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=IKG26T3IoSsDn38VcRiy9uRuGEvPkkYMxdqAFN7zZa8=;
+	b=o+f/qknEi+C/Hi7HwtWDYlHs/9HHeLK60Qt5RMIPGpQH+7HF7J+fwXNVQIO8sBpxXqut
+	 wH1TO2pY1DMG2iRqXDppiFXr1BkcJmkXPpFjBDxSGIrXLYK+vc5GhQmR4nzcElBDOHCvW
+	 HW1wFOrVbqmosJZKXc6cqhlUeyHlehWjuaMMPKC9uxOwloy/Bqw112lDBJRYZjZ9Dfivo
+	 iOM15fiIIa4cpEsqwA3Cm/jWr8RwIt1RMDM3YMov/3THkQ4XzJ0augVV/TZLA52sb6oXm
+	 Xelev4Yu7Cz62qAv/libjfRmsSANLdqi+mqRvuKiGSX6B5Z1ym1/9v1sDEnD84+OMzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZL7N95K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sIfKeJ21;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824B0606A31D;
-	Wed, 16 Dec 2026 15:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4EA606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:14:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4EA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZL7N95K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00B91F0156C;
-	Wed, 16 Dec 2026 15:13:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434025;
-	bh=FRkcJz8UKt8d52wQI7oQ+DZahTjd7HcUSWEVL5iOLDQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TZL7N95KJTspLmbsRxDKCLtg6ptXHoqHP8NSS5/8CtaIJk8iBOw48j4hO8dioXA+c
-	 pQeKazWW/LHZdsqzDKQzINqSmyfDtZ9k1CkJ6j3ZKHTRrWocfZhAQ4gJlJ701JFhS8
-	 v8UGhT0X2MEagdlfNVEK3oGN5+3EJZy21u86A7QjOFyt+Kou3ebBvL4NB7ZV+hMYE2
-	 wyxKHS//WSOnlVRYoIRSQaUrXBjHnVWBkIc02iGJO0kAvS2Vj6sLTvLA4brfwOBOTv
-	 i6vJzN4dnetl1GC68KvjBTKVPPJfl83hIahFn+/yO4XyyOs68jcdgYfF00oUZzOtl4
-	 t64p7E1QD0CXg==
-Date: Wed, 16 Dec 2026 23:13:40 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Johan Hovold <johan@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <ayKqpChUiPuq5_1e@tzungbi-laptop>
-References: <20261207033612.161242-1-tzungbi@kernel.org>
- <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sIfKeJ21
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id BE536C07291
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:14:15 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 93BB860887;
+	Wed, 16 Dec 2026 15:13:58 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5A3E9103C1F43;
+	Wed, 16 Dec 2026 16:13:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797434037; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=IKG26T3IoSsDn38VcRiy9uRuGEvPkkYMxdqAFN7zZa8=;
+	b=sIfKeJ21r2wa+w/BEj/KM7mA+iAC0qvvAA4ZfTcarBE1HrnLpQiFW5ZibI4fmQs3YPF1f6
+	KXVtPk1eYGgc1ub+nrxhIbg3bglQGiJGjYudzxkoMGLe0JKtn6zaPFlhnmePNq1iulUFOh
+	PrimHg6jQ5tnjl0YhSVvgsOdeZhPsN8tKEEH3dEDchLoIsVu26sJtyZ6H+W+swUTy2jgSZ
+	KJz3F1Or2n6Pdy/awpYMTSmyDTLV+Grgje8y0IHfjr02AjLReAz4N0BK4vzqGmaBusQGn/
+	yiFx/p4mYezOeOoF1HIpE7PV8/R8uXJkS5WY1Y3yyQAmnU8GcaVsxAFSibO3xw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Teng Wu <gigadevice2025@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  Tudor Ambarus <tudor.ambarus@linaro.org>,
+  teng.wu@gigadevice.com
+Subject: Re: [PATCH 2/3] mtd: spinand: gigadevice: add continuous read op
+ variants for GD5F1GM9
+In-Reply-To: <ayD9ts3u/ake83gl@gigadevice> (Teng Wu's message of "Tue, 15 Dec
+	2026 16:43:34 +0800")
+References: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
+	<ayD9ts3u/ake83gl@gigadevice>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 16:13:55 +0100
+Message-ID: <87a4m58dho.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,47 +73,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
-> [ +CC: Laurent and Jason ]
-> 
-> On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
-> > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
-> > > Tzung-Bi Shih (4):
-> > >   revocable: Revocable resource management
-> > >   revocable: Add KUnit test cases
-> > >   gpio: Leverage revocable for accessing struct gpio_chip
-> > >   reset: Leverage revocable for accessing struct reset_controller_dev
-> > 
-> > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
-> > can go next cycle?
-> 
-> I don't think this is ready yet. The interface and implementation does
-> not have any Reviewed-by tags and the macros that change control flow
-> stand out a mile.
 
-Regarding the macros, they are optional convenience wrappers on top of
-revocable_try_access_with{,_scoped}() and make call sites shorter.
+> -		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants_1gq5,
+> -					      &write_cache_variants,
+> -					      &update_cache_variants),
+> +		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
+> +							&write_cache_variants,
+> +							&update_cache_variants,
+> +							&cont_read_cache_variants_gm9),
+>  		     SPINAND_HAS_QE_BIT,
+>  		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
+>  				     gd5fxgm9_ecc_get_status),
+> -			SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
+> +		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
 
-If those macros are a blocker, I'm happy to drop them and keep only
-revocable_try_access_with{,_scoped}().
+^^^^^^^^^^^^^^^^^^^^^
 
-Also, Sashiko flagged some issues on v17 that I plan to fix.  Given we
-are approaching the merge window, would you prefer to pick v17's core
-patches as-is (and I'll send the planned changes as follow-ups), or
-should I address these along with any API feedback in v18 for the next
-cycle?
+>  	SPINAND_INFO("GD5F1GM9RExxG",
+>  		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x81, 0x01),
+>  		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
+>  		     NAND_ECCREQ(8, 512),
+> -		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants_1gq5,
+> -					      &write_cache_variants,
+> -					      &update_cache_variants),
+> +		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
+> +							&write_cache_variants,
+> +							&update_cache_variants,
+> +							&cont_read_cache_variants_gm9),
+>  		     SPINAND_HAS_QE_BIT,
+>  		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
+>  				     gd5fxgm9_ecc_get_status),
+> -			SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
+> +		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
 
-> 
-> My concerns were mostly with the API and implementation, but I haven't
-> had time to look at the reworked interface since the revert.
-> 
-> Others had more fundamental issues with the idea, not sure if anything
-> has changed on that front since the updated interface. If the impression
-> was that this is not going to go anywhere, that may explain why people
-> haven't really paid attention to this yet.
-> 
-> Johan
+Spurious spacing fix here an above. I believe these were introduced in
+your earlier patch, no?
