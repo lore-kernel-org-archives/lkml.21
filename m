@@ -1,79 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797390510;
-	b=avt1K9lmxfPRR26aq9zhkbfAuXqn9UvWIenoVz6DvNwKHDvJOcuRjOfZDlgU2QWBoGv3
-	 yE0Ojs5KB06Xz8zIKSe4OhG6t4pZMZYyUXKti3scvKPQDiGm45Mu4Pn/CS7jvp2TWeCWn
-	 crnaf5K3ZV5cLg4SZdwUumgBttfHpvuZ2WRo9UofyPEmrQBzXTHtVtWPJeqIdpulwqQ1e
-	 7BhIfEhSdeoi9PdDAG0GgDdJ4YuEcpiJ0qckM02VTInBSw1eJIydjI/wQVW70PKnqJ1Xz
-	 iGqDynUENHNNVLcdgL/j9F/oeToyL/zgOH0+Fj4xf2Upia6+JYuE4tSctPFSkI7YgRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390510;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V7qm7X8MlhjD4CuuKT9Z1ZpsDuemujVxPuoTjCUf63Y=;
-	b=ieZEzHYwaNLYtTy2phf3qVHMiu0pshibtsv87Uv+lXWmWYi3TGGPyw0/1CVDJdgsZlfn
-	 m6YIXO2OI+XJVIcfif4dsONcbZe0xE28UoQiyfrAK0Lfml+GlROylXgwBblJVzd13IcWM
-	 LircU4UJhq1Uy/EA4qU54CbQgwyuFNSgL2sprMqeXVHG+5g5AUQIhiFWmZJmF6DtzzILM
-	 uZCYwNn8Bo0rd94vs4S7JdKkCYclD6rNfk57shmeemeT2CAIW+2RJAOCyoF/IPWHVyxyn
-	 y/fuXWR9sPNME7XGrqN3cKvgmWyqA9w20k4KjjxOt7OXHVCeF4JNjnYfGPN1SgGTJVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/ytDuV1";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DC4606A33C;
-	Wed, 16 Dec 2026 03:08:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/ytDuV1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797390510;
-	b=T4l2xSjVMtWsCiidEpYbEqiI2q0Bqp+rJ0dIrYPg7xFtWOlCickueApvuqTAIOErA7jE
-	 6mPYmDn/EfYxf7l59r2qvWk+b/7hIEbGcDgHfbMoQDgS5bQzaPJPk9YTFaFyHAouSAOQr
-	 VvJh6FTJqM8eVAtZZwqpxfEn6Jy2g0clFWVBriGdNlPbYgQ65Ig6lpKw7X/Q8j3KwwXAH
-	 5HgnDQpVs1Elu+a2u1LcasOfZ5iYOv2pVuEARQ8h97U+nFPPAjxQEec+rzJ+3A7F40it5
-	 mxv3lqyfDY7lNhzIAJ7DP7B1xTWa6UxWw/QcuH99pViJJdIV2N+jUxwU5BL3vV4aWLQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797390510;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V7qm7X8MlhjD4CuuKT9Z1ZpsDuemujVxPuoTjCUf63Y=;
-	b=mlNmIyKyNMVFxqlTJde+lWlVceHn04cloTXCmRN40y16FB6zRPQ3YTm5wZIO1y4ZISL5
-	 g/0LsRWk6lx1vtp/zRlosWe7Los1FaBr5YqR4XoMIlsUhJss12RGR5jan9poStUhVu+9u
-	 PG2ghebaO1YtgXdyQdqGTN4lvzKCQJVVussgUNO975wF5EXgmc/aRi5+j9xSf9QAzCasi
-	 6pC66+syM4mxa9mt69BiiQ2kJDL4MJ0JUZi0toSjH78pjtuyTxybpyYRpQ6ipfr3wWsCX
-	 R+BfWtjGjLJOBQq2Vt0+fVNx08xLloL5oRUd66Nnn/npROyv21ok33G6gNPeheXpCKQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.61
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797390508;
+	b=GpOKc92z3RTSaaxAIZS1oAQfthjhUH5CFblVt1W7Xf2j6q5INRv312XZK5EVQtiY70v6
+	 +l+NrnFswD3F5agtQIrGBgqY1DoemYjvBt6tuyWR9X047JJMsQdYIKDb48/CxSK0OSm89
+	 PO3e8M9qV8b89Vg5Xb4v6wtx7at7ArMMtzaBHKIqxzdgB1WTGDO0K3Wu741J/x+moJhlk
+	 /Z62sHdsECvSvtHnR8UGfT2URkDJooUyMFBY4M9gaIfj5OKyg5iOyHdi9pVyaxY82iny7
+	 PSVjj3tGqVExpU1GCEQpCiA3rgoLFWRCBaEOHiKxyd2rppbsuuePMD+9JPNhZdXn5Lw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390508;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=EVHP+wfZD+D/XRgTVbvWMRkaEiiTMUmcpPAA0Vy/ats=;
+	b=nbt1RFSUT/pysp1SojDhV0/7kHZPNMWiTTTpLalY7qSIDOz8+wvTJ5k9gtT7qrUiRJ+1
+	 fWqx3AI0FBhWlrPYYozHa5O5+C66epxzwgI83inJQLhda9CPaVsaiqROByRHFaHNATMvs
+	 T6XI/n/K4gYq9Ciq9hvX4kwYTwdtO5mj4tF+3+0iCjYo47p0Y5V3DfYiUybKCmLtJY4it
+	 Tf+A5JUpt4GNgEH9RjXFwScs15oTTNaoQtJ+Mb7pjkwBvhRGbEGEZvjcBUy/zxSRrn1Fa
+	 wqidAfvZmRYiCz/J/gWj/mECN1cF3BR3bPXuPVG1xeV2YJ7pG4rO+p+e8PBBtGbpbaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Iy6fCH34;
+	arc=none smtp.remote-ip=160.236.53.61
+Received: from mail-m1602365361.xmail.ntesmail.com (mail-m1602365361.xmail.ntesmail.com [160.236.53.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79A7D1F0156C;
-	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797390510;
-	bh=V7qm7X8MlhjD4CuuKT9Z1ZpsDuemujVxPuoTjCUf63Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=i/ytDuV1wBSDsV5j4vaZ25FGTRdZ5VH+tQeivfc16M4m1hHfA0hfYn7q/fRsKu6r2
-	 Plmrp08X7nDEEeqe32pc1PhZYJPmF+fDH7SViPv63MM8n7zcJl8ib2aKYMSS7rFLc8
-	 ZchjmDvpIpjRx2bvq20i5FiFNARr0xrY+P2SA32JX3Emi+0nuAKwngZI9nUhsT7mVP
-	 HWnLX3FBYQlGGxFobcv31/9ldzYqiqRafSAQpRBdJh4Vu9Evy8+8PsyiCMMcwH9Syx
-	 EoJ6j7YWXTSb3ejeRimmTCK48wXPl/FmcQq1+5Ni5cejgAwpnRLpIBHsXMKCKBbfWN
-	 VnKJTVnSWjCfQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06AA854478;
-	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Wed, 16 Dec 2026 03:07:23 +0000
-Subject: [PATCH RESEND net v10 03/10] can: dev: check netif_running()
- before bus-off recovery
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7120F606A31D;
+	Wed, 16 Dec 2026 03:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7120F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Iy6fCH34
+Received: from [172.16.12.90] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 711621132;
+	Wed, 16 Dec 2026 11:08:14 +0800 (GMT+08:00)
+Message-ID: <de168a09-72db-42e6-aa00-e731ea001815@rock-chips.com>
+Date: Wed, 16 Dec 2026 11:08:12 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,178 +48,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-rockchip-canfd-restart-close-v10-3-5343c16241a2@qq.com>
-References: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
-In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de, 
- Vincent Mailhol <mailhol@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Oliver Hartkopp <socketcan@hartkopp.net>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Wolfgang Grandegger <wg@grandegger.com>
-Cc: linux-can@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=6087;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=QzF6UYQpSr+zTBQVdZh7vczOb/eGpnEa5ukTqunAxrQ=;
- b=5i2jannT2VcGqMDboNCMjbWQUsokCNGEk6LuIPf85csSOAbYb3WLR5pl23xaJ3XGEDQkUYmUr
- h05RIROr7/dC+OP68kRtXFZPTAKfiwRDwiyOf+czGwg+8vsq/9SlH1p
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
-Reply-To: 1579567540@qq.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/15] accel: rocket: Add RK3568 SoC support
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
+ ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-4-midgy971@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-4-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27cd26b8a03a7kunm4ac26b838d3dae
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGUgdHVZJHUhDS0tKTx
+	hNQ0NWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=Iy6fCH347o6kPYre1Q9/7HGP8nncst2b72JZK2lNYCRKBjmlUuuxyqsxFWvpZLTGErDjFL2AiBqQ/mp0hilpZ5u7aYgGPzecxRcfWlvUZzmOpfaig4FxduNiqcmTbjnzZV+X6hnU3H2WKwqE03HKtxF9eezGFVgIuDY9LQFd7oI=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=EVHP+wfZD+D/XRgTVbvWMRkaEiiTMUmcpPAA0Vy/ats=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Cunhao Lu <1579567540@qq.com>
+Hi,
 
-The networking core clears __LINK_STATE_START before calling ndo_stop(),
-but the CAN core can still schedule or start bus-off recovery after the
-interface is down.
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
+> 
+> The RK3568 has a single core of the same NVDLA-derived NPU IP as the
+> RK3588, with a 32-bit AXI master.  Add rk3568_soc_data and its
+> compatible.
+> 
+> Unlike the RK3588, the RK3568 NPU's compute clock is a PVTPLL managed by
+> TF-A via SCMI; start it from an noc_init callback with a real rate change
+> (an intermediate rate defeats the clock framework's unchanged-rate
+> shortcut).  Powering on and de-idling the NPU NoC are left to the power
+> domain (genpd), which performs them when the IOMMU supplier is resumed,
+> so the driver does not poke the PMU directly.
+> 
+> If noc_init fails, unwind through rocket_core_fini() so the core is torn
+> down completely rather than leaking the runtime-PM and IOMMU state.
+> 
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  drivers/accel/rocket/rocket_core.c |  9 +++++++++
+>  drivers/accel/rocket/rocket_core.h |  3 +++
+>  drivers/accel/rocket/rocket_drv.c  | 30 ++++++++++++++++++++++++++++++
+>  3 files changed, 42 insertions(+)
+> 
+> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+> index bacd4456d..336354524 100644
+> --- a/drivers/accel/rocket/rocket_core.c
+> +++ b/drivers/accel/rocket/rocket_core.c
+> @@ -92,6 +92,15 @@ int rocket_core_init(struct rocket_core *core)
+>  		return err;
+>  	}
+>  
+> +	if (core->soc_data->noc_init) {
+> +		err = core->soc_data->noc_init(core);
+> +		if (err) {
+> +			pm_runtime_put_sync(dev);
+> +			rocket_core_fini(core);
+> +			return err;
+> +		}
+> +	}
+> +
+>  	version = rocket_pc_readl(core, VERSION);
+>  	version += rocket_pc_readl(core, VERSION_NUM) & 0xffff;
+>  
+> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
+> index de71749db..db5f9a8a0 100644
+> --- a/drivers/accel/rocket/rocket_core.h
+> +++ b/drivers/accel/rocket/rocket_core.h
+> @@ -18,10 +18,13 @@ struct rocket_core;
+>   * struct rocket_soc_data - per-SoC configuration data
+>   * @num_cores: Number of NPU cores in this SoC.
+>   * @dma_bits: Physical address width reachable by the NPU's AXI master.
+> + * @noc_init: Optional callback to bring up the NPU before it is reachable.
+> + *            Used on RK3568 to start the PVTPLL compute clock via SCMI.
+>   */
+>  struct rocket_soc_data {
+>  	unsigned int num_cores;
+>  	unsigned int dma_bits;
+> +	int (*noc_init)(struct rocket_core *core);
+>  };
+>  
+>  #define rocket_pc_readl(core, reg) \
+> diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+> index 62ca2b209..cb1e16bc9 100644
+> --- a/drivers/accel/rocket/rocket_drv.c
+> +++ b/drivers/accel/rocket/rocket_drv.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/err.h>
+>  #include <linux/iommu.h>
+>  #include <linux/of.h>
+> +#include <linux/of_clk.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+>  
+> @@ -252,12 +253,41 @@ static void rocket_remove(struct platform_device *pdev)
+>  	}
+>  }
+>  
+> +/*
+> + * The NPU compute clock is a PVTPLL managed by TF-A via SCMI; spin it up
+> + * with a real rate change (an intermediate rate defeats the clock
+> + * framework's unchanged-rate shortcut).  Powering on and de-idling the NPU
+> + * NoC are handled by the power domain (genpd) before the NPU is accessed.
+> + */
+> +static int rk3568_noc_init(struct rocket_core *core)
+> +{
+> +	struct clk *npu_clk;
+> +
+> +	npu_clk = of_clk_get_by_name(core->dev->of_node, "npu");
+> +	if (IS_ERR(npu_clk))
+> +		return dev_err_probe(core->dev, PTR_ERR(npu_clk),
+> +				     "failed to get the NPU SCMI clock\n");
+> +
+> +	clk_set_rate(npu_clk, 600000000UL);
+> +	clk_set_rate(npu_clk, 1000000000UL);
+> +	clk_put(npu_clk);
+> +
 
-Check netif_running() in can_restart() before flushing echo skbs, sending
-the restart notification or enabling the carrier. Keep the existing
-unsupported-operation check first. In can_bus_off(), schedule recovery
-only when the check observes the interface running, and make the log
-message reflect that decision. Keep reporting bus-off and disabling the
-carrier.
+I don't see what this has to do with the noc. It seems to be just
+adjusting the frequency. 
 
-These checks do not wait for recovery that has already passed the check,
-nor serialize the check with work submission. Drivers still need to
-cancel restart work before tearing down resources and quiesce its
-producers before their final cleanup.
+Doesn't the NPU work properly when you don't change this frequency?
 
-Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-
----
-Changes in v10:
-- Limit the recovery documentation to CAN core software recovery and
-  checks that observe the interface down; retain driver shutdown
-  synchronization requirements.
-
-Changes in v7:
-- Clarify the running checks' limits and configure restart-ms while down.
-
-Changes in v6:
-- Update the can_bus_off() comment and document the running-interface
-  requirement for automatic recovery.
-
----
-
-Q: Do the running checks serialize recovery with device close?
-
-A: No. A worker can pass the check before close clears the running bit.
-FlexCAN cancels restart work after stopping hardware and removing RX
-offload, so that worker can restart after shutdown. This race predates
-the patch, and the running checks do not widen it. FlexCAN must drain
-active restart work before tearing down those resources. That driver fix
-is not part of this patch.
-
-Q: Can HI3110 queue restart work after close and outlive the device?
-
-A: Yes. With restart-ms enabled, its IRQ thread can decide to schedule
-before close, then enqueue after close_candev() returns. free_irq() drains
-the producer but leaves that core work queued. A quick reopen permits
-stale recovery and echo cleanup; removal can leave work referring to
-freed private data. The driver's private workqueue does not own the core
-work. These races predate the patch, and the running checks do not widen
-them. HI3110 must stop producers before final cancellation and drain
-both core recovery and work queued by its callback before teardown.
-That driver fix is not part of this patch.
-
-Q: Why not replace cancellation with disable/enable_delayed_work() here?
-
-A: Disabling work can reject late submissions, but doing it at the end
-of ndo_stop() still lets an already running callback overlap teardown.
-A core-wide conversion would need to balance disable and enable across
-initialization, open, failed open and close. Rockchip instead cancels
-restart_work before teardown and again after free_irq(). The restart
-races in FlexCAN and HI3110 predate this patch, and the netif_running()
-checks do not widen them. Fixes for those drivers are outside this series.
-
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261017-rockchip-canfd-restart-close-v6-0-ed605feb4b6e%40qq.com
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261111-rockchip-canfd-restart-close-v9-0-6643f3825ba3%40qq.com
----
- Documentation/networking/can.rst |  9 ++++++++-
- drivers/net/can/dev/dev.c        | 13 ++++++++++---
- 2 files changed, 18 insertions(+), 4 deletions(-)
-
-diff --git a/Documentation/networking/can.rst b/Documentation/networking/can.rst
-index 51bc70748f75..f44b9c96848d 100644
---- a/Documentation/networking/can.rst
-+++ b/Documentation/networking/can.rst
-@@ -1376,9 +1376,16 @@ before you can start it to avoid error-prone default settings::
- A device may enter the "bus-off" state if too many errors occurred on
- the CAN bus. Then no more messages are received or sent. An automatic
- bus-off recovery can be enabled by setting the "restart-ms" to a
--non-zero value, e.g.::
-+non-zero value while the interface is down, e.g.::
- 
-+    $ ip link set canX down
-     $ ip link set canX type can restart-ms 100
-+    $ ip link set canX up
-+
-+The CAN core checks the interface before queuing a restart and again
-+before starting it. If it finds the interface down, it skips that step.
-+Drivers must still synchronize recovery with shutdown. Controller-managed
-+recovery bypasses these checks.
- 
- Alternatively, the application may realize the "bus-off" condition
- by monitoring CAN error message frames and do a restart when
-diff --git a/drivers/net/can/dev/dev.c b/drivers/net/can/dev/dev.c
-index 769745e22a3c..a893a49a3381 100644
---- a/drivers/net/can/dev/dev.c
-+++ b/drivers/net/can/dev/dev.c
-@@ -198,6 +198,9 @@ static int can_restart(struct net_device *dev)
- 	if (!priv->do_set_mode)
- 		return -EOPNOTSUPP;
- 
-+	if (!netif_running(dev))
-+		return -ENETDOWN;
-+
- 	if (netif_carrier_ok(dev))
- 		netdev_err(dev, "Attempt to restart for bus-off recovery, but carrier is OK?\n");
- 
-@@ -259,13 +262,17 @@ int can_restart_now(struct net_device *dev)
-  *
-  * This functions should be called when the device goes bus-off to
-  * tell the netif layer that no more packets can be sent or received.
-- * If enabled, a timer is started to trigger bus-off recovery.
-+ * If automatic recovery is enabled, schedule delayed work unless the
-+ * running check observes the interface down. Drivers must still synchronize
-+ * recovery with device close.
-  */
- void can_bus_off(struct net_device *dev)
- {
- 	struct can_priv *priv = netdev_priv(dev);
-+	bool restart;
- 
--	if (priv->restart_ms)
-+	restart = priv->restart_ms && netif_running(dev);
-+	if (restart)
- 		netdev_info(dev, "bus-off, scheduling restart in %d ms\n",
- 			    priv->restart_ms);
- 	else
-@@ -273,7 +280,7 @@ void can_bus_off(struct net_device *dev)
- 
- 	netif_carrier_off(dev);
- 
--	if (priv->restart_ms)
-+	if (restart)
- 		schedule_delayed_work(&priv->restart_work,
- 				      msecs_to_jiffies(priv->restart_ms));
- }
+> +	return 0;
+> +}
+> +
+> +static const struct rocket_soc_data rk3568_soc_data = {
+> +	.num_cores = 1,
+> +	.dma_bits = 32,
+> +	.noc_init = rk3568_noc_init,
+> +};
+> +
+>  static const struct rocket_soc_data rk3588_soc_data = {
+>  	.num_cores = 3,
+>  	.dma_bits = 40,
+>  };
+>  
+>  static const struct of_device_id dt_match[] = {
+> +	{ .compatible = "rockchip,rk3568-rknn-core", .data = &rk3568_soc_data },
+>  	{ .compatible = "rockchip,rk3588-rknn-core", .data = &rk3588_soc_data },
+>  	{}
+>  };
 
 -- 
-2.53.0
-
-
+Best, 
+Chaoyi
