@@ -1,62 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412631;
-	b=bPghSlIvh9FHqWSeY5kzLobhxjxOgVXQmrVC2v3f/xBR7puKFEkrSFVl70MADXzh7Tog
-	 bvYX3HoILwrNRHvCaayFcPLyaJ/3DDcqRXf05tmDxAIeRvgltVBQOUMgsJ1oikDu6HrWd
-	 Uo9wHzs6YFe9TUxFhKBGSHEK4rwEvNjMkQALIpQeJBCFA+J1lJptNSVamUyeLJ6/ccQPo
-	 V4Jg6jiAvM489oeKYPy2FRURV5TdgxnF+fD2MlwbtEwqqcTYvkS/FxYxmm52pJnC62y6O
-	 zxlUnjAJ4dj6lLWA2/W0jEWAe0/UH4zl7TH/tZsRfujjZaI6XDcjYuNl4mAog8sKypw==
+	t=1797412638;
+	b=KZ8ippxxdNMk/JE1I05jBbblcubJh3BcWIHZnqDwF/qgiYs+HFniRzGg/arDGAGQGozy
+	 cnDy51MBblT6fCMqIiyVf1VCtwuVK7KmJBolEavvmPluEprX0RQy/CEDRburpF6sPlZOa
+	 dW+6Yy/uMaLxZKGfOo5pA+JelM6ICQnQK6II7S/BC13F6a9pVXGVUOjvJrfFaEV3+N22v
+	 iP3qkhglfiQUm9rKb6cmlvmDOC1datBaiej/4JycIHsnbCKJeKUuadXCrArpWlqnJfkzV
+	 DKG5j+p8BDapyiJQlY68OF7IjbHGnznXC9LZzNFFlmSc2QdETrR2bLwCyi3cCbw2BtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412631;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YAw/kMPQQucZ+27U0FMfoPGC2ypdx0PWaxqs5/tv6ig=;
-	b=T4ehaBQCoyJ7BWJ51MbU8OlyQCUYS6wNoKDqG39mB5/PaTRQzMkdM96b1F2ScC4qaL6P
-	 njyYeX/yzzx9hCnyRK6UDQ4hZ8VaJac0ZFolcIt45qZcPgwhGlYIodtkV2EXJkHDo7VzP
-	 yz9EFwxzGZPK+v/tk9IJjs8qjXNTB0wg41rJ9Pytjp+bIWy8mxpI3DDdfcXMX2dJkdfe3
-	 2AZvK8pwxz65B2eoa8JIw7/tLh2ukuW0KXzD0HFBnLulR+ZSwFpQxMmFxtnb9ASNUoGoy
-	 Pv9++hq8tF+3d5mm/C2g3vQoCuxt3sjdv0wmB1LnLKLTxeoo+8UafTsSJeEvfIUgLpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412638;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=RLKt8HBGIwlcjSv0E+OigZrYVMjWovGRgPN5GLy5kaA=;
+	b=4O2QY9ngC5FO9Sp3LBOgXCeUyefMzzBssGM3oYk9WrJCE9L1LnCPh64YSLeJvNBSdW6X
+	 fbmgFW7zoLHsrdE6L5Rmxg1OhhdgtD3Ou+IN3q4nMVzu0lYan6Oe0g35EkGvSADK8x4La
+	 N240IKsiBSa+jtLwZSk1FY6k9OdKVien6DlmsWV/p5zF7N0ZMjRVhFhwQtuQVsnSj5x2z
+	 DbnJTnA2HqIFpBrf9Y4jHB+wYfz+M+NC0KWX26f+H1ReUN1gN8i6FQ6e16IxV9YjweAmK
+	 xij0dqp1w8kjW99OV4msSbnyIdpY/BJTAyfBRZiLdzmu6us6K16cRIerITnDBJyOQgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBCgSpOn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bFzDWGjF;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E4F606A329;
-	Wed, 16 Dec 2026 09:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8D9606A326;
+	Wed, 16 Dec 2026 09:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8D9606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBCgSpOn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967721F01562;
-	Wed, 16 Dec 2026 09:17:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412631;
-	bh=YAw/kMPQQucZ+27U0FMfoPGC2ypdx0PWaxqs5/tv6ig=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bBCgSpOndcpo9nlOhmr3ZGp5bOjq+bmjbvnLF4CWgEQnWuH2zxGWROXSqP8EGBYY/
-	 7gwg3BtNZpufF60DlwbtstBrc1UxIihDM1MCkSNsGN9LaEqkp4mnOi5MbK7xvIVfIm
-	 yXeRvummfIQwoRO3NoS3+p9WBDXmazaLYx2v1ci/Ynyt0fZ+h72SrL4pbVZ2hEQUfZ
-	 4Lvbe1MbFqHgVcMvL1idNhFpgoKw3bK5GVOcA9b4s+I4l89JoBxlO2JoEZRH6/m/53
-	 hIzl4QPmXVFox1fp+FFDmb+S5stReO6AfJYBgyslamrxHaoLbXchZmsGEWynCO/3UQ
-	 E0Y+OeQElY1Aw==
-Date: Wed, 16 Dec 2026 10:17:08 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Albert Esteve <aesteve@redhat.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
-	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 2/7] rust: drm: add connector abstraction
-Message-ID: <ayJVeOpTX4WHNHdR@houat>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
- <20261216-drm_bridge_bindings-v1-2-6d6239c260c0@redhat.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bFzDWGjF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797412639; x=1828948639;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=RLKt8HBGIwlcjSv0E+OigZrYVMjWovGRgPN5GLy5kaA=;
+  b=bFzDWGjFgrNVeoBvvAguKB2w6DObPXQohDuipRgDQjKBZujfvYKsnEpX
+   KzYndNKpVso8g57HnQvEtanBdzF9LCPAaV+9oVTs1ZgJTMBqaE3+lmEJx
+   0RK1VOcFEr9is6LcAm0QGQyxrYti5QI2qJW8WKvHWL8Gg75Htoc/D8eYw
+   x9jgYhDJz3EsE+WMiJT1gtIKVp6p4uXNDRHP5OMQd0RU6KtlI85cpP834
+   jCwxqk/HqJ2Mjjp0NIPYxlPBjJEdbCVXXMi81onCJphAAZLHcIdqlHTc2
+   /wUxVMQRKMHyNVmJ5Mnl2xv16LyrCLzWw3BTJMPQgAJyGaIR7FAIf3uaU
+   Q==;
+X-CSE-ConnectionGUID: tFwDa80wRiGEmQaFcLeg3g==
+X-CSE-MsgGUID: gefedjelQT2tMlxwmDdF3g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6495602"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6495602"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:17:18 -0800
+X-CSE-ConnectionGUID: mQ80a2aOR86WccqTkmI3wA==
+X-CSE-MsgGUID: fMmPrnPcTdy8AJLpOAidAA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19278631"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:17:13 -0800
+Date: Wed, 16 Dec 2026 11:17:10 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
+ target a unique name
+Message-ID: <ayJXFtReS0gBtPGd@ashevche-desk.local>
+References: <cover.1797363782.git.chris@chrisdown.name>
+ <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
+ <ayHftEEAiiK_Qp8q@ashevche-desk.local>
+ <ayJKpBwWfTEwUjnf@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,241 +94,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="tlggrr2ndgqj7fxw"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-drm_bridge_bindings-v1-2-6d6239c260c0@redhat.com>
+In-Reply-To: <ayJKpBwWfTEwUjnf@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+
+On Wed, Dec 16, 2026 at 08:24:04AM +0000, Chris Down wrote:
+> Andy Shevchenko writes:
+> >> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
+> >> -	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
+> >> -		 name);
+> >
+> >Is this a potential ABI breakage?
+> 
+> Not really, since netcons_<name> only came in with 0d97bae9abbe
+> ("netconsole: register one console per target"), which is in net-next and
+> hasn't been in a release yet. In every release so far the console has been
+> netcon0 (or netcon_ext0 for extended targets), and 0d97bae9abbe already
+> changed that. So as long as this lands in the same release as 0d97bae9abbe,
+> users go straight from netcon0 to netcons_<index>.
+
+So, everything that depends on it from user space will be broken.
+
+> There's also not much that could depend on the name.
+
+While I agree on this, strictly speaking any change in /proc and/or /sys is
+ABI breakage (or extension which has to be prepared in userspace). So from
+user's point of view it might break some custom scripts. I have no objection
+against the change, but at bare minimum the cover letter should describe
+potential issues with it being applied.
+
+> netconsole's consoles
+> are enabled without any console= matching logic and they have no tty behind
+> them, so this only really shows up in:
+> 
+> 1. /proc/consoles
+> 2. the "console [...] enabled" message
+> 3. the name of the printer thread
+> 
+> The first thing to use it as a key would be /sys/class/console from my
+> per-console loglevel series (which (unfortunately!) isn't merged), so now
+> is the time rather than later.
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
---tlggrr2ndgqj7fxw
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 2/7] rust: drm: add connector abstraction
-MIME-Version: 1.0
-
-Hi,
-
-On Wed, Dec 16, 2026 at 09:44:20AM +0100, Albert Esteve wrote:
-> Add a Rust abstraction for DRM Connector wrapping `struct drm_connector`.
-> Used by the DRM bridge abstractions added in the following patches.
-> Since it is merely used as a raw pointer and managed internally by
-> the DRM bridge core functions, the Connector does not need to expose
-> anything else for now.
->=20
-> Signed-off-by: Albert Esteve <aesteve@redhat.com>
-> ---
->  rust/bindings/bindings_helper.h |   1 +
->  rust/kernel/drm/connector.rs    | 149 ++++++++++++++++++++++++++++++++++=
-++++++
->  rust/kernel/drm/mod.rs          |   1 +
->  3 files changed, 151 insertions(+)
->=20
-> diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
-per.h
-> index 3791af0aadc7..96f00809f32c 100644
-> --- a/rust/bindings/bindings_helper.h
-> +++ b/rust/bindings/bindings_helper.h
-> @@ -30,6 +30,7 @@
-> =20
->  #include <linux/acpi.h>
->  #include <linux/gpu_buddy.h>
-> +#include <drm/drm_connector.h>
->  #include <drm/drm_device.h>
->  #include <drm/drm_drv.h>
->  #include <drm/drm_file.h>
-> diff --git a/rust/kernel/drm/connector.rs b/rust/kernel/drm/connector.rs
-> new file mode 100644
-> index 000000000000..03b862553fa9
-> --- /dev/null
-> +++ b/rust/kernel/drm/connector.rs
-> @@ -0,0 +1,149 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +
-> +//! DRM connector abstractions.
-> +//!
-> +//! C header: [`include/drm/drm_connector.h`](srctree/include/drm/drm_co=
-nnector.h)
-> +
-> +use crate::{bindings, prelude::*, types::Opaque};
-> +
-> +/// A DRM connector (`struct drm_connector`).
-> +///
-> +/// # Invariants
-> +///
-> +/// The inner pointer is always a valid, non-null pointer to a `struct d=
-rm_connector`.
-> +#[repr(transparent)]
-> +pub struct Connector(Opaque<bindings::drm_connector>);
-> +
-> +impl Connector {
-> +    /// Creates a reference to a [`Connector`] from a raw pointer.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// `ptr` must be a valid, non-null pointer to a `struct drm_connect=
-or` that
-> +    /// remains valid for at least the lifetime `'a`.
-> +    pub unsafe fn from_raw<'a>(ptr: *mut bindings::drm_connector) -> &'a=
- Self {
-> +        // SAFETY: Caller guarantees `ptr` is valid and lives for `'a`.
-> +        unsafe { &*ptr.cast() }
-> +    }
-> +
-> +    /// Returns the raw pointer to the underlying `struct drm_connector`.
-> +    pub fn as_raw(&self) -> *mut bindings::drm_connector {
-> +        self.0.get()
-> +    }
-> +}
-
-Connectors are refcounted through drm_connector_get / drm_connector_put,
-so it should probably implement AlwaysRefCounted?
-
-> +/// This enum is used to track the connector status.
-> +///
-> +/// C header: [`include/drm/drm_connector.h`](srctree/include/drm/drm_co=
-nnector.h)
-> +#[repr(u32)]
-> +pub enum ConnectorStatus {
-> +    /// The connector is definitely connected to a sink device, and can =
-be enabled.
-> +    Connected =3D 1,
-> +    /// The connector isn't connected to a sink device which can be auto=
-detect.
-> +    /// For digital outputs like DP or HDMI (which can be realiable prob=
-ed) this
-> +    /// means there's really nothing there. It is driver-dependent wheth=
-er a
-> +    /// connector with this status can be lit up or not.
-> +    Disconnected =3D 2,
-> +    /// The connector's status could not be reliably detected. This happ=
-ens when
-> +    /// probing would either cause flicker (like load-detection when the=
- connector
-> +    /// is in use), or when a hardware resource isn't available (like wh=
-en
-> +    /// load-detection needs a free CRTC). It should be possible to ligh=
-t up the
-> +    /// connector with one of the listed fallback modes. For default con=
-figuration
-> +    /// userspace should only try to light up connectors with unknown st=
-atus when
-> +    /// there's no connector with [Connected].
-> +    Unknown =3D 3,
-> +}
-> +
-> +impl TryFrom<u32> for ConnectorStatus {
-> +    type Error =3D Error;
-> +    fn try_from(v: u32) -> Result<Self> {
-> +        match v {
-> +            1 =3D> Ok(Self::Connected),
-> +            2 =3D> Ok(Self::Disconnected),
-> +            3 =3D> Ok(Self::Unknown),
-> +            _ =3D> Err(EINVAL),
-> +        }
-> +    }
-> +}
-> +
-> +/// The type of a DRM connector.
-> +///
-> +/// Mirrors the `DRM_MODE_CONNECTOR_*` defines in
-> +/// [`include/uapi/drm/drm_mode.h`](srctree/include/uapi/drm/drm_mode.h).
-> +#[repr(u32)]
-> +pub enum ConnectorType {
-> +    /// Unknown connector type (`DRM_MODE_CONNECTOR_Unknown`).
-> +    Unknown =3D 0,
-> +    /// VGA connector (`DRM_MODE_CONNECTOR_VGA`).
-> +    VGA =3D 1,
-> +    /// DVI-I connector (`DRM_MODE_CONNECTOR_DVII`).
-> +    DVII =3D 2,
-> +    /// DVI-D connector (`DRM_MODE_CONNECTOR_DVID`).
-> +    DVID =3D 3,
-> +    /// DVI-A connector (`DRM_MODE_CONNECTOR_DVIA`).
-> +    DVIA =3D 4,
-> +    /// Composite connector (`DRM_MODE_CONNECTOR_Composite`).
-> +    Composite =3D 5,
-> +    /// S-Video connector (`DRM_MODE_CONNECTOR_SVIDEO`).
-> +    SVIDEO =3D 6,
-> +    /// LVDS connector (`DRM_MODE_CONNECTOR_LVDS`).
-> +    LVDS =3D 7,
-> +    /// Component connector (`DRM_MODE_CONNECTOR_Component`).
-> +    Component =3D 8,
-> +    /// 9-pin DIN connector (`DRM_MODE_CONNECTOR_9PinDIN`).
-> +    NinePinDin =3D 9,
-> +    /// DisplayPort connector (`DRM_MODE_CONNECTOR_DisplayPort`).
-> +    DisplayPort =3D 10,
-> +    /// HDMI type A connector (`DRM_MODE_CONNECTOR_HDMIA`).
-> +    HDMIA =3D 11,
-> +    /// HDMI type B connector (`DRM_MODE_CONNECTOR_HDMIB`).
-> +    HDMIB =3D 12,
-> +    /// TV connector (`DRM_MODE_CONNECTOR_TV`).
-> +    TV =3D 13,
-> +    /// Embedded DisplayPort connector (`DRM_MODE_CONNECTOR_eDP`).
-> +    #[allow(non_camel_case_types)]
-> +    eDP =3D 14,
-> +    /// Virtual connector (`DRM_MODE_CONNECTOR_VIRTUAL`).
-> +    Virtual =3D 15,
-> +    /// MIPI DSI connector (`DRM_MODE_CONNECTOR_DSI`).
-> +    DSI =3D 16,
-> +    /// DPI connector (`DRM_MODE_CONNECTOR_DPI`).
-> +    DPI =3D 17,
-> +    /// Writeback connector (`DRM_MODE_CONNECTOR_WRITEBACK`).
-> +    Writeback =3D 18,
-> +    /// SPI connector (`DRM_MODE_CONNECTOR_SPI`).
-> +    SPI =3D 19,
-> +    /// USB connector (`DRM_MODE_CONNECTOR_USB`).
-> +    USB =3D 20,
-> +}
-> +
-> +impl TryFrom<u32> for ConnectorType {
-> +    type Error =3D Error;
-> +
-> +    fn try_from(v: u32) -> Result<Self> {
-> +        match v {
-> +            0 =3D> Ok(Self::Unknown),
-> +            1 =3D> Ok(Self::VGA),
-> +            2 =3D> Ok(Self::DVII),
-> +            3 =3D> Ok(Self::DVID),
-> +            4 =3D> Ok(Self::DVIA),
-> +            5 =3D> Ok(Self::Composite),
-> +            6 =3D> Ok(Self::SVIDEO),
-> +            7 =3D> Ok(Self::LVDS),
-> +            8 =3D> Ok(Self::Component),
-> +            9 =3D> Ok(Self::NinePinDin),
-> +            10 =3D> Ok(Self::DisplayPort),
-> +            11 =3D> Ok(Self::HDMIA),
-> +            12 =3D> Ok(Self::HDMIB),
-> +            13 =3D> Ok(Self::TV),
-> +            14 =3D> Ok(Self::eDP),
-> +            15 =3D> Ok(Self::Virtual),
-> +            16 =3D> Ok(Self::DSI),
-> +            17 =3D> Ok(Self::DPI),
-> +            18 =3D> Ok(Self::Writeback),
-> +            19 =3D> Ok(Self::SPI),
-> +            20 =3D> Ok(Self::USB),
-> +            _ =3D> Err(EINVAL),
-> +        }
-> +    }
-> +}
-
-I'm a bit uneasy with duplicating these two enums. It's not a big deal
-because both are uapis and won't change, but they might be extended in
-the C code, and we forget to update them in Rust.
-
-Is it something bindgen can deal with?
-
-Maxime
-
---tlggrr2ndgqj7fxw
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJXEwAKCRAnX84Zoj2+
-dlEVAYCmij5/8bRwAZBLd3R169xRyCIMdu8JgdWYV9hbrT+E6HtINrEJoLVHVUZc
-yY2Hh4ABf11mb22Oe1wzhE9EcflsLJQteRQOfBdUoa6CI+yMTsnFLNro1zIDd3Ou
-SoKsLMZ+Cw==
-=9Em5
------END PGP SIGNATURE-----
-
---tlggrr2ndgqj7fxw--
