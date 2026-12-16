@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428262;
-	b=MV9HecoAIAFo+US7lxBQ3ws13RJEpMsrBIfqX/+SZ/nTXtX7pMAT1NjrxfPDUNPdvE3B
-	 Ce+uusLTaGB1ul6iyneFxu2jvmBy9emTuHPwLS2Y+UXcOVifx/pLeqJ3nVrIjgbrKRDuA
-	 DlpDhFBYeF82inE26HNpTWi5eoTfaK0Z+GFR6fiDw+Tzbyr+8aR9gQhLxftVvrLiTG/kE
-	 dHa7yUEyPuagolsQkm5k2Az3+MoxNkW9IEskqCfHYnUTof+und1u6PkyokkhDB+jiF/KV
-	 6IpGA7jjHnWRSERwfzRCJDGuDnIYak6sWDAgdQcbnYV8aWBwxJwI6ZR9sw6u9Tvss3Q==
+	t=1797428268;
+	b=Mfy3iXFSYY+I+GdQAw4m0qhoCByz+D9o+4QCVSA1jGFCjWLcPPitg3c62YKbTFKdGvbr
+	 Kb9cw81VLaTi4WE2Alj1scRbBZgPRWZfW/UuAil0EiDOO4xbkqqT0hoAIFvH6Jz/E9tyl
+	 Lm98YczdHPL1fpzGzB4UL8Ue5OTJnPkqhx6aWyp6zcMBrBAkeJg6lRV5d5hfRQLZYz6Xt
+	 Bszs2r6tBoTtlYJ4YRqCGEBHFoyy/osJcNZbOVEHuuj6iR9eJvrLKdyGUNzb+/FvlAXav
+	 EsoDo37E0mIW6a026dd+cs9tOyyvUomssl9hCIHD3YtCLQyORls+lglGhPyccwVlr+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428262;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KRBuVGmhkMsRN+nPOwkm+gJw8P99zRGdvQ1KsZyddmM=;
-	b=3vHTXh2nlRWjTKVEcQbz8tW4XaLO2oARtAa0YLXemulrbp2fT0Ntv6ONE+UZCsw6X0kc
-	 llMmP4MkSOygpRyKy4HA/7FrNPvu1+p3WHOK8B7XPBtTOB0q5lEW3IJmmYZtOvCRQDSY5
-	 QD79ObIJ/BOQkeDJqUNFmidwb/Z4niiRKG3MdIjmQi+NNMU95bM5FYwYzWwu76Qx+KBBt
-	 T7jPtaL8mv+Ek10OxBCx1ZqoVFWQU4W4nNknsysNkWov8Co3obJF7E26EcbbCtctHKS5c
-	 OTRftdKgXtkoVI6XmT2yA/lKmASxw5XJHNVxMZFjFed2SrvBgasU7BL+SlY0gueRG7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iHzbWMot93NOndO6ZHss4fDzwqYotGRdEimtMGS7E50=;
+	b=GaivJiBfX93p74eOQP8vMRKWK342Mtw0p0QAZcpkGtS2vLKBZ+mbx1LyxCnlHOuDZhQg
+	 0GwVpLLrAsEIHJLMJMOV0BLzBpg3XOzeWRJsJJW+C1DC3grtvKn1O6sDRkEni+0mapAee
+	 mFodSRSKjYrwjxjEno3WWx0d8of4C61SuEIQi99AaPjZY5IcdCaf/o0SLEt1GbGgScA11
+	 k+0fXd4tF5BqD1OI0a6br7H3ECfrEiD8XIBo7VCXDO5qlXfRm0XEGgiW+hiNGyqDpB3BQ
+	 YTWgmxYQyZQgVtspUjgITog0fCJNOk6ELBMiWJ25Kei7qaUUctrf15OwnjOhgWiz9+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEq1GEjb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="TrCgODZ/";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1FF606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACDA606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DACDA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEq1GEjb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC1D1F01562;
-	Wed, 16 Dec 2026 13:37:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797428262;
-	bh=KRBuVGmhkMsRN+nPOwkm+gJw8P99zRGdvQ1KsZyddmM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VEq1GEjbw+MZdDgZSI8ce7Fyv6wCZ4OFIZkti97V9gMb36FUJjfuiUYoQgNVDfeRh
-	 RLP6wg4AKXpvmoQwcc1uezz+OSW8YpsN4U9lkww4Ob+WjpkY3tFf/SPO7OMq+BgQw4
-	 BXO/Sg6bMGFzw6wFryGBZnyu81dmxpDumCWFUBHWP7xZrBXVg/yvFQpSWAbbrRMr1d
-	 BFqvvPaF0l29pDYr3dXOwmO665iR6pgSzCzgYQ/ndsaT5tYVqi3Y7u8RKyVC127FSg
-	 moiRBK7S1jnlLXc1h/2IeAE+uz+aqNgOERjeSACNk0tlrzNwmbgK+7/RRDMhDu7Xmq
-	 yi9W9fMWCpQzw==
-Date: Wed, 16 Dec 2026 14:37:38 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
-Cc: andre@nadox.se, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
- changes
-Message-ID: <ayKTmVsDMMVlN7VK@houat>
-References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
- <ayFwANyYfKsZjL6X@houat>
- <ayHVL1xZ4MGd1wvF@intel.com>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TrCgODZ/
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so16636375e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:37:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797428266; x=1798033066; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iHzbWMot93NOndO6ZHss4fDzwqYotGRdEimtMGS7E50=;
+        b=TrCgODZ/VvAYjwFrySgkgI1SUwUIh2Xa3H7qN5FJ5EQrLANPWkObeYt0h8nW9Tmgqb
+         sIvKH6H5X3dspJHkRgLKSMCh+/e1fExuxD0FkY5Ohrn/kjwn368Ny3cvHX+fBRy/U7gI
+         GkLWCADXnGmA+e0KUj2uGdDhsPu2ZG/exyu71HPSZ9DuSnMCkJNgQuEPE3pRJdc404ec
+         zsaQy1kJJXeM/r3yrZYGDAUqosLy+rJm3lgn/mFhsXu+3gsTHZLtw6HFScg7RKdIYSiI
+         mLD7cY1V+f5keKHrHiWWOUf2OqHW1ghmGZ/TU5H//v6vnjMmop1n/HnaDVBaT+HpyDKT
+         jeMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797428266; x=1798033066;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iHzbWMot93NOndO6ZHss4fDzwqYotGRdEimtMGS7E50=;
+        b=jNezmvJZVP3I/nQblgl5UIQBfEapOfmTSyPZxhphS4wemTtiB/OspuzQPXJk+ZZxAv
+         LnibPXC2rnF7WHZ7nMzNf1ltR5xQ5WjqWmlJuJymGKJstWrD76MDgivPV+FncuK1AXoz
+         GnOGelnHfsO5mn1cTvqztVoFzgI9iHO4mqCTGVua1zLcED9w+1iyqRYq7TbaU+7EyAmJ
+         biz1hARItmEaXvCQUSoqLxxt/MnWK+slLgQiTekDF011KwNJachkCZbveKTGGwBF0y6l
+         UCMMp9FpJJEUu4tHAevBpo3WW2An9h2rO+UP+O9lmBQmRSUL+hIZczd3sr9yntmfECE3
+         79/w==
+X-Gm-Message-State: AB4q+uFQSEebz1xVVEfBCEpVw+if8HVw074tF6z2nkm1PqtAhF+qV91o
+	FGrD2IBs5OL0GjCN0YEb7eV9nwDKUCiB6Ng6yOuwDUDiQTYf5JwxkcFb846pOhZOEFc=
+X-Gm-Gg: AZFdTZdw4Cu8LvdZxSnlPyjQfHBlDI2aXnI7RXO1frwa0AOizuf4IzTmtZcoblw4SJx
+	09eZZOvv6qL/IfmWKvryHLOxF+PRjBa5AJDdV1lDZ2F6wSiAwhAxy3eXFP2cdZvr8JC1BMLOvIZ
+	ZBqG8hei38TvdY6EivZ/FKFd7NsdJeXkty96bBSIhFipSRU6OaoHANIPjhLaHlzEdBwWWPxxP1/
+	OpyfnZkNdcxa9Ke7WXtD74ySi7YIF3Dv13RHdDfQ1lhbp3tEylmxCMcM3YRi47KwPlbHwxZaX33
+	cn12DtPxbC9p+7CPx8hOhTBw5SMhIy0GhwB5AOmp4VjKEK9/QHu9hg4YhA5nYx1k458v0XrXA4k
+	O2JvsTEGV1FgA5y03DFRewyozTCJygBL37DQOcQZpbYJQyWZ5FYzSn9PgyfR/Iq6vUDYpZXeKd4
+	7V9gRVmLLyWzj/1t0TAFItM99H3sehVi4MfoxNKwyVStf1ezpw26CI9JR6doe5nfbOA/Lpe1Rjf
+	QhEboWoEbFagyzw5HxE4KKzN978ZX375SJfwlClTJx1OIKNK3pZwWAkohzBAbExp5Qsu2qjGlYU
+	eAQs7ylbNGLYz98RXgh8BD5D3fcBfSD8xpqzBcwUg/lRE+u2cIJa
+X-Received: by 2002:a05:600c:3b18:b0:4bd:980f:53c0 with SMTP id 5b1f17b1804b1-4bd980f55cemr9933775e9.26.1797428266202;
+        Wed, 16 Dec 2026 05:37:46 -0800 (PST)
+Received: from pathway.suse.cz ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccc00b5sm6122156f8f.59.2026.12.16.05.37.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:37:45 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:37:43 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: linux-kernel@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
+	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
+	Breno Leitao <leitao@debian.org>,
+	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH v9 00/18] printk: console: Per-console loglevels
+Message-ID: <ayKUJxABGgdCBE_8@pathway.suse.cz>
+References: <cover.1796617059.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,79 +103,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="m4wshyiq32ioqapa"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayHVL1xZ4MGd1wvF@intel.com>
+In-Reply-To: <cover.1796617059.git.chris@chrisdown.name>
+
+On Sun 2026-12-06 20:24:56, Chris Down wrote:
+> Consoles can have vastly different latencies and throughputs. For
+> example, writing a message to the serial console can take on the order
+> of tens of milliseconds to get the UART to successfully write a message.
+> While this might be fine for a single, one-off message, this can cause
+> significant application-level stalls in situations where the kernel
+> writes large amounts of information to the console.
+> 
+> This means that while you might want to send at least INFO level
+> messages to (for example) netconsole, which is relatively fast, you may
+> only want to send at least WARN level messages to the serial console.
+> This permits debugging using the serial console in cases that netconsole
+> doesn't receive messages during particularly bad system issues, while
+> still keeping the noise low enough to avoid inducing latency in
+> userspace applications.
+> 
+> This series makes that possible by giving each console its own
+> loglevel, which can be set at boot with console=ttyS0,loglevel:3 or at
+> runtime in /sys/class/console/ttyS0/loglevel. Consoles without one keep
+> using the global loglevel, which now has its own sysctl in
+> kernel.console_loglevel, and kernel.printk is deprecated in favour of
+> it.
+
+> This is based on printk/for-next, without the preferred console cleanup
+> [0]. Patches 3, 5 and 14 conflict with it in __add_preferred_console()
+> and try_enable_preferred_console(), and I'll rebase them once the cleanup
+> is queued.
+> 
+> There are currently two other pending changes touching the same code.
+> Xuanqiang's fix for kernel.printk writes made while console logging is
+> off [1] changes the same do_syslog() cases as patches 8, 11 and 15 with
+> a lock of its own, and I'll rebase onto it if it goes in first.
+
+It might make sense to implement this change first. I proposed
+introducing "force_minimum_loglevel" variable instead of messing
+with the global loglevel. I believe that it might help to solve
+some Sashiko complains about the related code in this patch
+series.
+
+> John's sync mode series [2] has its own find_and_remove_console_option(),
+> which also takes options without a value, so patch 14 can switch to it.
+
+Yup.
+
+> Petr, John, there's one thing I'd like your view on. An oops or panic
+> only raises the global loglevel through console_verbose(), so a console
+> with a quiet loglevel of its own, such as 4, still filters most of an
+> oops, which is printed at the default message loglevel. This series only
+> documents that. Would you rather these paths also override per-console
+> loglevels, as sysrq output does? I'd prefer to do that as a follow-up.
+
+Great catch! I think that we want to do it everywhere
+console_verbose() is used. So we could do:
+
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -3148,7 +3152,7 @@ static bool printk_console_no_auto_verbose;
+ void console_verbose(void)
+ {
+ 	if (console_loglevel && !printk_console_no_auto_verbose)
+-		console_loglevel = CONSOLE_LOGLEVEL_MOTORMOUTH;
++		printk_force_console_enter();
+ }
+ EXPORT_SYMBOL_GPL(console_verbose);
 
 
---m4wshyiq32ioqapa
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
- changes
-MIME-Version: 1.0
+Otherwise, I have finished the review. I feel a relief that Sashiko did
+not find any significant problem with using the sysfs-related API.
 
-On Wed, Dec 16, 2026 at 02:02:55AM +0200, Ville Syrj=E4l=E4 wrote:
-> On Tue, Dec 15, 2026 at 05:54:15PM +0100, Maxime Ripard wrote:
-> > On Tue, Dec 15, 2026 at 12:09:50PM +0100, Andr=E9 Jerleke via B4 Relay =
-wrote:
-> > > From: Andr=E9 Jerleke <andre@nadox.se>
-> > >=20
-> > > If "max bpc" changes, connectors_changed gets set, and that always
-> > > causes a full modeset. i915 and amdgpu compare the old and the new st=
-ate
-> > > and skip modesets that aren't needed, but they only clear mode_change=
-d,
-> > > so it doesn't help in this case.
-> >=20
-> > Then it might be what we need to fix.
->=20
-> connectors_changed really was added just to differentiate routing
-> changes from other updates. The naming wasn't great though which
-> probably has lead to people misusing it for other things as well.
->=20
-> The idea was that connectors_changed only gets flagged for things that
-> really need a full modeset, while mode_changed (another bad name given
-> how it gets used these days) gets flagged for things that nominally
-> require a full modeset, but the driver may be able to optimize away.
->=20
-> Having two flags that basically do the same thing doesn't make much
-> real sense. So I'm thinking the cleanest thing would be to rename
-> connectors_changed to routing_changed and only set it for routing
-> changes in the core/helpers.
+Let's see what Sashiko says about the next version. I guess that
+it might be hard to make it fully happy because we read several
+variables without locking. But I think that we could ignore
+less critical races. The handling was always racy. And the loglevels
+are manipulated only rarely in practice. So some races are rather
+theoretical.
 
-I definitely agree we need to rename that flag then, because it really
-wasn't clear to me up until your message :)
-
-> Or if people want to keep some kind of "some state changed on the
-> connectors" flag for whatever reason then just add a separate
-> routing_changed flag.
->=20
-> Also I don't think drm_atomic_helper_check_modeset() should even
-> be checking these properties itself, but rather it should leave
-> them to the connector's .atomic_check() to figure out (just
-> like we do for all other properties).
-
-I'm not really sure we need to push it to the drivers either. We have
-plenty of drivers and the majority will screw it up given the chance. I
-don't dispute removing it from _check_modeset() though if you feel it's
-necessary, but we'll need another helper that most drivers will use
-without thinking about it.
-
-Maxime
-
---m4wshyiq32ioqapa
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayKUGAAKCRAnX84Zoj2+
-duNYAX9WOAvkXi3qmWQ0mnL5804yJr9LOqJ6pSRuzDPIUtyjIyMRudoTepMmwk+R
-LZEsaa0BgJX+I4IvUhUIdEFSoD7KYBEAxKUVCLKQsNl/aMyaobL7Tciyw5rTwSvp
-5e2TNq0v6A==
-=WSRa
------END PGP SIGNATURE-----
-
---m4wshyiq32ioqapa--
+Best Regards,
+Petr
