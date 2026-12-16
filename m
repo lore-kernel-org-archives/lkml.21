@@ -1,63 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455714;
-	b=uJUQfHztnwK9LUHKGsSXi/UfKxynE6usC7cqp6zjj1NM/O+FVL02zRGpuancLxXch/Ai
-	 wytHxPrFFh/TmgKpG/mB/VcRCQvkwriXNRZ1VcTe/4jNXwYvUchlaLQDVemhqbEBiTw4p
-	 SQ/EejLo2+JcfTiSxRIyxcHoZczarHIVT6v3Pgj4LZCvb3DD4ZlsaJ5QsZBXej1+l8dEu
-	 TanLwrB/EmfKIHeU4KFTtE4ctS+BSVTyMnCKCAHE8rGYCRkL7u+MsZXmXUKeLPgFuiRsK
-	 cAZzr3OdWGZ8q2Tg5pvaH8dZG6wvHBlcKn3XAs3nTyaHMGb5/gK37CESc8ZEDqO4stQ==
+	t=1797455749;
+	b=dHgcbTlJA7i8GrfGwzx3suTyF0RSy91pMYQfzBUfdWDWzrnyF+BxHcnuegZNTbclOtEW
+	 wqMSXEF0Zz8cC7YQAQLUH5++HDZ2hqBu9ALFT+EoY7PhYCHwNIkqmHBBmbHJs4wU777ec
+	 zGbG5gxA6j+LmjVr23Kd1GalUfGUQNcJm7HSpk73jfhF/g2a22h5lj7Ez7FuXde6aCH+2
+	 WoEGng8J7nvVf6EI3R1ryyxl6+gUPh98VtdAnQ/sV1G49nXLt5BarKMViNdi8oeXMyQvK
+	 lCPTCQeQBRBkIo5y7RnFaC549dEv5EvAKEnDiAaiNnp9i3WGnwoWAVeCbc2tWgSxAKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455714;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=pyEoV16Jjzxvfmb4ckOQSH4h86Z2HZ56DBwLFHAjsHY=;
-	b=SLjr4WMW94MNBLD3BJZs3r3JGRT28I7EcBvZEKLnahAEVUbHSxEcuXbZrqQoCpgaV9jY
-	 ysFbTKn/+w7IFkvvKzLFEb9SDmnKbu4w6ktMIA2iLMzmNZv7uN9cY/YfvyBwcSAGiVlnP
-	 vgQWqb9p2RMm+rSKL3lM51V7HjVOtZ10IfUUaG/KZCpiOHK8f7KMsVd+HueDlxr9OCTOR
-	 u0jLMi19rowjEWMs09ODD0CuBZLW6ToxdjxxN6TmNMs1/JHQ1fyMhNCgzeoiXMxRNtC02
-	 eX0u6n9lytZPDDXRimiBrlhWm9HnsbF8mxkTGO3jp2WrVewwm8NAR0cCjnQ4Uz6mmOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455749;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mUtluX9v5hIvsPcUQCISdmmJDDcT7CeECoTr3qV6fts=;
+	b=B7/EjVYqo8ET0AWqE0DZ+klIDcUOHuKkAE5pbWiDfPXmBKRpYa4QpE80Y/02smyFmJOI
+	 L7Dae36n6Vtnehh+XgMqfTihf1YnJ/vo2iSmyVDMFUZu4drESFkZN6PSlxeerYJ6a1UtO
+	 ej5/pYK/k+Z9AgfawCmtQuWtB2FlooNae2Np1N+X8Pmj/suYbseeFeWi+fpVeLRH9f1Tw
+	 XgTsvfmu5hz3ej8IOKoQKR+/sc2fEZ6uMFRF0KkzfgHCpPGRNGbt8MxOWfDNO0J7NUbuf
+	 v+LnagP/Upyf3vxYBiUx7Qq5nHONQgJklGFZAXZT/tXbMgYrb9BsgeYSX0XFPaqY7pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rbBCEWVs;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98F7B606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98F7B606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUnVLMC5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4015C606A326;
+	Wed, 16 Dec 2026 21:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rbBCEWVs
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 41BD5176C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:15:08 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B742D3F632
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:15:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797455710; bh=/Xana0WRe5uUFagIYHqi0g4XXiByjCvTim3p2qGJiCk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=rbBCEWVsw+KTgbpzLhutddmdRGpcMxgfikYnULsSuzWEwoxGcy/G8qUOS8axb2aAw
-	 sfy8AEnkKb1Gakq3UGY3JrMrdK/8rmjRMPgOcUxggc5T5DpOvweWh+WTLhP/WDvDcD
-	 qnMlAmxBP5L1jeegzvjsnNO+7KBF3HdV6Tb1s0Zg=
-Date: Wed, 16 Dec 2026 21:14:50 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v5 4/5] drm/panthor: Add CIX Sky1 compatible
-Message-ID: <ayL_Snv46D5WCqrz@e142607>
-References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
- <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUnVLMC5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB5791F00936;
+	Wed, 16 Dec 2026 21:15:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797455748;
+	bh=mUtluX9v5hIvsPcUQCISdmmJDDcT7CeECoTr3qV6fts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DUnVLMC51NGACu50ltleKQAHL/qpGR/8ArUSXIqpmKflLbSG9a5RRrc777xp3Wcl9
+	 B5FG5irYDdTpPfLrVu+yA5yB/00F4NPuzhVlhECxhgJzFCuzecAUy1k59TL+9nGB7A
+	 JLIcEQImn+fbdJFC0UZ4dp08e0mpNuvwXOEiG3pCj//F7OUN+HW23TCfHFUfVzDmdz
+	 Bx2EGlDJgSmd9A7L9vG/bHEPxA1CL6cgUq5sKZJdy6nAUcam0JKIWinLPV/dLfFn1C
+	 VxeGmqhDGMJtpzmBeOkyuGlbTe+Izf84R7OYvWKEj2if51c2IySPiIn7wXB88fUxHX
+	 MkGnRC4pAZqHg==
+Date: Wed, 16 Dec 2026 13:15:46 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: hang.suan.wang@altera.com
+Cc: Dinh Nguyen <dinguyen@kernel.org>, linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Sean Rhodes <sean@starlabs.systems>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Steven Price <steven.price@arm.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	linux-doc@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>,
+	Olivia Mackall <olivia@selenic.com>, linux-crypto@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	muhammad.nazim.amirul.nazle.asmade@altera.com,
+	tze.yee.ng@altera.com, chee.nouk.phoon@altera.com,
+	genevieve.chan@altera.com, adrian.ho.yin.ng@altera.com
+Subject: Re: [PATCH v4 0/2] firmware: socfpga-fcs: add FCS random number
+ ioctl.
+Message-ID: <20261216211546.GB11875@quark>
+References: <20261216083254.417890-1-hang.suan.wang@altera.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,67 +73,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
+In-Reply-To: <20261216083254.417890-1-hang.suan.wang@altera.com>
 
-On Wed, Dec 16, 2026 at 08:32:25PM +0800, Cunyuan Liu wrote:
-> Add a match entry and SoC data for the Mali GPU on CIX Sky1 using the
-> cix,sky1-mali compatible string.
+On Wed, Dec 16, 2026 at 12:32:52AM -0800, hang.suan.wang@altera.com wrote:
+> From: Hang Suan Wang <hang.suan.wang@altera.com>
 > 
-> Set devfreq_disabled because Sky1 SCMI firmware performance levels also
-> encode shader-core counts and are not mapped to Panthor OPPs yet.
+> In v3 of this series, the RNG was a hw_random driver ("Add FCS Random
+> Number Generator (RNG) driver"). Following the v3 review, v4 drops that
+> driver and exposes the random number service as an ioctl on
+> /dev/socfpga-fcs instead. The SDM RNG works only while a crypto session
+> is open, and that session belongs to the file that opened it, which
+> does not fit the hw_random subsystem.
 > 
-> Set sysc_alloc_disabled because devices on the Sky1 MMHUB bus cannot
-> access the system-level cache, so GPU accesses must not allocate into
-> the system-level cache while keeping GPU L2 caching.
+> The SDM is the hardware security controller in Altera SoCFPGA devices. Host
+> software reaches it through the existing stratix10-svc mailbox, which uses
+> Arm Trusted Firmware SIP SMC calls.
 > 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+> The Agilex FPGA series generator is an SP 800-90A compliant DRNG hardware
+> block in the SDM, in particular, Agilex 7 is SP 800-90A compliant DRBG
+> generation flow and is seeded with the TRNG hardware block.
+> 
+> FCS_IOC_RANDOM runs on that session, next to FCS_IOC_SDOS. The same file
+> must have opened it with FCS_IOC_OPEN_SESSION: the call fails with
+> ENOTCONN if no session is open and EPERM if another file owns it. The
+> open and close session ioctls were added in the previous series:
+> https://lore.kernel.org/all/179492434088.3111216.6016447945055810112.b4-ty@kernel.org/
+> 
+> The ATF accepts only a non-zero, 4-byte-aligned length, from 4 bytes up
+> to 4080 bytes per request. The SDM writes a 12-byte header in front of
+> the random data, inside that length. The kernel checks it and returns
+> only the bytes after it.
 
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+This is missing any mention of a use case.
 
-Best regards,
-Liviu
+Linux userspace uses getrandom(), /dev/urandom, /dev/random, etc.
 
-> ---
->  drivers/gpu/drm/panthor/panthor_drv.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index 94320799d5d7..882a7ec51d94 100644
-> --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -1877,6 +1877,11 @@ static struct attribute *panthor_attrs[] = {
->  
->  ATTRIBUTE_GROUPS(panthor);
->  
-> +static const struct panthor_soc_data soc_data_cix_sky1 = {
-> +	.devfreq_disabled = true,
-> +	.sysc_alloc_disabled = true,
-> +};
-> +
->  static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
->  	.asn_hash_enable = true,
->  	.asn_hash = { 0xb, 0xe, 0x0, },
-> @@ -1887,6 +1892,7 @@ static const struct panthor_soc_data soc_data_gen5_am = {
->  };
->  
->  static const struct of_device_id dt_match[] = {
-> +	{ .compatible = "cix,sky1-mali", .data = &soc_data_cix_sky1, },
->  	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
->  	{ .compatible = "rockchip,rk3588-mali" },
->  	{ .compatible = "arm,mali-valhall-csf" },
-> -- 
-> 2.53.0
-> 
+Userspace is unlikely to be updated to use a vendor ioctl
+FCS_IOC_RANDOM.  It doesn't make sense for userspace to pull bytes from
+a closed-source firmware RNG using a vendor-specific ioctl instead of
+just pulling bytes from Linux's RNG using the standard APIs.
 
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+If you cannot find a way to correctly implement hwrng which would make
+this act as an entropy source to Linux's RNG (without circularly
+depending on Linux's RNG as your current code does!), then it seems
+quite unlikely that there is a use case for this.
+
+- Eric
