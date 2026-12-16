@@ -1,112 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416279;
-	b=jFTz1RYvYco9nQGfPQYa1d7zPRlFhoABqfspKGFmEFH5H1j/ZokgYjJx9iFyKCFQbadY
-	 gOq9IdFK/IptpUW2LYIWogTLjiRLf5agO4YfWwC6x4iXEXsvQMSiHKNfqiylcDkeTqAuR
-	 5kWciFo2T/6r93elzAsPxQXR03RFrfWJ8a4DGo8AWh0VKoeo/ceEx4zsOOdqID4xV84RW
-	 3wyzKjjE1sF1ZFY3yHbH42pD7QcJCDLaJGpqgervMhsQ+lhXGQYLAIZqZkxlhuvFEtHeD
-	 3B7KEtcH4oUs+eLLU8oLZEn8sk++sA6zZFZlopgEQYDxe0JHpvGFaaRfAIDhBvM0nDQ==
+	t=1797416291;
+	b=XxrEM4dvjLUr3YnAssjHGPckYpBrjyufkFXrV0VHQbya/wz3CDNtfB/kiV44ASVUBDei
+	 WEWUx7njxLl/zL4LNhT/CuhuUVVi5zzIJ72l3soEmzZ00IR9go06rH3vss1WJc9GuDSO9
+	 /PS5xxCT5FjPdv1Ag4YF1vrjkn4IplYkC0Duus/cAkPzbvdA78YGuVKmvrObTYBiTCOy3
+	 6hwyoJwWELRnU/1WOcZEA1HrQUFTmkJuIPd0soRzEhu352+V9cfbiI7dbB1828q/sKk0X
+	 ozf3UkGVFl22X3WNvYk2gpl3J8l6sVdkfy0e/QfBN94ryCmQ16Ng2xTHnoLPnBKokLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416279;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hxh8V0dyEv71StFIUT0nmcL3ZKeiJvnp5pNC3zrXI6U=;
-	b=NUqyxxqB/Brt5jR1eYaRvELmz6f0Irz6xn3UhktuXBUPRgHFa1h4OIGD0Gr8hUI3KAgU
-	 q9CssSBMTGiv5J5au8oVIaORDu0js9PaNKnR3De+atqtb3OjK5jRdv3S839mpn2t2gWFl
-	 0Pp0asGt3asephnOyS/PdfH2QjhOsvv0OaJg3u6pZbxytbNib5/BfO5gHan3rbS93NrOZ
-	 rvNjdLnPGnFVe19Oly8/qNzLfL20VrA8XY988hoZ9Rcr0DY6rtVyLqM1BGtHVSLUb2NVf
-	 DxtljWK0Irpupja+kFgCxv1TblwZg3qmNHimdyM3i/u1aH/E8+guQ1FUxLOE0vf9sRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416291;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=eszzHt0TiA51R9ykRcAH5gqG6kNKk8MPSIzG62ZmGaM=;
+	b=A5L1/cWmBa6jggxeHPYoebOyGO1xzbjG3hHwv1tD+8YgloR6nIah93lNpL37mZpDHTIw
+	 opnOuQfn23m+EVOKYyG6nvUNrQYcFXcd2cMfpmPhnT1JfWtSflhQhoalf0LrUsszvpuH7
+	 CnQ4ZgBLvdC1VBkUYNRJKBZn+BfrZ46eV4wWbUh1aG+xz/DP6EfbZEqkY5tx1cMOB62dl
+	 ytRc9IFq5Mni3m5Kqe919AwrCdJ1Voi9JT2hKTSZN17xQzUsQBXImZdX6/pwW118gMncW
+	 U8j0zmL0B4DYFvidq3/WpsRnwRYqWjI4Ao9s/E+aCfBqHkj+UUhitASY2R2CGYPOK1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Oj0it3Uj;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IEdtpCcf;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=bHFHp2mV;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3E6606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:17:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD3E6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BEB606A320;
+	Wed, 16 Dec 2026 10:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BEB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Oj0it3Uj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IEdtpCcf
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BJAG3828071
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:17:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	hxh8V0dyEv71StFIUT0nmcL3ZKeiJvnp5pNC3zrXI6U=; b=Oj0it3UjtDseOvb2
-	LgISy9JssqjTOtPwOM1tXztm0/rVJ4VHqj56j3G12xUEE1CEhcbEsUUcRf73jD8/
-	/UIHWJ98kp8zn3uelUdutxkdCk7zE8+8qlGNoeIU0jzZnjqOrT7VNZ7/6C1LQTHQ
-	ULadI6a2QenwsZVVo/hNcymWAwyZjlWDH8B55GB15E9Fo0kX0H6Ys7QCQ5MerLvY
-	KkB2c/rHN9y26fOlLMGfd9IWY8lUHOkrXCi7MyJytT9jmz76NjAjzwsReNVB1C/N
-	KTxz5qSZ3Z6+sQErX7KsdmVvNym3qr7Y8u5QMPEGxE4/vu5CKr41NjybJb5x80c9
-	VkC61w==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkb1f3cj6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:17:57 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b7f8421792so1400362a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:17:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=bHFHp2mV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797416277; x=1798021077; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hxh8V0dyEv71StFIUT0nmcL3ZKeiJvnp5pNC3zrXI6U=;
-        b=IEdtpCcf7vqjLW9gjFei35+i5o3JGYZATAHss9OA6mN3yXs3+2JKf+J+0hVNDjrb5E
-         7tJCKoZsQlVgO6yJD+1MplAa/obN8yRP5RyTyts6wZo3clK1QOVs+l+WBdvgf524mXr7
-         UWKHYN3s+v0ZfzOaArb0E3mHMsiuLvljl++H2/GPXdbhVJDOlNcBT3ls/h6uqFfsmHE4
-         g7mTo/BHT6UXt2G0HFS/8p5DR6AqUE7GXLM+tl6qQdXxcRId9IBEh5qlIZLfekxER7RS
-         0b81jDRmjAmReQT063uaUsJ+p5PstOcZK3qfg8hiOLeJZVdlTxr0RF9D0c/Q0XYJqIsZ
-         1dLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416277; x=1798021077;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hxh8V0dyEv71StFIUT0nmcL3ZKeiJvnp5pNC3zrXI6U=;
-        b=uDP3AvNQDvttyCbvXhzn0WyxzOhO2IFsX4O4PNRfv1AL2kEocl+wA3UU9y8rSe/IM5
-         7+kV15JGpK+icTQSWFLs9Bb+PrWaClBOORFYXvSOx17wRMvsSQOnVx+FxONSGPbi5vTd
-         3CtFEepcx30IhvKhvft/JMNSjFjS/EGMDdxu9yPufIW9G0k4qdPhJLnMQMvbfVHhvCno
-         gLnHfLZOWQYgPqoDNEegbAMtYfMLj7cUdu7V2q/Zjohi6JvvmgGFL2Pdk2zwFXNs9BsE
-         JrEzbcF46L6mN0NzDCqWySlx7zU2IE58mkxc4x70AXnJnAk5JW9bVeOf3lYuVX7PqZLy
-         e3iw==
-X-Forwarded-Encrypted: i=1; AL+hErFOLT9tbOXk3FDBUN9Y2c0/DrP6EbO8jC1kG8w8825X2Wf1ZuP1iZfTRgKDk9DPKIu85MX6M3tozZGWLos=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETFU0DLMgDI52BJ0wd1V8+ZQwBOh6o4YHmbPONaWqj2D7Eej/a
-	ko9uovTx1sDtodATDSutFviBGYdIPWkRgNXVvYd1jJQAeUS9K5/wu6nG29SwANjVLX+2rXpDaQr
-	zKOevOCz7ZuarzsoNgZtsEV70ppqE6JEPszt7vR0MYTXGez6UwRYZSD8wS01IKxq/ECI=
-X-Gm-Gg: AZFdTZfPMbYmoT1As4r+DYWXRIZhYDuLgXxzlBuWowKIkyanKLd6Mkwbac68jRb7iEU
-	5s+M10Vgh42VafKqe2Ju15pFYpOOKwBOKYu/CA59LEBJMNIJNTYoyQbYaL3ylxpuGA0Zd3iay0I
-	P+egUJ1fwSA0oLgc0YsVzfPi/Pnyvs8kJHnqAA9++9/eTWJA3qA9rtxJVHlTDVYryMJAtbrLLP0
-	e4UUjWt4BK5KXFdh6msabjWaO17auWBPBxB3Z01SCo0OUz+6DYg68f8TExhNw25CumyWCfWLaY6
-	+n1jY2M9qje0Z0EhvkatHx8gjOqTzx9QvdL5xjBFWgL/q1Q6tyEPaN7CIPetHeoEk8l+nj76wQD
-	vpeuE2ZZljGdsBLsOaqmMOPO5hXzq1e346wymBpK3JrngpaImfYARo5WBLSpS/kL9Be99jM789z
-	C+jC7bbBMofWR/Hf3/z5FhYihWXFdY5RqvionrpMSHWHc161E=
-X-Received: by 2002:a17:90b:41:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b94c958b3cmr1289649a91.21.1797416277101;
-        Wed, 16 Dec 2026 02:17:57 -0800 (PST)
-X-Received: by 2002:a17:90b:41:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b94c958b3cmr1289609a91.21.1797416276563;
-        Wed, 16 Dec 2026 02:17:56 -0800 (PST)
-Received: from [10.133.33.100] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a2b180dsm4705060b3a.43.2026.12.16.02.17.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 02:17:56 -0800 (PST)
-Message-ID: <bd277f56-2230-4028-960e-5b4ca1c1da0f@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 18:17:41 +0800
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797416289; x=1828952289;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=eszzHt0TiA51R9ykRcAH5gqG6kNKk8MPSIzG62ZmGaM=;
+  b=bHFHp2mVxDr2cXAL6qCdGfJI+1QY6cWJeKZL/Ai8N0kNue46ZHSYFNwK
+   eZOt+ZNjcuTSY8Wh7L6giCFhUbsaggqZTOMGaOAfir2nCTfW77R5qhSsZ
+   Q9kSi1Lu9HTgW1C/TK96Oo2iVhxTran23CbodUUkFWPJhVpYuOx+0LWHu
+   wvl2CX++5219++id9Wmeq9m1YZ+doqB18Z8g+YzEqR1i2FucDYsIfIXEg
+   Iqvw+fsWg+RnKHISSfSOVlC94kPp1Dkx+3Vmf0Av/LTREPCT5FCXEkjen
+   hwFwGs3rstjouBLWBOlaYyNjZIGnJo9tx8GtBS3HgbygEW6NwBOPSon86
+   g==;
+X-CSE-ConnectionGUID: n7peWzMmR2qr2WfgsCS5QA==
+X-CSE-MsgGUID: o+sDdBcrRYqHEg3HFnk7og==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36928515"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:18:09 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:23707]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
+ id 1092cf54-80fa-473f-a2cc-d5b6082098c6; Wed, 16 Dec 2026 10:18:09 +0000 (UTC)
+X-Farcaster-Flow-ID: 1092cf54-80fa-473f-a2cc-d5b6082098c6
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:18:08 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:18:05 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 38/40] nitro_enclaves: Add NE_GET_CAPS
+Date: Wed, 16 Dec 2026 09:55:14 +0000
+Message-ID: <6488526b17a272fa3fdd3215ff46b0dd9ddd8f4f.1797067768.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,245 +94,356 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 4/6] arm_mpam: Add support for memory controller MSC on
- DT platforms
-To: Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Reinette Chatre <reinette.chatre@intel.com>,
-        Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
-        Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, "ping.li" <leeonion.muyu@gmail.com>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-        Drew Fustini
- <fustini@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>,
-        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
-        ganapatrao.kulkarni@oss.qualcomm.com,
-        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
-        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
- <20261214-mpam-resctrl-dt-knp-support-v6-4-d66399ede171@oss.qualcomm.com>
- <9edcc425-0884-49bf-8402-0f435af052d0@arm.com>
- <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
- <4b579e41-56a4-4561-8186-b82f87cd38a2@arm.com>
-Content-Language: en-US
-From: Yin Li <yin.li@oss.qualcomm.com>
-In-Reply-To: <4b579e41-56a4-4561-8186-b82f87cd38a2@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: -S6j9VlbzBHgrmsNiYqUfAiisBMwdL3L
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX9/uVeY5SP0Sb
- 46Wj+kHCk6thd4MkGfFK1DulZEFOn5vRnU+7CzdhfE/+SwAtYGsXiWRORjJ3xdGXO2slT8l9Y9/
- OIDJ+HalgDMTezRTBQZ18xFX/ys+BPAUpNl/bn/Y4w7f02Hx+hwW2YTeJ6cf3yfRxlu6BNWpTVT
- y9nmKt0wxa9uvMZoAgwr3Q8osJwKEfi0qnSOeYf91MZM8K5XLX9Kg2AlokkjY7YZNAR3XLQZ7Zu
- 8BUR4033SNNhlo8B1DrRg9wqDEnFDAiJugQ5eOD3Bs8FkOShMRxbHUYyNIsTJj/bOx1eK1Z65ba
- IX/W1PwYXrsGOUk+aimyWUeItJuasq8tWHAUShV6W0/XkYUrAn1VKNLLmMKG6YOXUNXpjV54h+s
- PUTyxznHdMywGS9DAgO+Vi033pgLjfjQwm6tez2lCmO9tpeurLc39gxJ8p1NrnaV8bQedmrvILK
- xIYSiXjySC8WiA0sBIw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX4IG/JGEyYZ97
- 1vYgZnYimmPxmqShWybZCAOjPx12UIMuW/0acSY+Z6d30MIhjwWaZh5jwnI2jYOH7y6HSRLvYD3
- BkBjFpoPqVlWz8dD2OTAkQMQTpmcvLs=
-X-Authority-Analysis: v=2.4 cv=HvbjiETS c=1 sm=1 tr=0 ts=6b226555 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=Ikd4Dj_1AAAA:8 a=7CQSdrXTAAAA:8
- a=EUspDBNiAAAA:8 a=401-p9c1-R1HHdFDVHwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-GUID: -S6j9VlbzBHgrmsNiYqUfAiisBMwdL3L
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
- clxscore=1015 malwarescore=0 phishscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160040
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
+User space that launches Nitro Sandboxes needs to know which of the new
+calls and launch flags the kernel and the host implement, how many
+devices a slot takes, the size of the info page, the queue limit per
+device and the configuration space NE_ADD_DEVICE takes, before it
+allocates or fills them.
 
+Add the NE_GET_CAPS ioctl on the /dev/nitro_enclaves fd. struct ne_caps
+reports those sizes, the NE_CAP_* bits of the optional calls this kernel
+implements, NE_ABI_VERSION, and how many bytes the kernel filled in.
 
-On 12/16/2026 5:52 PM, Ben Horgan wrote:
-> Hi Yin,
-> 
-> On 16/12/2026 01:45, Yin Li wrote:
->>
->>
->> On 12/15/2026 6:57 PM, Ben Horgan wrote:
->>> Hi Yin,
->>>
->>> On 14/12/2026 14:55, Yin Li wrote:
->>>> From: Shanker Donthineni <sdonthineni@nvidia.com>
->>>>
->>>> The MPAM DT path only handles cache MSCs. Memory-controller MSCs
->>>> cannot be probed yet.
->>>>
->>>> Add support to discover memory-controller MSCs from the device tree:
->>>> derive the component id from the NUMA node and create a 'memory' class
->>>> RIS, and treat a memory parent as accessible from all CPUs.
->>>>
->>>> Signed-off-by: Shanker Donthineni <sdonthineni@nvidia.com>
->>>> [ morse: split out of a bigger patch, added affinity piece ]
->>>> Signed-off-by: James Morse <james.morse@arm.com>
->>>> [ Yin Li: fix context offset conflicts; use u32 instead of unsigned long
->>>>     for component_id and compare against ~0U; drop the arm,mpam-memory
->>>>     handling (a phandle to an external memory node), unsupported by
->>>>     arm,mpam-msc.yaml ]
->>>> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
->>>> Tested-by: Ping Li <leeonion.muyu@gmail.com>
->>>> ---
->>>>    drivers/resctrl/mpam_devices.c | 44 ++++++++++++++++++++++++++++--------------
->>>>    1 file changed, 29 insertions(+), 15 deletions(-)
->>>>
->>>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
->>>> index bc8d45a3a392..51cb7e691e1a 100644
->>>> --- a/drivers/resctrl/mpam_devices.c
->>>> +++ b/drivers/resctrl/mpam_devices.c
->>>> @@ -366,33 +366,45 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
->>>>                      u8 ris_idx)
->>>>    {
->>>>        int err = 0;
->>>> -    u32 level = 0;
->>>> -    u32 cache_id;
->>>> +    u32 class_id = 0;
->>>> +    u32 component_id = 0;
->>>>        struct device *dev = &msc->pdev->dev;
->>>> +    enum mpam_class_types type = MPAM_CLASS_UNKNOWN;
->>>>        struct device_node *cache __free(device_node) = NULL;
->>>>        struct device_node *parent __free(device_node) = of_get_parent(np);
->>>>          if (of_device_is_compatible(parent, "cache")) {
->>>>            cache = of_node_get(parent);
->>>> +        type = MPAM_CLASS_CACHE;
->>>> +    } else if (of_device_is_compatible(np, "arm,mpam-memory-controller-msc")) {
->>>> +        type = MPAM_CLASS_MEMORY;
->>>>        } else {
->>>> -        /* For now, only caches are supported */
->>>> -        cache = NULL;
->>>> -        return err;
->>>> -    }
->>>> -
->>>> -    err = of_property_read_u32(cache, "cache-level", &level);
->>>> -    if (err) {
->>>> -        dev_err_once(dev, "Failed to read cache-level\n");
->>>> +        /*
->>>> +         * For now, only caches and memory controllers are
->>>> +         * supported.
->>>> +         */
->>>>            return err;
->>>>        }
->>>>    -    cache_id = cache_of_calculate_id(cache);
->>>> -    if (cache_id == ~0U) {
->>>> -        dev_err_once(dev, "Failed to calculate cache-id\n");
->>>> -        return -ENOENT;
->>>> +    /* Determine the class and component ids, based on type. */
->>>> +    if (type == MPAM_CLASS_CACHE) {
->>>> +        err = of_property_read_u32(cache, "cache-level", &class_id);
->>>> +        if (err) {
->>>> +            dev_err_once(dev, "Failed to read cache-level\n");
->>>> +            return err;
->>>> +        }
->>>> +        component_id = cache_of_calculate_id(cache);
->>>> +        if (component_id == ~0U) {
->>>> +            dev_err_once(dev, "Failed to calculate cache-id\n");
->>>> +            return -ENOENT;
->>>> +        }
->>>> +    } else if (type == MPAM_CLASS_MEMORY) {
->>>> +        err = of_node_to_nid(np);
->>>> +        component_id = (err == NUMA_NO_NODE) ? 0 : err;
->>>> +        class_id = MPAM_CLASS_ID_DEFAULT;
->>>>        }
->>>>    -    return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
->>>> +    return mpam_ris_create(msc, ris_idx, type, class_id, component_id);
->>>>    }
->>>>      static int mpam_dt_parse_resources(struct mpam_msc *msc, void *ignored)
->>>> @@ -2543,6 +2555,8 @@ static void update_msc_accessibility(struct mpam_msc *msc)
->>>>        } else {
->>>>            if (of_device_is_compatible(parent, "cache"))
->>>>                get_cpumask_from_cache(parent, &msc->accessibility);
->>>> +        else if (of_device_is_compatible(parent, "memory"))
->>>> +            cpumask_copy(&msc->accessibility, cpu_possible_mask);
->>>
->>> How does this work? I thought you were allowing the memory MSC to be at root level.
->>>
->>
->> Hi Ben,
->>
->> Yes, this series supports memory-controller MSCs only as direct children of the DT root, as shown in the binding
->> example. The existing root-level path in update_msc_accessibility() handles them, so they never reach this branch.
-> 
-> What's the benefit of having a special case for MSC at memory controller under root rather than having them always under
-> memory? Do you have a DT system with an MSC at the memory controller. I think we need a dts to justify this addition to
-> the binding.
-> 
+supported_matched_flags reports the matched launch flags this kernel
+passes on, and hypervisor_matched_flags those the device reports.
 
-Hi Ben, Ping
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_misc_dev.c |  73 +++++++++++++
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  |  33 ++++++
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  |  22 ++++
+ include/uapi/linux/nitro_enclaves.h       | 124 +++++++++++++++++++++-
+ 4 files changed, 251 insertions(+), 1 deletion(-)
 
-Ping posted the DTS excerpt below in the v4 discussion. On his SoC,
-the MSC sits on the DDR egress path and has its own MMIO window. It
-isn't a sub-block of the memory controller, so the DTS places it
-directly under the root rather than under a /memory node:
-
-	ddr_msc: msc@2238000 {
-		compatible = "<vendor>,<soc>-ddr-qos",
-			     "arm,mpam-memory-controller-msc",
-			     "arm,mpam-msc";
-		reg = <0x0 0x02238000 0x0 0x1000>;
-		arm,not-ready-us = <10>;
-	};
-
-https://lore.kernel.org/all/20261105055347.947416-1-leeonion.muyu@gmail.com/
-
-Ping tested on this hardware and confirmed that the MSC probes from
-DT and that bandwidth allocation and mbm_total_bytes monitoring work
-through resctrl.
-https://lore.kernel.org/all/20261111130457.4143667-1-leeonion.muyu@gmail.com/
-
-If you'd like a board DTS patch as well, I'll check with Ping whether
-he can post one.
-
-Thanks,
-Yin
-
-
-> Thanks,
-> 
-> Ben
-> 
->>
->> I missed the "memory" parent check. I'll drop it in v7.
->>
->> Thanks,
->> Yin
->>
->>> Thanks,
->>>
->>> Ben
->>>
->>>>            else
->>>>                dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
->>>>        }
->>>>
->>>
->>
-> 
-
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index b720f00971bf3..17d9e2adde702 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -156,6 +156,19 @@ static_assert(sizeof(struct ne_enclave_start_info) == 16);
+ static_assert(offsetof(struct ne_enclave_start_info, flags) == 0);
+ static_assert(offsetof(struct ne_enclave_start_info, enclave_cid) == 8);
+ 
++static_assert(sizeof(struct ne_caps) == 64);
++static_assert(offsetof(struct ne_caps, struct_size) == 0);
++static_assert(offsetof(struct ne_caps, abi_version) == 4);
++static_assert(offsetof(struct ne_caps, caps) == 8);
++static_assert(offsetof(struct ne_caps, supported_matched_flags) == 16);
++static_assert(offsetof(struct ne_caps, max_devices) == 24);
++static_assert(offsetof(struct ne_caps, max_vqs_per_device) == 28);
++static_assert(offsetof(struct ne_caps, max_config_size) == 32);
++static_assert(offsetof(struct ne_caps, reserved) == 36);
++static_assert(offsetof(struct ne_caps, info_page_size) == 40);
++static_assert(offsetof(struct ne_caps, info_page_align) == 48);
++static_assert(offsetof(struct ne_caps, hypervisor_matched_flags) == 56);
++
+ /**
+  * NE_EIF_LOAD_OFFSET - The offset where to copy the Enclave Image Format (EIF)
+  *			image in enclave memory.
+@@ -3983,6 +3996,66 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 
+ 	/* Extensible Argument ioctls */
+ 	switch (NE_EA_IOCTL(cmd)) {
++	case NE_EA_IOCTL(NE_GET_CAPS): {
++		struct ne_caps caps = {};
++		struct ne_caps __user *uargs = (void __user *)arg;
++		struct ne_pci_dev *ne_pci_dev;
++		unsigned int usize = _IOC_SIZE(cmd);
++		size_t wsize;
++		u32 asize;
++		int rc;
++
++		if (usize < offsetofend(struct ne_caps, supported_matched_flags))
++			return -EINVAL;
++
++		if (get_user(asize, &uargs->struct_size))
++			return -EFAULT;
++
++		if (asize < offsetofend(struct ne_caps, supported_matched_flags))
++			return -EINVAL;
++
++		wsize = min3((size_t)asize, (size_t)usize, sizeof(caps));
++
++		caps.struct_size = wsize;
++		caps.abi_version = NE_ABI_VERSION;
++		caps.caps = NE_CAP_CREATE_VM2 | NE_CAP_DEVICES;
++		caps.supported_matched_flags = NE_ENCLAVE_FLAG_VALID_MASK &
++					       NE_ENCLAVE_FLAG_MATCHED_MASK;
++		caps.max_vqs_per_device = NE_MAX_VQS;
++		caps.max_config_size = sizeof_field(struct ne_add_device_args,
++						    device_config);
++		caps.info_page_size = NE_INFO_PAGE_SIZE;
++		caps.info_page_align = NE_INFO_PAGE_ALIGN;
++
++		/*
++		 * Hold ne_devs.lock over the register reads alone, so that a
++		 * fault on the argument does not hold up an unbind of the
++		 * device.
++		 */
++		rc = down_read_killable(&ne_devs.lock);
++		if (rc)
++			return rc;
++
++		ne_pci_dev = ne_devs.ne_pci_dev;
++		if (ne_pci_dev) {
++			u32 matched_flags;
++			u16 max_devices;
++
++			ne_read_device_caps(ne_pci_dev, &matched_flags,
++					    &max_devices);
++
++			caps.max_devices = max_devices;
++			caps.hypervisor_matched_flags = matched_flags;
++		}
++
++		up_read(&ne_devs.lock);
++
++		if (copy_to_user(uargs, &caps, wsize))
++			return -EFAULT;
++
++		return 0;
++	}
++
+ 	case NE_EA_IOCTL(NE_CREATE_VM2): {
+ 		struct ne_create_vm_args args;
+ 		struct ne_create_vm_args __user *uargs = (void __user *)arg;
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index 8c70f7cdf35e3..892cf2698c773 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -1114,6 +1114,39 @@ static void ne_slot_pool_read_geometry(struct pci_dev *pdev)
+ 	ne_pci_dev->slot_pool_gran = size;
+ }
+ 
++/**
++ * ne_read_device_caps() - Read what the device reports about itself.
++ * @ne_pci_dev:	PCI device state to read the registers of.
++ * @matched_flags:	Where the launch flags the device reports go.
++ * @max_devices:	Where the number of devices it reports goes.
++ *
++ * The registers are part of the block a vendor-specific capability publishes,
++ * so a device without one is not read at all and both values come back zero.
++ * A device that has the block and reports zero in one of them names no value
++ * for it, which is also what a device predating that register reads as. A
++ * caller cannot tell those apart, so a zero is not an answer it can refuse a
++ * launch on.
++ *
++ * The registers are read on every call. A hypervisor update changes
++ * which flags the host implements and how many devices it lets one enclave
++ * have, so a caller asking after one gets what the host implements now.
++ *
++ * Context: Process context.
++ */
++void ne_read_device_caps(struct ne_pci_dev *ne_pci_dev, u32 *matched_flags,
++			 u16 *max_devices)
++{
++	*matched_flags = 0;
++	*max_devices = 0;
++
++	if (!ne_pci_dev->has_vendor_cap)
++		return;
++
++	*matched_flags = ioread32(ne_pci_dev->iomem_base + NE_MATCHED_FLAGS) &
++			 NE_ENCLAVE_FLAG_MATCHED_MASK;
++	*max_devices = ioread16(ne_pci_dev->iomem_base + NE_MAX_DEVICES);
++}
++
+ /**
+  * ne_slot_pool_alloc_run() - Allocate one run for the slot pool.
+  * @nr_pages:	Number of pages in the run.
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index ed04f431976a7..92b0ad972c3b0 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -177,6 +177,24 @@
+  */
+ #define NE_SLOT_POOL_BASE_SIZE	(0x0208)
+ 
++/**
++ * DOC: Device capability registers in the NE PCI device MMIO BAR
++ */
++
++/**
++ * NE_MATCHED_FLAGS - (4 bytes) Register reporting which of the launch flags in
++ *		      NE_ENCLAVE_FLAG_MATCHED_MASK the device implements, zero
++ *		      on a device that reports none (Read-Only).
++ */
++#define NE_MATCHED_FLAGS	(0x01fc)
++
++/**
++ * NE_MAX_DEVICES - (2 bytes) Register reporting how many devices the device
++ *		    lets one enclave have, zero on a device that reports no
++ *		    number (Read-Only).
++ */
++#define NE_MAX_DEVICES		(0x020e)
++
+ /**
+  * DOC: MSI-X interrupt vectors
+  */
+@@ -878,6 +896,10 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
+  */
+ void ne_mux_binding_free_rcu(struct ne_mux_binding *binding);
+ 
++/* Read what the device reports about itself, zero where it reports nothing. */
++void ne_read_device_caps(struct ne_pci_dev *ne_pci_dev, u32 *matched_flags,
++			 u16 *max_devices);
++
+ /* Nitro Enclaves (NE) PCI device driver */
+ extern struct pci_driver ne_pci_driver;
+ 
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index fd56ac6d27629..708b62eed9e52 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -129,7 +129,9 @@
+ /**
+  * NE_ENCLAVE_FLAG_MATCHED_MASK - The launch flags the hypervisor enumerates.
+  *				  It answers for them before a slot is
+- *				  allocated with them.
++ *				  allocated with them, and
++ *				  &ne_caps.supported_matched_flags reports the
++ *				  ones this kernel passes on.
+  */
+ #define NE_ENCLAVE_FLAG_MATCHED_MASK	(0xffc0u)
+ 
+@@ -185,6 +187,114 @@ struct ne_create_vm_args {
+  */
+ #define NE_CREATE_VM2			_IOWR(0xAE, 0x30, struct ne_create_vm_args)
+ 
++/**
++ * NE_ABI_VERSION - Revision of this interface the kernel implements, reported
++ *		    in &ne_caps.abi_version. It counts additions to the
++ *		    interface as a whole. Some additions carry a %NE_CAP_* bit,
++ *		    and a caller after one of those reads its bit. An addition
++ *		    with no bit is probed by issuing the call, which a kernel
++ *		    that does not implement it turns down with ENOTTY.
++ */
++#define NE_ABI_VERSION			(1)
++
++/**
++ * NE_CAP_CREATE_VM2 - This kernel implements %NE_CREATE_VM2.
++ */
++#define NE_CAP_CREATE_VM2		(1ULL << 0)
++
++/**
++ * NE_CAP_DEVICES - This kernel implements %NE_SET_INFO_PAGE,
++ *			 %NE_ADD_DEVICE, %NE_SET_NOTIFY_EVENTFD and
++ *			 %NE_SET_VRING_CALL.
++ */
++#define NE_CAP_DEVICES			(1ULL << 1)
++
++/**
++ * struct ne_caps - What this kernel implements, and what the device it reaches
++ *		    reports about itself (in / out).
++ * @struct_size:	Bytes of this structure the caller has (in), and the bytes
++ *			the kernel filled in (out). A caller that finds a shorter
++ *			value than it asked for has the fields past that point
++ *			unwritten, which is a different answer from a zero.
++ * @abi_version:	%NE_ABI_VERSION this kernel implements (out).
++ * @caps:		%NE_CAP_* bits (out). A set bit says this kernel
++ *			implements the calls that bit's own documentation
++ *			lists, and not that the device the caller reaches will
++ *			serve them, which is what that device's answer to the
++ *			call says. Support for a launch flag outside
++ *			%NE_ENCLAVE_FLAG_MATCHED_MASK is reported here or, in
++ *			the end, by what %NE_CREATE_VM2 does with it.
++ * @supported_matched_flags: The launch flags inside
++ *			%NE_ENCLAVE_FLAG_MATCHED_MASK this kernel passes to the
++ *			hypervisor (out). A set bit says the bit is accepted on
++ *			its own, not that every combination is. Bits outside that
++ *			mask read zero here whatever the hypervisor does with
++ *			them, so a caller masks its request before comparing.
++ * @max_devices:	Devices one enclave may have, as the hypervisor reports
++ *			the number (out). It answers a request past it itself,
++ *			so this is what a caller plans against rather than what
++ *			it is held to. Zero names no number, which is what a
++ *			device reporting no number, a device publishing no
++ *			vendor capability, a device predating the register and
++ *			no device bound at all leave here, so a zero bounds no
++ *			request and %NE_ADD_DEVICE is what answers.
++ * @max_vqs_per_device:	Largest @num_vqs %NE_ADD_DEVICE takes (out).
++ * @max_config_size:	Largest @config_size %NE_ADD_DEVICE takes (out).
++ * @reserved:		Zero (out).
++ * @info_page_size:	Size the %NE_SET_INFO_PAGE allocation has to have (out).
++ * @info_page_align:	Alignment it has to have (out).
++ * @hypervisor_matched_flags: The launch flags inside
++ *			%NE_ENCLAVE_FLAG_MATCHED_MASK the hypervisor reports it
++ *			implements (out). @supported_matched_flags is what this
++ *			kernel passes on and is the same on every host; this is
++ *			what the host behind the device answers for. A caller
++ *			requires a flag in @supported_matched_flags always, and
++ *			in this field as well when this field is non-zero.
++ *			Zero names no flag, which is what a device reporting
++ *			no flag, a device publishing no vendor capability, a
++ *			device predating the register and no device bound at
++ *			all leave here, so a zero refuses no flag and
++ *			%NE_CREATE_VM2 is what says so.
++ */
++struct ne_caps {
++	__u32	struct_size;
++	__u32	abi_version;
++	__u64	caps;
++	__u64	supported_matched_flags;
++	__u32	max_devices;
++	__u32	max_vqs_per_device;
++	__u32	max_config_size;
++	__u32	reserved;
++	__u64	info_page_size;
++	__u64	info_page_align;
++	__u64	hypervisor_matched_flags;
++};
++
++/**
++ * NE_GET_CAPS - The command is used to read what this kernel implements and
++ *		 what the device it reaches reports about itself, so that a
++ *		 caller sizes its allocations and reads which launch flags will
++ *		 be passed on and answered for. The ioctl can be invoked on the
++ *		 /dev/nitro_enclaves fd at any time, including before an
++ *		 enclave exists.
++ *
++ *		 The argument carries its own length in @struct_size, and the
++ *		 kernel writes back how many bytes it filled, so a caller built
++ *		 against a header this kernel predates can tell a field this
++ *		 kernel never wrote from one it wrote a zero into.
++ *
++ * Context: Process context.
++ * Return:
++ * * 0					- Logic successfully completed.
++ * * -1					- There was a failure in the ioctl logic.
++ * On failure, errno is set to:
++ * * EFAULT				- Argument read or write failure.
++ * * EINVAL				- The argument stops before
++ *					  @supported_matched_flags, or @struct_size
++ *					  names a length that stops before it.
++ */
++#define NE_GET_CAPS			_IOWR(0xAE, 0x29, struct ne_caps)
++
+ /**
+  * NE_ADD_VCPU - The command is used to set a vCPU for an enclave. The vCPU can
+  *		 be auto-chosen from the NE CPU pool or it can be set by the
+@@ -613,6 +723,18 @@ struct ne_set_info_page_args {
+  */
+ #define NE_SET_INFO_PAGE		_IOW(0xAE, 0x25, struct ne_set_info_page_args)
+ 
++/**
++ * NE_INFO_PAGE_SIZE - Size the info page allocation has to have, reported in
++ *		       &ne_caps.info_page_size.
++ */
++#define NE_INFO_PAGE_SIZE		(0x200000)
++
++/**
++ * NE_INFO_PAGE_ALIGN - Alignment the info page allocation has to have,
++ *			reported in &ne_caps.info_page_align.
++ */
++#define NE_INFO_PAGE_ALIGN		(0x200000)
++
+ /**
+  * NE_MAX_VQS - Highest number of virtqueues one device may have.
+  */
 -- 
-Thx and BRs,
-Yin
+2.47.1
 
