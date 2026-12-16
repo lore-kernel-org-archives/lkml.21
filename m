@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447607;
-	b=diY/IF0QuKyAy1BfLxQ5d3tL1ZHod2+QlfHxNUsbfMNLOFS/XAtfFu+ms6tH550Jlp8r
-	 gVk0qEsy1YpFhKHlyHbwCVi9+zF2yiORkXnPBYfmHOSh/Rwrni0cBsVdtMra6gYcPvlMn
-	 TWxtIVbuKicbN91Ukh/2eENy7SYMh+1YJwZOzIM/3DZbaS8yS6ER7r5A0vNQcFMwCUiBk
-	 vdG9acj8EQj8EVmcjBzxw+lhmnXZo8ig4JY+QnW0WGHlTWFLhv89PausIQobwpeNbWB1N
-	 b1INPjNBVHLyM763bJMM66GxgT37ex5/RCoMjmGyQGx6FWjdEol6sh9teIFsucCOWMQ==
+	t=1797447624;
+	b=EkKlxGvc3CBee3VICWnpc7lo9cXebqSA+QF/SWeUOoLF8ENOLA0tEnINF/r4m1ZRd2wL
+	 +9uqKNrY/uyKG7WviFIhOgIeDY1NxpimkNeKXFzV0H1SPJ7lnKcDm6Ow8sw9aBb3Mk44a
+	 gtZZwqdO4U5jg2VVrjKqLyDcyqsimUADpM4rqbIrPPJ777zrWRsIc/aBoEQ3rZbj5HDbf
+	 K+aiUaHs9pPEW0I7rKLR28pxSNhgpXkj/jlxa+7x/AGb253RuAfAuJRMgzUTlTe2EanyP
+	 U3F/yt0ZGO3JoTssuMh/IDNPURw7+4ptTuo8hP9PVLVWAEtmQEjcqyyUyXkyNsLw9xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447607;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fnFlLDGqL81nclyXcSCF4UjyuY2hiKnkLa6fTUoDe20=;
-	b=lCmK/mX4RvsTiqgejBCfXwNzs3zSe630y25wIxG+E57XafM1O2qVDQRmsvbhg7iEABdG
-	 z+CK7KiXYSyuhDRlIJFYa8j1dlhSxnP/Rj3X+9kr/8pc6vE5UbkosWnE6a0XEeb+We6pg
-	 efsph9rqP9FVw9+d4aPbODF5dhe8lqAuMFqprLDORB1LoE1YunzE1dARaMnDXNDQtOky0
-	 yjZeM58ZcY2s/gHCxM7v9c/3PKguaswdjrrp6DQCPW+1iUIAGnRJPWNrXh4M29nSjHGM6
-	 ZGr07evdr+qXE5GwjCAe9OMqbkS8pjGxvnDFYhV8OLF4jPMVu4RumlPTEceNSJ/6Xtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447624;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ls40+3CAIuqWV2brkQ+Lz0jRmDki80o6ZpFui+h3vM4=;
+	b=WvCYpNZHK82W2V5W6VCTAUD2WyU2zM6ndWo44bkdFCP7XtGoMUCcFXdfuP8HKztCUTtv
+	 ZjRUla39ui4CfNnZwq9Rcw6RnAgn3MP8hiVZqGk2NPprmfjOSFQiYqAxDQoahbA955Y78
+	 N4PLO9TLTXjBPvprOk/x6FHoTP+NiuQjySjXLayFof+XDF5d7eMccjc46xo2nwSJbFYdD
+	 7s8STSqJKU7S/PPu3FFAKe7IpPcluwNTfao22Wt4a3180Ctjydu2hzH0CboXC6GBMiXzr
+	 VcOtOuX+WZA5oucS8M9Sv98lpQnAZkUOaDPpzFl9FkvhtEGk5SR1uzX0M2AOahq084A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQmurH0B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kvwwyg58;
+	arc=none smtp.remote-ip=74.125.230.138
+Received: from mail-qv2-f10.google.com (mail-qv2-f10.google.com [74.125.230.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA28606A33D;
-	Wed, 16 Dec 2026 19:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1854C606A681
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:00:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1854C606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQmurH0B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE91D1F01565;
-	Wed, 16 Dec 2026 19:00:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447607;
-	bh=fnFlLDGqL81nclyXcSCF4UjyuY2hiKnkLa6fTUoDe20=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nQmurH0Bjz8ceMh2V7tV20O8ZI9HUwpWPXFYiPmvYF13VW1oa4NgDZ3ydgBvMY+lJ
-	 z//HqLqc/T931c2s2d6/14itejJIcF5OfG5ijbbxnOTRBH1CI9sXtrtO5gfS6YKnBn
-	 /lpr7LJt6EVdLeeppBuNGFA7NPElC/sZkKKSZOwBXG9jcol/gaWQ0E40ESZ1fvG3O9
-	 hx+Y1FLxou2J6JPE2tJArsbvIiuUZf2TbI6523CifpdvvV1549aBzhHOn9UvMdYdjU
-	 Gf0ERPfZJO8HWrRjGEmgCr0rX7YxVbuuATNv4Ml1HrukW/1bZbvp6NEaIfyA6Oj4SZ
-	 P+p5ZH+bbC+GQ==
-Date: Wed, 16 Dec 2026 19:00:02 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: clock: Add SigmaStar SSD20xD CLKGEN
-Message-ID: <20261216-blatancy-heavily-054e5ada9ff6@spud>
-References: <20261216092127.1096401-1-angelo.compagnucci@gmail.com>
- <20261216092127.1096401-2-angelo.compagnucci@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kvwwyg58
+Received: by mail-qv2-f10.google.com with SMTP id 6a1803df08f44-923e770686bso9410696d6.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:00:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797447616; x=1798052416; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ls40+3CAIuqWV2brkQ+Lz0jRmDki80o6ZpFui+h3vM4=;
+        b=kvwwyg58gwdtYw2lC3OGc8d4Eg6cRZ1Gwp+2E3M2wHLIugsL7G21myLHgr8BXqWg27
+         PdAN70C9toMXfzDLjdHkGh9Arjwl8kn7bxj+10vBVeuICs1UfzT+cGzAo+cbUeOk0i/t
+         qNvY1D5P81YNL1e70kxKaaTnp4u1P+5kFfd0OMbnV8Q1QZeU37PCtLdhujt1k6ZML9ey
+         FEq3Sy2NsDGK5Nr0+lEsiGW5guWnxJzailHeiF8am/1ZSi56GPvXfiUDluA8/OSDOv79
+         Cxvw34xmp0S62ZKqj6sNF94EtHmiVGYpZJwJ71syQdnFjXgcSX3gkW5HbGfhz6281Qet
+         Svmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797447616; x=1798052416;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ls40+3CAIuqWV2brkQ+Lz0jRmDki80o6ZpFui+h3vM4=;
+        b=CTH1opuLkQnb5X7aFK3J5dzQNumwbwGgWBA+5HuKJsxlYoJZGPAzPypXCM/yeg5ecJ
+         XEC9SUEweV2uYGfCvIny0Mqe2N/4y8yMIdvNR5RV5XztNMEABKYE8N4kNvE3SBtaCkOg
+         Dy4Uj1yYJHlKq4QkYGm0UIsg9Rf4xN5poJTVQDE/BkC97EMFj9De3P2IDmvZA44q0lMB
+         Z99WSDCcaZZC9QHL3zQd0mNMrojbxCowYrs5Aa7zHLZlKgjUT0fDUsYrbw6hj+U8Ep+Z
+         dBQVh1JNEwbq8yTkuHrSc0YjrQLgrYGPKYpg3DnlnNT2YtE26fUz8JE3NOwyeZy6eWd6
+         3BjA==
+X-Forwarded-Encrypted: i=1; AL+hErFm6Fym5FZ4qNvbjxqTaUnXsu39CSo/12Muih3Z9+DVsTvR/Io9gbcWCNWo+wQGb1MmnxEW0Iz9IX2RXDc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpYjtJ/PFettA9PxSHDG/XvbepdVP0eksl3koRP74jRFNkdzEH
+	UE8zmpVQzZSZdN9C6SfgB2mLvdSzQVl9VUMfD3+WcVx10DDS1sUFMLhv
+X-Gm-Gg: AZFdTZcZmbLt5f9an3yHk5PDcw1UwuL8219PdSltANNqZkA/wkoMISJxUkgNNEWpJZ6
+	hIfDh16QB53NDgPycBJh6GdKXZjZWPavLBm/qqJbbWIdwEvyQxN0Tuh2JEoauRUdnzHPieGg3QJ
+	py8YA9/3FuSMC0kwg3Tp1PCeda+ncc5mzRPGxlS587Du03NiZLADZ8PrL9IxnKW3mntus0+D+1a
+	varPZvkHyxtk7jmu/M4YguSAfh2cfbjNjqW1ATnfWYeuQt4PuQxPKjf9uGZNe300t/5nqN0V9Dn
+	t7vfs022i0wDDfJ2HXPsc/L5Zr5KmGqX/7P7HnP22PNwq/rf9YBquk7cKLKdSOKjxIw1lqShv0x
+	tg7MiS7pITdkd/sMesZcgImgDQwBC8CAaBO3l+2Zt934HZnl6lKJEyl1rJNr1L28YEDRAoCXubh
+	/GTr6/q4P4DwG+fSLPgEJVp7hCouE/2EH7GTSnuhV8sYrn+8gVxw6MumDLTxzEylRq7c8QE7UsF
+	RTfjtetg51Eu7y0g4OYYxAND3UlScxFi2o2Z6y7ZSUvHh0lYKROEyA+vyVaYBah/TJTM8SDNsnw
+	J+cs6Mho+OWOw77oPSB6RC4scQuEF4oM0vGbaOL5yKEPO1JKqmhMQw5ol1HxbdWKjCk1yIa9oqj
+	ILw==
+X-Received: by 2002:a05:6214:dc6:b0:924:4a58:456a with SMTP id 6a1803df08f44-9244a58458dmr5443566d6.39.1797447615550;
+        Wed, 16 Dec 2026 11:00:15 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435841f84sm24463936d6.33.2026.12.16.11.00.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 11:00:14 -0800 (PST)
+Message-ID: <75b5470f-ee1a-41d6-99ee-3c8d1856ffe5@gmail.com>
+Date: Wed, 16 Dec 2026 14:00:13 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,209 +93,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p2w5bP4ff3Jt66G6"
-Content-Disposition: inline
-In-Reply-To: <20261216092127.1096401-2-angelo.compagnucci@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
+To: Jarkko Sakkinen <jarkko@kernel.org>, Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
+ <ayLcjNY4B3mUHORX@kernel.org>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <ayLcjNY4B3mUHORX@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---p2w5bP4ff3Jt66G6
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 10:21:26AM +0100, Angelo Compagnucci wrote:
-> The clock generator (CLKGEN) of the SigmaStar SSD201 and SSD202D provides
-> the clocks of most peripherals. Each clock has a gate and a mux that
-> selects one of the MPLL outputs or the 12 MHz reference.
->=20
-> Describe the block as one clock provider. It takes the MPLL outputs and
-> the reference as input clocks.
->=20
-> The ID header has the clocks of the UARTs, the SPI and I2C masters, the
-> EMAC bus and the memory-mapped window of the SPI flash controller. More
-> IDs can be added at the end later.
->=20
-> The compatible names the SSD20xD family, like sstar,ssd20xd-gpio,
-> sstar,ssd20xd-timer and sstar,ssd20xd-qspi. The SSD201 and SSD202D
-> report the same chip ID and differ in the DRAM in the package (64 MB of
-> DDR2 and 128 MB of DDR3). Their device trees already share one dtsi, so
-> a compatible per SoC would not tell them apart.
->=20
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> ---
-> Changes in v2:
-> - Add the clock of the memory-mapped window of the SPI flash
->   controller (SSD20XD_CLK_SPI).
-> - Add the files to the ARM/MStar entry of MAINTAINERS.
-> - s/makes/provides/ in the description, as in the driver help.
-> - Explain the family compatible in the commit message.
->=20
->  .../bindings/clock/sstar,ssd20xd-clkgen.yaml  | 80 +++++++++++++++++++
->  MAINTAINERS                                   |  2 +
->  .../dt-bindings/clock/sstar,ssd20xd-clkgen.h  | 22 +++++
->  3 files changed, 104 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/clock/sstar,ssd20xd=
--clkgen.yaml
->  create mode 100644 include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen=
-=2Eyaml b/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
-> new file mode 100644
-> index 0000000000000..d479c73db23dd
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
-> @@ -0,0 +1,80 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/sstar,ssd20xd-clkgen.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: SigmaStar SSD20xD clock generator
-> +
-> +maintainers:
-> +  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> +
-> +description: |
-> +  The clock generator (CLKGEN) of the SigmaStar SSD201 and SSD202D provi=
-des
 
-Same here as with pinctrl.
-pw-bot: changes-requested
+On 12/16/26 13:46, Jarkko Sakkinen wrote:
+> I think it would make sense to support provisioning a dhchap key from an
+> encrypted key backed by a TPM trusted key.
 
-Thanks,
-Conor.
+Some background on where the keys come from today. nvme-cli has a
+daemon, nvme-keysd, that adds the keys to the .nvme keyring. It gets
+them from a KMS (over KMIP) or from systemd credentials. A systemd
+credential can be bound to the TPM, including a PCR policy.
 
-> +  the clocks of most peripherals. Each clock has a gate and a mux that
-> +  selects one of the MPLL outputs or the 12 MHz reference, some of them
-> +  divided by a fixed factor. The clock of the memory-mapped window of the
-> +  SPI flash controller can also select the memory clock.
-> +
-> +  The clock IDs are in include/dt-bindings/clock/sstar,ssd20xd-clkgen.h.
-> +
-> +properties:
-> +  compatible:
-> +    const: sstar,ssd20xd-clkgen
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: 12 MHz reference
-> +      - description: MPLL 432 MHz output
-> +      - description: MPLL 288 MHz output
-> +      - description: MPLL 216 MHz output
-> +      - description: MPLL 172.8 MHz output
-> +      - description: MPLL 144 MHz output
-> +      - description: MPLL 123.4 MHz output
-> +      - description: MPLL 86.4 MHz output
-> +
-> +  clock-names:
-> +    items:
-> +      - const: xtal
-> +      - const: mpll-432
-> +      - const: mpll-288
-> +      - const: mpll-216
-> +      - const: mpll-172
-> +      - const: mpll-144
-> +      - const: mpll-123
-> +      - const: mpll-86
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - "#clock-cells"
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/mstar-msc313-mpll.h>
-> +
-> +    clock-controller@1f207000 {
-> +        compatible =3D "sstar,ssd20xd-clkgen";
-> +        reg =3D <0x1f207000 0x200>;
-> +        clocks =3D <&xtal_div2>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV2>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV3>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV4>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV5>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV6>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV7>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV10>;
-> +        clock-names =3D "xtal", "mpll-432", "mpll-288", "mpll-216",
-> +                      "mpll-172", "mpll-144", "mpll-123", "mpll-86";
-> +        #clock-cells =3D <1>;
-> +    };
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index bd762641de1df..0ec8c35e772dd 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3346,6 +3346,7 @@ W:	http://linux-chenxing.org/
->  T:	git https://github.com/linux-chenxing/linux.git
->  F:	Documentation/devicetree/bindings/arm/mstar/*
->  F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
-> +F:	Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
->  F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
->  F:	arch/arm/boot/dts/sigmastar/
->  F:	arch/arm/mach-mstar/
-> @@ -3355,6 +3356,7 @@ F:	drivers/gpio/gpio-msc313.c
->  F:	drivers/rtc/rtc-msc313.c
->  F:	drivers/watchdog/msc313e_wdt.c
->  F:	include/dt-bindings/clock/mstar-*
-> +F:	include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
->  F:	include/dt-bindings/gpio/msc313-gpio.h
-> =20
->  ARM/NOMADIK/Ux500 ARCHITECTURES
-> diff --git a/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h b/include/d=
-t-bindings/clock/sstar,ssd20xd-clkgen.h
-> new file mode 100644
-> index 0000000000000..f0a978297cd92
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
-> @@ -0,0 +1,22 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
-> +/*
-> + * Clock IDs of the SigmaStar SSD20xD CLKGEN
-> + *
-> + * Copyright (C) 2026 Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLOCK_SSTAR_SSD20XD_CLKGEN_H
-> +#define _DT_BINDINGS_CLOCK_SSTAR_SSD20XD_CLKGEN_H
-> +
-> +#define SSD20XD_CLK_UART0	0
-> +#define SSD20XD_CLK_UART1	1
-> +#define SSD20XD_CLK_UART2	2
-> +#define SSD20XD_CLK_FUART	3
-> +#define SSD20XD_CLK_MSPI0	4
-> +#define SSD20XD_CLK_MSPI1	5
-> +#define SSD20XD_CLK_MIIC0	6
-> +#define SSD20XD_CLK_MIIC1	7
-> +#define SSD20XD_CLK_EMAC_AHB	8
-> +#define SSD20XD_CLK_SPI		9
-> +
-> +#endif
-> --=20
-> 2.53.0
->=20
->=20
+The plaintext is in user space for a short time in both cases. With your
+proposal, nvme-keysd could load an encrypted blob instead, and only the
+kernel would see the plaintext. That would help for locally stored keys.
+With a KMS, the secret arrives in user space anyway.
 
---p2w5bP4ff3Jt66G6
-Content-Type: application/pgp-signature; name=signature.asc
+I think this can be a follow-up: another way to create a dhchap key,
+while the NVMe code still finds the key by its serial. Hannes, do you
+agree?
 
------BEGIN PGP SIGNATURE-----
+Martin
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLfsgAKCRB4tDGHoIJi
-0iThAP49UsVgD0ePLXV+APOx5YFyjOrXjJ75eFMWKUfjseE9KgEAsHr9bXTap9kU
-Mex8+g53R+pPsAiKNsXYxosvXs398QQ=
-=mPkP
------END PGP SIGNATURE-----
-
---p2w5bP4ff3Jt66G6--
