@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443912;
-	b=RwYFG4IJPzlRVXj1jEysZbAA/wd8FXWFOKdC1PAnGQN9b33akPTGpq7NVIR/zDCiETAD
-	 J8o7eJVt/ZxdO1LtQR+Kfx5GAO7DjJfoO/SdKBR62EUY/XG+0U73uxMVh9kJIzC9oOrOt
-	 DTFcwNj1CZUDQtmO4qaraBrNLsUFblnhgaFEO+oLjztu20asmnJGG0iBFeYEy8e6nH11z
-	 pTZNm3lKDMr4N5V0BVEDiDZs4E4JqoV1tP4yndCZc5Me987T/p54pXw1O6XsvqTzTJWl+
-	 oe14ZGBXLHGTDQ4nJbor3P5crIHHqdBDY29ETfnN3rpeyD3e7kJ4brlN6AxOOOGeWZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443912;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=SxH2X9e6UcwX0HFyeX/ELKifDdEnJIi30h67Pvc5wew=;
-	b=25WJYr0mFeNC/7tCTqsBEN/CeJUEtqL9o5EQyskjviFKKCgk+gzRBFyQcepoxsG5SaXZ
-	 VqjQ+mSDEwvu0OQnipaGeK19yrIalvDfXP+9vD+p2uKGtQxenTqPx0gtY5PQNCXDj5564
-	 RhsW3IFDKZH+j1wjYddoh/z8TFmXThK4gi4S99dXTt7uuD8hyXO0uclRWnS0VjYVRvVGZ
-	 8ICIIdD6f6WHiZdTHrtb5Fa3grla1GoTX0llDjMA2giwOcWZNB7T/BawIKI8PQFsPhtaY
-	 M960Yx0kOVj/zR9uNlHnKGyNLFf7teWxAH0to6QsEz4tIyYjJ+HEYm6FWytNkfmdhxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="G3mQO/yM";
-	arc=none smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797444038;
+	b=IBEmy757JMkP/7L3UfY7dziNZbYS6WD5336/DzLE+Vrw8Laz7BuTIEbcoLujDqXR2WRm
+	 1UepEIpYUTyoByedRV9RzdlEHfjtqCRgW9CVpAiH0ie1z9WmPB5rUtI5b/h+r9ZuHmTI1
+	 IzUPuDoVOL6T9K2kITavYGibkfxw3mRo+UacZ8guasnJSTBJITk/vw/J4sm/J4XPP4Cn3
+	 7H52gV70iKOhXavztRQRkJC73nwRfVa45OUELgdrI563RKbOFPaqRCDe8D5FJ4/Axgg9i
+	 EU0BQ0zsEfcJ+lSOgZ3y/CcAYVJyFCJkpfl7RWdlo21/xt5NEKAQQgFhEHmEtK8KyTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444038;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lbsf0tt6IlLoWbV+hXHVLRYlY0IR2tGzB+YoqIqZd2o=;
+	b=wtcgaL0R1CXqJK0hdLDK9fk0MEpIgS/9wwOREjRrUECyiwjNuVBpNFYtY3dgKI+LZPBP
+	 rcM/xzDjGCKfwGpTZRGX6kzbjQh4fqowq/nxBv08Yn1lE4AWticRDAThDGgsqPWqUoKFv
+	 UoefZppr0w/5m5GnR3yypadq1nFaqwpk+mg/GT4Y7Q4KUO47SsfcaM/nXCCq3LxroY7cB
+	 hsq87APgKGFLU12CKoRK+Wtrf1OAF051hE2pnUxTCUhalikxTLkKtYAYHmqt2TgoBVYTE
+	 LMbW/VZUumdqhJ0Hwdld/uRXkTRFuwXD8YH+twTmQX2piN1scqytkfUr0XeEYB2np3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwsiQfcA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3CEA606A332
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:00:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwsiQfcA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797444038;
+	b=vEwegxXmfA0LAb58sHApbINuw5a04M27xT3hZQ1KuC9hejxBwLutj+idiwcZoIRYTLv+
+	 Ac9IP8JCb1tuEYuCty9mNvlESWW6FyQPo0b08x3jpIWJ2EdaZQ0pyNzvCnJcJv0eYsL6o
+	 Djrr94t84yfx0yOTuFZEZ3p7z30PffCwGml1BJpJZwtUJxZziAD0qSXLXet+3aJ8sRkt7
+	 6efMFDXUPWhks4KpCNtFyNe5S83k6GIRAhRC0Hsdcr4KfKpcVGFrSCsr+khdkuaGxJDRq
+	 uCl2xJHfEHjCoIoFa19mcuKypm3k6muvuEQuQsr3NpOz29Er4gvL86iMguqnmXkUg7A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797444038;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lbsf0tt6IlLoWbV+hXHVLRYlY0IR2tGzB+YoqIqZd2o=;
+	b=otqlU880O9QtRtWGLMNNQ3kxr1hIqu+c4X9GfiZqeCZNlQK9IvfUUhJr0cTm14M2znID
+	 WM7gHXRpmDBJ/Gv6owF97uF+XKMtk3hX9AhnJdTOTnF3utkFgCEkv5SipvwMIhZlcc+cl
+	 uJWT59jEaxDxWowS2aaB1MRWxAcCOPP4JvIJ2j94M+jZZPWfLspXPWh9nuPscyKU2WDMR
+	 v4+SDygJKAO2LFyVt+JgHxaHfdL6BPV+tEOKAa+EyYGAdYclrbCJC3Q1mLZz8632APjCQ
+	 5VLd3AbX4qTlRr42bj4IlrgRf0wiEjCXM/zDdhv9WeHUu5WXWDSe06wR3JLM0d2mptw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88351606A33C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:58:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88351606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=G3mQO/yM
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-49429181ce9so1376343fac.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:58:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797443910; x=1798048710; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SxH2X9e6UcwX0HFyeX/ELKifDdEnJIi30h67Pvc5wew=;
-        b=G3mQO/yMxErR9tvZTEK3mvovK0yjhq5YTYOVFWupvT4AhcH+ZGnM9m9HWSEzfTNSad
-         9HTZzUQmsyR18D+oraply+jRSapStuSEcYyCtIeWgnZgfhbGCZFe/lbrJN0N1N9qmUcG
-         Sl/JKMP9Ph9sByFnUAFLdKOCfg6gitZ7uijphti6u9E0Y4CTcBlbjeNNGoVWJSQkpuuW
-         7XiElOm/aGIqNe+HlvCbmjTPCfW9aJUfS9F2vFTeO39S2vMWRopEhFkxSdv2z5tWXH4H
-         slkOAnFaXhDMoKKidOb3qQU8PiTiKJEY0vg+KM/a3payaSHQ574+tnEKpVLFjfvgqElm
-         prGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797443910; x=1798048710;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SxH2X9e6UcwX0HFyeX/ELKifDdEnJIi30h67Pvc5wew=;
-        b=dtTbpuMFUzIoEhGCt53Rr7B9H+OqEZgvma64CQd9ERbs64/FgX7h/DOhginMs4t8Fj
-         hHoA1o5RomN5MUT5MNE979Rz/FfDgJL9NHpUnUCypLbeE7hDU8M0HPCCyugo2e4IkXHQ
-         tMY4sWW3Ykg6jKESTb1CoNYBpUl9vDK/MmJAjtQ/GpbCsjebt9pqD0xmfdXfZ9d1TMUE
-         7cjX9r/LNDxXpwnJEZtp7IShKAcFup/RWPHmzqJNO7pDYHXIZaRp+b/EL3T2d6hLyPDg
-         2Qaz/5SGFiZm4cntgSF5zKO+zCr3SBgG2+dhXO7zWQJGNhXK0Va7hVPERyPrBCTqGKRc
-         iYXQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6u59bCS4AAy9bn6oF9C8tYie2XxDbPbhCfxQSw5D+b+SVkDWLZzJtdV/SEnetUC1l9v2k45IibLlKaIg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7whf6pUU9L/MDpi7nncjSog3npoQyMZI/OATjZCvvxEWcxsD1
-	qoNsw2RThuhy35CncvopeSNcouPYO18aWvb8kne8Y1Ak1pFhM+2jfMfkSgYt3n7POac=
-X-Gm-Gg: AZFdTZcj4bzx+x3nJAYERWoSK+Tctr6x8zfKoyZ5fZe17Ew+qIg4RsHTU2Psf8WQ3cC
-	g9VYTrWovi6gcD/13W6PEIxNYXlfNKsvFb5XOs2Px1RRw/keBcFHg3A4Fw1LqW7jJlV3oGAi0xq
-	og8iM+A5WXNakr7CDARKIihi+ILkdoxvJeHDnjjKebPHk9t1EJbSTPl3hOktQjCmLaRVnAX4Wgv
-	mNU5qFjp0tHZTp9IBIK9/6kZNovl6SzVR0/zDazssYsedPUA9BclGxuIfvzuotiqqTxOAuaxn2X
-	MfN+UvKo/eNlHzBnxG8Vc4jv9VkRNJNQvbElgSh4e63o0pVugd80uDUN8G5RImFlA7hjafCGePB
-	SS7trrUfBnuFW/xjUU0itVuJ7ccJHhCEny2fDrh4+Q8M14y4dM2PWzy12QwPpEsC1oTFzg0HVxF
-	A6IZTzmRpx0vIZ/KNl7Ob/buw6LCYSV1WQzcs59WHvGHpjilGsIAyNpwopF2AZzWIUdMFxDlNFw
-	0O5fS0Bw7N2BC1xMjpti98tGNoBBPlobBWl4g0V2Qm19zEZ1ELywW6PEssJd0qpdoYsGXaUhsP6
-	g/ixwM32jTU/Yj2kpF3J+F+cuddgUNzjkIMz7/W2sPx2EA6TA3DWOvu7iN9PkibY2wRVagc89gU
-	2nVAIcp7XY3QdL3PscQyi9DHkswz8OlyikGN8QuudMNlR1hbAjFZacGp7KhFLlaatSUn59g==
-X-Received: by 2002:a05:6870:16e7:b0:4ad:2386:45ca with SMTP id 586e51a60fabf-508c4ac91a8mr3518497fac.55.1797443910380;
-        Wed, 16 Dec 2026 09:58:30 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bb318634sm5199685fac.8.2026.12.16.09.58.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:58:29 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: linux-block@vger.kernel.org, shao.mingyin@zte.com.cn
-Cc: bvanassche@acm.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216192459908wGDJ2aNYdERp5r7GmcsGG@zte.com.cn>
-References: <20261216192459908wGDJ2aNYdERp5r7GmcsGG@zte.com.cn>
-Subject: Re: [PATCH v2] block: partitions: avoid overflow in the
- end-of-disk check
-Message-Id: <179744390831.353962.7697704470905719077.b4-ty@b4>
-Date: Wed, 16 Dec 2026 10:58:28 -0700
+	by smtp.kernel.org (Postfix) with ESMTPS id 8E4241F01562;
+	Wed, 16 Dec 2026 18:00:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444038;
+	bh=lbsf0tt6IlLoWbV+hXHVLRYlY0IR2tGzB+YoqIqZd2o=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mwsiQfcAI/snvibpOj7AsL9xqip1X/CJuTSFIpD7BW9l1mBxVxCCXhEPUBtTttWBw
+	 kKw86NwwkUz6GieY3JCSU0QjcKu4OuDiUzVAjzUj2vnvwf6rTtm9yph49ZO+gULz3C
+	 ft3x2okSCNp8WJHMhxFavmzD+B2GeC9BQ08HCTIqJeoQ5ACrMCQ1Odj6rebZ4uISdq
+	 x1GClc+vsoi+DarukWf1vnoVbwoU3m2Zs1b74VB4BAzlpPdZBp3np2c4LpDqVuyFvj
+	 668ggRxVTRSHbOpsYPu/8zzPDQALCqG/mddfN6KXJvBFl1MPi7R5Fq7lV9zWzFCOIY
+	 pWkeR+/mVhtlg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E755454852;
+	Wed, 16 Dec 2026 18:00:36 +0000 (UTC)
+From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 11:00:33 -0700
+Subject: [PATCH v3] include/drm/drm_print.h: Consolidate printk prefixes at
+ runtime to save rodata
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,32 +84,359 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-drm-err-shrink-v3-1-37a6c325f498@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XMsQ6CMBAA0F9pbuYMba1AJ//DMDTlgIu2mKshG
+ sK/G9ld3/A2KCRMBbzaQGjlwksGr2ylIM4hT4Q8gFdganPRRjscJCGJYJmF8x1jrNuhceFsbYR
+ KwVNo5PcR3vpKwczltcjn+Ff907/VqlGjC13raNTWNt11SoEfp7gk6Pd9/wJIV2nBrAAAAA==
+X-Change-ID: 20261215-drm-err-shrink-cc08d75a433c
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Jim Cromie <jim.cromie@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797444036; l=13191;
+ i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
+ bh=7xnpzIoBYUtiBXRu0Mg452dI6OtM2p00YBIecyhVkyQ=;
+ b=AaiIuVFyMO+iJNQknqRQXzIGgwe/CGitnDPWvgjVP/RxrZtxGg/QsX9uvWpRpt9Wxt8e5G8Po
+ T0/gmsf+/niD5raEfcY0Q7EWqFI/RLgrtR/xonFpB9Gywo5fZ9fyrxk
+X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
+ pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
+X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
+ auth_id=958
+X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+Reply-To: jim.cromie@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-On Wed, 16 Dec 2026 19:24:59 +0800, shao.mingyin@zte.com.cn wrote:
-> blk_add_partition() limits a partition to the end of the disk, but the
-> check computes the sum of the partition start and size in sector_t. A
-> parser that reports a sector count close to the end of the address
-> space can make that sum wrap, which skips the limit.
-> 
-> For example, the EESOX parser derives each partition size from the
-> difference to the next table entry, so descending starts underflow to a
-> huge count. The partition is then created with that count, and
-> bdev_set_nr_sectors() stores the shifted value in a signed i_size that
-> turns negative. Reads on the partition return EOF, writes fail with
-> -ENOSPC and lseek fails with -EINVAL.
-> 
-> [...]
+From: Jim Cromie <jim.cromie@gmail.com>
 
-Applied to for-7.5/block, thanks!
+Measured before/after on x86_64 (drm-misc-next a7adef83e9f8,
+CONFIG_DRM=y, CONFIG_DRM_AMDGPU=m, CONFIG_DRM_I915=m, CONFIG_DRM_XE=m,
+CONFIG_DRM_NOUVEAU=m, CONFIG_DRM_RADEON=m, CONFIG_DRM_ACCEL=y):
 
-[1/1] block: partitions: avoid overflow in the end-of-disk check
-      commit: a42e181ed4409aef0b6d237b733ad2c1d31dc73d
+  drivers/gpu/drm + drivers/accel (2,804 leaf objs):
+    .rodata: 4898191 -> 4859958 (-38233, -37.3 KB)
+    .text:  16762813 -> 16763645 (+832, all in drm_print.o .text.unlikely)
+    net (.text + .rodata): -37401 (-36.5 KB)
+  key modules (.rodata / .text / net):
+    i915.o:      -11149 /   +0 / -11149
+    xe.o:        -10976 /   +0 / -10976
+    amdgpu.o:     -6495 /   +0 /  -6495
+    intel_vpu.o:  -2752 /   +0 /  -2752
+    radeon.o:      -642 /   +0 /   -642
+    drm.o:         -477 / +832 /   +355
+
+And for vmlinux (CONFIG_DRM=y, CONFIG_DRM_I915=y, CONFIG_DRM_BOCHS=y,
+CONFIG_DRM_VIRTIO_GPU=y, CONFIG_DYNAMIC_DEBUG=y,
+CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y):
+
+  vmlinux `size`:
+    text: 28437750 -> 28438172 (+422)
+    data:  8677454 ->  8665198 (-12256)
+    bss:   1221800 ->  1221800 (+0)
+    dec:  38337004 -> 38325170 (-11834, -11.6 KB)
+  vmlinux ELF .rodata: 7133166 -> 7120878 (-12288, -12.0 KB)
+
+In non-debug DRM logging (drm_info, drm_notice, drm_warn, drm_err,
+their _once and _ratelimited variants, and DRM_DEV_ERROR), the
+preprocessor prepends "[drm] " and "*ERROR* " to the format string at
+every callsite. Because concatenation happens at compile time, those
+prefix strings are replicated across object files. Across
+drivers/gpu/drm/, there are 2,432 non-debug callsites, with 656 (27.0%)
+in drivers/gpu/drm/i915/.
+
+Eliminate compile-time prefix concatenation by passing raw format
+strings to four new __cold 2-argument helpers (__drm_dev_info,
+__drm_dev_notice, __drm_dev_warn, __drm_dev_err) that omit the caller
+origin and call __drm_dev_vprintk(), keeping the 2-argument callsite ABI
+with zero per-callsite .text growth. Preserve CONFIG_PRINTK_INDEX
+registration via printk_index_subsys_emit() (including "*ERROR* " for
+drm_err*) and provide !CONFIG_PRINTK if (0) stubs so disabled printk
+builds drop format strings, argument evaluation, and static state.
+Prepend "*ERROR* " once at runtime inside __drm_dev_vprintk() when the
+level parameter is KERN_ERR. Add __drm_printk_once() and
+__drm_printk_ratelimited() wrappers, update drm_warn_ratelimited() to use
+the ratelimited wrapper, and drop the now-redundant error prefix from
+DRM_DEV_ERROR() and __drm_err() to avoid duplicate prefixes while
+keeping DRM_DEV_ERROR() and DRM_DEV_INFO() on drm_dev_printk().
+
+This preserves existing "[drm] " and "[drm] *ERROR* " dmesg formatting
+without adding caller symbol suffixes.
+
+Acked-by: Thomas Zimmermann <tzimmermann@suse.de>
+Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+---
+Build-tested on x86_64 (vmlinux with CONFIG_DRM=y and CONFIG_DRM_I915=y,
+and DRM/accel modules including amdgpu, i915, xe, nouveau, radeon, and
+ivpu).
+---
+Changes in v3:
+- Replace 3-arg __drm_dev_printk(dev, level, fmt, ...) with per-level
+  __cold 2-arg helpers (__drm_dev_{info,notice,warn,err}) via
+  define_drm_dev_printk_level() in drm_print.c, eliminating the +24.6 KB
+  module .text (+9.9 KB vmlinux) callsite register-shift overhead.
+- Emit "*ERROR* " in printk_index_subsys_emit() for drm_err*() so
+  CONFIG_PRINTK_INDEX entries match dmesg output.
+- Wrap !CONFIG_PRINTK __drm_printk() in do { if (0) ...; } while (0) so
+  non-pure arguments are not evaluated when printk is disabled.
+- Update size measurements for v3.
+- Link to v2: https://lore.kernel.org/r/20261216-drm-err-shrink-v2-1-64fc9aba139b@gmail.com
+- sashiko v2: https://sashiko.dev/#/patchset/20261216-drm-err-shrink-v2-1-64fc9aba139b%40gmail.com
+
+Changes in v2:
+- Annotate __drm_dev_printk() with __cold.
+- Keep DRM_DEV_ERROR() and DRM_DEV_INFO() on drm_dev_printk() so they
+  retain their [drm:<func>] caller origin.
+- Emit CONFIG_PRINTK_INDEX entries in __drm_printk() via
+  printk_index_subsys_emit().
+- Add !CONFIG_PRINTK inline stub for __drm_dev_printk() and guard
+  __drm_printk_once() / __drm_printk_ratelimited() so !CONFIG_PRINTK
+  builds drop format strings and static state.
+- Fix tab/whitespace formatting in include/drm/drm_print.h.
+- Re-measure size impact on drm-misc-next (a7adef83e9f8).
+- Link to v1: https://lore.kernel.org/r/20261215-drm-err-shrink-v1-1-5a985ef13379@gmail.com
+- sashiko v1: https://sashiko.dev/#/patchset/20261215-drm-err-shrink-v1-1-5a985ef13379%40gmail.com
+---
+ drivers/gpu/drm/drm_print.c |  43 +++++++++++++----
+ include/drm/drm_print.h     | 111 +++++++++++++++++++++++++++++++++++---------
+ 2 files changed, 124 insertions(+), 30 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_print.c b/drivers/gpu/drm/drm_print.c
+index 86cef1a37678..2c0a9d038baf 100644
+--- a/drivers/gpu/drm/drm_print.c
++++ b/drivers/gpu/drm/drm_print.c
+@@ -187,24 +187,26 @@ static void __drm_dev_vprintk(const struct device *dev, const char *level,
+ 			      struct va_format *vaf)
+ {
+ 	const char *prefix_pad = prefix ? " " : "";
++	const char *err_prefix = (level && level[0] == KERN_SOH_ASCII &&
++				  level[1] == '3') ? "*ERROR* " : "";
+ 
+ 	if (!prefix)
+ 		prefix = "";
+ 
+ 	if (dev) {
+ 		if (origin)
+-			dev_printk(level, dev, "[" DRM_NAME ":%ps]%s%s %pV",
+-				   origin, prefix_pad, prefix, vaf);
++			dev_printk(level, dev, "[" DRM_NAME ":%ps]%s%s %s%pV",
++				   origin, prefix_pad, prefix, err_prefix, vaf);
+ 		else
+-			dev_printk(level, dev, "[" DRM_NAME "]%s%s %pV",
+-				   prefix_pad, prefix, vaf);
++			dev_printk(level, dev, "[" DRM_NAME "]%s%s %s%pV",
++				   prefix_pad, prefix, err_prefix, vaf);
+ 	} else {
+ 		if (origin)
+-			printk("%s" "[" DRM_NAME ":%ps]%s%s %pV",
+-			       level, origin, prefix_pad, prefix, vaf);
++			printk("%s" "[" DRM_NAME ":%ps]%s%s %s%pV",
++			       level, origin, prefix_pad, prefix, err_prefix, vaf);
+ 		else
+-			printk("%s" "[" DRM_NAME "]%s%s %pV",
+-			       level, prefix_pad, prefix, vaf);
++			printk("%s" "[" DRM_NAME "]%s%s %s%pV",
++			       level, prefix_pad, prefix, err_prefix, vaf);
+ 	}
+ }
+ 
+@@ -331,6 +333,29 @@ void drm_dev_printk(const struct device *dev, const char *level,
+ }
+ EXPORT_SYMBOL(drm_dev_printk);
+ 
++#ifdef CONFIG_PRINTK
++#define define_drm_dev_printk_level(func, kern_level)			\
++void __cold func(const struct device *dev, const char *format, ...)	\
++{									\
++	struct va_format vaf;						\
++	va_list args;							\
++									\
++	va_start(args, format);						\
++	vaf.fmt = format;						\
++	vaf.va = &args;							\
++									\
++	__drm_dev_vprintk(dev, kern_level, NULL, NULL, &vaf);		\
++									\
++	va_end(args);							\
++}									\
++EXPORT_SYMBOL(func)
++
++define_drm_dev_printk_level(__drm_dev_info, KERN_INFO);
++define_drm_dev_printk_level(__drm_dev_notice, KERN_NOTICE);
++define_drm_dev_printk_level(__drm_dev_warn, KERN_WARNING);
++define_drm_dev_printk_level(__drm_dev_err, KERN_ERR);
++#endif
++
+ void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
+ 		   enum drm_debug_category category, const char *format, ...)
+ {
+@@ -360,7 +385,7 @@ void __drm_err(const char *format, ...)
+ 	vaf.fmt = format;
+ 	vaf.va = &args;
+ 
+-	__drm_dev_vprintk(NULL, KERN_ERR, __builtin_return_address(0), "*ERROR*", &vaf);
++	__drm_dev_vprintk(NULL, KERN_ERR, __builtin_return_address(0), NULL, &vaf);
+ 
+ 	va_end(args);
+ }
+diff --git a/include/drm/drm_print.h b/include/drm/drm_print.h
+index 0805903c093b..fa5482fa8038 100644
+--- a/include/drm/drm_print.h
++++ b/include/drm/drm_print.h
+@@ -507,6 +507,25 @@ static inline struct drm_printer drm_line_printer(struct drm_printer *p,
+ __printf(3, 4)
+ void drm_dev_printk(const struct device *dev, const char *level,
+ 		    const char *format, ...);
++#ifdef CONFIG_PRINTK
++__printf(2, 3) __cold
++void __drm_dev_info(const struct device *dev, const char *format, ...);
++__printf(2, 3) __cold
++void __drm_dev_notice(const struct device *dev, const char *format, ...);
++__printf(2, 3) __cold
++void __drm_dev_warn(const struct device *dev, const char *format, ...);
++__printf(2, 3) __cold
++void __drm_dev_err(const struct device *dev, const char *format, ...);
++#else
++static inline __printf(2, 3)
++void __drm_dev_info(const struct device *dev, const char *format, ...) {}
++static inline __printf(2, 3)
++void __drm_dev_notice(const struct device *dev, const char *format, ...) {}
++static inline __printf(2, 3)
++void __drm_dev_warn(const struct device *dev, const char *format, ...) {}
++static inline __printf(2, 3)
++void __drm_dev_err(const struct device *dev, const char *format, ...) {}
++#endif
+ struct _ddebug;
+ __printf(4, 5)
+ void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
+@@ -521,7 +540,7 @@ void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
+  * @fmt: printf() like format string.
+  */
+ #define DRM_DEV_ERROR(dev, fmt, ...)					\
+-	drm_dev_printk(dev, KERN_ERR, "*ERROR* " fmt, ##__VA_ARGS__)
++	drm_dev_printk(dev, KERN_ERR, fmt, ##__VA_ARGS__)
+ 
+ /**
+  * DRM_DEV_ERROR_RATELIMITED() - Rate limited error output.
+@@ -611,41 +630,91 @@ static inline struct device *__drm_to_dev(const struct drm_device *drm)
+ }
+ 
+ /* Helper for struct drm_device based logging. */
+-#define __drm_printk(drm, level, type, fmt, ...)			\
+-	dev_##level##type(__drm_to_dev(drm), "[drm] " fmt, ##__VA_ARGS__)
++#define __drm_printk_pfx_info		"[" DRM_NAME "] "
++#define __drm_printk_pfx_notice		"[" DRM_NAME "] "
++#define __drm_printk_pfx_warn		"[" DRM_NAME "] "
++#define __drm_printk_pfx_err		"[" DRM_NAME "] *ERROR* "
++
++#define __drm_printk_kern_info		KERN_INFO
++#define __drm_printk_kern_notice	KERN_NOTICE
++#define __drm_printk_kern_warn		KERN_WARNING
++#define __drm_printk_kern_err		KERN_ERR
++
++#ifdef CONFIG_PRINTK
++#define __drm_printk(drm, level, fmt, ...)				\
++({									\
++	printk_index_subsys_emit("%s %s: " __drm_printk_pfx_##level,	\
++				 __drm_printk_kern_##level, fmt);	\
++	__drm_dev_##level(__drm_to_dev(drm), fmt, ##__VA_ARGS__);	\
++})
++#else
++#define __drm_printk(drm, level, fmt, ...)				\
++do {									\
++	if (0)								\
++		__drm_dev_##level(__drm_to_dev(drm), fmt, ##__VA_ARGS__); \
++} while (0)
++#endif
+ 
++#define drm_info(drm, fmt, ...)						\
++	__drm_printk((drm), info, fmt, ##__VA_ARGS__)
+ 
+-#define drm_info(drm, fmt, ...)					\
+-	__drm_printk((drm), info,, fmt, ##__VA_ARGS__)
++#define drm_notice(drm, fmt, ...)					\
++	__drm_printk((drm), notice, fmt, ##__VA_ARGS__)
+ 
+-#define drm_notice(drm, fmt, ...)				\
+-	__drm_printk((drm), notice,, fmt, ##__VA_ARGS__)
++#define drm_warn(drm, fmt, ...)						\
++	__drm_printk((drm), warn, fmt, ##__VA_ARGS__)
+ 
+-#define drm_warn(drm, fmt, ...)					\
+-	__drm_printk((drm), warn,, fmt, ##__VA_ARGS__)
++#define drm_err(drm, fmt, ...)						\
++	__drm_printk((drm), err, fmt, ##__VA_ARGS__)
+ 
+-#define drm_err(drm, fmt, ...)					\
+-	__drm_printk((drm), err,, "*ERROR* " fmt, ##__VA_ARGS__)
+ 
++#ifdef CONFIG_PRINTK
++#define __drm_printk_once(drm, level, fmt, ...)				\
++({									\
++	static bool __print_once __read_mostly;				\
++	if (!__print_once) {						\
++		__print_once = true;					\
++		__drm_printk(drm, level, fmt, ##__VA_ARGS__);		\
++	}								\
++})
++#else
++#define __drm_printk_once(drm, level, fmt, ...)				\
++	__drm_printk(drm, level, fmt, ##__VA_ARGS__)
++#endif
++
++#define drm_info_once(drm, fmt, ...)					\
++	__drm_printk_once((drm), info, fmt, ##__VA_ARGS__)
+ 
+-#define drm_info_once(drm, fmt, ...)				\
+-	__drm_printk((drm), info, _once, fmt, ##__VA_ARGS__)
++#define drm_notice_once(drm, fmt, ...)					\
++	__drm_printk_once((drm), notice, fmt, ##__VA_ARGS__)
+ 
+-#define drm_notice_once(drm, fmt, ...)				\
+-	__drm_printk((drm), notice, _once, fmt, ##__VA_ARGS__)
++#define drm_warn_once(drm, fmt, ...)					\
++	__drm_printk_once((drm), warn, fmt, ##__VA_ARGS__)
+ 
+-#define drm_warn_once(drm, fmt, ...)				\
+-	__drm_printk((drm), warn, _once, fmt, ##__VA_ARGS__)
++#define drm_err_once(drm, fmt, ...)					\
++	__drm_printk_once((drm), err, fmt, ##__VA_ARGS__)
+ 
+-#define drm_err_once(drm, fmt, ...)				\
+-	__drm_printk((drm), err, _once, "*ERROR* " fmt, ##__VA_ARGS__)
+ 
++#ifdef CONFIG_PRINTK
++#define __drm_printk_ratelimited(drm, level, fmt, ...)			\
++({									\
++	static DEFINE_RATELIMIT_STATE(_rs,				\
++				      DEFAULT_RATELIMIT_INTERVAL,	\
++				      DEFAULT_RATELIMIT_BURST);		\
++									\
++	if (__ratelimit(&_rs))						\
++		__drm_printk(drm, level, fmt, ##__VA_ARGS__);		\
++})
++#else
++#define __drm_printk_ratelimited(drm, level, fmt, ...)			\
++	__drm_printk(drm, level, fmt, ##__VA_ARGS__)
++#endif
+ 
+ #define drm_err_ratelimited(drm, fmt, ...)				\
+-	__drm_printk((drm), err, _ratelimited, "*ERROR* " fmt, ##__VA_ARGS__)
++	__drm_printk_ratelimited((drm), err, fmt, ##__VA_ARGS__)
+ 
+ #define drm_warn_ratelimited(drm, fmt, ...)				\
+-	__drm_printk((drm), warn, _ratelimited, fmt, ##__VA_ARGS__)
++	__drm_printk_ratelimited((drm), warn, fmt, ##__VA_ARGS__)
+ 
+ 
+ #define drm_dbg_core(drm, fmt, ...)					\
+
+---
+base-commit: a7adef83e9f82291b13f1fa9b6effbb06c2d925d
+change-id: 20261215-drm-err-shrink-cc08d75a433c
 
 Best regards,
 -- 
-Jens Axboe
-
+Jim Cromie <jim.cromie@gmail.com>
 
 
