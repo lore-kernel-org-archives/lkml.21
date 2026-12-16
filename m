@@ -1,97 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797402332;
-	b=UGxfdgtyHFCQkcKLYVgdSjd9G7bxTTqNR0HgGdYrOms6FgJq0ODLqOhaputa2inrZnTQ
-	 ySPBJ8oG/VUw6qgjKCMi1vs53xnuAPifcEdtGMRvu9Wf/5qN7EZ8J0uBVmyXBX8LB4qQ/
-	 v9gg2ILOwLRmzAJDZMkrqwJJTCLVOU/35LGx52dXmVAvecIlbZU4WZUeqIAGUqAYXlfS5
-	 wHpzmkVfOebafaHLwriXWiVx4LygXVI6oagRh/mGDiA3X3Q6EalXWE8V1OXIdTJ5jNlvl
-	 h+w8tnejgtQ70YZWvSw0PtLlreqOO6lqA+psQGdITRbzlhLixOMumTIWh/nakg0NOrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402332;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eygMBzOd4xJnq9Jlz0lJa71ZRJYaAm4OvcQ59rrH5q4=;
-	b=ogXsSYcga19UDi5lLTHpvgpQcfppzPoNdarmPUipAcbDyS6xTB+peHd9kQ+Wuztg93DU
-	 xMdBdvG08pMv8uM2sV3aKDlGV46QUFORteiuzq5T4n7SKTTEeoKsAhmJcwQOq5HGR9Sy4
-	 DVmMe6RnMIO3NukIh2NQirRxMRg5Ig91KriNI/4kGqACNR+mAdDimJY6BqS/gliyMjkcY
-	 DvwF5rNzcf6m2qAaoTCMSPMt16caHtaLVvd9pye2xDknTXyMGXgT2KeKAdqE4JJ/oln/N
-	 CUJPA89XDQHeWu67S2h9rdW37BzAx5owqloZaOFraPl5Fq2cDvpi8vm57uZ4eQnawjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=j+ZXbSDf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.32
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012032.outbound.protection.outlook.com [40.107.209.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797402338;
+	b=EbM2629pT1rX4Ruzq0naclThbs9s47y8hmew3b7qrarElnZ0HWSHg7J9SFJMw6M0OSvW
+	 s0svP0GrmJ1BwzqqV0i1/fGdhgfJ5lUSpY8jHaEflo6Mqv9xd126e9SBtLgmMb8J5lhfz
+	 g3DVqSrrAU2QDaGGBt3f5yXrCBL5FYaCLcPIIvVAkHrSlFBw8m7R27k+u42da7tpziyWY
+	 ZWoPwxXBZib7sc/5lbYzBx8FOautRxeklMqe3dI6htpT2umFP0hqXP8bRnAtzl7oSL6bS
+	 h761QOzn4ZCCTRkVk9xmk0t7tkhNfv2K/x2CfkeOe5tioDZInIuwxlxDnIdDRvuiR9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402338;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=3wR0/oLt3GEaD3dqWebldovV8XEpw76KtaHYjTYOiZk=;
+	b=Z+meER9WDwcgPAWofjHvsjOCvbgi74qk3o9haExYFEAEvSrkfLbqBpbLApXFd8rAqMPA
+	 zh//yY0iTOIT9iuERHuLAY3qYRbEQesaSUeIBtVaa/UjH2ENyz0+0aM2SSkagzCHotfm8
+	 y8KlqNY9vnsflcZV3BCaMZE/GkgS6yfpzCBu6rAmO4ElsfuLYd3+T2lnixEzK77v09iGa
+	 to35IhBwB3DgmpgNutmTkeNkwKsRbSmCCOHpsNgEy0YX4AT7nDvOGISIpjyeuo3E9She8
+	 m4UMFw6X8jVKRQJ8xvwv4cxSfqoDqxSxRI0UVPMYYfqlsCfoLmLwXNXOiVyNy7Zwkmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pYyemb4O;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571E8606A31D;
-	Wed, 16 Dec 2026 06:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F60606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F60606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=j+ZXbSDf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=q+Nmv0rdGIvWs6wioJHJmTysTmZhrkKtWvcmtQ/O/Vs5r3xcQREhM7hYUG0VPQqX1YWBlcR8qZx1p0dPhw87xssC4cseuzxoIkeriNIwHCzLFCAHwo0P6FPkkMBm5XXiatdKujmDaKYney9uZsiRS8Oj9B+GFDyw9L5iQVDY5LYNxXhDjXaIqPsAKgYpDJjVeGithHVjTBVgYwnVUe0kBvhPE61ZzJjpbGfCOPJRrSFnLkceC5KZNixtqlOpsLO2A6JJ8DCJiVESCFoYmaCRIpCqj+DyySOWQfb7TnEpB5oTHH4UcYW5H4GHwQ8rqEKkENcWVqOa3NhAP7fNWHn7jA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eygMBzOd4xJnq9Jlz0lJa71ZRJYaAm4OvcQ59rrH5q4=;
- b=FtiY0fxNZCeji673YXQDaM2lQB46ZDEvSWkDNc4V5cJCYZNdmHsJbstnNTz3QW/hgYQeA+BtjVMvmOpZqTTgz3oziz/ZzYzQfX0swgJrtVqhUf/FUoqfJmqrDVmMlT2V9ktOhArFJt50uFfrq3zO44oAiHy2W/0AP8L0IGAX8jLRVbkjzWfd3KuCEvw6ZjnI9oA6lLGfJAVZXAJkdyFo9OHfr0G+v6IQu5UwuIscnUaWOjGroUp63JpfT0SPqjYNX9X2LlE9KB05shfmT2ls4ytqQI1xKBCFrzRVQaEbZ7wUuUHHGUvWsNP4eYYOKXBjG0wRllX/wQWwSWHKSHc1KQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eygMBzOd4xJnq9Jlz0lJa71ZRJYaAm4OvcQ59rrH5q4=;
- b=j+ZXbSDfgd1Tqr6DFRr6u13wwrbj4XZrWtrg5DzSJAs1uOv9U/bI9PkKvaCgl7Z2q6F67lDBjAVOu7uCOHkaB0KJD3SDWxhzY4OLeOBJ9i4m3W4jq5Xu7x1lo6DWXE/KoE64/W3L1gn7JPKwK4fjNAyp4uqt74eAP6uCUlQifWM=
-Received: from CY5PR20CA0004.namprd20.prod.outlook.com (2603:10b6:930:3::17)
- by PH8PR12MB7351.namprd12.prod.outlook.com (2603:10b6:510:215::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 06:25:26 +0000
-Received: from MWH0EPF000D894E.namprd05.prod.outlook.com
- (2603:10b6:930:3:cafe::7c) by CY5PR20CA0004.outlook.office365.com
- (2603:10b6:930:3::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 06:25:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- MWH0EPF000D894E.mail.protection.outlook.com (10.167.249.214) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 06:25:26 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 00:25:11 -0600
-Received: from [10.85.42.255] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 00:25:03 -0600
-Message-ID: <ab3812be-91f4-4ae1-8087-fe199630d829@amd.com>
-Date: Wed, 16 Dec 2026 11:55:02 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pYyemb4O
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f81059so1439941c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:25:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797402337; x=1798007137; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3wR0/oLt3GEaD3dqWebldovV8XEpw76KtaHYjTYOiZk=;
+        b=pYyemb4OeOD/u3cVrVnUTORGYBkJotNueXCYa3pD+0vs4iSFWUeua9iTZYKSoxUZbk
+         P8FDRH4dYcNWRmVceoaCKdzf34d48Nia7pGmrSKMUeeaMJZ5msUPwBT0ybXN4vOn6yht
+         9/nkpj0PiYi35k0mrSUrZOt00osqiazS5RXJY+E9/MbrXrOU5CeKg1YJjbk8NzgZF+vD
+         Q0fkjkz5e4SGb1yXNoNjyG/2UjlnQlvphIc4i5LzWqnP6QvEGGNd4enGYpjIOr+00Q9B
+         mT4Yz/rR1tO+oAivGiH3LE/6ObwD8P5CQxkxctmpPqeePrac3Awc9c9a/rwnDZ+feMQZ
+         qibQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797402337; x=1798007137;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3wR0/oLt3GEaD3dqWebldovV8XEpw76KtaHYjTYOiZk=;
+        b=mT62OZkmh4KDLp6AWVQ5wUpACA/D0/MELFMAVGpommRdUCckt/9q2gGrhM5AnSBJg3
+         uAamufxKiJD7bXA7AcfmxRHm4yNwKbfDRFxBbgmv5bpnjLXQMRe9ABtkWcK45d69tfKu
+         X3tqqIhRrm0RJ1RZUu04ZRiO9ZQdxguO0pF8n1jIbrvh29kBc6QRibkpP5FRxt84tMMt
+         yrMSeB+7eL358dakjITSm6NpNw+4V7Uel6bGOUXS3vNjcpKfa3z2Z83jb9/2Sv70x6SY
+         QZyCTtWOE2AgS2NkCGg9RcHOmAQry6toAbhw5skq8a0inafMau/lcGjgtEUiUf2wx93+
+         SCaw==
+X-Forwarded-Encrypted: i=1; AL+hErE+6dUpACQtC5RgLgEL3B/Wiyn2bScZ1VUhPT/yB1szFQe8gZWZ4e+icQESDavGa/TsXFg9hwkJWCQoIh0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfALtlZBt1Hh38ScJ5wc1gxZxxZujXCIU+zXUEm3XA43gb032I
+	YxgOqGqUC9DFuyLYICwMSZ6x0WNQdgw3YwzFvAo1AHJYnzxH7E3UhnvWrHRKzvupsvdyy6Sv5Db
+	u+/Yndz4b2Q==
+X-Received: from dlbqd24.prod.google.com ([2002:a05:7023:b18:b0:1b6:1a01:22a6])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:221b:b0:1b5:43d8:b82a
+ with SMTP id a92af1059eb24-1b85744d247mr1744687c88.9.1797402336927; Tue, 15
+ Dec 2026 22:25:36 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:25:29 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,163 +75,110 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] x86/sev: Add per-node RMPOPT windows for >2TB
- systems
-To: Ashish Kalra <Ashish.Kalra@amd.com>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <seanjc@google.com>,
-	<peterz@infradead.org>, <thomas.lendacky@amd.com>,
-	<herbert@gondor.apana.org.au>, <davem@davemloft.net>, <ardb@kernel.org>
-CC: <pbonzini@redhat.com>, <aik@amd.com>, <Michael.Roth@amd.com>,
-	<Tycho.Andersen@amd.com>, <Nathan.Fontenot@amd.com>,
-	<ackerleytng@google.com>, <jackyli@google.com>, <pgonda@google.com>,
-	<rientjes@google.com>, <jacobhxu@google.com>, <nikunj@amd.com>,
-	<linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
-	<linux-coco@lists.linux.dev>
-References: <cover.1796076281.git.ashish.kalra@amd.com>
- <f519de76c09b2ebcb8dbe8ec584abc5b07571431.1796076281.git.ashish.kalra@amd.com>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <f519de76c09b2ebcb8dbe8ec584abc5b07571431.1796076281.git.ashish.kalra@amd.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216062531.488569-1-irogers@google.com>
+Subject: [PATCH v2 0/2] perf/bpf: Fix BPF program inheritance and overflow races
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, linux-perf-users@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000D894E:EE_|PH8PR12MB7351:EE_
-X-MS-Office365-Filtering-Correlation-Id: 36970b3f-e2e5-4b22-ea34-08df5b3d5f63
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|7416014|1800799024|4143699003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|11063799006|921020|22082099003|18002099003|56012099006|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	bkNstWTgWmBBFO4LDJRhDV4sfVLPwatdIhRcIPyayn8wMgUZnZ7Yshx2mlh2+yhdqFGHL1eys2fuWfEqr1RuSOhLuUxl/WeKjm40H4i/CdqHwYfu+AEVgibtszuoT5y7wA+gBynbqe3eAQ4OLO/njKakc06VxL1S9vZKARjAunCSHPNSy93zNFN3ZzPBH+TkScSzXcQ4ep4CnTiqpLHBnKrxzcXZO1PYmfMfCcniObu4Jd1IIqbzzDaMcoUO0EwJn9eIuqhdo9JsxKJwoPruO9KfO/r0u2oHNcGxIOvAqWU+lJ5GCO4j0cviyhPtN6abH7lXfYhXmKBLzUFsosOvKgIfBXpVMfYkPxJ0k/MuTWnMbEIRQ6n8UMvoMDes6u1v4ZGG8zEuMp5L1+/B2eZG81Yh6AaXaLtiKJAdf0yDjDFJg+l0BjvSOysDlrLRcIVx+XJATwIlg/weNXe54Czt9F4x7dwDyXbrd/WR4BS3+WomCnku9xTuLsr8cmrnFb5NVrGDqQ5r/bUNF/peK0/rMeOfWPOXrjvTh3iR1hUANBRCB5T6nuY3SDs7X1dPaOhcWQxzux3SsZUYbywm9IGl8Dn1dTVjgtWEeJSJcFsXJIwgN8Ida3D5p/vyvcR2tACmC2AyJWiBIaFrfeIcBwy08Se69/1janYS1eYzb3NrE5NUns6xi1EN/TN90MvqcazlVN6DrMtYkymBpNFcAZEFifm8yzpk1QT4Eu2nvg6fRsA=
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(7416014)(1800799024)(4143699003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(11063799006)(921020)(22082099003)(18002099003)(56012099006)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	LucfCB+yL+etEgGaLKUZYU39CNnXxENguF33FKvtFrTbbk5pGcc1O/1LM2NSAKsyJLrL1cqIhnxk8Rh5KmMIqUE8CK+oOPXTLwEg6OuSkYOSLRuHT25pB4u3xY9f4hvf5/P8v/U6OZoU516vUipKNmxeZ8oL2KQ5ImljzfRY7w9eVbv9cNEDxVOMq9fBQxI9F+z51i/KxkEm4iQsp4gFnlEcmrACCcNhiO8enzZLZ0kfarXbv0kKftO90Sygb+yMTej+C5Fpu/2BdhI1CorZNm0BWHaFoiPSWmxcZbtJvvuv36vIiwel5xgQWNAqf2zJgzB5zLgzX/rqc/kCcxmwNnzF3N7ik9r6Bxa3vbUwisRoaDSSVT6xmA2PGr1nyGlK8xSSuiciJv9WhKHsVBr8UeUCvTXEE6b6W4ednDk4A+55wLEQqnNAugFvyrIvwIDV
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:25:26.0355
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 36970b3f-e2e5-4b22-ea34-08df5b3d5f63
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MWH0EPF000D894E.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7351
 
-Hello Ashish,
+This two-patch series fixes pre-existing races, cookie handling, and a
+reference leak in how perf_event handles BPF programs attached to
+non-tracing and tracing events:
 
-On 12/1/2026 4:21 AM, Ashish Kalra wrote:
-> +/*
-> + * Return the 1 GB-aligned RMPOPT_BASE for @node: slide a window across physical
-> + * memory and keep the base whose window covers the most of @node's own memory.
-> + * When all of RAM fits in one window, use the start of RAM.
-> + */
-> +static u64 rmpopt_find_best_window(int node)
-> +{
-> +	u64 first_gb = ALIGN_DOWN(PFN_PHYS(min_low_pfn), SZ_1G) / SZ_1G;
-> +	unsigned long own = 0, dist = 0, best_own, best_dist;
-> +	u64 base_gb, best_base_gb, gb, last_gb;
-> +
-> +	if (rmpopt_single_window())
-> +		return first_gb * SZ_1G;
-> +
-> +	last_gb = ALIGN(PFN_PHYS(max_pfn), SZ_1G) / SZ_1G;
-> +
-> +	/* Prime the first window. */
-> +	for (gb = first_gb; gb < first_gb + RMPOPT_GB_WINDOW_SIZE; gb++) {
-> +		if (rmpopt_gb_to_node(gb) == node)
-> +			own++;
-> +		dist += rmpopt_gb_distance(node, gb);
-> +	}
-> +	best_own = own;
-> +	best_dist = dist;
-> +	best_base_gb = first_gb;
-> +
-> +	for (base_gb = first_gb + 1; base_gb < last_gb; base_gb++) {
-> +		/*
-> +		 * Sliding-window optimization: the window advanced by 1 GB, so
-> +		 * rather than rescan it, drop the region at @leave that fell off
-> +		 * the bottom and add the region at @enter that came in at the top.
-> +		 */
-> +		u64 leave = base_gb - 1;
-> +		u64 enter = base_gb + RMPOPT_GB_WINDOW_SIZE - 1;
-> +
-> +		if (rmpopt_gb_to_node(leave) == node)
-> +			own--;
-> +		if (rmpopt_gb_to_node(enter) == node)
-> +			own++;
-> +		dist -= rmpopt_gb_distance(node, leave);
-> +		dist += rmpopt_gb_distance(node, enter);
-> +
-> +		if (own > best_own || (own == best_own && dist < best_dist)) {
-> +			best_own = own;
-> +			best_dist = dist;
-> +			best_base_gb = base_gb;
-> +		}
-> +	}
-> +
-> +	return best_base_gb * SZ_1G;
+1. perf_event_alloc() / inherit_event() / perf_event_set_bpf_handler() /
+   perf_event_free_bpf_handler():
+   - Skip inheriting parent_event->prog on tracing events (tracepoints,
+     kprobes, uprobes), where copying event->prog without attaching to
+     tp_event->prog_array caused child teardown to detach the parent's
+     program.
+   - Move non-tracing BPF inheritance out of perf_event_alloc() into
+     inherit_event() under parent_event->child_mutex, and serialize live
+     attach/detach in perf_event_set_bpf_handler() and
+     perf_event_free_bpf_handler() with event->child_mutex (releasing
+     child_mutex before calling bpf_prog_put()). Final teardown in
+     _free_event() runs with refcount == 0 and uses an unlocked
+     __perf_event_free_bpf_prog() helper so perf_mmap_close() ->
+     put_event() -> _free_event() does not invert mmap_lock ->
+     child_mutex.
+   - Copy parent_event->bpf_cookie alongside parent_event->prog under
+     parent_event->child_mutex so inherited child events consistently
+     preserve the parent's BPF cookie for bpf_get_attach_cookie_pe().
+   - Moving inheritance out of perf_event_alloc() into inherit_event()
+     (after all fallible allocation, PMU context, and orphan checks
+     succeed) eliminates the bpf_prog reference leak on
+     perf_event_alloc() error paths.
 
-RMPOPT can optimize any 1GB range right? Is there a reason why we would
-like to always want to RMPOPT a contiguous 2TB range from a base_pfn?
+2. __perf_event_overflow() / bpf_overflow_handler():
+   - Avoid dereferencing event->prog->type outside an RCU read-side
+     critical section in __perf_event_overflow().
+   - Check prog->type == BPF_PROG_TYPE_PERF_EVENT under rcu_read_lock()
+     using smp_load_acquire(), returning 1 if event->prog was
+     concurrently cleared so samples are not dropped.
 
-What I'm getting to is, can't we just start from local node, RMPOPT the
-range given by get_pfn_range_for_nid(), find the next closest node,
-RMPOPT that, and continue until we reach the 2TB limit? Is it an
-overkill?
+Changes in v2 (since v1: https://lore.kernel.org/r/20261201071653.827828-1-irogers@google.com):
+- Rebased onto torvalds/master (v7.4-rc7+).
+- Patch 1 (from Sashiko review feedback):
+  - Dropped synchronous synchronize_rcu() in perf_event_free_bpf_handler()
+    to avoid O(N) RCU grace-period stalls on task exit for programs with
+    sleepable async callbacks (bpf_prog_put() already defers freeing
+    behind RCU / RCU Tasks Trace, and RCU Tasks Trace grace periods
+    imply classic RCU grace periods).
+  - Replaced lockless RCU inheritance in perf_event_alloc() with
+    child_mutex-serialized inheritance in inherit_event(), preventing
+    torn (prog, bpf_cookie) reads when a parent event detaches and
+    re-attaches a different BPF program while a descendant forks, and
+    removing the perf_event_alloc() error-path leak without moving
+    perf_event_free_bpf_prog() into __free_event().
+  - Added an unlocked __perf_event_free_bpf_prog() path for final
+    refcount == 0 teardown in _free_event() to avoid mmap_lock ->
+    child_mutex lockdep inversion via perf_mmap_close().
+- Patch 2: unchanged aside from rebase.
 
-Also shouldn't we first RMPOPT the range where kernel is mapped? I'm
-assuming that speeds up syscalls from remote node / kthreads running
-on the CPUs of remote node.
+These issues were identified via code audit and Sashiko automated
+review while developing perf/BPF changes; the fixes, regression tests,
+and changelogs were drafted with an AI coding assistant.
 
-> +}
+Testing:
+- Build-tested kernel/events/core.o (W=1 clean) on x86_64 across:
+  - CONFIG_BPF_SYSCALL=y + CONFIG_EVENT_TRACING=y + CONFIG_BPF_EVENTS=y
+    (with CONFIG_PROVE_LOCKING=y and CONFIG_PROVE_RCU=y),
+  - CONFIG_BPF_SYSCALL=n,
+  - CONFIG_BPF_SYSCALL=y + CONFIG_EVENT_TRACING=y + CONFIG_BPF_EVENTS=n,
+  - CONFIG_BPF_SYSCALL=y + CONFIG_EVENT_TRACING=n.
+- Runtime-tested in x86_64 QEMU/KVM with CONFIG_PROVE_LOCKING=y and
+  CONFIG_PROVE_RCU=y using targeted C regression tests covering:
+  (1) inherited tracepoint BPF program continuing to fire after an
+      inherited child exits,
+  (2) bpf_get_attach_cookie_pe() returning the parent's cookie on an
+      inherited child event,
+  (3) concurrent sampling overflow and bpf_perf_link_release() detach
+      stress loops (40 iterations),
+  (4) concurrent grandchild fork() racing with rapid detach/re-attach of
+      two distinct (prog, bpf_cookie) pairs (zero mismatched pairs), and
+  (5) perf_mmap_close() -> put_event() -> _free_event() teardown on a
+      BPF-attached event under mmap_lock (zero lockdep/RCU splats).
 
-[..snip..]
+Ian Rogers (2):
+  perf/bpf: Fix BPF program inheritance races, cookie, and leak in
+    perf_event_alloc()
+  perf/bpf: Fix racy event->prog dereference in __perf_event_overflow()
 
-> @@ -674,15 +796,19 @@ void snp_enable_rmpopt(void)
->  		return;
->  
->  	/*
-> -	 * A core's RMPOPT_BASE covers at most 2 TB.  Program every core with
-> -	 * the start of RAM to optimize up to 2 TB.
-> +	 * A core's RMPOPT_BASE covers at most 2 TB.  Give each NUMA node the
-> +	 * window that best covers its own memory and program it on that node's
-> +	 * cores; for <=2TB systems every node resolves to the start of RAM.
->  	 */
-> -	pa_start = ALIGN_DOWN(PFN_PHYS(min_low_pfn), SZ_1G);
->  	base = rdmsrq(MSR_AMD64_RMPOPT_BASE);
-> -	if (!(base & MSR_AMD64_RMPOPT_ENABLE))
-> -		for_each_cpu(cpu, cpu_primary_thread_mask)
-> -			wrmsrq_on_cpu(cpu, MSR_AMD64_RMPOPT_BASE,
-> -				      pa_start | MSR_AMD64_RMPOPT_ENABLE);
-> +	if (!(base & MSR_AMD64_RMPOPT_ENABLE)) {
-> +		for_each_online_node(nid) {
-> +			u64 nbase = rmpopt_find_best_window(nid) | MSR_AMD64_RMPOPT_ENABLE;
-> +
-> +			for_each_cpu_and(cpu, cpu_primary_thread_mask, cpumask_of_node(nid))
-> +				wrmsrq_on_cpu(cpu, MSR_AMD64_RMPOPT_BASE, nbase);
+ kernel/events/core.c | 116 ++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 98 insertions(+), 18 deletions(-)
 
-Shouldn't this preserve the MSR_AMD64_RMPOPT_TABLE_SIZE bits? I
-thought those bits were read-only and this write is clearing
-them no?
 
-Doing a FIELD_MODIFY() for just the MSR_AMD64_RMPOPT_BASE_ADDR bits
-from the original read might be safer here considering potential
-future extensibility of that MSR.
-
-> +		}
-> +	}
->  
->  	mod_delayed_work(rmpopt_wq, &rmpopt_delayed_work,
->  			 msecs_to_jiffies(RMPOPT_WORK_TIMEOUT));
-
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
-Thanks and Regards,
-Prateek
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
