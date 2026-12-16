@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406058;
-	b=e8t9JJKbyAcrLKyX2nI+gxyqSGpUpgvYE2uPkpO5/S7vwDX1KuvvVfbE+Pjz2jzLUq+3
-	 e+a7MZs1lwR4HzB+rb+ZxhX0Jh5OzNBQS3t245HR1K6Qziexssv9G3XgDqh77djcGYGoV
-	 7gfk0UVgZalas3F0SZxAaBr1W3EV2UPGFIDxrS6H+S9AevmT6aGGdIwO32NIcyOAEHor0
-	 p/4qalvVspGHO3SnTuzxfebegNy3RgAbHS8iiObFA4FYn0qKXLEYYozdTQKkdQuRLmw50
-	 j9R3fGbVAegQ5/IBLNY3wGCm9j/DmxWjQnaC7ZrYB0vhaFs/c+N6rGKwuW318DkfRQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406058;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=7SyyssDxU6/8NTkkEWgfIRGJ97ECtyA3/N6arWR/jVU=;
-	b=2N7qNRvku+NJKt3a6fxxkdZkJtjLMpLFTbdy7WjlF4RQRxklAkMl+NZ3xr3yEzW/+rzy
-	 d2hTQwbZ453TrTrrU1mPnqOX69D7qDadjdpL9/pWGbNXKXIcV9q/1rKgGuXVs/MWEN+9T
-	 vULPlhSQvfio3mcioIWhakR7O7eUigDCtSrH5ddB1tfzI5th6Be+9VIiEl6PRTXbCElLb
-	 +G3jrEhn/cpHNWo5cGpH7x9M3oirFGG663bRh82q4KT3bmHYLyzChfWLJnZus3pCJIERt
-	 vIMsiF7E4e7zFHQNjuE9W0jM0lFx0POjJ2N2nWf/hswbRupgo+UWNUkFzxDwzDJ184w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZRfyBDP4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Wt9g3sEl;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797406061;
+	b=ZlsgRc78W5DyhmuJjw1i12OTpWsBhD2O8HSZwN3dIz+ARotS6HQYP6IJg0kpq9BHtAK4
+	 HxYJCKUjhXO3EjHLxNYjJ6eZYvdpu4peHhWhL2eXUJBkl0GYf2A/37Mv4HrT0BreGX6So
+	 3E+zAQSEcnbDeaqVJwkLGRZse6yAC93kPVmxcnnJsFt/1DhH24/b6lDLDYTuGohrZp/nL
+	 qthTENkiEvZEAdGTh8G5jM/FlvIZWHl4ZP/ZW1tu8rPiZNP3xxz0of5VGNxD48fibsgpg
+	 f+gKJvyyx0wExL/P3XHSVg2TLg3DxdJjAOLw8GOChrLv/kIr+vuokOGk6w8JAxjoVBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406061;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YyADkdceeV2k2rcYH8OXHZm/bKJWQtwrLHx9I7NM7tw=;
+	b=pSiE0BLWsHd0sb/jEJNrbA8Ujb7Hn76HDT5KSMpAQkpokalYzgyT4N9IYLPOZpgO3cOE
+	 BNFGQ5mUpW22BcitaORKnjUPnXh1n2ne2sclsLtT29Vd3xzR4GRJ8AU89KtPoDCULgCk/
+	 XuaGSvMUzSpbQtD59qay0DkIVN8kRXhtDTDxkzwE3bsieQaAQ/0enD52JWB9gsezHemvq
+	 5Y87Uho3XuU20OnTra8QvlwAgwYbAkEAfXtSxrNHJUxGmsjp0rrU0sxfYmRJRELxn66vK
+	 XpBvO7p7qKxfb8xzw+ZEiidScdHHAcpm4nInt8N2AYDhCpH/qUkhZEv5hfgbmf9LZkA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=km5BLZFy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445E2606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:27:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=km5BLZFy
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797406061;
+	b=IgQHtwBft7wW6WlQHahckPYgozrSYrmzrUOskRLTf9sm2QoS5B+jf1fGkiRg483Wk8+z
+	 t9I163cdQjpcD+UjmLSdxe5aW9z4YD3i7mEXEh42YjesL7xTz4tM1QjAvheEORrnQyTiH
+	 FvdmxtfZ/sIV6fZv23RaKdaIoxqLA4584gYWuTqOxVrKNfIUOoXQtpO/vkEO3JSYkFkEH
+	 g/ykvV3bWMh98T2gzIFUx0WQmCvjNGD2nRzEP6LXkOAwuxRaGju01gcTdCN7UiWMATlfP
+	 yLAQsxy5EfJ15p+85GicG/IzaHPsJAvWuLRicZ7+XVhIewH7O0qzqSt9+9jn2WelnHQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797406061;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YyADkdceeV2k2rcYH8OXHZm/bKJWQtwrLHx9I7NM7tw=;
+	b=Pmszl8D/QCAK4DNTOyzP8ut1WT8Dl/j4uIYa/eFjvU9TZhZOAbyEXLnGwbQCd2KaXPp+
+	 nURfkxYR49Mm6+31yWrXYgSgOaiKVup8r5WEyC2ssLjBVIzCW8jyI+QJoyWLnLd0f4l9U
+	 LULq2DIDBfhVKCzKoNXBh2XMn0hCDC4tHeGwouU+1BmKv+CIG6zm5pnzEjvIDSQ7rA/AI
+	 Kyte/4r6UhR5uLklKji1OFwINVD81+WK/xxua1FrBXDsrprsJZy95IQuuM3b3+wGuMils
+	 Q7/o3EsctZLRWFcD5cx5cvJkIA6kEWB5V/UhH8yiFLGAJSZgiRSzq0nkZ1xdAG2DQjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BCE606A31D;
-	Wed, 16 Dec 2026 07:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2BCE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZRfyBDP4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Wt9g3sEl
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797406056;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=7SyyssDxU6/8NTkkEWgfIRGJ97ECtyA3/N6arWR/jVU=;
-	b=ZRfyBDP41b7DKFNukBlVpIxO9n7tryRfxGrX+e23oPcLrRh51HkGAI3rEIZ4l+dT3Ud/qz
-	P+X6spITHPpcTY6+iNPxVs41bUWVX7cE3xqTzNU97gykZsk9oG9xIwnG+NWlXCEw0Jsapn
-	HfmgEpZpA7o/kVf3Sl0/Mx9YTa84fp6IQgGefcMn2HPhMcsyvs86VBFRrnLnNeuZJ3Oc6y
-	OsthLs6IJEuYY6OyaB+iVLQ4g7/uRm0qNRmYn8ManEv0SALKoVzEoA8cJkdFmSB/gSI/tu
-	q+JO6535Qn8BaxkvYG5x8qx06xIJA1WQl85/CdMvVaCU6PrFG8/t/Lrw6V8ZPA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797406056;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=7SyyssDxU6/8NTkkEWgfIRGJ97ECtyA3/N6arWR/jVU=;
-	b=Wt9g3sEliBoPRTdoUVjPFOpyFnkoWZZXIY9fmiyeKk3nMTwSsu6KPNYM4lwW+5fBPygVUr
-	kv3sHHlVXi6OsbDg==
-Date: Wed, 16 Dec 2026 08:27:26 +0100
-Subject: [PATCH v2] time: Gate the compat gettimeofday() definition behind
- CONFIG_COMPAT
+	by smtp.kernel.org (Postfix) with ESMTPS id 661E71F01569;
+	Wed, 16 Dec 2026 07:27:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797406061;
+	bh=YyADkdceeV2k2rcYH8OXHZm/bKJWQtwrLHx9I7NM7tw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=km5BLZFyOSDJYsNiCnhZPs7Lwcl98oKMItDpZwMe0IIavVj2zk343GWWx5DUOoYyD
+	 YTudnFJqMn2rCKg9SO4Pi4bN1njKzx+ZcZSGHrqy7IqqagfDdJyzCvwf3oHBrP8NrX
+	 UdUHUQPlBMiu0mt2tp5sZ8si+Xc4TfkM5J5tC39cPbxfzhfid9TsMF/8TuwwsIGaXo
+	 oV+bfAUD0Ia3kEhJnjoWms2vvRNmuKxbVh9+h2rd9WNoNePFYj13KisSVjoZoJV/Yd
+	 s0s11DUU1lmHSwwmtc/FeeHpXHcbJ2tXd8Gtv4DM9EZyTsVrRCffvK62ttf2s/H7au
+	 pZLl+jkEIUqpQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EA6DD5454B;
+	Wed, 16 Dec 2026 07:27:39 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 10:26:53 +0300
+Subject: [PATCH v3 2/3] drm/amd/display: Don't queue FRL status polling on
+ a NULL workqueue
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,82 +84,70 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-frl-polling-wq-teardown-v3-2-b874cd1bc668@protonmail.com>
+References: <20261216-frl-polling-wq-teardown-v3-0-b874cd1bc668@protonmail.com>
+In-Reply-To: <20261216-frl-polling-wq-teardown-v3-0-b874cd1bc668@protonmail.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Fangzhi Zuo <Jerry.Zuo@amd.com>, Chenyu Chen <chen-yu.chen@amd.com>, 
+ Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>, 
+ Alex Hung <alex.hung@amd.com>
+Cc: Wayne Lin <Wayne.Lin@amd.com>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797406057; l=1423;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=k/Z0O4/7cRZuwEXHtfcG0yoXZObmCHkoHwZyohiNQFU=;
+ b=VUfWVPh4L0GTW3IzKCvA0Lkizs+YOwB+DvqL9EAQaYN2Hib0N+iExEF7gTU2qU79JiP2V4fEO
+ ymJeVHPLyFxA6EZaR1Wlgg0Fvq4KlJM4hPskNfLH3GO0BI9sy0jRbEo
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Reply-To: erenozen@protonmail.com
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-time-compat-ifdef-v2-1-4482fa42617e@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2jFMqwiu/A/DgsdUxmhL2kIwh
- H8XcO/yJOeeO0NgLxzgmszgeZQgzq6gDgk0XWUfjNKuDCpVGSk6YZQ3Y+PefRVRTMsGz6xzdcl
- NXegM1l3v2ci0N+/lj8NQP7mJW2gzOgnR+c9+OtLm/euPhIS6IlY6pSI3dHuJHaJ3VqZjy1Auy
- /IFl5S8HcgAAAA=
-X-Change-ID: 20261214-time-compat-ifdef-5e38278fb936
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Arnd Bergmann <arnd@arndb.de>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
- kernel test robot <lkp@intel.com>, stable@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797406055; l=2139;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=vYmajXrY0CMp4n6ZjdylWdjIGHLTfwbHl18eNFIC64s=;
- b=FynXTtRy8CGQrmmT3rufGK0CTyZlXY20ogk5QJvJX8Sb1eUpZzSVyyAmDLy4RV3DZTv5MPrCV
- YwE7NYFFpfvAj9/YYLUH7JYhDTwrvzsrq92R9lnDGirqOqtrqj6N+wM
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-Compat system calls do not make sense without CONFIG_COMPAT. While the
-related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
-on CONFIG_COMPAT but can also be used on regular 32-bit systems.
-On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
-ENOSYS stub and the actual system call are defined.
+From: Eren Özen <erenozen@protonmail.com>
 
-Clang with CONFIG_LTO_CLANG_FULL detects this:
-  ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding to STB_GLOBAL
+If create_singlethread_workqueue() fails in amdgpu_dm_init(), the
+driver only logs an error and continues with
+hdmi_frl_status_polling_wq set to NULL. The next atomic commit whose
+state contains an HDMI FRL stream then passes that NULL pointer to
+queue_delayed_work(). When the 200ms timer fires,
+delayed_work_timer_fn() dereferences it in __queue_work() and the
+kernel oopses in softirq context.
 
-Gate the compat system call behind CONFIG_COMPAT again.
+Skip the polling when the workqueue is missing. FRL link status is then
+not polled, but the display keeps working.
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261212222403.fiNPujte-lkp@intel.com/
-Fixes: dce21fb3d570 ("time: Respect COMPAT_32BIT_TIME for old time type functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Fixes: 5c9b8b27a883 ("drm/amd/display: Tie FRL support into amdgpu_dm")
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
 ---
-Changes in v2:
-- Pick up Reviewed-by from Arnd.
-- Fix reference to CONFIG_LTO_CLANG_FULL.
-- Link to v1: https://patch.msgid.link/20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de
----
- kernel/time/time.c | 2 +-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/time/time.c b/kernel/time/time.c
-index 079ab34f61db..9d179ba93111 100644
---- a/kernel/time/time.c
-+++ b/kernel/time/time.c
-@@ -232,6 +232,7 @@ SYSCALL_DEFINE2(settimeofday, struct __kernel_old_timeval __user *, tv,
- 	return do_sys_settimeofday64(tv ? &new_ts : NULL, tz ? &new_tz : NULL);
- }
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 0d74bcc32029..b3a51bbd9715 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -5069,7 +5069,7 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
+ 		}
+ 	}
  
-+#ifdef CONFIG_COMPAT
- #ifdef CONFIG_COMPAT_32BIT_TIME
- COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
- 		       struct timezone __user *, tz)
-@@ -253,7 +254,6 @@ COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
- }
- #endif /* CONFIG_COMPAT_32BIT_TIME */
- 
--#ifdef CONFIG_COMPAT
- COMPAT_SYSCALL_DEFINE2(settimeofday, struct old_timeval32 __user *, tv,
- 		       struct timezone __user *, tz)
- {
+-	if (frl_stream_found) {
++	if (frl_stream_found && dm->hdmi_frl_status_polling_wq) {
+ 		if (queue_delayed_work(dm->hdmi_frl_status_polling_wq,
+ 				       &dm->hdmi_frl_status_polling_work,
+ 				       msecs_to_jiffies(dm->hdmi_frl_status_polling_delay_ms)))
 
----
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
-change-id: 20261214-time-compat-ifdef-5e38278fb936
+-- 
+2.56.1
 
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
