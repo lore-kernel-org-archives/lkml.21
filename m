@@ -1,89 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416634;
-	b=ND0DB1hlimURwZdJvePwwb7KZF+/+Jscd/Atnlbn8qEN/6AVO3T+d0jPSyQbQ5BDSUTc
-	 uLWX9BC2Xu2LwtEUgHgFO9phMN9/h5oDMpbNrtJ4IabhCXwZCCinxA1kLjqtng40kuQV0
-	 1geQMxPPNF5A6cdV7iDEmwdDk7+7Gx+AGW4p5OROAnWhDJdLSDgAfi5dAsrpNBtQpN0kU
-	 P86Wuk8Xi7wlaSvk8RBs1K3SDSwjEmxDWDcMEbNKT3n6xRLHnND9oVvRyvpHyETfswB5K
-	 vYrCL5OiKsA56QlCg/PEXj0y7o4BvlK0MDeCU3JDntnXtn/4XyhDE5EGMBlRPIuEJLw==
+	t=1797416630;
+	b=Chq8q7WezquMcdUr4dULHB/2S0CoXrrW9zr1KdOFh5CtDQpYORDe+s6NBwx+mlqodqwd
+	 HFum9o6DLHu9mrDz7FoNnJT+bDD3TtT039vSXZK5I059VDS1rM6AnrqzCXabDShjyWllz
+	 o4h90ViZX3fxrFfdzR0WmuskPMhLh5vBO6E3uMVFEn5REx86rBIFJ90mqq7MX9S5GbBAc
+	 yTBqBmf7s+kfCvO/4Jz1U+h1sDYNZ6I9d7v4YU8DtR1N2b4DPm2DNfekwG0tmBl8CT1SW
+	 gIZm+p2iHo5hDkN5FVNKa0HS+6tBryRYsJQDDNz123QJGbVj5iaKAnBdII8ZJn6ItMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416634;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
-	b=aYFh5sypHMRJmkgFqn4iUx6Yu8l3vN7Kv4QzeIfoU/Fzg/fUy5X/0YYfkZUM1yQ3eabN
-	 kB5+3Vv+g8Mqb5LnjbkS1MulpU+Xbop36EDoh5a1X5iNZO3VxXWjNZEPIa31KbIfwAtUj
-	 Db2E9FYY904zY1a2k1GthzMfiqO88ZO8e7vO3CQl8vlKBd03YHndF4t3icI8RS4GXh42/
-	 gBtXgLp1bilf8q0k9Wx2NBnjEnCvUogt0NubaB/DQhBnrOm0x83P0UPYfjJFI2j+XqNgR
-	 lDRxwcBIhotq7GD3f3XD4GEElacw2Xxw3fX/mcR3UlYsdCZKHU4xxH9dYepzDHKerzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416630;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=kFKmAwdNxPsd3XCnPJyOI1Oiyo+zOuJ0JsU8wcYXwE4=;
+	b=pOPqjG12WMBE4mg1lJI0dpE/SY2EkjvntiZTrWkPKyykziK2GVJDE3FiphyNCKw9OZiz
+	 OF5hFrbXNKdebnfwluOK3VIDz3WzArB7hvjgGwqDNG4jAaflis68KZsnvz6YNb461Fjmo
+	 jgOTOdoHX9LuRYNhrZZhJ300c+6oyKtY3HpoJxZWnAqCpzHqcKI4G9LoMN7gMLM17PiEp
+	 LGY3PRh3F3grKS9jEYOpg7gSYv7dl5F0ZccmNdKwmN0Q52XzwljEvd0+bguNVaSUSwgA4
+	 cF8GUyQUdJfEQKYEuYDeyTVeg+MZMc038smbLgldDpwv2MYcVZOl8krSMm/Ob4zTZMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lu7Ulm8d;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--stani.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EtK0u3pA;
+	arc=none smtp.remote-ip=209.85.160.200
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CF3606D6CD;
-	Wed, 16 Dec 2026 10:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3CF3606D6CD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8497D606D6E2
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8497D606D6E2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--stani.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lu7Ulm8d
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jq94Q351Dz3wZ9;
-	Wed, 16 Dec 2026 11:23:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416630;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
-	b=lu7Ulm8d46juasUFoO2RzGY7XAT9z+pQxKmYJcS1ZYaAImIUSLRwthly7YCPruAWXQOXpu
-	n2XdiUmLyoG3KBpaIf1VBjVS2coHg7t4TL5ZwZGy+fV4X2N2gAD1gl1LN9HFFN6lsGCSyj
-	wJgrwue/XUBQujjjNx3KAxHNJABdEsmOElF7UDA/+ODFT6edmeJpOKBYky0s1R1gjeIO2c
-	rEExxOgZEsbF72eZF/6VHOAtviKyvpRt+JNBENkKCrX1ohN3129PhD8C5IompCAEDZQFMh
-	NI8/dtPeEuBMkjp0EctQBqs/fz1xeSCfOxXNinkrw96i8gG/NQ2d2utToXwZKA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: [PATCH net v9 0/6] igb: fix runtime PM resume issues
-Date: Wed, 16 Dec 2026 11:23:38 +0100
-Message-ID: <20261216102346.2580138-1-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EtK0u3pA
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5602c9d9e1aso26082051cf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:23:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797416629; x=1798021429; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kFKmAwdNxPsd3XCnPJyOI1Oiyo+zOuJ0JsU8wcYXwE4=;
+        b=EtK0u3pA1sqNqzDiMbuaI4NPnhMjVHQxN5RCZdbAa4iQvFXwivgr+iKpVzGe/p6oz7
+         pskiEZojFYHV6x0heIpQXKCenlmrfE6R36nLFA+Da6OZlqC/SPDJ/Y2nMRzaI4oAt3T+
+         l+JSh/Wp6TlusEo7VAIXBmoPixaBN00T9azmOpIxpb2co4sRPesDLhnjROpbxDtVbGAa
+         9q3IirZ2rEAqayI4YLVyqQtADSS8GVk+8y/E9o9yP6+vUnUrUwkXY51aj2n0/QKxW0Ve
+         8GbUtjBvpTO+vAKdsj4F911L/wvRJhgsdL7aF6Vd0B+CltKRCcdBsD+e44Jz3w3FW7LG
+         sI1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416629; x=1798021429;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kFKmAwdNxPsd3XCnPJyOI1Oiyo+zOuJ0JsU8wcYXwE4=;
+        b=TKa+9mWr548JvEfheYlVo2JYp0y9br30etT57AXsomQ6PLA9CSrUVO3WR6VH4abU4Z
+         +iEBGbXtc7Eacps0zOOarJsgU1NBwE9H0EDQzMGqljvvR7ZWGEwq+pxEm6SPrtMsGqz+
+         7KmUYirD9OQsqJtsut0SCAEBLV1v2LqIO1u62nTsj5Fl4YL99ttOPF8QTUZu5XxlOO9b
+         mwhAwfrt2B1Ib9DgtfPTjExiEEC5Xev1Ac9uQAQ4m6/MVlelgCfJuq9R3vgYepnN8KAS
+         lij0n6KK+D6y6hOytOyj981hmlDwaeWfHMFyPko6i5bQOb0XciBKpXWU4t3LmRq1M02J
+         90gA==
+X-Forwarded-Encrypted: i=1; AL+hErEC7i2cT3P1W6JWTvcc2dwDexich4TnPmXgicH10KzMw130Dd140Jwia3ELsIlcb6WgpGrEXg5pAwjR54Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTGIYoe1s9ApMLN+si9Ow75Ep7Mqm+73Z2r0UbxK9Gsy2K0H4V
+	CgYIKtytef36mpZRJUC1yS8nSUWrwkQdcwU7M5oYG0ppb1gzNIvrkDQU3uLsq4f/P8dEmSQc4ne
+	ojA==
+X-Received: from qtcpx4-n2.prod.google.com ([2002:a05:622a:e304:20b0:55f:5a2d:8a93])
+ (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5e4d:0:b0:560:4178:1bd7
+ with SMTP id d75a77b69052e-5604178241amr19803081cf.67.1797416629383; Wed, 16
+ Dec 2026 02:23:49 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:23:31 +0000
+In-Reply-To: <20261216102331.1525250-1-stani@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,148 +78,214 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq94Q351Dz3wZ9
+Mime-Version: 1.0
+References: <20261216102331.1525250-1-stani@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216102331.1525250-15-stani@google.com>
+Subject: [PATCH iwl-next v2 14/14] idpf: psp: add psp tx key registration
+From: Stan Iliev <stani@google.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	David Decotigny <decot@google.com>, Madhu Chittim <madhu.chittim@intel.com>, 
+	Emil Tantilov <emil.s.tantilov@intel.com>, Sridhar Samudrala <sridhar.samudrala@intel.com>, 
+	Brian Vazquez <brianvv@google.com>, Li Li <boolli@google.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Daniel Zahka <daniel.zahka@gmail.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-igb can be runtime suspended when the link goes down (with power/control
-set to auto). The suspend can deadlock with an RTNL holder resuming the
-device, e.g. ethtool (patch 1). XDP and XSK changes race with a resume
-or follow a failed one (patch 2), resuming calls functions that need
-RTNL without holding it (patch 4), and devices that can't signal a
-wake-up are suspended anyway, so their port stays down when the link
-comes back (patch 6).
+Add idpf_psp_queue_insert(), which queues a TX key for insertion:
+- The key reserves a SADB entry, released if the insertion fails, or
+  once its SA index was deleted. An SA index that couldn't be deleted
+  keeps its SADB entry, as does the SA index of a late insertion reply
+  until it is deleted.
+- New TX keys are refused with -ENOSPC once the SADB or the insert
+  queue (IDPF_PSP_INS_QUEUE_MAX keys) is full. The RX SPI allocation
+  isn't refused then: an RX rekey needs no SADB entry.
 
-Patch 3 fixes the XSK pool disable path when the device has fewer Tx
-rings than the stack has queues (with VFs on 82576); patch 5 keeps the
-stack's Rx queues while they still have a zero-copy pool, so that it can
-still be disabled.
+Signed-off-by: Stan Iliev <stani@google.com>
+---
+ drivers/net/ethernet/intel/idpf/idpf_psp.c    | 55 +++++++++++++++++++
+ drivers/net/ethernet/intel/idpf/idpf_psp.h    |  2 +
+ .../net/ethernet/intel/idpf/idpf_psp_def.h    |  4 ++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.c   |  4 ++
+ 4 files changed, 65 insertions(+)
 
-Patch 2 adds a mutex, rpm_lock, held by a runtime resume while it
-rebuilds the rings and by igb_xdp(), which uses them: a runtime resume
-can't take RTNL, and a failed one can be retried without it. The lock
-order (RTNL, then rpm_lock) is documented in struct igb_adapter, and
-igb_xdp_setup() and igb_xsk_pool_setup() assert both locks.
-
-Tested with the 82576 emulated by QEMU, with test-only hooks to delay a
-runtime suspend, to make the open fail on resume, and to force MSI with
-a single queue on resume. Without/with this series: ethtool during a
-runtime suspend hangs with RTNL held / completes, and the suspend is
-retried; closing a zero-copy AF_XDP socket after a failed resume hangs
-in napi_disable() with RTNL held / completes, then removing the XDP
-program works; a runtime resume warns about RTNL in igb_write_rss_key()
-/ doesn't (on 6.18 with the RSS key commits backported). Also a system
-suspend right after a runtime resume (system sleep simulated by calling
-the callbacks). The runtime suspend tests ran without patch 6, as QEMU's
-82576 can't signal PME, and on 6.18, where a failed resume isn't
-retried, unlike on net since 7.3. Each commit builds on net. Not tested:
-real hardware and PME wake-up, a real system sleep, PCI error recovery,
-a kernel with lockdep enabled. Not run under KASAN.
-
-Pre-existing issues left for a follow-up: in the XSK queue disable and
-enable paths the Tx NAPI isn't stopped when Rx and Tx don't share a
-vector, a failed buffer reallocation leaves the queue half torn down, Rx
-wakeups fail on a queue without a Tx ring, the queue disables aren't
-flushed before the buffers are unmapped, and the XSK state isn't handled
-during PCI error recovery, where changing the XDP program also opens the
-device twice; a failed igb_open() at the end of igb_xdp_setup() leaves
-the NAPIs disabled, as does a failed runtime resume for a later system
-suspend; the MSI-X to MSI fallback leaves the other hardware queues
-enabled, and with VFs it calls pci_disable_sriov(), which can take RTNL
-while a runtime resume holds rpm_lock; and igb_save_cbs_params() and
-igb_save_txtime_params() accept a queue index equal to the number of Tx
-queues. igc has the same resume issues (see the notes) and also takes
-RTNL when runtime suspending; its fixes will be sent separately.
-
-Changes in v9:
-- patch 2 (v8 patch 5) now comes before the XSK ring patch (v8 patch 2),
-  which only handles the missing Tx ring with VFs (Sashiko)
-- patch 2: new rpm_lock, with lockdep annotations, serializing XDP and
-  XSK changes with the ring rebuild of a runtime resume (Sashiko); a
-  system resume takes RTNL before rebuilding the rings
-- patch 4: don't assert RTNL in igb_write_rss_key() on runtime resume;
-  the work item checks whether resuming worked rather than __IGB_DOWN
-  (Sashiko)
-- patch 1: the retry work doesn't wake a device suspended meanwhile;
-  patch 5: pool->dev instead of pool->umem->zc; patch 6: check
-  pci_dev_run_wake() again when suspending (Sashiko)
-
-Changes in v8:
-- patch 3: merged with "igb: link queues to NAPIs under RTNL after runtime
-  resume", so that no commit keeps one of the two assertions (Sashiko)
-- patch 5 (v7 patch 6): only update the software state after a failed
-  resume and leave PCI error recovery as it was, as v7 turned its double
-  open into an out-of-bounds write; check unconfigured rings against the
-  largest buffer they can get (Sashiko)
-- new work items at the bottom of struct igb_adapter, comments (Sashiko)
-
-The patch numbers below refer to the series of that version.
-
-Changes in v7:
-- patch 6: only update the software state on a detached device, and only
-  check the Rx buffer size when adding or replacing an XDP program, as
-  removing one failed after a resume with the interface down (Sashiko)
-- patch 7: comments (Sashiko)
-
-Changes in v6:
-- new patch 1: don't wait for RTNL when runtime suspending (Sashiko)
-- patch 2: the message and comment name the runtime suspended case
-  (Sashiko)
-- patch 3: the work item resumes the device first (Sashiko)
-- patch 4: only zero-copy pools keep a queue (Sashiko)
-- patch 5: don't cancel the work item in __igb_shutdown() anymore
-- patch 6: handle a failed resume (Sashiko)
-- added Janis's Reviewed-by to the unchanged patches 2 and 7
-
-Changes in v5:
-- new patch 3: keep the stack's Rx queues that still have an XSK pool
-  (Janis)
-- patch 4: cancel the work item before a suspend (Sashiko)
-- new patch 5: resume the device before changing XDP or XSK settings
-  (Sashiko)
-- patch 6: check pci_dev_run_wake() when scheduling the suspend
-  (Sashiko)
-
-Changes in v4:
-- patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
-  tear down the Rx ring and skip only the Tx part (Sashiko); subject
-  changed from "don't disable rings ..." to "don't touch rings ..."
-
-Changes in v3:
-- new patch 1
-- patch 2: set the real queue counts on system sleep resume and from a
-  work item on runtime resume, and drop packets for queues the device
-  doesn't have until then (Janis, Sashiko)
-- patch 3 (now 4): link the NAPIs from the same work item
-
-Changes in v2:
-- patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
-  only skipping them on resume (Sashiko)
-- mention the tested hardware in the commit messages
-
-v8: https://lore.kernel.org/netdev/20261210153450.1913294-1-antonio@mandelbit.com/
-v7: https://lore.kernel.org/netdev/20261202002317.3140591-1-antonio@mandelbit.com/
-v6: https://lore.kernel.org/netdev/20261130213740.3323814-1-antonio@mandelbit.com/
-v5: https://lore.kernel.org/netdev/20261124235723.1135808-1-antonio@mandelbit.com/
-v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
-v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
-v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
-v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
-
-Antonio Quartulli (6):
-  igb: don't wait for RTNL when runtime suspending
-  igb: resume the device before changing XDP or XSK settings
-  igb: don't touch rings that don't exist when disabling an XSK pool
-  igb: fix RTNL assertions when resuming from runtime suspend
-  igb: keep the stack's Rx queues that still have an XSK pool
-  igb: only allow runtime PM if the device can wake up
-
- drivers/net/ethernet/intel/igb/igb.h         |   9 +
- drivers/net/ethernet/intel/igb/igb_ethtool.c |   6 +-
- drivers/net/ethernet/intel/igb/igb_main.c    | 244 ++++++++++++++++---
- drivers/net/ethernet/intel/igb/igb_xsk.c     |  44 +++-
- 4 files changed, 252 insertions(+), 51 deletions(-)
-
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
+index bee8577845d6..795649798d37 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
+@@ -11,6 +11,9 @@
+ /* Delay before the PSP work sends again a request that couldn't be sent */
+ #define IDPF_PSP_RETRY_MSEC		100
+ 
++/* Maximum number of TX keys queued for insertion */
++#define IDPF_PSP_INS_QUEUE_MAX		1024
++
+ /**
+  * idpf_queue_psp_work - Queue the PSP work
+  * @adapter: private data struct
+@@ -227,6 +230,7 @@ void idpf_psp_init(struct idpf_adapter *adapter)
+ 	psp->del_stopped = false;
+ 	atomic_set(&psp->keys_removed, 0);
+ 	atomic_set(&psp->keys_lost, 0);
++	atomic_set(&psp->sadb_used, 0);
+ 	spin_unlock_bh(&psp->del_lock);
+ 
+ 	/* The next PSP device starts at generation 0, the master keys of the
+@@ -244,6 +248,7 @@ void idpf_psp_init(struct idpf_adapter *adapter)
+ 	atomic_set(&psp->keys_inserted, 0);
+ 	atomic_set(&psp->insert_errors, 0);
+ 	atomic_set(&psp->insert_late, 0);
++	atomic_set(&psp->keys_refused, 0);
+ 
+ 	WRITE_ONCE(psp->enabled, true);
+ }
+@@ -449,6 +454,8 @@ void idpf_psp_tx_key_failed(struct idpf_adapter *adapter,
+ 			    struct idpf_psp_tx_key *key)
+ {
+ 	atomic_inc(&adapter->psp.insert_errors);
++	/* The SADB entry reserved for the key wasn't used */
++	atomic_dec(&adapter->psp.sadb_used);
+ 
+ 	spin_lock_bh(&key->lock);
+ 	if (key->idx == IDPF_PSP_IDX_IN_PROG)
+@@ -456,6 +463,54 @@ void idpf_psp_tx_key_failed(struct idpf_adapter *adapter,
+ 	spin_unlock_bh(&key->lock);
+ }
+ 
++/**
++ * idpf_psp_sadb_full - Check if new PSP TX keys must be refused
++ * @adapter: private data struct
++ *
++ * Return: true if the SADB or the insertion queue is full, false otherwise.
++ */
++static bool idpf_psp_sadb_full(struct idpf_adapter *adapter)
++{
++	/* sadb_entries fits in 26 bits, see idpf_psp_negotiate_caps() */
++	return atomic_read(&adapter->psp.sadb_used) >=
++	       (int)adapter->psp.sadb_entries ||
++	       READ_ONCE(adapter->psp.ins_queued) >= IDPF_PSP_INS_QUEUE_MAX;
++}
++
++/**
++ * idpf_psp_queue_insert - Queue a TX key for insertion into the SADB
++ * @adapter: private data struct
++ * @key: the TX key, with its SPI and key set
++ *
++ * Reserve a SADB entry for the key and queue it for insertion. The PSP work
++ * inserts the queued keys, see idpf_send_insert_psp_keys(), and releases the
++ * reference taken on @key once the insertion completed.
++ *
++ * Return: 0 on success, -ENOSPC if the SADB or the insertion queue is full.
++ */
++int idpf_psp_queue_insert(struct idpf_adapter *adapter,
++			  struct idpf_psp_tx_key *key)
++{
++	struct idpf_adapter_psp *psp = &adapter->psp;
++
++	spin_lock_bh(&psp->insert_lock);
++	if (idpf_psp_sadb_full(adapter)) {
++		spin_unlock_bh(&psp->insert_lock);
++		atomic_inc(&psp->keys_refused);
++		return -ENOSPC;
++	}
++
++	atomic_inc(&psp->sadb_used);
++	idpf_psp_tx_key_get(key);
++	list_add_tail(&key->ins_node, &psp->ins_list);
++	WRITE_ONCE(psp->ins_queued, psp->ins_queued + 1);
++	spin_unlock_bh(&psp->insert_lock);
++
++	idpf_queue_psp_work(adapter);
++
++	return 0;
++}
++
+ /**
+  * idpf_psp_set_config - Set the PSP device configuration
+  * @psd: PSP device
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.h b/drivers/net/ethernet/intel/idpf/idpf_psp.h
+index 0b2ae019b4a0..377cd4889f51 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp.h
+@@ -59,6 +59,8 @@ void idpf_psp_tx_key_inserted(struct idpf_adapter *adapter,
+ 			      struct idpf_psp_tx_key *key, u32 saidx);
+ void idpf_psp_tx_key_failed(struct idpf_adapter *adapter,
+ 			    struct idpf_psp_tx_key *key);
++int idpf_psp_queue_insert(struct idpf_adapter *adapter,
++			  struct idpf_psp_tx_key *key);
+ 
+ #else /* !CONFIG_INET_PSP */
+ 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+index e503f3cd6cfe..ea8ddde5cee2 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+@@ -127,6 +127,7 @@ struct idpf_psp_rx_key {
+  *		  see idpf_psp_insert_timeout()
+  * @ins_list: TX keys queued for insertion
+  * @ins_queued: number of keys in @ins_list
++ * @sadb_used: SADB entries used, or reserved by keys queued for insertion
+  * @keys_allocated: RX keys allocated
+  * @keys_inserted: TX keys inserted into the SADB
+  * @insert_errors: TX keys whose insertion failed
+@@ -134,6 +135,7 @@ struct idpf_psp_rx_key {
+  * @keys_removed: SA indexes deleted
+  * @keys_lost: SA indexes that couldn't be deleted
+  * @del_retries: SA indexes retried after a failed deletion request
++ * @keys_refused: TX keys refused, SADB or insertion queue full
+  * @psp_dev: the PSP device, see idpf_psp_register()
+  * @caps: capabilities of @psp_dev
+  */
+@@ -170,6 +172,7 @@ struct idpf_adapter_psp {
+ 	struct timer_list insert_timer;
+ 	struct list_head ins_list;
+ 	u32 ins_queued;
++	atomic_t sadb_used;
+ 	atomic_t keys_allocated;
+ 	atomic_t keys_inserted;
+ 	atomic_t insert_errors;
+@@ -177,6 +180,7 @@ struct idpf_adapter_psp {
+ 	atomic_t keys_removed;
+ 	atomic_t keys_lost;
+ 	atomic_t del_retries;
++	atomic_t keys_refused;
+ 	struct psp_dev *psp_dev;
+ 	struct psp_dev_caps caps;
+ };
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+index 846d5047cbfc..12eee48446af 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+@@ -360,6 +360,7 @@ static u32 idpf_psp_keys_deleted(struct idpf_adapter *adapter, u32 deleted)
+ 	sub = min_t(u32, deleted, max(atomic_read(&psp->keys_lost), 0));
+ 	atomic_sub(sub, &psp->keys_lost);
+ 	atomic_add(sub, &psp->keys_removed);
++	atomic_sub(sub, &psp->sadb_used);
+ 
+ 	return sub;
+ }
+@@ -404,6 +405,7 @@ static void idpf_psp_delete_done(struct idpf_adapter *adapter,
+ 	struct idpf_psp_tx_key *key, *tmp;
+ 
+ 	atomic_add(removed, &adapter->psp.keys_removed);
++	atomic_sub(removed, &adapter->psp.sadb_used);
+ 	idpf_psp_delete_settled(adapter, lost, timed_out);
+ 	if (lost)
+ 		net_warn_ratelimited("%s: %u SA indexes couldn't be deleted\n",
+@@ -661,6 +663,8 @@ static void idpf_psp_insert_late(struct idpf_adapter *adapter,
+ 			continue;
+ 
+ 		atomic_inc(&adapter->psp.insert_late);
++		/* The SA index is used until it is deleted */
++		atomic_inc(&adapter->psp.sadb_used);
+ 		key = idpf_psp_tx_key_alloc();
+ 		if (!key) {
+ 			atomic_inc(&adapter->psp.keys_lost);
 -- 
-2.56.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
