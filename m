@@ -1,65 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454561;
-	b=YRLtTxSSA3xxuEtYnazcbn7PQ5c2nZ+mrDmIcXF0VwAjsoE9M8aYEHDSuhr/I+uGE/Jg
-	 tXa+oIApKmiSxZHBCm/pZF0W0tAyIcjEocQToLuEkX2nxkMHc9Z/cxY8hxtShVCo0ZO0G
-	 4mcMDNASlMaG7UzIYMENjTm3oFVFB7CgHBEiR0YYtdTXt69Si49S4dEvQuXyULvmKAwpQ
-	 rZj4mgg8S0cIsxpSDLe4rFsrbjN3HYaXdqBIomw5G/yPk44lab3mPBKaF+KG7UBg8j7bn
-	 W1/Gz8QTNM8mW1mXAGjW+VF/rIXeEHrDFk6v724uxxyFtGWyuMULHf8NLMaeh6gNd5g==
+	t=1797454574;
+	b=Ca+Vy7f4yvhwhQl3FzUuuVefiHqDHMsjQDaRChTS+qcOSQ1+xLYwNxXZYxD/obW7HyRV
+	 hwLcx8F8OZv4kiR4RRXXTt7xMw2LdmybBqShrqtbntUgF2asq5hDxt2CAhPbU88Pfq1c3
+	 2G7jw1V1cd9kkSIv91Uzb42XHKi5V2qwUBL5ZGkfXZdVNNdOH/Ze+p4NLkidZuygEEiN8
+	 JwYfiBF6K+Cm69UmaqDpQrn8HgSBBDC16WDmBXDNilwp6VNVO7H3P0oivJOAbFFbTLqIw
+	 FrwZKHVAymmLjBRM4fGJ55CiL9V3eIk6cUPQp8z6D6GmE6boTaP5IIX2b093d4a1y1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454561;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Um/cKO07UpFViSMG4un/Q+wCqwB+3VnFeCbbTO1cWbk=;
-	b=rtqsfrRBfWkTZS1hTNqtF/sTPMr4eeIxqaWOTDBi5yHX2GqAWTofFQ9rTJbfowlmVbQM
-	 9vExCpUXkPI3kiubP6aCDX0QCscHlQq6Qqo10zM32j5+iHHjOxcqV6/jpsxnfSWGYgQQN
-	 Z/V9b73/s9hMf13BCqXKX18w069PFYMeX+RjjOIn27nJNWpL4QigPpTkvo8Akn5qp3Fa4
-	 PFe9orjDJBObIWcZXx4PF/jYYzk33/AnzSyKdiVf+MewyIRv1myWVUqDnPgUWErRbjZ4H
-	 d4XfQOWNzxOHXcOcA6aOLZgYKQYclgkbE5c6sjZ1MqEG352IZs24IqV56OiCBg8ukcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454574;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Qss206RU7iU49ZnC1FGbiXRKDhyKK9MWguRBfu6RmqQ=;
+	b=Zi2L3VrTQkj53Lc7QzhfUrc8eJOP/rRvRNgVR9xMvpspSw3xwIJdgWuaIs0Vq7k7X4hF
+	 1V+k0gb71dHFITkCcjcPSRuKzb6XwEXn1Pdzll4jeMidwKODSSY/bzHXFE3OoX5DeN7++
+	 W1ey/rb0sDFp4wPm88epVj8YzYhsiwm6WmC5WsBInXKE6himlTQjS2od776r8gxr2tcIt
+	 zPDywG8G4cHw6XI2uthBac1GG5TdUiR+AHVqY76YXtVMFI6hpET+y8CzR8DwbxmBjV+pC
+	 +/XLtpdGi9l4tVW2RuT8RJcfPjKpz8jjhuN4pYmBBC80ns727UdBdL809dDnnQQzrew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRT4k6jd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=e+cHgLuR;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66216606A33F;
-	Wed, 16 Dec 2026 20:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C05B606A33B;
+	Wed, 16 Dec 2026 20:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C05B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRT4k6jd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE40D1F00936;
-	Wed, 16 Dec 2026 20:56:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454561;
-	bh=Um/cKO07UpFViSMG4un/Q+wCqwB+3VnFeCbbTO1cWbk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZRT4k6jdyiiJ/YfK/bCK7Vmg9F7FD1Aty+p2ggF/Qb82Ns1AjQfNr8ul+3m9+9311
-	 rD+fBLwHLsRZ/fMwlu1BrGp63jkOdiS+i7c5W0qZBSzrFvFvYBH7st2119cqwMsLNN
-	 vXHpee/UpB8OuyanWCwaQEj76Vs2aklvD/8+v/C/u89do/d+OVCKXqGm52cpX0jL1n
-	 MXSBvn/+Hpzo7aBrBlLtRs07f2XQjsBWRysuqjrJRfb1+M6jk+JvPIvvh4/lJuF7iI
-	 DERExy+fGOHMSSstMbuDtbY2DxE1vnvmnED68ChmP3kheMGL1O4OdKTDBHUbtVVfjy
-	 5x191ekW+A9vw==
-Date: Wed, 16 Dec 2026 12:55:59 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, Volker Diels-Grabsch <v@njh.eu>,
-	David Howells <dhowells@redhat.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
- is unavailable
-Message-ID: <20261216205559.GA11875@quark>
-References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
- <20261215201803.GC3183571@google.com>
- <ayGvDIXL4yrTgF5U@kernel.org>
- <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
- <20261216193144.GA2008@quark>
- <e9e7c29f0bf5725adf4522017f05905d84b5947f.camel@linux.ibm.com>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=e+cHgLuR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=Qss206RU7iU49ZnC1FGbiXRKDhyKK9MWguRBfu6RmqQ=; b=e+cHgLuRnvqaI53L9ZD8ko57lp
+	FeVkAxcaVerKeyWoCVjJDuOAoKMjnjevI4GyEL5Lmi0hgb5lWUKLUm8knbhEXdbQfSXLVuzHvG2A7
+	dgNFUEJ20o4k3kaH30bd+rfJUFkHhhC2V58x7VUtJ/5HozYxItIe82z1yN68JWO0u2hgr88xx8SVR
+	rJAvWC6lNAujhHGtEScBNo18fVigXXWalqC7QBSKQE8yBPSfzrqdvqlZiRFeVOV/DRCSOlAm+Zr00
+	3i/rmp1Xpx+ckuRJE7nKDhaPSyls3TsSqkBAfdB68z5UF9rX6m8ENuNhNywaDNR/7yrXPw75J3dUi
+	xRkIhRghwOHBqsz8NJZAfuUg0etbB+qdOCLIrCyAVKeHueSJ2x3cP4QAxxe1Z4HhNVd7SgMfM5fPH
+	JzEz+W73Ik0u9/IwGCT524TjQLHLIJbxqEF53Zq8y9GGdn1sUEJjLuvoXa40z33onj87QwyMy6d4l
+	nzDIdfDqxNPEI0Eotmq7YDwj;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdw2j-00000003pGL-3sc6;
+	Wed, 16 Dec 2026 20:56:09 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 12/24] smb: client: add cifs_server_wait_for_exit_ms()
+Date: Wed, 16 Dec 2026 21:54:04 +0100
+Message-ID: <c67dcd469c2153b82c1951a75c11dda9331d5dba.1797453368.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797453367.git.metze@samba.org>
+References: <cover.1797453367.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,57 +75,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <e9e7c29f0bf5725adf4522017f05905d84b5947f.camel@linux.ibm.com>
 
-On Wed, Dec 16, 2026 at 03:16:53PM -0500, Mimi Zohar wrote:
-> On Wed, 2026-12-16 at 11:31 -0800, Eric Biggers wrote:
-> > On Wed, Dec 16, 2026 at 11:58:07AM -0500, Mimi Zohar wrote:
-> > > With this patch, encrypted-keys can load even when "cbc(aes)" isn't available at
-> > > init time, and cipher allocation happens later when encrypting or decrypting a
-> > > key. However, if a system loads encrypted-keys and then enables
-> > > kernel.modules_disabled=1 before those crypto modules are loaded (and they
-> > > aren't built in), wouldn't "cbc(aes)" remain unloaded — potentially breaking
-> > > existing setups when an encrypted key is actually used?
-> > 
-> > kernel.modules_disabled=1 is rarely used, and anyone using it is surely
-> > quite used to maintaining the list of modules that they explicitly load
-> > at boot.  So I would be surprised if this issue is blocking.  I don't
-> > recall people raising this with any of the other uses of the traditional
-> > crypto API, which is fundamentally based on dynamic loading.  There are
-> > many other examples where crypto allocations in initcalls have been
-> > removed, and this issue hasn't gotten raised.
-> > 
-> > If it's truly a real problem though, then this is just yet another
-> > example of why directly-linked library functions are better...
-> > 
-> > Note that the AES-CBC library is available in 7.3 and later.  So we
-> > could go ahead and switch encrypted-keys to it on mainline, but with two
-> > caveats:
-> > 
-> > * The change won't be backportable to earlier kernels, as the AES-CBC
-> >   library has a lot of dependencies.
-> > 
-> > * The AES-CBC library is currently slower than crypto_skcipher on some
-> >   platforms, as not all the arch-optimized AES-CBC code has been
-> >   integrated yet.  (I am working on it; x86 for instance was done in
-> >   7.4.)  This might be acceptable for encrypted-keys, though.
-> > 
-> > One option is two commits on mainline: one that adds module softdeps on
-> > "aes" and "cbc", and the next which switches to the AES-CBC library (and
-> > drops the module softdeps added by the previous commit).
-> > 
-> > I wrote an experimental patch for the library conversion earlier:
-> > https://lore.kernel.org/linux-crypto/20260707053503.209874-20-ebiggers@kernel.org/
-> > (It may still need some work, and it would need to be resent.)
-> 
-> What do you think about a hybrid approach that can be easily backported for now?
-> Keep the existing aes_get_sizes() so early loading still happens when available,
-> without failing init_encrypted() or needing the AES-CBC library backported.
-> Going forward, we can switch to the AES-CBC library once it's ready.
+It sleeps for at most the given time, but stops early once the
+server is exiting, as cifs_put_tcp_session() and
+clean_demultiplex_info() wake up server->response_q after setting
+CifsExiting.
 
-If you want to do that, sure.
+Use it to replace the msleep() calls in the demultiplex thread,
+which retries after a failed buffer allocation and waits after a
+negative RFC 1002 session response, so that they don't delay the exit
+of the server.
 
-- Eric
+This is also a prerequisite for "smb: client: use
+cifs_server_wait_for_exit_ms() for the replay back-off", so it carries
+the Fixes tag of that patch as well.
+
+Fixes: b8643e1b5253 ("[PATCH] cifs: Do not use large smb buffers in response path")
+Fixes: 665e18794804 ("cifs: Improve handling of NetBIOS packets")
+Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/cifsproto.h |  2 ++
+ fs/smb/client/connect.c   |  6 +++---
+ fs/smb/client/misc.c      | 17 +++++++++++++++++
+ 3 files changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 0d0dd8f85398..e11c31381ee5 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -454,6 +454,8 @@ void cifs_wake_ses_waiters(struct cifs_ses *ses);
+ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
+ 				   struct cifs_tcon *tcon, int aborts,
+ 				   bool nowait);
++bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
++				  unsigned int msecs);
+ 
+ static inline void cifs_put_smb_ses(struct cifs_ses *ses)
+ {
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 67abf18e86d8..cd1248e1a3da 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -690,7 +690,7 @@ allocate_buffers(struct TCP_Server_Info *server)
+ 		server->bigbuf = (char *)cifs_buf_get();
+ 		if (!server->bigbuf) {
+ 			cifs_server_dbg(VFS, "No memory for large SMB response\n");
+-			msleep(3000);
++			cifs_server_wait_for_exit_ms(server, 3000);
+ 			/* retry will check if exiting */
+ 			return false;
+ 		}
+@@ -703,7 +703,7 @@ allocate_buffers(struct TCP_Server_Info *server)
+ 		server->smallbuf = (char *)cifs_small_buf_get();
+ 		if (!server->smallbuf) {
+ 			cifs_server_dbg(VFS, "No memory for SMB response\n");
+-			msleep(1000);
++			cifs_server_wait_for_exit_ms(server, 1000);
+ 			/* retry will check if exiting */
+ 			return false;
+ 		}
+@@ -976,7 +976,7 @@ is_smb_response(struct TCP_Server_Info *server, unsigned char type)
+ 			 * mount context will fail at all.
+ 			 */
+ 			if (rc != 0)
+-				msleep(2000);
++				cifs_server_wait_for_exit_ms(server, 2000);
+ 		} else {
+ 			cifs_server_dbg(VFS, "RFC 1002 negative session response (unexpected)\n");
+ 			cifs_reconnect(server, true);
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index a0e7818d3c8d..197f39c23119 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -1078,6 +1078,23 @@ int cifs_inval_name_dfs_link_error(const unsigned int xid,
+ }
+ #endif
+ 
++/*
++ * Sleep for at most @msecs, but stop early once the server is exiting,
++ * cifs_put_tcp_session() and clean_demultiplex_info() wake up
++ * server->response_q after setting CifsExiting.
++ *
++ * Returns true if the server is exiting.
++ */
++bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
++				  unsigned int msecs)
++{
++	wait_event_timeout(server->response_q,
++			   READ_ONCE(server->tcpStatus) == CifsExiting,
++			   msecs_to_jiffies(msecs));
++
++	return READ_ONCE(server->tcpStatus) == CifsExiting;
++}
++
+ static bool reco_wait_done(struct TCP_Server_Info *server,
+ 			   struct cifs_tcon *tcon, int aborts)
+ {
+-- 
+2.43.0
+
