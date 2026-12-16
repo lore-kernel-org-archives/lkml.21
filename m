@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409154;
-	b=fj+4+EwB7fwFs6Jb9/xiU2swHJRC+Yns3E9aCXNWQa82M0SgyTKSbyZkc5ppiEgeJPjL
-	 KMz4Q+VL5qvxKMXoWIfTinpd2Gug3PMARzxlgsl+BLT6guJoj8rDyZ7raWjqoWZ45XbJm
-	 m7CImvVV3zZ17+l9kFhSlBmvMxiUfhjdGieJRivezTEPllBmLSvsWIMAeGAAHWplRQ46t
-	 JofStERD68DHV4Kpbi6tadewpjhwdrlpeBPguJ6MFCOsUJFyp2O3UppxP94lrC0vVbAL5
-	 BxqgfjJv5xTdIVDGn1DhZ4x32CvN798ZWHZ3V0D1YFr0k8IfQa+AX3KQtWRjYUEquxg==
+	t=1797409157;
+	b=hoE4+6edqwaCalzrFMBKax8d34LyAUmKqaiGWvaPtvOcZIArDxogpcq4uSAm2zlAnnqy
+	 hAtAgO4GrhcRGLspl1dnIYjLA4Iy9QicpZ8SunBN7VFh6u1nN30gERGrOfaMmC7+jgKNX
+	 Ko7PbbSPFn45amUsk5KiIvoTjdFOEaEaSRV5wY4CzYC1Eh00MQal2+qInT2JWJubulvO7
+	 gPHzcWYRPQDQNow8tip2ZEkLePhXNBT+hCKBuH5Ohf78+647dzAvvbEKyVAiHpOZ+ytrG
+	 kK/BuAqtSfZQjphIpeBSXtLUAxX26tBWPj1FGAEkBbwQdGrBRxEMNwxQbdcoeCEsBLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5YVzfSjnrSoI84zqkn72IvDpXl05xhDvydsMZLJG8Jo=;
-	b=OTub0eBROutl7c3ucEJFeCwWjNKPYZq6ISkXwCI/TbLmCxtZm5sMF9uMoyJ237m1NPbn
-	 6iTMdvDrVML7CO6fz+FRDkSdxN+mr0C7tZE0AEvnTCl261qVRaPJdC4MBsxX9Qg2/Qp8Z
-	 YoMA2O1JLTb6y4ww1ap6D9WAFeKwA99PWqyCO2kQo9nWtBX8F3/wf3piyiy6hud4l0Cdk
-	 daDSy62jZZj7hchENNbdEcm8/01PLv6eljAYgtiIeJ0Q1wKxCEdyGZUU5rAcZvXBIDYJx
-	 6EL5dFKvyzMiZixTeVwvdie5dl7xFkgmnlEksfXeCFaByIq6/zqH1dvHhIyWHQPHiYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409157;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lv1r2DdLzZSEy64DdiY3AwbwkTDWmSQbWd/b+cdEm2A=;
+	b=4Edj3zSGlMsrpa21flk/fE9s6MNb4xYegS0bT8tYAbWK2x+5DaNuFJ7PTE+7Ux6dkZ/n
+	 VSR1jQCevrdif+tPZgb8xoCQ7Gi82QeR/aArBh/hddYUwZnv6y3oaDerkYuVXaq6h6/Wr
+	 4JY3/W4RbgXLqK4bcICA6Z98NSWj2KrTdPg7N9EKCSv9rzLQVa5Ho3xNCzAISU2LsVJQc
+	 vTisNsl2E2mrNfSWz46wIQvAUWcxaUfZFKr+rJfbnNdWFKEtOeie8IiOJwPekGhqJXe8u
+	 KJH+BdlxCHS2bqZEPj46GApmodz2IMvREUKG8pbcV8r7rfJJwSkRFMIMZviM4J9H02A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUMEysLQ;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUxHjjym;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30ED3606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:19:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30ED3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB64606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUMEysLQ
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b413f6dda6so129300a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:19:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797409153; x=1798013953; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5YVzfSjnrSoI84zqkn72IvDpXl05xhDvydsMZLJG8Jo=;
-        b=fUMEysLQMVuodUTusSro8lUoH+GI/slmewQUIWQAKIHe+684cNBgJfv++bt9bjkBS+
-         K66WwSnPPpdnWaBhQdafgayuSYsuLCbw+qMoXYBvDwh0F2p0n7Zs2rEwY3p4+zkk5Oae
-         ltHwGwRnbTBKzxg1NdpzwBwWzwHDIsmxBaGuIqfwhf8RizhqAzdNoozxLh/2LXObw3bz
-         29SJ6+lYMLZ5gF3toB5FY/lb8FzoCG6paApxv8SixA31ERoRkoqDLJ66VsJhf43aeHRl
-         l7y9hbzA/P3YOOIOAlnZUpPJN3etm4OOiPXfhhuYPsIW8PapIfLLkWyVSMOLcwdTSkfu
-         SRvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797409153; x=1798013953;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5YVzfSjnrSoI84zqkn72IvDpXl05xhDvydsMZLJG8Jo=;
-        b=vwVzVK+ObAIwvbnxZp3eZ3Clym5Wl0yR6zv6fbzkQiJAIoEU/Z1dBKW6NkHcOddWCX
-         LpOQR5IYGa0OzC3nMfduY9TdGXNxS6/EfLYeW9wVcqsO79BU9sTtzYqDc10a5moaFQ1u
-         3aWXvJMPnpKCD7gAcjK1Q/ypzwEVtWa2EOmef4tqtLTInZ6ChzOArWDa0L5FCBO8sxmn
-         EtmxSsilUrlmuO+KKeCU+K9K3LQ2O16dg7hrd4i8llYrvOqbmpfcWhuJ03KkU9UY15B/
-         cjIMpgthBaq10dxsV7wZKg+pf6O5iUtYF/WOLQOuQpoRSLRik1uyjUOp0HTifDcpEstY
-         JFlg==
-X-Forwarded-Encrypted: i=1; AL+hErHJPGKf3q3ggXiHMOUl0QisH1nT14P5lcPWaF7vbl1pRBhUV/deeKQxcY0YE2PLW9zikAvGFkK5PAYQIFM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3jj8RpRtaqqYcG2m62z+7/sPKSYcgBXn9p6r4ZJjcDepgC7+L
-	ALMcnla2RfkkzDYvRB5W+jMFZ6MjzQ5ZnZpGEqGPnxVRXDIm917jKAmuggNk1rOA
-X-Gm-Gg: AZFdTZf/nnX+ymQOpMuWaQW9Acnybg46bTb8c3DAQqQwW0OwVXKSKjH4jTQ8HhflCNz
-	mlNZH69Z4T1wrChUkgZ8OLhmzdUbZOfLLt6o1jj2zCLmEFKJsn47Bn+oxFZTfu9O4KCrzs/A4bH
-	CIG4WMJIg4FnFO8Cu/8vcmH+/ZmYdRZ29MVOxCh+PHw2CVdgmjwYebnihYDQkdUw3qc6vnVwd59
-	i9acxGyGKopSw1wieoxmP25fTSi1XztuIjnDWrgfuHrx7C7Cdg6Xd9rx969HwZjueGmahKXvVmA
-	3eUJtHUV0RbEDEUwlySOciVRylHqPCTmThA+0E7HzICo5LnwXGCA5mCetXHcC4YL9CXFiPN9DAG
-	cCet4iIDJxbyOYPlB/OuwtGV9oa7O8R7BzLMe5oSW/hG9ihujQQsGTu0p/rJMc10OQGmDapC9UA
-	cg+oB2/NN33r22gqPM+NJmy5rVN9Ckhjd4b/e4my5Tx9UHUBk+O0mukn3SVK3ri95U8+P0tB/v8
-	IJ4xdR/f8lYT+uQzeybQtBh5bKFSMu+LFc64W8fo6vDLhRp+RSNQ/4hWxVsjaqs8ewAaHnDo8Bk
-	zK3jqzpqi3MkDt+W3TfaG2Wk7U3YP0eoF7Bs6UqTeWumQoM=
-X-Received: by 2002:a17:90b:394b:b0:3b8:b407:300 with SMTP id 98e67ed59e1d1-3b946057994mr3346531a91.4.1797409153382;
-        Wed, 16 Dec 2026 00:19:13 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc2f8sm8610401a91.11.2026.12.16.00.19.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:19:13 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Li Sheng <wirsbf@gmail.com>
-Subject: [PATCH] accel/rocket: Fix iommu_map_sgtable() return value handling
-Date: Wed, 16 Dec 2026 16:19:08 +0800
-Message-ID: <20261216081908.2909797-1-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUxHjjym
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC68D1F01569
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:19:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409156;
+	bh=lv1r2DdLzZSEy64DdiY3AwbwkTDWmSQbWd/b+cdEm2A=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CUxHjjymM//q609hHZvJcpwtV3W/7/9AL6up7aZcxfUbh+yEjYf/ByQhHbD2wQ0Nr
+	 qypn92kP4GyAUC5pr85XhHwRpsWSM6WGZavemuxdxr3x+oxYHp1J3rzAjWTSOaXqrf
+	 SM8VJtzw79YwSk+stPY6GwACSxfi9fX8u2oFVMItU7g9V9FyCg1lvk/+aAopv5JHAT
+	 Rjb/Klf3+lzaATyKcR2YMLhVyv3r66EtGk+qkCPby99pD3CWjA5TU0M3ePcKGfLnop
+	 Wbsk/Q5zTGzUavd8VoGO/vsJSgVR/zRr6AMj1QwaB9OVlzlMaIKbRwLD9vLzGk2yKC
+	 yz2bpYB1/WGZA==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso1471945e87.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:19:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFXFBPPAcAavEJEnfi03pMhya+HbgccqAFf974KzGQfWgOcKk4D9nOjLyvlFBOol1jgjfbR8PWnrk9YALs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG042B7sMEAqzri4wJBcFl9pF4A8VbGg6ZHN0sbfRJCgep98Oh0
+	UbCyqhVU05OzdPyCaCAuLWXKgjEJpQq/dKrWE5Ja76VKTZOFKy+T2cewzSbr7pLOM6MVsazfZum
+	pMg1GzzKI68rNxWqSrvwjwgZuSmfbmbs=
+X-Received: by 2002:a05:6512:3e16:b0:5c5:93e:ec9e with SMTP id
+ 2adb3069b0e04-5c54dd3e1f7mr429419e87.63.1797409155523; Wed, 16 Dec 2026
+ 00:19:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,71 +59,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261213174812.54542-1-adilov@disroot.org> <20261213174812.54542-3-adilov@disroot.org>
+In-Reply-To: <20261213174812.54542-3-adilov@disroot.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 09:19:02 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+X-Gm-Features: Aa3M54qig7zBqXWNYT4Dsj_zB0fLPSdYaW0LB-PoXMSp7ccMQt3TviOEI5ceU1g
+Message-ID: <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio
+ interface for drivers
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Luiz Angelo Daros de Luca <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-iommu_map_sgtable() returns ssize_t, whereas rocket_ioctl_create_bo()
-stores the return value in an int. On 64-bit platforms, mapping a BO
-with PAGE_ALIGN(args->size) >= 2 GiB causes a successful return value
-to wrap to a negative int (or to 0 at 4 GiB).
+Hi Rustam,
 
-The error check then treats the mapping as failed and frees the shmem
-backing pages without calling iommu_unmap(), leaving stale IOMMU
-mappings pointing to freed pages.
+thanks for your patch!
 
-Store the return value in ssize_t mapped, preserve negative error
-codes, and call iommu_unmap() on a short mapping before tearing down
-the BO.
+On Sun, Dec 13, 2026 at 6:48=E2=80=AFPM Rustam Adilov <adilov@disroot.org> =
+wrote:
 
-Fixes: 658ebeac3351 ("accel/rocket: Add IOCTL for BO creation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
- drivers/accel/rocket/rocket_gem.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+> Add a new interface driver for MMIO connected realtek switches.
+> That is platform driver just like realtek-smi but uses the syscon
+> to get its regmap.
+>
+> Signed-off-by: Rustam Adilov <adilov@disroot.org>
 
-diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
-index 8f802df..2e3a305 100644
---- a/drivers/accel/rocket/rocket_gem.c
-+++ b/drivers/accel/rocket/rocket_gem.c
-@@ -66,6 +66,7 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	struct drm_gem_object *gem_obj;
- 	struct rocket_vm *vm;
- 	struct sg_table *sgt;
-+	ssize_t mapped;
- 	int ret;
- 
- 	shmem_obj = drm_gem_shmem_create(dev, args->size);
-@@ -94,19 +95,21 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	if (ret)
- 		goto err;
- 
--	ret = iommu_map_sgtable(vm->domain,
--				rkt_obj->mm.start,
--				shmem_obj->sgt,
--				IOMMU_READ | IOMMU_WRITE);
--	if (ret < 0 || ret < args->size) {
--		drm_err(dev, "failed to map buffer: size=%d request_size=%u\n",
--			ret, args->size);
--		ret = -ENOMEM;
-+	mapped = iommu_map_sgtable(vm->domain,
-+				   rkt_obj->mm.start,
-+				   shmem_obj->sgt,
-+				   IOMMU_READ | IOMMU_WRITE);
-+	if (mapped < 0 || (size_t)mapped < args->size) {
-+		drm_err(dev, "failed to map buffer: size=%zd request_size=%u\n",
-+			mapped, args->size);
-+		if (mapped > 0)
-+			iommu_unmap(vm->domain, rkt_obj->mm.start, mapped);
-+		ret = mapped < 0 ? mapped : -ENOMEM;
- 		goto err_remove_node;
- 	}
- 
- 	/* iommu_map_sgtable might have aligned the size */
--	rkt_obj->size = ret;
-+	rkt_obj->size = mapped;
- 	args->offset = drm_vma_node_offset_addr(&gem_obj->vma_node);
- 	args->dma_address = rkt_obj->mm.start;
- 
--- 
-2.56.1
+It's really a syscon connection in Linux terms.
 
+The fact that the syscon is actually MMIO-mapped is an
+implementation detail so keep it out of these files.
+
+>  drivers/net/dsa/realtek/realtek-mmio.c | 84 ++++++++++++++++++++++++++
+>  drivers/net/dsa/realtek/realtek-mmio.h | 29 +++++++++
+
+Rename these to realtek-syscon.*
+
+> +config NET_DSA_REALTEK_MMIO
+
+NET_DSA_REALTEK_SYSCON
+
+> +       bool "Realtek MMIO interface support"
+> +       depends on MFD_SYSCON
+> +       help
+> +         Select to enable support for registering switches connected
+> +         through MMIO.
+
+through a syscon.
+
+> +realtek_dsa-$(CONFIG_NET_DSA_REALTEK_MMIO)     +=3D realtek-mmio.o
+
+Dito.
+
+> +#include "realtek.h"
+> +#include "realtek-mmio.h"
+
+Dito.
+
+> +/**
+> + * realtek_mmio_probe() - Probe a platform device for an MMIO-connected =
+switch
+> + * @pdev: platform_device to probe on.
+> + *
+> + * This function should be used as the .probe in a platform_driver. Afte=
+r
+> + * calling the common probe function for both interfaces, it calls a com=
+mon
+> + * function to register the DSA switch.
+> + *
+> + * Context: Can sleep. Takes and releases priv->map_lock.
+> + * Return: Returns 0 on success, a negative error on failure.
+> + */
+> +int realtek_mmio_probe(struct platform_device *pdev)
+
+realtek_syscon_probe() etc.
+
+Also look into Sashiko's ramblings.
+
+Other than that it looks fine!
+
+Yours,
+Linus Walleij
