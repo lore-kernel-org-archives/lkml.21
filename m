@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416629;
-	b=xGaZSx2jecBJ8u69aORaXyPoUF1aSsw7TnhdiyAcUObVdJpG28uDT5UA0onlwE/YmZw5
-	 flhKWEd5+bQ3WWCt4lj+ny5ERHiw1e3sSXynUWFntRJtjxH/7GqyrXtNqFaGxscXMZFL7
-	 92H4EEK65Af99SiJCTGxcoxf5lC2xKAYnnpTurUOKKW7RKe+ZfHiFxQ0/tj1h5LagCLQV
-	 0FexzwjcmwKQ5frfoEoD1pRfHvCifUw2b/s0MUPBbSs+DhGIAyBOfpfYvyIF1tcR1+/DB
-	 0pQJgTnmwNcEYfiikxbAP9Jg43fo3uBGmLaZCYDpspYFFWr3vnfa8YhUUduRt8HARAQ==
+	t=1797416625;
+	b=3ZsgEVVRn4boER9Njvupw/CuH92fwx/z8+wylw9ZVivSqFLnLXS0uIoT6FyQf5tDX4j/
+	 IhViCjO5a3INyWvk+RcS6rwq1T1rVEXItzEeBWyJBQ3+djGthPRcorvK0wQ4h4qJ+oxW9
+	 BJr8XaFW5gSI4plp8MCpDHVspjXnxHlUAWrXVGs/i91OjjnslYDp6s3t+vOcwIPIIIwXd
+	 9763ivqypkyaHAcf9xTtpk0ejoldad7GkcHNPvys2exmvnhgTQAFyXEZP/np2kFsKGMcO
+	 Ga+pZgMtGiwM7B0izu0uTsGE7cIp8vlbRIA2LiENMdYfz3l6D1oznbHvDClBtXzVSCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416625;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=sS0spyYM8BhAOG6l2Sb7xMk6wRQ28mcYGKtUBtsjjGk=;
-	b=VIir2pGPXlPdMub4tD7yafqIv6VL25oxPAZftoe/YbCE9sP8pbBUQEH8t30MGTX5hBxG
-	 0pCIdWuNnCvgrpKQ789BuUXT/FtKBBYZCpDbP6R3Z+sUFQ1iJWDFJ2Z9FDxpNOnnHz1ly
-	 VGst5NRVhbcti6n4NqMS4Cxhs/ptewu02JDZneCPxfwv0r1YCvfhbCDLThLb3ke4x983Q
-	 VzGG7p5cFZbCgj32vTIlRh3x8drK2j64n0i1qwK5QBcbfx0rD7gctY9oqTVBJxOYhPeXi
-	 nltY6jnZf28zLlF0lezeNLEvLdISpzBC3vciJUOjTO7PBCheuKfLBcfvHpIoLRAtryg==
+	bh=f1XYFrUWiCYLLbaeqi4tavy3qc39Y4uU4yh/5SzRQrs=;
+	b=FUUzKyIdGJWPfIn5g7Lo5O+mwRHjtQ4sy7zIk2z4y5hsD9GAySYs3uz7Iy2uL0V0qtWV
+	 vAESndYqhbOHiHdH6lCxXOtcoibWw6lBgaDtF3pmesCBknLH4FNP1qny1iWaLxiEOa+Pl
+	 5Gy+IsSitz5huK9IWUflarz74BMOXuA1KNWZ4wh30sPeYdI6yHlblQS3eEX392FHBft49
+	 tW8I/xW7R5brlARw5IhZg0DXadPG6t5JDej4zPmkPKQrnuFl9EM6psZz6+0U5YY6bCu3z
+	 nM0Qp6grS+xC4WI3lAo/yGVOr4V8OKg8vFc6Lrn+5aSE2j7gV8xgnuoY/6VN9sw0l4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--stani.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EIgKKCJJ;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iZcmMSUC;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE9660A6F48
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE9660A6F48
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDEE606A697
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDEE606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--stani.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EIgKKCJJ
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37beso318924585a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:23:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iZcmMSUC
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921d32919a3so43428046d6.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:23:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797416627; x=1798021427; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797416624; x=1798021424; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sS0spyYM8BhAOG6l2Sb7xMk6wRQ28mcYGKtUBtsjjGk=;
-        b=EIgKKCJJlFFAIwC1nAenasnq3MzQmTYAlY4sAAIPqk6PxCL2dtn4uReNzic50Dkzjr
-         emyFBK5wrqCh5LCJE5OPI8EDTo6Zlinxw0aSWCgcSW4rpvkKrOzC/a0ozrl4Q6gWlroX
-         t5EvgLNHSu2ljjLvidgZXK5yBQrpGC7vhHM/7Yi+hSRe+ZccMauOtqc8/OsjaqQLTBxc
-         7LAVWQmJgVxZ6eequofOL1TIlM39ySfNyGOxKh2DWhYi6HkWsNJ7Rc1qrJ1pPQNA3mqA
-         J7EASEPO5C4t0v97nWydqYUjEG9vhvSX8ATvmaVXAcA2yYGZfikyGsM2Vm3OnWGrJWQK
-         Kg8w==
+        bh=f1XYFrUWiCYLLbaeqi4tavy3qc39Y4uU4yh/5SzRQrs=;
+        b=iZcmMSUCVih0wlSArs5kVRmvOwfti1PmprRW5Y8jAy5qj0D1gTLG/T8I4V1HrWyvPF
+         GZp85YrUuZj64vD3uvKi0LRGhEhv/rP/ZwnMNAENHOOEOgrzeb+PcG9d0nHf5tm/4XJF
+         r4HCrsK2wb3cKABqKuhacuHbGCSLtuSfTN3+7Qh9DQuuQyqh54jpqlGe5zIMCOV0A6YH
+         RypsUwCZI7oz6iKdIn4xevU3ttQ0nXwr1PwzvWca/GpG0/ihFgp+83kzkChG0gNa+XRN
+         4FrJc90RRYTflZpJTkjFZ1rddUM4noYLfj+3dcAvPqNHcO4JTbqfeqcfvHewsf1xtLOM
+         RmqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416627; x=1798021427;
+        d=1e100.net; s=20260707; t=1797416624; x=1798021424;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sS0spyYM8BhAOG6l2Sb7xMk6wRQ28mcYGKtUBtsjjGk=;
-        b=vufzqcAggRxPQHsUfEq3P+/28hFyuBDvKC624GN7mYM00jQtka9Gc1jAJfQBubyV1s
-         ksl8Bdm4ZXwsryZeqhWVofHCA4BKzW3gAEMUrS8Bw2GvYRKutRHMnZB0DfJdRs0ZuJ4f
-         yXCbqKfQ8yfWpazRgzgaBtSYfv8hWm9QXS8VhQ0Zrs0m8pO6g0r1sufq1TznzdBZfJ9h
-         BTRYUMQGrrl1NM9I0t5CtygHasJvBAnbYStE4ikF/hUcRzmyUOj7cte78svZe9l2Nd6l
-         z29PS/9s7LwaRE/71OomV5Z3gNax++z8v551nNOaOwZAddDA9q4YYh+6gkA/QLuS284J
-         HWYA==
-X-Forwarded-Encrypted: i=1; AL+hErEUivHmtdeumWGhx2pMwyhKHL0uduh54dCNkr+atfB8mIW+SW17h8N3RV1o36celL/gh3wzEsBlyAMHIp4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQyQ6nCDSL36tiS7pnG9kocWEk3W0Z62lcSJC3Sy801DfBrpfo
-	aEHt6EbJy2niZ02p3EkhFV2sbKRZREj8echvBUqXAjwBY7T3EdRHN1mbWXr2+Nq9i3cpvS+FNQr
-	Jwg==
-X-Received: from qknpc19.prod.google.com ([2002:a05:620a:8413:b0:940:9275:c508])
- (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a8cb:10b0:93b:e5e9:23d9
- with SMTP id af79cd13be357-94d4762fb6emr286345285a.23.1797416627248; Wed, 16
- Dec 2026 02:23:47 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:23:28 +0000
+        bh=f1XYFrUWiCYLLbaeqi4tavy3qc39Y4uU4yh/5SzRQrs=;
+        b=S57CXhZflSxb0YmmcibybMohvQWRObFRfT7Gep2mtH1WZUSGdKbr8geTas0ncj5Ok/
+         YblZ2UUxIqvYdNhh6GZ1E1pLIeA2m+AhNMIdIbtMQL48XTfzZwDaeMBFTCF68SExbYe+
+         ccZ9QE7k99+arlVqePFo1EZhpZoSCPN9d5X3G1zaDLqU07+E1sF5fGUrbKlNAiZVDbYu
+         rlFcJGp4wPsxbcE+uQNrpFLRS1qWq1CdXHB/xSG1EUyD3XFUs6c/SHOWPJDWEBNdlSpK
+         CxftIVq/Y0BYTX4zY0OIMGalSs2+D86Di49q54+4ZncF8AWlPEQv5gBBx5GQAkItRoKX
+         cuFw==
+X-Forwarded-Encrypted: i=1; AL+hErEy7vJDH2I1kFv3oD+jYtBCDqSoLpZ9tAWh5EVqypTT0zW+NyKbhh5veG7+EDNtEyc2MCi/ACiK7mMwxE8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpW0CnMlMO1CrItRGkNre9D3la0yRkgrBvZbXLvJEVlMFWY47D
+	oW3g8Cw3ZiZwolnci3DjX4RjdyThoN4wjvUJaYfWQSyOORv1jR/nm5bg6x6HZWskB84LcmI3o8r
+	EvQ==
+X-Received: from qvbqm6.prod.google.com ([2002:a05:6214:5686:b0:921:d5a2:54ff])
+ (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:19ec:b0:91e:9b7a:7f12
+ with SMTP id 6a1803df08f44-92436803346mr35075406d6.9.1797416623443; Wed, 16
+ Dec 2026 02:23:43 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:23:23 +0000
 In-Reply-To: <20261216102331.1525250-1-stani@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216102331.1525250-1-stani@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216102331.1525250-12-stani@google.com>
-Subject: [PATCH iwl-next v2 11/14] idpf: psp: add support for psp tx key deletion
+Message-ID: <20261216102331.1525250-7-stani@google.com>
+Subject: [PATCH iwl-next v2 06/14] idpf: psp: add support for psp capabilities
 From: Stan Iliev <stani@google.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -97,559 +97,245 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add support for deleting TX keys from the SADB:
-- Introduce VIRTCHNL2_OP_PSP_DELETE_KEYS (562) and
-  struct virtchnl2_psp_delete_keys_request/_response.
-- Add the delete queue, filled by idpf_psp_queue_delete(): a list of
-  the TX keys whose SA index (hw_idx) must be deleted, which holds a
-  reference on them. No deletion is queued during a reset or remove,
-  as the SADB is flushed then.
-- Implement idpf_send_delete_psp_keys(), which deletes up to
-  IDPF_PSP_DELETE_KEYS_MAX (1018) SA indexes per request:
-  - the SA indexes of a request the CP failed, e.g. because of an
-    invalid SA index, are retried once each on their own;
-  - only the num_sa_indexes_deleted SA indexes of the reply are
-    removed, the others are counted as lost;
-  - a request that timed out is not sent again, as the CP may have
-    processed it: its SA indexes are counted as lost. A late reply,
-    passed by libie to idpf_recv_event_msg(), moves the deleted ones
-    to removed, at most the SA indexes counted as lost. A late reply
-    received while a request is in flight may be the reply of that
-    request once it timed out: the SA indexes beyond the ones counted
-    as lost are held back, and counted once the request settled if it
-    timed out. The counters are reset under del_lock, as the mailbox
-    task runs during the core init;
-  - a request that couldn't be sent is queued again.
+Add support for negotiating the PSP capabilities:
+- Introduce VIRTCHNL2_OP_PSP_GET_CAPS (565), enum virtchnl2_psp_caps
+  and struct virtchnl2_psp_get_caps (64 bytes, sent from the stack).
+- Introduce the common PSP key definitions:
+  enum virtchnl2_psp_key_type, VIRTCHNL2_PSP_KEY_SIZE_V0/V1,
+  enum virtchnl2_psp_domain_type and struct virtchnl2_psp_key_domain.
+- Implement idpf_send_get_psp_caps(), which requests all PSP
+  capabilities, and call it from idpf_psp_negotiate_caps(). PSP stays
+  disabled unless PSP version 0 keys are granted. The granted
+  capabilities are stored in adapter->psp.psp_caps.
 
 Signed-off-by: Stan Iliev <stani@google.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_psp.c    |  44 ++++
- drivers/net/ethernet/intel/idpf/idpf_psp.h    |   3 +
- .../net/ethernet/intel/idpf/idpf_psp_def.h    |  30 +++
- .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 240 +++++++++++++++++-
- .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |   1 +
- .../intel/idpf/idpf_psp_virtchnl_def.h        |  17 ++
- include/linux/net/intel/virtchnl2.h           |  30 +++
- 7 files changed, 364 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
+ drivers/net/ethernet/intel/idpf/idpf_psp.c    | 15 ++++-
+ .../net/ethernet/intel/idpf/idpf_psp_def.h    |  3 +
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 66 +++++++++++++++++++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |  2 +
+ include/linux/net/intel/virtchnl2.h           | 62 +++++++++++++++++
+ 5 files changed, 147 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-index 59a3e45b07cc..ba7e1dc567c6 100644
+index 8d371a3a446a..1164698a7060 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-@@ -100,6 +100,21 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- 		return;
+@@ -18,8 +18,9 @@
+ static int idpf_psp_negotiate_caps(struct idpf_adapter *adapter)
+ {
+ 	struct virtchnl2_crypto_get_caps crypto_caps = { };
++	struct virtchnl2_psp_get_caps psp_caps = { };
+ 	struct device *dev = &adapter->pdev->dev;
+-	u32 sadb_entries;
++	u32 caps, sadb_entries;
+ 	int err;
+ 
+ 	err = idpf_send_get_crypto_caps(adapter, &crypto_caps);
+@@ -51,6 +52,18 @@ static int idpf_psp_negotiate_caps(struct idpf_adapter *adapter)
+ 		return -EOPNOTSUPP;
  	}
  
-+	/* Initialized the first time PSP is negotiated */
-+	if (!psp->initialized) {
-+		spin_lock_init(&psp->del_lock);
-+		INIT_LIST_HEAD(&psp->del_list);
-+		psp->initialized = true;
++	err = idpf_send_get_psp_caps(adapter, &psp_caps);
++	if (err)
++		return err;
++
++	/* The driver only allocates and inserts PSP version 0 keys */
++	caps = le32_to_cpu(psp_caps.psp_caps);
++	if (!(caps & VIRTCHNL2_CAP_PSP_PROTO_V0)) {
++		dev_notice(dev, "PSP version 0 keys not granted by CP\n");
++		return -EOPNOTSUPP;
 +	}
 +
-+	/* Under del_lock: a late deletion reply may be handled meanwhile */
-+	spin_lock_bh(&psp->del_lock);
-+	psp->del_in_flight = false;
-+	psp->del_late = 0;
-+	atomic_set(&psp->keys_removed, 0);
-+	atomic_set(&psp->keys_lost, 0);
-+	spin_unlock_bh(&psp->del_lock);
-+
- 	/* The next PSP device starts at generation 0, the master keys of the
- 	 * CP are learned again
- 	 */
-@@ -111,6 +126,7 @@ void idpf_psp_init(struct idpf_adapter *adapter)
++	adapter->psp.psp_caps = caps;
+ 	adapter->psp.sadb_entries = sadb_entries;
+ 	adapter->psp.saidx_width = crypto_caps.saidx_width;
  
- 	/* The counters cover the time since the core init */
- 	atomic_set(&psp->keys_allocated, 0);
-+	atomic_set(&psp->del_retries, 0);
- 
- 	WRITE_ONCE(psp->enabled, true);
- }
-@@ -131,6 +147,8 @@ struct idpf_psp_tx_key *idpf_psp_tx_key_alloc(void)
- 	kref_init(&key->ref);
- 	spin_lock_init(&key->lock);
- 	key->idx = IDPF_PSP_IDX_IN_PROG;
-+	key->hw_idx = IDPF_PSP_IDX_NONE;
-+	INIT_LIST_HEAD(&key->del_node);
- 
- 	return key;
- }
-@@ -166,6 +184,32 @@ void idpf_psp_tx_key_put(struct idpf_psp_tx_key *key)
- 	kref_put(&key->ref, idpf_psp_tx_key_free);
- }
- 
-+/**
-+ * idpf_psp_queue_delete - Queue the deletion of the SA index of a TX key
-+ * @adapter: private data struct
-+ * @key: the TX key, whose hw_idx is the SA index to delete
-+ *
-+ * The deletion requests are sent by the PSP work, which releases the
-+ * reference taken on @key once the SA index was deleted, see
-+ * idpf_send_delete_psp_keys(). No deletion is queued during a reset or
-+ * remove: the SADB is flushed by the reset, and by the function reset on
-+ * remove.
-+ */
-+void idpf_psp_queue_delete(struct idpf_adapter *adapter,
-+			   struct idpf_psp_tx_key *key)
-+{
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+
-+	if (idpf_is_reset_in_prog(adapter) ||
-+	    test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
-+		return;
-+
-+	idpf_psp_tx_key_get(key);
-+	spin_lock_bh(&psp->del_lock);
-+	list_add_tail(&key->del_node, &psp->del_list);
-+	spin_unlock_bh(&psp->del_lock);
-+}
-+
- /**
-  * idpf_psp_set_config - Set the PSP device configuration
-  * @psd: PSP device
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.h b/drivers/net/ethernet/intel/idpf/idpf_psp.h
-index cf67064ee023..1a49a4961494 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp.h
-@@ -46,6 +46,9 @@ static inline bool idpf_psp_idx_valid(u32 idx)
- 	return idx <= IDPF_PSP_IDX_MAX;
- }
- 
-+void idpf_psp_queue_delete(struct idpf_adapter *adapter,
-+			   struct idpf_psp_tx_key *key);
-+
- #else /* !CONFIG_INET_PSP */
- 
- static inline void idpf_psp_init(struct idpf_adapter *adapter) { }
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-index bb83441bcca3..2a3e99f3ad53 100644
+index 3a9e40284106..0829d0bbd92b 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-@@ -4,10 +4,13 @@
- #define _IDPF_PSP_DEF_H_
- 
- #include <linux/kref.h>
-+#include <linux/list.h>
- #include <linux/spinlock.h>
- #include <linux/net/intel/virtchnl2.h>
- #include <net/psp.h>
- 
-+#include "idpf_psp_virtchnl_def.h"
-+
- /* SA index widths supported by the driver, negotiated per adapter with
-  * VIRTCHNL2_OP_CRYPTO_GET_CAPS, see idpf_psp_negotiate_caps().
-  */
-@@ -33,12 +36,19 @@
-  * @lock: protects @idx and @hw_idx updates, and @tx_queue
-  * @idx: SA index the TX path uses, or IDPF_PSP_IDX_IN_PROG,
-  *	 IDPF_PSP_IDX_ERROR or IDPF_PSP_IDX_DELETED. Read without @lock.
-+ * @hw_idx: SA index of the key in the SADB, IDPF_PSP_IDX_NONE if it has none
-+ * @del_node: entry in the delete queue, see idpf_psp_queue_delete()
-+ * @del_single: delete @hw_idx in a request of its own, after a request that
-+ *		failed
-  * @rcu: for freeing the key after the RCU readers of the TX path
-  */
- struct idpf_psp_tx_key {
- 	struct kref ref;
- 	spinlock_t lock;		/* protects the SA indexes and tx_queue */
- 	u32 idx;
-+	u32 hw_idx;
-+	struct list_head del_node;
-+	bool del_single;
- 	struct rcu_head rcu;
- };
- 
-@@ -75,7 +85,19 @@ struct idpf_psp_rx_key {
-  * @stats: last PSP device statistics read with
-  *	   VIRTCHNL2_OP_GET_PSP_STATS, protected by the PSP device
-  *	   lock, see idpf_psp_get_stats()
-+ * @initialized: the locks and lists below were initialized, the first time
-+ *		 PSP was negotiated
-+ * @del_lock: protects @del_list, @del_in_flight and @del_late
-+ * @del_list: TX keys whose SA index is queued for deletion
-+ * @del_in_flight: a deletion request is in flight, see
-+ *		   idpf_send_delete_psp_keys()
-+ * @del_late: SA indexes reported deleted by late replies received while
-+ *	      @del_in_flight, beyond the ones counted as lost, see
-+ *	      idpf_psp_recv_late_reply()
-  * @keys_allocated: RX keys allocated
-+ * @keys_removed: SA indexes deleted
-+ * @keys_lost: SA indexes that couldn't be deleted
-+ * @del_retries: SA indexes retried after a failed deletion request
+@@ -17,6 +17,8 @@
+  *	     idpf_is_psp_ena()
+  * @sadb_entries: SADB size granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
+  * @saidx_width: SA index width granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
++ * @psp_caps: PSP capabilities granted by VIRTCHNL2_OP_PSP_GET_CAPS, see
++ *	      enum virtchnl2_psp_caps
   * @psp_dev: the PSP device, see idpf_psp_register()
   * @caps: capabilities of @psp_dev
   */
-@@ -99,7 +121,15 @@ struct idpf_adapter_psp {
- 		u64 tx_error;
- 		u64 tx_inv_sa;
- 	} stats;
-+	bool initialized;
-+	spinlock_t del_lock;		/* protects the deletions */
-+	struct list_head del_list;
-+	bool del_in_flight;
-+	u32 del_late;
- 	atomic_t keys_allocated;
-+	atomic_t keys_removed;
-+	atomic_t keys_lost;
-+	atomic_t del_retries;
+@@ -24,6 +26,7 @@ struct idpf_adapter_psp {
+ 	bool enabled;
+ 	u32 sadb_entries;
+ 	u8 saidx_width;
++	u32 psp_caps;
  	struct psp_dev *psp_dev;
  	struct psp_dev_caps caps;
  };
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-index cf4f6ee65fab..6b1b48ddc200 100644
+index 65f7a9f63f90..ba114324d818 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-@@ -339,13 +339,231 @@ int idpf_send_get_psp_stats(struct idpf_adapter *adapter,
+@@ -69,3 +69,69 @@ int idpf_send_get_crypto_caps(struct idpf_adapter *adapter,
+ 	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
  	return err;
  }
- 
++
 +/**
-+ * idpf_psp_keys_deleted - Count SA indexes counted as lost as deleted
++ * idpf_print_psp_caps - Print values inside virtchnl2_psp_get_caps
 + * @adapter: Driver specific private structure
-+ * @deleted: number of SA indexes the CP deleted
-+ *
-+ * Called with del_lock held, which serializes it with the reset of the
-+ * counters by idpf_psp_init().
-+ *
-+ * Return: number of SA indexes counted as deleted, at most the ones counted
-+ * as lost.
++ * @caps: Pointer to virtchnl2_psp_get_caps structure
 + */
-+static u32 idpf_psp_keys_deleted(struct idpf_adapter *adapter, u32 deleted)
++static void idpf_print_psp_caps(struct idpf_adapter *adapter,
++				const struct virtchnl2_psp_get_caps *caps)
 +{
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+	u32 sub;
++	u32 psp_caps = le32_to_cpu(caps->psp_caps);
 +
-+	lockdep_assert_held(&psp->del_lock);
-+
-+	sub = min_t(u32, deleted, max(atomic_read(&psp->keys_lost), 0));
-+	atomic_sub(sub, &psp->keys_lost);
-+	atomic_add(sub, &psp->keys_removed);
-+
-+	return sub;
++	dev_dbg(&adapter->pdev->dev,
++		"virtchnl2_psp_get_caps: psp_caps=0x%08x (PROTO_V0=%u, PROTO_V1=%u, REQUEST_ROTATION=%u, DOMAIN=%u)\n",
++		psp_caps,
++		!!(psp_caps & VIRTCHNL2_CAP_PSP_PROTO_V0),
++		!!(psp_caps & VIRTCHNL2_CAP_PSP_PROTO_V1),
++		!!(psp_caps & VIRTCHNL2_CAP_PSP_REQUEST_ROTATION),
++		!!(psp_caps & VIRTCHNL2_CAP_PSP_DOMAIN));
 +}
 +
 +/**
-+ * idpf_psp_delete_settled - End a deletion request
++ * idpf_send_get_psp_caps - Send VIRTCHNL2_OP_PSP_GET_CAPS request to CP
 + * @adapter: Driver specific private structure
-+ * @lost: number of SA indexes of the request that couldn't be deleted
-+ * @timed_out: the request timed out
++ * @caps: Output buffer for virtchnl2_psp_get_caps
 + *
-+ * The SA indexes reported deleted by the late replies received while the
-+ * request was in flight can only be the ones of the request if it timed out:
-+ * count them once its SA indexes are counted as lost. Otherwise its own reply
-+ * was received, those late replies were stray and are discarded.
-+ */
-+static void idpf_psp_delete_settled(struct idpf_adapter *adapter, u32 lost,
-+				    bool timed_out)
-+{
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+
-+	spin_lock_bh(&psp->del_lock);
-+	atomic_add(lost, &psp->keys_lost);
-+	psp->del_in_flight = false;
-+	if (timed_out)
-+		idpf_psp_keys_deleted(adapter, psp->del_late);
-+	psp->del_late = 0;
-+	spin_unlock_bh(&psp->del_lock);
-+}
-+
-+/**
-+ * idpf_psp_delete_done - Release the TX keys of a deletion request
-+ * @adapter: Driver specific private structure
-+ * @batch: TX keys of the request
-+ * @removed: number of SA indexes the CP deleted
-+ * @lost: number of SA indexes that couldn't be deleted
-+ * @timed_out: the request timed out
-+ */
-+static void idpf_psp_delete_done(struct idpf_adapter *adapter,
-+				 struct list_head *batch, u32 removed,
-+				 u32 lost, bool timed_out)
-+{
-+	struct idpf_psp_tx_key *key, *tmp;
-+
-+	atomic_add(removed, &adapter->psp.keys_removed);
-+	idpf_psp_delete_settled(adapter, lost, timed_out);
-+	if (lost)
-+		net_warn_ratelimited("%s: %u SA indexes couldn't be deleted\n",
-+				     __func__, lost);
-+
-+	list_for_each_entry_safe(key, tmp, batch, del_node) {
-+		list_del_init(&key->del_node);
-+		idpf_psp_tx_key_put(key);
-+	}
-+}
-+
-+/**
-+ * idpf_send_delete_psp_keys - Delete queued SA indexes from the SADB
-+ * @adapter: Driver specific private structure
++ * Request all PSP capabilities, PSP capabilities that are not requested are
++ * not available.
 + *
-+ * Send one synchronous VIRTCHNL2_OP_PSP_DELETE_KEYS request for the SA indexes
-+ * queued by idpf_psp_queue_delete():
-+ * - the CP fails the request if any SA index is invalid: the SA indexes of a
-+ *   failed request are retried once each, in a request of their own;
-+ * - the CP stops the deletion at the first hardware or config queue error:
-+ *   the SA indexes it didn't delete stay in use and are counted as lost;
-+ * - a request that timed out is not sent again, as the CP may have processed
-+ *   it and its SA indexes may be in use by new keys: they are counted as lost,
-+ *   a late reply moves the deleted ones to removed, see
-+ *   idpf_psp_recv_late_reply(). A late reply received while the request is in
-+ *   flight may be its own, once it timed out: it is counted once the request
-+ *   settled, see idpf_psp_delete_settled();
-+ * - a request that couldn't be sent is retried the next time the PSP work runs.
-+ *
-+ * Return: true if SA indexes are still queued for deletion, false otherwise.
++ * Return: 0 on success, negative on failure.
 + */
-+bool idpf_send_delete_psp_keys(struct idpf_adapter *adapter)
++int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
++			   struct virtchnl2_psp_get_caps *caps)
 +{
 +	struct libie_ctlq_xn_send_params xn_params = {
-+		.chnl_opcode	= VIRTCHNL2_OP_PSP_DELETE_KEYS,
++		.chnl_opcode	= VIRTCHNL2_OP_PSP_GET_CAPS,
 +		.timeout_ms	= IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC,
 +	};
-+	const struct virtchnl2_psp_delete_keys_response *del_resp;
-+	struct virtchnl2_psp_delete_keys_request *del_req;
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+	struct idpf_psp_tx_key *key, *tmp;
-+	u32 i, removed, num_keys = 0;
-+	bool single = false, more;
-+	LIST_HEAD(batch);
-+	size_t buf_size;
++	struct virtchnl2_psp_get_caps send_caps = {
++		.psp_caps = cpu_to_le32(VIRTCHNL2_CAP_PSP_PROTO_V0 |
++					VIRTCHNL2_CAP_PSP_PROTO_V1 |
++					VIRTCHNL2_CAP_PSP_REQUEST_ROTATION |
++					VIRTCHNL2_CAP_PSP_DOMAIN),
++	};
 +	int err;
 +
-+	BUILD_BUG_ON(struct_size_t(struct virtchnl2_psp_delete_keys_request,
-+				   sa_indexes, IDPF_PSP_DELETE_KEYS_MAX) >
-+		     LIBIE_CTLQ_MAX_BUF_LEN);
-+
-+	spin_lock_bh(&psp->del_lock);
-+	list_for_each_entry_safe(key, tmp, &psp->del_list, del_node) {
-+		/* SA indexes of a failed request are deleted on their own */
-+		if (num_keys == IDPF_PSP_DELETE_KEYS_MAX ||
-+		    (num_keys && key->del_single))
-+			break;
-+
-+		list_move_tail(&key->del_node, &batch);
-+		num_keys++;
-+		if (key->del_single) {
-+			single = true;
-+			break;
-+		}
-+	}
-+	more = !list_empty(&psp->del_list);
-+	spin_unlock_bh(&psp->del_lock);
-+
-+	if (!num_keys)
-+		return false;
-+
-+	buf_size = struct_size(del_req, sa_indexes, num_keys);
-+	del_req = kzalloc(buf_size, GFP_KERNEL);
-+	if (!del_req) {
-+		err = -ENOMEM;
-+		goto requeue;
++	err = idpf_send_mb_msg_stack(adapter, &xn_params, &send_caps);
++	if (err) {
++		dev_err(&adapter->pdev->dev, "Failed to get PSP caps: %d\n",
++			err);
++		return err;
 +	}
 +
-+	del_req->vport_id = cpu_to_le32(READ_ONCE(psp->vport_id));
-+	del_req->num_sa_indexes = cpu_to_le32(num_keys);
-+	/* del_req->domain stays zeroed: VIRTCHNL2_PSP_DOMAIN_NONE */
-+	i = 0;
-+	list_for_each_entry(key, &batch, del_node)
-+		del_req->sa_indexes[i++] = cpu_to_le32(key->hw_idx);
-+
-+	spin_lock_bh(&psp->del_lock);
-+	psp->del_in_flight = true;
-+	spin_unlock_bh(&psp->del_lock);
-+	err = idpf_send_mb_msg_kfree(adapter, &xn_params, del_req, buf_size);
-+	switch (err) {
-+	case 0:
-+		/* The reply has the number of deleted SA indexes, a reply
-+		 * without it counts all SA indexes as deleted
-+		 */
-+		del_resp = xn_params.recv_mem.iov_base;
-+		removed = num_keys;
-+		if (xn_params.recv_mem.iov_len >= sizeof(*del_resp))
-+			removed = min(num_keys,
-+				      le32_to_cpu(del_resp->num_sa_indexes_deleted));
-+		else
-+			net_warn_ratelimited("%s: short reply %zu\n", __func__,
-+					     xn_params.recv_mem.iov_len);
-+		libie_ctlq_release_rx_buf(&xn_params.recv_mem);
-+
-+		idpf_psp_delete_done(adapter, &batch, removed,
-+				     num_keys - removed, false);
-+		return more;
-+	case -EBADMSG:
-+		/* The CP failed the request, e.g. because of an invalid SA
-+		 * index: retry each SA index on its own, once. On purpose,
-+		 * the SA index of a request of one is sent once more as well,
-+		 * in case the failure was transient.
-+		 */
-+		if (single)
-+			break;
-+
-+		idpf_psp_delete_settled(adapter, 0, false);
-+		list_for_each_entry(key, &batch, del_node)
-+			key->del_single = true;
-+		atomic_add(num_keys, &psp->del_retries);
-+		spin_lock_bh(&psp->del_lock);
-+		list_splice(&batch, &psp->del_list);
-+		spin_unlock_bh(&psp->del_lock);
-+
-+		return true;
-+	case -ETIMEDOUT:
-+		break;
-+	default:
-+		idpf_psp_delete_settled(adapter, 0, false);
-+		goto requeue;
++	if (xn_params.recv_mem.iov_len < sizeof(*caps)) {
++		dev_err(&adapter->pdev->dev, "Invalid PSP caps reply size: %zu\n",
++			xn_params.recv_mem.iov_len);
++		err = -EIO;
++		goto release_rx;
 +	}
 +
-+	/* The request timed out, or failed again on its own */
-+	idpf_psp_delete_done(adapter, &batch, 0, num_keys, err == -ETIMEDOUT);
++	memcpy(caps, xn_params.recv_mem.iov_base, sizeof(*caps));
++	idpf_print_psp_caps(adapter, caps);
 +
-+	return more;
-+
-+requeue:
-+	/* The request wasn't sent, e.g. no mailbox transaction was free. A
-+	 * reset flushes the queue.
-+	 */
-+	spin_lock_bh(&psp->del_lock);
-+	list_splice(&batch, &psp->del_list);
-+	spin_unlock_bh(&psp->del_lock);
-+	net_warn_ratelimited("%s: request not sent: %d\n", __func__, err);
-+
-+	return false;
++release_rx:
++	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
++	return err;
 +}
-+
- /**
-  * idpf_psp_recv_late_reply - Handle a late reply to a PSP request
-  * @adapter: Driver specific private structure
-  * @ctlq_msg: reply, its receive buffer is released by the caller
-  *
-  * libie passes the replies to requests that timed out to idpf_recv_event_msg().
-- * The RX key of an allocation reply is wiped.
-+ * The RX key of an allocation reply is wiped. The SA indexes deleted by a
-+ * deletion reply were counted as lost, see idpf_send_delete_psp_keys(): they
-+ * are counted as removed. The ones beyond the SA indexes counted as lost may
-+ * be the ones of the deletion request in flight: they are counted once it
-+ * settled.
-  * A key rotation reply is logged: the request failed, see
-  * idpf_psp_key_rotate(), so a rotation applied late is handled as one that
-  * the CP did on its own.
-@@ -355,6 +573,9 @@ void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
- {
- 	const struct kvec *buff = &ctlq_msg->recv_mem;
- 	const struct virtchnl2_psp_rotate_keygen_response *rot_resp;
-+	const struct virtchnl2_psp_delete_keys_response *del_resp;
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+	u32 deleted;
- 
- 	switch (ctlq_msg->chnl_opcode) {
- 	case VIRTCHNL2_OP_PSP_ALLOCATE_KEYS:
-@@ -369,6 +590,23 @@ void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
- 			net_warn_ratelimited("PSP key rotation applied after timeout, master key generation %u\n",
- 					     le32_to_cpu(rot_resp->master_key_generation_id));
- 		break;
-+	case VIRTCHNL2_OP_PSP_DELETE_KEYS:
-+		del_resp = buff->iov_base;
-+		if (!idpf_is_psp_ena(adapter) || ctlq_msg->chnl_retval ||
-+		    !del_resp || buff->iov_len < sizeof(*del_resp))
-+			break;
-+
-+		deleted = min_t(u32, le32_to_cpu(del_resp->num_sa_indexes_deleted),
-+				IDPF_PSP_DELETE_KEYS_MAX);
-+
-+		spin_lock_bh(&psp->del_lock);
-+		deleted -= idpf_psp_keys_deleted(adapter, deleted);
-+		/* The rest may be the SA indexes of the request in flight */
-+		if (psp->del_in_flight)
-+			psp->del_late = min_t(u64, (u64)psp->del_late + deleted,
-+					      U32_MAX);
-+		spin_unlock_bh(&psp->del_lock);
-+		break;
- 	default:
- 		break;
- 	}
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
-index 6e7df5c797f2..c8b243fed34a 100644
+index cf82ac9182ef..b1c64575b417 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
-@@ -16,5 +16,6 @@ int idpf_send_allocate_psp_key(struct idpf_adapter *adapter,
- int idpf_psp_rotation_request(struct idpf_adapter *adapter, u32 *cp_gen);
- int idpf_send_get_psp_stats(struct idpf_adapter *adapter,
- 			    struct virtchnl2_psp_global_stats_response *stats);
-+bool idpf_send_delete_psp_keys(struct idpf_adapter *adapter);
+@@ -9,5 +9,7 @@
+ 
+ int idpf_send_get_crypto_caps(struct idpf_adapter *adapter,
+ 			      struct virtchnl2_crypto_get_caps *caps);
++int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
++			   struct virtchnl2_psp_get_caps *caps);
  
  #endif /* !_IDPF_PSP_VIRTCHNL_H_ */
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-new file mode 100644
-index 000000000000..c2be65e541be
---- /dev/null
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#ifndef _IDPF_PSP_VIRTCHNL_DEF_H_
-+#define _IDPF_PSP_VIRTCHNL_DEF_H_
-+
-+#include <linux/net/intel/libie/controlq.h>
-+#include <linux/net/intel/virtchnl2.h>
-+
-+/* PSP key insertion and deletion requests must fit in one mailbox buffer,
-+ * which limits the number of TX keys and SA indexes per request.
-+ */
-+#define IDPF_PSP_DELETE_KEYS_MAX					\
-+	((LIBIE_CTLQ_MAX_BUF_LEN -					\
-+	  sizeof(struct virtchnl2_psp_delete_keys_request)) /		\
-+	 sizeof(__le32))
-+
-+#endif /* !_IDPF_PSP_VIRTCHNL_DEF_H_ */
 diff --git a/include/linux/net/intel/virtchnl2.h b/include/linux/net/intel/virtchnl2.h
-index d0094d58b329..b3609f66761d 100644
+index 9df7e417e2ce..98f6795ae534 100644
 --- a/include/linux/net/intel/virtchnl2.h
 +++ b/include/linux/net/intel/virtchnl2.h
 @@ -86,6 +86,7 @@ enum virtchnl2_op {
  	VIRTCHNL2_OP_DEL_FLOW_RULE			= 553,
  	/* Crypto/PSP opcodes */
- 	VIRTCHNL2_OP_PSP_ALLOCATE_KEYS			= 560,
-+	VIRTCHNL2_OP_PSP_DELETE_KEYS			= 562,
- 	VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST		= 563,
  	VIRTCHNL2_OP_CRYPTO_GET_CAPS			= 564,
- 	VIRTCHNL2_OP_PSP_GET_CAPS			= 565,
-@@ -1988,6 +1989,35 @@ struct virtchnl2_psp_allocate_keys_response {
++	VIRTCHNL2_OP_PSP_GET_CAPS			= 565,
  };
- VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_allocate_keys_response);
  
-+/**
-+ * struct virtchnl2_psp_delete_keys_request - Delete PSP TX keys request
-+ * @vport_id: Virtual port ID
-+ * @num_sa_indexes: Number of SA indexes to delete
-+ * @domain: Key domain, must be zero-filled if VIRTCHNL2_CAP_PSP_DOMAIN was
-+ *	    not granted
-+ * @sa_indexes: Flexible array of SA indexes to delete
-+ */
-+struct virtchnl2_psp_delete_keys_request {
-+	__le32 vport_id;
-+	__le32 num_sa_indexes;
-+	struct virtchnl2_psp_key_domain domain;
-+	__le32 sa_indexes[] __counted_by_le(num_sa_indexes);
-+};
-+VIRTCHNL2_CHECK_STRUCT_LEN(24, virtchnl2_psp_delete_keys_request);
-+
-+/**
-+ * struct virtchnl2_psp_delete_keys_response - Delete PSP TX keys response
-+ * @vport_id: Virtual port ID
-+ * @num_sa_indexes_deleted: Number of SA indexes deleted. The request fails if
-+ *			    any SA index is invalid, and the deletion stops at
-+ *			    the first hardware/config queue error.
-+ */
-+struct virtchnl2_psp_delete_keys_response {
-+	__le32 vport_id;
-+	__le32 num_sa_indexes_deleted;
-+};
-+VIRTCHNL2_CHECK_STRUCT_LEN(8, virtchnl2_psp_delete_keys_response);
-+
  /**
-  * struct virtchnl2_psp_rotate_keygen_request - Request master key rotation
-  * @vport_id: Virtual port ID
+@@ -1845,4 +1846,65 @@ struct virtchnl2_crypto_get_caps {
+ };
+ VIRTCHNL2_CHECK_STRUCT_LEN(256, virtchnl2_crypto_get_caps);
+ 
++/* PSP capability flags */
++enum virtchnl2_psp_caps {
++	/* PSP capability 0 is reserved */
++	VIRTCHNL2_CAP_PSP_PROTO_V0			= BIT(1),
++	VIRTCHNL2_CAP_PSP_PROTO_V1			= BIT(2),
++	VIRTCHNL2_CAP_PSP_REQUEST_ROTATION		= BIT(3),
++	/* If not granted, the domain field of PSP requests is ignored */
++	VIRTCHNL2_CAP_PSP_DOMAIN			= BIT(4),
++};
++
++/**
++ * struct virtchnl2_psp_get_caps - PSP global capabilities
++ * @psp_caps: See enum virtchnl2_psp_caps
++ * @padding: Padding to 64 bytes
++ *
++ * Request and response of VIRTCHNL2_OP_PSP_GET_CAPS. PSP capabilities are set
++ * per function: a capability that is not requested is not available.
++ */
++struct virtchnl2_psp_get_caps {
++	__le32 psp_caps;
++	u8 padding[60];
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(64, virtchnl2_psp_get_caps);
++
++enum virtchnl2_psp_key_type {
++	VIRTCHNL2_PSP_KEY_TYPE_V0			= 1,
++	VIRTCHNL2_PSP_KEY_TYPE_V1			= 2,
++};
++
++#define VIRTCHNL2_PSP_KEY_SIZE_V0			16
++#define VIRTCHNL2_PSP_KEY_SIZE_V1			32
++
++/* PSP key domain types. Types VIRTCHNL2_PSP_DOMAIN_RESERVED_START to
++ * VIRTCHNL2_PSP_DOMAIN_RESERVED_END are reserved for future versions of the
++ * API.
++ */
++enum virtchnl2_psp_domain_type {
++	VIRTCHNL2_PSP_DOMAIN_NONE			= 0,
++	VIRTCHNL2_PSP_DOMAIN_RESERVED_START		= 1,
++	VIRTCHNL2_PSP_DOMAIN_RESERVED_END		= 0x7fff,
++	/* 0x8000 to 0xFFFF are reserved */
++};
++
++/**
++ * struct virtchnl2_psp_key_domain - PSP key domain
++ * @type: See enum virtchnl2_psp_domain_type
++ * @pad: Reserved/padding
++ * @value: Security context used as part of the PSP SPI binding, must be 0
++ *	   if @type is VIRTCHNL2_PSP_DOMAIN_NONE
++ *
++ * Key domains prevent steering attacks: PSP does not authenticate the IP
++ * header, so a compromised VM changing the destination IP address must not
++ * be able to decrypt the packets of another VM on the same host.
++ */
++struct virtchnl2_psp_key_domain {
++	__le16 type;
++	u8 pad[6];
++	__le64 value;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_key_domain);
++
+ #endif /* _VIRTCHNL_2_H_ */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
