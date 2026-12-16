@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437169;
-	b=wkh0t8CWFsVDzUpFabsAaIHLvNu4Z5wC1/B3gcy6ehG6NlIEzkhn4f2/d9y890+9gnvH
-	 5yFq6R8hfLRSMLH5gDM27wO0qHdULv5qn6FAN7QxrU10LTp/axoKH/6D3tg6mLAxp+jwV
-	 knJRnEleJ/L+l8/mNVDVh4FteCPne662/D5ipT2NZ74otbQg43TZyOvBdHgknFp+MwBVF
-	 eSL7cVebxqks7DhU5EBTvFKntoVZAtZp1d6mAQgo8gxegZadjAzLAdZ2MCm+kun5IT+1F
-	 7c/0c1SON8bvgW8MQyTzvIlpu5cAvQwCL+Kml1uKfao0To7tw8t6uF3Z1ZdMVYIjXqQ==
+	t=1797437183;
+	b=HqSVC/D+JfqEiUsfEmItkS5DhljWfA0qoyJtwM6NaeL1uRxaXgK/8MBs0x7LY4RTuMN3
+	 3gkb3bh2qLmcsXqB9cmCsLycLxxbdPLZdBZqYnf3MNfVscJbMztuAnuHRvSmLddhwi+bl
+	 eL2ygMAbXcWyGvdu0RiHFuzVA9gGwQNZbXJl5J7U+me3JyZMs21C6uqYFkLmEgVWUeKT4
+	 ULSpX9z2rzx0EjiFjMRP+/am+rWPJQLSz+gTyfYOgIFeBxI2A0KqynbZZQyJyT7Htktju
+	 sV8Qz+2vG08chXAq6fVFsUjCuh8V8joe5B9ETZRRb4/B9SCk9v934ZrHPps9z3ldsFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437169;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0Z/4f01TterrQ/BeTWB/TSqJO13k4j+XZ/ss/ONwzCc=;
-	b=O1QX8XQeRjwm083USq87TfDsei6OoSPDBsF/CR4Pl3zdW8DMUauCV7OEGukczbanVJDc
-	 cPgjTex5xDJUEPBgFRj4FIJng0VcIv0QCj3TrG9tS7JmtcfhTywQ7k3wPYWqLW/8tPnpd
-	 omOwgrm3WbjUiGEIIPbrsrax9lQQorffVJcmPEah7M/tk1qb7GoAuhnmvO9luoXfudlBS
-	 ZGa9ygYim3WgE2iVoy8ex8B4UvKfEkEWXgjdZ3Mrh+yNR9uxRWiLHMAZ/lIhk827MMrwl
-	 aT/dg5MD04ZiEcFE+sCtygNQ3QsSOhD2eFFxHwe58Kd7swloC3BAJEdpte1OeE2+qow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437183;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=U/JZLtrKjXK3VF4UQMl41xj50L2i88BIfD5iMk/nVB8=;
+	b=M0zV2kFWZa4IOX8eK3kG2+eBCKCU3tmgpFo8gZaLdAZXkQSaMVF5liC51XCm9mymZU5R
+	 QSOxEUaVSlUm8anmU2zXUofsDDVP7d0/UUZBvYcVr9ETiHpz9W/z4WXqLoaIKrfo6t5F6
+	 gFkiyajb5h9v1L7WBpGzaXiGLQRQU87oIQcvO5qR1wYvccnqMOBCRTz3yq29wTHBckUmg
+	 UBYMiNs/iEibgIseNarbz0eMMRh61QinFE0ZG2lunqhChPzV8rBMlIYY7wXG8mYJdgJPZ
+	 nWikp7FpjgLA8sIO8aOY9y8wsj+dQn5G59MjF69CLE+lkLzzNHU4gRQXp4IoD8JL3qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KH0NMxH7;
-	arc=none smtp.remote-ip=109.224.244.29
-Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BEA606A682;
-	Wed, 16 Dec 2026 16:06:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82BEA606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rjlc95fU;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 362E0606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 362E0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KH0NMxH7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797437156; x=1797696356;
-	bh=0Z/4f01TterrQ/BeTWB/TSqJO13k4j+XZ/ss/ONwzCc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=KH0NMxH7c5+TFi1Ick5o6+PZ7cGrZEBDQ+I2Gnb8pyUhZZYEqn70HtKCI97EtcNC1
-	 yJw5rKhpWx2o7z4vvA506Qmh/o/u/SN6VcnA9fPwO3kWiHe6M6g0SnEZZR8+3i3VcF
-	 NIbtQk0KsgnM41cbshZt+O4fkZrtmf8gn5POIYcpUo+yVMToCuI2Fb0i18NNzXshFO
-	 +FiYqRSyS902QMnsstdnprHb/sw6wnEPYfyPw6ogrU72IhZYpjaCRFVImHTqppwe/J
-	 OhtfdloIGdgnT3KCN186BnhJTIK16Pyw1S73YI6VAoYOp5M3ZZEyId/mvfgEk9MxzC
-	 uuozldUqitcJA==
-Date: Wed, 16 Dec 2026 16:05:49 +0000
-To: Rong Zhang <i@rong.moe>
-From: wizard28 <wiz28@protonmail.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Ike Panhc <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] platform/x86: ideapad-laptop: Add battery temperature and manufacture date
-Message-ID: <AmnXPg8yQjryfaHz1PbiaRbbeSM_d0OEomOMnutYNgD8vuGw3-K43Buf1VQCynNNGFW78-Qp8NtvlRJip9ec2Hm8bSl-x4JvBkoAyTJH7co=@protonmail.com>
-In-Reply-To: <7a9f8312efeded305a32dbd480a3ad81e475e3a6.camel@rong.moe>
-References: <20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com> <7a9f8312efeded305a32dbd480a3ad81e475e3a6.camel@rong.moe>
-Feedback-ID: 34868085:user:proton
-X-Pm-Message-ID: 47d27b23a975878b032629296dc7a2cd1593c994
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rjlc95fU
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7295D143D;
+	Wed, 16 Dec 2026 08:06:18 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9693A3F628;
+	Wed, 16 Dec 2026 08:06:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797437181; bh=eJtW1hE8oTgr5KY2fBOqnjnLCFWLjlkVAxCodQUD3oM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=rjlc95fUl6g+mt7UJvzS9qtNYyiL4p4xwjS2GFzJM7hCjHk1OMXo7W6Z066YH+Huh
+	 eFizP9+eNzHE3unTZTFn0NqwOOLxku1TFmlzbwGKyli3HA/XT35SMNmURa7LW0ZcJB
+	 cMwJYdRtqN3vB06qIwYaak8F+BnROb4ZVNLZu+OY=
+Message-ID: <e68352b9-7f0e-406f-80c2-680a239a9839@arm.com>
+Date: Wed, 16 Dec 2026 16:06:12 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,38 +53,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 5/6] iommu: Use the blocking domain for a bypassed
+ confidential vIOMMU
+To: Nicolin Chen <nicolinc@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: joro@8bytes.org, Will Deacon <will@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, aneesh.kumar@kernel.org,
+ Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>,
+ Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
+ iommu@lists.linux.dev, driver-core@lists.linux.dev,
+ Sonang Patel <sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+ shameerali.kolothum.thodi@huawei.com
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <940a7b791a0dd92686f885e0ade80cc75f9a9a58.1796069375.git.nicolinc@nvidia.com>
+ <179675319894.947151.6138163221081549696.b4-review@b4>
+ <13fb5b58-1945-4c4d-9b68-0dd6d048405e@arm.com>
+ <20261211203448.GA3108195@nvidia.com> <axx1rksrpuHf7Yg8@nvidia.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <axx1rksrpuHf7Yg8@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wednesday, December 16th, 2026 at 6:57 PM, Rong Zhang <i@rong.moe> wrote=
-:
+On 11/12/2026 10:14 pm, Nicolin Chen wrote:
+> On Fri, Dec 11, 2026 at 04:34:48PM -0400, Jason Gunthorpe wrote:
+>> On Fri, Dec 11, 2026 at 08:00:16PM +0000, Robin Murphy wrote:
+>>> On 08/12/2026 6:06 pm, Jason Gunthorpe wrote:
+>>>>> [ ... 14 lines skipped ... ]
+>>>>> Linux's model requires a device to either use T=0 or T=1. Aside from MSI,
+>>>>> it cannot use T=0 for normal DMA once moved into T=1 mode, since the device
+>>>>> will have IOVA's that are not valid in T=0.
+>>>>>
+>>>>> A strict IOMMU_RESV_DIRECT region sets require_direct for the device. One
+>>>>> such region is the MSI doorbell RMR that the VMM creates for an accelerated
+>>>>> vSMMU. The core then refuses the blocking domain for that device, and the
+>>>>> IOMMU fails to register. At release, the core also moves such a device to
+>>>>> an identity domain. Skip both for a device behind a bypassed vIOMMU. This
+>>>>> vIOMMU is not in the DMA path of the device, so it needs no 1:1 mappings.
+>>>>> Keep require_direct as reported by firmware, for a future paging domain.
+>>>>
+>>>> This argument gets a bit lost.
+>>>>
+>>>> We need to decide what RMR even means for a CC device. IMHO RMR is
+>>>> supposed to mean a translation that is continuously in effect from
+>>>> boot and into the OS. The only translations that could possibly meet
+>>>> that have to be T=0, so implicitly a RMR must be describing a T=0 DMA
+>>>> as well.
+>>>>
+>>>> It has to be this way because the T=1 translation MUST be blocked
+>>>> during the period of LOCKED -> RUN, so it is nonsense to ask for a RMR
+>>>> on the T=1 space.
+>>>>
+>>>> Thus if RMR only applies to T=0 traffic, by our definition, then we
+>>>> should ignore it in the vIOMMU driver that handles only T=1 traffic.
+>>>
+>>> At least in Arm CCA terms, I would go as far as loudly rejecting any RMRs
+>>> associated with a Realm SMMU at all as a firmware bug.
+> 
+> In that case, maybe arm_smmu_rmr_install_bypass_ste() should error
+> out for T=1 vSMMU, instead of silently skipping?
 
-> FWIW I've started to test this series since yesterday. It overfit BAT0
-> and hence didn't work on my device whose battery is BAT1. I am not in
-> favor of adding an additional battery extension either. As a byproduct
-> of making this series work on my device, I will take over the series
-> and resolve all concerns from Sshiko (they crashed my kernel!) as well
-> as refactoring the existing battery extension to make it scalable.
+Yes, that is where I believe we should start from, at least. If we're 
+booting up our confidential environment and find we're being told "oh 
+hey here's this unidentified device you didn't necessarily ask for and 
+by the way you must give it uninterrupted access to all your private 
+memory at all times", does it really seem like a good idea to blindly 
+accept that?
 
-Hi Rong,
+>> I would love that, unfortunately we still rely on RMR to setup the MSI
+>> mappings for the guest due to the unresolved issues over there..
+>>
+>> Ah, but maybe we just shouldn't do that anymore?? If there is no T=0
+>> vIOMMU then we don't need the RMR!
 
-Thank you for testing this. Patch 1/2 says it only extends BAT0 because
-that is the only battery name I could test, so it should not
-attach to a battery named BAT1.
+Right. the VMM still needs to do all the host-side S2 IOMMUFD stuff to 
+marshal T=0 traffic same as any regular Non-Secure assignment, 
+accordingly with however it's doing any kind of interception and 
+rewriting of MSI address/payload data, but all of that is invisible to 
+the Realm itself, since the Non-Secure (T=0) address space is entirely 
+separate from even the Realm (T=1) view of shared pages from NS PAS.
 
-I'm fine with dropping the second extension and folding this into the
-existing one as I mentioned in the cover letter.
+Also remember that IORT RMRs can't specifically express "MSI" regions 
+anyway, so it would take some pretty grotty hacks in the IORT code to 
+attempt to guess what might mean what beyond the existing hard-coded 
+HiSilicon quirk.
 
-Could you share the oops or dmesg from the crash? If your machine has
-no battery named BAT0, my series should not have registered anything,
-so I would like to understand what triggered it.
+>> Nicolin what do you think about that from a qemu side?
+> 
+> I gave it a try. QEMU uses a separate model/driver for a T=1 vSMMU.
+> It can just skip the RMR in IORT, while a regular T=0 vSMMU should
+> still expose one.
+> 
+>> Though I heard rumors we might see T=1 MSI down the road, so we'd have
+>> to really fix the MSI troubles before we get there.
 
-I'm happy for you to take it from here, as you have the BAT1 machine and
-a plan for the refactor. This is my first series, so I'd also welcome
-any pointers on what I should have done differently. I can test your
-version on my 82KU which has a single battery named BAT0 and review it
-if that helps. The GSBI details from my series (temperature offset, date
-decoding, buffer length) should carry over.
+As I've said before, T=1 should actually be much less of a concern, 
+because the fact that the MSI-X capability is locked means that 
+VFIO-style interception is then impossible from the host side anyway. 
+The VMM just has to make sure that whatever the Realm might program into 
+the endpoint will work, which means the only real option is presenting a 
+vITS topology which can just be statically mapped to the underlying 
+Realm ITS(es) at S2 (and the main issue is getting the Realm ITS driver 
+to agree with the RMM/host about EventIDs).
 
-If you reuse my code, could you credit me with a Co-developed-by tag
-(or keep me as the author of the patches you build on)?
+Thanks,
+Robin.
+
+> We have some shared interest with riscv, as you might remember:
+> https://lore.kernel.org/linux-iommu/atoeGhJkcgy2G1tO@orel/
+> 
+> It'd be nice that we should push it forward eventually.
+> 
+> Thanks
+> Nicolin
+
