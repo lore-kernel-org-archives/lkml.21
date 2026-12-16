@@ -1,147 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797421303;
-	b=tLanZzyC7AW+/jiDN6ItGmq2EoVEMN+o2bBOIWPHwHXjXWTbcRMjBqWtAuEpvGBZhLoy
-	 ddktoq9s4Ttz7NTtE76Eund0PhgF6hFBzunVXzeCnanD/yXnyOUgx8WJCjmLYU3vpMDiM
-	 DCiOE8/IRqsTzs9gwxk1eH/XKhcHNBZimNGlCaz4B1nYqvQ1ICrSsh40ANRx0atH9Lg4f
-	 sEgxLrXqTfPkgWBCvmddfJE69o10XFeGaFvXM+iPkc3tPyw+JNNm6UBKt1lRX/EE85GF5
-	 Z+vJ6NYzG+TwEyVcgDBIPy9L7ZjaJeOsuXHi4lb7+j1vtna+NZEgVdaIHInj1qLTwHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421303;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YAypx9V0drf3sFdV2uSSE2DfSp1PruHMd8vq7Q20q+4=;
-	b=ZL+c3fnPeKbXu3uyWAKO7OGMgVwK+2YLkUv2FHXdpsxpUBBUVy9UguJYuPW6GUny5hKI
-	 7f9CKRfRl0fHN5nV0gfjjRsDRNSshlt+pOjbUHgP0yG3v5PUUeNB+kOjvUcx1cMSkZPsr
-	 CrA5AxXiGDrBZTKILXyt2fFNziGnAj8l/QCwAoa32n7QFykux+M/jnsxOyMUxD+xCUpkI
-	 CYZdOxDAMFDWHvL77S4LN3S1VGr9I2/dddyNI1SOHGa5aCTA1PG+x/i+v9SyaKKEpEVp4
-	 Dtcq6nEuEM8JSOkD4Oq/zJnAk8C6jNis24RZahZTzhXgP5taUL+xVbP/RTIFlgIrpTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C2oE+PEC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.30
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012030.outbound.protection.outlook.com [52.101.53.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797421319;
+	b=jlRlVejSOkWYMkEJukpcObfGN1SKowyp8lIocNtxE0qSuKeWJOXPJ0TOlrG0CBMBl/fi
+	 s1zUa7+ln9XIyVIhqM2yjgIhH+28pUeCrcvMbSlEFsvu+F9BxJcSCXOXC0v9wAKrxC1hC
+	 nx44GSNuMjzokHgI3gsUmn1ipAMQbB/c949T9LS7qCy70+DoNyYrFdTygeKTASuvvPlZM
+	 kCpjthRshW02P0rkNe+aYKeiQlINw4O35OG5g7EM2KQjYaIa8BCGzh+Ohk2dLQxNrilJV
+	 u0qb//6+2CfHd9oHsu2Pb7Ps/SO6CdxZNfxBVxvWmYntI6BOmLc9eoGy51IC6DrTE7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421319;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=3XiPv68pqToqa5Jqqp7wFiK+SNyMPwbroSERWz2xQdY=;
+	b=1lhbLRAL1XZ3HImbNaRMGv/By5CLcK7tKvwQZFQmEpseB/Jh6QKSyXRyZM+SOepslhoT
+	 6rxHTePEAhzznk/9dax0m+EXGSuOKIaOdBEZRhp2E0RGUp9ZT/B1TVV87qylaoUytD2X7
+	 cV45E+NW4KJ8QHQAz2CzAKQW+DjmhOE9tpPTFByfBtRS8vJ0R2Rwsk766mliRI8dzVjCQ
+	 Zixn5PHRB2NkIrqsofNnxIrKVSLfRtO08p3lSDvPTPmVlCnmhikDztby/ugDePL77HaeN
+	 6j94lTAXeUY/+nmGBBpEpJ8WyxNBws98u1IBoQ7Xpw/Y5VvKGKNp0p+JQpAZH8mYgag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUVSTprJ;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A49606A31D;
-	Wed, 16 Dec 2026 11:41:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A49606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D56606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D56606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C2oE+PEC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VHogxaZE7Y6uPmbNo0X0yrA7cozR0Qp2c0xr2OsnjqpiE1hDtgZ1BYMMLwG/dELvid0NKOJY/wb0g1emzRWh53A1GSPC0S6+NeOpQRuQlZQ23h1MS3IvIWCKQD/q35M28QA8HsvSNXDkpPEM4kCAyJ2sTl/m/W5nffLu9nDfPIqZwBoCmY4erbi9hm+10syHWb+22lABFB/It7c2KZahiLwsDRt/S4DDRpOpF+CHeQoLFi4s7/XW3n6CBSIErlQaNvAkPAJqZjBd+ZqPhQYqMMJl26aL/M4vfAo6SGcw6Zg0nnpLFjPCRdZcD/VeYoVgZMhNJj7oGXnn2yqEE0IKxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YAypx9V0drf3sFdV2uSSE2DfSp1PruHMd8vq7Q20q+4=;
- b=gmDqwwRxmRGOeMeaWxrk4Nu9KLWuyK4CA8NVlI45dgSOky5gjgc23STQwD4lC2jGySa5AaN/VsLsKmI88aJfMBcrqeXs3POHZT+ssLcD3rxx9kax3C8/ZPFYtTLWhlevl2b781AyJuQte+M0fAWrWZe5QEfkdLh6Z5eoaB6IaFKd2TX6s9rzFgTTHbYGUktSe+OuB12wa5jX5O0pHnkWQ1ZOJe4LdrfIVsKBYI7Tx6Tk8myzcWRz+jL9DO7oZKx/oG+A3E5aomduk9p/V97hCqyknmXIQYsSkFH7RQEFtOInPjnU5Ei1aTB8Bb26adUVrfkSKJnP77bVpaERSoojeA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YAypx9V0drf3sFdV2uSSE2DfSp1PruHMd8vq7Q20q+4=;
- b=C2oE+PECDWt7ACr76V05u7gYyJsrB/sEgglZOE8O2/KgsIv6WEGOVr9kS/9Hj782OxGDW8rqgdCPodpIpxExVMWfKIeLoIPYvDreHPEMo5a2RAIRHoTzbnLE50ZRTwjajR5RnF5MCATYssxG5gCzGGLrPMNgSZqLTIn6yOeuhTM=
-Received: from BL1PR12MB5302.namprd12.prod.outlook.com (2603:10b6:208:31d::13)
- by PH0PR12MB7079.namprd12.prod.outlook.com (2603:10b6:510:21d::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 11:41:40 +0000
-Received: from BL1PR12MB5302.namprd12.prod.outlook.com
- ([fe80::8c78:e3cc:4ac2:d029]) by BL1PR12MB5302.namprd12.prod.outlook.com
- ([fe80::8c78:e3cc:4ac2:d029%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 11:41:39 +0000
-From: "Deng, Emily" <Emily.Deng@amd.com>
-To: Ziheng Wei <zihengw03@163.com>, "Deucher, Alexander"
-	<Alexander.Deucher@amd.com>, "Koenig, Christian" <Christian.Koenig@amd.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH v3 1/2] drm/amdgpu: bound SR-IOV mailbox ACK clear poll on
- disconnect
-Thread-Topic: [PATCH v3 1/2] drm/amdgpu: bound SR-IOV mailbox ACK clear poll
- on disconnect
-Thread-Index: AQHdjTUnV2mpJVRIIUmdoLvJg+pY9rdfimWA
-Date: Wed, 16 Dec 2026 11:41:39 +0000
-Message-ID:
- <BL1PR12MB5302A33254D66B388E2808388F5E2@BL1PR12MB5302.namprd12.prod.outlook.com>
-References: <20261216081159.412983-1-zihengw03@163.com>
-In-Reply-To: <20261216081159.412983-1-zihengw03@163.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-16T11:41:36.0000000Z;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
- General
- v26;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BL1PR12MB5302:EE_|PH0PR12MB7079:EE_
-x-ms-office365-filtering-correlation-id: f2d28f38-30b4-4906-8269-08df5b698ca0
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|38070700021|10067099003|261021121427099003|261021123027099003|261022113327099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
-x-microsoft-antispam-message-info:
- D6QiG+NAeyXCUqTsc94AqJQry2/3MyuLZM9jUT/a0yYLtf5YgPPMFr57AK7jLB5kNDmfi37LdOxetY00bVFMBNSlBwmlgss3COszATwsxReb1VwOvPFkRmMUQK+T8VWNRJFD3SFvGL9QcNklqCINl2XeeBQS/KNoChljxYGOF8BQ+Jj73pfOL/ZaFbrbkLCm2dlesJeB7/NhAEOOL2E+uP1BJWMDGwU0c178KXtH5mL9bQN4wvPi0CNGQQCtfSoXSDKxudH1fxwpvWmybLWAnY36z7vrIT6BzO31KfE3D4Kks9GQISy2VlsXk8lralVb2kNiTv9WYw5IrDHJEFDyrudCHqNV81VDQ6hHqlAczYIGcFONpe6qzqM7KQaU/7YlQ+Xe04nDsnYlFbrDKvTWWG+vK2vpdqY48eZZNj6TAkSHYJaF20tOTrCho6lg/cMQxtsoDMtPbfTEBle2B/OtQICcu4wWCirI/CZY4RsVWG2y7chZHMDijQFr0QHlJVq1PjeW5VHY4WW68484HCcKJqs7PBhZET0MKrOZgVgs/mYxuufh2db7BnbtbormDD0nAWKe6Yx1Q1oDgaguZ6FAFpyGHDJHgyYlVb+eMU1NND8qOEwkwBKPLqaow6MrIqdQcN96OSqu7cDKvItykXZP0KQYWYbS1N9sm+mARsmxxhI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5302.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261022113327099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?DFmMO77A4x1gmSpv6SryxSPqc8rawcBog/mBokAV8VPV1spVf1WqZ/cCgg/j?=
- =?us-ascii?Q?pcoAOgND+IEeYOx2qR8GETRXnQa38gO/adocevbYkDEMNtBhtpDHffRYg1/3?=
- =?us-ascii?Q?n4UUaMNeaYESsmFqpFVzvL1ee2Q/EKRbg7rrvNhvWVZLLjmpR8A1xOo51xS0?=
- =?us-ascii?Q?EhIKnAYLZz8pnIWHI3hkzBnYhnhmNEMGoe1khXIgb/Q+1PW7WXxB9RkJnMHq?=
- =?us-ascii?Q?KQlF/ELkbGRL5UtYlo/xTAiolpa/D27P4rjAgP+PoPXq9ViWmiFwQ1gXADX9?=
- =?us-ascii?Q?6l4A+9mXA6obg5qizG1zW7XUfZdyP2sXO6VXlr+fLrYnlaJYWy4OkiAESYzf?=
- =?us-ascii?Q?/lbIKHnMkcuFq6Qug1ejRAuYUFkGAOnV9duIrF2SgaOlmaeW4S3P3e4e1twI?=
- =?us-ascii?Q?rfLazTc11jWEuCo4aW1ck10dCBMi7cdwEfiSX7IQ7m5Q7hI0R7vTIG7JP4uJ?=
- =?us-ascii?Q?mByswZbixMjkKh1ZaZ6fPolmRyt2BGnBM5uRcFVva0l/5qixUu5sPO4M2wwi?=
- =?us-ascii?Q?6I2UBY8veYw8FQJfg1LkgkLbBfWrfnrWrtfHOidfAQAB7ghH/LJ1YooTEX54?=
- =?us-ascii?Q?FfZwfzKxNdWXHVr+y6+4Wr46ErJrCpNFndM/b4ZweSYysk0yj9h17TW8emhb?=
- =?us-ascii?Q?YBFZNmJYUf0tlRU6Eh4R/xp4posS+Kf81jhxHl3jg56GiU5PEIXanMC0g9RA?=
- =?us-ascii?Q?CY1vKOm+9ymYWSB4XJlicesoMMYMNPDgpUUqQyV21xHMpW2B8hoefGNnmfK7?=
- =?us-ascii?Q?6JJleisW8tUrjjObmg+jcdUcInLGylwrIaLVl6brWON0Zm2Tz0vCfCMwSLEb?=
- =?us-ascii?Q?3wTX7kf2epohKSzBQO9Y5k2AhHafsqi4h0O7QnEf30v7v2JRzXATH5V3Kp2Z?=
- =?us-ascii?Q?/kOKScIaWiJTsTZ8Iv+MREdVmFmcUW17VzLe6WsD42yD/V+ZzJtqEq0HhMZ4?=
- =?us-ascii?Q?sHTHde7JpsE0n2DO5HkylJ8bXMkSzRnu+R5DhFPKKpvAsTqI43qrA2AYEhy6?=
- =?us-ascii?Q?hz9ac8j1ZcVyZLviEbRLGY45ULqgEvhjojWmvqI1sKjIxHcvD+jARWKhSZBd?=
- =?us-ascii?Q?deZRZ8D9HUFG3sNESTeWFYQju3jsk4ovl5nCnSz2FyAhtpilwuZ+NgTs2FYJ?=
- =?us-ascii?Q?AjoSXQ4MsNEO2LH0cJ/pkc08gqW+4TK935EspZu44jeLG9j+6RjwjWkLUgoW?=
- =?us-ascii?Q?CdTc8tboumbvYGrs6fGN8pu9qiWlL2j8+STBpzJ8BHyI1bKLAMkuLUBX9fXf?=
- =?us-ascii?Q?4PlT/DinbLOKCpsfxD2PciDTDVM7jmhMFku6fdj842KFFK98M4L0jwvIwAmG?=
- =?us-ascii?Q?Poro0KNhfBy6rIlvClK1l0sNi3CGFMY2ypKuaS6ULdsE+iH4xDIk23Ks2x5s?=
- =?us-ascii?Q?OKQb+Pxotqdsxoxsh6eAffly5on4cORKD6NF53Tk7BTPqHWAL7lqcmSh5h50?=
- =?us-ascii?Q?lLGherUO7x8+slmEII9+7dPvig3vx0qgJ9LSNpmkqyj/l7W9wvyCQtLHuURM?=
- =?us-ascii?Q?MdsgtaRs0UM0KgqWHZsgjt54Ejcm1oUi7fZkuEwaTtUet9ejudX7m/pBeU1X?=
- =?us-ascii?Q?j0QK6V1jf4kPqkz056SM91XzGD5mHf7QEjFk7eA9bVxEMbkcPGVtDb9T+Rk7?=
- =?us-ascii?Q?+tvD9uDkO/P5QAB+scf06CQBKc8df2vFfp1Y0bxvvDEYJTrfKGjiUzdRgL/u?=
- =?us-ascii?Q?OqW/ks+hIb1mVvICF5DcXtJIoe8lj5ZL5l0RfQbD21xqEPqR?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUVSTprJ
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso1017146a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:41:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797421318; x=1798026118; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3XiPv68pqToqa5Jqqp7wFiK+SNyMPwbroSERWz2xQdY=;
+        b=mUVSTprJxDJ8dyWXV0WkpSzuMRWlpsAqDlvRugv818ili8iH4KramgYLJV6r8V8ejX
+         wSfjCE9czctGCqyvyM39z87rBxJPwTu/B7HkFu95yur6rX9kwO1GABHwcgfFvwQD2Iwn
+         vThX4WIxwS5k2JgXmjeQKs/T9j5FVi30ywJ0FCSMovuZ5N0w9pzatm4luzTQxGHCYMFL
+         FEGTwD/lVB6D6FJmaz2cwf5EdKk7LonLjlUodFtA4wwH6JcMuacPismzwlaQDjZn83vG
+         0D10YI2vFe2lUYQnRp7iDRtUYZ3xU/g7FE/xRlLgknaAzDfZMHi23dPL9okoJ7gaLf4/
+         i+FQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797421318; x=1798026118;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3XiPv68pqToqa5Jqqp7wFiK+SNyMPwbroSERWz2xQdY=;
+        b=JuDMV10pctWEAZPbwQqY3Cj2SAf0FS3lXeajOsiKlF3+1wR1ZCJAgX21mzC5i+u89K
+         Ng+vYtc5HB9U5cW6r27wpA+jGY6wBlvl/EPSxdtsY4V99dIvJNSkRu8nyZXAAC28zvx2
+         6P+qDDum2daosrlEssp0zZZeFVTqi5O2UWIEK3AcAHgBmyZ4g+FZSDcay7XWeVkldOk6
+         7bLKoH4TrhOzVV2AJzQSlbXsewrrXfeUibTpXZPwNCdH5+H1GZiWH+0Xh6/MGH1gBgkR
+         peXXXTlLrm1BbWEmsFJQGIsAZaJk/tDuDPbYMv12bijZfyGTYjpPSWI+93ou5XZ0cYag
+         y8mg==
+X-Forwarded-Encrypted: i=1; AL+hErEOUuUcHXffhRTWCYh/Kp30B7a6u2l0Iz+G+DiL5LcC6WwRmnyeYfe2P9fWDnkSg/X8VewptJlqxtm3lJ8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGh8EHpNKeX6ngikliJ9C5k0+lUamG2P83u7MD8jZr0R+DmFCDf
+	dupuFP6uOys8RGSlnLwHa72YeLuo3AQMATjpjWmJ3EmveEPa7CuiY0tK
+X-Gm-Gg: AZFdTZcmbguD5HSC6QqP62NNyRBZK59afDjLZ3um5EROGrsPfd/lBR0WyErZjknuIYn
+	ZBax/Ll6mNX1Nu/iVPlRaD3kNoQdomk3sB8Omk8E9K5WpP/mcQqd94m+erxcMjdxMIiRex2Hc1D
+	nYFqlpfIiZwrwZZdNIozqHlaCDNYRpvCW3VOrCTfdEq83Q2BY4buwDstxPac+9EK7/8PiY+EsPn
+	3wwX8YUip1mmJ+PAsWfX1l0rXkxC44/Ko2Ht1GzwpEeVfE5JhUA4gLdn38T/l1sOOq9IFboIARW
+	lLxDk7T1tcfi6gUBlfzAzJhWCctXEclt8zAnmX1sZ6/24e4axKJntrAChHKe85JyU6JyLi5JGrI
+	OS0OtbdYwzN9UgtrLzdtbJeVr8Cv2I5btRRFJPA6mrjdeqO+Hby2opIVZLLTCrgrPAnpatgIB6h
+	xXZp771X5z52vRBAnLBnNmY3agbAL8/+43m9UKViunXB1lf5X/gfVNvunu+aoFxw4TTp8VCtupP
+	gqTkt+BoKPv7mx54ulk2YOAJZd1hbojB1i+Y+CEo8fRuediOUleBznrxqarQPQzoitb9XMNETlr
+	QEbQYDvSm/7QUILKFQAjAhrY4S/lM/av79eN/18518m7xOFYWD3BcySyCL5dvxT5jT7eFn/zprJ
+	GmxAiTZOa2R0Vm97QGF7Zx/lUHNrNwtmpnXB79TFImOUs
+X-Received: by 2002:a05:6a20:e290:b0:3f9:9114:8029 with SMTP id adf61e73a8af0-42831cd2ddbmr2200294637.90.1797421316207;
+        Wed, 16 Dec 2026 03:41:56 -0800 (PST)
+Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8b60asm2530184a12.25.2026.12.16.03.41.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:41:55 -0800 (PST)
+Message-ID: <8d07873c-d164-49f1-bac4-5c3a543e7bcd@gmail.com>
+Date: Wed, 16 Dec 2026 18:41:49 +0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,295 +91,258 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5302.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f2d28f38-30b4-4906-8269-08df5b698ca0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 11:41:39.8371
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: F5W/oj4wopNaApHSx1RkObJXn/o5jyFVWLQx5d6UJEN2L0ipVLIHwTe1BBNTIf2c
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7079
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] crypto: sun8i-ce - enable hardware hash padding on H616
+To: clabbe.montjoie@gmail.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, wens@kernel.org, jernej.skrabec@gmail.com,
+ samuel@sholland.org
+Cc: linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ linux-kernel-mentees@lists.linux.dev, shuah@kernel.org,
+ skhan@linuxfoundation.org, me@brighamcampbell.com, jkoolstra@xs4all.nl
+References: <20261209143912.241803-1-woradorn.laon@gmail.com>
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261209143912.241803-1-woradorn.laon@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-AMD General
+On 9/12/2569 BE 21:39, Woradorn Laodhanadhaworn wrote:
+> Allwinner H616 crypto engine supports hardware hash padding, which avoids
+> CPU software padding. This also allows the driver to utilize all MAX_SG (8)
+> source scatterlist entries instead of MAX_SG - 1 (7).
+> 
+> Tested on Allwinner H616 with CONFIG_CRYPTO_SELFTESTS and DMA_API_DEBUG
+> enabled.
+> 
+> Signed-off-by: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+> ---
+>  .../crypto/allwinner/sun8i-ce/sun8i-ce-core.c |  1 +
+>  .../crypto/allwinner/sun8i-ce/sun8i-ce-hash.c | 92 +++++++++++++------
+>  drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h  | 13 ++-
+>  3 files changed, 75 insertions(+), 31 deletions(-)
+> 
+> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+> index 21762bd408e5..2e180479230e 100644
+> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+> @@ -99,6 +99,7 @@ static const struct ce_variant ce_h616_variant = {
+>  	.hash_t_dlen_in_bits = true,
+>  	.trng_t_dlen_in_bytes = true,
+>  	.needs_word_addresses = true,
+> +	.hash_hardware_padding = true,
+>  	.ce_clks = {
+>  		{ "bus", 0, 200000000 },
+>  		{ "mod", 300000000, 0 },
+> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+> index d01594353d9a..08499d1a4acb 100644
+> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+> @@ -201,8 +201,10 @@ static bool sun8i_ce_hash_need_fallback(struct ahash_request *areq)
+>  	struct ahash_alg *alg = __crypto_ahash_alg(tfm->base.__crt_alg);
+>  	struct sun8i_ce_alg_template *algt;
+>  	struct scatterlist *sg;
+> +	int max_sg;
+>  
+>  	algt = container_of(alg, struct sun8i_ce_alg_template, alg.hash.base);
+> +	max_sg = algt->ce->variant->hash_hardware_padding ? MAX_SG : MAX_SG - 1;
+>  
+>  	if (areq->nbytes == 0) {
+>  		if (IS_ENABLED(CONFIG_CRYPTO_DEV_SUN8I_CE_DEBUG))
+> @@ -210,8 +212,8 @@ static bool sun8i_ce_hash_need_fallback(struct ahash_request *areq)
+>  
+>  		return true;
+>  	}
+> -	/* we need to reserve one SG for padding one */
+> -	if (sg_nents_for_len(areq->src, areq->nbytes) > MAX_SG - 1) {
+> +	/* Without hardware padding we need to reserve one SG for padding one */
+> +	if (sg_nents_for_len(areq->src, areq->nbytes) > max_sg) {
+>  		if (IS_ENABLED(CONFIG_CRYPTO_DEV_SUN8I_CE_DEBUG))
+>  			algt->stat_fb_maxsg++;
+>  
+> @@ -326,9 +328,11 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
+>  	u32 common;
+>  	u64 byte_count;
+>  	__le32 *bf;
+> +	__le64 *total_length;
+>  	int j, i, todo;
+>  	u64 bs;
+>  	int digestsize;
+> +	bool hardware_padding;
+>  
+>  	algt = container_of(alg, struct sun8i_ce_alg_template, alg.hash.base);
+>  	ce = algt->ce;
+> @@ -341,6 +345,9 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
+>  		digestsize = SHA512_DIGEST_SIZE;
+>  
+>  	bf = (__le32 *)rctx->pad;
+> +	total_length = rctx->total_length;
+> +
+> +	hardware_padding = ce->variant->hash_hardware_padding;
+>  
+>  	if (IS_ENABLED(CONFIG_CRYPTO_DEV_SUN8I_CE_DEBUG))
+>  		algt->stat_req++;
+> @@ -352,6 +359,10 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
+>  	cet->t_id = cpu_to_le32(rctx->flow);
+>  	common = ce->variant->alg_hash[algt->ce_algo_id];
+>  	common |= CE_COMM_INT;
+> +
+> +	if (hardware_padding)
+> +		common |= CE_COMM_HASH_LAST;
+> +
+>  	cet->t_common_ctl = cpu_to_le32(common);
+>  
+>  	cet->t_sym_ctl = 0;
+> @@ -392,34 +403,50 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
+>  	byte_count = areq->nbytes;
+>  	j = 0;
+>  
+> -	switch (algt->ce_algo_id) {
+> -	case CE_ID_HASH_MD5:
+> -		j = hash_pad(bf, 2 * bs, j, byte_count, true, bs);
+> -		break;
+> -	case CE_ID_HASH_SHA1:
+> -	case CE_ID_HASH_SHA224:
+> -	case CE_ID_HASH_SHA256:
+> -		j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
+> -		break;
+> -	case CE_ID_HASH_SHA384:
+> -	case CE_ID_HASH_SHA512:
+> -		j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
+> -		break;
+> -	}
+> -	if (!j) {
+> -		err = -EINVAL;
+> -		goto err_unmap_result;
+> -	}
+> +	if (hardware_padding) {
+> +		total_length[0] = cpu_to_le64(byte_count << 3);
+> +		total_length[1] = 0;
+> +
+> +		/* 64-bit length for 64-bytes blocks, 128-bit for 128-byte blocks */
+> +		rctx->total_length_len = bs / 8;
+> +		rctx->addr_total_length = dma_map_single(ce->dev, total_length,
+> +			rctx->total_length_len, DMA_TO_DEVICE);
+> +		if (dma_mapping_error(ce->dev, rctx->addr_total_length)) {
+> +			dev_err(ce->dev, "DMA map total length\n");
+> +			err = -EINVAL;
+> +			goto err_unmap_result;
+> +		}
+> +		cet->t_key = desc_addr_val_le32(ce, rctx->addr_total_length);
+> +	} else {
+> +		switch (algt->ce_algo_id) {
+> +		case CE_ID_HASH_MD5:
+> +			j = hash_pad(bf, 2 * bs, j, byte_count, true, bs);
+> +			break;
+> +		case CE_ID_HASH_SHA1:
+> +		case CE_ID_HASH_SHA224:
+> +		case CE_ID_HASH_SHA256:
+> +			j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
+> +			break;
+> +		case CE_ID_HASH_SHA384:
+> +		case CE_ID_HASH_SHA512:
+> +			j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
+> +			break;
+> +		}
+> +		if (!j) {
+> +			err = -EINVAL;
+> +			goto err_unmap_result;
+> +		}
+>  
+> -	rctx->pad_len = j * 4;
+> -	rctx->addr_pad = dma_map_single(ce->dev, rctx->pad, rctx->pad_len,
+> -					DMA_TO_DEVICE);
+> -	cet->t_src[i].addr = desc_addr_val_le32(ce, rctx->addr_pad);
+> -	cet->t_src[i].len = cpu_to_le32(j);
+> -	if (dma_mapping_error(ce->dev, rctx->addr_pad)) {
+> -		dev_err(ce->dev, "DMA error on padding SG\n");
+> -		err = -EINVAL;
+> -		goto err_unmap_result;
+> +		rctx->pad_len = j * 4;
+> +		rctx->addr_pad = dma_map_single(ce->dev, rctx->pad, rctx->pad_len,
+> +						DMA_TO_DEVICE);
+> +		cet->t_src[i].addr = desc_addr_val_le32(ce, rctx->addr_pad);
+> +		cet->t_src[i].len = cpu_to_le32(j);
+> +		if (dma_mapping_error(ce->dev, rctx->addr_pad)) {
+> +			dev_err(ce->dev, "DMA error on padding SG\n");
+> +			err = -EINVAL;
+> +			goto err_unmap_result;
+> +		}
+>  	}
+>  
+>  	if (ce->variant->hash_t_dlen_in_bits)
+> @@ -448,7 +475,12 @@ static void sun8i_ce_hash_unprepare(struct ahash_request *areq,
+>  	struct sun8i_ce_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
+>  	struct sun8i_ce_dev *ce = ctx->ce;
+>  
+> -	dma_unmap_single(ce->dev, rctx->addr_pad, rctx->pad_len, DMA_TO_DEVICE);
+> +	if (ce->variant->hash_hardware_padding)
+> +		dma_unmap_single(ce->dev, rctx->addr_total_length, rctx->total_length_len,
+> +				DMA_TO_DEVICE);
+> +	else
+> +		dma_unmap_single(ce->dev, rctx->addr_pad, rctx->pad_len, DMA_TO_DEVICE);
+> +
+>  	dma_unmap_single(ce->dev, rctx->addr_res, rctx->result_len,
+>  			 DMA_FROM_DEVICE);
+>  	dma_unmap_sg(ce->dev, areq->src, rctx->nr_sgs, DMA_TO_DEVICE);
+> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+> index 468d99bf5bf6..60fdba963023 100644
+> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+> @@ -37,6 +37,7 @@
+>  #define CE_ENCRYPTION		0
+>  #define CE_DECRYPTION		BIT(8)
+>  
+> +#define CE_COMM_HASH_LAST	BIT(15)
+>  #define CE_COMM_INT		BIT(31)
+>  
+>  /* ce_task symmetric */
+> @@ -131,6 +132,7 @@ struct ce_clock {
+>   *				bits or words
+>   * @trng_t_dlen_in_bytes:	Does the request size for TRNG is in
+>   *				bytes or words
+> + * @hash_hardware_padding: Does the hardware support hash auto-padding
+>   * @ce_clks:	list of clocks needed by this variant
+>   * @esr:	The type of error register
+>   * @trng:	The CE_ALG_XXX value for the TRNG
+> @@ -143,6 +145,7 @@ struct ce_variant {
+>  	bool hash_t_dlen_in_bits;
+>  	bool trng_t_dlen_in_bytes;
+>  	bool needs_word_addresses;
+> +	bool hash_hardware_padding;
+>  	struct ce_clock ce_clks[CE_MAX_CLOCKS];
+>  	int esr;
+>  	unsigned char trng;
+> @@ -298,20 +301,28 @@ struct sun8i_ce_hash_tfm_ctx {
+>   * @nr_sgs: number of entries in the source scatterlist
+>   * @result_len: result length in bytes
+>   * @pad_len: padding length in bytes
+> + * @total_length_len: total length buffer size in bytes (8 or 16)
+>   * @addr_res: DMA address of the result buffer, returned by dma_map_single()
+>   * @addr_pad: DMA address of the padding buffer, returned by dma_map_single()
+> + * @addr_total_length: DMA address of the total length buffer, returned by dma_map_single()
+>   * @result: per-request result buffer
+>   * @pad: per-request padding buffer (up to 2 blocks)
+> + * @total_length: per-request message bit-length buffer for hardware padding
+>   */
+>  struct sun8i_ce_hash_reqctx {
+>  	int flow;
+>  	int nr_sgs;
+>  	size_t result_len;
+>  	size_t pad_len;
+> +	size_t total_length_len;
+>  	dma_addr_t addr_res;
+>  	dma_addr_t addr_pad;
+> +	dma_addr_t addr_total_length;
+>  	u8 result[CE_MAX_HASH_DIGEST_SIZE] __aligned(CRYPTO_DMA_ALIGN);
+> -	u8 pad[2 * CE_MAX_HASH_BLOCK_SIZE];
+> +	union {
+> +		u8 pad[2 * CE_MAX_HASH_BLOCK_SIZE];
+> +		__le64 total_length[2];
+> +	} __aligned(CRYPTO_DMA_ALIGN);
+>  	struct ahash_request fallback_req; // keep at the end
+>  };
+>  
 
-Reviewed-by: Emily Deng <Emily.Deng@amd.com>
-
-Emily Deng
-Best Wishes
-
->-----Original Message-----
->From: Ziheng Wei <zihengw03@163.com>
->Sent: Wednesday, December 16, 2026 4:12 PM
->To: Deucher, Alexander <Alexander.Deucher@amd.com>; Koenig, Christian
-><Christian.Koenig@amd.com>; David Airlie <airlied@gmail.com>; Simona Vette=
-r
-><simona@ffwll.ch>
->Cc: Deng, Emily <Emily.Deng@amd.com>; amd-gfx@lists.freedesktop.org; dri-
->devel@lists.freedesktop.org; linux-kernel@vger.kernel.org; stable@vger.ker=
-nel.org
->Subject: [PATCH v3 1/2] drm/amdgpu: bound SR-IOV mailbox ACK clear poll on
->disconnect
->
->Both xgpu_ai_mailbox_trans_msg() and xgpu_nv_mailbox_trans_msg() clear
->TRN_MSG_VALID and spin in an unbounded while (trn) loop until TRN_MSG_ACK
->deasserts. When the PCIe device is hot-unplugged, register reads return 0x=
-ff so trn
->stays asserted, hanging teardown callers such as
->amdgpu_virt_request_full_gpu(adev, false) and any bad-page work synchronou=
-sly
->canceled during device removal. xgpu_ai_mailbox_trans_msg() has no early e=
-xit on
->disconnect or timeout at all, and
->xgpu_nv_mailbox_trans_msg() only exits on 0xFFFFFFFF in RCV_DW0 or
->IDH_RAS_ERROR_DETECTED, which fails if the PF leaves TRN_MSG_ACK
->asserted while the device is still responsive or if RCV_DW0 differs.
->
->Split the pre-send ACK-clear wait into
->xgpu_{ai,nv}_mailbox_wait_ack_clear() and the transmit/poll_ack() step int=
-o
->xgpu_{ai,nv}_mailbox_send_msg() while keeping
->xgpu_{ai,nv}_mailbox_trans_msg() invoking both for .trans_msg and ready_to=
-_reset().
->In wait_ack_clear(), exit immediately with -ENODEV when
->pci_dev_is_disconnected(adev->pdev) is true and bound the ACK-clear wait w=
-ith
->AI/NV_MAILBOX_POLL_ACK_TIMEDOUT returning -ETIME (matching other mailbox
->timeouts and avoiding AMDGPU_RETRY_SRIOV_RESET() retries). Abort
->xgpu_{ai,nv}_send_access_requests*() early on -ENODEV or -ETIME from
->wait_ack_clear() while preserving the existing post-send poll_ack() "conti=
-nue"
->fallback.
->
->Found by LLM-assisted static analysis.
->Compile-tested only on x86_64; not tested on real hardware.
->
->Fixes: 48527e5296ed ("drm/amdgpu: refactoring mailbox to fix TDR handshake
->bugs(v2)")
->Fixes: 3636169cc0e1 ("drm/amdgpu: Add SRIOV mailbox backend for Navi1x")
->Cc: stable@vger.kernel.org
->Signed-off-by: Ziheng Wei <zihengw03@163.com>
->---
->v2 -> v3:
->- Return -ETIME instead of -ETIMEDOUT on TRN_MSG_ACK clear timeout,
->  matching all other mailbox timeouts and avoiding
->  AMDGPU_RETRY_SRIOV_RESET() retries (Emily Deng).
->- Split xgpu_{ai,nv}_mailbox_wait_ack_clear() and
->  xgpu_{ai,nv}_mailbox_send_msg() so xgpu_{ai,nv}_send_access_requests*()
->  aborts early on pre-send -ENODEV or -ETIME without altering the
->  existing post-send poll_ack() "continue" fallback (Emily Deng).
->
->v2: https://lore.kernel.org/r/20261215030755.276310-1-zihengw03@163.com
->v1: https://lore.kernel.org/r/20261214132647.227888-1-zihengw03@163.com
-> drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c | 47 +++++++++++++++++++++++----
->drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c | 43 +++++++++++++++++++++---
-> 2 files changed, 78 insertions(+), 12 deletions(-)
->
->diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
->b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
->index e9e3bf792..fe36e1f52 100644
->--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
->+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
->@@ -126,27 +126,44 @@ static int xgpu_ai_poll_msg(struct amdgpu_device *ad=
-ev,
->enum idh_event event)
->       return -ETIME;
-> }
->
->-static int xgpu_ai_mailbox_trans_msg (struct amdgpu_device *adev,
->-            enum idh_request req, u32 data1, u32 data2, u32 data3)
->+static int xgpu_ai_mailbox_wait_ack_clear(struct amdgpu_device *adev)
-> {
->-      u32 reg;
->-      int r;
->+      unsigned long end =3D jiffies +
->+msecs_to_jiffies(AI_MAILBOX_POLL_ACK_TIMEDOUT);
->       uint8_t trn;
->
->       /* IMPORTANT:
->        * clear TRN_MSG_VALID valid to clear host's RCV_MSG_ACK
->        * and with host's RCV_MSG_ACK cleared hw automatically clear host'=
-s
->RCV_MSG_ACK
->        * which lead to VF's TRN_MSG_ACK cleared, otherwise below
->xgpu_ai_poll_ack()
->-       * will return immediatly
->+       * will return immediately
->        */
->       do {
->+              if (pci_dev_is_disconnected(adev->pdev))
->+                      return -ENODEV;
->+
->               xgpu_ai_mailbox_set_valid(adev, false);
->               trn =3D xgpu_ai_peek_ack(adev);
->               if (trn) {
->+                      if (time_after(jiffies, end)) {
->+                              dev_err(adev->dev,
->+                                      "TRN_MSG_ACK did not clear in %d ms=
-ec\n",
->+                                      AI_MAILBOX_POLL_ACK_TIMEDOUT);
->+                              return -ETIME;
->+                      }
->                       dev_err_ratelimited(adev->dev, "trn=3D%x ACK should=
- not assert!
->wait again !\n", trn);
->                       msleep(1);
->               }
->-      } while(trn);
->+      } while (trn);
->+
->+      return 0;
->+}
->+
->+static int xgpu_ai_mailbox_send_msg(struct amdgpu_device *adev,
->+                                  enum idh_request req, u32 data1,
->+                                  u32 data2, u32 data3)
->+{
->+      u32 reg;
->+      int r;
->
->       reg =3D RREG32_NO_KIQ(SOC15_REG_OFFSET(NBIO, 0,
->
->mmBIF_BX_PF0_MAILBOX_MSGBUF_TRN_DW0));
->@@ -173,12 +190,28 @@ static int xgpu_ai_mailbox_trans_msg (struct
->amdgpu_device *adev,
->       return r;
-> }
->
->+static int xgpu_ai_mailbox_trans_msg(struct amdgpu_device *adev,
->+                                   enum idh_request req, u32 data1,
->+                                   u32 data2, u32 data3)
->+{
->+      int r =3D xgpu_ai_mailbox_wait_ack_clear(adev);
->+
->+      if (r)
->+              return r;
->+
->+      return xgpu_ai_mailbox_send_msg(adev, req, data1, data2, data3); }
->+
-> static int xgpu_ai_send_access_requests(struct amdgpu_device *adev,
->                                       enum idh_request req)
-> {
->       int r;
->
->-      xgpu_ai_mailbox_trans_msg(adev, req, 0, 0, 0);
->+      r =3D xgpu_ai_mailbox_wait_ack_clear(adev);
->+      if (r =3D=3D -ENODEV || r =3D=3D -ETIME)
->+              return r;
->+
->+      xgpu_ai_mailbox_send_msg(adev, req, 0, 0, 0);
->
->       /* start to check msg if request is idh_req_gpu_init_access */
->       if (req =3D=3D IDH_REQ_GPU_INIT_ACCESS ||
->diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
->b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
->index f6e99b07c..cd0d71737 100644
->--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
->+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
->@@ -151,30 +151,47 @@ static int xgpu_nv_poll_msg(struct amdgpu_device *ad=
-ev,
->enum idh_event event)
->       return -ETIME;
-> }
->
->-static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
->-            enum idh_request req, u32 data1, u32 data2, u32 data3)
->+static int xgpu_nv_mailbox_wait_ack_clear(struct amdgpu_device *adev)
-> {
->-      int r;
->+      unsigned long end =3D jiffies +
->+msecs_to_jiffies(NV_MAILBOX_POLL_ACK_TIMEDOUT);
->       uint8_t trn;
->
->       /* IMPORTANT:
->        * clear TRN_MSG_VALID valid to clear host's RCV_MSG_ACK
->        * and with host's RCV_MSG_ACK cleared hw automatically clear host'=
-s
->RCV_MSG_ACK
->        * which lead to VF's TRN_MSG_ACK cleared, otherwise below
->xgpu_nv_poll_ack()
->-       * will return immediatly
->+       * will return immediately
->        */
->       do {
->+              if (pci_dev_is_disconnected(adev->pdev))
->+                      return -ENODEV;
->+
->               if (xgpu_nv_rcvd_ras_intr(adev))
->                       return -EBUSY;
->
->               xgpu_nv_mailbox_set_valid(adev, false);
->               trn =3D xgpu_nv_peek_ack(adev);
->               if (trn) {
->+                      if (time_after(jiffies, end)) {
->+                              dev_err(adev->dev,
->+                                      "TRN_MSG_ACK did not clear in %d ms=
-ec\n",
->+                                      NV_MAILBOX_POLL_ACK_TIMEDOUT);
->+                              return -ETIME;
->+                      }
->                       dev_err_ratelimited(adev->dev, "trn=3D%x ACK should=
- not assert!
->wait again !\n", trn);
->                       msleep(1);
->               }
->       } while (trn);
->
->+      return 0;
->+}
->+
->+static int xgpu_nv_mailbox_send_msg(struct amdgpu_device *adev,
->+                                  enum idh_request req, u32 data1,
->+                                  u32 data2, u32 data3)
->+{
->+      int r;
->+
->       dev_dbg(adev->dev, "trans_msg req =3D 0x%x, data1 =3D 0x%x\n", req,=
- data1);
->       WREG32_NO_KIQ(mmMAILBOX_MSGBUF_TRN_DW0, req);
->       WREG32_NO_KIQ(mmMAILBOX_MSGBUF_TRN_DW1, data1); @@ -192,6
->+209,18 @@ static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev=
-,
->       return r;
-> }
->
->+static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
->+                                   enum idh_request req, u32 data1,
->+                                   u32 data2, u32 data3)
->+{
->+      int r =3D xgpu_nv_mailbox_wait_ack_clear(adev);
->+
->+      if (r)
->+              return r;
->+
->+      return xgpu_nv_mailbox_send_msg(adev, req, data1, data2, data3); }
->+
-> static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *=
-adev,
->                       enum idh_request req, u32 data1, u32 data2, u32 dat=
-a3)  { @@
->-207,7 +236,11 @@ static int xgpu_nv_send_access_requests_with_param(struc=
-t
->amdgpu_device *adev,
->               goto out;
->       }
->
->-      r =3D xgpu_nv_mailbox_trans_msg(adev, req, data1, data2, data3);
->+      r =3D xgpu_nv_mailbox_wait_ack_clear(adev);
->+      if (r =3D=3D -ENODEV || r =3D=3D -ETIME)
->+              goto out;
->+      if (!r)
->+              r =3D xgpu_nv_mailbox_send_msg(adev, req, data1, data2, dat=
-a3);
->       if (r =3D=3D -EBUSY) {
->               dev_warn(adev->dev, "Ras interrupt detected, dropping reque=
-st
->0x%x\n", req);
->               goto out;
->
->base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
->--
->2.43.0
-
+Please drop this patch. It is superseded by 
+https://lore.kernel.org/linux-sunxi/20261216-hmac-v1-0-c8228105579b@gmail.com/T/#t
