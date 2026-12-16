@@ -1,112 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412483;
-	b=3TTZLp+aiCtNkOabC2ow+iFA2O/AuD3qCzHgkgOHwG5ddhnndKTEBixgSM9zxSGXUxzM
-	 c2YxHoqrcVuYOTzHU1Ddy08455M56BchIF/KHFnAi7aAqOezcK4cT/K7HRMtH2IU9Lrz7
-	 PMmw0iZzjby3ZvC3I8blBp+sBFH0q3JToINijpI2fusTNjeTqhOQDnv2MwRVxyA51dFzX
-	 VPwHa7aE/PwRC8B0US5BrfuXdn++PJjz/0UBmrSagp7AQbomvFUO//45GvGUPbkQojvJk
-	 AAjUvVSvw0ZlTSwTHwD0tYQrzLyx3dyXWEPIor2GGgoUzIDPR6IpYdk8t9F6fhfugdw==
+	t=1797412485;
+	b=MBlMqWmhzNIIoKS71tXWWyzCAqkbshkymviqcplhZilqk/3SakUoIY9am32xT2E0OsWU
+	 JxhNPFQ+ZUYJ8EXgqpLG3OJJd9QSJ4o8vRu7zXKhSQIfuijut+9d9xVY4Tqu+sNc94roO
+	 XQYWbNnzHydDxx5vWWVHAkUvyVWeJW4vnrQwdoRp8qVGoobddjkpIJh9xbRo4zoB3Er7I
+	 6l7o+oLytTAajO2/2Gwr+56t/YMH117IV9AZ9024XNlwLQ+IXJ0rCgQ600YxvWmLaMu6T
+	 U1hcTuRVxUBLswZgC+wn/zIKSAmiL62fjyUIBRi2EG+9fxfod/cnWoCR7+CGrm+ePrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412483;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ZvK8GgHfEuFEjMUvRz1F0oEaAFvUhzWon2Cr6XWiyzo=;
-	b=AprR7sk8GcIrdBLDNlI8HLYDC1WeO0o84kp63gwv+/zPHDVfzlKPO2xJeP9WnYNAoIs3
-	 kJJ2Yd9EMESj5eLcSHPAI7OkXmbd21znDzXuf+jzC3oKMhwNt5uX7mWaOK6mTWah6o00u
-	 9PWxBXj6bbzgYAaisk1LVSQk0IHr5foCTiDE8wZrPdafkpGu7321f5k2es6kKbnTmED/t
-	 WBzUdRKp1auKJUs35xP65hChY7FPXkgeW+6n4NeVFZmgreDuPMpHx9D+2ANO5shhxnLBS
-	 YspisWNExD5gnBILBi5E7prps6zlRt288ZKLAGLWdw57Hv5vYKOuD26Kd4HB6oJXwsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412485;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
+	b=F17Gj+e9ClnW08ZnTeIhmPZdWWO6phLh1JuqOuflYQ0Y2xfup8SdCu2e+USiyPkkVtn3
+	 1xEWkPoHnGggMhECVp215lguQv8N/OMocbD2V2tBM6IXwr8wHdSd6V1ECJHJJZHVOpwrG
+	 um80CzbRN0OC8J4ewI2VLhhEXG8mz2BhLKAKVC5CpRsX5fCcSwNfRbRiMwB8p9BLiplz7
+	 CBJEloeF/x90c17+egNPeHuknXSvXh2HTjPGlIGnQngtzSyiBApqPI6ij6QTU24c46X0u
+	 SXLkklrjEG+XOdActPF+QxlfP5Ytl+G5nqI2kfigYnmlISj8+VqxwJKCWZO/fZfhe8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I3zDqYZe;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZIDKb49r;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlTZWOhm;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DBD606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3DBD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 191ED606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:14:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 191ED606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I3zDqYZe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZIDKb49r
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BKNE3034828
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:14:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ZvK8GgHfEuFEjMUvRz1F0oEaAFvUhzWon2Cr6XWiyzo=; b=I3zDqYZeoq5kpzn0
-	rBFt1HBWwlp8FwIig9gQbFfpDc6+fAwdYkcJB2PetQtl6TDs2KjppUIH3LnQKv4Q
-	885CnAHrNwwMaUF2yyQEkjudK2jQF5TgY3Lf/KWPDIooW45P17SUK7S9SyJ3UwkI
-	kVHyt19HPckIzizCq3B8NlzySfc5izFrFVKj18mrMHNClwY/Ph+E5SvXz8AdxKPn
-	FdjbRxrH7f1YlMfEoESLfiwzD8FbctSr5+8quUp2WwCuieshywcYhtEEnAV/s4N7
-	ZuD1b+XnTXOTJ8ougoI3W0EAl40wsOwmGQru4Qhy0M5SKXD0lQXXt605Lnv2Nvov
-	4Bn2cw==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7t0mt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:14:41 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1426c0ee8so25948605ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:14:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlTZWOhm
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1338463f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:14:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797412480; x=1798017280; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZvK8GgHfEuFEjMUvRz1F0oEaAFvUhzWon2Cr6XWiyzo=;
-        b=ZIDKb49r9wxrQVnhO8lhNnfCgTz0CQMPGigioOp9O1Hvtwe/MQbP9pXdAw7uppNRNy
-         0X5Fezntw36NVEEt/qpYTIcl/GQJtncatfF//nfZtmLrKpnhw60ZLcY6LdiVobmMlgf0
-         BdMh5aAow/JbVeyVVPnfTIQJHTEWoEwTqhOg1gziqwQCbHMmMxHHMnXvyapHN0G/BRN9
-         WHzH1chCKuHNtZnrhJPH5165878X+cayMLDpQuapqa+cMOaJlecBdPbiqKSA/4KEx3qJ
-         uKG7ZEmHCRCOCWSr4G7YTqB0PAdjsHnv1/SoeBUusnYUYtYWzQoejfBmul40X3In3x5c
-         4YJg==
+        d=gmail.com; s=20260707; t=1797412483; x=1798017283; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
+        b=TlTZWOhmZaDPPTmpFMHbTFMfGwPBfh1JSi4btFFgQ0V74f3B9jsywFO3cCVM0QWPXc
+         mIq44RO0Yq4GW1jYCYTYJhW4yNGLPHh4vVX1OJGt79VOUfBIcNkBgfCsd4PGSzSa/hua
+         AFNOPjiQ1UGTrkdMNiJwLrgf+L4lgzq53d9x+jiT38LH44nt6KpGrDt0EudP6i/hSYR2
+         q+3i3xRr/sKLC2jlr2UgFFVY5b5b/OTQ+SGAuhPuOZP3+W37S0ch7nKEzPJSsEKFD3kw
+         NLDfHl/+NR7GmYPPmE2za4Ikl62o65q6Ypxkobx4JJEyMtKCMqz+pyyMX75aHDp69GpD
+         Yqpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412481; x=1798017281;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZvK8GgHfEuFEjMUvRz1F0oEaAFvUhzWon2Cr6XWiyzo=;
-        b=MmTSznkpQJ4NIJMUslVNcuVtqibvUTw0tJIwxcbYHWkbkcOQSk9/TvzpRcZTyEXguD
-         fBE8ahVgFKfLHfhoNMY7CVbMpjUjNyHlw0Y4WUZF+A0ZjP368FxfrsEWnghL6d23cy2U
-         OgQXTRoh4o3D4Aoqb8GmQCGsfCM3TDJ46HadI9wFM9RE7toIPjMkPMuoYmGtFwjashZp
-         84mwbn3D8yxRA7eC9GXztCrzZZUHqgs984RfbtxjjtXLpUO8wPCjsGukGLJEq0jrXRnS
-         z4gCiqCHGuG8967YnlbZGvDaXOFA36SccFcfNAMmpgrEAmqPBfa45h47JMN8DqG7CzxE
-         +klA==
-X-Forwarded-Encrypted: i=1; AL+hErHNRezFFEb31JdHudKBw7U+o0onGd5p1g5sHrl6pOAaWoKTNp1bVbm7OrPHKIdTwEZ/SZN9fQ2WUAKvUTU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAe8ahEARGmTB/qeTPvM1xHdDDOS3Ox9TB21i0KtlK2t5ZENtu
-	du7lhsqvlIuz9SyzEV4/wIKdwolJujjcJOTAHzoE4/0cmnM1nafstK04YD+QRy5QSm2VnE5NQFt
-	s4XANA1cKzjlDp/Lrf1qLofUKsAMTWgAS974IFlcso9vGVU2P+YGLG65vvnvY9pMJtmk=
-X-Gm-Gg: AZFdTZeiT8DozRg6kUb2pFciwI8GWmr8KTR56ojQvnVXL5HSZMbn4pSL5Nue5GgyEB7
-	1wSbeRpho9s4qI2o7vM3CALKR6vBfDVyShfHV/X/GbyWZGBlmyVmSKsZOsah2NwmaQsKN6ZFddg
-	CnKE/U3oIpPUrJRyvqZT7yfMBXaY7nbsEpR1sIKoNr0pONS9UizRHVurcToF3xtsY+0NfVCb+lk
-	O1NHMnFpMXUlMDq+/rcj2iqhK3oaTJvtwm0JsJHe9CyYshrM9/WL01kq6UCeXMNucznq3hWHhUy
-	Yy2L35bfh03HPOLETi/P53CuSRIwn9AVygB+fnJR4gLmcBacK0phOoG5L6vRU+V2nwVbKEpk9D0
-	Iz5PcmUIXCeeSQNBD+UXhcEve6IQ4eRUrhDCu7+EoljLpOrn/Rufp2QE5AhlkKXn6Zz1boaabEU
-	AyZb1g+SvhsL2V
-X-Received: by 2002:a17:902:e951:b0:2e9:4175:3077 with SMTP id d9443c01a7336-2f52122d730mr16974835ad.15.1797412480504;
-        Wed, 16 Dec 2026 01:14:40 -0800 (PST)
-X-Received: by 2002:a17:902:e951:b0:2e9:4175:3077 with SMTP id d9443c01a7336-2f52122d730mr16974555ad.15.1797412479937;
-        Wed, 16 Dec 2026 01:14:39 -0800 (PST)
-Received: from [10.218.21.189] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9f049sm44393205ad.47.2026.12.16.01.14.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 01:14:39 -0800 (PST)
-Message-ID: <41a09053-3409-4cf2-a17e-e5713cdf7afd@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 14:44:34 +0530
+        d=1e100.net; s=20260707; t=1797412483; x=1798017283;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
+        b=jjPNaYYCKMxdO5FodRPhPLFKJV5+U45hjmK4Jlbu3Z9vDWZ80ZmWICb3HaYKbbl0hW
+         jVqFPUqyyU8630d7to+nS6yFVSiOK67Bgli5ediaGm6wyqQkv18/4PHcVOvP3ErQqJua
+         1Gk7vMsgh72qIokNQ7TetwCIQmibwxu/qOH3WmWDTrRrqn726ws53Eoj20SSoJp3ee5r
+         GbWDDKJF2NK6xySM+M5nGd+FpPUKXow3wgQyoPfGGba+hwcTNFAVHzEnXZkN5n4eHtC3
+         aex2272ScRnbJyYtPsLshZ5rSoJqVAlPuHIvGYFmVyEFMPDutpTvYEoJEONay6Z52j+S
+         nSsg==
+X-Forwarded-Encrypted: i=1; AL+hErE6LTAjrDRlrufz/PrvK4TJGazjDfDH6WYXx/RMGH8qY7yTtKn7cL5ZE4j95uqYuPrBI589SsoGAjA+FZM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMrrAZ9N/k8CzzRTIgfeyIAqrMItyD60tO+qFm0jM9tHkXk8+1
+	ZDlqSTo7OFP5jWnWfSop1LkJ50duTPoeMROwa8liTwlmOh8QBS3xo1CC
+X-Gm-Gg: AZFdTZeUclDYNvxUfPSkJyP2vdkTa13vXXsdPWlkffk3aU0ygXEEP72cqQfYnr1cYGZ
+	wxK/juBLltXaDYHFgK7z8Uz93JJJIqhefg+mDJUDqhepyH49tOESp/Yd4hOchm2jo70nWFHsrTk
+	I9Xy9zQRmUquW6lo4NPEBCChKfBMm87RY+Rl1NE1eE1DjUd6aH5EqG8k0YLJLVH8OWRRNuRlMCf
+	VcBNH4zJk95icW/E86vy2WXBNvuJz3sxRzsL8iqJAf98b3p3rXN4dI/nKieCIIxRvwdPuzchnd5
+	tM7u1hFvm5yDbgrfNiHiddjm1ygcKgS8zFj1E0k07Z7DPNfUy4MkpbkypAL1c1n+GB7P06ZKqEX
+	bx5WZI/CjrE58O5TT0wPDwv9+zMToIgzk9A7/cVlyfCFGFMsGWUu4yorfp+sneZC+s24fxrTdJb
+	w2GBm+3RvoU0ShH1DIVvcXMSrr5JH1yf9HxpJIUonJ21VpI6iq/gxQbnYSq4b8rsS/xS3T426p5
+	WWx2Ku/i1zIUGr92Agk7n5g5QigUjDOaMJUh0YoLVvBvpbBIbv9Su1tM/1iRea83wBg0ha4BvIQ
+	crQVJf2RGEkRsU3VabgfHl0qVskBMduHVGr49VU21Wbe2i83u9PpC5tF4InoDeZFNqxsz0ysUnK
+	fFzvqmtBYZZOVQ3ozd0ydmZlQoY0fPnnd+Qd2B2CxqXNzeHJ28HQBtd1r
+X-Received: by 2002:a05:6000:41c9:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4ea7e9ed71cmr2683446f8f.30.1797412483180;
+        Wed, 16 Dec 2026 01:14:43 -0800 (PST)
+Received: from RDEALENC-L01.ad.analog.com (24.206.116.103.netskope-rdns.com. [24.206.116.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e60bsm4274297f8f.11.2026.12.16.01.14.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:14:42 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:14:36 +0000
+From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: 
+	Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>, George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
+	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, 
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <zudeodz6ogp6it7ncnmq3th5qjzbjfil76kusvtrcofoe2cfb6@tqmho56warlu>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+ <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+ <20261214042325.3af02a1e@jic23-hlaptop>
+ <ficwz2iu46rb3l24rdzblb65q2rt67yh6ntlaa5mtu6qecnaes@e4llbdsga7yg>
+ <20261216002823.51e52fbb@jic23-hlaptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,122 +108,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] ASoC: qcom: qdsp6: Fix audio after an ADSP restart
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
-        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, ajay.nandam@oss.qualcomm.com
-References: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
-Content-Language: en-US
-From: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-In-Reply-To: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzNiBTYWx0ZWRfXzd4v7SugdUkr
- pU96na+dJN7pB8ZZCiIFDlTUHPVYiawaAbS/f/KBUSV4kDKPPtpLsb7GbIebsqwjSKCJwj3UUlG
- Vi+DkVfSxW10kwBECtmpFTnpt7qvomjwRNqUvkbZGapKiPUrsn+S1Zsfx6+4GVNx7lb/0FXV3eq
- n45bIvWPzTIcuTuqpqOvBV9UL342jiPSBKEaNTsnPk75rt+VBbJDi+ft4AydNJhnhNDPJHfyJST
- F2ptXnG6ivkPnSCjAVBjTxKOiJvQ8kNDm+JPr9qM1eClJyRIiZ9W18KsxarZkhgRboRqj7dGurt
- NG5KlwH1Khksm4GCuAa54X7/kTlcq2Zn9VzV5bcP/ziKPLe28YEEe/XfXSMJaoWkg6udjnGpOUE
- PMdyPLYBP116bNEt9AVrfQ+faA67IElaNvUuAZc98oHlRWqMjXqRvykzy2Eztvk9uTfKe6S2MlM
- IqojOlQGhZaa2T5kNOA==
-X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b225681 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=zDu52E-jlhwVyFZf42IA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzNiBTYWx0ZWRfX3Mis/gd6kIIW
- 7cBx40/FqH8zKLpgX6xVyq/Y5MELZWVL4YLr4a+85T0illeOKvcs/lXmRhJsHaAioGT8sbLhDs1
- QQt5gUciGVpQ84Ovle+kVagDFu7pbHA=
-X-Proofpoint-ORIG-GUID: O6I2sIpFFx4ses3FNt2fefbeuFGGA512
-X-Proofpoint-GUID: O6I2sIpFFx4ses3FNt2fefbeuFGGA512
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160036
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216002823.51e52fbb@jic23-hlaptop>
 
+On 16/12/26 00:28, Jonathan Cameron wrote:
+> On Tue, 15 Dec 2026 09:57:16 +0000
+> Rodrigo Alencar <455.rodrigo.alencar@gmail.com> wrote:
+> 
+> > On 14/12/26 04:23, Jonathan Cameron wrote:
+> > > On Mon, 07 Dec 2026 20:07:14 -0600
+> > > Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
+> > >   
+> > > > From: Rodrigo Alencar <rodrigo.alencar@analog.com>
+> > > > 
+> > > > Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
+> > > > wideband microwave upconverter.  
+> > 
+> > ...
+> > 
+> > > > +#define ADMV1355_LO_IQ_CHAN(_idx, _mod) {				\
+> > > > +	.type = IIO_ALTVOLTAGE,						\
+> > > > +	.indexed = 1,							\
+> > > > +	.modified = 1,							\
+> > > > +	.channel = 0,							\
+> > > > +	.channel2 = _mod,						\
+> > > > +	.address = _idx,						\
+> > > > +	.info_mask_separate = BIT(IIO_CHAN_INFO_CALIBBIAS),		\
+> > > > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_CALIBBIAS),	\
+> > > > +	.ext_info = admv1355_lo_iq_ext_info,				\
+> > > > +	.parent = &admv1355_channels[ADMV1355_CHAN_LO],			\
+> > > > +}
+> > > > +
+> > > > +#define ADMV1355_IF_IQ_CHAN(_idx, _mod) {				\
+> > > > +	.type = IIO_ALTVOLTAGE,						\
+> > > > +	.indexed = 1,							\
+> > > > +	.modified = 1,							\
+> > > > +	.channel = 1,							\
+> > > > +	.channel2 = _mod,						\
+> > > > +	.address = _idx,						\
+> > > > +	.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),		\
+> > > > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),\
+> > > > +	.parent = &admv1355_channels[ADMV1355_CHAN_IF_COMPLEX],		\
+> > > > +}
+> > > > +
+> > > > +static const struct iio_chan_spec admv1355_channels[] = {
+> > > > +	[ADMV1355_CHAN_RF] = {
+> > > > +		.type = IIO_ALTVOLTAGE,
+> > > > +		.indexed = 1,
+> > > > +		.output = 1,
+> > > > +		.channel = 0,
+> > > > +		.address = ADMV1355_CHAN_RF,
+> > > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),  
+> > > 
+> > > It's a voltage channel, so why is hardwaregain appropriate rather than
+> > > scale?  
+> > 
+> > there's no raw value for scale to convert, and the attenuators are configured in dB,
+> > which changes the RF signal itself, as in hmc425a, ad8366 and admfm2000. 
+> 
+> That makes sense. I'd forgotten about that usage of hardwaregain.
+> 
+> >  
+> > > > +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
+> > > > +		.ext_info = admv1355_rf_ext_info,
+> > > > +	},
+> > > > +	[ADMV1355_CHAN_LO] = {
+> > > > +		.type = IIO_ALTVOLTAGE,
+> > > > +		.indexed = 1,
+> > > > +		.channel = 0,
+> > > > +		.address = ADMV1355_CHAN_LO,
+> > > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_FREQUENCY),
+> > > > +		.ext_info = admv1355_lo_ext_info,  
+> > > 
+> > > So this is the control if we have no clock?  
+> > 
+> > For frequency, yes. It also configures filter_type and sideband. Other LO control
+> > can be found in the child channels.
+> You called out in the other thread that it might not be a fixed frequency
+> source. It seems a little awkward to have an interface that is kind of fixing
+> up that we don't know a clock frequency but isn't able to describe varying signal.
+> 
+> Mind you I don't have a good idea for an alternative.
+> 
+> Jonathan
 
+The frequency value is used to key recommended filter settings based on filter_type
+value (wideband vs narrowband). Then, yes, the frequency value coming from an attribute
+or clock would be static with manual filter switching, mostly used while doing test and
+calibration sequences, or in real applications with fixed LO. The varying signal use case
+is covered when the filter LUT is used and the preset switching is controlled by external
+hardware (e.g. FPGA). When LUT presets are being used, some attributes becomes read-only,
+as the part provides some readback registers for effective values. For V2, will consider
+returning -EBUSY for read/write on this attr once LUT is enabled (guess I have missed that).
 
-On 11/30/2026 1:23 PM, Shawn Guo wrote:
-> On Qualcomm Nord, audio does not come back after an ADSP restart
-> (echo stop/start > /sys/class/remoteproc/remoteproc0/state). There are
-> two separate problems:
-> 
->   - The sound card takes 5 seconds to come back. The q6apm GPR service
->     probes about 0.5 ms after remoteproc reports the DSP up, which is
->     too early for SPF. SPF drops the command without replying, and
->     apm_probe() waits out the 5 second command timeout before the card
->     can bind. If the card binds earlier than that, its shared memory map
->     times out and the card fails to come up.
-> 
->   - Once the card is back, playback fails:
-> 
->       pcm1681 0-004c: Failed to enable sck: -6
-> 
->     The q6prm clock controller is a child of the q6prm GPR device, so it
->     is unregistered when the DSP stops. Its consumers stay bound, and
->     their clk handles are left pointing at clk_nodrv_ops. In addition,
->     the DSP forgets every clock request and vote when it stops, so
->     clocks that consumers held prepared across the restart are no
->     longer running.
-> 
-> Patch 1 polls SPF with a short per-command timeout before q6apm
-> registers its component.
-> 
-> Patch 2 makes q6dsp-lpass-clocks track prepared clocks, and adds
-> q6dsp_clock_dsp_down()/q6dsp_clock_dsp_up() so the DSP service driver
-> can mark them lost and request them again. On its own, it does not
-> change behaviour.
-> 
-> Patch 3 makes q6prm keep the clock controller device across DSP
-> restarts, parented to the remoteproc platform device, and calls the
-> new helpers from its probe and remove functions. No DT or binding
-> changes are needed.
-> 
-
-Tested-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-Reviewed-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-
-Validated ADSP restarts on Glymur CRD with the additional SoundWire 
-recovery patches and Mohit's GPR callback fix. Playback and capture 
-worked after recovery.
-
-SoundWire Recovery Patch : 
-https://lore.kernel.org/all/20261214-sdw-ssr-recovery-final4-v1-v1-0-79dcb5b3d7dc@oss.qualcomm.com/
-
-Mohit patch has got merged so not mentioning the link here
-
-Thanks
-Ajay Kumar Nandam
-
-
-> Changes for v2:
-> - Rebase on next-20261127
-> - Patch 3: Explain in the commit message why correcting the fw_devlink
->    supplier of the clock consumers does not help (Srini)
-> - Link to v1: https://lore.kernel.org/all/20261115032027.414953-1-shengchao.guo@oss.qualcomm.com/
-> 
-> Shawn Guo (3):
->    ASoC: qcom: q6apm: Wait for SPF to be ready before registering
->    ASoC: qcom: q6dsp-lpass-clocks: Restore clocks after a DSP restart
->    ASoC: qcom: q6prm: Keep the clock controller across DSP restarts
-> 
->   sound/soc/qcom/Kconfig                    |   1 +
->   sound/soc/qcom/qdsp6/q6apm.c              |  50 +++++-
->   sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 147 ++++++++++++++---
->   sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.h |   2 +
->   sound/soc/qcom/qdsp6/q6prm.c              | 190 ++++++++++++++++++++--
->   5 files changed, 350 insertions(+), 40 deletions(-)
+> > 
+> > > > +	},
+> > > > +	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
+> > > > +	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
+> > > > +	[ADMV1355_CHAN_IF_COMPLEX] = {
+> > > > +		.type = IIO_ALTVOLTAGE,
+> > > > +		.indexed = 1,
+> > > > +		.channel = 1,
+> > > > +		.address = ADMV1355_CHAN_IF_COMPLEX,
+> > > > +		.ext_info = admv1355_if_complex_ext_info,
+> > > > +	},
+> > > > +	[ADMV1355_CHAN_IF_I] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_I, IIO_MOD_I),
+> > > > +	[ADMV1355_CHAN_IF_Q] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_Q, IIO_MOD_Q),
+> > > > +};  
+> > 
+> > ...
+> > 
 > 
 
+-- 
+Kind regards,
+
+Rodrigo Alencar
