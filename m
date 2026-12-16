@@ -1,82 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455629;
-	b=t0XxQzWy2JlNDySYKp1bds8PzD1bsEsYJRhWRZrbTGDFr9VWRRklkie+AAL76esXdMTY
-	 IzTUQL7eGLTjQ/EfNr6vyDvwUdD1FketzjtB+40+WyE5b4ODFkpOOLKlXoE75lFKR4Xpw
-	 p0+fbXBi5TiNX9b1qDOIdC20J2S8Qg8KtRTwvkgIfM4Qgtcuu0VxYhTXAZbZrKKCGtJjV
-	 plK8KYyKTkK6IMARB0cCPrwSFb0Y7tzlRwteKfvTPQdRVhQQ7ESu2PlQF6O7p3K3nqF6H
-	 OAzcqSW7Ns6i58M8ag3AW1AMqiBAFXp8/3xIE/Q4HuWYOMpsKjlyKyW7OyZ/gFaONaw==
+	t=1797455708;
+	b=IdpHbB8IR+Csi8cX+2OJW8XnizLlyffccGsrSYpvkfYqpJfkPSnD6pW1gwgsgjU1exya
+	 aJHfBwmd9jtOwxl+1ba5MhYZ/uQdetNVai8ED53r8jpGHa/z96uewamsdQebxNYDcYy2p
+	 evJktFccDAOA+4jiZM3PQ3ansy9cFuRM5lZdj918yASybc+lG36eqEI/UeOApESXBcyDn
+	 OF1bSfIquvQwMQeLKmopzvaS0eQJsH5WNDROJiT2EvBoDPet1FWy67PeLc6I1SgRHWhch
+	 12971hl2SxzMX3HCYqSxPcmgnPb/qksE1a0woIgAzU1nL0xlCKxTYhg3KlyPrEle0jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455629;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=7dXueeds0U4sy5ulhi5PZsotHBGQR0bu6GcuFv1MPlA=;
-	b=EXvEb4RhatQQNuXUABE4AP+2glAfW8enM0QJU9ESSIneRI1W4rRkpNxLvL28SPRp6AXY
-	 SPUK0dpx0OzX1N9D4iigENsumwCtA/nlTAPX/Jb6cNCsuGObzdbYyH+bCDNAK2TLzyyrY
-	 P7FZsFgZqCKuyvzbOt2ZbsGjjItAGvSBINzVCsQQRqwoJ0kdotw5lKBrSppLWPZGpOm8N
-	 VW4zYbnm4Q8+rk4QNYL+3cKwtkzq9jE9oXjA4W4GX3rJ5FaYM45SDpwkul9dgIpuTY7E7
-	 xAUo/KeEvNsnM4vVmm1+JHzy5p1v/DwdE8xtNSqLKNPWp8PTol3a4VGX8uAbVv2r3qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455708;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5hZRGumFGvp72Jkzp6uaa4PkGqO0KlzPDDRIjpZ6JAA=;
+	b=vPC1XalCw9A9vekQsX2o13yyaiJ6XXhxerbxVbd2/jP5H4NXeoFV2dl1O9IaNcOBrzMa
+	 y64S3xow3emuotcSft/gGlZt5MOW9ZgHebYhFDPY74Rn8LtuUPTdIXkbGGW7sO/stSW80
+	 GRnLB0dEwI5kONNgGF3zIxXYdgPqX4XT8AOtaQkeCG2FiNAHo9uDQeEHSbviUpAicIC3E
+	 dPlkvWHRCifP7beWbFvC5iLXC5rGx9XBEy/PtXRQgwESquySWRl0TJ1HES9isSgGsLa+g
+	 FCJxe3sxqMbZ/ZeqeXdLuERYSTpdR+D1KBaQSPXifUjGe0x5Y1jrFxWVRm6BSaPYOkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C3BaoMFv;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g5RlQr4D;
+	arc=none smtp.remote-ip=106.10.241.141
+Received: from sonic306-21.consmr.mail.sg3.yahoo.com (sonic306-21.consmr.mail.sg3.yahoo.com [106.10.241.141])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5443D606A320;
-	Wed, 16 Dec 2026 21:13:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5443D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F69606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F69606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C3BaoMFv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date:
-	From:Reply-To; bh=7dXueeds0U4sy5ulhi5PZsotHBGQR0bu6GcuFv1MPlA=; t=1797455627;
-	x=2112815627; b=C3BaoMFvyzwPYnG+Vrt07dpwqxRwd2dNlahRk+xnznxIA3ycw7BpI91EeWZs+
-	A6Yc5wV844oB6kDfi7j2jtp3j9LguURt3Rx6Ox50HwcO30dcPkck5cL2FaJ0C7UVIcznHb6d+Y4u5
-	7lU0V/bgr7DxjU3IO57RzxDvqfKWGnGQC/MA+iutvyAgdQVseAHJAY1SKUTo5dajj4Fb0hx7HCONr
-	SBOIfBO2YX4kxGllVIK82fzcJWtRY/MDOZGWFXSF3Gwis3cM/584j2RN/9IYVmO2ah8lvZfxKX9uH
-	GbzqtustMruuWP28txHlCRJ3w98THa16+VmhSb1E+q2cdwBPaA==;
-Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1] helo=quatroqueijos.cascardo.eti.br)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <cascardo@igalia.com>)
-	id 1xdwJY-000000071Kb-0fhW;
-	Wed, 16 Dec 2026 22:13:32 +0100
-Date: Wed, 16 Dec 2026 18:13:22 -0300
-From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Zi Yan <ziy@nvidia.com>, Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH RFC 7/8] mm/huge_memory: walk the after-split anon folios
- in reverse order
-Message-ID: <ayL-8uYp7GEgUpL_@quatroqueijos.cascardo.eti.br>
-References: <20261114-swap-thp-split-v1-0-dfa8d4fa448d@tencent.com>
- <20261114-swap-thp-split-v1-7-dfa8d4fa448d@tencent.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g5RlQr4D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797455705; bh=5hZRGumFGvp72Jkzp6uaa4PkGqO0KlzPDDRIjpZ6JAA=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=g5RlQr4DYFGRA3Vq5lvXnpuc/emhQYss47lQjnQ7TKHrHug9wmDMIGoWOfGBa2oa2fgVhPDtLG4
+ pJGprwbiYX03hqb853oncJWfGzapdc5VgYsaTPDwgLSsPFx91O8Cn0cVbqM8fVl9GYuThl6wXTQY4
+ G3MgMLsUe2Dc0SaI1YGmtXfQkSjL7g6sbWBfyb36udQV0vVngbeZDkOzGvQ9RvQC4aBSI9xRrqWuc
+ 0l5meijM+de7Y4dBrO+JnAy+2F5EdI2vOZEHRZ1CFkzDkCwL/+g+hNR2STBBmSTmY44LSWkTxgBW+
+ WTnmpkQqKzUzO3hj8v0SF01M+1idPYyW8EgA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797455705; bh=LRKzW0l0MWByuem3i5SFtL0ho9ozP4hCuIoXnZgsXEH=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=n+AvA4ZkaXe7BllosUYW4LlETMt
+ 5TgAdSKIQ5xoryEZ3DEsTqt/Rhnwfp5RpQHQU/CxB9p6B1a+kNBwD+/x5X+32tvKQiMfJasodL6do
+ AmlvQhHLyy25mbvsubhWimoZ0AD077uGKBaEBbEMxpQegA2/MH/fjjHz7utDwb5rWeO3zpOgybPnP
+ Z70nU9PRmw1gCnMKCumq1Whz5R+Ky1dxx5OF59xafHQVnLLjTUiD0j7/DxhGF9OiDHzO1RmvA2pFv
+ Wnf25ZC6RF8yqDLaHQGCmv3bHFjktfZ2nJaWsSdUC/wwj8mxidGQ6vGIwC3HLtWfCT1TW1iFre4HW
+ Itp4Rtw==
+X-YMail-OSG: x_6qQ6cVM1l7llUcbjfssyuS2ut82.3haI5LpVaQF8WtZnaBThNqqMMhllsLQhj
+ o7YEW01KsBHWqXC7FziBi2it2T3SN.48EOms9mIAlTVsCyak0N5ifR2z9UGTh_NIcdnW9ey7jvj.
+ Scur4hY9ajf8i.Wd8zgSVNqiuf9VvIG_QtsylglXr17ilbghgUfElSkWBwtpvaknZWahni08QyWk
+ _LfUp8GlRcDzWHehquksdJlziVo.rw.p8DN8UgpRGhGjhmr1dm58cJatDkNH0vLEt1C8yVmay7eu
+ CGN96TPbEqpdmTyAoR6jFJ7720Q904HZivkNAfmDaxiJDqS1Kc4d4tYEqDj7_6jo7q3WuuDrgsgQ
+ wd0hVISlSbkA0u1l5Kau1e1.7yQhngl2wwtdT1FY_naMTf4q_vfRy0V3QH8yUk.lZa3TrHFlixvi
+ KBURgkjfA8yUwCaLrfa5VdIM3X2_O3CdK0ipJy7JEFHceUnVMzkd_BRrZowwl.ZvpXh6DGr2OZ1Q
+ nAeRU.nhrN6mGEjFhw0tnpYnh0miFZZ7rpf7AIQEzxVp1zfllNn.SSI73Ks9X3Sy4UCTvks8Po7l
+ xIBAo0D0BihUdUix5_TuVZ1..IrjKVdfq_CkkoRWztXMktGeF_NQRzwQh3yAfO3P.KSU1xycU_AP
+ jwo9_5yZFrctJhPTJVx.LmzlWpK7S.Pbw2cCBGLkQVF_aqsdUN4AQ._2U53FOyqGXthOwLyw49oA
+ SqrHLIGla_O.jR5XIQgnIJsNPTh1XgD8M.kJRuTQg_QgEM6xVJqKnIb0zq.8OuLIN8Mx4X35PiYO
+ kuU82R7Oh2WGCL3q_7pFJCaQ9q5JnYHGz55yQE.T89bayjp2KK042fW.sxtZb6tHl2qstYd5JAcb
+ woJxJCZHq7fJg3g7ArcUUdGlJL_UDymotvl2QH1LFfJ8Y.HgquNwkWWKxR_KnH9JX4bum.XCWDne
+ KHACpeM.4TG5ND0levi8NC5RBMeOoj1mdyCuAe9fIvrjlzBm9tTE_VmoykiI8.NJ4mYprntvfefY
+ SLU8sUR1_SCAxabkjIHcKihxKOzYEYlVhIwhPheOGdiQsOZ97hfH29oGnYOFbzN2px9WJhqCIdGn
+ fvgSvngnvvR_fo0epglCBJNFCVwWP9VgEkkE56T6JaA3CoxMXjVcMK7qXmiXiB6ZoTM8WAVARwA.
+ X6oxe.EMVdJ315nR4JWNYjpavFXyn_KaD9XnSdhmg5ADwxRFZlpfyXwq92OxXKFe6KS96jBjjWR_
+ CfHatyyN.eyXIYvyKFLMQ4eq1wFWRpnlin6LeuYZejxRHb5bQpuiQu5Sx2I2qm_idp4O6h3mBSw5
+ WycQ.2LF4sBu0s8ixyjgaVlJAd.iXAaEv4cCj4xiNxHRd4AhZZ_74ZDbGzKdKxRouWRskaWPNGz.
+ aaIKppFf_UcoyUSv3_7ZjL2BtBFmdWwE5ygqRUZv3ZKjkbljBK9jtxd1YlNsFEvtq9kMTFPfTV8f
+ hbq8xSXlu8Nn.FxyYVDt8aKJFqG4_5aNHF52CTiGAYGQAjg1XezXue8ICxb6gb8II5uWuuczEQPU
+ 9UeQJk1PoVhedApoVBohRwdu7La9fMuJ8gwcf2Bwz4rb6v2Q8smCsZ.vGVWU97w_itukPR8Vs_99
+ BYrHEpdrllnR0GRHNg_5cSE1n9N2egJN27DrHiCSaFqHMEp9Tx8UDuL7N2e6zUqP.TYZSBPUXh9r
+ x3Kfk5q7EUR9yOqOLkkqe3VfxcPV3sEDZaWXrjInzGAKZeXrUKfUhEgA5rWgRKRhRoUSKU_67Oti
+ yoj_LJrOBQvhBY9QcZuPPNxM6vgMvZRuqo6ka3y1WkwyOto5n9I0fJDesGQt5CHh1XWcwiKwJuw4
+ FfFGxNnCcUrYwr17E0uSJVzNX_K_9O2qFrFsk3Z0TS7yf18WiIJkKDYDiiqCEh3HbNo2bE8wyBtT
+ IaSLPYbaVZryhmXu11obSPVoFq8l6w7BfIQG25uRPZFba32BzWlvn3pEqp2KCu7KuOgYTOZueMT1
+ 3R1ojYsKLB3Rifo01_PYuhgdNGq5MsOvSNB5_qqJDFJnpo.g0G9aBT7miNP0jy_oDML1e7JHV3OO
+ 0gLJv2bVdtmXvhUqhid73z2houlMjlej0f0yDtMj4Q8u9Tb7DQvvD7DpbCfZGARDEQlOZTnbJ03P
+ MhWUyyQj7P1uGtnlU9_D5FR8icdupGUesub.hP_TjyhW_DWrAeu_KayjpqbRTw_vr3VbrlYsh7aq
+ pn0X0p3TpTLutFDelDqfAHzSH4w--
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 44b46036-4850-4b3f-af14-a1029e6f6c7c
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 21:15:05 +0000
+Received: by hermes--production-sg3-5ff9d6888d-7dddj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID d455c8120faa65386463a231ee56d5f9;
+          Wed, 16 Dec 2026 21:15:03 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v3 15/16] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Date: Thu, 17 Dec 2026 02:44:55 +0530
+Message-ID: <20261216211456.1160778-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <558b4d7b-5b46-4219-8606-d28af8d76ad3@ixit.cz>
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com> <20261217-aries-audio-v3-15-d756b6ec56c3@yahoo.com> <558b4d7b-5b46-4219-8606-d28af8d76ad3@ixit.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,103 +124,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261114-swap-thp-split-v1-7-dfa8d4fa448d@tencent.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 14, 2026 at 05:26:23AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
-> 
-> Just like the file folio, walk the after-split range with folio_prev()
-> so the pieces are queued in ascending reclaim order where the forward
-> walk left them descending, and the cached "next" goes away. All of its
-> users either expects an ascending or do not care.
-> 
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+Hi David,
 
-As I was working on reproducers for [1], I noticed split folios being
-swapped out-of-order.
+On Wed, Dec 16, 2026 at 10:04:23PM +0100, David Heidelberg wrote:
+> Please don't send another revision:
+>
+> 1. when you didn't addressed or replied to the comments (case of this patch)
+> 2. when there wasn't enough time for a developers to review your code - please
+> read [1].
 
-            swap-43      [000] .....    18.058584: mm_vmscan_write_folio: page=(ptrval) pfn=0x3000 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.058587: mm_vmscan_write_folio: page=(ptrval) pfn=0x31ff flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.058589: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fe flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.058591: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fd flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            [...]
-            swap-43      [000] .....    18.059590: mm_vmscan_write_folio: page=(ptrval) pfn=0x3003 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.059592: mm_vmscan_write_folio: page=(ptrval) pfn=0x3002 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.059593: mm_vmscan_write_folio: page=(ptrval) pfn=0x3001 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+I'm extremely sorry for spamming the lists with this series. When the
+Sashiko findings on v2 came in, I couldn't stop myself from fixing them
+and sent v3 right away, much too soon after v2. I'll wait for the
+reviews of this version before sending another one.
 
-I was working on a fix for that, and was pointed out at this work. So I tested
-patches 1 and 7 (this one), and got a similar result as the fix I was working on:
+I replied to your v2 comments here:
+https://lore.kernel.org/all/20261216171035.337836-1-venkat.yadlapati@yahoo.com/
 
-            swap-42      [000] .....    15.066417: mm_vmscan_write_folio: page=(ptrval) pfn=0x3000 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-42      [000] .....    15.066420: mm_vmscan_write_folio: page=(ptrval) pfn=0x3001 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-42      [000] .....    15.066421: mm_vmscan_write_folio: page=(ptrval) pfn=0x3002 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-42      [000] .....    15.066423: mm_vmscan_write_folio: page=(ptrval) pfn=0x3003 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            [...]
-            swap-42      [000] .....    15.067372: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fd flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC                                                                                       swap-42      [000] .....    15.067374: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fe flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-42      [000] .....    15.067375: mm_vmscan_write_folio: page=(ptrval) pfn=0x31ff flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+The file header names the family in v3, but the Kconfig prompt and
+help text still list the chips. The next version will name the family
+there too.
 
-With that, you can add:
-
-Tested-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-
-Feel free to use these results in the commit message, if you find them
-appropriate.
-
-By the way, this happens on 32-bit x86 as that has no THP_SWAP support, but
-I suspect it would happen whenever swap is fragmented enough to not be able
-to allocate room for the full large folio.
-
-Regards.
-Cascardo.
-
-[1] https://lore.kernel.org/linux-mm/20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com/
-
-> ---
->  mm/huge_memory.c | 18 +++++++++---------
->  1 file changed, 9 insertions(+), 9 deletions(-)
-> 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index e16b93318613..2ff201a5e5f3 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -4076,7 +4076,7 @@ static int __folio_freeze_split_anon(struct folio *folio,
->  	struct folio *end_folio = folio_next(folio);
->  	struct swap_cluster_info *ci = NULL;
->  	const int old_order = folio_order(folio);
-> -	struct folio *new_folio, *next;
-> +	struct folio *new_folio;
->  	struct anon_vma *anon_vma = NULL;
->  	enum ttu_flags ttu_flags = 0;
->  	struct lruvec *lruvec;
-> @@ -4137,15 +4137,15 @@ static int __folio_freeze_split_anon(struct folio *folio,
->  	ret = __split_frozen_folio(folio, new_order, split_at, NULL, split_type);
->  
->  	/*
-> -	 * Unfreeze the after-split folios and put them back to the right
-> -	 * place. Keep the head @folio frozen until the end: sub entries
-> -	 * in swap cache must be updated first, so a concurrent
-> -	 * swap_cache_get_folio() cannot return the head folio for a sub
-> -	 * entry (folio_try_get() will fail on the head @folio until unfreeze).
-> +	 * Unfreeze the after-split folios and put them back, keeping @folio
-> +	 * frozen until every sub entry in the swap cache is repointed, so
-> +	 * that a racing swap_cache_get_folio() cannot folio_try_get() the
-> +	 * head.  Backward is also the reclaim order: the pieces queue just
-> +	 * before @folio on the LRU, or at the tail of @list, both drained
-> +	 * from the tail.
->  	 */
-> -	for (new_folio = folio_next(folio); new_folio != end_folio;
-> -	     new_folio = next) {
-> -		next = folio_next(new_folio);
-> +	for (new_folio = folio_prev(end_folio); new_folio != folio;
-> +	     new_folio = folio_prev(new_folio)) {
->  		zone_device_private_split_cb(folio, new_folio);
->  		folio_ref_unfreeze(new_folio,
->  				   folio_swapcache_ref_count(new_folio) + 1);
-> 
-> -- 
-> 2.56.1
-> 
-> 
-> 
+Thanks,
+Venkat
