@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415360;
-	b=GU1SiBeG0dBcW2/bTq3+xHYQ7kGzk8fMqUTBgTxKGifs6PnJFfVr643bLV33upx31INH
-	 NdzVdEJrEW76w7yXSj4BhFg/nkW1ah3XZBdNNBcvUZaBT6W50sRMjIn9Aj+/Dt0QK0rXa
-	 7+Wfa1kTVtOLILl2ZMwt0sc1Hx4sf3gaLqGKmvA+IIg/tTJ9g2fZg8mIT2YAXvVtgp9Z3
-	 jMj/8iLs74KA5Z2XIkS7ViR4hHVtbbeRxzBSrFA1YSJ4P2/lw6Yi308oBgDWJy0VAQKG2
-	 0QN+NyOyUbIxmepuXbR4V9EoY5WPVHPvZXwjfK/2Mxd3fYhiJE/4Wm85sUoI59Zgsbg==
+	t=1797415448;
+	b=Jd1yVbBMt+l+tjfe80VYkUj47qe/aiNya68VgkE7Y7FTopq2bw+OzCqu98ipvulgGfAS
+	 IbGk6OhCt1Uh+pkuLKurP68CeqCDPH4zFi34Ggh43PBvPX6KLpBO01zK3YPJGKdMuB2NS
+	 DOMAlV58lgh9zloRgdKNSc78ERWIuT5L2Cx+JKms9E7XtQ4C2zStW3j1b4Hl3PxqorGm8
+	 i5Ukwh+KHTOOEo4nvEt9bzeLotDye8F3BmUGVRkNGZNTM1nulDGACK4pLE4aTvpMaJ291
+	 dcpA9GW5eKxzXsM9I3FMg+Zzheh6BJAmeaALSSrlHFErE8ltfyejmc3WBAT7El/5IwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415360;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=BJhMxwVj/JYWulXaG9IAHpNkXsr4psZxfeXsPj6DBYE=;
-	b=ya4zu9pW7DD5yB8xB9Nd2OD9WWF3gBVkgOM8Nybypv1R1JQMeNHcYDmX9beV/gNbm7ob
-	 rFe19qiVjyFtUC/+ZQQlxY6Mk7h1obJUaQePJlyQGQC8GdOtf3e4sU8kXg7Xo2CMuGoPz
-	 JkVEh8jtojcCVlvtWqGmvafoz/WnXBIuugEdDVUcYo/rjcikXVu+18IuB2P7/x9Ixd2rX
-	 tCkXcPmmYJHYzkytFF5DVRUKQF8lkk9bAFU86oWg+bOeAhhuhGNAQul6DKZmcuDcRQYro
-	 FM+cnIf1XTQBIbjDLeNgC8r8Ig9NeGKBnongPihepvnGqw3yWCE3J1SauKEfwPNPzcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415448;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=v3aqhoF4YI51SEUtVMoI8qbJW9tD7w+pr+Q2FgY7DwY=;
+	b=EJOCekvWBhMSglIu21fiYPXjTMzdv5/rGnpf96AkgRrmBmZqr/vqgxr8obkuNRztLb5z
+	 ArcI+fXyNQuvPud6FXt5UD+rL35E1446fAA3WyftX4PttFwKMAsFnw6v67FjxyYvQWmug
+	 uQoLNxMdgoS0xNsaN/RchwcPDYbswwgvSpwasWSzgBbbQuEhYlbKy8vb8c30zxiG7PWn4
+	 SNl6ggL7hLJGznsJXd9nd3PnW99btrpvMDFWw+PtgUWQMA8FwSeAimwou4kV0IN/fOrpP
+	 P6sO+j9DjTy1W3J8o/5m86klz6MUQyy+x5ve03OdoE06Xm55Oom3FSyoJIga+2lH85g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=opSLsvpp;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cb4nhdvu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4290606A31F;
-	Wed, 16 Dec 2026 10:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4290606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6DC606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=opSLsvpp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415359; x=1828951359;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=BJhMxwVj/JYWulXaG9IAHpNkXsr4psZxfeXsPj6DBYE=;
-  b=opSLsvppd0KyE95aw6uB4hqaikJElU3MkfqiCeejnDBxOzZrgVAevs2a
-   ykCCESWbAwebtvQoF/HziXVa/J3ziFrIg11Vg72IBqCmg+oM4rTMSRmyQ
-   F1kM7KdH1NX4BAiT4MIE6FeYjlsvYVzhhJB/4I9Jpko1kwxvECKhp2OBY
-   uH2sVQEnLcDaic8UKFhYsuqyM3t32Qw1/Y7K6dwCugzPBGJ95hWhc0NiF
-   e+S+os3dQK35DyfzjxNqPFGttvQGMckKr3R21F/9xvnTK/Gz6At0aCnkU
-   IU1DSlliGpu1RNcwV+56YGqJ5KpV+5s1MGKCjQpNgYvUnkqrngavKx6mJ
-   Q==;
-X-CSE-ConnectionGUID: TzvHDrDmSA6WAB710I+NnA==
-X-CSE-MsgGUID: aLm9VJcnSOyUGUK5CY4MVQ==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37193022"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:02:39 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:28425]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 203dc1c3-09e9-4a66-846f-b33412461373; Wed, 16 Dec 2026 10:02:39 +0000 (UTC)
-X-Farcaster-Flow-ID: 203dc1c3-09e9-4a66-846f-b33412461373
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:02:38 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:02:35 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 12/40] nitro_enclaves: Name the device's error codes in the UAPI header
-Date: Wed, 16 Dec 2026 09:54:48 +0000
-Message-ID: <758bdd141d134bf1554981997d6fbd4ee70d25e2.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cb4nhdvu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B2241F00936;
+	Wed, 16 Dec 2026 10:04:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797415448;
+	bh=v3aqhoF4YI51SEUtVMoI8qbJW9tD7w+pr+Q2FgY7DwY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cb4nhdvu7MMXgq3XAo2PLQGl1gS/a1mNxe/B8GaYulXMTyxyoxjjVVBS/x7UZgBvG
+	 v4sEAE4Yq82wPHDAtjq9vi8Pgr2cIGR7nkP8TVTY/fPhehSAIkAXyZ1czXJTjAHExi
+	 Swh2KEntR6SlAT49qSC/0jQ2R7yb/7NuFn5g+9cJ13Tb+27FeJM/RGmMC9baGHq9OS
+	 x04361o6kBaw1JeS1IlgTNyxucOD2J8mb2TcmaQxlTHAhbIT+yyDLZ/ljN4SfuuU8t
+	 27lXahHQU2kNVVGlzZU/tVzQ3/iFi+ktv7rSxA3NwNrGJWJT/WBpkLVAadqxjqMzCf
+	 mF90SAEvwiNYA==
+Message-ID: <b70c7f65-e127-494a-8996-ed160f757f08@kernel.org>
+Date: Wed, 16 Dec 2026 11:03:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,182 +51,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
+ non-CMA -> CMA migration)
+To: Jin Jo <jinjooo0321@gmail.com>
+Cc: tarunsahu@google.com, linux-mm@kvack.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
+ dmatlack@google.com, Chris Down <chris@chrisdown.name>,
+ linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>,
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+ <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+ <CAJBmuSizR_UREyFTY-rcRpA0D2Wj7LaCXZTJD3hmdcCJkGjP3Q@mail.gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <CAJBmuSizR_UREyFTY-rcRpA0D2Wj7LaCXZTJD3hmdcCJkGjP3Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The nitro_enclaves device refuses a command with an errno or with an
-NE_ERR_ code, which ne_do_request() passes on to user space as it is.
-The codes of its own that the device returns start at 276, after the
-driver's, and we want the device to be able to add more of them later.
+On 12/16/26 08:01, Jin Jo wrote:
+> Hi David,
+> 
+> 
+>> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+>> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+>> unmovable memory?
+>>
+>> Or is this really only a CMA problem?
+> 
+> This does not appear to be specific to CMA.
 
-Name the device's codes in the header, so that a caller can tell for
-example a refused flag from an invalid slot, and document three ranges:
-the driver's original codes from 256, the device's codes from 276 to
-511, and codes only the driver returns from 1024. That way new codes on
-either side never collide. 511 stays below the kernel-internal error
-codes, and 1024 well below MAX_ERRNO, so user space reads every code as
-an error.
+Thanks, just like I assumed.
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- include/uapi/linux/nitro_enclaves.h | 142 ++++++++++++++++++++++++++++
- 1 file changed, 142 insertions(+)
+> 
+> A similar issue was reproduced on an unmodified v7.4-rc7
+> kernel with CMA disabled (x86-64 QEMU, 3 GiB RAM, one NUMA
+> node, movablecore=1G, no swap and THP disabled).
+> 
+> After anonymous allocations fell back to ZONE_NORMAL, the
+> initial allocations in ZONE_MOVABLE were released. Memory
+> pressure was then induced through page table allocations.
+> 
+> All three runs hit OOM during an order-0 page table allocation.
+> The last complete samples before OOM showed:
+> 
+>  - ZONE_NORMAL free:               2-3 MiB
+>  - ZONE_MOVABLE free:          953-966 MiB
+>  - Tracked anon in ZONE_NORMAL:  ~500 MiB
+> 
+> No migration of the tracked anonymous pages to ZONE_MOVABLE
+> was observed via /proc/self/pagemap.
+> 
+> Georgi recently proposed an RFC [1] addressing a similar zone
+> imbalance after memory hotplug. The above reproduces a similar
+> imbalance without memory hotplug.
 
-diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
-index 53425c7cf4a26..cbec4525bdb01 100644
---- a/include/uapi/linux/nitro_enclaves.h
-+++ b/include/uapi/linux/nitro_enclaves.h
-@@ -566,6 +566,148 @@ struct ne_add_memory_region_args {
-  */
- #define NE_ERR_INVALID_ENCLAVE_CID		(275)
- 
-+/**
-+ * DOC: NE error code ranges
-+ *
-+ * The NE_ERR_ codes come from three ranges:
-+ *
-+ * * 256 to 275 - The driver's original codes. The NE PCI device also
-+ *   returns NE_ERR_MEM_MAX_REGIONS, with the same meaning.
-+ * * 276 to 511 - Codes the NE PCI device returns. The driver passes them on
-+ *   to the caller unchanged, and the device adds new codes upward from the
-+ *   last one defined here. The range ends below the kernel-internal error
-+ *   codes, which start at 512.
-+ * * 1024 and above - Codes only the driver returns, added upward from 1024.
-+ */
-+
-+/**
-+ * NE_ERR_INVALID_FLAGS - The command's reserved flags field was not zero.
-+ */
-+#define NE_ERR_INVALID_FLAGS			(276)
-+/**
-+ * NE_ERR_INVALID_ALIGNMENT - An address or a size the command carries is
-+ *			      misaligned or too small.
-+ */
-+#define NE_ERR_INVALID_ALIGNMENT		(277)
-+/**
-+ * NE_ERR_INVALID_SIZE - A size or count the command carries is zero, too large
-+ *			 or too short.
-+ */
-+#define NE_ERR_INVALID_SIZE			(278)
-+/**
-+ * NE_ERR_INVALID_SLOT - The slot the command names does not exist.
-+ */
-+#define NE_ERR_INVALID_SLOT			(279)
-+/**
-+ * NE_ERR_INVALID_DEVICE - The command names a device, an address or a memory
-+ *			   range the device does not accept.
-+ */
-+#define NE_ERR_INVALID_DEVICE			(280)
-+/**
-+ * NE_ERR_TOO_MANY_DEVICES - The enclave already has as many devices as it may.
-+ */
-+#define NE_ERR_TOO_MANY_DEVICES			(281)
-+/**
-+ * NE_ERR_TOO_MANY_VQS - The device already has as many queues as it may.
-+ */
-+#define NE_ERR_TOO_MANY_VQS			(282)
-+/**
-+ * NE_ERR_NO_RESOURCES - The device could not put together something of its own
-+ *			 that the command needs.
-+ */
-+#define NE_ERR_NO_RESOURCES			(283)
-+/**
-+ * NE_ERR_ALREADY_EXISTS - The slot already has what the command gives it.
-+ */
-+#define NE_ERR_ALREADY_EXISTS			(284)
-+/**
-+ * NE_ERR_MISSING_INFO_PAGE - The slot has no info page, or the one it has is too
-+ *			      small for what the command writes there.
-+ */
-+#define NE_ERR_MISSING_INFO_PAGE		(285)
-+/**
-+ * NE_ERR_INVALID_FLAG - A flag bit the device does not know, or does not allow
-+ *			 here, was set.
-+ */
-+#define NE_ERR_INVALID_FLAG			(286)
-+/**
-+ * NE_ERR_RESERVED_FLAG - A reserved flag bit was set.
-+ */
-+#define NE_ERR_RESERVED_FLAG			(287)
-+/**
-+ * NE_ERR_MISSING_PCIE - A flag that depends on the PCIe flag was set without it.
-+ */
-+#define NE_ERR_MISSING_PCIE			(288)
-+/**
-+ * NE_ERR_INCOMPATIBLE_FLAGS - The flags asked for cannot be had together.
-+ */
-+#define NE_ERR_INCOMPATIBLE_FLAGS		(289)
-+/**
-+ * NE_ERR_EIF_FLAG_MISMATCH - The image's matched flags are not the ones the
-+ *			      enclave was started with.
-+ */
-+#define NE_ERR_EIF_FLAG_MISMATCH		(290)
-+/**
-+ * NE_ERR_DEVICE_DISALLOWED - The device type asked for is not allowed.
-+ */
-+#define NE_ERR_DEVICE_DISALLOWED		(291)
-+/**
-+ * NE_ERR_HOTPLUG_DISABLED - The enclave does not take devices once it is
-+ *			     running.
-+ */
-+#define NE_ERR_HOTPLUG_DISABLED			(292)
-+/**
-+ * NE_ERR_BAD_EIF - The enclave image is missing, or did not pass validation when
-+ *		    the enclave was started.
-+ */
-+#define NE_ERR_BAD_EIF				(293)
-+/**
-+ * NE_ERR_MISSING_PCIE_VIRTIO - A flag that depends on the virtio-PCIe flag was
-+ *				set without it.
-+ */
-+#define NE_ERR_MISSING_PCIE_VIRTIO		(294)
-+/**
-+ * NE_ERR_BAD_PAYLOAD_VERSION - The request's payload version is one the device
-+ *				does not take.
-+ */
-+#define NE_ERR_BAD_PAYLOAD_VERSION		(295)
-+/**
-+ * NE_ERR_INFO_VECTORS_EXHAUSTED - No notification vector is left.
-+ */
-+#define NE_ERR_INFO_VECTORS_EXHAUSTED		(296)
-+/**
-+ * NE_ERR_TOO_MANY_ENCLAVES - The instance already has as many enclaves as its
-+ *			      quota allows. A terminal answer: neither
-+ *			      resending the command nor donating more memory
-+ *			      changes it.
-+ */
-+#define NE_ERR_TOO_MANY_ENCLAVES		(297)
-+/**
-+ * NE_ERR_NO_MEM_SLOTS_ON_NODE - The memory budget of one NUMA node is used up,
-+ *				 which -ENOSPC does not distinguish from the
-+ *				 budget as a whole.
-+ */
-+#define NE_ERR_NO_MEM_SLOTS_ON_NODE		(298)
-+/**
-+ * NE_ERR_NUMA_SPAN - The enclave's CPUs and memory span more than one host NUMA
-+ *		      node, and the enclave was not set up to span nodes.
-+ */
-+#define NE_ERR_NUMA_SPAN			(299)
-+/**
-+ * NE_ERR_NUMA_ALIGNMENT - The memory of a guest NUMA node other than the last
-+ *			   is not a multiple of the guest's memory section size.
-+ */
-+#define NE_ERR_NUMA_ALIGNMENT			(300)
-+/**
-+ * NE_ERR_LOW_RAM_TOO_SMALL - The lowest contiguous run of enclave memory is too
-+ *			      small for the boot layout the enclave needs.
-+ */
-+#define NE_ERR_LOW_RAM_TOO_SMALL		(301)
-+/**
-+ * NE_ERR_ZERO_REGION - The enclave's memory layout has a region of size zero.
-+ */
-+#define NE_ERR_ZERO_REGION			(302)
-+
- /**
-  * DOC: Image load info flags
-  */
+Right, but damon is the wrong tool for this very basic rebalancing job.
+
 -- 
-2.47.1
+Cheers,
 
+David
