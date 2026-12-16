@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415491;
-	b=3rmtQU44Su3DD9pBpdaSViW1lEOmNBk7EbCAwA4p0mYPpWW0RZdR0yq2D5zegCSr3c/O
-	 fX+gu3Td7PlsitmMujjZz4P6z6XUG+6K1q58emyo29iYkcdvf7+ScfbbTbTV7wVukMrac
-	 TYyyg3Ea8bu0O/AZCg1awZCC+O56ETJ8Zu5Vcul6az1zqxHmAe0WL5Loa/q/EinqiEVoX
-	 GF7hE94x8+V74AVNhGs/gRSzILjGDU+4n+wPa+8gsDSXiPYW3EKiNI7QAEe4A5U09FkAZ
-	 Qpb339wMf+/ecUCD8u7izJF3NrdFvd++jGkWXEUZfZEVkjB20E3PS67U6pEfIWXkAMQ==
+	t=1797415492;
+	b=vDO21blqvoeOlaI9adk2ZfET30zgpd8pZ9bEr/pyyBc/GWqlguNBuAHXX9cLes+skblU
+	 B5h9Dj1AAMXH2ZH7BVGj9O5x1ES/PFPsqpYiCWQg/IltFwLGyisbNIQ9Xozj0Sb8usU6i
+	 /fb29xPl3MSUlwlQFD0BBwJ8Ps7MK/h6H/6Ywn3/A8/7NaFavhd6NXJb3TchxujnCpmO2
+	 B6ArLdEnqaOlZFcK6/dpI76482wflHMyJHRYkWuAEHMqDdrXCQIvWN56HxpvvsYGVGTKj
+	 kcI+6w60YbpT96Qrep7o/VCRcljOKj4wD6SZYi0b+gkGfpZs+fUeDB/s7exfB0wAmgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415492;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MZEkZoDLK5v9IVTberCCni/X06X6EDiXSeo+ELcQg2E=;
-	b=BXjw2YXWBaTNHAMn/T4gXb8ScnNMwwlM2gI2UoLyw+FTsDVizPRE53wBD0K06biA6ThY
-	 RW99TCfFYXl4pZhvWjBFVBPRP73CUfMY4buQ5qfPJznbYKTAAmn2eUxl923xZhS5T3zuh
-	 kOhW5XCdguUHYYpZN7rLOVQPuCWiKHtVyBeaMzEJ+/dVJsS/mOBPlvYUgrJuvzehyl2Pk
-	 Qu+OzncouJoAz4rsLozsWIDnWM2REouLk+kINzeigGUWMaqQRfwcjFSzzyeIKJG03c50w
-	 MNPJRZ1rTOq7mnp6d3HZBrPBn2/GYQ0QuZpYMvZCk9BekSDY4I8lCyihZZcxy9hexOg==
+	bh=fUO2wcGm58Ll2mk6ODc3V5xuzyhezhT/Q6uqXRTw8i8=;
+	b=2Fno0SHBjV/2daOu5Np+F8geit6JIwNfiLhSrTFPb3sQTPvewTjLvNZC3qe7QqxfCLhH
+	 doz1RuFFagOupJyJLCmPIF/m3bhcrLpgPJxJ5RFxedrlo0VH4Xc0c8IlBP6qaHGzZA3I3
+	 SWflh28vwezJ/dDioSIDsrVkFrMwoVuIS8o9kyKmP/1npVQFPPNFRkF0KoWB9/iL0wRYV
+	 EpGrW9zVXzZgi/ICp5kf6u0TxxKJjkjfLJIvsLm2rtcGY6rBgQuy4a0HHwKBUyR76UFII
+	 xMQgLOlqtYCdZmdVieNReJ92ZeZwqm43YYAqt1x9tIsrjmKq0fjQpZcJfwfPGKcssWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=kB4zY4Io;
-	arc=none smtp.remote-ip=115.124.30.111
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="VAnQZG/z";
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFDC606A69A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6E060A3803;
 	Wed, 16 Dec 2026 10:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AFDC606A69A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB6E060A3803
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=kB4zY4Io
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VAnQZG/z
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797415481; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=MZEkZoDLK5v9IVTberCCni/X06X6EDiXSeo+ELcQg2E=;
-	b=kB4zY4Io5LF3fovlX+yqt7xOnZqglYoM+sN74Vg3jK2RKLbjd3g0P5ueih9JRSiw2QNT7ngaUlWDaZ8eZTi8AEFGeJSAnRzgBcP/n+dVgDuoSQ3PkWdJgw+ppXnuSLjdG/ZgzEEA9KWK9GQ/vtcc/J0URzcM3PFWXym++Gk/uBU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R601e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2Ji_1797415479;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2Ji_1797415479 cluster:ay36)
+	t=1797415482; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=fUO2wcGm58Ll2mk6ODc3V5xuzyhezhT/Q6uqXRTw8i8=;
+	b=VAnQZG/zR3wgElrj+VYoCtCA/J3IIxjaPCc+edcPaVveDimUGhofBurZe48Zd7bSuaJUs3JKEzmOKWiHJz8sijEQHuA7KyZHdI3ByRX6vDLxYOTA6CBf4uAJpwLnPfwiSQA0p6oeVX5jJ+5LjoPdVRAGqeX+/YeXVgPTCW4gAwE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2K5_1797415481;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2K5_1797415481 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:40 +0800
+          Wed, 16 Dec 2026 18:04:41 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org,
 	linux-raid@vger.kernel.org
@@ -61,9 +61,9 @@ Cc: Song Liu <song@kernel.org>,
 	dm-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Yu Kuai <yukuai3@huawei.com>
-Subject: [PATCH 6.6.y v2 08/19] md: don't clear MD_RECOVERY_FROZEN for new dm-raid until resume
-Date: Wed, 16 Dec 2026 18:04:23 +0800
-Message-Id: <fb492d9feea5bb2713c2e46ee5fa6f08ca5a3c04.1797408898.git.yunye.zhao@linux.alibaba.com>
+Subject: [PATCH 6.6.y v2 10/19] md: add a new helper reshape_interrupted()
+Date: Wed, 16 Dec 2026 18:04:25 +0800
+Message-Id: <5698280221c2732e42ab304aa70e01abc8e22c7d.1797408898.git.yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
 In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
@@ -80,50 +80,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai3@huawei.com>
 
-[ Upstream commit 2f03d0c2cd451c7ac2f317079d4ec518f0986b55 ]
+[ Upstream commit 503f9d43790fdd0c6e6ae2f4dd3f70b146ac4159 ]
 
-After commit 9dbd1aa3a81c ("dm raid: add reshaping support to the
-target") raid_ctr() will set MD_RECOVERY_FROZEN before md_run() and
-expect to keep array frozen until resume. However, md_run() will clear
-the flag by setting mddev->recovery to 0.
+The helper will be used for dm-raid456 later to detect the case that
+reshape can't make progress.
 
-Before commit 1baae052cccd ("md: Don't ignore suspended array in
-md_check_recovery()"), dm-raid actually relied on suspending to prevent
-starting new sync_thread.
-
-Fix this problem by keeping 'MD_RECOVERY_FROZEN' for dm-raid in
-md_run().
-
-Fixes: 1baae052cccd ("md: Don't ignore suspended array in md_check_recovery()")
-Fixes: 9dbd1aa3a81c ("dm raid: add reshaping support to the target")
 Cc: stable@vger.kernel.org # v6.7+
 Signed-off-by: Yu Kuai <yukuai3@huawei.com>
 Signed-off-by: Xiao Ni <xni@redhat.com>
 Acked-by: Mike Snitzer <snitzer@kernel.org>
 Signed-off-by: Song Liu <song@kernel.org>
-Link: https://lore.kernel.org/r/20240305072306.2562024-2-yukuai1@huaweicloud.com
+Link: https://lore.kernel.org/r/20240305072306.2562024-5-yukuai1@huaweicloud.com
 
+[yunye: placed reshape_interrupted() after is_md_suspended() in the 6.6
+ md.h layout.]
 Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- drivers/md/md.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/md/md.h | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index d59c98e197ac..974848d42544 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -6167,7 +6167,10 @@ int md_run(struct mddev *mddev)
- 			pr_warn("True protection against single-disk failure might be compromised.\n");
- 	}
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index 0ce09171e4c3..a5a939505e90 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -588,6 +588,25 @@ static inline bool is_md_suspended(struct mddev *mddev)
+ 	return percpu_ref_is_dying(&mddev->active_io);
+ }
  
--	mddev->recovery = 0;
-+	/* dm-raid expect sync_thread to be frozen until resume */
-+	if (mddev->gendisk)
-+		mddev->recovery = 0;
++static inline bool reshape_interrupted(struct mddev *mddev)
++{
++	/* reshape never start */
++	if (mddev->reshape_position == MaxSector)
++		return false;
 +
- 	/* may be over-ridden by personality */
- 	mddev->resync_max_sectors = mddev->dev_sectors;
- 
++	/* interrupted */
++	if (!test_bit(MD_RECOVERY_RUNNING, &mddev->recovery))
++		return true;
++
++	/* running reshape will be interrupted soon. */
++	if (test_bit(MD_RECOVERY_WAIT, &mddev->recovery) ||
++	    test_bit(MD_RECOVERY_INTR, &mddev->recovery) ||
++	    test_bit(MD_RECOVERY_FROZEN, &mddev->recovery))
++		return true;
++
++	return false;
++}
++
+ static inline int __must_check mddev_lock(struct mddev *mddev)
+ {
+ 	return mutex_lock_interruptible(&mddev->reconfig_mutex);
 -- 
 2.19.1.6.gb485710b
 
