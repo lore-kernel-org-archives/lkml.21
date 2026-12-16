@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429819;
-	b=j81C5WDQSxcWlXjV/Tne07WjQiyzSkHc0VAS4AFCL33eofbFsJUJQEM6Ebs/ILc6HPzR
-	 K0ptUR42tOZKNJnOrSekdXTEwFmAPVL8uWr5TNP1J/NggwDzzWt2zdcUP7AQbqzbfWlj3
-	 hjtFK39zsPsJUVgGRY+x7tioComMIEbIkIkcGX/uupglEZf8jyGTScSvyj5gKSIHu9o6I
-	 T9PKxORrFTHOY0duClqf4gFvyEch/8wxg4cQYJLwhGNZl2xZxMkwnv2bLxrhgXFPEaapJ
-	 id93k9UxCoe6m+AXCWJ2oc3Dv3I5b7C1QsaA/KtNGEuv3e8WSEWo2QDNHg7mpX8XEhQ==
+	t=1797429820;
+	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
+	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
+	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
+	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
+	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429819;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=c0LtgWqxf74lTO7Ba7Slx5woh1FI06yWbMZwFdrIBuo=;
-	b=1ltIsY4LoFuYVY34W3yO8gWHGou7HHoK3dBsQnqkAdh03vtLC/iEcWD9PzuOvTsTPn6/
-	 Xedg+azvnSfCN+Qy8BTblPQZZfnEvhTOSz0YLKYV8QoWCvoJe5bVsMJgD0U2/1mqo+Thh
-	 KyL3rJW/o/QgSwzaauV9tialoVjo5pIbtqgaymylX0kA1NYs9K0AN+Wx5CIHR9BhmagrF
-	 3uykha8xErHRlge4oZj2sI+HWI9bWe+Nv5l0irB6K+GgKFd7tiQhGxMqmjQG3Tr7EL5AW
-	 mkwzYqeOnYXKZEr7c8T9I2lBSCIgppNDaRQCjvbNPqEV45yVJaCJG/YzVOJI4YnWiCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
+	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
+	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
+	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
+	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XSjQGC31;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DbjO1LMz;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62913606A31D;
-	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62913606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
+	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XSjQGC31;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DbjO1LMz
-Date: Wed, 16 Dec 2026 15:03:34 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797429816;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c0LtgWqxf74lTO7Ba7Slx5woh1FI06yWbMZwFdrIBuo=;
-	b=XSjQGC31OO6q5DT0XEwI4gu/zdIO1ymLN6U3ctfwmInrq0290j+CLe+bQu3PlHzPQuN+wf
-	TD5CBJ7ZaltjU69TV3dknzWe0i2SVdQYRFt4NiRVE4NECzlV5G66k9kLP3NqPe4AiYSY6T
-	GzsSaoOTdkfySW5OSi2LlX3nvqxFOryD+A9VFmA7ledtR1yVi11V9g1O6wZQwPLMJiDbSy
-	CoEhxDHFPVS5ddyGAkkiU8zF3du0zNL1L7eRP7l+pUksE6cOS4ax/3Ai7shw1qahrbWsMh
-	O6X+/3YpiX3i7goMeVyxPrE3O7phSloQSckl3AtZmk/QXww+lBBY7zOjCa20+g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797429816;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c0LtgWqxf74lTO7Ba7Slx5woh1FI06yWbMZwFdrIBuo=;
-	b=DbjO1LMzMaCsDcHtTfEUZN3QcnxqoDw0UrdUM2ZX9mh1k+YEgjojYuy7XOwuXKQRHtbRQg
-	IeO3n2+hlpcksPBg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Xin Yin <yinxin_1989@aliyun.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v3] mmc: meson-mx-sdhc: Move IRQ handling to threaded
- handler
-Message-ID: <20261216140334.5Buc99Uy@linutronix.de>
-References: <20261216094840.149097-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
+	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429820;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
+	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
+	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
+	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
+	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
+	 YHjAXUPPNiZig==
+Date: Wed, 16 Dec 2026 16:03:35 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <20261216140335.GJ32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+ <axZqQY8bMV_-exyY@hovoldconsulting.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,100 +103,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216094840.149097-1-shanshanzhang711@gmail.com>
+In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
 
-On 2026-12-16 17:48:40 [+0800], ShanShanZhang wrote:
-> meson_mx_sdhc_irq() is registered as the primary IRQ handler and reads
-> ICTL and ISTA through the regmap before waking the threaded handler.
-
-> On PREEMPT_RT a threaded IRQ handler runs in a kworker with sleeping
-> allowed, but the primary handler runs in hardirq context, where the
-
-Where on earth is this coming from?
-
-> regmap access takes the regmap spinlock_t, which is a sleeping lock on
-> PREEMPT_RT and causes an invalid wait context.
+On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
+> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > The USB-serial core allocates each USB driver on behalf of its serial
+> > module, which deregisters and frees it during module exit. Registering
+> > through usb_register() instead identifies the USB-serial core as its
+> > owner, so a module reference does not retain the driver's allocation.
 > 
-> The handler only checks status bits and wakes the IRQ thread, so it can
-> run entirely in the threaded handler.  Register the IRQ with a NULL
-> primary handler so all IRQ handling, including the regmap accesses,
-> runs in the threaded handler where sleeping is allowed.
+> The change itself is fine (and restores the original intent) but there's
+> no mention of this patch in the change log and not clear from this
+> commit message why you want to fix it now (e.g. as nothing takes a
+> module reference until later in this series).
 
-No. Provide only a threaded handler.
+The series is structured as follows: it begins with fixes needed to ensure the
+remaining patches are error-free. This is why they are grouped together.
 
-> Drop the raw-spinlock regmap configuration introduced earlier: with all
-> regmap accesses in the threaded handler the generic sleeping regmap
-> lock is safe, as requested by Martin Blumenstingl.
-
-This makes me wonder if you wrote the commit description or your static
-analyser. Because I would have put this part a little shorter into the
-changelog.
-
-> This was found by static analysis; no runtime trace is available and no
-> Meson SDHC hardware was available for runtime testing.  The
-> meson-mx-sdhc-mmc object was built with COMPILE_TEST=y and
-> CONFIG_PREEMPT_RT=y under W=1 without warnings, and checkpatch.pl
-> --strict is clean.
 > 
-> Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-> ---
-> Changes in v2:
-> - Merge the primary IRQ handler into the threaded handler and request
->   the IRQ with a NULL primary handler (Sebastian Andrzej Siewior).
+> Note that this will also affect the async_probe module parameter which
+> will now control both the USB driver and the USB serial driver.
 > 
-> Changes in v3:
-> - Drop .use_raw_spinlock from the regmap config: with a NULL primary
->   handler all regmap accesses run in the threaded handler, so the
->   generic sleeping regmap lock is safe (Martin Blumenstingl).
+> Also it seems most of the findings in this series are LLM-assisted but I
+> couldn't find any mention of how you used LLMs or links to Sashiko
+> reports etc.
+
+sashiko.dev, which runs gemini AI, is full of these reports.
+v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
+v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
+v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
+v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
+
+In addition, I used local version of sashiko with two models: sol and opus-1m.
+
 > 
-> Link: https://lore.kernel.org/all/20261210070207.367475-1-shanshanzhang711@gmail.com/
-> Link: https://lore.kernel.org/all/CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com/
+> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > Keep the module name separate from the USB driver name so built-in drivers
+> > also link to the correct module.
+> > 
+> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >  drivers/usb/serial/usb-serial.c | 4 +++-
+> >  include/linux/usb/serial.h      | 4 +++-
+> >  2 files changed, 6 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+> > index 4a19621f08ba..ccbd0875339a 100644
+> > --- a/drivers/usb/serial/usb-serial.c
+> > +++ b/drivers/usb/serial/usb-serial.c
+> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+> >   * @owner: owning module
+> >   * @name: name of the usb_driver for this set of @serial_drivers
+> > + * @mod_name: name of the module containing the serial drivers
+> >   * @id_table: list of all devices this @serial_drivers set binds to
+> >   *
+> >   * Registers all the drivers in the @serial_drivers array, and dynamically
+> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   */
+> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+> >  				  struct module *owner, const char *name,
+> > +				  const char *mod_name,
 > 
->  drivers/mmc/host/meson-mx-sdhc-mmc.c | 31 ++++++++++------------------
->  1 file changed, 11 insertions(+), 20 deletions(-)
+> Please keep owner and mod_name together here.
+
+No problem.
+
+Thanks
+
 > 
-> diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> index fb49ea71289e..aef00aec1d16 100644
-> --- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> +++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> @@ -534,11 +534,11 @@ static u32 meson_mx_sdhc_read_response(struct meson_mx_sdhc_host *host, u8 idx)
->  	return val;
->  }
->  
-> -static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
-> +static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
->  {
-> -	struct meson_mx_sdhc_host *host = data;
-> -	struct mmc_command *cmd = host->cmd;
-> -	u32 ictl, ista;
-> +	struct meson_mx_sdhc_host *host = irq_data;
-> +	struct mmc_command *cmd;
-> +	u32 ictl, ista, val;
-
-why not keep the cmd init?
-
->  
->  	regmap_read(host->regmap, MESON_SDHC_ICTL, &ictl);
->  	regmap_read(host->regmap, MESON_SDHC_ISTA, &ista);
-> @@ -833,9 +824,9 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
->  		goto err_disable_pclk;
->  	}
->  
-> -	ret = devm_request_threaded_irq(dev, irq, meson_mx_sdhc_irq,
-> -					meson_mx_sdhc_irq_thread, IRQF_ONESHOT,
-> -					NULL, host);
-> +	ret = devm_request_threaded_irq(dev, irq, NULL,
-> +					meson_mx_sdhc_irq_thread,
-> +					IRQF_ONESHOT, NULL, host);
-
-could the handler be moved one line up? From here it does not look like
-you would a 80char barrier
-
->  	if (ret)
->  		goto err_disable_pclk;
->  
-
-Sebastian
+> >  				  const struct usb_device_id *id_table)
+> >  {
+> >  	int rc;
+> 
+> Johan
