@@ -1,63 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797449508;
-	b=n05rd1r8A7qoGsBFcLvPjMMMRbSGalmxACER1GhQluqdESyBbSaoxXos3P0D5dF+b1Pf
-	 9nqFzVlSPTXdrvHJA+BbGrleKX9OYdfI8ouZs2bXFeL7CYy4DCp+aDmTlz8Nq8XOaZH08
-	 uF97iwuuGciQ4/Mk3iS7NQfRO3q4tMViStK/ygF5LgvYFdRdY/Yb4HEugq3fIDxwq7KoM
-	 Jl17zVaPXbB7IWOeDuK4zZMv9DkCVrWDJZ4HuQ42lrOStBlYFdg6wF+zLTygXh3EMTNGe
-	 k8N04CjH6R/8fa/tqm9HW5UCvZ2do6kIlQ09P9MCpKMkayhTJZyJjYEvBci5Sz3eFnA==
+	t=1797449532;
+	b=yl6O832J8XC7aaKwItG7Mr6Wh/VgLgJsIUG23re022bw3gWeJvEAF4jjQiekZGxxggZQ
+	 gmxmAI6AYl5wXcgx/upJPO1FppO5YVXN0Mqza6L9t9ibTqqNeT9N/jOhv4e1+xnoQ7nup
+	 hJZz9m3PNgwxYtjXS0lyVNdsfUdr+L3f3MUqsV/80/KdiXTJjEyfBoV8/XSUCWw06rJcg
+	 ruXTd57MtCG1roHcmMRl2j7ufGIYZDkGU1WzGJF54wUrAIP5JzJWIEySEpBzL2poBhYXr
+	 5s2vPTK6drfRAYJaRjLg1c7tLg58EqMA5MwAT+hArvbef6vhLYozx44oLU7D/xKETbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449508;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=OHmsNET644ZXbpa+lU68gGXufmeCAtQqDsxPnfZdYrE=;
-	b=I+E6byB1LnFHInynkCdoXlsvLXyk9kwpu0of/Vnt6kIOpiUDOttxgddNgIBBNe933zZ1
-	 F9QUB1cLCB7IYsq/m2Fs/bTmaxbOFAscmUX6fGSQwy1X/P8fs+Mwj5lXSomBMEoMw0Pvi
-	 pH35Fa1td5HhyOoI7lur38KNn3xsWsWqv3PANinDtDgE+/eYQCyVXST23+RUGJp+fzUAr
-	 C53CJN4kr0VfPqmF72QRbjftb/vBft1uxqDDOiNMKx1/QB8BmRdWlqs1ZbmUBV6BtRDW1
-	 aIeOfO8trFTFVpEO/bmqlGu9OF8ndnKBQXnYuwPwJU3baNFc3zVy2uT9Mektoea9b8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449532;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4FfOyh6APlx/USliQPwxoMu/HJL7Ak1BDVDJE+G8xAw=;
+	b=ijlSxx1imov0uW6ORMQ/nuWlHe3zkyYR1NfSK09DDWC5AXy3Rfc6Eoq5d2BsbCtw6SrX
+	 ICJmqq+3gyJU+HvR2tnA7sxaq5r7lYvk3BebW3vTnxjE6t9FvHxG3aY6cG7DjI66AJWTA
+	 i7byhQFOrarzYFe8oeOOZRmF4MQUro1+l4yhoB3ADFB4tOjOsrW9/exTsxLirDnhIX+2V
+	 jS18eaPhMm0jsMB8VWySJvgslrR4uQwbYjAM9007sSYo4TJDjoiHe+QkD/rQ6VNVvmxg2
+	 krulA3WIrCfy3RyDWGdsdHyQjxk4Xh9yr/oVH1cJdyo+IpmKpDWy3e8g97ypb7QdEuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goAAy4aJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mRtISzEG;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458A9606A339;
-	Wed, 16 Dec 2026 19:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC56F606A334;
+	Wed, 16 Dec 2026 19:32:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC56F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goAAy4aJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96551F00936;
-	Wed, 16 Dec 2026 19:31:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797449507;
-	bh=OHmsNET644ZXbpa+lU68gGXufmeCAtQqDsxPnfZdYrE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=goAAy4aJegit3j869Pyad4VNekcxwQ4Wdsx253EB8EIKHMOsTHG8vrZkXGzJ6zov6
-	 KaUzuaA/pUnYXDR50Ni02guhIXKA4v++PduXjdrFmCz4KgQG3rAFPHsMecB6xFwYls
-	 WaNGwjvwkEN3UyeHv3APL/07uf137w3Subbww7DaMupioigKhD0RxIx+KtUid5Gc5k
-	 gVZ9CdTZDhwqlq9svixH4r39UmizMNBxiOTulof+lgrTxMgoBwKBsuLwt8PT93IW/g
-	 iu+OuSCKMigBGq0vGhRiI4QKzAwVXZc92LKEs4zqnEUabtzG9h6BE/IkLUPbgrQf43
-	 PlHemves5yrfg==
-Date: Wed, 16 Dec 2026 11:31:44 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, Volker Diels-Grabsch <v@njh.eu>,
-	David Howells <dhowells@redhat.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
- is unavailable
-Message-ID: <20261216193144.GA2008@quark>
-References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
- <20261215201803.GC3183571@google.com>
- <ayGvDIXL4yrTgF5U@kernel.org>
- <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mRtISzEG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797449532; x=1828985532;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=4FfOyh6APlx/USliQPwxoMu/HJL7Ak1BDVDJE+G8xAw=;
+  b=mRtISzEGF/pccF9ZQBgs4xleBDncBNse1ccLooGUDIPL7UNYbdIf7841
+   CHWxujF1gYYpmCkBc7AxPW/czi7bkoSED1zQHsNZt1jgvmR8c1jNQ6TOE
+   TOvPPt9N/YebLOQWDaaNRaF+nzAjpg1YOpwFnz1Ug/fomdn+HaYYN0pbf
+   P1X1EhgM6CLnyNf/C694jhBJA/j+ofjAr77vJLm9daFUZRpn2hoLx4BJL
+   0qFC8Sq7dZ/mjKTHyrvfsu57x3mqU7KtIP1pf0aQb6GxM8pXw/gYPs/GV
+   z4OADnWizWoXwD45pDUgF16hpLFMRbD2r83E/LQBz+bcQ8t0tk3I/yqPE
+   Q==;
+X-CSE-ConnectionGUID: 9nf5JjjcRdqk/pmBGpWhfA==
+X-CSE-MsgGUID: f6ggckr5TcWubGqJPuxSSg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6511559"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6511559"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:32:11 -0800
+X-CSE-ConnectionGUID: elg4l/eARCaNza0IX+Iurw==
+X-CSE-MsgGUID: ZIWGWr+7Q9OTGoUewdwrnQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17520900"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:32:08 -0800
+Message-ID: <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
+Date: Wed, 16 Dec 2026 11:32:05 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,48 +73,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
+To: Sean Christopherson <seanjc@google.com>
+Cc: David Woodhouse <dwmw2@infradead.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
+ Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <aqLv9GwBNymyHs8q@google.com>
+ <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
+ <auuJjiowddGlysWI@google.com>
+ <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
+ <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 11:58:07AM -0500, Mimi Zohar wrote:
-> With this patch, encrypted-keys can load even when "cbc(aes)" isn't available at
-> init time, and cipher allocation happens later when encrypting or decrypting a
-> key. However, if a system loads encrypted-keys and then enables
-> kernel.modules_disabled=1 before those crypto modules are loaded (and they
-> aren't built in), wouldn't "cbc(aes)" remain unloaded — potentially breaking
-> existing setups when an encrypted key is actually used?
+On 12/16/26 11:11, Sean Christopherson wrote:
+>> So, how about this: As long as somebody who knows their stuff in this
+>> area, like:
+>>
+>> 	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
+>> 	M:      John Stultz <jstultz@google.com>
+>> 	M:      Thomas Gleixner <tglx@kernel.org>
+>>
+>> gives a broad thumbs up on this (not a detailed review), we can start
+>> peeling off the cleanups or other independent, reviewed pieces of this.
+> I think that's going to fail miserably.  This series is bisection-friendly and so
+> can be taken in chunks, but in my experience, decomposing this into multiple
+> independent series is a fool's errand.
 
-kernel.modules_disabled=1 is rarely used, and anyone using it is surely
-quite used to maintaining the list of modules that they explicitly load
-at boot.  So I would be surprised if this issue is blocking.  I don't
-recall people raising this with any of the other uses of the traditional
-crypto API, which is fundamentally based on dynamic loading.  There are
-many other examples where crypto allocations in initcalls have been
-removed, and this issue hasn't gotten raised.
+What I had in mind was, for example, trying to take the first 10 patches
+of this and applying them so that you have 41 to deal with instead of 51.
 
-If it's truly a real problem though, then this is just yet another
-example of why directly-linked library functions are better...
+Are you thinking that would be a fool's errand?
 
-Note that the AES-CBC library is available in 7.3 and later.  So we
-could go ahead and switch encrypted-keys to it on mainline, but with two
-caveats:
-
-* The change won't be backportable to earlier kernels, as the AES-CBC
-  library has a lot of dependencies.
-
-* The AES-CBC library is currently slower than crypto_skcipher on some
-  platforms, as not all the arch-optimized AES-CBC code has been
-  integrated yet.  (I am working on it; x86 for instance was done in
-  7.4.)  This might be acceptable for encrypted-keys, though.
-
-One option is two commits on mainline: one that adds module softdeps on
-"aes" and "cbc", and the next which switches to the AES-CBC library (and
-drops the module softdeps added by the previous commit).
-
-I wrote an experimental patch for the library conversion earlier:
-https://lore.kernel.org/linux-crypto/20260707053503.209874-20-ebiggers@kernel.org/
-(It may still need some work, and it would need to be resent.)
-
-- Eric
+I honestly can't think of another way forward. Maybe Thomas or Boris has
+some other ideas.
