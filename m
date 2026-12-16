@@ -1,131 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441209;
-	b=pyUXNLdy12iGDgt7xSUtL3x1KO6EvAChzuIrkv/gprxoDvaUTvqwY6DxWqhBEJupLlDS
-	 ISzd58hywmstyuzaNLVxqUj2FVmnusHp2uI0pz/MefJFL7pBzILTaswDjh+egmQ4TMguZ
-	 TuSEymkCCPnHlLly5Eik15UNvhB/pA+5HfcTPEe37OWnGPH86TUi+sMWHJKU+pEudUuFg
-	 MNkJfHgTOll0tGRXdxEl7Q7jTwxLPiyjh3coZf81ewkmk//lr2k21WwMemlddQLBi2zox
-	 c130gmGcwOPqhto5iC6LfyjzMVcIlP3/Qu4MGKHFYIYEC70nHegF0mFS1JyJC1BGHQw==
+	t=1797441229;
+	b=Su857m3ZJQSEMDtui1Lz6lTebwAWBn4lvERxNNpb1yq9gclfq3inpZQR+JxT1eP9Pv7H
+	 YbeyjbIemxPiIbuzfjPSFbrC/+moDII6z0zlQQa1nZS215JveXMQFzafWUUIMl1dWvu4B
+	 q0Wu5XGUAm/GT5UNQJB81uaZmI69T5qh84VFV2vRo5m2VxKIrApvCd1NQeOwOBETbFQqH
+	 XPcqbXKBXSrGGBIpIRk9n3VRk+Nu9Z2S5VYFqM2V16K4pxlAEyvKPNXwAdUbepT35hICx
+	 JolMCyjRFSxuuHmbkTvJKhPokbPmLsNmnJhEdeOnPu/q0NLKOosMJJFE3yq1lVYRhaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441209;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbwVKronvDI=;
-	b=W6yqFhjTlX6Os3t4JTlAmMiqkgEM41Ta4hB/P+Oy0ICiIs6tdS6o75Y72r5sjVTVo2Rj
-	 CXZHdoViOHwywWlxXru90o4E3nDgu/ZQH2o/1dZ69ripldE0B2EIV8GEP0QJvYIraE63m
-	 7Bhx3LX5lLSqXpbuXOjH0iQIDu867zPjGuwtF2PdpmiKDNkG47sZ/3ov9muSv9yvfYjTL
-	 srPEvkcsh/AdEF75aihajo2A4RxcNJd2/ItT+4d5Kqv6US2juJva9Hh+4discbJ9Y52/7
-	 iceADMcbRJtO5n3Cyms9XhvgjqskY3V1P1h376kRN7qgqaDqPO52XjmH/jAbXSvjADA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441229;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
+	 X-Spam-Flag;
+	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
+	b=r3wEEPBW5g2xkWK4bDvoFfQi6pcwMvROmdS4PP/T2YbcczpOcwNuKilRtIcHLYRq4+kY
+	 dLJxaX3Clbmg69Ni9IdqoxGvBnaSTFoU9R7TwMGZSF+GiwNp8P8rHXSZu8WdKnJ+719JA
+	 FXE7SLCC9F9P6lYFiga+J6HP8SDi+2cVxD8ezbRDKa1LaEyt9oaigGUeJE/76JkASLOIv
+	 HaXQR5+f6MayHC13+Q4Or4t2EF28HmqYTN63KzoqfyYADAZiNsjc1xiJTjogmRRJU/9Oz
+	 E1gz8Elio37JKq8MDGvhCGS+CReAzQOyZTqiqoLEK7p+sFn+XWjlSX3ZZd9LgVdom6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=SosBjilp;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CjuQsT4l;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=P3FNiUVb;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Paq+db7c;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=P3FNiUVb;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Paq+db7c;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C4A606A692
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C4A606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58B4606A32F;
+	Wed, 16 Dec 2026 17:13:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58B4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=SosBjilp;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CjuQsT4l
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 7FF9CEC039D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:13:28 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 12:13:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1797441207; x=
-	1797527607; bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbwVKronvDI=; b=S
-	osBjilpxU9jtX/OXMhw6lLHnJL/9F9vRU2hQkS+uLrQLMSRP0GEvYIshonCARW/2
-	3C+6QuuhaHn96ojjzStllRj/MxIkLl14NzOwkmFeM+0M+Fchx5W6qXuF2ywo5kfB
-	QYp2w4+yCIg+KX8DGYJ+kp6gLO4GJtILjaQALEDsdNPq81B+LfuPikipRHJZsJ4h
-	TSwyjTt+ewYiiYOr71NEbYTiI+aSAWk1b4lvr/P/eJRObe9FLVHPUR1K/dHwVqXu
-	yltHZitYgWGchfa9AGQuIp7xargrf6pkjqIZ545jkbLlXrGg8EmZoNrtKtZDRmlx
-	RfUCgWcx3/5SQN7Lvhqrw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797441207; x=1797527607; bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbw
-	VKronvDI=; b=CjuQsT4lXOCXHSwKcDfIPqQOQ63nvz1YiVhnCHKJR+rKa9VJiHK
-	fWcUcvgDJiL72A2jabudQ8159eG2d+4YkdScM0QzYHeGVoWKzfbXJ0oCeTyQMjUL
-	6DLDWeG1deoK/vDULp68ORPFtyKYKa53sF6DomzQ8uPNyXVm3Ht/JiDJEkKqWAk6
-	7Dk1bvKJer40LPZUA5NfseCZRpcn1NM7UJv8Dq7lYPflThnzUwMEg5zT7w1cY7Ls
-	1Q3OoyXK22e8OMVDkuazJU6vi1p8Mapd/EoGNbb/Tlaepf5jnPr9sa95dJMtrWLN
-	MjhZRED8qntwyVYlYfGX9+QX4qnwaMGj69w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797441207; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:K98A7CScrCYJTYN7+Wr3uem2Kp8i3WWpxIqGq4265kf4ZTY
-	z0FWgpP16h0TBO5l/7gGyrRozOpgYI+09P0TCqGndKN9DRegT+eapKQuLmBgo3uL
-	LJPrgrttXW915QRr80NoMBkIPmEw0/3r78+6ddLIBFg6kISdAGitaqBoQ6T6c857
-	WLRQlsaC3tIueZdpwcBc4NLb4AE1G/W44lTO3pDfSOxYv7+SjmB1uuJ6UA9dVVif
-	+twTLnqW8k59r9eGrkHQJ7j8+gSkMvJRad2vccLbf0lU8/HSzi2TvXE+6Y+LhbLC
-	VCrJU0lJrt60vjpMaI8mjaDCAGIcDaJARQedS/g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Lp6lLllR7ERwEnPmF2ij3slU2LaYbO5jSHUVYwd6h30=:WuOgU36hHY1MfxKSP4wJdY8FCyLDz4vcjRFKouLHMMk=;
-X-ME-Sender: <xms:tsYia5OJeEf9BdOdH01hd81W7i-u_0XPG29xQy6gU--WOg430ussBg>
-    <xme:tsYia84jqUPL1juLp47Yu5kRueMMPY6XNvBIYcbDs84TnWTfRKmcZ21_ADJmDglC2
-    ig8LhQse6otdroTeQ4e-48isooB3Zj_927dHye2PaBiQL4-_0Rm7A>
-X-ME-Received: <xmr:tsYia4lYxEn69xA3gLyxRRZduMeahxF13LxXfL0Yn0cGhaWTIxaWIT7fp44>
-X-ME-Proxy-Cause: dmFkZTE9Mn5Gyi+RGnlPGHdXuTeBbGTtbUAtaEcXXSydBRfAo0qDU7m7GYx4gOz9u3D3Ir
-    qKXSu6IYynMG2N4bn/a5cTsxG/8CCY7zvii2MTZrK8IUp3MQR9FYJ6JpV3RPgKlKV1MG6O
-    EbWX3RvezzUZpGZTuCqJ4uSyKjlQRhAq4JHAZJd5dKqSZcieQ66Be6Qhv6pe2mqVwHSruU
-    Eo9V5UlkpxiFzKT8YOvYlJEyK0Qvv6CiQNGpw2F4Z88DNVsVuEcwxVh7GB2t9WmMYZtqew
-    8iERGSXv6I++fdh2zUGP7zMmgfjoB9//FTXaSWmA3tcKLH8mK5zhIFvAy2WM0bFemrqnTg
-    2Yw2r4sGvEkt6a+KBb/cTMlAIBRgDBGBHd8KyF9NjedYCV0/wmX59SXK7bcQ/OyeSc8KmU
-    SxqOfphU+qr2VLqZ02Ku6Ek3oZfq582An3dnC8viMD58yYXUGVDMzUPOf/HKNxTBf54v3J
-    E9+Un7c0AovImMfGA1jU/fNIyEOHw4IogLBTLWzng4Sead0aoYXuZdpFP97O7rvDvZC+ro
-    NdPJGWn4JNxEiYgLHQ8a/1pZEI86v+Xgp1nqhGUWZ9N1Mf6QMJN1pwh+7kc6Pdx0+FwlU1
-    gpkNHKwxAiMfs11jz/iuPAblH46I7HfoXvVykJpbIx2e8ACtdoCLePnnGp/Q
-X-ME-Proxy: <xmx:tsYia0KS8umnnfdPLJ9agb7n5qovHJhIrMQY-Cyvb9ZIjCJWpaOUHw>
-    <xmx:tsYia4Q0fVYj2d9-XEjBX92V9M0Kcbdq8fgD-6XO--nTo34LWgMXGg>
-    <xmx:tsYiaxuzcnv6rCq-MgDl8BC4eu8b14afe_R_Mcc4nCjU_m8i2_WnvQ>
-    <xmx:tsYia78ghuaNJ-wInbSRBB3UFyd5-nuwPLFBgRRd-ZFfU7VsQZyj8g>
-    <xmx:t8Yiayh5qV-1AeuEhn0qNqltxU46-ZdcJeKhtYSbEpnxQRLRVfmQhEbO>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 12:13:26 -0500 (EST)
-Date: Wed, 16 Dec 2026 18:13:24 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy
- removal
-Message-ID: <ayLGtDLTHCuzw-b9@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
- <ayHEtP5eeny1Qrsr@krikkit>
- <20261216082544.161614-1-ralf@mandelbit.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=P3FNiUVb;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Paq+db7c;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=P3FNiUVb;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Paq+db7c
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id B21B221DC7;
+	Wed, 16 Dec 2026 17:13:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797441218; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
+	b=P3FNiUVbJHuxh0YvOzPQnmGYym66klOgEud+9yinYDOy1VViUHmDnvgZASkSZ7yiJ44RcP
+	NJ14HeoZr7+frCrG3J8Ku1vxs6nHLbZQIdi7mf9F3z9Umzft+5PKj6IcTegqzure3/+dOX
+	/rNEQeTRz6AXktGHpEWODivO+3ib6k0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797441218;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
+	b=Paq+db7c8q6D6OUdE7Mk7Ij+ZhjZS0MiwMtpsLZ4FGff+EffMc53o4zzx/bUOvdBaRS+ri
+	wBsHDwnM88nonaCw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=P3FNiUVb;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Paq+db7c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797441218; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
+	b=P3FNiUVbJHuxh0YvOzPQnmGYym66klOgEud+9yinYDOy1VViUHmDnvgZASkSZ7yiJ44RcP
+	NJ14HeoZr7+frCrG3J8Ku1vxs6nHLbZQIdi7mf9F3z9Umzft+5PKj6IcTegqzure3/+dOX
+	/rNEQeTRz6AXktGHpEWODivO+3ib6k0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797441218;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Duaow1d3omCy5DAFQwpgDqU+E+0oUt4EtyBKd4yCtok=;
+	b=Paq+db7c8q6D6OUdE7Mk7Ij+ZhjZS0MiwMtpsLZ4FGff+EffMc53o4zzx/bUOvdBaRS+ri
+	wBsHDwnM88nonaCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0D2B013505;
+	Wed, 16 Dec 2026 17:13:38 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id l3MCOcHGImvxTQAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 17:13:38 +0000
+Message-ID: <1709ad56-de03-4e2a-be4f-71a0891fc9f5@suse.de>
+Date: Wed, 16 Dec 2026 18:13:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,80 +108,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216082544.161614-1-ralf@mandelbit.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 00/11] nvme-auth: switch to use the kernel keyring
+To: Martin Belanger <martin.nvme.dev@gmail.com>,
+ Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+ <68e91edf-4b52-43f0-830f-75f6fc30785b@gmail.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <68e91edf-4b52-43f0-830f-75f6fc30785b@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-12.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[20];
+	FREEMAIL_TO(0.00)[gmail.com,kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -12.00
+X-Spam-Level: 
+X-Rspamd-Queue-Id: B21B221DC7
+X-Spam-Flag: NO
 
-2026-12-16, 09:25:43 +0100, Ralf Lici wrote:
-> On Tue, 15 Dec 2026 23:52:36 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
-> > It also makes it sound like only UDP would be affected (is that so?).
+On 12/16/26 3:45 PM, Martin Belanger wrote:
 > 
-> No, any socket that caches its route is affected, as are users of a
-> dst_cache such as tunnels. The test uses a connected UDP socket simply
-> because it needs no peer.
-
-Alright, I thought so, thanks for confirming. Yeah, using UDP for that
-makes sense.
-
-> > [...]
-> > > +sender() {
-> > > +	local fails
-> > > +	local n
-> > > +	local i
-> > > +
-> > > +	exec 3>"/dev/udp/$1/$2" || exit 1
-> > [...]
-> > > +start_sender() {
-> > > +	coproc SENDER {
-> > > +		ip netns exec "$NS" bash -c \
-> > > +			"$(declare -f sender); sender $DST $PORT"
-> > > +	}
-> > > +}
-> > [...]
-> > > +send_datagrams() {
-> > > +	local fails
-> > > +
-> > > +	# Ask the sender for $1 datagrams
-> > > +	echo "$1" >&"${SENDER[1]}" || return 1
-> > > +	# and print how many of its sends failed.
-> > > +	read -r -t 5 fails <&"${SENDER[0]}" || return 1
-> >
-> > That's a lot of obscure bash syntax for a simple test...
-> >
-> > Is that really the "right" way to write this test?
 > 
-> Well, the test needs one socket that stays connected in the namespace
-> while the policy is removed, since a new socket would look up a fresh
-> route. And that socket must send on demand. That is, the test asks for 1
-> datagram first, validates that it went out as plaintext, and then asks
-> for 10 more and validate those too. In bash, a coprocess running in the
-> namespace is the simplest way I found to keep it open and get the result
-> of each send back. If you can identify a simpler way of setting this up,
-> I'd be happy to adapt the test accordingly.
+> On 12/16/26 07:04, Hannes Reinecke wrote:
+>> Once pre-populated keys are used the keys themselves
+>> cannot be exchanged; if a key rotation is requested the keys themselves
+>> need to be updated via 'keyctl update', and the key serial needs to
+>> be written into the 'kxchap_host_key' or 'kxchap_ctrl_key' sysfs attribute
+>> to start re-authentication.
 > 
-> Some other tests use socat to keep the socket open in bg and look at
-> counters but that wouldn't be reliable here because I can't tell socat
-> when to send and when to stop based on the test's steps and reading the
-> counters would then become racy.
+> Hi Hannes,
+> 
+> I tested v9 with nvme-keysd, on a kernel with KASAN and lockdep. I
+> added the kxchap options to NVMF_ALLOWED_OPTS, otherwise the connect
+> is refused. I also applied local fixes for two other issues Sashiko
+> found: the uninitialized 'ret' in nvme_tls_psk_validate_key() and the
+> missing NULL check for ctrl->opts in nvme_auth_clear_key(). My tests
+> do not exercise these two.
+> 
+> With these, the host side does what we need:
+> 
+> - connect with kxchap_host_key and kxchap_ctrl_key
+> - nvme-keysd updates the key, and the serial stays the same
+> - the next controller reset or reconnect uses the new secret, without
+>    a write to sysfs
+> - writing the serial to kxchap_host_key re-authenticates at once
+> 
+Nice.
 
-Split the test into a small C program (one send, sleep 10s while the
-script does what it needs to do, another send) + the shell script?
-It's not great, but still less ugly and more maintainable than the
-current script IMO.
+> Please keep this in v10. The text above and the ABI entry read as if
+> the sysfs write is required to rotate a key. Could you say there that
+> the write is only needed to re-authenticate immediately, and that a
+> reset or reconnect always uses the current key contents?
+> 
+Sure, can do.
+(In v11, that is :-)
 
-> TBH a better solution exists: a python version using the net selftest
-> library, which opens the socket in the netns directly and avoids coproc
-> and obscure bashisms. The test would probably shrink to half of its size
-> and become much more readable IMHO.
+>> For the target side the configuration interface stays the same, only the
+>> 'dhchap_key' and 'dhchap_ctrl_key' configfs attributes now accept a
+>> key serial, too.
+> 
+> One more point for the documentation: the lookup needs search
+> permission on the key. With the default permissions, only a process
+> that possesses the key has it. Writing a serial to the nvmet
+> dhchap_key attribute from a root shell fails with EACCES, until
+> .nvme is linked to the session keyring ("keyctl link %:.nvme @s").
+> 
+Yeah, that was on request from Eric Biggers. He really is not a fan
+of the .nvme keyring for dhchap keys, so I changed it to require that
+the 'dhchap' keys are reachable via the session keyring.
 
-Yeah, I think that's the best solution.
+Which gives us better flexibility on where to store the keys, and
+from the user perspective it doesn't matter whether one needs to
+link to .nvme or the session keyring.
 
-> But no other xfrm test is in python
-> so I'd keep bash for v5 unless you prefer the python version.
+We need to fixup nvme-cli, though, as I've now added the 'kxchap_X'
+sysfs attributes, and dropped the possibility to write a key description
+into any of the attributes.
+(Really didn't see the point; the 'dhchap_secret' attribute is
+pretty much fixed, and needs to retain the 'output raw secret'
+mechanism. And for pre-populated keys it doesn't matter; the
+output will have to be interpreted anyway)
 
-Why would it be a problem? I don't think there's any reason against
-having xfrm tests in python. Currently there isn't any because it
-hasn't been necessary for the set of tests that have been committed.
+Cheers,
 
+Hannes
 -- 
-Sabrina
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
