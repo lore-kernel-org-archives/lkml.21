@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431260;
-	b=VrlAaqGLLVZcO+td9JYeMZf/oLIVQjVe1oLGkBtD6Z3fMF3N6HGPr+dyxIUl4h8Wbd2J
-	 wt2l5URpx5eVuZBpN7DC02lz9yO9RgtCBk/G2m39IZvh6aY1rLmV8p1cL2xQ5QG4zrdkm
-	 CEadfsK0umiIj96HeOjJJkqx7HLRT8xzRJ1oUyjOK2mDAF6E8QA7nqyG9jmmIjdbKraB8
-	 +VFZ9r1G8hBFOzkZQYirCVgYGliZdNQwN4W0RpX0ci36Y/xeQ5NuDh/KaYMMMW+7U6CB/
-	 GMB+oWHFskUeXphF/aDN5i68UJ40PBbd/04S89uOB7D6nxUBW8iWE+vEVn7XRX5Uo+A==
+	t=1797431268;
+	b=WonHH4HSfbImp7OdgFrmZ5NhLLHdR7K+yBKPGDh/ym/9/IwxiAskOs4WJ3LQ9ckWeXmG
+	 M1MXIownAJCAwT2YhIFWF6SC6jmmommM711Tb5CjaAzFwz0nofHcpmLbPsLRC7wtjwOc+
+	 vLrDL5cUk6oQ1V77OJhTiubu5vPB3eC21BtXv1GDHciCWFHPr4jO5JwQdM9x/9G+X0tMc
+	 /nm6WhCxCtA5ybfuw+SYCzMZ+RjI2G2aSoK3m7cD3ZgnuMldUVdQPLA2bPUf1A+OWd64a
+	 CS64obIW4XKUp/z31yvpjOgy8WhsEE5arDvNOMZ8KWevh7Q7hdztrtD4nOFsUIbJk8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431260;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1awZI+Eq/kVFjtRIvhVSbsUs+jW2GfHE66dbY4tW3zU=;
-	b=TQe0gaNsTO2DgN91bJpvUm3JTYC/j7RSGcNSU5uGnxyDkQwzloQHTAoZ3mk1BNKGPRud
-	 LKU1kONB91GokPMhmGj1g1vkF0gLAmFq2P6I7JUW7gL2ls+OKOCdfQxxJFcYOg68t3YDy
-	 rr5MuAyDTW4P6i7JbSEnPNWjBHWfrgQ4G+kVUeeimU+hIsQ+iIFl6VgOpY0lscMJPuo5/
-	 fjYx1rlgp9gyWCvULdsYoxK44j7JO6Ouj80Sxb8yDUIv8xe2TM+PF2rl69vDLJoLGFZz5
-	 0beBx6wR7viLzBCEmFfgUSNL6Nmq7SMEIPZ7E1FPY2DBUswQqLCc5q09YQUWJPxh5CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431268;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/d7mRZhFgy2u2W9IXiMmJm5nfAZsKUY6UJhroN/j+Kc=;
+	b=cgIWrbe4eT9Jva3wdSB0YamWgtCMZeKG4zbUYkvXW131gKdRz7nl/7Ig4J4U3KqVs8ox
+	 VOuTwMbTJ95eeJQxMsF2zqOFp7O64QK0wgnDpaUrpGXy0AKJpzSYufnWYyC7leZzOXL1L
+	 XXhBhjc4aNLGahAKUOuZc2Wn8EfFbRAZQAS/wSA0wWD5aX/x1OWROqQpoPwfmDhcfNa9P
+	 XqLUv2cXpgP6Kx03lKelBkZBTlhTvo6JptXp+oZZfS61/TDRcr5kSvFFRhJNwq9mgiIGn
+	 +YtPOtk/Sxyxs5+WHCilzKmEYuP3Fjz5dv0lU/EwHj9s0vkU+EXgYH/r/SHeo81CmDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nv9WoLwG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=COUMuGjX;
+	arc=none smtp.remote-ip=91.218.175.14
+Received: from mta0.migadu.com (out-14.mta0.migadu.com [91.218.175.14])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66805606A33E;
-	Wed, 16 Dec 2026 14:27:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A02E606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A02E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nv9WoLwG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029121F00936;
-	Wed, 16 Dec 2026 14:27:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431260;
-	bh=1awZI+Eq/kVFjtRIvhVSbsUs+jW2GfHE66dbY4tW3zU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Nv9WoLwGT7soakGYts6wVv0bxwSipy5UBDNj7Z9o+b5nJx1sio5BHksntvtGH4y+L
-	 o7d4QInBq262Vpp1fr17m8XUEqiX0YRDSGP4PEfYTLKUDnIxg8u7oiNjk9YzkvOF2Q
-	 KDY2NUDanqnzieRb3UGawO4oMoWRi0L8auEiDx9pzjFpnyG3uB7CWMOSUHTRZt3ZLd
-	 qlfCt73DwMOKMym+26WmI5i0m7xg761MoSfKvAKDZ/wKrmef0JgEnO4N1EylDFd5S4
-	 A9A8ca/aFeD01WzSxysx2ORiO/4pmca0M7xTfoP4feG4omIF2KRbSThls2tpv0Tp4k
-	 Fe3NvTRiSN00Q==
-Subject: Re: [PATCH net-next v3 4/5] net: ethernet: add HPE GXP UMAC driver
-From: netdev-bot+sashiko@kernel.org
-To: michal.gorlas@9elements.com
-Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
- marcello.bauer@9elements.com, linux@armlinux.org.uk,
- tan.siewert@9elements.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 14:27:38 +0000
-Message-ID: <179743125858.3136.2116510029976271090@kernel.org>
-In-Reply-To: <20261215-umac-v3-4-8197af91cffb@9elements.com>
-References: <20261215-umac-v3-4-8197af91cffb@9elements.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=COUMuGjX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=rnkoSsaoZkaGdPdiTO5MuVlhL6VbPBpqv7+R1H7LL54=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797431264; v=1; x=1798036064;
+ b=COUMuGjXJ/8fzV9eUVVfeAxhRvtl6XIiQRWS2QKJCqN7mQpVr3yhp4kWaCy2OD3C1RjEhFAb
+ 0+fy5a+qbmqgWCH03ICw+waroJfgzMotaLLiDVIiP4Y0m2ljemwsWhde390KHm1djcl+mbC9ELU
+ xFcacnk+oG7qUo101tFkqAZM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8acca2f276b6aa55;
+	Wed, 16 Dec 2026 14:27:44 +0000
+X-Mizu-Trace-ID: 8acca2f276b6aa55
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8202d8fd-763a-491d-9f95-a2d19d544440@linux.dev>
+Date: Wed, 16 Dec 2026 15:26:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,1695 +58,236 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soundwire: qcom: Stop accessing the controller while the
+ audio DSP is down
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>, linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
+On 12/16/26 14:58, Shawn Guo wrote:
+> The SoundWire controllers in the LPASS can't be accessed while the
+> audio DSP is down. On the Lenovo Yoga Slim 7x, stopping the ADSP
+> through the remoteproc sysfs interface while audio is playing triggers
+> a hard reset of the machine about 10 seconds later, when the controller
+> runtime suspends and reads its command FIFO status. Stopping the ADSP
+> while audio is idle is fine, as nothing accesses the controllers then.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 3
+Maybe a stupid question but why are you trying to stop the audio DSP
+while something that depends on the DSP is active?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This entire patch feels like the device model and power/clock
+dependencies between DSP and controller aren't quite right.
+> Register for the LPASS SSR notifications. Before the DSP shuts down,
+> while it is still running, stop accessing the controller and take a
+> runtime PM reference so that it doesn't suspend. If it is active, also
+> disable its interrupt and turn off hclk then. Once the DSP is up again,
+> suspend the controller without accessing it. Its next resume enables
+> hclk, which fails until the LPASS clock votes are restored, then marks
+> the peripherals unattached, since they lost sync with the bus or were
+> reset with it, and resets and enumerates the bus.
 
-- [Medium] The two UMAC instances share hardware through a reset line,
-  and the driver does not handle what happens after one instance resets…
-- [Medium] umac_pcs_link_up() (gxp_umac.c:778-812) writes the forced
-  speed/duplex bits, clears BMCR_ANENABLE and sets BMCR_RESET in a…
-- [Medium] net: hpe: missing memory barriers on lockless TX ring indices
-- [Medium] net: hpe: raw netif_stop_queue() on full TX ring in
-  umac_start_xmit()
-- [Low] The comment on umac_priv::cfg_lock (gxp_umac.c:69-73) says the
-  lock is "For UMAC_CONFIG_STATUS, UMAC_RING_PTR,…
-- [Low] net: hpe: missing direct linux/iopoll.h include in gxp_umac.c
-- [Low] net: hpe: NC-SI net_device registered with carrier initially on
+again shouln't you have some kind of device_link or a strict
+parent-child relationship so that the frameworks take care of power
+management transition in an orderly fashion.
 
---
-
-net: ethernet: add HPE GXP UMAC driver
-
-This adds an Ethernet MAC driver for the two UMAC instances in the HPE GXP
-BMC SoC. One instance serves the dedicated management port through an
-SGMII PCS and an external PHY, and the other serves NC-SI. The driver uses
-phylink with a PCS, NAPI with a page_pool backed RX ring, and supports
-multicast hash filtering and promiscuous mode.
-
-> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/hpe/gxp_umac.c
-> new file mode 100644
-> index 0000000000000..c9bcdfb9c7a9f
-> --- /dev/null
-> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
-> @@ -0,0 +1,1407 @@
-
-[ ... ]
-
-> +struct umac_priv {
-
-[ ... ]
-
-> +	/* For UMAC_INTERRUPT */
-> +	spinlock_t lock;
-> +
-> +	/*
-> +	 * For UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc,
-> +	 * mc_hash, UMAC_MC_ADDR_FILT_{LO,HI}, and the TX recovery sequence.
-> +	 */
-> +	struct mutex cfg_lock;
-
-[Severity: Low]
-This doesn't cause a functional problem today, but is this comment
-accurate? Several paths access these registers and fields without taking
-cfg_lock:
-
-umac_open()
-  umac_init_hw()
-    umac_channel_disable()        /* UMAC_CONFIG_STATUS */
-    writel(0, umac->base + UMAC_RING_PTR);
-    writel(umac->mc_hash[0], umac->base + UMAC_MC_ADDR_FILT_LO);
-    writel(umac->mc_hash[1], umac->base + UMAC_MC_ADDR_FILT_HI);
-  if (!err && umac->link)
-    umac_set_link()               /* RMW of CONFIG_STATUS and RING_PTR */
-
-umac_stop() and the cleanup path in umac_open() also write
-UMAC_CONFIG_STATUS through umac_channel_disable() without the mutex.
-
-Right now this is safe for two reasons. ndo_open, ndo_stop and
-ndo_set_rx_mode_async are all serialized by rtnl. Also,
-umac_mac_link_up() and umac_mac_link_down() cannot run before
-phylink_start() or after phylink_stop().
-
-Could the comment state those conditions? A later change that relies on
-cfg_lock alone, such as calling phylink_start() earlier in umac_open(),
-would let umac_mac_link_up() race with umac_init_hw() and umac_set_link()
-on UMAC_CONFIG_STATUS.
-
-[ ... ]
-
-> +static int umac_drop_tx(struct umac_priv *umac)
-> +{
-> +	int ret;
-> +
-> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
-> +
-> +	/*
-> +	 * With MAC stopped under load, and rings are re-initialised
-> +	 * afterwards, the first frame after re-enabling may be lost.
-> +	 * Thus reset on every path that drops the rings.
-> +	 */
-> +	mutex_lock(&umac->reset_lock);
-> +	ret = reset_control_assert(umac->rst);
-> +	if (!ret) {
-> +		usleep_range(10000, 20000);
-> +		ret = reset_control_deassert(umac->rst);
-> +	}
-> +	mutex_unlock(&umac->reset_lock);
-
-[Severity: Medium]
-Can this reset disturb the PCS used by the other UMAC instance?
-
-The binding says the reset line "also includes UMAC's MDIO controller".
-The binding commit says "The PCS sits on the NC-SI UMAC's MDIO bus, which
-shares that UMAC's reset".
-
-In the binding example, the dedicated port's int_pcs0 sits under the NC-SI
-UMAC's mdio node. umac_setup_phy() binds the dedicated port to it and adds
-a device link to umac->pcs_phy->bus->parent.
-
-umac_drop_tx() runs on every ndo_stop, every failed ndo_open and every TX
-timeout recovery. On the NC-SI netdev, for example after an "ip link set
-down" or an NC-SI TX timeout, this path:
-
-umac_stop() / umac_tx_timeout_task() / umac_open() error path
-  umac_drop_tx()
-    reset_control_assert(umac->rst)
-
-resets the MDIO block that hosts the dedicated port's PCS. reset_lock only
-keeps MDIO transactions out of the reset window. Nothing reprograms the
-PCS afterwards.
-
-The dedicated port reports LINK_INBAND_DISABLE and pcs.poll is not set. So
-phylink only calls umac_pcs_link_up() again when the external PHY link
-changes.
-
-Suppose the reset also clears the PCS registers. Wouldn't the PCS then go
-back to its default BMCR, with ANENABLE set and the default speed? Phylink
-and the MAC would keep the old resolved speed and duplex, and the
-dedicated port would stay broken until its PHY link flaps.
-
-I couldn't confirm from the tree whether the PCS register state itself is
-in this reset domain. The commit message also doesn't mention this
-coupling between the two instances.
-
-[ ... ]
-
-> +static void umac_pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
-> +			     phy_interface_t interface, int speed, int duplex)
-> +{
-> +	struct mdio_device *mdio = pcs_to_umac(pcs)->pcs_phy;
-> +	u16 bmcr;
-> +	int val;
-
-[ ... ]
-
-> +	if (duplex == DUPLEX_FULL)
-> +		bmcr |= BMCR_FULLDPLX;
-> +
-> +	if (mdiodev_modify(mdio, MII_BMCR,
-> +			   BMCR_ANENABLE | BMCR_SPEED1000 | BMCR_SPEED100 |
-> +				   BMCR_FULLDPLX,
-> +			   bmcr | BMCR_RESET) < 0)
-> +		return;
-> +
-> +	if (read_poll_timeout(mdiodev_read, val, val < 0 || !(val & BMCR_RESET),
-> +			      UMAC_SLEEP_US, UMAC_TIMEOUT_US, true, mdio,
-> +			      MII_BMCR))
-> +		dev_err(&mdio->dev, "PCS reset timed out\n");
-> +}
-
-[Severity: Low]
-umac_mdio_op() and umac_wait_idle() call readl_poll_timeout(), and
-umac_pcs_enable() and umac_pcs_link_up() call read_poll_timeout(). Both
-macros come from linux/iopoll.h, but the driver never includes it.
-
-The driver builds today only because linux/phy.h happens to pull in
-linux/iopoll.h. Could the driver include linux/iopoll.h directly? That
-way a later cleanup of the includes in phy.h won't break it.
-
-[Severity: Medium]
-Do the forced speed and duplex bits survive this write? The new speed and
-duplex, the cleared BMCR_ANENABLE and BMCR_RESET all go out in one MII_BMCR
-access. IEEE 802.3 clause 22.2.4.1.1 says that setting bit 0.15 returns
-the control and status registers to their default values.
-
-On a PCS that follows that strictly, the reset could drop the forced speed
-and duplex, plus the MII_ADVERTISE value that umac_pcs_config() wrote
-earlier. The PCS would then run at its default speed or with autoneg
-enabled. Meanwhile umac_set_link() sets GIGABIT_MODE or TX_CLK_EN and
-FULL_DUPLEX on the MAC for the resolved speed. With LINK_INBAND_DISABLE,
-these forced bits are the only thing that sets the PCS speed.
-
-Many PHYs latch the bits written together with the reset, and
-umac_pcs_enable() relies on the same pattern. Is that confirmed for the
-GXP PCS? If it isn't, would it be safer to do the reset first and write
-speed and duplex after it completes?
-
-Separately, the poll condition stops on val < 0, and nothing checks val
-afterwards. umac_pcs_enable() does check this after its own poll:
-
-	if (value < 0)
-		return value;
-
-Here a failed MDIO read counts as reset complete and nothing is logged.
-Should that case be reported too?
-
-[ ... ]
-
-> @@ -0,0 +1,1407 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
 > +/*
-> + * HPE GXP UMAC Ethernet driver
-> + *
-> + * Copyright (C) 2019 Hewlett Packard Enterprise Development LP.
-> + * Copyright (C) 2026 9elements GmbH
+> + * The controller sits in the LPASS, which is unclocked while the audio DSP is
+> + * down. Accessing it then resets the SoC, so don't.
 > + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/crc32.h>
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-> +#include <linux/dma-mapping.h>
-> +#include <linux/err.h>
-> +#include <linux/etherdevice.h>
-> +#include <linux/ethtool.h>
-> +#include <linux/if_vlan.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/io.h>
-> +#include <linux/mdio.h>
-> +#include <linux/mii.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/netdevice.h>
-> +#include <linux/of.h>
-> +#include <linux/of_mdio.h>
-> +#include <linux/of_net.h>
-> +#include <linux/phy.h>
-> +#include <linux/phylink.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/reset.h>
-> +#include <linux/rtnetlink.h>
-> +#include <linux/spinlock.h>
-> +#include <linux/workqueue.h>
-> +#include <net/ncsi.h>
-> +#include <net/netdev_queues.h>
-> +#include <net/page_pool/helpers.h>
-> +
-> +#include "gxp_umac.h"
-> +
-> +#define DRV_NAME "gxp-umac"
-> +
-> +struct umac_priv {
-> +	struct platform_device *pdev;
-> +	void __iomem *base;
-> +
-> +	struct phylink_config phylink_config;
-> +	struct phylink *phylink;
-> +	phy_interface_t phy_mode;
-> +
-> +	struct mdio_device *pcs_phy;
-> +	struct phylink_pcs pcs;
-> +
-> +	struct umac_tx_descs *tx_descs;
-> +	struct umac_rx_descs *rx_descs;
-> +	dma_addr_t tx_descs_dma_addr;
-> +	dma_addr_t rx_descs_dma_addr;
-> +
-> +	unsigned int rx_offset[UMAC_MAX_RX_DESC_ENTRIES];
-> +	struct page *rx_page[UMAC_MAX_RX_DESC_ENTRIES];
-> +	struct page_pool *page_pool;
-> +
-> +	struct sk_buff *tx_skb[UMAC_MAX_TX_DESC_ENTRIES];
-> +	dma_addr_t tx_dma[UMAC_MAX_TX_DESC_ENTRIES];
-> +
-> +	/* For UMAC_INTERRUPT */
-> +	spinlock_t lock;
-> +
-> +	/*
-> +	 * For UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc,
-> +	 * mc_hash, UMAC_MC_ADDR_FILT_{LO,HI}, and the TX recovery sequence.
-> +	 */
-> +	struct mutex cfg_lock;
-> +
-> +	/* For MAC reset, also serializes MDIO R/W. */
-> +	struct mutex reset_lock;
-> +
-> +	int duplex;
-> +	int speed;
-> +	bool link;
-> +
-> +	bool promisc;
-> +
-> +	struct reset_control *rst;
-> +	u32 mc_hash[2];
-> +
-> +	struct work_struct tx_timeout_task;
-> +	unsigned int tx_done;
-> +	unsigned int tx_cur;
-> +	unsigned int rx_cur;
-> +
-> +	struct napi_struct napi;
-> +	struct net_device *ndev;
-> +
-> +	struct ncsi_dev *ncsidev;
-> +	bool use_ncsi;
-> +
-> +	struct mii_bus *mii_bus;
-> +};
-> +
-> +static int umac_ioctl(struct net_device *ndev, struct ifreq *ifr, int cmd)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +
-> +	if (!netif_running(ndev))
-> +		return -EINVAL;
-> +
-> +	if (umac->use_ncsi)
-> +		return -EOPNOTSUPP;
-> +
-> +	return phylink_mii_ioctl(umac->phylink, ifr, cmd);
-> +}
-> +
-> +static void umac_set_mac_address(struct net_device *ndev, const u8 *addr)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	unsigned int value;
-> +
-> +	value = addr[0] << 8 | addr[1];
-> +	writel(value, umac->base + UMAC_MAC_ADDR_HI);
-> +	value = addr[2] << 8 | addr[3];
-> +	writel(value, umac->base + UMAC_MAC_ADDR_MID);
-> +	value = addr[4] << 8 | addr[5];
-> +	writel(value, umac->base + UMAC_MAC_ADDR_LO);
-> +}
-> +
-> +static int umac_eth_mac_addr(struct net_device *ndev, void *p)
-> +{
-> +	int ret;
-> +
-> +	ret = eth_mac_addr(ndev, p);
-> +	if (ret)
-> +		return ret;
-> +
-> +	umac_set_mac_address(ndev, ndev->dev_addr);
-> +	return 0;
-> +}
-> +
-> +static void umac_channel_enable(struct umac_priv *umac)
-> +{
-> +	unsigned int value;
-> +
-> +	value = readl(umac->base + UMAC_CONFIG_STATUS);
-> +	value |= UMAC_CFG_TXEN | UMAC_CFG_RXEN;
-> +	writel(value, umac->base + UMAC_CONFIG_STATUS);
-> +
-> +	writel(0, umac->base + UMAC_RING_PROMPT);
-> +}
-> +
-> +static void umac_channel_disable(struct umac_priv *umac)
-> +{
-> +	writel(0, umac->base + UMAC_CONFIG_STATUS);
-> +	readl(umac->base + UMAC_CONFIG_STATUS);
-> +}
-> +
-> +static int umac_mdio_op(struct umac_priv *umac, int addr, int regnum, u32 dir)
-> +{
-> +	u32 val;
-> +
-> +	val = readl(umac->base + UMAC_MDIO_MII);
-> +	val &= ~(UMAC_MDIO_PHY_ADDR | UMAC_MDIO_REG_ADDR | UMAC_MDIO_MRNW);
-> +	val |= FIELD_PREP(UMAC_MDIO_PHY_ADDR, addr) |
-> +	       FIELD_PREP(UMAC_MDIO_REG_ADDR, regnum) | dir;
-> +	writel(val, umac->base + UMAC_MDIO_MII);
-> +	writel(val | UMAC_MDIO_MOWNER, umac->base + UMAC_MDIO_MII);
-> +
-> +	return readl_poll_timeout(umac->base + UMAC_MDIO_MII, val,
-> +				  !(val & UMAC_MDIO_MOWNER), UMAC_SLEEP_US,
-> +				  UMAC_TIMEOUT_US);
-> +}
-> +
-> +static int umac_mdio_read(struct mii_bus *bus, int addr, int regnum)
-> +{
-> +	struct umac_priv *umac = bus->priv;
-> +	int ret;
-> +
-> +	mutex_lock(&umac->reset_lock);
-> +	ret = umac_mdio_op(umac, addr, regnum, UMAC_MDIO_MRNW);
-> +	if (!ret)
-> +		ret = readl(umac->base + UMAC_MDIO_DATA) & UMAC_MDIO_DATA_MASK;
-> +	mutex_unlock(&umac->reset_lock);
-> +
-> +	return ret;
-> +}
-> +
-> +static int umac_mdio_write(struct mii_bus *bus, int addr, int regnum, u16 val)
-> +{
-> +	struct umac_priv *umac = bus->priv;
-> +	int ret;
-> +
-> +	mutex_lock(&umac->reset_lock);
-> +	writel(val, umac->base + UMAC_MDIO_DATA);
-> +	ret = umac_mdio_op(umac, addr, regnum, 0);
-> +	mutex_unlock(&umac->reset_lock);
-> +
-> +	return ret;
-> +}
-> +
-> +static int umac_wait_idle(struct umac_priv *umac, u32 mask)
-> +{
-> +	u32 status;
-> +
-> +	return readl_poll_timeout(umac->base + UMAC_CONFIG_STATUS2, status,
-> +				  (status & mask) == mask, UMAC_SLEEP_US,
-> +				  UMAC_TIMEOUT_US);
-> +}
-> +
-> +static int umac_alloc_rings(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	struct platform_device *pdev = umac->pdev;
-> +	int err;
-> +
-> +	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
-> +	if (err) {
-> +		dev_err(&pdev->dev, "No suitable DMA available\n");
-> +		return err;
+>  static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
+>  				  u32 *val)
+>  {
+> +	if (READ_ONCE(ctrl->dsp_down)) {
+> +		*val = 0;
+> +		return SDW_CMD_FAIL;
 > +	}
 > +
-> +	umac->tx_descs =
-> +		dmam_alloc_coherent(&pdev->dev, sizeof(*umac->tx_descs),
-> +				    &umac->tx_descs_dma_addr, GFP_KERNEL);
-> +	if (!umac->tx_descs)
-> +		return -ENOMEM;
-> +
-> +	umac->rx_descs =
-> +		dmam_alloc_coherent(&pdev->dev, sizeof(*umac->rx_descs),
-> +				    &umac->rx_descs_dma_addr, GFP_KERNEL);
-> +	if (!umac->rx_descs)
-> +		return -ENOMEM;
-> +
-> +	return 0;
-> +}
-> +
-> +static int umac_create_page_pool(struct umac_priv *umac)
-> +{
-> +	struct page_pool_params pp = {
-> +		.order = 0,
-> +		.flags = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV,
-> +		.pool_size = UMAC_MAX_RX_DESC_ENTRIES,
-> +		.nid = NUMA_NO_NODE,
-> +		.dev = &umac->pdev->dev,
-> +		.napi = &umac->napi,
-> +		.netdev = umac->ndev,
-> +		.dma_dir = DMA_FROM_DEVICE,
-> +		.offset = 0,
-> +		.max_len = PAGE_SIZE,
-> +	};
-> +	struct page_pool *pool;
-> +
-> +	pool = page_pool_create(&pp);
-> +	if (IS_ERR(pool))
-> +		return PTR_ERR(pool);
-> +
-> +	umac->page_pool = pool;
-> +	return 0;
-> +}
-> +
-> +static void umac_rx_arm(struct umac_priv *umac, unsigned int i)
-> +{
-> +	struct umac_rx_desc_entry *prxdesc = &umac->rx_descs->entrylist[i];
-> +
-> +	prxdesc->dmaaddress =
-> +		cpu_to_le32(page_pool_get_dma_addr(umac->rx_page[i])
-> +			+ umac->rx_offset[i]);
-> +	prxdesc->count = cpu_to_le16(UMAC_MAX_RX_FRAME_SIZE);
-> +	dma_wmb();
-> +	WRITE_ONCE(prxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
-> +}
-> +
-> +static int umac_rx_refill(struct umac_priv *umac, unsigned int i)
-> +{
-> +	unsigned int offset;
-> +	struct page *page;
-> +
-> +	page = page_pool_dev_alloc_frag(umac->page_pool, &offset,
-> +					UMAC_RX_BUF_SIZE);
-> +	if (!page)
-> +		return -ENOMEM;
-> +
-> +	umac->rx_page[i] = page;
-> +	umac->rx_offset[i] = offset + NET_IP_ALIGN;
-> +	umac_rx_arm(umac, i);
-> +
-> +	return 0;
-> +}
-> +
-> +static void umac_free_rx_pages(struct umac_priv *umac)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < UMAC_MAX_RX_DESC_ENTRIES; i++) {
-> +		if (!umac->rx_page[i])
-> +			continue;
-> +
-> +		page_pool_put_full_page(umac->page_pool, umac->rx_page[i],
-> +					false);
-> +
-> +		umac->rx_page[i] = NULL;
-> +	}
-> +}
-> +
-> +static void umac_destroy_page_pool(struct umac_priv *umac)
-> +{
-> +	umac_free_rx_pages(umac);
-> +	page_pool_destroy(umac->page_pool);
-> +	umac->page_pool = NULL;
-> +}
-> +
-> +static int umac_alloc_rx_pages(struct umac_priv *umac)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < UMAC_MAX_RX_DESC_ENTRIES; i++) {
-> +		if (umac_rx_refill(umac, i)) {
-> +			umac_free_rx_pages(umac);
-> +			return -ENOMEM;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static void umac_free_tx_skbs(struct umac_priv *umac)
-> +{
-> +	struct device *dev = &umac->pdev->dev;
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < UMAC_MAX_TX_DESC_ENTRIES; i++) {
-> +		if (!umac->tx_skb[i])
-> +			continue;
-> +
-> +		dma_unmap_single(dev, umac->tx_dma[i], umac->tx_skb[i]->len,
-> +				 DMA_TO_DEVICE);
-> +		dev_kfree_skb_any(umac->tx_skb[i]);
-> +		umac->tx_skb[i] = NULL;
-> +	}
-> +
-> +	WRITE_ONCE(umac->tx_done, umac->tx_cur);
-> +	netdev_reset_queue(umac->ndev);
-> +}
-> +
-> +static int umac_drop_tx(struct umac_priv *umac)
-> +{
-> +	int ret;
-> +
-> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
-> +
-> +	/*
-> +	 * With MAC stopped under load, and rings are re-initialised
-> +	 * afterwards, the first frame after re-enabling may be lost.
-> +	 * Thus reset on every path that drops the rings.
-> +	 */
-> +	mutex_lock(&umac->reset_lock);
-> +	ret = reset_control_assert(umac->rst);
-> +	if (!ret) {
-> +		usleep_range(10000, 20000);
-> +		ret = reset_control_deassert(umac->rst);
-> +	}
-> +	mutex_unlock(&umac->reset_lock);
-> +
-> +	if (ret)
-> +		netdev_err(umac->ndev, "MAC reset failed: %d\n", ret);
-> +
-> +	umac_free_tx_skbs(umac);
-> +
-> +	return ret;
-> +}
-> +
-> +static void umac_init_ring_descriptors(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	unsigned int i;
-> +
-> +	memset(umac->tx_descs, 0, sizeof(*umac->tx_descs));
-> +
-> +	for (i = 0; i < UMAC_MAX_RX_DESC_ENTRIES; i++)
-> +		umac_rx_arm(umac, i);
-> +
-> +	umac->tx_cur = 0;
-> +	umac->tx_done = 0;
-> +	umac->rx_cur = 0;
-> +}
-> +
-> +static int umac_init_hw(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	unsigned long flags;
-> +	unsigned int value;
-> +	int err;
-> +
-> +	umac_channel_disable(umac);
-> +	err = umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
-> +	if (err) {
-> +		netdev_err(ndev, "MAC failed to stop\n");
-> +		return err;
-> +	}
-> +
-> +	writel(0, umac->base + UMAC_RING_PTR);
-> +	writel(0, umac->base + UMAC_CLEAR_STATUS);
-> +	writel(0, umac->base + UMAC_CKSUM_CONFIG);
-> +
-> +	value = FIELD_PREP(UMAC_TX_RING_SIZE_MASK,
-> +			   UMAC_RING_SIZE_VAL(UMAC_MAX_TX_DESC_ENTRIES)) |
-> +		FIELD_PREP(UMAC_RX_RING_SIZE_MASK,
-> +			   UMAC_RING_SIZE_VAL(UMAC_MAX_RX_DESC_ENTRIES));
-> +	writel(value, umac->base + UMAC_RING_SIZE);
-> +
-> +	writel(umac->rx_descs_dma_addr, umac->base + UMAC_RX_RING_ADDR);
-> +	writel(umac->tx_descs_dma_addr, umac->base + UMAC_TX_RING_ADDR);
-> +
-> +	writel(UMAC_DMA_CFG_BURST_SIZE, umac->base + UMAC_DMA_CONFIG);
-> +
-> +	spin_lock_irqsave(&umac->lock, flags);
-> +	writel(UMAC_RX_INT | UMAC_TX_INT, umac->base + UMAC_INTERRUPT);
-> +	spin_unlock_irqrestore(&umac->lock, flags);
-> +
-> +	umac_set_mac_address(ndev, ndev->dev_addr);
-> +	writel(umac->mc_hash[0], umac->base + UMAC_MC_ADDR_FILT_LO);
-> +	writel(umac->mc_hash[1], umac->base + UMAC_MC_ADDR_FILT_HI);
-> +
-> +	return 0;
-> +}
-> +
-> +static unsigned int umac_tx_avail(struct umac_priv *umac)
-> +{
-> +	return UMAC_MAX_TX_DESC_ENTRIES -
-> +	       (READ_ONCE(umac->tx_cur) - READ_ONCE(umac->tx_done));
-> +}
-> +
-> +static netdev_tx_t umac_start_xmit(struct sk_buff *skb, struct net_device *ndev)
-> +{
-> +	struct netdev_queue *txq = netdev_get_tx_queue(ndev, 0);
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	struct device *dev = &umac->pdev->dev;
-> +	struct umac_tx_desc_entry *ptxdesc;
-> +	unsigned int cur = umac->tx_cur;
-> +	unsigned int idx;
-> +	dma_addr_t dma;
-> +
-> +	if (unlikely(cur - READ_ONCE(umac->tx_done) >=
-> +		     UMAC_MAX_TX_DESC_ENTRIES)) {
-> +		netif_stop_queue(ndev);
-> +		netdev_warn_once(ndev, "Tx Ring full when queue awake!\n");
-> +		return NETDEV_TX_BUSY;
-> +	}
-> +
-> +	if (skb_put_padto(skb, ETH_ZLEN)) {
-> +		DEV_STATS_INC(ndev, tx_dropped);
-> +		goto kick;
-> +	}
-> +
-> +	if (unlikely(skb->len > UMAC_MAX_FRAME_SIZE)) {
-> +		dev_err_ratelimited(dev, "send data %u bytes > %u\n", skb->len,
-> +				    UMAC_MAX_FRAME_SIZE);
-> +		DEV_STATS_INC(ndev, tx_dropped);
-> +		dev_kfree_skb_any(skb);
-> +		goto kick;
-> +	}
-> +
-> +	dma = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
-> +	if (unlikely(dma_mapping_error(dev, dma))) {
-> +		DEV_STATS_INC(ndev, tx_dropped);
-> +		dev_kfree_skb_any(skb);
-> +		goto kick;
-> +	}
-> +
-> +	idx = cur % UMAC_MAX_TX_DESC_ENTRIES;
-> +	umac->tx_skb[idx] = skb;
-> +	umac->tx_dma[idx] = dma;
-> +
-> +	ptxdesc = &umac->tx_descs->entrylist[idx];
-> +	ptxdesc->dmaaddress = cpu_to_le32(dma);
-> +	ptxdesc->count = cpu_to_le16(skb->len);
-> +	ptxdesc->cksumoffset = cpu_to_le32(0);
-> +
-> +	skb_tx_timestamp(skb);
-> +	netdev_tx_sent_queue(txq, skb->len);
-> +
-> +	dma_wmb();
-> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
-> +
-> +	WRITE_ONCE(umac->tx_cur, cur + 1);
 
-[Severity: Medium]
-When umac_start_xmit() finds the ring full it calls netif_stop_queue()
-and returns NETDEV_TX_BUSY. It skips the barrier and recheck that
-netif_txq_try_stop() does. Can that lose the wakeup?
+and what now? how are upper layers supposed to deal with a communication
+failure?
 
-The comment in include/net/netdev_queues.h says the lockless helpers
-do not prevent false wakeups on a full ring, and this branch handles
-exactly that case. Suppose umac_tx_done() runs on another CPU between
-the tx_done check and netif_stop_queue(). It reaps every outstanding
-descriptor and advances tx_done. In netif_txq_completed_wake() it sees
-the queue still awake, so it doesn't wake it. umac_start_xmit() then
-stops the queue with nothing in flight.
+Shouldn't the whole point be to *prevent* such situations from occurring?
 
-No completion interrupt will arrive to restart the queue. TX stalls
-until the watchdog calls ndo_tx_timeout after the default 5 seconds,
-and umac_tx_timeout_task() then resets the whole MAC.
-
-Could this branch use netif_txq_try_stop(txq, umac_tx_avail(umac),
-UMAC_MAX_TX_DESC_ENTRIES / 4) instead? It would then return
-NETDEV_TX_BUSY only if the queue really stays stopped. Hitting this
-needs an SMP system, and the in-tree GXP dtsi describes a single CPU.
-But the rest of the TX path already uses the lockless
-netif_txq_*() helpers, and this branch is the one place that bypasses
-them.
-
-[Severity: Medium]
-Are tx_cur and tx_done ordered strongly enough for the lockless
-handoff between umac_start_xmit() and umac_tx_done()?
-
-In umac_start_xmit(), the dma_wmb() sits before the HW_OWN status
-store. It orders the descriptor fields against the status for the
-device, but nothing orders the status store against the WRITE_ONCE()
-of umac->tx_cur that follows it. In umac_tx_done(), the READ_ONCE() of
-tx_cur and the READ_ONCE() of the status are not ordered either.
-
-So umac_tx_done() on another CPU could see the new tx_cur together with
-the stale status of the reused slot. That slot still has HW_OWN clear
-from its previous completion. umac_tx_done() would then call
-dma_unmap_single() and napi_consume_skb() on an skb that the MAC is
-about to DMA from.
-
-The other direction looks similar. umac_tx_done() reads tx_dma[idx]
-and stores NULL into tx_skb[idx], then publishes tx_done with a plain
-WRITE_ONCE(). The smp_mb() reached through netif_txq_completed_wake()
-only runs after that store. umac_start_xmit() reads tx_done with
-READ_ONCE() and then overwrites tx_skb[idx], tx_dma[idx] and the
-descriptor. If the NULL store lands after the new skb pointer, the
-skb is leaked. The next completion of that slot then dereferences
-skb->len through a NULL pointer.
-
-The only GXP dtsi in the tree describes a single Cortex-A9, so this
-may not be reachable on current hardware. Still, the driver is written
-as a lockless SMP ring and builds with CONFIG_SMP=y. Would
-smp_store_release() and smp_load_acquire() on both tx_cur and tx_done
-cover this? They compile down to barrier() on !SMP builds.
-
-> +	netif_txq_maybe_stop(txq, umac_tx_avail(umac), 1,
-> +			     UMAC_MAX_TX_DESC_ENTRIES / 4);
+>  	*val = readl(ctrl->mmio + reg);
+>  	return SDW_CMD_OK;
+>  }
+> @@ -461,6 +481,9 @@ static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
+>  static int qcom_swrm_cpu_reg_write(struct qcom_swrm_ctrl *ctrl, int reg,
+>  				   int val)
+>  {
+> +	if (READ_ONCE(ctrl->dsp_down))
+> +		return SDW_CMD_FAIL;
 > +
-> +kick:
-> +	if (!netdev_xmit_more() || netif_xmit_stopped(txq))
-> +		writel(0, umac->base + UMAC_RING_PROMPT);
-> +
-> +	return NETDEV_TX_OK;
-> +}
-> +
-> +static int umac_rx(struct net_device *ndev, int budget)
+>  	writel(val, ctrl->mmio + reg);
+>  	return SDW_CMD_OK;
+>  }
+> @@ -1862,6 +1885,69 @@ static int qcom_swrm_multi_master_setup(struct qcom_swrm_ctrl *ctrl)
+>  	return ret;
+>  }
+>  
+> +/*
+> + * The audio DSP owns the LPASS clocks, so the controller can't be accessed
+> + * from when the DSP starts going down until the clock votes are restored
+> + * after it is back, which is later than QCOM_SSR_AFTER_POWERUP. Keep the
+> + * controller from suspending meanwhile, as suspending accesses it, and reset
+> + * the bus on the next resume, whose clock enable only succeeds once the votes
+> + * are back.
+> + */
+> +static int qcom_swrm_ssr_notify(struct notifier_block *nb,
+> +				unsigned long action, void *data)
 > +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	struct umac_rx_desc_entry *prxdesc;
-> +	struct sk_buff *skb;
-> +	unsigned int offset;
-> +	int rxpktcount = 0;
-> +	struct page *page;
-> +	unsigned int len;
-> +	u16 status;
+> +	struct qcom_swrm_ctrl *ctrl = container_of(nb, struct qcom_swrm_ctrl,
+> +						   ssr_nb);
 > +
-> +	while (rxpktcount < budget) {
-> +		prxdesc = &umac->rx_descs->entrylist[umac->rx_cur];
-> +		status = le16_to_cpu(READ_ONCE(prxdesc->status));
-> +		if (status & UMAC_RING_ENTRY_HW_OWN)
+> +	switch (action) {
+> +	case QCOM_SSR_BEFORE_SHUTDOWN:
+> +		if (ctrl->dsp_down_pm_ref)
 > +			break;
 > +
-> +		dma_rmb();
-> +		len = le16_to_cpu(READ_ONCE(prxdesc->count));
+> +		/* No transfer in flight from here on */
+> +		mutex_lock(&ctrl->bus.msg_lock);
+> +		WRITE_ONCE(ctrl->dsp_restarted, true);
+> +		WRITE_ONCE(ctrl->dsp_down, true);
+> +		mutex_unlock(&ctrl->bus.msg_lock);
+
+yuck. what does the lock used for messages on the bus have to do with
+power dependencies?
+
 > +
-> +		offset = umac->rx_offset[umac->rx_cur];
-> +		page = umac->rx_page[umac->rx_cur];
-> +
-> +		if (unlikely(status & UMAC_RING_RX_ERR_MASK)) {
-> +			DEV_STATS_INC(ndev, rx_errors);
-> +			if (status & UMAC_RING_RX_CRC_ERR)
-> +				DEV_STATS_INC(ndev, rx_crc_errors);
-> +			if (status & UMAC_RING_RX_LEN_ERR)
-> +				DEV_STATS_INC(ndev, rx_length_errors);
-> +			if (status & UMAC_RING_RX_OVERRUN)
-> +				DEV_STATS_INC(ndev, rx_over_errors);
-> +			goto rearm;
+> +		if (pm_runtime_get_if_active(ctrl->dev) > 0) {
+> +			/*
+> +			 * The DSP is still running, so hclk can still be
+> +			 * turned off. Do it now, so that resuming after the
+> +			 * restart can only enable it, and access the
+> +			 * controller, once the LPASS clocks are back.
+> +			 */
+> +			disable_irq(ctrl->irq);
+> +			clk_disable_unprepare(ctrl->hclk);
+> +			ctrl->hclk_released = true;
+> +		} else {
+> +			pm_runtime_get_noresume(ctrl->dev);
 > +		}
-> +
-> +		if (unlikely(status & UMAC_RING_RX_FRAME_ERR)) {
-> +			DEV_STATS_INC(ndev, rx_errors);
-> +			DEV_STATS_INC(ndev, rx_frame_errors);
-> +			goto rearm;
-> +		}
-> +
-> +		if (unlikely(len < ETH_HLEN + ETH_FCS_LEN ||
-> +			     len > UMAC_MAX_RX_FRAME_SIZE)) {
-> +			DEV_STATS_INC(ndev, rx_errors);
-> +			DEV_STATS_INC(ndev, rx_length_errors);
-> +			goto rearm;
-> +		}
-> +
-> +		len -= ETH_FCS_LEN;
-> +
-> +		skb = napi_alloc_skb(&umac->napi, ETH_HLEN);
-> +		if (unlikely(!skb))
-> +			goto drop;
-> +
-> +		if (unlikely(umac_rx_refill(umac, umac->rx_cur))) {
-> +			napi_consume_skb(skb, budget);
-> +			goto drop;
-> +		}
-> +
-> +		page_pool_dma_sync_for_cpu(umac->page_pool, page, offset, len);
-> +		skb_add_rx_frag(skb, 0, page, offset, len, UMAC_RX_BUF_SIZE);
-> +		skb_mark_for_recycle(skb);
-> +		__pskb_pull_tail(skb, ETH_HLEN);
-> +
-> +		skb->protocol = eth_type_trans(skb, ndev);
-> +		if (unlikely((umac->use_ncsi &&
-> +			      eth_type_vlan(skb->protocol)) ||
-> +			      (skb->protocol == htons(ETH_P_NCSI) &&
-> +			      skb_linearize(skb)))) {
-> +			dev_kfree_skb_any(skb);
-> +			DEV_STATS_INC(ndev, rx_dropped);
-> +			goto next;
-> +		}
-> +		dev_sw_netstats_rx_add(ndev, len);
-> +		napi_gro_receive(&umac->napi, skb);
-> +		goto next;
-> +drop:
-> +		DEV_STATS_INC(ndev, rx_dropped);
-> +rearm:
-> +		umac_rx_arm(umac, umac->rx_cur);
-> +next:
-> +		umac->rx_cur = (umac->rx_cur + 1) % UMAC_MAX_RX_DESC_ENTRIES;
-> +		rxpktcount++;
-> +	}
-> +
-> +	if (rxpktcount)
-> +		writel(0, umac->base + UMAC_RING_PROMPT);
-> +
-> +	return rxpktcount;
-> +}
-> +
-> +static void umac_tx_done(struct net_device *ndev, int budget)
-> +{
-> +	struct netdev_queue *txq = netdev_get_tx_queue(ndev, 0);
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	unsigned int cur = READ_ONCE(umac->tx_cur);
-> +	struct umac_tx_desc_entry *ptxdesc;
-> +	unsigned int done = umac->tx_done;
-> +	unsigned int pkts = 0, bytes = 0;
-> +	struct sk_buff *skb;
-> +	unsigned int idx;
-> +
-> +	while (done != cur) {
-> +		idx = done % UMAC_MAX_TX_DESC_ENTRIES;
-> +		ptxdesc = &umac->tx_descs->entrylist[idx];
-> +
-> +		if (le16_to_cpu(READ_ONCE(ptxdesc->status)) &
-> +		    UMAC_RING_ENTRY_HW_OWN)
-> +			break;
-> +
-> +		dma_rmb();
-> +		skb = umac->tx_skb[idx];
-> +		dma_unmap_single(&umac->pdev->dev, umac->tx_dma[idx], skb->len,
-> +				 DMA_TO_DEVICE);
-> +		pkts++;
-> +		bytes += skb->len;
-> +		napi_consume_skb(skb, budget);
-> +		umac->tx_skb[idx] = NULL;
-> +		done++;
-> +	}
-> +
-> +	if (!pkts)
-> +		return;
-> +
-> +	WRITE_ONCE(umac->tx_done, done);
-> +
-> +	dev_sw_netstats_tx_add(ndev, pkts, bytes);
-> +	netif_txq_completed_wake(txq, pkts, bytes, umac_tx_avail(umac),
-> +				 UMAC_MAX_TX_DESC_ENTRIES / 4);
-> +}
-> +
-> +static void umac_irq_enable(struct umac_priv *umac)
-> +{
-> +	unsigned long flags;
-> +	unsigned int value;
-> +
-> +	spin_lock_irqsave(&umac->lock, flags);
-> +	value = readl(umac->base + UMAC_INTERRUPT);
-> +	value &= ~(UMAC_RX_INT | UMAC_TX_INT);
-> +	value |= (UMAC_RX_INTEN | UMAC_TX_INTEN);
-> +	writel(value, umac->base + UMAC_INTERRUPT);
-> +	spin_unlock_irqrestore(&umac->lock, flags);
-> +}
-> +
-> +static void umac_irq_disable(struct umac_priv *umac)
-> +{
-> +	unsigned long flags;
-> +	unsigned int value;
-> +
-> +	spin_lock_irqsave(&umac->lock, flags);
-> +	value = readl(umac->base + UMAC_INTERRUPT);
-> +	value |= (UMAC_RX_INT | UMAC_TX_INT);
-> +	value &= ~(UMAC_RX_INTEN | UMAC_TX_INTEN);
-> +	writel(value, umac->base + UMAC_INTERRUPT);
-> +	spin_unlock_irqrestore(&umac->lock, flags);
-> +}
-> +
-> +static irqreturn_t umac_interrupt(int irq, void *p_ndev)
-> +{
-> +	struct net_device *ndev = (struct net_device *)p_ndev;
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +
-> +	if (!(readl(umac->base + UMAC_INTERRUPT) & (UMAC_RX_INT | UMAC_TX_INT)))
-> +		return IRQ_NONE;
-> +
-> +	umac_irq_disable(umac);
-> +	napi_schedule(&umac->napi);
-> +
-> +	return IRQ_HANDLED;
-> +}
-> +
-> +static void umac_resync_ring_ptr(struct umac_priv *umac)
-> +{
-> +	struct netdev_queue *txq = netdev_get_tx_queue(umac->ndev, 0);
-> +	unsigned int rx = umac->rx_cur, tx, n;
-> +	u32 ptr;
-> +
-> +	for (n = 0; n < UMAC_MAX_RX_DESC_ENTRIES; n++) {
-> +		if (le16_to_cpu(READ_ONCE(umac->rx_descs->entrylist[rx].status))
-> +				& UMAC_RING_ENTRY_HW_OWN)
-> +			break;
-> +		rx = (rx + 1) % UMAC_MAX_RX_DESC_ENTRIES;
-> +	}
-> +
-> +	__netif_tx_lock_bh(txq);
-> +	tx = umac->tx_done;
-> +	while (tx != umac->tx_cur &&
-> +	       !(le16_to_cpu(READ_ONCE(umac->tx_descs->entrylist[tx
-> +				       % UMAC_MAX_TX_DESC_ENTRIES].status)) &
-> +					UMAC_RING_ENTRY_HW_OWN))
-> +		tx++;
-> +
-> +	ptr = readl(umac->base + UMAC_RING_PTR) &
-> +	      ~(UMAC_TX_RING_PTR_MASK | UMAC_RX_RING_PTR_MASK);
-> +	ptr |= FIELD_PREP(UMAC_RX_RING_PTR_MASK, rx) |
-> +	       FIELD_PREP(UMAC_TX_RING_PTR_MASK, tx % UMAC_MAX_TX_DESC_ENTRIES);
-> +	writel(ptr, umac->base + UMAC_RING_PTR);
-> +	__netif_tx_unlock_bh(txq);
-> +}
-> +
-> +static int umac_set_link(struct umac_priv *umac)
-> +{
-> +	u32 value;
-> +	int err;
-> +
-> +	umac_channel_disable(umac);
-> +	err = umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
-> +	if (err) {
-> +		netdev_err(umac->ndev, "MAC failed to stop\n");
-> +		return err;
-> +	}
-> +
-> +	umac_resync_ring_ptr(umac);
-> +
-> +	/* clocks gated by umac_channel_disable(), keep them off for 2us */
-> +	udelay(2);
-> +
-> +	value = readl(umac->base + UMAC_CONFIG_STATUS);
-> +	if (umac->speed == SPEED_1000)
-> +		value |= UMAC_CFG_GTX_CLK_EN | UMAC_CFG_GIGABIT_MODE;
-> +	else
-> +		value |= UMAC_CFG_TX_CLK_EN;
-> +	if (umac->duplex == DUPLEX_FULL)
-> +		value |= UMAC_CFG_FULL_DUPLEX;
-> +	if (umac->promisc)
-> +		value |= UMAC_CFG_PROMISC;
-> +	writel(value, umac->base + UMAC_CONFIG_STATUS);
-> +	udelay(2);
-> +
-> +	umac_channel_enable(umac);
-> +
-> +	return 0;
-> +}
-> +
-> +static struct umac_priv *pcs_to_umac(struct phylink_pcs *pcs)
-> +{
-> +	return container_of(pcs, struct umac_priv, pcs);
-> +}
-> +
-> +static int umac_pcs_enable(struct phylink_pcs *pcs)
-> +{
-> +	struct mdio_device *mdio = pcs_to_umac(pcs)->pcs_phy;
-> +	int value;
-> +	int err;
-> +
-> +	err = mdiodev_modify(mdio, MII_BMCR, BMCR_LOOPBACK | BMCR_ANENABLE,
-> +			     BMCR_RESET);
-> +	if (err)
-> +		return err;
-> +
-> +	err = read_poll_timeout(mdiodev_read, value,
-> +				value < 0 || !(value & BMCR_RESET),
-> +				UMAC_SLEEP_US, UMAC_TIMEOUT_US, true, mdio,
-> +				MII_BMCR);
-> +	if (err)
-> +		return err;
-> +
-> +	if (value < 0)
-> +		return value;
-> +
-> +	return 0;
-> +}
-> +
-> +static unsigned int umac_pcs_inband_caps(struct phylink_pcs *pcs,
-> +					 phy_interface_t interface)
-> +{
-> +	return LINK_INBAND_DISABLE;
-> +}
-> +
-> +static void umac_pcs_get_state(struct phylink_pcs *pcs, unsigned int neg_mode,
-> +			       struct phylink_link_state *state)
-> +{
-> +	phylink_mii_c22_pcs_get_state(pcs_to_umac(pcs)->pcs_phy, neg_mode,
-> +				      state);
-> +}
-> +
-> +static int umac_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
-> +			   phy_interface_t interface,
-> +			   const unsigned long *advertising,
-> +			   bool permit_pause_to_mac)
-> +{
-> +	return phylink_mii_c22_pcs_config(pcs_to_umac(pcs)->pcs_phy, interface,
-> +					  advertising, neg_mode);
-> +}
-> +
-> +static void umac_pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
-> +			     phy_interface_t interface, int speed, int duplex)
-> +{
-> +	struct mdio_device *mdio = pcs_to_umac(pcs)->pcs_phy;
-> +	u16 bmcr;
-> +	int val;
-> +
-> +	switch (speed) {
-> +	case SPEED_1000:
-> +		bmcr = BMCR_SPEED1000;
+
+that's also weird, the use of get_if_active() and get_noresume() on two
+sides of a branch doesn't sound good to me - all kinds of race
+conditions could happen.
+
+> +		ctrl->dsp_down_pm_ref = true;
+> +		dev_dbg(ctrl->dev, "audio DSP going down, controller disabled%s\n",
+> +			ctrl->hclk_released ? " while active" : "");
 > +		break;
-> +	case SPEED_100:
-> +		bmcr = BMCR_SPEED100;
-> +		break;
-> +	case SPEED_10:
-> +		bmcr = BMCR_SPEED10;
+> +	case QCOM_SSR_AFTER_POWERUP:
+> +		if (!ctrl->dsp_down_pm_ref)
+> +			break;
+> +
+> +		ctrl->dsp_down_pm_ref = false;
+> +		pm_runtime_mark_last_busy(ctrl->dev);
+> +		/*
+> +		 * Suspend now, without accessing the controller, so that the
+> +		 * next user resumes it and resets the bus. If a peripheral is
+> +		 * still active, suspend once it isn't.
+> +		 */
+> +		if (pm_runtime_put_sync_suspend(ctrl->dev) < 0)
+> +			pm_request_autosuspend(ctrl->dev);
 > +		break;
 > +	default:
-> +		return;
+> +		break;
 > +	}
 > +
-> +	if (duplex == DUPLEX_FULL)
-> +		bmcr |= BMCR_FULLDPLX;
-> +
-> +	if (mdiodev_modify(mdio, MII_BMCR,
-> +			   BMCR_ANENABLE | BMCR_SPEED1000 | BMCR_SPEED100 |
-> +				   BMCR_FULLDPLX,
-> +			   bmcr | BMCR_RESET) < 0)
-> +		return;
-> +
-> +	if (read_poll_timeout(mdiodev_read, val, val < 0 || !(val & BMCR_RESET),
-> +			      UMAC_SLEEP_US, UMAC_TIMEOUT_US, true, mdio,
-> +			      MII_BMCR))
-> +		dev_err(&mdio->dev, "PCS reset timed out\n");
+> +	return NOTIFY_OK;
 > +}
 > +
-> +static const struct phylink_pcs_ops umac_pcs_ops = {
-> +	.pcs_enable = umac_pcs_enable,
-> +	.pcs_inband_caps = umac_pcs_inband_caps,
-> +	.pcs_get_state = umac_pcs_get_state,
-> +	.pcs_config = umac_pcs_config,
-> +	.pcs_link_up = umac_pcs_link_up,
-> +};
-> +
-> +static void umac_mac_config(struct phylink_config *config, unsigned int mode,
-> +			    const struct phylink_link_state *state)
-> +{
-> +	/* nothing meaningful to do */
-> +}
-> +
-> +static void umac_mac_link_down(struct phylink_config *config, unsigned int mode,
-> +			       phy_interface_t interface)
-> +{
-> +	struct umac_priv *umac = netdev_priv(to_net_dev(config->dev));
-> +	u32 value;
-> +
-> +	mutex_lock(&umac->cfg_lock);
-> +	umac->link = false;
-> +	value = readl(umac->base + UMAC_CONFIG_STATUS);
-> +	value &= ~(UMAC_CFG_TXEN | UMAC_CFG_RXEN);
-> +	writel(value, umac->base + UMAC_CONFIG_STATUS);
-> +	if (umac_wait_idle(umac, UMAC_STS2_IDLE_MASK))
-> +		netdev_err(umac->ndev, "MAC failed to stop\n");
-> +	mutex_unlock(&umac->cfg_lock);
-> +}
-> +
-> +static void umac_mac_link_up(struct phylink_config *config,
-> +			     struct phy_device *phy, unsigned int mode,
-> +			     phy_interface_t interface, int speed, int duplex,
-> +			     bool tx_pause, bool rx_pause)
-> +{
-> +	struct net_device *ndev = to_net_dev(config->dev);
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	int err;
-> +
-> +	mutex_lock(&umac->cfg_lock);
-> +	umac->speed = speed;
-> +	umac->duplex = duplex;
-> +	umac->link = true;
-> +
-> +	if (netif_device_present(ndev)) {
-> +		napi_disable(&umac->napi);
-> +		umac_irq_disable(umac);
-> +		err = umac_set_link(umac);
-> +		napi_enable(&umac->napi);
-> +		umac_irq_enable(umac);
-> +		napi_schedule(&umac->napi);
-> +
-> +		if (err)
-> +			schedule_work(&umac->tx_timeout_task);
-> +	}
-> +
-> +	mutex_unlock(&umac->cfg_lock);
-> +}
-> +
-> +static int umac_set_rx_mode(struct net_device *ndev,
-> +			    struct netdev_hw_addr_list *uc,
-> +			    struct netdev_hw_addr_list *mc)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	struct netdev_hw_addr *ha;
-> +	u32 hash[2] = {};
-> +	u32 value;
-> +
-> +	if (ndev->flags & (IFF_PROMISC | IFF_ALLMULTI)) {
-> +		hash[0] = ~0U;
-> +		hash[1] = ~0U;
-> +	} else {
-> +		netdev_hw_addr_list_for_each(ha, mc) {
-> +			u32 bit = ether_crc_le(ETH_ALEN, ha->addr) >> 26;
-> +
-> +			hash[bit >> 5] |= BIT(bit & 31);
+>  static int qcom_swrm_probe(struct platform_device *pdev)
+>  {
+>  	struct device *dev = &pdev->dev;
+> @@ -2051,6 +2137,18 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+>  	pm_runtime_set_active(dev);
+>  	pm_runtime_enable(dev);
+>  
+> +	/* Only an MMIO controller is in the LPASS */
+> +	if (ctrl->mmio) {
+> +		ctrl->ssr_nb.notifier_call = qcom_swrm_ssr_notify;
+> +		ctrl->ssr_cookie = qcom_register_ssr_notifier("lpass",
+> +							      &ctrl->ssr_nb);
+> +		if (IS_ERR(ctrl->ssr_cookie)) {
+> +			dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
+> +				 PTR_ERR(ctrl->ssr_cookie));
+> +			ctrl->ssr_cookie = NULL;
 > +		}
 > +	}
 > +
-> +	mutex_lock(&umac->cfg_lock);
-> +	umac->mc_hash[0] = hash[0];
-> +	umac->mc_hash[1] = hash[1];
-> +	writel(umac->mc_hash[0], umac->base + UMAC_MC_ADDR_FILT_LO);
-> +	writel(umac->mc_hash[1], umac->base + UMAC_MC_ADDR_FILT_HI);
+>  #ifdef CONFIG_DEBUG_FS
+>  	ctrl->debugfs = debugfs_create_dir("qualcomm-sdw", ctrl->bus.debugfs);
+>  	debugfs_create_file("qualcomm-registers", 0400, ctrl->debugfs, ctrl,
+> @@ -2082,6 +2180,9 @@ static void qcom_swrm_remove(struct platform_device *pdev)
+>  {
+>  	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(&pdev->dev);
+>  
+> +	if (ctrl->ssr_cookie)
+> +		qcom_unregister_ssr_notifier(ctrl->ssr_cookie, &ctrl->ssr_nb);
 > +
-> +	umac->promisc = !!(ndev->flags & IFF_PROMISC);
-> +	value = readl(umac->base + UMAC_CONFIG_STATUS);
-> +	if (umac->promisc)
-> +		value |= UMAC_CFG_PROMISC;
-> +	else
-> +		value &= ~UMAC_CFG_PROMISC;
-> +	writel(value, umac->base + UMAC_CONFIG_STATUS);
-> +	mutex_unlock(&umac->cfg_lock);
-> +
-> +	return 0;
-> +}
-> +
-> +static struct phylink_pcs *umac_mac_select_pcs(struct phylink_config *config,
-> +					       phy_interface_t interface)
-> +{
-> +	struct umac_priv *umac = netdev_priv(to_net_dev(config->dev));
-> +
-> +	return &umac->pcs;
-> +}
-> +
-> +static const struct phylink_mac_ops umac_phylink_ops = {
-> +	.mac_select_pcs = umac_mac_select_pcs,
-> +	.mac_config = umac_mac_config,
-> +	.mac_link_down = umac_mac_link_down,
-> +	.mac_link_up = umac_mac_link_up,
-> +};
-> +
-> +static int umac_poll(struct napi_struct *napi, int budget)
-> +{
-> +	struct umac_priv *umac = container_of(napi, struct umac_priv, napi);
-> +	struct net_device *ndev = umac->ndev;
-> +	int rx_done;
-> +
-> +	umac_tx_done(ndev, budget);
-> +
-> +	rx_done = umac_rx(ndev, budget);
-> +
-> +	if (rx_done < budget && napi_complete_done(napi, rx_done))
-> +		umac_irq_enable(umac);
-> +
-> +	return rx_done;
-> +}
-> +
-> +static int umac_open(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	int err;
-> +
-> +	err = request_irq(ndev->irq, umac_interrupt, 0, ndev->name, ndev);
-> +	if (err) {
-> +		netdev_err(ndev, "failed to register irq\n");
-> +		return err;
+>  	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
+>  		pm_runtime_disable(&pdev->dev);
+>  		if (!pm_runtime_status_suspended(&pdev->dev))
+> @@ -2161,15 +2262,53 @@ static int swrm_runtime_resume(struct device *dev)
+>  	int ret;
+>  
+>  	/* no bus of its own; the primary restarts the link */
+> -	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT)
+> -		return clk_prepare_enable(ctrl->hclk);
+> +	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
+> +		ret = clk_prepare_enable(ctrl->hclk);
+> +		if (!ret) {
+> +			WRITE_ONCE(ctrl->dsp_restarted, false);
+> +			WRITE_ONCE(ctrl->dsp_down, false);
+> +		}
+> +		return ret;
 > +	}
-> +
-> +	err = umac_create_page_pool(umac);
-> +	if (err) {
-> +		free_irq(ndev->irq, ndev);
-> +		return err;
-> +	}
-> +
-> +	err = umac_alloc_rx_pages(umac);
-> +	if (err) {
-> +		umac_destroy_page_pool(umac);
-> +		free_irq(ndev->irq, ndev);
-> +		return err;
-> +	}
-> +
-> +	umac_init_ring_descriptors(ndev);
-> +	err = umac_init_hw(ndev);
-> +	if (!err && umac->link)
-> +		err = umac_set_link(umac);
-> +	if (err) {
-> +		free_irq(ndev->irq, ndev);
-> +		umac_drop_tx(umac);
-> +		umac_destroy_page_pool(umac);
-> +		return err;
-> +	}
-> +
-> +	napi_enable(&umac->napi);
-> +	umac_irq_enable(umac);
-> +	napi_schedule(&umac->napi);
-> +
-> +	netif_start_queue(ndev);
-> +
-> +	if (!umac->use_ncsi) {
-> +		err = phylink_of_phy_connect(umac->phylink,
-> +					     umac->pdev->dev.of_node, 0);
-> +		if (err)
-> +			goto cleanup;
-> +		phylink_start(umac->phylink);
-> +		return 0;
-> +	}
-> +
-> +	netif_carrier_on(ndev);
-> +
-> +	err = ncsi_start_dev(umac->ncsidev);
-> +	if (err) {
-> +		netdev_err(ndev, "failed to start ncsi\n");
-> +		goto cleanup;
-> +	}
-> +
-> +	return 0;
-> +
-> +cleanup:
-> +	netif_tx_disable(ndev);
-> +	netif_carrier_off(ndev);
-> +	umac_channel_disable(umac);
-> +	napi_disable(&umac->napi);
-> +	umac_irq_disable(umac);
-> +	free_irq(ndev->irq, ndev);
-> +
-> +	umac_drop_tx(umac);
-> +	umac_destroy_page_pool(umac);
-> +
-> +	return err;
-> +}
-> +
-> +static int umac_stop(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +
-> +	netif_tx_disable(ndev);
-> +
-> +	if (umac->use_ncsi) {
-> +		ncsi_stop_dev(umac->ncsidev);
-> +		netif_carrier_off(ndev);
-> +	} else {
-> +		phylink_stop(umac->phylink);
-> +		phylink_disconnect_phy(umac->phylink);
-> +	}
-> +
-> +	cancel_work(&umac->tx_timeout_task);
-> +
-> +	napi_disable(&umac->napi);
-> +	umac_irq_disable(umac);
-> +	free_irq(ndev->irq, ndev);
-> +
-> +	umac_channel_disable(umac);
+>  
+>  	if (ctrl->wake_irq > 0)
+>  		qcom_swrm_mask_wake_irq(ctrl);
+>  
+> -	clk_prepare_enable(ctrl->hclk);
 > +	/*
-> +	 * Failed TX timeout recovery leaves the device detached.
-> +	 * Attach it again so that the interface can be brought back up.
+> +	 * hclk can't be enabled without the LPASS clock votes, e.g. while the
+> +	 * audio DSP is down, and the controller can't be accessed without it.
 > +	 */
-> +	netif_device_attach(ndev);
-> +
-> +	umac_drop_tx(umac);
-> +	umac_destroy_page_pool(umac);
-> +
-> +	return 0;
-> +}
-> +
-> +static void umac_tx_timeout(struct net_device *ndev, unsigned int txqueue)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +
-> +	schedule_work(&umac->tx_timeout_task);
-> +}
-> +
-> +static void umac_tx_timeout_task(struct work_struct *work)
-> +{
-> +	struct net_device *ndev;
-> +	struct umac_priv *umac;
-> +
-> +	umac = container_of(work, struct umac_priv, tx_timeout_task);
-> +	ndev = umac->ndev;
-> +
-> +	rtnl_lock();
-> +
-> +	if (!netif_running(ndev) || !netif_device_present(ndev))
-> +		goto unlock;
-> +
-> +	mutex_lock(&umac->cfg_lock);
-> +
-> +	netdev_err(ndev, "restarting after TX timeout\n");
-> +	napi_disable(&umac->napi);
-> +	netif_tx_disable(ndev);
-> +	umac_irq_disable(umac);
-> +	umac_channel_disable(umac);
-> +	if (umac_drop_tx(umac))
-> +		goto fail;
-> +
-> +	umac_init_ring_descriptors(ndev);
-> +	if (umac_init_hw(ndev))
-> +		goto fail;
-> +
-> +	if (umac->link && umac_set_link(umac))
-> +		goto fail;
-> +
-> +	napi_enable(&umac->napi);
-> +	umac_irq_enable(umac);
-> +	napi_schedule(&umac->napi);
-> +
-> +	netif_trans_update(ndev);
-> +	netif_wake_queue(ndev);
-> +
-> +	mutex_unlock(&umac->cfg_lock);
-> +	rtnl_unlock();
-> +	return;
-> +
-> +fail:
-> +	netif_device_detach(ndev);
-> +	napi_enable(&umac->napi);
-> +	mutex_unlock(&umac->cfg_lock);
-> +unlock:
-> +	rtnl_unlock();
-> +}
-> +
-> +static int umac_ethtool_get_link_ksettings(struct net_device *ndev,
-> +					   struct ethtool_link_ksettings *cmd)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +
-> +	if (umac->use_ncsi)
-> +		return -EOPNOTSUPP;
-> +
-> +	return phylink_ethtool_ksettings_get(umac->phylink, cmd);
-> +}
-> +
-> +static int
-> +umac_ethtool_set_link_ksettings(struct net_device *ndev,
-> +				const struct ethtool_link_ksettings *cmd)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +
-> +	if (umac->use_ncsi)
-> +		return -EOPNOTSUPP;
-> +
-> +	return phylink_ethtool_ksettings_set(umac->phylink, cmd);
-> +}
-> +
-> +static int umac_ethtool_nway_reset(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +
-> +	if (umac->use_ncsi)
-> +		return -EOPNOTSUPP;
-> +
-> +	return phylink_ethtool_nway_reset(umac->phylink);
-> +}
-> +
-> +static const struct ethtool_ops umac_ethtool_ops = {
-> +	.get_ts_info = ethtool_op_get_ts_info,
-> +	.get_link_ksettings = umac_ethtool_get_link_ksettings,
-> +	.set_link_ksettings = umac_ethtool_set_link_ksettings,
-> +	.nway_reset = umac_ethtool_nway_reset,
-> +	.get_link = ethtool_op_get_link,
-> +};
-> +
-> +static const struct net_device_ops umac_netdev_ops = {
-> +	.ndo_open = umac_open,
-> +	.ndo_stop = umac_stop,
-> +	.ndo_start_xmit = umac_start_xmit,
-> +	.ndo_get_stats64 = dev_get_tstats64,
-> +	.ndo_eth_ioctl = umac_ioctl,
-> +	.ndo_tx_timeout = umac_tx_timeout,
-> +	.ndo_validate_addr = eth_validate_addr,
-> +	.ndo_set_mac_address = umac_eth_mac_addr,
-> +	.ndo_set_rx_mode_async = umac_set_rx_mode,
-> +};
-> +
-> +static int umac_init_mac_address(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	struct device *dev = &umac->pdev->dev;
-> +	int ret;
-> +
-> +	ret = of_get_ethdev_address(dev->of_node, ndev);
-> +	if (ret == -EPROBE_DEFER)
-> +		return ret;
-> +
+> +	ret = clk_prepare_enable(ctrl->hclk);
 > +	if (ret) {
-> +		eth_hw_addr_random(ndev);
-> +		dev_warn(dev, "using random MAC address %pM\n", ndev->dev_addr);
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static void umac_ncsi_handler(struct ncsi_dev *ncsidev)
-> +{
-> +	if (unlikely(ncsidev->state != ncsi_dev_state_functional))
-> +		return;
-> +
-> +	netdev_info(ncsidev->dev, "NCSI interface %s\n",
-> +		    ncsidev->link_up ? "up" : "down");
-> +}
-> +
-> +static void umac_cancel_tx_timeout(void *data)
-> +{
-> +	struct umac_priv *umac = data;
-> +
-> +	cancel_work_sync(&umac->tx_timeout_task);
-> +}
-> +
-> +static void umac_cleanup_phys(void *data)
-> +{
-> +	struct umac_priv *umac = data;
-> +
-> +	if (umac->phylink) {
-> +		phylink_destroy(umac->phylink);
-> +		umac->phylink = NULL;
-> +	}
-> +
-> +	if (umac->pcs_phy) {
-> +		put_device(&umac->pcs_phy->dev);
-> +		umac->pcs_phy = NULL;
-> +	}
-> +}
-> +
-> +static void umac_unregister_ncsi(void *data)
-> +{
-> +	struct umac_priv *umac = data;
-> +
-> +	rtnl_lock();
-> +	dev_close(umac->ndev);
-> +	netif_device_detach(umac->ndev);
-> +	rtnl_unlock();
-> +	ncsi_unregister_dev(umac->ncsidev);
-> +}
-> +
-> +static int umac_setup_phy(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	struct device_node *pcs_np;
-> +	struct device_node *np;
-> +	int err;
-> +
-> +	np = umac->pdev->dev.of_node;
-> +
-> +	if (umac->use_ncsi) {
-> +		umac->speed = SPEED_100;
-> +		umac->duplex = DUPLEX_FULL;
-> +		umac->link = true;
-> +		return 0;
-> +	}
-> +
-> +	err = of_get_phy_mode(np, &umac->phy_mode);
-> +	if (err)
-> +		return err;
-> +
-> +	pcs_np = of_parse_phandle(np, "pcs-handle", 0);
-> +	if (!pcs_np)
-> +		return -EINVAL;
-> +
-> +	umac->pcs_phy = of_mdio_find_device(pcs_np);
-> +	of_node_put(pcs_np);
-> +	if (!umac->pcs_phy)
-> +		return -EPROBE_DEFER;
-> +
-> +	if (umac->pcs_phy->bus != umac->mii_bus &&
-> +	    !device_link_add(&umac->pdev->dev, umac->pcs_phy->bus->parent,
-> +			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
-> +		put_device(&umac->pcs_phy->dev);
-> +		umac->pcs_phy = NULL;
-> +		return -EINVAL;
-> +	}
-> +
-> +	umac->pcs.ops = &umac_pcs_ops;
-> +	__set_bit(PHY_INTERFACE_MODE_SGMII, umac->pcs.supported_interfaces);
-> +	__set_bit(PHY_INTERFACE_MODE_SGMII,
-> +		  umac->phylink_config.supported_interfaces);
-> +
-> +	umac->phylink_config.dev = &ndev->dev;
-> +	umac->phylink_config.type = PHYLINK_NETDEV;
-> +	umac->phylink_config.mac_capabilities = MAC_10 | MAC_100 | MAC_1000FD;
-> +
-> +	umac->phylink = phylink_create(&umac->phylink_config,
-> +				       of_fwnode_handle(np), umac->phy_mode,
-> +				       &umac_phylink_ops);
-> +
-> +	if (IS_ERR(umac->phylink)) {
-> +		err = PTR_ERR(umac->phylink);
-> +		umac->phylink = NULL;
-> +		umac_cleanup_phys(umac);
-> +		return err;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int umac_probe(struct platform_device *pdev)
-> +{
-> +	struct device_node *mdio_np;
-> +	struct net_device *ndev;
-> +	struct umac_priv *umac;
-> +	int ret;
-> +
-> +	ndev = devm_alloc_etherdev(&pdev->dev, sizeof(*umac));
-> +	if (!ndev)
-> +		return -ENOMEM;
-> +
-> +	SET_NETDEV_DEV(ndev, &pdev->dev);
-> +
-> +	umac = netdev_priv(ndev);
-> +	umac->pdev = pdev;
-> +	umac->ndev = ndev;
-> +	spin_lock_init(&umac->lock);
-> +	mutex_init(&umac->cfg_lock);
-> +	mutex_init(&umac->reset_lock);
-> +
-> +	umac->base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(umac->base))
-> +		return PTR_ERR(umac->base);
-> +
-> +	ndev->irq = platform_get_irq(pdev, 0);
-> +	if (ndev->irq < 0)
-> +		return ndev->irq;
-> +
-> +	platform_set_drvdata(pdev, ndev);
-> +
-> +	ndev->netdev_ops = &umac_netdev_ops;
-> +	ndev->ethtool_ops = &umac_ethtool_ops;
-> +	ndev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
-> +	ndev->max_mtu = UMAC_MAX_PAYLOAD_SIZE;
-> +	ndev->features |= NETIF_F_VLAN_CHALLENGED;
-> +
-> +	umac->rst =
-> +		devm_reset_control_get_exclusive_deasserted(&pdev->dev, NULL);
-> +	if (IS_ERR(umac->rst))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(umac->rst),
-> +				     "failed to get reset\n");
-> +
-> +	ret = umac_init_mac_address(ndev);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret,
-> +				     "failed to set MAC address\n");
-> +	umac_channel_disable(umac);
-> +
-> +	umac->use_ncsi = of_property_read_bool(pdev->dev.of_node, "use-ncsi");
-> +
-> +	ret = umac_alloc_rings(ndev);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret,
-> +				     "failed to allocate rings\n");
-> +
-> +	umac->mii_bus = devm_mdiobus_alloc(&pdev->dev);
-> +	if (!umac->mii_bus)
-> +		return -ENOMEM;
-> +
-> +	umac->mii_bus->name = "gxp-umac-mdio";
-> +	snprintf(umac->mii_bus->id, MII_BUS_ID_SIZE, "%s",
-> +		 dev_name(&pdev->dev));
-> +	umac->mii_bus->parent = &pdev->dev;
-> +	umac->mii_bus->priv = umac;
-> +	umac->mii_bus->read = umac_mdio_read;
-> +	umac->mii_bus->write = umac_mdio_write;
-> +
-> +	mdio_np = of_get_child_by_name(pdev->dev.of_node, "mdio");
-> +	ret = devm_of_mdiobus_register(&pdev->dev, umac->mii_bus, mdio_np);
-> +	of_node_put(mdio_np);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret,
-> +				     "failed to register MDIO bus\n");
-> +
-> +	ret = umac_setup_phy(ndev);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret, "failed to setup PHY\n");
-> +
-> +	ret = devm_add_action_or_reset(&pdev->dev, umac_cleanup_phys, umac);
-> +	if (ret)
-> +		return ret;
-> +
-> +	netif_napi_add(ndev, &umac->napi, umac_poll);
-> +
-> +	INIT_WORK(&umac->tx_timeout_task, umac_tx_timeout_task);
-> +	ret = devm_add_action_or_reset(&pdev->dev, umac_cancel_tx_timeout,
-> +				       umac);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (umac->use_ncsi) {
-> +		dev_info(&pdev->dev, "Using NCSI interface\n");
-> +		umac->ncsidev = ncsi_register_dev(ndev, umac_ncsi_handler);
-> +		if (!umac->ncsidev)
-> +			return -ENODEV;
-> +	}
-> +
-> +	ret = devm_register_netdev(&pdev->dev, ndev);
-> +	if (ret) {
-> +		if (umac->use_ncsi)
-> +			ncsi_unregister_dev(umac->ncsidev);
+> +		dev_err_ratelimited(dev, "failed to enable hclk: %d\n", ret);
+> +		if (ctrl->wake_irq > 0)
+> +			qcom_swrm_unmask_wake_irq(ctrl);
 > +		return ret;
 > +	}
+>  	enable_irq(ctrl->irq);
+>  
+> +	if (READ_ONCE(ctrl->dsp_restarted)) {
+> +		WRITE_ONCE(ctrl->dsp_restarted, false);
+> +		WRITE_ONCE(ctrl->dsp_down, false);
+> +		dev_dbg(dev, "audio DSP restarted, resetting the bus\n");
 > +
-> +	if (umac->use_ncsi)
-> +		return devm_add_action_or_reset(&pdev->dev,
-> +						umac_unregister_ncsi, umac);
+> +		/* The peripherals lost sync with the bus, or were reset with it */
+> +		sdw_clear_slave_status(&ctrl->bus,
+> +				       SDW_UNATTACH_REQUEST_MASTER_RESET);
+> +		reset_control_reset(ctrl->audio_cgcr);
+> +		swrm_restart_link(ctrl);
 > +
-> +	return 0;
-> +}
-> +
-> +static const struct of_device_id umac_of_matches[] = {
-> +	{ .compatible = "hpe,gxp-umac" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, umac_of_matches);
-> +
-> +static struct platform_driver umac_driver = {
-> +	.driver	= {
-> +		.name    = DRV_NAME,
-> +		.of_match_table = umac_of_matches,
-> +	},
-> +	.probe   = umac_probe,
-> +};
-> +
-> +module_platform_driver(umac_driver);
-> +
-> +MODULE_AUTHOR("Michal Gorlas <michal.gorlas@9elements.com>");
-> +MODULE_DESCRIPTION("HPE GXP UMAC driver");
-> +MODULE_LICENSE("GPL");
+> +		/* swrm_restart_link() only enumerates without clock stop */
+> +		if (!ctrl->clock_stop_not_supported) {
+> +			wait_for_completion_timeout(&ctrl->enumeration,
+> +						    msecs_to_jiffies(TIMEOUT_MS));
+> +			qcom_swrm_get_device_status(ctrl);
+> +			sdw_handle_slave_status(&ctrl->bus, ctrl->status);
 
-[Severity: Low]
-On the NC-SI instance, is the carrier ever turned off before the
-netdev is registered?
+this is super-odd, this should be done by the SoundWire core. Drivers
+aren't supposed to deal with enumeration and device status directly.
 
-alloc_etherdev leaves __LINK_STATE_NOCARRIER clear, so a new netdev
-starts with carrier on. The dedicated port gets the carrier cleared
-because phylink_create() calls netif_carrier_off(). With use_ncsi set,
-umac_setup_phy() returns before phylink_create(), and
-ncsi_register_dev() doesn't touch the carrier either.
 
-So after probe, the NC-SI netdev reports carrier up through
-ethtool_op_get_link() while it is still administratively down. On the
-first open, the netif_carrier_on() in umac_open() is then a no-op, and
-no carrier transition is signalled. After one down/up cycle the state
-is consistent again, because umac_stop() calls netif_carrier_off().
-
-Would it make sense to call netif_carrier_off(ndev) on the NC-SI path
-before devm_register_netdev()? ftgmac100 reaches that state through
-the fixed PHY it attaches before register_netdev().
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-umac-v3-0-8197af91cffb%409elements.com
