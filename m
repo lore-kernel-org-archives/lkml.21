@@ -1,90 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415898;
-	b=JtzlISKrK8WTqmKxpydzHCQ3Qvkp1gXeYQfuYNh4gaHcCzRA/OolI+b+8+R5RgNiD98Q
-	 nulHf0LX3rXIT8Q+es7bo99kwYlKICeaoNydvmG3qHsG2r+BgNAMzizUrXeryh4pj2KaM
-	 zJMSRtBXTu5BAVHr79nHJib9SUwdG1LHzZMVFm8w7avAraNmaN5mWWDEE/Ytx1ktqtsAF
-	 AFSejjrkJGd6eteHxCqihQEIIf+1gL03b3TxXgj6Zq3apd4gx3Oggs5rWfPKcoujbPwjo
-	 xgKcge09ic911stIGCCcEcDl3d3nASkOJYsGPqyT5JCW5x7+2+HFQ+TWl49YyNILE1w==
+	t=1797415895;
+	b=jFak9iARxYDY01aNgOoWlfhbYnRyQYBLoND/a/1n5zTKq+u3SBvv1KYycs6M+bXFMSRh
+	 x6lHxf7nA29MCpzVP0y35U1Mrq/ZgnoFy1Ee9svd3wcsfdz0E4EC9UsEIyw0TkbxPvsW0
+	 qRoBpvhF+w+lZxtA6qCAhtnbVH5cZBTo6b5vMrmk+/upqX7k3Ake+Brc/lkuYxYmSO7mH
+	 7LUwFKeHFkS5mJOU88QcbUuLbtB/RLSCN0qeMvl1QZZqVQy93O2OQTtxZTSiXZoyGlu4L
+	 vKHZ0Zn7fDQYh8r1Cc+6kx5jzxNBYi0KTZpAaRrlP7RvdyAaaZIDkkUH//6+Pgn46Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415898;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=bw1+eDgIXuADdinFAUKL02ds7A8W2bzuSxdVkxSabvg=;
-	b=NYYer+J/KblwNu/4hZQCb+JSAhmOXIqnH+tJ8icZIsFBd9DJLmZrPdwNhjD13tzSc+jc
-	 XcVuuPoKOyJS7DP4p4ZDFbQyx1R7QHCX3BH3rWDLfNzdbpnZISlEfy4jgs1aLXKUs7hxD
-	 X8JHOHBhWrZK7GXvbcMgQ0/wvG+Pm6X5XLwDihEAKjX7xV2WcQMSZkJWPGu1myWmxdIt0
-	 pmbeDCJ5ANtiNwqLeIHJZkelOB/S1ZF80vKWQJbQ5nCmuYM0gz9AepDesM44jv+dFX0BP
-	 Kko21fGvxqrHqKHjpuVhR8DLJcEthxbKwPHPW8wLT6kcQdm0xOPpCXB+Fo42Tvp1Qhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415895;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=APhrew8gCym7ngKLJYFucWkLC5ePjRjCIf9VY06Kk04=;
+	b=fR6Aqh2nTRtkg6GW9HGiWOvp6nkKczxQchWKPKGjc+rk0XEq/5UnMfFawKMkqzT5JOSc
+	 qprZtFZDWtlHM27tbqQb+x2P4w1ZEW09kQUEXgC9U/Me6PiGA9eq04oJNJKLhDYPYHQFK
+	 Kqv0/xbgebIeYmhYiGZSTPolbfO+kP4GFJJ1SRJ2DGDPCF5VyklrrF1Kp+QSDsMeDjtmO
+	 lEiGNpohOE3ObQBAQXIz5zJRhsnXHFc3TPEj4nuwbTf+WQjBc33WbbvltRzLNRHIMfGl+
+	 cgofaSK4MVg+bLDaN9M/CWNZzKEgIBbuz2CRVYDXZsLhnLXKCjW2h9GTCMRXFDKSLGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fVy1ueB9;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oqFHJULF;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4FE606A31F;
-	Wed, 16 Dec 2026 10:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4FE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBCA606A322;
+	Wed, 16 Dec 2026 10:11:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBCA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fVy1ueB9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415897; x=1828951897;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=bw1+eDgIXuADdinFAUKL02ds7A8W2bzuSxdVkxSabvg=;
-  b=fVy1ueB9cK40xNKhejhS6noLTBJxe8Gf2EVxm8VpWTo3eyTopWdgukxH
-   ytkM70UbnoAkCTu4KLpStnh9Kk/Dkld2IBmAxRIJPE+eCq8sj/w7PWH1p
-   YtknyF9RWvZ5etGNwHfGEoEKrVLuyPqmDOnlhy236C02MTh3GsxIQPNKX
-   5yXjM0p6ihk/UlExbc3xYM5H3zkSUDqtNEBgeU5GcD0NZOKhSLIvXW8+t
-   UyVnRn1hB5JJoBncx2vaUswO4Q4QRtcoPvpT39ao8wGrXYAVXrRox6oct
-   H1wotaOams42W4cB+CMZLSonUBV39uoODzmH95ksrtuVYAHrNY+xvBFxI
-   w==;
-X-CSE-ConnectionGUID: m8SrhFgvR2K8rMkNx++XYQ==
-X-CSE-MsgGUID: cEEnOzrPQ6WKIWL74GM3wQ==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36854317"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:11:37 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:3692]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
- id 8b48076e-a120-453f-93ac-eafc4fb65efc; Wed, 16 Dec 2026 10:11:37 +0000 (UTC)
-X-Farcaster-Flow-ID: 8b48076e-a120-453f-93ac-eafc4fb65efc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:11:36 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:11:31 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 27/40] nitro_enclaves: Dispatch multiplexed interrupts to per-queue bindings
-Date: Wed, 16 Dec 2026 09:55:03 +0000
-Message-ID: <8c83227f3d195f9126924fd91a1f808eba5c5982.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oqFHJULF
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797415889; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=APhrew8gCym7ngKLJYFucWkLC5ePjRjCIf9VY06Kk04=;
+	b=oqFHJULF9yYiChQYaFmHNGpe0cNO/I7bAFbOMIZwQrnfSYJUd0h+L1MGcDeexeIf+uryKQeJMG3pOhm7Tf3hZTlcLVnjrX8Bcz9wTeetioqrhY1lHSGWSf7i5g+K7qTv4YeyIvNr0L6/4vWPJTKtHX3d07/qqO0G0qc6iBDqByc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHY-z-G_1797415879;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHY-z-G_1797415879 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 18:11:28 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: bwicaksono@nvidia.com,
+	will@kernel.org,
+	mark.rutland@arm.com
+Cc: ilkka@os.amperecomputing.com,
+	jonathan.cameron@huawei.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [RFC] perf/arm_cspmu: nvidia: Clarify PCIE-V2 BDF filter lifetime
+Date: Wed, 16 Dec 2026 18:11:17 +0800
+Message-ID: <20261216101117.3227408-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20260324012952.1923296-5-bwicaksono@nvidia.com>
+References: <20260324012952.1923296-5-bwicaksono@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,365 +69,47 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Nitro Sandboxes provide a way for user space to receive
-per-device-virtqueue events. These are multiplexed through a
-nitro_enclaves device built-in interrupt multiplexer. Implement logic to
-support this multiplexer and distribute the respective interrupt events.
+Hi Besar,
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 179 ++++++++++++++++++++++-
- drivers/virt/nitro_enclaves/ne_pci_dev.h |  47 ++++++
- 2 files changed, 225 insertions(+), 1 deletion(-)
+I have a question about the expected lifetime of an inherited BDF filter
+in the PCIE-V2 PMU driver.
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index fbee1bca520cc..1b0b866f9f6d7 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -7,6 +7,7 @@
-  * DOC: Nitro Enclaves (NE) PCI device driver.
-  */
- 
-+#include <linux/bitops.h>
- #include <linux/cma.h>
- #include <linux/delay.h>
- #include <linux/device.h>
-@@ -27,6 +28,7 @@
- #include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/wait.h>
-+#include <linux/xarray.h>
- 
- #include "ne_misc_dev.h"
- #include "ne_pci_dev.h"
-@@ -560,6 +562,129 @@ static void ne_teardown_msix(struct pci_dev *pdev)
- 	pci_free_irq_vectors(pdev);
- }
- 
-+/**
-+ * ne_mux_binding_rcu_free() - RCU callback freeing one enclave queue binding.
-+ * @head:	RCU head of the binding to free.
-+ *
-+ * Context: Softirq or process context.
-+ */
-+static void ne_mux_binding_rcu_free(struct rcu_head *head)
-+{
-+	struct ne_mux_binding *binding = container_of(head,
-+						      struct ne_mux_binding,
-+						      rcu);
-+
-+	eventfd_ctx_put(binding->ctx);
-+
-+	kfree(binding);
-+}
-+
-+void ne_mux_binding_free_rcu(struct ne_mux_binding *binding)
-+{
-+	call_rcu(&binding->rcu, ne_mux_binding_rcu_free);
-+}
-+
-+/**
-+ * ne_mux_scan() - Deliver the bits set in the bitmap of a pooled vector that it
-+ *		   has a binding for.
-+ * @mux_vec:	Multiplexer state of the pooled vector.
-+ *
-+ * A bit leaves the bitmap by the same atomic read-modify-write that decides to
-+ * deliver it, so a bit this vector has no binding for stays set. It is left set
-+ * on purpose: a queue can be kicked before user space has bound an eventfd to
-+ * it, and a bit taken out of the bitmap on the strength of a binding that is not
-+ * there yet is a kick nobody can ever be told about. The bit waits instead, and
-+ * the bind of that queue takes it and delivers it.
-+ *
-+ * So a set bit is consumed at most once, and exactly once if a scan finds a
-+ * binding for it or a bind for its index runs. A bit whose index is never bound
-+ * is consumed never, and stays set until the page is reclaimed when the device
-+ * unbinds. A bit whose bind is still coming looks the same to the driver, so it
-+ * holds both.
-+ *
-+ * The bound only ever rises, so a scan reads every word a binding has reached
-+ * into and not only the words the bindings of the moment need.
-+ *
-+ * Context: Interrupt context. Called with the RCU read-side held.
-+ * Return:
-+ * * true if the scan found no bit it could deliver, false if it found at least
-+ *   one.
-+ */
-+static bool ne_mux_scan(struct ne_mux_vec *mux_vec)
-+{
-+	struct ne_pci_dev *ne_pci_dev = mux_vec->ne_pci_dev;
-+	u32 bits_per_word = BITS_PER_TYPE(*mux_vec->bitmap);
-+	u32 nr_words = READ_ONCE(mux_vec->max_bit) / bits_per_word + 1;
-+	bool empty = true;
-+	u32 i = 0;
-+
-+	for (i = 0; i < nr_words; i++) {
-+		u64 word = READ_ONCE(mux_vec->bitmap[i]);
-+
-+		while (word) {
-+			u32 bit = i * bits_per_word + __ffs64(word);
-+			unsigned long notify_index = bit * ne_pci_dev->mux_nr_vecs +
-+						     mux_vec->vec_rel;
-+			struct ne_mux_binding *binding = NULL;
-+
-+			word &= word - 1;
-+
-+			binding = xa_load(&ne_pci_dev->notify_xa, notify_index);
-+			if (!binding)
-+				continue;
-+
-+			empty = false;
-+
-+			if (test_and_clear_bit(bit, (unsigned long *)mux_vec->bitmap))
-+				eventfd_signal(binding->ctx);
-+		}
-+	}
-+
-+	return empty;
-+}
-+
-+/**
-+ * ne_mux_handler() - Interrupt handler for one pooled MSI-X vector.
-+ * @irq:	Interrupt line the pooled vector is on.
-+ * @data:	Multiplexer state of the pooled vector.
-+ *
-+ * Context: Interrupt context.
-+ * Return:
-+ * * IRQ_HANDLED on interrupt handled.
-+ */
-+static irqreturn_t ne_mux_handler(int irq, void *data)
-+{
-+	struct ne_mux_vec *mux_vec = data;
-+	u32 pass = 0;
-+
-+	/*
-+	 * xa_load() drops its own RCU read-side before it returns, so take one
-+	 * here to keep a binding alive for as long as it is dereferenced.
-+	 */
-+	rcu_read_lock();
-+
-+	/*
-+	 * The device sets a bit and then raises the interrupt, and one interrupt
-+	 * can stand for several bits, so a scan can miss a bit set while it runs
-+	 * or one past the bound it read. The device raises for every bit it sets
-+	 * whatever the bitmap holds, so such a bit has an interrupt of its own
-+	 * still to come and reaches its eventfd on that one. Scanning again,
-+	 * reading the bound again, delivers it on this interrupt instead, so stop
-+	 * on the first scan that delivers nothing. Stopping on an empty bitmap
-+	 * instead would wait for a read a bit no bind is coming for never gives.
-+	 * NE_MUX_MAX_PASSES caps the scans either way, so a device that goes on
-+	 * setting bits cannot hold the handler.
-+	 */
-+	do {
-+		if (ne_mux_scan(mux_vec))
-+			break;
-+	} while (++pass < NE_MUX_MAX_PASSES);
-+
-+	rcu_read_unlock();
-+
-+	return IRQ_HANDLED;
-+}
-+
- /**
-  * ne_mux_teardown() - Take the interrupt multiplexer bitmaps back from the
-  *		       device.
-@@ -570,6 +695,8 @@ static void ne_teardown_msix(struct pci_dev *pdev)
- static void ne_mux_teardown(struct pci_dev *pdev)
- {
- 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
-+	struct ne_mux_binding *binding = NULL;
-+	unsigned long notify_index = 0;
- 	u32 i = 0;
- 
- 	if (!ne_pci_dev->mux)
-@@ -577,13 +704,40 @@ static void ne_mux_teardown(struct pci_dev *pdev)
- 
- 	iowrite32(NE_MUX_SHUTDOWN_ON, ne_pci_dev->iomem_base + NE_MUX_SHUTDOWN);
- 
--	for (i = 0; i < ne_pci_dev->mux_nr_vecs; i++)
-+	for (i = 0; i < ne_pci_dev->mux_nr_vecs; i++) {
-+		if (!ne_pci_dev->mux[i].bitmap)
-+			continue;
-+
-+		if (ne_pci_dev->mux[i].irq_requested)
-+			free_irq(pci_irq_vector(pdev,
-+						ne_pci_dev->mux_vec_base + i),
-+				 &ne_pci_dev->mux[i]);
-+
- 		free_page((unsigned long)ne_pci_dev->mux[i].bitmap);
-+	}
- 
- 	kfree(ne_pci_dev->mux);
- 
- 	ne_pci_dev->mux = NULL;
- 	ne_pci_dev->mux_nr_vecs = 0;
-+
-+	xa_for_each(&ne_pci_dev->notify_xa, notify_index, binding) {
-+		xa_erase(&ne_pci_dev->notify_xa, notify_index);
-+
-+		eventfd_ctx_put(binding->ctx);
-+
-+		kfree(binding);
-+	}
-+
-+	/*
-+	 * Freeing the handlers above quiesced the readers that hold no lock,
-+	 * and the loop above freed every binding that outlived them. Wait for
-+	 * the callbacks a replaced binding already queued, so that none of
-+	 * them runs once the module text is gone.
-+	 */
-+	rcu_barrier();
-+
-+	xa_destroy(&ne_pci_dev->notify_xa);
- }
- 
- /**
-@@ -640,8 +794,11 @@ static int ne_mux_setup(struct pci_dev *pdev)
- 	ne_pci_dev->mux_nr_vecs = nr_vecs;
- 	ne_pci_dev->mux_vec_base = vec_base;
- 
-+	xa_init(&ne_pci_dev->notify_xa);
-+
- 	for (i = 0; i < nr_vecs; i++) {
- 		u16 donate_err = 0;
-+		int irq = 0;
- 
- 		ne_pci_dev->mux[i].bitmap = (u64 *)get_zeroed_page(GFP_KERNEL);
- 		if (!ne_pci_dev->mux[i].bitmap) {
-@@ -672,6 +829,26 @@ static int ne_mux_setup(struct pci_dev *pdev)
- 
- 			goto teardown_mux;
- 		}
-+
-+		ne_pci_dev->mux[i].ne_pci_dev = ne_pci_dev;
-+		ne_pci_dev->mux[i].vec_rel = i;
-+
-+		irq = pci_irq_vector(pdev, vec_base + i);
-+		if (irq < 0) {
-+			rc = irq;
-+
-+			goto teardown_mux;
-+		}
-+
-+		rc = request_irq(irq, ne_mux_handler, 0, "enclave_mux",
-+				 &ne_pci_dev->mux[i]);
-+		if (rc < 0) {
-+			dev_err(&pdev->dev, "Error in request irq mux [rc=%d]\n", rc);
-+
-+			goto teardown_mux;
-+		}
-+
-+		ne_pci_dev->mux[i].irq_requested = true;
- 	}
- 
- 	return 0;
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 35388fa1aed6d..eeea9573926b0 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -9,14 +9,17 @@
- #include <linux/atomic.h>
- #include <linux/bits.h>
- #include <linux/build_bug.h>
-+#include <linux/eventfd.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
- #include <linux/pci.h>
- #include <linux/pci_ids.h>
-+#include <linux/rcupdate.h>
- #include <linux/rwsem.h>
- #include <linux/sched.h>
- #include <linux/stddef.h>
- #include <linux/wait.h>
-+#include <linux/xarray.h>
- 
- /**
-  * DOC: Nitro Enclaves (NE) PCI device
-@@ -203,6 +206,12 @@
- static_assert(NE_MUX_MAX_BITS / BITS_PER_TYPE(u64) * sizeof(u64) <= PAGE_SIZE,
- 	      "the bitmap of a pooled vector has to fit its donated page");
- 
-+/**
-+ * NE_MUX_MAX_PASSES - Largest number of times the handler of a pooled vector
-+ *		       scans its bitmap in one interrupt.
-+ */
-+#define NE_MUX_MAX_PASSES	(4)
-+
- /**
-  * enum ne_pci_dev_cmd_type - Device command types.
-  * @INVALID_CMD:		Invalid command.
-@@ -650,9 +659,35 @@ struct ne_slot_pool_run {
-  * @bitmap:			Page-sized bitmap in which the device sets a bit
-  *				for every enclave queue that signalled through
-  *				this vector.
-+ * @max_bit:			Highest bitmap bit an enclave queue has been
-+ *				bound to, bounding the scan of @bitmap. It only
-+ *				rises, so a scan reads the words of bindings that
-+ *				are gone as well.
-+ * @ne_pci_dev:			NE PCI device this vector belongs to.
-+ * @vec_rel:			Index of this vector within the pool.
-+ * @irq_requested:		Whether the interrupt handler of this vector is
-+ *				installed, which is not implied by @bitmap: a
-+ *				vector whose bitmap the device already owns may
-+ *				have no handler yet.
-  */
- struct ne_mux_vec {
- 	u64			*bitmap;
-+	u32			max_bit;
-+	struct ne_pci_dev	*ne_pci_dev;
-+	u32			vec_rel;
-+	bool			irq_requested;
-+};
-+
-+/**
-+ * struct ne_mux_binding - Eventfd bound to one enclave queue.
-+ * @ctx:			Eventfd signalled when the queue is kicked.
-+ * @rcu:			Head used to free the binding after a grace
-+ *				period, so that an interrupt handler which
-+ *				already loaded it can still dereference it.
-+ */
-+struct ne_mux_binding {
-+	struct eventfd_ctx	*ctx;
-+	struct rcu_head		rcu;
- };
- 
- /**
-@@ -674,6 +709,8 @@ struct ne_mux_vec {
-  *				capability, and with it the multiplexer and slot
-  *				pool registers.
-  * @iomem_base :		MMIO region of the PCI device.
-+ * @notify_xa:			Enclave queue bindings, keyed by the notify index of
-+ *				the queue.
-  * @mux:			Per-pooled-vector interrupt multiplexer state.
-  * @mux_nr_vecs:		Number of MSI-X vectors in the interrupt
-  *				multiplexer pool.
-@@ -708,6 +745,7 @@ struct ne_pci_dev {
- 	struct workqueue_struct	*event_wq;
- 	bool			has_vendor_cap;
- 	void __iomem		*iomem_base;
-+	struct xarray		notify_xa;
- 	struct ne_mux_vec	*mux;
- 	u32			mux_nr_vecs;
- 	u32			mux_vec_base;
-@@ -793,6 +831,15 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
- 		  struct ne_pci_dev_cmd_reply *cmd_reply,
- 		  size_t cmd_reply_size);
- 
-+/**
-+ * ne_mux_binding_free_rcu() - Free an enclave queue binding after a grace
-+ *			       period.
-+ * @binding:	Binding that has been removed from the queue bindings xarray.
-+ *
-+ * Context: Process context.
-+ */
-+void ne_mux_binding_free_rcu(struct ne_mux_binding *binding);
-+
- /* Nitro Enclaves (NE) PCI device driver */
- extern struct pci_driver ne_pci_driver;
- 
--- 
-2.47.1
+On current mainline, pcie_v2_pmu_event_filter() uses the group leader's
+filter when a sibling has no explicit config1 filter and the leader has
+BDF filtering enabled. Perf promotes each surviving sibling to a
+singleton event when the leader is detached, which sets
+sibling->group_leader to sibling.
 
+The following sequence looks possible from the code:
+
+1. Open leader L with src_bdf_en=1 and src_bdf=X, and sibling S in the
+   same group without a source filter.
+2. Start both events. S inherits BDF X from L.
+3. Close L while S remains open and active. perf_group_detach() promotes
+   S and sets S->group_leader to S.
+4. pcie_v2_pmu_event_filter(S) now returns the default root-port filter,
+   although S->attr.config1 has not changed. A later schedule-out/in can
+   program this different filter.
+
+Until that rescheduling, validation can also observe a value different
+from the filter still programmed in hardware.
+
+Is falling back to all root ports intentional when a sibling becomes a
+singleton, or should S retain the BDF it inherited from L?
+
+If retaining the inherited BDF is intended, at which point should its
+value be captured: when S is initialized, or when it is first
+successfully scheduled?
+
+This is based on source inspection and a small state model; I have not
+reproduced the sequence on target hardware.
+
+Qoder, an AI coding assistant, helped inspect the perf group lifetime and
+prepare this question. I reviewed the analysis and the validation limit
+above.
+
+Link: https://lore.kernel.org/all/20260324012952.1923296-5-bwicaksono@nvidia.com
+
+Thanks,
+Jiangtian
