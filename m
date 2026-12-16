@@ -1,92 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452236;
-	b=IQ/yP3BsxyGq7PTMzMHhnKug75ErpzEImN4uc2oSH57QzPatOhXJ3cohr/JMWl9G7iD0
-	 hl4yjpRxt782Jx9Dll+MG3K9JUBb90T2JCj5u5Z+Jk0QXITpf0ijwu8Ban9WsmgMCiPej
-	 S9y7Vensn0poBpvzbWqNPsfkPxdsc/DT6V2Qi9q1IgHTCp4kuTyX2tKvQgfyEwI8CljAC
-	 l6cMrRZ0ifFmA/C5DBErweNl7u3tnb5zzTXyoG/Xohho99f7BdChq55lNbifVh1kfWgu2
-	 nVdfnP8VZYmFswqNisdrTSd7kQpcxaOgI6DN0lVatEL+CE/S5Q8NSWx0RxUvsqL79EA==
+	t=1797452238;
+	b=no8wWFls71PJgHdDfmRqZYK3xgBS2NKQqLmJCGiptDzuj+LyZabZJpSGpovlUFCxFneK
+	 tVYIUYSqvhR0a3Bxq0TGdze7q2YG1wYEhC7NHgu/wt4UqmDrJzAz4+BUnYitxw6VxlEV8
+	 xKW8gjEddwtylXT6hPmvcflgh70J02bVD/Jn6hZC8zZym2MJgoECTR2a+taHDEmlYfcwR
+	 ZPNMsRApee1rCDHhWKeDm+JPLYHg3X7dysGWNLLo7j5fHgDAvJhmPd9IiYolV6z5SREQZ
+	 jRLa8CzAkjGCkX7tDPRD9L8obkWC1XPu1iWd2dbthSi+OtJcvMxZUwaaViyrzXveejA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452236;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=296qvNTYbWYExlVzW7tIemC/i8KI6riv0vgyyz/4Uu8=;
-	b=MAczOlyGZzNkXw5IeePz9KzUErEwNQ98/JTn6Vyr8PPSW7KAojHi/ZMhqjWoU/eEYlLc
-	 8lfMm+qWzfbT704hOWNAd+Q2cpeLc/CJiJvJ4ziInYHuiYCcNiv3uZ8u3uoHB18YaKrwE
-	 3RuGa+8TxWlAdRMmanPNE+AWvhbuzKPN+wedn3NLSMo2Gku+CUN2XCGs0JEsszWP2fsfV
-	 GgU0wrMYtHRhxRXxZJ2GbkfMVAnQ7Mkx7y/KdEhW4DmTAR+8Lfmr4D4VPLejgLR0P18br
-	 I9YAWjnjGGvk1QqHLh9yPGPVpVPdQTAXf8VlWQh6GVRTFTVXOFg5DxbFRMxtcIIHG1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452238;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=uOsyYQCuFetLq5XyaS2NY7PENP7F+hVNpSAA9C9KQOs=;
+	b=zzQPpipVpamva1nHtBC4MtMuli8nyRLY0naXJ0iOp8gQBw2rLQKHyzSMxmP+sqoGv5iH
+	 j/2K35JtVnRPMtdyYsp+4URrBrGk0D/aVTmnWaIknTcFO1Vy0B0M4jx3h08X0NyCWx25s
+	 AMykXg4ItomhOx+PPMTVNcr2HnLVa3TNQfHFvKQYCQuhAxaWWWaOgpcdCdHPqhw0LuPPR
+	 58Pq/PVYpPNpCsGExiC1Ot6SlZe4ZfFlbTOGbHbe1g5tsggAXwkuCocV0Uxre3KsNJCUJ
+	 mIIX52IlBXeuNxA//cqLwYj/yQLWJZ/iE2tcFSzdddv6dFmN7qoLRjIxaxluzPF8qug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2MH0LUp;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="ULY1aft/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="f/vyV2YU";
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9592E606A6A7
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:17:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9592E606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDE2606A6A4
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:17:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FDE2606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2MH0LUp
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b7bf894fecso5564157b3.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:17:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797452234; x=1798057034; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=296qvNTYbWYExlVzW7tIemC/i8KI6riv0vgyyz/4Uu8=;
-        b=c2MH0LUprqLcDnpqkjwFQBpWvsfZroX9UnCxM3hVtFAxG5fgq7FigYPWaPHqKhJVDw
-         1oUDy8mI7o+G7lGDUw4Bbe8LR5j0XYrBlCjVS8xHzD1KfrBFUHRbnaEl+VsVCTS8RBFa
-         2wGRp/r7VHUgU/v6e3yoIFRGPHVztVcRJUjHKAecJ5FhQLZJjMijwrc0URb7txz5o/La
-         6Qnx/IecgWqOkqGW4/DoGOy2WgwP8l/mXmLfUuQr8/9Sfre+gBBNJFch+PM4nQprlP56
-         HyvJT8kBqBy/mHMew3GLMLdzEDbabXYBAMxh5+aS7stNcmbxiQX3DziKIEZCN0s+C30A
-         hDag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452234; x=1798057034;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=296qvNTYbWYExlVzW7tIemC/i8KI6riv0vgyyz/4Uu8=;
-        b=OhsiYvEU/PGVvDSGFVj5nYAWcvTF+vaxvugL89ZfEpXQ5z5oAqOsh2oRBacr9J3N+8
-         giaZT2EzOpordBmfMYAUM+ks1ZJ7Wb3vVDj0VTeZ9DFEsi8XN6IM/jfq2vP+7zuWNvgn
-         ij4IqI9nXD5131OQrP55OXTwc+UnukUkI4XPn05wAb1FzpRBABycSRxbIl430MnN9YoS
-         rnXJZ5PkpYgPiQ5FnAf8fgCZq0OP5yNbuc9VNUzFd5vPokiJPzIQEKnAFmUeMkvZKCoO
-         qkmhdzTJquRBrYa43+YaVvC6Lp8VtO+0ldp6KFcvXT1RFYvJRGT+lMLldFhrc1xtB0+f
-         AEvQ==
-X-Forwarded-Encrypted: i=1; AL+hErEk8G4VGRUFrsk5j5yLXXgUFl+Hk8ng5Vv1t4SwTxfFB2ZuaZdYcFXBVPLXSmWJwNkFWIBYcQS0/t6hZmg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFp9ykgP7UuKcpsp/xTik7IWmb0w8h8VZmeFRuFItglJymI23RL
-	vic1G8T4GGmCkzuYYkLrF4FCKtCVueul4spVGqyUPAhNfvQvCuk/GGdb
-X-Gm-Gg: AZFdTZepaH1vVIz82Rapj4M2FqL1zBNnHY8cEaw3rvPB6tHOJ+vGRJ76fsODmtF/CAy
-	/STfOodpnvQGcn815/+T1ZSmPsizyWFizWuQFRBJX5gWLmYgk8NNx2BjeJRDmWxTOHkhiOHQpZS
-	qXwKspGkmeqY2qZRwkFMr5dH90XJQH8XXFuhSlsbY1zk5QbB9ZcOYG5iE6YNyvgSrzizwvw2Xl4
-	LrxdIU6+GbUAFo6n2TJXiLWUMFgWkCGc3YQ84taLP9DVSaerJ1UcWmhLy3EtG/rVweeV0RvUBtx
-	k29CIQNz7gRw36r5d1cxRpzOCodp71i51ZxCYD7YvPb7d6PdQmf87vJzVRhr2O79L6RDWi66cim
-	EpJhSxehLZwbTp2n7pbRURIsl5FRIQZUWFAbgg+c+1ydlaBmFDyTQPs/cUo8O+7agSg06jvcyIf
-	EaHKlhORo1pzkmJPJRF9rxsM7bH/rQ/aQEYTIPxzmrIqQl8j4H3n413XSGuJbPN4YYtHFM1ETD+
-	lgMb0ZgIHWLLf4SVmVFr3oPmLuRto01A+CW88CiQBbZWhOwyjbf6Bta6HWMlVWY3EP2Rtu8SjgO
-	KvFQbFVutnN5K5F0zVSCdCQLn+te+fbd7+W6b8qTILU0Fqw2QWpIdludZGxrBrbC1Rz4sqmmu27
-	J92PXaWvmwySQz1TmpX12GmQ7K7xP2LCRArH9l4br1hLoeq+WO8kTUcDtcwO1Xe8=
-X-Received: by 2002:a05:690c:e0c:b0:8b3:4b5d:b29e with SMTP id 00721157ae682-8b7ce8aa072mr4342947b3.25.1797452233410;
-        Wed, 16 Dec 2026 12:17:13 -0800 (PST)
-Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8355766sm29712777b3.6.2026.12.16.12.17.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:17:12 -0800 (PST)
-Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
-	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Wed, 16 Dec 2026 15:17:11 -0500
-From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 16 Dec 2026 15:17:08 -0500
-Subject: [PATCH v7 1/8] drm/amdgpu: fix IB content read in the devcoredump
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ULY1aft/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f/vyV2YU
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 1F3CF1300177
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:17:07 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:17:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452226;
+	 x=1797455826; bh=uOsyYQCuFetLq5XyaS2NY7PENP7F+hVNpSAA9C9KQOs=; b=
+	ULY1aft/Hdetn8aLqiHVRXpxcD/XJg6cfSnkoXfyBvjfuO+BO8UKQ5M5tmb5hEEF
+	wGJOyJu5h5btHbDMkssXVcDUdnEk3UHSCQ8/AbAqcmwi65YXPF72h76QfBoa6706
+	9c7v+OzY/S7/Q0rpOYRhs938KxYV2PhBzOoa0ik9uuf3HRBepkUUS108IDvLvj9o
+	qws/OPJ9Mhsx3fAMHTBRIlH2Hvlw6KzuXpADZbPGw9WNvrN+n0pmHWF7IaU1kUg7
+	B7n2WODn2gJYJVgHG95eiaWe1NoKR+I/Dc87X46lwP5nsYWjrcfRnN/0QGODwmQl
+	IvYZ7oGDeu0Ggo/f8h/YIg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452226; x=
+	1797455826; bh=uOsyYQCuFetLq5XyaS2NY7PENP7F+hVNpSAA9C9KQOs=; b=f
+	/vyV2YUxoI6BrqM4dcdkXHI1JJR05GaIMfeR3nRPlbFwIBUU+hgao1OyEbM43PiJ
+	cadr/AW/vBLPyskcIyNka5wD2UF8M/I3wlkeQgkUQa9PTg5y+FaxhZJA0z6cvofu
+	iqg8CCva/51N4o/Y3E8fTXLtzGIplX+weUW51SCvSGV+ZkIZ+O0YtekrCV+gMzqB
+	OSn6QwZot+NDyyI1d2nSpNYB8v6vl/ogNgOcL5sr4p1MjfLRNyT//1EBcDzGyKkM
+	h5cOyWlAU/jMZfcjFgCzxgJgarGduea+PIiZU+Qg63TDs9mUHf1SCsAB0ds9m1Aw
+	tF3wPo/cQjk7Sg8VPkeNw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797452226; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:kuaN1yKEfZqvofrFZUvFJSNqbLTvPbB9h1jOQQ2d3aa75PA
+	Q/Zv9/+FRGDn+LoU6gm3RYTO3VMCDOa8cBzJDR/YtsHlvtV6ZhQLTAr2bWhml4aP
+	3XzkEldIUd8hyyTVq6T6Klal9k3ZFbjCgVnOQj/bk9rLBdf0kwlcjpO9ifWOgPMy
+	I3A/iNjpYVEF2QUv6p1Ga4IM6Z98+ToDVKR70KWDk3gmw4NWFm41E/RtEuHNTdeB
+	olgWWM2G1AeRevUji460tAeWtpbJyLj6NR5cT19zEZ0TVOkGedaZlPG72qU+aNDz
+	77DyQ9HtfVNklyBx92b8Htyyjyyg/VX15ulXuVw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:yV/WpHzwXCvhdFl5fIb5xO0n/I6dT8CKFwaYsKjmzQg=:t1BpKvlEDmCCFeDHVNE8EEkAulIdYpUtGvs9LGl2Qhs=;
+X-ME-Sender: <xms:wvEiazbdmjwOEN7_HqX4xpw8yly3XSSSGiTIy4GblLMXWOaMWDHY0w>
+    <xme:wvEia9OHBY4ZFiOabvOxv81ngpEhAAVDo6HjtjIMb2PWragIZBN8wLMoBBJZpdFgu
+    mUqahjNuhRg6IX8fCaFqmvZMTMBiT38_pjtF4IHtWfU1rhOlEbaSLU>
+X-ME-Proxy-Cause: dmFkZTFv8FUSuC3Sn5YZdJ0VLFrmTaS/mSGmdjaGueNaHpbGz2VWRN/07WHdrVRYh66pl+
+    XoTVrCj97XQXoPf6jLcjzJcI/xv4vIO1LsWlhRJNDaNEiD0RGEMSYoZ1Egj7b2vPAXSd3B
+    ujqave2YxxhFaGEays1RL999qGwNJpDQO2SvLo1Agynn0+BSEkJYidKjxcZttswtKJgaPl
+    XxtrHwu7qtVDgXtyDKqozJmQHa0li7+zI2oHecguHtlmgDIjY7omgkAm7JKIWlaBE+d+d2
+    o/C1+nWZe6Q72rp1V4ETRJ6ooDPm5Vpbb84aGXH8VCUaPt9eTdl3ht07d9aLeiHhqK5jf/
+    rHPEufM06hc72NJEvvOGnZpO/RjPiridvj/JqjUo2GPAQYCQsuBQrpX03TNCq0z0RXgava
+    00Kf2rvyoCvq9PVLHOlxrtUjcL6FK/T6xWEfpDR0kPmdHBJTgMgmYOvBlDM6FmI7ehtIjZ
+    0jMRMQOb+FXdBoYt66lp56tm/8WBBv+lGagAUeS2f2XQ/h5eUoDxXpUUILAL26Rcxs/Grp
+    KJF44GKQTdqMHJyWWFEwrqO8RW76GQG0qghrFaV3wenYtzP74yUecwwpDotNEkgLs4sTgZ
+    Vp4O4C8dm+xHwZKN/EqP/0B6e10S+iBd0909+rhDcgNBpkw2h/ORTa3wMl/w
+X-ME-Proxy: <xmx:wvEia0ZQhXLs3gIIS7UKO2s_1sfwMCkfnp85tClP4gKYK0zj2c6DLw>
+    <xmx:wvEia6Uwmsz5NRr8OYwyAAakATrSWNzD-SgVbDf_qTrL3sphhrmX6Q>
+    <xmx:wvEia99qf6FYFcMohmPmksZUcZkHUFTo6kCIUQZNBomOn34SU7J6lQ>
+    <xmx:wvEiaz_fpiOda2V8vgyl2sv083aninL8-DqOQJrWmaTgtGMM3F_XFw>
+    <xmx:wvEiazqeK3YdBCK4ILYaX7m9f634h5R6ZyCjNwyzv2vMp28IUJ_FVImr>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 21D8FB6006E; Wed, 16 Dec 2026 15:17:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,153 +115,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AIjx2vDhBIFk
+Date: Wed, 16 Dec 2026 15:16:45 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Carlos Maiolino" <cem@kernel.org>
+Cc: "Darrick J. Wong" <djwong@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
+ "Dave Chinner" <dgc@kernel.org>, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261216-b4-xfs-syncfs-flush-v3-2-dbb6cec5c271@bacik.io>
+In-Reply-To: <20261216-b4-xfs-syncfs-flush-v3-0-dbb6cec5c271@bacik.io>
+References: <20261216-b4-xfs-syncfs-flush-v3-0-dbb6cec5c271@bacik.io>
+Subject: [PATCH v3 2/2] xfs: flush device caches in syncfs to avoid data loss
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amdgpu-devcoredump-fixes-v7-1-e74b556769ce@gmail.com>
-References: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
-In-Reply-To: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
- Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
- Jesse Zhang <Jesse.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>, 
- Hawking Zhang <Hawking.Zhang@amd.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Matt Turner <mattst88@gmail.com>, 
- Gregoire Pean <gpean@netflix.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4609; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=857PWL43W9GAvgtguS4yDOJxTxh2dqZr4VoppRXNjHo=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKVPh7ZM3FDoL7wtM3LJN/zePKeDVWcf3Hf39xDrxT6t
- Ax+Gla0dkxkYRDjYrAUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyBDx4iBi1MAprpJkuGfmcuzvKjUsK5D3AfWGfnd2/Cwd80yv5t3TvV1OKu398X6MPyVq+EOe7l
- fz2qH2DzNKK1nFku57z6bXFG/9E/2xJdC5tbsAA==
-X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
- fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-amdgpu_devcoredump_print_ibs() doesn't check what it reads when it
-copies the IBs of the hung job:
+xfs_fs_sync_fs() only forces the log, which flushes nothing if there's
+nothing to write to it.  That's the case for an in-place overwrite whose
+timestamp update has already been committed, by an fsync() of another file
+for example.  syncfs() then writes the data, but leaves it in the disk
+cache, so a power failure can lose it.
 
-- PRT mappings have a bo_va with no BO behind it, so an IB address that
-  falls into a PRT range dereferences a NULL BO in both the lock loop
-  and the copy loop.
-- A BO without a resource (e.g. purged) is dereferenced via
-  tbo.resource->mem_type.
-- The offset into the BO ignores mapping->offset, so for a mapping that
-  does not start at the beginning of its BO the wrong data is dumped.
-- There is no check that the IB lies within the mapping, so a bogus IB
-  address or size from a misbehaving process reads outside the mapping,
-  possibly past the end of the BO.
-- The CS ioctl accepts an IB address that is not dword aligned, for which
-  amdgpu_device_mm_access() returns without reading anything, so the
-  uninitialized ib_content buffer is dumped.
+Fix by flushing the data and RT devices if the log force didn't.  Don't do
+that on a frozen file system.  The freeze has already done it, and if
+device-mapper has suspended the device, sync() would block.
 
-Check for each of these; amdgpu_vm_verify_parameters() already keeps
-the mapping within its BO. Zero ib_content, since
-amdgpu_device_mm_access() doesn't report failure.
+If a flush fails, shut down like the log does if its own flush fails.  The
+disk may have lost metadata from its cache, but the log's next flush can
+succeed.  The log would then move its tail past that metadata, and recovery
+couldn't replay it anymore.
 
-Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
-Suggested-by: Gregoire Pean <gpean@netflix.com>
-Signed-off-by: Matt Turner <mattst88@gmail.com>
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 41 ++++++++++++++++++------
- 1 file changed, 31 insertions(+), 10 deletions(-)
+ fs/xfs/xfs_super.c | 38 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 37 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index 30a8b4c5591d..5edf743d9dd8 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -209,6 +209,13 @@ static void amdgpu_devcoredump_fw_info(struct amdgpu_device *adev,
- 	}
+diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+index 808be1bafe3ed..99bc79a61fda6 100644
+--- a/fs/xfs/xfs_super.c
++++ b/fs/xfs/xfs_super.c
+@@ -855,12 +855,34 @@ xfs_mount_free(
+ 	kfree(mp);
  }
  
-+static struct amdgpu_bo *
-+amdgpu_devcoredump_mapping_bo(struct amdgpu_bo_va_mapping *mapping)
++/* Flush the write caches of the devices that can hold file data. */
++static int
++xfs_flush_data_devices(
++	struct xfs_mount	*mp)
 +{
-+	/* PRT mappings have a bo_va with no BO behind it. */
-+	return mapping ? mapping->bo_va->base.bo : NULL;
++	int			error;
++
++	error = blkdev_issue_flush(mp->m_ddev_targp->bt_bdev);
++	if (!error && mp->m_rtdev_targp &&
++	    mp->m_rtdev_targp != mp->m_ddev_targp)
++		error = blkdev_issue_flush(mp->m_rtdev_targp->bt_bdev);
++
++	/*
++	 * If that failed, the device may have lost metadata that the in-core
++	 * log tail has moved past, so the log must not be written again.
++	 */
++	if (error)
++		xfs_force_shutdown(mp, SHUTDOWN_LOG_IO_ERROR);
++	return error;
 +}
 +
- static void
- amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			     struct amdgpu_coredump_info *coredump,
-@@ -259,10 +266,10 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			u64 addr = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+ STATIC int
+ xfs_fs_sync_fs(
+ 	struct super_block	*sb,
+ 	int			wait)
+ {
+ 	struct xfs_mount	*mp = XFS_M(sb);
++	bool			log_flushed = false;
+ 	int			error;
  
- 			mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
--			if (!mapping)
-+			abo = amdgpu_devcoredump_mapping_bo(mapping);
-+			if (!abo)
- 				continue;
+ 	trace_xfs_fs_sync_fs(mp, __return_address);
+@@ -871,10 +893,24 @@ xfs_fs_sync_fs(
+ 	if (!wait)
+ 		return 0;
  
--			abo = mapping->bo_va->base.bo;
- 			r = drm_exec_lock_obj(&exec, &abo->tbo.base);
- 			drm_exec_retry_on_contention(&exec);
- 			if (r)
-@@ -271,20 +278,34 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 	}
+-	error = xfs_log_force(mp, XFS_LOG_SYNC);
++	error = _xfs_log_force(mp, XFS_LOG_SYNC, &log_flushed);
+ 	if (error)
+ 		return error;
  
- 	for (int i = 0; i < coredump->num_ibs; i++) {
-+		u64 size = (u64)coredump->ibs[i].ib_size_dw * 4;
- 		bool emit_content = false;
- 
--		ib_content = kvmalloc_array(coredump->ibs[i].ib_size_dw, 4,
--					    GFP_KERNEL);
-+		/* amdgpu_device_mm_access() can fail without telling us. */
-+		ib_content = kvcalloc(coredump->ibs[i].ib_size_dw, 4,
-+				      GFP_KERNEL);
- 		if (!ib_content)
- 			continue;
- 
- 		va_start = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
- 		mapping = amdgpu_vm_bo_lookup_mapping(vm, va_start);
--		if (!mapping)
-+		abo = amdgpu_devcoredump_mapping_bo(mapping);
-+		if (!abo || !abo->tbo.resource)
- 			goto output_ib_content;
- 
--		abo = mapping->bo_va->base.bo;
--		offset = va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE;
-+		if (va_start + size >
-+		    (mapping->last + 1) * AMDGPU_GPU_PAGE_SIZE)
-+			goto output_ib_content;
++	/*
++	 * Flush the device caches if the log force didn't.  They can hold file
++	 * data even if the log had nothing to write, because writing back an
++	 * in-place overwrite doesn't dirty the log.
++	 *
++	 * Skip this once the filesystem is frozen.  The freeze has flushed
++	 * everything, and the devices may have been suspended since.
++	 */
++	if (!log_flushed && sb->s_writers.frozen != SB_FREEZE_COMPLETE) {
++		error = xfs_flush_data_devices(mp);
++		if (error)
++			return error;
++	}
 +
-+		offset = va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE +
-+			 mapping->offset;
-+
-+		/*
-+		 * Userspace can submit an IB at an address that isn't dword
-+		 * aligned, which the VRAM access helpers refuse to read.
-+		 */
-+		if (!IS_ALIGNED(offset, 4))
-+			goto output_ib_content;
- 
- 		if (abo->flags & AMDGPU_GEM_CREATE_NO_CPU_ACCESS) {
- 			struct amdgpu_res_cursor cursor;
-@@ -294,8 +315,8 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			if (abo->tbo.resource->mem_type != TTM_PL_VRAM)
- 				goto output_ib_content;
- 
--			amdgpu_res_first(abo->tbo.resource, offset,
--					 coredump->ibs[i].ib_size_dw * 4, &cursor);
-+			amdgpu_res_first(abo->tbo.resource, offset, size,
-+					 &cursor);
- 			while (cursor.remaining) {
- 				amdgpu_device_mm_access(adev, cursor.start,
- 							&ib_content[off], cursor.size,
-@@ -312,7 +333,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 
- 			kptr = amdgpu_bo_kptr(abo);
- 			kptr += offset;
--			memcpy(ib_content, kptr, coredump->ibs[i].ib_size_dw * 4);
-+			memcpy(ib_content, kptr, size);
- 
- 			amdgpu_bo_kunmap(abo);
- 			emit_content = true;
-
--- 
-2.56.1
-
+ 	/*
+ 	 * If we are called with page faults frozen out, it means we are about
+ 	 * to freeze the transaction subsystem. Take the opportunity to shut
