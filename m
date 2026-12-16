@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457612;
-	b=UJZCbwIu0N+gvvhfL9DjPmWJq8mqSXpBY/zwKq/zw9DiCGdcdysXIjU7J0DwWQATFIv3
-	 Urpzr8dLQYmGRuwiReiNhisM/60XthC9IwiU1JLOR5aq9dP5CYC6E1mxnL/f+ZsGG7zI+
-	 jLdZbUtBnrkFajewxviAZOf9Y3iTW+RUDAHpiN5GeOjrrBWEByoTIy3J6OR/wNdnVeHWY
-	 06U97GVLyoQ8m7jO79W4bVBw01Knt5mMOGNa5gTkq1A2pU5X+uVgQrPjhlAZsxRJyVQEC
-	 PdFTR2ysgvOEC7b99sZW4d5ArmnxEI+Hd24ewhetF6/Z8B1V9zO7rBFWHI+n+cM8quA==
+	t=1797457645;
+	b=x5zX0V8b8aA1J1P/XWk+69nERuz7WKwwAQe6CfAVMTgl5PF61bkj2ybyjkSWLmiHA+aC
+	 jAz1kW6lecRmU7Ar3PhZzZunc7F2BrkuFZQczkPL5zdtBZi1qq7fuzGODD1OcKdFSs7oc
+	 6ZSLcoZWreZt18fTJh+/rmxrZJdDS2bHSIIgYFKKlyAW8Gi0bF+EQ1E6oTpVNEGGtrCX2
+	 V1N8ottf9Mdv0NFhScLDsyirlXHQWBo/nkewE+/p3BzJ+ner/Iab7r3GCjtwtcZOwd6cN
+	 YUMuGoC6J4/M9RSeja5NOfljerczOdOkZNQ81qbNPJXXWsuEAvlOIUEj7VG61vGQ6jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457612;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
-	b=mBa1OdT771XeMb0vAmLQ566BjXY3LUtC5I/yctuuXKsjG0Sl39fpegRmt2tNpISffi9+
-	 JoWPG4uxlJfzk/X08KlPtzn2sJvxxzv6zUKAXq+HRP1EELxtnYwjuji7s+mRJy1s+bm4P
-	 G/9tZYRS0zcMiaufHTV3bDh6GmVqLpQj634435p79eWRYQyCAQ1RfC75KyraETTbHZFuv
-	 zXbCKSGy0+5HfX+BjN696J1hX1HFOYADVhQftSzjZtSbgx6Ynel/Pah/X10vR0/+VGIvi
-	 uaTK7QWbnPaTgnWBAeqomvcAIvm7zTTNxH4IJ1edFwKCMFvBowhdRAvJJh2F0qK1e3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457645;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=VCTruqEYLYh3neQ6NV1uwKNZzXC4QPv5TtgbPKRoEbY=;
+	b=gINlCGf5FkTUuOc23YAdmqzk6S+kSBktvgUXotDB/ET+jqyI+jcwVmnIvBiM765zoKoQ
+	 OTYU88RiY8A/VkuRgxGnoiWkQ2g6bTKDu5VVXHtx05w1gV/fr6ghjkS00CCsyWC1YLxX/
+	 caGCbkDRLuAHMmwIq05vy2z2D2GX/G2F0LVb5oZjz6clBrDRcbDZxZ3hy2Zo9YHJ8xXD4
+	 FmJ6Ol5UVsrXaPJ+4BackaKEX6CnoGRhk8B4zSEmuYh3A87HjGg273wIf2kmdTChF5jO6
+	 UhkNdif4vGZVwIcKO+dr86XDF8WdCT+QWVaQdzOJNvJw6Ym0gEqfBIKUqGNzjTj039Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KluUrc5M;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=QhZXKQUN;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E424F606A33A
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E424F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FE9606A31D;
+	Wed, 16 Dec 2026 21:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FE9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KluUrc5M
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f05b674e3eso786415ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:46:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797457611; x=1798062411; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
-        b=KluUrc5Mo2ciBHP7zIydMTlj2vpuCo7wOwOnuQcPnyjXYaEa7spvrq5vY5PHU2KxGt
-         l29dfgz01P6HHqiaOEoBlydvGNpn49ph1vbgZlANnijguzAC4CeiZ3LpLiOfxV9T5ksc
-         OcKMssAxxCcRndSYgWCQtz/mhazBuHksq6x2Ww0c+3sAsDvsxbExocR1QtvakqaMDwm1
-         RCkpK6SmhhQ0pDFSoCth+VOSH0JYsptxeF/pUcLATu/l02tL/W3l/6J8Zwlnrl2SZ+/0
-         ISjGSueBXidAlREA8+mZTeYfEzTVACVFQZ85eBHbynReL1h7A182e+55z+XDBPDoBtyp
-         rHng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457611; x=1798062411;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
-        b=0AyNLw123Gyl4UeQn/hl0bFiynGPZrDgNC15TbED7ijE2jRzbcjxztRVfb2BaJMLhY
-         Q5rExzZok/Xs+ZhInJbYTyF6R6MsPOtg3oU6luRChmK9TY1fBkW33KKhszjJn2VQ2QCw
-         5pIRDM3XTNhCrNKoRMv2VL/sMyWGr5Q98r9DYTVkZjPZgQPqLAu9y4sAgzO+bKM9+saE
-         rskU2RzC6pPAhFwI8G3F2uTkZuAnsRA9ikkWdJpbFdkjpePJqimZCvTYJXS4rb3cp1tn
-         aQdm860eSDmagWH7bislyzzGzjj2Auoali5BqFJFtgKVzBilw03T8uHhukA39nkNL7kB
-         AU1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHl4X1SHNmPcUd4VNyuLP27CEoCMMpyFRpLT495bzZfEU1V7+S6mGp8SSHj2xSQXiFaGiJmCu0fk5Oop6s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpfoV+Pn4VM/pFkF90Whx/chygbjPNZpAntP4mQP67MiKw0gY6
-	UxQbGk9ZNjeUgVQsddahnXg1mvEKHy2iR0veSMpyEgs8Tlj7xCr9FIpfbLLcZTo3eok9b+6/+vM
-	1gVrfBQ==
-X-Received: from pga14.prod.google.com ([2002:a05:6a02:4f8e:b0:ce1:5921:fc59])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6372:45a4:b0:41e:2dc:26b8
- with SMTP id adf61e73a8af0-428303f7218mr4362756637.40.1797457610839; Wed, 16
- Dec 2026 13:46:50 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:46:49 -0800
-In-Reply-To: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=QhZXKQUN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797457642; bh=CIIs1A/30cdnxkaxuyN7QXhNimW7F4NuX8jHJ9AM3Wc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=QhZXKQUNTC1pdKWrb4zIPkcI28gMdp8FpeIkUS2nPOxceTkZPsDWFpODf0Xaq7jKn
+	 ywjM7pVO2vRpDLXpaZPwv2uYj7PNKQEJeAk2NWVqNP6h78FA2seFj3FgD7pz2Smv8o
+	 zEAkaj6Lmyjx4cporduGVhQTm5XNaFJlssfJBBHaP6BEbHnXe7nB25Hn1lCuj9JsMX
+	 s4zRmTXOGuBYBqer+zNcdG8i4fT6RvCTAwvM6pH29EBmw7GFmTZzcZu/Boj6NsunUr
+	 /Ypuql+ngLWvHTaosxhI7jLQTehh+/dHRmOKjCbuS43MYaim4/I2aXhuB8Y2DJ9krZ
+	 bD6aqaL/doiwA==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id AD5D43FC; Wed, 16 Dec 2026 15:47:22 -0600 (CST)
+Date: Wed, 16 Dec 2026 15:47:22 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Josef Bacik <josef@bacik.io>
+Cc: Micah Morton <mortonm@chromium.org>, Paul Moore <paul@paul-moore.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] safesetid: don't print the raw value of a kuid_t
+Message-ID: <ayMG6nruT+JAv70w@hallyn.com>
+References: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
+ <ayMGEE8umU+y4T4s@hallyn.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,77 +62,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
- <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
-Message-ID: <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
- leaving nested
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayMGEE8umU+y4T4s@hallyn.com>
 
-On Wed, Dec 16, 2026, Yosry Ahmed wrote:
-> On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@googl=
-e.com> wrote:
-> >
-> > On Wed, Dec 09, 2026, Yosry Ahmed wrote:
-> > > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not wh=
-en
-> > > forcefully leaving nested. In this case, L2 TLB entries can leak into
-> > > L1. Flush the TLB after forcefully exiting L2, similar to nested
-> > > VM-Exits.
-> > >
-> > > Note that vmx_leave_nested() handles this correctly, as it reuses
-> > > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2=
- ->
-> > > L1 transition.
-> >
-> > I would very strongly prefer to have svm_leave_nested() synthesize a ne=
-sted #VMEXIT,
-> > and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pret=
-ty sure I've
-> > pointed out the same TSC issues), there are more flaws lurking, probabl=
-y far more
-> > than we realize.
-> >
-> > AFAICT, this doesn't have a hard dependency until the nSVM portion of t=
-he series,
-> > so I'm thinking I'll grab these shortly after the 7.5 merge window:
-> >
-> >   KVM: nSVM: Drop svm->nested.initialized
-> >   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
-> >   KVM: SVM: Use a static ASID per vCPU
-> >   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
-> >   KVM: SEV: Expose sev_get_asid() outside of sev.c
-> >   KVM: SEV: Do ASID initialization at VMCB initialization
-> >   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not availabl=
-e
-> >   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
-> >   KVM: x86/mmu: Support specifying reserved TLB tags
-> >   KVM: VMX: Generalize VPID allocation to be vendor-neutral
-> >   KVM: SVM: Document number of ASIDs CPUID setting
-> >
-> > and then let you iterate on the nSVM side of things.  Or I may post a n=
-ew version
-> > of just the above patches in order to pre-resolve conflicts with "Alway=
-s target L1
-> > when handling steal-time PV TLB flushes" (which is what got me looking =
-at this).
->=20
-> IIUC, you want svm_leave_nested() to be reworked to synthesize a
-> nested #VMEXIT as the stable backported fix *and* a prerequisite to
-> the rest of the series (the nSVM) portion, and you'll grap patches
-> 2-12 in the meantime. Did I get that right?
+On Wed, Dec 16, 2026 at 03:43:44PM -0600, Serge E. Hallyn wrote:
+> On Wed, Dec 16, 2026 at 03:18:45PM -0500, Josef Bacik wrote:
+> > The warnings of SafeSetID have the raw values of a kuid_t and a kgid_t,
+> > which only happen to be the ids in the initial user namespace.
+> > 
+> > Use from_kuid() and from_kgid() instead.  No functional change.
+> 
+> Given that these are going to syslog, which presumably is read from
+> init_user_ns, I would think the kuid would be the most useful?
 
-Ya.  Unless you don't think it needs to be a prereq for the nSVM part of th=
-is
-series?  Honest question.  I haven't spent any meaningful time trying to un=
-derstand
-the implications, I just assumed that it's a hard prereq since it's patch 1=
-.
+Actually is there an actual change in behavior here?  You are
+always converting to a uid in the init_user_ns, which should always
+be the same as __kuid_val().
+
+In fact isn't there a patchset which special cases from_kuid(ns, x)
+to skip the map_id_up() and just return kuid_val when
+ns == &init_user_ns?
+
+> > Signed-off-by: Josef Bacik <josef@bacik.io>
+> > ---
+> >  security/safesetid/lsm.c        | 16 ++++++++++------
+> >  security/safesetid/securityfs.c |  8 ++++----
+> >  2 files changed, 14 insertions(+), 10 deletions(-)
+> > 
+> > diff --git a/security/safesetid/lsm.c b/security/safesetid/lsm.c
+> > index d5fb949050dd8..2e52898ce75cd 100644
+> > --- a/security/safesetid/lsm.c
+> > +++ b/security/safesetid/lsm.c
+> > @@ -118,7 +118,7 @@ static int safesetid_security_capable(const struct cred *cred,
+> >  		 * set*uid() (e.g. setting up userns uid mappings).
+> >  		 */
+> >  		pr_warn("Operation requires CAP_SETUID, which is not available to UID %u for operations besides approved set*uid transitions\n",
+> > -			__kuid_val(cred->uid));
+> > +			from_kuid(&init_user_ns, cred->uid));
+> >  		return -EPERM;
+> >  	case CAP_SETGID:
+> >  		/*
+> > @@ -132,7 +132,7 @@ static int safesetid_security_capable(const struct cred *cred,
+> >  		 * set*gid() (e.g. setting up userns gid mappings).
+> >  		 */
+> >  		pr_warn("Operation requires CAP_SETGID, which is not available to GID %u for operations besides approved set*gid transitions\n",
+> > -			__kgid_val(cred->gid));
+> > +			from_kgid(&init_user_ns, cred->gid));
+> >  		return -EPERM;
+> >  	default:
+> >  		/* Error, the only capabilities were checking for is CAP_SETUID/GID */
+> > @@ -171,12 +171,16 @@ static bool id_permitted_for_cred(const struct cred *old, kid_t new_id, enum set
+> >  	if (!permitted) {
+> >  		if (new_type == UID) {
+> >  			pr_warn("UID transition ((%d,%d,%d) -> %d) blocked\n",
+> > -				__kuid_val(old->uid), __kuid_val(old->euid),
+> > -				__kuid_val(old->suid), __kuid_val(new_id.uid));
+> > +				from_kuid(&init_user_ns, old->uid),
+> > +				from_kuid(&init_user_ns, old->euid),
+> > +				from_kuid(&init_user_ns, old->suid),
+> > +				from_kuid(&init_user_ns, new_id.uid));
+> >  		} else if (new_type == GID) {
+> >  			pr_warn("GID transition ((%d,%d,%d) -> %d) blocked\n",
+> > -				__kgid_val(old->gid), __kgid_val(old->egid),
+> > -				__kgid_val(old->sgid), __kgid_val(new_id.gid));
+> > +				from_kgid(&init_user_ns, old->gid),
+> > +				from_kgid(&init_user_ns, old->egid),
+> > +				from_kgid(&init_user_ns, old->sgid),
+> > +				from_kgid(&init_user_ns, new_id.gid));
+> >  		} else /* Error, new_type is an invalid type */
+> >  			return false;
+> >  	}
+> > diff --git a/security/safesetid/securityfs.c b/security/safesetid/securityfs.c
+> > index a71e548065a9d..945ace17e5705 100644
+> > --- a/security/safesetid/securityfs.c
+> > +++ b/security/safesetid/securityfs.c
+> > @@ -105,12 +105,12 @@ static int verify_ruleset(struct setid_ruleset *pol)
+> >  		if (_setid_policy_lookup(pol, rule->dst_id, INVALID_ID) == SIDPOL_DEFAULT) {
+> >  			if (pol->type == UID) {
+> >  				pr_warn("insecure policy detected: uid %d is constrained but transitively unconstrained through uid %d\n",
+> > -					__kuid_val(rule->src_id.uid),
+> > -					__kuid_val(rule->dst_id.uid));
+> > +					from_kuid(&init_user_ns, rule->src_id.uid),
+> > +					from_kuid(&init_user_ns, rule->dst_id.uid));
+> >  			} else if (pol->type == GID) {
+> >  				pr_warn("insecure policy detected: gid %d is constrained but transitively unconstrained through gid %d\n",
+> > -					__kgid_val(rule->src_id.gid),
+> > -					__kgid_val(rule->dst_id.gid));
+> > +					from_kgid(&init_user_ns, rule->src_id.gid),
+> > +					from_kgid(&init_user_ns, rule->dst_id.gid));
+> >  			} else { /* pol->type is an invalid type */
+> >  				res = -EINVAL;
+> >  				return res;
+> > ---
+> > base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> > change-id: 20261215-b4-safesetid-ids-7c2002b82d2b
