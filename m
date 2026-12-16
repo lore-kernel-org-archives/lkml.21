@@ -1,85 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430160;
-	b=ZKXbYQpLcjTJowm1ZsGOFxhSxnpdbTvG8FnG1qxfnKA2U9xE2x0+hxPJcN6Lk3VOh8RD
-	 i9HZ2z9ng1x3kjO1sQ0DEXzY4QGe2CQkMeeYq/j0ckzXl5MxHxXXWbzzTE/3wZFE7LuCf
-	 21PMI/c9xRMjRZpDKLCWpxhIk55oJ1l66ZD7KqMwGsdTUG0Yr1FjbtnkZ5fHX8VI3EyM0
-	 JDzSufFmw8l0SZ6KJDC3IOR0MEU08mFsE0oYF0yrHpV17PpaGX9Pn6LLHTjfCJL12awwE
-	 4KkXUXJjelDpFAWchHtJ+pFXVe8/kDdhAeOQigkkmxPFGG/Wkw+A5Fr6iuv+ECvJ1Ng==
+	t=1797430227;
+	b=vjHRgqruZhqg6NO6lN8NYMy7Wgdyb6fyOmUDE31CRrk6QgpSOEYfmR7yG7A0jg2vSFCg
+	 Ut3sFUrOZgn/QxLD+MB/U7a1SnUHXvmDXLXF3G97wMs1xiJ4DLVXSGNbUrljgdN75XyTL
+	 BS67DwfdiKXrxK7sMQumwgnfYTAqd9iI4bRHdHh9Ftjnw9qWrwz3I9Zix7OQm5L8uigKO
+	 VpgnplbOIT3bGv1+bPmJ27OtT3asBVjsswS1S/MbviiFHKk2iLgW9RTtzk2wWAgkZEHQ7
+	 j0D2BX/TKEji4fz2meQbs8t0GYSSQIZExGat/nE5SufjnODChNhWDnEZlSIq2bpfgsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430160;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7+1CkjX+czYFcCLZPkuOu+6zhp7UZDj1XWFHS/eps00=;
-	b=17zXCgaeVFxtywc34soJ+EIfuPoaErR8JOd0pRiLFAPdbPe6tV9nVqWc1IxCfFC/vs4G
-	 P1U5OqK/qCJ03dseH22u+NJqQwu4zU788YCHNoWeEv0OpXekorEdmJatzgqd2FUrMdRu2
-	 Y0n7S4rTPQfhOJGRa/mTJdwP0DYh7SPuleSdzUF9O8JejAs+T6e80B5eH536r/XFZXCrl
-	 JTVNxUTdYTKB7wo40HNxNvCOoQOLT0FBVlRyeAeJP7YD8PcKguVhJZrPYp9KEGSoqDOE3
-	 L2halZ0s8jlkicKiK8OoXmTSI8WSaru747l08Q76WEk1kc2KSPOLdg4Ii8jo4IffPHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430227;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=qFrD5BuO5SJaGJnWrlbUSNwQ6ogDHnY5j7a1VLAURc4=;
+	b=2+Q9lEm+XxEYBK/HoYP33NB+EP6AgbKyicK5zWHt/ztlohRgdVQ+S0kTSUXFreonIHJZ
+	 RQI7/CPdiE9iAX7qnqqh7l4AGaMq1UxS/uFxns7PXj5jS80+VlUxVPNUwqLpFCyRcotW9
+	 2av1xJMD3InxORuSsC4L2KIUkwTOeB0BxSMg8Q03xgTqJlFA8MPYGr8SEhwz0FiMMt91O
+	 xpsSffzV8kTz1KOpdV7by/aX/1o48PKJtrazACd8Bky804MmxPcw/ElVGOJ2B6rY/069X
+	 AZBcFpphUWtoor2TJQOlQlqrs+86xpCLHsoNmPFuKiCw1UWQGE/K+LBmyCCi5CNRwLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IUqMp2xs;
-	arc=none smtp.remote-ip=91.218.175.166
-Received: from mta0.migadu.com (out-166.mta0.migadu.com [91.218.175.166])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vnIiPH3N;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39014606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39014606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58731606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:10:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58731606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IUqMp2xs
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nZH4bJzoI9dNnwnGkv4UT168XFTuBkJ8rUMBYCNkP1M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797430157; v=1; x=1798034957;
- b=IUqMp2xsew7KC9rrXRzC6Ca8kkhO8VAOKr9fgSwfV9JoKASbDYIE3PSFfXd64kaxXTsYmR8O
- gzlD0g8dUnL7Ru5YKjp3KUrlthihwfOSBQZsYJ/ly5icriHKc6+Yjk+ETuCuLoPaghkdR+lYTTY
- oshMK8xyhmEGO4dtWJmFmtw0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id bb21bfdc6a212c5f;
-	Wed, 16 Dec 2026 14:09:16 +0000
-X-Mizu-Trace-ID: bb21bfdc6a212c5f
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Kees Cook <kees@kernel.org>
-Cc: Usama Arif <usama.arif@linux.dev>,
-	David Laight <david.laight.linux@gmail.com>,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	peterz@infradead.org,
-	hpa@zytor.com,
-	gustavoars@kernel.org,
-	ardb@kernel.org,
-	hca@linux.ibm.com,
-	nathan@kernel.org,
-	ndesaulniers@google.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	linux-hardening@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Subject: Re: [PATCH v2 2/2] x86/kstack_erase: Use memset64() for large stack fills
-Date: Wed, 16 Dec 2026 06:09:08 -0800
-Message-ID: <20261216140909.1386508-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <202612142037.3DA1709B0@keescook>
-References: 
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vnIiPH3N
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id EDC801A1ADC;
+	Wed, 16 Dec 2026 14:10:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C322F60887;
+	Wed, 16 Dec 2026 14:10:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 80AFF103C1775;
+	Wed, 16 Dec 2026 15:10:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797430224; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=qFrD5BuO5SJaGJnWrlbUSNwQ6ogDHnY5j7a1VLAURc4=;
+	b=vnIiPH3NjU/9Y4VHa2GBhl/46+aFRlyJoWwB4NoJQwmuI9gv7VSOmj0E0vCVk76ziq7U6x
+	sXoldUYiW+SAUuRNEpKHrcoHK8+VESFxlj0HUY9T9Gst7Z/5fex0Wk4JM5tlUUHEwfj9aX
+	VQXlaR2PNUZuhiPDhYUtVSbBUnw7ISi8aPet+7X/kBIstbQmn2QCoBjQww7IXbz75B9fv+
+	p71rVvKaXrdU4W7jdu17/o2kcqmCP28S5z7oldf2M4E4j8nlM5MaIVkFDqknVTeHvtcR3x
+	cQkCj/ozg2mqCH8sRO+p3YYVF3xbgmQXs9R4GuNwZTfPazKCbxx61v/mbnR1mA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Richard Weinberger <richard@nod.at>,  Richard Weinberger
+ <richard.weinberger@gmail.com>,  linux-kernel@vger.kernel.org,
+  linux-next@vger.kernel.org
+Subject: Re: AW: Missing signoff in the mtd tree
+In-Reply-To: <e4c1765a-835b-4790-aa97-20ddaec0b625@sirena.org.uk> (Mark
+	Brown's message of "Wed, 16 Dec 2026 13:49:38 +0000")
+References: <axqsAycJnfFxLHqS@sirena.org.uk>
+	<8d8ca78e-ed07-42d6-93fe-2f26e7aa1206@sirena.org.uk>
+	<mxnoz4nx.939ed6cc-e861-44bb-a29f-6e8246e1be7b@nod.at>
+	<871p7hcp8p.fsf@bootlin.com>
+	<e4c1765a-835b-4790-aa97-20ddaec0b625@sirena.org.uk>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 15:10:23 +0100
+Message-ID: <87mrq59v00.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,68 +74,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 14 Dec 2026 20:38:59 -0800 Kees Cook <kees@kernel.org> wrote:
+On 16/12/2026 at 13:49:38 GMT, Mark Brown <broonie@kernel.org> wrote:
 
-> On Mon, Dec 07, 2026 at 07:35:24PM +0000, David Laight wrote:
-> > I've done a whole load more benchmarking since I last commented on this code.
-> > In all my tests 'rep stosq' beat the code loop (even one that writes twice
-> > as fast as yours) for all lengths on all the cpu I tested provided that the
-> > loop count is different from the previous value.
-> 
-> Shouldn't the compiler be lowering this loop into a rep stosq already?
+> On Wed, Dec 16, 2026 at 02:46:30PM +0100, Miquel Raynal wrote:
+>> On 14/12/2026 at 19:54:59 GMT, "Richard Weinberger" <richard@nod.at> wrote:
+>
+>> > Adding Miquel.
+>
+>> I didn't know about those 'next-utils', thanks Richard for updating them.
+>
+> That's all very new, historically this just all lived on Stephen's
+> machine - there's not a direct mapping between trees and MAINTAINERS
+> entries so -next has maintained a separate list since forever.
 
-Hi Kees,
-
-It doesn't: gcc 11 and 15 and clang 22 and 23 all leave it as a loop
-of 8-byte stores (gcc 15 unrolls it by two). With clang 22,
-stackleak_erase() in the unpatched kernel has:
-
-1:      movq   $0xffffffffffff4111,(%rdx)
-        add    $0x8,%rdx
-        cmp    %rdi,%rdx
-        jb     1b
-
-The most a compiler does with a fill loop is call memset(), which
-repeats a single byte, so it can't express this 8-byte poison. And in
-the kernel memset() is REP STOSB or an unrolled loop, not REP STOSQ.
-
-Even if a compiler did emit REP STOSQ here, it would do so for every
-length, as it can't know that most of these fills are only 64-128
-bytes. That is the case I measured as slower: getppid() got about 3%
-slower on bare-metal Cooper Lake than with either v2 or the generic
-loop. So the patch keeps the loop for short spans and calls memset64()
-only above 512 bytes.
-
-> 
-> > For long lengths it is much faster if the destination is aligned.
-> > This isn't really a FSRM (or FSRS) feature - since they refer to short
-> > lengths and 'rep stosb' wins on Haswell.
-> > 
-> > (If anyone wants the test program I can send them a copy.)
-> > 
-> > For fast stack clearing you really do want do align the base address.
-> > Either by using the same 'magic value' for the stack limit or rounding up
-> > and ignoring that fact the the lowest word might not be cleared.
-> > (You might manage to use a CMOV to avoid the stack limit, but you don't
-> > really want a branch the might get mispredicted - costs 40 clocks....)
-> 
-> All of this I would really expect the compiler to notice the word-size
-> assignments.
-> 
-
-The compiler can't round erase_low down to an aligned base: that writes
-below the range, which is only safe because those words are already
-poison (except STACK_END_MAGIC on a task's first erase). By hand it did
-not help: aligning the long fills gained nothing measurable, and REP
-STOSQ for every length from a 64-byte aligned base made getppid() 5.5%
-slower than v2. The full numbers are in my reply to David:
-https://lore.kernel.org/all/20261214154307.1884525-1-usama.arif@linux.dev/
-
-Thanks,
-Usama
-
-> -- 
-> Kees Cook
-> 
+Makes sense.
