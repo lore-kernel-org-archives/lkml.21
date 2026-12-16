@@ -1,45 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395281;
-	b=To2MQg0h6LXIGDKT6tJ1grq1Z+/O+Mf1uoDBMDzpFpZJS5VTRqUop6oPTRa6ajv2KDCZ
-	 USaWEiwgvLRd0yIeJtVmEZCJA2opF1rkYC4nUAm7jJixIGlGB+dOHnkOArPlNcAp3em36
-	 wSSy4aSyhkWQbawPbBQFT5VMpHYK5J5nGgz/zr/iVO03ArGsGoYeRkOZBmAbJV0tc+ePV
-	 Mjs8mZWw0Qoo3bjSFa3CS/HAD7HJrg7RAy8moRoybiVePbkxEblRGHfuUPON8SIrJGYn4
-	 tOf1s0y8iNO3y7M6bd8nqy9JhuClO5e2Xh3R9UiGNsU7LH79db9vv9zH01+pLq9np9A==
+	t=1797395315;
+	b=Rva6avWjN5aL03Kg/x8pefh8dN3gYOBTZYBCBZwx2Bd2Rbc5u0u0Jm52IJZ5FXzoOTjq
+	 ZV6yznIEUI6WlAaIr3dpj5YYscJWDa1WNC9VCBV649hF98lPr5L5nvsUZSCOlAU1vZwPI
+	 tZbbZZbkLuRyee0ijvi1AN1QRYqCnItf0Bcl+CZZNnB7yP5JF9YcCDzD8SQcSZP9j6nbq
+	 02vFSfvl35E9N9vb+3aJ+mIO/FMVqE8kiKoVPay7eh9CkGkuePb16cAETEc7HL/fseCVS
+	 08lOVOGn19bEyPsKIjZlkfwCZ1LDdkBBvw7rYdzUbAp/dZvsL+KOBvZ/FQLajl0u26A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395281;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=5M6hDJmhjfAcKvomAfTVd12AYbedCfqPE0ZOj0bz5Z8=;
-	b=yWINeiJySxwK+vdk7MnpMc4LRhFbXjwWO+Cl7iid48DK17W7v2YK6lpTcvYZNcy395js
-	 vgYhh/RXhfAToc6ygaHm+nKkCy5hjindnzc0sOhifI8WUrvl01yEwWucfADDrpBn6l02Z
-	 tLHOdwAa8K+9J7oonYIqrZVNsftYnIwcj2dmjNBxiPgrZZqRm/kXEsgaDD/8jK8DseXt0
-	 ZtNqXRpEKJi5Bu+6OdBVmDoxbIKPmNmsZBUEuQ8nSQ7MduKcQgNmYWAyeUaUVReJvm1Ck
-	 DIpnvuTu/RRB5I+OojtqVOf6NfOetFw+yKsiB0wjbsDWeNy50UQu2fS3XBzTjRw8evA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395315;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
+	b=UzJh9Zw8qe/F7HjM1EboOXSH8D4X4/GVsvKcrRi+/+JSywbMdYLuC5eiCrk0C3LJGvj1
+	 GbbLFxMyVDHTe5m40+baVx96H+SjSZtzyfksMNbj8beNt55E5E5+vMNZCEWPEjxSj6pXN
+	 KbGIKQQamWsq5CF/ix5Ajjzjb0BaH6uodtR1ZvEFFEq2u5rf/xyMPnIfZv5Z9SrhhN3p5
+	 1+7lOFIm1QM+sXvOUMEejAL2n+DD3NY2uiGAKK37bdqf3/bu37ItmbvbihjHMyU/Tc5tR
+	 ofNVUC5AnRKjJb47HWOvlSfO8Va57Uy1qfcKhxK2E8koFrtAQsxdZc89m9rYnRKs9BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi3rr0nd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF38606A31D;
-	Wed, 16 Dec 2026 04:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB0F606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi3rr0nd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7BBB1F00936;
-	Wed, 16 Dec 2026 04:27:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55E6D1F01565
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797395281;
-	bh=5M6hDJmhjfAcKvomAfTVd12AYbedCfqPE0ZOj0bz5Z8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Fi3rr0ndFXatbpvVGgLcbinZM7kIulet+coMDYdWqSXf6ijx9GJAuKy0SI+BHgII+
-	 Z7XuQXMdzqvbbvHxpFWSfCJp9PaniSqJOFi84uoXe6vFuqh0znGDlwEG4f/YoQ228V
-	 jSvZUF6FkdIkPQUBi7vFrCi5VB4qlaF7XFLGkSqkjC1XtWZhSe4Uv1kRnPud2cRuKk
-	 BAW88kUWfXkfolh1w1RJbaMPorN5JaJ5JBhB8IjN6EgyA10/H9pOB2s1MPwYtaDuhL
-	 73ojSmIopja1cwMS4XD3oOoAULrbOoDYL2T6aG8lH7+ac/F1UGwOXc1hP8yj+3iaND
-	 4Z6/UHjzeXrCQ==
-Content-Type: multipart/mixed; boundary="===============5806181763994620647=="
+	s=k20260515; t=1797395315;
+	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ax7JTVRX3jzfiM8+s8WqiuofRP2zTqRttT5dLVAPNhL3752XAIy8ib05SYppxg08o
+	 drV/oBBOLnBhQrkMZia4RnqPJxMuJ54Ar62sLGKU4Qfw0q6zE5RtrH5BwF3O3rPnwc
+	 BtJkr8jV8TdawnS6az5yc8yxtpPlGDqRhoewuxsGf560FlIxC3mkuUuNZLf9f+GFA6
+	 G0h2cnW4+JPILKh2hRj5+1s8rn1D8Kb8A7z0WxFZjvs8QZWb31LxE8gR/m5MCHpERI
+	 B81t+FXfVhzY8Jaoyst2TYOdzA4tggXjB2BoVRPhfDUFkLypapZMr7JK6plouREyhb
+	 K4AFZtR9JNigA==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b471f641e1so17599381fa.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:28:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGAUlqJuKtfvDN66JekO+YXKpPk6u3fGiFTjv3/DJFffw+cOc2anVwKBfHhlVg1zrH6O5kIF+iQqWBN6qQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVtcchbNCJZV3naNAUhiLE2DmmPe4hjD9NSSl8ArYY6xrsZD4I
+	t3tdS+3AL0dUVWzHqAJPrTJ4NSoUUsYBcR1cwxo1umy0q7aw0FCHkQE7t4/pz9VDZiUNb57e97i
+	lqCQb02IHXC03JiCaaIPXt6Q5Q+26X5rpCLFxZsqa
+X-Received: by 2002:a2e:b888:0:b0:3a9:7f37:9bbc with SMTP id
+ 38308e7fff4ca-3ba09750040mr1856281fa.11.1797395313773; Tue, 15 Dec 2026
+ 20:28:33 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,107 +59,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
-In-Reply-To: <20261216034126.786115-5-jp.kobryn@linux.dev>
-References: <20261216034126.786115-5-jp.kobryn@linux.dev>
-Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork() with busy mmap_lock
-From: bot+bpf-ci@kernel.org
-To: jp.kobryn@linux.dev,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,oleg@redhat.com,peterz@infradead.org,ljs@kernel.org,jannh@google.com
-Cc: alexei.starovoitov@gmail.com,eddyz87@gmail.com,memxor@gmail.com,mhiramat@kernel.org,jolsa@kernel.org,akpm@linux-foundation.org,liam@infradead.org,surenb@google.com,david@kernel.org,vbabka@kernel.org,hughd@google.com,kees@kernel.org,mingo@redhat.com,tglx@kernel.org,x86@kernel.org,gourry@gourry.net,martin.kelly@crowdstrike.com,andrey.grodzovsky@crowdstrike.com,linux-open-source@crowdstrike.com,linux-trace-kernel@vger.kernel.org,linux-mm@kvack.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 16 Dec 2026 04:27:57 +0000 (UTC)
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Tue, 15 Dec 2026 20:28:22 -0800
+X-Gmail-Original-Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
+X-Gm-Features: Aa3M54psWdrdMYKRVkWyGX7OVHgVnBWTYRwoUdWapufuyfbcmtDtpZ2mgGjfWjM
+Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
---===============5806181763994620647==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
+:
+>
+> Hello,
+>
+> If you pass an fd to another task, it can do a lot more with it than you
+> might want.  It can open the file again through /proc/self/fd with a
+> different mode, do any ioctl, fchmod() it, connect a socket to something
+> else, or leave a directory with "..".  There's no way to tell it "this is=
+ a
+> handle, use it, but don't change what it is".
+>
+> I want this for cells [1], which get their files from whoever creates the=
+m,
+> but I think it's useful for everybody who passes fds to something that th=
+ey
+> don't trust.  So this adds seals to struct file, a bit like those of a
+> memfd.  Each of them takes something away from everybody who has the file=
+,
+> and nobody can remove it:
 
-> selftests/bpf: Test uprobes and fork() with busy mmap_lock
+Contemplating more concretely:
 
-TL;DR: Test issue: the fork_inherit subtest may deadlock, freezing fork()
-system-wide, on kernels without the dup_mmap_sem fix, and rarely on fixed
-ones, instead of failing cleanly.
+>
+>     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
-> new file mode 100644
-> index 000000000000..b82f80d17e99
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+I'm wondering whether this one should be implicit.  If an OFD has
+seals at all, then don't you kind of have to set this to avoid
+bypassing them all?  Maybe the rule should be that the kernel will not
+allow reopening a sealed OFD until such time as someone adds support
+to the kernel to propagate the seals to the reopened OFD.  (Or just do
+that as part of this patchset.)
 
-[ ... ]
+Otherwise we may end up in the awkward state where programs want to
+seal REOPEN but only on kernels that aren't smart enough to not need
+it.
 
-> +static void test_fork_inherit(struct uprobe_busy_mm *skel)
-> +{
+>     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
 
-[ ... ]
+On the one hand, this is kind of critical to making read-only stick.
+On the other hand, I think it's somewhat gross to express no-writes by
+setting the readonly flag and then sealing flags.  I have mixed
+opinions here.
 
-> +	detacher = fork();
-> +	if (detacher == 0) {
-> +		struct uffd_msg msg;
-> +
-> +		struct pollfd pfd = {
-> +			.fd = uffd,
-> +			.events = POLLIN
-> +		};
-> +
-> +		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
-> +		poll(&pfd, 1, TIMEOUT_NS / 1000000);
-> +		bpf_link__destroy(link);
-> +		/* Resume fork(). */
-> +		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
-> +	}
+>     F_OFD_SEAL_META      changing its inode, like with fchmod()
+>     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+>     F_OFD_SEAL_BENEATH   leaving the directory
 
-[ ... ]
+>     F_OFD_SEAL_ADDR      binding or connecting the socket
+>     F_OFD_SEAL_SOCKOPT   changing the options of the socket
 
-> +	child = fork();
-> +	if (child == 0) {
-> +		uprobe_busy_mm_func();
-> +		_exit(0);
-> +	}
+This is kind of cool.  I guess you could use it to give something a
+socket that is bound to a particular address / interface without
+allowing the holder to change those settings.
 
-On a kernel that does not have 2df4875c5ca8 ("uprobes: Replace
-dup_mmap_sem with per-file synchronization"), for example an older kernel
-or one with that commit reverted, can this subtest deadlock instead of
-failing?
+>     F_OFD_SEAL_SEAL      adding more seals
 
-The parent's fork() runs dup_mm(), which takes percpu_down_read(&dup_mmap_sem)
-via uprobe_start_dup_mmap().  Before the old dup_mm() reaches
-uprobe_end_dup_mmap(), dup_mmap() ends in dup_userfaultfd_complete(), which
-sleeps in userfaultfd_event_wait_completion() until the UFFD_EVENT_FORK
-message is read.
+Can you give an example of what this one is for?
 
-Only the detacher reads it, and it first calls bpf_link__destroy(link):
+>
+> I'd like to know what you think about the whole idea, and also about:
+>
+> - F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserve=
+s
+>   that for signed error codes, but it's never returned.  F_GET_SEALS has =
+no
+>   argument, so adding 0 seals is how you read them.  I can also add new
+>   fcntl commands instead.
 
-bpf_link__destroy()
-  bpf_uprobe_multi_link_release()
-    uprobe_unregister_nosync()
-      register_for_each_vma()
-        percpu_down_write(&dup_mmap_sem)
+I think these OFD seals are sufficiently different from memfd (inode)
+seals that it doesn't make sense to try to combine them at all.
 
-That waits uninterruptibly for the parent's read hold, so the
-read(uffd, &msg, sizeof(msg)) that would resume fork() is never reached.
+>
+> - F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
+>   uses this may break there.  Without it, you'd have to change all progra=
+ms
+>   for each new seal.
 
-The pending writer also blocks every later fork() on the machine in
-percpu_down_read().  The test_progs watchdog sends SIGSEGV to the main
-thread on WD_KILL, but main() installs crash_handler for SIGSEGV, and the
-TASK_KILLABLE wait in userfaultfd_event_wait_completion() is not woken.
-The run hangs until something sends SIGKILL to test_progs.
+Can you give an example of how one could usefully use this?
 
-The same structure can also hang on a fixed kernel in an unlikely case.
-If the detacher's poll() times out before the fork event is queued, its
-read() returns EAGAIN and it exits.  The parent's uffd keeps the context
-alive, so the later fork() waits forever.
+>
+> - Who can add seals.  That's the user who opened the file, or CAP_SYS_ADM=
+IN
+>   in that user's namespace.
 
-The fork_not_blocked and attach_not_blocked subtests fail cleanly when the
-behaviour is wrong.  Should fork_inherit also resume fork() regardless of
-what the detach does?  For example, the detacher could run
-bpf_link__destroy() in a thread and read the uffd message after a bounded
-wait, so that an unfixed kernel gives a failed assertion rather than a
-system-wide fork() freeze.
+You're getting into the space of fine-grained capabilities, and I
+don't think that using f_cred really works well here.  Users of this
+thing are going to want to have more and less privileged tasks that
+have identical cred.
+
+My brain dump completely solves this problem by making the act of
+*opening* an OFD set the restrictions.  I admit that it doesn't cover
+the socket case.
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49714871859
---===============5806181763994620647==--
+I'll keep contemplating.
