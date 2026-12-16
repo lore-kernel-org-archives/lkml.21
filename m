@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397848;
-	b=CgplGvpN0fkOswTL+ABq6oBIHOnVnzHROja9ybm1NRslHbIikPJGEHbxGhdZNM3tev18
-	 mzLu0hVudg88eSvB+2b+C3AS759Rv/95FuB88mnX4frRueC3tYCRQ7s28QZTDtuilhbdj
-	 v3fGIFroougji3jX90hMjW8zkPN2W84HEhfcDTFCIesOZEIrLsRoVBtwaPNpgGMaqVxjf
-	 tIb7Z1F9UtEy8lbwCe1fEp01U7GuAjoND4HyZFCwjLfjWM/3wdM+jkZWzeCaE3HE9auE8
-	 Uf88af3k0Fq+CHylI41IwQXzouDlxbSp24x1cfSRzc/XM8YUxvqnyBsyyxD1Prd0avQ==
+	t=1797397897;
+	b=nrnFtOj8Bf73byVyHCEgypxo6LUee8PEF+c9GVtVWAV+d3Wb96ZuCtw4gIgzciq9/OkK
+	 pmbaHA48raXQ2Baoim7WllLYbkCUPgY+1ltMqcUL+rPe0ASZtIM3HYIXphjjDwhXw2rfY
+	 kFHtbI67uFExi4UzxTariORKp3R+d0+Iy4MQrTuu2r2zGU+siVpUEbpsmelLhTNu5yJAz
+	 CPBq+DDI1R6zTyK4ua7R+7slqvP44oMLcomWUkimVfPuOYsu/poTz9sr4eVyz2w0engXg
+	 fIIRRpANmwjZr9KLNFM/NFRwvEz19o+RVuRbcODbzstYYOnxnHyP6SGQGaGvKg0QOgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397848;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:From:To:Cc:
-	 Subject:Date:Message-Id:In-Reply-To:References;
-	bh=hn1yv1nKeR9VgDu7rUV0X9/Jsw+MyepJbeor/RsXvZw=;
-	b=W5p6z1hxGm2rCT8dKQ2ld+tdVoSyLwt0jak2KaPXWkq5shuzBsBAtUGBqHTjGNMg2g9J
-	 yulzlkWyUsL0hHJ5wUurL1G97cGb6sQWTrVIvrMu62aHeSZIh6zo0LFgJcGmhDg4hxZE7
-	 IyvMlgdEANpo575DAyOOoZFoassvivV+gvs0RRMApxcHG+NEvnBYd8RoFsJOk4zpDhvmp
-	 Jssoet+iV0rllWcOIG8oWNV6riB4QGE/OEN00nEtKvISN44kKNZPadbdAYvvP09rqY07A
-	 RJ2DFlSiI1iTa/XhiRBK7e2Yct8O+ZncxXMj9QWtP0jpczSmA6a4QaTCF8Q56F4qnkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397897;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Rl8e2jMInVrWz2oANGDq4INTVcifIOT0fXBIgDnDySs=;
+	b=n3oJGwNFS/OFTWJuHshLSj2JM+4jdTDZbISlwpL6/nGTv/GjTPzNrVm7gxuBpLDLr1jv
+	 H76vsaXDWc+N6OUHShUW0SJQbC3c8kh70Ug4bgbYYnQ3mRbA7lxSaBEt0SCNErmf/mgyP
+	 jPEmajMw8QQ4c3mAdanmIzm4UN158ysUxvca69P4WBeEajKUGQOKl3xl3ZGlrHPb9nC5I
+	 oc0l+vp9yCPkOYq3Fe+yFJQmh/C7bMIqi0S1eo5JTu91GLoSvT5t32dPbL6ckZtNBTXrX
+	 nHmCSv5tvxgJy4Ja+d6lYoYH9vSJ7cN8LzhGlmXJDtW0l0BHSSFaBRlhyApiRGaFX5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZTi0foF;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=hYtBV2iB;
+	arc=none smtp.remote-ip=43.163.128.49
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2740E606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:10:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2740E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CF8606A324;
+	Wed, 16 Dec 2026 05:11:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01CF8606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZTi0foF
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so706392b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:10:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797397847; x=1798002647; darn=vger.kernel.org;
-        h=references:in-reply-to:message-id:date:subject:cc:to:from
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hn1yv1nKeR9VgDu7rUV0X9/Jsw+MyepJbeor/RsXvZw=;
-        b=eZTi0foFkU9XMPpuoua2VegXghfyawt9fDNLlSBLOHt+fch/BkMoHG2D9gSOOEbh/B
-         hEt82H5umsGkLJsI62kVEHf8oHdIXwU3U7hSfeNC3vAviKmKr/sIXZ4LzCb0WQPn8ZFa
-         ehjyifLhzZVB9gwhv3DbbLGgEMeIzk3cH2jFjjq03mCMADX2K+qAEyaXXPfHA/BkjMGa
-         OjTkCH1/rJr9zx8pOjSfIhYe/dPbtnbjautAhlJy95EHYwBRjT1MJDO848pI2bR1vhSq
-         t99spBOe5tDIUmhuhuv7fItnblIio09hFiJtLzYz0cmbCBzynjhKH3zQrs/CSaTrv1iV
-         BSRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797397847; x=1798002647;
-        h=references:in-reply-to:message-id:date:subject:cc:to:from
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hn1yv1nKeR9VgDu7rUV0X9/Jsw+MyepJbeor/RsXvZw=;
-        b=TuqDTu3/g1RdWNHuWxkbEm0G7IwN0YbzqvOvEl4gOlwFU/YYBZ2+ZBicyTngYdrjOP
-         3OJdeqOYDrxnA10o+3Z1EpIYmVsMaSo5D332SBo/VjcPJA32hdQtC6dmUEjhkYkoCIgU
-         VEVwVCeMcu5P4bt39i8b4cngtIhVBcPOa3SYGCy7qcoGOaY13bTjc1jxe9oTsSCGUJum
-         TpDUT/WBuTXt0a5P5gbV3OEeo3Yq7tw0LDkgMEk/3hm57lSikdj47y1ikYca1V8UwoJ6
-         VO3DDmi3B5JVojsoYLk5XmuQSZbAx60fWy9ZAwdhmJ0UURHny+dESjMSqqpAEWQSUdKu
-         BTfg==
-X-Forwarded-Encrypted: i=1; AL+hErEenQdYHBy/8jWnwRbPnO5Q4dOU9OxVS2RvmqST0wtaIVcQ8BFLMcjIcJHnahiE0ddprxdEavdjiJtEuAY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj8H2c4QGqb8X75DsW2kJ3q9i1HqHrXfmZrXHpb41ZyzQB90um
-	CDvcJ0YEU9tf4b56GfSjtSl6+iFWkS0qwPCyCKj1LUvLN71YjdsNokJh
-X-Gm-Gg: AZFdTZdVf+aEOpSs6VpG2/5Jza0jt1P7AzPrCs8pUjjPzsjrLAK3yE/AwGEpqXZEZAj
-	AEKYBZvA4gp8PHO8RPzNh3A3qIkD+63fjHyYxEekNwFOsMW1tY8JgtWRUd+rQtNe/sAWaFBVUrl
-	vqDbF6DruiH/5ZmZFn/GbUCyxnHCJxPLCgj/3wDpskmq2ftzsyOnUwnjuonK0h9mN1pjPZXIuNL
-	nf5saH9orDKnL4hYNbeZZF9xBQTHLF0Ce9tY10shyczD2juwg7ZBwfd9AC+Cq09wPeOJiltQXWJ
-	tsT114Q9hu/Kgt+07AanAwFmLA0n2qTP2/J9h7B/1cKCDbqEbWtugMhZn57dJrG9SrGOb35hS++
-	TMDl1ybNA0HiI8lqvzI4kitRs4q5/5ANI3eAyVu7YtvmafyXzTyTtJoJdWsFin9/AznD5SaH1Xk
-	2qvA+jzvt//wh3WFjHhTBfDTFFdthwo02H4zmxNgxplKU4S9Ft0AaC0QcZvjVsi5lvGmEtRiqf3
-	JnZ4XWewQ0PKEoFvvva+Qk2Wkwe34i3FYYF9JGwizPlrdIsHs0fAgezuR4J/1MAC5eD3TDy6fQu
-	xjXDcbqU5N3EPENbcHGwqzAHQ8/H0Ki6NrfeahKWHzCRTLwnqimd
-X-Received: by 2002:a17:90b:3b51:b0:3b9:4809:f4a6 with SMTP id 98e67ed59e1d1-3b94c958b6fmr853116a91.23.1797397847356;
-        Tue, 15 Dec 2026 21:10:47 -0800 (PST)
-Received: from [127.0.1.1] ([43.224.245.226])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c9f7sm3827989b3a.7.2026.12.15.21.10.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:10:47 -0800 (PST)
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=hYtBV2iB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797397888;
+	bh=Rl8e2jMInVrWz2oANGDq4INTVcifIOT0fXBIgDnDySs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hYtBV2iBQPVbN2qyUdxBS2FMXMlF0EI3qrUJ/hVOqXHVEbiHDrFVubjF4HkiwscW9
+	 nleByWQXRxlZHSRonkeYyTlz7dUf6rFP5BQNDyBivyXdCuDxY2oq0egg3ymMRJyXkC
+	 hhH+ffg/mGdJsLEqImmaIGAOgrLCvi+VMP3h9bUY=
+Received: from plucky.tail0b73e1.ts.net ([64.186.242.134])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 2C8010A2; Wed, 16 Dec 2026 13:11:08 +0800
+X-QQ-mid: xmsmtpt1797397880t5vqq9yf5
+Message-ID: <tencent_C40532DD94BF73342ED820879C326A26A606@qq.com>
+X-QQ-XMAILINFO: MbQ6VWviL2sl4OwtSx3Si+Q8/b+8IODt45mtgnUarlIdO5Tu3gM56pM9+Wp6Yg
+	 pQkGkScWYAHnlutPo9A6BYFeMi9xZG0rIRMV9opmQIQbiYKH8xoKU7RgcUHrBL5c49o5pP0ai2DN
+	 Iv/maTPuANrG5My/9XNlVtaDn8GN33h1A05gkfvlsc9MYJnxI/cvmgyXvyQb3aNO+dvovxF+xcB+
+	 Hk5lcJTWA6d1BCo5nWQHEvVbpx0QvBT/6uLZyuJKhSZeiTAobQaopcI+qJFkj1Dj7y/ehueuWTET
+	 pn3koSELaP326NPeeELktGl/CoWUQSy4IYjamVi4p4DL8QtaAr/Nj0l2bH512I6wp3X1BrUJkkW1
+	 o3ryfWOB2x9iEP5VJK+foNOldZvvUD9Ds0Ar1L/eai0sz8RNDupK275JF2LbOOhpMliILMymaQ9/
+	 HPNutMVBbtpY/+WV0CKS1VGivuVBmakztLAjT005PSTEgbrka74LWfLz8PYJjlvYIzc2oU+Zan/s
+	 WWM4rhGT/k7gZyZLs9EhBIgLfrN4vNOIO2j6EpkrNAs5V8947OXvH6byU83aWRp19J2x65JgzrRn
+	 sm5Ngslyh1SA350S+Ezf+hHSYGrFKQlcXG706MQ5LUIy+oybpza3i7BYZ5SMgH6Oi4iSgqAJz2we
+	 23Mw7RfNc/kCKxS8zDLUPZKbpDMx8OjGR3rd/4GVK0ItFiVJdh6BjJLVU0mip/CrKT18UHI0LQzZ
+	 8MQDvHB+jPq3/yLktmivjro2mV5FKMhVWgamYS8seL/coDlfr3t9FQLx7hqGaFNuucWFuchAF2zZ
+	 K9ZD+zQiHvE6vf5C0Q7IwEIx8PnyooXxg0EpdODVMPxmhWIgOgbLVhNbtKzKAFTsNfGWFdhxR2uE
+	 UZsexltkX6kg1aN684369yqJXD+GXmZElXoUQt5SUbABozc5Dg2GGB90WJ0GUqCV5g8ZVvuoKi3T
+	 3aAO4XhMcfYYMD2Zpl4+toEObzOsc7WXgKpgNKuZ8Y3OjB7Pe0jEoNr2NK34DP2eHo4Ypi7pt7hb
+	 KUUdoy9LSN2CXvvEAhV/6lfL04mY6VZElSyXO5V8+F5bSNjjKon7xXTqUjFrVCyXtFZHQZ88pKYf
+	 ja54fPTzLmt94FkskbEdjmSxpqqlLZHhPXvOxBi1Yl7O0mbKEJcQ071/xVfQ==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Zhenchen Wang <zhenchenwang@foxmail.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhenchen Wang <zhenchenwang@foxmail.com>
+Subject: [PATCH net-next 1/5] net: add dev_scrub_upper_xnet() helper
+Date: Tue, 15 Dec 2026 21:11:03 -0800
+X-OQ-MSGID: <20261216051107.1248419-2-zhenchenwang@foxmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
+References: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,34 +89,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-From: zhidao su (Xiaomi) <soolaugust@gmail.com>
-To: Lukasz Luba <lukasz.luba@arm.com>, Vincent Guittot <vincent.guittot@linaro.org>
-Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev, changwoo@igalia.com, void@manifault.com, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de, bsegall@google.com, rostedt@goodmis.org, arighi@nvidia.com, juri.lelli@redhat.com, peterz@infradead.org, rafael@kernel.org, mingo@redhat.com, pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 18/20 v4] sched/fair: Rework feec() to use cost instead of spare capacity
-Date: Wed, 16 Dec 2026 13:10:38 +0800
-Message-Id: <179739783883.2580771.8066019999814166677@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
-In-Reply-To: <1e1f863e-2173-4098-9057-b3fe995d6b53@arm.com>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <20261211141119.1442608-19-vincent.guittot@linaro.org> <1e1f863e-2173-4098-9057-b3fe995d6b53@arm.com>
+Content-Transfer-Encoding: 8bit
 
-> I have spent time reviewing these changes in feec() and I found existing
-> issue with the EM runtime modification and inconsistent data.
-> There is a function em_perf_state_from_pd_all() which would allow
-> you to take the EM ps table once and use it many times for your
-> find_pd_cost() for the same PD. You will get the consistent EM data
+A tool-assisted review found that VLAN, macvlan and ipvlan pass an
+skb to an upper device in another network namespace without scrubbing
+it; in UML, an nftables rule in the receiving namespace matched a
+mark set by tc on the lower device.
 
-The direction looks right, but your [PATCH 1/2] diff does not match v4
-patch18/19: it modifies em_cpu_energy()/compute_energy(), while v4
-patch19 removed em_cpu_energy() and patch18 moved the estimate into
-find_pd_cost(). In the v4 tree, find_pd_cost() still does an
-independent rcu_dereference_all(pd->em_table) per call, and
-find_energy_efficient_cpu() calls it for the base energy and again for
-each candidate, so the inconsistent-data window is still there.
+Add dev_scrub_upper_xnet() to scrub the skb before skb->dev changes
+to the upper device. When the namespaces differ, it calls
+skb_scrub_packet(skb, true) and clears skb->priority, matching
+____dev_forward_skb().
 
-If your patchset is meant as the foundation for v5, could you rebase it
-to pass one table snapshot into find_pd_cost() (e.g. call
-em_perf_state_from_pd_all() once per PD and pass it through), or point
-out where v4 should take the same snapshot? Patch19's removal of
-em_cpu_energy() will otherwise conflict with your patch1 unless v5
-carries the rebased version. I might be missing a base assumption
-here, though.
+The receive path can resume at another_round in
+__netif_receive_skb_core() after the software timestamp check, so
+the helper keeps skb->tstamp. It also keeps skb->pkt_type for the
+VLAN PACKET_OTHERHOST check.
+
+Signed-off-by: Zhenchen Wang <zhenchenwang@foxmail.com>
+
+---
+ include/linux/netdevice.h | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index d2d1371abe31..40b4b0427bd5 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -4545,6 +4545,32 @@ static __always_inline int ____dev_forward_skb(struct net_device *dev,
+ 	return 0;
+ }
+ 
++/**
++ * dev_scrub_upper_xnet - scrub an skb before delivery to an upper device
++ * @upper: destination device
++ * @skb: packet received on the lower device
++ *
++ * Call before changing skb->dev to @upper. If the devices are in
++ * different network namespaces, scrub the skb and clear its priority.
++ * Preserve the packet type and software receive timestamp.
++ */
++static inline void dev_scrub_upper_xnet(const struct net_device *upper,
++					struct sk_buff *skb)
++{
++	ktime_t tstamp;
++	u8 pkt_type;
++
++	if (net_eq(dev_net(upper), dev_net(skb->dev)))
++		return;
++
++	pkt_type = skb->pkt_type;
++	tstamp = skb->tstamp;
++	skb_scrub_packet(skb, true);
++	skb->pkt_type = pkt_type;
++	skb->tstamp = tstamp;
++	skb->priority = 0;
++}
++
+ bool dev_nit_active_rcu(const struct net_device *dev);
+ static inline bool dev_nit_active(const struct net_device *dev)
+ {
+-- 
+2.56.0
+
