@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.128.243.59
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448602;
-	b=fnbrsi2qVZJv4dJ9FP1OUj5VOeGABfQp26N9MsYiy4E4e6EeFQT0mgE4HNZVEKU8bLLA
-	 FBgUMx+C/W9ROBRHwZXiWGYYFw9ZsI07IWE/dcIaO++OBS3YYC+3xDdtEAxng2QZhXqey
-	 lYpILwfI5nhBXDIidbqy91ees2QauLhs6c/oOZI9Mx/IgocroxlPu5FyML5WmvJZ+6h5S
-	 +LW60pCjoWwFFiIgpyS2mHVb31QLlNSAtsGnlDvKyksxGFMBHALb6WfVjYdxyKpEvzpVf
-	 E6A3tgszFu6taxj6gV6haZddht3+VT5Yu9pIf8hfYU0wjHt/qOmU8GFwa8cgFZY8hsg==
+	t=1797448819;
+	b=gJI73sYyyR+L3oe+rNc+gwhpS79o1NCXgSH4pcG9+S8QGdWK/sDR9r599VPt1qSwYb2o
+	 6VT1cxMK2FER1u2Dw1W1jQYMazqiK0MwA5ZSOdXR40b/yT5cWpqbYjmZWNfMfEUpOwl33
+	 OT8SyU+xgbHxnlIdE8k2n8//mNKFDX4VOpB57b/lnFmvhIjPAuyXDQRHlReM/GyRZLf+u
+	 8rQbruJaZVZSc9bJOjJXpca3Tjr32it2QmXKkIJwG3d1ePocgKnN1uIokeAqxmfLTBtZq
+	 RpmzXBzLt0M1KlueI/Obpy6BNlrrYi/4fkpU39g7WIAGoOLPqw+Clu09hX4Js/AtmZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448602;
-	h=DMARC-Filter:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448819;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=p3OQkv0gM1qRg5ZeIsq0PtHm0noMFwiAG1sMqES7waM=;
-	b=gHfasiVY/dnHgU12oKMScstx7gf8RGQtk48ODDkEGit2AZsHFNG+BNY/D3X5XD3iBcX3
-	 QKz/hB1eR/huyYzd9LnWMj1KZj3W015b8p4AwnNAzAD7i5zIuJ7sHxTq0Urjlki19sT8Q
-	 n4AKb3YYfOSyox/cOTCSC7q9zxvPvOZk8+bTMoMGZ6XMMLWmTYWhJOKB+GLpAw/fm0PtR
-	 aBXxMHrvj4OLGVh/WCWY1QrdR9gu+/3z+R5CSzT4h94Hy2UG2F+Cu3h42zJdBLXN6kuoV
-	 DeEPrGdVDi6O9ZQlGs7s045Gze2U4BL1K3hyBObGF+NZM1Zh5AG61JHk1FsqFVZKcTQ==
+	bh=5nwFnqvbzlzuT3oCgjovj41sZwSK5r9ESbxLq88RYJE=;
+	b=F/iNFQbY/9chDCF89CZTQgNEq61dth1zBr+oRGXSNQ66Oeozg3T03SvWgokeAyJoht0G
+	 cRsPIlbpvXHkYnC3s7Xli7c4/KZ3YYbSXgMaBzVGUPjOLr3Ah5nC1+aBuqwuJSNjOa57p
+	 hi20X8WRzJoWeFyRjuTYSZCY8/dHRC65kbqxU/1zwm6Bgmx63PZ/wzZ1wOV7uywF6/epd
+	 tdsy/U7xOYcKzNpXF5gV3giHyJztAUoodeXz1OUXcXOe6Lx69KJbct2DYdBJG1M56TCk3
+	 hAOSp5m21Nm4MuX1cppPSt55yzsianJFQUgRzzfrYO4Ilmf+tUJ5vxhgB9f4g3oN8sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asmblr.net;
-	spf=pass smtp.mailfrom=asmblr.net;
-	dkim=pass header.d=asmblr.net header.i=@asmblr.net header.a=rsa-sha256 header.s=1706450368.internal header.b=vVd3AJ49;
-	arc=none smtp.remote-ip=85.128.243.59
-Received: from shared-aoh59.rev.nazwa.pl (shared-aoh59.rev.nazwa.pl [85.128.243.59])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGMaA8xh;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1995606A31D;
-	Wed, 16 Dec 2026 19:16:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1995606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=asmblr.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asmblr.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3769E606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:20:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3769E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=asmblr.net header.i=@asmblr.net header.a=rsa-sha256 header.s=1706450368.internal header.b=vVd3AJ49
-X-Virus-Scanned: by amavisd-new using ClamAV (5)
-X-Spam-Flag: NO
-X-Spam-Score: 2.975
-X-Spam-Level: **
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=asmblr.net;
-	s=1706450368.internal; t=1797448592;
-	bh=p3OQkv0gM1qRg5ZeIsq0PtHm0noMFwiAG1sMqES7waM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=vVd3AJ497KfW9mkWGBWWtEryb+HRSo7eITprcaOvOhy6xaR14MkbveIZzRwU4lxv+
-	 aAwDzpdxY5ZvHkk9gptbW2zjAKNg5zsddn0TcbYezDeWynNOHWvv9E086hxWYPH4f9
-	 S8nyFD/SXK5my2OFiXRjhiKMCehenbnrqjhSZat+qIro4p/h2JEy2MIz89vR8lxSTS
-	 uGhPWC40aq011++DL1lDEKr99BwxXGllzASJGtLS0yIEKOf5kZKt/J7YHmE6+P81P7
-	 0H94UA86E1gFqDUaKUsy3OTSf+Y1RUqnQWQyNcy1hK1pqr/ZUszENlIa+r5KWjhRNE
-	 A6Etzh84224kQ==
-Received: from milkyway (91-150-221-120.dynamic.play.pl [91.150.221.120])
-	by server753313.nazwa.pl (Postfix) with ESMTP id E17B51BE845;
-	Wed, 16 Dec 2026 20:16:31 +0100 (CET)
-Date: Wed, 16 Dec 2026 20:16:31 +0100
-From: Amadeusz =?UTF-8?B?U8WCYXdpxYRza2k=?= <amade@asmblr.net>
-To: Tim Helgeson <timrs2998@gmail.com>
-Cc: Cezary Rojewski <cezary.rojewski@intel.com>, Liam Girdwood
- <liam.r.girdwood@linux.intel.com>, Peter Ujfalusi
- <peter.ujfalusi@linux.intel.com>, Bard Liao
- <yung-chuan.liao@linux.intel.com>, Kai Vehmanen
- <kai.vehmanen@linux.intel.com>, Mark Brown <broonie@kernel.org>, Jaroslav
- Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Pierre-Louis
- Bossart <pierre-louis.bossart@linux.dev>, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: Intel: avs: Limit volume module lookup to the
- control's widget
-Message-ID: <20261216201631.6a65332b@milkyway>
-In-Reply-To: <94f943a5-3432-464d-8b22-d155a3998157@gmail.com>
-References: <94f943a5-3432-464d-8b22-d155a3998157@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGMaA8xh
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a358881793so1466233f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:20:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797448817; x=1798053617; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5nwFnqvbzlzuT3oCgjovj41sZwSK5r9ESbxLq88RYJE=;
+        b=JGMaA8xh84GftluSe8vI0W6GwLp7AOiUbmTJtSrwCAnTi/0JOIGiYrGOSaAqHUrxPG
+         y41vhyx1WEbOEV9i3s3W5HuX/SO1okABerbXfPYXsYpuAqgVnqrTE4EuMKlkOXcXgNe3
+         1YPaVkXmff98UbY+59VrS/zl+QHBDKuXI5ssTZ9cwKKbYEED5IXNMoo/E3sI3C3XKP/f
+         D1Rs7jFMK+5sG1zagpfIJMaaIpnlkwu8MGTiexJf9mkcPMo6RToDraCUC4MhdA1GcDNv
+         7eVDDkQUq37phYUsqPIJCmbucwTVyuWQ5hv2sFi2L70t9ppisJb2FEWrUNXYhqpf15im
+         Gzww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797448817; x=1798053617;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5nwFnqvbzlzuT3oCgjovj41sZwSK5r9ESbxLq88RYJE=;
+        b=TrrL9aisJTSsRbIihz0j+NVP4qC4Fehm2s6hekQWHNqxXcnwDiQYzrO4R3mux+8z4S
+         lC9l5dD7Vwnz4pKlZaLfrynBE++s/oaN0869+AXGFRdB+f6RFusu/ssY0X6Bw7zwvaZP
+         Ru/ckBFfLtoYtxss/BA/gEyWJ1D0vyBKbJy3v08RFQCC68Sk5IN6eUYxcil2w91B5+4n
+         YFMB83K4O0MizbdDu2yQgBRYe8zKZ/tsyvMORuIm8YR14+ZyqPNzGyWPtkPOle5IxcTO
+         aYHU4N5VZTvdw6S6DqhrOoocd3fpsjq80JrRG+kTkAka6xO3WtZ41GV95v2y4A5Sqsme
+         3cMg==
+X-Forwarded-Encrypted: i=1; AL+hErGhGfVQ7UslPqczcjNUXVzY76w0idvZKVQ6DPGXJfQp30R6dpH4KqKeRVRgzqkZ0o+mx6TQ1ehvIgepFPE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTtbFtkFVMgFV5/t+QFyl+KTMKGcQ4GW/Tj8Y2NVatxHTdKwWZ
+	nzxKf4K8cGrX+/v84TqoAO8pZ6YTwITb/iulltJSyvs2hGt5KCZxWFdp
+X-Gm-Gg: AZFdTZdGgpaWcKdNZSHrYeqdAknTal/EHXcD9BnVTptqfZsj06WMXNXG32V20FuCJGE
+	nBgg5GUbPzXHB4R1gGkFY2xEPKCVJbZCCQ1hbGlTgC3EMJ75EPJBlafTBwyHNEf12hCxeI5V7aJ
+	lF7CxPVoMvajAd9sUXt6HlLF1Yninl+HlFhSY4MTPZXCWJGCs0mPyEjK1P9NySSSD2aPJv576UD
+	hZb+xmrszmp85kMjZy5CMAzx/Y/KL0wuCVknL6DdF0uyY3PO4/CYOGisHoZbkKwgFuN2Q6gzZEe
+	tzk/Wr7d2BENFiubOGBcJT/AYyRc2/JDm/SQxJjCNiAIocuCwPchG43aGXYuXb1qi0+l/hIZZ3D
+	GfVRR2do9kK6rnPB/lDNHy+/mB7l1BsVbMu+0YDiYpjKZPvVWwCK3ykfRPGuCQfodN7M9t5obzN
+	WaHFKO+t6RY8BX0eC50wl15NGTuDiS4W7kP0acbyWcJYFuOd6vC2LKT5/faRnQOkWDE6rzZsm6i
+	U4yrkjc/zHlZafoldf2KzvHlq+6fptn5yKy9jVZj+rlUQgE5T8j1RAPQ8WqCsZTGc8Mz0ucEytE
+	NaccOfREmj33zONqVcTiRTKHXuSUJ97xu71CfWZ5FNxrsQ==
+X-Received: by 2002:a05:600c:4f48:b0:4bd:92b9:7743 with SMTP id 5b1f17b1804b1-4bd92d2a937mr73574795e9.5.1797448817446;
+        Wed, 16 Dec 2026 11:20:17 -0800 (PST)
+Received: from xes-pc ([94.31.78.122])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm181582895e9.8.2026.12.16.11.20.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 11:20:17 -0800 (PST)
+From: =?UTF-8?q?Andr=C3=A9=20Wild?= <wild.andre.ae@gmail.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Andr=C3=A9=20Wild?= <wild.andre.ae@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/nouveau: zero new dumb buffers
+Date: Wed, 16 Dec 2026 20:18:51 +0100
+Message-ID: <20261216191851.22355-1-wild.andre.ae@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,46 +107,95 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 10:33:06 -0600
-Tim Helgeson <timrs2998@gmail.com> wrote:
+nouveau does not clear the memory behind a new buffer object, so a dumb
+buffer in VRAM starts out with whatever was stored there before.
 
-> From: Tim Helgeson <timrs2998@gmail.com>
-> 
-> avs_get_volume_module() walks every active path of the device and
-> returns the first peakvol or gain module whose ctl_id equals the id
-> of the control. The ids come from the topology, default to 0 and are
-> meaningful only within one path template, see
-> avs_get_module_control(). The paths of all cards are on
-> adev->path_list, so a volume or mute control of one card reads and
-> writes a module of another card.
-> 
-> On a Google Pixelbook Go (max98373 speakers, DMIC) each topology has
-> one volume control and neither sets an id [1][2], so both are 0. With
-> only capture running:
-> 
->   amixer -c DMIC cset name='DMIC Volume' 100%
->   arecord -D hw:DMIC,0 -f S16_LE -c 2 -r 48000 rec.wav &
->   amixer -c MAX98373 cget name='DSP Volume'   # 2147483647, max 1073741823
->   amixer -c MAX98373 cset name='DSP Volume' 0 # recording goes silent
->   amixer -c DMIC cget name='DMIC Volume'      # 0
-> 
-> With both streams running, both controls act on the module of the
-> stream that was started first: 'DSP Volume' changes the microphone
-> gain, or 'DMIC Volume' changes the speaker gain and can set it to
-> twice its maximum.
-> 
-> Search only the path created from the template of the widget the
-> control belongs to.
-> 
-> Found, fixed and described with the help of an AI coding assistant
-> (Claude Code).
-> 
-> Fixes: ff04437f6dcd ("ASoC: Intel: avs: Fix module lookup")
-> Link: https://github.com/thesofproject/avs-topology-xml/blob/221e4a6e652e15c54b21ae018c32ae0ab3e4eab1/i2s/max98373-tplg.xml#L120 [1]
-> Link: https://github.com/thesofproject/avs-topology-xml/blob/221e4a6e652e15c54b21ae018c32ae0ab3e4eab1/dmic/dmic-tplg.xml#L571 [2]
-> Signed-off-by: Tim Helgeson <timrs2998@gmail.com>
-> ---
+The fbdev emulation's buffer is such a dumb buffer. Since the switch to
+the generic fbdev helpers nothing clears it when it is created, and it
+is only written when fbcon or an fbdev user draws. With
+CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER and a quiet boot that never
+happens. Whenever the kernel restores the fbdev mode, for example
+between a compositor exiting at logout and the display manager's greeter
+starting, all outputs show stale VRAM contents, usually fragments of
+earlier frames, until the next client sets a mode.
 
-Makes sense to me, good catch!
+Dumb buffers created by userspace come from the same function and get
+the same uninitialized memory.
 
-Reviewed-by: Amadeusz Sławiński <amade@asmblr.net>
+Clear dumb buffers when they are created. Before the switch,
+nouveau_fbcon_zfill() did this for the fbdev buffer.
+
+Seen on a GP104 (GeForce GTX 1070) with three displays, GNOME on
+Wayland, v7.3.9. With this change on v7.3.9 the screens stay black at
+logout. On drm-misc-next it is compile-tested only.
+
+The problem was analysed and the change written with an AI coding
+assistant (Claude). The submitter reviewed it and tested it on the
+hardware above.
+
+Fixes: 4a16dd9d18a0 ("drm/nouveau/kms: switch to drm fbdev helpers")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude <noreply@anthropic.com>
+Signed-off-by: André Wild <wild.andre.ae@gmail.com>
+---
+ drivers/gpu/drm/nouveau/nouveau_display.c | 35 +++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+index da07acea6..137aaa706 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -801,6 +801,35 @@ nouveau_display_resume(struct drm_device *dev, bool runtime)
+ 	drm_client_dev_resume(dev);
+ }
+ 
++/*
++ * Memory behind a new buffer object is not cleared, in VRAM it holds whatever
++ * was there before. A dumb buffer may be scanned out before anything is drawn
++ * into it, as with the fbdev emulation's buffer while fbcon defers its
++ * takeover, and it must not hand another client's old contents to userspace.
++ */
++static int
++nouveau_display_dumb_clear(struct nouveau_bo *nvbo)
++{
++	struct ttm_buffer_object *bo = &nvbo->bo;
++	struct iosys_map map;
++	int ret;
++
++	/* The buffer is not pinned: keep it reserved so that it cannot move. */
++	ret = ttm_bo_reserve(bo, false, false, NULL);
++	if (ret)
++		return ret;
++
++	ret = ttm_bo_vmap(bo, &map);
++	if (!ret) {
++		iosys_map_memset(&map, 0, 0, bo->base.size);
++		ttm_bo_vunmap(bo, &map);
++	}
++
++	ttm_bo_unreserve(bo);
++
++	return ret;
++}
++
+ int
+ nouveau_display_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
+ 			    struct drm_mode_create_dumb *args)
+@@ -824,6 +853,12 @@ nouveau_display_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
+ 	if (ret)
+ 		return ret;
+ 
++	ret = nouveau_display_dumb_clear(bo);
++	if (ret) {
++		drm_gem_object_put(&bo->bo.base);
++		return ret;
++	}
++
+ 	ret = drm_gem_handle_create(file_priv, &bo->bo.base, &args->handle);
+ 	drm_gem_object_put(&bo->bo.base);
+ 	return ret;
+
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+-- 
+2.56.1
+
