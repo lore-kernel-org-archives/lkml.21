@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396398;
-	b=vpYs0AUzNZJRPiEzbigXxAfqkfjd7hrjKr++o3cRAPmxLigQGACcjQp7ec6jtpxoMrPP
-	 2flnG8Mkq2rfbc+pUOEcK4h2bPH867L5F8bcBUqVFifFKC9belWHBYLOk4AyUb6QmCRUl
-	 J2KP74ve48nyjwOc8MSauMHb/KQsOek+6QXbAiISA5Nf2pTACVyF6cPu0Q8HWnqrGQoaK
-	 u5jKuga/BZzYIrRNGQ/9erz+nuoQ6He0ke7lnn/nhRKl0Hl/mvADQiLf9Mjxi4/o3ESRN
-	 VzYpAC7gYiz27MaNQaJhcBJVy1qyW0te4OkMZVGCYzqzn8N8sR73oRa8KpT+hFEhRbw==
+	t=1797396399;
+	b=DHlNw2QJfJPZvffPQ8UxDEr1N4rzvVTEORNhv6bwOHsrWrFvxGIqDnXZ9qd8CopmPgfu
+	 RIbMLjF4vn4FZJf73QFrTWScjjEhnAmPV2Yj/sDM4o+ujIELNtBT12W+VS+Wuzlnqpqn+
+	 e++xvTbJmc5df6dGmwrbMhBlBtrBTkEIBX4Lte2fbzIvTMaA7SyUo7or1bN0JY1Tx/Rc0
+	 1wr6yH7/chmzshkumSU2OZwrNjT+5L5gM5TYyPNCdyYyse5CT3CW00D3WnwEfVj7OFbXb
+	 nKL2YUlM24q4W9FToCDxJNycf23h9uEex6DYLzYRmyvMnTx8smiekf8fDeTf01DaZdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
-	b=Fe+7XMYZCcdfY9gqJxOhjgLx5ijEzPv6fDPkJI5ZHFdbhMKTIYmSG+n7RVOU/rhLIDMC
-	 MJu8jgIhGFIS7DCJX6GoYYTlA5c3PscVL9ik5EsSlnJT1G5dhT+jLj20H9UE7KmWOAYfF
-	 txLUXP2oLWkGTv8iqjfcabwrMndIKnavXBpdCdU5VEjsxLGUO2a0CYUUgWT5CCJZ1wINj
-	 ni6V3Erg/pdhBuhf+FTTVUuDibnZBGLk4kRinuPXNpML396uSY4LnWtUUHZ3MtqKGnp8I
-	 xSOSkvsTpKS9HlsaUYKZs++2v2hnhweUoVGqXQUuOF1G32yC8wp2eIW6QwObBGSE1KQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bqG1jdX8dZvX90arnvi1gMydk5mN2gfjhrfPJzq8Mw4=;
+	b=B+VfkKip1hUBTeFhWBA83vKh/QfIAEyPLgumV8bAjI9+KZrxOCZf6nB1idRaBs34aNsH
+	 zFvIMJNLuwfzCeryoAHjqCKSkO9cEArbm5ROts8Rk1ZIZOkXrtA+i/H8JvXZz2SlaahM0
+	 tDvBU7Vd1l2EcOc7HFxDfsnV4tiCDXbxOuX3mEiuR49pY6+ze3yUbt3XjqxW0dwbOxeZt
+	 TRauwavLuT5c1iGayG6c9WrkXeK3PZ01dmWKsg56LKdJRYHcFXh8LRu9AV29feAR9CzLF
+	 OXU7mOrSzn9uR0VHN85QdYYZRY6nP7+20kK/bVCLmppXDBOJFMXnOOgIu10sk6mHDNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uwem9gzM;
-	arc=none smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmwtepYo;
+	arc=none smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B683F606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B683F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABEC606A332
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:46:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ABEC606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uwem9gzM
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-679a2b5fe87so1710409d50.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:46:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmwtepYo
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-680abc553baso36837d50.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:46:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797396397; x=1798001197; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
-        b=Uwem9gzM4g2o74MXsE6/bdfdB2ZErleBJoD+O43OagDoa+Sc7maADCDocoADOWrBXc
-         p0D1Sxro2v1UTmyAJs20mcJU3CL4S0UcyDrFOHUXLMhPcJL8m2cgstQfO3zQfn1fq8mv
-         d+M22ohvsuyERfQL++LAEBPGaHVf91lVjo13AYCcizE+VALrGu1Ztg8BwIJegHYqpdIY
-         HaBH/tGCB+5G11FeUyy/zXrT6FmH+FDS+jwAeG9BdT15hHRUK5AfLMov9um6Je1/mwHb
-         gni5BvD5y+QOPw9EpcnjszgMv0mGfXm/m30ynpoG9349mT2wIpZAnmGBDLJEj0ubfYD9
-         nD2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797396397; x=1798001197;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797396399; x=1798001199; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
-        b=tWBm5d5+4bVlE6LrDJEQ29BwZz9VPD7XyPR/Z8NPLIxTp15FNNLPi2sd4kBSqvbQz8
-         j4QjEWJJyRjDQqt+N6g2/PYfvtU6hZx95SB0v8s4BVK/h8+kkCbgHzcY5qs2KaS27MV9
-         6VBzFxgVJiVKLtmrkX9fxnKVhOIBFsTyFay0U6CB9dIxzv9RppVBg0ytHvlcBghqVmWa
-         Z7x6FOaZP8QnauRhYUstqjspAFN389QjFEyR9Xtzgd0C/tb3RCZDvGj+/L+W8fMDwfCh
-         PbdYJY9+ZV9z2R9oXoRCx0lUjmdXMCqh/L3GoNjVcOuXbpjvHOlH1ondv3+xd4tfa7r5
-         92/A==
-X-Forwarded-Encrypted: i=1; AL+hErErPL/nCRpSzpgcH0FsAYxgE0RAj7zKihaM2xtnrurEvIle1Uwl9/Ogu/IJWzSiZ+UTY6ONSUEgzSShjPw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEVINm6Ldu3TRbGKEVeTsu8UD5EBKBPZrUoErg39OLLE83Unzl
-	PGyDI2U90i8jY2Yf7XHGbIoQXn4LgVS/QLxmuU/CLlLDX6kj5fbF//ut
-X-Gm-Gg: AZFdTZcKPpZZ4l+SwhUkfYl0vptFu6FG5JQGD85YjeLEinju3Ihu8DTY3rZ6buqY0uI
-	rQvp6LGKly5imp3tM4xw3RcoLQ6L0MvAsrwLECMbdj1TWlGOAVS08vkLkqkqvsgEMd5SwvHF4YN
-	2+qWqUH6pfejNKWvdNFuR2ovWNTaeO+AV96TNKuAn7T3WS6eHzDdZ4z2zt20vyteYEDL59xtVuB
-	IUHbYZ0CbMp3yVl39fLoL6fJA3MSZJkTJA1rR7O4DTYZcYfvH6d0fj4sGUX6QDCtxK5JafzC63O
-	HquwpMnBdDG0TA6085bcHtHGXju/b2nnEcykinm072YjGoeAD2kLf0SEp3Vo+B17rv4gsaWHATt
-	yc64TTn7B1vi6GfFOItu0I2oWQTh9MZqIk5FHdqTNNsnr7aBbiMT98FqpVeRfIDfC3ZQy2EpyLi
-	MZHArmczqrCnmc//nWTHzTREtYXGZiqMb7OSULxOtHiooxqV+XV4HyLaWNHFFEVbyvDpuRgGvos
-	dX80O13mNxw4PL3MichxlKcJG1dWnodvv/rj4AIZP6Va7fC99YRXy9AeMymig/qG6YNNloJjFSe
-	gfcQisdKPeK6GqivEPmODVrNYe73ps/ysL11HpTjcq7z182EgP4ByVKXbCV8+3P+I2WMR9eAe9g
-	9FGPA80JRax+fOcvy8w6REyeDvK45SiwZeDL9NFF2DkzOKC4nYuF2Hi8/oOnJmSQ0
-X-Received: by 2002:a05:690e:43d7:b0:67c:54a6:90cb with SMTP id 956f58d0204a3-680a44562dbmr308661d50.73.1797396396690;
-        Tue, 15 Dec 2026 20:46:36 -0800 (PST)
+        bh=bqG1jdX8dZvX90arnvi1gMydk5mN2gfjhrfPJzq8Mw4=;
+        b=PmwtepYoFmYsZ4BFwgswKqjhIG5xeJVUTkMXOeqsNfKr788mgjEk5Y6kBzyz7NLqC+
+         bxXLM29ZG37qUqC9K1fMRa7cT5nWeV5dC5t1gVs/tjp5e7sByOg0mZoN8XjMO3fSUMSV
+         HkD05le2fnOKKrx83vsOgx+aS+46Ye3K8Fe1ss6WHbL0jfZGAYz43S4NP6Wo/dr3pf3l
+         e9A9eq5momKDF5P9IBT8tUvDhOkP1zcu98j0u0GFYbCGaKneDyitoo5nPn+pK4MNKM53
+         JjrTOxfc3GispToIiwczed4yCNs6S0dwRW5Uw4eWvrUNxMZoU/HRsX4HOfbERFMNaNw7
+         xMHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797396399; x=1798001199;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bqG1jdX8dZvX90arnvi1gMydk5mN2gfjhrfPJzq8Mw4=;
+        b=JnI6Z1+H5p6zz0X2QCxaaqtd24ds+cVwOEqm+vJA1RnzWNEv2rvOhQ7FcMnIpdJfV5
+         QFI7SvvH+HVWJKtg02+fwwNvJ5agOktywaXGBA12oSoILIfWmwGpNK+Car6zMf9stMW8
+         8q3TAuidCaSg4KdWoDZuDUiYOR7TzyeTxdBsjNkmtapqXRknv9GRFPZ0ztyXm+IG42+l
+         gE2KFe4MCq84ieMpZ+aCpXnPwJ9LIb9/CunOiHfMJUQiD70nfB2d+SwKjvWxIDhZOEW/
+         JJFM15sbiqVhRl8PNM16LicyvT3X952V4PzaEqaPjL3Nlj3mS29DUG/05PUzvMjffasJ
+         e03w==
+X-Forwarded-Encrypted: i=1; AL+hErH3xTx1dK/5rvMlypZP7npnZFAnNqVQl2nRoooYgqG64e0cmOPqSlzphoICe2gzoYjxnlVmGjvH0WUTDOM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQkT273Q6Dnm87OZYNe3zALqUeDR48dPgLfqvLN/ax11xHhqSn
+	ye90EE3hurLh58muLks31TCQ56Xsrz//dfFBc/O69TdICYh4RWtUD+cy
+X-Gm-Gg: AZFdTZfeEhwSqPS9FXWHLlz/Fr4DtpgvwL5QXlzo0ax137tiFUPAtATLu6VQjnIxBcQ
+	qJQYgHGGK8dtHGM0113fDn67zifANlbusbq3SPGFFuAH0aoWqvHTnoS0Tvq031j92tiXBtwhIMY
+	W36w5wa6J3hqmbJeHHnUrAWRGpVTI5z+uaZqSvocApbRvMCmpGfLTGiLztgIXMBW6knJNVCyPkN
+	j3uisyxf1iuPs71do7oaxuDKthhi/h/UtJamBFjWf5j2QUtVD5TSuVoevUJsf6qyNboiCsI6Pcv
+	uttwKIqREbjvZsT84larsHL3aF2HHU0NiViLPeCyXkgy5VeiKfHuXZta8ee+BAqoGjNJZbYSYga
+	OITSuf3IxRvW6BtFEI7rn3XReSfGWKxV8DjxxWwrVUp0NkjJtvaaZBy6l83xKemwL4fpSuSdiRK
+	qUzvS7iD9AJIZ8fFghmwEdMhl0zoua+v93RTMxHLckPav5yPxH9+lQfCQbMyeR9+/9omqO8Tszl
+	ZetBC0DmCFRG0lW0dg+0Zn6wFbMYNltA5Kr9egKJDaim+Zv91QjKwE33yHdqoCyz1PapjlAQxuE
+	2Q1jTNaqdluwpgpM/BEbEcPZEIDGramNU2Ig6qIufUM5lVTMbmMpTI1NfPqY8g2hVe5ykUU7YZo
+	Pyq2MvNNjcUgiIs710+EJWuBlIYjAlieolDMwK4N+tS0ev/n/t+gVdN5T75vLPlGu5Gh09WObCq
+	mCnrNE71zXWw==
+X-Received: by 2002:a05:690e:4814:b0:67c:6bcd:b914 with SMTP id 956f58d0204a3-680a5d593a2mr268908d50.7.1797396398610;
+        Tue, 15 Dec 2026 20:46:38 -0800 (PST)
 Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680aa6071e2sm157184d50.14.2026.12.15.20.46.34
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680aa6071e2sm157184d50.14.2026.12.15.20.46.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:46:36 -0800 (PST)
+        Tue, 15 Dec 2026 20:46:37 -0800 (PST)
 From: Lalit Maganti <lalitmaganti@gmail.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Namhyung Kim <namhyung@kernel.org>
@@ -93,10 +95,12 @@ Cc: Ian Rogers <irogers@google.com>,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Lalit Maganti <lalitmaganti@gmail.com>
-Subject: [PATCH v3 0/4] perf python: Add a script to open profiles in the Perfetto UI
-Date: Wed, 16 Dec 2026 04:46:28 +0000
-Message-ID: <20261216044632.519985-1-lalitmaganti@gmail.com>
+Subject: [PATCH v3 1/4] perf python: Add is_kernel attribute to callchain_node
+Date: Wed, 16 Dec 2026 04:46:29 +0000
+Message-ID: <20261216044632.519985-2-lalitmaganti@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216044632.519985-1-lalitmaganti@gmail.com>
+References: <20261216044632.519985-1-lalitmaganti@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,84 +112,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds a perf script that converts the samples in a perf.data
-file to a Perfetto trace and opens it in the Perfetto UI
-(https://ui.perfetto.dev):
+Scripts that convert callchains to other formats often need to know
+whether a frame is in the kernel. A callchain_node only has the DSO
+name, so gecko.py guesses from names like "kallsyms", "/vmlinux" and
+".ko", which misses kernel DSOs named anything else.
 
-  $ perf record -g -- ./workload
-  $ perf script perfetto
+Add an "is_kernel" attribute that is true when the frame's DSO is a
+host or guest kernel DSO.
 
-Unlike a flame graph, the trace keeps the time of every sample, so you
-can see what each thread was running over time, get a flame graph for
-any time range, thread or process, and query the samples with SQL.
+Signed-off-by: Lalit Maganti <lalitmaganti@gmail.com>
+---
+ tools/perf/python/perf.pyi | 1 +
+ tools/perf/util/python.c   | 9 +++++++++
+ 2 files changed, 10 insertions(+)
 
-The samples are written as Perfetto StackSample packets [1]. The few
-protobuf messages needed are encoded by hand, so the script only needs
-the Python standard library.
-
- - Patches 1 and 2 add what the script needs from the perf module:
-   whether a frame is in the kernel, and the clock from perf record -k.
- - Patch 3 adds the script and a shell test.
- - Patch 4 compresses the trace (zstd, or gzip on Python < 3.14), which
-   makes it 3-4x smaller.
-
-I compared the output with perf report and perf script --no-inline
-(the perf module doesn't expand inlined frames). The samples, their
-periods and their callchains match for:
- - cpu-clock, cycles and {cycles,instructions} groups
- - recordings with and without callchains
- - perf record -k CLOCK_MONOTONIC and CLOCK_BOOTTIME
- - pipe mode (perf record -o - | perf script perfetto -i -)
- - system-wide recordings
- - --call-graph dwarf recordings, with and without pipe mode
-v1 was tested on x86 and arm64, v2 and v3 again on x86.
-
-Changes in v3, all from sashiko's review of v2:
- - Convert to a temporary file and only write the output once that has
-   succeeded. A failed conversion no longer deletes an existing file, and
-   a recording without samples leaves no empty file behind.
- - Serve the trace at a random path, as gecko.py does, and stream it
-   instead of reading it into memory
- - Update the process and thread names on every sample, so a process
-   that renames itself or a reused pid gets the latest name
- - Print an error instead of a traceback when port 9001 is in use or on
-   Ctrl-C
- - Build the process tree in a bytearray
- - Test: check that the trace has the compression asked for, and
-   decompress it to a file instead of piping it into grep -q, which can
-   make Python fail with BrokenPipeError
- - Rebase on perf-tools-next, which now has the DWARF fix
-
-Ian: I kept encoding the protobuf messages by hand so that the script,
-like the other scripts in tools/perf/python, only needs the Python
-standard library. It only writes a handful of message types.
-
-Changes in v2:
- - Rename the new callchain_node attribute to is_kernel (Namhyung)
- - Treat a pid or tid of -1 as missing: the perf module reports them as
-   signed, so the 0xffffffff check never matched (sashiko)
- - Drop the Assisted-by tags (Namhyung)
- - Rebase on perf-tools-next
-
-v2: https://lore.kernel.org/linux-perf-users/20261207161601.1483420-1-lalitmaganti@gmail.com/
-v1: https://lore.kernel.org/linux-perf-users/20261115003916.1873857-1-lalitmaganti@gmail.com/
-
-[1] https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profiling/stack_sample.proto
-
-Lalit Maganti (4):
-  perf python: Add is_kernel attribute to callchain_node
-  perf python: Add clockid attribute to session
-  perf python: Add perfetto script to open profiles in the Perfetto UI
-  perf python: Compress the traces of the perfetto script
-
- tools/perf/python/perf.pyi                |   2 +
- tools/perf/python/perfetto.py             | 699 ++++++++++++++++++++++
- tools/perf/tests/shell/script_perfetto.sh | 116 ++++
- tools/perf/util/python.c                  |  17 +
- 4 files changed, 834 insertions(+)
- create mode 100755 tools/perf/python/perfetto.py
- create mode 100755 tools/perf/tests/shell/script_perfetto.sh
-
+diff --git a/tools/perf/python/perf.pyi b/tools/perf/python/perf.pyi
+index 525d34ed08dc..a206501c85d2 100644
+--- a/tools/perf/python/perf.pyi
++++ b/tools/perf/python/perf.pyi
+@@ -354,6 +354,7 @@ class callchain_node:
+     symbol: str
+     dso: str
+     sym_offset: Optional[int]
++    is_kernel: bool
+ 
+ class callchain:
+     """Sequence of callchain frames."""
+diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+index 7adf914da646..b37f10a6d894 100644
+--- a/tools/perf/util/python.c
++++ b/tools/perf/util/python.c
+@@ -988,11 +988,20 @@ static PyObject *pyrf_callchain_node__get_sym_offset(struct pyrf_callchain_node
+ 	return PyLong_FromUnsignedLongLong(addr - pnode->ds.sym->start);
+ }
+ 
++static PyObject *pyrf_callchain_node__get_is_kernel(struct pyrf_callchain_node *pnode,
++						    void *closure __maybe_unused)
++{
++	struct dso *dso = pnode->ds.dso ?: (pnode->map ? map__dso(pnode->map) : NULL);
++
++	return PyBool_FromLong(dso && dso__kernel(dso) != DSO_SPACE__USER);
++}
++
+ static PyGetSetDef pyrf_callchain_node__getset[] = {
+ 	{ .name = "ip",         .get = (getter)pyrf_callchain_node__get_ip, },
+ 	{ .name = "symbol",     .get = (getter)pyrf_callchain_node__get_symbol, },
+ 	{ .name = "dso",        .get = (getter)pyrf_callchain_node__get_dso, },
+ 	{ .name = "sym_offset", .get = (getter)pyrf_callchain_node__get_sym_offset, },
++	{ .name = "is_kernel",  .get = (getter)pyrf_callchain_node__get_is_kernel, },
+ 	{ .name = NULL, },
+ };
+ 
 
 base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
 -- 
