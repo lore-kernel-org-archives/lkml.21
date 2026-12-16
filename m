@@ -1,187 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=91.207.212.86
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435391;
-	b=AcuSUm9PDnJlwM4ShMTvwZPfVv22f8ebjqSClnPV/0b8XQ3PRyWnB4VKKufdvlBz2aLk
-	 bsuKM5R6+awrP+DvdjL47rt9z3eq7Zijrr9nEwC91q3ZpjOkqcswgwEnxegHhb4wgiSsl
-	 JbXstB3Fx+uw06Z0566dO/d59fS9Z7pusgygN/KFYp92c3vd8lVQnauA6Tm1xSu9xz2eI
-	 Ir5BHkrBwHJjGv+ZoXWzYDh/5SEUvIUV6LJF2DLh8B/DXaMRTS9Np09Tha4G6AY7fdM8A
-	 p9o7y7xcWFDmj1ZQnED7QDGi92+w9gJ1iUAG2mLXCAmgxEAc8Q9ZdFVFtvA2jjsBSUQ==
+	t=1797435419;
+	b=SNcoWLWClFKgknK1rKgjZqsWeaHm0qrGjOlEJWXCaaHPh4H2PRyQ4+PVIEFQb09NSTgW
+	 C8HTBytbNsRuEXdQPZoze1WExU32vBMsbNeMVswVuix9dMptdEEWrnuVKYGn4yTfVvXSg
+	 TQcLSM3R2U/EMDLf8Gtxd1jDjX+dmyvLFju8gkbF6LmyIi3DQyXjW0NCYe0WqT2tbFbSP
+	 7rmxnhXkak1Hu97rncTHiR5fJmpssT4WO6hs8vygoCU3PS1bRP03xIT7UOehN0z4SBLMB
+	 faT1K2fpYb8KbVnXXT2bp8CI80LXIXhid1vUepE3Ko6unpJRNHTaRMotmDwtx4XdApQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435391;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435419;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
-	bh=7owjRRvP7KGSnb02R6BKl0iWvTA04ktQV2GTpycrMkY=;
-	b=cJ/mHA6aHF1G/e5AuhF6a/HBHo69IOYRp6iI286uqoCqRnVG6ywi+abc049Fn5ZyhxOM
-	 ZdWgw4sm8Bfb4eVRnfSKGzuj13Q7cCiAk8CScYyOqhzXL684uOpvo+LxddbGQpiWRfoUL
-	 daH6Ci4dQSweVnFxTROQY0PZ2LcBw3ORZldTT29UWnFjrXcDicCNfwTTzRyQ+N5czeBba
-	 0ZCtBSxbtFLzePws/ZNEz32qiUDlst3It33Vo4ort3PGnEwILGU/ivrxwfmGN9bL7qId2
-	 gRKDn9EI3N65xSJpWxVp7D8pxA1ZJPXhAsrvhJbCPvh+l5GtFgtjnsAM8qA1OIUW72w==
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ccudUrwgso6RoqQZSPvUsdOeCb52691jq3MjMmcp9hg=;
+	b=YhCHxM1KntcNIS7THM1JR+WWgii2cpNiExFfTHIX8rEwK8N7G8+qohVfSK4wzZzPaZ2G
+	 KooxWIteQkud+DQYjVG1BqJ4p4oE7UBclK8987eMh/dMU3pHS0CSxdROXKFRpIHGgq1oh
+	 e9+pGXF9FKlnUbVKR7w4y7Zz/ZL/hucZk2ECsxSBcUOPjVRsv486cwyZgyfgL1p1OS3sJ
+	 Oy6TGDaaWUU8QELSo45MbrC44XjQq0gA4XPvAZCpla8HInVzWq9/aYZ1RSQRJXkI3fnfs
+	 s+XgZblSe/nobmFg+9uoIrc3QpWG9iC+LAAm8MtWyu6iybJ0qNJitH6qrK6EysFr2aw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b="CMy/sG5t";
-	dkim=pass header.d=IMGTecCRM.onmicrosoft.com header.i=@IMGTecCRM.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-IMGTecCRM-onmicrosoft-com header.b="j/ORsGdA";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=41XSomHA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.7
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012007.outbound.protection.outlook.com [52.101.43.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5708E606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:36:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5708E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8D2606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8D2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=CMy/sG5t;
-	dkim=pass (1024-bit key, unprotected) header.d=IMGTecCRM.onmicrosoft.com header.i=@IMGTecCRM.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-IMGTecCRM-onmicrosoft-com header.b=j/ORsGdA
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BGB0Yb13151339;
-	Wed, 16 Dec 2026 15:36:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-id:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	dk201812; bh=7owjRRvP7KGSnb02R6BKl0iWvTA04ktQV2GTpycrMkY=; b=CMy
-	/sG5twbCqpVderqKc/InC2mYz8XEsXpmthogGR9kXFKpCb2lEzAdyz5yj2T4STRN
-	HZ3VWXaVFlbJL/g8+ueb+WEkiWBppNTtMaLRvA/MgpkGeSQhB+8pzGjl3Eho1nXq
-	jluatvaHKY06NJfnIfYqvZm656svYympkc30WukQWQ2qf00lMetJS76QHDx0ONBm
-	H5s5M5jrjew3qO4G6hOI2qDyATo0/IYBB9v5WiuGJmXPdRDqUIiAxBkdj2F6C/nN
-	H+Z4KQY2tW6YXoqRgnn4z8fxwv9kFoPEjgmobP0E+1R7BNQ4ztRzpLUa7CDQ9J1j
-	fWSs69s2jDtbjUgBaVA==
-Received: from cwxp265cu009.outbound.protection.outlook.com (mail-ukwestazon11021101.outbound.protection.outlook.com [52.101.100.101])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwkdck-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT key_exchange=secp256r1);
-	Wed, 16 Dec 2026 15:36:05 +0000 (GMT)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=41XSomHA
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wQ75ctUgaEqfwzRwIGSSsGoGHIuRQnJVq2nDRsTXMLgZ/5OFfslH27FGTMjIpxog9Lj6idaqua9qOMs4pt9rEfeG4BwGeIRSsdZ1K5/VRJXPmXHN5de+MFYxU8ETrxEyVJ2zvWKaQHM7Jy6L5u15ja1EpROmpUwz62Vjx9+me4NKSNtm2ncknUWrA/pEx7/RjGKN91vQEPYuTXkEvPFV9vcINZrZpnbeWVVpKOooj428iV3c2/7v8COKO3AJ252SUazPknxkGv7oPeEzxOKL4S6AtRsHGiwMIC+YgUQaxDrOQxK+hwBaHqp5NfeRXJ0QWQMnbYyqVSobtg4O36rc6A==
+ b=T5825KYL78jRkRpCSQpR06WLA8zs5ScGIOXe0x1TWmmsUll0vUP8Ig7ytwMLJFnhUKUaiSW9/00N4zLE+8CKclWDYjlD+5EM4USlYXwTw2AGmk9V81CwRQlic5LIyd/Xy4RfFgGG0m7KcOpK8C9GnFcK6rafYtQv5pm2r3VxXLmndeVtKEIhnHMXTvSRA46XvgxL+sMLR40ymjJFvFT2yocRRL/CvtivKZCrJeTo1yjqBBS7u9FAkUnjX4GvHWzDeJE0MK4CJyQzOaAMwRodO5lrzoDghZzpXn2TkHEQSrKo07YaxbKN+k7uh7ptHgx4dEWexlcPKV4ksLMdKXzMhQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7owjRRvP7KGSnb02R6BKl0iWvTA04ktQV2GTpycrMkY=;
- b=l8rEJ/F1bl0hPUbg9qtXSld89VI5bfk7avryvYE6YEHCSwNh+UgbqkWbTuGZ5QZ/vfz+QNOBJKJISIJ+BoqLuijZxivyRT6ZcJq9LgR7Le4i3elqBDDda4Z+FudU5FSixN2i/F+u9u+PcrbNiD7LlxLRsrgVhDW82Hq8FM7Ms2sH/yOLIe0345518uclE2F1D7mTtckig0JzhB8EJaCFtavifE9UqgbcA43Iv5vKK0iEJleZwdcx46kpx2lR82CBCyRvss0elv7zD0lBVCKFQrpWsSNIxSPfGwTkQQo9jPVK26aPTLEU16XEAZIF9Atc0v9nC26KhsLMhbsWcCWreg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=imgtec.com; dmarc=pass action=none header.from=imgtec.com;
- dkim=pass header.d=imgtec.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=IMGTecCRM.onmicrosoft.com; s=selector2-IMGTecCRM-onmicrosoft-com;
+ bh=ccudUrwgso6RoqQZSPvUsdOeCb52691jq3MjMmcp9hg=;
+ b=jrUdv7iNLL+W2wEuWASoJFARqvL3quKU1ouiVWDRLyPJNAVL56TADy3iKBFG1yB235gtGpNiGcz0PA+4zSrq7G7cHHA1NDecKI5KRofw0qSRI7afiKxAHHTRBD+OioowXQwIyvvCEyjTgMPHMgjL9PJN2JIR6CmPwkCeRAOrLGYAedVRWyqYoWU/W0gKexJO0mUauX/uiZDqWtjUfr9wIjnWti+cuCM3FUitTktuP22H8fHvTIHhcBy1Q+Y9K+U5uQHldwRg3W/S1+bb4XpMxsknUTJNCIltCKEsTGZM9oVMyyof8PWn561rcVrltXtBLZyL52RzArJroeBbDuWm4g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=bytedance.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7owjRRvP7KGSnb02R6BKl0iWvTA04ktQV2GTpycrMkY=;
- b=j/ORsGdAbORMgoDKA0DRg6P28HJAJ8LWmzKnZAwaX1NJRakvvx/gHKnVY2gpr5zT0JSjRRsnq+t8aDQYFbUP7eRi7JwMhod1A8jVJ7HRlIFi2/e+0nUu5XEd98e8szGuVzUv+2xPl65XjRyjiB5CGxcQ7pDY4HatDw9PbRVDPks=
-Received: from LO0P265MB7076.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2ee::7)
- by LOEP265MB447769.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:505::20) with
+ bh=ccudUrwgso6RoqQZSPvUsdOeCb52691jq3MjMmcp9hg=;
+ b=41XSomHAnTJKcBZYX7emmNZolx+DRBsLQLF8Y81ctRz2P1wGJP/jKlABtIynp2oLE1hdjHf0og4k80KiYf6WlAwJJE27tYmTXBrtoQc4NIgs6z553YKtbEcy0dtyD0Dj3FblIzoA+6erTpGbatjjoDqmZSMLzowTn7PcwCiaNpE=
+Received: from PH5P220CA0011.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:34a::11)
+ by CH2PR12MB4311.namprd12.prod.outlook.com (2603:10b6:610:a8::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 15:36:02 +0000
-Received: from LO0P265MB7076.GBRP265.PROD.OUTLOOK.COM
- ([fe80::3ee9:8c49:ba94:4237]) by LO0P265MB7076.GBRP265.PROD.OUTLOOK.COM
- ([fe80::3ee9:8c49:ba94:4237%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 15:36:02 +0000
-From: Alessio Belle <Alessio.Belle@imgtec.com>
-To: "uwu@icenowy.me" <uwu@icenowy.me>
-CC: Luigi Santivetti <Luigi.Santivetti@imgtec.com>,
-        "tzimmermann@suse.de"
-	<tzimmermann@suse.de>,
-        "imagination@lists.freedesktop.org"
-	<imagination@lists.freedesktop.org>,
-        "simona@ffwll.ch" <simona@ffwll.ch>,
-        "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-        "airlied@gmail.com" <airlied@gmail.com>,
-        "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-        "maarten.lankhorst@linux.intel.com"
-	<maarten.lankhorst@linux.intel.com>,
-        "mripard@kernel.org"
-	<mripard@kernel.org>
-Subject: Re: [PATCH] drm/imagination: Clarify expectations of experimental
- support
-Thread-Topic: [PATCH] drm/imagination: Clarify expectations of experimental
- support
-Thread-Index: AQHdjLGtJIYaG6YjBkypEsB+yHTQnLdfHXCAgACve4A=
-Date: Wed, 16 Dec 2026 15:36:02 +0000
-Message-ID: <d7b97e5b5ddcc0f61f184e3cd62235c8cdb2256c.camel@imgtec.com>
-References: <20261215-exp-hw-support-doc-update-v1-1-3a0543cad5f7@imgtec.com>
-	 <dea1769a7a799dac227663d2e26d57fa073404f3.camel@icenowy.me>
-In-Reply-To: <dea1769a7a799dac227663d2e26d57fa073404f3.camel@icenowy.me>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=imgtec.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LO0P265MB7076:EE_|LOEP265MB447769:EE_
-x-ms-office365-filtering-correlation-id: 2dc792a1-7098-4536-3d18-08df5b8a4aac
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|22082099003|18002099003|38070700021|10067099003|261022075727099003|261022115727099003|261022105027099003|261021123027099003|261026121527099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003|56012099006;
-x-microsoft-antispam-message-info:
- 6tRoxtFMzTPxUelo1bthD/VDBJPLGJ503/CCImX3+NpKLz11vTRdIyRlXzuQAm1ke69DAEU1FV5dPCOHztsJ6YL+y9as1w+YqjUfKmz2lITigCn2EXIxKFf10QQejc/A1XOEvqyLxy1vFUCq7ADlJVAhp8EXgP9tzELiwaHrtdYHxzaIsmewHMBcdth1H9yACIl2cVKNXetO+FYDyo/mljo8p6++cz+9ll9hcIZI5j9phMPbLwlXzVuDBj5CYeUElZ+Xnf96k04ucvA8XG3E9ClFg/P0doz861i8+gD404rH1bzvm+cdiPIh3om2xAy7sd7O12dRJBkd8dNmrtSg4zEvD05T2vEgt2J3I/Mdb6wVNaPJ4jMTvNCanCGTRA78Mw0DLyJ6QZ2DPobIIaMmhodz9bauSMzJ1fJ0LBYcFJB04Bu1H1YK65PoCpZSiB7HjsqDemuZRtwX1P4VBiOnkBYrWoX4I6Y0Me4xgaIczouuXo5sPqeTcUOh+Il2dqOvB1LQ7c6MVREkGWpG6sPolmpESfutTQGDOHIEgU014ciyCTnnMeFSWSe6SvJVZps2EHAMGSSDl3p5d5TCcLb9jVtuEk5hbVYrp6zVFS4ktBIEGBQIH4SdElAK4icRjJkw9opOBmwuxjIJ/dIHmadqCez/4883v6No76N90sPtCU0RjTs/88IivAn9UHP7Uw3qNBlDLmJNOQWBDP1nmdbGakNpBcUK3vcbSoQMggRxTDw=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LO0P265MB7076.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(22082099003)(18002099003)(38070700021)(10067099003)(261022075727099003)(261022115727099003)(261022105027099003)(261021123027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?RVY3OWUxMzRCMHNBMGRvV0t6a2R0U1Z5WnpVeC85dWp1KzFZZm9HdzNhcWNq?=
- =?utf-8?B?N3o4aG1TQWZ0QzgxVTlVdGF5MzVGVHVsSDREUlE4aUtpTDgxdTNwMmo1SE1o?=
- =?utf-8?B?S09aaXhpSGNPbWkycTVydmZkWW4yUWgxOW9kbEFZSEpCWmQzclh0SUNhUVRG?=
- =?utf-8?B?N0JqbzRaUGlvTVVVMFNKaWQ1ck93VithTmh3N3lBaCt4UnBqRFhFVVVzRHZ4?=
- =?utf-8?B?RlN0QjFISnc2TkdPaVJadDJiZm52V0ZJUGhXQXJkR3l6aW8rdENxbEJJYis2?=
- =?utf-8?B?UkdlNGM1VTU3UHN1S3dPVnJBRUFINkNDLzRNYlQzKzI3akJlMDVTZXlxd2dY?=
- =?utf-8?B?SlVsTGczbnU5RHhtbWlnK2xWU21DM1pYKzY2R3ZMclgwT1BCL3hXcEQwYlJ1?=
- =?utf-8?B?TzYrampWMUMyWnRtcmlJbk5lK1AvS2lzK3ZmS24yWStoQTJmdThwVE5vdEV0?=
- =?utf-8?B?dlJ0ZWdWODRhd1pDVitHYkVINFpWaFNJTzh4ZVRxTERUcEp5cUtrVzNIOTl0?=
- =?utf-8?B?WkFXcTIwVlZIY3I4RUhmWVExYy9XdGE4d2pMOUJUNW5QTm9seDZrTmovOGpi?=
- =?utf-8?B?eWhNRmhxQUwvMCtlQlZkQ0dRZXg3YWxUT1htaTZTL2VaWS9nNzFudzhrSklB?=
- =?utf-8?B?R25zMU9ERkdZRTBCdzlWaWJUSWM3c0tWOGxjMEh4dHpCWmZDYjh6TlhTWFZQ?=
- =?utf-8?B?M1dsK2JkT09seEFHOGg0YU9WbHlQMU9zYTFwTVk4TGhlbTdhZlIwTkxTT3Fw?=
- =?utf-8?B?Sngyd2J3S0MzSWIzOWxoT1I5ZlVKWFhvZmU4a2lFRTArRldQcHVyTjhYWUg0?=
- =?utf-8?B?aDZoTTQ3a3dndC9yUlpNM1V2cjNXVFoyK203Z2k4d05QMEhxWE1RZXdmdTJz?=
- =?utf-8?B?UHZzdEt5L0VkUDB1WXNPWWlLc1hjVFJvVVRJUXMyd1Vla2J0L21zZWFPbERi?=
- =?utf-8?B?dEZZdnlGZHJGRzh1NU04ZWprQkdvRkg5bmFOZGtzZG5ra0hCemJNT25GRHkx?=
- =?utf-8?B?cVQ3RFAxTGtxQW04YmtCQWlzUTlPTDZLZlRnQkdrZk9YV013OVNDV1JpNlJ1?=
- =?utf-8?B?YW91SlRkNXFIYkthcXNHZng5eFlGU21BN1hDSGhLanN3ZTZjNlVwcjdERmlZ?=
- =?utf-8?B?bjRJenhKQTdpcldYS0xYM3NqNkMxcTFNaEZrczRMQm1PRnh6WWZGdGVBdGZa?=
- =?utf-8?B?bExpYmM4aVVtT0Vab3pGeWxtWVZBK3RlTTFEWVpqL0dmRlIycTlzNXlBWlFz?=
- =?utf-8?B?QmZPanc3K3Fkak9RS0R1R2JnK3grSGN4QWFVOFJ1RU9QdlZSekZFYXBLYyti?=
- =?utf-8?B?c2RnRjFNMG9GOHVPT0xQbGRRMUNvamh4ZUEvM0lxeHYraFN6UXJHSThkUEU2?=
- =?utf-8?B?Uk5hNDB0eEVGRU83cDVsWWlncDQyeWhMZ3A0K25RckhQT3BsOWoxaXl5UlFU?=
- =?utf-8?B?OFdsNDFNdTNVY3JHamloWjNQckplUVJHWnRIZk0rc2ZnUmY0QTZJRGJmTSth?=
- =?utf-8?B?QWNETFAxVE02YWJsbFo1Y0prclhsNktiWGF2dExUU2RjaXMvYVRKUkpqT2dy?=
- =?utf-8?B?T2RNSnFRTzlwZjh2YTVONE5iUFhuNDJzdE9VdnE4NUQzMDZlZnZEeDY0a29o?=
- =?utf-8?B?WUxvclc4dmp6Z1I4N201dW8wRDZxQzVjOUdWWjVhUmp0L0dxRVJXR2YvMzZy?=
- =?utf-8?B?NmFZSjFnaVBtcnhVSUxZRjdxb1lzS002ZDZqampnYTZMcDlLdnl5Tyt3YU9B?=
- =?utf-8?B?c3Z5VlpLZDFyTktTYzBsU2Z1cU5sYUt5NDM4TDhTemRHV1BiTmVQT3I0T0lQ?=
- =?utf-8?B?Ukl5REgycXR4d0M1K0I2NUMxdXN0U2hLVmhEb2xoVE11TWhwbU8wSFEvR3F2?=
- =?utf-8?B?TnViU1ZxZlZCTnNNdGxvQ0dWakVkRkpnYTM2RWtTM2FERmVING9XQWVSaVlt?=
- =?utf-8?B?RGxINWJMVlAxNzVMTFMyZU0yalNuQWNyeE55akM1QVBaL0JzVlllUlA4YXpQ?=
- =?utf-8?B?bzBleVZ6WjZwSld1TWVMbGVtby9vWWZxTWVYdHp6bm9VUjl5NjNaa1BqbmFy?=
- =?utf-8?B?QnBqcXJjd2dCd2pPNDBlbVFKU2RuL2s3VUQxN1RaK2Jid0ZHMGpxSnF4TWNN?=
- =?utf-8?B?cVNKK3FMMVM4SmNtdXcvVHBnckpmMWZLUklZNXoxOFpRMHJpREFQZEJoWlVI?=
- =?utf-8?B?SjVYNCtKWlpLSHJlQ3B4cXE1Y3h6ZTc0Nm9Sb0k0RWhsS01yYjUyOURHdVRQ?=
- =?utf-8?B?dUVRL0pURVVZR29OZWVBRmdOT0lMaHkvK05IODEzZTZ0Z3RrWTIzb1hrSG1V?=
- =?utf-8?B?VEZOTk1oR1RkcDBJNmJOakJ5b2tmYlJINGw2dmc5VHNIMmx3VUI5SEx2TWpj?=
- =?utf-8?Q?QKuYUJARao0siGog=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <D45DF6E46A6DF34EB16D5EB25531889D@GBRP265.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 15:36:52 +0000
+Received: from PH3PEPF0005961D.namprd05.prod.outlook.com
+ (2603:10b6:510:34a:cafe::9) by PH5P220CA0011.outlook.office365.com
+ (2603:10b6:510:34a::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 15:36:51 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ PH3PEPF0005961D.mail.protection.outlook.com (10.167.243.27) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 15:36:51 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 09:36:50 -0600
+Received: from [192.168.0.153] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 16 Dec 2026 09:36:46 -0600
+Message-ID: <0c3a2f27-c4de-4771-83cb-42b89cc0ddfe@amd.com>
+Date: Wed, 16 Dec 2026 21:06:45 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -191,83 +101,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	O1tPgYLbFeQpUC6nevBC9weJO6nhB4kN4gyeuSq4GJDSK5Cec6VOTxsTGAXD6xe4Sgu+rXQXYeHEai2ho1e3phe1Pu9bD+wNjh0XdZy+jHQhvrJmflTErE+qLLzW3CxxFs8oUUiJtv9menymQvWY80VFw9+1F++6xsNghxXtYNS7gV+VN3HhPE1a7l3sRUXegDsNYGzAf8tKB9m9osK1KUxxM8vsvRrWutkpAhOMkJaWcEq8PHn498JiOZJmv7cQtff39sG8ugDNaIsPMnAFPMpM8LoWSgHVwmpi6x2QCHlMJ5E+gAYbNoNb/5+9jHVXlJ2RUyWGQt5AazEstjO/lw==
-X-OriginatorOrg: imgtec.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LO0P265MB7076.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2dc792a1-7098-4536-3d18-08df5b8a4aac
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 15:36:02.5945
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v0 0/4] pghot: Async batched hot page promotion
+To: Li Zhe <lizhe.67@bytedance.com>
+CC: <dave@stgolabs.net>, <gourry@gourry.net>, <jic23@kernel.org>,
+	<joshua.hahnjy@gmail.com>, <kinseyho@google.com>,
+	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+	<linyongting@bytedance.com>, <rientjes@google.com>, <weixugc@google.com>,
+	<yiannis@zptcorp.com>, <ying.huang@linux.alibaba.com>, <yuanchu@google.com>
+References: <c288f28c-bc54-47d7-8e60-5bcccf331b15@amd.com>
+ <20261216093729.36087-1-lizhe.67@bytedance.com>
+Content-Language: en-US
+From: Bharata B Rao <bharata@amd.com>
+In-Reply-To: <20261216093729.36087-1-lizhe.67@bytedance.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH3PEPF0005961D:EE_|CH2PR12MB4311:EE_
+X-MS-Office365-Filtering-Correlation-Id: 238e877e-df69-4765-503c-08df5b8a67a8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	/jUCjRW9EVaONlAFCeMIlrBJOlITlmZgehjLFrMA/ZAxpD4a7cPOJOMB4Tc5/f3Cb42dEQlRlAOyA4nCnhMZC4I6GigNnKfIng9QnvrHd/teWHvyd7rjBrABwNI6Q1m74NClcvrTC/glvylKfa9vLTC/QnX/X8whXl8IgH5Ou0IMeZFFNvtXATXtfrIxGCJUq492J5H95RfpQiItYmTHsDG+qPQ/ARk6ZwWHnJgk9GW8poVyvBGeyDdoxA9Df3e3KatBhkEwzhuithWH387XArugAAjOA26hZS62o+Hb9tgvV5qi4xJe2Vfku4mKNlOwanUTizaiLAMr2BZrto9kcmuSMllWNazqtJypTLZ4o5+WrKOnZeMET31ckX5y0p7gDnNDveupA50EMJEtOAnRbEU/WGlgkmuz+jX7gSuxKI95vDlEPUKav66QrH9Ozb3QmevV97pfinASYgYr96nLpAKlpfov7x+Jc2uWg86bpJDf/BfuHqHVAIqeaOBwaOAVuMi4pp85PG44fFOXSo5bw6TQ60Zjekjt2YhxG2PLu0AyEE/FaIBnCarGvDn7TmybDq7QJQoRU/Xg5xqiVHC1hMfXx97wKkFQJhd+4H/8J6uzKdqxjh2uaHG71T2Dz4rWz0mo7/lNNOExKT8+tGpCeocno9/ulbVh6ff2dvxg7Kem/+oIWBPNK78apbvTXCKqoWx3HQ4HsevVYcQNDyFyFw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	UhTieFvMwnduiJE0jjfWQxYZ1GQMClBJeue9SRFu1m+zIwGYDMqpRBABcgl7x0xZjHhcIxq4xVJ09Gzz2IfPBsppFv8Pr2I6z5sfxl3q+UBzQXeiEVFMJ+1EVyFsW73fQhWiPiu1sT3q4bcTx9qVdfRwArF2Gf9iaK9fwOIhe8k7P5+ZYANzNcOe5HFmvjT1vTNtj3AsEbMhslpRAatA30zm0qRLpzSeTMHaZ/Wc5BARfT0eXaAunTeiOAr3fUiBe97Vm0rpOp8vCXfI+54CvyrIg6jNfuA0e6ZBki29zjaBhxhunViUkrdxpX0PcR7giigjUAMTO0cpKLFJ8W1zroqjFZ4KzW7GE6UiuZViuNG6ReCDl7r/PcY+ONBdoxYz7GR2jbK4onhszyX2xNShhdQQvYsN1R0UCEl8UhBSJN6ATLhN2vtZVvJ1f5AC7eF4
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:36:51.1878
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0d5fd8bb-e8c2-4e0a-8dd5-2c264f7140fe
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: mVCRHBDzOWP6FgiIj3/Lg+oTMfnXMJWU05TV2CGJYZ0XBzlDtsijYeemtHU1zWKp4oJ9+ps8ROhW0J1xxYY/b4fSlh1ElFe+U6smR1SExXo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOEP265MB447769
-X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b22afe5 cx=c_pps
- a=N7A7ooe4fxySEW+8sGxlBQ==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=NgoYpvdbvlAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22 a=r_1tXGB3AAAA:8
- a=wbXFNE0olRplOI9P6DMA:9 a=QEXdDO2ut3YA:10 a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-ORIG-GUID: rndEqmpLbX0BGORs25fTePv3Pkt6SoiT
-X-Proofpoint-GUID: rndEqmpLbX0BGORs25fTePv3Pkt6SoiT
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MiBTYWx0ZWRfX69uJTTSto4Ng
- 5/re7GP7JJ2LFYUErucrWw+YLjdYql6nZhtn/58XF8skiFj5BF5Wdn0ZChbnAH/5WAXYL2YCwJ6
- gG2AspD+L1LxwmaF7wlkaJ4iwgKj+uiWxpDcgdCQBpdRs2o0hReWJ9Z5dDhhzKJ8Y3+h1y5q/zZ
- xjKKCGSkKMrg9/QzFRrc1a1HnVFxIfJ2h5ioYMdmwGHcu/4JT0xD3CA5rsE0dRrhx+DCelyVhgD
- PbH21PrTHh7gtfP8GP4YGXA+WbWBZS0c43ssi+6MQDX4P0RNItZfY+G01tU0N7lil5bPhfAujE+
- F6WIHPKxhIiTsDaOPedPAow7xHSG1u5RKBBLIxEJ58G4uppmy+9IQPHJ9tINWqv0xCjCumBlStc
- E04fvnly5Iw5mUd7rLTpZFNbaDvEr6DuZT6hM09p9XnD3rXEtN8A8BtOKeGS1/ZYDcthNTQYLVg
- mrYXXiDQhDMaRr2W9Ow==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MiBTYWx0ZWRfX/0ZWvn/iA7Fs
- 7KxLDoi5VXUzVnkZmhlsh+6+BR8m0iOGJyNWWVxNoYdTKzORRvV4IVtOJj4UnDur+Kp7rR5/0h7
- IDguUIOR57qXWddDEmURcJTckt0SvAA=
+X-MS-Exchange-CrossTenant-Network-Message-Id: 238e877e-df69-4765-503c-08df5b8a67a8
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH3PEPF0005961D.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4311
 
-SGkgSWNlbm93eSwNCg0KT24gV2VkLCAyMDI2LTEyLTE2IGF0IDEzOjA3ICswODAwLCBJY2Vub3d5
-IFpoZW5nIHdyb3RlOg0KPiDlnKggMjAyNi0xMi0xNeS6jOeahCAxNjozMCArMDAwMO+8jEFsZXNz
-aW8gQmVsbGXlhpnpgZPvvJoNCj4gPiBDb3JlcyBtYXJrZWQgYXMgZXhwZXJpbWVudGFsIGFyZSB0
-aG9zZSBrbm93biB0byBiZSBzb21ld2hhdCB3b3JraW5nDQo+ID4gYmV5b25kIGJvb3RpbmcgdGhl
-IGZpcm13YXJlLCBidXQgYXJlIG1pc3NpbmcgdGhlIGxldmVsIG9mIHRlc3RpbmcNCj4gPiByZXF1
-aXJlZCB0byBjb25maXJtIHRoYXQgVUFQSSwgZHJpdmVyIGFuZCBmaXJtd2FyZSB3b24ndCBuZWVk
-IGFueQ0KPiA+IGZ1cnRoZXIgdXBkYXRlcyB0byBmdWxseSBzdXBwb3J0IHRoZW0uDQo+ID4gDQo+
-ID4gU2lnbmVkLW9mZi1ieTogQWxlc3NpbyBCZWxsZSA8YWxlc3Npby5iZWxsZUBpbWd0ZWMuY29t
-Pg0KPiA+IC0tLQ0KPiA+ICBkcml2ZXJzL2dwdS9kcm0vaW1hZ2luYXRpb24vcHZyX2RldmljZS5j
-IHwgNiArKysrLS0NCj4gPiAgMSBmaWxlIGNoYW5nZWQsIDQgaW5zZXJ0aW9ucygrKSwgMiBkZWxl
-dGlvbnMoLSkNCj4gPiANCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL2ltYWdpbmF0
-aW9uL3B2cl9kZXZpY2UuYyBiL2RyaXZlcnMvZ3B1L2RybS9pbWFnaW5hdGlvbi9wdnJfZGV2aWNl
-LmMNCj4gPiBpbmRleCA5OTI1MDlkOTVkMjguLjdhNmNkYWQ0ZWE2YiAxMDA2NDQNCj4gPiAtLS0g
-YS9kcml2ZXJzL2dwdS9kcm0vaW1hZ2luYXRpb24vcHZyX2RldmljZS5jDQo+ID4gKysrIGIvZHJp
-dmVycy9ncHUvZHJtL2ltYWdpbmF0aW9uL3B2cl9kZXZpY2UuYw0KPiA+IEBAIC01MTgsNyArNTE4
-LDkgQEAgTU9EVUxFX1BBUk1fREVTQyhleHBfaHdfc3VwcG9ydCwgIkJ5cGFzcyBydW50aW1lIGNo
-ZWNrcyBmb3IgZnVsbHkgc3VwcG9ydGVkIEdQVQ0KPiA+ICAgKiB2ZXJzaW9uIG9mIHRoZSBkcml2
-ZXIuDQo+ID4gICAqDQo+ID4gICAqIEBQVlJfR1BVX1VOS05PV046IENvcmVzIHRoYXQgYXJlIHVu
-a25vd24gdG8gdGhlIGRyaXZlci4gVGhlc2UgbWF5IG5vdCBldmVuIGV4aXN0Lg0KPiA+IC0gKiBA
-UFZSX0dQVV9FWFBFUklNRU5UQUw6IENvcmVzIHRoYXQgaGF2ZSBleHBlcmltZW50YWwgc3VwcG9y
-dC4NCj4gPiArICogQFBWUl9HUFVfRVhQRVJJTUVOVEFMOiBDb3JlcyB0aGF0IGhhdmUgZXhwZXJp
-bWVudGFsIHN1cHBvcnQuIFRoaXMgdHlwZSBvZiBzdXBwb3J0DQo+ID4gKyAqICAgICAgICAgICAg
-ICAgICAgICAgICAgY29tZXMgd2l0aCBubyBndWFyYW50ZWVzOiBpdCBtYXkgYmUgYnJva2VuLCBy
-ZXF1aXJlIFVBUEksDQo+ID4gKyAqICAgICAgICAgICAgICAgICAgICAgICAgZHJpdmVyIGFuZC9v
-ciBmaXJtd2FyZSB1cGRhdGVzLCBhbmQgbWF5IGJlIHJlbW92ZWQuDQo+IA0KPiBXZWxsLCBJIHRo
-aW5rIHRoYXQgdGhlcmUncyBjdXJyZW50bHkgbm8gQlZOQ3MgbGlzdGVkIGFzDQo+IFBWUl9HUFVf
-RVhQRVJJTUVOVEFMIGFmdGVyIDM2LjUyLjEwNC4xODIgaXMgcHJvbW90ZWQgdG8gUFZSX0dQVV9T
-VVBQT1JURUQsDQo+IGFsdGhvdWdoIHRoaW5ncyBsaWtlIDM2LjU2LjEwNC4xODMgb3IgQlhFLSog
-YXJlIHRlc3RlZCBieSB0aGUgY29tbXVuaXR5IGFuZA0KPiBtaWdodCBzYXRpc2Z5IHRoaXMgY3Jp
-dGVyaWEgaGVyZS4NCg0KWWVzIHRob3NlIGFuZCBJIHRoaW5rIEdYNjI1MCB3b3VsZCBxdWFsaWZ5
-LiBUaGVyZSB3YXMgYSByZXF1ZXN0IGZvciBvbmUgb2YgdGhlDQpCWEUgY29yZXMsIGJ1dCBJJ2Qg
-ZXhwZWN0IG90aGVycyB0byBiZSBhZGRlZCBhcyB3ZWxsIHNvb24sIG9yIHBvc3NpYmx5IHdlIGNv
-dWxkDQpkbyBpdCBvdXJzZWx2ZXMuDQoNClRoYW5rcywNCkFsZXNzaW8NCg0KPiANCj4gVGhhbmtz
-LA0KPiBJY2Vub3d5DQo+IA0KPiA+ICAgKiBAUFZSX0dQVV9TVVBQT1JURUQ6IENvcmVzIHRoYXQg
-YXJlIHN1cHBvcnRlZCBhbmQgbWFpbnRhaW5lZC4NCj4gPiAgICovDQo+ID4gIGVudW0gcHZyX2dw
-dV9zdXBwb3J0X2xldmVsIHsNCj4gPiBAQCAtNTYwLDcgKzU2Miw3IEBAIHB2cl9jaGVja19ncHVf
-c3VwcG9ydGVkKHN0cnVjdCBwdnJfZGV2aWNlICpwdnJfZGV2LA0KPiA+ICAJCQlyZXR1cm4gLUVO
-T0RFVjsNCj4gPiAgCQl9DQo+ID4gIA0KPiA+IC0JCWRybV93YXJuKGRybV9kZXYsICJSdW5uaW5n
-IG9uIHVuc3VwcG9ydGVkIGhhcmR3YXJlOyB5b3UgbWF5IGVuY291bnRlciBidWdzISIpOw0KPiA+
-ICsJCWRybV93YXJuKGRybV9kZXYsICJSdW5uaW5nIG9uIGhhcmR3YXJlIHdpdGggZXhwZXJpbWVu
-dGFsIHN1cHBvcnQ7IHlvdSBtYXkgZW5jb3VudGVyIGJ1Z3MhIik7DQo+ID4gIAkJYnJlYWs7DQo+
-ID4gIA0KPiA+ICAJLyogTk9URTogVGhpcyBjb2RlIHBhdGggbWF5IGluZGljYXRlIG1pc2JlaGF2
-aW5nIGhhcmR3YXJlLiAqLw0KPiA+IA0KPiA+IC0tLQ0KPiA+IGJhc2UtY29tbWl0OiBhN2FiMzI0
-NmU1NjMyYzkyYTEwMGU3NTgyZDA4YjFiODZiYTQyMDVkDQo+ID4gY2hhbmdlLWlkOiAyMDI2MTIx
-NS1leHAtaHctc3VwcG9ydC1kb2MtdXBkYXRlLThkNmE0NjVjNzk0Mg0KPiA+IA0KPiA+IEJlc3Qg
-cmVnYXJkcywNCj4gPiAtLSAgDQo+ID4gQWxlc3NpbyBCZWxsZSA8YWxlc3Npby5iZWxsZUBpbWd0
-ZWMuY29tPg0KDQo=
+On 16-Dec-26 3:07 PM, Li Zhe wrote:
+> On Mon, 7 Dec 2026 11:18:21 +0530, bharata@amd.com wrote:
+>> Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
+>> over the whole dataset, 8 connections x 12,500 req/s = 100K GET/s
+>> fixed, pipeline 1, 900 s. Redis is ~35% busy at this rate, so the
+>> server is not saturated.
+> 
+> With the client rate limit removed, do you have any data comparing
+> Redis GET throughput with and without this patchset before the
+> workload reaches its post-promotion steady state?
+> 
+> I'd be interested to see whether the patchset improves throughput as
+> well as tail latency.
+
+With the client rate limit removed, the patchset raises the saturated Redis GET
+throughput by 22–26% over no tiering once promotion finishes, matching the
+synchronous path at steady state. During the first two minutes for 4K it
+delivers about 14% more GETs than sync. The full results are below; they are for
+the currently unposted v1 series rather than the RFC v0 kernel, and the base
+kernel sync runs are included as the direct comparison.
+
+Redis GET throughput at saturation: NUMAB0 vs NUMAB2 (sync) vs async-mig
+========================================================================
+
+Machine:  AMD EPYC 9756, nodes 0/1 DRAM (with CPUs), node 2 CXL
+          (memory only, lower tier).
+Kernels:  7.4.0-rc3-base+         hint fault migrates the folio itself
+          7.4.0-rc3-asyn-mig-v1+  hint fault records the PFN, kmigrated2
+                                  promotes; kmigrated_batch_nr 64,
+                                  kmigrated_sleep_ms 100 (defaults)
+          All NUMA balancing tunables at defaults (scan_size_mb 256).
+
+Workload
+--------
+redis-server 8.8 (jemalloc, io-threads 1) on CPU 64 (node 1), memory
+policy MPOL_BIND nodes 1,2 with MPOL_F_NUMA_BALANCING. 62.2M keys with
+1 KiB values are loaded with numa_balancing=0 (77 GB used_memory,
+81 GB RSS), then the whole process is moved to the CXL node with
+migratepages. numa_balancing is set to 0 or 2 when the measurement
+starts. Node 1 has ~256 GB free, so every lower-tier hint fault is a
+promotion candidate (no hot threshold, no demotion).
+
+Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
+over the whole dataset, 8 connections, pipeline 1, no rate limit,
+900 s. memtier is closed loop, so the delivered rate is whatever the
+server sustains. Redis' main thread is at 100% of one CPU in every
+run, so throughput here is the saturated capacity of one Redis
+thread.
+
+Two pageable-memory variants:
+  4K   redis default (disable-thp yes): 20.3M base pages
+  THP  THP=always, disable-thp no: 39.7K 2 MiB folios (100% of anon)
+
+Results, 4K pages
+-----------------
+Whole 900 s run:
+
+                         base     base     async
+                         NUMAB0   NUMAB2   NUMAB2
+                                  (sync)   b=64
+  delivered GET/s        272.2K   315.0K   323.0K
+  pages promoted         0        20.15M   20.15M
+  GiB in DRAM at 60 s    -        32.4     32.9
+  GiB in DRAM at 120 s   -        59.6     61.9
+  GET/s, first 120 s     272.2K   229.6K   262.0K
+  GET/s, first 300 s     272.2K   278.1K   299.8K
+  GET/s, last 300 s      272.2K   333.4K   334.9K
+  client p50 (us)        31       23       23
+  client p99 (us)        47       47       47
+  client p99.9 (us)      55       63       55
+  client p99.99 (us)     71       543      63
+  client max (us)        239      23,423   22,271
+  server GET mean (us)   1.54     1.02     0.94
+  server p99.9, worst
+    10 s window (us)     4        9        6
+  server p99.99, worst
+    10 s window (us)     12       528      13
+
+Throughput in the promotion phase. Hint faults peak at 181K/s (sync)
+and 190K/s (async) in the second 30 s window. NUMAB0 is flat at
+271-273K for the whole run:
+
+                           NUMAB0    sync     async
+  GET/s     0-30 s         271.4K    227.5K   251.3K
+            30-60 s        272.2K    205.5K   243.7K
+            60-90 s        272.7K    229.6K   263.4K
+            90-120 s       272.4K    255.8K   289.6K
+            120-150 s      272.1K    280.2K   307.3K
+            150-180 s      272.2K    298.8K   319.3K
+            180-210 s      272.1K    312.4K   327.6K
+  client p99.9 (us)
+            0-120 s        55        320-510  48-61
+  server GET mean (us)
+            0-120 s        1.54      1.86-2.64  1.40-1.92
+
+Results, THP
+------------
+Whole 900 s run:
+
+                         base     base     async
+                         NUMAB0   NUMAB2   NUMAB2
+                                  (sync)   b=64
+  delivered GET/s        289.0K   360.6K   362.0K
+  THP migrated           0        39,365   39,366
+  GiB in DRAM at 60 s    -        76.9     76.9
+  GET/s, first 60 s      289.0K   314.3K   341.9K
+  GET/s, first 300 s     289.0K   354.6K   359.3K
+  GET/s, last 300 s      289.1K   363.5K   363.4K
+  client p50 (us)        31       23       23
+  client p99 (us)        47       31       31
+  client p99.9 (us)      47       55       39
+  client p99.99 (us)     63       271      55
+  client max (us)        287      1,135    423
+  server GET mean (us)   1.34     0.67     0.65
+  server p99.9, worst
+    10 s window (us)     4        134      4
+  server p99.99, worst
+    10 s window (us)     12       258      12
+
+Promotion phase (~620K pages/s in the first 30 s, ~1.2K PMD hint
+faults/s). NUMAB0 is flat at ~289K for the whole run:
+
+                           NUMAB0    sync     async
+  GET/s     0-30 s         ~289K     269.5K   320.2K
+            30-60 s        ~289K     359.0K   363.6K
+            60-90 s        ~289K     365.5K   363.9K
+  client p99 (us)
+            0-30 s         47        163      40
+            30-60 s        47        42       31
+  client p99.9 (us)
+            0-30 s         47        292      48
+            30-60 s        47        60       39
+  server GET mean (us)
+            0-30 s         1.34      1.71     1.13
+            30-60 s        1.34      0.88     0.69
+
+Observations
+------------
+1. Once promotion is done, sync and async reach the same throughput,
+   and both beat NUMAB0. In the last 300 s the two tiering configs are
+   within 0.5% of each other: +22-23% over NUMAB0 at 4K and +26% with
+   THP. Server GET time falls from 1.54 to ~0.84 us (4K) and from
+   1.34 to ~0.65 us (THP).
+
+2. While promotion runs, async-mig delivers more than sync and keeps
+   the tail latency down.
+   - At 4K, over the first 120 s, sync is 16% below NUMAB0 and async
+     4% below, so async delivers 14% more GETs than sync in that
+     window. Throughput passes NUMAB0 at ~80-90 s for async and
+     ~120-130 s for sync. Client p99.9 in this window is 320-510 us
+     for sync and 48-61 us for async.
+   - With THP, promotion finishes by ~40 s. In the first 30 s sync is
+     7% below NUMAB0 and async 11% above, and sync client p99.9 is
+     292 us against 48 us for async.
+   Over the full run the gap shrinks to 2.5% at 4K and 0.4% with THP,
+   since it only exists while promotion runs.
+
+3. The two kernels promote at the same pace, so the throughput
+   difference is not from one of them moving pages sooner. Both
+   promote all 20.15M pages at 4K and all 76.9 GiB within 60 s with
+   THP, and DRAM occupancy tracks within a couple of GiB throughout.
+
+Caveats
+-------
+- One run per config. p99.99 and max are single-run values.
+- The async kernel is the current v1 series, not the RFC v0 kernel
+  used for the fixed-rate results.
+- kmigrated2 runs on another CPU, so its time is not part of the
+  Redis thread's 100%. It was not measured in this set. Fixed-rate
+  runs showed 25.9 s (4K) and 5.6 s (THP) over 900 s.
+- No memory pressure: node 1 never fills, so demotion, the hot
+  threshold and the promotion rate limit are not exercised.
+
+
