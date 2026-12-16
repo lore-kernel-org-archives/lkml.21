@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797447851;
-	b=5XbDFp4xHs5N6Gu0jc5z1wUQP/oz3qPAMyFHs74Cx09zBq/11+OWN0oVHNxEEQQo9Oko
-	 wAkWac+WwhGa9K0snnssCHJvZs7gU/Me4zpfcGVJ65mxSUQpldEtyEdQqTkbQrPi1wOGO
-	 k+sThwHusHV4K/l4hGGV/N/YjM8lFujrlFGHN9hXzWBkjt/leBTWcNSnHAF/vksWNrC4h
-	 X7jzMare7DE6KIJKnYN8pUlhEHXKKKuh9r15RVIKvN6aTEF46Ii9evM+D3rCaE1bmmksR
-	 LzB7fXFBH0boC4WiaHiXn2/orvEHNGPho6zi7QAXUSjl3WTQlW8iTQG2f67vD+zHdBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447851;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RJl6VRLT8OLNH9QukdiKKYXBw2NDqLhR4MQgJOktlgE=;
-	b=W+xZiAaPqdGhlNXzwGNIP3W/VUb5MHdmVuPsc0duXAVEb+w1usRYHcqzGCib2FFePQ94
-	 sCkRfp2ddIPziQG7IYHDJcnewjOwFjxo/U8wjn9M7YCmQXGC9K2GaeBkGWkRKL24G5dKB
-	 krUxnQx5JojEzZauMweXxdd0ZDab392pH+iC/6moiQMSi1yZbxwncQVx1nEvd5fSvSVJG
-	 j5q8nShGZU7oiZF2xFg/x7Jl9Y6yz2V649y/JEBG9gJVpJC8O85Mf+OLpRiCfcr1nCc//
-	 DH3MRL3KKbik0GqHY00M1epaTXNWZx7KzFTQIytnrqN57MLwAv2DzOr7EY9xcfN/2sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=C0VVpoyn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797447905;
+	b=T2limyyz8rJ/seRlh5oPnB4Yal+7EC966w3BqqiZf8yp4XZ3OaxvqqQ3EdatEmQmhNhU
+	 ICjIrVVTiobCaUUS1ffx15Hd2yH/H6+2vMe6Q+wiaFfiHrYUvL0eMx/zuR5DXrGfc5f0R
+	 3jFa7nzWPkUHzRP50YirKOvujxxOANoD5zRjbU+m94pyu5cNxquI8YdEZkclR3VoIsuKV
+	 R35hcxMtSNg6NsknL8Eefv2aRGPBaQe/URU3g4Pp4mf/ZQHlUj1qpzavtKJIzZ/Pq7uYi
+	 pTPRxfxhsYg+JxXGN20kkqlrIxBxyd5MSPV9rO7d9vtJmvhsGN27YHbmPqdlTIMTGJA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447905;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FWax8aXWZuC6u5BEjmF2fggnrv5ANtiNOUE6Y78b0M0=;
+	b=ia0p/dTDFw8ao6aVKrJo6cvwkm5WUDFGvjviXS5bGgpb/ZZnkam6EjWo/3+loBrL+hqG
+	 B1LwJltsnxiMeRAFwzL2ipIlAedp8yjzlNs9Nq+Q2YzRyUKxc8m10H3+A1JcmzC0I7Rar
+	 r3wF24D6ykKrkTjS5MyxbdLg4feWIyZdPwYziLk0i5Tm6o3n7uJB8CYNlE1z5QJbT4yNa
+	 qwlEKZvjPItu42mR4tgfcys3FuNK+0anM0Iq+5BjFDCNuhqWPrVdwI2gnCIcB9PxMDnmb
+	 9IelzlPQZellUJi4Wb4+ZN9/M+1fzSNjElOkLmgC8ZDpy/CXfMai/PNA8Y3sQqXR11w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll0wvWCi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38922606A320;
-	Wed, 16 Dec 2026 19:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38922606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AAF606A31D;
+	Wed, 16 Dec 2026 19:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=C0VVpoyn
-ARC-Seal: i=1; a=rsa-sha256; t=1797447821; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=MaMob3mFEWqJB34lcfuzrxc5GqE6nxqO64NFk7aRjsH2hRLfjxqVUnnVja/MjUaexpAWTzuGHV3vsIF/7VbTxu14oleOmiUQKsYYOXTuG5LITQwUHQ+oAFx1ARoD/BaCLM/BNIZzefHa/BwE7r2oecHkdjE8MGiUaacv3yItcFE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797447821; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=RJl6VRLT8OLNH9QukdiKKYXBw2NDqLhR4MQgJOktlgE=; 
-	b=AJu7wDTD+QuNBbiQEqhlAfun4G2yEMN/RxNSHFiDuouDRgpF6TjSGWHSRFwF4zX1qNkU7IeCZGeR8Y37udHHE/MtSz5gcU4YdZJaFz3T56YcLpFtnAx+CRDpQwlMsqVIk9x/0Hbf1ZAsBevaS0y7rVQfHo7uvCP9E+UfrwJt+KE=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=C0VVpoynOUiKc8zSyZLykyCCCjlDgOymqyv7hWelvt9mwXCCgXa8/tMMGWQNyf5hQ/7pu18vTeqIPlC9tPnfCt91ohtn0H/HcYluue5hlICN5o1fbPsvEtShAEfmQWzsj0iVKf96unq8lCja/xlgSiL/7syNiVUP68tjmqJBTTk=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=RJl6VRLT8OLNH9QukdiKKYXBw2NDqLhR4MQgJOktlgE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797447819036462.3069709941617;
-	Wed, 16 Dec 2026 20:03:39 +0100 (CET)
-Date: Wed, 16 Dec 2026 21:03:37 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Andrew Murray <amurray@thegoodpenguin.co.uk>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
-Message-ID: <20261216-205045-re-4fed118c@iav.lv>
-In-Reply-To: <32a9f47d-137e-4054-a849-daef1397014e@oss.qualcomm.com>
-References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv> <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv> <32a9f47d-137e-4054-a849-daef1397014e@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll0wvWCi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EEF01F00936;
+	Wed, 16 Dec 2026 19:05:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447905;
+	bh=FWax8aXWZuC6u5BEjmF2fggnrv5ANtiNOUE6Y78b0M0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ll0wvWCi8QnRg/T/Mhgb3jKWR3WH5YqtciyuoZ40icoTRkI2GfLW5GwUU7KkiSJ6N
+	 UQxOvE90rDPkQb1a/B5N9A1WKlKYM1sRShrf63USh18GgtPZkGTzbIw3/L485M1HVe
+	 STDHS8P2rLdqxe0OPrQfj65D0C7MT+xcM79PJNA6UUy/2gQgFwdW4WTXbLH5AjmZIr
+	 kD/n7OxfF25dICNzsctU2a7se4ITJQ/41OG6dNkJ/KVCJI99/1nGKPkkVD0BlcYhRa
+	 XdZu4RELrbhml+WxeRezTX7rEtoG3D0OHVsSJaElOqivh2gsZYCRbkGrHb/9f6S8gz
+	 aM6f/7OEt8tZw==
+Date: Wed, 16 Dec 2026 19:05:01 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Arthur Saylor <me@asailor.org>
+Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <20261216-unusual-revisit-2c76647bf789@spud>
+References: <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
+ <010001a27e0efdd3-0af7a4ce-fcf9-4c1d-b38b-863add0dfdd3-000000@email.amazonses.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,27 +59,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="oPPE2MfjhZYFdalE"
+Content-Disposition: inline
+In-Reply-To: <010001a27e0efdd3-0af7a4ce-fcf9-4c1d-b38b-863add0dfdd3-000000@email.amazonses.com>
 
-On Wed, Dec 16, 2026 at 14:28 +0530, Krishna Chaitanya Chundru wrote:
-> On 12/12/2026 1:07 AM, Igor Velkov via B4 Relay wrote:
-> > On SM1 the controller sits in the PCIE power domain, which genpd
-> > switches off in the noirq suspend phase.  The driver has no PM
-> > callbacks, so the controller comes back unprogrammed and the first
-> > config access to the Root Port after resume hangs the CPU.
-> If genpd is powering off then you can use GENPD_FLAG_ALWAYS_ON on that power
-> domain.
+--oPPE2MfjhZYFdalE
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The flag is per domain. genpd requires an always-on domain to be on at
-init, so meson-ee-pwrc would have to power the PCIE domain at probe on
-every SM1 board, also where PCIe is disabled, and genpd would never
-switch it off. Setting the flag only when the bootloader left the
-domain on, as the driver does for VPU, makes the fix depend on the
-bootloader.
+On Wed, Dec 16, 2026 at 08:54:01AM +0000, Arthur Saylor wrote:
+> Register the vendor prefix used by the NLnet XiGuaPi V3 board.
 
-Hibernation would then rely on the boot kernel: the board is powered
-off or reset after the image is written, and on restore the controller
-is as the boot kernel left it. On SM1 these callbacks handle both.
+Where does "NLnet" come from?
 
-Igor
+Gemini came up with "Shenzhen Nuli Wuxian Technology Co., Ltd" as the
+name of the vendor, but that is not verifiable cos the citation is
+chinese and I don't speak that at all, and googling it gave nothing
+useful.
+
+>=20
+> Signed-off-by: Arthur Saylor <me@asailor.org>
+> ---
+> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
+umentation/devicetree/bindings/vendor-prefixes.yaml
+> index 5471a06..de58f84 100644
+> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> @@ -1214,6 +1214,8 @@ patternProperties:
+>      description: Nippon Ceramic Co., Ltd.
+>    "^nintendo,.*":
+>      description: Nintendo
+> +  "^nlnet,.*":
+> +    description: NLnet
+>    "^nlt,.*":
+>      description: NLT Technologies, Ltd.
+>    "^nokia,.*":
+
+--oPPE2MfjhZYFdalE
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLg3QAKCRB4tDGHoIJi
+0kphAP4gmetNLAvYBhpN2gxQcTL55SgdmWVzvEro19pgBs3i+AEA9qo8MN6q/Gis
+G3jfFpd2cI7Af8TXr1U+fhftqSHx5w0=
+=0XYX
+-----END PGP SIGNATURE-----
+
+--oPPE2MfjhZYFdalE--
