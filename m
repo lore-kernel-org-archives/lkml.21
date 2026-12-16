@@ -1,89 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455588;
-	b=anAO4EU7vSYTAojV6OxyqgrqnKdsA4d9K+d/AmpM1ogKXU+LCJl3qjr4UKtQdsUEi+rb
-	 hMQE3J6r5vmzPKkSgobsy3rC9pQU1W0+xxUT3S91QhpA/qUYmpTeT3ZKEin4Fkv+1nHMs
-	 uOO/7NzwfMj2MolQM8MGo4d+Rk5OI+dDQbc0OM063fcCWmATcf6WnIw7okdwbrY/awH+x
-	 m0U9jPW4cQFnGw/M81dKZKmuzjR/FcLQX+2gmN9iZjgPJuICWoRL1EzGDWiyrE70yLfQN
-	 3gmTB65avBFiuFkL2bsKYG8qFu4n+95SIWKbh7BYaSRoqspk8gRcUMXavzH+c41nVsg==
+	t=1797455629;
+	b=t0XxQzWy2JlNDySYKp1bds8PzD1bsEsYJRhWRZrbTGDFr9VWRRklkie+AAL76esXdMTY
+	 IzTUQL7eGLTjQ/EfNr6vyDvwUdD1FketzjtB+40+WyE5b4ODFkpOOLKlXoE75lFKR4Xpw
+	 p0+fbXBi5TiNX9b1qDOIdC20J2S8Qg8KtRTwvkgIfM4Qgtcuu0VxYhTXAZbZrKKCGtJjV
+	 plK8KYyKTkK6IMARB0cCPrwSFb0Y7tzlRwteKfvTPQdRVhQQ7ESu2PlQF6O7p3K3nqF6H
+	 OAzcqSW7Ns6i58M8ag3AW1AMqiBAFXp8/3xIE/Q4HuWYOMpsKjlyKyW7OyZ/gFaONaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455588;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=1oKCrbW3GrXbKs2/FECBimS5rfduSA4h4Kiz9mo6tb0=;
-	b=q4+F1k3T0XOpk0cxLaoGH9tYA9JLRUKDtjdTVHaKg8gfe7tWniqs6IuF34DkYYA+ovtG
-	 H+L4sFGFmgQePqCyXOspcDVmvyAi7uw8Y9jP8Hv9ca9attm5cJVSJDf0qIV1bOcE3Et9a
-	 k52iuPFEw9vR+f5kRKWeGIDkVByMTOvwcpnM29PUQ/2K2YyY/btzYiO4VS23d2IrjVGc0
-	 rpan5aI/8JKyFR4zHohimtLHNJgJRDmSSKXzL9F0blIXbGMv4LAbmNr4bMKC5gy8pblJZ
-	 VNUk5xOQ4pxyYogowe9OpcegfgdRbzYxq+FTXkLgQypux+QYdy3Uc393WSs60zWh8LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455629;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=7dXueeds0U4sy5ulhi5PZsotHBGQR0bu6GcuFv1MPlA=;
+	b=EXvEb4RhatQQNuXUABE4AP+2glAfW8enM0QJU9ESSIneRI1W4rRkpNxLvL28SPRp6AXY
+	 SPUK0dpx0OzX1N9D4iigENsumwCtA/nlTAPX/Jb6cNCsuGObzdbYyH+bCDNAK2TLzyyrY
+	 P7FZsFgZqCKuyvzbOt2ZbsGjjItAGvSBINzVCsQQRqwoJ0kdotw5lKBrSppLWPZGpOm8N
+	 VW4zYbnm4Q8+rk4QNYL+3cKwtkzq9jE9oXjA4W4GX3rJ5FaYM45SDpwkul9dgIpuTY7E7
+	 xAUo/KeEvNsnM4vVmm1+JHzy5p1v/DwdE8xtNSqLKNPWp8PTol3a4VGX8uAbVv2r3qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYv2wevW;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C3BaoMFv;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF84D606A339
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF84D606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5443D606A320;
+	Wed, 16 Dec 2026 21:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5443D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYv2wevW
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-939a5f8d16aso1703385a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:13:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797455586; x=1798060386; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1oKCrbW3GrXbKs2/FECBimS5rfduSA4h4Kiz9mo6tb0=;
-        b=hYv2wevWLZbqjQ4D39IZzksf9QQx7OvX12LiH/RGUEInJPF6oE8vnjquOFmIveci2S
-         7cKCQNzE3NHW8ICW7qYS/5MIBr1hMsi7osKqxo57kcVGam5vtoartqbb7/NAAmpSdz8x
-         REmcnhmfaAl4I0cvJwF9BglXhXdnX/NOrzrgSYKJLUCOalstQ2WezfU4ernJ7+Isxcx/
-         uXQLfQ32xu2+OgBqAeV2jUE4cALlT5uxNnvSSP3WDyXseF9d+lXnKSXUWzqx7xAlyEj4
-         agW8S51RtXOflUXII+Oq8n7Fcm1GLvM1yEweDvoT5nVRi0oDoVaKvq7iDksaUnJAknW8
-         /YIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797455586; x=1798060386;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1oKCrbW3GrXbKs2/FECBimS5rfduSA4h4Kiz9mo6tb0=;
-        b=PBVXbofYWDS5gPHxpHp6OVv1R1kroZtcF3FXKbBsizmC/fj82dbd2dxdDa8xrBV3Uq
-         lRMU2bgYRZqa1euZVGwzG/mgWv1SJywXIIEkek7ndtMaxXUxaU7COu3gQtzZPXjCrA+X
-         0CdSIbG5f0ZoRbDfHEPpOJPIG2yU4Zg+R9pCUefeufg9pDhWm4LW3IvEvw4LLdROYB77
-         uHAbdd+xZwLMzRvLxWdam44MCJnht+vdPjtOavIuY5qCb+fUNo/2gMJzKNm0A/Vqg1Sl
-         N5dZtOx7Jk9Bto+0g5+2Or2hahyxrWTeRyzo6P0FKAeEZfh3SZaeurvOOqQuy7gFc77h
-         NQ8A==
-X-Forwarded-Encrypted: i=1; AL+hErF2qRz8ViWE8taGYAUH8vw8OGv+OLL/nInI8Pxh8k9UgbqQgzjm0ajv/q6ImzhEiULN+s+LIrRhIt/JUiE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEe3kJEuR5yd8Z1bBeyQ1jduLtNbGzRkZnBX3IHG5egZ9AmmUF8
-	e3av1+ydxrWSp3eFEeoXoyiSHH8YCv3vXuAsl6QgTjrhd5DQvkZuCTlV
-X-Gm-Gg: AZFdTZfbUeIJThw++87FgKejOCbjsAeDCfUbsZkshxg9hLsKZIelF/+umh6WTRFSVIQ
-	3UN+8xkvr3rMj4fDWkJaTG3ApqN8Uopy/plBTkGSWzm8Kb/b1yb0Q5Myd/aTXwuReN21IEEM/ci
-	KaxFovvzTpEF3C1yC0fosLsbVuSQLvyYDygbDoG6paSmfOyhQLZQ/ofLguSkjQcvKKuwsMWzdP1
-	XuZN2S4/O/F6JIaP15BeeYA7L092ZjFmIFsmnxezGMSgWKZSoqJmoCj6ELOhcWrFvXqUGHCtp37
-	K+khj2L81XvAFOUC6G0iVU/OXs1xFKa/FoueDMQcO2GGbcTO93RX68Ul1j7RuE6avM2pXsyX9jm
-	KmgLqo3K2t39yIIXDcSDMOI8Qsy7x5Y7LN7WtEm9EhK1a0632RhWgxI9URAIHkRPsRmZ2W2GR/5
-	KqB7ZfcdjRnu/qHXknZwCM5vmchor/dFLozBgfCYuzw3mvRXy7+jCSpKgQGIiT+QuP930BaOke4
-	V6RRbYuBETPao4yf00r7Dp9DCaybytZRgXNGJEeouMNI9QfLflP2mjFa6P3sg9p3aDfWbg3k+yw
-	/ybWannE8wV/E0RnmIq5zmbkqZ4QgINvxOMcLtQZA0ynKR9Zvfu7TgDFJmifoY68FjKUtO2VCYD
-	BKQm5Gc4sfQ==
-X-Received: by 2002:a05:620a:2403:20b0:94b:7909:b201 with SMTP id af79cd13be357-94d49c05617mr635348085a.4.1797455586550;
-        Wed, 16 Dec 2026 13:13:06 -0800 (PST)
-Received: from [192.168.50.20] ([142.255.23.46])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ea7f459sm265005285a.26.2026.12.16.13.13.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:13:06 -0800 (PST)
-From: Connor Abbott <cwabbott0@gmail.com>
-Date: Wed, 16 Dec 2026 16:11:47 -0500
-Subject: [PATCH v3 2/2] drm/msm: Fix MSM_PARAM_GMEM_BASE
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C3BaoMFv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date:
+	From:Reply-To; bh=7dXueeds0U4sy5ulhi5PZsotHBGQR0bu6GcuFv1MPlA=; t=1797455627;
+	x=2112815627; b=C3BaoMFvyzwPYnG+Vrt07dpwqxRwd2dNlahRk+xnznxIA3ycw7BpI91EeWZs+
+	A6Yc5wV844oB6kDfi7j2jtp3j9LguURt3Rx6Ox50HwcO30dcPkck5cL2FaJ0C7UVIcznHb6d+Y4u5
+	7lU0V/bgr7DxjU3IO57RzxDvqfKWGnGQC/MA+iutvyAgdQVseAHJAY1SKUTo5dajj4Fb0hx7HCONr
+	SBOIfBO2YX4kxGllVIK82fzcJWtRY/MDOZGWFXSF3Gwis3cM/584j2RN/9IYVmO2ah8lvZfxKX9uH
+	GbzqtustMruuWP28txHlCRJ3w98THa16+VmhSb1E+q2cdwBPaA==;
+Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1] helo=quatroqueijos.cascardo.eti.br)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <cascardo@igalia.com>)
+	id 1xdwJY-000000071Kb-0fhW;
+	Wed, 16 Dec 2026 22:13:32 +0100
+Date: Wed, 16 Dec 2026 18:13:22 -0300
+From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+To: kasong@tencent.com
+Cc: linux-mm@kvack.org, David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>, Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH RFC 7/8] mm/huge_memory: walk the after-split anon folios
+ in reverse order
+Message-ID: <ayL-8uYp7GEgUpL_@quatroqueijos.cascardo.eti.br>
+References: <20261114-swap-thp-split-v1-0-dfa8d4fa448d@tencent.com>
+ <20261114-swap-thp-split-v1-7-dfa8d4fa448d@tencent.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,95 +86,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-b4-msm-gmem-base-a7xx-v3-2-757f87bba9c5@gmail.com>
-References: <20261216-b4-msm-gmem-base-a7xx-v3-0-757f87bba9c5@gmail.com>
-In-Reply-To: <20261216-b4-msm-gmem-base-a7xx-v3-0-757f87bba9c5@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Connor Abbott <cwabbott0@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797455583; l=2418;
- i=cwabbott0@gmail.com; s=20240426; h=from:subject:message-id;
- bh=KWxs3AW4eF87vMnVFcvlg2ClzwcegCpTfLQ6epiNGG0=;
- b=7kmku6O9sIZDsaNTkoR322sRZx6Ke8ZuWASl2EkviZx0rWDa6D+AQCZXMIgicC+cu45/VWgAl
- jMRTDNex6cdC8ijSNItWJIokETnDJnD60XvuJ1EkasxXBn9c0zZrTEj
-X-Developer-Key: i=cwabbott0@gmail.com; a=ed25519;
- pk=dkpOeRSXLzVgqhy0Idr3nsBr4ranyERLMnoAgR4cHmY=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261114-swap-thp-split-v1-7-dfa8d4fa448d@tencent.com>
 
-Use the single source of truth to set it correctly.
+On Sat, Nov 14, 2026 at 05:26:23AM +0800, Kairui Song via B4 Relay wrote:
+> From: Kairui Song <kasong@tencent.com>
+> 
+> Just like the file folio, walk the after-split range with folio_prev()
+> so the pieces are queued in ascending reclaim order where the forward
+> walk left them descending, and the cached "next" goes away. All of its
+> users either expects an ascending or do not care.
+> 
+> Signed-off-by: Kairui Song <kasong@tencent.com>
 
-This changes the value for certain GPUs including all A7xx GPUs after
-A740, and A702:
+As I was working on reproducers for [1], I noticed split folios being
+swapped out-of-order.
 
-- For A740+, we used to return 0 and now we return 16MB.
-- For A702, we used to return 1MB and now we return 0.
+            swap-43      [000] .....    18.058584: mm_vmscan_write_folio: page=(ptrval) pfn=0x3000 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-43      [000] .....    18.058587: mm_vmscan_write_folio: page=(ptrval) pfn=0x31ff flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-43      [000] .....    18.058589: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fe flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-43      [000] .....    18.058591: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fd flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            [...]
+            swap-43      [000] .....    18.059590: mm_vmscan_write_folio: page=(ptrval) pfn=0x3003 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-43      [000] .....    18.059592: mm_vmscan_write_folio: page=(ptrval) pfn=0x3002 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-43      [000] .....    18.059593: mm_vmscan_write_folio: page=(ptrval) pfn=0x3001 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
 
-On A702, we were adding the offset of 1MB incorrectly, but it happened
-to work. Correctly returning 0 shouldn't make anything worse.
+I was working on a fix for that, and was pointed out at this work. So I tested
+patches 1 and 7 (this one), and got a similar result as the fix I was working on:
 
-On A740+, we are supposed to not include the GMEM base in textures that
-read from GMEM, but Mesa accidentally does. However it just so happens
-that the hardware ignores the high bits of the offset, so an offset of
-16MB is large enough that it still works. Mesa will fix this, but we
-won't break old Mesa in practice by returning the correct value.
+            swap-42      [000] .....    15.066417: mm_vmscan_write_folio: page=(ptrval) pfn=0x3000 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-42      [000] .....    15.066420: mm_vmscan_write_folio: page=(ptrval) pfn=0x3001 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-42      [000] .....    15.066421: mm_vmscan_write_folio: page=(ptrval) pfn=0x3002 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-42      [000] .....    15.066423: mm_vmscan_write_folio: page=(ptrval) pfn=0x3003 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            [...]
+            swap-42      [000] .....    15.067372: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fd flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC                                                                                       swap-42      [000] .....    15.067374: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fe flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+            swap-42      [000] .....    15.067375: mm_vmscan_write_folio: page=(ptrval) pfn=0x31ff flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
 
-We bump the version so that new Mesa will know to trust a new-enough
-kernel. Eventually we can drop support for older kernels in Mesa and
-drop the workaround code in Mesa.
+With that, you can add:
 
-Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
----
- drivers/gpu/drm/msm/adreno/adreno_gpu.c | 7 +------
- drivers/gpu/drm/msm/msm_drv.c           | 3 ++-
- 2 files changed, 3 insertions(+), 7 deletions(-)
+Tested-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-index 2c0f4d4dad91..7d424bafeb32 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-@@ -383,12 +383,7 @@ int adreno_get_param(struct msm_gpu *gpu, struct msm_context *ctx,
- 		*value = adreno_gpu->gmem;
- 		return 0;
- 	case MSM_PARAM_GMEM_BASE:
--		if (adreno_gpu->info->family >= ADRENO_8XX_GEN1)
--			*value = SZ_64M;
--		else if (adreno_gpu->info->family >= ADRENO_6XX_GEN3)
--			*value = 0;
--		else
--			*value = 0x100000;
-+		*value = adreno_gpu->gmem_base;
- 		return 0;
- 	case MSM_PARAM_CHIP_ID:
- 		*value = adreno_gpu->chip_id;
-diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-index 42cf102e9fd5..083930a52a9a 100644
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@ -42,9 +42,10 @@
-  * - 1.11.0 - Add wait boost (MSM_WAIT_FENCE_BOOST, MSM_PREP_BOOST)
-  * - 1.12.0 - Add MSM_INFO_SET_METADATA and MSM_INFO_GET_METADATA
-  * - 1.13.0 - Add VM_BIND
-+ * - 1.14.0 - Fix MSM_PARAM_GMEM_BASE
-  */
- #define MSM_VERSION_MAJOR	1
--#define MSM_VERSION_MINOR	13
-+#define MSM_VERSION_MINOR	14
- #define MSM_VERSION_PATCHLEVEL	0
- 
- bool dumpstate;
+Feel free to use these results in the commit message, if you find them
+appropriate.
 
--- 
-2.55.0
+By the way, this happens on 32-bit x86 as that has no THP_SWAP support, but
+I suspect it would happen whenever swap is fragmented enough to not be able
+to allocate room for the full large folio.
 
+Regards.
+Cascardo.
+
+[1] https://lore.kernel.org/linux-mm/20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com/
+
+> ---
+>  mm/huge_memory.c | 18 +++++++++---------
+>  1 file changed, 9 insertions(+), 9 deletions(-)
+> 
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index e16b93318613..2ff201a5e5f3 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -4076,7 +4076,7 @@ static int __folio_freeze_split_anon(struct folio *folio,
+>  	struct folio *end_folio = folio_next(folio);
+>  	struct swap_cluster_info *ci = NULL;
+>  	const int old_order = folio_order(folio);
+> -	struct folio *new_folio, *next;
+> +	struct folio *new_folio;
+>  	struct anon_vma *anon_vma = NULL;
+>  	enum ttu_flags ttu_flags = 0;
+>  	struct lruvec *lruvec;
+> @@ -4137,15 +4137,15 @@ static int __folio_freeze_split_anon(struct folio *folio,
+>  	ret = __split_frozen_folio(folio, new_order, split_at, NULL, split_type);
+>  
+>  	/*
+> -	 * Unfreeze the after-split folios and put them back to the right
+> -	 * place. Keep the head @folio frozen until the end: sub entries
+> -	 * in swap cache must be updated first, so a concurrent
+> -	 * swap_cache_get_folio() cannot return the head folio for a sub
+> -	 * entry (folio_try_get() will fail on the head @folio until unfreeze).
+> +	 * Unfreeze the after-split folios and put them back, keeping @folio
+> +	 * frozen until every sub entry in the swap cache is repointed, so
+> +	 * that a racing swap_cache_get_folio() cannot folio_try_get() the
+> +	 * head.  Backward is also the reclaim order: the pieces queue just
+> +	 * before @folio on the LRU, or at the tail of @list, both drained
+> +	 * from the tail.
+>  	 */
+> -	for (new_folio = folio_next(folio); new_folio != end_folio;
+> -	     new_folio = next) {
+> -		next = folio_next(new_folio);
+> +	for (new_folio = folio_prev(end_folio); new_folio != folio;
+> +	     new_folio = folio_prev(new_folio)) {
+>  		zone_device_private_split_cb(folio, new_folio);
+>  		folio_ref_unfreeze(new_folio,
+>  				   folio_swapcache_ref_count(new_folio) + 1);
+> 
+> -- 
+> 2.56.1
+> 
+> 
+> 
