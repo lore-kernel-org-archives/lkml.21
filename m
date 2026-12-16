@@ -1,95 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426916;
-	b=pGr43onocgI8zobNH4k3hGZzyxT0zy4S4h2JaMjFp+bufJHQUqzm3Fg+k8YttST9MbQE
-	 HA06b40D1pGTe45o6p9yBAenRUVjZt/UEIkMJLs6U8KFMJJkT6rHRHmpozTk68t653yun
-	 V8VhTa/Yo0+RrOvdLy9AnzGV73ZhhPekgCKER5LKGdFfbuo/Jj2kFL2xo4kYwfob/rgmy
-	 PpjqpTtYbfMbxt9oBZSdGU/J0lE9qqyh+cA6x3/f6Bqnye88LzB5XDqMkLAUoqOsPruQT
-	 xZGU2FjLqURcUqPEGYXryR+Z99dRZzjPBw9nwA+qFzE0DpS1DrxQxnmnyxQSno7CxzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426916;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jB2TmYftgq6C3QXv06gNF2GEfhi524/7v8NlRCbaRD4=;
-	b=zhMtnFpchtPw3avz5mrPkDdghSUOzhwU8dA54XG/XcL8cnM3Cg3GRHF36yO1xzArSPaD
-	 LGKwlbo1uq2epxSyF4kzs1xikvcyNq8CW7Noz+dTfW/BimYpyXY2LKemtKC5AxoO3Al0V
-	 kHZa82Vxc+x/2xkFtje28SMwQ8FepchBl50Y92ejUsPXWkXOFyTVFc8l/Two+BCK2h0id
-	 WrB6qfvpvQ9gJsMqlLrJAQ9P7Us4Uv3wdvWQkw9J8KUlCaGelrWzcRMlo6g5e+8XvdUw3
-	 jQewKZxMstDfWQaZDXIU/IBBQqlOgxny1PjL5JZmTDwJK0O6HFQUXVEXPi0WTkkNShg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mY3f+06X;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797426918;
+	b=NpXJVDR9eZD9DCvGnKtz5VrbtbsPmbMtUmKvyXyrHVmxjmWGiHYXqpLybucPlIsHL3Sv
+	 5UvMtBtMrwS5ka7vOTTflHMc29+gfaaxyTUSpGD5+CzSDaaV2cxXvM1QzPMdLUfLqtLlA
+	 Nd0/QRzlcuHx03bUB7xgB5uzMgUdPsTrkmLS2R8G0F6p2SCtUHhNoAIZWoVkKecbG0h9k
+	 wZqs55XcXPkJZrnIxTOQdXPj/10YnNLL5G/9ZyNrhqAtdi7ZqEs3oCD+MJCidKMDg6PFp
+	 LtTgQ7HEQ8LWKt/m9dllOU5bWNDXheptwVO7BO/1VA2zdpHYi1T3dEFRLg87DhoOKCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426918;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5sSnvO9r1gH582pobBBRH3HwSlqLGcpJVeaAVCYHSo8=;
+	b=QI4RK/TOuBUaLOjkBzYWRen8JM5tTUuD6TWYolw/JmkRrad8wAqNvVwtXLXpf/esDFUz
+	 7DxXV6sXGsaodtSq8Di2XmzKY2BUxFixehWtxWEGdm8YMJaDEF1tJbpMV14Wyq11S84D8
+	 MSP5ZXoNqV7ZZ1fQEdKCnRraVLpNHwLh4FuPAVBy5oOvK7bnRrbfzu1lLXX7+mSVvuM90
+	 SfyDR337VX0XqCr53owOG8JOvnfjk08ecViQFhLkOOs8ByYV0Y+etviseIdIHBs4Atxrm
+	 cd4BJPbpcJkou+/hCXrDrW/4XiS9l/e4oN0jKzz/rK5pQ1ZwHIA+pU2ZlhToxZy3cmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="u/VuHtVn";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.50
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazolkn19012050.outbound.protection.outlook.com [52.103.2.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DAF606A332
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4DAF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA738606A336;
+	Wed, 16 Dec 2026 13:15:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA738606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mY3f+06X
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-864d8135184so1101335a34.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:15:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797426915; x=1798031715; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jB2TmYftgq6C3QXv06gNF2GEfhi524/7v8NlRCbaRD4=;
-        b=mY3f+06XbgxQbqYGb5iHZVy6vpSBkTpZqq1FMrParTIavGFzy+nXBQUBviKWLDa7ud
-         aEI/VKpy3t3kVLRAa1kWQIBcz5PFd2WwmpcC6Y5lepIoboVQTndcwv+1lUjBICHj8A9w
-         8m9CQKrd+dXZjkO1mpSI0ZqoWVXRUN3BBWLIueEjxQFUpECuTkTF+OPXhe+TOvsc6CAC
-         NAOC/F01L34v1C6l4aAGzD/vAW4SvtnXPqh/tMQ4fG7abc7jXL/cxhKK8WxcJU0RUf0r
-         Bd0oO91WdMvYZc7shG9EUaDUfDBXobJOqi0GgQF50bkMCMCzla5vv98VzesXTM84Fzp6
-         BZcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797426915; x=1798031715;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jB2TmYftgq6C3QXv06gNF2GEfhi524/7v8NlRCbaRD4=;
-        b=zqGSXCU7ZxHZMACLSzhGzMCtYdWiU3Tln93kXUhLLdNKpofzCowvyqn/DIgzsShEQz
-         eDAVHVTZPJbrdbru1OoYwe9wj+ADhIz3SoTRuosJMlbHzsoxZHdpFvN2xKR7n88gbl4J
-         OFmuQtaohKaD8H9PtI3vvzhUctdQeO7gfWJ+BpaZrbLC4muGtTvJaCzvvlMsOeK0p3gj
-         uyGm5O/JfUuCrvV9oOjCvzWdy84VPBXyfwxb17qFT1DfgCT4NcGjoMRGGwpQzQq+9Oiw
-         G/JklW+/qruRPJpk3zPIj1aqWBW6ML4xtH1uLLVwr3YfG4+eqUwE7R2YW0aCitDOZmc+
-         mBRA==
-X-Forwarded-Encrypted: i=1; AL+hErEifiUOB+iSjcqnK/Nf9hwODDXElm0sSt3J/Kj4DBEov7jn7a61ntABnrUuDcI2nB/JsRWyZwrsgQR4CGs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsYnH6n5u8bCVHXgO4ephNOrP7uACIzIzk7UTKt18eYwKB/V0+
-	P6l4PfJT5tpAP1igMMdMNtRRh164wAoKMfK5d4CPLY+MkatDUiJg3/gJ
-X-Gm-Gg: AZFdTZcujhS7nJ7Bkk9FWMdFPaUiLzuqe/D6QxmPFOc0oCTCV7wuj1N+f07c9X3ju7p
-	2UNU2rI9wmDs1vGfuiXuemTaOaXIOSTARYgUMqHhPB91bDfQo5JdnAL0Bkv4/LocXGkLCpNqLv1
-	2ODNbUG+TAqPCZAzPFWvzK0T/BF8qGQHeB7ya/EA78hgXeZ1CFZyzBYeT8Q/VNB43rwdyf5EAUe
-	G3NLyXXOmiKpuLcQ9u8HWfKOC1x1fuSCoxBLCK5gHIL+N+XnAjx5GLgT83bM+h7whYzPN/fwPjl
-	rCh5uxINxRVh57CLBkPuHJdAaar1IsvcHewftcQbK3z3y+QjHJI7cEvTnPAT3dZ3aAGJdM8xY4P
-	d8tXB02KIU5wm1YVBdy4pTa/Uwo3Hso/RRaPGEW+DIUwPUNrT7Sy9D5VEyfLerD1RSMIZIml8/i
-	fJ3xOPzd91KZmrPHXU1YxXZJEUq/ICtKUABJrqTrs9kFKhmwCx74pBJkvkIBAFkfqH9iRwFiwvn
-	KXc+mFC9F62L8dnO92rAekBfWv1IW7HQCR4Qmg4W155T5E11jGwCAM4onz6nPYxXiky5/kXZztD
-	U5yP/YacI7LW+zIysrzszmQkoHRl4G8h4apaEVB3u1kHdl3s9dPZNmXrVjorIwxOXs0+JafMmm+
-	I8rA1Q9KnP7jnjySzFWSWMiyhHeNyoubna4eOnis19q5OGYCDNdx9SX3+NhnlRoXrz1jGmZrRqT
-	qsJAhfnBI5nCEdNTs=
-X-Received: by 2002:a05:6830:314d:b0:864:4a4f:700 with SMTP id 46e09a7af769-8661976cc6bmr2607012a34.31.1797426914565;
-        Wed, 16 Dec 2026 05:15:14 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961a2b50sm5639171a34.14.2026.12.16.05.15.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:15:14 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:36:12 +0100
-From: Ming Lei <tom.leiming@gmail.com>
-To: shao.mingyin@zte.com.cn
-Cc: axboe@kernel.dk, linux-block@vger.kernel.org, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] ublk: cancel commands left pending during recovery
-Message-ID: <ayKTzIMKpln-n-dD@fedora-laptop>
-References: <202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn>
- <20261215150638636_z2YqVy3AvrARk4IJItSg@zte.com.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=u/VuHtVn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PONMB3WuZKimwzxjRHC5cswBLmYpUZBhV14TiA2hcE1v5ZTWLPv+x2nNUhac8MaPxR3xjdsIkGxpBOxCaAZhZkOKTFD0M7hVCoNj2G/Kk8BejE20FllSrWop6r4jhlmKW5XzOpo9taf2RGXd7RB6coYxw7XV8YcmDh2N//d0BZeFpGfdA7XgaVDzp86BMNnuB9iR8EcD+TmUyJMUdsjH700OeObW0y3AnhiCPEVs3PL/pw0y6+ohp1Svix7KLpoXHz/ZEOhd6pkqNtfGyvINiPYGUf3F3yArYy9+MHBmSzsvWmpud0/5Yt/CiA1e7OlrDSN8wmZ7M3iQkPIJCgQqZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5sSnvO9r1gH582pobBBRH3HwSlqLGcpJVeaAVCYHSo8=;
+ b=sQH26FDCTaSgjPpZzVqiA/OiA/F/9loCH3biEi/QOVmJ3Br+o6L4RP2QLXt/W55qUM0XoTpie5hr6icmSGy422EcJJf0kaoABiOTsVVN/t4q0cEz1f0disAW/YLGjqyCDYRWmIzxWvdeDiPg+xTDQM7I4GqxkkONUT/BS/kRJcfHg4dsSEEhi5nvmpDsvuzzII0OeuJ+cHPHUlurWhXqgNDBgGeI7z91uDtisQPdLZ26oyff1Ey60Z+REnFJiEv/drD+vtaBUqDaGc9cud058+f+1PtZcgefjbjn0PJQ2ELvOmJo9GQyNhMxOha7xf6Jjo9Ocm3mi3cg7qIvSJdO2A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5sSnvO9r1gH582pobBBRH3HwSlqLGcpJVeaAVCYHSo8=;
+ b=u/VuHtVnm8gyqJUH55a+lA+3hl+tRMI5nUIE3MFggQhM2hfbLoqz1Xu1PnWNUkdxzIblpV0aGCtMXej2HFA44AP1WFopXkUbrYrokG+xnBK+fjdQNdVIWxeJB58N+JMahZxUG5Q2QqTL71MmWeO2GPJ7b2rk+uyZomHwB4tFWh3vrrsnM2Sh0hctAiMaE+1Y3UXzk4hLj1NiFRD83EYNFHKVvsGWjcrKCMhTij3sVcKQ4xGVr5nzh5LdfLNPX6Uql+r1RDwYiAirid3zn043C2qKEQuaqnLsEUH+HpZfnbKde44zainPQI+9E4vrUq2Jw6FzNk9cEQaxbILGkKNBdg==
+Received: from DM5PR20MB2134.namprd20.prod.outlook.com (2603:10b6:4:b1::39) by
+ DS0PR20MB5757.namprd20.prod.outlook.com (2603:10b6:8:136::19) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.18; Wed, 16 Dec 2026 13:15:15 +0000
+Received: from DM5PR20MB2134.namprd20.prod.outlook.com
+ ([fe80::e2cb:726e:b28:262f]) by DM5PR20MB2134.namprd20.prod.outlook.com
+ ([fe80::e2cb:726e:b28:262f%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 13:15:15 +0000
+From: chan luna <NicoleBarnes6102@outlook.com>
+To: "olteanv@gmail.com" <olteanv@gmail.com>, "akpm@linux-foundation.org"
+	<akpm@linux-foundation.org>
+CC: Jakub Kicinski <kuba@kernel.org>, "przemyslaw.kitszel@intel.com"
+	<przemyslaw.kitszel@intel.com>, "jacob.e.keller@intel.com"
+	<jacob.e.keller@intel.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH net v2] lib: packing: fix buffer underflow in
+ calculate_box_addr()
+Thread-Topic: [PATCH net v2] lib: packing: fix buffer underflow in
+ calculate_box_addr()
+Thread-Index: AQHdjV9JNvGKEAtV90W86UAzjtA2sw==
+Date: Wed, 16 Dec 2026 13:15:15 +0000
+Message-ID:
+ <DM5PR20MB2134B234F3251239A5187812D25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM5PR20MB2134:EE_|DS0PR20MB5757:EE_
+x-ms-office365-filtering-correlation-id: 460cfa61-59fd-4190-1fb6-08df5b769ffa
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|7071999006|24071999003|15030799006|19101099003|4140399003|25010399006|39105399006|15080799012|20031999006|19110799012|8060799015|31061999003|8062599012|41001999006|24121999003|22091999003|40105399003|260806224601699006|261005200801699003|11120399003|261007181701699018|26121999007|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info:
+ =?gb2312?B?ejZ3dGpLSEdWeithelhPSTFzNGMvbGxNOTlwUWhCMlBPNVh1R3YyS3hxRkhQ?=
+ =?gb2312?B?MkM2OS9CczBPa0YxemVKcmNvMHhSK0xhMEFIQWdteVZUMkN6WXZMQmhXNG5i?=
+ =?gb2312?B?c1B3K1FGOHlXREZicDFHM005R211cjMwL3lHbGU1ZnBFcytISzNESWJwVUlz?=
+ =?gb2312?B?eW5SR2IrMjM4aTRCVnVQODhaYnNWeFpJdmVENStpZFdxbWxYbjBsQWRiZld3?=
+ =?gb2312?B?ZFlSUStVZ0hUdVRRUEVuS0M1cXRJV0F6V0pFRnVxbkZyYVM2N3FKSk52MFBj?=
+ =?gb2312?B?QzMwQVZmSllrUFRwOStLNWNORC9oU0p3UDFHTHdZYXB2L2tGSlFJOGVuMXZo?=
+ =?gb2312?B?NFZuaC9FaXdycDdLUGZBSEw1ZHl6TnpWMVBwbkVlRnlFSENkNnJGOCsxc2Jo?=
+ =?gb2312?B?VlBLbFlscXcvWExYaExML1M4YzdLZXZja1c2bmRiZ1FEWU5WNlZTbnRVT3l4?=
+ =?gb2312?B?QTdHSXEyL21tVmZmUnQ4Nm11bnpyU09Zd25lZVV0ajcrQTBnYlJDZ3kvNWRG?=
+ =?gb2312?B?Rnh2VzVxZkFOVXdyVThhMmQ0VG9FTHROaFBFV29GTStNSVprM0ZjemtjUlk2?=
+ =?gb2312?B?Q3VmSC9CYVlONkRzTzVLeDV2a2Y4Y0s2RFM3a0Vzdk52YURqWTFPZTVwZk82?=
+ =?gb2312?B?TGVIKzlkV2ZDMzVvWTFFYkViWTZmRVhXOWk1WFpzZHh2bTBCNGI0V1N6TjFq?=
+ =?gb2312?B?ZDR5T1J5MTkvclFmVmlhNEhINk54YnQ2VWZ2ME1KY25NYmlGVEFJWkEvY3py?=
+ =?gb2312?B?QVpsbHllemRYYU5xc0RQTWR4bTNqcVUzTTBYQS9SWTlkMkltTS9IU3VLa2pn?=
+ =?gb2312?B?Z1BXZVdXQzFmWDg0NU5OTVB1dlcxcWN3bVZlck4vUSs2dTNsaWxyMmh4d2VY?=
+ =?gb2312?B?NGZxZEhxeWtsSXlKNXR6TmdmblhtNzRoOUZHTWg1K0wvWlFocTA5Uitmcko0?=
+ =?gb2312?B?S0g4RDlZMVRqaTVRU0t1NXFKcEVPQTFwQnBrOUZ3elZEMHd1RHVIMjVHMjNq?=
+ =?gb2312?B?ZlNMbXBDQjhVV3NsTUVycitCdnNxeStYVHdNdWJ3VVNkNmx4UFV6VjZGV2Jz?=
+ =?gb2312?B?R3NCL2R6MVI4M2pSY0lnOUEzV2htRFpXUlVqb3B0Ym1jb0pIZXcwSGQwUGoz?=
+ =?gb2312?B?dWR4WVl0ZWlLOG1FRW5BTGVmTjl0QlFPUUkrTDNEd3BBY1R0TitrRkZvZ3g4?=
+ =?gb2312?B?UXNSYXRUWUlHbGNsZE82SmVOTFl5Tm9oK0VhQWFCclBqdU45bkNrS2Q3MGxN?=
+ =?gb2312?B?VEZQd2ZiaW83ZC9oTjRMa1psOXFubkRobW8xRU51dmp6ZGFYejBjclM2VlQy?=
+ =?gb2312?B?VlVJNytiMm43ZGs0V3dQRWxRNG96QW9ZR1I5QllDSHNZb0dPM2hoY0xKWXhh?=
+ =?gb2312?B?ckhGRXVlSnlqdjBJMU5scWhjRFFNSFFPRlRpZXEyUnhXZXRFRDNORnZRTHpj?=
+ =?gb2312?B?Q3pYRlVrV3dRT0wxdEtWNHk1QmUvOHRlZDNsWktWTk9NcTFKN2tOdC9NcUN5?=
+ =?gb2312?B?ZHBpYVFzY0kxSUdseTcwTTlVTUM5K3Q3VnkxcTN6YTM4RXVpTThJZWFwU2VV?=
+ =?gb2312?B?bEE1dnF6MjZMM2I3NVFNWmdCTzFIUXZ6MTZvb3JoOEFOQ1VIN2k0ZUlKM2ZI?=
+ =?gb2312?B?MVpLZ3ZYNG9Ocnlvc0k1Z3pFdHdaN01aUERCOG15RDd1L1o0dERVeGEzc1oz?=
+ =?gb2312?B?NEU4ZTQrRnZxWk1hU21YckJBKzh1RFU0ZEJkakdYUzEzU2diS00ycnBRazFy?=
+ =?gb2312?Q?SlUq/hHuzLD1/JKHkc=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?Sk9UYVA3VEo0TU8xbXFaQmtSZEorSFZQMlArekNocVVjQ3ZnZkdOa0FOZ1cx?=
+ =?gb2312?B?Rzl1QjhBelVzQXA2V25yOUJqaTRmOFVZTUE3TmhsQWtFa3krOTJGUElwQ0xq?=
+ =?gb2312?B?eW9UcytTaVJpU0NiTmt4UytGWUJXUFlhVlVXSncydm85MTMxRWhxeERLczlX?=
+ =?gb2312?B?Ny85aFRiU3drcVZJSHdNcFUwOHdrTXo5MHUyMi9VWEFjM3lOU2N5cGZJZXlZ?=
+ =?gb2312?B?KzkvM0tjand6ZjVVYmZ0L3VEQmJ4VUlYVXhkN1IwQjlsSUdQbHArM0theVpP?=
+ =?gb2312?B?TXRJb2dGam90aFhVTWZrT21JbENnTHdHWkV5OHlqNHVZaThFUStDQVU1V0t6?=
+ =?gb2312?B?SUVNNXZtQTdxNTdXZUxTZlEzZWsyN29pK2M2NTBIUlhFcUVFaUVaYzBuMlVo?=
+ =?gb2312?B?ZkVFWTlDSkdEa3NSRmdXOVdNbnV5bWRJbXc2VkI3czdXNmQ5SzZzMmxsSHhJ?=
+ =?gb2312?B?MmdLMUJnQ2RWOHZnK2NpSGcxcXEwSDhRSE1kT3dZeXZianM3TTdXVFlsM2h0?=
+ =?gb2312?B?ckxlRHRXZTUwUVhjbkk0dk0yUXZNb3F5YTc0M2lkd0JuWWJZemtqaDNsLzRq?=
+ =?gb2312?B?VUdkcmdBSmJ2Y2RIQmk0d1FMeXM4WDdWZ2k4Lzhpa2hEc2hwRnVSTjA1djZx?=
+ =?gb2312?B?TTRmc2wxTUVBV3FZd1RGYnQ2Ukdzdjh3WlJMQmo2VUdsdDFtb0xoTVV1UlpQ?=
+ =?gb2312?B?V2xGM3RwazlhenFRNUJ6TmxpWUVZeDhpS0srOUR3M3JmSkVML1RETHhtV2NG?=
+ =?gb2312?B?RFdsbi85c3FST0NxSXNzTCtEai9LQ3ZHc2IzelUrYmgxcFBiTk9MUnUvSllE?=
+ =?gb2312?B?VFN1UGZYempSUVBBZmR5cWE2NG93c29aZ2lIMlVqdHJ4MU05bEZ3a1ZqbHRV?=
+ =?gb2312?B?bVdyMnAwYkc3RzdSYndoMnI1NnRiMzBNZXlDbjY5STFFaVZSemhLeWphMVBv?=
+ =?gb2312?B?akFSeEJXY2hBSGtrckRvRHRqNFNkdXgwNzljdDAyRnpTczJiMFFaaVJRRGt4?=
+ =?gb2312?B?cVF1V0NtTjFjVGU4K0EvMENkaDlmeEQyai9NdU0vMnZPV1VBU2h0NmYrNzhP?=
+ =?gb2312?B?ZVpBUTN1NWFSLytxQk0xVXdMREVTZkVPbDNzaFdSYkwyMjBNUi9zUStTNEJr?=
+ =?gb2312?B?ZU5KcS9uTWZRa1hmZStKQnArRWVDakJFVHFvYXg0ZHptSmJJSEhNSmNzOGk2?=
+ =?gb2312?B?ekNJc2xyWUI3YU5jSHhsZU9qQmlERWNwaEM4YTc0TWxJajRhNjVVK0dnN043?=
+ =?gb2312?B?MkxkVWI1UnVDek1nOFRYRC8zSFRDWDN1OTlxOExlWDZteXNmNU5nekFFUVNC?=
+ =?gb2312?B?Z1dKYkY0VCtLOGRST0IvZEJJTEs1bFVsb1RlTHdKNytOQzNML0JpdFNNaDFp?=
+ =?gb2312?B?TU9TSXdJSzBzSzlkUnJsbm5Ob253WDhYM0EvNTRvT0ZYRUs4dnJoaS9GK0FT?=
+ =?gb2312?B?VEQwYW4yd2I1WW16aW4yQ1hxbkxucHVYWkpGVGxZZWwyRXJvNVEwZjduOW93?=
+ =?gb2312?B?V3FWUjFhRlBHREdTbk1sMCtRbVRhcmt3ZVhsUlJqN3hibG1wY3BGRnJJcDkr?=
+ =?gb2312?B?NVYvMU5yUE9ibHF3ZkdhQjZMZVZQVkVCRDZCM3VxTEF4Z0ZjT09jbHpkc0VV?=
+ =?gb2312?B?Z0tsY094RnZKLzkzUkxGZ3RsMTNJY25CVGpNZkxtbzNSTWRpc05QZERwazhi?=
+ =?gb2312?B?dXhmUHhZZXkveW1DTW5GK1NQYnVJbFQzMnJXUlIvWnVHWVZZd0hWV0hHR2Yy?=
+ =?gb2312?B?S3k2Y2dnNGxha0NBWUhFbmRjUUJCOE9ETXFDdnliN0Jqc3hqSGM5YTF2Q3oy?=
+ =?gb2312?B?aHoxaGZUK3VhdU1MMXFjbHJmWHB0czBzTWNXZWx2ZEh3WjY0T09UVG9uS3Jr?=
+ =?gb2312?Q?SIBNcuHlaBk6G?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,279 +171,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215150638636_z2YqVy3AvrARk4IJItSg@zte.com.cn>
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM5PR20MB2134.namprd20.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 460cfa61-59fd-4190-1fb6-08df5b769ffa
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 13:15:15.7615
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR20MB5757
 
-Hi Shao,
-
-Thanks for the report and fix!
-
-On Tue, Dec 15, 2026 at 03:06:38PM +0800, shao.mingyin@zte.com.cn wrote:
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
-> 
-> Commit b79225a8965f ("ublk: cancel commits arriving after the quiesce
-> scan") handles a COMMIT_AND_FETCH_REQ that arrives after cancellation
-> scans its tag. Two paths can still leave the server waiting for a
-> completion and keep the device from reaching QUIESCED.
- 
-Both are real, I can reproduce them with the test in patch 2.
-
-But they have one cause, the same as the late COMMIT fixed by
-b79225a8965f: QUIESCE_DEV scans while ublk server still owns requests.
-ublk_wait_for_idle_io() should prevent that, and it never waits:
-blk_mq_tagset_busy_iter() only walks started requests, and
-ublk_count_busy_req() only counts the ones which are not started.
-
-So I'd rather fix the wait, instead of manipulating io->flags in
-->queue_rq() code path, which is too fragile to go.
-
-Can you take a look at the following fix? Follows the core ideas:
-
-    - quiesce the queue and wait until no request is started, then set
-      ->canceling before unquiescing. A request is started as long as ublk
-      server owns it or task work is queued for it, so every fetched
-      command is held by the driver now. If the wait fails, nothing has
-      been changed.
-
-    - cancel with 'drained' set: after the drain a started request is only
-      on its way from ublk_prep_req() to __ublk_abort_rq(), and skipping
-      its command would leave it pending for ever.
-
-    - pin ublk char device over the cancel, as ublk_stop_dev() does, so it
-      can't meet the commands of a new ublk server.
-
-    - synchronize_rcu() before the cancel, so that a command stored just
-      before its request went idle is visible to the scan.
-
-
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 0699f22714fd..cda6f5f89046 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -2805,7 +2805,7 @@ static void ublk_start_cancel(struct ublk_device *ub)
- }
- 
- static void ublk_cancel_cmd(struct ublk_queue *ubq, u16 tag,
--		unsigned int issue_flags)
-+		unsigned int issue_flags, bool drained)
- {
- 	struct ublk_io *io = &ubq->ios[tag];
- 	struct ublk_device *ub = ubq->dev;
-@@ -2825,9 +2825,13 @@ static void ublk_cancel_cmd(struct ublk_queue *ubq, u16 tag,
- 	 * then this uring_cmd is canceled next time, or it will be done in
- 	 * task work function ublk_dispatch_req() because io_uring guarantees
- 	 * that ublk_dispatch_req() is always called
-+	 *
-+	 * @drained: no request was started when ->canceling got set, so no
-+	 * such task work exists, and a request seen started here is only
-+	 * heading to __ublk_abort_rq(). Don't skip its command.
- 	 */
- 	req = blk_mq_tag_to_rq(ub->tag_set.tags[ubq->q_id], tag);
--	if (req && blk_mq_request_started(req) && req->tag == tag)
-+	if (!drained && req && blk_mq_request_started(req) && req->tag == tag)
- 		return;
- 
- 	spin_lock(&ubq->cancel_lock);
-@@ -2944,7 +2948,7 @@ static void ublk_uring_cmd_cancel_fn(struct io_uring_cmd *cmd,
- 	/* NULL if a cancel from the control path took it meanwhile */
- 	cur = READ_ONCE(io->cmd);
- 	WARN_ON_ONCE(cur && cur != cmd);
--	ublk_cancel_cmd(ubq, pdu->tag, issue_flags);
-+	ublk_cancel_cmd(ubq, pdu->tag, issue_flags, false);
- }
- 
- static inline bool ublk_queue_ready(const struct ublk_queue *ubq)
-@@ -2957,7 +2961,7 @@ static inline bool ublk_dev_ready(const struct ublk_device *ub)
- 	return ub->nr_queue_ready == ub->dev_info.nr_hw_queues;
- }
- 
--static void ublk_cancel_queue(struct ublk_queue *ubq)
-+static void ublk_cancel_queue(struct ublk_queue *ubq, bool drained)
- {
- 	u16 i;
- 
-@@ -2967,16 +2971,16 @@ static void ublk_cancel_queue(struct ublk_queue *ubq)
- 	}
- 
- 	for (i = 0; i < ubq->q_depth; i++)
--		ublk_cancel_cmd(ubq, i, IO_URING_F_UNLOCKED);
-+		ublk_cancel_cmd(ubq, i, IO_URING_F_UNLOCKED, drained);
- }
- 
- /* Cancel all pending commands, must be called after del_gendisk() returns */
--static void ublk_cancel_dev(struct ublk_device *ub)
-+static void ublk_cancel_dev(struct ublk_device *ub, bool drained)
- {
- 	u16 i;
- 
- 	for (i = 0; i < ub->dev_info.nr_hw_queues; i++)
--		ublk_cancel_queue(ublk_get_queue(ub, i));
-+		ublk_cancel_queue(ublk_get_queue(ub, i), drained);
- }
- 
- static bool ublk_check_inflight_rq(struct request *rq, void *data)
-@@ -3100,7 +3104,7 @@ static void ublk_stop_dev(struct ublk_device *ub)
- 
- 	/* wake a START_DEV waiting for the device to get ready */
- 	wake_up_var(&ub->nr_queue_ready);
--	ublk_cancel_dev(ub);
-+	ublk_cancel_dev(ub, false);
- 	__fput_sync(file);
- }
- 
-@@ -5372,37 +5376,30 @@ static int ublk_ctrl_set_size(struct ublk_device *ub, const struct ublksrv_ctrl_
- 	return ret;
- }
- 
--struct count_busy {
--	const struct ublk_queue *ubq;
--	u16 nr_busy;
--};
--
--static bool ublk_count_busy_req(struct request *rq, void *data)
-+static bool ublk_req_started(struct request *rq, void *data)
- {
--	struct count_busy *idle = data;
--
--	if (!blk_mq_request_started(rq) && rq->mq_hctx->driver_data == idle->ubq)
--		idle->nr_busy += 1;
--	return true;
-+	*(bool *)data = true;
-+	return false;
- }
- 
--/* uring_cmd is guaranteed to be active if the associated request is idle */
--static bool ubq_has_idle_io(const struct ublk_queue *ubq)
-+/* blk_mq_tagset_busy_iter() only walks started requests */
-+static bool ublk_has_started_req(struct ublk_device *ub)
- {
--	struct count_busy data = {
--		.ubq = ubq,
--	};
-+	bool started = false;
- 
--	blk_mq_tagset_busy_iter(&ubq->dev->tag_set, ublk_count_busy_req, &data);
--	return data.nr_busy < ubq->q_depth;
-+	blk_mq_tagset_busy_iter(&ub->tag_set, ublk_req_started, &started);
-+	return started;
- }
- 
--/* Wait until each hw queue has at least one idle IO */
-+/*
-+ * Wait until no request is started; the caller keeps the queue quiesced.
-+ * A request stays started while ublk server owns it or task work is queued
-+ * for it, so afterwards every fetched command is held by the driver.
-+ */
- static int ublk_wait_for_idle_io(struct ublk_device *ub,
- 				 unsigned int timeout_ms)
- {
- 	unsigned int elapsed = 0;
--	int ret;
- 
- 	/*
- 	 * For UBLK_F_BATCH_IO ublk server can get notified with existing
-@@ -5411,34 +5408,15 @@ static int ublk_wait_for_idle_io(struct ublk_device *ub,
- 	if (ublk_dev_support_batch_io(ub))
- 		return 0;
- 
--	while (elapsed < timeout_ms && !signal_pending(current)) {
--		u16 i, queues_cancelable = 0;
--
--		for (i = 0; i < ub->dev_info.nr_hw_queues; i++) {
--			struct ublk_queue *ubq = ublk_get_queue(ub, i);
--
--			queues_cancelable += !!ubq_has_idle_io(ubq);
--		}
--
--		/*
--		 * Each queue needs at least one active command for
--		 * notifying ublk server
--		 */
--		if (queues_cancelable == ub->dev_info.nr_hw_queues)
--			break;
--
-+	while (ublk_has_started_req(ub)) {
-+		if (signal_pending(current))
-+			return -EINTR;
-+		if (elapsed >= timeout_ms)
-+			return -EBUSY;
- 		msleep(UBLK_REQUEUE_DELAY_MS);
- 		elapsed += UBLK_REQUEUE_DELAY_MS;
- 	}
--
--	if (signal_pending(current))
--		ret = -EINTR;
--	else if (elapsed >= timeout_ms)
--		ret = -EBUSY;
--	else
--		ret = 0;
--
--	return ret;
-+	return 0;
- }
- 
- static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
-@@ -5446,6 +5424,7 @@ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
- {
- 	/* zero means wait forever */
- 	u64 timeout_ms = header->data[0];
-+	struct file *file = NULL;
- 	struct gendisk *disk;
- 	int ret = -ENODEV;
- 
-@@ -5464,25 +5443,40 @@ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
- 	if (ub->dev_info.state != UBLK_S_DEV_LIVE)
- 		goto put_disk;
- 
--	/* Mark the device as canceling */
--	mutex_lock(&ub->cancel_mutex);
--	blk_mq_quiesce_queue(disk->queue);
--	ublk_set_canceling(ub, true);
--	blk_mq_unquiesce_queue(disk->queue);
--	mutex_unlock(&ub->cancel_mutex);
--
- 	if (!timeout_ms)
- 		timeout_ms = UINT_MAX;
-+
-+	/*
-+	 * Commands are canceled once, so drain the requests owned by ublk
-+	 * server first: a command sent for one of them later would never
-+	 * be canceled. Stay quiesced until ->canceling is set, so none is
-+	 * handed out in between; a failed drain changes nothing.
-+	 */
-+	blk_mq_quiesce_queue(disk->queue);
- 	ret = ublk_wait_for_idle_io(ub, timeout_ms);
-+	if (!ret) {
-+		mutex_lock(&ub->cancel_mutex);
-+		ublk_set_canceling(ub, true);
-+		mutex_unlock(&ub->cancel_mutex);
-+		/* no release, so no new ublk server, until the cancel is done */
-+		file = ublk_get_ch_file(ub);
-+	}
-+	blk_mq_unquiesce_queue(disk->queue);
- 
- put_disk:
- 	ublk_put_disk(disk);
- unlock:
- 	mutex_unlock(&ub->mutex);
- 
--	/* Cancel pending uring_cmd */
--	if (!ret)
--		ublk_cancel_dev(ub);
-+	/* Cancel pending uring_cmd, without ub->mutex: see ublk_stop_dev() */
-+	if (!ret) {
-+		/* make a command stored before its request went idle visible */
-+		if (file)
-+			synchronize_rcu();
-+		ublk_cancel_dev(ub, !!file);
-+	}
-+	if (file)
-+		fput(file);
- 	return ret;
- }
- 
-
-
-Thanks,
-Ming
+RnJvbTogbHVuYSBjaGFuIDxuaWNvbGViYXJuZXM2MTAyQG91dGxvb2suY29tPgoKY2FsY3VsYXRl
+X2JveF9hZGRyKCkgY29tcHV0ZXMgb2Zmc2V0X29mX2dyb3VwIGFzCmxlbiAtICgodGhpc19ncm91
+cCArIDEpICogNCkgd2hlbiBRVUlSS19MU1czMl9JU19GSVJTVCBpcyBjbGVhci4gV2hlbgpsZW4g
+aXMgbm90IGEgbXVsdGlwbGUgb2YgNCwgYnl0ZXMgaW4gdGhlIHRydW5jYXRlZCBtb3N0IHNpZ25p
+ZmljYW50Cmdyb3VwIHNhdGlzZnkgKHRoaXNfZ3JvdXAgKyAxKSAqIDQgPiBsZW4uIFRoZSBzdWJ0
+cmFjdGlvbiB0aGVuCnVuZGVyZmxvd3Mgc2l6ZV90LgoKV2l0aCBRVUlSS19MSVRUTEVfRU5ESUFO
+IHNldCwgYWRkaW5nIG9mZnNldF9pbl9ncm91cCBwcm9kdWNlcyBhIHdyYXBwZWQKaW5kZXggYmVm
+b3JlIHBidWYuIF9fcGFjaygpIGFuZCBfX3VucGFjaygpIHRoZW4gYWNjZXNzIG1lbW9yeSBiZWZv
+cmUKcGJ1ZiBhbmQgc2hpZnQgdGhlIHJlbWFpbmluZyBieXRlcyBvZiB0aGF0IGdyb3VwLiBXaXRo
+b3V0ClFVSVJLX0xJVFRMRV9FTkRJQU4sIHRoZSB1bmRlcmZsb3cgY2FuY2VscyBkdXJpbmcgdW5z
+aWduZWQgd3JhcGFyb3VuZAphbmQgbGVhdmVzIHRoZSBjb21wdXRlZCBvZmZzZXQgaW5zaWRlIHBi
+dWYuCgpDb21wdXRlIGdyb3VwX3NpemUgYXMgbWluKDQsIGxlbiAtIHRoaXNfZ3JvdXAgKiA0KSBi
+ZWZvcmUgc2VsZWN0aW5nCm9mZnNldF9vZl9ncm91cC4gV2hlbiBRVUlSS19MU1czMl9JU19GSVJT
+VCBpcyBjbGVhciwgc2V0Cm9mZnNldF9vZl9ncm91cCB0byBsZW4gLSB0aGlzX2dyb3VwICogNCAt
+IGdyb3VwX3NpemUuIEV2ZXJ5IGNvbXB1dGVkCmFkZHJlc3Mgc3RheXMgaW5zaWRlIHBidWYsIGFu
+ZCBsYXlvdXRzIGZvciA0LWJ5dGUtYWxpZ25lZCBidWZmZXJzLApRVUlSS19MU1czMl9JU19GSVJT
+VCwgYW5kIGJpZy1lbmRpYW4gd29yZHMgc3RheSB1bmNoYW5nZWQuCgpGb3VuZCBieSBjb2RlIGlu
+c3BlY3Rpb24gYW5kIHZlcmlmaWVkIHdpdGggbmV3IEtVbml0IHRlc3QgY2FzZXMgZm9yCm5vbi00
+LWJ5dGUtYWxpZ25lZCBidWZmZXJzIHRvdWNoaW5nIHRoZSB0cnVuY2F0ZWQgbW9zdCBzaWduaWZp
+Y2FudApncm91cC4KCkZpeGVzOiBhNjM2YmE1ZTg2ODIgKCJsaWI6IHBhY2tpbmc6IGFkanVzdCBk
+ZWZpbml0aW9ucyBhbmQgaW1wbGVtZW50YXRpb24gZm9yIGFyYml0cmFyeSBidWZmZXIgbGVuZ3Ro
+cyIpClNpZ25lZC1vZmYtYnk6IGx1bmEgY2hhbiA8bmljb2xlYmFybmVzNjEwMkBvdXRsb29rLmNv
+bT4KLS0tCkNoYW5nZXMgaW4gdjI6Ci0gQWRkIG1pc3NpbmcgQ0NzIChKYWt1YiBLaWNpbnNraSwg
+UHJ6ZW1layBLaXRzemVsLCBKYWNvYiBLZWxsZXIpLgotIFN0YXRlIGhvdyB0aGUgYnVnIHdhcyBk
+aXNjb3ZlcmVkIGluIHRoZSBjb21taXQgZGVzY3JpcHRpb24uCi0gVXBkYXRlIGF1dGhvciBhbmQg
+U2lnbmVkLW9mZi1ieSBuYW1lIGFuZCBkcm9wIG5vbi1jb2RlIG5vdGVzLgoKVGVzdGVkIG9uIFJJ
+U0MtViBRRU1VIHZpcnQgd2l0aCBLQVNBTiBhbmQgbG9ja2RlcCBlbmFibGVkOyBhbGwgOTIKcGFj
+a2luZyBLVW5pdCB0ZXN0IGNhc2VzIHBhc3MuCgogbGliL3BhY2tpbmcuYyAgICAgIHwgIDYgKy0t
+CiBsaWIvcGFja2luZ190ZXN0LmMgfCA5MyArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKysrKysrKysrKysrCiAyIGZpbGVzIGNoYW5nZWQsIDk1IGluc2VydGlvbnMoKyksIDQgZGVs
+ZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvbGliL3BhY2tpbmcuYyBiL2xpYi9wYWNraW5nLmMKaW5k
+ZXggYmIxNjQzZDllLi44ZGFmMTk0ODkgMTAwNjQ0Ci0tLSBhL2xpYi9wYWNraW5nLmMKKysrIGIv
+bGliL3BhY2tpbmcuYwpAQCAtNjEsMTQgKzYxLDEyIEBACiBzdGF0aWMgc2l6ZV90IGNhbGN1bGF0
+ZV9ib3hfYWRkcihzaXplX3QgYm94LCBzaXplX3QgbGVuLCB1OCBxdWlya3MpCiB7CiAJc2l6ZV90
+IG9mZnNldF9vZl9ncm91cCwgb2Zmc2V0X2luX2dyb3VwLCB0aGlzX2dyb3VwID0gYm94IC8gNDsK
+LQlzaXplX3QgZ3JvdXBfc2l6ZTsKKwlzaXplX3QgZ3JvdXBfc2l6ZSA9IG1pbig0LCBsZW4gLSB0
+aGlzX2dyb3VwICogNCk7CiAKIAlpZiAocXVpcmtzICYgUVVJUktfTFNXMzJfSVNfRklSU1QpCiAJ
+CW9mZnNldF9vZl9ncm91cCA9IHRoaXNfZ3JvdXAgKiA0OwogCWVsc2UKLQkJb2Zmc2V0X29mX2dy
+b3VwID0gbGVuIC0gKCh0aGlzX2dyb3VwICsgMSkgKiA0KTsKLQotCWdyb3VwX3NpemUgPSBtaW4o
+NCwgbGVuIC0gb2Zmc2V0X29mX2dyb3VwKTsKKwkJb2Zmc2V0X29mX2dyb3VwID0gbGVuIC0gdGhp
+c19ncm91cCAqIDQgLSBncm91cF9zaXplOwogCiAJaWYgKHF1aXJrcyAmIFFVSVJLX0xJVFRMRV9F
+TkRJQU4pCiAJCW9mZnNldF9pbl9ncm91cCA9IGJveCAtIHRoaXNfZ3JvdXAgKiA0OwpkaWZmIC0t
+Z2l0IGEvbGliL3BhY2tpbmdfdGVzdC5jIGIvbGliL3BhY2tpbmdfdGVzdC5jCmluZGV4IGNlM2I4
+M2QzMy4uMzNlNjliYzNkIDEwMDY0NAotLS0gYS9saWIvcGFja2luZ190ZXN0LmMKKysrIGIvbGli
+L3BhY2tpbmdfdGVzdC5jCkBAIC0zNjQsNiArMzY0LDk5IEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3Qg
+cGFja2luZ190ZXN0X2Nhc2UgY2FzZXNbXSA9IHsKIAkJLmVuZF9iaXQgPSA0MywKIAkJLnF1aXJr
+cyA9IFFVSVJLX01TQl9PTl9USEVfUklHSFQgfCBRVUlSS19MU1czMl9JU19GSVJTVCB8IFFVSVJL
+X0xJVFRMRV9FTkRJQU4sCiAJfSwKKwkvKiBUaGVzZSB0ZXN0cyBwYWNrIGFuZCB1bnBhY2sgZmll
+bGRzIHRvdWNoaW5nIHRoZSB0cnVuY2F0ZWQgbW9zdAorCSAqIHNpZ25pZmljYW50IGdyb3VwIG9m
+IG5vbi00LWJ5dGUtYWxpZ25lZCBidWZmZXJzLgorCSAqLworCXsKKwkJLmRlc2MgPSAibGl0dGxl
+IGVuZGlhbiB3b3JkcywgMSBieXRlIiwKKwkJUEJVRigweGFiKSwKKwkJLnV2YWwgPSAweGFiLAor
+CQkuc3RhcnRfYml0ID0gNywKKwkJLmVuZF9iaXQgPSAwLAorCQkucXVpcmtzID0gUVVJUktfTElU
+VExFX0VORElBTiwKKwl9LAorCXsKKwkJLmRlc2MgPSAibGl0dGxlIGVuZGlhbiB3b3JkcywgMiBi
+eXRlcyIsCisJCVBCVUYoMHhjZCwgMHhhYiksCisJCS51dmFsID0gMHhhYmNkLAorCQkuc3RhcnRf
+Yml0ID0gMTUsCisJCS5lbmRfYml0ID0gMCwKKwkJLnF1aXJrcyA9IFFVSVJLX0xJVFRMRV9FTkRJ
+QU4sCisJfSwKKwl7CisJCS5kZXNjID0gImxpdHRsZSBlbmRpYW4gd29yZHMsIDMgYnl0ZXMiLAor
+CQlQQlVGKDB4ZWYsIDB4Y2QsIDB4YWIpLAorCQkudXZhbCA9IDB4YWJjZGVmLAorCQkuc3RhcnRf
+Yml0ID0gMjMsCisJCS5lbmRfYml0ID0gMCwKKwkJLnF1aXJrcyA9IFFVSVJLX0xJVFRMRV9FTkRJ
+QU4sCisJfSwKKwl7CisJCS5kZXNjID0gImxpdHRsZSBlbmRpYW4gd29yZHMsIDUgYnl0ZXMiLAor
+CQlQQlVGKDB4MTEsIDB4NTUsIDB4NDQsIDB4MzMsIDB4MjIpLAorCQkudXZhbCA9IDB4MTEyMjMz
+NDQ1NSwKKwkJLnN0YXJ0X2JpdCA9IDM5LAorCQkuZW5kX2JpdCA9IDAsCisJCS5xdWlya3MgPSBR
+VUlSS19MSVRUTEVfRU5ESUFOLAorCX0sCisJeworCQkuZGVzYyA9ICJsaXR0bGUgZW5kaWFuIHdv
+cmRzLCA2IGJ5dGVzIiwKKwkJUEJVRigweDIyLCAweDExLCAweDY2LCAweDU1LCAweDQ0LCAweDMz
+KSwKKwkJLnV2YWwgPSAweDExMjIzMzQ0NTU2NiwKKwkJLnN0YXJ0X2JpdCA9IDQ3LAorCQkuZW5k
+X2JpdCA9IDAsCisJCS5xdWlya3MgPSBRVUlSS19MSVRUTEVfRU5ESUFOLAorCX0sCisJeworCQku
+ZGVzYyA9ICJsaXR0bGUgZW5kaWFuIHdvcmRzLCA3IGJ5dGVzIiwKKwkJUEJVRigweDMzLCAweDIy
+LCAweDExLCAweDc3LCAweDY2LCAweDU1LCAweDQ0KSwKKwkJLnV2YWwgPSAweDExMjIzMzQ0NTU2
+Njc3LAorCQkuc3RhcnRfYml0ID0gNTUsCisJCS5lbmRfYml0ID0gMCwKKwkJLnF1aXJrcyA9IFFV
+SVJLX0xJVFRMRV9FTkRJQU4sCisJfSwKKwl7CisJCS5kZXNjID0gImxpdHRsZSBlbmRpYW4gd29y
+ZHMsIDE4IGJ5dGVzLCB0b3AgYml0cyIsCisJCVBCVUYoMHhmZSwgMHhjYSwgMHhlZiwgMHhiZSwg
+MHhhZCwgMHhkZSwgMHgwMCwgMHgwMCwKKwkJICAgICAweGZlLCAweGNhLCAweDAwLCAweDAwLCAw
+eDAwLCAweDAwLCAweDAwLCAweDAwLAorCQkgICAgIDB4MDAsIDB4MDApLAorCQkudXZhbCA9IDB4
+Y2FmZWRlYWRiZWVmY2FmZSwKKwkJLnN0YXJ0X2JpdCA9IDE0MywKKwkJLmVuZF9iaXQgPSA4MCwK
+KwkJLnF1aXJrcyA9IFFVSVJLX0xJVFRMRV9FTkRJQU4sCisJfSwKKwl7CisJCS5kZXNjID0gIm1z
+YiByaWdodCArIGxpdHRsZSBlbmRpYW4gd29yZHMsIDcgYnl0ZXMiLAorCQlQQlVGKDB4Y2MsIDB4
+NDQsIDB4ODgsIDB4ZWUsIDB4NjYsIDB4YWEsIDB4MjIpLAorCQkudXZhbCA9IDB4MTEyMjMzNDQ1
+NTY2NzcsCisJCS5zdGFydF9iaXQgPSA1NSwKKwkJLmVuZF9iaXQgPSAwLAorCQkucXVpcmtzID0g
+UVVJUktfTVNCX09OX1RIRV9SSUdIVCB8IFFVSVJLX0xJVFRMRV9FTkRJQU4sCisJfSwKKwl7CisJ
+CS5kZXNjID0gIm5vIHF1aXJrcywgNyBieXRlcyIsCisJCVBCVUYoMHgxMSwgMHgyMiwgMHgzMywg
+MHg0NCwgMHg1NSwgMHg2NiwgMHg3NyksCisJCS51dmFsID0gMHgxMTIyMzM0NDU1NjY3NywKKwkJ
+LnN0YXJ0X2JpdCA9IDU1LAorCQkuZW5kX2JpdCA9IDAsCisJCS5xdWlya3MgPSBOT19RVUlSS1Ms
+CisJfSwKKwl7CisJCS5kZXNjID0gImxzdzMyIGZpcnN0LCA3IGJ5dGVzIiwKKwkJUEJVRigweDQ0
+LCAweDU1LCAweDY2LCAweDc3LCAweDExLCAweDIyLCAweDMzKSwKKwkJLnV2YWwgPSAweDExMjIz
+MzQ0NTU2Njc3LAorCQkuc3RhcnRfYml0ID0gNTUsCisJCS5lbmRfYml0ID0gMCwKKwkJLnF1aXJr
+cyA9IFFVSVJLX0xTVzMyX0lTX0ZJUlNULAorCX0sCisJeworCQkuZGVzYyA9ICJsc3czMiBmaXJz
+dCArIGxpdHRsZSBlbmRpYW4gd29yZHMsIDcgYnl0ZXMiLAorCQlQQlVGKDB4NzcsIDB4NjYsIDB4
+NTUsIDB4NDQsIDB4MzMsIDB4MjIsIDB4MTEpLAorCQkudXZhbCA9IDB4MTEyMjMzNDQ1NTY2Nzcs
+CisJCS5zdGFydF9iaXQgPSA1NSwKKwkJLmVuZF9iaXQgPSAwLAorCQkucXVpcmtzID0gUVVJUktf
+TFNXMzJfSVNfRklSU1QgfCBRVUlSS19MSVRUTEVfRU5ESUFOLAorCX0sCiB9OwogCiBLVU5JVF9B
+UlJBWV9QQVJBTV9ERVNDKHBhY2tpbmcsIGNhc2VzLCBkZXNjKTsKCmJhc2UtY29tbWl0OiBlMWE5
+M2MxOTE4MzA2NzQ4YTQ0Y2JhOTNmZGIzYWNjMGNiZmMyYzY4Cg==
