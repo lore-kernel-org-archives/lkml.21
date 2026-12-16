@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797462033;
-	b=PZBzBBJ7yFkSKawlYHsIkjXgue8vxE1g99298bUwh0qsbpX2RuU9+AsbibEbDcfFTWUw
-	 rXjMCpxmL7OJZdNi9qKh+DyuCtC/MyFw8sCacv4c57mLzZ+m6O5RrZ3X4suW7CRXety3m
-	 t3ojEN7KMs+oeGqDX4jOrWDKeo/uGOfcFVgABSWhlh6qQ1XE+xTAqmaHo7ohY1XQrpIE+
-	 BRZRkV7BwyM24ldC49LMIkZl7MYiarrdsmHsvpPTDAPoJPTmo4X/3JQQlSjbwepbQDJWI
-	 /cB7qhJJ/GNTTb/q8F1Pbc+5Pc529zaxzK1AWKPwN3a7zULog7Eqgjuecb6vy+BDRYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462033;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=gAgXYEg4Bz4JV4rKVCUaMFEdLvJ9VKs7MLEdbyzngjg=;
-	b=u2ZPJ0kVk/tnOtaD3dWlRwd1QElXuGOYhvkwzP5D322WRR5mCuIzfJqSbfBiWCu1lqad
-	 POImuDJDUN6jYXvJohfRP00fDGxkoDKNsQmgsDYAqbzdZc57MUKU7e1s5e4JdPcfrpUgE
-	 MKTRKBHcerq1ppUIYY0SK9N40O4r2d+FMOQ1c3HS8l6fqsSzrMnccwiWob7iJtoQZxmZS
-	 yCn8gzg+tWFCutScYFsx8I8Xf/htiLC3tIhR9Qyqw9gE/UFAoku9DUWGjqYRz4BP+FKxg
-	 3+Xwj/NnvKbGfdjrQ9ZVuq07AlqlzwKZ6IGA1Zu27b7yll940wg4R4PFbnpJbXwCqhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b6Tqu8HC;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFB69606A329
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB69606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797462034;
+	b=DTSfVmvDraTAmuA5hRHetYXLDneqdeJepW8OadQNznzrVSpV+WdsMOiRLbgjmMwiYdq4
+	 gwjOa7SnjMDsi1ChGmE1+srQq+wcuJ0IOvGRcVABeL+Vxb5Ufhl0sYiEpSAjF9oV3JySn
+	 V2BuaE0JE+pf2cLr+/WW2tc3gCi4BkfNrHmB58kRELRIxrcwHhrWkbp385hRRAyEFae4M
+	 OQBjKH/5zy05fbACAh4xnUQtLrdejq5T3phPDhADiH9cNdZgFGNnRjirUMmnv15D8xkj5
+	 BmtIpNUMDcCclq/nc7QtVlh6h0ydcD6Uoh7yBthnEomxdeDka8oDTC5UMP1+I8vm8Bw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462034;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
+	b=VtxiKzpFQnfxdFvFdI5Q2T46ZKecT1m4bVJOXhxSSRUs7ul07SXn+H7cHNt86UYPwq2m
+	 CIYiMsg13LYaivZvgGHqypqcVXzESdOrFVXqEywk8ZSMy8GmGnvFsMpglOqSYW+VUzwpH
+	 sUp9OupVSkwbKozoWKoFOeCHjAW4kHbgj00qaLeWujRowG1ivIxQJlA2OBLxsvHfnTlYB
+	 QfMwZpb/7eSQ2kyEkgxadpZyHDEmill37gkKXPyJb6GrezamUATM489rL8ZZjEtICJdwZ
+	 tEHh8/OZX+VSosH7NH6aAo5mLN0qT8+Io13xQgXL1fCxeB31ejiRk2riRX9v8X/dPNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Kny8goTU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2549A606A324;
+	Wed, 16 Dec 2026 23:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2549A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b6Tqu8HC
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 351661AC1
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:00:29 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A04E73F628
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:00:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797462031; bh=/PFRdIh8cHnNh2o0baU3EhFjC4lt5f1xR0J9JiyUhKQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=b6Tqu8HC/FHajLv5InGa04ahA7Biw1Prmqp6B67AwA/jfnezn+fPr0LC2I7ajAkZi
-	 iPLFt5QlImAqNssiBbrzUb278bFK5jz4njYfABNmitEA40AiVY/y1kN7+oSOS37Woa
-	 nRxYPeLqPO0yCtoN2ltn9a/T91q54QeRaFqVEGUc=
-Date: Wed, 16 Dec 2026 23:00:22 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Laura Nao <laura.nao@collabora.com>
-Cc: akash.goel@arm.com, aliceryhl@google.com, boris.brezillon@collabora.com,
-	chris.diamand@arm.com, daniel.almeida@collabora.com,
-	dri-devel@lists.freedesktop.org, florent.tomasin@arm.com,
-	karunika.choo@arm.com, linux-kernel@vger.kernel.org,
-	lukas.zapolskas@arm.com, rust-for-linux@vger.kernel.org,
-	steven.price@arm.com
-Subject: Re: [RFC PATCH 5/5] drm/panthor: Add support for FW2.0
-Message-ID: <ayMYBmVjxaKoVVBN@e142607>
-References: <20261211173508.259296-6-liviu.dudau@arm.com>
- <20261216154800.86568-1-laura.nao@collabora.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Kny8goTU
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BB83F2019BD;
+	Thu, 17 Dec 2026 00:00:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797462026;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
+	b=Kny8goTUfaw/B7mR/HBBNwfAJWObf0VYFsa8itQUs3ug1PSetvCmj63PCF1yZ3YrFgxAjT
+	L5gulVdwt/EbHVrVzkzatViNlTEoGDCp3FQBfgjau3J/fzzt380h3dJAHeKb22O9CMvPtG
+	aKmTQhzRCR+N4ZLibKklCx8CzrRA0jcs8c1CoL3kgBQE4iPF3aF7JrSQQ/C1e/yRqq47fx
+	UNIOcLcipDY8op2/zjVDzJsZxIJ5TwGaBhrBUYK947Tti+kuHLhYcaPk7iDp95dwXzETc4
+	7AtnClV/fYpiRnwKjO9FHsrqopUZ4sU+xh0nM1v8TwbNOH5G1iOca1ou3G69Gw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797462026;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
+	b=fm4Xyss+R5pr7wM2c2pcM5k/gogj2aPSbEGVCY4p5qA/0AigFw9Mz4OKk0jYs7zPM2Lx0c
+	FnXfoqhDnEq9LXw8vzzMFmC46lUf43sQTKXhIpES3Ez0qQmmM5+9FSOT1cmE5T3mi1TsOx
+	+byJfsVChadw8pSEDshKnRDwfK3bTBk1FSg/Bsq4o1NgalYqcpwdX9SlLoV+n5GK3MobLf
+	P/jahD/eDBxaVaN6+rBRiYGAXcjsubZFWrxFwJcvRSh659IKBSE2UxqtCj3Usr1Qc8SL1B
+	7OOYpw9vfj280uLu+2W3s2UtcFqJVbOmpYD1RY+DvY4r86vFJowAYfbXUECBzg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797462026; a=rsa-sha256;
+	cv=none;
+	b=OMsKCqJWKHjVlWNN3rdEReWLlSiLo0N5/hNW2LyzAS5tIBF0EO7DAIpgmqHPlzgviacdu0
+	HO9NAfO76tmCmyJaxvRHAlA58oRJW9kC8zPi+BR9Phzv2JCMBm55+rMTvSSvpq/PrBf0mF
+	d1vpBYvPffKvgtpF2/GHo4o9nuVCHgKtLCyhFAs1J6C/9H9PLp42GrDB6uuXj+wKyp65eN
+	j8wgVb+6N+1U5guK7/o8Z0BcP2Paizs2FDe8cjOagTLYPkB2KFcgSmiFVe2zfPpPQxRElT
+	+y7Rc0sarMvkNLbQoyrmzyBsxNk+JGR5PBgeYMUX1qG/0KBvFBuQI4KalNQHbA==
+Date: Thu, 17 Dec 2026 00:00:25 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Kendall Willis <k-willis@ti.com>
+Cc: Markus Schneider-Pargmann <msp@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chandrasekar Ramakrishnan <rcsekar@samsung.com>, s-kochidanadu@ti.com, a-kaur@ti.com, s-tripathi1@ti.com, 
+	vishalm@ti.com, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v9 0/2] can: m_can: introduce ti,am62-mcan compatible for
+ out-of-band wakeup
+Message-ID: <20261216-premium-pragmatic-lizard-ef8194-mkl@pengutronix.de>
+References: <20261117-temp-v9-0-1d094ff918c6@ti.com>
+ <20261124-maroon-taipan-of-cookies-2d9113-mkl@pengutronix.de>
+ <f7cec76c-3bb9-48d1-9860-191d11ee7284@ti.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,288 +93,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lz3g6wchiugl7swz"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216154800.86568-1-laura.nao@collabora.com>
+In-Reply-To: <f7cec76c-3bb9-48d1-9860-191d11ee7284@ti.com>
 
-On Wed, Dec 16, 2026 at 04:48:00PM +0100, Laura Nao wrote:
-> Hi Liviu,
 
-Hi Laura,
+--lz3g6wchiugl7swz
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v9 0/2] can: m_can: introduce ti,am62-mcan compatible for
+ out-of-band wakeup
+MIME-Version: 1.0
 
-> 
-> On 12/11/26 18:35, Liviu Dudau wrote:
-> > ...
-> > diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
-> > index 1528488f7a669..a94e1bb254e79 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_fw.c
-> > +++ b/drivers/gpu/drm/panthor/panthor_fw.c
-> > ...
-> > +/**
-> > + * panthor_fw_alloc_ctx_syncbuf() - Allocate a context-specific sync buffer.
-> > + * @ptdev: Device
-> > + * @vm: VM for which the sync buffer is allocated.
-> > + * @size: size of the buffer.
-> > + *
-> > + * Newer GPU firmware uses a pool of sync blocks from where sync objects
-> > + * can be allocated. The blocks are of fixed sizes: each new block is
-> > + * double the size of the previous block, with block zero being the
-> > + * size of the FW page size.
-> > + *
-> > + * We use the drm_mm code to allocate addresses for sync buffers.
-> > + *
-> > + * Return: A valid pointer in case of success, an ERR_PTR() otherwise.
-> > + */
-> > +struct panthor_kernel_bo *
-> > +panthor_fw_alloc_ctx_syncbuf(struct panthor_device *ptdev,
-> > +			     struct panthor_vm *vm,
-> > +			     size_t size)
-> > +{
-> > +	struct panthor_fw_context *ctx;
-> > +	struct panthor_vm *fw_vm = panthor_fw_vm(ptdev);
-> > +	u32 block_size = panthor_fw_page_size(ptdev);
-> > +	u8 fw_type = panthor_fw_get_type(ptdev);
-> > +	struct panthor_kernel_bo *kbo = NULL;
-> > +	u32 ctx_id = panthor_vm_ctxid(vm);
-> > +	struct panthor_kernel_bo *buf;
-> > +	int ret, idx;
-> > +
-> > +	if (fw_type == 1) {
-> > +		buf = panthor_kernel_bo_create(ptdev, vm, size,
-> > +					       DRM_PANTHOR_BO_NO_MMAP,
-> > +					       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
-> > +					       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
-> > +					       false, PANTHOR_VM_KERNEL_AUTO_VA,
-> > +					       "Group sync objects");
-> > +		if (IS_ERR(buf))
-> > +			return buf;
-> > +
-> > +		ret = panthor_kernel_bo_vmap(buf);
-> > +		if (ret) {
-> > +			panthor_kernel_bo_destroy(buf);
-> > +			return ERR_PTR(ret);
-> > +		}
-> > +
-> > +		memset(buf->kmap, 0, size);
-> > +
-> > +		return buf;
-> > +	} else if (fw_type != 2)
-> > +		return ERR_PTR(-EINVAL);
-> > +
-> > +	ctx = panthor_fw_get_ctx_iface(ptdev, ctx_id);
-> > +	if (!ctx)
-> > +		return ERR_PTR(-EINVAL);
-> > +
-> > +	buf = kzalloc_obj(*buf);
-> > +	if (!buf)
-> > +		return ERR_PTR(-ENOMEM);
-> > +
-> > +	/* generate an offset for the sync buffer */
-> > +	mutex_lock(&ctx->sync_buf_lock);
-> > +	ret = drm_mm_insert_node_in_range(&ctx->sync_mm, &buf->va_node, size, 0, 0,
-> > +					  0, SZ_4G, DRM_MM_INSERT_LOW);
-> > +	mutex_unlock(&ctx->sync_buf_lock);
-> > +
-> > +	if (ret) {
-> > +		kfree(buf);
-> > +		drm_err(&ptdev->base, "Failed to alloc %lu address space: %d", size, ret);
-> > +		return ERR_PTR(ret);
-> > +	}
-> > +
-> > +	/* find in which bucket of sync buffers this node belongs */
-> > +	idx = get_syncbuf_idx(buf->va_node.start, block_size);
-> > +	if (idx < 0) {
-> > +		ret = idx;
-> > +		goto err_syncbuf_idx;
-> > +	}
-> > +
-> > +	kbo = ctx->sync_buffers[idx];
-> > +
-> > +	if (!kbo) {
-> > +		u32 buf_size = (1 << idx) * block_size;
-> > +		struct panthor_gem_object *bo;
-> > +
-> > +		kbo = panthor_kernel_bo_create(ptdev, fw_vm, buf_size,
-> > +					       DRM_PANTHOR_BO_NO_MMAP,
-> > +					       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
-> > +					       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
-> > +					       false, PANTHOR_VM_KERNEL_AUTO_VA,
-> > +					       "VM sync buffers");
-> > +		if (IS_ERR(kbo)) {
-> > +			panthor_fw_free_ctx_syncbuf(ptdev, vm, buf);
-> > +			return ERR_CAST(kbo);
-> > +		}
-> > +
-> > +		ret = panthor_kernel_bo_vmap(kbo);
-> > +		if (ret) {
-> > +			panthor_kernel_bo_destroy(kbo);
-> > +			goto err_syncbuf_idx;
-> > +		}
-> > +
-> > +		memset(kbo->kmap, 0, buf_size);
-> > +		bo = to_panthor_bo(kbo->obj);
-> > +		dma_sync_sgtable_for_device(ptdev->base.dev, bo->dmap.sgt, DMA_TO_DEVICE);
-> > +		ctx->sync_buffers[idx] = kbo;
-> > +
-> > +		if (fw_type == 2) {
-> > +			/* Update FW2.0 about the new blocks */
-> > +			struct panthor_fw_ctx_input_iface *ctx_input = ctx->bo->kmap;
-> > +
-> > +			ctx_input->sync_buf_n[idx] = panthor_kernel_bo_gpuva(kbo);
-> > +			ctx_input->sync_blk_count += (1 << idx);
-> > +		}
-> > +	}
-> > +
-> > +	buf->kmap = kbo->kmap + (buf->va_node.start - ((1UL << idx) - 1) * block_size);
-> > +	return buf;
-> > +
-> > +err_syncbuf_idx:
-> > +	panthor_fw_free_ctx_syncbuf(ptdev, vm, buf);
-> > +	return ERR_PTR(ret);
-> > +}
-> > +
-> 
-> On FWv2, panthor_fw_alloc_ctx_syncbuf() reserves a va_node from         
-> ctx->sync_mm. That range is backed by context sync buffers created in   
-> the FW VM and cached in ctx->sync_buffers[idx] (nothing is mapped on the 
-> group's VM). However, panthor_queue_get_syncwait_obj()  still looks the 
-> address up in the group's VM (panthor_vm_get_bo_for_va(group->vm,...)) 
-> so it doesn't return a BO. As a consequence,
-> panthor_queue_eval_syncwait() returns -EINVAL. sync_upd_work() will     
-> print a warning but it will still unblock the queue.                    
->                                                                         
-> Running panthor_group is probably not enough to trigger this, as        
-> group_submit doesn't block on a SYNC_WAIT.
-
-You are right! During the development I've mostly focused on the kernel
-side where I've made sure that syncobjs are used correctly and missed
-the problem with the syncwait call. I guess I need to special case
-that one as well.
-
-I agree group_submit is not enough for testing, I'm adding a panthor_sync
-igt test as well for my development environment.
-
->                                                                         
-> We probably need a way to look the address up in ctx->sync_buffers for  
-> FWv2, keeping the user VM lookup for ordinary user BOs.
-
-Yes, in FWv2 all sync objects are now in the firmware address space (well,
-they are offsets, but still).
-
-> 
-> > ...
-> > diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
-> > index aa32820f97819..0d7abf33efbdf 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_sched.c
-> > +++ b/drivers/gpu/drm/panthor/panthor_sched.c
-> > ...
-> > @@ -1979,8 +2192,28 @@ group_unbind_locked(struct panthor_group *group)
-> >  	if (cancel_work(&group->tiler_oom_work))
-> >  		group_put(group);
-> >  
-> > -	for (u32 i = 0; i < group->queue_count; i++)
-> > +	for (u32 i = 0; i < group->queue_count; i++) {
-> > +		struct panthor_queue *queue = group->queues[i];
-> > +
-> > +		if (fw_type == 2) {
-> > +			queue->insert = queue->iface.input->insert;
-> > +			queue->extract = queue->iface.output->extract;
-> > +			queue->iface.input = NULL;
-> > +			queue->iface.output = NULL;
-> > +		}
-> >  		group->queues[i]->doorbell_id = -1;
-> > +	}
-> > +
-> > +	if (fw_type == 2) {
-> > +		panthor_kernel_bo_destroy(group->protm_suspend_hw_buf);
-> > +		group->protm_suspend_hw_buf = NULL;
-> > +		panthor_kernel_bo_destroy(group->suspend_hw_buf);
-> > +		group->suspend_hw_buf = NULL;
-> > +	}
-> > +	panthor_kernel_bo_destroy(group->protm_suspend_buf);
-> > +	group->protm_suspend_buf = NULL;
-> > +	panthor_kernel_bo_destroy(group->suspend_buf);
-> > +	group->suspend_buf = NULL;
-> 
-> suspend_buf/protm_suspend_buf are now created on group bind and 
-> destroyed on group unbind, regardless of the FW version. I wonder if we 
-> should keep the previous behavior for FWv1 (allocate at group creation, 
-> destroy on group release). Otherwise, when the group is suspended and 
-> unbound, the group's state saved in the buffer is destroyed and on 
-> resume the FW restores from a newly allocated buffer. Am I missing 
-> something?
-
-No, you're not missing much. TBH, I've moved the code there during development
-as it was easier to manage the CTX_INPUT allocations, but I think I can move
-it back to group creation/destruction.
-
-> 
-> > ...  
-> >  int panthor_sched_init(struct panthor_device *ptdev)
-> >  {
-> > -	struct panthor_fw_global_iface *glb_iface = panthor_fw_get_glb_iface(ptdev);
-> > -	struct panthor_fw_csg_iface *csg_iface = panthor_fw_get_csg_iface(ptdev, 0);
-> > -	struct panthor_fw_cs_iface *cs_iface = panthor_fw_get_cs_iface(ptdev, 0, 0);
-> >  	struct panthor_scheduler *sched;
-> >  	u32 gpu_as_count, num_groups;
-> >  	int prio, ret;
-> > @@ -4102,10 +4375,11 @@ int panthor_sched_init(struct panthor_device *ptdev)
-> >  	if (!sched)
-> >  		return -ENOMEM;
-> >  
-> > -	/* The highest bit in JOB_INT_* is reserved for globabl IRQs. That
-> > -	 * leaves 31 bits for CSG IRQs, hence the MAX_CSGS clamp here.
-> > +	/* For now we clamp the maximum number of groups to MAX_CSGS, even
-> > +	 * if the firmware supports more groups, to keep backwards
-> > +	 * compatibility with user space.
-> >  	 */
-> > -	num_groups = min_t(u32, MAX_CSGS, glb_iface->control->group_num);
-> > +	num_groups = min_t(u32, MAX_CSGS, panthor_fw_get_num_groups(ptdev));
+On 16.12.2026 16:49:56, Kendall Willis wrote:
+> Hi Marc,
+> On 11/24/26 06:46, Marc Kleine-Budde wrote:
+> > On 17.11.2026 15:22:13, Kendall Willis wrote:
+> > > This series introduces the "ti,am62-mcan" compatible which adds suppo=
+rt
+> > > for out-of-band wakeup capability in m_can devices.
+> > >
+> > > A corresponding DTS series enabling this feature on TI K3 AM62 family
+> > > of devices has been submitted separately:
+> > > "arm64: dts: ti: use ti,am62-mcan compatible for m_can devices" [1]
+> > This series looks good, but it depends on Markus' work. But LLM based
+> > review has found some issues ranked medium.
 > >
-> 
-> Wrt scheduling on FWv2, I wonder whether we could simplify things a bit.
-> If I understand correctly, FWv2 can handle many more groups at a time 
-> than FWv1 so it doesn't require the same tick logic. The implementation
-> here still limits the scheduler to 16 CSG slots/31 CSG interfaces and 
-> keeps the tick. Given FWv2's higher limit, would it make sense to raise 
-> these limits and simply fail group creation when slots run out? and 
-> reintroduce the tick logic later if more groups are needed.
-> Groups could then stay bound to a CSG for their whole lifetime (programmed
-> on creation/freed on destruction), and submission would just be writing 
-> the ring buffer and ringing the doorbell.
+> > | https://sashiko.dev/#/patchset/20261016-v7-3-topic-mcan-suspend-fix-f=
+ix-v2-0-7efa2b172cce@baylibre.com
+> > | https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261016-v7-3-top=
+ic-mcan-suspend-fix-fix-v2-0-7efa2b172cce@baylibre.com
+> >
+> > Without any comments by the author, Upstream will not take any patches
+> > with "medium" open issues.
+> >
+> > regards,
+> > Marc
+> >
+> If I rebase this series to not depend on Markus' work, would I be able to
+> get these patches upstreamed?
 
-Yes, once the dust settles we should increase the limits (or, my preference,
-remove them and just fail when we can't allocate slots on FWv1). It was
-easier for me to test with user space that had baked-in limits I did not
-violate, that's why I've kept it for now.
+Yes - at least Markus' patches will not be the blocker.
 
-> 
-> Other parts would need adjusting (e.g. suspend/resume, AS ID limit) and 
-> I may be missing other constraints, but this could give a simpler 
-> implementation that delegates scheduling to the FW.
+regards,
+Marc
 
-AS ID is still limited to 8.
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-> [...]  Would this be 
-> feasible as a simpler first iteration?
+--lz3g6wchiugl7swz
+Content-Type: application/pgp-signature; name="signature.asc"
 
-I'm not sure what you're referring to here.
+-----BEGIN PGP SIGNATURE-----
 
-Best regards,
-Liviu
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayMYBwAKCRDMOmT6rpmt
+0tvjAQCXdlJSbPfP/giOf2QSSDuHNL9w889TkXjQ/UFpTqBpIgEA2+jLLremUcWo
+Iju7IbxVhplheIuTgdrFob8muIuBAQ8=
+=PMJL
+-----END PGP SIGNATURE-----
 
-> 
-> Best,
-> 
-> Laura
-
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+--lz3g6wchiugl7swz--
