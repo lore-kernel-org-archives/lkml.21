@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454645;
-	b=Xx1TCSiH2QjFFtvV1nIQZ2LPDXRQ7T+Fd5gO7xAGIsACzmgcsyaWivOO1Y0dV+1S26jY
-	 3jbVSTgnLuG3wUqHzGp1aukUI+U2Tt2AOeFX2lHfWqlHpLVJ5ypNIANIZ3kSUwpBi3Q4Z
-	 +JHQa4pjrLm9CYBRUMYAMmMkWU/L83MC+sa3JSE5V2QYUkiGyXItaGwq3leZGjot88Wbk
-	 AMmNj6H9VnAFMd6bmfZtPCPzT2kk9qluiemnr6ALysNqutKdw0qG3s46aKI4K0H9f3AaO
-	 XKtIPiHbOLH9RAaP6MZp1/P5yvmJL6Zc7La0s1sLB85K6Xgw+5/5kZbV9P2WQQZ8AIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454645;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/RhnlRStp48v0XXd9OefYzjAkJYM8qNXZM2WwwoPVwU=;
-	b=PHBCqFQthk3h90lE018OFeJGOscqZge1Uf5gNOEp2VP1Q1M6DbYoKiLFAs/m0hh25oiE
-	 q94SVBHOPKYvDF5q8uYrhITqFXkiTMS+Y9XEYLxUQkFV9Eya/e4o2KKo7SUcGdjh2EXmR
-	 sKfVI3zgXPvrtx7PJ6Xc9C1BH/K8FzPfGl906bnCCXAPp87ekeIvuPd0wmh9JbyEP1si5
-	 V8JWvXgQs6h4/C7FJB/xN4BMgU0R+l8sM1nABz/mVPw1HJej7E4II2AakCsMb4ZIkw2ox
-	 4K6Vn/Gtq8bzJOXFP0KfP2CgJ6qCnf6iSrq0LF9UnlsJQFdPhWBIjAzr1dgpGASLaUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="3DAX/17b";
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797454663;
+	b=WfNIaA+z5stcGUXMWxjuwFYJdR9Av3ZtoQbSic+ksjplejnjGyNChPt7d2kc9857o5YK
+	 AQ6tHEz73jnnsOE4IiY1SM+aUzsUlV4bigXvUo6zn6borYdTwUEmxAFy6d6c35BJPwXLa
+	 8bw+3hxKVw3EB736epJYkBm/Rs7na0cEXh5DQyZHzSuK1vuXXqlMDjyV9BaHU0Dt2qZHg
+	 N1OLctDyodiMvgbn7/kOt37jCCxLQYT1ia3YDQBLAMsghoNlp1eZVMYY3gdRTryDd6Vzk
+	 3eaEh6Qc1BnQwZGTW4811ZjQdp51jC6PmaGoLZwskBO7+mOKEtJR8htf1+ff3rePgVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+75ci1aANvO2do3cNYeZRmb6SNAI942BwTVDYg0tpGA=;
+	b=PYsmU08HgDd599cPp0mNyTZJzIB52+Xz6Q6+ZEAyVO++lBT7dQ88nuopbFjhjZxZ74j/
+	 xOSLfVu3VNJ8UuzoFJicVowSVlravCKy2kCh5oi3BWjnAWn8cFXX9WAxShwnbM9XysBy/
+	 8/WEdIXU1VXS3vbEzBkoN/RtDbVYnQj8YlHPIJpWjzYIirVtXPyP+zPuefwbmJyl3cNFi
+	 8rgkNRrNEik+pQXBj1gQwkXp95bU2T7EWZZQZx94QdY7EVno+YYPjY7loJanx52tfxOgM
+	 KEZVkQait8bFW9BBis8WDbOZwlRpudJsGL/QRFFIbrW/Ah+C4IYcbAvygvQWqgieR6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E+ZqjofD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A75606A6A9;
-	Wed, 16 Dec 2026 20:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A75606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A18606A68C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:57:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A18606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=3DAX/17b
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=/RhnlRStp48v0XXd9OefYzjAkJYM8qNXZM2WwwoPVwU=; b=3DAX/17bfAB1J+5lqYs1npdsEw
-	xqTk8+vs6mQW9D+hd+fhTYqJmodKA7KBqM9OQi/R00nv3L6EGtrRKEGTSH8dQcVbryB9VWYESa2xK
-	0YxZZrtNgIxyVlm4mYfPK23OLQGHF9+9JcaijxMt7DMqGuBEyDZ2rQCNd2hq8275nw1z480NVeQLF
-	5Tj11mmYVfw8/QY8fUJUBG7kNHMWCsDSoyhNJthtAc4olOayP0QLKY1U+J7IPyatdA13oz04yu+Mc
-	YSAoQPIMECTIUuQizhjTbukI8TlBxzgFRveIHyd1ezMvasUIc2U6VFa3CbhyqrMAua6fyYBXnzVdX
-	+CcDokBMOnv8pkxPfUyUZcOzPe7qoMDPLOdszOmzzUfnSmzY6qu5TzIoG0Wv3NC4ycpdtqgUbeaKH
-	XeA5y4m/GcQmliCkKl7kXvktz+q0jsgc1IpZ6A8xiXJtdqAbalHE3y1f17XpbqtuLvWdZnH1a9JP9
-	qFBDaGn9lrCsqC0HBt6B0h3C;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xdw3q-00000003pRI-0Oik;
-	Wed, 16 Dec 2026 20:57:18 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Wang Zhaolong <wangzhaolong3@outlook.com>,
-	Enzo Matsumiya <ematsumiya@suse.de>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 23/24] smb: client: don't share a byte between the mid flags
-Date: Wed, 16 Dec 2026 21:54:15 +0100
-Message-ID: <684cf4e0f48bd9de5478224023b2017fd12eca84.1797453368.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797453367.git.metze@samba.org>
-References: <cover.1797453367.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E+ZqjofD
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67db35e7953so24951d50.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:57:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797454662; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bhSKI3QRr6VtNL0FHwOAGgxZCI9+Y2mdGaJAURKbVweOjnGtIrd5a/aC+ucXcMEIW/
+         hWwhjeZLHtq4vMG/wY/kYXWQgG7VQBo0BX7iIRKw0AiPFsek8hKFPV42EAXFMOKqyk90
+         5bCfpBTarZkplVaIb0nUlJnte9+aeum8MF3foycB7Al95HcQhvqATwvdd3VFnulU5nxu
+         w/+GcOxnkJgygt8+YVr+kLE30ICMN2j5d3oGUEdPlPFH6NcJ1TcSM81rhuDtqwDhqmpO
+         p3ehxaQZEri2qkhPUs7hr7I/mqw40qxGphtCWbHvB3ZD3K27KPgFp/qohvKrk1w48LT6
+         BUoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+75ci1aANvO2do3cNYeZRmb6SNAI942BwTVDYg0tpGA=;
+        fh=Ua/uigB5Ryt6MYXKG7+yKBnQzjIEnoWb1xfve1f7rbU=;
+        b=e3qJ60mjN2N0Z1U78ExdwzzYAClBfwQVzg0jX6yFW35polF9I0EqfIq8Hp3rdTfhUx
+         nlaYVN5hxjZaEsb5yBnyfvap0HvCjyNUPZmjCdzWD5HgUXp7brDX0gMTnS9wZ7kcOT8y
+         +Wrf/wds90PG2V2g60v3Wxb7thOpng6o9rz5tR4hWyOLI3b5cnJVnbesvfIccyMnVQ27
+         fL52qfzVh839P7ECPIOS4EE+vjI2c9DsbJ/BiQjET84hjGcXqumqBt9PNNqNPKktB256
+         JZGc5cylNPupTw1CualeKy6yAQupJ/pZCVR7BSKAwL0AUcs51pBw50A0h+YGRPjkcSXp
+         rDYw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797454662; x=1798059462; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+75ci1aANvO2do3cNYeZRmb6SNAI942BwTVDYg0tpGA=;
+        b=E+ZqjofDlIdP4NE0V/lg6gTCQKmUdRLZmyra/2cTS8+VUo5YGtcv1qphf4w8maWUdZ
+         GixNOF5hh67SvVHctxJYXE1deGOIYsHz4AJFqBgX1EPKjvl6JRhOKG/2fwYjpE9Ngh/B
+         maukroUNhgpubaZ1kdgYIg5w3COOT3U1aDnAh1LgRKU/XGGMUu9Jh6+ZlPWcMzT/JOi6
+         qgeNrg+Oivmqal+4QKLHBVCIUoVhPlAhXX3zJOuIEdebxtW8E+q8q5w5TJSJ0+ERqmid
+         kE/5r/+xnQ22Pf7Y5CKFgb3ROf6IkWhHifvTtxXto10zPSGNtC8URkEhUnatADWRdvxr
+         u29w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797454662; x=1798059462;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+75ci1aANvO2do3cNYeZRmb6SNAI942BwTVDYg0tpGA=;
+        b=YRSTyfGbN0+YpWB4/OpdVPdoN26qtKv2lTRtTJ1SXW/hCr9VVauE4Ru3VqhYcqGVpI
+         ffK634fds9oGeb3OEWkHfXxyVLIIDawWkGfNBAO+WNhiuVH+gk7ZFz2sqaaKG6opUIOz
+         2Zn1f8k9L8pP+yInW5Oi5FhbR0MB+Bx4NxkMoZTsas++JoZpVrjdWZ4BRoD8ZDVu6UF5
+         HEYXsiRoI/ZLPoCOYkrjuI3G/ghS+SmawXxeUTh5+ApY01SJOnsjRVRT8hpU4YeOCcuo
+         E4ZJBGOoRH5Unxyt5lhcTyEX3BGH/BZv1SAJacyreHjbNiFKddp5bm7Ej6L6l4CHDzDo
+         JRLw==
+X-Forwarded-Encrypted: i=1; AL+hErHhJg3R1HDpsV7cfXoaNeyHr6JIUV6s6UmvZYnDFPlhL/HdlYek6gxsRfcULcfQCwYHZX36J4rTt4DtLBg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGUEP9Ij4DTJPuXk5m+F+cxHXnXiwPEzuRyoz19o73IKQcm1NJ
+	reR4vsDbPDZj2VtSgjGcUR06Apq9YMuTiBQl+yOXuUehvbcEA7Ruov1AAzpT0Ptdz53ZveFf4Ue
+	bAmXzjPxV9wCRXHKiu4WMX9VQdyFwgwI=
+X-Gm-Gg: AZFdTZfD5+nPRlLRcf/vk8hMw/TRTAYzX6knc6lNbhavZTJRmrtxtlAk2dxsCd9rndI
+	oodbEEgUs1Iq5yfzBuWUjEdJrZW/9+XC0xDe0lSCm4+aGUUC/esVc67T9cOFh4aU3bYBUtVVDgi
+	x/If8qhTouDPPSFL9OpK006uPI8/PGB+kaV/HNbWf1HSYJZOKwROP+b0B1yEB+OEh7jnB9BJHCB
+	m1O20QqyQPIZrusOxDsiE2dzRTnZ29Zxg54ujGP5LrxQaAKPvP/K1FDbzfOtdygxWDO5UvXdr6N
+	NGBdMGPV2q16DqEkzI/7uWgu79yYiZpIzt7mAlu50AoLiSALnoizcEvZRr3ypYH65AC69nsEIjX
+	nJocnM/h9jdj85EJPrBR5c4SCVGF72nMphQaxnVE3ACFC8Ng1kg5WZay2kjspy9CYA6ZD5mLKSJ
+	E+nZciZv1x+enHq41+EkAcSw6ywYBJOF6i/Hzfbw==
+X-Received: by 2002:a05:690e:47c8:10b0:680:4750:926 with SMTP id
+ 956f58d0204a3-680a59ff641mr1039220d50.18.1797454661944; Wed, 16 Dec 2026
+ 12:57:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,85 +105,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261123-vmlinux-lds-v2-0-6f608abfa042@gmail.com> <27fccf72-7642-4a16-83fc-fff7309b6fe9@app.fastmail.com>
+In-Reply-To: <27fccf72-7642-4a16-83fc-fff7309b6fe9@app.fastmail.com>
+From: jim.cromie@gmail.com
+Date: Wed, 16 Dec 2026 13:57:15 -0700
+X-Gm-Features: Aa3M54oKSI9p51r4C7GFjQBqpA1LAyqjTwqgzjr_pyWzw1dGeYoZAaLvO4GOy20
+Message-ID: <CAJfuBxxihhbnwsSqu3oKX=k5sM-R_hu5bofcs5e-kOr0843xFQ@mail.gmail.com>
+Subject: Re: [PATCH v2 0/6] dyndbg,vmlinux.lds.h: fix i386 section alignment
+ in BOUNDED_SECTION macros
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Jason Baron <jbaron@akamai.com>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
+	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, 
+	Linux-Arch <linux-arch@vger.kernel.org>, linux-modules@vger.kernel.org, 
+	Louis Chauvet <louis.chauvet@bootlin.com>, Joe Perches <joe@perches.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The flags of struct mid_q_entry are bitfields, which share one byte,
-but they are written under different locks: wait_cancelled under
-mid_lock, deleted_from_q under mid_queue_lock, large_buf, multiRsp,
-multiEnd and decrypted by the demultiplex thread or the decrypt offload
-work without a lock. Each write is a read-modify-write of the whole
-byte, so a concurrent write of another flag can be lost, e.g. when a
-request is interrupted while the connection is reconnected:
+On Tue, Nov 24, 2026 at 3:35=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> wrote=
+:
+>
+> On Tue, Nov 24, 2026, at 02:30, Jim Cromie via B4 Relay wrote:
+> > This series fixes a latent i386 section-alignment bug by adding
+> > explicit alignments to the BOUNDED_SECTION_* linker script macros.
+> > On i386, struct _ddebug_classmap is 28 bytes, so without an explicit
+> > ALIGN(8) in the macro, a following __dyndbg section inherits 4-byte
+> > alignment instead of 8-byte alignment, causing a NULL pointer
+> > dereference in dynamic_debug_init().
+...
+> > Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+>
+> Acked-by: Arnd Bergmann <arnd@arndb.de>
+>
+> for merging the include/asm-generic changes through some other tree,
+> not sure who would best pick up the patches.
+>
+> I can merge it through the asm-generic tree as well, but in that
+> case I'd like someone else to properly review the linker script
+> changes.
+>
+>       Arnd
 
-CPU0                              cifsd
-__compound_send_recv()
-  wait_for_response() interrupted
-  spin_lock(&mid->mid_lock)
-  load byte (deleted_from_q=0)
-                                  cifs_abort_connection()
-                                    spin_lock(&server->mid_queue_lock)
-                                    list_move(&mid->qhead, &retry_list)
-                                    mid->deleted_from_q = true
-  store byte (wait_cancelled=1,
-              deleted_from_q=0)
-  spin_unlock(&mid->mid_lock)
-  delete_mid()
-    list_del_init(&mid->qhead)    <-- removes it from retry_list,
-                                      which cifsd walks without a lock
+FYI,
 
-Or a lost large_buf lets __release_mid() free a large response buffer
-as a small one, a lost wait_cancelled skips handle_cancelled_mid(),
-which leaks the handle of a cancelled open on the server.
+this passed lkp-robot's many-target build test.
+Im unsure whether that includes a boot test for them.
 
-Use plain bools, which are written separately.
+the report never hit a public list, so I cannot share a link.
+but heres the top of it...
 
-Fixes: 3fd8ec2fc93b ("smb: client: smb: client: eliminate mid_flags field")
-Fixes: e3835731e169 ("smb: client: fix mid_q_entry memleak leak with per-mid locking")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Wang Zhaolong <wangzhaolong3@outlook.com>
-Cc: Enzo Matsumiya <ematsumiya@suse.de>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/client/cifsglob.h | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+[jimc:vmlinux-lds] BUILD SUCCESS 01f970f1c2fd25fbf8763e57b4976d82a690422e
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 7a51e1277cea..78bcd3526590 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1779,12 +1779,17 @@ struct mid_q_entry {
- 	spinlock_t mid_lock;
- 	/* got an interim response, under mid_queue_lock */
- 	bool interim_received;
--	bool wait_cancelled:1;  /* Cancelled while waiting for response */
--	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
--	bool large_buf:1;	/* if valid response, is pointer to large buf */
--	bool multiRsp:1;	/* multiple trans2 responses for one request  */
--	bool multiEnd:1;	/* both received */
--	bool decrypted:1;	/* decrypted entry */
-+	/*
-+	 * No bitfields, they are written under different locks or
-+	 * none, a read-modify-write of a shared byte could lose the
-+	 * update of another one.
-+	 */
-+	bool wait_cancelled;	/* Cancelled while waiting for response */
-+	bool deleted_from_q;	/* Whether Mid has been dequeued from pending_mid_q */
-+	bool large_buf;		/* if valid response, is pointer to large buf */
-+	bool multiRsp;		/* multiple trans2 responses for one request  */
-+	bool multiEnd;		/* both received */
-+	bool decrypted;		/* decrypted entry */
- };
- 
- struct close_cancelled_open {
--- 
-2.43.0
+kernel test robot
+Tue, Dec 15, 8:24=E2=80=AFPM (17 hours ago)
+to me, "=C5=81ukasz
 
+tree/branch: https://github.com/jimc/linux.git vmlinux-lds
+branch HEAD: 01f970f1c2fd25fbf8763e57b4976d82a690422e  checkpatch:
+generalize linker script macro exceptions
+
+elapsed time: 3081m
