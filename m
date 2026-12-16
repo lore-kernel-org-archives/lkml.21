@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436033;
-	b=tIvj4av0t12m6rLqhVkWb4UKA9r/z3ar6d6Uw5N8xUPixJfCdobd0lq+YzBiOJBKhx3c
-	 HgTZwnZNRlCMqv78RQUxm5aIRvzE4gv3nB0MpcWNzDxjt8btQ9sJVyU7fQ7IkKz4Qg19g
-	 k/10Gl7gGU4PsqAOS15BifWmNt2rLJYQcQ0pNO9t7+AmKoqX0KgSwsY7CaUWbqpBySj2f
-	 t0GXGi+xZ5PZLBGyh7VFVGPzVK2kwvrqEutvw3i2GTPhn+5FQCNNEAYQfuS+Lfn8FJzpu
-	 2SiSPmnH/pcVI90VkBkn8WuQj7Wy4dIZfbMzRJJuw3E2c6/xiB0MlM2nIk12G8gYN7w==
+	t=1797436051;
+	b=lDQ1ss6nRE37SsYC7fR8OH8OOc+F3g8gXcalWC+1ci866a7BHXFyE/7eAlknb5aoRZn/
+	 KDsPDlXaMLZlpbkGwJR3E/28b9XZJpYTGOn+iLOwZV0C1sLccIgsR7LScvl6TvgOF/aqm
+	 Tp/J9kPXXA3FgvKR4I9FTr+ZTel+arMf4ns9Qnfnyx8hQXhzHqhtjR0psCl7oOIsiXGUR
+	 mTDV0mAthhJOpyAX+FdtNBnThvpgxOiddrWLUcLnJONEUEqAFmNBxWDwm15XokcRPpeyC
+	 4/V3Q6MwUu5g69rkPYWn/Vx+qWve03JdAGvpcoZsF2ACXBY3ecXI01YppsMaMZ/NEIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436033;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=tZw7ARyP+llD61HF+H4cgNBu8oNHHgKFyyKmTIIxLyE=;
-	b=2ImhWnORcFY8MZqANIVCprAxYI6E7YSeq+hmY+o4UUySIP1YaKgJUvy9t07rA41iu/Sm
-	 Ym5NdRm561KZRGfVBejCKZP5p8bxvnd0c4HEZF8K/pktNfqN5EsK32HnEPLGHkPqzz0rF
-	 hWjiz4qoj6/a6OVYXHj9DcxkE5P9VU8QlZ7c9F6GloDBfnMtYazETR01mfCPjvOHPawTO
-	 bCvKUtc20Xh5mqzAgKb/p8KMtQ30FHGIKHKwMtvlbPvbjJZmgXh7HrN1bjI0D1fsisym9
-	 Tu2BflIXzEAAgyr6Yh7aDBg573giDGEIU2WCAPwSNgKe1U++PKFB00UYbadIcVoOkjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436051;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Yf7saH7Jf1lpgjm1dkk5CoEzuj/1nT3jN+v1cGKQTDA=;
+	b=r4VhzH4eT1kiqF2/dFl2Usu1s0rghYXYlGeW3J4YnixdbPVt7Gvjm965uAmcNTn3MJCu
+	 3WiriFYiu5gkkmjGeJdlk5XcDwosPOJksaDh/qtGui0ohFa+r9wnf/M6KgKfaViGqxnEb
+	 pe3hh0txlZp5a9Ww6m1ATTODoz8ArGnslFPLIADz439mJCuf1vVYWK9LKNBtjlgvRFhkS
+	 ANG/u53rrGmAWSrWjIvDchWC4F4coEZuW2CRTMJ0n4n3VRB9nJluxLQn5PqIdiq6kY29A
+	 4qZ+55dT+LMKaR5ZhZ8p0uo0hjgZQs5aXPKtF7KR36T7uDBLFIIIGcIWK9S9dGS/gvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Qml7cexD;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7904606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7904606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Qml7cexD
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0R8r1949968;
-	Wed, 16 Dec 2026 15:46:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=tZw7ARyP+llD61HF+H4cgNBu8oNHHg
-	KFyyKmTIIxLyE=; b=Qml7cexDLVACvhaTTzjsUMIMg8x24FjKd0HvTitpTfUHxl
-	ndEqeV/DrvDrVBqjjd9QyQY6ThcqNIa3v7TW9LvYxDhS7HZf4UzI9kpbudAXttD7
-	UxgGq8vUjZwPVo2QNzcF7kZO0ee1LxRQCG32/iTVOiYH9PqbUwWgj8a3oG5GOtsq
-	+N+9Mu8xDEclcPnANtnNJ+h6ECDeaeiR69L9QI3nE8u/gUXGwTbPBK2kPIiWsKaO
-	d3XBpx/cOxDCWGtJTMDkW4fJDccV5B8Pp16sCHUZQVa1Oty2lgO7lYqMHoSUqEXX
-	PAGzyhloKEXUzq/UYfNeMaxho0H2x072V7p1xkdg==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyempjfd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 15:46:39 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBo10s4033247;
-	Wed, 16 Dec 2026 15:46:38 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725wa1p-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 15:46:38 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGFkaIJ28115648
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 15:46:36 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C119F5805B;
-	Wed, 16 Dec 2026 15:46:36 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 191EF5805C;
-	Wed, 16 Dec 2026 15:46:36 +0000 (GMT)
-Received: from localhost (unknown [9.43.44.66])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 15:46:35 +0000 (GMT)
-Date: Wed, 16 Dec 2026 21:16:34 +0530
-From: "Nysal Jan K.A." <nysal@linux.ibm.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: linuxppc-dev@lists.ozlabs.org,
-        Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
-        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
-        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-        Kevin Brodsky <kevin.brodsky@arm.com>,
-        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev
-Subject: Re: [PATCH v2 1/3] powerpc: Add support for 128-bit cmpxchg
-Message-ID: <ayKmgwz0PDn4Bebs@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-References: <20261210134202.1595683-1-nysal@linux.ibm.com>
- <20261210134202.1595683-2-nysal@linux.ibm.com>
- <20261210160557.3ffb5001@pumpkin>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2692B606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2692B606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491846221ffso1522657f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:47:30 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797436049; x=1798040849;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Yf7saH7Jf1lpgjm1dkk5CoEzuj/1nT3jN+v1cGKQTDA=;
+        b=ydXMDoOlYFHnvtk2YSJyu8+qKH2ZtZ8SF9Bvaye0efuZmSRpjCzVl6yU7oEpNGhQ8F
+         dYAJvsb4jPjPgtH/wAarcFPB7hAdtUo8erWd0VVZr++0iPBXell6JyLvknB9NqN8hEqS
+         QR+KfCCDC3YV3au4IRsGtJudbP+CkWxZN7+zhvBaQ7LeODcXCBqvc4er5uv/ETfRXbU5
+         DRJEzHqN6czHVA1AO+51wvMurCCmhfeoRauGetSgu4niDfuiGt02Ie1D7juImWKoRzPr
+         Om3h7I57/1ISRW5l8oQuldwjncs+K5MKTJiunG8InENG65U52w3h3ws2QvGszETQoCyp
+         2Emg==
+X-Forwarded-Encrypted: i=1; AL+hErHRuPnAJJyxYu4X2knm06NPlguRTK0HjukN3eDoZ6kbSxMqB3DICnPfBUt40+m0EAbY0pR2T+DtBEtjJ6o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvvwP/O3cq5i1GwnkmXzKFQsZXSE0NfJmk1SO1u+ys6oUY92DH
+	mOTMyeajkyBU3Z0vLD15zwJDNdU4RDHNNUSlm3L+Dd30u3R+2jq1hJ//
+X-Gm-Gg: AZFdTZd+TRxYKttMPk6gphp/c1xI8JNzZt4vYzTShNc+iZ1sI/1YvypIRoY/l3yotrt
+	NajAE38t+q4xSduatuy8JWA/fOpRCx/TGIYpGJfaXhxfEmkGwVQKfZ5WV62eTyMT36oFskt6EQX
+	WMPU9aFAm63xS3uSj961PIkx53zAuU+wFDH9n+PDZu8fHfN6Y08lzfYFmkCAR5+JWZpr6wJ5aKo
+	59lmCV6RxirhVOkBjLNvHtqVxFQhV1k/X347X8gHCPeO4cXnSK6XR3VmSN7mEHDk9FOZrbquW5Z
+	1Pa9GJ6H/siLj//2QGG/cGY4SMlBkd9+zqsciKJEDy4lEW4iZ5amZK+9qArIq47miyQ/YCLj1f6
+	XwvLqRXB6Ns74F2bjdy20bcns2nMuS1X35qcjORdxcRAESQgNTwtxw/KN8Cvw28zFtdveUqA7Ez
+	jEiqC61z6Z+OBtrC+1BVCm5tSUtnwaEHhVC74Ukifepqb3Ka8RUj74yp2m2DHPSMMY0LjxJxuUC
+	GpnKMFwaPMD2oxy+Zmp8qeCGXnokN+LY5ohznw4/enWiF5dE4ZkrSBtBok/fnbN9EKKh5nQ/SXk
+	ReLMNY4XSwwL7V8/hILmUaF0UR698BcwPjHFkUkfMmIdKy/qLfEOWgfpcJIKtQlE3QJoSqnRy4D
+	xVYyG+NIIH9+ihKW+185W7U12YCKJOOUVYzy3LfhAq8qWLJs8rKNRaXdCT5XYe4EGKSI=
+X-Received: by 2002:a05:6000:18a5:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4ea5bc73449mr6258038f8f.11.1797436049390;
+        Wed, 16 Dec 2026 07:47:29 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm6830402f8f.36.2026.12.16.07.47.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:47:28 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jian Hu <jian.hu@amlogic.com>,
+	Chuan Liu <chuan.liu@amlogic.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-amlogic@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH RFC/RFT v2 03/18] clk: meson: vid-pll-div: add set_rate and determine_rate support
+Date: Wed, 16 Dec 2026 15:47:27 +0000
+Message-ID: <20261216154727.1485022-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212-aml_pll_clock-v2-3-e23b60e8a3d8@aliel.fr>
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr> <20261212-aml_pll_clock-v2-3-e23b60e8a3d8@aliel.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,197 +104,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210160557.3ffb5001@pumpkin>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MSBTYWx0ZWRfX/DYxoeS5tXbn
- v/CCtgAexsNY6HtU8oeGVgSO1KzGOd8IHBcDDTL/Yk5ktQ6+xfGQWHhTp1Gjhplk8r1T0gJ4Cgt
- NJnlSlAp2JAk1T+O4KcZrII0UZp8cb4=
-X-Proofpoint-GUID: R6-pQ7abBNLlbPRHuntiMsc68JreoI-M
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b22b25f cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=l4t0AKNf7Uc3A7qyqhYA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: NNjYaTsqHSMMPhFgkFa6OG1em0PBzGuP
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MSBTYWx0ZWRfX/HOK/StcMhhZ
- iliQlOw15B1UgC3EyM+f/lpNxGDe+aeLZYVIuyKSiYkQKh4k/AVIDJGBSDmQb1NCVr40Dy50w5/
- vPdubATrpJZ5oanEM/d3TftBWcrrBVO1YjORwjd4OOX/FHwrGQhyDrGM0//uZ48V0CjXlT4Kj5a
- rUAjUqBS3LM64s3CO6C3yyKfgd/AZI8sSL4fnBj108mdQFSW1E0FxQ+fKBl7ff/K3mOWg36TwQO
- Fnuj0xGVM9cB12DOuXHw89iZtb5t64zjJGfNOOP1JCU9HjEjn2eLkz2o4gepUoh/c3ZiMLmq9aA
- frSkw/0q+MimlBxIrl7V582bGRg78wXqoXwVCa8mzvMBYzQ2p6mayVZC5GiK2pNo8pkv1nKJVAT
- 3hfVHd3qpQgLyassuMo7nJs8xy5oVUnUaup7SgGJ8P85iC7wbAhx663htV3Gn1XdwlAwFEvYeQy
- M/Ad+Ytxd6Z8IzZ2PMA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160061
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 04:05:57PM +0000, David Laight wrote:
-> On Thu, 10 Dec 2026 19:11:47 +0530
-> "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
-> 
-> > +	/*							\
-> > +	 * lqarx/stqcx. require a consecutive even/odd register \
-> > +	 * pair for the operand, where the most and least	\
-> > +	 * significant 64-bits are in the even and odd		\
-> > +	 * registers respectively (Big-endian register layout). \
-> > +	 * PTI mode attribute gets us a register pair that	\
-> > +	 * meets these conditions.
-> 
-> That isn't really right. Maybe:
-> 	 * lqarx/stqcx require an even/odd register pair with
-> 	 * the least significant 64 bits in the odd register
-> 	 * (on both BE and LE).
-> 	 * So the hardware does the swap for you.
-> 	 * Gcc's PTI mode allocates an even/odd pair but, on LE,
-> 	 * with the low 64bits in the odd register.
-> 	 * This is backwards (from the hardware point of view).
-> 	 * Resolve by defining a union (that only ever exists
-> 	 * as a pair of registers) that has the u64 fields swapped.
-> 
+Hi Ronald,
 
-Will add this description with some minor changes.
+On 12/12/26 21:45, Ronald Claveau wrote:
+> Add a `preset` parameter to `struct meson_vid_pll_div_data` and implement
+> `determine_rate()` and `set_rate()` callbacks to allow changing the
+> divider ratio at runtime. Export the new `meson_vid_pll_div_ops`
+> under the `CLK_MESON` namespace.
 
-> >    The field names in the below	\
-> > +	 * union refer to the register pair view, not memory	\
-> > +	 * order.						\
-> > +	 */							\
-> > +	union {							\
-> > +		u128 full __mode(PTI);				\
-> > +		struct {					\
-> > +			u64 high, low;				\
-> > +		};						\
-> > +	} tmp, ret;						\
-> > +								\
-> > +	__asm__ __volatile__ (					\
-> > +	entry_mb						\
-> > +"1:     lqarx   %[ret],0,%[ptr]\n"				\
-> > +"       xor     %L[tmp],%L[ret],%[old]\n"			\
-> > +"       xor     %[tmp],%[ret],%L[old]\n"			\
-> > +"       or.     %[tmp],%[tmp],%L[tmp]\n"			\
-> > +"       bne-    2f\n"						\
-> > +"       mr      %L[tmp],%[new]\n"				\
-> > +"       mr      %[tmp],%L[new]\n"				\
-> 
-> I think you'll get better code if the above are done in C.
-> (The compiler should be able to pick the correct registers earlier.)
-> So in the 'PTI' union definition add (say):
-> 	new_pti = {.high = new >> 64, .low = new }
-> 
+The T7 needs the same ops for its HDMI video PLL divider, which has the
+same val, preset and sel fields as on GXBB. I wrote a similar patch for
+my T7 display RFC [1]. I will drop mine and use yours.
 
-Wouldn't that perhaps result in the register swap for new_pti happening
-always? It might be better like you say if the compiler allocates the
-appropriate register pair earlier, thus making the swap unnecessary.
-I'll run a quick test to see if it works in practice.
+Two comments from my version:
+- recalc_rate() rounds up (DIV_ROUND_UP_ULL), but determine_rate() and
+  meson_vid_pll_div_get_div() round to the closest. As sashiko noted,
+  the two can differ by 1 Hz, and then set_rate() finds no exact match
+  and returns -EINVAL. Using the same rounding as recalc_rate() in all
+  three callbacks avoids it. Mine did that.
+- In this version g12a_vid_pll_div still uses meson_vid_pll_div_ro_ops
+  (sashiko pointed at it on 13/18). I have a VIM3 (G12B) and can test
+  the next version there, and on the T7.
 
-> Then 'tmp' doesn't need to be 'pti', not even adjacent registers.
-> Indeed reducing register pressure by using two cmp and two bne
-> instead of tmp may be overall faster.
-> I'm pretty sure you want the bne to be predicted not-taken.
-> 
+Could you send the clock patches (01-10) as their own non-RFC series?
+The T7 clock series would depend on them, and it would not need to wait
+for the DRM part.
 
-Not sure which might be a better choice. As a test I tried using
-C11 atomic_compare_exchange_weak/strong() in a test program, both
-GCC and Clang seem to prefer the xor, xor, or. sequence.
+[1] https://lore.kernel.org/all/20261213100421.907799-1-tanure@linux.com/
 
-> > +"       stqcx.  %[tmp],0,%[ptr]\n"				\
-> > +"       bne-    1b\n"						\
-> > +	exit_mb							\
-> > +"2:\n"								\
-> > +	: [ret] "=&r" (ret.full),                               \
-> > +	  [tmp] "=&r" (tmp.full), "+m" (*p)                     \
-> > +	: [ptr] "r" (p),					\
-> > +	  [old] "r" (old),					\
-> > +	  [new] "r" (new)					\
-> > +	: "cc", "memory");					\
-> > +								\
-> > +	union __u128_halves retval = {				\
-> > +		.low  = ret.low,				\
-> > +		.high = ret.high				\
-> > +	};							\
-> > +	return retval.full;					\
-> 
-> Just:
-> 	return (u128)ret.high << 64 | ret.low;
-> should work and may well generate better code.
-> (It is certainly smaller in the source file.)
-> I've had a feeling that 'hi << 64 | lo' can stay as two registers
-> rather than being converted to a 'register pair'.
-> In this case that might completely remove the register swap.
-> 
-> David
->
-
-That does generate the same code. Thanks for the review.
-
---Nysal
-
-
-> > +}
-> > +
-> > +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
-> > +__CMPXCHG128(_local, ,)
-> > +
-> > +#undef __CMPXCHG128
-> > +
-> > +#define system_has_cmpxchg128() 1
-> > +
-> > +#define arch_cmpxchg128(ptr, o, n)				\
-> > +({								\
-> > +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
-> > +	__cmpxchg_u128((ptr), (o), (n));			\
-> > +})
-> > +
-> > +#define arch_cmpxchg128_local(ptr, o, n)			\
-> > +({								\
-> > +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
-> > +	__cmpxchg_u128_local((ptr), (o), (n));			\
-> > +})
-> > +#endif
-> > +
-> >  static __always_inline unsigned long
-> >  __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
-> >  	  unsigned int size)
-> > diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
-> > index f0adbf7ecb7f..f9b5e22dba36 100644
-> > --- a/arch/powerpc/platforms/Kconfig.cputype
-> > +++ b/arch/powerpc/platforms/Kconfig.cputype
-> > @@ -129,6 +129,7 @@ config POWERPC64_CPU
-> >  	select ARCH_HAS_FAST_MULTIPLIER if CPU_LITTLE_ENDIAN
-> >  	select PPC_64S_HASH_MMU
-> >  	select PPC_HAS_LBARX_LHARX if CPU_LITTLE_ENDIAN
-> > +	select PPC_HAS_LQARX if CPU_LITTLE_ENDIAN
-> >  
-> >  config POWERPC_CPU
-> >  	bool "Generic 32 bits powerpc"
-> > @@ -163,12 +164,14 @@ config POWER8_CPU
-> >  	select ARCH_HAS_FAST_MULTIPLIER
-> >  	select PPC_64S_HASH_MMU
-> >  	select PPC_HAS_LBARX_LHARX
-> > +	select PPC_HAS_LQARX
-> >  
-> >  config POWER9_CPU
-> >  	bool "POWER9"
-> >  	depends on PPC_BOOK3S_64
-> >  	select ARCH_HAS_FAST_MULTIPLIER
-> >  	select PPC_HAS_LBARX_LHARX
-> > +	select PPC_HAS_LQARX
-> >  
-> >  config POWER10_CPU
-> >  	bool "POWER10"
-> > @@ -176,6 +179,7 @@ config POWER10_CPU
-> >  	select ARCH_HAS_FAST_MULTIPLIER
-> >  	select PPC_HAVE_PREFIXED_SUPPORT
-> >  	select PPC_HAVE_PCREL_SUPPORT
-> > +	select PPC_HAS_LQARX
-> >  
-> >  config E5500_CPU
-> >  	bool "Freescale e5500"
-> 
+Thanks,
+Lucas
