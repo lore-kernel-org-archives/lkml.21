@@ -1,106 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429510;
-	b=x+XgMrHtnaLcm5MMiRdfNNxulkSPas9ONVkOTYTW+TFDQ9dM2CQxA5EdqxnvSRfBCalk
-	 fAkRrWAQjqp1njE22kINlFlI4Up81haMoH/yzJwptrXBuegso1w3T5AvZAVBgt4fmSeA3
-	 HhaCS8M8BvqETyu8mbNSeZHvzM7X9tH4slJ9kVTm+qZR75Sntixycf2WsCoopcewd/UBV
-	 54h7OQfQ6IxPR7ncqjIZccr2hjBgzp0MH55YDbYp+wSebBarEY9GmlZjjlgZZpYs24lu6
-	 TgvodIy4fR2GQYZyuw35y8YF5ai+vXN+KOQZfVtFrxqKWu3uhYAFdZuI7NE00RznzuA==
+	t=1797429507;
+	b=5IiASMZJ8NRtt6XtZfuU79v5/I3z8ap1FC6Ka+NpASTkxIdEllUk9uNjojCpvsUYzwii
+	 eXCahHsRZePZ9c6KUqqtNOH5TtWDg9DhUl0KBle80fHOTN8JcoAMQ7gIIND4wNU+w1A0H
+	 4OZ9dHPM3CmbypQ4g6Qy5Ln2eMbkD9xylwfvW9FnzkQvDk5bLbQcYq+T98rkR2V1FY6J1
+	 nzxQahGAm316my47Vk4H27eZM5tWkgCM97kCdEuCpWE586eYAY1Lpv0ilhE4zZ3oqhMqW
+	 5z5wS9tNVVoaUbSlD1NO1WWrnFTEamNShhlEl71Dk7Rq/vAd2I6IVaVMZ5z5hnuncKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429510;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AR99HK6DDi7Smb+uQVriXpELPvVNU+z019dBU0/6qTw=;
-	b=arTzIRkZY2ewK1+Z3bNxVW7nAgbj/Niv9O7V93n5KzKWH8LFXWemafMimDkD+xvub3b3
-	 Z0RtHsRLjNgky/zlSNzO+lF1Dj4VDYEYs9AwIUBycWPdBqnxufOjhr+YRBJbnLxUNybZJ
-	 Y+7M39ASC5V1c0iIka1qPgGTX/OaOw97vSvEtXdableTRnDM+OeRgfaBS7rPZrBysVGCt
-	 H+YHDFeFCdA8b4NlCG9DT6KiO3JR2hjL5yom0ZvVWZ4KwB2yzsvA8WqPNWLhy+5+qZqVs
-	 DV0U/IoucW35ZC4sR8qG0X/LZriZN5I21f6YYAdeFplcOBeaiFrOLmycRnfHvjy4U4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429507;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=eEdAz9Xo+UHZTjMWwY7wkz+KYF47YLlqFweYwc97DSE=;
+	b=MxyjanONNi5zK1c4rcwuIXZ3rTLhRzHi0iQs/YXq6W+gwA9CPUosBRAERbXmBVqs8Zox
+	 /AfgTG82yh/zV1RQ7YoHvBBTJ7J7dqiX+s4WFfy2A7L1wRR08Qb/rCuK2L/vPm90/v/C/
+	 Mq+4dfBrnK+LbzIfY95NqQCeN+gwCzBjJpTYKOtV6N5w8yejW6H7Q4CqBdvhSlWAKQVOY
+	 Jzrjq9b2WbtGjrZ/rb8SH32XePFnhPjFaYVdjdyZ8ksnLGMNQKCScLFFGn7XtolTeduJQ
+	 v7ufSceVtM02lqeeTTfYCeAmNiQIEf6f77JogFNSBNJs9cUf65jPwpCSQAPQovN6XzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r5cxhJVq;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09069606A6B6
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09069606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r5cxhJVq
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so4930919eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:58:29 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3A28606A31D;
+	Wed, 16 Dec 2026 13:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429509; x=1798034309; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AR99HK6DDi7Smb+uQVriXpELPvVNU+z019dBU0/6qTw=;
-        b=r5cxhJVqS2nn9dElMyGkF+NdAjd60i72LpDObZP+jx+hqOjbCBLZHuX/WwQC+b+LSi
-         j4YZsGcCT8po+5ucXHZieZEwTUUydV2mibSASsDXhLJZzCaLSGy3/TLHGpELlerabn/e
-         mbkji/stUXuYM5h6jLW6v0mHvT7k137QiWCF6k4g936xyrj62eEnkLtaMuFMl6KjKL/0
-         nYcY+cag6ZqAAeVyBUmd4PSlAeAicjLbSuHNe/CBYJzSu7Fu7qR5EsrzilI2KjpJZRRl
-         AG6r5O0azlQ567vlpTMJSK7nz5p0hUVRYC51yWHtyB8NB7uWYQ9cUP0Skga7lZ53g26u
-         J+PA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429509; x=1798034309;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AR99HK6DDi7Smb+uQVriXpELPvVNU+z019dBU0/6qTw=;
-        b=t2ODxLrsIRGHSmNoUVWSgI/TWSXt9CcZBJ8AGYaHutZbaQ4cjlzSs5qyefl9+Spm4Q
-         wtLEcIp0mKXOQcNqDJ9dCFoAfkJwx65EKPTPdXV5WRRrSrPNAKdtGrz+d94NveEqMOmh
-         7HKs2h1Ts8rknLod/5z5BgTj4Y2foYR+7T9fYl+eIoRXDP1FJvZAQuW+dNdP9uHQOS1s
-         +rXeRA+E/4hqtgCvS3Wd84QQs6hYgjcdCAx7Y9/tBe6Lp4J6rEqqKtNRT9OF6P1DQ/x/
-         ClC6QXcydHP+HxHEKa35IGzUYzaxZH/SJP0VuB6T4YWVlsTw7ZbA5v5iRmEszekecgOO
-         m/HQ==
-X-Forwarded-Encrypted: i=1; AL+hErGk5dpMj2ccwEvJRWRQksIlu28eDSR4dAaNPeBgmMxWw4zdeUl4zuSzmE1f/t+VbAkR0o1sH9QV9jf4tCI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsdrXWmOQpJGTEyCAn2OWBVJ9KviLmfFT6aOduFZC8lYlkgNSH
-	WqAowfI+DLfICX0uFWvb3gW9y3Dl9Jn+HYO1gsJMPaCatgTZtV+tRzHD
-X-Gm-Gg: AZFdTZffxBxvsPQnPwPcCchaNSi8dSdXPaD2uU8a3Xg4dmp9iXYefOLu1mhUeOxT1no
-	N/QvILoWKOWA8OWxJN2VRQ7vll8sk7S2c6Nv7La1mLn3iraFiciq9Jrgp96vMUNj/HMFECN8X9D
-	aHSX1WIJ3rC7uJQrj+VBrGFVWuey++ncLRmZ1fO4fDbzF178s8Q3/iCbjgLROo0VNRCq1W97DWn
-	e5/v2dkWoG5uoN8TS54jSw6VIB76JcAN+DtUiwh/DJ+csA9h9TXeexEAJDhJCvlFhhMQ7QsE36p
-	Axc0FweMiwoA/zoy3kH7gpzyvpZYbng+CLv2AcNBZK/noK7K262/fleiLKdyIOTCM8f7I76T2md
-	DOYBxYqejLjbXyVxOaYbS+rmgZzXXBrQ/95UZ3vFEKIIBYFvqYOnX6xJJ0nyT4ecoiETCxHJJS9
-	f7YHh+hZb3XQgvfTcWqbrtUkajT7qkt+E9NMzfI9iLSBXV5G5aFB4f1p2ArEU6CvpzLQSZLZjP6
-	k5TchL06hjGVRrX/iVjmMwF4wvAOnj9XYc9BcY0/qD2lWVbszEOdpKgxDAMbBVyA3rpTTHBnsar
-	0BI/SXPrqQVOQ/1wWJ5biOjlt/GQZXF3MlxrOvUyvq4CO11yTk+tppFhCOdNb+tNEj0wA6Ut441
-	vq/D2ZUNXFrnoOvvAM62q
-X-Received: by 2002:a05:7300:72cc:b0:386:cf0c:8482 with SMTP id 5a478bee46e88-38a577d22c0mr2823034eec.24.1797429508963;
-        Wed, 16 Dec 2026 05:58:28 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm12212946eec.11.2026.12.16.05.58.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:58:27 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
-	Zhang Yinkui <yinkui.zhang@nanocode.cn>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=eEdAz9Xo+UHZTjMWwY7wkz+KYF47YLlqFw
+	eYwc97DSE=; b=W5Nh4khYzJYQiqRIo1b04fPSALuJZn7zFiGyaIuL1Rsnlbepl2
+	rlWZceqHFucVV9Zaic5I/ceaKTXp/h3aTmTL5dsBFChRRfODpgxmolIRyXWYNWHI
+	C/bNpNkXv5ldLWCughEISLmyuLbyaz66c5TDZ/FLSyMDVuMBlH9vQvI44=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:4410:75d:91ea:13f2:7a96:64c3])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW3JLwmCJrzLxaAA--.3765S2;
+	Wed, 16 Dec 2026 21:58:09 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: gregkh@linuxfoundation.org
+Cc: nkapron@google.com,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH 3/4] Bluetooth: dt-bindings: net: bluetooth: Add BCM43752
-Date: Wed, 16 Dec 2026 13:57:56 +0000
-Message-ID: <20261216135757.2179563-4-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216135757.2179563-1-weihong.guan@gmail.com>
-References: <20261216135757.2179563-1-weihong.guan@gmail.com>
+	syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com,
+	vineet789thakran@gmail.com,
+	tkdkei@outlook.jp,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH v4 0/2] usb: gadget: protect configfs strings across bind and teardown
+Date: Wed, 16 Dec 2026 21:58:03 +0800
+Message-Id: <20261216135805.479819-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215094111.20760-1-tkdkei@outlook.jp>
+References: <20261215094111.20760-1-tkdkei@outlook.jp>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,35 +64,56 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkAW3JLwmCJrzLxaAA--.3765S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kr4DXF17Jr1fArW8CF1kAFb_yoW8XrykpF
+	WYkay5Cr4UAr9IqF4xAF1j9a45XanrAFy5Kry7tay5Xan8Aa45ZrsrKr1jkanrAF93Cw42
+	qrsYgF1F9rWxCrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9m14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+	x2IErcIFxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vEjI4l42xK82IYc2Ij64vIr41l4I
+	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
+	1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUruc_UUUUU=
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUJEWshVODKMgAAsZ
 
-Document the Bluetooth part of the BCM43752, as found in the AP6275S
-module. It needs no driver data of its own, so allow it with
-brcm,bcm4329-bt as the fallback, like infineon,cyw43439-bt.
+The configfs gadget string tables retain pointers to string data owned by
+configfs. UVC also caches string IDs that can change when configfs removes
+and renumbers strings.
 
-This takes over an earlier posting that added the compatible to the
-driver and the binding: the review asked for a binding that permits a
-fallback instead, which makes the driver change unnecessary.
+Patch 1 stabilizes configfs string storage, serializes bind callbacks with
+updates to bind-visible lists, and unregisters the gadget driver before the
+gadget state is released. Patch 2 makes UVC resolve linked string IDs at
+bind time and keeps linked string items alive while their links exist.
 
-Link: https://lore.kernel.org/all/20260628095500.29810-2-hugo@whynothugo.nl/
-Link: https://lore.kernel.org/all/20260629-cope-hazing-0523f9387b0b@spud/
-Cc: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
- .../devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml        | 1 +
- 1 file changed, 1 insertion(+)
+This series is rebased on usb-testing at 12a5f08d2df0. Patch 1 preserves the
+const gadget_string_attrs array and .ct_attrs_const interface. Patch 2 keeps
+the XU, IAD, and VS linked-string pointer reads under opts->lock.
 
-diff --git a/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml b/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-index 612d21123a..a0bcbad345 100644
---- a/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-+++ b/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-@@ -17,6 +17,7 @@ properties:
-     oneOf:
-       - items:
-           - enum:
-+              - brcm,bcm43752-bt
-               - infineon,cyw43439-bt
-           - const: brcm,bcm4329-bt
-       - enum:
+Changes in v4:
+- Rebase on usb-testing at 12a5f08d2df0 and adapt the configfs string
+  attribute changes to its const attribute array.
+- Protect the UVC IAD and VS linked-string pointer reads with opts->lock,
+  along with the existing XU lookup protection.
+
+Haoli Zhang (2):
+  usb: gadget: configfs: unbind before dropping strings
+  usb: gadget: uvc: resolve linked string IDs at bind time
+
+ drivers/usb/gadget/configfs.c              | 265 ++++++++++++++++-----
+ drivers/usb/gadget/function/f_uvc.c        |  24 +-
+ drivers/usb/gadget/function/u_uvc.h        |  10 +-
+ drivers/usb/gadget/function/uvc_configfs.c |  40 +++-
+ drivers/usb/gadget/function/uvc_configfs.h |   2 +-
+ include/linux/usb/gadget_configfs.h        |  54 ++++-
+ 6 files changed, 297 insertions(+), 98 deletions(-)
+
 -- 
-2.47.3
+2.34.1
 
