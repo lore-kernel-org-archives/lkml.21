@@ -1,61 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440533;
-	b=0nbaulMQ7bX0Nojbmtu200MiNv7Lg22enLf4OwWLgzIyESo0f4Wc1JMq3tTey0Jf4C5M
-	 Xnj/Y20K6FKk5V8rgB685G1JtJCIX65gAao2xP8rEHv2tK5WT7CUzEDk2LTA27pZgOQ29
-	 FuRmX6QmxEqZ0Ebu3anyuQuIUD+XZ6EAAaNBk8GPSr6s8UQnDPBCMIu0oSrLWCEH0BaFo
-	 vemNhvr4qrMFZTx1UBI1qCI/Wk9El+trnCC5N+/qJ3HrIIXWa2btzb2XuQndZTBQz3rcN
-	 fwmwAsTv96EG6nh3idqTOy8sc0UHpx7F0DpHEfE1/TC3nxQY88kNAHyyV6k9je1phMQ==
+	t=1797440542;
+	b=bZK+i0xiw4YISORLm+oRv14bLcaUCIzH0WSsbCW0Bgs/ejP97GUpDejWtFpJc0tnUdsu
+	 5ZEuPM0XRDzIZaOu2oVZO9eE1dlbbLkNDYubq2CPDhPxVX0ZZOHoaFVEdQ63mdi7srIr+
+	 1GxYxWdX9uTChVmAysx1mnE/MpmJF55syeuJlF0QXeEY24hTYP4mIv6MgjIGj7GRLB1BQ
+	 d8YJ4WXaD5vtspRGFpXpjLBrW3F56yhQtjsW7imtvKmm4kEJ/7BRBR3tHgMH7ML/y6P0i
+	 tMJzSBWowSZSLz6OHcsWDxPVy/VAACzk1oSJbMFETNUYm9KnfWdsmCTL5jkrC4yhPKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440542;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=dna2jSvG7UsyVRAmu6caaB0n+pjF4xnlLe3LSZRUubc=;
-	b=MODfW2y4Hh6tPcuMo9XCx8TVW5h2nbX6CklelJlG7WAHGHkAnYiadxmQ+tbI6QlNumB7
-	 i/odny0LgmBzkQqajnFeHnSBqwNHnXn5rAGfqE0LnmYMZUQcvJrT8Ymg31SYbZnWwh0wx
-	 cN4L8cXD9QRY/q7w6ipoFKpATSjOWBMaDDgJEnIR/lViWOdcanB/Nhee2MU5FGUha4CyV
-	 N0YP2if1u7f4I3H0MChbBJKgwiuBR9180GJw3oVeYJZp04mfER6a/5DT1rexbWQJ5oYkk
-	 2GrnBDaEmK9+UNBCMqJqyXXBk3PNpm6hQlZF7FUDjlXxxMJqEAOpefnnvrV++mXEtvw==
+	bh=0Hh0ZlROdih8NdT1iAUBTX+A4AEwJobkvUvI69sqY3E=;
+	b=lDCgSaE+t4ObRKJ/DnT51O16PS6j15BuvCYH4AYjI9yFWdmxdBFSCJZL8G063c261J6w
+	 tSRNQhwIk+DWQYcm0jt0VEHsv6yuKnX2246puSQ2gCr7s2/saNjX5NY2Vq7bJsac/KnaF
+	 j5sn2xcIajA60itcuql+fFHV6rQ6b79y+BQh2g1k6GvAhf6OTl6LYtL5raY3V9U5OpSqo
+	 +YUDcfUOj57WIWJrui2UuTkEPxe7kJGpSpyRtOOFr2yBi52p3AV7s/w0zfFPDWFPQjyV2
+	 iNk+ff3TnV02M3QtWL2n6KJfICGEu5HSP0u1q8Kp5L6MQTF9A4G9XB6p5YtTzE6lWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeDv6yhY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ei0cf7Gv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71658606A31D;
-	Wed, 16 Dec 2026 17:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65215606A329;
+	Wed, 16 Dec 2026 17:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeDv6yhY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 169061F01562;
-	Wed, 16 Dec 2026 17:02:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ei0cf7Gv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3871F0156E;
+	Wed, 16 Dec 2026 17:02:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440533;
-	bh=dna2jSvG7UsyVRAmu6caaB0n+pjF4xnlLe3LSZRUubc=;
+	s=k20260515; t=1797440542;
+	bh=0Hh0ZlROdih8NdT1iAUBTX+A4AEwJobkvUvI69sqY3E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OeDv6yhY/ZSJZsabbN+J7YwMPksuL7eRyj68pMWlTbIek4eo2Kz1BJTzAbZ6jgrRE
-	 Z08v0WDl+ipEj4g9sLTc2Fw6VvL94FB/KtQVpDkCh5pWMc4vwupACXoEq6j3fsbgGe
-	 BM1h4fBH87S7/EOl0eDEQwhXC54n7Hxytl4Qt/ZWXGPD90QuHAmN03Ab0dGQtwgY91
-	 kpBTT/ga+LSsBfsbjEEpcwsU8xUX9lX8rrgWZaKXI9k9vqBZuoYoX+L3y5kyghJoag
-	 SjZsUB6JlFfCiJpUC3Xdf+U1Jm9N98XbrZ/3efymUCPcuI0DJhuuSOgvlGWfNPKARP
-	 jepnaYTTt3pBw==
-Subject: Re: [PATCH net-next 1/2] dt-bindings: net: airoha,en8811h: add
- AN8811HB and airoha,surge-5r
+	b=ei0cf7Gviqqiix+1lNtY1C0R0iORdxmtRyu66bqdneKCCuSbXgskZn665FrNh32nH
+	 3YvjrQ6LDuXNwZTGx9Y/xkDGC8hQxCgST0h7BeM8V1m6RykhTkaW+VS6LiEWpmWkaS
+	 3LO8Qd5YFLL9gXrDPCh1r0MUV9jue+HcpDxncvq6kHAVv+5/RJjf9yZy5/loWFHKjE
+	 7ra2hMOCn05qpp2PbQzMcNYJccXQr73pJ/rCrD20n2nnbXWGfdzS4gKw7K/yw6ZcyO
+	 nT5UI3CrdyKh1rlB0EZ9Lc8W6Buo7o/YG5E7BXr1A9dVaqTrcI6mkquGOLNGjaJmo+
+	 RHzr6hQoTg0JA==
+Subject: Re: [PATCH net-next v2 4/6] net: avoid stack canaries in
+ skb_try_coalesce() callers
 From: netdev-bot+sashiko@kernel.org
-To: weiting.lee@airoha.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, kuba@kernel.org,
- edumazet@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- bjorn@mork.no, ericwouds@gmail.com, frank-w@public-files.de,
- joseph.lin@airoha.com, wenshin.chung@airoha.com, lucien.jheng@airoha.com,
- albert-al.lee@airoha.com
-Date: Wed, 16 Dec 2026 17:02:11 +0000
-Message-ID: <179744053160.3136.16064484241230019335@kernel.org>
-In-Reply-To: <20261214015912.4000720-2-weiting.lee@airoha.com>
-References: <20261214015912.4000720-2-weiting.lee@airoha.com>
-X-sashiko-severity: Medium
+To: xuanqiang.luo@linux.dev
+Cc: netdev@vger.kernel.org, horms@kernel.org, david.laight.linux@gmail.com,
+ gang.yan@linux.dev, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ john.fastabend@gmail.com, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, matttbe@kernel.org, martineau@kernel.org,
+ geliang@kernel.org, dsahern@kernel.org, idosch@nvidia.com, sdf@fomichev.me,
+ ncardwell@google.com, kuniyu@google.com, pablo@netfilter.org, fw@strlen.de,
+ phil@nwl.cc, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mptcp@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, luoxuanqiang@kylinos.cn
+Date: Wed, 16 Dec 2026 17:02:19 +0000
+Message-ID: <179744053988.3136.7602669155127945268@kernel.org>
+In-Reply-To: <20261214020143.1677305-5-xuanqiang.luo@linux.dev>
+References: <20261214020143.1677305-5-xuanqiang.luo@linux.dev>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,162 +73,107 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new AN8811HB compatible (ethernet-phy-idc0ff.04a0) does
-  not limit `reg` to the range the hardware supports, and the new…
-- [Low] The new `airoha,surge-5r` property reads as a software mode
-  switch, not a description of board hardware.
-- [Low] The new AN8811HB compatible picks up the deprecated
-  `airoha,pnswap-rx` and `airoha,pnswap-tx` properties, but the AN8811HB…
+- [Low] The new kernel-doc for __skb_try_coalesce() in net/core/skbuff.c
+  says the function returns its results by value "so that callers do not…
 
 --
 
-dt-bindings: net: airoha,en8811h: add AN8811HB and airoha,surge-5r
+net: avoid stack canaries in skb_try_coalesce() callers
 
-This adds the AN8811HB PHY ID (ethernet-phy-idc0ff.04a0) as a compatible
-to the airoha,en8811h binding. It also documents a new boolean property,
-airoha,surge-5r, which enables the 5R surge protection mode. The property
-is allowed only for AN8811HB.
+This commit renames skb_try_coalesce() to __skb_try_coalesce(). The
+renamed function now returns its results by value in a new struct
+skb_coalesce_res, and a negative delta_truesize means failure.
+skb_try_coalesce() becomes an __always_inline wrapper, so the existing
+callers do not change, and the goal is to avoid stack canaries in those
+callers.
 
-> diff --git a/Documentation/devicetree/bindings/net/airoha,en8811h.yaml b/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
-> index 0de6e9284fbc4..e5ecca0a8e6e3 100644
-> --- a/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
-> +++ b/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
-> @@ -17,11 +17,21 @@ description:
->  allOf:
->    - $ref: ethernet-phy.yaml#
->    - $ref: /schemas/phy/phy-common-props.yaml#
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              const: ethernet-phy-idc0ff.04a0
-> +    then:
-> +      properties:
-> +        airoha,surge-5r: false
-
-[Severity: Low]
-Should the binding also forbid airoha,pnswap-rx and airoha,pnswap-tx for
-ethernet-phy-idc0ff.04a0?
-
-The new compatible can still use those deprecated properties. However,
-only en8811h_config_serdes_polarity() reads them, as a fallback default:
-
-	default_pol = PHY_POL_NORMAL;
-	if (device_property_read_bool(dev, "airoha,pnswap-rx"))
-		default_pol = PHY_POL_INVERT;
-
-an8811hb_config_serdes_polarity() only calls
-phy_get_manual_rx_polarity() and phy_get_manual_tx_polarity(). It has no
-legacy fallback.
-
-An AN8811HB node with airoha,pnswap-rx or airoha,pnswap-tx therefore
-passes schema validation. At most it gets a deprecation warning. The
-SerDes polarity is left unchanged and no error is reported.
-
-The new compatible has no legacy device trees to support. Could a
-separate conditional set airoha,pnswap-rx: false and
-airoha,pnswap-tx: false when the compatible is ethernet-phy-idc0ff.04a0?
+> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> index c609cafc7a14e..7b1f559ddd22f 100644
+> --- a/include/linux/skbuff.h
+> +++ b/include/linux/skbuff.h
+> @@ -1370,8 +1370,39 @@ void __consume_stateless_skb(struct sk_buff *skb);
+>  void  __kfree_skb(struct sk_buff *skb);
+>  
+>  void kfree_skb_partial(struct sk_buff *skb, bool head_stolen);
+> -bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+> -		      bool *fragstolen, int *delta_truesize);
+> +
+> +/* Result of __skb_try_coalesce(). */
+> +struct skb_coalesce_res {
+> +	int	delta_truesize;	/* negative if not coalesced */
+> +	bool	fragstolen;
+> +};
 
 [ ... ]
 
-> @@ -44,6 +54,11 @@ properties:
->        Documentation/devicetree/bindings/phy/phy-common-props.yaml
->      deprecated: true
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 07405863676a9..1161793fd8bc3 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -6629,24 +6629,27 @@ void kfree_skb_partial(struct sk_buff *skb, bool head_stolen)
+>  EXPORT_SYMBOL(kfree_skb_partial);
 >  
-> +  airoha,surge-5r:
-> +    type: boolean
-> +    description:
-> +      Enable the 5R surge protection mode of the AN8811HB PHY.
-> +
+>  /**
+> - * skb_try_coalesce - try to merge skb to prior one
+> + * __skb_try_coalesce - try to merge skb to prior one
+>   * @to: prior buffer
+>   * @from: buffer to add
+> - * @fragstolen: pointer to boolean
+> - * @delta_truesize: how much more was allocated than was requested
+> + *
+> + * Helper for skb_try_coalesce(), returning its results by value so that
+> + * callers do not need a stack canary.
 
 [Severity: Low]
-This isn't a bug, but the description reads like a software mode switch
-rather than a description of the board hardware. What board-level
-condition makes this property correct, and when would a board leave it
-off?
+Does this hold on every architecture? struct skb_coalesce_res is 8 bytes
+(an int, a bool and padding). It only comes back in registers on ABIs
+such as x86_64, arm64 and riscv, and on x86_32, which is built with
+-freg-struct-return.
 
-Documentation/devicetree/bindings/writing-bindings.rst says: "Bindings
-should be based on what the hardware has, not what an OS and driver
-currently support."
+On 32-bit ARM (AAPCS), a composite larger than 4 bytes is returned
+through a memory slot that the caller allocates, and ARM selects
+HAVE_STACKPROTECTOR. With -fstack-protector-strong, GCC also puts a
+canary in any function that calls a function returning an aggregate in
+memory.
 
-The later driver patch in this series ("net: phy: air_en8811h: add surge
-protection 5R option for AN8811HB") sets AIR_PHY_CONTROL_SURGE_5R
-whenever the property is present. Perhaps "5R" refers to something like
-the MDI series-resistor population. If so, could the description say
-that, so board authors know when to set it?
+With CONFIG_STACKPROTECTOR_STRONG=y on ARM32, would the callers that
+inline skb_try_coalesce() still get a canary? Those callers are
+tcp_try_coalesce(), tcp_add_backlog(), mptcp_try_coalesce() and
+inet_frag_reasm_finish().
 
-Separately, the allOf conditional above forbids this property for
-ethernet-phy-id03a2.a411 without saying why. Does the EN8811H silicon
-lack this mode?
+The precedent cited in the commit message is commit 7a4cd71fa451 ("net:
+add vlan_get_protocol_offset_inline() helper"). It uses struct
+vlan_type_depth, which is 4 bytes (__be16 type + u16 depth) and fits in
+r0 on ARM32, so that precedent doesn't seem to apply here.
 
->  required:
->    - reg
->  
-> @@ -62,4 +77,9 @@ examples:
->              reg = <1>;
->              rx-polarity = <PHY_POL_INVERT>;
->          };
-> +        ethernet-phy@2 {
-> +            compatible = "ethernet-phy-idc0ff.04a0";
-> +            reg = <2>;
+The commit message also says:
 
-[Severity: Medium]
-Is reg = <2> a valid address for an AN8811HB? The comment in
-an8811hb_probe() in drivers/net/phy/air_en8811h.c says the strapping
-only allows 8-15:
+    On ABIs that do not return
+    8-byte structures in registers, the compiler uses a hidden stack return
+    slot instead of passing two out-pointers.
 
-	/*
-	 * The AN8811HB PHY address is restricted to 8-15 (decimal),
-	 * depending on the board hardware strapping.
-	 * This means the PBUS address is only in the range 16-21 (decimal),
-	 * so we do not need to handle the case
-	 * where the PBUS address exceeds 31 (decimal).
-	 */
-	mdiodev = mdio_device_create(phydev->mdio.bus,
-				     phydev->mdio.addr + EN8811H_PBUS_ADDR_OFFS);
+This sentence suggests those ABIs lose nothing, while the kernel-doc above
+claims the canary benefit with no condition.
 
-The binding has no reg constraint for ethernet-phy-idc0ff.04a0, so only
-the 0-31 range from ethernet-phy.yaml applies. A reg value of 24-31
-passes dt_binding_check.
+Could the kernel-doc say which ABIs benefit? Alternatively, if ARM32
+should benefit too, could the result be packed into 4 bytes like
+struct vlan_type_depth?
 
-The compatible carries an explicit PHY ID, so
-fwnode_mdiobus_register_phy() creates the phy_device without reading
-the ID from the hardware, and the AN8811HB driver binds. With reg >= 24,
-the call chain is:
+> + *
+> + * Return: &skb_coalesce_res.delta_truesize is negative if @from was not merged.
+>   */
+> -bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+> -		      bool *fragstolen, int *delta_truesize)
+> +struct skb_coalesce_res __skb_try_coalesce(struct sk_buff *to,
+> +					   struct sk_buff *from)
 
-an8811hb_probe()
-  mdio_device_create(bus, addr + 8)    /* 32..39 */
-  mdio_device_register()
-    mdiobus_register_device()
-      mdiodev->bus->mdio_map[mdiodev->addr] = mdiodev;
-
-mdio_map[] has PHY_MAX_ADDR (32) entries. Wouldn't this write past the
-end of mdio_map[] into the following struct mii_bus fields, such as
-phy_mask, phy_ignore_ta_mask and irq[]?
-
-Could the AN8811HB compatible get a reg constraint of minimum: 8 and
-maximum: 15, with the example using an address in that range? Another
-option is for the driver to check the computed PBUS address against
-PHY_MAX_ADDR.
-
-The driver comment's arithmetic also looks off: 8-15 plus an offset of
-8 gives 16-23, not 16-21.
-
-> +            airoha,surge-5r;
-> +        };
->      };
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214015912.4000720-1-weiting.lee%40airoha.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214020143.1677305-1-xuanqiang.luo%40linux.dev
