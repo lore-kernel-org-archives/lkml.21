@@ -1,90 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442655;
-	b=zs6yOwmCQeoG9fdr/IkThDHQ/b6beYp6AmW0ZMnGjfhKk8hXl4Z6oPiDPza9mc58n+pn
-	 wEsbtFsdlrAKfFBhEPnm3s/W3hwZvPvTBfkBJ7XrudjTS/31ZyqaCMTY74jRPxVAibIme
-	 Unn8GRaHLy7LMynlMJjmADhzlwJMGDHWO4nt7eLEZt2KlVVCfZuGHQsjkCM1xtDAYyi6g
-	 MzzRuBG+cRDfv4fL3V44l1xfR8567NJe5X0aDK6tEofkKaZ9Ua+i8FEd/1tCrWC6ZY0nW
-	 CbJUGxlTsQ/9fbGwd00iatIBkiyJ3dSekv39YT00dPPscQOQJaBvovN3Fp8h8aqGvWg==
+	t=1797442667;
+	b=J4HY+kGCGCbSR4Z8IW4bTMRs3TJeTJ5RCO5/BLWpwxOLSsvQpOMsNGv26IjbSVRA38QV
+	 ukn7Fzef631+FHe94Y28kjdGLZgrmQ4t/JXGSCUTjoXo53lQoShMw6nNj0c6Igf395RDq
+	 8xlE/pvdyXwXKaCUF9KTn9l+CUD8YeY4OqoOho/68S9pYG7DnrxurkspZgQcwDlwqac8z
+	 GQHjxkGALVXTQHvC/apXctqcNNhibtT6cLUqc26CI1UnLFZPj7hZD77xZSyhzRJ8STq4N
+	 djA466SBBawwJOjB+La+5SjlPUoSppui8kU9ZdEORXSB/Ro+6+pzL+kCrcM2a23uZpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442655;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=7RBPhSk4e3RZQmxRFVpDCeTYzUF+bF3lcuLoziC53IA=;
-	b=OuNNv/JE1Kne1RxvjdlWi0ZOsweK0H78RwLWwd3IPkttbuu3ycI7NvWjnANE7jpkcUoJ
-	 m1pkKgjxdzg5Z4Ka0MtN2VXZqBYju5ZGOeXq865Zg+FQ6TLkoctTvHX9ztP3zQq3V2TJk
-	 9SUkFK43uncCGpi2ubTXXPUjadATYbJQJSn7eKphegfgNpZBSMcE69odD/f9CSXDHcpr9
-	 +Ew/0LA1JUTY81spxJfZ/xZN5k5KWjuL6NsXd74qFKfn/y1DunSpq48EuffrV739KeNLn
-	 A+KIJX/tG2FtoFOEggA3O4KGG4eV0IjtTrHOdy7O5ecRhDkkNfV/so3RKCDYbuXaK5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442667;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Nai/Vv/DZ4VtES8Ljzx4qqYqxAFDL/qWPkPt1AGx3DQ=;
+	b=EheRe5xOHZK0MpgHMH+2skqB+4jTSfzmWh5vs6o0hhIWLT21tpOigjruuB+VOZU8hWtc
+	 N0uk18xk/Wv7PWdZvtU80BL1U+r3ov9HA41vCGHFA+9LFcX60pYSb2piuL206A1pq3h68
+	 yT/r38+AMrXse4bdMKpwrochZqxxLwuTY3W3RRqJhA9vcNN9nz7uY9rrxgtZo3MKnKuI6
+	 zT+lLKk1ZbC9cquhQ8tt+JguGuG94pafkh7iU5w3Nph8lI+ODAL4RbAkHUcjhrpP6KPos
+	 jOWs8iSVQkPHsPetAKi9VzQ9tmNHMpt2OliGJSSOkIGCIYmSjE+Kbmz1X3AlCLT91PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7sCAwDr;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QWJwMuYr;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD3B606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:37:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD3B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3059C606A329;
+	Wed, 16 Dec 2026 17:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3059C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7sCAwDr
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b546061d58so5233910c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:37:33 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QWJwMuYr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442653; x=1798047453; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7RBPhSk4e3RZQmxRFVpDCeTYzUF+bF3lcuLoziC53IA=;
-        b=p7sCAwDrvyTCR5m82NnYtjRpDl39h96nqqzBlqPaJtVTtOnH6WrfQb972YqIJ1LpzI
-         Nj4itNGpKDqK90sB6/qX8QGwqo6ACiJkPY2o9wx5JrKYD9E6id3clq2m4+wP+thg6ywu
-         2sysOvzYNRbcBTpxYjPF4axaPF6MO5mW3jk9eJMceXxO9kFA0wvlrqsFAzbYxbAMfTQ2
-         N5jMMLc4LDpyBxNybOZAutZSBEWBw706Z0CJQpT1GeNU20LWpdjzcSUyTmB/qpamBXRZ
-         8kXzGUi+PdXISfVV7PAtPNpfwN6Eju84jGR4XimLK+Ct3IcarlJeab1hr2Zhy9Mo4+8u
-         Mdqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442653; x=1798047453;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7RBPhSk4e3RZQmxRFVpDCeTYzUF+bF3lcuLoziC53IA=;
-        b=DTb1vugl7ZeaBTBCSYjL2JMM2jftFr634ZxY6KXlell3oXqkPgmv/WuRmHe0u3zrPV
-         pqqhgX+akZ2TESzKlNAh2J6CeKBYqMt72ghsHVncSyxxMNosjP//wFU/MRz7qHftCisR
-         m78h/4a6vjtumfpfrv37mctXknPvnCro5oIMLRZg1me7lMVuV3GFNgwNPG8NXKjZ8H02
-         eWuiWXfKrBChjDt8OQ2vMRW3on3R82XmFVijPIPeGk0ht53yKUVbDwWUm0f/yMYRTqkw
-         JgggkDZEmXCBwCjvOKXVkGY7AlQLzBK+xMVGCbJOLlF+8r3a4BNLR6LjD5eaBYEOcudG
-         YjCQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbzAH0EY23enA4e6hubHFTx+x4AajlSgRNF1qMtGrx3jqHR8G3/BQQDeF2JifZGLZquvx6koDOh6I9Owc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNCN/co53ncVKRBETWdr7zLmzjpt1mFDQzjrtgeJolDr1RACnC
-	QaPP6BdUPuHinjZHrM/4059oIwwDaiKUm8toe27ZLQYPpak9WWXDr/omS5l59cbj
-X-Gm-Gg: AZFdTZeOCnr5QeUW9bBwT7Xrtpb/u/xZpVUKn9aJsJM2BaoAVuzAMAyisPuK0FyGJCs
-	MoyLi8q3x4g7dEMeXZ29Q0kb6ysysIECaZt4LCsqdglZ//UcD+3zp5zZacDY8zO8jqTKaCJORxe
-	3X1G1TuBfRLHF2+Wp2sV7t60RMT0MFSfNOdA5MTDYhRnlmAQC4E83j2GZ0tNrfh0MTDssKmwGEp
-	fwavHT4XP2j2qtJKnDNPSprdsV6Aav8ccTUlihnNBrq7YqRLuYWizJzc85j96R2lqJxv+OTuL4Q
-	jErQdhOJCroT/OAQtyOlADzvYE6Elqg2ksf/wQr/GU829NEXlCLhSuMVFCuDjixaaE/m4i6saeV
-	dCFtsDXz7B3+3LnD22Y4ig1XBXhIzN21qwXl9FIu12hYETqCn7XuRnLf4wQ+8a6HE54qGtu34TA
-	Vo4SplLKffvTrAfsv1TaPx+j97IAbVEH6Mi6Hs/RLVuT0x8AKtEddStJJRoLAFRyLCrwouVJ9SR
-	Iaep9CXdEct24wzDDttjJz7/UKzzvkjrDVbaZhz7G5QIbjdPFV/nwpTsZnnkcfn5yfsBs0Rk3Gy
-	60JK3EdQf22IAzK9GbxL2K6yUMTzUEPTowq99tE3g0fzePXWY0qF4ZWXUt7ZJtrqwpqm+5ZOwHZ
-	XFHZhb4mFTDFgl4JfMKBlRzIO0Pxw5w==
-X-Received: by 2002:a05:7023:d205:10b0:1b6:2d35:8630 with SMTP id a92af1059eb24-1b8e7ed86f0mr2731280c88.2.1797442653090;
-        Wed, 16 Dec 2026 09:37:33 -0800 (PST)
-Received: from LAPTOP-7QFHI5BH.localdomain (p1188144-ipoe.ipoe.ocn.ne.jp. [122.26.33.143])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm12239515c88.1.2026.12.16.09.37.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:37:32 -0800 (PST)
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Date: Thu, 17 Dec 2026 02:37:21 +0900
-Subject: [PATCH 3/3] dt-bindings: pinctrl: mediatek,mt7981: Fix pins of
- wa_aice3 group
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797442666; x=1828978666;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Nai/Vv/DZ4VtES8Ljzx4qqYqxAFDL/qWPkPt1AGx3DQ=;
+  b=QWJwMuYr0yir3J3ERHbJWWEJN8UDexBY+z/luyNElREDvq4wWquCgbhc
+   TIDXdTnxLtcyZfA8nPmrBMcRWm3VnAHt3VQhhniaE52WddI0WVgOQlClG
+   HyG4u7yg0B4Do/dFihgsiE6LUoVOnLFvDVEXdY8YcnVufE8DPkGmRzkjn
+   q7nDTJrKwDCoUI5umZH94C609AGY4nQc9bqLEuauYkDpLasytmYsyPEu/
+   l/xgTP5z7LEPl1FbQ9xeOAcFZ5YXLidCfnvjnKs2bF/B24isxH5ktm2tq
+   HDKO/FOoZCm+gm+LSA52YgqrtWYYhwRVrO5CkFTQtFRAU129u6ntL7c2X
+   w==;
+X-CSE-ConnectionGUID: n1NbQrPLTuehfszZkLAVjw==
+X-CSE-MsgGUID: 9RrHh9ApQYShbhl6GK9ZMg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6544939"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6544939"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:37:40 -0800
+X-CSE-ConnectionGUID: OUmNf9GIQu+3kIxVr4izqA==
+X-CSE-MsgGUID: YzFcyoY4RSCed/pXKAbh/w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19036577"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:37:38 -0800
+Date: Wed, 16 Dec 2026 19:37:35 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	Carlos Song <carlos.song@nxp.com>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] iio: magnetometer: mmc5633: Use DMA-safe buffers
+ for I3C transfers
+Message-ID: <ayLMX5GdLgII3oSj@ashevche-desk.local>
+References: <20261216170556.2647145-1-lee@kernel.org>
+ <20261216170556.2647145-2-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,55 +85,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-mt7981-wm-aice-v1-3-f98ec6b99943@gmail.com>
-References: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
-In-Reply-To: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Daniel Golle <daniel@makrotopia.org>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Minase Ray <nemu1.2500.o.o@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442639; l=1349;
- i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=IHtZOmCcNvlCURy5TMPUka7H13f+dUtvianMhAEr0Ss=;
- b=Y92P9w5zrRelJkK7WO3z5RddOBldzxcD6J3DpCg18IrX5kGc1b3W5xA9EFi/PG29LL49peWaG
- 5BugPNDDz1ID7eP625jPsQWVUfOU3zJRULbV2SLl4ubk5uyLpjVPX4d
-X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
- pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216170556.2647145-2-lee@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The table lists pins 28 and 20 for the wa_aice3 group, but the driver
-uses pins 28 and 29. Pin 20 is a typo, fix it.
+On Wed, Dec 16, 2026 at 05:05:34PM +0000, Lee Jones wrote:
+> mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
+> buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
+> violates DMA mapping requirements for I3C controllers that use DMA.
+> 
+> Move all three transfer buffers to the end of struct mmc5633_data with
+> __aligned(IIO_DMA_MINALIGN) on the first buffer (since all three I3C
+> transfers are strictly sequential under data->mutex), and read the
+> measurement result out of data->buf while still holding data->mutex.
 
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message.
+...
 
-Fixes: d4059de43328 ("dt-bindings: pinctrl: add bindings for MT7981 SoC")
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
----
- Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> -		data_cmd[0] = 0;
+> -		data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
+> -			      MMC5633_HDR_CTRL0_MEAS_T : MMC5633_HDR_CTRL0_MEAS_M;
+> +		data->data_cmd[0] = 0;
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
-index eddbd73f1..991136c02 100644
---- a/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
-@@ -128,7 +128,7 @@ patternProperties:
-           "wm_aurt_2"            "uart"      30, 31
-           "wm_jtag_1"            "jtag"      20, 21, 22, 23, 24
-           "wo0_jtag_1"           "jtag"      25, 26, 27, 28, 29
--          "wa_aice3"             "wa_aice"   28, 20
-+          "wa_aice3"             "wa_aice"   28, 29
-           "wm_aice2"             "wa_aice"   30, 31
-           "i2c0_1"               "i2c"       30, 31
-           "u2_phy_i2c"           "i2c"       30, 31
+> +		data->data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
+> +				    MMC5633_HDR_CTRL0_MEAS_T :
+> +				    MMC5633_HDR_CTRL0_MEAS_M;
+
+While at it, I would slightly reformat it
+
+		data->data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
+			MMC5633_HDR_CTRL0_MEAS_T : MMC5633_HDR_CTRL0_MEAS_M;
+
+...
+
+>  		ready = (address == MMC5633_TEMPERATURE) ?
+>  			MMC5633_STATUS1_MEAS_T_DONE_BIT : MMC5633_STATUS1_MEAS_M_DONE_BIT;
+
+(here is the example of the used style that I proposed above)
+
+>  		ret = read_poll_timeout(i3c_device_do_xfers, val,
+> -					val || (status[0] & ready),
+> +					val || (data->status[0] & ready),
+>  					10 * USEC_PER_MSEC,
+>  					100 * 10 * USEC_PER_MSEC, 0,
+>  					data->i3cdev, xfers_rd_sta_cmd,
+
+While at it, I would slightly reformat and fix 0 to be false
+(as the parameter is boolean).
+
+		ret = read_poll_timeout(i3c_device_do_xfers,
+					val, val || (data->status[0] & ready),
+					10 * USEC_PER_MSEC, 100 * 10 * USEC_PER_MSEC,
+					false, data->i3cdev, xfers_rd_sta_cmd,
 
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
+
 
