@@ -1,129 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797414859;
-	b=z3YwRrR+Ryr+vbEQgWFmr3+eUhqpnT06yz7WuTe0iw8XIuR5v1k1fREQOjWgN7JYoXoO
-	 aAK1neXQRfJ72DvU1pwWioDkcWZzzNmB+ESrvSTR/tHej49nsQ8QdiolN4dQK36cqVc4R
-	 btMq7ha1oS5SHQgeNDYv+mDhakKAGMr3EVTyQYLo/0HhLBLJQwdT1GKRowhydhVb26pEp
-	 VVHLf6UH+FEtuXf0MtrqVcxlT1rHl8g/RnRrBaIHG3uc8t+QThKqQLryZwJ9Hnd8it5i8
-	 c/asUlAgxsG5fkBowZB+JYYj4nxJwaBLVl7A5PCTGtBvMbQKA+Ic1TZha9Uu6ycjHJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414859;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=bhlWuGbUXagD3xKybG3H7VPNg0+fo2PHo33GOIM5fgM=;
-	b=5SQcCiMqYCdad04+lxK2vXvLRyAKy4/Ws1dBVleCCAIay6/b0v2nFcRq4v9TPZWSWKZf
-	 aFNw3Id1WWTKzNRhX+es+y9g9mBK/fUbLF6c5+xCZsf26TZoEzK4zRWTZMxt7viPv6POs
-	 IgplABR9uQKZdUw3gFUY9l+/kEJ15tgmVDKo3C7ISNCcpwAaHBcb3IBcfGvLcDCtmeefz
-	 td6nJxgwdE/vXfgZa5jbfG+lDtikyn1t8jZsNxhEp/loEF6GhS8dvZ3QE0OAtaS6uhYcg
-	 yOhph7dm2u0oMVvYLNtO3s9NZFT7MVmdyG034F00orZqn1QzJhAEv9opcbXS5Z3Pa1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=RMCoj+Vb;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=kXQVL7pi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797414926;
+	b=lf/B6j+c4o7pmq7idWmrY/MtvlPlMok6YAluPnKNlELoKPLto5NRyZYixYCY3Uepw6yb
+	 4e0mY1Q40I0QZ6OkrYQMx5EfFGvNd1jXAv4YHZUhkNViPXA0exuc0ubCNiT/cCliuJvHw
+	 AqOcwc0rYeHayWxoWzkQkKko3Li/ut9AVw6ZF63G5QiGJMnw4MgZ/H/KUFSui+iyimUxn
+	 N6+EHPMu7FhbQ4ZT2WW1rv89TXO8rl9wQOySzCcu1/VqPFgjZryCTeuhJCxbosJwuv9es
+	 +nuswhJp4SruL8/iCs/5hjFmkTDuEsKSP9s4osFZ6s1kIQD1GNl7U2wWdRem8s4a7Dg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414926;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uCi0WSuawc8fr9VmNSZAnuv9dtUxb7n5yqtOX8wHxEc=;
+	b=ikp1bDGusFLdhb8JPXDF4L6b6XHHGV09g2r2otQOV0MMHqaYSFEdABOBkuhNXHsbmnWq
+	 u3dhx7cCHNhqtye61TGRZb5oPmoLZGc9VALGvOwXAKdwVhhJVxXjDrqK4JU5VCXtJL4FV
+	 UiVivgHBtQIDqTtncnkmI9MQ9DmI2a1ILgWy65OnBIo+DuBKlXhO3d5nzAlx6BecpVU5a
+	 yinee9mx0qsm3gVh3E2am3MnB0dapnmraXH9hOHeEUrkYKt8G80zPpnateCaapEbcInMU
+	 Nvxu4WoC7whMHpGCfhrNgJiI7R5KVCeaq8KM3/CqkvGrncAlIKeWebNmme7JJ9hpn/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nm+gjzDU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85768606A322;
-	Wed, 16 Dec 2026 09:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85768606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8851A606A31F;
+	Wed, 16 Dec 2026 09:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=RMCoj+Vb;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=kXQVL7pi
-Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BG8ACgW3389909;
-	Wed, 16 Dec 2026 03:54:11 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=bhlWuGbUXagD3xKybG3H7VPNg0+fo2PHo33GOIM5f
-	gM=; b=RMCoj+VbntOBGlJ48zep/Edoclq2hCM7e1i8G+UkNBXhjr4KIn8yCG6Tj
-	qHPWRt42+ONFhIbgWJDOrGwkcjkQlOhAe5dOi2R6auZk5gbtE0k3GgqZmVcK8vUR
-	Y6ds5Bi4V0PLdfVTPHkVmVqi/wlIEC6gal4SHiYNB6U2w8aoHqQMfWXiLsJnwLtu
-	baNEx7TMNY2u9nr4c8JLrEyjGymuSPwSAlRpE0p55B+W/CC+Wt5k4GiVLnwLdxvq
-	Zi7Z+3BEgPkMUPr5yJOo/Q5Me70HS6sLfqiln//+/V7hyOcNN2zc3W5MIWsCjUKn
-	GWj6klgwiroGnsoEp/0yABsFTWouQ==
-Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010011.outbound.protection.outlook.com [52.101.46.11])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4jkgq1jh8n-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:54:11 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QM9JshXryesYsH+6SwVvp2ydZs7RxiaBz8XQr+ndaOsHL0NCpq4LWKDnC9qgf2YVwPTCXnzh7FTU4+BAg+sbz0iY3F2OetXq8z5jV2C1tM5FSqh+HmYMARbmmfBVCu1ZYdGsVj6bZI6d46QGlE8DmgrjrxbCuW1AIXdYJl9RE26lODawmXExExlPMZ6/Pa1eDaZp65CU1iPcXmsXiMhG6+4wawbCEF3RKys2jBnOtZuipFmYeYqpR1qhL6dQE132Ag7k77yiNKb1lOmoh9gu9a85BvPepn0wEjDFSvESAXli/aTZSX5F+Lxm9tIwlt/lySF5PSczJHfdEAahsMVlkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bhlWuGbUXagD3xKybG3H7VPNg0+fo2PHo33GOIM5fgM=;
- b=WdntK4FRIsbiYjd5cAeoQzx+mPGhAGzK0ATb58Fo+Eafa7GVpcc49kokRyL0U3lz79Q9rsU+BwYy6IXSTTUYbg+Oj4YqXfRNWEFLVUwqzUEwYB1/yKYOaFpTP+MBVyitltGKIMhIA/BezqM/Ez1kwMvRalNlgU5Vj5ufdATy9mlKYiuH9+cQlv0Jq42otTyySdepCOyslFN7hyRPibcTdzPYiv0EEVEYQOmKqXK9Fp+WFpPcdR/fcOOnNZlDZ2HstsdxDODixNDEBpPFmpfp64ZbtM7jHZsRsqtDQjYBfTLZw1OD+ixloT13ajvMtWN2tGurvHKBKWfAv6NjRjYCKA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bhlWuGbUXagD3xKybG3H7VPNg0+fo2PHo33GOIM5fgM=;
- b=kXQVL7piH1HWHhRlWN3zQXYcYoS472pCz9wr95ahTG5u6/fupwe6LIynbCqaG1QjyxCtZp2qg1tguXZ40fTHrj39MshZS326FkH6Sg73H64AiOdgSwjiLCKQHQJQzwl9ApIE8Qs0lOyzKr0R91LnfopOgeJRtZXBf7d1GrO6IB4=
-Received: from PH8P220CA0028.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:348::6)
- by MW4PR10MB5775.namprd10.prod.outlook.com (2603:10b6:303:18f::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
- 2026 09:54:08 +0000
-Received: from CY4PEPF000392D9.namprd03.prod.outlook.com
- (2603:10b6:510:348:cafe::4d) by PH8P220CA0028.outlook.office365.com
- (2603:10b6:510:348::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 09:54:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- CY4PEPF000392D9.mail.protection.outlook.com (10.167.247.119) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 09:54:07 +0000
-Received: from DLEE215.ent.ti.com (157.170.170.118) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
- 2026 03:53:46 -0600
-Received: from DLEE215.ent.ti.com (157.170.170.118) by DLEE215.ent.ti.com
- (157.170.170.118) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
- 2026 03:53:46 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE215.ent.ti.com
- (157.170.170.118) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 16 Dec 2026 03:53:46 -0600
-Received: from [10.24.50.20] (moteen-ubuntu-desk.dhcp.ti.com [10.24.50.20])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BG9rf6J3329182;
-	Wed, 16 Dec 2026 03:53:41 -0600
-Message-ID: <8fdcd9a7-a0b7-4389-9901-8eba54673eaf@ti.com>
-Date: Wed, 16 Dec 2026 15:23:40 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nm+gjzDU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82B501F01567;
+	Wed, 16 Dec 2026 09:55:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797414926;
+	bh=uCi0WSuawc8fr9VmNSZAnuv9dtUxb7n5yqtOX8wHxEc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nm+gjzDUWph/ZOIoxqTOJYTpljuir0zWF+6FZ6QHV9ysZdrZ0QXvZwu0WCrzp69yW
+	 zSG67flTfp3hD5DIP7seofo5s9KlnC5TY8TTA+VxbhwFRaCqWP2IPHNA2JadcijnOn
+	 jFrwbf+JPQrvq29HVPVE+NwgQTI2MV9zBrLVsw5NKhEjaodS/qX3S/lmtDJFTh/HH1
+	 J+FFRWuu/Avf90bTUErMx4+PGxHoFffB9vDHRx5+RIo/viEK0IV66w0WDgiUNNSLMy
+	 NycEfuyyZHcdFrjxmtk+qvgaNEj8jBAfUeOevMzWMHTZ8I4rTLkggayC6zBTRiNqY4
+	 XDZ2o7FFZUX/A==
+Date: Wed, 16 Dec 2026 10:55:22 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Albert Esteve <aesteve@redhat.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
+	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
+Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
+Message-ID: <ayJZZTkXJJR-2kD1@houat>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,248 +66,1263 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/4] dt-bindings: soc: ti: Document the
- ti,tda54-mcu-scm-conf
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: <conor+dt@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-        <nm@ti.com>, <ssantosh@kernel.org>, <u-kumar1@ti.com>,
-        <gehariprasath@ti.com>, <vigneshr@ti.com>, <afd@ti.com>,
-        <a-limaye@ti.com>, <y-abhilashchandra@ti.com>, <johan@kernel.org>,
-        <kees@kernel.org>, <jm@ti.com>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-References: <20261215135147.1094419-1-m-shah@ti.com>
- <20261215135147.1094419-2-m-shah@ti.com>
- <20261216-comical-enigmatic-frog-e4bafe@quoll>
-Content-Language: en-US
-From: Moteen <m-shah@ti.com>
-In-Reply-To: <20261216-comical-enigmatic-frog-e4bafe@quoll>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392D9:EE_|MW4PR10MB5775:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c0a56d2-a876-449d-5c05-08df5b5a86d4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|23010399003|376014|7416014|22082099003|18002099003|261022105027099003|10067099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261009223027099003|6133799003|56012099006|4143699003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	94O2PxKnyuQ5I4fXGI1q7OdeI/fEIiiYjXlAlQitjfMSqORpXNKA33LTV/P7SOaIHXPQm8mxdyF3We/QwWU1PMzh+KNURI/ijKpaK85EWgXIJ2f6dc9yIjn7Y/RGbNHewsHg7pIzfuTkebdnAmEelSBJ7J167EewFlzxIdaruthlJfyK9C46imW7CYwzwKZiWD2yW7NTuxnyXUlhhWs/1yYnEgnH+vCBn3f/HCcVcLpUHmw+VgVbJe5awMGkxwF+MR0exxP+bW2+Q2vogEPEzWOoMUr+6P21ggR2tAvDX7eWkIoepEqXX1gYfo/zlZ2hvG3oiuIq769jr8oMyFMvn1BpRRx3PHVi8NgXfS2GLHgWIjm5AgNm/vengpjexERGKCFfjYqLZ7OhJLVR1I4rSWsbxJ9ULBADrD65/vYeUgQgTXKDyTx90/FXGNz/2E7D3x++K017cQwYZlHVVaDjmi4luUKsAhDEmVeCDyzi4hjr5wlxef/FS4QUPCRUcxB0ppCfEaseg7IlK3KX6xFgtKKGeReZQyTY6CzNC153nZkNiN1FlUxoP4dPPC6LOoFN3hx2WIvAHxxnDg2ajLGdoIYmSwJwtYX6oVVyDVfuZdQuOIFtATwJRFRu5VX6FXuvpwuClmh5obOdFlurpZw/ow==
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(376014)(7416014)(22082099003)(18002099003)(261022105027099003)(10067099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(4143699003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	URLH4/SxynAIKofgiKALLAGCNVeXTeYyOsvW4nh39dRk1D4VZBYm4j7CrEDslgh6wEg+I6AaMrAYY4yBYfYWQK3c1BmFYEiJZWBeRvC8nGwaUJE6lMauy9yc4wIkbU6sP2Tli9Br2xd7vatr4aJ1qItdQIZr9cfJoIzJQ2kYBLaIkq5YDK3SW/WjQkEpBUTwQrz0X+lt1FJHO8vK4C3hULV1Z9gwba+TowUyQneNswvgRmykeXTHfLp8Nl6fgQroJ/1OC4m7c+NyX2PDpt6woIoqrHIQZ6JM6XOKcYFlFUqgl30VIxzUaQERQ3eSkP3x4keRRuUOACqA2OxAy3X2r9ATp49Yf4WHO8hOfIBUyx3RsYgxNLPbyYQ/+4WAA1oviHKtuyGNac0oezJNEDqhdDtDP1v1vDV6bnhkiQho3B4W47ofzQfYV6NvPDX5N3pu
-X-Exchange-RoutingPolicyChecked:
-	Gp5Wd69p9jcQZ3fqQCFt5x69DYyVecCijYGZjpDNx987kvS+W01bcw+GxMF9Nwb+muH7RqsI7wUOV+qZ2SkHjPnh3Xce0+KG/ticLP0EcAdOqrPIsxDC6AsfEo50yrku0pTE2LGDcsZZ0pEvllo/xkcV6EoZ5Hm0pF84Ll1KN8CL4Cb+6TMZHMQTSSFvnb/SLHAPdqSUEp66PaonrBHDIjosPoOdEuw+o4skZP5ftglj9uO7YoULNC+NGUiAg2dm/bzUiK8OHVeiT0Ij5CKrLR/ARJJte8yIWZKjoQlsDSh028cTmDgsKAodI8j9wYi5PEMEr6mB3LL3Zh6jy7Tlyw==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:54:07.6262
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c0a56d2-a876-449d-5c05-08df5b5a86d4
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY4PEPF000392D9.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR10MB5775
-X-Proofpoint-ORIG-GUID: ARJXApMcgyVyWB7UHCzGRd6MqWLrP555
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX1cqANFAmIqR2
- qWgKz/AIICLHeVpiQgBZbdmmmYvnjjVVriuiv5DWm0qXSPypthAFixBoCj8skvRhOS1i6ByKxQn
- 3mAyez3HkQf6WR1ZTWTf11uaH29d2k4=
-X-Authority-Analysis: v=2.4 cv=W5GtxhWk c=1 sm=1 tr=0 ts=6b225fc3 cx=c_pps
- a=kVQeibrV0jayZGAE3rze0w==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=gO1vWkAQAl3rybz1DQOp:22 a=gEfo2CItAAAA:8
- a=sozttTNsAAAA:8 a=U7sZOhU3xd7YGZy-9_EA:9 a=QEXdDO2ut3YA:10
- a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX1kx7wTO0owcO
- MtQuTWkuG1PEeeQTvB9YnFCIS5L2U4/2NTCOM2qqfSoLfBVyC8M7MJkV0SjfOmr21rkF21Coshw
- 3RNXUsVFgOR76CuC2lQ4cElPV9TK/OjeNcFEFpOYg5gZ3rfDth79KPLCGZvBpI+BgrE9aFFJMUp
- jT34M9QoDINX+ThNRNeQHA0DZbKbrizWF2jqEp/yYur4jpVSt9yNjseEHIfOnIKgw52FxNu2fCM
- Fgs5c90MvxXXjterBmXeyruaP2hBhd2Jn18nDMfzSsrvqytn/idEhJJSIiZsrMPan0DDRDI4J1P
- DWtxkJUFAe5nS8PJEZ6WH4BDWcM7OJSqSuvlMhiEl5hNXYMAIMAcEIPv/0/8k6Eewnpy57iVZmn
- kipXfCZWJvV1ZIfqtsMeGi7MGwp1mmYz+YEa/grXJ1C2u/eW1QN3xmv9lMVmjfhbTgzKhgjkFG0
- vM/i8yoi+rNzpA14/UQ==
-X-Proofpoint-GUID: ARJXApMcgyVyWB7UHCzGRd6MqWLrP555
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 spamscore=0 adultscore=0 bulkscore=0
- malwarescore=0 suspectscore=0 lowpriorityscore=0 impostorscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160039
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="4rnboqgw3eqn2dii"
+Content-Disposition: inline
+In-Reply-To: <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
 
 
-On 16/12/26 14:46, Krzysztof Kozlowski wrote:
-> On Tue, Dec 15, 2026 at 07:21:44PM +0530, Moteen Shah wrote:
->> TDA54's MCU domain exposes a shared scm_conf syscon region that other
->> peripherals, including chipid, access into rather than owning a
->> dedicated register window. Rather than a bare fallback entry in the
->> generic syscon compatible list, give it a dedicated binding
->> describing the region and the proxy/claim/lock arbitration scheme
->> that gates write access to a subset of its registers.
->>
->> Some of the claimable registers are gate clock controls, so also
->> document the required "#clock-cells" property that lets the node be
->> referenced directly as a clock provider for those gates. The clock
->> specifier selects the ePWM time-base gate by instance number.
->>
->> Co-developed-by: Aniket Limaye <a-limaye@ti.com>
->> Signed-off-by: Aniket Limaye <a-limaye@ti.com>
->> Signed-off-by: Moteen Shah <m-shah@ti.com>
->> ---
->> Changes since v4:
->> - Drop ti,proxy-id and the 0x20000 byte reg. The node now describes only the
->>    0x4000 byte proxy window visible to the host (or VM), as suggested by
->>    Krzysztof.
->> - Add ti,unclaimed-write-access to mark the proxy-0 window, whose claim bits
->>    are tied low, so that it can only write registers no other proxy claimed.
->> - Describe the proxy windows in the binding description.
->> - Add an example for a non-zero proxy window and drop the unused scm_conf1
->>    label from the examples.
->>
->> Changes since v2:
->> - Drop the additional "binding" from the commit subject
->>
->>   .../soc/ti/ti,tda54-mcu-scm-conf.yaml         | 93 +++++++++++++++++++
->>   1 file changed, 93 insertions(+)
->>   create mode 100644 Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
->>
->> diff --git a/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml b/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
->> new file mode 100644
->> index 0000000000000..8e6c5de90eb53
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
->> @@ -0,0 +1,93 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/soc/ti/ti,tda54-mcu-scm-conf.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Texas Instruments TDA54 SoC MCU Domain System Control Module Configuration registers
->> +
->> +maintainers:
->> +  - Aniket Limaye <a-limaye@ti.com>
->> +  - Moteen Shah <m-shah@ti.com>
->> +
->> +description: |
->> +  The TDA54 SoC's MCU domain exposes a System Control Module configuration
->> +  register region (scm_conf) containing miscellaneous control and status
->> +  registers for MCU domain peripherals, including the JTAGID/device
->> +  identification registers, boot configuration and status registers, and
->> +  device feature registers.
-> This says you have ONE register region...
->> +
->> +  A subset of these registers is write-protected by a proxy/claim scheme:
->> +  the register space is mirrored across 8 proxy windows of 0x4000 bytes each,
->> +  and a host must unlock via LOCK_KICK. Any proxy other than proxy-0 must also
->> +  claim a register through its CLAIM register before writing through that
->> +  proxy. Proxy-0 is the default access proxy: its claim bits are tied low, so
->> +  it cannot claim anything, but it can write any register that is not claimed
->> +  by another proxy. For example: Proxy0's CLAIM0 register sits at offset
->> +  0x3100, while the same register mirrored at ProxyN sits at
->> +  N * 0x4000 + 0x3100.
->> +
->> +  The node describes only the proxy window that is visible to the host
->> +  (or VM) it belongs to, so that each host accesses the registers through its
->> +  own window.
->> +
->> +  Each of the 8 proxy windows also has its own fault status and
->> +  interrupt registers, but a fault can only be handled through proxy-0.
->> +  Hence, interrupt/fault handling is not described by this binding.
->> +
->> +  Some of the claimable registers are gate clock controls (e.g. the
->> +  ehrpwm_tbclk gates). This node is the clock provider for those gates;
->> +  writes to them are still routed through the proxy claim scheme described
->> +  above.
->> +
->> +properties:
->> +  compatible:
->> +    const: ti,tda54-mcu-scm-conf
->> +
->> +  reg:
->> +    maxItems: 1
->> +    description:
->> +      The 0x4000 byte proxy window of the register space used by this host.
->> +      Window N starts at N * 0x4000 from the start of the register space.
->> +
->> +  ti,unclaimed-write-access:
->> +    type: boolean
->> +    description:
->> +      Set when reg is the proxy-0 window. The claim bits of proxy-0 are tied
->> +      low, so it cannot claim registers, and a register can only be written
->> +      through it while no other proxy has claimed that register. The other
->> +      proxy windows have working claim bits and claim a register through
->> +      their own CLAIM registers.
-> But this and example suggest you have more. Why this is not implied by
-> the compatible? You have multiple EXACTLY the same devices with same
-> registers, but some devices have this proxy access scheme?
+--4rnboqgw3eqn2dii
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
+MIME-Version: 1.0
 
+On Wed, Dec 16, 2026 at 09:44:24AM +0100, Albert Esteve wrote:
+> Add the producer side of the DRM bridge abstraction: registering
+> a bridge driver and its callbacks.
+>=20
+> `BridgeFuncs` is a `#[vtable]` trait that bridge drivers implement
+> to provide their callbacks. `BridgeFuncsVTable` builds a
+> `struct drm_bridge_funcs` from `BridgeFuncs` through `extern "C"`
+> trampolines, using the `HAS_*` flags generated by `#[vtable]` to
+> populate optional callbacks selectively and to derive
+> `drm_bridge->ops`, so a bridge cannot advertise an operation flag
+> without implementing the corresponding hook. The mandatory atomic
+> state hooks are always wired to the C helpers, as
+> `drm_bridge_attach()` invokes them unconditionally through
+> `drm_bridge_priv_state_funcs`.
+>=20
+> The atomic callbacks (`atomic_pre_enable`, `atomic_enable`,
+> `atomic_disable` and `atomic_post_disable`) do not expose the
+> `struct drm_atomic_state` parameter yet. Bridges that need to
+> inspect the atomic commit state cannot be implemented until
+> bridge state support is added.
+>=20
+> `BridgeContainer<T>` is a `#[repr(C)]` struct embedding `ManuallyDrop<T>`
+> at offset zero followed by the `drm_bridge`, so `__devm_drm_bridge_alloc`
+> allocates both in a single `kzalloc` call. A separate
+> `devm_add_action_or_reset` runs T's destructor before the block is
+> reclaimed.
+>=20
+> `Bridge::new` wraps `__devm_drm_bridge_alloc`, fills `of_node`, `ops`
+> and `type_`, and returns an `ARef<Bridge>`; `Registration::register`
+> adds the bridge to the global registry, following the pattern
+> established by the panel abstraction.
+>=20
+> Signed-off-by: Albert Esteve <aesteve@redhat.com>
+> ---
+>  rust/bindings/bindings_helper.h |   1 +
+>  rust/kernel/drm/bridge.rs       | 950 ++++++++++++++++++++++++++++++++++=
++++++-
+>  rust/kernel/drm/edid.rs         |  11 +
+>  3 files changed, 959 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
+per.h
+> index 0713927dc020..427c5c0f64fe 100644
+> --- a/rust/bindings/bindings_helper.h
+> +++ b/rust/bindings/bindings_helper.h
+> @@ -30,6 +30,7 @@
+> =20
+>  #include <linux/acpi.h>
+>  #include <linux/gpu_buddy.h>
+> +#include <drm/drm_atomic_state_helper.h>
+>  #include <drm/drm_bridge.h>
+>  #include <drm/drm_connector.h>
+>  #include <drm/drm_device.h>
+> diff --git a/rust/kernel/drm/bridge.rs b/rust/kernel/drm/bridge.rs
+> index 0cbf9492c30e..00b7e54b55bd 100644
+> --- a/rust/kernel/drm/bridge.rs
+> +++ b/rust/kernel/drm/bridge.rs
+> @@ -6,19 +6,23 @@
+> =20
+>  use crate::{
+>      bindings,
+> +    device::Device,
+>      drm::{
+> -        connector::{Connector, ConnectorStatus},
+> +        connector::{Connector, ConnectorStatus, ConnectorType},
+>          edid::Edid,
+>          encoder::Encoder,
+>      },
+> -    error::to_result,
+> +    error::{from_err_ptr, to_result},
+>      of,
+>      prelude::*,
+>      sync::aref::{ARef, AlwaysRefCounted},
+>      types::Opaque,
+>  };
+> +use core::marker::PhantomData;
+> +use core::mem::{offset_of, ManuallyDrop, MaybeUninit};
+>  use core::ops::BitOr;
+> -use core::ptr::{null_mut, NonNull};
+> +use core::ptr::{null, null_mut, NonNull};
+> +use pin_init::zeroed;
+> =20
+>  /// Flags for [`Bridge::attach`].
+>  #[derive(Clone, Copy)]
+> @@ -38,6 +42,244 @@ fn bitor(self, rhs: Self) -> Self::Output {
+>      }
+>  }
+> =20
+> +/// Hardware support status of a mode.
+> +///
+> +/// This enum is used to filter out modes not supported by the driver/ha=
+rdware
+> +/// combination.
+> +///
+> +/// C header: [`include/drm/drm_modes.h`](srctree/include/drm/drm_modes.=
+h)
+> +#[repr(i32)]
+> +pub enum ModeStatus {
+> +    /// Mode OK.
+> +    Ok =3D 0,
+> +    /// Horizontal sync out of range.
+> +    Hsync =3D 1,
+> +    /// Vertical sync out of range.
+> +    Vsync =3D 2,
+> +    /// Mode has illegal horizontal timings.
+> +    HIllegal =3D 3,
+> +    /// Mode has illegal vertical timings.
+> +    VIllegal =3D 4,
+> +    /// Requires an unsupported linepitch.
+> +    BadWidth =3D 5,
+> +    /// No mode with a matching name.
+> +    Nomode =3D 6,
+> +    /// Interlaced mode not supported.
+> +    NoInterlace =3D 7,
+> +    /// Doublescan mode not supported.
+> +    NoDoublescan =3D 8,
+> +    /// Multiscan mode not supported.
+> +    NoVscan =3D 9,
+> +    /// Insufficient video memory.
+> +    Mem =3D 10,
+> +    /// Mode width too large for specified virtual size.
+> +    VirtualX =3D 11,
+> +    /// Mode height too large for specified virtual size.
+> +    VirtualY =3D 12,
+> +    /// Insufficient video memory given virtual size.
+> +    MemVirt =3D 13,
+> +    /// No fixed clock available.
+> +    Noclock =3D 14,
+> +    /// Clock required is too high.
+> +    ClockHigh =3D 15,
+> +    /// Clock required is too low.
+> +    ClockLow =3D 16,
+> +    /// Clock/mode isn't in a `ClockRange`.
+> +    ClockRange =3D 17,
+> +    /// Horizontal timing was out of range.
+> +    BadHvalue =3D 18,
+> +    /// Vertical timing was out of range.
+> +    BadVvalue =3D 19,
+> +    /// VScan value out of range.
+> +    BadVscan =3D 20,
+> +    /// Horizontal sync too narrow.
+> +    HsyncNarrow =3D 21,
+> +    /// Horizontal sync too wide.
+> +    HsyncWide =3D 22,
+> +    /// Horizontal blanking too narrow.
+> +    HblankNarrow =3D 23,
+> +    /// Horizontal blanking too wide.
+> +    HblankWide =3D 24,
+> +    /// Vertical sync too narrow.
+> +    VsyncNarrow =3D 25,
+> +    /// Vertical sync too wide.
+> +    VsyncWide =3D 26,
+> +    /// Vertical blanking too narrow.
+> +    VblankNarrow =3D 27,
+> +    /// Vertical blanking too wide.
+> +    VblankWide =3D 28,
+> +    /// Exceeds panel dimensions.
+> +    Panel =3D 29,
+> +    /// Width too large for interlaced mode.
+> +    InterlaceWidth =3D 30,
+> +    /// Only one width is supported.
+> +    OneWidth =3D 31,
+> +    /// Only one height is supported.
+> +    OneHeight =3D 32,
+> +    /// Only one resolution is supported.
+> +    OneSize =3D 33,
+> +    /// Monitor doesn't accept reduced blanking.
+> +    NoReduced =3D 34,
+> +    /// Stereo modes not supported.
+> +    NoStereo =3D 35,
+> +    /// YCbCr 4:2:0 modes not supported.
+> +    No420 =3D 36,
+> +    /// Mode has become stale.
+> +    Stale =3D -3,
+> +    /// Unspecified reason.
+> +    Bad =3D -2,
+> +    /// Error condition.
+> +    Error =3D -1,
+> +}
+> +
+> +impl TryFrom<i32> for ModeStatus {
+> +    type Error =3D Error;
+> +
+> +    fn try_from(v: i32) -> Result<Self> {
+> +        match v {
+> +            0 =3D> Ok(Self::Ok),
+> +            1 =3D> Ok(Self::Hsync),
+> +            2 =3D> Ok(Self::Vsync),
+> +            3 =3D> Ok(Self::HIllegal),
+> +            4 =3D> Ok(Self::VIllegal),
+> +            5 =3D> Ok(Self::BadWidth),
+> +            6 =3D> Ok(Self::Nomode),
+> +            7 =3D> Ok(Self::NoInterlace),
+> +            8 =3D> Ok(Self::NoDoublescan),
+> +            9 =3D> Ok(Self::NoVscan),
+> +            10 =3D> Ok(Self::Mem),
+> +            11 =3D> Ok(Self::VirtualX),
+> +            12 =3D> Ok(Self::VirtualY),
+> +            13 =3D> Ok(Self::MemVirt),
+> +            14 =3D> Ok(Self::Noclock),
+> +            15 =3D> Ok(Self::ClockHigh),
+> +            16 =3D> Ok(Self::ClockLow),
+> +            17 =3D> Ok(Self::ClockRange),
+> +            18 =3D> Ok(Self::BadHvalue),
+> +            19 =3D> Ok(Self::BadVvalue),
+> +            20 =3D> Ok(Self::BadVscan),
+> +            21 =3D> Ok(Self::HsyncNarrow),
+> +            22 =3D> Ok(Self::HsyncWide),
+> +            23 =3D> Ok(Self::HblankNarrow),
+> +            24 =3D> Ok(Self::HblankWide),
+> +            25 =3D> Ok(Self::VsyncNarrow),
+> +            26 =3D> Ok(Self::VsyncWide),
+> +            27 =3D> Ok(Self::VblankNarrow),
+> +            28 =3D> Ok(Self::VblankWide),
+> +            29 =3D> Ok(Self::Panel),
+> +            30 =3D> Ok(Self::InterlaceWidth),
+> +            31 =3D> Ok(Self::OneWidth),
+> +            32 =3D> Ok(Self::OneHeight),
+> +            33 =3D> Ok(Self::OneSize),
+> +            34 =3D> Ok(Self::NoReduced),
+> +            35 =3D> Ok(Self::NoStereo),
+> +            36 =3D> Ok(Self::No420),
+> +            -3 =3D> Ok(Self::Stale),
+> +            -2 =3D> Ok(Self::Bad),
+> +            -1 =3D> Ok(Self::Error),
+> +            _ =3D> Err(EINVAL),
+> +        }
+> +    }
+> +}
+> +
+> +/// Display information (`struct drm_display_info`).
+> +///
+> +/// # Invariants
+> +///
+> +/// The inner pointer is always a valid, non-null pointer to a `struct
+> +/// drm_display_info`.
+> +#[repr(transparent)]
+> +pub struct DisplayInfo(Opaque<bindings::drm_display_info>);
+> +
+> +impl DisplayInfo {
+> +    /// Creates a reference to a [`DisplayInfo`] from a raw pointer.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// `ptr` must be a valid, non-null `struct drm_display_info` pointe=
+r that
+> +    /// remains valid for at least the lifetime `'a`.
+> +    pub(crate) unsafe fn from_raw<'a>(ptr: *mut bindings::drm_display_in=
+fo) -> &'a Self {
+> +        // SAFETY: Caller guarantees `ptr` is valid and lives for `'a`.
+> +        unsafe { &*ptr.cast() }
+> +    }
+> +}
+> +
+> +/// A DRM display mode (`struct drm_display_mode`).
+> +///
+> +/// # Invariants
+> +///
+> +/// The inner pointer is always a valid, non-null pointer to a `struct
+> +/// drm_display_mode`.
+> +#[repr(transparent)]
+> +pub struct DisplayMode(Opaque<bindings::drm_display_mode>);
+> +
+> +impl DisplayMode {
+> +    /// Creates a reference to a [`DisplayMode`] from a raw pointer.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// `ptr` must be a valid, non-null `struct drm_display_mode` pointe=
+r that
+> +    /// remains valid for at least the lifetime `'a`.
+> +    pub(crate) unsafe fn from_raw<'a>(ptr: *mut bindings::drm_display_mo=
+de) -> &'a Self {
+> +        // SAFETY: Caller guarantees `ptr` is valid and lives for `'a`.
+> +        unsafe { &*ptr.cast() }
+> +    }
+> +
+> +    /// Returns the dot clock frequency in kHz.
+> +    pub fn clock(&self) -> i32 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).clock }
+> +    }
+> +
+> +    /// Returns the horizontal display resolution.
+> +    pub fn hdisplay(&self) -> u16 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).hdisplay }
+> +    }
+> +
+> +    /// Returns the horizontal sync start position.
+> +    pub fn hsync_start(&self) -> u16 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).hsync_start }
+> +    }
+> +
+> +    /// Returns the horizontal sync end position.
+> +    pub fn hsync_end(&self) -> u16 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).hsync_end }
+> +    }
+> +
+> +    /// Returns the horizontal total size.
+> +    pub fn htotal(&self) -> u16 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).htotal }
+> +    }
+> +
+> +    /// Returns the vertical display resolution.
+> +    pub fn vdisplay(&self) -> u16 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).vdisplay }
+> +    }
+> +
+> +    /// Returns the vertical sync start position.
+> +    pub fn vsync_start(&self) -> u16 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).vsync_start }
+> +    }
+> +
+> +    /// Returns the vertical sync end position.
+> +    pub fn vsync_end(&self) -> u16 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).vsync_end }
+> +    }
+> +
+> +    /// Returns the vertical total size.
+> +    pub fn vtotal(&self) -> u16 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).vtotal }
+> +    }
+> +}
+> +
 
-It is one register space, mirrored as 8 proxy windows of 0x4000 bytes.
-Each host or VM sees one window, and the node describes that window, as
-you suggested in v4. The registers are the same in every window, hence
-the same compatible. Proxy-0 differs only in that its claim bits are tied
-low, so it cannot claim a register and has to check first whether another
-proxy has claimed it. That is the dedicated property you said was fine in
-v4.
+These should probably be in their own patches?
 
-I'll reword the description if that's what needed so it doesn't read as 
-two regions?
+>  /// A DRM bridge object.
+>  ///
+>  /// Wraps `struct drm_bridge`. Instances are reference-counted via `drm_=
+bridge_get()` and
+> @@ -51,6 +293,75 @@ fn bitor(self, rhs: Self) -> Self::Output {
+>  pub struct Bridge(Opaque<bindings::drm_bridge>);
+> =20
+>  impl Bridge {
+> +    /// Allocates and initialises a new bridge, together with its driver
+> +    /// data.
+> +    ///
+> +    /// The bridge is allocated with `devm_drm_bridge_alloc()` semantics=
+: the
+> +    /// initial reference count is dropped when `dev` is unbound, and `T=
+` is
+> +    /// dropped at that point too. Use [`Registration::register`] to add=
+ the
+> +    /// bridge to the global bridge registry.
+> +    pub fn new<T: BridgeFuncs>(dev: &Device, data: T, type_: ConnectorTy=
+pe) -> Result<ARef<Self>> {
+> +        // SAFETY: `dev` is valid by its type invariants;
+> +        // `BridgeFuncsVTable::build()` returns a valid, static
+> +        // `drm_bridge_funcs` pointer.
+> +        let container =3D from_err_ptr(unsafe {
+> +            bindings::__devm_drm_bridge_alloc(
+> +                dev.as_raw(),
+> +                core::mem::size_of::<BridgeContainer<T>>(),
+> +                offset_of!(BridgeContainer<T>, bridge),
+> +                BridgeFuncsVTable::<T>::build(),
+> +            )
+> +        })? as *mut BridgeContainer<T>;
+> +
+> +        // SAFETY: `container` is a valid pointer to the block allocated=
+ by
+> +        // `__devm_drm_bridge_alloc`, whose `data` field has not been
+> +        // initialised yet.
+> +        unsafe {
+> +            core::ptr::write(
+> +                core::ptr::addr_of_mut!((*container).data),
+> +                ManuallyDrop::new(data),
+> +            );
+> +        };
+> +
+> +        // SAFETY:
+> +        // - `dev.as_raw()` is a pointer to a valid and bound device.
+> +        // - `container.cast()` is a valid pointer to the initialised
+> +        //   `BridgeContainer<T>`.
+> +        to_result(unsafe {
+> +            // `devm_add_action_or_reset` calls `drop_bridge_data` on fa=
+ilure,
+> +            // so `data` is dropped even if this registration fails.
+> +            // Registering after `__devm_drm_bridge_alloc` ensures devre=
+s LIFO
+> +            // order: `drop_bridge_data` runs before the initial bridge
+> +            // reference is dropped, and thus before the container is fr=
+eed.
+> +            bindings::devm_add_action_or_reset(
+> +                dev.as_raw(),
+> +                Some(drop_bridge_data::<T>),
+> +                container.cast(),
+> +            )
+> +        })?;
 
->
->> +
->> +  "#clock-cells":
->> +    const: 1
->> +    description:
->> +      The cell selects the ePWM time-base clock gate. Values 0 to 12 select
->> +      ehrpwm_tbclk0 to ehrpwm_tbclk12, i.e. the gate for ePWM instance N is
->> +      specifier N.
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - "#clock-cells"
->> +
->> +additionalProperties: false
->> +
->> +examples:
->> +
-> Drop blank line
+I don't think that's correct. In their data, bridges might have two
+different types of data: the ones used related to their underlying
+device (clock, interrupts, etc.), and the ones to make the DRM driver
+work (things like mutexes, workqueues, timers, connectors possibly,
+etc.)
 
-Noted.
+The two kinds have different lifetimes. The device ones indeed need to
+be dropped when the device goes away and their access gated by
+drm_bridge_enter()/_exit(). But all the "framework" ones need to remain
+there and be dropped only when the last refcount to the bridge is
+dropped.
 
->
->> +  - |
->> +    syscon@5e800000 {
->> +        compatible = "ti,tda54-mcu-scm-conf";
->> +        reg = <0x5e800000 0x4000>;
->> +        #clock-cells = <1>;
->> +        ti,unclaimed-write-access;
->> +    };
->> +
->> +  - |
->> +    syscon@5e804000 {
->> +        compatible = "ti,tda54-mcu-scm-conf";
-> Drop second example, it's the same except one property.
+> +        // SAFETY: `__devm_drm_bridge_alloc` was successful, hence `raw`=
+ points
+> +        // to the initialised `drm_bridge` at the given offset in the bl=
+ock.
+> +        let raw =3D unsafe {
+> +            (container as *mut u8)
+> +                .add(offset_of!(BridgeContainer<T>, bridge))
+> +                .cast::<bindings::drm_bridge>()
+> +        };
+> +
+> +        // SAFETY: `raw` is valid per the above; the three fields are
+> +        // expected to be filled by the driver before registration.
+> +        unsafe {
+> +            (*raw).of_node =3D
+> +                of::Node::from_device(dev).map_or(null_mut(), |n| n.as_r=
+aw().cast_mut());
+> +            (*raw).ops =3D BridgeFuncsVTable::<T>::ops();
+> +            (*raw).type_ =3D type_ as i32;
+> +        }
+> +
+> +        // SAFETY: `__devm_drm_bridge_alloc` was successful, hence `raw`=
+ is
+> +        // valid and the refcount is non-zero.
+> +        Ok(unsafe { ARef::from_raw(NonNull::new_unchecked(raw.cast())) })
+> +    }
+> +
+>      /// Creates a reference from a raw pointer.
+>      ///
+>      /// # Safety
+> @@ -174,3 +485,636 @@ unsafe fn dec_ref(obj: NonNull<Self>) {
+>          unsafe { bindings::drm_bridge_put(obj.cast().as_ptr()) };
+>      }
+>  }
+> +
+> +/// Operations implemented by a DRM bridge driver.
+> +///
+> +/// Implement this trait to provide a DRM bridge driver and its callback=
+s. Use
+> +/// [`Bridge::new`] to allocate the bridge, passing the driver data as `=
+T`.
+> +///
+> +/// The atomic hooks do not expose the `struct drm_atomic_state` paramet=
+er in
+> +/// this version of the abstraction; the state passed by the DRM core is
+> +/// dropped by the trampolines.
+> +///
+> +/// C header: [`include/drm/drm_bridge.h`](srctree/include/drm/drm_bridg=
+e.h)
+> +#[vtable]
+> +pub trait BridgeFuncs {
+> +    /// This callback is invoked whenever our bridge is being attached t=
+o a
+> +    /// [`Encoder`]. The flags argument tunes the behaviour of the attach
+> +    /// operation (see DRM_BRIDGE_ATTACH_*).
+> +    fn attach(&self, _bridge: &Bridge, _encoder: &Encoder, _flags: Attac=
+hFlags) -> Result {
+> +        Ok(())
+> +    }
+> +
+> +    /// This callback is invoked whenever our bridge is being detached f=
+rom a
+> +    /// [`Encoder`].
+> +    fn detach(&self, _bridge: &Bridge) {}
+> +
+> +    /// This callback is used to check if a specific mode is valid in th=
+is
+> +    /// bridge. This should be implemented if the bridge has some sort of
+> +    /// restriction in the modes it can display. For example, a given br=
+idge
+> +    /// may be responsible to set a clock value. If the clock can not
+> +    /// produce all the values for the available modes then this callback
+> +    /// can be used to restrict the number of modes to only the ones that
+> +    /// can be displayed.
+> +    fn mode_valid(&self, _bridge: &Bridge, _info: &DisplayInfo, _mode: &=
+DisplayMode) -> ModeStatus {
+> +        ModeStatus::Ok
+> +    }
+> +
+> +    /// This callback is used to validate and adjust a mode. The paramet=
+er
+> +    /// mode is the display mode that should be fed to the next element =
+in
+> +    /// the display chain, either the final &drm_connector or the next
+> +    /// &drm_bridge. The parameter adjusted_mode is the input mode the b=
+ridge
+> +    /// requires. It can be modified by this callback and does not need =
+to
+> +    /// match mode. See also &drm_crtc_state.adjusted_mode for more deta=
+ils.
+> +    ///
+> +    /// This is the only hook that allows a bridge to reject a modeset. =
+If
+> +    /// this function passes all other callbacks must succeed for this
+> +    /// configuration.
+> +    fn mode_fixup(
+> +        &self,
+> +        _bridge: &Bridge,
+> +        _mode: &DisplayMode,
+> +        _adjusted_mode: &DisplayMode,
+> +    ) -> Result {
+> +        Ok(())
+> +    }
+> +
+> +    /// This callback should set the given mode on the bridge. It is cal=
+led
+> +    /// after the @mode_set callback for the preceding element in the di=
+splay
+> +    /// pipeline has been called already. If the bridge is the first ele=
+ment
+> +    /// then this would be &drm_encoder_helper_funcs.mode_set. The displ=
+ay
+> +    /// pipe (i.e. clocks and timing signals) is off when this function =
+is
+> +    /// called.
+> +    ///
+> +    /// The adjusted_mode parameter is the mode output by the CRTC for t=
+he
+> +    /// first bridge in the chain. It can be different from the mode
+> +    /// parameter that contains the desired mode for the connector at th=
+e end
+> +    /// of the bridges chain, for instance when the first bridge in the =
+chain
+> +    /// performs scaling. The adjusted mode is mostly useful for the fir=
+st
+> +    /// bridge in the chain and is likely irrelevant for the other bridg=
+es.
+> +    fn mode_set(&self, _bridge: &Bridge, _mode: &DisplayMode, _adjusted_=
+mode: &DisplayMode) {}
 
-Noted, will drop in next revision
+mode_fixup and mode_set are both kind of deprecated in favour of
+atomic_check and atomic_enable, I think we can enable them.
 
-Regards,
-Moteen
+> +    /// This callback should enable the bridge. It is called right before
+> +    /// the preceding element in the display pipe is enabled. If the
+> +    /// preceding element is a bridge this means it's called before that
+> +    /// bridge's @atomic_pre_enable or @pre_enable function. If the prec=
+eding
+> +    /// element is a [`Encoder`] it's called right before the encoder's
+> +    /// &drm_encoder_helper_funcs.atomic_enable hook.
+> +    ///
+> +    /// The display pipe (i.e. clocks and timing signals) feeding this b=
+ridge
+> +    /// will not yet be running when this callback is called. The bridge=
+ must
+> +    /// not enable the display link feeding the next bridge in the chain=
+ (if
+> +    /// there is one) when this callback is called.
+> +    fn atomic_pre_enable(&self, _bridge: &Bridge) {}
+> +
+> +    /// This callback should enable the bridge. It is called right after=
+ the
+> +    /// preceding element in the display pipe is enabled. If the precedi=
+ng
+> +    /// element is a bridge this means it's called after that bridge's
+> +    /// @atomic_enable or @enable function. If the preceding element is a
+> +    /// [`Encoder`] it's called right after the encoder's
+> +    /// &drm_encoder_helper_funcs.atomic_enable hook.
+> +    ///
+> +    /// The display pipe (i.e. clocks and timing signals) feeding this b=
+ridge
+> +    /// is running when this callback is called. The bridge must not ena=
+ble
+> +    /// the display link feeding the next element in the chain (if there=
+ is
+> +    /// one) before this callback is called.
+> +    fn atomic_enable(&self, _bridge: &Bridge) {}
 
->
->> +        reg = <0x5e804000 0x4000>;
->> +        #clock-cells = <1>;
->> +    };
->> +
->> +...
->> -- 
->> 2.34.1
->>
+We really really really need the pointer to drm_atomic_commit here though :)
+
+> +    /// This callback should disable the bridge. It is called right befo=
+re the
+> +    /// preceding element in the display pipe is disabled. If the preced=
+ing
+> +    /// element is a bridge this means it's called before that bridge's
+> +    /// @atomic_disable or @disable function. If the preceding element i=
+s a
+> +    /// [`Encoder`] it's called right before the encoder's
+> +    /// &drm_encoder_helper_funcs.atomic_disable hook.
+> +    ///
+> +    /// The bridge must not disable the display link feeding the next el=
+ement
+> +    /// in the chain (if there is one) before this callback is called.
+> +    fn atomic_disable(&self, _bridge: &Bridge) {}
+> +
+> +    /// This callback should disable the bridge. It is called right afte=
+r the
+> +    /// preceding element in the display pipe is disabled. If the preced=
+ing
+> +    /// element is a bridge this means it's called after that bridge's
+> +    /// @atomic_disable or @disable function. If the preceding element i=
+s a
+> +    /// [`Encoder`] it's called right after the encoder's
+> +    /// &drm_encoder_helper_funcs.atomic_disable hook.
+> +    ///
+> +    /// The display pipe (i.e. clocks and timing signals) feeding this b=
+ridge
+> +    /// is off when this callback is called.
+> +    fn atomic_post_disable(&self, _bridge: &Bridge) {}
+> +
+> +    /// Fill all modes currently valid for the sink into the connector.
+> +    ///
+> +    /// This callback is optional. Bridges that implement it shall set t=
+he
+> +    /// DRM_BRIDGE_OP_MODES flag in their &drm_bridge->ops (this is done
+> +    /// automatically by the abstraction).
+> +    ///
+> +    /// The connector parameter shall be used for the sole purpose of fi=
+lling
+> +    /// modes, and shall not be stored internally by bridge drivers for =
+future
+> +    /// usage.
+> +    ///
+> +    /// Returns the number of modes added by calling drm_mode_probed_add=
+().
+> +    fn get_modes(&self, _bridge: &Bridge, _connector: &Connector) -> Res=
+ult<i32> {
+> +        Ok(0)
+> +    }
+> +
+> +    /// Read the EDID data of the connected display.
+> +    ///
+> +    /// This callback is the preferred way of reporting mode information=
+ for a
+> +    /// display connected to the bridge output. Bridges that support rea=
+ding
+> +    /// EDID shall implement this callback and leave the `get_modes` cal=
+lback
+> +    /// unimplemented.
+> +    ///
+> +    /// The caller of this operation shall first verify the output conne=
+ction
+> +    /// status and refrain from reading EDID from a disconnected output.
+> +    ///
+> +    /// Returns a newly allocated [`Edid`] on success, or `None` otherwi=
+se.
+> +    /// Ownership of the returned EDID is transferred to the DRM core.
+> +    fn edid_read(&self, _bridge: &Bridge, _connector: &Connector) -> Opt=
+ion<Edid> {
+> +        None
+> +    }
+> +
+> +    /// Detect if the bridge is connected to a sink.
+> +    ///
+> +    /// This callback is optional. Bridges that implement it shall set t=
+he
+> +    /// DRM_BRIDGE_OP_DETECT flag in their &drm_bridge->ops (this is done
+> +    /// automatically by the abstraction).
+> +    fn detect(&self, _bridge: &Bridge, _connector: &Connector) -> Connec=
+torStatus {
+> +        ConnectorStatus::Unknown
+> +    }
+> +
+> +    /// This callback should enable hot plug detection for the bridge. I=
+t is
+> +    /// called when hot plug detection is desired for the bridge, for ex=
+ample
+> +    /// after enabling hot plug detection in a upstream driver.
+> +    ///
+> +    /// Bridges that implement it shall set the DRM_BRIDGE_OP_HPD flag in
+> +    /// their &drm_bridge->ops (this is done automatically by the
+> +    /// abstraction).
+> +    fn hpd_enable(&self, _bridge: &Bridge) {}
+> +
+> +    /// This callback should disable hot plug detection for the bridge. =
+It is
+> +    /// called when hot plug detection is not desired for the bridge any=
+more,
+> +    /// for example before disabling hot plug detection in a upstream dr=
+iver.
+> +    fn hpd_disable(&self, _bridge: &Bridge) {}
+> +
+> +    /// Notify the bridge of a hot plug detection status change.
+> +    ///
+> +    /// This callback is optional and may be implemented by bridges that=
+ need
+> +    /// to be notified of display connection or disconnection for intern=
+al
+> +    /// reasons. One use case is to reset the internal state of CEC
+> +    /// controllers for HDMI bridges.
+> +    fn hpd_notify(&self, _bridge: &Bridge, _connector: &Connector, _stat=
+us: ConnectorStatus) {}
+> +}
+
+These are almost all linked to capability flags. Maybe we can use
+dedicated traits for them?
+
+> +// Outer allocation layout used by `Bridge::new`.
+> +//
+> +// `__devm_drm_bridge_alloc` allocates a block of
+> +// `size_of::<BridgeContainer<T>>()` bytes, places `struct drm_bridge` at
+> +// `offset_of!(BridgeContainer<T>, bridge)`, and stores the block's base
+> +// address in `bridge->container`.
+> +//
+> +// Lifetime:
+> +//   1. `__devm_drm_bridge_alloc` registers a devres action that drops t=
+he
+> +//      bridge's initial reference count when the device is unbound.
+> +//   2. A devres action registered right after allocation calls `drop_in=
+_place`
+> +//      on the `data` field (T's destructor) when the device is unbound.
+> +//   3. `__drm_bridge_free` calls `kfree(bridge->container)` when the kr=
+ef
+> +//      hits zero, freeing the entire block.
+> +//
+> +// `data` is `ManuallyDrop<T>` so that Rust does not implicitly drop it;=
+ the
+> +// devres action owns the destructor call. Devres LIFO order guarantees =
+that
+> +// `drop_bridge_data` runs before the initial reference is dropped, so `=
+T` is
+> +// always dropped before the container is freed.
+> +#[repr(C)]
+> +struct BridgeContainer<T> {
+> +    data: ManuallyDrop<T>,
+> +    bridge: MaybeUninit<bindings::drm_bridge>,
+> +}
+> +
+> +// Devres action: run T's destructor before the container is freed.
+> +//
+> +// # Safety
+> +//
+> +// `ptr` must be the base of a live `BridgeContainer<T>` whose `data` fi=
+eld
+> +// was initialised by `Bridge::new` and has not yet been dropped.
+> +unsafe extern "C" fn drop_bridge_data<T>(ptr: *mut core::ffi::c_void) {
+> +    // SAFETY: Caller guarantees `ptr` is the base of a live
+> +    // `BridgeContainer<T>` with an initialised `data` field. `data` is =
+at
+> +    // offset 0, so `ptr as *mut T` is valid.
+> +    unsafe { core::ptr::drop_in_place(ptr as *mut T) };
+> +}
+> +
+> +/// A vtable for the DRM core to interact with a bridge driver.
+> +///
+> +/// A `bindings::drm_bridge_funcs` vtable is constructed from pointers t=
+o the
+> +/// `extern "C"` functions of this struct, exposed through
+> +/// `BridgeFuncsVTable::VTABLE`.
+> +///
+> +/// For general documentation of these methods, see the kernel source
+> +/// documentation related to `struct drm_bridge_funcs` in
+> +/// [`include/drm/drm_bridge.h`](srctree/include/drm/drm_bridge.h).
+> +pub(crate) struct BridgeFuncsVTable<T: BridgeFuncs>(PhantomData<T>);
+> +
+> +impl<T: BridgeFuncs> BridgeFuncsVTable<T> {
+> +    // Recover &T from bridge->container.
+> +    //
+> +    // # Safety
+> +    //
+> +    // `bridge` must be a valid pointer to a live `drm_bridge` allocated=
+ by
+> +    // `Bridge::new`, whose `container` field points to the base of a li=
+ve
+> +    // `BridgeContainer<T>` with an initialised `data` field.
+> +    unsafe fn data_from_bridge<'a>(bridge: *mut bindings::drm_bridge) ->=
+ &'a T {
+> +        // SAFETY: Caller guarantees `bridge` is valid and `bridge->cont=
+ainer`
+> +        // points to the base of a live `BridgeContainer<T>` with an
+> +        // initialised `data` field. `data` is at offset 0, so
+> +        // `container as *const T` is valid.
+> +        unsafe { &*((*bridge).container as *const T) }
+> +    }
+> +
+> +    unsafe extern "C" fn attach_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        encoder: *mut bindings::drm_encoder,
+> +        flags: bindings::drm_bridge_attach_flags,
+> +    ) -> i32 {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `encoder` is a valid `drm_encoder` pointer per the ca=
+llback
+> +        // contract.
+> +        let encoder_ref =3D unsafe { Encoder::from_raw(encoder) };
+> +        match T::attach(data, bridge_ref, encoder_ref, AttachFlags(flags=
+)) {
+> +            Ok(()) =3D> 0,
+> +            Err(e) =3D> e.to_errno(),
+> +        }
+> +    }
+> +
+> +    unsafe extern "C" fn detach_callback(bridge: *mut bindings::drm_brid=
+ge) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        T::detach(data, bridge_ref);
+> +    }
+> +
+> +    unsafe extern "C" fn mode_valid_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        info: *const bindings::drm_display_info,
+> +        mode: *const bindings::drm_display_mode,
+> +    ) -> bindings::drm_mode_status {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `info`is a valid pointer supplied by the DRM core for=
+ the
+> +        // duration of the callback.
+> +        let info_ref =3D unsafe { DisplayInfo::from_raw(info.cast_mut())=
+ };
+> +        // SAFETY: `mode`is a valid pointer supplied by the DRM core for=
+ the
+> +        // duration of the callback.
+> +        let mode_ref =3D unsafe { DisplayMode::from_raw(mode.cast_mut())=
+ };
+> +        T::mode_valid(data, bridge_ref, info_ref, mode_ref) as bindings:=
+:drm_mode_status
+> +    }
+> +
+> +    unsafe extern "C" fn mode_fixup_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        mode: *const bindings::drm_display_mode,
+> +        adjusted_mode: *mut bindings::drm_display_mode,
+> +    ) -> bool {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `mode`is a valid pointer supplied by the DRM core for=
+ the
+> +        // duration of the callback.
+> +        let mode_ref =3D unsafe { DisplayMode::from_raw(mode.cast_mut())=
+ };
+> +        // SAFETY: `adjusted_mode`is a valid pointer supplied by the DRM=
+ core
+> +        // for the duration of the callback.
+> +        let adjusted_ref =3D unsafe { DisplayMode::from_raw(adjusted_mod=
+e) };
+> +        T::mode_fixup(data, bridge_ref, mode_ref, adjusted_ref).is_ok()
+> +    }
+> +
+> +    unsafe extern "C" fn mode_set_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        mode: *const bindings::drm_display_mode,
+> +        adjusted_mode: *const bindings::drm_display_mode,
+> +    ) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `mode`is a valid pointer supplied by the DRM core for=
+ the
+> +        // duration of the callback.
+> +        let mode_ref =3D unsafe { DisplayMode::from_raw(mode.cast_mut())=
+ };
+> +        // SAFETY: `adjusted_mode`is a valid pointer supplied by the DRM=
+ core
+> +        // for the duration of the callback.
+> +        let adjusted_ref =3D unsafe { DisplayMode::from_raw(adjusted_mod=
+e.cast_mut()) };
+> +        T::mode_set(data, bridge_ref, mode_ref, adjusted_ref);
+> +    }
+> +
+> +    unsafe extern "C" fn atomic_pre_enable_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        _state: *mut bindings::drm_atomic_commit,
+> +    ) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        T::atomic_pre_enable(data, bridge_ref);
+> +    }
+> +
+> +    unsafe extern "C" fn atomic_enable_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        _state: *mut bindings::drm_atomic_commit,
+> +    ) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        T::atomic_enable(data, bridge_ref);
+> +    }
+> +
+> +    unsafe extern "C" fn atomic_disable_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        _state: *mut bindings::drm_atomic_commit,
+> +    ) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        T::atomic_disable(data, bridge_ref);
+> +    }
+> +
+> +    unsafe extern "C" fn atomic_post_disable_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        _state: *mut bindings::drm_atomic_commit,
+> +    ) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        T::atomic_post_disable(data, bridge_ref);
+> +    }
+> +
+> +    unsafe extern "C" fn get_modes_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        connector: *mut bindings::drm_connector,
+> +    ) -> i32 {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `connector` is a valid `drm_connector` pointer suppli=
+ed by
+> +        // the DRM core for the duration of the callback.
+> +        let connector_ref =3D unsafe { Connector::from_raw(connector) };
+> +        match T::get_modes(data, bridge_ref, connector_ref) {
+> +            Ok(count) =3D> count,
+> +            Err(e) =3D> e.to_errno(),
+> +        }
+> +    }
+> +
+> +    unsafe extern "C" fn edid_read_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        connector: *mut bindings::drm_connector,
+> +    ) -> *const bindings::drm_edid {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `connector` is a valid `drm_connector` pointer suppli=
+ed by
+> +        // the DRM core for the duration of the callback.
+> +        let connector_ref =3D unsafe { Connector::from_raw(connector) };
+> +        match T::edid_read(data, bridge_ref, connector_ref) {
+> +            Some(edid) =3D> edid.into_raw(),
+> +            None =3D> null(),
+> +        }
+> +    }
+> +
+> +    unsafe extern "C" fn detect_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        connector: *mut bindings::drm_connector,
+> +    ) -> bindings::drm_connector_status {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `connector` is a valid `drm_connector` pointer suppli=
+ed by
+> +        // the DRM core for the duration of the callback.
+> +        let connector_ref =3D unsafe { Connector::from_raw(connector) };
+> +        T::detect(data, bridge_ref, connector_ref) as bindings::drm_conn=
+ector_status
+> +    }
+> +
+> +    unsafe extern "C" fn hpd_enable_callback(bridge: *mut bindings::drm_=
+bridge) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        T::hpd_enable(data, bridge_ref);
+> +    }
+> +
+> +    unsafe extern "C" fn hpd_disable_callback(bridge: *mut bindings::drm=
+_bridge) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        T::hpd_disable(data, bridge_ref);
+> +    }
+> +
+> +    unsafe extern "C" fn hpd_notify_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        connector: *mut bindings::drm_connector,
+> +        status: bindings::drm_connector_status,
+> +    ) {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `connector` is a valid `drm_connector` pointer suppli=
+ed by
+> +        // the DRM core for the duration of the callback.
+> +        let connector_ref =3D unsafe { Connector::from_raw(connector) };
+> +        // The DRM core only passes valid `enum drm_connector_status` va=
+lues;
+> +        // `Unknown` is the harmless fallback for an invalid one.
+> +        let status =3D ConnectorStatus::try_from(status).unwrap_or(Conne=
+ctorStatus::Unknown);
+> +        T::hpd_notify(data, bridge_ref, connector_ref, status);
+> +    }
+> +
+> +    // The `drm_bridge->ops` flags, derived from which hooks `T` impleme=
+nts.
+> +    //
+> +    // `DRM_BRIDGE_OP_DETECT` iff `detect` is implemented, `DRM_BRIDGE_O=
+P_EDID`
+> +    // iff `edid_read` is implemented, `DRM_BRIDGE_OP_MODES` iff `get_mo=
+des` is
+> +    // implemented, and `DRM_BRIDGE_OP_HPD` iff either `hpd_enable` or
+> +    // `hpd_disable` is implemented.
+> +    fn ops() -> bindings::drm_bridge_ops {
+> +        let mut ops: bindings::drm_bridge_ops =3D 0;
+> +
+> +        if T::HAS_DETECT {
+> +            ops |=3D bindings::drm_bridge_ops_DRM_BRIDGE_OP_DETECT;
+> +        }
+> +        if T::HAS_EDID_READ {
+> +            ops |=3D bindings::drm_bridge_ops_DRM_BRIDGE_OP_EDID;
+> +        }
+> +        if T::HAS_GET_MODES {
+> +            ops |=3D bindings::drm_bridge_ops_DRM_BRIDGE_OP_MODES;
+> +        }
+> +        if T::HAS_HPD_ENABLE || T::HAS_HPD_DISABLE {
+> +            ops |=3D bindings::drm_bridge_ops_DRM_BRIDGE_OP_HPD;
+> +        }
+> +
+> +        ops
+> +    }
+> +
+> +    const VTABLE: bindings::drm_bridge_funcs =3D bindings::drm_bridge_fu=
+ncs {
+> +        attach: if T::HAS_ATTACH {
+> +            Some(Self::attach_callback)
+> +        } else {
+> +            None
+> +        },
+> +        detach: if T::HAS_DETACH {
+> +            Some(Self::detach_callback)
+> +        } else {
+> +            None
+> +        },
+> +        mode_valid: if T::HAS_MODE_VALID {
+> +            Some(Self::mode_valid_callback)
+> +        } else {
+> +            None
+> +        },
+> +        mode_fixup: if T::HAS_MODE_FIXUP {
+> +            Some(Self::mode_fixup_callback)
+> +        } else {
+> +            None
+> +        },
+> +        mode_set: if T::HAS_MODE_SET {
+> +            Some(Self::mode_set_callback)
+> +        } else {
+> +            None
+> +        },
+> +        atomic_pre_enable: if T::HAS_ATOMIC_PRE_ENABLE {
+> +            Some(Self::atomic_pre_enable_callback)
+> +        } else {
+> +            None
+> +        },
+> +        atomic_enable: if T::HAS_ATOMIC_ENABLE {
+> +            Some(Self::atomic_enable_callback)
+> +        } else {
+> +            None
+> +        },
+> +        atomic_disable: if T::HAS_ATOMIC_DISABLE {
+> +            Some(Self::atomic_disable_callback)
+> +        } else {
+> +            None
+> +        },
+> +        atomic_post_disable: if T::HAS_ATOMIC_POST_DISABLE {
+> +            Some(Self::atomic_post_disable_callback)
+> +        } else {
+> +            None
+> +        },
+> +        get_modes: if T::HAS_GET_MODES {
+> +            Some(Self::get_modes_callback)
+> +        } else {
+> +            None
+> +        },
+> +        edid_read: if T::HAS_EDID_READ {
+> +            Some(Self::edid_read_callback)
+> +        } else {
+> +            None
+> +        },
+> +        detect: if T::HAS_DETECT {
+> +            Some(Self::detect_callback)
+> +        } else {
+> +            None
+> +        },
+> +        hpd_enable: if T::HAS_HPD_ENABLE {
+> +            Some(Self::hpd_enable_callback)
+> +        } else {
+> +            None
+> +        },
+> +        hpd_disable: if T::HAS_HPD_DISABLE {
+> +            Some(Self::hpd_disable_callback)
+> +        } else {
+> +            None
+> +        },
+> +        hpd_notify: if T::HAS_HPD_NOTIFY {
+> +            Some(Self::hpd_notify_callback)
+> +        } else {
+> +            None
+> +        },
+> +        atomic_create_state: Some(bindings::drm_atomic_helper_bridge_cre=
+ate_state),
+> +        atomic_duplicate_state: Some(bindings::drm_atomic_helper_bridge_=
+duplicate_state),
+> +        atomic_destroy_state: Some(bindings::drm_atomic_helper_bridge_de=
+stroy_state),
+> +
+> +        ..zeroed()
+> +    };
+> +
+> +    pub(crate) const fn build() -> &'static bindings::drm_bridge_funcs {
+> +        &Self::VTABLE
+> +    }
+> +}
+> +
+> +/// A registration of a bridge to the global bridge registry.
+> +pub struct Registration(ARef<Bridge>);
+> +
+> +impl Registration {
+> +    /// Registers the bridge with the global bridge registry, making it
+> +    /// discoverable by [`Bridge::from_of_node`].
+> +    pub fn register(bridge: ARef<Bridge>) -> Self {
+> +        // SAFETY: The type invariant guarantees the pointer is valid.
+> +        unsafe { bindings::drm_bridge_add(bridge.as_raw()) };
+> +        Self(bridge)
+> +    }
+> +
+> +    /// Returns a reference to the registered bridge.
+> +    pub fn bridge(&self) -> &Bridge {
+> +        &self.0
+> +    }
+> +}
+> +
+> +impl Drop for Registration {
+> +    fn drop(&mut self) {
+> +        // SAFETY: The type invariant guarantees the pointer is valid.
+> +        unsafe { bindings::drm_bridge_remove(self.0.as_raw()) };
+> +    }
+> +}
+> diff --git a/rust/kernel/drm/edid.rs b/rust/kernel/drm/edid.rs
+> index d536f9d6a504..6eb05f1fbb86 100644
+> --- a/rust/kernel/drm/edid.rs
+> +++ b/rust/kernel/drm/edid.rs
+> @@ -34,6 +34,17 @@ pub(crate) fn from_raw_owned(ptr: *const bindings::drm=
+_edid) -> Option<Self> {
+>          NonNull::new(ptr.cast_mut()).map(Self)
+>      }
+> =20
+> +    /// Returns the raw pointer to the inner `struct drm_edid`, giving up
+> +    /// ownership of the EDID.
+> +    ///
+> +    /// The caller is responsible for freeing the returned EDID, e.g. via
+> +    /// `drm_edid_free()`.
+> +    pub(crate) fn into_raw(self) -> *const bindings::drm_edid {
+> +        let ptr =3D self.0.as_ptr();
+> +        core::mem::forget(self);
+> +        ptr
+> +    }
+> +
+
+This one probbaly belongs to some other patch too?
+
+Maxime
+
+--4rnboqgw3eqn2dii
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJgBQAKCRAnX84Zoj2+
+do9DAYCLRnEAfCYTKlLH0ICwgYvYF6KmenBByvIs9EsQdOKNQGyMFsYCLNItE+TV
+wnd7KJYBf3CYGp7IMGDEhKtqbvecOub2yjoHUK7zQdJv1S3t1xhHplPyddJagYIA
+io9Gl0lYJw==
+=qx3/
+-----END PGP SIGNATURE-----
+
+--4rnboqgw3eqn2dii--
