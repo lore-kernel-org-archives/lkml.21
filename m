@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458349;
-	b=XjoVizD8LIX3xRxd7TXr9gBUlcdvmiUavbw5I02N1L3FUQQR+xEB0htyatddmhb3cepa
-	 OTw9cufpv+Cxa44q7ynYXAXIqW+d9k4RrQZka+pLD05IIlRKiA6UP4LSBk4e6sweJ8Teb
-	 Vx0gfkp543IWKursvmiAnFoUG6o340DXUerTD737Yp0miB4kW3KZdHwIbxiczQHqlx3Xw
-	 GUe0fZSwK338xJoKOW7b2Hg+QFlN7F9r3mssbiOvD1VSUNz1LOcpuCG75nBF+SObYyYo0
-	 CRmBhA/HqccpbImj99UZorIEX8oZLaNK8/1dacdmpbIrXl0HqQypFyrErIj2VVJCz9Q==
+	t=1797458363;
+	b=v27U1idIx1MBbp9IvJc0ET1B8+MtgPTb85rm6fzJcNeEDI8fpkyC790bhSDrn85FmpBg
+	 B4eyoT6mk3IiYqi+dvqeIaKvRKr57M4nlgn71aAIUOHZ+DeqMcjPo7J3ZJSS57Ns2c6ls
+	 pw6YunGopjW+fkFSB8yEb+lNTTgU0hGxEZtm/7nx8Xp9zUT/O0YoGuJFpsCtPHVEQOmM4
+	 0F8tNcqDu3m6b7HTbaR9Bl8X8HYxW0Fm3Kzv9HqOBWpqBQQUGHgZa+YXUgBGW8V//ecBx
+	 cwfn+UM+cN9z7na95cNnaYJdhigIz+RZR770ZYLWpgVXaycg5XswV3pWYP089rxtaBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458349;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=72DcnCzH/Fxp0DfDk9Sedy5qXFHNp49xAA77fM56b/k=;
-	b=p578PisjPtU6xYzaBVWMRaaoxLIA8rLTLfaH4h/MHgxjHbqzc6JsUtb7ZclqKpnF3+ye
-	 ma0hnZIVbpCGlD0O24bqBUNbotdwRhJmz8hz6vSu3k8DWyARluRHQfH8gzTLuuVWpemZB
-	 rJ7U+F3HnXwYq5bSYcDW+2I5AuX03E7GjeJdAisR6HPPSpRcpm5KfPEcF/UrdnXPlulhM
-	 RE+A27SGFmG0aztBkZ2vL1zwq9OjVtPFUkqcoAEtnxZvP38gXjNXuPtKQi0+U5OTIRncY
-	 lGHmYH9Rt0kICjl2ktvPN+bbUZIy5EnIQSXYBVeQIUU2cbcb12ZtvonzaS3+h+CzWOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458363;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=ybmCux1fnt+ywelJGrPP+tpSGJTlzelEAgsUwW6AdfU=;
+	b=4Pa3R3NN1JURyn507RYPxKAJGLnI9HV4c8S1VchjnZSuMOn7eLw64Lbl+zn60ZZk+QZy
+	 M5Le0H+Kj9mLAZKs1AaxDR8T8InL1CDyzF3U8UzzkfJiYK3PAJ0skPcN7Nl34kLmz31Gu
+	 7jkFaV+MOaRS/f1Lokq9nrT3EEpyK2rRY2EXb7dJtaSuDVt1inskIo/BKyZ7ARu32FZyS
+	 QYaix/g7ccaU5KFcFQ9nrUqmazVwLvpgHrxnYc3gTEYsXy8wDw0gSvyttoA/PJEw5M38l
+	 nMo+19jki488HZr6DCmT3Pb79qvLdgBbs3BkAd8QxOL47vCRH3ziIBZAcPKUnwkog1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=Xz9+MHQp;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FF42nN/M";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7CE606A31D;
-	Wed, 16 Dec 2026 21:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9CE606A33B
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=Xz9+MHQp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797458345; bh=cELTwRS+YtOALej1FvlPEi3Jj9/BesJe9/kwRpPG2nc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Xz9+MHQpkqHCIHPedNQgPzxu77wnXaaKGc0X6bs1x37Rhhxh1HbZxyMN8YLrjkmUl
-	 6g4MmIgSKRjlGbeLSjzCmiXULrQ/Q+7MkIzvfzO2CbqWIJgYkN2TcSKBS+YmqJptN/
-	 zhUPzebNs5TXLV4cncZG0I9VEcIMkdoy8kiKsykg10vsPGV2uhSGQuI6JQXPcEthtU
-	 TsN80IpF4L0rB0iMIwIBcCz40vKgW0mjZu+mzqJ2T7c7c3AQh768eU6KigS28OiVhI
-	 KomKwnAF3S/q3KyP04MMaQHP6gsMOz+h4ExsoMvAZI8en28HdbkbGljgZKx+UEcFpB
-	 /PfaKNzW4v5jg==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 802BB565; Wed, 16 Dec 2026 15:59:05 -0600 (CST)
-Date: Wed, 16 Dec 2026 15:59:05 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Josef Bacik <josef@bacik.io>, Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ima: don't print the raw value of a kuid_t
-Message-ID: <ayMJqQ8tNQvMmQ7x@hallyn.com>
-References: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
- <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FF42nN/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3641C1F01569
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:59:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797458363;
+	bh=ybmCux1fnt+ywelJGrPP+tpSGJTlzelEAgsUwW6AdfU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FF42nN/M9CFkStWoaMe72l6cWbL4Ee5WJWfsPR7RSTORrqzYc+LWpv1xGB3K1dDpz
+	 qKLHOMss1em8Uv0RyAIYyQP8y+FMizxOJNUlscuvaRqt/rduuFO8ZrdT3ocdK9gKCq
+	 z7a/tm7hZqf9OkAqui5At97ZwJHJ098RIA9N4wTe1iGdLmBhYZY9UfUXKF9OBl/0yl
+	 5ePYSfGokmp4gZl6GRxzhDQ6mOzSw1UVDJPMRd2jAmfE3QpOeKCaD6WxJcMKJitNDX
+	 4eX9b/6AwaIFqh51liIDewGf8RN7TS9ztK58yrujZ6fEOW+5zLuCR3mdpD/nSYeW/h
+	 osifwmYgkoOkA==
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so48556a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:59:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHkhWvVPPleUQD17MJjNO0kcpthRiQdCAMQNp8sTeHvnUxXNGrXe9I+tJYHWAJIwivLFJb1oAssSSn/WOw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfvsVLDD8GuEtIMTkO8FAJ82p5ieU0Yje1u0QNs73+a4/HaU4u
+	1qwpTfaADqNwqeJq72U4WmwkjdEZCgOQvKJsJtFNRVL4X6Wne6+HJ/1ek3KRG0uA/whORQmBtJf
+	w9FmwhrdQjixtoYLdSqeZQajlOfHS3v0=
+X-Received: by 2002:a17:907:3f1b:b0:c55:45b4:e7b4 with SMTP id
+ a640c23a62f3a-c566e627e8emr378407966b.48.1797458362094; Wed, 16 Dec 2026
+ 13:59:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,28 +59,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
+References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
+ <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+ <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal>
+In-Reply-To: <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 13:59:10 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
+X-Gm-Features: Aa3M54rmTajvko_MC8DnC9Kdf40gO44MddPjBDb6bmMP6ToqEbCChM81b80SeDU
+Message-ID: <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
+Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
+ leaving nested
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 16, 2026 at 04:49:49PM -0500, Mimi Zohar wrote:
-> Hi Josef,
-> 
-> On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
-> > ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
-> > happen to be the ids in the initial user namespace.
-> > 
-> > Use from_kuid() and from_kgid() instead.  No functional change.
-> > 
-> > Signed-off-by: Josef Bacik <josef@bacik.io>
-> 
-> The patch looks fine, but what is the motivation for it? Reading the securityfs
-> IMA policy file requires CAP_SYS_ADMIN in the initial user namespace, so the IDs
-> displayed will be the same as before.
-> 
-> Is there a cover letter, or a link to an LWN article, that explains the reason
-> for the change?
+> > IIUC, you want svm_leave_nested() to be reworked to synthesize a
+> > nested #VMEXIT as the stable backported fix *and* a prerequisite to
+> > the rest of the series (the nSVM) portion, and you'll grap patches
+> > 2-12 in the meantime. Did I get that right?
+>
+> Ya.  Unless you don't think it needs to be a prereq for the nSVM part of this
+> series?  Honest question.  I haven't spent any meaningful time trying to understand
+> the implications, I just assumed that it's a hard prereq since it's patch 1.
 
-And again, as with 20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io ,
-the from_kuid(&init_user_ns, kuid) is effectively the same as __kuid_val(kuid),
-just with a bit more work.
+I don't think there is a dependency, I put this as patch #1 as it's a
+stable backport, to make it easy to grab separately.
+
+The bug fixed by this patch is that we don't do any pending flushes
+for L1 if we force exit L2.
+
+Without this series: L1 and L2 share the same ASID, so the missed TLB
+flush may cause L1 to reuse L2's TLB entries.
+With this series: L1 and L2 do not share the ASID, the only flush that
+might be pending for L1 when force leaving L2 is flushing L1's ASID
+due to L1 using FLUSH_ALL_ASID on a nested VMRUN. This is a much
+better problem than L1 reusing L2's ASID, especially that I don't
+think any hypervisor would actually set FLUSH_ALL_ASID in the VMCB to
+flush its own ASID.
+
+So I think the effect of the bug is narrower with the nSVM part of the
+series, if anything.
