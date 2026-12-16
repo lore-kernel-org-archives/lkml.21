@@ -1,103 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403743;
-	b=PY3IIBN0zq1wHw1CFK3n0XasTPpI5/yG09faMns/yfPL4Tlu38zWeaaPTaLxfWUMnTAM
-	 YttfQs/OzKsFDoXmAPS9WZyh2AL36+xZOjC2ebOaUQditmIpz1rW4QfzchGfyKR4R0oUc
-	 zmFiC0uA3wRJpUHcq1PEeA5GiEA12QNxtZclo9dYgiWed4llz4lUeJEr6whdGwYtoGfW1
-	 UZKZ5l6MbNerJo4ukE5e6VvOoNeNMXEFqkllOptCRHgS4wXep9BAaYBvQhcnTiKa1gOMH
-	 kQAbgFAlA8Yj9bWxEkPtzVvdb9WkkPVAMWKyDM+60zjTD5V4gVMIE8oSBPXMz5TDWcg==
+	t=1797403862;
+	b=o5wgZ0M8sdP8GlMYg+NL+cN4tDVLI0MiGv24Rfg+H7j1R8lgidqmLwDGNzRAxQgyb09+
+	 LcGElfhNAA0eF0DrxTGfQy+sYzIQPoxQNaaVdS0mhUNy3QFjAGdH8S0Wf5Mzk+qZzC3xH
+	 7Hh+eoCTcWYnKQWVCfzHBl4PWdv9KFVfOoBXBT+N+0tKak2xamHuuZjtsVYCkJ8q8q+ON
+	 +DY2FIa3bHjLsL+0PQ+EM8IlGvTXbd3BafxK2TWwHcDRKs3ngRust19j2d8+Iq3q1JU78
+	 NY4Sq8y5j9EwyaeVUactZ34t5mICkPI/WKgu7AmMnStNfNnt3dD7ylGyZFrkdD+gqYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403862;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
-	b=NzA3x7qD06bLQU81ZLaXqXa8LT7nSL5XxK3hkVl4sn3aEKuczoZsvla+0xaTBnBIU/ro
-	 6EIqyd5jpldhDQnC4Mz7G+kXdi4E5FcLxYTefGZAlnPrGAQz7fTw+LOT3VWCzzGI/pCEq
-	 l8f9fH4ZYYTDPjRGY+UqJtUW1IVTjV4At32zwQTJ23woF5WdUz88QYAQG6w5lt6k97pHa
-	 1kf45aCc/q7TjjFGGRm/EDuRK+VDpJoa1duXqYS7YNOrR/zE/2IIOJw04kFt6wA29ZRaV
-	 SHM1K8Gt+NqxeKVleVgkrJsos2XwhqR1r/nYYD1kBZMfhueHnUYlTncCgIJLd95bQMA==
+	bh=ACcvkhBFOHyfUTvZmcpDbKTXGB4jolTAKfcFf58NT0U=;
+	b=xaDQsyX1m4Dr4h86LI6QiJBw/mSd1UlXdeshZWjlp59eGlsshWu4PD7Wh4xmHQXrcEwI
+	 5h5pSd0LmZvNctvDcArk/6JpHOJ2O0vzPPh9991IgOLhOulDk29ed/o4PBrWeSjEdd43d
+	 xK4JkuuY3RA7TkhEkMnD8yMqCkeSYXt5VInBl38zUpUHa5iKA4KyF/J7HjEhg7icc/8c+
+	 tEQ3wH4xd+gtL2tArHUTvMFIPFP/k3Q50nqcFoO9Dq3ZOhWwZlMw9iqirdx7s3NbWj96t
+	 KNyEeSot1lhQ5lhrcgmN5cGoYTvtkZLGiiSIqG/A3xENwNH0rWIGRZGHDqRPmqQtV5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1t+iJCI;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SvlM5FmX;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE130606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:49:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE130606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56336606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:51:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56336606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1t+iJCI
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so1387106eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:49:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SvlM5FmX
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f020d0169eso10263155ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:51:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797403741; x=1798008541; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797403861; x=1798008661; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
-        b=m1t+iJCIFn7lMRtkofB1WsUM1o5j7+FZCxfuTwt5EkU9IfLoHO5R2vCYgofSX/p6RZ
-         F1CTRJGedSMChR5mPrP9PL4aFnc87xTwcsodbHb6uzub6hTXg6PbN/ADT7aTcDKaMJXf
-         yegpQWO8G3bm/jvdLdDvHHFr7SpCO3uPrU5U4NyNdyFluGxGhTmwr7vb7ueWBhunMlHn
-         7IRBcv1OYCgwWr7azop85P9SKzx/DEK1poePk23UbCfaHnof4aydE+s/BTweCyrLOIML
-         W5tsU1PojWvdV9eqsAqyT1t4WW+2fZiZ7PrOkGsT0NzhBPxll3rdO6+67Ytj6/kHNga3
-         KP7w==
+        bh=ACcvkhBFOHyfUTvZmcpDbKTXGB4jolTAKfcFf58NT0U=;
+        b=SvlM5FmXV3ho9fHh5at0LUArsqCvSRZJnXW6Z8W8uGsc3ruNBptkA56qm7Vd3SOIoc
+         PzmXfr3MV4e+12IK4YF8t814XAorUvJ1oFJU73h/RtJnSyj3L4FDMCmqX939WlvbWfjw
+         AWSz439D2/AaN4W6Hha+Fj4V3qt9/0rI7EO07NXuGGCXlBSPHOTdIn5vxsjhLaHHOOyc
+         uWa41YGYpZCs1qB+rLFQp8F0UabrUorRrbrArRpT/REBKcL/l+c3SiQ24Se3N+C9gtCk
+         pH8zwIdVLe4tDfoWZKGdAvub479w+BukKeVXAe8lTDF1qh36k0N80DUwWVgA/kHcndTX
+         XA8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797403741; x=1798008541;
+        d=1e100.net; s=20260707; t=1797403861; x=1798008661;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
-        b=yGBRtHxJquDy3KdJiCvqqWnDkO4vh114Y9M5e/GN9uI//44wNeTWhDCVjKyOD0hAvT
-         K092DWBZxzLWkmszO0khHiZcmwVJwHbGvAhYLvFhNtmZLOYyj/iwH5sDZMb0YoEG2zZq
-         4h1xB7dMA8048u2j03O3m+iKwElMR9TI3By9qOUzGwEHnHT+sKO7IOCMKhiJcjxyscea
-         R8KYmuRUQy8efZQBTdX7IZieZStnE5yhNMJ1KVEUIvwu39TAjMFKqXeBTxSbE1GVzDp8
-         MRmAxcN/9meibH7PLsrEJK5WycRCevpcxZNW70iBdrI5+NwUN5PSJTk6WPBIiINzwJd9
-         cK0A==
-X-Forwarded-Encrypted: i=1; AL+hErHVnS761aC6RUwwNxjywH1ffs8We7X7mKm60I11Nvh5IU7bx5xdTFDqfn7G3JNZVzvXUixCgIgN2UaVFYw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbbOBopdq70AcAkw5xGZuhYDcScPKgYh5gy3MYF29dZf+3N733
-	fQvkDnUudzhpKdzkoTqVMxprsOubPmBFGTx62gh9QbPiwIfw0p/lJ0k6
-X-Gm-Gg: AZFdTZe+IL2P9w4YcRx/9Vh59V61gf6/ED/F7jXoQ9BN0UB9nytYOJ37DtTR9ok5xFM
-	Q6rsfDBKCDueHz518AcZk9YFQG38+wKnmw0XXl97wHfIfpmYn8AakwGXO+dT4fbF+OOcOxnlyUD
-	iwJ2GrirVBNcv/IUIorXNa9ALBvt0AL34z0W+yzbKMWXj2PG19ZBZ9AOyq7FZu2J+X2Yi6t4nUx
-	1TMmWJ4cVjLuiThm0j5/r7q1198GTIHdrFDH9g54C3D8E372BkQk/JcfPzOTIE4y76axM+Bkr72
-	Sia77yH07OUvj53KRi64O2HQ+VdHeXYIlCr9qvYBZFOF0wEZAVzHvY+mjuXvZWPXfR77L55I9QN
-	6jN7RcKlWibeZ/lOj0dLIhTC79CnkwqJPfy+G4TD9XBCZ4CfQV9j69ZqlomAtmF8AAAbh+Jngr6
-	RKOitepFKd9bwyKG+QL+X8XB0NEXt+DT6ek6zGV8mr5zl8xyp62YQ6RGRWFiG54doRt7Hcar6dG
-	fuz/JQCLTWpWGv8cm1D5j5689li4+69q92cky9DzXSSo4wFvO96EAHkdYcf/Q3VhBUD8U18ArmC
-	iaTVLJEFhsKO1fZw1cXNgUDw8eVlygjdVg0axSanQQ62985e0SNgUMExTlTnsvaxD7NR1nG/ec4
-	i5A==
-X-Received: by 2002:a05:7300:e42f:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38a5769b4aamr1652602eec.19.1797403740834;
-        Tue, 15 Dec 2026 22:49:00 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm4918874eec.19.2026.12.15.22.48.57
+        bh=ACcvkhBFOHyfUTvZmcpDbKTXGB4jolTAKfcFf58NT0U=;
+        b=fX7+n8wfD8f6oSruv3uQ1xtlH4LqHHo/BF9f9pv6fNyqJoooFDJV4N69uYb3ciop2t
+         REa2bnHK9POBhuF8QJ+Qwxs3250Atbk/dNPkz/RewWa2sL9V4sbmkifi/sSnyWRGl0aK
+         3HHLsvMbXAMcp/v89Q53IsrRITbTKXMTYfWIDm9TQkObEcYV10aWYHfGIlccgIrrx1+O
+         kgBSduh0yCHZcIq6iU1Lb2YWvvG/RwFG7IMlY87ME8n/0+ulyOHE4qZzpbUjnggU9Xtt
+         VQkA7JEyyYmy/DB4wSdVwKlb/9ZVSRHa3MycNLMNbkk8x128gNrvbvP6aezvbZDKU5rA
+         xo+w==
+X-Forwarded-Encrypted: i=1; AL+hErG6ttDhBpC/Y+4HrDfGQ0lqueeryjrBagCPBszLcvE4PVkUPsbfwVGkUv89j6J+xPtL5jjhS5K6GIBLydI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENzeN39ZvOXtnFLE7zoFYR21nCex/3btzQAXZs3X/IiTMJh6/c
+	rix7lGSRCuLbgDIjpa+QCKMaut1jXWQctiCERwBgczYvQ8GpNiqXJ6vC
+X-Gm-Gg: AZFdTZfidqWuwWZ2ychLs9euYgO5jnSf0RwBKiet/5sm/sJVxvPxH02umKCtoEuwyBW
+	41OtEetZYOdiwh1MhfAjLN9IrpfYxE/SX9tj/wXxkCRNB31cnd2RNrs25Ca0rYylCh91jphX+Or
+	NTCVt8lTPrV58PISHDRSsCl8CQBlLjeTsYRCbTj8xUmAa0M8WXwmNpjhod54MvTyRlCZq5dWo/u
+	NSugx7R5H2vGGQUQGcOtoek/fHMPF1mRE6q4+mMm3xvwGZKdCA/Yfz/yIz+XkOG1z/rKYxguHDO
+	ffw2kV3RlpRVF664QJepIlvHJNeQl2ixk6O8C8Ft+I2sgDX8EkEu6dm/P3fmaNpZOhLvVgDHUxG
+	ht8cdnnoLuAWNZ/uCDfRofCXSf5qMlt9t6Fc4ubayhdaXYZ681wIQulK8wY6+dEyH4tomrAUosp
+	EFoNvvig5v65/8tXNha7hZx/5ic2nFa5IZX9AN/i8YFGrZ4bO8DdQbV8jk1R+wSvpTxhWdW8Q6f
+	ak30XymOPvxzb8SgERQBe4Db5n9h21i+urGo5hPdWfxaxIVp9y32ddmNdpbs/jqi2TOYyY2dxqF
+	qNcT87WUV77XzDrqhfS0wyYGb/bryJWRiNgiArhvJm4LFcz2GGyNR121tPZcFZVTqkH5B347slg
+	JcOLI/W1l++/nXBJ3zibxfFyqnNPS05/yQfkq
+X-Received: by 2002:a17:903:184b:b0:2f0:a8b5:4330 with SMTP id d9443c01a7336-2f5212d3cbcmr12787825ad.18.1797403860469;
+        Tue, 15 Dec 2026 22:51:00 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f511ee0c82sm33339885ad.45.2026.12.15.22.50.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:49:00 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Alexander Aring <alex.aring@gmail.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
+        Tue, 15 Dec 2026 22:51:00 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: [PATCH net] ieee802154: read the socket state under the socket lock in dgram_sendmsg()
-Date: Wed, 16 Dec 2026 06:48:49 +0000
-Message-ID: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	linux-hardening@vger.kernel.org,
+	Markus.Elfring@web.de
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>
+Subject: [PATCH v6 0/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Date: Wed, 16 Dec 2026 14:50:47 +0800
+Message-Id: <20261216065049.2006988-1-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,137 +110,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dgram_bind(), dgram_connect(), dgram_disconnect() and
-dgram_setsockopt() change the state of a datagram socket under
-lock_sock(), but dgram_sendmsg() reads it without the lock. KCSAN
-reports the race with dgram_bind():
+This series adds the PDMA controller driver and DT binding for the
+Nuvoton MA35D1 SoC.
 
-  BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
+The driver supports memory-to-memory, slave scatter-gather and cyclic
+transfers.
 
-  read-write to 0xffff888100371bd8 of 2 bytes by task 18081 on cpu 1:
-   dgram_bind+0x50/0x2d0 net/ieee802154/socket.c:503
-  ...
-  read to 0xffff888100371bd8 of 2 bytes by task 18073 on cpu 0:
-   dgram_sendmsg+0x3ae/0x780 net/ieee802154/socket.c:678
-  ...
-  value changed: 0x0007 -> 0x0006
+Tested on the MA35D1 SOM board with Linux v7.4-rc7:
+ - memory-to-memory with dmatest (2000 iterations of 1MB buffers, no failures)
+ - slave scatter-gather with a local (not yet submitted) QSPI patch
+ - cyclic slave with a local (not yet submitted) I2S patch
 
-dgram_bind() clears bound, changes src_addr and then sets bound again.
-This affects a dgram_sendmsg() running at the same time in two ways:
+Changes in v6:
+ - Address comments from Frank Li:
+   - Allocate one dma_pool entry per hardware SG entry, linked by the
+     next pointer, instead of a fixed-size block per descriptor.
+ - Address comments from Markus Elfring:
+   - Use guard() in the interrupt handler.
+   - Use enums for the global register offsets.
+ - binding: put clocks before interrupts in the example.
 
- - If it reads bound while bound is cleared, it sends the frame through
-   the first IEEE 802.15.4 device instead of the bound one.
- - It reads bound and src_addr twice, once to look up the device and
-   once to build the frame header. A bind between the two reads sends
-   the frame on the old device with the new source address.
+Changes in v5:
+ - Address comments from Frank Li and Markus Elfring:
+   - Validate bus widths in device_config().
+   - Use a dma_pool for the hardware descriptors.
+   - Drop the length checks expected to be done by the dmaengine core.
+   - Use guard(), reduce the scope of locals, and use an enum for the
+     descriptor register offsets.
+ - Address issues identified by Sashiko AI review:
+   - Take irq_lock in issue_pending().
+   - Clear PDMA_INTEN and synchronize the IRQ in terminate_all().
+   - Disable the hardware and kill the tasklets after unregistering the
+     DMA device.
+   - Disable the channel when a cyclic transfer is aborted.
 
-READ_ONCE() is not enough here: bound and the flags are bitfields, and
-src_addr is a structure that has to match bound. Take the socket lock
-in dgram_sendmsg() while it copies the socket state into local
-variables, and release it before the device lookup and the skb
-allocation.
+Changes in v4:
+ - Address issues identified by Sashiko AI review:
+   - Call vchan_synchronize() in free_chan_resources() before freeing
+     descriptors.
+   - Add irq_lock to serialize the interrupt handler against
+     terminate_all(), avoiding a stale status completing a new
+     descriptor. Rename the register lock to reg_lock.
+   - Use devm actions for hardware disable and tasklet_kill in probe.
 
-Fixes: 9ec767160357 ("net: add IEEE 802.15.4 socket family implementation")
-Reported-by: syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ea5147c96f50d27d3f96
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
----
-The syzbot report is still in moderation and has no reproducer. Tested
-in QEMU with the KCSAN config from the report and a small program: one
-datagram socket is bound in turn to the extended addresses of the two
-mac802154_hwsim radios, while two other threads send on it. Only races
-between dgram_bind() and dgram_sendmsg() were reported.
-  without this patch: 1360 reports of this race in 300 s
-  with this patch:    none in 300 s (39 million binds, 8 million sends)
+Changes in v3:
+ - Use dma_alloc_coherent() for the hardware SG table instead of
+   kzalloc() + dma_map_single(); defer descriptor free in terminate_all().
+ - Rename ma35d1_desc_submit() to ma35d1_desc_prep_done(); prep() only
+   prepares the descriptor.
+ - Rewrite the IRQ handler: read and ack TDSTS/ABTSTS once, then iterate
+   the set bits.
+ - Address issue identified by Sashiko AI review:
+   - Terminate the descriptor with vchan_terminate_vdesc() when a cyclic
+     transfer is aborted, avoiding a use-after-free in vchan_complete().
+ - Request the IRQ after the DMA device is registered.
+ - Use devm_of_dma_controller_register() and
+   dmaenginem_async_device_register(), and drop remove(); a devm action
+   stops the hardware and kills the tasklets.
 
-The receive path, ieee802154_match_sock(), also reads bound and
-src_addr without the socket lock. This patch does not change it.
+Changes in v2:
+ - Address issues identified by Sashiko AI review:
+   - Program registers on descriptor start instead of prep.
+   - Fix interrupt completion handling and return IRQ_NONE when idle.
+   - Set PDMA_TBINTDIS on intermediate memcpy chunks.
+   - Validate scatter-gather lengths and bus width alignment.
+   - Fix channel request assignment in of_xlate().
+   - Safe controller teardown order in remove().
+   - Drop peripheral timeout support to simplify driver.
+ - binding: describe the hardware in the description, and drop
+   dma-channels and the dt-bindings header.
+ - Use a fixed number of 10 channels and trim the includes.
 
-AI tools assisted with the analysis, the code and the changelog.
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
 
- net/ieee802154/socket.c |   37 +++++++++++++++++++++++++------------
- 1 file changed, 25 insertions(+), 12 deletions(-)
+Shan-Chun Hung (2):
+  dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+  dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
 
-diff --git a/net/ieee802154/socket.c b/net/ieee802154/socket.c
-index 362457d..c5c1c7a 100644
---- a/net/ieee802154/socket.c
-+++ b/net/ieee802154/socket.c
-@@ -615,8 +615,10 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 	struct sk_buff *skb;
- 	struct ieee802154_mac_cb *cb;
- 	struct dgram_sock *ro = dgram_sk(sk);
--	struct ieee802154_addr dst_addr;
-+	struct ieee802154_addr dst_addr, src_addr;
- 	DECLARE_SOCKADDR(struct sockaddr_ieee802154*, daddr, msg->msg_name);
-+	bool connected, bound, want_ack, secen, secen_override, seclevel_override;
-+	u8 seclevel;
- 	int hlen, tlen;
- 	int err;
- 
-@@ -625,8 +627,20 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 		return -EOPNOTSUPP;
- 	}
- 
-+	lock_sock(sk);
-+	connected = ro->connected;
-+	dst_addr = ro->dst_addr;
-+	bound = ro->bound;
-+	src_addr = ro->src_addr;
-+	want_ack = ro->want_ack;
-+	secen = ro->secen;
-+	secen_override = ro->secen_override;
-+	seclevel = ro->seclevel;
-+	seclevel_override = ro->seclevel_override;
-+	release_sock(sk);
-+
- 	if (msg->msg_name) {
--		if (ro->connected)
-+		if (connected)
- 			return -EISCONN;
- 		if (msg->msg_namelen < IEEE802154_MIN_NAMELEN)
- 			return -EINVAL;
-@@ -635,15 +649,14 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 			return err;
- 		ieee802154_addr_from_sa(&dst_addr, &daddr->addr);
- 	} else {
--		if (!ro->connected)
-+		if (!connected)
- 			return -EDESTADDRREQ;
--		dst_addr = ro->dst_addr;
- 	}
- 
--	if (!ro->bound)
-+	if (!bound)
- 		dev = dev_getfirstbyhwtype(sock_net(sk), ARPHRD_IEEE802154);
- 	else
--		dev = ieee802154_get_dev(sock_net(sk), &ro->src_addr);
-+		dev = ieee802154_get_dev(sock_net(sk), &src_addr);
- 
- 	if (!dev) {
- 		pr_debug("no dev\n");
-@@ -673,14 +686,14 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 
- 	cb = mac_cb_init(skb);
- 	cb->type = IEEE802154_FC_TYPE_DATA;
--	cb->ackreq = ro->want_ack;
--	cb->secen = ro->secen;
--	cb->secen_override = ro->secen_override;
--	cb->seclevel = ro->seclevel;
--	cb->seclevel_override = ro->seclevel_override;
-+	cb->ackreq = want_ack;
-+	cb->secen = secen;
-+	cb->secen_override = secen_override;
-+	cb->seclevel = seclevel;
-+	cb->seclevel_override = seclevel_override;
- 
- 	err = wpan_dev_hard_header(skb, dev, &dst_addr,
--				   ro->bound ? &ro->src_addr : NULL, size);
-+				   bound ? &src_addr : NULL, size);
- 	if (err < 0)
- 		goto out_skb;
- 
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     |  71 ++
+ drivers/dma/Kconfig                           |  12 +
+ drivers/dma/Makefile                          |   1 +
+ drivers/dma/ma35d1-pdma.c                     | 659 ++++++++++++++++++
+ 4 files changed, 743 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+ create mode 100644 drivers/dma/ma35d1-pdma.c
+
 -- 
-2.53.0
+2.25.1
 
