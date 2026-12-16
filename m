@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415825;
-	b=SJI3SwX/OpOlVdS5sHA1zFQ6WRdBzaVydrt4PmSErW4EGecOMnYYtkp3YB18f9r7zXSh
-	 ryVVPG5DShcJM9ZgqPXNsMPRMMdVZjCBICHA8bc1jHadPNo7YV+gc2DOAE6uiQJpRLtgb
-	 ajC6fB+MtR1hguSEortR5s8ZLaN2UqGpPi0ISmJZz9y+oaaTsUdK5rcbHr63gvPSkqaPZ
-	 DtMYQTUdluxRuRzHS6WPF18DWG2ow1RbA0UFlfkNip6Y6mngcORIc1OM5kxGmkMv8c+En
-	 W7hJ71knUDjJANPHMKMU/PoX0VifxtTGs7y/Ktm5RxyJFP74oDAvBj8sxKAx5Dsifvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415825;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=xSWKLtmIsaGHnOge3S7Gu1Z9tCd7fXlRE4XQMxM7H2I=;
-	b=4jh2knop4Ui7e+spYgl4r1EhHDX4G/y6/Si2EzQi8PXIGmKjciUbhdjZ0y5GP0Hlflr1
-	 +1vHl3cVx6oS+XQrvh1G6aQhnoM8oPw36gPJ2POM9hLPcSG0AYha6jooZudYKNXmO1GBl
-	 8pnVGBNzrGxWw2FL6n7aIr5ZiV1+xJIOx86iJvju19VLIwCu9/K95J4woBz0IdPJuHjaC
-	 y4FEIorUfVXjAnWM2PfmQLkmMK3YWrf0/I/fBbiTlYnXrjYBUErPff1lNoKs6B3E9RO3h
-	 88EFyYxOz93kPpIDt8BtmgunvW9iCnKsvgE52znPNcijEVQOZ+zzKhMR4JnrDmVBCvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=oujdwjnm;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797415860;
+	b=Olj65fTUhywfYUQ0f1HJ0Ynk9Fhalv8SyerPDdmwPxjXQyfj9g5NV8vggcjl2P1NbokE
+	 rvsy6mRRl9Fd8pvDuT4y+pkTml0tQ0dyrIMCHREHLthv2LqA3ot14PP808b9vE9jmWaBi
+	 FC35vYoeFJV5EJWIC21doaAgdeGBvdl/PtE0oGMgYZwQYZtvsI5zPeigQQkcj1HiQ66Kh
+	 8gbcVF38VU58h+G01XOOMqJnaQeU+2/T6va1afNQs9/Ta7fdO/8mTTzMzI13l8vbdewo3
+	 t30DHWcajgak3JMNIAmQvWm3I32NF1AIaJ4Tl3DS1ZgjV2a9pkD/b6u/LFnu/0CfLgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415860;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pkSKsC1RiG115sa/8dGqM/oOLOfgrlqca55v88MBVuY=;
+	b=U+Fr/cZivSCEL6AaoJPwxowfMacCWFer2S95bV5Wzai8Sc1Ol/5z8Kv6O9f06NDqfOMs
+	 Rw0rm77+kpds2uuBuFxf7nBV4nrEIo3LQeoMAbciJDYDbfTzrtbmCsacaTTboxJ18iYPF
+	 sVJCLQvOlP3NB2dDh1I0wxTdtLdJj2f1qYLrAy7SelqWWw5uUKTTViOfp3h7UMfJdki1l
+	 VtbjwWOxQGIcbeB1A/fgQtyc9xmr6WWUY5eknPFyVzKDF2s5gnCl7QpkZR22IMm+fyaNc
+	 bTa5zgUW0Fs7BntNZtyYCuSqvDApXmf98Lv/VVh7vSnyUZoiwi/uiLaFQHlO8fiEtVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=0w6OfDiF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA34E606A31F;
-	Wed, 16 Dec 2026 10:10:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA34E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA1E606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:10:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA1E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=oujdwjnm
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=0w6OfDiF
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c566b9e2899so143946166b.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:10:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797415858; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DC22m4ZqTESN/UIlyjS34gkFi6MbdGwVewag/vxb/lInV0AiHn60E7sLvY2hVg/LPC
+         /zLk+2V0Lk8Wap51wU0Hd9gvgPFEu42M0z9lZhFwmg/b0K/59bN2P5uWB+brLBSqjmZz
+         PioauIcfHwwFaw6ZLWb3bSIg1ZRzUhCNK8LogGH8zfAEIwilo1W+bt9+QSXtkXb51Byg
+         a6oI4bH82trscRivpf456EGtrCDQYMYobv70waspO9Q1zFJTBJ2WoVo6/vh4hhY/9IYs
+         ZpJLM6ePdjK6KDCtZlm408KGQO52RLvXh5wV7FwZeYDlrdaayn1pN8FlV3u71IcbL3PL
+         5f3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pkSKsC1RiG115sa/8dGqM/oOLOfgrlqca55v88MBVuY=;
+        fh=YOAFb2QrgL8PwVgNDbF5I7hxQU9jvUJj2db//sARXjM=;
+        b=V9lDKKq8xYCY57fi1sswLfAMT1JXbWDZJLWbxfdfKqC4jfKw/dGUucmU5XZPS5WPMm
+         i+Jg2NO0enNX16j4oGIjBU3nHumLQFQFqG/C3LovhWEQ2tls96PoQX9BeWsDbZ87lnGv
+         C9E5Bg1NyAAh+cLPXvidE4R/PFx4lUi8dThbbRWY2OXT4hEOx7wrdJpkiBzkV8Q86cnz
+         7vYT+TSE6lupp5Uicfks2JGnuQcHEtdP9xNcZ3CFkBuw+oVMAQNiGr+HU4o5l6EBgYl3
+         WJ7/c0wp2gc1lPTxpTXTsGhhpFSBvyggFnJHB/mbxpJ0Lfb8weI6X5FaET5+Da2d26zH
+         qO9g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415824; x=1828951824;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=xSWKLtmIsaGHnOge3S7Gu1Z9tCd7fXlRE4XQMxM7H2I=;
-  b=oujdwjnm0Fq3r7WvBgfBT8q+rVd0snEGW2XOwWtbSsQ7iImB/ljPyePs
-   zukEQt0AVcTHbz4YDOY7MJbKIjv6BjJ248OO9qFhL7RhKL2GOWggj2iL5
-   A9DCso1qQPZYIDlKl57xKLl3TSD01iclGHAYxl5YWSxmovndX1PMJgKsq
-   rkuJ6s21gefiDlOHbXX0z3zNvCOl7GoDaSdlwvd3O2JT6WSpDATeiiZ0i
-   f5fQ5ELwBTzKoar6YZG281gJMVpD4XhdJI4xqmGFSxd0VkEnwmOhcEd5g
-   5qu2PyNePOk6QWY4EoqSs6q63KSXKoITJA4jLTzdpueFG7UviVsxn2WuP
-   g==;
-X-CSE-ConnectionGUID: To7cePLXSGCnjg/Vln4/iA==
-X-CSE-MsgGUID: dwEIU7LGSu6CIG6nmWIhaA==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37097801"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:10:24 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:19832]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
- id e8ef2c9c-1445-4dd3-99d2-27388bd24076; Wed, 16 Dec 2026 10:10:24 +0000 (UTC)
-X-Farcaster-Flow-ID: e8ef2c9c-1445-4dd3-99d2-27388bd24076
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:10:23 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:10:20 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 25/40] nitro_enclaves: Read the interrupt multiplexer geometry at probe
-Date: Wed, 16 Dec 2026 09:55:01 +0000
-Message-ID: <c9fba807d0455aafd7938df4702b315f83e8cd78.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+        d=flipper.net; s=google; t=1797415858; x=1798020658; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pkSKsC1RiG115sa/8dGqM/oOLOfgrlqca55v88MBVuY=;
+        b=0w6OfDiF8HFIqArFlf6oxstT6EfX5zo8Z2pou5rxhys4OKQOXj+OFzUeOLhK4St1S/
+         GReHZN/XiW2x4UgS6TYC+ZFvbwKUCy5Gau3PiVeed1IpaAA/sQhwtiZpfDIeyew9UM7R
+         Ja4b9uUnjc229U5ijj3Po6Tr1QXWWPrrJPpirKo/8R+fp/NnZSs8zXWg3Zq9aKEcXpOO
+         xTK7EmmjOal3/YexmNwQH3ZF5e3oThrmnby4l6YqLO4MAAJTBnCqPG1Mcov/ygKhnzxz
+         UlBJjlzMyvok1bCfpYbeHn0nPRPYWFzPd2FWZzcAAflnJoqp2NBaQZhHlCphkdYumPiV
+         JX3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797415858; x=1798020658;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pkSKsC1RiG115sa/8dGqM/oOLOfgrlqca55v88MBVuY=;
+        b=WY6htKixYwa6HAnK87M4Q4+STRSuo/KDbJWDZyNpJA970REPyw//upzAnnL1BsZBmz
+         Wxiexx4Kd4egaoiS4Xf78MEkDqDl30c+/LYFF4eLJ6VtNv8hAKZQ9fbdaLxMmT6sK1iu
+         +qKR86BO3kkXPzu5dKEaf7JVXgT17KVksETCdav/lRnI/HOQQmH8CYnEbhP4MfjlIxbv
+         lLezp+c4SYk6PQwXawghFGDaPbyUpW58IZ+lfyzuqzDnGIvd0QCgV8Vqy7sBPeeRTeSO
+         Ep1pcUzkAujfpjDFRKLrtlFbzAvSMKXXk4Ji6u7x1fx2rVChLUo01mWTzL16WgcXPJhj
+         SnZg==
+X-Forwarded-Encrypted: i=1; AL+hErEMIPFqmK6uTzpcKbUOL4DCloHWKg6JdGZcl7rksIy0K0B5U+oFLoERbMMrHE69M0Od7EsA7toocBk6YyM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFJ3zTkpxud7XjGFqgYaN5f+Mkah0IC9n5IsAQVVpQGvdqMjoD
+	UE7hAdiTXuYewh5uFR136RbfXVr1CkvtoTcxb/W2vf8Xh8ypZRgN2Klfzx+u61iHYYmTJEtdOvI
+	u0vyBGdMFn/MY5Noge6/SbPTmvHh43i78NItpcqwx/MlKXs/Ddwdv
+X-Gm-Gg: AZFdTZc6VY1nUAbGbpxq3FR9mD3aIYybWg4L6yUfYYBtpqJEGXMwwPIBjsi1Q18Xx9u
+	B2gi+XRvUifoR1rkjDeaKRRiDtJH8+hAE2r5PYJtiI3JKCwwTX4nvnm+C42F26KquR/vdBzOLj+
+	wG3ooyJHB1JMRGpQ0kaKf8abv2oyHtCLraeeJV71pa2J26vbwu7uUhiYfUsCXlH3IBBVrlRimNU
+	fjvoB/gZeftDZryN/0FBbHaFBTC/ccInIcYQS1NC0NUx95V42q3KBM0gQrhUCyEbblGhMGsWmfP
+	8v80K0EJdghkN3hr61yaOGdpSo6zQ1N+FXt4XSZ7E9fpUvDNvNrjuOFwd/XDdYVDrJFogcRovcC
+	pgWsUF5RECYCDhOQuR7g5pLqBrR1t9pieeYaMchznPk/JSrfP5ZtJkA+vlozX+2NigtU/QEgaja
+	zlmbGg+aNGV8Xq3w==
+X-Received: by 2002:a17:906:b356:b0:c55:8953:a755 with SMTP id
+ a640c23a62f3a-c566e6080a0mr148309266b.44.1797415857973; Wed, 16 Dec 2026
+ 02:10:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,182 +105,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+References: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
+ <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com>
+ <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com> <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
+ <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com> <76c21597-ddf8-4b0f-bd97-1d2d3d662c07@rock-chips.com>
+In-Reply-To: <76c21597-ddf8-4b0f-bd97-1d2d3d662c07@rock-chips.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Wed, 16 Dec 2026 14:10:50 +0400
+X-Gm-Features: Aa3M54qclheJgG9-Dt0P2ba8sukzopI1T1zaAk5cg5dlAI551v4EgmkAZ-PWf0M
+Message-ID: <CAKTNdwGOCTWej3BOZ_Qgi+L3xWwdfRaY5QmxcfZm2NX0nN0tAA@mail.gmail.com>
+Subject: Re: [PATCH] drm/rockchip: vop2: Check dclk rate in vop2_crtc_atomic_check()
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Chaoyi Chen <kernel@airkyi.com>, Sandy Huang <hjc@rock-chips.com>, 
+	=?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Damon Ding <damon.ding@rock-chips.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In preparation to support per-virtqueue events for Nitro Sandboxes, read
-the geometry of the interrupt multiplexer at probe. The interrupt
-multiplexer is built into the nitro_enclaves device. It is a pool of
-MSI-X vectors that the device shares between the virtqueues of every
-sandbox: it raises a pooled vector and records in a bitmap which queues
-signalled. NE_MUX_NUM_VECTORS holds the size of the pool and
-NE_MUX_VECTOR_BASE its first vector.
+On Wed, Dec 16, 2026 at 1:18=E2=80=AFPM Chaoyi Chen <chaoyi.chen@rock-chips=
+.com> wrote:
+>
+> On 12/16/2026 4:55 PM, Chaoyi Chen wrote:
+> > On 12/16/2026 4:41 PM, Alexey Charkov wrote:
+> >> On Wed, Dec 16, 2026 at 12:32=E2=80=AFPM Chaoyi Chen <chaoyi.chen@rock=
+-chips.com> wrote:
+> >>>
+> >>> Hi Alexey,
+> >>>
+> >>> On 12/16/2026 4:24 PM, Alexey Charkov wrote:
+> >>>> Hi Chaoyi,
+> >>>>
+> >>>> On Tue, Dec 15, 2026 at 3:44=E2=80=AFPM Chaoyi Chen <kernel@airkyi.c=
+om> wrote:
+> >>>>>
+> >>>>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> >>>>>
+> >>>>> HDMI and DP generally require an accurate pixel clock, otherwise it
+> >>>>> may cause display glitches.
+> >>>>>
+> >>>>> Let's check it in vop2_crtc_atomic_check().
+> >>>>>
+> >>>>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> >>>>> ---
+> >>>>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 29 ++++++++++++++++=
+++++++++++++
+> >>>>>  1 file changed, 29 insertions(+)
+> >>>>>
+> >>>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers=
+/gpu/drm/rockchip/rockchip_drm_vop2.c
+> >>>>> index 76d151b8bc52..16c0e4ae24d1 100644
+> >>>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> >>>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> >>>>> @@ -2053,6 +2053,31 @@ static int vop2_crtc_atomic_check_gamma(stru=
+ct vop2_video_port *vp,
+> >>>>>         return 0;
+> >>>>>  }
+> >>>>>
+> >>>>> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
+> >>>>> +                                       struct drm_crtc *crtc,
+> >>>>> +                                       struct drm_atomic_commit *s=
+tate,
+> >>>>> +                                       struct drm_crtc_state *crtc=
+_state)
+> >>>>> +{
+> >>>>> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_st=
+ate(crtc_state);
+> >>>>> +       unsigned long request_rate, round_rate;
+> >>>>> +
+> >>>>> +       if (crtc_state->active &&
+> >>>>> +           drm_atomic_crtc_needs_modeset(crtc_state) &&
+> >>>>> +           (vcstate->output_type =3D=3D DRM_MODE_CONNECTOR_HDMIA |=
+|
+> >>>>> +            vcstate->output_type =3D=3D DRM_MODE_CONNECTOR_Display=
+Port)) {
+> >>>>> +               request_rate =3D crtc_state->mode.clock;
+> >>>>> +               round_rate =3D clk_round_rate(vp->dclk, request_rat=
+e * 1000) / 1000;
+> >>>>> +               if (round_rate !=3D request_rate) {
+> >>>>
+> >>>> This looks overly strict. I'm pretty sure the VESA spec allows for a
+> >>>> ~0.5% tolerance around the requested rate, so this check will fail o=
+n
+> >>>> perfectly workable pixel clocks for weird display modes (i.e. not 59=
+4,
+> >>>> not 1188 but some obscure non-round rate - I've run into a lot of
+> >>>> those when sampling a dozen of different monitors my colleagues had
+> >>>> access to).
+> >>>>
+> >>>> Should the check be on a range around the requested rate instead? In
+> >>>> my testing, up to ~0.2% deviation worked fine, but not necessarily
+> >>>> 0.5%. This is important because we only use a table lookup for PLL
+> >>>> rates in Linux, lacking the automatic parameter calculation that the
+> >>>> vendor kernel and U-Boot use. We cannot realistically anticipate the
+> >>>> parameters for every single obscure dclk rate that every display
+> >>>> vendor decided to include in their EDID.
+> >>>>
+> >>>
+> >>> Yes, the current implementation is still quite rough. The main reason
+> >>> I did this is that the HDMI PLL can basically generate any frequencie=
+s
+> >>> we want . I will relax the requirements in the next version.
+> >>
+> >> HDMI yes, but DP less so, as it relies on a system PLL for its dclk
+> >> sourcing. Furthermore, our current defaults leave the dclk parents at
+> >> a shared system PLL rather than a dedicated fractional PLL, which
+> >> further complicates things for DP. In my local Flipper tree I'm
+> >> reparenting RK3576 VP0/VP1 dclks onto VPLL. This has been working fine
+> >> for some months in our testing, so I'll probably send patches for that
+> >> after the merge window (though I can't vouch for other SoCs).
+> >>
+> >
+> > What patch are you referring to? Do you mean adding some special
+> > frequency points to the PLL table?
 
-Read them only on a device with the PCI vendor-specific capability that
-defines them. Leave the pool unused when it is larger than
-NE_MUX_MAX_VECTORS or than the vectors of the device, or when it
-overlaps the reply and event vectors.
+Reparenting dclk onto VPLL, allowing dclk to set parent rate, and
+adding extra PLL table entries for the display modes I ran into which
+were not handled by the existing table.
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 60 ++++++++++++++++++++++--
- drivers/virt/nitro_enclaves/ne_pci_dev.h | 27 ++++++++++-
- 2 files changed, 81 insertions(+), 6 deletions(-)
+> >> For HDMI I would expect that this check always passes anyway - doesn't=
+ it?
+> >>
+> >
+> > Basically yes. More generally, it depends on whether the parent clock c=
+an be
+> > assigned to the HDMI PLL.
+> >
+>
+> And no.. If pixel clock > 600MHz=EF=BC=8Cthe HDMI PLL will be used by FRL=
+,
+> so in that case we have to use the CRU like VPLL.
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index d2dbad05a6ee8..eb4abc995a465 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -559,6 +559,55 @@ static void ne_teardown_msix(struct pci_dev *pdev)
- 	pci_free_irq_vectors(pdev);
- }
- 
-+/**
-+ * ne_mux_setup() - Read the interrupt multiplexer geometry from the device.
-+ * @pdev:	PCI device to read the multiplexer geometry of.
-+ *
-+ * The multiplexer registers only exist on a device that publishes a
-+ * vendor-specific capability, so a device without one leaves the pool unused
-+ * and reads no multiplexer register at all.
-+ *
-+ * Context: Process context.
-+ * Return:
-+ * * 0 on success.
-+ */
-+static int ne_mux_setup(struct pci_dev *pdev)
-+{
-+	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
-+	int msix_nr_vecs = 0;
-+	u32 nr_vecs = 0;
-+	u32 vec_base = 0;
-+
-+	if (!ne_pci_dev->has_vendor_cap)
-+		return 0;
-+
-+	nr_vecs = ioread16(ne_pci_dev->iomem_base + NE_MUX_NUM_VECTORS);
-+	if (!nr_vecs)
-+		return 0;
-+
-+	vec_base = ioread16(ne_pci_dev->iomem_base + NE_MUX_VECTOR_BASE);
-+	msix_nr_vecs = pci_msix_vec_count(pdev);
-+
-+	/*
-+	 * An enclave whose queues cannot reach the pool binds them to the
-+	 * reply and event vectors instead, which costs interrupt throughput
-+	 * and no functionality. Refusing to probe would take Nitro Enclaves
-+	 * away from the parent altogether.
-+	 */
-+	if (nr_vecs > NE_MUX_MAX_VECTORS || vec_base <= NE_VEC_EVENT ||
-+	    msix_nr_vecs < 0 || vec_base + nr_vecs > (u32)msix_nr_vecs) {
-+		dev_dbg(&pdev->dev, "Unusable multiplexer pool of %u vectors at vector %u\n",
-+			nr_vecs, vec_base);
-+
-+		return 0;
-+	}
-+
-+	ne_pci_dev->mux_nr_vecs = nr_vecs;
-+	ne_pci_dev->mux_vec_base = vec_base;
-+
-+	return 0;
-+}
-+
- /**
-  * ne_pci_dev_enable() - Select the PCI device version and enable it.
-  * @pdev:	PCI device to select version for and then enable.
-@@ -1616,10 +1665,11 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	ne_pci_dev->pdev = pdev;
- 
- 	/*
--	 * The registers past the command interface only exist on a device that
--	 * publishes a vendor-specific capability, and a read of a register the
--	 * device does not implement has no defined value. The answer holds for
--	 * the life of the device, so look it up once here.
-+	 * Launch flags, the multiplexer and the slot pool registers are
-+	 * implemented by a device that publishes a vendor-specific capability,
-+	 * and a read of a register the device does not implement has no defined
-+	 * value. The answer holds
-+	 * for the life of the device, so look it up once here.
- 	 */
- 	ne_pci_dev->has_vendor_cap =
- 		pci_find_capability(pdev, PCI_CAP_ID_VNDR) != 0;
-@@ -1640,6 +1690,8 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto teardown_msix;
- 	}
- 
-+	ne_mux_setup(pdev);
-+
- 	down_write(&ne_devs.lock);
- 
- 	/*
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 599234de6abb4..80fec90199a89 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -56,6 +56,12 @@
-  */
- #define NE_COMMAND		(0x0004)
- 
-+/**
-+ * NE_MUX_VECTOR_BASE - (2 bytes) Register holding the first MSI-X vector of
-+ *			the interrupt multiplexer pool (Read-Only).
-+ */
-+#define NE_MUX_VECTOR_BASE	(0x0008)
-+
- /**
-  * NE_EVTCNT - (4 bytes) Register to notify the driver that a reply or a device
-  *	       event is available (Read-Only):
-@@ -84,6 +90,12 @@
-  */
- #define NE_RECV_DATA		(0x0100)
- 
-+/**
-+ * NE_MUX_NUM_VECTORS - (2 bytes) Register holding the number of MSI-X vectors
-+ *			in the interrupt multiplexer pool (Read-Only).
-+ */
-+#define NE_MUX_NUM_VECTORS	(0x01f0)
-+
- /**
-  * DOC: Device MMIO buffer sizes
-  */
-@@ -148,6 +160,11 @@
-  */
- #define NE_VEC_EVENT		(1)
- 
-+/**
-+ * NE_MUX_MAX_VECTORS - Largest interrupt multiplexer pool the driver accepts.
-+ */
-+#define NE_MUX_MAX_VECTORS	(256)
-+
- /**
-  * enum ne_pci_dev_cmd_type - Device command types.
-  * @INVALID_CMD:		Invalid command.
-@@ -606,9 +623,13 @@ struct ne_slot_pool_run {
-  *				enclave state scanning and propagation to the
-  *				enclave process.
-  * @has_vendor_cap:		Whether the PCI device publishes a vendor-specific
-- *				capability, and with it the registers past the
-- *				command interface.
-+ *				capability, and with it the multiplexer and slot
-+ *				pool registers.
-  * @iomem_base :		MMIO region of the PCI device.
-+ * @mux_nr_vecs:		Number of MSI-X vectors in the interrupt
-+ *				multiplexer pool.
-+ * @mux_vec_base:		First MSI-X vector of the interrupt multiplexer
-+ *				pool.
-  * @notify_work:		Work item for every received out-of-band event.
-  * @pci_dev_mutex:		Mutex for accessing the PCI device MMIO space.
-  * @pdev:			PCI device data structure.
-@@ -638,6 +659,8 @@ struct ne_pci_dev {
- 	struct workqueue_struct	*event_wq;
- 	bool			has_vendor_cap;
- 	void __iomem		*iomem_base;
-+	u32			mux_nr_vecs;
-+	u32			mux_vec_base;
- 	struct work_struct	notify_work;
- 	struct mutex		pci_dev_mutex;
- 	struct pci_dev		*pdev;
--- 
-2.47.1
+Right, I almost forgot. Although in my experience FRL has been very
+forgiving of display clocks: for a while my monitor was running at
+"160Hz" over HDMI from RK3576, while in fact the pixel clock provided
+only 129Hz. Same monitor over DP refused to display anything back
+then.
 
+Best regards,
+Alexey
