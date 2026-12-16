@@ -1,61 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432559;
-	b=If8JUMvtJzcF2wIHA/YJM2lGfgszWrzDIldJ3/M+API476rpGSG7hSI64Jlb2TeIQWCr
-	 luGVQldhmUuaa50GwaF4r/w/0iTL+6MGxUaIbwY4CrDxIttaZ/lHQmZ4WCKNcd4ibZTgr
-	 4H8s0DQyOn8snI70o35xRLQ38hppWK2af+2JF+tVk6FaLnyy/x1zLhsX+NwD/bY7zMyoL
-	 rxU65JvFpkSoYmVgwsMCeVy0NoOwCwnDgEUTc8o4Iw6hliLC37CzN2DrrBKe42ko3WE8V
-	 ONn8FfPl/a0JKBnHWNB1HuuOQmRoDLraMtAU6lLXl/EUC+2hixet1iK8nGgSm2yZ27A==
+	t=1797432578;
+	b=VB1brj94gLSsAu7KOYLKY9UH4IcZGm+56E/OYTB6e7jVmcgAyZWYtvwOeQfpnHZr26w0
+	 HvYbjXH4Js0myQYY4JNgV4HnkDzJMht3fuuHlRmX/hdxYbKT4cWgUdsiLuZUtHHNGx0rC
+	 IoCj5ulXtDX37w3AqplANJX6kDeVt8c4OzSrcob84LroRfGCsmoQOtyZdvHFGiChkvpW5
+	 eBa7T5gmN74z/wVaFcsOM2QCgk/GKVtyX0gS5POqhwnVlwkIl/IF+vYswRPJHFE/TEpgm
+	 MmkqFcSyTW66RSvynO9Oj2c9YfdGJxdjDmQHF3vfoSV2hbYUnYOSRBBkiMlhNTQBNbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432559;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lRRlZ470t9l7+b8SwK0sftN46f5KQV1lDQkP5Qvuwto=;
-	b=tOcTgEzjJ61dJ2TBz8VPayWjyYsSblFCTiXkc4L6fvhVZoQFTgiMhNHv3V0IrZYCKpOg
-	 13a2TMBzGFBLvO9QNmF8/Suttg0P/iNNsTJ8nsegoYD8G75HSaBgMjdyRt6p3hYZSLbEb
-	 w+XL7ul7L2kcjqGtInGnAtaHmf+9I5ujkJ5Lc5qSuSLI/yMN3+kHuNU4T1oW/hxlAikNZ
-	 BfDVkI//6wDGhjDCZ/kkbNPKoJ9qBNoWwnPIBXRwMsaMFkFlDjpUZ4ZmsnNnhmwoJZAdb
-	 JgQd4OJK9zehZkI0tSCo8Lu6+FGyxUoQzYMmU6OZV5VF5mpux7wAw9Bn1ArReyIrj3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432578;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=d3w3i2XJf2Km+4CHtN6dk+3G57YgU1GMHgtf9Qu6lvw=;
+	b=48pDcaYnT1P9ME6WpAwoqR/7CsIRSqYJiGdN6+scXhMxLsVUWArIUm0sIq6llJ9rQq+I
+	 0PuResntAegb83nX2g7F1WPbsD4fki82Js16bHh0f5JaUzHKw32oLWqYu127YYj3M+NgG
+	 jq4kLLXouicq/Byo1XruwE9zgSTchzwsS+jIqhJq7D90l/red43TI9iUoO3ySFkJlxsC9
+	 ghGdqZVE/3uoP/ffJaMx6aOiyn3K4oxMFhTiXht0kdZH+1VNNdW0D6JqI0uQ5p7K5R6iT
+	 VYQNziCYycpAHqYJcNM3PRTILUaQU3H4TsbSjqqm3c8uWBfZVwxPFaKxgmfkXGyrTpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba8wimH0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h3Nnx77o;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCB6606A320;
-	Wed, 16 Dec 2026 14:49:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24484606A31D;
+	Wed, 16 Dec 2026 14:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24484606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba8wimH0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FC361F01562;
-	Wed, 16 Dec 2026 14:49:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797432559;
-	bh=lRRlZ470t9l7+b8SwK0sftN46f5KQV1lDQkP5Qvuwto=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ba8wimH0hg8ZM0ALcQqp+MT5iIe1YaaT4foM0NzahQ2ydPwDIOFJl8aAhuK3IzC0q
-	 2PHt1TQuKpJ1C8gMhqSCL9c8bWuGiSZ0H40EmABSsMqaCEDAsbMcDR6NtkKsf0wq7t
-	 fB2Fd42jN+KS7vzHIW+SFRl2IXEBVyquP/tbv70QzzhY29kGAlrQH5nbXP1JTB7kUz
-	 YP+1Rtr2b0pOzWb24Y6mt7tHx/pf7vs7eI7XAu6L7x8IbVc1iXlJPE3TnE8DBsoE/E
-	 ZXH4TLIFFdLfZmhq/tB+5qA4QWutSp5AMkEmLgb6a0IV3W2XypriDtb5Hj0Ap2QIBk
-	 JNlUQ4hSoSpzA==
-Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
- in reset_orphans
-From: netdev-bot+sashiko@kernel.org
-To: bobbyeshleman@meta.com
-Cc: stefanha@redhat.com, sgarzare@redhat.com, mst@redhat.com,
- jasowangio@gmail.com, eperezma@redhat.com, davem@davemloft.net,
- kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com
-Date: Wed, 16 Dec 2026 14:49:18 +0000
-Message-ID: <179743255818.3136.7917864596965698409@kernel.org>
-In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h3Nnx77o
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0f953609962;
+	Wed, 16 Dec 2026 14:49:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=d3w3i2
+	XJf2Km+4CHtN6dk+3G57YgU1GMHgtf9Qu6lvw=; b=h3Nnx77ohnJYZxaP9Dm+Wc
+	YBN0QW0uH8/Q0y6Mg/iunJaObDsYe1GF7YWgilW2PZHzC9LSvfhnDyKDr27b2/PY
+	qjEqWUIpUAvsQSXpF7mH7d3JTpekfRd0KncjeTq3O7KBfs2YAQVFxtbmKLi2I+Kr
+	h5Ca6zdafWSb4WC03aZ+k05PKENXxBRfSmIZQdglz6aQVV7os/qZ9AytB7snwwxN
+	Srk0JSq0gaWCeOiSidcjqxpbemrx3YD+pWBV0WMIkG2YJcX40li4AcPZ3cgsUWPO
+	39gfWzW9RDkwWqPlwDER7S4TlGR6mLE5jS33wZBefRFJvPLlP+0K1F0OiRW+bUuQ
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbnjvf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 14:49:14 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnKmx3304841;
+	Wed, 16 Dec 2026 14:49:13 GMT
+Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf9ekt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 14:49:13 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGEn9fo46465484
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 14:49:09 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E2DC320043;
+	Wed, 16 Dec 2026 14:49:08 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 795AF20040;
+	Wed, 16 Dec 2026 14:48:51 +0000 (GMT)
+Received: from [9.39.28.232] (unknown [9.39.28.232])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 14:48:51 +0000 (GMT)
+Message-ID: <7a27bbb7-7b96-4a8f-ab42-da58423b1b4f@linux.ibm.com>
+Date: Wed, 16 Dec 2026 20:18:50 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,347 +86,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 1 · High: 1 · Medium: 2 (1) · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Critical] vhost/vsock: TCP_CLOSE in reset_orphans bypasses
-  vsock_connect() guard
-- [High] vhost_vsock_reset_orphans() (drivers/vhost/vsock.c) now sets
-  sk->sk_state = TCP_CLOSE without checking whether the host socket…
-- [Medium] The patch keeps `sk->sk_err = ECONNRESET` and
-  `sk_error_report(sk)` in vhost_vsock_reset_orphans() and adds…
-- [Medium] vhost/vsock: lockless sk_state write races with recvmsg() and
-  sendmsg()
-- [Low] The commit message has no Signed-off-by trailer.
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  vhost_vsock_reset_orphans() reads vsk->close_work_scheduled and writes…
-
---
-
-vhost/vsock: do not use SS_UNCONNECTED for sk_state in reset_orphans
-
-This commit changes vhost_vsock_reset_orphans() to set sk_state to
-TCP_CLOSE. The old value, SS_UNCONNECTED, equals TCP_ESTABLISHED. The
-commit message says recv() now returns EOF instead of -ECONNRESET, the
-same as other peer-gone cases such as RST.
-
-> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
-> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
->
-> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
-
-[Severity: Low]
-The commit message has no Signed-off-by. In the posted email, the
-Signed-off-by line comes after a bare "---" separator. git am treats
-everything after that separator as patch notes and drops it.
-
-Could this be resent with the Signed-off-by above the "---" line?
-
-> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> index 88a310390eb0a..fd224f7681d92 100644
-> --- a/drivers/vhost/vsock.c
-> +++ b/drivers/vhost/vsock.c
-> @@ -789,7 +789,7 @@ static void vhost_vsock_reset_orphans(struct sock *sk)
->  
->  	sock_set_flag(sk, SOCK_DONE);
->  	vsk->peer_shutdown = SHUTDOWN_MASK;
-> -	sk->sk_state = SS_UNCONNECTED;
-> +	sk->sk_state = TCP_CLOSE;
-
-[Severity: Critical]
-Can this let vsock_connect() undo a connection that is already in
-vsock_connected_table?
-
-A blocking connect() sleeps in vsock_connect() with the socket lock
-released. When the guest sends VIRTIO_VSOCK_OP_RESPONSE,
-virtio_transport_recv_connecting() sets TCP_ESTABLISHED and
-SS_CONNECTED, calls vsock_insert_connected() and wakes the caller.
-
-vhost_vsock_dev_release() can run reset_orphans() on that socket
-before vsock_connect() rechecks the state. The socket is then TCP_CLOSE
-with sk_err = ECONNRESET, and it is still in vsock_connected_table.
-vsock_connect() only treats a socket as once-established here:
-
-		if (sk->sk_state == TCP_ESTABLISHED ||
-		    sk->sk_state == TCP_CLOSING) {
-			err = 0;
-			goto out_wait;
-		}
-
-Before this patch the stored value was TCP_ESTABLISHED, so this check
-matched and connect() returned 0. Now it falls through to the
-signal/timeout path or to:
-
-	err = sock_error(sk);
-	if (err) {
-		sk->sk_state = TCP_CLOSE;
-		sock->state = SS_UNCONNECTED;
-	}
-
-That clears sk_err and sets sock->state back to SS_UNCONNECTED. vsk is
-still hashed in vsock_connected_table, with vsk->transport and
-vsk->trans still assigned. The comment above the check, from
-002541ef650b and 4f6ac74fa594, says this must not happen.
-
-An unprivileged host user can then build on that state:
-
-- Retry connect() with O_NONBLOCK to another guest on vhost.
-  remote_addr is overwritten without vsock_table_lock while vsk is
-  still hashed under the old bucket. vsock_assign_transport() returns
-  early because the transport is unchanged, so remove_sock() never
-  runs. shutdown(SHUT_RD) then clears SOCK_DONE in vsock_shutdown().
-  When the new guest replies with RESPONSE,
-  virtio_transport_recv_connecting() calls __vsock_insert_connected()
-  a second time. That does a second sock_hold() and a list_add() of a
-  connected_table entry that is already linked. The hash list is
-  corrupted, or the kernel panics with CONFIG_LIST_HARDENED, and a
-  reference leaks.
-
-- Retry connect() to a different transport. vsock_assign_transport()
-  calls vsock_deassign_transport(), which frees vsk->trans and sets it
-  to NULL. reset_orphans() runs before vhost_vsock_stop() and
-  vhost_vsock_flush(). A TX skb queued during the short established
-  window may still be completing in vhost_transport_do_send_pkt().
-  virtio_transport_consume_skb_sent() reads vs->trans without the
-  socket lock, so it can touch freed memory or a NULL pointer.
-
-- A sender may have cached transport in vsock_connectible_sendmsg()
-  and be sleeping for space. It can wake after the retried connect()
-  has cleared sk_err and peer_shutdown and replaced vsk->trans. It then
-  calls the old transport's callbacks with a NULL vsk->trans or with
-  one owned by a different transport. It can also trip
-  WARN_ON(!vsk->transport) in vsock_stream_has_space().
-
-- listen() passes its sock->state == SS_UNCONNECTED check. It moves a
-  socket to TCP_LISTEN even though the socket is still in
-  vsock_connected_table and still has a transport assigned.
-
-The guest can also trigger the teardown side by shutting down while a
-host connect() is in progress.
-
-Would TCP_CLOSING avoid this? virtio_transport_do_close() uses it and
-vsock_connect() already accepts it. Or does vsock_connect() need
-another way to recognise a socket that was inserted into
-vsock_connected_table?
-
-[Severity: Medium]
-Does turning this into a real state change race with the readers that
-hold the socket lock?
-
-vhost_vsock_reset_orphans() runs from vsock_for_each_connected_socket()
-with only vsock_table_lock held, as the comment at the top of the
-function says. __vsock_connectible_recvmsg(),
-vsock_connectible_sendmsg() and virtio_transport_recv_pkt() read or
-write sk->sk_state under lock_sock() and never take vsock_table_lock.
-Nothing orders their accesses against this store.
-
-Before this patch the store wrote 1 (TCP_ESTABLISHED) into a socket
-that was already TCP_ESTABLISHED. It could not change the result of
-any sk_state != TCP_ESTABLISHED check. It is now a plain store of
-TCP_CLOSE, with no WRITE_ONCE() and no barrier.
-
-vsock_connectible_sendmsg() checks peer_shutdown before sk_state:
-
-	if (sk->sk_shutdown & SEND_SHUTDOWN ||
-	    vsk->peer_shutdown & RCV_SHUTDOWN) {
-		err = -EPIPE;
-		goto out;
-	}
-
-	if (!transport || sk->sk_state != TCP_ESTABLISHED ||
-	    !vsock_addr_bound(&vsk->local_addr)) {
-		err = -ENOTCONN;
-		goto out;
-	}
-
-The following order is possible:
-
-- The sender sees peer_shutdown still 0.
-- reset_orphans() sets peer_shutdown and sk_state.
-- The sender sees TCP_CLOSE.
-
-sendmsg() then returns -ENOTCONN instead of -EPIPE, and no SIGPIPE is
-sent. This needs no reordering, so it can happen on any architecture.
-
-__vsock_connectible_recvmsg() reads sk_state first and SOCK_DONE
-second. reset_orphans() sets SOCK_DONE first and sk_state second. There
-is no write barrier between the two stores and no read barrier in the
-reader. On arm64, powerpc or riscv, or if the compiler reorders the
-accesses, a reader can see TCP_CLOSE without SOCK_DONE. It then
-returns -ENOTCONN instead of 0.
-
-vhost_vsock_dev_release() also calls reset_orphans() before
-vhost_vsock_stop() and vhost_vsock_flush(). A TX kick can therefore
-still be in virtio_transport_recv_pkt() at the same time, reading and
-writing sk_state under lock_sock().
-
-The result is a wrong errno rather than memory corruption, and the
-window during VM teardown is narrow. The race is still new with this
-patch. vsock_table_lock is a spinlock, so lock_sock() cannot simply be
-taken here.
-
-Could the reset be deferred to a context that can take the socket
-lock? Or should the stores at least use WRITE_ONCE(), with matching
-ordering on the reader side?
-
-[Severity: High]
-Can this lose data that the guest already sent to the host?
-
-vhost_vsock_dev_release() calls vhost_vsock_reset_orphans() for every
-connected socket of the departing guest. Afterwards it purges only
-vsock->send_pkt_queue. Data the guest sent that the host application
-has not read yet is still on the socket's rx_queue.
-
-SOCK_DONE is set and sk_state is now TCP_CLOSE. The next recv() stops at
-the early state check in __vsock_connectible_recvmsg():
-
-net/vmw_vsock/af_vsock.c:__vsock_connectible_recvmsg() {
-    ...
-	if (!transport || sk->sk_state != TCP_ESTABLISHED) {
-		...
-		if (sock_flag(sk, SOCK_DONE))
-			err = 0;
-		else
-			err = -ENOTCONN;
-
-		goto out;
-	}
-    ...
-}
-
-It returns 0 without reaching __vsock_stream_recvmsg() or
-__vsock_seqpacket_recvmsg(). This happens for both SOCK_STREAM and
-SOCK_SEQPACKET. It is reached during normal VM shutdown or a VMM
-restart if the host application has not drained the socket yet.
-
-Before this patch the stored value was 1 (TCP_ESTABLISHED), so recvmsg
-got past this check. vsock_connectible_wait_data() checks for queued
-data before it checks sk_err. The queued data was read first, and
--ECONNRESET came back only once the queue was empty.
-
-The peer-gone paths the commit message compares this to change state
-only once the queue is empty. virtio_transport_do_close() on the
-RST/SHUTDOWN path does this:
-
-	sock_set_flag(sk, SOCK_DONE);
-	WRITE_ONCE(vsk->peer_shutdown, SHUTDOWN_MASK);
-	if (vsock_stream_has_data(vsk) <= 0)
-		sk->sk_state = TCP_CLOSING;
-
-vmci_transport_handle_detach() also sets TCP_CLOSE only when
-vsock_stream_has_data(vsk) <= 0. Its comment says "we can still receive
-if there is data left in our consume queue". VMCI skips that check for
-the host CID because the queue-pair memory goes away when the VM
-detaches. vhost's rx_queue holds ordinary host skbs, so that reason
-does not apply here.
-
-There are also side effects:
-
-- vsock_poll() still reports EPOLLIN | EPOLLRDNORM because
-  notify_poll_in() sees queued data, but the next recv() returns 0.
-
-- vsock_stream_inq_hint() returns 1 instead of the real byte count,
-  because SOCK_DONE is set and sk_state != TCP_ESTABLISHED.
-
-The commit message's "recv() now returns EOF instead of -ECONNRESET" is
-only true when the receive queue is empty.
-
-Should the state change only happen when vsock_stream_has_data(vsk) <= 0,
-as in virtio_transport_do_close()?
-
->  	sk->sk_err = ECONNRESET;
->  	sk_error_report(sk);
-
-[Severity: Medium]
-With sk_err = ECONNRESET and sk_error_report() still here, will userspace
-get different results for the same reset?
-
-A recv() issued after the reset takes the early SOCK_DONE branch in
-__vsock_connectible_recvmsg() and gets 0.
-
-A reader already blocked in vsock_connectible_wait_data() is past that
-check. sk_error_report() wakes it, it finds no data and breaks out on
-sk->sk_err != 0. __vsock_stream_recvmsg() then does:
-
-	if (sk->sk_err)
-		err = -sk->sk_err;
-
-and that reader gets -ECONNRESET.
-
-vsock_poll() also keeps reporting EPOLLERR because sk_err is set, and
-SO_ERROR still returns ECONNRESET.
-
-The commit message says "Like other cases of the peer going away (e.g.,
-RST), recv() now returns EOF". virtio_transport_do_close() on the RST
-path never sets sk_err, so RST gives a clean EOF with no EPOLLERR or
-SO_ERROR. TCP_CLOSE plus sk_err is closer to what the guest-side
-virtio_vsock_reset_sock() does.
-
-Is it intended that a reader sees EOF or -ECONNRESET depending on
-whether it was already blocked? If so, could the commit message say so?
-
->  }
-
-[Severity: Medium]
-This issue was not introduced by this patch. Earlier in this function:
-
-	if (vsk->close_work_scheduled)
-		return;
-
-vhost_vsock_reset_orphans() reads close_work_scheduled and writes
-SOCK_DONE, peer_shutdown and sk_state while holding only
-vsock_table_lock. virtio_transport_close() and
-virtio_transport_close_timeout() access the same fields under
-lock_sock().
-
-Can this sequence leak the socket?
-
-CPU0 (lock_sock held)                CPU1 (vsock_table_lock only)
-virtio_transport_close()
-  if (sock_flag(sk, SOCK_DONE))
-      /* not set yet */
-                                     vhost_vsock_reset_orphans()
-                                       if (vsk->close_work_scheduled)
-                                           /* still false */
-                                       sock_set_flag(sk, SOCK_DONE);
-                                       sk->sk_state = TCP_CLOSE;
-  vsk->close_work_scheduled = true;
-  schedule_delayed_work(...);
-  return false;
-
-virtio_transport_close() returned false, so virtio_transport_release()
-does not call virtio_transport_remove_sock(). Later,
-virtio_transport_close_timeout() finds SOCK_DONE already set:
-
-	if (!sock_flag(sk, SOCK_DONE)) {
-		(void)virtio_transport_reset(vsk, NULL);
-
-		virtio_transport_do_close(vsk, false);
-	}
-
-It skips virtio_transport_do_close(). That is the only path to
-virtio_transport_cancel_close_work()->virtio_transport_remove_sock().
-
-The socket would then stay in the connected and bound tables forever,
-and their references would leak. The stale entry could also match a
-future guest that reuses the same CID and port.
-
-To hit this, a host application has to close an established socket
-while the VMM closes /dev/vhost-vsock. The window is narrow.
-
-Also, peer_shutdown is set here with a plain store, while
-virtio_transport_do_close() uses WRITE_ONCE().
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b%40meta.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/6] sched: restore preferred CPUs when hotplug removes
+ the last one
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-3-ynorov@nvidia.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261215022449.1757605-3-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: EfthqF3xnHW-qEI4VW7D8aXFG0jyKxpC
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b22a4ea cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=CoqLv5D2cgyCPcx7LaIA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX9dZZXLIOoqhx
+ 4XrR8NDnN2CjTN8kWbi2K6W7md664JwOzcr4YZUqueE7uk3IEjJDqkGxdb/urg/8Gwopy1tdr5o
+ 5r06JaHyhx+g+YenJd5XUNbe1TONz3QxaJGLIWgaLTXpMpWFNBt7DxuPcMTXkHmLGJ4geB4ay+j
+ eMUgC3+/w+D/ew7r18S4D60HmCxIT1imVU7hVoUxVf3yrbBrRuroscPPJqfOGNq4e3URV7YiCII
+ NKg6qdavTy9K9ZB3vHBkyP8ddKCsaWwTbLKJLiY96c/CUgxsb7YCMggDP9mCleVw01+cGH0SH5e
+ ZDgrMcNvwkYRaOoszCaGn+sSiWbvjrs7BgcRipq2Kj1h+bP6xA/EAGSo2dg04iGkncPiXNSWQFa
+ 2dM4KhWBssAgOsCa/4Y3jx25ajaOwfhrn84eJ7zp92H8vFpc85stN9XZqY7OKIwzRaVNKv7ccNh
+ uOasfO5afltCVjQlU+w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX5GBMn4mubRSl
+ WCf3TJxZAnf9ipm2EjZOKFFJSwAAsTRAj7iC+R6squclJEdwf/cnVXaV8gu1gydxIZBXTXjB3Vi
+ cBxI7Dfad+8zGbAvIVuUhUxbK+eAGrY=
+X-Proofpoint-GUID: 5SlTv8WWlnhdmdKZUZV3njm0CrF6YyA1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160057
+
+Hi Yury,
+
+On 12/15/26 7:54 AM, Yury Norov wrote:
+> Offlining the last preferred CPU leaves cpu_preferred_mask empty. Normal
+> fair load balancing stops, potentially leaving CPUs idle while having
+> queued tasks.
+> 
+> Currently, steal governor is the only module that may modify the mask,
+> so it takes care of it by resetting the mask to mirror the active cpumask.
+> 
+> The design allows alternative preferred cpumask managers; relying on
+> loadable modules to maintain consistency of the core data structure
+> is not worthwhile in general.
+> 
+
+So either module is loaded or not loaded.
+If it not loaded, mask is same as active and never changed. So no varition there.
+If loaded, if mask becomes empty, and loaded module restores it.
+I didn't understand why/how it becomes inconsistent.
+
+
+
+This patch and eventual patch 6 (which is due to this patch) i am not
+sure it belongs to this series.
+
+It makes sense only when there are alternative managers.
+
+> Restore all remaining active CPUs as preferred in sched_cpu_deactivate()
+> path, without relying on the steal governor to recover.
+> 
+> Fixes: 4ee29b029058 ("sched/fair: Load balance only among preferred CPUs")
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   kernel/sched/core.c | 8 ++++++++
+>   1 file changed, 8 insertions(+)
+> 
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 175b52a7ea79..1929be229e6c 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -8723,6 +8723,14 @@ int sched_cpu_deactivate(unsigned int cpu)
+>   
+>   	set_cpu_active(cpu, false);
+>   
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	if (cpumask_empty(cpu_preferred_mask)) {
+> +		reset_preferred_cpumask();
+> +		pr_notice("sched: last preferred CPU%u offlined; make all active CPUs preferred\n",
+> +			  cpu);
+> +	}
+> +#endif
+> +
+>   	/*
+>   	 * From this point forward, this CPU will refuse to run any task that
+>   	 * is not: migrate_disable() or KTHREAD_IS_PER_CPU, and will actively
