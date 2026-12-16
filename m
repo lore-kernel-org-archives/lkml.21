@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.12.199.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413912;
-	b=GU6UXeVeC0Tx3oYwvrbvrY/O8qVxTdcc+ehETlmUY+xYNxXKnpGNIFPJnBMeYlEbSKkj
-	 KHEWZ0uO/DXAEWcv6gwryx0Ik6v4x5wfemVMP5jeeZUy8drqNapGwFfEmcQz4J6FSIPJK
-	 +raHXMOeJXFSlz/zIC4XNME1MSBGokd9p+vnLrNoyxYZ1ExcPUrR8T5/7yAa1aUOJXt4f
-	 6NYqvF6iWJU3mB2chqIUKmMnEf7WKSA408ZDAyW6NHZMt3NWJ+8uot+JvmfKLjV2j1ziy
-	 6WFxbQ+oLQeHmTJexoEiFOfbvWQ5wYyEyejoZ+RGQyhImxJsrDQwXnGGMn5qYZjGeKg==
+	t=1797413953;
+	b=qMNDIEZIjMneEgJCdZFG/ChsKukC4grDPurbNaM/AtAqNR/Xgg6EgYbiI7Wqf9vZ6aD4
+	 Pkzu2oHRmK097TaMmLYq76pFREV+/Ms0goW9YxRR6MwoD0pm/M4XP0lZWvtKWQA5fuID3
+	 9W8ezS30o0Wjun1TjsPvrbg8s8C7div+YhYq0HiH6+M0CClQ+flnpw3+FKcO4s/S3jNnb
+	 7JgYIvl15vk4D1b1uuy6n8rjpFV7nYUnxm9iEdlDgyJYw23l/mwxOdHvV6xUCwAp4fT6h
+	 W4iYxiUSQoSL4fNU4BdMftpKRBMmE7IDrLzzgVgwS3e1L5v/snh6HB9LDZY8ZbEbbgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413912;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Date:From:To:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=Nv8q9+zn37ZdCLg0Bkew6/mxnLsJFV+yiDFmBLP6LQ4=;
-	b=gV6qtCK6qUsLxbyYUnv7Od4RTF3PWdhau8DtyT3+og+LH6vqfTkhDawmpYYrx9m3CVts
-	 x1rcRu7agfmU6jBRWahSKDypDi8KBdLlyMNUA6Kqykrgfek+XHxqXL7hwYd35QHtjGdkP
-	 L4PijggWJAUhBe5AkBH1HhbYTemFb6WeKOJ8t2TXl/UeQmgHv0Xkkq+Fh5OoVPjBIn1d6
-	 AXj+VqBnId8o+mJ6FnhtVzaDJp0Guex5cZQRCTR+dI5Onj0HEaYpixG8c8DDNbzaE+QWF
-	 m4sedsa4cv5Fq+fxSJU2y6TmT9fkEBdUxFKr2IRpOxj1AQdD1rqBW0fMgEOzqNJEWkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413953;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=fsKsJml2c2l9QblgpgSZ3SJrit1gdfGDiRBzzU4ZIoY=;
+	b=Bt6SeUG/nXU6er5X/YQNWdmJEfXGVypjNiQkpPD+8yJvniv2xMpjuKQnzDaaKItu5R0x
+	 I/Ar8FvWm4OhNSmPwaYOSt84GM/erN85lt2KluUxuTC/pfzgbS3S0Wv68/4fLJZMqM/61
+	 wlvqcXQiZK+hOKalEpNhuKc7RBvWgvNmwWZlC52IeV03jY3dtpDPbOEJvg+u/KIS00ntL
+	 LZ8AJmZa75TI1UNnLmCFDxVY73OlthOIVpMMnAwNKA1gdW6bJPV07okaePiLpUq5bq6V4
+	 lNDpYpoDMeerZIXevxkdlexPXvH0kQKlFaTLx6melgL1MKHN1+SdoqjgeL+vbMhTQCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=monom.org;
-	spf=pass smtp.mailfrom=monom.org;
-	dkim=pass header.d=monom.org header.i=@monom.org header.a=ed25519-sha256 header.s=v1-ed25519-20260726 header.b=RmcA4quh;
-	dkim=pass header.d=monom.org header.i=@monom.org header.a=rsa-sha256 header.s=v1-rsa-20260726 header.b=AHkCGBjW;
-	arc=none smtp.remote-ip=49.12.199.46
-Received: from mail.nearlyone.de (mail.nearlyone.de [49.12.199.46])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="AiMKmFo/";
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE24606A31F;
-	Wed, 16 Dec 2026 09:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE24606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=monom.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=monom.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB30606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCB30606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=monom.org header.i=@monom.org header.a=ed25519-sha256 header.s=v1-ed25519-20260726 header.b=RmcA4quh;
-	dkim=pass (2048-bit key, unprotected) header.d=monom.org header.i=@monom.org header.a=rsa-sha256 header.s=v1-rsa-20260726 header.b=AHkCGBjW
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260726; d=monom.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797413884; bh=Nv8q9+zn37ZdCLg0Bkew6/m
-	xnLsJFV+yiDFmBLP6LQ4=; b=RmcA4quh7/YgYf27HE37GHpJwlzVtwCknQGEzy9hj3Gexn5z4a
-	84J7095ikAjOXA3M9HqFkDtRyLohi5ORINBA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260726; d=monom.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797413884; bh=Nv8q9+zn37ZdCLg0Bkew6/m
-	xnLsJFV+yiDFmBLP6LQ4=; b=AHkCGBjWeA8mPuLnluW8ZGY3fKWbhvgjxbrOJj69mD2e9GHFNw
-	jnWpByFzVRdPt9rX/5bZ+mRbZjbWJ/BaGDICdKJUt9nB8hAHd2j3FVcDxHvLjXdvgLJeMOdKThA
-	jmhDxuY1ERNbe0eZBrRl1uMfg7w5pvmeBAUNutQ22wLL+PlBbrkSzity9MTAvFjK2XwXXnxl2b+
-	wNF5FTJSOr7eVOVcs07XWXF1OEYbq7pHz9gtkqJY8O+4szATMvF34mf8UOt4L85M68WsFJRl2/q
-	yFzs6iIc9Tyvm7+LrIBsp5gLmkwSkgUacYTYJzzG3bJwUUfzWEzAYAcRhIJzbsTqNMw==;
-Date: Wed, 16 Dec 2026 10:38:03 +0100
-From: Daniel Wagner <wagi@monom.org>
-To: LKML <linux-kernel@vger.kernel.org>, linux-rt-users@vger.kernel.org, 
-	stable-rt@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
-	Thomas Gleixner <tglx@linutronix.de>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <williams@redhat.com>
-Subject: [ANNOUNCE] 6.12.122-rt27
-Message-ID: <8d955f1a-35e4-40e7-b309-d0b357ef8ead@kernel.org>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=AiMKmFo/
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jq84n68ySzKw5c;
+	Wed, 16 Dec 2026 10:39:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797413945; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fsKsJml2c2l9QblgpgSZ3SJrit1gdfGDiRBzzU4ZIoY=;
+	b=AiMKmFo/8YAfXZ8WX5jfUYnkQ0yJIufKysFLKdPJ67z92owIqQEU5ghCuEkfqNHWgP+nUR
+	8VEhOGfj2qDN2KB8e8XyhTShNHPs8mTF6C4ya/VDSNAfMwrEe3UY4nslkHT3CnsNLW+Tq6
+	VZD2rzkGu2JkAEuhBq485Nv8YYGVK+QEXAdXHA6a7jUgD5GaPKmFWytdP0YKl640dGK5m+
+	wsO84L9Ls8sK5YErnnhM/BKyp2iYMRVtBRl4rBl/mItU239y0jhgv4Zz8A+2mzezZZOl7w
+	FM4cur7/pCDFLm/RR1zYMGLxv9HdeSLRseUws3InFX47MOuS0b3rDNzdFuuIMw==
+Message-ID: <51c02f0a29011203d724f844b5e477dd4c423bf9.camel@mailbox.org>
+Subject: Re: [PATCH] drm/sched: Use READ_ONCE() in spsc_queue_peek()
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Yi Lu <cod2643377464@163.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Danilo Krummrich
+	 <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>
+Cc: Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>, Cong Wu	
+ <cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>, Christian
+ =?ISO-8859-1?Q?K=F6nig?= <ckoenig.leichtzumerken@gmail.com>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Tvrtko
+ Ursulin	 <tvrtko.ursulin@igalia.com>
+Date: Wed, 16 Dec 2026 10:38:58 +0100
+In-Reply-To: <20261216043606.505-1-cod2643377464@163.com>
+References: <20261216043606.505-1-cod2643377464@163.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,58 +80,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+X-MBO-RS-ID: ba6c953a90ee3fb682c
+X-MBO-RS-META: exgz1cx539j1oc1nefd1cstwsamgae7f
 
-Hello RT-list!
++Cc Tvrtko
 
-I'm pleased to announce the 6.12.122-rt27 stable release.
+On Wed, 2026-12-16 at 12:36 +0800, Yi Lu wrote:
+> From: Yi Lu <amatri@whu.edu.cn>
+>=20
+> spsc_queue_push() updates queue->head via WRITE_ONCE(*tail, node) when
+> pushing into an empty entity queue, and spsc_queue_pop() reads it via
+> READ_ONCE(queue->head). However, spsc_queue_peek() performs a plain
+> unmarked load of queue->head.
 
-Changes since 6.12.121-rt26:
+This random access being weird is known since quite a while, but no one
+bothered to touch it. In fact, the entire spsc_queue is IMO undefined
+behavior, and we were striving for removing it since quite a while:
 
-  - none
+https://docs.kernel.org/gpu/todo.html#replace-the-lockless-queue-with-a-loc=
+ked-list
 
-The delta patch against 6.12.121-rt26 is appended below.
+> When the scheduler worker pops the last job of an entity and subsequently
+> calls drm_sched_rq_pop_entity() or drm_sched_can_queue(), it invokes
+> spsc_queue_peek() without serializing against a concurrent producer
+> calling drm_sched_entity_push_job(). That concurrent WRITE_ONCE() and
+> plain load on queue->head constitutes a KCSAN data race, and callers
 
-You can get this release via the git tree at:
+That sounds wrong to me. How can ACCESS_ONCE be related to a race? It
+missing should be UB. I'm also not sure whether it makes any guarantees
+in regards to ordering? It merely tells the compiler "don't optimize
+this away".
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git v6.12.122-rt27
+Now if you think that there are real ordering issues, then this would
+not suffice.
 
-  branch: v6.12-rt
+> dereference fields such as next_job->submit_ts and s_job->credits
+> directly through the returned pointer.
 
-Or to build 6.12.122-rt27 directly, the following patches should be applied:
+Is an actual bug observed in the wild?
 
-  https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.12.tar.xz
+>=20
+> Use READ_ONCE(queue->head) in spsc_queue_peek() to pair properly with
+> spsc_queue_push() and preserve address-dependency ordering.
+>=20
+> Fixes: 1b1f42d8fde4 ("drm: move amd_gpu_scheduler into common location")
+> Fixes: 27105db6c63a ("drm/amdgpu: Add SPSC queue to scheduler.")
 
-  https://www.kernel.org/pub/linux/kernel/v6.x/patch-6.12.122.xz
+Don't get me wrong, we could merge this as a precaution, it has upsides
+and no downsides, but we could set clear (in the commit message)
+whether we completely solve an issue with that or whether this fully
+solves something or whether it's a "best effort improvement".
 
-  https://www.kernel.org/pub/linux/kernel/projects/rt/6.12/older/patch-6.12.122-rt27.patch.xz
 
-Signing key fingerprint:
+The ideal solution, of course, would be if we (wink wink) could help
+Tvrtko with killing the spsc_queue for good.
 
-  5BF6 7BC5 0826 72CA BB45  ACAE 587C 5ECA 5D0A 306C
+https://lore.kernel.org/dri-devel/9198c9b7-0e57-4bef-b50b-70dcd5ab7c7a@igal=
+ia.com/
 
-All keys used for the above files and repositories can be found on the
-following git repository:
+(Tvrtko btw haven't forgotten your mail, I'm just jetlagged and
+catching up with a billion emails)
 
-   https://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git
-
-Enjoy!
-Daniel
-
-Changes from v6.12.121-rt26:
----
-Daniel Wagner (2):
-      Merge tag 'v6.12.122' into v6.12-rt
-      v6.12.122-rt27
----
- localversion-rt | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
----
-diff --git a/localversion-rt b/localversion-rt
-index 2e9afd4a0afd..be1e37b64ad0 100644
---- a/localversion-rt
-+++ b/localversion-rt
-@@ -1 +1 @@
---rt26
-+-rt27
+Greetings,
+Philipp
