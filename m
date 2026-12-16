@@ -1,62 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426914;
-	b=SY3S0RZbEn9ftCnZ+bAKH85INFmg2zrne3MMvgHDqj9qAxKlnnsj2F8LC9QJhHVQNSWm
-	 qWqAKZios7I59Hz7EC0vC40oFhTgbzywA7T9YK9VyPC9QZHmrFoCRUuXgcheBHzearLiA
-	 eoOqdVCHtbYmpDmVBH8+/OT1z8/G8Zk+JBEGS97KlWybb00PVNYT9b6vxX6Hoy6C1GHzO
-	 UudauPlwSqiHUmCQA4VQ/k3zLrOzoIZyYncTuW/t1ZHDeJzaVivfrHc2P8rsAd5TiTu79
-	 PO+k1cgs6Q0tvpujvFQrT3huahlIcuQcWWiH42WU/NPb600orhQowvA2Z/0KqS0BUCg==
+	t=1797426920;
+	b=Uk9FDJ5llNI1fCWyMFT2O+S/zZQKwzCdB/hyM5CF9WADa/idTjsp9N912/5Y+qfd8WBx
+	 rJHDAz3kL9W20N1BfLiq3Jefgxn8PWNWtxdELkv/3PnFGYaAC/VxZX/rIPsPa+lTSEYxy
+	 zN9B14dMtIIq6+7g2Re5+0Mfvuc3hgfwzLNepO8kkGjNyq2Z9/t4j6j0V+h8hfiTt/tjL
+	 bR33T1LA6FNQIO/keR1KE8xzNnxLC8M6I87VJYqS6ExpvjDZLXkPmbFYOlA1ScNQjPVZr
+	 Cxc1WgbwIwZA/ACu9Pi7LPWvjSmci/bH604Hdz6Bdyzr5yA8LwXNNcwm7nnEuSGsRZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426914;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZnB2Ld9xKyPJFDPkvGIi6TjJ7bl+yHKsN4yY24kyUHc=;
-	b=VBjBSybM5lWc9N/wykhXdkb7C4Y1sMgZ/lg2g90dSs9aSVJjtIdHmhmCpPqP41Fllbp7
-	 4/jJhrNscdSDcFKIju7Df95X5aiddjwoEZjryjcf5R53J554aYuNuTrEolm36lblX8oJw
-	 vHkymj6LEuPgAQ9n5s49TCL7F/RNyvzWslbDpxSbi+n+j4jcnjOFk42oLiFRi6hBr0tfM
-	 l4E47ApJSt1hVjyjYIRTHG7UstP9W6sq1Dv1kD1vvR63HsPXJ4QZpSohQgOFlDgwWr5al
-	 uHDxD5HcKjwjZhPrqIhU5/fV3WoTIoLMo6hLI8ZGUTq/629jSfWGFcYlLfzP/pwgM1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426920;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=06hztSSHui7lfzkd9OXUg2efFIvDM8SF9dtdRnR4xqg=;
+	b=xERgBPnRJeYGJQaS0EQ6foPIiHSpL84bWG7GiIgmNp+tzxegH0d3KEl73BbkzOr6pvRB
+	 t3yEDlawkQ5c40V0igs46UWFg6xKhnK68mLpSVPxQ9uQo5mJBXoY5eAKFRXI5AdOKEs5Z
+	 kQQJl+Ty7JuzaLuRsEydsg0t6qIQdS0EeGhC2p9qZHsSuro/QqXqFhVCSk59S3tfQm/Q0
+	 jq/Jbi+8GjNQeePAK1NW+Hx5QLbSnTL6jFTOW/oobepSvQckSh8q1VIYykJY+zi20VRvJ
+	 Vnq6Pgw0muou7ag17XXRmdjTv1EmY59Q+DQ15OtPvQjQBYsvyoEPEfeu/pJhZZKL20A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfYmY946;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJ15Ns7J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E224B606A321;
-	Wed, 16 Dec 2026 13:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E415606A338;
+	Wed, 16 Dec 2026 13:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfYmY946
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C0A61F00936;
-	Wed, 16 Dec 2026 13:15:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJ15Ns7J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F891F01562;
+	Wed, 16 Dec 2026 13:15:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426913;
-	bh=ZnB2Ld9xKyPJFDPkvGIi6TjJ7bl+yHKsN4yY24kyUHc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SfYmY946ImKmtwazzk8b9SYzLg7ucSgpDlDVYNziWc63eDNCiLTD3UbQn/b6uC/6o
-	 0DHzCfpkNaTf2DBU7avRaaYw0kh81LG8QQsN8XmsPS3NZIYI/giWLQCfbsWVXFZAzR
-	 rVsBSmKr+DWYbpImB5oZ06VIrlwck0AUGZ1zeB1x4cJdeOM6GltmTGGh2f6YpUiU2g
-	 orgscxiz+hsI2BHJH1qe9+PM6xawzXgQnNO278s8tqto7QOp84BKADwiJ7POdiYl1T
-	 R+BqffWUXq83vWy6z1R6DYMP3BbD4hPuLP9Raq1svI7qQ8wqnGRNRg4yxlpKeZDkqy
-	 UEJKfq+dLy8OQ==
-Date: Wed, 16 Dec 2026 14:15:11 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net-next v2 2/2] net: airoha: npu: attach passive devfreq
- scaling
-Message-ID: <ayKO32b5kfNxaWAM@lore-desk>
-References: <20261216063717.1771359-1-ansuelsmth@gmail.com>
- <20261216063717.1771359-3-ansuelsmth@gmail.com>
+	s=k20260515; t=1797426920;
+	bh=06hztSSHui7lfzkd9OXUg2efFIvDM8SF9dtdRnR4xqg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=lJ15Ns7JeQIwHM723subf1OSPKftYdxHil5KvnKL5NUe2oh+9Rt4SWPKKr8f4upHM
+	 a/h0TgFDausebeyT1RVVidrCim+6U571RuStELz4wqbcrjdfArwxfLhPeylcLrE3S9
+	 81DZJQpud1jkzEQPTdSb4PVYVU5FgMFOKk7IEqP+CN7DgRVG5vysdxIQggor2u8ObT
+	 qdGaqHjJEAd6zC20DI2UQscoKRE4vrC9Qp9GJzwXmXxp6ZIGudXJyxE0gd0MQXBUht
+	 RZEWmPOQ0NHeXWT7hSeVhLw/LjxW+tJJk1RFUQ8kMLYIM6YgKKmVEVp1C0zuA+sBA0
+	 JeSczV9I9HnHA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,160 +49,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="S55NyY5MxZbeWTPW"
-Content-Disposition: inline
-In-Reply-To: <20261216063717.1771359-3-ansuelsmth@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v6 1/5] rust: workqueue: support stack-allocated work
+ items
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ driver-core@lists.linux.dev
+In-Reply-To: <20261215-rust-workqueue-v6-1-9143688862d7@google.com>
+References: <20261215-rust-workqueue-v6-0-9143688862d7@google.com>
+ <20261215-rust-workqueue-v6-1-9143688862d7@google.com>
+Date: Wed, 16 Dec 2026 14:12:39 +0100
+Message-Id: <179742675991.1459736.8500369174771167972.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3889; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=F9ewx/XSd3wRlGzro28+rbp4u4f2MnGo1mKom638LZs=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrIo5QWdEVJF9wJw/FBaN3/WXK1P3N5mYzsexLa
+ aW/Jta8bwOJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayKOUAAKCRD6UCkIqsW9
+ 0IDcD/9jAib/8Rg7y3ZKu1hrDbTu3ZXzqyKLn7q6VIDPlYnyRLtcKfRSVdpPHXV1BFxpCU6YrhF
+ BBzjYhhsCEEyN9oHeudJthQZWLZawGwBbyFQOgbGbBxGQlqPp63tV3Vkp48OSrnXBPLAgcAZBbH
+ a6KdStULCASPL8bxf99HgPqskHiscXnnbSebDHtspBMeBIZJIeGGA6+itHi33ByYdA3FK9ugFjw
+ F5ExXcCILcBnDD6bVA1jfAL5qb1JL4QrkdjXdmMB8SyIuImixHlyy3KdArGPRj3AKGLLdxDxzY2
+ rwwu/LSELT1xleLHsPMzmmcEYPZPn8+kD8WgsOJ9DoZrIBOC4n8sCKVLjCw8+sgIH9pUs94cmXF
+ IfycegXUsLeyY9x+EQ5+5jlHKewxH7OtbgKqpHAvW2EDiIrRAEgOrpYfqEEHAblSlTarir0Po8Q
+ vurR1ytyqudDVALPdFBoCZaG6WDTe/WlXXBtoYwafNPUv10RIhbGyshkhHlniGzFmbP6O1m9jpM
+ bPDHLzOzUdPogx4jl5u/+sucOCdq2hxxjC5XqYQ9zh1YpF6Pci8/AkeVWNulXTAE0Gm/tUnfa1J
+ 4bHcaKj40cvJY2iGBwlzAhBzrV4gnWJPW4lQUtOMqYNqm7ybPBGvUP5Z2HsrHnSDTQx0plheMTp
+ u4yNGNo3OngmwJQ==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
---S55NyY5MxZbeWTPW
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-> The NPU can scale to different operating state from idle to normal to
-> turbo. Attach a passive devfreq that will scale the NPU frequency with the
-> CPU with the use of OPP table and opp-required properties.
->=20
-> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> Pass `object_is_on_stack(work)` to `__init_work()` in
+> `rust_helper_init_work_with_key()` instead of taking an explicit
+> `onstack` parameter, and call `destroy_work_on_stack()` when `Work` is
+> dropped. This ensures `CONFIG_DEBUG_OBJECTS_WORK` properly tracks and
+> cleans up stack-allocated work items without requiring separate
+> constructors.
+> 
+> Fixes: 7324b88975c5 ("rust: workqueue: add helper for defining work_struct fields")
+> Reviewed-by: Gary Guo <gary@garyguo.net>
+> Reviewed-by: Onur Özkan <work@onurozkan.dev>
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 > ---
->  drivers/net/ethernet/airoha/airoha_npu.c  | 60 ++++++++++++++++++++++-
->  include/linux/soc/airoha/airoha_offload.h |  3 ++
->  2 files changed, 62 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
-net/airoha/airoha_npu.c
-> index 4d3195eb00f7..107b2ed61273 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -12,6 +12,8 @@
->  #include <linux/of_platform.h>
->  #include <linux/of_reserved_mem.h>
->  #include <linux/regmap.h>
-> +#include <linux/pm_opp.h>
-> +#include <linux/clk.h>
-> =20
->  #include "airoha_eth.h"
-> =20
-> @@ -656,6 +658,62 @@ void airoha_npu_put(struct airoha_npu *npu)
->  }
->  EXPORT_SYMBOL_GPL(airoha_npu_put);
-> =20
-> +static int airoha_npu_devfreq_get_cur_freq(struct device *dev, unsigned =
-long *freq)
-> +{
-> +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
-> +
-> +	*freq =3D clk_get_rate(npu->clk);
-> +
-> +	return 0;
-> +}
-> +
-> +static int airoha_npu_devfreq_target(struct device *dev, unsigned long *=
-freq,
-> +				     u32 flags)
-> +{
-> +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
-> +
-> +	return clk_set_rate(npu->clk, *freq);
-> +}
-> +
-> +static int airoha_npu_devfreq_get_dev_status(struct device *dev,
-> +					     struct devfreq_dev_status *stat)
-> +{
-> +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
-> +
-> +	stat->busy_time =3D 0;
-> +	stat->total_time =3D 0;
-> +	stat->current_frequency =3D clk_get_rate(npu->clk);
-> +
-> +	return 0;
-> +}
-> +
-> +static struct devfreq_dev_profile airoha_npu_devfreq_profile =3D {
-> +	.target =3D airoha_npu_devfreq_target,
-> +	.get_dev_status =3D airoha_npu_devfreq_get_dev_status,
-> +	.get_cur_freq =3D airoha_npu_devfreq_get_cur_freq
-> +};
-> +
-> +static int airoha_npu_devfreq_probe(struct device *dev)
-> +{
-> +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
-> +	struct devfreq *devfreq;
-> +	int ret;
-> +
-> +	npu->clk =3D devm_clk_get_optional_enabled(dev, NULL);
-> +	if (IS_ERR(npu->clk))
-> +		return dev_err_probe(dev, PTR_ERR(npu->clk), "failed to get clk\n");
-> +
-> +	ret =3D devm_pm_opp_of_add_table(dev);
-
-I guess this change is not backward compatible since the device probe will =
-fail
-if the OPP table is not defined, right?
-
-Regards,
-Lorenzo
-
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to parse NPU freq thresholds\n"=
-);
-> +
-> +	npu->gov_data.parent_type =3D CPUFREQ_PARENT_DEV;
-> +	devfreq =3D devm_devfreq_add_device(dev, &airoha_npu_devfreq_profile,
-> +					  DEVFREQ_GOV_PASSIVE, &npu->gov_data);
-> +
-> +	return PTR_ERR_OR_ZERO(devfreq);
-> +}
-> +
->  static const struct airoha_npu_soc_data en7581_npu_soc_data =3D {
->  	.fw_rv32 =3D {
->  		.name =3D NPU_EN7581_FIRMWARE_RV32,
-> @@ -804,7 +862,7 @@ static int airoha_npu_probe(struct platform_device *p=
-dev)
-> =20
->  	platform_set_drvdata(pdev, npu);
-> =20
-> -	return 0;
-> +	return airoha_npu_devfreq_probe(dev);
->  }
-> =20
->  static struct platform_driver airoha_npu_driver =3D {
-> diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linux/so=
-c/airoha/airoha_offload.h
-> index 7589fccfeef6..ac776dc31487 100644
-> --- a/include/linux/soc/airoha/airoha_offload.h
-> +++ b/include/linux/soc/airoha/airoha_offload.h
-> @@ -6,6 +6,7 @@
->  #ifndef AIROHA_OFFLOAD_H
->  #define AIROHA_OFFLOAD_H
-> =20
-> +#include <linux/devfreq.h>
->  #include <linux/skbuff.h>
->  #include <linux/spinlock.h>
+>  rust/helpers/workqueue.c |  5 +++--
+>  rust/kernel/workqueue.rs | 17 ++++++++++++++---
+>  2 files changed, 17 insertions(+), 5 deletions(-)
+>
+> diff --git a/rust/helpers/workqueue.c b/rust/helpers/workqueue.c
+> index ce1c3a5b2150..c8ac65a2aa06 100644
+> --- a/rust/helpers/workqueue.c
+> +++ b/rust/helpers/workqueue.c
+> @@ -1,14 +1,15 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  
+> +#include <linux/sched/task_stack.h>
 >  #include <linux/workqueue.h>
-> @@ -167,6 +168,8 @@ struct airoha_npu {
->  #if (IS_BUILTIN(CONFIG_NET_AIROHA_NPU) || IS_MODULE(CONFIG_NET_AIROHA_NP=
-U))
->  	struct device *dev;
->  	struct regmap *regmap;
-> +	struct clk *clk;
-> +	struct devfreq_passive_data gov_data;
-> =20
->  	struct airoha_npu_core {
->  		struct airoha_npu *npu;
-> --=20
-> 2.55.0
->=20
+>  
+>  __rust_helper void rust_helper_init_work_with_key(struct work_struct *work,
+>  						  work_func_t func,
+> -						  bool onstack,
+>  						  const char *name,
+>  						  struct lock_class_key *key)
+>  {
+> -	__init_work(work, onstack);
+> +	if (IS_ENABLED(CONFIG_DEBUG_OBJECTS_WORK))
+> +		__init_work(work, object_is_on_stack(work));
+>  	work->data = (atomic_long_t)WORK_DATA_INIT();
+>  	lockdep_init_map(&work->lockdep_map, name, key, 0);
+>  	INIT_LIST_HEAD(&work->entry);
+> diff --git a/rust/kernel/workqueue.rs b/rust/kernel/workqueue.rs
+> index a872f9fffb90..f7072dbbdf81 100644
+> --- a/rust/kernel/workqueue.rs
+> +++ b/rust/kernel/workqueue.rs
+> @@ -481,7 +481,7 @@ pub trait WorkItem<const ID: u64 = 0> {
+>  /// This is a helper type used to associate a `work_struct` with the [`WorkItem`] that uses it.
+>  ///
+>  /// [`run`]: WorkItemPointer::run
+> -#[pin_data]
+> +#[pin_data(PinnedDrop)]
+>  #[repr(transparent)]
+>  pub struct Work<T: ?Sized, const ID: u64 = 0> {
+>      #[pin]
+> @@ -513,7 +513,6 @@ pub fn new(name: &'static CStr, key: Pin<&'static LockClassKey>) -> impl PinInit
+>                      bindings::init_work_with_key(
+>                          slot,
+>                          Some(T::Pointer::run),
+> -                        false,
+>                          name.as_char_ptr(),
+>                          key.as_ptr(),
+>                      )
+> @@ -539,6 +538,19 @@ pub unsafe fn raw_get(ptr: *const Self) -> *mut bindings::work_struct {
+>      }
+>  }
+>  
+> +#[pinned_drop]
+> +impl<T: ?Sized, const ID: u64> PinnedDrop for Work<T, ID> {
+> +    #[inline]
+> +    fn drop(self: Pin<&mut Self>) {
+> +        #[cfg(CONFIG_DEBUG_OBJECTS_WORK)]
+> +        // SAFETY: `self.work.get()` points to a valid `work_struct` initialized in `Work::new`,
+> +        // and the work item is not currently queued because `Self` is being dropped.
+> +        unsafe {
+> +            bindings::destroy_work_on_stack(self.work.get())
 
---S55NyY5MxZbeWTPW
-Content-Type: application/pgp-signature; name=signature.asc
+Do we know that `destroy_work_on_stack` will always in the future be fine for work that is not on stack?
 
------BEGIN PGP SIGNATURE-----
+> +        }
+> +    }
+> +}
+> +
+>  /// Declares that a type contains a [`Work<T, ID>`].
+>  ///
+>  /// The intended way of using this trait is via the [`impl_has_work!`] macro. You can use the macro
+> @@ -686,7 +698,6 @@ pub fn new(
+>                      bindings::init_work_with_key(
+>                          core::ptr::addr_of_mut!((*slot).work),
+>                          Some(T::Pointer::run),
+> -                        false,
+>                          work_name.as_char_ptr(),
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayKO3wAKCRA6cBh0uS2t
-rEJcAQDRjMu0hWlaqh6ZqyIXqGnGrSe4voaAAvQRCno0DMjFwwD+Ks522/F/Ixzb
-Rs40SB3b8ZDGmxEBkhW6XPFsId7NWAc=
-=29+K
------END PGP SIGNATURE-----
+`DelayedWork` calls the same initializer as `Work` but does not get a drop
+implementation. Is this intentional? If so, state in commit message.
 
---S55NyY5MxZbeWTPW--
+Best regards,
+Andreas
+
+-- 
+Andreas Hindborg <a.hindborg@kernel.org>
+
