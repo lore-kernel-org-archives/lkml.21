@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439912;
-	b=Q14DruNv6Pia0Z5Vfi5cxLBOx8Y+tpVAcfwRoypvbookkg7jdS2DtFwd6Vxmmwf3PzN/
-	 X4PmHhDwABgnqfFu2DD+Wz9zgwkwp3kPh9RUIKGAwynUxCsdWyFWiOrsSi8Q8aqRP4K+t
-	 SOwmWbMSCdpjTI56uVfKx954TnmOXuDQlIuYFizPiADTa1G0848Gael6buLLgetyAdO8C
-	 BlDvaWEw53arZGWjlWIKKisvlK3BWYjnPCjiWC0eTxmu2PCFS+8rIEkLs6Ykk/iZZHxwl
-	 6yJqdYeVw/N4pKmtfDIZNupbrj/W2hmYY/mxgwEjZ/Ep95VraxhWUiJiIZRZVMVkIzA==
+	t=1797439963;
+	b=coWDnBNaTkqQahTqmdzX5zwLfAfhVnmamCnsXL656pP6wYWc1kuJ11gqOU9pd5r42yU4
+	 6itA5JGIXckYneAracf0Yl78NP48mBQoBP5MhBR/MgFENjpop1jjrcstTONvT/+50xt/O
+	 C310RJel+zhPf9ZWovRxNXD0IM26SISmqOgw1vhOnDaqEbwjCy9NE54Rc6xzw/cEUYB7G
+	 cDCzBJTfkklJ1PCMuMHWVxHGwL9FxfjQUQieLkqftX7ouO6+2x5Irv29C8AO2V1ENsFJo
+	 EzFwPGjHlJlUoLMb6JjVYI8hOMOUEyUS46etBZITpteUXwt8+dsAbhGI7djA2ZIygXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439963;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YfigH7/aP4iesUwCDxtxz6wKoLr6hoEkUiSmNl690tw=;
-	b=WJ4d/Y0TDCyYfwEzDID9X4g9TUBLK3HRgFuReI22G6FqYvosipw1DHDTzESMV8belWz2
-	 T0GlsqT6k21TumCKJkU5V6oQWLBCEviEfaxaK2KBtiJWBc0gY7q9kxB6j/GLRRgd6ekDv
-	 JCxSbCdC+CwEeJdqA3nlpfXDEuHQddNWKhBmDEA7+NBC5mgv68JFBtXvEtLrFF1QqUd9+
-	 gQ1NDpgVoiwLthVs6J/8c38qmfcrZWNRGmlQdA9g91LsAhDH2krl56jbDKCBV0yOShuTe
-	 nVOmqYJOAjAIQSETArF4vroPmSHPcF7GQm29Aa7TLPqsbhdhrYwALOkFovaRbYxHn5A==
+	bh=MFb+UtLb4fJJrA7ikKb2ODnXAwBXPomgFtmnpjpxI+c=;
+	b=IhH8qCoQQp2POmGgDYGI1zrzpNBR8KxtLBW1ar6HENGtquAf0h6ydDDEhgjfD0+RCGAX
+	 Qfwg//0egjNdvDWIOCZAInVUKKO19lrH2/enzZipC95M63Bu41loFo5NMG1BrMUxNDI7a
+	 VFN3l3Sg0OKva+yfKEixLVoeZufZhyjEfBWN30mvm5PGvCaAYZYbkUI7pL7Fj9JvOOL4e
+	 ihe3VSftdWbvLMjPb0bNnciWcvgKEv3T5Xu12/GKhospXKXSuG+O9ORPbFpfU1xtzkYqI
+	 snk2QAmJyV+IB7+Ysq8MxDvffkWfcx9afpU4UgN138RDXl4KNMtojI2tKzpIIMfCNzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0jwOo7v;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uA7pe1cN;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D04C606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D04C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F53606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:52:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F53606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0jwOo7v
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3ea79807fso250772a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:51:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uA7pe1cN
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-490d59c3edaso187826f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:52:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797439911; x=1798044711; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797439961; x=1798044761; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YfigH7/aP4iesUwCDxtxz6wKoLr6hoEkUiSmNl690tw=;
-        b=S0jwOo7v1nNO+G9ytW3bLXm5OqMdh4aiB630e/KKtotOsR443hsDV2faIXiTtl/vKo
-         dBkzHqcVG37Dol6UpoWCL5wRSNJKkxaYWSvdA681w7EGgAQv17+JBkbcUY7eGnS2A5Xk
-         V8n6o2zikeXly00MHI6Opzow45j47p1v1J/r1bcPuNVljSDnn+9Vh9URG8wsOzeW2bQH
-         LxdlMQfMNSRNwFITq0StUzEyj/4NTGvfldm3K6QspWpTZWaods9Lo4ZHfnwE2DKddm5C
-         mrqIwJAyVJVD6C35d5lQHm/3QXS2XT0ixHvhXx8+anHiQsnUKIX3FMD2PE4S9nHht+OC
-         kY4g==
+        bh=MFb+UtLb4fJJrA7ikKb2ODnXAwBXPomgFtmnpjpxI+c=;
+        b=uA7pe1cNqF+FZD4AWfclnZyaGMGZ5ZZgCQrVClT8zAamHMjvI44WkhGqdj4Z6hPOl2
+         RLmCsymTpNxsfIaZ9y8aJgJSyCfGvyYx6AM/3Kjb2CNuYfs4W9c32e3EjFGYjQ1kFgn0
+         q0Zycmkv7kZw+FWx5be7ZZyoL02Swjvu+vwmBU04ghgbSgEwfAaQpkXRW3YvsPZnWYCa
+         hTsAKgH8AmCdTqXFqdx5vcV3zxmjm4V39S5Iik0hJ3SW9p12CymOhFt6uoJT3SarEQv6
+         TB6Waq1zl1ZZyin+iEmd5XH2JpLJtyk55PRgUTW870DjOSIqLmn3oWyyyuAlkZ0h+NqY
+         HSBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439911; x=1798044711;
+        d=1e100.net; s=20260707; t=1797439961; x=1798044761;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YfigH7/aP4iesUwCDxtxz6wKoLr6hoEkUiSmNl690tw=;
-        b=04s+egNfHyXc5rDW8LQG3fD4FT4gNJAQZEVuD636ypltVsf6ptcJygbhQRK0X5kqj0
-         KkbCdgbjPgPAy8tzsUgPFfNnzzrwdP9Ct64wasVVmP/aWNCl4GntBfRM7Q9OKmZ15QFZ
-         qoiUCzZL3xGYgXIZAoX3qKHl/zc2wcc2cOVImy2Aac/M0v5uyIqdjGAfc2w//E31Ruko
-         61Bb5R/EAmSQQ0nG3igRLn4CLbpWV13pNJR+1m/pkySafNPdqJA5el3RK7UZr41GxfiX
-         YM1aFC6x0BaG6wK6P5l50fMjd90gKLKuNObuHOeu3Yjn6zQM1ILFA7jyB3ugyU7Bt6jN
-         t/wQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTj/iI1gCgo2tq3ctJcm7yoxfqsALVhQXY/xMzlyZjzLGUn0DQq5AFr/Z/KR5oo/rokFAKrKTyAWeUiL0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQK1r/kJkVdb7rs1j7/IFk31+fTZc9DtdZT2039wW6E62Zpz9+
-	7fpS3jkH0pHvzyuEMBqz6BB86DaWyrW7hnuwrguv75KQ/Q7HD8zjLgs=
-X-Gm-Gg: AZFdTZfIYs6qyPgjuITzi1LZAwJnzRWwavtRAfKaDTfYp4TwjyVXJ8oj1K3KdbOghCp
-	nEVNIw4apqJeFCWIHSeD0CN9tPBrk3iBNqn9kY4vgOrneorPe7EvBCx8VvlapdmIyNzCkDl4mUw
-	DA/Dub9z485HU3aWRHvtnX0l/lvOalrUwCVi0fEsf+zD518hpsymyzAqa1Pbpr8FFu0A+ovUjWI
-	a81YtZjJZwF1eFYweB3NxdeOswV/7MvDsa+J0k6hJ8jA8zvfS6+9dnnLkfyoKAL8FkWgfWBB/IF
-	nDPpgPXYlInkRd7fK/Yz60YC2qchQR1Lr2Bu4h1i+ivgbPK/V45ROW9HQh4GXWFhM4dVKl8iJDo
-	kUMVy+KOrCnjINxKB0NqPJ/NLK9oPO1GUFsZrejspw5vf1TGWhCAP33vwLdpivx7jT3Jlq4mCnu
-	0Jj5rH0JZ7BQMjJtdueR0pedy0v6tLHW5VwNklNkGt0Y1osGzNcbGFKfsWLqu/qcAhGWnIExHGV
-	pKazieDwElhk45iTS9lvBgDyKNF8bCNsnHNrJXrISKtYR6+acgt+ZmTP2dXqnKDg9tiI0vaIgoI
-	Pt1bkcHfqY6LmT6NHlFh1VE6vS2/hrXfKsEVxtTBaP0CmDKzei/bztve1gf+EuzNalqpKcdDzf7
-	AUlpVBY5fZi0DrA==
-X-Received: by 2002:a05:6a20:958f:b0:3fa:6e4a:a31b with SMTP id adf61e73a8af0-428316d5a2cmr3754495637.51.1797439911050;
-        Wed, 16 Dec 2026 08:51:51 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf90c99sm3229672a12.28.2026.12.16.08.51.47
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 08:51:50 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Iyappan Subramanian <iyappan@os.amperecomputing.com>,
-	Keyur Chudgar <keyur@os.amperecomputing.com>,
-	Quan Nguyen <quan@os.amperecomputing.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: xgene: release the SFP/RXLOS GPIO on remove and probe failure
-Date: Thu, 17 Dec 2026 00:51:44 +0800
-Message-ID: <rc-900-20261201-vc-503-c0a8c5be4dd5@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=MFb+UtLb4fJJrA7ikKb2ODnXAwBXPomgFtmnpjpxI+c=;
+        b=HaVZQswiwv5pe4m3zvBMQEcW1l9Iq7bi9AtYKkiRjXlfMrjXT/y5P4RhZ/aXIGzxcT
+         IpAhjTpKCFpCtpKVHey3Ql6OHX/iQY4XG4fh9Te7rGZennz//BvO8pjSSC2hPzojn8B4
+         dO329KcfOajUdTDWcHo5RQ7VJhEDYkKcgGK+ZhP7IhoWJK7Qiw9pP344Ck9a+iYA+HyW
+         7qkKnQxwNEoD3zSqtR5Rl6fARwRr6qACT74RENaqeqX+hL3iKtUidyJXLWLM8COmKQmA
+         b+EkWxTO42XEYaaCAhB2yWAaZSP0Qbtp2EA7L9UzPflQ6bTyF0r7BklsIjJmeEjYD5ou
+         bCGg==
+X-Forwarded-Encrypted: i=1; AL+hErHd/jG340pZJApUBooI38Tz88DnHRBA3jgz5ZSCp3T9CXoQzIXKGXp3TiU/ZCVbKCGpfv81j7p8hK34dk4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKT8GxL+j5EUmgJ+HNdPv7P6BPa1TVpUSQaLsp+wF+NTyaO5/X
+	sGlwlLVMHBNcc7CLWCyAz+bgc3z+DTqmmULynE4G2VL8/Z1W9W2Ip4yx
+X-Gm-Gg: AZFdTZfjXTmm7wThVso3LLfwMQht/Epn4o4s4gNHmqk21+FMawriVrBM0IFu799MwmC
+	fNRxe1UEAs1+PT9Sg4ZW31vfvl2Zjb/Ery+tapZp5wcoREB/oWmNJjfhYOv1KwzMVPvzMvDeFUa
+	GLiQG0CEtq3ODC8fTtKyDmBLEoK730hhJ8zMoiQLYWRoz6rHtSpPrZNFbv3JZlRCqnTMobiBPmg
+	RqitCrSMBPMpaTzd8FZqxdm0gyl/pPxMMY0Q4nLXOXO5Cj+DKm0LtAFrJ9YJNzjO/FCuMMh3SiS
+	+X+kSQmGyCkiXQhO+ufWkpqECixP/JZ2IYz1NEgXvUmGTrxX2/8Jjq+Th3N3ySVwsgcwF4qveRv
+	eoVrh5GmRtzYnU2CGEAsLlBwKIwpTZ530x4x4Q61yoZafK5bx2uqCXIfvl7s7Cjn1HlO+urluif
+	naV6I7KgyzNpJRzHhR+fNyRu7skTCiaoWfXWmK3xP57UosmujD50A+23sN8oMkW+aU9eY128n+V
+	yTZ8UoXCnFe3qAffqBIAzQcyy4NjxkXs/teL2ffNYOc0quuQIDaWoiUQAlVQKU2wS2ErTOkraRg
+	msohpYH5apFisa33mimiiUQKisXGtCS6SBc1nLM206Imr/o/s+UiJYZoYbhsBPoyaXo+NivP8/M
+	roOtAiqI/Fwo9
+X-Received: by 2002:a5d:4d89:0:b0:491:cd7:e96b with SMTP id ffacd0b85a97d-4eb844661bfmr1163259f8f.15.1797439960469;
+        Wed, 16 Dec 2026 08:52:40 -0800 (PST)
+Received: from turbo.teknoraver.net ([195.182.211.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm6383726f8f.0.2026.12.16.08.52.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:52:40 -0800 (PST)
+From: Matteo Croce <technoboy85@gmail.com>
+To: linux-fsdevel@vger.kernel.org,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Ding Feng <dingf3ng@gmail.com>,
+	Jan Kara <jack@suse.cz>
+Cc: Paul Eggert <eggert@cs.ucla.edu>,
+	Jens Axboe <axboe@kernel.dk>,
+	Benjamin LaHaise <bcrl@kvack.org>,
+	linux-aio@kvack.org,
+	io-uring@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: [PATCH v3] fs: shorten I/O that would extend past the maximum file offset
+Date: Wed, 16 Dec 2026 17:52:36 +0100
+Message-ID: <20261216165236.49641-1-technoboy85@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,67 +105,362 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On XGMII ports with rxlos-gpios or sfp-gpios, xgene_enet_gpiod_get()
-and the link work's xgene_enet_gpio_lookup() request the line with
-gpiod_get(), but neither xgene_enet_remove() nor the probe error path
-ever calls gpiod_put(). After an unbind, a module reload or a probe
-failure past that point, the line stays requested and keeps a reference
-on its gpio_device and on the GPIO provider module. The next probe can
-no longer request it (-EBUSY), so the port silently loses the SFP
-rx-loss check and reports the link from the MAC status register alone.
-Root can trigger this with unbind/bind or a module reload, e.g. on APM
-Mustang.
+rw_verify_area() fails with -EINVAL any read or write where
+pos + count would exceed LLONG_MAX, even when pos itself is valid.
+Such a request should not fail: a read should return the bytes that
+are there up to the maximum offset, or 0 at end of file, and a write
+should write what fits and return a short count.
 
-Put the descriptor, if one is held, before free_netdev() on the probe
-error path and in xgene_enet_remove(). The link work cannot run at
-either point: it is first scheduled from ndo_open and then re-arms
-itself, and ndo_stop stops it with cancel_delayed_work_sync() before
-unregister_netdev() returns.
+This breaks ordinary programs that read a file up to an end at or near
+LLONG_MAX, even with ordinary buffer sizes. For example, dd fails on
+the last block, where it should get a short read, and cat fails where
+it should get end of file:
 
-Fixes: 27ecf87c8a9d ("drivers: net: xgene: Poll link status via GPIO")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+  $ truncate -s $((2**63 - 1)) hugefile
+  $ dd if=hugefile of=/dev/null bs=1M skip=$((2**43 - 2))
+  dd: error reading 'hugefile': Invalid argument
+  1+0 records in
+  1+0 records out
+  1048576 bytes (1,0 MB, 1,0 MiB) copied, 0,103536 s, 10,1 MB/s
+
+  $ (dd bs=1 skip=$((2**63 - 1)) count=0 status=none; cat) < hugefile
+  cat: -: Invalid argument
+
+The same happens on a 100-byte file:
+
+  preadv2(fd, 200 bytes, pos = LLONG_MAX - 50) = -1 EINVAL
+  preadv2(fd,  50 bytes, pos = LLONG_MAX - 50) = 0
+
+With a large count, the range crosses LLONG_MAX even far from it:
+splice() of a 20 MB file with a count of 0x7FFFFFFFFF000000 fails once
+the position reaches 16 MB. sendfile(), aio and io_uring fail in the
+same way as read() and splice().
+
+Files with FOP_UNSIGNED_OFFSET, such as /dev/mem and /proc/pid/mem,
+have the same problem at U64_MAX, their maximum offset: a read or
+write that starts below U64_MAX but would end past it fails with
+-EOVERFLOW.
+
+Add rw_clamp_count(), which shortens the count so that the range ends
+at the maximum offset, LLONG_MAX or U64_MAX for files with
+FOP_UNSIGNED_OFFSET, and call it before rw_verify_area() in the read
+and write paths of the VFS, splice, aio and io_uring. Where the I/O is
+described by an iov_iter, truncate the iterator. This is what
+filemap_read() already does for s_maxbytes. In io_uring, also save the
+iterator state again after truncating it, so that the short read retry
+loop does not restore the full length.
+
+A read that starts at the maximum offset returns 0. A write that starts
+there cannot transfer anything and still fails in rw_verify_area(), as
+do negative positions on files without FOP_UNSIGNED_OFFSET and counts
+above SSIZE_MAX. For files with FOP_UNSIGNED_OFFSET, the file's own
+read and write methods still decide how much of the shortened range
+they can actually transfer.
+
+rw_verify_area() keeps its check, so callers that are not converted
+behave as before. copy_file_range() already clamps the range in
+generic_copy_file_checks() and is not changed.
+
+Reported-by: Ding Feng <dingf3ng@gmail.com>
+Closes: https://lore.kernel.org/linux-fsdevel/20261120051457.47753-1-dingf3ng@gmail.com/
+Suggested-by: Paul Eggert <eggert@cs.ucla.edu>
+Link: https://lists.gnu.org/archive/html/coreutils/2025-12/msg00097.html
+Link: https://lore.kernel.org/linux-fsdevel/20251219125250.65245-1-teknoraver@meta.com/
+Tested-by: Ding Feng <dingf3ng@gmail.com>
+Signed-off-by: Matteo Croce <technoboy85@gmail.com>
 ---
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_NET_XGENE=m, CONFIG_ARCH_XGENE=y, CONFIG_GPIOLIB=y (object only, no new warnings).
-Not runtime-tested.
-The path runs when root unbinds/rebinds or reloads xgene-enet on an XGMII port with rxlos-gpios or sfp-gpios (in-tree: apm-mustang.dts), or when probe fails after the GPIO request (device data).
-Found by our LLM-integrated static analysis tool under development.
+v3: rebase against vfs/vfs.all
 
- drivers/net/ethernet/apm/xgene/xgene_enet_main.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+v2:
+- Also shorten I/O on files with FOP_UNSIGNED_OFFSET, so that the range
+  ends at U64_MAX (Paul Eggert).
+- Fix readv() and writev() returning the requested length instead of 0
+  when the count is shortened to zero.
+- Commit message: fix the cat reproducer, add the splice() case.
 
-diff --git a/drivers/net/ethernet/apm/xgene/xgene_enet_main.c b/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
-index 35ea9a024736..0e3be3a7d6e1 100644
---- a/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
-+++ b/drivers/net/ethernet/apm/xgene/xgene_enet_main.c
-@@ -1674,6 +1674,12 @@ static void xgene_enet_gpiod_get(struct xgene_enet_pdata *pdata)
- 		pdata->sfp_rdy = gpiod_get(dev, "sfp", GPIOD_IN);
- }
+v1: https://lore.kernel.org/linux-fsdevel/20261120184225.257554-1-technoboy85@gmail.com/
+
+ fs/aio.c           |  4 ++++
+ fs/read_write.c    | 26 ++++++++++++++++++++++++--
+ fs/splice.c        |  3 +++
+ include/linux/fs.h | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ io_uring/rw.c      | 16 ++++++++++++++++
+ 5 files changed, 92 insertions(+), 2 deletions(-)
+
+diff --git a/fs/aio.c b/fs/aio.c
+index 90de03393c0d..43955e3799f8 100644
+--- a/fs/aio.c
++++ b/fs/aio.c
+@@ -1666,6 +1666,8 @@ static int aio_read(struct kiocb *req, const struct iocb *iocb,
+ 	ret = aio_setup_rw(ITER_DEST, iocb, &iovec, vectored, compat, &iter);
+ 	if (ret < 0)
+ 		return ret;
++	iov_iter_truncate(&iter, rw_clamp_count(READ, file, &req->ki_pos,
++						iov_iter_count(&iter)));
+ 	ret = rw_verify_area(READ, file, &req->ki_pos, iov_iter_count(&iter));
+ 	if (!ret)
+ 		aio_rw_done(req, file->f_op->read_iter(req, &iter));
+@@ -1694,6 +1696,8 @@ static int aio_write(struct kiocb *req, const struct iocb *iocb,
+ 	ret = aio_setup_rw(ITER_SOURCE, iocb, &iovec, vectored, compat, &iter);
+ 	if (ret < 0)
+ 		return ret;
++	iov_iter_truncate(&iter, rw_clamp_count(WRITE, file, &req->ki_pos,
++						iov_iter_count(&iter)));
+ 	ret = rw_verify_area(WRITE, file, &req->ki_pos, iov_iter_count(&iter));
+ 	if (!ret) {
+ 		if (S_ISREG(file_inode(file)->i_mode))
+diff --git a/fs/read_write.c b/fs/read_write.c
+index d981e6bc6ee4..e14bf733774d 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -529,6 +529,7 @@ ssize_t kernel_read(struct file *file, void *buf, size_t count, loff_t *pos)
+ {
+ 	ssize_t ret;
  
-+static void xgene_enet_gpiod_put(struct xgene_enet_pdata *pdata)
++	count = rw_clamp_count(READ, file, pos, count);
+ 	ret = rw_verify_area(READ, file, pos, count);
+ 	if (ret)
+ 		return ret;
+@@ -547,6 +548,7 @@ ssize_t vfs_read(struct file *file, char __user *buf, size_t count, loff_t *pos)
+ 	if (unlikely(!access_ok(buf, count)))
+ 		return -EFAULT;
+ 
++	count = rw_clamp_count(READ, file, pos, count);
+ 	ret = rw_verify_area(READ, file, pos, count);
+ 	if (ret)
+ 		return ret;
+@@ -638,6 +640,7 @@ ssize_t kernel_write(struct file *file, const void *buf, size_t count,
+ {
+ 	ssize_t ret;
+ 
++	count = rw_clamp_count(WRITE, file, pos, count);
+ 	ret = rw_verify_area(WRITE, file, pos, count);
+ 	if (ret)
+ 		return ret;
+@@ -660,6 +663,7 @@ ssize_t vfs_write(struct file *file, const char __user *buf, size_t count, loff_
+ 	if (unlikely(!access_ok(buf, count)))
+ 		return -EFAULT;
+ 
++	count = rw_clamp_count(WRITE, file, pos, count);
+ 	ret = rw_verify_area(WRITE, file, pos, count);
+ 	if (ret)
+ 		return ret;
+@@ -917,6 +921,8 @@ ssize_t vfs_iocb_iter_read(struct file *file, struct kiocb *iocb,
+ 	if (!(file->f_mode & FMODE_CAN_READ))
+ 		return -EINVAL;
+ 
++	iov_iter_truncate(iter, rw_clamp_count(READ, file, &iocb->ki_pos,
++					       iov_iter_count(iter)));
+ 	tot_len = iov_iter_count(iter);
+ 	if (!tot_len)
+ 		goto out;
+@@ -945,6 +951,8 @@ ssize_t vfs_iter_read(struct file *file, struct iov_iter *iter, loff_t *ppos,
+ 	if (!(file->f_mode & FMODE_CAN_READ))
+ 		return -EINVAL;
+ 
++	iov_iter_truncate(iter, rw_clamp_count(READ, file, ppos,
++					       iov_iter_count(iter)));
+ 	tot_len = iov_iter_count(iter);
+ 	if (!tot_len)
+ 		goto out;
+@@ -977,6 +985,8 @@ ssize_t vfs_iocb_iter_write(struct file *file, struct kiocb *iocb,
+ 	if (!(file->f_mode & FMODE_CAN_WRITE))
+ 		return -EINVAL;
+ 
++	iov_iter_truncate(iter, rw_clamp_count(WRITE, file, &iocb->ki_pos,
++					       iov_iter_count(iter)));
+ 	tot_len = iov_iter_count(iter);
+ 	if (!tot_len)
+ 		return 0;
+@@ -1005,6 +1015,8 @@ ssize_t vfs_iter_write(struct file *file, struct iov_iter *iter, loff_t *ppos,
+ 	if (!file->f_op->write_iter)
+ 		return -EINVAL;
+ 
++	iov_iter_truncate(iter, rw_clamp_count(WRITE, file, ppos,
++					       iov_iter_count(iter)));
+ 	tot_len = iov_iter_count(iter);
+ 	if (!tot_len)
+ 		return 0;
+@@ -1042,9 +1054,13 @@ static ssize_t vfs_readv(struct file *file, const struct iovec __user *vec,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	iov_iter_truncate(&iter, rw_clamp_count(READ, file, pos,
++						iov_iter_count(&iter)));
+ 	tot_len = iov_iter_count(&iter);
+-	if (!tot_len)
++	if (!tot_len) {
++		ret = 0;
+ 		goto out;
++	}
+ 
+ 	ret = rw_verify_area(READ, file, pos, tot_len);
+ 	if (ret < 0)
+@@ -1080,9 +1096,13 @@ static ssize_t vfs_writev(struct file *file, const struct iovec __user *vec,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	iov_iter_truncate(&iter, rw_clamp_count(WRITE, file, pos,
++						iov_iter_count(&iter)));
+ 	tot_len = iov_iter_count(&iter);
+-	if (!tot_len)
++	if (!tot_len) {
++		ret = 0;
+ 		goto out;
++	}
+ 
+ 	ret = rw_verify_area(WRITE, file, pos, tot_len);
+ 	if (ret < 0)
+@@ -1361,6 +1381,7 @@ static ssize_t do_sendfile(int out_fd, int in_fd, loff_t *ppos,
+ 		if (!(fd_file(in)->f_mode & FMODE_PREAD))
+ 			return -ESPIPE;
+ 	}
++	count = rw_clamp_count(READ, fd_file(in), &pos, count);
+ 	retval = rw_verify_area(READ, fd_file(in), &pos, count);
+ 	if (retval < 0)
+ 		return retval;
+@@ -1403,6 +1424,7 @@ static ssize_t do_sendfile(int out_fd, int in_fd, loff_t *ppos,
+ #endif
+ 	opipe = get_pipe_info(fd_file(out), true);
+ 	if (!opipe) {
++		count = rw_clamp_count(WRITE, fd_file(out), &out_pos, count);
+ 		retval = rw_verify_area(WRITE, fd_file(out), &out_pos, count);
+ 		if (retval < 0)
+ 			return retval;
+diff --git a/fs/splice.c b/fs/splice.c
+index 0246cb55afb5..6a2c494b8961 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -929,6 +929,7 @@ ssize_t vfs_splice_read(struct file *in, loff_t *ppos,
+ {
+ 	ssize_t ret;
+ 
++	len = rw_clamp_count(READ, in, ppos, len);
+ 	ret = rw_verify_area(READ, in, ppos, len);
+ 	if (unlikely(ret < 0))
+ 		return ret;
+@@ -1302,6 +1303,7 @@ ssize_t do_splice(struct file *in, loff_t *off_in, struct file *out,
+ 		if (unlikely(out->f_flags & O_APPEND))
+ 			return -EINVAL;
+ 
++		len = rw_clamp_count(WRITE, out, &offset, len);
+ 		ret = rw_verify_area(WRITE, out, &offset, len);
+ 		if (unlikely(ret < 0))
+ 			return ret;
+@@ -1328,6 +1330,7 @@ ssize_t do_splice(struct file *in, loff_t *off_in, struct file *out,
+ 			offset = in->f_pos;
+ 		}
+ 
++		len = rw_clamp_count(READ, in, &offset, len);
+ 		ret = rw_verify_area(READ, in, &offset, len);
+ 		if (unlikely(ret < 0))
+ 			return ret;
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 0b638cb096e5..4015a21e915c 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -3243,6 +3243,51 @@ extern loff_t fixed_size_llseek(struct file *file, loff_t offset,
+ extern loff_t no_seek_end_llseek_size(struct file *, loff_t, int, loff_t);
+ extern loff_t no_seek_end_llseek(struct file *, loff_t, int);
+ int rw_verify_area(int, struct file *, const loff_t *, size_t);
++
++/**
++ * rw_clamp_count - shorten an I/O so it does not extend past the maximum offset
++ * @read_write:	READ or WRITE
++ * @file:	file the I/O is done on
++ * @ppos:	file position of the I/O, or NULL for stream files
++ * @count:	number of bytes requested
++ *
++ * A read or write that starts at a valid file position but would end past
++ * the maximum file offset should transfer the bytes up to that offset and
++ * return a short count, rather than fail.  rw_verify_area() rejects such a
++ * range, so callers clamp @count with this helper before verifying it.
++ *
++ * The maximum offset is LLONG_MAX, or U64_MAX for files with
++ * FOP_UNSIGNED_OFFSET, whose positions are unsigned.
++ *
++ * Out-of-range positions and counts are left alone so that
++ * rw_verify_area() still rejects them.  So is a write starting at the
++ * maximum offset, which cannot transfer anything.  A read starting there
++ * is clamped to zero bytes and reports end of file.
++ *
++ * Return: the possibly shortened count.
++ */
++static inline size_t rw_clamp_count(int read_write, struct file *file,
++				    const loff_t *ppos, size_t count)
 +{
-+	if (!IS_ERR_OR_NULL(pdata->sfp_rdy))
-+		gpiod_put(pdata->sfp_rdy);
++	u64 pos, max = LLONG_MAX;
++
++	if (!ppos || unlikely((ssize_t)count < 0))
++		return count;
++
++	pos = *ppos;
++	if (unlikely(file->f_op->fop_flags & FOP_UNSIGNED_OFFSET))
++		max = U64_MAX;
++	else if (unlikely(*ppos < 0))
++		return count;
++
++	if (likely(count <= max - pos))
++		return count;
++	if (read_write == WRITE && pos == max)
++		return count;
++
++	return max - pos;
 +}
 +
- static int xgene_enet_get_resources(struct xgene_enet_pdata *pdata)
- {
- 	struct platform_device *pdev;
-@@ -2105,6 +2111,7 @@ static int xgene_enet_probe(struct platform_device *pdev)
- 	else if (phy_interface_mode_is_rgmii(pdata->phy_mode))
- 		xgene_enet_mdio_remove(pdata);
- err:
-+	xgene_enet_gpiod_put(pdata);
- 	free_netdev(ndev);
- 	return ret;
- }
-@@ -2130,6 +2137,7 @@ static void xgene_enet_remove(struct platform_device *pdev)
- 	unregister_netdev(ndev);
- 	xgene_enet_delete_desc_rings(pdata);
- 	pdata->port_ops->shutdown(pdata);
-+	xgene_enet_gpiod_put(pdata);
- 	free_netdev(ndev);
- }
+ extern int generic_file_open(struct inode * inode, struct file * filp);
+ extern int nonseekable_open(struct inode * inode, struct file * filp);
+ extern int stream_open(struct inode * inode, struct file * filp);
+diff --git a/io_uring/rw.c b/io_uring/rw.c
+index fc6de4e25ceb..f3a3c31e3686 100644
+--- a/io_uring/rw.c
++++ b/io_uring/rw.c
+@@ -905,6 +905,7 @@ static int __io_read(struct io_kiocb *req, struct io_br_sel *sel,
+ 	struct io_async_rw *io = req->async_data;
+ 	struct kiocb *kiocb = &rw->kiocb;
+ 	ssize_t ret;
++	size_t count;
+ 	loff_t *ppos;
  
+ 	if (req->flags & REQ_F_IMPORT_BUFFER) {
+@@ -933,6 +934,13 @@ static int __io_read(struct io_kiocb *req, struct io_br_sel *sel,
+ 
+ 	ppos = io_kiocb_update_pos(req);
+ 
++	count = rw_clamp_count(READ, req->file, ppos, req->cqe.res);
++	if (unlikely(count != req->cqe.res)) {
++		iov_iter_truncate(&io->iter, count);
++		iov_iter_save_state(&io->iter, &io->iter_state);
++		req->cqe.res = count;
++	}
++
+ 	ret = rw_verify_area(READ, req->file, ppos, req->cqe.res);
+ 	if (unlikely(ret))
+ 		return ret;
+@@ -1114,6 +1122,7 @@ int io_write(struct io_kiocb *req, unsigned int issue_flags)
+ 	struct io_async_rw *io = req->async_data;
+ 	struct kiocb *kiocb = &rw->kiocb;
+ 	ssize_t ret, ret2;
++	size_t count;
+ 	loff_t *ppos;
+ 
+ 	if (req->flags & REQ_F_IMPORT_BUFFER) {
+@@ -1146,6 +1155,13 @@ int io_write(struct io_kiocb *req, unsigned int issue_flags)
+ 
+ 	ppos = io_kiocb_update_pos(req);
+ 
++	count = rw_clamp_count(WRITE, req->file, ppos, req->cqe.res);
++	if (unlikely(count != req->cqe.res)) {
++		iov_iter_truncate(&io->iter, count);
++		iov_iter_save_state(&io->iter, &io->iter_state);
++		req->cqe.res = count;
++	}
++
+ 	ret = rw_verify_area(WRITE, req->file, ppos, req->cqe.res);
+ 	if (unlikely(ret))
+ 		return ret;
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+base-commit: 534b41ecc78558cd4c5bd32b4f92f8ba20666eae
+-- 
+2.56.1
+
