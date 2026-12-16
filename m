@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797443675;
-	b=Ax2Cu6F4FIiNmMFHJ+o35IIiz72hmTKVKXzC28lpedAp93XT0vMy+I0Vxr+fd5Dgtyat
-	 Q7+wW85chyl9cX2X6xLaIuC/5cCXsCW/nKG/bbiwaC/CZYw76iirrh/N+qQsU82Yp24IF
-	 a8TZmI9TRea2klK4o18kvgajD+HYgVTCPguPT0dTVpZGILO2mZyL/McetvxEvYd1bVjGM
-	 YhRMnPWHmXQwIKdTzDKIoq2QCRaRyqsp23EL5StsJgzMtJ2K3cq8cazcVRhfiBYnIOB1g
-	 W+fPdHm/qqfX225JaRM53KL6St/O/s3O3I9uoLN4S9J+hdCck2daftd8096H5g4s9XQ==
+	t=1797443690;
+	b=FQPqBs3IHUhpNxuLCdEChYRFWEXE0r+4F+r+PrhXi1rIgf1654fBEfLiNI1c+i4Z2JXP
+	 QDSC9DEmfoBWklxkGHyMLjAd0ulUA08QDJRM4L18d+nIQM2jRMaI5tXxzHSEE3mlkLs7f
+	 L719D+1JyvRhuqr/FzFNW94XO3IDACXn0YOpE+serzPP3eNvLJD8DIsDEJMuRxzYkpvCB
+	 HtzQwo0Bqzp1C55kgM05X6jcL0nwu7RdKdqcAtyjjZHLeMcFBiu/S9VdENjEhe9kznUQ1
+	 OLrVhgHaIk2bEsu8TMnY4ORnuW61Ym1nssF5Eqdrr2U307l16vMLrSAt5WJqocFeJ1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443690;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=+enmU4hiPc/7paRyD1LtyrXGVH5KaK6+x0z+XoJGl1A=;
-	b=x/ijNhoBKk/maW6ntaU8vqFqKPVrVDfGfl/8QVRNqqUhrPe3GsupdliRG4kjr62RcF5J
-	 0H2cUFZptoNDCGiMelG0LrTKGCEb1CWfzJt2cvFKNC0P0nshZLCxRroAqqdIgm+F1R6lf
-	 yeJNzRd5Q14JcTwx/Zzo6gPW+nxCZ/1x745IgBohk+5IQ3MSvdWx+ul1qN21dGTuWdjWR
-	 ohx3BJnGs3N5YXJ9t6lL7+lZsiAhVUx5F+8JyMWOLUemMZxicuH5+D8sTSrViCvtGStNV
-	 oD0X0Pj664sIzOs0+4IETp982PS6iUueAVg8rIsqENS41ezQs4Mx1KKS1YHcNKNNNZQ==
+	bh=yq6+JOUsfhv49fy1G3vV0Ef/VyIt5+G9dJHH1HMLLqA=;
+	b=5alxmgMKNQyHWZv77O1LO1th+tWcXpoTUMqBUg5qp+kwnOTqtiwff5MI+ZYCJ+5SRqZf
+	 gvNcsLrvudULQyaExc1KMyV9lGLbo2v3GLv+3ARI9uptblcsGC4YdOCKVeYzl0aInPQBn
+	 qvo4U1JMLrcpLCN35tdHQHj3KmlJ8mBK1DS52HK1pHNpqg+IuFUi9ooaVT/KJ1A7MnAPv
+	 9hyRTXCplRIAaqVd+PLDz3g+f087dCEbdrwU9yGspqOZjQDZ3C6uW9oZYjXbzlhIlZG3S
+	 jeMAX1HbiDs2vmwIDAqwuVCNRjCoIq0OZYjN9JssphfXqQJ6KMI8FEalzaFxY9woXxw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Tvoi42Kj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=chKVQaBt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BEA606A324;
-	Wed, 16 Dec 2026 17:54:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BEA606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CA3606A320;
+	Wed, 16 Dec 2026 17:54:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6CA3606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Tvoi42Kj
-ARC-Seal: i=1; a=rsa-sha256; t=1797443656; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=chKVQaBt
+ARC-Seal: i=1; a=rsa-sha256; t=1797443662; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=GQdgJlM3fYxRdVhwiItWqkbV6ESDS3nHJu1BqDZAI0jX9aaBsIVXKarcQDXIIqEiAeOihsTLiZImaotpZSHOSe06/F92HvB9bb+KtKGcR7yOaLz1ICHsZ45CN20rCtF1kZm8MOluhF67S9f4V6l1fDCmcJLJsbciuaNLGFYHIbs=
+	b=PKgWgW/TB8kOSeB79fT5ODV7Ya2pDiTr4Rd4O/G+v/NHXjDu30+HHBkt+eIsfxJAG/xkg/cnodyhnrK0/SZROyAdxkZx6X5h0kCAUMRRWFzimAMAI9ESif4i0Ti/w1bw7cZS2kOJF+1WL7Y5y2YTLJfuVwrjNM5iPFNj1ibjrwg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797443656; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+enmU4hiPc/7paRyD1LtyrXGVH5KaK6+x0z+XoJGl1A=; 
-	b=lE4BukemYHeO36lWQGI5bNIzBAAzOMffvjgROmfRisFSbxLfv1cMx64I31ImU8cIG7KzJLj6kdyUwWt+vKUtDtd2/bo0PjxJ9DS605frGTzp3DJ6E1GyfAkxWHeifNBHsvINXc7e6PtA8RPaYf90W4gfm5shhgIssRV8cWt6Wok=
+	t=1797443662; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=yq6+JOUsfhv49fy1G3vV0Ef/VyIt5+G9dJHH1HMLLqA=; 
+	b=G/MXfLYeuHBVM86gR/CTMe86NiZS62Q8anUJw5w0WXhuYeVqx4v9GJrw1M7Cozp1tZW3mst7KxFLT8nMJEou4Cc4rxPSH+6c/CvcKZoHsyQAKwGsIs88K6GcLNUeG22eKua+Wk1FyOx3fVmaG0TshKlwFcFjdhChrIdQDLA/goM=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Tvoi42KjeEZ9j91j0mMQrd8/DplyJyh5fXvahf8pJZnplCeaRYl5QwxkEWy2ccX5ATb8pvli+zBsuTBB9ryVXbqd00ghkwkjPkyzb5PlN6oLOPsm7/nA/IhMzyMOpKXEZ8JIT++oPqkuYKqBEAvp2lpqf3oCBx6NXosgWcfGhLdGgz1JN+cywckoE648zCpwPYDqaup1zYadoy5DQqKQ5CdTlox0vTfymOo2VO8jvdniWfwpbktf8abGoTGe4r287E71E1C5WJmqWhVqEm93sMws+cQFu0jPn5ZVmNJlIOodRojw8naSLp98QOr8FaSFv7QEFop29Y9Dsjcv3YscgQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+enmU4hiPc/7paRyD1LtyrXGVH5KaK6+x0z+XoJGl1A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797443655127217.7941084339634;
-	Wed, 16 Dec 2026 09:54:15 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=chKVQaBtSBRiL/YvGyEBXS89MzOLo7E27wJ6PZTWxR8Y2AUM8T4cMaGqOLjnVx8+w4/hXtHbrb+nzO/HBV7idxP/DBj809iUjZv7QHHYMFfNAQQ5Vk7qhsmnxqKCGBtBpPqdJfnYavkZet0hgMdnEcaeg36sOzpeao8WfOF+zWEIf9Uv4x7ui061Oe7tvVyCg0tUeqDCq2DHSa8J9ncspWObw3jFHpCy3cip0cazAckLLflkkdyLGhJ0r+LJb8u4UQPFCCvBvuz5EqXkvG4bTc5atnKuC2IIgJD8foAgAVcwT6BHzVIR0gN3NgZaC6lh+OtIEyuIa11tEWkLej4xFg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=yq6+JOUsfhv49fy1G3vV0Ef/VyIt5+G9dJHH1HMLLqA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797443657735698.9206971587209;
+	Wed, 16 Dec 2026 09:54:17 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Thu, 17 Dec 2026 01:53:41 +0800
-Subject: [PATCH v2 1/6] platform/x86: ideapad-laptop: Register battery hook
- after checking features
+Date: Thu, 17 Dec 2026 01:53:42 +0800
+Subject: [PATCH v2 2/6] platform/x86: ideapad-laptop: Initialize ACPI
+ method arguments during declaration
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-ideapad-battery-temp-v2-1-c7378a8f3574@rong.moe>
+Message-Id: <20261217-ideapad-battery-temp-v2-2-c7378a8f3574@rong.moe>
 References: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
 In-Reply-To: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
 To: Ike Panhc <ikepanhc@gmail.com>, 
@@ -72,69 +72,87 @@ To: Ike Panhc <ikepanhc@gmail.com>,
  =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
  platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Rong Zhang <i@rong.moe>, stable@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>
+ Rong Zhang <i@rong.moe>
 X-Mailer: b4 0.17-dev-a1972
 X-ZohoMailClient: External
 
-ideapad_check_features() registers the battery hook in the middle of
-feature probing. Once the hook is published, battery hotplug or sysfs
-access can invoke the extension callbacks while later probes, such as
-HALS, are still writing other bits in the shared priv->features
-bitfield. This may trigger a KCSAN data race.
+Currently, the two helpers eval_int_with_arg() and eval_vpcw()
+initialize ACPI method arguments after declaration. This is not very
+readable.
 
-Move the hook registration to the end of ideapad_check_features() so
-that all features are initialized before any battery callback can run.
+Initialize ACPI method arguments during declaration for better
+readability.
 
-Fixes: 90430ea98f55 ("platform/x86: ideapad-laptop: Add charge_types:Fast (Rapid Charge)")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261213-ideapad-battery-temp-v1-0-af629d1e50ba%40protonmail.com
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
 Changes in v2:
 - New patch.
 ---
- drivers/platform/x86/lenovo/ideapad-laptop.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 32 ++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index a28e7f8dfb90..a01241e6c23b 100644
+index a01241e6c23b..a038fe12391e 100644
 --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
 +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -2675,15 +2675,6 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 			priv->battery_ext = priv->features.rapid_charge
- 					    ? &ideapad_battery_ext_v2
- 					    : &ideapad_battery_ext_v1;
+@@ -9,6 +9,7 @@
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/acpi.h>
++#include <linux/array_size.h>
+ #include <linux/backlight.h>
+ #include <linux/bitfield.h>
+ #include <linux/bitops.h>
+@@ -369,16 +370,16 @@ static int eval_int(acpi_handle handle, const char *name, unsigned long *res)
+ static int eval_int_with_arg(acpi_handle handle, const char *name, unsigned long arg,
+ 			     unsigned long *res)
+ {
+-	struct acpi_object_list params;
++	union acpi_object in_obj[] = {
++		[0].integer = { ACPI_TYPE_INTEGER, arg },
++	};
++	struct acpi_object_list params = {
++		.count = ARRAY_SIZE(in_obj),
++		.pointer = in_obj,
++	};
+ 	unsigned long long result;
+-	union acpi_object in_obj;
+ 	acpi_status status;
+ 
+-	params.count = 1;
+-	params.pointer = &in_obj;
+-	in_obj.type = ACPI_TYPE_INTEGER;
+-	in_obj.integer.value = arg;
 -
--			priv->battery_hook.add_battery = ideapad_battery_add;
--			priv->battery_hook.remove_battery = ideapad_battery_remove;
--			priv->battery_hook.name = "Ideapad Battery Extension";
+ 	status = acpi_evaluate_integer_exclusive(handle, (char *)name, &params, &result);
+ 	if (ACPI_FAILURE(status))
+ 		return -EIO;
+@@ -433,17 +434,16 @@ static int eval_vpcr(acpi_handle handle, unsigned long cmd, unsigned long *res)
+ 
+ static int eval_vpcw(acpi_handle handle, unsigned long cmd, unsigned long data)
+ {
+-	struct acpi_object_list params;
+-	union acpi_object in_obj[2];
++	union acpi_object in_obj[] = {
++		[0].integer = { ACPI_TYPE_INTEGER, cmd },
++		[1].integer = { ACPI_TYPE_INTEGER, data },
++	};
++	struct acpi_object_list params = {
++		.count = ARRAY_SIZE(in_obj),
++		.pointer = in_obj,
++	};
+ 	acpi_status status;
+ 
+-	params.count = 2;
+-	params.pointer = in_obj;
+-	in_obj[0].type = ACPI_TYPE_INTEGER;
+-	in_obj[0].integer.value = cmd;
+-	in_obj[1].type = ACPI_TYPE_INTEGER;
+-	in_obj[1].integer.value = data;
 -
--			err = devm_battery_hook_register(&priv->platform_device->dev,
--							 &priv->battery_hook);
--			if (err)
--				return err;
- 		}
- 	}
- 
-@@ -2728,6 +2719,16 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 		}
- 	}
- 
-+	if (priv->features.conservation_mode) {
-+		priv->battery_hook.add_battery = ideapad_battery_add;
-+		priv->battery_hook.remove_battery = ideapad_battery_remove;
-+		priv->battery_hook.name = "Ideapad Battery Extension";
-+
-+		err = devm_battery_hook_register(&priv->platform_device->dev, &priv->battery_hook);
-+		if (err)
-+			return err;
-+	}
-+
- 	return 0;
- }
- 
+ 	status = acpi_evaluate_object_exclusive(handle, "VPCW", &params, NULL);
+ 	if (ACPI_FAILURE(status))
+ 		return -EIO;
 
 -- 
 2.55.0
