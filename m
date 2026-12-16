@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399880;
-	b=HxaYIpMTGYYJn+CEvX8dWNHfu05qyXoCMw262kPrSO7ovwsrgR/x0HGiuS/koFLYol1C
-	 IDDlwhmmUN71xh98nirAg9ezHK/pPA0FJ6isboij7d7rEJI0IK0Y60Y968NfsymzOWGWR
-	 xltIwW2N5UAH67i9MxFXlv+AWXabjGSY+YbXOc38ie3o5z13kv8U8rBh37YqDC2r/J8Wq
-	 omxU/r5GFnrWcq9YrJdId/KncPfbZGe0wMrdcrkM+ymIuOjW4IT21NzuC97ajTftFNTBC
-	 YysoBOncwKkyRi90fRB1vZVO1GnjjFTRFn9D/y59gaBnywmRDY4Ersl8ksRvQzH8ymw==
+	t=1797399879;
+	b=qqo4pV65mL/lpRePhf69qdyt8m/xLE77nnc/wGwr9hZ64Fx0wuJQjiMM5rzb48UdJJwE
+	 kUaM4ChjQt8Wncy0eBbuLCuts2k16+YdTc6ep+kqh9ZjYuybBBJBf3N833QulzOfTrsg/
+	 DEIkOhpFoqdYaPuXFTgo3UDtJuGED2bsbYcCUb7DY9g0PlWiVeBflLWVH6/63xaYdgHqh
+	 3XIaIg9xqynHBLnA0JEG4zGh38vOjlw9l18/TQpqczFXNycuzKNCRHRaP9uoPfZzhWRzX
+	 QFw81zx5XZLFUBDpeM8cAk7nibyli9YeNtxjv6OfJv6YApiFwDtCLYBNH6mtyRRCyYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399879;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Fw6l3bU3hr/IRRVlyhdZXCGC/hWVLM2pjZ761ghyAy0=;
-	b=KNI2LJVW9SEAD+8DkDbY4g+VhCA7SXO6vAHZcylynEXz9OBg5tyJN1vlswkLgWwh7avv
-	 mzBT7JNSmVeWhiUHp4lh8PKj6oNQRF6ft28ccqk79W8iFWyLNqneNkj+fAZpQETntsbj8
-	 72cR8OOzGXD0Yjas9VnoZDVS2Cle6KIgbbqYRKekcU+8oHuJE/wFivU+7vSgziq0ay72w
-	 Y50MfZ0m0QzKmvN2lhMFOHvooERfmCfs/STVe3PObUQia4ja12xb5R1lYmbdAx6kqvDKQ
-	 e/xqHl5+ijDANh2pF38XIQ1C2W9/tJVUFPNe8R/wAFZ2UhCc0Bam4mqfONkT8BUFsCQ==
+	bh=55RmGc6Uu7x89MhgHxeectYOAlR1lrfKLrxiWcsYDG8=;
+	b=gXfqJkfg+vgD8glkOWRhT1ZXuN4/+6a4kPuCwTPsoAEKJ3m8TpXJZ6Ucndvdle2VVFZG
+	 SZ42R0oGoOQU/U+UUUbZHQs14KXDGSdL1bLcBUxfisRD+8TabEc+UhiA9IfGF5Kr4nSUv
+	 2GQXo9hqE1EwvnOJhsT9CtqjaJl/fH7QYKGM494LKz3I1EgPhFxuoket6Tz2ZFhRdAg46
+	 +yLuWN19FzyZBRfEOGBdNOgKo0CF0cA0wF41dTxGBA93y1VgUWwrMy6G99Q1K85/QbGN/
+	 nME7ekY0pgStgIWmPO3TGN3PmfaG26OurXCsiULREDVmNB9HycCUvdJi6TUq5YXxeWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPOZS6oD;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UGecLavu;
 	arc=none smtp.remote-ip=192.198.163.8
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4AD606A32F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:44:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D4AD606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864E7606A32D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:44:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 864E7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPOZS6oD
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UGecLavu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797399880; x=1828935880;
+  t=1797399878; x=1828935878;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Fw6l3bU3hr/IRRVlyhdZXCGC/hWVLM2pjZ761ghyAy0=;
-  b=dPOZS6oDXPDEOgJ4Z9Ntrb1mgs4eZcysYi7AxunFiSQ+kbiQnUqfaR8p
-   GunUi5gcN5eVi6nLikxffGH+j/DS0qtB+XZnijjPQA1YQjV6LFdZRdWnu
-   AwImzRaHQ3R7I3BvHMNCUGxgQHvVKRcprjOjdXOsffRkXo5VUnIIgtddC
-   MZZCFd1bz9J5kcrZDyvtQXJqy6Zv6X2Di2feHWeuUJEK08qsi0yCDFeoO
-   zuqLVa9eTBn0rQZaU3SywVzcK96MngdKD14yrB/WpOW+XapKvHXoZN5GS
-   Kswkh2hro47SNzwBH2adn2RZ+yLT1wsm3YhqwdBMUJaeeLP2GapjActDZ
-   A==;
-X-CSE-ConnectionGUID: oUf+PUutQ1qR1BOWBzw0ww==
-X-CSE-MsgGUID: gSRaSxmZTRyC2EL7K36EMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354526"
+  bh=55RmGc6Uu7x89MhgHxeectYOAlR1lrfKLrxiWcsYDG8=;
+  b=UGecLavu614796VvVV8X7vHJJihCVy2JQW+nqIdqzAlfSEDW8cOC4Gxc
+   ik9ugpzdR3s/iWfDSTyo/BDWQGJZ3yeVs7qxN171sWZsAYuH8raob8E7M
+   x9PtgZnxcVZCEuxNQ09akzlJJZfeoowaONbJZ/wRWf7Jrva5sw/MUM4XM
+   B2rot2P0iLF8ujuCOE0Lm8OOuyTmTEx2fVxpBQGdhlkS0eulUn2R1WqA0
+   j5gC4x4O+Z+fBJjUlPbOjLNTdPFqUH64Yxou017Z7dYnAbxuH2KQva461
+   wyAOvweR+/kfDT/cI09FafT7fKV8zSVkVPYBYDFPugjBbphHWyeZhldww
+   Q==;
+X-CSE-ConnectionGUID: vlgI7BkbRVmzP1oFPx4e/w==
+X-CSE-MsgGUID: VakLHuK+Tp6HlIqQWSZnww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354473"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6354526"
+   d="scan'208";a="6354473"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
   by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:36 -0800
-X-CSE-ConnectionGUID: 7IsX1hckT9m1MD49ywJksA==
-X-CSE-MsgGUID: deflBq3VShOTZ61NW0wl7A==
+X-CSE-ConnectionGUID: 3hvZeTMIQyGmaXa1YiSjSA==
+X-CSE-MsgGUID: SVb5dTkxSuSi2b/6RS/ujA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17339209"
+   d="scan'208";a="17339185"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:36 -0800
 From: Matthew Brost <matthew.brost@intel.com>
@@ -77,9 +77,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v9 12/29] drm/xe: Add xe_migrate_copy_defrag() for on-GPU defrag copies
-Date: Tue, 15 Dec 2026 21:44:12 -0800
-Message-Id: <20261216054429.1443990-13-matthew.brost@intel.com>
+Subject: [PATCH v9 04/29] drm/ttm: Introduce ttm_pool_alloc_iter for __ttm_pool_alloc()
+Date: Tue, 15 Dec 2026 21:44:04 -0800
+Message-Id: <20261216054429.1443990-5-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
@@ -95,39 +95,31 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add xe_migrate_copy_defrag(), a copy helper for the upcoming page
-defragmentation path where a single BO has its backing reallocated at a
-more beneficial page order and its contents must be relocated from the
-old pages to the new ones entirely on the GPU.
+__ttm_pool_alloc() walks the page orders in a single loop whose body is
+about to grow several defragmentation phases (reusing old pages, a move
+budget, out-of-lock preallocation and fault injection). Left inline these
+interleave into one deeply nested block of gotos and combinatorial
+conditionals that is hard to follow and extend.
 
-The contents are relocated in up to two passes:
-
- - Data pass (always): copy the data pages verbatim. The pages are
-   mapped without the compression PAT, so the (possibly compressed)
-   bytes are copied as-is rather than being decompressed and
-   recompressed, and no CCS aux copy is appended.
-
- - CCS pass (need_ccs): copy the CCS aux (compression) state. Both the
-   old and new data pages are mapped with the compression PAT so the
-   copy engine accesses the aux state indirectly, issuing one
-   indirect -> indirect XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
-
-The two passes are issued separately because they require opposite
-compression PAT settings on the data page mappings (cleared for the
-verbatim data copy, set for the indirect CCS access), which a single
-mapping cannot satisfy. Both passes run in order on the same migrate
-queue and are captured by the returned fence.
-
-The source pages are passed explicitly via an sg_table argument (the
-old, still populated backing) since they no longer match the BO's
-current backing. The boolean arguments to __xe_migrate_copy() are replaced
-by a single enum xe_migrate_copy_mode, since the copy variants are
-mutually exclusive.
+Factor the loop's working state into a struct ttm_pool_alloc_iter and
+pull the per-order page acquisition and order-fallback into small phase
+helpers, so the main loop reads as a short sequence of named steps. This
+is a pure refactor with no functional change; subsequent patches extend
+the iterator with their defrag phases rather than nesting more logic into
+the loop.
 
 v4:
- - s/struct xe_migrate_copy_flags/enum xe_migrate_copy_mode (Niranjana)
+ - Drop restore field from iterator (Niranjana)
 v5:
- - non-interruptible comment (Niranjana)
+ - Drop kernel style comment (Sashiko)
+v7:
+ - Drop page from iterator, return it from
+   ttm_pool_iter_acquire_page() (Natalie)
+v8:
+ - Drop beneficial_order from the iterator with the removal of
+   TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED (Sashiko)
+v9:
+ - Drop unused alloc field from the iterator (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -145,266 +137,179 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_migrate.c | 136 ++++++++++++++++++++++++++++----
- drivers/gpu/drm/xe/xe_migrate.h |   8 ++
- 2 files changed, 130 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/ttm/ttm_pool.c | 131 +++++++++++++++++++++++----------
+ 1 file changed, 91 insertions(+), 40 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-index 45096d3db817..fd3fa50a8838 100644
---- a/drivers/gpu/drm/xe/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/xe_migrate.c
-@@ -1340,15 +1340,50 @@ static bool is_devmem(struct xe_bo *bo, struct ttm_resource *res)
- 	return true;
+diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+index 1753529b9a01..63b617bc888d 100644
+--- a/drivers/gpu/drm/ttm/ttm_pool.c
++++ b/drivers/gpu/drm/ttm/ttm_pool.c
+@@ -862,16 +862,88 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
+ 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
  }
  
-+/**
-+ * enum xe_migrate_copy_mode - Mode for __xe_migrate_copy()
-+ * @XE_MIGRATE_COPY_NORMAL: Regular copy of data (and CCS aux state if needed).
-+ * @XE_MIGRATE_COPY_CCS_ONLY: Only copy the CCS aux state, aliasing the
-+ * destination data mapping to the source (used when the data pages are shared
-+ * between src/dst).
-+ * @XE_MIGRATE_COPY_VRAM_RESOLVE: Decompression (VRAM -> system) resolve;
-+ * always uses the compression PAT index for the data copy.
-+ * @XE_MIGRATE_COPY_DEFRAG_DATA: Defrag move pass that copies the data pages
-+ * between two distinct page sets (old @src_sg pages -> new pages) without
-+ * touching the CCS aux state. The data pages are mapped without the
-+ * compression PAT so the (possibly compressed) bytes are copied verbatim
-+ * rather than being decompressed and recompressed, and no CCS aux copy is
-+ * appended; the aux state is migrated separately by the
-+ * @XE_MIGRATE_COPY_DEFRAG_CCS pass.
-+ * @XE_MIGRATE_COPY_DEFRAG_CCS: Defrag move pass that migrates only the CCS aux
-+ * state between two distinct page sets (old @src_sg pages -> new pages). The
-+ * data blit is skipped (the data was copied by the
-+ * @XE_MIGRATE_COPY_DEFRAG_DATA pass) and both the source and destination data
-+ * pages are mapped with the compression PAT so the aux state is copied
-+ * indirect -> indirect. The two defrag passes need opposite compression PAT
-+ * settings, which is why they cannot be combined.
++/*
++ * struct ttm_pool_alloc_iter - Working state for the __ttm_pool_alloc() loop
++ *
++ * Bundles the immutable inputs and the mutable per-order state that the
++ * allocation phase helpers share, so the main loop reads as a short sequence
++ * of named phases rather than one deeply nested block.
 + */
-+enum xe_migrate_copy_mode {
-+	XE_MIGRATE_COPY_NORMAL,
-+	XE_MIGRATE_COPY_CCS_ONLY,
-+	XE_MIGRATE_COPY_VRAM_RESOLVE,
-+	XE_MIGRATE_COPY_DEFRAG_DATA,
-+	XE_MIGRATE_COPY_DEFRAG_CCS,
++struct ttm_pool_alloc_iter {
++	/* Immutable for the duration of the allocation. */
++	struct ttm_pool *pool;
++	struct ttm_tt *tt;
++	const struct ttm_operation_ctx *ctx;
++	gfp_t gfp_flags;
++
++	/* Mutated as the loop walks the orders. */
++	unsigned int order;
++	enum ttm_caching page_caching;
++	bool allow_pools;
 +};
 +
- static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 					   struct xe_bo *src_bo,
- 					   struct xe_bo *dst_bo,
- 					   struct ttm_resource *src,
- 					   struct ttm_resource *dst,
--					   bool copy_only_ccs,
--					   bool is_vram_resolve,
-+					   struct sg_table *src_sg,
-+					   enum xe_migrate_copy_mode mode,
- 					   bool intr)
- {
-+	bool copy_only_ccs = mode == XE_MIGRATE_COPY_CCS_ONLY;
-+	bool is_vram_resolve = mode == XE_MIGRATE_COPY_VRAM_RESOLVE;
-+	bool defrag_copy = mode == XE_MIGRATE_COPY_DEFRAG_DATA;
-+	bool defrag_ccs = mode == XE_MIGRATE_COPY_DEFRAG_CCS;
- 	struct xe_gt *gt = m->tile->primary_gt;
- 	struct xe_device *xe = gt_to_xe(gt);
- 	struct dma_fence *fence = NULL;
-@@ -1364,10 +1399,13 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 	bool src_is_vram = is_devmem(src_bo, src);
- 	bool dst_is_vram = is_devmem(dst_bo, dst);
- 	bool type_device = src_bo->ttm.type == ttm_bo_type_device;
--	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe);
-+	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe) &&
-+		!defrag_copy;
- 	bool copy_ccs = xe_device_has_flat_ccs(xe) &&
--		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo);
--	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram);
-+		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo) &&
-+		!defrag_copy;
-+	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram) &&
-+		!defrag_ccs && !defrag_copy;
- 
- 	/*
- 	 * For decompression operation, always use the compression PAT index.
-@@ -1378,6 +1416,12 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 			    xe_device_has_flat_ccs(xe) &&
- 			    GRAPHICS_VER(xe) >= 20 && src_is_vram && !dst_is_vram);
- 
-+	/*
-+	 * The defrag CCS pass migrates the aux state from the old pages
-+	 * (@src_sg) to the new pages with both sides accessed indirectly, so
-+	 * keep both src_is_pltt and dst_is_pltt set (no direct staging side).
-+	 */
++/*
++ * Acquire a single page for the current order. Tries a same-order pool page,
++ * then a fresh system allocation.
++ *
++ * Returns the page, or NULL on failure.
++ */
++static struct page *ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
++{
++	struct ttm_pool_type *pt;
++	struct page *p;
 +
- 	/* Copying CCS between two different BOs is not supported yet. */
- 	if (XE_WARN_ON(copy_ccs && src_bo != dst_bo))
- 		return ERR_PTR(-EINVAL);
-@@ -1386,7 +1430,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		return ERR_PTR(-EINVAL);
- 
- 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
--		xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
-+		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo), 0, size, &src_it);
- 	else
- 		xe_res_first(src, 0, size, &src_it);
- 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
-@@ -1395,7 +1439,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		xe_res_first(dst, 0, size, &dst_it);
- 
- 	if (copy_system_ccs)
--		xe_res_first_sg(xe_bo_sg(src_bo), xe_bo_ccs_pages_start(src_bo),
-+		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo),
-+				xe_bo_ccs_pages_start(src_bo),
- 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
- 				&ccs_it);
- 
-@@ -1446,7 +1491,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		}
- 
- 		/* Add copy commands size here */
--		batch_size += ((copy_only_ccs) ? 0 : emit_copy_cmd_len(xe)) +
-+		batch_size += ((copy_only_ccs || defrag_ccs) ? 0 :
-+			       emit_copy_cmd_len(xe)) +
- 			((needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
- 
- 		bb = __xe_bb_new(gt, batch_size, usm, !fence && intr);
-@@ -1458,13 +1504,15 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		if (src_is_vram && xe_migrate_allow_identity(src_L0, &src_it))
- 			xe_res_next(&src_it, src_L0);
- 		else
--			emit_pte(m, bb, src_L0_pt, src_is_vram, copy_system_ccs || use_comp_pat,
-+			emit_pte(m, bb, src_L0_pt, src_is_vram,
-+				 copy_system_ccs || use_comp_pat || defrag_ccs,
- 				 &src_it, src_L0, src);
- 
- 		if (dst_is_vram && xe_migrate_allow_identity(src_L0, &dst_it))
- 			xe_res_next(&dst_it, src_L0);
- 		else if (!copy_only_ccs)
--			emit_pte(m, bb, dst_L0_pt, dst_is_vram, copy_system_ccs,
-+			emit_pte(m, bb, dst_L0_pt, dst_is_vram,
-+				 copy_system_ccs || defrag_ccs,
- 				 &dst_it, src_L0, dst);
- 
- 		if (copy_system_ccs)
-@@ -1473,7 +1521,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		bb->cs[bb->len++] = MI_BATCH_BUFFER_END;
- 		update_idx = bb->len;
- 
--		if (!copy_only_ccs)
-+		if (!copy_only_ccs && !defrag_ccs)
- 			emit_copy(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0, XE_PAGE_SIZE);
- 
- 		if (needs_ccs_emit)
-@@ -1560,7 +1608,66 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
- 				  bool copy_only_ccs,
- 				  bool intr)
- {
--	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, copy_only_ccs, false, intr);
-+	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, NULL,
-+				 copy_only_ccs ? XE_MIGRATE_COPY_CCS_ONLY :
-+				 XE_MIGRATE_COPY_NORMAL, intr);
++	/* Try to allocate a page from a pool if one exists. */
++	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
++	if (pt && it->allow_pools) {
++		p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
++		if (p)
++			return p;
++	}
++
++	/*
++	 * If that fails or previously failed, allocate from system. Note that
++	 * this also disallows additional pool allocations using write-back
++	 * cached pools of the same order.
++	 */
++	it->page_caching = ttm_cached;
++	it->allow_pools = false;
++	return ttm_pool_alloc_page(it->pool, it->gfp_flags, it->order,
++				   it->ctx->beneficial_reclaim_backoff);
 +}
 +
-+/**
-+ * xe_migrate_copy_defrag() - Migrate a BO's backing to a reallocated page set.
-+ * @m: The migration context.
-+ * @bo: The buffer object being defragmented. Both @src and @dst belong to @bo.
-+ * @src: The source TTM resource (the old backing).
-+ * @dst: The dst TTM resource (the freshly reallocated backing).
-+ * @src_sg: Scatter-gather table of the source (old) backing pages.
-+ * @need_ccs: Whether the BO has CCS aux state that must be migrated too.
++/*
++ * The current order could not be satisfied. Lower it and retry. Chunks that end
++ * up below the beneficial order are accounted as sub-optimal on commit.
 + *
-+ * Used by the defrag path where a single BO has its backing reallocated at a
-+ * more beneficial page order. The contents are relocated from the old pages
-+ * (@src_sg) to the new pages (the BO's current backing) entirely on the GPU,
-+ * in up to two passes:
-+ *
-+ *  - Data pass (always): copy the data pages verbatim. The pages are mapped
-+ *    without the compression PAT, so the (possibly compressed) bytes are copied
-+ *    as-is rather than being decompressed and recompressed, and no CCS aux copy
-+ *    is appended.
-+ *
-+ *  - CCS pass (@need_ccs): copy the CCS aux (compression) state. Both the old
-+ *    and new data pages are mapped with the compression PAT so the copy engine
-+ *    accesses the aux state indirectly, issuing one indirect -> indirect
-+ *    XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
-+ *
-+ * The two passes are issued separately because they require opposite
-+ * compression PAT settings on the data page mappings (cleared for the verbatim
-+ * data copy, set for the indirect CCS access), which a single mapping cannot
-+ * satisfy. Both passes run in order on the same migrate queue.
-+ *
-+ * Always run non-interruptible as defrag are issued from a work queue.
-+ *
-+ * Return: Pointer to a dma_fence representing the last copy batch, or an error
-+ * pointer on failure.
++ * Returns 0 to retry the (lowered) order, or a negative errno.
 + */
-+struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
-+					 struct xe_bo *bo,
-+					 struct ttm_resource *src,
-+					 struct ttm_resource *dst,
-+					 struct sg_table *src_sg,
-+					 bool need_ccs)
++static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
 +{
-+	struct dma_fence *fence2, *fence =
-+		__xe_migrate_copy(m, bo, bo, src, dst, src_sg,
-+				  XE_MIGRATE_COPY_DEFRAG_DATA, false);
++	if (!it->order)
++		return -ENOMEM;
 +
-+	if (IS_ERR(fence) || !need_ccs)
-+		return fence;
++	it->order--;
++	it->page_caching = it->tt->caching;
++	it->allow_pools = true;
 +
-+	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_sg,
-+				   XE_MIGRATE_COPY_DEFRAG_CCS, false);
-+	if (IS_ERR(fence2))
-+		dma_fence_wait(fence, false);
-+	dma_fence_put(fence);
++	return 0;
++}
 +
-+	return fence2;
- }
- 
- /**
-@@ -1569,7 +1676,7 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
-  * @bo: The buffer object to resolve
-  * @res: The reservation object
-  *
-- * Wrapper around __xe_migrate_copy() with is_vram_resolve set to true
-+ * Wrapper around __xe_migrate_copy() with XE_MIGRATE_COPY_VRAM_RESOLVE
-  * to trigger decompression if needed.
-  *
-  * Return: A dma_fence that signals on completion, or an ERR_PTR on failure.
-@@ -1578,7 +1685,8 @@ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
- 				     struct xe_bo *bo,
- 				     struct ttm_resource *res)
+ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			    const struct ttm_operation_ctx *ctx,
+ 			    struct ttm_pool_alloc_state *alloc,
+ 			    struct ttm_pool_tt_restore *restore)
  {
--	return __xe_migrate_copy(m, bo, bo, res, res, false, true, true);
-+	return __xe_migrate_copy(m, bo, bo, res, res, NULL,
-+				 XE_MIGRATE_COPY_VRAM_RESOLVE, true);
- }
+-	enum ttm_caching page_caching;
++	struct ttm_pool_alloc_iter it = {
++		.pool = pool,
++		.tt = tt,
++		.ctx = ctx,
++		.page_caching = tt->caching,
++		.allow_pools = true,
++	};
+ 	gfp_t gfp_flags = GFP_USER;
+ 	pgoff_t caching_divide;
+-	unsigned int order;
+-	bool allow_pools;
+ 	struct page *p;
+ 	int r;
  
- /**
-diff --git a/drivers/gpu/drm/xe/xe_migrate.h b/drivers/gpu/drm/xe/xe_migrate.h
-index 0bf94f5b388d..70451392e0a7 100644
---- a/drivers/gpu/drm/xe/xe_migrate.h
-+++ b/drivers/gpu/drm/xe/xe_migrate.h
-@@ -11,6 +11,7 @@
- struct dma_fence;
- struct drm_pagemap_addr;
- struct iosys_map;
-+struct sg_table;
- struct ttm_resource;
+@@ -889,49 +961,28 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	else
+ 		gfp_flags |= GFP_HIGHUSER;
  
- struct xe_bo;
-@@ -59,6 +60,13 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
- 				  bool copy_only_ccs,
- 				  bool intr);
+-	page_caching = tt->caching;
+-	allow_pools = true;
+-	for (order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
+-	     alloc->remaining_pages;
+-	     order = ttm_pool_alloc_find_order(order, alloc)) {
+-		struct ttm_pool_type *pt;
++	it.gfp_flags = gfp_flags;
  
-+struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
-+					 struct xe_bo *bo,
-+					 struct ttm_resource *src,
-+					 struct ttm_resource *dst,
-+					 struct sg_table *src_sg,
-+					 bool need_ccs);
+-		/* First, try to allocate a page from a pool if one exists. */
+-		p = NULL;
+-		pt = ttm_pool_select_type(pool, page_caching, order);
+-		if (pt && allow_pools)
+-			p = ttm_pool_type_take(pt, ttm_pool_nid(pool));
+-
+-		/*
+-		 * If that fails or previously failed, allocate from system.
+-		 * Note that this also disallows additional pool allocations using
+-		 * write-back cached pools of the same order. Consider removing
+-		 * that behaviour.
+-		 */
+-		if (!p) {
+-			page_caching = ttm_cached;
+-			allow_pools = false;
+-			p = ttm_pool_alloc_page(pool, gfp_flags, order,
+-						ctx->beneficial_reclaim_backoff);
+-		}
+-		/* If that fails, lower the order if possible and retry. */
++	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
++	     alloc->remaining_pages;
++	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
++		/* Acquire a page (pool / system) for this order. */
++		p = ttm_pool_iter_acquire_page(&it);
+ 		if (!p) {
+-			if (order) {
+-				--order;
+-				page_caching = tt->caching;
+-				allow_pools = true;
+-				continue;
+-			}
+-			r = -ENOMEM;
+-			goto error_free_all;
++			r = ttm_pool_iter_lower_order(&it);
++			if (r)
++				goto error_free_all;
++			continue;
+ 		}
+-		r = ttm_pool_page_allocated(pool, order, p, page_caching, alloc,
+-					    restore);
 +
- struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
- 				     struct xe_bo *bo,
- 				     struct ttm_resource *res);
++		r = ttm_pool_page_allocated(pool, it.order, p, it.page_caching,
++					    alloc, restore);
+ 		if (r)
+ 			goto error_free_page;
+ 
+ 		if (ttm_pool_restore_valid(restore)) {
+-			r = ttm_pool_restore_commit(restore, tt->backup, ctx, alloc);
++			r = ttm_pool_restore_commit(restore, tt->backup, ctx,
++						    alloc);
+ 			if (r)
+ 				goto error_free_all;
+ 		}
+@@ -947,7 +998,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	return 0;
+ 
+ error_free_page:
+-	ttm_pool_free_page(pool, page_caching, order, p, false);
++	ttm_pool_free_page(pool, it.page_caching, it.order, p, false);
+ 
+ error_free_all:
+ 	if (tt->restore)
 -- 
 2.34.1
 
