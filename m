@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406299;
-	b=ps+mhMEqpGNYusIm9QZUgjPPer5WVQKovFVTsGGy+HSpfJUFZFHyetOAAhOzaBOJXmr1
-	 Ubmx0EgUExXDjQj61G6hYTaqXM0dPxXgXimeds6IIr9mcopDUKuec3T4wEwigNRfMT+A7
-	 yssw4KbhO2eu5JXYZ6sblI98spKqSzoxJaYJk1661tpComWZQQx0C7+jPhkM/QVkeW+tl
-	 v/efwJXFGP7VGlhPqkxJRP4LOg09uVzQbzL14MYxYKTrDZRMu0BiAgzepiXxYtd4n/rC+
-	 F18eIB3Y4xB7gtMnJO/FTc1J7nFNoW2DmzeFQ6mpncqIv4T+2ggwNDroe5hY4uDUl5Q==
+	t=1797406296;
+	b=VkBU9Eoyq2VAAlSHW394qZF6pFRllkSHN01kLqG0xZUl++r/KZ+mGJOL5SJEePXgyTr6
+	 PXhQ9mhDsX7K05Z0fcty9sMYy2nFZE/3E/Szv/NQIC3GU5WeNQJjRSvBD2dWtySXrj6js
+	 yi9DiRDw0bwlFDEuF17DEmqDSWIbrjzErsAmnUp4eIuIXIEStominW8lXt+9WK0AsPm6J
+	 cEc97rndMg/Bqb6uHYX+nDVNuiEHdLKK/08USOY4Zlhb8ONU2IV4m9gm5NXzTiNggOPVa
+	 fitWALITqDlXcvASMc64cMKZiLnSKeABPFnsdmMprruXcUqigftJjLB27Hi80SZsr+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406299;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=V+PnyGNnahFYk+q/UYs83NVmcqMWjcFcO/QmI0IYouA=;
-	b=uoH3bD+lu7aNseA4+atXiIo+2yqw6pcR12epTPx0JtTt/+HHw0TAuJQywZfiaqjYMqvg
-	 jqJH6P1j9vTJUyWkoScjQhW6JhJo/+nXN0sqQ1GH9GUdrXPylfQ4aTpSYGX/nqFGwGb1s
-	 0gKC9FEzwA0uqezVtI8w0XbIDBosVuXtFbMXLxZrbPA8iCe669hssPoQA2LZjeyXLkgB9
-	 bYyOKgA8+QF6lFUcDIbGBmCP171HCnETZiAp13rBPxIV56toogMAnR3OMKX2ic9VhXgqR
-	 TMow/y4wsgGwil0EQPz4pNGcMQ5AA9K1ixD3bFAcDXwNC4ulCVhUHOOPL16sU1q37Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406296;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vVfF774a4q7T1zof2ibJ04nmiQcU37Lonhv4YpMwsRY=;
+	b=5YysDXHayjVjNNRIX143UH4EHds4r6NXVViR8+wkWkgxxl2C1iSyuPjvSmfNjk+ClL9M
+	 pdbxEOj5zq3SxQvO3TEdfY0D/oZfQnNcIL7vVD9RV1XFMOROghepxyMKcSrTC4ZgRq4Po
+	 +q+ySJFiZ+ZZfOhN55AFELh/2EMuOH4CawBpoqrXevUSQmngHuios5/QUu+T70XFGb0iQ
+	 GtrT5w7PbffosSSZyuT+Cs+p8EWDxbe4c1e1AjLdv4kWJ1L8Mxsubi4kFkvghZy638osM
+	 bY7m77kXcQaBG0zB2gIGRX4E6irQMw3/mDYirCTuuUVgQclL9F2YDoWzXK6KHchGNrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="QIwhw/Is";
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiifTzJ4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CEA606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE27606A31D;
 	Wed, 16 Dec 2026 07:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CEA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QIwhw/Is
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=V+
-	PnyGNnahFYk+q/UYs83NVmcqMWjcFcO/QmI0IYouA=; b=QIwhw/IsYkFigu+ic4
-	13kUQDQvIUBERLJzsD0yMr7ln6xiwdUU38pxjIzUXxFtou5KDV6IIoHEVQuAhlUY
-	6P+bh1B70cczoBlfYKnVT6E9byCwcaHibQq2QBlFZocRGNe2u2za97Vb5qFYehr3
-	b4ZImTkWzmaPbUy6G1iPuUgt8=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3n5Q+PiJr6+LpQA--.25869S2;
-	Wed, 16 Dec 2026 15:31:11 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Richard Weinberger <richard@nod.at>,
-	Zhihao Cheng <chengzhihao1@huawei.com>
-Cc: linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] ubifs: cancel write-buffer timers before stopping background thread
-Date: Wed, 16 Dec 2026 15:31:10 +0800
-Message-ID: <20261216073110.406894-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <8cc7ddeb-806c-4f05-b9fe-944bf76ac8dc@huawei.com>
-References: <8cc7ddeb-806c-4f05-b9fe-944bf76ac8dc@huawei.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiifTzJ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D939B1F00936;
+	Wed, 16 Dec 2026 07:31:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797406295;
+	bh=vVfF774a4q7T1zof2ibJ04nmiQcU37Lonhv4YpMwsRY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=eiifTzJ4/zwX/0+USSqedrKTTrMtmMJVx4yurT5nlD+CP04Xq+iwthAuDDKjfirTr
+	 uSMxzNgUxWDykrAX7tQV0UTvSGS/h8oIRKruHiVWBTqFAYVbtaUSghf1Md8+Q3WYeb
+	 KHWjwkQgHIV+F/X+bUcqGh2ZR3H+Hu+9DyaoXjCWK9yOyjobvg4elK9Xlq9IuQ4AuY
+	 uGKe9t2d94AqORdTwT9+eQ0Wx8dYQuwqhs1zPyWBk2Z0UZ8gHCXP9KdMVGw/51XTqu
+	 3fIXNIekZ5ZdPlh17G9kEfQHp2TUds64Sh8Tod4t9rjqesHuCC4pw2T9r+NCdgBEl3
+	 PflzAI0WhW0xg==
+Message-ID: <fd82b37c-a58d-468c-91df-87a7992cb47d@kernel.org>
+Date: Wed, 16 Dec 2026 08:31:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,224 +51,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n5Q+PiJr6+LpQA--.25869S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Ar15CF1UWw1DJw48GF18Grg_yoWxKr1fpF
-	W2yry3JF48Gay29Fn5W3Z5ua4Fqr4kG3W3Cr48J3WfA39Iyr12qay5Kr1FvF47KFZ7Ca12
-	9r18WwnrWF4UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jehFxUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gADU2siPkCSMgAA3p
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
+ PMI8998 haptics child node
+To: Lee Jones <lee@kernel.org>
+Cc: David Heidelberg <david@ixit.cz>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>,
+ Alexey Minnekhanov <alexeymin@minlexx.ru>
+References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
+ <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
+ <20261207-proud-valiant-mamba-12ef61@quoll>
+ <20261215172315.GB87716@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261215172315.GB87716@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-During an authenticated read/write recovery mount or remount,
-mount_ubifs() and ubifs_remount_rw() call ubifs_recover_size(c, false)
-after ubifs_rcvry_gc_commit(). Writing updated inode nodes to the journal
-arms the BASEHD write-buffer hrtimer, whose callback wakes c->bgt.
+On 15/12/2026 18:23, Lee Jones wrote:
+> On Mon, 07 Dec 2026, Krzysztof Kozlowski wrote:
+> 
+>> On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
+>>> The haptics child node currently validates only against the
+>>> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
+>>> which describes the older haptics module in PMI8998 with a different
+>>> register layout.
+>>>
+>>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>>
+>> Probably the Same comment as before - this depends on the previous patch
+>> so your cover letter, or better this changelog, must clearly state that.
+> 
+> So am I taking this yet, or holding out for something?
+> 
 
-If ubifs_recover_size() fails on a subsequent inode, or if
-ubifs_fill_super() later fails (for example, in ubifs_iget(UBIFS_ROOT_INO))
-and falls through to ubifs_umount(), the cleanup paths currently free
-orphans, journal state, and LPT structures (which bud_wbuf_callback()
-updates via c->bgt) before stopping c->bgt, and free c->jheads in
-free_wbufs() without canceling armed write-buffer timers.
+I think you should not take it, but this should wait.
 
-Extract ubifs_cancel_wbuf_timers() from ubifs_bg_wbufs_sync()'s
-out_timers path and call it before stopping c->bgt at mount_ubifs()'s
-out_orphans label, in ubifs_umount(), in ubifs_put_super() (removing the
-redundant open-coded hrtimer_cancel() loop), and at ubifs_remount_rw()'s
-out label before freeing recovery/mount structures. In addition, move
-c->bgt creation after ubifs_mount_orphans() in mount_ubifs() and drop
-the now-unused out_wbufs label and kthread_stop() at out_master:.
-
-Found by LLM-assisted static analysis. Verified in QEMU with nandsim,
-UBIFS authentication, failslab, KASAN, LOCKDEP, and DEBUG_OBJECTS.
-
-Fixes: 1e76592f2c32 ("ubifs: Do not update inode size in-place in authenticated mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v2 -> v3:
-- Move c->bgt initialization in mount_ubifs() between ubifs_mount_orphans()
-  and if (!c->ro_mount) and remove kthread_stop(c->bgt) from out_master:
-  (Zhihao Cheng).
-- Keep c->ro_mount = 1 in its original position at out: in
-  ubifs_remount_rw() (Zhihao Cheng).
-- Call ubifs_cancel_wbuf_timers(c) before kthread_stop(c->bgt) in
-  ubifs_put_super() and drop the redundant else hrtimer_cancel() loop
-  (Sashiko AI review, Zhihao Cheng).
-
-v1 -> v2:
-- Extract ubifs_cancel_wbuf_timers() using wbuf->io_mutex and
-  cancel_wbuf_timer_nolock() instead of calling hrtimer_cancel() directly
-  (Zhihao Cheng).
-- Cancel wbuf timers and stop c->bgt at mount_ubifs() out_orphans:, in
-  ubifs_umount(), and before tearing down mount state in ubifs_remount_rw().
-- Fix the Fixes tag to 1e76592f2c32 and add QEMU authentication-mode
-  reproducer verification results.
-
-v2: https://lore.kernel.org/r/20261215080850.363967-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261214132501.227820-1-zihengw03@163.com
- fs/ubifs/io.c    | 16 +++++++++++++++-
- fs/ubifs/super.c | 45 +++++++++++++++++++++++----------------------
- fs/ubifs/ubifs.h |  1 +
- 3 files changed, 39 insertions(+), 23 deletions(-)
-
-diff --git a/fs/ubifs/io.c b/fs/ubifs/io.c
-index 6c6d68242..3d1c4c0d6 100644
---- a/fs/ubifs/io.c
-+++ b/fs/ubifs/io.c
-@@ -706,6 +706,21 @@ int ubifs_bg_wbufs_sync(struct ubifs_info *c)
- 
- out_timers:
- 	/* Cancel all timers to prevent repeated errors */
-+	ubifs_cancel_wbuf_timers(c);
-+	return err;
-+}
-+
-+/**
-+ * ubifs_cancel_wbuf_timers - cancel write-buffer timers for all journal heads.
-+ * @c: UBIFS file-system description object
-+ */
-+void ubifs_cancel_wbuf_timers(struct ubifs_info *c)
-+{
-+	int i;
-+
-+	if (!c->jheads)
-+		return;
-+
- 	for (i = 0; i < c->jhead_cnt; i++) {
- 		struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
- 
-@@ -713,7 +728,6 @@ int ubifs_bg_wbufs_sync(struct ubifs_info *c)
- 		cancel_wbuf_timer_nolock(wbuf);
- 		mutex_unlock(&wbuf->io_mutex);
- 	}
--	return err;
- }
- 
- /**
-diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
-index 389727868..373feaf8d 100644
---- a/fs/ubifs/super.c
-+++ b/fs/ubifs/super.c
-@@ -1317,19 +1317,6 @@ static int mount_ubifs(struct ubifs_info *c)
- 	if (err)
- 		goto out_cbuf;
- 
--	sprintf(c->bgt_name, BGT_NAME_PATTERN, c->vi.ubi_num, c->vi.vol_id);
--	if (!c->ro_mount) {
--		/* Create background thread */
--		c->bgt = kthread_run(ubifs_bg_thread, c, "%s", c->bgt_name);
--		if (IS_ERR(c->bgt)) {
--			err = PTR_ERR(c->bgt);
--			c->bgt = NULL;
--			ubifs_err(c, "cannot spawn \"%s\", error %d",
--				  c->bgt_name, err);
--			goto out_wbufs;
--		}
--	}
--
- 	err = ubifs_read_master(c);
- 	if (err)
- 		goto out_master;
-@@ -1403,6 +1390,19 @@ static int mount_ubifs(struct ubifs_info *c)
- 	if (err)
- 		goto out_orphans;
- 
-+	sprintf(c->bgt_name, BGT_NAME_PATTERN, c->vi.ubi_num, c->vi.vol_id);
-+	if (!c->ro_mount) {
-+		/* Create background thread */
-+		c->bgt = kthread_run(ubifs_bg_thread, c, "%s", c->bgt_name);
-+		if (IS_ERR(c->bgt)) {
-+			err = PTR_ERR(c->bgt);
-+			c->bgt = NULL;
-+			ubifs_err(c, "cannot spawn \"%s\", error %d",
-+				  c->bgt_name, err);
-+			goto out_orphans;
-+		}
-+	}
-+
- 	if (!c->ro_mount) {
- 		int lnum;
- 
-@@ -1570,6 +1570,11 @@ static int mount_ubifs(struct ubifs_info *c)
- 	list_del(&c->infos_list);
- 	spin_unlock(&ubifs_infos_lock);
- out_orphans:
-+	ubifs_cancel_wbuf_timers(c);
-+	if (c->bgt) {
-+		kthread_stop(c->bgt);
-+		c->bgt = NULL;
-+	}
- 	free_orphans(c);
- out_journal:
- 	destroy_journal(c);
-@@ -1578,9 +1583,6 @@ static int mount_ubifs(struct ubifs_info *c)
- out_master:
- 	kfree(c->mst_node);
- 	kfree(c->rcvrd_mst_node);
--	if (c->bgt)
--		kthread_stop(c->bgt);
--out_wbufs:
- 	free_wbufs(c);
- out_cbuf:
- 	kfree(c->cbuf);
-@@ -1618,6 +1620,7 @@ static void ubifs_umount(struct ubifs_info *c)
- 	list_del(&c->infos_list);
- 	spin_unlock(&ubifs_infos_lock);
- 
-+	ubifs_cancel_wbuf_timers(c);
- 	if (c->bgt)
- 		kthread_stop(c->bgt);
- 
-@@ -1801,12 +1804,13 @@ static int ubifs_remount_rw(struct ubifs_info *c)
- 
- out:
- 	c->ro_mount = 1;
--	vfree(c->orph_buf);
--	c->orph_buf = NULL;
-+	ubifs_cancel_wbuf_timers(c);
- 	if (c->bgt) {
- 		kthread_stop(c->bgt);
- 		c->bgt = NULL;
- 	}
-+	vfree(c->orph_buf);
-+	c->orph_buf = NULL;
- 	kfree(c->write_reserve_buf);
- 	c->write_reserve_buf = NULL;
- 	vfree(c->ileb_buf);
-@@ -1896,6 +1900,7 @@ static void ubifs_put_super(struct super_block *sb)
- 		 * First of all kill the background thread to make sure it does
- 		 * not interfere with un-mounting and freeing resources.
- 		 */
-+		ubifs_cancel_wbuf_timers(c);
- 		if (c->bgt) {
- 			kthread_stop(c->bgt);
- 			c->bgt = NULL;
-@@ -1932,10 +1937,6 @@ static void ubifs_put_super(struct super_block *sb)
- 				 */
- 				ubifs_err(c, "failed to write master node, error %d",
- 					  err);
--		} else {
--			for (i = 0; i < c->jhead_cnt; i++)
--				/* Make sure write-buffer timers are canceled */
--				hrtimer_cancel(&c->jheads[i].wbuf.timer);
- 		}
- 	}
- 
-diff --git a/fs/ubifs/ubifs.h b/fs/ubifs/ubifs.h
-index b85b45a05..e55d37cec 100644
---- a/fs/ubifs/ubifs.h
-+++ b/fs/ubifs/ubifs.h
-@@ -1760,6 +1760,7 @@ int ubifs_io_init(struct ubifs_info *c);
- void ubifs_pad(const struct ubifs_info *c, void *buf, int pad);
- int ubifs_wbuf_sync_nolock(struct ubifs_wbuf *wbuf);
- int ubifs_bg_wbufs_sync(struct ubifs_info *c);
-+void ubifs_cancel_wbuf_timers(struct ubifs_info *c);
- void ubifs_wbuf_add_ino_nolock(struct ubifs_wbuf *wbuf, ino_t inum);
- int ubifs_sync_wbufs_by_inode(struct ubifs_info *c, struct inode *inode);
- 
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
-
+Best regards,
+Krzysztof
