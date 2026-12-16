@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400402;
-	b=iLYq75BOmT1oC5LU9KCPm2LkrQvjrpLm7f1zHY5xcZxlRxy84PgIepnRMvwCy2balAH3
-	 gNnNSshE4CM6D0xcz1x3OBe3lqwX6PpH7DL8gBG6+WxtUE1j9BAvZyV54FL4+9F9z5Ncz
-	 Ewal7uFj0TmvfW6AZM88iJFflYmdW2645yHu/qf61svZM72pwMRjT4BSQBneCQVCoqDua
-	 E+8n1H5s5FfDASo+NcwNckJ80YRcWyjArxdeQ0ORLYIawc8+Azr5lr0+xIhF/G2B5W9O0
-	 oSyc/3NYlAqq2ATFOzxsjQf6oZW66IhiSCVFkleGHHAeIvRZRCcL7WzMzhgoc6I4RXw==
+	t=1797400404;
+	b=xUdReQAan8P10h6ilpwenGPQDjNoQ/IKuhcXxWFz0LgxDAUqNfW0/XZu+X0Xvy9GWZ+v
+	 6sPf+CkmPtyT644HjwkYo7cj0qGIxXjeoEgP5zKIC+p6TwJHnrCEcjWtYwcqdcKp7JaNI
+	 YHv+eAxjnOvnwPUbdXE/YRvpeACP82eM44FLz66WUxOoz9De4aknIQTCz+zyuT1SiOKwx
+	 Nv0a6ZlUuBttIxjaP7/6hRfGRP4OWmppH0T3ifFdLdOYlU0M44Ly6EBtg9dfmQ/xxPKL0
+	 Ma2Npppdq2TqoWrDiOYOp2rRdPJ4R6CqeuE7VkZ8bobd3MhNPeHCzz5ToFZPHDRt0yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400404;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=x9OEPHgeuU3ONW4mWK4ysp48D9gUO1lnYslLzbfWCXc=;
-	b=Y+soxGJWqB5yDXwtfJtfVOA4vJcVqms7U93+b6t9uZezdQXYivZaHLpcjQ32hld8MuHW
-	 CiuHbHCBh73xPZncu6NlkBly0k076PLcZitaCUN61ZvoPE1v/dj89JAjplJ2s/ekI3ElH
-	 fvXq5Ef6yfWwdL9AgR3fPeuMHX8C1RBzpvNXlwDPEsDyUyqEuKfPGSQPbCBMIrf4SG+g6
-	 yGi9bmtdI7+elMnWVmAjuNgBSqogtEc9dOUHTBjyrUHg8PW0YB8rZjD6AQLwTUzRPep2g
-	 ibCKRhHE9WPZYN45PAe1gsUmshqx2b9HYRsbaLBZoTm8fZXR8W7QZfa8/vzQoClKSig==
+	bh=VI8d1fOe3sTswAG/lEx4jFTFNkM4tHKjG89vMXKR9/w=;
+	b=grABWoAXzrLNR8Qs9iZZb1+vgGBYx6WU5IXR43R9ljJpH49NxUFZaWzXeAvdQFOjVEwC
+	 nFC8HT/UNtqaZE49xNOfP74FqP8/yFlYzi9gyHPa5o/J4um4Y5aGIl7FF6Efmdx2jiwn1
+	 o0TEFcGaLyPaxvMxPYF7Y49MyHbUsCKSe03CG5GHJIlzWjyJ2GDRLEa0CDH3YAsjn0BRJ
+	 RfBSPtAE40dLiiNWQ+LhRJabOafbMX6U27TRxPAXitZfl2rafsiRx7aiziWL0EuGb/Ome
+	 ZDs3YO/X87nbumlkiYpuyZpl6QmcVByVoMpIWGnn8ew/jYqZukPZ7u7XlcbEKQZuSHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="d9Ac/aPA";
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Tg/FvZ+n";
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542D1606A32C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542D1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E995606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:53:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E995606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d9Ac/aPA
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b608b74904so1467501c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:53:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tg/FvZ+n
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b6202bd4a2so4133234c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:53:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400401; x=1798005201; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400403; x=1798005203; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x9OEPHgeuU3ONW4mWK4ysp48D9gUO1lnYslLzbfWCXc=;
-        b=d9Ac/aPA9a2Km5te9IqmrF8FAQxw1ikIaa0sMuj5cQ8Cgq3kw9fAFSTxnFGOCd71Ux
-         I8LcTd3PxHoNwQTTqhOHC5UjgArMoL3xPD8hjHeEeMw+ElnBpSONJv30PVusOZioU2UG
-         7rTbiEnHX0f7XCdbNS7QavdSytMoZsbNF9XWovG40b2JQpm97+8/JSQFb24pRqK2zPAY
-         BghrpK/X1GKsJwVynn0qQ1aJUW7TbLltOmPgOjWe++F5xLtt4XZ4+gJz1cFlpWQLRSHX
-         hn/LCTyYtPsM/cc2tVULFYi3yXfakF81l1e4QuqZWvBebVgIUlkksPcCnGOvbIh+OL6Z
-         Ty8g==
+        bh=VI8d1fOe3sTswAG/lEx4jFTFNkM4tHKjG89vMXKR9/w=;
+        b=Tg/FvZ+nBQ7A1WZyLw/fDl28KQMB2VgBa3owPyda27v6vEmiy9bR7vGJONVbB0hh/c
+         eVNNArGNW4fdNV9t1dDGRI64zUkX6WdbjGif7ZFxNLaDturjjXCL+f8Zi/un1HqMxxHT
+         aOp2IUmBjcUbpJ4LxRpf56HM8jcWPZOeCwrChZZ5R/t6GicfnpSGri2YaOtix8EzNB09
+         7pW0Qpe96Y/wQEkRpMuSjx9kAyGVNQmQK5HHm+OknGsa0i3/TeEK3etU6vPJR6rjESFb
+         AlX/cIzBTr6P86yvSbgv9kHu2M5948Y1ktr4b14ljfZYV1HOubOWt2Nc3NC3rclHDwp/
+         Ez6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400401; x=1798005201;
+        d=1e100.net; s=20260707; t=1797400403; x=1798005203;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x9OEPHgeuU3ONW4mWK4ysp48D9gUO1lnYslLzbfWCXc=;
-        b=HkjxoL0UzgPZC4dxgCyKrFAnJUbdb3Hh77mJOX3unxPb8AR6aNLBI40TaAS7OBz67z
-         JGF6yzBnbyffrYM79zzE6YMFpQ32ImFFNt3H9VftqmY4cRzC10+uiiSu537bFQ2E54EG
-         zLyZNf5ewziecw0squ5VzyfiWwXEEk2xQ3ShhbPVO3dWHP+iOiQHJ3/daiQChD+j7PSz
-         I95KUS7mo101IYwFJWnTAQr87Mz5pxUyazM8N23OWrEkZ2E7SZHNhRJQt5kEKuHJV4k0
-         DOlGGZIF4okVeYP/2XBlnmP8vm4rzy68nz51vmShKjZwrQh84pY/XOAcb/6mwr0VQksT
-         gRhg==
-X-Forwarded-Encrypted: i=1; AL+hErH+8lBgfZnj6XKraIfw/BYHgo/AA6Oe7AsA2tL0CJ+ngA+xqihVCVQZ70k+9qvy65Ne8sTnzLnQfbniz2w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnsa6H72R6u4YJ7/573cBgoai5P1yyp98dEdWTEzU31bEAwXpA
-	Dm0hvKQ3CzIet6NrKaYsDpQlDqUV5j0+c4cxAlVO0MAeFNcKQtL26I/pi9imQKWBfDZk65P4NLZ
-	u70hSyxleNA==
-X-Received: from dlbts4-n1.prod.google.com ([2002:a05:7022:b044:10b0:1b5:330f:621d])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9c5:20b0:1b5:4401:9d69
- with SMTP id a92af1059eb24-1b8edb0d85bmr1000822c88.25.1797400401140; Tue, 15
- Dec 2026 21:53:21 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:52:50 -0800
+        bh=VI8d1fOe3sTswAG/lEx4jFTFNkM4tHKjG89vMXKR9/w=;
+        b=lcuK9G/JFVS6/4VJTUHMOJYALbHnF5FA4A15UQ/iWCQpEFvUtP5DlUq29/nle+biLD
+         zgPQ1zpJRI8kSESQjE50TC6FTrxpTZgXItDrczj1kUs3gFBU7yHqp2WeGABUW0Pkfjaw
+         Ocb634YrNtiesR1j3GWDVBSgOPziA/N3Z/BOdZT4E9cjnRGUpqGRhHkU9BztSnPQ/5mh
+         FquCG+GUmdyp4nBUOTxLRZgLeXd44e/HdK3sSZTkXF56hnd96S2zNSv42396jSxqPKmb
+         NPRG5/OhUuUgICUfa6OZ5Pjzd7XpYLssv1Dk7AQK39d+Tahd9YpLr26HJlSH46oxADkb
+         EGOg==
+X-Forwarded-Encrypted: i=1; AL+hErE/X1x6s94gB1efe7/RzVHFn1xDdU3As8vLj38hwHMFelQLSJ0us8WURJhr6ujLwdOmupfrgHZ7BhQI8qI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcXzvdUR4meb1La2Mql0nsJj8z2K04ldtHUmlPigZ3PMHXCiut
+	oA45iB0ov63FQWeBDGK/PFqBfGrb///4jg77SCRxorunzIg449fO+bzzfdmHqDEzRCuSaiIm+32
+	c3Qn0cixOxQ==
+X-Received: from dloo22-n2.prod.google.com ([2002:a05:7023:a56:20b0:1b5:345d:ed30])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:c9c8:20b0:1b7:7f4e:7fd2
+ with SMTP id a92af1059eb24-1b85aa484acmr1998547c88.32.1797400403073; Tue, 15
+ Dec 2026 21:53:23 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:52:51 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-2-irogers@google.com>
-Subject: [PATCH v14 01/24] perf symbol: Use dso__named_symbols() in dso__next_symbol_by_name()
+Message-ID: <20261216055313.281856-3-irogers@google.com>
+Subject: [PATCH v14 02/24] perf callchain: Return cumulative hits from decay_callchain_node()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -93,37 +93,38 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-dso__next_symbol_by_name() still fetched dso__symbols(dso) directly
-instead of dso__named_symbols(dso). Today its only caller
-(map__for_each_symbol_by_name()) calls map__find_symbol_by_name_idx()
-first, which resolves lazy names via dso__find_symbol_by_name().
+decay_callchain_node() recurses through each child in node->rb_root_in,
+summing the return values into node->children_hit, and then returns only
+node->hit rather than callchain_cumul_hits(node).
 
-Switch dso__next_symbol_by_name() to dso__named_symbols(dso) for
-consistency with dso__find_symbol_by_name() and dso__sort_by_name(),
-so it does not rely on callers having materialized lazy symbol names
-beforehand.
+For callchains of depth >= 2 where an intermediate node has zero or low
+direct hits while deeper descendants have live hits, perf top periodic
+decay sets the ancestor's children_hit without grandchild hits (often to
+0), corrupting cumulative hit accounting and causing min_hit pruning to
+drop live deeper branches.
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
+Return callchain_cumul_hits(node) so node->children_hit accurately sums
+the full decayed subtree.
+
+Fixes: 42b276a23515 ("perf top: Decay periods in callchains")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/symbol.c | 2 +-
+ tools/perf/util/callchain.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index 6979d611c246..c5f4b6ef0af0 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -1176,7 +1176,7 @@ struct symbol *dso__next_symbol_by_name(struct dso *dso, size_t *idx)
- 	if (!dso)
- 		return NULL;
+diff --git a/tools/perf/util/callchain.c b/tools/perf/util/callchain.c
+index 4e4696cfa6d4..c904302f9683 100644
+--- a/tools/perf/util/callchain.c
++++ b/tools/perf/util/callchain.c
+@@ -1612,7 +1612,7 @@ static u64 decay_callchain_node(struct callchain_node *node)
+ 	node->hit = (node->hit * 7) / 8;
+ 	node->children_hit = child_hits;
  
--	symbols = dso__symbols(dso);
-+	symbols = dso__named_symbols(dso);
- 	if (!symbols__sort_by_name_read_lock(symbols) &&
- 	    *idx + 1 < symbols->cnt) {
- 		++*idx;
-
-base-commit: a62bbc1d27d5a2c0a6814307f55ee82a865c416f
+-	return node->hit;
++	return callchain_cumul_hits(node);
+ }
+ 
+ void decay_callchain(struct callchain_root *root)
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
