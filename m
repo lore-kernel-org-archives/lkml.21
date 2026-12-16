@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435964;
-	b=q8e0or61o9O2SqpK0q/zYVNbqPFqCcN+GOCM/SU0BoVDEwyvUP/K5uV38uj4/Q+9fV+n
-	 D8Qqb1xPX5LZi03rpm58K8b/7XznKfDwPM2ShrYLCdzRRuoAnpwk/yYWAg9dtmWxNPwJZ
-	 Bvdw9d4WYqDTio1h0l+GLMT1d5ESdOiSDQXY1nZudInVax0MhjcmkOdXQorK6Syc1HMrS
-	 c6WXK2T/nGiOfEorZ73S9oD+ThSLMlykkgIhVPnm1FTjQteUs1jtFhk8fDzMOSsr7ttFb
-	 ntuu6nDvcvyY2qhrZVC3cqpjksgooX2S8G+RUF16blwLljT+YUQP/sb1li8uYGfT/GA==
+	t=1797435992;
+	b=l0zx7hFOuYO9BNGDvzIyyzY3TRxMww28UUYZHg1WwM6iFvjKmIQB2gc6tr70YbQ2fZIN
+	 Otd5F9mo00SE/9ZoApCK+k472g8r8xx9De9Os6KpMxNl6b82Y1s2Av67oZhHqZNy+XPME
+	 dn9inCXDpjyiZPQBUduzsQ0irY00E0tr+TbEmOxK4py4O3dBknsbejVdFTNJH2R2OnJd9
+	 Y7pI8c+Tolj0OgNDThON47HxGhIchZ/52NKsVfKElspmIQsNC/HdYeb8BCZ6nCec0F76Y
+	 75rBBtcL1t7wIQS2wk+8e/bSYIa0Tcj0gAq1elSuqh2JxAZHN0LQeYijGZJpsvObMUw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435992;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=L0Z+ZUBhEetxexSNwj7CTsEQ2IMtYMiXqm5m9w88D4Y=;
-	b=BXghI3Neh3hgCOBoff+FtxLoWiVyRhzftbvSDDCZ2g7MB5+yiliyAEFpCd8VlqsaMhBU
-	 87NMw9KUvOr+bF5RRzP6trrcP8vkaFuEDPwWntGpF42f4yK9c8AIWNZZBl4N1PlC7Hnpj
-	 itHElv0NAAgAnvLNtRPJfrA2HLgEM9bmfqrN3oqReVeCLogv/bIjXfDeyWJlavH9dX0WW
-	 3McSfEZT1cvK76L6jqSXBQ2QqVosxKNBZmeg0fci+4uevzD41P8wMfizSO8GKYpyJSCeS
-	 wSBrLste5cSG835vMq0XHtkAbXHrmwlQMtplDUDJLL/eFf7Tzu2gp6FNeFJPVlgVFFw==
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=liM+R3MyO8hDhpz0B3+XCYuBrUTT1A4yjSkODbOiEuI=;
+	b=wDnQfbYbzaRduE5SEiHNuItsQ9ePCSuRFElb8JKJqXWUrgGPbv4hMcvmeO5LYve2oyPo
+	 OrCqdqvZcsSdNk6MJn/vbObooAEpKuq0eXF/6VLboaYdW5S+bhGD2uP3Xcv1inkPHTCvu
+	 gMg3x2zHhDeY09Spu+xOzEzFotztUbafBE/cKPV9BcGltuSNMw3MmGRDmzv8QhrdPjDvh
+	 Rxmi0mJGZwO9K/8ZkN47zzuVFYdyEXBWpfqiM957lvH+9SXsclZ5ua4AR+mTdIwWYVP9y
+	 O6nNCi4nawEe+VCHb2EjllrvTugIklC04IjmHDl5GXcuqn+wi/NdtbD3yMsgckNDTXg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n024lmZF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dmarc=pass header.from=nadox.se;
+	spf=pass smtp.mailfrom=nadox.se;
+	dkim=pass header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=V9ItNKW6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1253606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:46:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1253606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71697606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:46:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71697606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nadox.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nadox.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n024lmZF
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so301580a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:46:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797435962; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=V9ItNKW6
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so2821490a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:46:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797435991; cv=none;
         d=google.com; s=arc-20260327;
-        b=Ffu4ijYsBNZYXLOQim0km+ujwcRRrYiuFjk4T2fBS5Wh9msIEp8d3cD/N1nqYTE5Bl
-         WV/QJA3yvX0IidT4hp/fefMbnjm7hIy6tT/ATDisn5ycm+rZBDK8C3YTu6sqvlIF1Mm8
-         NgQ0YF+MU99agU7XNtIF3pElK5cIqiVXJLY0LUfDHbtNGwMS18Zg1AX2kJdpk/hunIsf
-         nYiZIboyxHQ4o2KQuVdy7FsMnkEO6+QSSDhKr2uuDoAs6+Cp7gd5bN9+TY77q9vWl4pk
-         8SO51JVQhMOY7/vlQZWr5eApdbHSXtI47M0h/Clx+5WdsyIOrxaot/F6kGdkLShfus7F
-         SgbQ==
+        b=ST4M+iCkwDLo6wFrvd8EdfvuIOI5NqwItB7+oomPPWokTzr2v0TE6ODS3DwsvQA4oz
+         iqj/cdc0CX0zLf+7Be7obKvZuQ6rWGHbKxY/nFoSpVi63iFWp7mbvabxCfvQUHHzHpdc
+         6YLYz4JXA1K4J8xKb5Zq7SZUjxidFvZcfxn18rFGIdD6IjE4FUSmR7HWL+ZX8HD99Mgh
+         l6aRZ7gV9aUuZITjYqJmuU5VW/2oM+mvqRlLqWkn6U/sho68TMe7N8pHhzgoda7bK0nS
+         oY1JbdFLsTzJuKGAJE1sjRKW/QGnGxJD9KPO1PHSZsEEoMrXtC6Puf+oyaEY6M3wB+RA
+         Y8hw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=L0Z+ZUBhEetxexSNwj7CTsEQ2IMtYMiXqm5m9w88D4Y=;
-        fh=rfAnUMJcsAiRQZTj+ZP1pNMnlwrpBdHNJr0SgeFHp4E=;
-        b=az/wZlnm/sKb/qhcu6QheKxsxaCOmTEulfBt2oMItr27pp3p8NIQ8MmE9l4jLErNQk
-         1WdFxRVfY5eACuviB3lOe4gnipuXeAqkElZ3UoGBCzaMoyqkFFAQfaAenjf6FGiag3T4
-         HXESirZ6WBOEC/nwi5oCDmhHMxOT0na4Qu9faOIDCISE7zkHxR13jQTkY2uBvJ+9M797
-         WkYof/zriPxvDY3QetYfGcj7zXAH2SkUHq2/RObNTrhCR0gGCkPl+xt5TxpXZZlkCNSf
-         9qsxeoFkys+MWh+s2YrdsVnXeZpAnHvsVkkt1o2cC/XJdZZeutV5VZ+Wc/7okW0GMuz/
-         KL9w==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=liM+R3MyO8hDhpz0B3+XCYuBrUTT1A4yjSkODbOiEuI=;
+        fh=v9BJNnTt7L0Ra6BsT0HJKeR/km5a4FBZ0fXya8dewNw=;
+        b=qi+PU+QFp7nWLGY4Zcs7Hr1avcLZ2JfQJE5ySxQu8z/txDI1ICacy0Q4Q7m049QBit
+         euVS9vznCpvBr7+XXTgA/NGW4xGTxfQQUQPXlPYN4jUSjrDtl8tI7IZIHwlyIMnCcTj4
+         azItt09Mm2GSXUVpnSkf40XxsVK3HJkXSjS8fD3Rxh9A3PBFJBM2iiMKEUc+ytvBA70d
+         n958u1pJ3m+DDc6eRC5MOJTUG+Opp78Spaj8DarvcBN0aWAVxGqPladq+b5Vo9/ZYq0B
+         fh20fKiMjT9ifoc3E/wwBL0PMx9RJWP/OF3NiCYRSGdzlx6CwlM670gLj08PY5sclFgj
+         X7mQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797435962; x=1798040762; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L0Z+ZUBhEetxexSNwj7CTsEQ2IMtYMiXqm5m9w88D4Y=;
-        b=n024lmZFDUlll9c3tUaIaHOKV7a/a0Nq7K8Ny6j9rGmgOPhOnu72uJbm+2uonP4TTP
-         7EgIQFQbCoTx48rrFR0CyhWX3urqkIPNlk7fRqA+KXh4PoyK7OYI4RK+34pVdleLJ7rT
-         fXytd46oHDEZ7eZEhO58TjVifdRa28M3N9U2yCQJPJPb8mQHG84xcZyd/xln2Hh9PqQ1
-         CN2Ns9PqVJtNQiLdEJtCZVqQqygDBlW9HI4a+Kw7ZvrHsbb0TUu1L07USvVo4RntHVWo
-         F8R+BQhaIKhIn0IWRUoTlR126tS4lK7XXHxWwCvlWhtbLTrRWUjpRJ7nQOltliSjCT/j
-         jGWg==
+        d=nadox.se; s=google; t=1797435991; x=1798040791; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=liM+R3MyO8hDhpz0B3+XCYuBrUTT1A4yjSkODbOiEuI=;
+        b=V9ItNKW6DNY6iGMDU84nGumdo9hyoWvwfuDaTiehsWajx1dx1U+Fz3dm1w7I8qlyfN
+         XzwsaHbEs8McYyg1hzakLzS1lnWojPxLioSD5E50KwfH6bHEE8oqZYB/ZAWf0r/FvQhT
+         cTK4CcUE6ekHbUOGOP13YprkU0NrfwjK6zkIsKmYTNb6L9x0rBPLjYaRj1RmP6aBDPN5
+         tmdSNu2LJa55ZLMsDEW0r35osxkhniNjaGTaDocNPxDfemPR26UezFCOAV0hL5krXMpX
+         bGIJG1BfTIFRc0WFsW3guYsflkkZ/niLF54dAmCIuxKOYwggZOjx6/ce45NO8upkBcsX
+         3prA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435962; x=1798040762;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L0Z+ZUBhEetxexSNwj7CTsEQ2IMtYMiXqm5m9w88D4Y=;
-        b=d6KvCbtTZGb7Z/cZkYicSF3KXD/qj054IggKxk19XpLLkCggeIKNsNCHI0nCmiQ898
-         gmqnCdq7U1/00Qpgp8TYk0lTkRsAPXT/qJUQ2nbtijFmFdd1Lq/VO0UyGuq21veyi2oT
-         S+glXoZIz/hbOhYp4mk18L9ekhCSsfPtkAwUpyGpfQro8jgRFbwa1u1zwhWn5fHoBboj
-         EuqiwpT9xtHwXrtojqxqCYQSeiK3eYFodvU/ciAc11EqHattHCBAnrkL+ut8bGFBjj+z
-         dp5ubAMqqqeo+xCCDniz/llOwZWBcQDNa5FKMGJV3UNzSChq13jcFz31RfdGo6hq32KQ
-         kpRA==
-X-Forwarded-Encrypted: i=1; AL+hErF3hSvqAEXWAMxZnBQ1ZMpX3royjyCoJyNuS2L+7vbrNe0Lr0v0mSB6UdpUu5Plg+1jjClVV3Kho0jNYf8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBL+P3HmYrSHRCt5RuHnuLK0n71g1Ic57IPtjfoEfZX1rlQfqO
-	/iQr6QaOVHP9qTLmyicY9puhzqjghUP5wISIbkGDNO9aCCQ7qsIW/pBwZAJbco1UjUgSXiqmr5+
-	w0qEpNSpXRo4W+81pERd3Cznu8wBMt4rHsNcHyxvfbQ==
-X-Gm-Gg: AZFdTZfRgPVqfcaA6xEHwbigQApqe8XJny68nRc9fPJkt8QqwwsiH/PRwm+r+8TIQMY
-	X5Yfs17iCodCMcxsX2QT6afMhG7P/+gtaowUWqCUOUr8gFgGwPd84d911j8FP1f7dj/2K1IXWcz
-	69ZXBYyBG0Gcgkwg5eIaeGUrJzEYoIPX43C7Y/fxqScbz160v/q/ZO+HzQP2/g9YEzrgZNnuw5J
-	vLEAyJplyW5JbQjiJNKMxFZXg5lCtspm9JcpmxrgxNty75KV7g1ekSUMj2G7Gbjhz965N26MaBk
-	fY2E155MaYhTtaZIf4TaaF0zUGhJNggXgKOMk0pQHpQjpPhsoayNDFSq6WI7gZw1eSxjq65/8p2
-	u2EyfUXq5lQnRo3xsIzEv7bV8G7wVsbz+vmwI4V0+vcVDXgTkJLOh4NMOy0DNAA58tlMhFQgcPf
-	X9p8Oktt0+KTPgsw==
-X-Received: by 2002:a05:6402:438b:b0:6c8:2c89:5c1a with SMTP id
- 4fb4d7f45d1cf-6ca905b89f9mr255025a12.5.1797435961980; Wed, 16 Dec 2026
- 07:46:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797435991; x=1798040791;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=liM+R3MyO8hDhpz0B3+XCYuBrUTT1A4yjSkODbOiEuI=;
+        b=ki/4LW/qPcwlvagEIzE6QYgRi4hISsK+hWxpqVToI+KicWOeJiPBCm13daQfCOQnmN
+         jzWVICweVBSiB0ai+lBdyINlUjDnObNSU3P46uw2WRjeDzyklWKungJFmQoVPnrn3A75
+         pgs0Eemvb+YECzSgBwSUKiJwz0WbhlapVUGQYcG5K0sCJfkMJ/m8RJHAvHX40NPe0mD7
+         RGsY7lXkROyqLWYNVbEUrr81kstOSgLvAKBGCvVYL7OXRpMJiB1XzzS3SprA4FTIB3gw
+         nNXhstSnJf0w1kAnDe4YCPRKL8+gDr4f9DpYh6+pZfDshklJk9nU7Oifxi3fUDrBe6SU
+         cMrA==
+X-Forwarded-Encrypted: i=1; AL+hErFnGsnCAAxILw1W/Umjze/Wnyx5dSVa8iTrOpwnFecWCrG19Z/d6q4iNuSJL2klGpvFjxb/gYacU3iyxU8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHllFRoDzsmAZSh8QvP5A6110c6q15tUcAQjBniDeymPkoOwCTw
+	Qi1OA5Czwt0Oa7V/xYrFa1U1nPedqT5xtB7PylhJzCWllLhbYg0zJOcjwP8ExvIGk1spwHjHQzA
+	oFOTsgrDeK0txqAvUdGQlc4lnuUTC7IzmyWMCru8h
+X-Gm-Gg: AZFdTZfWV+dps/9U98xKKqPPmAGZNf11e+harbH8Uzk6Xr37Rk/m/zvB9WJ6Kq7l1Wh
+	MUPcDZ5p1LLj7cYQs9nNlUpyMtSMrDTJFNVWyJcteH/xHJwZgoY2YbHhhGklDn52hnQ6c59gd1a
+	dVrM2yf8G3ve9jaBy+aBpCoa1Uyz8K68tRj/7189cVrDDSoSvunhDygo1CKcbUfOjUZC5RxzFrp
+	OHdYOj2PBsrkF/GNFXkjSYX/ubRU0T8dcV9/DG/tB3prtvUctGt05EOI3qsIzlNW4lsQkXLZMOc
+	CdsyQ9fcLJX07w7toEBAWKsnEHA9bnvvpBmShmzf+ZFQ/xorRANju5uYE/x3mPvPSom2EPGRkgU
+	2HOw53Pq2HouKA00x0TlJRtqToCnP28gKqXm3ezPezTNt13PUU2k6/Ga43dBWpuwb64pVefW4cp
+	Bx7lxn/J+cYy5RbpLUWVGAnfOz96Sowg9I0oRotoXjJQrt7jGTIV6lK0eVFUwqy9ua4+tcfVpNi
+	U+1
+X-Received: by 2002:a05:6402:c4c7:10b0:6bb:1354:220f with SMTP id
+ 4fb4d7f45d1cf-6c934777422mr1786083a12.36.1797435990552; Wed, 16 Dec 2026
+ 07:46:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,204 +106,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215150529.304774-1-lukasz.luba@arm.com> <20261215150529.304774-2-lukasz.luba@arm.com>
-In-Reply-To: <20261215150529.304774-2-lukasz.luba@arm.com>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Wed, 16 Dec 2026 16:45:50 +0100
-X-Gm-Features: Aa3M54px-bMkjebt2tudzwHROEjEQ0elR5ttRW0rsXeA2f0otfH8JPJTuhp9pC0
-Message-ID: <CAKfTPtBA8fnmdHQyo6Um2uWDDJ_aM95Se8O3cLGB+chuZpFHgw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
- in EAS
-To: Lukasz Luba <lukasz.luba@arm.com>
-Cc: rafael@kernel.org, mingo@redhat.com, peterz@infradead.org, 
-	juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
+ <ayFwANyYfKsZjL6X@houat> <ayHVL1xZ4MGd1wvF@intel.com> <ayKTmVsDMMVlN7VK@houat>
+In-Reply-To: <ayKTmVsDMMVlN7VK@houat>
+From: =?UTF-8?Q?Andr=C3=A9_Jerleke_=2D_NaDox?= <andre@nadox.se>
+Date: Wed, 16 Dec 2026 16:46:17 +0100
+X-Gm-Features: Aa3M54risl1tJwG-66ZzUiNW-_hBNhTCb5n6gzIK0ljtqvn0WXZkDYnmGIJchsU
+Message-ID: <CAMN5SjazqzCqioA7FN4boaGH8mzu0qz8EFkm8wMFZkohandweg@mail.gmail.com>
+Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc" changes
+To: mripard@kernel.org, ville.syrjala@linux.intel.com
+Cc: michel.daenzer@mailbox.org, nicolas.frattaroli@collabora.com, 
+	harry.wentland@amd.com, maarten.lankhorst@linux.intel.com, 
+	tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
+	dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026 at 16:05, Lukasz Luba <lukasz.luba@arm.com> wrote:
->
-> Energy Aware Scheduling (EAS) estimates the energy cost of placing a
-> waking task on a CPU by comparing the energy of the performance domain
-> (PD) with and without the task.
->
-> Each call to em_cpu_energy() looks up the Energy Model (EM) table
-> independently. RCU keeps the table alive, but a concurrent EM update
-> can replace it between the baseline and candidate estimates.
->
-> If the update lowers the cost of a performance state, the estimated
-> energy with the task can fall below the baseline without the task.
-> find_energy_efficient_cpu() interprets this as a change in CPU
-> utilization and stops evaluating candidates.
->
-> Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
-> look up the EM table once per PD. Pass the same table through
-> compute_energy() to em_cpu_energy() for the baseline and all candidate
-> placements in that PD. The existing RCU read-side critical section in
-> the wakeup path keeps the table valid throughout the comparison.
->
-> Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+On Wed, Dec 16, 2026 at 02:37:38PM +0100, Maxime Ripard wrote:
+> I'm not really sure we need to push it to the drivers either. We have
+> plenty of drivers and the majority will screw it up given the chance. I
+> don't dispute removing it from _check_modeset() though if you feel it's
+> necessary, but we'll need another helper that most drivers will use
+> without thinking about it.
 
-Looks good to me
-Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+I think most drivers already have that helper: it is
+drm_atomic_helper_connector_hdmi_check(). It sets mode_changed when the
+output bpc changes, so it only asks for a modeset when the new max bpc
+really changes something.
 
-> ---
->  include/linux/energy_model.h | 43 +++++++++++++++++++++++++++++++-----
->  kernel/sched/fair.c          | 20 +++++++++++------
->  2 files changed, 50 insertions(+), 13 deletions(-)
->
-> diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-> index c909a8ba22e8..e7117b617dac 100644
-> --- a/include/linux/energy_model.h
-> +++ b/include/linux/energy_model.h
-> @@ -224,10 +224,38 @@ em_pd_get_efficient_state(struct em_perf_state *table,
->         return max_ps;
->  }
->
-> +/**
-> + * em_perf_state_from_pd_all() - Get the performance states of a PD
-> + * @pd: Performance domain for which the states are requested
-> + *
-> + * Similar to em_perf_state_from_pd(), but accepts any RCU read-side
-> + * critical section. An explicit rcu_read_lock() is not required when
-> + * preemption or interrupts are already disabled, as in the scheduler
-> + * wakeup path.
-> + * This function must be used only for CPU devices. There is no validation.
-> + * It is called from the scheduler code quite frequently.
-> + *
-> + * The caller must remain in the RCU read-side critical section for
-> + * the entire duration of the performance states table access.
-> + *
-> + * Return: A pointer to the array of performance states of @pd.
-> + */
-> +static inline struct em_perf_state *
-> +em_perf_state_from_pd_all(struct em_perf_domain *pd)
-> +{
-> +       struct em_perf_table *table;
-> +
-> +       lockdep_assert(rcu_read_lock_any_held());
-> +
-> +       table = rcu_dereference_all(pd->em_table);
-> +       return table->state;
-> +}
-> +
->  /**
->   * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
->   *             performance domain
->   * @pd         : performance domain for which energy has to be estimated
-> + * @table      : pointer to the performance states table
->   * @max_util   : highest utilization among CPUs of the domain
->   * @sum_util   : sum of the utilization of all CPUs in the domain
->   * @allowed_cpu_cap    : maximum allowed CPU capacity for the @pd, which
-> @@ -241,15 +269,13 @@ em_pd_get_efficient_state(struct em_perf_state *table,
->   * a capacity state satisfying the max utilization of the domain.
->   */
->  static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
-> +                               struct em_perf_state *table,
->                                 unsigned long max_util, unsigned long sum_util,
->                                 unsigned long allowed_cpu_cap)
->  {
-> -       struct em_perf_table *em_table;
->         struct em_perf_state *ps;
->         int i;
->
-> -       lockdep_assert(rcu_read_lock_any_held());
-> -
->         if (!sum_util)
->                 return 0;
->
-> @@ -267,9 +293,8 @@ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
->          * Find the lowest performance state of the Energy Model above the
->          * requested performance.
->          */
-> -       em_table = rcu_dereference_all(pd->em_table);
-> -       i = em_pd_get_efficient_state(em_table->state, pd, max_util);
-> -       ps = &em_table->state[i];
-> +       i = em_pd_get_efficient_state(table, pd, max_util);
-> +       ps = &table[i];
->
->         /*
->          * The performance (capacity) of a CPU in the domain at the performance
-> @@ -375,7 +400,13 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
->  {
->         return NULL;
->  }
-> +static inline struct em_perf_state *
-> +em_perf_state_from_pd_all(struct em_perf_domain *pd)
-> +{
-> +       return NULL;
-> +}
->  static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
-> +                       struct em_perf_state *table,
->                         unsigned long max_util, unsigned long sum_util,
->                         unsigned long allowed_cpu_cap)
->  {
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index ea90e0c3d0ce..40e0629e9075 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -9755,7 +9755,8 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
->   */
->  static inline unsigned long
->  compute_energy(struct energy_env *eenv, struct perf_domain *pd,
-> -              struct cpumask *pd_cpus, struct task_struct *p, int dst_cpu)
-> +              struct em_perf_state *table, struct cpumask *pd_cpus,
-> +              struct task_struct *p, int dst_cpu)
->  {
->         unsigned long max_util = eenv_pd_max_util(eenv, pd_cpus, p, dst_cpu);
->         unsigned long busy_time = eenv->pd_busy_time;
-> @@ -9764,7 +9765,8 @@ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
->         if (dst_cpu >= 0)
->                 busy_time = min(eenv->pd_cap, busy_time + eenv->task_busy_time);
->
-> -       energy = em_cpu_energy(pd->em_pd, max_util, busy_time, eenv->cpu_cap);
-> +       energy = em_cpu_energy(pd->em_pd, table, max_util, busy_time,
-> +                              eenv->cpu_cap);
->
->         trace_sched_compute_energy_tp(p, dst_cpu, energy, max_util, busy_time);
->
-> @@ -9853,6 +9855,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
->                 long prev_spare_cap = -1, max_spare_cap = -1;
->                 unsigned long rq_util_min, rq_util_max;
->                 unsigned long cur_delta, base_energy;
-> +               struct em_perf_state *em_table;
->                 int max_spare_cap_cpu = -1;
->                 int fits, max_fits = -1;
->
-> @@ -9929,13 +9932,16 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
->                         continue;
->
->                 eenv_pd_busy_time(&eenv, cpus, p);
-> +
-> +               /* Get snapshot of EM table data for computing energy */
-> +               em_table = em_perf_state_from_pd_all(pd->em_pd);
->                 /* Compute the 'base' energy of the pd, without @p */
-> -               base_energy = compute_energy(&eenv, pd, cpus, p, -1);
-> +               base_energy = compute_energy(&eenv, pd, em_table, cpus, p, -1);
->
->                 /* Evaluate the energy impact of using prev_cpu. */
->                 if (prev_spare_cap > -1) {
-> -                       prev_delta = compute_energy(&eenv, pd, cpus, p,
-> -                                                   prev_cpu);
-> +                       prev_delta = compute_energy(&eenv, pd, em_table, cpus,
-> +                                                   p, prev_cpu);
->                         /* CPU utilization has changed */
->                         if (prev_delta < base_energy)
->                                 return target;
-> @@ -9958,8 +9964,8 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
->                             (cpu_actual_cap <= best_actual_cap))
->                                 continue;
->
-> -                       cur_delta = compute_energy(&eenv, pd, cpus, p,
-> -                                                  max_spare_cap_cpu);
-> +                       cur_delta = compute_energy(&eenv, pd, em_table, cpus,
-> +                                                  p, max_spare_cap_cpu);
->                         /* CPU utilization has changed */
->                         if (cur_delta < base_energy)
->                                 return target;
-> --
-> 2.34.1
->
+I went through all the connectors that have the property today:
+
+- drmm_connector_hdmi_init() users (vc4, sun4i, and every bridge driver
+through drm_bridge_connector): they all call
+drm_atomic_helper_connector_hdmi_check()
+- meson: the range is 8 to 8, so the value can't change
+- i915, amdgpu and dw-hdmi: these attach the property themselves and
+need their own check
+
+So only those three need a driver change. In v2 each of them gets a few
+lines in its connector .atomic_check(), and the helper change comes last
+so nothing breaks in between. For amdgpu, v2 also covers MST
+connectors, in dm_dp_mst_atomic_check(). I also document in the
+"max bpc" property docs that a driver which attaches the property by
+hand has to check it.
+
+v2 adds KUnit tests for the HDMI helper and for amdgpu. They fail
+without the change and pass with it.
+
+I tested v2 with i915 on my ThinkPad X1 Carbon Gen 6 (Kaby Lake), with
+KWin and drm.debug on:
+
+- eDP, 8 bpc panel: max bpc 10 to 8 is now a fastset and the panel
+stays on. 8 to 6 and 6 to 8 are still full modesets, as they should
+be, since pipe_bpp changes. The panel no longer goes dark when KWin
+starts.
+- HDMI monitor: max bpc 10 to 8 and back are fastsets, no modeset.
+- Two DP MST monitors on a Thunderbolt 3 dock: max bpc 8 to 6 on one
+of them is a full modeset on its pipe and only a fastset on the
+other MST pipe, so the other monitor stays on. No warnings in dmesg.
+
+If you'd prefer a small shared helper for drivers that attach the
+property by hand, for example drm_atomic_helper_connector_max_bpc_check(),
+I can add it and use it in those three drivers. Should I post v2 as it
+is, or with the shared helper?
+
+Ville, I left connectors_changed alone in v2. Renaming it to
+routing_changed touches 23 files, in the core and in eight drivers, so
+I think it should be a separate series, not part of this one.
+
+
+Andr=C3=A9
