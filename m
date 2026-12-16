@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436361;
-	b=A9A6rtnlJ0tdttVYCxikJxUeHu7GTv3aljrOtizr+OH2l6rD3dlKBnct4HyfIv5YHKr3
-	 T9mTMXV47m3QZ392wcvKQXJNyvB53QM5BXDHicKbKTqOD5X8oKki8sIWX1KEJXn7e9ekd
-	 GwuTYVBbycYHa73zqqy7rr8FRnVMeEpdw6tvtUpNJJLsH99K639oxCikeih/2WaerPBpZ
-	 t7gb3BRyWx8eEAoyS6p3T6VCgVgHGtcn3YPZSQqHEjkNi48N0uFx8PH0mOdyZSkbGDnuZ
-	 75HI+AA2yrxAMHylI7i7pXti9ZXHwvA30UlfA8gRE/nUOIzc8KCQKEAZGrBh693Wx9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436361;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=FjPKdwdGJS+DRqLFVvhH+gJ66dlmJ0+pnPYMxCkCcZM=;
-	b=q38/3TFtXxtf/RGd6bwn9wkbzmFpwl1TIgj0QTXK2+ktdkxRm0uDLFjtj+TF8DGlWi1l
-	 4qxu4W2+wOPCzynLJtgMVxksJAFjCC5cjvt62jr2Uzjn4kmjpqSUAI8M9d1Lo5JoFM9eX
-	 VYX6rzUrPJuPgkWmXXg/zHL3Sqph6P+iW7YJd/gS8uKUWCn1sC2d1B5jHm1DgHhuQ+5s/
-	 dSqgNAVn6Ogcuh0Q5g9cDF8UyoFQmxpWwOFk8NxAK9ATQkI+0GlSUpXs6Ts+sV149FN8l
-	 Dvik7T3jxa653WRSdss2fnFvzUrofQcI8maGhzZVGlPcfVRoUCK9c3VCG60Z50egpAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oodofFAe;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BK6L5KH5;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797436368;
+	b=GcxmDmvY2suNwmB/SlHTGFM+CIRr2McEBcu7Tglh8/lAbGgdiYhZDPHXHDmAZSkfSuZU
+	 yQF1Wz4eYDVYe+H+VTJFEzOTz61E7LUpROWqX4qPlq0UI+trnAhaLlIgnvxqqJYkXxwNG
+	 qdARuEvaKc/AkcW7Hm+XJoA+HqXtUtUpBL/OUpJEou7Px4TrP4JiFYBRA62UPgZ/xp0xb
+	 DisOT0D9rTtp4tk5cf23fEtZWphFnoHlSFEBWvVe0LSm3lXqs9x39FUhbSvU+cFd3J5iT
+	 omm77xKQxV3/upy3IB3Uy+7mII954JR2sFZ3tsozJ8zFRiWrVL4q5ugmfzF9CP3RjhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436368;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=0IrTjD+wK24pGEMZdhO1hZZriAmhZ25vxqCx3Nf6fPc=;
+	b=5jNlKDewwsQoLCjx6NNpHkdfd/aXasH2Tb2hX4xHqMYlzPk+TIuovZ7fUEr90nI0PYpj
+	 RtrUlCDVidu6Ddq2Cxv93QuFDdyeZxJiwYKJK/n9p1EaP1GEWRNSoyPAJootKNB1rMJj+
+	 y5PQhI0jATwzJEGIDFXDDsPi+9VPjCz7H3laqMmBPxqWNHcfcr8bEEKqQe894CZjhKsyI
+	 0WmazCn3y6AhLIXcxxIpbEPCacPITl5FLh7PSUQIlf0sUb16czeqD0+xWNI1FUmPkVI5K
+	 Q9L1mI521olcnmIgNPvIFfr7/QJeg+ARUM1rFr32DWfL1fdtfC0F7F5Nqh+aAqLuiGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=e3Zbqazn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF8F606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF8F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD08606A320;
+	Wed, 16 Dec 2026 15:52:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD08606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oodofFAe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BK6L5KH5
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpqFU1467636
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:52:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	FjPKdwdGJS+DRqLFVvhH+gJ66dlmJ0+pnPYMxCkCcZM=; b=oodofFAeoCIKZrGy
-	O1rJ8TtpTDNVoAlFMct49nyFUnHD/h6M5Az2cSOcvPzkMipl/kfd5DVtM3Fa+4dr
-	ZGkTHNAJKFEZWHTNFlr2B7ONdOh/LjfVSHkAsOIpkCGg5Q3BNs7S4SHvXQA1osQ+
-	DyebsXhJgqCvEja5HpAoy8KaPVEHHn+JAxATbNkCh3W6IXpRMObsjt21+IWEzM87
-	wTx3agbeJGn1rv/XQKFGY9jTYWMm/CMwrFtkKCIJ86RvM9tMxPtjk7FF48S5v+xn
-	08NbbOhdgOzEF/U1dJjeBWxaKwhg31hBY+QT/LZEwFvg7WSM8zvPQNDCgVWFMeFo
-	2TFnMQ==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkmw1tk43-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:52:39 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2b1f60da7so132864137.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:52:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797436359; x=1798041159; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FjPKdwdGJS+DRqLFVvhH+gJ66dlmJ0+pnPYMxCkCcZM=;
-        b=BK6L5KH5cvEF3EVuaOEn2V74oyJ/zAhjY7DbFS5WaWb8mKvEL5D2mZFWV5bfInU6HC
-         76Sh85RoOMcqOt2JHInd0dtIHwgGlFT0cLGUcqmCKn7VxZYCoHMmhSs1lvqO99IXE9kV
-         mqTdohokOOsSWHNyG03oFmODgIKLQgW4lNb1x+0tBJywZr08a4tMhgS+5OSzlfgJd6Qa
-         RGqCk7RQjtGBWnglsaZ3FcHvE/z40wREOwf2XSpF6U7V94e1UQSzqZ4ULmBoArQ6snsv
-         nJ/IJt7n1r0aFgMEXMNjZiDUkU30IWnBYTRsDS8c8tgakV5KrtsJ13xsqTs9jEQJeJb7
-         cnog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436359; x=1798041159;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FjPKdwdGJS+DRqLFVvhH+gJ66dlmJ0+pnPYMxCkCcZM=;
-        b=tFWLC/5a+V4LfGlQYWzv/HyxWNBn0QALS3KPG1cH9tEFDQPvvm+uWEXMsztxE7L5l7
-         3HoZgPaVb84wWQLJhcqwAK8vWfdmEOwLIX4JBMkQJom7Iuo+bqbXvwwpT0/38hp1K0jK
-         7Kp+L+l98+OalxZy7PK+dkzFyNGYkwVzLDmvuJGyd/mC/XPOsLsGEtaGuR9rDkSVgoCr
-         YbDhODTYpDIxYm4/D6Z3XDqAs2VaJuxz2uOgsCUJASXV/9zc0t6zgM2G1j6uP4NjMDEG
-         4GHr0+Xxopj47aCNV/6yVwqdazbiOJKAxbK8PCGsasHa8w0gtaV0sp8mPqexAmkLP2nQ
-         qMxQ==
-X-Forwarded-Encrypted: i=1; AL+hErFqAUXTjLwBXWvKMn5X54jy7ofjctir0gtlhwfvxogPXLVB4l9SizjdrqmySrJXdMJlyLpakUNiFyVZIgw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpEwcjPc/5CYYc5Eh1BXKxVyHLsb9G01dm+JwF/wvhTToqu8U7
-	k75leiNsiy1xFmPFjinpLyBhIjyhZtmVf29crf9H4A5He6uLiRJ9LkzE3qA70W5l3kgMUkmAX2b
-	gc4pKhD2TuSteo4tUti+j3BeC2bEa2iwgyhZAVqaSCdjndDfapeOyT7ia02lR/3+L0xw=
-X-Gm-Gg: AZFdTZcK7rUc/+EY9plFZe3SFyoXUjd+nbTVQQNP9N7tX1PNw1hMo9xjWkZvE9Y9iGn
-	qanzqoeW4vVurIlY+RXhB9xib9uHtf/eqw3pOEQj4pm6zn7IZbQODGZ3pTk8a2gntjETJQOIubC
-	6f/TyDAws+4YVTSIV3czyrNnt7khnfE4yk+FkZHy/SYaFExpsXxv3LU6itYis5ZXuZdSOeDVVNV
-	t+kvyGxp//anfindzT5OS3Ipy5QZhERRk1NDNItQLMKqHJ9xpaLqaGR/ZNmH0BWRDt+hrDaIV9E
-	Sogp4dqAXgqrexjZm879s+vLw6YcKPTMXnBBGksI019g+cRni2YXpdWowmZmwG0ywIUWfmFgOHO
-	gHpIl9bMs0NsFUphlZ7Z4YSU/dtcubycjU89ENKOsZxYdTfQWyctTux4MH+Cmop1hg9MtlH/e4/
-	ymwUNyFQ==
-X-Received: by 2002:a05:6122:1282:b0:5f1:b04d:dfbc with SMTP id 71dfb90a1353d-5f1b04de19emr853905e0c.1.1797436358632;
-        Wed, 16 Dec 2026 07:52:38 -0800 (PST)
-X-Received: by 2002:a05:6122:1282:b0:5f1:b04d:dfbc with SMTP id 71dfb90a1353d-5f1b04de19emr853901e0c.1.1797436358240;
-        Wed, 16 Dec 2026 07:52:38 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e901ffsm90100366b.24.2026.12.16.07.52.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 07:52:37 -0800 (PST)
-Message-ID: <3cca7c4f-29c0-4795-9511-269479cfa92b@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 16:52:34 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=e3Zbqazn
+ARC-Seal: i=1; a=rsa-sha256; t=1797436345; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=dWp6pT8yr5yqeZt+uxCRAc15RujahlR89PoIrxc+1xDTbjQ2bk/7UM15mx6GTai/nakRvODrXWebFBDcHcZT6IeeiG2pA+FJXET4E1XI5IqUJb/pp7y9+SGhmiJcDlAnkgWC9s3vf3HWNSQ+sliw+jlG/IbeHI04QM65qZscGmc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797436345; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=0IrTjD+wK24pGEMZdhO1hZZriAmhZ25vxqCx3Nf6fPc=; 
+	b=jASINRg2WejuauiKS7ZcjDVGJ2p3NWDJikKPakveHx7xxY389IGlyk9PG2UhENuHpkqyJCuo/PjW9TSHwi608bKZadJO39TfMkyOjTtehW/jIly+1xWQxgRlfooRvZr0Ukd23QYB79B56zmglk+/vRu5bzYAVrdl+Fhgo7t9Vb8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=e3ZbqaznfnIopqy8H38Ikj4a7oF8JJFzzfHH6HYrPzcy9ednzeBK4ArJyM7sD1VxrQAFajaHlQDBdUcqkcAAC0edqrQSJ59HaRTwTOZfThVRn9NR8KPPQfemVFVUo2f71sedooA0WI0plFJpN1zz7X9zrfAVAw5i6FqqQvTOiTA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=0IrTjD+wK24pGEMZdhO1hZZriAmhZ25vxqCx3Nf6fPc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797436343771823.1616362486625;
+	Wed, 16 Dec 2026 07:52:23 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Subject: [PATCH v2 0/2] Fix drm_sched_fini wqueue stop race
+Date: Wed, 16 Dec 2026 16:51:55 +0100
+Message-Id: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,84 +60,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] arm64: dts: qcom: nord: Add iris video node
-To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-References: <20261201-nord-iris-dts-v3-0-70f2111338b8@oss.qualcomm.com>
- <20261201-nord-iris-dts-v3-1-70f2111338b8@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201-nord-iris-dts-v3-1-70f2111338b8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfXw0ZtyH9CYVsP
- Vs4yQ5LXDIz848urSUIwGD/BbvMUahgZpuOkkLec3ITBnTjuejtYnLiqc4t8uD+oScZFMOZuz2/
- 2Gevc4gn22gCk6Uaepcof5c1IvUxfJ3rrqJr218xxQ9aD3CJyNDH/8t1hQrT4eOOhlf2fc0Duk8
- E+XRekfDbe/uFSntjGIP7RQzmNwiTFWg4EzOQ3qymrv+KCsIfqKyEx0RYprslYHMjbarI3p3ALb
- c1jYbnsZ2P5oXGiMZEB5VDmQ70X9cq/fFU7oYE56FJiaPBFi3cILuBIsGAh4kEPaeSIgSeP8aky
- ZaR4RIa0+V7RospBqqnU/dShngOHwL0JGV96RIfL9sPDfr2qCpJjXglEDki2HtoepvA3L/u5Q/C
- gSZ1wOOSf7R3jRGKVoeo1xMiCL4ej0JO+ic+UqByDHALRkfAkG+uOgJM45cxzCJN0IUDOCyPjJd
- PjH/1O6Na7JNmrOAfDw==
-X-Proofpoint-ORIG-GUID: xlGKKRsj0VGIsf0yKedwcd9PgHI4eVSQ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX3u0kc0F6H4Uk
- 5rmotswTpwvP/Ayjb2sdAdqzRy9g8ZCkxH7rI7I987/VtzCoXLe/melODI0TOL6u+w1R25S9up8
- m5e+wjJxwxZIFXONeBUnOLI1PJcfHyI=
-X-Proofpoint-GUID: xlGKKRsj0VGIsf0yKedwcd9PgHI4eVSQ
-X-Authority-Analysis: v=2.4 cv=LpcHWXdc c=1 sm=1 tr=0 ts=6b22b3c7 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=5MRbM3H1rCXtq7msYTEA:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
- phishscore=0 impostorscore=0 adultscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160063
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22OwQ6CMBBEf4Xs2TVsMYqe/A/joS2LrBGqbSUaw
+ 7/bgkePk8y8eR8I7IUDHIoPeB4liBtSUKsCbKeHC6M0KYMq1ZZIVdj4HoPtuMFWBkGvLePeUqN
+ 0bYzZbSEt755bec3U03nJ4WmubGNG/RqeH890F5caGB0Yret7iYcin/QSLM4YzOdICokg4zoJ0
+ fn37DzSvP7p1X/1RkLCfV1WzLVOmpujdbebNs7rdXqE8zRNX6osdnkJAQAA
+X-Change-ID: 20261123-drm-sched-fini-race-9c1d2a8bbb76
+To: Matthew Brost <matthew.brost@intel.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ kernel@collabora.com, intel-xe@lists.freedesktop.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-On 12/1/26 1:58 PM, Gourav Kumar wrote:
-> From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> 
-> Add the iris video codec node for Nord. Nord integrates the Glymur iris IP
-> and reuses its resources, so the node falls back to qcom,glymur-iris and
-> uses the same clocks, resets and power domains.
-> 
-> The OPP rates are derived from the Nord video_cc PLL0 rates (720, 1305,
-> 1440, 1600 and 1680 MHz). The first two clocks of each OPP run at a third
-> of the PLL0 rate and the third one at half of it.
-> 
-> Glymur has a single video interconnect master, while Nord has two, MVP0
-> and MVP1. The iris binding has a single video-mem path, so only MVP0 is
-> used. A separate vote on MVP1 is not needed, as the MMNOC scaling depends
-> on the total bandwidth requested by all clients and not on which video
-> master carries the vote.
-> 
-> The non-pixel streams use the stream IDs 0x940, 0x944 and 0x960, and the
-> pixel stream uses 0x943.
-> 
-> Describe the resources common to all Nord variants (registers, interrupt,
-> IOMMU streams and DMA setup) in nord.dtsi, and the resources controlled by
-> the OS on Nord Embedded (clocks, resets, interconnects, power domains and
-> the OPP table) in nord-embedded.dtsi.
-> 
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> Co-developed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-> Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-> ---
+We've been told of a NULL pointer deref stack trace in
+drm_sched_run_job_work() on systems running panthor during teardown of a
+GPU context. The affected customer reported that by disabling the work
+items in drm_sched_fini(), rather than cancelling them through
+drm_sched_wqueue_stop(), the crash would go away. The reason was that a
+job could persist beyond the wqueue_stop, since they can be re-armed by
+one of the other work items being processed on a different CPU.
 
-Please resubmit this once the dependencies are in. We can't do
-anything with this at the moment.
+Upon looking at the code I realised that drm_sched_wqueue_stop() was
+actually broken in several subtle ways that go beyond just changing
+which function of the workqueue APIs should be used.
 
-Konrad
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+---
+Changes in v2:
+- Get rid of flawed pause_lock mutex
+- Use SRCU to define and sync with a critical section, and turn
+  pause_submit into an atomic tristate for running/stopped/teardown that
+  prevents starts during teardown
+- Add patch to fix up the only other pause_submit user, which is Xe.
+- Link to v1: https://patch.msgid.link/20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com
+
+To: Matthew Brost <matthew.brost@intel.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Philipp Stanner <phasta@kernel.org>
+To: Christian König <ckoenig.leichtzumerken@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Boris Brezillon <boris.brezillon@collabora.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: kernel@collabora.com
+Cc: intel-xe@lists.freedesktop.org
+
+---
+Nicolas Frattaroli (2):
+      drm/sched: Prevent wqueue from restarting during teardown
+      drm/xe/guc: Replace direct pause_submit access
+
+ drivers/gpu/drm/scheduler/sched_main.c | 58 +++++++++++++++++++++++-----------
+ drivers/gpu/drm/xe/xe_guc_submit.c     |  2 +-
+ include/drm/gpu_scheduler.h            |  6 ++--
+ 3 files changed, 45 insertions(+), 21 deletions(-)
+---
+base-commit: d12827a002b365044301cd9900a879c7f3a4bc86
+change-id: 20261123-drm-sched-fini-race-9c1d2a8bbb76
+
+Best regards,
+--  
+Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+
