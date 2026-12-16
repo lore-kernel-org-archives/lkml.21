@@ -1,65 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382700;
-	b=aeLhbFZ9RDEnws3XSY1uk09ESQXgUwCo7Zi++d8HKFLYUM7/nav7mbf6HqAB0u1svUEd
-	 llI/szETWi+Q9US10Z/WOBuUOfuHVYX/Kdobappg9xn+GfA3MqqsSz6rnFHGk38i6X9Nl
-	 A7o6NXjktC75gK7NlJT8Z7wDNPg0GrVizgaAQwzHgC/T2qj5EiP4oBgY5IhtibsP4GwHN
-	 A1icPsXWUTq0CrY8nNZmNDvtVHU5F+B3gB8B8xBL2vd6Fb61qpvJhrnnUyoQV+4JGkwjT
-	 5OZIykUk7LUuFTVd/F86K4tmy+VNx0kSGRi91n/ONK3Ku0d2zJEscF+k9IAmtmhQ1KQ==
+	t=1797382839;
+	b=mXKDVf2ARpZEXsjJOwrLrmA8YeWZ066c7P+dAoTsY+5I8uhF69/SbY1XIZZ+2J2MGHKg
+	 Q1UUBPUafuej6RcXFed3z3QZXNGmUf0Oy650VYqCD1kKDm44bgctFLLVgusUaKbkFVBfB
+	 BhdoYWSTw0DEMe13AlsSuHfFyL9/CR3ZhSVT+/UB1ah6hwmsWXC7dXteLLwmz0EKW+mHw
+	 Mu1pf1duDaEOtSAyft0dK2sfshUTFvg/T8eI+BcBNkDAuvwcMpGTnaDLaDKCgD3+ADbKc
+	 oyu/pwG3cYDVSN785krXc6b+RR/hAzMXO90r9FtA54rn9pTSvIOO9zoY3O2hXhb+++g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382700;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=RxF43vj1PgfcWnchwAy4iOq0B696y8HAFOSBwegaxRU=;
-	b=08fwlFqrK/fjtlV9vjYB4KgjPykqPT69GhLkhzRUNyotYYdFNlKHq6bcoTR2l6cSE6We
-	 nr+07DyKCFAMUv6jkm/Fnse54lr7i/nXIOAikkB2O1Ppj2dFUah6XO6GfSLYHBMV9HyGH
-	 t0TksEU/r2KorBeOMoJk2g9xY6rIRe/z69pfX+CHJ0e0Z5NSYFvXzGKJMaZsnMXnbyeaL
-	 qisa5lYjB5MgN4Dr70Jn5zYzZq4w51mYcIOEnFwjt5Ii1OJQBRl3AaewWNYI3hL2KnYbc
-	 Y7lT47d2CDSTst6NUSRzefcpjeRBKyb8SONazv69tK0Kz5nFb+gm3QhdoggqW2sHTig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382839;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4KxqkUN6G1UECmazvep4SRuUb9G3xWkFV+qwqP6fJdg=;
+	b=Y+sz/GX963RtKcWlB7wy7eBb1iQG9E2nWyiQAIaGUOzGv9z8wrBKSWTRq40Sn+wpK9dL
+	 yVRfzQc08WnCR8jQfXdQNV9qOYim+JQgYPtTnHapV6OQ31N7jCIp6yHfI+2wVX5HcVoAf
+	 PMO5i1uJlCqTfiI8yFXFpHycryj9J3YB3AV2jZzbdh8vNYBANo2JNPvEOH922flkl4YGD
+	 4Y0Y1ND4s4JENw66AYBcF1OihIMuUBek+lYZVpNc4ILmCbdg/bEetTkS3WyBBikTktqrO
+	 ELEoVpOS9EE5UQdODJb6uKUyxGcxyd757IzPkt44flKqEe1zLSjS3RvR6/g1GzHQ08A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="AZOksL/g";
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZnuzmLh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71E6606A31D;
-	Wed, 16 Dec 2026 00:58:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71E6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2892606A31D;
+	Wed, 16 Dec 2026 01:00:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AZOksL/g
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=RxF43vj1PgfcWnchwAy4iOq0B696y8HAFOSBwegaxRU=;
-	b=AZOksL/g6h/mLsOWk6d2/x1vJj1oAhA4l2bF93Kzcvp32RkZq91ShkQKqsJYoN1wMHe7Ugk6T
-	ql9TF2VorSr4TgIOej1Z3w83216WqXUnJi2f128hPNd8jZ7Ui+T7jpOvkAQQ7VFDmJbfZixfYK3
-	0rzDr5j+Hfz8HEw/2YweNkk=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jpwTp4VVQzcb4S;
-	Wed, 16 Dec 2026 08:56:30 +0800 (CST)
-Received: from whupemo500017.china.huawei.com (unknown [7.152.184.243])
-	by mail.maildlp.com (Postfix) with ESMTPS id 34F3240588;
-	Wed, 16 Dec 2026 08:58:14 +0800 (CST)
-Received: from huawei.com (10.67.174.49) by whupemo500017.china.huawei.com
- (7.152.184.243) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 08:58:13 +0800
-From: Ye Weihua <yeweihua4@huawei.com>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>,
-	<linux-sound@vger.kernel.org>
-CC: <stable@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Ye Weihua
-	<yeweihua4@huawei.com>
-Subject: [PATCH 6.6.y] ALSA: vmaster: Fix controls_rwsem deadlock in snd_ctl_add_followers()
-Date: Wed, 16 Dec 2026 00:28:03 +0000
-Message-ID: <20261216002803.2850257-1-yeweihua4@huawei.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZnuzmLh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55A041F00936;
+	Wed, 16 Dec 2026 01:00:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797382839;
+	bh=4KxqkUN6G1UECmazvep4SRuUb9G3xWkFV+qwqP6fJdg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hZnuzmLhqHwmLYvkUDrnx1WH0AUL5jpMEYJd837u7jHuD2H225Vubu62TkGX3aU+A
+	 sX5Y4SCk39db4sCv5gP1K5mkPdG4w0xjXRqDnEFEKwQ052th8ue+F1SDcHOl3DxNpd
+	 BWxevlDI6cxTM6DyWTQBt72qMZQabLOT5faklTWk/u8Crxjblbgw3BG5WYRg5gf/Pt
+	 WPUi3W/9EHUZe8/Mrv4r6WEbTm1KAEgwmGXlz6tpXA2Q9eyV4Ic/qeGUYT1ZJmTCEG
+	 lLjh0DVZVXIo7AeV4J6XwkCoc1IdpZDSyEOvaf9q3CPoJK6Oipm5wPm2Q11sWswdGX
+	 v2uvDXRPLJAMQ==
+Date: Wed, 16 Dec 2026 01:00:34 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: <Ariana.Lazar@microchip.com>
+Cc: <dlechner@baylibre.com>, <linux@roeck-us.net>,
+ <linux-hwmon@vger.kernel.org>, <nuno.sa@analog.com>,
+ <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <robh@kernel.org>, <linux-kernel@vger.kernel.org>, <andy@kernel.org>,
+ <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <neil.armstrong@linaro.org>,
+ <Marius.Cristea@microchip.com>
+Subject: Re: [PATCH v6 4/4] iio: adc: add support for PAC1711
+Message-ID: <20261216010034.0e1ccf0c@jic23-hlaptop>
+In-Reply-To: <c52355740e7a0450f94ed54d25f9afeaa4bcd49d.camel@microchip.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+	<20261210-pac1711-v6-4-2be708c1376d@microchip.com>
+	<20261213194632.50c06b92@jic23-hlaptop>
+	<c52355740e7a0450f94ed54d25f9afeaa4bcd49d.camel@microchip.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,63 +66,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- whupemo500017.china.huawei.com (7.152.184.243)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The 6.6.y backport of upstream commit db2db2dec96e ("ALSA: vmaster:
-Protect follower lookup and setup") added guard(rwsem_write)() on
-card->controls_rwsem around the follower lookup in
-snd_ctl_add_followers().
+On Mon, 14 Dec 2026 14:09:38 +0000
+<Ariana.Lazar@microchip.com> wrote:
 
-In this tree snd_ctl_find_id(), called through snd_ctl_find_id_mixer(),
-takes the same controls_rwsem for reading:
+> Hi Jonathan,
+>=20
+> Thank you for the review.
+>=20
+> > > +static ssize_t pac1711_write_shunt_resistor(struct iio_dev
+> > > *indio_dev, uintptr_t private,
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 const struct
+> > > iio_chan_spec *ch, const char *buf,
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 size_t len) =20
+> >=20
+> > I can't really remember why we concluded it made sense on any of
+> > the previous drivers to allow shunt resistor to be written.
+> > Why does it make sense here given it 'should' be a fixed property
+> > of the board and coming from firmware? =20
+>=20
+> The shunt value comes from the devicetree, but the precise shunt
+> resistor value can
+> differ from board to board, especially with shunts that are not high
+> precision ones. The attribute lets the user overwrite it after a
+> calibration of the system: connect a calibrated load, compare the
+> expected and the read values, and write the corrected shunt value. The
+> user stores it to reuse it after a reboot, then plugs the normal load,
+> for example a battery whose charge and discharge current is monitored
+> The value is only used for the scales.
+> The attribute is the existing in_shunt_resistor ABI (Ohms).
+>=20
+> References to this discussion regarding similar drivers from IIO:
+> - pac1934:
+> https://lore.kernel.org/all/0e6ed004f296cd0a756711d5576d8a6d8129cbc0.came=
+l@microchip.com/
+> - pac1921:
+> https://lore.kernel.org/all/db5f4afee71043ff6a0b2e75c6e905aa37e658fb.came=
+l@microchip.com/
+>=20
+> Best regards,
+> Ariana Lazar
 
-	snd_ctl_add_followers()
-	  guard(rwsem_write)(&card->controls_rwsem)
-	  snd_ctl_find_id_mixer()
-	    snd_ctl_find_id()
-	      guard(rwsem_read)(&card->controls_rwsem)
+Thanks.  That makes sense.  Perhaps it makes sense to add something
+to the ABI doc for shunt_resistor about being needed at runtime for
+calibration to account for commonly used low precision resistors.
 
-A task cannot recursively acquire card->controls_rwsem, so the first
-lookup blocks on itself and the write lock is never released.  Mainline
-is not affected because its snd_ctl_find_id() uses a lockless fast
-lookup and a different lock for the fallback; that locking change was
-not part of this backport.  Other stable branches do not take
-controls_rwsem in snd_ctl_find_id() either, so this is 6.6.y-specific.
+Jonathan
 
-Use snd_ctl_find_id_locked() while already holding the write lock,
-matching the rest of this tree's control core.
-
-Fixes: 2b045d1563e1 ("ALSA: vmaster: Protect follower lookup and setup")
-Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
----
- sound/core/vmaster.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/sound/core/vmaster.c b/sound/core/vmaster.c
-index 584ad528c86e..a9dc23f4d81d 100644
---- a/sound/core/vmaster.c
-+++ b/sound/core/vmaster.c
-@@ -297,11 +297,16 @@ int snd_ctl_add_followers(struct snd_card *card, struct snd_kcontrol *master,
- 	struct snd_kcontrol *follower;
- 	int err;
- 
- 	guard(rwsem_write)(&card->controls_rwsem);
- 	for (; *list; list++) {
--		follower = snd_ctl_find_id_mixer(card, *list);
-+		struct snd_ctl_elem_id id = {
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		};
-+
-+		strscpy(id.name, *list, sizeof(id.name));
-+		follower = snd_ctl_find_id_locked(card, &id);
- 		if (follower) {
- 			err = snd_ctl_add_follower(master, follower);
- 			if (err < 0)
- 				return err;
- 		}
--- 
-2.34.1
 
