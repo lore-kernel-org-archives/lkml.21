@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433245;
-	b=VZglZbS7DHDw2pstO1FG0oxGoJdzoiijYcquxa3IX1+bGvTJXfPYM3i4QX6+J3bExGL/
-	 9v7B86cpgtlveL2FJ/ew3agqUnl6C9aHY+k8tpMmI0/hd3y4TBXlxOfYpxvqOHNI5y3NM
-	 3o07lWUXS3+GTqyxkjiBJfcC0TklH4n3P5h7j9VLoRUyUjQEW1SjSjy4yU1tCBfH9KKoo
-	 7S8567uN+O6p31fLKQKeFIHTh9lR/ot2TPdwfT2BddOXhgph2fKmX3M76CbsuTkU6KT6u
-	 iTjLInQsCTzk+5IPljzi7EcuOySVKij3/ap72eeeYjAWSMZl4wh+FMj+3MFf5IgHWrg==
+	t=1797433242;
+	b=EUSvcvmuBfvlz/IWgVIaBgWJvdWBUky7lUkAZMtBCEcOTlmAPzw9kdHtxeIRy431d+Ul
+	 nee9/Qhy2uK1fKPhF0FQLytZR37mRZWblTqF9pNhF9RB9E/GAvqyOUAwYEdvjbUQS+sWb
+	 LQiSahJLEJxN5/v1lqO6p3P1VztELRl/eo0ldiqclWjr70qzkN2uXCiuC+Ym70f46UuB1
+	 0EfuKJjsxF72+30JSMF+3sqgSOZfX5dF2oN0HfVgwWiSLMYUEiG34b3pMf5rWrzB4I4ib
+	 lKp1VOdpmyMsNeifwKl8AhOd4y+vt8iUJlCOJBlLAJQnbo6KZuMhGjoQSCHeEl+rsZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433245;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
-	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
-	bh=xGaoFtCHrWbJnYlPQuWp6Nbbmri1TeJamg4cQA4Ozg4=;
-	b=J4/OhkfSM47zJzHZZd96QOA9xfBBHTh6u5Zao9YjFJcuniHvRz+493ZlfkmEN4ydJ2kI
-	 ++vWLhw+uUwrKT5DTUCiODWGdUqayNlkbU/9zELzxhR6mGoWlR1+yWCcXhVsZ3Q7Yksco
-	 ON227Q4E8y/jxZqRFnQIiJ3Eb6SywXNmo3hp2YrVwcvdpi7nwExAoTQh3mfOjlYNxzvkQ
-	 toCPRAsN/HAZQPHB8J9j3cvo4u/er2JozAW4f/oPY4uv4eVvwUOBVWhDwZun6FIuX6f+U
-	 CjqZE7KaeDacQUb6fqGgmEW1kpRyAximNWdg6Xzbq0z85L5mz7l4TN6Om1+5pgKx2MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433242;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=;
+	b=kyErTwStvlITCpb/HYySdUw2M8y+vwWmi0m7xAQQesu+U0SVmGEO670gpKxr/zOQ2PFf
+	 KIuPnas3p3adnKt/QqTxtYBcvWbGH3t3W0ofKAfhZ4D1t63h2e6Vaih6k2JPV6XQSddMA
+	 GX3xC6dE72Jvg4qpo7ktR0HyfXxE+Jhux6T8wGQvp5lQvecbXS9ez2FWsL5iIeaQfN8u6
+	 DZ8ACxx9BZNC1GQSCl5I1q9pqT4lBqYI207mQ9sfXMj0Rgju0Wj9hyHgTTVlPTTCJQszu
+	 eGPhB12Cypi5cF82wt65GLfRJaquN1u3PHK13IOi0fWaikonzoHrmTJ2tmqfsSIcPhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="cAYo/D4q";
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pRU+TX3s;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=07H4Pz1Y;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8B4606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:00:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8B4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537E2606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 537E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=cAYo/D4q
-Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBcUFx1769097
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:00:43 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=xGaoFtCHrWbJnYlPQuWp6Nbbmri1TeJamg4cQ
-	A4Ozg4=; b=cAYo/D4qP63IDByJxTSl1Eclj3cqtBaKaXlV+SpawKyln2S02R2WX
-	0Oc7XpZEHVG/sNRMDapjYJXuBln0+w4ONY9HIVVGdbWejuufF/nRhZ3jl2n8s1Cb
-	iGSBEXG0Jx7o7+a6mPr978YfbFm9D7Egw3vaA7AERD5IV5Cmy36CHtYdwjaD2BRS
-	JYi3EoQYpWq9cQDbfb3s1SvvVGi98iqb4+QLT+t+CEYqvBN/6uTimZG7JuSNG7xA
-	0PK481EclE/+FUctd6YYahaZ83UkRx3ZiNaax4NyA/qy4FB6nYhtLv5kEJ3rjnZ8
-	33LejngDSrkdgmT6n1TMYxwWEoGqoHl8g==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jk59g17hm-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:00:41 -0800 (PST)
-Received: from twshared77365.15.frc2.facebook.com (2620:10d:c085:108::150d) by
- mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.58; Wed, 16 Dec 2026 15:00:40 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 3A50730C84F0D;
-	Wed, 16 Dec 2026 07:00:32 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
-        Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
-        <linux-nvme@lists.infradead.org>, Chris Mason <mason@kernel.org>
-CC: David Hildenbrand <david@kernel.org>, Josef Bacik <josef@bacik.io>,
-        Hannes
- Reinecke <hare@kernel.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261214113736.31744-1-mason@kernel.org>
-References: <20261214113736.31744-1-mason@kernel.org>
-Subject: Re: [PATCH v2 0/3] nvme-tcp: fix data corruption after a failed
- send
-Message-ID: <179743323222.1641425.16970102512866919120.b4-ty@meta.com>
-Date: Wed, 16 Dec 2026 07:00:32 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pRU+TX3s;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=07H4Pz1Y
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 842AFEC023C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:00:41 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 10:00:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797433235;
+	 x=1797519635; bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=; b=
+	pRU+TX3sm2KMi+WKf9gGcZPn/hKIFHsc3heTHZOg2AJGseymRmz2rAlYOKvSY1bA
+	Xxkfbk4xbJ9PVRXDrFq2Yh82auZk1j0WyyghkRpmOlMTP74ZVrDwSqaeo0/k7CYd
+	fEDS5IBfdsnDo+MQFZD2PQUBh2P4AHre2jbq5iRt41iVh8UbqFrDSmXhfCPiI//S
+	VJtQfWGpztvdrEB6iBGHYwM9VjMdhdWAYMfaqai5DVev2ptItAJk6hVdAwp7CpHu
+	VF7ZRZK1Z3KQ/5RgPAnffPJ8UVtDTjcH7MHwPR5Sybs8vcbKwaJNPrgZHOATUYEJ
+	JIYLIYGIcg/tkLdduxYglg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797433235; x=
+	1797519635; bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=; b=0
+	7H4Pz1YOTwQc5bjKJ8WqCl5iG/Y+ExUyRmp7ss4guQJsOXyPewbcB6k/3TK1hNJk
+	HmYhvP9MVZxF5r0TnuQM3EQPR7WSPVP4f+7ctIY/nCGxHygPod3ASXLh9WlLbabp
+	DE95Kef5gHKhBZ1/B8EMhnKGs2mgT+csMt98yDEZr80dk34O8nrLGvtpwm2pS3N0
+	xmGGUzASVkPOuYNyn0j/bCdleSbUVcc+q8V84MEA7Cg4rWuOjgVtlt0O3BY0idhu
+	uegfoE3csU032gIbnha4wOzzVvhA79BLkJWzA+csU0OtaSItO28M5jUu/3kVvXMv
+	eQO02xH9rJYNLbLAGmGag==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797433235; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:BLht4zI0KgQOIfKxUBhysWbRjwgR0QbPEmfMBtn706cWEfJ
+	+5fhkRJ0j3Zztabvk3KIGpJLkPJ2RnddokyfnN2FypBe/zwLISm/0Kkrb3cMn7Y8
+	x2JN2RMEYnOheEeQzEK+vAqI8ZRKZlbiP3DCM3xkii/I2ZuVbb/tquy2Bpff4g71
+	Gob+eJe3ZwE26dIlyPruHLHw4wClUsBQPbusjhfVqq7MebfPxnBoSv9zqBfX0MiE
+	hWMCXap/cvCRacWUuzs+CI0GSFnWuONx7KQkWdY0zDxbDQZd52/c94/b0dcEC36h
+	3cMPf31AS++O4Gg6f/DQlcgrtdXSuWYHsRW/xFg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:l7GznrKZB9PFitEnjR07kB6DBtHO/6Ltwz6WG3MSZrM=:DpION5mOXSSdQMLtbGFrkAwLHz9Jqtiytt1Itup3G6Y=;
+X-ME-Sender: <xms:jacia0vdVv22Ec5rAW8PPp1a0XVe__sNKKTkLh5RR5gQ6AGfloTIDQ>
+    <xme:jacia8RugM9QfqE4JbSMlVVLw1kJakKTFxSpTtfoGtlqmOhvArxLXNLCVB9Qe50Sl
+    BckVIwO94Xc6vYi5xctsFpRpfvROR4JWJWPIxjEOlLQE4Gsi2rIWvi8>
+X-ME-Proxy-Cause: dmFkZTGP6vN7qeiU0VmdEZnoEmiZJ1Vv7boBkznFXjm8hQp/R4EAf21xiTaX5ItZXFgYS8
+    SxDqT5WxcFt+2MjD4SUGuyJVAYmq4E0aEoRY3jZE22Yk4SDU5Avxu0jA46O4T7Yfo9WYoN
+    F2jihscebfkI+CeCxHWpeoVHAUTBVhwiAZKWWEgCk9vRedboEMNbT+OO2efV52BZo1WH1D
+    CuXeGi1j2kqHGOyt2ZP/0b8kwRK/lkv/8f6ZnN0EqheBELM9HgApQb+i4SvxjQdYWbQ1WG
+    p3gp82TE4Jx2+GxWbyVyWqM72IVrFTxYJiNsepm/axIZ+ywLzQdLnVr4zHPJ+AFqIvZYhe
+    OfocUwWlS94wx5OcrwdLZ7Dd4mDSgNrdHg7tilfz+2HDgM0+gNuBBz3vqlmjNvqc3AQlis
+    wISbzJSrtFKvL6Qs+VVpq+nIt9poR5GzoZFyjQbG+nvrNLqJ8G/NXhYEgMLvG2fWsmycjZ
+    v+uK3Ef55nwLB8kJ3+jBYkSZK7MzORLkfl2sN68qEdz1teQVUrhwJZfW3H9giB2lIG3hSn
+    rm22M6aHKuEbNRcmaw+G9cLC1/REHkP28VngoGw+OTGeUAQDRuBvEu7cSCP/eVLkaGJDpi
+    Bw9iEzoOsSZy1ybzxGD4G3/JHrohheKFeUCA8Z05elhJeI5eC7Vq1/LiaL/g
+X-ME-Proxy: <xmx:j6cia9mVWy6bzR1yu1hsBtwuvi9HEvIeDzBrAvwri219yprVLmfbFA>
+    <xmx:j6cia4YCyvUHuRsIqG4L6YvNmB3fv1ZuEdhU6xyADjYoL7MG9DwKjg>
+    <xmx:j6cia38KS4__Wu3cAOYSSZpqZSCMsCs-FKitxx3vDjoo5X3CcRgy6Q>
+    <xmx:j6ciawESVn4Vv1EYB3cpflhH6f3UJLQ4kM-g0WX86JDB7gUc2pr7YQ>
+    <xmx:k6cia0F7GAbnsdmJPNo7DrTmrcqPoyX3SnlL4Im17bbW9vtgvMNsRILD>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 78A7732A009C; Wed, 16 Dec 2026 10:00:29 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,53 +115,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AHaruv5fOK0o
+Date: Wed, 16 Dec 2026 16:00:09 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Bartosz Golaszewski" <brgl@kernel.org>
+Cc: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Linus Walleij" <linusw@kernel.org>, "Chen-Yu Tsai" <wenst@chromium.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "James Clark" <jjc@jclark.com>,
+ "Will Deacon" <will@kernel.org>,
+ "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ "open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>,
+ stable@vger.kernel.org
+Message-Id: <cd2f519d-ad9b-4a50-8ac9-f8aefe384f9f@app.fastmail.com>
+In-Reply-To: 
+ <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
+References: 
+ <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+ <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
+ <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
+Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building the
+ onboard USB hub
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Authority-Analysis: v=2.4 cv=cdhHPXDM c=1 sm=1 tr=0 ts=6b22a799 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22
- a=VwQbUJbxAAAA:8 a=5vfRE1vtkb8izFatAhQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: lUyAcWERZajWRLKCCft63UHuVEkwDAM6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1OSBTYWx0ZWRfX8Ivjqw1kiRZ7
- qCMsB3jJrC6Bx2fBwZXqVF3h8sTpyNF3/giVhKnKN5cEvdeACloWu4PvDd+PMmPzcUvmi2xHXhx
- o175qS1Cf+6eAmFy2AB1dYSULLgT0e3kasP2ALyPwE471IBkNo9ee45fMN0GTjHtAqI/jfqW8w8
- J56WKF5j+sfUyZZ1mT1TYYwYjsZmgzMBN5lQFNqUvIA4tpvU2eVSqrd/Beg8Da8eptx7yxWE3b5
- TzyrOoIEZJBIGnP14AersZ/w7l1yJIHAyTne6Xe/0g11vkXwopgGWo96x9UphGMqwhveWkjdZc/
- krjfOcdyaUT6UNQ9WdYKpvua4hzYoGa3OE1SD8rQxxseCXNSCuASAeWeZuyRBuLRyVJnfvLHtFB
- hRzEVmKOu3C/fRmSHB1YDQekULc2Soe8z4IUPC/dYGEX7Ygs6/11YgwL0fmbmxGkCx89dXPSepi
- h9zDgIcGwG9sL63t7Lw==
-X-Proofpoint-GUID: lUyAcWERZajWRLKCCft63UHuVEkwDAM6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1OSBTYWx0ZWRfX8V995C/ITnef
- RMoN4dML5KXgOZdM1P/SfYggvvFBxKqg0jr/y8iyBRMpzdRoj9BdeCNrgyZk6fRm4g04OOO3vcW
- /1aJ62C7L1YALS4UnVd9OtN59DJPRPI=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
 
-On Mon, 14 Dec 2026 09:31:05 -0500, Chris Mason wrote:
-> This is v2 of the AI generated fixes for data corruption in nvme-tcp.  If
-> a send fails in the middle of a PDU, we move on to the next request, and
-> the controller takes it for the rest of that PDU.
-> 
-> Patch 1 is for a regression in v7.4-rc6.  Since commit 7cdb6670b716
-> ("net: skbuff: limit folio refcount when splicing pages into skbs"), an
-> unprivileged user can make the send fail.  Patch 1 alone is enough to
-> stop that.  I've also sent a TCP fix for the same regression [1], and we
-> can drop patch 1 if netdev takes it.
-> 
-> [...]
+On Wed, Dec 16, 2026, at 15:37, Bartosz Golaszewski wrote:
+> On Fri, Dec 11, 2026 at 02:34:28PM +0100, Arnd Bergmann wrote:
+>> On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
 
-Thanks, applied to nvme-7.5.
+>>  config GPIO_SHARED_PROXY
+>> -	tristate "Proxy driver for non-exclusive GPIOs"
+>> +	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
+>> +	default y if USB_ONBOARD_DEV=y
+>>  	default m
+>>  	depends on GPIO_SHARED || COMPILE_TEST
+>>  	select AUXILIARY_BUS
+>> 
+>>      Arnd
+>
+> Yes, this looks better. Do you want to send a patch since this is your
+> idea?
 
-[1/3] nvme-tcp: copy data if splicing it fails
-      commit: 53687f7582eb2a791989ed76e0599caf157ac4b2
-[2/3] nvme-tcp: don't splice the header of a PDU with data
-      commit: 37046699bbce6b1b1661bd4da8856899b6797f22
-[3/3] nvme-tcp: stop sending after a truncated PDU
-      commit: e7996e849940f649fa6a2f0d5bfd72749c24f536
---
-Keith Busch <kbusch@kernel.org>
+I'd prefer if you can take care of it. You can add
+'Suggested-by: Arnd Bergmann <arnd@arndb.de>'.
 
+If that makes it into 7.5, you can also send a revert of the
+revert of your original patch to soc@lists.linux.dev.
 
+     Arnd
