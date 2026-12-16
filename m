@@ -1,73 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459088;
-	b=GBUu1EzEdKtxv3gs2LLR4puxH49veNOxUiUIgkJJnxX7MdyE1fc2DgQxCffgUykQvHnS
-	 maSlAA6+POsBIef5XN1ukb7jEV5yuP7iQ0OqxKAB7sYNz0u9AJ4S8Uv2ecyx228qk7715
-	 HCuCkbwW9wAmgK+zZY21IKj51/mwsaKTMSgbkfI7KoG+3jELbNw4aPN3KRjo5OiTHqrqx
-	 naj5W1vFIc+eQiiTUYurtmbcQZhStTbK/iOpiSXItnNlz+iJV6Vg9rmKrBrNl9yTS39Db
-	 3uQM7CcA77c03EhUcOoJyAOuz7KJpXc4yt5OWxyi3ckHeWlkL+bFga8b7CtAGPF0eQQ==
+	t=1797459157;
+	b=P5QdTPcDza+3aEfbHvmIi3bDEXnMOKywzz99EM5vDZa+WksLSVn6dAT4OHihJ/eUukDW
+	 qOwjUv2sU+I4lUl357L+f6qy6PHXm4/nLOgwDak9nLKQAzB0kEY9Q0Y8FbEnO23j3urXb
+	 ZdjEEBZCFH9Aczq+0wkGJH8LOEznygYh4WhW8AP94ExLTK9NXISCRidsV+1smfLksN5c9
+	 DWlJlpdzF3fhsNEJoemCnYlxVno0vlPm0CJp5uZp78pcjncqbWnu6y4LZh6r/ooKpSGW3
+	 cJAZGlwuFQ5Ew1V6AAhvGeZqHJmQ6O2bGZx4ZeVGgcFo+Qmf1kBkMrMlQRwjoo1LGqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459088;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=4PYkLtKF320py2+XjntwlgzNrEcTfoRMYxsR6FGHAT8=;
-	b=ncyOZUzojDf7oEQIMjIW3LpwdF1co4yTz0yMSPnzxCtnCK/3icKS/KOVgvGuhHidcs0U
-	 03yO5/YIkyPvhwdDF63+zAqiI7fhbYuxujDWpI6oUFvwmhI4CfHyhgoB2Ohvf5W+1YkIu
-	 m6hRiM7u2oKbOqV2i4YcQB0kQWX3iwZBANgLulLsVXzgougJ5MS355bNnOQWF3h+rxFWT
-	 e06xIHPONz78pSD0TlM1nhY4jhe/0y9MLT0a3JNHbTqWCxDM1GXQuGCvKA8SSo75eTbcR
-	 ilv2M3/huRx5UwgQ+F1NLoDwECnOTM+AFUb0IZngKQ5qJieLbrFDU0e+SjB4RkEATKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459157;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+cdkgO7srGyPJpqOHPo+nuOBEkMaxf2kh6FjZeUfB1A=;
+	b=CyiYr6F4ZmTQoqy9aiH4jHj7ugbquGOSISTbH4GoC4xzM7xXgu+BR5O7OL3IN3Os9J13
+	 LJXWQX2WDG2wbAUhvA3AngmHYdOXR3kN94FOK4P1dvKajzSIYr1ntapyde39BgKUSfJ41
+	 1BimDw+r3oibOgl+0d5Q29KKyu+WbYBhKzIUGE9OENmoHzNx8CdsKU+Z0Y33K30ESWtSQ
+	 lY/S9q0eJSRbsPUNxMWz7BKXDqZEJK3bcDToZEQSnKr/NHKe3YY7OcgamekB85YsCqIE6
+	 TIHWy65pj0IusOuwtEvCpvuKRRWZwlUXjiT8R/uQHI5YxJyXQpNzqO0Mi11FKjTOe/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFeP3zWH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCtcWjhR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EE4606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B7A606A322;
+	Wed, 16 Dec 2026 22:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFeP3zWH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761211F01565
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:11:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCtcWjhR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7BD01F01562;
+	Wed, 16 Dec 2026 22:12:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797459088;
-	bh=4PYkLtKF320py2+XjntwlgzNrEcTfoRMYxsR6FGHAT8=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=kFeP3zWHwJyTBaHssmITwIqhFhdLIaU48V8THUFuY6rCeP2AFNi07s3rRjE8B9IYX
-	 Y9IUUMTPI1NrEhBm2KE6Y7HWyRZJTkzouiE7wMnElfoGrt9z3TArbjX6Vy+TvZwrbI
-	 XsAPKMxfAEG1hJAVWh174hesp2RvGt6V4od6jWh2xjNNdUwykE4j2ZSTeyNGa370Hf
-	 IbzUoGRhIfLdKgbvubbQOU1sM40pgNaTJiBlhIhWeUdl2vDPy0t0kjJ3I/vyZTtOiG
-	 vb035VlUzHCBvQU3HZjd/RiX1Yw0yItp5T9BvNodyk1v9qwwpJPlA+0lQMENZpaRMf
-	 Kq2Ilhy78W5uw==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id C6F58F40066;
-	Wed, 16 Dec 2026 17:11:27 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 17:11:27 -0500
-X-ME-Sender: <xms:jwwja4n9-NNKkv77YiFUTXltkOHbyyenxkAfxAMTl8T-U4_bvdjw8w>
-    <xme:jwwjayrdp1gvbYDtN_t3dVseybK1qoV62MPJmyi7Pk_WjIG62vNX3h3s26ogXNTyR
-    n_U6RuPI65qJN-yiaK_hlFkUkDeJMNYI1oUkSN7LLgWOkrWQml9HRLh>
-X-ME-Proxy-Cause: dmFkZTF+ObbABCtsZPaeF/6QdMEtNCX/pSuFLZ3FfzO+kFB23rtcV5sk3lygNw1uMka8V4
-    OKlP8/SRazw+8yDYpG1sDXo9l/I36k/5qKn8sZPt/RaDZ15+/FypQ+g/cSRfubIORyMTiM
-    Yh8n+b3koHtEde2Ipm/3mw8O9lk5bAQCzfgx1IowhvO/TYJzEcQclA3XsITsr1/hkdqNOm
-    JYruJFtgfciCE04j4L98/oM3ngZmgAoPEUv/FheRYFJyXOQOIs8nJ+HiNtPpo5ZRSmmgv4
-    WtVnW0YMywOLZ0f7H0TM2hWgnt+OiqWHr7NS9rTLwz9uinPvI/HVFE0QjzYszjsSPrgJQo
-    +7/3publFusihkbLG9GxMw3KnaDjYtd8ywvl4DP8WBSdB8Un5OoqLi890jIBySSll52q1x
-    cUUy0ChzLceAn3toKVuCK1OBOGA7Mfx8CKwm5pTqDHIXjCEO9XTYwhTjjKK2XgvfqX5bQq
-    NHLp+AgKSIaQkNyDHJ78wMdlJRi+xyuUiwlg9mlWIz9QRt/F4UhynNk72PjBw42Bvk+EXv
-    i07pue21eht7jHt2C7rynX1rBdjPRhzgBfFBpf6SBFEXIbmX8CYncoiqdtUowMr9JTpmdC
-    phUcd8lsBxEmgC+ZCQlonNRhjyi3U2HIXwKHKFvjEX0ipmqTxO/VtuaVhxCw
-X-ME-Proxy: <xmx:jwwja5kWh_gcu8C1GZmcdomctp4baTmvmLNfxBbV0OWTNw3YTeVbcg>
-    <xmx:jwwjaxb8qSo2TBmvLkyJ8ikGlXTs2rXymYDoYm97QIxodHxrHOEcOg>
-    <xmx:jwwja0FSys4T5_NBcuLyK9WmBz2n7mEr81mn6_1tX7Fya98TwlG7xg>
-    <xmx:jwwjawZtbDSS1sWNFcx4hr9edWf2vDVpK4zW4O2gvDN2bcpv8tOQLA>
-    <xmx:jwwja4ynw82tPhdt-MZZjqGhyJm0jZz-VC4rEFlF5UN9DNJQAWHHDjH2>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 9A058780070; Wed, 16 Dec 2026 17:11:27 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797459157;
+	bh=+cdkgO7srGyPJpqOHPo+nuOBEkMaxf2kh6FjZeUfB1A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TCtcWjhR2UQhwmzbxz1mru3qADUGEpbsRckKBIOFf12HsX9diRoCaXiZTJ6fcKNeJ
+	 nXuktAYFHVmPJGqeQOuzuMwwwWujzflAlHg6AiR31MlQYVtm+ud/Y8e5GPVbodP59A
+	 qfHiuBeuaOrkH11YUPdL9dayIofP71DaLikr2Zf/6eTPAg34rwesV3HmQjGawQyDMJ
+	 W+2qrbHapWUWCIYh4VIR+my2GCOqWMuOAJWGCoaBXIVR9QgWaaNz5vCzuAV9qcdiAU
+	 vdyKhsi5bksn5VVWxufc/Qh4uY2IxqkZiuL/2v2pUx8xSkMUF2+3WQ78sAq1nG5nAk
+	 C0OhLdgf4bJvQ==
+Subject: Re: [PATCH net-next v4] ip_tunnel: handle a tunnel MTU below
+ IPV6_MIN_MTU like sit
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
+Date: Wed, 16 Dec 2026 22:12:36 +0000
+Message-ID: <179745915629.3136.11038766464975953021@kernel.org>
+In-Reply-To: <20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d@jamessawyer.co.uk>
+References: <20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d@jamessawyer.co.uk>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,100 +63,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AzU26koipe9F
-Date: Wed, 16 Dec 2026 17:11:07 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <01d888bb-1263-4140-88e3-0679fe707424@slotpi15m67>
-In-Reply-To: <20261216-delegts-wt-v1-1-8651807cda2b@kernel.org>
-References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
- <20261216-delegts-wt-v1-1-8651807cda2b@kernel.org>
-Subject: Re: [PATCH 1/7] nfsd: don't wait for a frozen filesystem when unlocking it
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026, Jeff Layton wrote:
-> diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-> index 45c105a1fd2b..fd00f6bb3edc 100644
-> --- a/fs/nfsd/nfs4state.c
-> +++ b/fs/nfsd/nfs4state.c
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> + * For open and lock stateids, freeze protection is taken under st_mutex.
-> + * OPEN takes sb_writers under st_mutex to truncate, so taking them in
-> + * the other order could deadlock against a pending freeze.
-> + */
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-I don't see OPEN taking SB_FREEZE_WRITE here, because nfsd_setattr() skips
-fh_want_write() when fh_dentry is already set. The file system might take
-SB_FREEZE_FS, but freeze_super() drains SB_FREEZE_WRITE holders first, so
-is there another path that needs this lock order?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Below items are reported by Sashiko and confirmed by other agents:
+- [Medium] The commit message says that raising the tunnel MTU to
+  IPV6_MIN_MTU makes "the existing paths behave as in sit".
 
+--
 
-> +static int revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
-> +			   struct nfs4_stid *stid, struct super_block *sb)
->  {
->  	struct nfs4_ol_stateid *stp;
->  	struct nfs4_delegation *dp;
-> +	int ret = 0;
->
->  	switch (stid->sc_type) {
->  	case SC_TYPE_OPEN:
->  		stp = openlockstateid(stid);
->  		mutex_lock_nested(&stp->st_mutex, OPEN_STATEID_MUTEX);
-> -		revoke_ol_stid(clp, stp);
-> +		if (sb_start_write_trylock(sb)) {
-> +			revoke_ol_stid(clp, stp);
-> +			sb_end_write(sb);
-> +		} else {
-> +			ret = -EBUSY;
+ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+
+This patch changes tnl_update_pmtu() for IPv6 payloads on tunnels that
+are not collect-md. When the underlay route MTU is not locked and leaves
+less than IPV6_MIN_MTU, the computed MTU is raised to 1280 and the outer
+DF is cleared, as sit does in ipip6_tunnel_xmit(). To allow this,
+tnl_update_pmtu() now takes df by reference.
+
+> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
+> index c73a53df07dce..4f0aafac6a802 100644
+> --- a/net/ipv4/ip_tunnel.c
+> +++ b/net/ipv4/ip_tunnel.c
+
+[ ... ]
+
+> @@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
+>  	pkt_size = skb->len - tunnel_hlen;
+>  	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+>  
+> -	if (df) {
+> +	if (*df) {
+>  		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
+>  		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+> +		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
+> +		    mtu < IPV6_MIN_MTU && !ip_mtu_locked(&rt->dst)) {
+> +			mtu = IPV6_MIN_MTU;
+> +			*df = 0;
 > +		}
->  		mutex_unlock(&stp->st_mutex);
->  		break;
 
-Sashiko reports that a freeze starting after the up-front check can still
-block the walkers under nfsd_mutex, either on an st_mutex held by a
-truncating OPEN or in the walker's own nfs4_put_stid() when that put is the
-last one after a racing CLOSE. If the lock order above isn't needed, maybe
-each walker could take freeze protection before revoke_one_stid() and drop
-it after nfs4_put_stid().
+[Severity: Medium]
+The commit message says raising the MTU here makes "the existing paths
+behave as in sit". Does that hold for the rt6 metric update further down
+in tnl_update_pmtu()?
 
+Before this patch, an underlay PMTU of 552 to 1303 (plain GRE) left mtu
+below IPV6_MIN_MTU, so this branch never ran:
 
->  	case SC_TYPE_DELEG:
-> +		if (!sb_start_write_trylock(sb))
-> +			return -EBUSY;
+net/ipv4/ip_tunnel.c:tnl_update_pmtu() {
+    ...
+	if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
+		   mtu >= IPV6_MIN_MTU) {
+		if ((daddr && !ipv4_is_multicast(daddr)) ||
+		    rt6->rt6i_dst.plen == 128) {
+			rt6->rt6i_flags |= RTF_MODIFIED;
+			dst_metric_set(skb_dst(skb), RTAX_MTU, mtu);
+		}
+	}
+    ...
+}
 
-Sashiko also reports that nfsd4_finalize_deleg_timestamps() does a second,
-nested file_start_write_trylock(), which fails if a freeze becomes pending
-after this one succeeds. FMODE_NOCMTIME is already clear by then, so the
-timestamps are lost.
+Now mtu is set to 1280. skb_dst_update_pmtu_no_confirm() creates an
+RTF_CACHE exception that expires, but skb_dst(skb) does not change. So
+dst_mtu(skb_dst(skb)) is still the tunnel device MTU, for example 1476.
 
+On a point-to-point tunnel, or for a /128 route, will this now write
+RTAX_MTU=1280 onto the per-cpu copy of the fib6 route?
 
-> diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
-> index 5d17b335f2ed..b3401a54b67e 100644
-> --- a/fs/nfsd/nfsctl.c
-> +++ b/fs/nfsd/nfsctl.c
+That write never calls rt6_update_expires(). The clamp would therefore
+outlive the IPv4 PMTU exception, and "ip -6 route flush cache" would not
+remove it.
 
-> +static bool nfsd_unlock_sb_frozen(struct super_block *sb)
-> +{
-> +	if (!sb_start_write_trylock(sb))
-> +		return true;
-> +	sb_end_write(sb);
-> +	return false;
-> +}
+When the underlay PMTU recovers, mtu goes back above the stored 1280.
+The mtu < dst_mtu(...) test is then false, so nothing raises the metric
+again. Without the patch, traffic in this range returned to the full MTU
+once the IPv4 exception expired.
 
-Sashiko reports that nfsd4_cancel_copy_by_sb() can still block in
-kthread_stop() under nfsd_mutex, either when a freeze starts after this
-check or when an async COPY reads from this file system and writes to a
-different, frozen one. The cancel path could check both the source and
-destination superblocks of each matching COPY, under nfsd_mutex, before
-stopping the COPY.
+sit stores only the expiring exception:
 
+net/ipv6/sit.c:ipip6_tunnel_xmit() {
+    ...
+		if (mtu < IPV6_MIN_MTU) {
+			mtu = IPV6_MIN_MTU;
+			df = 0;
+		}
+
+		if (parms->iph.daddr)
+			skb_dst_update_pmtu_no_confirm(skb, mtu);
+    ...
+}
+
+The notes below the --- line mention this metric write and a planned
+follow-up to remove it. Those notes will not end up in git history,
+though.
+
+The new code also differs from sit in a second way. sit applies the
+clamp without checking for a lock. Here, routes where
+ip_mtu_locked(&rt->dst) is true are skipped. That looks reasonable,
+because iptunnel_xmit() already clears DF for locked routes:
+
+net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
+    ...
+	iph->frag_off	=	ip_mtu_locked(&rt->dst) ? 0 : df;
+    ...
+}
+
+However, the commit body only hints at this ("values below 552 are
+stored locked").
+
+Could the commit message describe both differences from sit? Or could
+the metric write be handled in this patch, so the 1280 clamp on the
+inner route does not persist?
+
+>  	} else {
+>  		mtu = skb_valid_dst(skb) ? dst_mtu(skb_dst(skb)) : dev->mtu;
+>  	}
+
+[ ... ]
 
 -- 
-Chuck Lever
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d%40jamessawyer.co.uk
