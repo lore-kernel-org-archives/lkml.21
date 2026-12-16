@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403867;
-	b=4jp9qbQufoJ/k8RP+zgaOPo+A8bPUjvobGVFv+8bPxereVPaCRLEDTwctufLOHSx3fa2
-	 jwmqkRJd4KoFdBQ27H507ue+jrlM5I7pctl/MCIujttmse44fN+cu/gx3VMOlm3s3my6y
-	 6zVLzUZZN9d/OL1duuQSpYUaEUNyDWwq7ifskLUdtM7V0+3Y5wVusXfgjPpa/kcAjoVKH
-	 XiOk96ROrA17xxuOUD3uKhdUCNpEYdohti6Fg/YjmStoQwa5svPEo+GttAhzE4gZgs19a
-	 3TuQVzmIbY4WawrqhiQ+CE+zlJQCE/TcWcYvpJIAQu2a/pVryO53haHuGODYFJ3tFVA==
+	t=1797403866;
+	b=SMDdZbosl3AvvRG4zrxxPfljPWjnOtIo+l2YK/uJCDdSbGxIQMwi7SYEj16xen1Zgqzr
+	 a0wpm1mHbx2HiOf1oXfYKdp8U8TI9tUQRwaKADHFE8fzC2sLOUy0mW7sOV2b//jFPqEKD
+	 9RaehkGOjgQxCtNJBoi++K6Z0xS/BjaY7aOX50DbaZsqa7b7TcgMoNMPufIlIZ3LneK9P
+	 Qhsamz8xuxL/x9zQTTyKYtMisbJGtHVrToeUw1MaKOb4NzTixDgya9NYqkGiXDlb/Ue3j
+	 wFNPp8MppxeTvbMrWL5y4x9z0F8cCeP1NQGExB2nF6ys3baoVF3lqVeKZgGDrpeFL9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403866;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D5+kTKUNah+JCbWWTimymGKZf2P66lUDGWYIm6WzcFw=;
-	b=GqoTaJzUNKo4TfGZ7amFfDvdUTr0e+iWkX4FZMtvLj/BUGPUvFsLO2CD8fyUGmjTXnrQ
-	 LYm042Fdl2cCvsnfPUKKOzxVyHcf5bzWF2XdYApQrBqVS38sbYDR0nUL8zK7JFBcImDcH
-	 80KgxKE/qZskQ51Bsguco3WFdLEtRSDnEGJMfEr+DOyM5bqBB53I6SIqwmOsmdYT0v1na
-	 0SVXFnQqhZYszRlTfn/qAec/qRY/mXsZZsyCz9puUWEtaZjHyfUulj0rq9t/nB0eF5Vl5
-	 c7mfaYd3Ii10b2REyCvp6iIxLVjVFMU5LRGs26ubeqysU/I+l7PXMaO6zi93npBrh/Q==
+	bh=pLOVKR2N2eSMhBt8tKuyHFEx28MDBwxnludwwPaJPTM=;
+	b=0lvQEuTS+3viebxAu/J1evAIf8lZNzA6EWrk01+o6aU5yV6cHrwKJ48BrrYBo3yfHS7E
+	 38EdpSqMmDwCcEjZqlGGbs8voulk0O09fFoKpW3KRrY5mAS0FKmVK51A2h/u9BXcK6g6x
+	 PTc9SilgXv2k0Kzf2pfyk58xinZe6sLvWO95KJxFQ8I4L4VCwTyTxivXeNBeQCa613PCs
+	 BZDgUfCS1i7BTM5dXBlINW2LKIKZDM1syxfHKbVm2l2VOK4FbdHbfTmVwfZef6Cr4tAMV
+	 jJ2EjLTp+qqlWlHOzMM/bSXITm/hJqlhETK0mOGQey8fy555dS7e1PmrvUnGUbm8FtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OnVc7qPG;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3ZrZZHK;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 567E4606A32C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 567E4606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CEC606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:51:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57CEC606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OnVc7qPG
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so936655a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:51:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3ZrZZHK
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so822223a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:51:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797403867; x=1798008667; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797403865; x=1798008665; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D5+kTKUNah+JCbWWTimymGKZf2P66lUDGWYIm6WzcFw=;
-        b=OnVc7qPGopz9lzVZSEhFzc5UGmBD+MRzwANUV1v9iQNSDKdQUBBS4nEWkotdtusfPy
-         wvoYM47tzvc1B/32yz+Rcmwt2EzmvkXvc8gGr/S+c68zycJzphRXm/tZpdontYd1tA02
-         I7cUMZDpFRfnEx7OjQoq0Ikvdddf8ATzBqtgs4VrAEe49tiFY64nYlppXc7VWIF0BHlr
-         3vnSHWw9uIympmJHLwq+W1XDKYruYZI6gmJuYVsyLeexgbpaL5vWG7POCq3TUU4bL6aD
-         zLajpnwYeDZ5EhpPx7GPRwC+WhRI+wz5ZD3p16r36ijYrtKWLyOYtA6tTia3JI2Awwgm
-         YwvQ==
+        bh=pLOVKR2N2eSMhBt8tKuyHFEx28MDBwxnludwwPaJPTM=;
+        b=u3ZrZZHKFn+X2YjWTq5LJZHRGkhb7imZFdkGSwD+fCbsyjNaSY0gXdhJElOKd2uoA5
+         VaRE4N2/hccXDFnKXprwD7jA1HUspvdcZgd9HN4IcWYFi7SxBFk4+HEfoaAUePKZc1RR
+         lMY1ljo21Nsjp7Svnunqve6etPVj3wcXvjyx9T/7r2Fe8Q+GXj1o2cEvztQm+B7oxLDu
+         sPJ0rO9Rz6yCZAL8Uu5W81OSvdBDJ10i6DNyMq8rHf5grmB+V8kSxnpue5kikncc9mvJ
+         k6ofJxYHY4zU1m2/90qicX2SVVYmtzwMlnjCJTj60t6POXOkGYFqX7noYUVMwkQ/0ZwE
+         /bVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797403867; x=1798008667;
+        d=1e100.net; s=20260707; t=1797403865; x=1798008665;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D5+kTKUNah+JCbWWTimymGKZf2P66lUDGWYIm6WzcFw=;
-        b=kK3aLwEyfvnnJRG3KZ5R14BJazksdQ7xCRGTAuSIJXGnvc9MuddCr5lLiymmOdgUXX
-         GleNnmrt5j6Ucu3nCHAQwTI7E7c7Ku4iIFC/0BpM4lCZcmrHHhb5nIQHCE6g+Ejotzu0
-         aiuH+neic/6sqo7Ua8BysEq2mkSxcii2nmeSmMEyl689sVi5fy7DTDloFdhK/G2CbRXh
-         yC0UCsDuB2/mz/PEbzEL2tCMsEM+yWk2n5xIFZ2N1nHaNTaXLXyYGefPLONFyhcz7doH
-         nmd3v3eXWkBfKF1SicwbKdm7xiEFaZyyeOwStPXnvAphq6lGoZ4FAgC0pHM2hx7vkmYI
-         VcMQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1luu3BTkYJGDeSXec4AXtarMCsR/T5i+5FKPfIBCu5E3qdJZjRziEgto5hqVgnc7tGFJ3T4ZPj/ue1y0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExaufZOWvjL9HKD6WCzoMNgusf7rg0ZUSOo4sveZTCJQczs6b8
-	2k3/XnY1hZ0Wu+klTfvJl7VUiPaaskEkMplYvGzUNNAUBntScYsvQ2xS
-X-Gm-Gg: AZFdTZcd+5cMCFeTAP7tSdlQft+ZrbOqAFMpcDivZ9Rq2NPnwD/8+EBY2tUpXdjmnqD
-	V4avhpbAish8/67UeWxbE7UAThtxVnnt4Q/KESNG9ufexQuuQFEp3bhR3ohw1ATvY3EGTJ1EFe4
-	V7nEZN8g/6se7x9EzMNvyoAtgLhH7Q0ds5LsaFoFLSNTcyAdg50Oj77Etq/Xtr+ZZdQ0qomADg6
-	jof6wlKPxP812a6hMOqJjkaQJ942CorZIu5nCVxo4puGtoy/V5jLKtHWKBvT6XjcIoqnvt2igBM
-	YRk29qVJH5a50KCIgs2hQRwGEUOlgj+Y+HQO0cgpibxs3F5JA3PErk35voq+86ZuYyNhtk5VNdi
-	+y40vJsP4Tm4XZgvkqD9MG+ciHQ62yCB1svaSNHcRiBLPWdX57hbanCDykN4fueFx/0/3b+D2Sq
-	Cd9aZALLht7QLKBigIXS2d4SQ1BNIo6VS1cSVlBOZkrZ5NPDS76vvkRuaFqqgW7Uxo8ako1ho90
-	zFo+fos/RrmwSV1zIWuf2A2HCi3fYZRBT2jXy4VtgjKYGMmHPaIaU/QyXhc3K2BHGMjhSzYrX4x
-	4wqqVIPHcsNYQRdvlEVxFVpIdmFPOVe3tsM45xk7OVIaK9zHjOlNSKPEhPM7ddqNyhWnbNcrU7m
-	JyEuqKxAr5L9/O2JwBzJ28eaEG+FcJM8SJRw2weaKHwjouDji636CsWAUwg==
-X-Received: by 2002:a17:90b:390e:b0:3b8:7384:e2c9 with SMTP id 98e67ed59e1d1-3b9461864a5mr1713316a91.54.1797403866487;
-        Tue, 15 Dec 2026 22:51:06 -0800 (PST)
+        bh=pLOVKR2N2eSMhBt8tKuyHFEx28MDBwxnludwwPaJPTM=;
+        b=pCBgw+0YqCfcuiF4m+VTqkb50IKSJo9mnW9VmVB8VtWS+MJ7BqikRZImTaIurn24vi
+         45JAJHvnmMxRIPLKwLRoH3tT42Y0XfobbXbiYck+P3NtoT6Mvpo1jeKMQevl8K0ieK0j
+         Q+vJkCwAzXf9P0OTBD5VfWQ1uvmjceIzscLQEBWI/A8fyE48Qxb947SnDpFFM4ywaZ7I
+         0FcQa+KFAA8dfcJjFMInGaHaP+P/Cc9IbLrD++uCPb/foV2EWzIW9YOesyGykPHzK5oZ
+         93v721vRClM/jbRX/aQ0dqlExAf+39IyPV65hL3PdH++tz/2G/ANE59Q9jdLI8dJ7Hs1
+         Gh0A==
+X-Forwarded-Encrypted: i=1; AL+hErGRFnDEf0lFZ2Z2/nqy6i6y/TWrcV42iyyrnz2e3h+AlePPvt/cy2Y3akH3+GUWlolqkg0aXc9HkcTZM30=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8UNya5j0H2tVJ7hcPnScRG37SI4myEnQ5XgZ4N/bkDBi8DnxY
+	oa5WJ0f19skZI5IW8eX266IR+4H0xCr8j9U3WjeGC/qM/HLqGTSYRr0N
+X-Gm-Gg: AZFdTZfiYs9qglq85he4yXZNjStqGK2XeGz+i4YG2HcBwoZlvnNUgqVDotWuZ6yTZU1
+	UDyKivf8LGTHPOVw5O7pkYj5dJllm6Bozw3msqcvcueaCYMXaVERhljH5FaTxeqAa/y4GTifGtE
+	MI00Cz35Dqx9PjGu5UyOtRaDYYN0KPHq8oR0ROwE5mwMEftpV+hbobbrki/rJS4TdECt1iUv+us
+	vJ35wvI4UDbk3r4ef3c+k6KixcWjKTJ/Qs2lhO8FHGK2fN8KrHiWjlhEZsrIuTEjfwhx7193S9r
+	UEJs2M7BCN6Il3MPYUXh8d/3z/pnh2QXOoQBIB4tLmEv85nINk8zql7ovIO26iWv0vy/b0fNbud
+	vpSDJst9VBKgOWREssCnQF4IQXLPbDjx72jlDmzZa6bAJQJx7RMJavNVGxr6p+kvN0UXBruYPps
+	Cm8++smKK7jVSrMtRn9ZPC/MLOjsIhJFlb+ZX7SBUI11LyjXEqEr7/v6VusjvxrsaJZmXEWec5c
+	HdUTzT+BNSgEsMDYehVl7IbKXdzxvJNH39tQipPrwi0eSayY+uETUAPbI1URO3m3WQ07J7ZF7to
+	fSncLe245RovrqyepVu0wraEVpy8eGl1j9GwuYWFLV5ORNmYI/VslOfXjr6QSHKxuoSECw6Rq0k
+	//EQN7wf8uwYWkCJI6A+vj/PhoOhkq5udzZyr
+X-Received: by 2002:a17:90a:d342:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b946078850mr1161764a91.24.1797403863506;
+        Tue, 15 Dec 2026 22:51:03 -0800 (PST)
 Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f511ee0c82sm33339885ad.45.2026.12.15.22.51.03
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f511ee0c82sm33339885ad.45.2026.12.15.22.51.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:51:06 -0800 (PST)
+        Tue, 15 Dec 2026 22:51:03 -0800 (PST)
 From: Shan-Chun Hung <shanchun1218@gmail.com>
 To: ychuang3@nuvoton.com,
 	schung@nuvoton.com,
@@ -95,10 +95,12 @@ To: ychuang3@nuvoton.com,
 	linux-kernel@vger.kernel.org,
 	linux-hardening@vger.kernel.org,
 	Markus.Elfring@web.de
-Cc: Shan-Chun Hung <shanchun1218@gmail.com>
-Subject: [PATCH v6 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
-Date: Wed, 16 Dec 2026 14:50:49 +0800
-Message-Id: <20261216065049.2006988-3-shanchun1218@gmail.com>
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Frank Li <Frank.Li@nxp.com>
+Subject: [PATCH v6 1/2] dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+Date: Wed, 16 Dec 2026 14:50:48 +0800
+Message-Id: <20261216065049.2006988-2-shanchun1218@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261216065049.2006988-1-shanchun1218@gmail.com>
 References: <20261216065049.2006988-1-shanchun1218@gmail.com>
@@ -113,718 +115,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a driver for the PDMA controller found in the Nuvoton MA35D1 SoC.
-It supports up to 10 channels with memory-to-memory, slave scatter-gather
-and cyclic transfers.
+Add binding for Nuvoton MA35D1 PDMA controller.
 
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
 ---
- drivers/dma/Kconfig       |  12 +
- drivers/dma/Makefile      |   1 +
- drivers/dma/ma35d1-pdma.c | 659 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 672 insertions(+)
- create mode 100644 drivers/dma/ma35d1-pdma.c
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
 
-diff --git a/drivers/dma/Kconfig b/drivers/dma/Kconfig
-index 01f96a8257e5..3d4d09e459f1 100644
---- a/drivers/dma/Kconfig
-+++ b/drivers/dma/Kconfig
-@@ -404,6 +404,18 @@ config LPC32XX_DMAMUX
- 	  Support for PL080 multiplexed DMA request lines on
- 	  LPC32XX platrofm.
- 
-+config MA35D1_PDMA
-+	tristate "Nuvoton MA35D1 PDMA Engine"
-+	depends on ARCH_MA35 || COMPILE_TEST
-+	select DMA_ENGINE
-+	select DMA_VIRTUAL_CHANNELS
-+	help
-+	  Support the Nuvoton MA35D1 PDMA engine. This engine is integrated
-+	  into Nuvoton MA35D1 chips. This DMA controller can transfer data
-+	  from memory to memory, memory to peripheral and peripheral to memory.
-+	  If you have a board based on such a SoC and wish to use DMA, say Y
-+	  or M here.
-+
- config MCF_EDMA
- 	tristate "Freescale eDMA engine support, ColdFire mcf5441x SoCs"
- 	depends on M5441x || (COMPILE_TEST && FSL_EDMA=n)
-diff --git a/drivers/dma/Makefile b/drivers/dma/Makefile
-index f62d12b08e15..dd99f7d12d4d 100644
---- a/drivers/dma/Makefile
-+++ b/drivers/dma/Makefile
-@@ -52,6 +52,7 @@ obj-y += idxd/
- obj-$(CONFIG_K3_DMA) += k3dma.o
- obj-$(CONFIG_LPC18XX_DMAMUX) += lpc18xx-dmamux.o
- obj-$(CONFIG_LPC32XX_DMAMUX) += lpc32xx-dmamux.o
-+obj-$(CONFIG_MA35D1_PDMA) += ma35d1-pdma.o
- obj-$(CONFIG_MILBEAUT_HDMAC) += milbeaut-hdmac.o
- obj-$(CONFIG_MILBEAUT_XDMAC) += milbeaut-xdmac.o
- obj-$(CONFIG_MMP_PDMA) += mmp_pdma.o
-diff --git a/drivers/dma/ma35d1-pdma.c b/drivers/dma/ma35d1-pdma.c
+diff --git a/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
 new file mode 100644
-index 000000000000..ffe6b55a9f2e
+index 000000000000..eff843a0dea4
 --- /dev/null
-+++ b/drivers/dma/ma35d1-pdma.c
-@@ -0,0 +1,659 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Nuvoton MA35D1 PDMA controller driver
-+ *
-+ * Copyright (C) 2026 Nuvoton Technology Corp.
-+ *
-+ * Author: Shan-Chun Hung <shanchun1218@gmail.com>
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/clk.h>
-+#include <linux/device.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/dmaengine.h>
-+#include <linux/dmapool.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/list.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_dma.h>
-+#include <linux/platform_device.h>
-+#include <linux/reset.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+#include <linux/types.h>
-+
-+#include "virt-dma.h"
-+
-+enum ma35d1_pdma_chan_reg {
-+	PDMA_DSCT_CTL	= 0x000,
-+	PDMA_DSCT_SA	= 0x004,
-+	PDMA_DSCT_DA	= 0x008,
-+	PDMA_DSCT_NEXT	= 0x00c,
-+};
-+
-+enum ma35d1_pdma_global_reg {
-+	PDMA_CHCTL	= 0x400,
-+	PDMA_SWREQ	= 0x408,
-+	PDMA_INTEN	= 0x418,
-+	PDMA_ABTSTS	= 0x420,
-+	PDMA_TDSTS	= 0x424,
-+	PDMA_CHRST	= 0x460,
-+	PDMA_REQSEL	= 0x480,
-+};
-+
-+/* Bitfields in PDMA registers */
-+#define PDMA_OP_BASIC		BIT(0)
-+#define PDMA_OP_SCATTER		BIT(1)
-+#define PDMA_OP_MSK		GENMASK(1, 0)
-+#define PDMA_TXTYPE		BIT(2)
-+#define PDMA_TBINTDIS		BIT(7)
-+#define PDMA_SAFIX		GENMASK(9, 8)
-+#define PDMA_DAFIX		GENMASK(11, 10)
-+
-+#define PDMA_MAX_CHANS		10
-+#define PDMA_MAX_CHAN_BEATS	(U16_MAX + 1)
-+
-+#define PDMA_WIDTH(w)		FIELD_PREP(GENMASK(13, 12), (w) >> 1)
-+#define PDMA_TXCNT(cnt)		FIELD_PREP(GENMASK(31, 16), (cnt) - 1)
-+#define PDMA_CH_OFFSET(ch)	((ch) * 0x10)
-+
-+#define PDMA_SLAVE_BUSWIDTHS	(BIT(DMA_SLAVE_BUSWIDTH_1_BYTE)  | \
-+				 BIT(DMA_SLAVE_BUSWIDTH_2_BYTES) | \
-+				 BIT(DMA_SLAVE_BUSWIDTH_4_BYTES))
-+
-+struct ma35d1_sg {
-+	u32 ctl;
-+	u32 src;
-+	u32 dst;
-+	u32 next;
-+};
-+
-+struct ma35d1_sg_node {
-+	struct ma35d1_sg *hw;
-+	dma_addr_t dma;
-+};
-+
-+struct ma35d1_desc {
-+	struct ma35d1_chan *ch;
-+	bool cyclic;
-+	struct virt_dma_desc vd;
-+	u32 sg_len;
-+	struct ma35d1_sg_node sg[] __counted_by(sg_len);
-+};
-+
-+struct ma35d1_chan {
-+	struct device *dev;
-+	struct ma35d1_pdmadev *pdmadev;
-+	struct virt_dma_chan vc;
-+	void __iomem *base;
-+	int id;
-+	struct ma35d1_desc *desc;
-+	struct dma_slave_config cfg;
-+	/* second #dma-cells argument from devicetree */
-+	u32 request;
-+};
-+
-+struct ma35d1_pdmadev {
-+	struct dma_device ddev;
-+	/* protects read-modify-write of shared controller registers */
-+	spinlock_t reg_lock;
-+	/* serializes a whole IRQ pass against terminate_all */
-+	spinlock_t irq_lock;
-+	int irq;
-+	struct dma_pool *pool;
-+	struct ma35d1_chan channels[PDMA_MAX_CHANS];
-+};
-+
-+static inline struct ma35d1_chan *to_ma35d1_pdma_chan(struct dma_chan *c)
-+{
-+	return container_of(c, struct ma35d1_chan, vc.chan);
-+}
-+
-+static inline struct ma35d1_desc *to_ma35d1_pdma_desc(struct virt_dma_desc *vd)
-+{
-+	return container_of(vd, struct ma35d1_desc, vd);
-+}
-+
-+static inline void ma35d1_pdma_reg_set(struct ma35d1_chan *ch, u32 offset, u32 mask)
-+{
-+	writel(readl(ch->base + offset) | mask, ch->base + offset);
-+}
-+
-+static inline void ma35d1_pdma_reg_clear(struct ma35d1_chan *ch, u32 offset, u32 mask)
-+{
-+	writel(readl(ch->base + offset) & ~mask, ch->base + offset);
-+}
-+
-+static void ma35d1_pdma_desc_free(struct virt_dma_desc *vd)
-+{
-+	struct ma35d1_desc *d = to_ma35d1_pdma_desc(vd);
-+
-+	for (u32 i = 0; i < d->sg_len; i++) {
-+		if (d->sg[i].hw)
-+			dma_pool_free(d->ch->pdmadev->pool, d->sg[i].hw, d->sg[i].dma);
-+	}
-+	kfree(d);
-+}
-+
-+static int ma35d1_terminate_all(struct dma_chan *chan)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+	LIST_HEAD(head);
-+
-+	guard(spinlock_irqsave)(&ch->pdmadev->irq_lock);
-+	guard(spinlock_irqsave)(&ch->vc.lock);
-+
-+	scoped_guard(spinlock_irqsave, &ch->pdmadev->reg_lock) {
-+		ma35d1_pdma_reg_clear(ch, PDMA_CHCTL, BIT(ch->id));
-+		ma35d1_pdma_reg_clear(ch, PDMA_INTEN, BIT(ch->id));
-+	}
-+
-+	writel(BIT(ch->id), ch->base + PDMA_TDSTS);
-+	writel(BIT(ch->id), ch->base + PDMA_ABTSTS);
-+
-+	if (ch->desc) {
-+		vchan_terminate_vdesc(&ch->desc->vd);
-+		ch->desc = NULL;
-+	}
-+
-+	vchan_get_all_descriptors(&ch->vc, &head);
-+	list_splice_tail(&head, &ch->vc.desc_terminated);
-+
-+	return 0;
-+}
-+
-+static void ma35d1_synchronize(struct dma_chan *chan)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+
-+	synchronize_irq(ch->pdmadev->irq);
-+	vchan_synchronize(&ch->vc);
-+}
-+
-+static void ma35d1_pdma_setup_channel(struct ma35d1_chan *ch)
-+{
-+	u32 offset, shift;
-+
-+	guard(spinlock_irqsave)(&ch->pdmadev->reg_lock);
-+
-+	if ((readl(ch->base + PDMA_CH_OFFSET(ch->id)) & GENMASK(1, 0)) != 0) {
-+		u32 reg = readl(ch->base + PDMA_CHCTL);
-+
-+		writel(0, ch->base + PDMA_CH_OFFSET(ch->id));
-+
-+		/* Setting the channel bit in PDMA_CHCTL below clears the reset bit. */
-+		ma35d1_pdma_reg_set(ch, PDMA_CHRST, BIT(ch->id));
-+		writel(reg | BIT(ch->id), ch->base + PDMA_CHCTL);
-+	} else {
-+		writel(0, ch->base + PDMA_CH_OFFSET(ch->id));
-+		ma35d1_pdma_reg_set(ch, PDMA_CHCTL, BIT(ch->id));
-+	}
-+
-+	writel(BIT(ch->id), ch->base + PDMA_TDSTS);
-+	writel(BIT(ch->id), ch->base + PDMA_ABTSTS);
-+	ma35d1_pdma_reg_set(ch, PDMA_INTEN, BIT(ch->id));
-+
-+	offset = PDMA_REQSEL + (ch->id & ~GENMASK(1, 0));
-+	shift = (ch->id & GENMASK(1, 0)) * 8;
-+	ma35d1_pdma_reg_clear(ch, offset, GENMASK(7, 0) << shift);
-+	ma35d1_pdma_reg_set(ch, offset, ch->request << shift);
-+}
-+
-+static int ma35d1_slave_config(struct dma_chan *chan, struct dma_slave_config *cfg)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+
-+	/* A width may be left unset when only one direction is used. */
-+	if ((cfg->src_addr_width && !(BIT(cfg->src_addr_width) & PDMA_SLAVE_BUSWIDTHS)) ||
-+	    (cfg->dst_addr_width && !(BIT(cfg->dst_addr_width) & PDMA_SLAVE_BUSWIDTHS))) {
-+		dev_err(ch->dev, "invalid DMA width\n");
-+		return -EINVAL;
-+	}
-+
-+	memcpy(&ch->cfg, cfg, sizeof(*cfg));
-+
-+	return 0;
-+}
-+
-+static struct ma35d1_desc *ma35d1_desc_alloc(struct ma35d1_chan *ch, u32 sg_len)
-+{
-+	struct ma35d1_desc *d;
-+
-+	d = kzalloc_flex(*d, sg, sg_len, GFP_NOWAIT);
-+	if (!d)
-+		return NULL;
-+
-+	d->ch = ch;
-+	d->sg_len = sg_len;
-+
-+	for (int i = 0; i < sg_len; i++) {
-+		d->sg[i].hw = dma_pool_zalloc(ch->pdmadev->pool, GFP_NOWAIT, &d->sg[i].dma);
-+		if (!d->sg[i].hw) {
-+			ma35d1_pdma_desc_free(&d->vd);
-+			return NULL;
-+		}
-+
-+		if (i)
-+			d->sg[i - 1].hw->next = d->sg[i].dma;
-+	}
-+
-+	/* Cyclic transfers loop back to the first entry; others ignore it. */
-+	d->sg[sg_len - 1].hw->next = d->sg[0].dma;
-+
-+	return d;
-+}
-+
-+static struct dma_async_tx_descriptor *
-+ma35d1_prep_dma_memcpy(struct dma_chan *chan, dma_addr_t dst, dma_addr_t src,
-+		       size_t len, unsigned long tx_flags)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+	u32 sg_len, width = 1;
-+	struct ma35d1_desc *d;
-+	size_t max_chunk;
-+
-+	if (ch->request != 0) {
-+		dev_err(ch->dev, "%s: channel is bound to a peripheral request\n", __func__);
-+		return NULL;
-+	}
-+
-+	/* Use 32-bit transfers when possible for higher throughput. */
-+	if (IS_ALIGNED(src, 4) && IS_ALIGNED(dst, 4) && IS_ALIGNED(len, 4))
-+		width = 4;
-+
-+	max_chunk = (size_t)PDMA_MAX_CHAN_BEATS * width;
-+
-+	sg_len = DIV_ROUND_UP_ULL(len, max_chunk);
-+	d = ma35d1_desc_alloc(ch, sg_len);
-+	if (!d)
-+		return NULL;
-+
-+	for (int i = 0; i < sg_len; i++) {
-+		struct ma35d1_sg *hw = d->sg[i].hw;
-+		size_t tlen = min(len, max_chunk);
-+
-+		hw->src = src;
-+		hw->dst = dst;
-+		hw->ctl = PDMA_WIDTH(width) | PDMA_TXCNT(tlen / width) | PDMA_TBINTDIS |
-+			  PDMA_OP_SCATTER;
-+		src += tlen;
-+		dst += tlen;
-+		len -= tlen;
-+	}
-+	d->sg[sg_len - 1].hw->ctl &= ~(PDMA_OP_MSK | PDMA_TBINTDIS);
-+	d->sg[sg_len - 1].hw->ctl |= PDMA_OP_BASIC;
-+
-+	return vchan_tx_prep(&ch->vc, &d->vd, tx_flags);
-+}
-+
-+static struct dma_async_tx_descriptor *
-+ma35d1_prep_slave_sg(struct dma_chan *chan, struct scatterlist *sgl,
-+		     u32 sg_len, enum dma_transfer_direction dir,
-+		     unsigned long tx_flags, void *context)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+	struct scatterlist *sgent;
-+	struct ma35d1_desc *d;
-+	int i, width;
-+
-+	if (dir == DMA_MEM_TO_DEV)
-+		width = ch->cfg.dst_addr_width;
-+	else
-+		width = ch->cfg.src_addr_width;
-+
-+	if (!width) {
-+		dev_err(ch->dev, "DMA width is not configured\n");
-+		return NULL;
-+	}
-+
-+	for_each_sg(sgl, sgent, sg_len, i) {
-+		unsigned int len = sg_dma_len(sgent);
-+
-+		if (!len || len % width || len / width > PDMA_MAX_CHAN_BEATS) {
-+			dev_err(ch->dev, "invalid SG segment length %u\n", len);
-+			return NULL;
-+		}
-+
-+		if (!IS_ALIGNED(sg_dma_address(sgent), width)) {
-+			dev_err(ch->dev, "SG address not aligned to DMA width\n");
-+			return NULL;
-+		}
-+	}
-+
-+	d = ma35d1_desc_alloc(ch, sg_len);
-+	if (!d)
-+		return NULL;
-+
-+	for_each_sg(sgl, sgent, sg_len, i) {
-+		struct ma35d1_sg *hw = d->sg[i].hw;
-+
-+		if (dir == DMA_MEM_TO_DEV) {
-+			hw->ctl = PDMA_WIDTH(width) | PDMA_DAFIX;
-+			hw->src = sg_dma_address(sgent);
-+			hw->dst = ch->cfg.dst_addr;
-+		} else {
-+			hw->ctl = PDMA_WIDTH(width) | PDMA_SAFIX;
-+			hw->src = ch->cfg.src_addr;
-+			hw->dst = sg_dma_address(sgent);
-+		}
-+		hw->ctl |= PDMA_TXCNT(sg_dma_len(sgent) / width) | PDMA_TBINTDIS |
-+			   PDMA_TXTYPE | PDMA_OP_SCATTER;
-+	}
-+
-+	d->sg[sg_len - 1].hw->ctl &= ~(PDMA_OP_MSK | PDMA_TBINTDIS);
-+	d->sg[sg_len - 1].hw->ctl |= PDMA_OP_BASIC;
-+
-+	return vchan_tx_prep(&ch->vc, &d->vd, tx_flags);
-+}
-+
-+static struct dma_async_tx_descriptor *
-+ma35d1_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t dma_addr, size_t buf_len,
-+		       size_t period_len, enum dma_transfer_direction dir,
-+		       unsigned long flags)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+	struct ma35d1_desc *d;
-+	int sg_len, width;
-+
-+	if (dir == DMA_MEM_TO_DEV)
-+		width = ch->cfg.dst_addr_width;
-+	else
-+		width = ch->cfg.src_addr_width;
-+
-+	if (!width) {
-+		dev_err(ch->dev, "DMA width is not configured\n");
-+		return NULL;
-+	}
-+
-+	if (!IS_ALIGNED(dma_addr, width)) {
-+		dev_err(ch->dev, "Buffer address not aligned to DMA width\n");
-+		return NULL;
-+	}
-+
-+	sg_len = buf_len / period_len;
-+	d = ma35d1_desc_alloc(ch, sg_len);
-+	if (!d)
-+		return NULL;
-+
-+	d->cyclic = true;
-+
-+	/* Split the buffer into period size chunks. */
-+	for (size_t offset = 0, i = 0; offset < buf_len; offset += period_len, i++) {
-+		struct ma35d1_sg *hw = d->sg[i].hw;
-+
-+		if (dir == DMA_MEM_TO_DEV) {
-+			hw->ctl = PDMA_WIDTH(width) | PDMA_TXCNT(period_len / width) |
-+				  PDMA_DAFIX;
-+			hw->src = dma_addr + offset;
-+			hw->dst = ch->cfg.dst_addr;
-+		} else {
-+			hw->ctl = PDMA_WIDTH(width) | PDMA_TXCNT(period_len / width) |
-+				  PDMA_SAFIX;
-+			hw->src = ch->cfg.src_addr;
-+			hw->dst = dma_addr + offset;
-+		}
-+		hw->ctl |= PDMA_TXTYPE | PDMA_OP_SCATTER;
-+	}
-+
-+	return vchan_tx_prep(&ch->vc, &d->vd, flags);
-+}
-+
-+static struct dma_chan *ma35d1_of_xlate(struct of_phandle_args *dma_spec, struct of_dma *of)
-+{
-+	struct ma35d1_pdmadev *pdmadev = of->of_dma_data;
-+	unsigned int chan_id, reqsel;
-+	struct dma_chan *chan;
-+
-+	if (dma_spec->args_count != 2)
-+		return NULL;
-+
-+	chan_id = dma_spec->args[0];
-+	reqsel = dma_spec->args[1];
-+	if (chan_id >= PDMA_MAX_CHANS || reqsel > GENMASK(7, 0))
-+		return NULL;
-+
-+	chan = dma_get_slave_channel(&pdmadev->channels[chan_id].vc.chan);
-+	if (chan)
-+		pdmadev->channels[chan_id].request = reqsel;
-+
-+	return chan;
-+}
-+
-+static void ma35d1_free_chan_resources(struct dma_chan *chan)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+
-+	ma35d1_terminate_all(chan);
-+	ma35d1_synchronize(chan);
-+	vchan_free_chan_resources(&ch->vc);
-+	ch->request = 0;
-+	memset(&ch->cfg, 0, sizeof(ch->cfg));
-+}
-+
-+static void ma35d1_pdma_start(struct ma35d1_chan *ch)
-+{
-+	struct ma35d1_desc *d = ch->desc;
-+
-+	if (d->sg_len == 1 && !d->cyclic) {
-+		writel(d->sg[0].hw->src, ch->base + PDMA_CH_OFFSET(ch->id) + PDMA_DSCT_SA);
-+		writel(d->sg[0].hw->dst, ch->base + PDMA_CH_OFFSET(ch->id) + PDMA_DSCT_DA);
-+		writel(d->sg[0].hw->ctl, ch->base + PDMA_CH_OFFSET(ch->id) + PDMA_DSCT_CTL);
-+	} else {
-+		writel(d->sg[0].dma, ch->base + PDMA_CH_OFFSET(ch->id) + PDMA_DSCT_NEXT);
-+		ma35d1_pdma_reg_clear(ch, PDMA_CH_OFFSET(ch->id) + PDMA_DSCT_CTL, PDMA_OP_MSK);
-+		ma35d1_pdma_reg_set(ch, PDMA_CH_OFFSET(ch->id) + PDMA_DSCT_CTL, PDMA_OP_SCATTER);
-+	}
-+
-+	/* Memory-to-memory has no peripheral request, so trigger it by software. */
-+	if (ch->request == 0)
-+		writel(BIT(ch->id), ch->base + PDMA_SWREQ);
-+}
-+
-+static void ma35d1_pdma_start_desc(struct dma_chan *chan)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+	struct virt_dma_desc *vd;
-+
-+	vd = vchan_next_desc(&ch->vc);
-+	if (!vd) {
-+		ch->desc = NULL;
-+		return;
-+	}
-+
-+	list_del(&vd->node);
-+	ch->desc = to_ma35d1_pdma_desc(vd);
-+	ma35d1_pdma_setup_channel(ch);
-+	ma35d1_pdma_start(ch);
-+}
-+
-+static void ma35d1_issue_pending(struct dma_chan *chan)
-+{
-+	struct ma35d1_chan *ch = to_ma35d1_pdma_chan(chan);
-+
-+	guard(spinlock_irqsave)(&ch->pdmadev->irq_lock);
-+	guard(spinlock_irqsave)(&ch->vc.lock);
-+
-+	if (vchan_issue_pending(&ch->vc) && !ch->desc)
-+		ma35d1_pdma_start_desc(chan);
-+}
-+
-+static void ma35d1_pdma_complete(struct ma35d1_chan *ch)
-+{
-+	if (!ch->desc)
-+		return;
-+
-+	vchan_cookie_complete(&ch->desc->vd);
-+	ma35d1_pdma_start_desc(&ch->vc.chan);
-+}
-+
-+static irqreturn_t ma35d1_pdma_interrupt(int irq, void *devid)
-+{
-+	struct ma35d1_pdmadev *pdmadev = devid;
-+	unsigned long pending, done, abort;
-+	int i;
-+
-+	guard(spinlock_irqsave)(&pdmadev->irq_lock);
-+
-+	done = readl(pdmadev->channels[0].base + PDMA_TDSTS);
-+	abort = readl(pdmadev->channels[0].base + PDMA_ABTSTS);
-+	writel(done, pdmadev->channels[0].base + PDMA_TDSTS);
-+	writel(abort, pdmadev->channels[0].base + PDMA_ABTSTS);
-+
-+	pending = done | abort;
-+	if (!pending)
-+		return IRQ_NONE;
-+
-+	for_each_set_bit(i, &pending, PDMA_MAX_CHANS) {
-+		struct ma35d1_chan *ch = &pdmadev->channels[i];
-+
-+		guard(spinlock_irqsave)(&ch->vc.lock);
-+
-+		if (!ch->desc)
-+			continue;
-+
-+		if (test_bit(i, &abort) && ch->desc->cyclic) {
-+			scoped_guard(spinlock, &pdmadev->reg_lock) {
-+				ma35d1_pdma_reg_clear(ch, PDMA_CHCTL, BIT(i));
-+				ma35d1_pdma_reg_clear(ch, PDMA_INTEN, BIT(i));
-+			}
-+			vchan_terminate_vdesc(&ch->desc->vd);
-+			ch->desc = NULL;
-+		} else if (test_bit(i, &abort)) {
-+			ch->desc->vd.tx_result.result = DMA_TRANS_ABORTED;
-+			ma35d1_pdma_complete(ch);
-+		} else if (ch->desc->cyclic) {
-+			vchan_cyclic_callback(&ch->desc->vd);
-+		} else {
-+			ma35d1_pdma_complete(ch);
-+		}
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void ma35d1_pdma_shutdown(void *data)
-+{
-+	struct ma35d1_pdmadev *pdmadev = data;
-+	void __iomem *base = pdmadev->channels[0].base;
-+
-+	writel(0, base + PDMA_CHCTL);
-+	writel(0, base + PDMA_INTEN);
-+
-+	for (int i = 0; i < PDMA_MAX_CHANS; i++)
-+		tasklet_kill(&pdmadev->channels[i].vc.task);
-+}
-+
-+static int ma35d1_pdma_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device_node *node = dev->of_node;
-+	struct ma35d1_pdmadev *pdmadev;
-+	struct reset_control *rst;
-+	void __iomem *reg_base;
-+	struct clk *pdma_clk;
-+	int ret;
-+
-+	pdma_clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(pdma_clk))
-+		return dev_err_probe(dev, PTR_ERR(pdma_clk), "Failed to get clk\n");
-+
-+	rst = devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
-+	if (IS_ERR(rst))
-+		return dev_err_probe(dev, PTR_ERR(rst), "Failed to get reset\n");
-+
-+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
-+	if (ret)
-+		return ret;
-+
-+	pdmadev = devm_kzalloc_obj(dev, *pdmadev);
-+	if (!pdmadev)
-+		return -ENOMEM;
-+
-+	pdmadev->irq = platform_get_irq(pdev, 0);
-+	if (pdmadev->irq < 0)
-+		return pdmadev->irq;
-+
-+	reg_base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(reg_base))
-+		return dev_err_probe(dev, PTR_ERR(reg_base),
-+				     "Failed to map pdma global registers\n");
-+
-+	dma_cap_zero(pdmadev->ddev.cap_mask);
-+	dma_cap_set(DMA_SLAVE, pdmadev->ddev.cap_mask);
-+	dma_cap_set(DMA_PRIVATE, pdmadev->ddev.cap_mask);
-+	dma_cap_set(DMA_MEMCPY, pdmadev->ddev.cap_mask);
-+	dma_cap_set(DMA_CYCLIC, pdmadev->ddev.cap_mask);
-+
-+	pdmadev->ddev.dev = dev;
-+	pdmadev->ddev.copy_align = DMAENGINE_ALIGN_1_BYTE;
-+	pdmadev->ddev.src_addr_widths = PDMA_SLAVE_BUSWIDTHS;
-+	pdmadev->ddev.dst_addr_widths = PDMA_SLAVE_BUSWIDTHS;
-+	pdmadev->ddev.directions = BIT(DMA_MEM_TO_DEV) | BIT(DMA_DEV_TO_MEM) | BIT(DMA_MEM_TO_MEM);
-+	pdmadev->ddev.device_prep_dma_memcpy = ma35d1_prep_dma_memcpy;
-+	pdmadev->ddev.device_prep_slave_sg = ma35d1_prep_slave_sg;
-+	pdmadev->ddev.device_prep_dma_cyclic = ma35d1_prep_dma_cyclic;
-+	pdmadev->ddev.device_free_chan_resources = ma35d1_free_chan_resources;
-+	pdmadev->ddev.device_issue_pending = ma35d1_issue_pending;
-+	pdmadev->ddev.device_tx_status = dma_cookie_status;
-+	pdmadev->ddev.device_config = ma35d1_slave_config;
-+	pdmadev->ddev.device_terminate_all = ma35d1_terminate_all;
-+	pdmadev->ddev.device_synchronize = ma35d1_synchronize;
-+
-+	spin_lock_init(&pdmadev->reg_lock);
-+	spin_lock_init(&pdmadev->irq_lock);
-+	INIT_LIST_HEAD(&pdmadev->ddev.channels);
-+	for (int i = 0; i < PDMA_MAX_CHANS; i++) {
-+		struct ma35d1_chan *ch = &pdmadev->channels[i];
-+
-+		ch->dev = dev;
-+		ch->pdmadev = pdmadev;
-+		ch->id = i;
-+		ch->base = reg_base;
-+		ch->vc.desc_free = ma35d1_pdma_desc_free;
-+		vchan_init(&ch->vc, &pdmadev->ddev);
-+	}
-+
-+	pdmadev->pool = dmam_pool_create(dev_name(dev), dev, sizeof(struct ma35d1_sg), 4, 0);
-+	if (!pdmadev->pool)
-+		return -ENOMEM;
-+
-+	ret = devm_add_action_or_reset(dev, ma35d1_pdma_shutdown, pdmadev);
-+	if (ret)
-+		return ret;
-+
-+	ret = dmaenginem_async_device_register(&pdmadev->ddev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to register DMA device\n");
-+
-+	ret = devm_request_irq(dev, pdmadev->irq, ma35d1_pdma_interrupt, 0, pdev->name, pdmadev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to request IRQ\n");
-+
-+	ret = devm_of_dma_controller_register(dev, node, ma35d1_of_xlate, pdmadev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "of_dma_controller_register failed\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id ma35d1_pdma_match[] = {
-+	{ .compatible = "nuvoton,ma35d1-pdma" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, ma35d1_pdma_match);
-+
-+static struct platform_driver ma35d1_pdma_driver = {
-+	.probe = ma35d1_pdma_probe,
-+	.driver = {
-+		.name = "ma35d1-pdma",
-+		.of_match_table = ma35d1_pdma_match,
-+	},
-+};
-+module_platform_driver(ma35d1_pdma_driver);
-+
-+MODULE_DESCRIPTION("PDMA controller driver for Nuvoton MA35D1");
-+MODULE_AUTHOR("Shan-Chun Hung <shanchun1218@gmail.com>");
-+MODULE_LICENSE("GPL");
++++ b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/dma/nuvoton,ma35d1-pdma.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Nuvoton MA35D1 PDMA controller
++
++description:
++  The MA35D1 SoC has four Peripheral DMA (PDMA) controllers. Each controller
++  has 10 channels and performs memory-to-memory, memory-to-peripheral and
++  peripheral-to-memory transfers.
++
++maintainers:
++  - Shan-Chun Hung <shanchun1218@gmail.com>
++
++allOf:
++  - $ref: dma-controller.yaml#
++
++properties:
++  compatible:
++    const: nuvoton,ma35d1-pdma
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  "#dma-cells":
++    const: 2
++    description:
++      The first cell is the PDMA channel number. The second cell is the
++      peripheral request source number, as listed in the reference manual.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - interrupts
++  - "#dma-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/nuvoton,ma35d1-clk.h>
++    #include <dt-bindings/reset/nuvoton,ma35d1-reset.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        dma-controller@40080000 {
++            compatible = "nuvoton,ma35d1-pdma";
++            reg = <0x0 0x40080000 0x0 0x2000>;
++            clocks = <&clk PDMA0_GATE>;
++            interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
++            resets = <&sys MA35D1_RESET_PDMA0>;
++            #dma-cells = <2>;
++        };
++    };
++
++...
 -- 
 2.25.1
 
