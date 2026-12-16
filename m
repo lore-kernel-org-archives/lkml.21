@@ -1,81 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381329;
-	b=RDE2olShTDuym0i4YfyzYO5KAe0vVhU6whSvn1UeNmTXvQIkqnGgkUrswUOaz17C40W8
-	 a/8KMfJML/XeqaPnsv+4NN2WS6XeugzzdtQSylS3OCQf3O7dcJO8WcscORpPo1eq2/wBT
-	 8Tb0x6ciPRCeeGVkKxBWb+9Uzpq5NitTxRHPwGeFwDMb8bZo2TuhICkJVkkEWHQHVbPh9
-	 GxOb68MLQuiHLCSg6LaH81HrVvPCWKyupXG/e3URkMkScYUvQeMFemswyGWNPUEusLwOP
-	 16PVv3O4GmbqQXnDbDT5lxKJ+Y3uDonOPy2fS+LCz2Bz3fOV5p4Tn+yEuxEyVt59Ezg==
+	t=1797381406;
+	b=bRCbTiao4stUrABkZu7aZ1Y8jtED83vu/nyLqDcRuvYVQL7KeFBiYyQstdMqVr+z4dQz
+	 xp+GmBwAnI/DGHEAXQm84n4vJ0OhYjOCsfLKjh8zVXU87dqAi1pMV70cS+2vnhdTn4Kdo
+	 D/5xC/vxu/2n7BD4CLAW9H7kxLtE6XDyByA5y9a/w3BEvWvoyRoDu4NPQlpZ7Z1Pwoi31
+	 HVsg5o15owPBdnjnmtG725RoRkPXAcwg8iiuiZHxuGkD/PPOBorkJhbThJgMAmH8fk1jJ
+	 fGeAQ+HfvzDqgm3KGc3Y4+8oi1L2LSowY1NOBdRouBwOtnKnbKYbYl4mXRe9iratFDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381329;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=WHecXn9QM1WggUwlCiKpXF2z90QlwDIBC64WpC2xd7o=;
-	b=BNJCvIjt6Nsx+WsURdvSq7724jlgzeeWgdZGDSWFVJbfCh7zKfjoHs/Z9tVSAD/p+aji
-	 PubWDz9ZuNuQVZr3zTJQOyKtZNbuFuIVfuZAkjEuA2Rsbm3CQfIdwbt0AM7T8qsMFTSuf
-	 zk6eVcjjftlsFAC5T1Ox+w2HzGhr3GYPEPgMmHspSrtyqMSipsd5DdJGxUXMDLBol7l47
-	 0LnQ+sx/9LcloN1G6I7k2uT3ylyrClWLgVMeGwu5M2DMviFNh2L2ZFv//+FeMynVeHNPP
-	 y0IL7M3GKCUxejoWFDLhqzXja+xUabT8j+4JnIfYchx+ip5NPkCRFiKzLOrY1329rxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381406;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=;
+	b=xc7MoBjOMSgLpZByf1xGzygMqx267l9KCvmrZ12zu2pKPylVl5680fCZPcDtzSqRvZ3b
+	 xW4WtZRxN/auqxWoysgyposSLrpHEUQZq1GdG3tegCovKMY5oDt1oWn2lIENQS370wF/7
+	 3yrrNj++p9nYJ2YNDrK9CcHEPT0oXiV7ZkIF72zJ6IE/0A8N2jSpbu9+8eq0hYEa3X+CL
+	 Xc/hKQ64o0Qi4cAMn3qcFVwaS/hu+RhkfCqFxBgNelxHFXEHG0DasjFJUcSiD75WFzyK9
+	 qLIXhbudKS8jB/jHS6JwF2IuAsHIQO5jKR5Hf90b2eIk24LjfuVfQoaB67Xqs/gS3yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpX8RboJ;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="YXfR/xT4";
+	arc=none smtp.remote-ip=209.85.128.199
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6831606A31D;
-	Wed, 16 Dec 2026 00:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6831606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE531606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE531606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpX8RboJ
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YXfR/xT4
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b7c05e9dceso218267b3.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:36:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797381329; x=1828917329;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=WHecXn9QM1WggUwlCiKpXF2z90QlwDIBC64WpC2xd7o=;
-  b=PpX8RboJXFQ2g2ydYcOcDyAm94qWh9ASQC/P/zClIYp5CCopT6SF8iAk
-   ai9CkfOqgUuxX/DL1XglTPCs9nRVYxF+nW1WSBnMsRELBgSHgEp8qH4km
-   OW1MBYjM5x4D2X5gmrhjaWO+Qm0e2yplTHfNq1gFltPnyoguVwKrmIqJx
-   EfZNcGU+Z0yqAUFDLvwG020DinS8wkxlrgX804ZeaHDfcyHK96zD6Bx+W
-   xUnW+vI2Zjhmiw0prDDQtL/eY+M0opNtbqtJ7TATdYzOTKETPmy18yyUX
-   l0XRdTZvHV18Ro2MSja+70o6B/i5v1RUTyEHgLHW6ID7tq8oOkU7/NfEP
-   w==;
-X-CSE-ConnectionGUID: vYTZcSuXRjmG0NdoAtOw2A==
-X-CSE-MsgGUID: ZODNIPRhSn6+Y6ncu2uZJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6372781"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6372781"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:35:29 -0800
-X-CSE-ConnectionGUID: 3Lhh7woQTb6BYoAkFxwnww==
-X-CSE-MsgGUID: SZIfNDiqRzCgvmxqs+nmrg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17125867"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:35:26 -0800
-Date: Wed, 16 Dec 2026 02:35:24 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/5] platform/x86: huawei-wmi: Add keyboard backlight
- support for MateBook 16s
-Message-ID: <ayHczPljwCTkABL4@ashevche-desk.local>
-References: <20261215232341.2420890-1-christophm30@gmail.com>
- <20261215232341.2420890-3-christophm30@gmail.com>
+        d=google.com; s=20260707; t=1797381404; x=1797986204; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=;
+        b=YXfR/xT4dNVoufGw9xoy+Chit59IEFlzNLfhWuHYMCqIvVrwc98lxYY7HEZHg1jvSp
+         Rh7oG408/EeDzrHHgkI/7ha1tW0Y0qNmQpIWrE4LLI/ffAd9fCviR14OtX3pd7vARlDK
+         I8qWYRMf2mYmeZzbNQr7GK31LCyBtjVdFiyXOlWr4pTLVESAdViVcKaEj9cNeQ7/eiqR
+         oWtbNhWhbkn+osFrWnvV6kHTFIN6ObeDqPFhLn8sAX7GobwH4QSfCzA4eF8zgKTn+fnK
+         fT9CQ9xm0Md0CHarFdQIsJ0NimmJhZVNOTccylsRAS4lQ/1EeTkTR6/4W+jM1EiorzbR
+         QylQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797381404; x=1797986204;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=;
+        b=ts/WUXYPAXH1fP3A2dtFglX2hbmTxuGmCkkMn0aNK4g28Mird4RBQfrunxfsgwjqdq
+         lcQfhwOsGgkpAxQ55nQz1CoR5xsYe8j8lRUjy7qlO8gmE81BLh4B4cU5SijjwkzvzR8d
+         iMnqv/WEDn9TFd8pU7ouVxevxBL99u5cQvDWmD/5ib0mHGwI5p0N8hsgS/hes1HYZD02
+         3pIL/fICOP0Mv3QLDvHMPuR2MR9XiJQtd6HyXvDdZIOq5LuiI4xPQC8UOctGnpuUTHUh
+         8VkbnbeUwrh6LK9CHNlugAL0xN7oEvZoaSmNYunDxPynSSzEXEbMyCUJhjDp03EqtRnX
+         GSTw==
+X-Forwarded-Encrypted: i=1; AL+hErET36Sq89MmVyTRcKZMmmkUxyrBKjHCssUo9IMRHW5ekphv4DFQkxlb00K5HkGjhQ3/aH+dgpu1NODoF8I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGU/VAD4VIK5gQA38T+bqE2r3AXZvLzTvMsQw5Yj9NsjIDCaj6n
+	/Sm6c+A8oKHulTiJjdqI1ZP4Ji/RzFNhIaBXYbHWvBwoGgLoLDEAxtemGleQLb7kMeEY/b0V637
+	+XpVgaycUYQ==
+X-Received: from ywg25-n2.prod.google.com ([2002:a05:690c:a0d9:20b0:8b4:f811:cf45])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690c:e184:20b0:8b5:5b0b:9061
+ with SMTP id 00721157ae682-8b7bf2b6a24mr776467b3.98.1797381403612; Tue, 15
+ Dec 2026 16:36:43 -0800 (PST)
+Date: Tue, 15 Dec 2026 19:36:42 -0500
+In-Reply-To: <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,126 +77,167 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215232341.2420890-3-christophm30@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+References: <20261207013537.329845-1-ansuelsmth@gmail.com> <willemb.16d57a3650fc6@google.com>
+ <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
+Message-ID: <willemb.35888e0882403@google.com>
+Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for AN7581/3
+From: Willem de Bruijn <willemb@google.com>
+To: Christian Marangi <ansuelsmth@gmail.com>, Willem de Bruijn <willemb@google.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 16, 2026 at 12:23:38AM +0100, Christoph Müllner wrote:
-> The keyboard backlight of the Huawei MateBook 16s (CREF-XX) has three
-> levels, which the EC cycles through when Fn+F3 is pressed. There is no
-> LED device for it so far, and the key ends up as an unknown scancode in
-> atkbd.
+Christian Marangi wrote:
+> On Mon, Dec 14, 2026 at 10:20:59PM -0500, Willem de Bruijn wrote:
+> > Christian Marangi wrote:
+> > > This small series adds calibration support for Airoha AN7581 and
+> > > AN7583 integrated PHYs.
+> > > 
+> > > The calibration logic is quite big so I decided to split
+> > > the driver from the mediatek one to keep things organized.
+> > > 
+> > > Minor change were needed and just additional symbol to use what
+> > > is common between mediatek and airoha PHYs.
+> > > 
+> > > I followed the naming pattern of mtk by calling the new source
+> > > airoha-ge-soc and related config.
+> > > 
+> > > The calibration use lots of static table and software calibration
+> > > at runtime instead of using efuse to calibrate.
+> > > 
+> > > There is one pecularity where some register and calibration needs
+> > > to be done on port0 first and then with the related port.
+> > > 
+> > > This is O.K. as port0 presence is mandatory for the functionality
+> > > of the integrated switch and it's assumed to be always present
+> > > on the MDIO bus.
+> > > 
+> > > MAINTAINERS is updated to reflect the changed code.
+> > > 
+> > > (this was tested from a long time and also verified by Airoha for
+> > > correct order of calibration)
+> > > 
+> > > Changes v7:
+> > > - Readd missing patch for __mtk_tr_write
+> > > - Better handle EEE
+> > > - Better handle master-slave config
+> > > - Better handle locking on trasformer selection
+> > > 
+> > > Changes v6:
+> > > - Fix deadlock with phy_package
+> > > - Lock the bus when using the MMD package OPs
+> > > - Better clear and handle cross PHY register
+> > > - Fix non negative offset in calib table
+> > > - Add imply for Airoha SoC DSA driver
+> > > - Fix wrong documentation description for function
+> > > 
+> > > Changes v5:
+> > > - Add review tag
+> > > - Add additional helper for phy package
+> > > - Use __phy_package helper instead of phydev_p0
+> > > - Better use lock and unlock for phy package
+> > > - Configure base address for the phy package
+> > > 
+> > > Changes v4:
+> > > - Fix typo in Kconfig
+> > > - Prevent out-of-bounds for zcal_ctrl
+> > > - Protect concurrent rext_sw_calib_done
+> > > - Validate port 0 presence for calibration
+> > > - Correctly set shared local variable
+> > > - Use phy_package_init_once for shared tables
+> > > - Better handle early exit restore
+> > > - Better handle phy_select_page
+> > > 
+> > > Changes v3:
+> > > - Address comments from sashiko bot
+> > > - Apply review and suggested changes from Airoha
+> > > - Rebase on top of net-next
+> > > 
+> > > Changes v2:
+> > > - Split header register patch from cal_cycle part
+> > > - Fix missing EXPORT_SYMBOL_GPL
+> > > 
+> > > Christian Marangi (7):
+> > >   net: phy: mediatek: export __mtk_tr_write
+> > >   net: phy: mediatek: move MTK GE SoC registers define to dedicated
+> > >     header
+> > >   net: phy: add additional helper for PHY package
+> > >   net: phy: mediatek: split Airoha code to dedicated source
+> > >   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
+> > >   net: phy: mediatek: add calibration logic for AN7581
+> > >   net: phy: mediatek: add calibration logic for AN7583
+> > > 
+> > >  MAINTAINERS                              |    9 +
+> > >  drivers/net/dsa/Kconfig                  |    1 +
+> > >  drivers/net/phy/mediatek/Kconfig         |   23 +-
+> > >  drivers/net/phy/mediatek/Makefile        |    1 +
+> > >  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
+> > >  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
+> > >  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
+> > >  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
+> > >  drivers/net/phy/mediatek/mtk.h           |   16 +
+> > >  drivers/net/phy/phy_package.c            |   59 +
+> > >  drivers/net/phy/phylib.h                 |   78 +
+> > >  11 files changed, 2686 insertions(+), 531 deletions(-)
+> > >  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
+> > >  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+> > > 
+> > > -- 
+> > > 2.55.0
+> > > 
+> > 
+> > Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
+> > drivers/net/phy/phy_package.c (missing return value descriptions), which
+> > failed the kdoc and contest gate checks, and repost as v8.
+> >
 > 
-> Add an LED class device on top of the WMI commands 0x0602 (get level) and
-> 0x0702 (set level). The EC uses the values 0, 2 and 4 for setting the
-> level, but the level is returned in percent.
+> Ok but it's getting quite annoying to post revision... sashiko signal a
+> single medium problem... fix it and they magically become 14... and on
+> other series you post patch, they are ok... then after 5 days magically
+> "cross-review" and you have even more problems and you also have those
+> review embargoed (for not a specific reason since the embargo is to prevent
+> user from spamming net mailing list and wait for the 24h wait time, so you
+> have to wait even more days to check what the bot imagined as an issue...)
 > 
-> The EC doesn't send a WMI event when the level changes, so use an i8042
-> filter for the scancodes of Fn+F3 and report the new level with
-> led_classdev_notify_brightness_hw_changed(). This also gets rid of the
-> atkbd warnings about the unknown key.
+> This is personally not working out at all.
+
+Sashiko is a bit non-deterministic in this way.
+
+The cross review is the important one and cross review generally weeds
+out false positives.
+
+It's not perfect and sorry if you're hitting a particularly bad cycle.
+Haven't checked that. When that happens speak up. In the end a human
+reviews and can overrule Sashiko.
+
+> > Also, you have 22 outstanding patches on net-next, above the limit of 15.
+> > 
 > 
-> Limit this to the tested model.
+> I'm greatly confused on this now. Considering the patch gets flagged as
+> changes requested when sashiko found the minimal error, I'm not sure where
+> the 22 outstanding patch are. To my count it's really 3 pending (actually 0
+> due to cross-review) on net and they are some fix to phylink.
+> 
+> Also "above the limit of 15. Did something change and now the 15 patch
+> limit transitioned to "from each series" to "globally for each email?"
+> 
+> Last time I checked the rule it was 15 patch max for series...
+> Would really appreciate if you can clarify this to me...
 
-...
+15 patch per series and 15 patches per tree.
 
-> +	depends on SERIO_I8042 || SERIO_I8042=n
+https://docs.kernel.org/process/maintainer-netdev.html#limit-patches-outstanding-on-mailing-list
 
-	depends on SERIO_I8042 if SERIO_I8042
+Against net-next you also have the 15 patch series
+"net: pcs: Introduce support for fwnode PCS"
 
-...
-
->  	help
->  	  This driver provides support for Huawei WMI hotkeys, battery charge
-> -	  control, fn-lock, mic-mute LED, and other extra features.
-> +	  control, fn-lock, mic-mute LED, keyboard backlight, and other extra
-> +	  features.
-
-To make it scalable you can move to one item per line as a list
-
-	  This driver provides support for the following and other extra
-	  features:
-	  - Huawei WMI hotkeys
-	  - battery charge control
-	  - fn-lock
-	  - keyboard backlight
-	  - mic-mute LED
-
->  	  To compile this driver as a module, choose M here: the module
->  	  will be called huawei-wmi.
-
-...
-
-> +#include <linux/workqueue.h>
-
-+ blank line, while at it.
-
->  #include <acpi/battery.h>
-
-...
-
-> +static enum led_brightness huawei_wmi_kbd_backlight_get(struct led_classdev *led_cdev)
-> +{
-> +	u8 ret[0x100] = { 0 };
-
-'0' is not needed.
-
-> +	int err;
-> +
-> +	err = huawei_wmi_cmd(KBD_BACKLIGHT_GET, ret, sizeof(ret));
-> +	if (err)
-> +		return err;
-> +
-> +	/* The level is returned in percent: 0, 50 or 100 */
-> +	return min(ret[2] / 50, KBD_BACKLIGHT_MAX);
-> +}
-
-...
-
-> +static bool huawei_wmi_i8042_filter(unsigned char data, unsigned char str,
-> +				    struct serio *port, void *context)
-> +{
-> +	struct huawei_wmi *huawei = context;
-
-> +	static bool extended;
-
-I was almost about to comment the below conditional, but now I see it's static.
-For better maintenance move it outside of the function and name in the global
-namespace like huawei_wmi_i8042_extended.
-
-> +
-> +	if (str & I8042_STR_AUXDATA)
-> +		return false;
-> +
-> +	if (data == 0xe0) {
-> +		extended = true;
-> +		return true;
-> +	}
-
-> +	if (!extended)
-> +		return false;
-> +
-> +	extended = false;
-> +
-> +	switch (data) {
-> +	case KBD_BACKLIGHT_KEYDOWN:
-> +		return true;
-> +	case KBD_BACKLIGHT_KEYUP:
-> +		schedule_work(&huawei->kbd_hotkey_work);
-> +		return true;
-> +	default:
-> +		/* Pass on the filtered 0xe0 before the current byte */
-> +		serio_interrupt(port, 0xe0, 0);
-> +		return false;
-> +	}
-> +}
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+https://patchwork.kernel.org/project/netdevbpf/list/?submitter=172773
 
