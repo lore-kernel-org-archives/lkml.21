@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797451446;
-	b=Y2w6/dkoyBGqEWbYqRej6HPdlyQGoeMb3x/t5qIFlvgbZOLg+q10bYScE3J4GhvL4yIq
-	 FjqJlZ6zlxqTWJg5S7Ay+8B++gGcNj9Dno0hELJNljtt99meKk3V3qz9BPo4fv6poY/Tb
-	 GzyTcXfy2CL20zB0bpkgvnq0Fo5izoMu6HeVvOTbFCIVI9ws4+tvFincCcvU7WjcwG1OW
-	 oCnBLoC5VUK7Wg9AqXwxsiEJBYoXWl58NmTwmD1Lq8J+RbbAWk5lwVrYdYwdbO430qerg
-	 mY+u4wq3fHYHYFSGA7RaiQvD0tXQcgo4Gkc6b+uPAiKWAJA1kPbspnWFmVGE9txQvZA==
+	t=1797451458;
+	b=qsYVCLXeMECBtVLvljv3Xvc2I7iA9e9lVy+LaR3hya2K6/Qc2NEyjHbgIZvkggB6tR6n
+	 Xw2I3rmhzfevFWus9oLW+OfVPMoAnxFKz3pCsubA0YfDRS+rsqF29F5EKKh6YJ9BdMRyw
+	 KDHNiV0eOQHfaPJvBOcHSs6PcLZsEx1gxsP56zxC16De7ayIntXJMocH+0kBUce6LtlaP
+	 5UrFEJwhltDZlvxTIIXjGwgwY+ub3cOi74Hjf+4sT91VVV/9NVjFXiS6xxWXSvr+Plmwr
+	 kzHw78b0ZFbBDgDkdyp/MglHHOlttNGHieTUQyjy7uGVxRouVZv7kEKl7ChEtcskucA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451458;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -24,60 +24,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bj3f+uU3FjHCEgx2AFtVHGNaOGlFWl9GRe1PK6a0Te4=;
-	b=uGDqNKsK+M4B6rBlLa+zHnpU9CzeqjRPiKo+lSztLSQRv99QA8G/2RbHJc/cKwDLdg7u
-	 ftm0v13+LYGGxKJ9o/vJvs7W7GsM2O8xeFmwWdGe9vBzYqCojPohR0lnrn5Wg98UPpejo
-	 rAwIvsRoYJSKx0NPyZSqDNmJD+8WA6HQqdEpEcp66HOqXEuXhKl8ZWXeNHgY4zhQ1gGM/
-	 DiDPYlqlCs1AbbP841RgMYbuIQcBHAkYIl4D1mGueOAJUMMF5bMqqR+1BGD62TG+ZKSZQ
-	 BP7pjqXkxpvbStoJksDuiNvYr6olwII8sdda54BpSqjup6bfG3k5UannG+f8yy4AK4g==
+	bh=4L825EoDmxEqByTqVwJpGHC/noOXq22AuOJMA040/YE=;
+	b=cVo6QuWuPNR2QQjFltXW6v1uW31FzYz5l0CntBlRW6rZr/RLkwwKispBaYfYSOHwu1pW
+	 KU4tA+UceDptRLENjrxELSymmha3Bdg92flAKx54ULI2KksBcAFWhKhIqPEYuHrUYkFkb
+	 WqxVVChrDGPLhWApIJhy29Ls4vpBoy3gM9MlyVDuf8TSUFR6uHjMUTNmRsXIdsYWvnVgn
+	 ECOqrIcI2l/ToZPYtqS2QbM2QbTN9U+l0fyJvHukpoaKRvsXzp+tw2siWE429xi3phcpm
+	 L3h28GzflzRKncTcVft+ggFiKBhZbYrsBxBLeSrpzggRap3A9P2nW+T3gu3GalvZaFQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pgvQa1pZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.44
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011044.outbound.protection.outlook.com [40.107.208.44])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JnJj8vRL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.44
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012044.outbound.protection.outlook.com [40.107.209.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1609A60706AF;
-	Wed, 16 Dec 2026 20:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1609A60706AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7B2606C36B;
+	Wed, 16 Dec 2026 20:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC7B2606C36B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pgvQa1pZ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JnJj8vRL
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xDcWDFdpi+CuCU6LETCJCv4T/nx7hy1tXe0c8VqnoZEwZay5OyO8kp7ZENxzX8iUnE1n6NkE1mI9YyfKkaRmJ4l8LJP+L0Pi47b9YhvF9Qw0ZQkBhuuhuqgB3aWFg1zKIYleNc+BL4aG7yVOvInuUXuPDQmyac7zD3jqzZNZDVJS6GeHOlLZDeeLG4483gl2IV77bL+4+mprE1lOl/rhSClzuKB34MQ0RjmIx+k3eRndLPNUmipxEEj++kHsvjbtBlPKz9d0Hm2mw85ea2oAB112KSnI5ZK6llgjomAoln0gHoeptLOUCpF1ifMrTdfUA6+N69ZOQqxPiNWKHsVuYA==
+ b=Z5P0Wlhxc34jiKzpaspwA4+iVays5u0owOXN9j8NOl5Vo6AED2wP1D+GQLL3lXece9BkApaj4oBpDTTcJN2ndgbiNd2HvCF7uivBiHt50DP71FYcy6k+8WEinDwCLCBY+ogE41ONNvMqfxVGhEBoC7H5rI6AbuJrCZ+7BtyZtMvWpFocavRRlRtKFsqzSZ5G5/fWP81um5/SToCKLnqVP2K+/uC3GyHf+OfLcvvcI+BlrhvyleBemn2bOvzPNH46StrQHy7invq2B589HN1PWI2d5tHeYQwk0iOklpmD5ak9ye5Q6pc4r6k8KHF92HCcQarWA3hTm4ekIbdGsjzM2Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bj3f+uU3FjHCEgx2AFtVHGNaOGlFWl9GRe1PK6a0Te4=;
- b=J5b08Cml0WsXCSVy1V+XxdVgkose8JfFdycSK6uN06Ric0395brnjcj6naRUjjz0qDf7qY/+yNAm88W5sHfDWOz85gfZ5IUkx2pHVOHscwO7OA31rtydNEI0WTAyeRcsXdj8hw0+xxBaWd4mwwvdiIR9+9IyFXCXbpUSTsNWfru2R2JtPWiPZnaB36fao44Eefdlt36mxf+UD+CfNGlpP0siz0i+7xwcO3MD7QDAmGFbB5Kpgwi7RZ5k/Z9Tn2bfCImt5XnfZz835tVuKKzDdQWisH2wPycXxL4hqNgnl7/8/NjMVbfynHwt+1QdYocecl/Z0WAdkH/Vx9W37wF+bw==
+ bh=4L825EoDmxEqByTqVwJpGHC/noOXq22AuOJMA040/YE=;
+ b=o2ZcA/ZhKMn4dhiP8+ctHJXlRQMrcaj6roJlubaq2GFHJO7tZ92Daez1yILZQU8bhmDzqvkdosMebr3+RjEOobMCpViYIU9Ez4PPU/7sul9LifCIKFBZ2c57h5p2Y4JRGJUrmMOUphTQ9nD9bW6iPjRIUk7kUNCgv5JhugIHPMi/acm4VTjmCCVHkD46aszdVXTWPDYwLquzAKLht9pxV8CIUYSHdwjSCdCeKYljAs3fkhuijeMRLJXpXaGHTLVa2kbZ2aNdKWT2vP1QMxqnvrmqx4LzMUhw/3JP2qjejWhC1ot8y78CgkFT+tEbJIi3+XOLXPAJhZpJy/VfQ+MGCg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bj3f+uU3FjHCEgx2AFtVHGNaOGlFWl9GRe1PK6a0Te4=;
- b=pgvQa1pZZP1/QwXjAsrpDk/3qgHse1ycSr1rLDd9ad9u8hVnQpdAVTIQZ4aMftjnp+g+IQz/OJqex78gEgZXg+XgI1kdz0CvkAwFevHigbckbgbUXNC8m11ZPjkXECdGFMWkbNgZWSf4R+Jg+bL6rmQTLefYqmuQXPoX5MFGLNIQGbQHRHmvx0obB07/9kvM7LsHrHvxvL44k/PgJ4e665OHY0G+kNMNVQtGIm69V9aD3klLXJwo8l5HCVIqCveDRGCt/qn39Kdgd+BS2n4MJ6u8FlujBvRj96WIeDbFrgYKlX1tI0hRiI4yEMmk8uzeHtDgkyg6R0AV8IzPQFahrw==
+ bh=4L825EoDmxEqByTqVwJpGHC/noOXq22AuOJMA040/YE=;
+ b=JnJj8vRLcfMJrA6f2/VOBvGWbqviRtWfgS45mgGdSXRN/jHADHJP0bDoqQZgnvCtr2o+AmNw9z0W6UPTaUcoXTzdT2CHSIuSPHtC+WC/vGpnmVA0zOYg4SQtITzk1sf32uaCawJr0i9/3S0QdmEZ5iOtUjd9HG2KU1K+S8/K098IuBlzg6stZwNUnXOBcKfG/LG0tOTBcVGw2HtWZERjRaCNu9VwEQPXWwqu54FzoLwnBZeIGIM+XX8tV9kq95rNoSgjUB9ruxYpXn1HJAI+wOp1N2fZ4ZomhERw1sPnPdWhtdy69SRAko0ehrWBLuQ7rS+uAIRLYA43dvhY6+Qcrw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- DS7PR12MB5982.namprd12.prod.outlook.com (2603:10b6:8:7d::12) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.9; Wed, 16 Dec 2026 20:03:48 +0000
+ PH7PR12MB6859.namprd12.prod.outlook.com (2603:10b6:510:1b5::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 20:03:44 +0000
 Received: from DS7PR12MB8371.namprd12.prod.outlook.com
  ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
  ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 20:03:48 +0000
+ 20:03:44 +0000
 From: Zi Yan <ziy@nvidia.com>
-Date: Wed, 16 Dec 2026 15:03:14 -0500
-Subject: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
- behavior for non-rmappable pages
+Date: Wed, 16 Dec 2026 15:03:12 -0500
+Subject: [PATCH for 7.6 21/26] sh/mm: use folio_maybe_mapped() in aliasing
+ D-cache helpers
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
+Message-Id: <20261216-add_pg_folio-v1-21-ee31b3b253a3@nvidia.com>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
 In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
 To: Andrew Morton <akpm@linux-foundation.org>
@@ -107,12 +108,12 @@ Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
  linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
  nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, 
  linux-sh@vger.kernel.org, linux-doc@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
+ Zi Yan <ziy@nvidia.com>, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+ Rich Felker <dalias@libc.org>, 
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: YQZPR01CA0092.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:84::11) To DS7PR12MB8371.namprd12.prod.outlook.com
+X-ClientProxiedBy: YQZPR01CA0165.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:8c::16) To DS7PR12MB8371.namprd12.prod.outlook.com
  (2603:10b6:8:e9::18)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -124,168 +125,142 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|DS7PR12MB5982:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4d288427-b9ca-471b-3496-08df5bafb204
+X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|PH7PR12MB6859:EE_
+X-MS-Office365-Filtering-Correlation-Id: cda1cd4f-43c6-40c3-c94c-08df5bafb02f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|18002099003|22082099003|261026121527099003|10067099003|261021123027099003|261102123227099003|261021121427099003|261022105027099003|261009223027099003|261026140227099003|261022075727099003|261028144727099003|6133799003|56012099006|11063799006;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|11063799006|56012099006|22082099003|18002099003|261022113327099003|261021133027099003|261026130827099003|261021121427099003|261026121527099003|261022105027099003|261022115727099003|261021123027099003|261026140227099003|261028144727099003|261022075727099003|261026135527099003|261021130227099003|261021135927099003|261102123227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	0AnZBMGuYqztQU7Bs840+mOa2VPgXOkoosmlabhzAX7I1JVtDVHwF9jUVAI+iqai0WOgK2gu/CiGG/4lNnXptNDrmPsd4P6snqbdqUIK1eLH+wrtRqb5Dx0IZKRtWCY8P/r8ZT4LLGm3Dvl9GDFjuVBSfj3J113JxUmD9BncaY7WkFBcEg216WTpVmMd6cFTe3AHHpb4404hfN4NMudfMjhh7brTII+OsthqyLEexmXAOjPIVg6Tei8JA6mt66IfSrztRy+IHnHHyKy2ZGBmLIf1+Mm8ji4lf1ACuoi2ohPwyoZgeRa8b+wyI5eizskO5kzT4UU2IvpbJLPknMMi61oSDm0d54djhNRtjOwSaRk0pHxsJalU0EXL1kka1BxmD3KiteFgMeZV/7xoaI028tq3m9E9xR9MROf49D1hTJwfZVViDplCso96GxLhH4WC4suqHH1Foo/M5EqCI263ZpO6b4SNeL/PAiKinWjU1E/b2Upg0izFEo5gT/jOMQ132yb+/mGz8XKMBA+rg4bA9dM6L/mJxaDzEM2AykLoHj6cX84usKIVsCpu3lqW+/w+DQPPHmOqlwI0k1C7LkO7qw0n4zV2GzhAPm3ENGKD0pdDDtP9GJ5KBnIAo3pYO4NxILeNpkWSBxZ1H4/axjgpkwgYAL51ljIAkgxuQeJKxzo=
+	XMviWH/HBGcVtEa7ci1VYxJh+/Rsr668IHtxowVtW3Q+jKXGRgtZ69lWA66Eyew4qC68WGpTHs3B/G15PnlCDq88PjigM5y1ebL3wooRsMfAPJ1ON+zMGQZEbOTbknbc403VzT5THi08EIUZlttQ9Yq7wq9X6fCvekfl7jfXs/CagunIsLepVX+2dRKw/2KPpJoTKNxdDhBJU2wAdsHTTB2/7uwA4mmjmQ3mlX2fdy2w+/zx7r/sBTHM91+D5++LSgjbUg93vgfubP04NfHkE+3pgldbx9cQ78NU2e0KknTRLgZyTTzicFOxmmHSX/MQDA/2QPoRZr4C5lNcCB2tDWGYuUVME1RVOAU/papU668XTATtYu/i226p/sSM5cOdlbnO0V5UI3D5CY2+wJTflW89LjwprycRDDLP1oNks4Y2wfFUpnjvW/TN08TMafcLJmjpBi4kO0wA8+0ud5oUur0NW0a+SoDHGb3XMBSyIbJF8juAWJcP44p6izoWdqjjtWueX091WJU7ENz2LdRfvPxqhgXQJFGROJPrmCm8kVv3E0VPyvq/TWjFsuUoLQPTBEi4VyTDLBvjEB858dNW4DwOHNpMcmJ9VpmEVqNfJiJIdwDW71llcRQ1BfSl9fMGsL2j43M+lFNHE50Za+nZJcRRqxHttupAxczKmoOnow4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026121527099003)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009223027099003)(261026140227099003)(261022075727099003)(261028144727099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(11063799006)(56012099006)(22082099003)(18002099003)(261022113327099003)(261021133027099003)(261026130827099003)(261021121427099003)(261026121527099003)(261022105027099003)(261022115727099003)(261021123027099003)(261026140227099003)(261028144727099003)(261022075727099003)(261026135527099003)(261021130227099003)(261021135927099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?KzNwN3N3SFdrOWJHVmh3L1RwZjB5R1VWOTI5ZUF5bVVwQ2QwdXY5MVFPUjFj?=
- =?utf-8?B?eTk1bWdCNEREVUs5blhpQzNaK2d3OVA1NTZvNEVaTVA3Y0UrTjVMVUo5Y2ZT?=
- =?utf-8?B?a1JJaVZ5MFUyeWwwVUd2b0M3amxjUy9zdEM2c0MvVFNYemRtN0t2UHA0OVg5?=
- =?utf-8?B?U2l0cTY5a2lORVpiQ04zWDNwVFBwcGpoUUo2SEtMeEw1ZzFiNWExdlVGK3Rp?=
- =?utf-8?B?ZDFuSFh2NUMwYnFxRWR6VkhHQzNwNEpEa0w4Tmd1QU5QWDdIV3FGNk1wTUVz?=
- =?utf-8?B?YVVoaSs5MjhBTUgxN0xXQXNudWpVSUxFV2lxcENOYmlTRVdzQm9ZV3duMHpu?=
- =?utf-8?B?a2Q3VlR1REdpMHA2REZZWVpoaXozbm9maFRIS1ZzYUFXK244dnRLQ0hWMFBE?=
- =?utf-8?B?aVdMV0J2Q3J6eUFndXpPRlQ2b3J4OU14V2V0ZHBIVEEwRGcxZStiZnZIY0FP?=
- =?utf-8?B?S2p2MVBaWXBJOHhlYlQ4RVpXeEdPZDNHbWFQWU5xWUJDWTBrV0ppZlRzZ05C?=
- =?utf-8?B?YUV5emFZc3NwMmMreTlXd3pXbGFXUUhlNEY1d0gxL1dETmN6bUpiUnBXblpD?=
- =?utf-8?B?Y2JsWk8wWkFJQXpqN3lUWWdvNjczKzhvZ3B0SXR4ZXI3T0p6dHpvV2o5Vlkv?=
- =?utf-8?B?SU1rK1hBRmlUOERsUjUrcy9OeDlwQ24xMVAvTVRwRzZGRmtuRlRET3p1MEhG?=
- =?utf-8?B?eTJkZEhtR3pEcnZ0MEtkVGwyNGU5YlQvSmtjbTlaVkoreE40Sk9QelZnVkNa?=
- =?utf-8?B?Qy9BUUViaitJaFVTRXRLMGMxNVBnN1A1R1A5NFY1R01RaFZSb1MxdGY4MTlm?=
- =?utf-8?B?V3BYWWZTbnl0ZDF0QmhoWTM3WDFHQ3Nhem5JQU5HYWVqVWQ0N3lINU5HeTc1?=
- =?utf-8?B?aGRWQ2I1VGZBa25KckMxT3ZSOVQ3OFZZWjRFVDJzaTNsWUJ0SUNPYk4zck5F?=
- =?utf-8?B?T3lHM2xLcVhFSmJUV2xmaTZsQXVmL3p4clFobWRnS0lUc0I3QUZjY24zN3Rk?=
- =?utf-8?B?OFg3ay9BTFV6YWtNbjIwMloyTEMzV1lVVE0xMS9yYkRtOTNvUmVvWk5vL2ds?=
- =?utf-8?B?N1lrZ0JsSkVodnN0Zkp5b0l5Qk1GY203TzM2V2IyV3ZYak12eHVuRC9YTW84?=
- =?utf-8?B?eUlyZFIzUDZzM0ZhZnV3cVlVM0taZ3FBOVIveVlSeWt4NzkxKzV5TmN0bUtP?=
- =?utf-8?B?UnRlUzZlZXpQVTlhVFZvQUI0VWZFaXE2ZFJsOWwyc2dOOEgrY1M4SUdJRzlN?=
- =?utf-8?B?WndxY3l2QVc4NSs4cWg4QnFwa09JV1FLQ2FaLzM0M2JpQ1BkeUVBVmtac0Vl?=
- =?utf-8?B?SzBBSUtSV3VabCtDQjlRNzh4cjVNUzA5QWRTbU9IRVhWRm0xSVlrNHRxZXpl?=
- =?utf-8?B?KytLUVlianRuK3U1NllHSmVxMFdpc1FFd29tbm1KbkxpbEh5OTBYdXBISldj?=
- =?utf-8?B?Q1JJTzZaNGo2K3dBZDIzd0hXdXFNcEdlUy9rVUtWVmtJbEMyTy9SUk1ERmM2?=
- =?utf-8?B?MHV0K0k0dndIZmxKZy9JeVBGU25kUURDdFQ3c0FUeFIxbXF6RDJkcUs3eDk1?=
- =?utf-8?B?VjdkdkhBcWc2dW55QzhFMmsrTURyYjJ6K1Q0Z0d2Q1NqSGlMYWxXU1hhRmcv?=
- =?utf-8?B?UElDb1h5TjJCa2xkdXRtSSt4Nks4Q2owZEJXNmhEL01vNERkUU1Mcm9pNHBp?=
- =?utf-8?B?aEVybkltbk9QRGx2TG0zOGtIbHhoN0NtUGJBRGZQUVgybytyazhJQXJCNGRU?=
- =?utf-8?B?NTd0cThvU0tMc3doQ0xzMk9oVXIzNXpUUXk1TEd6NFlzL01WbTBYMnRWMkxT?=
- =?utf-8?B?Zy9CTmRYK0VZdi9QaFpGRGdZS0Zac29RNEVDc3dORUlVN0tTaWRCUC9FNWZB?=
- =?utf-8?B?MUt0TE9KK2RMVWgvZHJqM2t2eU1pZTk0MENqWDRwZ2lxZklyanVCaXQwUUR4?=
- =?utf-8?B?Tmplc1RNcHV4ZEZKVzBuZGVPVnRFRFlmcS9Jc1FNRzJFcklWNXRDMFMzcnpt?=
- =?utf-8?B?T3UvbFB5RFpCZ1BOWlROOTY4OENtT1lQamVvSGxaaGZYNEJBRGswc0R3ZGVM?=
- =?utf-8?B?NEhSbVY4SUtRcjlrMWJQSm52OFU1SWtRL2poMmtlaFJ0NGtUSXM3aUVyZHRp?=
- =?utf-8?B?amxCekJVZkR3eW1UNlpCcjd2M2xzcUJQMUxwQjVwSDlUZzBNSVlpWC9nZk1r?=
- =?utf-8?B?bm80amo5K3d2TVlGeWhaZnFQeEthMXd2ZENnTUcrRENmS2gvM2p3WG11RWZZ?=
- =?utf-8?B?eGNPTDFkYkZIL2hoaWwvNjNjdVhvTjdyQzNvS1V1aTIrQmZQUzJzUFJVcWQ3?=
- =?utf-8?Q?2hhM+C7/sk/oPoVHe5?=
+	=?utf-8?B?Mmh3eEtxM0xLWWFWYnNRVXJZdG5USy9PdnZPU01SM1YwQTlZODFIMEN2Rm93?=
+ =?utf-8?B?Yy8vMXhDL2UwbzRrckdnRUtGYWNQVW9lVDhhdmkwMUlkZlpkdFFRenBZMm55?=
+ =?utf-8?B?d0xBaG82aE9ZWWgza1ArcXMxTEd0bllla0pKOHVsMVpTWjUrYUpZc0NIMFdH?=
+ =?utf-8?B?YzYxUnFxSzFjNldYZ0tNdHZnaGdncHUxZkREZk1VUWVyZ2tTZTYzSndHZ3FP?=
+ =?utf-8?B?NVVTK0pIQ2tjTmc0SzlvcGtGdTFnRzYzaHlDR3RhcGg2clNaVW9GYWJKdmFa?=
+ =?utf-8?B?NWc0bTBVZ2I1dDFCU0RQblNXZThtRVFFdXRQNmo3a3FLUlBiOEd5eHFMalZa?=
+ =?utf-8?B?RTlkZlhqdGQ3L1cxMlozdEY4RXAwQ3dTYW0yN0EyQTA1NjVJRk1RcVZubm9V?=
+ =?utf-8?B?YU5ZSktnTlhDejhqd2s5SVk1aWRDSnI3MnpHeTRUQ3B3WDlwL1BnWm8wMmRs?=
+ =?utf-8?B?MGJodWV1NUFTOXRNcEdpS0FDV2cvbUJ0dWlQZDJ4aGtEYkVkczMzT1JQU0JS?=
+ =?utf-8?B?YTJPczdCd2U4UDJiVmdtZURaRUhYb252OERRNkZMNEpGdlJrUHhWa3dNZHA2?=
+ =?utf-8?B?dk1BR1NYSHg0dHNkREs0NjhsRExpSU5zVDNzSS9OeVpvRnovTnQ3dVFhSXNK?=
+ =?utf-8?B?MjZYZG16cFFLd1p2aU03TVIzUHp5ZjhERUJrUmEvMHJQN0k1Tjg3MlBtZlFl?=
+ =?utf-8?B?ZTFicnEzWmRnQkNVd0EyeS80RllmMW8veVJRdWVXYnB2V0tUMWVBRUhKanZ1?=
+ =?utf-8?B?OTIyVFhvMHE1aVVRaWFESHhxRERyUGI2TURHOXZxUldTMWJpYWZTK3dVbFJO?=
+ =?utf-8?B?ZVBpUE9UN1JKTUtsMDVvUFVQeXhqYWNvTUFOZG5pOEpGZG9UdDNNdWRMcVc2?=
+ =?utf-8?B?YUlYT0xjMjNtQmpjbmlaYjZLK3FIamNpak1XTVhrS1ZPYlh6ZnNCRHNSY0tS?=
+ =?utf-8?B?MUtBRm1Ha2ZpVk9mdGhEVDlBL0hsSU1JallPVjNwT2ZHbGNuRytiVGdpaHE2?=
+ =?utf-8?B?U2VpS3JKZkVhUk5rODVRLy9qSHF4bVEvTS9nck00OUZkT2VjcHhUZk9HZEJJ?=
+ =?utf-8?B?WnJUcnMzQkFBMmY3QmZ0bnhGMm1mOEdybUhTY09UdEhnSm5PQnZkQ1JMaVNT?=
+ =?utf-8?B?OFpGRUxGQkxoL3ZtQWVUdkk1SSt6aGJwTzNydHUzVDZVMVZ2WDF2SGhSWE5Q?=
+ =?utf-8?B?c2tabnlaQzFOMmxSdmFiVU1nVXFseXl0VlRPMXNUc0VRU2V2L2VkdlVQSHdQ?=
+ =?utf-8?B?OHQwd0REd0pmbU13cExiVmNCenNWZHRHclVJNEtPTnljY3REVGNPOHVOMmE3?=
+ =?utf-8?B?bEl0YjhQRCtNMFZaZ0dUUDhuZkRaTzRpb1NxbWdLQUNNUEV3QVhnZVpGZEVx?=
+ =?utf-8?B?blJZWWNCNWJXVUJDbWdKNGpWN2xBakdlM2VFMG4rY2FBdEZEN0tta1Q4SElK?=
+ =?utf-8?B?NDVoNjE4OFdRSEt6WURFNVR1L1JGczRueWFOSzRDMjZDRE1NSzJnNExod3FC?=
+ =?utf-8?B?aUVQM0lHWnJjMkcvV3ZBeUhPeXJ0YWtjM3NtcEJka0swSndSeU9CTjhlci9y?=
+ =?utf-8?B?dmlmY0h4YlVHOUlENFZIQzR2RDFIUWlSWXY2VzJvbkd2aXJTbThhaHNITm5v?=
+ =?utf-8?B?a3h5QjFRbkVQaGZNd25hTlBFM004VUpkSTNzY1V6WERvZnByS2JhRnBXcFpT?=
+ =?utf-8?B?L2xIUGY0OWJUUFkwc3Q3VFk2YjFlWFhkTVFWUElyeCtEcGY3WWQ0NHUzUUVW?=
+ =?utf-8?B?YXM5dktJemNBWTlRQ1gyd0FOd0ovdTdUcEpJdXpXUHhqNzJiN3JsN2RwNFhZ?=
+ =?utf-8?B?MzhOd0hFTmRUQjRZNUVha1N1ZWtxNlBGWWNDK2Iwd3R5Nk5VMmxnTlc4dXhD?=
+ =?utf-8?B?em5HV2Roa1FUQlRpeG1qcVhyTUVPRXc2dkpXN2dUb2h0Y0VJTEdPM3dzK2g1?=
+ =?utf-8?B?YWU0Z3VONTM2SmF1VG02NXkwZ1ZLZ3dvYnk3aW4xa3c3K2xpdGRHZE1oemsx?=
+ =?utf-8?B?ZjVrN0Rmc0FRL1cxV0NVOG5wcVB0RmNDamhFa2FrUE9qTGZaeTFYc3hwdEhu?=
+ =?utf-8?B?Sk1jTXV2UEs0UVFHL0REeFA2bDMyRXlIRUdhZ0VobVdIMkZOVkF6MzdIRkhu?=
+ =?utf-8?B?Y2FFYUNvcEtsdjRzY0dzOU9mKzlBWXhsOGVBZGVyZ3lSODNldC9VemFyMytt?=
+ =?utf-8?B?b01ndHhwNUFaQnY3Tk11RmJMR2JyYW9qZlB2SkZCZTZrNWlnZ2FiVW9Md1Fy?=
+ =?utf-8?B?UzlXM3JHbHVEbXRnekJ5N3JpcjhXWDh3eFFaRlh6cUszVTNjcExsZ3RUblVh?=
+ =?utf-8?Q?ek9vQjpeK+ysl7SXM+?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4d288427-b9ca-471b-3496-08df5bafb204
+X-MS-Exchange-CrossTenant-Network-Message-Id: cda1cd4f-43c6-40c3-c94c-08df5bafb02f
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:47.5730
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:44.4856
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OvTOwAx9nwbibS8cxsOB66DZeyMamvKnDT9JdfTMiM9rSCqLYbI7bQa/VRY8M0fq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5982
+X-MS-Exchange-CrossTenant-UserPrincipalName: D/8cPiEXDl5xy+EzHuI8+mQGp6GzZ0sjFfjZ4aAKGNePDW0alfuDHoeW6t0SaNj6
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6859
 
-Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
-or driver-allocated pages mapped into userspace) no longer maintain a
-mapcount or contribute to NR_FILE_MAPPED.
+Upcoming changes will skip rmap operations for user-mapped pages without
+PG_folio, leaving their mapcount at 0. On SH CPUs with aliasing
+D-caches, helpers that check folio_mapped() to choose kmap_coherent()
+would treat such user-mapped pages as unmapped and could read stale data
+through the kernel alias.
+
+Switch the SH aliasing D-cache helpers to folio_maybe_mapped().
 
 Signed-off-by: Zi Yan <ziy@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-To: David Hildenbrand <david@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: "Liam R. Howlett" <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-mm@kvack.org
-Cc: linux-doc@vger.kernel.org
+To: Yoshinori Sato <ysato@users.sourceforge.jp>
+To: Rich Felker <dalias@libc.org>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: linux-sh@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org
 ---
- Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
- Documentation/filesystems/proc.rst       | 13 +++++++++++--
- 2 files changed, 20 insertions(+), 5 deletions(-)
+ arch/sh/mm/cache-sh4.c | 2 +-
+ arch/sh/mm/cache.c     | 9 +++++----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
-index f000296e5ab37..b48960de5d272 100644
---- a/Documentation/admin-guide/mm/pagemap.rst
-+++ b/Documentation/admin-guide/mm/pagemap.rst
-@@ -50,7 +50,9 @@ There are four components to pagemap:
-    process. Bit 56 is clear when any page page of the larger allocation
-    is *maybe* mapped in a different process. In some cases, a large allocation
-    might be treated as "maybe mapped by multiple processes" even though this
--   is no longer the case.
-+   is no longer the case. For pages that are not tracked by reverse mapping
-+   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
-+   is always clear.
+diff --git a/arch/sh/mm/cache-sh4.c b/arch/sh/mm/cache-sh4.c
+index 8bc9ce541c141..71e7bfd150e30 100644
+--- a/arch/sh/mm/cache-sh4.c
++++ b/arch/sh/mm/cache-sh4.c
+@@ -248,7 +248,7 @@ static void sh4_flush_cache_page(void *args)
+ 		 */
+ 		map_coherent = (current_cpu_data.dcache.n_aliases &&
+ 			test_bit(PG_dcache_clean, folio_flags(folio, 0)) &&
+-			folio_mapped(folio));
++			folio_maybe_mapped(folio));
+ 		if (map_coherent)
+ 			vaddr = kmap_coherent(page, address);
+ 		else
+diff --git a/arch/sh/mm/cache.c b/arch/sh/mm/cache.c
+index c3f028bed0497..411a3b47b9d66 100644
+--- a/arch/sh/mm/cache.c
++++ b/arch/sh/mm/cache.c
+@@ -63,7 +63,7 @@ void copy_to_user_page(struct vm_area_struct *vma, struct page *page,
+ {
+ 	struct folio *folio = page_folio(page);
  
-    Efficient users of this interface will use ``/proc/pid/maps`` to
-    determine which areas of memory are actually mapped and llseek to
-@@ -62,7 +64,9 @@ There are four components to pagemap:
-    (e.g., THP) is mapped. In these configurations, the average number of
-    mappings per page in this larger allocation is returned instead. However,
-    if any page of the large allocation is mapped, the returned value will
--   be at least 1.
-+   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
-+   certain driver-allocated pages mapped into userspace) report 0 even when
-+   mapped.
+-	if (boot_cpu_data.dcache.n_aliases && folio_mapped(folio) &&
++	if (boot_cpu_data.dcache.n_aliases && folio_maybe_mapped(folio) &&
+ 	    test_bit(PG_dcache_clean, &folio->flags.f)) {
+ 		void *vto = kmap_coherent(page, vaddr) + (vaddr & ~PAGE_MASK);
+ 		memcpy(vto, src, len);
+@@ -84,7 +84,7 @@ void copy_from_user_page(struct vm_area_struct *vma, struct page *page,
+ {
+ 	struct folio *folio = page_folio(page);
  
- The page-types tool in the tools/mm directory can be used to query the
- number of times a page is mapped.
-@@ -183,7 +187,9 @@ LRU related page flags
- 9 - RECLAIM
-    The page will be reclaimed soon after its pageout IO completed.
- 11 - MMAP
--   A memory mapped page.
-+   A memory mapped page. Not set for pages that are not tracked by reverse
-+   mapping (e.g., vDSO or certain driver-allocated pages mapped into
-+   userspace).
- 12 - ANON
-    A memory mapped page that is not part of a file.
- 13 - SWAPCACHE
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index 8696359b06498..5c7c4c3337fd0 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
- as an approximation for the number of mappings of a page. The PSS calculation
- will be imprecise in this case.
+-	if (boot_cpu_data.dcache.n_aliases && folio_mapped(folio) &&
++	if (boot_cpu_data.dcache.n_aliases && folio_maybe_mapped(folio) &&
+ 	    test_bit(PG_dcache_clean, &folio->flags.f)) {
+ 		void *vfrom = kmap_coherent(page, vaddr) + (vaddr & ~PAGE_MASK);
+ 		memcpy(dst, vfrom, len);
+@@ -104,7 +104,7 @@ void copy_user_highpage(struct page *to, struct page *from,
  
-+Pages that are not tracked by reverse mapping (e.g., vDSO or certain
-+driver-allocated pages mapped into userspace) do not maintain a mapcount.
-+Such pages are accounted as "private" and contribute their full size to PSS
-+even when mapped multiple times.
-+
- "Referenced" indicates the amount of memory currently marked as referenced or
- accessed.
+ 	vto = kmap_atomic(to);
  
-@@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
- Note that some kernel configurations do not track the precise number of times
- a page part of a larger allocation (e.g., THP) is mapped. In these
- configurations, "mapmax" might correspond to the average number of mappings
--per page in such a larger allocation instead.
-+per page in such a larger allocation instead. Pages that are not tracked by
-+reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
-+userspace) do not maintain a mapcount and are not reflected in "mapmax".
+-	if (boot_cpu_data.dcache.n_aliases && folio_mapped(src) &&
++	if (boot_cpu_data.dcache.n_aliases && folio_maybe_mapped(src) &&
+ 	    test_bit(PG_dcache_clean, &src->flags.f)) {
+ 		vfrom = kmap_coherent(from, vaddr);
+ 		copy_page(vto, vfrom);
+@@ -161,7 +161,8 @@ void __flush_anon_page(struct page *page, unsigned long vmaddr)
+ 	unsigned long addr = (unsigned long) page_address(page);
  
- 1.2 Kernel data
- ---------------
-@@ -1191,7 +1198,9 @@ Mapped
-               files which have been mmapped, such as libraries. Note that some
-               kernel configurations might consider all pages part of a larger
-               allocation (e.g., THP) as "mapped", as soon as a single page is
--              mapped.
-+              mapped. Pages that are not tracked by reverse mapping (e.g.,
-+              vDSO or certain driver-allocated pages mapped into userspace)
-+              are not included.
- Shmem
-               Total memory used by shared memory (shmem) and tmpfs
- KReclaimable
+ 	if (pages_do_alias(addr, vmaddr)) {
+-		if (boot_cpu_data.dcache.n_aliases && folio_mapped(folio) &&
++		if (boot_cpu_data.dcache.n_aliases &&
++		    folio_maybe_mapped(folio) &&
+ 		    test_bit(PG_dcache_clean, &folio->flags.f)) {
+ 			void *kaddr;
+ 
 
 -- 
 2.53.0
