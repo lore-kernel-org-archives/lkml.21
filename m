@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416628;
-	b=MaCXAi/BP4oychNBHyNdzjwiq0qXfICRm/CtWSLx9urfAUfb6vFJkSm8A0bUBjVDOzpD
-	 XRA0AOsBpqtvPKkfkkq78gQbeS9TDm8mFKyIG8dcgCdUJiKlYrQ0h0R+GTwuPn2ct1ezz
-	 MIBvI6EwqqZ/MxTGjGJQIz9NM/C3qPdqXejOYxeH2WFsUeNWz34g34L/so+2cfeHnqpDY
-	 LO/gW7AM2NymKP60jcGDQqlMKuvPRCdIxosmvmaUmeB5yQOHWQ5ibwv+N5RNJoSAjgcG4
-	 fZbYtgPVMBLCzjAE3ILMPdQA1lYoEcLIdETdzYh1tO9uwe1OidYLfrybJnU/gO1UTFA==
+	t=1797416643;
+	b=slwCoSi9l6sMYsnHaxXUA7QtNtIzlRDAJT6/kxk0Y7if/x02Gs561MwTWhOG3lYvMXeM
+	 ALXIG6a8fiSCbKc0dgrR6LTbnl1KkY0EPrgeJsSwrb8Td5fsTiKgglmqhEjCMTACFmiGJ
+	 NsdV3ubAGuYzG45/PfWVHbwG2M0mJfbi5CnUPM3YsJ7nQA5XY09mjZXzNnJFPcgFg6RIP
+	 x2ari5g2QG/wiXC5+zogj9xhYNDzAG41LwVkOKpMfV7vG5v9sK4yRIpfs9iahGkXTKTHr
+	 mnAHcQNpql8yze2Oapcd06fUw910n1AlZEDMUZmGXT5YzrtjMF2pHU3BFCiL0w5OQUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416628;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=m/GvghWYmJlpD7C36Euz1vcMBIm9S3OXAEHpFVddKP4=;
-	b=Bo/p3ZK9JdV4l4151zm+7a0blQghU4x2Q66yeWNgqOQQaIBCj6KOmU1z0K/aF7mLzHuc
-	 EtmPq5++fzoG809sRuoKiqeUm8H1bKqqRF3+AH5NHmIC934VikTUfsb6v3Zu8svX1NoUO
-	 EUXWqtdOXPHwwVuRK/bH9/z4C8RZ/0BdZ8fiFBFy/EgXwKjXqazDTW/KU/X6hBVadt25f
-	 Dks1xG+7WJ5xevDJVf0jcrRCB+w5UZh0xLgewBfUKSb21NCU1OYGnvtqTTPJLO5qt1WED
-	 6XrUb3yYxgu+2opshkiBXWtytmQTwImi8MOyv48iOJkpqzzJqOYJ9f2NLtlvvqhuamA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416643;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=ggnNqYoe5MnMVhFZw1K56xXzp03GPLdMxapgU2uktIA=;
+	b=WZnREDWgg6/y5tiZSZgDRdi+STnMD/5P1ognp+zo7pEbAG686jycJhy5ucRUvvHCypNm
+	 v45d3b92pR3Xg8nlsB2WECqwthALwisrKDtG2JfS81NxurNI8Pxtg0RfM5NNxgRv/Cf+8
+	 V14q3cGxFXIEMRP0DkDWmMPSO37z/SpRABAVdU8WbL6CDCJAkUXkFhOOVaIDwCYiHotbE
+	 V3S3LkKMLnyNLJHQO2wzAfp0R4VgGE2/xNv26x75qFgKb+zwpwcvGkE1Ot1Ej0chdnciY
+	 fpUqSYHYOJDd5M/h/KH09CTcYbfY8bOcoRjbFAtUSB/n1TaxsA9eV0q5rNwnwT7CcZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--stani.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SOkj7kPb;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qzoORFax;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC98260A5BD0
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC98260A5BD0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--stani.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0CA606CB2B;
+	Wed, 16 Dec 2026 10:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0CA606CB2B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SOkj7kPb
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f2373e9b4so226820285a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:23:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797416627; x=1798021427; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m/GvghWYmJlpD7C36Euz1vcMBIm9S3OXAEHpFVddKP4=;
-        b=SOkj7kPbOOc6Xqnd332cwMPqe9uomUbzGZ7Z5+tL8UroV51uy7dxDDi+fb3LgFNoGV
-         ra3+t74z5L1kwXAXMBr9BhqmnWVFore7VlEBkf/LYVD0ALPL20dGacPWwMrLYS4/uta+
-         T5aO5gox0wRke07KC5szFGEPBgYuv+A2AFy0ZXIIcVxvH+OBwAA3cD3+qUkU28dHCMR/
-         EdkDOQift3jAEIadz4NabvRRhcWp87nAdrPb4u5RRr29evSYnVVXbuS5UYK7yunvJ4/D
-         1Uxl205Y4qHgK7CTND6/DSVzL+PeHtkvQiwhs/Klko5tnoAKQcNFRSwh15ljMEFQT9/M
-         I1qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416627; x=1798021427;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m/GvghWYmJlpD7C36Euz1vcMBIm9S3OXAEHpFVddKP4=;
-        b=vVPVD4f+e83pKj9TeBLgb1ZRy1u8gk13nTQgAQzR94tjx+jKY0KDEO7O3ZlfmN8DvQ
-         H9P7JFyJxvjWKlUqZbvUQfw9CI3O0CyzLGFfh6mkS+NaxvX43/zSCCxDcaiSFXazZsCH
-         Ke1joquE9bNrzMbHugxeo2LBQOyY8FwTMjtFrtV7mGpCoB5I/DHXjzm/VysiqjM+dcJG
-         oOYIEefEAmDslMn+NqGtaG05J2Es2NyIenJ9E2HONHssvbqLJV9ELA9HoW2yJZrztbRQ
-         88jLL6Re06BCkM8Ip7MePq2wWO88xaL9D58Y6wUrj3Wzuzf+QD0dM3n6cowiZHwjeHxO
-         YLYA==
-X-Forwarded-Encrypted: i=1; AL+hErHJarqWS9KL7twjw1RN0o1fYFcy5VYTd6ugV6ionUHhbBPA8VHI4V2O0eNeqej34gGD5Ooo8gzrUKpM0p0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG15+BYo94OjrSkoKP98cOtIrVGxMIDWqdp4hUoBzeYl7kbd5Ko
-	blRLhHdho82i5iv8O6cd2N+fFDs+mM0Vb424MR4AqbONVWkiaZLZV/iLAtg5ndbuuiANlIaKNGN
-	3sQ==
-X-Received: from qvbdi3.prod.google.com ([2002:ad4:58e3:0:b0:923:ad61:b41])
- (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3727:b0:949:3066:5551
- with SMTP id af79cd13be357-94d812c9b5fmr280260485a.79.1797416626494; Wed, 16
- Dec 2026 02:23:46 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:23:27 +0000
-In-Reply-To: <20261216102331.1525250-1-stani@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qzoORFax
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jq94Z1Jbxz3wZ5;
+	Wed, 16 Dec 2026 11:23:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797416638;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ggnNqYoe5MnMVhFZw1K56xXzp03GPLdMxapgU2uktIA=;
+	b=qzoORFaxgD86au4Q2PUrd6SRga2LhtcL4zvvwf/bR9XvgGbVxcSKDtHO9sX71CxkLjtLAj
+	wSw+X762jhBNNKGZlL/bowW/xczpGGyBold8ZYAy2jb7Q6sDAgIMpf3oPHy0BbJ/rNvyo3
+	sMxF94C9xIDJKDCWnwpQeDL/NGV7TdbUjDo66ghJYEgRpAUvi9bpbAzhIzHvLk6fzJ3UPe
+	X1ya9TS5SXtNNK8mPQPh+WoOiXRsAvR5ci5hY2+TPnMk+D3j/vYi91SXasZh2BZSQH7tV5
+	KyiZgvwYm0gIhGuYSTUFBv5pPmJs1cTsKjJxTKP018PUp4vl3mGD3G7kdr3NHg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v9 4/6] igb: fix RTNL assertions when resuming from runtime suspend
+Date: Wed, 16 Dec 2026 11:23:42 +0100
+Message-ID: <20261216102346.2580138-5-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
+References: <20261216102346.2580138-1-antonio@mandelbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,197 +96,318 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216102331.1525250-1-stani@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216102331.1525250-11-stani@google.com>
-Subject: [PATCH iwl-next v2 10/14] idpf: psp: add psp tx key state
-From: Stan Iliev <stani@google.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	David Decotigny <decot@google.com>, Madhu Chittim <madhu.chittim@intel.com>, 
-	Emil Tantilov <emil.s.tantilov@intel.com>, Sridhar Samudrala <sridhar.samudrala@intel.com>, 
-	Brian Vazquez <brianvv@google.com>, Li Li <boolli@google.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Daniel Zahka <daniel.zahka@gmail.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jq94Z1Jbxz3wZ5
 
-TX keys are inserted into the SADB asynchronously: the SA index of a
-key is only known when the CP replies. Add struct idpf_psp_tx_key, the
-reference counted state of a TX key, stored in the driver data of its
-PSP association in a later patch:
-- idpf_psp_tx_key_alloc(), idpf_psp_tx_key_get() and
-  idpf_psp_tx_key_put(). The TX path reads the SA index of the key
-  under RCU: the key is freed after an RCU grace period.
-- The SA index is IDPF_PSP_IDX_IN_PROG while the insertion is pending,
-  IDPF_PSP_IDX_ERROR if it failed and IDPF_PSP_IDX_DELETED once the key
-  was deleted, see idpf_psp_idx_valid().
-- idpf_psp_saidx_ok() checks the SA indexes returned by the CP against
-  the SA index width negotiated for the adapter.
+Since commit ac8c58f5b535 ("igb: fix deadlock caused by taking RTNL in
+RPM resume path") __igb_resume() doesn't take RTNL for runtime resume,
+but __igb_open() still calls netif_set_real_num_{tx,rx}_queues() and,
+since commit b75a1dea500f ("igb: Link queues to NAPI instances"),
+netif_queue_set_napi(), which require it, as does igb_write_rss_key()
+since commit dfaf57ef99cf ("igb: prepare for RSS key get/set support").
+An asynchronous runtime resume (e.g. after the link comes back) then
+triggers "RTNL: assertion failed".
 
-Signed-off-by: Stan Iliev <stani@google.com>
+Only set the real queue counts and link the queues to the NAPIs in
+__igb_open() when RTNL is held (open and system sleep resume), and do it
+from a work item taking RTNL on runtime resume. The links can't be kept
+across a suspend, because __igb_shutdown() frees the q_vectors. The work
+item resumes the device first, so that it doesn't run in the middle of
+a later suspend or resume, and checks for q_vectors rather than
+__IGB_DOWN, which PCI error recovery can set meanwhile, as nothing would
+retry the update then.
+
+Until it runs, after a fallback to fewer queues on resume (MSI-X to
+MSI), the stack can use queues the device doesn't have: drop those
+packets in igb_xmit_frame() instead of mapping several stack queues,
+each with its own xmit lock, onto the same ring. The stack can't be kept
+off those queues instead, as __igb_open() and netif_device_attach()
+start all of them and changing the count needs RTNL.
+
+The RSS key only changes in igb_set_rxfh(), which ethtool calls with
+RTNL held and the device resumed: assert RTNL there instead of in
+igb_write_rss_key().
+
+Tested with the 82576 emulated by QEMU.
+
+Fixes: ac8c58f5b535 ("igb: fix deadlock caused by taking RTNL in RPM resume path")
+Fixes: b75a1dea500f ("igb: Link queues to NAPI instances")
+Fixes: dfaf57ef99cf ("igb: prepare for RSS key get/set support")
+Cc: stable@vger.kernel.org
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_psp.c    | 51 +++++++++++++++++++
- drivers/net/ethernet/intel/idpf/idpf_psp.h    | 31 +++++++++++
- .../net/ethernet/intel/idpf/idpf_psp_def.h    | 30 +++++++++++
- 3 files changed, 112 insertions(+)
+v9: don't assert RTNL in igb_write_rss_key() either, which is called on
+runtime resume since dfaf57ef99cf (7.3) (Sashiko); the work item checks
+whether resuming worked and for q_vectors rather than __IGB_DOWN, which
+PCI error recovery can set meanwhile, with nothing retrying the update
+(Sashiko)
+v8: merged with "igb: link queues to NAPIs under RTNL after runtime
+resume", so that no commit keeps one of the two assertions (Sashiko);
+subject was "fix RTNL assertion ..."; the work item is at the bottom of
+struct igb_adapter
+v7: no changes
+v6: the work item resumes the device first, so that it can't run during
+a suspend or resume (Sashiko); dropped Janis's Reviewed-by, as the patch
+changed
+v5: no changes
+v4: no changes
+v3:
+- set the real queue counts when RTNL is held (open and system sleep
+  resume), and from a work item on runtime resume, instead of not at all
+  on resume (Janis, Sashiko)
+- until then, drop packets for queues the device doesn't have
+- stable: netif_set_real_num_queues() needs 5.15+ and
+  dev_core_stats_tx_dropped_inc() 5.18+; older backports can use the
+  separate tx/rx calls and netdev->stats.tx_dropped
+v2:
+- keep setting the queue counts in __igb_open() after igb_request_irq(),
+  only skipping them on resume (Sashiko)
+- drop the reference to igc
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-index c82dd9d5b000..59a3e45b07cc 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-@@ -115,6 +115,57 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- 	WRITE_ONCE(psp->enabled, true);
+Note: igc has the same issue: it sets the real queue counts only in
+igc_open(), before requesting the IRQs, and never on resume. A fix will
+follow separately once it has been tested on igc hardware (Joe offered
+to test).
+
+Notes of the merged "igb: link queues to NAPIs under RTNL after
+runtime resume":
+v7: no changes
+v6: don't cancel the work item in __igb_shutdown() anymore: it resumes
+the device first (patch 3), and a runtime suspend no longer waits for
+RTNL (patch 1), so cancelling it there could deadlock (Sashiko); dropped
+Janis's Reviewed-by
+v5: cancel the work item before a suspend (Sashiko)
+v4: no changes
+v3: link the NAPIs from the work item added by the previous patch, and
+in __igb_open() whenever RTNL is held (also on system sleep resume);
+dropped Joe's Reviewed-by, as the patch changed
+v2: no code changes; mention the tested hardware
+
+Note: igc has the same issue: __igc_open() also links queues to NAPIs
+(igc_set_queue_napi()) on the RTNL-less runtime resume path. A fix will
+follow separately once it has been tested on igc hardware.
+
+Stable: trees before 6.16 don't have igb_set_queue_napi(); their
+backports drop the NAPI link hunks.
+
+ drivers/net/ethernet/intel/igb/igb.h         |  1 +
+ drivers/net/ethernet/intel/igb/igb_ethtool.c |  6 +-
+ drivers/net/ethernet/intel/igb/igb_main.c    | 90 +++++++++++++++-----
+ 3 files changed, 74 insertions(+), 23 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index edba496..4570324 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -678,6 +678,7 @@ struct igb_adapter {
+ 	spinlock_t vfs_lock;
+ 
+ 	struct work_struct rpm_retry_task;
++	struct work_struct rtnl_resume_task;
+ 
+ 	/* Held by a runtime resume, which can't take RTNL, while it rebuilds
+ 	 * the rings, and by the RTNL holders that use them while the device
+diff --git a/drivers/net/ethernet/intel/igb/igb_ethtool.c b/drivers/net/ethernet/intel/igb/igb_ethtool.c
+index 65014a5..44039fb 100644
+--- a/drivers/net/ethernet/intel/igb/igb_ethtool.c
++++ b/drivers/net/ethernet/intel/igb/igb_ethtool.c
+@@ -3031,8 +3031,9 @@ void igb_write_rss_key(struct igb_adapter *adapter)
+ {
+ 	struct e1000_hw *hw = &adapter->hw;
+ 
+-	ASSERT_RTNL();
+-
++	/* No RTNL on runtime resume: the key only changes in igb_set_rxfh(),
++	 * which ethtool calls with RTNL held and the device resumed
++	 */
+ 	for (int i = 0; i < IGB_RSS_KEY_SIZE / 4; i++) {
+ 		u32 val = get_unaligned_le32(&adapter->rss_key[i * 4]);
+ 
+@@ -3387,6 +3388,7 @@ static int igb_set_rxfh(struct net_device *netdev,
+ 	}
+ 
+ 	if (rxfh->key) {
++		ASSERT_RTNL();
+ 		memcpy(adapter->rss_key, rxfh->key, sizeof(adapter->rss_key));
+ 		igb_write_rss_key(adapter);
+ 	}
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index 2398ddd..093bbf4 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -110,6 +110,7 @@ static void igb_init_queue_configuration(struct igb_adapter *adapter);
+ static int igb_sw_init(struct igb_adapter *);
+ int igb_open(struct net_device *);
+ int igb_close(struct net_device *);
++static void igb_rtnl_resume_task(struct work_struct *);
+ static void igb_configure(struct igb_adapter *);
+ static void igb_configure_tx(struct igb_adapter *);
+ static void igb_configure_rx(struct igb_adapter *);
+@@ -3471,6 +3472,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
+ 	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
++	INIT_WORK(&adapter->rtnl_resume_task, igb_rtnl_resume_task);
+ 	mutex_init(&adapter->rpm_lock);
+ 
+ 	/* Initialize link properties that are user-changeable */
+@@ -3936,6 +3938,7 @@ static void igb_remove(struct pci_dev *pdev)
+ 	cancel_work_sync(&adapter->reset_task);
+ 	cancel_work_sync(&adapter->watchdog_task);
+ 	cancel_work_sync(&adapter->rpm_retry_task);
++	cancel_work_sync(&adapter->rtnl_resume_task);
+ 
+ #ifdef CONFIG_IGB_DCA
+ 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+@@ -4170,10 +4173,45 @@ static int igb_sw_init(struct igb_adapter *adapter)
+ 	return 0;
  }
  
-+/**
-+ * idpf_psp_tx_key_alloc - Allocate the state of a PSP TX key
-+ *
-+ * Return: the TX key with a reference, NULL if it couldn't be allocated.
-+ */
-+struct idpf_psp_tx_key *idpf_psp_tx_key_alloc(void)
++static void igb_link_queue_napis(struct igb_adapter *adapter)
 +{
-+	struct idpf_psp_tx_key *key;
++	int i;
 +
-+	key = kzalloc_obj(*key);
-+	if (!key)
-+		return NULL;
-+
-+	kref_init(&key->ref);
-+	spin_lock_init(&key->lock);
-+	key->idx = IDPF_PSP_IDX_IN_PROG;
-+
-+	return key;
++	for (i = 0; i < adapter->num_q_vectors; i++)
++		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
 +}
 +
-+/**
-+ * idpf_psp_tx_key_free - Free the state of a PSP TX key
-+ * @ref: reference count of the TX key
++/* Some settings need RTNL, which isn't held when resuming from runtime
++ * suspend: apply them from here instead, if the device is still up. Once
++ * it's resumed, no resume or suspend can run until pm_runtime_put(). There
++ * are no q_vectors after a failed resume, or a system suspend or shutdown
++ * that started after the runtime resume.
 + */
-+static void idpf_psp_tx_key_free(struct kref *ref)
++static void igb_rtnl_resume_task(struct work_struct *work)
 +{
-+	struct idpf_psp_tx_key *key = container_of(ref, struct idpf_psp_tx_key,
-+						   ref);
++	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
++						   rtnl_resume_task);
++	struct device *dev = &adapter->pdev->dev;
 +
-+	/* The TX path may still read the SA index of the key */
-+	kfree_rcu(key, rcu);
-+}
-+
-+/**
-+ * idpf_psp_tx_key_get - Get a reference on a PSP TX key
-+ * @key: the TX key
-+ */
-+void idpf_psp_tx_key_get(struct idpf_psp_tx_key *key)
-+{
-+	kref_get(&key->ref);
-+}
-+
-+/**
-+ * idpf_psp_tx_key_put - Release a reference on a PSP TX key
-+ * @key: the TX key
-+ */
-+void idpf_psp_tx_key_put(struct idpf_psp_tx_key *key)
-+{
-+	kref_put(&key->ref, idpf_psp_tx_key_free);
++	rtnl_lock();
++	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
++	    adapter->num_q_vectors) {
++		if (netif_set_real_num_queues(adapter->netdev,
++					      adapter->num_tx_queues,
++					      adapter->num_rx_queues))
++			netdev_err(adapter->netdev,
++				   "error setting real queue count\n");
++		igb_link_queue_napis(adapter);
++	}
++	pm_runtime_put(dev);
++	rtnl_unlock();
 +}
 +
  /**
-  * idpf_psp_set_config - Set the PSP device configuration
-  * @psd: PSP device
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.h b/drivers/net/ethernet/intel/idpf/idpf_psp.h
-index f4f7dd735498..cf67064ee023 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp.h
-@@ -15,6 +15,37 @@ void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
- void idpf_psp_rotation_event(struct idpf_adapter *adapter,
- 			     const struct libie_ctlq_msg *ctlq_msg);
+  *  __igb_open - Called when a network interface is made active
+  *  @netdev: network interface device structure
+  *  @resuming: indicates whether we are in a resume call
++ *  @rtnl_held: indicates whether RTNL is held
+  *
+  *  Returns 0 on success, negative value on failure
+  *
+@@ -4183,7 +4221,8 @@ static int igb_sw_init(struct igb_adapter *adapter)
+  *  handler is registered with the OS, the watchdog timer is started,
+  *  and the stack is notified that the interface is ready.
+  **/
+-static int __igb_open(struct net_device *netdev, bool resuming)
++static int __igb_open(struct net_device *netdev, bool resuming,
++		      bool rtnl_held)
+ {
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
+ 	struct pci_dev *pdev = adapter->pdev;
+@@ -4226,16 +4265,15 @@ static int __igb_open(struct net_device *netdev, bool resuming)
+ 	if (err)
+ 		goto err_req_irq;
  
-+struct idpf_psp_tx_key *idpf_psp_tx_key_alloc(void);
-+void idpf_psp_tx_key_get(struct idpf_psp_tx_key *key);
-+void idpf_psp_tx_key_put(struct idpf_psp_tx_key *key);
-+
-+/**
-+ * idpf_psp_saidx_ok - Check an SA index returned by the CP
-+ * @adapter: private data struct
-+ * @saidx: the SA index
-+ *
-+ * Return: true if @saidx fits in the SA index width negotiated for the
-+ * adapter, false otherwise.
-+ */
-+static inline bool idpf_psp_saidx_ok(const struct idpf_adapter *adapter,
-+				     u32 saidx)
-+{
-+	return saidx < BIT(adapter->psp.saidx_width);
-+}
-+
-+/**
-+ * idpf_psp_idx_valid - Check if the SA index of a TX key is usable
-+ * @idx: SA index or state of a TX key, see struct idpf_psp_tx_key
-+ *
-+ * Only SA indexes checked with idpf_psp_saidx_ok() are stored in a TX key.
-+ *
-+ * Return: true if @idx is an SA index, false if it is a state.
-+ */
-+static inline bool idpf_psp_idx_valid(u32 idx)
-+{
-+	return idx <= IDPF_PSP_IDX_MAX;
-+}
-+
- #else /* !CONFIG_INET_PSP */
+-	/* Notify the stack of the actual queue counts. */
+-	err = netif_set_real_num_tx_queues(adapter->netdev,
+-					   adapter->num_tx_queues);
+-	if (err)
+-		goto err_set_queues;
+-
+-	err = netif_set_real_num_rx_queues(adapter->netdev,
+-					   adapter->num_rx_queues);
+-	if (err)
+-		goto err_set_queues;
++	/* Notify the stack of the actual queue counts. This needs RTNL: on
++	 * runtime resume igb_rtnl_resume_task() does it.
++	 */
++	if (rtnl_held) {
++		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
++						adapter->num_rx_queues);
++		if (err)
++			goto err_set_queues;
++	}
  
- static inline void idpf_psp_init(struct idpf_adapter *adapter) { }
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-index 492622ae142a..bb83441bcca3 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-@@ -3,6 +3,8 @@
- #ifndef _IDPF_PSP_DEF_H_
- #define _IDPF_PSP_DEF_H_
+ 	/* From here on the code is the same as igb_up() */
+ 	clear_bit(__IGB_DOWN, &adapter->state);
+@@ -4243,7 +4281,8 @@ static int __igb_open(struct net_device *netdev, bool resuming)
+ 	for (i = 0; i < adapter->num_q_vectors; i++) {
+ 		napi = &adapter->q_vector[i]->napi;
+ 		napi_enable(napi);
+-		igb_set_queue_napi(adapter, i, napi);
++		if (rtnl_held)
++			igb_set_queue_napi(adapter, i, napi);
+ 	}
  
-+#include <linux/kref.h>
-+#include <linux/spinlock.h>
- #include <linux/net/intel/virtchnl2.h>
- #include <net/psp.h>
+ 	/* Clear any pending interrupts. */
+@@ -4289,7 +4328,7 @@ err_setup_tx:
  
-@@ -12,6 +14,34 @@
- #define IDPF_PSP_SAIDX_WIDTH_21		21
- #define IDPF_PSP_SAIDX_WIDTH_26		26
+ int igb_open(struct net_device *netdev)
+ {
+-	return __igb_open(netdev, false);
++	return __igb_open(netdev, false, true);
+ }
  
-+/* Largest SA index the driver supports. The SA indexes the CP returns are
-+ * checked against the width negotiated for the adapter before they are used,
-+ * see idpf_psp_saidx_ok().
-+ */
-+#define IDPF_PSP_IDX_MAX		(BIT(IDPF_PSP_SAIDX_WIDTH_26) - 1)
-+/* States of a TX key without a usable SA index, see struct idpf_psp_tx_key */
-+#define IDPF_PSP_IDX_NONE		(U32_MAX - 3)	/* no SA index */
-+#define IDPF_PSP_IDX_IN_PROG		(U32_MAX - 2)	/* insertion pending */
-+#define IDPF_PSP_IDX_ERROR		(U32_MAX - 1)	/* insertion failed */
-+#define IDPF_PSP_IDX_DELETED		U32_MAX		/* key deleted */
-+
-+/**
-+ * struct idpf_psp_tx_key - State of a PSP TX key
-+ * @ref: reference count, held by the PSP association, see
-+ *	 idpf_psp_tx_key_add(), and by the lists and the insert request the
-+ *	 key is on
-+ * @lock: protects @idx and @hw_idx updates, and @tx_queue
-+ * @idx: SA index the TX path uses, or IDPF_PSP_IDX_IN_PROG,
-+ *	 IDPF_PSP_IDX_ERROR or IDPF_PSP_IDX_DELETED. Read without @lock.
-+ * @rcu: for freeing the key after the RCU readers of the TX path
-+ */
-+struct idpf_psp_tx_key {
-+	struct kref ref;
-+	spinlock_t lock;		/* protects the SA indexes and tx_queue */
-+	u32 idx;
-+	struct rcu_head rcu;
-+};
-+
  /**
-  * struct idpf_psp_rx_key - PSP RX key allocated by the CP
-  * @spi: SPI of the key
+@@ -6664,12 +6703,7 @@ cleanup_tx_tstamp:
+ static inline struct igb_ring *igb_tx_queue_mapping(struct igb_adapter *adapter,
+ 						    struct sk_buff *skb)
+ {
+-	unsigned int r_idx = skb->queue_mapping;
+-
+-	if (r_idx >= adapter->num_tx_queues)
+-		r_idx = r_idx % adapter->num_tx_queues;
+-
+-	return adapter->tx_ring[r_idx];
++	return adapter->tx_ring[skb->queue_mapping];
+ }
+ 
+ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
+@@ -6683,6 +6717,17 @@ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
+ 	if (skb_put_padto(skb, 17))
+ 		return NETDEV_TX_OK;
+ 
++	/* After a fallback to fewer queues on runtime resume, the stack can
++	 * use more queues than the device has until igb_rtnl_resume_task()
++	 * updates it: drop those packets instead of sharing a ring between
++	 * queues, which aren't serialized with each other.
++	 */
++	if (unlikely(skb->queue_mapping >= adapter->num_tx_queues)) {
++		dev_kfree_skb_any(skb);
++		dev_core_stats_tx_dropped_inc(netdev);
++		return NETDEV_TX_OK;
++	}
++
+ 	return igb_xmit_frame_ring(skb, igb_tx_queue_mapping(adapter, skb));
+ }
+ 
+@@ -9707,8 +9752,11 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 
+ 	wr32(E1000_WUS, ~0);
+ 
+-	if (netif_running(netdev))
+-		err = __igb_open(netdev, true);
++	if (netif_running(netdev)) {
++		err = __igb_open(netdev, true, !rpm);
++		if (!err && rpm)
++			schedule_work(&adapter->rtnl_resume_task);
++	}
+ 
+ 	if (!err)
+ 		netif_device_attach(netdev);
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.56.1
 
