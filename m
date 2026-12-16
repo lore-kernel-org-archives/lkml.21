@@ -1,64 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381898;
-	b=mtcgf7ocs2SEPIGZlOEh+LbCWCxVQpeAVTU2FfEPpNWiWqNScRdAp4dCDxCmFwcIgh8y
-	 FG3T5O8hhlMHLAh7ijSWA12I3Di7pZJkns05H2649SUFP8UbZYPqON8FjBMfXa+aTT+21
-	 vnwlfh954ne7pXpeVIJDL1fXsk3BY9Fao7JJFbyL5WwKqc9E6MzLcC+HMg1/wDSEZL9c/
-	 2wggQXyqXsP4kpkIavAf8cO9q8MiUMtTj/LqRm9zieJKiYfajYJdPIIx+yuf3+3P8Jt3U
-	 XcVgtMDMomZQjHrU84SFBm3/xAc961b/d7NHNJpLBB2u5I0UBglYZyBUwIMrH/vld3w==
+	t=1797381916;
+	b=Njq+uH5eSYgjN++ntHtfAmDaAKnOB5Hn7vg4e7sJHv5KhvjiIpwuCvgs1e4ZPlS7crPS
+	 jDDRMuxyadprNacuhR91m5BwZT5aqYuvVYLKKEuRQhE86eUrm2FnvQEkZCNrQUZld2Dba
+	 nZIY00CyXBDkNU5Bbwk/SmD8WgoZeQ4kUrQ15yYfRwCkznQJVIwYZCDe4tOR6jIchkhjR
+	 VxPKdNs7pQ14zu039O9xQ6ov9wucaYNWMhfiY8dPPrx7bzLn8Xv8q23NbOxWpIxjZIKwB
+	 eW6/UQcK/8DnWmHO+zL0ygz4excOOM5OQ8SmodLgUSuHdfuqcm/+Hjc2FlWV8DMHs5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381898;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=K0NLO1349riS1fUcOPfRik3PgYf1QzFY6ABgARnV1Sc=;
-	b=34CERLJ653AVkfoACV0UCmZeC/zrTwQybYeOLGpc5d6z6JEWoYYWGMelUXDhTs4dqBRo
-	 i0ZovHvFH1KYLwnTOwspiyBIu9NTS6Hen3zFf1JJLyVJPfeDqhsievqh8cuZp18p1g0ae
-	 jpkQyZz2TAklJ2Z69JP+WiqmGCMd62p1L1RjWfhTMJ51UFUv2Rnvm7kYXKSMZ4YC1CPok
-	 MP0VJFgZoXpI5JJASx0MS+mHM20qCJkKNoQg6NvObLNZ0prEaO5XvWNC6D/5f4iWg8Jh1
-	 sUH/95XxczAAt4R6zo5NkoDWCZMzffrFVk+sXy5Lw2dMu1l24NJ8WXkz2edb3UrGpNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381916;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=18fkJ2XfS5leCMw7+ieGp0XuAJVrfFT1YPhB5e9MDJc=;
+	b=dSxTuQcJV2O+w/vEN2V2yM8qb76ozWVw7JqDoLFbbn5n5mG3zNYQdiVrzdi02r7iTI3U
+	 bC01sCmZli4TXva3THXRN5VK2nS6wvDt98+jyqvh14PwxejBfsAY9/5Wpt8U+sST1TVvp
+	 BXulFhZgLEGU7O4KXG+THBTABmZAqHpXM/uHDgkJLutVuARQkk14ulz3vR/qeM0AyGrf8
+	 1Tvmrk9lpoU7GPFd4JbVEwrE+iwI+zoJkx8gvBUHmjnnqac/CtybiBLjDZ12smLFULyuQ
+	 onZb3J6toGJge2flVnO0mhhAv1vhe2/lkMpEImUD2u+tMpq0gbDCb7LAp9jZ1NT5mKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XjdtEeY8;
-	arc=none smtp.remote-ip=95.215.58.197
-Received: from mta1.migadu.com (out-197.mta1.migadu.com [95.215.58.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Szdl3S7h;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168C9606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:44:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1625606A31D;
+	Wed, 16 Dec 2026 00:45:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1625606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XjdtEeY8
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Z0MbrEbgstoEaWMlZkS5l60B14EE69TLtdVmmcJyTWQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797381893; v=1; x=1797986693;
- b=XjdtEeY8CHwqCy4b96VZeOwM/Ee4bNhITozaEhUVXkepjhoBGw1E3g0hxod97bDvmYhKkFFE
- yXcap+BNDuuY8chraN9kpczeXj/tc58lNBN6mvCPpgDCqdNhwJ8cTvqAX0Rcy5gtW5IfBCTOrrj
- gOB9ilJ+wiPUwdQfrrvN6P+M=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5ecd652ea61cd184;
-	Wed, 16 Dec 2026 00:44:53 +0000
-X-Mizu-Trace-ID: 5ecd652ea61cd184
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 15 Dec 2026 16:44:52 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Masaharu Noguchi <nogunix@gmail.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jianyue Wu <wujianyue000@gmail.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, Kairui Song <ryncsn@gmail.com>
-Subject: Re: [PATCH v3] mm/zswap: make zswap_pools xarray lock IRQ-safe
-Message-ID: <ayHUhENJadzUReA3@linux.dev>
-References: <20261213-zswap-pools-xa-irq-v3-1-ae34b0074e4f@gmail.com>
- <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Szdl3S7h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797381916; x=1828917916;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=18fkJ2XfS5leCMw7+ieGp0XuAJVrfFT1YPhB5e9MDJc=;
+  b=Szdl3S7hsD5mVIG1TbgHc5DVlVWb1vZ//GZexV4rgsdmgGl/n7nejXKV
+   sXF0Q328+JtI+PA2VIJSyR7f4Xe4E9pQFjruPKElwVYbKQVrrjFRMkPbj
+   xjyyYyhQK9Uj1GUp4XyoUwiNtzbT6dVOSOvknqe0wdNphh4POLhnCdIfE
+   TF/VGV2dgn8YvLmwuepPUnQajubAnWnKiVsuN73ukWbr+qd1Ce/Zph9ha
+   okmiF9avCWLmEJx/J1snI+vfMI0W7BbYXVktNL2qAS9je1tKiGBzs28lx
+   OvQToTuLtAPdd/VdWz7LNcotfuRmSp7yiVgDW6+2mnNQu0Fb/TiRZlwIH
+   Q==;
+X-CSE-ConnectionGUID: aqcgNeM8T8u7sxuRRlRwhw==
+X-CSE-MsgGUID: ToOs1rneTduEDuQIPQRZ/g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6479492"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6479492"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:44:59 -0800
+X-CSE-ConnectionGUID: UdhFfSBKSS210p+xjk1Hpg==
+X-CSE-MsgGUID: 3Ty9ZY0kTWOQgtEbsf3/iQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17084249"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:44:54 -0800
+Message-ID: <265271a2-9562-4e1b-b164-91ac71dc4e35@linux.intel.com>
+Date: Wed, 16 Dec 2026 08:44:51 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,221 +72,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 13/14] perf/x86/intel/uncore: Consolidate SKX, SNR and
+ ICX PCI uncore ops
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261215193523.985078-1-zide.chen@intel.com>
+ <20261215193523.985078-14-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261215193523.985078-14-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 07:51:45AM -0800, Yosry Ahmed wrote:
-> On Sat, Dec 12, 2026 at 10:13 PM Masaharu Noguchi <nogunix@gmail.com> wrote:
-> >
-> > zswap_pools is currently initialized with XA_FLAGS_LOCK_BH and updated
-> > via xa_alloc_bh() and xa_erase_bh(), assuming __zswap_pool_empty() only
-> > runs in softirq or process context.
-> >
-> > However, when zswap_invalidate() is invoked from __remove_mapping() ->
-> > __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
-> > swap_range_free(), the caller holds swap_cluster_info::lock via
-> > swap_cluster_get_and_lock_irq() with hardirqs disabled.  If
-> > zswap_entry_free() drops the last reference to a decommissioned pool in
-> > this path, percpu_ref_put() invokes __zswap_pool_empty() synchronously
-> > with hardirqs disabled.  Calling xa_erase_bh() then invokes
-> > spin_unlock_bh() -> __local_bh_enable_ip(), triggering
-> > lockdep_assert_irqs_enabled() in kernel/softirq.c.
-> >
-> > Convert zswap_pools to XA_FLAGS_LOCK_IRQ, use xa_alloc_irq() in
-> > zswap_pool_create(), and use xa_lock_irqsave() / __xa_erase() /
-> > xa_unlock_irqrestore() in __zswap_pool_empty() so erasing preserves the
-> > caller's IRQ state.
-> >
-> > Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-> > Closes: https://syzkaller.appspot.com/bug?extid=8c0d16449ca24f4c9d82
-> > Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize layer")
-> > Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
-> 
-> Please do not send too many versions in close succession, especially
-> to just enable the changelog. It's fine to note that the changelog
-> needs to be updated in the next version but not send it right away.
-> 
-> Yeah I think it's possible for this scenario to happen, although it's
-> not very common to have multiple pools at runtime which is the only
-> way this can happen AFAICT. We can fix it as suggested in this patch
-> by disabling IRQs when accessing the zswap pools xarray, but I worry
-> about having IRQs disabled when zswap_invalidate() is called. That's a
-> lot of work to do with IRQs off and I am not sure if it's actually
-> required.
-> 
-> (Adding Kairui and Shakeel)
-> 
-> Does __remove_mapping() actually need to use
-> swap_cluster_get_and_lock_irq() to begin with? Or is it just
-> __memcg1_swapout() for the swapcache folios?
-
-I think you are asking if __memcg1_swapout() is the reason we have to disable
-IRQs and yes that is the reason. However we can fix it with the following:
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
-Date: Tue, 15 Dec 2026 16:17:53 -0800
-Subject: [PATCH] mm: don't disable IRQs for swap cache removal in
- __remove_mapping()
-
-__remove_mapping() takes the swap cluster lock with IRQs disabled when
-it removes a swap cache folio. The lock itself doesn't need this, as it
-is never taken from IRQ context. The only reason is __memcg1_swapout(),
-which requires its caller to disable IRQs.
-
-Only one part of __memcg1_swapout() needs IRQs disabled: the update of
-the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
-memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
-and the uncharge path can update the same counters from IRQ context.
-The rest of the function is safe with IRQs enabled.
-
-So disable IRQs around these updates inside __memcg1_swapout(), as
-memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
-replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
-where spin_lock_irq() does not disable IRQs, and
-VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
-
-Then take the swap cluster lock in __remove_mapping() without disabling
-IRQs, and drop the IRQ requirement from the comments of
-__memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
-lock needs IRQs disabled. workingset_eviction() only does atomic
-updates, the swap cache stats use the IRQ-safe helpers, and
-swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
-enabled. Reclaim now removes a swap cache folio with IRQs enabled,
-apart from the cgroup v1 event counter update.
-
-VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
-CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
-
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- include/linux/mmdebug.h |  6 ------
- lib/Kconfig.debug       |  3 ---
- mm/memcontrol-v1.c      | 13 ++++++-------
- mm/swap_state.c         |  3 +--
- mm/vmscan.c             |  6 +++---
- 5 files changed, 10 insertions(+), 21 deletions(-)
-
-diff --git a/include/linux/mmdebug.h b/include/linux/mmdebug.h
-index ab60ffba08f5..dcfb20564bce 100644
---- a/include/linux/mmdebug.h
-+++ b/include/linux/mmdebug.h
-@@ -142,12 +142,6 @@ void vma_iter_dump_tree(const struct vma_iterator *vmi);
- #define VM_WARN(cond, format...) BUILD_BUG_ON_INVALID(cond)
- #endif /* CONFIG_DEBUG_VM */
- 
--#ifdef CONFIG_DEBUG_VM_IRQSOFF
--#define VM_WARN_ON_IRQS_ENABLED() WARN_ON_ONCE(!irqs_disabled())
--#else
--#define VM_WARN_ON_IRQS_ENABLED() do { } while (0)
--#endif
--
- #ifdef CONFIG_DEBUG_VIRTUAL
- #define VIRTUAL_BUG_ON(cond) BUG_ON(cond)
- #else
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..f63c89ee7d95 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -871,9 +871,6 @@ config DEBUG_VFS
- 
- 	  If unsure, say N.
- 
--config DEBUG_VM_IRQSOFF
--	def_bool DEBUG_VM && !PREEMPT_RT
--
- config DEBUG_VM
- 	bool "Debug VM"
- 	depends on DEBUG_KERNEL
-diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-index b7f286888507..70d54c712a47 100644
---- a/mm/memcontrol-v1.c
-+++ b/mm/memcontrol-v1.c
-@@ -264,7 +264,7 @@ void memcg1_commit_charge(struct folio *folio, struct mem_cgroup *memcg)
-  * folio->swap.
-  *
-  * Context: folio must be isolated, unmapped, locked and is just about to
-- * be freed, and caller must disable IRQs and hold the swap cluster lock.
-+ * be freed, and caller must hold the swap cluster lock.
-  */
- void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- {
-@@ -272,6 +272,7 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- 	struct obj_cgroup *objcg;
- 	unsigned int nr_entries;
- 	unsigned short private_id;
-+	unsigned long flags;
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-@@ -314,15 +315,13 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- 	}
- 
- 	/*
--	 * The caller must hold the swap cluster lock with IRQ off. It is
--	 * important here to have the interrupts disabled because it is the
--	 * only synchronisation we have for updating the per-CPU variables.
-+	 * The uncharge path can update the per-CPU event counters from IRQ
-+	 * context, so disable IRQs while updating them here.
- 	 */
--	preempt_disable_nested();
--	VM_WARN_ON_IRQS_ENABLED();
-+	local_irq_save(flags);
- 	memcg1_charge_statistics(memcg, -folio_nr_pages(folio));
--	preempt_enable_nested();
- 	memcg1_check_events(memcg);
-+	local_irq_restore(flags);
- 
- 	rcu_read_unlock();
- 	obj_cgroup_put(objcg);
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 886b58bea86b..3ab1a2e5d8b5 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -328,8 +328,7 @@ static void __swap_cache_do_del_folio(struct swap_cluster_info *ci,
-  *
-  * Context: Caller must ensure the folio is locked and in the swap cache
-  * using the index of @entry, and lock the cluster that holds the entries.
-- * If @swapout is set, the folio should be in reclaim path and IRQs
-- * should be disabled.
-+ * If @swapout is set, the folio should be in reclaim path.
-  */
- void __swap_cache_del_folio(struct swap_cluster_info *ci, struct folio *folio,
- 			    swp_entry_t entry, void *shadow, bool swapout)
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index ca2b39ccb1f3..a395d4c4f061 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -649,7 +649,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 	BUG_ON(mapping != folio_mapping(folio));
- 
- 	if (folio_test_swapcache(folio)) {
--		ci = swap_cluster_get_and_lock_irq(folio);
-+		ci = swap_cluster_get_and_lock(folio);
- 	} else {
- 		spin_lock(&mapping->host->i_lock);
- 		xa_lock_irq(&mapping->i_pages);
-@@ -695,7 +695,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 		if (reclaimed && !mapping_exiting(mapping))
- 			shadow = workingset_eviction(folio, target_memcg);
- 		__swap_cache_del_folio(ci, folio, swap, shadow, true);
--		swap_cluster_unlock_irq(ci);
-+		swap_cluster_unlock(ci);
- 	} else {
- 		void (*free_folio)(struct folio *);
- 
-@@ -733,7 +733,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 
- cannot_free:
- 	if (folio_test_swapcache(folio)) {
--		swap_cluster_unlock_irq(ci);
-+		swap_cluster_unlock(ci);
- 	} else {
- 		xa_unlock_irq(&mapping->i_pages);
- 		spin_unlock(&mapping->host->i_lock);
--- 
-2.53.1-Meta
-
-
+On 12/16/2026 3:35 AM, Zide Chen wrote:
+> Now that ivbep_uncore_pci_init_box() uses uncore_pci_box_ctl() and
+> the counter control stride is tracked via ctl_offs8 in struct
+> intel_uncore_type, customized PCI ops for SKX, SNR and ICX become
+> redundant with ivbep_uncore_pci_ops.
+>
+> Switch the SKX UPI/M2M, SNR M2M and ICX UPI/M2M types to
+> ivbep_uncore_pci_ops and drop their custom init_box and ops.
+>
+> No functional change intended.
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore_snbep.c | 61 +++-------------------------
+>  1 file changed, 5 insertions(+), 56 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+> index cacc36a9512a..aab7abfa69b8 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -4172,23 +4172,6 @@ static const struct attribute_group skx_upi_uncore_format_group = {
+>  	.attrs = skx_upi_uncore_formats_attr,
+>  };
+>  
+> -static int skx_upi_uncore_pci_init_box(struct intel_uncore_box *box)
+> -{
+> -	struct pci_dev *pdev = box->pci_dev;
+> -
+> -	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
+> -				      IVBEP_PMON_BOX_CTL_INT);
+> -}
+> -
+> -static struct intel_uncore_ops skx_upi_uncore_pci_ops = {
+> -	.init_box	= skx_upi_uncore_pci_init_box,
+> -	.disable_box	= snbep_uncore_pci_disable_box,
+> -	.enable_box	= snbep_uncore_pci_enable_box,
+> -	.disable_event	= snbep_uncore_pci_disable_event,
+> -	.enable_event	= snbep_uncore_pci_enable_event,
+> -	.read_counter	= snbep_uncore_pci_read_counter,
+> -};
+> -
+>  static umode_t
+>  skx_upi_mapping_visible(struct kobject *kobj, struct attribute *attr, int die)
+>  {
+> @@ -4326,7 +4309,7 @@ static struct intel_uncore_type skx_uncore_upi = {
+>  	.event_mask_ext = SKX_UPI_CTL_UMASK_EXT,
+>  	.box_ctl	= SKX_UPI_PCI_PMON_BOX_CTL,
+>  	.ctl_offs8	= 1,
+> -	.ops		= &skx_upi_uncore_pci_ops,
+> +	.ops		= &ivbep_uncore_pci_ops,
+>  	.format_group	= &skx_upi_uncore_format_group,
+>  	.attr_update	= skx_upi_attr_update,
+>  	.get_topology	= skx_upi_get_topology,
+> @@ -4334,23 +4317,6 @@ static struct intel_uncore_type skx_uncore_upi = {
+>  	.cleanup_mapping = skx_upi_cleanup_mapping,
+>  };
+>  
+> -static int skx_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
+> -{
+> -	struct pci_dev *pdev = box->pci_dev;
+> -
+> -	return pci_write_config_dword(pdev, SKX_M2M_PCI_PMON_BOX_CTL,
+> -				      IVBEP_PMON_BOX_CTL_INT);
+> -}
+> -
+> -static struct intel_uncore_ops skx_m2m_uncore_pci_ops = {
+> -	.init_box	= skx_m2m_uncore_pci_init_box,
+> -	.disable_box	= snbep_uncore_pci_disable_box,
+> -	.enable_box	= snbep_uncore_pci_enable_box,
+> -	.disable_event	= snbep_uncore_pci_disable_event,
+> -	.enable_event	= snbep_uncore_pci_enable_event,
+> -	.read_counter	= snbep_uncore_pci_read_counter,
+> -};
+> -
+>  static struct intel_uncore_type skx_uncore_m2m = {
+>  	.name		= "m2m",
+>  	.num_counters   = 4,
+> @@ -4361,7 +4327,7 @@ static struct intel_uncore_type skx_uncore_m2m = {
+>  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+>  	.box_ctl	= SKX_M2M_PCI_PMON_BOX_CTL,
+>  	.ctl_offs8	= 1,
+> -	.ops		= &skx_m2m_uncore_pci_ops,
+> +	.ops		= &ivbep_uncore_pci_ops,
+>  	.format_group	= &skx_uncore_format_group,
+>  };
+>  
+> @@ -4844,23 +4810,6 @@ void snr_uncore_cpu_init(void)
+>  	uncore_msr_uncores = snr_msr_uncores;
+>  }
+>  
+> -static int snr_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
+> -{
+> -	struct pci_dev *pdev = box->pci_dev;
+> -	int box_ctl = uncore_pci_box_ctl(box);
+> -
+> -	return pci_write_config_dword(pdev, box_ctl, IVBEP_PMON_BOX_CTL_INT);
+> -}
+> -
+> -static struct intel_uncore_ops snr_m2m_uncore_pci_ops = {
+> -	.init_box	= snr_m2m_uncore_pci_init_box,
+> -	.disable_box	= snbep_uncore_pci_disable_box,
+> -	.enable_box	= snbep_uncore_pci_enable_box,
+> -	.disable_event	= snbep_uncore_pci_disable_event,
+> -	.enable_event	= snbep_uncore_pci_enable_event,
+> -	.read_counter	= snbep_uncore_pci_read_counter,
+> -};
+> -
+>  static struct attribute *snr_m2m_uncore_formats_attr[] = {
+>  	&format_attr_event.attr,
+>  	&format_attr_umask_ext3.attr,
+> @@ -4886,7 +4835,7 @@ static struct intel_uncore_type snr_uncore_m2m = {
+>  	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
+>  	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
+>  	.ctl_offs8	= 1,
+> -	.ops		= &snr_m2m_uncore_pci_ops,
+> +	.ops		= &ivbep_uncore_pci_ops,
+>  	.format_group	= &snr_m2m_uncore_format_group,
+>  };
+>  
+> @@ -5435,7 +5384,7 @@ static struct intel_uncore_type icx_uncore_m2m = {
+>  	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
+>  	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
+>  	.ctl_offs8	= 1,
+> -	.ops		= &snr_m2m_uncore_pci_ops,
+> +	.ops		= &ivbep_uncore_pci_ops,
+>  	.format_group	= &snr_m2m_uncore_format_group,
+>  };
+>  
+> @@ -5535,7 +5484,7 @@ static struct intel_uncore_type icx_uncore_upi = {
+>  	.event_mask_ext = ICX_UPI_CTL_UMASK_EXT,
+>  	.box_ctl	= ICX_UPI_PCI_PMON_BOX_CTL,
+>  	.ctl_offs8	= 1,
+> -	.ops		= &skx_upi_uncore_pci_ops,
+> +	.ops		= &ivbep_uncore_pci_ops,
+>  	.format_group	= &icx_upi_uncore_format_group,
+>  	.attr_update	= icx_upi_attr_update,
+>  	.get_topology	= icx_upi_get_topology,
