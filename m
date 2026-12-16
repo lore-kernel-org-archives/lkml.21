@@ -1,81 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442667;
-	b=J4HY+kGCGCbSR4Z8IW4bTMRs3TJeTJ5RCO5/BLWpwxOLSsvQpOMsNGv26IjbSVRA38QV
-	 ukn7Fzef631+FHe94Y28kjdGLZgrmQ4t/JXGSCUTjoXo53lQoShMw6nNj0c6Igf395RDq
-	 8xlE/pvdyXwXKaCUF9KTn9l+CUD8YeY4OqoOho/68S9pYG7DnrxurkspZgQcwDlwqac8z
-	 GQHjxkGALVXTQHvC/apXctqcNNhibtT6cLUqc26CI1UnLFZPj7hZD77xZSyhzRJ8STq4N
-	 djA466SBBawwJOjB+La+5SjlPUoSppui8kU9ZdEORXSB/Ro+6+pzL+kCrcM2a23uZpg==
+	t=1797442704;
+	b=SgZk+I8buRAtu9CaAo3V8RYk85f4nAhU8EJKH8ld1pE+x4FqKbv621acwA2uh1gkwGjS
+	 QQG+jecSVaqwhpX83i5pGjD84ZrJOQraCP33koNRKxGTljAWYvHEv2iqtjtkJcc97KRws
+	 8d2LoOiimPJ45P8NdDjf8d8pq29J4jh5v6JRVkjlo1p3OUxsEPAxYhDhkH9R3ZTufOuGP
+	 a9q/ylwggMgRv6VqNOLetSXZZL2HbRU1kvlFp1ROi0cGjH+vACLIdceryM95/DAJMSAeW
+	 MU2KZbvznxg4fUtybyn2JykQKJlEEng5y9quXRMY0uZvkjVlTY8VYIhHj4h1Ihgfugg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442667;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Nai/Vv/DZ4VtES8Ljzx4qqYqxAFDL/qWPkPt1AGx3DQ=;
-	b=EheRe5xOHZK0MpgHMH+2skqB+4jTSfzmWh5vs6o0hhIWLT21tpOigjruuB+VOZU8hWtc
-	 N0uk18xk/Wv7PWdZvtU80BL1U+r3ov9HA41vCGHFA+9LFcX60pYSb2piuL206A1pq3h68
-	 yT/r38+AMrXse4bdMKpwrochZqxxLwuTY3W3RRqJhA9vcNN9nz7uY9rrxgtZo3MKnKuI6
-	 zT+lLKk1ZbC9cquhQ8tt+JguGuG94pafkh7iU5w3Nph8lI+ODAL4RbAkHUcjhrpP6KPos
-	 jOWs8iSVQkPHsPetAKi9VzQ9tmNHMpt2OliGJSSOkIGCIYmSjE+Kbmz1X3AlCLT91PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442704;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XEBi3eWcw91pzVzXvNIf/DWfZ2XqRDhIFlPZH20oSwY=;
+	b=YPVxeHExIlUImwo0Jd+rhE0aR6YVv83ZvTOUtGaJcbLXcUjs1c+Rjmn38Z9nMxsYEDBI
+	 KGoEAYXW9TEMSiW2jN3CwJI0ncOWLhbpdu3/aRNpqpewyboiGHIiO2sHyp0u8toC3NTMs
+	 lpgHSj300RhygHGUICgmlZ87G9urlwHVux1jHMzbu3A0BdkXI98oQZWYAABq3IIeSKutv
+	 JzMCt3vtcvmAqmaXHNVCYDZh/TBN4EZDKNUWBGN1u2fauoNoy39bep4LCyFgsytQ5BL4I
+	 /VLqQtkNrmV89abAE9BpkHCplezhP/itOnABu0+mJTS9IdMESVPrbAfy9xrDe+oHrSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QWJwMuYr;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gFHZFjTT;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3059C606A329;
-	Wed, 16 Dec 2026 17:37:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3059C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1752606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:38:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1752606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QWJwMuYr
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gFHZFjTT
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f0e191so1703340c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:38:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442666; x=1828978666;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Nai/Vv/DZ4VtES8Ljzx4qqYqxAFDL/qWPkPt1AGx3DQ=;
-  b=QWJwMuYr0yir3J3ERHbJWWEJN8UDexBY+z/luyNElREDvq4wWquCgbhc
-   TIDXdTnxLtcyZfA8nPmrBMcRWm3VnAHt3VQhhniaE52WddI0WVgOQlClG
-   HyG4u7yg0B4Do/dFihgsiE6LUoVOnLFvDVEXdY8YcnVufE8DPkGmRzkjn
-   q7nDTJrKwDCoUI5umZH94C609AGY4nQc9bqLEuauYkDpLasytmYsyPEu/
-   l/xgTP5z7LEPl1FbQ9xeOAcFZ5YXLidCfnvjnKs2bF/B24isxH5ktm2tq
-   HDKO/FOoZCm+gm+LSA52YgqrtWYYhwRVrO5CkFTQtFRAU129u6ntL7c2X
-   w==;
-X-CSE-ConnectionGUID: n1NbQrPLTuehfszZkLAVjw==
-X-CSE-MsgGUID: 9RrHh9ApQYShbhl6GK9ZMg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6544939"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6544939"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:37:40 -0800
-X-CSE-ConnectionGUID: OUmNf9GIQu+3kIxVr4izqA==
-X-CSE-MsgGUID: YzFcyoY4RSCed/pXKAbh/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19036577"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:37:38 -0800
-Date: Wed, 16 Dec 2026 19:37:35 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Adrian Fluturel <fluturel.adrian@gmail.com>,
-	Carlos Song <carlos.song@nxp.com>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] iio: magnetometer: mmc5633: Use DMA-safe buffers
- for I3C transfers
-Message-ID: <ayLMX5GdLgII3oSj@ashevche-desk.local>
-References: <20261216170556.2647145-1-lee@kernel.org>
- <20261216170556.2647145-2-lee@kernel.org>
+        d=google.com; s=20260707; t=1797442703; x=1798047503; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XEBi3eWcw91pzVzXvNIf/DWfZ2XqRDhIFlPZH20oSwY=;
+        b=gFHZFjTT4Sk65eHLGgyuZZdc1tzDTaCFvFSTtnxledXL425V93OFFRaFyj9EM7+Z7h
+         dQmZHRQXH7Z7s199Bfpfr4H1HS6FxqBnAzd1CQkBGm4twarRfFlZqPZhQwqiptDPO5Sp
+         WJ+KhOyHTEM8GDXiob+uJmRxwDDtCXn5jV3bw9p6Hw+uf1vvrS+as89EIzrbo2vFP+rr
+         w/89qytddNdJAJ3u99kMM/apNfIEraH2DaqzXm+URNO62GFB1AK8LNp/IqhCi7MYsU3j
+         ZMW4GPjfDVxSEsolcBOxJunay5yvmL9Mpz1sLN1vxV0yh6xDWp6/qSkeGYU1OjlILbSa
+         VuUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797442703; x=1798047503;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XEBi3eWcw91pzVzXvNIf/DWfZ2XqRDhIFlPZH20oSwY=;
+        b=OpHleTeMZsJQwEK7E2hIFdzzW3cCibsvarHVw5RSGbDKNB0a1UwdqLdFKUM//xuwxH
+         lK8ikuk5HCo2F2J3D+CAfStDt2H1zHuPcYEzl753nZUAjUtg92CTMQ5JWAJlBZzOT6ug
+         BIseOGNR2Y/+/yTWK0+yuPJzXdQCUhArXMRl/4+oCbmRgm894MD0LvmOqFRe/XuJ3FE/
+         tumDHRwUN7RuZ0z5kgztAYcuDfIAl5WBuP20G+UpRIm6iXVnBaZLr8k11NCeTUBJmp+V
+         8UugZADocvKMF9pyqq8hq5KJPQo5mWD+VlPYp+SvnjCm/6yB1E3+t5qLVCGMjxDPAxyz
+         6Oqg==
+X-Forwarded-Encrypted: i=1; AL+hErH0DlNCANJpEa4RFrk7JYQ4+dWRVq7paE+9+HqYW8daPT5upp5IHNUguO+BYe0EX+dlFrHBij7+2zTzhpI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXg6TrsHvb3IuweWDQhNiDnbqMy1jHOvJxs81O8LmdGDOIYWma
+	RqH7PrGaYaUndJfdPuUZ6ouMNhmohhqdsGdW4l8Wi5Wax5wYyWUCIXriLhLu0YD4Y5ECdHPftEt
+	enw==
+X-Received: from dlbro10.prod.google.com ([2002:a05:7022:158a:b0:1b2:4b00:1331])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc19:20b0:1b7:7e58:2643
+ with SMTP id a92af1059eb24-1b858f4d6f1mr3446693c88.14.1797442702801; Wed, 16
+ Dec 2026 09:38:22 -0800 (PST)
+Date: Wed, 16 Dec 2026 17:38:17 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,63 +75,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216170556.2647145-2-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216173820.59433-1-elkin@google.com>
+Subject: [PATCH v2 0/3] media: amlogic: c3: clear src_pad on error in enable_streams()
+From: Elkin Cruz <elkin@google.com>
+To: Keke Li <keke.li@amlogic.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 16, 2026 at 05:05:34PM +0000, Lee Jones wrote:
-> mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
-> buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
-> violates DMA mapping requirements for I3C controllers that use DMA.
-> 
-> Move all three transfer buffers to the end of struct mmc5633_data with
-> __aligned(IIO_DMA_MINALIGN) on the first buffer (since all three I3C
-> transfers are strictly sequential under data->mutex), and read the
-> measurement result out of data->buf while still holding data->mutex.
+Changes in v2:
+- Expanded into 3 patches: c3-mipi-adap (2/3) and c3-isp-core (3/3) after checking all other C3 device nodes as requested by Keke Li.
+- Patch 1/3 (c3-mipi-csi2): carried Keke Li's Reviewed-by (code unchanged) and shortened subject to <= 75 chars.
+- Patches 1/3 and 2/3: clarified commit messages as defensive cleanup and dropped Fixes: since the V4L2 subdev core currently guards .disable_streams() via sd->enabled_pads on single-pad subdevs.
+- Patch 3/3 (c3-isp-core): cleared core->src_pad and called c3_isp_core_disable() on media_pad_remote_pad_unique() failure (reachable via multi-pad pipe.start_count teardown; keeps Fixes:).
+- Rebased onto next-20261215.
 
-...
+v1: https://lore.kernel.org/r/20261120192432.2873409-1-elkin@google.com
 
-> -		data_cmd[0] = 0;
-> -		data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
-> -			      MMC5633_HDR_CTRL0_MEAS_T : MMC5633_HDR_CTRL0_MEAS_M;
-> +		data->data_cmd[0] = 0;
+These were originally flagged through a new Clang static analysis checks
+for kernel bug classes I am developing, and they flagged this code as
+possibly buggy. The findings were triaged/fixed and commit descriptions
+were drafted with help of AI, then checked against linux-next (not
+runtime-tested on hardware).
 
-> +		data->data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
-> +				    MMC5633_HDR_CTRL0_MEAS_T :
-> +				    MMC5633_HDR_CTRL0_MEAS_M;
+Thanks,
+Elkin
 
-While at it, I would slightly reformat it
+Elkin Cruz (3):
+  media: amlogic: c3-mipi-csi2: clear src_pad on error in
+    enable_streams()
+  media: amlogic: c3-mipi-adap: clear src_pad on error in
+    enable_streams()
+  media: amlogic: c3-isp-core: clear src_pad and disable on error
 
-		data->data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
-			MMC5633_HDR_CTRL0_MEAS_T : MMC5633_HDR_CTRL0_MEAS_M;
-
-...
-
->  		ready = (address == MMC5633_TEMPERATURE) ?
->  			MMC5633_STATUS1_MEAS_T_DONE_BIT : MMC5633_STATUS1_MEAS_M_DONE_BIT;
-
-(here is the example of the used style that I proposed above)
-
->  		ret = read_poll_timeout(i3c_device_do_xfers, val,
-> -					val || (status[0] & ready),
-> +					val || (data->status[0] & ready),
->  					10 * USEC_PER_MSEC,
->  					100 * 10 * USEC_PER_MSEC, 0,
->  					data->i3cdev, xfers_rd_sta_cmd,
-
-While at it, I would slightly reformat and fix 0 to be false
-(as the parameter is boolean).
-
-		ret = read_poll_timeout(i3c_device_do_xfers,
-					val, val || (data->status[0] & ready),
-					10 * USEC_PER_MSEC, 100 * 10 * USEC_PER_MSEC,
-					false, data->i3cdev, xfers_rd_sta_cmd,
+ drivers/media/platform/amlogic/c3/isp/c3-isp-core.c           | 2 ++
+ drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c | 1 +
+ drivers/media/platform/amlogic/c3/mipi-csi2/c3-mipi-csi2.c    | 1 +
+ 3 files changed, 4 insertions(+)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
