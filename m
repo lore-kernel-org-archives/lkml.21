@@ -1,87 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797400132;
-	b=ui/Ifb3sQhZQNirgkuJOFtGb1OeWZ4YvNKSiXDLHOEjugcj/LLELuRXr/hT3CUD684lI
-	 1Z+myWqvhQkd2XVz2F8q5bsJndZ5/Fb4ZWE5Yo3Hd9fPERJd8cFazjOTDr+P4lBpMNQ56
-	 HYMBjwvSZ8UlKd9u9JAToJTHt89lhpGXLBZ4X9NuCQ+TCuyLpxysHWfr/nVb0C91UIFDO
-	 6Xm0JDcCFmsef3ndaRTXzp2j597k3JuV60s+yZZvJrHqbzGzfP/7QywTnRuzrvFprrgig
-	 ZGNjQd/3WJ5rT0mErJe6GssXFD7dQVu1e7i9LUWAUNFT8YjF9hG1pEGMJp2QhZzxDPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400132;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5+ebPMpJDtEZTffvIZWo0ybD662HbyQBm2DZ6Zf+hKQ=;
-	b=vHFLZ4ucz/mK69uivXUTBidj6oUttyqZ8Wu4GWk8X7xXG9Ogaf3H4UCidpI0ozF16+Tz
-	 34DCqoTz5mvx1JXUMnGj12FAykpOWsPKyzTv6mCy1MZBxNQBUuZCnRs0HOTedeuAwG21a
-	 xmUA89LsAkrTVsrqDHK4BuUlTxhgZqbVdG/8KeEOUY8eCoYC3oVwcioR8Z43zJZC+WlQQ
-	 rAn8buoOOPve4mDEbTAJprUYo7yfcHQDhz96yFYrvGfeMrzSjwQxbrGMMfZSnETILSKKr
-	 OBLG6N04viBIhMENxqXSbA3u3HGsQu4IePzfk01QekIsP6bGhEdCt6xHRNEuVyOSweg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2116.outbound.protection.partner.outlook.cn [139.219.17.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797400133;
+	b=k1Qk/m6OWUPcZVGVS9IkN5rHUD/oagi0oNmz82pd47usbnaSHDse99xBLt5cK6JKgpWH
+	 GzaWoNhQYLvyp+tFHvI0hs/fhDtPvLqAvhEntpMNiEGK+kxBedLi1bDGpanXdLojz543/
+	 8Ct+mS+rR7n465S3YOnNNckapL/g9o8bYtIQOQDtrP4n031cxnnE5kz4zpLyOyHFB9PoQ
+	 Ezx78VGNFEly8ZlUhVwKaLE4DiF+vrNCVyZc1D86GpTqmIH8GNIkiBPw8X9gV53Iszt1D
+	 PyPKedRFmyRFqB35HLecfcXjOpowisnwl6Y9E5mpM8IyvXvE2jTERy2rlGPWS2fz8Og==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400133;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Ej9mX9IRAIEEBHuY2Uq70sRlqS+L+RkrbMxI3CE84Dw=;
+	b=RDwKG1tpgQMW1XfGKyVTJfqsCPtvHVNTL91YXEeQBXpRKnN4gDZNMWusoB7WJ/akf0Oi
+	 mhaqFKX47J8iGKiYTUOeXZaIT3ZpE5ttEL5xwyPQZRNDcKsJpM4fV1xEbJxx+CZuRqzpL
+	 GpMZ0acuac+xnsO8+a7smmX/oMFuMv3P3UWmufVwJ2DwabK8jND5cZgKqWrS04QWVZsLU
+	 UZWrVMpmBNBPCU/tgjPKR7b9ID4nkpfoZeNrrqYXokPXrM85nNEGskHlUauPLJOLnGGWP
+	 687oXzaBE2WS+K5IZLeQcxvwP1LfAuXsltSqqJdeYfYSyG+1yUmzTw8UFsKmOnYUF4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Y0O0upQN;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602A4606A332;
-	Wed, 16 Dec 2026 05:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 602A4606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=E58TNHLRZb5/z+ABmjWgdD329dTVGzvu7/1gpRKQ1QGEfzDzZeB72d9iBdyFroHHaN7mXzpUYR3NHI3lKtS6abiNdbzesTCZ59hvWPdFp6ioHcG8a+AxlJ2b50wZZq5RPwnYW6ZBY7whC8X8iYMPu+QYF1rAtZIE/3xXEL2ZXpRy9xfS11HeBJzf8oxSo0g97GiovAcO9srBHCUW4EbmRtPfmXdBfTWkJAklx2nIdB9WZvpGKQg+MGFj0+IdKG1F3aIXonnkIML5Vfcohzc9cSBrayI47S1Vi5i0eNVePMw+Ti+FjlVq1MxpwT1FjhfNYLd7pX1zgEzZyVBfGNgMnQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5+ebPMpJDtEZTffvIZWo0ybD662HbyQBm2DZ6Zf+hKQ=;
- b=MiItx6yejfsbZNJI1yTqhArdiCcO+QJGSoPFb9WqWzRKS5lPsI4SCT5e/amkOxfFVYksQmiQFTFXYhEro/EXzylFPHrqalGWgg9kvwPs0rL4mP5l38h3yE6iUR083Eee/iV4adcno9lh7HwtTtQg1h5pKrTf+LNLrO7O8SaNHU0tMfobo/yYJK0j18QzfqTrbWqZcdxZBCJkpnSJ1EJpV+qWQ8DkjYdUWKSd17+EL8UfLRAu+qetKQXHAOvzDqj/zasG8WLvfq9pR7COnMAZGvU8ukTKQrRGH5bnEeMGAk7akRxsAXMRhowpxGD18m3gZj09ang2rLO14J+XugnB1A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12) by BJSPR01MB0708.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1e::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 05:48:37 +0000
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- ([fe80::c362:8d6f:de71:524d]) by
- BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:37 +0000
-From: Mason Huo <mason.huo@starfivetech.com>
-To: Lee Jones <lee@kernel.org>,
-	Corey Minyard <corey@minyard.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v3 0/3] Add StarFive JHB100 SuperIO and KCS BMC drivers
-Date: Wed, 16 Dec 2026 13:48:26 +0800
-Message-ID: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-X-Mailer: git-send-email 2.50.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHXPR01CA0011.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c311:1b::20) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4CC606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4CC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Y0O0upQN
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 6A8E33F87F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:48:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797400130;
+	bh=Ej9mX9IRAIEEBHuY2Uq70sRlqS+L+RkrbMxI3CE84Dw=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version;
+	b=Y0O0upQNehVTUo3EvMbLQ+iphpKfwLCTViPhDlOX/uX50skGzisFZxtW+KRELZyrT
+	 9RA2urjSq94LKiyl1J3QulgLX+MxLH83I+BDMU/Lug4xHlKY69XpPYq49aokrDa5iR
+	 4KKcziykV+V+K0LPmMIIWMzbmQN786Jm9bA8IwoWCSWrY7W9cZ0ehbhg/A1Rh4qDM8
+	 yvxqzafBPnrOeFTBbBSGie92+sEtzIA2DLNp+99KoZ952oHB106+yvI+6ZDPGrK6UW
+	 1fVX0pBY/EECgDVFHgtacGfQ8Wan0EkXPS1bCTaVCOoPZWC9S52PaiSiLOyMhty2Vc
+	 /GKu8OQVE4ykYDIKIRGmk+KnZ2Ui8zZrWXFyjbZkL8cymMuxbnVuTKSyKsH2co28bB
+	 TR8pSb15rK7U4G0lCfeBzebCQje0fuuj2NxxweN3KnmQSlQbfZX3101fciEVbZs6T/
+	 smh1vrn8aWgdAFC0mfrZsAurbLacIBsgeES5tR/CxXH233LvYLAdG5Bi4vZON6U4HT
+	 o3VtPc9U6P4/+0ynRlOdkpjqQR4BNEWalGkX+0NMjynTBgJMXlO/lOB1V1/WXHi0Dm
+	 7y1CSnHCFKE79GVjbnuhCYbedeuxiGI79nUpK084xK/X9vKG8NrQ2/cRR0rmyaP9Py
+	 AIdxOCEz7ZRH3QuXowxb5yco=
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0651873abso20304345ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:48:50 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797400129; x=1798004929;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ej9mX9IRAIEEBHuY2Uq70sRlqS+L+RkrbMxI3CE84Dw=;
+        b=bfdi59BT8EMpu/Sd7rWgsBCByh7ByD9YOHduh57jBYPBjKiNpkBG1QIuYnEZACjwVs
+         z/MgCPQMSyshxq/rs4+O0Mip2QBqCIv1suKXKDU9piEq+VVod4AAoDYFaMcGOyfn0MJj
+         /SLyhzBMANkET6xyUmdcSidiNgOZU4byCrIjnXwQz4S4wkAkvBWc9EDVc+Hg2IuV6/+m
+         +o4ilErbRhPpvrPE9N2Mq9he2x/FPElm2fFw7JOrQhXIl56R5xDu1yK8D+0BQq8HbWbM
+         X+BIQ5YRJbNpJgIRD4WUPlJ0YcWIttwvgVTEht3sFEuvpdJ+2pHvhzoVFlh5Xknq7hyi
+         E4ww==
+X-Gm-Message-State: AB4q+uE+KNHqPT69EjEyYT0qAZDf0G4FFv+2KnZSgrDIhrQsKXTOJd1v
+	tWxDyx6XxVmUXPNMB2mklLwt3/7S1y8IVBSS37FNx5yOZfzCzoKmoOk6isVbRq0g3iSuvKzcaVD
+	9t4jsTgDPPA2YQeuVmoiXHBsV5WLA5JIlBJASLZXWKDqA842Dc/O32e8EuZzlY6RfzIceDEBbrq
+	kQs75NOw==
+X-Gm-Gg: AZFdTZdYPSu/gW5KI65w57NS0WI8zE2ljDtUYVjnpcBvv3yO1VitZojwTPROqJg4oKM
+	cLsK/aSVUnAP//OBsrTyWBfWAmXgkvNxfqkBB2tULR9HyP0kaH20kMWqbeGEUVFAk3EkoPn0Njq
+	3RQymG+Jbr+yhW5+jU+iFOfTQBpyb9YrBFOx0cQnat3oo5MXbt6hZNLLz7gRJTuZQ4ew5EiuD2l
+	9ZCdT8S2RSNHp/rhjU/LS5FV7QiJ2xuMmRp4HJ6MhBMSs8qniP6KTAAC7aubAfxLDw0ZFudc03z
+	TzMmCX8re4Y45qwFt/llhGoX8+jX/bm0Tyh2gVFnmJ6wPPyjlff+xRy5r5k+96ziDl+CTNZOppI
+	40+HWfR6K1ubUoAEJdZQpl/I6I7XOpzLi43OfNjlnhfpaFp22nE4RQgJC2TJ+TtruWwhc/pRWwm
+	X+Esf19XPFJz4mwCSy992w4ju8PkXB
+X-Received: by 2002:a17:903:2289:b0:2e9:821a:5527 with SMTP id d9443c01a7336-2f51f26ab43mr13596855ad.12.1797400128896;
+        Tue, 15 Dec 2026 21:48:48 -0800 (PST)
+X-Received: by 2002:a17:903:2289:b0:2e9:821a:5527 with SMTP id d9443c01a7336-2f51f26ab43mr13596755ad.12.1797400128440;
+        Tue, 15 Dec 2026 21:48:48 -0800 (PST)
+Received: from localhost.localdomain ([2001:67c:1560:8007::aac:c1a2])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f51ba87aa0sm13409145ad.76.2026.12.15.21.48.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 21:48:48 -0800 (PST)
+From: Chris Chiu <chris.chiu@canonical.com>
+To: lee@kernel.org,
+	pavel@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>
+Subject: [PATCH v4 1/3] ASoC: rt712-sdca: fix runtime PM and locking in the GPIO callbacks
+Date: Wed, 16 Dec 2026 13:47:10 +0800
+Message-ID: <20261216054712.178992-2-chris.chiu@canonical.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216054712.178992-1-chris.chiu@canonical.com>
+References: <20261216054712.178992-1-chris.chiu@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,99 +110,228 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34d46f8e-fbe4-4164-8e50-08df5b383a95
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|10067099003|261026121527099003|38350700014|261009223027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|261021135927099003|6133799003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	g4saZKWuSkDVU9Hs54AglUeEHiGkZGNWxBlM9PY3FADaIya/aw/1SMpQMVRgan9M5yp3Hirpv2xlPZRYecNHTQEeFUfYKdyvveQJA1XMB4Qz2hheKLcrFdptoJw9sOyJcpsO/1I9LeHDoBze5LNy8/sAuLy0BnzDhqi+tfG414F0Zj4/HCpwFou3iVRway5/lD0XtZaZTbYX3CNG7wvISxZAtCpp/txLJFJDZH3fpCgAdW6TpWqDbJA+xuEEw3Fx/eapJ3Dlj7b+JCoCVWseQviz/mc2BiNmb+xb5y/FIoSFx0hsdTt/V3bmEk/XcYoOgmZB6el+uXW/1fmn0hSAJUyyw/iaMVrwkJZ7m+QsFYNlNXWkHAWnPeXXexGpx1M1CbK21BG0SO3lwMuWLhMJu+lgWGKHz7OzqUoCc8viOrLJ+i39TP/5Y0V+M9xsOhFLQ4SHH6msfnKHtmLTSki8sbNG2aNfaZyjwZ2au8/irb+5TlN4zYRuegIK5ka+4Jq2tA0qJBfL1jmGhsxFPG5uPLJi2nbAYFRXhM78w3Et3wNbAM8y3yZLoaVTg5AtL4OD
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021135927099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?+fJ6QFhvdzKRnfpZani1MM3X8QkQ8uk/LMykIf11CxnksTOUKbpeoSOh/Vdi?=
- =?us-ascii?Q?wX16g5eGDNvI7h1kgiXBmO75I5P+mh/QJbxI3c8DpeaT3e4JFXIDN8uh0+e/?=
- =?us-ascii?Q?u6xW9j/xKcugRP40+3Yj8lQf0Q30zUxp+wPH48GX5vm6nbX97d1oWVVDr+M5?=
- =?us-ascii?Q?sLBHiADGUjReWM6fzGFEyYnSH3RAQ+BIF7VpB9x/38HNg/pAdeC8LfCCw9g6?=
- =?us-ascii?Q?7RRlMtsnmMO7wWB3mRgViGYbUk1Tna0OMg8yx3QNqdvsK6DFfz/NR8VVhT4x?=
- =?us-ascii?Q?0p4n658C6FOAakcOsc3QVhmsRUOX/Nf6BXtX8gb6Qqi2Top7yAUN/5X+CdMu?=
- =?us-ascii?Q?+3yQBV0Pa6d8d9H891yh5lFO+IxeFfDbibuLtGUmrsNC5Lbvhjz7v9tiZtKa?=
- =?us-ascii?Q?9imxCDgxhYZ5TQEWElyXj+o6tAqav7wSc+dWk2IbGrz5gSeAFI4vQuJQ+CYF?=
- =?us-ascii?Q?NPAiH8nfYowOZ5I7wLKrypB9bf9fNB88DB8AIDKl0ZYtfyp8AxnbcTROp4wI?=
- =?us-ascii?Q?y7HnN/xKv6JU2tAGrA9jbnhKxOTrB2BdNmQwEcJebCpqKSy0CRwp/wxozzw+?=
- =?us-ascii?Q?J73KkMYT6wSb6BZ5WSgFVgFXZIYEYcLvhZDzafBQEGIPO4hJJKhAyzAjxbMr?=
- =?us-ascii?Q?ppbTXPj7TECYu+scPRRtECC+mzKFkp1lyHX6vq/vUF3qgsXjIFz2KdxSc8bX?=
- =?us-ascii?Q?pxDyhaTHvMYZKoHmn9cTQXwIas9s25wAKJOSf514qAE95JT86UdKnLEbaIn/?=
- =?us-ascii?Q?ARgUh2JOXxMj2GseKwVpkerNI5DojeAbJPVnrIfK+4RfJPo/s3VWa1ojddSF?=
- =?us-ascii?Q?CDrf+/Jk+iuxFgkzRzwwSSE5Pbhf6ZAQ8k9MUcLQzEIyTGJgfsCtoNruWIrP?=
- =?us-ascii?Q?QJtYI1gbeQvnRpV3uMqYPPa8LUlHPiANxrUihFAjDKQwSu0JY8QNnPtZfa7b?=
- =?us-ascii?Q?87AUBmpDyk1GlvtWgx5EDK4X9gToZlAduyNdrzOKGp5DeesZfdtJxi4vKPoW?=
- =?us-ascii?Q?Eb4YrewybrqQKENtLzejyrOElAffxjfQP29XEJx6gZ+Saj4u9piJW8rzV5vI?=
- =?us-ascii?Q?b6Q3ZFwFlpTTaWoYR59ibjt1PWdJGy/52/AplNFW2wr6epbDgbLU5apfHRw5?=
- =?us-ascii?Q?ArfJif1nbbkafG0dZEEh/luXG4Ek9ijH6nAzmTn3lGZrbWwbUifSTnC/LPda?=
- =?us-ascii?Q?/ZX281r8Fo1lKz5x9KLPA00XAT1iIzXcAWJtclH6f4eQhbRo4yCUXG9rhuhE?=
- =?us-ascii?Q?M7xOG2B6mMhX9FdNpMGTvWQm5xvTKeLivA9CZ0LuVnf3n3v090ynuknetYJe?=
- =?us-ascii?Q?aTTP/sFUEAIb4XKgsaJ/PtMxmYdlnABpr2/4xw0KjGzyMfYIQ7vfMgaW1gmP?=
- =?us-ascii?Q?CRoQAe5L5LcI/2+Mik77Cs2LycvGs1rhZsfY0wWWg/9etpZWPiq9HHovYScA?=
- =?us-ascii?Q?a2oR52OgZN46ktIDqcFlkxH1J2/WDTvNZdlheWCzSMoMWmsywA/2xELMv4K7?=
- =?us-ascii?Q?xBNGEhAuJcXvosAFQVvQYdFtIkbdPlba/8MqQmTxnM7QdBtjvM2Po7TNwuuQ?=
- =?us-ascii?Q?k4A8NFtas/yaVZVBA67h5yCFWUG9nUuKP+NMrUOGN9+UutoQNx3+9hq/mHbu?=
- =?us-ascii?Q?LVaEjYB3NlPkrc+Vqis6sliQrGKS/J+0G8mwSnmBD4NrLa9G2U4rB1wa7Tp5?=
- =?us-ascii?Q?16NrVWeQMqYgS1Mu6r9eChlPfs5R4aK35Tr8V5N+AvoO/s5dHEuTVxsAwdJj?=
- =?us-ascii?Q?vU4Dl5ps2twt6PfV3+C+/TkLzczMcVw=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34d46f8e-fbe4-4164-8e50-08df5b383a95
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:36.9894
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nmlra5hGZ0mrBy1quSLUaFkabYlLdxrlOHQW1bfTdzeowtajdy+tByvluPfmAplz3/PL8OdEBQxQ1M5KoiSOfnTjx6Rr0WbvKFG15GMNBzo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
+Content-Transfer-Encoding: 8bit
 
-This series adds support for the KCS (Keyboard Controller Style) interface
-of the StarFive JHB100 SoC, a RISC-V SoC used as a BMC on server boards.
-KCS is used for in-band IPMI communication between the host and the BMC.
+The gpiochip callbacks take gc_lock and then resume the device. A
+runtime resume can wait for the codec initialization, so gc_lock ends up
+held across a potentially long wait, and anything that needs gc_lock
+meanwhile is blocked until the resume times out. Resume the device
+before taking gc_lock so that the lock is never held across a runtime
+PM transition.
 
-The KCS channels are functions of the SuperIO (SIO) blocks of the SoC,
-which the host accesses over the eSPI bus. The layout of an SIO block is
-fixed, so it is described as a single devicetree node, and an MFD driver
-registers the KCS channels. The KCS driver is a backend of the KCS BMC
-core.
+The callbacks also drop a runtime PM reference when
+pm_runtime_resume_and_get() failed, although it already releases the
+reference on failure, which underflows the usage count. Only put the
+reference when the get succeeded.
 
-Changes in v3:
-- mfd: Drop the <linux/mod_devicetable.h> include
+Finally, gc_lock is destroyed in the SoundWire remove callback, but the
+devm managed gpiochip is only removed afterwards and its consumers can
+still use the lock. Initialize the lock with devm_mutex_init() so that
+it is destroyed after the gpiochip is gone, and drop the
+mutex_destroy() call.
 
-Changes in v2:
-- Describe an SIO block as a single node, add its binding and an MFD driver
-- Drop the binding of a single KCS channel and the "starfive,sio-id"
-- ipmi: Rename the "espi_rst" interrupt to "espi"
+Fixes: e845b86c58e8 ("ASoC: rt712: add GPIOs for LED control")
+Signed-off-by: Chris Chiu <chris.chiu@canonical.com>
+---
+v3 -> v4:
+ - Reword the comment and commit message: gc_lock must not be held
+   across a runtime PM transition, there is no deadlock today
 
-v2: https://lore.kernel.org/lkml/20261204060623.2994008-1-mason.huo@starfivetech.com/
-v1: https://lore.kernel.org/lkml/20261118062526.1436893-3-mason.huo@starfivetech.com/
+v2 -> v3:
+ - No changes
 
-Mason Huo (3):
-  dt-bindings: mfd: Add StarFive JHB100 SuperIO
-  mfd: Add StarFive JHB100 SuperIO driver
-  ipmi: Add StarFive KCS BMC driver
+v2:
+ - New patch, split out of the LED patch
+ - Init gc_lock with devm_mutex_init() instead of leaving it undestroyed
 
- .../bindings/mfd/starfive,jhb100-sio.yaml     |  75 +++++
- MAINTAINERS                                   |  11 +
- drivers/char/ipmi/Kconfig                     |  16 +
- drivers/char/ipmi/Makefile                    |   1 +
- drivers/char/ipmi/kcs_bmc_starfive.c          | 281 ++++++++++++++++++
- drivers/mfd/Kconfig                           |  13 +
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/starfive-jhb100-sio.c             | 166 +++++++++++
- 8 files changed, 564 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
- create mode 100644 drivers/char/ipmi/kcs_bmc_starfive.c
- create mode 100644 drivers/mfd/starfive-jhb100-sio.c
+ sound/soc/codecs/rt712-sdca-sdw.c |  1 -
+ sound/soc/codecs/rt712-sdca.c     | 79 ++++++++++++++++++++-----------
+ 2 files changed, 51 insertions(+), 29 deletions(-)
 
+diff --git a/sound/soc/codecs/rt712-sdca-sdw.c b/sound/soc/codecs/rt712-sdca-sdw.c
+index c0385644cd22..9b445e50e9eb 100644
+--- a/sound/soc/codecs/rt712-sdca-sdw.c
++++ b/sound/soc/codecs/rt712-sdca-sdw.c
+@@ -393,7 +393,6 @@ static void rt712_sdca_sdw_remove(struct sdw_slave *slave)
+ 
+ 	mutex_destroy(&rt712->calibrate_mutex);
+ 	mutex_destroy(&rt712->disable_irq_lock);
+-	mutex_destroy(&rt712->gc_lock);
+ }
+ 
+ static const struct sdw_device_id rt712_sdca_id[] = {
+diff --git a/sound/soc/codecs/rt712-sdca.c b/sound/soc/codecs/rt712-sdca.c
+index d15b1563b9ca..e3b5c4fd503a 100644
+--- a/sound/soc/codecs/rt712-sdca.c
++++ b/sound/soc/codecs/rt712-sdca.c
+@@ -118,14 +118,19 @@ static int rt712_sdca_gpio_request(struct gpio_chip *chip, unsigned int offset)
+ 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
+ 	struct device *dev = &rt712->slave->dev;
+ 	unsigned int gpio_pin = offset + 3;
+-	int ret;
++	int ret, pm;
+ 
+ 	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d\n", __func__, gpio_pin);
+ 
++	/*
++	 * Resume before taking gc_lock so that the lock is never held across
++	 * a runtime PM transition, which can wait for the codec initialization.
++	 */
++	pm = pm_runtime_resume_and_get(dev);
++	if (pm < 0 && pm != -EACCES)
++		return pm;
++
+ 	mutex_lock(&rt712->gc_lock);
+-	ret = pm_runtime_resume_and_get(dev);
+-	if (ret < 0 && ret != -EACCES)
+-		goto io_error;
+ 
+ 	/*
+ 	 * Only support GPIO3 and GPIO4 for now
+@@ -137,24 +142,28 @@ static int rt712_sdca_gpio_request(struct gpio_chip *chip, unsigned int offset)
+ 		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+ 			RT712_HDA_LEGACY_CONFIG_CTL0, 0x000c, 0x0004);
+ 		if (ret < 0)
+-			goto io_error;
++			goto unlock;
+ 		break;
+ 	default:
+ 		ret = -EINVAL;
+-		goto io_error;
++		goto unlock;
+ 	}
+ 
+ 	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+ 		RT712_HDA_GPIO_EN_CTL, (1 << gpio_pin), (1 << gpio_pin));
+ 	if (ret < 0)
+-		goto io_error;
++		goto unlock;
+ 	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+ 		RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
+ 
+-io_error:
++unlock:
+ 	mutex_unlock(&rt712->gc_lock);
+-	pm_runtime_mark_last_busy(dev);
+-	pm_runtime_put_autosuspend(dev);
++
++	if (!pm) {
++		pm_runtime_mark_last_busy(dev);
++		pm_runtime_put_autosuspend(dev);
++	}
++
+ 	return ret;
+ }
+ 
+@@ -164,22 +173,26 @@ static int rt712_sdca_gpio_set(struct gpio_chip *chip, unsigned int offset,
+ 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
+ 	struct device *dev = &rt712->slave->dev;
+ 	unsigned int gpio_pin = offset + 3;
+-	int ret;
++	int ret, pm;
+ 
+ 	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d, value=%d\n", __func__, gpio_pin, value);
+ 
++	pm = pm_runtime_resume_and_get(dev);
++	if (pm < 0 && pm != -EACCES)
++		return pm;
++
+ 	mutex_lock(&rt712->gc_lock);
+-	ret = pm_runtime_resume_and_get(dev);
+-	if (ret < 0 && ret != -EACCES)
+-		goto io_error;
+ 
+ 	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+ 			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
+ 
+-io_error:
+ 	mutex_unlock(&rt712->gc_lock);
+-	pm_runtime_mark_last_busy(dev);
+-	pm_runtime_put_autosuspend(dev);
++
++	if (!pm) {
++		pm_runtime_mark_last_busy(dev);
++		pm_runtime_put_autosuspend(dev);
++	}
++
+ 	return ret;
+ }
+ 
+@@ -189,14 +202,15 @@ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
+ 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
+ 	struct device *dev = &rt712->slave->dev;
+ 	unsigned int gpio_pin = offset + 3;
+-	int ret;
++	int ret, pm;
+ 
+ 	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d, value=%d\n", __func__, gpio_pin, value);
+ 
++	pm = pm_runtime_resume_and_get(dev);
++	if (pm < 0 && pm != -EACCES)
++		return pm;
++
+ 	mutex_lock(&rt712->gc_lock);
+-	ret = pm_runtime_resume_and_get(dev);
+-	if (ret < 0 && ret != -EACCES)
+-		goto io_error;
+ 
+ 	switch (gpio_pin) {
+ 	case 3:
+@@ -204,19 +218,23 @@ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
+ 		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+ 			RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
+ 		if (ret < 0)
+-			goto io_error;
++			goto unlock;
+ 		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+ 			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
+ 		break;
+ 	default:
+ 		ret = -EINVAL;
+-		goto io_error;
++		goto unlock;
+ 	}
+ 
+-io_error:
++unlock:
+ 	mutex_unlock(&rt712->gc_lock);
+-	pm_runtime_mark_last_busy(dev);
+-	pm_runtime_put_autosuspend(dev);
++
++	if (!pm) {
++		pm_runtime_mark_last_busy(dev);
++		pm_runtime_put_autosuspend(dev);
++	}
++
+ 	return ret;
+ }
+ 
+@@ -231,11 +249,14 @@ static const struct gpio_chip rt712_sdca_template_chip = {
+ 	.base = -1,
+ };
+ 
+-static void rt712_sdca_gpio_init(struct rt712_sdca_priv *rt712)
++static int rt712_sdca_gpio_init(struct rt712_sdca_priv *rt712)
+ {
+ 	int ret;
+ 
+-	mutex_init(&rt712->gc_lock);
++	ret = devm_mutex_init(&rt712->slave->dev, &rt712->gc_lock);
++	if (ret)
++		return ret;
++
+ 	rt712->gpio_chip = rt712_sdca_template_chip;
+ 	rt712->gpio_chip.parent = &rt712->slave->dev;
+ 	rt712->gpio_chip.fwnode = dev_fwnode(&rt712->slave->dev);
+@@ -243,6 +264,8 @@ static void rt712_sdca_gpio_init(struct rt712_sdca_priv *rt712)
+ 	ret = devm_gpiochip_add_data(&rt712->slave->dev, &rt712->gpio_chip, rt712);
+ 	if (ret != 0)
+ 		dev_err(&rt712->slave->dev, "Failed to add GPIOs: %d\n", ret);
++
++	return ret;
+ }
+ 
+ static int rt712_sdca_calibration(struct rt712_sdca_priv *rt712)
 -- 
 2.43.0
 
