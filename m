@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.127
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426134;
-	b=c6RSiWtE1LqZT/c50EjtcObbHhAxQbPlhgKPmyqFo/COz5U0gieEAk5lAi7U7OY8ZGx0
-	 diGhG0ZXnuQBj5XAUU9RH+FnxuzHaHPp2o3bjWlsTJ8q3e8maIqsUIGcTMDMLL4ABKCb+
-	 sprmjPw1c4Uc5GVoOOG6LDYB6mwZ8Y51MEWwsq/VIGiqloqe/AGgSPasJ4Dg1iIP2qj1Z
-	 7cVBTvXRttSZocR9usUED0P6tOxeva6qADtQzpv0ZeUjwJVERzEXV6AoFgEuscf8vNyB8
-	 lcPBzLPBmSJPRhS5FkjTdxYfVk7T2oSJkMKyBf6fJQZwyTGpr+F3jQNsVBRWVM+NCIw==
+	t=1797426146;
+	b=F3KOOBJ8OZi/x/U/6V1fEwuGYUPm0AF0N5bQGEDe5GCuGgkUCqE+r/MP4nUwc5eH6tUt
+	 QdwnYG0ExbaKZWrokJLECj7uHDimImyFg0A3uvuM8tE/ye+vvxtBHuFyzB8iAfcXOOZOS
+	 0TItbL6gHQgKrCL1SMIT5NtAKEPv/TRDhptU9TCv3DOEVZE42yVE7vxy1hgn+VMMUwcSU
+	 wXKt+Q7Kr4u5moa+cxBgm3+n5oyqsl/NmR/YR0i6V143/1PUYDEJJxJQoukLT2Hjn4ZNO
+	 ttZyeYlBSigu00Ovf+mxhE/RiSX+ImVACRRoW6Q8tWBlXA+DFZ/sC1rvQ09+JD0Y5Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426134;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4JtOAO4aUgdNsaNFDQaqRg1+NRsEpdPsMK9rFceq0uw=;
-	b=YrcsqG0wbW7BTT7xDJ+loIMnCednhTRxYvcPXI8DKIU3r3Sy3kttJ6JYqVff/byVoB3G
-	 3OhdWkUqZVe6f0c/2uCOdhEUO9ahE1kbKFOqJDw2rvsixi9Nkw+Lm5YUq5S2gmpMVan/N
-	 xLaH/rqiLGPRYVFiXDCwdxk7zZNn/4ZcHPc0mkTTJ5ur5hP4QfLYVdGS4OgNfEWfwObfm
-	 aSScrXXgjK5bO8lEJd2uDJCtGPgLd6zGXE9Xuv9qS5eDI/IfqeIurfx6GQOTlHTfsyXwL
-	 AlE0T9RTTILj06JkuiDCg0wHOAy+QnC3nN2bzLh/YszFCilOImU03vqRRjcY7Xi0Tgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426146;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LcZgCFaGiOV+dR5Dr4dtewHNOOZT+pqOfhZgB/hBwbs=;
+	b=dcl+2wx7gpDrjnxyoqceAw9CRnmIuCf9G/tNJqTjmEDpJU4/zfuHgS8Tbed+hWqH8CqF
+	 3M9HDNVCWNqw05r1OZJ9iScsWQmrys7sRPLHcz7coSURfqnPl8wd5OfkNK9ZuEv3vLsdk
+	 wTkA9v4C9zJYtC/Q++Q5Yt9XIoISl3Z4CTKajHZhesxQ/mRRko0obibJobozONE3fqucA
+	 eGZX2AAigsESXoAF3l1naH/Ee1mZXlLzUCEwq3SwOgvWQ5OkBbIsCw5Xi8doITROKPM9a
+	 0gPIv65EqXjIAjEn8BSc1xnOxWH6Wip13m9Fijku0u515ZeF50uvebcAeqzW1KtlVkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s+bgji2o;
-	arc=none smtp.remote-ip=91.218.175.127
-Received: from mta0.migadu.com (out-127.mta0.migadu.com [91.218.175.127])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBthBjce;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCCD606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FCCD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27A6606A31D;
+	Wed, 16 Dec 2026 13:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s+bgji2o
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4Zz6F5DYAx1TfvXBvXA/g5SFKG3UgvTE0zAQtO2PMs4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797426132; v=1; x=1798030932;
- b=s+bgji2ontDsvCEHD+/SOmEV7Q8dsSZoleDRUG185CVbIZI7tG1pzTf3EZ2S2/FY4q4aCZ3T
- Hlj50FVi/unGYwq2oli5PnpFTDtF1WZtqwOqei/CtbwAjFXOctjffExeXzh2LccbepJ/C6r6Q9q
- T70EMdmDRUIuTuMxg7s56dV8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 13556c474ba1d1bc;
-	Wed, 16 Dec 2026 13:02:11 +0000
-X-Mizu-Trace-ID: 13556c474ba1d1bc
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <4c8f73e0-fdd9-481e-b452-0e7ac5375e00@linux.dev>
-Date: Wed, 16 Dec 2026 21:01:59 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBthBjce
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85D4E1F00936;
+	Wed, 16 Dec 2026 13:02:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797426145;
+	bh=LcZgCFaGiOV+dR5Dr4dtewHNOOZT+pqOfhZgB/hBwbs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eBthBjceNwam39u+TwPIVSCOWiYU1rg/3dfKl2EL+3fOFxrEAaThSlTREUsZNGW/i
+	 zxqMwz9xnLGfoAUKj9Lfrp07pgQL3BYsLW/kj3a55V5RjswCE31s+MixJ5osDsPSeD
+	 lQA25GrL2Vd/kZe1Bz4vStFwh5pyf7TxayVNHtj5iY658lCjksEjiV+jqVDdsz7wEI
+	 Pa2tnEZKzlyL0XNBs43tIFokTnxXWSGIkNJaYEudrn1OxcFC47yBDp2tFO5dmWp4j3
+	 hOK7ErpjQL5Fwuifhpdcgxlf4X5CE86Ri6nxpPhdwpUZcT7cIMQL+p1r94+HcSueLj
+	 YvmTnYtOWO1tQ==
+Date: Wed, 16 Dec 2026 13:02:21 +0000
+From: Lee Jones <lee@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH v2 0/6] mfd: max8907: for Lee
+Message-ID: <20261216130221.GN87716@kernel.org>
+References: <20261209180645.22996-1-clamor95@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,77 +56,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting
- memcg
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>, Michal Hocko <mhocko@kernel.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>, Qi Zheng <qi.zheng@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
- Kalesh Singh <kaleshsingh@google.com>, Suren Baghdasaryan
- <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Ridong Chen <chenridong@xiaomi.com>
-References: <20261211073611.3162162-1-ridong.chen@linux.dev>
- <20261214041540.81329-2-lianux.mm@gmail.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261214041540.81329-2-lianux.mm@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209180645.22996-1-clamor95@gmail.com>
 
+On Wed, 09 Dec 2026, Svyatoslav Ryhel wrote:
 
+> These are all MFD related patches collected from my MAX8907 related
+> patchsets.
+> 
+> ---
+> Changes in v2:
+> - rebased on top of 15908e5a31434
+>   (tag: next-20261209, next/master, next/HEAD)
+>   "Add linux-next specific files for 20261209"
+> ---
+> 
+> Svyatoslav Ryhel (6):
+>   mfd: max8907: Remove platform_data based probing
+>   mfd: max8907: Switch to resource-managed versions of helpers
+>   mfd: max8907: Convert to use device managed poweroff handler
+>   mfd: max8907: Add restart handler
+>   mfd: max8907: Add ADC client support
+>   mfd: max8907: Add ADC cell
+> 
+>  drivers/mfd/max8907.c                 | 243 +++++++++++++++-----------
+>  drivers/regulator/max8907-regulator.c |   8 +-
+>  include/linux/mfd/max8907.h           |  57 +++++-
+>  3 files changed, 193 insertions(+), 115 deletions(-)
 
-On 12/14/2026 12:15 PM, Lian Wang wrote:
-> Hi Ridong,
-> 
-> On Fri, 11 Dec 2026 15:36:11 +0800, Ridong Chen wrote:
->> Account the refault to the folio's lruvec before looking at the shadow,
->> like workingset_refault() does.
-> 
-> Makes sense to me. This also fixes the accounting when a folio comes
-> back on a different NUMA node within the same memcg.
-> 
-> Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-> Tested-by: Lian Wang <lianux.mm@gmail.com>
-> 
-
-Hi Lian,
-
-Thanks for the review and testing. Good point about the cross-node
-case: the lruvec in the shadow is per memcg and node, so that refault
-was dropped too.
-
->> The per-tier refault stats and the
->> workingset handling still require the lruvec the folio was evicted
->> from, since they feed that lruvec's PID controller together with its
->> eviction stats.
-> 
-> Separately, have you considered feeding recent cross-node refaults
-> back to the evicting lruvec when the memcg stays the same?
-> 
-> IMHO, this could help with memory tiering, though I wonder if we'd
-> end up protecting pages on a node the workload has moved away from.
-> 
-> I'd be happy to run some experiments if you think it's worth exploring.
-> 
-> Thanks,
-> Lian
-
-Feeding recent cross-node refaults back to the evicting lruvec sounds
-reasonable to me. The refaults would still go to the lruvec whose
-evicted and protected counters the PID controller compares them
-against, so the numbers stay consistent, and it would be closer to
-the classic LRU. Since it changes reclaim behavior while this patch
-only fixes the statistics, I'd rather do it as a follow-up on top,
-with data from a tiering setup. Experiments from you would be very
-welcome.
+I'll take after the next merge-window.
 
 -- 
-Best regards
-Ridong
-
+Lee Jones
