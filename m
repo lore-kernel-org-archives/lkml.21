@@ -1,58 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423977;
-	b=XxUEVRlCCGbbUhsBMG/NwNbmvmPpSWYtRjVxa8s6a+1reIqGC8ocB67xwAyrXSf6Dvxi
-	 PnOR6Xzl2eY/R2eWVTT6Xgjal6FaMxKLoAA24YtSEWS8IGI3Q4uzsAPXsKpTdG1Gn5iR1
-	 qhoFOiHVa9+7pD21YTl1wPZ1Re0QmPuNFVw8rq/suRirEvxM6HRK22h3H7lXoDkXd3QK4
-	 eX1xkTnjhNrb5q/Myu6higPAh+IZxHUWYuLk2yE0IGI2KUlpF24MwKxWDF43ZA0FOh2ct
-	 yIBwSWWxC7QexKtfatsUXJwqVq5d4ZLx5GdQay6UmzKCBqbXRIQlk7BSqTPTwGKUzwQ==
+	t=1797423987;
+	b=H7ONbHEsZrHLFe8UrCwqlnFCag53BEqZrJElUFhekAYNACVdv4ABnwMZnIQBtJkki686
+	 ty33XKrBTIT9X26Az3Hy/P+lomYOZT29pZG4SUM0x6MqNEMPROcoZ0G7vBA/FVwBVu94Y
+	 bY/3BsvO1rDpnr+5nv1n6/lMg8KC6pMp3nMDLBs772+yfJeY60iOkqRAYf5+1hQGNSypB
+	 5amq60f0k9pCITbYu5n59r6h3kuwAdpMNb5dF3putBxiwyx1LTjLI2S1EeYWI3hz5EbjV
+	 8c/XyIiKxwRuc7wdfpRPMCp0rdTugEZnRSxfkHjMqeIEYTUyxJ0aczU2Bdx+nmBJVXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423977;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=dARPktbHF11lO4zYxLMujgDYqe8JcVCreaEkZ8sB8u0=;
-	b=4OpyZWS+6x6R17G278tGVb9RKJ+Zz3Sa8p3g1Om8lXjDTexuwBXMizqWycbSKjkv8q2y
-	 /rPGfofFxK8HdYnK5TkAsOSYY/SqYAPn1/suMZKr/D0CS0YX6P8DjBQtL0kOksrxMyaNn
-	 B6lMBHf1lQ63YFNfmHl+CEv97FYG2C7OtxGbPBQmJYZgFRtM267p73CTObDtme3bN6nOV
-	 TV0FjImr6Jl128/pN1xHtsTiuD9o1iOe6N6DexkALQVgWV3mXzXdIpMqtWKsyCdDY6uEN
-	 Qi9DBmx17QYG3vtPSKD838/xUR3QLHUFlYNh48VJc5aMVMwmj/+WGNV3BH2JgtL3RZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423987;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=viLZKlt8yKdDUiucPcxk0uLHC8rfXB84O7qhrdDygVE=;
+	b=o2XhNpLzPag5wAHpQx5oDvGoowoSjbEpcyzczPd2QPoM1KTAm/4NOfGDEgmVkPnIpoTK
+	 SuoFp6bDsZVNUzRJ7u1UcKmIHjrp321d7SjCGGlr10uri3BfFmZBvjj5x1+dD5L/yvjmD
+	 Q5reZb8T2ThLKiwlCRpqOiaUbUB8V29eOAD+qpPb5ee04qiApTB8RoWCcXhjFmqkCDbZM
+	 U2vD07PhqJp9unwWCAkZYAKDa+EQ/HKnKJp54Tt1GOyDSR5ByC4RdF8n8K3PebTmLHHws
+	 zXe71bV59J00WSagkDPdcyJMcm2Vxe9AWDDWrulzXO+g+C54VMdXkkernK5C+dcW7LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAl3LXNh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="plbaW41/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BcpwJPFN;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853C2606A33C;
-	Wed, 16 Dec 2026 12:26:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B9B606A33C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B9B606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAl3LXNh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7731F01562;
-	Wed, 16 Dec 2026 12:26:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423977;
-	bh=dARPktbHF11lO4zYxLMujgDYqe8JcVCreaEkZ8sB8u0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BAl3LXNhENmf/MFVPzayQ+zi7B1BAMTa6x5EUI3d1sYQ4rQibjOKt00NaBhcS0rJN
-	 ukur0HYDY1YK0eVoc76Br28RZFDsKypYXl4VOsrOSwy/5ejKSGk0swSD3JAsFnXwoh
-	 igGSwvt/eveBqRdNLiLl8pvG8TYMWwmPcQRuDWzD/TrcWZXZiTCSAFACpdXPcrppm3
-	 OxzfLNpDkTwCXDpv/yx5A2bjO/8jJ4Ga4XEQu2SmFytS2qjEDkevcWsUi2O1vHzH5C
-	 bdODCOiwFEJs8sx3wDb38UneBivuwcSd4g9ZntoWbTZa0MW+hG5OMzuAAKJZY8Ihd8
-	 WZ2hr1NBjxiCA==
-Subject: Re: [PATCH net v2 2/2] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
-From: netdev-bot+sashiko@kernel.org
-To: ahmetbilalyazicioglu@gmail.com
-Cc: netdev@vger.kernel.org, david@ixit.cz, oe-linux-nfc@lists.linux.dev,
- kuba@kernel.org, krzk@kernel.org, johan@kernel.org, horms@kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:26:16 +0000
-Message-ID: <179742397615.3136.1671063153717709448@kernel.org>
-In-Reply-To: <20261212212514.38464-3-ahmetbilalyazicioglu@gmail.com>
-References: <20261212212514.38464-3-ahmetbilalyazicioglu@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=plbaW41/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BcpwJPFN
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbahq2936034
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:26:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	viLZKlt8yKdDUiucPcxk0uLHC8rfXB84O7qhrdDygVE=; b=plbaW41/x3UO6KUL
+	yrtzWP8TYBNXWhLXhtBy3to7wZDnfwwFKMiDFgVK0S7zOulXwyQUpIJC427jWLC+
+	pylL6qZYnNBk0jzF4bxlDr8WbeOwa440vb0XV975CtWyC4UcP6hDhLcgutPMUeK7
+	SSc9KR4QVkfTyiROcJmaw0sZ9SEc4SwFSxyLP+Q5zM/tRwNDS1lCGqiVaWwtS4+I
+	SQSM1h8ierVxDkO0jIwcIhYt8U3YOZOn1NBlRZLeYNfE2sp5d2a3s2jrBRaBLc4t
+	bGHqNmfaddsy1rdabHONYzRjQyaknfCfHUdmxdYAW/RJkiuKX002wRRpr0HaF58X
+	tZURKA==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46guex-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:26:26 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b5dd3ea77eso1770650a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:26:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797423985; x=1798028785; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=viLZKlt8yKdDUiucPcxk0uLHC8rfXB84O7qhrdDygVE=;
+        b=BcpwJPFNNkx9iDIp9X5G9AKiBR42bW6w8g3ET/QYmPVcfMDWshFUE0KoQaTDqpT+fj
+         0WYIwm65L5150bRWqREELX0STgVxFNhevc/hU2N7wd18zPwEmDw/HgMzMswv1lPAquKB
+         fLZsjXTzGQj2wL/1OjNZkUQgCc3nYO03cUjk/MqBFx8XVmEbB1duXQvo8drIWKXJk0yV
+         oFziWWoE+7D4Dwoq0F5SxMs48r4DLF3of3sx2WsU2XZRMbwTDmJy2dwTFr5ZOlqd+EtN
+         kCEIApkvCX0BJZAlumUCMofWil2rzLpSqHl/C7cWm0iMQoKOc7FySH40kG2dcyq9n3d5
+         afJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797423985; x=1798028785;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=viLZKlt8yKdDUiucPcxk0uLHC8rfXB84O7qhrdDygVE=;
+        b=Ne9lf2RVre7KV6M2DiqlfgcHx5xnpQiExh8ISRBI5kzeytOCOXV7gPO5t9/K/XgKbO
+         VM8rzDNzyxENgImdMXeJhu11WTFrnRX12yAy5DJFF+688e3GnaTFFoT4gydMQ5MvIT3C
+         HEE7IZCULBFOk4GCcCIFb2znry69m+mDobkU4ttW4EMkvGskAY5tCo/2KeX+rQc3Vz/O
+         PfXEOdbvNGqnHlgU3sh27otmaO5sdszzhusbiZ+TlXRugQvrOCqkhgn/dw5YlyMSFnOf
+         b+RSM7xe7uTxPAUPJMZ5RtYvyephjjTQVxDeCLC0BIeSVh2qEzudhZX4snUOSqwvRqsq
+         sGlg==
+X-Forwarded-Encrypted: i=1; AL+hErHNsmzwxCijF4jHEzR36z5wWCHqFlSvUMP91XR1hxzcAObnYZOUDUGI+J5+TYsXdLdwwUNw9b8r9aeKSrs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGs8Ec39TabeGw/8cwUENJcB+VVk9N/t8Gd/g1zEyZnng+TwVTX
+	y863ykymDGhacy/a7gplnYhT0wNppsyues8rvatgzgzpKvQSN2evERtj1MRCN2EajCO4EHk1nGM
+	KdhD+EXM+LS6cgwzAeA0tQ4Xk0H4HxQtDvKhqqv+mCmWpeAvWYzdBCYIKIG9iMnypnR4=
+X-Gm-Gg: AZFdTZf/PQHw9DfSCS+5X083xOT5ebZ+WBdOEuyRrzYowiVAi8rKA1ZLndaP6cKiQit
+	jtKaXRlF3/ilNMRnsSn5A8iRgh9vYnI+AV++Ho61vsCK4gp1hBrY9fpN6RmJCJ+mjOLJ5M0+aQ8
+	7gHKIEROYp1RyqeHoe1Z1FXXVH0FkVNDylTaGz0s6pBCw37LN6cwNlPpdCcjmFxA9eBybRs+aU/
+	g575g3U3cKEkwZ0PAnZQj9hdUudHLatOeEgKd1PccsshoGPmWR/UCfF69DZPd3OF+ndf6DDPc9h
+	dLpgICB5YMw1NXcO2GG1SUkDm3g4dQF5E83kLXnWDo10SDJUM3o5nJTAJS9nDfyE/ktnN/yxyF1
+	QhG4IFCXvEpkUpyJE2ZXsJSAU+YWUpbEUtH/2NeWY4r+3FIO//DeGByLViYy7OwlqBwBt2FB0ng
+	yrjEimDqsVbiZ4Z+8=
+X-Received: by 2002:a17:90b:4fc4:b0:3ac:fe93:a731 with SMTP id 98e67ed59e1d1-3b9460633c9mr2239885a91.56.1797423984974;
+        Wed, 16 Dec 2026 04:26:24 -0800 (PST)
+X-Received: by 2002:a17:90b:4fc4:b0:3ac:fe93:a731 with SMTP id 98e67ed59e1d1-3b9460633c9mr2239841a91.56.1797423984420;
+        Wed, 16 Dec 2026 04:26:24 -0800 (PST)
+Received: from hu-imrashai-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b935319f81sm10253467a91.16.2026.12.16.04.26.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:26:24 -0800 (PST)
+From: Imran Shaik <imran.shaik@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 17:55:41 +0530
+Subject: [PATCH v3 06/10] arm64: dts: qcom: lemans: Add support for TSCSS
+ node
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,175 +116,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-tscss-v3-6-28cc093b4321@oss.qualcomm.com>
+References: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
+In-Reply-To: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b228372 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=cV2z5tzyjUHL2YBgtoMA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: n95sOFYnkhs5i00JyrQ323lGKjPS69tl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfXwAWJkzIm7hdm
+ xW1iV7eh1c/+bleksUIxlt6Kp8lZ4FwJFixtrtraJc469qCu8wseco3T0ey3zZ/R4KnVbpzW8n7
+ hG8d7FxOMj/jQ3782/jgCKXjrgKA2s8=
+X-Proofpoint-ORIG-GUID: n95sOFYnkhs5i00JyrQ323lGKjPS69tl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX/7YvLFHISZV5
+ vVezTjNFt1w0SujYFDdqjVYI+fx1SzoMG8hgm/JUb9zSQAnXOSNydL/BeV1USDwmQ3c53sk7Umj
+ Wk3+jphmKscZS2d+HovUgJ2Odh1aM8f0NYDYdzRI71EHlvdJdeEy2vQhfioFKorq8L7OChVBAYG
+ oLDeeq+zYRM84qI7Ew1VKT883ovtNgNtbUkuFSL0dVa4m9qBk5KgUCGkz8TH+2EeHp1pNpqanPh
+ Hkw0s73cx778E0Hv24qZ6DCfpb4u+/mrJEqXrM5UBUST+ZpLHBRi14jWPMd59B4gnOUcuUQ+xx6
+ Ev31GkRDGECloLW8wwmyHDlURZgwYnIFCDqOskQH8oszr4ABh6NGIm9m2Gt5T5YiQVeJ4FXCjYo
+ R2ubYWoIw6tRUTNAOwJPoUJXmIEoJqZR+PW732rUsR+fJS1prw6MeagEbaUVP4hNrIIAxWU5YK1
+ 8XG0DJh/c4/X0i2nIbw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160049
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Add Timestamp Counter Subsystem (TSCSS) node support on Qualcomm Lemans
+SoCs.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0
+Signed-off-by: Imran Shaik <imran.shaik@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/lemans-embedded.dtsi | 9 +++++++++
+ arch/arm64/boot/dts/qcom/lemans.dtsi          | 9 +++++++++
+ 2 files changed, 18 insertions(+)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch does not repair the state it was written for.
-
-Pre-existing issues:
-- [High] nfcmrvl_resume() tests NFCMRVL_NCI_RUNNING (priv->flags, line
-  411) and NFCMRVL_USB_BULK_RUNNING (drv_data->flags, line 414) without…
-- [Medium] The USB transport leaks the skb that nci_send_frame() passes
-  to the driver whenever a TX URB is discarded instead of completed.
-
---
-
-nfc: nfcmrvl: test NCI_RUNNING in priv->flags
-
-This patch changes nfcmrvl_bulk_complete() and nfcmrvl_resume() to test
-NFCMRVL_NCI_RUNNING in drv_data->priv->flags. Before, they tested
-drv_data->flags, where that bit number is NFCMRVL_USB_BULK_RUNNING. The
-goal is for nfcmrvl_play_deferred() to still run on resume after an
-earlier resume failed to resubmit the bulk URBs.
-
-> diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-> index 42e878df0c1d0..f847c9943fd91 100644
-> --- a/drivers/nfc/nfcmrvl/usb.c
-> +++ b/drivers/nfc/nfcmrvl/usb.c
-> @@ -61,7 +61,7 @@ static void nfcmrvl_bulk_complete(struct urb *urb)
->  	dev_dbg(&drv_data->udev->dev, "urb %p status %d count %d\n",
->  		urb, urb->status, urb->actual_length);
->  
-> -	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
-> +	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
->  		return;
-
-[Severity: High]
-This is a pre-existing issue, but the commit message says it is safe to
-dereference drv_data->priv on every completion. Can a bulk-IN URB outlive
-nfcmrvl_usb_nci_close() and then complete after priv has been freed?
-
-nfcmrvl_resume() tests NCI_RUNNING and BULK_RUNNING without any lock it
-shares with close. It then submits two bulk-IN URBs, and the second
-submission has no check at all.
-
-The close path kills bulk_anchor once, before it takes the runtime PM
-reference:
-
-nfcmrvl_nci_close()
-  test_and_clear_bit(NFCMRVL_NCI_RUNNING, &priv->flags)
-  nfcmrvl_usb_nci_close()
-    clear_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags);
-    nfcmrvl_usb_stop_traffic(drv_data);
-    usb_kill_anchored_urbs(&drv_data->tx_anchor);
-    usb_autopm_get_interface(drv_data->intf);
-
-Suppose the interface is runtime suspended and a concurrent runtime
-resume runs (a remote wakeup or a power/control write):
-
-CPU0                                   CPU1
-                                       nfcmrvl_resume()
-                                         NCI_RUNNING test passes
-                                         BULK_RUNNING test passes
-nfcmrvl_nci_close()
-  clear NCI_RUNNING
-  nfcmrvl_usb_nci_close()
-    clear BULK_RUNNING
-    usb_kill_anchored_urbs(bulk_anchor)
-                                         nfcmrvl_submit_bulk_urb()
-                                         nfcmrvl_submit_bulk_urb()
-    usb_autopm_get_interface()
-
-A later unbind does not kill these URBs. Because nfcmrvl_usb_driver sets
-.soft_unbind = 1, usb_unbind_interface() skips usb_disable_interface().
-nci_close_device() returns early because NCI_UP is already clear.
-nfcmrvl_nci_unregister_dev() then calls kfree(priv), and devres frees
-drv_data.
-
-A leftover URB can still complete, either with device data or through
-the endpoint flush when the udev autosuspends. nfcmrvl_bulk_complete()
-would then read freed drv_data and, with this change, freed
-drv_data->priv->flags. It can also call usb_anchor_urb() on the freed
-drv_data->bulk_anchor.
-
-The old code already read freed devm drv_data on this path, so the
-window itself is not new.
-
->  
->  	if (!urb->status) {
-> @@ -408,7 +408,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
->  	if (--drv_data->suspend_count)
->  		return 0;
->  
-> -	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
-> +	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
->  		goto done;
->  
->  	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
-
-[Severity: Medium]
-Does this actually recover the state described in the commit message?
-
-If the first nfcmrvl_submit_bulk_urb() in nfcmrvl_resume() fails,
-BULK_RUNNING is cleared:
-
-	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
-		err = nfcmrvl_submit_bulk_urb(drv_data, GFP_NOIO);
-		if (err) {
-			clear_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags);
-			goto failed;
-		}
-
-On the next resume, the NCI_RUNNING test now passes, but the
-BULK_RUNNING test still fails. No bulk-IN URB is resubmitted, and only
-nfcmrvl_play_deferred() runs.
-
-The only place that sets BULK_RUNNING again is nfcmrvl_usb_nci_open().
-nfcmrvl_bulk_complete() cannot re-arm RX either, because no RX URB is in
-flight.
-
-The deferred NCI commands now go out on bulk-OUT. Would the controller's
-responses, notifications and credit packets on bulk-IN ever be read? If
-not, the NCI core would time out, and the device would stay unusable
-until it is closed and reopened.
-
-Should resume resubmit the RX URBs and set BULK_RUNNING again whenever
-NCI_RUNNING is set? Or should it report the transport as failed rather
-than replay TX?
-
-[Severity: Medium]
-This is a pre-existing issue, but when deferred TX URBs are thrown away
-instead of completed, are their skbs leaked?
-
-nfcmrvl_usb_nci_send() fills the URB with skb->data and passes the skb
-as the URB context. Only nfcmrvl_tx_complete() calls kfree_skb(). In
-nfcmrvl_play_deferred():
-
-	err = usb_submit_urb(urb, GFP_ATOMIC);
-	if (err) {
-		kfree(urb->setup_packet);
-		usb_unanchor_urb(urb);
-		usb_free_urb(urb);
-		break;
-	}
-	...
-	/* Cleanup the rest deferred urbs. */
-	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
-		kfree(urb->setup_packet);
-		usb_free_urb(urb);
-	}
-
-Neither path frees urb->context. Three other paths have the same
-problem:
-
-- usb_scuttle_anchored_urbs(&drv_data->deferred) in
-  nfcmrvl_usb_nci_close()
-- the failed: label in nfcmrvl_resume()
-- the usb_submit_urb() failure path in nfcmrvl_usb_nci_send(), which
-  returns an error without freeing the skb
-
-nci_send_frame() returns the result of ops->send() and does not free the
-skb on error. For comparison, nfcmrvl_i2c_nci_send() frees the skb on
-its error paths.
+diff --git a/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi b/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi
+index 0be39bb9de1e..073b755e9f3e 100644
+--- a/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi
++++ b/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi
+@@ -3310,6 +3310,15 @@ data-pins {
+ 	};
+ };
+ 
++&tscss {
++	clocks = <&gcc GCC_TSCSS_AHB_CLK>,
++		 <&gcc GCC_TSCSS_GLOBAL_CNTR_CLK>,
++		 <&gcc GCC_TSCSS_ETU_CLK>;
++	clock-names = "ahb", "cntr", "etu";
++	assigned-clocks = <&gcc GCC_TSCSS_GLOBAL_CNTR_CLK>;
++	assigned-clock-rates = <15625000>;
++};
++
+ &uart0 {
+ 	clocks = <&gcc GCC_QUPV3_WRAP0_S0_CLK>;
+ 	clock-names = "se";
+diff --git a/arch/arm64/boot/dts/qcom/lemans.dtsi b/arch/arm64/boot/dts/qcom/lemans.dtsi
+index 4e1755a7f2cd..25a2098919b1 100644
+--- a/arch/arm64/boot/dts/qcom/lemans.dtsi
++++ b/arch/arm64/boot/dts/qcom/lemans.dtsi
+@@ -1732,6 +1732,15 @@ pcie1_ep: pcie-ep@1c10000 {
+ 			status = "disabled";
+ 		};
+ 
++		tscss: ptp@1c80000 {
++			compatible = "qcom,sa8775p-tscss";
++			reg = <0x0 0x01c80000 0x0 0x2000>,
++			      <0x0 0x01c90000 0x0 0x10000>;
++			reg-names = "tsc", "etu";
++
++			status = "disabled";
++		};
++
+ 		ufs_mem_hc: ufshc@1d84000 {
+ 			compatible = "qcom,sa8775p-ufshc", "qcom,ufshc", "jedec,ufs-2.0";
+ 			reg = <0x0 0x01d84000 0x0 0x3000>;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212212514.38464-2-ahmetbilalyazicioglu%40gmail.com
+2.34.1
+
