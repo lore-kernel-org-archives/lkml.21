@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414833;
-	b=QAj/hixTzR+UQGM5kluzjp5e/9VTuxd0rDmIt9y/laGBmfmHYhPwrATZ2NZdUanVPWBF
-	 JV+f/36SptiZLvpLGFDJStEw6PJGQ67j8ICZPZwMlyq9CD+jcF3vZ9b5SJ+9QeW6LQVU5
-	 SYtM0rfwRQ+eGtQCffPapEbPcSZhYtwFrzehkZET/czNMGQeFC02y7rtcz8xmOUlPN3GM
-	 GUAM+zwyS3lmgKDWJ/fQ536qX6QVEpVKvqYI6tCPh6x8EvxrW1XDe/td8wuqlZUh44SFM
-	 G3JZoAG6dW9m4g2drAEasT7qI4liBKsh+lnL+TFhiSGtGnr8lpQ6lefXpX1NarOJNKg==
+	t=1797414834;
+	b=GvkeoBgON7wMxNdIgpVlSHo0bBsFNZCntLbRonQNKTCJeKJ+aHlypDds2G6aIKie5Ry/
+	 6CV+72MlUutDpJanNU0uqcQ5UTGpX6/tiEux3ADohuXgD6v8XHj4YDL2Tx+0OJPbv2ctO
+	 j53v47I0O8ktYHHwmHO9oV0jtFj/qx3jh4DIA9GQ3YAgdE8jdaec/7vxC6yKmOqmhk1Dj
+	 aSE9llKic33tXFZXjfbjC64wZ05a/eOxGTYHUmWd88nJ87tbM7ihl9LssK4hmHBIc3/7H
+	 hHao6cTkut0h1Ti96tAolRrbIDPeRvLhU8G+G+34vMD/1Hd2gG0mNtM49Q+89Hlzh2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414834;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=udRpzQlhpLNUJDq16NBl2IIiMBJznePpWHmLomm9V8Q=;
-	b=A9EA+I5qBOHhAUMBsPbMG8lUbnAPRq4nA1zpODpIDjpwrQ5ZS3nlRjVHRDdaVvnWmXbe
-	 J6XHz/CRWujoXA6YDEL7EJCN3oeXXe2K1obqB0TsqTX/PEHlhuEDpYPuOi+sfevAOCoQ9
-	 Y5ur+zcLy2bgUSutZpOfWWshicZ+vSbBuUIwQN2P9TW2z2i9IKqsIXOiM2/MGFDpo7cuY
-	 aLvzUyCc2pNVqS4SwX9eb42lTZ01djlBxNxhSl6TOktmWGJagqU9jqcJg3QVvpgdKI6vG
-	 9OrFxV9jDTDGZvGW4jeEsaYL69TLWPEx0ujK2QCEd/canXjl13H56QG5pPZUFsro2rw==
+	bh=lQzD6yTJFJ083vbcx6EgcEH7XGCwcqoIm1usK5R4c1o=;
+	b=g+BkNh1kdQ4VJCwaqnnmKpUZ1r+rLqqi+7XG5LdK7+41OEHAe1M1Yb/A/nvzH1IqfxLN
+	 CM7dakhtGRw0x/KqcmMiwyHo7LU48z8dc2bf3s3C1DiqquyX3kpF4lpVsCuq9/kxGr12w
+	 o+QLsufNYhnrAhCrBU0sNmlYYn03bdFVCWeegdFgFaiIUCqCzRtmHqzDM8b+JkXWoK6sb
+	 l+NuTFs/WZ5DdMTzVOXoWACsEgkaWiu5nvkqe244fGcCRivB4CW0HfZQ1ycaFIQ4ktc3B
+	 qjkI2/9wGhQGqd0AwsTd6rGz2c5Bn6xWF5/CmmmwCcdxPm6lzFis75LRtrrRpGEf7nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=efdqW25D;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cjyFUcwH;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E34860A2635
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B262B60A263F
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:53:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E34860A2635
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B262B60A263F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=efdqW25D
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so15188395e9.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cjyFUcwH
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso16819715e9.3
         for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:53:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797414832; x=1798019632; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=udRpzQlhpLNUJDq16NBl2IIiMBJznePpWHmLomm9V8Q=;
-        b=efdqW25DgdATpFUvH33Y4OXhKxI71jnntfT7Mb1xYZ2a99d+gwnXj0AxUQ0Kai5vBP
-         dtANPXQzkXFfHYizy2GI552vtsS/qnRgzgvT48mrZCBlWY9h2fJMQyKtRjRkyGqIjvE0
-         W8J2YHBM3cp4Ta+RaobjGO5FlSx9fwdKlTk+HUFtB5e1EeS+DFlWVju7XQDzVLK7oUbU
-         WU4tps0jg+RnpFrHJmk6uIQipcHnRyG5Qh+YhMMizCEW5K88WR34jTHk5JwA4IJjmNyS
-         FoEA3nw/Y0SKmbEJdr3Pwi9Tf97Pgma6UyfOp9/+20zQB66qWkFVULGiDwSSKK60AW55
-         nfGA==
+        bh=lQzD6yTJFJ083vbcx6EgcEH7XGCwcqoIm1usK5R4c1o=;
+        b=cjyFUcwH5Diiq8eIKjJKE53cLXZzvBApTN2b9DnUmR4rKsc/RWTPMKpi5y8unnaVJt
+         bguYO2Eo+HAwn/ChDGKK4wZApmiKhJcfSrsZnBPLYj/L74n3mDFC18H4OYHyY5B2FZ4n
+         fdomSxdSQLXmkXkP90WfVuESC347gzFwj2Jl3dRCZGmgWi3YyzXwvNB/JvD8VeyQmWmZ
+         CJc4Wv7PeplVtvNt8azJjl658/VZtR3Bje7xQjbKCXcLX++KhiwjGpKTBOMKDO+dtCN6
+         4iF9gxEWPi6wHfJqq/CrVAKu90beryb0DKmXFYV038h1IfXVyLN4+k/LPL7d5EgU5iEq
+         wSnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797414832; x=1798019632;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=udRpzQlhpLNUJDq16NBl2IIiMBJznePpWHmLomm9V8Q=;
-        b=HcPJIcuxF1DI3+F52zeuySD3LhTXUkh93nCd1f39DtHQifd48tbMIaWZN/Mf34aG5Z
-         kAjjeWJAuaBe4uzer6v9j3wCmNrqgQmv9aoFXxDtFu+YrDEsak74oocWAk/i+Dv3XKaB
-         4Ddaw/2X+gIzy9kIpXn86ekkRoxIINY4YZ70wegW1g/4dcicFWww9aStzMO2flD80nuN
-         Qa7h9sPxX+56Fq6Dyf2DCioGIUiXG+zGceKbpCxR94lTVZ0ZLN4g78lKx7dNfENMoxRh
-         9Xl1adaxv6Ny4Pp/L4PxetMLY7aldrXf8BhTYeKIrKXrsb+xfrpb5XS0Fzs61hX2ePZb
-         Gdyg==
-X-Gm-Message-State: AB4q+uG0XS7AHKXa3l0IgF6ZiVgLjfR08ijuUZ9VLLYqQxzBNW9SyiEv
-	A5ZihWFGAbx3/KCU4UgXkYKMOueDmh4qVICosyuwD3tqVhx67JLdv+lJXpOSA2qo
-X-Gm-Gg: AZFdTZePfYXY+U812VpIUgTZdz/N8at3O0d6hT62CxWth4byL7PPuzuujbIwgzjIX+p
-	1l57/rAl1s7H80kN/+Icz2PSwYHY6dnKsKOSswBNbUhPPw3R1UKkw1bKHBzZevNngmf/RcrnpA1
-	d/poCpz9cBGoymDzulWt3wBajTervcO43PrZWzrZCvzUZo0RJFTBvUryXiwwc0jl0Dd6A7uBhYm
-	K0J5wto7mMjXZXEFtvqqKNoOHWuTT2QeI7zE8Si3Qaqe9pJn4obh0ISvVWmzHzejvpsUT7AsYl+
-	nsYr1KJQBq2jVaJ/8lTa9RH5vE4NoBD4rGaexrLFmuZ4QZ93wk5j73Kt3Dc/0SU8AD+eVbqB4L7
-	kSmPFyN31cXQoEdsG49v+AoYqHU3egTiF9YpXIeNm0BIjofR0ZS2zDTx54BesLvSzgI94lsPfzD
-	9uZ4r2KsRL1HD1GFZRBrSZTkj+NN5wnjRlN5h85bzL2C3RApwPOXQz6WfxDSPkbuY45Lvl3g2p4
-	OOSkfPHb7I+P3DYH0J6o7m4eAc45eJDJz97k9mu8ufOIEzCVX5B+0nde5C0Xd3X+8rJqGKrrdba
-	AS52EFOPN0bcdmk0iJJNMvbgcOm2TUiQK4FAvTSx3pqYUSEgep4lNA/3RcB0eG2Q1WLNj5a1yKn
-	wZxATdUME7CtvNfpl9r7+
-X-Received: by 2002:a05:600c:83c9:b0:4bd:8348:62b2 with SMTP id 5b1f17b1804b1-4bd936c9588mr32112925e9.29.1797414831492;
-        Wed, 16 Dec 2026 01:53:51 -0800 (PST)
+        bh=lQzD6yTJFJ083vbcx6EgcEH7XGCwcqoIm1usK5R4c1o=;
+        b=ljyyL8GqZQKJ/vYp9tE8R9mOe6YP3cAfazaTKvJIW/Hq5DWs60t8KLVEm3XFU+YMyA
+         6r4X4D6xoXdoOaTp9BnQEiJTFYASKQ1OWW2/UrsXyvwIWngJjT8cFWu9SW0EbEJQJ4QW
+         kHtOoqMJKew5JizwDfrFIbQhCk5EkC2ainuBnkOrbTz9Spvd7x2Ld6XlzmP3ThWuR5yF
+         hoZecyqoKy1zvlt2ECnqMFp/8Utiw90wbdlS6b1X9RQzOh/sw/uCGXgvB2fJITtRTOlD
+         21KRmaShad2oiKO4MT/RDgZaitYX2HG3k2EFUXR646T8cLE0loHsPoHwCxQxRezdIzdv
+         aPvw==
+X-Gm-Message-State: AB4q+uGj93fKeaCiX7O8X6v4lIEZT08CynJAwiF46DYhgPq6TBxJUNXN
+	+rsJuDfPKIxwrdbkCbG84xmNC62cOHnij17gDgKwsjayepM2oDtN38RnjmDTUmVY
+X-Gm-Gg: AZFdTZfVvA24d5JGOKSOfY+AcOugTfB2M+n5FLa/mQO5QklDKIcGIM1ZJkr/1M6Y2TB
+	EdeF0lvD2gyoENo7+HKeBPW4F886+5wl7TJVITF/LWZbal/YuSpjDCuEKtl3MpeD3s5XiNIkCKD
+	t7WpVt/aGExuLepCsq8uxPDNa+jyrGAsaVvlzw4nsjnbm7tJRJVLG4EnoUMxVlcpoOETLoI2xgS
+	TLSG7D6lbrLaINBDqYH6eDi7KNwIqoiEfOURAv17bKTvLn+e/5c4yeomU/8dJeX1cgMtrxu3V+q
+	O9CqgGS8YS3iFg5zntqmN3l4bSU18zqbxhIrqzDyENzoEbP4ekq0sJVhF6NqgSEL6D3MYOmcXg6
+	QxZ/UgBkHEUeuwxSmocRLI21MlhG5Sa5k4FnDZSEwKbrUnGwzzohrPhgmmAwJBLJe2UvMQpzHBL
+	Tg/xpVLFqrhzUC8QvpI2nr+mfR22Q8ZqqakNDh3THKp058ezJFHyRAxEOSGz00NxcCUwLh0JKeD
+	x57L+cvBmZRg/PLFQCGOV6/Ir5ef+z7MnFhErw/MCdB2TGZsi+qNwOn/CaxH52ltB/BPWaecb67
+	w0oEtd+U5aE5+QId1fGJCb+kyk7TPYwRH81wcDiy+KYXVY/MhnipYuQEsbIm+FiOvZlqOk0+Lla
+	Q707lIPNWTDX7wpPipeakw+rjCWuxJNUGkKGKrI3BkQ==
+X-Received: by 2002:a05:600c:698d:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bd92d26193mr35602865e9.23.1797414832064;
+        Wed, 16 Dec 2026 01:53:52 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 16 Dec 2026 01:53:51 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
@@ -93,9 +93,9 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Simon Xue <xxm@rock-chips.com>,
 	Jiaxing Hu <gahing@gahingwoo.com>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
-Date: Wed, 16 Dec 2026 10:53:41 +0100
-Message-Id: <20261216095343.2504526-12-midgy971@gmail.com>
+Subject: [PATCH 12/13] accel: rocket: Return the error when a job of a submit fails
+Date: Wed, 16 Dec 2026 10:53:42 +0100
+Message-Id: <20261216095343.2504526-13-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -108,77 +108,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On RK3568 the NPU AXI master is 32-bit: physical addresses above 4 GiB
-are truncated when the NPU fetches a buffer through the IOMMU, which
-surfaces as DMA read errors and a wedged CNA on boards with more than
-4 GiB of RAM. Constrain the shmem page allocation to low memory when
-the SoC's dma_bits is 32.
+rocket_ioctl_submit() ignored what rocket_ioctl_submit_job() returned,
+so a job that could not be set up (a bad BO handle, a BO on both the in
+and the out list, an allocation failure) was dropped while the ioctl
+reported success, and userspace read back buffers the NPU never wrote.
+Stop at the first job that fails and return its error.
 
-Read dma_bits from the soc_data cached in the DRM device rather than
-through the devm-allocated cores array: the latter is freed on unbind,
-and create_bo can still run on an open fd at that point (the driver
-uses drm_dev_unregister(), not drm_dev_unplug()), which would be a
-use-after-free.
+Jobs before it have been queued already, as before, so the returned
+error must not be one that makes the DRM core restart the ioctl: per
+Documentation/gpu/drm-uapi.rst, userspace restarts ioctls returning
+-EINTR/-ERESTARTSYS with unchanged parameters, which would replay the
+already-queued jobs on the NPU and can corrupt in-place buffers.
+rocket_job_push() -> drm_gem_lock_reservations() can return
+-EINTR/-ERESTARTSYS on a pending signal, so map those to -EAGAIN
+before returning.
 
-GFP_DMA32 requires CONFIG_ZONE_DMA32; without it the page allocator
-BUG_ONs, so fall back to GFP_DMA when only ZONE_DMA exists, and fail
-the ioctl with -ENOMEM when the kernel has no low-memory zone at all.
-
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_gem.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ drivers/accel/rocket/rocket_job.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
-index 7ce991771..09361f17d 100644
---- a/drivers/accel/rocket/rocket_gem.c
-+++ b/drivers/accel/rocket/rocket_gem.c
-@@ -6,7 +6,9 @@
- #include <drm/drm_timeout.h>
- #include <drm/rocket_accel.h>
- #include <linux/dma-mapping.h>
-+#include <linux/fs.h>
- #include <linux/iommu.h>
-+#include <linux/pagemap.h>
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index d37a235e6..a594d50d4 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -725,8 +725,21 @@ int rocket_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
+ 	}
  
- #include "rocket_drv.h"
- #include "rocket_gem.h"
-@@ -74,6 +76,35 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	if (IS_ERR(shmem_obj))
- 		return PTR_ERR(shmem_obj);
  
-+	/*
-+	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <= 32), the
-+	 * physical pages backing a GEM buffer must stay below 4 GiB:
-+	 * the NPU fetches them through the IOMMU and truncates addresses
-+	 * above 4 GiB.  Constrain the shmem allocation before the pages
-+	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
-+	 * soc_data cached in the DRM device (refcounted, alive while any
-+	 * fd is open) rather than the devm-allocated cores array, which is
-+	 * freed on unbind.  GFP_DMA32 requires CONFIG_ZONE_DMA32 (the
-+	 * allocator BUG_ONs otherwise): fall back to GFP_DMA when only
-+	 * ZONE_DMA exists, and fail with -ENOMEM when there is no
-+	 * low-memory zone at all.
-+	 */
-+	if (to_rocket_device(dev)->soc_data->dma_bits <= 32) {
-+		struct address_space *mapping = shmem_obj->base.filp->f_mapping;
-+		gfp_t mask = mapping_gfp_mask(mapping);
-+
-+		if (IS_ENABLED(CONFIG_ZONE_DMA32))
-+			mask = (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA32;
-+		else if (IS_ENABLED(CONFIG_ZONE_DMA))
-+			mask = (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA;
-+		else {
-+			drm_gem_shmem_object_free(&shmem_obj->base);
-+			return -ENOMEM;
-+		}
-+
-+		mapping_set_gfp_mask(mapping, mask);
+-	for (i = 0; i < args->job_count; i++)
+-		rocket_ioctl_submit_job(dev, file, &jobs[i]);
++	for (i = 0; i < args->job_count; i++) {
++		ret = rocket_ioctl_submit_job(dev, file, &jobs[i]);
++		if (ret)
++			break;
 +	}
 +
- 	gem_obj = &shmem_obj->base;
- 	rkt_obj = to_rocket_bo(gem_obj);
++	/*
++	 * drm_gem_lock_reservations() inside rocket_job_push() can fail with
++	 * -EINTR/-ERESTARTSYS on a pending signal.  The DRM core restarts
++	 * ioctls returning those with unchanged parameters, which would
++	 * replay the jobs already queued in this batch; report -EAGAIN
++	 * instead so userspace does not restart the ioctl.
++	 */
++	if (ret == -EINTR || ret == -ERESTARTSYS)
++		ret = -EAGAIN;
  
+ exit:
+ 	kvfree(jobs);
 -- 
 2.39.5
 
