@@ -1,93 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416649;
-	b=xhk8B+xjvKP2wY9LGGba7tO+2DNz1Dhmfs8CBiLZcZQfppHNwow+yw5HjWIqO4kb+EXT
-	 8IUfwquC0lE9WWhDbyundDYuTGj0qU7ZKfUVWz30LSlyw/u2qm0bVL3re081YUXvvJHRR
-	 Lm1MzKJKBlWl46fYkILXP/z54z3+ZTQsSHhwTPwLpFPq7uqRbgeSefk1j4zWYTS7aaH9B
-	 uG3hFVwnsjZVh6U80WaV6Dm5EkVOOrHkTWbL0Og8bzSeQN0P5wj3lRzXxhKLLQ/8XApQb
-	 86fhKrBmiWJmNp5x1mW7lrpVRJnImVdYK6m8Y8c8Ia7JggTBXfN3cer9pE65VVOMlYQ==
+	t=1797416697;
+	b=zt/5jUei6llO/E1oQmbVuM4mTAQp63Ln08Id/SWirMDGo+RdzOOwVcOdEDwC9YqaQ4jo
+	 O+lP6/Ycgm6ekx3JA/3z6WqGtCFcBFpKN0Li7Xly3JCLZvnhxNWXnUGGHwo5sUHDK9Gk/
+	 je6F1YBLBJ1xQYOlckL9V/uFXktJ/r1qeyl+XeAlj0V2z8qFUctEZ1qH+ocx4l6NAxtf0
+	 m8EuS58qwnupuuVBmKX9bj/gUr+oNrCUiiuDrVXIEGqzqu3iESqPBzJbms8GIQ5T2l1sa
+	 ddgDgVFQQglAoiWgpa9oS09bCQOGi2SpYIVbSUkK6b/wY/zkX1V3jTCY9aJ5ndFFbvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416649;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=Aoh+AT3aO70DBa7VnvQEXYGStLMTA8XlYzHGfcJa3EU=;
-	b=JN8zNj0eyQ6TGXBWPDGYRcCw7yb0rKeCUHyC+MG4Z+iVxx+2iiBCbIk0LXMKU4Tu97qc
-	 oSIq3jOIaosFoewY1HjQTU4H2914O1mFwE+y8hje45rNu8VyKfltoGpUHxfkcglfkpgRE
-	 K4OjxTUvxuKBcWOS7FF//reCwPLiWTEn9luT/xm7E2sV3z8jA4S45ATLFcgzKxuiB1cXc
-	 zsEpE4JJVUfTFxo2qikijF1Q4+5VwXrBNuWxS6bjzGKXC4iv87012eFNMDPUBSvAoBB3K
-	 mz/5D78vV5M32eQHRX3nLa2yHGE9Y1vdpDnTnwBnyFSSkZ9/2DK/K7kF7IaxZAWXAqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416697;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7jXzoLt7zxEdqvUBPpztxSiwG+xN4Dg53gS070g0Tkw=;
+	b=W02V2h0tRScXwe6/mZ2Irunap4qDCc64oAYMxt/jyMiL+6YvyaUFTQW/DNkmxAPEFoSa
+	 Us47mK155QaHEAMgYc6sj97MD++lh01EZe/IcAWBnf1NrEYL8A9eSMhLwLflLjZ0odxzR
+	 NisHN2IfAasKOQjAIVidMSY++sEo1SPTd8Q0MTQCX2GfRcso6Q7/Or/LYHnTputu8UpcD
+	 5nqP0HigtUma8hENMQFM0OnWCFXLXy8E2lpu/3OXQkn6cwSsx4BZ3TJfbHWSf/deDxxOA
+	 bGkUqlJwrbicEyah1n8/n750mxnA3tXy5Eg0FUGnd9kgt9veB6Se3h5II2/KbS/8GAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=FzgT0uzc;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVoMJLjv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF85606E949;
-	Wed, 16 Dec 2026 10:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF85606E949
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140A2606A31F;
+	Wed, 16 Dec 2026 10:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=FzgT0uzc
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jq94V2J5wzjw;
-	Wed, 16 Dec 2026 11:23:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416634;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Aoh+AT3aO70DBa7VnvQEXYGStLMTA8XlYzHGfcJa3EU=;
-	b=FzgT0uzcuuYH8vGQ4SUAg9CeP37nmgS6jMuRX4kwMJEkiCud9x1m8HVk3IdxpOyfhDKMoS
-	f51TtRWTJIgCVR5vcvyPnZfuc56ePwa/V3O3LPkwEyUZzJSy/pn1s38f3OAbtR68rOE+5z
-	p7z9RboLYoEWaVPm3wuk0M6p4Fidyq/Ev86wKJ68lHaJXLYfaohlRC4A/RLRzFnN15w4x5
-	BtEQPdRjNREt6z4Nfmmbk77Kg/Vfynfe3NK0zIAFSTtwATNlqBlJiNKJV7/2GceaSXPnyf
-	Drt9ftHbAabMzxoLPuo80iKm8gImDEpXRY6kwsfJiGzu2KRX1Cmw6rvbnnI32w==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v9 2/6] igb: resume the device before changing XDP or XSK settings
-Date: Wed, 16 Dec 2026 11:23:40 +0100
-Message-ID: <20261216102346.2580138-3-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
-References: <20261216102346.2580138-1-antonio@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVoMJLjv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC18E1F01568;
+	Wed, 16 Dec 2026 10:24:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797416696;
+	bh=7jXzoLt7zxEdqvUBPpztxSiwG+xN4Dg53gS070g0Tkw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OVoMJLjvRxRdjdmk27mh/73vXRnUHwMPSdPLC7dLhzOTlEyXe+BWAb7xrRdEPYsXo
+	 szBaZCs94vjOdJh/IAXrnD0RC3b71Xu5EBhydUIqADmy3uxSrhgnhREV7Dia+dQKL8
+	 rnIZqDX8fkWXiZ0gmUf5eFPuTIV7HGC9d8bD5ghpGIP3hRmOiWeWk3up5D2kGv64yV
+	 2jkuSOc+K01KR0aXESrl6qvDBH8QgzcDS9szsBoY96IjrlEck2ljE0q/pCMTOjZ8uC
+	 SisxCL+36WSb13HWv5C8BqMNg7BANMNV0Q+PnZCyW4jziDyt3kXgb8TUEkmzcxR/5B
+	 I3naa11icZPxw==
+Subject: Re: [PATCH net-next v3 02/10] net: pse-pd: Add a voltage check to
+ avoid integer overflow
+From: netdev-bot+sashiko@kernel.org
+To: kory.maincent@bootlin.com
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+Date: Wed, 16 Dec 2026 10:24:55 +0000
+Message-ID: <179741669528.3136.458640254731130167@kernel.org>
+In-Reply-To: <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
+References: <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,292 +66,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq94V2J5wzjw
 
-igb_xdp() can run while the device is runtime suspended or resuming,
-and __igb_resume() rebuilds the queue counts and the rings without
-RTNL. igb_xdp_setup() and igb_xsk_pool_setup() can then see no rings,
-or a queue count whose rings don't exist yet (NULL dereference), or a
-NAPI that isn't enabled yet (napi_disable() never returns). Changing the
-XDP program of a runtime suspended device also opened it twice, leaking
-its rings and leaving IRQs requested for freed q_vectors.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Resume the device for the duration of igb_xdp(), as ethtool does. A
-runtime resume can't take RTNL, and one that failed can be retried
-without it while igb_xdp() runs, so serialize igb_xdp() with the ring
-rebuild of a runtime resume through a new mutex, rpm_lock, taken after
-RTNL. A system resume now takes RTNL before rebuilding the rings. This
-needs "igb: don't wait for RTNL when runtime suspending", so that a
-runtime suspend doesn't wait for RTNL.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-If resuming fails, the rings don't exist, or have no resources and their
-NAPIs were never enabled: don't touch them when disabling an XSK pool,
-and refuse to enable one. igb_close() doesn't close the device then, as
-it's detached: only update the software state when changing the XDP
-program.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Rings that a resume allocated while the interface is down aren't
-configured yet, so they don't know their Rx buffer size, and removing a
-program, or adding one with an MTU that needs 3K buffers, failed. Check
-the frame size only when adding or replacing a program, and for any ring
-without resources against the largest buffer it can get, also when
-changing the MTU.
+- [Medium] The new 'ret < MIN_PI_UV' checks (MIN_PI_UV = 44000000 uV,
+  include/linux/pse-pd/pse.h:20) are about 1000x stricter than the…
+- [Medium] net: pse-pd: unratelimited dev_err() in
+  pse_pi_get_current_limit()
+- [Low] The commit message names the wrong overflow sites.
 
-PCI error recovery, which also detaches the device, isn't changed.
+--
 
-Tested with the 82576 emulated by QEMU by closing a zero-copy AF_XDP
-socket and attaching an XDP program while the device is runtime
-suspended; the latter no longer warns in __netif_napi_del_locked()
-because of the double open. Also, with a test hook making the open fail
-on resume, by closing a socket and changing the XDP program after a
-failed resume, and by removing and adding a program that needs 3K
-buffers while the interface is down and runtime suspended. The races
-themselves weren't reproduced.
+net: pse-pd: Add a voltage check to avoid integer overflow
 
-Fixes: 9cbc948b5a20 ("igb: add XDP support")
-Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
----
-v9: moved before the XSK ring patch, so that a backport doesn't need it
-(Sashiko); a new mutex, rpm_lock, serializes igb_xdp() with the ring
-rebuild of a runtime resume, as a failed resume can be retried without
-RTNL meanwhile (Sashiko); a system resume takes RTNL before rebuilding
-the rings; the message describes what the double open did (Sashiko);
-this patch needs patch 1
-v8: only update the software state after a failed resume (rings
-without resources), and leave PCI error recovery as it was, as v7
-replaced its double open with an out-of-bounds write (Sashiko); check
-rings without resources against the largest buffer they can get, also
-when changing the MTU, as v7 refused an MTU that needs 3K buffers
-(Sashiko); fix a comment in igb_xdp() (Sashiko)
-v7: igb_xdp_setup(): only update the software state on a detached device
-(failed resume, PCI error recovery), and only check the Rx buffer size
-when adding or replacing a program (Sashiko)
-v6: handle a failed resume: skip rings without resources, refuse to
-enable a pool or add an XDP program, and only update the software state
-when removing or replacing one (Sashiko); dropped Janis's Reviewed-by
-v5: new patch (Sashiko)
+This patch adds a MIN_PI_UV (44 V) lower bound on the PI voltage read in
+pse_pi_get_current_limit(), pse_pi_set_current_limit() and
+pse_ethtool_set_pw_limit(). Readings below the bound return -ERANGE. The
+goal is to avoid an int overflow when mW is converted to uA at very low
+voltages.
 
- drivers/net/ethernet/intel/igb/igb.h      |  6 ++
- drivers/net/ethernet/intel/igb/igb_main.c | 86 +++++++++++++++++++----
- drivers/net/ethernet/intel/igb/igb_xsk.c  | 14 +++-
- 3 files changed, 91 insertions(+), 15 deletions(-)
+Link: https://lore.kernel.org/all/179686506770.3148.2838849342671972061@kernel.org/
 
-diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
-index 55c542f..edba496 100644
---- a/drivers/net/ethernet/intel/igb/igb.h
-+++ b/drivers/net/ethernet/intel/igb/igb.h
-@@ -678,6 +678,12 @@ struct igb_adapter {
- 	spinlock_t vfs_lock;
- 
- 	struct work_struct rpm_retry_task;
-+
-+	/* Held by a runtime resume, which can't take RTNL, while it rebuilds
-+	 * the rings, and by the RTNL holders that use them while the device
-+	 * may be resuming. Lock order: RTNL, then rpm_lock.
-+	 */
-+	struct mutex rpm_lock;
- };
- 
- /* flags controlling PTP/1588 function */
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 40affe4..2398ddd 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -2887,6 +2887,16 @@ static int igb_setup_tc(struct net_device *dev, enum tc_setup_type type,
- 	}
- }
- 
-+/* The largest Rx buffer that igb_set_rx_buffer_len() can choose */
-+static unsigned int igb_rx_max_bufsz(struct igb_adapter *adapter)
-+{
-+#if (PAGE_SIZE < 8192)
-+	if (!(adapter->flags & IGB_FLAG_RX_LEGACY))
-+		return IGB_RXBUFFER_3072;
-+#endif
-+	return IGB_RXBUFFER_2048;
-+}
-+
- static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- {
- 	int i, frame_size = dev->mtu + IGB_ETH_PKT_HDR_PAD;
-@@ -2895,15 +2905,32 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- 	bool running = netif_running(dev);
- 	bool need_reset;
- 
--	/* verify igb ring attributes are sufficient for XDP */
--	for (i = 0; i < adapter->num_rx_queues; i++) {
-+	ASSERT_RTNL();
-+	lockdep_assert_held(&adapter->rpm_lock);
-+
-+	/* After a failed resume the device is detached and its rings have no
-+	 * resources, and igb_close() wouldn't close it: only update the
-+	 * software state
-+	 */
-+	if (running && !netif_device_present(dev) &&
-+	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
-+		running = false;
-+
-+	/* verify igb ring attributes are sufficient for XDP when adding or
-+	 * replacing a program. Rings without resources, e.g. allocated by a
-+	 * resume while the device is down, aren't configured yet: they get
-+	 * large buffers if needed then.
-+	 */
-+	for (i = 0; prog && i < adapter->num_rx_queues; i++) {
- 		struct igb_ring *ring = adapter->rx_ring[i];
-+		unsigned int bufsz = ring->desc ? igb_rx_bufsz(ring) :
-+						  igb_rx_max_bufsz(adapter);
- 
--		if (frame_size > igb_rx_bufsz(ring)) {
-+		if (frame_size > bufsz) {
- 			NL_SET_ERR_MSG_MOD(bpf->extack,
- 					   "The RX buffer size is too small for the frame size");
- 			netdev_warn(dev, "XDP RX buffer size %d is too small for the frame size %d\n",
--				    igb_rx_bufsz(ring), frame_size);
-+				    bufsz, frame_size);
- 			return -EINVAL;
- 		}
- 	}
-@@ -2942,16 +2969,32 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- {
- 	struct igb_adapter *adapter = netdev_priv(dev);
-+	int err;
-+
-+	/* The rings only exist while the device is resumed, and a runtime
-+	 * resume rebuilds them holding rpm_lock. If resuming fails, the device
-+	 * stays detached, with rings that have no resources: igb_xdp_setup()
-+	 * and igb_xsk_pool_setup() check for that.
-+	 */
-+	pm_runtime_get_sync(&adapter->pdev->dev);
-+	mutex_lock(&adapter->rpm_lock);
- 
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
--		return igb_xdp_setup(dev, xdp);
-+		err = igb_xdp_setup(dev, xdp);
-+		break;
- 	case XDP_SETUP_XSK_POOL:
--		return igb_xsk_pool_setup(adapter, xdp->xsk.pool,
--					  xdp->xsk.queue_id);
-+		err = igb_xsk_pool_setup(adapter, xdp->xsk.pool,
-+					 xdp->xsk.queue_id);
-+		break;
- 	default:
--		return -EINVAL;
-+		err = -EINVAL;
- 	}
-+
-+	mutex_unlock(&adapter->rpm_lock);
-+	pm_runtime_put(&adapter->pdev->dev);
-+
-+	return err;
- }
- 
- int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
-@@ -3428,6 +3471,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	INIT_WORK(&adapter->reset_task, igb_reset_task);
- 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
- 	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
-+	mutex_init(&adapter->rpm_lock);
- 
- 	/* Initialize link properties that are user-changeable */
- 	adapter->fc_autoneg = true;
-@@ -6715,8 +6759,10 @@ static int igb_change_mtu(struct net_device *netdev, int new_mtu)
- 
- 		for (i = 0; i < adapter->num_rx_queues; i++) {
- 			struct igb_ring *ring = adapter->rx_ring[i];
-+			unsigned int bufsz = ring->desc ? igb_rx_bufsz(ring) :
-+							  igb_rx_max_bufsz(adapter);
- 
--			if (max_frame > igb_rx_bufsz(ring)) {
-+			if (max_frame > bufsz) {
- 				netdev_warn(adapter->netdev,
- 					    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
- 					    max_frame);
-@@ -9633,9 +9679,19 @@ static int __igb_resume(struct device *dev, bool rpm)
- 	pci_enable_wake(pdev, PCI_D3hot, 0);
- 	pci_enable_wake(pdev, PCI_D3cold, 0);
- 
-+	/* Don't let RTNL holders that use the rings (e.g. XDP and XSK changes)
-+	 * see them being rebuilt. A runtime resume can't take RTNL, as RTNL
-+	 * holders resume the device synchronously: it takes rpm_lock instead.
-+	 */
-+	if (rpm)
-+		mutex_lock(&adapter->rpm_lock);
-+	else
-+		rtnl_lock();
-+
- 	if (igb_init_interrupt_scheme(adapter, true)) {
- 		dev_err(&pdev->dev, "Unable to allocate memory for queues\n");
--		return -ENOMEM;
-+		err = -ENOMEM;
-+		goto unlock;
- 	}
- 
- 	igb_reset(adapter);
-@@ -9651,14 +9707,16 @@ static int __igb_resume(struct device *dev, bool rpm)
- 
- 	wr32(E1000_WUS, ~0);
- 
--	if (!rpm)
--		rtnl_lock();
--	if (!err && netif_running(netdev))
-+	if (netif_running(netdev))
- 		err = __igb_open(netdev, true);
- 
- 	if (!err)
- 		netif_device_attach(netdev);
--	if (!rpm)
-+
-+unlock:
-+	if (rpm)
-+		mutex_unlock(&adapter->rpm_lock);
-+	else
- 		rtnl_unlock();
- 
- 	return err;
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index ce4a7b5..39c0858 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -110,6 +110,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
- 	    qid >= netdev->real_num_tx_queues)
- 		return -EINVAL;
- 
-+	/* After a failed resume the rings have no resources */
-+	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
-+		return -ENODEV;
-+
- 	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
- 	if (err)
- 		return err;
-@@ -148,7 +152,12 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
- 		return -EINVAL;
- 
- 	rx_ring = adapter->rx_ring[qid];
--	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
-+	/* After a failed resume the rings don't exist, or have no resources:
-+	 * skip them
-+	 */
-+	if_running = netif_running(adapter->netdev) &&
-+		     igb_xdp_is_enabled(adapter) &&
-+		     qid < adapter->num_rx_queues && rx_ring->desc;
- 	if (if_running)
- 		igb_txrx_ring_disable(adapter, qid);
- 
-@@ -169,6 +178,9 @@ int igb_xsk_pool_setup(struct igb_adapter *adapter,
- 		       struct xsk_buff_pool *pool,
- 		       u16 qid)
- {
-+	ASSERT_RTNL();
-+	lockdep_assert_held(&adapter->rpm_lock);
-+
- 	return pool ? igb_xsk_pool_enable(adapter, pool, qid) :
- 		igb_xsk_pool_disable(adapter, qid);
- }
+> The calculation of uA in pse_pi_get/set_current_limit() can overflow an
+> int if the power is at its maximum of 99900 mW and the voltage is below
+> 46.5 mV.
+
+[Severity: Low]
+Are these the right functions to name here?
+
+pse_pi_set_current_limit() does not calculate uA. It calculates mW from
+max_uA:
+
+	tmp_64 = ret;
+	tmp_64 *= max_uA;
+	/* mW = uA * uV / 1000000000 */
+	mW = DIV_ROUND_CLOSEST_ULL(tmp_64, 1000000000);
+
+Earlier in the same function, max_uA is capped at MAX_PI_CURRENT. A low
+voltage only makes the result smaller, so this path cannot overflow.
+
+Two places calculate uA = mW * 1000000000 / uV:
+pse_pi_get_current_limit() and pse_ethtool_set_pw_limit().
+
+pse_ethtool_set_pw_limit() is reached from ethtool netlink with pw_limit
+capped at MAX_PI_PW (99900 mW). That matches the numbers in the message,
+but the function is not mentioned.
+
+Could the commit message name pse_pi_get_current_limit() and
+pse_ethtool_set_pw_limit() as the overflow sites? It could then describe
+the new check in pse_pi_set_current_limit() as something other than an
+overflow fix.
+
+> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+> index ae31175921a07..515a0e0026cb9 100644
+> --- a/drivers/net/pse-pd/pse_core.c
+> +++ b/drivers/net/pse-pd/pse_core.c
+
+[ ... ]
+
+> @@ -1976,6 +1986,10 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
+>  			       "Error reading PSE voltage");
+>  		return ret;
+>  	}
+> +	if (ret < MIN_PI_UV) {
+> +		NL_SET_ERR_MSG(extack, "Voltage too low");
+> +		return -ERANGE;
+> +	}
+>  	uV = ret;
+>  
+>  	tmp_64 = pw_limit;
+
+[Severity: Medium]
+Can this message be triggered at will by an unprivileged user?
+
+pse_pi_ops always sets .get_current_limit, so the regulator core
+exposes the microamps attribute for every PI regulator. That attribute
+is DEVICE_ATTR_RO(microamps), mode 0444. microamps_show() calls
+_regulator_get_current_limit(), which ends up in
+pse_pi_get_current_limit().
+
+With this patch, every read with a non-zero voltage below MIN_PI_UV
+logs "Voltage too low" through dev_err(). As noted above, pd692x0 and
+si3474 report a per-port measurement. An idle, discharging or
+classifying port can stay in that range for a long time. A loop
+reading /sys/class/regulator/regulator.N/microamps would then flood
+dmesg and the journal, limited only by the speed of the controller
+bus.
+
+The existing "Voltage null" dev_err() already behaves this way for
+0 V readings. The new check widens that from a single value to almost
+the whole range below 44 V.
+
+-ERANGE is already returned to the caller. Would dev_err_ratelimited()
+or dev_dbg() be enough here? The same question applies to the copy in
+pse_pi_set_current_limit(), although that path cannot be reached from
+the read-only sysfs attribute.
+
+[Severity: Medium]
+Is 44 V the right bound for this check? The uA overflow only happens
+below about 46.5 mV. With MIN_PI_UV set to 44000000, every non-zero
+reading below 44 V now gets -ERANGE. That applies here, in
+pse_pi_get_current_limit() and in pse_pi_set_current_limit().
+
+Several pi_get_voltage() implementations return a per-port measurement
+rather than the supply rail.
+
+pd692x0_pi_get_voltage() returns the PD692X0_MSG_GET_PORT_MEAS value in
+0.1 V units. It has no fallback for idle ports.
+
+rtpse_mcu_port_get_voltage() falls back to the 54 V nominal rail only
+when the reading is exactly 0 V:
+
+	 * Idle ports measure 0V, which the core rejects when turning a power
+	 * limit into a current limit. Fall back to the nominal rail so a limit
+	 * can be set before a PD is attached.
+	 */
+	if (!uV)
+		return RTPSE_MCU_PSE_VOLTAGE_UV;
+
+si3474_pi_get_voltage() returns the voltage of the first enabled
+channel. Only tps23881 reads the VPWR input rail.
+
+A port can read non-zero but below 44 V, for example during detection or
+classification, during inrush, or while it is still discharging. In that
+case, does the ethtool c33 power limit set now fail here, before
+pse_pi_update_pw_budget() and regulator_set_current_limit() run? That
+would leave the limit unprogrammed.
+
+For realtek-pse-mcu, such a reading also skips the 0 V fallback above.
+That seems to go against the driver's stated intent to allow setting a
+limit before a PD is attached.
+
+The regulator current limit get and set paths would also return -ERANGE
+and log "Voltage too low" for readings that used to give a valid value.
+The get path is reachable through the sysfs microamps attribute.
+
+On the get path, the newly failing range is roughly 46.5 mV to 44 V. The
+set path was already limited by the MAX_PI_CURRENT check. There the new
+range is, for example, about 8 V to 44 V for a 15.4 W limit.
+
+The set path reads the voltage twice, once here and again in
+pse_pi_set_current_limit(). That may be a reason to require a sane
+operating voltage. If that is the intent, could the commit message
+describe this as a new minimum voltage policy? It could also mention the
+effect on drivers that report per-port voltages.
+
+Otherwise, could the bound be sized to the arithmetic limit, or could a
+nominal rail fallback be used?
+
+Later patches in this series move the conversions into pse_mW_to_uA()
+and pse_uA_to_mW(), but they leave the three MIN_PI_UV checks unchanged.
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-feat_tps23861-v3-0-a6c9edeaf9e8%40bootlin.com
