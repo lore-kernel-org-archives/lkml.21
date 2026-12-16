@@ -1,109 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380202;
-	b=vXYy7e62a65wOo5594SYY7z41ejVGodM30rkfIBVvOZdWqXQMNQywuA8VvwZMx2p/P4n
-	 iG63Ki7cVUOH/j9kEOw5Ptqa6d9J3ExJmDF09x0+R5Vx2MikqU8wHNMOE86088s6Phi/K
-	 mNkJ/BPd3oRNrIla/OOT49VPtAchzAtMwmJ7+mxbhsOIO0n899I6YF4IglXNZf4eP5Pm0
-	 u6mlHURFzcYT6gyQS8QdElp783oz2+R4QhZz5g+pB65yDqCSolw6DxZKZabjG7L8m7sNf
-	 Y61c9R7JfB1y1KHNmNFqqHVVjflmXB3qMp2eC27Pi4yxt9BWcoatxAT92xSUPMERskA==
+	t=1797380205;
+	b=u8n5Ba/hcAxJIW+vjuxU5ANkEk6xqu7tDrqyqabGEUCqyoH5qTxlVYwdd16dnYhMrlZO
+	 6bsJRgeVY9CnVu9jZh9SiHY8ijeCQ6UbnUNGRp6E1W5TBRPNWdX6cRD5RVglqmvGxxF+R
+	 WFAXjtHCi0HNENeUabau9/HoUrYoQt4eOkOt95AbHmxDjOfKgEUy95Q0UkODpbHZwRp+H
+	 jIdwbhPVdmxi6iwxqsr/cvFGxzpgZLkLhCzkeZoVu8GGPxHlION4UxWu2euErywOj9vsG
+	 +yqLyXsIZHvxCmf2jPK5YxbmUy0fTzSJOyn5SSyys8zZuFrWV/TRB+f9+KmOJ6+ZDxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380205;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qgORKOu3stJUB5O9+Kr1DbJL/FKTbt23O6j7hO/gEa4=;
-	b=J5EySt19JDjjZ8yF0BR8KUUZJrYvaniRVwFpH8S+ARsw7t5/pIdwvS3IBLJltK+cbrxc
-	 aG5CaTm8iQOI/dnJBpavPy6WMFacmVitZ/LECeWP/oERGRFwmuzW1z2qiVtbixqp8jpZh
-	 baP3nR1n4HLCJzXMVxYuvAMbcQkEmPT2lR1JfdLMeAX4B0iCvGk7VmFj6hLad6nh9lBmo
-	 NqAEQOirFBmdcfFzoovGoeSeHCKNOzjYU1RVhAfImb33SCtyTRdWhrpZjDsSC5UouFPe+
-	 CD5NatIJDnmyT1f/R9HFv5BWq73EeTkWnn+iZNN4D8RYbh7UMxk8UsSEuuE5jhdhiBw==
+	bh=WyPBH39w6RN6jYOX4cg5sNV99GF9zvlSPyViJFleuJA=;
+	b=Kxsp/3tgsD9N+7+VVIvbVecomOfyOxoGot7C+Q5qtt4qGz1ITUcv/kpzWikFidnam0vu
+	 W+gv/EVJe6K7U0HygXLHrtqKKlmYzykhBUjW4Kcs/O3L6dk0L9Q5iUyO03gF/EXv11HBk
+	 L99BS1r3TMu+Xf8d5F0Apvj00yiSgpDWo7N5B3tFU5T5vLRyeuTpr87shaaalnJikqfr4
+	 LdHFmtW6msKgk6ckpSfGGYjgst0ZX/mDizg7RnnIKg3Ge1US9bSE8nnm8bIa0f4wv1uRh
+	 QCxLpLmE6cCGXHZ4vIzquRCiV/T9xePIeqIVmtqCI2zpYDgnopnPjnTrbmyPGapVe5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GPoNAuEU;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Oc8ALBkH;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HTxLUwPn;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=DZ6E96OM;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7812F606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7812F606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2514F606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2514F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GPoNAuEU;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Oc8ALBkH
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HTxLUwPn;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=DZ6E96OM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797380200;
+	s=mimecast20190719; t=1797380204;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qgORKOu3stJUB5O9+Kr1DbJL/FKTbt23O6j7hO/gEa4=;
-	b=GPoNAuEU0N7xKcwFPd9nGmDmXcOFYdfZ1wy2ePxix7qd51EaahJCGG37EKFUs+BdFMW9NW
-	E7nqCASSkehzapk/QvFHAx2iPlXG77WcB6hk1YoHddAmTOj01MzREgTXfdZS0eCq2QXRVo
-	Kbk5R19+XkE0hgRKEq+0coc5D5EmAQc=
+	bh=WyPBH39w6RN6jYOX4cg5sNV99GF9zvlSPyViJFleuJA=;
+	b=HTxLUwPnpeamLttBQ/13LbwoDkrIq1971Wu7dRaxKFlxeOnEb7intdQVPHrf5rbl3fabBK
+	7M8BDz47zAbNNE78bMB4KuEwt4602LnYxKrSiXDRs4/+mSpXkrghsh1QZ/nrPnbXY+iNrs
+	vd0+jyzeClM+uDDcnGbBaGvporNQlKc=
 Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
  [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-695-DasPBDo9N_iBWGKOQotvKw-1; Wed, 16 Dec 2026 00:16:39 +0000
-X-MC-Unique: DasPBDo9N_iBWGKOQotvKw-1
-X-Mimecast-MFC-AGG-ID: DasPBDo9N_iBWGKOQotvKw_1797380198
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a65fca25so1705595eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:16:39 -0800 (PST)
+ us-mta-126-ETUZej6JPzeU4lfdTOG07A-1; Wed, 16 Dec 2026 00:16:42 +0000
+X-MC-Unique: ETUZej6JPzeU4lfdTOG07A-1
+X-Mimecast-MFC-AGG-ID: ETUZej6JPzeU4lfdTOG07A_1797380201
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-375bac6bd21so1399620eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:16:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797380198; x=1797984998; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797380201; x=1797985001; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qgORKOu3stJUB5O9+Kr1DbJL/FKTbt23O6j7hO/gEa4=;
-        b=Oc8ALBkH7/gX49INgJxCIe6g8OM9tyQeCik1ZqxwmTDXw6nwWIaA8LQUlUkItkgtMf
-         FgD3R1t2I5EU21wkncJiuDBC0iFh3vV4Q/FUniK8uFipnhoIb79NA1aVVnaoOFWNQ9Q5
-         F6OEhq1V1TKl53UOUHx7rOHuMa3wNX0wwpAsIBHMknaJiB3Pxki+tn1ouwH7r78/MxHN
-         fB4G1HYVqKyGV4mctGr4ch+JF53IAVpxjhDr6lvzYrCovnVd7g1bMZIl63RaD295VCcb
-         mboPx61c276/MYMaLNVnDkTbaJU99/xhrawi/wnIFwTkrrbDpCl5ftljjoDBnGMzqeTm
-         44+w==
+        bh=WyPBH39w6RN6jYOX4cg5sNV99GF9zvlSPyViJFleuJA=;
+        b=DZ6E96OMzX5/bJ9Gn8cj7P05Dz9N20sgCOuVo7KE6qL2phvO/EU9Xbv6yysiZQM9x1
+         bef1z4rsbmtQs5I73J0s/lLv9jhT+KI6LKjdKBNJ9U0a4DwT15OH4Esv2sssMFG4VDcQ
+         h27i3SkH6duX8gea3DEf+Gre7iNHHHn42gidsg0XZ/LognBRMzJxqU/MSLyMFZcDCTiX
+         9RVlrcGXt30BjHyArdpwKSHjcDEno7AYw+W8hEgYPWF0910ygj7sp/6c5oGrH6dBckGh
+         kO3ft4g2San9MrfPGGTF5q1gXKZWaYbL34R8toUf0EzlQv7A+v3rWvWVyuPGMt34Kv0x
+         GSPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797380198; x=1797984998;
+        d=1e100.net; s=20260707; t=1797380201; x=1797985001;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qgORKOu3stJUB5O9+Kr1DbJL/FKTbt23O6j7hO/gEa4=;
-        b=mYzbBIZQRrLagiyxJHlgoCxsOEMmWNCzKEZ0u9t0e+ZjUIiu0wE2WJDtzXbOpnaQOs
-         mP8XS5xucXQ6GF4ZIgaf9zknZDnaUqnPyw1WS9nxhcnfkceHxZNQvFHvX+5N/dRW5HD0
-         0lo/MFRzwV5ANkR7dPsBCaz8JqH7qtjo6DtCXOX5F3BqMGxlGgO8qw9OQFyoXOAAGwif
-         qZ9v7QPNfH4gcN8P46+ltSkZ4dSU+jXJCoNatsz1vglwClGK9uj1zW83KXvXWvb283oc
-         TQo4VdAGIALwvVT54AvTMJPwjpDjccZyT0I60x1rELy8HDfnh2DtnhtpVlziUZdYteM5
-         cF5Q==
-X-Forwarded-Encrypted: i=1; AL+hErHc6dUfgAV9W21LXnShWKBNhuXJ0NL8UNFhslzHK+MMvuBwJ0asp8CbRaOUVqErqiVV4+cy44hCwYB8org=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyNZhEyjrDVQxYssit5Wd4COAAzBVgdRHNyfLeUrZh77hn9wiR
-	sX7L0DDA257yGsgpwYnXCmDWoiqPzFaU8oPl0rl3XYlt7OgRyYcif5MTmde/xkhc/0JTEPbtymy
-	jDYplNvb3UKXWyxL1bXoSkOfJrBH4Z/wspvhCHku9k2Z7LYvpDnrBo1bs0jiM+8R8qw==
-X-Gm-Gg: AZFdTZehCg/7j+5YDo7kRMoVl2pKcW33et4k6YqBaqIQR2Agg8w9V89b2nnX94wcpOZ
-	oGKqhOffBGnxnbvXfrBtC1XcAoqBfmGHUm6s8gpUSEMRwZOzgt8D+HL1PbYumZMk9olZXCLWElK
-	vtUcMXyQ6gy7Y3qCmhkoYO1gVZf71Z4xOkHD9gRaoAOwF4RJ5yqiWOXjq1vHyPFruoXlvxb1vsv
-	Lfo4KjtB3pUZYogIXjB0WoDWsEhJJ2wTQG5zOtXZjUwrNJCtZ9bINlYc5EnXSoYahcV8VvnXgor
-	fZP4nfZy4qov/yYN0hZiTz5TSEKDb1fIAq0Z0r22YEQTZLNltx8cWYUZoqciCY4cSxrdBEFNbIz
-	w64kP75N0zfQvYdtt1GscKvhl6zbq2gdarHXmw27uEN/ltClkg/Casy6Bxz1qZq6ounRoserHFw
-	TPSghLRWvYvvidKkvxK9yxAhdVuM8=
-X-Received: by 2002:a05:7300:730e:b0:38a:45de:f6dc with SMTP id 5a478bee46e88-38a577b9953mr454190eec.22.1797380197843;
-        Tue, 15 Dec 2026 16:16:37 -0800 (PST)
-X-Received: by 2002:a05:7300:730e:b0:38a:45de:f6dc with SMTP id 5a478bee46e88-38a577b9953mr454156eec.22.1797380197253;
-        Tue, 15 Dec 2026 16:16:37 -0800 (PST)
+        bh=WyPBH39w6RN6jYOX4cg5sNV99GF9zvlSPyViJFleuJA=;
+        b=tPh3Yza9vzi/OUzkdcn24dWMNvLl8DI2HgUJPlrsFteizA09xuXb3/EGvzKoOnsKFF
+         Lxf3l4njuGfpd+5xm8/blrV1MV/SMl3Nel/EwWbawIBLGpY8Mp4XtN2ky8EA50DfTmAL
+         aVktHEGaP2D4z8/r4k4oea1VyAMjY/Lq1VZjxmA59d0vg71wgKnMcufLDtRX79pyP5K1
+         RszfpZUZEGbtx6To/QxqJb6EufnXZE+8MjiXKvAJAg71ZTduZGZlTl5FqBIxHhTFyyao
+         jJtdqnKe3kGpEaCFB7zEqDcpG74/c1JmNyCknnE+/3QyOd0UUutEYOuTvHQXrq6ikvc+
+         F9XQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2t1HJFe2mYTZKKF7WFd7sIgihf737dEVqu2hVDUp3/IxrpCEnWQQeGaiZ/GybxGas4lZLJXjdbJqPznc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVFz9qx6gNHhxvfEZka2ojbteocNJ6vom7HZHqjTDhgJiKAOPe
+	AVArjgseTAA6+msvSzYNGEUYJ8QqWyYr0D2TMFRw85TM11iVurrvReJ5typSCn4hsw0WlF9ajCW
+	mU+RBMpMsMTPqxmD/cneG3KvzdDrauGre7SHd8tyu6i+GqKH8acRuKiII0gW9oeGATw==
+X-Gm-Gg: AZFdTZesZc5e7q4OcPkO5hAG5Ae5s/peX4vaw9gHcI3Etrap/ZvZ0vzQS8IAwGYViEl
+	/u+mD2K/M4GaRhvpKz8ODvuz6/tbY1xWI5DxMryFDDEsooENMIDYvtvM5TRqjCTCEI8HVE9cZCm
+	T7c66Ycjn2pHkroJOajYxqnnA+2Yua+q2dp994yBFOkiCZU3Tn6Ehk1kpk43KkHt9W3ejCQec3j
+	2oaOBhYE6eeGVUCum4WQ3yZs6vbAsJpEW0CgJSaFMpKngnHcCKFNcaoWY/jKEB4sTmXP3/1XSHO
+	c6aYFt6Nx9CcTOzK3Opnf20dy36W7V/tc3IPsn1Xx4DqAM0Iay1fNi4CoAuoG8rUtievZyDI+2T
+	FUZ1lgkSF1zpOkQv0YVit89YDKEyx7WetB3/n/b+KLH8+q4Tgw8s9oLhJdLC2vAZW7BJ62jfpgN
+	3qTWe+5tAlC93Br+AEKnVuTSSt4oc=
+X-Received: by 2002:a05:7301:1689:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38a578f5068mr448687eec.1.1797380201123;
+        Tue, 15 Dec 2026 16:16:41 -0800 (PST)
+X-Received: by 2002:a05:7301:1689:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38a578f5068mr448611eec.1.1797380200425;
+        Tue, 15 Dec 2026 16:16:40 -0800 (PST)
 Received: from bmasney-x1.rmtuswv.csb ([69.43.42.202])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7884798eec.6.2026.12.15.16.16.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7884798eec.6.2026.12.15.16.16.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:16:36 -0800 (PST)
+        Tue, 15 Dec 2026 16:16:39 -0800 (PST)
 From: Brian Masney <bmasney@redhat.com>
-Date: Tue, 15 Dec 2026 19:15:58 -0500
-Subject: [PATCH v2 2/3] dmaengine: convert to
- subsys_platform_driver_probe()
+Date: Tue, 15 Dec 2026 19:15:59 -0500
+Subject: [PATCH v2 3/3] dmaengine: fsldma: convert to
+ subsys_platform_driver()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,7 +115,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-dmaengine-subsys-v2-2-3b1313a6c2cd@redhat.com>
+Message-Id: <20261215-dmaengine-subsys-v2-3-3b1313a6c2cd@redhat.com>
 References: <20261215-dmaengine-subsys-v2-0-3b1313a6c2cd@redhat.com>
 In-Reply-To: <20261215-dmaengine-subsys-v2-0-3b1313a6c2cd@redhat.com>
 To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
@@ -136,58 +136,53 @@ Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org,
  linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
  Brian Masney <bmasney@redhat.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.17-dev-7ca47
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1446; i=bmasney@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1269; i=bmasney@redhat.com;
  s=20250903; h=from:subject:message-id;
- bh=glb1tefg6tnOrey05WgYD/KGe8MNed3/UOoj5APyEcw=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIVbwRPk/YrvNO0fANbaMPFsw9vvPjpPCnUZvW/tjdr5
- I8YXJJw6ihlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiG5kZ/ulum3//9f5ixfLF
- /Q01n96z3D/8ovPmmtCIV69M9uvt9Whj+F8ixjB3jm9y150ZUZ/F9iw2/eF/ueFgkN+j3K1mr3u
- THjMAAA==
+ bh=4Tmbu8lGeQaZL/DXr9wvzNR0+qaGHWPJMjK4TlBKq70=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIVb4QG5r66VrA5f96L1WGf/Z6sk9E6U//xR8Syp5Hfp
+ 2/gWFNW0lHKwiDGxSArpsiyJNeoICJ1le29O5osMHNYmUCGMHBxCsBELt1m+Gdr3rh2BVfQyl+Z
+ JxtP/OW6G6+itnFD7H5jmfiSswVed7YwMsyze5x917hou7f5i7erNnU13fY/v3DS0WWhT3dMVfy
+ b+JIRAA==
 X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Reduce boilerplate code in these drivers and convert them over to use
-the macro subsys_platform_driver_probe().
+Reduce boilerplate code in this driver and convert it over to use
+the macro subsys_platform_driver().
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Note that this driver previously displayed a log message during init
+time, and this change drops that message.
+
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
- drivers/dma/imx-dma.c   | 6 +-----
- drivers/dma/ste_dma40.c | 6 +-----
- 2 files changed, 2 insertions(+), 10 deletions(-)
+ drivers/dma/fsldma.c | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
 
-diff --git a/drivers/dma/imx-dma.c b/drivers/dma/imx-dma.c
-index ca1d08e90a06..edec09a8b4d1 100644
---- a/drivers/dma/imx-dma.c
-+++ b/drivers/dma/imx-dma.c
-@@ -1238,11 +1238,7 @@ static struct platform_driver imxdma_driver = {
- 	.remove		= imxdma_remove,
- };
+diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
+index 99a878ed1444..fd3dca7616a8 100644
+--- a/drivers/dma/fsldma.c
++++ b/drivers/dma/fsldma.c
+@@ -1431,19 +1431,7 @@ static struct platform_driver fsldma_of_driver = {
+ /* Module Init / Exit                                                         */
+ /*----------------------------------------------------------------------------*/
  
--static int __init imxdma_module_init(void)
+-static __init int fsldma_init(void)
 -{
--	return platform_driver_probe(&imxdma_driver, imxdma_probe);
+-	pr_info("Freescale Elo series DMA driver\n");
+-	return platform_driver_register(&fsldma_of_driver);
 -}
--subsys_initcall(imxdma_module_init);
-+subsys_platform_driver_probe(imxdma_driver, imxdma_probe);
- 
- MODULE_AUTHOR("Sascha Hauer, Pengutronix <s.hauer@pengutronix.de>");
- MODULE_DESCRIPTION("i.MX dma driver");
-diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 531d1066f6d1..0991f910cfcd 100644
---- a/drivers/dma/ste_dma40.c
-+++ b/drivers/dma/ste_dma40.c
-@@ -3982,8 +3982,4 @@ static struct platform_driver d40_driver = {
- 	},
- };
- 
--static int __init stedma40_init(void)
+-
+-static void __exit fsldma_exit(void)
 -{
--	return platform_driver_probe(&d40_driver, d40_probe);
+-	platform_driver_unregister(&fsldma_of_driver);
 -}
--subsys_initcall(stedma40_init);
-+subsys_platform_driver_probe(d40_driver, d40_probe);
+-
+-subsys_initcall(fsldma_init);
+-module_exit(fsldma_exit);
++subsys_platform_driver(fsldma_of_driver);
+ 
+ MODULE_DESCRIPTION("Freescale Elo series DMA driver");
+ MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
