@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407104;
-	b=3ZePsUYGymOmP4PImSq3hKzK+5OLkg5LYyZ9lTxt1Ok97S+LkYu2uX67ThuvEVcuHnNE
-	 fOIrUwJIAuzj7nVvCbcDqbIfzD4OA9BraxkXibKAf8CtCYY3pjUy4PrB7tZ/t27jQ6gm7
-	 U5C2nk7nymqxdzG+k51xlHBBbK0EYDeJph/km+/CqA3ZV+EC75EJFNEZhLDpBaLozhxqv
-	 WA9IOawwI1q3lu3+x3VKNh2W+TkTeOI4mOQXyyFNUvM8kKAxThBofpVQrVcokkWZCxH64
-	 gOCofAz0EgQK2vmA0lV6ctZgKeXrglsnxQYuUhHFqX8sFxxTdOajgDpI4vfwkJ1vhQw==
+	t=1797407107;
+	b=aWa+B8qcScp6jRdlvJISmuY/c4C0Gz6rtmuwf3uiBkpJfGrcjXS8efWtqeXGQGTjTYiK
+	 3izRU3Qno80H+K/tgZ/0wEOG/lhCFcsS1sGK2aCH+phi9wWlr23MStuR1/wRVs6WQKyNz
+	 xZDEd9aA0hOAnMXR032sxv+9GHqfQf76Dbd/QYgaUhKQJyCeI/68cqmgOgJNAiIyHABVT
+	 sJrX1y75/Noc2PftpjQwfOeGuoOkNz3QNDpsKxZs4P/XPn3p20gj0tTDmEXig6GpHe56V
+	 82yirv3gYUmhluzJgPi/oC4Blgj/qSYS1SzmZeCoSiewUqiNN16/2KygrukuBUt6VNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407107;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=RhZYWFegk4KO51hcCC1TlCMpD4QjOJ3BvU/1kbgRAko=;
-	b=Nwcmc3Q9eLzj5a+JnuoTPlY8ksWWTbxdRronfma+SXDl3h6pIrIl9fgSgIT+x0n9UWhP
-	 YD2AAhHM+O8VudYSWHcLM5wibWtlYvN76Hqo/tF8bK8kP8MhkRo/D/d4cvrhoj3oaG4ko
-	 zdbdMxFQuu184RNMbLaTEOQEHZ82id6vcoajIUsfpLMykqZAy2dLvP13xA9k5bT3jbPfK
-	 SyZgRn36uCVOE13uCXy14GriDxIputmynDh8MIXfMqcEnlHyvTU+8eJx2evuXmqIu4jTL
-	 x2+uQX4/mwdcp2AS/uRIFG9moJgijRBcbppxfNwFHj+FVThJl+/eM1IMs61lXvNuV7Q==
+	bh=o54O9zqdhq5U9PVpiDyMdxmJqUiTIW6HAkNqaG8439I=;
+	b=xnCDqt1SaUnC5tLidSUFtHPZuSSW9XGqZ9x8pjdiak9HzTUf12/if+uRUtEu28lBbq+N
+	 ws1OOe6Dwb1VT3i/zD4Iwtt5H/NBh9+N2QEzswcVqlMd7PbH7mj5U69p/2+6TZI8o+BFB
+	 Ypo/GVj0wMshB/BFFRMOYLWjLifECWFUZub0mlr74Zqno+ypxLT6qKikt0Uuuwue9BYRp
+	 nxQh1XB+RKUIviIPF47bEdqUwmjB241wcwk84i2G5L4lSNTiyFnkiIvujgmWTiyAZey4P
+	 nEHCdxS5uhnMCrytLjGboAwxGS9wWY2WgUoPW+pFsdt+megrY8vmwY494QJuM26yU2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L5+Hun2x;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Yqebu/bl";
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9D8606A32D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB9D8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A790606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A790606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L5+Hun2x
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so2042735eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Yqebu/bl
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5fdc87860so1896670c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407103; x=1798011903; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797407106; x=1798011906; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RhZYWFegk4KO51hcCC1TlCMpD4QjOJ3BvU/1kbgRAko=;
-        b=L5+Hun2xFFEH58Pm6IJfltuQ5MHvZUmrd4pM17nDWCWrhvetmE6xt5ZvxKe+AE2iIg
-         KEmWMLVVrOh5PCoxFT2YfAKkzNvXb06ksvdP0kENGfOsaK9XyAmarozYMJ+z067Glb/r
-         BrlQdID+C7PhM6YLigby6XNFwMrPJc5PzFXic1v3/qkvBF9PqCaBoQOSr5+57TPLbJTS
-         zvBln3O7qrVswzI7EGMQPtPn8DYdXlUqowEMYfMFuZRujY7Xf7D7uuy4pI8feTSJPiLz
-         dOtTe8ittRvbrirL684Dl7CfbJ9NitOjHuIfqAt747BtYEljr+xUCUWY4xFyL/xztLmc
-         icIw==
+        bh=o54O9zqdhq5U9PVpiDyMdxmJqUiTIW6HAkNqaG8439I=;
+        b=Yqebu/blsmqgExMpIZWBNmOmldb2P/OdJcnd2OA+KuY2/kvHB72BHs8EXev5zENll3
+         sv4D0i3Jj9c8DuWbEDOHhrp60ayJiJHkfYZc6Z9CZJPy/27iJsHeC2Su5yqj/Gv1CpUM
+         sQOdDHa96bqNOb3aTt7QNBH+vVWERJ/QiPlNpxg5x1x0E4lWJi2jajVVe0qG2eOmTICo
+         xUCFTvDdGqR+mlaYDaJ/2VOkDg1K9g3pK1sOoIQOz6C1pR0XfQuGpq/BBhFyBBiX2YxP
+         PrwX/gc309UKtWqymbgaoSGYzkkf3tTsadf59FwJ20zT8zTX7E2taW46Pd2MhoqJQzIp
+         G7pA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407103; x=1798011903;
+        d=1e100.net; s=20260707; t=1797407106; x=1798011906;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RhZYWFegk4KO51hcCC1TlCMpD4QjOJ3BvU/1kbgRAko=;
-        b=VUJsAhOY26PJH9d6iteqhbhEGGj0L5j/OVr6ItHZlDnGGrQjHgtGCNgnIRjCtvWT8N
-         dzTguN4vc3yN8QORVmNKQrhd4aFrc+BQgHzGog0CCrgICzhPS82oBL1R+skfUfs1LYpL
-         jsmNbVDllwxR7qXfbgZ7/7MPSRX9wl3kU0CZ9pPOGbpBMXhF80+/k+eTyZvqqlUDVSCe
-         mMuRfaOV8HLCGbz7MdsbVoefc/KD10tKnb7yp+yfnjNunBf9K34rBZqFhxElptYbRfOs
-         8bcbwP5BeMfQv8pNkYOPdAdUvfS6o/+dFEBeCDUpK/VhJrTNri2ZpvVrKRIZf8QwYymE
-         Hreg==
-X-Forwarded-Encrypted: i=1; AL+hErEbuqSkhjGncvPGcB/q5dNJLQ8OXjxwu9zBl8gTlcxTcJQC4r6pHYtEbkC3ROmxvP7pL2UGNesRHOrVX38=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHakGnpboa7g89g+hvfgRqO6byKDxXex4KBwQ+PplBQ5JvzchYl
-	0tBa7lCUvzD3hjdggI3K7IPbgxdImr6YiTefqjUZxdSvMDXOMxNlaeJd2pJxRRYFt2pMHoSTUDc
-	/KfUL/aLI0w==
-X-Received: from dycoi10.prod.google.com ([2002:a05:7301:da8a:b0:386:ad03:ac2c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6147:b0:383:1bfc:f1c0
- with SMTP id 5a478bee46e88-38a57809587mr1730325eec.32.1797407102603; Tue, 15
- Dec 2026 23:45:02 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:44:42 -0800
+        bh=o54O9zqdhq5U9PVpiDyMdxmJqUiTIW6HAkNqaG8439I=;
+        b=XOJS8GH8cujuTPR7+0RSQL+FN1YxdIi8xZ2/Cghchi4ZVirpKU3NfaThWOcb9Eh/ht
+         zovQh1CRuTvrB12eQEck+9OZnKJOlTbrVo5wmpxDEYAga4dXs6LcPQdydl+U+EVEusE1
+         8JfAOr68Z4T5ag9ljD8kv4WXrrKwhzxRmM7ccm+1qm7j0mBzAa9kfott3O6MM6u/G4aD
+         4JM96bpHwvft1s7V8iA94s150UON7uoXTl0tXY+Fl+vDBt/TNiR24WqTbRcGtJW6jC/S
+         i3CsORga/gMol/8kmSD7cwpgpHgcS5fB2cxEqiB7P3+Vsy4J3tR4/l9IiU38IMdqGTSx
+         38xw==
+X-Forwarded-Encrypted: i=1; AL+hErGukNMl/7xaxLZCU93NrV/FaiphQ4m/zHly1s+ibqNsNJUQerjsjMfyjCygHKTJrvTcs91JItL59zbRcEA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGG5eMqDEK3ND0HswFT6j3GUm+00LJa/XNOiEZUj1h8h8gJgYSA
+	PYsvFecJ2iUnH5YiLJC6EBIbvyPBAvsCLi5k6Hu37oCkzR/9RRAkrP6fiubpr63ovFH2N+udIFp
+	juAPGMYRwVg==
+X-Received: from dlgv4-n2.prod.google.com ([2002:a05:701a:cb84:20b0:1b9:6547:32d4])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4651:10b0:1b5:f642:c999
+ with SMTP id a92af1059eb24-1b85b3fc599mr1970609c88.26.1797407105898; Tue, 15
+ Dec 2026 23:45:05 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:43 -0800
 In-Reply-To: <20261216074458.971558-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216074458.971558-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216074458.971558-2-irogers@google.com>
-Subject: [PATCH 01/16] perf cpumap: Add cpu_map__filter()
+Message-ID: <20261216074458.971558-3-irogers@google.com>
+Subject: [PATCH 02/16] perf cpumap: Make cpu__setup_cpunode_map() idempotent
+ and call lazily
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -94,101 +95,86 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add cpu_map__filter() to construct a new perf_cpu_map containing only
-the non-any CPUs from an existing map that match a caller-supplied
-predicate callback. Return 0 (setting *out to NULL when no CPUs match)
-or -ENOMEM on allocation failure.
+Validate and format the sysfs node path before allocating cpunode_map so
+a path-formatting failure cannot leave an unpopulated map behind, and
+return early when cpunode_map is already initialized.
+
+Invoke cpu__setup_cpunode_map() lazily from cpu__get_node() if
+cpunode_map is NULL so callers such as event parsing can query NUMA node
+IDs without requiring an earlier explicit initialization call.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/cpumap.c | 50 ++++++++++++++++++++++++++++++++++++++++
- tools/perf/util/cpumap.h |  3 +++
- 2 files changed, 53 insertions(+)
+ tools/perf/util/cpumap.c | 35 ++++++++++++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
 diff --git a/tools/perf/util/cpumap.c b/tools/perf/util/cpumap.c
-index 23ebe9b97f8e..d9d7209fe888 100644
+index d9d7209fe888..c54a0ef778ea 100644
 --- a/tools/perf/util/cpumap.c
 +++ b/tools/perf/util/cpumap.c
-@@ -5,8 +5,10 @@
- #include "event.h"
- #include <assert.h>
- #include <dirent.h>
-+#include <errno.h>
- #include <stdio.h>
- #include <stdlib.h>
-+#include <string.h>
- #include <linux/bitmap.h>
- #include "asm/bug.h"
+@@ -639,8 +639,10 @@ struct perf_cpu cpu__max_present_cpu(void)
+ int cpu__get_node(struct perf_cpu cpu)
+ {
+ 	if (unlikely(cpunode_map == NULL)) {
+-		pr_debug("cpu_map not initialized\n");
+-		return -1;
++		if (cpu__setup_cpunode_map()) {
++			pr_debug("cpu_map not initialized\n");
++			return -1;
++		}
+ 	}
  
-@@ -216,6 +218,54 @@ struct perf_cpu_map *perf_cpu_map__empty_new(int nr)
- 	return cpus;
+ 	/* cpunode_map allocated for max_cpu_num entries; input may be untrusted */
+@@ -669,6 +671,16 @@ static int init_cpunode_map(void)
+ 	return 0;
  }
  
 +/**
-+ * cpu_map__filter() - Filter a CPU map using a predicate callback.
-+ * @cpus: Input CPU map to filter.
-+ * @fn: Predicate callback invoked for each non-any CPU in @cpus; returns %true
-+ *      to include the CPU in the resulting map.
-+ * @data: Opaque context pointer passed through to @fn.
-+ * @out: Output pointer receiving the newly allocated filtered CPU map, or %NULL
-+ *       if no CPUs matched or @cpus is empty.
++ * cpu__setup_cpunode_map() - Populate the global CPU-to-NUMA-node lookup table.
 + *
-+ * Return: %0 on success, or %-ENOMEM on allocation failure.
++ * Reads /sys/devices/system/node/node* entries to map each CPU ID to its NUMA
++ * node. Safe to call multiple times; subsequent calls return immediately once
++ * the table has been initialized.
++ *
++ * Return: %0 on success (including when sysfs or NUMA node info is absent),
++ *         or %-1 on allocation or path-formatting failure.
 + */
-+int cpu_map__filter(const struct perf_cpu_map *cpus,
-+		    bool (*fn)(struct perf_cpu cpu, void *data),
-+		    void *data, struct perf_cpu_map **out)
-+{
-+	struct perf_cpu *matched;
-+	struct perf_cpu cpu;
-+	unsigned int nr, idx, count = 0;
-+
-+	*out = NULL;
-+	if (perf_cpu_map__is_empty(cpus))
+ int cpu__setup_cpunode_map(void)
+ {
+ 	struct dirent *dent1, *dent2;
+@@ -679,20 +691,25 @@ int cpu__setup_cpunode_map(void)
+ 	const char *mnt;
+ 	int n;
+ 
++	if (cpunode_map)
 +		return 0;
 +
-+	nr = perf_cpu_map__nr(cpus);
-+	matched = malloc(nr * sizeof(*matched));
-+	if (!matched)
-+		return -ENOMEM;
-+
-+	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
-+		if (fn(cpu, data))
-+			matched[count++] = cpu;
-+	}
-+
-+	if (count > 0) {
-+		struct perf_cpu_map *res = perf_cpu_map__empty_new(count);
-+
-+		if (!res) {
-+			free(matched);
-+			return -ENOMEM;
++	mnt = sysfs__mountpoint();
++	if (mnt) {
++		n = snprintf(path, PATH_MAX, "%s/devices/system/node", mnt);
++		if (n >= PATH_MAX) {
++			pr_err("sysfs path crossed PATH_MAX(%d) size\n", PATH_MAX);
++			return -1;
 +		}
-+		memcpy(RC_CHK_ACCESS(res)->map, matched, count * sizeof(*matched));
-+		*out = res;
 +	}
 +
-+	free(matched);
-+	return 0;
-+}
-+
- struct cpu_aggr_map *cpu_aggr_map__empty_new(int nr)
- {
- 	struct cpu_aggr_map *cpus = malloc(sizeof(*cpus) + sizeof(struct aggr_cpu_id) * nr);
-diff --git a/tools/perf/util/cpumap.h b/tools/perf/util/cpumap.h
-index ee0f6139b04a..bf45d2927e63 100644
---- a/tools/perf/util/cpumap.h
-+++ b/tools/perf/util/cpumap.h
-@@ -50,6 +50,9 @@ struct perf_record_cpu_map_data;
- bool perf_record_cpu_map_data__test_bit(int i, const struct perf_record_cpu_map_data *data);
+ 	/* initialize globals */
+ 	if (init_cpunode_map())
+ 		return -1;
  
- struct perf_cpu_map *perf_cpu_map__empty_new(int nr);
-+int cpu_map__filter(const struct perf_cpu_map *cpus,
-+		    bool (*fn)(struct perf_cpu cpu, void *data),
-+		    void *data, struct perf_cpu_map **out);
+-	mnt = sysfs__mountpoint();
+ 	if (!mnt)
+ 		return 0;
  
- struct perf_cpu_map *cpu_map__new_data(const struct perf_record_cpu_map_data *data);
- size_t cpu_map__snprint(struct perf_cpu_map *map, char *buf, size_t size);
+-	n = snprintf(path, PATH_MAX, "%s/devices/system/node", mnt);
+-	if (n >= PATH_MAX) {
+-		pr_err("sysfs path crossed PATH_MAX(%d) size\n", PATH_MAX);
+-		return -1;
+-	}
+-
+ 	dir1 = opendir(path);
+ 	if (!dir1)
+ 		return 0;
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
