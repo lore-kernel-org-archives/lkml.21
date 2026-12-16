@@ -1,58 +1,138 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430366;
-	b=RkB0u00WQhIzqgSbC+sghTmPSK5u5kJdVd1M9EhMMbnLQ0mQo3dMJfoivqGhK5AC2G8T
-	 rkU5mJmOnW4zvaDl3xz5IF30w3K9qXzpzJMKQmsL+D/mTdP1KtCGBC1Usxa1MB3O6CGzL
-	 Y3HGjrIGpCkJa276Zz4Iy/fc1qymfbMJ6idurgCvgyE7Axnaw54Tn93Zt3d8o9t9p2AM3
-	 mg1dSpwgPWxO8iPHqt9xLZ9ITSeGo/V8xDUKeVJR25LGONbgpidgdB9YdbjwtWn10ynyW
-	 0khM2zMkVK3wgLVGnTGFBADsvdVNgom0JcO+1CkPG9jhn5PM8MHyzYp4HAB1W+hj7fg==
+	t=1797430415;
+	b=C6D2d2rUnCGntaU0Oj77tJ7kgYQmBmRkhBHqJy3VQZWDNqi5L5jl7DLKfs5rfRlk6RoA
+	 +8fdpgalgX7iRfWlc3wmTzxGPHSR8MqzhTryjIealDCBNPQj+j42dz+j+opKlRPghjtuP
+	 OW6P4Zspc7DDMzoZ8GHhWt+eia1pAj5l7wWJUM510pto8MVcZTLnYX9Puka1RGzgPy46U
+	 dcdl9JEZxJF7AwpOJRuK3/trwgzlm+9UYk4EKkRvdq6z5QOS3hzmyQO8Me2wIvSiUtDLa
+	 2CRk4ngra07fVduuzzLtP1/gV1qOZDMu3X2EwqnBbikmUo9dbaOJP/Lspv2Z+ocOIYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430366;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Q/weFCMPkmHt97R3+OCT5o0KUEXQU6kNPsDaqgZsmG0=;
-	b=QtmYpLm/GumxZSxSkuB4pM8Ip4I5QxXSGefhBR6RvMHvalcdOnkPoFvXrONzaJf9Tt0E
-	 WmP7x5EAG4loAdtENRQbzRz/akNzA/tFqQ3BNdgChtQxcLmBLoZo/DjLRmzbg7Vd2+PA3
-	 4Zq9Tum/mnhZO2OtaS8ZaUFVmMZGCJGeeDEigSfxg6wn/KalCWFxj5lSdzMGAfy9wXuMM
-	 fK9WAExBZkj5i6e2SPnrxzMopE5kAS7f378oqwY89npx6qLz7+PXPMEjRlOC0HyTrULJJ
-	 F1vLAQMGlIkd0onXlhUmqkWOBJKeBxFDuwjKRHSoDpK8GyIO+fY5CzfpcEGMJjodT7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430415;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=DGxFB/JzBtKrhwWq88uCPD6z+/Q6Jz63w8MlijebpOo=;
+	b=gce+O7FdFjTMROabvp9rIMybB1i9c2gl5FFbmZDZu8ih24zBxZZ/kaivS982I0D1M3Gl
+	 6PIXxJo0xBfpw9FrbQqW8eX8zbkX/QGHqYQarZkh+qBPj+aHKxWC5tt3UU8d9K0mC11dK
+	 eYlU3i6Qijl7Lu/kBtknXrPvtP9gcmu5KSLe8ArtY8H/065oe5j+XKaxB4fGN/da7TDPP
+	 5UAN7orW1z+cKC2XUxKF2hvxKzVVPtFHkLFtkzHa+IH2BB+UkRkhFVvcJpCsW1+A/TpGJ
+	 OpTMvgdU+KtHL2yyCUg7s9CbUmjer0FIqbr5IXI5pQG1HCwdBy2ASbocnfwZSSX8f0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bx7HIzrT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3aH8EE5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DE5606A31D;
-	Wed, 16 Dec 2026 14:12:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181C7606A31D;
+	Wed, 16 Dec 2026 14:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bx7HIzrT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44BCE1F01565;
-	Wed, 16 Dec 2026 14:12:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3aH8EE5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB031F00936;
+	Wed, 16 Dec 2026 14:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430366;
-	bh=Q/weFCMPkmHt97R3+OCT5o0KUEXQU6kNPsDaqgZsmG0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bx7HIzrT/gp69X/47AJuMgUOWaKbsg0l5UhXCAfq2Ln808CRPowf4BUYdeuWMb0qr
-	 4GwRshisjH5MqI5VTsxtR/gBmzUdyvKQWH0enEV/fcLaSGQtmW9R6eJJcAK0IB6OEx
-	 pR6B5ivdLLoeGrQrzPX5YypUp8srN7hCC3OwETiaTzxBqZAT98y4r5GhiJZl4IaZje
-	 4sK/6f0TJTTm6Nr7VXQKqkMewY9zlf5Fr5fbNxrtPixXsNXJUpgFVJHf6TzUbzRvet
-	 ycN8LuXww9HmwSzyGJr+D1lek3fvINFgtM2On8VFol4dmXnyhrZGI46uMjeh5aySMV
-	 Ltre+MUxnhpUg==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	David Laight <david.laight.linux@gmail.com>
-Subject: [PATCH v5 4/4] pinctrl: berlin: add Synaptics SL2610 pin controller support
-Date: Wed, 16 Dec 2026 21:52:06 +0800
-Message-ID: <20261216135207.18344-5-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261216135207.18344-1-jszhang@kernel.org>
-References: <20261216135207.18344-1-jszhang@kernel.org>
+	s=k20260515; t=1797430414;
+	bh=DGxFB/JzBtKrhwWq88uCPD6z+/Q6Jz63w8MlijebpOo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=g3aH8EE5oncI4Nrlaji/+ARDjWjuD6ABJPbrWgeRqptgVl0MPGM3Leu+5eQCBbrmK
+	 VtbZQ9GJH/iCMOEEhZbFTw8VkPgNpzvyYZl/wsjwHR2aS9EILjcZiVkuq26lIHPlIg
+	 D2UEolvArWMpVls2EO2wUuiN5Jyw6Q5uj4TaWfXl6fIrkR9aZtYbO79AZumnWuCxbP
+	 +G1ue/hbs5GX/KwuMFG6IVLtnXGED4yryoDL3wJ5ITuxfSmQEmc/nkHlmPZC0qMf4p
+	 eBWtUc8xcKpZ7wBUNJYbqztX+OJwRoli1yyeLxY+qYU2HbhGaI+5unDolSgmzUSsT9
+	 pyw6bFKbR8DDA==
+Message-ID: <1a792b5bea799a1cc5a1fbe6678ae3592d6213ed.camel@kernel.org>
+Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and
+ close in setattr
+From: Jeff Layton <jlayton@kernel.org>
+To: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>, Joanne Koong
+	 <joannelkoong@gmail.com>
+Cc: miklos@szeredi.hu, fuse-devel@lists.linux.dev,
+ regressions@lists.linux.dev, 	linux-kernel@vger.kernel.org, Eric Yun Lin
+ Chiang <ericyunlinchiang@gmail.com>
+Date: Wed, 16 Dec 2026 09:13:28 -0500
+In-Reply-To: <20261216124051.507342-1-kurath0307@icloud.com>
+References: <20261201100323.2958149-1-kurath0307@icloud.com>
+	 <20261201101031.2981145-1-kurath0307@icloud.com>
+	 <CAJnrk1YRibb0Rkyej=-2v4Cop+pp+C+mrKJZd+WTvUdzztKEAQ@mail.gmail.com>
+	 <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org>
+	 <20261216124051.507342-1-kurath0307@icloud.com>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,924 +142,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add the SoC and MCU pin groups and mux functions for SL2610, together
-with their pad configuration register descriptions. Bind to the platform
-devices created by the system controller and associate pin configurations
-with the parent syscon DT node.
+On Wed, 2026-12-16 at 20:40 +0800, Yuxiang (Kurath) Ji wrote:
+> On Tue, Dec 15, 2026 at 11:36 AM Joanne Koong wrote:
+> > fsync() should already report this without the patch, since it uses
+> > errseq (see file_check_and_advance_wb_err() in fuse_fsync()). Could
+> > you confirm with your test?
+>=20
+> Yes, fsync() still gets ENOSPC there, only close() loses it.
+>=20
+> > I think this was already possible before commit 0c58a97f919c (eg mv
+> > writes out a large file, background writeback sends it to the server
+> > and the server fails some of the writes, then the write-out in
+> > futimens() consumes the err, close() returns 0 and mv removes the
+> > source). THe commit didn't introduce the data loss but it made it much
+> > easier to hit.
+>=20
+> Right, I can reproduce that on the parent too.
+>=20
+> > Could you check the file's errseq in fuse_flush() instead, eg
+> >=20
+> >            err =3D filemap_check_errors(file->f_mapping);
+> >            if (file->f_mode & FMODE_WRITE)
+> >                    err =3D filemap_check_wb_err(file->f_mapping,
+> >                                               READ_ONCE(file->f_wb_err)=
+) ?: err;
+>=20
+> Thanks, that works, and it also covers copy_file_range() and
+> fallocate().  I'll send it as v2 in this thread.
+>=20
+> On Tue, 2026-12-15 at 14:50 -0500, Jeff Layton wrote:
+> > I disagree. Reporting writeback errors at close() is unreliable. It's
+> > not required by POSIX and since most filesystems don't wait for
+> > writeback you can never know whether the error will occur after the
+> > close() has returned.
+>=20
+> fuse_flush() already writes the file out, waits for the server and
+> reports these errors at close(); v2 only stops other calls from
+> clearing them first.  mv doesn't call fsync(), so close() is where it
+> finds out.
+>=20
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/pinctrl/berlin/Kconfig          |  15 +
- drivers/pinctrl/berlin/Makefile         |   1 +
- drivers/pinctrl/berlin/berlin-bg4ct.c   |   2 +-
- drivers/pinctrl/berlin/berlin.c         |  11 +-
- drivers/pinctrl/berlin/berlin.h         |   5 +-
- drivers/pinctrl/berlin/pinctrl-as370.c  |   2 +-
- drivers/pinctrl/berlin/pinctrl-sl2610.c | 769 ++++++++++++++++++++++++
- 7 files changed, 798 insertions(+), 7 deletions(-)
- create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
+That's FUSE's behavior, yes. NFS does something similar in most cases,
+but it's not the behavior of most other filesystems (in particular
+local ones). Most do not wait for writeback at close() time.
 
-diff --git a/drivers/pinctrl/berlin/Kconfig b/drivers/pinctrl/berlin/Kconfig
-index 70458def2f00..97ad50cca933 100644
---- a/drivers/pinctrl/berlin/Kconfig
-+++ b/drivers/pinctrl/berlin/Kconfig
-@@ -32,4 +32,19 @@ config PINCTRL_BERLIN_BG4CT
- 	depends on OF
- 	select PINCTRL_BERLIN
- 
-+config PINCTRL_SL2610
-+	tristate "Synaptics SL2610 pin controller driver"
-+	depends on OF && HAS_IOMEM
-+	select GENERIC_PINCONF
-+	select MFD_SYSCON
-+	select PINCONF
-+	select PINCTRL_BERLIN
-+	help
-+	  Support the SoC and MCU pin controllers on Synaptics SL2610 SoCs.
-+	  These provide pin multiplexing and electrical pad configuration
-+	  through their parent system control blocks.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called pinctrl-sl2610 and does not support unloading.
-+
- endif
-diff --git a/drivers/pinctrl/berlin/Makefile b/drivers/pinctrl/berlin/Makefile
-index e459eab2a1f9..b88f7fc907a2 100644
---- a/drivers/pinctrl/berlin/Makefile
-+++ b/drivers/pinctrl/berlin/Makefile
-@@ -5,3 +5,4 @@ obj-$(CONFIG_PINCTRL_BERLIN_BG2CD)	+= berlin-bg2cd.o
- obj-$(CONFIG_PINCTRL_BERLIN_BG2Q)	+= berlin-bg2q.o
- obj-$(CONFIG_PINCTRL_BERLIN_BG4CT)	+= berlin-bg4ct.o
- obj-$(CONFIG_PINCTRL_AS370)		+= pinctrl-as370.o
-+obj-$(CONFIG_PINCTRL_SL2610)		+= pinctrl-sl2610.o
-diff --git a/drivers/pinctrl/berlin/berlin-bg4ct.c b/drivers/pinctrl/berlin/berlin-bg4ct.c
-index c99875527760..67b87584a360 100644
---- a/drivers/pinctrl/berlin/berlin-bg4ct.c
-+++ b/drivers/pinctrl/berlin/berlin-bg4ct.c
-@@ -474,7 +474,7 @@ static int berlin4ct_pinctrl_probe(struct platform_device *pdev)
- 	if (IS_ERR(regmap))
- 		return PTR_ERR(regmap);
- 
--	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
-+	return berlin_pinctrl_probe_regmap(pdev, desc, regmap, NULL);
- }
- 
- static struct platform_driver berlin4ct_pinctrl_driver = {
-diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
-index 6afb382f0139..ddcfade93785 100644
---- a/drivers/pinctrl/berlin/berlin.c
-+++ b/drivers/pinctrl/berlin/berlin.c
-@@ -57,6 +57,7 @@ struct berlin_pinctrl {
- 	struct pinfunction *functions;
- 	unsigned nfunctions;
- 	struct pinctrl_dev *pctrl_dev;
-+	struct pinctrl_desc pinctrl_desc;
- };
- 
- static int berlin_pinctrl_get_group_count(struct pinctrl_dev *pctrl_dev)
-@@ -466,7 +467,8 @@ static const struct pinctrl_desc berlin_pctrl_desc = {
- 
- int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
- 				const struct berlin_pinctrl_desc *desc,
--				struct regmap *regmap)
-+				struct regmap *regmap,
-+				struct fwnode_handle *fwnode)
- {
- 	struct device *dev = &pdev->dev;
- 	struct berlin_pinctrl *pctrl;
-@@ -488,8 +490,9 @@ int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
- 		return ret;
- 	}
- 
--	pctrl->pctrl_dev = devm_pinctrl_register(dev, &berlin_pctrl_desc,
--						 pctrl);
-+	pctrl->pinctrl_desc = berlin_pctrl_desc;
-+	pctrl->pinctrl_desc.fwnode = fwnode;
-+	pctrl->pctrl_dev = devm_pinctrl_register(dev, &pctrl->pinctrl_desc, pctrl);
- 	if (IS_ERR(pctrl->pctrl_dev)) {
- 		dev_err(dev, "failed to register pinctrl driver\n");
- 		return PTR_ERR(pctrl->pctrl_dev);
-@@ -510,7 +513,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
- 	if (IS_ERR(regmap))
- 		return PTR_ERR(regmap);
- 
--	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
-+	return berlin_pinctrl_probe_regmap(pdev, desc, regmap, NULL);
- }
- EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
- 
-diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
-index 78cb52c08a64..df3b19a4853d 100644
---- a/drivers/pinctrl/berlin/berlin.h
-+++ b/drivers/pinctrl/berlin/berlin.h
-@@ -33,6 +33,8 @@ struct berlin_pinctrl_desc {
- 	const u32			*drive_strengths_ua;
- };
- 
-+struct fwnode_handle;
-+
- #define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
- 		_conf_offset, _conf_bits, ...)				\
- 	{								\
-@@ -69,6 +71,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
- 
- int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
- 				const struct berlin_pinctrl_desc *desc,
--				struct regmap *regmap);
-+				struct regmap *regmap,
-+				struct fwnode_handle *fwnode);
- 
- #endif /* __PINCTRL_BERLIN_H */
-diff --git a/drivers/pinctrl/berlin/pinctrl-as370.c b/drivers/pinctrl/berlin/pinctrl-as370.c
-index 7b4412929956..b3cb98b48530 100644
---- a/drivers/pinctrl/berlin/pinctrl-as370.c
-+++ b/drivers/pinctrl/berlin/pinctrl-as370.c
-@@ -355,7 +355,7 @@ static int as370_pinctrl_probe(struct platform_device *pdev)
- 	if (IS_ERR(regmap))
- 		return PTR_ERR(regmap);
- 
--	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
-+	return berlin_pinctrl_probe_regmap(pdev, desc, regmap, NULL);
- }
- 
- static struct platform_driver as370_pinctrl_driver = {
-diff --git a/drivers/pinctrl/berlin/pinctrl-sl2610.c b/drivers/pinctrl/berlin/pinctrl-sl2610.c
-new file mode 100644
-index 000000000000..cf3c4e98e829
---- /dev/null
-+++ b/drivers/pinctrl/berlin/pinctrl-sl2610.c
-@@ -0,0 +1,769 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics SL2610 pinctrl driver
-+ *
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+#include <linux/init.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+
-+#include "berlin.h"
-+
-+static const struct berlin_desc_group sl2610_soc_pinctrl_groups[] = {
-+	BERLIN_PINCTRLCONF_GROUP("GPIO23", 0x8000, 0x3, 0x00,
-+			0x8800, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO23 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw2"), /* SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* MDC */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row0"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi3"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col3"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT4 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO24", 0x8000, 0x3, 0x03,
-+			0x8804, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO24 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw2"), /* SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* MDIO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row1"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi3"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col2"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT5 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO25", 0x8000, 0x3, 0x06,
-+			0x8808, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO25 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart5"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "gpio_trig1"),
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row2"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col1"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT6 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO26", 0x8000, 0x3, 0x09,
-+			0x880c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO26 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart5"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* PTP_PPS_O */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "usb2"), /* VBUS */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT7 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO27", 0x8000, 0x3, 0x0c,
-+			0x8810, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO27 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw3"), /* SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart4"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1")), /* RTSn */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO28", 0x8000, 0x3, 0x0f,
-+			0x8814, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO28 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw3"), /* SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart4"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1")), /* CTSn */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO29", 0x8000, 0x3, 0x12,
-+			0x8818, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO29 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart4"), /* DE */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row4"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col4"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO30", 0x8000, 0x3, 0x15,
-+			0x881c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO30 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart4"), /* REn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row5"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col5"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO31", 0x8000, 0x3, 0x18,
-+			0x8820, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO31 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* MDC */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi3"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS2n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO32", 0x8000, 0x3, 0x1b,
-+			0x8824, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO32 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* MDIO */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi3"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS3n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO33", 0x8004, 0x3, 0x00,
-+			0x8828, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO33 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* TXD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can0"), /* TX */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi3"), /* SS1n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS1n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO34", 0x8004, 0x3, 0x03,
-+			0x882c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO34 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* TXD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can0")), /* RX */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO35", 0x8004, 0x3, 0x06,
-+			0x8830, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO35 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TD2 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* TXD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col7"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart5"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO36", 0x8004, 0x3, 0x09,
-+			0x8834, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO36 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TD3 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* TXD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart5"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO37", 0x8004, 0x3, 0x0c,
-+			0x8838, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO37 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* RXD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can1"), /* TX */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi5")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO38", 0x8004, 0x3, 0x0f,
-+			0x883c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO38 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* RXD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can1"), /* RX */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi5")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO39", 0x8004, 0x3, 0x12,
-+			0x8840, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO39 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RD2 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* RXD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row6"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart6"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SS1n*/
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SS3n  */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO40", 0x8004, 0x3, 0x15,
-+			0x8844, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO40 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RD3 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* RXD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row7"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart6"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SS2n  */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO41", 0x8004, 0x3, 0x18,
-+			0x8848, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO41 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RXC */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* CRSDV */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi5")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO42", 0x8004, 0x3, 0x1b,
-+			0x884c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO42 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TXC */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* CRSDV */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row8"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart7"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO43", 0x8008, 0x3, 0x00,
-+			0x8850, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO43 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TXCTL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* TXEN */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO44", 0x8008, 0x3, 0x03,
-+			0x8854, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO44 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RXCTL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* TXEN */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row9"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart7"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO45", 0x8008, 0x3, 0x06,
-+			0x8858, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO45 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* CLKOUT */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1")), /* REFCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO46", 0x8008, 0x3, 0x09,
-+			0x885c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO46 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "sdio1"), /* CDn */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "sdio2"), /* CDn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col0"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "sm_uart1"), /* RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row9"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dsi")), /* TE */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO47", 0x8008, 0x3, 0x0c,
-+			0x8860, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO47 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "sdio1"), /* WP */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "sdio2"), /* WP */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col1"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "rmii2"), /* REFCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "sm_uart1"), /* CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row8")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO48", 0x8008, 0x3, 0x0f,
-+			0x8864, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO48 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SS0n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS3n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO49", 0x8008, 0x3, 0x12,
-+			0x8868, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO49 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SDO */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS2n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO50", 0x8008, 0x3, 0x15,
-+			0x886c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO50 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TD2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS1n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO51", 0x8008, 0x3, 0x18,
-+			0x8870, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO51 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TD3 */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO52", 0x8008, 0x3, 0x1b,
-+			0x8874, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO52 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO53", 0x800c, 0x3, 0x00,
-+			0x8878, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO53 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO54", 0x800c, 0x3, 0x03,
-+			0x887c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO54 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RD2 */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO55", 0x800c, 0x3, 0x06,
-+			0x8880, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO55 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RD3 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SDI */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS1n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO56", 0x800c, 0x3, 0x09,
-+			0x8884, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO56 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RXC */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO57", 0x800c, 0x3, 0x0c,
-+			0x8888, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO57 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TXC */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO58", 0x800c, 0x3, 0x0f,
-+			0x888c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO58 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TXCTL */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO59", 0x800c, 0x3, 0x12,
-+			0x8890, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO59 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RXCTL */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO0", 0x800c, 0x3, 0x15,
-+			0x8894, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO0 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* LRCK */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO1", 0x800c, 0x3, 0x18,
-+			0x8898, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO1 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* BCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO2", 0x800c, 0x3, 0x1b,
-+			0x889c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO2*/
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* DO */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* O */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO3", 0x8010, 0x3, 0x00,
-+			0x88a0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO3 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* MCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS1n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO4", 0x8010, 0x3, 0x03,
-+			0x88a4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO4 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* DI */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* I */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO5", 0x8010, 0x3, 0x06,
-+			0x88a8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO5 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* LRCK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* PIXCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row0"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* I */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col7")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO6", 0x8010, 0x3, 0x09,
-+			0x88ac, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO6 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* BCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* HSYNC */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row1"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* O */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col6")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO7", 0x8010, 0x3, 0x0c,
-+			0x88b0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO7 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* DO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row2"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* O */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "sm_pdm"), /* CLKIO */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col5")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO8", 0x8010, 0x3, 0x0f,
-+			0x88b4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO8 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* DI */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* VSYNC */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row3"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* I */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col4")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO9", 0x8010, 0x3, 0x12,
-+			0x88b8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO9 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA0 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm")), /* DI1 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO10", 0x8010, 0x3, 0x15,
-+			0x88bc, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO10 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA1 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* DI2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "dsi")), /* TE */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO11", 0x8010, 0x3, 0x18,
-+			0x88c0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO11 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* MCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA2 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_pdm"), /* CLKIO */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* CLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO12", 0x8010, 0x3, 0x1b,
-+			0x88c4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO12 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s3"), /* LRCK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA3 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* WP */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sdio1"), /* WP */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT0 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO13", 0x8014, 0x3, 0x00,
-+			0x88c8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO13 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s3"), /* BCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "pdm"), /* DI1 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "rgmii"), /* PTP_PPS_O */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "usb2"), /* VBUS */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT1 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO14", 0x8014, 0x3, 0x03,
-+			0x88cc, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO14 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s3"), /* DO */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* DI3 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spdif"), /* O */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT2 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO15", 0x8014, 0x3, 0x06,
-+			0x88d0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO15 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s3"), /* DI */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA4 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_pdm"), /* DI0 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spdif"), /* I */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT3 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO16", 0x8014, 0x3, 0x09,
-+			0x88d4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO16 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SS0n */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2")), /* DAT3 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO17", 0x8014, 0x3, 0x0c,
-+			0x88d8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO17 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SS1n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA5 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* DAT2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "dsi")), /* TE */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO18", 0x8014, 0x3, 0x0f,
-+			0x88dc, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO18 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA6 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* DAT1 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* DI2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can1")), /* RX */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO19", 0x8014, 0x3, 0x12,
-+			0x88e0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO19 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA7 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* DAT0 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* DI3 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can1")), /* TX */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO20", 0x8014, 0x3, 0x15,
-+			0x88e4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO20 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SDO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2")), /* CMD */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO21", 0x8014, 0x3, 0x18,
-+			0x88e8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO21 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* CLK */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "clkout")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO22", 0x8014, 0x3, 0x1b,
-+			0x88ec, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO22 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SDI */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* CDn */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sdio1")), /* CDn */
-+};
-+
-+static const struct berlin_desc_group sl2610_sysmgr_pinctrl_groups[] = {
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO31", 0xb00, 0x3, 0x00,
-+			0xc00, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO31*/
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM0*/
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart1"), /* SM UART1 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row7"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* SM PDM DI0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart0"), /* SM UART0 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "can1")), /* SM CAN1 RX */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO32", 0xb00, 0x3, 0x03,
-+			0xc04, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO32 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM1 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart1"), /* SM UART1 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col0"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* SM PDM CLKIO */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart0"), /* SM UART0 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "can1")), /* SM CAN1 TX */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO33", 0xb00, 0x3, 0x06,
-+			0xc08, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO33 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM2 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "uart2"), /* SM UART2 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart3"), /* SM UART3 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "key_row5"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart3_de")), /* SM UART3 DE */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO34", 0xb00, 0x3, 0x09,
-+			0xc0c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO34 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM3 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "uart2"), /* SM UART2 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart3"), /* SM UART3 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "key_row4"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart3_ren")), /* SM UART3 REn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO35", 0xb00, 0x3, 0x0c,
-+			0xc10, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO35 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM4 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart1"), /* SM UART1 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "uart3"), /* SM UART3 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart2"), /* SM UART2 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "key_row3"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart0")), /* SM UART0 RTSn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO36", 0xb00, 0x3, 0x0f,
-+			0xc14, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO36 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM5 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart1"), /* SM UART1 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "uart3"), /* SM UART3 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart2"), /* SM UART2 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "key_row2"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart0")), /* SM UART0 CTSn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO37", 0xb00, 0x3, 0x12,
-+			0xc18, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO37 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM6 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "tw0"), /* SM TW0 SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "key_row6"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pdm")), /* SM PDM CLKIO */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO38", 0xb00, 0x3, 0x15,
-+			0xc1c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO38 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM7 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "tw0"), /* SM TW0 SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pdm")), /* SM PDM DI0 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO3", 0xb00, 0x3, 0x18,
-+			0xc20, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO3 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SS0n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "tw1"), /* SM TW1 SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM8 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "i3c")), /* SM I3C MS SCL */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO4", 0xb00, 0x3, 0x1b,
-+			0xc24, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO4 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SS1n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "tw1"), /* SM TW1 SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM0 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "i3c")), /* SM I3C MS SDA */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO5", 0xb04, 0x3, 0x00,
-+			0xc28, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO5 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM1 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO6", 0xb04, 0x3, 0x03,
-+			0xc2c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO6 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "spi1s"), /* SM SPI1S SSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM2 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO9", 0xb04, 0x3, 0x06,
-+			0xc30, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO9 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SDO */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "spi1s"), /* SM SPI1S SDO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM3 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO10", 0xb04, 0x3, 0x09,
-+			0xc34, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO10 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "spi1s"), /* SM SPI1S SCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM4 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO11", 0xb04, 0x3, 0x0c,
-+			0xc38, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO11 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SDI */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "spi1s"), /* SM SPI1S SDI */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM5 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO30", 0xb04, 0x3, 0x0f,
-+			0xc44, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO30 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DATA7 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col6"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "sm_clkout")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO29", 0xb04, 0x3, 0x12,
-+			0xc48, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO29 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DATA6 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart3"), /* SM UART3 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col5"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart2"), /* SM UART2 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart0"), /* SM UART0 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row2"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "uart1")), /* SM UART1 CTSn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO28", 0xb04, 0x3, 0x15,
-+			0xc4c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO28 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DATA5 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart3"), /* SM UART3 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col4"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart2"), /* SM UART2 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart0"), /* SM UART0 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row3"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "uart1")), /* SM UART1 RTSn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO27", 0xb04, 0x3, 0x18,
-+			0xc50, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO27 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DATA4 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart2"), /* SM UART2 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col3"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart3"), /* SM UART3 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart3_ren"), /* SM UART3 REn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row4")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO26", 0xb04, 0x3, 0x1b,
-+			0xc54, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO26 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI CS1n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart2"), /* SM UART2 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col2"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart3"), /* SM UART3 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart3_de"), /* SM UART3 DE */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row5"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "sm_clkout")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO25", 0xb08, 0x3, 0x00,
-+			0xc58, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO25 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DQS */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row6")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO24", 0xb08, 0x3, 0x03,
-+			0xc5c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO24 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI CLKn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO23", 0xb08, 0x3, 0x06,
-+			0xc60, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO23 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI CLK */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO22", 0xb08, 0x3, 0x09,
-+			0xc64, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO22 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI DATA3 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO21", 0xb08, 0x3, 0x0c,
-+			0xc68, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO21 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI DATA2 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO20", 0xb08, 0x3, 0x0f,
-+			0xc6c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO20 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI DATA1 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO19", 0xb08, 0x3, 0x12,
-+			0xc70, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO19 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI DATA0 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO18", 0xb08, 0x3, 0x15,
-+			0xc74, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO18 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI CS0n*/
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO17", 0xb08, 0x3, 0x18,
-+			0xc78, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO17 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart1"), /* SM UART1 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "can0"), /* SM CAN0 TX */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM8 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart0")), /* SM UART0 TXD */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO15", 0xb08, 0x3, 0x1b,
-+			0xc7c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO15 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw1"), /* SM TW1 SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart0"), /* SM UART0 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM11 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "can0"), /* SM CAN0 TX */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart1"), /* SM UART1 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* DBG OUT */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO14", 0xb0c, 0x3, 0x00,
-+			0xc80, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO14 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw1"), /* SM TW1 SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart0"), /* SM UART0 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM10 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "can0"), /* SM CAN0 RX */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart1"), /* SM UART1 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* DBG OUT */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO16", 0xb0c, 0x3, 0x03,
-+			0xc84, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO16 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart1"), /* SM UART1 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "can0"), /* SM CAN0 RX */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM7 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO13", 0xb0c, 0x3, 0x06,
-+			0xc88, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO13 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw0"), /* SM TW0 SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "i3c"), /* SM I3C MS SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sm_clkout"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* DBG out */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO12", 0xb0c, 0x3, 0x09,
-+			0xc8c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO12 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw0"), /* SM TW0 SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "i3c"), /* SM I3C MS SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM6 */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* DBG CLK */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO8", 0xb0c, 0x3, 0x0c,
-+			0xc90, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO8 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart0"), /* SM UART0 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "can0"), /* SM CAN0 TX */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sm_clkout"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart1")), /* SM UART0 TXD */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO7", 0xb0c, 0x3, 0x0f,
-+			0xc94, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO7 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart0"), /* SM UART0 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "can0"), /* SM CAN0 RX */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row6"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "gpio_trig"), /* TRIG2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pwm"), /* SM PWM9 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart1")), /* SM UART0 RXD */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO2", 0xb0c, 0x3, 0x12,
-+			0xc98, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "jtag"), /* TDO */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "gpio"), /* SM GPIO2 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "pdm"), /* SM PDM CLKIO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "i2s2"), /* MCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "pwm")), /* SM PWM11 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO1", 0xb0c, 0x3, 0x15,
-+			0xc9c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "jtag"), /* TDI */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "gpio"), /* SM GPIO1 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart0"), /* SM UART0 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col1"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "gpio_trig"), /* TRIG0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pwm"), /* SM PWM9 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row7")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO0", 0xb0c, 0x3, 0x18,
-+			0xca0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "jtag"), /* TMS */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "gpio"), /* SM GPIO0 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart0"), /* SM UART0 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col0"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pdm"), /* SM PDM DI0 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "pwm")), /* SM PWM10 */
-+};
-+
-+static const u32 sl2610_drive_strengths_ua[] = {
-+	1100, 1700, 3300, 5000, 6600, 8200, 9800, 11500,
-+	13000, 14700, 16300, 17900, 19400, 21000, 22600, 24200,
-+};
-+
-+static const struct berlin_pinctrl_desc sl2610_soc_pinctrl_data = {
-+	.groups = sl2610_soc_pinctrl_groups,
-+	.ngroups = ARRAY_SIZE(sl2610_soc_pinctrl_groups),
-+	.drive_strengths_ua = sl2610_drive_strengths_ua,
-+	.num_drive_strengths = ARRAY_SIZE(sl2610_drive_strengths_ua),
-+};
-+
-+static const struct berlin_pinctrl_desc sl2610_sysmgr_pinctrl_data = {
-+	.groups = sl2610_sysmgr_pinctrl_groups,
-+	.ngroups = ARRAY_SIZE(sl2610_sysmgr_pinctrl_groups),
-+	.drive_strengths_ua = sl2610_drive_strengths_ua,
-+	.num_drive_strengths = ARRAY_SIZE(sl2610_drive_strengths_ua),
-+};
-+
-+static const struct platform_device_id sl2610_pinctrl_ids[] = {
-+	{ "sl2610-soc-pinctrl", (kernel_ulong_t)&sl2610_soc_pinctrl_data },
-+	{ "sl2610-mcu-pinctrl", (kernel_ulong_t)&sl2610_sysmgr_pinctrl_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, sl2610_pinctrl_ids);
-+
-+static int sl2610_pinctrl_probe(struct platform_device *pdev)
-+{
-+	const struct platform_device_id *id = platform_get_device_id(pdev);
-+	const struct berlin_pinctrl_desc *desc;
-+	struct device *dev = &pdev->dev;
-+	struct regmap *regmap;
-+
-+	if (!id || !dev->parent)
-+		return -ENODEV;
-+
-+	desc = (const void *)id->driver_data;
-+	regmap = syscon_node_to_regmap(dev->parent->of_node);
-+	if (IS_ERR(regmap))
-+		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to get syscon regmap\n");
-+
-+	return berlin_pinctrl_probe_regmap(pdev, desc, regmap,
-+					  dev_fwnode(dev->parent));
-+}
-+
-+static struct platform_driver sl2610_pinctrl_driver = {
-+	.probe = sl2610_pinctrl_probe,
-+	.id_table = sl2610_pinctrl_ids,
-+	.driver = {
-+		.name = "sl2610-pinctrl",
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+
-+static int __init sl2610_pinctrl_init(void)
-+{
-+	return platform_driver_register(&sl2610_pinctrl_driver);
-+}
-+module_init(sl2610_pinctrl_init);
-+/* Keep the controller registered while consumers hold pinctrl handles. */
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("pinctrl driver for Synaptics SL2610 SoC");
--- 
-2.55.0
+So while mv may check for errors on close(), that's really quite
+unreliable. For instance, if I do a cross device mv from ext4 to FUSE,
+then it will probably notice the writeback error because of what you
+say above. If you do the reverse (FUSE to ext4), then you probably
+won't see it and you'll end up with a corrupt file at the destination
+and the original deleted.
 
+Because of this, no userland developer should ever rely on FUSE's
+semantics:
+
+a/ We could end up optimizing this away in some cases in FUSE. I've got
+patches queued up to do this in NFS when the client has a write
+delegation, for instance.
+
+b/ Coding for specific filesystem behavior causes problems down the
+road. We can still find applications today that are coded to assume
+ext3's aggressive data flushing behavior.
+
+I'd probably consider this a bug in mv. It should do an fsync() and
+stop the silly practice of trying to catch errors at close().
+--=20
+Jeff Layton <jlayton@kernel.org>
