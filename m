@@ -1,90 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415504;
-	b=NWsI77eCSptzQypWwKKwFFxq8PfGi9QqK8N9m72dvlbzxgoGlvnYGXjgNO2JQt1yZuwn
-	 M/1mLrb0Q4vu+XtmpU5MjdqK6zLh4OhzDtzGrgiIh8clmTUd4JElt6QFrRYlf2blJlsmI
-	 iHYaAHTcc5W5eQ+45ULlMLvH59ChuTLdA8b+t2kOy1aVhK/lrS+QIBpgqyUARmZdC7Xos
-	 xokfXDXvqOWKWzgUQax6IIljcssFM3ospfsddCKOznD0qpgQOaw6FdhQe59xKx8UGS5j/
-	 GErfMfMHQcgQG2iRZHST0USJgV3Yv+zpRUmrkmmm7/ABb/xFOHRFSjMXvr4CPifhztA==
+	t=1797415493;
+	b=ZfMivPj4V2fZ1HD2fVKZSJj1yR3FrRrxM+1pyuhkJ1YmyDKiDvWU3VVm3an9A1nSVMvh
+	 ILydYpNcTcTgvGiN2vpdPCGKEPK6c73VdeMCZt0Kt2nBQQ6T6hvUwbEFZOUU1VQicx2Kr
+	 qLKqwekgd+OA36zq4rWdVtAMQmvtffZI0lIeFp0u6Gvc1OsY+8WQE2FTdP8p4zHpWNVr6
+	 JC1n+FHkw56NXo+lf+xcvftFzvJaVN5qQQXQPN4HUvE+l9KGWRVmSRLyW8iOVMJDsBfyT
+	 eWHP4Fc0DqaK8vzo28D4B79E/dZlfd5My3feo143quwy+Xo67dp+Fk13nbx5EBHi6Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415504;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=cjGlEzNGJaYEgsRGuMhpeJz1eSvnShKZmibYuakJGCw=;
-	b=vA4gehVH4dDNAA9txkh+D8CARHYpCYN+XwOM3Znko2x38HNX0I1mLT5s1y3YNAvAN/9+
-	 nlLRA2syyFhGGhnZiXTl/W9J/SfAWJKWvFOwS7HCfEj3ZzZ+Swpld3oB4/GEx7TLIcOrb
-	 PXEYn7Dm+V/LvhywKOTjUYz4Ib2WDvs3TFQXi5P52ySU6CiRo9dQf7l09hlwWhN4g89Mw
-	 9S159pdNXvgYe27SVBhmZS/QWZHJk/TT1dBoIGOBaA7FYYH2eWYJ/RxRZGNAf8S0kew9W
-	 gLiKDg2zHt2BlSLP9XSP2rI4U5Wv1gTuxv2d88M3N9yrWnV8gdLverymLOZ4Rl0Q4rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415493;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P0PrrdpYpeNHVNck3iEOqmbWINH5iwylhpB/BtNkcsY=;
+	b=MpSOucDSXj4vDB87GMJRVeD2fnomkbN9RTEULxT6BZTrwEBe0nBNpb4jMSlmP64Y+FDX
+	 KZRc3vP4Kl3pJWXRtGfSOCSKq5evDepq3utGxIXJV43hi0XsYGhJ0mosI8ItnAhlRiB1N
+	 L3bIua8eMyCCJ+4srgXcZbnVwYk0L5i0+VS3r91tf31g64eRiKYBBl9hjgVzzhFafeiMx
+	 E887mxaLB8ZOa2sER5VlvVSGGMOu7flIDgydbU06aZgOgvhtARVXzMQcpnvT8MnSXDnbI
+	 z1CQA0FyLKfrBsn2Rcywz1++2iOFTTpwEF+5lJSOOJkC2nP0dEUSDH5enZnO5eFr2Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=dr4Tjf86;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=byX1n4Nu;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB7560A3820;
-	Wed, 16 Dec 2026 10:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB7560A3820
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175C360A3829;
+	Wed, 16 Dec 2026 10:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 175C360A3829
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=dr4Tjf86
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415503; x=1828951503;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=cjGlEzNGJaYEgsRGuMhpeJz1eSvnShKZmibYuakJGCw=;
-  b=dr4Tjf865vJiwb+9rB/iLO55eUzurFlIKOtBDqMzVlDgu6bn7P6uuRCX
-   2BfhTvwpwU7vr/lowJ6rLmwmuttJI/DHxmgrY878KAEo/lzMqJ2IMc2Sw
-   i+5dAWwKGuvw63dHLYzh7tQsrZSNNJa/QRWX6JTGJjPiytqoCnEE0ruYW
-   i+aQFj0afh3ZQVUt24vqGCBTI6IHbq3cxwS+2+eEe8jjvUtQiKbyHxZWr
-   PDDtWqkMWmLthK2W76NaWDlyCeaQ3wLZjYgC+dNLuqVf8q/HY/eoq5zlI
-   tCvNZr7OCDODjf4dq5gdDz5e5sFsV3D0hMWGteQTJjStXxL6NQqA0+//E
-   Q==;
-X-CSE-ConnectionGUID: B/mBwJtHTXmyKAt3uZ1rcw==
-X-CSE-MsgGUID: rv4wGud7RNqaEK8DcIYqBg==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36853689"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:05:03 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:5910]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
- id ecfa25e7-4fb6-4bf3-9320-dabdf2ce1a90; Wed, 16 Dec 2026 10:05:03 +0000 (UTC)
-X-Farcaster-Flow-ID: ecfa25e7-4fb6-4bf3-9320-dabdf2ce1a90
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:05:02 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:04:58 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 16/40] nitro_enclaves: Turn the command reply into a per-command union
-Date: Wed, 16 Dec 2026 09:54:52 +0000
-Message-ID: <e11c0c2b4ae9dfd5f2e6feb7742ee5036daa2603.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=byX1n4Nu
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797415488; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=P0PrrdpYpeNHVNck3iEOqmbWINH5iwylhpB/BtNkcsY=;
+	b=byX1n4NuIGBHuEDtAookfVwldrPRDOnXHb6IycZiJ6IB9OFEJxuw7DqO8jDbUWmoPTZGA0W6oCZ8JWdIRnaNtO0f2jS9Zr9/XFXLocFO6d4XzFMPcwqyz8ryZNDxF9Kim5K9/Wycy2ddQD1nRfrRpMKuL/138W/TUudaniVoiv4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHXz2M9_1797415487;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2M9_1797415487 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 18:04:47 +0800
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+To: stable@vger.kernel.org,
+	linux-raid@vger.kernel.org
+Cc: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Yu Kuai <yukuai@fnnas.com>,
+	Xiao Ni <xiao@kernel.org>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	Sasha Levin <sashal@kernel.org>,
+	Greg KH <gregkh@linuxfoundation.org>,
+	yunye.zhao@linux.alibaba.com,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.6.y v2 19/19] md/raid5: clear bio status after waiting for reshape
+Date: Wed, 16 Dec 2026 18:04:34 +0800
+Message-Id: <a8fcff6907df56623d2dafaf3943226e171136a7.1797408897.git.yunye.zhao@linux.alibaba.com>
+X-Mailer: git-send-email 2.19.1.6.gb485710b
+In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,174 +76,62 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-In preparation to support Nitro Sandboxes, whose commands carry
-unrelated payloads in their replies, convert struct ne_pci_dev_cmd_reply
-into a per-command union. A command with fields of its own in the reply
-gets an arm holding them, and a caller reads the reply through the arm
-for the command it issued.
+Commit 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for
+dm-raid456 while io concurrent with reshape"), patch 14 of this series,
+sets BLK_STS_RESOURCE on the md clone in the STRIPE_WAIT_RESHAPE path,
+and md_end_clone_io() propagates it to the original bio. Neither the
+md_handle_request() retry nor the block layer clears a stale bi_status
+on a successful retry (req_bio_endio() only writes bi_status on error),
+so a retried IO completes with BLK_STS_RESOURCE (-ENOMEM) even after
+success.
 
-The device writes every reply into the same 72 byte window of the PCI
-BAR and picks the offset of each field itself, so we place an arm's
-fields at the offsets the flat struct gave them and name the holes where
-another command owns the bytes. static_assert() on every offset and on
-the total size pins each arm to the layout the device uses.
+Upstream clears this in commit 661102bb87e4 ("md/raid5: split reshape
+bios before bitmap accounting"), which is an llbitmap feature rework
+rather than a fix; its non-split path does 'front_bio->bi_status =
+BLK_STS_OK; return false'. 6.6 has no bio split infrastructure, so take
+only that status clearing: save front_bio before md_account_bio() and
+clear front_bio->bi_status after wait_for_completion() in the
+STRIPE_WAIT_RESHAPE path of raid5_make_request(). Without split,
+front_bio is the original bio, matching the upstream non-split path.
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
+This is a stable-only patch rather than a full backport of the feature
+commit.
+
+Fixes: 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape")
+Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c |  6 +-
- drivers/virt/nitro_enclaves/ne_pci_dev.c  |  4 +-
- drivers/virt/nitro_enclaves/ne_pci_dev.h  | 86 +++++++++++++++++------
- 3 files changed, 71 insertions(+), 25 deletions(-)
+ drivers/md/raid5.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index a1a24b80e0f72..b7752fd2d6f59 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -1884,7 +1884,7 @@ static int ne_start_enclave_ioctl(struct ne_enclave *ne_enclave,
- 	 */
- 	queue_work(ne_devs.ne_pci_dev->event_wq, &ne_devs.ne_pci_dev->notify_work);
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 1bf829fd5709..5a91b5c93e82 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -6193,6 +6193,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+ 	const int rw = bio_data_dir(bi);
+ 	enum stripe_result res;
+ 	int s, stripe_cnt;
++	struct bio *front_bio;
  
--	enclave_start_info->enclave_cid = cmd_reply.enclave_cid;
-+	enclave_start_info->enclave_cid = cmd_reply.start.enclave_cid;
+ 	if (unlikely(bi->bi_opf & REQ_PREFLUSH)) {
+ 		int ret = log_handle_flush_request(conf, bi);
+@@ -6252,6 +6253,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+ 			md_write_end(mddev);
+ 		return true;
+ 	}
++	front_bio = bi;
+ 	md_account_bio(mddev, &bi);
  
- 	return 0;
- }
-@@ -2747,11 +2747,11 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
- 	init_waitqueue_head(&ne_enclave->eventq);
- 	ne_enclave->has_event = false;
- 	mutex_init(&ne_enclave->enclave_info_mutex);
--	ne_enclave->max_mem_regions = cmd_reply.mem_regions;
-+	ne_enclave->max_mem_regions = cmd_reply.alloc.mem_regions;
- 	INIT_LIST_HEAD(&ne_enclave->contig_regions_list);
- 	INIT_LIST_HEAD(&ne_enclave->mem_regions_list);
- 	ne_enclave->mm = current->mm;
--	ne_enclave->slot_uid = cmd_reply.slot_uid;
-+	ne_enclave->slot_uid = cmd_reply.alloc.slot_uid;
- 	ne_enclave->state = NE_STATE_INIT;
+ 	/*
+@@ -6314,6 +6316,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+ 		bio_endio(bi);
  
- 	list_add(&ne_enclave->enclave_list_entry, &ne_pci_dev->enclaves_list);
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 1aed899fa9e93..a4cdc84bfd2cf 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -413,8 +413,8 @@ static void ne_event_work_handler(struct work_struct *work)
- 		}
+ 		wait_for_completion(&done);
++		front_bio->bi_status = BLK_STS_OK;
+ 		return false;
+ 	}
  
- 		/* Notify enclave process that the enclave state changed. */
--		if (ne_enclave->state != cmd_reply.state) {
--			WRITE_ONCE(ne_enclave->state, cmd_reply.state);
-+		if (ne_enclave->state != cmd_reply.info.state) {
-+			WRITE_ONCE(ne_enclave->state, cmd_reply.info.state);
- 
- 			ne_enclave->has_event = true;
- 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 6ae1728148f7c..1752b78b3c021 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -288,32 +288,78 @@ struct slot_add_info_page_req {
- 
- /**
-  * struct ne_pci_dev_cmd_reply - NE PCI device command reply.
-- * @rc :		Return code of the logic that processed the request.
-- * @padding0:		Padding for the overall data structure.
-- * @slot_uid:		Valid for all commands except SLOT_COUNT.
-- * @enclave_cid:	Valid for ENCLAVE_START command.
-- * @slot_count :	Valid for SLOT_COUNT command.
-- * @mem_regions:	Valid for SLOT_ALLOC and SLOT_INFO commands.
-- * @mem_size:		Valid for SLOT_INFO command.
-- * @nr_vcpus:		Valid for SLOT_INFO command.
-- * @flags:		Valid for SLOT_INFO command.
-- * @state:		Valid for SLOT_INFO command.
-- * @padding1:		Padding for the overall data structure.
-+ *
-+ * The device writes the reply of every command into the same 72-byte
-+ * window. A command whose reply carries fields of its own has an arm of
-+ * the union below holding them, at the offsets the device writes them
-+ * to, and a caller reads through the arm for the command it issued.
-+ *
-+ * @rc :			Return code of the logic that processed the
-+ *				request.
-+ * @padding0:			Padding for the overall data structure.
-+ * @start:			Fields ENCLAVE_START fills.
-+ * @start.slot_uid:		ENCLAVE_START. Slot of the started enclave.
-+ * @start.enclave_cid:		ENCLAVE_START. Context ID of the enclave
-+ *				vsock device.
-+ * @alloc:			Fields SLOT_ALLOC fills.
-+ * @alloc.slot_uid:		SLOT_ALLOC. Slot unique id of the new slot.
-+ * @alloc.reserved8:		SLOT_ALLOC. Bytes owned by other commands.
-+ * @alloc.mem_regions:		SLOT_ALLOC. Maximum number of memory
-+ *				regions the slot accepts.
-+ * @info:			Fields SLOT_INFO fills.
-+ * @info.slot_uid:		SLOT_INFO. Slot the reply describes.
-+ * @info.enclave_cid:		SLOT_INFO. Context ID of the enclave vsock
-+ *				device.
-+ * @info.reserved24:		SLOT_INFO. Bytes owned by other commands.
-+ * @info.mem_regions:		SLOT_INFO. Maximum number of memory regions
-+ *				the slot accepts.
-+ * @info.mem_size:		SLOT_INFO. Memory size added to the slot.
-+ * @info.nr_vcpus:		SLOT_INFO. Number of vCPUs added to the slot.
-+ * @info.flags:			SLOT_INFO. Slot flags.
-+ * @info.state:			SLOT_INFO. Slot state.
-+ * @info.padding1:		SLOT_INFO. Padding for the overall data
-+ *				structure.
-  */
- struct ne_pci_dev_cmd_reply {
- 	s32	rc;
- 	u8	padding0[4];
--	u64	slot_uid;
--	u64	enclave_cid;
--	u64	slot_count;
--	u64	mem_regions;
--	u64	mem_size;
--	u64	nr_vcpus;
--	u64	flags;
--	u16	state;
--	u8	padding1[6];
-+	union {
-+		struct {
-+			u64	slot_uid;
-+			u64	enclave_cid;
-+		} start;
-+		struct {
-+			u64	slot_uid;
-+			u64	reserved8[2];
-+			u64	mem_regions;
-+		} alloc;
-+		struct {
-+			u64	slot_uid;
-+			u64	enclave_cid;
-+			u64	reserved24;
-+			u64	mem_regions;
-+			u64	mem_size;
-+			u64	nr_vcpus;
-+			u64	flags;
-+			u16	state;
-+			u8	padding1[6];
-+		} info;
-+	};
- };
- 
-+static_assert(sizeof(struct ne_pci_dev_cmd_reply) == 72);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, start.slot_uid) == 8);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, start.enclave_cid) == 16);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, alloc.slot_uid) == 8);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, alloc.mem_regions) == 32);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.slot_uid) == 8);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.enclave_cid) == 16);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.mem_regions) == 32);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.mem_size) == 40);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.nr_vcpus) == 48);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.flags) == 56);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.state) == 64);
-+
- /**
-  * struct ne_pci_dev - Nitro Enclaves (NE) PCI device.
-  * @cmd_reply_avail:		Variable set if a reply has been sent by the
 -- 
-2.47.1
+2.19.1.6.gb485710b
 
