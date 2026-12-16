@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797454550;
-	b=bf4yA9LRT+9aAKQl8OKU3ST9qnmE6PAmD5YqQdZDdb70fBaVu2zVmJ/wfvs8td+gUcWz
-	 XZxeCAouHdiHSPl6y4JizAFs8wq1Cs1Ar5ug4AkZ4idx1qO3ftVXKRZTLmqxz8TqRSHcc
-	 Ndditz68E4rmCPkZCQ7e//i1SvS18di5PgjjA56JNHw8KLGzmfEl53kuflYUWR4I+jQoR
-	 E06BA08Dz0Pf3onoyA++Qa58DpCqLtz+oMt5VMx9bp6nsdjBNCaW4a5C2TlI2bnMj00aq
-	 6DQlUomDhGiDCERJxTx5yYy9zuNJr5umhiTZlVR1DmiCZXKPuxMpNUwGpkzac+3aP4w==
+	b=wiLZpY8TI/RNxq0qhi2/tBv4aw+cPKnqWHC6H1OdkwzqKhYXLkdWrbzXOCxT0IbU9XHx
+	 QPaaMm1Dxzx/mZc/G8QTYAa6kLqgPpqe+5/izp1hjafmvLy6kyV6zB9rlwHtSFwmG+7HH
+	 Wl1HiyWjVRzK0gTIetJpdnGlXmOzbVEODw8hb8nm4uj6rcuxDIvDS04bY8ivvVaNLLOLO
+	 c0oDvtXbA9aCLw3CwChn1TxhkZT1PmPkmyaYSQBq01Xm616I6HRQxN3aZz/I5sNFA0GWA
+	 MorDhiR0AQWF/M59REvvVqr/I94bel+uuj7OAXfHqXrP8Kp6phIheRbTN8RKEpUMmtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797454550;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BSQmnuZitRFBWVltjNcZcgOr/OR6fEl8/+4NBzQUCu0=;
-	b=aQg0LZCyHBGUpIg7tM+MjN9bk7/KyjBo6J4ouL54hmYQWhwrfSy7eUyVVEY7N5RpT9/y
-	 dnsnVk/AsjWX1lB5r+ysilFmORaMWKQXb58lTlJAPTO7bQjwGh/4Ov4VKyRlEm0jaOtEq
-	 u2MmBDSsEualy8CyJH1cWNOdStTPIysRR909w5AEUFLBWe/utnFDwdlA3ZNF9LUIj9gtI
-	 PUpGAWAUWQBfYkGy62Px3873vV2VWDEqrfbFV+EWc0p+P4FoLXQ2tcbMeGJ7HDKpdLaqe
-	 ARWMXRaZLHpqXMWFDW78kn9vUPFNmqZMhJRQBuHdUnB+gxMl7+K5bOdDVVnYQXGWkjw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=st8R5lN0Vx8um3xBIutYfANR34lLEPt9k1b/VaMqDGk=;
+	b=UoyOefglC7IMk7A3hE/x81r8Es8H9SnmclWMll+hq+1l6hK7+WhRVQ5j85jpARiT+x2Z
+	 CAFjlSA+LiXzuQzKi28s6PapaSx/TUdjMOZ3Fis4frlZz1oLXE+vaRjG57IoA5KU58AuR
+	 9w0bGQUfm7kmGP5Ja6MQQR91PARAjrOMWeohTShfJ69pFsuZHINvizdtWDUFF+OBD904x
+	 mFCneBS1u6ccIPyEC2oP69l43EadVD4jXNp9MH/VxBWaQba1RWVrhObLbq8/4D/kDLDV8
+	 MZK1VvPGirI+bILqJUa26bmd0Zfg0TZn2x5kAW6JnR8+GhG3u9HF3n5ov4SwSaxLD6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="QvSfmO/C";
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=t1A+x4k5;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CD4606A33D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58CD4606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE33606A33A
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:55:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CE33606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=QvSfmO/C
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-843cf077f10so2101122a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:55:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=t1A+x4k5
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86621a2b50bso667662a34.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:55:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797454548; x=1798059348; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BSQmnuZitRFBWVltjNcZcgOr/OR6fEl8/+4NBzQUCu0=;
-        b=QvSfmO/CXMmDoTOIrnJ4kuxSGRcSFyz0FFZLB0wWPMOFZbss8Sv5CteI8mvXyiHkX+
-         UuGqCu+TpVPcZu+yuDNswfmocIntplcAmSfdvtcqZ5aGewCi0t8nDb4pNFxnTbax+kAD
-         XwwnwFOEve0CQrcSCq+N/1rIBqU/HjOCHWJ8E6UWQP5aNww6G1wamxb8kp3eEK6k9E52
-         5SXbVSfK8+rrjg7SFMeJAjd8gqwd7TCO7fHO81Y1JNnzWEn0izDjyfQ4H0amhzVMxmOz
-         OUacJN3Ehao5TBJ7aCDA3aQ17+fj0mhKD3VBxoaw/B9irWC4GznYKjOtHMaCCijw/8U0
-         +VqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797454548; x=1798059348;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=riscstar.com; s=google; t=1797454549; x=1798059349; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BSQmnuZitRFBWVltjNcZcgOr/OR6fEl8/+4NBzQUCu0=;
-        b=l08ZnV84lg6lSvieW77OugK8tPJvyw7Bb44W4I3wQlH+JFKnVajlqX4T1xVk9k9abA
-         eeE6AiU8LeCI5Gy4Q5xRxL62jZL9+IQMslQy/vRxrUwudPox12zieznZxDOtzEhfLCMF
-         0ropAQYIboVVp2brcj6YZ6dzZoyfi+PxadMzoSsad3HuM+7q7TSaJQ+KuKLny71tsG65
-         tADL1C7hl7Dr2WYHwulN7/5L12FzObMEAo2MYNIld3Y2L3vqbIz+su63xNNxxzSou5AN
-         FF5A/P3V2rwVc+ACTp38fC4soBhHKrbhsnxnGOS39pvIPcw764pKrVlY504CxgDDR3ne
-         soKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFovx07Pp5oPV2jY7Iq6gzsilO0m5SkCl3BqjMsHa23/yHJOJygV+yQiWXxuGFtUBUAHZop6boab47mLqE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKQ9lPyFz1JfEOYJGtZ0KDTVbLy1OHtmlIQK7IPuZ8Gu1N3eU1
-	/ZuKAw2847V41xq/MsHTSXX2Ne+LHAveVgavYFYKLvv26jhTxTBrxJsLS2yPcTYcaAk=
-X-Gm-Gg: AZFdTZfFjXTBBx9oCXpkbSrNRJLoH8XyL6hGQt1NzysemOmv80xEc10kefd/nwAOF4A
-	UC9gc6hJ3TbBdUYXAw3ka1GPtGTpfg9TGQj6rHG2KSbIrrMgbvjPUuyG2s9LU/yt1D7dbY/Rp7U
-	GsQPfTCxd8+bGUcR8zBH+c7LAdrrbpig2iiLqsy2beR0Rz4dYd19It7jSA6M3bhs3MpURdJYVuE
-	3D3PDBkok8dY1tX5F0W3Y1f7DEhYWfvKnPzlGR7S/f6o9bb+UgqRNEh3PCpauPEjSIFFNxSOWuz
-	x1/S0sPSMWvEliGVGpbFF+z/rpbwS8frkl8xC8kgcLeqCclI3mQ5GgsPJqmY99Q6IaRx+9cGcdd
-	RTHtkGyvSWI371Ap9GhFE11JALhIY6IBfHkLy+MCQqrq03CBmzTvZCP6fW0+N3IWjs3TQyuxN1C
-	PXrwrG6ddbZljonDWc1RawOEuwvUr4YnEgwb2UrofXBZHAEqnlhIMNEirMCfHs7C1d4cP1uLD7S
-	C6hqeNmxKU/ib5uV+d96T4JBU9cUDjwHyjsBR4zWFqWvyxnTm5XZYEZarvBx9E8z5CTw90iEw2U
-	ZmvfLBUqGV+V/rKCwsVVJSuQXLNzzqhaPi1GQ2uGuRGdNyN9GbkAdGQShg==
-X-Received: by 2002:a05:6830:6414:b0:865:c53f:2d28 with SMTP id 46e09a7af769-8661cc9f999mr3089480a34.27.1797454548173;
-        Wed, 16 Dec 2026 12:55:48 -0800 (PST)
+        bh=st8R5lN0Vx8um3xBIutYfANR34lLEPt9k1b/VaMqDGk=;
+        b=t1A+x4k5lrpCwtQxrnbqEM6qFpH9ouyAlsgKC5EACEXX0KCviK1e0CZWyu9VO5CGqu
+         fgzuKV2rhE+53mfhPWx8AvxoK1/sBWPAbWwrOaBDvDJVdvAt308Ihk4HF6lMaVEFO87v
+         ksVN+jX82oNSlH9UoCXxu82KQd4Zpfpze1MSA27bAwwJZKYfTHkbqPVYhd6adp3261FO
+         qnj4tr/UjFb5a4dwTBn2hM1+AVUm2ZcF947sUzVErnVBYMV8XL6Z5P10I08nBAoq0z8c
+         hF5Y5q5eGoeSZmXoo6qbPU0PYq6zoduUrOchOEJKCu25sON3BpRaf+ceBiIjZoH6JYle
+         YYuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797454549; x=1798059349;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=st8R5lN0Vx8um3xBIutYfANR34lLEPt9k1b/VaMqDGk=;
+        b=hD6xcIIJLuOEp+FD02jbATFw3r+LtkLJcAJtW/gtqr+AqzJz/HaX2y/xu/E2tzNH8Q
+         QlehBIIjQWqAAIj1xZDyB9adPEumE8COkwqK2DXMOYRBycWIYNb2WJYUA2n++CQN3flE
+         gnMeGSpsonLQIxx7/YlNWRQGETKWfPCqEXXjLLCkKrNzWoyrWYj/hBd9tcNUvKkb93hg
+         271RE7uByJvq/7oLj1VSdxNBA33wmGdO7wfJnqW8E+Wqzgu9jk5UPlIM8AJWri4L7E5B
+         g1zlv6X27NiM1u+TzvazyYfbIGqBCw0x54V9oAVvusnV90rVmVQc2LMhC12kn9i6PKEt
+         XeQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEClxnWBmsePjj5qI+3kJRrBQYc/z2igaQd5r1DE+xi9ZpgNraU0+VUNqRFmwxuN0gHEzFPA/q/cIIdqVw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEphYAWLn75x8WfJHW/pErh17d64w+vVHd6ZUc0aBQ+1CTEoXta
+	nqk0eErCV7bH188hPNV9QOePGWaF5FUrJ6PZiuBdOJTVGmkp9PmPRM4xzJoeo0+AqJo=
+X-Gm-Gg: AZFdTZf3Pxg00kcFfTTdjt6g3Hv/rkH8J6Lia0TN3cVPLJCUjLcUdE8/S6R9keqyivl
+	6SLkbUkrpjWbg1xtEmSIZ6D9/Qj9RcbSUNl+dJHBtZTvW4KwIsOVWBl91787MTrzq4/x46e2iy4
+	v3AMLV14WuYsifUGA3kA3GiqOiHNJXU3GFz85Ot4JTBz7L9J24DkgRJrXPvdhqyjXfACLb7LJ16
+	AM52K85STwl4s3ezoCWfy1doMtES3oRSi+nJGM6bZAMquSrz31UHGC3Zw3L/OrsOBWKj2AYgUHK
+	5mhYBw5+6S6H9guIG7w1zamw/rmx6mpz4CkOGPbeP0qLMUFjoQH29ottBTw5dlh7etivGtviGYg
+	xIBk4wmfEXNAk9Lvr5DZ8+9znKV/gerkRXEWxnUC1hpuzDNIoFvkRBfOQIBJZmaFIE5nJ5BxCwd
+	Qixi8PqUf1/SazbAHGSbD9op/T3Bg8AmUZqr8+UkqZXMsCgIEFAtDutKDsUG9N0rpRDRbA00rEr
+	vLc9rFI0PVayu1cvlG3hzS940jK1HilwOvOr9iY38/UgGQ3wWyGBAUARY47FmT0qhKc1IDJP8XJ
+	pKoAaxAn5FI9c0PfdpKjzovwY7ShTvnt724NW7ZPxYFe7YQSQIW8WsVBYGAxb8COvCEdsPeILyY
+	P/X8=
+X-Received: by 2002:a05:6830:2b13:b0:863:f069:4b91 with SMTP id 46e09a7af769-8661ce0b9e0mr2855328a34.11.1797454549234;
+        Wed, 16 Dec 2026 12:55:49 -0800 (PST)
 Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865920d84f2sm6724332a34.2.2026.12.16.12.55.47
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865920d84f2sm6724332a34.2.2026.12.16.12.55.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:55:47 -0800 (PST)
+        Wed, 16 Dec 2026 12:55:48 -0800 (PST)
 From: Alex Elder <elder@riscstar.com>
 To: bhelgaas@google.com,
 	robh@kernel.org,
@@ -89,11 +91,14 @@ Cc: daniel@riscstar.com,
 	alexander.stein@ew.tq-group.com,
 	linux-pci@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 0/2] PCI: of: update endpoint ranges dynamically
-Date: Wed, 16 Dec 2026 14:55:41 -0600
-Message-ID: <20261216205544.2437831-1-elder@riscstar.com>
+	linux-kernel@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Subject: [PATCH v6 1/2] PCI: of: create a helper for building a ranges property
+Date: Wed, 16 Dec 2026 14:55:42 -0600
+Message-ID: <20261216205544.2437831-2-elder@riscstar.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216205544.2437831-1-elder@riscstar.com>
+References: <20261216205544.2437831-1-elder@riscstar.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,83 +110,178 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes a bug in PCI devicetree handling code that
-affects PCI functions that implement a "pci-ep-bus" sub-node.
+Move the bulk of what happens inside of_pci_prop_ranges() into
+a helper function that builds up the value to be passed to
+of_changeset_add_prop_u32_array().
 
-If a PCI endpoint function is represented in devicetree, and it
-implements a PCI endpoint bus, its ranges property must be created
-dynamically.  This is because the PCI function's BAR addresses are
-assigned during PCI enumeration, and a static ranges property cannot
-assume a particular static BAR address matches what was assigned.
+This helper, of_pci_build_prop_ranges(), will be used in the next
+commit to build the ranges property for a statically-defined PCI
+endpoint devicetree node when it has a "pci-ep-bus" sub-node.
 
-The solution is to dynamically generate a ranges property for PCI
-functions defined in devicetree that implement a PCI endpoint bus.
-The updated property takes into account the BAR addresses assigned
-during PCI enumeration.
+Tested-by: Andrea della Porta <andrea.porta@suse.com>
+Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Alex Elder <elder@riscstar.com>
+---
+v6: - of_pci_build_prop_ranges() no longer counts resources, it uses
+      an array of the maximum number supported.
+    - A comment that referred to the wrong data type was corrected
+    - A loop points a local variable at an array entry, rather than
+      advancing a pre-initialized pointer (with ++)
+    - The value allocated in of_pci_prop_ranges() is now freed after
+      it has been passed to of_changeset_add_prop_u32_array()
 
-Normally only PCI bridges are passed to of_pci_make_dev_node().
-To apply to a PCI function, a quirk like this must be is recorded
-in "drivers/pci/quirks.c":
-  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_TOSHIBA, 0x0220, of_pci_make_dev_node);
-
-This version of the series applies a generated ranges property for
-PCI functions passed to of_pci_make_dev_node() *unconditionally*.
-Previously, if a ranges property existed and had a non-empty value,
-it would be left as-is.  However it would be an error for the ranges
-property to not exist, and treating an "empty" ranges property this
-way would differ from its normal interpretation.
-
-In addition, this version addresses some issues pointed out by Sashiko.
-
-					-Alex
-
-Version 5 is available here:
-  https://lore.kernel.org/all/20261209191511.2042230-1-elder@riscstar.com/
-
-Between version 5 and version 6:
-  - If a PCI function is passed to of_pci_make_dev_node(), and it aready
-    has a devicetree node containing a "pci-ep-bus" sub-node, we previously
-    only updated the ranges property if that property was "empty" (or was
-    not found).  Now we replace the ranges property in such a node
-    unconditionally.
-  - The name assigned in of_pci_update_endpoint_node_ranges() to the
-    ranges property is now allocated dynamically.  This is necessary
-    because the name is blindly freed when the node eventually gets
-    released in __of_prop_free().
-  - Previously of_pci_update_endpoint_node_ranges() did not always free
-    the property structure on error; it now does.
-  - If allocating the "ranges" name fails, we free the property *value*
-    in addition to the property structure.
-  - of_pci_build_prop_ranges() no longer counts resources, it just allocates
-    an array of the maximum number supported.
-  - The value allocated in of_pci_prop_ranges() is now freed after passing
-    it to of_changeset_add_prop_u32_array() (it was previously leaked).
-
-Version 4 is available here:
-  https://lore.kernel.org/all/20261105212412.591931-1-elder@riscstar.com/
-
-Between version 4 and version 5:
-- Updated the subject lines for both patches
-- Reworded the second patch description.  It's still a bit long, but
-  it's much more direct in explaining its purpose.
-- Added Tested-by tag from Alexander Stein.
-- Added Reviewed-by tag from Mani.
-- Only one space (rather than two) follows a period in the source code
-  and patch header.
-  
-Please refer to version 4 for more information about prior versions
-
-Alex Elder (2):
-  PCI: of: create a helper for building a ranges property
-  PCI: of: update PCI function ranges dynamically
-
- drivers/pci/of.c          |  99 ++++++++++++++++++++++++++++---
  drivers/pci/of_property.c | 119 +++++++++++++++++++++++++-------------
- drivers/pci/pci.h         |   1 +
- 3 files changed, 170 insertions(+), 49 deletions(-)
+ 1 file changed, 78 insertions(+), 41 deletions(-)
 
-
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+index bc0827e73871f..e79965ca77948 100644
+--- a/drivers/pci/of_property.c
++++ b/drivers/pci/of_property.c
+@@ -8,6 +8,10 @@
+ #include <linux/of_irq.h>
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
++#include <linux/ioport.h>
++#include <linux/slab.h>
++#include <linux/wordpart.h>
++
+ #include "pci.h"
+ 
+ #define OF_PCI_ADDRESS_CELLS		3
+@@ -104,58 +108,91 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
+ 					       ARRAY_SIZE(bus_range));
+ }
+ 
+-static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset *ocs,
+-			      struct device_node *np)
++/*
++ * Build a "ranges" property value that defines the mapping between
++ * child and parent PCI address space for each of the given PCI
++ * device's resources.
++ *
++ * Returns a dynamically allocated array of u32 devicetree cells, or
++ * a null pointer if allocation fails. The cell array is built as an
++ * of_pci_range_entry structure consisting of 8 32-bit cells in host
++ * byte order. It is suitable for use as the value of a PCI device
++ * node "ranges" property passed to of_changeset_add_prop_u32_array().
++ * The total number of cells in the array is returned in *count.
++ *
++ * Caller is responsible for ensuring the returned pointer gets freed.
++ */
++static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
+ {
+-	struct of_pci_range_entry *rp;
+-	struct resource *res;
+-	int i, j, ret;
++	bool bridge_device = pci_is_bridge(pdev);
++	struct of_pci_range_entry *entries;
++	struct of_pci_range_entry *ep;
+ 	u32 flags, num;
+-	u64 val64;
++	u32 first;
++	u32 i;
+ 
+-	if (pci_is_bridge(pdev)) {
++	if (bridge_device) {
++		first = PCI_BRIDGE_RESOURCES;
+ 		num = PCI_BRIDGE_RESOURCE_NUM;
+-		res = &pdev->resource[PCI_BRIDGE_RESOURCES];
+ 	} else {
++		first = PCI_STD_RESOURCES;
+ 		num = PCI_STD_NUM_BARS;
+-		res = &pdev->resource[PCI_STD_RESOURCES];
+ 	}
+ 
+-	rp = kzalloc_objs(*rp, num);
+-	if (!rp)
++	entries = kzalloc_objs(*entries, num);
++	if (!entries)
++		return NULL;
++
++	ep = entries;
++	for (i = 0; i < num; i++) {
++		struct resource *res = pci_resource_n(pdev, first + i);
++		u64 size = resource_size(res);
++
++		if (!size || of_pci_get_addr_flags(res, &flags))
++			continue;
++
++		/* Record the size in the range entry */
++		ep->size[0] = upper_32_bits(size);
++		ep->size[1] = lower_32_bits(size);
++
++		/* Record the parent bus address from the resource */
++		of_pci_set_address(pdev, ep->parent_addr,
++				   pci_bus_address(pdev, first + i),
++				   flags, false);
++
++		/*
++		 * For a bridge device, the child address matches the
++		 * parent address (including its flags cell). For an
++		 * endpoint device, the (flags) cell contains the BAR
++		 * number, and the two address cells are zero.
++		 */
++		if (bridge_device)
++			memcpy(ep->child_addr, ep->parent_addr,
++			       sizeof(ep->child_addr));
++		else
++			ep->child_addr[0] = i;
++
++		ep++;
++	}
++	*count = (ep - entries) * sizeof(*ep) / sizeof(u32);
++
++	return (u32 *)entries;
++}
++
++static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset *ocs,
++			      struct device_node *np)
++{
++	u32 *value;
++	u32 count;
++	int ret;
++
++	value = of_pci_build_prop_ranges(pdev, &count);
++	if (!value)
+ 		return -ENOMEM;
+ 
+-	for (i = 0, j = 0; j < num; j++) {
+-		if (!resource_size(&res[j]))
+-			continue;
++	ret = of_changeset_add_prop_u32_array(ocs, np, "ranges", value, count);
+ 
+-		if (of_pci_get_addr_flags(&res[j], &flags))
+-			continue;
+-
+-		val64 = pci_bus_address(pdev, &res[j] - pdev->resource);
+-		of_pci_set_address(pdev, rp[i].parent_addr, val64, flags,
+-				   false);
+-		if (pci_is_bridge(pdev)) {
+-			memcpy(rp[i].child_addr, rp[i].parent_addr,
+-			       sizeof(rp[i].child_addr));
+-		} else {
+-			/*
+-			 * For endpoint device, the lower 64-bits of child
+-			 * address is always zero.
+-			 */
+-			rp[i].child_addr[0] = j;
+-		}
+-
+-		val64 = resource_size(&res[j]);
+-		rp[i].size[0] = upper_32_bits(val64);
+-		rp[i].size[1] = lower_32_bits(val64);
+-
+-		i++;
+-	}
+-
+-	ret = of_changeset_add_prop_u32_array(ocs, np, "ranges", (u32 *)rp,
+-					      i * sizeof(*rp) / sizeof(u32));
+-	kfree(rp);
++	kfree(value);
+ 
+ 	return ret;
+ }
 -- 
 2.53.0
 
