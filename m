@@ -1,72 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429473;
-	b=PDKu7IbpKmxQ6rvdok+KuwsgauQ+u4o9IioUTBEQR3rwrHyKk2sHgQqnzvkz4BBUtZDR
-	 6XVinaNMUCtSjaiQVP0qhDFTsImBYhjEWH5qUi1Quraa+x35OTtkOlSa2Ze0i/Pjaw53r
-	 SUlkjcRVNnOJsmdm0/JGE4vrppbNutgjCDxiX/FZVFV0PdPlp0Fa/ThaT8lqam6AhL+L7
-	 maY5swGSqEff/yQ+GQTv8o+qpemVcwZxBaRf96/3gz3lb2cPQX819NDsvxlh01Z4tWWb7
-	 zLSQ0xD4iFZIt3jsLj82WBkWiyHjuViv/IyMtDnTKx2hltwxSUqjTPXHakyHxjk3Y6g==
+	t=1797429476;
+	b=asMUfjrmbB2yfynbLP8MdxIgIsL9YRVV+21jZqBpGroKKBAlIAoM8kk4Fxi4atLTdssg
+	 uHLoATX0yWaXgy0JY3D6VWEjbuo65lWTOTOX+4unjAK5w0Li4jM5YkkqxMOZjZ6FEaqVe
+	 LpiIqI3z+Ru/HwmZP8hIeh3ryfPechSvT8mcB/9lsDKtZ0v2kiz1Qjh/oV5pS/o7/R4/P
+	 22zVnlnfJ4uvrq8nD4qrtZSCck1SeralHPGbVDpvJdt3fzK1mB0qH7Ta+YnE/M+nn0Xzj
+	 afVLI/eCkvP0IrDWdpRzGGnKQtNM0L0c5/Up3bvqX5Wi3FAfCjld0F1mgXym0mvJf8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429473;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fxhFDe++gI+wyaWrw4dtckigOf9UHYiEuFOOn2omOS4=;
-	b=v8iM9n+0MNDVjHBzK41A38vbV1AvHFoWFplA10jP97EyR56gdSRLSjVoUK7fmYdtec0F
-	 Yvb1OHW8g6kYvVFJ/UKIEhEeANtWqJcDTB5F9zKwb27GeJccTVzxm6x7VnppHCbMM883g
-	 e3FYhI+ggMqxHuOJ17WT9+BSvB5Bea9b5+p2MlDPsvj2dr72jRfCro3rH04gPjWZickrN
-	 LKY55Y6ggW2rbIJJ1r05Hc5+a6IKG2mhcyYNgiS6eP0KQRGXmDIyD5EDqp6+Fk83npHBs
-	 IpzWgaLK8jU2eBxzJ5EkK7GgunMNuaKN5OQCVZn0Ug4asHpK+8Bo7FGR51tdYNWIEPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429476;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HeezdJnwXzET59dpI7q7eYzlaSRicGBRDjiZdsp5ZMQ=;
+	b=uqVz1mO0wTWLgjbRJd78o/dKgPxNX4+W9q9Ylu8ID91XJ/NMqfJk7EIQ4UQB8BhWr2lW
+	 qwX3GBtzoXliDuhv11IzAITamjG9pGpcl4PudNxTWoi7pu+OtU3E1FX1aoYMeJ0d6eqiy
+	 mzGNd6/O2q0md6gah8uD/2sddaJkoGXsFJxREeE3DL1K9Of4nGzzboJ7fItsDgJIS0Vvm
+	 phRfpyJrhs+H3hxupC1+5dzyN7uO002DuzcTlpRcEMWW429TanxVu7lL+ffe/wVD2gp4x
+	 BxsXvYXBFW+i/HrYZXljMlX2WaHIU8Lqq4ImLG7m9zJNc5fr9JhPWDMHa9KInyFBdjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M5qDbidB;
-	arc=none smtp.remote-ip=95.215.58.26
-Received: from mta1.migadu.com (out-26.mta1.migadu.com [95.215.58.26])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fRIq24Jk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bDSv5R3T;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F090606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:57:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F090606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274D5606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:57:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 274D5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M5qDbidB
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XoVoLi1gzOShBr6pVawBp4nzbCKqfvpBk3h9/y/yERI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797429470; v=1; x=1798034270;
- b=M5qDbidBzhYaKUL7HcnGGFrdoWkYFke17c59lS9uCtKIVdS557AxsGyvhxwYhohIquPboUdM
- MFlzmWITJGdeDkR8JnSSBzSu7/y+1WI1afjAde6j2op5KRnzvFDtiG/+zilQve4HqpzQU3+hmb5
- ETNrlLzy1vWtSeZCY4qLB5vY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 706100a6772f7754;
-	Wed, 16 Dec 2026 13:57:50 +0000
-X-Mizu-Trace-ID: 706100a6772f7754
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Chen Yu <yu.c.chen@intel.com>
-Cc: Usama Arif <usama.arif@linux.dev>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	aghav@meta.com,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Andrea Righi <arighi@nvidia.com>,
-	"Christian Loehle" <christian.loehle@arm.com>,
-	James Buck <jbuck2005.linux@outlook.com>,
-	Tim Chen <tim.c.chen@intel.com>,
-	linux-kernel@vger.kernel.org,
-	ricardo.neri@intel.com
-Subject: Re: [PATCH] sched/fair: Expand SIS_UTIL scan depth for small LLC system
-Date: Wed, 16 Dec 2026 05:57:42 -0800
-Message-ID: <20261216135743.1056036-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <axjlEs5DLUBp6H3B@chenyu-dev>
-References: 
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fRIq24Jk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bDSv5R3T
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbD1o088712
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:57:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	HeezdJnwXzET59dpI7q7eYzlaSRicGBRDjiZdsp5ZMQ=; b=fRIq24JkBpCvjWFm
+	YYSAjp9LdKUEJl6/Sz5BmqMJAobSmW+vvrp8VqwIdDrHNHQagj81hfpiP0LTNAw2
+	66eah2MN/HeHtZ9GCQXnytj9w84g3HME1xtA0pzbxcFVsNxClFA0HIRLVphyGAXo
+	PPu/avSdfpQukn1g97HSrwrLNa22IbMDWR6wD5wlgIxnJfBsBmHZPamu8yI7LxKi
+	cD2ly2NXU9sJPXEBmPgqnOlUfJobUWaRk39/2Leaj16p/XIw3H2z4U5FKqFm7CsZ
+	ceGYCGGWGWsC6xuZ+EVqLaB7l2nFliHZ0N5kekBwkXvPnDpR7ol1IhAhzaUu2pqy
+	acSqBg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs2xuy-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:57:53 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55eac84f7b7so3642051cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:57:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797429473; x=1798034273; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HeezdJnwXzET59dpI7q7eYzlaSRicGBRDjiZdsp5ZMQ=;
+        b=bDSv5R3T8ILdQX4NHziUeIcKkVSyc0DgUm88JKvhmKmDnt5+Lz0od97lB+H//PL+Sl
+         OUeZnZCJtkM8dalYnf3jlWHnZkVPwzxsrUvNBSmJLegfvEqbR75DRP91EVvoSokIx4yp
+         KgixFi3qqNBkUjBdSA6by0bqvjsxzXQpYi21I6VgmKTTPTOIC+jtAo4n9/7FNMW49hpE
+         oR5bKTm3X0ZvP9OiEFh/8waF1QnQaZvbVv6uEJmc2t+wpwU/NZYndwj50i1kUrceU179
+         jxjLQW8Q8DXwNSPGES3YReviionOq67FUGeUU4k/stR9lWNEy+omfeXQY4WL3LKQdMy8
+         xQWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429473; x=1798034273;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HeezdJnwXzET59dpI7q7eYzlaSRicGBRDjiZdsp5ZMQ=;
+        b=BodLzPJlVT/pdLONZHiRYmm+2OnUbDDN5nM6ouD1XGksbKicyZm3VWkWkCo5NkK1/H
+         M3PyVHPz5t7ET3rjnB/x0mw+EbLHF4bLMDhB8lYGrL0aBgWDCatysGaIKxf89yogJPIH
+         1McO0Q8wIiZ2iwp8xPQInp26zR+c8tyzgwcDroYAwzQ5prv9VmPpT4bwKmLIWJPQMYRh
+         irv1KinSTZZ3REpGCQNtwaqr9digZggU9w9F34qWNBOZX4mN4q8FVQCtlt17qymRZ2Ec
+         QWLqeJsbZ8EwJiGgKvlQO2V5aIm3ckcERxIy5tSHy+7PFPrc+eNKSBDk5t22YZK05L7G
+         wKHA==
+X-Forwarded-Encrypted: i=1; AL+hErHFIS5e8ytkyMlxg2s7zmK2tsKcEC6o0LdOTW2k/ThMFldqjkO94rvEf+MwMM1oXJxVKQG6szbBj4oZyfY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkGliStIANKtKEaNGrc/ljXPWPV7i9i+FkDRivTsbyiupeBkNT
+	Rz107iCfbUR89OoYSHP7wYiQ6xc3HNI56wGtDeQjP7DeMGdSdm85iNh3uFt4k9h/bDS1IsK7ocZ
+	SvfgXzMYZ6OJhQZjS2zNHJvw4kMRlfdRFSCidYuiiVBSxozN9CqrPZzcQXyi96DgG6o4=
+X-Gm-Gg: AZFdTZdZIw28FYCczX5yzwERgIlccFmRZdjsEKkb6YqnchZ2mrCSFxMaPj/QZqr3Z7/
+	NVq0j7HrE2BfMeP8QLHdARW0EvXILX+hFdpWvaQ0UkgoQIZH0uvm0RHBMUQuAgNNbljeunKHy2q
+	Nz7/rL8qT2OoZ/f4a6fLJHVErLrQpLsgUehYTumS1xhS0IcGe5i9NZPdpSzKhALNGLF/XEQ/Z8+
+	3OgMahpt6+KcuyXPNwfmWRAF4i7zH/0ElJeJXwrHrcUn0Cf1G/ahWjbZyc25sRVoDCG7zdDdIwu
+	XNMXjgOBsoJSghZt1vOYOzbFx13O/tmTZG4vltZ1xjY1HE7JO/D+wci04SszzvEb2GFRMAPZZ03
+	8K0RBzPVuSvPLbBAf33SLSpb7nKk+wMnsUNjST2ovc0xVGOu34KIxjl9sYPh4GFi7HXoSPu5fos
+	ejcDYg3w==
+X-Received: by 2002:a05:622a:a70c:b0:560:4026:fa88 with SMTP id d75a77b69052e-5604026fc5fmr40975361cf.2.1797429473318;
+        Wed, 16 Dec 2026 05:57:53 -0800 (PST)
+X-Received: by 2002:a05:622a:a70c:b0:560:4026:fa88 with SMTP id d75a77b69052e-5604026fc5fmr40974851cf.2.1797429472668;
+        Wed, 16 Dec 2026 05:57:52 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dddbdecdsm6637771fa.13.2026.12.16.05.57.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 05:57:51 -0800 (PST)
+Message-ID: <3841e10c-1b35-49e0-be4b-68434cc89388@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 14:57:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,205 +116,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/3] arm64: dts: qcom: talos: Add Talos Lyra EVK SoM
+ platform
+To: Ruchira Revdekar <ruchira.revdekar@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Avaneesh Kumar Dwivedi <avaneesh.dwivedi@oss.qualcomm.com>,
+        Monish Chunara <quic_mchunara@quicinc.com>,
+        Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
+        Sayali Lokhande <sayalil@qti.qualcomm.com>,
+        Nirmesh Kumar Singh <nirmesh.singh@oss.qualcomm.com>
+References: <20261125-talos-lyra-evk-v2-v4-0-73d768714a5a@oss.qualcomm.com>
+ <20261125-talos-lyra-evk-v2-v4-2-73d768714a5a@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261125-talos-lyra-evk-v2-v4-2-73d768714a5a@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b2298e1 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=HWVk1jCwTgMCda712zMA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-ORIG-GUID: SE9u8KD5Cej9Iap063TF8Wqq_iVKOfSW
+X-Proofpoint-GUID: SE9u8KD5Cej9Iap063TF8Wqq_iVKOfSW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfX5Db8sEBOZb5h
+ ovvzYh4Y3DhqzJ9L+Ea3wZTcs49RE3xCI3VTXipmG6y2AOxJvYTnl6UR1e26AHaHx+JBZk2gKDS
+ vmkkAlZHMYxq4CniAUd7cjE0gZNo9pI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfX4YxzNp17MM7f
+ ZE8ETaMliSRPjcb7zQVBh5T2agNBWvX3Rabs16F9xBkavnbX4gZyJCrj9emr700zPf9qMgy3igg
+ 4K9JA45lqf6ALL2nsWC7kFLkjYyZsCGSZVHlbJCki72sxMnUFgSR+ZgW2BCVzWzeDHcg/zxBc4k
+ fnt3V1ICl7cbmajIKFze1N4TdsrSOFeh1ubEQdowteZ76r+dKL7QlIitwuKWYiQy5h7RlC8D5ST
+ +2xbMlaf1QYf3Kxveg5NvXozd3g8/78WqwuTzvL/l+XsrjSMON+aMNPdYnRyK39/cYvFqCPBS4V
+ pxNpaSi3T0uuzERJE29g2n0LXRijToh/0AmAGhFI0mANVO4hfEb7oWkkQpieqB+Pqjo40R8c/Gu
+ KyAx0Ah/GMvLtzxFIB8iJoS9/BDApI+mtw1OduV8RFHhxC6e001+lb24jOQkjPbBtyJTjqyZfyM
+ kiRrTAFLH3ae8C7wdWg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160055
 
-On Wed, 9 Dec 2026 13:20:18 +0800 Chen Yu <yu.c.chen@intel.com> wrote:
+On 11/25/26 8:12 AM, Ruchira Revdekar wrote:
+> From: Avaneesh Kumar Dwivedi <avaneesh.dwivedi@oss.qualcomm.com>
+> 
+> Introduce the device tree for the QCS615-based Talos Lyra EVK SoM.
+> Lyra EVK SoM is a compact compute module integrating the QCS615 SoC,
+> PMIC, and essential connectivity, designed to mount on carrier boards.
+> 
+> The initial SoM device tree includes basic support for:
+> 
+> - CPU and memory
+> - PMIC and board-level regulators
+> - UFS and SD card storage
+> - QUPv3 (I2C/SPI/UART) instances
+> - ADSP/CDSP remoteprocs
+> - GPU
+> - QSPI SPI-NOR flash
+> - EEPROM (atmel,24c256) with nvmem-layout on i2c5
+> 
+> Co-developed-by: Monish Chunara <quic_mchunara@quicinc.com>
+> Signed-off-by: Monish Chunara <quic_mchunara@quicinc.com>
+> Co-developed-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+> Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+> Co-developed-by: Sayali Lokhande <sayalil@qti.qualcomm.com>
+> Signed-off-by: Sayali Lokhande <sayalil@qti.qualcomm.com>
+> Tested-by: Nirmesh Kumar Singh <nirmesh.singh@oss.qualcomm.com>
+> Signed-off-by: Avaneesh Kumar Dwivedi <avaneesh.dwivedi@oss.qualcomm.com>
+> Signed-off-by: Ruchira Revdekar <ruchira.revdekar@oss.qualcomm.com>
+> ---
 
-> Hi Usama,
-> 
-> On Wed, Dec 02, 2026 at 07:05:32AM -0800, Usama Arif wrote:
-> 
-> [ ... ]
-> 
-> > > However, this change can not deal with the performance regression on
-> > > Usama's 72-CPU NVIDIA Grace arm64 server. More investigation needs to
-> > > be carried out for the large asymmetric CPU system [1], considering the
-> > > number of idle CPUs besides the utilization in SIS_UTIL, e.g.
-> > 
-> > Hello!
-> > 
-> > Thanks for the patch and also keeping Grace in mind!
-> > 
-> > Minor: the quoted sentence ends at "e.g." with nothing after it.
-> > 
-> > Confirming it doesn't change anything there: with a 72-CPU LLC,
-> > max(llc_weight, 32) is still 72. The depth would be 0 at our load
-> > anyway, since per-CPU utilization is ~870 (~930 with util_est).
-> > 
-> > I agree that for Grace the signal has to be idle CPUs rather than
-> > utilization. The machines are ~92% busy, so several of the 72 CPUs are
-> > idle at any moment; they enter idle 33K times a second even with the
-> > scan cut off.
-> > 
-> > The kernel already tracks this for SMT: has_idle_cores is set when a
-> > core goes idle and cleared when a scan finds none, and
-> > select_idle_capacity() does not cut short a scan that is looking for an
-> > idle core. Without SMT a CPU is a core, so the same hint can report an
-> > idle CPU if update_idle_core() also runs on asym-capacity systems.
-> > Something like the patch below (untested in production), which skips
-> > the SIS_UTIL limit while that hint is set.
-> > 
-> > I can test below in production if the approach looks acceptable? (though
-> > it will take some time to setup)
-> >
-> 
-> The patch looks OK to me, as the impact of this change is minor and is restricted 
-> to !SMT && ASYM CPUs. One minor question is that, on an SMT system, an idle
-> core is a precious resource because adjacent SMT siblings are all idle, and
-> SIS tries its best to find it. While on a !SMT system, an idle CPU might not
-> look so attractive(on large servers), so launching the full scan once an idle
-> CPU is found might cause the full scan to always happen on a 72-CPU system -
-> the more CPUs there are, the higher the chance that has_idle_cores is true.
-> The strategy to skip SIS_UTIL is OK for work-conservative workloads.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Thanks for looking at it Chen!
-
-The hint lifts the limit but doesn't force a full scan: on !SMT the walk
-still returns at the first idle CPU that fits. It only covers all 72
-CPUs when nothing is idle, and then it clears the hint, so later wakeups
-fall back to nr_idle_scan. The wasted case is a stale hint, at most one
-full walk per idle entry, the same trade SMT makes with has_idle_cores.
-
-> 
-> Previously I thought maybe considering the number of idle CPUs to give it a
-> lower scan limit might be more flexible[1]. But if other workloads work fine with
-> your patch on Grace, I would endorse your proposal, as the commit was originally
-> introduced for SMT && asymmetric system IIUC, Vera Rubin[2].
-> 
-
-Thanks!
-
-> [1] https://lore.kernel.org/lkml/awlJ2Fp94knZQDxS@chenyu-dev/
-> [2] https://lore.kernel.org/all/20260509180955.1840064-1-arighi@nvidia.com/
-> 
-> thanks,
-> Chenyu  
->  
-> > From: Usama Arif <usama.arif@linux.dev>
-> > Subject: [RFC PATCH] sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
-> > 
-> > Since commit 61ea17a63719 ("sched/fair: Add SIS_UTIL support to
-> > select_idle_capacity()"), select_idle_capacity() returns without
-> > scanning when sd->shared->nr_idle_scan is 0. SIS_UTIL sets it to 0 once
-> > the average utilization of the domain reaches ~85%, whatever the size
-> > of the domain.
-> > 
-> > NVIDIA Grace (72 Neoverse V2 cores, one LLC, no SMT) takes this path:
-> > its CPUs do not all report the same capacity, so the MC domain is
-> > flagged SD_ASYM_CPUCAPACITY_FULL. A production workload runs
-> > these machines at a per-CPU utilization of ~870 (~930 with util_est),
-> > so nr_idle_scan stays at 0. Only 7% of wakeups land on an idle CPU
-> > (69% on 6.16) and p50 request latency nearly doubles. Disabling
-> > SIS_UTIL at runtime brings most of it back within minutes.
-> > 
-> > On a domain this large, average utilization says little about whether
-> > a CPU is idle right now. The machines are ~92% busy, so several of the
-> > 72 CPUs are idle at any moment, and they enter idle 33K times a second
-> > even with the scan cut off.
-> > 
-> > On SMT systems, that commit does not cut short a scan that is looking
-> > for an idle core. That never applies without SMT, because
-> > update_idle_core() only maintains the hint when SMT is active. Without
-> > SMT a CPU is a core, so maintain the hint on asym-capacity systems too,
-> > where it reports an idle CPU. While it is set, select_idle_capacity()
-> > ignores nr_idle_scan, including the early return at 0. A scan that
-> > finds nothing idle clears it, so a domain that is really overloaded
-> > keeps the SIS_UTIL limit.
-> > 
-> > SMT and symmetric systems are unchanged. On !SMT asym-capacity systems
-> > the cost is what SMT systems already pay for has_idle_cores: a read of
-> > the shared hint on idle entry, a write when it is clear, and one full
-> > scan each time the hint turns out to be stale.
-> > 
-> > Fixes: 61ea17a63719 ("sched/fair: Add SIS_UTIL support to select_idle_capacity()")
-> > Reported-by: Arnav Aghav <aghav@meta.com>
-> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> > ---
-> >  kernel/sched/fair.c  | 16 ++++++++++++++--
-> >  kernel/sched/sched.h | 20 ++++++++++++--------
-> >  2 files changed, 26 insertions(+), 10 deletions(-)
-> > 
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index 731d78155e6540..55ea2329eeb897 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -9062,9 +9062,11 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
-> >  	/*
-> >  	 * On !SMT systems, has_idle_core is always false and preferred_core
-> >  	 * is always true (CPU == core), so the SMT preference logic below
-> > -	 * collapses to the plain capacity scan.
-> > +	 * collapses to the plain capacity scan. There, update_idle_core()
-> > +	 * sets the hint whenever a CPU goes idle, so it reports an idle CPU.
-> >  	 */
-> >  	bool has_idle_core = sched_smt_active() && test_idle_cores(target);
-> > +	bool has_idle_cpu = !sched_smt_active() && test_idle_cores(target);
-> >  	unsigned long task_util, util_min, util_max, best_cap = 0;
-> >  	int fits, best_fits = ASYM_IDLE_THREAD_MISFIT;
-> >  	int cpu, best_cpu = -1;
-> > @@ -9078,7 +9080,13 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
-> >  	util_min = uclamp_eff_value(p, UCLAMP_MIN);
-> >  	util_max = uclamp_eff_value(p, UCLAMP_MAX);
-> >  
-> > -	if (sched_feat(SIS_UTIL) && sd->shared) {
-> > +	/*
-> > +	 * nr_idle_scan comes from average utilization, and on a large domain
-> > +	 * it can be 0 while CPUs keep going idle. Without SMT, don't limit
-> > +	 * the scan while the hint says a CPU went idle since the last scan
-> > +	 * that found nothing.
-> > +	 */
-> > +	if (sched_feat(SIS_UTIL) && sd->shared && !has_idle_cpu) {
-> >  		/*
-> >  		 * Same nr_idle_scan hint as select_idle_cpu(), nr only limits
-> >  		 * the scan when not preferring an idle core.
-> > @@ -9170,6 +9178,10 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
-> >  	if (has_idle_core && best_fits > ASYM_IDLE_COMPLETE_MISFIT)
-> >  		set_idle_cores(target, false);
-> >  
-> > +	/* Nothing was idle: fall back to nr_idle_scan until a CPU goes idle. */
-> > +	if (has_idle_cpu && best_cpu < 0)
-> > +		set_idle_cores(target, false);
-> > +
-> >  	return best_cpu;
-> >  }
-> >  
-> > diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-> > index 32f76551a0c5e4..02ec8a6e1dec8d 100644
-> > --- a/kernel/sched/sched.h
-> > +++ b/kernel/sched/sched.h
-> > @@ -1796,14 +1796,6 @@ do {						\
-> >  	flags = _raw_spin_rq_lock_irqsave(rq);	\
-> >  } while (0)
-> >  
-> > -extern void __update_idle_core(struct rq *rq);
-> > -
-> > -static inline void update_idle_core(struct rq *rq)
-> > -{
-> > -	if (sched_smt_active())
-> > -		__update_idle_core(rq);
-> > -}
-> > -
-> >  #ifdef CONFIG_FAIR_GROUP_SCHED
-> >  static inline struct task_struct *task_of(struct sched_entity *se)
-> >  {
-> > @@ -2326,6 +2318,18 @@ static __always_inline bool sched_asym_cpucap_active(void)
-> >  	return static_branch_unlikely(&sched_asym_cpucapacity);
-> >  }
-> >  
-> > +extern void __update_idle_core(struct rq *rq);
-> > +
-> > +/*
-> > + * Without SMT a CPU is a core, so on asym-capacity systems the idle-core
-> > + * hint reports an idle CPU; select_idle_capacity() relies on it.
-> > + */
-> > +static inline void update_idle_core(struct rq *rq)
-> > +{
-> > +	if (sched_smt_active() || sched_asym_cpucap_active())
-> > +		__update_idle_core(rq);
-> > +}
-> > +
-> >  struct sched_group_capacity {
-> >  	atomic_t		ref;
-> >  	/*
-> > -- 
-> > 2.53.1-Meta
-> 
+Konrad
