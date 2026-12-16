@@ -1,116 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.211
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450917;
-	b=wiYvvhM5tM+pBfVTgdkQvrV4DrbzmLkfTa0oYnek3Mb+Yidmmjs8uYke63FGSop2Rufc
-	 RHJ1XsIvW2Z0oVS2jmJzH14ODr3QbDFSH1D9acN/zFtd6XCFzLpEyGTw0gOQXDVS38ejU
-	 ZAFzKz0RWk1u5wDZdxUPxn/tTqVFhEnHDRqbrHVItHMtq3smzg0R6sfoeK9IuQ4wHDbzK
-	 sLYPFKe7gZ9L9FPeudKXsx7L9tqOc6bW2+AKhLEH8xfB4hXSSnVvq1+HIPD3KuqIhIQEv
-	 h37G8TZN434lNbI2lTJ6mGbCZPZF42kehHc7wO3DK42p2fHUt5FDTndXlX2st/yKSWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450917;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8ImypRcjC3oRbBxPlMpk1iiLpiY9KRULkFtA2jWBjz4=;
-	b=5dIcVom9xa0DTwFObUNOYm5hjN0p2YfwBEMdpbYyhBz4qhWrZ3WMiGk701kvpEynB3Pq
-	 kWTa/NQX4zldwC8U1VlSK6cJIzfmU43S9bdCIatpyPw7KWUwobbLVSIPvG/B4R/JZO7bC
-	 7rECTTMQTL0J6AUXCQBkNEoyGGHjjbQ1YWOhpf3fyuxL59WvFB02jIHEU9hM/16nGeNeT
-	 kYQs3M7kwLPb6/pEBIzUDXD3E5R6OIu1SjA4idhHzxQuzJi5RQS0mAjzpaEmkpdAIg+7I
-	 NhkshkIUWkI42IshoQuC90d7QINZmyyHjqBXH1wFqx3/6hImUugc5B5wCpWdKISsVhw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=SqZgNYhj;
-	arc=none smtp.remote-ip=106.10.242.211
-Received: from sonic304-21.consmr.mail.sg3.yahoo.com (sonic304-21.consmr.mail.sg3.yahoo.com [106.10.242.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797450920;
+	b=EszXuHbChof0VVNeHZ7e2G+nF7rEjVOBvdYnc4vgFrpSIYa2wW2OzestVTLQwAyLlb/L
+	 OLrtvLB2BwfwjlolaLpiGOyH4KRWJlxEhBu74JnSldqRTws1Vvjq+sMuYwLjoZlNuNbRP
+	 3WSRdDN6Dda+5mOyPhhOirsWaxmzLB0eUnROx51bvYPj8n2gbo/4fivR/69JptqlFJTi+
+	 Yt++EprannyoduGXmPpnxHFMgqi2jhTVolYobFaEiLKabJzpgOja0q65hZRf2m2w8GOzP
+	 DTbSU/iW8bUpkTEB3zMjoPEALlkWFUpgYH6gTwxmDfsM0o3z5RQBQhjMUatCTxu45Zw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450920;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VtyggJZU/PCdWfgSFnMjobGVd+QN5uxCDlZVA7Y5apQ=;
+	b=4hDdGHhYxc/SMGt98BJg/79vR7q3EjuJzEsGm/z7MXWh5HVJjLiWYR6VSv5HFRt9sV3E
+	 gbbL54BuJ87WeWEOjuz869e72L6qQQpyQTXiwOeLU5f9v5Kcu/djdIniMPkPT2uzRpVrD
+	 Q4jSrpAPMJtCNl0vQKaQ51ObMUYGYS93qxJSIClglBD2FH/UkPCbjzZoDnNJhy1s8oUAQ
+	 l1aoDw5+WmLlOt1GdjW5B/DFGm3Iu4yi4nfPn/tiUPqctwW6ucocInKUzEGeEhorG7XFD
+	 4Z2VOM89pbj9VURmGvuOI9Xg0MmUNdE87cGAL3WknAW7G2P5OC+IyP+8KHjPt7Q3/PQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gdr7ajBR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.60
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013060.outbound.protection.outlook.com [40.93.196.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF970606A32C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF970606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69262606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69262606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=SqZgNYhj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797450914; bh=8ImypRcjC3oRbBxPlMpk1iiLpiY9KRULkFtA2jWBjz4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=SqZgNYhjb9effWOsXF19HNRsyAbxukuxqrsc0JEpzmp8sMZRt+5v5z2v1vTj/u7hOMseKUm6mkb
- slHDxTA84ZzagzQh/zUu6eqDp0pS93smu4GrESME1ipAcNaFuhShgH+5hPDOoGskRdWmv1V8Ichwe
- CRSuUKPDuthZ2Ct09pYkHgX5RyaQPMVlSHmJE7mwEulrlQOpyQueFIK2zQjDFCho8dMjisZznwmlX
- 4LSnBDZjIbitgNCK+RdTRtGLXfL6ZkjWE+ScuPSK+MylpQJa4QZGZwr87avgQOPR94o3QqvnFS9Cn
- 08Lm69JwVNF+zuqR2HJViqUGOJlwhSpjR/OQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797450914; bh=IV23zo5ca/LYVw2P8qsCAxpDXoecSXrAji0xp0t3A0R=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=YH5B8b5apyaSZvverKphEemiZPc
- FQWsA4rl/ylfF/pe9i0EsWpY3WjN95Nl9HlrrpcggZI9gLje0qdw4X3gdMfS7pBk/kApEL7ivZNPn
- WHOmAN94D0DMD5w9V9A7hAzvGi5O0eAjyl9525Th54inmD5rxNAO2DKf8WD8z8fY+FtFYnJkLHa6Q
- LmSJ3WFZWc/h150r+1yAFfZLaLw0lsXOgg4KRJQRTEC/5RRKMOAWQJpBOvnFa1cA5S4Z4gr2+Zrim
- vxbgD8Wfh32DjU/aiWRSb4fa/4MaztKDHjikmjyPkvrLIuGWsdwrVmHSxZSzmtaRErqDBEvpXRgYl
- XGJ4FzQ==
-X-YMail-OSG: GvfEMEUVM1kGoL8zOua1Dk.mlb1wHkeZS_XUchleb6AnE2Cgc2vfI8_qoSwvoWU
- rDNyHP1t2P84Bbt2nrYbywG1FrTHjrnLGE6R.TxCP0JbJnsqC.zN_jZykImLultOwwYHkiYmav.r
- kT5bxXVsy.fvFsHBuUbdMjdr3EHuDaRPO75DrItokLt8ypNH4X7WBDyKYfZGOKqTInnRCOSP077q
- YiXScuq6pNB3afZwVGVoCAkc5XcWvTsHGzGlYN2YRikeA7IoVejkPZm.bZPD3OLNfJDbjlv7vszH
- 7ZhU0yaAPog2_PBtIQk4EdHn29H4a2P4NfyzmDAsWjzOT27rOLfwainDlU.oWu8EIMBX5TcJVfZj
- eXO_emnkZj.n3APBYQVeZUyGalD2z3KgKB73.8wP9pRAyxAy4yQap2Kdub_.ezG4HpqBf0OPx3my
- WpOKWeibhLzDT46429aUrVo.WX_6yBeLcrQqz67KsoRkKETyTU8Cp_0r91Inw9qQ7UYOFIvRSDm.
- qWbdBzOa0.2ou52hBG9oiLNIYgTPORLB8MDcwCsoVHduPJr4GJ3zWSlj5bbQ.o_p7mtQ8PfZ.OZc
- LQMuajWTF.uj9VshBtZ5DwiDFCN4nCF09YFRH6V8ulNITkZ2cQCbBpLO_X3RCBiAJuAQncY1jLVS
- alPvTCRrasW6NZTqVUuZl_9olw66Nq1i55iZVmpU7I_dSv5aHsCj.VyLkYUjW9z9XYYc76UxhqSg
- ia2qjmgnT03iCzJtXZYXOyzTA6gGPApQQhKCwRZxOi1Z4SAfp7ICD6xKhmIYEXbGk8wGpOtYS9v7
- YsQFdHcy0cQlGhhcu8xn3u74HH_3kPgJM1c8jeXpE6qqF3NPMPi.FGCFvOmKwT3tdwN8UouFT15Y
- 7OSEZvanfANxocVonhAWOo8wBjZoNR283hgjtfJbnyROQrPtC9KHDw3ZbWLQIKxonnBXbHNLhxPK
- AFpSCx_I9VW7VHdoPQBgw63ygJnfaKB1W1jHPw3v.HXQkM7MAkAacLP669aAbqMB3ehHpg0jtkkF
- hjndgZybzcyCxZoIjT19OO9eGjqGr2VqfqZqVIyLSug0U.wUSgr_FHSSHPMqu.haiX5AFcQY8Ncl
- opIg70YNzE2Rx3T908FfzybvNU966SWFV.TUSgl2Z8PI9Unc8cwsdhsJQoI0B_dKQteQ5S6X9hWc
- yhBj_UWB_CDeBXVmGUUN4eMEPCjzvnWqwG9Yj7z.ptTDCNmAg50ooEB4Mes_KEtGZSBZfJiKNXaY
- n_H6tWYojnYCIllJ_sLwj2ZPhNioCv9l6EoZHXqGINShfNY.Kdo3vfC9Yr6U93H9jn3vQ7GFbOG2
- nEIsG7s0VXQbEUS8DzkfZ2PXyYM25zfW9.uA5TL_ARZZbETMHLrenA6apaUzib6hiAlZ9x8EJuMA
- I.AxCtgcLpsrubmiqqSpsrHIVoPqu9ouM.fucaTJRBC_Az2w4J3..Ah35M4YHiLwEK2Zvck_a_M1
- 8BoSC68_H545MRIrm68nT7F4Jo8SUVeLadaiSSOqjUy6pNOiDuEK26DoY_fblKRvcKgH3NLoHlVD
- P.yXo11XlJ1wyHfjFdzKq1_nsuDe7o99mNmDDeUoDWZW_4C2twdTpONfs5CgqVK6KMZKS1VOwYiQ
- CPcLKh5FltWOQe3psPU3xiHARJduRwgm.XvyBI6vxxD3UsN1kd_.bCA8K2Wol4gTx1bIFXHA05JD
- Zda2j7s.LHSnkPeU3XEmMh6h0TqZXfLYe6B.9BwnxNS9Lr6.MKnIMgHMkAHcK5d25_yRyeAGqc89
- W.LiFhwJxmAchvpJftx0Kf5sNyZALBr3fbbwvhXiGNe0iRMqkNUtr832EOy8sFEyKzZixkTNVApN
- P.pqacmyv7kLKyUrpqoxXHU2OLkCT.QQpiXoa1AM6555d5Ma8mjLl2uoN4xxuBCkIToIhx81ZXBi
- pHSeyBFGB6_fTo4E3IX8Gmee4Cb4r5iDVXmNMR836ZRbX85YcDQ.hwlV25p.DFdxLXK6Ja6byNP6
- V8yjF9d9epAJO3qPrOrSI99m6dBnlTvxnQYC74EXtHWBbIHUY5HKKl23yn1doEKQdnuqikxQeW7J
- Ygxu3RQS8X0CYFqEbSW7UPBV4ohnK9KFsQJLMjIYmdEMc5NJTAX6HkRaNDgLLA73A5l.0TQf.xTV
- jbxfV9IoqFg9hMsfcgKz5DRe_QAkAjvouY6ndhmKqNZ0aXWTz2FaDpZqvZj0USkjEq8YW.3aDAHy
- 5QU_LPPSJNCAenWoF.P2OrPBTT8UdkMfrrg5PjbSd6b_Mjott
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 9ccfb1eb-d004-44a5-941c-5060173f3e4f
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 19:55:14 +0000
-Received: by hermes--production-sg3-5ff9d6888d-hldtj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID fae152d5bd1ab498a9c9989dd9f198fd;
-          Wed, 16 Dec 2026 19:55:12 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	angelogioacchino.delregno@collabora.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	matthias.bgg@gmail.com,
-	p.zabel@pengutronix.de,
-	ehristev@kernel.org,
-	chun-jie.chen@mediatek.com,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
-Date: Thu, 17 Dec 2026 01:25:03 +0530
-Message-ID: <20261216195507.893968-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tXhSn7llKV2eNi4VbDRhWusJs2wZ4fa6Q-aADtfxhf1FO3RL4iRJcjXXFpDPcIrVZT9zux2cy4ZmheYm5NZ0VoJ7F-mx63EgYTtjY_JsSOk=@protonmail.com>
-References: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com> <20261216193252.855398-1-venkat.yadlapati@yahoo.com> <tXhSn7llKV2eNi4VbDRhWusJs2wZ4fa6Q-aADtfxhf1FO3RL4iRJcjXXFpDPcIrVZT9zux2cy4ZmheYm5NZ0VoJ7F-mx63EgYTtjY_JsSOk=@protonmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gdr7ajBR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=s5/97sCz2NjD7hBzAxCSMAdM9SFRj98EGp7rbgQ/tOZQfGlxWOOo7SgqhAS6D3m8pUFyPWJFe1M0usK/dD3JztDhPpcSmx7st4x+rdLKL6yV8tn/64QKStIyT5yPgWeLtT5gRjkNO0wwmnEFx1sxsOzrZ4HD305Ww3K059HfWfi2kQO8PWeAXmRniKciiRnH3Lrcq95BwhK3mRMtJqwBzYYtxzyJTjeSh8GsD5B+UIjMvI+f7Q7OltHJWhjxlf4EtlYN8GL20stmNPIKUdtnV+OVdhRqK5NLeo9QLj0azSPWYtJK5uEHoqc23yHdrQP+099gT7ZY3/qznOsBwBZlOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VtyggJZU/PCdWfgSFnMjobGVd+QN5uxCDlZVA7Y5apQ=;
+ b=Sgtpf/i5DqCaYZW0P8clMvDJcoR/4TeJe5aX97KxSgU+oumg9YYKm8TQxh96Y8auxpTP8W92MzLuggFIrGwaf3Yzk7egDEzCVnR3JncMAZln/cyhIUe/8g0Hl/jPu4TYUEqEr9SLHrVvx1X3wk9Xqayqrs3t5ckpMjCRkW4KXspUcFkGXH+FoncG2GgbP+IPMkhTK95Gw18aAGWjEsAFbTV1xg/EBaRL3ema/6RWTZUTVfVEb7fA7Eetb77JY1Ci5svS+dXRc7EBKNRIvNyN3QXRH9BwWaZcC3u3q5CquT2ZO5trqSfQPxufv73zYNcKWLwCuKNLxkMtCDmg5MlkFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VtyggJZU/PCdWfgSFnMjobGVd+QN5uxCDlZVA7Y5apQ=;
+ b=gdr7ajBRI+GWyQpkx8WL1T48N2CGUVE72OKUpQbj1LFwES0LSVLiJW0fgmXsvf9SFb3wMxGCyPRLq1n4s1BOogPBzUM3j2gZgcc6TLEvu+2bqB52fLlq4D0A4H3sKb+ZEaC3WbqLkHLGC4nYDbllLUtxRvmxesepewmCkE9Er5c=
+Received: from DS7PR05CA0006.namprd05.prod.outlook.com (2603:10b6:5:3b9::11)
+ by LV8PR12MB9231.namprd12.prod.outlook.com (2603:10b6:408:192::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
+ 2026 19:55:10 +0000
+Received: from CY8PEPF00000051.namprd05.prod.outlook.com
+ (2603:10b6:5:3b9:cafe::96) by DS7PR05CA0006.outlook.office365.com
+ (2603:10b6:5:3b9::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Wed, 16
+ Dec 2026 19:55:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CY8PEPF00000051.mail.protection.outlook.com (10.167.247.54) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 19:55:10 +0000
+Received: from alysaliu-dev.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 13:55:08 -0600
+From: William Palacek <William.Palacek@amd.com>
+To: <dri-devel@lists.freedesktop.org>
+CC: <intel-xe@lists.freedesktop.org>, Matthew Auld <matthew.auld@intel.com>,
+	Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>, Sanjay Yadav
+	<sanjay.kumar.yadav@intel.com>, Joel Fernandes <joelagnelf@nvidia.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	<linux-kernel@vger.kernel.org>, William Palacek <William.Palacek@amd.com>
+Subject: [PATCH v7 2/2] gpu/tests/buddy: add a range-biased allocation performance test
+Date: Wed, 16 Dec 2026 14:54:58 -0500
+Message-ID: <fcbaa71a30db325a16af5ccb66251e2e8c3dc3c9.1797446027.git.William.Palacek@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797446027.git.William.Palacek@amd.com>
+References: <cover.1797446027.git.William.Palacek@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,32 +110,107 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PEPF00000051:EE_|LV8PR12MB9231:EE_
+X-MS-Office365-Filtering-Correlation-Id: de90f48e-4d01-4df6-dfda-08df5bae7e0b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|11063799006|56012099006|22082099003|18002099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	9l+bW0zpMk62SP3Fc8rDS1BVV5BDBITcmCqDJeOmbx/igr3q9zo8RKnyaK5ysMU5mXSclNLUydE1uZMHrhsf8EPGiYMy7TyJyImmN3GHTogXZX3DmyIcupzGYxI7jHzSc1n/PoBFNHUNWnaN2UmZw7q0wsgFfkDPFhob5A+YKA03e2ziBp5qu2XsBbtcDeN5ypPLsqLsps+/c3gBMOqFq+H5ESZ24jZKofrrLoahepPCk8FzPOb1DH8JFgKzT208pVwA5vQeqOi2kuaG8bTDsQgyfk+N+as9rBs0IgZfzeDB1qZKNQ9mA6I7xsRfCFaDI8jFLtTonEfuYXiNzRaIpmMIgzX2PUjLvD6h6Idy5FML4Juc+F3MkSq8n4gJTENJIMcd07T8FctXjdNkHIxVVyT7zDUB8lEHlcc+ROShPRqm5dE9OsofYzxt+oMw4Dn9RWfOTaa5lukBpH7z1zNI8ePn/82Cn4Jwk6maEYXAnLaG2+sLu3ZUtLErYPa/Ojc9gWjARMbS0+fRZJxvyd5rvowXJ6Ykw+RK17k1pb4rT+7/qEu6C6ggoYCl0jfPDwBvYK/LhvemIjp2o8lsvsw7IVNADqYdLnwVyZY+d7RvbY7kN4kZrTpCN2oWXaeBEZauBeyMrVF9gNCy3VYZJ/JANExOvNoXD7G1hVsCL/h3vvbdenUfT9kGet5CE+uWdiIc8WvAJSvH/5fv3XflyRTfCA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(11063799006)(56012099006)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	VQ5hD49aymfuqlbr/yLMVQzJV79cAlvRO8iOTP8T6LQzz6jrxYW8h33x96dK3n//imubFu4+8K+W4YM9/V+gPHpHphGVVu5ZKa0pxtJbDkkxvHdLLm5+bbSJUlz/KAIJQsfCBp191cJc5WkaBh+z++m06f5oz4ya3I+C3EdZBVEWIod4mq7BOVy21MKCilxvFt/NZs7DPR0npCwux/kyA+HJ/4ymMJcPzS+IDq8gVOtWqnoOWbxix0vHmlSuGwBXjcyGAiJ4UbEbnibLpvsosvje4Z+lBjZaG8FgIz4LbpaH+WM6xSjlAEtXb2s5TInDTVUN/0u9cMdE4hDmwZUFG5FmzER2dD0cbRh9cW9m8Lm8ogT04aJZn6TMm9pUn4fqkLlQoPeqoD7CJrIMpjnMiPmUiAQMv6yK4cwDS6oNZkEXJ1lC1SYep5cxVy25q2RY
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:55:10.6120
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: de90f48e-4d01-4df6-dfda-08df5bae7e0b
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY8PEPF00000051.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9231
 
-Hi Roman,
+Free every other 64 KiB block of a 1 GiB range of a 4 GiB manager as
+cleared, as an NPS4 partition looks after its buffers are freed, then
+time 4096 dirty 64 KiB range-biased allocations in that range.
 
-On Wednesday, December 16th, 2026, Roman Vivchar wrote:
->> You're right, the comment is wrong: mtk-dvfsrc exists, and its binding
->> takes this clock. It doesn't support MT6983 yet, though, so nothing would
->> enable dvfsrc_sel. Until it does, v2 registers dvfsrc_sel without its
->> gate, as MT8196 does. Once MT6983 support lands in mtk-dvfsrc, it can
->> become a normal gate that the dvfsrc node consumes.
->
-> I think it would be painful update clock drivers with each peripheral.
-> I can't tell if it works, but you can say that DT needs clk_ignore_unused
-> in the commit message or add bootargs property in the DT with this kernel
-> option. Perhaps someone else has better idea.
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+Signed-off-by: William Palacek <William.Palacek@amd.com>
+---
 
-Yeah, I don't like touching the clock driver for this either. Two
-reasons I went this way:
+Notes:
+    v7:
+    - keep only the performance test, now timing dirty allocations among
+      cleared free blocks, the case patch 1 speeds up most (Arun)
 
- - clk_ignore_unused keeps every unused clock running, not just this one.
-   Booting without it is what found the three muxes that really have to
-   stay on, and I'd like to keep that working.
- - MT8196 already registers vlp_dvfsrc without its gate, so MT6983 does
-   the same thing as an existing SoC.
+ drivers/gpu/tests/gpu_buddy_test.c | 36 ++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-Should be a one-line change once mtk-dvfsrc supports MT6983. But if
-Angelo or Stephen want it done differently, I'll change it.
+diff --git a/drivers/gpu/tests/gpu_buddy_test.c b/drivers/gpu/tests/gpu_buddy_test.c
+index 9aaca2fc6a02..bf68139087a1 100644
+--- a/drivers/gpu/tests/gpu_buddy_test.c
++++ b/drivers/gpu/tests/gpu_buddy_test.c
+@@ -283,6 +283,41 @@ static void gpu_test_buddy_fragmentation_performance(struct kunit *test)
+ 	gpu_buddy_fini(&mm);
+ }
+ 
++static void gpu_test_buddy_range_bias_performance(struct kunit *test)
++{
++	LIST_HEAD(allocated);
++	LIST_HEAD(cleared);
++	LIST_HEAD(dirty);
++	struct gpu_buddy mm;
++	ktime_t t0;
++	u64 i;
++
++	/*
++	 * Cut an NPS4-like quarter of the manager into 64 KiB blocks and free
++	 * every other one as cleared, then allocate dirty 64 KiB blocks in it.
++	 */
++	KUNIT_ASSERT_FALSE(test, gpu_buddy_init(&mm, SZ_4G, SZ_4K));
++	for (i = 0; i < SZ_1G / SZ_64K; i++)
++		KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, SZ_1G + i * SZ_64K,
++								SZ_1G + (i + 1) * SZ_64K,
++								SZ_64K, SZ_64K,
++								(i & 1) ? &cleared : &allocated,
++								GPU_BUDDY_RANGE_ALLOCATION));
++	gpu_buddy_free_list(&mm, &cleared, GPU_BUDDY_CLEARED);
++
++	t0 = ktime_get();
++	for (i = 0; i < 4096; i++)
++		KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, SZ_1G, SZ_2G, SZ_64K,
++								SZ_64K, &dirty,
++								GPU_BUDDY_RANGE_ALLOCATION));
++	kunit_info(test, "Range-biased allocation took %lld us\n",
++		   ktime_us_delta(ktime_get(), t0));
++
++	gpu_buddy_free_list(&mm, &dirty, 0);
++	gpu_buddy_free_list(&mm, &allocated, 0);
++	gpu_buddy_fini(&mm);
++}
++
+ static void gpu_test_buddy_dirty_tracker_performance(struct kunit *test)
+ {
+ 	struct gpu_buddy_block *block, *tmp;
+@@ -1701,6 +1736,7 @@ static struct kunit_case gpu_buddy_tests[] = {
+ 	KUNIT_CASE(gpu_test_buddy_alloc_range_clear_guard),
+ 	KUNIT_CASE_SLOW(gpu_test_buddy_fragmentation_performance),
+ 	KUNIT_CASE_SLOW(gpu_test_buddy_dirty_tracker_performance),
++	KUNIT_CASE_SLOW(gpu_test_buddy_range_bias_performance),
+ 	KUNIT_CASE(gpu_test_buddy_alloc_exceeds_max_order),
+ 	KUNIT_CASE(gpu_test_buddy_offset_aligned_allocation),
+ 	KUNIT_CASE(gpu_test_buddy_subtree_offset_alignment_stress),
+-- 
+2.43.0
 
-Best regards,
-Venkat
