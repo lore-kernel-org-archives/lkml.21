@@ -1,121 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415907;
-	b=5A3ZQ+VZr6UlZkImTPbCyZoJvvrSjtbL42viuRCcwRmI90/Dho1H0X8UuPYhJ/VEVlyM
-	 5ZmXIjgZuTfE6shQTQ5ljDEo81x4PTQzVNVudbgkMGCgfus4u/N/gJtgJm8TB5WEXZTXv
-	 VtncMPtXCpZMCpTZvQQ39cdfKbzckRs/8yXH228CZ/DobpsmkWNuNeql06eYzPt7JTK8S
-	 1bnT/bH01IfIwin7JcRVSsfuCKHVgu6Zmh9wvpZnjtixx346Dbv4c80Ioq+D2cjZXu00U
-	 KAupuLSiF7v9TgGo1iF1VGZPRKflRi7JomiOPGLQE0JDPGcWiNYTcilLwboHeHiBmIg==
+	t=1797415934;
+	b=cyQABHU2jAgwXYAqwSQDdCxMWHDnbD+wPoTJGpHS/0i+tK8bvDZ8rvFpVkSf7Wqc7dQm
+	 BteADhJu0KrKFLAZYflNArsx5fexr+PErxD69l0yTopq2LdyRwLi+zMrBNlV8/qaDSWDO
+	 7IJ3dj4dehvfV6MD66dlblQr03BCnd5st4PSCQjWTAkc7YhFh7kuDZOZSDnO7wp51/BVK
+	 lNeI+VkGP49oprrx50JG7aYTy6ijLDtFBB8DsaqWgfg/ii2dvPMUnM9acb7kos1+lU3UG
+	 kkyfpuDN9sZRkU9mMCf7y6AT4hs+NsdTG2eay4bkX8ge71ximfaEfjbXw6/8YpTb8lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415907;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yxTofipjck0BgkvEq4MWRl3ANKYaa4/3w5TZlmlhErk=;
-	b=XXIHknCK1RWDmP999nho9/rY429ARPJ2jwgAKUonDE+yoGQ5szk1fZaoahj+XSLQHVIL
-	 YPeGVBQ4cNs1VLNo+Hqrl9evBMSU82MkCL2+p+wkHKYvKg5QFeuCdqrrU1CCPpYqWoUBb
-	 86YaOq/x9hbIDmqckBpOnuHZOWFCTE7EcpTD/Zp8Vl/H3HBXAjsmmRTtRSPuTd+O3HT6+
-	 0uab8eKHvVv2EKMfCVR0EgUAC6BN7Bx7Y6KFs6SlNevnY4Wjtos2HEm9ZOBN05+XCFMj/
-	 ISQNPiK4PtmkdBckdQut/SXz1zUGmI3iSICuICkgbUSukFFfLRAv26aurApQo1Vzs7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415934;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=lyGM4oWrIreXL9Y1clK+UPKWeMQgJ0bVZF6blbHIei0=;
+	b=zqB/CRpquunatQLvbEuHr4DlabVhZBSfIaHekK0D2X1qssEkbeiKo28iTNCDXgwaOxwn
+	 oLEyZXPxu5uwl9DBgFqsWTBEP9dMuPvvMrq3sEqEV8AdFcwhlsuWnxTMiHqIR9yLWEa5/
+	 SQ7TAsN/yHQEeHlixuGLdOgPSqpS1FYmlNWP2WtmGbV9yNCr2+Ba7aZvHzCva4Ysu6xZE
+	 8td0lyurKsgUTEux4dD8cCYbaSI5yUMyai3d27uSbr3fwAXpUBN3wLRATpy4GFHGB17Ir
+	 TEyyoIPx+Z4371QHdoW4pwlleW0zLvDvXhqq3MAgOLys3lqbdcOwXPPqAEBJqneTbmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I00X38bw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kk8R6Xkn;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=XgdkKAug;
+	arc=none smtp.remote-ip=34.218.115.239
+Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B988606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B988606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971AE606A31F;
+	Wed, 16 Dec 2026 10:12:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 971AE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I00X38bw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kk8R6Xkn
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BLZb3034858
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:11:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=yxTofipjck0BgkvEq4MWRl3A
-	NKYaa4/3w5TZlmlhErk=; b=I00X38bwIM5z3COphDq+9Z4eIqE/wZOxjyapYSOd
-	mcWwAn3MRBvwpUkJR1Z97z2VerqjFA27ep2zo3+U/P07SoSp255bwfAjmCYMC8/D
-	+cfMCb/GXz24mjF76jx5PT8zO2uvz0opjQ0QTtwSnnEWGpXkAYf890oz5aL/+7zZ
-	lYCrDeT+BP/lQyDEMJr9ZwQUbr0/oW5fHwLOViG71DYuK49ernPfq1x23nccw7Gv
-	tA+MK3N3aCPLrGeyBfZ+V4aA0nGBt+22ggjl8qs7JEVfEbSQg6Ty7hjHhcwLE7M7
-	VhTO46CcAcOl3uLvqm7fd91iTzlqw/0YcXVzaKJB3oQbDQ==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7tb41-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:11:46 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b6202bd4a2so4597470c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:11:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=XgdkKAug
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797415905; x=1798020705; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yxTofipjck0BgkvEq4MWRl3ANKYaa4/3w5TZlmlhErk=;
-        b=Kk8R6XknRLznOJ0sHO4GtCTY9NqYW+Sk2RomMJxHMB+pn0hYK1B4hmQBG0mk8zJS6p
-         YFYBJeLYCvcBRdH654iBbDoBmLaH2os2+skBPI8qYPQuQ+ZDC3CwP8qU4/xkwlXDPNJD
-         eidGfwb+6thgK7oqG97rIVrniunSkdehvDO/WUitT7Ewc+RXUpcDvZuyLqZh8j6TtYt5
-         HNsozpjTcHQ3Z/bul+2jtkt8W4cGp7/oSnG2MWtqOwL+og0p7b4dkJJbvSAScvQTV+HT
-         3jhx3vk8H6B3yZ4ReBRmE0Da1wenA7Ae6wpR/xBUjCannFg3kDqC5RhP9VKTj9EVf/Hd
-         dKEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797415905; x=1798020705;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yxTofipjck0BgkvEq4MWRl3ANKYaa4/3w5TZlmlhErk=;
-        b=0/TP0Q78Nz9pqq5lmG3rykrb7NdEMwp5jtUKipwthCJU76sseXr/1C/DWwn2dVtt/f
-         a3aIqx5mjzIf/dvO9x5DKDQ3hoAJNed8xhXOsz1Liaqef+QD8Y806NE0tA+kzDvo36iN
-         dOMedb+6QF/rva/VqtdmDqzLSpGNajuVtNq9fNMlzwOLdiMYXi4EpfjCn17UBKLp5iZ2
-         vZh7CfHdxtzplY2QEwypR3zyfkGQLnQAklf91NxDcLjDMqXJ2BXBjJWmPWXKVaEk7ad2
-         ZO1FQN/BRBuAQR9hBdFzZ/MObo+/XyG0+4Uyn7Xr4JfkEj9vchOt9WIA0LA46evU5P0J
-         qRXQ==
-X-Forwarded-Encrypted: i=1; AL+hErEalvfQbDLGG6IhpU/oCffRZ/Vr73HMvbrzN5pZXH8+nRctZl5Q7pjwOEpdIEPbr7xJs+TCXwqUKo/UszE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuFnJAuil2LHrzhA/Poy8Hugiz+P49bsj+/Kj5WyzA621ewZhR
-	ZzUSEJQhonezdeearsg/amTGGRylV4XXO3tFITJrz2MfmlhBRrWXFukI3Iveizy1r8cOawrkNxR
-	hmnW6tufdJCaJlq/l66t6AcYoJDeeLuRyUc0rBgf+RIKMq6uxLIcfh+WPehvprVxzLKw=
-X-Gm-Gg: AZFdTZdqmGuo9TbhnGsMOJysHgqhTmpE4ivvYdCltmXFe7NryokZmZF5BWPkAoGHIO9
-	naxyctVpNPqQ7E4V1HMOs7uL+VyA16wiWkiCZfn/cghHYBB238IjC9IwbcmUno08c2hkyhZZJyN
-	1wLLN2ocASaJM5bwr4BXfyfAZHtFuVbkxSlgLPbDmr1yJQdZVyoSPQInEGyAoOahNouWUAhDCLW
-	AdbdslQJFrPN0khGadreB4JB/0qeFORzr67alSda0/I3YrQGp2hAKiYHWG5ftjVqXaw/ZUj7NBm
-	ynXgbcM95yhBwacVdkFOWCbb8V1pee5RhySxztvJu+1hVXS6t2cFBKU3ZD5hO/3j8cfoyFLq2Q+
-	vRVaZafLAlK2n083lF5SNku3VyMxD+M+8rMypr0VYWmrKUGjbJGTBGTSJmB7hEXCQN5LvfNUXlq
-	sNbp6QTHUGV3OiQdLduZGJcaTiew==
-X-Received: by 2002:a05:701a:cc1b:10b0:1b6:2eff:95c with SMTP id a92af1059eb24-1b85a0a6961mr2363495c88.29.1797415905088;
-        Wed, 16 Dec 2026 02:11:45 -0800 (PST)
-X-Received: by 2002:a05:701a:cc1b:10b0:1b6:2eff:95c with SMTP id a92af1059eb24-1b85a0a6961mr2363472c88.29.1797415904555;
-        Wed, 16 Dec 2026 02:11:44 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a59c5sm10158191c88.7.2026.12.16.02.11.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:11:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:11:38 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for
- "AD" SKUs
-Message-ID: <ayJj2uBsgEmGMKYB@QCOM-aGQu4IUr3Y>
-References: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
- <94a186ba-748e-4956-b60d-fc0c552148f5@kernel.org>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415933; x=1828951933;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=lyGM4oWrIreXL9Y1clK+UPKWeMQgJ0bVZF6blbHIei0=;
+  b=XgdkKAugnGQu+IB6hCWbYSo0jJjaoM2fWCGio9G47/p0/0kFrcN0xLD6
+   lvdNMaB0kDLzhN5ShJQh6AWePhnhT3J2nBKJvaXFBXDrkbJFre3yz7i+K
+   zhclpRqJw2FrA1iE5Ss1IiyzfzWZbgSAKDFFskfvqTjogLYyhA5hHHTeO
+   mumUa79LcuvYcyCH3Nr8g13CVpHQdlLC4cuu3M8d5ZDhI27lPNEvkPDcA
+   YGp+Yr5DII966I8JeF/3e+KtDvZlGiB31RZ7AjfYyWLVPMvF61QoXzZJb
+   TRbCHKl7QCfHOWobjEgsznHqQy/mDOsLT4ZTjdNQtheH/i4OQ+3krG9TZ
+   w==;
+X-CSE-ConnectionGUID: ZJBFSTZ+Sjao5pxMnbU9pQ==
+X-CSE-MsgGUID: wpJhMB9KTyO+dddeTp5irA==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36951447"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:12:13 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:14000]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
+ id 8b4ddcde-b974-4f79-a702-dbbb8dae8aec; Wed, 16 Dec 2026 10:12:13 +0000 (UTC)
+X-Farcaster-Flow-ID: 8b4ddcde-b974-4f79-a702-dbbb8dae8aec
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:12:12 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:12:08 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 28/40] nitro_enclaves: Add NE_SET_NOTIFY_EVENTFD
+Date: Wed, 16 Dec 2026 09:55:04 +0000
+Message-ID: <c982b19cc2eac242d9c47e1c4db0ba8dfa4c5dbb.1797067768.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,88 +94,766 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <94a186ba-748e-4956-b60d-fc0c552148f5@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX60TGp1Lb4JMl
- Xadlwa+gIvI4KMBdOrnBi5+1TOIyEu5zPEpe3KsOs1HSfqYsHDJB4StZgK0mvQSPOf1lU9R7Jpu
- pYEpiF9PTc7nBCFHtmrKbunlYFmA62py2rZgZd/atC81bcsfbL9wTId6XYOl+FG/qDixO+5XErf
- jdh+V9KvoPMAdyUPD+yO94deZMYLiWg6Uob3pyTcN0oUNZk8o0oh6GSpvRud8JnT99/u9Tto0FN
- Sd3OkHzNWf3S1LlU3zd4LCIgmGYgqM8cx2FOR02h7h2VEQX+cvMkMw4PzV9anOWTI5ERJakZYVb
- 53GniHTmI94pRU6DwxicyqHc5uGXTwnHuYpPbW3OnZ74kDelraBpEF91Kjg/kzcf9AngJA00CY9
- P9mb0aTLyqjRH2TUEwS7YpaD6EvvmN8h8b6t8g6qn1RUsRlElss6Pxw371QaGmftybSEUhcEYZT
- o98QT0m0OpF75s7DW8Q==
-X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b2263e2 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=-yMIN_lSK6ypswCGlfsA:9 a=CjuIK1q_8ugA:10 a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX9Rf/z8OjvvKB
- R6v0bnYlgWr9K4Ro0KDEy0PSSP8xBoHMt4kyiNyGhOStmFnvYQIbTQ52TQKqIa+KZX1TmvKI4I5
- wi/TjPwurdXtgof6fgDrJG+N494m2ic=
-X-Proofpoint-ORIG-GUID: paJWC7W7iP1ekLTUzQ11CvMUaHubKDXJ
-X-Proofpoint-GUID: paJWC7W7iP1ekLTUzQ11CvMUaHubKDXJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160040
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Wed, Dec 16, 2026 at 09:34:28AM +0100, Krzysztof Kozlowski wrote:
-> On 11/12/2026 08:43, Shawn Guo wrote:
-> > +/dts-v1/;
-> > +/plugin/;
-> > +
-> > +&remoteproc_adsp {
-> > +	iommus = <&apps_smmu_0 0x09e0 0x0>;
-> > +};
-> > +
-> > +&remoteproc_cdsp0 {
-> > +	iommus = <&apps_smmu_2 0x0360 0x0>;
-> > +};
-> > +
-> > +&remoteproc_cdsp1 {
-> > +	iommus = <&apps_smmu_2 0x0760 0x0>;
-> > +};
-> 
-> I don't understand what does this overlay represent.
+Nitro Sandboxes notify the parent through the interrupt multiplexer
+when a sandbox kicks a virtqueue, so that the device backend in the
+parent can wait for work on its queues on an eventfd.
 
-To boot Linux at EL2 on SKU-AA (full version), we apply nord-el2.dtso
-to add SMMU mapping for those remoteprocs. To do the same boot on SKU-AD,
-we cannot apply this full version overlay but a reduced one with SMMU
-mapping for remoteprocs present on SKU-AD only.
+Add NE_SET_NOTIFY_EVENTFD on the enclave fd. It binds an eventfd to the
+notify index of a queue, and the multiplexer handler signals it on a
+kick. Binding again replaces the eventfd and NE_EVENTFD_UNBIND removes
+it. A bind delivers a kick that was already pending, and an unbind drops
+one, so that the next owner of the index does not get it. A notify index
+is device-wide, so a bind only takes the indices NE_ADD_DEVICE reported
+to the same enclave.
 
-> > diff --git a/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
-> > new file mode 100644
-> > index 000000000000..be1048f90379
-> > --- /dev/null
-> > +++ b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
-> > @@ -0,0 +1,7 @@
-> > +// SPDX-License-Identifier: BSD-3-Clause
-> > +/*
-> > + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> > + */
-> > +
-> > +#include "nord-rrd.dts"
-> > +#include "nord-lite.dtsi"
-> > diff --git a/arch/arm64/boot/dts/qcom/nord-lite.dtsi b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
-> > new file mode 100644
-> > index 000000000000..72988aad5fb9
-> > --- /dev/null
-> > +++ b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
-> 
-> So this is rather nord-sku-ad.dtsi, not nord-lite. IIUC, there is no
-> such thing as nord lite, thus if this is accepted, next commit will be
-> "nord-lighter" or "nord-lite-but-differently".
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/Kconfig       |   1 +
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 418 ++++++++++++++++++++++
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  31 ++
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  |  41 ++-
+ include/uapi/linux/nitro_enclaves.h       |  66 ++++
+ 5 files changed, 547 insertions(+), 10 deletions(-)
 
-Fair point! I will rename, and we will have these dts/dtb names:
+diff --git a/drivers/virt/nitro_enclaves/Kconfig b/drivers/virt/nitro_enclaves/Kconfig
+index 0009f36b6e750..52a9ce41db5f2 100644
+--- a/drivers/virt/nitro_enclaves/Kconfig
++++ b/drivers/virt/nitro_enclaves/Kconfig
+@@ -10,6 +10,7 @@ config NITRO_ENCLAVES
+ 	depends on (ARM64 || X86) && HOTPLUG_CPU && PCI && SMP
+ 	select CMA
+ 	select DMA_CMA
++	select EVENTFD
+ 	help
+ 	  This driver consists of support for enclave lifetime management
+ 	  for Nitro Enclaves (NE).
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index e4e74008da52c..5281b9d3ae2ca 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -9,6 +9,7 @@
+  */
+ 
+ #include <linux/anon_inodes.h>
++#include <linux/bitops.h>
+ #include <linux/bsearch.h>
+ #include <linux/build_bug.h>
+ #include <linux/capability.h>
+@@ -18,6 +19,7 @@
+ #include <linux/cred.h>
+ #include <linux/device.h>
+ #include <linux/dma-map-ops.h>
++#include <linux/eventfd.h>
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/highmem.h>
+@@ -50,6 +52,7 @@
+ #include <linux/types.h>
+ #include <linux/uaccess.h>
+ #include <linux/uio.h>
++#include <linux/xarray.h>
+ #include <uapi/linux/vm_sockets.h>
+ 
+ #include "ne_misc_dev.h"
+@@ -1909,6 +1912,357 @@ static int ne_start_enclave_ioctl(struct ne_enclave *ne_enclave,
+ 	return 0;
+ }
+ 
++/**
++ * ne_mux_drop_bit() - Take the bit of an enclave queue out of the bitmap of its
++ *		       pooled vector.
++ * @ne_pci_dev:		Private data associated with the PCI device.
++ * @notify_index:	Notify index of the queue whose bit to take out.
++ *
++ * The handler leaves a bit it finds no binding for set, so that a bind can take
++ * it and deliver the kick it stands for. Once the binding is gone, the bind
++ * that bit was waiting for has already happened, and the next bind of the index
++ * belongs to whoever holds the queue by then, so leaving the bit would hand one
++ * caller's kick to another. It also costs every later interrupt on the vector a
++ * lookup for a bit nothing will claim. Take it out.
++ *
++ * The caller takes the binding out of the xarray first, so at this point no
++ * binding for the index is left to look up, and the kick this destroys is one
++ * no later scan could have delivered. In the other order a kick the device
++ * recorded in between would be left with a live binding and no interrupt of
++ * its own still to come.
++ *
++ * A kick the enclave raises between the two is dropped. It is a kick that
++ * arrived as its caller stopped listening, so the ioctl documentation says a
++ * release leaves a later bind of the index no kick to collect.
++ *
++ * Context: Process context.
++ */
++static void ne_mux_drop_bit(struct ne_pci_dev *ne_pci_dev, u32 notify_index)
++{
++	u32 nr_vecs = 0;
++	u32 vec_rel = 0;
++	u32 bit = 0;
++
++	/*
++	 * ne_mux_teardown() sets the pool size back to zero, so take the size
++	 * once and do the arithmetic on that copy, as a bind does. Reading the
++	 * field again below would divide by whatever it holds by then.
++	 */
++	nr_vecs = READ_ONCE(ne_pci_dev->mux_nr_vecs);
++	if (!nr_vecs)
++		return;
++
++	vec_rel = notify_index % nr_vecs;
++	bit = notify_index / nr_vecs;
++	if (bit >= NE_MUX_MAX_BITS)
++		return;
++
++	if (!ne_pci_dev->mux || !ne_pci_dev->mux[vec_rel].bitmap)
++		return;
++
++	clear_bit(bit, (unsigned long *)ne_pci_dev->mux[vec_rel].bitmap);
++}
++
++/**
++ * ne_del_notify_eventfd() - Release the eventfd bound to the interrupt of an
++ *			     enclave queue.
++ * @ne_enclave :	Private data associated with the current enclave.
++ * @ne_pci_dev:		Private data associated with the PCI device, taken by
++ *			the caller so that the release runs on the device the
++ *			caller looked the enclave up on.
++ * @notify_index:	Notify index of the queue to release.
++ *
++ * Context: Process context.
++ * Return:
++ * * 0 on success.
++ * * Negative return value on failure.
++ */
++static int ne_del_notify_eventfd(struct ne_enclave *ne_enclave,
++				 struct ne_pci_dev *ne_pci_dev, u32 notify_index)
++{
++	struct ne_notify_binding *notify_binding = NULL;
++	struct ne_mux_binding *binding = NULL;
++	struct ne_notify_binding *entry = NULL;
++	int rc;
++
++	rc = mutex_lock_killable(&ne_enclave->enclave_info_mutex);
++	if (rc)
++		return rc;
++
++	list_for_each_entry(entry, &ne_enclave->notify_bindings,
++			    notify_binding_list_entry) {
++		if (entry->notify_index == notify_index) {
++			notify_binding = entry;
++
++			break;
++		}
++	}
++
++	if (!notify_binding) {
++		mutex_unlock(&ne_enclave->enclave_info_mutex);
++
++		return -ENOENT;
++	}
++
++	binding = xa_erase(&ne_pci_dev->notify_xa, notify_index);
++	if (binding) {
++		/*
++		 * A handler that looked the binding up before the erase can
++		 * take the bit after it and then look the index up again. A
++		 * bind of the index can run as soon as the unbind returns, so
++		 * wait for that handler first. Otherwise its second lookup
++		 * finds the new binding and signals a kick the unbind drops.
++		 */
++		synchronize_rcu();
++
++		ne_mux_binding_free_rcu(binding);
++	}
++
++	ne_mux_drop_bit(ne_pci_dev, notify_index);
++
++	list_del(&notify_binding->notify_binding_list_entry);
++
++	mutex_unlock(&ne_enclave->enclave_info_mutex);
++
++	kfree(notify_binding);
++
++	return 0;
++}
++
++/**
++ * ne_enclave_owns_notify() - Check that NE_ADD_DEVICE reported a notify index
++ *			      to an enclave.
++ * @ne_enclave :	Private data associated with the current enclave.
++ * @notify_index:	Notify index to look for.
++ *
++ * Context: Process context. This function is called with the ne_enclave mutex
++ *	    held.
++ * Return: true if one of the enclave's devices has the notify index.
++ */
++static bool ne_enclave_owns_notify(struct ne_enclave *ne_enclave,
++				   u32 notify_index)
++{
++	struct ne_device_wiring *dev = NULL;
++	unsigned int i = 0;
++
++	list_for_each_entry(dev, &ne_enclave->devices, list_entry)
++		for (i = 0; i < dev->num_vqs; i++)
++			if (dev->notify_index[i] == notify_index)
++				return true;
++
++	return false;
++}
++
++/**
++ * ne_set_notify_eventfd() - Bind an eventfd to the interrupt of an enclave
++ *			     queue.
++ * @ne_enclave :	Private data associated with the current enclave.
++ * @notify:		The eventfd and the notify index.
++ *
++ * Context: Process context.
++ * Return:
++ * * 0 on success.
++ * * Negative return value on failure.
++ */
++static int ne_set_notify_eventfd(struct ne_enclave *ne_enclave,
++				 struct ne_notify_eventfd *notify)
++{
++	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
++	struct ne_notify_binding *notify_binding = NULL;
++	struct ne_mux_binding *binding = NULL;
++	struct ne_notify_binding *entry = NULL;
++	struct ne_mux_binding *old = NULL;
++	struct eventfd_ctx *ctx = NULL;
++	bool rebind = false;
++	u32 nr_vecs = 0;
++	u32 max_bit = 0;
++	int rc = -EINVAL;
++	u32 vec_rel = 0;
++	u32 bit = 0;
++
++	/*
++	 * ne_mux_teardown() sets the pool size back to zero, so take the size
++	 * once and do the arithmetic on that copy. Reading the field again
++	 * below would divide by whatever it holds by then.
++	 */
++	nr_vecs = READ_ONCE(ne_pci_dev->mux_nr_vecs);
++	if (!nr_vecs)
++		return -EINVAL;
++
++	vec_rel = notify->notify_index % nr_vecs;
++	bit = notify->notify_index / nr_vecs;
++	if (bit >= NE_MUX_MAX_BITS)
++		return -EINVAL;
++
++	if (notify->fd == NE_EVENTFD_UNBIND)
++		return ne_del_notify_eventfd(ne_enclave, ne_pci_dev,
++					     notify->notify_index);
++
++	ctx = eventfd_ctx_fdget(notify->fd);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	binding = kzalloc_obj(*binding);
++	if (!binding) {
++		rc = -ENOMEM;
++
++		goto put_ctx;
++	}
++
++	binding->ctx = ctx;
++
++	notify_binding = kzalloc_obj(*notify_binding);
++	if (!notify_binding) {
++		rc = -ENOMEM;
++
++		goto free_binding;
++	}
++
++	notify_binding->notify_index = notify->notify_index;
++
++	rc = mutex_lock_killable(&ne_enclave->enclave_info_mutex);
++	if (rc)
++		goto free_notify_binding;
++
++	/*
++	 * A notify index names a notification across the whole NE PCI device,
++	 * so an enclave only binds the ones NE_ADD_DEVICE reported to it.
++	 */
++	if (!ne_enclave_owns_notify(ne_enclave, notify->notify_index)) {
++		rc = -EINVAL;
++
++		goto unlock_mutex;
++	}
++
++	list_for_each_entry(entry, &ne_enclave->notify_bindings,
++			    notify_binding_list_entry) {
++		if (entry->notify_index == notify->notify_index) {
++			rebind = true;
++
++			break;
++		}
++	}
++
++	if (rebind) {
++		/*
++		 * This enclave owns the notify index and, by the invariant the
++		 * fresh bind below upholds, is the only owner of its xarray
++		 * entry, so the entry that comes back is the binding it set
++		 * last time.
++		 */
++		old = xa_store(&ne_pci_dev->notify_xa, notify->notify_index, binding,
++			       GFP_KERNEL);
++		if (xa_is_err(old)) {
++			rc = xa_err(old);
++
++			goto unlock_mutex;
++		}
++
++		if (old)
++			ne_mux_binding_free_rcu(old);
++
++		kfree(notify_binding);
++	} else {
++		/*
++		 * Bind against an empty entry so that an enclave which asks
++		 * for a notify index another one still owns leaves that owner's
++		 * eventfd in place.
++		 */
++		old = xa_cmpxchg(&ne_pci_dev->notify_xa, notify->notify_index, NULL,
++				 binding, GFP_KERNEL);
++		if (xa_is_err(old)) {
++			rc = xa_err(old);
++
++			goto unlock_mutex;
++		}
++
++		if (old) {
++			rc = -EEXIST;
++
++			goto unlock_mutex;
++		}
++
++		list_add(&notify_binding->notify_binding_list_entry,
++			 &ne_enclave->notify_bindings);
++	}
++
++	/*
++	 * Raise the scan bound of the vector the queue shares. Enclaves bind
++	 * under their own mutex, so two of them can reach the same vector at
++	 * once and a plain read-modify-write would lose a raise and with it a
++	 * queue kick.
++	 */
++	max_bit = READ_ONCE(ne_pci_dev->mux[vec_rel].max_bit);
++	while (bit > max_bit)
++		if (try_cmpxchg(&ne_pci_dev->mux[vec_rel].max_bit, &max_bit,
++				bit))
++			break;
++
++	/*
++	 * The device may have set the bit of this queue before there was a
++	 * binding to deliver it on, and the handler leaves a bit it has no
++	 * binding for set, so that bit is still there to be taken. Take it
++	 * here, after the binding is in the xarray so that a handler taking it
++	 * instead of this path finds the binding, and after the raise above so
++	 * that such a handler reaches the word the bit is in. The handler takes
++	 * a bit with an atomic read-modify-write on the same word, so exactly
++	 * one of the two consumes it. The bitmap words are the width the device
++	 * writes them in, which is the width the bit numbering of the handler
++	 * is in as well.
++	 */
++	if (test_and_clear_bit(bit, (unsigned long *)ne_pci_dev->mux[vec_rel].bitmap))
++		eventfd_signal(binding->ctx);
++
++	mutex_unlock(&ne_enclave->enclave_info_mutex);
++
++	return 0;
++
++unlock_mutex:
++	mutex_unlock(&ne_enclave->enclave_info_mutex);
++free_notify_binding:
++	kfree(notify_binding);
++free_binding:
++	kfree(binding);
++put_ctx:
++	eventfd_ctx_put(ctx);
++
++	return rc;
++}
++
++/**
++ * ne_enclave_remove_all_notify_binding_entries() - Remove all the enclave queue
++ *						    bindings from the device
++ *						    wide bindings xarray.
++ * @ne_enclave :	Private data associated with the current enclave.
++ * @ne_pci_dev:		Private data associated with the PCI device, taken by
++ *			the caller so that the removal runs on the device the
++ *			caller looked the enclave up on.
++ *
++ * Context: Process context. This function is called with the enclave
++ *	    information mutex held.
++ */
++static void ne_enclave_remove_all_notify_binding_entries(struct ne_enclave *ne_enclave,
++							 struct ne_pci_dev *ne_pci_dev)
++{
++	struct ne_notify_binding *notify_binding = NULL;
++	struct ne_notify_binding *notify_binding_tmp = NULL;
++	struct ne_mux_binding *binding = NULL;
++
++	list_for_each_entry_safe(notify_binding, notify_binding_tmp,
++				 &ne_enclave->notify_bindings,
++				 notify_binding_list_entry) {
++		binding = xa_erase(&ne_pci_dev->notify_xa, notify_binding->notify_index);
++		if (binding)
++			ne_mux_binding_free_rcu(binding);
++
++		ne_mux_drop_bit(ne_pci_dev, notify_binding->notify_index);
++
++		list_del(&notify_binding->notify_binding_list_entry);
++
++		kfree(notify_binding);
++	}
++}
++
+ /**
+  * ne_enclave_do_ioctl() - Ioctl function provided by the enclave file.
+  * @file:	File associated with this ioctl function.
+@@ -2372,6 +2726,22 @@ static long ne_enclave_do_ioctl(struct file *file, unsigned int cmd, unsigned lo
+ 		return 0;
+ 	}
+ 
++	case NE_EA_IOCTL(NE_SET_NOTIFY_EVENTFD): {
++		struct ne_notify_eventfd __user *uargs = (void __user *)arg;
++		unsigned int usize = _IOC_SIZE(cmd);
++		struct ne_notify_eventfd args;
++		int rc;
++
++		if (usize < offsetofend(struct ne_notify_eventfd, notify_index))
++			return -EINVAL;
++
++		rc = copy_struct_from_user(&args, sizeof(args), uargs, usize);
++		if (rc)
++			return rc;
++
++		return ne_set_notify_eventfd(ne_enclave, &args);
++	}
++
+ 	default:
+ 		return -ENOTTY;
+ 	}
+@@ -2557,6 +2927,27 @@ int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
+ 	rc = ne_do_request(pdev, ENCLAVE_STOP,
+ 			   &enclave_stop_request, sizeof(enclave_stop_request),
+ 			   &cmd_reply, sizeof(cmd_reply));
++
++	/*
++	 * The notify index of a queue belongs to the slot, so the device is free
++	 * to give it to another enclave once the slot is freed. Take the
++	 * bindings of this enclave out of the xarray the handler looks them up
++	 * in before that, or a bind for the reissued index finds the entry
++	 * still taken. This happens whether or not the stop went through,
++	 * because an unbind of the device tears the multiplexer down next.
++	 *
++	 * A handler that looked up a binding of this enclave before it was
++	 * erased here can still be running. Were the index reissued under it,
++	 * it would take the bit of a notification the device raises for the
++	 * next owner and signal this enclave's eventfd instead, so wait for it
++	 * before the slot goes.
++	 */
++	if (!list_empty(&ne_enclave->notify_bindings)) {
++		ne_enclave_remove_all_notify_binding_entries(ne_enclave, ne_pci_dev);
++
++		synchronize_rcu();
++	}
++
+ 	if (rc < 0)
+ 		return rc;
+ 
+@@ -2579,6 +2970,9 @@ int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
+  */
+ static void ne_enclave_free(struct ne_enclave *ne_enclave)
+ {
++	struct ne_device_wiring *dev_tmp = NULL;
++	struct ne_device_wiring *dev = NULL;
++
+ 	ne_enclave_remove_all_contig_regions(&ne_enclave->contig_regions_list);
+ 	ne_enclave_remove_all_contig_regions(&ne_enclave->device_regions_list);
+ 	ne_enclave_remove_all_mem_region_entries(ne_enclave);
+@@ -2587,6 +2981,9 @@ static void ne_enclave_free(struct ne_enclave *ne_enclave)
+ 	if (ne_enclave->info_file)
+ 		fput(ne_enclave->info_file);
+ 
++	list_for_each_entry_safe(dev, dev_tmp, &ne_enclave->devices, list_entry)
++		kfree(dev);
++
+ 	kfree(ne_enclave);
+ }
+ 
+@@ -2836,6 +3233,8 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
+ 
+ 	init_waitqueue_head(&ne_enclave->eventq);
+ 	ne_enclave->has_event = false;
++	INIT_LIST_HEAD(&ne_enclave->notify_bindings);
++	INIT_LIST_HEAD(&ne_enclave->devices);
+ 	mutex_init(&ne_enclave->enclave_info_mutex);
+ 	ne_enclave->max_mem_regions = cmd_reply.alloc.mem_regions;
+ 	INIT_LIST_HEAD(&ne_enclave->contig_regions_list);
+@@ -4543,6 +4942,7 @@ static int ne_add_device_ioctl(struct ne_enclave *ne_enclave,
+ 	struct pci_dev *pdev = ne_devs.ne_pci_dev->pdev;
+ 	const struct ne_vq_wiring *wiring = NULL;
+ 	struct slot_add_device_req *req = NULL;
++	struct ne_device_wiring *dev = NULL;
+ 	struct ne_contig_mem *info = NULL;
+ 	LIST_HEAD(regions);
+ 	u8 buf[NE_MAX_VQS * sizeof(struct ne_vq_wiring)];
+@@ -4630,6 +5030,17 @@ static int ne_add_device_ioctl(struct ne_enclave *ne_enclave,
+ 		goto free;
+ 	}
+ 
++	/*
++	 * Allocate the record of what the device reports before it is told
++	 * about the device, so that nothing can fail once it has been.
++	 */
++	dev = kzalloc_obj(*dev);
++	if (!dev) {
++		rc = -ENOMEM;
++
++		goto free;
++	}
++
+ 	for (i = 0; i < args->num_shm_regions; i++) {
+ 		rc = ne_add_device_region(ne_enclave, &shm_regions[i], req,
+ 					  &regions);
+@@ -4722,10 +5133,16 @@ static int ne_add_device_ioctl(struct ne_enclave *ne_enclave,
+ 		args->vq_info[i].notify_index = wiring[i].notify_index;
+ 		args->vq_info[i].msix_entry = wiring[i].msix_entry;
+ 		args->vq_info[i].doorbell_offset = wiring[i].doorbell_offset;
++
++		dev->notify_index[i] = wiring[i].notify_index;
+ 	}
+ 
+ 	args->device_uid = cmd_reply.add_device.device_uid;
+ 
++	dev->num_vqs = args->num_vqs;
++	list_add(&dev->list_entry, &ne_enclave->devices);
++	dev = NULL;
++
+ 	rc = 0;
+ 
+ free:
+@@ -4736,6 +5153,7 @@ static int ne_add_device_ioctl(struct ne_enclave *ne_enclave,
+ 	 * the enclave, leaving nothing here.
+ 	 */
+ 	ne_enclave_remove_all_contig_regions(&regions);
++	kfree(dev);
+ 	kfree(req);
+ 
+ 	return rc;
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+index 784727d4e04ff..f67e8f9665f4f 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+@@ -112,6 +112,29 @@ struct ne_mem_region {
+ 	u64			userspace_addr;
+ };
+ 
++/**
++ * struct ne_device_wiring - What %NE_ADD_DEVICE reported for one device of an
++ *			     enclave.
++ * @list_entry:		Entry in the list of the enclave's devices.
++ * @num_vqs:		Number of entries of @notify_index.
++ * @notify_index:	Notify index of each virtqueue of the device.
++ */
++struct ne_device_wiring {
++	struct list_head	list_entry;
++	u32			num_vqs;
++	u32			notify_index[NE_MAX_VQS_PER_DEVICE];
++};
++
++/**
++ * struct ne_notify_binding - Entry in the list of enclave virtqueue bindings.
++ * @notify_binding_list_entry:	Entry in the list of enclave queue bindings.
++ * @notify_index:		Notify index of the bound queue.
++ */
++struct ne_notify_binding {
++	struct list_head	notify_binding_list_entry;
++	unsigned long		notify_index;
++};
++
+ /**
+  * struct ne_enclave - Per-enclave data used for enclave lifetime management.
+  * @enclave_info_mutex :	Mutex for accessing this internal state.
+@@ -142,6 +165,12 @@ struct ne_mem_region {
+  * @launch_flags:		The launch flag word the slot was allocated with,
+  *				as %NE_CREATE_VM2 received it. Read to answer a
+  *				later call the way the slot was asked for.
++ * @notify_bindings:		List of the virtqueues this enclave has bound an
++ *				eventfd to.
++ * @devices:			List of struct ne_device_wiring, one for each device
++ *				%NE_ADD_DEVICE gave the enclave. The notify indices
++ *				in it are the only ones the enclave may bind an
++ *				eventfd to.
+  * @max_mem_regions:		The maximum number of memory regions that can be
+  *				handled by the hypervisor.
+  * @mem_regions_list:		Enclave user space memory regions list.
+@@ -176,6 +205,8 @@ struct ne_enclave {
+ 	u64			id;
+ 	struct file		*info_file;
+ 	u64			launch_flags;
++	struct list_head	notify_bindings;
++	struct list_head	devices;
+ 	u64			max_mem_regions;
+ 	struct list_head	mem_regions_list;
+ 	u64			mem_size;
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index 1b0b866f9f6d7..5f7eda81c7e26 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -589,12 +589,15 @@ void ne_mux_binding_free_rcu(struct ne_mux_binding *binding)
+  *		   has a binding for.
+  * @mux_vec:	Multiplexer state of the pooled vector.
+  *
+- * A bit leaves the bitmap by the same atomic read-modify-write that decides to
+- * deliver it, so a bit this vector has no binding for stays set. It is left set
+- * on purpose: a queue can be kicked before user space has bound an eventfd to
+- * it, and a bit taken out of the bitmap on the strength of a binding that is not
++ * A bit is delivered by an atomic read-modify-write that clears it as it reads
++ * it, so a bit this vector has no binding for stays set. It is left set on
++ * purpose: a queue can be kicked before user space has bound an eventfd to it,
++ * and a bit taken out of the bitmap on the strength of a binding that is not
+  * there yet is a kick nobody can ever be told about. The bit waits instead, and
+- * the bind of that queue takes it and delivers it.
++ * the bind of that queue takes it and delivers it. A bit is cleared without
++ * being delivered only for an index whose binding has just been erased: by
++ * ne_mux_drop_bit(), or by a scan that took the bit and then found the binding
++ * gone.
+  *
+  * So a set bit is consumed at most once, and exactly once if a scan finds a
+  * binding for it or a bind for its index runs. A bit whose index is never bound
+@@ -607,8 +610,8 @@ void ne_mux_binding_free_rcu(struct ne_mux_binding *binding)
+  *
+  * Context: Interrupt context. Called with the RCU read-side held.
+  * Return:
+- * * true if the scan found no bit it could deliver, false if it found at least
+- *   one.
++ * * true if the scan found no set bit with a binding, false if it found at
++ *   least one.
+  */
+ static bool ne_mux_scan(struct ne_mux_vec *mux_vec)
+ {
+@@ -635,8 +638,26 @@ static bool ne_mux_scan(struct ne_mux_vec *mux_vec)
+ 
+ 			empty = false;
+ 
+-			if (test_and_clear_bit(bit, (unsigned long *)mux_vec->bitmap))
+-				eventfd_signal(binding->ctx);
++			if (!test_and_clear_bit(bit, (unsigned long *)mux_vec->bitmap))
++				continue;
++
++			/*
++			 * A rebind can replace the binding between the load above
++			 * and the bit taken here. The rebind stores its binding
++			 * before it tries to take the bit, and test_and_clear_bit()
++			 * is fully ordered on both sides, also when it finds the bit
++			 * clear, so a bit taken here after that attempt sees the new
++			 * binding. Load it again and signal the binding that load
++			 * returns, or drop the kick if the entry is gone. An unbind
++			 * waits for this handler before the index can be bound
++			 * again, so this load never returns a binding made after
++			 * the unbind.
++			 */
++			binding = xa_load(&ne_pci_dev->notify_xa, notify_index);
++			if (!binding)
++				continue;
++
++			eventfd_signal(binding->ctx);
+ 		}
+ 	}
+ 
+@@ -670,7 +691,7 @@ static irqreturn_t ne_mux_handler(int irq, void *data)
+ 	 * whatever the bitmap holds, so such a bit has an interrupt of its own
+ 	 * still to come and reaches its eventfd on that one. Scanning again,
+ 	 * reading the bound again, delivers it on this interrupt instead, so stop
+-	 * on the first scan that delivers nothing. Stopping on an empty bitmap
++	 * on the first scan that finds no bound bit. Stopping on an empty bitmap
+ 	 * instead would wait for a read a bit no bind is coming for never gives.
+ 	 * NE_MUX_MAX_PASSES caps the scans either way, so a device that goes on
+ 	 * setting bits cannot hold the handler.
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 4a67de80f6870..35664bc7359f0 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -1064,4 +1064,70 @@ struct ne_enclave_start_info {
+ 	__u64	enclave_cid;
+ };
+ 
++/**
++ * NE_EVENTFD_UNBIND - Value of an eventfd field that releases the binding the
++ *		       caller holds, instead of naming an eventfd to bind. A kick
++ *		       the enclave raises as the release lands is dropped, so a
++ *		       caller that binds the queue again gets no signal for it.
++ *		       Any other negative value names no open file and is an
++ *		       error.
++ */
++#define NE_EVENTFD_UNBIND		(-1)
++
++/**
++ * NE_SET_NOTIFY_EVENTFD - The command is used to bind an eventfd to the
++ *			   interrupt of one enclave virtqueue. When the enclave
++ *			   kicks the queue, the NE PCI device raises the
++ *			   interrupt the queue shares and the driver signals the
++ *			   eventfd. A queue the caller has already bound is
++ *			   rebound to the new eventfd, and the driver drops its
++ *			   reference on the one it replaces. A kick that is
++ *			   already being delivered when the rebind lands is
++ *			   signalled on the outgoing eventfd, so a caller that
++ *			   rebinds a queue an enclave is still kicking can see
++ *			   one last kick arrive on the eventfd it replaced.
++ *			   %NE_EVENTFD_UNBIND
++ *			   releases the binding the caller holds on the queue.
++ *			   The ioctl can be invoked on the enclave fd.
++ *
++ * Context: Process context.
++ * Return:
++ * * 0					- Logic successfully completed.
++ * * -1					- There was a failure in the ioctl logic.
++ * On failure, errno is set to:
++ * * ENODEV				- The NE PCI device is not available.
++ * * EFAULT				- Argument read failure.
++ * * EINVAL				- The argument is shorter than @notify_index,
++ *					  the NE PCI device shares no interrupts,
++ *					  the notify index addresses a bit outside
++ *					  the bitmap page of the vector it shares,
++ *					  %NE_ADD_DEVICE did not report the notify
++ *					  index to this enclave, or the given fd is
++ *					  not an eventfd.
++ * * EBADF				- There is no open file for the given fd, which
++ *					  is the case for every negative fd other
++ *					  than %NE_EVENTFD_UNBIND.
++ * * E2BIG				- The argument is longer than this kernel knows
++ *					  about and the excess is not all zero.
++ * * ENOMEM				- Memory allocation failure.
++ * * EEXIST				- Another enclave holds a binding on the queue.
++ * * ENOENT				- The caller holds no binding on the queue to
++ *					  release.
++ */
++#define NE_SET_NOTIFY_EVENTFD		_IOW(0xAE, 0x28, struct ne_notify_eventfd)
++
++/**
++ * struct ne_notify_eventfd - Eventfd to signal on an enclave virtqueue kick
++ *			      (in).
++ * @fd:			Eventfd to signal when the queue is kicked, or
++ *			%NE_EVENTFD_UNBIND to release the binding on the
++ *			queue (in).
++ * @notify_index:	Index the enclave writes to notify the NE PCI device of
++ *			the virtqueue (in).
++ */
++struct ne_notify_eventfd {
++	__s32	fd;
++	__u32	notify_index;
++};
++
+ #endif /* _UAPI_LINUX_NITRO_ENCLAVES_H_ */
+-- 
+2.47.1
 
-  nord-sku-ad.dtsi
-  nord-sku-ad-el2.dtso
-  nord-sku-ad-rrd.dts
-  nord-sku-ad-rrd-el2.dtb
-
-Shawn
