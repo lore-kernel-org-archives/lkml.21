@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436748;
-	b=5o7927Whq62D1iqgcD2mCjNaABE/uwvdPmFc76fFLmB0M4piFT64JR2YurD1y0OVebsJ
-	 N7kB+cOcf5j1ePmI6HyRfDqyHvsEoW+MwCDUNeqz2fS2wDyE+T9Tx/7fgCOAEpPMTIfO9
-	 IKcLe5E2nlZaRx7qQA6R6Uh0b5PRZgcrUlzbjSrgkIV63LvAPaD0sv4182i8ru6TKcLCq
-	 RZ5hjSSpHubwDwGZkSDEPHmDCFGGOEkuoSZpITtjIgpyDAEN3mrkrbrhDDk67RAEUjO7c
-	 FxTZ2bgnRyJphVfKjJCvOXg3pwtyvMZFFiqR2wAwKhmhLz+esvbdTlEMnLuSZuvmzpg==
+	t=1797436751;
+	b=QWTATbGXI5+d8wxy6DEnxUc4XzZhURuw5fNwRIYHzJXoXuOs+ZOoOWk9nDQbY4byipPx
+	 H6X+U/N5bDkx8htEgeijdw56hf3+xE8kV/Hfl+LuS0uIRM7IFPmixxYIcnOMK2fHjCLnO
+	 /LUP9VLzfBavDq06trRX0NMHJLTpseT+yJ7e3Pg+nEiVVjqvXR5XY0U5sFDEjzHCuAhRr
+	 v9iNoocpsFeKEdm6wriIjck1Wdka3DIwhl1apuE2iE73UzqskVw31V+RrM6VSMQGnD98a
+	 3Ngb3cteniASFimHJpGSDfzRlSsBaClHF9+BLrn3jFL1778Ok5RqE0Ws02jke6nBHvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436751;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=88N4mDWW5+82u02Tmvl7OYFrJzScNLbPR9BlD3yVZ4A=;
-	b=ZnX5+ycncdaU9Tzp9IFdQx2wWCtPRr+J8naLGagq/XI67SBYopXdDlr8PmyMAHatGszR
-	 4SUxAefwcnzDHJPfMaoMIVhHl2Do0XWw0YeAI3LkMuke4z1hPfAUx6akps9lVuEL/Q2S3
-	 VzQwaLmvAhDR7btxZRZBQ3/9sGuNwFPusEmPwf/xnL1Ef8SfHsRFKTvPc/sP0SGfx2PF6
-	 QopXLRSEv8nrXfpO/TF1xqcrlzzGICk8kaA/45A/73U5/5rSDSGEt/CIF3cuR5oQMMlei
-	 4/chRD/MRIFvbkHlPWyoF/qwL2qo2Pp1bnIeg+ndz2y+nK1ewxIC5zTRrZXi1dqDzEw==
+	 Date:From:Message-ID:To:CC:Subject:In-Reply-To:References:
+	 X-Bat-Referred-Message:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5M5r6AOnagzMqekOrPO83q9XoBzlseFjXIMZMh0fONw=;
+	b=rfV1r/u8DetssnxzkqhOwBHSCKgiznokzGyqSccaG0i4apNY4OlVhPziBDYpLuZUOiFb
+	 3QAvlnIMTN2REXz6alyxFM1tuyxuFT5AvuJFSRhF3BdHVZdwh0hLfgfucFYydD3JfbKR9
+	 krdJkBJ3Au4yqFLgI6udgHrzflm4li+4vakS65uBOeyuxvzgW99pULZeG+FulKblyc14g
+	 Z6GCtTOPK1nKjVBdB8xY+ZDv6ZgrOS1zNwQ8b27icOPdLS/y8TIZP7PzT+e039IuabjbB
+	 gQkfGRYaA543pFvJMydDvOV98eSq5KHAON1PCT2wbP2ZQLM3GEY14noAqKS+ZapTWxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QvyoaE3l;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ICcQMUH7;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A807606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A807606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BDE606A329
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:59:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11BDE606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QvyoaE3l
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b8b7bc139fso1049810a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:59:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ICcQMUH7
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b2069b8551so20306531fa.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:59:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797436748; x=1798041548; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797436749; x=1798041549; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:message-id:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=88N4mDWW5+82u02Tmvl7OYFrJzScNLbPR9BlD3yVZ4A=;
-        b=QvyoaE3lhC5cyIHrfdhzKLBRCO5RUqPhTENHe+3CDOwzKuA8pta5etoPtrJXMSzLkH
-         oqCceYJtX0olPJPjaPDsbVwXCBMZwDdOVhN7VAKfoN7jBQZE8Wrx8HdY6sVRrUxQw19y
-         FpZ+Za12pixJjnuiIBiYGML1vEBHPz8QA3ZSaRPZWB/uGxBZIdDqigKfPF/Rh3CLLTGT
-         6jBH7Y2ZfQgwqUevSQ4ODthDw3TFh9RFU3NdW2st8oc3g+nifFOVFQGTMdQzVV2SkPbT
-         0eRecj8siFlPVor6vzrE8uGE/BaijfGEaQVH373bcfJHxQAiFZLDiaVEYVEhRZZj02e+
-         fycw==
+        bh=5M5r6AOnagzMqekOrPO83q9XoBzlseFjXIMZMh0fONw=;
+        b=ICcQMUH7vB88yYUaaVVZdA4HUcbf+Bo+0A7VCKVMS8CbWuLAV6wQvH5Fccv7U+Xy1L
+         2dUDYLZc8tAIt7WNWphqm2tajptVtBkC6IQf2uocegL//Gv7OVP5PjK4bwjK2mPcMcxe
+         8T6XjCo9Ym1OpOgLoMkULXLGTx/1wXavuCo3yMJQsLOISden7GinSWitOZImQJKGXyMm
+         spuFnY6rzLJgbFtLHBWmcTMQlOQclWylcLyGIdWDHn/29EieZTDyGAUnNoByWBOr5ABK
+         NHRZJogPVO0gahCOrYQOeCfOM5OG/uy6N5VyrBZ5KtO8Q0N3UG3paaqcYFoH4BUM0s56
+         jPWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436748; x=1798041548;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797436749; x=1798041549;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:message-id:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=88N4mDWW5+82u02Tmvl7OYFrJzScNLbPR9BlD3yVZ4A=;
-        b=CBjjAzVm9U3YX7na2DL7ngK6n7B00rjHh8aneseHOBRYCrtaWTnswK+NnJnIRXYOiV
-         XihR4r/2ZG2/Rfi5dNZxjNG2I5DLFAQInktin4GopifJQaF0DuGxRmS8Nd3Xv+vWgCTI
-         laN2kL+WGFvDv/NKXd2yMZYitVbQ87uvdDlKZa9NfETGuqEkL2V4SFEetlmksN3EHjti
-         X93hfUJTGqLg3iC7dOMzlNxgmRpG2HKGiNH34yj31ZLZjjZR0GZR6+58v3YaM3MTNSnY
-         IZNfJxyNqSMuNALcdDV1F2tT0AhDMZo9vE9549x1AcvKuKCmJKebZwOBvupg6olXPwFI
-         1h2g==
-X-Forwarded-Encrypted: i=1; AL+hErGZt+un7Qb8jaUj1IMVB7bCm8AXABGCDga3/flR0qz/OlzRb6rEA0NgbxNWKVe6HnAPuFHNol8Jp/8vggQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa1fJo+a5eDXCniYO/TnIxY1Vl+qxU+6/XdMy8lddzJD9oFhHd
-	IRQJo6sUfFFwjrrhiHLAtLyxH540zb/PlG+fyVS+Jfqp+9+ovx4aE7kz
-X-Gm-Gg: AZFdTZc8T+WBikKuZLow7FwXkjjSEwL6SjpoEhOhhLR2B33wI2AqptnRt2r3Q650HnY
-	chM4XHvddXW8rwXDo8q8Tp1kp1t5OnynwqHiwv03+b2mrarw0NmXmQmM57SWRiLHrL+i2MVoODt
-	eeFgswCOXa4wpSDOtoRxbmkGc7oEXKoR4JI6Qa8Is+QT7Tsisj+jVi9XMtbv+sap5DHh8++tpqL
-	vccWmWXBcQsUEaWaOflGsRBM0CopKToSISZFrTkBD8uI7d7NB4fgE8OxUxo4uqKT0wZLPCbkxDg
-	uZ4Rk/kwjcZkPdQ9yTTguhPXvXdQOba6FEXYULHO1u6xYq6nZ9iqggXn0LqdzbSvDwNH7mQwz94
-	9dWed2PMjig6d3EkvDJUDzDIZq95YPowaEnc/FwSHnBBv4mwlMFrqVrc7h6/CmJDB0RMRwTkoVc
-	/3Fr+3wL5No56BRGMkg6kB1dvmb8yPRxVUvMWMPeMAMwMAZVrQ+1ihLyVJYX0mFk2MdH+LzA8up
-	qtIxOUMRmcNVTlrwQLlP2cs3iAjI9fR1ISXsQ+r0x8Dt7SF3jA49kAkuwY0irvteuHRVYVGw9ak
-	oSBmRC9j5K7rT4TTR3hKoYBpLEHg35HkwQdegi+ZtNSu
-X-Received: by 2002:a17:90b:2803:b0:3b4:ab19:ae09 with SMTP id 98e67ed59e1d1-3b9461b86c2mr2366684a91.52.1797436747327;
-        Wed, 16 Dec 2026 07:59:07 -0800 (PST)
-Received: from gmail.com ([183.12.113.150])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9457f8b5esm3342198a91.0.2026.12.16.07.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:59:06 -0800 (PST)
-Date: Wed, 16 Dec 2026 23:59:01 +0800
-From: Yonghao Zhang <hyz3367@gmail.com>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] remoteproc: core: Guard against a missing stop()
- in the attach unwind
-Message-ID: <20261216155901.auukcprdeor44545@gmail.com>
-References: <20261124071409.972-1-hyz3367@gmail.com>
- <20261124071409.972-4-hyz3367@gmail.com>
- <axgdukNX2yZ5cVt0@p14s>
+        bh=5M5r6AOnagzMqekOrPO83q9XoBzlseFjXIMZMh0fONw=;
+        b=rAtthCEpcA5VZ5Uv0A05R/IDpqXoNBmYJeeIbPwJFhpEXXxYxXPaojVY7dihOqdXkd
+         vI9bamJbNy3YHNyvtUDOJPJw4ctZrj8wlTFf3hXTWOXHTkba+xmLUkaGl89gpdW4c7Rb
+         ejjOmz5ZgV+PN+6wxcDEP0fqJWtlISalw2rCh0h08kzDJkd9RHkpUgFlAZ9vOU2g2T9q
+         m7GkuZFiski95CNm/fS5Q5V/V357D1/Jtc3Y+HNQgihZsviYmz+hYYScFovrIbQcADlz
+         hx545ipgahJ8gTnhvV/BvLz1K59TDJccUiEead4tWX5KjdkvLAI2ge3YQAR53bYpSes9
+         o5BQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhj7jb/UUug5lht194lkmxBoxN/JLr41wgvUUvtsB/p2nN7P0UFgmpI6NAyMQ4eiC3mXZkayumdlo86Wc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM/WqqXm7POOhjJXT4xaz/CLcUQGmEIHZQ9UY+zfyODHL5P7cE
+	MZFAURpTN6DyqB03ZFiIgYlnuZud/5BIQEunDtxpygpenxV3r6k6vSYP
+X-Gm-Gg: AZFdTZfBowBSWHuT/Qb2oDt+ROCsONklUa4/YdEGxcj0UnC6Da5mDIvVo6LGUIMuRfk
+	uXu+28HdyafshBR6BaPkn0mvHLtWt06d+W0GYkGgWNtAoSY3XKecbKnr3yYIcymhFdvDOV+8e7h
+	bYqUVl2ckLrTZ41UsRaAziiQ3v4bekAClHbdSyld+ybuSvz5Vis9ypNSHMbl2s7c5aVoJqieOOI
+	NiMZecwfUg90wAbMqrMgDyPbTE078f7Th/D1Jzwe638qSqUDDY2kRx2BRVOn+PVz/w4hHQtwaUj
+	3SpAnO8i6pOswJVRVIiVnmuqw91i+plo7HM/nDZpSipjcSMUumybbfhtfS/Pi60fgRsfK45kTCv
+	UyXorPWnS4DLn3tvwPax5LOY9OWo2DMRzRJwTsp5NAaZZ74EMyg7VmKXBXR79YTloQdQJsbF+tc
+	dMjxdvSwDCAISkJqEe1llFNzZd2GkNeYACiwWkPn7unT9y0dVx7rNIhLAc1KKdGfEw/aYVubN3x
+	FExI6NBqNXQoIl6J8heipMCmC7HnGGnPxZu7mM548PUIg9YuaUFAjTSiIR6dU5ZLRCH5w1jQxvN
+	QJurmnTgzeASNiHjZAmAtQXKkKYy4nAyNBXh1yYEZkJLmzqOmw6by03HJg==
+X-Received: by 2002:a2e:ac18:0:b0:3ab:4f5e:3edc with SMTP id 38308e7fff4ca-3b9c930d719mr9981811fa.15.1797436749012;
+        Wed, 16 Dec 2026 07:59:09 -0800 (PST)
+Received: from ACME.lan ([178.184.250.4])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dbaaa8f2sm7478581fa.2.2026.12.16.07.59.07
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 16 Dec 2026 07:59:08 -0800 (PST)
+Date: Wed, 16 Dec 2026 23:00:27 +0800
+From: Nikolay Vostrikov <anergo@gmail.com>
+Message-ID: <368146494.20261216230027@gmail.com>
+To: Alexey Charkov <alchark@flipper.net>
+CC: Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: rockchip: Fix USB Type-A wiring on NanoPi NEO3 Plus
+In-Reply-To: <CAKTNdwHmi=3jKMuZBzWEVKMOvSD=zt_3Lde2OdvgjtSTQ_RdYw@mail.gmail.com>
+References: <6b204aeb.f2bb4143.1bef7e.878e@mx.google.com> 
+  <CAKTNdwHmi=3jKMuZBzWEVKMOvSD=zt_3Lde2OdvgjtSTQ_RdYw@mail.gmail.com>
+X-Bat-Referred-Message: msgid:CAKTNdwHmi=3jKMuZBzWEVKMOvSD=zt_3Lde2OdvgjtSTQ_RdYw@mail.gmail.com?to=Nikolay%20Vostrikov%20<anergo@gmail.com>&from=Alexey%20Charkov%20<alchark@flipper.net>&folder=\\anergo@gmail.com\Inbox&subject=Re:%20[PATCH]%20arm64:%20dts:%20rockchip:%20Fix%20USB%20Type-A%20wiring%20on%20NanoPi%20NEO3%20Plus&date=20261216163304&size=0&uid=1603&baseindex=1584&action=reply
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,50 +104,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axgdukNX2yZ5cVt0@p14s>
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 09:09:46AM -0600, Mathieu Poirier wrote:
-> On Tue, Nov 24, 2026 at 03:14:08PM +0800, Yonghao Zhang wrote:
-> > When the subdevice registration fails after a successful ops->attach(),
-> > __rproc_attach() unrolls with an unconditional ops->stop() call: an
-> > implementation without stop() turns that error path into a NULL
-> > dereference.
-> > 
-> > An attach-only implementation, such as commit 1168af40b1ad ("remoteproc:
-> > k3-r5: Add support for IPC-only mode for all R5Fs"), has no stop() and
-> > can reach that path.  Skip the rollback call when there is no stop():
-> > with nothing to roll the attach back with, the processor stays running
-> > and the failure is reported by the attach attempt itself.
-> > 
-> > Fixes: d848a4819d85 ("remoteproc: Introducing function rproc_attach()")
-> > Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
-> > ---
-> >  drivers/remoteproc/remoteproc_core.c | 5 ++++-
-> >  1 file changed, 4 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
-> > index e44b45510b4e..8c3fc85b8f04 100644
-> > --- a/drivers/remoteproc/remoteproc_core.c
-> > +++ b/drivers/remoteproc/remoteproc_core.c
-> > @@ -1357,7 +1357,10 @@ static int __rproc_attach(struct rproc *rproc)
-> >  	if (ret) {
-> >  		dev_err(dev, "failed to probe subdevices for %s: %d\n",
-> >  			rproc->name, ret);
-> > -		goto stop_rproc;
-> > +		if (rproc->ops->stop)
-> > +			goto stop_rproc;
-> > +		dev_err(dev, "can't roll %s back: no stop()\n", rproc->name);
-> 
-> Please remove this error message.
->
+Hi Alexey,
 
-OK, I will remove it in patch v3.
+On Wed, Dec 16, 2026 at 12:33:04PM +0400, Alexey Charkov wrote:
+> Why phy-supply though?
 
-> > +		goto unprepare_subdevices;
-> >  	}
-> >  
-> >  	rproc->state = RPROC_ATTACHED;
-> > -- 
-> > 2.34.1
-> > 
+I used phy-supply because the Rockchip USB2 PHY binding describes
+it as the VBUS supply. You're right that USB_HOST_5V powers the
+connector. The PHY only senses VBUS.
+
+I tested your suggestion on the NanoPi NEO3 Plus. The usb-a-connector
+node worked well, so I'll send v2 with that change.
+
+Thanks,
+Nikolay
+
