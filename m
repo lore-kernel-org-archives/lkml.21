@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431814;
-	b=0Gr4nCNx+p4emoQrGxWjkgrBMAIylZkT/14XKc+0KKy6mBorc4UJ1Rl43XpgVrhyb0AP
-	 mYoPO4Uth1txiYu5lSPHHsgftGnREOmGFP1X6ba2vYbg2vueDBvq8Onn5mHhOp/l66pF6
-	 YGWuwUfkovzPfDCcWIkeAVP96gVa3Q2VoV2vzUxrL6LgFEP+3p38ZWOZ8qETJxnDQkBlL
-	 C94zqgeIUpuGKZDkfuXVorLrFwPOoohW7srnM4obcFRRBE5zw9NSejLQr/c73t7pVZuzO
-	 ctWvU/OeMT4JrYHap3IY+itCYo3LnMQ2R3NMB0X93VYJHFs0B4RsEFOdoL7JRV59mdw==
+	t=1797431808;
+	b=4BJQRMkRoIIRLcAuKMS5ZubZCvTRHhMUvgoqpGfJjBaZyM00uQX7MAUWSV244PeubtGe
+	 jXp23/WhCt0TJQhrcN7MtCyEwLnmkP5XxT0FP/kjYkqAdcEQzqnZ1/u/IRUE9j3qsltAQ
+	 ucj1UdyAsDBdum9KN+sxOY7EQyigzZhjxK+4W0PzV2NR2j4Xm0gFGC8gFL0xu1FESv5XW
+	 TvGEBIytTIIeWl8RZtxqteNaF514xdM9uOeRR1+gSdWiztbJjaWfD7o+dFYfODoUx602K
+	 rbN8OL/EECOxkx++zF7IPgXVPp6lgMDsRQazuN4nZhPzP4KodpM7hoP9SU0myHtZxTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431814;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nsJZSjGbcq7hvkYKbd+OQs9zX0ltkq1DFpy/u9BwLv0=;
-	b=vbEZoqjuSH0nTgcn4wJf/tKsKvC/vaDfyKSq2aiD5ePhcLwogQpouHGa8rY+foy2uSM7
-	 BS0Liqtf1AyKuX6sjsOrd1rAj4V2dv9nnvwExb0x2tCh8wCz5RcvjeS3nGeP5hs1ROjCJ
-	 RnZljQYDrr8xPQcri1XVKss7NBKJwLaE3nm73w9wu9gP1GnwIvpG1RjdvIxmoY2+IuJcG
-	 72X6Nvj1+kzKwb/vc1YWicIY0rg4xtwDZSYmh3T3lZBEuyOPfyrXBsRz2ljRR15zF9hZy
-	 4mTw1fzfPdmbhcCLVnyFjKgiM82VygQKvFEpBDlD07A+/UeoGMGH6DdMJB/g39oZJOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431808;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=V4SNfgBdZwzA9lgLZhvdoWPJESLHf1qKwHenhFD40vc=;
+	b=FrQ5P1OQajjkoOJU4Ixo6jlklhGJjE4ZAbkG0cY5z4XNVUyafKSyrRHFze7j/E8ja+BF
+	 ZxliGEuuidHkltZVZmE2JEB09995M3l1FMl19ZiM8S48//+Xe3zrBiPy/fWnmyzo4F2zY
+	 bt84Vapy10GUvgYVEDzPcjVobIWxerF5C8S52Yj37FghOcGH28QjldxFAHbmM1qWjW0KQ
+	 zQyu+M95rTBnwtUtJRguKnSdgEZIXdRkIITDXXCYobQRFR+yDGK7Mr9moMN7MYMU2YK2U
+	 A1sw6TWs6jyOvcAjxY5dirTFvO62Qx+Zr79SscGXr6DgdLJWUWFmw58ifiE/TRcGWQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpH9VWkJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=GbaLNX1U;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8216E606A334;
-	Wed, 16 Dec 2026 14:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A3F606A31D;
+	Wed, 16 Dec 2026 14:36:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40A3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpH9VWkJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B851F01566;
-	Wed, 16 Dec 2026 14:36:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431814;
-	bh=nsJZSjGbcq7hvkYKbd+OQs9zX0ltkq1DFpy/u9BwLv0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MpH9VWkJTCBE2/V2zmz9NRMkEMYXHIiruvC4ovkCwzYYYCOMAetDEJKC2x6GcfRuo
-	 QvhdNgCNfI5dDgxtA66tg/eNgREgq2pC7hsZ8Nn3hZOAD8kJGTwmEk9bkqurF/680z
-	 YpYCm8dmpLwKwO168tKZp6lmbND263WIcf2XcXIl+ZA5WqJvzzNhHj/+T6IsectHP+
-	 9sPPNUuwH6hxAGJ1yqq0aDCpyvc/tiZ2+2EnHrDlatjJIgxyMV6rO9/uia5SfpxfkG
-	 eDsZk4Srzy4iF3gp3ovGuGxR04JNaccHIajpCjrSl9RicO3tQG2VxsjqlO25BHoG7D
-	 dpYOM0JBKc66Q==
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too
- big checks
-From: netdev-bot+sashiko@kernel.org
-To: rmustafin@cloudlinux.com
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org,
- netdev@vger.kernel.org, ipsec@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 14:36:53 +0000
-Message-ID: <179743181323.3136.10687788406212516070@kernel.org>
-In-Reply-To: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
-References: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=GbaLNX1U
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id D442182EFC;
+	Wed, 16 Dec 2026 15:36:44 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LddQ9fo9F4y0; Wed, 16 Dec 2026 15:36:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797431804; bh=pgFAIojiTwKZiJ8IzOPkhrEHNcefRrQIyaGPF9R+buo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=GbaLNX1UtsapIR9rJ3EaxXYtQQofqlVmR6vj7Y2etSJmbtzc2eam1I276Xce9rfjq
+	 AwtzFSBzJF2jz7NuI4/w3ftObRQ9FlsCsJojGfbEkicslThTW5ap9x0mu8jU2HibDF
+	 bo436xWsnba6spi+WrcT+AyKVwROHE6IrMkPcsopWYzSdt1p8ARBNOsGHlQSpT5/Rd
+	 Eu6+iOVr8iqIdX5DO0Y4IJS0Mtzx1Rh2un4/2hBDUrgQMrWYKayzGSd4x9o9zY+W2+
+	 UPAIG+A3MDj0BeyP8sTDtFbAcip24WJnk08T4tGgjgU7zWUnbn3/5ETyiUSjyyit14
+	 gwswcgerBRZuQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,220 +58,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 16 Dec 2026 14:36:43 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Luiz Angelo Daros de Luca <luizluca@gmail.com>, =?UTF-8?Q?Alvin_?=
+ =?UTF-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, Andrew Lunn
+ <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio
+ interface for drivers
+In-Reply-To: <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-3-adilov@disroot.org>
+ <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+Message-ID: <db2a003998b317a5cf13a330cd13899f@disroot.org>
+X-Sender: adilov@disroot.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On 2026-12-16 08:19, Linus Walleij wrote:
+> Hi Rustam,
+> 
+> thanks for your patch!
+> 
+> On Sun, Dec 13, 2026 at 6:48 PM Rustam Adilov <adilov@disroot.org> wrote:
+> 
+>> Add a new interface driver for MMIO connected realtek switches.
+>> That is platform driver just like realtek-smi but uses the syscon
+>> to get its regmap.
+>>
+>> Signed-off-by: Rustam Adilov <adilov@disroot.org>
+> 
+> It's really a syscon connection in Linux terms.
+> 
+> The fact that the syscon is actually MMIO-mapped is an
+> implementation detail so keep it out of these files.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+Oh i see. I was under the assumption that since syscon is MMIO-mapped
+under the hood, the mmio would be more correct and also kind of matching
+with mt7530-mmio. Though really syscon is there just for convenient regmap
+initialization and we could just as well use the regmap_config rc (with
+some modifications obviously). But i am fine with renaming.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+>>  drivers/net/dsa/realtek/realtek-mmio.c | 84 ++++++++++++++++++++++++++
+>>  drivers/net/dsa/realtek/realtek-mmio.h | 29 +++++++++
+> 
+> Rename these to realtek-syscon.*
+>
+>> +config NET_DSA_REALTEK_MMIO
+> 
+> NET_DSA_REALTEK_SYSCON
+> 
+>> +       bool "Realtek MMIO interface support"
+>> +       depends on MFD_SYSCON
+>> +       help
+>> +         Select to enable support for registering switches connected
+>> +         through MMIO.
+> 
+> through a syscon.
+> 
+>> +realtek_dsa-$(CONFIG_NET_DSA_REALTEK_MMIO)     += realtek-mmio.o
+> 
+> Dito.
+> 
+>> +#include "realtek.h"
+>> +#include "realtek-mmio.h"
+> 
+> Dito.
+> 
+>> +/**
+>> + * realtek_mmio_probe() - Probe a platform device for an MMIO-connected switch
+>> + * @pdev: platform_device to probe on.
+>> + *
+>> + * This function should be used as the .probe in a platform_driver. After
+>> + * calling the common probe function for both interfaces, it calls a common
+>> + * function to register the DSA switch.
+>> + *
+>> + * Context: Can sleep. Takes and releases priv->map_lock.
+>> + * Return: Returns 0 on success, a negative error on failure.
+>> + */
+>> +int realtek_mmio_probe(struct platform_device *pdev)
+> 
+> realtek_syscon_probe() etc.
 
-- [High] The fix leaves the same NULL dereference reachable in xfrm.
-- [Medium] The patch says xfrm6_local_rxpmtu() should be called only when
-  sk is the frame's own socket.
-- [Medium] The commit says that before the patch 'a local sender could
-  get the tunnel endpoint address'.
-- [Low] The commit message understates what the change to the
-  IPV6_DONTFRAG branch fixes.
+Acked to all these.
 
---
+> Also look into Sashiko's ramblings.
 
-xfrm: use the frame's own socket in the too big checks
+Yup. Already looked a them and fixed a few things. Some need a reply that
+it is not the case and some i still can't understand like dt-bindings
+which i may need some help with.
 
-This changes __xfrm6_output() so that xfrm_local_error() is only called
-when the frame has its own socket. That avoids a NULL dereference of
-skb->sk for frames forwarded through a UDP tunnel such as vxlan. It also
-limits the IPV6_DONTFRAG / xfrm6_local_rxpmtu() path to the case where
-the passed-in sk is the frame's own socket.
+> Other than that it looks fine!
+> 
+> Yours,
+> Linus Walleij
 
-> Call xfrm6_local_rxpmtu() only when sk is the frame's own socket. Before,
-> if the tunnel socket had IPV6_DONTFRAG set, a forwarded frame was silently
-> dropped, and a local sender could get the tunnel endpoint address.
-
-[Severity: Low]
-Is this description complete? It looks like the old code could also go
-through an invalid ipv6_pinfo here.
-
-The old first branch tested xfrm6_local_dontfrag() on the tunnel socket.
-xfrm6_local_rxpmtu() then uses the frame's own socket:
-
-net/ipv6/xfrm6_output.c:xfrm6_local_rxpmtu() {
-	struct sock *sk = skb_to_full_sk(skb);
-	...
-	ipv6_local_rxpmtu(sk, &fl6, mtu);
-}
-
-ipv6_local_rxpmtu() then uses inet6_sk(sk) without a family check:
-
-net/ipv6/datagram.c:ipv6_local_rxpmtu() {
-	struct ipv6_pinfo *np = inet6_sk(sk);
-	...
-	if (!np->rxopt.bits.rxpmtu)
-	...
-	skb = xchg(&np->rxpmtu, skb);
-}
-
-Take L2TP over a user-supplied UDPv6 socket that has IPV6_DONTFRAG set.
-An IPv4 application sending through an l2tpeth device keeps skb->sk, and
-l2tp_xmit_queue() calls inet6_csk_xmit() with the tunnel socket. That
-reaches __xfrm6_output() with sk set to the tunnel socket.
-
-If the owner is an AF_INET socket, pinet6 is NULL, so this is a NULL
-dereference. If the owner is a PPPoL2TP socket, it has no inet_sock
-layout, so the read and the xchg() land in an unrelated structure.
-
-The new sk == skb_to_full_sk(skb) check closes this. Could the commit
-message say so, so stable triage doesn't treat this half of the change
-as only an address leak?
-
-> diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
-> index 44b221a09a0c8..0c13591555997 100644
-> --- a/net/ipv6/xfrm6_output.c
-> +++ b/net/ipv6/xfrm6_output.c
-> @@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
->  
->  	toobig = skb->len > mtu && !skb_is_gso(skb);
->  
-> -	if (toobig && xfrm6_local_dontfrag(sk)) {
-> +	if (toobig && sk == skb_to_full_sk(skb) && xfrm6_local_dontfrag(sk)) {
->  		xfrm6_local_rxpmtu(skb, mtu);
->  		kfree_skb(skb);
->  		return -EMSGSIZE;
-
-[Severity: Medium]
-The v4 notes say that keying DONTFRAG on skb_to_full_sk(skb) alone could
-report the tunnel endpoint address to the sender. Doesn't
-xfrm6_tunnel_check_size(), on the same output path, still use that rule?
-
-net/xfrm/xfrm_output.c:xfrm6_tunnel_check_size() {
-	struct sock *sk = skb_to_full_sk(skb);
-	...
-		if (xfrm6_local_dontfrag(sk))
-			xfrm6_local_rxpmtu(skb, mtu);
-		else if (sk)
-			xfrm_local_error(skb, mtu);
-	...
-}
-
-xfrm6_local_rxpmtu() always reports ipv6_hdr(skb)->daddr. Unlike
-xfrm6_local_error(), it never looks at inner_ipv6_hdr().
-
-Because GSO frames skip the toobig check in __xfrm6_output(), consider a
-local AF_INET6 UDP sender that uses IPV6_DONTFRAG and UDP_SEGMENT,
-sending through vxlan over an IPv6 ESP tunnel mode SA. vxlan keeps GSO,
-and skb_scrub_packet() keeps skb->sk. The segments then go through:
-
-xfrm_output()
-  xfrm_output_gso()     (segments keep sk via __udp_gso_segment())
-    ...
-      xfrm6_prepare_output()
-        ...
-          xfrm6_extract_output()
-            xfrm6_tunnel_check_size()
-              xfrm6_local_rxpmtu()
-
-If a segment is larger than the bundle's dst_mtu, the sender gets
-IPV6_PATHMTU with the vxlan outer daddr (the tunnel endpoint) and the
-outer xfrm MTU. Is this the same leak the patch says it closes?
-
->  	} else if (toobig && xfrm6_noneed_fragment(skb)) {
->  		skb->ignore_df = 1;
->  		goto skip_frag;
-> -	} else if (!skb->ignore_df && toobig && sk) {
-> +	} else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
->  		xfrm_local_error(skb, mtu);
->  		kfree_skb(skb);
->  		return -EMSGSIZE;
-
-[Severity: High]
-Can the same oops still happen through IPTFS? The subject says this
-fixes "the too big checks", but only __xfrm6_output() changes.
-
-For IPTFS SAs, xfrm_bundle_create() sends output straight to the mode
-callback and skips __xfrm6_output():
-
-net/xfrm/xfrm_policy.c:xfrm_bundle_create() {
-	...
-	dst1->output = xfrm[i]->mode_cbs->output;
-	...
-}
-
-iptfs_output_collect() passes the dst_output() sk into
-iptfs_is_too_big(), and that function only checks the caller's sk:
-
-net/xfrm/xfrm_iptfs.c:iptfs_is_too_big() {
-	...
-	if (sk)
-		xfrm_local_error(skb, pmtu);
-	...
-}
-
-xfrm_local_error() still dereferences skb->sk for IPv6 frames:
-
-	else if (skb->protocol == htons(ETH_P_IPV6) &&
-		 skb->sk->sk_family == AF_INET6)
-
-A forwarded frame (skb->sk == NULL) sent through vxlan over an IPTFS SA
-with dont-frag configured would follow this path:
-
-vxlan_xmit_one()
-  udp_tunnel6_xmit_skb(..., sock6->sk, ...)
-    ip6tunnel_xmit()
-      ip6_local_out()     (sets skb->protocol = ETH_P_IPV6)
-        dst_output()
-          iptfs_output_collect(net, vxlan_sk, skb)
-            iptfs_is_too_big()
-              xfrm_local_error()
-
-If skb->len is larger than pmtu, this looks like the same NULL
-dereference shown in the commit message. With an IPv4 vxlan underlay,
-xfrm4_local_error() returns early because skb_to_full_sk() is NULL, so
-the frame is dropped without any ICMP.
-
-The v4 notes say this was raised in two earlier reviews. Would it be
-simpler to add a NULL check for skb->sk in xfrm_local_error() itself, or
-to add the same skb_to_full_sk(skb) check in iptfs_is_too_big()?
-
-[Severity: Medium]
-The commit message says that before the patch "a local sender could get
-the tunnel endpoint address". When sk (the tunnel socket) differs from
-the frame's owner, the frame now reaches this xfrm_local_error() branch
-instead of the rxpmtu one. Can it leak the same address here?
-
-xfrm6_local_error() picks the header based on skb->encapsulation:
-
-net/ipv6/xfrm6_output.c:xfrm6_local_error() {
-	...
-	hdr = skb->encapsulation ? inner_ipv6_hdr(skb) : ipv6_hdr(skb);
-	...
-}
-
-iptunnel_handle_offloads() clears skb->encapsulation for non-GSO frames
-that are not CHECKSUM_PARTIAL. That covers corked or MSG_MORE UDP, raw
-sockets, and devices without checksum offload:
-
-net/ipv4/ip_tunnel_core.c:iptunnel_handle_offloads() {
-	...
-	if (skb->ip_summed != CHECKSUM_PARTIAL) {
-		skb->ip_summed = CHECKSUM_NONE;
-		...
-		skb->encapsulation = 0;
-	}
-	...
-}
-
-vxlan's skb_scrub_packet() also clears ignore_df. For such a frame, the
-condition above is true and ipv6_local_error() queues EMSGSIZE to the
-AF_INET6 sender. The offender address is the outer tunnel destination,
-and ee_info is the outer xfrm MTU.
-
-The v4 notes list this case as unchanged, but the commit log reads as if
-the leak is closed. Could the log say that this patch only closes the
-rxpmtu side of it?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215134256.1953484-1-rmustafin%40cloudlinux.com
+Best,
+Rustam
