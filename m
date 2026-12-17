@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797549699;
-	b=3cboLGLLyuyEcMT/bPBhrixqOr1FchIkh+b8uHtU/jEGv8bam81ecw/fDm++og5pXGG4
-	 9VqrikpfDPkNAq3IjET14B3MMUeoPBu9PeZOo5wUoxcC4oYlR9iScONENv7DdJZFHVIr3
-	 2yZ0X64vadfAsjj5/0z5dXgz16FKhx33cYCVUGVg1XxTTFlYQeC5e0iVfgsEP0z/8PBQr
-	 6iEQono5BDeO/VNM98sQibc3LVNehB0wF/ja8oZ9kcl3ZmCEmw2Ioa1BeLVpwv/dXneFN
-	 GhZIkvx6fcdrfwgu3TS41sBBrSJD81Syi9E/skexIQ++6ypGhnIZkXnGUdTiUZwc+mA==
+	t=1797549764;
+	b=e5NCxy6iCnMoF7e7BG1NX2tXQtBDl4ZprzIjHM/k3n6yhbtIKTs1vXiqv4wTe0PCFdqn
+	 ap1xeNWVFmXxGgfwLGOysN2JcFf4hXzQJkxhZWGkIPjyhqRxgIx6rPRSccwnhyL7eTJoP
+	 eSrawfBZfmR++5escrrnaKmBSGQKa5yBuowAKsnDqDZzHGmiJU7ZD5WJTWDNhN7vZn/wm
+	 /eSeSLnmfEFabfu1B6OeWtjlwCtSxivemMUUbScVrrDbpOBihlWhhkqVLbUaRwndzFI8p
+	 pijOa+qS95Pwt+BsoNrclqy+WyRY0NQqebugtc8d3t75Di+mA+BaaGb1+Bd7phQFZOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797549699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549764;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
-	b=a45pqDp9VZa+NzX6XK2AswCJCVrf1qDnAizNrt9JJvRE5D1tZArVN90LWnWoTFe/8zLY
-	 g7WsELrg3Ojakoto0Dfj0EkDI6qRBbRzdaj6HP0cY6tVNpQIFTEbHzmtbgDk1iyuLmMDj
-	 JG0E/vFyiSMYWN+QE+WdxLl9hkZ0LXV+yjkYY3/OycjWNmafCx9I4RGp8Ed2AOraGayy+
-	 8mpxmE1w83uATqUJqJJejY3599NA/5qbkOZNskvDSXK4vScQrCih75eW+606+HU9O68i7
-	 A9Sxt71P1WmPpCj8eRlAGZH5LD011gEs3+BCqxmSkQbEnaRiG2uuiU8X8oTqsLfqEkQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=j+3urEVdIUE3X+LtNAkrhL06pjn/vvttUNT3NZMeyVY=;
+	b=dUcpmxivYXrv4gJRxbgw/RfQKGz94zV3e0ColtFdqActiWtm1jPUFIJGqzhVxhyozIYy
+	 dcbcdXaf6GZxJDGG5H2BMz4DRFBCtMO1UhwqgX4MmKaATNjlDqsdP+Xjk5m4mMzg8myVC
+	 7Gao6I9hlPFoUXF6aNv8R+kkWeeUwmhX6uKEPsMYQ0qdu+j8JpUcalwyFWc2A54BcRki8
+	 ghZShD6OuLGhUxdNfq8tUClbfn21VLI7A0J0lE4ho17WItNkr6eCFHN7nKSfCESljD3DH
+	 1CHqGY2tYestX6gB/ZmSGkI9py3JuQE1iSEQW+QGFyPFHPQvr2aHzF8h1mTFiJQU9eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzWmt9Zh;
-	arc=none smtp.remote-ip=74.125.231.135
-Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com [74.125.231.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebScaj+H;
+	arc=none smtp.remote-ip=209.85.210.67
+Received: from mail-ot1-f67.google.com (mail-ot1-f67.google.com [209.85.210.67])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A7D606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:21:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A7D606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FC0606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:22:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FC0606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzWmt9Zh
-Received: by mail-oo2-f7.google.com with SMTP id 46e09a7af769-86622f4fb75so528951a34.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:21:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebScaj+H
+Received: by mail-ot1-f67.google.com with SMTP id 46e09a7af769-86288992de5so14332a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:22:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797549698; x=1798154498; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
-        b=zzWmt9ZhYtOV7Ddkyozlr4c7kR4ZNycI7wvArWVFqZm5NcdaTw8OuuKgMFPYI5MjGX
-         z9D7LObVStjuYSFJTwR0w+6XTnKBc4v3oX6aboKpNabOOHmRqhfAZaafnGiVdTN0I9SV
-         lOTLRso2OaTN6o2NkIpH7+nLYYeWLNznD5P5Bf97j7l69FRLDHRRmHvdc79syr9ap6zM
-         Kz0rZ2k1745cNJj8l4NpDPSB/LH75VaFr9kZId+4TeyRTR9KYbHYDAtnVp99mTB2NjuQ
-         bqGSqhvBbxOZ5QsIdyy+2Ic+kxX7Lo+GR7Bev0K4ASlZMHBiLserEG2mAPzR+HCa0bhs
-         dS5A==
+        d=gmail.com; s=20260707; t=1797549763; x=1798154563; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=j+3urEVdIUE3X+LtNAkrhL06pjn/vvttUNT3NZMeyVY=;
+        b=ebScaj+HRAyeudu2HSPxUcp0Gif+PJpil0SrnIeNiK4m0eKtVDuCBN9mS0BFs9uvbz
+         rDNpX7PXjEq9owWeH5gHRH2KOkJbywHVHns7roJpQgZWqOAm3iCkJfV4CMsm49B6LExq
+         98zcv+H6SOPCWCkAkg+GgN8+Xvnbe6+b4To0PnODxiyJV+iagQdcnSgmTJwhUafAc7Pj
+         6IqtB6GuovqcKdTC51XSU67tCNqquiZ3oxxX4webmrzRrv+Lu911UzhJ/CI3NBerjrSO
+         UydI70Xh4Ozki1RvIRBQwYN++b5VxxcqggCXSoJbvtcDEMJu3WvnlkQ0h918P0rQbtNL
+         KG8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797549698; x=1798154498;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
-        b=Phm0nT5zhVSNzDHOMZwP42cARMHstNB4wUatCNZ3o5GnpZhV7zlNOwHKgIeRqsNSH3
-         NqXLLT/2jSr9uTOFifNf1YQxalpBWe4dtcho/yabJrY/90MqAOjdKM7DF63wodXTPYwM
-         MPDarOr0V/ycMAO7FOOU6qExhOeAEQLkDm3gQRLfYbDZrwSx2MlBdVAJjUaWQr7ZsY0B
-         U3CYyoANQUVQ/VFHhaZyl0NCdU1BRtPm9oG0yeiotKULQyAbNLVUmHtEQbz5gx2Rae3d
-         ShFG1318yop/XWRfk7xoI+nxZ4S+0pK49N7qpmINlmTgqdTSJMCLVeYHmYedMChtiLvz
-         Lqqw==
-X-Forwarded-Encrypted: i=1; AL+hErGaiAzEtVmcvkOqj0/45LGSduBa61zHrgVo5SgMTcPrHbz6R4EOO4Rr5Ogapfvi8cBrYanrfGtO1Xxm3bs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFn0wnsfNC7mSigcw5wnrA3Nb1iTALzr94lVaSJ6R6cTnwYXTvf
-	CYbSZBDie4hNR094r2lMbrnyCqyuTxVTp7SVRuXvW/9x+6JxWzTkkW9T
-X-Gm-Gg: AZFdTZcEAT1N/K9Y68BfAHvlZpwwW3ee7Imibf/nsDWFjzvrmbmyO+XinwV4fozS6IU
-	mfdZQE2abA61oOYx/Mf7iCcpUezriI8fRENm05EnAbR3QARfzNbquKCU9hQcqagET7tlhe8G+r4
-	RFXRvTeMzXejwKIq/B4nNQaIfPDGnQ77lxKUs5ILgvzWCiMp48lfSHYBSV/rh23SnKMDIUeNcv5
-	qNJSVsjHHzPVw772nRwJs8ElzXovk4Qn+BZuCaYJqY4VSudBN/o2USxx4GHUyDadNTvVW5YviZ/
-	m4eK5ot6OKfvYD9rPzqf/mcdp1enJ9sKYNfG9Oel3ANA2HCv2vs0yBf5hITTEjioI1b7QTL7ERk
-	+prA/Z+rwgepOA1YdVFa2Icz7anHiyeiQaLmt3QvxM+DskgXEsaOLy3B46LlXYJABHfWwpYSSzh
-	KxDgnwg23BBgroahTzJ/y6fwbRzjibiwUDJVBe+S+unY79wXvmnooQrX7RVgVYDoRDuKIFguMNd
-	vUkksYYW/LUrYwWg3XHIyAFv5Am0WHJ0JKHJ03mBwFbMSwFO5GsAh/JJrMOV4Vx5qzicvobo0az
-	XTHPbI19/StGMXeR+zyQx29k9rNgmNUzHDyZDDbbfbYKYQ6mTvxWI6Q/JwznRnb/owo=
-X-Received: by 2002:a05:6820:5284:b0:720:ab02:c5c2 with SMTP id 006d021491bc7-725dde2b1d8mr2144745eaf.31.1797549698457;
-        Thu, 17 Dec 2026 15:21:38 -0800 (PST)
-Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659617e1b6sm10035223a34.13.2026.12.17.15.21.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 15:21:37 -0800 (PST)
-Message-ID: <a207123a-197e-4dd3-af21-2097080c6f11@gmail.com>
-Date: Thu, 17 Dec 2026 17:21:33 -0600
+        d=1e100.net; s=20260707; t=1797549763; x=1798154563;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=j+3urEVdIUE3X+LtNAkrhL06pjn/vvttUNT3NZMeyVY=;
+        b=TPIoTa/LT44m3eYC7JlnIDj1aHE4mX0A1TLB9dyKAzhH4jb3yu1Ezeq6WtU1nPYeAm
+         NuQMVLDmbvz5fyl8mBterclVUvJjHlKeZ034SHLxyREl2VvvbJG3/lGKk5vtSQsxQQO0
+         L8jZiocw5A6VQqOQyRCDsA49FxPd+4AJYve/kxYx4kRCO7mDvMd7n13EG7Za9uYWC1Y+
+         eC9Af6WLUkN8yvP0xNEDOiqjAfPFI4/Irp1KooboG/cK/UaSSLyvqDE1XlKb5YRIvLJz
+         OXDnUc/E+9Hvmf+qfre8Zc30kT6IDkr/pFqMPkn8oaUOFOMw1rbqnBhqV9J02v7bTYNI
+         n7wg==
+X-Forwarded-Encrypted: i=1; AL+hErFI15a20PaAQlFyS5E8jCXhnOg6PPsoUJ5lcoCt6T87xws71/E062QBY7Tnqh6ar444kCrUIM9jRLE+MEg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0MSyKtDdH9AzPo6Sho4XRWGhRgMgZuQkyI7yEd3PHhZt5N2Rs
+	XznKsQrpvMFu/gytgJTeRJDgWM+vpGn4ihuVS/rtpEit5S+dRI/SkXpX
+X-Gm-Gg: AZFdTZe3N7//WKbfxtXKcMdnrmuoGPIj2CiPLveniQlMcCw5l6Yy1BuMkDWLtnMGcQK
+	SPWhFlsxO2qMCkrxZbnZNShgywuol8NAwMi7l3JF+maaPBo+qoa9gZbdhFcLLde0dRNsiBCmjjF
+	MkhR857gbMOXeq/NXr5dmxsSghh9jHOoya9/0z6htEbVwTfVThHQQHhBrN//+DW2Raz1dWZE5YE
+	uCsZEV9BChd6KnQjmurIjMapGy2nE/+szyBMq6aOzY//rUt8Nlm+Gti7bnrRykgkdEHIuiihgOt
+	mg2OuKznllSCc90OhHvobJJGFb4Zl6CacmOvQNT3IneX3+hnQd9J+c8qhPU7dG3qmYmWmS4J7sS
+	aU6WOiha8MuGSor86Js+FdltzoHjWid5/94uwkPQ3wNmsJ52WJ2H1tNX0GYWJK5uCbQ+rxB6IzY
+	p63EhMEA+VLTZ8nNVJIlCs7o4RNSOovspwknwpnB2xymNUPKI5KXAc7yCpYbP6IReJNPLsWW63G
+	YYYdp2z6dBOlVKz0VZ8/69jL4BlSF47HGFDAUkOJMfa1P4BNa72viR4/ZZkQQmOyU2Ydg+IxfzT
+	o5i0LZraaqBVd5FMRKFTtjaaUryROU63HY6qgkf5rFtTfbKoWHoR8bjzycaucGOU2ns=
+X-Received: by 2002:a05:6830:230d:b0:862:af88:e9bb with SMTP id 46e09a7af769-86627fdf5b8mr3213480a34.1.1797549762834;
+        Thu, 17 Dec 2026 15:22:42 -0800 (PST)
+Received: from [192.168.18.110] ([2600:8804:5716:d800::591a])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596200ed8sm9898463a34.24.2026.12.17.15.22.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 15:22:42 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Thu, 17 Dec 2026 17:22:36 -0600
+Subject: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,71 +91,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
- resume
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Lukas Wunner <lukas@wunner.de>,
- Mika Westerberg <westeri@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, stable@vger.kernel.org
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
- <sashiko-outbox-274606@kernel.org>
- <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
- <20261217180611.1137866-1-rathodpriyank@google.com>
- <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
- <20261217214551.2086490-1-rathodpriyank@google.com>
-Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <20261217214551.2086490-1-rathodpriyank@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XNQQqDMBBA0auEWTvFJGptVt6juNBx1AE1koi0i
+ HcvFbrs9i/ePyByEI7g1AGBd4niF3DKJApobJaBUTpwCkxqCm10gTRxEzB4v+E6M3aW/NQh9eW
+ jTSnnvLCQKFgD9/K63GedKBglbj68r82uv/Un3v+Iu0aNZPvSZG2Z2SythrmR6UZ+hvo8zw/Dd
+ N/xugAAAA==
+X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+To: Bjorn Helgaas <bhelgaas@google.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Priyank Rathod <rathodpriyank@google.com>, 
+ Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+ Lyude Paul <lyude.paul@maintainer.cc>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797549761; l=5838;
+ i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=xrOC7nOcJjKQJOeNOLxsD1NguoRqevGZTLFdvhcAo3s=;
+ b=ncHbQiGT6P3H/W+jHccvm5KmlMoMEYnpPxkwI2j6UJDC9F/qx2+wiFsLmxer7Z8IBYazQUDC/
+ M4QHNelBEieBYIEhX5Bc8QdBAYIKxDfm7SRQY7igPN5dCzX/szPZP+G
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
 
-On 12/17/26 3:45 PM, Priyank Rathod wrote:
-> Hey Ryan,
->
-> On Thu, 17 Dec 2026 13:57:49 -0600, Ryan Brue wrote:
->> I did have to clear it in a small bounded loop, because the pending PME
->> doesn't raise an interrupt here. If Root Status is 00030009 on resume,
->> clearing it once gives 00010009, the port's interrupt count doesn't
->> change, and the port keeps waking up. Clearing it again fixes that.
->>
->> One question though: pci_pm_bridge_power_up_actions() only runs when
->> resuming from D3cold. From D3hot, could this lose a PME that the port
->> reports on behalf of a conventional PCI device? If that matters, would
->> you limit this to D3cold if it were you?
-> On 0x00030009: bit 17 is PME Pending (PCIe r7.0 7.5.3.14), so clearing
-> PME Status once lets hardware promote the queued PME into bit 16
-> immediately. Doing a small bounded loop under data->lock makes sense —
-> just re-check PCI_POSSIBLE_ERROR(rtsta) and
-> FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) == pci_dev_id(port) on each
-> pass so a queued downstream PME isn't swallowed.
->
-> For D3hot vs D3cold: pci_pm_default_resume_early() already sets
-> port->current_state to PCI_D0 before pm->runtime_resume runs, so
-> pcie_pme_runtime_resume() can't see prev_state directly anyway. If you
-> want to preserve conventional PCI PMEs from D3hot too, you could call
-> pcie_pme_walk_bus(port->subordinate) under down_read(&pci_bus_sem) right
-> after dropping data->lock (guarded by `if (port->subordinate)` since
-> RCECs also bind pcie_pme). It only touches non-PCIe children with
-> PMCSR.PME_Status set, doesn't clear port->pme_poll, and avoids any
-> async workqueue races.
->
-> Thanks,
-> Priyank
+On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
+Port from D3cold sets its PME Status, with the port itself as the
+requester. No interrupt is raised, so nothing clears it. The next runtime
+suspend then triggers a wakeup right away, and the GPU never stays in
+D3cold again.
 
+Clear it on runtime resume. Repeat this if the status is set again, since
+another PME may be pending. The port may also have reported a PME on behalf
+of a conventional PCI device below it, so check those devices afterwards,
+as pcie_pme_handle_request() does.
 
-Thanks, that makes sense. v2 clears it in a bounded loop and then walks 
-the bus as you suggested, only when a PME was cleared. Resuming from 
-D3cold already takes pci_bus_sem in pci_bridge_wait_for_secondary_bus() 
-and pci_resume_bus() so this doesn't add a new kind of nesting. I'll 
-send it shortly, now that I've tested it fully.
+Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+Cc: stable@vger.kernel.org
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+---
+This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
+broken: it fires because the GPU's Root Port still has PME Status set from
+when it was powered up. Clearing that fixes the problem without a list of
+laptop models.
+
+I don't know why powering up the port sets PME Status.
+
+Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
+v7.4-rc7:
+- The GPU stays in D3cold after being woken, including after suspending
+  (s2idle) three times while it was in D3cold.
+- Plugging in an HDMI monitor while the GPU is in D3cold wakes it, and it
+  goes back to D3cold after unplugging. One unplug wasn't detected until I
+  replugged the monitor, but I've also seen that without this patch.
+- Skipping the new callback on the same kernel brings the problem back, and
+  enabling it again stops it.
+- Clearing PME Status only once isn't enough if another PME is pending. The
+  status is set again without an interrupt, and the port keeps waking up.
+
+The other models from v4 haven't been tested with this patch yet. It needs
+native PME, which I've only confirmed on the 16APH8.
+
+Only PMEs that the port reports as its own are cleared. In case one was
+sent on behalf of a conventional PCI device, the devices below the port are
+then checked, as the work item would have done. That takes pci_bus_sem
+inside a runtime resume, which resuming from D3cold already does in
+pci_bridge_wait_for_secondary_bus() and pci_resume_bus(). It only happens
+when a PME was cleared.
+
+The investigation and patch were done with the help of an LLM.
+
+I would appreciate testing from anyone with a Legion laptop experiencing
+this issue as well. Send me Tested-bys if working, otherwise let me know.
+
+[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-c672bb1c4d91@gmail.com
+---
+Changes in v2:
+- Clear PME Status directly instead of queueing the work item, which also
+  avoids the suspend and pme_poll issues found by Sashiko (Priyank)
+- Check conventional PCI devices below the port after clearing (Priyank)
+- Link to v1: https://patch.msgid.link/20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com
+---
+ drivers/pci/pcie/pme.c | 54 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+
+diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
+index 4996cc4789f3..0ddcfae2ecc6 100644
+--- a/drivers/pci/pcie/pme.c
++++ b/drivers/pci/pcie/pme.c
+@@ -10,6 +10,7 @@
+ #define dev_fmt(fmt) "PME: " fmt
+ 
+ #include <linux/bitfield.h>
++#include <linux/delay.h>
+ #include <linux/pci.h>
+ #include <linux/kernel.h>
+ #include <linux/errno.h>
+@@ -439,6 +440,52 @@ static int pcie_pme_resume(struct pcie_device *srv)
+ 	return 0;
+ }
+ 
++/**
++ * pcie_pme_runtime_resume - Runtime resume PCIe PME service device.
++ * @srv: PCIe service device to resume.
++ *
++ * Some root ports report a PME from themselves when powered up from D3cold,
++ * without raising an interrupt.  Clear it, or it wakes the port again on the
++ * next runtime suspend.
++ */
++static int pcie_pme_runtime_resume(struct pcie_device *srv)
++{
++	struct pcie_pme_service_data *data = get_service_data(srv);
++	struct pci_dev *port = srv->port;
++	bool cleared = false;
++	u32 rtsta;
++	int i;
++
++	/* The service is being removed. */
++	if (!data)
++		return 0;
++
++	spin_lock_irq(&data->lock);
++
++	/* If there are other pending PMEs, the status will be set again. */
++	for (i = 0; i < 10; i++) {
++		pcie_capability_read_dword(port, PCI_EXP_RTSTA, &rtsta);
++		if (PCI_POSSIBLE_ERROR(rtsta) || !(rtsta & PCI_EXP_RTSTA_PME) ||
++		    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) != pci_dev_id(port))
++			break;
++
++		pcie_clear_root_pme_status(port);
++		cleared = true;
++		udelay(1);
++	}
++
++	spin_unlock_irq(&data->lock);
++
++	/* It may have been on behalf of a conventional PCI device below. */
++	if (cleared && port->subordinate) {
++		down_read(&pci_bus_sem);
++		pcie_pme_walk_bus(port->subordinate);
++		up_read(&pci_bus_sem);
++	}
++
++	return 0;
++}
++
+ /**
+  * pcie_pme_remove - Prepare PCIe PME service device for removal.
+  * @srv: PCIe service device to remove.
+@@ -447,10 +494,16 @@ static void pcie_pme_remove(struct pcie_device *srv)
+ {
+ 	struct pcie_pme_service_data *data = get_service_data(srv);
+ 
++	/* Keep pcie_pme_runtime_resume() from running until data is cleared. */
++	pm_runtime_get_sync(&srv->port->dev);
++
+ 	pcie_pme_disable_interrupt(srv->port, data);
+ 	free_irq(srv->irq, srv);
+ 	cancel_work_sync(&data->work);
++	set_service_data(srv, NULL);
+ 	kfree(data);
++
++	pm_runtime_put(&srv->port->dev);
+ }
+ 
+ static struct pcie_port_service_driver pcie_pme_driver = {
+@@ -461,6 +514,7 @@ static struct pcie_port_service_driver pcie_pme_driver = {
+ 	.probe		= pcie_pme_probe,
+ 	.suspend	= pcie_pme_suspend,
+ 	.resume		= pcie_pme_resume,
++	.runtime_resume	= pcie_pme_runtime_resume,
+ 	.remove		= pcie_pme_remove,
+ };
+ 
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
 
 Best regards,
-Ryan Brue
+-- 
+Ryan Brue <ryanbrue.dev@gmail.com>
 
