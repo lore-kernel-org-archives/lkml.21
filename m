@@ -1,73 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510745;
-	b=Tpkr+oRg+Oh089AB+lIsFlybkDVc02iPmbzwn7iWE1dg+9N58Ke8s6qc1ZDOLMduqtxj
-	 zJlun4z1xYA9MfIuKIeeOdsuAO8ieorjpJeEOTkwCZxGPfs9rRhwJofLANOXrsvWLbq7A
-	 XcvIr8TRMN2a8YTUOcadbCyOyUZLuc7udbTV/T8MXNNHJRiiyNjHfI7Khs9En29ZNevk2
-	 cLu8vxCIEPwqxZIAONahcLTMitsH5geDePrm/XYVwBwlS1E2gRfNmd+32dDu/vXqA0R/m
-	 Wldt8623VGceBAzpZktEY52ay4AhCeO3EzHY9CMa3EE5jI8toYJ9/S208R5x6vV6iJA==
+	t=1797510781;
+	b=zzXteSpsbvD+jUbydk/6hxxE4bb/tDnpjp8rWWtkoBs0okY/zWRWoe8HqXHGW7R0GSw9
+	 IQNYmA4X0XM2msb6QRsDOCsRAPtLm4SqomkNOVBY45Mt+3gjq9Eadr5ZeVtg1lZ9jatj5
+	 YKCMrSJz5wDUk//McGCRn2THdQjTLq6s4Yj7WCJzo5HynyaLzvtHZA5SUufq88vFtjzKd
+	 rPLHEFKvCy7r71tkEYSYwo+UB8ZdZaO1JC3BlFzuTlpjGyULALo5lNsSuiEVN1XcyzCP1
+	 ALs3uUIo3imhx2iAqNJFuG7EvQhwxWA2gFvvOa4qgDzYBE6orwiyvDVNWx5zfvzMAFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510745;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=dXnH1COR2Okb5mWdVbQtZ3MhsLir/QNMRobjJccd4Js=;
-	b=Jkg87I2JxizbobOOfdB9xfx+1yJZs3eg7l8Q8O7UzgpoRUmip7S9GHo0XLa+Do/Uh3ES
-	 XNyAg6/GuVMTYOCrdet0/5tK2iSfSWJbwjY0XjrnYJnPGo3eYUyJz/fWxdFbb0NKwAG/d
-	 pPFwCYEyV6WGXEGu2eMrRRpWxcfkwBVMud3Z6kgII/OBTDll2+nPGUnjxQtrrZNYGqCHy
-	 ii13uzQXUjr31+oDKHLuQceuB9ujzxkncpC3s4B64M8DXiV2+fFc3hvwT3SU2Ipx55bFY
-	 Q2Ec1QDfiiHwcoErFLIQLMqmV0VjyDaRKGxwU/claPc+cH7r7/MeqtIPBGwVnCeeyHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510781;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4weA8jKVp32KSCs+R7kTIRULXT6VLdAywhi2JtubKzw=;
+	b=qWYcEkmDDCKPrg4PItjEnCSCBOGHH8k2QQXzp4X3NWwaSaI0pFvU372OHr7MF6NN6CUm
+	 6D3+LhGWvYfBocFeL4Kvv8wg595hgP1NNbwk81RMqTl0i4hp5TSord1QOMMUNUZtrivTM
+	 WcLus+C9ebgF1jWjSO/50iEi5dn3h8NhgqjThCAaB65POQeJntug9bpcRj4+AbswUT8pr
+	 dFnAHucHUWwNVB3YHMSJ5iqN07bYi4E/izvsRF+NAxEGlSRCsF3JKraoxBq/BGmPgoyqT
+	 aQkQVRjq1bCujvyMxqaTZLZmLAmkmS9nnyNO1Px8pRaBOCw9Ty0wTFA3NjkIl14i0hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="z/LSmeZh";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5NadCYg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E48D606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E48D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441C5606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z/LSmeZh
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 8E81C4E419FB;
-	Thu, 17 Dec 2026 12:32:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 48A30604ED;
-	Thu, 17 Dec 2026 12:32:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BB1E3103C111F;
-	Thu, 17 Dec 2026 13:32:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797510742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=dXnH1COR2Okb5mWdVbQtZ3MhsLir/QNMRobjJccd4Js=;
-	b=z/LSmeZhBCd5woGkks6yhss8NpfFtrtHNOrd4w79M6zTCJ9HmMiXCt90OeWP15JDjH8saO
-	3FV6x6DffL/1cxnzI68T37Znld0GuNNNg+HUeUO2KCvoEOMC/hvkKK8Nwb7aUkfS2hQ+Xk
-	mPaTKps0Cc/IHARt7tuHgsauC1TWsvZwaInB/7gsfeKuPxjmRhXZYmoFcfDuh97sabMI14
-	dw7UbU7atHp9QwmQ3Ul/2b+0QEixUgTKawsrVxUGwgpLmFoenOokxjNTXrf2lrVPpci7tS
-	KnbXXixkIRdzRW6L9QbM287MCz5Q6zAXFZ5pt/lqTc2twf2JEqSoUcYwge4yQg==
-Date: Thu, 17 Dec 2026 13:32:17 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
- Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
- Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 3/4] ASoC: dt-bindings: audio-iio-aux: Add
- gain-ranges property
-Message-ID: <20261217133217.7f541f70@bootlin.com>
-In-Reply-To: <c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
-	<c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5NadCYg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1815F1F01569
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:33:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797510781;
+	bh=4weA8jKVp32KSCs+R7kTIRULXT6VLdAywhi2JtubKzw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=O5NadCYgUDSjQFqbiUZndaZp/p5MkTKgKhUoS9JXoVcCS9vm0w1J8nzY1W0h88n/J
+	 paPV+obkxv8Tb78LJkxUPfGCzsvtfdA6O1/ikZoV5xRqLoKx1djsW2UyeQqXgC0TE9
+	 1TvesIdiJvnCe7g1cCf/pV4YNY4kiAWmc5EecC9WQ5F/omgigeWdm9fmbEAXdHOLgH
+	 2Y49Y6RevKvP2jTLk9XF0JmHqqMXKP5CunjJVFKLGvZdMnDfrD9Zd63Mhxj1dG7L54
+	 +mEEBefun4R6xBXcWzb5ldPaQo9TCg+FIlHO+0eDk2DLqYGrjxIMHJqh0MGNNmnMrm
+	 6YT3uzMeeyXQw==
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso5871061fa.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:33:01 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFUi3jPdikTvxYr7CqvTPjlqhtqEAT3XIs6h+kymTgWrSpK5G6wVueWNeYwb9Vu/YDu0ODmWt02/uwVooA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5KzGPms/BPPcuvpGb4PwrZS4Cfs5CiofPDdP+dgyuagIyvRID
+	mbSpLb5hSE1HgMgq1d8q1Kn31uiPI31nfKVJikekM4sG6VGkChRBOpUrmIOV/cNzK0v8pZjPktl
+	8YO4dhcLi10qF6NuvEJJjXjsdBzE7iTU=
+X-Received: by 2002:a05:651c:1613:b0:3ad:de02:e9a6 with SMTP id
+ 38308e7fff4ca-3bba5b02571mr4425921fa.16.1797510779529; Thu, 17 Dec 2026
+ 04:32:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,88 +59,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+ <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
+ <oYWO2mrqSriK2pQE3wW81Q@sntech.de> <87a4m5tzwy.fsf@pengutronix.de>
+ <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com> <877bh8t9qe.fsf@pengutronix.de>
+In-Reply-To: <877bh8t9qe.fsf@pengutronix.de>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 17 Dec 2026 20:32:44 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
+X-Gm-Features: Aa3M54peuw3gO8XWqbUsblUZ0Aq77Ir43ctq6LfP3tx-2MH-Pr7Pt8q4YlueeYY
+Message-ID: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
+To: Freimut Diener <f.diener@pengutronix.de>
+Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026 17:06:09 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+On Thu, Dec 17, 2026 at 7:41=E2=80=AFPM Freimut Diener <f.diener@pengutroni=
+x.de> wrote:
+>
+> On Mi, Dez 16, 2026 at 04:19:10 +0800, Chen-Yu Tsai wrote:
+> > On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@pengut=
+ronix.de> wrote:
+> >>
+> >> Would it make sense to demote the console message to info level while
+> >> retaining the warning for DMA channel acquisition failures?
+> >>
+> >> [...]
+> >
+> > I would go further and also demote the DMA channel failure message to
+> > info level. There are platforms with dw-abp-uart that should have DMA
+> > but don't have it wired up due to reasons (*cough* RK3399). It doesn't
+> > impact actual usage so it shouldn't alarm the user.
+>
+> Regarding the second warning, if the RK3399 example refers to the
+> PL330 limitations discussed in 2021 [1], I wonder whether a change
+> along the lines of my 8250_dw patch could address this case as well.
 
-> IIO raw values alone do not describe the gain of the audio circuitry
-> controlled by each channel.
-> 
-> Add an optional gain-ranges property describing a mapping shared by
-> all channels, using signed raw values and gains in hundredths of a dB.
-> 
-> Document range ordering, initial values and the restriction on
-> combining gain ranges with channel inversion. Add an example.
-> 
-> This is based on similar work done on simple-amplifier, see
-> commit 04a1fe8e6582 ("ASoC: dt-bindings: Add support for the GPIOs
-> driven amplifier") and commit d25e00ecd5c5 ("ASoC: simple-amplifier:
-> gpio-audio-amp: Add support for gain-ranges")
-> 
-> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-> ---
->  .../bindings/sound/audio-iio-aux.yaml         | 35 +++++++++++++++++++
->  1 file changed, 35 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
-> index d3cc1ea4a175..91e645056592 100644
-> --- a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
-> +++ b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
-> @@ -46,6 +46,34 @@ properties:
->                 minimum (resp maximum) sound control value correspond to the
->                 minimum (resp maximum) IIO channel raw value.
->  
-> +  gain-ranges:
-> +    $ref: /schemas/types.yaml#/definitions/int32-matrix
-> +    description: |
-> +      Gain mapping shared by all IIO channels. Each range contains the first
+It is, but I think ordering is the issue. If the UARTs came up and
+hogged all the DMA channels, then the sound driver wouldn't probe.
 
-gain_ranges should be set per IIO channels and not shared by all IIO channels.
+> With a firmware-independent way to check for named DMA mappings via
+> a DMAengine API extension, as discussed with Andy [2], we could avoid
+> the warning on systems without DMA mappings while retaining it for
+> failures to acquire described channels.
 
-Each channel is independant of the others and the hardware design involved for
-in the conversion from IIO raw values to dB are specific to each channel.
+(CC-ing DMA engine folks)
 
-> +      and last points as pairs of signed IIO raw values and gains in 0.01 dB.
-> +      The gain varies linearly in dB between the endpoints, with one control
-> +      value per raw value. Endpoints may be given in either order; ranges are
-> +      exposed in increasing gain order.
-> +
-> +      Ranges may be contiguous or have holes between them. The first and last
-> +      points of a range may be identical, in which case the range contains a
-> +      single point.
-> +
-> +      Gain ranges must not overlap. The endpoints must be within every
-> +      channel's raw limits. When reading a raw value covered by multiple
-> +      ranges, the first range in increasing gain order is used.
-> +      The first raw value in this property is used as the initial value for
-> +      each channel. When this property is present, snd-control-invert-range
-> +      must not enable inversion on any channel, since the gain mapping
-> +      already specifies the direction.
-> +    minItems: 1
-> +    items:
-> +      items:
-> +        - description: IIO raw value of the first point
-> +        - description: Gain in 0.01 dB of the first point
-> +        - description: IIO raw value of the last point
-> +        - description: Gain in 0.01 dB of the last point
-> +
->  required:
->    - compatible
->    - io-channels
-> @@ -62,3 +90,10 @@ examples:
->          /* Invert CH1 and CH2 */
->          snd-control-invert-range = <0 1 1 0>;
->      };
-> +  - |
-> +    iio-aux {
-> +        compatible = "audio-iio-aux";
-> +        io-channels = <&iio 0>, <&iio 1>;
-> +        io-channel-names = "CH0", "CH1";
-> +        gain-ranges = <0 (-600) 3 0>, <7 600 4 300>;
-> +    };
+Seems like a good idea to me. For many peripherals DMA helps lower CPU
+usage, but is otherwise not critical. UART, I2C, SPI are among these.
+On the other hand sound drivers almost must have DMA to be practical.
 
-Best regards,
-Hervé
+
+ChenYu
+
+> Would that be a reasonable approach?
+>
+> [1] https://lore.kernel.org/linux-kernel/2163516.Xs4XyuuM7S@phil/
+> [2] https://lore.kernel.org/all/ayEsfsfHKgkOdvaJ@ashevche-desk.local/
+>
+> Freimut
