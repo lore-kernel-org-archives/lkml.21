@@ -1,66 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797535790;
-	b=ZlnDDCKWFtsBsF+6tAt0LmEjUJ7yk8NA1LwPSMF/ylhL8MmlkEt9xR4tDK+XSXykG2XU
-	 hnSbg3Hi4E6loXdSajRp+tkYARW+6wgqUf8XBD1PVVawak+OuZRDiv7xevHCM+DG8+nWF
-	 1W96ZuiVvDZHRK7eCYmhsczrN0doe1aUT9ZArJaR4Zd92fRGbiWcl2iojNpxKznnpuq1/
-	 PdnepRrKqAenBLrh7a1xUQpNWoQV75TQAG6H4A5MDEcoutnYMiWQJYvvuC416nsbIGqxB
-	 zDqRPhKFXZewyh5HFYtIxSTXt9cWx41t5LqrpBjYwC0BS9AWhlp5Z5BwW/mncT/pB2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535790;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=hzTMU3NJAZSaWMmtwZfngfB5oFaN/sDXh92/pVrSAj4=;
-	b=ZxFOmLwUDPuFlw13xZyi61KwjHOY3WgasPOrcOdegOckkuSVMSsRT0pxwtj35CCH7PKh
-	 M7B+xRXqkd5aSOVsAyX4FCS2hVx4UfRQYGWJ8439B8lXRnhUEjM8LVQCor/6YOVTA90Lk
-	 B4Vnf3SbhTwIZTx+bY5wblg8Jf8JKyLwNFq+xryAAp7u4uAILr6vBatJsixs/u5966rY0
-	 32KwIoXLkHAx6GuLxd8BGShKTVlKwyLsmYk3JZm0RD/9lutcpzHzkFIrtOMB6WNox9ZKr
-	 5R57TeIfX4jyBLB80yIfzDH2hAbUpu0yCekxejgogVlfUdLlvwrHdDage8KAi+f06dA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=oVfos7ud;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797535803;
+	b=GCiuWZeu/0lz1F4aaMl4DvHr1TUhh05JX6W15YsaPVe9Acxoz87EXkZ/W/m2DSU+Fkin
+	 GtKTwu4bVgIwRG/TbyI7yKvOI4E03NhvWh1jRM/YZbnXWoHIc0aZujdIKLkU3Y09I/2qu
+	 fKjNXPJaLWfkyOKybFZrb2QbqIeDT1AEjjqYB42F8kioKsvZyw10cIg0HJv5yY3uSWJeP
+	 tV6crbB1bKCSzJkLDs28uFvs0RlJjzYsVn3Hj2aOjujAaGlQU9X5KfyJY+ZLywacBy8Y+
+	 j0iekuAGuDWGTPCFVoDvENbd24KBZPhvBuGsmgtHB4MqQOUzwB3jnacGWZbEovmIzpA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qX8RCTr+4dUjrwt9JQhTgn01HEUkqyfB3koYkSidaiU=;
+	b=DIHlEfjtg/9b1dy5E84hcuIdzMRytPIedi+SCg1XQFE4hQfjr3TJKrmSkZqmpq6gULwr
+	 srbsJot9qXKd09VeNnbMB3YYT9YK8M4kOILhvgCuBUbEhkOoyKddLiuA4V20gR3qIZH74
+	 dSpoSnF3JTBaWxg6d6ImGPInSmrvv9wRo9fF5fBm/ZWyxqey3L9e4KTOQwbxfiMYv6z0s
+	 Y+CEWagz3OkPUh2SkFP0boVnnLdpHV0ifXxY+aP82eX4UNZ2MYcqSkaFstuk2ArB1wUXo
+	 ouyJajOs1vfg5LeiJlpxLEh9x/ljaYyKiUdFVyMAw7VvQv1fdNHCu+YqVJPs2Rz5DBQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chHFnHS7;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F48A606A695;
-	Thu, 17 Dec 2026 19:29:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F48A606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818F5606A6AA
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 818F5606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=oVfos7ud
-ARC-Seal: i=1; a=rsa-sha256; t=1797535770; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=hJ2pPFWiwPTQAoWrpyyobadXQtdEOzwRc9THgCbbBlRHL2uI/Y84e349bzNBZe432Owjr9H9ISEM6MfrZy6wOSr2efuhHJSGhSCQQDDXQEXXdaILMO+pViLTyODMFppWoxWuVmITNumx8xo6T9g4uA2ZFOafqN9kxoBarMAy3kA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797535770; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=hzTMU3NJAZSaWMmtwZfngfB5oFaN/sDXh92/pVrSAj4=; 
-	b=hAG7jai3UWAzS3X0BqMV7SwQSCaXuv/PkEIPZRY7PP+zaJ2bqnvnwHKAfc8qhP3q2HTuNAT32aE+68GN+suYVIBKMc9ZKkobnG56uvETntU2fXpOoQcZ+Z5mWi0lu4pc+bsoR1lNLf8wYJsq1uqljLlSWfRxrsyiL8l2meNe1Po=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=oVfos7udjR2wm6UFcND4onqt+9PNEH8q63L9T06mWJIQjcellCZKem3vjYjdSMBFrDVSm3f7pSYSyocIi5iGCXKbvcLJ/bhgbcakix0Gd3/Kez7IglWI1+Qdj7u1Pi36aasu1wPQaWMmv95KofGrxZm8H7eyeOEpeQAJzrx2CIKJuepvZC3Dz6L6Fo19Y1Yc2leLtaPOHlL3su2JsHfzKjYRoLY6bklKFSVXgmJ+qSEAzMBimbGI/LOcvjx0n8CFLF9688JVu8Z1cyV7mqCe0qDOvET3/Ko53OxiLxw1Q6UFjWWiPYm45CUkHgIVDT0LsA6ECsZtMLTEOMG4k14aiw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=hzTMU3NJAZSaWMmtwZfngfB5oFaN/sDXh92/pVrSAj4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797535768829151.7314584855617;
-	Thu, 17 Dec 2026 11:29:28 -0800 (PST)
-Message-ID: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
-Subject: Re: On the hid-lamparray design
-From: Rong Zhang <i@rong.moe>
-To: Cristian Mazzotta <cmmazzo@icloud.com>
-Cc: aczubak@google.com, aer@tuxedocomputers.com, bentiss@kernel.org, 
-	ciro.pedrini@gmail.com, dmitry.torokhov@gmail.com, jikos@kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- rydberg@bitmath.org
-In-Reply-To: <20261215235417.10116-1-cmmazzo@icloud.com>
-References: <e2b475b209db1673d51da3b86b249443ff6a7684.camel@rong.moe>
-	 <20261215235417.10116-1-cmmazzo@icloud.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 18 Dec 2026 03:24:22 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chHFnHS7
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so1492544a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:30:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797535800; x=1798140600; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qX8RCTr+4dUjrwt9JQhTgn01HEUkqyfB3koYkSidaiU=;
+        b=chHFnHS7MztOd/NJbJI8WBsjpR4mlIsdeglvZwVvTYnto13TOX7/AVN8fEN82Yp1vg
+         B17PVP/KDs49+qmj9fsNDakmAc+SU9rJA4PVIySBsYiBEoELGdyccaZA+h0u5kgXOfo6
+         fFQ226GLYx6IAdtqpWYdbb+ZsKgmif4VZWXWK2MEfjkYullIqypX4X9YV5wPE5WdFujg
+         +yudru5xiahkUjUY/7zgHVqQTGtF1z0mMlxWYmCCTDJsAk/KL7Utpz1bo0FNEY6CEcEM
+         RXy3Znn/WthLqw5luPlGVRxkPAE2ZVjL4XJLWaClEL3hdIUvNimbWhE0n0KPB4sFXIQg
+         XciQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797535800; x=1798140600;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qX8RCTr+4dUjrwt9JQhTgn01HEUkqyfB3koYkSidaiU=;
+        b=Pu9Vyjhab7QibKsLhH8F4EB5urlvaQlyYOy1sihdeIP6CObVwJLRxuiSKHaDjfQVTC
+         +nGIyGMBaZgRVtlrb0bDDdhUTcZx7BZm1TGCCwPQitb7WNf/quxlQdKwToun1UJqINJL
+         aPetv9ddKSFdO7FGcsC64JAUSD2eJ9/xKjxe9rE1yOICcHKZaZJi1lzw/dbAPNzi5BqD
+         d/pijUeDP2dy5Jk65uhuMqJzFZfZghOEZtDedXBCxGx51rvtnPG+IlviDXDe02moDPcp
+         j3urvCroisO2VrbJY8ghtRlodfW0Qw/UjZ7654Zly7QahQSswmcXRj+PeuDRMx96N4u2
+         R4iQ==
+X-Forwarded-Encrypted: i=1; AL+hErFuQnFq98Pf2hJMHrd2EWZOw+6KaDX8xa3nWqmXhudWkT5eUDyg8nNKstBhEGBXcb0CG4ED6WqriB6g4hk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGVwdtJboh1gGOevd8Fy0+iCmw5YLwMQQTXKga8n0c/MZerD5Q
+	Lj2yrpKLvXUUAkpXQXt5u677JpXcgbX5yuLpBVXYBqcy13ezsfj9DjUu
+X-Gm-Gg: AZFdTZd5beFXAPCY9oCBpuTxPZX7QFXumi+QoC8AfglhOGohGA3u8mnqsVeqqtJr0cE
+	GH979LtoXXCxYgrtAoNc+iDOA+AtRK6OXyM3f1VQwJfVxJfXNu6asd2lwXchn2b409pW7/genU9
+	QoU0+O6ePtM6fe8xN7KXXmpWDwD7R6R2GUowSHwZxRvoN9GKQJeYa7ds9DoLuDzaFTVq/OCn25n
+	9D4dsHzrbB8num6Bt0PoVeuFWT/qkcEE83WD0uEs3XnXzSfDdZr7GiiY8Ky9W2qx0F69qcTC380
+	OAWNeImbOgY1IkKC8bpMMP5PdfxK93NU5zrF9Lqs9wthWtdtZPJIMD115tmb2044eZwpKm7hYB4
+	vyoLovFJNhmCVHh8r2iSeT2J4AKDupxf6xdOJgcKpb9mmZgGow4CJtK0rjrtu1k8J6mgvDeIPfx
+	NJemlh4ONjFmTDJTCrqaHJsX3v6k6HtqdwiA0tTqAE83yfgdmFp1TtcpkSJNmeGkYi9caXVkQcS
+	ryxBK7dzAm0e07R9d0ve+tTe65KR9rfiSjGMOzKElL9O+/9rg+DXsHswYhbMsr+ji1SFr9ov3vK
+	Vow0h3YbIN19hK0/6hNmLgnYTYUR+SpGxmQ3pnyxb4TgmgDzpisXR7WXInUkUMfgM8VQVkhEuVE
+	Saayo19/P9GI6diNoG1LbIaeOSwHxC2ymZP+kwcsY1ZO0IL3KbhZ5oWWIp7899w==
+X-Received: by 2002:a05:6402:c891:20b0:6c4:dcc9:4b97 with SMTP id 4fb4d7f45d1cf-6cb35b4d31dmr1346733a12.45.1797535799669;
+        Thu, 17 Dec 2026 11:29:59 -0800 (PST)
+Received: from devuan.lan ([46.8.7.52])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3276060a12.21.2026.12.17.11.29.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:29:59 -0800 (PST)
+From: Herman Semenoff <germanaizek0@gmail.com>
+X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sergio Paracuellos <sergio.paracuellos@gmail.com>,
+	"Chester A . Unal" <chester.a.unal@arinc9.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-usb@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Herman Semenoff <GermanAizek@yandex.ru>
+Subject: [PATCH 2/2] MIPS: dts: ralink: mt7621: set xHCI imod-interval-ns to 0
+Date: Thu, 17 Dec 2026 22:30:26 +0300
+Message-ID: <20261217193026.24565-3-GermanAizek@yandex.ru>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261217193026.24565-1-GermanAizek@yandex.ru>
+References: <20261217193026.24565-1-GermanAizek@yandex.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,73 +112,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Cristian,
+On MediaTek xHCI controllers, each IMOD counter tick is 8x the xHCI
+specification (2000 ns instead of 250 ns), so the driver default
+imod_interval of 5000 ns configures IR0_IMOD = 0x14 (20 ticks), imposing
+a 40 us hardware delay per interrupt.
 
-On Tue, 2026-12-15 at 17:54 -0600, Cristian Mazzotta wrote:
-> Hi Rong,
->=20
-> On Wed, 16 Dec 2026 02:04:52 +0800, Rong Zhang wrote:
-> > Thanks a lot. If you are interested in working on this together I will
-> > happily add your Co-developed-by wherever your contributions are
-> > significant.
->=20
-> I'd be happy to!
->=20
-> > Actually I am thinking about introducing a generic helper for
-> > GET_REPORT() in my hid-plugin series, see
-> > https://msgid.link/67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.=
-moe
->=20
-> That would cover my keyboard too -- assuming it sends the exact report
-> length like mt_get_feature() does. It might also be a useful data point
-> for that discussion.=C2=A0Besides the probe contract issue, the
-> hid_hw_request() path actually fails on real hardware under usbhid
-> because of the wLength rounding. I hit the same LampCount=3D0 on Aaron's
-> v5 as well. I can post the usbmon trace on that thread if you think it
-> would help.
+For synchronous USB 3.0 Mass Storage (BOT) transfers on MT7621, where
+each SCSI command exchanges sequential CBW/Data/CSW phases, interrupt
+moderation cannot coalesce interrupts (IRQ count stays identical) and
+instead adds latency to every transfer phase.
 
-Yeah, it would be a strong reason of introducing the helper.
+Setting imod-interval-ns = <0> on the MT7621 xHCI node eliminates this
+40 us per-IRQ delay without modifying the driver default for other
+MediaTek SoCs.
 
->=20
-> > I'd prefer to reduce MAX_LAMP_COUNT and initialize
-> > collected_lamps with `=3D {}'.
->=20
-> Sounds good, I'll redo it that way.
->=20
-> > - We need a wrapper between {hid_device,hid-plugin} and per-application
-> > hid-lamparray devices.
->=20
-> I'll start with the hid-core hook, since I need it before I can test
-> anything on the ENE controller. After that, I'd like to work on the
-> wrapper. Do you have a struct shape in mind? I was thinking the plugin
-> priv becoming a per-hdev container that holds a list of the existing
-> per-collection hid_lamparray structs,=C2=A0
->=20
+Measured on a Xiaomi Mi Router 3G v1 (MT7621) with a 64 GB USB 3.1
+flash drive (SuperSpeed BOT, O_DIRECT):
+  - Raw sequential read (256 MiB, bs=1M): 103.16 -> 107.07 MB/s
+  - Direct file read (64 MiB, bs=64k):    59.83 -> 92.21 MB/s (+54%)
+  - Direct file read (16 MiB, bs=4k):     8.76 -> 12.51 MB/s (+43%)
+  - Direct file write (256 MiB, bs=1M):   58.61 -> 77.00 MB/s (1st, +31%)
+  - Direct file write (64 MiB, bs=64k):   9.89 -> 17.52 MB/s (+77%)
 
-Exactly. But please name the container hid_lamparray while the per-
-collection devices become lamparray_device.
+Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+---
+ arch/mips/boot/dts/ralink/mt7621.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Aha! The latter was their deadname when I first wrote the driver, i.e.,
-before the hid-plugin transition. My first design also connected the
-lamparray_device to hid-core directly. We're back to where we started ;-P
+diff --git a/arch/mips/boot/dts/ralink/mt7621.dtsi b/arch/mips/boot/dts/ralink/mt7621.dtsi
+index 0704eab4a80b..c6ebdeff6571 100644
+--- a/arch/mips/boot/dts/ralink/mt7621.dtsi
++++ b/arch/mips/boot/dts/ralink/mt7621.dtsi
+@@ -333,6 +333,8 @@ usb: usb@1e1c0000 {
+ 
+ 		interrupt-parent = <&gic>;
+ 		interrupts = <GIC_SHARED 22 IRQ_TYPE_LEVEL_HIGH>;
++
++		imod-interval-ns = <0>;
+ 	};
+ 
+ 	gic: interrupt-controller@1fbc0000 {
+-- 
+2.55.0
 
-> keyed by the application's index
-> in hdev->collection[],=C2=A0
->=20
-
-I am not sure what did you mean by saying "keyed". Are you intended to
-use a linked list or an xarray?
-
-FWIW I believe using a linked list is enough.
-
-Thanks,
-Rong
-
-> but I'd rather match whatever you're planning
-> before I write much of it.
->=20
-> Thanks,
-> Cristian
