@@ -1,71 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530600;
-	b=bQ4CWQ8dpFy+KUjonp2hHIY+16CJrRlaTWUphNpoCSPxA4z1VPLSu15xglbt6Qvw+47a
-	 Tu7055mrZ2HUnFcxmXVtG4qup9eHCOTqNWjjjtT3p0EPXrUfGARz7/eCL1Nip8PbCkfKS
-	 k1/NnE8VAjbfOLXd0jxwPVSIcCbJrWxFuSgUUTVrzrap+74yMB/FlS3riSj8WjdliRItU
-	 8w39+xLu8My1A59V2QcNWcQdTDe0ZrO2EFoCRFNiUuaIJb6B3Bkm5yjPe4gVk6MSNGI4D
-	 AbRi7oBo4+Ijvb6fFfwIpub6Oh+TYtjI4Is0l3+5/MU0yzSUHhs6wbk49TCVWPbE04A==
+	t=1797530605;
+	b=bHvbqrlYc9Ug+vmFFN9PYgM0ObsMTeTp3YZwxH9qAG/v11bZaaG+EDtCt+JrrtMSuFy+
+	 s4jBov3lT3ZUKZ4R1g0MN1BUtaI0FgiuVfEHYg5cvTbBvUDtt0I7Ux27sL6C1XaBEWBHs
+	 gIkk3gnxqg+tL8USmNlXpvNDO30rGVPqXxWBncNF+aK2zeB5gnfJFRnO4xZFPmJ0sPhuI
+	 tjH69JL2xjXzP5WU/zYr/qW6kCppudhLgL6z+bfmKt6FTzRZ8/x9SXkoZimanTuLWA5Lr
+	 P32ifdeFWmjbxfSlxB/Ub8uKxvVDJ9+v9U+r7I8z23HZUxVIoTrWARKMgn6HRfTjfVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530600;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=n8CutcHohbKpXeDhQNS24wIIQ0uaeuOq0Prc77CTzbA=;
-	b=E6DbwqT7+LXjLP/rhICX08y2gZgRO7ZT8LnOkRvV/rvo8LnJGS4OjC7dgbDolsAI5lCj
-	 nq2eIVveLGrHByH7Kp8DcCHGS0o9u2CZUFIlpuimI1IT2Sd8fsgozAUvmC8F7SHQkv1GY
-	 kfla2uqp5ump+vD+LF5OT8eWsAG5XDIUg7W4VUCiCtV8E7DCec3bp3qz+JeO03IEuwwea
-	 OhQ1F9t7G0Xn5GHZU5AEtpf4slJRZyt4W/wAdD2GQebxy+go9KNj+MeXfYWBVrBTc/iS7
-	 uSynoVjD5g2aGaOB2VX8h9ZOe8eDH0pJ+nPlrPYq0km9awvFvqK4FxbSBVJrKKzghig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530605;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=X+H82caFndMoySiA23JCaZzZKAL9kulh31HjFVxjz2k=;
+	b=vnmNikpSDhe3xkDabsRKY5NNqfHhRaLlwAPHuGRJHMnVCwRYmwUVq9EEmTCb+bH7KYXT
+	 +1Io9W3jG9zjqVzWZal8nMV5RY0xweh3Qs8DQViyaAEQOtbctQdmQph4cu0Vc8mYac3QS
+	 L3diatk21iuMXqdsudhmrdjnQIOsWK0sR0hs7plnLZ5A2t3E2G6mOpXf7aRyEm6L9v0Q6
+	 mrqfvuAjhjdZ5ow5UkPkjVckwNgLlpJB1lVvBH0DBs6duk6nRy/R2j3RrCvSW3Z6HuB00
+	 V7IoRZ+1lc2K2swxetjH7dhyr0nr1xV41nAMnHU4bTGpWanNdy0r0lipWY1Geg1Mjnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi1C5309;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F68WZdvO;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D539606A33E;
-	Thu, 17 Dec 2026 18:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB13606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB13606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi1C5309
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6DF1F000DA;
-	Thu, 17 Dec 2026 18:03:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530600;
-	bh=n8CutcHohbKpXeDhQNS24wIIQ0uaeuOq0Prc77CTzbA=;
-	h=From:To:Cc:Subject:Date;
-	b=Yi1C5309zwCTdf5rvBS4hi/9wthVxYWFtRkWuWLyJqNQKOnn7RIAQC/mjPR5jQiUp
-	 +yHXsYfKvSd1b7dsp5rs1hqcJAoKRB/Q6CxD6jMGSBUgQ+h1+eCmOw5StICQShWDbC
-	 Vn+zdWHL6rKj4RDckA7VzctfrzQ2oENRjaodfDfAUvoar8IrHH4EbGAQOSxTLpJiXv
-	 C9ht1uUuLtPPdwjR8aZVFJfDcopnTFgumzmNJgF23whbxhoZtJ/3AN4Xp1ooJRBX0L
-	 KcMVzX1oLcYVdKyrym59MbtaUKBIWqS3beLsvjrMNg1ZVUcRDV+MgnR0mQjmcEqmUK
-	 W37JlrEtds2EA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Chaitra P B <chaitra.basappa@broadcom.com>,
-	Chandra Seetharaman <sekharan@us.ibm.com>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Douglas Gilbert <dgilbert@interlog.com>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@SteelEye.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	linux-scsi@vger.kernel.org,
-	Louis Sautier <sautier.louis@gmail.com>,
-	MPT-FusionLinux.pdl@avagotech.com,
-	MPT-FusionLinux.pdl@broadcom.com,
-	Nagalakshmi Nandigama <Nagalakshmi.Nandigama@lsi.com>,
-	Ranjan Kumar <ranjan.kumar@broadcom.com>,
-	Sathya Prakash <sathya.prakash@broadcom.com>,
-	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
-	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>
-Subject: [PATCH v3 00/12] scsi: Fix Critical and High issues reported by Sashiko
-Date: Thu, 17 Dec 2026 18:01:41 +0000
-Message-ID: <20261217180314.3449707-1-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F68WZdvO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A38DD1A1B08;
+	Thu, 17 Dec 2026 18:03:23 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7297C60439;
+	Thu, 17 Dec 2026 18:03:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ABC73103C1285;
+	Thu, 17 Dec 2026 19:03:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797530598; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=X+H82caFndMoySiA23JCaZzZKAL9kulh31HjFVxjz2k=;
+	b=F68WZdvOJyG9ocjCizrXQJf8xuTGsR0PadMDAtq0YIt1zJlt9BIwVnGnC1UPo3DLdN+qvV
+	Vc/+eCOxqf+FIplhqEPw9xp5liSMKWp0Ob97bIh+P6vn8kAZhgFLDVmcNnMLNyY1chtaWR
+	Tbt8vySbBnx6gVtM5aQt/4kGLcsBb0rd0EmYUhvvfsi1vKBmUWhYkwIerKbkUp6Ek/sjbn
+	MscY/qs8uiVSW6gEadp4YjCbzX3+BDI6KWenaQ3BCJPN86rvn5H+5M14OW3hkRS36rkfA/
+	06ft2r3xb+WZFUUXDShxWUsaDyDxFxj65P+W7SxOejGQiqeBq7I7oOfM539v3w==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,84 +59,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 07/24] drm/connector: Drop redundant hdmi
+ vendor/product fields
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Diederik de Haas <diederik@cknow-tech.com>, 
+ =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
+ Igor Paunovic <royalnet026@gmail.com>
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-7-3e838d2231b2@collabora.com>
+References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-7-3e838d2231b2@collabora.com>
+Date: Thu, 17 Dec 2026 19:02:41 +0100
+Message-Id: <179753056174.816964.2849107304691767393.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-These issues were reported by Sashiko.
+On Thu, 17 Dec 2026 15:08:40 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
+> Now that all users migrated to the new drmm_connector_hdmi_init()
+> signature, vendor and product are provided through struct
+> drm_connector_hdmi_funcs, a reference to which is already stored in
+> drm_connector_hdmi.
+> 
+> Drop the redundant fields from drm_connector_hdmi and point its users to
+> hdmi.funcs->vendor and hdmi.funcs->product instead.
+> 
+> [...]
 
-This v3 series reworks scsi_debug COMPARE AND WRITE zone state handling
-so a miscompare leaves ZBC write pointers and zone states unchanged, and
-updates the _base_build_nvme_prp() kernel-doc return description in
-mpt3sas.
-
-v2 => v3:
- - Rebase onto latest linux-next
- - scsi_debug (patch 1): split lockless LBA/length/write-protect checks
-   into check_device_access_bounds(), validate ZBC write constraints
-   under sdeb_meta_write_lock() without opening the zone early, and only
-   open/advance the write pointer after comp_write_worker() succeeds
- - scsi_debug (patches 2-3): rebase onto updated patch 1
- - mpt3sas (patch 8): update _base_build_nvme_prp() kernel-doc to
-   document the new int return value
-
-v1 => v2:
- - Fix prp_entry_phys -> prp_entry_dma typo in the commit message of
-   patch 05 and collect Acked-by from Arnd Bergmann
- - Add two mpt3sas follow-ups suggested by Bart Van Assche: only insert
-   a PRP chain entry when more data pages remain (patch 07) and bounds-
-   check NVMe encapsulated transfers against the PCIe SGL buffer size
-   with error propagation (patch 08)
- - Rebase onto scsi/for-next (which already includes commit
-   46846939d5f3 ("scsi: scsi_dh_rdac: Move err = SCSI_DH_OK into else
-   branch"))
-
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
-Cc: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Bart Van Assche <bvanassche@acm.org>
-Cc: Chaitra P B <chaitra.basappa@broadcom.com>
-Cc: Chandra Seetharaman <sekharan@us.ibm.com>
-Cc: Damien Le Moal <dlemoal@kernel.org>
-Cc: Douglas Gilbert <dgilbert@interlog.com>
-Cc: Hannes Reinecke <hare@kernel.org>
-Cc: James Bottomley <James.Bottomley@SteelEye.com>
-Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Cc: linux-scsi@vger.kernel.org
-Cc: Louis Sautier <sautier.louis@gmail.com>
-Cc: MPT-FusionLinux.pdl@avagotech.com
-Cc: MPT-FusionLinux.pdl@broadcom.com
-Cc: Nagalakshmi Nandigama <Nagalakshmi.Nandigama@lsi.com>
-Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>
-Cc: Sathya Prakash <sathya.prakash@broadcom.com>
-Cc: Sreekanth Reddy <sreekanth.reddy@broadcom.com>
-Cc: Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>
-
-Lee Jones (12):
-  scsi: scsi_debug: Mark COMPARE AND WRITE as a write access
-  scsi: scsi_debug: Abort COMPARE AND WRITE on short data-out fetch
-  scsi: scsi_debug: Prevent integer overflow in LBA range checks
-  scsi: scsi_debug: Bound LBA in map_state() to backing store size
-  scsi: mpt3sas: Advance prp_entry_dma by prp_size in
-    _base_build_nvme_prp()
-  scsi: mpt3sas: Do not skip second data page in _base_build_nvme_prp()
-  scsi: mpt3sas: Only insert PRP chain entry when more data pages remain
-  scsi: mpt3sas: Reject NVMe encapsulated transfers exceeding PCIe SGL
-    buffer
-  scsi: mpt3sas: Clear diag_buffer pointer after freeing on resize
-  scsi: mpt3sas: Clamp trigger entry counts before copying to stack
-    pages
-  scsi: scsi_dh_rdac: Validate array_uniq_id_len against UNIQUE_ID_LEN
-  scsi: scsi_dh_rdac: Unlink dh_data from controller list on attach
-    failure
-
- drivers/scsi/device_handler/scsi_dh_rdac.c |  4 ++
- drivers/scsi/mpt3sas/mpt3sas_base.c        | 22 +++++--
- drivers/scsi/mpt3sas/mpt3sas_base.h        |  4 +-
- drivers/scsi/mpt3sas/mpt3sas_config.c      |  6 +-
- drivers/scsi/mpt3sas/mpt3sas_ctl.c         |  7 +-
- drivers/scsi/scsi_debug.c                  | 75 +++++++++++++++++-----
- 6 files changed, 92 insertions(+), 26 deletions(-)
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
