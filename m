@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.45.100.158
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517719;
-	b=TWP3R3BlwE7G7dt9FzgkSsxSYYn7GOckZTDZe7H/xArbue3lCSZj3xiRNBfnYJQbq7du
-	 cdvMBfoD+Aq6vumZnsuhpJ1HrMVomJ2BK2Y5PM1mYZscjh80BHrimwoPNhaQ2TsnBftQ5
-	 slfDitY403TqgSuISelRvh+i1kOOULOuziJzXinuOJA1N836R+uma/sEklF64AauOryaT
-	 55Wx3tTwsyrOMqTlsHVjZ4u20zjgUkxx/mfmnl052ojvRqmdJYkSuNz9S1vaUEEbPXrC7
-	 8ixugjXja4bL8TciUGKzxiy48Qexuvt1MuqdghhqIrr+QbBCiSMWVnqr7rrWRgvWMPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517719;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NTghxZDgR0U89iWqeMQIyALYsikqKXuhevr9LVKVriE=;
-	b=KVR7iOuUgWDSXhOlNUT9RJ0DTroxOEAgOYyTl+FjcUpBEyxVbJWHBTEN9c4PCAtypgEX
-	 EfMJEr1CbNrOui1Qz7tOWDdbt5lq0CKUTuVmOeIpa0JvXRRTGdDEEqgsdJK9lgm+uNg5O
-	 PGv5/boyQMasNoDmfecOYBtq9daVIchKdx0eWIsIlTnUvdBU9ZKTdsyK+pP+aCzvPApIa
-	 r+LOxMXL0L19/2+v+Suat9HnJI0R0SfBj7qmsthY1IUAUDm39j3ZRQPqpH/ohteQSpuT3
-	 d04SWGFNOYjAPH8h6NGUtIFKnh96Do99A5H8wEz+kQJpnt9DI+lLwqFeKRuDCo+N0vA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=geekplace.eu;
-	spf=pass smtp.mailfrom=geekplace.eu;
-	dkim=pass header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=TAmcTL6G;
-	arc=none smtp.remote-ip=5.45.100.158
-Received: from zulu.geekplace.eu (zulu.geekplace.eu [5.45.100.158])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797517727;
+	b=SYNIkcFyYEyrq1V66mmHdeKS+9XwKvbwYgwkSnodxvEh4zHOiuvPMPrGjp6lZiLiDlYt
+	 FikmcYAJNvx2GFk5ma7LxLyf7AKGD8pIeFohXx7OzyTrphzYh/uLuTnhi6NQg5eBCM4p2
+	 vc5JmstQEfCK/AZ2XA0aPA/mbd2S7o/qDO1Tmqkg+Ik1eqtWDWDBjVPA9N4au2KGKYZ8r
+	 o6OwPPAhYzpAEZnHgfB9mR9kQH3P2ktymUDqNxqvH73LV6WRiDN6q9dPW+Fd2DWvEltIX
+	 nV1dFJ3lJsQtGJNjQnj/MyjXYGNDOYb8+7CPrU4eaoUWM2CSF82mXXbk6Qgty8lnl7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517727;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2nzpzKWIlCpm/E7Ozby9VbEpFqKmFRy1NL9aBWutHek=;
+	b=uAKxN3diHXHATt3UbRtKcFNZ8W2HMqUxqYqLawq85RL4YGNc62jvh0xZQRjTj6EXNQdD
+	 JjPIz2hxo979C2UNifmTBgwCOsX0RnWNXnOov2+5FpwWWwaKye5dQAgR7XB3SLE0D59UG
+	 LPaHU7NpWdjK8vXm+jLviBRmo79spWU5KcfyaybLfMNXPtRZb2W+VEvzDAidYdnToBX8z
+	 RnznpdG+MIkl/C+MsTwyKUPfZEV1T2yxLhl45RSdBu15HABfhuHo5nHxGwEjo1SPescel
+	 OqoqZFvC/MQrwQiXzzysDUUUisw6itHqsIgtghyVxoqieAZF1wj7JyFA0kxyngPxjfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtBNVeeK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595AF606A31D;
+	Thu, 17 Dec 2026 14:28:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtBNVeeK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797517727;
+	b=aWnlyqyaThyabJM7o6mnEio9Fah4D7fWJqdXZi30DZoXD/V94ufcd4HudKIq5AXLQwSo
+	 hDl6SMHgqt/Jgyd1CeZ50jz8cmsCFqU/moV2nrt9GOpPIAs02PfLYgiuXBFFGCz7BBYyq
+	 E+vk2Sj0W5KPuPOoNWsS/K2/k2O/z60e3F2Dw9zWCAQRDpPMwycbcpRct4xx6dQ8SYn1R
+	 dQqEq5o3WWgo8e7Rm9Hs34SvNS4lOWustFx2C5LS95tUmPyMBuv/7aprMJc5xJXlwl2+Z
+	 h1qwSTD6CZ4zbXdL/mMqS8jNdu+CLpORH/WigiOUFudfbyqxaIui/WgQAXy83+bpuLg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797517727;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2nzpzKWIlCpm/E7Ozby9VbEpFqKmFRy1NL9aBWutHek=;
+	b=SpvEb2PjeiUcZzgh3uEqL3xKpG6xFAW6yItxKR+TbxLM1tEmmyzhE29C99Uk6756o9lg
+	 mnzIX++fpIWURvngZBcxugLYV+f9kfnI9pwdvgKmtXf0Q33z2WqT/Onqmf34YYvHhxd26
+	 uLOx9T0Oq6ucAjHmWxexBOWj3ClH9MrS00+02vTt6lrh7JiHF8x2r3UDkhOXMSraxuZw5
+	 /k51A+W6wcKfARAoilcx3lA7aQ05CSSZguS44z2VwZk/ppAAbWU7NV9kLDu7vcr315cmR
+	 tfuFZXF8lfXE/XMUVCod5LFDPCGZRU8X2D/z2m8yh3HlaQ5fhzJpNgYt12/eiv8Dneg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A07606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A07606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=geekplace.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=geekplace.eu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=TAmcTL6G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=geekplace.eu;
-	s=202612; t=1797517717;
-	bh=NTghxZDgR0U89iWqeMQIyALYsikqKXuhevr9LVKVriE=;
-	h=From:Date:Subject:To:Cc:From;
-	b=TAmcTL6GlYYpBn5rx7Nu2fq6pk4xDNIK/g3Ac9dy/AHPr1e/rMO363zP4FkGbU86v
-	 4Ciat7Sa5DOG4xF3R9kkkmVxe673+uMCt+EwWMuCuAs8wksu8Ru++5npjV6TnXshs7
-	 fUl+xmbGM1qdUS/ww/burGf6Hm08doNESaCZ/KyjLaVSv7khlB06D8UWuKQdleVbGl
-	 rEmBMkh8Aa5kwHBdxfQwKIskVwGkL2eoCaUeGfIV946prJWIl/bi99ww9VGjN8VHuw
-	 H4gF5Nq/gsemYFUpxfmyxkzbUKstYVtY8E9H8o2fqP7B4l2PAczC8fYEjmedCzEyBU
-	 YLag95+0z++XQ==
-Received: from neo-pc.sch (unknown [IPv6:2001:4090:a245:86a3:34fb:50ff:feac:591b])
-	by zulu.geekplace.eu (Postfix) with ESMTPSA id D36FA4A002E;
-	Thu, 17 Dec 2026 15:28:36 +0100 (CET)
-From: Florian Schmaus <flo@geekplace.eu>
-Date: Thu, 17 Dec 2026 15:28:35 +0100
-Subject: [PATCH] arm64: module: Use generic cmp_int() instead of custom
- cmp_3way()
+	by smtp.kernel.org (Postfix) with ESMTPS id 7ADBE1F00936;
+	Thu, 17 Dec 2026 14:28:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517726;
+	bh=2nzpzKWIlCpm/E7Ozby9VbEpFqKmFRy1NL9aBWutHek=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZtBNVeeKYiHC9g0A7ix+mSiOBHXpvOVLFiXyjl6ymnet2cYifGgfz53bO1ABGHPmU
+	 SBA4HXm3u/S0Vxz/1LHiXN29xx/qNnqvTbIDvXPExsEA9LTLK8UfijBxsLo2q6ljp0
+	 phP2z2TQgww84BvZDrRmYkVDdC0MSZNeiRfYp/xOjImCgwoiS9z/rrdK4XeCybRi+E
+	 sCV5E3uiS0nX9/VMaQgMHQ7wzZ0cA8ZgesP0C/Pielh8i7nQQ0hvCsa22KN1bKlFLH
+	 HZOFRpIG1vpYELRHl5Ju2cEPwoJeBzAplDZ7nKQZQ7rTzLKuQnTVjnnZSDAS093Y//
+	 FMzT+LiZbv3nw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D1D9E54D39;
+	Thu, 17 Dec 2026 14:28:45 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 22:28:36 +0800
+Subject: [PATCH] dm vdo: fix blkg refcount leak in read_block()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,86 +83,91 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-arm64-cmp-int-v1-1-135a62b79878@geekplace.eu>
-X-B4-Tracking: v=1; b=H4sIAJLxI2sC/yXMTQ5AMBBA4avIrE2iVT9xFbGoGoxESYtIxN0Vy
- 2/x3gWeHJOHKrrA0cGeFxsg4gjMqO1AyF0wyETmQooCtZtzhWZeke2GfaqFVCllqiQIzeqo5/P
- 71c1vv7cTme2dwH0/0/7eNXEAAAA=
-X-Change-ID: 20261217-arm64-cmp-int-f3a1243e548e
-To: Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Paul Walmsley <pjw@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Florian Schmaus <flo@geekplace.eu>
+Message-Id: <20261217-patch-fix-dm-vdo-read-block-blkg-leak-v1-1-738168453281@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQ6CQAxFr0K6tgkzEY1exbgY2gp1kCEzQEwId
+ 7fq5idv8d/boEhWKXCtNsiyatE0GrhDBdSHsRNUNgZf+5Pz7oxTmKnHh76RX7hywiyBsR0SRdv
+ Y4SAhYhDy1PDl6JoazDVlscuvc7v/uSztU2j+ymHfPwRg3Z2JAAAA
+X-Change-ID: 20261217-patch-fix-dm-vdo-read-block-blkg-leak-aec2c5d94150
+To: Matthew Sakai <msakai@redhat.com>, Alasdair Kergon <agk@redhat.com>, 
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1974; i=flo@geekplace.eu;
- h=from:subject:message-id; bh=5iSIhgjm4gAkYbIOEhJCP17+t0843IPaM9d4vLJ+aaE=;
- b=owGbwMvMwMWoZLn8xddWhSDG02pJDNnKH6cYfLt/U2/2lymeyzcJc/Cuts2ovDFz161uM27hk
- F/vHx3Z1Mm4noWBkYthppgiy/RS1vlWinceZj/5vQ5mECsTyBRpkQYGIGBh4MtNzCs10jHSM9U2
- 1DMEMnSM4iFyegwamcXFpalFumkFRQ55+SWJJZn5ecV6+QWpeQXpBXppmWklGRn5RcWpQCP08lJ
- LLM3NTQ1MLd2MHY0MXZxdDc2cXE3cnBxdjYyMLR3NXS3cTC1MjQxMjRi4OAVgrslJ4GCYs/fW/3
- uLRBwDbuv8Ud4cEbFN8LRvdusdF96PsYFWnpOermR8o31aJY1v3t8p6rY2e697vvsUq5LZ0/Rry
- 6H4le1Lsm6snjhHoarG/lHny4Ob/Tp/5P6IXvo7vHzK4x4OFc+NXKfvaQq+VNaMqDX4JX4rQrmr
- dqvzFSU+rUt/Jh7dUq3i8nyaRoIVT7P3p+ovPbJSaeHHvle8SRX4fSPK0Elf68GLSMHre5dmsVl
- 5HJq96jC76z3l9fz2sdUfxG3DpwdI6p6d09x6ysXozTElnxv7XdN5lvws0Ci/ctkzZY6tkuGlmK
- 43vbqf8u5OmPi/SzRec2lF1Nd9PapbOPTz3c/1VaycLPOjr4ptzzwA
-X-Developer-Key: i=flo@geekplace.eu; a=openpgp;
- fpr=1357B01865B2503C18453D208CAC2A9678548E35
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797517725; l=2735;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=+7RCtEL/SM+yYL+SdQcYhGN5jmR1ZBlIEZLcFJvNtBY=;
+ b=BtIRsLXF1I8txS84ZazvJLVZwT+XcICsQQEozuHkRuKBfV/0X5fyja+sQFhuAIS/gwP7Ut08y
+ CNK669Ux9jvAEF7kanHN0ARfOYxL3Z2YTqWEheb0xo7rg1sGcuxSZeO
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The module-plts.c file defines a custom cmp_3way() macro to perform
-3-way comparisons during relocation sorting.
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-Instead of maintaining our own implementation, use the generic
-cmp_int() macro provided by the already included <linux/sort.h>. This
-removes redundant code and relies on standard kernel interfaces.
+Pooled data_vio objects preserve vio->bio->bi_bdev across reuse:
+send_bio_to_device() sets bi_bdev to the backing device via
+bio_set_dev(), bio_endio() clears bi_blkg without clearing bi_bdev, and
+launch_bio() only zeroes fields before vio.
 
-This is similar to commit 3e17a4b443bb ("riscv: module: Use generic
-cmp_int() instead of custom cmp_3way()").
+When a reused data_vio services a full-block uncompressed read in
+read_block(), bio_reset(vio->bio, vio->bio->bi_bdev, opf) sees the
+non-NULL bi_bdev and takes a blkcg_gq reference via bio_associate_blkg()
+under CONFIG_BLK_CGROUP. The following bio_init_clone() call invokes
+bio_init(), which overwrites bio->bi_blkg with NULL without calling
+blkg_put(), leaking a blkcg_gq reference on every reused full-block
+uncompressed read. Because blkg->refcnt never drops to zero,
+blkg_free_workfn() cannot run, pinning the blkcg_gq, its blkcg css, and
+the backing request_queue.
 
-Signed-off-by: Florian Schmaus <flo@geekplace.eu>
+Replace bio_reset() with bio_uninit() before bio_init_clone() so any
+prior bio state is released without taking a blkcg_gq reference that
+bio_init() would overwrite. Freshly allocated bios from vdo_create_bio()
+are zero-initialized, and subsequent non-clone reuse via vio_reset_bio()
+restores bi_io_vec and bi_max_vecs.
+
+Fixes: 79535a7881c0 ("dm vdo: add data_vio, the request object which services incoming bios")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
-This follows up on Paul's request when applying the equivalent riscv
-change [1]. LoongArch was already converted in commit 4b5b0b79d1f8
-("LoongArch: Use generic cmp_int() instead of custom cmp_3way()").
+Note on tooling and verification:
+This bug was identified and the patch and commit message were drafted
+with assistance from an AI coding assistant, then verified by source
+inspection against the block layer and dm-vdo code.
 
-[1] https://lore.kernel.org/all/f0796b8a-ffc5-234e-bb9e-79e8deedf908@kernel.org/
+Compile-tested on arm64 (Debian GCC 12.2.0) using defconfig with
+CONFIG_MD=y, CONFIG_BLK_DEV_DM=y, CONFIG_DM_VDO=m, and
+CONFIG_BLK_CGROUP=y; make W=1 drivers/md/dm-vdo/data-vio.o succeeded
+with 0 errors and 0 warnings. A full kernel/module link and dm-vdo
+runtime testing were not performed.
 ---
- arch/arm64/kernel/module-plts.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ drivers/md/dm-vdo/data-vio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kernel/module-plts.c b/arch/arm64/kernel/module-plts.c
-index 758b2ec0ebc3..8240cb4e0ff4 100644
---- a/arch/arm64/kernel/module-plts.c
-+++ b/arch/arm64/kernel/module-plts.c
-@@ -139,19 +139,17 @@ u64 module_emit_veneer_for_adrp(struct module *mod, Elf64_Shdr *sechdrs,
- }
- #endif
- 
--#define cmp_3way(a, b)	((a) < (b) ? -1 : (a) > (b))
--
- static int cmp_rela(const void *a, const void *b)
- {
- 	const Elf64_Rela *x = a, *y = b;
- 	int i;
- 
- 	/* sort by type, symbol index and addend */
--	i = cmp_3way(ELF64_R_TYPE(x->r_info), ELF64_R_TYPE(y->r_info));
-+	i = cmp_int(ELF64_R_TYPE(x->r_info), ELF64_R_TYPE(y->r_info));
- 	if (i == 0)
--		i = cmp_3way(ELF64_R_SYM(x->r_info), ELF64_R_SYM(y->r_info));
-+		i = cmp_int(ELF64_R_SYM(x->r_info), ELF64_R_SYM(y->r_info));
- 	if (i == 0)
--		i = cmp_3way(x->r_addend, y->r_addend);
-+		i = cmp_int(x->r_addend, y->r_addend);
- 	return i;
- }
+diff --git a/drivers/md/dm-vdo/data-vio.c b/drivers/md/dm-vdo/data-vio.c
+index 370d4239ba31..122d7ec1a34e 100644
+--- a/drivers/md/dm-vdo/data-vio.c
++++ b/drivers/md/dm-vdo/data-vio.c
+@@ -1565,7 +1565,7 @@ static void read_block(struct vdo_completion *completion)
+ 					       data_vio->mapped.pbn);
+ 		} else {
+ 			/* A full 4k read. Use the incoming bio to avoid having to copy the data */
+-			bio_reset(vio->bio, vio->bio->bi_bdev, opf);
++			bio_uninit(vio->bio);
+ 			bio_init_clone(data_vio->user_bio->bi_bdev, vio->bio,
+ 				       data_vio->user_bio, GFP_KERNEL);
  
 
 ---
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20261217-arm64-cmp-int-f3a1243e548e
+base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
+change-id: 20261217-patch-fix-dm-vdo-read-block-blkg-leak-aec2c5d94150
 
 Best regards,
 --  
-Florian Schmaus <flo@geekplace.eu>
+Pavee Zheng <pavee.zheng@gmail.com>
+
 
