@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523392;
-	b=sUpQRO7FX2nGk64Jl91jXyGAw4ZTr1Ua/FcWJGYVsfVxupkwsZ01pbVykMw0xH2hoDhX
-	 T1p356PLFfZuRabPbEl6iyVB+LpyUkA1lp5PTqPd7dgmOJpLmq2n4EK1B3VAEiSEUo1lB
-	 qpZ5OMFu49fgz+RFZ0LiWL78RJotp/mClqP2DR6GOV52DQwdAmyb9lDW/c1JJ96ZDx76R
-	 S4np+IDLkH6O8eJFhTJjKAaAVQii4NswW3SY58QMRLWNCGXL1BjgB1MNAsCKSR+fLW/B5
-	 iZI1XTLLuZ2N5kkpAdEJGF0owkeIfhgwW1fvWdgd2+3qIpLxuyUbpQNTDb76Rrfxu9Q==
+	t=1797523394;
+	b=V0t0nodsMnHDCs0+heHWqmjxH+HTpZkTL3CQtTrdGRgrkB+RTZxTMXFUuoos+ch8xoF/
+	 3TxqROQGbKZxylpBOxfZU/64m6IZA1bCscuhJuB3rwbaGz8vpiLyGt/0cwgMFSRmZF31E
+	 H5Y723qr197jkS8SfFhEWBhCUoEcOFb98CGXMtUoPHABvpbaoZdo9NZuYXFivzlpc4juu
+	 3parNnbx+EDFuIJBqPl70q5KiHWAXIkxF2X8fJxSc7Wp+Ih0Zll/HMPAIntqHC27ehaP6
+	 kYid45pP2T4bn4wjXRVnu40Ltkch1elNnWqbPIPSBfRBi5MbeQnwQ0fNu4yvtCjM83w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523394;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=k8SQHB8Z/pa6JuHQffC6SJkZTj1EkU1I1F4MrFDQtoA=;
-	b=th9tqOkLVpl2/XaHHvdkgUYNR0EyJIwLGdZKQHpfYuaPthwKQw/g3d6OBQKU0TCmhmQQ
-	 97Z8oA4xU4u9DpgtmzLQ2++SWCGaz/J12AOR4E+s3jWqGbp7fvnzc9m4HriVSXOEl+jAp
-	 naTA43UnkznyDdp3J7C8bU9Yf9wPfTbz/Ebmkb0i40BvpA1oSISkK3afQvhtUAMlM/eZV
-	 UC3AuegGY8dXqZmg5jK/jFeO2s7W8vc4ptEQOfgBdfDih1Lx59/llfuAxSeYn74OmR8gi
-	 H4xmk/ig88n/VDwd186wa/ePAuaMsOfiRW3NsaGLXMAq02ObD3mYv3WD0i2tiEr3Dhw==
+	bh=OsWnSKjc0XbFPadqBSCHCGxRvwGiGBusu0XBAg3pVSM=;
+	b=gDTQUUzM7NaQgvdjvHO+EPEENma0c7Dolu0w9tqQvtWJWsuTJSz3X2+Y7UsoAsMxsYcJ
+	 Wk28LFxa6EEOOKfWG/9QfHHhsu01bMwj8TNEJ6hkAXwmW458rmf0iO0RvpAEVhOc+kzS+
+	 DHqkMFRkHwCzusBxqa/o3qXdA/tV2C4dk9dLKHXDDXMoen/IrNLtogiHRXdpZ2LqCQjzN
+	 Fqj5lWMzUsgVN/+h0iXbJxkeFzNnaHvYlG6ChZl+KLW6XRZG9FzpqEiPm/c0fYFdTw3+e
+	 bX20W1bvET60jU1XRsJEjW/5dNuru3XM5PokYDTi4wBjZMtVfYsdzsDHkSpKRzEuwNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k8BpofD7;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dd9zJMcq;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA37960A3813
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA37960A3813
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D79C260A381A
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D79C260A381A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k8BpofD7
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dd9zJMcq
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 99C4716F3;
-	Thu, 17 Dec 2026 08:03:08 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BDA811476;
+	Thu, 17 Dec 2026 08:03:10 -0800 (PST)
 Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6EBD43F628;
-	Thu, 17 Dec 2026 08:03:09 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 97A763F628;
+	Thu, 17 Dec 2026 08:03:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797523391; bh=JCuswTY2oadCSvf7TpsGh667wWiaUe9ba+JOC30qFTM=;
+	t=1797523393; bh=AXoVvK/8dMtEYZcKhBcLXmT3wx5s4NOg+dsviqeL7tk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=k8BpofD7AYGpSK9ykoYg5xH5K5S8kxG1ZyiXK4dwlkpxW7q+y2lWUl6wGaY6kQHE2
-	 YJCL+Zy4Fa+5SsjErvXpzD0FHpL5MgFIss8DwHeVqs3xwartRGSSU988WiXqmT0ZzK
-	 tpXFebQzKQxDG4KXWEs2Pal7XSxmV1mJp3FiQu5I=
+	b=dd9zJMcqTKYV+2UePDNfg8utt8c4SLs4RsUtctFd/nsDoTXZKzROmLGcbUg7qhqBl
+	 jqIqAlG70bMl8XTYDAgzf/TS67eTpneEGBHbci8iRBuvhK8PQm3bdgVQrJBY4EyXX1
+	 pIDuJogYKiJnJUm8itCSeb3PyVFfF2/B5L08cVqg=
 From: Leo Yan <leo.yan@arm.com>
-Date: Thu, 17 Dec 2026 16:02:47 +0000
-Subject: [PATCH v3 08/20] coresight: trbe: Use helpers for checking errata
+Date: Thu, 17 Dec 2026 16:02:48 +0000
+Subject: [PATCH v3 09/20] coresight: trbe: Drop redundant disable from
+ enable path
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-trbe_enable_disable_irq_handle_refactor-v3-8-5dd125dcbc15@arm.com>
+Message-Id: <20261217-trbe_enable_disable_irq_handle_refactor-v3-9-5dd125dcbc15@arm.com>
 References: <20261217-trbe_enable_disable_irq_handle_refactor-v3-0-5dd125dcbc15@arm.com>
 In-Reply-To: <20261217-trbe_enable_disable_irq_handle_refactor-v3-0-5dd125dcbc15@arm.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
@@ -69,56 +70,46 @@ To: Suzuki K Poulose <suzuki.poulose@arm.com>,
 Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  coresight@lists.linaro.org, Leo Yan <leo.yan@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797523371; l=2137;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797523371; l=1507;
  i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=JCuswTY2oadCSvf7TpsGh667wWiaUe9ba+JOC30qFTM=;
- b=hzZ6TIB6u0Nmcp9RLhXyXhuea7/kfpGu/cp5OvBSybxRd6EQ7uy48lRsaOR1PErNURE40sdxo
- Sl6kaGDZJYDD32GuRO9JEtcpVqjqYyJQGE+m82UIDZmI1U2eWnJH+ug
+ bh=AXoVvK/8dMtEYZcKhBcLXmT3wx5s4NOg+dsviqeL7tk=;
+ b=wH0lGzxtCN9jt4FYJeKXzn1kQ+RyHXVmdJnD+5BQXtAdz/GdEg7z1JlwWD5NDS5B7lwlUNS/R
+ 96N+8XfT/g7BBFyQnMF9P0N7WjaSnTKwc/S6xmWXufVyN3n+hIY4TIG
 X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
  pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-Use the existing helpers for checking errata instead of open coded
-equivalent.
+TRBE is already disabled on entry to trbe_enable_hw(). During CPU
+setup, trbe_reset_local() clears TRBLIMITR_EL1.E. The normal disable
+path clears the same bit when tracing stops, and the IRQ handler
+disables TRBE before restarting it.
 
-Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
+Drop the redundant call to set_trbe_disabled() from trbe_enable_hw().
+
+Arm ARM rule R_DJMDD (DDI 0487 M.c, D6.2.2) allows the PE to ignore
+writes to TRBBASER_EL1 and TRBPTR_EL1 in self-hosted mode when
+TRBLIMITR_EL1.E is set. Even without the call to set_trbe_disabled(),
+TRBLIMITR_EL1.E remains clear until the driver has programmed both
+registers.
+
 Reviewed-by: James Clark <james.clark@linaro.org>
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
- drivers/hwtracing/coresight/coresight-trbe.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/hwtracing/coresight/coresight-trbe.c | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
-index be3f6dbdd15d1b59f5b5a88c32b96fa1ab1c7b9d..afc780c4c507e1c53344aceb732635fbdaee459f 100644
+index afc780c4c507e1c53344aceb732635fbdaee459f..33460019bcc48dba167f40df883ac8126a913af1 100644
 --- a/drivers/hwtracing/coresight/coresight-trbe.c
 +++ b/drivers/hwtracing/coresight/coresight-trbe.c
-@@ -750,7 +750,7 @@ static unsigned long trbe_get_trace_size(struct perf_output_handle *handle,
- 	 * the space we skipped with IGNORE packets. And we are always
- 	 * guaranteed to have at least a PAGE_SIZE space in the buffer.
- 	 */
--	if (trbe_has_erratum(buf->cpudata, TRBE_WORKAROUND_OVERWRITE_FILL_MODE) &&
-+	if (trbe_may_overwrite_in_fill_mode(buf->cpudata) &&
- 	    !WARN_ON(size < overwrite_skip))
- 		__trbe_pad_buf(buf, start_off, overwrite_skip);
+@@ -665,7 +665,6 @@ static void trbe_enable_hw(struct trbe_buf *buf)
+ 	WARN_ON(buf->trbe_hw_base < buf->trbe_base);
+ 	WARN_ON(buf->trbe_write < buf->trbe_hw_base);
+ 	WARN_ON(buf->trbe_write >= buf->trbe_limit);
+-	set_trbe_disabled(buf->cpudata);
+ 	set_trbe_base_pointer(buf->trbe_hw_base);
+ 	set_trbe_write_pointer(buf->trbe_write);
  
-@@ -973,7 +973,7 @@ static int trbe_apply_work_around_before_enable(struct trbe_buf *buf)
- 	 *  - At trace collection:
- 	 *     - Pad the 256bytes skipped above again with IGNORE packets.
- 	 */
--	if (trbe_has_erratum(buf->cpudata, TRBE_WORKAROUND_OVERWRITE_FILL_MODE)) {
-+	if (trbe_may_overwrite_in_fill_mode(buf->cpudata)) {
- 		if (WARN_ON(!IS_ALIGNED(buf->trbe_write, PAGE_SIZE)))
- 			return -EINVAL;
- 		buf->trbe_hw_base = buf->trbe_write;
-@@ -997,7 +997,7 @@ static int trbe_apply_work_around_before_enable(struct trbe_buf *buf)
- 	 *     - Adjust the TRBLIMITR.LIMIT to leave the extra PAGE outside
- 	 *       the TRBE's range (i.e [TRBBASER, TRBLIMITR.LIMI] ).
- 	 */
--	if (trbe_has_erratum(buf->cpudata, TRBE_WORKAROUND_WRITE_OUT_OF_RANGE)) {
-+	if (trbe_may_write_out_of_range(buf->cpudata)) {
- 		s64 space = buf->trbe_limit - buf->trbe_write;
- 		/*
- 		 * We must have more than a PAGE_SIZE worth space in the proposed
 
 -- 
 2.34.1
