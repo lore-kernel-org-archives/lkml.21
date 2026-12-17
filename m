@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524035;
-	b=wvHjScQErwRDomrEVCSllEWp/WH3nfKzWpR58UGGjwHyfYA0/GQifPmCCc6vRODxM6ji
-	 KMXv+/d6I4FdZyOaisj9qpzBHTm6+cWi5VwveC2psxDRr00tpJfSJekT4s13PYLkgPfh6
-	 q7cM9yIeoMO67F+OUfSxOidBQJ+511PErV3U7xq4xN5RzsCbMVW/xtsAiZvOVQNpAozmb
-	 1rBh4DLh7sIKBm1kaeqeJbvzwvoPz5V0sFRCdg4pA4tbC5+r+JMv89xClRj7q0vI0RF2N
-	 niI9A7yNLbjU220UAMeFKZ7MAqZDhzNf8Wcp6DCghdOVkLFKl/ojJWIDEmfDDN4M+ww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524035;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=YO+3VdlBDC5S2q7B4u1gPVrWgylW+PK5raPAYhjiz7k=;
-	b=5KiSDHxcDs7tSii3Y2sPNTaENwTzXm2MkhN1kuRpT5hd1MIQMsSU8OR6MteAcY9vdyHc
-	 JDOqddqpLgbkzdcDsCTJpf0GztaI9qASWMx742m4KP1nUTNqv6L1HdJq7YLRSgjZGTfhT
-	 C7mJOvLbcapQZS9wlr2GLdLhBS0oN94tJEV93RBtIrdm813g043GphW1fLxO7S0KNBb7o
-	 1PcGO40p+/IBRCdkrMYpsfm5f2XrI5SladcTKznMILZtRP5CAgNvkwbsIBARh6ueO2taO
-	 9/FzpLOs20KfrUFncYHYYaj1dFvwwAe0qbeKLfiCJ+resLIXqMPsZHaWb0jshUx0OCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BaeYJbnE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oaUC8brZ;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797524033;
+	b=s5Y+fn0ETCYhCZAdZ5AN4Y4kpNQ/gYWfZE1dU6aOyQ4X3xfxUbWS7y32gzc81/MjMJI7
+	 PB8/LFqw6FRRa3Dkl9nVT/Lp7yJ8BJWyp+cBG3Xeo0m/DxdrrBt7rzapOdUACw/4mhlz/
+	 y27Lq40pf4kswZZGh/yTQ412e+ML7qqyCvYFgs/tdpJYHzqrLQvUUyIFKQNSHDCEVIGRY
+	 QnMC/bE5d1H0Tr692DqT1r2NvHBpIfFkE6XH6vsmmis0fik9zp+fE7LVTInOSYMo+DtKQ
+	 COg0PN9O8gmVubVSx3VK+yKjdFqoR1hhTnbzBUWLNtBLRSFuj75fhlZG4f2uHVUmMwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+	b=iUF5evF2CxTYdv6SsfjLONJKFHmxuwRbrAe3V1e+BAObUP3Gf/wCl1mx787lkKLlk1Vx
+	 hSHJ+lDAcbooa0R+OICqmMx2By9wn7K4m7NE9YkOTmIQvvtDbnzTMPAnzKLKXrlTDUTNB
+	 EZHnV8jAS3/vT+2cd2Ntpe1/FA17LI3wLCJSgtkj/n3GupYMGsZSlzwgmlY9rmgi7eFFT
+	 wbfONMvCpLME0bqUEx06vyH9/eT11MngPFj5MD/DzAruwbnBmG5l3+ELl4umpc03ZlTZW
+	 x3WBV+RRuD5so8Cec3icyhrdvr11YPixcE4QypGzEQraP723bIPK75N38cIiX9ISKRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=raspberrypi.com;
+	spf=pass smtp.mailfrom=raspberrypi.com;
+	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b="NfHGI/Rm";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.46
+Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B461860A3807
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B461860A3807
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D493560A2625
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D493560A2625
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BaeYJbnE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oaUC8brZ
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 445DB1300175
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:13:54 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 11:13:54 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797524032;
-	 x=1797527632; bh=YO+3VdlBDC5S2q7B4u1gPVrWgylW+PK5raPAYhjiz7k=; b=
-	BaeYJbnETA/VnCNV6jZqJEMZWuXRauQNBJWfj1CsBfZ6GcxYgeBWtVZ4Qdepxsjh
-	+jk9m6jyHUWS5DtZ1ElyX4uIUoLvk0rDGYzlZN12Pi4T8M+O4xY0DECAN9jD2S6u
-	sqQN+aAj50tw2BGPKc/Y4zsyJA4iqNiYBz/AYBw33wF6+r5EsDlSKnIjM7agjRTB
-	6rgaIyhINLPR/fpPd4yBGshu9NecEP83Y/IwH/cCTC5Jok1ajeWF7TM6nqKUK44W
-	MJ+QBNYO1RMoi3vfRItHb58XLROqtXgUlsyU3looY7oNxpjNtahscM+JMUmCzJ53
-	6k9uLwhzlxXcEtmsobXQ4A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797524032; x=
-	1797527632; bh=YO+3VdlBDC5S2q7B4u1gPVrWgylW+PK5raPAYhjiz7k=; b=o
-	aUC8brZFKJKw1KlT/WuiNS1Tzf1t55kJ227iAkTufVap+f+nlfnK7r1/8f//zv4m
-	iOH6jAHzVRvjGJBhFWLQPOuzwPPjYYpapTz9mW7jbLFbp+269ibZv+D6Y1uvsN5p
-	f3Oa94AoS53DwnDSysjKv5xcV0hlnJPe94FQscA1prEhZoCAccai4WZiyktlbfo2
-	1v0U95yWKeieF9j/M37RMXmBF8JroaDK7NTfIZ8AHYBiESVUyZEjXj2QWyQ9PVAH
-	3AEmh4XKaY6XJtQTyVw90cTPThfqvQ7VkCshXwjo2qcwV+nPrnJBY3IR+qgYPESS
-	HoHBERZ8MWjjziBRDdP5w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797524032; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:TFnII6r2QJ11ZaPNhBdmx3yhDNmpGU8NPIetHPEB7jrydei
-	pewasr02PYKYKXcU792GlfbQT97vIYcSLHkOL+rewZ8cTGNuEbhbrLrFHHPwcNpm
-	AGlQYjVtppVDYEWaQnp4sINrWoJGchai7wgzkAKcZ4vcvC3/3N3ntBgzJqX6ll14
-	znPVpmvxPWBlZ4cs/vC6q2YQd1zXhxhmkCUEawIOIVC/i8lKEmo7MfgEfnn832bD
-	etzSFzP0Kn6hScwdd2LNUunV85NkojIAVKCR0t6PQiA6ZurlcjxkHPlFW8xiGhez
-	hmbqXJn6ZrhoxJ8WxSq2mUvf1auKbhYK+HcQe7Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:tXXhq/Y82/jmQeJ5uezPvd+ZB9LxeFJuWM2J8+4XfB4=:XZHAO8IGBvWtfZT3uY410Q3CyUIW+Ll6PtmTmbu7dHo=;
-X-ME-Sender: <xms:QAoka7C_hMR1SocGInpY80K0YWdIAj0KAaYWN_flIjTn6RkFE6FPIw>
-    <xme:QAoka8WRjCKbi9c4grRSqhRgzVJhh7rP0VEpqfuYotJFiAFlplezI5wuqZVdCzN-6
-    i81JTquLJ6OSSid2rlZUSsAlPzFrFXViowgZw_LAx6itC0jcV3dpaKS>
-X-ME-Proxy-Cause: dmFkZTFjG7i9tIk40+sU4/WMRDO4OJYdyLXXaksjxv6OspiXmu+o8CghAToHwPUx+U9EwK
-    mQSL0NHDDy6TmAO9Xd6HXAYjCi8CibbxDoLe9UR9XhE/rilMwP9WqgDvFuKFdkVe4UZck9
-    koN4vypZOVMrGgi5X5ski5EUwKxRE6Q572Ef1WKQUQszHXQFWWPEFpmDY5IbnaCKaIHmlJ
-    ViBAhaWcLs70v5AmLCPKb2tauM66hRT90pdYgrM+LmfPeuGqOpYOataYj/Wb9tvlERrA9a
-    aY8uo8x3b8ZNQDaBQM19J02mzqQ8VbXqoeHVQdHj1Hz4K37QGEOFL26lYTuNphwuSOATRD
-    x8b/9opdyTBy+6m2v0+PcfeZ0L3Y6pPCTvqAgPK9T80lTMZ7/6bY5pEhf8gHX3I9ek6/Qx
-    gYGtSfDC7H11wZsbLLLT+C4isVdl6tEsNGtQS70M6HH6bTFbzUB1/vzoch/X4atm1swJs1
-    1lq1s0RLOC8raYzz4EFlrF7Oyq94xTpjk/5tCryvWz06X3z8uL5Tj9uHy28QpKOFS89zhh
-    P3kWrio12qSjCGv3ct72IFmflE2GiBrSFnYVwU92RkI6XsQrlXOseuW67IwNUq4H7usDRI
-    PTZW6kYZl+ZXVhjH7yYMEiyYVMK89ZDY2hwefXYEA3NrEthixzC8jvmbNIxg
-X-ME-Proxy: <xmx:QAokax8qdzPoQ6ApSYpHz5UEfFZpSm0L2Md4QUEU5mXwVGuXRk7L2g>
-    <xmx:QAoka64QqeAGKGvXwo97E8f5xRscWI2595fDfCxZ5iawNf2N5Yu6Ug>
-    <xmx:QAokayb2yvB5YR3Gf1t_BK5EH6rOegZdhaY_sTKZIbwxOtOoQHaQ8A>
-    <xmx:QAoka08xt1wtBIUFCnhv54NILRpJyzqbEwBSve7SWs7c2D_dHTMLKg>
-    <xmx:QAoka1dmnscIdJGOcuZsSc9skFrIx_H7PBRdxzhhVvIKOQvmgR-l7fme>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 7164DB6006F; Thu, 17 Dec 2026 11:13:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=NfHGI/Rm
+Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-50a68a295c2so681023fac.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:13:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797524032; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GPaW3uFTuFSbXTwSoZfYyhMLdHrxOi7RyoFtrqM3z21dJbW7NLT06uqKSpCG1RMlET
+         8CdnsSRvsUcMbZPAmjDlB2XVjNAbrBVOyosiMbB+esOfwVTTPVi/zlzloFxO8SOag76d
+         xmdfb9nAtRh4lWck/mOFai0L8cdPZLN8ch0wejvzK1SADFqpTuc2bICOWNi35Ij1aXm+
+         2eF1wkD+DMYutOhh/CHwMWHfMEbvO5/6GEgkVPeVgK17ZKXiUFWuTFm8tji5uVtPS9bX
+         C0otJEqD94SOYMSWkvgGzDS6GXeOLF7/Psam/ad3v34YUg7GNZQQyGyQTjWedp0B5bjb
+         Y0Fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        fh=exAy5SpxTlfhHxnpVTe0q223XGV1QUNroA3ClksEPvs=;
+        b=sS6oHBEOlKoN5igN/5jLJ3ULcJsUpyuLWxbSCLctR5yOn3YKrIQ0tRs5PH8yTGNJba
+         rYn1Dk+6Lqmdx/QZMp7ldeBD0/cTU7xy1GIFdd9CKDQC6T/dKPZ8iZtUssE04F2EXDVT
+         reExtmhEUiF5ov647rw/480D6MolL9gQwYJ4S/zdosYdhyHefC6MdNkuhx3hvAgXG8mu
+         zvuw0BOJg7izjPYZH7LGALBOwhWGvKSPU0drsWJGMAyveUYeOdsd/R3OPjHv8RsSaNcu
+         duTQFNkpWd6hInxpr14+pvE4ry693Z8Ki7Q0FfVt8E850bx1+/BkdNc+TmlIV88pb38w
+         mrug==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=raspberrypi.com; s=google; t=1797524032; x=1798128832; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        b=NfHGI/Rmm9998W1fYZBGFzd1MWKv6hrWrX6xPOGGa6rYGTboKCRe8nxM67s7F2EEub
+         Q4afEJUGSU/PN4aAcfp1KNlGxIDaRUFhrCi4aL7lpplbXErW5xzaiI6m1e/oke6qSD7k
+         XwjwKM2mgEnJfSEF/BgN31XDTpuXhm4Ju6wJjCM2ppZMyK5DuzXcGJHqaUoB/VjGIzKy
+         nu7ltqd5X9FXhIqqcc5zTw8ouAl1Akd+9rHURFmyfIDH14H7NBVnlNbboxIO/NhSyH1C
+         5KcoG8YborfTtgd6Kxfyu0eV6l898ioZfSezob9yEeYWcQ2vsPDZPjArO7sRlZOhbf91
+         xrEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797524032; x=1798128832;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        b=CRLUdJZaMe7ZVop8WeOdsFlxCEmD0xiq98fOiWKkkYx5/QUJ0ibzUpsuZ9sPp9j+S3
+         zzz0clczbULbDk8BO6T2TEmiaMomjLQYgwedofnYPtajT2BxL0zf8l8ciPBlbJFp31xt
+         qN6z+XYBv4a88XuSE0wVm7PqOeB6NbgdYfsIKsBrIBPMzMCtgzq9RYfCP8cNI6qxe7du
+         iHFe04rXcovXk/AV8av+i+plUDarJ0wj+fy6KdsON/tm9UO2sHi++v1eqGjhkWPij04W
+         YVB/Wka/D1pbsSWeLFD+7Bt0f3LRLcGlHRY0KXzthqbxmsOe3/tFfT26jzy1fc2Cc+1K
+         rsFg==
+X-Forwarded-Encrypted: i=1; AL+hErG1PgEFqigFyMSxhPmvf4O1+Sxd3LGciqc2gWsDi/g8P+tJs4sveO2yGqW2WrIrB8xMM+IXMlBpGAQlN8U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUTvK6My/5KtcsR1veg5EqhblN7xZjyrOJjAiK/W+CXfiD5D+u
+	2QHM9t4Fo4F12O893G1fj7u5xhv4ZqH63f0Jh9ZcPJi/9b43iBoQQVhq3UKnGrrG+C8Mi59ZGMF
+	qFi0RQw1c1sbVQ64DvhXUEfMj9ZagqGHaNNBQwnHqzA==
+X-Gm-Gg: AZFdTZdM+aRdjZcK0MEDeko3Vr8iIvAPAgD5JYSOevInNNPxXU102khw9wtU//VtGY3
+	JoLdKkmEnWeoTXLJI6C3oOEpgEZRAyFY9fR7GhmiDBZNB968oDr+QaQUqWrorLV8UV8bKqlgFRm
+	k+MQsZe0dTyRa8WxyE/H2RK0MFc7FmAFqTvm9d7Osk28a95VcBaKAAg06foO4JCR4//OHZNeQvs
+	Sn25Z6ynWopyQ+J5Od2bDCfsDsEf9rUrbHc8b/NbvHKNcwBgwHVnlPsnvSV9mlYtEijwaZVXMYd
+	gPDfjA2vjcPEuPRbq37aCIp138AzdYdzP5DGgqd4nv1E1S99DFmBuw1ccQZhSlLm4EYR9o821yF
+	zH25mCC6zKMxe2c6UXFra+6xAmnbaLBOgemCv2SjmsDE1neeyKXSzWtGlKH3/TEeu25bVIUhGRi
+	qCZT40UjoaqfSCi0WqrWxsy+jmdg7m7cCArzJo06YqLWnjQaA7a+xON0sgRaTVA3pWoxgI3LrP3
+	Dk=
+X-Received: by 2002:a05:6870:b3e3:b0:4a6:a925:e13 with SMTP id
+ 586e51a60fabf-50c8c1a8f3emr1864545fac.14.1797524031697; Thu, 17 Dec 2026
+ 08:13:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,142 +105,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A9ZMF3vZ4Uro
-Date: Thu, 17 Dec 2026 11:13:31 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Miklos Szeredi" <miklos@szeredi.hu>,
- "Amir Goldstein" <amir73il@gmail.com>,
- "Christian Brauner" <brauner@kernel.org>
-Cc: "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Christoph Hellwig" <hch@infradead.org>, "Chris Mason" <mason@kernel.org>,
- "Chengguang Xu" <cgxu519@mykernel.net>,
- "OGAWA Hirofumi" <hirofumi@mail.parknet.co.jp>,
- linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261211-b4-ovl-containerized-sync-v8-9-38df60ef4bec@bacik.io>
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
-Subject: [PATCH v8 9/9] ovl: warn about a dirty upper inode that is not tracked
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261214171834.68328-1-0xbeac@gmail.com>
+In-Reply-To: <20261214171834.68328-1-0xbeac@gmail.com>
+From: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Date: Thu, 17 Dec 2026 16:13:35 +0000
+X-Gm-Features: Aa3M54prDSuFJ_EJJ8TEIC7fbU-ssOUt_gCudnnLIVa-wE9iDrJlJWadmrns8OM
+Message-ID: <CAPY8ntCxu_O4XfTt8nv6bC3zD8-axsLG8o0uE2MPPaZO63=TrQ@mail.gmail.com>
+Subject: Re: [PATCH] media: bcm2835-unicam: Fix refcount underflow and double
+ DMA free
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, Dawei Feng <dawei.feng@seu.edu.cn>, 
+	bcm-kernel-feedback-list@broadcom.com, linux-media@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-If a call to ovl_track_inode() is missing, syncfs() and unmount silently
-skip that inode, and the loss only shows after a crash.
+Hi Yuansheng
 
-To find such calls, warn when an untracked inode is evicted while its upper
-inode is dirty.  Use pr_warn_once() and not WARN_ON(), since others can
-dirty the upper inode as well.
+On Mon, 14 Dec 2026 at 17:18, Yuansheng Yang <0xbeac@gmail.com> wrote:
+>
+> unicam_async_complete() does not take a reference on struct unicam_device,
+> yet its unregister error path calls unicam_put(unicam) after
+> unicam_unregister_nodes(). Dropping the baseline reference acquired in
+> unicam_probe() frees unicam prematurely while the async notifier and
+> platform device remain active, causing immediate use-after-free accesses
+> in async unbind and unicam_remove():
+>
+>   BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
+>   Read of size 8
+>   Call Trace:
+>    __v4l2_async_register_subdev
+>    v4l2_async_nf_try_complete
 
-Avoid the two kinds of false warning that fstests runs into:
+Agreed should "unicam_register_node(unicam, UNICAM_IMAGE_NODE);" fail,
+but not if "unicam_register_node(unicam, UNICAM_METADATA_NODE);"
+fails, which uses the same "unregister:" label.
 
- - Decoding a file handle can change the atime of an upper directory, so
-   ignore an upper inode that only has dirty timestamps.
- - The upper directory can be filled before the mount, so track an inode
-   whose upper inode is already dirty at lookup.  A sync then writes that
-   inode too.
+Based on a relatively quick reading, the unicam_put should be in the
+"if (node->registered)" conditional of unicam_unregister_nodes. That
+then balances the unicam_get in unicam_register_node succeeding.
 
-Suggested-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- fs/overlayfs/inode.c     |  2 ++
- fs/overlayfs/overlayfs.h |  2 ++
- fs/overlayfs/super.c     |  1 +
- fs/overlayfs/sync.c      | 40 ++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 45 insertions(+)
+> In addition, both unicam_register_node() on video registration failure and
+> unicam_unregister_nodes() call dma_free_coherent() on
+> node->dummy_buf_cpu_addr without clearing it to NULL, leading to a second
+> free when unicam_unregister_nodes() or unicam_remove() runs:
+>
+>   DMA-API: device driver tries to free DMA memory it has not allocated
+>   Call Trace:
+>    check_unmap
+>    debug_dma_free_coherent
+>    unicam_unregister_nodes
+>    unicam_async_complete
 
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index 6d4ca6f3dd2a2..02cbd4dd82bb5 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -1330,6 +1330,8 @@ struct inode *ovl_get_inode(struct super_block *sb,
- 
- 	if (inode_state_read_once(inode) & I_NEW)
- 		unlock_new_inode(inode);
-+
-+	ovl_track_if_dirty(inode);
- out:
- 	return inode;
- 
-diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
-index 37a810478327b..da35740910a5d 100644
---- a/fs/overlayfs/overlayfs.h
-+++ b/fs/overlayfs/overlayfs.h
-@@ -911,6 +911,8 @@ void ovl_track_init(struct ovl_fs *ofs);
- void ovl_track_exit(struct ovl_fs *ofs);
- void ovl_track_inode(struct inode *inode);
- void ovl_untrack_unlinked(struct inode *inode);
-+void ovl_track_if_dirty(struct inode *inode);
-+void ovl_check_tracked(struct inode *inode);
- void ovl_drop_tracked(struct ovl_fs *ofs);
- long ovl_nr_cached_objects(struct super_block *sb, struct shrink_control *sc);
- long ovl_free_cached_objects(struct super_block *sb, struct shrink_control *sc);
-diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index b0a508d812b56..7f0d6d20a4d2d 100644
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -249,6 +249,7 @@ static void ovl_destroy_inode(struct inode *inode)
- {
- 	struct ovl_inode *oi = OVL_I(inode);
- 
-+	ovl_check_tracked(inode);
- 	dput(oi->__upperdentry);
- 	ovl_stack_put(ovl_lowerstack(oi->oe), ovl_numlower(oi->oe));
- 	if (S_ISDIR(inode->i_mode))
-diff --git a/fs/overlayfs/sync.c b/fs/overlayfs/sync.c
-index d204daabc1c72..c34eda3894125 100644
---- a/fs/overlayfs/sync.c
-+++ b/fs/overlayfs/sync.c
-@@ -164,6 +164,45 @@ void ovl_untrack_unlinked(struct inode *inode)
- 		ovl_untrack_if(inode, ovl_unlinked);
- }
- 
-+/*
-+ * Timestamps alone do not count.  A read can change the atime with no call into
-+ * overlayfs, as when exportfs reads a directory to decode a file handle.
-+ */
-+static bool ovl_upper_dirty(struct inode *inode)
-+{
-+	struct inode *upper = ovl_inode_upper(inode);
-+
-+	if (!upper || !upper->i_nlink)
-+		return false;
-+
-+	return inode_state_read_once(upper) & (I_DIRTY_DATASYNC | I_DIRTY_PAGES);
-+}
-+
-+/*
-+ * @inode is new.  Its upper inode can be dirty already, from before the mount
-+ * for example.  Track @inode then, or ovl_check_tracked() would take that for a
-+ * modification that overlayfs has missed.
-+ */
-+void ovl_track_if_dirty(struct inode *inode)
-+{
-+	if (ovl_upper_dirty(inode))
-+		ovl_track_inode(inode);
-+}
-+
-+/*
-+ * @inode is being evicted.  If it is not tracked and its upper inode is dirty,
-+ * a call to ovl_track_inode() may be missing.  This is not a WARN_ON(), because
-+ * others can dirty the upper inode as well, like a task that uses the upper
-+ * filesystem directly.  fstests looks for this message.
-+ */
-+void ovl_check_tracked(struct inode *inode)
-+{
-+	if (ovl_tracks_dirty(OVL_FS(inode->i_sb)) &&
-+	    !ovl_test_flag(OVL_TRACKED, inode) && ovl_upper_dirty(inode))
-+		pr_warn_once("upper inode is dirty and not tracked (%pd2)\n",
-+			     ovl_i_dentry_upper(inode));
-+}
-+
- /*
-  * Get a reference to the first inode on @from, and move it to the end of @to.
-  * It stays tracked.
-@@ -307,6 +346,7 @@ void ovl_drop_tracked(struct ovl_fs *ofs)
- 	cancel_work_sync(&ofs->release_work);
- 
- 	list_for_each_entry_safe(oi, next, &ofs->tracked, track_list) {
-+		/* OVL_TRACKED stays set, for ovl_check_tracked() */
- 		list_del(&oi->track_list);
- 		iput(&oi->vfs_inode);
- 		cond_resched();
+Separate patch please.
+
+> Remove the unbalanced unicam_put(unicam) from unicam_async_complete() and
+> reset node->dummy_buf_cpu_addr to NULL whenever it is freed.
+
+There's no need to describe the patch changes seeing as they are
+inherently linked with the commit text.
+
+> An earlier unmerged patch addressed only the dummy buffer double-free;
+> this patch retains that fix and also removes the extra unicam_put() on
+> the unicam_async_complete() error path.
+
+This is irrelevant for the commit text. Drop, or put after the ---.
+
+Thanks
+  Dave
+
+> Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
+> Link: https://lore.kernel.org/all/20260515152529.1007540-1-dawei.feng@seu.edu.cn/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+> ---
+> Notes:
+>   Compile-tested with `make W=1 drivers/media/platform/broadcom/bcm2835-unicam.o`
+>   (0 warnings). Reproduced the DMA-API double free and KASAN UAF in
+>   QEMU/KASAN using a DT overlay and kprobe failure on unicam-embedded,
+>   and verified 10/10 iterations pass cleanly with this fix.
+>  drivers/media/platform/broadcom/bcm2835-unicam.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
+> index e7c708cdd7f..2832fce0ff5 100644
+> --- a/drivers/media/platform/broadcom/bcm2835-unicam.c
+> +++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
+> @@ -2362,6 +2362,7 @@ static int unicam_register_node(struct unicam_device *unicam,
+>         dma_free_coherent(unicam->dev, node->dummy_buf.size,
+>                           node->dummy_buf_cpu_addr,
+>                           node->dummy_buf.dma_addr);
+> +       node->dummy_buf_cpu_addr = NULL;
+>  err_entity_cleanup:
+>         media_entity_cleanup(&vdev->entity);
+>  err_unicam_put:
+> @@ -2381,10 +2382,12 @@ static void unicam_unregister_nodes(struct unicam_device *unicam)
+>                         node->registered = false;
+>                 }
+>
+> -               if (node->dummy_buf_cpu_addr)
+> +               if (node->dummy_buf_cpu_addr) {
+>                         dma_free_coherent(unicam->dev, node->dummy_buf.size,
+>                                           node->dummy_buf_cpu_addr,
+>                                           node->dummy_buf.dma_addr);
+> +                       node->dummy_buf_cpu_addr = NULL;
+> +               }
+>         }
+>  }
+>
+> @@ -2510,7 +2513,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
+>
+>  unregister:
+>         unicam_unregister_nodes(unicam);
+> -       unicam_put(unicam);
+>
+>         return ret;
+>  }
+> --
+> 2.53.0
+>
