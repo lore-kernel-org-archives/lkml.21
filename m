@@ -1,111 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520310;
-	b=G42PVcdiIFmn6kYOpDEh6eee5ypAYo8Sg6FjibdTGRXdmFxOxx5z0H9G70bEVpBJKeFO
-	 qhEwTP9/vMFvEg1Kc4YxDiSOxTn+ZVxpJxPF5ZJz8Gegrfm45Wjdq1fdNjzayGhzZvyBs
-	 jxr5SfREHA2hfjlVQ1QxfgYDqFgiQl0O8OzVjPReUdsz9MoV1shwetJr8F7u7UQ0fhMX5
-	 4x8yU0StLW/zXrqhme4C9EZlgte+mOoBcQ2vVQVFaPQiwcBpALWmJnWMbanhEpqLUa1wd
-	 O0tuZjx5VwcjrHd/Pd5MjzoKjIySjt1i7X1kRkr4oGs87sVk333FXCnnBhZlAkfc8bw==
+	t=1797520340;
+	b=yUP6QLl4uqVcBys6xwW74594/iRTlMYZ9NKarHz7zKswVvJ0H6C/iswozzBqn5ZHyd63
+	 Ijzs6sF5IBWr4P+T/0gLPZF2sFr/BDByMxzvfc5hrpvH32l6AVH55Po+g/Y+P9Suw61Bw
+	 ysXWfYi2G/iy7/XIagbQR5pqq2dhML7VcZqaozjtq3Rvcqm+6bqaEjaraujweoEonSrN9
+	 4LdjHhoBR5yb2CyFTrNic9jz6zazltbSufxWgDtE6oVvz3rtvUTSzS/3wB9C7oVIN9z5s
+	 IRmMB3T5+3MWAlEGfI0Z2CweAxbktxX1GPrdDxDt4oeDXvsp3ZK5srz2NtPXelNSArw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520310;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=;
-	b=RfFepOZI2sSrRRrYjHYE/zz6Jh1dmqlW1lQOUY/To1+Xgb2G91bMvKnT4iM3NDRX3tTt
-	 MBTX4l93Hm723DDxzQNSP7zrmzs4lqW0keobCELPXR/VosZuLLqBso/SXtGXKu16qnQkb
-	 LPAfPA93+weBVbfPRvyTX6K8kfBH+rxBpIz3kdy2x0qAfthDXod4a0MmXZTrI3zfNgGX6
-	 /mKkR1T1hGTpM3y7bgAwlFvlUwgLdyQsamp5mBQq4udbjFUAsqBrTeW9g/1v8cE/BjMW7
-	 lKok77mXC3QGX24YSBpnph4jcNV981tL45eKJRX6xrYpHlRNcVeOlnKb5BdhZyj8+4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520340;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=XBdK9RM60JNHyEmCLULX/Qxy93gXxX7+Mm0Q/Xn71bA=;
+	b=ipfGN8Y32IawUhlf19jZ2C+EnEqYY/bH5zuu985xHPWtjuzwKmTBcsD2+lR+Xmt2CYgX
+	 wB1N1a8IAt6in0vhFp9v1hSm+qCSXvhyFwrudcZsaboCxVtGyD9fQb/gu6DGAJH43roHl
+	 eA/ilDmuPnVp4Axq0fC7TssHuH1kqkrLsfXVhWs3ZXPvMyEdMSTVKvtWKTuo3Wt0a3eO1
+	 kdBfmoO0n3WmDWfWz5xKotnHI6U5OkFKfamC3vzpJfD48pup2YGPsz8v6lUxRpDXMC4A6
+	 vKDweeHAy5TdQ3Pil+hGD+pQ0QAC5sZLmA+X2gQZncBG2awjrvRB57t7FhFVgW0bDZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="GB20/VZK";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBNjoN27;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46E4606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D46E4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Dpxvn5/u";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85914606A323;
+	Thu, 17 Dec 2026 15:12:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85914606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=GB20/VZK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBNjoN27
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 63E5613000F5
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:11:49 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:11:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797520308;
-	 x=1797523908; bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=; b=
-	GB20/VZK74Gtjjk+13Ab5tGfTOYOqDQRQOcYXjYJE4Xr79Mz9wxe5OS6WgD1BTKb
-	UsRDEcbiRVI0y0I4D78zTNrl+ZfFIQe+3hZAVuGIn3is4tu+NcSnJgNjYqGFNnhz
-	DKMh53I9Ja2VACKxcRfQJ3mtRqda+QgK92E5GNOSeTZd3x4WZBTdPoSP2k0s/4ov
-	tSV7KnwflihfToo22XOuGe0u3d5sNiYmy8LR1wXi1xypFvlthsYP5Qwj70QWVeFI
-	7DTCGlAi+zEWm2i1GIuHsOMzJri554FDQ38LD8AmkXI/RYM+TiyRyBQc4yJHPWYe
-	Dhm67jzox4DbBC5szmV0ZQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797520308; x=
-	1797523908; bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=; b=O
-	BNjoN27/j4yAcVUZAHVYymH+mSHIetOjDXBiyLwGq60JghwZW2huGGVbvAu3Ydlp
-	XEVKpWKCvTxyqOSvquCP6uD64hfHmiISKhnjbMZvBvfHZyrWyxvOvhYTKizWaG/x
-	fLslZE/aza6uP6BqpTp0/FxcWOP+7k9kQVk0mqS34flIz+qK8k+2xIKNm6H31r53
-	e1PibHmWcSGt0xG0oLrSAeY0Tzy50kn57V/xW5rrdaTyCE7ph8B3mY1vXsErnAWS
-	JBGb3SDDgoxojcpFveOdPuwFJzwg3l3+fVFmUEeNiDbMpxmjIJxRu5KSAzmIgVMZ
-	XfNid1nKziVPq+3SdVRqA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797520308; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:aoh1viEgHaybsaVR3DzgQYU3BoyIg5PtYQ4T79nkib7FHrU
-	UGPX3cmaf8E95JF/YO1gRCTsuqorm1Kvpt8OeJIA1IL/yJnB2gYYLZhVgjW23/S6
-	QlxAjoZuMUtyGtbecM7o3gDnK6OUbbu0jyWlB8LrM4fYMitQ62rEG7tiwj4PqtUJ
-	pprLxE1HPozULuxXX2c2aodJUDZQgem55Z10kdZSlAr1bkX89e1BQgS7MNuA7ZZv
-	wTYI2UdBL0QmXh0cjJwE8xpDhLV3qn8WrETWwLRxwhTNlTYpjXibjEsnDtzVrdCY
-	gsgJO+2QTWJ/21ChsBBQ/btrzQ6+djCT9Fp/HtQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:oAuo9h+tHAlfWggLN47wxok4SQJfk3/grJmR5Jytnlw=:JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=;
-X-ME-Sender: <xms:s_sja7oX7l1gtIS6bz6l3lrBsinkwJbHqz7qN2H87mB-BClPKe1duA>
-    <xme:s_sjawcKuO4VIqEImIB0eWaZhYwJTWdFw1phflGYj08bMGArzpaTx8jIy5IdtLLW5
-    r9ZW2dBkYnXzcLTcAXNWpNgGnX_0vgTYFbYPbWa1U46gBUGlau54bGI>
-X-ME-Proxy-Cause: dmFkZTGbD5zQwo6xwHTTbxMQL0Lf6UejL+yOjtvy8HMtQXixQCIh+hyeDGM4fVZiwcS4eX
-    MUcDipaJ/twaf5WnejIYC04Am/gxrfD9R1sv0Vn+VBJH/iR0HNxMQzSPnk5vpP7jVfljRx
-    +pzEdB2JELCZT7OBJMniYk+ksFgDRTc3QCPJxPAjit1ILi5RIumisxxYmK9M/ID84TmJ4e
-    J7CPU7aWwvn4wabnR67G/W7SzDKpMiYbvRhN9aZalYnon734NVNWBPrBxMq74X4eP4ycTD
-    o4GFOChf/F+dBkXdwaA/Hhslv93V+ZaWBvLQ2pLUgqIvLL9KzDXDM1cdTymo3YRFfDcgRn
-    MZWkHXDzYRXjENpmqSnWF2msbc8Ulp3Sf8009eLVvo5qImmXTtVX0FJTiHE3ARSZedUq9+
-    aaD1Rcy1La6JVl7Iw01n9Cg6956XpUfrcIx0MJGMUjLqUGwrP2h5ER7I7fLulu6jsw3TDz
-    rlclIrm4/OSSE191wDJkuoViDwt8A/VUCKj3lh48NSMOrhUfxqVPmUOfbzSRUx38DvMNDP
-    9qTkEO+haQnmMY6yLJ3jauUdh/2nuaP1W+O7YfhNxACNmF1U8n83iDw+Sc7PR+FiYPX9a2
-    7sEcNcdUP5/BYZU31OCk1kprjGvgCzapaFusmZnWM538OjoD0mGMDUGv+atg
-X-ME-Proxy: <xmx:s_sja_-K657rtBiKBQeKb3XmHTHBPAXkazMc8zPITeo-QZBJeWH6Sg>
-    <xmx:s_sja1tmKAO84Mvk2_yHtrf-_LeMDUV1IFWNgZvgsSccGYmJNLsCWQ>
-    <xmx:s_sjazrlSxKkfCHp9hUYiNenyfjHXmB1dkO1sX2LzckdBwkkAVnlyg>
-    <xmx:s_sja5qzcnguc1fG5GQBlQbLZysgQYPr3pjQTdiBPaEob0hTFIz4Ug>
-    <xmx:tPsjayQdZO5DczNhTZXNcsKWaMp8iJ-buRTENgfisR8pQeckmcclK1Vb>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id C2458B6006E; Thu, 17 Dec 2026 10:11:47 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Dpxvn5/u
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D5EC1143D;
+	Thu, 17 Dec 2026 07:12:15 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4C6D63F632;
+	Thu, 17 Dec 2026 07:12:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797520338; bh=iBXAgzni2PfACNLu7jEhT9ihpsbYQyVQB0abPYZVLP0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Dpxvn5/ujki8vjPpFSQxAqspFpjVs3knv/NUw4euQwVesAz/uFoDHqMjOOLVTFxod
+	 PFXrFhY/5zOyT0+gsN4HNKasW9GK1ZJyC3KLLTLx8rVS7qY2NH9ESA4bL0pCpFXfZ5
+	 bRue0k8cSvC2E26W7bj/CSP6Lh8NDUcgDNq1uLBc=
+Date: Thu, 17 Dec 2026 15:12:06 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
+	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
+	npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
+	sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
+	aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org,
+	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com,
+	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org,
+	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org,
+	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev,
+	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com,
+	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com,
+	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com,
+	blum@kernel.org, hbathini@linux.ibm.com, qirui.001@bytedance.com,
+	hui.wang@canonical.com, sohammetha01@gmail.com, guoren@kernel.org,
+	gaohan@iscas.ac.cn, ionut.nechita@windriver.com,
+	vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org,
+	arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org,
+	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com,
+	shradhagupta@linux.microsoft.com, thuth@redhat.com,
+	ebiggers@kernel.org, me@linux.beauty, mclapinski@google.com,
+	graf@amazon.com, tangyouling@kylinos.cn, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	kexec@lists.infradead.org
+Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
+ retries
+Message-ID: <ayP7xut2AUUv3AJg@arm.com>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-11-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,25 +84,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AgRk5jLVp6PN
-Date: Thu, 17 Dec 2026 10:11:27 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Lucas Jacques" <contact@lucasjacques.com>
-Cc: axboe@kernel.dk, tj@kernel.org, cgroups@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Message-Id: <1797513520.e73e880499b31a6c@bacik.io>
-In-Reply-To: <20261217121929.33229-1-contact@lucasjacques.com>
-References: <20261217121929.33229-1-contact@lucasjacques.com>
-Subject: Re: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127100925.3019877-11-ruanjinjie@huawei.com>
 
-On Thu, Dec 17, 2026 at 01:19:29PM +0100, Lucas Jacques wrote:
-> Read jiffies once and use it for both computations.
+On Fri, Nov 27, 2026 at 06:09:24PM +0800, Jinjie Ruan wrote:
+> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
+> index a2a7c283b331..1cbb3c73c6e9 100644
+> --- a/arch/arm64/kernel/kexec_image.c
+> +++ b/arch/arm64/kernel/kexec_image.c
+> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
+>  			break;
+>  
+>  		/*
+> -		 * We couldn't find space for the other segments; erase the
+> -		 * kernel segment and try the next available hole.
+> +		 * kexec_alloc_contig() ignores buf_min and always returns
+> +		 * CMA memory, so disable it and keep buf_min.
+>  		 */
 
-Reviewed-by: Josef Bacik <josef@bacik.io>
+As per Mike's point, maybe something like:
 
-Thanks,
+		/*
+		 * kexec_alloc_contig() ignores buf_min, so a retry could get
+		 * the same CMA block again. Disable CMA for the rest of this
+		 * load and search from the current buf_min.
+		 */
 
-Josef
+> -		image->nr_segments -= 1;
+> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
+> +		if (image->segment_cma[kernel_segment_number])
+> +			image->no_cma = true;
+> +		else
+> +			kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
+> +
+> +		kexec_rollback_segments(image, kernel_segment_number);
+>  		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+
+I don't have a better idea, so:
+
+Acked-by: Catalin Marinas <catalin.marinas@arm.com>
