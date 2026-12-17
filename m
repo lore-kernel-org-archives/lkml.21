@@ -1,111 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533283;
-	b=nLiHbbjqUzdP27hBuWXak7FeRuXHV2V9A3i0qV95DEeoL41lHVVOajKokVeZJ1GLx1Qi
-	 /MPggrCpCxwh2U8bzsnpypWwN2f8FMDnLU2dEyVKpHAStUiDI0iXv0s8KRUdJfMqDtrcb
-	 LG2+C0ihS2VaxCbe5QiJcKuU54TDE3UpClWTa1alDGwiyGXV6uO39t3EBQG9k7IeXYKZA
-	 RLkYPvJakFlLae5KmpRwCgKsjc7fBEB9w45Jaqht7sU+c9EomOtZGKsFQOVQ9PRvctxZV
-	 jxxOETI2sYPB1DFdnYNlfhfxS19nCxfjzudaiFRmeJA6AJGTOxYrMcwAML43HVNvwHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533283;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=su9Fdp0FQmY86bkcm+bEUnzB9tGsWbf13tpJWjXYKhQ=;
-	b=YiuOetKOgCNn3nphG6YjJuJ4zkD/ZedUBtaQQ3KeNZNkGb9tHkX/pUHXxQE7ZEqtrpfL
-	 9uqs5K/NkQLGyqZm8AHcDuNSy8FwKaulYn9+deVlQwAgLQ44OW2nGdhq7pZO7xeG1ok/S
-	 I9NcZS4LCRoh7DTm+OcAIJKDI84DkE1xjXfJZhnudF4zUn2/y8QNyCsacc778taeeelUH
-	 nOSHB7tTEQLie4u6k1tWjt/nOvA8XQ6LoKyckognRZbQYc7atcZwuJPeC90xfPyayLYTG
-	 ZvOJY5PTyk8VsDdC0mLsYUW/Mb6Uv75QUmo5ab2+xC8+sS513+JBvc9mosYHJeVfp/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="Hf/Zhnam";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lAvVjbOV;
-	arc=none smtp.remote-ip=103.168.172.139
-Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797533284;
+	b=wGW9yKuckrVn/CBd/aLzxb+mFhXe/XrjFJWu8bY7sFEb8qZ7Ouepyx1Q6nVOYkM1/xMT
+	 Vo6TthC+CNd/Hmb+wSYhePhqDcLNWrw1gUpRYSrul0DFz5YPZiImSz+Bh4p4BczPTZYvd
+	 28+NRJsZKta51Q7xKCtRXoVHrjl1EiXrJ7m56ZaC3woLvCskNXmpdE03DZkeTm0m/iw7h
+	 xAieoCw9dxZCvkg3n1spoKKZm1MWcarFKKt/ydpPy8XvkzRX19eRs8lx6aA4NKXW+JYEs
+	 RosCgysvkt37sx35fwlHRuBbLwoQXdbqf4Hbgs+s2fhG6S4JVoSpS8ig3PAe2cT7Duw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533284;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KQT4JhT4u4pTUc/sraVG8RZwz8UJfjn+PYMoXfPfm54=;
+	b=yygHgqgB93+kJrF5EcvLAp6e5btmPmhwt+g+Z9QrjH9oAIXpiicd0ie7nghM3Ji5P7Q2
+	 7IpgtLaqon+VVjqSBg8F4MoMMrjOQuaNo6ELtQDErp0B56kPtcQZZ6nZgmdmNVhswdmZK
+	 UwGcZ4w7Ik5MNX+4Vtdsv1l1ADU0PdYClxVT9kn0HgPPa6isCYmEjeIeAXPzfR1V9Ftri
+	 Ld9oZHEk1SiSXi7+RXbdyRegcnsQICLH7AwsZrJEQFKx22l7M+XJciU559k1k288x6MrA
+	 YecsF2RGGw2Zs1kFMEUmDCBkduCzoSqtiSHKK0cxNFy9fLkSG4Hnhl5pSTDHe+a5V6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=aUmrhmk3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.32
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011032.outbound.protection.outlook.com [40.93.194.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67191606A68D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67191606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734DE606A685;
+	Thu, 17 Dec 2026 18:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 734DE606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=Hf/Zhnam;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lAvVjbOV
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 91AE41380782
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:48:02 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 13:48:02 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797533276;
-	 x=1797536876; bh=su9Fdp0FQmY86bkcm+bEUnzB9tGsWbf13tpJWjXYKhQ=; b=
-	Hf/Zhnam8W5I0FZF+DHFHaO+aEFIpbktp/NYdDgMjNbeu5Toqx8CksFPqn6PXFMa
-	eRpslRsSTa8R2YvJX+W2tvplHh5QExZEkyscKdcqRB8d3DPjmt1QiLg8ZFHdErqs
-	UHkF9LuROIRlz2AoeFW4RHDSQej0yuKasFUQtAG0kdJHcLJGD5ocQ1fMHxPby7Nm
-	WjkWc7QjFC0uppA4YjQAONpeABWvZ9C9rj7hJueR0g8m4lluxxj74RflqSzUukp6
-	OPaEVzuqZP1dLgeoVMxLgdW5ZekoENnE8jit9BKHJaMoiQD8wEmcwb86H6CxHqIR
-	NekK543Ep7FtO8qgWyrTWA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797533276; x=
-	1797536876; bh=su9Fdp0FQmY86bkcm+bEUnzB9tGsWbf13tpJWjXYKhQ=; b=l
-	AvVjbOVbzU37QQdmnwGCGy2FmjTgPCWoK/pZl8VfSFxEdNxVTGNaETbU5UEB94vv
-	KPnbpWwZcgcpn5C6beFxZHUJiUfFxWACNcdmvgLKidEO8mTjSh6gb/KDk9GHm9KY
-	PX+e901v15lNy/ut9q8lqxWo0eUUGnUVCzhKxS7J6iE0x2AqobLZIfDGpIIicw/N
-	11mjy1Bl+t2OwY73q+ttWBEeaR07KByUamsF/Pv/44A0be6poYNiMf7mOn59K8jc
-	/OIKoTx6VmNqbik7qvxDbXyXZZVd6zNoZyKEgYBpm/h2Q/j/40MZvi87AQiZbGpz
-	8GnHBa/O9FO7tSN1wmOdA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797533276; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:C0QZcQjuM8n9Rz5WZ9s1hwxA+RKa7USHKZ5TxpxQ9xNWn6N
-	2tZyEvAkAc5/ri1/TF4++0h/wnJNUbAXrT4Ap+9duhhKcRS6mRc3DOcKuXfOqnIE
-	Yb0qJieiTa1Q+sx4UaiGGOG+VefLW1ImgKVRpII/kWmDxOWvct59NfmcM2J3etPe
-	G0yTUYSAwwmJnzNR28AkNxLXfe+v87CLezjeMG/O7Slk7HccDRJX33BqEXhaOspf
-	ClqhCgqDFYHGLpLy5V2BqRj0Sfky2PgB6d2sIcJtOBH0hhRI0zYU2Wq/WoNhfkFI
-	zF3K+3HWcRMZ41Idmkc4FTNHvJK7GAh0cPpA7Qw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:0mqPs07IdW1LpT6esHvAPeY8KwHVT/VBzHUjsRa8w2g=:lxHBNzgy8wlHYAfOj7U77pP17oYNgBLKQE3kBbzgIIk=;
-X-ME-Sender: <xms:WS4kayCrhl_o5HAt_gOWrbDJFCYHCllP7oBvuAGot1N1qsty8hJFeA>
-    <xme:WS4ka3VwJAdkivsTDihO7YsuD7uZ_tA_Ow5rBfvb_DE_ya0j_JUYvh1tbEDeHloxf
-    z0qIH90dGZLy9HBHRPFH6Z5ljcUQr-rJCD4Ob_QIiePvKMlLsjQ0mDs>
-X-ME-Proxy-Cause: dmFkZTFmIvvwzKM7OWdxKKHsEQxSkus/1MKAKMVoiGWul9nGxX1CqkQj/oBM7OOmyGlydz
-    kcApF6gG7XFg6KeF4zJcshXrg03lsDu1T5emlHm5/6EYTGGIIz8Hs7+e+6IwBDeGS/ZjvU
-    DeNqfvsz5zkRcCCokjKOK3+fY/wcEN3M6Gb34ioMc4H34KnTvqLvVYRFfIUnPBwwzOc2OS
-    42y5O3VmV/7PCHFM9iTYp0NWpMVfEcxTNCIsGjR8CswVJhLRuz4tXO4S8WH0qSJJ6RLpiT
-    z0MeChre7OVohDjxKLKPeFl5SV7mpmhmgSwe9muFqMaLS/gAQqGPDnsyxBD6IfswIisYnF
-    pQJsRLdmKaubj5CffctzlDqj6CVI5sai7Jz3dNRxWj5tKw1/97ShLZiEsUQ3uMQO3gKJs4
-    xPqk6vW/mCMxKCEsFuP4r67glYxaQmftbJTdi5vDtDaSE2liCEI75+pvManqh4UY12lNYV
-    fuDpMfJiLHBD7Cfh9Sort+hWhJA7YCO8dmZ9ekveWVLyaQLI7FsxjDWJVCFGSpltqMxTfJ
-    kxB1XE+zLhbj2NNVhPI2iZaOSBp5/tIO7lRTpF046b+YWZlUgmXYn21S62rH1Ph3sNzEG4
-    75TRVeRY8c7A5dmPY19kKS0/DDLy5Ygohd3chzvCyYqv6ZmaSA/2ggx+5c7A
-X-ME-Proxy: <xmx:Wy4kayI4xdJlbxJOykRx9MoYJzer0TUcNnu498p1PvH6OA6W3CKUVA>
-    <xmx:Wy4ka6QDe2z7jSHMF0J4ssrDzVSt_DFV5bb8qcsLL2Nzpby46CT4SA>
-    <xmx:Wy4ka6L5CtDlnsGR_lTnQ2PtGPbXVv9wj8Wy1eLdSNncKzHB8RwemA>
-    <xmx:Wy4ka991ErvkivfoCvp-i9vOu7BTnI6dV75CzpUZgM_o7k8We8BJoA>
-    <xmx:XC4kaxHjhX5EPK2ZImbVmmJ8KfE6qQxtB3tR-whUDyKZL6j_db5OD0ED>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 723E5F8009E; Thu, 17 Dec 2026 13:47:53 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=aUmrhmk3
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LjXEIFQphOuqM+wBdapeL3vVt+ta8t8GgYL5XDC5OSVe9Y8h8o1uQIG/IFNx2WC/4oBxQRE07dkfKhDvjenPitZ+0VdNIUvbvpeKOPLKuH2mox7ENJCwJsGV/cW5y8b9Su28y1zotkGwc8nJ8kVp6jS6ZECpjXK8xWiry8m2PgjIE99p3FiLUs6aAzzjfNx702SU4Q8Hbftxvvwy4+9VkL6OS4VrSVfBpLbxAQYR1kwhEZUg2B2tdK8hvP755PcWTV4queCjVs9hWG4cUqnr5zkb7VnK+KTn6fR0YjgXtltOFjGjT1Hi2IDkUrou8z3i+zhlRYYwI5Qs0yYNPvY2Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KQT4JhT4u4pTUc/sraVG8RZwz8UJfjn+PYMoXfPfm54=;
+ b=j8sBQ3R5PXA1d05XgyG50Mo/Nekwav1w7OHRvaKUwdWRfrs7CKI8okbhLeryyCeZ2uQssoC6qGsx+ZNrjNIU5V2ViZHmaVK+IO9IPct/mACMZlUU0FY7Cgwh8Lwb2HO5BET6yKMs3YmT6FWnZ5UgjTlQZ32de2SNRkma0iO3VaJ4EiPhlAWrXKPwl7Fq5Mp90UcKTGg5IYpUyK8/YP0Z/QGXncI9yZYUPE3s5xJdoiBzqaJKQlfOlVHtvkMcFgJXFrDHGfnUNXBg9gzN6gMnQBf7NpdznIZ3XOlvjEIyJ8S47MfSQBJsW0/rES+QGiQeQvr0Y2dSkKbnCeetGX3Ffw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KQT4JhT4u4pTUc/sraVG8RZwz8UJfjn+PYMoXfPfm54=;
+ b=aUmrhmk3GkhIgssnoZ2V8KMNQan7HdNbGIKzHRaWxmB1Or+zlp9YQs6fqb3DZh87GN3cpoQxVZWzTOu2Z0UgnerRKTIb1C+EdBlNiwl+DpfuY3m8Q3mmvzU2EN9XZy2u/xay/gHrNRn4aWK7Ea1YsPyA6CYERCmdgII8dmyzr8sTI8xIS55xzZi22vbAmWL+00+mUbBD+2eEHTd1/Ug5JVgUvVVyy02nvmnqXNARrf/xqLjurSXetN+YRNWMvA5AvQGSyAaSe8NCE9Glt+hj4WvrriUmyDgodu4Kb5LI1FvN6VHn94aCagRVEoqsK2Fo7e5KxX6igu0jXHIqjSHJUw==
+Received: from BY3PR05CA0037.namprd05.prod.outlook.com (2603:10b6:a03:39b::12)
+ by DS5PPFEAC589ED8.namprd12.prod.outlook.com (2603:10b6:f:fc00::667) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 18:47:56 +0000
+Received: from SJ1PEPF000037B4.namprd05.prod.outlook.com
+ (2603:10b6:a03:39b:cafe::a8) by BY3PR05CA0037.outlook.office365.com
+ (2603:10b6:a03:39b::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
+ Dec 2026 18:47:56 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ SJ1PEPF000037B4.mail.protection.outlook.com (10.167.244.196) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:47:56 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 10:47:29 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 10:47:15 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v8 08/32] gpu: nova-core: mm: retain BAR1 reservations after unmap failure
+Date: Fri, 18 Dec 2026 00:14:16 +0530
+Message-ID: <ab8108a5721791f58a84fb0f9656ad6a84635ca4.1797530386.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
+References: <cover.1797530386.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,91 +126,201 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AL2s5nwxafrw
-Date: Thu, 17 Dec 2026 19:47:30 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Message-Id: <41e8ccb5-fd10-4c9c-8ff6-c501218f88bb@app.fastmail.com>
-In-Reply-To: <20261205-t2n_serial_bindings-v1-2-7d98125dce02@bp.renesas.com>
-References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
- <20261205-t2n_serial_bindings-v1-2-7d98125dce02@bp.renesas.com>
-Subject: Re: [PATCH 2/2] serial: sh-sci: Add support for RZ/T2N RSCI
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B4:EE_|DS5PPFEAC589ED8:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3499e7b5-70f4-471c-d4bf-08df5c6e43ca
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|6133799003|22082099003|18002099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261022113327099003|261021121427099003|261021123027099003|261021135927099003|261102123227099003|261009223027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	zERY/P83DzIOkWQltRX+RFaqIk8ugXvX8BhGYlcKtM7xRP31lyKq7bSxWULVRgzF01bsi3y9i/umm4atRnqr5eo31j/FHxCv5+xXOKlc6FKl4kUwwQCgSLBL9Se9rSpmmOacfVCJki+5qyvPerJr/t9Tic1Xm0bjRxGwHaLcGu5lBRUbTPDPrnFZBbdMiHbWS+5XD4t1tpIySfwVK1TdnepQo12leqVoYkMQlzPHHviD/WU65kAJ07i3h7H43EO3CZthwVZs9Ui8k0u+11FyfnU3ulrKpveNQlGF1F9Tzt/zcEbfOfR9fv8j7Dv7XtixPbHxQyjPTQZhTXFHCjfCqerlZ9Fvv2BTbWNToD3bXI6js5DZ0uu4ZNk6hjXHerJw+Wu995lq9zB1NKKjXs8oFRoM5nZGFkyAsNoBh64kkk37q5MhUWUMOpQMhduocbgN1XBt+YQiICZqsHPs8W+w/L/WdE+eJGBxLiXWHqUlH+kse+27voUGzpcBAhsVAQfoDVkmdUta57edlOjy2BAMa7NAzUrKfgTZV3dXnxhzWzPpj98YN/wT1shBNN0xqfTS7b6GebXty1eRWsSc6DHS25OOJcSAjpj1l5Qi8XJHEqXzYcZDO//FrVKqNgvrs3ovAZ3xUeMa2t3zhDHryFoNxrtJfJlLeJZ0+PZ8eSFAml40y6UJisSC3JqOVHxx6CYYyuIC1UiKVODKAKZnf6ZD+A==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261022113327099003)(261021121427099003)(261021123027099003)(261021135927099003)(261102123227099003)(261009223027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	EoOnkVbfXGN1kSUbkhcFToCA9L43LFaW6XyE2lk8hRZgOBuay+A33uvYUiOHR0PWr5ii53Vm2lQNS22PasLgTQay+Cb7kL/hVgxOz9qPjIPopBO4hexY4b9CklTuk3v7F6zQao2qof4DaY39W5rgP1y2by4TAYpulLxw/PY9MyIb08aOZ9jMniJ50wpMh+Zbsu5/pXfKX0Gxi17aB8ZgT/U4HnFFk404lHgs3nTuULcH6etHraDfb5+jPGeGqU6Eub4Zb9xBsnw2q4Gz5XkrRoZ9azYsfHN4E1gCAX987z+AcitsAJ+0heLpO2cF77RUtwN/1cXxqtEKg2bTI1iAWqr63AqPYJJ+UmxP00kbjC/UqInEz0rMroga75F8MztpV9BSDvSF5HMmQR+n6mfdlykhv3SUHB3PM9yru7Q0kRs5P5RaXryw5Lw0c6qldd/M
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:47:56.3129
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3499e7b5-70f4-471c-d4bf-08df5c6e43ca
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037B4.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPFEAC589ED8
 
-Hi Biju,
+From: Zhi Wang <zhiw@nvidia.com>
 
-Thanks for your patch!
+Vmm::unmap_pages currently returns a virtual address range to its pool
+even when PTE invalidation or its TLB flush fails. Hardware can still
+use that mapping, so reusing the range can alias a live mapping.
 
-On Sat, Dec 5, 2026, at 17:56, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> The RSCI IP on the RZ/T2N (R9A07G076) SoC is similar to that on the
-> RZ/T2H (R9A09G077) SoC, but its serial clock is connected to a CPG mux
-> that selects between the PLL1/PLL4 dividers and an external clock input.
-> The driver can determine from the clock frequency it obtains whether the
-> external clock is in use, so no extra DT property is needed to describe
-> that.
+Borrow MappedRange during unmap and release its VA reservation only
+after invalidation succeeds. Disarm its drop guard at that point and
+reject a second unmap of a range whose guard is already disarmed.
 
-Currently the driver doesn't handle the muxing on RZ/T2H yet, right?
-I believe this can be implemented using clk_round_rate() for both RZ/T2N
-and RZ/T2H, so there is no need for special handling in the driver.
+Keep BarUserAccess's mapped state until unmap succeeds, and update its
+callers to pass a borrowed range. A failed unmap leaves the VA reserved;
+callers must retain the backing storage while hardware may still access
+it.
 
-> Because of this difference, a separate compatible is required. Add the
-> OF match entry and earlycon declaration for RZ/T2N, reusing the RZ/T2H
-> RSCI data.
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+Extend the MM self-test to unmap an old range after its virtual address
+has been reused. Require the stale token to fail without invalidating
+the new mapping.
 
-> --- a/drivers/tty/serial/rsci.c
-> +++ b/drivers/tty/serial/rsci.c
-> @@ -727,6 +727,7 @@ static int __init 
-> rsci_rzt2h_early_console_setup(struct earlycon_device *device,
->  	return scix_early_console_setup(device, &of_rsci_rzt2h_data);
->  }
-> 
-> +OF_EARLYCON_DECLARE(rsci, "renesas,r9a07g076-rsci", 
-> rsci_rzt2h_early_console_setup);
->  OF_EARLYCON_DECLARE(rsci, "renesas,r9a08g046-rsci", 
-> rsci_rzg3l_early_console_setup);
->  OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g047-rsci", 
-> rsci_rzg3e_early_console_setup);
->  OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g077-rsci", 
-> rsci_rzt2h_early_console_setup);
-> diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-> index 73639b974c27..3056955ade59 100644
-> --- a/drivers/tty/serial/sh-sci.c
-> +++ b/drivers/tty/serial/sh-sci.c
-> @@ -3692,6 +3692,10 @@ static const struct of_device_id of_sci_match[] 
-> __maybe_unused = {
->  		.data = &of_sci_scif_rzv2h,
->  	},
->  #ifdef CONFIG_SERIAL_RSCI
-> +	{
-> +		.compatible = "renesas,r9a07g076-rsci",
-> +		.data = &of_rsci_rzt2h_data,
-> +	},
->  	{
->  		.compatible = "renesas,r9a08g046-rsci",
->  		.data = &of_rsci_rzg3l_data,
+Fixes: 4e4182282d4e ("gpu: nova-core: mm: Add multi-page mapping API to VMM")
+Fixes: 159427b21352 ("gpu: nova-core: mm: Add BAR1 user interface")
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+---
+ drivers/gpu/nova-core/mm/bar_user.rs | 35 +++++++++++++++++++---------
+ drivers/gpu/nova-core/mm/vmm.rs      | 22 ++++++++++-------
+ 2 files changed, 37 insertions(+), 20 deletions(-)
 
-As per my comments on the DT bindings, I think none of this is needed.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
+index e06a88180321..1ac03d0ede5d 100644
+--- a/drivers/gpu/nova-core/mm/bar_user.rs
++++ b/drivers/gpu/nova-core/mm/bar_user.rs
+@@ -102,8 +102,7 @@ pub(crate) fn map(
+ /// Borrows the [`BarUser`] managing the mapping for the lifetime of the access object.
+ pub(crate) struct BarUserAccess<'a> {
+     bar_user: &'a BarUser<'a>,
+-    /// [`BarUserAccess::release`] [`Option::take`]s this; `Some` at
+-    /// drop time means `release()` was never called.
++    /// Cleared only after PTE invalidation and its TLB flush succeed.
+     mapped: Option<MappedRange>,
+ }
+ 
+@@ -111,16 +110,22 @@ pub(crate) struct BarUserAccess<'a> {
+ impl BarUserAccess<'_> {
+     /// Tear down the BAR1 mapping.
+     pub(crate) fn release(mut self, mm: &GpuMm<'_>) -> Result {
+-        let mapped = self.mapped.take().ok_or(EINVAL)?;
++        self.unmap(mm)
++    }
++
++    fn unmap(&mut self, mm: &GpuMm<'_>) -> Result {
++        let Some(mapped) = self.mapped.as_ref() else {
++            return Ok(());
++        };
+         let mut vmm = self.bar_user.vmm.lock();
+         vmm.unmap_pages(mm, mapped)?;
++        self.mapped = None;
+         Ok(())
+     }
+ 
+     /// Returns the active mapping.
+     fn mapped(&self) -> &MappedRange {
+-        // `mapped` is only `None` after `take()` in `release`; hence unwrap()
+-        // cannot panic here.
++        // `release` consumes the access, so no accessor can run after successful release.
+         self.mapped.as_ref().unwrap()
+     }
+ 
+@@ -171,7 +176,7 @@ impl Drop for BarUserAccess<'_> {
+     fn drop(&mut self) {
+         if self.mapped.is_some() {
+             kernel::pr_warn!(
+-                "BarUserAccess dropped without calling release(). BarUser address space will leak.\n"
++                "BarUserAccess dropped with a live mapping; BAR1 VA remains reserved.\n"
+             );
+         }
+         // The inner `MappedRange`'s own `MustUnmapGuard` will also fire,
+@@ -280,19 +285,27 @@ pub(crate) fn run_self_test(
+     };
+ 
+     // Cleanup - invalidate PTE.
+-    vmm.unmap_pages(mm, mapped)?;
++    vmm.unmap_pages(mm, &mapped)?;
+ 
+     // Test 2: Two-phase prepare/execute API.
+     let prepared = vmm.prepare_map(mm, 1, None)?;
+     let mapped2 = vmm.execute_map(mm, prepared, &[test_pfn], true)?;
++    // An old token must not invalidate a new mapping that reused its address.
++    let repeated_unmap = vmm.unmap_pages(mm, &mapped);
+     let readback = vmm.read_mapping(mm, mapped2.vfn_start)?;
+-    let test2_passed = if readback == Some(test_pfn) {
++    let test2_passed = if mapped2.vfn_start == test_vfn
++        && repeated_unmap == Err(EINVAL)
++        && readback == Some(test_pfn)
++    {
+         true
+     } else {
+-        dev_err!(dev, "MM: Test 2 FAILED - Two-phase map readback mismatch\n");
++        dev_err!(
++            dev,
++            "MM: Test 2 FAILED - Remapped page or stale-token rejection mismatch\n"
++        );
+         false
+     };
+-    vmm.unmap_pages(mm, mapped2)?;
++    vmm.unmap_pages(mm, &mapped2)?;
+ 
+     // Test 3: Range-constrained allocation with a hole — exercises block.size()-driven
+     // BAR1 mapping. A 4K hole is punched at base+16K, then a single 32K allocation
+@@ -384,7 +397,7 @@ pub(crate) fn run_self_test(
+             }
+         }
+ 
+-        vmm.unmap_pages(mm, mapped)?;
++        vmm.unmap_pages(mm, &mapped)?;
+     }
+ 
+     // Verify aggregate: all returned block sizes must sum to allocation size.
+diff --git a/drivers/gpu/nova-core/mm/vmm.rs b/drivers/gpu/nova-core/mm/vmm.rs
+index 16f4ee54f3a3..cbc0b0d35fa4 100644
+--- a/drivers/gpu/nova-core/mm/vmm.rs
++++ b/drivers/gpu/nova-core/mm/vmm.rs
+@@ -116,7 +116,9 @@ fn disarm(&self) {
+ impl Drop for MustUnmapGuard {
+     fn drop(&mut self) {
+         if self.armed.get() {
+-            kernel::pr_warn!("MappedRange dropped without calling unmap_pages()\n");
++            kernel::pr_warn!(
++                "MappedRange dropped without successful unmapping; VA reservation remains retained.\n"
++            );
+         }
+     }
+ }
+@@ -325,23 +327,25 @@ pub(crate) fn map_pages(
+     }
+ 
+     /// Unmap all pages in a [`MappedRange`] with a single TLB flush.
+-    pub(crate) fn unmap_pages(&mut self, mm: &GpuMm<'_>, range: MappedRange) -> Result {
+-        let result = self
+-            .pt_map
+-            .invalidate_ptes(mm, range.vfn_start, range.num_pages);
++    ///
++    /// A failed invalidation retains the VA reservation. The caller must keep
++    /// the mapped storage alive while hardware may still access it.
++    pub(crate) fn unmap_pages(&mut self, mm: &GpuMm<'_>, range: &MappedRange) -> Result {
++        if !range._drop_guard.armed.get() {
++            return Err(EINVAL);
++        }
++        self.pt_map
++            .invalidate_ptes(mm, range.vfn_start, range.num_pages)?;
+ 
+         // TODO: Internal page table pages (PDE, PTE pages) are still kept around.
+         // This is by design as repeated maps/unmaps will be fast. As a future TODO,
+         // we can add a reclaimer here to reclaim if VRAM is short. For now, the PT
+         // pages are dropped once the `Vmm` is dropped.
+ 
+-        // Free the VA range regardless of PTE invalidation success, so that the VA
+-        // range is recovered even on failure (PTEs may be stale, but that is better
+-        // than leaking both PTEs and VA range).
+         self.free_vfn(range.vfn_start);
+ 
+         // Unmap complete, safe to drop `MappedRange`.
+         range._drop_guard.disarm();
+-        result
++        Ok(())
+     }
+ }
