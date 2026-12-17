@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797512663;
-	b=PojqQJ6uTBBayzjWHfL7JFQn8yynPwajJMkMIq5VCYP5cPx9u55ZkGJxqeHGmkJ+krq+
-	 fxEhuWo4CPUfJgX3cpXKYA0B5B5I4QtWa0JPwgN4eoSflcPX8vQqV04v9rnn3rFiSKdff
-	 Y74wi0UxXhiDNDuzIcSfm7h2jGg3lsSPZRAZn5h5ashWXW1o0GXwk+vhX8q2naXOEVZbP
-	 hha+VCRm4vQ4R5VcapV3FvFPsdALxorr7ZjKBH4baEB6MXJ7hfDwmuGTfamoE9+EXo09p
-	 TZfwPGKiVUrTqVTUg5xG2DZXhPKN1afYWpEKoNjhgNSbAGF7JzSfROoVCLKKQgWieyA==
+	b=OGGRS9RTDbed96futrhmQYqe/AlU5NNhvdeLwPs5DNHKMwNcr2mMNOXFkD6zFgFp4yuC
+	 dYQY5krRmLmTM+Cj2pzR5lDT6+QUMFB4KDEdoPaZihy4HJho3W3UGjrx+SmIF5IwfYCE/
+	 ZMIURDDixdgb9oUY5o+EHmYnZemsoedp0JfwCu5z6U3Vy+yWQZwPo0Nrxhu0tvhbrKaAE
+	 7vIVOIRw9YPg8D0ZgpJpIBm0Y30AByBJkQ9ahrK1rah1l6kF4AblX2l1c4OHTaOLeP7xl
+	 muHNuMwPDtSaf6v0mqx5CGxV74wprgTWqfurrlwwWdwR9ctyDWzNRkXp6XRXpD1DiVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797512663;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=f1gPaas7fOLDZhZnh1QlBQMNCTnZv1kzxHTNgA+MJTM=;
-	b=vOd8/3Kh2RFPa2egPViqisvuyXXGca5Wq96KitIi3JUjuLf9UeTcSBQmHw9zYtYxwJ6H
-	 JTL2QWQ2n46qdWQEIqjteSVXKuZ5+vO++SqgBvtlZSacjYGsJDy0hTCv7GKYP4mNV3VHp
-	 JexVkTHSzIEgRxFTgoEixpnDBnEPTlHnHI52RJvylicY1YkX1G+T2TT5a1lAkJzAmm4oG
-	 8lFq4FjTYQnnUHfJ5WXTKR4IHG1wNDO7S1RxGDhmRYdLKQnI89S6WzvXndpEaqeVNvWCh
-	 NJ73v+pyvn6rOnGggk9xaVJm7Kyj3QAE2Qh+31Gk7ta/QeQ7DiwStL5c1Q1kItZjM5w==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=iwOWCqMTNofiiGh7ssQYxU/yltgHiuE6yT99YnK2xno=;
+	b=hOozYffzNKzajm70WwrxN3YFtHaW6jcTTFMPUAQ0LUGqgltm2IYodhYWGTmPiPzQlFY9
+	 VAwA9l8PZuNwZ8aq8rABQBpQgs+IbhhC77kp0uIay2ldDHj/me1jpTCaZL0CFlqw15uYS
+	 FUHYuLpCO6DBgAJ2ot+XR8TqX1bczfucWhZBZUuTxRuUakQXGqdLq6oGGbgbNirLeZNZl
+	 PIxrVikKGCj+QgzEIV43t00KEpP3wPCH552V1rmVEHSiLTJ7Sd6ZuHodGOPsC7Z1x+L+k
+	 voZpBZ0rKZmSHuXU2IqIbHW9VCU/H38/TWgRgJj3YK5OJz28b69tw9/QmXeHsBYrAAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlLRVNBY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muduTaaJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E5E606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:04:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7100E606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlLRVNBY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 172051F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muduTaaJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD16E1F01567;
 	Thu, 17 Dec 2026 13:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512662;
-	bh=f1gPaas7fOLDZhZnh1QlBQMNCTnZv1kzxHTNgA+MJTM=;
-	h=From:To:Cc:Subject:Date;
-	b=JlLRVNBYeVTLfEJPSnPqzBm75JaW0zhC931QdhhvqGxk0E1bgEHSi0URT6VVSGRkO
-	 lgQF7pJT0nGTjFew97oFledtl+xejusdsbN5GVP+4mIt7vW+pYK+2BNHMobrW7cT6h
-	 l1meEfJawUY3R+2gZl64b5UA63wRfBc8qHhXRtjFixeJTG9T+gEDToe3bUlynnRUlV
-	 1iOeK81N0oF/lxgyvaZElm8nvyKYTldfgt/z+NOXIEWE3RFYhoszaJbQWAEUwDieWE
-	 JmbNX0B0rbERPnBXR6pTO4lX3LoRTorjQqLu52cxgfjs2t7+eSo5jEAoKtvoJY4cbD
-	 citl3L3kicMSA==
+	s=k20260515; t=1797512663;
+	bh=iwOWCqMTNofiiGh7ssQYxU/yltgHiuE6yT99YnK2xno=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=muduTaaJeXo0VLYOaLoi8GUAV7X8DixO08yVgbRjaifzsCi/z08khkM6uHEFDYr/W
+	 xowDoHefs6O24EF5nhtK6MONjZQI6Ckj8xtS0LYtpcjNMXmrviE8vVXPrbSZZH6hib
+	 0HCmybd+Nb8jAXIXFEGC1kMyJxUA2fYCOb02305lkpKOx5rA1/x/60m1sb7L+DbaPa
+	 jUI+Tuo6b651Qq5iN4wOQis7V7WtoKzcXUHQxkD+OuURmLLqbXLuc26sJ8YybR4LfN
+	 5hJfTTVxCOR86ryw/xh8xSLpYMw4gX88gyT7CZKGmf7zPTZjzBEYTGlpAtrpeumiol
+	 P1cw29XDCmzOw==
 From: Sasha Levin <sashal@kernel.org>
 To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
 	Christian Gromm <christian.gromm@microchip.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] most: usb: fix AB-BA deadlock between enqueue thread and clear-halt work
-Date: Thu, 17 Dec 2026 08:04:19 -0500
-Message-ID: <20261217130421.2741545-1-sashal@kernel.org>
+Subject: [PATCH 2/2] most: cdev: take the unlink lock with interrupts off in process context
+Date: Thu, 17 Dec 2026 08:04:20 -0500
+Message-ID: <20261217130421.2741545-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217130421.2741545-1-sashal@kernel.org>
+References: <20261217130421.2741545-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,122 +61,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The enqueue kthread of a MOST channel holds the channel's nq_mutex while
-it calls hdm_enqueue(), which takes the device's io_mutex. wq_clear_halt()
-and hdm_suspend() take io_mutex first and then call most_stop_enqueue(),
-which takes nq_mutex of the same channel.
+comp_rx_completion() takes c->unlink from the URB completion of a MOST
+USB receive channel, which can run in softirq or hardirq context,
+depending on the host controller. comp_close() and
+comp_disconnect_channel() take the same lock with plain spin_lock()
+while URBs of the channel are still in flight. If a completion for the
+channel arrives on the same CPU while they hold the lock, the CPU spins
+on it forever. Closing a MOST receive device while data is streaming is
+enough:
 
-A stalled bulk endpoint starts both sides at once: the URB completes
-with -EPIPE, the completion handler schedules the clear-halt work, and
-on a receive channel the core puts the buffer back on the channel's
-queue and wakes the enqueue thread. If the thread holds nq_mutex and is
-about to take io_mutex when the work takes io_mutex, the work blocks on
-nq_mutex and the thread on io_mutex. The channel stops for good and a
-system workqueue worker hangs. A system suspend that catches the thread
-in hdm_enqueue() hangs the same way.
+  WARNING: inconsistent lock state
+  inconsistent {IN-SOFTIRQ-W} -> {SOFTIRQ-ON-W} usage.
+  dd/296 [HC0[0]:SC0[0]:HE1:SE1] takes:
+  ff1100010e547068 (&c->unlink){+.?.}-{3:3}, at: comp_close+0x65/0x230
+  {IN-SOFTIRQ-W} state was registered at:
+    lock_acquire+0xef/0x290
+    _raw_spin_lock+0x2c/0x40
+    comp_rx_completion+0x17c/0x250
+    most_read_completion+0x131/0x360
+    hdm_read_completion+0x7a0/0xc80
+    __usb_hcd_giveback_urb+0x223/0x370
+    dummy_timer+0xb57/0x3d10
+    __hrtimer_run_queues+0x474/0x940
+    hrtimer_run_softirq+0x186/0x440
+    handle_softirqs+0x263/0x810
+  [...]
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x54/0x70
+   print_usage_bug+0x26b/0x280
+   mark_lock_irq+0x3ce/0x3e0
+   mark_lock+0x10e/0x130
+   __lock_acquire+0x941/0x2930
+   lock_acquire+0xef/0x290
+   _raw_spin_lock+0x2c/0x40
+   comp_close+0x65/0x230
+   __fput+0x309/0x780
+   fput_close_sync+0x91/0x110
+   filp_close_sync+0x18/0x30
+   put_files_struct+0x25a/0x290
+   do_exit+0x55a/0x1b80
+   do_group_exit+0x19e/0x250
+   get_signal+0xe79/0xf10
 
-With a device that stalls its bulk IN endpoint while a cdev receive
-channel streams, the first stall gives:
+Use spin_lock_irq() in comp_close() and comp_disconnect_channel(), which
+run in process context, and spin_lock_irqsave() in the completion.
 
-  WARNING: possible circular locking dependency detected
-  kworker/6:1/90 is trying to acquire lock:
-  ff110001015fd658 (&c->nq_mutex){+.+.}-{4:4}, at: most_stop_enqueue+0x6f/0xc0
+Found while reading the code around a lockdep report from slockdep.
 
-  but task is already holding lock:
-  ff110001030bd950 (&mdev->io_mutex){+.+.}-{4:4}, at: wq_clear_halt+0x85/0x360
-
-  which lock already depends on the new lock.
-
-  the existing dependency chain (in reverse order) is:
-
-  -> #1 (&mdev->io_mutex){+.+.}-{4:4}:
-         __mutex_lock+0x100/0x1450
-         hdm_enqueue+0xca/0xcb0
-         hdm_enqueue_thread+0x417/0x650
-         kthread+0x316/0x3e0
-         ret_from_fork+0x266/0x570
-         ret_from_fork_asm+0x1a/0x30
-
-  -> #0 (&c->nq_mutex){+.+.}-{4:4}:
-         __lock_acquire+0x156b/0x2930
-         lock_acquire+0xef/0x290
-         __mutex_lock+0x100/0x1450
-         most_stop_enqueue+0x6f/0xc0
-         wq_clear_halt+0x98/0x360
-         process_scheduled_works+0x90f/0x1130
-         worker_thread+0x859/0xce0
-         kthread+0x316/0x3e0
-         ret_from_fork+0x266/0x570
-         ret_from_fork_asm+0x1a/0x30
-
-and the stream stops for good, with the worker blocked in
-most_stop_enqueue(), the hdm_fifo thread in hdm_enqueue(), and the
-reader in kthread_stop() when it closes the device.
-
-Call most_stop_enqueue() and most_resume_enqueue() outside io_mutex.
-most_stop_enqueue() still waits for an enqueue in progress through
-nq_mutex and keeps the thread from submitting more URBs, so the anchored
-URBs are killed afterwards under io_mutex as before.
-
-Found with slockdep.
-
-Fixes: c06b99e002d0 ("staging: most: usb: fix usb_disconnect race condition")
+Fixes: fa96b8ed9cc5 ("staging: most: fix race conditions")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/most/most_usb.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/most/most_cdev.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/most/most_usb.c b/drivers/most/most_usb.c
-index 6437733afee05..3a1b32553ca1d 100644
---- a/drivers/most/most_usb.c
-+++ b/drivers/most/most_usb.c
-@@ -734,8 +734,8 @@ static void wq_clear_halt(struct work_struct *wq_obj)
- 	int snd_pipe;
- 	int peer;
+diff --git a/drivers/most/most_cdev.c b/drivers/most/most_cdev.c
+index 5df508d8d60ad..9dc72c2646f4d 100644
+--- a/drivers/most/most_cdev.c
++++ b/drivers/most/most_cdev.c
+@@ -162,9 +162,9 @@ static int comp_close(struct inode *inode, struct file *filp)
+ 	struct comp_channel *c = to_channel(inode->i_cdev);
  
--	mutex_lock(&mdev->io_mutex);
- 	most_stop_enqueue(&mdev->iface, channel);
-+	mutex_lock(&mdev->io_mutex);
- 	usb_kill_anchored_urbs(&mdev->busy_urbs[channel]);
- 	if (usb_clear_halt(mdev->usb_device, pipe))
- 		dev_warn(&mdev->usb_device->dev, "Failed to reset endpoint.\n");
-@@ -759,8 +759,8 @@ static void wq_clear_halt(struct work_struct *wq_obj)
- 		usb_clear_halt(mdev->usb_device, snd_pipe);
+ 	mutex_lock(&c->io_mutex);
+-	spin_lock(&c->unlink);
++	spin_lock_irq(&c->unlink);
+ 	c->access_ref = 0;
+-	spin_unlock(&c->unlink);
++	spin_unlock_irq(&c->unlink);
+ 	if (c->dev) {
+ 		stop_channel(c);
+ 		mutex_unlock(&c->io_mutex);
+@@ -329,9 +329,9 @@ static int comp_disconnect_channel(struct most_interface *iface, int channel_id)
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&c->io_mutex);
+-	spin_lock(&c->unlink);
++	spin_lock_irq(&c->unlink);
+ 	c->dev = NULL;
+-	spin_unlock(&c->unlink);
++	spin_unlock_irq(&c->unlink);
+ 	destroy_cdev(c);
+ 	if (c->access_ref) {
+ 		stop_channel(c);
+@@ -354,6 +354,7 @@ static int comp_disconnect_channel(struct most_interface *iface, int channel_id)
+ static int comp_rx_completion(struct mbo *mbo)
+ {
+ 	struct comp_channel *c;
++	unsigned long flags;
+ 
+ 	if (!mbo)
+ 		return -EINVAL;
+@@ -362,13 +363,13 @@ static int comp_rx_completion(struct mbo *mbo)
+ 	if (!c)
+ 		return -EINVAL;
+ 
+-	spin_lock(&c->unlink);
++	spin_lock_irqsave(&c->unlink, flags);
+ 	if (!c->access_ref || !c->dev) {
+-		spin_unlock(&c->unlink);
++		spin_unlock_irqrestore(&c->unlink, flags);
+ 		return -ENODEV;
  	}
- 	mdev->is_channel_healthy[channel] = true;
--	most_resume_enqueue(&mdev->iface, channel);
- 	mutex_unlock(&mdev->io_mutex);
-+	most_resume_enqueue(&mdev->iface, channel);
- }
- 
- /*
-@@ -1126,11 +1126,12 @@ static int hdm_suspend(struct usb_interface *interface, pm_message_t message)
- 	struct most_dev *mdev = usb_get_intfdata(interface);
- 	int i;
- 
--	mutex_lock(&mdev->io_mutex);
--	for (i = 0; i < mdev->iface.num_channels; i++) {
-+	for (i = 0; i < mdev->iface.num_channels; i++)
- 		most_stop_enqueue(&mdev->iface, i);
-+
-+	mutex_lock(&mdev->io_mutex);
-+	for (i = 0; i < mdev->iface.num_channels; i++)
- 		usb_kill_anchored_urbs(&mdev->busy_urbs[i]);
--	}
- 	mutex_unlock(&mdev->io_mutex);
- 	return 0;
- }
-@@ -1140,10 +1141,8 @@ static int hdm_resume(struct usb_interface *interface)
- 	struct most_dev *mdev = usb_get_intfdata(interface);
- 	int i;
- 
--	mutex_lock(&mdev->io_mutex);
- 	for (i = 0; i < mdev->iface.num_channels; i++)
- 		most_resume_enqueue(&mdev->iface, i);
--	mutex_unlock(&mdev->io_mutex);
- 	return 0;
- }
- 
+ 	kfifo_in(&c->fifo, &mbo, 1);
+-	spin_unlock(&c->unlink);
++	spin_unlock_irqrestore(&c->unlink, flags);
+ #ifdef DEBUG_MESG
+ 	if (kfifo_is_full(&c->fifo))
+ 		dev_warn(c->dev, "Fifo is full\n");
 -- 
 2.53.0
 
