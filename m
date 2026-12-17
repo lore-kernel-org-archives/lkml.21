@@ -1,76 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500093;
-	b=MzuQLQW3XRbrOsNziCU0QhiOzQidha4TpinS64E99AJTA9TlzeQwoTX9FjsjoRCXEuTG
-	 pn9wbjkG+jEoxn0W70FuI1OWu9CIg7NpMTFuaKjDd/Wk/Jzgwsee1xmD5eyTPfwT0M1i4
-	 2GJ3yi37UoxFR2hJzrmzdl6YfolXbUYwg4K4M6EF3ExvQCp9FoZviNdeFtSQprfhdDRcR
-	 DKOKDDD16y0WUu5BHX7mYOQAh4oA7K+ZO4QJ5E++msfw178QUf8dqteR2cd9VrR31padj
-	 iKvyXHsbr40686Zwnkvu9Syg7TfmcLOlWz5O0TEroOmVNxt0PedBTX+FEVJzqJB6f+w==
+	t=1797500097;
+	b=nRyUlJXFux8WnR6PbTiaVy1J3CJX74JuR2bTVlu472rAE0AEcjwaZLDAKHbyM62X5JH+
+	 qjkU6X3m8m+4WYTTiHWxU+x85GjTaBRDFRM9rrimjZ01qUITpxR+Rl7X77gcNMl4fcedT
+	 Kh/7Bhr0m/l6x5FwbVLMkF2QrqmNZqU1M7sgym1up3EJHlg+HKZ6Ruz32+iVru8kzGjE2
+	 IJ3JtB1ADBZNdf8/lT9RbffG01ambVgFv37U1ezByBUzGNB0APXfSe/eAs4eJ833NvS5i
+	 i2pCfUb1n7cW86whCCqwORlCjF3ShjTAVicBaDWi6QruaA+P9I2Kj0Yn1g0rjDipebw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500093;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=LmvX8LYOYIf4jJrrES0zM+uaBHKOBlPpjcB0heniuEU=;
-	b=avQa/effrbxhyaV7dSD9LeHAYS7YXEHaTfCyp9V7klp2QTGlKEZsl0PDQtU2uhgeA40y
-	 ZinCw1b7nJLX1nwNhP/9SCYM1eznBuFUC+YqcPg9w1psRzRZq67Je1GYKyNdSqNY1HWSW
-	 +5gge2Tyxq94Fu2e3R/c45AtoV04FiOPSKFs08yEcJDEpTDGAmqNsa/NPijMM322UYOq1
-	 /oozQ4Q8gUH/Mqj3g8C8Rz+USWYD5OAglZG/NhDAM07Sm3yFsMeUXbP9iKkS+/o/zZgXG
-	 AuQgo3q1vIqtnEsHwaEQ1nu1TABTaLk6bTLlRjmIPHbp3+DRZZc/sANQ+SRqgRmxBgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500097;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+	b=y/OyHfO6ijHfV+/lTYEvZN1DoeE4iFS0FU5HAXGjm4YF4jhBFiTYvaMvcVXtbcFrIlL4
+	 nzJZEHsoOSfe+36j6ETuNbmNJyCjVKyrwnCCG5OyjyuHJimJ0iwuVNrtVbThK5lqf94jS
+	 ELSHZjBonyGVnA3AnlDlYF7vARKeFrs9UcmtDM2uKgpQkxX7+ehHd9BsJzIj1qUwsMT8b
+	 lFUZwzeEW0Ob3kij90bgguekxjLVrA/vZT1C9q+CEQ4RN2tGfaiWqjrhTCoYkjwqZf6OD
+	 1zmJgChsepBIW8P1DkByBGGV2JmwMuW2febWnyzQT6rcbF9yuJNwEWLNJTmf112C2Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="FN1/3sUn";
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FXOrbKmu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M3tEH3Gk;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB6F606A695
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:34:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB6F606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C0A606A337
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:34:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C0A606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FN1/3sUn
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FXOrbKmu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M3tEH3Gk
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7cUpk508770
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:34:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=; b=FXOrbKmuWK/pYFUm
+	Pv+AdIhpEkLlDOlZFNetLT/3OEo6RQwTuI+yhC/tSQgoxNRSgEx/I7zSh+MSARnG
+	/NgFAchdjcrNE1NTn3X4vGnKhvQd5DF9eOjTK2pz9RRNVLiV8fssH36/SabTBmpK
+	+adUeiMvWcAAiGEr18osWSEZpWuJIfwbsokc8M20rlFYlSSr7AxMza2pUPd4Y9e2
+	hIeKscrsR0V5eSscTidiHqr5eQkC9c42rclkma3RDUQSSACxheH+VBQGW8r3/hOi
+	5m/JJt5/fnxlsoVqjvXxh1bcoVgoZ6d7+ZnuE0F1jDpI9+WX3XgvnXFQg19QUi7f
+	cI3zzA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn2y13-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:34:55 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-56033a7dc23so874741cf.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:34:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797500092; x=1829036092;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=LmvX8LYOYIf4jJrrES0zM+uaBHKOBlPpjcB0heniuEU=;
-  b=FN1/3sUnysiyZN6tR9yGHk6vrQWKdLvt9YVzcVnfg/beW3fekE0F/eX0
-   EFItKlp5ef+5KXdKgC6q6VPMxZkLxDxaw2eYYwFucKaFLJfgH+TRjdV8P
-   HrIVurwU6kJhiZScamNXWtaKs2jT6HmDIPnExCfYRTXEkishKuOxh4Cf0
-   N5qusEryMi2id/QFu5EWfY29lKQ3msd9YJguL4pDF88/J2RDEtZPCbfIk
-   TNnTVEY9sh/g5GnSYavT6qbjIm8m0VUbRV+qHmOWBrtgZlLw9VsgtaZQK
-   V2emzt9qynftYjYX/neQJ6tWcTTHRqtPn39yJxbOzaMuSq0B+DPR8f64c
-   Q==;
-X-CSE-ConnectionGUID: fAoSBgmSRx2ab/x07yq4ZA==
-X-CSE-MsgGUID: NpzDzboMSmyRpwk+9AjLGQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6487842"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6487842"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:34:51 -0800
-X-CSE-ConnectionGUID: VmBr5rvrQ6SavAIpGUo5aw==
-X-CSE-MsgGUID: cCawMiE4QCGhosCMIHLgbg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17529570"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:34:48 -0800
-Date: Thu, 17 Dec 2026 17:34:44 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Valentin Schneider <valentin.schneider@arm.com>,
-	Connor O'Brien <connoro@google.com>,
-	John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org,
-	aubrey.li@linux.intel.com, yu.c.chen@intel.com, yi1.lai@intel.com
-Subject: [peterz-queue:sched/proxy] [sched/proxy]  0aabd2a8cd:
- WARNING:at_kernel/sched/core.c:#ttwu_do_wakeup
-Message-ID: <20261217102619.b575c73e-lkp@intel.com>
+        d=oss.qualcomm.com; s=google; t=1797500095; x=1798104895; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+        b=M3tEH3Gk528Pjx4F3HrjlttYgqsEuNPgoR8dd3vg43MjBLt6yYpzQHg67J3WPeeUjH
+         gWcprFgnM2Bnpy5aXEkRaSNrDNj3O9/uuiiILmR6S0Ru4TBLtMWWFUDel4RW+Gre6qYm
+         YQoc7cF3Arj7YfoD0uA+MnhL12kOgylKvwM88Ag+FJNIhh6glj8Vf++b20lm5ntAEWP7
+         VrhvFTh1uq33QPanFNrlUfKkuF7Bnnc8UpAxPZcBKB0FeMUBSWWn8+MW3Ha75aw9X8d2
+         HDFtO/SBptRdIMkIR1YGm+Az7X5CZ5N/AsHvK3Z5Al/riy16kBnuBM6xJ9ui48UD+aHE
+         3WlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500095; x=1798104895;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+        b=Qt/13h6KTpLpmKEkBrJjnW+08eDLkmTA+P+0h6y2AhIt/mUzab3iT55hmt2+JmZiKD
+         aQv5UulqzLUPnfNTT6n3Ob/MhepU593Vf+L7GQoebx9LSGtiHxU6IJmFtNpJz7Eti52/
+         MV2Gtn3RbnXJjqbr2ZtVWxRhvaX+oMUbp99qT5jWvzKKvzKqk9w5AbKFvqB4W1oofmYY
+         D+AcBJwh6reaFfBNY7jdv7qbRcOsQCdUbNt4pX9iRMOqV7uW237m5aPiv/mEfNAANM7A
+         NYI6cBcYsOKDOxGeBbVc4qsrD+xgQN6hJ7ZBDil1Q475KvV1WJdkak2wSndMZVwdV8KZ
+         NAuQ==
+X-Forwarded-Encrypted: i=1; AL+hErEswVlm7VKW8OEsJAZ0c3I7DmV28J0jtHCtL6qWSq1GJ5J+aX6zaV3OuLxxdK7lrW8lACyWyB9vdCSvCho=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGx/L3XwPnU4dQm8vpcWyjmp6BzAYd04lhsZ0Idwsm4o9FkbwH3
+	WZnMyFSv1FwGw9TP3SDi29rnjN8m5DQOTaU7p4h27Sdpa0kriSgW5MV79oX7QUmkz2l851gjosd
+	063iFMBVW9UE/EVpJ0FiPCcSVuNwPOlfowc3mVL0cr+Jrh56/hTp/szsPOcfydEWAAd8=
+X-Gm-Gg: AZFdTZcE6SB17NCWQte9cBMJmY6QfdFFPiOIiZyoeeLUMq1oBvUpjzCAXHWvwyEOoTR
+	WV2EYalqJ4DA4l4vJYBWFYvAECuI4dCyvS08dwza4sZa9awHxov1cjblSUthSz1y50Ifpjh8LE2
+	4Iqzlf+r84SaJ8ABIf1DuDmAsqd+tr9fnNmOQXF9/YG7HkD7a7O8JiZ/XEAizMZXIygkr3EVmA2
+	DkCXr9KKsSJjVjcmkHVHfrBY0yvW7UHt00hDJOx1rLbhw5WhszTz3mxxa+EtSeqrKEoEMpPW0r1
+	+XUebZzEDIKkWoCpBgknzvap4lCs5+yfWSRFAcZSKhjo9d8+CsbbOj/GALC8USL44LJk8YGeyEt
+	8PcQX9fl6qQo6SEcOqTjCqvRyzBgzMrIlsQu1puh/MmOvAH92DWfaPUYSc4V5XUFX/bqZ940Pbc
+	s8xuDG8g==
+X-Received: by 2002:a05:622a:8595:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-56050a87729mr19587651cf.5.1797500094839;
+        Thu, 17 Dec 2026 01:34:54 -0800 (PST)
+X-Received: by 2002:a05:622a:8595:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-56050a87729mr19587431cf.5.1797500094396;
+        Thu, 17 Dec 2026 01:34:54 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f17920sm154081966b.84.2026.12.17.01.34.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:34:53 -0800 (PST)
+Message-ID: <93b2dded-7ca9-4b38-a242-97dbe1d26e8a@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:34:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,130 +116,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/3] media: iris: Add support for mahua platform
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: Dc7Na_5VaEidntdDRVB09PhqTP68woZb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNyBTYWx0ZWRfX4DAjMrF5mDaJ
+ Mh6PrnBWPuEED/4aCh4ZcXc0TlD3j+pHW8psa30RRDExfZpMIpvgcuFqZprZuey7nr7liZoKL3z
+ 6MmyAaZ0mBu8vCSAaZ48r1gWW2Oebdv1xva3fo2d9EAhEqbxFlfl/bPWiOZLjxwjbFGhYlTJ3jm
+ f1FLC64I/K+jBgwS0TlpOcyLsWnmLR2/Cft5nhnZ5kc9hM4d2T/kOXKiClNX/UsqCgmKaRDikzs
+ pK580HLL4QkSSDw9Cud26O2d1BPRTWXWzVcHI1S3xlachCJETFESlLgNvYyONKW2u2e7a3n3Kg2
+ fTRNfZIprs4ZsvkDFPBgQbdZWTS/Xp6RC4cpQV7sORr744F9l5ML+9a+1Pv5jipcWN2efn+iP8o
+ 16CTy5GZeRTPS2w3xonY6+5tIaJWIG9Unws6XxRviuOurZBMYbfJwV56tD2fssrRLAhySoDcAF/
+ GqnAzsHQPeYj23jBr/Q==
+X-Proofpoint-GUID: Dc7Na_5VaEidntdDRVB09PhqTP68woZb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNyBTYWx0ZWRfX18hv7hr7uBHS
+ tV8Q/NaRhbTMKjhzFHiyrrkFPuxXFKALY78Zrn5uXOK624tgw4zGFAobX9iuf1Bch/Ebi9GGNZk
+ vH4KZDW2Y8A/BEncpSshg01SDHd+fl8=
+X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b23acc0 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=zsi_aElMClTMOsyu0mcA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170037
 
+On 12/16/26 8:15 PM, Deepa Guthyappa Madivalara wrote:
+> Mahua is a derivative of glymur video accelerator with single core.
+> This series introduces qcom,mahua-iris video driver support.
+> 
+> This series depends on the Glymur Iris enablement series:
+> https://lore.kernel.org/linux-media/20260917-glymur-v11-0-e0c8bc914742@oss.qualcomm.com/
+> 
+> In particular, the qcom,glymur-iris compatible and the corresponding
+> Iris driver is introduced by the prerequisite Glymur series. Therefore,
+> this Mahua series must be applied on top of the Glymur series.
 
+As I told you the last time you sent this, we can't do anything
+with this submission for the forseeable future.
 
-Hello,
+Please resend once that is cleared.
 
-kernel test robot noticed "WARNING:at_kernel/sched/core.c:#ttwu_do_wakeup" on:
-
-commit: 0aabd2a8cd2f806c3836ed64780e9d7bd37eef7b ("sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()")
-https://git.kernel.org/cgit/linux/kernel/git/peterz/queue.git sched/proxy
-
-in testcase: rcutorture
-version: 
-with following parameters:
-
-	runtime: 300s
-	test: default
-	torture_type: tasks
-
-
-config: x86_64-randconfig-r2309-20261012
-compiler: gcc-14
-test machine: qemu-system-x86_64 -enable-kvm -cpu Broadwell-noTSX,enforce -smp 4 -m 16G
-
-(please refer to attached dmesg/kmsg for entire log/backtrace)
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261217102619.b575c73e-lkp@intel.com
-
-
-[   12.509907][   T15] ------------[ cut here ]------------
-[   12.511667][   T15] WARNING: kernel/sched/core.c:3886 at ttwu_do_wakeup+0x29/0x140, CPU#0: rcu_exp_gp_kthr/15
-[   12.514631][   T15] Modules linked in:
-[   12.515733][   T15] CPU: 0 UID: 0 PID: 15 Comm: rcu_exp_gp_kthr Tainted: G        W           7.4.0-rc6+ #1 PREEMPT
-[   12.518497][   T15] Tainted: [W]=WARN
-[   12.519451][   T15] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[   12.522136][   T15] RIP: 0010:ttwu_do_wakeup (sched/core.c:3886 (discriminator 7))
-[   12.523502][   T15] Code: 90 55 83 3d 3c 31 a7 06 00 48 89 e5 41 55 41 54 53 48 89 fb 74 25 48 8b 97 f8 09 00 00 48 8d 87 f8 09 00 00 48 39 c2 74 04 90 <0f> 0b 90 48 83 bb 18 0a 00 00 00 74 04 90 0f 0b 90 80 7b 42 00 74
-All code
-========
-   0:	90                   	nop
-   1:	55                   	push   %rbp
-   2:	83 3d 3c 31 a7 06 00 	cmpl   $0x0,0x6a7313c(%rip)        # 0x6a73145
-   9:	48 89 e5             	mov    %rsp,%rbp
-   c:	41 55                	push   %r13
-   e:	41 54                	push   %r12
-  10:	53                   	push   %rbx
-  11:	48 89 fb             	mov    %rdi,%rbx
-  14:	74 25                	je     0x3b
-  16:	48 8b 97 f8 09 00 00 	mov    0x9f8(%rdi),%rdx
-  1d:	48 8d 87 f8 09 00 00 	lea    0x9f8(%rdi),%rax
-  24:	48 39 c2             	cmp    %rax,%rdx
-  27:	74 04                	je     0x2d
-  29:	90                   	nop
-  2a:*	0f 0b                	ud2		<-- trapping instruction
-  2c:	90                   	nop
-  2d:	48 83 bb 18 0a 00 00 	cmpq   $0x0,0xa18(%rbx)
-  34:	00 
-  35:	74 04                	je     0x3b
-  37:	90                   	nop
-  38:	0f 0b                	ud2
-  3a:	90                   	nop
-  3b:	80 7b 42 00          	cmpb   $0x0,0x42(%rbx)
-  3f:	74                   	.byte 0x74
-
-Code starting with the faulting instruction
-===========================================
-   0:	0f 0b                	ud2
-   2:	90                   	nop
-   3:	48 83 bb 18 0a 00 00 	cmpq   $0x0,0xa18(%rbx)
-   a:	00 
-   b:	74 04                	je     0x11
-   d:	90                   	nop
-   e:	0f 0b                	ud2
-  10:	90                   	nop
-  11:	80 7b 42 00          	cmpb   $0x0,0x42(%rbx)
-  15:	74                   	.byte 0x74
-[   12.528545][   T15] RSP: 0018:ffffc90000083ca8 EFLAGS: 00010002
-[   12.530109][   T15] RAX: ffff8881001be9f8 RBX: ffff8881001be000 RCX: 0000000000000000
-[   12.532146][   T15] RDX: ffff8881002b0a08 RSI: 0000000000000000 RDI: ffff8881001be000
-[   12.534185][   T15] RBP: ffffc90000083cc0 R08: 0000000000000000 R09: 0000000000000000
-[   12.536250][   T15] R10: 0000000000000000 R11: 0000000000000000 R12: ffff88842fc57800
-[   12.538292][   T15] R13: 0000000000000000 R14: 0000000000000001 R15: ffffc90000083d08
-[   12.540332][   T15] FS:  0000000000000000(0000) GS:ffff8884a6e24000(0000) knlGS:0000000000000000
-[   12.542621][   T15] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   12.544307][   T15] CR2: 00007fea822860ac CR3: 0000000007497002 CR4: 00000000003706f0
-[   12.546356][   T15] Call Trace:
-[   12.547178][   T15]  <TASK>
-[   12.547917][   T15]  try_to_wake_up (sched/core.c:4214 sched/core.c:4681)
-[   12.549175][   T15]  default_wake_function (sched/core.c:8086)
-[   12.550473][   T15]  autoremove_wake_function (sched/wait.c:398)
-[   12.551838][   T15]  __wake_up_common (sched/wait.c:111)
-[   12.553114][   T15]  ? kthread_worker_fn (kthread.c:999 (discriminator 1))
-[   12.554391][   T15]  __wake_up_common_lock (sched/wait.c:132)
-[   12.555695][   T15]  __wake_up (sched/wait.c:153)
-[   12.556726][   T15]  rcu_exp_wait_wake (rcu/tree_exp.h:713 (discriminator 1))
-[   12.557987][   T15]  wait_rcu_exp_gp (rcu/tree_exp.h:731 rcu/tree_exp.h:492)
-[   12.559154][   T15]  kthread_worker_fn (kthread.c:1023)
-[   12.560438][   T15]  ? __pfx_wait_rcu_exp_gp (rcu/tree.c:2865)
-[   12.561811][   T15]  ? __pfx_kthread_worker_fn (kthread.c:1485)
-[   12.563192][   T15]  kthread (kthread.c:436)
-[   12.564241][   T15]  ? __pfx_kthread (kthread.c:378)
-[   12.565430][   T15]  ret_from_fork (x86/kernel/process.c:158)
-[   12.566575][   T15]  ? __pfx_kthread (kthread.c:378)
-[   12.567739][   T15]  ret_from_fork_asm (x86/entry/entry_64.S:245)
-[   12.569030][   T15]  </TASK>
-[   12.569789][   T15] irq event stamp: 566
-[   12.570811][   T15] hardirqs last  enabled at (565): _raw_spin_unlock_irqrestore (linux/spinlock_api_smp.h:210 (discriminator 1) locking/spinlock.c:221 (discriminator 1))
-[   12.573448][   T15] hardirqs last disabled at (566): _raw_spin_lock_irqsave (linux/spinlock_api_smp.h:153 (discriminator 1) locking/spinlock.c:181 (discriminator 1))
-[   12.575927][   T15] softirqs last  enabled at (0): copy_process (fork.c:2263)
-[   12.578266][   T15] softirqs last disabled at (0): 0x0
-[   12.580087][   T15] ---[ end trace 0000000000000000 ]---
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261217/20261217102619.b575c73e-lkp@intel.com
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
-
+Konrad
