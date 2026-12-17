@@ -1,80 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482028;
-	b=2LT6eFZs61W6SAZqv9nSP+LT8f0KdJ/1szIxAHMBcKVf2vvge0Roxd9JrAoECeDodPHV
-	 tMnJ1WCJVaOZNi1uiBt2DUMkpT44RICx1KMQgl7yB0opkTiLE0gnBBy4a5q9pnxU8y7Da
-	 l4svbRmEK7t+fCCpQeGxI/ypwb9uY7Tg+xJdmW6pi/rBOhj/YHgHxd0mow/rMBnSr5dRh
-	 VuA3mtVfSg4fQ86bNgMHV2wEzKwalz3YqN6jj16Emzulxr+G/MnOs54bfycYrWLbsfTKR
-	 fpPNM8dDupnALBpAoFexgSnNm0JaaCU8HxgwHdrr2s29GsojE2XH3Okx41v44NrnG/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482028;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=q0OICn9Zlrb5KY12nIibJgjUpc+yCWG5B5lsDrZooco=;
-	b=WMzYMr8Dm7kQ8oO1YsmyJ+O9lZ8pOVH7Z+Kvgh6ltHOBFsnTsL9HlQHoza5gTSI+nRUL
-	 6wltgLhDK+v+pQfgxeHBlRrAnq5lNHtLlI3JSjEBysea8LQ+a/0MAybOak1+6ceMMMIfT
-	 d56Cg6dQx39mv5I0Z9TvgkAmyhBRxUbxLnNNWpq9I/pR64ixIVw9ozRpukQcGzMyYBF1X
-	 Xx6MhxXdWgkedE60L7vNsTJk2pUrUx3bJq+XgQTJwfJ+bP587ybQTjtTAGfLRQDiTyln9
-	 1tCefptfLLwpzzm5x1l3eOq1ZPqUkF8EREuCh+5EAsl2slUln+BSN6f0H1PNFWRDLgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Oaw4kW/e";
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797482258;
+	b=zqgMEdp4U9d5U1MWZG3Finhxvhy6FVV4CrXClHNrL+ZY7ZoCzxDZe313NTcj7pI1H/65
+	 0DM8otLTwpiT/mTIq33NrPm+bU7gLsozRZQQEETItOhdF5Lf8p7A0qSTO5o7rHu/Ce2dd
+	 uReDiUjR7X3Bg68rV5NwRytZ1aIqRovbtAwLf2MBKfpvzfUc8f8LqF9LqtATPUyTOKPa5
+	 JP7F9VXUytgeWM3xsD7Q5+8Qe2n3zsLtbe89uJS5Ffae5Knmcrmh8vZ/XK5e107oykRxG
+	 FGgUb88twdSZ5TVhxlZhaexRFnpDtCiOgdxmz9pzPVxqWwYrGVo2LIHgdVQ+E0ZWzAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482258;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pahvFilzUf4osZX8ofB7GRVH/Qj4C3yfQnK4hoU8fEw=;
+	b=Fn2cXfJ99UiZeF0YRuK67Kv0rtkqXKx3VwCm21wr0AjXx9xLkaIOAD6CRXKY2P0cpFHF
+	 OWyU4a91Lf4/Yh8cxFsHut1iHVRLmqpwOOastSLur9/fMg/NkxiW8KHUc0iS6wzC3XUpl
+	 spOXWrv7MMdKopuj3avOMXCxFlALn8WnUle62gA8tZpo5tl8ZAI8BziLycX83+RBX3GVv
+	 v9DStlaARYxg0rMZvJ3Ug/V0lAQ2ik1gkchbKpB6X9JACMux96O10/rkz1r30JKo/CySV
+	 0MrIAjeDn2EA++HCdnDWWBk4owUjqKRX/EuGqK65vE6LJf/lyloKrBMP0r++JLSh+kg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mHFiK7UB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B60606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25B60606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99374606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99374606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oaw4kW/e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797482027; x=1829018027;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=SAO3DjzUNXTV6wvqJCezy602YWwjz07b7I+P0bYG9/s=;
-  b=Oaw4kW/eDG6gAi3yJla9noo9ng+HY87hxcBAf9E4sGar1xLYogfwQu4s
-   kLcS7bp8NbriB73IRK4ehSdFyfQUKsiWJcgoi5GHV/XRcYDALn6MbVKLL
-   DDSTA27Bs+awfHMihchf7rew6V3EtwU4FgUIJIyhBGImlczkgm3CXDIeI
-   q3tB/yht0Tu4HiOpjumDlkrySXLICsGMLrgdV8pUa3SokJAu0aj6p/WP8
-   f3UA7rBtrgOMHeDzhDeu4GUoynvEv3UqNlYJL7X6vATYd5607tEUkL/JQ
-   Lc3ELgz3SiLJUx1LAGWOQ4eLfkbfxPh01ejfttC1JcKSZqGVJ8hvX95jK
-   w==;
-X-CSE-ConnectionGUID: yea/U35kSqCA4kYYpUkRcw==
-X-CSE-MsgGUID: gFI3OQwVQ+WIam69jw1dDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1351759"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1351759"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 20:33:46 -0800
-X-CSE-ConnectionGUID: 0Iec4eQSRQmuiEpvofUI6w==
-X-CSE-MsgGUID: tyvRR0bASYeR2g3YLJwW8g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="9064829"
-Received: from xiaolu.sh.intel.com ([10.239.146.103])
-  by orviesa010.jf.intel.com with ESMTP; 16 Dec 2026 20:33:43 -0800
-From: Eriksen Xie <xiaolu.xie@intel.com>
-To: dri-devel@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@intel.com>,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org,
-	Eriksen Xie <xiaolu.xie@intel.com>
-Subject: [PATCH v2] drm/edid: Don't prefer reduced blanking for standard timings on EDID < 1.4
-Date: Thu, 17 Dec 2026 12:31:48 +0800
-Message-ID: <20261217043148.1355264-1-xiaolu.xie@intel.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mHFiK7UB
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b7c4178744so3276707b3.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:37:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797482256; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oXgoplii99MDPfG5ShkMJWbWOMHXUv+QivZmSn/VAkXwaeMZojmj3HaccRAoqAzTLZ
+         wsVNlaspYhMjzvQtXMH+8LvFmxA7S/nhLFmoS39XltDAG+d5HRHwYE8TIo6TEJYRyu7x
+         KFkeGkAua2OIRi3d75nnlE9JK5A2KF8jmuxm3T4duUbS25TpWEF70ii+PdPbb8/nSQuN
+         N5uXNNE88bAg71yQ7DGMl2E6gC7NRM57+En8BF9KVY5gtHvMBHDMmkiHwEsPPU/5JGxU
+         MQarImgs205SF1gW4GLxQTwEM503vzmb8ikS/G1OvEeZ7/ElUZogdhlTWSeaIiv/KLSo
+         vOig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pahvFilzUf4osZX8ofB7GRVH/Qj4C3yfQnK4hoU8fEw=;
+        fh=PU4CI8iA6SDT2P5TEkZJGqpzsmFgb+MvFB7CMnfg3KY=;
+        b=FJzBBfDWGBeU46zizAeC6sb0CN050h3N/h3AstwuNw/rdwFsPxAZy7ixY/RgyoArq/
+         bEu0Z0hQQLwjvgQ9kDA4zHz1Z8b2rliOW7had2XAV/Ijv6UwCZ0atu84oMza07q2JTkY
+         xCogd8LBGi6cqxOaZ1opGChXGzpvVhce1x19YPV9FDpUK4r6zrQFpwr0VA8xOGq0sPdH
+         vNZF5zHMjmifJHiD5cq7Merqw7IWzQLNLo/akkCy43pr6LuYVTS+Laza5ELxRa0OeDvP
+         g8xG0gc6bA0U1lzlkharV6aQe9HGVlR8ouNMEqMiZsei1MFmzA44GODfORe5EZVq0Sib
+         woDQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797482256; x=1798087056; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pahvFilzUf4osZX8ofB7GRVH/Qj4C3yfQnK4hoU8fEw=;
+        b=mHFiK7UBvTsIMr11ySTMVUPi2iRP3sPGvddgd5L3gOAD9KUPBurbNuEuTv2zomQZpC
+         YTbHFzVTB91oLGzB4TFYL8g74o/9SzAlWAyicTSB+zQ9zqK2tPe+aNjBODVh/UKjVbML
+         hgzgL+QCehg8ou9QKRWXeXhEEZrzCiVR5M3nDXknUZS+gW5OWc+vSnxmTnw/408x2hfC
+         SoxPC4s26bDnHWzgjPfcY3/fiUtLuqxmOsTn006s9mV6RQgNv5NCOhuKKsGGQjqSutX7
+         c/geMSoIujb7k6Mtp7irr/yt81HrHuPIG6aLud5rIfDvl1FicSoSLTU/H0IQcQqoBKkf
+         DKkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797482256; x=1798087056;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pahvFilzUf4osZX8ofB7GRVH/Qj4C3yfQnK4hoU8fEw=;
+        b=lbK2HhRVvFU+DFVZEzpM1EnPy2fLfLM47NE4UozIsutT/qI4HPIhCC2V9L3Vmxy/Ic
+         aQBi7pJvvC8q9ARu39Ubwrc/qDgYw9/CHNG9Hk2qCO+eqzx1BsixPcwMeMUwjYKwKLn4
+         1OXGhgyOOxe8hW1rRpAgKwKMJdTZPKSr/ftixqzuoZGlLs26x7xYLVL7sh0WdEz+9XP4
+         4cTEWLtLS0+d9gI+xjP6G35iuBfFSY5rWkdUhc6eJVdEMlTvRk/RMruLxHWNjQziv+Z9
+         eoWkhpq0Ef7yEC5Gdx5OHiBGD5ePnPZqSXG0kkdcYx5m83ng5vA+mn2hAyqmtYETQWYp
+         QzCQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoxr3ILJXppXlLBvAX6tLZJbbNHMsuVQ7c2TgWi+7JuJHtxDXIK5WFph47aUp7nDBOYATWrAtduYjLAEI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYLU4kJKtkb1gMSoj/iChWtoD/0dwPktQRT/3jR9H5+mUSMQJm
+	Eux/3U6nG/dD2kfsFW8ANfJoW/O9/+bbieim31QvtBymSwUZ9XSc4aXdscbdrgUN4D9PngEm3l2
+	wpL+vLT/9Pn1RaoZjAm6Erv8AcRi30fc=
+X-Gm-Gg: AZFdTZd3mxg50le7euk3nQZKPxoIYtpvH+LSbummM7lTf642EuxJmRNxVSbExp9+Hon
+	F7EadMFSEnBxhqdpySgAxqsaePuxQ4nQQg3X4ZM/tD952nr3fyFmupHcZvUFRH7FmfR2tR14LoR
+	rOrX9WrDMk/P8jikILjNVpgIo4EgG7A22hS8RA59ZfTX/4MUP4n/ejYhM+/8eKI+6ogLGoxmaig
+	NO6hlcoRYxnCm86eGYP/xZP9Qndk0IMxtxuNqGlSVapufuF044gIcPzijHFAFjT5YAHeZNm+Lcm
+	UFOGNBtxWkzBhtsrXscJAvb7lcfw2xtSdKtWvRlc28oK/iZaKtu7bw8QdAZA44cuHBSDVfWtF+6
+	bJLxwU1cK/86xpJ4JNqcWvrBnSBZguVihZfK5no12wFNMJplIw1Nk8YSDEcNMxA64lCr56yjoZu
+	Y+Z5BK
+X-Received: by 2002:a05:690c:e087:b0:8b3:2e4f:6bfe with SMTP id
+ 00721157ae682-8b7d8a1c798mr1018797b3.70.1797482256631; Wed, 16 Dec 2026
+ 20:37:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,162 +105,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217034734.253531-1-jmaxwell37@gmail.com> <CADVnQy=D9n4z3CpU0GAVAyh8fQmUd_=+zR=Qr7LMnAXnAx7tuA@mail.gmail.com>
+In-Reply-To: <CADVnQy=D9n4z3CpU0GAVAyh8fQmUd_=+zR=Qr7LMnAXnAx7tuA@mail.gmail.com>
+From: Jonathan Maxwell <jmaxwell37@gmail.com>
+Date: Thu, 17 Dec 2026 15:37:00 +1100
+X-Gm-Features: Aa3M54qUcFv13wHnL9HUwIkKfTtUE_C1Gooe1vix9-xGu-0urgAJ0WFAGPu7xbo
+Message-ID: <CAGHK07CPCU=Y2-wTzG8p9AT2BVfvdo9UeSfpxyLRiJt4aVFJUw@mail.gmail.com>
+Subject: Re: [PATCH net] tcp: fix tp->retrans_out leak after non-SACK undo
+To: Neal Cardwell <ncardwell@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Jian Johnston <jian.johnston@gmail.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-drm_monitor_supports_rb() can only read the reduced blanking flag from
-the range limits descriptor on EDID 1.4. For older EDIDs it just assumes
-that every digital sink supports reduced blanking.
+On Thu, Dec 17, 2026 at 3:25=E2=80=AFPM Neal Cardwell <ncardwell@google.com=
+> wrote:
+>
+> On Wed, Dec 16, 2026 at 10:47=E2=80=AFPM Jon Maxwell <jmaxwell37@gmail.co=
+m> wrote:
+> >
+> > tcp_mark_skb_lost() only reconciles tp->retrans_out when the skb is
+> > already marked TCPCB_LOST.  A spurious-RTO undo, however, clears
+> > TCPCB_LOST on every skb in the retransmit queue
+> > (tcp_undo_cwnd_reduction(), unmark_loss=3Dtrue) while leaving
+> > TCPCB_SACKED_RETRANS set and the skb still accounted in
+> > tp->retrans_out.
+>
 
-drm_mode_std() uses that to prefer the reduced blanking variant of a
-standard timing. The preference was added by
-commit f6e252bac45c ("drm/edid: Allow drm_mode_find_dmt to hunt for reduced-blanking modes")
-and only took effect once
-commit 383a6d5fdd9a ("drm/edid: Add the reduced blanking DMT modes to the DMT list")
-added the RB entries to the DMT table.
+Hi Neal,
 
-As a result a sink that lists, for example, 1920x1200@60 as a standard
-timing (DMT 0x45, 193.25 MHz) gets DMT 0x44 (154.0 MHz, RB) instead,
-even if its EDID is 1.3 with only GTF range limits and never claims RB
-support. 1680x1050@60 and 1280x800@60 are replaced the same way. A DELL
-P2715Q (EDID 1.3) is one such sink.
+> Thanks for the report and patch!
+>
+> It seems bad to do an undo operation while there are retransmits out
+> in the network. That's because, if some of those retransmits repair
+> actual sequence holes, then that means there could be real packet loss
+> that the connection never reacts to with congestion control. That's
+> why tcp_try_undo_partial() checks for a non-zero tp->retrans_out and
+> bails out if that's the case, rather than actually performing an undo.
+>
 
-The EDID of that DELL P2715Q (edid-decode: EDID 1.3, standard timings
-include DMT 0x45 1920x1200@60, GTF range limits 29-75 Hz V, 31-140 kHz H,
-max dotclock 600 MHz, no reduced blanking flag):
+That also explains why tp->retrans_stamp is not reset to 0 there.
 
-    00 ff ff ff ff ff ff 00 10 ac ce 40 4c 35 33 32
-    1d 1b 01 03 80 3c 22 78 ea ee 95 a3 54 4c 99 26
-    0f 50 54 a5 4b 00 d1 00 d1 c0 b3 00 a9 40 81 80
-    81 00 71 4f 01 01 b8 ce 00 50 f0 70 5a 80 18 10
-    8a 00 55 50 21 00 00 1e 00 00 00 ff 00 34 30 46
-    48 46 37 37 48 32 33 35 4c 0a 00 00 00 fc 00 44
-    45 4c 4c 20 50 32 37 31 35 51 0a 20 00 00 00 fd
-    00 1d 4b 1f 8c 3c 00 0a 20 20 20 20 20 20 01 ff
-    02 03 3b f1 55 61 60 5f 5e 5d 10 1f 20 05 14 04
-    13 12 11 03 02 16 15 07 06 01 23 09 1f 07 83 01
-    00 00 6d 03 0c 00 10 00 00 3c 20 00 60 03 02 01
-    67 d8 5d c4 01 78 c8 00 e2 0f 03 08 e8 00 30 f2
-    70 5a 80 b0 58 8a 00 55 50 21 00 00 1e 04 74 00
-    30 f2 70 5a 80 b0 58 8a 00 55 50 21 00 00 1e 02
-    3a 80 18 71 38 2d 40 58 2c 45 00 55 50 21 00 00
-    1e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43
+> Do you have a sense of how the connections are performing an undo
+> operation while there are retransmits out in the network? Do you
+> happen to have traces or packetdrill tests for this case?
+>
 
-Where the support is only a guess, keep the plain DMT mode if it is
-within the sink's range limits and only fall back to the reduced
-blanking mode when it is not, or when there is no range limits
-descriptor. That keeps RB for sinks that need it to fit their pixel
-clock limit. EDID 1.4 sinks that explicitly declare reduced blanking are
-unchanged.
+I don't have packet drill tests. Jian reproduced this by introducing a
+partial ACK
+and observed that tp->retrans_out leaked and then the connection got
+a premature ETIMEDOUT on the next retransmission as tp->retrans_stamp
+was stale. So the main outcome is the connection dies long before it should=
+.
 
-Signed-off-by: Eriksen Xie <xiaolu.xie@intel.com>
----
-v2: Don't nest drm_for_each_detailed_block() in drm_mode_std() (Jani).
-    Look up the range limits descriptor once in add_standard_modes() and
-    pass it down. Rebased on current drm-misc-next.
+> I am busy with other stuff right now, but will ask an LLM to try to
+> figure out what might be going on in your scenarios, and write a
+> packetdrill repro test case.
+>
 
-v1 review: https://lists.freedesktop.org/archives/dri-devel/2026-December/627582.html
+Thanks please let us know if you find a better way to fix this?
 
- drivers/gpu/drm/drm_edid.c | 43 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 41 insertions(+), 2 deletions(-)
+> Thanks,
+> neal
 
-diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index cb1e9e522..803fee668 100644
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -155,6 +155,7 @@ static const u8 amd_vsdb_min_len[] = {
- struct detailed_mode_closure {
- 	struct drm_connector *connector;
- 	const struct drm_edid *drm_edid;
-+	const struct detailed_timing *range;
- 	bool preferred;
- 	int modes;
- };
-@@ -3402,12 +3403,20 @@ drm_gtf2_mode(struct drm_device *dev,
- 	return mode;
- }
- 
-+static bool mode_in_range(const struct drm_display_mode *mode,
-+			  const struct drm_edid *drm_edid,
-+			  const struct detailed_timing *timing);
-+
- /*
-  * Take the standard timing params (in this case width, aspect, and refresh)
-  * and convert them into a real mode using CVT/GTF/DMT.
-+ *
-+ * @range is the monitor range limits descriptor of the sink, or NULL if it
-+ * has none. It is only looked at before EDID 1.4.
-  */
- static struct drm_display_mode *drm_mode_std(struct drm_connector *connector,
- 					     const struct drm_edid *drm_edid,
-+					     const struct detailed_timing *range,
- 					     const struct std_timing *t)
- {
- 	struct drm_device *dev = connector->dev;
-@@ -3473,6 +3482,21 @@ static struct drm_display_mode *drm_mode_std(struct drm_connector *connector,
- 
- 	/* check whether it can be found in default mode table */
- 	if (drm_monitor_supports_rb(drm_edid)) {
-+		/*
-+		 * Before EDID 1.4 reduced blanking support is only guessed, so
-+		 * don't let the guess replace the timing the sink listed: keep
-+		 * the plain DMT mode if it is within the sink's range limits.
-+		 */
-+		if (range && drm_edid->edid->revision < 4) {
-+			mode = drm_mode_find_dmt(dev, hsize, vsize,
-+						 vrefresh_rate, false);
-+			if (mode) {
-+				if (mode_in_range(mode, drm_edid, range))
-+					return mode;
-+				drm_mode_destroy(dev, mode);
-+			}
-+		}
-+
- 		mode = drm_mode_find_dmt(dev, hsize, vsize, vrefresh_rate,
- 					 true);
- 		if (mode)
-@@ -4025,7 +4049,8 @@ do_standard_modes(const struct detailed_timing *timing, void *c)
- 		const struct std_timing *std = &data->data.timings[i];
- 		struct drm_display_mode *newmode;
- 
--		newmode = drm_mode_std(connector, closure->drm_edid, std);
-+		newmode = drm_mode_std(connector, closure->drm_edid,
-+				       closure->range, std);
- 		if (newmode) {
- 			drm_mode_probed_add(connector, newmode);
- 			closure->modes++;
-@@ -4033,6 +4058,15 @@ do_standard_modes(const struct detailed_timing *timing, void *c)
- 	}
- }
- 
-+static void find_range_limits(const struct detailed_timing *timing, void *c)
-+{
-+	struct detailed_mode_closure *closure = c;
-+
-+	if (!closure->range &&
-+	    is_display_descriptor(timing, EDID_DETAIL_MONITOR_RANGE))
-+		closure->range = timing;
-+}
-+
- /*
-  * Get standard modes from EDID and add them. Standard modes can be calculated
-  * using the appropriate standard (DMT, GTF, or CVT). Grab them from EDID and
-@@ -4047,10 +4081,15 @@ static int add_standard_modes(struct drm_connector *connector,
- 		.drm_edid = drm_edid,
- 	};
- 
-+	/* Only EDID < 1.4 needs the range limits, see drm_mode_std() */
-+	if (drm_edid->edid->revision < 4)
-+		drm_for_each_detailed_block(drm_edid, find_range_limits,
-+					    &closure);
-+
- 	for (i = 0; i < EDID_STD_TIMINGS; i++) {
- 		struct drm_display_mode *newmode;
- 
--		newmode = drm_mode_std(connector, drm_edid,
-+		newmode = drm_mode_std(connector, drm_edid, closure.range,
- 				       &drm_edid->edid->standard_timings[i]);
- 		if (newmode) {
- 			drm_mode_probed_add(connector, newmode);
--- 
-2.43.0
+Regards
 
+Jon
