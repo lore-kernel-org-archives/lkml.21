@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497647;
-	b=R/vt3RgVBPpvXTUAK08EKJeimKsNWA3IyGdndveifvMcbe/GB1Xk5oYHBEymkkCYPbhK
-	 JHR9OqBvcXNncEzmndowFn+gfNXBb8yNNenz6kKV/Hlpe7Gw4gkfb5WVNpyDANaUbvqY4
-	 bePietXTgF2hJ8ugIOGl2JHyqK5U6K9h+pnA+Y2RyPqSdxsqXJbm0nmiXbUpNliQkbAAm
-	 vT18ancqqOGSVSrnAyXZuvBRRJ3ZK2yYYI7kMKF9d0bGOk6IpOBbf2LzDaBWfq5yGBTP2
-	 4FQEGIaSGlp9BD7i+rBFNkDl0NvagLLfXHBig+hToQmWsGwfSXBL1rUr414hRjumfCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497647;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YJ5xkpI7xF1mLv2/8UqlbSQc1stmu8zv+KK5J0+HnI0=;
-	b=NBlp4ES2VGdePBYLfzUa8RZXXV/ohKohb/ErYY2W+irZOtvBOoi3sQUNQNKqjv+PQqUW
-	 1kwjEst2Ecw4/5wynuY6fxu/h+M9DP2SXP/QvdMJRz3z5JwwxMIg6IzCNOjzhdmWNeayl
-	 eafgMz9YxitTVHFwqkn0+5O8Ov0TeOsdIXjUtCf6qvLZrLzZNAwlFvnVYmhUL5jgBKyNB
-	 DWs3+xnDaii6k+gnmpJtv7Q05E5SP5+Rr3T17VPbhhK8ejoa8l+II90QajpHJPR4aHhdk
-	 Sg7w/EzpsOcs2VQqNB++wTaVbSvoeKJ0t++nb8KvJY5gVPP/HtW9n71lOtpVgHgxUYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhW2wv7x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797497691;
+	b=dF+tTxn/Aw8XokGBwaeBLmREgK6OV81zPR900EyIzrW7xvsq5H4kaR6mSzvfMozgHhU5
+	 EQZBLw6Sb6juwW2Tz3k6ZrQnbLCQQ8ameqgIT+Ff64HgeC3QesqrzIiILW0NI8lDJi7dC
+	 YMz7pJAwYxHrgeV8krjiT2KEJOg7MTvdf3o0aeguN9MzVyjKWQgrRKbVhyBzowgZvwtF6
+	 qp0IPWPYIwvkT+gqBKtmtxkf6QlVERCg2sJpTGlSwHUiC/5mwDNgD2KTmKS4SutAr4AUJ
+	 GupUFB74Zc0XZ6ufNfziZwamk4Q91GvULUFLNjWVaQKRHZmJrfTBdUcvo7vkfjNhXMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497691;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZqiwdtyabbYX7DwdsXEJCPUV8cueXXHgLty10jm21IQ=;
+	b=nnENRwFfznTIP2KmDao4+8z+D6Upt3syUv43CezWm8aF1JSpXajLHq6GK/XN64km21qx
+	 UoDsfR7kB/78WiK7gxXHEi0aopEYt80IDnjP8MxOjOILq5DtIblqFJMpmbfKAYcz8Fgsg
+	 SsTJKXhgsNY0Fxa+NgUbW9R9ANhrSoKyznpFTEqgo3wlcPcpqJQ/N6IwGx4OYPMwUp6ff
+	 u3woDjz7BazJ/tjTXNb50JcL6KwV+UvRxSYNwVnj5yTbBUNrs4+yAe+JccBNFH/oHWbDJ
+	 XhI+3h2Bfo4AcjTQ+R0vMLCTM1Y7k85nuNmzADpdOJA/L34U6s4t0qco/3HDnYLx0PA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=moxa.com;
+	spf=pass smtp.mailfrom=moxa.com;
+	dkim=pass header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=V6CY6JMN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.70
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11012070.outbound.protection.outlook.com [40.107.75.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8B6606A339;
-	Thu, 17 Dec 2026 08:54:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90544606A680;
+	Thu, 17 Dec 2026 08:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90544606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=moxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=moxa.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhW2wv7x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD2A1F01565;
-	Thu, 17 Dec 2026 08:53:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497647;
-	bh=YJ5xkpI7xF1mLv2/8UqlbSQc1stmu8zv+KK5J0+HnI0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UhW2wv7x0fz8yCAZrVVeANkIf2bR4Zax98MHuRrKIFFsE/NdOs4ny3MOqO+DEstMF
-	 Pgmnq3RX6PtuP2xHknvePZWOrun9ajqxRGVj2M7HzWJuCG0J3Njz7CX/0+LfoHoO0w
-	 gQz3tJTjJ+Ywq8AWssChAd6uzGFWS6xpAW9OQPmRT8G4VXHcL47p7FM060nWNzwZeA
-	 bvODBp97uA2dG6eLnaJ/NOXiVXjaiedQ831dXLVkP5f9ZgR/JIZyH81SN1CJJMqZ56
-	 c30Joo00yt45z17qTBY0hVFzYx5aGw9v1N5bFgnwJbR8IZPNSWfYnjwbVBhgRJe44u
-	 luOCk4MoLq3Kw==
-Date: Thu, 17 Dec 2026 09:53:50 +0100
-From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hongfu Li <lihongfu@kylinos.cn>,
-	Jinmeng Zhou <jinmengzhou22@gmail.com>,
-	Mina Almasry <almasrymina@google.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Andy Whitcroft <apw@canonical.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
-	Guillaume Morin <guillaume@morinfr.org>,
-	Yang Shi <shy828301@gmail.com>,
-	James Houghton <jthoughton@google.com>,
-	Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
-	Hongbo Li <lihongbo22@huawei.com>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Andi Kleen <ak@linux.intel.com>,
-	David Rientjes <rientjes@google.com>,
-	Joern Engel <joern@lazybastard.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
-	linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v3 21/33] hugetlbfs: seal SHM_HUGETLB files against growth
-Message-ID: <ayOjHh1nQCVdbKVM@localhost.localdomain>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-21-c58829b0625c@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=V6CY6JMN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IdYQwOp3G8Dg6aaRAIVn/4+Q5iUt88sTZyuT6uct6NiGb7RahRRtKANlMJX8RQ/uYAra6vhxODWt5cPQylpCTMnqxZZD9zFtnxlJ06WJt+49vJqyLpg0lVRmkuukarOvisdl3yYODRD54XmyCej2vtBhBOW1CZXRLU5A/YpCoCJJiCr4v+GHBg7SJ7zaGW7LWRW66fbdaIdWh6ToVNaQSfgS+m9wdLpUqp73h00kfHBMPfUsfselHDKQ6ShT8TfBHyfQ8hjxyemePnMSkLi2A3xui28zXF0sF+nbUTPXYxXk431MjiyereuxswKD3dbUOYy35Pw4+Xox4ykyTm523g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZqiwdtyabbYX7DwdsXEJCPUV8cueXXHgLty10jm21IQ=;
+ b=uNkp90TcEZQYTAk8lijAtiP0r7a5wgmE61NVTccrIado8rhGMK/BkAiVzTr2KQIj0PK14Z/uGpHB3DEy8CIgDhig8DKwpNyX+lBcdFQaPYk7g6EU++HpIQIAFNQnUKi911ZeJfhFqyCiA0RqZyZuRUEpnn31zAc7t5GQEcm7qQrN90LERyGxdyJyf2dbzCOyp81mIE8bD4QnlUj6Nx44M+Y0bb5KJf/2ufUDGImwiw7kFm9sNk4rhHJs9OzfnX2C575h2s24myvP3pJAHUBUT7+D4VzndB7GKSu1ry+kkxE/f/Z+1r47Cfyv1Ox/aX+dntO7UrrTHS3ZkCySi96jOA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=moxa.com; dmarc=pass action=none header.from=moxa.com;
+ dkim=pass header.d=moxa.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=moxa.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZqiwdtyabbYX7DwdsXEJCPUV8cueXXHgLty10jm21IQ=;
+ b=V6CY6JMNM9ZGYp846vbXH9yYa8PUvXMVOCAsAk/ilRq2GaNV8Us+sXf4xQKRdYKkv74nAfzXE47C2J9ZIPaObnCDrTOAprkZyqR+zJ7dO8QUV2UpGpfdONq0k5NJVATc46Jx7lHEWfi0fbPyw6zl7qqVVLp77zL7xWy0VCsfZ3M=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=moxa.com;
+Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:2a6::8) by TYZPR01MB4428.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Thu, 17 Dec 2026 08:54:45 +0000
+Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ ([fe80::9fb0:b4b4:bb57:e95f]) by SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ ([fe80::9fb0:b4b4:bb57:e95f%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 08:54:45 +0000
+Date: Fri, 18 Dec 2026 00:54:35 +0800
+From: Crescent Hsieh <crescentcy.hsieh@moxa.com>
+To: Oliver Neukum <oneukum@suse.com>
+Cc: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Fangping Cheng <FangpingFP.Cheng@moxa.com>,
+	Epson Chiang <Epson.Chiang@moxa.com>,
+	Eddie Lin <EddieSY.Lin@moxa.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/7] USB: serial: mxuport: use usb_control_msg_recv()
+Message-ID: <ayQTy4qdLm1VtWVY@moxa-ThinkCentre-M90t>
+References: <20261216170013.11132-1-crescentcy.hsieh@moxa.com>
+ <20261216170013.11132-2-crescentcy.hsieh@moxa.com>
+ <65070029-f2e1-4a4c-a9b7-31fe2187e7b1@suse.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <65070029-f2e1-4a4c-a9b7-31fe2187e7b1@suse.com>
+X-ClientProxiedBy: TPYP295CA0034.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:7::14) To SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:2a6::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,53 +98,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-21-c58829b0625c@kernel.org>
+X-MS-TrafficTypeDiagnostic: SEZPR01MB7265:EE_|TYZPR01MB4428:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 6e2bda31-e040-4eea-8176-6ebeb30ac5fa
+request-id: a9f3c417-ab1c-4f29-b2ed-08df5c1b65bf
+X-MS-Office365-Filtering-Correlation-Id: a9f3c417-ab1c-4f29-b2ed-08df5c1b65bf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|52116014|10067099003|38350700014|4143699003|56012099006|22082099003|18002099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	i7vvMWw4BtqBlCsPZaQlifacYhz8n3D711CCuk5RfbygGTdf/eD2sjGMa8Y3re3yqFkKeo6MMIeyqdo08Wkj+GdhKTUqIsmxHsUDB6tylOaHsHNrcyuj2Gz9XYd/sGCrqOTLxLMz5LLcAeSf1Ns34SkdySKZnjRyAtEnLTkVd0LplAYoEhi2pawAXUv1bjD364XVpP44a4+5/iHb2Q1FlKnvRSIvbdPD20dV1SSr+5aEY2W2X6tORvF4YocngHNMUxtlTOjE6ZaPs3Qa2FS4lCSQY6TOad6ilahUneCHnq02DyNbPCi4RaJGwjmrJjRoOf062LfieWQnS8hSgruKFUPFsTaQsv35afbgsEenr3ysUihl4HjvWP97S34+vx6wvEbqkIXh7JyRNSX2QBjlVoYV/ez1TxCiZzVGFa/b5S2b+l35no3Ar+ZUAwlL2lELgxD9YnKj8j0EFmS/aFZ1WaGP+7pOx5La4KJi/vbpVJUfsXadou+rHZcM4kV6XMNg/v92YPmWTRMpjPTyV8eMyGeYeV0u++LekoryJcYxR87S4Nft0V+cwTJnyUmFM+rA7ZNO1At0NQPr3gklNZLKUrAWKUWGFslt73/7jXBLbMaCDTJKRq5IHqOp+4RLZ6IZoS1z13BobEL99AS1RkkgYcstVrwow3kmquCJflch7WwSexD2Q4NVFlrj/0MIWjLaWgYAFzq8gdSyeCc2ah9cAgecW183AQ8hj3kMSpZ0zgQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(52116014)(10067099003)(38350700014)(4143699003)(56012099006)(22082099003)(18002099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?y0O9WOF1MCPFd0pN1lFlGTDgujAfhJmATApqxxCG/RwHHFzw9lc5yZ0IX/iL?=
+ =?us-ascii?Q?hGlIzZI3Zne+QTMQHm3QMAYJv5rprIo4Y6g7YJGqJFU7m4j3ojn+WaQX6ZDe?=
+ =?us-ascii?Q?b1T9BvtyM0OFPhiBzI+hFYJ485GjBrmuAjvEX3dQh/AJGCXsSPku05rXeXdx?=
+ =?us-ascii?Q?ycUXoFyiKji2ItXxg3DXNztM1uV5UeapxXlugXllyFlZ7gP1xA04fVSOMO+8?=
+ =?us-ascii?Q?Wi5MgFC0ACqf8sf7oCuy5TNuz/4I7E064K8uULqaSU7GWpn1cJdMsrhAT0wq?=
+ =?us-ascii?Q?Fs9SSc1BRc+gT/NE8kuF+uXfmQnDfN5iqNXz4WFVLdBG/Q6DcRz5HEHQ7+QA?=
+ =?us-ascii?Q?Etxe7PcQw0RItm6N1ZWzI4JjDVPedtkIyBlvDgT4ayb0fhMQBcNyjOn4+6KN?=
+ =?us-ascii?Q?itgEIQKanDmPdJRWQBh415Mf/hOwD46B66u2EDCsRIR6TWT2Lxvu8ZlF1alU?=
+ =?us-ascii?Q?2Gyt37p2u/4UY078fmowOCtbuxOVBpcHWaM2yISj5SZGwi1Ao21cAuU3Qps3?=
+ =?us-ascii?Q?aYL0Gn8xX1INJgT/ktu653tQS9AigTPQlPT3aBSs5YkJgyMGJWdPzgJLJu9/?=
+ =?us-ascii?Q?2FdtQres4rBKe8SfCeIsnnwIs+o6g45hMzRCYxEJl/4n2extXLH5ZnSGrdcO?=
+ =?us-ascii?Q?yoBb/JLyWpy7a2NtsX/ySD5iCWOVRqG5PUHn9m/GvrxUR31A46rRVDXd5HWH?=
+ =?us-ascii?Q?9J1ApeRiig9dKtQTVSJqQ9dFMGCYE1VjRnv/YnRU8BrTi5492UjSngkdVKd0?=
+ =?us-ascii?Q?yy16nMXR/9BoCHpnd7NyNdiGLXIRVaZOFGwCbHSoflRwZ69SgMKHk8CFTFI8?=
+ =?us-ascii?Q?o++qzP0bkMBPqWLPhKM1QLrsT/6QVJzhbVp68Jqewcf0/pi1FhRo1W4+S46T?=
+ =?us-ascii?Q?yCMWi/Jo1kuYfEMRhgBRpgmv6rpCxNNOb/FT6AoNWvhCZ6CdgX23M7SuSz4F?=
+ =?us-ascii?Q?FEg65QzOU8b+P9bl/tOgxMxsIqF17T9O/EGStF94ATyRc8I/5cki3gZXPMrv?=
+ =?us-ascii?Q?1hG/yPGKwRimWd93OrabHXZ67Jgt6ZEgP42GUjqxqeYPonNsAx42ITrULibK?=
+ =?us-ascii?Q?jZYlEiOgTan/VxnhxVIF65nj6DffW/eEiuehvS1WmiFKHcpWrdfoG2XUj9ht?=
+ =?us-ascii?Q?hfHVZTrSe7GSQunDbj57ONHBTGKGen8HKPMjq5A7pSR0xIQ6s3Ud1Mqnb6ju?=
+ =?us-ascii?Q?tjzguLGbLaKEX1cPLBsDNrTczWhF0WPZjuK62QyLM9CVf4adywwRQBhjLjIu?=
+ =?us-ascii?Q?HbLem9m14P7gcWNjp14cAuAY4qTfiKGHX2/ACRo8rTp4h3irsDA3UIGxv4lU?=
+ =?us-ascii?Q?F5ufrs+n4ke0ekrkdOFdb7YIJRyFAU/8BT4kJ1ZW6Fx0Lf/wbcEZeLhXrRAf?=
+ =?us-ascii?Q?Xf9i1fdHL2svVw3X6V3WEab31zlaFFxEjcZwUR9s8ZIY8II34V2gfvd8WjA/?=
+ =?us-ascii?Q?FqHI4LupI0Dwzw8vAeMj8gv5CSp/IN4ZQfUvY+Qk9JIfLq6kCoxb4/2671Ik?=
+ =?us-ascii?Q?eAsXYmLecoFy7EqxPf2+RXZDyfsH0O/UpWsgomHJrOtC9p2J2zkjKahkH2K2?=
+ =?us-ascii?Q?KQoEAiKYLkAi/u17TyG+1E1/V1uc24U59F9ydsKI44/51bXsJEZOoEkScOOy?=
+ =?us-ascii?Q?pdFjZDXlisFahUhiDGGEIdZYkV4asAOGMQ+oEZKVqLKw+rYdEg1uTaHXzN/B?=
+ =?us-ascii?Q?/AvbYNbVAepWVqJEa6mKGTg5KqFY7aGZW7IpL5V7pYpzE0SmOcRR57H/4XEn?=
+ =?us-ascii?Q?8y9bEe3Keun5K9+aoiiMUHn596TJ7LE=3D?=
+X-OriginatorOrg: moxa.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a9f3c417-ab1c-4f29-b2ed-08df5c1b65bf
+X-MS-Exchange-CrossTenant-AuthSource: SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:54:45.1995
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5571c7d4-286b-47f6-9dd5-0aa688773c8e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Rur3ya1llEo2D9Xd5s1CImSyNtQgFGOarmEQwLXlJlPMp0VBKkmxDMVJROJRekPUroYguCTiWoGnm/XI8fcg18m6IaNpej0C3EDGvhCHmk4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR01MB4428
 
-On Tue, Dec 08, 2026 at 03:50:13PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On Wed, Dec 16, 2026 at 01:17:27PM +0100, Oliver Neukum wrote:
+> On 16.12.26 18:00, Crescent Hsieh wrote:
 > 
-> The size of a SysV shared memory segment is fixed at shmget(), and
-> do_shmat() relies on that by mapping i_size bytes of the backing file.
+> > @@ -682,29 +670,19 @@ static void mxuport_process_read_urb(struct urb *urb)
+> >   static bool mxuport_tx_empty(struct usb_serial_port *port)
+> >   {
+> >   	struct usb_serial *serial = port->serial;
+> > -	bool is_empty = true;
+> > +	u8 buf[sizeof(u32)];
 > 
-> However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
-> fd obtained from /proc/<pid>/map_files with ftruncate() or fallocate().
-> Also, remap_file_pages() with a pgoff beyond the segment can grow it,
-> because hugetlbfs_file_mmap() grows the file to the end of a writable
-> mapping:
+> Hi,
 > 
->     shmget(key, 4M, SHM_HUGETLB)            i_size = 4M
->     addr = shmat(id, NULL, 0)
->     remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
->                                             i_size = 8M
->     shmat(id, NULL, 0)                      maps 8M
-> 
-> Later calls to shmat() will map the bigger size.
-> 
-> Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
-> remap_file_pages() does not require any privileges, so we focus on the
-> latter.
-> 
-> Let's fix it by setting F_SEAL_GROW on the inode when creating it for a
-> segment. remap_file_pages() beyond the segment still succeeds, like for
-> shmem segments, but accessing pages there now correctly results in
-> SIGBUS.
-> 
-> This has low urgency, and likely nobody ever ran into this in practice.
-> Let's not CC stable.
-> 
-> Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with emulation")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: adjust description ]
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> I am sorry, but this is ridiculous. Just use an u32.
+> Sometimes a simple cast where you need it is the correct solution.
 
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Thanks for pointing that out, I'll use __be32 since the firmware sends
+the value in big-endian order.
 
- 
-
--- 
-Oscar Salvador
-SUSE Labs
+---
+Sincerely,
+Crescent Hsieh
