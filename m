@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535439;
-	b=OGZOzY6n+4dPefDZFMQ/TEkYTouoYJpQpfk1IiLB1Dj291PjW8AcUwKZ+F2GMtezyzTw
-	 mS7yaBz6xbrD7uKn/PUrokvFQXrg9RySnEpR73+9Vmdn0qhQCaZYJyJS1HRm+3r+4JoWu
-	 LQq/UgaKLSylQoE95BIIUPnbsiHQ/s1edyisC+UMLMp9Q1tP6insNyXzPo0KiAkcf8vyE
-	 HumQLvj2b3M8LRpcBn+/mDAPzA/9CbHXfJBjR+apb2GXi7i32SCr9QdsUSeAEOS1s4ADd
-	 zCxFaiUB1AvFoEX1SsQn6Ea+hJ9YwqvPREWR4mWg4F+s8C1WKvEVKWG/kGaauQc8bAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535439;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797535459;
+	b=5ZFz0evHxIIiPZMjqOcTT5n6U1VaQN7AXkztKDwtfeI4r46WtzUtQOTxUxPTmSY/LTCH
+	 WzwfZDH3+1nKUIhU340mBYOthTrGo6RKQ3OqFHN1/O7XfbLJGc2X8Sws67u7bnr46VAEJ
+	 QoxZMerz7U4smSGQVtSzA28PgAYog61aG+R9UXjjSefi7CJfhxRgaTjRjaowAkVoC03UD
+	 APpMWZLc/0eDHDFRVCEY9cPyrqhllB2V03uvIFtrr/M4USbLPGE5ahTZa0wO7UNS4Dzgp
+	 yINHqT06jWhz6e/+aW3EeF0yaH2ICsfnaGlvloh6Oqpb0eV87nw8z7Njh+iF1Cnw6gQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535459;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=fWprkjuG50Gy3AOdo5xQ/QYRIwe1opZYI+bWVc1VIZc=;
-	b=G17EfqU3HEUyURZsAsvMU18twPcWsW9cIsHqkghQkjkDiWofbTEHBI+VUEK6HFBWUh6V
-	 hw9vsYFFHa4Ztkrha/F6nQV95SZtUf3VOV0ii+360bB2Vrl3XdfowrCHNhNHx8nMdweAN
-	 hjw81fXQ+7vFcs6hy8X5y3wgQAt+XyuKW2pe4z08tuBhYoWU+f4JHmfB8g3AfgwxkTwW3
-	 aLLjtn8f1/oCIY+2cRx+WOqdwiF0fLU8ibFACrTgS6iEIBI0lxo+DyQchu4KODRNYy2hD
-	 BRMCS3i1vBr1ZcXTysJ8+Fqkqf1Jz0hGBhg/lA7l1bbxAwD5Wn3ioaFbZyDKKXuCaRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MYvXoHAC;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ybt9daKFaQ0vWgI8nnWcxO5DC5Q56hAAttzAW7xdlSA=;
+	b=12vqYoh8xIUk6mMreQdc1EWMmF0HSyGIzUi1xXqZBuTIeboU7+fKkKHzmp4PZq4OLh3O
+	 JfpCbGH47F2qqek+8ahvMIPV9pEd6sAEE6Dv8g8BIWh4bmqU8Bw3bxulYk+34MSa9Lbdv
+	 VQ0U8WEGN+KB+MvjDEaTblH1lWqEwCLIBBdp/ZAjbUJN1yt8bc9P5zeB71u/JU2T/eN3b
+	 rmW4+g78YKqo01r0Q/sfiomLcfV5ij9iZJrXaYzT+NVJV2hicRInGqV4fUMww993f/LIf
+	 PRhWjISoWVGWVsJpyeh6nGU0YNm0ogSGr9DJU7GZ2ia3rtH+tX5MHIqO4EKV+Z0eeJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hs3z4ErZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C305E606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C305E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD95E606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD95E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MYvXoHAC
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b505a2bb1cso1055650a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:23:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hs3z4ErZ
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so1495166a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:24:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797535457; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fhjQSZNeOF+W8HC9pW9fIhdh63oq4TPoz4t4DiNFcMrRpWMPFWl8tzBIVI7DtVxSIq
+         C6SvRt5IwMthujvfHzckNbOp7aK/kDAmR+8nwB3oXYFfdm6/uDgVOW9d+VR0i6XYEykL
+         AzXBX0Dqx7AcYS4tcGdhPBI4GkV+vfl+xc8eaQfbcL2GPr22xuq4/Y6vevCNUOmdv3Dk
+         GuuXrL4SI/sov03lgQPLQcTT66YlQztF25VNosZdPFhLkxP/77Iqgp/hCWtm7VExi+Kf
+         mA/w7NY7YksFp02ShC7ivs8gQbJBu9KF7BQAVWhtDx/U6iyn1RjzRNX9/1yueaNOI7PH
+         Ufcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ybt9daKFaQ0vWgI8nnWcxO5DC5Q56hAAttzAW7xdlSA=;
+        fh=QPDYRmtUVs9BmPKsZ7owUb8vDB+hs1v3NXYinkZEXgo=;
+        b=ewjCB+0sfrpkvJvybc9w67plmL9NqCbF5AVNV8smHZ3IG6Ma0SX2xtMHEdSqbEH5IL
+         +/GUmLPN06NcMh7XuEeRWCBhkt+JKLngZ11qBj53wQ1iKn7tEkhCx/FNphpTsMAhR1xA
+         3e8hfDCaOMrqfxBX1/ztEh+Qnrg3ZPUpgojaDyA4yPl7diSmax1KTbTjWS3xsbVqF5nh
+         Rxvxb9XW9hq6kVo6ZnNe80T5/7Dj1NbpWnKE++X+VN7G6MqPIu/Gd7GxnfN+7xZ4dwVw
+         TCmdRraTu3IQOtqY1woAjdXZk2SvMBYtI5cdfmbn8IaSdv49VsYokHGHTRVlv4NyGHbU
+         Fjwg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797535438; x=1798140238; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797535457; x=1798140257; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fWprkjuG50Gy3AOdo5xQ/QYRIwe1opZYI+bWVc1VIZc=;
-        b=MYvXoHACVVGNPFdeVqGV8SD5KVUFUypUwbvthZjCFs2yVkBfdNgzzkh1c0rsRnqcin
-         Um7alO1aAN9kmPHCqt4huWrJ2FNlJ2ByCWnoCZXXgKJwZCDzsr0IxQKyj+TFZU5t0VwW
-         xE74Cqu67z8eceZw4CVw8NzyumGfqmaXlCEvnKkGT+ZMrzOzUlyONHw1NlhSZBTRMrpT
-         EhfgaklkeLJyjaNFXzvsj5fT1TP0UZ+dI7z7zaWbB7kVKkrdHicQqcfCZQzyyqHGIDYj
-         c1UhPetZAKkgnZ8jTkyJIbD7oWok7gntTjjzr+8w5N52m4Fg/8H4RoGd1FZfwJYghpqV
-         UW9w==
+        bh=ybt9daKFaQ0vWgI8nnWcxO5DC5Q56hAAttzAW7xdlSA=;
+        b=hs3z4ErZHTT1Jpnhg0fA8YGJcE+xIEuJHC1MAexs8y5EO5Kls19olIKE/etWgoYGG0
+         fRsME1Od/foblIQLf/14iM+FgJ59ScyJwO6VyL0ocSp6Ijhk+/P5r86KQsMYRcFTxUXg
+         bacUJjiqJbhOuY9HotvNQjrPuHPnIgYWL9M3xjqxFSQtqDUiGVNWf+Ki6BNrH5Q74jcn
+         P3jGjr5Z5QVEtlwA2tTIfC8RZmJonuxMJVhihUgluqZ4vlnbZNPnlBsPaYJ606J45hzw
+         p8iqq8gYObhfrjL5qCw3biUCMu671K9ISfLfnStHBz7022vo+yBsfe5U3xyKwYgSnhtu
+         cHUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797535438; x=1798140238;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fWprkjuG50Gy3AOdo5xQ/QYRIwe1opZYI+bWVc1VIZc=;
-        b=hGqd4ATcYBx70JEqRYpA+dgtG5a04nSq6AcsU0WYepPc8iDGgICnetgZCzds/rOoa4
-         ondOdDgydvsZaVSHyUYWwfqOR5ANgv1JbvBmHs6T2zR3kswE61b/SUtw9vViu1QTrDw0
-         17CQtIjMwjC4AIkhBdey2Qn+DUp3PE5LM/FijsXPsIe9c5B5iLZF8B0AAukL6q65UtfW
-         4MhQh4D7BUvvnjiCWeC24PXSIKaXJAlN4WjCSG/57r4s8S1xI8q8/OnwcDG45Y42jrhB
-         M3Ja1RSqJNG2VF2HbbySMQKyJ7BM5VnltREs111EcN41n47qcqCgV0q4jigldW5g8WUy
-         QqhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHl5YkAFcdUU1cG5x9g0PSl2iJEGcD7BDwDEifA1g+GR8PZ9pGV8V9aOjwiGEq4GXCQX8jugGgL1oXMFb4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKby3g5pjUbuxO0oVbnMoX77kxHc+dTnVlm33niKkf1LwVRkm3
-	ZA15tWjSTeTXJTaJlSarMXPfauRFTTZRFg7UEET78cNZgTpst9z5xR38lwRUb5Yxdb3+VkunMND
-	lVQoWux7LYlkLc91ptD/3C8OIO2aPIS5M7w==
-X-Received: from pjblb6.prod.google.com ([2002:a17:90b:4a46:b0:3b4:f698:72c4])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:48d0:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b9701fbfdamr1807982a91.23.1797535437846;
- Thu, 17 Dec 2026 11:23:57 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:23:57 +0000
-In-Reply-To: <20261214082234.52772-1-zhugl3@xiaopeng.com>
+        d=1e100.net; s=20260707; t=1797535457; x=1798140257;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ybt9daKFaQ0vWgI8nnWcxO5DC5Q56hAAttzAW7xdlSA=;
+        b=av0zXwDmvZmSaj9P3O2REkR2Pl9A1P7nk0pOZCq5a03qweklCYj89Df5OVFWI5jwnp
+         xSFQVmcXcklEYoVw84razsVtkIM7QmFzCdfPccFUpD0ObmVMPhk6V7VqUBFq1+GU2PP9
+         JjOZzJDVxWifEK83khNShHqogjRYJAGl+MqYNpEOAbKYx5KvkGL/xgFvp5U6Hbbmxyx2
+         xob3RwQyT89bM8wur4UdloGOl5u3jBfKQPakLflYntTn8ZVZkA1Xd7cmBP3dJ2rVlNUO
+         evv777BQzUE5eCCIGG5y9wifYjNY8pOJEWgSic4+iRRVPT4y0r9TS8TgYSuyoYwqI1iV
+         fMzw==
+X-Forwarded-Encrypted: i=1; AL+hErFfQSy0gbIgr9GFlHBaYJe3yTTvxiZak3qaLV+R4PA+d+VkqgQzxyP4NJIyQz9hoRHCbQ7IXBMjlCpmZm4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdMygxfzNX8ZihiKp2aknS3psqELgKVCoKzkeSHOcncJ1/6sIo
+	J9dZ5oUNVOcA0CliF5oVX4vvz5HwkMlsh8/1WdftIv3OFtzxSnnFydtPw4KkhnhtfWXcr7d80Lt
+	spxuTeXYiaTGPZNHLgGVME8MFiJAzEFU=
+X-Gm-Gg: AZFdTZfYg07/hN+cYh7d5RxUpJ+TJK+sCYTT9+fVCtaxePgtWNnfdi8WSmxZP1bv03/
+	eBrLSb0mM/Hito54kw4BA4thWRbAdLcdHN8vjGbx2WGxDC3lb7tGfcV31ReBZOqd6CNpf5Ljon7
+	mMxREaya2FoVipWsBCE3/VXkZvWKA3H016n8GMkZ2JIkThD230nSg+sIKjhlDOXDWFjBZno2ZK5
+	bFJTHL6PVd8nm2tCVAYnAZY+IDy52HqPtFA4iK4iw/YhZfHz6Fz7JBqAw/ZGRJNjCsXB1bZjm42
+	+TxU5CBbfVQHFzQxIvaOBxa7XUHu3ODXpsnsgxPeEMhWIaKb2bceiMszTnqjD2F7ifOmAX8YknE
+	UoRzpk/SmCMcDSz6WT7bzjHA7NbAO+lJEWtx2smFqPQjBBvzal+Uuzki8xj3QG/t4mvC5li4aue
+	1h6xg=
+X-Received: by 2002:a05:6402:1585:b0:6c6:2dec:7017 with SMTP id
+ 4fb4d7f45d1cf-6cb348bdf9amr1853555a12.14.1797535456720; Thu, 17 Dec 2026
+ 11:24:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,33 +103,119 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211101645.1859675-1-zhugl3@xiaopeng.com> <20261214082234.52772-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217192357.1498036-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2] efi/cper: check the context information record before
- its size is used
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Guanglei Zhu <zhugl3@xiaopeng.com>, Liu Weibin <liuwb@xiaopeng.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-efi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+References: <20261216165236.49641-1-technoboy85@gmail.com> <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
+ <07da5c7d-c883-4fc5-aa93-1c40842b3b2c@kernel.dk> <CAFnufp2KAY00pL0p8p=rj2tgQHxB6TATonKoOtpCjmMWkLAw7w@mail.gmail.com>
+ <883e11a2-6634-4d0e-ba7e-e6e21cecc235@kernel.dk>
+In-Reply-To: <883e11a2-6634-4d0e-ba7e-e6e21cecc235@kernel.dk>
+From: Matteo Croce <technoboy85@gmail.com>
+Date: Thu, 17 Dec 2026 20:23:40 +0100
+X-Gm-Features: Aa3M54q_VMaBKhsgefkqzGeQPu-0ptnKZigE3hbZH5_M1qc6vB1jw62OdSU7lG4
+Message-ID: <CAFnufp1NeUHZ9sV=3a-mmU_NZowr6ecDpKUQdc_vkEf5nx2fkQ@mail.gmail.com>
+Subject: Re: [PATCH v3] fs: shorten I/O that would extend past the maximum
+ file offset
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Ding Feng <dingf3ng@gmail.com>, Paul Eggert <eggert@cs.ucla.edu>, 
+	Benjamin LaHaise <bcrl@kvack.org>, linux-aio@kvack.org, io-uring@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>, Mateusz Guzik <mjguzik@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hey Guanglei and Weibin,
-
-On Mon, 14 Dec 2026 16:22:34 +0800, Guanglei Zhu wrote:
-> From: Liu Weibin <liuwb@xiaopeng.com>
+Il giorno gio 17 dic 2026 alle ore 20:14 Jens Axboe <axboe@kernel.dk>
+ha scritto:
 >
-> cper_print_proc_arm() walks the context information records of a
-> processor error section and takes the size of each one from the record
+> On 12/17/26 12:11 PM, Matteo Croce wrote:
+> > Il giorno gio 17 dic 2026 alle ore 17:55 Jens Axboe <axboe@kernel.dk>
+> > ha scritto:
+> >>
+> >> On 12/17/26 9:49 AM, Jan Kara wrote:
+> >>> On Wed 16-12-26 17:52:36, Matteo Croce wrote:
+> >>>> rw_verify_area() fails with -EINVAL any read or write where
+> >>>> pos + count would exceed LLONG_MAX, even when pos itself is valid.
+> >>>> Such a request should not fail: a read should return the bytes that
+> >>>> are there up to the maximum offset, or 0 at end of file, and a write
+> >>>> should write what fits and return a short count.
+> >>>>
+> >>>> This breaks ordinary programs that read a file up to an end at or near
+> >>>> LLONG_MAX, even with ordinary buffer sizes. For example, dd fails on
+> >>>> the last block, where it should get a short read, and cat fails where
+> >>>> it should get end of file:
+> >>>>
+> >>>>   $ truncate -s $((2**63 - 1)) hugefile
+> >>>>   $ dd if=hugefile of=/dev/null bs=1M skip=$((2**43 - 2))
+> >>>>   dd: error reading 'hugefile': Invalid argument
+> >>>>   1+0 records in
+> >>>>   1+0 records out
+> >>>>   1048576 bytes (1,0 MB, 1,0 MiB) copied, 0,103536 s, 10,1 MB/s
+> >>>>
+> >>>>   $ (dd bs=1 skip=$((2**63 - 1)) count=0 status=none; cat) < hugefile
+> >>>>   cat: -: Invalid argument
+> >>>
+> >>> Err, guys, is there a *real* usecase for this? It's hard to imagine some
+> >>> application just for fun accesses a file close to 2^64 boundary, has larger
+> >>> length and expects things to work... I understand that theoretically things
+> >>> should be working like what you write but IMHO it complicates the code for
+> >>> no practical benefit and only opens avenue for bugs where the shortening
+> >>> will surprise some other code in the kernel.
+> >>
+> >> Agree, I feel the same way. If we could fold it in with existing checks
+> >> it'd be a lot better too, if it needs to happen. Also not convinced
+> >> that's the case.
+> >>
+> >> --
+> >> Jens Axboe
+> >
+> > Hi Jan, Jens,
+> >
+> > Fair question. The 2^63 file is only the simplest reproducer, the real
+> > problem is with large counts, and it shows up with ordinary file sizes.
+> >
+> > I hit this while experimenting with splice() in cat [1]. Like the
+> > existing copy_file_range() code in cat, it passes a count of SSIZE_MAX
+> > rounded down to 1 GiB (0x7FFFFFFFC0000000) and loops until splice()
+> > returns 0. With off_in == NULL, splice() fails with EINVAL as soon as
+> > the file position reaches 1 GiB, because pos + count then exceeds
+> > LLONG_MAX:
+> >
+> >   lseek(fd, 1 << 30, SEEK_SET);
+> >   splice(fd, NULL, pipefd[1], NULL, 0x7FFFFFFFC0000000, 0) = -1 EINVAL
+> >
+> > So piping any file bigger than 1 GiB fails, no huge file needed.
+> >
+> > copy_file_range() with the very same count works, because
+> > generic_copy_file_checks() already shortens the range. And short
+> > counts are nothing new for callers: the VFS already shortens every
+> > read and write to MAX_RW_COUNT.
+> >
+> > That said, I agree v3 touches too much. For v4 I'd keep only the paths
+> > where userspace actually hits this, read/readv, splice and sendfile,
+> > and leave aio, io_uring, the write side and FOP_UNSIGNED_OFFSET out.
+>
+> Not sure what that means, why is userspace only hitting it on those
+> paths?
+>
 
-Good catch on reading ctx_info->size past short ARM CPER sections. One
-issue in v2: size is still a signed int, so for large len (>=
-0x7ffffff8) ALIGN(sizeof(*ctx_info) + ctx_info->size, 16) can wrap to
-INT_MIN and bypass `if (len < size)`. Using size_t size and collapsing
-the two adjacent checks into a single ALIGN(sizeof(*ctx_info), 16) /
-ALIGN_DOWN(len, 16) check would close that and drop the duplicate
-error block.
+Hi Jens,
+
+Indeed it doesn't, aio and io_uring hit it the same limit, just I
+don't have a real program doing that.
+
+> > Jens, I can also try to fold the clamp into rw_verify_area() itself
+> > so the callers don't grow extra checks. Would that be acceptable?
+> >
+> > [1] https://github.com/teknoraver/coreutils/commit/2f424e60d29df6ba0e654bf0354e238ee5ec90d6
+>
+> Yep I think that'd be much better honestly.
+>
+
+I'll fold it into rw_verify_area() instead so all callers get the same
+behavior and nobody grows a separate clamp.
+
+Callers that work on an iov_iter will truncate the iterator to the new count.
 
 Thanks,
-Priyank
+Matteo
+
+-- 
+per aspera ad upstream
