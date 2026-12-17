@@ -1,59 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520684;
-	b=NiSNqR/3tm2A71rI0ZI1y3d0uGlcW4i6Bl3rmil2bDQxlRvm38Ei/USdKv3OmlYow/c2
-	 CNC54ItS/LUN++YCWJv2CFokEU/AgfZm67trM5qS+0HGd32if29HJfmWROsQpuh0eNCyT
-	 rV2grIeSb8wB+N0wPSZZgvNhHW4G9nheVnMPCvPQzkKupklqsB6zam8Eyuvg9xyzFt5zz
-	 NJdFDas6rLga1cXniwKaq/0xlPPLtE40ToE8/PFUrlpOMo6qXHcnzdhOz+WhmcFnbmXeG
-	 Wpcxfnf0YJPtITalNy/01egsPSHxDhgtQBxLOmFpk6cxML+kR7mcy5OUW+UKPfZpKog==
+	t=1797520755;
+	b=rspnfN/UJCFZE7YXf/1zDemHfvsg2JCTZEOmmoiefRvUoa+A3yPvnrERG9UkBI2ksJeY
+	 1duB7oxPYVU0NFyp3ZTM8h+pw9Y3ysVv5XGBpFtVWwqQRQNpFNL8++7/Mbb2aQGjVVjun
+	 WGfSRVoF7Ry9jGFLYebiu7CDEe7adkY+PPhZnPvvgcIndBInoArvGUDXcB8XN9agGeZav
+	 gpvH8V2Vp7Eg/B4nU1T4QhtcmBSzds4lU1Ect0Ktw2zt3PlOPuHVJNyOaGy5hbko4Ifiy
+	 Z43rduxR5yOXoGObaysPTAsxFUO5e+izc+wIW+MvVZ8qlh+nhmFMEKO5FPfHrXizEAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520684;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=wrBQmMI+WbBRvNmtoMWE/Fmf3wx+cpGyDVNUA3bnoBo=;
-	b=TCnK4XMc8NuO26TKNE1zMXcR9zSCnUpxUDY/Z2M6Y6RE/V/e7QWAqeetLhh8QHZWcBev
-	 Jf5zFERi1NiqmDMpE1ue1x8KJ0F2CFQVW7LL++SlTTGUN053AoZtoLkjlcomtJX5TZDVJ
-	 Q63emSXXRK/+3aGp0hTIcgX4awq8ZCDMOwxAuJ0sWt0rWBkpDYTnZ709mRQgzL8aljHwa
-	 ax12fZY4cGnoo7y1Hkg/7998aAxmqpqrF3vIVtsn39xDyVrglZtbaS0TWwWHjhoFyZeUL
-	 +EOF69nENAq4SkJvrzUjkWy2qun8siw7Pb97J81bCrb+RH5KcL4wK+o082Mcz7ss+hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520755;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0IpoaxCKpS+Q0qu2yZgP0ElprRhR7s5V5x7XCQ9o0Os=;
+	b=dQCDpxX6ptakXGGOgPX2dshIAxfieYQMuaymdT6CsLoHkRcG91OayIEw50HNe3iZxwvz
+	 XWxbBoJtCN8axlyNxu9M6UTkLozu2Kdbmk2Z4pVn0X3AyQ8B9N6JBLbAHaOaxFqn+9I9a
+	 WWky5SKXjNlBkMtjIEw8BPHdqZMMpOHxu0OGRkyK4FXDV1LwLmhDFS0QWj+RpxV6rIlcE
+	 Du7FGGgOujxDaCRt4Z0vGiRYTO5HlYi+4Gfh/hFXm5l+vAINzR/LfEcOibQ1ZqVwYn6jc
+	 ky6o9T0+y58Cp571/lqVGr7Yyy7yUe685jzfAxB6K9+0Su8kDHz/0icc3Q3iha82aRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDgRGStg;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=W+gW0jRb;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B03606A69D;
-	Thu, 17 Dec 2026 15:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42B03606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B172E606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:19:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B172E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDgRGStg
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 82190C072A4;
-	Thu, 17 Dec 2026 15:18:20 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E609D604ED;
-	Thu, 17 Dec 2026 15:18:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 18A62103C1249;
-	Thu, 17 Dec 2026 16:17:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797520681; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=wrBQmMI+WbBRvNmtoMWE/Fmf3wx+cpGyDVNUA3bnoBo=;
-	b=lDgRGStgVVrxHfuEeI/mee+2gqNb4XU61GLGugnuMrZXdSLD7VhygYKRan/X8EuP+wsuU5
-	XHRwu+x4o2aNDFVJB5Uez+hLjDfkc9iSY8utcrKYe71SudWsAqCHlO5p4EPO9Reyt5zFBN
-	M79D0HWy6xQ0AlqXRt9jAO4IP7aSUfdtrh1j600w5ocf/3zVhmK9aknGQtYDjZzoMWuLVT
-	sXxUzAppvFeSlVsN0pwj6sdphCjrcoyQmLdxDaefWXE3jpBe/aHP+0C9NEJ+TFgoAnFjro
-	SvYXCOjOoAMERQE2wS0/oTQ9GNnna3PyEbUac+1i7ld4Cn2+d8Vc67I6ngC7Qw==
-From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Thu, 17 Dec 2026 16:17:30 +0100
-Subject: [PATCH bpf-next 8/8] samples/bpf: drop the lathist sample
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=W+gW0jRb
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFFkGh2824967;
+	Thu, 17 Dec 2026 15:19:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=0IpoaxCKpS+Q0qu2y
+	ZgP0ElprRhR7s5V5x7XCQ9o0Os=; b=W+gW0jRb8tb3ynzNgjg65MLR+P3SnzoLf
+	vkJwBw7FxI+SgUhruJxH0xDVsEzzCmMQubB+nU7sfVAAciBLD2xIrtCowrPQGq5G
+	KU6jEufhBqqxUk9bWavLr0VDunlYu4CKVUT5C6IOEYyO5ywTEgn2WO69VcpFHBlK
+	l8saNEz6KDyGmMEKOKRnLcMM9VG2mXwUheh/ZJ0jSqHWCQj2rGZzXeFhWWSTbTQj
+	DwlWXlT8zi/2MyLqGmL6OIobY9q9Fx8dIJDGF18jIzsrGdbPSZrz9cU2aY1iOgrG
+	mxoM3LkV/ESvtpBhGwomtj3/HcDM2fOqCwCQZnRSR9a227BsoWPYw==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwkmqp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 15:19:01 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBYOqP279488;
+	Thu, 17 Dec 2026 15:19:01 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbfrvr-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 15:19:01 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BHFJ0H830474878
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 17 Dec 2026 15:19:00 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 64DAD58056;
+	Thu, 17 Dec 2026 15:19:00 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D0D2558052;
+	Thu, 17 Dec 2026 15:18:57 +0000 (GMT)
+Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.124.210.197])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 17 Dec 2026 15:18:57 +0000 (GMT)
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+To: linux-kernel@vger.kernel.org, tglx@kernel.org, peterz@infradead.org
+Cc: sshegde@linux.ibm.com, mpe@ellerman.id.au, nysal@linux.ibm.com
+Subject: [PATCH 1/3] cpu/hotplug: Introduce internal SMT enable and disable helpers
+Date: Thu, 17 Dec 2026 20:48:30 +0530
+Message-ID: <20261217151832.648950-2-sshegde@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261217151832.648950-1-sshegde@linux.ibm.com>
+References: <20261217151832.648950-1-sshegde@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,334 +91,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-drop_kprobe_samples-v1-8-561ac9b1a3b9@bootlin.com>
-References: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
-In-Reply-To: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, Rong Tao <rongtao@cestc.cn>, 
- "Daniel T. Lee" <danieltimlee@gmail.com>
-Cc: ebpf@linuxfoundation.org, 
- Bastien Curutchet <bastien.curutchet@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b23fd66 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=4HuNaVOIvil690gIaDsA:9
+X-Proofpoint-ORIG-GUID: Bfp9XHE6ToKiAXRMiHmehxSdVlRAXlkf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1OSBTYWx0ZWRfXx/B06eyErxix
+ Xs4mNW5VP3f3cuDfsMx+hM0+aJ+nEYScnan4rSQ6BHN1kYriByI4mDc7d4pGC78X5h4uTqHgaOn
+ FYvl6VOJ5tVmWHEEHe8N10AWKTcF7m0=
+X-Proofpoint-GUID: Bfp9XHE6ToKiAXRMiHmehxSdVlRAXlkf
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1OSBTYWx0ZWRfX6+iIdwvLqTxw
+ Fytt0aQRnuu68lS0ETDJ658oeGzkz2B7SdjuqpZ2kmH/h0BRZ/E7xvPxGyE/ugklfkdveZ7Kf24
+ aSw+JD60a0Ldr8w88nMTPTrL4YEaCDxLuc1jlPcghKN72BmLGr/ojcqhRcdsZBcZEIn+FJDAMcX
+ qVsKon2kUsKXb4A8S9CdxaGWTgpgs1fEgCaO8zpf4FpH9BCXZ2gVZLtjFDogKcluiFVV4YPBgdA
+ wxqEqRtXd99lXSR+/7XGqDhUMfh4l+6QINdxinPcc0eQWAZl84U27aDl0C9xlMvyS4Y4xuaDUCz
+ yk2oyPwcQqonr35fKpKxuog9VlZU1SU3X+hkPWOppCPfCbItoZEqbhNggYMYt6CwvIu4KyUb9Qy
+ OmI+DAZ6QI0wz12hFxuJIU+HBzEqhxJDvPITm81gi26InBiwJLwCBjUj/h+s8XE7yFBrvZzWb8k
+ qYxXsHFZxY/m5HdLJiA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170059
 
-The lathist sample showcases how to measure scheduling latency due to
-preemption being disabled. It attaches kprobe programs on
-trace_preempt_on/trace_preempt_off and record off/on duration in an
-array map, allowing userspace to reconstruct the corresponding data as
-histograms.
+Both cpuhp_smt_enable() and cpuhp_smt_disable() acquire the CPU maps
+lock before performing the respective SMT operations.
 
-The bpf features exposed in this sample are already covered in bpf
-selftests:
-- kprobe/kretprobe programs are used as a base for plenty of selftests,
-  either for kprobes testing or for other features
-- basic helpers (map lookup/update on a simple array map,
-  get_smp_processor_id, ktime_get_ns) are also used in many selftests.
-  That's also true for the atomic increment used in the second program
+Introduce __cpuhp_smt_enable() and __cpuhp_smt_disable() helpers that
+perform these operations with the CPU maps lock already held.
 
-Drop this sample, as it overlaps with existing selftests.
+Subsequent patch in __store_smt_control needs to check hotplug disabled
+state and call these internal api with the CPU maps held across
 
-Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
+No functional change intended.
+
+Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
 ---
- samples/bpf/.gitignore     |   1 -
- samples/bpf/Makefile       |   3 --
- samples/bpf/lathist_kern.c |  99 ----------------------------------
- samples/bpf/lathist_user.c | 130 ---------------------------------------------
- 4 files changed, 233 deletions(-)
+ kernel/cpu.c | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
-index 6bb9a3c31f1b..fd6ae73b19f6 100644
---- a/samples/bpf/.gitignore
-+++ b/samples/bpf/.gitignore
-@@ -3,7 +3,6 @@ cpustat
- fds_example
- hbm
- ibumad
--lathist
- lwt_len_hist
- map_perf_test
- per_socket_stats_example
-diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index 540085e16cc9..58c4a413a89a 100644
---- a/samples/bpf/Makefile
-+++ b/samples/bpf/Makefile
-@@ -12,7 +12,6 @@ tprogs-y += fds_example
- tprogs-y += sockex1
- tprogs-y += sockex2
- tprogs-y += sockex3
--tprogs-y += lathist
- tprogs-y += spintest
- tprogs-y += map_perf_test
- tprogs-y += xdp_router_ipv4
-@@ -44,7 +43,6 @@ fds_example-objs := fds_example.o
- sockex1-objs := sockex1_user.o
- sockex2-objs := sockex2_user.o
- sockex3-objs := sockex3_user.o
--lathist-objs := lathist_user.o
- spintest-objs := spintest_user.o $(TRACE_HELPERS)
- map_perf_test-objs := map_perf_test_user.o
- tc_l2_redirect-objs := tc_l2_redirect_user.o
-@@ -69,7 +67,6 @@ always-y += sockex2_kern.o
- always-y += sockex3_kern.o
- always-y += tcbpf1_kern.o
- always-y += tc_l2_redirect_kern.o
--always-y += lathist_kern.o
- always-y += spintest.bpf.o
- always-y += map_perf_test.bpf.o
- always-y += parse_varlen.o parse_simple.o parse_ldabs.o
-diff --git a/samples/bpf/lathist_kern.c b/samples/bpf/lathist_kern.c
-deleted file mode 100644
-index 4adfcbbe6ef4..000000000000
---- a/samples/bpf/lathist_kern.c
-+++ /dev/null
-@@ -1,99 +0,0 @@
--/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
-- * Copyright (c) 2015 BMW Car IT GmbH
-- *
-- * This program is free software; you can redistribute it and/or
-- * modify it under the terms of version 2 of the GNU General Public
-- * License as published by the Free Software Foundation.
-- */
--#include <linux/version.h>
--#include <linux/ptrace.h>
--#include <uapi/linux/bpf.h>
--#include <bpf/bpf_helpers.h>
--
--#define MAX_ENTRIES	20
--#define MAX_CPU		4
--
--/* We need to stick to static allocated memory (an array instead of
-- * hash table) because managing dynamic memory from the
-- * trace_preempt_[on|off] tracepoints hooks is not supported.
-- */
--
--struct {
--	__uint(type, BPF_MAP_TYPE_ARRAY);
--	__type(key, int);
--	__type(value, u64);
--	__uint(max_entries, MAX_CPU);
--} my_map SEC(".maps");
--
--SEC("kprobe/trace_preempt_off")
--int bpf_prog1(struct pt_regs *ctx)
--{
--	int cpu = bpf_get_smp_processor_id();
--	u64 *ts = bpf_map_lookup_elem(&my_map, &cpu);
--
--	if (ts)
--		*ts = bpf_ktime_get_ns();
--
--	return 0;
--}
--
--static unsigned int log2(unsigned int v)
--{
--	unsigned int r;
--	unsigned int shift;
--
--	r = (v > 0xFFFF) << 4; v >>= r;
--	shift = (v > 0xFF) << 3; v >>= shift; r |= shift;
--	shift = (v > 0xF) << 2; v >>= shift; r |= shift;
--	shift = (v > 0x3) << 1; v >>= shift; r |= shift;
--	r |= (v >> 1);
--
--	return r;
--}
--
--static unsigned int log2l(unsigned long v)
--{
--	unsigned int hi = v >> 32;
--
--	if (hi)
--		return log2(hi) + 32;
--	else
--		return log2(v);
--}
--
--struct {
--	__uint(type, BPF_MAP_TYPE_ARRAY);
--	__type(key, int);
--	__type(value, long);
--	__uint(max_entries, MAX_CPU * MAX_ENTRIES);
--} my_lat SEC(".maps");
--
--SEC("kprobe/trace_preempt_on")
--int bpf_prog2(struct pt_regs *ctx)
--{
--	u64 *ts, cur_ts, delta;
--	int key, cpu;
--	long *val;
--
--	cpu = bpf_get_smp_processor_id();
--	ts = bpf_map_lookup_elem(&my_map, &cpu);
--	if (!ts)
--		return 0;
--
--	cur_ts = bpf_ktime_get_ns();
--	delta = log2l(cur_ts - *ts);
--
--	if (delta > MAX_ENTRIES - 1)
--		delta = MAX_ENTRIES - 1;
--
--	key = cpu * MAX_ENTRIES + delta;
--	val = bpf_map_lookup_elem(&my_lat, &key);
--	if (val)
--		__sync_fetch_and_add((long *)val, 1);
--
--	return 0;
--
--}
--
--char _license[] SEC("license") = "GPL";
--u32 _version SEC("version") = LINUX_VERSION_CODE;
-diff --git a/samples/bpf/lathist_user.c b/samples/bpf/lathist_user.c
-deleted file mode 100644
-index 7d8ff2418303..000000000000
---- a/samples/bpf/lathist_user.c
-+++ /dev/null
-@@ -1,130 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
-- * Copyright (c) 2015 BMW Car IT GmbH
-- */
--#include <stdio.h>
--#include <unistd.h>
--#include <stdlib.h>
--#include <signal.h>
--#include <bpf/libbpf.h>
--#include <bpf/bpf.h>
--
--#define MAX_ENTRIES	20
--#define MAX_CPU		4
--#define MAX_STARS	40
--
--struct cpu_hist {
--	long data[MAX_ENTRIES];
--	long max;
--};
--
--static struct cpu_hist cpu_hist[MAX_CPU];
--
--static void stars(char *str, long val, long max, int width)
--{
--	int i;
--
--	for (i = 0; i < (width * val / max) - 1 && i < width - 1; i++)
--		str[i] = '*';
--	if (val > max)
--		str[i - 1] = '+';
--	str[i] = '\0';
--}
--
--static void print_hist(void)
--{
--	char starstr[MAX_STARS];
--	struct cpu_hist *hist;
--	int i, j;
--
--	/* clear screen */
--	printf("\033[2J");
--
--	for (j = 0; j < MAX_CPU; j++) {
--		hist = &cpu_hist[j];
--
--		/* ignore CPUs without data (maybe offline?) */
--		if (hist->max == 0)
--			continue;
--
--		printf("CPU %d\n", j);
--		printf("      latency        : count     distribution\n");
--		for (i = 1; i <= MAX_ENTRIES; i++) {
--			stars(starstr, hist->data[i - 1], hist->max, MAX_STARS);
--			printf("%8ld -> %-8ld : %-8ld |%-*s|\n",
--				(1l << i) >> 1, (1l << i) - 1,
--				hist->data[i - 1], MAX_STARS, starstr);
--		}
--	}
--}
--
--static void get_data(int fd)
--{
--	long key, value;
--	int c, i;
--
--	for (i = 0; i < MAX_CPU; i++)
--		cpu_hist[i].max = 0;
--
--	for (c = 0; c < MAX_CPU; c++) {
--		for (i = 0; i < MAX_ENTRIES; i++) {
--			key = c * MAX_ENTRIES + i;
--			bpf_map_lookup_elem(fd, &key, &value);
--
--			cpu_hist[c].data[i] = value;
--			if (value > cpu_hist[c].max)
--				cpu_hist[c].max = value;
--		}
--	}
--}
--
--int main(int argc, char **argv)
--{
--	struct bpf_link *links[2];
--	struct bpf_program *prog;
--	struct bpf_object *obj;
--	char filename[256];
--	int map_fd, i = 0;
--
--	snprintf(filename, sizeof(filename), "%s_kern.o", argv[0]);
--	obj = bpf_object__open_file(filename, NULL);
--	if (libbpf_get_error(obj)) {
--		fprintf(stderr, "ERROR: opening BPF object file failed\n");
--		return 0;
--	}
--
--	/* load BPF program */
--	if (bpf_object__load(obj)) {
--		fprintf(stderr, "ERROR: loading BPF object file failed\n");
--		goto cleanup;
--	}
--
--	map_fd = bpf_object__find_map_fd_by_name(obj, "my_lat");
--	if (map_fd < 0) {
--		fprintf(stderr, "ERROR: finding a map in obj file failed\n");
--		goto cleanup;
--	}
--
--	bpf_object__for_each_program(prog, obj) {
--		links[i] = bpf_program__attach(prog);
--		if (libbpf_get_error(links[i])) {
--			fprintf(stderr, "ERROR: bpf_program__attach failed\n");
--			links[i] = NULL;
--			goto cleanup;
--		}
--		i++;
--	}
--
--	while (1) {
--		get_data(map_fd);
--		print_hist();
--		sleep(5);
--	}
--
--cleanup:
--	for (i--; i >= 0; i--)
--		bpf_link__destroy(links[i]);
--
--	bpf_object__close(obj);
--	return 0;
--}
-
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index e39245d9bffe..e7c8ced62ebb 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -2652,11 +2652,11 @@ static void cpuhp_online_cpu_device(unsigned int cpu)
+ 	kobject_uevent(&dev->kobj, KOBJ_ONLINE);
+ }
+ 
+-int cpuhp_smt_disable(enum cpuhp_smt_control ctrlval)
++/* Callers should hold cpu_add_remove_lock */
++static int __cpuhp_smt_disable(enum cpuhp_smt_control ctrlval)
+ {
+ 	int cpu, ret = 0;
+ 
+-	cpu_maps_update_begin();
+ 	for_each_online_cpu(cpu) {
+ 		if (topology_is_primary_thread(cpu))
+ 			continue;
+@@ -2686,7 +2686,17 @@ int cpuhp_smt_disable(enum cpuhp_smt_control ctrlval)
+ 	}
+ 	if (!ret)
+ 		cpu_smt_control = ctrlval;
++	return ret;
++}
++
++int cpuhp_smt_disable(enum cpuhp_smt_control ctrlval)
++{
++	int ret;
++
++	cpu_maps_update_begin();
++	ret = __cpuhp_smt_disable(ctrlval);
+ 	cpu_maps_update_done();
++
+ 	return ret;
+ }
+ 
+@@ -2698,11 +2708,11 @@ static inline bool topology_is_core_online(unsigned int cpu)
+ }
+ #endif
+ 
+-int cpuhp_smt_enable(void)
++/* Callers should hold cpu_add_remove_lock */
++static int __cpuhp_smt_enable(void)
+ {
+ 	int cpu, ret = 0;
+ 
+-	cpu_maps_update_begin();
+ 	cpu_smt_control = CPU_SMT_ENABLED;
+ 	for_each_present_cpu(cpu) {
+ 		/* Skip online CPUs and CPUs on offline nodes */
+@@ -2716,7 +2726,17 @@ int cpuhp_smt_enable(void)
+ 		/* See comment in cpuhp_smt_disable() */
+ 		cpuhp_online_cpu_device(cpu);
+ 	}
++	return ret;
++}
++
++int cpuhp_smt_enable(void)
++{
++	int ret;
++
++	cpu_maps_update_begin();
++	ret = __cpuhp_smt_enable();
+ 	cpu_maps_update_done();
++
+ 	return ret;
+ }
+ #endif
 -- 
-2.56.1
+2.52.0
 
