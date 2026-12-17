@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471113;
-	b=QIvRKu59DJMBmV5KAs5uMM/LuI3G9B/9nIrjz9zpb47XqwMBxuU8esh9nQFJkAgLl0QU
-	 AJxqOh7t/Voh2PB2FbJyuH+rf6Z8yD8NLZ3vmWcgMyeMo+NebED5Yhmes5pC6rYtn2DaX
-	 4K8tywuLy8ItH6XqvccH9CebRkJ2MUsI6/n4sVgYMM6bxfGz0UCitUiRdzXg6JKK0nB3W
-	 4X66EptOyn5PfZS50h4BBfy6glhNSUbM+9WR9UTfqOZ/OyPfoLhlCgi8vU+PzTgphByWh
-	 QFEcqCdreV5GVy5eMzSOP4OCbwdi/H9rhxkw7TUgy26irXzA5RROZYUbT0IViLkhumQ==
+	t=1797471144;
+	b=De5ImgyhDQC2qgJETL1dIHCtX0sdoNKBao2st2KJggSWl6+luRrzfTN1tB2Dz43GqraS
+	 lkgohwvPm3pwYZHWE2e5oKjs318yhtiF+aqT9r4r9jbPdZ9QSnqEGN3ot8wC570U2Fi9P
+	 ygOR/BjT+aahlBz4do8AIAi07+8D/uFimWknTmNm9byDixokm+zKhdeUd7sc+ahalNVod
+	 txdV011pt8+pl1oNXWdQ5N1FCDw/jYEDB6rSwFvmEtI92yjHeR5niYGqmQxjgCYmGWaNz
+	 wkWUweOdogALGnX4pEVzuLmXuxGBujc1xq9dBRzG/fZvbIKM/UtbGPCcqfvwYjTtQrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471113;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-	b=cusW8nTpiRW/Li7jmJzrOp5n2oaKmEdUhKnpurXFK6xzs6jqRAouSJ3F4ykHuppNXbjk
-	 eZSYsAxDujc9gGaO2wSGJteIgN4tUe5U/Pr3OToHdK2NKxZoX4GQ9kV+liNPokk+IsWJ0
-	 PE6vkVemLPxLlm6YgC8heYavIZO8KCPfkTxc4AaKKYvHv1aaj3x/rKKjuvDGUoTg3UmYX
-	 FfueZFcgSaX0tTdueXkpg4P5KjY1cIHBX6Ibnjd+ZPYKQYeeCiz1QG1QmWrmXw1ap+1HS
-	 aEX8X3BXdH2IJncLzVvnIH3ruahHd2KA0987d9V0MeTlVxMv2tRE2TMTmlRvDxY8yWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471144;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=g3cCs0iqe46jLge0dFxB5/T8h89ZNoTABrqYNcCKhaM=;
+	b=dR82dDSL08rDTuS+HVNG8KTBy0NlZlG/doiCtHoixoc/3dusyyjNWwpkFoh6nmfZyXCI
+	 4Q67AQL2NZ8R+eNFoR0PhMsbEw6DL1hUJnm3UFW0VckNbpS14f8rcywGjnI6H0KetrxbP
+	 bKrEJW+X5/GUVqJTXJrgZza3gyHFO8eU4Bw0wjdlGrEARZkuKr0rURLHxv91/TKHdt3bR
+	 VFwp366IBbiJsOCbv0r1VrodPIARpWglXl/V8NfFgTQK2tYJoPp9aeJ15hjn2Oa47MVTZ
+	 cjQkM2iptkGbS3Qo5dYW6ulQbrI/xYEgIB/suPgpdZ2srqmpVQRo1H6Aw3K93h2triw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jusCxrtw;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFYtWt+z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C602E606A337
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C602E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0C9606A31D;
+	Thu, 17 Dec 2026 01:32:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jusCxrtw
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so1589465e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:31:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797471111; x=1798075911; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-        b=jusCxrtwotJjvQ0VBt8ycvbWG4PSqngqjjVQz21dLoH5TIPvbnoWRJqAjwJ/ohG0NY
-         MgKrviU5QUFUPXGIZHsLVpe40PvQsLaI98xIetR4lhAC2tfXQgGyIuZMrGSKEUlSZ/RX
-         N52XdssQ7ED+CDzF4JIHsGuocc4C1mDRiQKfJOoUxgLTxa/8Z1VUmgDnjZAtwPmybHRV
-         /QYlMtQ3OQ8UBV7xACsSKAoI6mgaRtiUToslFtOYSlNRqRxsT8klG8HaJwHDDIApGBEb
-         HKwhxJaloOjdcW7MAhyW4wPFi82XNS5ruPMG4DpGTCLeWWIdwYsqjyTecAsGyqY9cC/5
-         UjPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797471111; x=1798075911;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-        b=PWbEieW+tCXs/RLB6ersGcs+BXPGBFfiA9HwCMjYS6nzG+arePV6gZx+5a9IH2omsk
-         Fv8fs4JNnBbFTROgYnFJy6K4KhVbw9TAGhNozTXG6Qc2edbehJKR1YdNX1qWJWAK3y3V
-         hM37rYV9lWi7n0A5RgCRkS5DHV8RJRCjOoo4jeazKNVFdwX0VrXZtu76Gn1WPHruIecb
-         tPA6n7YJWs9jQm+jbbZYGJKawwM46INZahtKVObWDnAfdK2rytb4wEPuFjdw2g3jfiJM
-         kC0Zr1Ociot8rDz770qbBCwhc/u7GxH6MPpkd4ey5hwM/nxZ51mdcQ91/U35rQD8H5UP
-         ZJOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFz6PVlD+a34G4f2PGaZw/HO2+glty17JitxXyre2wzfan4TX9JVbEILMQotATuViCrdbFsQP2J35tNiA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFc85uypkSFutHh2ftMctiqOzJQwXYPh+5UCK/h2L/SEtw1sbHd
-	A2iBrgtGqalQeM9p+GkCr15+yKWMVLUB+lfh+6gvvHCAps7QXhZ+HeZA
-X-Gm-Gg: AZFdTZdOLEHbU2dop2GtmjocHtmks0jU63bpwZw4f4Nw7rgc+I6ZWkbfTpl5FZz4Ede
-	Dj46qDCMN7BETcbuXUmVgH4xM2kp+GFU83rKtsvaN4fQU2T8RLkvknkK0rCU8f/BRWgz57TS7c0
-	1uct1qQhZ+ME9oPohC5XA53zfwn6MsX8pjHWZahV/1seG1q2gUM5h8rBh41gfmriui9hT7KDcux
-	0UbCVHklqKmgXh3L9k+rRT5iEV3xOmsGoNIL4zOvVbFczl2yOEOqYD25oZD9wqEXUdADg0OlVAo
-	ZNgypasf8ML5uN3miLoXkEurslZchlfoSLLluw8JugwfbSAKm0LprLAOZSG+k/GMgLFlLkudQMp
-	kPTPAfkO3+YTVdiyJO3l4O1pDQEnJlfCrAo4TMoKN7JtWIr9CQV/rboPWqqTC8zTCvTakhHvJW8
-	76LsjpLqe7zDhe7tHKSnkOFf3uMPX9OR0IUh4Nd8mMuznBwjtNM6mIUILXrS+8VkUscyiwTiYR8
-	uPxJei296d2jxwJs1TLIR0Hdb4KrBNHYZXN67J6nlp0L704xV/8pWfpSGFQgrX17g5os2zSEZkI
-	kgKqPz5cyDAJb9VwSJ2HYrHuEOWffFQBFGHD3W7RNn/MJPI70wGp73u9RFyHJSL1MsDnPBgkaWP
-	Z8dkwH9vIvhmvB2VnXouX0JdEsL2uvztqjUQMl8M80i4Y4Tocbw==
-X-Received: by 2002:a05:600c:5397:b0:4bc:316f:8cba with SMTP id 5b1f17b1804b1-4bd9e0bbc6emr4477395e9.18.1797471111112;
-        Wed, 16 Dec 2026 17:31:51 -0800 (PST)
-Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm142621685e9.9.2026.12.16.17.31.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 17:31:50 -0800 (PST)
-From: David Virag <virag.david003@gmail.com>
-Date: Thu, 17 Dec 2026 02:30:33 +0100
-Subject: [PATCH v4 2/2] phy: exynos5-usbdrd: support Exynos7885 USB PHY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFYtWt+z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8681F00936;
+	Thu, 17 Dec 2026 01:32:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797471144;
+	bh=g3cCs0iqe46jLge0dFxB5/T8h89ZNoTABrqYNcCKhaM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JFYtWt+zN7pW23OIyn0St3IRCGSBufYuz7ZVXPO1SX0an6CNDULM6JLaBAH0kr1aa
+	 9Pkh/PR2Nbng0OqcyF6Jw4XMKUeO9wniLdec6rBQwgzcPtw1WmdI9blNuuasvNwVFS
+	 ddJaSWwnGdd1QQIYpzRxgxTUqRsYiHCc8ksEfp1SEYoCBzQnWIyR4w5RjlPscF81aG
+	 MbwmaA99L4qkpHwGBtUWPHyrUEwqnwezeLtfa3u4YZT71GywUyPTrku9g4uPEoWmqW
+	 40JnXy3HSECbI4CofPcK2UB4o/1XhgPn/8oRxadmVhO9Ktc5CaGcmBehuEW5djDvdR
+	 SclI0WO4jzU2Q==
+Date: Wed, 16 Dec 2026 17:32:22 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: Re: [PATCH v7 00/29] perf dso: Per-binary-type DSO data cache for
+ lazy symbols
+Message-ID: <ayM7pgYnAnQ1eLXT@google.com>
+References: <20261216210357.1287996-1-namhyung@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,139 +62,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-linux-phy-next-7885_usb_phy-v4-2-ffd69bd78024@gmail.com>
-References: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
-In-Reply-To: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
- Umer Uddin <umer.uddin@mentallysanemainliners.org>, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, phone-devel@vger.kernel.org, 
- David Virag <virag.david003@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Paul Menzel <pmenzel@molgen.mpg.de>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216210357.1287996-1-namhyung@kernel.org>
 
-The Exynos7885 SoC has an Exynos USB PHY that theoretically supports
-USB3 SuperSpeed, but all known devices using it only have USB2 and the
-vendor driver has USB3 function stubbed out, so we'll only support USB2.
+On Wed, Dec 16, 2026 at 01:03:28PM -0800, Namhyung Kim wrote:
+> Hello,
+> 
+> The DSO data cache currently keeps a single file descriptor, page cache,
+> file size, and error state per DSO, assuming all reads target the same
+> binary type.  In practice, a DSO may need cached access to more than one
+> backing file -- for example, the runtime binary for annotation or trace
+> decoding alongside a separate debuginfo/symtab file for lazy symbol name
+> loading.
+> 
+> To avoid interfering with the cached runtime binary, lazy symbol loading
+> previously reopened, read, and closed the symbol table file on every
+> lookup.
+> 
+> This series generalizes the DSO data cache to track independent state
+> per binary type and switches lazy symbol loading to use it:
+> 
+> 1. Lockless type lookup and lighter cache locking (patches 1-4):
+>    Make binary-type lookups lockless once resolved, switch DSO data
+>    locking to a reader-writer lock to reduce contention, and include
+>    related prep fixes.
+> 
+> 2. Data cache state encapsulation (patches 5-10):
+>    Hide DSO data status, size, and open state behind helper interfaces
+>    so callers do not reach into internal fields directly.
 
-Apart from this mysterious USB3 capability, it's the closest to Exynos850
-out of those supported. Unlike other SoCs though, this one doesn't set
-the reference clock by default, so we have to set it manually.
-For this, create a set_ref_clk_rate property in drvdata that can be set
-to a predefined value to set the clockrate to.
+Ok, I think it's ok to merge up to this point.  Will address other
+issues in v8.  Please tell me if you have concerns.
 
-Co-developed-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Signed-off-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Signed-off-by: David Virag <virag.david003@gmail.com>
-Tested-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Tested-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
-Changes in v2:
- - Use unsigned long for set_ref_clk_rate
- - (from Umer Uddin:) Error-check clk_set_rate, and fail if returns an
-   error.
- - Add Umer Uddin's Co-developed-by: tag for his improvement.
+Thanks,
+Namhyung
 
-Changes in v3:
- - Add Tested-by and Acked-by tags
-
-Changes in v4:
- - Rebase on, and fix compatibility with current linux-phy next tree,
-   and fix typo in commit message as suggested by Paul Menzel
- - Add Tested-by tag
----
- drivers/phy/samsung/phy-exynos5-usbdrd.c    | 27 +++++++++++++++++++++++++++
- include/linux/soc/samsung/exynos-regs-pmu.h |  3 +++
- 2 files changed, 30 insertions(+)
-
-diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 8718e8f01e46..1b6c3e4cac0e 100644
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -484,6 +484,7 @@ struct exynos5_usbdrd_phy_drvdata {
- 	int n_clks;
- 	const char * const *core_clk_names;
- 	int n_core_clks;
-+	unsigned long set_ref_clk_rate;
- 	const char * const *regulator_names;
- 	int n_regulators;
- 	u32 pmu_offset_usbdrd0_phy;
-@@ -1848,6 +1849,15 @@ static int exynos5_usbdrd_phy_clk_handle(struct exynos5_usbdrd_phy *phy_drd)
- 			return dev_err_probe(phy_drd->dev, -ENODEV,
- 					     "failed to find phy reference clock\n");
- 
-+		/* Some SoCs (e.g. Exynos7885) leave the reference clock unset */
-+		if (phy_drd->drv_data->set_ref_clk_rate) {
-+			ret = clk_set_rate(ref_clk,
-+					   phy_drd->drv_data->set_ref_clk_rate);
-+			if (ret)
-+				return dev_err_probe(phy_drd->dev, ret,
-+						     "failed to set ref clock rate\n");
-+		}
-+
- 		ref_rate = clk_get_rate(ref_clk);
- 		ret = exynos5_rate_to_clk(ref_rate, &phy_drd->extrefclk);
- 		if (ret)
-@@ -2142,6 +2152,20 @@ static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
- 	.n_regulators		= ARRAY_SIZE(exynos5_regulator_names),
- };
- 
-+static const struct exynos5_usbdrd_phy_drvdata exynos7885_usbdrd_phy = {
-+	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
-+	.phy_ops                = &exynos850_usbdrd_phy_ops,
-+	.pmu_offset_usbdrd0_phy = EXYNOS7885_PHY_CTRL_USB20,
-+	.clk_names		= exynos5_clk_names,
-+	.n_clks			= ARRAY_SIZE(exynos5_clk_names),
-+	.core_clk_names		= exynos5_core_clk_names,
-+	.n_core_clks		= ARRAY_SIZE(exynos5_core_clk_names),
-+	.regulator_names	= exynos5_regulator_names,
-+	.n_regulators		= ARRAY_SIZE(exynos5_regulator_names),
-+	.set_ref_clk_rate       = 50 * MHZ,
-+};
-+
- static const struct exynos5_usbdrd_phy_drvdata exynos850_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
- 	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
-@@ -2985,6 +3009,9 @@ static const struct of_device_id exynos5_usbdrd_phy_of_match[] = {
- 	}, {
- 		.compatible = "samsung,exynos7870-usbdrd-phy",
- 		.data = &exynos7870_usbdrd_phy
-+	}, {
-+		.compatible = "samsung,exynos7885-usbdrd-phy",
-+		.data = &exynos7885_usbdrd_phy
- 	}, {
- 		.compatible = "samsung,exynos850-usbdrd-phy",
- 		.data = &exynos850_usbdrd_phy
-diff --git a/include/linux/soc/samsung/exynos-regs-pmu.h b/include/linux/soc/samsung/exynos-regs-pmu.h
-index db8a7ca81080..73d9c509dae6 100644
---- a/include/linux/soc/samsung/exynos-regs-pmu.h
-+++ b/include/linux/soc/samsung/exynos-regs-pmu.h
-@@ -665,6 +665,9 @@
- /* For Exynos990 */
- #define EXYNOS990_PHY_CTRL_USB20				(0x72C)
- 
-+/* For Exynos7885 */
-+#define EXYNOS7885_PHY_CTRL_USB20				(0x674)
-+
- /* For Exynos7870 */
- #define EXYNOS7870_MIPI_PHY_CONTROL0				(0x070c)
- #define EXYNOS7870_MIPI_PHY_CONTROL1				(0x0714)
-
--- 
-2.56.1
-
+> 
+> 3. Per-binary-type data cache (patches 11-20):
+>    Split cached descriptors, pages, sizes, and error states by binary
+>    type, track open/error states locklessly using per-type bitmasks,
+>    add a single-lock read fast path, thread the type through the data
+>    cache APIs, add multi-type cache tests, and reuse resolved binary
+>    types in existing callers.
+> 
+> 4. Lazy symbol loading over the DSO data cache (patches 21-29):
+>    Handle standalone DSOs and transient fd exhaustion cleanly, establish
+>    a single lock order between the DSO lock and the global open-file
+>    lock (avoiding an extra per-DSO mutex), preserve cached file sizes
+>    across LRU fd eviction so cached pages stay off the global open
+>    lock, reuse the cached symbol table file for lazy lookups, release
+>    its cached pages once all names are loaded, and add corresponding
+>    tests.
+> 
+> Changes in v7:
+> 
+> * No changes, just rebased onto the perf-tools-next
+> 
+> v6: https://lore.kernel.org/r/20261216175141.1175133-1-namhyung@kernel.org
+> 
+> * Rebased on top of Ian's lazy-loading fixes and improvements,
+>   integrating buffered bulk lazy symbol name reads with the DSO data
+>   cache.
+> 
+> * Addressed Sashiko v5 review feedback:
+>   - Clamped cached read sizes to the remaining file size in the read
+>     fast path so reads crossing EOF (such as 4 KiB-aligned symbol
+>     tables) return cleanly without entering cached_io() at EOF.
+>   - Bounded consecutive -EMFILE open retries per entry before falling
+>     back to DSO_DATA_STATUS_ERROR, and updated the lazy open_failed
+>     test to cover the bounded retry fallback.
+> 
+> * Intentionally left unchanged in this series:
+>   - Global open-file lock serialization on uncached open/stat/read
+>     syscalls, which is an existing property of the DSO data cache and
+>     left for separate follow-up work (cache hits already avoid it).
+>   - Unbounded per-DSO cached symbol-table pages on single-symbol lookup
+>     paths that do not trigger a full name load, as well as purging
+>     shared cache pages when symtab and binary types coincide.
+>   - The corner case where a host and container binary sharing a build-ID
+>     overwrites dso->nsinfo.
+> 
+> v5: https://lore.kernel.org/r/20261216060030.1035826-1-namhyung@kernel.org
+> 
+> * Addressed Sashiko v4 review feedback on thread-safety annotations,
+>   lockless per-type status bitmasks, commit splitting, preserving
+>   file sizes across LRU descriptor eviction, and symbol name read
+>   bounds.
+> 
+> v4: https://lore.kernel.org/r/20261214000421.407395-1-namhyung@kernel.org
+> 
+> * Addressed Sashiko v3 review feedback on size allocation error
+>   handling, single-lock cache-hit reads, canonical open locking,
+>   debuglink EMFILE retries, and avoiding stale unresolved binary types.
+> 
+> v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
+> 
+> * Addressed Sashiko v2 review feedback on lockless type lookup, bounded
+>   open namespace switching, error propagation, and gcc warnings; applied
+>   Reviewed-by and Tested-by tags from Alireza Haghdoost.
+> 
+> v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
+> 
+> * Addressed Sashiko v1, Ian Rogers, and Alireza Haghdoost feedback on
+>   lockless binary-type lookup, rwsem locking, canonical lock ordering,
+>   batch symtab_type reads, and freeing cached symtab pages.
+> 
+> v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
+> 
+> Testing:
+> * checkpatch.pl: 0 errors.
+> * Builds: clang (WARN_CONTEXT_ANALYSIS=1), gcc (-Wall -Werror), and
+>   NO_LIBELF=1 (-Wall -Werror).
+> * perf test: "DSO data" (5 subtests), "Lazy symbol" (7 subtests),
+>   "Lazy symbol loading parity with eager loading", "Lazy symbol loading
+>   tests", and "dso_needs_ns" passed with clang and gcc; "DSO data",
+>   "Duplicate selection without names", and "dso_needs_ns" passed with
+>   NO_LIBELF=1 (2 ELF shell tests skipped). "Object code reading" failed
+>   unprivileged due to kptr_restrict=1.
+> * perf bench internals symbols -i 3 -n 10 --lazy-load-symbols passed
+>   with clang.
+> 
+> AI assistance disclosure:
+> Developed and revised with Gemini under my direction (rebasing onto
+> tmp.perf-tools-next, resolving conflicts, addressing review feedback,
+> updating tests, and drafting this cover letter).  I reviewed all changes
+> and ran the builds and tests above.
+> 
+> Thanks,
+> Namhyung
+> 
+> 
+> Namhyung Kim (29):
+>   perf dso: Add lockless fast path in dso__find_binary_type()
+>   perf intel-pt: Defer auxtrace cache allocation until cache add
+>   perf dso: Save errno before pr_debug() in do_open()
+>   perf dso: Use rw_semaphore for dso_data locking
+>   perf dso: Add dso__data_status() helper
+>   perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
+>   perf dso: Make dso__data_file_size() static
+>   perf dso: Add dso__data_set_file_size() helper
+>   perf dso: Add dso__data_is_open() helper
+>   perf dso: Pass binary type to internal dso data helpers
+>   perf dso: Track DSO data status per binary type using bitmasks
+>   perf dso: Maintain separate fd and cache per binary type
+>   perf dso: Add read fast path to data_read_write_offset()
+>   perf dso: Pass binary type to dso__data_get_fd()
+>   perf dso: Pass binary type to dso__data_size()
+>   perf dso: Pass binary type to dso__data_read_offset()
+>   perf dso: Pass binary type to dso__data_read_addr()
+>   perf dso: Pass binary type to dso__data_write_cache_*()
+>   perf test: Add tests for multiple binary types in DSO data cache
+>   perf dso: Reuse resolved binary_type in unwind and intel-pt
+>   perf dso: Allow standalone DSOs in dso__list_add()
+>   perf dso: Do not mark permanent error on EMFILE
+>   perf dso: Order dso__lock() before dso__data_open_lock
+>   perf dso: Add locked variants of dso__data_size() and
+>     dso__data_read_offset()
+>   perf dso: Preserve file size on LRU fd eviction
+>   perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
+>     test
+>   perf symbols: Use dso data cache in dso__load_symbol_names()
+>   perf dso: Free symtab data cache in dso__named_symbols()
+>   perf test: Add lazy symbol DSO data cache test
+> 
+>  tools/perf/builtin-script.c        |   6 +-
+>  tools/perf/tests/code-reading.c    |   1 +
+>  tools/perf/tests/dso-data.c        | 477 +++++++++++++-
+>  tools/perf/tests/namespaces.c      |   3 +-
+>  tools/perf/tests/symbol-lazy.c     | 156 ++++-
+>  tools/perf/util/auxtrace.c         |   6 +-
+>  tools/perf/util/cs-etm.c           |   5 +-
+>  tools/perf/util/disasm.c           |   7 +-
+>  tools/perf/util/dlfilter.c         |   4 +-
+>  tools/perf/util/dso.c              | 955 ++++++++++++++++++++---------
+>  tools/perf/util/dso.h              |  68 +-
+>  tools/perf/util/intel-pt.c         |  40 +-
+>  tools/perf/util/machine.c          |   6 +-
+>  tools/perf/util/symbol-elf.c       | 125 ++--
+>  tools/perf/util/symbol.c           |   1 +
+>  tools/perf/util/thread.c           |   7 +-
+>  tools/perf/util/unwind-libdw.c     |   4 +-
+>  tools/perf/util/unwind-libunwind.c |  30 +-
+>  18 files changed, 1485 insertions(+), 416 deletions(-)
+> 
+> -- 
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+> 
