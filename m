@@ -1,51 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526229;
-	b=RcKGDER7WDy4RKxODbXzl/Yuzn0L/8SREBQx+AhLMYEp98uBQkJllX1R6FgmqC2hLydl
-	 y+SgDln99o6Ytf0fbuvDgobQ953YnWIPTA8Nx/1iAhkRHW+EuGXQeDwAf20H8DcbJUP95
-	 mLnfqI/dBdaAA5e/JilRLP4Emmo/QStzXa8wdAJwbxYCYhxk66ItoA+98uVntT2KNQvyE
-	 eG7DuZfEjVE2WTusGz3NaBkrdO+a93t75GZMpfd90QSNjQmooeIcWOEZEbjSFvp8L+zfu
-	 FvGTl4H3RVlJJGPIJJySjX5/A9/wgt28XH6lv31UV3vzelV+VpBCW//RaaWouF+lv+A==
+	t=1797526281;
+	b=nNpohNerlOMqyBbhRTrIbZBf/NtaSgd7QrkfLbX5FdywyJYfV6jVpmANNH8tcWoIxViE
+	 yrHEsj6eg1m7kRcBKESi7mJEAnm6NzyaCrQznIkdnTL4P4mu+bfrmgQbzstpup3S9JxgW
+	 6x3ncuMW69rVMTS1LS5utRNpdha9posyTHWAcutMC2/w61vmrzd/cb0j/CzrFUSYOHrGA
+	 Lff+0wskH3TOxalD09wnrfL8OUnw2N62qM2Q2Jvg1Zc0dww2fCfUhJ8RN6QyTgbZj4fRb
+	 Ga8UH/bDkmFkPs3BCKWPiUmxd9nAuRKuCDZE9eeQQ51dIFkqmZZGJ3peOOoKGa9b/GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526229;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0ms8ef4PrQkS6wCwni3KjEhiaeZJo9tFf2JjZfDfZOw=;
-	b=gp7thdUH5T8zvJprXAAC0WT/zVQTGn+LS28kIXBSX5+byKm1yTV1OMEyWex3tEYDRJMb
-	 ILv1z1urvm+ErRWc8KBHAZDsrxWp19tLp6f/OC82RmgtRi9GrCvhgu6ghs86SuLovFuvc
-	 RoJMUi78miQnOzJ6SCEFJIzj0HJMJmHkyx8CDRN8gscXv63AWhYvDfMJvXJnwxRGiVfu1
-	 KqOewbixwuffDgWZ2Z2EXgJDGcrsIq2s6LC/ZBCpmx/49l0CrgByB2XW+giKDQstLEsFS
-	 HyFCbChqlFRIiJ6rjdELRi8mNUPd8IxQfaUhIyEz6BM9nPssn5thgE6DiYtqKYxnXKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=kfOA2J6Wl2YwstlLisDnkPBcuA9FKL+c8LZOOMArUdk=;
+	b=nv9HLf2lUw9SSADN5YovUQYtywR7b7FDdRjBGbHjeoZzgJmn4Jwyhu8Up3gVpxwQu8sA
+	 9oHexGoqZbSuPNhivSM2ZBKS1t3ea+Wn1yaZ/sIpQo4G+gZFBshxX6ybDLDdUTXFC2d8W
+	 XU8ZCzFkqwW0oHo33Adp+934kNRcYxcRuhx+fBCHl/YgiyxDYTY/Z3znnxmEKqKYniPKq
+	 KVQHwvPNQHzoPgL8Rha28HEqOacABZ4jiDQA1hRBzcsjrtZ9tRJqGEam1SFeVt50z3+ff
+	 jFdXvqVVSOQAe/iiCuX55MUVa2GrDXLUMyFwiL4Ka4tUDwZV0YkRLvNqqPcuxbCU2YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Gc4YqbfG;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=GoXww1zB;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E47606A698;
-	Thu, 17 Dec 2026 16:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E47606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DC1606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9DC1606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Gc4YqbfG
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 501801F1A;
-	Thu, 17 Dec 2026 17:47:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797526057;
-	bh=pSA5ZhfKNfDn0oN2Dm192IdX2ct+kz04bsShWZKDqT8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Gc4YqbfGt/2G/AmAoQdvlWzhlYW6CH3AaIUDUiAGRXdJfOcGk7Jr8AANQ5Q/75aoX
-	 Zy/T43Wy+6QrM0ON4dI3hcI+1rWec7wxLBIxX3SHf4WTXU2DVgwz4Htj2nzrKcKO+L
-	 dVr3T42K61AixuFl0Mki6ousfNP2huBhooU5iRoo=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 17 Dec 2026 18:49:55 +0200
-Subject: [PATCH v7 07/10] drm/tidss: oldi: Add power domain support
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=GoXww1zB
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c96db5e9aso97177285a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:51:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797526279; x=1798131079; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kfOA2J6Wl2YwstlLisDnkPBcuA9FKL+c8LZOOMArUdk=;
+        b=GoXww1zB2wv3z1nY8uzkneS66ZfGF5Bh6awyl320U1RnFuDlpYtL0UgtjQdexd/NSc
+         bMD7HLkS7wZ/D3AZPd9MLSZ7rE3NQW7dxlgH97mFacKAuWCNBOwT67iidCBHYUs+Dq7Y
+         9OrcSGJD7MraJon4101Eb9Lji8mhFe0vgvcPP45dilzDF0buhm5CuakimvPgZObelKW3
+         tmabeCp6JSX6kf9BGBPlcQFEdNLir0f+qgWZ4O/uP9qw2SpK9szKGgx9Xz9uBLCcVPHW
+         Z9jAdkwIkyZPj5mcRmFq9xfBmTSs8DPE2F1QAxEIykQgLt4TaOf1H4Gfl4HHR9vjJjXD
+         t52w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526279; x=1798131079;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kfOA2J6Wl2YwstlLisDnkPBcuA9FKL+c8LZOOMArUdk=;
+        b=z94k4/xYoeUtnbs6/F92nfoDUjUN2NOCdKWyot1aS5uCg6QJK5j+nJjAu3vc0hoF+W
+         EAgRkngymbfMM7OL3jT5ZLP8KKkSZa4WvUKTwegcCWBz0EeGrxnZJZYiIe+ku+OgU+G0
+         MaUhh+Oxfc0LFIv5NCh+htLMXMMQeQOoKe5dvt4C2zgaKLcpAOrkkIMchAGb+QrFMyou
+         QXTm9P6MngvAR4O7762lrrWvAwSrUsavs5uPuBU2dLNvaZghP9hJp92hc9Z3fFhHj/59
+         4D8k8zQfJoGuek4GBdBbBcdPkLp2QBl5YyKHs5YY1TLRMHyZqx0ZX9MizO2pJwC4UarH
+         GgqQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzIKG3a2mNbB2hlmxNoHOrVTzbpiaBpdaz6l6Z2fAA9UdT3EsNIVjGS7cIIZnuVB8gACrZ55WC4j+wqsk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEPaLwlnnXmFYrBJ/50Hs99GlAe9P1ttVlBIYUcbeSUQMzzFo3
+	Mm6PeMEEedklgMmHl1qg97WaIYr08prF7Ac4aQdMVxtg0DDRl0Tmr6tHopfvrTogbjk=
+X-Gm-Gg: AZFdTZfrq438T4kKupGzbk6146movp9DQBFHshluuNtq21GKC+wBcisSqY+e1kpH228
+	JExCf1hzYLUzn+SOLcic6hF7c0boIlIZ1DJ1XqkiIWWC27wM+4orzI8+hsdL0kqHcnZ6W64bG+c
+	3mKUHqx9g/2c/Sph8MF4lmJe2JO2GLyPlUWy72Y0mtlO7LejVMravKQjxdUmsgJUQ0pafN/1TJy
+	GOtnl36mxFh2BzvBsKCqw1ekMPASNF7a+T8MQga9XUGuYVUxP3gg5Vl/qEUt6fDUteIw/nPwISQ
+	kOrw7sSBeIYirxB4qCDDbBzUsm3ngeQa3b40vFsNkIj4yb6fQdljVvv3vGuLTDho+hMLuYrzBlx
+	rmuBHOaK1yqqJu1z/zYafRAB5VK5H0OC8pdvBv+n/zkMtlb+fplBTcJTRRn7PiAOGXH6F/JQq8K
+	Dk5kct08TBPbhrkpU81VzIbBg6AZSruZXAYOh65JsDMh+SUUMFy8Tod9arJFJywuxB3C52X/Jq4
+	tJTCN4+bWW5KenJox5kDf2pItzazoSbXhkQqVfcNngVLlvQCJhVL+OHy+geW6c7jYMDX7ugpA/S
+	V9N2UYlNNL9Xi6wmJoHxYotXg5BDyGhSTur7WL0P+itW2NA9ERFWNBOuvOPCi/MRvbYI23wlOqf
+	ru9NdGv+fXoeHWOHYGkf1uCT+2T8A
+X-Received: by 2002:a05:620a:5408:20b0:949:a71b:ec68 with SMTP id af79cd13be357-94f0f41e562mr327448285a.3.1797526279442;
+        Thu, 17 Dec 2026 08:51:19 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3eb7718fsm454219985a.29.2026.12.17.08.51.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:51:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,509 +91,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-beagley-ai-display-v7-7-cc226a0642d0@ideasonboard.com>
-References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
-In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14210;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=pSA5ZhfKNfDn0oN2Dm192IdX2ct+kz04bsShWZKDqT8=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLGz4Q7yXnV07183rgFCL9FweDdiTcVTJbsr
- +UocQxF+2OJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxgAKCRD6PaqMvJYe
- 9ZokEACA/7vOEkU6Xz1nDiyT83JRPYfw4yK/kP40EhoGWv6r8kLV3f7x2jvOSVcTz4BMRXL7kDz
- heP7vHvRzjeraVqwNjnmVk4zmUcqo77mbGdkBorWZpdxECydgZoB9UwlvF0Mlg8i0wahwRLJFwN
- IdGti6G2sTUTGaM5SJFnvN1V61u8r9RiZeSCXyjTaaZDiEM6uWPPpkwNabR1htXf+L28RZj0yyp
- FIJDhAw8RHRg789DpDSKHPn39LxJV2FtCvjDGAk9WPSEfBK65PAmHP3otn3fJ0H+xK4Li28UoPS
- LpEFEU2NAMPXuNsDq1CGPFWaSIRmjqZbQEvJJHrbLqiDX6/Y8P3K5gfAhTW9WjrX6jCiT71X/FX
- JirHRi9SVviKrSaerPwUAwVIkz8tQzyNa3mCY9m9RG0tRcWSNLLCMHkH+yN0MfFaq3r0V/Z2VxY
- hOonEL/n5DEgxwqQ/5KoTYzOWaLPZZ9RBlzHiIQ1fE24C5DJZ/p/XSbK8RVvdGkMxm12rePG8CO
- +XI0QIWnDJdJiiasvNs8TLvetIa+ZV51OPeDScxOz4aGju5N3FRiRlkvIpEip6X9dCO9uauR4Xk
- HG7EwbO8G/HKbX611jEmYcwyFGOIo0XyhH4uzvQ8r2Kr0UNh4mx2cL4OGaDf8CLxlh6JWZQOh8r
- rn+qfzbkeTqEv5g==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+Subject: Re: [PATCH 5/6] mm/memory-tiers: mark the access-time mode read
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
+ Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, 
+ Wei Xu <weixugc@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261217124932.500509-14-joshua.hahnjy@gmail.com>
+References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
+ <20261211-mempolicy-fixes-v1-5-25d5529aa0d6@gourry.net>
+ <20261217124932.500509-14-joshua.hahnjy@gmail.com>
+Date: Thu, 17 Dec 2026 11:51:18 -0500
+Message-Id: <179752627825.2329398.1424373411132672183.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-The OLDI TXes on AM62P and J722S have power domains of their own, set in
-the OLDI TX DT nodes. The OLDI TXes are not devices of their own, but
-child nodes of the DSS, and the DSS controls the OLDIs. Thus nothing at
-the moment will handle the OLDI PDs, and there are no APIs to do that:
-having an OLDI device is mandatory.
+On 2026-12-17 05:25 -0800, Joshua Hahn wrote:
+> > Use READ_ONCE() for the mode test and WRITE_ONCE() for the sysctl store.
+> > The test needs a single mode value, not ordering against another field.
+> > 
+> > Reported-by: Sashiko <sashiko-bot@kernel.org>
+> > Closes: https://sashiko.dev/bug/linux-1857714f-15f3-4df1-94d1-d4bc147052ca
+> > Fixes: 33024536bafd ("memory tiering: hot page selection with hint page fault latency")
+> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+> 
+> Tested-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> 
+> Not to be all "this isn't caused by your patch but I found
+> another bug"... but  I did run into the same data race in
+> folio_can_map_prot_numa() with the same value changed: 0x3 -> 0x1
+> warning as well. Maybe we can fold that into here as well?
+> 
 
-Auxiliary devices can be used in cases like this. However, creating a
-full aux device and driver, where the driver would e.g. set up the DRM
-bridge for the OLDI, for OLDI is complicated. The OLDI registers are
-inside DSS IP, so OLDI is very much part of DSS, and creating child
-devices at runtime must be done with care: returning -EPROBE_DEFER after
-a child device has probed would trigger the deferred probes again,
-creating a loop.
+I'll see about adding another patch if i can reproduce, unless you
+already have one?
 
-This means that setting up the KMS pipelines, which could defer if, say,
-HDMI bridge is still missing, should be done before the OLDI devices are
-registered, yet it must be done after the OLDI has probed so that the
-OLDI bridge is available. That's impossible, thus something like
-component model is needed to disconnect the probe and the KMS setup.
-
-However, component model brings problems of its own. For example, the
-recommended way to set up DRM device is with devm_drm_dev_alloc(). It
-allocates the DRM device and driver private struct. With component model
-this can't be done at probe(), but instead has to be done in the
-component model's bind(). But we need state and e.g. DISPC management
-already during probe, for example to manage upcoming bootsplash support.
-
-This would mean separate structs and lifetimes for a DSS struct and a
-DSS-DRM struct, and somehow linking them. This all gets very complicated
-and fragile.
-
-So, instead of going that way, just for the OLDI power-domains' sake,
-this version creates tiny OLDI aux devices for the sole purpose of
-managing OLDI PDs. These devices can be created late, after the OLDI
-bridge has already been created and the KMS pipelines bound.
-
-The OLDI TXes without a power domain get no device, and work as before.
-
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
----
- drivers/gpu/drm/tidss/Kconfig      |   1 +
- drivers/gpu/drm/tidss/tidss_drv.c  |  53 +++++++++-
- drivers/gpu/drm/tidss/tidss_drv.h  |   4 +
- drivers/gpu/drm/tidss/tidss_oldi.c | 212 +++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/tidss/tidss_oldi.h |   4 +
- 5 files changed, 271 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/tidss/Kconfig b/drivers/gpu/drm/tidss/Kconfig
-index 52a64fa1ad5d..354a6785a480 100644
---- a/drivers/gpu/drm/tidss/Kconfig
-+++ b/drivers/gpu/drm/tidss/Kconfig
-@@ -2,6 +2,7 @@ config DRM_TIDSS
- 	tristate "DRM Support for TI Keystone"
- 	depends on DRM && OF
- 	depends on ARM || ARM64 || COMPILE_TEST
-+	select AUXILIARY_BUS
- 	select DRM_CLIENT_SELECTION
- 	select DRM_KMS_HELPER
- 	select DRM_DISPLAY_HELPER
-diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
-index 60592efe5407..a16101fb9ad9 100644
---- a/drivers/gpu/drm/tidss/tidss_drv.c
-+++ b/drivers/gpu/drm/tidss/tidss_drv.c
-@@ -5,6 +5,7 @@
-  */
- 
- #include <linux/console.h>
-+#include <linux/fwnode.h>
- #include <linux/of.h>
- #include <linux/module.h>
- #include <linux/pm_runtime.h>
-@@ -122,6 +123,14 @@ static int tidss_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, tidss);
- 
-+	/*
-+	 * The OLDI TX power domain devices, which are children of the DSS, must
-+	 * probe when they are added during the DSS probe. The OF graph links
-+	 * the OLDI TXes to the DSS, so make sure fw_devlink does not defer
-+	 * their probe until the DSS has probed.
-+	 */
-+	fwnode_set_flag(dev_fwnode(dev), FWNODE_FLAG_NEEDS_CHILD_BOUND_ON_ADD);
-+
- 	spin_lock_init(&tidss->irq_lock);
- 
- 	ret = dispc_init(tidss);
-@@ -164,18 +173,28 @@ static int tidss_probe(struct platform_device *pdev)
- 		goto err_runtime_suspend;
- 	}
- 
-+	/*
-+	 * The probe must not defer after this point, as deferring after
-+	 * creating child devices could create probe loops.
-+	 */
-+	ret = tidss_oldi_create_pd_devs(tidss);
-+	if (ret) {
-+		dev_err(dev, "failed to create OLDI PD devices: %d\n", ret);
-+		goto err_irq_uninstall;
-+	}
-+
- 	drm_kms_helper_poll_init(ddev);
- 
- 	ret = drm_mode_config_create_initial_state(ddev);
- 	if (ret) {
- 		dev_err(dev, "failed to create initial state: %d\n", ret);
--		goto err_irq_uninstall;
-+		goto err_oldi_destroy;
- 	}
- 
- 	ret = drm_dev_register(ddev, 0);
- 	if (ret) {
- 		dev_err(dev, "failed to register DRM device\n");
--		goto err_irq_uninstall;
-+		goto err_oldi_destroy;
- 	}
- 
- 	/* Remove possible early fb before setting up the fbdev */
-@@ -192,6 +211,9 @@ static int tidss_probe(struct platform_device *pdev)
- err_drm_dev_unreg:
- 	drm_dev_unregister(ddev);
- 
-+err_oldi_destroy:
-+	tidss_oldi_destroy_pd_devs(tidss);
-+
- err_irq_uninstall:
- 	tidss_irq_uninstall(ddev);
- 
-@@ -217,6 +239,8 @@ static void tidss_remove(struct platform_device *pdev)
- 
- 	drm_atomic_helper_shutdown(ddev);
- 
-+	tidss_oldi_destroy_pd_devs(tidss);
-+
- 	tidss_irq_uninstall(ddev);
- 
- #ifndef CONFIG_PM
-@@ -263,7 +287,30 @@ static struct platform_driver tidss_platform_driver = {
- 	},
- };
- 
--drm_module_platform_driver(tidss_platform_driver);
-+static int __init tidss_init(void)
-+{
-+	int ret;
-+
-+	ret = tidss_oldi_pd_driver_register();
-+	if (ret)
-+		return ret;
-+
-+	ret = drm_platform_driver_register(&tidss_platform_driver);
-+	if (ret) {
-+		tidss_oldi_pd_driver_unregister();
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+module_init(tidss_init);
-+
-+static void __exit tidss_exit(void)
-+{
-+	platform_driver_unregister(&tidss_platform_driver);
-+	tidss_oldi_pd_driver_unregister();
-+}
-+module_exit(tidss_exit);
- 
- MODULE_AUTHOR("Tomi Valkeinen <tomi.valkeinen@ti.com>");
- MODULE_DESCRIPTION("TI Keystone DSS Driver");
-diff --git a/drivers/gpu/drm/tidss/tidss_drv.h b/drivers/gpu/drm/tidss/tidss_drv.h
-index e1c1f41d8b4b..1b3cd963d589 100644
---- a/drivers/gpu/drm/tidss/tidss_drv.h
-+++ b/drivers/gpu/drm/tidss/tidss_drv.h
-@@ -17,6 +17,7 @@
- 
- typedef u32 dispc_irq_t;
- struct tidss_oldi;
-+struct tidss_oldi_pd_dev;
- 
- struct tidss_device {
- 	struct drm_device ddev;		/* DRM device for DSS */
-@@ -36,6 +37,9 @@ struct tidss_device {
- 	unsigned int num_oldis;
- 	struct tidss_oldi *oldis[TIDSS_MAX_OLDI_TXES];
- 
-+	/* Indexed by the OLDI TX instance, NULL if there is no power domain */
-+	struct tidss_oldi_pd_dev *oldi_pd_devs[TIDSS_MAX_OLDI_TXES];
-+
- 	unsigned int irq;
- 
- 	/* protects the irq masks field and irqenable/irqstatus registers */
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index 9345a10c13d6..0b4a443fecd4 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -5,12 +5,16 @@
-  * Aradhya Bhatia <a-bhatia1@ti.com>
-  */
- 
-+#include <linux/auxiliary_bus.h>
- #include <linux/clk.h>
-+#include <linux/idr.h>
- #include <linux/of.h>
- #include <linux/of_graph.h>
- #include <linux/mfd/syscon.h>
- #include <linux/media-bus-format.h>
-+#include <linux/pm_runtime.h>
- #include <linux/regmap.h>
-+#include <linux/slab.h>
- 
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_bridge.h>
-@@ -20,6 +24,15 @@
- #include "tidss_dispc_regs.h"
- #include "tidss_oldi.h"
- 
-+/*
-+ * The power domain device of an OLDI TX. The device exists only for managing
-+ * the power domain of the OLDI TX.
-+ */
-+struct tidss_oldi_pd_dev {
-+	struct auxiliary_device auxdev;
-+	bool probed;
-+};
-+
- struct tidss_oldi {
- 	struct tidss_device	*tidss;
- 	struct device		*dev;
-@@ -214,6 +227,43 @@ static int tidss_oldi_config(struct tidss_oldi *oldi,
- 	return ret;
- }
- 
-+static int tidss_oldi_pd_get(struct tidss_device *tidss, u32 oldi_instance)
-+{
-+	struct tidss_oldi_pd_dev *pd_dev = tidss->oldi_pd_devs[oldi_instance];
-+
-+	return pd_dev ? pm_runtime_get_sync(&pd_dev->auxdev.dev) : 0;
-+}
-+
-+static void tidss_oldi_pd_put(struct tidss_device *tidss, u32 oldi_instance)
-+{
-+	struct tidss_oldi_pd_dev *pd_dev = tidss->oldi_pd_devs[oldi_instance];
-+
-+	if (pd_dev)
-+		pm_runtime_put(&pd_dev->auxdev.dev);
-+}
-+
-+static int tidss_oldi_power_on(struct tidss_oldi *oldi)
-+{
-+	int ret_companion = 0;
-+	int ret;
-+
-+	if (oldi->link_type == OLDI_MODE_DUAL_LINK)
-+		ret_companion = tidss_oldi_pd_get(oldi->tidss,
-+						  oldi->companion_instance);
-+
-+	ret = tidss_oldi_pd_get(oldi->tidss, oldi->oldi_instance);
-+
-+	return ret_companion < 0 ? ret_companion : ret;
-+}
-+
-+static void tidss_oldi_power_off(struct tidss_oldi *oldi)
-+{
-+	tidss_oldi_pd_put(oldi->tidss, oldi->oldi_instance);
-+
-+	if (oldi->link_type == OLDI_MODE_DUAL_LINK)
-+		tidss_oldi_pd_put(oldi->tidss, oldi->companion_instance);
-+}
-+
- static int tidss_oldi_atomic_check(struct drm_bridge *bridge,
- 				   struct drm_bridge_state *bridge_state,
- 				   struct drm_crtc_state *crtc_state,
-@@ -243,6 +293,9 @@ static void tidss_oldi_atomic_pre_enable(struct drm_bridge *bridge,
- 	if (oldi->link_type == OLDI_MODE_SECONDARY_CLONE_SINGLE_LINK)
- 		return;
- 
-+	if (WARN_ON(tidss_oldi_power_on(oldi) < 0))
-+		return;
-+
- 	connector = drm_atomic_get_new_connector_for_encoder(state,
- 							     bridge->encoder);
- 	if (WARN_ON(!connector))
-@@ -288,6 +341,8 @@ static void tidss_oldi_atomic_post_disable(struct drm_bridge *bridge,
- 
- 	/* Clear OLDI Config */
- 	tidss_disable_oldi(oldi->tidss, oldi->parent_vp);
-+
-+	tidss_oldi_power_off(oldi);
- }
- 
- #define MAX_INPUT_SEL_FORMATS	1
-@@ -620,3 +675,160 @@ int tidss_oldi_init(struct tidss_device *tidss)
- 
- 	return 0;
- }
-+
-+static int tidss_oldi_pd_probe(struct auxiliary_device *auxdev,
-+			       const struct auxiliary_device_id *id)
-+{
-+	struct tidss_oldi_pd_dev *pd_dev =
-+		container_of(auxdev, struct tidss_oldi_pd_dev, auxdev);
-+	int ret;
-+
-+	ret = devm_pm_runtime_enable(&auxdev->dev);
-+	if (ret)
-+		return ret;
-+
-+	pd_dev->probed = true;
-+
-+	return 0;
-+}
-+
-+static const struct auxiliary_device_id tidss_oldi_pd_id_table[] = {
-+	{ .name = KBUILD_MODNAME ".oldi" },
-+	{ }
-+};
-+
-+static struct auxiliary_driver tidss_oldi_pd_driver = {
-+	.name = "oldi",
-+	.probe = tidss_oldi_pd_probe,
-+	.id_table = tidss_oldi_pd_id_table,
-+	.driver = {
-+		/* The DSS driver expects the device to probe when it is added */
-+		.probe_type = PROBE_FORCE_SYNCHRONOUS,
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+
-+int tidss_oldi_pd_driver_register(void)
-+{
-+	return auxiliary_driver_register(&tidss_oldi_pd_driver);
-+}
-+
-+void tidss_oldi_pd_driver_unregister(void)
-+{
-+	auxiliary_driver_unregister(&tidss_oldi_pd_driver);
-+}
-+
-+static DEFINE_IDA(tidss_oldi_pd_ida);
-+
-+static void tidss_oldi_pd_dev_release(struct device *dev)
-+{
-+	struct auxiliary_device *auxdev = to_auxiliary_dev(dev);
-+	struct tidss_oldi_pd_dev *pd_dev =
-+		container_of(auxdev, struct tidss_oldi_pd_dev, auxdev);
-+
-+	ida_free(&tidss_oldi_pd_ida, auxdev->id);
-+	of_node_put(dev->of_node);
-+	kfree(pd_dev);
-+}
-+
-+static int tidss_oldi_create_pd_dev(struct tidss_device *tidss,
-+				    struct device_node *oldi_tx)
-+{
-+	struct tidss_oldi_pd_dev *pd_dev;
-+	struct auxiliary_device *auxdev;
-+	u32 oldi_instance;
-+	int ret;
-+
-+	ret = of_property_read_u32(oldi_tx, "reg", &oldi_instance);
-+	if (ret)
-+		return ret;
-+
-+	if (oldi_instance >= TIDSS_MAX_OLDI_TXES)
-+		return -EINVAL;
-+
-+	/* The OLDI PD device is only for OLDIs with PDs */
-+	if (!of_property_present(oldi_tx, "power-domains"))
-+		return 0;
-+
-+	pd_dev = kzalloc_obj(*pd_dev);
-+	if (!pd_dev)
-+		return -ENOMEM;
-+
-+	ret = ida_alloc(&tidss_oldi_pd_ida, GFP_KERNEL);
-+	if (ret < 0) {
-+		kfree(pd_dev);
-+		return ret;
-+	}
-+
-+	auxdev = &pd_dev->auxdev;
-+	auxdev->name = "oldi";
-+	auxdev->id = ret;
-+	auxdev->dev.parent = tidss->dev;
-+	auxdev->dev.release = tidss_oldi_pd_dev_release;
-+
-+	ret = auxiliary_device_init(auxdev);
-+	if (ret) {
-+		ida_free(&tidss_oldi_pd_ida, auxdev->id);
-+		kfree(pd_dev);
-+		return ret;
-+	}
-+
-+	device_set_node(&auxdev->dev, of_fwnode_handle(of_node_get(oldi_tx)));
-+
-+	ret = auxiliary_device_add(auxdev);
-+	if (ret) {
-+		auxiliary_device_uninit(auxdev);
-+		return ret;
-+	}
-+
-+	if (!pd_dev->probed) {
-+		dev_err(tidss->dev, "OLDI%u: power domain device did not probe\n",
-+			oldi_instance);
-+		auxiliary_device_destroy(auxdev);
-+		return -ENODEV;
-+	}
-+
-+	tidss->oldi_pd_devs[oldi_instance] = pd_dev;
-+
-+	return 0;
-+}
-+
-+void tidss_oldi_destroy_pd_devs(struct tidss_device *tidss)
-+{
-+	for (unsigned int i = 0; i < TIDSS_MAX_OLDI_TXES; i++) {
-+		struct tidss_oldi_pd_dev *pd_dev = tidss->oldi_pd_devs[i];
-+
-+		if (!pd_dev)
-+			continue;
-+
-+		tidss->oldi_pd_devs[i] = NULL;
-+		auxiliary_device_destroy(&pd_dev->auxdev);
-+	}
-+}
-+
-+/*
-+ * Create the power domain devices for the OLDI TXes which have a power domain.
-+ *
-+ * The devices probe when they are created, and the DSS driver must not return
-+ * -EPROBE_DEFER after that. So this has to be called only after all the
-+ * steps of the DSS probe that can defer.
-+ */
-+int tidss_oldi_create_pd_devs(struct tidss_device *tidss)
-+{
-+	int ret;
-+
-+	struct device_node *oldi_parent __free(device_node) =
-+		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
-+	if (!oldi_parent)
-+		return 0;
-+
-+	for_each_available_child_of_node_scoped(oldi_parent, child) {
-+		ret = tidss_oldi_create_pd_dev(tidss, child);
-+		if (ret) {
-+			tidss_oldi_destroy_pd_devs(tidss);
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.h b/drivers/gpu/drm/tidss/tidss_oldi.h
-index ef9597fe5409..dd1ea786e36f 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.h
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.h
-@@ -36,5 +36,9 @@ enum tidss_oldi_link_type {
- 
- int tidss_oldi_init(struct tidss_device *tidss);
- void tidss_oldi_deinit(struct tidss_device *tidss);
-+int tidss_oldi_create_pd_devs(struct tidss_device *tidss);
-+void tidss_oldi_destroy_pd_devs(struct tidss_device *tidss);
-+int tidss_oldi_pd_driver_register(void);
-+void tidss_oldi_pd_driver_unregister(void);
- 
- #endif /* __TIDSS_OLDI_H__ */
+Thanks!
 
 -- 
-2.53.0
-
+Gregory Price (Meta) <gourry@gourry.net>
