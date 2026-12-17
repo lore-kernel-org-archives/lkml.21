@@ -1,47 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515890;
-	b=D6NXUWcz2W+lCDbQaK0coagpbANGHryxOvwBMilho2SAILqIHPKbbDIDuarWv0rGiq7H
-	 s1S2+b2jqjdWnmK3TkusfxrbJLO0czouzpvm9DuufLV84UeHaQDobeVXqG9yeufZJYCkc
-	 RmVN+hiiwWJSqsf1gpb+GYOXGQxGc/laSg/GwTTh5jlZQhh0Ge09P+qbudl3Ym/9vILdJ
-	 esxo90qwfBZXzmwviXRcyztBy/uo6DwCKJiaJvHoRkcqJn4mpdPfmE0XIKyz/zIXbptKB
-	 dDQk2clISX8LaAQD1tP6WNcHctBMM2hd76MaUXepu6mm0I0JPoeKUOVH+lcxrzV00kQ==
+	t=1797515905;
+	b=ai5jbxoWysQkKQGijwv0gRalaMQudpUkUQKuGdq5oAFztJA+aDdfWTQGpBZfAaUcsW9G
+	 6qpDaBy0f0Mw1XN1WzOGF1FnE2HVd6ppUihAlVQhWDAns2HXaUCPSKbSfqYgFIYl83veO
+	 lKOvJsyA433HvFMW6Kf5Ni1GcFNeLBZ45mSFhfswrsE832Yi6+4vw16z+FqpQjcLXLh56
+	 DtVs5IKkao+4SgnzR2hwMb9TDuLj8dDv4yGnHZgS6pyTswoQHAV+cdHJerYboG9vIrKa0
+	 tYzW5aoaXjP8fqm/C5Nemu8lW2vmPhdjp/rw6Uxh8VZpL1ydiRtlncg1wrcNzR6GvsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515890;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dWGV/TDTz1qYenvmGN5ZU0ZScjrCfi3BjMCF/LPDchg=;
-	b=k1UeMhn0zilihQU+wQ6jVkrCSmVag1VWAS2NQYNiiDvsNC4wlEuWoz1XNmTd4Tuz0taq
-	 72nglC6O/NWZfE8jLiKbAV4ruPSZK83xmX65HcO9SzZFvJ4M6+B7eFiCJO7E7u1C+XIle
-	 egMF7wkEFHSi2G01eDT8Jzw/wQxr6Lhgcb1TrjejUs+JsXUqYBDp1NdyRfZfdjA+fbV3r
-	 JFHxEgWVb9SywJ3YVi9C6kaztRAWMcaPo02C8ITkzFjx7L/NCI81aADdhS/aiS6mRZFDU
-	 ALAZQay1dXvKxBQravkZMXTzZPJxMorAc9lQjTjtEOEkiLZgSvlc9H1VkRbENd6vF2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515905;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
+	b=VvZrgA44Cz8TqpxRyYd/27R4v/aDVSLhMoGAa6M4QsD2UKujuk+fuxcPlCr5V+tHblfD
+	 ERU2vB0ATV+DdTUlDic3XCROhrDodWFZ9MVDNNGMO2JhqsQqAHbPXDp1UwWsiRMtSGn4h
+	 XnOFEX3gfJZ6u+9cQGJNptceTQin5rWql36kPAsA8QakXDU1p8PUktEMu16E33tWM+SO8
+	 Ylt/rbWnuAmZgL7Dh9UzZZ8yfbz8SWlB0IlxYM/yI7QadkHA0r6/CSItrEOpgMCW+1KRs
+	 6u8imDRfws9O7XWQMGsFlvIQoawPT3x1OUnvfzyQS25Alk91fKwaHRHUWykOODQo/2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wfk/z6qv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0068606A31D;
-	Thu, 17 Dec 2026 13:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C560A606A31D;
+	Thu, 17 Dec 2026 13:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wfk/z6qv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469531F01564;
-	Thu, 17 Dec 2026 13:58:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E3B1F00936;
+	Thu, 17 Dec 2026 13:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515889;
-	bh=dWGV/TDTz1qYenvmGN5ZU0ZScjrCfi3BjMCF/LPDchg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Wfk/z6qvrWiaGtZAaX3ahjbaoW9qwwDXyNK0GjgNgriSzbPGL4ucnkNWMuo/iz/tf
-	 iBgKW+RVuwgbKP5RdBx7VU4dWvTKDlr7O53Mb9cE0fRp4lDx/5ARgyCzYm45+qTvI/
-	 uCVPAWz8wyiGtXuV0VQ1gEK1ouEPHd6RodoBwJ1Tv84+l9G4uaxQid/jbvp3ByxDQh
-	 Ud5voJFc/1I3q5EfAbj0j+gJx39keAEn70HyUXA5377i47C4dOHKlq9ym4p/dsVihc
-	 jRcG1hWjMvfY7XhUupPPEfYoh/4yWKR3Dl8joa4uED5mWpWLAZPzxpYt6AKDzRXUQO
-	 ERqb1tztAEyPw==
-Message-ID: <2ba04577-fe7d-4f9d-b859-b3417d3c708a@kernel.org>
-Date: Thu, 17 Dec 2026 14:57:59 +0100
+	s=k20260515; t=1797515905;
+	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=dxMgYG2s1pJCEf5W/CuLN6Wzcd5afbwyiyyrKb0uJl0D8pemQuuoViaetLiLpzldI
+	 /uPq1QKWYN7K31fuXx4hZwn6AvE0sk3wv+z8sHwZ07PokEShwjRhrq3W4FCwNEtnnB
+	 yEpUyoRYPPMhh4OHW1aXdpzmaHUROl1hOcxRn5tsvepyR4C6WxvV0Ba7UI1LyH5HXI
+	 c+c7R6UZLAHBkYuNgi+CgUmi5TZLbn8Gsak5iW7VNVwh8II60+7AXDN9fnyADmxRbB
+	 Pk/M4DNwwkfr1ZFh81bB0GQUCzVNolsZ5FxBi75oB2DPTQl98t+HDkAlXG8TwOvE62
+	 ZvbLufgHh8cxw==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
+Cc: =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Ajit Khaparde <ajit.khaparde@broadcom.com>, Allen Hubbe <allenbh@gmail.com>, 
+ Alyssa Rosenzweig <alyssa@rosenzweig.io>, 
+ Andy Gospodarek <andrew.gospodarek@broadcom.com>, 
+ Arnd Bergmann <arnd@arndb.de>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Dexuan Cui <decui@microsoft.com>, 
+ Frank Li <Frank.Li@kernel.org>, 
+ Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
+ Haiyang Zhang <haiyangz@microsoft.com>, 
+ Honghui Zhang <honghui.zhang@mediatek.com>, imx@lists.linux.dev, 
+ Jake Oshins <jakeo@microsoft.com>, 
+ Jeff Barnes <jeffbarnes@linux.microsoft.com>, 
+ Jingoo Han <jingoohan1@gmail.com>, Jon Derrick <jonathan.derrick@intel.com>, 
+ Jon Mason <jdmason@kudzu.us>, Jonathan Derrick <jonathan.derrick@linux.dev>, 
+ Keith Busch <kbusch@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
+ Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Marc Zyngier <maz@kernel.org>, Mark Kettenis <kettenis@openbsd.org>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Minghuan Lian <minghuan.Lian@nxp.com>, Mingkai Hu <mingkai.hu@nxp.com>, 
+ Nirmal Patel <nirmal.patel@linux.intel.com>, ntb@lists.linux.dev, 
+ Peter Geis <pgwipeout@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Roy Zang <roy.zang@nxp.com>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Simon Xue <xxm@rock-chips.com>, 
+ Sunil Muthuswamy <sunilmut@microsoft.com>, 
+ Szymon Durawa <szymon.durawa@linux.intel.com>, 
+ Van Tassell <Eric.VanTassell@amd.com>, Wei Huang <wei.huang2@amd.com>, 
+ Wei Liu <wei.liu@kernel.org>, Ye Bin <yebin10@huawei.com>
+In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
+References: <20261211162734.32596-1-lee@kernel.org>
+Subject: Re: (subset) [PATCH 00/12] PCI: Fix endpoint, IRQ teardown, and
+ bounds issues
+Message-Id: <179751588800.107834.4784085495114646201.b4-ty@b4>
+Date: Thu, 17 Dec 2026 19:28:08 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,92 +90,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] riscv: dts: allwinner: d1s-t113: Add UART
- compatible
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: James Hilliard <james.hilliard1@gmail.com>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261217100130.2445917-1-angelo.compagnucci@gmail.com>
- <20261217100130.2445917-4-angelo.compagnucci@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261217100130.2445917-4-angelo.compagnucci@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On 17/12/2026 11:01, Angelo Compagnucci wrote:
-> Add the "allwinner,sun20i-d1-uart" compatible to the six UARTs, with
-> "snps,dw-apb-uart" as the fallback. 8250_dw then reads the FIFO depth
-> of each UART from its FIFO Clock Control register: 64 bytes on UART0,
-> 256 bytes on the others.
-> 
-> The ARM T113 boards use this dtsi too, through sun8i-t113s.dtsi.
-> 
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> ---
->  arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
-DTS cannot be combined in this patchset and must be split. Don't mix
-patches from independent subsystems when you send something explicitly
-targeting only one subsystem.
-See also: Documentation/devicetree/bindings/submitting-patches.rst
 
+On Fri, 11 Dec 2026 16:26:09 +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
+> 
+> This series fixes twelve endpoint NTB/vNTB, chained-IRQ and domain
+> teardown, MSI-X SRCU ordering, and bounds bugs across PCI core and
+> controller drivers.
+> 
+> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
+> Cc: Ajit Khaparde <ajit.khaparde@broadcom.com>
+> Cc: Allen Hubbe <allenbh@gmail.com>
+> Cc: Alyssa Rosenzweig <alyssa@rosenzweig.io>
+> Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
+> Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+> Cc: Arnd Bergmann <arnd@arndb.de>
+> Cc: Bjorn Helgaas <bhelgaas@google.com>
+> Cc: Dave Jiang <dave.jiang@intel.com>
+> Cc: Dexuan Cui <decui@microsoft.com>
+> Cc: Frank Li <Frank.Li@kernel.org>
+> Cc: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
+> Cc: Haiyang Zhang <haiyangz@microsoft.com>
+> Cc: Heiko Stuebner <heiko@sntech.de>
+> Cc: Honghui Zhang <honghui.zhang@mediatek.com>
+> Cc: imx@lists.linux.dev
+> Cc: Jake Oshins <jakeo@microsoft.com>
+> Cc: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+> Cc: Jingoo Han <jingoohan1@gmail.com>
+> Cc: Jon Derrick <jonathan.derrick@intel.com>
+> Cc: Jon Mason <jdmason@kudzu.us>
+> Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
+> Cc: Keith Busch <kbusch@kernel.org>
+> Cc: Kishon Vijay Abraham I <kishon@kernel.org>
+> Cc: Koichiro Den <den@valinux.co.jp>
+> Cc: Krzysztof Kozlowski <krzk@kernel.org>
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: linux-hyperv@vger.kernel.org
+> Cc: linux-mediatek@lists.infradead.org
+> Cc: linux-pci@vger.kernel.org
+> Cc: linux-rockchip@lists.infradead.org
+> Cc: linuxppc-dev@lists.ozlabs.org
+> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> Cc: Manivannan Sadhasivam <mani@kernel.org>
+> Cc: Marc Zyngier <maz@kernel.org>
+> Cc: Mark Kettenis <kettenis@openbsd.org>
+> Cc: Matthias Brugger <matthias.bgg@gmail.com>
+> Cc: Michael Kelley <mhklinux@outlook.com>
+> Cc: Minghuan Lian <minghuan.Lian@nxp.com>
+> Cc: Mingkai Hu <mingkai.hu@nxp.com>
+> Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
+> Cc: ntb@lists.linux.dev
+> Cc: Peter Geis <pgwipeout@gmail.com>
+> Cc: Rob Herring <robh@kernel.org>
+> Cc: Roy Zang <roy.zang@nxp.com>
+> Cc: Ryder Lee <ryder.lee@mediatek.com>
+> Cc: Sascha Hauer <s.hauer@pengutronix.de>
+> Cc: Simon Xue <xxm@rock-chips.com>
+> Cc: Sunil Muthuswamy <sunilmut@microsoft.com>
+> Cc: Szymon Durawa <szymon.durawa@linux.intel.com>
+> Cc: Van Tassell <Eric.VanTassell@amd.com>
+> Cc: Wei Huang <wei.huang2@amd.com>
+> Cc: Wei Liu <wei.liu@kernel.org>
+> Cc: Ye Bin <yebin10@huawei.com>
+> 
+> [...]
+
+Applied, thanks!
+
+[02/12] PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad BAR allocation
+        commit: 5389d5aca3a40d278e101b84ea9f59f86ddfc629
+[04/12] PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or duplicate unbinds
+        commit: 1f46854a35a93f0722c7f8937a4e92f0030b8539
+[05/12] PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on error
+        commit: e6d1f3449423ecf9d2e86f909754ff8bd35b1334
+[08/12] PCI: dwc: Synchronise in-flight MSI handlers after clearing chained handlers
+        commit: ea1523b95aef84076fcd674a6254cfa2626ba1fe
+[10/12] PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
+        commit: 0ca5dc515c77d71b17c8e02cca8c4744e96ec444
+[11/12] PCI: mediatek: Tear down port IRQs and domains on probe failure
+        commit: 051f418924f472ff800425829889f63ad4fec694
+[12/12] PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
+        commit: 73337f2518143ade25f94c63b4329fe2f1f31d45
 
 Best regards,
-Krzysztof
+-- 
+மணிவண்ணன் சதாசிவம்
+
+
