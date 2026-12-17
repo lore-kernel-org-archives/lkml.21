@@ -1,94 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485564;
-	b=MYPQYP6+e1mCxVJCtvgsCEL80D1UU+gsaHu0qXcumb8PssBmkyUeaEnM7uTEq40TwPTu
-	 5v7gKPZtbDnr+V/r0v0vclZ87Iv4MRSKTYfo78d3SFwoJDH6G3KAB3atNi1ozkyPcVOQL
-	 509XdZWLdBbCU5AsATnQ/zqi0Td8BP3AqraTea2oiqzLNSQOSgI88QHwLECJbKm4C/Vz/
-	 RMcPUn8HDOmngF7PsPfLa2OR3y91X3GWhkaAUhsOTbb78/kXV9MqzO1jt0gCg911YQquY
-	 uX0/2z38I7q9MG4fbOJhFmDqg1hI6klsk7tTkGGELzzCxei2HUtEUPCm6r2TEwcJFGA==
+	t=1797485578;
+	b=l4CCiEHSBLmHCEaxB+Tx9DqNBhaVnQTZiwsFte/rWgRQhrlaWlu9LRsW8l1Q5+Sfm+uY
+	 SKR+pemaDVniNQ78RrDLNxFERC0XRjWLgiMD7mK9Z6tTgnorsW4xejRO8meQ1X8p+UIVG
+	 OtvBVuIwhdOYAZaZqong5u/BDuDYtBAe48yjcxq9EsXPxfkRtP6r5MDYrulk0v3X6U2VA
+	 hbU0m5c8SurjqFUEu9oU3MJXrPfg1Doo9m+ZWzYfta0DjihM2pqVsH8ni2DSU3U0Q0slN
+	 ciaCCA6uOvkleKxdvAtMmkRFuJpNbwIPxehA5JNFXBKnhWOhZKmxLgh4INVT26DdM3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485564;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YcDGWt5XHcMXFuIudf4OdId7npNOPuHndhQGhTiZZAk=;
-	b=beKB5+R40S3OjA+Bh+I5PutGjDJCeGFClshWsa0R7PSK+Fnr8Na1FbtiTCeFefA0xER9
-	 CIfn4kJYHAVzzHPzLn2/RVGjj2tyjlqwwTgbNchEailpoqzIm+sHqfGtmGLVd0QbqbMmV
-	 +VN1xC6L7+QnOy/+3ZK7j4DZeETJKCqQG3s6CafCs6gZCAxFbGdmhz0AgqkYMOolb8eby
-	 D9qcWusKLLM58F8PlOi4ja/QgZT01sHVtKu4zQh33icfhZYDHRCfw7+pBClgDiku2k0CG
-	 0UJxwztPKUeDhmddssDNDp34cpBx16qyi5OGHiLzn0LX5Rl8sZByptqyW6bWAVyDVZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485578;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qdEAMyrDx8IdZf6vNxUf+uccZQdgy5W7pubA70YdPAA=;
+	b=asnKbvTDqfHqr+8csYpFVcaXVNCnrmRdJTF6BIOglbETXaAoPG89oD52LzFO5TlHQEx6
+	 G96jd6gVMkE+rXQE3UNp8ryNDAlrdL075MLmDwDsgggnDBffG3sc3BgklMWjrFvSP1Ebs
+	 uPatEYWs2uIBlXIYPphVk9iYP0SssW/PCRh8Kcf7tw/0BHDRABeOSCOqNvIoMXY08ez1o
+	 QOcipim3qsmMJObxvLRDUpZSugirprjAWW+ubnwNNIUqXu3beivSFYyIzcehV7ry+K+Te
+	 EbDkSCSzcLSkttZ6+AMhCPAbl99vaecLnH4oElAZ2KVaBCn08SGiLuNbjAulFhkjtTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2C7ISWa;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WlGnTivS;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OLqnJsmj;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7719C606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7719C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226D2606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:32:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 226D2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2C7ISWa
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a2dca7d39so528017eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:32:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WlGnTivS;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OLqnJsmj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797485577;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qdEAMyrDx8IdZf6vNxUf+uccZQdgy5W7pubA70YdPAA=;
+	b=WlGnTivSLQ/J0+onOiUPptzTA3D9cm2hv5LLDB4Ac2dQpBiTr5HUfX4Dja+dUtrtwQZgTV
+	p5yarja7qp8BX80PdLlowoD8tLUZDCjeH4Pd70CCDonOLWGyyrOVxlGxR51I17eiMjCUcM
+	IkcExZATr1whHQtlfWm9l3zRJ1yK1Ec=
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
+ [209.85.214.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-676-7NuRqnMUMACcZ1CyALsAhg-1; Thu, 17 Dec 2026 05:32:55 +0000
+X-MC-Unique: 7NuRqnMUMACcZ1CyALsAhg-1
+X-Mimecast-MFC-AGG-ID: 7NuRqnMUMACcZ1CyALsAhg_1797485574
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0ac2d8225so4154945ad.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:32:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797485564; x=1798090364; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YcDGWt5XHcMXFuIudf4OdId7npNOPuHndhQGhTiZZAk=;
-        b=M2C7ISWaXsWAYOCOHpMRPlDstbbrla1YNiLmJNRJjuvXITIxWNFey9BUboPFJO3v95
-         5Bd4iG/moUZD530ZHC3G7dJJgLbdTGHkwpOKq3FOrv4vL178JehsG3yTKgqUUF9oZrhM
-         Br2TX0F1IpXFFI1ejKcj22ewM0uyR+l12ddurrCS9UG5Cx83gaJ/G1Rma8j8hnPoMUQC
-         V/1IWLwLWNt+AGokeraCpd3CaKl0xD61VGGTJU2iIhdayOdV0SGYNUZ4OKPDkYhRfUz2
-         YT3yUhFRkpfIQjBet38h9RHxUxDkYNWcRvXJsLX8MnjsWVsKYQB2shPShJJTI5lMLyoa
-         0tnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797485564; x=1798090364;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1797485574; x=1798090374; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YcDGWt5XHcMXFuIudf4OdId7npNOPuHndhQGhTiZZAk=;
-        b=Otmq2eetXHaLmdF8JfIZ5wzPms6OYUct1v2lpD89cI3Rm9REZ9s6OQ/Gg6qYKs+4Nl
-         NLTjWz7OBjHWXOSRiXAowCu8PoTyaMGU/d2i4suft2S9cBj38vCP3aL4kNoXvrZ5AHK3
-         NzcIuPfxSpaGaM3GcC1lwhLxtX3j+TlxXdhbUKFFuSXgJRYJIfHbYf2hFPFAQpjKqWG9
-         MYzlzzD6mMvzaw3y80ZCk6KwII/u12Xob7t5poYR2Y3bMEI1XXOy8ZBoaXvarEtNy2GC
-         Bm6MkhR2dwI4h0LkMeGKQ/47Jxaj/swGFOqupnJwJ+mCiXzyI9JZBrmDk/I9RX5dx3Or
-         zQ/w==
-X-Forwarded-Encrypted: i=1; AL+hErFRmlPNB3N/bIZ4l+HjagiRnJSrjVgPoZO5IC7f9/sshbJjuk40NCtUmo3EhVXdr3oGVSP3jQH9HxZ5wf0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkDfemBL55kgH47LuJFC5i1XQuEeUCpev4sTv7/fgHl/n5Mn/Y
-	8pjolgSWxpC2/BoJCep5BLLF49m8/3qKmReOR4u/4ajz4eRi3EfdZ83k
-X-Gm-Gg: AZFdTZcvuWmfm3RKI+JQ5cRg22YrG9FRBfVGVhNXiZrSg1AparBN5PQPTlvtgpSQWgH
-	AIGjEMDu78UkCVy29BjK8HFVinSNQ/B97xXilQZUSyBQHJmYgnlxJF22EGyscTUTuAN+7BdJuWW
-	11421ftvGcv+xprLcmRNoY5P/KOrkp1wl4YJyuF4+p7+eWzHlaFwaRcAQID0W9bs0EpWKJ3r0sK
-	gbCWYGbj3uHAXNBcrpgjwwOYj/qf7ELin5PVdM+g5KlT4ZMTNWTbaxaMjdXsqZGRFuvomCQcyQe
-	ebffY5wUBwZjGsrOfp6sZiJWHeQF/7WeZzIwsIfTC2zKQg9kmxzpzA/U74+RGl4NJzjPpgIKg6f
-	54n22V/oAeu6BcMAFNjuAywpSZrC8SLm4vKUNqJwgq/BQXVo/JZW25eLJLlCb/bhPv3+hAuPbYi
-	uWBAajGht2JqLqVAo3n3VLPVz1gXd+X7OGZi0ONohM8Sdtb1oJwdkQ7Dr86XmWLWWNZo2Y9VO3A
-	/KFhim1IvCV2+pkSLd7jGeISOLiLUVYrW2G13peDjV/Hip8cVDLABr9wpqrDfj/X9CQjWYnQU3H
-	BwI3BBGXhhEKEwrEl6sgXuCyIcWlyGMda3b31l0rMx3qsU0WX5m9s3kQoP44yIhLtc8yX8DyRYF
-	DEenYvA13Sufd3ptkGg==
-X-Received: by 2002:a05:7300:cb85:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-38a725f1210mr911834eec.22.1797485563487;
-        Wed, 16 Dec 2026 21:32:43 -0800 (PST)
-Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5fd0a24fsm7421996eec.16.2026.12.16.21.32.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:32:43 -0800 (PST)
-Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-To: Martin K. Petersen <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v2 2/2] scsi: target: core: Remove DEF_PR_REG_ACTIVE
-Date: Thu, 17 Dec 2026 02:31:19 -0300
-Message-ID: <956a588e-2e9f-4bbc-a73e-1337590be237@gmail.com>
-In-Reply-To: <362d9b46-7a57-41e6-baf8-d281479beced@gmail.com>
-References: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com> <362d9b46-7a57-41e6-baf8-d281479beced@gmail.com>
+        bh=qdEAMyrDx8IdZf6vNxUf+uccZQdgy5W7pubA70YdPAA=;
+        b=OLqnJsmjndXwuogcQPpIesl+nrFA0DAW1WOf5rEd3/rArf1ytM+trVYhvk3YbnQg3C
+         2Ymf7ybZrQJaSuTjjca+lIm3sqw1h5Iib4Pf0FN+uKwzb2PkMkbA4HnGIJHH0RZ1iK0f
+         zc5TCPKKqBS2apWCFV3QdB9/58sSDRdeSd5N4LfeExMBQszJqv/cNSgvjS40aWRxXBjb
+         Wvc2YMcN4CVTwlbb4DBaq0G3oLnqNE4MdMhIqVKXwbILnyHjkWtZh1hYZorIXSrwph9i
+         yUiSqUVmdHePwhR47S6QFqafeHjjl2D4tXUWoPKohSWWW7YC4jOkcS1QlYFaZepBIlu0
+         VRPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797485574; x=1798090374;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qdEAMyrDx8IdZf6vNxUf+uccZQdgy5W7pubA70YdPAA=;
+        b=pPIMUmh2ccvuLfzpk49qZUKfxvn4RNIn2Y4ZLQKjterIn2qW1Nn13AJIlYIxcaFEF/
+         0h7nd+UUKsLli7tfQulDyJpG5cEbDVMJeIUaKRsCt0ag9Uqpfh3vbtFuBzadqvbkZvFd
+         FaE3qgbnQWnfMNwyOlSK5qPzaVc9stIeVhEBKk+Z5KA6WackHaaifvk8vWkUJB172KEm
+         tVH52L5miA88VF2U7Dh6ZmRs/Br3ATcfm2slcpRxetEs07K+GEiXSCvTUiV4HHlug884
+         IxbhKT2XPNk3gNTkOWfWiw4UnyTCFih4R0RJeXSx2+nR8viEwoj3svQ9M1TFM/m59Zgr
+         lETg==
+X-Forwarded-Encrypted: i=1; AL+hErHmmIHdpzDoM8YcNZ8DNoFiAxl+FhsbvpXp/uvK1JtnKTEaq5aQ+qTcUTblKHjWkj0jjuEkw60asxayFqk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVDlamvYHwQSGAICgcH7QvYT1ObYGC7a0Sz3EJPlqC6JHrxVYA
+	A6jaTZonu6fIIL79iMmmJPBqIyBvK13jOef1C+tJWj678mzGrPz610aM24mWQukFmQfWX1ZMbSB
+	32BFxjA7XQCVbBGmLQNUmqHCQKuL7/mhoFkHkG4QMpZCKCsZNVqG3sQW/t/fTyGPpjQ==
+X-Gm-Gg: AZFdTZfv4mRveihlcIgjZpT+GQN7la/WwaFAzxmI+aX6hMdz2Rx4GxivWuAZ6lC73Pm
+	tEc1ImfDN+1eehJr4y84mrJR5PJlAb/Vb7oni2LfN5baqhYvakStQVvP1K0l2IGpqYiROqSnJCA
+	4HvnY89goVbRbSAMn54vogOA8hIMmyKtCx+XJr5SZiy1yap4hcYJokzTWL3nY4WdSHLedwvSpec
+	h4eSKVbVHpYg5gHo/5Gouz46LqB55jGkA+D/oEWESnzgn6KbrkO4tsmiNMouSIoXU1WUpRXvErT
+	4LqohdfivZRtX+fJSmwnLanzIJXqmJ80rayYJxRJCzV1rh67vtTrgIu6zoG3JNzWQUIXrrW1Q5C
+	hh/8deblcFZJuIcpItnR+babe9j3XrCxLFslAjVwxxcUG2mZ1I+fnfZGY3Te2M36pjuAvd4w2cB
+	17eNrVjgAhMl+4z/xA8N+ihkQX2Dpr9b0NhhOaifWpuzR4iaugAQEciZs=
+X-Received: by 2002:a17:902:f64b:b0:2f1:ac49:7e28 with SMTP id d9443c01a7336-2f548ed3edemr8269735ad.43.1797485574058;
+        Wed, 16 Dec 2026 21:32:54 -0800 (PST)
+X-Received: by 2002:a17:902:f64b:b0:2f1:ac49:7e28 with SMTP id d9443c01a7336-2f548ed3edemr8269415ad.43.1797485573489;
+        Wed, 16 Dec 2026 21:32:53 -0800 (PST)
+Received: from ?IPV6:2401:4900:1cc4:f16a:a99d:432a:2581:f71b? ([2401:4900:1cc4:f16a:a99d:432a:2581:f71b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f53239bcf3sm26983335ad.71.2026.12.16.21.32.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 21:32:52 -0800 (PST)
+Message-ID: <89af6fa6-ff82-4c05-b58a-ece059c6b4a6@redhat.com>
+Date: Thu, 17 Dec 2026 11:02:45 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,96 +112,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] x86/kexec: don't write before an omitted command line
+To: Hardik Garg <hargar@linux.microsoft.com>, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org
+Cc: hpa@zytor.com, baoquan.he@linux.dev, rppt@kernel.org,
+ pasha.tatashin@soleen.com, pratyush@kernel.org, akpm@linux-foundation.org,
+ vgoyal@redhat.com, kexec@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261216193154.43677-1-hargar@linux.microsoft.com>
+Content-Language: en-US
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <20261216193154.43677-1-hargar@linux.microsoft.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Since the previous patch core_scsi3_pr_seq_non_holder() looks up the
-registration of the I_T nexus itself, and nothing reads DEF_PR_REG_ACTIVE
-any more. It was the only bit in se_dev_entry->deve_flags.
+On 17/12/26 1:01 am, Hardik Garg wrote:
+> kexec_file_load() accepts a zero cmdline_len, in which case the command
+> line buffer is NULL. setup_cmdline() still passes it to memcpy() and
+> then terminates the string at cmdline_ptr[cmdline_len - 1], which for a
+> normal kexec image is cmdline_ptr[-1]: the last byte of the boot_params
+> structure that precedes the command line in the same buffer.
+> 
+> That byte is padding and the buffer is zeroed, so the result is still an
+> empty command line, but the code writes outside the command line and
+> calls memcpy() with a NULL source.
+> 
+> When no command line is supplied or reused, the x86-64 bzImage loader
+> in kexec-tools passes a single NUL byte (cmdline_len == 1). By contrast,
+> u-root's kexec command passes a length of zero to kexec_file_load().
+> 
+> Only copy a command line that was supplied, and terminate the result
+> only when it is not empty. A crash kernel's command line still has the
+> trailing space of its prefix replaced by the terminator.
+> 
+> Fixes: 27f48d3e633b ("kexec-bzImage64: support for loading bzImage using 64bit entry")
+> Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
-Remove the flag and the field together with the places that set and
-clear it: the two set_bit() calls in __core_scsi3_add_registration(), the
-clear_bit() in core_disable_device_list_for_node(), and the RCU lookup of
-the se_dev_entry in __core_scsi3_free_registration(), which existed only
-to clear it. The se_dev_entry reference handling around those set_bit()
-calls is unchanged.
+> ---
+>  arch/x86/kernel/kexec-bzimage64.c | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/x86/kernel/kexec-bzimage64.c b/arch/x86/kernel/kexec-bzimage64.c
+> index 3aa77006adab..af5d957cd4e9 100644
+> --- a/arch/x86/kernel/kexec-bzimage64.c
+> +++ b/arch/x86/kernel/kexec-bzimage64.c
+> @@ -86,10 +86,14 @@ static int setup_cmdline(struct kimage *image, struct boot_params *params,
+>  			len += sprintf(cmdline_ptr + len,
+>  					"dmcryptkeys=0x%lx ", image->dm_crypt_keys_addr);
+>  	}
+> -	memcpy(cmdline_ptr + len, cmdline, cmdline_len);
+> -	cmdline_len += len;
+> +	if (cmdline_len) {
+> +		memcpy(cmdline_ptr + len, cmdline, cmdline_len);
+> +		len += cmdline_len;
+> +	}
+>  
+> -	cmdline_ptr[cmdline_len - 1] = '\0';
+> +	/* Terminate the line, replacing the trailing space of a lone prefix. */
+> +	if (len)
+> +		cmdline_ptr[len - 1] = '\0';
+>  
+>  	kexec_dprintk("Final command line is: %s\n", cmdline_ptr);
+>  	cmdline_ptr_phys = bootparams_load_addr + cmdline_offset;
+> 
+> base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 
-No functional change.
-
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
----
- drivers/target/target_core_device.c |  1 -
- drivers/target/target_core_pr.c     | 10 ----------
- include/target/target_core_base.h   |  2 --
- 3 files changed, 13 deletions(-)
-
-diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
-index c5d5d6a91f..069cb3d468 100644
---- a/drivers/target/target_core_device.c
-+++ b/drivers/target/target_core_device.c
-@@ -465,7 +465,6 @@ void core_disable_device_list_for_node(
- 	core_scsi3_ua_release_all(orig);
- 
- 	hlist_del_rcu(&orig->link);
--	clear_bit(DEF_PR_REG_ACTIVE, &orig->deve_flags);
- 	orig->lun_access_ro = false;
- 	orig->creation_time = 0;
- 	orig->attach_count--;
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index b8f8f41aef..d5f6fc7fdd 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -1164,7 +1164,6 @@ static void __core_scsi3_add_registration(
- 		rcu_read_lock();
- 		deve = pr_reg_tmp->pr_reg_deve;
- 		if (deve) {
--			set_bit(DEF_PR_REG_ACTIVE, &deve->deve_flags);
- 			core_scsi3_lunacl_undepend_item(deve);
- 			pr_reg_tmp->pr_reg_deve = NULL;
- 		}
-@@ -1177,7 +1176,6 @@ static void __core_scsi3_add_registration(
- 	rcu_read_lock();
- 	deve = pr_reg->pr_reg_deve;
- 	if (deve) {
--		set_bit(DEF_PR_REG_ACTIVE, &deve->deve_flags);
- 		kref_put(&deve->pr_kref, target_pr_kref_release);
- 		pr_reg->pr_reg_deve = NULL;
- 	}
-@@ -1340,8 +1338,6 @@ static void __core_scsi3_free_registration(
- 	const struct target_core_fabric_ops *tfo =
- 			pr_reg->pr_reg_nacl->se_tpg->se_tpg_tfo;
- 	struct t10_reservation *pr_tmpl = &dev->t10_pr;
--	struct se_node_acl *nacl = pr_reg->pr_reg_nacl;
--	struct se_dev_entry *deve;
- 	char i_buf[PR_REG_ISID_ID_LEN] = { };
- 
- 	lockdep_assert_held(&pr_tmpl->registration_lock);
-@@ -1370,12 +1366,6 @@ static void __core_scsi3_free_registration(
- 		cpu_relax();
- 	}
- 
--	rcu_read_lock();
--	deve = target_nacl_find_deve(nacl, pr_reg->pr_res_mapped_lun);
--	if (deve)
--		clear_bit(DEF_PR_REG_ACTIVE, &deve->deve_flags);
--	rcu_read_unlock();
--
- 	spin_lock(&pr_tmpl->registration_lock);
- 	pr_debug("SPC-3 PR [%s] Service Action: UNREGISTER Initiator"
- 		" Node: %s%s\n", tfo->fabric_name,
-diff --git a/include/target/target_core_base.h b/include/target/target_core_base.h
-index 002b0fc575..dbd6e872a7 100644
---- a/include/target/target_core_base.h
-+++ b/include/target/target_core_base.h
-@@ -700,8 +700,6 @@ struct se_dev_entry {
- 	struct se_lun_acl	*se_lun_acl;
- 	spinlock_t		ua_lock;
- 	struct se_lun		*se_lun;
--#define DEF_PR_REG_ACTIVE		1
--	unsigned long		deve_flags;
- 	struct list_head	alua_port_list;
- 	struct list_head	lun_link;
- 	struct list_head	ua_list;
 -- 
-2.55.0
+Regards,
+Mukesh Pilaniya
 
