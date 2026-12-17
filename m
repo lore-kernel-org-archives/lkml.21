@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797518538;
-	b=dQSxG+OA7SRFLqS14gdyojgYAPzmwcecle8jouEcSBxgti/3sP5zPJTnqn+j8XxnGRgQ
-	 dN4851WyRd3PJTedTd6JaFzKpnq93kDS/JswZcufPKc8hK+uNXw1l3X0GLBn7bQZ83lTF
-	 TVKD9JIJsy14wGDzhE2BWbmL27nlc+g5YyOS5Dwo/b3GetepfadqNKw3yexuhC87xKWDH
-	 55snlf8dB1mM6LgwxbErWb6JegefZxT4Bd6PRhfqD/y3axGCc46hEv1j8VrisdrYneLcP
-	 eTJrh+OnFNJ8ugLVHLjXkYZlpby3KozG8EYN3WuaZv51fwlvX/w7Uhrv04wYf7ZBPbQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518538;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=v6ip8D4A4jvo8xYXxqeYMTL7i1kTh/7mPucv+hnpQ1M=;
-	b=QB0IY2sy2zAO7k3+q98S9yT3vWtQKeJhlRZ2pd6IVIFXApPErP+VbRBdA9Sod9FSKZTX
-	 TbrrfDv/FA/0d07NBbB4WAVOkvlM7NrCsLhex5Ab1jgrSPQlaTLILGAuJQqZIIfpGeoSR
-	 /dA4B2t9UG83JpTYbHoNnAWgB4tkLssMlqInYn0OAN2yZw2cFPYQVDVmsSvrxlIJeREqk
-	 cNyGOQvN2JGy+8Gzu+DHGcK5Y81ooBgAqlXA+TOAlfRBjrthrwTmqu9LMpJjHgl5Ck0Es
-	 8X575nqT1KnKxO9cBkqafuHcal9qBK+cNyxRt62Ov80HiigI3+9Dpwc1HU1/vLFNyZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ykat/v6U";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797518611;
+	b=t5+BOYpAEXZ/1tihknRWU6hVebjoSNuq+URc25sXTHD9Jh/chpPVX1pemaz/5551xxn3
+	 ojFPxg1BWqm5DCCSJIT53RnFYKDEne4vyelPfqzIhmwFZe9LPKL/fG16b1NLpfeI/9UNo
+	 pE/YkloRQkaGUm6AOsPdgDJOcFPzpWcari20e9yyOj/b8IxQeyEkov1onPVW+WBlnWlZB
+	 YEtqa4WN6tVJa4evh2b8aq6RKk/YzFwXeP8D4UvpyBrjGwjchSB/Nr3YxHOs1qXe9GsoH
+	 OjM3nV4gvA8SZjE18cZ4YzV35CrHAaA4ow3uOM9muADuWWw/IhadFPwfTLQda5R0W3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518611;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=3Si6/9ZTL/PnN3V3ASN6t/UkHz9R1tRdGGle1xmA56w=;
+	b=sPrCVahqJOcJWmxBYHJCzgtBQ7Qfj3bGAgPvrdCulBqEcK5w2irJ72IywQnW4X8P1bxQ
+	 x19ZIZc9qOM/5bRfm9Ui82LOdidkf+UOtNsdh5OEZF/PpRAMVKQ2WtpoUv7DT21lxjQD8
+	 LYQn66rX0UVYM5FuBP7UTqFxxZnZGRWj5e4Do0YeHFjOm5pp7eFjrBqa5diR+s9rpwi5D
+	 wdxWG73+PqhneA4RTK0Lwy+9lFoaUtgtJcbpQW8JpRq4DkLnxi/Z4iSylgde6sSFk8V+k
+	 8SSmgaUDffw79KVDwq33EVV0UPXqrqUBV4ZVhTND6N8FDS2n/HMQCuuYtyqHVkLdJeg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvSzBYyD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF86606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF86606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4124C606A333;
+	Thu, 17 Dec 2026 14:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykat/v6U
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-6f42722a10cso66930eaf.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:42:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797518537; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XfalvgAlbonQmqKpMX6zl2swgfCMDelmlrufDGI9pJ9GIeR13unNATuw6G2JYT/zkG
-         1FUIg7gwW6O1mhYntvRGaSUEiKH5B7RHPMcWxBEMoyzq9qhntW2xyPycSTDSfKDwnAbi
-         xv9Vh/TWb6ewXHDE+v5fpCLh15gVvywWQOj4LbYoX2V0+DlNyjz+jJxNVgRcj16y09s7
-         Qo8dKdaNXg2EOIT8SDLTwLFowJydEvBpsMYGQS/4BtCXvvlW4sLTiFxC+LDeabYvi43z
-         BSD6dv2gdOSuvpagAmqf0IfmiCNq+vGi1ZWKI5a6x3obOEUXWvbHtV97Yu0kIZxlI3B9
-         hnDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=v6ip8D4A4jvo8xYXxqeYMTL7i1kTh/7mPucv+hnpQ1M=;
-        fh=9HB9MJqOHId25hl05vSnAnmznm93cEr+Og7N/2PxA8g=;
-        b=Py/jMd7+pFyPwnRI9T8dS2QgCZiHnhJse2rwGTng0x3r34K26GbRricmS1mje5BQnD
-         FZUZQ1CGquSRz6AOH/jgJ/3TYYkf3mqau/snvxeUQdj12SxVaj0FYhHZYiBq7uz98dMe
-         FvMAIeI7bLndiZXEC1D3vDfsIQXdGSVS2LnNpPDhDhhlTOb4tW06Gu/XO3nTRA40PhFI
-         T/BJFMlHnr59S0Gm7F0d/jwlHnK0Z7wBKPEwgeqF5/6zcoQbufLCVZI7pwONMPrl5Cog
-         9hJ0onueS6a4f9y3xeCIBPB9oJ5Uvvr4wizvuMPlkVmKflmyFRdfxcCwE2nZJZCTdgXY
-         2GuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797518537; x=1798123337; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=v6ip8D4A4jvo8xYXxqeYMTL7i1kTh/7mPucv+hnpQ1M=;
-        b=ykat/v6UUdmJCsHP8bIppqaDNjq4XJFjEQTFAEewd7XVZ8iW/pLDM2JeQORn7sGWHR
-         hIqUDRfN2VxAArLdkxvMgAukjT9eeugjCRAiTelnqn/8qDkKN0YBMI1vs+x7fRalr+7h
-         hf26wXdC8jRmbjrZrocW8IV1AjPAbFPOQpjqziR7+UdPdg/6JMHCI4jEgZoA/Rss6C3Y
-         dgvCJhBCt4NKDvRn1HDvBP8OXi5VvvbkSSaAeHFlIWekqUpKcGXmLyjfZZRM4YvC8X++
-         3EonmmFKODJ+4s6zfg4p4Arm3MGCRa+XmGMTs0RIUHEFs7TM46msbGnAmHixavwYNxpS
-         aLfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797518537; x=1798123337;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v6ip8D4A4jvo8xYXxqeYMTL7i1kTh/7mPucv+hnpQ1M=;
-        b=Un2OFcmmBMRfc5pTVzP2LPJ1tW09d329zRNAzq0MrpNFG1oNp+/wU1JCUU2kmF/ETx
-         JfVUIv/NTn4Y7ErxRbRlMHoTrO3DBku3DUL5BoLNPFxeHTGI7kJlmAnYctQpFVlFua5+
-         JCKVjOE5eC5t557LfEee/8mvO9u1M9pKWF/a/rFKCnWNlOqTPXIvZ2MttwkEiwm+wuDO
-         pMNKRKIsognrpETOQstF1xOq+r7z1Tdr7953R3THsQbTfsYNNYXP+E1uJOapdEfXtgHg
-         cm5Re9GM56dQ+M/ZRY6sze/VxjlNhv1HhRVgjGLB7zOLJEIzO9Kvud1Hm4Tsv1r1drrm
-         axog==
-X-Forwarded-Encrypted: i=1; AL+hErEEx/Qk5epxCuCQ+Scm2b6qhVeFFlfQk8q3UFkTqR56FEb5wKhojy4zyc99VbmO5og0bdGNi+EV/vv8cWY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGASKGrogbPpXmKMUK19VtYNEpL/QG1uaeUaJklti4lfrV9vda7
-	OWMMSzdJDZi2ilh8uxqbOdhmdDU9EisqF6/qDgLQ3/R4ZB/F+jJArBKmucnl/AoKddxrWeJ56rI
-	JP8bfV0CcdXqbdhrez7TACwNJg10GbKa9zg==
-X-Gm-Gg: AZFdTZfEt1tN7sTtZNYFLfxLr13Oom6oLUBbd/LnfgZUZdcOH6dlsbiCSCmYOFd7rsm
-	VTjC63t0aGlT3epYVgms2yiD61gBFCPLz7OzMPQRrE0r3+JTFyQbACX/9ETtxx8G5/ENzM2+tL5
-	HLXKz6WjkkfUAmBbA3tbN1GbN+5q4uuEWXgKW/wd8fcnIFOxH/wlHwVqGB/6U525sZDxrIUdah2
-	lbMxfD16imuBna7jkmAGPbbRNPaf/qO2u5/vHFI3RSpDaAscsCHbBi6pMOk3ELJTTzAbUuOC2C+
-	OBQnr5SH5KJVU2IsWAyifT4LpsOhBZPv651qYJT/+4ZO8gZCxfEp3oS17jHG+JOP3/uhjXctnlx
-	Ov/U6eGF24XxIdd5XAO69SqejXVVrlfNdAev6sGWKfmfyAaD+Vw9CRxQx36/e0Xp3OcITL52X4M
-	X0Nhp9lgw1zkwQvPfZU+jAhaglUNvCbFRMJTRdkwthYIKrdpHAVlphoviVmLoDpqok8x5nVKi5M
-	6B4264OyzfFVM850rjtQOdH0uJMCQ==
-X-Received: by 2002:a4a:d1e1:0:b0:71a:ed80:f0 with SMTP id 006d021491bc7-725d51016d6mr1663655eaf.2.1797518537058;
- Thu, 17 Dec 2026 06:42:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvSzBYyD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669E11F00936;
+	Thu, 17 Dec 2026 14:43:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518611;
+	bh=3Si6/9ZTL/PnN3V3ASN6t/UkHz9R1tRdGGle1xmA56w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CvSzBYyDuANJ9phNgRpSq/OBMvjrZzhm4EQtwvP2y9kXD1oZj0TkZReY0pEminbwy
+	 R30GWX0Q5iSG8dl7i7Xkchoz8nx/AuBbQyD8QWGFVvzhQZ4m3Z7B8PijGfFLQO8+wM
+	 FN+zhmlTr3sDqH1pX5w00B1HIvBkZTfv5IzNuVqeXZX5yT0yn4Wc5tbxYe2xrRF1ma
+	 iUiKK9oSQEvI51v2p0qGtUNhiO7+FTegPt4RnkrJkvYc6hsCRsIuW9xpD5/4nyb1Zh
+	 O/fDIz2BfJw5ADe01CIdpqyTnwf7kHPf62H7rQ/wwzg5hhnphtf3RjCE42X0giXi/c
+	 NUkovUyws17Dw==
+Subject: Re: [PATCH net-next v3 06/11] selftests: drv-net: tc_flower_police:
+ Test police parameters
+From: netdev-bot+sashiko@kernel.org
+To: mohsin.bashr@gmail.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 14:43:29 +0000
+Message-ID: <179751860997.3147.5151441985546446790@kernel.org>
+In-Reply-To: <20261215234136.574254-7-mohsin.bashr@gmail.com>
+References: <20261215234136.574254-7-mohsin.bashr@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,138 +64,205 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216151801.418652-1-ekffu200098@gmail.com>
- <20261216151801.418652-2-ekffu200098@gmail.com> <36cf1f42-9ef0-4e69-9579-0994f257fa3c@amd.com>
-In-Reply-To: <36cf1f42-9ef0-4e69-9579-0994f257fa3c@amd.com>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Thu, 17 Dec 2026 09:42:05 -0500
-X-Gm-Features: Aa3M54oIUVMwhswe-YP6epfPxfYCXxRo5Lf5wvQH0Ci_mqteKYV4EL3yGRTKLYA
-Message-ID: <CADnq5_Muf_obMdFoSKME+jH3f7b23fGTJ2SHm1Qucu-0Wtqnjg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] drm/amdgpu: remove unused doorbell_ida
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Sang-Heon Jeon <ekffu200098@gmail.com>, Alex Deucher <alexander.deucher@amd.com>, 
-	David Airlie <airlied@gmail.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Applied, Thanks!
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Wed, Dec 16, 2026 at 11:41=E2=80=AFAM Christian K=C3=B6nig
-<christian.koenig@amd.com> wrote:
->
-> On 12/16/26 16:17, Sang-Heon Jeon wrote:
-> > Since commit 664c3b03f9ca ("drm/amdgpu: cleanup MES process level
-> > doorbells") and commit 2105a15a2046 ("drm/amdgpu: use doorbell mgr for =
-kfd
-> > process doorbells"), doorbell_ida and max_doorbell_slices in struct
-> > amdgpu_mes and struct kfd_dev are unused.
-> >
-> > So remove them.
-> >
-> > No functional change.
-> >
-> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
->
-> Reviewed-by: Christian K=C3=B6nig <christian.koenig@amd.com> for both pat=
-ches.
->
-> > ---
-> >  drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 3 ---
-> >  drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h | 3 ---
-> >  drivers/gpu/drm/amd/amdkfd/kfd_device.c | 2 --
-> >  drivers/gpu/drm/amd/amdkfd/kfd_priv.h   | 3 ---
-> >  4 files changed, 11 deletions(-)
-> >
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c b/drivers/gpu/drm/=
-amd/amdgpu/amdgpu_mes.c
-> > index 9ff3c1dd4842..f9379029d9a1 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-> > @@ -144,7 +144,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
-> >
-> >       adev->mes.adev =3D adev;
-> >
-> > -     ida_init(&adev->mes.doorbell_ida);
-> >       spin_lock_init(&adev->mes.queue_id_lock);
-> >       mutex_init(&adev->mes.mutex_hidden);
-> >       mutex_init(&adev->mes.dbgext_lock);
-> > @@ -302,7 +301,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
-> >                                     &adev->mes.hung_queue_db_array_gpu_=
-addr,
-> >                                     &adev->mes.hung_queue_db_array_cpu_=
-addr);
-> >
-> > -     ida_destroy(&adev->mes.doorbell_ida);
-> >       mutex_destroy(&adev->mes.mutex_hidden);
-> >       return r;
-> >  }
-> > @@ -338,7 +336,6 @@ void amdgpu_mes_fini(struct amdgpu_device *adev)
-> >       if (adev->mes.use_rs64mem)
-> >               amdgpu_mes_rs64mem_fini(&adev->mes);
-> >
-> > -     ida_destroy(&adev->mes.doorbell_ida);
-> >       mutex_destroy(&adev->mes.mutex_hidden);
-> >       mutex_destroy(&adev->mes.dbgext_lock);
-> >       mutex_destroy(&adev->mes.dbgext_drain_lock);
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h b/drivers/gpu/drm/=
-amd/amdgpu/amdgpu_mes.h
-> > index b29633ede051..d87315f6a153 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-> > @@ -79,8 +79,6 @@ struct amdgpu_mes {
-> >
-> >       struct mutex                    mutex_hidden;
-> >
-> > -     struct ida                      doorbell_ida;
-> > -
-> >       spinlock_t                      queue_id_lock;
-> >
-> >       uint32_t                        sched_version;
-> > @@ -89,7 +87,6 @@ struct amdgpu_mes {
-> >       bool                            enable_legacy_queue_map;
-> >
-> >       uint32_t                        total_max_queue;
-> > -     uint32_t                        max_doorbell_slices;
-> >
-> >       /* GFX11 usermode queue oversubscription notify timer */
-> >       atomic_t                        userq_hw_queue_count;
-> > diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/=
-amd/amdkfd/kfd_device.c
-> > index 2200f5c7c38d..b418c2f3c65c 100644
-> > --- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-> > +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-> > @@ -515,7 +515,6 @@ struct kfd_dev *kgd2kfd_probe(struct amdgpu_device =
-*adev, bool vf)
-> >
-> >       mutex_init(&kfd->doorbell_mutex);
-> >
-> > -     ida_init(&kfd->doorbell_ida);
-> >       atomic_set(&kfd->kfd_processes_count, 0);
-> >
-> >       return kfd;
-> > @@ -1008,7 +1007,6 @@ void kgd2kfd_device_fini(struct kfd_dev *kfd)
-> >               kfd_cleanup_nodes(kfd, kfd->num_nodes);
-> >               /* Cleanup common/shared resources */
-> >               kfd_doorbell_fini(kfd);
-> > -             ida_destroy(&kfd->doorbell_ida);
-> >               kfd_gtt_sa_fini(kfd);
-> >               amdgpu_amdkfd_free_kernel_mem(kfd->adev, &kfd->gtt_mem);
-> >               mutex_destroy(&kfd->profiler_lock);
-> > diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/am=
-d/amdkfd/kfd_priv.h
-> > index 4950a8b9d162..59a67a35870f 100644
-> > --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-> > +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-> > @@ -371,9 +371,6 @@ struct kfd_dev {
-> >       /* Compute Profile ref. count */
-> >       atomic_t compute_profile;
-> >
-> > -     struct ida doorbell_ida;
-> > -     unsigned int max_doorbell_slices;
-> > -
-> >       int noretry;
-> >
-> >       struct kfd_node *nodes[MAX_KFD_NODES];
->
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The `peakrate` variant of `police_params()` in
+  tools/testing/selftests/drivers/net/hw/tc_flower_police.py sets the…
+- [Low] selftests: drv-net: multi-line stderr breaks KTAP output in
+  police_params()
+
+--
+
+selftests: drv-net: tc_flower_police: Test police parameters
+
+This commit adds a police_params test to tc_flower_police.py. It has
+variants for the pipe exceed action, peakrate, overhead and pkts_rate.
+Offloaded rules are expected to limit traffic as configured. If the
+device rejects the rule, the test reports an expected failure.
+
+> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> index 00175747c4663..95f99bf0e1991 100755
+> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+
+[ ... ]
+
+> @@ -67,9 +68,9 @@ def _add_secondary_addr(cfg, want=None):
+>      return addr
+>  
+>  
+> -def _police(rate_mbit):
+> +def _police(rate_mbit, extra="", exceed="drop"):
+>      return (f"action police rate {rate_mbit}mbit burst 1m "
+> -            "conform-exceed drop/ok")
+> +            f"conform-exceed {exceed}/ok {extra}")
+
+[ ... ]
+
+> +@ksft_variants([
+> +    KsftNamedVariant("exceed_pipe",
+> +                     f"{_police(RATE_MBIT, exceed='pipe')} "
+> +                     f"{_police(RATE_MBIT // 2)}",
+> +                     RATE_MBIT + RATE_MBIT // 2),
+> +    KsftNamedVariant("peakrate",
+> +                     _police(OFFERED_MBIT * 2,
+> +                             extra=f"peakrate {RATE_MBIT}mbit mtu 65535"),
+> +                     RATE_MBIT),
+
+[Severity: Medium]
+Does this variant actually test how peakrate is handled?
+
+The committed rate here is OFFERED_MBIT * 2 (400mbit) with a 1m burst.
+The peakrate is RATE_MBIT (100mbit), and the offered load is 200 Mbit/s.
+At that load the committed bucket never limits the flow. A measured
+100 Mbit/s therefore only shows that the device applies some 100 Mbit/s
+limit.
+
+tcf_police_offload_act_setup() passes the two buckets to drivers as
+separate fields:
+
+net/sched/act_police.c:tcf_police_offload_act_setup() {
+    ...
+		entry->police.burst = tcf_police_burst(act);
+		entry->police.rate_bytes_ps =
+			tcf_police_rate_bytes_ps(act);
+		entry->police.peakrate_bytes_ps = tcf_police_peakrate_bytes_ps(act);
+    ...
+		entry->police.mtu = tcf_police_tcfp_mtu(act);
+    ...
+}
+
+With rate set above peakrate, these broken drivers would all pass:
+
+- A driver that swaps the fields, using peakrate_bytes_ps as the CIR with
+  the 1m burst and rate_bytes_ps as the PIR.
+- A driver that ignores rate and burst and polices only at peakrate.
+- A driver that sizes the peak bucket from burst instead of mtu.
+
+In each case the extra 1m burst drains in about 0.08 s at a 100 Mbit/s
+surplus. That falls inside the omitted first interval, which _rx_ivals()
+discards:
+
+                for i in res["intervals"]
+                if not i["sum"].get("omitted")]
+
+Even if that interval were counted, the burst would add only about
+1.6 Mbit/s over MEASURE_SEC. That is well within TOLERANCE.
+
+The only peakrate bug this variant can catch is a driver that ignores
+peakrate entirely, which would show about 200 Mbit/s. That does not match
+the docstring, which says "A device that offloads the rule must limit the
+traffic as configured".
+
+There is a second problem. Hardware with trTCM-style policers usually
+requires PIR >= CIR. A driver that correctly rejects this inverted setup
+gets reported as XFAIL, so its peakrate support is never tested.
+tcf_police_init() has no peakrate >= rate check, and neither does the
+test.
+
+Would it be better to set rate below peakrate, as in the usual
+configuration?
+
+This variant is unchanged at the end of the series ("selftests: drv-net:
+tc_flower_police: Test policing with RSS contexts").
+
+> +    KsftNamedVariant("overhead",
+> +                     _police(RATE_MBIT, extra=f"overhead {UDP_PAYLOAD}"),
+> +                     RATE_MBIT * IP6_PKT_LEN / (IP6_PKT_LEN + UDP_PAYLOAD)),
+
+[ ... ]
+
+> @@ -333,6 +334,53 @@ def police_dst_prefix(cfg):
+>          ksft_pr("LOCAL_PREFIX_V6 is a /120, shorter masks not checked")
+>  
+>  
+> +def _xfail_rejected(cfg, err, pref, what):
+> +    reason = err.partition("\n")[0]
+> +    if _filter_info(cfg, pref) is not None:
+> +        raise KsftFailEx(f"Rejected {what} left behind: {reason}")
+> +    raise KsftXfailEx(f"{what} not offloaded: {reason}")
+> +
+> +
+> +@ksft_variants([
+> +    KsftNamedVariant("exceed_pipe",
+> +                     f"{_police(RATE_MBIT, exceed='pipe')} "
+> +                     f"{_police(RATE_MBIT // 2)}",
+> +                     RATE_MBIT + RATE_MBIT // 2),
+> +    KsftNamedVariant("peakrate",
+> +                     _police(OFFERED_MBIT * 2,
+> +                             extra=f"peakrate {RATE_MBIT}mbit mtu 65535"),
+> +                     RATE_MBIT),
+> +    KsftNamedVariant("overhead",
+> +                     _police(RATE_MBIT, extra=f"overhead {UDP_PAYLOAD}"),
+> +                     RATE_MBIT * IP6_PKT_LEN / (IP6_PKT_LEN + UDP_PAYLOAD)),
+> +    KsftNamedVariant("pkts_rate",
+> +                     "action police pkts_rate 1000 pkts_burst 100 "
+> +                     "conform-exceed drop/ok", 1000 * IP6_PKT_LEN * 8 / 1e6),
+> +])
+> +def police_params(cfg, action, expect):
+> +    """
+> +    Check police parameters beyond the rate and burst. A device that
+> +    offloads the rule must limit the traffic as configured. A device may
+> +    reject it, which is an expected failure. The test skips if tc
+> +    cannot add the action in software.
+> +    """
+> +    _setup_clsact(cfg)
+> +    rule, dst = _dst_ip_rule(cfg)
+> +
+> +    _check_baseline_rate(cfg)
+> +    res = cmd(f"tc filter add dev {cfg.ifname} ingress pref 9 {rule} skip_hw "
+> +              f"{action}", fail=False)
+> +    if res.ret:
+> +        raise KsftSkipEx(f"tc cannot add the action: {res.stderr.strip()}")
+> +    tc(f"filter del dev {cfg.ifname} ingress pref 9")
+> +
+> +    added, err = _try_filter(cfg, rule, action, pref=10)
+> +    if not added:
+> +        _xfail_rejected(cfg, err, 10, "Police parameter")
+> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +    _check_rate(got, expect, "policed flow")
+> +
+> +
+>  def main() -> None:
+>      """Ksft boilerplate main."""
+>      with NetDrvEpEnv(__file__, sw_test=False) as cfg:
+
+[Severity: Low]
+When the skip_hw probe fails, police_params() puts the whole of
+res.stderr.strip() into the KsftSkipEx message. Can that break the KTAP
+output?
+
+ksft_run() turns the exception into "SKIP " + str(e) and hands it to
+ktap_result(). That function appends the text to the result line after
+" # " and prints it as is. Unlike ksft_pr(), nothing splits the comment
+on newlines or prefixes the extra lines with "#".
+
+tc stderr is often more than one line. An older iproute2 that does not
+know one of these options can print the parse error followed by usage
+text. A kernel rejection prints the extack message followed by the
+generic "We have an error talking to the kernel" line. Every line after
+the first then goes to stdout as a bare, unprefixed line. TAP parsers
+will not treat those lines as part of the result.
+
+The commit message names older iproute2 as the reason for this skip
+path, so this case is likely to come up in practice.
+
+_xfail_rejected() in this same patch already trims the tc error to its
+first line with err.partition("\n")[0]. Could the skip path do the
+same, perhaps through a shared helper?
+
+police_params() is not changed later in the series, so this is still
+present at the end.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215234136.574254-1-mohsin.bashr%40gmail.com
