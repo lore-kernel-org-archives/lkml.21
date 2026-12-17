@@ -1,94 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513163;
-	b=C0QPcB2xrqXJqXuN8k2XPSeGjPxv0h+C8jZxgySUpHeGuUgYxg8M0rTQTQY0Wd75fDLR
-	 BIU1hCnBF51HC/E9zpskSxE70U3X7lel/5/VH/gUB02cXkjB53JAc/GVX1L49lmx6KzWY
-	 +mSpyencNdabUB/j7QBV4HcSq6j/S1Ys3b2BZAPwiVh4NJLMHbyxBQOub2LMDacFYYgbf
-	 52tGX+pIuu2uXDLwTLS2kpsZcO4BRPjpXYLvdUuZ8AwUyDjBtyWuhDkZm0WaJG8snCSbp
-	 lo1I89oXrnggyimW4h+RGUS/cDfPF4qoTT1K4iIsHgp6PHHMlZ78VQZhpFWzAfiPopg==
+	t=1797513182;
+	b=d9BrkgIkGWQ6uKDgse/tunarYjuNHkGYZil5l+DVw9ekI8gWs/+iPjqP7gQaiIrfw2ma
+	 e+qDrgOk+p/uZR8VsocrvMwtk06Dcl6gFwx7zFckWY+wNTHvYQxzZPBNnfKThj4KZ6dR0
+	 x6SYOZmfrH57hn6ZupJSTKoDRf1gULR6aod8IScwTCrPl2/0O4LRciy8sOTwiEPhvFZKP
+	 LDgJKqW7r9F4kP9eKVTjQFyypnzN70Aq6umoKZXCLe9gYAMzsT6oEavcy6QbYE+trSzIj
+	 k03hBaPsMNKRiv3G+4+gwxmz5T7JGaKRScpPn3YdPz90skwIpy8mwUwAlBwsMSXm1fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513163;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=WMYubz1LX+/goMdFG+LPg+1ayevwu6OMdkx0CYuvsGs=;
-	b=Fun3OgGXiD81HlDB1cg9XQkPJZ3ZV5nsWO/xzJ5x13cjhen7Wwb6z74bxRitZ1NYLz0/
-	 m/RB9n7zWmfNjU0OjPmsYZF+Y29RiVrUshLyjkpd68RCOSJ8MhK6p6U+3F5qC5Oglm43b
-	 xSNkRsbLB55IG6CzpGb8KeBYK/D+EthgJBhaTFG/2/D6yIxuiLOBi4xA6mIszpnfCKHYA
-	 6OwrULJnX++sb9cXG2OkhDManO31zxE9SfH6/zpT2dDY6bPlYz4nR34x3ow8GGYtuDBzy
-	 X1bC71/Z7PWsmkZuC/4N2XgKzudREaYgQ7LuMtomGbIUnyr/QEI/QF0t3onwnIPc4EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513182;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=;
+	b=2Vtt6Fk7Q8ZtsZlqJzwwBooD3eAlxW0SE/QD0TEtOBL6Z+CvR7s6C7eCAdHxlwPoZzxE
+	 C62L2f/v7BgYNaIrry0KwKbfju0bEzyzI4fszP9+6sFqosSBIHPsQ8H7y8YWZk7VqQie4
+	 9ofyujhZnnLcipoCC8Y1YX5dzme+dkw+q/f6J/WeSdxL6ZToy/LhClkOcFkdUXonfM0uv
+	 5DSA8UOFVInKWVcuW4vG8XUOR03d0xl/z0UgDePLl/QWp5S/IEkYJxvrrVoP2x80AKII6
+	 gYvsZU3zXmMAbMMz82YMEVD6LyQWhYkRH7UDXKBzbqQAb8Ag8hBGOs+VsMSFcBQMCOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=hGPuaHtg;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="phZGp5/c";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fYLDxaFY;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FDD606A31D;
-	Thu, 17 Dec 2026 13:12:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FDD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6113B606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6113B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=hGPuaHtg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797513161;
-	bh=XKdZGkJHfbjZ6rU2RBQ5GsUQGDnGASsVke08c5NBQVo=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=hGPuaHtg2BZw+RTjrOgKacWyqbyR22jsKyhwxzQbYxH9wk/fJX7f6PJri8qzKYsHq
-	 6xRQENpl1mvwAUwmWQb55zU2b1kLczYtz46+9sRiVwIlp0RyR4ZhYFr8ipZy0Q/K9t
-	 4rNB+VnBtCohWjvLnGgEfrkE6QcUIRQHW7fgtYik=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 73C031C0069;
-	Thu, 17 Dec 2026 08:12:41 -0500 (EST)
-Message-ID: <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
-Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for
- AI-found bugs
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jonathan Corbet
-	 <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	 <rdunlap@infradead.org>, Security Officers <security@kernel.org>, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
-Date: Thu, 17 Dec 2026 08:12:40 -0500
-In-Reply-To: <20261217050604.i.756-kees@kernel.org>
-References: <20261217050604.i.756-kees@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=phZGp5/c;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fYLDxaFY
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.stl.internal (Postfix) with ESMTP id CFED81D000E4
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:13:00 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Thu, 17 Dec 2026 08:13:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797513180;
+	 x=1797599580; bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=; b=
+	phZGp5/cF5/f4bODY7h9sBaA1KdXKa6dSNJnYYyO0zcRw4/iMA0oqTP3bLpsHLcW
+	xUZWSvYuut8NOZ7mgWbE+atEfSjuiMXzSF1QVsxNaprhjsyIY430VEA2hO+ko0vB
+	46AixFVzrrmwHHshaKN3RXgEh+pmYRrCk0HtbbCDyfhHIVq9dwU/caYUAlyUwsT4
+	kwUM5eJoHCctwxWD49EvmgplonA5hmwjgDDFhT/nz+BNSGgKsDtSVtlXggBWUCYh
+	1ndk9mmsVJ/hHxoupnEwPZZ1QlGObgzY1TJammeevW/amHx5fZ58o1yOoupkaLhR
+	GvDYQ3S0UimGni6LnUUUig==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797513180; x=
+	1797599580; bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=; b=f
+	YLDxaFYilqQaCKtc3knioE8ErxCW1LF2MNeYsZUxhaN5WMIyiStbsd19p+FJIVtW
+	SMJOa66dDB48/8U/E9a3ArkiACcY0r4gTLwJkceSvnWwYclkTqo38RcTNOm6YSjT
+	OV1FBb8TKnQop3HezliiYzp0ZrODUOGlRDLlpsv8uRCNapCwqL8o+3cqIeRCsZmd
+	fjZvFhCNvJ3bnmWAnq16JYAylo4y7vplhNm8425QMc7rigaPcDUd4J4FjGyv3q19
+	BWctKjtwp3gB9atOnt8QF+ojColNYndwWyzE5hyDYGRRibhhUoLT7P/XY1ESLqhD
+	LCCyR0daiZ7+u4pORIjhg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797513180; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:LJo44ttGhOMg+YdIfh8yBZlnvbOvWShy4TQnnLAl+tVcXEc
+	CEyHUK0e3XCFAFhXR/6+1cqUMHVjnaei+3A59ZSRQvHk8yfBScFBwRumXe+3XQj/
+	1Mq+Cva+qRgSch+eGYMDKKvJLlAaoc1yb5c77cpx8nB8toshufn5Ne4DBMXMOWhk
+	ow7inJ7wXQuU9jVofePmzxM4ag0IMRX2cq3gs3Iqi3pYL0OYADPvkKME5Q1J91yv
+	alpUcKWmlwLyb2AyaOZAgGVaMpZVbDspwbJKsmSfgFp6asErb4dfazD6NRpV9A/C
+	G08k2a5K+veWI1dSj6R3NdrpirD+LgQqZ6Te0xw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:dLX7RQCPEmBHZE6RkCCq+IZCzAbFFdBDgh9FBNtqMaQ=:7xFKlIHRzffpdNT0zpYCdVQYtpzav+J/y0Zv+N1ustM=;
+X-ME-Sender: <xms:298ja24G4uuO7WZm7LEK_k_kVxK8oDo-vA_wyK2T0mPZLDR0T81IHA>
+    <xme:298ja7zfbq7xAVns8fIbHSs5GSzp5NoQALG_GnZJCFH-nLEbFeaFTur-20Sz8Gr-1
+    PZB-ji-a-Nrnk7G_4chdFy4Hncuh6UE1nRzip-ZgzptsCxlEVwKTvww>
+X-ME-Received: <xmr:298jaw8SnDSjtz3mpANFf1qnnScbQYPU1DRYIJHCLOK-x08gS8Gb2RQIXYjpl9RNNLVUzL04CphvoWI8lgvQzlqMblV18h63>
+X-ME-Proxy-Cause: dmFkZTFCkj9PFS90+Z4XzrZdiHpdgd43T4Iu9K/m/WGxB+B9nYZam480VvLz+mD5YCf8GB
+    JO6ggtFG/0OHfY7M5zaDsw5bo9xR0c1T/yuXbl5dglmZOdzmH2xFh3HUEpgWNFbIp7v/qa
+    oJFz2F1olVUL6RqWzjfCjG78yIi4ufjzdCYgx7kddqtYRc7BAxxLjCCXucGecf13kaG/WU
+    Dtce+X8Szb1F2hRAz8aQtXYmQLMFlaaigfhoXe97ATKvaHvHaSsy2KnjMwYas2GY9k4EWk
+    QssAZbOVh+utNKW1FL27c1ar+wtqJwBbyJ/6FA9c9ck5d6iUwHrbdYxKNbQUoSKNX0Idb1
+    9HIMvC+PD3YoXFFSJdq94noGqdSjXWy0C1ZOSlB4Kzg9Mr8Y+pmtszmERKfj9p47AsSxGL
+    zckeWLFcV3PMLw4TdXhbqlDjHq1Pc81n01OiXoYUC6rhKmbZEt3+2Ec5RwVOJo3dPk2Bih
+    /hlPv1mkwvED+7MG564/TvSno/CLluzXHxh70YoQX5x5ijj/cXmISubK3cWi9Q4Kd0iWJP
+    FbTUmG00hrPQF8lk/yYQzGCi5pbH29Ye4gjmJaWi9W4r7VhvzbuihaFt2qewb40qIolCrg
+    N2iwd4XcTz4zOO6P/gJdgzW5wHGQ/ud1YPb0M63Fii7emrobEDeiiCtiSgzQ
+X-ME-Proxy: <xmx:298ja3EU9Jl-apACfoyzajeCH26MyL4GLVy6g_NwMq_kCV3QFQPm5w>
+    <xmx:298jayDz4SjGYEmmqd7jA5lId5y-pb14SiFW-Qn2SbzuOqXUHXJ0wg>
+    <xmx:298jaznbfgr_5ASF4oL0rRrt1yMKNETifz9yglZuU2X4xcOU0zrDgA>
+    <xmx:298ja9SuTgGNAioTjaZ1pMGHVO1T4AZ5gbetrcSWzX2I9CyLKOMR6w>
+    <xmx:3N8ja_N5CkV8_tyRXuCVIE8mBOrDEhGFD4cD9tSCo-miBEGd71udw-1F>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 08:12:57 -0500 (EST)
+Message-ID: <ccd1c97e-17d3-4f5d-a882-26d4aacf1021@pobox.com>
+Date: Thu, 17 Dec 2026 05:12:56 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,31 +119,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145305.510565757@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2026-12-16 at 21:06 -0800, Kees Cook wrote:
-> The paragraph on AI-found bugs, which is the first thing an AI
-> reporter reads, says to treat the bug as public but doesn't ask for a
-> fix. That only comes much later, under "Propose a Fix", which also
-> reads as optional ("if a fix is proposed"), while coding-
-> assistants.rst says that writing the fix is not optional.
+On 12/16/26 6:41 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.12.123 release.
+> There are 747 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-The changes as far as they go look good.  However this bit also looks
-like it needs changing
+I tested 6.12.122 + stable-queue as of commit
+07859b74e53236b6364d6d210db8794dacc63c49 ("fix up xhci patches in 6.18").
+This includes all of the changes after 6.12.123-rc1, as of this writing.
 
-> If you are unsure whether an issue qualifies, err on the side of
-> reporting privately: the security team would rather triage a
-> borderline report than miss a real vulnerability.  Reporting ordinary
-> bugs to the security list, however, does not make them move faster
-> and consumes triage capacity that other reports need.
+Tested on a Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
+Working well, no regressions observed.
 
-I'd suggest it be updated to
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-If you did not use AI to find the issue and are unsure whether it
-qualifies, err on the side of reporting privately.  The security team
-would rather triage a borderline report than miss a real vulnerability.
-Reporting ordinary or AI discovered bugs to the security list however
-....
-
-Regards,
-
-James
+-- 
+-Barry K. Nathan  <barryn@pobox.com>
