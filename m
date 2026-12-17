@@ -1,51 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480812;
-	b=yB5ZAOnqrCYjjPlUnKacqzGRSkjMFkhkbUGr2oLRDF8t0tmIS0VChekCR+gGo9lXYbbi
-	 +Hg8f27vvKpKPsIB0UhwGo4ziIOCb0OQ565nagd9s3PUSO0DrSiMzsEThuxmILDOhRzXU
-	 aSY7b02AaJWJvvqgbWMaTFqC99if+nCLK7jzOEYJeBWcLUFX3oMQBbaAjNwxqNMeT6zUK
-	 WETbu+0MDPLgje1y2VUAau1AXfYFf3wlD8oh1ER1tcmV/wqDbR8bZl1/Za5Nex7pWKlAc
-	 R3XGHO5lLZbmq/SC34DaWJKi+Kq3lO9GO9MGkc79hIFHcXTi+y9kPbBH/UK3HnIAb4A==
+	t=1797480870;
+	b=fO+aT8FvFPcW4JUPg2+zF+PsH8n8Y4LVFGWjtMrjM0x0WxA8LiOBRxzbpRM3gehU4WVH
+	 VPNSIksAQqqJvGg2s2UhZxqYJI6/WhrpJbeEZoybDnBDrrKtPAKsVmt23zWmlqC94Nr0u
+	 R0qf9les3wYS94cwDwqCusO+NuRw0uuX212Ijpu8PY0aDqDBCNc6kBOlJFvR9nE26VSyy
+	 5Y5IxYSqHhHvxrNc2vX2zEYQ+elGk/xn2f/gez+2nSHxIAkAvhzaF3x/vhsRifUVF5Iap
+	 lLQ0wTFjclAPQqWN3euFvystG/EJ+GNZ4ScrFu6a2wo67yBYYqjlksmDzLE4OHvnpwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480812;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
-	b=C/mI9I3ZrjD7Oeyfqw1RnweAudSuF9ldF+WrhCEc9/kpidSszEMwhnLLXCky2hacZ4D5
-	 Y3iPK7CMmW89KEetUjL/rU7cnQHYFiod7t7jRBMH7RZmW2uN5EyHX+Kfugv+M0GiltR3Q
-	 g4benkx9sz222FILvFIE9ZbofEqbkNP3BLQ1XzHQPv1GlQiYM/ECSQqmaP4TTtM+u7Vke
-	 S1EFwdExQRUUTlUEbpbKjWOxPN4OKsahfOIZY9ifqJUHZtUaE3soPChPd4IxA1Tqiz+yY
-	 xIU0cJCuUsTYQjAtzS9gxtRlumCr7RfRJHSPo+miCDXmEqMF08KcaJatVXTEQ8A6DrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480870;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WQzD65CXlFwP8fl6bMc7mRN214tV08eGqnh+qhptgVI=;
+	b=HO1IG7mL20Wu89heRlpfQIdwGkgA94w5sM1EgvPAWvvAAXMbvb6GqILFfsd4HAgS178O
+	 zreRq9MgOBXpQTsWh7rPjFYnJKDei5hkEU0r18p7f+Zjk9u4+1Qn32yA0m29MOji8S5l1
+	 Wd+az5F91Oj0lEMfIMCNHfVd92RCCCPjdu9UCxBdvpkrC6xt5eqEDTyIaBa5wfI87CY45
+	 hGJnlw3QetRJ9OkBthIVxKGh/K3AYAQcSSsJO2i2Vpht1+eK8ChMc0Jqzeo3mCAMl0jgi
+	 WTwFLL8r0V+bJH6r33dH7LK7Tq5Zfuzar38VWdnF6E6Jy0DwNvwKiLfh/TCqbtSofCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	arc=none smtp.remote-ip=95.215.58.27
-Received: from mta1.migadu.com (out-27.mta1.migadu.com [95.215.58.27])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeSBiSCl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8310C606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:13:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8310C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797480804; v=1; x=1798085604;
- b=VNEht9RJVvSDxZpXJ9nTCORkwPighlRSqoYf1oEW7hsZQmm/yF7O45DMML+0z1qOu6/GUo3o
- 4AEbYucT2/ksL2jXeHRFjb7lIL0KaiC3OA8RbVKLSpOX+bnWb7AtcU+az8YKcwpjf2N/+4M5Zvh
- u9ScctVvsW2D0EuXuF2GBvqk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 931437447141a998;
-	Thu, 17 Dec 2026 04:13:23 +0000
-X-Mizu-Trace-ID: 931437447141a998
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9067E606A31D;
+	Thu, 17 Dec 2026 04:14:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeSBiSCl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82071F00936;
+	Thu, 17 Dec 2026 04:14:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797480870;
+	bh=WQzD65CXlFwP8fl6bMc7mRN214tV08eGqnh+qhptgVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XeSBiSClobA8TL1dvxONfVR/Q1xU9uhIAgcvYzB4HGbWerSVUkbruqOKHHI4LHH2s
+	 6mAJYVyrVrSfbri0t8TsKsjt/+LD9zSXTjG55Ku8iXuN9yOpJ7y1qkkiDpECQF9LZc
+	 bq/1a5W4Ev0uCcVA34+b27n4cCm8kGJIPnMR05VX8Pg58oxwC1u8WujnN7sSjSolzL
+	 0ZN9nILyHfEoUiAUm4rHV/H/AmRLIcJapzyBrZB6Cr7Ak0cqwrXZVAbnRohWfq8oq/
+	 eNq/tyfoi6Hx3SKUYKk7nMXXJVffjZpi7JyeX7MUgHjsWENJNZiNMTmoQng+aNRlpZ
+	 R1g9pEO/2Nweg==
+Date: Wed, 16 Dec 2026 20:14:28 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: Re: [PATCH v7 01/29] perf dso: Add lockless fast path in
+ dso__find_binary_type()
+Message-ID: <ayNhpKjem_g7M1zA@google.com>
+References: <20261216210357.1287996-1-namhyung@kernel.org>
+ <20261216210357.1287996-2-namhyung@kernel.org>
+ <CAP-5=fUeEKw2mHQ8zw6sW29HVsfw0qYy5YVUjVPO6kmcbevC1A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,218 +65,246 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-Date: Thu, 17 Dec 2026 12:12:45 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>,
- Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>,
- Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>,
- Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>,
- Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>,
- Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org,
- amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev,
- linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org,
- Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>,
- Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>,
- Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>,
- Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
- <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-To: Zi Yan <ziy@nvidia.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fUeEKw2mHQ8zw6sW29HVsfw0qYy5YVUjVPO6kmcbevC1A@mail.gmail.com>
 
+Hi Ian,
 
+Thanks a lot for your detailed review!
 
-> On Dec 17, 2026, at 12:03, Zi Yan <ziy@nvidia.com> wrote:
->=20
-> On 16 Dec 2026, at 22:20, Muchun Song wrote:
->=20
->>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
->>>=20
->>> This series uses the PG_folio page flag (reserved by commit =
-b26c65bedbff4
->>=20
->> Hi Zi Yan,
->>=20
->> I'd like to understand the semantics of the PG_folio page flag, both
->> currently and in the future.
->>=20
->> Judging by its name, my impression is that it marks whether a page =
-(or
->> a contiguous memory block) is part of a folio. I understand that's =
-not
->> what it does today =E2=80=94 it seems more narrowly scoped. Is the =
-intent that
->> it will become a general "this page belongs to a folio" marker in the
->> future, or will it remain a specialized flag for a specific subset of
->> folios?
->=20
-> I want to clarify the definition of =E2=80=9Cfolio=E2=80=9D first. =
-folio was added by
-> willy to represent a chunk of memory managed as a whole (order-0 or
-> compound pages), but as willy converted more and more struct page,
-> we discovered that the initial definition of folio is too broad and
-> wanted to limit it to only rmappable memory, i.e., anonymous memory
-> and pagecache memory and give other kinds of folio different names.
-> More details can be found at: =
-https://kernelnewbies.org/MatthewWilcox/Memdescs.
->=20
-> To answer your question, PG_folio is going to identify rmappable =
-memory
-> only. For other types of pages, we are planning to have different
-> structs for them. For example, we already have struct slab and
-> struct ptdesc, where the former can be a compound page. There will be
-> more struct page types coming.
+On Wed, Dec 16, 2026 at 07:42:25PM -0800, Ian Rogers wrote:
+> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> >
+> > dso__find_binary_type() unconditionally acquires dso__data_open_lock and
+> > dso__lock(dso) before checking whether dso__bintype_searched(dso) is
+> > already set.  It also marks bintype_searched before the search loop and
+> > updates dso->binary_type in place during each candidate check, which
+> > along with sharing the non-atomic bitfield word prevents a lockless
+> > check from being race-free.
+> 
+> Since a dso can later have many binary types it seems strange to have
+> an interface that returns a single binary type. Perhaps the API should
+> be more like this:
+> ```
+> for_each_binary_type(dso) {
+>  ...
+> }
+> ```
 
-Thank you very much for sharing.
+No, I think the naming is confusing.  We have enum dso_binary_type to
+represent what/where the file is.  Probably we need to rename it to
+dso_file_type or something.
 
->=20
->>=20
->>> "mm/page-flags: remove PG_private") to identify pages belonging to
->>> non-hugetlb rmappable folios, and stops calling into rmap for =
-user-mapped
->>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
->>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
->>>=20
->>> It is on top of mm-next-2026-12-16.
->>>=20
->>> It is almost the end of the year, but I would like to push this out, =
-so
->>> that people are aware of the fundamental changes in MM.
->>>=20
->>> Happy New Year! :)
->>>=20
->>> Background and design
->>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>>=20
->>> User-mapped driver/kernel pages have no anon_vma or page-cache =
-mapping for
->>> reverse-mapping walks; calling into rmap only maintains mapcount,
->>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
->>> rmappable-folio invariants in rmap (see the TODO in
->>> __folio_rmap_sanity_checks() in the base tree).
->>>=20
->>> For ordinary buddy-allocated folios, PG_folio is set at allocation =
-time in
->>> page_rmappable_folio() on every page of a non-hugetlb rmappable =
-folio
->>=20
->> This is really frustrating. HugeTLB is getting singled out for =
-special
->> treatment again. I haven't looked deeply into the code =
-implementation, so
->> I just wanted to ask: can't we really unify this?
->=20
-> It is the other way around. HugeTLB has its own code path in rmap =
-code,
-> that is why it does not get PG_folio. HugeTLB even does not have
-> PG_large_rmappable set in current code base, so a lot more effort will
-> be required to bring PG_folio, which can be seen as PG_rmappable for
-> any order, to hugetlb.
->=20
-> There were discussions on removing hugetlb special code and merging =
-hugetlb
-> into core-mm, but none got into real code changes. Adding PG_folio
+And there are 3 types for a DSO:
+ * binary: for raw binary contents (instructions or data)
+ * symtab: for symbol table
+ * debuginfo: for annotate, srcline or unwind
 
-This is a wonderful vision.
+They can be all the same or different.
 
-> to hugetlb in current code base would add more !folio_test_hugetlb()
-> checks in core-mm.
+And we have 3 different accessors for them like:
+ * dso__binary_type()
+ * dso__symtab_type()
+ * dso__dbginfo_type()
 
-Again, this is really frustrating.
+So dso__find_binary_type() and bintype_searched are specific to the
+binary type.. but yeah, it's confusing.
 
->=20
-> Why do you want hugetlb to get PG_folio?
+Thanks,
+Namhyung
 
-Just curious. Because as you said PG_folio is meant to rmappable memory, =
-but
-hugetlb is also rmappable.
-
-Thanks.
-
->=20
->=20
-> Best Regards,
-> Yan, Zi
-
-
+> 
+> > Move binary_type (as u8) and bintype_searched out of the bitfield block
+> > in struct dso, defer setting them until the binary type search
+> > completes, and use acquire/release ordering on bintype_searched with
+> > relaxed atomic accesses on binary_type so dso__find_binary_type() can
+> > return locklessly without racing with post-search dso__load() writes.
+> > Also pass is_kallsyms=false to __dso__build_id_filename() for build-id
+> > cache lookups so deferring binary_type does not fall back to kallsyms
+> > for unloaded kernel DSOs, and guard the EMFILE fallback so it does not
+> > clobber a concurrently set binary_type.
+> >
+> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> > ---
+> >  tools/perf/util/dso.c | 36 ++++++++++++++++++++++--------------
+> >  tools/perf/util/dso.h | 12 ++++++------
+> >  2 files changed, 28 insertions(+), 20 deletions(-)
+> >
+> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> > index 56fac827e0d4753d..9ac93fe3ab4e1c34 100644
+> > --- a/tools/perf/util/dso.c
+> > +++ b/tools/perf/util/dso.c
+> > @@ -165,12 +165,14 @@ int dso__read_binary_type_filename(const struct dso *dso,
+> >                 break;
+> >         }
+> >         case DSO_BINARY_TYPE__BUILD_ID_CACHE:
+> > -               if (dso__build_id_filename(dso, filename, size, false) == NULL)
+> > +               if (__dso__build_id_filename(dso, filename, size, false,
+> > +                                            /*is_kallsyms=*/false) == NULL)
+> >                         ret = -1;
+> >                 break;
+> >
+> >         case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
+> > -               if (dso__build_id_filename(dso, filename, size, true) == NULL)
+> > +               if (__dso__build_id_filename(dso, filename, size, true,
+> > +                                            /*is_kallsyms=*/false) == NULL)
+> >                         ret = -1;
+> >                 break;
+> >
+> > @@ -857,6 +859,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >                 dso__symtab_type(dso),
+> >                 DSO_BINARY_TYPE__NOT_FOUND,
+> >         };
+> > +       enum dso_binary_type type;
+> >         int i = 0;
+> >         char *path;
+> >         bool found = false;
+> > @@ -865,9 +868,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >
+> >         if (dso__bintype_searched(dso))
+> >                 return dso__binary_type(dso);
+> > -       dso__set_bintype_searched(dso);
+> >
+> > -       switch (dso__binary_type(dso)) {
+> > +       type = dso__binary_type(dso);
+> > +       switch (type) {
+> >         case DSO_BINARY_TYPE__KALLSYMS:
+> >         case DSO_BINARY_TYPE__GUEST_KALLSYMS:
+> >         case DSO_BINARY_TYPE__VMLINUX:
+> > @@ -876,13 +879,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >         case DSO_BINARY_TYPE__GUEST_KCORE:
+> >                 /* Nothing to do with kernel images */
+> >                 WARN_ON(!dso__kernel(dso));
+> > -               return dso__binary_type(dso);
+> > +               goto out;
+> >         case DSO_BINARY_TYPE__BPF_PROG_INFO:
+> >         case DSO_BINARY_TYPE__BPF_IMAGE:
+> >         case DSO_BINARY_TYPE__OOL:
+> >         case DSO_BINARY_TYPE__JAVA_JIT:
+> >                 /* Same for the special DSOs */
+> > -               return dso__binary_type(dso);
+> > +               goto out;
+> >         case DSO_BINARY_TYPE__GUEST_KMODULE:
+> >         case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
+> >         case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
+> > @@ -908,10 +911,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >
+> >         do {
+> >                 struct nscookie nsc;
+> > -               enum dso_binary_type type = binary_type_data[i++];
+> >                 bool nsenter = false;
+> >
+> > -               dso__set_binary_type(dso, type);
+> > +               type = binary_type_data[i++];
+> >
+> >                 errno = 0;
+> >                 path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
+> > @@ -930,18 +932,19 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >                         nsinfo__mountns_exit(&nsc);
+> >
+> >                 if (found)
+> > -                       return type;
+> > +                       break;
+> >                 else if (saved_errno == EMFILE)
+> >                         goto open_err;
+> >
+> > -       } while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
+> > +       } while (type != DSO_BINARY_TYPE__NOT_FOUND);
+> >
+> > -       return dso__binary_type(dso);
+> > +       dso__set_binary_type(dso, type);
+> > +out:
+> > +       dso__set_bintype_searched(dso);
+> > +       return type;
+> >
+> >  open_err:
+> >         /* Too many open files.  Allow retry after closing one. */
+> > -       RC_CHK_ACCESS(dso)->bintype_searched = 0;
+> > -       dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
+> >         return -1;
+> >  }
+> >
+> > @@ -966,8 +969,10 @@ static int __dso__find_binary_type(struct dso *dso)
+> >
+> >         if (ret == -1) {
+> >                 mutex_lock(dso__lock(dso));
+> > +               if (!dso__bintype_searched(dso) &&
+> > +                   dso__binary_type(dso) == DSO_BINARY_TYPE__NOT_FOUND)
+> > +                       dso__set_bintype_searched(dso);
+> >                 ret = dso__binary_type(dso);
+> > -               dso__set_bintype_searched(dso);
+> >                 mutex_unlock(dso__lock(dso));
+> >         }
+> >
+> > @@ -979,6 +984,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+> >  {
+> >         int ret;
+> >
+> > +       if (dso__bintype_searched(dso))
+> > +               return dso__binary_type(dso);
+> > +
+> >         mutex_lock(&dso__data_open_lock);
+> >         ret = __dso__find_binary_type(dso);
+> >         mutex_unlock(&dso__data_open_lock);
+> > diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+> > index 75483598e093fb1b..1423a7348ae79993 100644
+> > --- a/tools/perf/util/dso.h
+> > +++ b/tools/perf/util/dso.h
+> > @@ -369,7 +369,6 @@ DECLARE_RC_STRUCT(dso) {
+> >          * the binary or the debug file.  Let's separate them.
+> >          */
+> >         enum dso_binary_type    symtab_type:8;
+> > -       enum dso_binary_type    binary_type:8;
+> >         enum dso_binary_type    dbginfo_type:8;
+> >         enum dso_space_type     kernel:2;
+> >         enum dso_swap_type      needs_swap:2;
+> > @@ -384,8 +383,9 @@ DECLARE_RC_STRUCT(dso) {
+> >         u8               short_name_allocated:1;
+> >         u8               long_name_allocated:1;
+> >         u8               is_64_bit:1;
+> > -       u8               bintype_searched:1;
+> >         u8               debuginfo_searched:1;
+> > +       u8               binary_type;
+> > +       bool             bintype_searched;
+> >         bool             loaded;
+> >         /* Under the DSO lock. */
+> >         enum dso_lazy_names lazy_names;
+> > @@ -979,22 +979,22 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso);
+> >
+> >  static inline enum dso_binary_type dso__binary_type(const struct dso *dso)
+> >  {
+> > -       return RC_CHK_ACCESS(dso)->binary_type;
+> > +       return __atomic_load_n(&RC_CHK_ACCESS(dso)->binary_type, __ATOMIC_RELAXED);
+> 
+> nit: Try to avoid compiler atomics and use stdatomic.h.
+> 
+> Thanks,
+> Ian
+> 
+> >  }
+> >
+> >  static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt)
+> >  {
+> > -       RC_CHK_ACCESS(dso)->binary_type = bt;
+> > +       __atomic_store_n(&RC_CHK_ACCESS(dso)->binary_type, (u8)bt, __ATOMIC_RELAXED);
+> >  }
+> >
+> >  static inline bool dso__bintype_searched(const struct dso *dso)
+> >  {
+> > -       return RC_CHK_ACCESS(dso)->bintype_searched;
+> > +       return __atomic_load_n(&RC_CHK_ACCESS(dso)->bintype_searched, __ATOMIC_ACQUIRE);
+> >  }
+> >
+> >  static inline void dso__set_bintype_searched(struct dso *dso)
+> >  {
+> > -       RC_CHK_ACCESS(dso)->bintype_searched = 1;
+> > +       __atomic_store_n(&RC_CHK_ACCESS(dso)->bintype_searched, true, __ATOMIC_RELEASE);
+> >  }
+> >
+> >  static inline bool dso__is_vmlinux(const struct dso *dso)
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
