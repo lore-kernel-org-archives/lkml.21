@@ -1,102 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797512241;
-	b=Sc4IFaWCCoIOV8YNvOKzPus4EPmvVwedk5Vp1R4aTBahnj6lDGku6WLafAN1u5sIMhq5
-	 erSEa3L5FjqiTOJMVQJ3m0OQXUt+0Te3JdfDg9xDFMNjCAB3X27/mlVBtC5Hno3TZE/QW
-	 fFQrsqyudYDkCvUku0EvOdundcZNsZcSZpYLxmSOjRhQ4uhVVYI0wV+SK5DcNUFJ+HRIa
-	 TTgoPHL1s892s+tQUGdvXD1KSTImYo89AF1WOpH+fLOa36jLKhJ+i1hTAmXqmaeQ8p9X8
-	 STt7Mp+HlUba65Eo6yWR8HN9ftB5YtszCJkKqGrMQgGD9nKV2F7pgRuOBJ/20WKrZ2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512241;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8VHin8/dGorE5jll4B+WB8RIbi2mSKLMli/UQeWwp9k=;
-	b=VBlJXx176p5/EceLwW+90OmKkIYJrjMxL6UJeY1r1TYEC3YrlO7iRus0i24nbCDhXSfe
-	 ZRdnkEEFlRWvUGmR1ArKlT1r9QJtcxQ02664JoDJ1ZQt2K5jdARMD3t4uPe2oglV0NfId
-	 Rb8JCrKMASXR0+M/a8joFni1924cleR+OtChJR69fnYFbCTFd+MUPre43xwaEiLvpgkUK
-	 1lGbwySZN3uYLsnLRAaF8ffsccWZ1uvTawUrZSubrRz9fYqLLlCpFkSTUknFYtjQHydDj
-	 Ny4PTcBUVu6l8fdc7ztLvdpujYvN7/dc0j310DeodxRY+gvE55SebWfa0uk8Nw2a48g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qQT8SSSP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.67
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013067.outbound.protection.outlook.com [40.107.201.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797512236;
+	b=df13H0dMBOsVe7e2Qtk3gfheqNoTC3zJVAYtwTPI9Sn+Yx3uxi8RPxOy5JjDG2BpTVC2
+	 sy+EYAJwDRusOrnCL15oGsbOHs+H4zTmYh0NU5Jxl/Z7/Naycg1tmbBMXEi9fmZJOsBle
+	 ePDAOtP64zxNUA9HRG/LoBnqhnqtkeZRy3zfT6AQaiOt1hQvpnyHnkkzfj3Wrfcr/J57S
+	 k6cocHZlGzR6KAWkqZ3mH3JbtFB6Y58QqcBLTd/s8/Zf/57q5W8z20gNaayPJw5t8ZSS8
+	 oJBxo/yXpAvmkX4OUBintxtWP1Ijo6bgB+EiRT2kupbX/jsqDDaaJLTnqZK2jbf60ZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512236;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=8STrJtllUEWaGWqPp3/dcRlWIURgQjVHB+rTY8fix7M=;
+	b=RmvhZgZokR6Rn4JU1nEhbBWZZybj7fKyZ7l78A3Sp4K9ZxClnUqRKj5OYUjgClaONXtt
+	 RAiLP5SsMHLeGYuULXOrEO/0HPxD2wdlW++wff30UlafI5hPw1WIkwTL+2vhha7X+9fmJ
+	 5UVag+5cQQiSNCP5kdfB5Z/+cX06lqaGG+Y2I63ABDYwp4rcK/bs2qBrzWKUjJA7y5rwt
+	 EcxGr6MkHGIOHtv3FzFknweaZlgURGnqBg9c2TexlBmOkbebCjs1vj6Xqd9w6TU04B64+
+	 1B6885r4TKjqCFrUodBDqbD7rZ3FkPINZusvqNRMqUccgwjHSpatZaoiydgMSYyfR8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xtk6Gc65;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AD3606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AD3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6610A606A31D;
+	Thu, 17 Dec 2026 12:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6610A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qQT8SSSP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VUU11TEabbG+4sQcmC02YeTNN8gz3hqGGq16eRouUYkvlHejI8faEqwFeLSEdlc5s7NTYYQtQpQcjP24njD2S/XDWmNnT6rbrUlc560gKOjcnXAjkdR7eDo3oRPlAc0/YEGXYQk+3nFdHOa3FJ/boCbkk3232fVNKV6+EuJH0Itci79+sCni9DkfSkhxgvDSBPRWBKAkom8CcPTTYTFIyTvm16mRm+2AW8I3hJd3k98CHAIlFx9YoM/i22l2TN3uq2LBK3Lvp5icQhHDInsDztZtxsXFlBr62ZFKlVmRbpInuR6WFDaLa8WB6HtvcFe9A2aag70Oz1uItVOtnkyryQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8VHin8/dGorE5jll4B+WB8RIbi2mSKLMli/UQeWwp9k=;
- b=oAoZlYALhy5c+UZAl9mt9k5TRUunuN5oEIBz7GBSnC3Xxc4QrKVAq72Ie/AdRpVEAakgu4CUwZjhvrA/5pyrQ6zMxHgaYeQg33YNOtET6L1S2gUKxkYx5v9adFj6ovtq/+9DfHCnjf8r7vtXSjtAbeafUeZSLhrk5bSL0QtKhCidjjQEReWWNcqT+XDuMBfJ8BiGvaT6W1jk+6lCT/JWfL20GExBFc0WKQbc5gJHpEaQtWnDOyg+tIjtNsRfTJqKTPOYMnzaCtxcMGHAYcpGW3d7ktVzeZdMuy2D7D+EzyEOUKTWgK9mFfQlKL5fvsy/fOhjATIx9SS6ZZHhs92Rhw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8VHin8/dGorE5jll4B+WB8RIbi2mSKLMli/UQeWwp9k=;
- b=qQT8SSSPCpHLlp0wW0GHnF5iaetzwxrVZiIcLj5Q2XxigjeHjQgNZu9S5KwyJKzaLza9XBpQ8geXAwNE3dB9bGIo70h61zqtAJ+Q2MZDIJJIrlkOClRWxtC6y7HFx0nSc8tptQDg7r+72XNB9zS1SWhOnzCFDBHqyxwa4ZzWRB8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by PH7PR12MB9176.namprd12.prod.outlook.com (2603:10b6:510:2e9::8) with
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xtk6Gc65
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797512236; x=1829048236;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=8STrJtllUEWaGWqPp3/dcRlWIURgQjVHB+rTY8fix7M=;
+  b=Xtk6Gc65kaYyHxrUGsoc1yO2g5ZFXbcP4uegPmJerlkTtYR1c874yCgO
+   w3vsycBktlYYlqX3y+Y+BDT6id4qTb8zRn9NHEU44Pvvl2et42sHcTt1x
+   1IXcbKLpJdz2dKHwIQwWW6qoyjgu5xnqHMncId6XN1lFgaEJHeguoMNF5
+   x2E5dGc64stgeYU+i57A+4yqcGjY7qCXbG8xEvx8hHwWirQpI6bPEMih3
+   cvx/TnG27jenCHpazBiR5p09OWTD5xKk8736YJkXOChh+GWBICkfCKsgl
+   vUdk1WTlpIxIxHtHikZneZJKGBfdWGpPrsQue8HfzMPrz698cPXBuYcQG
+   Q==;
+X-CSE-ConnectionGUID: faC9uOn2SVSo2DfbBpGP8Q==
+X-CSE-MsgGUID: Cjn1yY8USuWUiXZJyn+agg==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37066850"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 12:57:14 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:6829]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
+ id dfe94678-342f-4ebc-be1d-f962f5a70674; Thu, 17 Dec 2026 12:57:13 +0000 (UTC)
+X-Farcaster-Flow-ID: dfe94678-342f-4ebc-be1d-f962f5a70674
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 12:57:13 +0000
+Received: from dev-dsk-evostrov-1a-14f749d5.eu-west-1.amazon.com
+ (10.253.90.84) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 12:57:17 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
- 12:57:16 +0000
-Message-ID: <760fee64-d35a-4447-a7a5-25f4cef98b21@amd.com>
-Date: Thu, 17 Dec 2026 13:57:11 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/prime: Respect the max segment size in
- drm_prime_pages_to_sg()
-To: Robin Murphy <robin.murphy@arm.com>,
- Bagus Hanindhito <hanindhito@bagus.my.id>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
-References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
- <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
- <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
- <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
- <e972f065-e896-4080-8d9e-ce92f4e5b2aa@amd.com>
- <f94d9af4-bb61-4867-a6a3-07fff3fa129f@arm.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <f94d9af4-bb61-4867-a6a3-07fff3fa129f@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR2P281CA0035.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:14::22) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 17 Dec 2026
+ 12:57:11 +0000
+From: Evgeny Ostrovsky <evostrov@amazon.com>
+To: Guo Zihao <guozh23@xiaopeng.com>, Arthur Kiyanovski <akiyano@amazon.com>,
+	David Arinzon <darinzon@amazon.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>, <ena-linux-upstream-maintainers@amazon.com>
+Subject: Re: [PATCH net] net: ena: reject RX buffer lengths that do not fit the RX buffer
+Date: Thu, 17 Dec 2026 12:56:55 +0000
+Message-ID: <20261217125656.23779-1-evostrov@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217072119.2322363-1-guozh23@xiaopeng.com>
+References: <20261217072119.2322363-1-guozh23@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,241 +88,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH7PR12MB9176:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1a0c4fc5-d530-4320-7446-08df5c3d46c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|22082099003|18002099003|261026140227099003|261022075727099003|10067099003|261026121527099003|261021121427099003|261021135927099003|261009223027099003|261102123227099003|261102130727099003|261021123027099003|261022105027099003|261028144727099003|6133799003|4143699003|5023799004|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	LXrnJclJ8+6xW/mxRN0Q+2DvpMPxO6zxl99LqWYgKrcnxV7JMQzqA9SZduziCg50bVivDdOUoMlxVO51HjRTnrD4ztJuXRH+ZAwKQPP7Ofb+en1P1zWN5frJjBDHRpIxz/nTrQWH1SkAE7rsu9XSvSjVOeLmeI1DdKr+6lS0M+3PcDmXZgARVYfbJqrLVkkGklxUS0Hq7imyOWNpVtqx0o9BYlBF7WD5Kg4VGOQiNsmR9aBUvxrzIxOHeqSUEgqrMtROjvg7BzDpLymqurGXcKBGxQM+VrYsQGfPiqMZY/MClX7b/xQQcFt+UpzNiSVtdjGeThnnATK7/0a6vRtzhphGoz+HUteOJwr774xIwg5L4OT6nG/C4NKfnqMOKEJ5q5ahC9mg2Agy0YxXcSR7sFbGs7J3dZl662q7hJCSuFVUf6bL0Og4ese7RLaxUynslmbiC3sull4WtTxTNSj1v7Ax0v2kVi6bxjYllEPTohUldVriZATTfwJW/UXEYpyNOABaiY6UU6fg2Polj0+XDSk2gs2TCd3gj681QFt/8bzrEB6Ox5WQcTL8tPUJSQnGqTlg7Wx6TjVSq2+B6D2jja5/j98GmuXHq9MKepTGvT//h2Tqgz4EbYsteRuojr/IHqn7/uIxs87JFP4MEDEFplB1KdnOxG4xQUb8N1ShX6w=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(22082099003)(18002099003)(261026140227099003)(261022075727099003)(10067099003)(261026121527099003)(261021121427099003)(261021135927099003)(261009223027099003)(261102123227099003)(261102130727099003)(261021123027099003)(261022105027099003)(261028144727099003)(6133799003)(4143699003)(5023799004)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QWVUcVBDaHFhNnp2bGt3djNkUUVqUHZHSEJFZFMweWdsTFBZREpsMklNUVZD?=
- =?utf-8?B?ak85MlRrYnI1cVhQWklFV0o5bmtHdzU0b1ErK2JYck85L2RnYlArdXpuUUNm?=
- =?utf-8?B?Sk1OcmdhVHpkK2lobXFyYnl6TGZUSE1ScUFQdjQ0TmQvRzhCSkE5aDlNcDk2?=
- =?utf-8?B?QVpaQzFWdjcycWdNeDZ4bHRkQ1ZhRW5zL1VkTnVPK0FkaTNPZ1JXcE5PTFcz?=
- =?utf-8?B?ME1vTWdVb3FwNEJnYUUzNUQxdXRKRUlTeWgyQ21tM0JMNW5rdDNvWDNNSnQ1?=
- =?utf-8?B?ZncvZURDdlVVUVhRQ0NwdHlwcXJTTCt4ZVczaWdndFRTdW9pQ1NicG05b0JG?=
- =?utf-8?B?R2lLeDJHbVNRVytkRHd1VmVUV29MLzJ4THZCenZPM3BFQ0tDSUpDYVdlNnc1?=
- =?utf-8?B?ZTJOd3FydldPOThOb3hMRXoxZ3Rqa3pjM0h6MWZaaC93TDdlNFRUZlgybWFL?=
- =?utf-8?B?VmZYUkFGMDZqVGxXL1ZYcThYTTM2YTJvUzczNnBNbWt6Z0loWWcvRUZydXdt?=
- =?utf-8?B?NFdOSERZRGJkTHptNnM2VEtPaWJBTDVoREtwZlNyVVZDbVc0T0crWS8wU2xG?=
- =?utf-8?B?THR2N2VKZitVQ0VBbUFOUkRERERUTmlkNmJKMlZnZFh3ajNMWExzQm9KcDRx?=
- =?utf-8?B?N0JMVlFIUzNFU0RpSTBEbXJoa3JuaVBJTDRmMjk3aG94OUFpVnAxRVR5K1Bw?=
- =?utf-8?B?Y1kyRXlvZE5GdjYrd2lLNnNYZXFRUmFDdjBPbFBoelpPTnpKc29UeUNtelJV?=
- =?utf-8?B?alNaWnVwcDEyY0RkL29Oc0o4a2Z2VDBtemkzMi80bVdkSUdVNFB1blplNGhy?=
- =?utf-8?B?eEY2SlNCYVkzclc4U1A1V3ZDMW1TclNkdEJyeUZadmZJZk8rNFVxTGRhM2po?=
- =?utf-8?B?UW50aVpiSU1WU3dTVkpzbHhqR0tGV2JmSEhIUjRPbTByN1VtdGRvREZ5Qks0?=
- =?utf-8?B?Um5tbktYTWREeFVibVNjREgrN2ZYSkZtcEV0dEtrTWZEZFArUi8wbTkyNGFa?=
- =?utf-8?B?NktkVHNuK25Nblg5SGE5WEF6S1FIOHA5eWpwMXpoRlJ1S282RHRqSSt4Z0E5?=
- =?utf-8?B?Wkp6eVJtS1BVa045VlNFdUZPaFowb2lNYVAzTWJhTkdTZHVTMENoeEk1am9I?=
- =?utf-8?B?aFpTWjBMblVYZi93cXByUXJPMTNaa1JzT0RVMWdpWlBqOWdNamlMYXFTa205?=
- =?utf-8?B?cGtFZ05xQ3V3NWRCaW1VWjBVWUVHYjNFYUR3bjlIWWpMSG9pNFFiOTZ5ay9Q?=
- =?utf-8?B?ZWhIWE1uOVU0NmlWRnRlU0xUTXIwSVk5ZnRMT2liNnhmc3E5bThMTGpURzhp?=
- =?utf-8?B?ZnkzRWRQSDlaY1hJVDU1RGdidnk3SVk4MTBGVEpJcm5tWUJ0RnpxMGJibzhi?=
- =?utf-8?B?WXZsUTV0WklyWEU1MFM3Ui9Oa3Y3U29YYUZyMFdoMnZjM3lSYVVSNERmbDVJ?=
- =?utf-8?B?NW5KOEFFYXdGRVFKeE1CVysxT3lBWTJwakhyRklPNjZFYVBpUDBQOEVNbVNu?=
- =?utf-8?B?MU9nZTBqQ3AzT2N2S1VNRTJDL1JWL0FmWmkyaEFHaUI4enp4Qmd6eTREVTlv?=
- =?utf-8?B?bjBvSVQ1Z24zTVZ6ODFTbVJCVGROelZ3QWN3M3A1MFpWck5jNkYxRnRFcnYy?=
- =?utf-8?B?NkNQbmpwbEx0bFhaYmVVVWloQlU0R1FsZ3FKL3IrQ3Bldzh6Y2dJYzNVY0hU?=
- =?utf-8?B?T21zejl1YnNpZHlWUitpcW5nV0h3K1FISkI2SmhhL1krdU12bnBwQU82ZmZH?=
- =?utf-8?B?MjZpUFBOQzhkOXJWckcyUk1UWVRhVXNEbEx5OXNndmpObENyc01seFhZUHR0?=
- =?utf-8?B?eXBabkgzSi9EZFFFaDIvK1NZemxNeDNNRERGS2lRbVpYUEFPS2F3YjRHZnpE?=
- =?utf-8?B?ZjFHMVNaMUY0eWMrZCtmRW4rZkowZ2k2L2JaVFM2Q0tJNEQvL0xqTm1oSW5J?=
- =?utf-8?B?RitURmlOSVVuYlZCdStmZ1NyR3hqbWQ4ZldXN2FKcVp4TDQxTzlnMUVIbm95?=
- =?utf-8?B?aytFbmk1TUhkamhubmI1TEN4clBsRXUwN1I4bnNXM1h0aTBMSkZDOVBvL0hJ?=
- =?utf-8?B?UFFFallFMVVFZXg3ejB6SXhmZW9EREtIQkgrUnluRFkzdlpBQlFYVllOQ1Jt?=
- =?utf-8?B?SFFBZHdGRS90RThxaHJZMFUwc25JWjg5SEhaWDRkZGlQeTNYdmtXbWV5UCtU?=
- =?utf-8?B?dlpIVXRFdUxRbU1nZ0VjcDhPMjk1RWdwWDQxcU5VTkFhb1VEOXR4SG11WG01?=
- =?utf-8?B?dnJFOVhUenpPcDNIY0NIVVFKNGJqcnRvWm83aEtiQ0cxcXdrLzlFZHd0bFVI?=
- =?utf-8?Q?vLgxb4SIc+WNbkrc61?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1a0c4fc5-d530-4320-7446-08df5c3d46c3
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:57:16.1819
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iYTVUyndrSXX7j0IVniZAfv813Jhz+xIHWyRakqy40Yz3RFtejHe5D32RjBeX05f
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9176
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 12/17/26 12:36, Robin Murphy wrote:
-> On 2026-12-17 9:02 am, Christian König wrote:
->>
->>
->> On 12/16/26 21:27, Bagus Hanindhito wrote:
->>> On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
->>>> On 16/12/2026 12:14 pm, Christian König wrote:
->>>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
->>> [...]
->>>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
->>>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
->>>>>> can have more and smaller segments than before.
->>>>>
->>>>> Yeah that is clearly a no-go.
->>>> TBH, for the regularity with which this seems to come up, if we don't
->>>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
->>>> controller, I wonder whether we shouldn't just do something like the
->>>> below...
->>>
->>> Thanks, that would solve the 64 KiB problem. For PCI devices the
->>> default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
->>> plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
->>> then use dma_get_max_seg_size() without hurting drivers that never set
->>> it.
->>
->> I think drm_prime_pages_to_sg() should *not* use dma_get_max_seg_size() in the first place.
->>
->> As far as I understand it that function is really only for >20 year old HW and affects how the sg table should be used and *not* how it should be constructed. See arch/x86/kernel/amd_gart_64.c for an example.
-> 
-> How it is constructed is an inherent part of how it is used. If you're building a scatterlist for a DMA operation, you have to take the constraints of that DMA operation into account.
+Hi Guo,
 
-Nope, that is a bug I have pointed out many times :) See DMA-buf is abusing the sg_table as container for DMA addresses and that is what drm_prime_pages_to_sg() is good for.
+Thanks for the patch.
 
-How those addresses need to be spitted is irrelevant for this use of the container.
+The length the device reports in the RX completion descriptor is indeed
+not validated today. Only req_id is checked, in ena_com_rx_pkt().
 
-You only need to take that into account when iterating over the addresses inside the container again, and that is an intentional and very important optimization.
+This patch cannot be applied as it is. Details below.
 
-> Yes, the dma_map_sg() implementation may merge multiple physical segments into a single DMA segment within the given device's segment size/boundary limits, but it cannot do the opposite. If you pass a scatterlist of a single 128KB segment while also saying that no DMA segment may be more than 64KB long or cross a 64KB boundary, there is nothing that any dma_map_sg() implementation can do to correctly satisfy that impossible request, and this is why dma-debug warns about it.
-> 
-> See how max_segment_size is used all through the block layer when constructing requests, e.g. bvec_split_segs() - yes it uses its own internal queue_limits representation of the value, but that is synced to dma_parms in scsi_init_limits().
+On Thu, 17 Dec 2026 15:21:19 +0800 Guo Zihao wrote:
+> Fixes: 1738cd3ed342 ("net: ena: Add a driver for Amazon Elastic Network Adapters (ENA)")
+> Cc: stable@vger.kernel.org
 
-Yeah, I know. It's just that DRM/DMA-buf is using (abusing) sg_tables in a completely different way which is incompatible with the block layer for example.
+It is tagged as a fix and copied to stable. No ENA device is known to
+report a length larger than the RX buffer, and we have no report of this
+in the field. The AddressSanitizer run on a userspace copy of
+ena_rx_skb() does not show that a device produces such a descriptor.
+This is not a fix for an observed bug and does not belong in stable.
 
-> Sure you can say "oh but that doesn't matter for DRM because no supported DRM device would have such limitations", but for as long as DRM continues to use dma_map_sg(), the way to communicate that to the DMA layer is by setting the limits to large-enough-to-not-really-matter values, either in every individual driver, and/or as some centralised policy.
->
-> Note that in practice it's only IOMMU-based DMA API implementations which bother with segment merging, so yes, at a glance the 20-year-old "legacy" architectures might appear overrepresented in this respect, but only because all the modern ones have now converged on iommu-dma.
+> +	for (i = 0; i < descs; i++) {
+> +		rx_info = &rx_ring->rx_buffer_info[ena_bufs[i].req_id];
+> +
+> +		if (likely(ena_bufs[i].len <= rx_info->ena_buf.len))
+> +			continue;
+> +
+> +		adapter = rx_ring->adapter;
+> +		netif_err(adapter, rx_err, rx_ring->netdev,
+> +			  "Invalid RX buffer length %u > %u. qid %u req_id %u\n",
+> +			  ena_bufs[i].len, rx_info->ena_buf.len,
+> +			  rx_ring->qid, ena_bufs[i].req_id);
+> +		ena_increase_stat(&rx_ring->rx_stats.bad_length, 1,
+> +				  &rx_ring->syncp);
+> +		ena_reset_device(adapter, ENA_REGS_RESET_RX_DESCRIPTOR_MALFORMED);
+> +		return NULL;
+> +	}
 
-Well it's actually documented that you *can't* use the sg_tables the DRM subsystem and DMA-buf produce with the iommu API, it's just that some drivers did it anyway before anybody had a chance to stop them.
+The check is too late for the first descriptor. ena_clean_rx_irq() reads
+rx_ring->ena_bufs[0].len before it calls ena_rx_skb(): as the size of
+dma_sync_single_for_cpu(), and in ena_xdp_handle_buff(), where
+xdp_prepare_buff() turns it into xdp->data_end. Both still take an
+unchecked length.
 
-We now have debug code to bail out and prevent iommu_map_sg() from working and are in the process of deprecating all that abuse of sg_tables, but that will take more time.
+It also checks a value the device did not report. After XDP_PASS,
+ena_xdp_handle_buff() sets ena_bufs[0].len to xdp->data_end - xdp->data.
+A program that prepends bytes with bpf_xdp_adjust_head() makes that
+larger than ena_buf.len, and this loop then resets the device. With a
+program attached ena_buf.len is 3520 and ENA_XDP_MAX_MTU allows a frame
+of about 3512 bytes, so a prepend of more than 8 bytes on a full size
+frame is enough, and such a frame is valid today.
 
-So trying to make the sg_tables the DRM subsystem produces work for anybody else is probably fruitless, that stuff is in the process of being removed anyway.
-
-Regards,
-Christian.
-
->> We should either have a static limit which prevents sg->length from overflowing in drm_prime_pages_to_sg(), similar to what i915, amdgpu and pretty much all other drivers do.
->>
->> See function i915_sg_segment_size() as example: size_t max = min_t(size_t, UINT_MAX, dma_max_mapping_size(dev));
->>
->> As an alternative we could change dma_max_mapping_size() to not return SIZE_MAX by default when iommu_dma_map_sg() can't handle it. That should most likely be UINT_MAX instead.
-> 
-> It's not really about overflow in one particular DMA API implementation, this is a fundamental aspect of the scatterlist design. Sure it's a bit of a pain, and certainly one of the many reasons why nobody likes scatterlists much any more, but it is what it is.
-> 
-> Thanks,
-> Robin.
-> 
->>
->> Regards,
->> Christian.
->>
->>>
->>> One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
->>> dev->dma_dev for drivers like udl and gud, so the check would need to
->>> look at that device rather than dev->dev.
->>>
->>> Christian, thanks for the swiotlb note. I will drop that comment.
->>>
->>> If you are both fine with this direction, I can send a v2 as a series
->>> with Robin's change first and the drm_prime change on top, and test it
->>> on the B70 setup again. Robin, would you rather send your patch
->>> yourself, or may I include it with your Signed-off-by?
->>>
->>> Thanks,
->>> Bagus
->>>
->>> On Wed, Dec 16, 2026 at 11:08 AM Robin Murphy <robin.murphy@arm.com> wrote:
->>>>
->>>> On 16/12/2026 12:14 pm, Christian König wrote:
->>>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
->>>>>> From: Bagus Hanindhito <hanindhito@bagus.my.id>
->>>>>>
->>>>>> drm_prime_pages_to_sg() limits the segments of the sg table it builds
->>>>>> with dma_max_mapping_size(). That is the largest mapping the DMA backend
->>>>>> can handle, and the direct and IOMMU backends return SIZE_MAX for it
->>>>>> unless swiotlb bounce buffering is used. The segment size limit that
->>>>>> drivers set with dma_set_max_seg_size() is not used, so physically
->>>>>> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
->>>>>>
->>>>>> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
->>>>>> padding that iommu_dma_map_sg() adds for the segment boundary can
->>>>>> overflow the 32-bit sg->length. Its dma-buf exports of system memory
->>>>>> BOs did not get the limit, and a second GPU behind an IOMMU failed to
->>>>>> import BOs larger than 4 GiB. A pending xe fix builds that sg table
->>>>>> itself [1].
->>>>>>
->>>>>> Use the smaller of the two limits, min_not_zero() of
->>>>>> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
->>>>>> the same code in videobuf2 [2].
->>>>>>
->>>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
->>>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
->>>>>> can have more and smaller segments than before.
->>>>>
->>>>> Yeah that is clearly a no-go.
->>>> TBH, for the regularity with which this seems to come up, if we don't
->>>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
->>>> controller, I wonder whether we shouldn't just do something like the
->>>> below...
->>>>
->>>> Cheers,
->>>> Robin.
->>>>
->>>>
->>>> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
->>>> index 0cdc606af8d1..d52be252fc31 100644
->>>> --- a/drivers/gpu/drm/drm_drv.c
->>>> +++ b/drivers/gpu/drm/drm_drv.c
->>>> @@ -29,6 +29,7 @@
->>>>    #include <linux/bitops.h>
->>>>    #include <linux/cgroup_dmem.h>
->>>>    #include <linux/debugfs.h>
->>>> +#include <linux/dma-mapping.h>
->>>>    #include <linux/export.h>
->>>>    #include <linux/fs.h>
->>>>    #include <linux/module.h>
->>>> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
->>>>          kfree(name);
->>>>    }
->>>>
->>>> +/* Drivers forgetting to set max_seg_size is a common issue */
->>>> +static void drm_dev_check_dma_parms(struct device *dev)
->>>> +{
->>>> +       size_t sz;
->>>> +
->>>> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
->>>> +               return;
->>>> +
->>>> +       sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
->>>> +       if (sz == SZ_64K)
->>>> +               return;
->>>> +
->>>> +       dma_set_max_seg_size(dev, sz);
->>>> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
->>>> +}
->>>> +
->>>>    /**
->>>>     * drm_dev_register - Register DRM device
->>>>     * @dev: Device to register
->>>> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
->>>>          drm_panic_register(dev);
->>>>          drm_client_sysrq_register(dev);
->>>>
->>>> +       drm_dev_check_dma_parms(dev->dev);
->>>> +
->>>>          DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
->>>>                   driver->name, driver->major, driver->minor,
->>>>                   driver->patchlevel,
->>>>
->>>
->>> Bagus sent from smartphone; Apologize for brevity.
->>
-> 
-
+Thanks
