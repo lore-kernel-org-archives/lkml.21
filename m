@@ -1,94 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476646;
-	b=Hm+4L6FJWppdjdTaBLQvtAUYJYaFYSfp5zhuN5Q3IFfKQjn3TrELVmo4bJl961wzcFuj
-	 uYwQKsWlghvy11DMLsogjjfrUwJu9Kii1HZyrFBeyyrorTohmn9rSsEOjwFaP72GGGL+f
-	 dIotbxeY3knRMJ0rVWVKVmH/D547oSbQy2VgraIfPxtBqwn+qOjTPq1X/LYpQ5zrGMlc8
-	 bDeeix0oNDzqHnyg1NdJGd/jvlryyJJgwja/VxbQaZaYhkXCedKHY9VB3syNWfy4LHz4+
-	 UVp9tN9//DiRuAXZNh7zcj/kPumXnMH83dXUCP7xQBCelzPYMjIfpYl35hddwqcr62Q==
+	t=1797476749;
+	b=AroqVBzRr2x1UlbRY/V4N3osajehbtsHoCf6TQAnAST815FD5jRlwonvuqKNgSkbC1p1
+	 TqOuhIJa1fMXwsX0ES9qn9yE7izSUjjyeuGqfO/B0rswkCoD3g5WYOOpU4uPzfV/qaSKp
+	 mVXli2DtoKHfpl3Uo2CL80HqC9fCegyzqy/dQJGNWmjpi0UTo7zzbWeY0HOY0HN6mIUvp
+	 3J5m6je4QJPjUKUKbTTk3/06W9kwbaqBGY0tI7CAdIuA4qRGHCHdidIb3YEwZvpGcOODF
+	 MmLK6RwYRCLNflYI2auhItwVlwoMfYmwsnhG4vTvMTRfskEwADcYVRw4/rnddLXMvQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476646;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mMAY+61kmJ8+DAFIIdIJX5tGtnEEFakXu8Szm/TYjFw=;
-	b=dSE9PqCUBovyuTNc0L10sWikTGqqTPBD4c7rIgIhrp7r7eKmuF1vzI2iw2++e/WCara5
-	 +CEQdhX3akoPtxyWktFR2y4Euy0Z0NRQWB5THul6mEWd5ZSfnV5X4ufz4boNck0AHpRPO
-	 3vjtKExvYbC35xys8ZrlbmW4rG9x60HwFoXzy4duPrVX0NwweAX2nCKDyp0vT/c91WiRq
-	 FjB0cKfOmSJFfoLwrKGYnkSHdorkVnNeuVy4parSc7e0m9OTnhCBqU9SPvc34Mzp0yL57
-	 81YaDiuGAIMxSTIEub2G09wK/YRCYle6I1Tn7WkvUVoqWxw21/pxaEmAo858XPXiwig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476749;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=lblsrL3IJB/VBUdFKCSO0E1fr8wkQ40NN9LTYGi7cGA=;
+	b=k9bS78+aGqx6uAwi3V0iDot9hwyqov/UoaI0ZQOcIy9+LaFsPJf9e1kZ2Mp1yhShWngl
+	 zPoIJkd0JoWst5x6aNjUDACkDgQ7ZHyFWbu37ylmnMpAwY5wSHAhnsJ9cdibeoeMYtH/j
+	 XIJJNCjwmG1AzrlDRX9iPn7M3KKykhR7XDH5+GGmOrbgo0zUJnJ4ERwxX504hSgBg8a2V
+	 YAsYrwoZKbo7JjPOFmQbV0kzu9yV+W5QoUwp92CEnAVTTwc3JsRIgI0wVF/YC7QYvRZqq
+	 LlBb2GIITZSUEeeM3rGaT0gsJoPmXhKDJshLh9sNBRgR02WWVxjn+kGa0ISghKsCBrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ma3c2hle;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FkuczdZU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A2r5IZKl;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE05606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE05606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB3E606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BB3E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ma3c2hle
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f037bc348dso2015245ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:04:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FkuczdZU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A2r5IZKl
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGNuREe3101755
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:05:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=lblsrL3IJB/VBUdFKCSO0E1fr8wkQ40NN9L
+	TYGi7cGA=; b=FkuczdZUXv2HPuPDf43a6F21JlYXdFNHV6c7hYKzpQ9ffA+yEGG
+	T4BtXBAarDBwhRcuXV9GsBUdT3TRTyE6sm1Tah3qn3d0C/JmjsHh/bY52C3KEhoc
+	Wi68x1ixi8IOQ0vq9A7MSi4n6N00ehZAb4UsmpxOVza9lnZL6SxeL7DrtTps2dwJ
+	LzbtUuYkcOtC7R8ls+7+iFWPwloAEgfokoti/SgAGJl7TGEhcOO9EumaEwwGEyJA
+	uEDTo6W68Vgh7a2Khb0+fgjSRpnpAEuW4suHjeVB7g5yPQCD7hUpvdi9Icgl5NR2
+	s/C33O2HMXuXN2cqSRh/uPFvGo2d1WqqT7g==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkse73m5m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:05:46 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so353494a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:05:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797476644; x=1798081444; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797476746; x=1798081546; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mMAY+61kmJ8+DAFIIdIJX5tGtnEEFakXu8Szm/TYjFw=;
-        b=ma3c2hlemyUhLvg/IrHyIFijPEFr/sSRet+x6JOTP0goq3FlAACiB0J3EkUJIFt9jz
-         IUevRjuoS+3OqVJpr7tFgT4ycPIah+v+aSbTNWJjs+PYwGSX1ss2GXJoff/bhqOFDdQR
-         BQtInT3i2NdbOYe8FcPFOjCx4LZFvYmxP4Sy6QXKUrnhgHzYb2ttJGMSky0TmEAa6Ld4
-         ZPhSzfHluUdgjHdKI2DC/9kKcfkLXlyvUwbAgnjiCRARSW1SKQaUxx2zBrBJjgCqo0iN
-         renGKjNpqlVllJf6QhvJFMTjwrg5k40hRT/5ejKsmJidSvQeihFXb0myvjHNy6UZmX26
-         kb1w==
+        bh=lblsrL3IJB/VBUdFKCSO0E1fr8wkQ40NN9LTYGi7cGA=;
+        b=A2r5IZKljixEAnRweLzEKD/HpJ4jeDColPpb9wEYfTFNMRqBePcMBer1sZW0x4GdPt
+         YHTxf76wgtd4UulvFg7GBJkd2Z/bzySgxQh/cB9tNqsqqXSmia283vjWZ5FuaZWoE3An
+         y/rOhWrI6pcwT22lGEPHACI8exQoTADQbC0VpXB3qnmL2cdVJvsemsbi0/qRo7R1OUCf
+         r0j/Q7fqo7fG/ZZ9bLeDfAXG3d8hnZLIR6mZTsFrVejWjvStQaN8UA5IhzZ/AIRHZ26I
+         qDIgCHjB1rHKWejFkncDtqY8YpRFaJZGnzD+hslzbkyVB0RyJ6pdsH0qIOCmWjouQeWI
+         4ITQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797476644; x=1798081444;
+        d=1e100.net; s=20260707; t=1797476746; x=1798081546;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mMAY+61kmJ8+DAFIIdIJX5tGtnEEFakXu8Szm/TYjFw=;
-        b=tyPB+J65TJHEgcWiZaYJ7RsY1xMp3TzFzbqQWPpVeDvVxWkeptYGfSbEk83IiGZtKl
-         nz/YKkp6HA4ABeR4RRufINn2OVqqg0JfHrvV8ekBJrdF3PbsaBx6IqjGjz4VP1szPQjS
-         kGQkmPXsZMaTaKNh53NEA0CHHf66CAqmL7efuPVfRhg0SKbaS0meVnEFVScRq9PORLOY
-         aeXi7XlDHLvoS+vVfThvdVDPK7K11JQpJchw1MfQ74leKeFeJq7j/UKO9ZZGEUvVjT2H
-         NwIuHdMf8aPAImsvC74jzMmJsOvvKGE22zZdXtTyT5Z+cBvngKIxgjpECoAmdoVzYjKF
-         0UbA==
-X-Forwarded-Encrypted: i=1; AL+hErHuyV30FFTofzmwl91Z4sOTNH1qV8RQTMgRB2u/KFnOD4T2R/Aawwt9vJLngrwF8+CbXFlLNhpfsoEnVEM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmnmBlZHBygYf242d4kjpZeqI45vyIQW+ZRDoRf08ECAfqr9e+
-	GFY+WzGuqCiPZGXjey8z7iydgK4oa/0sr13nRDDMrXnme4hSmO1v18m+
-X-Gm-Gg: AZFdTZcV+jBpn4Gamig4GBEcgXzfEJ9FR8Gy2vpBKHpCbFboZUbdW9dDS/rD8qrCphy
-	SaYzG277KV7ymqsBdSsYGdkWqP8EdvpD8LMClPcj9t2FFCnsd0mzYxYa5u3kEsa717cbB6vZrJD
-	GQmU99ECuhfDJtu4/yazY4BDG/7z/RXwSzgVF80rHJ2RnOhRfw6W8OppL8gWXL13zFWQ0nWY/JN
-	ojs6OgL5jfX2dgo65UJwuhzkn4fh6XmPuFICr8FV3Ci+dLthQG+gNACxy8QsqhZ2c/JFes1My+M
-	zqbWVC59Nc6vxvm06Is2tzr4wvudcjgtUwc4f5dmugkKMgBtB2S8kvuR+UQTeKpIb5CaItiaI7/
-	beIXkTwTXuG1oSlXIZNchHduZJ6/HkuAg9eADk+oGjPcv1w9QUibRX9Q4v9jR+t0vX8YT6k2nAu
-	Vdvb4mzcLuBZRtStWVBZ+ysOYXrKI2Nyr4vxrep4dJFe8/MIn4gKdotO/MvmQkfqLqqhtofp6SD
-	TQ7dtxO5zSZnqUuHvdkOWfpRfpfFiIh+o1ATa6y+7/cjovI2kOpPFaaBVxHgm/+/QcPdj9xbKYT
-	Bkc4xPr3VRDOii5Fg+3O7ER0GtOI6zsWVwOk8WL87MzZxLY6JGXRBhIE1lFPmFU=
-X-Received: by 2002:a17:90b:5307:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b970014f73mr289068a91.57.1797476644431;
-        Wed, 16 Dec 2026 19:04:04 -0800 (PST)
-Received: from localhost.localdomain ([183.62.176.219])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8b2f9sm4409101a12.23.2026.12.16.19.03.58
+        bh=lblsrL3IJB/VBUdFKCSO0E1fr8wkQ40NN9LTYGi7cGA=;
+        b=bxEKWcb+y37o6X4GdpcaXH1ILtausPm5ZOQmGYQ2MjagcRrvUB28dMbSHDILMjWmyJ
+         YHmxFhiDQtrD46MNaXolhmsy9PMM35Ml9DZAATN36nH4La/e46crWdzOepRz2rik7y/p
+         Y2PVaN8VT5yvYUSGurXi3KYd2mhnySh88uajgFJXWuZcneMSZgz/7oPSagU4/gS1Wb0W
+         5Gy2aw6DA8VX2wGSasCrE23Zsy37eZ0epodyhJsXlo0qLIfjzvX37vCFbKKtSUo34Qhk
+         ErxCMl8Ukph9O23OKAL5v6BwM9TRgIe6SEbm+vhHeJr62cwtDpSWzXJRK5DVf2zwzSOQ
+         AwRA==
+X-Forwarded-Encrypted: i=1; AL+hErF+CCZw8QDzJf/x/VlT0/zZUPQ382olecySL9zFaVHfmOtVKH+xJVbs5jwwgIzJ8PI0Fecyiyu7E3xzphU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaoB/6wr7jDukbUak1tev38ncc5/x3Z529Y9Avs9GTqfrvNcDQ
+	GORSFkOsq57gnsSarBjJ73s2V6CgzFZKaV+cL8cFLBhvJ8duyHzvTDJoe04PCeizuAwyw6aAvi7
+	jf4omn2p5G67k4wLizDNKVoVtfb4gimUx9BaSdEdvKEH+4Mq5o6Z1ZRFk2ZPjB9AOkPQ=
+X-Gm-Gg: AZFdTZd3g5qLjYAYenMk70L8tKRJ2/d99abb0diOtjI6dO2ceMJb5+a9p0398eciksw
+	6XkXYI4sUaWP6J8+3PTjgaUSkl2D72iuUg3vS5bS25CYgwuxvPlNJZPbm15mU7fN0Kt4l80/Rxl
+	WUwLy7cte14FZOvmd07pVmZUFCC2LYCMOL3H7VXJFJ9EclKejOYgz03S55Jd63QHGYGy6lkzLIl
+	9G7YoDDGeGW1fAj4ZoFdfd2+4D1SULIvIw7T/JCT+uhNGsefarSu+DNExa4rH6e2ajgQZL/m97j
+	j3vVCTsUFi7giCtvhkRGDsh76JM2dncGau2GKM836UqdXuu2RTBmWg56DNNAyVBdOnUFH/wgKBx
+	1vtd1F9WTR7jbFL5k7QOE6waRTuTTf/+d9I8gty5M7ls5GPn7ckfcTZ8oFBUu4TjSC7bdrZmxH0
+	zMAro54++Zq4o=
+X-Received: by 2002:a17:90a:ec83:b0:3b9:48d9:45d7 with SMTP id 98e67ed59e1d1-3b97029efd6mr293577a91.57.1797476745863;
+        Wed, 16 Dec 2026 19:05:45 -0800 (PST)
+X-Received: by 2002:a17:90a:ec83:b0:3b9:48d9:45d7 with SMTP id 98e67ed59e1d1-3b97029efd6mr293547a91.57.1797476745390;
+        Wed, 16 Dec 2026 19:05:45 -0800 (PST)
+Received: from sdciot-sh02-lnx.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc2f8sm13429969a91.11.2026.12.16.19.05.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:04:03 -0800 (PST)
-From: Yong Liu <pkfxxxing@gmail.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net RESEND v4] sctp: fix use-after-free after association migration
-Date: Thu, 17 Dec 2026 11:03:17 +0800
-Message-ID: <20261217030320.1656545-1-pkfxxxing@gmail.com>
+        Wed, 16 Dec 2026 19:05:45 -0800 (PST)
+From: Wei Zhang <wei.zhang@oss.qualcomm.com>
+To: jeff.johnson@oss.qualcomm.com
+Cc: ath11k@lists.infradead.org, linux-wireless@vger.kernel.org,
+        linux-kernel@vger.kernel.org, wei.zhang@oss.qualcomm.com
+Subject: [PATCH ath-current 0/2] wifi: ath11k: fix firmware crash recovery when WoW resume fails
+Date: Thu, 17 Dec 2026 11:05:36 +0800
+Message-ID: <20261217030538.2426787-1-wei.zhang@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -100,453 +118,72 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAxMSBTYWx0ZWRfX7Y9uT65QAc/K
+ zlBZlvpcK1SlfDaov7HP6AcJDG2beZhxXnOFkT+5IOeGiPUtcC5DeVJ167UVEmHebkMbFFmxOqF
+ ieeTVpxlC7KuDoki1lTdtZCXl6z0ciY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAxMSBTYWx0ZWRfX2fHl6z8CrH2g
+ sRPRC63GqU9vTZWdMYfH/5tlSTkzJNp4g6Zgg2ypPMpzSsWGAzxagfyYmCAwfp4kDejIHHJYnNn
+ k77u0MzJQAkt6kBL0Z8SN2Vt2f8GfU2wx/SJG9dSGQ9/mRSLLZl20YWwzeq/3EZGRPkzjfH0Vp4
+ oBrw9aMp6w3UENygrteH4+Do2/ztqxPRY6z85IkIqDG6ng52OxTmYjmUAE5LQKjBlVXCOtUii0I
+ 5UmGN666xybmGcyV1/E2pVd7cpMBAQLdKKTs+dOC4peThtEzWv8Eq/2eu4dZsot2J2wmjrgBIG3
+ nO6A73qa8yOcAAzauxR/dE1Kvqt378sZoO3OiKrXYjAwWxLNfTkz6T8w1ukvmOjI5PCGyUn7xKZ
+ F4KODZJ1aObUzRwHEb2OCUDargRjRpI1DwHENbuRGgYJfEAkWppqQ+LmXd1+puzSVZieNfSSVfQ
+ vebM3krUJKkfQmkV9xA==
+X-Authority-Analysis: v=2.4 cv=aognmiZV c=1 sm=1 tr=0 ts=6b23518a cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=wV2vJDRBvtx1sA61hdoA:9
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-ORIG-GUID: UZDsz_q0XHgJEHO2s_Ng1Q7bP986DvPt
+X-Proofpoint-GUID: UZDsz_q0XHgJEHO2s_Ng1Q7bP986DvPt
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_06,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 phishscore=0 adultscore=0 priorityscore=1501
+ clxscore=1011 impostorscore=0 malwarescore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170011
 
-SCTP timers and ICMP error handling can cache asoc->base.sk before
-locking it. If accept or peeloff migrates the association in between,
-processing under the old socket lock can race with an abort on the new
-socket that frees the association's queues. Transport and association
-references do not keep those queues alive. With mdelay() instrumentation
-widening the race, KASAN reported a slab-use-after-free in
-sctp_chunk_abandoned() from the T3 retransmit path.
+If the firmware goes into error state while the device is suspended
+with WoW, the WoW resume fails. ath11k_wow_op_resume() then returns 1
+so that mac80211 restarts the hardware, while the firmware is reloaded
+by the reset work queued on the RDDM notification. This series fixes
+two kernel crashes on this path:
 
-Recheck the association's socket after taking its BH lock and defer
-mismatched timer callbacks through the existing retry path. Pass the
-locked socket to the IPv4 and IPv6 ICMP handlers instead of rereading it,
-and treat a mismatch like a busy socket before processing ICMP errors.
-Skip socket error reporting after migration and check PMTU only under
-the owning socket's lock.
+ - The IRQs are not enabled again when the resume fails. When the
+   firmware is reloaded they are still disabled, the HTT connection
+   times out, and the next suspend crashes with a NULL pointer
+   dereference in ath11k_hal_srng_access_begin() (patch 2).
 
-Use READ_ONCE() for socket pointer reads in these paths and receive/backlog
-processing, including transport lookup, paired with WRITE_ONCE() in
-sctp_assoc_migrate(). Take the new socket reference before publishing it.
-The cached socket is protected by BH context and the endpoint's
-RCU-deferred sock_put().
+ - The radio is not halted before the restart, so the old arvifs stay on
+   ar->arvifs. Bringing the interface up again after the firmware is
+   reloaded then corrupts the list, which caused a "list_add
+   corruption" panic (patch 1).
 
-This issue was discovered by an LLM.
+On this device, the panic fixed by patch 1 is only reached once the IRQ
+problem fixed by patch 2 is gone, so patch 1 has to be applied first.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Signed-off-by: Yong Liu <pkfxxxing@gmail.com>
----
-Resending at Xin Long's suggestion with his Acked-by. No code changes.
+The IRQ problem was found during suspend/resume stress testing on
+QCA6698AQ hw2.1 PCI, without any special test code. The list
+corruption was reproduced by forcing a firmware hang during WoW suspend
+(test-only code, not part of this series), with patch 2 applied but not
+patch 1. With both patches the HTT service is ready again after the
+restart and the interface can be brought up without a panic. Five clean
+WoW suspend/resume cycles show no regression.
 
-v4: https://lore.kernel.org/all/20261120035521.2098757-1-pkfxxxing@gmail.com/
+This series only addresses these two crashes. It does not change any
+other part of the recovery flow.
 
-Changes in v4 (addressing Xin Long's review and the Sashiko report):
-- Move the PMTU checks to sctp_transport_update_pmtu(), under the owning
-  socket's lock, after validating the cached socket.
-- Cache asoc->base.sk with READ_ONCE() in sctp_addrs_lookup_transport()
-  and use that socket for both lookup checks.
-- Skip IPv4/IPv6 soft error reporting if the association has migrated.
-- Remove the unnecessary NULL transport checks in the ICMP helpers.
-- State that this issue was discovered by an LLM, as requested by Jakub
-  Kicinski.
+Wei Zhang (2):
+  wifi: ath11k: halt the radio when WoW resume fails
+  wifi: ath11k: fix IRQ imbalance when WoW resume fails
 
-v3: https://lore.kernel.org/all/20261116033855.1792036-1-pkfxxxing@gmail.com/
-Review: https://lore.kernel.org/all/CADvbK_dO0B156LN_05QRqyo-7wCmCT64BYxbThzXYzJdL6kLBQ@mail.gmail.com/
-Sashiko: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261116033855.1792036-1-pkfxxxing%40gmail.com
+ drivers/net/wireless/ath/ath11k/wow.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Changes in v3:
-- Update the commit message and subject as requested by Jakub Kicinski.
 
-v2: https://lore.kernel.org/all/20261113032805.1447885-1-pkfxxxing@gmail.com/
-Review: https://lore.kernel.org/all/20261115100933.75ae0534@kernel.org/
-
-Changes in v2:
-- Use Yong Liu for the author and Signed-off-by, as requested by Jakub
-  Kicinski.
-- Address Xin Long's review and the Sashiko ICMP finding: pass the locked
-  socket to the IPv4/IPv6 error handlers and their UDP encapsulation
-  callers, and revalidate it before immediate ICMP processing.
-- Use READ_ONCE() for socket pointer reads in sctp_err_lookup(), sctp_rcv()
-  and sctp_backlog_rcv().
-- Broaden the subject and commit message to cover the ICMP paths.
-
-v1: https://lore.kernel.org/all/20261110120212.1110283-2-pkfxxxing@gmail.com/
-
-Based on b3dfbde62cf1981c4638939c159dfd087b7a72e9 (Linux 7.4.0-rc2).
-
-Compile-tested net/sctp/ with W=1 using x86_64_defconfig plus SCTP,
-IPv6, KASAN_GENERIC, KASAN_INLINE and WERROR. The original build
-configuration is no longer available. No runtime validation of v4.
-
- net/sctp/associola.c     |  4 ++--
- net/sctp/input.c         | 49 ++++++++++++++++++++--------------------
- net/sctp/ipv6.c          | 13 ++++++-----
- net/sctp/sm_sideeffect.c | 41 ++++++++++++++++-----------------
- net/sctp/transport.c     |  4 ++++
- 5 files changed, 57 insertions(+), 54 deletions(-)
-
-diff --git a/net/sctp/associola.c b/net/sctp/associola.c
-index 4521be3bd8..c5d520c8d7 100644
---- a/net/sctp/associola.c
-+++ b/net/sctp/associola.c
-@@ -1088,8 +1088,8 @@ void sctp_assoc_migrate(struct sctp_association *assoc, struct sock *newsk)
- 	sctp_endpoint_hold(assoc->ep);
- 
- 	/* Get a reference to the new sock.  */
--	assoc->base.sk = newsk;
--	sock_hold(assoc->base.sk);
-+	sock_hold(newsk);
-+	WRITE_ONCE(assoc->base.sk, newsk);
- 
- 	/* Add the association to the new endpoint's list of associations.  */
- 	sctp_endpoint_add_asoc(newsp->ep, assoc);
-diff --git a/net/sctp/input.c b/net/sctp/input.c
-index 9494cfa511..555695718a 100644
---- a/net/sctp/input.c
-+++ b/net/sctp/input.c
-@@ -169,7 +169,7 @@ int sctp_rcv(struct sk_buff *skb)
- 
- 	/* Retrieve the common input handling substructure. */
- 	rcvr = asoc ? &asoc->base : &ep->base;
--	sk = rcvr->sk;
-+	sk = READ_ONCE(rcvr->sk);
- 
- 	/*
- 	 * RFC 2960, 8.4 - Handle "Out of the blue" Packets.
-@@ -217,7 +217,7 @@ int sctp_rcv(struct sk_buff *skb)
- 	 */
- 	bh_lock_sock(sk);
- 
--	if (sk != rcvr->sk) {
-+	if (sk != READ_ONCE(rcvr->sk)) {
- 		/* Our cached sk is different from the rcvr->sk.  This is
- 		 * because migrate()/accept() may have moved the association
- 		 * to a new socket and released all the sockets.  So now we
-@@ -226,7 +226,7 @@ int sctp_rcv(struct sk_buff *skb)
- 		 * of the current sk.
- 		 */
- 		bh_unlock_sock(sk);
--		sk = rcvr->sk;
-+		sk = READ_ONCE(rcvr->sk);
- 		bh_lock_sock(sk);
- 	}
- 
-@@ -292,7 +292,7 @@ int sctp_backlog_rcv(struct sock *sk, struct sk_buff *skb)
- 		goto done;
- 	}
- 
--	if (unlikely(rcvr->sk != sk)) {
-+	if (unlikely(READ_ONCE(rcvr->sk) != sk)) {
- 		/* In this case, the association moved from one socket to
- 		 * another.  We are currently sitting on the backlog of the
- 		 * old socket, so we need to move.
-@@ -304,7 +304,7 @@ int sctp_backlog_rcv(struct sock *sk, struct sk_buff *skb)
- 		 * Otherwise, we can safely push the chunk on the inqueue.
- 		 */
- 
--		sk = rcvr->sk;
-+		sk = READ_ONCE(rcvr->sk);
- 		local_bh_disable();
- 		bh_lock_sock(sk);
- 
-@@ -372,12 +372,7 @@ static int sctp_add_backlog(struct sock *sk, struct sk_buff *skb)
- void sctp_icmp_frag_needed(struct sock *sk, struct sctp_association *asoc,
- 			   struct sctp_transport *t, __u32 pmtu)
- {
--	if (!t ||
--	    (t->pathmtu <= pmtu &&
--	     t->pl.probe_size + sctp_transport_pl_hlen(t) <= pmtu))
--		return;
--
--	if (sock_owned_by_user(sk)) {
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
- 		atomic_set(&t->mtu_info, pmtu);
- 		asoc->pmtu_pending = 1;
- 		t->pmtu_pending = 1;
-@@ -410,7 +405,8 @@ void sctp_icmp_redirect(struct sock *sk, struct sctp_transport *t,
- {
- 	struct dst_entry *dst;
- 
--	if (sock_owned_by_user(sk) || !t)
-+	if (sock_owned_by_user(sk) ||
-+	    sk != READ_ONCE(t->asoc->base.sk))
- 		return;
- 	dst = sctp_transport_dst_check(t);
- 	if (dst)
-@@ -432,7 +428,7 @@ void sctp_icmp_proto_unreachable(struct sock *sk,
- 			   struct sctp_association *asoc,
- 			   struct sctp_transport *t)
- {
--	if (sock_owned_by_user(sk)) {
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
- 		if (timer_pending(&t->proto_unreach_timer))
- 			return;
- 		else {
-@@ -492,7 +488,7 @@ struct sock *sctp_err_lookup(struct net *net, int family, struct sk_buff *skb,
- 	if (!asoc)
- 		return NULL;
- 
--	sk = asoc->base.sk;
-+	sk = READ_ONCE(asoc->base.sk);
- 
- 	/* RFC 4960, Appendix C. ICMP Handling
- 	 *
-@@ -526,7 +522,7 @@ struct sock *sctp_err_lookup(struct net *net, int family, struct sk_buff *skb,
- 	/* If too many ICMPs get dropped on busy
- 	 * servers this needs to be solved differently.
- 	 */
--	if (sock_owned_by_user(sk))
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk))
- 		__NET_INC_STATS(net, LINUX_MIB_LOCKDROPPEDICMPS);
- 
- 	*app = asoc;
-@@ -546,11 +542,11 @@ void sctp_err_finish(struct sock *sk, struct sctp_transport *t)
- 	sctp_transport_put(t);
- }
- 
--static void sctp_v4_err_handle(struct sctp_transport *t, struct sk_buff *skb,
-+static void sctp_v4_err_handle(struct sock *sk, struct sctp_transport *t,
-+			       struct sk_buff *skb,
- 			       __u8 type, __u8 code, __u32 info)
- {
- 	struct sctp_association *asoc = t->asoc;
--	struct sock *sk = asoc->base.sk;
- 	int err = 0;
- 
- 	switch (type) {
-@@ -582,10 +578,12 @@ static void sctp_v4_err_handle(struct sctp_transport *t, struct sk_buff *skb,
- 	default:
- 		return;
- 	}
--	if (!sock_owned_by_user(sk) && inet_test_bit(RECVERR, sk)) {
-+	if (!sock_owned_by_user(sk) && sk == READ_ONCE(asoc->base.sk) &&
-+	    inet_test_bit(RECVERR, sk)) {
- 		sk->sk_err = err;
- 		sk_error_report(sk);
--	} else {  /* Only an error on timeout */
-+	} else if (sk == READ_ONCE(asoc->base.sk)) {
-+		/* Only an error on timeout */
- 		WRITE_ONCE(sk->sk_err_soft, err);
- 	}
- }
-@@ -630,7 +628,7 @@ int sctp_v4_err(struct sk_buff *skb, __u32 info)
- 		return -ENOENT;
- 	}
- 
--	sctp_v4_err_handle(transport, skb, type, code, info);
-+	sctp_v4_err_handle(sk, transport, skb, type, code, info);
- 	sctp_err_finish(sk, transport);
- 
- 	return 0;
-@@ -660,7 +658,7 @@ int sctp_udp_v4_err(struct sock *sk, struct sk_buff *skb)
- 	}
- 	if (hdr->type == ICMP_DEST_UNREACH && hdr->code == ICMP_FRAG_NEEDED)
- 		info = ntohs(hdr->un.frag.mtu);
--	sctp_v4_err_handle(t, skb, hdr->type, hdr->code, info);
-+	sctp_v4_err_handle(sk, t, skb, hdr->type, hdr->code, info);
- 
- 	sctp_err_finish(sk, t);
- 	return 1;
-@@ -1001,7 +999,7 @@ struct sctp_transport *sctp_addrs_lookup_transport(
- {
- 	struct rhlist_head *tmp, *list;
- 	struct sctp_transport *t;
--	int bound_dev_if;
-+	struct sock *sk;
- 	struct sctp_hash_cmp_arg arg = {
- 		.paddr = paddr,
- 		.net   = net,
-@@ -1015,10 +1013,11 @@ struct sctp_transport *sctp_addrs_lookup_transport(
- 		if (!sctp_transport_hold(t))
- 			continue;
- 
--		bound_dev_if = READ_ONCE(t->asoc->base.sk->sk_bound_dev_if);
--		if (sctp_sk_bound_dev_eq(net, bound_dev_if, dif, sdif) &&
-+		sk = READ_ONCE(t->asoc->base.sk);
-+		if (sctp_sk_bound_dev_eq(net, READ_ONCE(sk->sk_bound_dev_if),
-+					 dif, sdif) &&
- 		    sctp_bind_addr_match(&t->asoc->base.bind_addr,
--					 laddr, sctp_sk(t->asoc->base.sk)))
-+					 laddr, sctp_sk(sk)))
- 			return t;
- 		sctp_transport_put(t);
- 	}
-diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
-index 97390569c4..4dbaa4f9d5 100644
---- a/net/sctp/ipv6.c
-+++ b/net/sctp/ipv6.c
-@@ -123,11 +123,11 @@ static struct notifier_block sctp_inet6addr_notifier = {
- 	.notifier_call = sctp_inet6addr_event,
- };
- 
--static void sctp_v6_err_handle(struct sctp_transport *t, struct sk_buff *skb,
-+static void sctp_v6_err_handle(struct sock *sk, struct sctp_transport *t,
-+			       struct sk_buff *skb,
- 			       __u8 type, __u8 code, __u32 info)
- {
- 	struct sctp_association *asoc = t->asoc;
--	struct sock *sk = asoc->base.sk;
- 	int err = 0;
- 
- 	switch (type) {
-@@ -149,10 +149,11 @@ static void sctp_v6_err_handle(struct sctp_transport *t, struct sk_buff *skb,
- 	}
- 
- 	icmpv6_err_convert(type, code, &err);
--	if (!sock_owned_by_user(sk) && inet6_test_bit(RECVERR6, sk)) {
-+	if (!sock_owned_by_user(sk) && sk == READ_ONCE(asoc->base.sk) &&
-+	    inet6_test_bit(RECVERR6, sk)) {
- 		sk->sk_err = err;
- 		sk_error_report(sk);
--	} else {
-+	} else if (sk == READ_ONCE(asoc->base.sk)) {
- 		WRITE_ONCE(sk->sk_err_soft, err);
- 	}
- }
-@@ -181,7 +182,7 @@ static int sctp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
- 		return -ENOENT;
- 	}
- 
--	sctp_v6_err_handle(transport, skb, type, code, ntohl(info));
-+	sctp_v6_err_handle(sk, transport, skb, type, code, ntohl(info));
- 	sctp_err_finish(sk, transport);
- 
- 	return 0;
-@@ -211,7 +212,7 @@ int sctp_udp_v6_err(struct sock *sk, struct sk_buff *skb)
- 	}
- 	if (hdr->icmp6_type == ICMPV6_PKT_TOOBIG)
- 		info = ntohl(hdr->icmp6_mtu);
--	sctp_v6_err_handle(t, skb, hdr->icmp6_type, hdr->icmp6_code, info);
-+	sctp_v6_err_handle(sk, t, skb, hdr->icmp6_type, hdr->icmp6_code, info);
- 
- 	sctp_err_finish(sk, t);
- 	return 1;
-diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
-index 35f540fb15..bd6b23369f 100644
---- a/net/sctp/sm_sideeffect.c
-+++ b/net/sctp/sm_sideeffect.c
-@@ -233,15 +233,14 @@ void sctp_generate_t3_rtx_event(struct timer_list *t)
- 	struct sctp_transport *transport =
- 		timer_container_of(transport, t, T3_rtx_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	int error;
- 
--	/* Check whether a task is in the sock.  */
--
-+	/* Defer if the socket is busy or the association has migrated. */
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-@@ -271,13 +270,13 @@ void sctp_generate_t3_rtx_event(struct timer_list *t)
- static void sctp_generate_timeout_event(struct sctp_association *asoc,
- 					enum sctp_event_timeout timeout_type)
- {
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	int error = 0;
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy: timer %d\n", __func__,
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved: timer %d\n", __func__,
- 			 timeout_type);
- 
- 		/* Try again later.  */
-@@ -362,7 +361,7 @@ static void sctp_generate_autoclose_event(struct timer_list *t)
- 	sctp_generate_timeout_event(asoc, SCTP_EVENT_TIMEOUT_AUTOCLOSE);
- }
- 
--/* Generate a heart beat event.  If the sock is busy, reschedule.   Make
-+/* Generate a heart beat event.  If the sock is busy or moved, reschedule.   Make
-  * sure that the transport is still valid.
-  */
- void sctp_generate_heartbeat_event(struct timer_list *t)
-@@ -370,14 +369,14 @@ void sctp_generate_heartbeat_event(struct timer_list *t)
- 	struct sctp_transport *transport = timer_container_of(transport, t,
- 							      hb_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	u32 elapsed, timeout;
- 	int error = 0;
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-@@ -418,12 +417,12 @@ void sctp_generate_proto_unreach_event(struct timer_list *t)
- 	struct sctp_transport *transport =
- 		timer_container_of(transport, t, proto_unreach_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-@@ -454,13 +453,13 @@ void sctp_generate_reconf_event(struct timer_list *t)
- 	struct sctp_transport *transport =
- 		timer_container_of(transport, t, reconf_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	int error = 0;
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-@@ -492,13 +491,13 @@ void sctp_generate_probe_event(struct timer_list *t)
- 	struct sctp_transport *transport = timer_container_of(transport, t,
- 							      probe_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	int error = 0;
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-diff --git a/net/sctp/transport.c b/net/sctp/transport.c
-index 6ea55b9fbd..2124e73f7e 100644
---- a/net/sctp/transport.c
-+++ b/net/sctp/transport.c
-@@ -404,6 +404,10 @@ bool sctp_transport_update_pmtu(struct sctp_transport *t, u32 pmtu)
- 	}
- 	pmtu = SCTP_TRUNC4(pmtu);
- 
-+	if (t->pathmtu <= pmtu &&
-+	    t->pl.probe_size + sctp_transport_pl_hlen(t) <= pmtu)
-+		return false;
-+
- 	if (sctp_transport_pl_enabled(t))
- 		return sctp_transport_pl_toobig(t, pmtu - sctp_transport_pl_hlen(t));
- 
+base-commit: 79916aecb9f36c8213f7ef1024a59fb930a11839
 -- 
 2.43.0
 
