@@ -1,66 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524226;
-	b=tjr7WjcDyxf77G5M8QCCaNyYQODq1bL4Fxkoxh5/VK3n4scNGekIlHlxa134A6ImtD6G
-	 xmakpokqCs/uKHwqre/goQtYvboFy3O4/OlOZh8SBY1+iNTfbvwreciGs/Lf0vIFCnTl6
-	 OsZ17KVW8DTHIJBqk22rhEMIRh+4GR8TE8CEin5ZWxuvs7TjymlrW30kA7zopJNmZDa6x
-	 Gccc6a9JOb+LPYtzPA5Os+sIwc55cQuAYUeV60IznIVWeWcaMc7xRMlNv6xK771tcmg3+
-	 SvRG2/RiJbtypFJ1MLDbRULZwB/bkR1Iy4sd75BaudsKdpJw5Lnby4qlatZVX1Z/uBw==
+	t=1797524232;
+	b=s+ggIesHWsQyvT9ZN2YfK5rF4qUgBMAIgHfSET2l4uWu4v7MsRpkxBJkhci/ulBjdec6
+	 hIIGbje0HNIHogaRg7rhcw2G0SdeuDleYhyz6izIXCUQhmN6PyBogd0gslqB17w1JM7yn
+	 p7LP96EvQg3pH0qRaXHKLgpmayOkAd8bD+XZOVEhTTBAPeMwkTrWdbHp6PBqOtzEn5giM
+	 dzS0ujjYdqY4XxFT61bD4Vz7bmRUNJbdFitxbCLl9obT1mwQRTq1X9qRToZpUhue0X/Ma
+	 UgGMKQGL5JQFD+F6nyuS+sRy3+G32CuGSKs9TTsbN38Iky4Dtgzxw3+gHWA5zmd9N9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524226;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qkqzus3aNv6PI0J58LfsUMIWgg8CJfFF177nvaNXDms=;
-	b=P6E9I7tubFf0+jeF2fkR9jhb6U+T1VAMnCeNQx+Y8wLkDg54cBlMQwjhOad6qKHeoGly
-	 2WUzmZkuDzjRi+GWbFWUBKVxKitcff+Mr8WgN+4wQYG4cRKx5V9hcmMvwtAhdIuKHUtMH
-	 ZDDWDCgCH/QCAaBHiXaErmpgN4FDXblq+Yzea8qgFfGcpJXNFhlA1o3JVQy2xSZ3D2rL/
-	 PJWvltGJGkPGO+YBhb3VNRQqONQ9+ySRZ59Bpjj1+ejqyNtAFnfn6WMJc049y9EIubhmz
-	 JbwBEplaSbuiXXb5f23KUNj+TuZuUsFOKMOAE2jQsSTVDABsHArGb6AnGWJRF5tnCsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524232;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=YNmpEJEVufOJGQhbTwIOKCPS6UPL0y8OWd4Yfua9E48=;
+	b=z6cQPsTnxhx4S3P3tERkvbMfSBFc6UP4ggZxkNFTorZN0c/m7McEJtocHslTKxFd+hyv
+	 8IJiDqzxeWiXfgRK1I3a/KpnOHa57pL5/g2a457WhKaU8cmQCB29BPZljKunpQUJ3aMUT
+	 SZG64NVGr3PIGTmYjBQ6Rx5EFuPs1jhUCMqmKFGW9LCm8MZjixEQVUuaqro4haZZNJaxw
+	 aZFxKWVgApYS026f6GlPSs1L+uTGJqYwoRfDj2tzundS5FtfhvLu3UpzgK7jgDEBFgq0Z
+	 FPjtdh773ggTJtjpV8KuDr9BcfnekR8CD6wtxDpsvNbXFxol/sG6k1V4Im/YEC6qQMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=1AXWJ0QP;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XFAUOiq5;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38B8606A31D;
-	Thu, 17 Dec 2026 16:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38B8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C17606A336
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:17:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17C17606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=1AXWJ0QP
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqwsX6P5TzlfcpF;
-	Thu, 17 Dec 2026 16:17:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797524221; x=1800116222; bh=qkqzus3aNv6PI0J58LfsUMIW
-	gg8CJfFF177nvaNXDms=; b=1AXWJ0QP4T+UMS5fsD7TaKgbSSAY5Y6I2wnIN89g
-	ifry0OuRKYJUPp1qkN+WKepVk0qvjAKbUR4zCNtx3UrPYIjcbSXpJkEM48GfHcVT
-	7rGF+h3BqVDKVdlArd9u5eA9/XS3LRIEpRdotDbuV3uWDzOCKbevqYUy/UBq+GBY
-	LqXpUaTyInOh0bM8csLgQJpToJ8gjtmCrKlRI5Cc6Wk/w8qzem7tQP7IRd27i7wP
-	fTimC1qODgjNvOqYtuefLYaqD5JXrQVJ6+EJSGZOr0xc8IHusTPS0q2MoEiTsoCd
-	JuWlS8yAcApcVwoU0SS/Uz8IEA6sdfpA+NA0jhF4podZwA==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id bqUHsk6wyHaI; Thu, 17 Dec 2026 16:17:01 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:1926:44f4:594:6e36] (unknown [104.135.182.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqwsS6603zlfhPN;
-	Thu, 17 Dec 2026 16:17:00 +0000 (UTC)
-Message-ID: <717f1d24-46d9-44de-b150-0c17999429a7@acm.org>
-Date: Thu, 17 Dec 2026 08:17:00 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XFAUOiq5
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bd82aa052aso8920875e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:17:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797524230; x=1798129030; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YNmpEJEVufOJGQhbTwIOKCPS6UPL0y8OWd4Yfua9E48=;
+        b=XFAUOiq5NpijZsdCt+5GQ1UOLPeKlYGOYof0OyaMJaFNRrhPffd/sUzP805xNh7ydq
+         yyOHvRkzFQYDnwt2U0gV3MGGti/CcK77KArznG4QCnWVyxA1980mWq8Ji9YjUJXoth3p
+         aw0aQGf8FWZrb/3J8XmSMwI3+UwIXOkkb7wcEpQZo2T8vk9DxNcG6bNwJUu93wIYqSgf
+         5UqvANqTCFHgZQgxo2wAsYArCl1Pbt1WdO0CdZtFhW7IaJQsexDzVp1m20g7Em4aGDXd
+         +dKBF1xuykIXAxTTOQM88uiqSJKEF6VoDMRA1TEhTFsOfVX2cojJ0xwrjpbF/YSL88dX
+         I7nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797524230; x=1798129030;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YNmpEJEVufOJGQhbTwIOKCPS6UPL0y8OWd4Yfua9E48=;
+        b=v5j6HO7A+OrwVLleVbWm7mKPkReJb1BxV8CY9Y37yO4VKbwWZHjyVB+AmQT/Y5DPvq
+         WqL5B86gyf7af9juY6nVARgYA4DxMxlrorSAuIU3piUBnwJiLRnY5qMPqexUX6pITi32
+         +EkITBtxNpFxqRffDA72WtSxRPz3T+5pL4x//IulN3b4fXXaRW1bznfOP/1wPNpxsbZL
+         +9BXMAhoOaQUDqcLQb5nXoIi5awDHtYW4S+Nm8a/CexuOd01TNfKmXlcE2qqdm8oSvlp
+         JN6ZFMK5f/cRD6B7u5xNqIOuemmOguFThUJvjBOFvkfdfgPLgiQO2F3Uy35qg4Efc5tb
+         bl6w==
+X-Forwarded-Encrypted: i=1; AL+hErFS6kM5oWci3MIhebZCyEFeNOwWwUxFCsTZgczK5lx8gdt3PQ7EZ1x00MHeAA3kwSwaGaGDL24mTLAa0oE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGggSvIsgaNQU9QEeD4dR1ZT8ArBPbT2BUaVz7ovjepBje+UJD3
+	Jl0JZHyESXR+NXVJiKKXJX0TXDUQCmRS1VKMCa52CDYOYD/O5qc5ZwBi6eTiks4C733CbY/VZQX
+	wPkNsQjj2B4WIrQ==
+X-Received: from wmbh11.prod.google.com ([2002:a05:600c:a10b:b0:4a1:70b0:32e3])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:314a:b0:4bc:8888:bef8 with SMTP id 5b1f17b1804b1-4bd9e0eef8dmr44483145e9.35.1797524230273;
+ Thu, 17 Dec 2026 08:17:10 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:17:09 +0000
+In-Reply-To: <20261217144841.GK2160990@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,50 +78,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] scsi: ufs: core: Cancel flush recheck in PM error
- recovery
-To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>,
- Randall Huang <huangrandall@google.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
- Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, stable@vger.kernel.org,
- Peter Wang <peter.wang@mediatek.com>, Can Guo <can.guo@oss.qualcomm.com>,
- John Garry <john.garry@linux.dev>, Hyeoncheol Jeong
- <hyenc.jeong@samsung.com>, Asutosh Das <quic_asutoshd@quicinc.com>,
- open list <linux-kernel@vger.kernel.org>
-References: <cover.1797408126.git.powenkao@google.com>
- <628677859a671cde550a479fdad27e8a99df5801.1797408126.git.powenkao@google.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <628677859a671cde550a479fdad27e8a99df5801.1797408126.git.powenkao@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261130130447.2225810-1-jpiecuch@google.com> <20261130130447.2225810-2-jpiecuch@google.com>
+ <20261216090127.GG2160990@noisy.programming.kicks-ass.net>
+ <20261217143400.1425832-1-jpiecuch@google.com> <20261217144841.GK2160990@noisy.programming.kicks-ass.net>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217161652.452133-1-jpiecuch@google.com>
+Subject: Re: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued wakeups
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/17/26 12:47 AM, Brian Kao wrote:
- > +	if (!pm_runtime_status_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
- > +		if (hba->dev_info.b_rpm_dev_flush_capable) {
- > +			hba->dev_info.b_rpm_dev_flush_capable = false;
- > +			cancel_delayed_work(&hba->rpm_dev_flush_recheck_work);
- > +		}
- > +	}
+On Thu, 17 Dec 2026 14:48, Peter Zijlstra wrote:
+> I'm thinking the FIELD_*() stuff might be overkill, also the code
+> doesn't really look nice when using that. GCC will just have to get
+> smarter ;-)
+>
+> But yeah, please send a follow up patch that renumbers the flags.
 
-Please move this cleanup into the pm_runtime_set_active() success
-path in v2 as you mentioned in your reply to sashiko-bot. Even on
-v5.10..v7.2 where a failing concurrent resume sets runtime_error on the
-W-LUN, it does so only after ufshcd_recover_pm_error() has already
-skipped the W-LUN runtime_error branch, so the lockless
-!pm_runtime_status_suspended() check still clears
-b_rpm_dev_flush_capable and cancels the recheck work while the W-LUN
-returns to RPM_SUSPENDED. Gating it on !pm_runtime_set_active() also
-avoids clearing the flag if activating the W-LUN fails.
-
-Additionally, please follow the coding style used elsewhere in the
-kernel and convert if (a) if (b) ... into if (a && b) ...
+Sounds good, I'll send a follow-up patch targeting sched_ext/for-7.5.
 
 Thanks,
-
-Bart.
+Kuba
