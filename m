@@ -1,90 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797528002;
-	b=zaDzPAkP8urx9Co/EW2J+Z0CO0Gsy/+MoRSu4cfuEQx+3/HhLTBLxFZ3vmLook5/XuOU
-	 3MD/D1mYma9SHN7Cn9XOBAr/WrhjX80DEZQRRAgbxtnuwzYHMdJ6tkSygqpVklROKN0l6
-	 IoLaq0zOc3yqyrGu4bx+Pfa9hm5coJw+BIMIdCIUwtLPd6rzDPocn103z5WfQSMHj9N58
-	 HQdc9dHZnYz1FXKG8ynjW2ec1Rc2nSCCRJK6rAI1I1HrEhx7p/qE3A0WGW/FHsKEqg/87
-	 MaANM8uIoGAaXwqltt7LomvhTSDYLD16ow+7zjUfJnFLAdaLlRk4Zj59VbkF1eBOtgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528002;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=L4raDNvx6gP00YNMeLbZq0FcDcWdW8QX5kTYvCpWVpk=;
-	b=X5+ha7Rk0/I1j4cgoH1+NMT8PBbuKGNmJzk40zdW4qer3gzGn84xy9JW/Z3xCJkwzImk
-	 TqbFtKA2vbdDIiDbmbkfpQbc8YUYnVD+N/YwJEDOtujrOh9tY41Mg94jUz3UT7inUaUah
-	 /Z5xug7Z49AzBbGZYfOXvZoKMIshHJuVBKDhCkj4sYSue4sWcQmrIunUydKyvcdq4LrU5
-	 Beu1wQsfDghEywyC2RGWu1G8GDdip0mhOqGszxUN/9ixbYgOTCeIciJ1NmdpTC24W5FJf
-	 GzUMAWz4xSUHBgY4W1cf6dCOZL9RLyC10Czy/j69cLLg5BnlaOfgWY2DUUHpLqW/FWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QCNy0UFo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797528008;
+	b=HX2u9Dt9/Ov5cAXzWJAdZVGIO0cBPGl2q8u2SAUjen0aQPLGH+R5ymkUnPG30Vt/qsy9
+	 5ehsG3DCNcGpIx+oCvGn/wovwHoIRAQsZ9ppexm7Dswcutnrf7LnpKcNaF0+8aJP9iysg
+	 qd/SyHd7NiirbXWJP7irTNiNQ6L/4Yxk+SOsVK5/lR5VqZ90aWtoDO83937w/W1YPHuy8
+	 QLTiT0RcJ23PALbTMytDx/yinw+gBrn4WEye75cYs3ezwxJ8Ppyw8J2T7hS3sdFQEm4rO
+	 bVEBnbD5CRBP0WIzgZdJUYI8TLHEqzEYsKK7pMucU+pTkftayvsfF6T/bXL5lUxCTcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=GC+AeEjSWjqqakLJGa3CsQz+U3MwvMWl87bIGv1CVgw=;
+	b=jirZLe1DtPlWHf5l5bQ4LTgekoEdKRNst9tDPAU9ZgVJ596oozDOhTHuMhD/qmSJEmoX
+	 oDNBcQmAwCWhbPbrVRAWfslKXou6GzUK43x2lZTDKTjFq9vtgcnEE+g2SwGsw/zCyTHaH
+	 GBugIW1vJ5bHtz3OxngicW1uI79KeDF/2qaGj5dM/q/x1gmlr8rm4yb+4gdG2uSnsM6mT
+	 +PfKzRO06Drd2Vrqq7bNfEpCwChV3aPpVMqwlNZx5yYcf61QbEVmagTfdU4UpEDIFhORD
+	 EqBcfYa6IfAUV/wjBJdW07cvTazzT9U+p7VFvfkiRZTKgUyEUHcmGXBt52druC9QzzQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzyMJqV5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4973B606A31D;
-	Thu, 17 Dec 2026 17:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4973B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5741606A33C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QCNy0UFo
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 38CB7202965;
-	Thu, 17 Dec 2026 18:19:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797527995;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=L4raDNvx6gP00YNMeLbZq0FcDcWdW8QX5kTYvCpWVpk=;
-	b=QCNy0UFoWR2pmrKHJBxmrtrAhgbITRNLDQQEs2swLQ8U7B+Hb5a34WD/79MEdn0qWpf1pR
-	NJTXPysjyrMlpK0SmFEd6pxeBPFDCcRqrfPHJj3U3JtwwXOKXozYk93nzKmsY76ix16w6K
-	X5k6D+ib2ZkRqweNo/+EfP/6lT2Ri3n9H8p9oI/XfyrFj8/zupAEEYmMLgPnm9kgBufL0D
-	BmBwxawDH/iwlXa2ZjQxeRHArT1UZF23GC3ABwLN+a17r0t+ft0JjJte+v7wO3gth0nyCw
-	sUAdDsm1fKFuhmWO5FnLMpM73oDTfjsyCswuM/Ml8OHMWXgD9xtsJy/W8mXVzA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797527995; a=rsa-sha256;
-	cv=none;
-	b=FZvkSMks5q/U8VccI5lVmiaP/h7w5EALPhU7/3gttIVYU065F1x1IPkH2EeFef12hld4S/
-	g/Dnblmd51nbyx8HcqOKQozTray4hnph4fK0gZBUCD+/dXaYN/c1PIMe5aQiYEMWS/dL1E
-	FBUgm3xee2McYrrNJT2U8ingXpbWX60ya/FVsp5hFBFVfB2XqtCMDf21DVEKYPCG/XUcg1
-	k0QQ2HaMs1wG0ZIiOzHf2CgZ9U/09Fy5RgJ6VOttQyDyKuWQDpURyBwFq5c/4x+x8C0l5y
-	3RzReD0D6GsrvcoxU8ikIFM9Ui2+0Qr0y4B28xjeoawm1ad4oDcUdEAhh06qjg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797527995;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=L4raDNvx6gP00YNMeLbZq0FcDcWdW8QX5kTYvCpWVpk=;
-	b=ed7QASZPvr/ZJiLMoHUEZuAUtjkFSsbXbzZsSQ1j780Ol4VjSUrPE8KrLIuDK2wqH0uM0I
-	hW/OOIsLjg7LcdZRHNdAyT/lyW0vFYDWd9gMvf+GtDCWkIh9XuyLYh0HzJyHyjcFoHjQGA
-	mIhEB5hmSwp5YZ+jCvJJMyrBsh6xBaWf072L9saGvqvtvjyVXS4awAwksEkLj8Jtthwj95
-	278ntEEGBvTcpTviM7jbnAMUoxFdan2Gc1fHgsKwe/yLVhtbST99LhlPjouAoRztFG4n5I
-	oHf36KljLLQtQAFRbDsXhZFALozWyvwv6Fh4ykxJOXR41HveC6tlzcl5kXZSZQ==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 1D7761BFABC; Thu, 17 Dec 2026 18:19:55 +0100 (CET)
-Date: Thu, 17 Dec 2026 18:19:55 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Carlo Szelinsky <github@szelinsky.de>
-Cc: Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 4/4] net: pse-pd: pd692x0: restore the firmware state
- when prepare fails
-Message-ID: <ayQZu5FKwHrm1Nn6@pengutronix.de>
-References: <20261212203813.2704048-1-github@szelinsky.de>
- <20261212203813.2704048-5-github@szelinsky.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzyMJqV5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1EA1F000D9;
+	Thu, 17 Dec 2026 17:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797528008;
+	bh=GC+AeEjSWjqqakLJGa3CsQz+U3MwvMWl87bIGv1CVgw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IzyMJqV5Mxawuyaj3S/TB46wZtfJOl9jxhMFZjaR/OB01efG75aB7CHWBOir515fj
+	 17tOLa+hyWRfkt+3x8fShG3VgwqGQxQMXyOpGq7hXRG9iSEgmtaYpcI8TF818gPq8R
+	 aN01UkvQfZh8cNjj4NInPjaGZ9kn77KjlNVBQtjixiU7C4WJdsib9one6Myv14Tl2j
+	 mBGWDFkyXwC892chGvhcTzQvMO7DEilREmvJPHUkRl/ymEHm/s/+2qZ1GVM1ZCkgki
+	 fzVa90a3hucM/GgwImo1QoH85qOJVvGYMK0cqvS7y3pXkTGfDl3Fm5fCNExBWoBceY
+	 ROZLN3kR6gDrw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32B73380823D;
+	Thu, 17 Dec 2026 17:20:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,41 +53,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212203813.2704048-5-github@szelinsky.de>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [f2fs-dev] [PATCH] f2fs: fix LFS remount failure with
+ ipu_policy=NOCACHE
+From: patchwork-bot+f2fs@kernel.org
+Message-Id: 
+ <179752800674.574744.14245744897087188686.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 17:20:06 +0000
+References: <20261216054627.153037-1-zhiguo.niu@unisoc.com>
+In-Reply-To: <20261216054627.153037-1-zhiguo.niu@unisoc.com>
+To: Zhiguo Niu <zhiguo.niu@unisoc.com>
+Cc: jaegeuk@kernel.org, chao@kernel.org, ke.wang@unisoc.com,
+ linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 
-On Sat, Dec 12, 2026 at 09:38:13PM +0100, Carlo Szelinsky wrote:
-> pd692x0_fw_prepare() sets fw_state to PD692X0_FW_PREPARE. If sending
-> "ENTR" or the download command fails, it returns without setting the
-> old state back. The firmware upload core does not call cleanup after a
-> failed prepare. So the driver stays in the "update in progress" state,
-> and every op that talks to the controller returns -EBUSY until an
-> update succeeds or the driver is probed again.
->
-> With broken firmware it is worse: the next update sees PREPARE instead
-> of BROKEN and sends the download command instead of "ENTR". The broken
-> firmware most likely cannot handle it, so the later updates fail too.
->
-> The download command error path does not reset the controller first,
-> as the "TPE" timeout path does. That reset sends the bootloader "RST",
-> which a controller still in normal mode does not expect. If the reply
-> to the download command was lost but the controller did enter the
-> bootloader, the ops now send normal commands to the bootloader. This
-> patch does not handle that case.
->
-> Set the old state back on these errors too.
->
-> Fixes: 9a9938451890 ("net: pse-pd: Add PD692x0 PSE controller driver")
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
+Hello:
 
-Looks plausible
+This patch was applied to jaegeuk/f2fs.git (dev)
+by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+On Wed, 16 Dec 2026 13:46:27 +0800 you wrote:
+> commit ae87b9c2dc98 ("f2fs: allow F2FS_IPU_NOCACHE for pinned file")
+> allowed ipu_policy = BIT(F2FS_IPU_NOCACHE) to be set via sysfs in LFS
+> mode, as NOCACHE is only a modifier that disables the IPU bio cache:
+> in-place updates of a pinned file are done regardless of ipu_policy,
+> and the NOCACHE bit itself triggers no IPU.
+> 
+> However, the remount check still assumes any non-zero ipu_policy means
+> IPU is enabled in LFS mode. As a result, every remount (e.g. ro <-> rw)
+> fails with "LFS is not compatible with IPU" after setting the policy:
+> 
+> [...]
 
-> Kory, can you check the case in the third paragraph? Should the
-> download command error path reset the controller anyway? I do not have
-> the hardware to check.
+Here is the summary with links:
+  - [f2fs-dev] f2fs: fix LFS remount failure with ipu_policy=NOCACHE
+    https://git.kernel.org/jaegeuk/f2fs/c/772e8b2754c2
 
-Yes, it will be very good to test in on real HW :)
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
