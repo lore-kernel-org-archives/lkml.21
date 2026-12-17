@@ -1,62 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532754;
-	b=QFTEHi5zzQ42xC6vZAG4/LXJqzyEAsJy+D6Da62H20Y6ATqw0V9btxOTCZ6B3CUHd1rE
-	 k1850FDUGMxF2wIB6ixk+TxFZ5KfhrO9VWcnLsjEOBcKzBvEJbmqAhoo+orIAbYkYe7Bs
-	 DcWwjkyZ92TVH2SmaSWXmbJMVyN5giSsp5WScZnt7wAAeoMshWJtJ9e5YwoQIOnF4bTUO
-	 x/t7wfrp2X5AOn0frVZMlmNoj2/vwkuSNi35tz+NLEAUqs0Wa0i0lr3BZp1oopMBUPNqH
-	 aq0vSUR0JBa043NROR0Z8MQ2VHD6XZ9GGT33LUJx3fuhFSNHwFXCaA+Jjbca5BOukig==
+	t=1797532764;
+	b=X3Xubjc2DVs8gZpF6nMqalbRK3bnTPiIjNJf/xNjqfcsI9v1N5mJhSDIQutAcmjQ94Qi
+	 j1HHYaiwRvnXoOOTj75WkVUPkDjqAKlQ8aHN3Ary6x6qvTc5sR422sJ2kfk6C3NoLOi8E
+	 Y6DLMbDH/k7vU4ypt/pove3IW3PEPixuc8PaJm7HKUWd39bn5hhdGGon8mt7vMk0Mo5wG
+	 0rQi6entJ0VOsHkUNyPXanPG7Wqhceg3H9PT1mJNnxnNatp4dK4PbBMb99soCTnECUlHb
+	 sOB7cJK45738kBHJIAQqa0pxy0qrHdnNvRoY5ZuMawYaYOuSW1KzldsCC9QwzbIJI1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532754;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=5PJDaE3apPsdd3S+ZbVbaunI8Xe+iHUBtebaouKt4Ow=;
-	b=sLu4ZAy+QFAwqdfRtARvyz76Xz1DXxDBG5SeT+D8wKeOZsHrxJhE+Wf70vhYRlHuIlAs
-	 ZABA5pUwd2Rghdqm3vnWVhAidI+vGLd8yZoA6aciD8ulCv8jGTFLE9j9pHvnKzyc7f62p
-	 /QSZr1AYVZ6ERhkqaHzBazkgSUtmfcH1ODumXYLwoO0koTeQ04S9vUR52+4UjU7wyy8BG
-	 54RNwfgYxQALdcjHgOAwOQPJJhfyrs2RmeQC9ndq70ogj+raZBBZx4Xy2N6b7l11JnCCO
-	 guL1URDMw6mpsd8h3nDisz0TZ7fv3XW7E7SHK0ACPKtB5nxYwQc0b2wxw6bfaCk03RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532764;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HxMUEhOR9xG9TAOkMkus9OZQWbRUmmFhONPLUgY4hhY=;
+	b=HY26NLSmAY2+3mvf9jCWb+UYG+AnVSOr2cN274weWnez/SMJtIfnQH47k6zCI6YMuUN9
+	 cdXssVgjwtsqBgZ+9xD1CdeRIXo+w61z6WuwRCipYqTUiD8zsslnJPulriNtDbI4d4gB7
+	 qqoxScgQmkOyayIVo5BTgvQgVROJ+1rZYWvHwj+PwgGB7beFruQV5quV0xRgwqSne5y5J
+	 0h2w1PkjI1amXEsKy6gYq8WmUgFNbkuk1iLt61BVvylvjU815X/dAOcDorCO6njxAdcg7
+	 CLkzR/0tpTzUGQJfXkYYE7wLEuS/3DDFi63goEDFiUjzu8cdN0I67DsYnVLKLTkGmpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4F2fWsW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpWmVffA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A71606A31D;
-	Thu, 17 Dec 2026 18:39:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A876606A31D;
+	Thu, 17 Dec 2026 18:39:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4F2fWsW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A27EA1F000DA;
-	Thu, 17 Dec 2026 18:39:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpWmVffA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353BE1F000DA;
+	Thu, 17 Dec 2026 18:39:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532754;
-	bh=5PJDaE3apPsdd3S+ZbVbaunI8Xe+iHUBtebaouKt4Ow=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B4F2fWsW5wKoPdQXYbM6TBeMzgeDyhZpZe3w2WLZUzuGliGYHWhxr+Oh2ZMlAFQ3G
-	 H2/18FsZagYslP8Z8Q+kGDzVLRqljEczOvBLBAqgO31xiynCYjDtgO/KOT6tViq+s8
-	 eS/lcHbccwgRMqay6tpJFhbv9cbCvsa7emRkr6Uz1pzJUnDMDduf8FXbVvIKgZHukK
-	 LH+7YmzKPEkGE8oq+2iIeTNmp1evSWOPKoIP2/wQ7qhBwJOT7HXVLEMFkVndzLLd9Z
-	 enKjHcRA4w5GqE+uwSJxBzeUX+zcb61y675NnQMlsuNER4T3o8S3+LZDQ7vWBx+dTG
-	 WdZwp9PdEolVQ==
-Date: Thu, 17 Dec 2026 11:39:07 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Anup Patel <anup@brainfault.org>
-Cc: Anup Patel <anup.patel@oss.qualcomm.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Andrew Jones <andrew.jones@linux.dev>,
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Kyle Zeng <kylebot@openai.com>,
-	stable@vger.kernel.org, Clement Leger <clement.leger@linux.dev>,
-	Sean Christopherson <seanjc@google.com>
-Subject: Re: [PATCH v3 1/2] RISC-V: KVM: Flush TLBs before dropping mmu_lock
- when yielding
-Message-ID: <20261217183907.GA599975@ax162>
-References: <20261207121017.2781650-1-anup.patel@oss.qualcomm.com>
- <CAAhSdy20uA7f6RB1sNfNZrWRw+OGLo7p=7hapJN=81mmzR=mkA@mail.gmail.com>
+	s=k20260515; t=1797532764;
+	bh=HxMUEhOR9xG9TAOkMkus9OZQWbRUmmFhONPLUgY4hhY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=NpWmVffAa40rZHoHHaEPNjBu+s7N/zTvjD/3kum8Kin02JwQ5dGesP3tke396TR6R
+	 qJY/q/bp1+wSZM1L8KkqeE19i4RBHiSnl9T/zJcGDv3zZ0HvS8iWtNi+DJ2FsU/s6Z
+	 N3OM52YCyDbY032T7dh9qob+2TaWjqp/8g2AwVp33lWxeD87jZDH7ZOxisIEvP0r7S
+	 q9nYPadwr4/X/adGANV/JVzQunm/ngN2F63uKbNTpI62gdGN5rLkgDnuafR13ycrB/
+	 3Qih9wVJZ7afzTcqgFoHP+pNYt/eU5hiSWDXRzOL7ynlNLOOYhth0nthMKwbIc9rbM
+	 D5DLKluKvHc1w==
+Date: Thu, 17 Dec 2026 08:39:23 -1000
+Message-ID: <e2288de7736dc8742884a3074175087f@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Alan Maguire <alan.maguire@oracle.com>, Emil Tsalapatis <emil@etsalapatis.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev
+Subject: Re: [PATCH bpf-next v4 2/6] sched_ext: Prefer ___v2 kfunc names in compat.bpf.h
+In-Reply-To: <CAEf4Bzbe=y4Xow6z7ZwA5FOiBr2Le1q8fYgQCuD+wfbiOkUUUA@mail.gmail.com>
+References: <20261210203257.11814-1-ihor.solodrai@linux.dev> <20261210203257.11814-3-ihor.solodrai@linux.dev> <CAEf4Bzbe=y4Xow6z7ZwA5FOiBr2Le1q8fYgQCuD+wfbiOkUUUA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,60 +57,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAAhSdy20uA7f6RB1sNfNZrWRw+OGLo7p=7hapJN=81mmzR=mkA@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hi Anup,
+On Fri, Dec 11, 2026 at 02:46:16PM -0800, Andrii Nakryiko wrote:
+> Tejun, are you ok with these changes (and them going through bpf-next)? ack?
 
-On Tue, Dec 08, 2026 at 08:34:05PM +0530, Anup Patel wrote:
-> On Mon, Dec 7, 2026 at 5:43 PM Anup Patel <anup.patel@oss.qualcomm.com> wrote:
-> >
-> > From: Kyle Zeng <kylebot@openai.com>
-> >
-> > When unmapping a GPA range, flush TLBs for the processed GPA range *before*
-> > dropping mmu_lock. The ENTIRE point of holding mmu_lock is to ensure other
-> > MMU operations will either see the present stage-2 PTEs, or can rely on any
-> > references to the old PTEs being fully zapped.
-...
-> Queued this patch for Linux-7.5
-...
-> > diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-> > index e92d564f9c77..1f86f80dac9b 100644
-> > --- a/arch/riscv/kvm/mmu.c
-> > +++ b/arch/riscv/kvm/mmu.c
-> > @@ -205,16 +207,14 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
-> >         gpa_t gpa = slot->base_gfn << PAGE_SHIFT;
-> >         phys_addr_t size = slot->npages << PAGE_SHIFT;
-> >         struct kvm_gstage gstage;
-> > -       bool flush;
-> >
-> >         kvm_riscv_gstage_init(&gstage, kvm);
-> > +       gstage.flush_tlbs_range = kvm_flush_remote_tlbs_range;
-> > +       gstage.yield = riscv_mmu_resched_rwlock_write;
-> >
-> >         write_lock(&kvm->mmu_lock);
-> > -       flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-> > +       kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-> >         write_unlock(&kvm->mmu_lock);
-> > -       if (flush)
-> > -               kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
-> > -                                           size >> PAGE_SHIFT);
-> >  }
-> >
-> >  static void mmu_split_memory_region(struct kvm *kvm, int slot)
+Yes, please route it through bpf-next.
 
-The version of this patch applied to your KVM tree that is now flowing
-into -next (664c6a508d930cafd9d3c7d7d63d693eed30a180) is missing the
-first deletion line of this hunk, resulting in the following build
-warning in next-20261217:
+Acked-by: Tejun Heo <tj@kernel.org>
 
-  arch/riscv/kvm/mmu.c: In function 'kvm_arch_flush_shadow_memslot':
-  arch/riscv/kvm/mmu.c:210:14: warning: unused variable 'flush' [-Wunused-variable]
-    210 |         bool flush;
-        |              ^~~~~
+Thanks.
 
--- 
-Cheers,
-Nathan
+--
+tejun
