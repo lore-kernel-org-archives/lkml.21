@@ -1,122 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533352;
-	b=TkOVOop2KcWmS5ovGNTKqp/8342wkNXbcuYw6ssp3yMDe2/GtsBEzq+AeY9+HAcNsJMo
-	 4rtA2hbkSuFO47h6Kk0EBT2wUlJObfxGVe2zsoyu5FVzwCBV1hqFToJFRsPKg9AJ+Q1T0
-	 blJJzErGhv5Cmn/u9PJPdXLOHKO/YOgtXLe2975Qe3qzCwMBm5DIL4zQgsVoquolWdpHr
-	 KSf9Jwcstib34RZohwSIKrQyTH3BvRqSAOZ54Yzc7od09lZMWXVJKfKhP+5aq7uaY6iFG
-	 kW/+/LIexuGAft2qHcisqZJzDbsu6dYYOI8HqfkCYN3THVEids5nfLHVhcxAaSEfcSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533352;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZLmUwcMpuzqTroIJdK1g8yYCEOlkAcv6r6k31LUhP1k=;
-	b=mDLOBXoyJ/jAk27n+HXq6M9CiJX9FZVdZIXyB376NFLpjAPlzX7aXJ4wmQIZjGoVHX7J
-	 UEd78RH4rtwkp2d0JrsbAtDXNC+gLLWkMSMdBJ6p/IqckLuTWvHpD5j5LHdCWVfm2TFrv
-	 X3G5T34ans67yvMMZ6bVsn6vXjWj8Up00p95MBcZNkPIvQ2/gWeP8Y1fTEz0+7JerkIGB
-	 Z+R2aG/ZEDmIqX2d5U9RWPY3UqTYOZt9lD4PqIb39Ega9elXhPGaThA3RS4L7sZfPwwDp
-	 V4SdSyprUKpTh/4649dedP2cxTKIaIWEA1DXR9+E4ygJxClbcYU9t/nRBvNLLxft9EA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="bw25mc/M";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.48
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013048.outbound.protection.outlook.com [40.93.196.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533355;
+	b=1K+P0Vmm/2e+UddSsP0K0SjNv9K+IU32XzF+YiKH7BWChzbYkq3T1iZ4i0OR6f9hpWJ2
+	 wPa4lMibQsZg4jv3IZm3tD5wfQFBgLvyo75Fs8XwOiPlV2CH1kAKKQpHBEwDkoWZhoKZi
+	 r+O27lhvKKXtjP7WNNiuqiIEydcX9o3yK7BBWBheqp6GK0WpkqOmTRQAOz85Hn5fCtC72
+	 6K5YJauzsD4/RoRVmWCTfbGTPfEc+ZMjN6nwJEsANzhtdIDhJWxvYyMsO2ydRGqv0/kq7
+	 yGNKChPLWS1gWvP7AzKXXoRNTFJ54j1ah3BNxS66BdvHQfgCBQFDtcmnNLT5aJFpgpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533355;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=vt7PADDHW8nXtp6hjxkeigNOK/wgUEh8Jepapu/zZeA=;
+	b=yx3j2FZTIUuUYZj9iKcbAOjYlD3uDd8IXzoDgvI3Fr+xtQUJgUv61597pEr5sBfmWLeq
+	 6AKdYWYi6ncRzfVuz87W/AZuHgg71f+kgGPt9zN/PUwi39BXdmf4DrOAR8q+eSUmaWTit
+	 EF8SaMg5onzIJqb5ez2xB3byY8H9+KIsEoORiZwQpmt5RF2yaeOTgP5D8tNRdiNuelATR
+	 dl3OKfH4o//DJ8TJ3HcDH6qTnaI2jtp0UkViXQN1baw8BQdWaGAtTaKjTA/6tCs9L2YEh
+	 3LbfpgnzfDJwGSP1MmAiPaj8dszq+L7jvwi99R99pqpqVJCb1ZjxyF3xwe/3lDbi06A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eL2+cfsx;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GPpVYR9J;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0318660A5BC7;
-	Thu, 17 Dec 2026 18:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0318660A5BC7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4988760A5BE0
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4988760A5BE0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bw25mc/M
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ax3WB6M3pRTAI+rHaHjufVfHRXlDr0F4N58Ut7tqOBLW+1+hcE59YRkeR0IVqTE0kV8V+zR5tpjFJr06wS32R6B5DNXUNfHXOXVR+g5FH5sLMd1LVjRbhfIKRpC2ZfdFVnSduvSCsIoQVjREOj7z/jOyrdKUFaaF1+l8Fh7CLQfjDJdNsNUpUOmMew3upvtFDFDpbBcH5HmAikIu5itY6/yiKK/RTB7KGoON5KJfQPJyI0rm7ojZJlcV449RLdnHrLvrVe+C2xs4iu/ofDuOs6fD6oWTlppqK40NPPOi9UtrSRMBu6juZIonu6030Hrqe3s9XtMqgRzAqlE9MyGBWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZLmUwcMpuzqTroIJdK1g8yYCEOlkAcv6r6k31LUhP1k=;
- b=YL3EMEwuis6hEOnCGTsxKo21S4dUbbCIXrMqk3nna+Z73/x8vFD1J1Q3LFuFH6aOHoBf7II+tOt3vAJCJ/pnJhTJW5D1ZpNGp4qjfZQg+rLgSyQO7sIv5Q9DS+Rk/+EX8nmCL7zJct9CQU1qRuB9AlvoGq8HROuiJ7R8ljaySpeR9EpHMNeYYA+6qKpqKYZtwBIlTosUaTlGYn5hVrQLQqmdQVj0DTq7ly0i178ovk4BAmXY+/Gb5ajETjWDPjf8WGsfM7KEy4fdX22r/Fn+u6FLRyDsAdZma0cbi0T/C10rfIF1ESOX0VMBe9JIQHhhq77swTL6VgVKicXt88kDIQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZLmUwcMpuzqTroIJdK1g8yYCEOlkAcv6r6k31LUhP1k=;
- b=bw25mc/MA6WdyzISC3PbDtqKS20EzuM427k1uwng9/2szeB8zf60uIhl7mQQn7zOGSElLO2jcDOmOTYbTm+qQ5FpTQfAtvws8BgZcpNzp+a3DF0EBL0He3SEHAP3PKcvmA5jZSVZ+eGjlyPNyXST7L6f621IlEG96dxON6jUQaFwPbaAKCUON4qq5A2hXuIQ19uEx3eDvRiN54cU7/NCw8t5qw7WkzPQBx8b73CoL5qpgtJjjbqtUg/KVFM6hfZOQOIMf06RSLwvQOQIgJcDUfnRGjUxMsjs3cg8vaVmabep4zd6My1v1wdcYr6MARTd3ras+sv+ElUNkxJ8N3iQlg==
-Received: from PH8PR07CA0044.namprd07.prod.outlook.com (2603:10b6:510:2cf::12)
- by LV0PR12MB351767.namprd12.prod.outlook.com (2603:10b6:408:3fc::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 18:49:06 +0000
-Received: from SJ1PEPF000037B9.namprd05.prod.outlook.com
- (2603:10b6:510:2cf::4) by PH8PR07CA0044.outlook.office365.com
- (2603:10b6:510:2cf::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 18:49:06 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037B9.mail.protection.outlook.com (10.167.244.198) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:49:06 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:48:42 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:48:28 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 13/32] gpu: nova-core: gsp: add the vGPU commands to GmcCommandId
-Date: Fri, 18 Dec 2026 00:14:21 +0530
-Message-ID: <15ea652f1b21e549f6664db70c8377c537dc2420.1797530386.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eL2+cfsx;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GPpVYR9J
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8VWK3155546
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=vt7PADDHW8n
+	Xtp6hjxkeigNOK/wgUEh8Jepapu/zZeA=; b=eL2+cfsxjoTkpefyUsSBPcf+KK0
+	L/FqZ0g09nnMqypGnF+MpXHgzrf8Q/k+GrFAwdp3f553anlNChq5f9RYUBAvjUU6
+	xUzZYutOHbH4AJKj11QUm7LqLEush/7mt7VLF+TWuwUN7dBfaJgSoc1lrndx6S+l
+	im/OCDxBykJH32686mwgU/VVyNJievyJF9Wp2t/WdL5wIBhjBNcMsvdXYVAupVIr
+	CWY95qTEOdA9IQ0WI3M3skWK0CJwUFIs8hB7TMw04LuQl911kHj2wjcEk5Zp+562
+	uwq4r5ijVD6cQ/K/kJZGi22d8a2X01aDI8eWgv456QhG8spNv/6pVNT/8tg==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm51cm7u6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:14 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8eeeab248d0so616929b3a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:49:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797533354; x=1798138154; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vt7PADDHW8nXtp6hjxkeigNOK/wgUEh8Jepapu/zZeA=;
+        b=GPpVYR9Jr9xkaJBk3jmrtbJx4lsP74G4GrV2sSFvDT+KGq4sT4u62VEp1p7jwUgaji
+         BDCxatAJ8AIX8EUS8gmFf2jm3iho7s4FuUHiaWjF40SRNG+JCWwGXL20Qiz/YzHhNIhq
+         bFx/azap6qbQk1SybdNWw0DiA6NOLLhiSDYq/zTExqiuR2ndozmZiJZXGhMgtRYdDPE7
+         P1DFh4KlQ4oAJrK85OSwwOsN0JdJ4Wdn7C+/Wg+ezi1LZBglVRfNHh02oHhRCR3kJrys
+         i1h+zvjsSpNZiLQSaoUbVc99N7BDJvH6PjieCZc4YdYW1RFl3waDIo8bgw9eCKVJBw80
+         382g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533354; x=1798138154;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vt7PADDHW8nXtp6hjxkeigNOK/wgUEh8Jepapu/zZeA=;
+        b=jpKCwcnPwVaRY9XliEEL9uN46AWGqw/gNoHMDTvLna3TAMW0+ilzj2dFBQoTf55Nun
+         AD+sZSy2Dc513s3aD4g7snYDDSC56WFgCC6uA0tnxUZi9wdbgjUYkIaIK2R4wv+rueUs
+         GzguvEatubkYY+5Eq9MR1hr0u2B9LQQkKtgDxMW2iYTuVTcZVhnaO9BE89GmkQzNaaMf
+         95Uc00qKGsJsMHPGCXc8qUyqxzFjWuoI+6PMKwMViAyuELVZXLSxK2d37nWTAbBAPzNW
+         SOd6BPOVazTYbzmiyzA7oCZj9cVluWLsljzria7cHvj4Eu3q9ZCEU5qyCj9F4/WQDDT6
+         FqWA==
+X-Forwarded-Encrypted: i=1; AL+hErG/zGYwPoD8EoUQ9cpmSzOhw13Cp+JzmNx49Ctba7ynmH4NLJpbYl4WSkORKWxo+b23LlJYJbaQeCsIi1E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3iwKXJuLT2Q/uOCBGEn8SKx5ZP4DMdTcRhWaFkSI5nAce8KyX
+	pvGDA4jEZlB/n6FC9c1t/ozFtB1ZOl/TO/ON6YkLBNUNBP1wGYSIhrQBwHvT//HYavSNIAS/AhG
+	sEnzgvYnDvcGGF7bOFj5b5ZjgLuE6HGxXKG47I4TQIQ4kIAbPO+0SRQBdXaVmlBy7Lrw=
+X-Gm-Gg: AZFdTZeEeikbXDHvogfZ4tqt86xyCDrjmspg9pgmXWt79fgQnfvWbGYvwHh/HzPL5iP
+	cCC0lCN717V6TXyeAYsMe6YEtBgSvko/4vAchXH5NfrLXLTp9ItDH0/p+/G21XWa/zYX+vD/Ak+
+	zhRtpgFTtYwcTElzrcyth/razcYG41Y5rNz/YJO+yPAzoI1XOU/2wf8Xs6gj3MYb+O7ecxi8Lqx
+	VxEZ1enIQJwZyjTL7uRBGKz1BsxXniwtDmmcKD0xN53ElJ8c2YJIeFFNuz/qbHVPkUE8z6AelKJ
+	ZkoOiD/d+Po53AnHsrhXMK8NymxI9hcxVFxyICXaIUqinSQz4ZjofK6jp+ffLGzx457WSmgI2Ex
+	Z9f9Pdi65m42deAHer+XmN6LjpREO1+RHh2eldQ73pV/qHtqeaQJAvkdpK+JAAzXy2W8hThQ6OH
+	oduqegEUc7Sd08
+X-Received: by 2002:a17:902:ce84:b0:2f0:6055:33e8 with SMTP id d9443c01a7336-2f548cac094mr23195635ad.64.1797533353650;
+        Thu, 17 Dec 2026 10:49:13 -0800 (PST)
+X-Received: by 2002:a17:902:ce84:b0:2f0:6055:33e8 with SMTP id d9443c01a7336-2f548cac094mr23195395ad.64.1797533353110;
+        Thu, 17 Dec 2026 10:49:13 -0800 (PST)
+Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.49.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:49:12 -0800 (PST)
+From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
+        abelvesa@kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 21/36] media: qcom: av1e: Encode frames and drain the session
+Date: Fri, 18 Dec 2026 00:16:09 +0530
+Message-ID: <20261217184700.2460913-22-dipayaan.roy@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,86 +124,462 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B9:EE_|LV0PR12MB351767:EE_
-X-MS-Office365-Filtering-Correlation-Id: fbde868a-376c-4b92-a458-08df5c6e6dad
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|7416014|23010399003|376014|82310400026|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|6133799003|11063799006|261021123027099003|261022113327099003|3023799007|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	G3V1dTAkBE63O36SRdlLF5VLpeS6mMkQDu0gVi9sxmGgQszASaQM1ABOwoaYLUUspIi5G1vo4nqB80r3FL1OYlmwKIFTMcz94+ejeAOXfpa7izhcqE854BR2vEKxdbgr13kVRyhclfZRgZcspjRbAk+gOYQqIaatYg2js8mlH8x2k0j3dxbjrvKRmizELwlEbu5StTnIfbA0sxopF0BvmXYVioFJFDKOi7b0n4DAm3gTgVoQev+RRyxRze386W9w+tvUnHwP6APHNDCZUdErgpC9p5VqYj6f4sE13aSGZHrer0uglKWKByEgJwac/sL6/98xH6pXMQiZwvN7fH8A6SKSae1S0csWkvmoBWkp/Jy+Rg0TZuuoBbtT5Xmwz5keLmqrxLX7WEp7ejjqqGX+F1yTaUVtkjBLe4vYDIUs+aqSixr/itcGBO944j5Fnq+r63a2J1E8b4wMYIlTbrGdburZR70Ot0WVzZ4hB393TFatpAlTnYPPPk0n7jXmWBown6UmOEf2crGFAgLVc0pGqp1cCGsayqJf/VHfjQFlWmbNuBOc+HgtLWiXED/cKkr88jbM2OQ/6HSB5h6iVq+Kxm701LZ8VcPannaBFoIoZOvuLI9c6xGOVT9rphh829KqxCpYCs/MOaf5D0RCEcm+g2YWfpJGwXhUcO/7M4Wne2Szh6bAwei3tJIevSSSYd3amAMMhavJN3KFaaLjevwq7w==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(7416014)(23010399003)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(6133799003)(11063799006)(261021123027099003)(261022113327099003)(3023799007)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ZmHDZsUN70Jky3VlO6KfqzOrERWj1pngPfD9oNJbXmK+drQEar/+t13j2keYUV4VcZJr/alfXeomZLvu8e+Wu5+LuIiC1kjPf1bsDezV3nd8QkmzNIdvCEQNNlanO/QfenSdstEeUtecH3VNTpzmBal85KLCsC7vhnv/miHrsLW62jhBfbsHOmz/+fsHkKI/jpgv9s6y7pG+fxivI42o/rWb0sgHmI+LOuyUMiAhkfQMdpyElL0UlbPFXDz/ZoIF72/QlO5t1AM24Zc0qLYZaE6DJLNWRSYMVNUrVs8gHh0rXXYiZ0K4RnPa/R/C2nMoxALpnddnRCDNB9yrjjGRS747pZANdTL4HUZ0JN9uLETPTrEb2WIbFrbJh5AaleeF39nv7xQ3NvwziYsvlpiUQLc9S8dS1I/BytvpDvYDDu5h74bhRd27XsIRcaMJeRMm
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:49:06.5879
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fbde868a-376c-4b92-a458-08df5c6e6dad
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037B9.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB351767
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX/WHTBqU0fmL2
+ TDfhsrn1GHXB+h/tVeCPpu+nkvxTZKzTACweGYztbfRb0yr+vjVmsshk42TRtkg12lBWszJ/pOD
+ wetRL17fnK2+zdAs9JFAgrxqdufTuY0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX4yiyaMt8NniU
+ fijlTy18uSmEkdSnhwCf+6opFFpsv2QDIG84Hvd+bZj+wZuyFECeGMRpUa2Qm+J5y7Y2sb4CCme
+ wJC5N018VA3YvWzr4Je3FOhNTurZ8zs2PFSrVA4Ftj5wosUMFGnOOQOF30H0Ffab2CErk3Lqf3m
+ FgokM30DGfTJhiwk6+/k+PWwN3in2DvxwbnRtx2I6Nbyi2SnGxXCp9kbLP/o06TTS5x+Lb3C1le
+ UsJ1mQMsu1R07he/9/2BrBhr17WysWxpJ/uPPg/SiMKwv370ZI3JGCNRKcYHOJn49xBxbxPvZzw
+ uChWa4VYjJ6AhfNzMJbjkYN2PsWbyxsLGIeCxiGY4hnxkX62+Vu65H/aMg2Wc9KJv5e9XhNw2LJ
+ BnJgrTfdQIufil0NQEuTQOK4KoDMaldL+Y/SkfDQjUZR2Y9A0LpLxRahB7uU3mcQz4K9w4N3H7O
+ 5zA7h0VtwYtWlTm0rWA==
+X-Proofpoint-ORIG-GUID: yxcAHIqWB3WjJml55_xfNByOJrO0q5dG
+X-Authority-Analysis: v=2.4 cv=IOCXmQvG c=1 sm=1 tr=0 ts=6b242eaa cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=NkmnZJfH-xX0FnWUDfIA:9 a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-GUID: yxcAHIqWB3WjJml55_xfNByOJrO0q5dG
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-From: Alexandre Courbot <acourbot@nvidia.com>
+A started session encodes one frame per HFI_CMD_SESSION_ENC_FRAME: the
+input planes, the output buffer and a tag. The firmware answers each
+frame on the MsgQ with the bitstream length, the picture type and the
+tag, and the input buffers it is done with. A DRAIN is answered after
+the frames submitted before it have been returned.
 
-The vGPU manager sends GMC commands and receives GMC events that
-`GmcCommandId` does not list, so they cannot be recognized.
+Add av1e_session_process_frame(), which also sends the frame rate,
+bitrate and key frame changes made while streaming, and
+av1e_session_drain(). Forward the frame and drain responses through
+av1e_session_ops.
 
-Add them, and make the `gmc` module visible to the rest of the crate so
-the vGPU code can implement its commands.
+The V4L2 mem2mem instance that feeds frames is added in the next patch.
 
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/gpu/nova-core/gsp/cmdq.rs |  2 +-
- drivers/gpu/nova-core/gsp/fw.rs   | 14 ++++++++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ .../platform/qcom/av1e/av1e_hfi_defines.h     |  44 +++++
+ .../platform/qcom/av1e/av1e_hfi_packet.c      |  23 +++
+ .../media/platform/qcom/av1e/av1e_session.c   | 166 ++++++++++++++++++
+ .../media/platform/qcom/av1e/av1e_session.h   |  38 ++++
+ 4 files changed, 271 insertions(+)
 
-diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-index 1d648c7d0965..e210dc760a34 100644
---- a/drivers/gpu/nova-core/gsp/cmdq.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+index 14c3b5748f2a..8ddc98d0a7ae 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+@@ -166,6 +166,7 @@
+ #define HFI_PROP_CODEC_CAPS_RESP_PAYLOAD_SIZE		15
  
--pub(super) mod gmc;
-+pub(crate) mod gmc;
- #[expect(dead_code)]
- pub(super) mod rpc;
+ #define HFI_CMD_SESSION_GET_SEQ_HEADER			0x02000001
++#define HFI_CMD_SESSION_ENC_FRAME			0x02000002
+ #define HFI_CMD_START_ACTIVE_FENCE			0x02000010
+ #define HFI_CMD_CLOSE_ACTIVE_FENCE			0x02000011
+ #define HFI_MSG_EVENT_NOTIFY_2				0x02000020
+@@ -251,6 +252,47 @@ struct av1e_hfi_cmd_get_seq_header_done {
+ 	u32 reserved[6];
+ };
  
-diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
-index 2f074a35572a..32fe9fea94b5 100644
---- a/drivers/gpu/nova-core/gsp/fw.rs
-+++ b/drivers/gpu/nova-core/gsp/fw.rs
-@@ -714,6 +714,20 @@ pub(crate) enum GmcCommandId with TryFrom<Bounded<u32, 24>> {
-         ExecGenericBootloader = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER,
-         ExecHsBinary = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_HS_BINARY,
-         GspSuspend = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_GSP_SUSPEND,
-+        QueryVgpuProperties = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_VGPU_PROPERTIES,
-+        QueryAssignedVfVgpuType = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_ASSIGNED_VF_VGPU_TYPE,
-+        BootloadGspVgpuPluginTask =
-+            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_BOOTLOAD_GSP_VGPU_PLUGIN_TASK,
-+        ShutdownGspVgpuPluginTask =
-+            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_SHUTDOWN_GSP_VGPU_PLUGIN_TASK,
-+        ShutdownGspVgpuPluginTaskComplete =
-+            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_SHUTDOWN_GSP_VGPU_PLUGIN_TASK_COMPLETE,
-+        CleanupGspVgpuPluginResources =
-+            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_CLEANUP_GSP_VGPU_PLUGIN_RESOURCES,
-+        VgpuPluginTriggeredEvent = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_PLUGIN_TRIGGERED_EVENT,
-+        VgpuMgrScrubGuestFb = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_SCRUB_GUEST_FB,
-+        VgpuMgrAllocGspCeutils = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_ALLOC_GSP_CEUTILS,
-+        VgpuMgrFreeGspCeutils = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_FREE_GSP_CEUTILS,
-         MmuFaultQueued = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_MMU_FAULT_QUEUED,
-     }
++/* HFI_CMD_SESSION_ENCODE_FRAME_PACKET (HFI_DX_ARCH_VERSION_DX11 layout) */
++struct av1e_hfi_cmd_encode_frame {
++	u32 size;
++	u32 pts_hi;
++	u32 pts_lo;
++	u32 input[4];
++	u32 input_offset[4];
++	u32 output_len;
++	u32 output;
++	u32 output_offset;
++	u32 tag;
++	u32 eos;
++	u32 qp_packed[4];
++	u32 reserved1;
++	u32 encode_done_data_size;
++	u32 encode_done_data;
++	u32 reserved[9];
++};
++
++/* HFI_CMD_SESSION_ENCODE_FRAME_DONE_PACKET (HFI_DX_ARCH_VERSION_DX11 layout) */
++struct av1e_hfi_cmd_encode_frame_done {
++	u32 size;
++	u32 packet_type;
++	u32 session_id;
++	u32 error_type;
++	u32 picture_type;
++	u32 output_len;
++	u32 output_buffer;
++	u32 start_offset;
++	u32 dts_hi;
++	u32 dts_lo;
++	u32 pts_hi;
++	u32 pts_lo;
++	u32 tag;
++	u32 skip_frame;
++	u32 ltr_frame_info;
++	u32 obu_size[42];
++	u32 input_released[4];
++	u32 reserved[3];
++};
++
+ /* HFI_EVENT_NOTIFY_DATA */
+ struct av1e_hfi_event_notify {
+ 	u32 size;
+@@ -270,8 +312,10 @@ struct av1e_hfi_pkt {
+ 		u32 payload[16];
+ 		struct av1e_hfi_cmd_start_active_fence start_fence;
+ 		struct av1e_hfi_cmd_close_active_fence close_fence;
++		struct av1e_hfi_cmd_encode_frame enc_frame;
+ 		struct av1e_hfi_buffer buffer;
+ 		struct av1e_hfi_cmd_get_seq_header seq_header;
++		struct av1e_hfi_cmd_encode_frame_done enc_frame_done;
+ 		struct av1e_hfi_cmd_get_seq_header_done seq_hdr_done;
+ 		struct av1e_hfi_event_notify event_notify;
+ 	};
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+index 8c3ecdb9db22..01827b97ec06 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+@@ -258,6 +258,7 @@ int av1e_hfi_build_cmd_buffer(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratc
+  *
+  *   HFI_PROP_LINEAR_STRIDE_SCANLINE	struct av1e_res_reqs
+  *   HFI_CMD_SESSION_GET_SEQ_HEADER	struct av1e_seq_hdr
++ *   HFI_CMD_SESSION_ENC_FRAME		struct av1e_enc_frame
+  */
+ int av1e_hfi_build_multi_payload(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratch_size,
+ 				 u32 cmd_prop, const void *payload, u32 sess_id)
+@@ -266,6 +267,7 @@ int av1e_hfi_build_multi_payload(struct av1e_hfi_data *hfi, u8 *scratch, u32 scr
+ 	u32 pkt_size = AV1E_HFI_HEADER_SIZE + AV1E_HFI_PACKET_SIZE;
+ 	u32 host_flags = HFI_HOST_FLAGS_NONE;
+ 	const struct av1e_res_reqs *res_req;
++	const struct av1e_enc_frame *frame;
+ 	const struct av1e_seq_hdr *seq_hdr;
+ 	u32 payload_info;
+ 	int ret;
+@@ -293,6 +295,27 @@ int av1e_hfi_build_multi_payload(struct av1e_hfi_data *hfi, u8 *scratch, u32 scr
+ 		pkt->seq_header.seq_header_done = seq_hdr->done_buff;
+ 		pkt->seq_header.seq_header_done_size = seq_hdr->done_buff_size;
+ 		break;
++	case HFI_CMD_SESSION_ENC_FRAME:
++		frame = payload;
++		pkt_size += sizeof(pkt->enc_frame);
++		payload_info = HFI_PAYLOAD_STRUCTURE;
++		host_flags = HFI_HOST_FLAGS_RESPONSE_REQUIRED;
++		memset(&pkt->enc_frame, 0, sizeof(pkt->enc_frame));
++		pkt->enc_frame.size = sizeof(pkt->enc_frame);
++		pkt->enc_frame.pts_hi = upper_32_bits(frame->timestamp);
++		pkt->enc_frame.pts_lo = lower_32_bits(frame->timestamp);
++		memcpy(pkt->enc_frame.input, frame->input, sizeof(frame->input));
++		memcpy(pkt->enc_frame.input_offset, frame->input_offset,
++		       sizeof(frame->input_offset));
++		pkt->enc_frame.output_len = frame->output_len;
++		pkt->enc_frame.output = frame->output;
++		pkt->enc_frame.output_offset = frame->output_offset;
++		pkt->enc_frame.tag = frame->tag;
++		pkt->enc_frame.eos = frame->eos;
++		memcpy(pkt->enc_frame.qp_packed, frame->qp_packed, sizeof(frame->qp_packed));
++		pkt->enc_frame.encode_done_data_size = frame->done_buff_size;
++		pkt->enc_frame.encode_done_data = frame->done_buff;
++		break;
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+diff --git a/drivers/media/platform/qcom/av1e/av1e_session.c b/drivers/media/platform/qcom/av1e/av1e_session.c
+index 8962ea74a46e..2fcd626aabbc 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_session.c
++++ b/drivers/media/platform/qcom/av1e/av1e_session.c
+@@ -304,6 +304,8 @@ static int av1e_session_send_rc_prop(struct av1e_session *sess)
+ 	if (ret)
+ 		return ret;
+ 
++	/* The peak the FW has, a dynamic bitrate is checked against it */
++	p->peak_bitrate = peak;
+ 	if (peak) {
+ 		ret = av1e_sess_send(sess, HFI_PROP_TOTAL_PEAK_BITRATE, peak);
+ 		if (ret)
+@@ -417,6 +419,87 @@ static int av1e_session_cmd_stop(struct av1e_session *sess, const void *arg)
+ 	return av1e_sess_send(sess, HFI_CMD_CLOSE, 0);
  }
+ 
++static int av1e_session_cmd_drain(struct av1e_session *sess, const void *arg)
++{
++	/* Under core->lock: a STOP submitted before this one wins */
++	if (av1e_session_get_state(sess) != AV1E_SESS_DRAINING)
++		return -EINVAL;
++
++	return av1e_sess_send(sess, HFI_CMD_DRAIN, 0);
++}
++
++struct av1e_session_frame_args {
++	const struct av1e_enc_frame *frame;
++	struct av1e_dyn_props *dyn;
++};
++
++/* Dynamic properties, the subset V4L2 can change while streaming */
++static int av1e_session_send_dyn_props(struct av1e_session *sess, struct av1e_dyn_props *dyn)
++{
++	struct av1e_session_prop *p = &sess->prop;
++	int ret;
++
++	if (dyn->frame_rate_chng) {
++		ret = av1e_sess_send(sess, HFI_PROP_FRAME_RATE, dyn->frame_rate);
++		if (ret)
++			return ret;
++		p->frame_rate = dyn->frame_rate;
++		dyn->frame_rate_chng = false;
++	}
++
++	if (dyn->bitrate_chng && p->rc_mode != AV1E_RC_QUALITY) {
++		/* Raised first, the FW never has a bitrate above the peak */
++		if (dyn->bitrate > p->peak_bitrate) {
++			ret = av1e_sess_send(sess, HFI_PROP_TOTAL_PEAK_BITRATE, dyn->bitrate);
++			if (ret)
++				return ret;
++			p->peak_bitrate = dyn->bitrate;
++		}
++
++		ret = av1e_sess_send(sess, HFI_PROP_TOTAL_BITRATE, dyn->bitrate);
++		if (ret)
++			return ret;
++		p->bitrate = dyn->bitrate;
++	}
++	dyn->bitrate_chng = false;
++
++	if (dyn->inject_key_frame) {
++		ret = av1e_sess_send(sess, HFI_PROP_REQUEST_SYNC_FRAME,
++				     HFI_SYNC_FRAME_REQUEST_WITH_PREFIX_SEQ_HDR);
++		if (ret)
++			return ret;
++		dyn->inject_key_frame = false;
++	}
++
++	return 0;
++}
++
++/* Frames and drains are accepted from STARTED until the session stops or fails */
++static bool av1e_session_can_encode(enum av1e_session_state state)
++{
++	return state == AV1E_SESS_STARTED || state == AV1E_SESS_ACTIVE ||
++	       state == AV1E_SESS_DRAINED;
++}
++
++static int av1e_session_cmd_frame(struct av1e_session *sess, const void *arg)
++{
++	const struct av1e_session_frame_args *args = arg;
++	int ret;
++
++	/* Under core->lock: a STOP submitted before this one wins */
++	if (!av1e_session_can_encode(av1e_session_get_state(sess)))
++		return -EINVAL;
++
++	if (args->dyn) {
++		ret = av1e_session_send_dyn_props(sess, args->dyn);
++		if (ret)
++			return ret;
++	}
++
++	return av1e_hfi_send_multi_payload(sess->core, HFI_CMD_SESSION_ENC_FRAME, args->frame,
++					   sess->id);
++}
++
+ /*
+  * Linear NV12 only. Fills @r (input layout) and @bits_size, with no session
+  * so that the format ioctls can use it.
+@@ -755,6 +838,56 @@ int av1e_session_stop(struct av1e_session *sess)
+ 	return ret;
+ }
+ 
++int av1e_session_process_frame(struct av1e_session *sess, const struct av1e_enc_frame *frame,
++			       struct av1e_dyn_props *dyn)
++{
++	struct av1e_session_frame_args args = { .frame = frame, .dyn = dyn };
++	int ret;
++
++	if (!av1e_session_can_encode(av1e_session_get_state(sess)))
++		return -EINVAL;
++
++	ret = av1e_session_submit(sess, av1e_session_cmd_frame, &args);
++	if (ret)
++		return ret;
++
++	spin_lock(&sess->core->sess_lock);
++	if (sess->state == AV1E_SESS_STARTED || sess->state == AV1E_SESS_DRAINED)
++		sess->state = AV1E_SESS_ACTIVE;
++	spin_unlock(&sess->core->sess_lock);
++
++	return 0;
++}
++
++int av1e_session_drain(struct av1e_session *sess)
++{
++	enum av1e_session_state prev;
++	bool can_drain;
++	int ret;
++
++	spin_lock(&sess->core->sess_lock);
++	prev = sess->state;
++	can_drain = av1e_session_can_encode(prev);
++	if (can_drain)
++		sess->state = AV1E_SESS_DRAINING;
++	spin_unlock(&sess->core->sess_lock);
++
++	if (!can_drain)
++		return -EINVAL;
++
++	ret = av1e_session_submit(sess, av1e_session_cmd_drain, NULL);
++
++	/* A stop, an error or the DRAIN response since then keeps its state */
++	spin_lock(&sess->core->sess_lock);
++	if (ret && sess->state == AV1E_SESS_DRAINING)
++		sess->state = prev;
++	spin_unlock(&sess->core->sess_lock);
++	if (ret)
++		wake_up_all(&sess->state_wq);
++
++	return ret;
++}
++
+ /* Fence completion: wake the submitters that wait for space or for a fence */
+ void av1e_session_process_fence(struct av1e_core *core)
+ {
+@@ -862,6 +995,24 @@ void av1e_session_process_msg_pkt(struct av1e_core *core, struct av1e_hfi_pkt *p
+ 	dev_dbg(core->dev, "MsgQ: session %u type 0x%08x flags 0x%x\n", sess_id, type, flags);
+ 
+ 	switch (type) {
++	case HFI_CMD_SESSION_ENC_FRAME:
++		if (!av1e_session_pkt_has(pkt, offsetof(struct av1e_hfi_cmd_encode_frame_done,
++							reserved))) {
++			dev_err(core->dev, "session %u: short ENC_FRAME done %u\n", sess_id,
++				pkt->header.size);
++			av1e_session_error(sess);
++			break;
++		}
++		if (!ok)
++			dev_err(core->dev, "session %u: encode error 0x%x flags 0x%x tag %u\n",
++				sess_id, pkt->enc_frame_done.error_type, flags,
++				pkt->enc_frame_done.tag);
++		if (sess->ops && sess->ops->frame_done)
++			sess->ops->frame_done(sess, &pkt->enc_frame_done, !ok);
++		/* The buffer is returned first, then a broken session fails */
++		if (flags & (HFI_FW_FLAGS_SESSION_ERROR | HFI_FW_FLAGS_SYSTEM_ERROR))
++			av1e_session_error(sess);
++		break;
+ 	case HFI_CMD_SESSION_GET_SEQ_HEADER:
+ 		if (!av1e_session_pkt_has(pkt, sizeof(pkt->seq_hdr_done))) {
+ 			dev_err(core->dev, "session %u: short seq header reply, flags 0x%x\n",
+@@ -878,6 +1029,21 @@ void av1e_session_process_msg_pkt(struct av1e_core *core, struct av1e_hfi_pkt *p
+ 		dev_dbg(core->dev, "session %u: seq header %u bytes\n", sess_id,
+ 			sess->seq_hdr.len);
+ 		break;
++	case HFI_CMD_DRAIN:
++		if (!ok) {
++			av1e_session_error(sess);
++			break;
++		}
++		if (!av1e_session_transition(sess, AV1E_SESS_DRAINING, AV1E_SESS_DRAINED)) {
++			/* A stop ends the drain, the FW still answers it */
++			enum av1e_session_state state = av1e_session_get_state(sess);
++
++			if (state != AV1E_SESS_STOPPING && state != AV1E_SESS_STOPPED)
++				dev_warn(core->dev, "session %u: unexpected drain done\n", sess_id);
++		}
++		if (sess->ops && sess->ops->drain_done)
++			sess->ops->drain_done(sess);
++		break;
+ 	case HFI_CMD_OPEN:
+ 		if (!ok)
+ 			av1e_session_error(sess);
+diff --git a/drivers/media/platform/qcom/av1e/av1e_session.h b/drivers/media/platform/qcom/av1e/av1e_session.h
+index 9b3f5a197e70..d5bcf770f737 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_session.h
++++ b/drivers/media/platform/qcom/av1e/av1e_session.h
+@@ -11,6 +11,7 @@
+ #include <linux/wait.h>
+ 
+ struct av1e_core;
++struct av1e_hfi_cmd_encode_frame_done;
+ struct av1e_hfi_pkt;
+ struct av1e_session;
+ 
+@@ -24,6 +25,9 @@ enum av1e_session_state {
+ 	AV1E_SESS_CREATED,
+ 	AV1E_SESS_STARTING,
+ 	AV1E_SESS_STARTED,
++	AV1E_SESS_ACTIVE,
++	AV1E_SESS_DRAINING,
++	AV1E_SESS_DRAINED,
+ 	AV1E_SESS_STOPPING,
+ 	AV1E_SESS_STOPPED,
+ 	AV1E_SESS_ERROR,
+@@ -62,6 +66,21 @@ struct av1e_seq_hdr {
+ 	u32 len;
+ };
+ 
++/* Frame encode request (HFI_CMD_SESSION_ENC_FRAME) */
++struct av1e_enc_frame {
++	u64 timestamp;
++	u32 input[4];
++	u32 input_offset[4];
++	u32 output_len;
++	u32 output;
++	u32 output_offset;
++	u32 tag;
++	u32 eos;
++	u32 qp_packed[4];
++	u32 done_buff;
++	u32 done_buff_size;
++};
++
+ struct av1e_session_prop {
+ 	u32 input_width;
+ 	u32 input_height;
+@@ -86,13 +105,29 @@ struct av1e_session_prop {
+ 	u32 max_qp;
+ };
+ 
++/* Per frame changes */
++struct av1e_dyn_props {
++	bool frame_rate_chng;
++	u32 frame_rate;			/* Q16 */
++	bool bitrate_chng;
++	u32 bitrate;
++	bool inject_key_frame;
++};
++
+ /*
+  * struct av1e_session_ops - MsgQ events forwarded to the V4L2 instance
+  *
++ * @frame_done: HFI_CMD_SESSION_ENC_FRAME done, @error set unless the FW
++ *	reported success. Runs in the IRQ thread.
++ * @drain_done: HFI_CMD_DRAIN done, all frames before it have been returned.
++ *	Runs in the IRQ thread.
+  * @error: session or core error. Runs in the IRQ thread with
+  *	core->sess_lock held, must not sleep.
+  */
+ struct av1e_session_ops {
++	void (*frame_done)(struct av1e_session *sess,
++			   const struct av1e_hfi_cmd_encode_frame_done *done, bool error);
++	void (*drain_done)(struct av1e_session *sess);
+ 	void (*error)(struct av1e_session *sess);
+ };
+ 
+@@ -134,6 +169,9 @@ int av1e_session_create(struct av1e_session *sess);
+ void av1e_session_destroy(struct av1e_session *sess);
+ int av1e_session_start(struct av1e_session *sess);
+ int av1e_session_stop(struct av1e_session *sess);
++int av1e_session_process_frame(struct av1e_session *sess, const struct av1e_enc_frame *frame,
++			       struct av1e_dyn_props *dyn);
++int av1e_session_drain(struct av1e_session *sess);
+ 
+ void av1e_session_process_msg_pkt(struct av1e_core *core, struct av1e_hfi_pkt *pkt);
+ void av1e_session_process_fence(struct av1e_core *core);
+-- 
+2.43.0
+
