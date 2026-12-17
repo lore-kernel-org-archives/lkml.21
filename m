@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543609;
-	b=ZgV4+gd+FjtevLXrWtRfkd/MWWZkWQeFpyY0CPclptzZwmEUr5AXN/1Np6hR1c9UB2HE
-	 cFshe1EulDigy1p30+zVE8NkdXmEoJeFr7MTRo3/YcpQNFHvOybQYah5qyCiIWW0Im6BO
-	 x1Bp1xbY8qiiiA4HGy0dDrtgdHWbr8A9vh4Ip6rILM1lHU9COMF9/d30fwfxtnUvN/a+Y
-	 VQPwunuAwk2ncD4gSj4nDqCxua/Lin7+Bq7+Z98ZGu9pUg7B/KqZjbg/gjbzqtiAGvFsU
-	 IOryggWY/UVTQ7HFklQp8EIAVHiAqfAzB0OGd53gRYTtiObAVbNNUNMSoAfxBEUG4pA==
+	t=1797543610;
+	b=UmYOjMZ5PnficttN+F/7t9jCDW1dRksdkRy+j8kLZrCyPnaZMH84ZtdeOm7sjzTljtqO
+	 i9YvQ+eZxzhfYcyFh3A1zy73mu39+iDo+LikFzoOz0U8CJfyouZmUZc7rffeNuLD+1P/d
+	 wev40+ZqidY1xHD6Y01Z4wMar18fnCpxtI71XoMmoT1PANF5kO2gBIycscDpiV8WRzS4l
+	 FmtHC/2uO+PoVF07q1Gg8UOTp+7yPsCEeZTVMX3vn92e4tu+K96OBUKhyKA4eW2R8hjfy
+	 iglr98O3m5UK83+48i2GYckIZykqYfKZFQ4PJ1RT4ydvD2Vle1Uqb8rFHOyMpfEnDVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543610;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=2ls6yML97CcBl8Bk5TQUUv0WoWUkAFhYJWbTI/ivcW8=;
-	b=sDRlyOGKqS9mUs2sQJ/l9ymCISblocNdIfl74OlZkTZxkGVpwIsMPFYv+N/fnTJTJBDt
-	 4uysfqGZYTIA1FsGGcZSKF2659M0mr+Cr3dLXcKhB0Ip0HwSnmfWGL8nhugVeTQU84CyL
-	 GffYcCjQoIr14i9Zli3K817nAarcJyrqA6DAXrmSJrawXbUTy6E5J67dzK0+8iwCzHO9W
-	 sZEjtq0quKY1NltDIf5eLfWLUeSdcDfO0iWjgZLYA4/jI5n/ykOBEeUNntoIwjlLwdQUH
-	 1VL5M15uF7SMW4UTIuiI98z86ZlghcHibY9jkb4PLRdmeSvg1Lr9unrdGuq7wbYZPKg==
+	bh=hBc4G2nIGRemsXyeWBZZYbRnaoGp6JpYU34WHZM2sjA=;
+	b=iPMlGNCUT2T7clYVgvRJyegvPeJGy3flWkcVr7JWzPk4F0TBWPj1dleaqjcdza4jEe9w
+	 ZJvlPF0Vsk+SEzzpuKY+oeZq5rD8bEMKhGjsChxDBDnLPTH/XKkouU4tYnxjtc31Wvhst
+	 Y6oc5QBL579VHNXubjIn7eqxwG/y17GNMa1g7tY9tXbhqQygeU2WDDPsEp0sLakp4EeSE
+	 L0fT5y0KksNTr2m7DeqGAAL1gjy2s0gTMlkbx3X9ohSi65ZpU2ItvWsjG++ull4QEjnQb
+	 ZzV0LB8gICMnSx0BNtYoMuVqsb92JnecxJMsG9k+IK7CZmqpOpqWspsrYGzQRgAR88g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkVUZ95f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWTj3Jy4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23E3606A323;
-	Thu, 17 Dec 2026 21:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244D3606A337;
+	Thu, 17 Dec 2026 21:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkVUZ95f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793741F000D9;
-	Thu, 17 Dec 2026 21:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWTj3Jy4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2F4A1F000D9;
+	Thu, 17 Dec 2026 21:40:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797543608;
-	bh=2ls6yML97CcBl8Bk5TQUUv0WoWUkAFhYJWbTI/ivcW8=;
+	s=k20260515; t=1797543610;
+	bh=hBc4G2nIGRemsXyeWBZZYbRnaoGp6JpYU34WHZM2sjA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bkVUZ95f86jxIW5Ke8aLaLg4dq/sXjMoUxbIEvTEYUvGk9/OIY3NyC6D/6xNEbGEe
-	 DPwETLfh2Mz40+sZhGyv0hKerXfF4VoPvcnymDeMoNp3sOhyD2o/DImzAH+XDhfZHQ
-	 aRVVj9ydOdPp+3N6AMctiFd3NgbiYT4BkBEypHZDXEnB2GWnXdqFRWE7s93cruy+rC
-	 XulWxFVzoNe+PdpmYCOxwhOkQFGc+tPHYvRh5pKKT6XVIIuhRfLloer53+4YraNq6M
-	 oBx92bzShMHftqK7kdSEjvaWKaG6x8kP2AqpxfHJvS2XH/KRqJ+NrdriX3iysdi2n+
-	 DExIK4tazxIsg==
+	b=gWTj3Jy4Eilb/twqLF6pA3/NNp0SwuLqk38UDmrSpQ+Jv8Whe71EcpuRSF/OjVZnl
+	 CIqMf8wHlrmWkMu8TuzYu4Lrg8XABg+gFaHTX6G8SNZ+et6rZ7QPHBDY3ByXM1eUgy
+	 Oixc6xkevyG9arhB4jEV71LBje21SWYxjhYoUPHE+STPMhGcTSwMLCGz86khNF78tb
+	 hsYMAXpJwo2L09yPOnxjuR9LQItHkF7hYcTS7XZ8fdEoGpIhWTX0s4wDCGxnOiafi4
+	 EpUNX7p/ox0m2qgzf9GIU8Cwgo5OmG9xu7AX0mVSRXth/cL25gP8xDqbNPX7pLPHFq
+	 fCKXLMF4IBTzA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC0D380823D;
-	Thu, 17 Dec 2026 21:40:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9DBA380823D;
+	Thu, 17 Dec 2026 21:40:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,39 +54,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ptp: Create debugfs root before registering posix
- clock
+Subject: Re: [PATCH net-next v9 0/3] vsock/virtio: reduce RX per-packet socket
+ overhead
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179754360699.728182.11862120623239296855.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 21:40:06 +0000
-References: <20261213150736.1791-1-kerem300yt@gmail.com>
-In-Reply-To: <20261213150736.1791-1-kerem300yt@gmail.com>
-To: Kerem KIRMACI <kerem300yt@gmail.com>
-Cc: richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179754360848.728182.17637544485756465678.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 21:40:08 +0000
+References: <20261211025655.17892-1-physicalmtea@gmail.com>
+In-Reply-To: <20261211025655.17892-1-physicalmtea@gmail.com>
+To: Jia Jia <physicalmtea@gmail.com>
+Cc: sgarzare@redhat.com, bobbyeshleman@gmail.com, mst@redhat.com,
+ jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
+ stefanha@redhat.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 13 Dec 2026 18:07:36 +0300 you wrote:
-> ptp_clock_register() creates ptp->debugfs_root only after
-> posix_clock_register() returns. Because posix_clock_register() exposes
-> the character device via cdev_device_add() before returning, userspace
-> can open /dev/ptpN before ptp->debugfs_root is initialized.
+On Fri, 11 Dec 2026 02:56:52 +0000 you wrote:
+> This series reduces per-packet socket overhead in the virtio-vsock RX
+> worker.
 > 
-> When that race happens, ptp_open() reads a NULL (or concurrently written)
-> ptp->debugfs_root and creates the per-reader debugfs directory directly
-> at the top level of debugfs instead of under /sys/kernel/debug/ptpN/.
+> Patch 1 separates socket lookup from processing under the socket lock.
+> 
+> Patch 2 factors out connected socket matching for reuse by the batching
+> path.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] ptp: Create debugfs root before registering posix clock
-    https://git.kernel.org/netdev/net-next/c/a696fc13c03a
+  - [net-next,v9,1/3] vsock/virtio: split socket lookup from locked RX processing
+    https://git.kernel.org/netdev/net-next/c/9de95889516a
+  - [net-next,v9,2/3] vsock: factor out connected socket matching
+    https://git.kernel.org/netdev/net-next/c/c64c82a5c349
+  - [net-next,v9,3/3] vsock/virtio: amortize RX socket locking for stream packets
+    https://git.kernel.org/netdev/net-next/c/164ac8691768
 
 You are awesome, thank you!
 -- 
