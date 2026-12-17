@@ -1,73 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509630;
-	b=pjoxpI1lCfdRVcHbT14tDelNaS9pXHbf8eb02n6sRFUhukclvjAmJt2pcReUrXLNwP1u
-	 4DADEyT/ApUNlNdzdny/bUFKgU8WoUqcke8Daor1+XWz03nALFJPBFaqn0vvzqg4DUKiB
-	 ovTLGEwDH4qTWpv6R600qLXIXJZpuZH6V80Zf2zthuPcyGtIwgWFPfb+hr9jXNbaw7gun
-	 diitMF/6Exzpc4L658GnSEqux8VcUuxl+KsLPCP4TNZ80azdf84D0wDjo7WWGdtrLjWE9
-	 Sov0Iu2uX7Rdvn/3Uvz61hnftHTawct31DGS3qLzGpn6TehTtNjjU3sufrklvOXPJyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509630;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=+3Fw0k0FEkk8OwJAaNUaqIcQDv5vd/ybiplLH7PE5bM=;
-	b=HCg5iyqgCh59rX40r2/mrk+3s2bNn79fsK+CoqNLYRAXBxX2B6eQFpv3ZJydX4wdNBN3
-	 enep0E5W+wVLe/HHyKdrpc+ltv4KDgMNXTCdqorfxapuyTxgpuZWRciUBpmrBjr6cAchb
-	 03CCnDiOJX+5hCVJLwkXX8tJ1ENvPOZ6lcmZAAo9MmFSig1kYRWc4gsHKyWkF2O9cT6Nf
-	 V8qlqE3smSIYMunzrdIWXHnE6vYNmLHQEBFcSf0NtLpGfdi7c4uGcekMxJOHVA8NlItcx
-	 IRbBhf1whNvM8glIRBYFsGhF8kCk2OesqRM5RzL2jP3MwdRFkDh6IHt5V6NO0e9/0xg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0nYo8uWi;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797509751;
+	b=q8AGgNN4Jay/f6dPSrXY/MccEb4O9Uj462+Ho1WuSkIpDYM2oiEa4gyHE0cIxEqqFpZv
+	 hdvjSgft/mYcF3lwnXlhBTgD5umv2IkPv49MQVePMjDNQgqJcfLqm1C27bkrNSbV7gIRx
+	 ES9AV+VnSfdq6IRrG0QxrrdWmYhjqNuurKtTWllnGt0/XqemcTQuYmNXuhBL7fd6N9Wmk
+	 xewjJj+drDHK8Xfz3f08qfQwML4TJtE8sEOGMj4CZVIP/37mtQteZ8kKdR9qYk5My46v6
+	 EAFgmjckbhfLU9Nu4mqPkJCQP+b2SjmJ7mrsXioSpkw3gtDYvdH3FpaGXMnsFQTpFkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509751;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CkyNGfpYsJVOaD5sUw9DzgmcJBrSmA99cKwbqC5U9LU=;
+	b=TjMQbhGRGmyjOW/PEwKeW6HRRXrnK/poK3qSKldWvi6ktuvkqvD+/CjbSFnNZi0yC1Vh
+	 m/5R34nv9OfaGUx60d2XcRmmlL57dFfDPHwzC3NhVtIbC7dAISjyBv/989Rx0O4M7me0F
+	 JoJgCm+C//Fi+CF2ysW3+qPkm0KTVnbXWcBHSsV+sES4dCDqAscRVc9akE0zDSj9X/E+O
+	 dXl+vE5Bkj9T6XUC6vrPHlo/8WUMlLdVmTOnPN43BcwunyZTHk09h2MhZdfPVz4o5E/sO
+	 E5XexSuNh4LHvyRHKkEDTatyrJiyryK34PSrCY7Y4apnsWoG97RIC/c80aeuKKRfkYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=sOi4JZXY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.60
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010060.outbound.protection.outlook.com [52.101.228.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3658606A337
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3658606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8D1606A31D;
+	Thu, 17 Dec 2026 12:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B8D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0nYo8uWi
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 8D713C072A3;
-	Thu, 17 Dec 2026 12:14:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EB2F4604ED;
-	Thu, 17 Dec 2026 12:13:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1FC7A103C1037;
-	Thu, 17 Dec 2026 13:13:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797509625; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=+3Fw0k0FEkk8OwJAaNUaqIcQDv5vd/ybiplLH7PE5bM=;
-	b=0nYo8uWijZVGdT4Zc7xApvIpIeoQxoLixkdJt4DgqwJ6O5f0CTag9Ynxl1Dfd3hfpX5f+N
-	DpCFAa02dzPjdrbvSjFfyBUi/pkhPsL/mw+g0TZc5kUhIyDyICoF31LRg0PnhLweL+J/WL
-	DS/cQAO5gnysR8XyVbeLZn15Sg1RHLAjqawCpQ7sXhPEKKRoze8yYfB0e3OalKjjsHgeCe
-	8Zxix4+yWIw4042+DUj+PdLipxh8cpoFnqNABakRzT68EyhqnE0eMs5bP0ey4vo4nqvWZx
-	RK0GPhF6V1DydS7iapKkXIAWzrY+DmyF3TxdZrb60t9Vr/Nc0+nXTTBaPuxlDw==
-Date: Thu, 17 Dec 2026 13:13:40 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
- Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
- Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 1/4] ASoC: simple-amplifier: Extract reusable gain
- range helpers
-Message-ID: <20261217131340.25bf8f87@bootlin.com>
-In-Reply-To: <faaff9c45a0df6bb5c900b25ddc6f9d8824477f5.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
-	<faaff9c45a0df6bb5c900b25ddc6f9d8824477f5.1797436020.git.chleroy@kernel.org>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=sOi4JZXY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=msV3ELWrnbaO4ifAechUMnaW+VjGVNhbCTRMIhW5emhITBkH0QDQRL4HDu9iTEtBtcRAcStPNfbBNdv+g3Q2tKoe+9V/ItVIsxwaHpHMZn6iOs34oulZILFDQOhp9mm5mDLWOpkZLNKZe2CIevv6Eo5+Ikj+CXO+xnWZbzwlYg0722Dh+PPcCdwp5uNJM/6R6GA183dYd3tIdQQc3T7XhWbCWZJKfM3D2zTHz2C1+xqGWGPhquompiKMxdNjBCaqZ35BLcQCC+Xar+ezWt8Hk+AvST7LjVHeC5sUgiV6IoRvy2zLDGceVX75gP0B0MINA2F56oLFRy9mi9tMOYcA7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CkyNGfpYsJVOaD5sUw9DzgmcJBrSmA99cKwbqC5U9LU=;
+ b=Bzc3PV2ltm/nYKOrvgfdpBwuDBMjVPiNu2R6SSEZcDrGd3gm+yXYrXRhsFcoK/1R9uZkaxrrPiqLEEDHBGZ9iWgaJMXzPCKUjBu4a/FtrJSe1OH5FM/+JjrLoSKi1jLYj1ZcxFjWmBwt1xhfHCZGVFR8s0JqUzru+vC3vDutlp/BEOT3D0JXLTkthPJUnsgOcjotyi9KrtJ9M6QLfOuafdoEoNL1f5qa7FMB+aW8D87Mdgs8Du8fcmIWd8sSIZiOc1gk9AAWu5Ty30AbPd41GzJmR1tgSplrjdfIhZH9wloKkq6uAWMh6oLwM0bYh6mnoFhhctRv7qvRkkPq2Bs1tg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CkyNGfpYsJVOaD5sUw9DzgmcJBrSmA99cKwbqC5U9LU=;
+ b=sOi4JZXYrp5Kx9YcNYVY5tsjOnVN7+AT4KGJxouw9vtTe9Dy+85y014CviAU9eovaeCVhg+WTMFaDjeVkeD7AIiu9wDxY1r05keI5M8xNtRTX9VFi2ToUEoBGhHwGqdRzPPqY1b14sCCOXmm2CQJz2vmwf+ctBWZ+Nhy4vuMhb4=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OSCPR01MB12913.jpnprd01.prod.outlook.com (2603:1096:604:339::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 12:15:47 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.018; Thu, 17 Dec 2026
+ 12:15:47 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, "laurent.pinchart"
+	<laurent.pinchart@ideasonboard.com>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, geert renesas <geert+renesas@glider.be>, "magnus.damm"
+	<magnus.damm@gmail.com>, Laurent Pinchart
+	<laurent.pinchart+renesas@ideasonboard.com>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v9 00/10] drm: renesas: rz-du: Add RZ/G3E support
+Thread-Topic: [PATCH v9 00/10] drm: renesas: rz-du: Add RZ/G3E support
+Thread-Index: AQHdYw5ZSjCMpq0y6U6Hw+fafLBu/LdheFHg
+Date: Thu, 17 Dec 2026 12:15:47 +0000
+Message-ID:
+ <TYYPR01MB6603F62F32EC659DC47464A3865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <cover.1792770965.git.tommaso.merciai.xr@bp.renesas.com>
+In-Reply-To: <cover.1792770965.git.tommaso.merciai.xr@bp.renesas.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OSCPR01MB12913:EE_
+x-ms-office365-filtering-correlation-id: 3a06f53d-47fc-476e-3758-08df5c377b72
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|38070700021|22082099003|18002099003|10067099003|260925021311599003|260925022911599003|260925021911599003|261026140227099003|261021121427099003|261026121527099003|261021123027099003|261022075727099003|261028144727099003|261102123227099003|261022105027099003|261009221227099003|6133799003|11063799006|5023799004|56012099006|261009223027099003|3023799007;
+x-microsoft-antispam-message-info:
+ EMd9iifTZAzhKJ4cFk3X1XLCQNV2kVABh4yiq8ncXlRpXyit3/OVHKeA33P4wSJetF3/zUKVSQVQB+wBm2opvK0KEDObLzm8rb06hFd71CiMu1nb2efczxvhPKFwVKH8rwtbLZbdShL4K5EVitHBynH2rG21KORvacvGlcZxPxjSo6ANDxbt0Sgc+5k9M7/fMN4l7NvpxiI5gQRfKTszda4PUQyCDLByRTvoJJv+2RYpTmvQOBFCQ0qAzzRSc1aGGy6ianVAPx7IlljWReMZ5DmCoLLsT1t0pVl+7l6NLzZ+WnExSR6akclTreqmR26qtcP1zFya503W058G8MAOhHn0WJNBHm7XOKiS7JvNkkPHLU9Eqc3+InVayooZozolVFzI+FgHnqnh0Mn/GJpgNhqHdBiZzdVdovrhv3Dc7mERFuzilFd+ZvwfsIeOBNkMf47FfpaaMv6RDDzQf81OPiIfgYW5HZg09warvPtF4+HbKk/FWN0lPpxeSUhk9tf5sL1KAoqbFoXHc1byWIrZqFCvKm6LkHVKbYB2m8fZ8AvMgyGYHJ6A+vt3tkOW7B+4OX2fMbEohDl4XnZ+KGdV5eubSdru7cvzHIC+6m/qxbcRhYZNYb6K1dSDKXUxzCG55KOl3uHQrGv+17uKr0iLagwhcLXcSQ2Kj+6p3z20Fq0=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(38070700021)(22082099003)(18002099003)(10067099003)(260925021311599003)(260925022911599003)(260925021911599003)(261026140227099003)(261021121427099003)(261026121527099003)(261021123027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261022105027099003)(261009221227099003)(6133799003)(11063799006)(5023799004)(56012099006)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?lkLYXIffw1oCVdukFppB9r+A3En2dukYSbVKcz69iE0jlPFGW5f6MuOM0ldc?=
+ =?us-ascii?Q?CXlkNehFW0+xz9PfwAI+ND7g64CS3aVdQHzz3SD34V9v8tp7n5KKMEEinHDi?=
+ =?us-ascii?Q?uRgBJNSDQzLW9P0qYrvK4O5n5HlIChAy8/JeYsYJCxkYPlBb/Xw+l8qIOgaJ?=
+ =?us-ascii?Q?YglFyh2SpBKcFbTuGew5eywk+VSRR6qncr2Nxad9XTk5ThhecZpRL1yAeg+c?=
+ =?us-ascii?Q?Ytjp0cVYtTGQtr1sx+LhKQJZtV+4jTcfkbp3D0vlvfe3WfnPiStNR98ug8Qu?=
+ =?us-ascii?Q?TbXXeq4N7NOPkwhm8GHWLPz9khVUMzDviT6OpV/cks2qwmjn6EbQN54U1WYC?=
+ =?us-ascii?Q?b0ImcwYEJlS5+fYiSiMayRWQk6RsaxO1OkoVQzesJemGbISCNkRwEHnNfivr?=
+ =?us-ascii?Q?XqZQbdLU6ZvEb4UMMvBXp41tc988gKl3w+PkmZBAzEIPu+XFV1RF2ufCIwHF?=
+ =?us-ascii?Q?ImY6Hwg18Yernoca63vL17YkKJoM+we/KGZRT2Ws4I0qe3aDj/hSoS8Po5nk?=
+ =?us-ascii?Q?CX6lhsVoNTlAwz7oU08ay978Qzhqz/HjDlMCKLRxaqj9zmGyb6CP0D45EdJG?=
+ =?us-ascii?Q?joCCHCW89YdTA3JV83TXv618NSJr5AkoXdor8B24P3DNxGAc/PHxWdaJtVmh?=
+ =?us-ascii?Q?HCzAkClRMBjQXDDgqlyRZQ3hon8lgleT9/h7CYyUetA6407XVEz4ZxF6/sp/?=
+ =?us-ascii?Q?8KQsCP9tNhmkJLA16/7+hjhBMgpy43R4X7ZpiJ42JZZklwVlNalYD6ywE35G?=
+ =?us-ascii?Q?3OxUGC743a/vrch7kKVORyHDaJyWCtXkbIR0UwnPkP1jhaTomuY8LRYO2m/x?=
+ =?us-ascii?Q?As5dV3zUYpmHrtRdqDsBMLGUvSvYkMu1Wcr06rhIeqa+ZotRF+kk1EzvgFR0?=
+ =?us-ascii?Q?DtIctXu6FQkh34TjzL3eFAVwGMBkxFDxCmSNtHkZJYYz597GbeMExVPgDOg5?=
+ =?us-ascii?Q?YDOYhh2YGAjr+PLIrJqA1xxQrciaO1UE8xwosy7zd9G3oERtaszmojWqud5R?=
+ =?us-ascii?Q?qM4xAmRQjKTdD7vB+YA2w1LQyZ0j7LtLhunaVCwRVX1Q31iFuXJ4WfMq2ZvE?=
+ =?us-ascii?Q?1xKzvgv5tzfmD3IfsUD5HHnE7aN78uWfn6rZ2HaxaVUmM10ZS9OEmPOPawgN?=
+ =?us-ascii?Q?3F/NOYL/6/cWDRBv4RQ7ELJ6/25bP5/+2Q4k6l0RNM1BaZTTWsuIbSvjU+Na?=
+ =?us-ascii?Q?U2mvxoggfMXtVjHI0SgcRsJ3AIuBtvDsISqWs5dqssFbRipJ+qAhC2DeXOwc?=
+ =?us-ascii?Q?a+NN7o98zVbPWT3IGk37Xoeoa0wi3H9ufN3/bLL/4ivfq60ntJDB0HmvHgli?=
+ =?us-ascii?Q?LiNiHHBrWptTWrlwmbw97ETisvANoZ4WmR+CRmrSjEYLOqb1NEi2KVB2pK0r?=
+ =?us-ascii?Q?qCrBkbRjBx0evmYCVvP9D/qRaMpmkRDFGfLa8i0qe6CSrlqFPNiwecQ4qACn?=
+ =?us-ascii?Q?/T1125gha9F0D/1a3FD8xrU8hHDmz5XcBj95xQKjvKLefjt4L745m8VknyoJ?=
+ =?us-ascii?Q?HpFxzk9Y5x3gHbRZSqWcDSeE4spLaF+cyWM/OsEm41ZaASajqeXyNuD3HTzM?=
+ =?us-ascii?Q?0CLj47+a/TFC4sIapUhrlb1/XtyxlSDbI4M8gvdLUtnNJjCD82MhYLTX2r76?=
+ =?us-ascii?Q?kcGRHQER2qsfwpqMhXFxxkVyVN7mVp7mYlF4iVDP/AfrWZmvZyRL7D995syD?=
+ =?us-ascii?Q?5gpfViAfriEJjVf/JNsfC+x54noJnUKZ4wR4wZvLyfymzh3/toxpzNfZNs4Y?=
+ =?us-ascii?Q?frAadQTosg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,329 +155,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a06f53d-47fc-476e-3758-08df5c377b72
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 12:15:47.2764
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: iu27ufW63ISsv6ZF87ue9/qtnfQ7VeZXhKldf0emKqi3X2g00jdymgt3NbI6a1beSvws4ee8UI3FSc3orIvAe98MgkoXLfkqe96hZyDcUn8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB12913
 
-On Wed, 16 Dec 2026 17:06:07 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+Hi Tommaso,
 
-> The gain range handling in simple-amplifier can also be used by
-> audio-iio-aux.
-> 
-> Move the gain range structures, property parsing, control value
-> mapping and TLV allocation into gain-ranges.h. Use snd_soc_gain_
-> prefixes and rename gpio_val to io_val to make them independent
-> of the underlying I/O interface.
-> 
-> Keep GPIO handling in simple-amplifier and preserve its existing
-> behaviour and allocation lifetimes.
-> 
-> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-> ---
->  MAINTAINERS                         |   1 +
->  sound/soc/codecs/gain-ranges.h      | 226 ++++++++++++++++++++++++++
->  sound/soc/codecs/simple-amplifier.c | 243 +---------------------------
->  3 files changed, 235 insertions(+), 235 deletions(-)
->  create mode 100644 sound/soc/codecs/gain-ranges.h
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 222b7fc2c3aa..3bb9bbb293c8 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -26341,6 +26341,7 @@ M:	Herve Codina <herve.codina@bootlin.com>
->  L:	linux-sound@vger.kernel.org
->  S:	Maintained
->  F:	Documentation/devicetree/bindings/sound/gpio-audio-amp.yaml
-> +F:	sound/soc/codecs/gain-ranges.h
->  F:	sound/soc/codecs/simple-amplifier.c
->  
->  SOUND - SOC LAYER / DYNAMIC AUDIO POWER MANAGEMENT (ASoC)
-> diff --git a/sound/soc/codecs/gain-ranges.h b/sound/soc/codecs/gain-ranges.h
-> new file mode 100644
-> index 000000000000..c16909d59f55
-> --- /dev/null
-> +++ b/sound/soc/codecs/gain-ranges.h
-> @@ -0,0 +1,226 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Support for gpio amplifier
-> + *   Copyright 2026 CS GROUP France
-> + *   Author: Herve Codina <herve.codina@bootlin.com>
-> + */
-> +
-> +#ifndef __SND_SOC_CODECS_GAIN_RANGES_H
-> +#define __SND_SOC_CODECS_GAIN_RANGES_H
-> +
-> +#include <linux/bug.h>
-> +#include <linux/errno.h>
-> +#include <linux/math.h>
-> +#include <linux/minmax.h>
-> +#include <linux/of.h>
-> +#include <linux/slab.h>
-> +#include <linux/sort.h>
-> +#include <linux/types.h>
-> +#include <sound/tlv.h>
-> +
-> +struct snd_soc_gain_point {
-> +	u32 io_val;
-> +	int gain_db;
-> +};
-> +
-> +struct snd_soc_gain_range {
-> +	unsigned int nb_points;
-> +	struct snd_soc_gain_point min;
-> +	struct snd_soc_gain_point max;
-> +};
-> +
-> +struct snd_soc_gain_ranges {
-> +	unsigned int nb_ranges;
-> +	struct snd_soc_gain_range *tab_ranges;
-> +};
-> +
-> +static inline void snd_soc_gain_range_order(struct snd_soc_gain_range *range)
-> +{
-> +	if (range->min.gain_db > range->max.gain_db)
-> +		swap(range->min, range->max);
-> +}
-> +
-> +static inline int snd_soc_gain_range_cmp(const void *a, const void *b)
-> +{
-> +	const struct snd_soc_gain_range *ra = a, *rb = b;
-> +
-> +	/* Ranges a and b don't overlap. This has been already checked */
-> +	return ra->min.gain_db - rb->max.gain_db;
-> +}
-> +
-> +static inline int snd_soc_gain_check_new_range(const struct snd_soc_gain_range *new_range,
-> +					       const struct snd_soc_gain_range *tab_ranges,
-> +					       unsigned int nb_ranges)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < nb_ranges; i++) {
-> +		/* Check for range overlaps */
-> +		if (new_range->min.gain_db >= tab_ranges[i].min.gain_db &&
-> +		    new_range->min.gain_db <= tab_ranges[i].max.gain_db)
-> +			return -EINVAL;
-> +
-> +		if (new_range->max.gain_db >= tab_ranges[i].min.gain_db &&
-> +		    new_range->max.gain_db <= tab_ranges[i].max.gain_db)
-> +			return -EINVAL;
-> +
-> +		if (new_range->min.gain_db <= tab_ranges[i].min.gain_db &&
-> +		    new_range->max.gain_db >= tab_ranges[i].max.gain_db)
-> +			return -EINVAL;
-> +	}
-> +	return 0;
-> +}
-> +
-> +static inline int snd_soc_gain_ranges_parse(struct device *dev,
-> +					    struct snd_soc_gain_ranges *ranges,
-> +					    const char *ranges_property,
-> +					    unsigned int max_io_val,
-> +					    unsigned int *kctrl_max,
-> +					    unsigned int *kctrl_val)
-> +{
-> +	struct device_node *np = dev->of_node;
-> +	struct snd_soc_gain_point first_point;
-> +	struct snd_soc_gain_range *range;
-> +	unsigned int i;
-> +	int ret;
-> +	u32 u;
-> +	s32 s;
-> +
-> +	ret = of_property_count_u32_elems(np, ranges_property);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* The ranges array cannot be empty */
-> +	if (ret == 0)
-> +		return -EINVAL;
-> +	/* One range is composed of two (I/O value, gain) points. */
-> +	if (ret % 4)
-> +		return -EINVAL;
-> +
-> +	ranges->nb_ranges = ret / 4;
-> +	/* The worst case is one range per possible I/O value */
-> +	if (ranges->nb_ranges > max_io_val + 1)
-> +		return -EINVAL;
-> +
-> +	ranges->tab_ranges = devm_kzalloc_objs(dev, *ranges->tab_ranges,
-> +					       ranges->nb_ranges);
-> +	if (!ranges->tab_ranges)
-> +		return -ENOMEM;
-> +
-> +	*kctrl_max = 0;
-> +	for (i = 0; i < ranges->nb_ranges; i++) {
-> +		range = &ranges->tab_ranges[i];
-> +
-> +		ret = of_property_read_u32_index(np, ranges_property, i * 4, &u);
-> +		if (ret)
-> +			return ret;
-> +		if (u > max_io_val)
-> +			return -EINVAL;
-> +		range->min.io_val = u;
-> +
-> +		ret = of_property_read_s32_index(np, ranges_property, i * 4 + 1, &s);
-> +		if (ret)
-> +			return ret;
-> +		range->min.gain_db = s;
-> +
-> +		ret = of_property_read_u32_index(np, ranges_property, i * 4 + 2, &u);
-> +		if (ret)
-> +			return ret;
-> +		if (u > max_io_val)
-> +			return -EINVAL;
-> +		range->max.io_val = u;
-> +
-> +		ret = of_property_read_s32_index(np, ranges_property, i * 4 + 3, &s);
-> +		if (ret)
-> +			return ret;
-> +		range->max.gain_db = s;
-> +
-> +		if (i == 0)
-> +			first_point = range->min;
-> +
-> +		snd_soc_gain_range_order(range);
-> +
-> +		ret = snd_soc_gain_check_new_range(range, ranges->tab_ranges, i);
-> +		if (ret)
-> +			return ret;
-> +
-> +		range->nb_points = abs_diff(range->min.io_val, range->max.io_val) + 1;
-> +		*kctrl_max += range->nb_points;
-> +	}
-> +	*kctrl_max -= 1;
-> +
-> +	sort(ranges->tab_ranges, ranges->nb_ranges, sizeof(*ranges->tab_ranges),
-> +	     snd_soc_gain_range_cmp, NULL);
-> +
-> +	/* Keep the first point in the property as the initial gain. */
-> +	*kctrl_val = 0;
-> +	for (i = 0; i < ranges->nb_ranges; i++) {
-> +		range = &ranges->tab_ranges[i];
-> +
-> +		if (range->min.io_val == first_point.io_val &&
-> +		    range->min.gain_db == first_point.gain_db)
-> +			break;
-> +
-> +		*kctrl_val += range->nb_points;
-> +
-> +		if (range->max.io_val == first_point.io_val &&
-> +		    range->max.gain_db == first_point.gain_db) {
-> +			(*kctrl_val)--;
-> +			break;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
-> +					       unsigned int kctrl_val)
-> +{
-> +	unsigned int index = kctrl_val;
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < ranges->nb_ranges; i++) {
-> +		const struct snd_soc_gain_range *range = &ranges->tab_ranges[i];
-> +
-> +		if (index < range->nb_points)
-> +			return range->min.io_val <= range->max.io_val ?
-> +			       range->min.io_val + index :
-> +			       range->min.io_val - index;
-> +		index -= range->nb_points;
-> +	}
-> +
-> +	WARN(1, "kctrl_val %u out of ranges\n", kctrl_val);
-> +	return ranges->tab_ranges[ranges->nb_ranges - 1].max.io_val;
-> +}
-> +
-> +static inline unsigned int *
-> +snd_soc_gain_ranges_alloc_tlv(const struct snd_soc_gain_ranges *ranges)
-> +{
-> +	unsigned int index = 0;
-> +	unsigned int *tlv;
-> +	unsigned int *t;
-> +	unsigned int i;
-> +
-> +	tlv = kzalloc_objs(*tlv, 2 + ranges->nb_ranges * 6);
-> +	if (!tlv)
-> +		return NULL;
-> +
-> +	t = tlv;
-> +	*t++ = SNDRV_CTL_TLVT_DB_RANGE;
-> +	*t++ = ranges->nb_ranges * 6 * sizeof(*tlv);
-> +	for (i = 0; i < ranges->nb_ranges; i++) {
-> +		const struct snd_soc_gain_range *range = &ranges->tab_ranges[i];
-> +
-> +		*t++ = index;
-> +		index += range->nb_points;
-> +		*t++ = index - 1;
-> +		*t++ = SNDRV_CTL_TLVT_DB_MINMAX;
-> +		*t++ = 2 * sizeof(*tlv);
-> +		*t++ = range->min.gain_db;
-> +		*t++ = range->max.gain_db;
-> +	}
-> +
-> +	return tlv;
-> +}
-> +
-> +#endif /* __SND_SOC_CODECS_GAIN_RANGES_H */
-> diff --git a/sound/soc/codecs/simple-amplifier.c b/sound/soc/codecs/simple-amplifier.c
-> index 0df04c6cf386..f5969df728e8 100644
-> --- a/sound/soc/codecs/simple-amplifier.c
-> +++ b/sound/soc/codecs/simple-amplifier.c
-> @@ -12,15 +12,14 @@
->  #include <linux/bitmap.h>
->  #include <linux/bits.h>
->  #include <linux/gpio/consumer.h>
-> -#include <linux/math.h>
->  #include <linux/minmax.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
->  #include <linux/regulator/consumer.h>
->  #include <linux/slab.h>
->  #include <sound/soc.h>
-> -#include <linux/sort.h>
-> -#include <sound/tlv.h>
-> +
-> +#include "gain-ranges.h"
->  
->  struct simple_amp_single {
->  	struct gpio_desc *gpio;
-> @@ -29,22 +28,6 @@ struct simple_amp_single {
->  	const char *control_name;
->  };
->  
-> -struct simple_amp_point {
-> -	u32 gpio_val;
-> -	int gain_db;
-> -};
-> -
-> -struct simple_amp_range {
-> -	unsigned int nb_points;
-> -	struct simple_amp_point min;
-> -	struct simple_amp_point max;
-> -};
-> -
-> -struct simple_amp_ranges {
-> -	unsigned int nb_ranges;
-> -	struct simple_amp_range *tab_ranges;
-> -};
-> -
->  struct simple_amp_labels {
->  	unsigned int nb_labels;
->  	const char **tab_labels;
+> -----Original Message-----
+> From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+> Sent: 23 October 2026 17:48
+> Subject: [PATCH v9 00/10] drm: renesas: rz-du: Add RZ/G3E support
+>=20
+> Dear All,
+>=20
+> This patch series adds DU/DRM support for the 2 Display Units (DUs) inter=
+face found on the
+> Renesas RZ/G3E SoC.
+>=20
+> RZ/G3E SoC has 2 LCD controller (LCDC0 and LCDC1), both are composed of F=
+rame Compression
+> Processor (FCPVD), Video Signal Processor (VSPD), and Display Unit (DU).
+>=20
+> LCDC0 is connected to LVDS (single or dual channel) and DSI.
+> LCDC1 is connected to LVDS (single ch), DSI, and GPIO (Parallel I/F).
+>=20
+> Kind regards,
+> Tommaso
+>=20
+> v8->v9:
+>  - Rebased on top of next-20261022
+>  - PATCH 1/10: Step back to v5 -> 2 du model du0 and du1. + added refusal=
+ of
+>    port3 for others SoCs and adjusted order and ports description.
+>    v5:
+> https://lore.kernel.org/all/ca022fdbba5236c36e0cb3095db4c31e8e0cb1b8.1770=
+996493.git.tommaso.merci
+> ai.xr@bp.renesas.com/
+>  - PATCH 3/10: Dropped the vsp_pipe bounds check in rzg2l_du_crtc_create(=
+) and the
+>    now unused num_planes field, aligning with rcar_du_crtc_create().
+>  - PATCH 9/10: Added newly architetture support creating an ad hoc compon=
+ent
+>    driver for RZ/G3E display subsystem that embed the 2 du instances
+>    into single drm device.
+>  - PATCH 10/10: Split du into du0 and du1 node and added newly
+>    display_subsystem node.
+>  - Improved cover letter.
+>=20
+> v7->v8:
+>  - Rebased on top of next-20260827 + [1].
+>  - Improved cover letter.
+>  - Modelled using ports/port instead of port/ep.
+>  - PATCH 01/9: Add RZ/G3E support on top of [1] using R-Car like architec=
+ture,
+>    improved commit msg and commit body.
+>  - PATCH 08/9: Use R-Car like architecture for RZ/G3E and added
+>    mode_clock_min, mode_clock_max for parallel output, improved commit ms=
+g
+>    and commit body.
+>=20
+> v6->v7:
+>  - Rebased on top of next-20260605
+>  - Splitted the original series into smaller chunks for easy review and e=
+asy
+>    merging. The original series is available here:
+>    http://lore.kernel.org/all/cover.1775636898.git.tommaso.merciai.xr@bp.=
+renesas.com/
+>  - PATCH 01/13: Collected LPinchart tag. Removed wrong fixes tag.
+>  - PATCH 02/13: Rebased on top of [1]. Use single DRM device aggregating
+>    both DU instances (1 DU dt node), modelling single port for each DU0,
+>    DU1 and multiple endpoints for outputs.
+>  - PATCH 12/13: Removed feature flag usage, rebased on top of T2H/N2H LCD=
+C series [1]
+>    Reworked commit body as now outputs routing is based on endpoint id
+>    instead of port number. Fixed rzg2l_du_r9a09g047_info instead of
+>    rzg2l_du_r9a09g047_du_info.
+>    Added bump of RZG2L_DU_MAX_CRTCS and RZG2L_DU_MAX_VSPS to 2.
+>=20
+> v5->v6:
+>  - Rebased on top of next-20260406
+>  - PATCH 1: Fixed rzv2h_cpg_plldsi_smux_clk_register() removed u8 width, =
+mask
+>    variables and replaced with direct use of smux.width and clk_div_mask(=
+smux.width).
+>  - PATCH 9: New patch.
+>  - PATCH 10: Extend patternProperties from "^port@[0-1]$" to "^port@[0-3]=
+$" and
+>    explicitly disable port@2 and port@3 for existing SoCs that do not exp=
+ose
+>    them. Reworked ports numbering + improved/fixed ports descriptions in =
+the
+>    bindings documentation. Improved commit body.
+>  - PATCH 15: Aligned ports numbering with the bindings changes.
+>  - PATCH 20: Update ports numbering accordingly to the latest DT bindings=
+.
+>=20
+> v4->v5:
+>  - Rebased on top of next-20260211
+>  - PATCH 9: Dropped renesas,id property.
+>  - PATCH 10: Collected tag.
+>  - PATCH 14: Fixed RG2L_DU_FEATURE_SMUX2_DSI_CLK to RZG2L_DU_FEATURE_SMUX=
+2_DSI_CLK
+>              Added features field documentation.
+>  - PATCH 19: Rename du0_out_dsi0 into du0_out_dsi.
+>              Rename du1_out_dsi0 into du1_out_dsi.
+>              Drop renesas,id entry from DU nodes.
+>  - PATCH 20: Use DU0 -> DSI instead of DU1 -> DSI.
+>=20
+> v3->v4:
+>  - Rebased on top of next-20260130
+>  - PATCH 1: Fixed build error: https://lore.kernel.org/oe-kbuild-all/2026=
+01311423.gWtJuxiU-
+> lkp@intel.com/
+>=20
+> v2->v3:
+>  - PATCH 1: Added missing defines for duty num/den.
+>=20
+> v1->v2:
+>  - Rebased on top of next-20260129.
+>  - PATCH 1: Added rzv2h_cpg_plldsi_smux_{get,set}_duty_cycle clock
+>    operations to allow the DRM driver to query and configure the
+>    appropriate clock path based on the required output duty cycle.
+>    Updated commit message accordingly.
+>  - PATCH 2-5: Collected tags.
+>  - PATCH 6: Moved clk_ids to match enum order.
+>  - PATCH 7: Collected GUytterhoeven tag. Fixed "dsi_0_vclk2" position
+>    to match order.
+>  - PATCH 8: Collected GUytterhoeven tag.
+>  - PATCH 9: Use single compatible string instead of multiple compatible
+>    strings for the two DU instances, leveraging a 'renesas,id' property
+>    to differentiate between DU0 and DU1. Updated commit message.
+>  - PATCH 10: Removed oneOf from clocks property, which is not sufficient
+>    to differentiate between RZ/G3E, RZ/V2H(P) and RZ/G2L. Use the already
+>    existing vclk instead of vclk1 for RZ/G3E DSI bindings. Updated allOf.
+>  - PATCH 14: Instead of using clk-provider API to select the right parent
+>    clock, just set the correct duty cycle based on the output. Updated
+>    commit message accordingly.
+>  - PATCH 15-16: Collected tags.
+>  - PATCH 17: Squashed fcpvd0 and fcpvd1 patches into a single patch.
+>    Collected tags.
+>  - PATCH 18: Squashed vspd0 and vspd1 patches into a single patch.
+>    Collected tags.
+>  - PATCH 19: Reworked DU nodes to use single compatible. Use vclk instead
+>    of vclk1 for DSI Node and set to the right position.
+>  - PATCH 20: Fixed: dsi, du and adv7535 are part of the R9A09G047E57
+>    SMARC SoM board then add entries in the rzg3e-smarc-som.dtsi instead
+>    of using the r9a09g047e57-smarc-du1-adv7535.dtsi.
+>=20
+> Tommaso Merciai (10):
+>   dt-bindings: display: renesas,rzg2l-du: Add support for RZ/G3E SoC
+>   dt-bindings: display: Document Renesas RZ/G3E display subsystem
+>   drm: renesas: rz-du: vsp: Keep the planes in the VSP
+>   drm: renesas: rz-du: Reference the DRM device by pointer
+>   drm: renesas: rz-du: Count all registered encoders for the possible
+>     clones
+>   drm: renesas: rz-du: Split the mode setting initialization
+>   drm: renesas: rz-du: Make the CRTC index relative to the DRM device
+>   drm: renesas: rz-du: Share the encoder of an output driven by several
+>     DUs
+>   drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU support
+>   arm64: dts: renesas: r9a09g047: Add DU{0,1} and display subsystem
+>     nodes
+>=20
+>  .../renesas,r9a09g047-display-subsystem.yaml  |  44 ++++
+>  .../bindings/display/renesas,rzg2l-du.yaml    |  28 ++-
+>  MAINTAINERS                                   |   1 +
+>  arch/arm64/boot/dts/renesas/r9a09g047.dtsi    |  80 ++++++
+>  drivers/gpu/drm/renesas/rz-du/Makefile        |   1 +
+>  drivers/gpu/drm/renesas/rz-du/rzg2l_du_crtc.c |   6 +-
+>  drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c  | 108 ++++++--  drivers/gp=
+u/drm/renesas/rz-
+> du/rzg2l_du_drv.h  |  21 +-  .../gpu/drm/renesas/rz-du/rzg2l_du_encoder.c=
+  |  23 +-
+>  .../gpu/drm/renesas/rz-du/rzg2l_du_encoder.h  |   1 +
+>  drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c  |  60 +++--
+>  drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.h  |   3 +
+>  .../drm/renesas/rz-du/rzg2l_du_subsystem.c    | 231 ++++++++++++++++++
+>  drivers/gpu/drm/renesas/rz-du/rzg2l_du_vsp.c  |  23 +-  drivers/gpu/drm/=
+renesas/rz-
+> du/rzg2l_du_vsp.h  |  10 +-
+>  15 files changed, 564 insertions(+), 76 deletions(-)  create mode 100644
+> Documentation/devicetree/bindings/display/renesas,r9a09g047-display-subsy=
+stem.yaml
+>  create mode 100644 drivers/gpu/drm/renesas/rz-du/rzg2l_du_subsystem.c
+>=20
+> --
+> 2.54.0
 
-Why not also moving simple_amp_labels to the common part and its
-parser (simple_amp_parse_labels())?
 
-This will allow to benefit of the support for label in
-simple_amp_multi_add_kcontrol().
+I am happy with your series, as you have addressed Laurent's review comment
+about dynamically switching the DSI output from one LCDC controller to the
+other using a single DRM device. The binding has also been reviewed by a DT
+maintainer.
 
-IHMO, simple_amp_multi_add_kcontrol() can be generic.
+If there are no other comments, I plan to merge the next series once it is =
+posted.
 
-Best regards,
-Hervé
+Cheers,
+Biju
