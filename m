@@ -1,70 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520770;
-	b=v8yC3v1ughzjS+dmW4OiR2vPyhd73h/XXkus6ReObZYSbf4gD7aeySJ/rhsU4J4e4s3E
-	 PT9U2fTV/RSQ0S/ajju+6Jv/KT0/SU7JSJEKuqTtmMRR6Qi0VIRwbHqOe09ThZkT/D4Zr
-	 7Vt8NdhJd2feVSsCYBj0dn+980E0G+9TqJU0ZDk1ul6VM/RWt1oU5u9GA0zK4Kp6eIo7w
-	 rM5yPquvAi+y4Xa5wykUH/mYgkqHFgABxUPwSl2QTeBrikO+MrfN6G24SuqlKrnpSXDL4
-	 wOY/vvfq3pYO+Fh7dLZmcTqqMAH+vE2IFhxoufin1boWW74VMSxXkFcDU1u1Y9baxDA==
+	t=1797520873;
+	b=NYaAL2jFkZ7wJeGTyd1z/U4kR0cIC9/44r2lhZj6YIDstmFZ9qbid10MIyYHWKEI4DRP
+	 r2loNtrUNI8pP6kA+l+TjY3DZmL0beo3hqzaqGRVWdg5pW76Tvmr2DY0VwNYE/vFLw/Mv
+	 tvYlHd/ZGpLvYD4zhna+LRGlrVq851HU6W7bG5q4nUoK8E9QrzL+ehd6O48zUEFZH8udA
+	 5jB38UZT50TN/sGOa4FoCg9Jb1zLKRMrKDKF5gga2BY8ICA1BXUSrwCgRVNVKddsFj7s3
+	 tvxtmh6OY4hz0Sw01P4JLIRz4BvfaEFo/1qMQHtRUrySjWm1Cp7BecITK2noAjqNseA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520770;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=O/39WhtgIUPIKhMVmN5HBkv0WcxUbSn53+afeef2Pp4=;
-	b=qYnJeXUJeuSLgGrRIE0AZcDfYkmZq/zNRBS1a/dxGGAYkwXdhmd9GkbWDFvlq3rzyw1Z
-	 vj9MtDWvon6ADK59Oa9fcUHlYyZxumcMvxmSE6Ow2u9S9mQYCdW6NYOncuicNUTE3Ee0p
-	 vaPpG1EbP299iBWNusVMA3AMESEpdFoWsn67WH7YAQxGlvGJ7mtqQgozTqOpuBMJfc8Ty
-	 AbAgVNvxoxVabCisgsFSI/C/dMiL33SYf2iYiP69mew9OIKbZKcnMUmbc328sWiOtbU6X
-	 aN0HnttGjXa69EL8wW58cPOyvoA830YOoNmf80S7j/SEOR27+wkqTNbltHqqPNtXUrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520873;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=h6nF5ru4MJnM4WROyCJPD25EFTFSZv1g1hp15jLcJtc=;
+	b=0F2ZR6cTA2KdaIb6/l2M5V2QRJiWY5zIxRPXwIRZSew36S2rBkYcphK1q16BGbD8yBzF
+	 Gu4RPjM5jqL7JeECx9NNp6xKDWKukpA9oVi7pKMVzQG1X44hHfbO5+HCTp6NhPb22WIaV
+	 vQppFyzXbMtd126rddQHTZn+58LOdFHn1jYUHOJ1GrzmxDv3jmliArOBNZhLZKG7pETDa
+	 IWfgz3tmIwboxIh4owg8WdogSSevWibKhuV0bovLoU/8e5ZygsW51Mcd/bCN+Ao5jZfeK
+	 U8uuxlw9WplKd4o855QDpDKNzSuBLMrCXjySeGaw9oT7DwRqZE5KDbU3aGT3jtzw3KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf48TwsD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="S/EmkARL";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E83606A31D;
-	Thu, 17 Dec 2026 15:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F83E606A323;
+	Thu, 17 Dec 2026 15:21:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F83E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf48TwsD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A78071F000D9;
-	Thu, 17 Dec 2026 15:19:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520769;
-	bh=O/39WhtgIUPIKhMVmN5HBkv0WcxUbSn53+afeef2Pp4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Nf48TwsD5/mFFSvgQe+2UY/EvHLBj49zC99jkWNzRJfTtJEuUspHiLSN0zJIKkh+m
-	 zIBSfVV89nnjvCqarj/20By9objG4OKkbRXhxcPS727FDIbYN6wSnAzaYyjRL9SECp
-	 iBwGe2aufg26OLGDyvo0pPaVdH/rNBVaBu2hSNlkOYgdlsWWAeh+WDmhs8rpKEv+V1
-	 Fufdk8j4nEqN9y3LjBykhqLtAS4BN8hTboaZM4b/eZGiM2fe2gUTr20l9Ye2PFeDXs
-	 /1vw2KZG+VT1MX0F/P35hsVeRfLEuxpzSZoCoJXEq0/fpE21yo0YOnnW/7OAiouH/0
-	 cirOOnpPlxqAQ==
-Date: Thu, 17 Dec 2026 15:19:22 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-Cc: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jiaxin Yu <jiaxin.yu@mediatek.com>,
-	Shane Chien <shane.chien@mediatek.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
-	Stephan Gerhold <stephan@gerhold.net>
-Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
-Message-ID: <a519d763-dc53-4361-ae31-5fd00d7d1e28@sirena.org.uk>
-References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
- <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
- <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
- <4f4210fc-1003-455a-8059-c9130548a47d@sirena.org.uk>
- <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S/EmkARL
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A1AC51A1AFA;
+	Thu, 17 Dec 2026 15:21:11 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 74D22604ED;
+	Thu, 17 Dec 2026 15:21:11 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 739F1103C1F37;
+	Thu, 17 Dec 2026 16:21:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797520870; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=h6nF5ru4MJnM4WROyCJPD25EFTFSZv1g1hp15jLcJtc=;
+	b=S/EmkARLQ5zZCSpQBU8gmjrGSUm1wmIBfltusSPD2MgRTb195lzLO0IbtKNd+9jtfTuF9w
+	4EUpE+Ywwu6R1S7RhZG7Equn7h1S2EOnveJBk1vj4UWScTEadgKMwF8ggr7xW83IAjjFCZ
+	dXBVHthrbPbvOziEjD3OTFKFGngTvkDW7yClyomqP8tc3+hFcWJPkZ+gGEdSRxNcEm0CFT
+	o0CrzpTCH4aHrfbQDZAwPvakuLJoVWwfC7DgkuaGua2sjsW9Unb9ApNCZIP+EbDGXSJfR8
+	Zdx1Fpc3hjcj30I1IfjxX3PYFpUBhh0ek7arqIsYLF2uiWtc8vFuWUztX+VIPg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>,
+  alex.aring@gmail.com,  linux-wpan@vger.kernel.org,  pabeni@redhat.com,
+  edumazet@kernel.org,  andrew+netdev@lunn.ch,  davem@davemloft.net,
+  linux-kernel@vger.kernel.org,  michael.hennerich@analog.com,
+  horms@kernel.org,  netdev@vger.kernel.org,  kuba@kernel.org
+Subject: Re: [PATCH wpan v2 3/3] mac802154: Hold the RTNL while the scan
+ worker restarts the device
+In-Reply-To: <CA+X8SdiyX-zGXcr0CL3aq22jyZXbN-=1UZ1OQAA5JEPi=LcUow@mail.gmail.com>
+	(Wong Steve's message of "Thu, 17 Dec 2026 20:45:10 +0800")
+References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
+	<20261214-wpan-v2-3-c4688fefa57a@gmail.com>
+	<87bj6l9tr1.fsf@bootlin.com>
+	<CA+X8SdiyX-zGXcr0CL3aq22jyZXbN-=1UZ1OQAA5JEPi=LcUow@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 17 Dec 2026 16:21:04 +0100
+Message-ID: <874iccdjbz.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,64 +78,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="f7BETzq9hka9Vaky"
-Content-Disposition: inline
-In-Reply-To: <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
-X-Cookie: You are magnetic in your bearing.
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
+On 17/12/2026 at 20:45:10 +08, Wong Steve <shyckless@gmail.com> wrote:
 
---f7BETzq9hka9Vaky
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+>  Hi Miqu=C3=A8l,
+>
+>   Thanks for the reviews.
+>
+>   On 3/3, I looked at waiting for the worker in the cleanup, but I don't
+>   see how to do it there.
+>
+>   mac802154_scan_cleanup_locked() is reached from
+>   mac802154_abort_scan_locked(), and both callers of that, the
+>   nl802154 abort_scan op and mac802154_slave_close(), already hold the
+>   RTNL when they get there. So the cleanup cannot wait for the worker
+>   before the RTNL is taken. Waiting with the RTNL held, for example with
+>   cancel_delayed_work_sync(), would deadlock, because the worker takes
+>   the RTNL itself to set the channel and to start the device again. It
+>   already did that before this patch.
+>
+>   The worker also calls mac802154_scan_cleanup_locked() itself when the
+>   scan ends, so a wait in there would have to skip that case.
+>
+>   The patch does not hold the RTNL over the whole worker. It takes it
+>   before drv_stop() and drops it after drv_start(), so it only covers
+>   the stop, set_channel and start sequence, where the worker already
+>   took it twice before. Sending the beacon request and waiting for the
+>   next channel still run without it.
+>
+>   Did I miss a way to do the wait there?
 
-On Wed, Dec 16, 2026 at 07:56:00PM +0100, David Heidelberg wrote:
-> On 16/12/2026 17:29, Mark Brown wrote:
+It's a complex situation. I understand there are downsides to the
+current situation, but I haven't invested time in searching for a
+solution myself. LLMs help a lot but tend to paper over the bugs rather
+than fixing them, and I believe here it is one of these cases where the
+locking is not ideal, but this patch makes it worse.
 
-> > Please delete unneeded context from mails when replying.  Doing this
-> > makes it much easier to find your reply in the message, helping ensure
-> > it won't be missed by people scrolling through the irrelevant quoted
-> > material.
-
-> I did. Maybe not all of it, but partly I did.
-
-No, for example you didn't comment on the Kconfig at all but you left
-all the changes in Kconfig in the context.  There were also well over a
-hundred lines including quite a few entire functions between your
-comment on tfa9873_parse_container() and whatever was before it.
-
-> I think this is second time I'm receiving this, and I would suggest
-> proposing actionable solution to this than removing of hundreds of line by
-> hand (as I do now).
-
-That is exactly what you should be doing, yes.  Some judgement is
-required.
-
-> Maybe we could use Forgejo/Gitlab or another solution, which doesn't, by
-> default, suggest to sent in a reply all hunk?
-
-No, this has been discussed countless times before.
-
-> Or do you have some good plugin for Thunderbird to handle this, instead of
-> manually deleting part I reply to?
-
-I'd expect that just selecting text as you read through the mail should
-work well, it seems to for me.  I'd guess some LLM thing might be able
-to do an OK job, though there's obvious risks with that approach?
-
---f7BETzq9hka9Vaky
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj/XoACgkQJNaLcl1U
-h9DcNQf/WH6gMZ7QTnR/knTiZShByc7IvIKwyH6LBR+Z2HH9lE+xQ1Ow2Ahk/RZl
-LvDgR/1tQv7mdAekhnZhMQyVDBG6ZJd93Hu09S9dfgvQLHipvOBXDjkjKBT7ufqi
-wl0NW+6zJ7VhBmxDKfNWPNDjVp1oST7A0q19gt2d6GCHn10Qp6tulhE6kPaybFef
-4F6AJZ4Iq8WpXKrziXH7jFraSLc9BABxdTha1W52riWKge00Wvf9hIZHnogz+Vmd
-e43CD3+qhIG80YOGpL7TK+d7goTOYb2ZH/qXHqnFhFJ23THKomNcwBDaYfiC102+
-rEUn+ZsmFFPEg1xrx+lqgjtxolcjVA==
-=R47A
------END PGP SIGNATURE-----
-
---f7BETzq9hka9Vaky--
+Thanks,
+Miqu=C3=A8l
