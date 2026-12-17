@@ -1,89 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509909;
-	b=ctpG/yCziJIX5uL0Q/X3WZAo4dnPBdaeTOA6Ea5C3NIMJs8E7EFwhtKRzJREjvi/8CVo
-	 huClFEVlkbKu9gxuyyhpCRY33xTsGF4y98XZXMnBcyFlMxvJDDZz1195laZAReyyiYj8l
-	 TRYqFF2FoSBZyOr86COa/3nAOBHmLN6mVm23pCI2JGIOza1Bxc8mNhZy6RjiMTDZn21jA
-	 oqSMNQjeqME5IUHfV+437rK4HP3Ft+38TRj6TVRSU2XY8l5e/PnrrsQ8eG9m06uM7ih+M
-	 sdjXJnAmElg2PXofQ7xHbmn2OuE5Bu6IzdU438wEapcCnr1g3XR3RVBKOeFTBR1GGiA==
+	t=1797509989;
+	b=chjvGZ9D3AKHFr8be1kBajQjH+QKvZdRRIIZ68YWE+JVn//Mi9oNc329KwLoawhIvNzF
+	 Tsejr/IcvuMiMKLFvvvb5a/jF1muf8UJPLE8Px1EbVwjn0KY3tOa9Y2e8ex4ytS7Qy/P5
+	 XSSq+pjIs2ZHSVPbWQcMt19Bbv1MUBuRsG93I4nZqON1Q50uBNUIh8sGmwZ4sSMLJXIfp
+	 B4gUSbQDBLWUhd6iIvl02q23VrWxjw1ES4ywMBg3BTrahekZ09swMrbVLxPxLIfrftdFO
+	 3Z/0aZDyzAFd/ujgDnkSFg25chBim2Ca4Gx076QwRq1/pgD4ViBZ8NQR6v8FXUpN4NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=y9VAT5lJ2NBFMXCrliJk3IOj1Hb7FODqY8ftWe4f9bM=;
-	b=LWxz8iSd9Sp4s5Fl4ssFe5x4IDIlrcWhN6qg0Ct5IOkFT4yH3muISZiVDVgIPT19tfIM
-	 e2+2wpsmcRGefINF6jXwdElYtFeEO37oicLAbaCyXlwLEWPJhh1s5Gh1S+nqUtN3C8VNQ
-	 NTybqVKVmWHRq7JdsGEjuXYIbLdAVM28+0KpQ0o9hU6qc9iJ7agxIg6D4PdvuxMlmkeyP
-	 Dfv10AI0rbUARP9kGdAo55BcBfFP0EkfkRN0huiMRiGadBD2n8/R3RvI9NhW3ALDScbOg
-	 yw6wK1IAsbmf+sh/vAlAYx5Olk4oJ5X+N0i16Vf76f82B5WD4t7sUalMMSbslqipYTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509989;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
+	 X-Spam-Flag:UI-OutboundReport;
+	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
+	b=zWpZynNxYANVbTUbcyt0t1QsmCbXKOX4J4mI11JteJBE0gTrxOgB1ZsJjzUhxQx3qViK
+	 6viCFCkt1VzJIkOfk6WV3BphS9ADuInQPVVKujZN/QfzbjnsLyznCzZ8feF0b/AP/S0GN
+	 zxdMLec5Q3ye54TLe6est7op/LvfAQDB1Ansr9Izq+V7PbOf17iVOf3phWwVSH/8/L8WZ
+	 6mmQsAoULMPoPkZ7ZQZVdaMrO+569tUK/CnYqsmHWg/Vigo7k2M1pMZQkWjimEPgexh3S
+	 hGBF1fa9FdioCZDYu13/hWOTOYDNnytjVDXr+QD2Qx0Pk0mSFAUk1FtuYMdRZ8ZGPPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yty1Ycmc;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lucasjacques.com;
+	spf=pass smtp.mailfrom=lucasjacques.com;
+	dkim=pass header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE;
+	arc=none smtp.remote-ip=212.227.126.133
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF39B606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:18:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF39B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C77A606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C77A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucasjacques.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucasjacques.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yty1Ycmc
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so651891a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:18:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797509908; x=1798114708; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y9VAT5lJ2NBFMXCrliJk3IOj1Hb7FODqY8ftWe4f9bM=;
-        b=yty1Ycmcsl3vsT9fBFqJW/ums8d9vF4dSknHnUcnotTK4g6xLCA7vaNdCCe+1WfaZi
-         b6Jj1RJNI11uBUqPYuGdBb3pR3ZA1rgk7jFrCk7IPslBHbv+GIpG6Uf++PQ825YLS9Jz
-         PouART2pKCM7UX7GrPNEfvCq1xk0z0RHQXcj/uBvoQKcIOAv/6MpS272Hm9gXQS8egAZ
-         JjFJi+XYowqIcleVIWUDpSSbDM5kGIvVWXeTl76WkKKAKZRmqz2sTi+VkN5Oo6eSTBsK
-         xIon2RjEu9YaB4lobijq93a65ItRJaCw4yx6DHRFOviwOy18RMHHYrQiHzdpdbQdjthk
-         WyqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509908; x=1798114708;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y9VAT5lJ2NBFMXCrliJk3IOj1Hb7FODqY8ftWe4f9bM=;
-        b=LLBtMOeuJHF5pqt7gk3s+CxwuEjvhGR/UNO8tamcLWh8571jeTkNlI7pUXJLGMF8EM
-         O0b+wqOXPFpM/P4FKwJhfcDqa3/Y4LSTn4Db05wN/UBzHKYOv6LNjAK9pS+NvnxnZN9J
-         lTLpIcg9Uf0O27rcknjEDgWyFsQCilfSIhOfj9HzpCp/FqkMcxvjG58gEVM2iJAXJmLu
-         uAay85t200dmoaWevKGnXRDYKMdXZL/CwbO61njvadZKKj1A4eQnVgAZ2/TS3IUbTuFU
-         4NFvVpWgc+/YNCx97zC53eQOmaSLmPlW7RNUNzqI9L4WObV0CfVuSKdT7TFimbaO2Svv
-         Bo4w==
-X-Gm-Message-State: AB4q+uGlfqQxSrenD6GtqF5UWpNfNXzBk9/q9OcLDiHqTTloajpVAJmx
-	wAPCMxBSNJPCVsP8Qr7YALWtkX5gdhZMpAB29rA+nGXGNNn5BHtbJz97WmZ3HhFNtoD6Fg==
-X-Gm-Gg: AZFdTZdkY/MRnMS5pt+cOkQq2TNoQC7f3wRavnpzTlB6JNCDIAzW1md/4UgGDoijrue
-	lzJD4KXBQEpcChnn27nO785tkXZ3Hpg5EUVTUL6C9JWg75MwVCIyR/z53xEU5rJuyq1M+C3R2eK
-	s64dJobN1JrV8egtbSDGbqq8EPw303uPMjU1zVByiPPcg8cbpcXEhyTbHlxt4NtaiRytOuueri7
-	8PxvPusVMqGmIXxJER3GLSICaCyDqRghDWtJeP1AVartLB2RbHNB77Fcc1kG5dTmhqNKGinQGNG
-	7GPXCTn8x/J58WQK9RihpFOrjercYAj4cEz5w/zh+P/7To5QGnsopgGI34/fJRu3oxHXSCSaKq6
-	R3MAqpjTPxqMjk05y4cvPLhfOi/Yb43d5QJFdmQgSG/lClR81tQdVIMjO9UHd+uxpqopwKmPNv5
-	jUTahiS1AXo8Kv8fmvoG4GLnwAfxRo71VVPOiElbz+KTUJECNn5Gq+ZtwxzHO4HrYncIdFaIBNG
-	x5fn+GOXOExvo7WKc2usev2KLqTNmPagRgAAS/h68YpMpJMC3O3tS9u+Gha1ZB4DrJ2MbBPvM69
-	RSJ8zzAreTPnN0q/1fY8O3CLTqnYXL47McjXlWGAMC8=
-X-Received: by 2002:a05:6a21:e08a:b0:424:f464:c4c3 with SMTP id adf61e73a8af0-429e89a6c18mr1813988637.30.1797509907606;
-        Thu, 17 Dec 2026 04:18:27 -0800 (PST)
-Received: from [30.26.58.38] ([119.147.10.200])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.18.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:18:27 -0800 (PST)
-From: Olice Zou <zoucaox@gmail.com>
-X-Google-Original-From: Olice Zou <olicezou@tencent.com>
-Date: Thu, 17 Dec 2026 20:17:06 +0800
-Subject: [PATCH RFC 5/5] mm: thp: partial: fix some pte leaks of partial
- folio
+	dkim=pass (2048-bit key, unprotected) header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE
+DKIM2-Signature:  i=1; m=1; t=1797509987;
+ mf=PGNvbnRhY3RAbHVjYXNqYWNxdWVzLmNvbT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=lucasjacques.com;
+ s=s1-ionos:rsa-sha256:mvjxfU23RBHO+NdpujUSWOD9qI0z
+   7AZ5ABOolbSFIk+WqjQPC5Yh9tyKpACIlITdOx6tkOpIoKUxvP2yuCWGm79uNbNMeD7dpshHmeI
+   rH+SWO90N0q20MDi8cK30RCV5shot7TKb94JuQbxa6ENDBAsj6fgDx31eBMD0S+Smx/mKGEmKmn
+   t+mNzrJNuuozzhW+hsN4S2gD5FRpu0SPJQqSmH30txskQs4m4QT8ebNrRXrTLVcFUCbqjKrFpnY
+   gcQyNb+sqcut9QFz6xVzIOrM/jzxIbgcWLldayML3FaDK5h5csOy9IyHZ5Wf8ChFOIoGJXqldPC
+   96JaLWA/FbgeRg==;
+Message-Instance:  m=1;
+ h=sha256:
+   XdHuf8+5oO1pU7mYbl6/dVe+/5OyLiXPkJGP8FZxsLo=:
+   Alz8IAtRJWOBq40j2zON5lN2miVaVn1iE/qa4o/+r9U=,
+  sha512:
+   kbvWC1J2QYnwcIGb0v0rlGd8CTNvuEWXalU/xr+X6cSyTyx/CiCsI3BdnPl1BvWMkvTkhE5DT/EolhaU0x3KZg==:
+   YWp5sg/18bYDKYuV6Lhm28RhLgZ4LRToAMpeu+ET4w4fIBHZ6/oYlDlR9Il9+vWoC2ps7bX4oESndzh2VllExg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucasjacques.com;
+	s=s1-ionos; t=1797509973; x=1798114773; i=contact@lucasjacques.com;
+	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=MJHsl5TEHGCuCi5w5QxZ1G5U3NmG2zwcYFEKzX9L5yEVzX/uHaFbwVIjaTuNCfEw
+	 Z4HRyu8H/LIHPGRGR9kSmEhBXjVPlQPsA+R+InHktrIh/AZjN9h8jmJyElMBTNpnM
+	 s1Gt0ZPIjseFwwSkiGnhiePLYU3FAy4zDZRXRI8zvO8bj4PJKsI+vPK/lg73lOrFg
+	 ZGG2yj6Cu1rtt7hmqZ/ZBk/inpq+6u5WnFadoyVGQ9buLP/5xfX/Q7UXp9ytqblGQ
+	 MWbYMrVlGCZrU1/04vCOFGXHVlDPGFyp58WEpzsSsspApJvUk2sEfW41Bjq4l6EBS
+	 FzFIRzAt+Cgu+qEAwQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
+ [213.165.67.103]) with ESMTPSA (Nemesis) id 1Mwfj0-1yanU72eHi-00qrJS; Thu, 17
+ Dec 2026 13:19:33 +0100
+From: Lucas Jacques <contact@lucasjacques.com>
+To: axboe@kernel.dk
+Cc: tj@kernel.org,
+	josef@bacik.io,
+	cgroups@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lucas Jacques <contact@lucasjacques.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
+Date: Thu, 17 Dec 2026 13:19:29 +0100
+Message-ID: <20261217121929.33229-1-contact@lucasjacques.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,173 +90,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-partial-huge-v1-5-9a3fbb223444@tencent.com>
-References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
-In-Reply-To: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
- Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
- Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:ervjw+//Je9Bwi+8l0ERsS63En/qsoEEVwTIAqq9kRTnWjutdnh
+ QonSvee5eyvAwk6AYiik76whv3ccPPXuQioRKlUYv0qp1zL6rLFBb486yBFlbrsg5uORJnd
+ iUON4YdldlvRCjtriyCVALztyyEXnpinVXf8nd5KovspkQcHJVKiR6sQxGL7BTyvOCu6gfP
+ 3HnzMWKi2LS1W2VhU4SNw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:bcLDmvpftLE=;+TPLnrVgWxA56+F1dyNnZMwWyeO
+ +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
+ D6NqZJOqw5I2ZfHZGwxEGjDiBtlYwFY=
 
-Fix pte leaks as follows:
-  1. zero page leak in a racing read fault
-  2. dead loop in the non-index0 pte swap fault
-  3. support remap for partial pte moves
+throtl_trim_slice() reads jiffies twice: once to set slice_end and once
+to compute how far slice_start advances. If the CPU stalls between the
+two reads, slice_start can pass slice_end, and the next trim of that
+group hits:
 
-These partial pte leaks could cause a CPU dead loop in the partial page
-fault.
+  BUG_ON(time_before(tg->slice_end[rw], tg->slice_start[rw]));
 
-Signed-off-by: Olice Zou <olicezou@tencent.com>
----
- mm/huge_memory.c | 25 ++++++++++++++++++++++---
- mm/memory.c      | 28 +++++++++++++++++++++++-----
- mm/mremap.c      | 11 +++++++++++
- 3 files changed, 56 insertions(+), 8 deletions(-)
+On bare metal the window is a few instructions, but a guest vCPU can be
+descheduled by the host right there. We hit this three times on a KVM
+guest running 6.12.12, where any parent of an io.max limited cgroup can
+trigger it, with slice_start 1-2 jiffies past slice_end in the oops
+registers:
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 2fffa1b471bb..fb3ebeceb877 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -5800,6 +5800,7 @@ vm_fault_t partial_meta_transfer_huge(struct vm_fault *vmf, struct folio *folio,
- 		ClearPageAnonExclusive(folio_page(folio, j));
- 
- 	folio_clear_partial_thp(folio);
-+	WARN_ON_ONCE(folio_ref_count(folio) != HPAGE_PMD_NR);
- 	/* Adjust refcount: 512 PTE refs → 1 PMD ref */
- 	folio_ref_sub(folio, HPAGE_PMD_NR - 1);
- 
-@@ -5843,7 +5844,7 @@ vm_fault_t partial_meta_fault(struct vm_fault *vmf, bool is_swap)
- 	struct page *page;
- 	pte_t entry;
- 	pte_t *pte_base, *index_pte;
--	pte_t pte0;
-+	pte_t pte0, cur_pte;
- 	spinlock_t *ptl;
- 	swp_entry_t swp_entry;
- 	int index, faulted;
-@@ -5890,8 +5891,26 @@ vm_fault_t partial_meta_fault(struct vm_fault *vmf, bool is_swap)
- 		return is_swap ? 0 : VM_FAULT_FALLBACK;
- 	}
- 
--	/* Target PTE already present — nothing to do */
--	if (pte_present(ptep_get(pte_base + index))) {
-+	cur_pte = ptep_get(pte_base + index);
-+	if (pte_present(cur_pte)) {
-+		/*
-+		 * PTE present but not writable — need to fall back to
-+		 * normal fault path for COW (do_wp_page) handling.
-+		 * Clear partial PMD so subsequent faults go through
-+		 * the normal PTE path directly.
-+		 */
-+		if (!pte_write(cur_pte) || (vmf->flags & FAULT_FLAG_UNSHARE)) {
-+			WARN_ONCE(1, "partial_meta_fault: read-only PTE, "
-+				  "flags=0x%x pte=0x%lx addr=0x%lx\n",
-+				  vmf->flags,
-+				  (unsigned long)pte_val(cur_pte),
-+				  vmf->address);
-+			pte_unmap_unlock(pte_base, ptl);
-+			clear_partial_huge_pmd_lock(mm, vma, vmf->pmd,
-+						    pmd_start, false);
-+			return VM_FAULT_FALLBACK;
-+		}
-+		/* PTE already present and writable — spurious fault */
- 		pte_unmap_unlock(pte_base, ptl);
- 		return 0;
- 	}
-diff --git a/mm/memory.c b/mm/memory.c
-index 094dd709bc0f..1031ba50ddcb 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5640,6 +5640,23 @@ static vm_fault_t do_anonymous_page(struct vm_fault *vmf)
- 				vmf->address, &vmf->ptl);
- 		if (!vmf->pte)
- 			goto unlock;
-+
-+#ifdef CONFIG_PARTIAL_THP
-+		/*
-+		 * Re-check PMD partial flag under pte_lock, same as the private
-+		 * page path below. create_partial_huge_pmd sets pmd_partial_thp
-+		 * atomically (under pmd_lock) together with pte0, but only fills
-+		 * pte0 — the other sub-page PTEs stay none. Without this check a
-+		 * concurrent read fault that entered while the pmd was still
-+		 * none could install a read-only zero page into a partial-THP
-+		 * PTE table, which later forces a spurious partial teardown on
-+		 * the first write. Bail out and let the fault be re-routed to
-+		 * partial_meta_fault.
-+		 */
-+		if (pmd_partial_thp(*vmf->pmd))
-+			goto unlock;
-+#endif
-+
- 		if (vmf_pte_changed(vmf)) {
- 			update_mmu_tlb(vma, vmf->address, vmf->pte);
- 			goto unlock;
-@@ -6737,14 +6754,15 @@ static vm_fault_t handle_pte_fault(struct vm_fault *vmf)
- 		 */
- 		vmf->pte = NULL;
- 		vmf->flags &= ~FAULT_FLAG_ORIG_PTE_VALID;
--#ifdef CONFIG_PARTIAL_THP
--	} else if (pmd_partial_thp(*vmf->pmd)) {
--		if (!partial_meta_fault(vmf, false))
--			return 0;
--#endif
- 	} else {
- 		pmd_t dummy_pmdval;
- 
-+#ifdef CONFIG_PARTIAL_THP
-+		if (pmd_partial_thp(*vmf->pmd))
-+			if (!partial_meta_fault(vmf, false))
-+				return 0;
-+#endif
-+
- 		/*
- 		 * A regular pmd is established and it can't morph into a huge
- 		 * pmd by anon khugepaged, since that takes mmap_lock in write
-diff --git a/mm/mremap.c b/mm/mremap.c
-index 70b7264aa6bf..fc855a470e08 100644
---- a/mm/mremap.c
-+++ b/mm/mremap.c
-@@ -845,6 +845,17 @@ unsigned long move_page_tables(struct pagetable_move_control *pmc)
- 		if (!new_pmd)
- 			break;
- again:
-+#ifdef CONFIG_PARTIAL_THP
-+		if (pmd_partial_thp(*old_pmd)) {
-+			/*
-+			 * the partial-THP huge page being demoted by an
-+			 * mremap move, clear the partial pmd
-+			 */
-+			split_partial_thp_pmd(mm, pmc->old, old_pmd,
-+					      pmc->old_addr);
-+			/* Fall through: now a normal PMD of order-0 pages. */
-+		} else
-+#endif
- 		if (pmd_is_huge(*old_pmd)) {
- 			if (extent == HPAGE_PMD_SIZE &&
- 			    move_pgt_entry(pmc, HPAGE_PMD, old_pmd, new_pmd))
+  kernel BUG at block/blk-throttle.c:585!
+  RIP: 0010:throtl_trim_slice+0x2c6/0x370
+  Call Trace:
+   __blk_throtl_bio
+   submit_bio_noacct
+   bio_submit_split
+   blk_mq_submit_bio
+   blk_throtl_dispatch_work_fn
 
--- 
-2.34.1
+Current kernels need a longer stall, more than two 100ms slices, and only
+a group without an iops limit trimming for a BIO_BPS_THROTTLED bio skips
+the slice update that would repair it, but the BUG_ON is still reachable.
+
+Read jiffies once and use it for both computations.
+
+Developed with an AI coding assistant (Claude Code, Anthropic), which
+analysed the crash and wrote this fix and a reproducer; I reviewed both.
+
+Fixes: d1ae8ffdfaa1 ("blk-throttle: Trim/adjust slice_end once a bio has b=
+een dispatched")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lucas Jacques <contact@lucasjacques.com>
+=2D--
+
+Notes:
+    Reproducer: block/for-7.5/block plus a test-only mdelay(500) after
+    throtl_set_slice_end(), in a 4-vCPU QEMU guest, with a parent cgroup
+    limited by wiops, a child limited by wbps, and 1M O_DIRECT writes from
+    the child to null_blk with max_sectors_kb=3D64. Without this patch the
+    first delay hits the BUG_ON (blk-throttle.c:666); with it, 96 delays
+    pass and the writes complete.
+
+ block/blk-throttle.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/block/blk-throttle.c b/block/blk-throttle.c
+index 78a2c6aca5f..39f1175430c 100644
+=2D-- a/block/blk-throttle.c
++++ b/block/blk-throttle.c
+@@ -658,7 +658,7 @@ static int throtl_trim_iops(struct throtl_grp *tg, boo=
+l rw,
+ /* Trim the used slices and adjust slice start accordingly */
+ static inline void throtl_trim_slice(struct throtl_grp *tg, bool rw)
+ {
+-	unsigned long time_elapsed;
++	unsigned long time_elapsed, now;
+ 	long long bytes_trim;
+ 	int io_trim;
+=20
+@@ -679,10 +679,10 @@ static inline void throtl_trim_slice(struct throtl_g=
+rp *tg, bool rw)
+ 	 * sooner, then we need to reduce slice_end. A high bogus slice_end
+ 	 * is bad because it does not allow new slice to start.
+ 	 */
+-	throtl_set_slice_end(tg, rw, jiffies + DFL_THROTL_SLICE);
++	now =3D jiffies;
++	throtl_set_slice_end(tg, rw, now + DFL_THROTL_SLICE);
+=20
+-	time_elapsed =3D rounddown(jiffies - tg->slice_start[rw],
+-				 DFL_THROTL_SLICE);
++	time_elapsed =3D rounddown(now - tg->slice_start[rw], DFL_THROTL_SLICE);
+ 	/* Don't trim slice until at least 2 slices are used */
+ 	if (time_elapsed < DFL_THROTL_SLICE * 2)
+ 		return;
+
+base-commit: f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
+=2D-=20
+2.54.0 (Apple Git-157)
 
