@@ -1,116 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797470312;
-	b=PNcMj/zv7JatoP1PJRzmLJmHTEnLJVbrZXIjgo3bRjomV04ZLDlKUzufFdmxO8/frYlX
-	 R+aY40iBebxNAAnXnSC02MV5Z1kb8q1/q57uW7tb5/YeMRuWRlTT6Y5DzgITRlma27btm
-	 ikv80zXd/m9YpCqXDQlszmmzjDdre4ZVtKDDUpQCUFGT40d+W8CthCuKVitypMslSxYO4
-	 dZFyCpgtWkG6TjjbFeOiaxTS9tkwaLD/nlcY42jcZzwmXFJpmX6owXVBmFnkDBCqZBq0H
-	 1S1gItzu/hiiIaNK0syO3cJnYx/TzLbtgJNOZmQ/xJzvK98xccusPkPxCeTNZ86UT9w==
+	t=1797470325;
+	b=voEZxWYb4CmZhRHl/zU1I7JZ7VgBmgxLKmbOcRLNSeeSB5Fj8t7zMFqTR2iIRtxWasuy
+	 CcyVMCTlJyVySkxzrh8yY7LrXUtLSvUJu9f7pxjq1b4fcP2i8PNnjSBeqYWWj89JCtQ1j
+	 9myXWNQgi27zG2LvZTSMKEWrzN+H3kV22jYF73NKUF9IVZF2oBv/lb6qhzj70my38zt94
+	 HJ252oKScQg2EMUs0jJOlLZ6lSfR2qPVyy6qTim1zkvNPYd1zKKYgNRCET3H9eASkYVKr
+	 Vb+sa/2FJMnlHT/myID6VMBViAkf2ZyoQOzFrVHYrey7rP+0Hx+VKhiSe4PW6vi/amQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797470312;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=fE/3T9tYHBd5Kv8gJwfIkdPXb8UEQlGuGPz8ZXg+fzc=;
-	b=DJjtEx4OyTVzRNW/AYZaRvRZTKfTlKjMQ1z2u5CtfKhPi4F1XIZnGMxplH0EANlsZQXE
-	 AxEYkixglVMAhhlG3ii76f6clTe3vKIDeAAYDeZHSXs/UR/tpWBqGfxDUxRBg7WiVXnY5
-	 EzYwucgAQtvzIy3iBST1tswTGQuct4wk5BFzxqbCauqehVcLrFQo117OKXg0K+mRUg8Tu
-	 mvuvPYTAvNjJrWPi5DKyJv2YB4qS3R1+yXUjClpM2E/8x2mGOeUBTkIYdWtrzwrRd6PWn
-	 WDgn1tziq1PDKBbQlHxaQYarp+OtdC2zeJsoAa7FpOc9BrSQ8JXm0KBnwv6GOUkXesg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797470325;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=PDJ1TjTQOTHBEmY+LI0Ip1znFrTPHu8HxfK20zdCjGM=;
+	b=zhrYgxyoFgPly5JumQQ+aEDuEGYUEX4saVaBJl0NVpOKlxiYy+ZYTVI1mLxX+ac9/Ac3
+	 KTEmZrASjNvsuHmBA9q2WymShiKSb920EnNBRWjnJcfhB7bPAaq9PLv2MzPhhQxtibDqm
+	 GDv6wiDVugwsTO/+Sq+ab1DjdaOTweOKLRZ32vS1eEjgpadRMQozNghD9KP1uzSHNQhVo
+	 PLeZrpX8fxk9PVv66vhV47+lNVQYV4BDHcsKGrTDrVyaD1SCS2ohYzvA5yjr+Xdl/XRcH
+	 fkvYEpkyZglGvxtcJ6sJw81sM9Seo6IBNnTUPul7Zyo6989/V9podCAOQYLlViE/H8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TnpVVlgr;
-	arc=none smtp.remote-ip=209.85.215.226
-Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEutCBXe;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15B6606A693
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15B6606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A1D606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A1D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TnpVVlgr
-Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-ccca948203aso78967a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:18:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797470311; x=1798075111;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fE/3T9tYHBd5Kv8gJwfIkdPXb8UEQlGuGPz8ZXg+fzc=;
-        b=km1FRS0IsnaVKbsnpA864JfAGVIfXidjnsEQ0e0gMKHHI6QRNjeFcyQWEbRR91vqA6
-         8oCNPeUewgXHqpZHDg/BSMy4+gopmYtlTAB1ROjiiiLcB8ET9RWDNdwzuFVUa2IdfYca
-         nTmdpZvx23Wbp0fbbr6PvUf3kjDMB+6kFSOiuLEjpIW1/rzAQ7D6T0VnZvAocD42yB7n
-         8SmJIMx6pMoNCPz22+D1DfInuoVj70kO8m1YCEBhBdA3MbfDCbwmWkiuz1UmDHsGccVT
-         on3AF33H3M1fKLVNdxz61LZ4/ebNa/uAHmZQOagHkOjeAlh9gJ9FzOcuNe5gMxyFdzZl
-         fhfQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7sTSbNIGpl8QcxNzcx1iLZZtczYhDi8wp8H5iHXBytfy9mQI48hdPR3ZtRv/r44PHb2pp9+yH50HcUvM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZL75TwjOcS63zDtQe8QS4D4R+XaCRtjKxloKaHc9JCnEfRZv1
-	NeK6tuD1hqcHKWDXLo5bm8DXBtHlCZES2J2lSUVrDPflqcX0qXqhHi4XuU1JC8NCMGHT4qjTwtc
-	U702rA9o0PURdc2ZCXG2VqOW9p2Xu1EZoR5Cc4ski3Ir0KYyK/VkDTBx+xo2YqDeD5TrWjxJFiQ
-	V13s+vP3r/3Q8B8N4+5zPxXs4IhtqB//wFJKsLSfu3KqUaaOP1zzKWMhT782gFjxrFwhHqs7E+m
-	mslnm0OX5mH5yuHXfbeuA2N
-X-Gm-Gg: AZFdTZdMD8k4E72eApS5E2siBDtX77FPFNvvVyeHx8cIg7P8gsO/Yh9w3dKkw2SwoCO
-	TXk+P+HsbsGYpGvb+yM9G1u61kK+JPdaROgs6OD810cKIA1X33z/6RRTK4jXXO0rV3fbUH3pVTH
-	BWJBtsEH1BQT6rL5mLZlyq8MQBGDSwUkwp/nSpZ3Z2FwCgBZdkwRNfuR6wugVIiGGDdN94EWO40
-	TqwajDCMJnh0eaKNd1q1zb3qF1ZMxN1wgYsBkn5/+Otr9h79VCbeTMUV9vJtEtddEFqBqutoDg3
-	WfBrxo13G8O38wx5NkDhkT2Pb5IE0Gy1YYRU9Tu6lQdP4KBgwKzVI0JieWb0NcjPRpEQWEW81F2
-	tnsLbk2oqXtJa0ErQ1xYM4FgmVuPwwW5UM4YZTIudTFkTex7HOGvlB7fk75jSrgpPNv1v/Ody9x
-	trFu3QYaUIs+/j2z1panct+SoTft7f4uWoLx/t/1pDM51mKtCC
-X-Received: by 2002:a17:90b:4490:b0:3a4:ca46:840f with SMTP id 98e67ed59e1d1-3b9701cd593mr58044a91.8.1797470310877;
-        Wed, 16 Dec 2026 17:18:30 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b94acc8905sm979235a91.3.2026.12.16.17.18.29
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 17:18:30 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55eaf4e4f92so4038331cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:18:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEutCBXe
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-86628f432easo61629a34.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:18:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797470309; x=1798075109; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fE/3T9tYHBd5Kv8gJwfIkdPXb8UEQlGuGPz8ZXg+fzc=;
-        b=TnpVVlgrD8BoNaTXpVfmdJGivn0XiUYRyhA7iCtbKgJ2GcELQ3aZb6HSHRpVQOrUf7
-         Nq0cvEoYrJyC3xzQWsO96BJ6XekalG/7+WsSfSTjL4FxgcrMQ1B9iWRePVdadWZpM867
-         zBedyig2wZbpRlxScyV4WQyk9gCP9+b0835Is=
-X-Forwarded-Encrypted: i=1; AL+hErFa36W03Tybfvd7/r2hEjFjWkST5VQdj6E2aVSh+XSQWnyah6BYr0F8r8uehymVd7RlCNmUe5q4RZnFXf4=@vger.kernel.org
-X-Received: by 2002:a05:622a:4013:b0:55d:3254:6253 with SMTP id d75a77b69052e-56050aa5e35mr1073441cf.42.1797470308569;
-        Wed, 16 Dec 2026 17:18:28 -0800 (PST)
-X-Received: by 2002:a05:622a:4013:b0:55d:3254:6253 with SMTP id d75a77b69052e-56050aa5e35mr1073071cf.42.1797470308003;
-        Wed, 16 Dec 2026 17:18:28 -0800 (PST)
-Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8a8dsm33078501cf.2.2026.12.16.17.18.25
+        d=gmail.com; s=20260707; t=1797470323; x=1798075123; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PDJ1TjTQOTHBEmY+LI0Ip1znFrTPHu8HxfK20zdCjGM=;
+        b=dEutCBXeRsKFqL7rPCt0Ent2qh9mMx1A0jUo8HHl7CBafRMO8Dk3Dbtjg1TWQeoNp2
+         i9VrlmZ/h6NtWkLTrCOjcjWsd8koLYrGN2sQq3I33wa24uwselCavS2M6Y2w/Vra2RBk
+         RwZEm31GOj08EKHlE1ATsWD11/LMJ6S/oOaGsz0b8xOWQkGjAmdTXUaH8miSV64JCONW
+         pNtiO4J8I7BK+aUr7TX0HrQTHnD1E2KsoJUkcTl63VlVza5AJwF+tNLnb8fkA4PeQfFX
+         hmGJJq8FyIa3rfDgGsUiu81WzM52phTQHnluHAc3JKoHiQKzhH8zYzsb32jU7Os15wFf
+         R/fQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797470323; x=1798075123;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=PDJ1TjTQOTHBEmY+LI0Ip1znFrTPHu8HxfK20zdCjGM=;
+        b=WLvWH+uDTupdutsrCmNoWEIA3KPbGVKXm2vCJ8oV0b1z9zHdaIBiUJabSRixokG3Bt
+         bdSnfXhxiNkUMM0d6F8fbVUR/KxzoAoGpSh2kDUO5LfNnT5kxLOhAVftm28qeCFpEf5E
+         Gbc5r2oE3RYfp6Idj4ENr/mRvWav7Zp5dj1q0Zd/W/0y80Lmis+AwZJ5kwCLDwkl9t9L
+         QpWLu7I//PXMAk+2muPiv5pFa4E22X7p1pc36SRsxcexTQtDdVuh0ngDz4GfA77HQaCb
+         68O+gMc9ta/wOqincAArk2gDqyz3Bxkx/n8CFl2bbBwMTo+Fpzwe2M7oXfdwpBfuMr62
+         EiKw==
+X-Forwarded-Encrypted: i=1; AL+hErHuaewXxfrJ+cHb1AaK40Th9Py8gC1F0H4pXRiqOTehw79gvibqnDhZ+gCmcuwuKXlv+rsPqKofbM+J8LE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuOqpKU2IeohCd2wDd+Y8ko3NM6KchJuJePB7eExI84YCoPXxt
+	/6luBAEZmDU4ekDgFlZmYRTp5X95UctQVjo3S8DFLcW+IrNHCV/rtFgk
+X-Gm-Gg: AZFdTZeGwKdIVU7A1NuM0Ja/6J9yGU8caNCtCVCti5X/t1H3CqbJ8EPp3DhUl75hj75
+	qNuzoH6epUC1DOQuWMhrCM4IfB/hDa9mNqp3gORTxqJ4VHAnugZ9ojZITtw1JnN1lEpZqylUoin
+	v4Go8UGLN2zidtBQSZTiJJI+FqL6b7jGDRNTTddSKoYp4jG6s4cakgfsliCNbRE6mbvXB+mtnge
+	pQdlYwQ4xFAZAaATZQY0NyLIrbRL3t+szSQ8uG8nkOxKjcBx8911LozEz3kT8BWzib6GKCecl1p
+	o+qcCQ4uKzQAxENXGOe1Ge9+AralNbO5Qo6ZwL3SzxVyiFaXUPFKhjv47DBRAWDKZ/w7zBbVipf
+	sk8lX050cNmESt/dZsFhc+9fiTVFT8TNlDW+1Rbgay/UgsC9PSRGdqUOfcpkZgsumv0H9Fc2H+W
+	av3eoremh08YJbp6oR7ibxINVIZBnabJ5Z/Ds4fvCThzWvhZNamoEqRPqmAEWznr7vfkGGkkxrM
+	CLwWVvwmVhx+L5ScB4gR9sOYzBWo+G7B+4z+XUZ/VP2FBFhNAVU5j3dppE+wtMElaGJ28Dn83sC
+	Kn7Oz34zi4pxyNeUqC6OQcicA7KXgMoUAv+5ZUbj4oeP2Q==
+X-Received: by 2002:a05:6830:b12:b0:863:43a6:244c with SMTP id 46e09a7af769-866304bb5e2mr330335a34.6.1797470323620;
+        Wed, 16 Dec 2026 17:18:43 -0800 (PST)
+Received: from [192.168.18.164] ([2600:8804:5716:d800::d500])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e02a5sm7388015a34.23.2026.12.16.17.18.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 17:18:27 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	linux-kernel@vger.kernel.org (open list),
-	netdev@vger.kernel.org (open list:NETWORKING [GENERAL])
-Subject: [PATCH stable 6.12 3/3] net: get rid of net/core/request_sock.c
-Date: Wed, 16 Dec 2026 17:18:17 -0800
-Message-ID: <20261217011817.3157695-4-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217011817.3157695-1-florian.fainelli@broadcom.com>
-References: <20261217011817.3157695-1-florian.fainelli@broadcom.com>
+        Wed, 16 Dec 2026 17:18:43 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Wed, 16 Dec 2026 19:18:33 -0600
+Subject: [PATCH] drm/mediatek: mtk_hdmi_v2: Mark the bridge enabled before
+ signalling plug-in
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,63 +92,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-rbrue-sheldon-upstreaming-mtk-hdmi-v2-eld-v1-1-d42e1a982933@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBuoGRTXq4x9qI02zFZJVAbi3
+ Qd7F3gXGKuwQXQXKJ9islaIrm0cjLmvM6MkiA7IU2g9BdRBD0bLvKS14rHZrtwXqTOW/YM5FcG
+ TkJeElKgb2YfH0wdoHGzKk3z/1+t93z/ihOyvewAAAA==
+X-Change-ID: 20261026-rbrue-sheldon-upstreaming-mtk-hdmi-v2-eld-2d28ce063906
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>, 
+ CK Hu <ck.hu@mediatek.com>
+Cc: dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797470322; l=1576;
+ i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
+ bh=4ZYvZTnnEZdHwVVHIvQL3SYEtlN3t3rUac7koVtmjus=;
+ b=265e5DQaQC32CspZLpuWVDjmZQYM59SXzTb/bQ6wHm8JAeTXJerXa7+Lib3g9hxTiOiUcZdie
+ rTt7cxycOuYBgsw1PFa/EL0jbkhwV6oOQS0YQeUaVnxMuZ2LwYx6f1L
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 
-From: Eric Dumazet <edumazet@google.com>
+hdmi-codec reads the ELD in its plugged callback, but
+mtk_hdmi_audio_get_eld() returns zeros until hdmi->enabled is set, and
+atomic_enable() sets it only after signalling the plug-in. The ELD
+control then stays empty until a stream is opened. Set hdmi->enabled
+first.
 
-commit 7d2064eb731716f34677fb2627a4a1b5cd1f14ce upstream.
-
-After DCCP removal, this file was not needed any more.
-
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260204055147.1682705-4-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Fixes: 8d0f79886273 ("drm/mediatek: Introduce HDMI/DDC v2 for MT8195/MT8188")
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- net/core/Makefile       |  2 +-
- net/core/request_sock.c | 18 ------------------
- 2 files changed, 1 insertion(+), 19 deletions(-)
- delete mode 100644 net/core/request_sock.c
+Tested on the MT8695 (Fire TV Stick 3rd gen, not upstream yet), whose
+HDMI block is a variant of MT8195's: after a replug the ELD names the TV
+with no stream open. Not tested on MT8195 or MT8188.
 
-diff --git a/net/core/Makefile b/net/core/Makefile
-index c3ebbaf9c81e..410a7f703c11 100644
---- a/net/core/Makefile
-+++ b/net/core/Makefile
-@@ -3,7 +3,7 @@
- # Makefile for the Linux networking core.
- #
+This patch was developed with the help of an LLM coding assistant.
+---
+ drivers/gpu/drm/mediatek/mtk_hdmi_v2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_v2.c b/drivers/gpu/drm/mediatek/mtk_hdmi_v2.c
+index f0277fcf3345..ad027f593157 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi_v2.c
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi_v2.c
+@@ -1062,10 +1062,10 @@ static void mtk_hdmi_v2_bridge_enable(struct drm_bridge *bridge,
  
--obj-y := sock.o request_sock.o skbuff.o datagram.o stream.o scm.o \
-+obj-y := sock.o skbuff.o datagram.o stream.o scm.o \
- 	 gen_stats.o gen_estimator.o net_namespace.o secure_seq.o \
- 	 flow_dissector.o
+ 	mtk_hdmi_v2_hw_vid_mute(hdmi, false);
  
-diff --git a/net/core/request_sock.c b/net/core/request_sock.c
-deleted file mode 100644
-index e6c451e549ce..000000000000
---- a/net/core/request_sock.c
-+++ /dev/null
-@@ -1,18 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-or-later
--/*
-- * NET		Generic infrastructure for Network protocols.
-- *
-- * Authors:	Arnaldo Carvalho de Melo <acme@conectiva.com.br>
-- *
-- * 		From code originally in include/net/tcp.h
-- */
++	hdmi->enabled = true;
++
+ 	/* signal the connect event to audio codec */
+ 	mtk_hdmi_v2_handle_plugged_change(hdmi, true);
 -
--#include <linux/module.h>
--#include <linux/random.h>
--#include <linux/slab.h>
--#include <linux/string.h>
--#include <linux/tcp.h>
--#include <linux/vmalloc.h>
--
--#include <net/request_sock.h>
--
+-	hdmi->enabled = true;
+ }
+ 
+ static void mtk_hdmi_v2_bridge_disable(struct drm_bridge *bridge,
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261026-rbrue-sheldon-upstreaming-mtk-hdmi-v2-eld-2d28ce063906
+
+Best regards,
 -- 
-2.56.1
+Ryan Brue <ryanbrue.dev@gmail.com>
 
