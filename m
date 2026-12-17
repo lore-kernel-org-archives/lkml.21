@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520216;
-	b=2ZB6SqQXa0buPhUYmcvfKVwU0ogotBmd/zzWuxOGuiV1aYCcuFfWPXNEku6ZK0ZgDDyF
-	 CevRdgzItfpoagGJY6d593Puedg77eXTYNdRN+1pXw/erUCAkznu/9cjBrO6BxxYFsoW8
-	 BoahZT81jx7vFQDP59+3ceJVm+DKEf+TRlNOwt0Olc7PvAPyq9uVL/IFlYwgXFBk1WaTx
-	 w6M3ukhXZVpNCbUXBcGRMlPvlcZ4y8E4qp8+Mv2/WY/Jh/8BbZPGB5dgcuJbMImS+UgUM
-	 E+eiYcDMYLpsNHmeZglR0Fl1/JMA3v03jLpFFkIkR6M/OEhXeFNrN0lWoDjNh84J48w==
+	t=1797520297;
+	b=LZVwrsh8KxL+TzZcZT3PahLBqFdOc4T++evh8wNsyGCP98cLrBugv95+Xa9LhLyrRYhV
+	 ozPNBjjvLBCTvttLTGFqn85gX9TdMPc7xMJVmlNe2uyiJo7Qu/G8t7fIsIxv1kyWSBoc3
+	 OJh9aUGohX2W/FY8j+IoBI4jn504Xpbuo1gnl8jU8ZwUPhXbe61cwJh6s0kLm669dNtcY
+	 NahfXarKKXnOm5ne2st9LmUG8jNyMxOeCf14KQlF5xyyt/jPf3V9Q8B4FcrMArUzN/ZxC
+	 l59ABQG7181iwig20chn/bX9nYUEnXT3/qtWCePQcIDV3d15qSfQpYlmmKlaKUb3dSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520216;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=2Wl1TBBhl7qB0JxZD6bPakwqvjQuPgC6KoRWRIdr2bY=;
-	b=OH7ehej1YBP82NoHoexMIeGdIqmUK6zBcqTb4Toez5aS42xlGOu0SQf6/s2NM7CviGqf
-	 TRn5UdEhnjU6XdjoaQhv5XIKEQ9ObcRT1jqfhDewIois7n0b+ZdGt8QNpb93LZy/yYUPR
-	 WjliGJrdGkkhAL3LIrPPX+u8nM7drD9fw+0tcMi+A0gilF41Sz2TInF0rJjTNyWyuK9bQ
-	 lnEyXkCqOieO+21OTKNcgRLPcp4mvtxL3O76Ajo5LKuryv4UXOJyKpXVj03EfYO3ACCsv
-	 pY0qn6HomcA0rZQ+PkVn80bRhnAJzqLbeOhTDvImPpTC4Jz833s9rSVE45AU8Eiedcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520297;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kePjmNJMvwgp9BaOZYPtSAM5QlGMFW1PruOTSrmQCyw=;
+	b=jXX3EseOjU8mnE0m0wvNvdPco3Qe6NJcmmuvrnaBAqs8VuTNoG6Di26mN4cZwW0msHjH
+	 FrSrhf71PFeg6Dn/NU/VOFo4F/IjA3CsY7k/YojZ0U/7pl+YWZi8UHlMGnEfw0k+5+zUV
+	 CyjR7x33xze2BS+fGyx9w3Uu8ZzjxWJQ54yO+qvj8fjbp3wxjatl/4VFAOpojL5bLZQbn
+	 oDavDJPVA44ESQrPByMqNUa4gU8SsRC54AaCxKsU3vIyl4QlnWkkFLM37pq/vK/Wxykp8
+	 M3BfGKpM9wtx1kupiIfjwKDkUKJc7x52Ic3V9OFOF2tduot+ep1LA+yV9LzGRBv31Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCqInghu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joKSnZav;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43141606A31D;
-	Thu, 17 Dec 2026 15:10:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBCC606A31D;
+	Thu, 17 Dec 2026 15:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BBCC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCqInghu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3679A1F000E8;
-	Thu, 17 Dec 2026 15:10:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520215;
-	bh=2Wl1TBBhl7qB0JxZD6bPakwqvjQuPgC6KoRWRIdr2bY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=TCqInghuzdFRYYRYdSJ0798dIimQ2+7QDoIf23nnISMsatVZGaE9h48z5S9GVt/rU
-	 L+l7/a9PkZ6+UCcZKnRKGU6ylcQWhMhiz85xkDtjS4z5wEk7vsZG8hOx/PBi8PivFd
-	 YDuH426IlWQu31AgXZW6Qk5NZluf2iNAO7Id4tAWSLxw4TbqsKAm9KwlFwLdHZ0VGZ
-	 Fefp5gcP62DNTnIG4owuISp+nQdeSQ+UlNRehWyK6hswvyu957uh/KX/AQVGrBMQB3
-	 nss+w9rfdL5nvATfGg6PLue1M9xJtXjoW4U3vBYAMDfajPreER/kwjGNhrwVVzrFs0
-	 0+shQT5b8L1bw==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Jacky Chou <jacky_chou@aspeedtech.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Mo Elbadry <elbadrym@google.com>
-Cc: Rob Herring <robh@kernel.org>, Joel Stanley <joel@jms.id.au>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, linux-pci@vger.kernel.org, 
- linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <1797369397.series_3_pci_aspeed.00.elbadrym@google.com>
-References: <1797369397.series_3_pci_aspeed.00.elbadrym@google.com>
-Subject: Re: [PATCH] PCI: aspeed: Use fsleep() instead of mdelay() in
- aspeed_host_reset()
-Message-Id: <179752021079.121130.9480164579357896223.b4-ty@b4>
-Date: Thu, 17 Dec 2026 20:40:10 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joKSnZav
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797520297; x=1829056297;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=kePjmNJMvwgp9BaOZYPtSAM5QlGMFW1PruOTSrmQCyw=;
+  b=joKSnZavYuGBpPcbVCmpYvofprTyCW/my7eMOnR8FqIXiLbes6S426mu
+   HFzllb6N8i4ux6ggwnrW+kx6zT0lA04fHFc1hEppRYL4TZ+wv4VKj+ue6
+   +mGm7NAt7rMCBNCyAGLRvGdD+fxFz57zmXD/tzdp9D/gITGuZY+QWzGZF
+   Ldi+668fz5d0/87DbyqNJjly7CIGwny7+buQcxH8sdGaUr1E7/FrAysKS
+   4GucdWMJRX03rlM3VA4U7Z6KWTmS5o+IXNQrDuRX7gis5Ppju8fXAQWpf
+   mhhKyxLIu/dRZ2Z7CcvvBGPhX7F5xqhBN14PJZsorsAWGYJYK4rarJL19
+   Q==;
+X-CSE-ConnectionGUID: NKJ7NoOKRSupVnlkH6cjoA==
+X-CSE-MsgGUID: B0Cz0vaCSJ+a3LTEq3irog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6571675"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6571675"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:11:36 -0800
+X-CSE-ConnectionGUID: lhGkpQORSzahqdbq1HWkeg==
+X-CSE-MsgGUID: juonjYd2SM6Ap5DGxwEcOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18231908"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.110.135]) ([10.125.110.135])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:11:35 -0800
+Message-ID: <d971476f-55a8-4135-9e31-89cf4d284ba9@intel.com>
+Date: Thu, 17 Dec 2026 07:11:29 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,30 +73,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 7/7] x86/dts: Add MaxLinear MxL25641-HDK-6 board
+To: Daniel Golle <daniel@makrotopia.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ Rahul Tanwar <rtanwar@maxlinear.com>, John Crispin <john@phrozen.org>,
+ Songjun Wu <songjun.wu@linux.intel.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-serial@vger.kernel.org
+Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+References: <cover.1797469863.git.daniel@makrotopia.org>
+ <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/16/26 17:47, Daniel Golle wrote:
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 
-On Tue, 15 Dec 2026 21:16:37 +0000, Mo Elbadry wrote:
-> aspeed_host_reset() is called exclusively from sleepable platform setup
-> paths (aspeed_ast2600_setup() and aspeed_ast2700_setup()) during
-> asynchronous driver probe, alongside msleep(PCIE_RESET_CONFIG_WAIT_MS).
-> 
-> Holding a CPU in a 10 ms busy-wait loop via mdelay(ASPEED_RESET_RC_WAIT_MS)
-> wastes boot CPU cycles that could run concurrent asynchronous probes on
-> 2-4 core Aspeed BMCs. Replace mdelay() with fsleep() so the thread yields
-> cleanly during the reset assertion window.
-> 
-> [...]
+The x86 bits are looking fine-ish to me. Having:
 
-Applied, thanks!
+	arch/x86/boot/dts/maxlinear/
 
-[1/1] PCI: aspeed: Use fsleep() instead of mdelay() in aspeed_host_reset()
-      commit: 8a7feb3ed69138f56962513ae57a1438819558c6
+also seems consistent with other architectures.
 
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
+One nit, though. This needs to be :
 
+	// SPDX-License-Identifier: (GPL-2.0-only)
 
+You can distribute it however you want, but if you want it distributed
+in the kernel, in arch/x86, I prefer a single license.
