@@ -1,55 +1,103 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497196;
-	b=lEfuF9iSg3Gid6IRnMtOi9eo1kTjYmnSb42izcNZsO/WQ0GNnIFYO2wnYidEHFresf3e
-	 qOZJBx+g3PW6bi/URIgSsYeUZof5jkiJiNVO/1HHsi5I1P1U3rkEGIp/az8p1kTRGJCmy
-	 64ra5Mkfe59iT2l2gOwHNL0g8BLPeJ75GqyWDsbX5Xk1eKH0ggZn2hFMkchX0cIrMmD8m
-	 nh8PUv++JTf4/K/wCGKo1Z1Jaz8Oic2TfmjltlH3FQQAcfKD0MXMkaS87++MCvgxqR5Qd
-	 dsw0bGwOTxo42hfy1thnvdfZgSSFIcpCdUWsFAqRIvP+TCMvQKGBgI/gW/JiPVQtXuA==
+	t=1797497234;
+	b=crPDT8nBH+WdVfUiSljUNIwRZsPDGgHZ05vGbR8CRbEsL//isHY/bHIvHho8ASwRiWNP
+	 /EAVtVjj88emHJijoSJdsTonl+Ljkzw5vM4oqk9Af5e5ZsipmY/p/Jtk+YYObyJ09Ukge
+	 LoVEONlDmRaShmqaZBfNcBAVfjrkcD6bfqlnamRXTgPcV9pZmT8jUzzGvY7CChDQhp/Z7
+	 RxeCP2ZDQMO6k12dwaDiPWAMgiC3HT/iybIkmpln7aoRkkSdG50kzx26fppg2/P9Outul
+	 OSSwntk/EMBvjMXA3937jFUdHgWV9HPxEsG4b1tKhC9HhIYf9nuTHgdU6rWB0UxDLPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497196;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sxwfAoLSsJQRabYVQiyegfJg52ph2CLgGeD6ONcJiRg=;
-	b=JElMvhBfF1GX35bESHf7nEjkfgMh2psic+0IVefLhTou+fMV1fud7RyBKEiiUF5XliqB
-	 lBuVIdcoZcjGJYRG//Icn9CtE4ON10oJOoVFwuLQoKKfRuQuH6/mGzl4kwaoG+Tp0O2jm
-	 7ymcq6tHkv9jKQPKYlPilOkfvkwAnSg/36tt7cmOTWBJouNh69C6F8V8T+DrPWqwAyheJ
-	 1kr6dUiygGgHddmu/UHOBxorwtw8ee7VMFNuI1Cz4acti06uf0zX0d1K9y7y2oaudHavf
-	 7bFfgCFI3Id18qD3/LrcatfYKVzO5/pPc2RvsZmur5FblloanP/p7HPTQ1bsMN9P8kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497234;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/dJT2CHCnug5VEjuuvwWqK00hecgrkzJX3RvHS3B3wI=;
+	b=qOH+rNBjkg9Mw95afOpYLKWz5w5v1VtzdVUgjQxX/0mv4G72XjSI1VEdxZC2EOe+Urur
+	 TOvhIjmii+9gxku9AiN3i926cPhL93cFxwCQzvVDQyH9n/1haO9enqFE7yPo44XIYdu+8
+	 70VdeJQR0Wc2dySGsYhSexGRcT8d/GrTlVn4DP06VavSj7rJw9mvTBioihDWzgk+beYvq
+	 FcXp5Y9TWQG4XuzHvsnFeV1tyHRJ4UnKWI0Y1nJqzsK89iKhBr00stTeLOS4J4WUEvnGi
+	 J7neIVx/RUqSvlnOCxuXWsYW2cfMbcA1u4kG27R/kbPeqEahkmF/JdrECL7M6+YfSoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjIAjnwq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dws+JVn+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C25606A683;
-	Thu, 17 Dec 2026 08:46:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B803D606A695;
+	Thu, 17 Dec 2026 08:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjIAjnwq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DC01F0156A;
-	Thu, 17 Dec 2026 08:46:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dws+JVn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2268B1F00936;
+	Thu, 17 Dec 2026 08:47:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497195;
-	bh=sxwfAoLSsJQRabYVQiyegfJg52ph2CLgGeD6ONcJiRg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NjIAjnwqee3l+f5d97Psx+0Tvp+Om9Mpw5RCpcZ79MPQCd0518Qas57HO8KbftqzO
-	 8Ju4KGu/msrNrI720/XVfYDECq77PXERG0zWilJwqSMsEyhuncyqxf4B/cvPkbeUjs
-	 gGmN1NNeSATQ/AP85z3xhnwCL6MW3BLOzuV69sw/DuOw6Ne2m0uzpcRYi5keLWG3kX
-	 hmNxOp6O82ngI1okEW0b4XklfOPAYwba5r28myWoDBEicVWNhd1YNkVzadk6MEQ5AJ
-	 ef9thnJTaFuC7ts3KkgCAf87jpm0zSIpFy4o8dx0Ls9iqdSqJe7whOaDKhAuUwZxEz
-	 lijY4gmQkp3pw==
-Message-ID: <sashiko-outbox-274814@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] iommu/vt-d: convert latency_lock to raw_spinlock_t
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yangxi Xiang" <xyangxi5@gmail.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217083605.3841096-1-xyangxi5@gmail.com>
-References: <20261217083605.3841096-1-xyangxi5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797497234;
+	bh=/dJT2CHCnug5VEjuuvwWqK00hecgrkzJX3RvHS3B3wI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dws+JVn++zLpdF4ff1nBLAIGnij+rHzH5nmtgG1MNzmE+UzjR4wlpLPHzS4508Rhy
+	 3bb6mgyPV0fw2KtF/jYf7KDdB/MvwMxF9NpqGe13eTNCXMD7KvpS07mi4XcIwf6XHS
+	 eJnmEN/6Cxpv3nJrT5bU1yL34IZXy5xCuo9HbH8GwOswT5aypYrrWNpcUax6IkOTdd
+	 gKN/iwbvFAslUGgCnbXjKJv2QHUbaN8vsO8yPexLsJpJ0Fi4XFtDOpEpBhzI0SE/5E
+	 bmKPl/z2NwCBqoXS6DV167gqga4W0e29tguP4Dwn2ieWC52b4debWthD4U8M0V5udf
+	 LIIuWQl3BO0aw==
+Date: Thu, 17 Dec 2026 09:46:58 +0100
+From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Hongfu Li <lihongfu@kylinos.cn>,
+	Jinmeng Zhou <jinmengzhou22@gmail.com>,
+	Mina Almasry <almasrymina@google.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Andy Whitcroft <apw@canonical.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Guillaume Morin <guillaume@morinfr.org>,
+	Yang Shi <shy828301@gmail.com>,
+	James Houghton <jthoughton@google.com>,
+	Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
+	Hongbo Li <lihongbo22@huawei.com>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	David Rientjes <rientjes@google.com>,
+	Joern Engel <joern@lazybastard.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v3 17/33] hugetlbfs: don't overflow the end of the unmap
+ range on 32-bit
+Message-ID: <ayOhglQnosbZMmuR@localhost.localdomain>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,64 +107,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:46:35 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] iommu/vt-d: dmar_latency_snapshot() formats under raw_spinlock_t
---
+On Tue, Dec 08, 2026 at 03:50:09PM +0100, David Hildenbrand (Arm) wrote:
+> When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
+> vma_offset_end() to translate the end of the range in the file to an
+> address in the VMA, limited to the end of the VMA.
+> 
+> However, the end of the range can lie far beyond the end of the VMA, and
+> on 32-bit, calculating the address can overflow before we limit it.
+> 
+> Consequently, we might unmap only part of the VMA, or nothing at all. For
+> example, when punching a hole covering the first 4.5 GiB of a file that
+> is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
+> hugetlb_unmap_file_folio() later unmaps the page cache folios, but
+> anonymous folios in private mappings, and for example poison markers,
+> stay in the hole.
+> 
+> Let's fix it by checking whether the range ends beyond the VMA before
+> calculating the address, which also simplifies the code.
+> 
+> This has low urgency, as it requires 32-bit and punching a hole that
+> extends 4 GiB or more past the start of a mapping. No need to CC stable.
+> 
+> Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 6479e3a326f1afc9578d0e1a67302ee1f4a33ec2
-Author: Yangxi Xiang <xyangxi5@gmail.com>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 
-iommu/vt-d: convert latency_lock to raw_spinlock_t
+ 
 
-This commit converts latency_lock from spinlock_t to raw_spinlock_t and
-moves the perf_statistic allocation in dmar_latency_enable() outside the
-lock.
-
-> diff --git a/drivers/iommu/intel/perf.c b/drivers/iommu/intel/perf.c
-> index bec98dcbb9eca..d26e6acd35ccb 100644
-> --- a/drivers/iommu/intel/perf.c
-> +++ b/drivers/iommu/intel/perf.c
-
-[ ... ]
-
-> @@ -125,7 +129,7 @@ void dmar_latency_snapshot(struct intel_iommu *iommu,=
- char *str, size_t size)
->  		bytes +=3D scnprintf(str + bytes, size - bytes,
->  				  "%s", latency_counter_names[i]);
-> =20
-> -	spin_lock_irqsave(&latency_lock, flags);
-> +	raw_spin_lock_irqsave(&latency_lock, flags);
->  	for (i =3D 0; i < DMAR_LATENCY_NUM; i++) {
->  		if (!dmar_latency_enabled(iommu, i))
->  			continue;
-> @@ -160,5 +164,5 @@ void dmar_latency_snapshot(struct intel_iommu *iommu,=
- char *str, size_t size)
->  					  "%12lld", val);
->  		}
->  	}
-> -	spin_unlock_irqrestore(&latency_lock, flags);
-> +	raw_spin_unlock_irqrestore(&latency_lock, flags);
->  }
-
-[Severity: Low]
-Should dmar_latency_snapshot() hold latency_lock across the scnprintf() and
-div_u64() formatting loop?
-
-With latency_lock converted to raw_spinlock_t, reading dmar_perf_latency
-(latency_show() -> dmar_latency_snapshot()) on CONFIG_PREEMPT_RT disables
-hardware interrupts and preemption for up to 33 scnprintf() calls and 9
-64-bit divisions per active IOMMU.
-
-That introduces avoidable RT latency spikes and makes concurrent
-qi_submit_sync() -> dmar_latency_update() callers such as modify_irte()
-spin with interrupts disabled waiting for string formatting to finish.
-
-Copying the fixed-size latency_statistic array under latency_lock and
-formatting it after unlocking would keep the raw spinlock section short.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217083605.3841=
-096-1-xyangxi5@gmail.com?part=3D1
+-- 
+Oscar Salvador
+SUSE Labs
