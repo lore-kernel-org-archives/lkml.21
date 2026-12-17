@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492838;
-	b=rt5S5MglHGfc4qnP2xhPhzRSMKwLK9fvrh3dePInVkxp8TVIsqgt1UhWjZwyiJmnMb3s
-	 nZasHFybWmaj3Gu4+i4oVivJpODRTpYINAL1WB53SFsDVR1Zhv9XMOAkYGv9m5fWzV/GZ
-	 MWDXadoUYuaG/TmBeBB9gJBfBHWVRbvIQ35EARnq1uC2heFM7sbgUu+r59DwWmtsCU2Ae
-	 ApkgGLyXvvcZZJV4KGa2fofM4xDxRGO4K5yczxxDbhEQg756Wwkso1k7wvHNouUC5yRcM
-	 26sI2ZCNotQAxDrOfeJOZNo7bVYu+snXtkhMCwqcCKTJbgadge0N17qbK7ocY8yDjnw==
+	t=1797492851;
+	b=kXTjb70a79EUgQz+JQKB5CrJfIkZTHhHXoeX+MqiIVL6vWsOH/twdsezJv1xDCKqWrVO
+	 RHBrQxaUNJm8ygFiuQVkedg7sH/hzp8TvlxzCq/7ZgYfawYgi9tl6QcvTiY0iHcSBzxRk
+	 v/PQBm4wughkiy/OmsHSOHqu9mYXdL2fpb9QopnPLk5P/7pK8L+itpfF7Fvz8G3jkNPfh
+	 rGFdaYId9R2g4Obcb2HIGtSnRs2SJmDatXTbMfX9tvf2B6IeMXya0rkEZ2tQlUY3yFSZy
+	 zuShmn/TE88gIfTHnsxUuIr6XFWTEyh2lcPKNZxcwow0q8oDnJ7qPDxjQk/TkTW8Xwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492838;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nW+olFM5O9mMe3EIkRRqZoaHTRjTeuvn25rjJBcGz1k=;
-	b=P3othcJqJVFYuaWlCwyER23AhrX61ocebk6fSQO7RdDLsdnzLKsPMu5bW1JzEUOtpleA
-	 oIVNB2Zb7Mt5NRD8Kq0PINsOsb84MbGrYTvJYnhQVHAxx1tAm3tzht/EGLBkX321RNBsd
-	 zvugshfoMRO8M4IP6NkncsMEa7h+WftIm921+4T0Ix1LIK6N/Ib22Gms0RTZMkqHNpz+N
-	 RA+2GwpsObJPRFi6AQsmbNPhkvu1L3fj6S7AI1QNRTUNjaE/uyCuizu2w/Y8KxamR0oak
-	 f+D6ZxWmcuv9zRYVQVd6K3J9bItRUB4tD/vU71bQdVzAYacYyvnQxLPltV6P7PvV9+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492851;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=td1Cgr+WK5QH0+Zw7OJPGfAk1nB1ys5d9pVMHlpmViY=;
+	b=zcotFu59GEcCJNG/741MeW04eEUl/SOt8v/2h2WXUWMUwCZRYynKAP1wWI5erOXIlULe
+	 gqVi5CN4saCTBSKajKsOWQyPMeEI8i5kefeoInfi6qAzy6orVHjBFURXSVoNWzwFmHKgS
+	 qN5Mzb+gjZsGNtYjKB368ED1AFU03atXl+DiNd01nCR8LmwA3kI4DPbOx9wLjhSkgjcC5
+	 //MkaJbqVf6ShrtFrTIi/miTVic8tZVUKR7RJWULNOQjG7SXqMvdfU27B8jEeJfVXPhOw
+	 34WL1mA/anekwlJ6x0EdFGSXcsRYDa6QZAqi74ul0cE8xoyl2bowimAamZFHQsZbD9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dASm0cMR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=re4Bge9v;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F672606A31D;
-	Thu, 17 Dec 2026 07:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345D0606A31D;
+	Thu, 17 Dec 2026 07:34:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 345D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dASm0cMR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69EB31F01564;
-	Thu, 17 Dec 2026 07:33:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492837;
-	bh=nW+olFM5O9mMe3EIkRRqZoaHTRjTeuvn25rjJBcGz1k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dASm0cMRDmAplYj4OdkU0SwzxyWWmwseQXSIRA4FADwP/xe2+X95ahvC+dwFulXUN
-	 mdEaiowBS2D6KWuY7fv+jpBJhJQOLEbMuAGpuMRSjcwJvXNOcAmDb5S+xQ/JU4GcPS
-	 +36qoOxUme8FoGe/eZWoC12aItqglkoQRUk5Fs3KflcTaaYo02rsmh/mpdsU4ZnM0T
-	 XKu0SceBi2R16loXzOmihQxrmEN6lXuD0iPfmo3bF39l+4+z49IXEgErZK2D2YAx/l
-	 xyaNFGUUbxvJAvbRqLPQuwHnmEHsXdAkCDlrhpx2/sx0oA2+7HsNPvfUllwJXmq9mf
-	 0xNag5DAAItEQ==
-Date: Wed, 16 Dec 2026 23:33:55 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: Re: [PATCH v7 00/29] perf dso: Per-binary-type DSO data cache for
- lazy symbols
-Message-ID: <ayOQYzzgNX6Ye6Uo@google.com>
-References: <20261216210357.1287996-1-namhyung@kernel.org>
- <ayM7pgYnAnQ1eLXT@google.com>
- <CAP-5=fU17B7=ZZX4TDqFR1yVdpZcD1DtAzCqJVeFovdXaRfhxA@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=re4Bge9v
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=td1Cgr+WK5QH0+Zw7OJPGfAk1nB1ys5d9pVMHlpmViY=; b=re4Bge9vGux1rOR3detkR3RaWT
+	sORZ46nAI1/ehT2HfDVthb7/93bhpttX43ReQ8igoIYxnW53UG++iTE4vm/7WoBFtSYCGoXFQbzXQ
+	I4sZ+kh23D1qWb161nLps2kYvNZY2pJ5isBDCWDT9VCeN9lfzLrgyWkdq0sqbzslGJoY=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xe5zw-005cyc-U2; Thu, 17 Dec 2026 08:33:56 +0100
+Date: Thu, 17 Dec 2026 08:33:56 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest
+ for ethtool EEE
+Message-ID: <81eff0ba-ec42-47a5-92dd-5f8aca93cfd7@lunn.ch>
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+ <20261210155631.149671-3-maxime.chevallier@bootlin.com>
+ <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
+ <5ceb7e9f-6423-4ce7-ae22-2154cd241db9@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,53 +76,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fU17B7=ZZX4TDqFR1yVdpZcD1DtAzCqJVeFovdXaRfhxA@mail.gmail.com>
+In-Reply-To: <5ceb7e9f-6423-4ce7-ae22-2154cd241db9@bootlin.com>
 
-On Wed, Dec 16, 2026 at 09:02:56PM -0800, Ian Rogers wrote:
-> On Wed, Dec 16, 2026 at 5:32 PM Namhyung Kim <namhyung@kernel.org> wrote:
-> >
-> > On Wed, Dec 16, 2026 at 01:03:28PM -0800, Namhyung Kim wrote:
-> > > Hello,
-> > >
-> > > The DSO data cache currently keeps a single file descriptor, page cache,
-> > > file size, and error state per DSO, assuming all reads target the same
-> > > binary type.  In practice, a DSO may need cached access to more than one
-> > > backing file -- for example, the runtime binary for annotation or trace
-> > > decoding alongside a separate debuginfo/symtab file for lazy symbol name
-> > > loading.
-> > >
-> > > To avoid interfering with the cached runtime binary, lazy symbol loading
-> > > previously reopened, read, and closed the symbol table file on every
-> > > lookup.
-> > >
-> > > This series generalizes the DSO data cache to track independent state
-> > > per binary type and switches lazy symbol loading to use it:
-> > >
-> > > 1. Lockless type lookup and lighter cache locking (patches 1-4):
-> > >    Make binary-type lookups lockless once resolved, switch DSO data
-> > >    locking to a reader-writer lock to reduce contention, and include
-> > >    related prep fixes.
-> > >
-> > > 2. Data cache state encapsulation (patches 5-10):
-> > >    Hide DSO data status, size, and open state behind helper interfaces
-> > >    so callers do not reach into internal fields directly.
-> >
-> > Ok, I think it's ok to merge up to this point.  Will address other
-> > issues in v8.  Please tell me if you have concerns.
-> 
-> Sgtm. Other than nits, for 1 to 10:
-> 
-> Reviewed-by: Ian Rogers <irogers@google.com>
+> I was also wondering if we should throw-in some tests that would actually
+> run traffic through the interfaces with LPI on/off on each end, as a poorly
+> configured EEE can also create instabilities, but that would also substantially
+> increase the tests's runtime...
 
-Thanks for your review!
+Is it possible to actually determine if LPI is being signalled? I
+don't think there are any standardised counters we can use.  It seems
+to me actually testing EEE is working is pretty hard. I ideally wanted
+these tests to find the issues being pointed out by review. Review
+cannot actually say EEE works, just that the negotiation looks O.K.
 
-I don't want to send the full series again just for this.  I'll process
-first 10 patches in v7 and address your comment for atomics later with
-other callsites.
-
-Thanks,
-Namhyung
-
+       Andrew
