@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488778;
-	b=NmxSOjXeaMlQAjeNaLqRuEw7SpeTKZtTSfdpqbqoVt/uHbv5VwdNYspuxhVddru0ss6i
-	 PjUU35OwmaMmQePC1ZPzvMlQzEWT/yiFHvZsBRkXfASDqH1Idu6NLpxjWApWzPs61gdfv
-	 xx/kPUPF3F2T4PjBDMmVsHAv+T2fb00wGXSNRH1qXAoK2KiM8dS1LlgKttFYBPfmTgZfo
-	 sqZjcLpwrV97mppd55J6tndXXyicUat4tFd/HbGrHPmm641cVb4pjNvulWvpBN6cvS3YR
-	 dg7okC1HIZJ7fYpABrG1XZQ4Fr8vK20kR0HgRt6P9fPinuv1e0ZQiEVyMChcsqWHJRA==
+	t=1797488821;
+	b=G3qemYmMnq0ydd1GjgoeuekrzqoMAnyMVLErAkHCcB+TD1AS8oZgSk0tciEwYI4z/q4p
+	 TgHNOSsdwU7c+3+01jlJX6ckaEmqp1dWsRHDJtbEZ1Z4au8odqpboSo6ebKkmZvOXhbKt
+	 RFhoMByaPQ4tzOeySVbB9dOwfZ0dZOBJeajypxKFrJ+H1LJ0JJnMc4zBcRkknHUbDRb90
+	 wWw5DwQL8hAfENeIWpsYRtcHjK9DxeO2UPn+6vYdYLYdD12s/1ED5BuTau98fzdijBSC4
+	 dsFBoi1vUCu1q4UayyN+o0o01F66LWQV3/sZFBTyqOdGs796s+8D+74pm80JL4oPQDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488821;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PS3j7Co6nfQmGAwscNSf+pieTsmpKrpPEQ9a/6VPzYU=;
-	b=ukL7F/T0VHlxT6qWYqS5KAdjR+aqLizM9RZuHZpVHX27Zj4LuSWCCTvNZuYJNfkSkAug
-	 RpPHxJJacdN8ck4e9PVG4DR2oGx285I0X+hbvuvczCqwkAEsXsMA2YXehEVF62sYDt6l+
-	 cRsAF/17J2nNUuyON/c+UIC8CwrYv19sQKRnFRuBbbJNbWxH8OIZy6rggGHDFpWZFJQ7O
-	 xYBz7MBGL7f+tM7jZ48SriwM8RzfNjYxFK3hSWzb2ZoQ9em2SddCiEqau4piwbXO2u75U
-	 ASoWgnSnKqRCRc+87xE36qqKcuXbU6Nj0lWvhTKIZSP7k3s8bo+S7mOlPkU5JW1ZZIw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Smj3cbKu8nTNr0M9sV6RI2gXfrVx8DmXzBNarGI7Oqs=;
+	b=XFUqUwPNtxg0rZK2dY0sZ2owHYr8a2vawJq820foT0ADRnYZE2UcCzmHzwjMlRwXTP46
+	 /yWkw5U8ne5HvvHa4xLTs/BWTWwqgma2+oiwT5SLFxnrjJ0wsa/VQ/u260rZV6j9eFNnS
+	 oYrPULBVpOMyGP/Xiehb6XaIvjkqoWMIk0rApKfmgRUvMjB8Cg6vMGvnII8OBOQslHOmY
+	 aoD3E5ju//uAEv5nU8QWg+ACVI7cEwq2YUZzyexI6BOawjrikmF5EZYUGyu09Z4pTbsyO
+	 fpG3HO3FparbE57SxCwNo1JY78hqrbeehInO5fxiEgO1yYpGRI92n5HCiSrQ+ZnsfhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeMPIaXV;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O6YnkMie;
+	arc=none smtp.remote-ip=74.125.224.71
+Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A690606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A690606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25889606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25889606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeMPIaXV
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b959916493so46177a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O6YnkMie
+Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-680bc51760aso654136d50.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:27:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797488777; x=1798093577; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PS3j7Co6nfQmGAwscNSf+pieTsmpKrpPEQ9a/6VPzYU=;
-        b=PeMPIaXVmmeIshxq7CR8MHyjPS3/G+r0HOn81kKvxNPXrXWZZrTDiTEaKsnuKeQhgs
-         EVFu0xW8Vc18IzEo9eiFzofk5s2hTHyzy7UM6Ib7NePxfdvHHbeqpEJo2DNnhw3jWafi
-         nrlIKXmrN4tGBsPZK/ttla+nJnBBWKLmIoCeZjfsSkvdy5hAuA4aNfV5By9EztuxP+jc
-         vgRi2vYFpvYRuHtj2C1TmznvMOaVoc7SJ1WGfreYw8A9D4I4nRpyDVrt79T9gJzn3Z/+
-         55xPi1eiw/SFIFmiDCU941953TOwjT8vRn5dI70LxCi5hJcOs+28KVuVu3um9+kUwvJQ
-         g/8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488777; x=1798093577;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1797488820; x=1798093620; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PS3j7Co6nfQmGAwscNSf+pieTsmpKrpPEQ9a/6VPzYU=;
-        b=JJv8/wZBdgGB3BIWXpYGhukjwItbLfyeVjvfXJ6ZZ32eTm39Kk0rxrXx/IfGsJ579d
-         7SR6yP6DLonHlpwUAUQAmPNSS9SH7Vj9IG0b4Qbe6r1EgyGSu46A/9whJ8Jumod1s64H
-         O1uBozIt7UsenQf2DV9dymHYaAxyHhMALPnWxON8In2DHkj0VYc7h6LQvMoFQ96AnO2o
-         BcAuFdEiK2tAKegMWMdvgRKIA9DzE/dcuf0bb9q73vAG+0LjgXd8qMcHILbS1HQcQgoD
-         m1u+MdB/NXDqVF7ivUBJ4cx+utAUSUMjlsfhNlm6eXSkhiT7MnB2w1NcDfYorqBOpRh4
-         c5ng==
-X-Forwarded-Encrypted: i=1; AL+hErFvlyV8/NIYC0x2y1iVfqIF0GIn1H4/1kdS3QhrL6zW/1+El1e1VYIFObV+YI+fOcxVxrA73Crs1XXZAKk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5O7Z26s/TS2MMQur7mkuAbZncC9jVXxUZ2waP//5hbZ7s/XMs
-	l17p3aZuwBT011wSCj53okF+1MCjVTX2UnrGI58IZ1YYXmwdwcc61ASWD/oXr08AuErGTA==
-X-Gm-Gg: AZFdTZcCJnyFJmYPW3nrx6+3dc/hchOENe8lnVJYJlrB0LeafNdHy3QYjP3EXYaU7QE
-	+HyAZZqOCsjsUN1z21vxaTAMM/PuMS8Y3sVkDydMqMy0dzXtZYAv+YZud37I0A7XTzR3MzQ048w
-	pwB9aSq3YvjTyVOS1tnT7FYS2FCYxX6SkH/yCEpczanSSwSv1HPsVjW0uU9z7WpAvXLVDEJwlAF
-	+zSqqujFhzjziCnpXdXew2rLCACZ5AL8d0uJOpoQKE0Bj74+kWYz7D7boCJP7XLIe695lJNa/q9
-	cmrbNC5ymmUdYyjxXza7xoaNu/x4lQcJDhwB3CXOuOhZz6qlzI/2L1qjhQhVqpwmXvBsbt6d6mx
-	3mI8Y8fra/DHAFEBcG4Fhu0eu/y8oUhX5Mcz27BPXEuLIFG6RpM9t/q6P2sZzghK8vhslAV4Fj3
-	b6fkeKChneuTWQWMkn260c93ahOlA7pr1LFzpUr9TNSQZm3khdckpowgzqVdtxG4kW+t9RhOzbR
-	mV+53V8+TbRgLO5lRXQra+t+EhqdHLUKAs3AaPneAbK0+5k+Ezv0vgzH/Om0Hk5+rNhQeGbbFEY
-	kLx5aZrqAjWut9Auh/JBnmW3BpyEsrH1XEbSA5J2V0wUJZc6qW4Cog==
-X-Received: by 2002:a17:90b:1642:b0:3b5:dd3e:8fc8 with SMTP id 98e67ed59e1d1-3b96f197969mr1096148a91.0.1797488777174;
-        Wed, 16 Dec 2026 22:26:17 -0800 (PST)
-Received: from localhost.localdomain ([240e:36d:b07:b1e0::a60])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94580ca11sm5400686a91.0.2026.12.16.22.26.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 22:26:16 -0800 (PST)
-From: Jianfeng Liu <liujianfeng1994@gmail.com>
-To: devnull+armandas.kvietkus.proton.me@kernel.org
-Cc: armandas.kvietkus@proton.me,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	dmitry.torokhov@gmail.com,
-	griffin.kroah@fairphone.com,
-	krzk+dt@kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	robh@kernel.org,
-	u.kleine-koenig@baylibre.com,
-	Jianfeng Liu <liujianfeng1994@gmail.com>
-Subject: Re: [PATCH v3 2/2] Input: aw8697 - Add Awinic AW8697 haptics driver
-Date: Thu, 17 Dec 2026 14:26:02 +0800
-Message-ID: <20261217062602.138576-1-liujianfeng1994@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261013-mainlining-v3-2-fca981f62b57@proton.me>
-References: <20261013-mainlining-v3-2-fca981f62b57@proton.me>
+        bh=Smj3cbKu8nTNr0M9sV6RI2gXfrVx8DmXzBNarGI7Oqs=;
+        b=O6YnkMie8/eTwiLl7flpkweqKP1ElLgPJ8e/hSx3ebyvzgSKA3bAr7go1bqyefUOOI
+         QwOvs9CuiLlyvQ+8Iv0Dwr+IRFsVT0yHHlQEvFhOHWhd7pLgdcn5xe2n+/XAU8nlMUw3
+         7vgGCkhSxiPfijvCrPgooJ3cJxOuZgzaGP5zsiRBmFyIgjsjzwzRRdnrHsMJ9AYdPQrp
+         N3Klrd/szLe6n8k26AUFulAREAD/myjELSgV3u1UoH3BCkbv7cc6IcRxUZx+38ErVS0/
+         eGrBpVvDxAIRE6nCLqBMR3dhEYDvP3GXnxlkaEUZjgqTWsfCnmAju3Wph+mY1EfStMIZ
+         6a5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797488820; x=1798093620;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Smj3cbKu8nTNr0M9sV6RI2gXfrVx8DmXzBNarGI7Oqs=;
+        b=z0CqFKGD6Rym7WsEQIwlcv+mUictOM7c+qwXx/Ki0zNk0XahiwVzdB4/SjF0DZ971c
+         zSMd4yYQ0eDFazZgu5pZ4nC+e/zq4fTayMrl6VUvitiJwdh6HCeddk7Y8+hbK0DZ8To9
+         G96b6NzqeUvCI9244GSe/Gd5LHY3O8m2YVCRgtWFp5NELjE5cN69Xa43uWX2eRyfcve8
+         TAevteslmDBa7QzCQpwWqAhuYtWedohkFWjZ+k3hsNbnjJGNeV/h7dOdVWZLCsDmVOhb
+         owyALLyVzHTvn9SMIoo2CfNxy4+NsLJpfMs/StNBCpZCITzF2o8SjnjJBl+fnDmnkdyY
+         vmoQ==
+X-Forwarded-Encrypted: i=1; AL+hErFyyIOTyLiYmpj0QcqPtKUyP3mrXXlllvL+Qh4ZGZEBaI52+Gid1oeuUovv3IcLMrg1czyMp9iesJts0yw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7+9Crxg4DSzUQG00qFckxtKk9NXo6QUbDGVkt/zL2aNDThFyZ
+	OSd8HOTmq+zrRWYEP7xSAYnYCVcS/v2/igZdbRqw2RVLBs70s2NEVYU/umh+CLYUtbVgD2ebwnD
+	MwwkrXrxR/o3L1b3MfOHt3Q==
+X-Received: from yxwl15.prod.google.com ([2002:a53:ad0f:0:b0:680:9b24:57e])
+ (user=madhavadas job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:690e:1382:b0:680:57fb:6096 with SMTP id 956f58d0204a3-680bd5bf06cmr287994d50.81.1797488819799;
+ Wed, 16 Dec 2026 22:26:59 -0800 (PST)
+Date: Thu, 17 Dec 2026 06:26:48 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,25 +75,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217062650.2954177-1-madhavadas@google.com>
+Subject: [PATCH v2 0/2] usb: typec: ucsi: Handle composite error masks and
+ retry -ECOMM
+From: Madhavadas Pottekkat <madhavadas@google.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
+	Madhavadas Pottekkat <madhavadas@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Armandas,
+This two-patch series improves UCSI error handling and transient CC
+communication error recovery in drivers/usb/typec/ucsi/ucsi.c:
 
-On Tue, 13 Oct 2026 16:42:46 +0200, Armandas wrote:
->Add a driver for the Awinic AW8697 LRA haptic driver IC. It supports
->FF_RUMBLE and calibrates the LRA resonance at probe.
->
->Based on the aw86927 driver.
->
->Tested on a Xiaomi POCO F3.
->
->Signed-off-by: Armandas Kvietkus <armandas.kvietkus@proton.me>
+1. Handle GET_ERROR_STATUS Error Information as a 16-bit bitmask rather
+   than a single scalar value in ucsi_read_error(), so composite error
+   codes reported by a PPM (such as UCSI_ERROR_OVERCURRENT |
+   UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90) log each active condition,
+   return the appropriate errno (-ECOMM), and log zero/unknown error
+   bits at the end instead of falling through to "unknown error" and
+   -EIO.
+2. Retry partner polling tasks in ucsi_poll_worker() when a callback
+   fails with -ECOMM, capped at UCSI_ECOMM_RETRIES (3) and paced with at
+   least HZ delay to bound lock contention on persistent errors. Also
+   preserve cached connector state across failed reads via temporary
+   buffers in ucsi_get_connector_status(), ucsi_get_src_pdos(), and
+   ucsi_check_connector_capability(), defer publishing 0 alternate modes
+   until no ucsi_check_altmodes() retries remain, allow
+   ucsi_register_partner_pdos() and ucsi_check_cable() to cleanly retry
+   partial failures, and suppress dev_err() for -ECOMM alongside
+   -ETIMEDOUT in ucsi_read_pdos() and ucsi_check_altmodes().
 
-Thank you for this driver. I have tested on my OnePlus 8T and it just
-works!
+Changes in v2:
+- Patch 1: Unchanged.
+- Patch 2: In ucsi_register_partner_pdos(), resume per step from
+  whichever pointer (!con->partner_pd, !con->partner_source_caps,
+  !con->partner_sink_caps) is still NULL instead of calling
+  ucsi_unregister_partner_pdos() on error, so valid source capabilities
+  on source-only PD partners are preserved if querying sink PDOs fails.
+- Link to v1: https://lore.kernel.org/linux-usb/20261217055646.2906771-1-madhavadas@google.com/
 
-Tested-by: Jianfeng Liu <liujianfeng1994@gmail.com>
+Testing and tooling notes:
+- Verified with scripts/checkpatch.pl --strict and W=1 compilation of
+  drivers/usb/typec/ucsi/ucsi.o.
+- Drafted with AI coding assistance (Google Gemini) for patch
+  implementation, changelog drafting, and build/checkpatch verification.
 
-Best regards,
-Jianfeng
+Madhavadas Pottekkat (2):
+  usb: typec: ucsi: Handle GET_ERROR_STATUS as a bitmask
+  usb: typec: ucsi: Retry partner tasks on -ECOMM
+
+ drivers/usb/typec/ucsi/ucsi.c | 222 ++++++++++++++++++++++------------
+ 1 file changed, 147 insertions(+), 75 deletions(-)
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
