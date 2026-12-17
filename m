@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536566;
-	b=Ye1zUgm0hyxoDGb62ASpWoDfWB+u4zsXc9M31YxdQn5NH/9q9Wgv0bUzquxvKWTiR+pg
-	 rXAjPM2lRuSE8jY/LekTkFLtTb2mIiBjHNQjBaMRynlAUXVb/enRYWIFgVHHyECpWEV5C
-	 NHONdLSO12fK9XzHaaUCxxeMLDE2IAaSMvuEcV91RXN6T7ZuCBLuOSU4TjkKuiDUB4vK2
-	 FXeuwWe3yO2UGSySIBfFCthgv9Lltt/baBy1uPmkWr0MlM8+O/2fv03KFw/lXpKsSSmCF
-	 1ajQPNPfpZho/4t0GtCx6AmUK+RuaWL8uuHbX7iizoWEva+It8uiMFfdySukrJtTfbg==
+	t=1797536567;
+	b=HpDdA6yq95Z9CSom1hWdVy1QenAl+dCuCPDwT2ceXNLhSdIQBxxlKIKUKUz712owhYQ0
+	 eUb1EQr8nClHh78QWuG2oypKqylzk3mp7P4mSX6MPAmdoVN3hmf4sOzI6/ZL5M1wok3GK
+	 1Xa7wMPfJUR5MsFjBj+JkAs4aooRUzsIxy+X+ap8rTxlF59z4iXdOahR6YW6AnsJoJ+TM
+	 PqHvjxw2ArVwW3QmrenKx1/5GlPPmD4JhAJAQjl2N52OMe3t5jK1GCVhdu1/1QYw6AxqR
+	 E/OE8VQIMljvSJZoDMVGheiGUr4/6ALhim7hp2SJaMTw2BsdUqV3efDdR9ZEI03VbUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536567;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mTK1oUJge9OkVgjOga4T61HPDQjFWlkaH3k4hTsQXaA=;
-	b=FDVD6IMO1sPFBIKJ48yDJP5al0aZ+YJ7SkOzcSgmvcrj4qzKd6S7YJVaZuT9IqvQD7Ws
-	 mmEcKIJg1YVh5MyUpiLauR5mRmyfX6ec7yiRqJqK/4YdpO/D8it1leDcAXX4wo3+GNrQs
-	 qfzLswzsroVykbePFcytoZwJmmrhFHXxL72sVKfSJRcN2fxvYyEpRGAAAL4NSPp3zB0cx
-	 2uibe1CoCizx2AuqCkNLFO6GoIvKwHBGsDu26JirfCIHeovGtfUSIedgxEXQIvrlsT4yP
-	 vNhgepXTuAl0Y7MQXRHFt5aCw02PY0jPso3VqxGmgknMA+hYd2ZtNWKSwYXacvmoksQ==
+	bh=8ujvrap1eIVCdVTvriZx7d3YtXbsLyvzOngIRTjdh4w=;
+	b=qclGBoWFbBRGbwErPkuvwJneudw0QhAN2kqSYm5W02CGWp+3qERZ8XYgZfgB2oMZQYeT
+	 dSjha1Eb60H586WaO8maqPYT36ATSc44qpZ8FUtwO9z6PA0j0oWb86Y8TYFwgLvF4mERd
+	 LV82YmJ2wANdDXeQ0fJCbnJH0YGlXWaBGys1+sv1VVbM9kNy3jiYG7gz0RLeFI3iFK31x
+	 GZufi1GBFZCNO/hbZZvOFQX9554du65emIy5HFnFB5MZc101xkzehJbmJdqdG9CK7csMB
+	 QzR2KrSKP46G1O0YJly7xym3XmdKag7X/G3xvDEIaFC59DsXZXLl5UHYt8yL7zTlu+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vxQuYt/6";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lG6AJ/vs";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA9B606A33C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:42:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA9B606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059B7606A6AF
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:42:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 059B7606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vxQuYt/6
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so10602115e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:42:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lG6AJ/vs
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso10466685e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:42:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797536564; x=1798141364; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797536565; x=1798141365; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mTK1oUJge9OkVgjOga4T61HPDQjFWlkaH3k4hTsQXaA=;
-        b=vxQuYt/6aJcXttee6jsZuTLfrmlYhw3rzZjXkg0qu6owm4IManSyGJ99uT+UJAMeAJ
-         v1kn8YBm+ERfjgCmBbM8L8PLUJ65y1Zn3PkO21qxwz7+aBFQ0mFbjNJYy2yHtQXWfTRg
-         RECHFJaTP4q3Y+n+7mMluleGF5nhSFhbffFOZqRmkNe+i8mLkt9+tm3CT0gSNwsMmQc7
-         /JkbrabJqS4/lHplzWfsODQTHVUOhQcugqLfkrYzH4mUiFp5xtio9KGwLViUqM0fyrtn
-         9qgBdXFfiQQmxeSOl2w3UarBKROcTNUfguPKSnw+c+dKQE+OZbL4MCQOx2V8KGTJ5xPQ
-         SCSw==
+        bh=8ujvrap1eIVCdVTvriZx7d3YtXbsLyvzOngIRTjdh4w=;
+        b=lG6AJ/vsi+RKe+6VMHNAtlq4W/QLE3eDt4JKGYgfzO+TxKc5KaRyWSfwtVTI3rotLw
+         uYvaqwWMLdOVRT1+Eo6OnTtwssTBAppypLb7lVlGYq2UftFFrQGKEdr0KioUwVYdLZjf
+         SBFhk/lQuny8QlT2FV8URdF8vcGLucqWqyhHTewwYX4IT6K1M3Sa0KGoxBAvDVUWjbP0
+         ETV+n9cBn5xJ8edcz48cV1C/1ng6IcJUVh5DfheKU5ZW7bkSRDebPv+PVq26HolVEZwb
+         DCtYYyXirj05Cx9e5YOXyLsOmdYqR31qsc65aP5yAOVpA633MDjrE3U+0x5cnyHOPHoV
+         ivcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797536564; x=1798141364;
+        d=1e100.net; s=20260707; t=1797536565; x=1798141365;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mTK1oUJge9OkVgjOga4T61HPDQjFWlkaH3k4hTsQXaA=;
-        b=yA2s99EaGA37Y1jd09XcY65lJuBzvHo+C+DLRztsbK9r+gUVhkHLDLc9g/1u1oWF+2
-         wWIzMUAegkPW2CsR+LgvTjT1r7P2OPuskdfmxKTetXhrgydQLqGfwh8/IYOPUTYGQ8U5
-         dAIu9NaOK/DdWg9TcAwHPsl0fiYpCSSMjr4PTBawB3sMj5yHw7O4S6KLoQ8kEqTWSxTC
-         g4EFFjZSVaZ/QMNKCGG8yaFk+USiF2bYLQLdmgwOuY+uiP6UOAvYxxN+XFPGCSjBO/j3
-         iZxBpbvi5fn42B/Kuz+iu6EIyCoiuW9ajjd7Y2JDdyyqRzL96LIKAf4ssex5ZI2gC7fM
-         s6hw==
-X-Forwarded-Encrypted: i=1; AL+hErFJrnGh5aj2cAjBo9wDvdg5TDsEAhZKJAtdgVynz4WOCCwKXCwTShl2vqzaPnZ7w6tSWs6woDJ6AEPgL44=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfT8Xxjkr7yfZtCH/JLRYtVXtArsDarYilABL177+J/d6Ir7dG
-	xr97uUCIH/YAFIdNYNEhAAdt49Pt5hov/rjQG4pm2CPIgWvSf0NJEK8T
-X-Gm-Gg: AZFdTZdFsJuIx/Z05SKa58Z/TdJuKN/mUwGKY5wV87R+apxf8kUOjoVRFp3VH+0XonI
-	LJined8vbrTEgJdySn9fYexpl90wQFF/rDEueJrrvbiZ7fAqoWh1nGtIbUp9ZYp7MiT4H4N0n+A
-	MNEYnLp+JlfVZY7ckzFPEG04KwcUc0+591KGAKUX9iH7o6k2jb6eUMazxSAaISXnHYFnN0Mrong
-	oJmmEbmw3CrO8av6cPNSRt9gPsFNM6IWrpWiCZKDzgaUkYXbqt1G01vdFMuw/fZojMW4wayVwYR
-	+2lxdMDWNaGTdQOmwVxFETYd9N7fTCC5h+6jdJvSrtvO0JY9U0XleziMqz4mYO3TpDofY0edIIt
-	ZH3sc8pqHfsOAssl4MaZDq0rEW5yhDtXrqRZUj0Wy/ThQUAIxsUcLZ8zNA7QsDi7f98R9d+Qwbq
-	UZbcNYGiqgvzbGv21Vkb/xHbC91bUdeJfu9ARALYTXEm51jCb240vVKMwCBb4Ht1amww4ROF09m
-	IgfVOcCIE4BP6xdHv/BV0jKtic9i/7lhIQlyvowQDwbNgJ/qmO5p0GI6DZLyBpibdkSQ6n5KWcI
-	omxhNK7I60PGmfRRa6WMH8hgHzGI/bhGgdgSUCKtIGMZWh+nlmFeS0eRpmKEne3MZ0AjzQLdSzD
-	zEv/V4ANgomZwCs9RJ6rwy+D0qph0KFPGqy+ykavL+4xz6tyBLWxqVQFo9kPa0UdVgYAjRD3yWq
-	0MSHP/DM8SD0QzKL4OuS+U1BrT52FGizpSBUlbscUOEAKSOg==
-X-Received: by 2002:a05:600c:4e54:b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bd9e0a6029mr55752885e9.7.1797536564385;
-        Thu, 17 Dec 2026 11:42:44 -0800 (PST)
+        bh=8ujvrap1eIVCdVTvriZx7d3YtXbsLyvzOngIRTjdh4w=;
+        b=IEeu2AUytuADo/07TjpmDEYYxBylqR3ElX+MM6MKECtxqK1USfpaX5dwjByZFylERy
+         LDJFvYQGDgw8cNHo92Z/NltfsHDjq91VsWAwXyJ8NJm17ysO5SctqLbxwvQ1FEZqXiAu
+         pif2CPtVoSmR3Cf1YWh4onNEbM3EMh3K+jVhcC/9QmhPymkwrZQSR0KAXyRTiklU5PSq
+         yKrjpkMB87hTYE41gOpyeHFSoOQiQFXi2R81eh49quJR4N44fwe6GGR9WRa5rGJtWmCA
+         SDumaQHgsfQVJ4uS66Z4aYkulB8rR6Wij52z7VV9HYeu45cQRkLL2l/g6NDhahOYIGaI
+         nW5Q==
+X-Forwarded-Encrypted: i=1; AL+hErE3NJmReLMzg59/99rcU9JpYjNzUp7Nmr8Owkgpl2/QN+7eHztu+ox5YQ40+15Wy3YML+DR8+Si+pdZy90=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2ijnaaTZh3sR9RSPtytKFoYMNkTfEO8OI05Wj7GP3GM+bqKn9
+	cF5Clr0rxnyXTP6/IvAJToA4ZCSwNaHxfRa8XaKI4FqovsPmBNn9FPAR
+X-Gm-Gg: AZFdTZcP8mmf2sSlxIIbX2TGDvCF/xQ8S222ngXAzXSdTzBGE/ZKsyIH3a/zPj7MjKb
+	8ApYlcEbWB0BEqRMQtqYPGwUpB+L5y4IjwefmNa+qowjP2/OiCz/Ql1eWfNz3oBVpfOqHadloau
+	fAvcylMG/wKzzcI0a+LvrbaOa0ERsVL1xoIvtdUjF73d+APXz3Yj+fEP7fL+l0NPjsp6L/XvzRe
+	toYTfM53llp3QJpPCuU6aTxDHEstLm1y063ORxHbmH4V1v+FhVcSifBoeehds5BNJJNTV7A6RIg
+	ONxVTcOo+t/FGPOzogc07AL3GDSjixwSv1FO7qJhRNVAi9dec/T1mZ3wCeOmgN0x8iQfhTjmUNT
+	rAfN1KUdUPGMbwNG9NbAv98H9l1aCyOIoxRi8AlI3TwTBBC7/qSFUfaNKgzR3HIteOYgiikjXaw
+	EUyZu8yww7vX+ZoUvlTuuudUuyWmN0JsNQRylByLLEAZ9rwFfkdhmVlhQnEDvv+FEo1rjyNWHFi
+	XKe+zzn4npgZxD2WduXxUUvqRfvOWj3Vp0kyhj80nL94dDYk3K7RQXz9bejlS3yznQ4YqRXKt80
+	Om7rOIybW6YWiNbD+A00FaWX53j1InwNm7YwSO0jwY9Sjbw9zohRvQZqXU/8WAeFqA4lnz85nC7
+	sIoLhFoTA0/lgTa4I6CQeD2w4OT38A5GkOVYmrO8aQVizvc4L6Ok9qVo+mYAFfLnJW52e4NXcfX
+	pcKi20Sj93V8MFI79fSFA16ADm7p14kWDuJ41LqVhWIK1reA==
+X-Received: by 2002:a05:600c:4686:b0:4bd:9511:486f with SMTP id 5b1f17b1804b1-4bd9e0b406bmr56130225e9.9.1797536565403;
+        Thu, 17 Dec 2026 11:42:45 -0800 (PST)
 Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm220453795e9.13.2026.12.17.11.42.43
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm220453795e9.13.2026.12.17.11.42.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 17 Dec 2026 11:42:44 -0800 (PST)
 From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
@@ -93,9 +93,9 @@ Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
-Subject: [PATCH v2 5/6] platform/x86: huawei-wmi: Keep the keyboard backlight level on removal
-Date: Thu, 17 Dec 2026 20:42:35 +0100
-Message-ID: <20261217194236.15777-6-christophm30@gmail.com>
+Subject: [PATCH v2 6/6] platform/x86: huawei-wmi: Ignore EC events 0x380-0x385 on MateBook 16s
+Date: Thu, 17 Dec 2026 20:42:36 +0100
+Message-ID: <20261217194236.15777-7-christophm30@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217194236.15777-1-christophm30@gmail.com>
 References: <20261217194236.15777-1-christophm30@gmail.com>
@@ -111,36 +111,49 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The LED core turns an LED off when it is unregistered. For the keyboard
-backlight this means that it goes dark when the driver is unbound or the
-module is removed, although the EC keeps controlling it with Fn+F3.
-
-Set LED_RETAIN_AT_SHUTDOWN, so that the level is left alone.
+The EC of the Huawei MateBook 16s (CREF-XX) sends the events 0x380 to
+0x385 (EC queries _Q50 to _Q55) without any key being pressed, sometimes
+several per minute. Their meaning is unknown, but each of them causes a
+kernel message about an unknown key, so ignore them on this model.
 
 Signed-off-by: Christoph Müllner <christophm30@gmail.com>
 ---
-Changes in v2:
-- Split from 2/5, as it also changes the behavior of the MateBook X Pro 2020
+Changes in v2 (was 5/5):
+- Bitfield for the quirk flag
 
-On the MateBook 16s without this patch: level 2, rmmod or unbind, and the
-backlight is off (\GLIV returns 0x00).  With it the level stays (0x64).
-
- drivers/platform/x86/huawei-wmi.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/x86/huawei-wmi.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 22c5d7298500..e25cc35c47f2 100644
+index e25cc35c47f2..a0ea4014983c 100644
 --- a/drivers/platform/x86/huawei-wmi.c
 +++ b/drivers/platform/x86/huawei-wmi.c
-@@ -506,6 +506,8 @@ static void huawei_wmi_kbd_backlight_setup(struct device *dev)
- 	huawei->kbd_cdev.max_brightness = KBD_BACKLIGHT_MAX;
- 	huawei->kbd_cdev.brightness_get = &huawei_wmi_kbd_backlight_get;
- 	huawei->kbd_cdev.brightness_set_blocking = &huawei_wmi_kbd_backlight_set;
-+	/* The EC keeps the level, so don't turn the backlight off on removal */
-+	huawei->kbd_cdev.flags = LED_RETAIN_AT_SHUTDOWN;
- 	if (quirks->kbd_backlight_scancode)
- 		huawei->kbd_cdev.flags |= LED_BRIGHT_HW_CHANGED;
+@@ -75,6 +75,7 @@ struct quirk_entry {
+ 	bool kbd_backlight:1;
+ 	bool kbd_backlight_percent:1;
+ 	bool kbd_backlight_scancode:1;
++	bool ignore_ec_events:1;
+ };
  
+ static struct quirk_entry *quirks;
+@@ -163,6 +164,7 @@ static struct quirk_entry quirk_matebook_16s = {
+ 	.kbd_backlight = true,
+ 	.kbd_backlight_percent = true,
+ 	.kbd_backlight_scancode = true,
++	.ignore_ec_events = true,
+ };
+ 
+ static const struct dmi_system_id huawei_quirks[] = {
+@@ -1020,6 +1022,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
+ 		kfree(response.pointer);
+ 	}
+ 
++	if (code >= 0x380 && code <= 0x385 && quirks && quirks->ignore_ec_events)
++		return;
++
+ 	key = sparse_keymap_entry_from_scancode(idev, code);
+ 	if (!key) {
+ 		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
 -- 
 2.56.1
 
