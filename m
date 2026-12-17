@@ -1,73 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797542207;
-	b=pbkJCiHQDw6DDKAc4SRIlqCTb/l4yX3r/oX1+j64CUuuXVYj8hm6M0LrRz3XVu+sZNH1
-	 3keYP4Co0fyzICKpZ8Nlve3JUG3Rp+N6HTtgVVHVk/A9rMK+uTjx65XBYPE4VcyaNRj9h
-	 ORvjQT+aRligVXE7dZaXjQpmp9pyLYhSGOqMgTsHcqPHcL834KAwINzjzZ48rSlKZW89l
-	 dYEPL4KCLJXOPR/pOKQUTVn4sWxekTij6QIctmvQ6o7TGStxvdGSFbAVXEVsAXVYeh1MC
-	 qPEBBYVj+Fe3iUbwEMPMsr4QlBgViOS5Qnn3aNo6UB+bIxolniba8TFeWlFj7W3VzKw==
+	b=Vs4OO6IbNh1yqtCLiPbpYVqyDny2Ah35jert2Xkkf20QvolZfJ0XEX4lSZKkZsE+02dF
+	 7RMbUziM30pAuTMj8UOG4Hor47GZGJaYotzgndeN2HbaB6nW4n3iGuc8ehBy9LfUP7iLU
+	 61EB2D0QPacmaklCAXRxScA6cXrSvVAeL1IeZiye/Cw78oNNUjh8TVdFC2ARn6aKGRUAX
+	 b3UYSnw05NP3EYQ3CyS5rVA3ja6jbh+Sbhy77xzQMijW78jSupRXNC8pVAsJM31lfzmXt
+	 m59F2J6EE8RQV96X0v8R4qOKxLNoDniirrYVyi1I8OheSI9GARaVZCQvkag3RQpDayQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797542207;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=YyK2PMo21ld1L74dHzOolCzUDHjsfM2AGImw89lt+Mo=;
-	b=DPH5RZaiRecZr8Q3jtJvWBchDpBUp5qMA+JEr+zbLevCUqVYnBD+HNqvO6mipEtRmEsr
-	 shqs5Xk7FX5VvnoMPyM2+w1dRZYdsOKHje/RxuSwpccn89na3uYvfybF45wC565ZXPuRv
-	 BAHSkVMK/n7qwmb19KeIgEHsz3jYkJqikVerYxHuJCbx8bTRXIeWtpySgtoDBcgwqLLsj
-	 Se4OL0Yd01rR2ZFq5/3wZLFmA7O3KXnQ43ANhCK1VMWV34vdbxMFPesEX5czwIAA4TCpI
-	 5lv4w4/MPa/BCio63CcKAr+G2vrlOkgdkcM4UJm3tp2mGmBT7TiqFNTC4zMN0cpmavw==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pEb3a7QLQpDrZTQ98so4NmXnWamyjwq+fWMACFaS1fE=;
+	b=dVJet/pf4BosGZyjN79rF08xgZmL6jMCo86aNFgZi4OS0lVoDwunnWiK3sLhCpMs1mll
+	 WrDdCj15Khtse4r9otkY6W7eWK45iZB/VfH/ijrZ98itSBvXapJ6asQ/wGWhC3UtNjZkZ
+	 n3WPApy5nvH++OBwpU1Zn/7EnsiedVXFWb4fcDbNPzeE7TrL9hM3wLvRqqnLWwaRNeddO
+	 ZSGXXgAh325Bvicg+FVmFE67oYIe8GZt5p94C9kYr9Mj0/fEynLmHyhiQe79uCr1dATf3
+	 0I4A4/jYIw5fs8dT758swOApkUclO4lQuZiFGa2nBrwH5dvl8RJorp1fV8HYfCHklEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LSI/cZlr";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxNSddCX;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314CC606A68C;
-	Thu, 17 Dec 2026 21:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23BFA606A68A
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:16:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23BFA606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSI/cZlr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7FB1F000E7;
-	Thu, 17 Dec 2026 21:16:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542206;
-	bh=YyK2PMo21ld1L74dHzOolCzUDHjsfM2AGImw89lt+Mo=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=LSI/cZlr3+osyWLIa7HIO7On8ZG97jLmmRaDHgvD7FOfshEKzIaNT8T166Fd2HQgb
-	 NvVjt1sAsZ2NqH9tNTuNDVUbq/ObfsWKkSbSGNUvp5NyqbzkEs8az6/u2BP7KA+Gbw
-	 wglBdHFWap3DE8qSn1m/WST+rIm1kyndF5w8BK41KnhxcHKtQly1SpwFYCHuUUysJ1
-	 a47JMOSTA9/Qza4u902lIgKiFUthxJPpkm42lPEy5NtX1PC6gS/Js6RsIzZy6tVvtm
-	 q4JlTXwjFp2ioPIKxagb1FdKUps+5CG6Iorn6Vq+ihi3LO9sxjjkrp+wrkLILhi18A
-	 Zxb+8V3JXakrg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 9A1ADF40069;
-	Thu, 17 Dec 2026 16:16:45 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Thu, 17 Dec 2026 16:16:45 -0500
-X-ME-Sender: <xms:PVEka-IxD3-JGwh2o6KYG8N4APB_wtkfwhNbRuBHeEBUFNSgWgeCgg>
-    <xme:PVEkaw8dMJQR679jhw1K-ZjrudjNLMtNgI1vZGwqJqCW6RWJdxu3EtnE8zt_CVnEI
-    -4NZ38dlvfhC7Z-JSx4w35SmVvb9Iu-Yw29vAoPBHOxGw4YQfBFAA1q>
-X-ME-Proxy-Cause: dmFkZTF+nVnyUooPHUlr3UcTOQjtIoN6MtE0rNnicffVz8dmVYN1JeBRY0z8MUvf5ZHLzB
-    v95i5z1kWi2LduEgnNfRs6MMzBO1D7t5aeqOrWdxNrpjedX3B/zW0xqWB9itJe8bSyx6zF
-    FyeFH5m/WJHsywr319O9zeXUnVTOJI+8cvJ4aHIW9GzhsnBlzGv5QeoNV6k8x4dsbKP1fR
-    lhEcCNJP5A506fkgTTOdPQs5XIDnAmscmYUkHI2f5m0Lr+MzfTQHj+5PuD4ly00PAO964T
-    /HyOOThmmaCdNZZ6XoXfbrqrZxP0bOp8DQcwblysJ+KVnAmqChwFRYNAdzSvIsG4o01FEJ
-    kf4GU8yP3xmOpcZqJl/ByTjT00+3H6Q+Bn7ANIMQ5KIj/hrZ+Xkpd5z7XIwsSwZyaYiLjR
-    NnSCeChdS8jEcaA9x1oiTSLeJP5Ko+gVkxKvHW2NzLMDss4ENzPG/NqesPLN4d3l6ISse1
-    IC+s6YQw9FTW6ISC2+OwSDz5BkJww8aKOZ7Tr4QWPMtHi1UrBLOFiU3ujHfSz7L+g+tSoG
-    JZedhoqnaenfXcVrot/+4+QXCcgWoekDv6XXvpRY30QXdvszHllzqpKJxfpwKoI69hcoLb
-    m94n9eRluh++hhzYB/7RwjVBG2KKwUe32//K3Q7FWlz20g2+vCt+RH8s2mjQ
-X-ME-Proxy: <xmx:PVEkawqsCHTfPYIb9evMPNXipuXtpgBOJt_kjRB6uFCJX5JEDh9LnA>
-    <xmx:PVEkazMjRu_e5qEOgBYcN-YDR6KG7uipbfJ0pkeJPBK6gMxNTYhJcg>
-    <xmx:PVEka5oHJwXlTjUUS95I5UXhPamsDTwyqp1Gr1jnSppdvsy4AGR3Eg>
-    <xmx:PVEka-uZ3wCzoQd6gddzi-KUsz0MITPgoMfn_MSl5Y5dAWu18s7oFA>
-    <xmx:PVEkaw2DP04mkelRPa7UslXnC11ah6yVLvaBPzbC9n1s7cIcVJWcsVK5>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 75387780070; Thu, 17 Dec 2026 16:16:45 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxNSddCX
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b9818deaafso303932a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:16:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797542206; x=1798147006; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pEb3a7QLQpDrZTQ98so4NmXnWamyjwq+fWMACFaS1fE=;
+        b=fxNSddCXRsY+QKn31HA7SY1bI9usI5QoPOLCD2Lrp4RBwpV/4VuDJdfkwEKERpp+mB
+         JdASanGWLZpjn2yqQ8ldwU6bwhNtKwPgIKAM8/8Gv5a26u2XBPS9wXXWznL92sJzL8mo
+         lL1FyD5t/zwxkcfZ693u7RMIVgBDVCt46ERAEDkLdByCIvgGMIGj+C/lJBQsyYASkYA3
+         gpoYnHqKXHUpYY1oTV++MLGnKwq9EI0Y6kQeet4Rfd1ll23vRAKxDoioJXyB+caP5qmd
+         UTpzJ+Jd7IuaosDd8U6h/Yo3WJGKu150mHt6tkjCA2gXGWhlXA0x5mQqEfDk7o9VTEoE
+         Fjwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797542206; x=1798147006;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pEb3a7QLQpDrZTQ98so4NmXnWamyjwq+fWMACFaS1fE=;
+        b=D/AvF7rUQD5LlM/4IZlUtNCkkH/nwj2gv3lIyG5ZZhDqtcvsX/vYyLPH8OWdxLFTqe
+         t/ONCA2y+76k54uWXsEg7ny0nlxbat8b9kctVan1jStxFXpzy9SA1Svu5pTF3cHUTtHx
+         jMgF+L88Zfo9oLUsbqkfWU6MnjMr7wQLGAqX22tSlvqmxg/lsGwkJDCTfGwnHi5zP9UM
+         rEATr/jNrOwMY9Dph28BRItId5OyOCkahNAYUg66NGZN7AQ+48DxOL0RccZqMjvb5FP3
+         Jgd7SVZieF8ojAGiUqZ6NMoqwI45p+bhn+B0fWvBidu+tZ1yyNdJfukFgWYKxxZa4gnF
+         Y+4A==
+X-Gm-Message-State: AB4q+uF8IpTJOPqwLCaz2XW4w5J5FCR2BWoZe///I67pEhVSLI4FNd6W
+	AG3Zm+rzWL+T+VMgGmI9sGK7OcpF5WJC3saBmNphh9wHrLcBaFrkWziF
+X-Gm-Gg: AZFdTZcRMfiu/I9y6IPSKkmK7xjYQGXR7fddDhCeBBDFlLz84WplVjhxUyg6OllBxiL
+	yyAquLDTWALsZtYX7RGWhpVIu0dH83HVzKPLWbRMGFn2c9YDMhzztlW8U+KBYWv33xFPj7hapGh
+	n/rQAp19CRK/axQ9JhANy9hg9k8/FukmAyH9/Li4PwsEBSxPH96PnZx5iRUM6szm3sTXnv1G7Z/
+	KmBGL3eEqDDYrYSB/5+xTTfn+so2GLKhBKh/cEKp9+3pwBcfMKaoHSYxw/rK7KN2Sn2r+i5o3x6
+	8L/MdsyyabZlQ5TheqOyrOE0orsAgZ/Zz0fqGCBFcv+Fk4Q5EYkAJ4BBldU3DHxUnh2GuaGTQD/
+	e3znc2XL3px78Vajdoj9cs7GHB7j7yZlcOYkiirz6c5qcPK2iq2uHmOyYZPhjJ+S6AreqecLqnK
+	RoM5aycEHbAzdxxtoECmEPL8lXpmCfNItnoxm1cRoKs8GZqf1NPmKBfqxllk7LXww1lnuux3Ao3
+	hY0qm/5gMf17ybd64CtxYm7xTIUFuRKsPeF+jTSKsJsUm4GHIIO/q/JGdJaWLEnwv9XRAn9uEgM
+	/L8Ag8rnNGQdVOelkX3UHAxblvAnf2R7mnV3ADAluP2/ZLbUrHZpa3FO+s7FGYx/NoU3p2g/
+X-Received: by 2002:a17:90b:1c85:b0:3b8:b7c8:a867 with SMTP id 98e67ed59e1d1-3b97023caecmr2708156a91.35.1797542206395;
+        Thu, 17 Dec 2026 13:16:46 -0800 (PST)
+Received: from localhost.localdomain ([2409:40e2:13:cd9a:4afa:989b:9f70:8364])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b95c7c6955sm8729601a91.6.2026.12.17.13.16.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 13:16:46 -0800 (PST)
+From: Sourav Nayak <nonameblank007@gmail.com>
+To: ilpo.jarvinen@linux.intel.com
+Cc: linux-kernel@vger.kernel.org,
+	nonameblank007@gmail.com,
+	platform-driver-x86@vger.kernel.org
+Subject: [PATCH v2 2/2] platform/x86: hp-wmi: fix power limit failure for Victus 15-fb0xxx (8A3D)
+Date: Fri, 18 Dec 2026 02:46:02 +0530
+Message-ID: <20261217211602.24441-3-nonameblank007@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217211602.24441-1-nonameblank007@gmail.com>
+References: <20261025073406.10085-1-nonameblank007@gmail.com>
+ <20261217211602.24441-1-nonameblank007@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,77 +98,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A7qP0WizZUco
-Date: Thu, 17 Dec 2026 16:16:25 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Message-Id: <06b9edae-f89c-48e1-9602-66963463813e@app.fastmail.com>
-In-Reply-To: <20261217-delegts-wt-v3-1-8381903a3380@kernel.org>
-References: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
- <20261217-delegts-wt-v3-1-8381903a3380@kernel.org>
-Subject: Re: [PATCH v3 1/8] nfsd: don't wait for a frozen filesystem when unlocking it
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Victus 15-fb0xxx (8A3D) does not support 0x29 query,
+Casuing severe CPU power limit after disconnect/connect of charger.
 
-On Thu, Dec 17, 2026, at 1:48 PM, Jeff Layton wrote:
-> Revoking an open stateid can drop nfsd's last reference to an unlinked
-> file. nfsd closes files with __fput_sync(), so the final iput runs in
-> the revoking task, and ext4_evict_inode() waits in sb_start_intwrite()
-> for the filesystem to thaw. Writing a path to
-> /proc/fs/nfsd/unlock_filesystem while that path's filesystem is frozen
-> then blocks until it thaws, holding nfsd_mutex and the stateid's
-> st_mutex:
->
->   ext4_evict_inode
->   evict
->   __fput
->   nfsd_file_free
->   release_all_access
->   revoke_ol_stid
->   revoke_one_stid
->   nfsd4_revoke_states
->   write_unlock_fs
->
-> NFSD_CMD_UNLOCK_FILESYSTEM blocks the same way. NFSD_CMD_UNLOCK_EXPORT
-> also closes cached files directly, in nfsd_file_close_export(). Before
-> revoking anything, unlock_filesystem cancels async COPYs on the
-> filesystem and waits for their threads, which may themselves be waiting
-> in sb_start_write() for the thaw.
->
-> Return -EBUSY instead when the filesystem is frozen:
->
-> - unlock_filesystem refuses up front if it can't get freeze
->   protection, before touching locks, COPYs or state.
-> - nfsd4_revoke_states() and nfsd4_revoke_export_states() get freeze
->   protection before they look up each stateid, and hold it until they
->   have revoked it and put their reference, either of which can drop the
->   last reference to an unlinked file. That covers a freeze that starts
->   after the up-front check. If they can't get it, they stop and return
->   -EBUSY without a reference to put; stateids already revoked stay
->   revoked. While SB_FREEZE_WRITE is held, a freeze can't go on to
->   SB_FREEZE_FS, so neither the final iput nor a task holding st_mutex,
->   which takes at most SB_FREEZE_FS under it (an OPEN's truncate, the
->   final fput of a CLOSE), can wait for the thaw.
-> - nfsd_file_close_export() holds freeze protection while it closes the
->   export's cached files, and returns -EBUSY if it can't get it.
-> - nfsd4_cancel_copy_by_sb() cancels nothing, and returns -EBUSY, if an
->   async COPY on the filesystem has its other file on a frozen one: a
->   COPY between two filesystems can be waiting for the other's thaw.
+On further investigation the firmware is managing power accordingly to
+platform profile state. So, fix this by adding 'no_power_limit_reset' to
+victus_s_ec_board_quirks.
 
-If a freeze starts before kthread_stop() returns, the copy thread can
-still block in file_start_write().
+Error output:
+[ +14.861905] hp_wmi: query 0x29 returned error 0x29
+[  +0.000036] hp_wmi: Failed to actualize power limits: 41
 
-Also, nlm_fclose() defers the final fput() to syscall exit, so a freeze
-starting after the check can stall the caller. nfsd_mutex isn't held by
-then... Is there a plan for dealing with lockd?
+Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
+---
+ drivers/platform/x86/hp/hp-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-It might be easier if you split this patch into smaller pieces.
-
-
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 5fc6820c3cab..982cfae7f255 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -189,6 +189,7 @@ static const struct hp_wmi_fan_profile_params victus_s_fan_profile_params = {
+ 
+ static const struct hp_wmi_board_quirk_params victus_s_ec_board_quirks = {
+ 	.fan_speed_auto_reapply	= true,
++	.no_power_limit_reset	= true,
+ 	.restore_on_resume	= true,
+ };
+ 
 -- 
-Chuck Lever
+2.56.1
+
