@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524361;
-	b=zlAbkacgDwbuIzb17FiZmYCp31afAplfdJ6P5h77LKj+m75M6xMnk+989ZlAd7TxTJUP
-	 3h8wYZrNT2AxvPzUhUA1xcnXOGXtyh4ICabSr9KF+LviJNInxmizNOT85anSzLZwcbvj0
-	 L1nO9zuBuyGHSZPQJ4BNZOBGoV5iBERA73468Rj/xui2Ou3FWqMCWlBz0Ogm4M3J4bO4N
-	 S4pegodh7OmQypZt99a2v/h7R/Q5t2OZHh4syr1M6drEy8X6y5ynNK+C4nYSVAte01JN1
-	 flQSa1xGkm3G4Sl/nxDKJu7HWMk8hlP3uU25XHh6Dm7DCRff56QZ5cOw1nX597ThIEw==
+	t=1797524376;
+	b=qFMO+TNLQUFnZO3uZbsKSz7HO5CIKvCOyWeoXKzhmV5gGj2hFlZGIJIeNwCMlAjkQMh4
+	 3dTwLgpzd2Q7lKsa739/hK2GMBpljE/vwlE0i9HVj3YonkR5j1MeNZSm5Te7myQjDtI9u
+	 kbrQyjUiOlUXz2gGs5DrNhao3DG1h0ddpmnRFzMtUkRvg4Z2SxY8fVUD1WSXBPWb2RIyx
+	 butIaw2h04FrfiYDjMkysrE+Do+5Mh+pNw7w7Dt7jW+tQuHwyautaz5aHk2rts1kS+S3n
+	 rp9KgEqMjidLCCVq18LP5BUvPdfue+/2qaHJb8ZenpkPUd6ySK/6Cw6jmKp3YQthDtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524361;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KqYGaJ2MOgEAfByHfFLUc3GPyFZMXHZjR5RwmNnMnf4=;
-	b=mvN7c67qiP6jgYmIgVjAE3+ij92HW58Vu15FJ2xSTRCYjDJVEuNpV69LJTOn2BI7J7yo
-	 o1CQmpvdQPn41yLuGZfW0lqQUgusrBJcH0W3rnXtrz41S+jQthh3rPI8YqgpscKvf+qWa
-	 kb8mXGEonOnN35gR1DFrnoD+Ugu4hn1sxWg5ueksSOq1BbrBIjkycI7KmB0CvaWn9RUKY
-	 sKyDXIP5GPBTF9sV2G30thEhr/VXaYZbeEQf5uVhkV7sd0xpdFCz41wFECVoaBEhmDrN/
-	 sZEh0eGjux43JJvoni+5ABprTA9AfqDBvc+rnME/psv6rIhTwXRP2btycyfQuTwVFKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524376;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kxrFKtLMo3Ym1UZ/MerzFA6CVD3tpGpClBSE83IW4DU=;
+	b=nHIOrYdMoBsPA9jcmLgfair8Nor2EIV2Ul4J7UADOOh7rYi41QN303Osn6EMYzw1om36
+	 9y7lg1hMe4Y9Do8hzp29/+azphYr1Xsva4ZOz33Ij8nbaEY5sDqiH4JfUFkwwrq1kdWjg
+	 sYs9dkLzzdkPaUfYG2up2KlJYE0ebJe1kDPzClGxJwUBGmYSs9HHBTl9v769gBA30UZd7
+	 QjbmgYoM3rZcYekf7/uhgOGWqAuPx7gmE3JdfJJkJ3rcw2o00QegTMtxzHHgNust/riNf
+	 4uwCuETiDFWZ2AMwztCvTR26vSPp7jdWh2iyXa0zCdNzG2rwXEOOrmTcC1Da5UIFz8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=hvIbfvkZ;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J5WdB0aB;
+	arc=none smtp.remote-ip=95.215.58.31
+Received: from mta1.migadu.com (out-31.mta1.migadu.com [95.215.58.31])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECE3606A31D;
-	Thu, 17 Dec 2026 16:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CECE3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670E8606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:19:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 670E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=hvIbfvkZ
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqww82WbyzlfhPm;
-	Thu, 17 Dec 2026 16:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797524356; x=1800116357; bh=KqYGaJ2MOgEAfByHfFLUc3GP
-	yFZMXHZjR5RwmNnMnf4=; b=hvIbfvkZ32RalqlThClgvr8XZHwcq/bKmvFWegpS
-	N8mquiCNuTxqr6DHE+E+Pl8XrHKRhLeptaB7EvO9OmDOqlXfjwDfhlRZMRZwnAz6
-	MiHDc8EDUTarfC9PtUPXZqixSl3dEsVRZAtk0boAhu403O6PRp5nx5xZO8eaATE2
-	k/j8ASCyMfZn8zvSnSDS2B2VrtcT7SB76yn2sfN0iKbFowW2UgN19VTdbbBsxJqE
-	pyDPhu/75ro+q6BZ0++sSYrzUWvwyNJT3XSlhvsS19yr+oUkQoIStbdNTQqwwiRb
-	SxDuYRkShoygkZ80wwP7sQlukByuvrcgukAhR2lAKPV/Rw==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id E50cGMSZvaTy; Thu, 17 Dec 2026 16:19:16 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:1926:44f4:594:6e36] (unknown [104.135.182.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqww4162Fzlfq9x;
-	Thu, 17 Dec 2026 16:19:16 +0000 (UTC)
-Message-ID: <a9acc3ae-0982-4106-98b2-3c54800b653b@acm.org>
-Date: Thu, 17 Dec 2026 08:19:15 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J5WdB0aB
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bnUHccmzUBQA1Ke7k5YMvTwZXpo5SaqVqNYHsEy5UqY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797524373; v=1; x=1798129173;
+ b=J5WdB0aB4WkumIub2SQj1Gqf9KnmkT4TzE2g3FyZCFb2QMaoOpuVtlNngYjp9I5YHZZJtrjt
+ iTLck0//jvZRGApnQrW0uH7KsftZsV+P4LmooURepT3MPjtiip+2nTW0ay3GAMFF4/5qoGnceIS
+ KYIVyBuHv49u+gyi1ay6gyPY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id cbe998559d0b0396;
+	Thu, 17 Dec 2026 16:19:33 +0000
+X-Mizu-Trace-ID: cbe998559d0b0396
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 16:19:34 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: sshegde@linux.ibm.com
+CC: linux-kernel@vger.kernel.org, mpe@ellerman.id.au, nysal@linux.ibm.com,
+ peterz@infradead.org, tglx@kernel.org
+Subject: Re: [PATCH 2/3] cpu/hotplug: Extend CPU maps locking in SMT control
+In-Reply-To: <20261217151832.648950-3-sshegde@linux.ibm.com>
+Message-ID: <467A0178-2508-4981-AB20-28778CA95B61@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,51 +63,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/5] scsi: ufs: core: Fix PM recovery after failed runtime
- resume
-To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>,
- Randall Huang <huangrandall@google.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
- Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, stable@vger.kernel.org,
- Peter Wang <peter.wang@mediatek.com>, Can Guo <can.guo@oss.qualcomm.com>,
- John Garry <john.garry@linux.dev>, Hyeoncheol Jeong
- <hyenc.jeong@samsung.com>, Praveen Talari <praveen.talari@oss.qualcomm.com>,
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- open list <linux-kernel@vger.kernel.org>
-References: <cover.1797408126.git.powenkao@google.com>
- <ab594db50c69d7c66cda68d35c026b8c289bac6a.1797408126.git.powenkao@google.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <ab594db50c69d7c66cda68d35c026b8c289bac6a.1797408126.git.powenkao@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 12/17/26 12:47 AM, Brian Kao wrote:
- > Fix this by:
+On 17 December 2026 15:18:31 GMT, Shrikanth Hegde <sshegde@linux.ibm.com>
+wrote:
+>Hoist the CPUs maps aquistion up and use the newly introduced
+>internal helpers.
+>
+>No functional change intended.
+>
+>Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+>---
+> kernel/cpu.c | 7 +++++--
+> 1 file changed, 5 insertions(+), 2 deletions(-)
+>
+>diff --git a/kernel/cpu.c b/kernel/cpu.c
+>index e7c8ced62ebb..c55718fa48d7 100644
+>--- a/kernel/cpu.c
+>+++ b/kernel/cpu.c
+>@@ -2946,16 +2946,19 @@ __store_smt_control(struct device *dev, struct device_attribute *attr,
+> 	if (ret)
+> 		return ret;
+> 
+>+	cpu_maps_update_begin();
+>+
+> 	orig_threads = cpu_smt_num_threads;
+> 	cpu_smt_num_threads = num_threads;
+> 
+> 	force_off = ctrlval != cpu_smt_control && ctrlval == CPU_SMT_FORCE_DISABLED;
+> 
+> 	if (num_threads > orig_threads)
+>-		ret = cpuhp_smt_enable();
+>+		ret = __cpuhp_smt_enable();
+> 	else if (num_threads < orig_threads || force_off)
+>-		ret = cpuhp_smt_disable(ctrlval);
+>+		ret = __cpuhp_smt_disable(ctrlval);
+> 
+>+	cpu_maps_update_done();
 
-One change per patch please. This mixes four distinct changes that can
-be separated cleanly:
-1. Setting hba->shutting_down (and stopping eh_work) in ufshcd_remove().
-2. Disabling/re-enabling W-LUN runtime PM in
-    ufshcd_err_handling_prepare() and ufshcd_err_handling_unprepare().
-3. Activating suspended hba->dev, W-LUN, and the W-LUN request_queue in
-    ufshcd_recover_pm_error().
-4. Fast-failing retries and scheduling fatal EH in __ufshcd_wl_resume().
+One teeny tiny ask, cpu_smt_num_threads is assigned before the work
+runs and never restored if it fails. So a cpu_up failing
+part way leaves num_threads claiming a level that was
+never applied, and a retry write of the same number sees
+num_threads == orig_threads and skips. Same stuck state
+patch 3 fixes for EBUSY, just a different errno.
 
- > - Returning -EIO immediately in __ufshcd_wl_resume() while fatal EH is
- >   scheduled so retries cannot mask the failure (this also intentionally
- >   aborts system suspend in ufshcd_suspend_prepare()).
+Restore it on ret here, or in patch 3:
 
-That does not hold when ufshcd_rpm_ok_for_spm(hba) returns
-true (e.g. rpm_lvl == spm_lvl), since __ufshcd_suspend_prepare() skips
-ufshcd_rpm_resume(), or while EH holds W-LUN runtime PM disabled, since
-ufshcd_rpm_resume() returns -EACCES and __ufshcd_suspend_prepare()
-ignores -EACCES.
+	if (ret)
+		cpu_smt_num_threads = orig_threads;
 
-Thanks,
+before cpu_maps_update_done(). Partial enable may have
+onlined some siblings already, but num_threads shouldnt
+lie and a retry should at least try again.
 
-Bart.
+
+> 	unlock_device_hotplug();
+> 	return ret ? ret : count;
+> }
+>
+
+--- Thanks!
