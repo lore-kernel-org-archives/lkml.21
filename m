@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506973;
-	b=J5a+CwasOGqLqRKJTY2YkCkahFszAYJOEKavTZ3Kgvek0/TIcvqQQ0upZ8c45erMJm42
-	 nuBAVvWUyURag6WezGw+TN0m/RvG1Gk1cvD6cQBO5meTEfbKb83zWDZIHtU1UqXORribm
-	 LkzJG7mvpZxl+IUKHrhN5ExrJWuiJrR0uaCEKmP0cZRm2XdtYhkDqKGWcfu77t3JdcCVo
-	 EJLNKKFRvX4crNO4FJi94QVAQ7qiJ+ad/TfEFJ7HeVaaMF4Ke7yffqoC/kzIJUVzxImFC
-	 RnOPKFDJokJHkrrlNV5rcQb2UJcKMJ0bV58bPuEHBXn7m4VRbKVwZeSuH+n7Ph97dPw==
+	t=1797507007;
+	b=QSpybZsU2THbrz4qF96qGcDNlksyxHJXxNU/LvCl2P++J7ykz0P5Dk8coMSaJFrquzdD
+	 DoEKt/eZJGq6oo09Cy0d2XNWPF47yM6ZyNhG26IoCdyxB58l3dIn9z1G9dZWThowdFjtT
+	 SvXJdoN6Lm5qfmqYyoXYn1Q2yoSbY/Sk9pQp8jSdhmY0d27D359oQatxXv++BXOaoNjwb
+	 0YTcOGMLlPtugrSJfesvduM4dRwal8NlMDBPR/5KwFwXf4kQ08hGNHdRt/0GzuUKIf7NT
+	 yGB4CDgUztxpHsjrLuDqdw/6fnJATuMk8H0hfeuWjXe0Olw1ZUGvxyyhmWVHHkqMhTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
-	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
-	b=4g67PwkHaLK/Nelki1GDBMu3tAEpygnROlm5f/PFnunHJRkuBHV4HaD7tG3o7HvNs280
-	 GZ2+BGZC6S3xdJTKjXZ2LBR4ipBNcPhU7/JxTpfjWT2JdvIE2fO0UyLLTTQB+O61f9d9L
-	 B/aNiLn9oSaG5/2n51NvhW4rhgX2AFu4b8lhzBuY0Bw++cApWFd/2T0ojcG5/nG/Kr+Ue
-	 q4lg20f+P6Gt8OvqcbdJdz5bhZQPhjMLBhFXJ19yOhh5mCkXfc7d822mzlJES3gEIjnyN
-	 tadSH8qNZOG0Tr7u2cdCtXzYyTm4+/FJ9ZDFf9eI0uarscvcTCBjOYK3AEE5/QVo2Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507007;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5MyL0gFVMzTajminIz9Tlok2WUQgwUoQ3OLzCXPXphs=;
+	b=2wjtRFZ59pDjg5BOCVKNRVhAgZsnYC34uHpUzy2O8eqsywFrkuUo2Y7rgVL2pu0eJAxL
+	 FMAmlRDMtPijqXjMnssNesYuwJ9Jo57px0zmricWKtCFiuoK/006kGk2IGKIAYPy57DFv
+	 S9XOu837m058uxNyh5SAfuIl1SzHplBmfNgK3GPap1xp1fLBPSn3gZppETPzpkTKG4iMM
+	 Mlr5p6kjeGFHSonmQ91Mzu3yI3kcjDv2lCNwshJGnk5gH6tRYpaS0gDBiBZQhtSdeof03
+	 Nkq5zcLeQcgL09xHqx8VnbRHueTZskiap8qjJeilKK7oUUIvWw/3WPvITyTr1cKi66g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvZDzEBM;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAjljoPE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75772606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:29:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75772606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 224A7606A329;
+	Thu, 17 Dec 2026 11:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvZDzEBM
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so8327165e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:29:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797506972; x=1798111772; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
-        b=EvZDzEBMFhY/PcXJEOBXdG1/k6ZeaWQmsLrQMBPcjaq0KXRtL8f1IVq37snk6NZX0l
-         dYNBOQB3wfhrwPDnmCAuB6wJnukHDtEv+Apaj4chI45CQaRzL++Q1X5yo4FgbT+dbQIv
-         D7RlrZENESGbCd+JR0NGS2tM2dJpypfvrQg3T7HZrzLcck4Aa+JwsLfjaXfMMqzOwawS
-         IGIpfkPfv+ZNFD+NRBp5YlMpDL2nt58SzH52tjLe05CrKskKwH5vEke87SwYVGVuLbMs
-         LCjCBfEX/Tp0F/aJPf/Qg9eXRQGUiHioPFqYSBShPVfHQARQ0u7BFC1Y3l/cCGxn8KHe
-         V17Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797506972; x=1798111772;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
-        b=cemc5KA+d5XhVtaEncN6R65/15Y8LDqe5Lm/S3bFvq0u24MNNHPhyHs17XNMQQ3ShN
-         sVLMV6E01dTV6/MKepI3rIHNXR1OiBjN+GibLkSPD9qrD5X6Xbhcj9T83ab4MT0woxcT
-         TqVUndAjwuY4xASQ7G+BygybeY1lAIOPPgHmGloFLci0Eh2Vw38oMPTzRHW0bq31B2Ka
-         itDVPE6V/7VjcBeZncM+aogGxuLRYc6vvDVPk+scjGZ6IcjqRgjdh7fNfupmI+Z+8Ysx
-         VPgbd1Ogiy7hhcRa5rlM+v3R08AEfM/YL8UUBZXOzWtKWqD/YupvQqVFGDHpg7OYr0Kr
-         fTHA==
-X-Gm-Message-State: AB4q+uEYja0q9tjs/m6TE/PfrXa+9URziKOeh/fGESAOvyGEKldGOZkl
-	l+WsuGbPwAJQeAHU6WO9tlk8sK/cB+5vTbh/O8/NbHlce0naoMU9jrDg+Z5obQGThxk=
-X-Gm-Gg: AZFdTZfb1PA/qGu4ZZT6ytbtHvB6gEuaMRVDB5MFCg5U7IDGS9hmi2wsbvPN1stYzYt
-	rybH1uLpDwz2RK9da/ao2SiVMqlMxgnbVrxXakAJDpq41H8uDeGycbe+gH3fDcyz5rq+0amfPZD
-	s/bKSdKZXETbmYQpm0ZbYAbTiINV4+LWQph3G5fNq2EX4PKIBxlqpbz0DUIQuDj/bw26rfZTkvP
-	piAjKAzNkqKRZpTuoodpLj/HIuw+hh+lBboILLiWJsJaZvZ7Umlqmcs6/UIIlpSvl3nLRJX+x4c
-	GCblK+rGvAlTHnZ7R57XOHTbje5/RzrlXKNiws9IuR3f9pGGUVu5Gjmk0nQJZHiw+cmyjno4MrH
-	r6Zeu47pib2kuvvvvGc7oRjIxfsRqT8t9YaqEowwwiiRBKGzCdjiogaiBgKnjg22EYEM3D7H9EQ
-	saI6Up8T2MjZ3dPssb2RWvVMb8aAFOFvHxg+qPf8CIucuaIkLF8JJuc/n6sxeOjuD2wAnqbccdR
-	7AfeMQuM7DLCOEhJcGrXc6fhxxTFeI7odb7sZkbCy/Q/WdkD/2BW6rzUziNohsPviTCKoBOck9c
-	khpdQ10+xQId1xDaWRoYWkd2Frn9XW2ZNtuBBzHvXi2GYbMMkWlTCg==
-X-Received: by 2002:a05:600c:430b:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bd9901d5abmr43657305e9.15.1797506971795;
-        Thu, 17 Dec 2026 03:29:31 -0800 (PST)
-Received: from SurHub.localdomain ([196.188.114.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm13041074f8f.10.2026.12.17.03.29.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:29:31 -0800 (PST)
-Message-ID: <6b23c79b.a80d427c.33aff9.0125@mx.google.com>
-Date: Thu, 17 Dec 2026 03:29:31 -0800 (PST)
-From: Abdifatah Suruur <suruurism@gmail.com>
-To: linux-kernel@vger.kernel.org, trivial@kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH] char: uv_mmtimer: prevent read-only mmtimer mapping from
- becoming writable
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAjljoPE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 572561F00936;
+	Thu, 17 Dec 2026 11:30:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507007;
+	bh=5MyL0gFVMzTajminIz9Tlok2WUQgwUoQ3OLzCXPXphs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gAjljoPEnDbl0RoVy3FYtFqCrdMbz1M35zwox1G0v0fSjcXVRseLi0xzXB0lpXlDN
+	 iKl6dEmOjdU9d5oOyB5KzaqhKnq7BnJrfpf5w8Uf2FXBY+yinjtBG45fN3VNQu+DKj
+	 K7DkXTm0JoXKO/PjNBT9s1zoBRyl4G5ncr0IGP49C3Xg9rFkEgWXN/iQw9P5yINntM
+	 mEJ20MibTikoq3pYDViQmYs14VpBcfNJl5lk1H2aX2FRegiKOCtT7bKrwHDU43Kbck
+	 dL/FCLTuhXHHJpp7/i6meyJrY7lY++58yDGqKyiM1jJCqjd6If4ryuhpJun468EghS
+	 6FMkom4evkoeg==
+Message-ID: <2a7a45c7-b883-4d61-9573-735fc68462c2@kernel.org>
+Date: Thu, 17 Dec 2026 12:30:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,36 +51,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Subject: Re: [PATCH v3 2/9] iio: adc: ad7793: sort includes alphabetically
+To: =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Cc: linux@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
+ <20261216-iio-adi-legacy-platdata-v3-2-4c998810324f@analog.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-2-4c998810324f@analog.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-uv_mmtimer_mmap() rejects writable mappings of the system-wide mmtimer
-register page, but leaves VM_MAYWRITE set.  Userspace can map the page
-read-only and then upgrade the mapping to writable with mprotect(),
-after which it can write to the shared RTC registers.
+On 16-Dec-26 13:01, Nuno Sá wrote:
+> Sort each group of includes alphabetically, so that the following
+> changes can add new ones in the right place.
+> 
+> No functional change.
+> 
+> Signed-off-by: Nuno Sá <nuno.sa@analog.com>
+> ---
 
-Clear VM_MAYWRITE on the read-only path, as i915 does for its read-only
-objects and as fixed in drm/vc4 (CVE-2026-68445) and drm/panthor
-(CVE-2024-53071) and ptp: vmclock (commit
-a5edadbae57e2298a56cf7a4e774a027905a331f).
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-Fixes: fbd8ae106850b ("char: add SGI UV mmtimer driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+-- 
+Kind regards,
+Joshua Crofts
 
----
---- a/drivers/char/uv_mmtimer.c b/drivers/char/uv_mmtimer.c
---- a/drivers/char/uv_mmtimer.c
-+++ b/drivers/char/uv_mmtimer.c
-@@ -154,6 +154,13 @@ static int uv_mmtimer_mmap(struct file *file, struct vm_=
-area_struct *vma)
- 	if (vma->vm_flags & VM_WRITE)
-  		return -EPERM;
- =20
-	/*
-	 * The mmtimer page is a system-wide read-only register page.
-	 * Prevent the mapping from being upgraded to writable with
-	 * mprotect().
-	 */
-	vm_flags_clear(vma, VM_MAYWRITE);
-
-	if (PAGE_SIZE > (1 << 16))
-		return -ENOSYS;
