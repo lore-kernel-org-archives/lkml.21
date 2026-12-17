@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514035;
-	b=mIXeg/RrdyPFstvYQdpK6jqx1MgMjuZFzIZ1LkPzzLNZimb3meXvJClxQtq0Nk6VYKmv
-	 Mws5hvNr1Dx/30hK9oHdKKjNNZO9Vstt3OR1wqDpBsxXpo7fif2m6F+/HkxXi4OywYhqr
-	 /tgCyLpfJwLpBvZ2/DJyK6zjk7G9UamfVr+dGerp/hDE/ukhU6v3ui1ht1FPsz4b2VUQd
-	 XNRgUw3H7nSYfJz0EK4iKwv4ViPN45uOOChaK1cbq1rzXLF845RCjj0odKtw/Pg979O4O
-	 fMAZRKgXbcRPgtkC08rikgd9deoyFezWuLfzK8dhRv8kCSE1GEGSVc/ai0KMQekm1UQ==
+	t=1797514031;
+	b=ARm8dvGGYW2lH7FG+JJgDttx8u/iG3WUvp17iPg9ZvR9q+g8SGzNQLQiZYsgxW2dWjnN
+	 OSxOTQFi2F6ql8oc29eRqepF/wU7IDGOWJp9v65IoVxYTq6KXuH4zoSGLg3QhakecMPfv
+	 7wBocVW+MYHH9GyHXY3Ntqu6WyIUe+1yeWufTsuV+8N0LawIUuiCpAMZIzEK/ZWgN3z57
+	 0dRZ99B1nAXH6IrWMklu1QY9vSP0GU73xIEvfPvPaimU/Cvg4ozMA32O9Bm3Jt6yPpvGR
+	 diRYxyNmkYhRL6FsjbOUr0TRclEIH03w2AqTuKFKkfe7GWKqyiF0g/tJzSQmHSvPXhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514031;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZengA/vdssr47OHG8OZpe0xcOgB6efnTGRPCRD8hsxk=;
-	b=DFpBfbO3HJs3SfUA/sU2yLOlWsDv+pISjZ6670onwkjovDZPvhhFYvjpWAYVIVFaWSVJ
-	 b9Bwi7WxItfnxArBPEYPVIcARmMS1XkqjU9l9gg4ETrAhCciv3a2f6HBJdUbOvUpBUwbt
-	 1le3UlXcKnm7E7H94eX5XgLJyOkSDkyZOwy7G2K7ReK1dvZLnamepy/cyRvCyGkFkB7Dw
-	 WFlnvk4aO6RkLFGRJG/wfWCVwRty7cCVSF75SVVK3kdtk8FdbS8l+y12nfHk7UjdPeR8x
-	 Y1iowsq96KoDbCfxMp74NQS+vGSxiRJt3/Wr5JjK4zOJpTyRky74yQ/xpqSPxtMhS3w==
+	bh=VKLwNFAHZGzC+kWu9KFdLuJmD3usKc9dqctzKVmKjgY=;
+	b=OZBS2S9KftWMSy5is1b1SIjohdnWHLhIkingnLMbJBv4t9VwUwJnLrPj62GG2qOluw9Z
+	 IIgNcqiapUomSg0cwkfLEguuROVZfiYG+fK9VY+KkKpzwYLeVYOBLQ1yP3H/X1tHuEyi6
+	 yE3HPzlYxzWKUSNI5AtGPnWDWs7V+drVeCqNtDiciAaalr6Ry8TKkHqJZQ0IOYHwXk1yI
+	 /6hLUxYX9il6azm0VRHI9WXJSCGpex5mKkrVGSr82Ry1KIEYxrK/H0klsqgeRfbVqd6A5
+	 YCsnWYiB6apEfDEtbGmg39rka5lDJXV7Nt9nTs5ZzpSm5qPFiqCTGgT6uvIRTH+f53A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC2HZ6PL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+cZuZtU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B7A606A683;
-	Thu, 17 Dec 2026 13:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD482606A33C;
+	Thu, 17 Dec 2026 13:27:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC2HZ6PL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B29F91F01576;
-	Thu, 17 Dec 2026 13:27:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+cZuZtU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C99061F01565;
+	Thu, 17 Dec 2026 13:27:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514035;
-	bh=ZengA/vdssr47OHG8OZpe0xcOgB6efnTGRPCRD8hsxk=;
+	s=k20260515; t=1797514031;
+	bh=VKLwNFAHZGzC+kWu9KFdLuJmD3usKc9dqctzKVmKjgY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VC2HZ6PLhyidCg6qaoHhiUv5nMbRo3cRChfIOwi3AG9hE5fjapb/nZF+ha/7+F+WI
-	 jT12kEvU+u7cnH+oQTo0X1cHouJZaSogI3Fo0JyYPxgwSxzGL1GjzJv9WlDqdFZ8Fn
-	 scjrTf1ecGlVfhGejJ7jOZzJXYaKgBTSIeiRjtW/ql1CtTFQbnspHBTJTb0Re5rxph
-	 zAVxewTCkmBLKN4LLMlZflT79xcsnGs7TZsL1SGMe5rNJJjUv17xeqKpDuxZ0gOnyz
-	 eXu3NRwXjP2qZwV07EgjGsD6dHOizu4TOEYoTDOEmltkE5KvNtHtKIsoo3On5QJfq3
-	 cx9D7pq0Fqu+g==
+	b=c+cZuZtUaYrcge4hLvdvW7YEGSdgcMaHG+JCfWv65lrdY2y60MGANz0Z/hWx1lwx0
+	 7hn2uAAkrNG5/4NtekDkVgViBydpj2wwno2ApC+8etaM7EfgjV+jBkEcG+koXwgrQJ
+	 8BLl/cLWKP9jjvs3ZX4dyKliBy+Oh7xu3WzaRxvsaUjglm2AeuX2jlqcSI9L9GTOSY
+	 8Qvzw0nkZuBlJvZcW3Ktp9jJ7VgfS7XsqOrdR12WNl5MYyu38nEeQ+SxZTngF0dFSi
+	 RdOdg9Yv7X6bBiSsQy/+OicIb85B56cvVll8laImFzr6dYqIgQMBIylIb6byyu3k1z
+	 gc2BvFAC/HonA==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 08:26:50 -0500
-Subject: [PATCH v2 6/8] nfsd: ignore a stale holder time after the holder's
- plain time set
+Date: Thu, 17 Dec 2026 08:26:46 -0500
+Subject: [PATCH v2 2/8] nfsd: don't requeue a callback that
+ rpc_call_async() has released
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-wt-v2-6-6806816116be@kernel.org>
+Message-Id: <20261217-delegts-wt-v2-2-6806816116be@kernel.org>
 References: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 In-Reply-To: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,458 +64,149 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=18686; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=RVMNWTaZrwSQ7ZMb/uFluSBFLQqE4eFzhoN0yXevn4M=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MrraMNy+qND3uJDZMKq/pf8RRuKSzx3WqD0
- 4EGqNPztWyJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjKwAKCRAADmhBGVaC
- FVJND/9DyyVi7Khp0Bd/IYMBac726fkrXUY3WRRum6qVy6U9Vbq/efX+7elNmTv+xzf8Cskob0x
- +gWEM5/AnTywAMQYW95lS+A7odr16nKPyghIJwAks92Td3UCTL4tF1h1cGcugePm8nBR4+p/gS7
- NlnKiQ7cXXdv11mLCQjuOjdE4+Imje7+FOW0hpW8MAElUfzhEyjE76Ss/P0DvyOHWaXK+AdWdI+
- GrOmYUtlJ4f2cDZCBshBvhafyrZrpVWqXHru7mz2yxUtZd+puMkj76GetnuMdvE5O3ilO5dFTgH
- +pw+I+NJtBVCnzCY7eOvYctnDbOk25L/kbcMcB5Zaa4Qy5za3BYswsBvMJaNWwr6WtNnd/GlKAu
- vrgQXdAi9esI6runyewJdKFwYLpPKFvOOfqhYFwQvbSYb0PEsrrUUDYX/CZCvTvf/HvsnnB4C3o
- ETaDKsJy7LMiTagK5vYaKBrXgaXwNWjvYUlIv4IIm8GsdaypjLHKs6lr/lse4f6kzxnMInhiNAH
- U69iPjTdotn8//eaZcYRgHcYVcScLnIGQSEfz9zKiH7GkIqWAFLD8miL4PKaUBVTc95mqrDdUN7
- r/kTxl6TZFIO9dkMQCgrTHkjyaBOjrnBSZPqQNnDLMmaZ4mEIF6OMMYZPhM+BikxceE58yYDfXn
- 2mzDG3hAwjdWJ3Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5570; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=Tr1H5Ri69BpG9FQo1AzwHmfm2Sf1Jbz2hpXaCKo+JSM=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MqQ59Ier7wAw2y0B0QuNUqpg4bphxiX4YkQ
+ GGAPCnHRlKJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjKgAKCRAADmhBGVaC
+ FfopEADQxZr6UCG/OVj+u9tw4QBZxqDypuefiJAl2ikeu90TZ6/j0lvLHqhW+oQFqUhELWcEsF0
+ fiqEsyg1p6ZAEE3d+TnDYf7ia6C25LpYIoB+WOf+GAiYDTZImvcORLaDdzXgqggflxjWPtYqyUq
+ Mner0EsYdw0XD/YS50h2anofYUyST2yN7v8/mODqBXWgUc6qmXHH99/3uE8qaG1rE92cQF1k7wJ
+ zHHTqK/wFZBatK1XyB6yT+R0FEaRpGB65quEhRFFf3zYDhb32wSFeKBkOR67FYW7RRKgJTdb28L
+ rTjRLZfXe5/TIoOkXObmaSUx2w5ldVfpoZmAKyCTZKBrusjrDU2bq6qK0xaZUEU+F2+ji+Xo6Bb
+ GESrWirg7iLKLVmyi3laxRiGJrmUyNbH6W4DwzH7O7c1XWJ5xM1o27W3D6GlKHkIkQXuhxqgkYd
+ 0nDGuuibnAhSdiMtbiBV6XCxvd1rZk26HMx9Io4j6SBxikF0mHTmtztxOE/W52eo+2N8Zn6Z5Nb
+ skQRE4xHFIvOeriA7TEoYXJ7o9k6sZ+qCHgXz7esvIZH1XwnOZIS/BzBuU+znQcpMmIxF3pCuYF
+ S3R8eZsoWN+NBGs+st9XeTD00yWDJiofBluwoDUo65e2+qGOqJcx8ZVuqZJlJmj6R+YJwDe2mmH
+ /1cyr5aya+V/Lgw==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-A plain SETATTR of time_access or time_modify, by the holder of a
-timestamp delegation (e.g. root running touch -d), can move a time back
-or forward. The Linux client takes the new time into its own copy only
-once it processes the reply, so a CB_GETATTR answered before that
-carries the older time. Holder times are vetted against the grant-time
-values, which the stale time is later than, so it is applied over the
-set and undoes it. A SETATTR of delegated times sent before the reply
-arrives does the same.
+When rpc_call_async() fails, nfsd4_run_cb_work() sets
+NFSD4_CALLBACK_REQUEUE and queues the callback to run again. The only
+way rpc_call_async() can fail, though, is when rpc_new_task() can't
+allocate an rpc_task, and rpc_new_task() calls the ->rpc_release op
+before it returns. That allocation can really fail: in a workqueue
+worker it is made with __GFP_NORETRY, and the mempool fallback uses
+GFP_NOWAIT.
 
-Note the set on the holder's delegation, along with the issue sequence
-of the last CB_GETATTR: mark it in progress before nfsd_setattr(), and
-once that returns, whether or not it succeeded, note the time the inode
-holds, read under inode_lock so that it is the truncated time the set
-applied, and the last one if sets race. While a set is in progress,
-ignore every holder time: one applied after the set, but before its time
-is noted, would undo it. For NFSD4_DELEG_LAG (five seconds) after the
-set, ignore a holder time other than the set's, from a CB_GETATTR or
-from a SETATTR of delegated times: the holder's older time is later than
-the set's after a backward set and earlier after a forward one, so only
-the set's own time shows that the holder has the set. That time ends the
-lag early, but only if it answers a CB_GETATTR issued after the set: an
-answer to an earlier one shows nothing about the set, and a SETATTR of
-delegated times has no order with the plain SETATTR, which can be on
-another slot. An answer to a CB_GETATTR issued before the set, other
-than the set's time, is ignored even after the lag ends, as a GETATTR
-can wait on such a callback across the set. atime and mtime lag
-separately. The lag's end is kept in 64-bit jiffies, so that it doesn't
-come back when jiffies wraps on a long-held delegation.
+For a normal callback, ->rpc_release is nfsd4_cb_release(). It finds
+REQUEUE clear, so it destroys the callback: it releases the slot,
+clears NFSD4_CALLBACK_RUNNING and calls cb_ops->release(), which for
+most callbacks puts the reference that kept the owning object (such as
+the delegation) alive. nfsd4_run_cb_work() then queues the callback
+again anyway. It runs again without RUNNING and without that
+reference, which can be a use-after-free and a second ->release(), and
+because RUNNING is clear, a new callback of the same kind can start
+while the old one still runs. For the CB_NULL probe,
+nfsd4_cb_probe_release() puts the cl_cb_inflight count, and the
+requeued probe puts it again when it completes. The count is then off
+by one, so nfsd4_shutdown_callback() can stop waiting too early or
+wait forever.
 
-A plain SETATTR that sets a time to the server's time is noted the same
-way. A CB_GETATTR answered before it carries a time that the set has
-replaced, which vetting would also accept, and the set replaces any
-earlier set's lag rather than leaving it to drop the times that follow.
+Add an NFSD4_CALLBACK_NO_TASK flag. nfsd4_run_cb_work() sets it before
+it calls rpc_call_async(), and the ->rpc_call_done ops clear it. A task
+that rpc_call_async() creates always runs ->rpc_call_done before
+->rpc_release, so NO_TASK is still set at release time only if no task
+was created. In that case nfsd4_cb_release() sets REQUEUE and queues
+the callback, which keeps RUNNING and the reference and skips
+->prepare on the next run, as the requeue was meant to do. Other
+completion and restart paths do not change, because ->rpc_call_done
+clears NO_TASK before it does anything else.
 
-A successful plain set of mtime also clears dl_written. The set's time
-covers the holder's earlier writes, but on DELEGRETURN NFSD replaces it
-with the current time unless the holder sends a time that passes
-vetting, which one at or before the grant-time mtime, after a backward
-set, doesn't. A write after the set marks the delegation again. The set
-also marks the file modified, as a newer delegated mtime does: it moved
-mtime and ctime, but other clients' GETATTRs report the change attribute
-from grant.
+The probe can't use the flag: RUNNING keeps every other callback to one
+instance at a time, but more than one probe can be in flight on
+cl_cb_null, and an older probe's release could take a newer one's flag.
+The probe's release does nothing but put the inflight count, though, so
+when rpc_call_async() fails for a probe, nfsd4_run_cb_work() sends it
+again with nfsd4_run_cb(), under a new count.
 
-The delegation is found through its nfs4_file, under fi_lock, which also
-guards the lag. The CB_GETATTR path and the SETATTR of delegated times
-both check for a lag under the exclusive inode_lock just before they
-apply the times, and a set marks itself in progress before it takes
-inode_lock. So a holder time is either applied before the set, which
-then overwrites it, or sees the set. A delegation whose holder never set
-its times takes no lock for any of this.
-
-The lag also ignores a newer time that is the holder's own: if the
-holder takes the set's reply, writes again and sends its times within
-the lag, with no CB_GETATTR in between to end it, its newer mtime is
-dropped. When the holder returns the delegation, NFSD then stamps the
-current time if the holder wrote after the set, unless an earlier
-SETATTR of delegated times applied an mtime, in which case the file
-keeps the set's time. That takes a plain set, a write and a return
-within five seconds, after a delegated time SETATTR; without the lag,
-any CB_GETATTR answered across a set undoes it.
-
-Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
+Fixes: ff383e8f94402 ("nfsd: handle errors from rpc_call_async()")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4proc.c  |  27 ++++++-
- fs/nfsd/nfs4state.c | 219 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- fs/nfsd/state.h     |  29 +++++++
- 3 files changed, 271 insertions(+), 4 deletions(-)
+ fs/nfsd/nfs4callback.c | 35 +++++++++++++++++++++++++++++------
+ fs/nfsd/state.h        |  1 +
+ 2 files changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 72a16f069c66..0be61443e4cb 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -1379,7 +1379,7 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	struct iattr iattr = { };
- 	struct timespec64 now;
- 	struct inode *inode;
--	bool deleg_mtime = false;
-+	bool deleg_mtime;
- 	__be32 status;
- 	int host_err;
+diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
+index ac65ba4c4b7d..24e89c3c2c6a 100644
+--- a/fs/nfsd/nfs4callback.c
++++ b/fs/nfsd/nfs4callback.c
+@@ -1687,6 +1687,7 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
+ 	struct nfs4_client *clp = cb->cb_clp;
  
-@@ -1399,7 +1399,6 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 		iattr.ia_mtime = setattr->sa_deleg_mtime;
- 		if (nfsd4_vet_deleg_time(&iattr.ia_mtime, &dp->dl_mtime, &now)) {
- 			iattr.ia_valid |= ATTR_MTIME | ATTR_MTIME_SET | ATTR_CTIME;
--			deleg_mtime = true;
- 			iattr.ia_ctime = iattr.ia_mtime;
- 			if (nfsd4_vet_deleg_time(&iattr.ia_ctime, &dp->dl_ctime, &now))
- 				iattr.ia_valid |= ATTR_CTIME_SET;
-@@ -1408,8 +1407,21 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	if (!iattr.ia_valid)
- 		return nfs_ok;
+ 	trace_nfsd_cb_rpc_done(clp);
++	clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
  
--	iattr.ia_valid |= ATTR_FORCE;
- 	inode_lock(inode);
+ 	if (!clp->cl_minorversion) {
+ 		/*
+@@ -1735,6 +1736,9 @@ static void nfsd4_cb_release(void *calldata)
+ 
+ 	trace_nfsd_cb_rpc_release(cb->cb_clp);
+ 
++	/* No task was created, so ->prepare has run but nothing was sent */
++	if (test_and_clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags))
++		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
+ 	if (test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
+ 		nfsd4_queue_cb(cb);
+ 	else
+@@ -1859,7 +1863,7 @@ nfsd4_run_cb_work(struct work_struct *work)
+ 		container_of(work, struct nfsd4_callback, cb_work);
+ 	struct nfs4_client *clp = cb->cb_clp;
+ 	struct rpc_clnt *clnt;
+-	int flags, ret;
++	int flags;
+ 
+ 	trace_nfsd_cb_start(clp);
+ 
+@@ -1895,12 +1899,31 @@ nfsd4_run_cb_work(struct work_struct *work)
+ 
+ 	cb->cb_msg.rpc_cred = clp->cl_cb_cred;
+ 	flags = clp->cl_minorversion ? RPC_TASK_NOCONNECT : RPC_TASK_SOFTCONN;
+-	ret = rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
+-			     cb->cb_ops ? &nfsd4_cb_ops : &nfsd4_cb_probe_ops, cb);
+-	if (ret != 0) {
+-		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
+-		nfsd4_queue_cb(cb);
 +	/*
-+	 * Under inode_lock, so that a plain set either noted itself first or
-+	 * waits to overwrite these times. A time not sent has no bit to drop,
-+	 * and with seq 0 ends no lag.
++	 * rpc_call_async() fails only when it can't allocate an rpc_task,
++	 * and it calls ->rpc_release before it returns.
++	 *
++	 * The probe's ->rpc_release only ends its inflight count, so send
++	 * the probe again under a new one. More than one probe can be in
++	 * flight on cl_cb_null, so it can't use NO_TASK: an older probe's
++	 * release could take a newer probe's flag.
 +	 */
-+	iattr.ia_valid = nfsd4_deleg_drop_lagging(dp, inode, iattr.ia_valid,
-+						  &setattr->sa_deleg_atime,
-+						  &setattr->sa_deleg_mtime, 0);
-+	deleg_mtime = iattr.ia_valid & ATTR_MTIME;
-+	if (!iattr.ia_valid) {
-+		inode_unlock(inode);
-+		return nfs_ok;
-+	}
-+	iattr.ia_valid |= ATTR_FORCE;
- 	host_err = notify_change(&nop_mnt_idmap, fhp->fh_dentry, &iattr, NULL);
- 	/*
- 	 * Other clients' GETATTRs report ncf_initial_cinfo rather than the
-@@ -1440,7 +1452,8 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		.na_pacl	= posix_acl_dup(setattr->sa_pacl),
- 		.na_dpacl	= posix_acl_dup(setattr->sa_dpacl),
- 	};
--	struct nfs4_delegation *dp = NULL;
-+	struct nfs4_delegation *dp = NULL, *lag_dp;
-+	unsigned int valid = setattr->sa_iattr.ia_valid;
- 	u32 *bmval = setattr->sa_bmval;
- 	struct nfs4_stid *st = NULL;
- 	u32 deleg_bits, other_bits;
-@@ -1523,7 +1536,13 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 			goto out;
- 		save_no_wcc = cstate->current_fh.fh_no_wcc;
- 		cstate->current_fh.fh_no_wcc = true;
-+		/* A holder's own times can lag its plain set of them */
-+		lag_dp = nfsd4_deleg_times_set_begin(cstate->clp,
-+						     &cstate->current_fh, valid);
- 		status = nfsd_setattr(rqstp, &cstate->current_fh, &attrs, NULL);
-+		if (lag_dp)
-+			nfsd4_deleg_times_set_end(lag_dp, inode, valid,
-+						  status == nfs_ok);
- 		cstate->current_fh.fh_no_wcc = save_no_wcc;
- 		if (!status)
- 			status = nfserrno(attrs.na_labelerr);
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index e2ca06e72211..91f25f1fce2f 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -10939,6 +10939,216 @@ bool nfsd4_vet_deleg_time(struct timespec64 *req, const struct timespec64 *orig,
- 	return true;
++	if (!cb->cb_ops) {
++		if (rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
++				   &nfsd4_cb_probe_ops, cb))
++			nfsd4_run_cb(cb);
++		return;
+ 	}
++	/*
++	 * Every task that is created runs ->rpc_call_done before
++	 * ->rpc_release, and that clears NO_TASK. A release that still
++	 * sees NO_TASK requeues the callback, so there's nothing left to
++	 * do here when the call fails. RUNNING keeps a callback with ops
++	 * to one instance at a time, so its flag is its own.
++	 */
++	set_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
++	rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
++		       &nfsd4_cb_ops, cb);
  }
  
-+/* Ignore every holder time until the set's time is noted */
-+static void nfsd4_deleg_lag_begin(struct nfsd4_deleg_lag *lag, u64 cb_seq)
-+{
-+	WRITE_ONCE(lag->setting, lag->setting + 1);
-+	WRITE_ONCE(lag->cb_seq, cb_seq);
-+}
-+
-+static void nfsd4_deleg_lag_end(struct nfsd4_deleg_lag *lag,
-+				const struct timespec64 *set, u64 cb_seq)
-+{
-+	lag->set = *set;
-+	WRITE_ONCE(lag->cb_seq, cb_seq);
-+	lag->until = get_jiffies_64() + NFSD4_DELEG_LAG;
-+	WRITE_ONCE(lag->active, true);
-+	WRITE_ONCE(lag->setting, lag->setting - 1);
-+}
-+
-+/*
-+ * Can @lag drop a holder time? While a set is in progress, while the lag
-+ * lasts, or if a CB_GETATTR was issued before its set. Read without
-+ * fi_lock, so that a delegation whose holder never set its times takes no
-+ * lock to apply them. A set in progress is noted before it takes
-+ * inode_lock, so a holder time applied under inode_lock after the set
-+ * sees it.
-+ */
-+static bool nfsd4_deleg_lag_started(const struct nfsd4_deleg_lag *lag)
-+{
-+	return READ_ONCE(lag->setting) || READ_ONCE(lag->active) ||
-+	       READ_ONCE(lag->cb_seq);
-+}
-+
-+/**
-+ * nfsd4_deleg_times_set_begin - note the start of a holder's plain time set
-+ * @clp: the client that sent the SETATTR
-+ * @fhp: filehandle of the file whose times it sets
-+ * @valid: ia_valid of the SETATTR's iattr
-+ *
-+ * A plain SETATTR of time_access or time_modify, by the holder of a
-+ * timestamp delegation on the file, can move the time back (e.g. root
-+ * running touch -d) or forward. The Linux client takes the new time into
-+ * its own copy only once it processes the reply, so a CB_GETATTR answered
-+ * before that carries the older time. That time is later than the
-+ * grant-time value, passes vetting, and would be applied over the set. So
-+ * for a while after the set, ignore a holder time other than the set's
-+ * (see nfsd4_deleg_drop_lagging()). A set to the server's time is noted
-+ * too: a CB_GETATTR answered before it carries a time the set has
-+ * replaced, and the set replaces any earlier set's lag.
-+ *
-+ * Until nfsd4_deleg_times_set_end() notes the time the set left, ignore
-+ * every holder time: one applied after the set, but before its time is
-+ * noted, would undo it.
-+ *
-+ * Return: the holder's timestamp delegation, with a reference for
-+ * nfsd4_deleg_times_set_end(), or NULL if there's none.
-+ */
-+struct nfs4_delegation *
-+nfsd4_deleg_times_set_begin(struct nfs4_client *clp, struct svc_fh *fhp,
-+			    unsigned int valid)
-+{
-+	struct nfs4_delegation *dp, *found = NULL;
-+	struct nfs4_file *fp;
-+
-+	if (!(valid & (ATTR_ATIME | ATTR_MTIME)))
-+		return NULL;
-+	fp = nfsd4_file_hash_lookup(fhp);
-+	if (!fp)
-+		return NULL;
-+	/* No delegation for the set to lag behind */
-+	if (list_empty(&fp->fi_delegations))
-+		goto out;
-+	spin_lock(&fp->fi_lock);
-+	list_for_each_entry(dp, &fp->fi_delegations, dl_perfile) {
-+		if (dp->dl_stid.sc_client != clp ||
-+		    !deleg_attrs_deleg(dp->dl_type))
-+			continue;
-+		if (valid & ATTR_ATIME)
-+			nfsd4_deleg_lag_begin(&dp->dl_atime_lag,
-+					      dp->dl_cb_fattr.ncf_issue_seq);
-+		if (valid & ATTR_MTIME)
-+			nfsd4_deleg_lag_begin(&dp->dl_mtime_lag,
-+					      dp->dl_cb_fattr.ncf_issue_seq);
-+		refcount_inc(&dp->dl_stid.sc_count);
-+		found = dp;
-+		break;
-+	}
-+	spin_unlock(&fp->fi_lock);
-+out:
-+	put_nfs4_file(fp);
-+	return found;
-+}
-+
-+/**
-+ * nfsd4_deleg_times_set_end - note the time a holder's plain set left
-+ * @dp: delegation returned by nfsd4_deleg_times_set_begin()
-+ * @inode: the inode whose times were set
-+ * @valid: the same ia_valid passed to nfsd4_deleg_times_set_begin()
-+ * @applied: the set succeeded
-+ *
-+ * Called whether or not the set succeeded: a failure can follow a partial
-+ * update. The time noted is the inode's, read under inode_lock: it is what
-+ * the set applied, after truncation, and if sets race, what the last of
-+ * them left. Drops the reference on @dp.
-+ *
-+ * A successful set of mtime covers the holder's writes before it, so it
-+ * clears dl_written: otherwise DELEGRETURN replaces the set's time with
-+ * the current time unless the holder sends a time that passes vetting,
-+ * which one at or before the grant-time mtime doesn't. A write after the
-+ * set marks the delegation again. The set moved mtime and ctime, but other
-+ * clients' GETATTRs report ncf_initial_cinfo, so mark the file modified,
-+ * as a newer delegated mtime does.
-+ */
-+void nfsd4_deleg_times_set_end(struct nfs4_delegation *dp,
-+			       struct inode *inode, unsigned int valid,
-+			       bool applied)
-+{
-+	struct nfs4_file *fp = dp->dl_stid.sc_file;
-+	struct timespec64 atime, mtime;
-+
-+	inode_lock_shared(inode);
-+	atime = inode_get_atime(inode);
-+	mtime = inode_get_mtime(inode);
-+	spin_lock(&fp->fi_lock);
-+	if (valid & ATTR_ATIME)
-+		nfsd4_deleg_lag_end(&dp->dl_atime_lag, &atime,
-+				    dp->dl_cb_fattr.ncf_issue_seq);
-+	if (valid & ATTR_MTIME)
-+		nfsd4_deleg_lag_end(&dp->dl_mtime_lag, &mtime,
-+				    dp->dl_cb_fattr.ncf_issue_seq);
-+	spin_unlock(&fp->fi_lock);
-+	if (applied && (valid & ATTR_MTIME)) {
-+		dp->dl_cb_fattr.ncf_file_modified = true;
-+		WRITE_ONCE(dp->dl_written, false);
-+	}
-+	inode_unlock_shared(inode);
-+	nfs4_put_stid(&dp->dl_stid);
-+}
-+
-+/*
-+ * Does holder time @t lag a plain set? Only a time equal to the set's
-+ * shows that the holder has the set: the holder's older copy can be later
-+ * or earlier than the set's time, as the set moved the time back or
-+ * forward. So while a set is in progress, any time is ignored, and while
-+ * the lag lasts, any time other than the set's. The set's time ends the
-+ * lag early, but only if it answers a CB_GETATTR issued after the set. An
-+ * answer to an earlier one may have been taken before the set, whatever
-+ * its time, and a time other than the set's from one is ignored even after
-+ * the lag has ended: a GETATTR can wait on such a callback across the set.
-+ * @seq is the issue sequence of the CB_GETATTR that answered @t, or zero
-+ * for a SETATTR of delegated times, which has no order with a plain
-+ * SETATTR on another slot and so never ends the lag. Caller holds fi_lock.
-+ */
-+static bool nfsd4_deleg_time_lags(struct inode *inode,
-+				  struct nfsd4_deleg_lag *lag,
-+				  const struct timespec64 *t, u64 seq)
-+{
-+	struct timespec64 ts = timestamp_truncate(*t, inode);
-+	bool differs = !timespec64_equal(&ts, &lag->set);
-+
-+	if (lag->setting)
-+		return true;
-+	if (seq && seq <= lag->cb_seq)
-+		return differs;
-+	if (lag->active && time_after64(get_jiffies_64(), lag->until))
-+		WRITE_ONCE(lag->active, false);
-+	if (!lag->active)
-+		return false;
-+	if (differs)
-+		return true;
-+	if (seq)
-+		WRITE_ONCE(lag->active, false);
-+	return false;
-+}
-+
-+/**
-+ * nfsd4_deleg_drop_lagging - drop holder times that lag a plain set
-+ * @dp: timestamp delegation whose holder sent the times
-+ * @inode: the delegated inode
-+ * @valid: ia_valid of the iattr that would apply the times
-+ * @atime: the holder's atime
-+ * @mtime: the holder's mtime
-+ * @seq: issue sequence of the CB_GETATTR that answered them, or zero
-+ *
-+ * Both times are checked even if @valid doesn't set them, since one equal
-+ * to a set's can end its lag. See nfsd4_deleg_times_set_begin(). To keep
-+ * a set from being undone, call this under inode_lock just before applying
-+ * the times.
-+ *
-+ * Return: @valid without the times that lag a set. ctime moves only with
-+ * a delegated mtime, so it goes with mtime.
-+ */
-+unsigned int nfsd4_deleg_drop_lagging(struct nfs4_delegation *dp,
-+				      struct inode *inode, unsigned int valid,
-+				      const struct timespec64 *atime,
-+				      const struct timespec64 *mtime, u64 seq)
-+{
-+	struct nfs4_file *fp = dp->dl_stid.sc_file;
-+
-+	if (!nfsd4_deleg_lag_started(&dp->dl_atime_lag) &&
-+	    !nfsd4_deleg_lag_started(&dp->dl_mtime_lag))
-+		return valid;
-+	spin_lock(&fp->fi_lock);
-+	if (nfsd4_deleg_time_lags(inode, &dp->dl_atime_lag, atime, seq))
-+		valid &= ~(ATTR_ATIME | ATTR_ATIME_SET);
-+	if (nfsd4_deleg_time_lags(inode, &dp->dl_mtime_lag, mtime, seq))
-+		valid &= ~(ATTR_MTIME | ATTR_MTIME_SET |
-+			   ATTR_CTIME | ATTR_CTIME_SET);
-+	spin_unlock(&fp->fi_lock);
-+	return valid;
-+}
-+
- /*
-  * Should a vetted CB_GETATTR time be dropped rather than applied?
-  * dl_atime and dl_mtime stay at their grant values, so a reply that
-@@ -11022,6 +11232,10 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
- 			if (nfsd4_vet_deleg_time(&attrs.ia_ctime, &dp->dl_ctime, &now))
- 				attrs.ia_valid |= ATTR_CTIME_SET;
- 		}
-+		attrs.ia_valid = nfsd4_deleg_drop_lagging(dp, inode,
-+							  attrs.ia_valid,
-+							  &cb_atime, &cb_mtime,
-+							  cb->seq);
- 		/*
- 		 * The times are the holder's. The GETATTR caller whose
- 		 * credentials this runs under need not own the file.
-@@ -11086,6 +11300,11 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
- 		attrs.ia_valid = cb_getattr_drop_unchanged(inode, dp, &attrs,
- 							   &cb_atime, &cb_mtime,
- 							   &now);
-+		/* So can a plain set, noted before it takes inode_lock */
-+		attrs.ia_valid = nfsd4_deleg_drop_lagging(dp, inode,
-+							  attrs.ia_valid,
-+							  &cb_atime, &cb_mtime,
-+							  cb->seq);
- 		if (!(attrs.ia_valid & (ATTR_ATIME | ATTR_MTIME)))
- 			goto out_unlock;
- 	}
+ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
 diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 37be0f9875ac..f2e3d41d5a3a 100644
+index 0b291826e225..26502c0920af 100644
 --- a/fs/nfsd/state.h
 +++ b/fs/nfsd/state.h
-@@ -240,6 +240,22 @@ struct nfs4_cb_fattr {
- 	u64 ncf_cur_seq;		/* sample ncf_cur_fsize came from */
- };
- 
-+/*
-+ * A holder's plain set of a delegated time, which the holder's own times
-+ * can lag behind for a while (see nfsd4_deleg_times_set_begin()). Under
-+ * fi_lock.
-+ */
-+struct nfsd4_deleg_lag {
-+	struct timespec64	set;	 /* the time the set left in the inode */
-+	u64			cb_seq;	 /* last CB_GETATTR issued before it */
-+	u64			until;	 /* jiffies64 when the lag ends */
-+	unsigned int		setting; /* sets whose time isn't noted yet */
-+	bool			active;
-+};
-+
-+/* How long a holder time may lag the holder's plain time set */
-+#define NFSD4_DELEG_LAG		(5 * HZ)
-+
- /*
-  * FIXME: the current backchannel encoder can't handle a send buffer longer
-  *        than a single page (see bc_malloc/bc_free).
-@@ -362,6 +378,9 @@ struct nfs4_delegation {
- 	/* CB_GETATTR times last applied, before clamping (inode_lock) */
- 	struct timespec64	dl_cb_atime;
- 	struct timespec64	dl_cb_mtime;
-+	/* The holder's last plain time sets */
-+	struct nfsd4_deleg_lag	dl_atime_lag;
-+	struct nfsd4_deleg_lag	dl_mtime_lag;
- 
- 	/* For dir delegations */
- 	u32			dl_notify_mask;
-@@ -387,6 +406,16 @@ static inline bool deleg_attrs_deleg(u32 dl_type)
- 
- bool nfsd4_vet_deleg_time(struct timespec64 *cb, const struct timespec64 *orig,
- 			  const struct timespec64 *now);
-+struct nfs4_delegation *
-+nfsd4_deleg_times_set_begin(struct nfs4_client *clp, struct svc_fh *fhp,
-+			    unsigned int valid);
-+void nfsd4_deleg_times_set_end(struct nfs4_delegation *dp,
-+			       struct inode *inode, unsigned int valid,
-+			       bool applied);
-+unsigned int nfsd4_deleg_drop_lagging(struct nfs4_delegation *dp,
-+				      struct inode *inode, unsigned int valid,
-+				      const struct timespec64 *atime,
-+				      const struct timespec64 *mtime, u64 seq);
- 
- #define cb_to_delegation(cb) \
- 	container_of(cb, struct nfs4_delegation, dl_recall)
+@@ -107,6 +107,7 @@ struct nfsd4_callback {
+ #define NFSD4_CALLBACK_RUNNING		(0)
+ #define NFSD4_CALLBACK_WAKE		(1)
+ #define NFSD4_CALLBACK_REQUEUE		(2)
++#define NFSD4_CALLBACK_NO_TASK		(3)
+ 	unsigned long cb_flags;
+ 	const struct nfsd4_callback_ops *cb_ops;
+ 	struct work_struct cb_work;
 
 -- 
 2.56.1
