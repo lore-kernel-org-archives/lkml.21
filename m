@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487487;
-	b=UXYuVHqyTZ0HqV9pg7qzAvnHZgZC+5TWRNN/NgDakGuOwxSnWoYBh/BXBOZp/7muv+Ub
-	 4IdwMbeRBowXlNvrwnVa2AqbZPn7lT26cvrvNIgj7ArxqiDHZxfx8lznek0jY6IRHTe6H
-	 v/EueIA/gLvR6IawwhVfVg4K+ZKamJKssFacM1JUZHJGt/Vj7YgFuRXUMuC7wcMTG41oU
-	 bmvieTLUty2zhzohB0vVPtXjUQOSFOb6qFrVDnbDc62YCfwO3iAQVG5RqM4fiIkrB0jma
-	 0yKgBUla20VyZ8DkQtI+ACdPnYkmDyPvfXuFuhPv65ExlrGcwZrfS/nMzqLFL1v7d3A==
+	t=1797487503;
+	b=JHajT3JR/ZcxYerfu/vLt504WQLmkszgObMnUhMH/Bjjana2koCrfI/ASh+C2Y4MN5II
+	 OqIABUQLBLGTZH2zgBR1d65yQYqeMeJ6cfChtdKvpTBNM7Mn+uEnBxqnxAfnvrttXKq6N
+	 DXVWYvlaVvyi3AussZqgOORETlmrWP9LzN1SdSEnMAS91Od7q5if2flaUENaTBoXpvg1m
+	 yUOo4V0NrQO393+aQyRzwbGks8Y6cTJ2z7OvCMdd1qPuIZa6I6Xlpyz7xuKeKHRNRMTns
+	 x2N7j4uK3DcO5TxKEWjTXuWOEMQIdYPO/IxPTZUbDc7LNAAyWYRQ6hFgxZfKjkZswuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487487;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=iASINaGW56DYg3yrhyn5qIhF50HubedLyJk8iOjPzdo=;
-	b=rg+s7pwwlHUgBwRoT1FSdnYkjgs20t2J7n1/j3Cb4bUjTyl6gW6jXmGivfsFz87aBUl/
-	 QEp/kzppKQ/zKXV8Wdm2u/jzg1V03mUkXmGwJqmOTQL/GTBgJoDA5rMLchsIL40g3YPTg
-	 SDDChYINBf095P4yeBDJMohsGf43Pq3D5zbDEkWeeBIcQRUguje9mFwu81z69GP6MQtET
-	 6NejNAT3Z4k1xnbKLD2wPwHiAqd/0/4Dmcz2wtYI94sKYcHv+ksSw44y8S7TN2Qs5UbA9
-	 GLxpg8UD2bzB65Kb/QQ6fLqi/qYXsAi14AT18wnHIdTCijwtcalZTvvlOmtxXn/eY2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487503;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=QGuXZ5gh3qLh7ZRRDNloOvuWwXU6l4xssGLFTSY/dbo=;
+	b=MGt4hubly2xMvbXaKt2gtwHaTVu+HY6I2kGjN6UxIK+t3lftW9a7FBHz2D2tOF9gm0mO
+	 xFvFBi06pdD2lkH+h20Cqb1LfkFBVX7ooyfB3SlloK46kwS1Io1g4ezAuenpoqyqpt1hW
+	 J8fjMdvgSgyDd44DkI3wzOrDBNzzrI4i/soKgBRC5/lFiLLaeypPOOkoDPz5koaPPEK28
+	 mvGnt+rEeHcg7f6ByZKkFZToJSP2lMMtCCyZ0MbE8XhQdQ8H5DhcIw51Q0kDGGXi4WZ6i
+	 QVjXHMmVHRKBpszxm7+4wkv1UqFufq4s8s5E8n3KGaxd/syFxX5JjBpsoqR/mXbVTZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L009RZh5;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaTKSHhP;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E95E606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E95E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804A4606A321
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804A4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L009RZh5
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH40Bt31569168;
-	Thu, 17 Dec 2026 06:03:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iASINa
-	GW56DYg3yrhyn5qIhF50HubedLyJk8iOjPzdo=; b=L009RZh5vf1Mlce6hbC81m
-	a7XQJ4kzuX+cFnM/KfT1vohL8O0J2NvEiRzN3KVBq5ZFJ6d5fkgqtip4LLkhWhC6
-	wbggljgrYDAFR4jQAZ+On1FPC+pzrRewOz9LpEevhh8zApmY9fBdZXyWy4r9RQBO
-	0CH4r0jZbxfzsbIht8j0t1JF4JDCTqPO+0gp/cr3OdfGaI5y+DJw8JJ8yLb/G8Hp
-	jfADZWuJivYMl7KjcwnIl2C3ikgJyqRwRwoHm9t2CfITdsZ5GWHQBXyeLTHjxXIJ
-	Ax4rFY+A80YgCAUYp7Zvby9qGWOnbtuRKz2A/GWReKVi3akp1m/38K5fqrxXoaOA
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpwt4d-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 06:03:55 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3nRve772687;
-	Thu, 17 Dec 2026 06:03:54 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk4ptgjy9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 06:03:54 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BH63oYE15139084
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 17 Dec 2026 06:03:50 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 42AA320043;
-	Thu, 17 Dec 2026 06:03:50 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DD9B520040;
-	Thu, 17 Dec 2026 06:03:43 +0000 (GMT)
-Received: from [9.124.209.3] (unknown [9.124.209.3])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 17 Dec 2026 06:03:43 +0000 (GMT)
-Message-ID: <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
-Date: Thu, 17 Dec 2026 11:33:42 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaTKSHhP
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so1024153eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:05:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797487501; x=1798092301; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QGuXZ5gh3qLh7ZRRDNloOvuWwXU6l4xssGLFTSY/dbo=;
+        b=EaTKSHhPQZl7OKiZhxABiJsOxyBq5A+J7imkfCNiks6osgCDbH5ylgjzf7nVulIxH4
+         pfiR701E+lwy6CtD5ZFnGWwBN+xtqxe7EMxNLxwZQgacZSaJAGQ1gIlh7blgngjZbRgI
+         o42dfpmQ/Qp/oJy4ixjNuLDAlERJX8KHOiYKd10epRo8QmO3QA47SpxnPebYg1wjNGnT
+         8N7lbNc5C6ot1zFVpO+qfpi+hvQAwaRS0YOsPnv+tXtgjMDDQtPUoKsS+iFhKMh0698E
+         JdXlJUWvXxAM0H1DvcU1x3QjQCjox/fz5YrA+n0W4oSxx2aQMTDHJklS/RGgzmLT4uOI
+         Ga4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797487501; x=1798092301;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=QGuXZ5gh3qLh7ZRRDNloOvuWwXU6l4xssGLFTSY/dbo=;
+        b=bD/FytXwRdugIP5Yqe0Sdb90/qw4YM1AU+9vra/hoyyk3ZSAxxt/3/dX3UDrj0dgd9
+         EVtA8rzYLOjjThE43HGqF8RMhOwISBR/t1ObfHuGm4j0r87kE2TFw9eCprdFX7SAi5Y+
+         OhDblMaAj4lHCTbLpstgTHqQR8Ibm31t7omMGoemj53g4ql/HwQ4kEKR89lwkaDjkkFE
+         bf7htsXLLD2j8z/TIngk0RxgZhuJYHNULWFndBm5+ZGLllqIt4f8/tzPK0Ivk3gqZkI8
+         ATL6wIcxVVkWqGNixFxyFwD8M+r4sLwnRzFOcDnGJOu5veDOGqX+8+pStIdTGtkiEhBD
+         Cm7g==
+X-Forwarded-Encrypted: i=1; AL+hErHBLgfmAzCZsMDZr6os3rsF2/SQEYWBTx4VgzTbGl2+1IIoDtRpkK9N+dRnPLQXb8jEpKcMYP394Xekdlk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0Vx619AVPxA8wIVLr1kw6oXltk3thi3m2RC7HAkhYF0NS9Wdn
+	V4X74+MIl3m51dNY3aStqn9xFjbOiPFujNtcWxc2VcBRFQG2830ye2WL
+X-Gm-Gg: AZFdTZeUlGHmc1ikLKah4TAM901NS/Q6q5eEfWRo6/urXiUkddpI31PRGbCmyw3WV4x
+	cWLUYMX1v2EwypkPHH1mUvMev0eCOqt8OXDpKjKJl6byFTfio2gvjWljAh3THFOqPdT0oAVRlq/
+	ugQgpdH45rrIxCH4F9IZLA+L1n0PiDWud4CWOnsLvh/GiePpnPhWbVAVwFuv9a98VX4sQkF1lM7
+	9wl6H6JnUzmb7ej5iyuYB76M1j5Dd99tEtL2gXhjPxTZbTFrcgg3Om8m6dOXFon+jmk7FMT1+4h
+	TLTVdmao8D5iIM8SE9KJUkubAwT4pT+ijqTSZeshfZ5p/B6u9zqK0uFOb2DdYFsQ8DnsMv7FmCn
+	QuGmJH0NqJi8Vt1fdQX+r/EaedR9b1vMGmR2bS+HZQNY1BUFHLY/2MTzS8mLhGXPvUcIlQ156qL
+	cVA2nUG37uvLrHarxT/X4Z4lXV7KR1RGOSClt8n2pVO/qc3fswMq/Kwf4Pq4qf/qmw7G1EjtCO/
+	702+kltqGSx8lJRm/oGISIVjUx+MRbwJXVq3HEvNB/OLj0zgMi4nL7lfMddqKXxazG+RAH6tR3y
+	3po1PECyuHqWmmpKP8I9HsHCNVfeS+itTyK1AHEanpqnbxBmhG2zB63px3DHNy9o2VEdOKyFfKo
+	vm0YN4m0GQ7ALwHw=
+X-Received: by 2002:a05:7301:5781:b0:38a:5166:88f5 with SMTP id 5a478bee46e88-38a72632852mr943490eec.28.1797487501318;
+        Wed, 16 Dec 2026 22:05:01 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:aebb:3d9a:cefc:f825])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm16864354eec.28.2026.12.16.22.05.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:05:00 -0800 (PST)
+Date: Wed, 16 Dec 2026 22:05:00 -0800
+Message-ID: <2af4ce31dc8fabe50d7ce1c6c363a14a@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Zixun LI <admin@hifiphile.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Samuel Thibault <samuel.thibault@ens-lyon.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	linux-serial@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
+In-Reply-To: <ayLBOfO01IvIcyfv@google.com>
+References: <2026121639-surrender-nimbly-dc51@gregkh> <20261216161551.1120431-1-admin@hifiphile.com> <ayK-cabdeW4cXc6n@google.com> <ayLBOfO01IvIcyfv@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,99 +106,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: Matt Turner <mattst88@gmail.com>,
-        Christian Zigotzky <chzigotzky@xenosoft.de>,
-        Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
-        Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
-        erhard_f@mailbox.org, chris.packham@alliedtelesis.co.nz,
-        joakim.tjernlund@infinera.com
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
-        kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
-        samir@linux.ibm.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: ozVmoeZ8f90yfVHNjSsW6z3jaqXg7-rI
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b237b4b cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
- a=pGLkceISAAAA:8 a=IbhQaLjfJ6SHB6wSb8IA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyMyBTYWx0ZWRfXx/yCxs4cOvjy
- ZqblofLwSa9+47aAUVGyowOw0PMI6b8OGzwcj8k1QzkL48kS7MU2wQm1hfRckV0vARRH6fTqUdB
- frKdM8kY4OXkaLM2YOrMX78svNHW6yE=
-X-Proofpoint-ORIG-GUID: J3fTiyThNbOmZSqNoRftRJ78E6vH07Q3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyMyBTYWx0ZWRfX14rx6RcZ3Dbw
- px29ez9SCjJS/hKEtfnD4NcgvvoOre68cDlLOiUehsTu1nKPhsY5NB2SljewAzhOHmyu9+QFH7O
- vXO0nJ5VzSCuzj5IHmK40QbJupNgOzjUpNjvrezqnCW0Frpnb2lkvLKxzdpQ0uCOQsSSVriDI9V
- X1KkxjkiHZ21P+HXCKSbrYhkrZIcCwt/L3dsCd4BnPb5W1z6JBe1N2vbMcFuz6HRGgKLeFNQCXn
- euDWVeF1EDInEbsCDT+s9sjxeBIU/p3+94n0W9+UipfnbM8JdQoegeNzHvTXfC7q2GUtXPsErbx
- SWdMn3PYt8I4vtiz06siy6ffOCDRC7dLh8dhuVJCEyTJ/euscLF5L3C3GhG1yBltTpTjvnko3DK
- gqNKX6zbJBMfdjsxh2mctJf0D9UbnzaxM/OUzUdWPRzrFkUzGMnW7MHZ67iMqu12p1icdHa3EEe
- UKqc/4gAlDYz114B2NA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170023
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Hi Matt, Thanks for trying it. Appreciated!
+On Wed, Dec 16, 2026 at 08:55:31AM -0800, Dmitry Torokhov wrote:
+> What we might need however is to suppress setting LED state when in
+> K_OFF mode so we do not disturb other parties.
 
-On 12/15/26 1:00 AM, Matt Turner wrote:
-> On Mon, Dec 14, 2026 at 5:44 AM Shrikanth Hegde <sshegde@linux.ibm.com> wrote:
->> Please test this series on other PowerPC platforms, particularly those
->> with different device-tree cache descriptions.
-> 
-> Tested on an iMac G4 (PowerMac6,1, 7448, ppc32, CONFIG_SMP=n) on top
-> of v7.4-rc6.
-> 
-> Open Firmware on this machine describes only the L1 caches, as
-> d-cache-* and i-cache-* properties on the cpu node. There is no
-> l2-cache node, so the unified and split L2 paths (patches 2 and 4) are
-> not exercised here.
+I put together a patch below following this approach instead of scoping
+kbd_start() to a single device.
 
-So far, we haven't seen split L2 caches, Which sashiko was quite
-confident of.
+On a regular console the VT owns every ungrabbed keyboard and they are
+expected to share one LED state. Once a display server switches the
+foreground VT to K_OFF, the VT is no longer driving input and should
+not be pushing its stale LED state out when a keyboard connects, is
+uninhibited, or has a grab released.
 
-Let me cc few mores folks in MAINTAINERS file and ones i see may have
-a different platform. Apologies in case i have missed anyone.
+Scoping kbd_start() alone still lets kbd_start() and
+kbd_led_trigger_activate() reset the connected or ungrabbed keyboard
+back to the stale VT state. Skipping those updates in K_OFF leaves both
+the other keyboards and the started one alone, with or without LED
+triggers. When the foreground VT leaves K_OFF we schedule a forced
+refresh so that the LEDs catch up with the VT state. It also stays
+inside drivers/tty/vt/keyboard.c instead of poking at LED trigger
+internals or adding a new helper in drivers/leds/.
 
-Feel free to shout at me if it breaks your system.
+I kept kbd_bh() active in K_OFF so that explicit KDSETLED/KDSKBLED
+ioctls, DECLL, console start/stop, and VT switches keep working as
+before. Your standalone test without K_OFF will still reset the
+ungrabbed keyboard because the VT owns it there; scoping kbd_start() on
+non-K_OFF consoles can be handled separately.
 
-If i don't hear from anyone about split L2/L3 cache, i  plan to drop
-PATCH 4 "cacheinfo: Support higher level split caches"
+I only compile-tested this with CONFIG_INPUT_LEDS and
+CONFIG_LEDS_TRIGGERS enabled. Zixun, could you please give the patch
+below a spin under Wayland and Xorg and let me know how it goes?
 
-> 
-> /sys/devices/system/cpu/cpu0/cache/index{0,1} report the same values as
-> before (Data and Instruction, 16K, 4-way, 128 sets, 32-byte lines), and
-> lscpu -C output is unchanged. No cacheinfo errors or warnings in dmesg.
-> The only new file is uevent.
-> 
-> There is no id file, though. cache_of_set_id() never finds a match for
-> a leaf whose fw_token is the cpu node itself, because
-> match_cache_node() starts walking from the next level. So "additionally
-> exposes id" in the cover letter is true for L2 and up, and for L1 on
-> big-core systems through cacheinfo_get_arch_id(), but not for L1 in
-> general.
-> 
-> Tested-by: Matt Turner <mattst88@gmail.com>
+Thanks.
 
-Thanks again!
+-- 
+Dmitry
+
+-- >8 --
+Subject: [PATCH] vt: keyboard: do not update LEDs on start in K_OFF mode
+
+When a display server owns the foreground VT and places it in K_OFF
+mode, it drives keyboard LEDs directly through evdev, leaving the VT's
+own LED state unchanged. Connecting, uninhibiting, or releasing an
+EVIOCGRAB on a keyboard invokes kbd_start(), and
+kbd_led_trigger_activate() on connect when triggers are enabled,
+pushing the stale VT LED state back out. With triggers enabled,
+kbd_start() broadcasts to all VT keyboard triggers and overwrites the
+LEDs on every other ungrabbed keyboard.
+
+Skip pushing VT LED state in kbd_start() and kbd_led_trigger_activate()
+while the foreground VT is in K_OFF mode, and schedule a forced LED
+refresh whenever the foreground VT leaves K_OFF mode so hardware LEDs
+are resynchronized with the VT state. Leave kbd_bh() active in K_OFF
+mode so explicit KDSETLED/KDSKBLED ioctls, DECLL, console start/stop,
+and VT switches continue working. Scoping kbd_start() to a single
+keyboard on non-K_OFF consoles, to avoid unnecessary broadcasts and
+match the non-trigger path, can be addressed separately.
+
+Serialize updates and clearing of vt_switch under led_lock to eliminate
+the unsynchronized data race now that callers without console_lock can
+also trigger a forced refresh. Hold the inverted old state in a local
+variable in kbd_bh() instead of temporarily writing it into global
+ledstate so lockless KDGETLED readers do not observe a transient
+inverted value. Because kbd_event_lock cannot be held across LED
+updates without inverting lock order, a narrow window remains when
+entering K_OFF where an in-flight caller can still push LEDs after
+KDSKBMODE returns, matching an already-scheduled keyboard_tasklet.
+
+Fixes: 5235552273e6 ("tty/vt/keyboard: define LED triggers for VT LED states")
+Reported-by: Zixun LI <admin@hifiphile.com>
+Link: https://lore.kernel.org/r/CA+GyqeZdUb0DVrXG5EA_A7kEK49f2jf8emX3tv4oyR6SPF3RPQ@mail.gmail.com
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+---
+ drivers/tty/vt/keyboard.c | 71 +++++++++++++++++++++++++++++----------
+ 1 file changed, 54 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
+index 51d6d42519cf..e95a20443ac3 100644
+--- a/drivers/tty/vt/keyboard.c
++++ b/drivers/tty/vt/keyboard.c
+@@ -399,6 +399,32 @@ static void set_leds(void)
+ 	tasklet_schedule(&keyboard_tasklet);
+ }
+ 
++static void kbd_refresh_leds(void)
++{
++	guard(spinlock_irqsave)(&led_lock);
++	vt_switch = true;
++	set_leds();
++}
++
++/*
++ * kbdmode is a bitfield sharing a byte with modeflags, so it is read
++ * under kbd_event_lock. kbd_event_lock cannot be held across the
++ * caller's LED update because kbd_event() acquires kbd_event_lock
++ * under dev->event_lock while LED updates acquire dev->event_lock.
++ *
++ * Callers disable keyboard_tasklet, so a stale "true" result while
++ * leaving K_OFF or switching VTs is followed by a forced kbd_bh()
++ * refresh. A narrow window remains when entering K_OFF where an
++ * in-flight caller that already observed a non-K_OFF mode can still
++ * push LEDs after KDSKBMODE returns, matching the existing behavior
++ * of an already-scheduled keyboard_tasklet.
++ */
++static bool kbd_is_off(void)
++{
++	guard(spinlock_irqsave)(&kbd_event_lock);
++	return kbd_table[fg_console].kbdmode == VC_OFF;
++}
++
+ /*
+  * Called after returning from RAW mode or when changing consoles - recompute
+  * shift_down[] and shift_state from key_down[] maybe called when keymap is
+@@ -435,8 +461,7 @@ void vt_set_leds_compute_shiftstate(void)
+ 	 * Ensure that after the switch is completed, the state of the
+ 	 * keyboard LED is consistent with the state of the keyboard lock.
+ 	 */
+-	vt_switch = true;
+-	set_leds();
++	kbd_refresh_leds();
+ 
+ 	guard(spinlock_irqsave)(&kbd_event_lock);
+ 	do_compute_shiftstate();
+@@ -1082,7 +1107,7 @@ static int kbd_led_trigger_activate(struct led_classdev *cdev)
+ 		container_of(cdev->trigger, struct kbd_led_trigger, trigger);
+ 
+ 	tasklet_disable(&keyboard_tasklet);
+-	if (ledstate != -1U)
++	if (ledstate != -1U && !kbd_is_off())
+ 		led_set_brightness(cdev, ledstate & trigger->mask ? LED_FULL : LED_OFF);
+ 	tasklet_enable(&keyboard_tasklet);
+ 
+@@ -1294,19 +1319,17 @@ void vt_kbd_con_stop(unsigned int console)
+ static void kbd_bh(struct tasklet_struct *unused)
+ {
+ 	unsigned int leds;
++	unsigned int old_state;
+ 
+ 	scoped_guard(spinlock_irqsave, &led_lock) {
+ 		leds = getleds();
+ 		leds |= (unsigned int)kbd->lockstate << 8;
+-	}
+-
+-	if (vt_switch) {
+-		ledstate = ~leds;
++		old_state = vt_switch ? ~leds : ledstate;
+ 		vt_switch = false;
+ 	}
+ 
+-	if (leds != ledstate) {
+-		kbd_propagate_led_state(ledstate, leds);
++	if (leds != old_state) {
++		kbd_propagate_led_state(old_state, leds);
+ 		ledstate = leds;
+ 	}
+ }
+@@ -1671,7 +1694,7 @@ static void kbd_start(struct input_handle *handle)
+ {
+ 	tasklet_disable(&keyboard_tasklet);
+ 
+-	if (ledstate != -1U)
++	if (ledstate != -1U && !kbd_is_off())
+ 		kbd_update_leds_helper(handle, &ledstate);
+ 
+ 	tasklet_enable(&keyboard_tasklet);
+@@ -1883,29 +1906,37 @@ int vt_do_diacrit(unsigned int cmd, void __user *udp, int perm)
+ int vt_do_kdskbmode(unsigned int console, unsigned int arg)
+ {
+ 	struct kbd_struct *kb = &kbd_table[console];
++	unsigned char old_mode;
+ 
+ 	guard(spinlock_irqsave)(&kbd_event_lock);
+-	switch(arg) {
++	old_mode = kb->kbdmode;
++
++	switch (arg) {
+ 	case K_RAW:
+ 		kb->kbdmode = VC_RAW;
+-		return 0;
++		break;
+ 	case K_MEDIUMRAW:
+ 		kb->kbdmode = VC_MEDIUMRAW;
+-		return 0;
++		break;
+ 	case K_XLATE:
+ 		kb->kbdmode = VC_XLATE;
+ 		do_compute_shiftstate();
+-		return 0;
++		break;
+ 	case K_UNICODE:
+ 		kb->kbdmode = VC_UNICODE;
+ 		do_compute_shiftstate();
+-		return 0;
++		break;
+ 	case K_OFF:
+ 		kb->kbdmode = VC_OFF;
+-		return 0;
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
++
++	if (old_mode == VC_OFF && arg != K_OFF && console == fg_console)
++		kbd_refresh_leds();
++
++	return 0;
+ }
+ 
+ /**
+@@ -2207,8 +2238,14 @@ int vt_do_kdgkbmeta(unsigned int console)
+  */
+ void vt_reset_unicode(unsigned int console)
+ {
++	struct kbd_struct *kb = &kbd_table[console];
++
+ 	guard(spinlock_irqsave)(&kbd_event_lock);
+-	kbd_table[console].kbdmode = default_utf8 ? VC_UNICODE : VC_XLATE;
++
++	if (kb->kbdmode == VC_OFF && console == fg_console)
++		kbd_refresh_leds();
++
++	kb->kbdmode = default_utf8 ? VC_UNICODE : VC_XLATE;
+ }
+ 
+ /**
