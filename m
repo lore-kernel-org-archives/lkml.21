@@ -1,71 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515789;
-	b=UD2/YLy8/H5hGW8mJ4Ek0b1dTiCudqVba9b6mw4q83Hltd7KCCXaW5C7i1hbNJTlbGWv
-	 nFQLpAqWYu3bpbZuzmjesnyDcEHPEeeBCSKLuaIdGEQQNsCSUDFhsPL52LMl0iWwvRl+n
-	 Oc6ZJBgtThYI848YpemQcYNSTuua/qrcvqd8mmIrJqUIxVtQDMS4wsF9C3f4U2G5uhoSG
-	 YRom8YoLnuQDHSpFgMEP3trhhoGBCsEKjvZWnrusXRIGaYK8so9w65OEQuPQjuaHyrRNw
-	 o4R1YQUwdx8rBQQwO0WO+owLuBv5nDqyOg8Mm9oxxeeWPDJDmJCuxIv/er7ly6x8bXg==
+	t=1797515795;
+	b=jFXdZhPkq0y2q7mMuvLVGmnLLiVADZImWzWBa5QNv7r7BL6ayVgAYBQimlew/s3BO1vZ
+	 LTKpSxovMmEL/lyEwwg7YSMpT92+XslQIwoH0++/nWJAa1XRx6hXlIa1+rx0UDGJIyi4B
+	 SaJE41XamEgjrIBvzMTuBpdIchPErZYr1XoLZBZXfbwzL2Ru/AEz5ihmxBTYQRYZIAImq
+	 Z/WZE8RDpLx939Da6mlkNRKAtGpKPCsl9C2/QqagyRua1efo+Sg7G1/7PVZby5jYkOh8N
+	 03VP4vc2pAEKsCSb7nTxQpL+mVCTWwBvER4JxWi/yxVIANjfbtWzZxxpWmDtrEc6sCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515789;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=tHhiCqerAglPy5c/EPJpmdVaMRUgMR4XOdozlTmhvLY=;
-	b=ZrN+OzQq39jnGjC2BeDnAC1jFjGSpPvnm20lLUIn0/JyIYanGP/fx5qLkS3kEeEaPWdN
-	 YwDPQTHoBpT2rhlrJM2/sOlHCIsQR8jwV/yC1s0sPoDDpv6tFjPqXlFzGJyRfUEcAt5hd
-	 N7Pu1DNU0DlJ5cEJYopuSEpDW56tdBHYX+vBx4TJWDizuaN6zFtxRdO+euWmwiZ+9JNO9
-	 TKZFiN9StMLjYNttenEuOq0E17MnCI2H/nDQ/GnIbZ3niRzbzdIitU7Dbkm9vwaEdhKi3
-	 Qqz6bj9mB2LpPTtlEmtvts1U8CTTTv53HxGXp+OPg9jKJp+1Grk55/+WRqhyddofJkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515795;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=QfUzmSTtP3uHouFNAgeef28DyZxGkXVULJQTgdhchLg=;
+	b=xX9jizPSHmyi+jsUrtey2HgmECL4d+hEQIIX9sw+nWLWm8t38ESIh676dppWIzPifVdu
+	 2Mo+/XjOavLT2dUlQfqdCVwG/YUK4AnOjKGqobaJDfHj3jVbP1BU93D1oYl6Okk2yWG8M
+	 iP2OvHar1b6vU5sPcaAtxf9R4fCUZjs/mZQgB+QlBkFmLYFcZMPL2afJgaihuu/UG0Yyt
+	 1GbtxTNZZmP4R9TlSH2yyblBOpZ0mVRRxad8EEkvXhTTkvcmRamroChXPC56jK31F/QZe
+	 I1VR5WuKTnof6MTSkYlQBx8D7anruElZhBXXAaBS9a9ao3E0tXh/tkusXhbb/fVeKnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6RipJbD0;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Y3jOT3hv;
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A820606A31D;
-	Thu, 17 Dec 2026 13:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A820606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589A2606A323;
+	Thu, 17 Dec 2026 13:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589A2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6RipJbD0
-Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0BEDD1202B8;
-	Thu, 17 Dec 2026 13:56:17 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id B330C20027;
-	Thu, 17 Dec 2026 13:56:08 +0000 (UTC)
-Date: Thu, 17 Dec 2026 08:56:07 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Ian Rogers <irogers@google.com>, Borislav Petkov <bp@alien8.de>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
- mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
- x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org,
- linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
- luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
- gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
- namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
- dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217085607.24ae69f8@gandalf.local.home>
-In-Reply-To: <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
-References: <20261217054630.1711222-1-irogers@google.com>
-	<20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
-	<CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
-	<ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Y3jOT3hv
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BHCcAQC1931346;
+	Thu, 17 Dec 2026 13:56:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=QfUzmSTtP3uHouFNAgeef28
+	DyZxGkXVULJQTgdhchLg=; b=Y3jOT3hvVi9Mvnyms6FIoja+b5/zYk3ekxjYgLv
+	zwyf64dgr2ngreu4z1hAdx0E5vRZP3qEC4ev1ry7sbze83jwoa2Rb/tlh+i3ckTH
+	KZD1bobNViM9V5J6hOB3MOOZ3FU6iswMP4XvJydbCm2FSQADNklMipaAzRRtNi2w
+	tLTgVM4XxHjV+lG9iCViuVj/0peg4nERPdV+n5+Fm9WWEFKY0qP2i0GV0ZqkMEoW
+	fqhrenaJKwv+HCp6IRGNgloTftHVKC1iYpc7q1j1eHArgQ/jSNTKG/GO06JAg78t
+	vPcGtXaJJ1C31ZplJueZPSqsxjWUFxI2/4zfoC8UCV7t9cg==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80cphx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Thu, 17 Dec 2026 13:56:00 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 13:55:56 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Date: Thu, 17 Dec 2026 19:24:45 +0530
+Subject: [PATCH v4] drm/imagination: Validate GPU info query padding
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,53 +68,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: bywzzihzzf4nruu5xwdc1mx4jiisqg3q
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: B330C20027
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19V4Rc9q1PVzfKsddUeueG8ADn+vGnBpxg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=tHhiCqerAglPy5c/EPJpmdVaMRUgMR4XOdozlTmhvLY=; b=6RipJbD0mUqdiaEFI52XvlXECRFt6GDHl/ieN1k1qh53HQmq4GSH9z3MJfGzcJT87wQ0tdQKldlsNZhYQZDnE4GY2SZmYtCBkcZ9v+nmq9B6sEvZ2hm/NHIpcNxbpcFlkbatWln0ArMQlZArwOqIfih2O8xFkj4vPwf40A1o5Vg=
-X-HE-Tag: 1797515768-479139
-X-HE-Meta: U2FsdGVkX19vt9Ok6ke/454aTNjqAvabXvolTDLu3RcCeReRgWPpFQiF0uViQwv7tDIMY5QQ6aihr1RMtIaXpVqXMc+mad7avhMTswe8UW06y7Fe78FGKU1Fx+l8rtZ1hgep8U7FNwJcMfGNSeo07oPcVskTSay6sUYEtE3dcyu+TZvZZ43VU8aQAAhGZQwGj2euQ9gQM/Snb2O/s0j8gnL5rASov52D9BANRv7tI3/QRs6qRQ4PhHQx6CRNFspjfy7OTXFYLswHXMYWNw/k8FjzNfq5GajEfEqtbqKr89S9NRBSCjdXF6QSuguOWv5oHM2gT0D+s+de+oMwzAwY92ORWASyQ1IBYyR3pjQc9DWIwkSdDQPj8Cgtj6X8zU5E
+Message-ID: <20261217-dev_query_ioctl_fix-v4-1-95c7a9129c76@imgtec.com>
+X-B4-Tracking: v=1; b=H4sIAKTpI2sC/43NTQ6CMBAF4KuYrq2hP0hx5T2MIWUYoEZAW2w0h
+ Lvb6kajMW4meZOZ703EoTXoyGYxEYveODP0IcjlgkCr+wapqUImPOFrFgat0BfnC9pbYQYYj0V
+ trjRRkPNcp2wtJQmfJ4th/VB3+2d2l/KAMEYqXrTGjYO9PWo9i3e/GzyjjKpUACRCZbLMtqZrR
+ oQVDB2JFZ6/Iuo7wmlCM60yJbgApvIPRPyBiIDUuk4hrbWECt+QeZ7vNw2VtlMBAAA=
+X-Change-ID: 20261202-dev_query_ioctl_fix-08c929a51644
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Frank Binns <frank.binns@imgtec.com>,
+        "Matt
+ Coster" <opensource@mtcoster.net>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        Brajesh Gupta
+	<brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3278;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=co2oR21sIrQ+wkcVd4ZbdYUhkJNUTSOi97QMhfu8I+Q=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrI+nrdFW9xRUPiwj5z7LdFtsOGuWx0NOOjvgf3
+ gHdNGGX1GOJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayPp6wAKCRDQJndZfgLx
+ cAkiEACr/RnMhRYrgw8cmrAbVN0twBLDCpxVWhRQ4uGHEveOVjQWFrXLtsDQYVVeFQL4gVtwdHx
+ 0hcDh9riJJ3B4lcQeXidKuVBGI8HUeRTG9pWAThnEAVlmQvDKbXs7r4SMODxG9mh6OhGs8E5CA2
+ jTYUV2tUiZG9qJZcMdB/O1BT031NEwCnXNk3NO3C9Ode/tni+QV4THBtjvsd/G0XAmL/SR3KW7S
+ yK6cdU87AdSVzlEGy8I9iHfvRyQzDXsTwHNWbQuYcF/lgKYA085qRAbAko8ukMUOl/6BKCa6nNR
+ itKEGul+yBLp1va7zC6fmSu/Qw73sxXunAvNByOSu3j6+YfLRwilec1mZdrRzYetKCQ3kXUc9nj
+ I2VzNQneX3wi/6VL793ZDpRwRf5eDienF/QU0xXy0i+VgC6hM3QWGTI+0JJlyBz5RLHH6Q9yoCl
+ 44lBDIQpsDeAIs9i5QI29rW/ZQGgWPjN4L0Z/WX+6F2JgDaCfVJBoR3cxrOcOQtZVa2riPJlvnp
+ dbTfzis+UgQ1bxhvAwSpnZkukJGmPN53AAHvQKJoC2Cqcdxm5s1MEHTgRyOHopEsnq/PgqrMsSh
+ QoWdEB/UjRUzMj5X7FFXQNbADRQoDh85/Jj5PkwNA8k8pqUsHT7WM+IloTuRhOA4m2O14eWnKzz
+ R6j9vwOj1OMdgxg==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b23e9f1 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=hmXVNsKLgdk2ZzHVH-wA:9 a=QEXdDO2ut3YA:10
+ a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: dCo_l8OP2qJExkcPoxIXSLusE_6tlP6k
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1NSBTYWx0ZWRfX7PIgKr6Ki/ln
+ HdDN1eqsrMnU9OHaDa5Grsn2akDcC59w6GAp2Y5Q0jAKk4OkN1WSO+DK3tESeb7tAc86j8Zf3hI
+ VY1etwbOoaeVu/mBxapPFoxMfSMUwKq6ZafcHWZKRRxBDjqjEeUQ+wiPUwIIpdUfOkVSBOTLD1w
+ gtO6QxaScQ9iXx106IhNatznntwutL7IZAk1vJgmNK6MgpZPi3fsmKL9+E1u6iw6QLRr0uHLD0f
+ 7x1Dpok9pwKpzjerhGt5euu1eMLcJcC7dhUCs4lrF92SL/N1mbd26/y10OLWSotUsmY/EaXoME9
+ pmPoYBkzh92o/AudetmmB+X9yubcKjHd7nk/OoJKwPlbs9yuqJbqeoVW7k9TzULMte+9S5XPzTo
+ JqWbzHnNJvDd40tC0fQZGMX1e39b9S1JEfxjypogovZ19afHZ8BhU6S88fHHUDwCZqCNyYRY/My
+ pwllPxLSh8RChPOVsAQ==
+X-Proofpoint-ORIG-GUID: dCo_l8OP2qJExkcPoxIXSLusE_6tlP6k
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1NSBTYWx0ZWRfX+LdVn9sxLruo
+ 3HFzDU+c+D0eRWVqWpy7WcUzj+OUyOOKOn2vFY2bvPNPl+d2N1ZHWDbjXTh9wcn7u+ZJMC1dhXt
+ eWnW+JW2pAbJoluEwNSrszbu7fGEpeY=
 
-On Thu, 17 Dec 2026 09:21:51 +0000
-Mark Rutland <mark.rutland@arm.com> wrote:
+Update pvr_dev_query_gpu_info_get() interface to read the full input
+structure and reject non zero padding fields to enforce padding
+restrictions.
 
-> Ian, that wasn't a universal sentiment from the people present in that
-> meeting.
-> 
-> Steven had said that since you planned to delete stuff, it was worth
-> sending a new version with that deleted before he would review. That
-> didn't need to be *today*.
-> 
-> I requested that you wait until January, given that people needed time
-> to ingest the series, and it would trivially take days to go over one
-> version of the series.
-> 
-> Going forwards, please wait. This is on my queue to look at in January.
+Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+---
+Update GPU info type handling under dev_query IOCTL to enforce
+zero padding field expectation.
+---
+Changes in v4:
+- Update the return value description of pvr_dev_query_gpu_info_get().
+- Squash commits to consolidate input size updates and validation.
+- Link to v3: https://patch.msgid.link/20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com
 
-This is my fault. I did request this to be sent as soon as he had it ready.
-Most everyone else is busy doing other things and then they are going to
-take a holiday break (as Linus requested). I just started a new job and do
-not have the vacation to take off so I get Christmas and New Years off and
-nothing more. During this time I will be working.
+Changes in v3:
+- Fix wrong commit message for the commit added in v2.
+- Link to v2: https://patch.msgid.link/20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com
 
-Since everyone else will be off, I'll actually have time to look at Ian's
-code so I asked him to send what he has now. Because I want to be reviewing
-his latest work and not something that is already going to change.
+Changes in v2:
+- Resolved the issue raised by Sashiko related to GPU info input reading.
+- Link to v1: https://patch.msgid.link/20261202-dev_query_ioctl_fix-v1-1-853cc03874b7@imgtec.com
+---
+ drivers/gpu/drm/imagination/pvr_drv.c | 8 ++++++++
+ drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-Waiting for January means I'll likely be swamped with other things by then
-and will have wasted the time between Christmas and New Years. So I really
-did want him to send it again now (well, he could have waited until next
-week, because I won't be able to get to it until after Christmas).
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
+index 2d522a8e46ad..b61a15809f34 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.c
++++ b/drivers/gpu/drm/imagination/pvr_drv.c
+@@ -349,6 +349,8 @@ rogue_get_cdm_max_local_mem_size_regs(struct pvr_device *pvr_dev)
+  *
+  * Returns:
+  *  * 0 on success, or if size is requested using a NULL pointer, or
++ *  * -%EINVAL if args contained non-zero reserved fields or
++ *    if the input object is smaller than the minimum required, or
+  *  * -%E2BIG if the indicated length of the allocation is less than is
+  *    required to contain the copied data, or
+  *  * -%EFAULT if local memory could not be copied to userspace.
+@@ -365,6 +367,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_dev,
+ 		return 0;
+ 	}
+ 
++	err = PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
++	if (err < 0)
++		return err;
++	if (gpu_info._padding_c)
++		return -EINVAL;
++
+ 	gpu_info.gpu_id =
+ 		pvr_gpu_id_to_packed_bvnc(&pvr_dev->gpu_id);
+ 	gpu_info.num_phantoms = rogue_get_num_phantoms(pvr_dev);
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.h b/drivers/gpu/drm/imagination/pvr_drv.h
+index 4e058a6fdd5c..d28301bf8a9d 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.h
++++ b/drivers/gpu/drm/imagination/pvr_drv.h
+@@ -61,7 +61,7 @@ int pvr_set_uobj_array(const struct drm_pvr_obj_array *out, u32 min_stride, u32
+ #define PVR_UOBJ_MIN_SIZE(_obj_name) _Generic(_obj_name \
+ 	PVR_UOBJ_DECL(struct drm_pvr_job, hwrt) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_sync_op, value) \
+-	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, num_phantoms) \
++	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, _padding_c) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_runtime_info, cdm_max_local_mem_size_regs) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_quirks, _padding_c) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_enhancements, _padding_c) \
 
-So let Ian off the hook this time ;-)
+---
+base-commit: c88084027d0e922dd925b96e5a0d184ba04a8f43
+change-id: 20261202-dev_query_ioctl_fix-08c929a51644
 
-Ian,
+Best regards,
+--  
+Brajesh Gupta <brajesh.gupta@imgtec.com>
 
-If you do have changes before Christmas, I'd like you to send another
-revision. But perhaps trim the Cc list.
-
--- Steve
