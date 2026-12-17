@@ -1,62 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797523027;
-	b=b39u+/xZcjgI0Bap2Gpu12fS2Zf6edZ5T4yH8j43P81NYqwcty+HEMb60A7sQIFzYPLW
-	 fgUfR0hp7aMvzNCJ/r/dpiWqzFC3FTH92MODsETY+IRK1cLPQV3tJnZ/ZOEGMn+BZyPTW
-	 ilJjjsB07j7ln4R8efQ4NP6fk01ZQ196JjSduUIizGihSR8O0DZT/VH7nxCLz5DzLxeGR
-	 vYwXepckgE9ULA9Kk2ATwy8rgYPxm1Aoqi6nWmc51KXmeI5SjrlEbycAhQLpseur6BL9O
-	 WXkP+QdcOZx5ecwVGbFO1zu7q9hG4tkuOMpRiprkCaK/NmNtv3r/53xWMgs9DmJO3mQ==
+	b=LzHdPa/GiM5VXTMY291MDm2x5p097s6OKHjhku8iubYAnexglmtpeHpPeEfqB9htdeAZ
+	 EjJhTVZwHmwod+Qr4tS/bCOsxzGTEZogPrSWtrEegXt8lEicLlGuWXaKx3lZeYEFQsw6f
+	 LPQfV/PBRJVUWMPNnSbyEbavg1ntusOTocE1PPJCQMP3RIpiV9b1Hrqc4+rBQh9c0P35z
+	 f18aH+8uL0BEiR1bW1EGcycgw/fX9KajsMRMETeTLBV0fhONqJSBjvgizcekW1UhP8H3d
+	 NIdXH8a8ruU3mcPday3eG0DLyRyqWLx7xnQIbsLJXE7MvuOaL0LKDSs3CfS7THTr62w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797523027;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=1QGk2UHDIMo1kP+t1WqFoWVY3OUh3KjocN4fPcxhz2U=;
-	b=MK+RoIVoGyZ7bT03cFcC3oNF+CNVbfkCv30tEk1HMnNNQOcQGdSDCl2JqDpuE3mkbDRu
-	 dn8ZgIFGhpsprGaDRAe+NgQTB33p9NcbTUKChSNi2Iz0OvqJDcLN0+PHrS5RYMY+kfe3e
-	 YWrmricdvWelD/SgJ8tLJCO/DPvIwM6u52KCW22YsjgwfH3qgBvdW0NjLWkieRDmxZSea
-	 X9Xza/GubvHxhFadxwu+nR2zO945bo7LP3wSot2ECg7i7K4GMghZAl6n7Rm/w2BUWi6oB
-	 uLWoHEanu7OaaIrGPrrbtF3s5q8B+Pe2+btGv2liygtmI/BwdpGrE9bLiOZS8erookA==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=khjH7nWwV5QydN+teRk5U0fcyUKn++X/9LLHb5OszV4=;
+	b=TcovGKwnU26yiD9NXxo7FE21IW6Bh7bm44lFe7FB8S/do9rEnZz7zEg2PgAlM8aDi4qH
+	 3VLHfV9G6ZItJpfwMFGhSi6sxLDcPCfVkkU3wI21dJF9lpbs7gUAXGccUXtP96UcdfVgJ
+	 p3TtEzk+XSz09Pc5P8GwfyRfOMQq9caAyvpxepHJV12Yle8M3oNuaCpihU1hJHgYESWAO
+	 qbuW4zgaTi+Lgv/rM8xXcjICw25ZebTfcIocvvdG12d1T5Vg2TvFa+8IvtTbDggYpkTHg
+	 nJD2nGlo1TttfFMYYFDbcmImWKwT0MmxYPbyawed8U0NM4U5qTiWGIa23TFA7OfJ7tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A9YaaNd1;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Rg6+EByo;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AF2606A31D;
-	Thu, 17 Dec 2026 15:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10AF2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D878606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:57:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D878606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A9YaaNd1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1Q
-	Gk2UHDIMo1kP+t1WqFoWVY3OUh3KjocN4fPcxhz2U=; b=A9YaaNd1+/r4WEcofr
-	ICPG5X0D1UtvdL80l6x8Z11m+OO6kfEuy7C5M37u2fLzxK/X2IxbrA0z9TDCBiMZ
-	fJCLbAKJkOGSAWOKfPmFOsTfOxphknTamq+KPahAcmqLSktUmOMd+lBh4chrx7la
-	qCgWShqSSdP3e859Bl/BZ1+Lw=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3_7InBiRrixVnMQ--.47551S2;
-	Thu, 17 Dec 2026 23:56:30 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Srujana Challa <schalla@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] crypto: marvell/octeontx - check array bounds before writing in ucode_load_store()
-Date: Thu, 17 Dec 2026 23:56:11 +0800
-Message-ID: <20261217155612.552680-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayO9T3ByVhM4FGp0@gondor.apana.org.au>
-References: <ayO9T3ByVhM4FGp0@gondor.apana.org.au>
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Rg6+EByo
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so8017625e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:57:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797523025; x=1798127825; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=khjH7nWwV5QydN+teRk5U0fcyUKn++X/9LLHb5OszV4=;
+        b=Rg6+EByobqCyUZRD5Rws8JKz1WZNzzN+mzQVCut+FotbvAzsGI+9AG1A0WBrOEN2qh
+         3QsFcT+ztOik6gn2+M4cRMix/CBK8LpZUcJGubCloCNZI0G31O4208+bGEmVRTwAT5mJ
+         1IfwsDMZkPVvBcTkWjpAzksqgAPnGn3EUaD2qV0XciFptCPm5otCGCUr6H6nAk2ky69T
+         u8CxY4dVY89Poskol7Aps+rWnBfOO4Vex9fK+QpbzstX6KFYz/BHJ80Ehlgs/uIY3MU7
+         3B1uN3PZX/MP3jHDano6Qz+ivJw4zfRZRXaGDuuVDBLck3vdE4qxuKc3UtIWUgY64Z8l
+         XdoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797523025; x=1798127825;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=khjH7nWwV5QydN+teRk5U0fcyUKn++X/9LLHb5OszV4=;
+        b=y1fZzTqblHvqnmb4kPz48kwvnoS+1rDmvrMS9pmo8pYNxvwfsiTA0gW4NtX52jLo3N
+         hHkoX/6w9hpx+8lyvGeExFq39tB+ScPy0rWtXl+Hk9XVXl3mScosGKoaT7kN3zUO5irs
+         R4Bq7XAXCMGVJheh3b/xAo85MtEelpTVEUa3+4kgwuGB5WeKdSykkt3P4lLUi/zSBn6F
+         C6Q1Ee5MrNI1p1GtrNw7+mEPc1Q1lXRIdG5w4CcWO8FnJVKz+TkQ7BNf3Yqc1o0foYQ/
+         ybbOAUzstC1LyLyKlnCpJX8McTxYLHAJoF7uPLg/00t1gWf7kmoJZgmXCsQe6JITRLWU
+         +yng==
+X-Forwarded-Encrypted: i=1; AL+hErFlUhr3LgVXmxz5QKIK4ABtttVV2/jDKfY5HqHo7MYA7bygqq2TyIVxm1CEnOfiRg8y71FK+bzGSRGJsa4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1K4nZO1YvLaPKXZ6lpNVLPNzyHyqtPFtmJHAmYJ3+BPE+WvsE
+	Q1/G2w2uLelzpZJBgq8560U5bSflyX8gW03B/DgVbh9w0f0+Y/W/tWn3EY1BMAxCA1Y=
+X-Gm-Gg: AZFdTZeFyXD2mxeld5wl/z2jLMgmnxPcRVhJ3JNQMbA/cDqIsuD0xMliWv9dGMG8N4g
+	GhIsZBhg3drvmSndtW2mMkxga6yZ1Qv+EG4pH73SrmLuX9/Ga/OS/QeSNCx3V7uu1xrtHFB5xiS
+	hYuZ5qYST90XQC3tJHzOtA4aMRxLWvABQaGU2+Bii6u7jSOcb8norwV2Rg3SXdxrCsBIyFfi1iS
+	1v+pPZlrdIKNbxJ0POmIV4srWopRkMcv87eWvghTVnRABl2MHt21IYaMS/kIlHyAk7m00ejU0x6
+	eDri0Qve5GuTGFJ3YyUQ6EWVmX0Vf9A8ZufIE4BBQZtGBHxJwm1FJyw7t8PrfZUZdmt5Lyd55YM
+	sEEaivp3NJs8H+ewQ9aVPTLN6zsjNF1EAYcrJC4lVx9LS7xD9fe0g1wZcqOfBpaBeI3J3Nh247B
+	LZZ9hmzim0X7LgLa90xF8wj71HJqhjCVEV0gTtIoRiE7BLuFK6RSqNGbKC9IGu3OwvXycID93sZ
+	1wVxUTDJ4FtKmSjfkQ0fC4zc9zZMLz6MIY9rqDB9L8pu4s3Posj8S406ZmCddBxQXj+RjWC9fnQ
+	5BjY1VM/gArNmdF9iDTVzLBXfpTAqS0os+ao6sH752Xja6niVzYuGowPHCHk4weK
+X-Received: by 2002:a05:600c:e552:b0:4bb:d58e:eaa8 with SMTP id 5b1f17b1804b1-4bd9df4b2dbmr35025795e9.1.1797523024927;
+        Thu, 17 Dec 2026 07:57:04 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm213140475e9.1.2026.12.17.07.57.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:57:04 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:57:03 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Josef Bacik <josef@bacik.io>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Rientjes <rientjes@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Alexander Mikhalitsyn <alex@amutable.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/oom_kill: don't trace the raw value of a kuid_t
+Message-ID: <ayQGT5LGDUO7VD3b@tiehlicka>
+References: <20261215-b4-oom-trace-uid-v1-1-848fe92db73e@bacik.io>
+ <ayP_t6sx_bRHmOWI@tiehlicka>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,93 +100,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgD3_7InBiRrixVnMQ--.47551S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWxJrW7ZrWrtry5GF13CFg_yoW5Cr1rpa
-	n3AayUCF18XF9IkrW5CrWUCr15Xwnrtay3Gr4kKF1IyFnrtwn7WrW2y34IgFWUGrWkuw1a
-	vFW5JFy09wn8ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j_DGOUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BBxBWskBjAVbwAA3f
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayP_t6sx_bRHmOWI@tiehlicka>
 
-ucode_load_store() declares engs[] and ucode_filename[] on the stack
-with OTX_CPT_MAX_ETYPES_PER_GRP (1) entry each. The "se:" and "ae:"
-branches only check has_se/has_ae before writing engs[grp_idx], so an
-input specifying both engine types writes past engs[] before the
-post-loop check runs. Likewise, the filename branch checks
-"ucode_idx > 1", allowing a second filename to write past
-ucode_filename[].
+On Thu 17-12-26 16:28:58, Michal Hocko wrote:
+> On Wed 16-12-26 15:17:53, Josef Bacik wrote:
+> > The mark_victim tracepoint has the raw value of a kuid_t, which only
+> > happens to be the uid in the initial user namespace.
+> > 
+> > Use from_kuid() instead, like the rest of the file.  No functional change.
+> > 
+> > Signed-off-by: Josef Bacik <josef@bacik.io>
+> 
+> Acked-by: Michal Hocko <mhocko@suse.com>
+> Thanks
 
-Guard grp_idx (preserving the existing overflow error message) and
-ucode_idx against OTX_CPT_MAX_ETYPES_PER_GRP before indexing either
-stack array, and remove the now-unreachable post-loop checks.
-
-Found by LLM-assisted static analysis.
-Compile-tested on x86_64; not tested on real hardware.
-
-Fixes: d9110b0b01ff ("crypto: marvell - add support for OCTEON TX CPT engine")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-v1 -> v2:
-- Preserve the "Error max 2 engine types can be attached" error message
-  when grp_idx reaches OTX_CPT_MAX_ETYPES_PER_GRP (Herbert Xu).
-
-v1: https://lore.kernel.org/r/20261212105427.82898-1-junlin_0118@163.com
- .../crypto/marvell/octeontx/otx_cptpf_ucode.c  | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
-index c66cd3229..ab465c729 100644
---- a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
-+++ b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
-@@ -1353,6 +1353,10 @@ static ssize_t ucode_load_store(struct device *dev,
- 		} else if (!strncasecmp(val, "se", 2) && strchr(val, ':')) {
- 			if (has_se || ucode_idx)
- 				goto err_print;
-+			if (grp_idx >= OTX_CPT_MAX_ETYPES_PER_GRP) {
-+				err_msg = "Error max 2 engine types can be attached";
-+				goto err_print;
-+			}
- 			tmp = strim(strsep(&val, ":"));
- 			if (!val)
- 				goto err_print;
-@@ -1365,6 +1369,10 @@ static ssize_t ucode_load_store(struct device *dev,
- 		} else if (!strncasecmp(val, "ae", 2) && strchr(val, ':')) {
- 			if (has_ae || ucode_idx)
- 				goto err_print;
-+			if (grp_idx >= OTX_CPT_MAX_ETYPES_PER_GRP) {
-+				err_msg = "Error max 2 engine types can be attached";
-+				goto err_print;
-+			}
- 			tmp = strim(strsep(&val, ":"));
- 			if (!val)
- 				goto err_print;
-@@ -1375,7 +1383,7 @@ static ssize_t ucode_load_store(struct device *dev,
- 			engs[grp_idx++].type = OTX_CPT_AE_TYPES;
- 			has_ae = true;
- 		} else {
--			if (ucode_idx > 1)
-+			if (ucode_idx >= OTX_CPT_MAX_ETYPES_PER_GRP)
- 				goto err_print;
- 			if (!strlen(val))
- 				goto err_print;
-@@ -1390,14 +1398,6 @@ static ssize_t ucode_load_store(struct device *dev,
- 		if (!(grp_idx && ucode_idx))
- 			goto err_print;
- 
--		if (ucode_idx > 1 && grp_idx < 2)
--			goto err_print;
--
--		if (grp_idx > OTX_CPT_MAX_ETYPES_PER_GRP) {
--			err_msg = "Error max 2 engine types can be attached";
--			goto err_print;
--		}
--
- 	} else {
- 		if (del_grp_idx < 0 ||
- 		    del_grp_idx >= OTX_CPT_MAX_ENGINE_GROUPS) {
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+pushed to mm/memcg.git oom/for-7.5
 -- 
-2.43.0
-
+Michal Hocko
+SUSE Labs
