@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519753;
-	b=Pl3nXH5uflpbcJWKxluzjuQz+u+EZ/+Hom8tvtS6zTtWv/irQV84RiYt7Rt698Tk1g1z
-	 l6A42kmUTkSaQ0W43FQlADqJu54p6lZ2Q2WZ4uwDR6QD9JmPaNQJ7RdJQQ7bxyL1F0Yot
-	 jeQSs0lsD23+RvJaYWCRDMkpOxqGPmYT99uf17lgrPIC4FLj0uZXM704LlIiWmdST9h6O
-	 vX1sgirxz1X3QcqXr8AqIBk7yrFMALpAas0q8cTmeGPsNEnDe7ec0/BZ07tN+OoU4aR17
-	 kZEy9K3I8mSV0Xo9NJ6t41mSIUUBl+CqZmguI4rZ2Za3MEQ+fpZ7oq1qrdjKmbBgHUw==
+	t=1797519777;
+	b=LZeqKQ11D3QgzPEsTHJEQwWegopWgNWm+PH8rqEaTyB9QTcEx34TpAh2vluXKkO9Ef2/
+	 UukyGFPMNxffQ3h2Xln9KSejOFVU0CS4XK5xrbaGOCeQ+PahG7d3FyQUruMwGdvgvJsSl
+	 +VmXolSB0QBCAstJS6dZULJnvdxab8mJmlxzL1biY9O1TtDH8kdGIuOv0r60bRqjUUYZV
+	 zMAyFCgrhAIQtjRGLZ1WGeKLp03fa/2wB9X+1JBl0a5eYMC0WM2eMIf65Z4hTIksRuae3
+	 nj3+VnIbEqju/S4SJlkfvtN+3U9w7+Urt6o1GFZ2/Wd1DInSzqBBgrmk5K8LVJU+DQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519753;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=im3CF1Odq4jcMKOiBcGcuoXZSuMMCdxDsBQ3wuGQzKQ=;
-	b=MDeMQj5F5+JleiGCbOzJqmNAYypmxg9EIV9LFBhVuGSjjvChMHT/+ubU32fyOIc/Fgbc
-	 NEBVfRSLriBz6lHJH9/f+YrpkjETJu2EpolaokNGFNaU0HFXSMNqNqByB/ek5Eum2pBpd
-	 kTM9z7e7AcTfU2UTziTYEzzYrWwD4b3G7UHEKGpIhLL/vrj1xWQcOqpxQEV0EhSQw4gDe
-	 Z5cJ5SZOkUnB8zVdpLcDYQFzCq8w48fYyRQ0ETmOsSmufEzu7T5sDjc/49dyOyprc8ren
-	 N+KdubZUU/1qHyWC+Vne5zSIOR3aOaIbvP0pp9XxG4Wpg3rT/havMXmQfehvNC5ArTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519777;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RjukrjeN5h0NuPU8bzgoM4b8x1fm8P+mrKbtftgBmDE=;
+	b=icKk/WtQd7bTnNWZx+KR3nh0EIWCefOyngK0SmGRRBtlEDw3J1G9Us3T6jAAt39l+Htb
+	 LNOsEnR3CW7N/Sm6hZVIgSKGrIXfQFUw2trXGcWn1BdDZ+8VcL7hP+t2D0KMseJ1XTNKd
+	 5QCRVbF8MLbxa7DtoDlRSEqykbDnBG9dGVd6RxvvgTgnL85q2LEMRaT4t4dQjI767RSDY
+	 GyDP/8QG6xjaIhqiBOxU+IiFhfVkjKv249zng/IDCGO2SR66Zbs3W7RHjyXEdLqgGO1cn
+	 QvFqQjmyM/5B/RKC9z8H5m5uypOs0rsvImP7lOmPeRtYYdP+A+9ZSrcim1IhSBrpkFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=IlTiERL+;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVywE5cc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354AC606A323;
-	Thu, 17 Dec 2026 15:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 354AC606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 271C1606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:02:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=IlTiERL+
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CD97A10209D;
-	Thu, 17 Dec 2026 16:02:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797519747;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=im3CF1Odq4jcMKOiBcGcuoXZSuMMCdxDsBQ3wuGQzKQ=;
-	b=IlTiERL+F7n6A9WIHf3E/V1S9vC5tD25V/cqmIomebCiitc1SmE3LiM91ZHK7qcXtbubJz
-	fPUbn9+nYpTGhyIu/8kOH2C+VYS31q/B1+/YxEKP3HOUUh5imTKmHNfXJDpT7Uq6tWMyOY
-	BSnC5rVf0cckq0+I+sGo4Z298cTcVxXXWAXoJtDdaat1uCLbY2fESchRk60GcSmgSzuQDN
-	B0sJD6ucGHEadIek5DamR4cvNrN66iMfRTUckMPa30ToZajZ8+ZIIinGt+Rn5VbstfTtqA
-	FBteZNK9rEsA4vHZ2SIv+1I6O/OVUV5wJ4qc0PogQnnZRxoRwRSJhxfn9DGyJw==
-Date: Thu, 17 Dec 2026 16:02:25 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
-Message-ID: <ayP5geWS2qwAvw7L@duo.ucw.cz>
-References: <20261216145245.998752809@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVywE5cc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046421F0156F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:02:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797519777;
+	bh=RjukrjeN5h0NuPU8bzgoM4b8x1fm8P+mrKbtftgBmDE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OVywE5ccaeojjGlqS1uMb4FBNHHN+d3VhijiuxxOuyxIuL/hz3AugO3/FzcxFLIr6
+	 BOgJ/vRGcYHy4QMu1tQfCZh9KcKE33qGHu1probcw8+vTCUZxmZYVbn+OlXiUUcbnY
+	 1ZW/NHWlKSATqtX85JtWV2cFxN8o77S8B6TMSnvm+ysS2FyJu/ANCcDD3k7ha7Z9Ed
+	 RM7rcyonjWCcy0Hxvnwq0iWwJwzt+IV9GTR//4A+NS+QDsH6ZW0vD5HPxYXGOq6epp
+	 dltoMRdozn+xN0e9xiAhXWcmtHiC7C8SMpPGOgtPdB/qVZv8kIgJ7eAd7xe2Cx6k+E
+	 nb2L1j68MDN3w==
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so1041623a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:02:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG9KXrvQZC7idWDHRofKMdacLxA1dTgDukZBkENm/10SIOK7gduVVu/qttlewpVJcnzwEkrOiTRWhMg+LY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAaNSne4qOlxQErL7cbSgTKBm7E7j2qISTwgrzHlTnOeIgbEZD
+	C9nqioWfudDhNBMNUTIDk84udzAWRt0dFuspthkLnLuij+nN41rkJjm40JWtdy91ET2KUy6PINP
+	/s06k+yDm59neTznGimmAqKgdXSjtsQ==
+X-Received: by 2002:a05:6402:2710:b0:6bc:a8dc:54d9 with SMTP id
+ 4fb4d7f45d1cf-6cb345d6ad2mr1192111a12.22.1797519775598; Thu, 17 Dec 2026
+ 07:02:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,41 +59,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="7bl7pEUeG1vLQFTl"
-Content-Disposition: inline
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261216102159.1434-1-kazuruuni@gmail.com>
+In-Reply-To: <20261216102159.1434-1-kazuruuni@gmail.com>
+From: Rob Herring <robh@kernel.org>
+Date: Thu, 17 Dec 2026 09:02:43 -0600
+X-Gmail-Original-Message-ID: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+X-Gm-Features: Aa3M54qUiNoYaPa3HnDqLZs3V2C7gLPvsiDIeewj5bCLoUuaYMnuVAMsLQu30Nc
+Message-ID: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
+To: Seke Kazuru <kazuruuni@gmail.com>
+Cc: Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+	Alexander Graf <graf@amazon.com>, Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org, 
+	linux-mm@kvack.org, devicetree@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, Dec 16, 2026 at 4:22=E2=80=AFAM Seke Kazuru <kazuruuni@gmail.com> w=
+rote:
+>
+> Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
+> renamed the /chosen property that carries the KHO boot memory range,
+> from "linux,kho-scratch" to "linux,kho-bootmem". The writer
+> (drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
+> together, so a kernel only finds the range when the previous kernel
+> uses the same name.
+>
+> The property is part of the handover between two different kernels.
+> A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
+> "linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
+> returns without calling kho_populate(). The new kernel then boots as
+> if from a cold boot, and the preserved state is lost without a
+> message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
+> The KHO and LUO compatible strings are equal in both kernels, so
+> nothing refuses the pair. x86 is not affected, since it passes the
+> range in setup_data.
+>
+> The /chosen binding in dt-schema documents "linux,kho-scratch", and
+> no released kernel writes "linux,kho-bootmem". Restore the old name in
+> both places, with a comment so that the name is not changed again. The
+> rest of the rename stays.
+>
+> Tested on QEMU arm64 (virt) with the liveupdate selftest
+> luo_kexec_simple: with this patch the preserved session is retrieved
+> after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
+> direction retrieves it.
+>
+> The fault was found with a cross-version live update test harness
+> written for an ongoing study. The harness, this patch and its
+> changelog were prepared with an AI coding assistant (Claude Code,
+> Anthropic) and reviewed by the submitter.
 
---7bl7pEUeG1vLQFTl
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+The incompatibility was discussed during review of the rename and it
+was a conscious decision that compatibility was not needed. Are you
+saying that was wrong and there's real users in production?
 
-Hi!
-
-> This is the start of the stable review cycle for the 6.1.196 release.
-> There are 540 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-
-CIP testing did not find any problems here:
-
-https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.1.y
-
-Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
-
-Best regards,
-                                                                Pavel
-
---7bl7pEUeG1vLQFTl
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCayP5gQAKCRAw5/Bqldv6
-8slkAJ9EXu8PG+Bxo//Tgf8HbYSdZZNThQCbBiISUvkk+tjV9Qyh8PfmFEwjnqY=
-=jBPP
------END PGP SIGNATURE-----
-
---7bl7pEUeG1vLQFTl--
+Rob
