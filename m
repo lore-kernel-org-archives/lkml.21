@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498913;
-	b=ZIEJg7z22JyHpcGQIY1bZoD+3fP7yP/keY1WQs16ID5hmfvs5XdNgfk1R6JfXccrfSOO
-	 JwNLtwXh9i6KzMKSFkhULlDnnXdB4a+Khrv4Dzp1EJBjbYbkHevHMR12LlIDn5dgcWWP1
-	 v1uovrg8DSCxH2h955fbS4O2GD4rJKV46Bqa/JG7K/Tcrz0pDaBMhztPXHXcsaSydmTAt
-	 8dMjDfuuy4UTU/Zw9/qiBn8fGrHsNg0n57R0uZVFw+iW0VWyl2ddvtOhgZZglytC025o7
-	 Jm3ocbk1sAcGcmUlkvhLwR+25PTswqEnipOGuxsqcVlRmviWkqOHxXFW60JRSYlA4dA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498913;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+41JbDtPc+jF5VhGCIGZ3XJdrxGRcFgRSKYYov0m3qU=;
-	b=U1lES56ldYT5+Z/b/AL/pH0OL0Jp0HE0frCMfADE1PMYOo3TXShxgGFE+MKwYtetMsVV
-	 BrWcDm1ZV5b0PBsIWUVMLNJwtoN9gGBsZ64uY5rCpza0NdUHIa8L2cIsIFrU6eo6aZ6RD
-	 UzVF8vwFwyIMJgV28+q/5Io6QgiWmu8sstRrevLqiDWjirV4/reZ4lyz2LD8VidYf3u/g
-	 gENjstyehNlCrEeGh+myNwwrrMVAS1toiQ5UTdpfqUl2IlQXZG+VhKKWXtCswbv4D45sz
-	 IoqQfvTo3NwO/SChUd2EtdhGlTpQO5xfnZIi+l7d3USsaowlb6qntu+XyHzJd5wuHJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjaQLi6a;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797498926;
+	b=bT+5CG5nLAsYipa/C+lcp55Vdg4AIOZBNlskqlHfsejd6NF2sEfGLm154wB1WFTKGw1n
+	 FlKQjZk5qGqMimuRVvMXc5K8/7lHyr+hvV4SgyvshoQT9qKoFWTQ1b98/6VMyiwO4DGhX
+	 U+eLMq5iRiEY1ckLGyeQBsYVlOnRhMSxf9Qx1k/wwuKEFByfJo4h4M+5vg1vNXQNF9OXP
+	 o/zeWSVCcPihq1Gaz7Ffas6stg8EtIIr6Jo9ETnk8/kbB4UTB0jDCCCqbfGgLaq/Ego1u
+	 22mEmyNB3v7jvFZCT3xXkE+FsEv1CdgwSs2LetylUrk5clyP9jRJYEHuksJoPpSmPAw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498926;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ohjo2sarWi9nxapsm1S2mz1am9a9vvWB389gOjRWCYs=;
+	b=X31hn/iP9IMPGbZ7p1EyTWg+CIKqN0pxsNTB+qzi+3ftFzkWO1p/sIuswAD1cxwGOrVn
+	 qxpK0oigGOoGYvuzEU8nAoicuJIGd/CqLBwH2sJYKXdtdCNiPhlz/fDl86DY3CAx68Mfh
+	 O5jOpt/4EUivF4xYKVJjy6mbJk+/BWBDqwe2sTtOXqaDQ3hnBj53aEi4nU3j3S8H6ZsrR
+	 MaWfChkcN011YN6x59SNnh8hioJI4kDyi4EdfzjIyqlxtM5X11jv86FEtnx02fHpTEU89
+	 TpIS/58Ziwx8XAgrnN2MCboZutBRsmIZeeR/z9Fc8TPP4iOUZ3XYwJHaRUjNxuHb+gw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mRIvRB8/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351C6606A32D;
-	Thu, 17 Dec 2026 09:15:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5664F606A329;
+	Thu, 17 Dec 2026 09:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjaQLi6a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8624C1F00936;
-	Thu, 17 Dec 2026 09:15:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRIvRB8/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797498926;
+	b=pAzxffDXWMU7Uz8MN4O3060voq1lPxTAgupVu6+3+9DPmOjZSJX32DskEFL7sBho4ueV
+	 xmgIdHiwScd/pYeByc50TiANfDPG+NzDfiRE4aY/Hnn/zzin8mQ3ypSsx2MJjHLwd3cVu
+	 lTmzCBcU0Oe5SNN0F40N3HuFOU0xW9ALOajceh3vBX1VOpxZVfIqK3Ew1L+TDk0Qk3d4Q
+	 Hmj8mypUDbA5m7c938C9mXiYJVJF8hlFDPnCkDXBzYHKWKMPC0RKEaoAWIKGBvyHRhyZX
+	 nhuvU8c1Sbs8Fpy8EJuRpyt/DbCBLqdfGd59lz4ihhDIAzFvhUFR1NKUxbxCsdf4ayA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797498926;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ohjo2sarWi9nxapsm1S2mz1am9a9vvWB389gOjRWCYs=;
+	b=psA6q/XgGgqa+ollcxtY3Kj+2vLZfk8SjF9K9Btx3E9HthEOOPN6dI9ydMy3CSq4x6sH
+	 U0437e7wqPGn32+sW6VbUXssq4IFowBUclIALlHiJoJnPB2r2llhu/8zrq0RlfJ2bLblz
+	 j4QrHTOnNyOUNqzA9CFPUJzPr3d5S2VNXHajZAuAKPgRPXGOkQsKleI52bO35KPOiWlfA
+	 Ili584bJEvPajGQIY/Jsc8A3YzjS7JXHKgskSYlG2/ALTf+XomEP5WuQg32oAc2zg7biv
+	 uu9LFckyIuml2lyCntMHyWy8o5bM9RA1ZgROmx4aRWM47SAdXofZtPKTksEcr0K1Avg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A7CD91F00936;
+	Thu, 17 Dec 2026 09:15:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797498912;
-	bh=+41JbDtPc+jF5VhGCIGZ3XJdrxGRcFgRSKYYov0m3qU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FjaQLi6aTpbPPVuCAxCCpU8OEgss4PjOKm/o9fYNVrsKo/aiP95vgb7rKJpTAyMks
-	 pubh4wLhwHDCWajznk5MLICKtJtWXqAo5mxz2ANNAelxBn+W6he4SKaj2cabrmr7eP
-	 0cAz5GsamrscdQMz0+q6GHXFr4LDy7rBOW0TamJBGFeTFk/gW8vTvSIHWU+FFb4qhN
-	 f6mDGXrOVKOifZIyb1Yq0qwwaf4tT/Zxm/tseI8xUX5Kjn8dSbcSMNz264xZH+Du/g
-	 MzVuAvI0pa8LAlFOeSMcsRKO2V8b7U7dA0nlCwxRdjFkPw2cS6w8VqCHvXPUHiGU1A
-	 QwRsokJhHpoZQ==
-Message-ID: <sashiko-outbox-274873@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] mmc: meson-mx-sdhc: Move IRQ handling to threaded
- handler
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev, neil.armstrong@linaro.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217090319.409380-1-shanshanzhang711@gmail.com>
-References: <20261217090319.409380-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797498926;
+	bh=ohjo2sarWi9nxapsm1S2mz1am9a9vvWB389gOjRWCYs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mRIvRB8/fULdgNBf3nb9AvDnpqe1+lm6G0eLnKNXfaCNlvdk9x1/6Dqhnbbn7We+j
+	 VowuV7B72b1vrUmO+TYU6gmFPjS2YT31SlFmhuvh1Ic24j2OXiIQ0bwmU4PTgPneK1
+	 9eAvB4MdTzrzTOvACWikoJMIixsSqeqxVDyaml+cUSgJKGgM9qRGRPTe+GaaupVfFX
+	 H+jy/N8wwtz9TSjbPZ3hMhxzF04JywHVGKgEkxQAfglZhZh8Sntw+4sTITppHfPY1a
+	 KftYsFOhxox0bqxYcHtpT8lqM0A0g/xcXDc2qTCZsO9Dk3gwLnjeFda2nZqhs4n94Q
+	 +DNobqCad5MKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0861854B3D;
+	Thu, 17 Dec 2026 09:15:25 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 16:15:24 +0700
+Subject: [PATCH] media: ti: vpe: Clear motion vector buffer state after
+ freeing
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,79 +83,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:15:12 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-kbug-l2859-v1-1-568b01c71f0e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACuoI2sC/yXMTQ5AMBBA4avIrDXREb9XEYu2BoMgLSIRd1csv
+ 8V7FziyTA7K4AJLBzteZg8ZBmB6NXckuPEGjDCVKDMx6r0TE+ZJIbRJlWzjCBtN4IPVUsvnN6v
+ q327XA5ntPcB9PwjeZRhuAAAA
+X-Change-ID: 20261217-kbug-l2859-bc6a1f302dbe
+To: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>, Archit Taneja <archit@ti.com>, 
+ Kamil Debski <k.debski@samsung.com>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797498924; l=2337;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=SJmpLHy0iHvVvD20sEUmZVAfcThO0YwhHbC0kqM6hvU=;
+ b=WVKt+LvNDANP8uqewQDGZpuIiNOCd4EZVuMN9bHa8QidOclEkqeB/DnRA/b6s2n6ROqyqteSv
+ N3OtzGUHnNQABBYggLZO8UoEoV1gDhVaFVseDArwqLuqAB/C3jPk55y
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mmc: meson-mx-sdhc: stale host->cmd load in
-  meson_mx_sdhc_irq()
---
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-commit 626e68abb9d171f64c76ac2f2f4d821bf93ac457
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+realloc_mv_buffers() frees the motion vector buffers but leaves
+ctx->mv_buf[] and ctx->mv_buf_size set. After VIDIOC_S_FMT switches the
+source from an interlaced to a progressive format, the buffers are freed
+again on close(), and setting the interlaced format back keeps using the
+freed buffers for DMA. The allocation failure paths leave the pointers
+and the size stale in the same way.
 
-mmc: meson-mx-sdhc: Move IRQ handling to threaded handler
+Reset the pointers and the size once the buffers are freed.
 
-This commit merges meson_mx_sdhc_irq() and meson_mx_sdhc_irq_thread() into
-a single threaded IRQ handler so regmap reads no longer run in hard IRQ
-context on PREEMPT_RT.
+Found by a static analysis tool.
 
-> diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meso=
-n-mx-sdhc-mmc.c
-> index fb49ea71289e6..424b8e51ca6c4 100644
-> --- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> +++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> @@ -538,7 +538,7 @@ static irqreturn_t meson_mx_sdhc_irq(int irq, void *d=
-ata)
->  {
->  	struct meson_mx_sdhc_host *host =3D data;
->  	struct mmc_command *cmd =3D host->cmd;
-> -	u32 ictl, ista;
-> +	u32 ictl, ista, val;
-> =20
->  	regmap_read(host->regmap, MESON_SDHC_ICTL, &ictl);
->  	regmap_read(host->regmap, MESON_SDHC_ISTA, &ista);
-> @@ -546,6 +546,9 @@ static irqreturn_t meson_mx_sdhc_irq(int irq, void *d=
-ata)
->  	if (!(ictl & ista))
->  		return IRQ_NONE;
-> =20
-> +	if (WARN_ON(!cmd))
-> +		return IRQ_HANDLED;
-> +
+Fixes: 585e6f010b1f ("[media] v4l: ti-vpe: Add de-interlacer support in VPE")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+Not fixed here: when the allocation fails, set_srcdst_params() returns
+with ctx->deinterlacing still set and ctx->mv_buf_dma[] still holding
+the old addresses, and vpe_start_streaming() does not check for that.
+Streaming after a failed VIDIOC_S_FMT can therefore still program freed
+addresses into VPDMA. That was already the case before this patch and
+needs a separate fix.
 
-[Severity: Medium]
-Can meson_mx_sdhc_irq() observe a stale NULL host->cmd here now that it
-runs in threaded context?
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
 
-Because meson_mx_sdhc_irq() is now preemptible and regmap_read() acquires
-a sleeping spinlock_t on PREEMPT_RT, the thread can be preempted or block
-between loading host->cmd at function entry and reading MESON_SDHC_ICTL
-and MESON_SDHC_ISTA.  If a spurious interrupt wakes the thread while
-host->cmd is NULL and another CPU submits a command in that window:
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/media/platform/ti/vpe/vpe.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/media/platform/ti/vpe/vpe.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-CPU0 (irq thread)               CPU1
-meson_mx_sdhc_irq()
-  cmd =3D host->cmd; /* NULL */
-  /* preempted / regmap lock */
-                                meson_mx_sdhc_start_cmd()
-                                  host->cmd =3D cmd;
-                                  regmap_write(..., MESON_SDHC_ICTL, ...);
-                                  regmap_write(..., MESON_SDHC_SEND, ...);
-                                  /* hardware raises ISTA */
-  regmap_read(..., ICTL, &ictl);
-  regmap_read(..., ISTA, &ista);
-  /* ictl & ista !=3D 0 */
-  if (WARN_ON(!cmd))            <-- stale NULL, returns IRQ_HANDLED
+diff --git a/drivers/media/platform/ti/vpe/vpe.c b/drivers/media/platform/ti/vpe/vpe.c
+index 761aa40a066e..569fe4135815 100644
+--- a/drivers/media/platform/ti/vpe/vpe.c
++++ b/drivers/media/platform/ti/vpe/vpe.c
+@@ -563,6 +563,10 @@ static int realloc_mv_buffers(struct vpe_ctx *ctx, size_t size)
+ 		dma_free_coherent(dev, ctx->mv_buf_size, ctx->mv_buf[1],
+ 			ctx->mv_buf_dma[1]);
+ 
++	ctx->mv_buf[0] = NULL;
++	ctx->mv_buf[1] = NULL;
++	ctx->mv_buf_size = 0;
++
+ 	if (size == 0)
+ 		return 0;
+ 
+@@ -579,6 +583,7 @@ static int realloc_mv_buffers(struct vpe_ctx *ctx, size_t size)
+ 		vpe_err(ctx->dev, "failed to allocate motion vector buffer\n");
+ 		dma_free_coherent(dev, size, ctx->mv_buf[0],
+ 			ctx->mv_buf_dma[0]);
++		ctx->mv_buf[0] = NULL;
+ 
+ 		return -ENOMEM;
+ 	}
 
-This triggers a spurious WARN_ON and returns IRQ_HANDLED without
-completing the request via meson_mx_sdhc_request_done() or clearing the
-interrupt status, hanging the active MMC request.
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261217-kbug-l2859-bc6a1f302dbe
 
-Loading host->cmd after the "if (!(ictl & ista))" check avoids the stale
-NULL and orders the load after the regmap lock handoff with
-meson_mx_sdhc_start_cmd().
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217090319.4093=
-80-1-shanshanzhang711@gmail.com?part=3D1
+
