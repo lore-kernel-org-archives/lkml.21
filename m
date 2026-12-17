@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490769;
-	b=Rg9R70vYHfApK8S9HtnKchfdjJmRj+t+88W3CkjJ9RcjTHIPLG2FxhETHyd4QiwHp3tX
-	 mTR8Q/Rs8qhGZErIN6pKa9a2x9OyJGAkCArYmy6s/TxzfcNOiw+LVvAYTGToO/5gINFFh
-	 I6VQz9fbM2BOiUNeU3S5dooh2b/wK6S7xKd9kOSJbFKchoHgl+3b0Xv5f5Cz9TsFVFLeF
-	 f9zI2icil3oc20kw6grrSubzckyCIpavNrkjh5WM7MaUgYBTFACUw3HFg40N1rX3z7F8V
-	 usfpVQ7a4xqR+NF2vivBHYSd4xdGFqX1JzPY8pmTqM8XPHfnyDVingyG9vwHKHoel3Q==
+	t=1797490789;
+	b=cxsY3pgbdYnYAvC1d59reTpkNKFDivddGmhHVGUdAURhu9TbmInBA1KiYLPbbOfnjXLZ
+	 3WdXmtwy/DyY/r9/JwHSMZIxeeEA/pcSbLD0HD0cUFFgFBuY0QTUxbI6g+KSnknlBBwLw
+	 cJN4rkRwjaQcDGX+P5v6hSn1VnLDo0Sf8AvsuH4QRvPFOMSxuTPSwa+HKkPigICwKhUGg
+	 NrTch+7pkvN8VfzLQPR6rJu6QpF3dq+7HhuD2FrYms8QO55BrMzDmleatYfGv3rIxkN/E
+	 fk9UCqblDoWWbfT5aUGas57ZRrWEzVM6ZhCV3Tuab3E5Y3SUtoH7AVQk9BnO4+Weq4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490769;
-	h=DMARC-Filter:DKIM-Signature:Subject:Date:References:In-Reply-To:To:
-	 From:Message-Id:Mime-Version:Content-Transfer-Encoding:Cc:X-Mailer:
-	 X-Lms-Return-Path:X-Original-From:Content-Type;
-	bh=XIU0EjMv1MqAW2VO2gBQj9tpp1sl6aLo0KHjrQWue5Y=;
-	b=12SyFUN7SNIwNES7863/sOaSZQf3z1qE7yernv2jrX2nC3UamMLmufuhhXcDmh5I005a
-	 fowHDZrdyFx4xKtzTO00LCj9Ve5w3CxtdG7vnnURaHxI8o3SVPm76X30RPIXcYwNdLXCO
-	 gGig8tNKtbL3T7upIPSbjq4quo/C5Xw4am4cG8R4scNBqZLfCKn9OiQU/id+aSY/3nk4y
-	 AloYB6sBoq3uIa05ykoZ4emUD66YdBZF0Z3BnPgfOVZwCz5VU3ggVM5Px400lMt0GoZX9
-	 R5U7dSnqqWIAZ/J8QLSfwNXCtoZanRyETY6GHNAzheDJTTum3d1S+otFEDuOKUw8KQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=;
+	b=hwKRbNRTQAJWkRhoiEcODoXOHqAVB2OhiotPwpod5hpq7XDiZTunBBd/XJ6dnU7nF9jd
+	 QzfrrGrO7C4DtAun3DVmfIXFoWetFBwcX07uVEjXkQEnMxJqzbKV5e8XOcES3cwmo0Fxd
+	 Et6TYQUmer5p/0gRMjZk7DhzgQWdpx5Be3xBG1VaFuyNAXiIZ/jcjHBIpWzALL/VcjF/L
+	 TNTATXKpMX0n4fhFxWFYdk/Q7boXRkP25bIMGAquoUL9Tydnqym4v8GgoHvhBoyF3XpPs
+	 1IsqF+D89qtyzRFeC3C8CzZDTbKWq6FFHLx09gWk7Cdi3scwoovfUFv6TPKVbPPoQLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ZrIvPG7Q;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kG4mw+dL;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF49A606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:59:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF49A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3608606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3608606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ZrIvPG7Q
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797490765; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=XIU0EjMv1MqAW2VO2gBQj9tpp1sl6aLo0KHjrQWue5Y=;
- b=ZrIvPG7QX4a7NVjg/yfihNFRte719ElUWz0o8UsYni4mDNfVJ8pczJbhcovffgzkNN2qdU
- khVgAqJsl22VtLlWetEMI6kEiw5WG/J6+OYS82iVFTjyB/RGE8G2vh7gA6cjwj1ByjgS/M
- wwVWv6/UfhRkohv3RfBGkQVnARfLtw8Yx0uHQtJc2NGsis50EJeyaLtiDS94fdWrg0ZuSN
- pZizniGHKsIN1qbckAgbBjvE/lz6MusES4e5v2lPjfTx1AdRHippTP7s7nFayp7vToqM4F
- N4BC+GhLfWMguFVlwG2lAotRAu3DndeQyc8Vu48mZIC5DPKu580CTPoVwUpLaA==
-Subject: [PATCH v2 3/3] md/raid0: support single- and cross-chunk I/O polling
-Date: Thu, 17 Dec 2026 06:58:39 +0000
-References: <20261217065839.3994629-1-changfengnan@bytedance.com>
-In-Reply-To: <20261217065839.3994629-1-changfengnan@bytedance.com>
-To: "Song Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, 
-	"Jens Axboe" <axboe@kernel.dk>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-Message-Id: <20261217065839.3994629-4-changfengnan@bytedance.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kG4mw+dL
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94b067cc4bdso66847685a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:59:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797490788; x=1798095588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=;
+        b=kG4mw+dLdSfjfM31c299OonJ1KFgzZuZwHR0nG33AfDQ5HDAEvMkQqqDjOcBRav6Du
+         WnsPvM7aWiTVQfFyLRE8mYVV7ZtsLz++Db64IKati8fa4jnTntAlHdAYIrMEu9h+R0ay
+         B4UzC9sf4c6fSdFPCADk83CfnKPK6uYOXVWUH9bQ2aSAtH0oDS4u3rG+kwNuwvh7/+gp
+         7CRWBYjw9MnkL+jGYq+zXC8m1QX7uGrblqT97YWB7Ujs9sTm49G2vRgOCaSEQMC/SmMk
+         gBYhrbojl7QGXRGD5f0G7jlcAOfiYW1YpqODmSOrZFt7ipZ1mdyeV0oUe7pU4ZXiB2xW
+         P4sQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797490788; x=1798095588;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=;
+        b=J9FL/axTTfLSBDPoEZPg0NIPlksSiyAYWQ0RbgGkkS8pBOo0FfmMfIVZMlXPE6rbrT
+         J2gCcUyMGGgCtftDk/b69e6FEuitoT/FI7UPJCfcB2caD2JxjfVXvejToMsMTchF2eEY
+         ryaMBpKF1UqdYZ/PvcAwlNfxCzb5xs0e+PG8XRCRkS0eNcgnZxKFYDmXTJ60qJkenK9a
+         7/SXF3mxga4VkEnpfXfCNdbt4Inh9HOy8HD/4kJPwUdsd6lG9J/1vKciiwsFgfDaSY9Y
+         KXjeOtD9OlRk1jm7gRe6ZCVzZ2eR5XTMsZm8nYaOU2ihQYZ5BVO1guj9Ji7I/+vInf02
+         HD0w==
+X-Forwarded-Encrypted: i=1; AL+hErGFwrJGKOwGAkiMM0ifNg9GPnGazlUarCjokUkHnKR8HuNeliGQsI2QN7rTsW7CkdKdrDDTVuGGmh25k4o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiAE83dtl55HPomcF5HRTy5r+0iAGjsbZIAdltl69jTiClhMLY
+	fKvms26l/aoDSexi9WOsmZY0ZkcblLevx5NexnYnPIDU/crUKehimCzi
+X-Gm-Gg: AZFdTZfW73Zq1DVr6WbNN/GvTOmh4ImWfkYTKD99ix6TbFHNIZLeP8ZDIhMaaEsUsUc
+	RcfaCXZLQ/AOyt62E7outne0YeOEPMGgi3rbeFoMLIE8UuJWSzWxsild6RO08mip5DyiZ3qNZXB
+	HDHJ2IAP095lZjdUoCsisr1OEMU9gwg+cFaiYvODt3dyFFSon0wyO8yr7nWLk+zWDIlxhTWhjKS
+	uOtMaQqDqm9m8IY8580k4+rVg1LLR/nDCuCEza7Cb8MlIYpSXqBythOSSJrTztx8eyzfl2TcSHz
+	ceENoRmkeXYs4wFU4bEUU8i1SRQt2odZmnWCmqfaK/oSKFer4orTO3P4NsTfrAhUjHIMIfoDSee
+	veVywDcZezgV3YUpGctBG5y7Xd3CAk1pOIJffdlcIUU61d5f9ke/69aEyL5jm+CoSyq81vtA5Ym
+	f6Nld39SYOlWjN8aMFURfHKEdVCqojL1B5nfzrILx+Na2BY1TidYly3RN0GT35/CnVNHV6oL0F9
+	GTeRWo37ZCUmYyA4njo2YsyMEDd9Kk+VFXBbP7BAFPGNQjCjasdQl7j0ItDQ2eXr3tJ3Y9MKJIk
+	Xk8sex/Gu5A2/ziqthdp8eyo2FgILbcZZ5vOa6GZkAoQ9ctV8JFMeaCARcfIil20161zvHXQjXj
+	ZJ8TXlEwMhrIIxpM8A8CoCCtZr2Jzbw8h5Fx0yC6AgPPMiAZdnimQK5DrWdpIyAxX69IDkEIB7w
+	==
+X-Received: by 2002:a05:620a:40c5:b0:94d:7587:2d63 with SMTP id af79cd13be357-94f120f337dmr144168685a.37.1797490787720;
+        Wed, 16 Dec 2026 22:59:47 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm308135185a.39.2026.12.16.22.59.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 22:59:47 -0800 (PST)
+Message-ID: <c1f5b0af-5bb6-4727-a868-8d01fbd03201@gmail.com>
+Date: Thu, 17 Dec 2026 01:59:46 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,288 +93,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	"Christoph Hellwig" <hch@lst.de>, <linux-raid@vger.kernel.org>, 
-	<linux-block@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: git-send-email 2.39.5
-X-Lms-Return-Path: <lba+26b23884b+703c09+vger.kernel.org+changfengnan@bytedance.com>
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
+ controller
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org
+References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
+ <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Enable I/O polling on MD RAID0 for both single-chunk and cross-chunk
-READ/WRITE bios using the MD core polled clone helpers added in the
-previous patch:
+On 12/17/26 12:20 AM, Haipeng Lin via B4 Relay wrote:
+> From: Haipeng Lin <jimmie.lin@gmail.com>
 
-- Advertise BLK_FEAT_POLL in raid0_set_limits() (automatically masked
-  out by mddev_stack_rdev_limits() if any member disk does not support
-  polling) and set raid0_personality.supports_poll = true.
-- Factor out raid0_chunk_sectors_left() and raid0_map_piece() so the
-  polled and IRQ submission paths share chunk-boundary calculation,
-  zone/layout mapping, and broken-rdev handling.
-- Implement raid0_make_polled_request(): non-NOWAIT cross-chunk bios
-  reach raid0_make_request() unsplit via md_bio_skip_split() from the
-  previous patch. Walk chunk pieces across the bio, check member-disk
-  BLK_FEAT_POLL and max_sectors, and enforce at most one polled clone
-  per member disk. Bios spanning two or more stripes (mapping two pieces
-  onto the same member disk) fall back to the normal IRQ split path
-  (losing polling so they retain blk_plug request merging without an
-  arbitrary clone cap).
-- Since cross-chunk REQ_NOWAIT bios are already rejected by
-  bio_split_to_limits() in md_submit_bio(), the REQ_NOWAIT branch in
-  raid0_make_polled_request() only handles clone allocation failure
-  (returning BLK_STS_AGAIN); non-NOWAIT bios fall back to the normal IRQ
-  split path.
+[...]
+> +  '#gpio-cells':
+> +    description:
+> +      Number of cells in GPIO specifier. Since the generic GPIO binding is used,
+> +      the amount of cells must be specified as 2. See the below mentioned gpio
+> +      binding representation for description of particular cells.
+> +    const: 2
 
-Measured on a 2x Samsung PM1743 NVMe RAID0 (64 KiB chunk, XFS,
-nvme.poll_queues=2, fio io_uring direct=1, hipri=1 vs hipri=0):
-- 4k randread QD64/128: +40.7% / +52.9% IOPS (546K->768K / 546K->835K)
-- 4k randwrite QD1/64:  +19.8% / +52.5% IOPS (mean 7.6->6.3 us at QD1)
-- 8k cross-chunk randread QD64: +65.1% IOPS (316K->522K)
-- 8k cross-chunk randwrite QD1/16/64: +26.4% / +73.9% / +80.9% IOPS
-- 128k aligned (2-chunk) randwrite QD1: +7.1% IOPS (NVMe IRQs -> 0)
-- 128k unaligned / 256k (>=2 stripes): falls back to IRQ, preserving
-  member-disk blk_plug merging within noise of the IRQ baseline.
+[...]
 
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
----
- drivers/md/raid0.c | 166 +++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 147 insertions(+), 19 deletions(-)
+Sashiko alerted me to this stale reference. My apologies I missed it
+during cleanup, will remove this description: entirely in v2 as it
+is redundant.
 
-diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
-index 453e8abda22ba..6f03e1e0b8ee4 100644
---- a/drivers/md/raid0.c
-+++ b/drivers/md/raid0.c
-@@ -10,6 +10,8 @@
- 
- */
- 
-+#include <linux/bio-integrity.h>
-+#include <linux/blk-crypto.h>
- #include <linux/blkdev.h>
- #include <linux/seq_file.h>
- #include <linux/module.h>
-@@ -401,6 +403,7 @@ static int raid0_set_limits(struct mddev *mddev)
- 	lim.chunk_sectors = mddev->chunk_sectors;
- 	lim.features |= BLK_FEAT_ATOMIC_WRITES;
- 	lim.features |= BLK_FEAT_PCI_P2PDMA;
-+	lim.features |= BLK_FEAT_POLL;
- 	err = mddev_stack_rdev_limits(mddev, &lim, MDDEV_STACK_INTEGRITY);
- 	if (err)
- 		return err;
-@@ -561,17 +564,15 @@ static void raid0_handle_discard(struct mddev *mddev, struct bio *bio)
- 	bio_endio(bio);
- }
- 
--static void raid0_map_submit_bio(struct mddev *mddev, struct bio *bio)
-+static struct md_rdev *raid0_map_piece(struct mddev *mddev, sector_t bio_sector,
-+				       sector_t *mapped_sector)
- {
- 	struct r0conf *conf = mddev->private;
- 	struct strip_zone *zone;
- 	struct md_rdev *tmp_dev;
--	sector_t bio_sector = bio->bi_iter.bi_sector;
- 	sector_t sector = bio_sector;
- 
--	md_account_bio(mddev, &bio);
--
--	zone = find_zone(mddev->private, &sector);
-+	zone = find_zone(conf, &sector);
- 	switch (conf->layout) {
- 	case RAID0_ORIG_LAYOUT:
- 		tmp_dev = map_sector(mddev, zone, bio_sector, &sector);
-@@ -581,29 +582,150 @@ static void raid0_map_submit_bio(struct mddev *mddev, struct bio *bio)
- 		break;
- 	default:
- 		WARN(1, "md/raid0:%s: Invalid layout\n", mdname(mddev));
--		bio_io_error(bio);
--		return;
-+		return NULL;
- 	}
- 
- 	if (unlikely(is_rdev_broken(tmp_dev))) {
--		bio_io_error(bio);
- 		md_error(mddev, tmp_dev);
-+		return NULL;
-+	}
-+
-+	*mapped_sector = sector + zone->dev_start + tmp_dev->data_offset;
-+	return tmp_dev;
-+}
-+
-+static void raid0_map_submit_bio(struct mddev *mddev, struct bio *bio)
-+{
-+	struct md_rdev *tmp_dev;
-+	sector_t bio_sector = bio->bi_iter.bi_sector;
-+	sector_t mapped_sector;
-+
-+	md_account_bio(mddev, &bio);
-+
-+	tmp_dev = raid0_map_piece(mddev, bio_sector, &mapped_sector);
-+	if (unlikely(!tmp_dev)) {
-+		bio_io_error(bio);
- 		return;
- 	}
- 
- 	bio_set_dev(bio, tmp_dev->bdev);
--	bio->bi_iter.bi_sector = sector + zone->dev_start +
--		tmp_dev->data_offset;
-+	bio->bi_iter.bi_sector = mapped_sector;
- 	mddev_trace_remap(mddev, bio, bio_sector);
- 	mddev_check_write_zeroes(mddev, bio);
- 	submit_bio_noacct(bio);
- }
- 
-+static unsigned int raid0_chunk_sectors_left(struct mddev *mddev,
-+					     sector_t sector)
-+{
-+	unsigned int chunk_sects = mddev->chunk_sectors;
-+
-+	return chunk_sects -
-+		(likely(is_power_of_2(chunk_sects))
-+		 ? (sector & (chunk_sects - 1))
-+		 : sector_div(sector, chunk_sects));
-+}
-+
-+static bool raid0_rdev_can_poll(struct block_device *bdev)
-+{
-+	return !!(READ_ONCE(bdev_get_queue(bdev)->limits.features) &
-+		  BLK_FEAT_POLL);
-+}
-+
-+static bool raid0_make_polled_request(struct mddev *mddev, struct bio *bio)
-+{
-+	unsigned int md_max = queue_max_sectors(mddev->gendisk->queue);
-+	sector_t bio_sector = bio->bi_iter.bi_sector;
-+	unsigned int remaining = bio_sectors(bio);
-+	unsigned int offset = 0;
-+	unsigned int nr_clones = 0;
-+	struct bvec_iter iter = bio->bi_iter;
-+	bool slow_trim = bio_integrity(bio) || bio_has_crypt_ctx(bio);
-+	struct md_poll_io *head = NULL, *tail = NULL;
-+
-+	while (remaining) {
-+		sector_t mapped_sector;
-+		unsigned int chunk_left, piece_len, rdev_max;
-+		struct md_rdev *tmp_dev;
-+		struct md_poll_io *io;
-+		struct bio *clone;
-+
-+		chunk_left = raid0_chunk_sectors_left(mddev, bio_sector);
-+		piece_len = min(remaining, chunk_left);
-+
-+		tmp_dev = raid0_map_piece(mddev, bio_sector, &mapped_sector);
-+		if (unlikely(!tmp_dev)) {
-+			md_free_polled_clones(head);
-+			bio_io_error(bio);
-+			return true;
-+		}
-+
-+		if (unlikely(!raid0_rdev_can_poll(tmp_dev->bdev)))
-+			goto fallback_irq;
-+
-+		/* Re-check member max_sectors in case it was lowered via sysfs. */
-+		rdev_max = queue_max_sectors(bdev_get_queue(tmp_dev->bdev));
-+		if (unlikely((md_max && piece_len > md_max) ||
-+			     (rdev_max && piece_len > rdev_max)))
-+			goto fallback_irq;
-+
-+		/*
-+		 * Allow at most one polled clone per member disk: bios that
-+		 * wrap onto the same member disk benefit from blk_plug merging
-+		 * on the normal IRQ split path.
-+		 */
-+		for (io = head; io; io = io->poll_next) {
-+			if (unlikely(io->bio_clone.bi_bdev == tmp_dev->bdev))
-+				goto fallback_irq;
-+		}
-+
-+		io = md_alloc_polled_clone(mddev, tmp_dev->bdev, bio);
-+		if (unlikely(!io)) {
-+			if (bio->bi_opf & REQ_NOWAIT) {
-+				md_free_polled_clones(head);
-+				bio_wouldblock_error(bio);
-+				return true;
-+			}
-+			goto fallback_irq;
-+		}
-+
-+		clone = &io->bio_clone;
-+		if (piece_len < bio_sectors(bio)) {
-+			if (unlikely(slow_trim)) {
-+				bio_trim(clone, offset, piece_len);
-+			} else {
-+				clone->bi_iter = iter;
-+				clone->bi_iter.bi_size = piece_len << SECTOR_SHIFT;
-+				bio_advance_iter(bio, &iter,
-+						 piece_len << SECTOR_SHIFT);
-+			}
-+		}
-+		clone->bi_iter.bi_sector = mapped_sector;
-+		mddev_trace_remap(mddev, clone, bio_sector);
-+
-+		if (!head)
-+			head = io;
-+		else
-+			tail->poll_next = io;
-+		tail = io;
-+		nr_clones++;
-+
-+		bio_sector += piece_len;
-+		offset += piece_len;
-+		remaining -= piece_len;
-+	}
-+
-+	md_submit_polled_clones(mddev, bio, head, nr_clones);
-+	return true;
-+
-+fallback_irq:
-+	md_free_polled_clones(head);
-+	return false;
-+}
-+
- static bool raid0_make_request(struct mddev *mddev, struct bio *bio)
- {
--	sector_t sector;
--	unsigned chunk_sects;
--	unsigned sectors;
-+	unsigned int sectors;
- 
- 	if (unlikely(bio->bi_opf & REQ_PREFLUSH)
- 	    && md_flush_request(mddev, bio))
-@@ -614,13 +736,18 @@ static bool raid0_make_request(struct mddev *mddev, struct bio *bio)
- 		return true;
- 	}
- 
--	sector = bio->bi_iter.bi_sector;
--	chunk_sects = mddev->chunk_sectors;
-+	if (bio->bi_opf & REQ_POLLED) {
-+		if (raid0_make_polled_request(mddev, bio))
-+			return true;
- 
--	sectors = chunk_sects -
--		(likely(is_power_of_2(chunk_sects))
--		 ? (sector & (chunk_sects-1))
--		 : sector_div(sector, chunk_sects));
-+		bio_clear_polled(bio);
-+		bio = bio_split_to_limits(bio);
-+		if (!bio)
-+			return true;
-+		bio->bi_opf &= ~REQ_NOMERGE;
-+	}
-+
-+	sectors = raid0_chunk_sectors_left(mddev, bio->bi_iter.bi_sector);
- 
- 	if (sectors < bio_sectors(bio)) {
- 		bio = bio_submit_split_bioset(bio, sectors,
-@@ -822,6 +949,7 @@ static struct md_personality raid0_personality=
- 	},
- 
- 	.make_request	= raid0_make_request,
-+	.supports_poll	= true,
- 	.run		= raid0_run,
- 	.free		= raid0_free,
- 	.status		= raid0_status,
--- 
-2.39.5
+Haipeng
