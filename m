@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510731;
-	b=DURch6WQMZnBkfjOoBCAlmKfBLXw1n0TqPcJphxDfKkIbR+ZcC6BFWemXdLcYiXEW28r
-	 j7aYrPh2quxuXYrBQdPBU3RORBTF7e7yjh+cIRdOu/hzNvra3AiFGzNP5LClj2QQoqJZH
-	 3juAuMzkoSfLB3cp83EPQNeLN5UVAwMJmCPwt/Qstpujfi2QOp7vVlihYYGEnzwtz3+Bi
-	 ++ELz5/Gt6opM+OfSmO8J48XNjeQOFCKzHaLck6zYn7XnjUej2Q3mnlYZnNBexuxesHiN
-	 WfjLBkyLLQ+GfkAhBIbdCKbbnsci/C9QlcH5DIXle7c7gPyHxjUwr1T++TEFNAE7a2g==
+	t=1797510745;
+	b=Tpkr+oRg+Oh089AB+lIsFlybkDVc02iPmbzwn7iWE1dg+9N58Ke8s6qc1ZDOLMduqtxj
+	 zJlun4z1xYA9MfIuKIeeOdsuAO8ieorjpJeEOTkwCZxGPfs9rRhwJofLANOXrsvWLbq7A
+	 XcvIr8TRMN2a8YTUOcadbCyOyUZLuc7udbTV/T8MXNNHJRiiyNjHfI7Khs9En29ZNevk2
+	 cLu8vxCIEPwqxZIAONahcLTMitsH5geDePrm/XYVwBwlS1E2gRfNmd+32dDu/vXqA0R/m
+	 Wldt8623VGceBAzpZktEY52ay4AhCeO3EzHY9CMa3EE5jI8toYJ9/S208R5x6vV6iJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510731;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Imy3OP+1pNita0hZO0+YOohT138J6UZgLtdv2dL1xK4=;
-	b=4Q6qJSojDvR7OAZakoLoaAj3K0IDzYKODSaql2MlZ5JehiE71EHU1yQx4wrrN6qmvZOM
-	 z8hNPR7gjdsQjeEfvqy43NPEyYmOTl3mQ0cE72+C921qYgifT9AIZZRtksxcnQ1A3BXmf
-	 gyNC0CNhazpk0YJMXJSkg4DdnIJd4kY30A0dSPve+Qs9/j9jBZzHklBMGDouvma6o0VJI
-	 BKUrzi7GEcA2btGk4TVQETEod+fK0KC01pOS45JfNbwhoswWJ3KZm+tlc80UiwXPaGUrs
-	 OfFwh6TAnOIrP2Je316WE/2U92BxrCG5R4h1jGLaH30Bc4H/XrWQOTUT5h8n2HsJKeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510745;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=dXnH1COR2Okb5mWdVbQtZ3MhsLir/QNMRobjJccd4Js=;
+	b=Jkg87I2JxizbobOOfdB9xfx+1yJZs3eg7l8Q8O7UzgpoRUmip7S9GHo0XLa+Do/Uh3ES
+	 XNyAg6/GuVMTYOCrdet0/5tK2iSfSWJbwjY0XjrnYJnPGo3eYUyJz/fWxdFbb0NKwAG/d
+	 pPFwCYEyV6WGXEGu2eMrRRpWxcfkwBVMud3Z6kgII/OBTDll2+nPGUnjxQtrrZNYGqCHy
+	 ii13uzQXUjr31+oDKHLuQceuB9ujzxkncpC3s4B64M8DXiV2+fFc3hvwT3SU2Ipx55bFY
+	 Q2Ec1QDfiiHwcoErFLIQLMqmV0VjyDaRKGxwU/claPc+cH7r7/MeqtIPBGwVnCeeyHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cn4NOKud;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="z/LSmeZh";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3E9606A31D;
-	Thu, 17 Dec 2026 12:32:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E48D606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:32:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E48D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cn4NOKud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EE7A1F00936;
-	Thu, 17 Dec 2026 12:32:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510731;
-	bh=Imy3OP+1pNita0hZO0+YOohT138J6UZgLtdv2dL1xK4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=cn4NOKudiluGas8g++I6tXkcrQEz8PvW1Th/+l/V8hu56t2X8pnWp5Kyk6H/Wm0iM
-	 prTvJA2vqOxCs2leVWxX6rQJh9jv6oxinEwfGNzYAhPGEbJzIH8gaU2MVZeYbfovxY
-	 c7wxb7A7vlwb9S8nf69pC/F7ROEpyWyYzvjnaNGMGHLDxydGS023SMEyFfb9yU5aDW
-	 G+dMgVY14R/tsub8QsE0FjLWJSRB5qMcMBflxW002L0wNTJvGmlWPaclsyWIbziOQf
-	 ZbhESrtzZ95JisOf76HpAjxAVcTcemS8k3NPRysdXyIV2mNzFvCfzrx/bVS3klL1ik
-	 b+09knQM5TBIg==
-From: Leon Romanovsky <leon@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Edward Srouji <edwards@nvidia.com>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Maher Sanalla <msanalla@nvidia.com>, Yishai Hadas <yishaih@nvidia.com>
-In-Reply-To: <20261208-mlx5-default-q-counter-v1-1-88c73ad81690@nvidia.com>
-References: <20261208-mlx5-default-q-counter-v1-1-88c73ad81690@nvidia.com>
-Subject: Re: [PATCH rdma-next] RDMA/mlx5: Expose the default Q counter set
- ID in query port
-Message-Id: <179751072826.700886.14093099142312756999.b4-ty@b4>
-Date: Thu, 17 Dec 2026 14:32:08 +0200
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z/LSmeZh
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 8E81C4E419FB;
+	Thu, 17 Dec 2026 12:32:23 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 48A30604ED;
+	Thu, 17 Dec 2026 12:32:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BB1E3103C111F;
+	Thu, 17 Dec 2026 13:32:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797510742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=dXnH1COR2Okb5mWdVbQtZ3MhsLir/QNMRobjJccd4Js=;
+	b=z/LSmeZhBCd5woGkks6yhss8NpfFtrtHNOrd4w79M6zTCJ9HmMiXCt90OeWP15JDjH8saO
+	3FV6x6DffL/1cxnzI68T37Znld0GuNNNg+HUeUO2KCvoEOMC/hvkKK8Nwb7aUkfS2hQ+Xk
+	mPaTKps0Cc/IHARt7tuHgsauC1TWsvZwaInB/7gsfeKuPxjmRhXZYmoFcfDuh97sabMI14
+	dw7UbU7atHp9QwmQ3Ul/2b+0QEixUgTKawsrVxUGwgpLmFoenOokxjNTXrf2lrVPpci7tS
+	KnbXXixkIRdzRW6L9QbM287MCz5Q6zAXFZ5pt/lqTc2twf2JEqSoUcYwge4yQg==
+Date: Thu, 17 Dec 2026 13:32:17 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
+ Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
+ Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v1 3/4] ASoC: dt-bindings: audio-iio-aux: Add
+ gain-ranges property
+Message-ID: <20261217133217.7f541f70@bootlin.com>
+In-Reply-To: <c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
+References: <cover.1797436020.git.chleroy@kernel.org>
+	<c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,28 +77,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
+On Wed, 16 Dec 2026 17:06:09 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-On Tue, 08 Dec 2026 19:32:58 +0200, Edward Srouji wrote:
-> mlx5_ib attaches verbs QPs to a per-port default Q counter set at
-> RST2INIT, unless they are bound to an 'rdma statistic' counter. The
-> port hw_counters in sysfs and 'rdma statistic' read that set.
+> IIO raw values alone do not describe the gain of the audio circuitry
+> controlled by each channel.
 > 
-> DEVX QPs bypass this. The application builds the QP context, so
-> counter_set_id is 0 or a private set, and events such as RNR NAK
-> retries and retransmissions never reach the port counters.
+> Add an optional gain-ranges property describing a mapping shared by
+> all channels, using signed raw values and gains in hundredths of a dB.
 > 
-> [...]
+> Document range ordering, initial values and the restriction on
+> combining gain ranges with channel inversion. Add an example.
+> 
+> This is based on similar work done on simple-amplifier, see
+> commit 04a1fe8e6582 ("ASoC: dt-bindings: Add support for the GPIOs
+> driven amplifier") and commit d25e00ecd5c5 ("ASoC: simple-amplifier:
+> gpio-audio-amp: Add support for gain-ranges")
+> 
+> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+> ---
+>  .../bindings/sound/audio-iio-aux.yaml         | 35 +++++++++++++++++++
+>  1 file changed, 35 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> index d3cc1ea4a175..91e645056592 100644
+> --- a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> +++ b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> @@ -46,6 +46,34 @@ properties:
+>                 minimum (resp maximum) sound control value correspond to the
+>                 minimum (resp maximum) IIO channel raw value.
+>  
+> +  gain-ranges:
+> +    $ref: /schemas/types.yaml#/definitions/int32-matrix
+> +    description: |
+> +      Gain mapping shared by all IIO channels. Each range contains the first
 
-Applied, thanks!
+gain_ranges should be set per IIO channels and not shared by all IIO channels.
 
-[1/1] RDMA/mlx5: Expose the default Q counter set ID in query port
-      https://git.kernel.org/rdma/rdma/c/7205bd5ce20895
+Each channel is independant of the others and the hardware design involved for
+in the conversion from IIO raw values to dB are specific to each channel.
+
+> +      and last points as pairs of signed IIO raw values and gains in 0.01 dB.
+> +      The gain varies linearly in dB between the endpoints, with one control
+> +      value per raw value. Endpoints may be given in either order; ranges are
+> +      exposed in increasing gain order.
+> +
+> +      Ranges may be contiguous or have holes between them. The first and last
+> +      points of a range may be identical, in which case the range contains a
+> +      single point.
+> +
+> +      Gain ranges must not overlap. The endpoints must be within every
+> +      channel's raw limits. When reading a raw value covered by multiple
+> +      ranges, the first range in increasing gain order is used.
+> +      The first raw value in this property is used as the initial value for
+> +      each channel. When this property is present, snd-control-invert-range
+> +      must not enable inversion on any channel, since the gain mapping
+> +      already specifies the direction.
+> +    minItems: 1
+> +    items:
+> +      items:
+> +        - description: IIO raw value of the first point
+> +        - description: Gain in 0.01 dB of the first point
+> +        - description: IIO raw value of the last point
+> +        - description: Gain in 0.01 dB of the last point
+> +
+>  required:
+>    - compatible
+>    - io-channels
+> @@ -62,3 +90,10 @@ examples:
+>          /* Invert CH1 and CH2 */
+>          snd-control-invert-range = <0 1 1 0>;
+>      };
+> +  - |
+> +    iio-aux {
+> +        compatible = "audio-iio-aux";
+> +        io-channels = <&iio 0>, <&iio 1>;
+> +        io-channel-names = "CH0", "CH1";
+> +        gain-ranges = <0 (-600) 3 0>, <7 600 4 300>;
+> +    };
 
 Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
-
+Hervé
