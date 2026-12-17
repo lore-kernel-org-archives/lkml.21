@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.228.49.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507578;
-	b=y6aLnLlQAX7C2X1iN9Ps5nZWM3PGjIKKGjclL+ZohajpHOAzEvmOGqt1/1tl7ag9yBkQ
-	 Ox3RAkCV2KxmxOIwYCrIxNiGbJ70T98WuI37Xh63DHpSRVutFK3QkGhaLLJ9+QMNf3EGV
-	 aCAC1fvOY6U6ASFrx41qOUuGRWQwyfu4oIHKrgkReQm0tGr/EZg+tDpm1goNhNn+QdXng
-	 RGNSHz6U6jgIuYXQqe1PIfvHmIY+1u1Ndb2zhyY4EYb0Zr5c6kEzMr1/SlVRxAR9wmVaz
-	 ZfhJ3vnMVNU+Exih93932A9RIkdn3guLum+8aPsuCCr06zcrFk/iKRsZ6k2oOxoq5mA==
+	t=1797507596;
+	b=qB8FqBp4r1sh2s+HuaEwzjfpRv2NbXo2ZX3073emj0Q0eQAslBydTcpy13nWRjjBRSuU
+	 uhCYZQR30P0EH14jKqjw35ELFYnB9PVWKJFEPe+SaMIGGQMvV5vt3U/2gcNP+lk/RT8WC
+	 nAqlA7N4905uTfhSKc9ZzvUEmsEuTwZ6pMW8sAOeHLwioF/FTMZByXReZDOTdwFf02nKs
+	 hCPcYykHjTrjSes+V1lNMLtTE95Mws0FfGHgYWpOb0ShMwC1+GZC8C9Y2tAR2cVAoac2n
+	 Pntwa6PHfd8dICXSd2og9tQWykxsffnxQDRZF4FhIMfcBKPHAibVMXd8156dPq9ydoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507578;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VdvXjYy8C17LcYyRvqwr6ZuCPBI8CQf4qDM2K/AblG0=;
-	b=2YLTkqEokPKBTMHxLomWALi3/oUPyggegN3ti12pB5QxnUktUEMRCHVsYC4NZWVyLL/I
-	 FSug0sRUsPqu0kY9o86eGs0joTm+dUk4xukJB8vL/SdYoAqm+tzBlcXuPYp5rEd+t7H7m
-	 fZnFCPK5DHWr1ykLu/jpH4ixJJYHuYbA15Z/WRgthHaYU3AuqkdkSkNsvQgAgb7uee0hm
-	 aTJ991oMQlOAI7roUu+s8AguNpcg5RpMxh8ZB53fLU9Cu7MJEL3gZWqKnbgjnZ8yfNqCJ
-	 eIGnYKq/QNnnewZVcGalpkxAOBYR+2rP95r4NaoYy8qU5h01xLZUplFeh8PXD3lAABA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507596;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ygnLR1XxZLJaPfNLMWIBVMoytT/Cb0u68XieyCzEepo=;
+	b=Xv2ifYhbZryZsbkSiUnm7qLa8wpYmB5ZvEMnFkExjcjief5YRZb1VcyBrKLdIX9ZnXQD
+	 Iib06DF8/ptPyfcwhlORIc2d/LSY73TymXFyZPKGr+SLxXSXID2j/CSbI34N7Rj4FuXiC
+	 UwH3WQz8nALpJJ89F+/DGV+fyqUyAjQWuNHZQ2b43Wky0O5ypRokFbsEHOUOwFckAQTQn
+	 QzfOwJGG1z7oiS+5UB838Es63WVBLTfPldpWFpGI/kapMUKk99Q1OFzEkTTIldJkZqBxK
+	 a1/z9NtUR8EivzlGW07YjEoS/WSwpe2J3QpzQPI2/DHhzbR8RcJyMDevtSwtz3O13UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6bit.com;
-	spf=pass smtp.mailfrom=6bit.com;
-	dkim=pass header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=rlqAuuOz;
-	arc=none smtp.remote-ip=66.228.49.9
-Received: from mail.6bit.com (www.6bit.com [66.228.49.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i54vz23m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2C0606A329;
-	Thu, 17 Dec 2026 11:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2C0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6bit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6bit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86123606A31D;
+	Thu, 17 Dec 2026 11:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=rlqAuuOz
-Received: from signi.lan (unknown [129.222.131.204])
-	by mail.6bit.com (Postfix) with ESMTPSA id 9DC978002A;
-	Thu, 17 Dec 2026 04:39:30 -0700 (MST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=6bit.com; s=dkim;
-	t=1797507571; bh=0hopiKyT1m9NA9+04NyrLu9GWoYJ3+n9TwFisyu0gTc=;
-	h=From:To:Cc:Subject:Date;
-	b=rlqAuuOzRn17PFDAUcGlS4ylIas2s3uxzJxdzZDcRKJBrn5DTHVHF4ltw07Zup513
-	 2sMz61IC8P42LD5ZSLw9GmORczuuLy333TtpzLcezRBMR4EA0JfW5sqF+sJxhJzaio
-	 s+5dNyhn9LBKsKhJwKn6Hsvdn6LSl4rAVTvOL6PE=
-From: Joshua Perry <josh@6bit.com>
-To: rafael@kernel.org
-Cc: lenb@kernel.org,
-	dmitry.torokhov@gmail.com,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joshua Perry <josh@6bit.com>
-Subject: [PATCH] ACPI: button: Send lid events via netlink
-Date: Thu, 17 Dec 2026 04:38:09 -0700
-Message-ID: <20261217113809.20630-1-josh@6bit.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i54vz23m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04261F00936;
+	Thu, 17 Dec 2026 11:39:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507596;
+	bh=ygnLR1XxZLJaPfNLMWIBVMoytT/Cb0u68XieyCzEepo=;
+	h=From:Subject:Date:To:Cc;
+	b=i54vz23mglWDeaBjQeAGs215yKZAAP9MvWhyFqFfFZlsJyxaDvvRnO/30aOo8ulYe
+	 XZVr7+zewwtQPSS7FRDdRTj1S4EebTu4lgEZky7Q0W+NWz6JQhMKqgrKdGzpy2P7Pf
+	 6j2nK3MEi56iHLA3Cn7O6RYAVIz9HZLmLDVnD9YoQHzfssbehozP029gzhDQN0PZ2j
+	 JSODveW3MUOatvZ93f2C1vRb4trbkC9Eh8Vii0R94QrgomNB1b+azmKbTSYpSXWtkr
+	 j3c7o1S1l/x/hRcrSWzoZLkPWMk2tPkxGSgWr/Pl41hvzeMKQWc2pNfnBggy1hhAtO
+	 Sj3+l+RuJmBmA==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Subject: [PATCH v3 0/3] drm_panel_follower support for RMI4
+Date: Thu, 17 Dec 2026 12:39:47 +0100
+Message-Id: <20261217-topic-rmi4_panel_follower-v3-0-8e5d1067ebdd@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,106 +53,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NUQvCIBRG/0r4nEPvhrWe+h8RQ502Y5tLNyvG/
+ nu6oKeIXi4c+O45M/LKGeXRYTMjp4LxxvYR8u0GyYb3F4VNHRkBAUZKSvFoByOx60xRDbxXbaV
+ t29q7cpjxfa4FIaTkDMX/wSltHqv7dH6zn8RVyTEJ06IxfrTuucYDTbt/OoFigiUVIDWVtWBwt
+ N5nt4m30nZdFg9KuQAfIQVS/hJCFO6A8VLoGkhBvwiXZXkBvOa/aSwBAAA=
+X-Change-ID: 20260911-topic-rmi4_panel_follower-6a83fb0009a6
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
+ Vincent Huang <vincent.huang@tw.synaptics.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Shujath Mohd <shujath@outlook.in>, Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797507590; l=2245;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=T3o6ScjxTAnGsc3odri+rxVoUZ1p+0ec/nwW+7byfv0=;
+ b=96BRwOPMDZcDU49tRmeNUk0R95JHLPA+ko2wYEbIXGDPhS3Xc7ORFuxnB3Riig6EjgQfY0nUv
+ L2l0tlYJo2VBy1SgzKrZN8ZZKjLNCHW4tPPvtFQj0Lzy2Pi9KkKw66u
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-Lid changes are reported only through the SW_LID input switch, so any
-process that wants to follow the lid has to open the lid's evdev node.
-That needs root or membership in the input group, and the group grants
-the same access to every keyboard. The power and sleep buttons, by
-contrast, also send an ACPI genetlink event. The acpi_mc_group multicast
-group has no GENL_MCAST_CAP_* flags, so any local user can listen.
+RMI4 is often implemented on in-cell panels which require tight power
+sequencing. The kernel way to approach that is the panel_follower API.
 
-The lid had a channel like that until /proc/acpi/event was dropped by
-commit 1696d9dc57e0 ("ACPI: Remove the old /proc/acpi/event interface").
-After that, a netlink event came back for the power and sleep buttons
-only, in
-commit 0bf6368ee8f2 ("ACPI / button: Add ACPI Button event via netlink routine").
-That fixed a reported shutdown regression (bug 71721). The lid was not
-mentioned in that bug or on the list, and has had no event outside the
-input layer since.
+This series adds that in the RMI4 driver and wires it up on a
+Snapdragon 845-based Sony Xperia XZ2, also resolving the DT warnings
+stemming from the current hack.
 
-Send a "button/lid" netlink event whenever the lid state reported to
-the input layer changes. The event type is ACPI_BUTTON_NOTIFY_STATUS
-(0x80) and the data is the new state as returned by _LID: 1 for open,
-0 for closed. This matches how ac_adapter reports its state.
-
-Firmware may notify the lid device several times for one change; a Dell
-laptop here sends three. The input layer drops the repeated SW_LID
-values, so record the last state sent via netlink and send only
-changes. The record is set without sending when the input device is
-opened, so initializing the lid state sends nothing. Changes found on
-resume are sent, as they are for SW_LID.
-
-acpid already listens on both the input layer and netlink, so rules
-matching "button/lid.*" will now fire twice per lid change: once for
-"button/lid LID open|close" from the input layer and once for
-"button/lid PNP0C0D:00 00000080 0000000x" from netlink. The power
-button already behaves this way.
-
-This patch was written with an AI coding assistant from a description of
-the problem. The assistant traced the history above, checked genl_bind()
-and the group flags for unprivileged subscription, and wrote the code and
-this changelog.
-
-Signed-off-by: Joshua Perry <josh@6bit.com>
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
-Why not reuse button->last_state: acpi_button_resume() and
-acpi_lid_input_open() reset it to the current _LID value before
-re-initializing (13e962140be6), so a lid change across suspend would
-not be seen. The reset looks redundant now that last_time is reset
-with it, but removing it changes lid_init_state=ignore behaviour, so
-I've left it alone. Happy to do that as a separate patch if preferred.
+Changes in v3:
+- Fix up some lifetime issues (Sashiko, local LLM)
+- Fix kerneldoc warning
+- Fix build warning on x86 (intel robot)
+- Rebase on next-20261216
+- Pick up tags
+- Link to v2: https://patch.msgid.link/20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com
 
-Tested on a Dell laptop (firmware notifies the lid 3 times per change)
-with 6.18.67 plus a backport of this patch: an unprivileged listener
-(no input group, no capabilities) receives exactly one
-"button/lid PNP0C0D:00 00000080 0000000{0,1}" event per lid change,
-including a single "open" after resuming from a suspend entered with
-the lid closed and woken by opening it.
+Changes in v2:
+- Prevent a concurrent userspace access to an unpowered device
+  (Sashiko)
+- Pick up tags
+- Drop Assisted-by (deprecated)
+- Rebase atop next-20261208 (nop)
+- Link to v1: https://patch.msgid.link/20260911-topic-rmi4_panel_follower-v1-0-c1b2cf1cdb62@oss.qualcomm.com
 
- drivers/acpi/button.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: "Jason A. Donenfeld" <Jason@zx2c4.com>
+To: Matthias Schiffer <matthias.schiffer@ew.tq-group.com>
+To: Vincent Huang <vincent.huang@tw.synaptics.com>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
 
-diff --git a/drivers/acpi/button.c b/drivers/acpi/button.c
-index 91a4e96..58e0406 100644
---- a/drivers/acpi/button.c
-+++ b/drivers/acpi/button.c
-@@ -201,6 +201,7 @@ struct acpi_button {
- 	char phys[32];			/* for input device */
- 	unsigned long pushed;
- 	bool last_state;
-+	bool netlink_state;		/* lid state last sent via netlink */
- 	ktime_t last_time;
- 	bool suspended;
- 	bool lid_state_initialized;
-@@ -302,6 +303,19 @@ static void acpi_lid_notify_state(struct acpi_button *button, bool state)
- 		input_sync(button->input);
- 		button->last_state = state;
- 		button->last_time = ktime_get();
-+
-+		/*
-+		 * Firmware may notify more than once per lid change. The input
-+		 * layer drops repeated SW_LID values, so report only changes
-+		 * via netlink as well.
-+		 */
-+		if (button->netlink_state != state) {
-+			button->netlink_state = state;
-+			acpi_bus_generate_netlink_event(button->class,
-+							dev_name(&device->dev),
-+							ACPI_BUTTON_NOTIFY_STATUS,
-+							state);
-+		}
- 	}
- }
- 
-@@ -551,6 +565,7 @@ static int acpi_lid_input_open(struct input_dev *input)
- 	struct acpi_button *button = input_get_drvdata(input);
- 
- 	button->last_state = !!acpi_lid_evaluate_state(button->adev->handle);
-+	button->netlink_state = button->last_state;
- 	button->last_time = ktime_get();
- 	acpi_lid_initialize_state(button);
- 
--- 
-2.56.1
+---
+Konrad Dybcio (3):
+      dt-bindings: input: syna,rmi4: Allow 'panel' property
+      Input: synaptics-rmi4: Support drm_panel_follower
+      arm64: dts: qcom: sdm845-tama: Declare touchscreen as a panel follower
+
+ .../devicetree/bindings/input/syna,rmi4.yaml       |   4 +
+ .../boot/dts/qcom/sdm845-sony-xperia-tama.dtsi     |   8 +-
+ drivers/input/rmi4/Kconfig                         |   1 +
+ drivers/input/rmi4/rmi_i2c.c                       | 212 ++++++++++++++++++---
+ 4 files changed, 188 insertions(+), 37 deletions(-)
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+change-id: 20260911-topic-rmi4_panel_follower-6a83fb0009a6
+
+Best regards,
+--  
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
