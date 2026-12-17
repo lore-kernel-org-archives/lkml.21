@@ -1,87 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520767;
-	b=CGrb5mrv/NvYz8BtSRtFpfDoyw22j7SsKa4jl28Qq1Q2V8qLANF/jtO0GQw4kQRpau4L
-	 jROijYbuCOa/VGSaggFBuzfkav6dih+oudPRzj+5fNdAqbMv4baeJDN1urzxKYhT5Acoy
-	 kiin41D1iJAeT0Axzn8H47xBreALQdqrmddMOv1wlsEikaWsWbRa8WutJ0boH8ezTuuY2
-	 4w6r98zRJsIeu3dfCN0CQu8ExfydQX8EWX+KrVzHCaM81H8WEBWotKdcAClg+W9AMHgk2
-	 o04C9VgNhM1+lxrwbb/B+0uJkX4MDSp4g6V0EH3TZG3Nwff90W+BdH7FFB2w9+2RBPQ==
+	t=1797520770;
+	b=v8yC3v1ughzjS+dmW4OiR2vPyhd73h/XXkus6ReObZYSbf4gD7aeySJ/rhsU4J4e4s3E
+	 PT9U2fTV/RSQ0S/ajju+6Jv/KT0/SU7JSJEKuqTtmMRR6Qi0VIRwbHqOe09ThZkT/D4Zr
+	 7Vt8NdhJd2feVSsCYBj0dn+980E0G+9TqJU0ZDk1ul6VM/RWt1oU5u9GA0zK4Kp6eIo7w
+	 rM5yPquvAi+y4Xa5wykUH/mYgkqHFgABxUPwSl2QTeBrikO+MrfN6G24SuqlKrnpSXDL4
+	 wOY/vvfq3pYO+Fh7dLZmcTqqMAH+vE2IFhxoufin1boWW74VMSxXkFcDU1u1Y9baxDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520767;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yFWCf57qtyqed53wMJUAV/y/KT2p9tFvh8UVfOxA8pU=;
-	b=AN0ncxBEPdQPpyRzIGjyeXfxUCJzcO/4e86kk56os7SlhJYgGwXbWtFbd5/JMcXjS58g
-	 ueE2ivocznQb1Iafe1CjV/K6SLAMyWj5sIoARpr2IBZzVFCJImM9jY/Tqw8ALJJC4MYKm
-	 QsiRCK3ghS5YtJ3S5Q7Y9iHdal7VVKNr7V/OfeYAdJ6ags6rBzHuxvd+UPyRp86eNvYq9
-	 EBdHPze5b4hfzwhpXtNYlajwof4G+tUELPzT1r8c4yMQSh4BBExIJVoYQQbIj+SjcijXG
-	 m8SWRnss3+KuJnbd5teN+rjWcOU5V+g6eX+SPdx9i/uJIpledv3XTkcgbZoqBgYflQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520770;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=O/39WhtgIUPIKhMVmN5HBkv0WcxUbSn53+afeef2Pp4=;
+	b=qYnJeXUJeuSLgGrRIE0AZcDfYkmZq/zNRBS1a/dxGGAYkwXdhmd9GkbWDFvlq3rzyw1Z
+	 vj9MtDWvon6ADK59Oa9fcUHlYyZxumcMvxmSE6Ow2u9S9mQYCdW6NYOncuicNUTE3Ee0p
+	 vaPpG1EbP299iBWNusVMA3AMESEpdFoWsn67WH7YAQxGlvGJ7mtqQgozTqOpuBMJfc8Ty
+	 AbAgVNvxoxVabCisgsFSI/C/dMiL33SYf2iYiP69mew9OIKbZKcnMUmbc328sWiOtbU6X
+	 aN0HnttGjXa69EL8wW58cPOyvoA830YOoNmf80S7j/SEOR27+wkqTNbltHqqPNtXUrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="qZAj8/Ur";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf48TwsD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90732606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:19:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90732606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E83606A31D;
+	Thu, 17 Dec 2026 15:19:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qZAj8/Ur
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFFa7V1570064;
-	Thu, 17 Dec 2026 15:19:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=yFWCf57qtyqed53wM
-	JUAV/y/KT2p9tFvh8UVfOxA8pU=; b=qZAj8/UrHSAI4bLOTlQZgKs1zwJPZY9BA
-	iHYSnIsP9/CyUS8Fst7ERywq1lbM1aTXp55qOHJtfUqRGd0UOieTrMo7G9Kb6Avu
-	WwJEZjF+bukasEBac6WOeoep+orR7JDuNHpOKOhigcWlHwhCw1eAtpss+MHRcwIc
-	GgwXV9aMt4X+CRjzpSR/mkvHVPFOKR7hn8oR+krayB0/NXUAlNfrhvfNMtQZGOPt
-	2Biz/6CvtTNfxGr+GyWzMzIvT1KlcBkq6BuIPkUPyq6aTXoyOINqAlA2LZlK2Lg8
-	5xqgCHbc/qNG6YzqtYT14+0SW8e2pMghzfIYkH+nr51455EjKHKbg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygg2tkx-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 15:19:08 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBYOxc279491;
-	Thu, 17 Dec 2026 15:19:07 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbfrw4-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 15:19:07 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BHFJ6XX16122542
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 17 Dec 2026 15:19:07 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D458858052;
-	Thu, 17 Dec 2026 15:19:06 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4B3575805A;
-	Thu, 17 Dec 2026 15:19:04 +0000 (GMT)
-Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.124.210.197])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 17 Dec 2026 15:19:03 +0000 (GMT)
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-To: linux-kernel@vger.kernel.org, tglx@kernel.org, peterz@infradead.org
-Cc: sshegde@linux.ibm.com, mpe@ellerman.id.au, nysal@linux.ibm.com
-Subject: [PATCH 3/3] cpu/hotplug: Reject smt control when hotplug is disabled
-Date: Thu, 17 Dec 2026 20:48:32 +0530
-Message-ID: <20261217151832.648950-4-sshegde@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217151832.648950-1-sshegde@linux.ibm.com>
-References: <20261217151832.648950-1-sshegde@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf48TwsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A78071F000D9;
+	Thu, 17 Dec 2026 15:19:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797520769;
+	bh=O/39WhtgIUPIKhMVmN5HBkv0WcxUbSn53+afeef2Pp4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Nf48TwsD5/mFFSvgQe+2UY/EvHLBj49zC99jkWNzRJfTtJEuUspHiLSN0zJIKkh+m
+	 zIBSfVV89nnjvCqarj/20By9objG4OKkbRXhxcPS727FDIbYN6wSnAzaYyjRL9SECp
+	 iBwGe2aufg26OLGDyvo0pPaVdH/rNBVaBu2hSNlkOYgdlsWWAeh+WDmhs8rpKEv+V1
+	 Fufdk8j4nEqN9y3LjBykhqLtAS4BN8hTboaZM4b/eZGiM2fe2gUTr20l9Ye2PFeDXs
+	 /1vw2KZG+VT1MX0F/P35hsVeRfLEuxpzSZoCoJXEq0/fpE21yo0YOnnW/7OAiouH/0
+	 cirOOnpPlxqAQ==
+Date: Thu, 17 Dec 2026 15:19:22 +0000
+From: Mark Brown <broonie@kernel.org>
+To: David Heidelberg <david@ixit.cz>
+Cc: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Message-ID: <a519d763-dc53-4361-ae31-5fd00d7d1e28@sirena.org.uk>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+ <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
+ <4f4210fc-1003-455a-8059-c9130548a47d@sirena.org.uk>
+ <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,96 +74,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: 1JCwjyKxQhrUeDtF7aT7s4TVXC5qFjRr
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1OSBTYWx0ZWRfX+iTF4Rxhuz0M
- JuLtGrXC/xvKpjHW2MzirC+YTbCKbloq8a8uiJxqieVZcfE5J6tRhrNGiSiRgtqk3TSpK8NmGE0
- YOTzenCJ8eCPgcxkqHG5OuC9kvX1yEI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1OSBTYWx0ZWRfX7DDs8Xu0lnWj
- qu2TFDRVKXO1i4OiHmmz9z4Sq0LmU6fTknSUO5EgvV59OTTilCoyPUuOVguvRX+e4IAHYvwvO55
- vUc8GV5Jr7T4Epro69UNgt2uoa4Sj1RzxAM7TVqQqbToCK4CvrO+eo8cEIS+pk/dhP3W/VrD3Vp
- dTbvpsWBvR6CZTTcoH61f3TnF9dP2Tzmnz684jYBr+vj9cIpzogC1MffDI/bA2ZDRvGmPFk7PUg
- yF0rYwVZA1tDwcaUSGI4CL9r0L6pz0N8zESNZxB4zMcAr6os3AXWOPb3PJBoTIR5OWfVuuSszhz
- xdhe3qoJ3cW3rC2mWgmiMvFciGkkROEpLwzZvCPRV9lP/vg8+xBus/NP/3SfkIVRsJlvp7CFxrH
- EUNFZVZK3l4U5NB6INBdu+DHmyuObBwKgCrLq6wiOtSCDGb2bUy86PE4QMELaoQTToLK8nXjiIH
- Ux7EG3AQQOfzsnKO+eA==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b23fd6c cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=vgl87EogBUExYny3DjMA:9
-X-Proofpoint-GUID: 1JCwjyKxQhrUeDtF7aT7s4TVXC5qFjRr
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170059
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="f7BETzq9hka9Vaky"
+Content-Disposition: inline
+In-Reply-To: <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
+X-Cookie: You are magnetic in your bearing.
 
-Current smt_control write allows to online CPUs even when
-CPU hotplug is disabled with cpu_hotplug_disable.
 
-Though practically hitting this is rare, there are few issues here:
+--f7BETzq9hka9Vaky
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-1. __cpuhp_smt_enable ends up calling internal _cpu_up without the
-   hotplug disabled check. That allows CPU online to happen which
-   is not expected.
+On Wed, Dec 16, 2026 at 07:56:00PM +0100, David Heidelberg wrote:
+> On 16/12/2026 17:29, Mark Brown wrote:
 
-2. __cpuhp_smt_disable ends up calling cpu_down_maps_locked which does
-   hotplug disabled check. Hence returns -EBUSY. But cpu_smt_num_threads
-   is saved regardless of the failure.
+> > Please delete unneeded context from mails when replying.  Doing this
+> > makes it much easier to find your reply in the message, helping ensure
+> > it won't be missed by people scrolling through the irrelevant quoted
+> > material.
 
-   i.e consider changing SMT from 8 to 4 while CPU hotplug is disabled:
+> I did. Maybe not all of it, but partly I did.
 
-   cpu_smt_num_threads = 8
-   write 4 to smt/control
-   cpu_smt_num_threads = 4
-   cpuhp_smt_disable() returns -EBUSY
-   Actual SMT level remains 8
+No, for example you didn't comment on the Kconfig at all but you left
+all the changes in Kconfig in the context.  There were also well over a
+hundred lines including quite a few entire functions between your
+comment on tfa9873_parse_container() and whatever was before it.
 
-   A subsequent write of 4 sees num_threads == orig_threads and skips
-   cpuhp_smt_disable(). The requested SMT level is therefore never
-   applied, even after CPU hotplug is enabled again.
+> I think this is second time I'm receiving this, and I would suggest
+> proposing actionable solution to this than removing of hundreds of line by
+> hand (as I do now).
 
-Checking hotplug disabled state beforehand fixes the above issues.
+That is exactly what you should be doing, yes.  Some judgement is
+required.
 
-Fixes: 215af5499d9e ("cpu/hotplug: Online siblings when SMT control is turned on")
-Fixes: 7f48405c3c34 ("cpu/SMT: Allow enabling partial SMT states via sysfs")
-Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
----
+> Maybe we could use Forgejo/Gitlab or another solution, which doesn't, by
+> default, suggest to sent in a reply all hunk?
 
- kernel/cpu.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+No, this has been discussed countless times before.
 
-diff --git a/kernel/cpu.c b/kernel/cpu.c
-index c55718fa48d7..32b8101b49d1 100644
---- a/kernel/cpu.c
-+++ b/kernel/cpu.c
-@@ -2949,15 +2949,20 @@ __store_smt_control(struct device *dev, struct device_attribute *attr,
- 	cpu_maps_update_begin();
- 
- 	orig_threads = cpu_smt_num_threads;
--	cpu_smt_num_threads = num_threads;
--
- 	force_off = ctrlval != cpu_smt_control && ctrlval == CPU_SMT_FORCE_DISABLED;
- 
-+	if ((num_threads != orig_threads || force_off) && cpu_hotplug_disabled) {
-+		ret = -EBUSY;
-+		goto unlock;
-+	}
-+
-+	cpu_smt_num_threads = num_threads;
- 	if (num_threads > orig_threads)
- 		ret = __cpuhp_smt_enable();
- 	else if (num_threads < orig_threads || force_off)
- 		ret = __cpuhp_smt_disable(ctrlval);
- 
-+unlock:
- 	cpu_maps_update_done();
- 	unlock_device_hotplug();
- 	return ret ? ret : count;
--- 
-2.52.0
+> Or do you have some good plugin for Thunderbird to handle this, instead of
+> manually deleting part I reply to?
 
+I'd expect that just selecting text as you read through the mail should
+work well, it seems to for me.  I'd guess some LLM thing might be able
+to do an OK job, though there's obvious risks with that approach?
+
+--f7BETzq9hka9Vaky
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj/XoACgkQJNaLcl1U
+h9DcNQf/WH6gMZ7QTnR/knTiZShByc7IvIKwyH6LBR+Z2HH9lE+xQ1Ow2Ahk/RZl
+LvDgR/1tQv7mdAekhnZhMQyVDBG6ZJd93Hu09S9dfgvQLHipvOBXDjkjKBT7ufqi
+wl0NW+6zJ7VhBmxDKfNWPNDjVp1oST7A0q19gt2d6GCHn10Qp6tulhE6kPaybFef
+4F6AJZ4Iq8WpXKrziXH7jFraSLc9BABxdTha1W52riWKge00Wvf9hIZHnogz+Vmd
+e43CD3+qhIG80YOGpL7TK+d7goTOYb2ZH/qXHqnFhFJ23THKomNcwBDaYfiC102+
+rEUn+ZsmFFPEg1xrx+lqgjtxolcjVA==
+=R47A
+-----END PGP SIGNATURE-----
+
+--f7BETzq9hka9Vaky--
