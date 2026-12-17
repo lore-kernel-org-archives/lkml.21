@@ -1,105 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477528;
-	b=KfO5SqRTOR/JyT16dSZnDP0E2w4GlrOB1DbGTcNW+mhjs7NC7tiOg/XinXZES0MNLLWQ
-	 tuKyocDPxdxFswtL0fXfkh4RSCAYneu1hDO6e+X9UOjRHfny4f/Projkkp1YIECjmk4re
-	 v6CyXkNcXOcVYRTyaMvijuIhSrnfFx6XhD0yV18J0UDak5XIbgZRDb68iiGcdu14xFUwc
-	 7dxs/1CdaMycWMaPD/jDnDZ/vmOE97JHGBW/gDqEQRRu5Sf7I/0aHWDdnfbhrCWyoInKf
-	 OyA/BiamrOEmu5mdTry1onHGA8ng0yMqa8Zp3Of6MNHzxkN9fDyharYo8q4DiQvtpsA==
+	t=1797477643;
+	b=TdpYVPbrKX6v5TBxPSmNPhX74xa10erx4chpvSiA+4xWQ5ZanhW7DRS7agL/0qjGFJYT
+	 mLFJY909lTfvrjXwiNWG2i1ITlfcR2U+dS9vOErrYZX4dhwLShihFmwVs/YXxekfcVuLN
+	 J/c2o5+Btt8qoTo1WZBzn+kXER3fHobWlpLc6jjtuVZYfxB/rBeOXD2ac2G2hDr0pMK5K
+	 Z4HPf/UHRMPjNfhkK0H8eBYWZRSdU1WnBnDopkFmcFIUGmHVJT9ildT3Y3VCsIS1QAPOs
+	 DL2msTgj9u/th0AvSuNnVXvRIQY3Y1wK50SbJcfm1LNOsY0Sow6Wb8dwDUf1ZzJD8WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477528;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vdM6eprIPI3DyQFCM7TPh9p2NlIn1Gn3o514VmGva3U=;
-	b=niKeM6fgDGSDWGRNRZGaxiKFIbZxy2sUnsJkWJzx7Het9blmUp2mVwPudZDehBTQsPRz
-	 pZuLgP9b5SdEdvDBtNg9uq/59mKuU/4bOeA4ykGOJEfnS0LO0IEzGO49kIz44KR3Dhchk
-	 JOSWlYYZ+H9RKxcYH2rPx11uK/vXR8XTf+Ioi1IYSOPdBDe2FDKA7kHlvVvyh/Ev6FGuu
-	 WUs1EOl8Pd35UM9ORymFbL/aTTCLBd9Y67hqp3KIwnaJG2EUyA3Vgi0Tj/M7oS6QG7Xk3
-	 CW3W+CTHPOYLYfZujHwCTM9UnmM6AAw/4RKwUrCxI8XeGfzDSz5AWqtAv9eTOURB1PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477643;
+	h=DMARC-Filter:DKIM-Signature:Cc:From:Date:Message-Id:Content-Type:
+	 Content-Transfer-Encoding:X-Original-From:References:To:Subject:
+	 Mime-Version:X-Lms-Return-Path:Received:In-Reply-To;
+	bh=qmcv1Nzx8DOOr1e6OR2nWrE4ZG6JVZfHEIEqoCAWDCM=;
+	b=V9ubSNICT0RWpQPU+EQqMrglkksn+R6eHAHZvY6Kbc5gg0+qYvzMrGvUcxDfUbvUlJGo
+	 Jj2MmlJ4jR6Xv1F+v40QbXZen+q2KXXn8m26D1ioDkwFfvuFT1B9aoY7p29hdO3PSGq20
+	 luNR2xFd+jodi5DM+oarMfWFp69YEddouwKl50EsujekHUD+zzaS2Xb05d2R2+NCAVVYr
+	 X3bkmMC3nBJh/bkUU7jQnTlCLRx83e51UnU+yl3VWDTa0knH1OCO41QYfguYnhrZhR4vr
+	 Gf/1LDINuAXFmVdLiW+cQGXmS2d8x8OStrW0BBiNyFWa9nlxzKLbQpEmA2o8uxIJK+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnirNwCg;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dmarc=none header.from=bedmex.com;
+	spf=none smtp.mailfrom=bedmex.com;
+	dkim=pass header.d=bedmex-com.20200927.dkim.feishu.cn header.i=@bedmex-com.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b="Yv/W5WrT";
+	arc=none smtp.remote-ip=209.127.231.50
+Received: from va-2-50.ptr.blmpb.com (va-2-50.ptr.blmpb.com [209.127.231.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFBC606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFBC606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BCA606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1BCA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bedmex.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bedmex.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnirNwCg
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so125551a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:18:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797477527; x=1798082327; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vdM6eprIPI3DyQFCM7TPh9p2NlIn1Gn3o514VmGva3U=;
-        b=BnirNwCgVezs28w70wI90zxT9ABGzU8uVgRsMztBypiFc5NeXmXxpUFrj8OhWz33qO
-         +ff/jlR695+/0QjPryrDsn9SyC3l/cBHjWyqoR4IckbUh77UdIrWG2DqRQzLashVyG+R
-         sr+26iUHTaxO7jV9BnOtiAOA5qZkLSzD6lbAbTPJ01ZOpJWixxgd6iiH8hDzuy6x9TGL
-         dVp93sTlX9VaoXKnQ0d5DvgwmQ93LOCSpk2csmhjxrcs0oNw4cR68qthQ1s3CUyE8Crh
-         AkBpmEmpxquCwfsvBhR9IDM1KcAG3tyf8398suKTqdBT3K8tXKmW7WYC927iBwbmvmnl
-         67dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797477527; x=1798082327;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vdM6eprIPI3DyQFCM7TPh9p2NlIn1Gn3o514VmGva3U=;
-        b=JpkbU9yyT1qXaiulr9Ibx6wHRIzQXWhA3xjMT7ftJ7hglQ6cqqEjUYlZU1uOvAtOIr
-         Inywwqbh5Dz3HX3UIUUgcxt+Y3u7h1IsmKIU0m2Gt/gsoMkonZRP9h9q8DtOHDywLT/0
-         xEoqK3dQrzK1+8EfrI4XacB7mlTxgjXtW3iQHaKAszxgRoq2t9jImm+2sXnEkA93MNdQ
-         w/hxnms4eZ+MtooL/zrs7ly/RR1A8b2NbeU9dqkma1/vLhcBFhHSr6eRJiQ/hZ8SNnYB
-         dIoULf1k1UwFoEcqKnHTv02FzTpBfmnW7mjNlC7sUr99HAgpSwz1nQu3w3D0ZPRnRdzx
-         gmpQ==
-X-Forwarded-Encrypted: i=1; AL+hErG5SXj9lEHN3P+9bxbQBEI2sDTdp8e+FyZy8yrMMj/B1eiduRv5/MpvN/TO+Q1LOA/HZElewEnix6T2ZJw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4zMe9B3O3gStC0mtW5wZVhvLDwQqA4yCrbf0d5CusomQULBqM
-	jMR1KNJG6vW1bPR/v2KiOOWIr83EQhx5bwjh1r2VfV4qPN3AhnP3S23p
-X-Gm-Gg: AZFdTZd/W/xqDk1hsZ7/hl8euO65LxGyzZ7rzTTaBphSktRYjsOwUmIadAuo2pz5mc7
-	lIaEvdpnqMld9lFRiAnNNxOLTlz3xZDsp8xJl7yEeY52MpgK3Ji1o8BJ3ZcAnhXBslxZW492CeG
-	sc8T0LMZgzyCupP9bh94+hSyZPqU1fSm/3Z4vzYYUL4GTtiiM4e9/UwqXLaS4YhaHhIuQD4F/z6
-	oEzDRt7SOcaFepT2Lvom9Cf6k0+Wyw51mZYXIXMtg6mRKJH00Te98nsk0qN8eoEHoAZEvpqwd6Y
-	MEn6uYbwqyWeRDIhpWZWJyYG8A+heKGC1V11iNTgyVvqIkDlRIO9GQQNTSDK4TubUKhXfjyf+kv
-	6AFPv4nF/O1xK8/IvwY4vKdY7pzySGLha/yQ0okDXFYQY5kzWtx2v29+Bwpy8z0tb4gp7izNLPL
-	q6GIzogrRKI8Uguem5V15Kp2CgQmM8I0SqLEFpn05jj340GvL+jiovf80zvvmBj8b/HUjhY/p72
-	+Q3qr2qIxcqpO0D9jvY6Wn53C1Gwa/pmqGQ/Q5wgU5Rmd9s5CGdqjvR+lp+461PbiaUVKNSOpWn
-	Ftm9oAvpqsoq451Xx7jzTDnKEY2Q8jAX+3sdqOlghWCk5Jbn8C5Y3stALuq9wuLEZ/UKSjPy
-X-Received: by 2002:a17:90b:48ca:b0:3ac:9e5e:d195 with SMTP id 98e67ed59e1d1-3b9701ec308mr296014a91.61.1797477526994;
-        Wed, 16 Dec 2026 19:18:46 -0800 (PST)
-Received: from aayush-windows.localdomain ([182.77.78.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d79cdsm13202077a91.4.2026.12.16.19.18.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:18:46 -0800 (PST)
-From: Aayush Khanna <ayush25khanna@gmail.com>
-To: Alexandre Courbot <acourbot@nvidia.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	rust-for-linux@vger.kernel.org
-Cc: Aayush Khanna <ayush25khanna@gmail.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rust: num: Enforce bit-width invariants in Bounded::default
-Date: Thu, 17 Dec 2026 03:18:38 +0000
-Message-ID: <20261217031838.48743-1-ayush25khanna@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bedmex-com.20200927.dkim.feishu.cn header.i=@bedmex-com.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=Yv/W5WrT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=bedmex-com.20200927.dkim.feishu.cn; t=1797477637;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=qmcv1Nzx8DOOr1e6OR2nWrE4ZG6JVZfHEIEqoCAWDCM=;
+ b=Yv/W5WrTWFphIZ18WyBwrrZyX/37kyNDkLXSYnbI7kbTKYILHFaRS2q8r3OyeqedillOUW
+ aGz1M+4UIQknfBui1bGqfytVuxR3hta4+y49KqHbUWTtgOjj52JK2gmE2xb8JzEy8JYt5o
+ 6+t2PIL3/bMWczKwRnsuZV/D7myT8fLReq1A6vLw6y33S2yjzZAitFjGMsRuCs68ADIe+U
+ fHXTNkQC5K7UYK6dZfrqrB17/GewlMicVpB1l8LNOFRvL2uB/J4RJWXy4UxgtfYfM/+qGr
+ SsiuBIPyMUkX2VvVgQta6y3nRoKJ1Ls3Q2zSHfBVilb0pM3mNSEErm6mMPyRZQ==
+Cc: <johannes@sipsolutions.net>, <robh@kernel.org>, <krzk+dt@kernel.org>, 
+	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, <zhirunliu@aicsemi.com>, 
+	<dijiaxu@aicsemi.com>, <chunqiuliu@aicsemi.com>, <zilinwang@aicsemi.com>, 
+	<cindywang@aicsemi.com>, <liheng.wei@bedmex.com>, 
+	<yanli.yang@bedmex.com>
+From: "Yanli Yang" <yanli.yang@bedmex.com>
+Date: Thu, 17 Dec 2026 11:19:35 +0800
+Message-Id: <6aa3bcf088f409c6d9f35dade3205d0bd62419df.1797474519.git.yanli.yang@bedmex.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Original-From: Yanli Yang <yanli.yang@bedmex.com>
+References: <cover.1797474519.git.yanli.yang@bedmex.com>
+To: <linux-wireless@vger.kernel.org>
+Subject: [PATCH wireless-next v6 1/3] dt-bindings: net: wireless: Add AIC8800D80 SDIO Wi-Fi
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,61 +66,98 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b235503+3efc25+vger.kernel.org+yanli.yang@bedmex.com>
+Received: from [127.0.1.1] ([36.141.79.164]) by smtp.feishu.cn with ESMTPS; Thu, 17 Dec 2026 11:20:34 +0800
+In-Reply-To: <cover.1797474519.git.yanli.yang@bedmex.com>
 
-Bounded<T, N> requires N > 0 and N <= T::BITS. __new() enforces both,
-but the derived Default implementation sets the inner value directly
-and skips them. Safe code can therefore build invalid values like
-Bounded::<u8, 0>::default(), and dereferencing one can trigger an
-arithmetic overflow panic or break the type invariants.
+From: Zhirun Liu <zhirunliu@aicsemi.com>
 
-Implement Default by calling __new() instead. Invalid bit widths are
-then rejected at build time. The default value of the backing integer
-is zero, which fits in any nonzero number of bits.
+Document SDIO function 1 of the AIC8800D80 and AIC8800D80N Wi-Fi
+controllers and add the aicsemi vendor prefix.
 
-Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1280
-Signed-off-by: Aayush Khanna <ayush25khanna@gmail.com>
+Describe the shared compatible and function number. Chip selection is
+performed using SDIO vendor and device IDs; the supplies and enable
+sequencing belong to the MMC host through vmmc-supply and mmc-pwrseq.
+
+Limit the binding to the properties described here. Out-of-band wake
+interrupts and device-wakeup GPIOs are not described by this binding.
+
+Signed-off-by: Chunqiu Liu <chunqiuliu@aicsemi.com>
+Signed-off-by: Zhirun Liu <zhirunliu@aicsemi.com>
+Signed-off-by: Yanli Yang <yanli.yang@bedmex.com>
 ---
-Hi, this is my second kernel patch. I'm still learning kernel development, so any feedback is welcome.
+ .../net/wireless/aicsemi,aic8800d80-fmac.yaml | 50 +++++++++++++++++++
+ .../devicetree/bindings/vendor-prefixes.yaml  |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/wireless/aicsemi,aic8800d80-fmac.yaml
 
-Issue: https://github.com/Rust-for-Linux/linux/issues/1280
-
-I ran checkpatch.pl --strict and rustfmt, and both passed. A full x86_64
-kernel build passed with LLVM=1, CONFIG_RUST=y,
-CONFIG_RUST_OVERFLOW_CHECKS=y, and CONFIG_RUST_DEBUG_ASSERTIONS=y. I
-also checked that Bounded::<u8, 4>::default() compiles, while
-Bounded::<u8, 0>::default() and Bounded::<u8, 9>::default() fail to
-compile.
-
- rust/kernel/num/bounded.rs | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/rust/kernel/num/bounded.rs b/rust/kernel/num/bounded.rs
-index eed1544c6..119284f4e 100644
---- a/rust/kernel/num/bounded.rs
-+++ b/rust/kernel/num/bounded.rs
-@@ -239,9 +239,18 @@ fn fits_within<T: Integer>(value: T, num_bits: u32) -> bool {
- /// assert_eq!(v, None);
- /// ```
- #[repr(transparent)]
--#[derive(Clone, Copy, Debug, Default, Hash)]
-+#[derive(Clone, Copy, Debug, Hash)]
- pub struct Bounded<T: Integer, const N: u32>(T);
- 
-+impl<T: Integer + Default, const N: u32> Default for Bounded<T, N> {
-+    fn default() -> Self {
-+        // SAFETY: `Integer` is sealed and only implemented for primitive integers,
-+        // whose default value is zero, which fits in any nonzero number of bits.
-+        // `__new` checks the bit width at build time.
-+        unsafe { Self::__new(T::default()) }
-+    }
-+}
+diff --git a/Documentation/devicetree/bindings/net/wireless/aicsemi,aic8800d80-fmac.yaml b/Documentation/devicetree/bindings/net/wireless/aicsemi,aic8800d80-fmac.yaml
+new file mode 100644
+index 000000000000..e6c4039ac29d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/wireless/aicsemi,aic8800d80-fmac.yaml
+@@ -0,0 +1,50 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/wireless/aicsemi,aic8800d80-fmac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- /// Validating the value as a const expression cannot be done as a regular method, as the
- /// arithmetic operations we rely on to check the bounds are not const. Thus, implement
- /// [`Bounded::new`] using a macro.
--- 
-2.53.0
-
++title: AICSemi AIC8800D80 and AIC8800D80N SDIO Wi-Fi
++
++maintainers:
++  - Zhirun Liu <zhirunliu@aicsemi.com>
++  - Dijia Xu <dijiaxu@aicsemi.com>
++  - Chunqiu Liu <chunqiuliu@aicsemi.com>
++
++description:
++  The AIC8800D80 and AIC8800D80N are Wi-Fi and Bluetooth combo chips.
++  Wi-Fi is attached over SDIO and the chip variant is identified through
++  the SDIO vendor and device IDs. Both chips use the aicsemi,aic8800d80-fmac
++  compatible and the same device tree properties defined here.
++  The node describes SDIO function 1 and is a child of the MMC host
++  controller node. The chip supply and enable line are described on the
++  MMC host controller through vmmc-supply and mmc-pwrseq.
++
++allOf:
++  - $ref: ieee80211.yaml#
++
++properties:
++  compatible:
++    const: aicsemi,aic8800d80-fmac
++
++  reg:
++    description: SDIO function number of the Wi-Fi function
++    const: 1
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mmc {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        wifi@1 {
++            compatible = "aicsemi,aic8800d80-fmac";
++            reg = <1>;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..0248e8e5f7e4 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -76,6 +76,8 @@ patternProperties:
+     description: Aeroflex Gaisler AB
+   "^aesop,.*":
+     description: AESOP Embedded Forum
++  "^aicsemi,.*":
++    description: AIC Semiconductor Co., Ltd.
+   "^airoha,.*":
+     description: Airoha
+   "^al,.*":
