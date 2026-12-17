@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797524033;
-	b=s5Y+fn0ETCYhCZAdZ5AN4Y4kpNQ/gYWfZE1dU6aOyQ4X3xfxUbWS7y32gzc81/MjMJI7
-	 PB8/LFqw6FRRa3Dkl9nVT/Lp7yJ8BJWyp+cBG3Xeo0m/DxdrrBt7rzapOdUACw/4mhlz/
-	 y27Lq40pf4kswZZGh/yTQ412e+ML7qqyCvYFgs/tdpJYHzqrLQvUUyIFKQNSHDCEVIGRY
-	 QnMC/bE5d1H0Tr692DqT1r2NvHBpIfFkE6XH6vsmmis0fik9zp+fE7LVTInOSYMo+DtKQ
-	 COg0PN9O8gmVubVSx3VK+yKjdFqoR1hhTnbzBUWLNtBLRSFuj75fhlZG4f2uHVUmMwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
-	b=iUF5evF2CxTYdv6SsfjLONJKFHmxuwRbrAe3V1e+BAObUP3Gf/wCl1mx787lkKLlk1Vx
-	 hSHJ+lDAcbooa0R+OICqmMx2By9wn7K4m7NE9YkOTmIQvvtDbnzTMPAnzKLKXrlTDUTNB
-	 EZHnV8jAS3/vT+2cd2Ntpe1/FA17LI3wLCJSgtkj/n3GupYMGsZSlzwgmlY9rmgi7eFFT
-	 wbfONMvCpLME0bqUEx06vyH9/eT11MngPFj5MD/DzAruwbnBmG5l3+ELl4umpc03ZlTZW
-	 x3WBV+RRuD5so8Cec3icyhrdvr11YPixcE4QypGzEQraP723bIPK75N38cIiX9ISKRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b="NfHGI/Rm";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.46
-Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797524068;
+	b=mosm/ek0K3/Ix05+hCwww9D24WnBO6n7GXhlsVyO4FVDrwBARwXPv9FupHGzcD/vR58i
+	 0DPDYkNJnqQIX5Lahuix5sGaLefKVfbd98nu8I0MfMItCwtPjWJR4PSivMaU2UcrVu1qH
+	 2YM3mJeNqdXeEnVxMX6eUcJf+rcz2Lhx3BFkL2muA0ilvpUtd+so/m8mkX9HBGsKDdaKv
+	 zcXwpF/C1j8D9FvyfJ/T+aGaubGiIPTAZjjwhCCQucikyb1hfBs2r/zNNkoYE0SqhRqpx
+	 uffztmzLxnLexebbINt9OuYP+20WzGs/CBH9GS3BaPT1lv33ZB8PzhtN+8JoVZKbNzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524068;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=adF8axg1N4ir5mHzC73J3zxkTcPeEIXggc3I5tgD+kQ=;
+	b=vyqRglppKazunV0y1YGdZwG4cLRYBdvb8OiEyoZBoxeHH7FmOMFkuBMn/C5Q2LbghTf7
+	 c2MDM9gaxFM1cTezXFthcrYPva7UwoCd/51NV8Jvad/u0TRdDM7mHSBedggXJ6IN7ST+w
+	 5rtjWYrB13S/VD4G3fxKld6IkDl1S8Rsq4ojK4u3dcG9QslEYeGHPfH5gMigEs9GwgkUT
+	 XN/cBuwo9Vb5MyypqralfhBbSy4+CbXHERbM0Roa1hZqbAjH8deGIHt4ians2AFpCwITQ
+	 vqWqOSCKo0cfnO7IUk3iHVgn6VDIY6JWXXTfOCH50uARjSxqpkoFdk8hBGqHgVZlaHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=qoDTc+BH;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D493560A2625
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:13:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D493560A2625
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AC7606A329;
+	Thu, 17 Dec 2026 16:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09AC7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=NfHGI/Rm
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-50a68a295c2so681023fac.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:13:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797524032; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GPaW3uFTuFSbXTwSoZfYyhMLdHrxOi7RyoFtrqM3z21dJbW7NLT06uqKSpCG1RMlET
-         8CdnsSRvsUcMbZPAmjDlB2XVjNAbrBVOyosiMbB+esOfwVTTPVi/zlzloFxO8SOag76d
-         xmdfb9nAtRh4lWck/mOFai0L8cdPZLN8ch0wejvzK1SADFqpTuc2bICOWNi35Ij1aXm+
-         2eF1wkD+DMYutOhh/CHwMWHfMEbvO5/6GEgkVPeVgK17ZKXiUFWuTFm8tji5uVtPS9bX
-         C0otJEqD94SOYMSWkvgGzDS6GXeOLF7/Psam/ad3v34YUg7GNZQQyGyQTjWedp0B5bjb
-         Y0Fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
-        fh=exAy5SpxTlfhHxnpVTe0q223XGV1QUNroA3ClksEPvs=;
-        b=sS6oHBEOlKoN5igN/5jLJ3ULcJsUpyuLWxbSCLctR5yOn3YKrIQ0tRs5PH8yTGNJba
-         rYn1Dk+6Lqmdx/QZMp7ldeBD0/cTU7xy1GIFdd9CKDQC6T/dKPZ8iZtUssE04F2EXDVT
-         reExtmhEUiF5ov647rw/480D6MolL9gQwYJ4S/zdosYdhyHefC6MdNkuhx3hvAgXG8mu
-         zvuw0BOJg7izjPYZH7LGALBOwhWGvKSPU0drsWJGMAyveUYeOdsd/R3OPjHv8RsSaNcu
-         duTQFNkpWd6hInxpr14+pvE4ry693Z8Ki7Q0FfVt8E850bx1+/BkdNc+TmlIV88pb38w
-         mrug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1797524032; x=1798128832; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
-        b=NfHGI/Rmm9998W1fYZBGFzd1MWKv6hrWrX6xPOGGa6rYGTboKCRe8nxM67s7F2EEub
-         Q4afEJUGSU/PN4aAcfp1KNlGxIDaRUFhrCi4aL7lpplbXErW5xzaiI6m1e/oke6qSD7k
-         XwjwKM2mgEnJfSEF/BgN31XDTpuXhm4Ju6wJjCM2ppZMyK5DuzXcGJHqaUoB/VjGIzKy
-         nu7ltqd5X9FXhIqqcc5zTw8ouAl1Akd+9rHURFmyfIDH14H7NBVnlNbboxIO/NhSyH1C
-         5KcoG8YborfTtgd6Kxfyu0eV6l898ioZfSezob9yEeYWcQ2vsPDZPjArO7sRlZOhbf91
-         xrEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524032; x=1798128832;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
-        b=CRLUdJZaMe7ZVop8WeOdsFlxCEmD0xiq98fOiWKkkYx5/QUJ0ibzUpsuZ9sPp9j+S3
-         zzz0clczbULbDk8BO6T2TEmiaMomjLQYgwedofnYPtajT2BxL0zf8l8ciPBlbJFp31xt
-         qN6z+XYBv4a88XuSE0wVm7PqOeB6NbgdYfsIKsBrIBPMzMCtgzq9RYfCP8cNI6qxe7du
-         iHFe04rXcovXk/AV8av+i+plUDarJ0wj+fy6KdsON/tm9UO2sHi++v1eqGjhkWPij04W
-         YVB/Wka/D1pbsSWeLFD+7Bt0f3LRLcGlHRY0KXzthqbxmsOe3/tFfT26jzy1fc2Cc+1K
-         rsFg==
-X-Forwarded-Encrypted: i=1; AL+hErG1PgEFqigFyMSxhPmvf4O1+Sxd3LGciqc2gWsDi/g8P+tJs4sveO2yGqW2WrIrB8xMM+IXMlBpGAQlN8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUTvK6My/5KtcsR1veg5EqhblN7xZjyrOJjAiK/W+CXfiD5D+u
-	2QHM9t4Fo4F12O893G1fj7u5xhv4ZqH63f0Jh9ZcPJi/9b43iBoQQVhq3UKnGrrG+C8Mi59ZGMF
-	qFi0RQw1c1sbVQ64DvhXUEfMj9ZagqGHaNNBQwnHqzA==
-X-Gm-Gg: AZFdTZdM+aRdjZcK0MEDeko3Vr8iIvAPAgD5JYSOevInNNPxXU102khw9wtU//VtGY3
-	JoLdKkmEnWeoTXLJI6C3oOEpgEZRAyFY9fR7GhmiDBZNB968oDr+QaQUqWrorLV8UV8bKqlgFRm
-	k+MQsZe0dTyRa8WxyE/H2RK0MFc7FmAFqTvm9d7Osk28a95VcBaKAAg06foO4JCR4//OHZNeQvs
-	Sn25Z6ynWopyQ+J5Od2bDCfsDsEf9rUrbHc8b/NbvHKNcwBgwHVnlPsnvSV9mlYtEijwaZVXMYd
-	gPDfjA2vjcPEuPRbq37aCIp138AzdYdzP5DGgqd4nv1E1S99DFmBuw1ccQZhSlLm4EYR9o821yF
-	zH25mCC6zKMxe2c6UXFra+6xAmnbaLBOgemCv2SjmsDE1neeyKXSzWtGlKH3/TEeu25bVIUhGRi
-	qCZT40UjoaqfSCi0WqrWxsy+jmdg7m7cCArzJo06YqLWnjQaA7a+xON0sgRaTVA3pWoxgI3LrP3
-	Dk=
-X-Received: by 2002:a05:6870:b3e3:b0:4a6:a925:e13 with SMTP id
- 586e51a60fabf-50c8c1a8f3emr1864545fac.14.1797524031697; Thu, 17 Dec 2026
- 08:13:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=qoDTc+BH
+Received: from omf18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id D5EC180370;
+	Thu, 17 Dec 2026 16:14:20 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf18.hostedemail.com (Postfix) with ESMTPA id AED8D2E;
+	Thu, 17 Dec 2026 16:14:18 +0000 (UTC)
+Date: Thu, 17 Dec 2026 11:14:17 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Fengguang Wu <fengguang.wu@intel.com>,
+ Tom Zanussi <tom.zanussi@linux.intel.com>, Tom Zanussi
+ <zanussi@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/2] tracing: Compare more hist field properties for
+ named histograms
+Message-ID: <20261217111417.5236890d@gandalf.local.home>
+In-Reply-To: <c3b7173ae2e8ef7019ff53768d4095dc3f11c27f.1797036808.git.kyuwon.cho@skku.edu>
+References: <cover.1797036808.git.kyuwon.cho@skku.edu>
+	<c3b7173ae2e8ef7019ff53768d4095dc3f11c27f.1797036808.git.kyuwon.cho@skku.edu>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,124 +64,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214171834.68328-1-0xbeac@gmail.com>
-In-Reply-To: <20261214171834.68328-1-0xbeac@gmail.com>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Thu, 17 Dec 2026 16:13:35 +0000
-X-Gm-Features: Aa3M54prDSuFJ_EJJ8TEIC7fbU-ssOUt_gCudnnLIVa-wE9iDrJlJWadmrns8OM
-Message-ID: <CAPY8ntCxu_O4XfTt8nv6bC3zD8-axsLG8o0uE2MPPaZO63=TrQ@mail.gmail.com>
-Subject: Re: [PATCH] media: bcm2835-unicam: Fix refcount underflow and double
- DMA free
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
-	Scott Branden <sbranden@broadcom.com>, Dawei Feng <dawei.feng@seu.edu.cn>, 
-	bcm-kernel-feedback-list@broadcom.com, linux-media@vger.kernel.org, 
-	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: AED8D2E
+X-Stat-Signature: dnmkmjsfouag6mrqmp7cy6am5brwyh86
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18MwbwiLvnKbWv66YxWajbA6vyC20FtVcU=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=adF8axg1N4ir5mHzC73J3zxkTcPeEIXggc3I5tgD+kQ=; b=qoDTc+BHkwLwIv8g+SRht1fmvJeDI1+SVqrHtyHmKDkuDfbAlrW/EmJkuh5QN/qZfDDQVzLsNTLIElcCKpJ//GCbczDj62i+zUZy1Kf8hm/NVFRMkcuedKtYZNSDN4OfvkM7jPqtNNuF8J2QplijAqOF6XtG4skUDdjhPHav908=
+X-HE-Tag: 1797524058-114041
+X-HE-Meta: U2FsdGVkX1/CZ6o9BJPiUlzuqpGAxU87baqovLkVIupkUpAHUWlNMvQYUqVRwBEYri0o98+EfswSeBzXVjgOuy1S7oEW4mWo3v6x0Nn73LeRkhdsu76a3MDWCNSN0A9fig8RBLUOkV+IMDtyrW6v9OVQhC+w16y+BK7hy48D3nQNK6u4uux7KsBJZuJcnWchvg6k9TdqRlFa915pGP1VoiPebnELBvDcNbeTNU8aHLP6VfkncB8e4q5A3Go6aGpJ4hzyxAWX8dmYkhx8EPX0kmE9iaRAcenTz1u3gz0gpT1cRDC/kC6Dpl+ilV7ogpY9
 
-Hi Yuansheng
 
-On Mon, 14 Dec 2026 at 17:18, Yuansheng Yang <0xbeac@gmail.com> wrote:
->
-> unicam_async_complete() does not take a reference on struct unicam_device,
-> yet its unregister error path calls unicam_put(unicam) after
-> unicam_unregister_nodes(). Dropping the baseline reference acquired in
-> unicam_probe() frees unicam prematurely while the async notifier and
-> platform device remain active, causing immediate use-after-free accesses
-> in async unbind and unicam_remove():
->
->   BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
->   Read of size 8
->   Call Trace:
->    __v4l2_async_register_subdev
->    v4l2_async_nf_try_complete
+Why is this [PATCH v5 1/2] (and the 2/2) under the [PATCH v4 0/5] series?
 
-Agreed should "unicam_register_node(unicam, UNICAM_IMAGE_NODE);" fail,
-but not if "unicam_register_node(unicam, UNICAM_METADATA_NODE);"
-fails, which uses the same "unregister:" label.
+-- Steve
 
-Based on a relatively quick reading, the unicam_put should be in the
-"if (node->registered)" conditional of unicam_unregister_nodes. That
-then balances the unicam_get in unicam_register_node succeeding.
 
-> In addition, both unicam_register_node() on video registration failure and
-> unicam_unregister_nodes() call dma_free_coherent() on
-> node->dummy_buf_cpu_addr without clearing it to NULL, leading to a second
-> free when unicam_unregister_nodes() or unicam_remove() runs:
->
->   DMA-API: device driver tries to free DMA memory it has not allocated
->   Call Trace:
->    check_unmap
->    debug_dma_free_coherent
->    unicam_unregister_nodes
->    unicam_async_complete
+On Sat, 12 Dec 2026 18:26:10 +0900
+Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
 
-Separate patch please.
-
-> Remove the unbalanced unicam_put(unicam) from unicam_async_complete() and
-> reset node->dummy_buf_cpu_addr to NULL whenever it is freed.
-
-There's no need to describe the patch changes seeing as they are
-inherently linked with the commit text.
-
-> An earlier unmerged patch addressed only the dummy buffer double-free;
-> this patch retains that fix and also removes the extra unicam_put() on
-> the unicam_async_complete() error path.
-
-This is irrelevant for the commit text. Drop, or put after the ---.
-
-Thanks
-  Dave
-
-> Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
-> Link: https://lore.kernel.org/all/20260515152529.1007540-1-dawei.feng@seu.edu.cn/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+> hist_trigger_match() decides whether a new named histogram trigger can
+> share the histogram data of an existing trigger. For each field it
+> compares only the flags, the event field, the offset, the size, the
+> signedness and the variable name. Fields that differ in their function,
+> bucket size, operator, constant, type, name, or in the system and event
+> of a variable reference compare as equal, and the new trigger then uses
+> the fields of the first trigger on the records of its own event.
+> 
+> Compare these properties as well. A folded constant is printed as a
+> bare literal and reparsed without a name, so do not compare the name of
+> constant fields.
+> 
+> This is also needed by the following patch, which moves these checks
+> into a helper that compares the operands of expression fields.
+> 
+> Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 > ---
-> Notes:
->   Compile-tested with `make W=1 drivers/media/platform/broadcom/bcm2835-unicam.o`
->   (0 warnings). Reproduced the DMA-API double free and KASAN UAF in
->   QEMU/KASAN using a DT overlay and kprobe failure on unicam-embedded,
->   and verified 10/10 iterations pass cleanly with this fix.
->  drivers/media/platform/broadcom/bcm2835-unicam.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
-> index e7c708cdd7f..2832fce0ff5 100644
-> --- a/drivers/media/platform/broadcom/bcm2835-unicam.c
-> +++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
-> @@ -2362,6 +2362,7 @@ static int unicam_register_node(struct unicam_device *unicam,
->         dma_free_coherent(unicam->dev, node->dummy_buf.size,
->                           node->dummy_buf_cpu_addr,
->                           node->dummy_buf.dma_addr);
-> +       node->dummy_buf_cpu_addr = NULL;
->  err_entity_cleanup:
->         media_entity_cleanup(&vdev->entity);
->  err_unicam_put:
-> @@ -2381,10 +2382,12 @@ static void unicam_unregister_nodes(struct unicam_device *unicam)
->                         node->registered = false;
->                 }
->
-> -               if (node->dummy_buf_cpu_addr)
-> +               if (node->dummy_buf_cpu_addr) {
->                         dma_free_coherent(unicam->dev, node->dummy_buf.size,
->                                           node->dummy_buf_cpu_addr,
->                                           node->dummy_buf.dma_addr);
-> +                       node->dummy_buf_cpu_addr = NULL;
-> +               }
->         }
+>  kernel/trace/trace_events_hist.c | 29 +++++++++++++++++++++++++++++
+>  1 file changed, 29 insertions(+)
+> 
+> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+> index d4702ad4e003..c8a966b21d82 100644
+> --- a/kernel/trace/trace_events_hist.c
+> +++ b/kernel/trace/trace_events_hist.c
+> @@ -6474,6 +6474,14 @@ static bool compatible_field(struct ftrace_event_field *field,
+>  	return true;
 >  }
->
-> @@ -2510,7 +2513,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
->
->  unregister:
->         unicam_unregister_nodes(unicam);
-> -       unicam_put(unicam);
->
->         return ret;
->  }
-> --
-> 2.53.0
->
+>  
+> +static bool compatible_optional_string(const char *str, const char *test_str)
+> +{
+> +	if (!str || !test_str)
+> +		return str == test_str;
+> +
+> +	return strcmp(str, test_str) == 0;
+> +}
+> +
+>  static bool hist_trigger_match(struct event_trigger_data *data,
+>  			       struct event_trigger_data *data_test,
+>  			       struct event_trigger_data *named_data,
+> @@ -6524,6 +6532,27 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+>  		if (key_field->var.name &&
+>  		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
+>  			return false;
+> +		if (key_field->fn_num != key_field_test->fn_num)
+> +			return false;
+> +		if (key_field->buckets != key_field_test->buckets)
+> +			return false;
+> +		if (key_field->operator != key_field_test->operator)
+> +			return false;
+> +		if (key_field->constant != key_field_test->constant)
+> +			return false;
+> +		if (!compatible_optional_string(key_field->type,
+> +						key_field_test->type))
+> +			return false;
+> +		if (!(key_field->flags & HIST_FIELD_FL_CONST) &&
+> +		    !compatible_optional_string(key_field->name,
+> +						key_field_test->name))
+> +			return false;
+> +		if (!compatible_optional_string(key_field->system,
+> +						key_field_test->system))
+> +			return false;
+> +		if (!compatible_optional_string(key_field->event_name,
+> +						key_field_test->event_name))
+> +			return false;
+>  	}
+>  
+>  	for (i = 0; i < hist_data->n_sort_keys; i++) {
+
