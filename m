@@ -1,63 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510263;
-	b=bYP5N6pfsx3E/etIgDakq3uDTLQJIuAbZNvjYmNXwIXE173ZosIdmxd8aL0pfmakvMpf
-	 HnkOYQuE3f6qUTnxSkfKCzF+DqY6K2Cx+BSc4AWTwvxwd54+k5zq9vzCdbnIeHNdFQMQH
-	 1fsWDwtL1C9p5HhUazYBrjkCmq4mI0HjR81j+J3bHrxLevex8uzhmzAScQ7p57NU13mmh
-	 wsHh6sLauipLPTO/0tLaqTS+gCxrHz2vPrWTJMNSMIEk/OAYgKJDceY7UaI8s6Bv1aCGX
-	 LInS3eHThNKDFXHJhxNXXbtTaGMBReV8GDcbS/aKC7A9QCI47HKiiwzArmGEI2yizDQ==
+	t=1797510315;
+	b=vOLNCIs4l5OlMCZRROfzdGQKDvO0rafI5W2S+8owe89sUiCZ49JUc6i53U1u+rQeTnKd
+	 eX5oOtwa5D91f4BsbcY9EbuoPgNQktOqn8duJcDPZ3udhjzP1MqUE20eQW2g7m+6bMh42
+	 v7bFbKneHJJ1PuITiUUkoIyQZ8ML3uWo/9mtiSWNuNEEjf+gBObYl4YKY35Q20RGAUhqs
+	 xOGi4QVS+BhXX5+PFAnNbRD9+yk3nMYdxuWpMRgo0bWFJLYzQwKakv7mJIynwH8Llu7lG
+	 6q93sXEnOZGRCaj3NZPbSVwG0v1rROfOT4zBfrtE35JsyIxe19+1Fv+Xlk20svkNWgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510263;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ym5tEZOsGLD3m67Lv9YJ3fr8C0VVMa2MKfAfqIzpM28=;
-	b=GuFe7ogEVSsdJmkqA4c/gA1s470bNM3w9HinAIP9C+sRXP5Hf8Z8uZn7gcGV+MpGQZYe
-	 +y/guqgORFpkTGqz6jsDi9GbcjEikqtl/wRxPuSNHd1JthVtt3Caf9KTb7/IPTkyWIsJr
-	 mM/ZHPNM0h2unT2DROVVpJC4IqVWWAm6VcFPNe3aamvKKRb0f6BgaFKIl64uNfFtUl3Uq
-	 2O7CHFiydeTIchi58CeweBulbKo3349kRls197yb+ZX+nGcdBme79oCWok3eiQPhF5Vh+
-	 qo8GDMg9WSBuuNCKuSh1nWzihJTPzxWMr+Rja/3e7K4ERI/fpJX+rl8UTLif8VeJrLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510315;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=y2pBdZ8q508ou3FwVeRD+K/em6o2k64wcyO5BkHrZQs=;
+	b=BIbRNu8T21wLectFolty2LgsgEBXyUEZT+wET/5cMINV2TsZrkwBnAPybGx2lLTitt+5
+	 ppBxcmzvAFSCSCMVOcBzKZK5i+76sBaoxte6uYUWwckxeqMlIhLCAvop6Y+svvPDfRxM3
+	 FsKznFS8EXCwAN1a83Mo+hxIPi05QgVmEQ81vceXJWjr0CHzriQa9geZjZwRoOW4gHG3L
+	 vi5n5DeYk5fR0IfeBnwvTXvZ/2GmgMbHgqOIhyNTmgkCsY8h8tXtTeKPHQjy5JOwoC2rk
+	 NEfucse4wSWWr3EfWS6kp1XtQgYKFDwvNIOZD532rzXUsCyT7kK8f5AbxmlLNUXzLNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=VAZXqvaE;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UQuPOWQZ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D2A606A31D;
-	Thu, 17 Dec 2026 12:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D2A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A78606A31D;
+	Thu, 17 Dec 2026 12:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A78606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=VAZXqvaE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=ym5tEZOsGLD3m67Lv9YJ3fr8C0VVMa2MKfAfqIzpM28=; 
-	b=VAZXqvaEpMbYgIyPQq+aSmS2qr6N/WubA7ba591U3/czrJVqwH6BFbwuy8b+X/KbPllJyVXmkQY
-	mesdEhr7LNHq45jyc1NZcgFwe13lL0C9FiR3HJynBPsgJvehqveocz20Qi1I+/BPnEJTPahNEzo4k
-	hUh12w2PgbWWP0XjOHyRjVjaSfXbrHPtpGLm0dgeealr5NAcNMpeoVjZBrWnbcAXyT10De5EMIQqq
-	CX2A3DuzGaZ7KT55ItBw+G54ix7qSxsnDe7RsrzvDmYlhPcWS+Vj6qV/glMG5vTM0LWlpTANzeA3v
-	ypn2w6LHnWz10AuQyEmp4WpXCX8IfCoGaQZQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeAWu-0000000AKKu-2cpb;
-	Thu, 17 Dec 2026 20:24:17 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:24:16 +0800
-Date: Thu, 17 Dec 2026 20:24:16 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: vz@mleia.com, linux-crypto@vger.kernel.org, krzk@kernel.org,
-	davem@davemloft.net, linux-samsung-soc@vger.kernel.org,
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: s5p-sss: init tasklets before requesting the
- IRQ
-Message-ID: <ayPUcNMK7uzkDr_G@gondor.apana.org.au>
-References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UQuPOWQZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 422C54E419FB;
+	Thu, 17 Dec 2026 12:25:13 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0F5AA604ED;
+	Thu, 17 Dec 2026 12:25:13 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37B01103C10E0;
+	Thu, 17 Dec 2026 13:25:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797510312; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=y2pBdZ8q508ou3FwVeRD+K/em6o2k64wcyO5BkHrZQs=;
+	b=UQuPOWQZlh+HMNCYEIEuqtZ6S6OFOt+AXgvyfkxeGvxyNf5PYaoHgxEwukScv1JO6rgHfl
+	pJNrlOlhePLOyajTRunV+HbBeaKj9sam+1QBd5RKjOn0ut8GCEsYZlJ0HUBhkg73qoLJwP
+	eSXRgKrN+fbgOMCKWGqn5mAKqpTtGH0vgjzZ/UtpmY/BWGQVjwRDOtLnKbjuDtGSvqya1q
+	7/+vAdk7gYAIp/RsqkCXSib4tdvSvuw/KmqiSSiYQSbHrqJxHUM+D8JUvVPcSSDOl9DD+C
+	F3PTr8BhajjFl01InrZmaX6I9ZVitQToZAFQq9e/LTOfucJcwuG21kXRlCUx/w==
+Date: Thu, 17 Dec 2026 13:25:06 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
+ Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
+ Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v1 2/4] ASoC: codecs: gain-ranges: Support signed I/O
+ values
+Message-ID: <20261217132506.74ed435a@bootlin.com>
+In-Reply-To: <e97798743dca7aebb567fa4716efc812037b5a4f.1797436020.git.chleroy@kernel.org>
+References: <cover.1797436020.git.chleroy@kernel.org>
+	<e97798743dca7aebb567fa4716efc812037b5a4f.1797436020.git.chleroy@kernel.org>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,83 +77,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sat, Dec 12, 2026 at 09:53:26PM +0800, Yuanfu Xie wrote:
-> s5p_aes_probe() requests the feed control interrupt at
-> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
-> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
-> published inside request_threaded_irq(): __setup_irq() stores it at
-> kernel/irq/manage.c:1796 before the call returns. The natural window is
-> only the rest of that setup and a few assignments, but
-> s5p_aes_interrupt() can run while both tasklets are still zeroed.
-> 
-> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
-> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
-> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
-> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
-> is queued and tasklet_action_common() calls t->func(t->data) through a
-> NULL pointer. The fault is in interrupt context, so the oops is followed
-> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
-> those status bits set when the line is unmasked, for example left over
-> from a warm reboot, kexec or a rebind.
-> 
-> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
-> delivered in that window produces:
-> 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor instruction fetch in kernel mode
->  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
->  RIP: 0010:0x0
->  Call Trace:
->   <TASK>
->   tasklet_action_common+0x187/0x200
->   handle_softirqs+0x133/0x5f0
->   run_ksoftirqd+0x33/0x60
->   smpboot_thread_fn+0x156/0x490
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
-> 
-> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
-> before the interrupt is requested. The hash tasklet and queue are
-> initialised unconditionally: the handler schedules them whenever hx_end
-> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
-> branch would still leave them zeroed when the hash algorithms are not
-> registered. Kill both tasklets unconditionally on probe failure and
-> removal for the same reason, but only after the algorithms that can
-> reach them are unregistered: tasklet_kill() does not stop a later
-> tasklet_schedule(), so a request still reachable through the registered
-> ahash algorithms could reschedule the hash tasklet after the kill and
-> the callback would then run after pdata has been freed. The probe error
-> path already unwinds in that order, err_hash unregisters the ahash
-> algorithms before err_algs kills the tasklets.
-> 
-> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Changes in v2:
-> - In s5p_aes_remove(), kill hash_tasklet only after
->   crypto_unregister_ahashes(), so no hash request can reschedule it between
->   the kill and the unregister.
-> - Keep the v1 reorder: both tasklets and the hash queue are initialized
->   before devm_request_threaded_irq().
-> 
-> Link to v1: https://lore.kernel.org/r/20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn
-> 
-> Testing: v2 was re-run with the probe-window PoC: the trigger fired inside the widened window and the v2 module produced no target signature (the v1 base still oopsed in tasklet_action_common()). The remove path is not exercised by this PoC.
-> 
-> A reproducer is available privately on request.
-> ---
->  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
->  1 file changed, 13 insertions(+), 14 deletions(-)
+On Wed, 16 Dec 2026 17:06:08 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-Patch applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+> IIO channels can expose negative raw values, whereas the gain range
+> helpers currently handle unsigned GPIO values only.
+> 
+> Use signed I/O values and accept explicit minimum and maximum bounds.
+> Update simple-amplifier to retain its existing GPIO bounds.
+> 
+> Use 64-bit intermediates for range lengths, point accumulation and
+> index-to-value conversion to handle the full signed input domain.
+> Reject ranges whose point counts cannot be represented by the existing
+> unsigned fields.
+> 
+> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+> ---
+>  sound/soc/codecs/gain-ranges.h      | 25 ++++++++++++-------------
+>  sound/soc/codecs/simple-amplifier.c |  2 +-
+>  2 files changed, 13 insertions(+), 14 deletions(-)
+> 
+> diff --git a/sound/soc/codecs/gain-ranges.h b/sound/soc/codecs/gain-ranges.h
+> index c16909d59f55..739fb1b80950 100644
+> --- a/sound/soc/codecs/gain-ranges.h
+> +++ b/sound/soc/codecs/gain-ranges.h
+> @@ -19,7 +19,7 @@
+>  #include <sound/tlv.h>
+>  
+>  struct snd_soc_gain_point {
+> -	u32 io_val;
+> +	int io_val;
+>  	int gain_db;
+>  };
+
+...
+
+>  
+> -static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
+> +static inline int snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
+>  					       unsigned int kctrl_val)
+>  {
+>  	unsigned int index = kctrl_val;
+> @@ -184,8 +183,8 @@ static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges
+>  
+>  		if (index < range->nb_points)
+>  			return range->min.io_val <= range->max.io_val ?
+> -			       range->min.io_val + index :
+> -			       range->min.io_val - index;
+> +			       (s64)range->min.io_val + index :
+> +			       (s64)range->min.io_val - index;
+
+Why those casts?
+
+An int is returned anyway. Do I miss something?
+
+Best regards,
+Hervé
