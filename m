@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797530661;
-	b=273XPomy+aSemfzp3CIpUQnSOvQxqyjB1IFJHTrkGcXuwDSfdefNtjhqFahHgOdyZJH4
-	 fUwiSzHv5/t1fOM2qHbBVKtSUqKo38edonv3lSrilIk1KxrvOgOtUG/2S2wSdkFDq+IQB
-	 1Y6JvZdqAn+h+GINXnZjV53ZVFHqEtU1P3yz8/BYhcD2u6meg1TLG7pYnKBID+Jpu9MN4
-	 gjTVByq5lxQ+dJUFpkYK2bRw3g0MreRC8sGuYTuTVjK60XKKMVtAMNIDHSTUuZpXyUK8L
-	 FMYA8SUp3Hu0wjZqQyjLT5j8LHpAXzQZ/7qyPp5ahOsF7FW/SdN+pO2sY9yhqK1N43Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530661;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WVR/+Ua5YTQe3hbKN3zbg/FXb/qFAvkkHDh/5eH9YrE=;
-	b=qLadxECMxTnTwg0xh0e1zCSg+Xqikzulg+MnfAf+H07PSHvAo5bV3F6GEF4vGcyifTci
-	 Mpa77+xf2shfaIrvf10aHVjBKz8kfPaV3MEdpdFI1/n/Wpi3vgUiiLSH7YH0oDRuOhEp0
-	 C/xGE89gRUJwxfARsbcl93KRf/p0jrMNHnWh8EHhHMjMovkZ7EH1cbCK3ydcXklOBPHrA
-	 5A6SMPdggMJ1XbjOM2f9C/b/rKdBi80PbfQeKHiQD7f+f9jNUE+V8FCGIDjUI5sdwHtYy
-	 n73Aw1vIeJsaGL1vPER8yWvpkYot6UsE6h6BzycsqguaA6n1zh09rHey/o78M2Jodbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuWVtZao;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797530675;
+	b=BL/ZKGftEB2s45JQyY263O1JM9guyAIo6BQeT6UZh9vXnz4q/5W8tMYiGC9dU78MrvPu
+	 joF86SjZzMZsBHetL0Gs8eK5E5HLlIx/NO56007VnMokJeh8Bjpy6Dofizij2CVQD6yDL
+	 46hrbPgDAcPL6Q2Ph9j9lg3+kCeWeI2Fe9dKRBfV4K4mpkWFw2VxkoiNFlnN4DCntSbia
+	 isebDutUp5cAQvGd40Zm7tVQlfC9mD8ZhmGdG+vzJyKD4748isQi/n9wlfNhrcqvp9qFL
+	 4i5MGAURNRIW99DxmKSX2intDjMf+CMo1ySRKMx2Es0HKb8WNcKJ++qCQqM9oq1SH0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530675;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=bwAThNdyKzTR40tLqEeUVevV0OJfwq1R5Q3gt6CQiR4=;
+	b=nXCdj0QP7D1gRO0N0bI9f6w0Q0SWZITJYvDZ4wUVOmTItiwmg8xNWsOXOaIAYNs86n2J
+	 jfPNSUAbmwhwW9LgB+weLoZZdFmJvDnIML+ZBkLAp7Cp4Zk5BfEa2O51ic9O3s1xXrU73
+	 jTwcX0toKo5OxhzkcLGf5sk2fcNbjUcqZm8cLq6dYWmjvPnfiAyN9qJ8CjbQDqIaCDCxI
+	 Oxi/YjYDuUtKw9AZIgXCSTfMu+SRmayvR7LOD0GR875xX97iFj0FqMcWm8B8ahL121N/R
+	 Vd5OgMIIbotapZX66B3Av2yJvYB9T+pVwt3qGYpJNSd1mydbXgRAC6K20mh9SeUZVGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZDWyVfh;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EAF606A32D;
-	Thu, 17 Dec 2026 18:04:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488DD606A687;
+	Thu, 17 Dec 2026 18:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuWVtZao
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797530661;
-	b=uZxE+l5Oqo8l9JlQ8D9xEI3GYs1FfNbRKi8RMQ6b810YamrC+OZXJucr0LGTYbygNwac
-	 G1IWFGb9NrfFUryYlkuSB5HT/TMbrVDqQ3VQB9dfdc1u5MjFKC8f0C7lVJ5omva3XsiGJ
-	 DEeWpEdJHeOOtaKEPbKCzWDF8bj/9j6M9K4pGRxns1wNKbYSR07G8JDWuJ9/vaMnJmMO6
-	 +Y3lR8hH2NXXx48t7vSa3Deo/DlWhS3clOKnn3zY5d8T8omBmg0czGzLO9av1A+G2t5rj
-	 KcF+Nj/tuPpZAjjuqh+mMpx/nOMVcrytp/ghz/I3NXj95S1sqIFALrpkBTHIVTUPYxg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797530661;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WVR/+Ua5YTQe3hbKN3zbg/FXb/qFAvkkHDh/5eH9YrE=;
-	b=sW6MOYwBuc7uv31GZ5Ac8tpg0QldGU4HEFJedOx9gv+KS565LWFC70WNOirdRGWSBPKI
-	 peesFYRdnG+F2JrcyxrfXiMioIB3LCFzp6AhoYEz+5pNPMB+I+hE+jMfIzK537v1paBjN
-	 iEdRrc3fQuEIKRbSBddtg6jhIhGoUvxYbKJxX/V39yW/9UkypNdK4KpbxiplZflUeeznA
-	 iY5ERZhqKIbH9oxw7xvIZq04xUV979Szzi/xQkjWAVAxL64P2YQlVsvJytYRnog6ToLXg
-	 KVtA6O8Ngodxyt3botQlYA9r+MkTvEHNAprJl5A5mm0g9L+sBxPWlmzLNcCjPUaRf3A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 945C21F000DB;
-	Thu, 17 Dec 2026 18:04:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZDWyVfh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3911F000D9;
+	Thu, 17 Dec 2026 18:04:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530660;
-	bh=WVR/+Ua5YTQe3hbKN3zbg/FXb/qFAvkkHDh/5eH9YrE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PuWVtZaoJWCFp/m8sdpzyzrdzuplFvAYVVXeEyhLUGqTXX0RFyQTSHOC5moTbNl1e
-	 gtO2ZrwjoZxXIhVb5aSBqkEzzF1vHVeszMy6iuNtbCql+Jw3uuI54BUh4PJNDDAIm4
-	 97Rwca7gncrT5+YMTRyonYV2uA4bIghmSv8p1Ro1PRrSXf8TIPdvUazGHIiD84ntzC
-	 nGGs+cVzoaOGpVtWQOuu243gjsIAA808uB27Iu1G3QWuz2IrkPDsgxQ67XByFcC+/R
-	 OdS6Myp1CFPowOztwLyixYu+3lkymSYJ4kbnF1kIKMEGZzWw6TnZKKN2vtJMRGTII/
-	 Bm/Fao+uhXV2A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1FA18411B3;
-	Thu, 17 Dec 2026 18:04:19 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 18:04:15 +0000
-Subject: [PATCH RFC nf-next v3 2/2] selftests: netfilter: check source MAC
- changes on a bridged flow
+	s=k20260515; t=1797530674;
+	bh=bwAThNdyKzTR40tLqEeUVevV0OJfwq1R5Q3gt6CQiR4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GZDWyVfh7U3IocmX1kZcDk41gmgt0uTPyCW9+vbyfhCct702CLV//nrADHkbauo3D
+	 E/zMl8gXg5ongcAN98nBgLnou8hdLGdPtiH+MgPlHtV5ih5JPRUfCFnHfBFXK3lDev
+	 sYak4TlhaINEVX+yigqtl+NzkQ+grK8TobYQpxYrMBgGSpRQ9tBWlGXKGFtDJ4VORs
+	 XsTuSuKBbmxxEzpZz/Fx+IigZlYyVrnJOqRQtp5CaeNMt8HhDatKDBiJbX8KZKxZEv
+	 iT3QmnwoUgMpmEeN0pYmivHX+2OcksEe5TAP/kfLyZRFnNCkpwmX0kKv55Lnt2j7QL
+	 PtJU2QseEAFeQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Sathya Prakash <sathya.prakash@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Louis Sautier <sautier.louis@gmail.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	MPT-FusionLinux.pdl@avagotech.com,
+	Chaitra P B <chaitra.basappa@broadcom.com>,
+	MPT-FusionLinux.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 08/12] scsi: mpt3sas: Reject NVMe encapsulated transfers exceeding PCIe SGL buffer
+Date: Thu, 17 Dec 2026 18:01:49 +0000
+Message-ID: <20261217180314.3449707-9-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+In-Reply-To: <20261217180314.3449707-1-lee@kernel.org>
+References: <20261217180314.3449707-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,188 +70,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-mt7620-nf-flowtable-mac-submit-20261209-v3-2-237b73b34876@gmail.com>
-References: <20261217-mt7620-nf-flowtable-mac-submit-20261209-v3-0-237b73b34876@gmail.com>
-In-Reply-To: <20261217-mt7620-nf-flowtable-mac-submit-20261209-v3-0-237b73b34876@gmail.com>
-To: netfilter-devel@vger.kernel.org, 
- Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
- coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- netdev@vger.kernel.org, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797530658; l=4866;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=w8TEtTgjKi5BbfkIfppm5BHBKAoY4ey0wLmgxqfd1+k=;
- b=NvQpesC7WugFSLOkN2bRmLsQhvqy7ra6COr+x4WPfQVQEkjWU8EbpYgswrjXyQ6YvKssXUMFr
- kWRtQuOkmKkAH510WRUbXdJNppodKVIEFT5DIxFjDIDlbM3gWqGgdVD
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Neither the NVMe encapsulated ioctl path nor _base_build_nvme_prp()
+validates data_in_size or data_out_size against the size of the per-SMID
+PCIe SGL buffer allocated for PRP entries.  A large NVMe encapsulated
+transfer overruns the per-SMID DMA pool buffer and corrupts adjacent
+memory.
 
-Route a TCP stream through two bridges and change one bridge address
-while the connection is offloaded. Update the peer neighbour entry
-to keep the return path working. Check the source MAC on packets at
-the receiving endpoint and confirm the stream is still offloaded.
+Record the per-SMID PCIe SGL buffer size in ioc->pcie_sgl_sz, change
+NVME_BUILD_PRP / _base_build_nvme_prp() to return an error code, verify
+that every PRP chain and data entry fits within ioc->pcie_sgl_sz before
+writing it, and reject overflowing ioctl requests with -EINVAL.
 
-With direct transmit in both directions a stale cached address can
-survive the route invalidation that would otherwise mask the bug.
-The old address counter keeps advancing on the unpatched kernel.
-
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Fixes: aff39e61218f ("scsi: mpt3sas: Added support for nvme encapsulated request message.")
+Cc: stable@vger.kernel.org
+Suggested-by: Bart Van Assche <bvanassche@acm.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- tools/testing/selftests/net/netfilter/Makefile     |   1 +
- .../selftests/net/netfilter/nft_flowtable_mac.sh   | 117 +++++++++++++++++++++
- 2 files changed, 118 insertions(+)
 
-diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
-index 1bc7f7a75f1e..540bde159282 100644
---- a/tools/testing/selftests/net/netfilter/Makefile
-+++ b/tools/testing/selftests/net/netfilter/Makefile
-@@ -29,6 +29,7 @@ TEST_PROGS := \
- 	nft_conntrack_helper.sh \
- 	nft_fib.sh \
- 	nft_fib_nexthop.sh \
-+	nft_flowtable_mac.sh \
- 	nft_flowtable.sh \
- 	nft_flowtable_udp.sh \
- 	nft_interface_stress.sh \
-diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh b/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh
-new file mode 100755
-index 000000000000..b9599f14ef6a
---- /dev/null
-+++ b/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh
-@@ -0,0 +1,117 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Both directions must use direct transmit. Otherwise a cached dst in
-+# the opposite direction can invalidate the flow on a route change.
-+#
-+# ns1:eth0 --- port1/br1 --- router --- br2/port2 --- eth0:ns2
-+
-+source lib.sh
-+
-+checktool "nft --version" "run test without nft"
-+checktool "socat -h" "run test without socat"
-+checktool "conntrack -V" "run test without conntrack"
-+
-+old=02:00:00:10:00:01
-+new=02:00:00:10:00:02
-+
-+setup_ns ns1 ns2 router || exit $?
-+trap cleanup_all_ns EXIT
-+
-+skip()
-+{
-+	echo "SKIP: $*"
-+	exit "$ksft_skip"
-+}
-+
-+setup_link()
-+{
-+	local ns=$1 i=$2 mac=$3
-+
-+	ip link add "port$i" netns "$router" type veth peer name eth0 \
-+		netns "$ns" || skip "cannot create veth pair"
-+	ip -n "$ns" link set eth0 up
-+	ip -n "$ns" addr add "10.0.$i.2/24" dev eth0
-+	ip -n "$ns" route add default via "10.0.$i.1"
-+	ip -n "$router" link add "br$i" address "$mac" type bridge ||
-+		skip "cannot create bridge"
-+	ip -n "$router" link set "port$i" master "br$i"
-+	ip -n "$router" link set "port$i" up
-+	ip -n "$router" addr add "10.0.$i.1/24" dev "br$i"
-+	ip -n "$router" link set "br$i" up
-+}
-+
-+offloaded()
-+{
-+	ip netns exec "$router" conntrack -L -p tcp --dport 12345 2>/dev/null |
-+		grep -q '\[OFFLOAD\]'
-+}
-+
-+packets()
-+{
-+	ip netns exec "$ns1" nft list counter ip test "$1" |
-+		awk '/packets/ { print $2 }'
-+}
-+
-+set -e
-+setup_link "$ns1" 1 "$old"
-+setup_link "$ns2" 2 02:00:00:20:00:01
-+ip netns exec "$router" sysctl -qw net.ipv4.ip_forward=1
-+ip netns exec "$ns1" ping -c 1 -W 2 10.0.2.2 >/dev/null
-+
-+ip netns exec "$router" conntrack -L -p tcp --dport 12345 >/dev/null 2>&1 ||
-+	skip "cannot dump the conntrack table"
-+
-+ip netns exec "$router" nft -f - <<RULES || skip "cannot set up flowtable"
-+table ip test {
-+	flowtable ft {
-+		hook ingress priority 0
-+		devices = { port1, port2 }
-+	}
-+	chain transit {
-+		type filter hook forward priority 0
-+		meta l4proto tcp flow add @ft
-+	}
-+}
-+RULES
-+
-+ip netns exec "$ns1" nft -f - <<RULES || skip "cannot set up MAC counters"
-+table ip test {
-+	counter before {}
-+	counter after {}
-+	chain input {
-+		type filter hook input priority 0
-+		tcp dport 12345 ether saddr $old counter name before
-+		tcp dport 12345 ether saddr $new counter name after
-+	}
-+}
-+RULES
-+
-+ip netns exec "$ns1" socat -u TCP4-LISTEN:12345 OPEN:/dev/null &
-+wait_local_port_listen "$ns1" 12345 tcp
-+ip netns exec "$ns2" sh -c '
-+	while printf "%4096s" x; do sleep 0.05; done
-+' | ip netns exec "$ns2" socat -u STDIN TCP4:10.0.1.2:12345 &
-+
-+if ! slowwait 5 offloaded ||
-+   ! slowwait_for_counter 5 5 packets before >/dev/null; then
-+	echo "FAIL: no offloaded traffic with the initial source MAC"
-+	exit 1
-+fi
-+
-+ip -n "$router" link set br1 address "$new"
-+ip -n "$ns1" neigh replace 10.0.1.1 lladdr "$new" nud permanent dev eth0
-+
-+if ! slowwait_for_counter 5 5 packets after >/dev/null ||
-+   ! slowwait 5 offloaded; then
-+	echo "FAIL: no offloaded traffic with the new source MAC"
-+	exit 1
-+fi
-+
-+last=$(packets before)
-+if ! slowwait_for_counter 5 5 packets after >/dev/null ||
-+   [ "$(packets before)" != "$last" ]; then
-+	echo "FAIL: stale source MAC after flow replacement"
-+	exit 1
-+fi
-+echo "PASS: offloaded TCP flow uses the new bridge source MAC"
+v2 => v3:
+ - Document the new int return value in _base_build_nvme_prp()
+   kernel-doc
+ - Rebase onto latest linux-next
 
+v1 => v2:
+ - New patch in v2 as suggested by Bart Van Assche
+
+ drivers/scsi/mpt3sas/mpt3sas_base.c | 15 +++++++++++++--
+ drivers/scsi/mpt3sas/mpt3sas_base.h |  4 +++-
+ drivers/scsi/mpt3sas/mpt3sas_ctl.c  |  6 +++++-
+ 3 files changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
+index 1b70bee3a4f3..7c6a1d152144 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+@@ -2279,8 +2279,10 @@ _base_build_sg(struct MPT3SAS_ADAPTER *ioc, void *psge,
+  * Since PRP entries lack any indication of size, the overall data buffer length
+  * is used to determine where the end of the data memory buffer is located, and
+  * how many PRP entries are required to describe it.
++ *
++ * Return: 0 on success, or -EINVAL if the transfer exceeds the PCIe SGL buffer.
+  */
+-static void
++static int
+ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 	Mpi26NVMeEncapsulatedRequest_t *nvme_encap_request,
+ 	dma_addr_t data_out_dma, size_t data_out_sz, dma_addr_t data_in_dma,
+@@ -2289,6 +2291,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 	int		prp_size = NVME_PRP_SIZE;
+ 	__le64		*prp_entry, *prp1_entry, *prp2_entry;
+ 	__le64		*prp_page;
++	u8		*prp_page_end;
+ 	dma_addr_t	prp_entry_dma, prp_page_dma, dma_addr;
+ 	u32		offset, entry_len;
+ 	u32		page_mask_result, page_mask;
+@@ -2301,7 +2304,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 	 * without constructing any PRP.
+ 	 */
+ 	if (!data_in_sz && !data_out_sz)
+-		return;
++		return 0;
+ 	prp1_entry = &nvme_cmd->prp1;
+ 	prp2_entry = &nvme_cmd->prp2;
+ 	prp_entry = prp1_entry;
+@@ -2310,6 +2313,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 	 * contiguous memory.
+ 	 */
+ 	prp_page = (__le64 *)mpt3sas_base_get_pcie_sgl(ioc, smid);
++	prp_page_end = (u8 *)prp_page + ioc->pcie_sgl_sz;
+ 	prp_page_dma = mpt3sas_base_get_pcie_sgl_dma(ioc, smid);
+ 
+ 	/*
+@@ -2347,6 +2351,8 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 		 */
+ 		page_mask_result = (prp_entry_dma + prp_size) & page_mask;
+ 		if (!page_mask_result && length > ioc->page_size) {
++			if ((u8 *)prp_entry + 2 * prp_size > prp_page_end)
++				return -EINVAL;
+ 			/*
+ 			 * This is the last entry in a PRP List, so we need to
+ 			 * put a PRP list pointer here.  What this does is:
+@@ -2416,6 +2422,8 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 			 * all remaining PRP entries in a PRP List, one per
+ 			 * each time through the loop.
+ 			 */
++			if ((u8 *)prp_entry + prp_size > prp_page_end)
++				return -EINVAL;
+ 			*prp_entry = cpu_to_le64(dma_addr);
+ 			prp_entry++;
+ 			prp_entry_dma += prp_size;
+@@ -2433,6 +2441,8 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 		else
+ 			length -= entry_len;
+ 	}
++
++	return 0;
+ }
+ 
+ /**
+@@ -6618,6 +6628,7 @@ _base_allocate_memory_pools(struct MPT3SAS_ADAPTER *ioc)
+ 			goto out;
+ 		}
+ 		sz = nvme_blocks_needed * ioc->page_size;
++		ioc->pcie_sgl_sz = sz;
+ 		rc = _base_allocate_pcie_sgl_pool(ioc, sz);
+ 		if (rc == -ENOMEM)
+ 			return -ENOMEM;
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.h b/drivers/scsi/mpt3sas/mpt3sas_base.h
+index 47255bf9cdda..315f863dce5c 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.h
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.h
+@@ -989,7 +989,7 @@ typedef void (*MPT_BUILD_ZERO_LEN_SGE)(struct MPT3SAS_ADAPTER *ioc,
+ 		void *paddr);
+ 
+ /* SAS3.5 support */
+-typedef void (*NVME_BUILD_PRP)(struct MPT3SAS_ADAPTER *ioc, u16 smid,
++typedef int (*NVME_BUILD_PRP)(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 	Mpi26NVMeEncapsulatedRequest_t *nvme_encap_request,
+ 	dma_addr_t data_out_dma, size_t data_out_sz, dma_addr_t data_in_dma,
+ 	size_t data_in_sz);
+@@ -1329,6 +1329,7 @@ typedef void (*MPT3SAS_FLUSH_RUNNING_CMDS)(struct MPT3SAS_ADAPTER *ioc);
+  * @GET_MSIX_INDEX: Get the msix index of high iops queues.
+  * @multipath_on_hba: flag to determine multipath on hba is enabled or not
+  * @port_table_list: list containing HBA's wide/narrow port's info
++ * @pcie_sgl_sz: per-SMID PCIe SGL buffer size in bytes
+  */
+ struct MPT3SAS_ADAPTER {
+ 	struct list_head list;
+@@ -1519,6 +1520,7 @@ struct MPT3SAS_ADAPTER {
+ 
+ 	/* PCIe SGL */
+ 	struct dma_pool *pcie_sgl_dma_pool;
++	u32		pcie_sgl_sz;
+ 	/* Host Page Size */
+ 	u32		page_size;
+ 
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_ctl.c b/drivers/scsi/mpt3sas/mpt3sas_ctl.c
+index b069dd384ed7..cce81ba6d420 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_ctl.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_ctl.c
+@@ -883,8 +883,12 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPTER *ioc, struct mpt3_ioctl_command karg,
+ 		nvme_encap_request->ErrorResponseAllocationLength =
+ 					cpu_to_le16(NVME_ERROR_RESPONSE_SIZE);
+ 		memset(ioc->ctl_cmds.sense, 0, NVME_ERROR_RESPONSE_SIZE);
+-		ioc->build_nvme_prp(ioc, smid, nvme_encap_request,
++		ret = ioc->build_nvme_prp(ioc, smid, nvme_encap_request,
+ 		    data_out_dma, data_out_sz, data_in_dma, data_in_sz);
++		if (ret) {
++			mpt3sas_base_free_smid(ioc, smid);
++			goto out;
++		}
+ 		if (test_bit(device_handle, ioc->device_remove_in_progress)) {
+ 			dtmprintk(ioc,
+ 				  ioc_info(ioc, "handle(0x%04x): ioctl failed due to device removal in progress\n",
 -- 
-2.53.0
-
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
