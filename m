@@ -1,89 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495333;
-	b=jXUhIIpoc54ZSRsGqdEHt03uJWEpr4Tb+BFyWCQWZLmDqo/gYnra3EpUVyyWaz4EIXGk
-	 kjVyUWQu55unFNaIwgEj6W0ty2RLDm30od8H6sxn3Ti5ObnOtdh54LfAjEVrZjws9PG57
-	 fpiilYILYAGb8vqwtwY6g03KCQGZtqgeaEgBn64lsC0cy+UEgmyfWv+yNDf/iMRz1lrIb
-	 H9gDuDNYq3UHHlR1TjWUpgMiXK2ClIcqkmSJLUeQ0P6AmMNVt6Yg8NZf+HCD2XerZX5mG
-	 3ZQmBFOOxitiCkNBuEfjXvOyRuzLihERal6U0A6ymki7pxr/pa07px0tkZhaJrxxA7w==
+	t=1797495440;
+	b=LalCo6VMuta6rQGHkzU4specXyNRwM38t4DG+bL3qiCufEnjhq0RbNNpQJw8iUw3w5OW
+	 EewEJc0smJtEQxf/0ly9PKiGwI1QJF9KtybDQMsmjiX6TWtK98Yv6vIImucx1rGfKXu68
+	 1r/JbBorC/FgNP+U7VDZLlAKBujAikRccH/HlYUVOHOljJYevYw47xMSs29j5MFyoYDCg
+	 k6bSfZgLZMZQzkNPA2nnCKL26+dokqXHe2TbYUkYaXUHhgye1aMjtydJduKRsmc8DRM3o
+	 vYdEHafidwDzVKdRLb6h3uzCCbsyy4IXzjmLRPusz141u5AGnTfosn7om0W8jThMdYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495333;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
-	b=H9r/M07q63P4ud9Qe4/itgKXB0DoN/X1KcI683Oe/3GK6Fw3zwFAiqr9ZvgHMbPGkkIJ
-	 phw2L72655ULrAwY9IplNw3nFWpJzRarrLPt3q47RWTnzI+27zTI8GAxDyeshtjrspcwU
-	 LOesiU5G8Ut7CQWuyx2GJgdHoGoi6tEDbRIcC9bqCFe4S7M5Cmgya63SS7UKXDpiWwk8n
-	 PGXC8AcDlOrmpOYapepQ/9zTd/s9OdcV/0zKel5xBmjOM493JiNfvzJHFQbEbKhHtGiTx
-	 jRwkNJUxxelz0d4bwtJj//6C1bkBjQPb9eBzvoe6K5xVlObOe6rufJN0BG9pfdyLsfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495440;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=bw8Ruo9O7HI5SuX3TbCFQDe761n3EgbMMl8TOaS22ss=;
+	b=w7I9XOcRiu95BcB9JnW8T5yWzpueYZgEWf0Nnjt8/1/N84ZCIr7ujwR+RvZefKMu0eaV
+	 NuapBVRkKv1w5iwL2O93vPUz1+UL5DmxEPJq7RzJCvEyuWzBsnYFdMQmVcmIadRFElUot
+	 cDWNYiMScPfVAxfuiccQmIZltvWVV8ZjPB5UT5Ux3+7wLbApNPOT8kg5t6p+MOduZYAD/
+	 EasOgj3vMGWkBkQVDI+viSbV66P+LN0OcXeeDIVaS+ZnrwhgVDPC1U4refkFT9vcvvzyt
+	 MnyKW0MGc3NoSsrzoPXyug1CGf/tqhh1iQlGpaxLqF0VJQbIiKCCJ+JesKUX7XhhiMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWzNtvOR;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="F0L7syy/";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB85606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:15:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB85606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A91F606A31D;
+	Thu, 17 Dec 2026 08:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A91F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWzNtvOR
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so270452a91.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:15:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797495332; x=1798100132; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
-        b=TWzNtvOR+AePGNkpmz2fCBSKxFmjTJG5tgwwkyZ0AOlCeX/sxwCmwX//Q+3yZnfgu3
-         ECBOc264HF7SWPpEsOYAxYWfD+Sr5Vh/0tlJuUqQQxGeKDHCNn/mtRlYUkPNG7lYiwPX
-         ajwhnwGf+GOxixi/oS8t1p1IEpV+yJp+2nEjCghQEIl5KzI9EVmXJAC8KS6obYcumILF
-         lD1v4zZSE7yLTSP6abm+ATlKOb5LH8nMuKGCFO0Pww/COnTRibO08BWYNUSEihtec75c
-         h/sg0/aufoonT6XHUuHKrzzeyIHnuUwdAWmsuU6ULyb/wWZC6Vkc6rSSwZ+x0mbtSPLk
-         7lNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495332; x=1798100132;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
-        b=iL498wDCcW/H/pBBCTtoHlZKPLCKEfE2Z4VdXU6R0aKFAisLZAb4tflLoVbwcP5KpN
-         5SmeHJJBri7ugOG4y3zj4zheUEal7PceglXbVWYE9nHG5SeBQDfTuHZ1vyLr5cpAzTkX
-         0CPm+I+MyZBQqFuFVROpKho9m+bLzt07iArILVf/sf/vE7lZDfn8mZ/XWuKXyDFZWyW6
-         O8LhwuiwyVxL+dFr9D6mRJDCLLzztDW1Gms8IkilsPPRvNv/MJMKmVUUDgN6f/Qa/qD8
-         7ZM/0rN+urHm43rPFFViNWsLzIU4pwwuGnG4U/RxivHXwTgUHegUDXOvicZtaKNWpI1+
-         cu7A==
-X-Forwarded-Encrypted: i=1; AL+hErH7POgTYXKw4BSn+eNE1mkWBLEfcRzkyd4YmFehBFPfQmS3Q5acsNA20NZCrpXwlrvn8Hsn0cG9yYEmzAE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3UhahKq+wpIzAB0pklr1F4UiVnE0MUOwZ1gH44F7pVm1NKtg/
-	+/KAZSskWc6mCEjHpzGO3u/NXzv5S/S6Dkkt2valf0/1gqTVYNIkfdhWMBtzhptYyJo=
-X-Gm-Gg: AZFdTZcVNAQJC4KRe8W84RwQRWe0GmQlli4kq4nSHAi47oR6eufA/k9hR5JHR1b9kDk
-	cqypcBtbwzl/XBXRmeH6I95tDj5xfRsbtxAHyFkSaYd25uB930IkynvavUu+OCPPiwcjG32t7CB
-	UHBV7d6JQoRZdALpVQG+5ZEsKlJ/oDc0J2rfXD1PvMORtYG/yMoMpZBHlUzI3QsKDrC2JHBraIT
-	AeZ8QhAlzV677l6WkA2oXcYzGrj/mjQbkyJLsl6r22PquPk5jwVddsg/8ddoRrwU4gZ0z9n0Kcj
-	wQIAcZwW0ldIPKWxGz5ECmD+jiJiDEJQks/CbWTCFWVfx0h7VmRr3P4ksBI9nYG7UsPp+0ExhLb
-	4cgz7+3LqfySUsNByqrhiCH7J9Mxcwu8QNoW7731rb3Zb8iExdbZl5NyuHFXITkeFjPsFO/JzpS
-	uoOx+CuiVjCmO0LX3vN4/CNts+u069TZKUWWpDGt45duC4gwbmuCWXreacNAO163QqDMbHjqNdS
-	kdxzz/D8gPOcDJ6hJPNbGBKzL6+8mhWjDllgTHl91o2Ao3ZWSVE48k3pfwFBBjCTtHWeS9dRISo
-	Fo8h9e+4f4Gt+NWNkfqrWJqvGtXEOsVwtiMbmOkra51D56Zfd1/4NTQooLDUuOxj48B8wSFb9nB
-	ZUAhYbTWIssZ2SBrluI7BPLa7Wf/v/Y3Az/K1LhLGyNde6JGdkh3Ttf1q6QVr+spxqg==
-X-Received: by 2002:a17:90a:58f:b0:3b9:4632:5772 with SMTP id 98e67ed59e1d1-3b96fe3ad33mr651026a91.16.1797495332319;
-        Thu, 17 Dec 2026 00:15:32 -0800 (PST)
-Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc2f8sm15257440a91.11.2026.12.17.00.15.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:15:31 -0800 (PST)
-Message-ID: <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
-Date: Thu, 17 Dec 2026 15:15:25 +0700
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=F0L7syy/
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH80AGP262975;
+	Thu, 17 Dec 2026 08:17:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=bw8Ruo
+	9O7HI5SuX3TbCFQDe761n3EgbMMl8TOaS22ss=; b=F0L7syy/OtapUeASIwBx8r
+	ACYWqqlBHpv1yyt3awN9/84YqXx+YpTwilbXHm+6byMvxq51ubupm0ZWy0sJKu/M
+	MKoXGSWDQSKQYeCJSRaJZD1BPEF2vWJHbJoVCD+1N3PTrLuXVbPOffOuDXjksrPG
+	kcjZWjgMVxWq+N+SKqQam8Dhe4bJc3Eje92YQXnSlo3GFGZmY4RCX+6FUKOeXQj/
+	6YYlGa9QvVXio6KkKPbsvhS9spCh8MHUNKxzxVdQZzCjTEJY8dBPTVSacLUQVu4N
+	RX4OpjKRK3Q4/dp154FdM7B5ZNzk1LErGO882BGPv9XxO2f1ieeYRXVQnElkX0lg
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemt5ey-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:17:19 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7nKuo2617463;
+	Thu, 17 Dec 2026 08:17:18 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k395ad-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:17:18 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BH8HG0229098274
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 17 Dec 2026 08:17:17 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DE02D5805F;
+	Thu, 17 Dec 2026 08:17:16 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 70F095805B;
+	Thu, 17 Dec 2026 08:17:14 +0000 (GMT)
+Received: from [9.111.33.123] (unknown [9.111.33.123])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 17 Dec 2026 08:17:14 +0000 (GMT)
+Message-ID: <f1a4bce0-8065-4fb8-b1dc-599462ceb585@linux.ibm.com>
+Date: Thu, 17 Dec 2026 09:17:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,65 +86,118 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
- support on H6/H616
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, linux-crypto@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
- <20261216195526.GD2008@quark>
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+Subject: Re: [PATCH v3 0/7] s390/vfio-ap: Fixes for queue reset and AQIC
+ handling
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <762892c1-48d2-47f9-a0f9-2bf7fc36347b@linux.ibm.com>
+ <0fa48041-a151-4840-9181-47a82124e0c2@linux.ibm.com>
 Content-Language: en-US
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-In-Reply-To: <20261216195526.GD2008@quark>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <0fa48041-a151-4840-9181-47a82124e0c2@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfX4nvm2bHsh+2e
+ VWc68raxV53hUaaJQ7TkjhHne8uo8qH4tOX7C6pVjMjnsSQaYoFHnI6ZWLa8/FdLITSoP5iHm9w
+ fwFP0k4BBYvmhZDYhGoEZqs4870xPaw=
+X-Proofpoint-GUID: qil_5UzPTosRCbTcGC_G9FfyuQREtIeF
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b239a8f cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=h6VAtI0b6u3ej9aYqgsA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: qil_5UzPTosRCbTcGC_G9FfyuQREtIeF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfXyqtzosmvBQaQ
+ PpEgpVI9zqejrrFXDA4mWdzQ9bQH5Hv6S8JzqSCed929Al3O68K+mKj+ddDTvmBQf81ztFjg4S5
+ 853fRMeLjFxspIyG0nJuCYqnXlEnSGWloUGDfZ7n+2K0AUy6iRXvdW6FxO6LptIaSgjAbpPojI5
+ Rjb84dWGQnSVyrrDPK+xSotG7EKbYgJiDC6Ef1utSyMR0C6sAg8tsb+eEXvFNt5juHONH3IhCcN
+ JLfWORH7E6qgQN5DcO1xsqbnM7uZJp5ZtaRZ3fEIeWfbfa7RVq1zYmFfOpTumeVN7GX+ZHrLJCL
+ uSrmSPmEVxaHJBls9LC2H3vKRK62oGKPoZZQ8tGtbzkAXp0HmOqs0/Wjo5aPqwauKfxVMFL6CjC
+ mqjWS4DGUQVKoTMoULawWmb5d72WMRwmKg5KtaRg5/69bRqt39hUW8ft6L0xISdkA/ugqqDByaf
+ 8Xlmz3AOm8JzG42nKPw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170031
 
-On 17/12/2569 BE 02:55, Eric Biggers wrote:
-> On Wed, Dec 16, 2026 at 06:34:24PM +0700, Woradorn Laodhanadhaworn wrote:
->> This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
->> Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
+Am 15.12.26 um 15:13 schrieb Jason J. Herne:
 > 
-> Has this been tested with any specific kernel feature, with benchmark
-> results showing that it actually improves performance over the existing
-> optimized CPU-based code?  In almost every case this style of offload
-> driver has actually turned out to be slower, sometimes by a lot.
 > 
-> Also note that SHA-1 is very outdated and rarely used anymore.
+> On 12/15/26 5:27 AM, Christian Borntraeger wrote:
+>> Am 11.12.26 um 19:39 schrieb Jason J. Herne:
+>>> This is a bugfix series to address problems found during ai lead code review.
+>>> Its focus is primarily reset & data security related.
+>>>
+>>> Summary of patches:
+>>> - Patch 1: Prevent passing unreset, checkstopped, or deconfigured queues
+>>>    through to guests so we don't risk leaking sensitive leftover data.
+>>> - Patch 2: Re-filter queues when a guest is attached to avoid passing unreset
+>>>    queues.
+>>> - Patch 3: Bound the queue reset verification loop (2s timeout) to avoid
+>>>    infinite hangs if resets fail to complete (rare or impossible).
+>>> - Patch 4: Hold a private page reference on unconfirmed resets to satisfy
+>>>    VFIO DMA unmapping while preventing page reuse/corruption by hardware.
+>>> - Patch 5: Reject guest requests to mess with interrupts for queues the guest
+>>>    does not own.
+>>> - Patch 6: Clear dangling matrix_mdev references and clean up AQIC resources
+>>>    for filtered queues during adapter/domain unassignment.
+>>> - Patch 7: Fix resource handling and state tracking for rejected or
+>>>    non-NORMAL AQIC enable requests.
+>>>
+>>> Changelog:
+>>> v3:
+>>> - Patch 2: Changed Fixes tags to be more accurate
+>>> - Patch 3: Refactored apq_reset_check() loop order:
+>>>      - Check for successful reset completion immediately after TAPQ.
+>>>      - Check for timeout before re-issuing a ZAPQ on -EAGAIN or deferred resets.
+>>> - Patch 4:
+>>>      - Fixed missing parameter to vfio_ap_irq_disable() in
+>>>        vfio_ap_irq_enable
+>>>      - vfio_ap_irq_disable() updated to leak nib on unconfirmed reset, this
+>>>        needed vfio_ap_wait_for_irqclear() to return status.
+>>>      - A new Fixes tag added to cover new work
+>>> v2:
+>>> - Added two new patches. #2, #5
+>>> - Patch 1: Changed Fixes tags to be more accurate
+>>> - Patch 4 (v1's #3): Stopped NIB page leaking in a guest initiated path to avoid
+>>>    potential adversarial guest from causing host memory leaks
+>>>
+>>>
+>>> Jason J. Herne (7):
+>>>    s390/vfio-ap: Prevent passing unreset queues
+>>>    s390/vfio-ap: Re-filter the shadow APCB when a guest is attached
+>>>    s390/vfio-ap: bound the wait for queue reset verification
+>>>    s390/vfio-ap: Hold a private NIB page reference when a reset is
+>>>      unconfirmed
+>>>    s390/vfio-ap: Reject PQAP(AQIC) for queues filtered from the guest's
+>>>      APCB
+>>>    s390/vfio-ap: clear matrix_mdev link for queues not reset on unassign
+>>>    s390/vfio-ap: Fix resource handling for rejected AQIC enable requests
+>>>
+>>>   drivers/s390/crypto/vfio_ap_ops.c     | 268 ++++++++++++++++++++------
+>>>   drivers/s390/crypto/vfio_ap_private.h |   2 +
+>>>   2 files changed, 206 insertions(+), 64 deletions(-)
+>>>
+>>
+>>
+>> Jason,
+>>
+>> 1,2,5 and 6 seems ok, 3 and 4 need work and 7 depends on 4. Would it
+>> make sense to pick only those 4 for now?
 > 
-> - Eric
+> I think this would be an okay thing to do.
+> 
+> 3, 4 and 7 are pretty close to being ready, but splitting them out into a new followup series would be fine.
+> I'm okay with it either way, just let me know what you decide and I'll adjust accordingly.
 
-Thank you for the review and feedback.
+Lets respin the series. Its so close now to the 7.4 release, we have to run those as fixes anyway.
 
-I ran tcrypt (mode=400, klen=20/64/80) on H618 to compare 
-hmac-sha1-sun8i-ce against hmac-sha1-lib and 
-hmac-sha256-sun8i-ce against hmac-sha256-lib,
-and as you expected, the hardware offload driver is slower across all
-tested sizes.
-
-I also ran tcrypt (mode=400) to compare hashes offload driver that already 
-exist on sun8i-ce against CPU-based lib, sha*-sun8i-ce against sha*-lib, 
-and as expected, the offload driver can't outperform CPU-based.
-
-Given that, I'm curious about the longer term direction. Are we actively
-trying to phase out this style of offload driver when it can't outperform
-CPU-based code, and how should contributors think about existing hardware
-crypto engine like sun8i-ce going forward?
-
-Regarding this series.
-- I agree that SHA-1 is outdated, so I'm dropping patch 3.
-- Since hmac-sha256-sun8i-ce is slower than hmac-sha256-lib, I will drop 
-patch 3 as well.
-- However, I would like to keep patch 1 and 2, enable hardware padding,
-as free up an extra sg entry is still useful improvement for hash that 
-already supported by the driver.
-
-If that sound reasonable, I will rework on patch 1-2 stand on their own
-and send v2.
-
-Best regards,
-Woradorn
