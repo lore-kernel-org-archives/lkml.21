@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797524736;
-	b=26hDFMVbOTFjllxJ43OkkqiIwv2YNjTt5nG7d8LARFzHxCSIpC4Fcrhu5nlO/eOvQ0cD
-	 lwHZiA5G2MZEVS6g7JjGFK6NRF6e3M+ZRtY8PNHHuNa5qkzhElceyCyiwUKkbyKwVAw6T
-	 s0XJG8Gl/LtuQrYkjzgKhQtEDKk/+6eQgnhv9h26ujbr/jXqLXStmhDjg3Uz6Vq3k5fP5
-	 5pq+99SqpJWYi9iHS4P7QO2sKCGf/B0ltJdghhJUh8KCqROLw9hvX13z+cY1vPO+PYZCy
-	 u8TuzTM72oSIeULxKfE+v13d88Pq61N/fmeixEjcd+ZGOgp9t898LmsU8zXGAus/s8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524736;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yGtWzFgv3MBTZCqZIzg6EfOJbOrh/H7d8lkjwt9XY7w=;
-	b=wmNIwQmpjs2a1YaAZlo5Hn7ZbKX3RZCeEcb4UgD0snkA5ZdgBRHDNuMPwi14iQbBdYi3
-	 2s/me5UsQsHSgrO7XFyZpSjzoltI3jckRlk5uBO/TdtU7/POd/yRpsD1KWKSGP8u+Ds43
-	 qQV9xNUS+RDA28cIHOST2JRl+1xSoeDUHMxLYmlB50uXwy7uNuOTwfW6iDxEc0G0N2pjI
-	 yb59eEUipZ5RM0n1TGSAB5wzPJJECxkvGZhfXauJ5Ras/AqRS/+t3AZ8+di5etl9DoFp8
-	 Zz/W1hwvirV3Gb1mSKWnHPsQTh3jBqJKxLVR69ec64RTLjGQlzn1IpzuJOxfHqTm+Kw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0Mbt643;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797524758;
+	b=Lunn//hsSvgTrEVb7Z2pQ289pOwjxeOsmEA2xOM8dP1G/fXT1LwoNwbQ3pCfQV7TJVW/
+	 YHQM7YprcSmBom3xhxZE1XgMUotO4pWFrRS93Puh41XHvTY5Gw84qKEDjDpWwdalF1FZb
+	 qCi9RG20O7jhCLG1DU1kCY3M/tY3u7uxf+w7pcaioWntybMqz1SqAeuX0EVC/bb7peuRL
+	 Yjqa9Jb0EGF4CrFqt3wGk0tWzWm4NcpfKKNV7OWwxO9PfIHDpHsHJQQpLjSdKKaMX4ePP
+	 lDcb9wUPHfipihpP1MlYnCpT39hnIorr4LOWxM/p6Qi38PQGLB1jHCBZdMTfJV7A1WQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524758;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=fi2nA37W+FkzphS3N7SdgrV729BnAX4dkH3uVeescmg=;
+	b=FOwdeX+eWe3jJm24rLYpKWx8SXzFaPFlYR3aFQ9gbwE/J4zRFxq/7dsYLgzAzREUXRjn
+	 wdaqiHhJFErHVPsdNxnCTIYIl9rWcoqQTpa44NDCG3FiacTNlKZFiVGZoLQR5zsM/V2bX
+	 WQSB9WZ820kZcE1AWbNlM9BM5kTnOPE+x1o2GbLgDY84cgbffnA/x4LXXTRruU83l7e8C
+	 n+1wxlniRoVDaTPyXtzamsvOXJWVJb0m+wyP2870WTKOc8aEiifasCQlVlaq6Fa2PFD2W
+	 BjMQK1o18GQlCnmOAkQY2ZN3uAz/TW1VMHbcjODbl+JOt/C61ktJlM9oqKolU+IyNDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.co.uk;
+	spf=pass smtp.mailfrom=amazon.co.uk;
+	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=VSTKrqNC;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086A9606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 086A9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450C1606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0Mbt643
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b877050391so518984a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:25:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797524735; cv=none;
-        d=google.com; s=arc-20260327;
-        b=S7K/TNwihJ3kfKej9ioFs2cDxhwSLNDOElb6Ne2Di2qKVFzmzEu7EQyoTwJTjoQL8b
-         /QZgEhC2r7QzoqW9S0VHBanGKuVHZrlDiMoyAflLpG7Vp6yTTMZtUGgKfoRQxEpwVzTc
-         EJSr6NAKf5j2LeUD5HTyEBARPnu/s0AaGLpkjAV11g+hdvZ0h/EdUDha7C4km9ZnJpw1
-         4Sg/vNuEyyHR+mgGvzfYMmxwKw4eaGSQooru8gML7pm5Ex1t4mTWZ1WQJ9xHlBvfKLGc
-         U3hsaBn1wsguTJ5RnBY0q5IwXaqPgBXLvWKKDEAf765AsT32Sj1tcOsLe1H/UVmEMXAP
-         wYMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yGtWzFgv3MBTZCqZIzg6EfOJbOrh/H7d8lkjwt9XY7w=;
-        fh=qdC/HLhFZGd1jt0nPP85LtBjl0PXk++hNaHuZ6dikog=;
-        b=qUmZdj5wWWjqix4FikUA9UZO40giyr4HlznfwsSHtpKYcaPK97iUfun7Nl6Lr6RTI2
-         Ro2W3WV0mqYGRaxFzpODkaLUQTeWS8L+EtNkVy/F9iQmGnf/hnYnh+BDSmKWOxY2pfUK
-         yajVFtK2rLGcK8ZTUxTS4txu1ZRMjohmHe7LQlsCkX4X8AjQN3YZRJdy/Ij+JrVnt9QZ
-         vKtB6A1T+Leoamv6PU2O+84UJUrLCfGjEjk1AtYqJ+UNltW39xzIhbGL20XpnOBWJwBD
-         g+GsTYhc/z3mLykExqyxM0/3IJmjI1yXvusUeIHNepO5lQa3nMEfa/j9qx32qPk/UmtF
-         x0Ag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=VSTKrqNC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797524735; x=1798129535; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yGtWzFgv3MBTZCqZIzg6EfOJbOrh/H7d8lkjwt9XY7w=;
-        b=W0Mbt643afFZgkaAfaWteeRrMEYgrb6tVjNB30w40Q4M+TR6MB6OqqPXYsmKfAU64F
-         QBwCcSsYRsLv/94uUBTHkCvfHKuK/NG+EdD8Oq8JQhocdLVGA5XXSA5mL7nnrJt9X7I6
-         u1AJbhUUH4kevNAJNQUYexO+xr44nP8+xp0qfvVYANOFEroFw+bN3zMD+K9HKBMBYEBa
-         yOh9h8XFfwEaYSareAtYzuvUy093S8I1co8eBnUyd7JPSYO7yARjPmWUOfVAwR/tfxe7
-         3Yy6F/Zlfv93Zs5FVIQ6B7IgIF8PmIFNrIfPUx2OZMfYfXKAHM0p22gFP5Fn5Q/uibtH
-         YTBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524735; x=1798129535;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yGtWzFgv3MBTZCqZIzg6EfOJbOrh/H7d8lkjwt9XY7w=;
-        b=tWMcj2U9CEmyAS1EaFX78ASAp3E5etC147atiI2uSGbK5fIWFP3xP5YyO4u/Xfeu0f
-         YNxyCG5m8vgY2I+EL3VA+8zC4vsUcPDYghq0jHp7yGoOfURikoQTluHzh3xdEQgz/GZm
-         iSmxN2zIJleNcDrw/C8ZzmrnUDrR6COLbMU7aYq2aUG0lDFyUl7Y/e8pwZWwYDvNUdUR
-         +9VE3y/749L495koVEOL0ERKQ0jjhbuo9RQe47yrCi+fXeLElgWwB8Pg2mKLNK4AdSgW
-         UIO0LoQa7AgOxKR0XvCZn6QvRdxBvETFsqJYWItJz56H2aEbTSnWsfIudYTbyQrXDQHL
-         5bcw==
-X-Forwarded-Encrypted: i=1; AL+hErGGLc83x0tLgm4Y9a9FVz7UbF7UnuJhFYax6WjmFflskg8vjwk1aS4OT28v9G4Z0Kuljy6o/ABp5luzxUM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9AEuUA0GEhknGYC35jHIcEWRsLam1Ft4UTt9xTwTsqOra6Dco
-	7NKypOS8fqIK3EMeVagwWFwST/3Cpf911Br2dnSrNwOCpmS6OpYsbKiLMLdNFhJ8Js5UOXLWPnt
-	jJR8yo5NrqjdAzuJ9zfEBcwvXLTW7s9U=
-X-Gm-Gg: AZFdTZe5HP+gHTsYc71Bm85ageQ1IAvkzsxbmzFt8hSMUbscicb0y+8HvSSRTtBLhf1
-	GARmxUzkNxY3EvQay/6bdjKBKN9Mm/yA0lBJz/s16iqhEYeAuXC318lApNjWK0zryLbCfCiGOFU
-	XM5IPQCcQlATqg/bfShbdGdh2rDUJptQf0fBixRvmzFK8lKlbj9bnHJQYeJu3lS/bzcJKAjnv1X
-	7v/Tz5krVfDUYipQuUjXXUtJVV8khWnmwivTh6VIH9QUxksra1RXkbnGzU+6PWOfwBuCNgHmvth
-	AEsAAR985ccwxKtDYFkzYsihBPawCpvNuuK0ZjW/UpSadqXOP0veSY307tiAqZfroJuY6tNQmta
-	I/J71fgDIdKiGda0uPZLgqXlEIL5zLb0rR5Lrmy52MBr5E9nLZLl2tYocxeuWkMSHV+Prn5+kVF
-	qMPTRVQk5DhmsPKQ==
-X-Received: by 2002:a17:90b:2244:b0:3b4:1d3e:3d5b with SMTP id
- 98e67ed59e1d1-3b95e5a44abmr2689184a91.28.1797524735230; Thu, 17 Dec 2026
- 08:25:35 -0800 (PST)
+  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
+  s=amazoncorp2; t=1797524758; x=1829060758;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=fi2nA37W+FkzphS3N7SdgrV729BnAX4dkH3uVeescmg=;
+  b=VSTKrqNCGPWBfecyDVLDlNOjBh02fv/YEak6UbGa5euc1aqpHaepfnI/
+   dzFark22xnyB2uxkm7lbgpf+YIm76SRHdFlXEzqgaTzZE+dKyU36LLmgY
+   4a5K9aldN/aSsb11mpUo0RmUo6RMG3OzKkObNhtnEmVtntN4+O9C2ACdS
+   gkQ5Ul/pbQojqa6p7QHoocZl1pXqZ1ELTWpeo4ddaGZggAa3m5QkTbPxA
+   ipGiNSooPgsJzwxHe3Ovj1ah3rXcYbGSyUdfIg4bKUX4WsTfaWBHOEjs7
+   nMtg1BL7Ncnx2LeLbJMtC3KzbkwDrsLNG57E+a+Dj2XUyjodX/i403EsZ
+   A==;
+X-CSE-ConnectionGUID: 00Iefjm9ToiiG0dAegadrQ==
+X-CSE-MsgGUID: UFL5IklwRQGTqg8WhAXMDw==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37010562"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:25:55 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:18121]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
+ id 3b67d095-b10b-4088-9616-203b6549ed1c; Thu, 17 Dec 2026 16:25:55 +0000 (UTC)
+X-Farcaster-Flow-ID: 3b67d095-b10b-4088-9616-203b6549ed1c
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:25:55 +0000
+Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:25:53 +0000
+From: Jasper Wise <jaspwise@amazon.co.uk>
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
+CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
+ Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
+	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 10/14] virtio: locate the device memory buffer after feature negotiation
+Date: Thu, 17 Dec 2026 16:19:20 +0000
+Message-ID: <20261217161924.1174113-11-jaspwise@amazon.co.uk>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,202 +87,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-In-Reply-To: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Fri, 18 Dec 2026 00:24:53 +0800
-X-Gm-Features: Aa3M54qPvHksmQ4xUox2lkujZe8fZx1THhGE0oXWQGXcfKgTuO_jSSw_tb3gysc
-Message-ID: <CAMgjq7ATPFh4JNKEj0axiP_kUjbXuthDG5H34agoQEV9ngejQg@mail.gmail.com>
-Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Nhat Pham <nphamcs@gmail.com>, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Meta kernel team <kernel-team@meta.com>, 
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
-	Yosry Ahmed <yosry@kernel.org>, Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Wed, Dec 16, 2026 at 11:45=E2=80=AFPM Shakeel Butt <shakeel.butt@linux.d=
-ev> wrote:
->
-> syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
-> disabled, __remove_mapping() can free swap entries through
-> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
-> zswap_invalidate(). When that drops the last reference to an old zswap
-> pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
-> warns because IRQs are disabled.
->
-> __remove_mapping() takes the swap cluster lock with IRQs disabled when
-> it removes a swap cache folio. The lock itself doesn't need this, as it
-> is never taken from IRQ context. The only reason is __memcg1_swapout(),
-> which requires its caller to disable IRQs.
->
-> Only one part of __memcg1_swapout() needs IRQs disabled: the update of
-> the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
-> memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
-> and the uncharge path can update the same counters from IRQ context.
-> The rest of the function is safe with IRQs enabled.
->
-> So disable IRQs around these updates inside __memcg1_swapout(), as
-> memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
-> replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
-> where spin_lock_irq() does not disable IRQs, and
-> VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
->
-> Then take the swap cluster lock in __remove_mapping() without disabling
-> IRQs, and drop the IRQ requirement from the comments of
-> __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
-> lock needs IRQs disabled. workingset_eviction() only does atomic
-> updates, the swap cache stats use the IRQ-safe helpers, and
-> swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
-> enabled. Reclaim now removes a swap cache folio with IRQs enabled,
-> apart from the cgroup v1 event counter update.
->
-> VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
-> CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
->
-> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize=
- layer")
-> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
-> Tested-by: Masaharu Noguchi <nogunix@gmail.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-> ---
->  include/linux/mmdebug.h |  6 ------
->  lib/Kconfig.debug       |  3 ---
->  mm/memcontrol-v1.c      | 13 ++++++-------
->  mm/swap_state.c         |  3 +--
->  mm/vmscan.c             |  6 +++---
->  5 files changed, 10 insertions(+), 21 deletions(-)
->
-> diff --git a/include/linux/mmdebug.h b/include/linux/mmdebug.h
-> index ab60ffba08f5..dcfb20564bce 100644
-> --- a/include/linux/mmdebug.h
-> +++ b/include/linux/mmdebug.h
-> @@ -142,12 +142,6 @@ void vma_iter_dump_tree(const struct vma_iterator *v=
-mi);
->  #define VM_WARN(cond, format...) BUILD_BUG_ON_INVALID(cond)
->  #endif /* CONFIG_DEBUG_VM */
->
-> -#ifdef CONFIG_DEBUG_VM_IRQSOFF
-> -#define VM_WARN_ON_IRQS_ENABLED() WARN_ON_ONCE(!irqs_disabled())
-> -#else
-> -#define VM_WARN_ON_IRQS_ENABLED() do { } while (0)
-> -#endif
-> -
->  #ifdef CONFIG_DEBUG_VIRTUAL
->  #define VIRTUAL_BUG_ON(cond) BUG_ON(cond)
->  #else
-> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-> index 2d22638ec13a..f63c89ee7d95 100644
-> --- a/lib/Kconfig.debug
-> +++ b/lib/Kconfig.debug
-> @@ -871,9 +871,6 @@ config DEBUG_VFS
->
->           If unsure, say N.
->
-> -config DEBUG_VM_IRQSOFF
-> -       def_bool DEBUG_VM && !PREEMPT_RT
-> -
->  config DEBUG_VM
->         bool "Debug VM"
->         depends on DEBUG_KERNEL
-> diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-> index b7f286888507..70d54c712a47 100644
-> --- a/mm/memcontrol-v1.c
-> +++ b/mm/memcontrol-v1.c
-> @@ -264,7 +264,7 @@ void memcg1_commit_charge(struct folio *folio, struct=
- mem_cgroup *memcg)
->   * folio->swap.
->   *
->   * Context: folio must be isolated, unmapped, locked and is just about t=
-o
-> - * be freed, and caller must disable IRQs and hold the swap cluster lock=
-.
-> + * be freed, and caller must hold the swap cluster lock.
->   */
->  void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
->  {
-> @@ -272,6 +272,7 @@ void __memcg1_swapout(struct folio *folio, struct swa=
-p_cluster_info *ci)
->         struct obj_cgroup *objcg;
->         unsigned int nr_entries;
->         unsigned short private_id;
-> +       unsigned long flags;
->
->         VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
->         VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-> @@ -314,15 +315,13 @@ void __memcg1_swapout(struct folio *folio, struct s=
-wap_cluster_info *ci)
->         }
->
->         /*
-> -        * The caller must hold the swap cluster lock with IRQ off. It is
-> -        * important here to have the interrupts disabled because it is t=
-he
-> -        * only synchronisation we have for updating the per-CPU variable=
-s.
-> +        * The uncharge path can update the per-CPU event counters from I=
-RQ
-> +        * context, so disable IRQs while updating them here.
->          */
-> -       preempt_disable_nested();
-> -       VM_WARN_ON_IRQS_ENABLED();
-> +       local_irq_save(flags);
->         memcg1_charge_statistics(memcg, -folio_nr_pages(folio));
-> -       preempt_enable_nested();
->         memcg1_check_events(memcg);
-> +       local_irq_restore(flags);
->
->         rcu_read_unlock();
->         obj_cgroup_put(objcg);
-> diff --git a/mm/swap_state.c b/mm/swap_state.c
-> index 886b58bea86b..3ab1a2e5d8b5 100644
-> --- a/mm/swap_state.c
-> +++ b/mm/swap_state.c
-> @@ -328,8 +328,7 @@ static void __swap_cache_do_del_folio(struct swap_clu=
-ster_info *ci,
->   *
->   * Context: Caller must ensure the folio is locked and in the swap cache
->   * using the index of @entry, and lock the cluster that holds the entrie=
-s.
-> - * If @swapout is set, the folio should be in reclaim path and IRQs
-> - * should be disabled.
-> + * If @swapout is set, the folio should be in reclaim path.
->   */
->  void __swap_cache_del_folio(struct swap_cluster_info *ci, struct folio *=
-folio,
->                             swp_entry_t entry, void *shadow, bool swapout=
-)
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index ca2b39ccb1f3..a395d4c4f061 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -649,7 +649,7 @@ static int __remove_mapping(struct address_space *map=
-ping, struct folio *folio,
->         BUG_ON(mapping !=3D folio_mapping(folio));
->
->         if (folio_test_swapcache(folio)) {
-> -               ci =3D swap_cluster_get_and_lock_irq(folio);
-> +               ci =3D swap_cluster_get_and_lock(folio);
->         } else {
->                 spin_lock(&mapping->host->i_lock);
->                 xa_lock_irq(&mapping->i_pages);
-> @@ -695,7 +695,7 @@ static int __remove_mapping(struct address_space *map=
-ping, struct folio *folio,
->                 if (reclaimed && !mapping_exiting(mapping))
->                         shadow =3D workingset_eviction(folio, target_memc=
-g);
->                 __swap_cache_del_folio(ci, folio, swap, shadow, true);
-> -               swap_cluster_unlock_irq(ci);
-> +               swap_cluster_unlock(ci);
+From: Alexander Graf <graf@amazon.com>
 
-Thanks!
+In preparation to support VIRTIO_F_DMB, locate a device's Device Memory
+Buffer once feature negotiation is complete. The feature is in force
+only once the device has confirmed FEATURES_OK, and finalize_features()
+runs before that.
 
-Reviewed-by: Kairui Song <kasong@tencent.com>
+virtio_features_ok() is the one place in the core that has just read
+FEATURES_OK back, so locate the region from there, and release it from
+virtio_dev_remove() and from the error paths of probe and restore.
+Restore and reset completion reach it too, where virtio_dmb_init() keeps
+the state of a device reporting the region it had, rebuilds it for a
+device reporting a different one, and refuses a device that moves its
+region while its driver has virtqueues.
+
+Suspend and reset need no handling of their own. Neither
+virtio_device_freeze() nor virtio_reset_device() deletes a virtqueue,
+and a live virtqueue holds addresses inside the region, so we keep it
+across both.
+
+Link: https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwise@amazon.co.uk/
+Assisted-by: Kiro:claude-opus-5 checkpatch sparse
+Signed-off-by: Alexander Graf <graf@amazon.com>
+Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
+---
+
+  - Say why the region is located after negotiation
+
+---
+ drivers/virtio/virtio.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
+index c8be1a3f479d..021e842ceac1 100644
+--- a/drivers/virtio/virtio.c
++++ b/drivers/virtio/virtio.c
+@@ -8,6 +8,8 @@
+ #include <linux/of.h>
+ #include <uapi/linux/virtio_ids.h>
+ 
++#include "virtio_dmb.h"
++
+ /* Unique numbering for virtio devices. */
+ static DEFINE_IDA(virtio_index_ida);
+ 
+@@ -231,7 +233,14 @@ static int virtio_features_ok(struct virtio_device *dev)
+ 			status);
+ 		return -ENODEV;
+ 	}
+-	return 0;
++
++	/*
++	 * Negotiation is complete, so a Device Memory Buffer may now be
++	 * located.  Reached from probe, from resume and from reset
++	 * completion, all of which have to end with the state matching what
++	 * the device reports now.
++	 */
++	return virtio_dmb_init(dev);
+ }
+ 
+ /**
+@@ -363,6 +372,7 @@ static int virtio_dev_probe(struct device *_d)
+ 
+ err:
+ 	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
++	virtio_dmb_destroy(dev);
+ 	return err;
+ 
+ }
+@@ -379,6 +389,8 @@ static void virtio_dev_remove(struct device *_d)
+ 	/* Driver should have reset device. */
+ 	WARN_ON_ONCE(dev->config->get_status(dev));
+ 
++	virtio_dmb_destroy(dev);
++
+ 	/* Acknowledge the device's existence again. */
+ 	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+ }
+@@ -665,6 +677,7 @@ static int virtio_device_restore_priv(struct virtio_device *dev, bool restore)
+ 
+ err:
+ 	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
++	virtio_dmb_destroy(dev);
+ 	return ret;
+ }
+ 
+-- 
+2.50.1
+
