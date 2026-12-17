@@ -1,106 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797496567;
-	b=LeMqzWhyigHFuH30hxmgT74/nV38WmnLRvlZ0IyiIJN/+XahjdZ0+ZkJPv7E6f72Q9SJ
-	 seUVct8dBsJN+EuTTv619MWkwJUTd98VxGX7pvnMaRq3bhR1qfMYXh8ARqKXOlgmURWiF
-	 LRBf4RAD7iVD+3LtoWy/C+H8YZlkstHM1y/F+kREuz0N+gKK1igpl/7ZhOflbKUUl5WwZ
-	 1+MXUz6/r4onKw/UKM4owMHE8elAGOYOzKjOe4lD3Dd87wWtpkHX/BjrAwNInMws/WGWi
-	 0cc/owKLeN9HkHzcW0gei83LiIGHzW1kBkZkaPWunUa/TG6LK6W+UTBAGXVvCF8JAew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496567;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Sp8JAXgTgYwHOYVzG+IcUmRt9BbuGJPzVspRVdZEH3s=;
-	b=BvW041eAgqiL+KBdxAL1nlo/3ymdo1e0JC0tp/F1YaH+XnG3VWgFgm0pF5+aUy2G6alX
-	 N7Y8cokb03QzBBun4S+jLS52naU7stuk29pJxcfhHwaY1v2fPScRoKdN+PUEVp6sa4Rq2
-	 L2UgeOLVKnqp1+z7zF9kaC46PZSlEsCy8j/rYei/Ym3IVgMYdzithOSS0zoDAw4Hvbp8n
-	 3yCEjn06oOfvccJ88HjrFvvQE4yH2shiD/p2MjNxZ/yjwM3foM+tLdXxM8eJD8sumCsxo
-	 BpydMuHlOFiaamdilmgERvYwPi2/add9Nlbqb1URsT17LbtLhpHgyFuwHmfmnQEkVrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ni79ILSn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.44
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013044.outbound.protection.outlook.com [40.107.201.44])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797496583;
+	b=eGVlSOZwBO+TBEj3icSXBFZBYWT/lMbXksF4Mc86UkVWRc7ElX32FHRRYmS55rRMhD6F
+	 v4Iu8xQ+HKjbKuic6zTGHQo1Xm1coHtaJ0lJF/CGRqJ7Mx5isp8WoLlIe/iY8G3b6gL/P
+	 diRbTR2tlqiNFzACpZ3zAa6ixid/fYekJ6Bq5fkjz5ykZ4JHQYlwoFWBqwSZR877bovHD
+	 EJd1fPHRgUcr0XFwHoZzjKXeYUHv0j6dEbAEZTnUHv818T70mRoLvN6Jp5v2/ZpGFRhtw
+	 KfqnQ60RHNY+k+CNWcJlosaxTZ8upUPZeyUOd+JHzYIRQbYIDxFga9oMB/oD1CoKgnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XIJ9o9Owe7HW6VTE3iFb9q9oaa3UdRJoeua3Ga8+iK8=;
+	b=Bjkd6w4+0NVEUmpjpeCyxsLOQKQe//mJxfyBf1VixXVyqgJvvIuDt+IXIEUY2riSX5kU
+	 PWe+hPBhG4ChqLquMuUGw3CSYkQYAZ4uahH2++iXy8qXTJfRsILMd3RdT1Ko8P4bOi/F4
+	 5zD6fbOmmVaIXEIiN+0U+W84mRxOs4m3YydSAlU6Nd2agWEuMJyoqqqpUKewbh/wPmwcm
+	 0lVYWKb2ovTho9lafUunr7dx0a1qCw4Rv7YXCJmH1ZbTYaCSDnE4k5liN/+Sms+a0+G8B
+	 unMFC2PAYoCTEetKLzyrTaTz5TwK0LrWmOqQwflrwl3Bs5bHqWy4/5bdBCBKyqAFaBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uiiOeCxc;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6763606A6B2;
-	Thu, 17 Dec 2026 08:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6763606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A78606A6B1
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A78606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ni79ILSn
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QAuJ+Ht9/KUbCp4Ro5cvJP60ioU3ingLTGX5JfNuGpQuAz/2vf+ag66M/ILSzBl0E8DZP0Qi45XUhAVVgdNuTNhBwzJef5cS1cEvq8yr8RBRSFHe0Z81JGFt3nKbkDplmxKeOaeiisLzt1OpWtYjVjpqaRseNtLVByMVekpd5BsgqzUwbS46/OC1lBY/Xg/EZ9/DnMhxskNGETlrJg5rk6IywMDTvOYCyFNTJWspL4+Uue2TVr8NGOw65OUv7BLfhTxvSRwjxleYbmzugEe7/ELANqFP4vBE2FWg0+IaayepXFcgAlLy0RyiOFRAW9rS1RwlU6wkPnvBeaGvtIfTlA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Sp8JAXgTgYwHOYVzG+IcUmRt9BbuGJPzVspRVdZEH3s=;
- b=DlnfShAQdZSBJgUVRr7wBi9/V5+Nel9c8AwKpLDskwFuGFzrCnA/y512Hjr7KjlkE25xo0w0c+0RCeT14Fa414cWEpgXfDFi0789ToMjY9Jc8WVmmt7rziYrq62yHlAJn5JqT0ZGPw6gTRxy8idL9mAZ7CITVQO519pqERHm3hZwBvIOZyp+BnAxVf8iUWDjPOufA839aXaDly6hBWvwUXelieQUeT0bXEamUtLNWfZ7X0CI7cNIo2iKvki8dXLxGl/EMKbEfhAAGZ3357rJwXlejlajW/xyGD98wLyJtT/FmP2dg4p0v68u9SrQ2ie0WiOEs/RhKpMsbk2/UfAu9g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Sp8JAXgTgYwHOYVzG+IcUmRt9BbuGJPzVspRVdZEH3s=;
- b=ni79ILSnkDPPyHMClAT5kpTUKYZATwgTBKftB5Bv0omldG3XXizwHBApMrPPveL632kZozrx78x6n/2kJnG3gm+zMxUgPgEHvIOeTYf0sdQeQEJ7hMf11wnj4wWPglZe2CiIDlBvjzYH5UnJIRWWlF3iQ1nYnT0M/FNNFYkoEAR3PnsXc3Kzndg96F1Q1mVs+jN16y4XngcLfUyuXg6eMC0lukaanFFJQTFBk0xed4B2llsADRHjiuxFOpcI8e04u1tm+n6YOUTZMxErPjqTGI09qlMlhvZwXBqMuMHe6Aoui0+544sLdm1hsc6pcgit5L6/o9KmtgcRBO4NNxiAzQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by SA1PR12MB7247.namprd12.prod.outlook.com (2603:10b6:806:2bb::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 08:35:34 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 08:35:33 +0000
-From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Thu, 17 Dec 2026 17:34:43 +0900
-Subject: [PATCH v4 17/18] gpu: nova-core: gsp: delete the r570 RPC commands
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-b4-r000-switch-v4-17-5bdb5cfe3d4a@nvidia.com>
-References: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
-In-Reply-To: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: John Hubbard <jhubbard@nvidia.com>, 
- Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
- Alok Kumar <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, 
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TYCPR01CA0142.jpnprd01.prod.outlook.com
- (2603:1096:400:2b7::11) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uiiOeCxc
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so558936c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:36:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797496580; x=1798101380; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XIJ9o9Owe7HW6VTE3iFb9q9oaa3UdRJoeua3Ga8+iK8=;
+        b=uiiOeCxcuDSN9fsymM1R5PYvt74/uFQFOu+8fOm6sOMRGi89Tsb3N19eqOUQBQuWwF
+         ODAjvablmMl0X7K83CJCYB9VrW5LixAAoM0RzXj9kx6xEFuhnOa2mOexgMLZWqoXdUDw
+         l2NpkkYuYTq2Qi5gyHCUdHtVTXDuYltMZSZUKZRUD6yOFJ9V5r/+NWKVkWhYCtiVbAUX
+         a7HFSfd0XDI9E/I9V0+9AfocezVofHVOHvmfcbfc52RHd0Du/bYxylUqCeE+QKB0ljFQ
+         qZkRj7LU6lbp/sYyq3ld32pLuhsWoEEHxOuJmJccOpsgMIS+hoFiWjX0Nv8UG+aEEtgx
+         8jcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797496580; x=1798101380;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XIJ9o9Owe7HW6VTE3iFb9q9oaa3UdRJoeua3Ga8+iK8=;
+        b=Lq7u+pXgVrAYOyp9QOyhBBO/2CxAiwd7tsFFJhhzrPbB66dlDbijwF6jknV3iHYM+u
+         E1Kc8aMJvgs98CUQIaiYewjPmEa3aIGaryTk08rzMKYWIfe8d1cgHYWxQ4lobbnv7/mK
+         AD024X98GHIxRiB9eeYgzFWvcId4wSUt2HlzVYMilC7NtrMtiC4jZfAYiehho3J2P6iL
+         7XyzBmKJNgQCoZcMd9yvehXgscYb9+6LnfAGCzuVOw0L8T8Jzhnv/KdSIoGDn0hLEim6
+         2duUfqAvJU1icfrLfGKhH8YWROvEdQ/RAnVSc6tZpmaHxZM2XcvddXT/uOi9XY5gLx0W
+         NNvw==
+X-Forwarded-Encrypted: i=1; AL+hErGJJFR5rlNFTEvKjtoJC9NxUGU70tHN6NdZ5j6sZF0stwO0+1aZHq9DZ04leQfmSr/yCLaeMxVG5H7CbUg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwlcQ9IgN7iR2lNoWq+COomlMh0FbWFXDVYnagxixUwrvsfkYi
+	4G52Rcdh40Knby5TnXzct2tTOG5Or4gGGZ6Q+vJUW6tjUapPwMSE40e8
+X-Gm-Gg: AZFdTZcP1auOSLHTlJMN2vQaXYt5i6kBpZicVztv+UhZvwLwHUPuY+ysa+EK5ruPbWa
+	NAOr93Cqu9XuSySOSiXmw2WLFWLlVTkvlrZ8X82R1UNy0Dh8krYu/w/z47OR2zN7qqVCBh0B38h
+	Uoai/TXH93eJSxAykN6WGewvSyAijPUKPpeMcxvLLLEeMbfi8/+k3sCLzyH+hEMFuDsN4dnCYuo
+	NveO5LGIiHLSMzwBO/1psCH1VNN/kpz6W92vCdmUt5Oyo98XRyxAa8ok1zCkxqo/dTA6ysxPDKn
+	/fgukv67ZTfYCTE2YGD2ebRVukUh/ZM9uBOlV7zNj0XLMhuF1Wpo4OmKM4c8UpWdTaunTaF49j5
+	6MmRqZU5Q7KkF5+KDZ/z6Kf1ZqbBH4FM2v5Q+NPdJA4rsP4HXQmbXqtcj8hJOcCueNm/0KUxg9a
+	3WHkFpTHoNKG1mbKgYMIJTzlL3VUth5LHU2rJ1QW+YSwmTaqwaqNqoRbNLlCyOouJWCYlxGClHa
+	QHpJHYiAyrWLWLu21zbg2Yvm+wETY9GRZBboVNwREh53deKSng53JbNfML9/EWZ3A7i4UpZT3/H
+	srPvx9+/4j5VpX+L+eUnBhJpBpG3RzlP0wgn8UCWUKGNs3h15619ZywRqW0=
+X-Received: by 2002:a05:7023:c9c7:10b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1bc09484698mr1016449c88.19.1797496579156;
+        Thu, 17 Dec 2026 00:36:19 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a92e5sm16439235c88.8.2026.12.17.00.36.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 00:36:18 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Joerg Roedel <joro@8bytes.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	David Woodhouse <dwmw2@infradead.org>
+Cc: Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Fenghua Yu <fenghua.yu@intel.com>,
+	iommu@lists.linux.dev,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] iommu/vt-d: convert latency_lock to raw_spinlock_t
+Date: Thu, 17 Dec 2026 16:36:05 +0800
+Message-Id: <20261217083605.3841096-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,681 +103,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|SA1PR12MB7247:EE_
-X-MS-Office365-Filtering-Correlation-Id: 76898466-ee53-4171-cd0c-08df5c18b6e0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|10070799003|1800799024|376014|23010399003|366016|56012099006|11063799006|261009223027099003|6133799003|3023799007|921020|22082099003|18002099003|261102123227099003|261022075727099003|261022113327099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	PG45S6A5cuhgIwfh2bWGwurCs6czOZTKWkQyH+APmB4TP82D6JuF3XbCATkZ7I3Rz0MV4+wCqkcBHY8BiGX6dRhO67vLdJOMVYgcRkmc/J9pXVffUggX5r7xlSU6auSv538+23UvIyImQvgwKiyG7YVozKaUdrYy9C8YAM/9/EIv5ji4kpOifpT2kWcPzU9LhBCHhUaJZfvzQp+E4RxoePnFLlIBEpWROOLDrQ+LzCfLAdc9nh2GWvkXqvUr/jonEyJyYWi1MJT0pv0SP4fC9jc6MBH/0rdRdRj292xsxlmV5IWR9lHz1ULcebNMCYlzWUzJBZmUa7t5I+Ql+tMdQH1CjcZ7qd2X7E/SkBHGso3sbtjSHnna23ndZUmJ382qCQLL0946qNLV4FWn9WEGkmM8EM7jzp8hJ/q0Wc9WEvbhXQVKo7Xy5LOSONEUEOT6Tvu7SxY72vbceEM/gpStunOgYH4bFAgiOZFs9uqbklYURlrHTmEep6gu+ybYzL0+PANYpOU1+arpEF3LsrfIcEi1LbopMpypjSg7nDF43sD+EU8R+JMzyqN7u6vNMe2ThZktUkJkNyo9NTm7jn7fRJDLVK/CK4uRQz8O1wtCQkTkOWnM0Vdw2RPIb4bFG1SlJLryt0FBtTyi4w2OMvh0Ul8gtFESn4AfsrAbfnqQ3bjdizIH9vCQuDR/BqdjyZ1PxUunFx4jLcZdQi15heimWQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(1800799024)(376014)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(261102123227099003)(261022075727099003)(261022113327099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?b2Qxbk8wSWtQZThFNmNvTVB2SmE0ODB2REdQU3krQUQxcDFVUmluakpkTFI3?=
- =?utf-8?B?RHZBUlNnSkdJeCttZklSZDBSNXNDN2pnVzZ5NmwxcXY5bWdTQWlPTGN5c2Zr?=
- =?utf-8?B?bW9Ba0s3bDRjN1VkRzE0Vi9iN2VlbTVOaFRnVEhFRUVnbnRrbm9ld1R5ZE9s?=
- =?utf-8?B?ZnA2QnRIT3lldlZmYVFpQndtT2NUdHBLTldVdGJmVWZ4VmJ4cDNkbmdHN2dK?=
- =?utf-8?B?VkVHTVpRd3RSVkhoSVdSbThIZ282eFMyM0xwR1NHOVFJNXJKZGZzaWxGYmJ1?=
- =?utf-8?B?a1dxcGhGUERHYWN6QVFDczN1a3FKbkNnK3RTSW9wZ1Jtc0FmQ3lTL3drSmc5?=
- =?utf-8?B?bVc4Q2t1bE9LRTZFUVFhdWh6MTFaeDl4YXAxdmdQM0tFV1dIVjVUOG83TmZL?=
- =?utf-8?B?NjZuMGVNMit6akJodlJhVEhjNUZ6WHUrOGJVVFYzR2ovSEpodGdJZTRDLzE2?=
- =?utf-8?B?NVlFWnI1ZjlrUnZaWnFLR0NOczdKSmhvcXRMMzVLdVdnNXJQcHlWNDh2ZXEz?=
- =?utf-8?B?UjZJUXdzSElOQmY4SU9Uc0NDemwvcDhVQWhlcG9HZG52aFB5LzlmWWVhaUpW?=
- =?utf-8?B?a0dGUTJiUnRpWVg1NFVyNEFzdXM4RVFEaTBSMjVUejgvd1oyb0lBSHlrRUF2?=
- =?utf-8?B?ZkJVNVdHbERJaGJ2TGFxbXFYcW4weDdVL08zbnVIVVVJT2RlbmhYbE9PNE9n?=
- =?utf-8?B?N2JLbTBLMUo5ZU5KNzVUY25CY3ZuZzIvWWpjc0xDOFZ5ZXdTY0wwMTN2VGdo?=
- =?utf-8?B?WU1OS3pablBpN3FEOEtiaGhCaDYyM3hoWHpNSzRCMGY3aVFicFZrRGs0Z1d0?=
- =?utf-8?B?T3c2Q0ZYdUFmSWpaUWlhcmpNRFJKMkdXVnNJd3c0WlFXUGIvbGFQeFBOZnVv?=
- =?utf-8?B?SDF3dTVuaGNpL3pUSFY5S3B2d1FGaG1YOG1BM295OW5WT0dSSTlDa1I4OHYz?=
- =?utf-8?B?TGc1Z29td3dlK2VIMUhBNFN2TGpvWDRxOWRqdUZGQzVHTUI1N2xQUEk1eG1h?=
- =?utf-8?B?c051WGdMRExVTlowcHdvaGhYOWlmNkdyYS9NWFhwWG1DQWRCOG9icjFJeFdX?=
- =?utf-8?B?Y1lsT2lZRTY5Q1RXaDNRbW8xOGdTVWNDWGNraDNFSm56UE1ya1hIS2VDNldj?=
- =?utf-8?B?dG40RGVMTlZacDhqMFNIZlQ3Yjl1b2ppTzh1WHhOMzZjOEt3OU1BUFpQbnp0?=
- =?utf-8?B?REQ0aHZXTlZrN1NlTzdPK3lORUd6OE9MRm4wbjZUWm5ENDMvNGcxNmdNSGVj?=
- =?utf-8?B?SjBVcnRJR05zMmhCbU5oVTlxZFJaZGk1ZHdiaVNPSnc4WG80ekZhbThwSFB4?=
- =?utf-8?B?R0JScjlNaVprWlBsRVUxSDZqUTVYcTVaU0dicGJJRWxaWW9GTWRoK0RDTG1S?=
- =?utf-8?B?S3ZGeThPL1AwOW5xQnJwMytoUllNZzFxWW1CZHlnMk56Y082ajM2cURHemxY?=
- =?utf-8?B?ekZMU0Y5MUg3Z2h1T250VC9ZTnlDMGpXaE4vSXRXdHVPdjVpeTROMm1lNlc2?=
- =?utf-8?B?SXZBb0M2clQ4cGpXdnVzWmNpNFExdFd6TCt0VkFMelBIZDB6V1doTk5wREFt?=
- =?utf-8?B?TmIyeTdDL2UyVWlPU3lqejZGRGtHb0RNVERudXg1T2FadUt1RCsrWCsrdUJ0?=
- =?utf-8?B?NVZiV0VHVEZRcVBrZDVwYXZDNEVuVTIxMFpqTzVhTUx4MnJyUTF1c3I4cm5D?=
- =?utf-8?B?c01MdGhydmNwZGE5dnQ2Ukk5MFh3VVhwdUVXMEVCOHo5TGNpQXFLS2hVMHhY?=
- =?utf-8?B?THVzZmVlRUtqMWNYK2UvZ1hFdWJxeVp0TXJSd1VvaEVpcDRhQi9PLzVOektV?=
- =?utf-8?B?cUw5dWIwbEYvUDU3ME9rUUFQd0NhT0t2VmVISGljMnl0T0pSYjlrb1pKNmZr?=
- =?utf-8?B?anA2cnhoTGh2UkdmUFNpL1VzK0w5bWQxalhXQXZDNWlHbFFmZ1ovcjBJR3RC?=
- =?utf-8?B?R09hMng2empaNEJ2WWkxc0xIQzdhRDBFNElaenJpMFRsYmRacEpIdXRqTExp?=
- =?utf-8?B?Yi9rWjBNR3ZJUXdkMXFSb3pnK2dXeVBZRUFEWjkyWEtaK2VERGFabzV3Yjhx?=
- =?utf-8?B?ZzkvTU9qSytIRDRXUkxNRVkxWjNBV0tXendycURoYThpNzZzeW4wS0RQRFE4?=
- =?utf-8?B?TUYzVTQvRVpva1V3bVV5MFpVUitzUzQvdDFKVW41U0kyaXRXVU1TS1JnQTVL?=
- =?utf-8?B?QXZlZnk3RWkvM1A5YWlsRjZYTWlNOVhhbTJpMDhpVUJnNWtzaEZSSmphSFlQ?=
- =?utf-8?B?Mm5sOTJ5STE1RTYxc1lDL0hWNGtSYXVNdER3V05OOWJVeGNXaVltTjVZQnZp?=
- =?utf-8?B?NjE4WVh2QzFvMHRGQkh3Y1BTeHA4TUNhQlFuNHZvQ2dIUUpiVitIY3dKaVdj?=
- =?utf-8?Q?oF9j2CiaVDtDyrXxNO719hFXDPbpwI4VXWxTIqRhBZZLt?=
-X-MS-Exchange-AntiSpam-MessageData-1: 8RNtNgIANV9t6w==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 76898466-ee53-4171-cd0c-08df5c18b6e0
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:35:32.9216
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uj32NlEpVDvYPcgiGSmoS7FxzhEswi0+ItxuwRjrLDCvD3kSuqshrMuFzggRCKxfi22wkxjoC7BCCjrFlCyWQA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7247
+Content-Transfer-Encoding: 8bit
 
-From: John Hubbard <jhubbard@nvidia.com>
+modify_irte() and intel_free_irq_resources() hold raw_spinlock_t
+irq_2_ir_lock while calling qi_flush_iec() -> qi_submit_sync() ->
+dmar_latency_update(), which acquires latency_lock. Because latency_lock
+is a sleeping spinlock_t on PREEMPT_RT kernels, enabling DMAR latency
+monitoring and changing IRQ affinity triggers an invalid wait context bug:
 
-With the switch to the r000 GSP firmware, the GSP_INIT and GSP_SUSPEND
-GMC commands replaced the four RPC commands that the r570 boot and
-shutdown paths sent (SetSystemInfo, SetRegistry, GetGspStaticInfo and
-UnloadingGuestDriver), and the reply to GSP_INIT replaced the init-done
-event.
+  [ BUG: Invalid wait context ]
+  init/104 is trying to lock:
+  (latency_lock){....}-{3:3}, at: dmar_latency_update+0x33/0xe0
+  locks held by init/104: 3, on CPU#0:
+   #0: (sb_writers#3){.+.+}-{0:0}, at: ksys_write+0x66/0xe0
+   #1: (&irq_desc_lock_class){-.-.}-{2:2}, at: irq_set_affinity+0x29/0x60
+   #2: (irq_2_ir_lock){....}-{2:2}, at: modify_irte.isra.0+0x3f/0x160
+  Call Trace:
+   dmar_latency_update+0x33/0xe0
+   qi_submit_sync+0xb62/0xc00
+   modify_irte.isra.0+0xf8/0x160
+   intel_ir_set_affinity+0x94/0xb0
 
-Delete the unused r570 RPC commands module and its firmware payload
-wrappers.
+Convert latency_lock to raw_spinlock_t and move the GFP_ATOMIC
+perf_statistic allocation in dmar_latency_enable() outside the raw
+spinlock (callers in debugfs.c hold rcu_read_lock()). All remaining
+critical sections under latency_lock only update or format a small
+fixed-size statistics array.
 
-Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Fixes: 55ee5e67a59a ("iommu/vt-d: Add common code for dmar latency performance monitors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
- drivers/gpu/nova-core/gsp/commands.rs     |   2 -
- drivers/gpu/nova-core/gsp/commands/rpc.rs | 285 ------------------------------
- drivers/gpu/nova-core/gsp/fw/commands.rs  | 252 +-------------------------
- 3 files changed, 3 insertions(+), 536 deletions(-)
+ drivers/iommu/intel/perf.c | 38 +++++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-core/gsp/commands.rs
-index df920e3d8322..cf522a90eae4 100644
---- a/drivers/gpu/nova-core/gsp/commands.rs
-+++ b/drivers/gpu/nova-core/gsp/commands.rs
-@@ -2,8 +2,6 @@
- // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+diff --git a/drivers/iommu/intel/perf.c b/drivers/iommu/intel/perf.c
+index bec98dc..d26e6ac 100644
+--- a/drivers/iommu/intel/perf.c
++++ b/drivers/iommu/intel/perf.c
+@@ -13,7 +13,7 @@
+ #include "iommu.h"
+ #include "perf.h"
  
- pub(crate) mod gmc;
--#[expect(dead_code)]
--pub(crate) mod rpc;
+-static DEFINE_SPINLOCK(latency_lock);
++static DEFINE_RAW_SPINLOCK(latency_lock);
  
- use core::{
-     ffi::FromBytesUntilNulError,
-diff --git a/drivers/gpu/nova-core/gsp/commands/rpc.rs b/drivers/gpu/nova-core/gsp/commands/rpc.rs
-deleted file mode 100644
-index 084214d69f1f..000000000000
---- a/drivers/gpu/nova-core/gsp/commands/rpc.rs
-+++ /dev/null
-@@ -1,285 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--// SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
--
--use core::{
--    array,
--    convert::Infallible, //
--};
--
--use kernel::{
--    device,
--    pci,
--    prelude::*,
--    transmute::{
--        AsBytes,
--        FromBytes, //
--    }, //
--};
--
--use crate::{
--    gpu::Chipset,
--    gsp::{
--        cmdq::{
--            rpc::{
--                CommandToGsp,
--                MessageFromGsp, //
--            },
--            Cmdq,
--            NoReply, //
--        },
--        commands::{
--            GspStaticInfo,
--            PowerStateLevel, //
--        },
--        fw::{
--            self,
--            MsgFunction, //
--        },
--    },
--    sbuffer::SBufferIter,
--    vgpu::VgpuState, //
--};
--
--/// The `GspSetSystemInfo` command.
--pub(crate) struct SetSystemInfo<'a> {
--    pdev: &'a pci::Device<device::Bound>,
--    chipset: Chipset,
--    vgpu_state: VgpuState,
--}
--
--impl<'a> SetSystemInfo<'a> {
--    /// Creates a new `GspSetSystemInfo` command using the parameters of `pdev`.
--    pub(crate) fn new(
--        pdev: &'a pci::Device<device::Bound>,
--        chipset: Chipset,
--        vgpu_state: VgpuState,
--    ) -> Self {
--        Self {
--            pdev,
--            chipset,
--            vgpu_state,
--        }
--    }
--}
--
--impl<'a> CommandToGsp for SetSystemInfo<'a> {
--    const FUNCTION: MsgFunction = MsgFunction::GspSetSystemInfo;
--    type Command = fw::commands::GspSetSystemInfo;
--    type Reply = NoReply;
--    type InitError = Error;
--
--    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
--        Self::Command::init(self.pdev, self.chipset, self.vgpu_state)
--    }
--}
--
--struct RegistryEntry {
--    key: &'static str,
--    value: u32,
--}
--
--/// The `SetRegistry` command.
--pub(crate) struct SetRegistry {
--    entries: KVec<RegistryEntry>,
--}
--
--impl SetRegistry {
--    /// Creates a new `SetRegistry` command, using a set of hardcoded entries.
--    pub(crate) fn new(vgpu_state: VgpuState) -> Result<Self> {
--        let mut entries = KVec::new();
--
--        // RMSecBusResetEnable - enables PCI secondary bus reset
--        entries.push(
--            RegistryEntry {
--                key: "RMSecBusResetEnable",
--                value: 1,
--            },
--            GFP_KERNEL,
--        )?;
--
--        // RMForcePcieConfigSave - forces GSP-RM to preserve PCI configuration registers on
--        // any PCI reset.
--        entries.push(
--            RegistryEntry {
--                key: "RMForcePcieConfigSave",
--                value: 1,
--            },
--            GFP_KERNEL,
--        )?;
--
--        // RMDevidCheckIgnore - allows GSP-RM to boot even if the PCI dev ID is not found
--        // in the internal product name database.
--        entries.push(
--            RegistryEntry {
--                key: "RMDevidCheckIgnore",
--                value: 1,
--            },
--            GFP_KERNEL,
--        )?;
--
--        if matches!(vgpu_state, VgpuState::Enabled { .. }) {
--            // RMSetSriovMode - required when vGPU is enabled.
--            entries.push(
--                RegistryEntry {
--                    key: "RMSetSriovMode",
--                    value: 1,
--                },
--                GFP_KERNEL,
--            )?;
--        }
--
--        Ok(Self { entries })
--    }
--}
--
--impl CommandToGsp for SetRegistry {
--    const FUNCTION: MsgFunction = MsgFunction::SetRegistry;
--    type Command = fw::commands::PackedRegistryTable;
--    type Reply = NoReply;
--    type InitError = Infallible;
--
--    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
--        Self::Command::init(self.entries.len() as u32, self.size() as u32)
--    }
--
--    fn variable_payload_len(&self) -> usize {
--        let mut key_size = 0;
--        for entry in self.entries.iter() {
--            key_size += entry.key.len() + 1; // +1 for NULL terminator
--        }
--        self.entries.len() * size_of::<fw::commands::PackedRegistryEntry>() + key_size
--    }
--
--    fn init_variable_payload(
--        &self,
--        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
--    ) -> Result {
--        let string_data_start_offset = size_of::<Self::Command>()
--            + self.entries.len() * size_of::<fw::commands::PackedRegistryEntry>();
--
--        // Array for string data.
--        let mut string_data = KVec::new();
--
--        for entry in self.entries.iter() {
--            dst.write_all(
--                fw::commands::PackedRegistryEntry::new(
--                    (string_data_start_offset + string_data.len()) as u32,
--                    entry.value,
--                )
--                .as_bytes(),
--            )?;
--
--            let key_bytes = entry.key.as_bytes();
--            string_data.extend_from_slice(key_bytes, GFP_KERNEL)?;
--            string_data.push(0, GFP_KERNEL)?;
--        }
--
--        dst.write_all(string_data.as_slice())
--    }
--}
--
--/// Message type for GSP initialization done notification.
--struct GspInitDone;
--
--// SAFETY: `GspInitDone` is a zero-sized type with no bytes, therefore it
--// trivially has no uninitialized bytes.
--unsafe impl FromBytes for GspInitDone {}
--
--impl MessageFromGsp for GspInitDone {
--    const FUNCTION: MsgFunction = MsgFunction::GspInitDone;
--    type InitError = Infallible;
--    type Message = ();
--
--    fn read(
--        _msg: &Self::Message,
--        _sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError> {
--        Ok(GspInitDone)
--    }
--}
--
--/// Waits for GSP initialization to complete.
--pub(crate) fn wait_gsp_init_done(cmdq: &Cmdq<'_>) -> Result {
--    cmdq.await_rpc_msg::<GspInitDone>().map(|_| ())
--}
--
--/// The `GetGspStaticInfo` command.
--pub(crate) struct GetGspStaticInfo;
--
--impl CommandToGsp for GetGspStaticInfo {
--    const FUNCTION: MsgFunction = MsgFunction::GetGspStaticInfo;
--    type Command = fw::commands::GspStaticConfigInfo;
--    type Reply = GspStaticInfo;
--    type InitError = Infallible;
--
--    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
--        Self::Command::init_zeroed()
--    }
--}
--
--impl MessageFromGsp for GspStaticInfo {
--    const FUNCTION: MsgFunction = MsgFunction::GetGspStaticInfo;
--    type Message = fw::commands::GspStaticConfigInfo;
--    type InitError = Error;
--
--    fn read(
--        msg: &Self::Message,
--        _sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError> {
--        let mut usable_fb_regions = KVec::new();
--        for region in msg.usable_fb_regions() {
--            usable_fb_regions.push(region, GFP_KERNEL)?;
--        }
--        let total_fb_end = msg.total_fb_end().ok_or(EINVAL)?;
--
--        Ok(GspStaticInfo {
--            gpu_name: msg.gpu_name_str(),
--            gpu_short_name: msg.gpu_short_name_str(),
--            gpu_gid: msg.gpu_gid(),
--            bar1_pde_base: msg.bar1_pde_base(),
--            usable_fb_regions,
--            total_fb_end,
--        })
--    }
--}
--
--/// The `UnloadingGuestDriver` command, used to shut down the GSP.
--///
--/// Only used within the `gsp` module.
--pub(crate) struct UnloadingGuestDriver {
--    level: PowerStateLevel,
--}
--
--impl UnloadingGuestDriver {
--    /// Creates a new `UnloadingGuestDriver` command for the given [`PowerStateLevel`].
--    pub(crate) fn new(level: PowerStateLevel) -> Self {
--        Self { level }
--    }
--}
--
--impl CommandToGsp for UnloadingGuestDriver {
--    const FUNCTION: MsgFunction = MsgFunction::UnloadingGuestDriver;
--    type Command = fw::commands::UnloadingGuestDriver;
--    type Reply = UnloadingGuestDriverReply;
--    type InitError = Infallible;
--
--    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
--        fw::commands::UnloadingGuestDriver::new(self.level)
--    }
--}
--
--/// The reply from the GSP to the [`UnloadingGuestDriver`] command.
--pub(crate) struct UnloadingGuestDriverReply;
--
--impl MessageFromGsp for UnloadingGuestDriverReply {
--    const FUNCTION: MsgFunction = MsgFunction::UnloadingGuestDriver;
--    type InitError = Infallible;
--    type Message = ();
--
--    fn read(
--        _msg: &Self::Message,
--        _sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError> {
--        Ok(UnloadingGuestDriverReply)
--    }
--}
-diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
-index 725b61471862..ea570a4d5016 100644
---- a/drivers/gpu/nova-core/gsp/fw/commands.rs
-+++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
-@@ -10,14 +10,9 @@
-     alloc::ArrayVec,
-     bitfield,
-     device,
--    num::casts::IntoSafeCast,
-     page,
-     pci,
--    prelude::*,
--    transmute::{
--        AsBytes,
--        FromBytes, //
--    }, //
-+    prelude::*, //
- };
+ bool dmar_latency_enabled(struct intel_iommu *iommu, enum latency_type type)
+ {
+@@ -24,21 +24,24 @@ bool dmar_latency_enabled(struct intel_iommu *iommu, enum latency_type type)
  
- use crate::{
-@@ -35,231 +30,13 @@
-             Required,
-             TruncatingArray, //
-         },
--        GSP_PAGE_SIZE, //
-     },
-     vgpu::VgpuState, //
- };
+ int dmar_latency_enable(struct intel_iommu *iommu, enum latency_type type)
+ {
+-	struct latency_statistic *lstat;
++	struct latency_statistic *lstat, *new_lstat = NULL;
+ 	unsigned long flags;
+ 	int ret = -EBUSY;
  
--use super::r570_144 as bindings;
-+use super::bindings;
+ 	if (dmar_latency_enabled(iommu, type))
+ 		return 0;
  
--/// Payload of the `GspSetSystemInfo` command.
--#[repr(transparent)]
--pub(crate) struct GspSetSystemInfo {
--    inner: bindings::GspSystemInfo,
--}
--static_assert!(size_of::<GspSetSystemInfo>() < GSP_PAGE_SIZE);
--
--impl GspSetSystemInfo {
--    /// Builds the VF topology passed to GSP-RM as part of the system information.
--    fn build_vf_info(
--        dev: &pci::Device<device::Bound>,
--        vgpu_state: VgpuState,
--    ) -> Result<bindings::GSP_VF_INFO> {
--        let VgpuState::Enabled { total_vfs } = vgpu_state else {
--            return Ok(Zeroable::zeroed());
--        };
--
--        let sriov = dev
--            .config_space_extended()?
--            .find_ext_capability::<pci::ExtSriovRegs>()?
--            .ok_or(ENODEV)?;
--
--        let mut vf_bars = sriov.vf_bars()?;
--        let bar0 = vf_bars.next().ok_or(EINVAL)?;
--        let bar1 = vf_bars.next().ok_or(EINVAL)?;
--        let bar2 = vf_bars.next().ok_or(EINVAL)?;
--
--        Ok(bindings::GSP_VF_INFO {
--            totalVFs: u32::from(total_vfs.get()),
--            firstVFOffset: u32::from(sriov.first_vf_offset()),
--            FirstVFBar0Address: bar0.address,
--            FirstVFBar1Address: bar1.address,
--            FirstVFBar2Address: bar2.address,
--            b64bitBar0: u8::from(bar0.is_64bit),
--            b64bitBar1: u8::from(bar1.is_64bit),
--            b64bitBar2: u8::from(bar2.is_64bit),
--            ..Zeroable::zeroed()
--        })
--    }
--
--    /// Returns an in-place initializer for the `GspSetSystemInfo` command.
--    pub(crate) fn init<'a>(
--        dev: &'a pci::Device<device::Bound>,
--        chipset: Chipset,
--        vgpu_state: VgpuState,
--    ) -> impl Init<Self, Error> + 'a {
--        type InnerGspSystemInfo = bindings::GspSystemInfo;
--        let (pci_config_mirror_base, pci_config_mirror_size) = chipset
--            .pci_config_mirror_range()
--            .map_or((0, 0), |range| (range.start, range.end - range.start));
--        let init_inner = try_init!(InnerGspSystemInfo {
--            gpuPhysAddr: dev.resource_start(GpuBar::Bar0.resource_index(dev)?)?,
--            gpuPhysFbAddr: dev.resource_start(GpuBar::Bar1.resource_index(dev)?)?,
--            gpuPhysInstAddr: dev.resource_start(GpuBar::Bar2.resource_index(dev)?)?,
--            nvDomainBusDeviceFunc: u64::from(DomainBusDevice::new(dev)),
--
--            // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems wrong because
--            // TASK_SIZE is per-task. That's probably a design issue in GSP-RM though.
--            maxUserVa: (1 << 47) - 4096,
--            pciConfigMirrorBase: pci_config_mirror_base,
--            pciConfigMirrorSize: pci_config_mirror_size,
--
--            PCIDeviceID: (u32::from(dev.device_id()) << 16) | u32::from(dev.vendor_id().as_raw()),
--            PCISubDeviceID: (u32::from(dev.subsystem_device_id()) << 16)
--                | u32::from(dev.subsystem_vendor_id()),
--            PCIRevisionID: u32::from(dev.revision_id()),
--            bIsPrimary: 0,
--            bPreserveVideoMemoryAllocations: 0,
--            gspVFInfo: Self::build_vf_info(dev, vgpu_state)?,
--            ..Zeroable::init_zeroed()
--        });
--
--        try_init!(GspSetSystemInfo {
--            inner <- init_inner,
--        })
--    }
--}
--
--// SAFETY: These structs don't meet the no-padding requirements of AsBytes but
--//         that is not a problem because they are not used outside the kernel.
--unsafe impl AsBytes for GspSetSystemInfo {}
--
--// SAFETY: These structs don't meet the no-padding requirements of FromBytes but
--//         that is not a problem because they are not used outside the kernel.
--unsafe impl FromBytes for GspSetSystemInfo {}
--
--#[repr(transparent)]
--pub(crate) struct PackedRegistryEntry(bindings::PACKED_REGISTRY_ENTRY);
--
--impl PackedRegistryEntry {
--    pub(crate) fn new(offset: u32, value: u32) -> Self {
--        Self({
--            bindings::PACKED_REGISTRY_ENTRY {
--                nameOffset: offset,
--
--                // We only support DWORD types for now. Support for other types
--                // will come later if required.
--                type_: cv!(bindings::REGISTRY_TABLE_ENTRY_TYPE_DWORD),
--                __bindgen_padding_0: Default::default(),
--                data: value,
--                length: 0,
--            }
--        })
--    }
--}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for PackedRegistryEntry {}
--
--/// Payload of the `SetRegistry` command.
--#[repr(transparent)]
--pub(crate) struct PackedRegistryTable {
--    inner: bindings::PACKED_REGISTRY_TABLE,
--}
--
--impl PackedRegistryTable {
--    pub(crate) fn init(num_entries: u32, size: u32) -> impl Init<Self> {
--        type InnerPackedRegistryTable = bindings::PACKED_REGISTRY_TABLE;
--        let init_inner = init!(InnerPackedRegistryTable {
--            numEntries: num_entries,
--            size,
--            entries: Default::default()
--        });
--
--        init!(PackedRegistryTable { inner <- init_inner })
--    }
--}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for PackedRegistryTable {}
--
--// SAFETY: This struct only contains integer types for which all bit patterns
--// are valid.
--unsafe impl FromBytes for PackedRegistryTable {}
--
--/// Payload of the `GetGspStaticInfo` command and message.
--#[repr(transparent)]
--#[derive(Zeroable)]
--pub(crate) struct GspStaticConfigInfo(bindings::GspStaticConfigInfo_t);
--
--impl GspStaticConfigInfo {
--    /// Returns a bytes array containing the (hopefully) zero-terminated name of this GPU.
--    pub(crate) fn gpu_name_str(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LEN] {
--        self.0.gpuNameString
--    }
--
--    /// Returns a bytes array containing the (hopefully) zero-terminated short name of this GPU.
--    pub(crate) fn gpu_short_name_str(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LEN] {
--        self.0.gpuShortNameString
--    }
--
--    /// Returns the 16-byte SHA-1 GPU identifier supplied by GSP-RM.
--    ///
--    /// GSP-RM reports the GID in binary SHA-1 form, which occupies the first 16 bytes of the
--    /// GID info payload.
--    pub(crate) fn gpu_gid(&self) -> [u8; GspStaticInfo::GID_LEN] {
--        let mut gid = [0u8; GspStaticInfo::GID_LEN];
--        gid.copy_from_slice(&self.0.gidInfo.data[..GspStaticInfo::GID_LEN]);
--        gid
--    }
--
--    /// Returns the BAR1 Page Directory Entry base address.
--    ///
--    /// This is the root page table address for BAR1 virtual memory,
--    /// set up by GSP-RM firmware.
--    pub(crate) fn bar1_pde_base(&self) -> u64 {
--        self.0.bar1PdeBase
--    }
--
--    /// Returns an iterator over valid FB regions from GSP firmware data.
--    fn fb_regions(
--        &self,
--    ) -> impl Iterator<Item = &bindings::NV2080_CTRL_CMD_FB_GET_FB_REGION_FB_REGION_INFO> {
--        let fb_info = &self.0.fbRegionInfoParams;
--        fb_info
--            .fbRegion
--            .iter()
--            .take(fb_info.numFBRegions.into_safe_cast())
--            .filter(|reg| reg.limit >= reg.base)
--    }
--
--    /// Iterates over usable FB regions from GSP firmware data.
--    ///
--    /// Each yielded region is a [`Range<u64>`] suitable for driver memory allocation.
--    /// Usable regions are those that satisfy all the following properties:
--    /// - Are not reserved for firmware internal use.
--    /// - Are not protected (hardware-enforced access restrictions).
--    /// - Support compression (can use GPU memory compression for bandwidth).
--    /// - Support ISO (isochronous memory for display requiring guaranteed bandwidth).
--    pub(crate) fn usable_fb_regions(&self) -> impl Iterator<Item = Range<u64>> + '_ {
--        self.fb_regions().filter_map(|reg| {
--            // Filter: not reserved, not protected, supports compression and ISO.
--            if reg.reserved == 0
--                && reg.bProtected == 0
--                && reg.supportCompressed != 0
--                && reg.supportISO != 0
--            {
--                reg.limit.checked_add(1).map(|end| reg.base..end)
--            } else {
--                None
--            }
--        })
--    }
--
--    /// Computes the exclusive end of the FB physical address space.
--    pub(crate) fn total_fb_end(&self) -> Option<u64> {
--        self.fb_regions().map(|reg| reg.limit).max()?.checked_add(1)
--    }
--}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for GspStaticConfigInfo {}
--
--// SAFETY: This struct only contains integer types for which all bit patterns
--// are valid.
--unsafe impl FromBytes for GspStaticConfigInfo {}
--
--/// Power level requested to the [`UnloadingGuestDriver`] command.
-+/// Power level requested by `GSP_SUSPEND`.
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- #[repr(u32)]
- #[expect(unused)]
-@@ -299,29 +76,6 @@ fn from(level: PowerStateLevel) -> Self {
-     }
+-	spin_lock_irqsave(&latency_lock, flags);
++	if (!READ_ONCE(iommu->perf_statistic)) {
++		new_lstat = kzalloc_objs(*new_lstat, DMAR_LATENCY_NUM,
++					 GFP_ATOMIC);
++		if (!new_lstat)
++			return -ENOMEM;
++	}
++
++	raw_spin_lock_irqsave(&latency_lock, flags);
+ 	if (!iommu->perf_statistic) {
+-		iommu->perf_statistic = kzalloc_objs(*lstat, DMAR_LATENCY_NUM,
+-						     GFP_ATOMIC);
+-		if (!iommu->perf_statistic) {
+-			ret = -ENOMEM;
+-			goto unlock_out;
+-		}
++		WRITE_ONCE(iommu->perf_statistic, new_lstat);
++		new_lstat = NULL;
+ 	}
+ 
+ 	lstat = iommu->perf_statistic;
+@@ -48,8 +51,9 @@ int dmar_latency_enable(struct intel_iommu *iommu, enum latency_type type)
+ 		lstat[type].counter[COUNTS_MIN] = UINT_MAX;
+ 		ret = 0;
+ 	}
+-unlock_out:
+-	spin_unlock_irqrestore(&latency_lock, flags);
++	raw_spin_unlock_irqrestore(&latency_lock, flags);
++
++	kfree(new_lstat);
+ 
+ 	return ret;
+ }
+@@ -62,9 +66,9 @@ void dmar_latency_disable(struct intel_iommu *iommu, enum latency_type type)
+ 	if (!dmar_latency_enabled(iommu, type))
+ 		return;
+ 
+-	spin_lock_irqsave(&latency_lock, flags);
++	raw_spin_lock_irqsave(&latency_lock, flags);
+ 	memset(&lstat[type], 0, sizeof(*lstat));
+-	spin_unlock_irqrestore(&latency_lock, flags);
++	raw_spin_unlock_irqrestore(&latency_lock, flags);
  }
  
--/// Payload of the `UnloadingGuestDriver` command and message.
--#[repr(transparent)]
--#[derive(Clone, Copy, Debug, Zeroable)]
--pub(crate) struct UnloadingGuestDriver(bindings::rpc_unloading_guest_driver_v1F_07);
--
--impl UnloadingGuestDriver {
--    pub(crate) fn new(level: PowerStateLevel) -> Self {
--        Self(bindings::rpc_unloading_guest_driver_v1F_07 {
--            bInPMTransition: u8::from(level.is_power_transition()),
--            bGc6Entering: 0,
--            newLevel: level as u32,
--            ..Zeroable::zeroed()
--        })
--    }
--}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for UnloadingGuestDriver {}
--
--// SAFETY: This struct only contains integer types for which all bit patterns
--// are valid.
--unsafe impl FromBytes for UnloadingGuestDriver {}
--
- /// The host CPU architecture.
- #[derive(Clone, Copy)]
- enum HostArch {
-
+ void dmar_latency_update(struct intel_iommu *iommu, enum latency_type type, u64 latency)
+@@ -76,7 +80,7 @@ void dmar_latency_update(struct intel_iommu *iommu, enum latency_type type, u64
+ 	if (!dmar_latency_enabled(iommu, type))
+ 		return;
+ 
+-	spin_lock_irqsave(&latency_lock, flags);
++	raw_spin_lock_irqsave(&latency_lock, flags);
+ 	if (latency < 100)
+ 		lstat[type].counter[COUNTS_10e2]++;
+ 	else if (latency < 1000)
+@@ -98,7 +102,7 @@ void dmar_latency_update(struct intel_iommu *iommu, enum latency_type type, u64
+ 	lstat[type].counter[COUNTS_MAX] = max_t(u64, max, latency);
+ 	lstat[type].counter[COUNTS_SUM] += latency;
+ 	lstat[type].samples++;
+-	spin_unlock_irqrestore(&latency_lock, flags);
++	raw_spin_unlock_irqrestore(&latency_lock, flags);
+ }
+ 
+ static char *latency_counter_names[] = {
+@@ -125,7 +129,7 @@ void dmar_latency_snapshot(struct intel_iommu *iommu, char *str, size_t size)
+ 		bytes += scnprintf(str + bytes, size - bytes,
+ 				  "%s", latency_counter_names[i]);
+ 
+-	spin_lock_irqsave(&latency_lock, flags);
++	raw_spin_lock_irqsave(&latency_lock, flags);
+ 	for (i = 0; i < DMAR_LATENCY_NUM; i++) {
+ 		if (!dmar_latency_enabled(iommu, i))
+ 			continue;
+@@ -160,5 +164,5 @@ void dmar_latency_snapshot(struct intel_iommu *iommu, char *str, size_t size)
+ 					  "%12lld", val);
+ 		}
+ 	}
+-	spin_unlock_irqrestore(&latency_lock, flags);
++	raw_spin_unlock_irqrestore(&latency_lock, flags);
+ }
 -- 
-2.56.1
+2.34.1
+
 
