@@ -1,115 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521146;
-	b=Ub6OL8hrE0niBDT2LMticCFXIscwhk3WV+ffykjxUACfZsc//IX/pYlRH71h1s73wkYs
-	 4x7zhSAbgXd853+U3qFOuBSJOvZ2ooa+yHl8JhOxH+TM7poQAL/dvftZF3LRDBQp4IRnM
-	 9HtVxSYzz2///Nd6aIlP5RyPfvtoCOFxdffBGdUFcHMN7GXVbGR49DqNK0a3MGlKVVPOX
-	 KnpsQBg2QIM6Ck/3jYrjKBiWzWZecJUa0LRVe78XX1iSc1QG6eL1+lchFufku2VBx7OPN
-	 b5y65kXrKRbOIpmTDMZUUOm9E8hSaSZpgQWGkl8s8Be5kPXqYiwO+wUgV+S/JoX/S9A==
+	t=1797521148;
+	b=DtCm2THAjDhAarXCwpb4A8i4x0YFauQLU3OrSrGywA6S3StMicAU6uETll6iDdI49iw9
+	 ARSsBFYhN3f4E/71gCNSHlZiFHRcuWXGem8sOWYZPz+LuIUIAB8bAH/FW+emPrtwu63oS
+	 mkN/4fTmtcVTQl6rScLAujwNdJd6eTmLXWfwa73R/JXCSNF5EuMnyZ3A+YHGfoTBZ1Upb
+	 qZqFlvyWOUnSLGuipZmIVIDiC35IdYa10enTTMkdWIy3RS8x62a8IhCfAYIrAmo3txt16
+	 pW62XVUqimSFJeztbc19Rrfe97uy5LS+8pzd1CFYM2jN7XfVut9EQ4u8X3ASVgCfvaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521146;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=;
-	b=1JA2LShfqU4p1i/fF/mpWjuj0ruJiFUkOm9+V4BEFJPciXjAEggSgKEw4HjXYsD65bNo
-	 xQJOKTMOmPQRQm3FDispN4RS03IAbQqOnbhfT39RET1WcG5Eb8gmiykV+TEhZtniz/VrZ
-	 h5w+DL3zRFCio6kiIYV3k2a1XETU+AuvuI2YpgwrNV86qQNYndIIvvU11XCHJ4YCej1mK
-	 Yt8pEkU7nV4HZzCAyXWOWmTcJD3zhg5sdSrhPZ0a9a+mUubDwRNnTrO7yBfmvsmxUKWri
-	 cCm5JjCYNvua2/f9thMj3R8H0MMBqveqtLQoDAaYSzE136a1M6tGjSV98FJBEHfBklA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521148;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=We0jP07AEOSdkPasPQ9nRE+fOcAY2iE9RtjL+BthiM8=;
+	b=4JwUapXya/VuFeR410oQ1XDojr+S6NzR9ivyKxJnJWUJxtA2yBKIjXW5bd0TRgCAZ0Cx
+	 /gcFq8DJuB1t0Hk9Rsiiu1WMiXqWBAWrRSSQtiycX710em98HqNyjkMJmWltpYCGdX/A9
+	 URWapz9CJ9woOoeKkDAjSwhRiAPgNGnMN8OtL9xTDQDDqIDSfUvGzA7c5hhauTNXrg8TM
+	 TTKbRKPal7Yk3oP4AKiTfkQabNuF6v13rSuZCDfWACrqP8nKvnj3NEyMwGav7/rg8OPCU
+	 icf/WspNzq/ncZmtvxH5vz0WaNLl8OiFU1EweIejG9FOKReFkdO2DF4230CMKV3ZNwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=D2LbqgXd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qHCohyan;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OjnHHb6X;
+	arc=none smtp.remote-ip=95.215.58.53
+Received: from mta1.migadu.com (out-53.mta1.migadu.com [95.215.58.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF36606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A721606A336
 	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AF36606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A721606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=D2LbqgXd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qHCohyan
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id DC7287A0160
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:25:45 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 10:25:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797521145;
-	 x=1797607545; bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=; b=
-	D2LbqgXdPBgxKyw7dLyeA5xNO+5FYgoOzw0iefh+WeXqHr9cjpN/Crxs60Z5ydZU
-	nfzo9AhdXpWv/SAVg0vcGMDFaop1H7gotoAN29c/yWOtgS05K8eyIdcTiCiyDxQo
-	kYvvhqD8ujOgxF2Ub3oby+D0NqwYMijlOfBDR+gfg1CYWYc0wsZQV6BeninkjCpW
-	1pt/ujMc61VtzeyROQr5npe6vKrTE8osEzz4M6iOn03JhrIjSYBl7vpwklY8mcOD
-	e/FCWLcJ3HC5yjIDkOY36sdbgiscnh5oat6S+1+YUYjZ1isvwOjdET/Da1XXqJ2L
-	E5FW7hgepWF89R3/5CjQeQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521145; x=
-	1797607545; bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=; b=q
-	HCohyan7s6cnUpAc1Wx8smSaoD529bKr+uF5mY+pC1FW+SJZ4gRkk+jspXvOgZcx
-	GXxz7C27nPBgtmf0G/xeLs+6pejGt7ZNqRWLONWATtuyh8/BF7Cu2H6pIM54Xe+m
-	bLlWa7etwUI5hI9v2RtG9VKXtgDM/0LhY1QtD4vK5ScPLOE3cH9GwSoSyMygdYPt
-	4NagfRA4wlXbdbsXpJY32SE0m4yiSM4TSXu8Dql9WW66znqzUOWw0C2a28XTUpbb
-	QRZhbPaGr590/rJizr5Jq13OK3QWj6Tq+CjsFvUX+tSjI+HQU2RKAWcgrdjyA8WR
-	GG1qxMM3ltdgRMvbJxgfQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521145; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:swFld48115SUNtYEIM7kBMIEDpMq4fpyEGFpyeXZHBSlhoZ
-	M0naumVrT1HktYBOGbH/xT0m45c/qajxEEBMkURBPtnz+bRBbC6tRNoWWwu9NQhf
-	oFNYcgvQCMe6rcup7CslbT7AN7vNJP3OAj/IOIZxOp+b1gqQWy5Gg+nw22TTpXpy
-	u7Lb6Y+JiZQPE9518rYfM07v20eW2Vwoc9Z5cve34+3hTM/klLlI0WRNnfRkxg+M
-	PI6GfITa/9OhD99CNn3F/XB1f2dSFoUhw+kosXY90IM9Z/70XKS1SPWlb/5T6p+Z
-	jM0LBEbG4St36OJNJ2uY2vN0+ZhU/heVe7H6l/A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:HNkaE1nwsxZzk4tfqD2OasN9EybBhcin/mykO3EcMvE=:A3LbWc6JyhtrFXdRu6jYH/wMuupYG+OzCEkJDuLX5h0=;
-X-ME-Sender: <xms:-P4ja5jMNjf4IVfNymKnMNN8f6W_ud-MH_WEDIYf6wgp1PD9W9kggQ>
-    <xme:-P4ja577SAb9VO_HnANBUaLHzGVlaG-bbGLJvGMz_PdvJnin6J5HTNB-R0w1bocnC
-    ajOdq3WszDQRJjHtzeb7AdFipzpOF0ceJEFexfTuBuBkB53URYyMtSa>
-X-ME-Received: <xmr:-P4ja0n93kFdi6MWoUu-cN5Tf_Rr9e-1QBtv3auuidn51x8h-XaT4ibT03HT4eGSzTRCEeZwWSJMom3imWsiqqpazf5QGzI0>
-X-ME-Proxy-Cause: dmFkZTEcFL//uldE+VwPBSttl11nZnSsaFA3/YLQQhFCYEK51uaowGNdM/JBLTznFjFtJ6
-    PnY87Z7dBb5srJ1kvVRLXFIoewReQ6vlZ+9HgRh0TTN7JtqKZzZkhL3rspDAmjmv7wCPfF
-    OK/Yb0dGnm4f/VUJgBvl5ipvIJXrNb8z4z7HTazOYeN/kI4wwBJAisNRFWlJmYFDPK1aW1
-    iXmAPkdzIaJcyU133rwnaRCEM9fCZ8Dsl6m84hadL1nO4TDeB96nNVAH37tR8PlmxyDueu
-    HSg+ErPxUkc9aXNfOjol/kHwEjeq24fCnG3W3+kz3z5pztB4tc7immjn8/pTKyXPqGL7ft
-    rHgPiUGjMZYdCO4dvXa05VGI4clF/pZKAsI6rjXgGNu41JZ984QOey1cs2CLtBPACux+8v
-    xln8UmRSPfGJHEBtJH8CTafmKIfrYNS9SnAyOovsBgRoKM9XwAYo3VgENp5pnkowWlDx+b
-    itprupJH3F+jZDvd3veL/DcJcKZIfDBCBwIWgVWzmfUN57wRaOUvl1jfTsve9QiQrJLRlq
-    KU//5LZJ0JC2b8b0PSoLNXFsThwt1NssmW9CnFe9nRSvojFlRbnW+M/DVLjuV87Md/rxn2
-    1YGgh1bI+DwTs8D/FmldhGYY0vPsE45eU8HOU6q0zJYweBidi7B0bMcM+jtg
-X-ME-Proxy: <xmx:-P4jayNYQIR35ZKygezh0ANzI_jbQayQPWvg9rv3LbBJ6UykHUNi9A>
-    <xmx:-P4ja-qxRDRcq4tl687vsSrz_Z7d5LSJHnQavN2hA8Iaw53fZ9nQBQ>
-    <xmx:-P4jazuTK6no7DqnGhvci0bQW1lbngTZPGkaX--F1KSz32hQTST1kg>
-    <xmx:-P4ja67TAhy5bn-p6OGor9UOep_Xa18p2eV16gMy-Hg3ep6g0GTMGg>
-    <xmx:-f4ja42-YpnSu7oDLh7bmv4WDMTgFiw7qkVptoHn38qh3rrBV-f3gSLa>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 10:25:42 -0500 (EST)
-Message-ID: <89957071-eb68-4dff-9846-bcba526267d1@pobox.com>
-Date: Thu, 17 Dec 2026 07:25:40 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OjnHHb6X
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=dlMVfToAjmEiYu+K+pjqvzd2wam0xlwrfuV6rI0Uo8I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797521145; v=1; x=1798125945;
+ b=OjnHHb6XbwmkLwlxmIDm2fOfFcqnpiwQqaeRwU+Kj25g3wLtk56NXX9i+B7mEzO0y2LlfMb4
+ xCprk4sMFtL8AVKxctczitQEn+4r6nwmhQ2Yhfrt8RGYnsSAyfvW9akV3qVlg9297s43aqUWAq5
+ UlgCbtH6Tnfxg/aSpDdXMKAI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 33a96383a37f72e2;
+	Thu, 17 Dec 2026 15:25:28 +0000
+X-Mizu-Trace-ID: 33a96383a37f72e2
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: ljs@kernel.org,
+	leo.bras@arm.com,
+	maz@kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA limit
+Date: Thu, 17 Dec 2026 07:25:21 -0800
+Message-ID: <20261217152521.806062-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,50 +82,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145329.350441726@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 6:37 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.69 release.
-> There are 986 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:43 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.69-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+fault that may need new tables refills the vCPU's memcache to
+KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64, although one map
+allocates at most kvm_mmu_cache_min_pages(), 3 or fewer. Only vCPU
+destruction frees the memcache, so the rest stays allocated: up to
+2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101 VMs
+with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against 25 MiB
+of stage-2 tables in use.
 
-I tested 6.18.68 + stable-queue as of commit
-07859b74e53236b6364d6d210db8794dacc63c49 ("fix up xhci patches in 6.18").
-This includes all of the changes after 6.18.69-rc1, as of this writing.
+Size the memcaches for one map on the deepest stage-2 the host
+supports, the one for kvm_ipa_limit, so that a refill covers a map on
+any of a VM's stage-2s. A memcache's capacity can't change once it has
+been used, and with NV the vCPU's memcache also feeds the shadow
+stage-2s, which are sized from kvm_ipa_limit.
+kvm_phys_addr_ioremap()'s temporary memcache uses the same capacity.
+The pKVM hypervisor memcache and the eager split cache are unchanged.
 
-Tested on a Lenovo ThinkPad T14 Gen 1, an Apple MacBook Air 2017, and
-an arm64 virtual machine. Working well, no regressions observed.
+kvm_get_vtcr() uses at least 2 levels, and the capacity has to assume
+the same, or it would be 0 with 64 KiB pages and a 32-bit IPA limit.
+Move that minimum into stage2_pgtable_levels(), which only
+kvm_get_vtcr() used.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+With a 48-bit IPA limit, the capacity is 3 pages with 4 KiB pages and
+2 with 16 KiB and 64 KiB pages, so the memcaches on the host above hold
+at most 51 MiB instead of 986 MiB, saving at least 935 MiB. Stage-2
+faults took as long as with 40 on 4 KiB, 16 KiB and 64 KiB kernels, and
+so did block splits under dirty logging with 4 KiB pages. With 16 KiB
+and 64 KiB pages, splits were up to about 0.1 ms per VM faster with 40,
+which allocates their tables in advance and in bigger batches.
 
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Suggested-by: Leonardo Bras <leo.bras@arm.com>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+---
+This depends on Lorenzo's "KVM: arm64: Unconditionally top up the mmu
+memcache on user fault" [1]. Without it, a permission fault that has to
+install a new mapping can find the memcache empty, as it already can
+with 40, and a smaller capacity makes that easier to hit.
+
+v3 -> v4: https://lore.kernel.org/all/20261207144504.1408220-1-usama.arif@linux.dev/
+- Retitle, as the patch doesn't use kvm_mmu_cache_min_pages() (Lorenzo).
+- Move kvm_get_vtcr()'s minimum of 2 levels, and its comment, into
+  stage2_pgtable_levels() (Lorenzo).
+- State the dependency on [1] (Lorenzo).
+
+v2 -> v3: https://lore.kernel.org/all/20261130143039.867874-1-usama.arif@linux.dev/
+- One capacity per host from kvm_ipa_limit, computed at top-up, instead
+  of one per VM in struct kvm_arch (Leo).
+- Cover one map instead of two. 2x and 4x were no faster than 1x [2].
+
+[1] https://lore.kernel.org/all/20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org/
+[2] https://lore.kernel.org/all/25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev/
+---
+ arch/arm64/include/asm/stage2_pgtable.h |  6 +++++-
+ arch/arm64/kvm/hyp/pgtable.c            |  6 ------
+ arch/arm64/kvm/mmu.c                    | 17 ++++++++++++++---
+ 3 files changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/arch/arm64/include/asm/stage2_pgtable.h b/arch/arm64/include/asm/stage2_pgtable.h
+index cf57da90b5d152..40544920170250 100644
+--- a/arch/arm64/include/asm/stage2_pgtable.h
++++ b/arch/arm64/include/asm/stage2_pgtable.h
+@@ -8,6 +8,7 @@
+ #ifndef __ARM64_S2_PGTABLE_H_
+ #define __ARM64_S2_PGTABLE_H_
+ 
++#include <linux/minmax.h>
+ #include <linux/pgtable.h>
+ 
+ /*
+@@ -19,8 +20,11 @@
+  * IPA_SHIFT at stage2 expected by the hardware can be calculated using
+  * the same logic used for the (non-collapsible) stage1 page tables but for
+  * (IPA_SHIFT - 4).
++ *
++ * Use a minimum 2 level page table to prevent splitting host PMD huge pages
++ * at stage2.
+  */
+-#define stage2_pgtable_levels(ipa)	ARM64_HW_PGTABLE_LEVELS((ipa) - 4)
++#define stage2_pgtable_levels(ipa)	max(ARM64_HW_PGTABLE_LEVELS((ipa) - 4), 2)
+ #define kvm_stage2_levels(mmu)		VTCR_EL2_LVLS((mmu)->vtcr)
+ 
+ /*
+diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+index 45bb3247312c42..9fe6c0a3b09d28 100644
+--- a/arch/arm64/kvm/hyp/pgtable.c
++++ b/arch/arm64/kvm/hyp/pgtable.c
+@@ -621,13 +621,7 @@ u64 kvm_get_vtcr(u64 mmfr0, u64 mmfr1, u32 phys_shift)
+ 
+ 	vtcr |= FIELD_PREP(VTCR_EL2_PS, kvm_get_parange(mmfr0));
+ 	vtcr |= FIELD_PREP(VTCR_EL2_T0SZ, (UL(64) - phys_shift));
+-	/*
+-	 * Use a minimum 2 level page table to prevent splitting
+-	 * host PMD huge pages at stage2.
+-	 */
+ 	lvls = stage2_pgtable_levels(phys_shift);
+-	if (lvls < 2)
+-		lvls = 2;
+ 
+ 	/*
+ 	 * When LPA2 is enabled, the HW supports an extra level of translation
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index d95465b86fa626..0d5dedd5390b6d 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -994,6 +994,16 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
+ 	return 0;
+ }
+ 
++/*
++ * A memcache's capacity can't change once used, and a vCPU's memcache also
++ * feeds the shadow stage-2s, so cover a map on the deepest stage-2 the host
++ * supports: the one for kvm_ipa_limit.
++ */
++static int kvm_mmu_cache_capacity(void)
++{
++	return stage2_pgtable_levels(get_kvm_ipa_limit()) - 1;
++}
++
+ /*
+  * Assume that @pgt is valid and unlinked from the KVM MMU to free the
+  * page-table without taking the kvm_mmu_lock and without performing any
+@@ -1317,8 +1327,8 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+ 	guest_ipa &= PAGE_MASK;
+ 
+ 	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+-		ret = kvm_mmu_topup_memory_cache(&cache,
+-						 kvm_mmu_cache_min_pages(mmu));
++		ret = __kvm_mmu_topup_memory_cache(&cache, kvm_mmu_cache_capacity(),
++						   kvm_mmu_cache_min_pages(mmu));
+ 		if (ret)
+ 			break;
+ 
+@@ -1671,7 +1681,8 @@ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
+ 	int min_pages = kvm_mmu_cache_min_pages(mmu);
+ 
+ 	if (!is_protected_kvm_enabled())
+-		return kvm_mmu_topup_memory_cache(memcache, min_pages);
++		return __kvm_mmu_topup_memory_cache(memcache, kvm_mmu_cache_capacity(),
++						    min_pages);
+ 
+ 	return topup_hyp_memcache(memcache, min_pages);
+ }
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+2.53.1-Meta
+
