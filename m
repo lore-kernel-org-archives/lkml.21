@@ -1,111 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536799;
-	b=i7o5LOvrZmiqaEbSbPaNlwHKW8B2w1NKeRLO1OcQinBr4rNOL/YfcGAuGDppux1QMKbx
-	 583HBo5Ml+/6Y/arYjOv2oKNPiQPELUpOFBRzBXRuhNiU5BA0EMWyW9Qbbe+dUcUT7fHk
-	 DMVrzm6KpFNH15Sns/4ON24yervsMAIRYPXZAAs3ouWwr/cBDA3U7C2GcEPkM258nSNfb
-	 7q7+lQ1djx3ZsD8tNEigd3xw/HmziBBEBTlY/XUCwxo15GQsBFxuyXgJNrWaCzWwjjy6K
-	 S0kvJC/KZ/Hwc2RpAsXO7p4Fe+iROSRaHEiHZxBr0xIQYFx7CVyniOuV79JoZuHrU5g==
+	t=1797536801;
+	b=3VQ0bp55asRGgYVaHHX/IPW10fZOgascBTS7UXi1Apmx14OBIiQ6t58Q4Cn7kNfSbTgK
+	 SmsIxHPvTasjb4PhAYr/t6BaVNnsPbq1bCyVnZzbBR3wTLcFG1ONl/vwRQW2Cxvdsy73x
+	 qQqw5Xtw1C0LRZwQ2OgPep6DUFWcEJd728lkVeKN1MFEj+2WTSH8eBvGtNfAV92FsiqcD
+	 MeHDpoBXZMcqCeaufs5CJN+Cr8ZVi8JHjl2uc4pTryjpJWyxE2ImBDoRrJAU4HNOFW3u2
+	 2q7fnYijtYzDRir7F0X/lpfcbaZaPRwE8xXJIcuSqSU9KcQHjwbzgWtHDHQfFpKcfBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536799;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Xi2TP7Ncsn3wGTwE9SAVhrv8r7NsgyMyL7Q0fdOpz6s=;
-	b=drfYMx55QbtoD9eyaHoolXbmwwl9uswF2rN1vObFzzSOMaG1a1UcPyKDf7P32zNNxjRC
-	 JQUb/7SnSSOeJJOj1cYPuKGWqB1h+LEDvH6/W3PBdejiptPG43nLMQbuB7/JZSCbYpMHU
-	 hLpz9KtC7Nvy0oR8M4WwzyqFoDnZhiKvXaa39PSiKXifWI30d7IHx5hdkgok0jO2C4zGW
-	 2k5/JtEag3xvmHccP6IpsfJvZRAT2LCeMNhxh1+cvUxo0fUVMHz2gT6LnjYJ80t9RNoPX
-	 eORKUMI1eEN+vIp2NPCrTwIsUpnOdOBASDMMzAfkNIbn8+4l6XmbZUYywT6k4BIowJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536801;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=kw0WlrD2Ns3rhK3017m2AiibAMnvMN0rIq0Z/OOYKKU=;
+	b=QSgP7YgcQ44BgLvSvRD7DmYtjxxb7QnMgqkDX19XuGAU6zEVZerid8VJDzNVAEaTPSjD
+	 aA6wKqzFNxVTQbZWH8JpMJoBxGfo4saoWrtaU+s5nyJKIgqxh4lP7UauRx/DmkLpt900a
+	 ATdBlXyl43/LgWdxFpRVQvlVfsN58N2KlccFhBZgqrnkVqB1TRTUH8QQE9wLsufhpM24L
+	 Ys+zxfzdeScyo+WSZG25JKT8A9b3r1LzPye7s3RY8n/cu0GiHQk1Ht1OB4IpuJr841Led
+	 FI/dJyRU12psqn2xkxyAierJUNIDHS8GcAuSA5hySF/393JoThy93RgPPzOte2YIvHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BoPBtm61;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0EEItujn;
-	arc=none smtp.remote-ip=202.12.124.139
-Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=czY6X4+7;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8F1606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C8F1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F671606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F671606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BoPBtm61;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0EEItujn
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 663E113004D8
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:46:38 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 14:46:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797536797;
-	 x=1797540397; bh=Xi2TP7Ncsn3wGTwE9SAVhrv8r7NsgyMyL7Q0fdOpz6s=; b=
-	BoPBtm61GkJiYFtrHv5WMOqwo69LiMEfgsAjx21gz5OBWGFfBDVtijQYFIHyzHqX
-	ASWtEp+qoZtS/zsMrSlDRRr9KSzyQgrDwY08D28398UqG5TkpgV0trEYjkfE7KUz
-	bgy2oEcNH+24o117U7MXZUIWY5OtKfvLppjqVopkFSMnd4qbQUkEQKT8sDzQ3XcN
-	tQAxf0JW92slMMM68KtFGyMak3vrO5B1gMG3WARlgo6CIOoezOMnQmfyEsvbMGhJ
-	4t1h3xnbpuNyoFNj0NYhwDUlfxOVeziyZTozZbBCyM4XSNilK+PUOpArP0xZHdyc
-	8x4EgYHY2lP8t0N1t3y3og==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797536797; x=
-	1797540397; bh=Xi2TP7Ncsn3wGTwE9SAVhrv8r7NsgyMyL7Q0fdOpz6s=; b=0
-	EEItujndEA2wk8+3m0iFKNTd2jlT/00SdWK60dFY0akrr9qP5SI2EZtYIrQA0y3s
-	sfohGuTQDLq+6eAWNRkHcyGWAKa2+oowlgwdpn/a+HRn9sHmQc4+PNJ201q+uv4e
-	zN/lC2/+JKqDHuhkbReqKvT0I8RhAKSM360yEXGZ++fSmCoAwJxh5Lqzvolpyijg
-	u48PMi9W6cdUXtlQKZUhzRgOoScyM0ALr8sUoC0NxtqgWfJZuFoI802zo3t6R6S0
-	hl9zd2jvGKlzoLcXE1xCehnxPimZd/4y54fbyrw/YBwEaoMQMveKait0rtdtkoKF
-	53VmPIzcoptFpfcf1BVSQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797536797; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:m+iYPi2M9qnZdrWmdZRBsfX29w5b4j4O55fqmqET4pJ/0p5
-	xFWVzCRARmpNi+WhWMSAaCbCK7gg+yviBgwhsquQ2KMZ8mmlRkSSyW3gLNduU9mj
-	AKyNRDTynYoQ8tr+n6tO3s0hgV4MSuIBr0SHiNXY20ZyhZbQwg/3urKyosdb5qzu
-	/WSsSceDP7i76/Q3QkCX1hoVMGO9VIkfOpIzrARg2RvRSwerOSGY5RMhLD9QurvI
-	Ya5YufZY0vVUU+YBOgHZub/MMktVaccRwVVP8NZhnAwWHjKUCJY52Nir3SDB2aIJ
-	4IZx+tJqYe3Om3gnLrsucMGtnru6f/DOZ8LeM1w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:um12XDS47wR61+VzuvY0gbFS4JJR3S66/feKbDowXAc=:V4ossIIL5wC+RwUnm/NzW7FCa/7kD4X6L1cryDrIm9Y=;
-X-ME-Sender: <xms:HTwka67iSEVfRdy8mwUO53MTIlmRythjaDxknIYzkP4jR4Hb0kciTQ>
-    <xme:HTwka-urp7PPd5V0xYoJzLh2cUTufLB9_EegQwPhwaDSjdURKIBi0gsy7bEKUuwyX
-    MUjPFmZD6ejUUfWShyPg1cuyq7xQXygndw8MhbCVFs0708DH8yWNvM>
-X-ME-Proxy-Cause: dmFkZTEophxs3bIuStlwejR9QYki5TXpW15gE65caZxHqnVhqhdeiizppKynPGtkdvIQdP
-    BMXtPliDuN9SgADEWIPnnbVzcwsHfjs/MMo2CpfwJlJu4Wys6ISIDUFnH815Hz0Al/WY+M
-    FPu+JHqy5Lh1XTRElDmZA1m/bmA9BzJTbh3iE7kQIsBX67QWC7+n8Vp6gZhSW/F7XheLPz
-    em1zu6Em9pYdi0d+Xq3d44OLr1M6NIWDUkm/DK3+vnsnAp/hgbazv6agoGou/cf2O2ONv3
-    YMtc5s4eF8+0hGWnoCWMIoP9aO99dR/gOUEXb3ma+Gk43OcLf/Av5EOCng4+MjEFQc9XM2
-    uvV0nnJ4tgejJJj6mHMuK7hnPEnWqeFOgH3ImwDh6SVn951I3WRyZ13V79VWVP80wUI7Wp
-    r7Gx+9EUUWf9UAIL4pXSA/SSvhOa4SaGOIvQmn9D2TL5pg7Qq5xQTC4/uRbO+oBrw1JAtv
-    AWlICiGIIXbB9NeSKds7zZ4tR8Tclb8wdJNMqgfix2CzQER3VwrXimXrOigcpVVNnjNiXU
-    oxe+7a7kJFelyt5DtWPMYoGaow//pR5Jqn653OiA3NyKsZzFGEfOeBtrUeVuk6a0VLXsgL
-    MpzhRxuYFjZCRwKqYlOXpasPWrtffxB/0bCniKrf89zU1emeMYCSFcWCLTVQ
-X-ME-Proxy: <xmx:HTwkawHgErZrWWSJDXRZ1ziTQO-o8g5Fnt89_U_gm2W0E2LBH7Pedg>
-    <xmx:HTwkaySgMt5cbggNJX-xF3LJHDBhStEmFCGrJrLedcKsyz6oFIvJ0Q>
-    <xmx:HTwka1vP10bNOF2DZuTX9chKkT0tQr-c4ixyNt2w_gS17NbkbeUNFw>
-    <xmx:HTwkayJNhBcJBvS49d0BB-dEocsfGc9W3ECeXrM3UkfcW20VRu1y4A>
-    <xmx:HTwkazNfpb7HpdDuDMc_9JC2QrwIc9GsZcd6kFljEmk7RXEXm_J3_mQ8>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 8E874B6006E; Thu, 17 Dec 2026 14:46:37 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=czY6X4+7
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f53e3f1f92so7677755ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:46:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797536801; x=1798141601; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kw0WlrD2Ns3rhK3017m2AiibAMnvMN0rIq0Z/OOYKKU=;
+        b=czY6X4+7iBvDi8q4re3Ehp4+LFMQpVhQj7RyMEODy3PxWT48bodDF3cALYPwEoslX/
+         jmIEuP7/bbvaZdOBJY+mMolX/mSRpT0k5zbHpVBOyW0djdOrXV9KLQ0+0wcnApdf5ZOx
+         PoP5FD9jztyHKRo5jSaIr0d2TtcYA6QiKsGNJbc1Mons2AjlFaKemdZ6W8Q/SW/obXZh
+         aI0C9dfQc6CpM1EsQ7c8bfn3ES+dMFFjFYZED8N/0+vzIcUKNr6yXE6RITW6urTTghUV
+         HBa71QeuBk1TaMuElzMgzmPvdv2UtZFx3h8YvT7d3u6i3yT8XxHL/DoUTAhj0eJwIVAP
+         R2oQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797536801; x=1798141601;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kw0WlrD2Ns3rhK3017m2AiibAMnvMN0rIq0Z/OOYKKU=;
+        b=scF5ZzqBjP8CDHobC4iBrNFFsNPfgcfXbiSOMW9+ruUSA7yXvJD/mD7XPlyR5vgkc0
+         WVQpNbO6dHRUq8seVgrnUv4+v6TkoBIOzrhp/GlyHhsXDGMpFWmjuiyYU0Fl1SzWvMB+
+         KP+FBYXwX4Cs5ShJtrn+/7d091o4+2XUjwENa+BcAXlT3q2gQ6wT31RJXGHF0Ne+nCCQ
+         ueJaWGXi4OxHAKH0btb5eYndpWLjiSbobO/8Ythd8//1TacC0YezafCKi3VJ2BE9S5rr
+         6u+k0bhDjaantdDfJa3g5GtJjzWpuPMTPImYzb8sG1nnJYEUYRodjVj+AOzEbamxkImf
+         Zggw==
+X-Forwarded-Encrypted: i=1; AL+hErHXt5wS23WdVghdkrQpCzKz5TbMnRS7A0TP60WiNJsCiPWyEvBAlK8Mf7AWsGjFVRq1o9UyX2BlYjYi4Xs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGndfKI/ZrulyNsdETDEaFJMbPt7H0LARXaoCTSr2v9oi2syUW
+	uci1QiYWSKrGp04FiM7pfX4kqsTXgOvXBKW7UPTAmqgC/Ea+C63oJii64h/AyMHFVQ==
+X-Gm-Gg: AZFdTZdkoOOg9L47sG6HBwtGSCDrX+Xoxmc/72cbWdLTy3VQGOy0dFR7Nql3u2MXtEC
+	rFTJLGoO/bkbvF+X2dSto6AeTIiGu5wJVXcfKL5dcDFhn0GGW44Eo/A4vluTvTGUNUr7fwBF4Eq
+	PQXMTlM+ZS9oB49qVkP2GYei64aZGquF0OCxu/JnDrm1yJ1rpp46dA5ak6Ba+Z99sbqsxuRLlRN
+	y5SvVW0aLkxOrNuzqqzSJHsbzPQIGEZ+dYeBwtKSPbW/9x84pTCPBludqhBpDGgN4NaOE2tHUv1
+	UPeDi2vEZXjquFRpYwsnb0xLnnXSICutH1g1DxpY+K/B2+OiKDV9qx81FRQ+Iu7qnXoeji+tSzW
+	+aZsOLS3L0gpUBjhzQDsCxUkP2APsIAWdxgNzr5YJiaxJHMmbNPwwWVcu9gMygZVl0VL1wOJeR/
+	fZteD7JOx6ifVwPxJShUaUboWxdCE6ztfiAEWy4r86h/GdMI5xsuTijpw2Ew0oBSqvXm9qiDrCo
+	vzTrbqn1KciIZorclglbYe9tu1/Lsbj7piJJG0LSYpGfmi6k9hHW4v3+cS890xsXh8McWlRYdlM
+	McCCVwOblffvBH9Ycxmr2IwL0qlO/dtBFQFN5+tJeBkhWQNbdzsMw++jPqk+5eZt7DY7WmJzE1v
+	CVC8flpNmOg==
+X-Received: by 2002:a17:902:cec3:b0:2f5:3767:629d with SMTP id d9443c01a7336-2f5488db7eamr26995585ad.5.1797536800232;
+        Thu, 17 Dec 2026 11:46:40 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9d8a8sm80253105ad.51.2026.12.17.11.46.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:46:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,66 +88,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AChj1XitQUDN
-Date: Thu, 17 Dec 2026 14:46:17 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Miklos Szeredi" <miklos@szeredi.hu>,
- "Amir Goldstein" <amir73il@gmail.com>
-Cc: "Christian Brauner" <brauner@kernel.org>, linux-unionfs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261217-b4-ovl-fixes-v1-2-96b0ddbee4fc@bacik.io>
-In-Reply-To: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io>
-References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io>
-Subject: [PATCH 2/5] ovl: refuse chown to ids the stashed creds do not map
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 11:46:38 -0800
+Message-Id: <DNN9M5H2HD8M.1YV1OFS16DH31@google.com>
+Cc: "David Matlack" <dmatlack@google.com>, "Shuah Khan" <shuah@kernel.org>,
+ "James Houghton" <jthoughton@google.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Raghavendra Rao Ananta" <rananta@google.com>, "Simon Song"
+ <xinmengs@nvidia.com>, "Matt Evans" <matt@ozlabs.org>
+Subject: Re: [PATCH v4 2/3] vfio: selftests: Add vfio_pci_find_mem_bar()
+ helper
+From: "David Matlack" <dmatlack@google.com>
+To: "Mina Almasry" <almasrymina@google.com>, "Alex Williamson"
+ <alex@shazbot.org>, "Peter Xu" <peterx@redhat.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, <kvm@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261211190049.1029532-1-almasrymina@google.com>
+ <20261211190049.1029532-3-almasrymina@google.com>
+In-Reply-To: <20261211190049.1029532-3-almasrymina@google.com>
 
-With the override_creds mount option, chown() can give a file an owner that
-the mount's own credentials don't map.  After that nobody can chmod() or
-chown() the file through the mount anymore.
+On Fri Dec 11, 2026 at 11:00 AM PST, Mina Almasry wrote:
+> Add vfio_pci_find_mem_bar() to libvfio to locate a BAR (or range within
+> a BAR) of at least min_size bytes that behaves like ordinary memory and
+> can be safely read and written without device-specific side effects.
 
-Overlayfs uses its stashed credentials to change files in the upper layer.
-With override_creds they can come from a child user namespace, which maps
-fewer ids.  But notify_change() only checks the new owner against the user
-namespaces of the file systems, and nothing checks it against the
-credentials.
+> +static bool vfio_pci_mem_bar_verify(struct vfio_pci_device *device,
+> +				    void *vaddr, u64 size)
 
-Fix by returning -EOVERFLOW for such a uid or gid, like copy up does for a
-file that already has one.  Check it before setattr_prepare(), because that
-can remove the file's capabilities, and they'd be gone although the chown
-fails.
+Since this returns a bool, name it vfio_pci_bar_is_ram() so the name
+reads as a condition.
 
-Fixes: 539a0879de47 ("ovl: allow to specify override credentials")
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- fs/overlayfs/inode.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> +bool vfio_pci_find_mem_bar(struct vfio_pci_device *device, u64 min_size,
+> +			   struct vfio_pci_mem_bar *mem_bar);
 
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index b2cf151b10886..a95746033db45 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -23,9 +23,21 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- {
- 	int err;
- 	struct ovl_fs *ofs = OVL_FS(dentry->d_sb);
-+	struct user_namespace *fs_userns = i_user_ns(d_inode(dentry));
-+	struct user_namespace *cred_userns = ovl_creds(dentry->d_sb)->user_ns;
- 	bool full_copy_up = false;
- 	struct dentry *upperdentry;
- 
-+	/* "override_creds" can stash creds that map fewer ids than fs_userns */
-+	if ((attr->ia_valid & ATTR_UID) &&
-+	    !kuid_has_mapping(cred_userns,
-+			      from_vfsuid(idmap, fs_userns, attr->ia_vfsuid)))
-+		return -EOVERFLOW;
-+	if ((attr->ia_valid & ATTR_GID) &&
-+	    !kgid_has_mapping(cred_userns,
-+			      from_vfsgid(idmap, fs_userns, attr->ia_vfsgid)))
-+		return -EOVERFLOW;
-+
- 	err = setattr_prepare(idmap, dentry, attr);
- 	if (err)
- 		return err;
+Let's rename "mem_bar" to "ram_bar" throughout.
 
+In PCI, a "Memory BAR" is any BAR that maps memory space (as opposed to
+I/O space), which is nearly every BAR, including ones full of device
+registers. What this helper is actually looking for is a BAR backed by
+RAM that can be read and written like ordinary memory, so "mem_bar"
+reads like it would match much more than it does.
+
+(I'm the one who originally suggested the name, sorry about that!)
+
+> +	orig =3D READ_ONCE(*ptr);
+> +	for (i =3D 0; i < ARRAY_SIZE(patterns); i++) {
+> +		WRITE_ONCE(*ptr, patterns[i]);
+> +		if (READ_ONCE(*ptr) !=3D patterns[i]) {
+
+Use readl() / writel() to access the BAR instead of READ_ONCE() /
+WRITE_ONCE(), like the selftest drivers do for MMIO. Same for the BAR
+accesses in the next patch.
+
+> + * Return: true if a verified memory-backed BAR range was found, false
+> + * otherwise.
+> + */
+> +bool vfio_pci_find_mem_bar(struct vfio_pci_device *device, u64 min_size,
+> +			   struct vfio_pci_mem_bar *mem_bar)
+
+Return 0 on success and a negative errno on failure (e.g. -ENOENT if no
+matching BAR is found) instead of a bool. Use bool for functions that
+check a condition, and int for functions that do something and can fail.
