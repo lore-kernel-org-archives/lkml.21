@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516587;
-	b=rrX2jqX9v48lbH2ZORKE3PUa0KSfjkLk9noZZLbw9xlGi/kVMzzbiCTHpEcepqM+X1UL
-	 yzaLTL9/TSGmdj5fBHB3IsP/7S7Lp6F0b8jBPf+8c3ZOd8CBaEY8EHBqB89LJTySia875
-	 ovViWAbI7VhUueWTxARrvi+q9jnYBuz4Jx3xgmKHZ8uOdlb0YLcVLC5Wjw7Pe2TZgTGaw
-	 kcIadl1QjsPG7nTKWd8yXAPSmz3maBpqdK0/5c2+9gKmQR6jcrhbCUY0n4lnpFWB0IoRQ
-	 0xbTueogJGHGdF1TZHASFD7es58CN8WpuY+JzV2ISbfJFr6Q2yEbgTWda5F1v8KCPWg==
+	t=1797516653;
+	b=ftOE2MWXXXrgS9bI0HV4ukY7gncp/71DE/QcNew97Fi68VZQWNYTsqb7z7nr9WmEldOJ
+	 xqCrhi/VzPZpEasVOtU4lII4xSKA+L+ps+teSONl2/sdJ5VAKI4VMeNsEWFYk06tphdXd
+	 Uc++vnRatz5ykSpe6GebirtSoubEdDeEwtZgrwQ+veLgh3t4XOymZItfswuOLUMjJlbG2
+	 OAB5bJOSEGVf/DZchmB0IV8+8YMMFvKfoaZKG7O9FKqiJM58WsKVUN0xVkifZV8muDGqS
+	 Jce9oE+mbUX1G8tRj4/MsRsHAnytuuOFP+96aiI0JjrEZ5Vgp4HVD2CLx8i/SjDD4eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516587;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=L/gCIzPIjT5MMIl6UDQIbaa0KbmW3PYvFrv9YmUfSmc=;
-	b=i+L3hD4esoCLqX4tUJFY4dlvEsDEyur6T1boaaVqDGSo8wL1Dvq2vkfdYhpl5wDH0Sde
-	 WOPxObuZI030eRGG9AjXa2VUJ4iC5l9uWGK3dyB5QuzifF0MWcvzbNopCwoxYlEy/MpIV
-	 xCpvW+Jog2BgdOnjflR7sYw/PX2fiZux2ifghRnpsGJD0DW+pISsOR5SwDUFBXnRa+egJ
-	 xX5tkjW/gHwQorrQRNu5Z6BSY2Bafj8hZxOwx6k7svBiNPVRVIwhH1+6lSvBktQKCZJt6
-	 giClxGxHIBJE5T0S8tJEPn08EXoSZzjgVTIwByS1VsBTFdPFhdWvq6xCCJPZpWtNWxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516653;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UenvK6BOQ0bNAv2BHbtBtDsZg6tp7B1f0EKBk5muBa4=;
+	b=kHmw0xj0JX8VH008WHmCr/RtkXkocA7cbO27adeNXJbZjQQu7tLiumOneInomWHQvavd
+	 4/fq1Tv2UJkIxQ/596hrpUiDcjPwdAed2i0yhxDErjpW0F4xRMWI6oKFD64MchrNVdySh
+	 pzWfwjWyCO/qTdC7RKMDDgJcpwuvOMiZNma68+2raHxlgVu04+SDyujpmS8xdrFhhDUAw
+	 NUBEQN1BNLkNyR2CqFNOiQ2onHyV2DI7Gdna2/uZt4CHrLwJg08LX+JryckC/pmRlDLJw
+	 wtmg9MfUlvQmfQKcMhBXr+q5eCJcgxBAL0zKCYZKPROW1AfbaUaCOO0wYFqJQx67nsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.net;
-	spf=pass smtp.mailfrom=posteo.net;
-	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b="oQ/af/Di";
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P1PmCi1z;
+	arc=none smtp.remote-ip=95.215.58.251
+Received: from mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A19F606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A19F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA737606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA737606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=oQ/af/Di
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id C7883240106
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:09:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
-	s=1984.8680eb; t=1797516573;
-	bh=L/gCIzPIjT5MMIl6UDQIbaa0KbmW3PYvFrv9YmUfSmc=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=oQ/af/Di1MdrTahBuTw3p/fPqsSHK6nkvJYwRNjafP7ncx5FOJqM0czv/RRxTCWhO
-	 MtnP6fHkP9aaSawKs3UVyUcQqUEBCCiBq6AibL3cQzPiXl8REAGQECGJ/yEfzuyOf3
-	 ckqlboRdhOOGoN+r1y+BQj4EZPPfyQoHWDPkFm2GpOlFD910luVjbl2O0ZUBTQc/FQ
-	 BsGec8FCh+yXqiy7GPqYJK21KCaGALTBMzHCVzaElEMXHEiFl13zT+iXYDdG7+24He
-	 rX1PKmRtX7InQDLphZj7K2uZak0VIgSEC/1ZmGrrKZ794oRZHn6TyjSsu5EWUmBBC/
-	 sczUv28pUuVXw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jqt2N6H24z9rxK;
-	Thu, 17 Dec 2026 15:09:32 +0100 (CET)
-From: Joscha Loos <j.loos@posteo.net>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P1PmCi1z
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xqABpg4C2BcZABxz7KWCOu9YXFJOwoR1ZJJ6dVOKpO0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797516650; v=1; x=1798121450;
+ b=P1PmCi1zbo9ioUoIKEUzjqHqbfANs/PmO3wpTVHp5388PPm5ys911X+2WN39Um0K5U5ugJpl
+ /adXtqX9YA98I8HaZY4/QPIPRgNphspqSBma94hj2wyyVImk9LO3/CkNWfeAL0xCBTM0CCK1jqX
+ cilW+R3S14Xs/pmw1HUHRU8A=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 2163cee4e1bdcc2d;
+	Thu, 17 Dec 2026 14:10:50 +0000
+X-Mizu-Trace-ID: 2163cee4e1bdcc2d
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: davem@davemloft.net,
+	terrelln@fb.com,
+	dsterba@suse.com,
+	hannes@cmpxchg.org,
+	yosry@kernel.org,
+	nphamcs@gmail.com,
+	chengming.zhou@linux.dev,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	Joscha Loos <j.loos@posteo.net>
-Subject: [PATCH v3] iio: buffer-dma: reset next_dequeue when buffer is enabled
-Date: Thu, 17 Dec 2026 14:09:33 +0000
-Message-ID: <20261217140919.3562632-1-j.loos@posteo.net>
-In-Reply-To: <20261216143346.f960468d65d8c272@analog.com>
-References: <20261216143346.f960468d65d8c272@analog.com>
+	Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH] crypto: zstd - Reuse the compression context for one-shot requests
+Date: Thu, 17 Dec 2026 06:10:46 -0800
+Message-ID: <20261217141046.3875611-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,77 +74,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reading an odd number of times from a DMA buffer can lead to a
-desynchronization between which buffer is submitted and which is
-marked as next dequeue.
+zswap compresses one page per request, and every one-shot request sets
+up a new static CCtx in the per-CPU workspace. That is not free: a new
+context has no valid match finder tables, so the first compression has
+to zero them, 48 KiB for a 4 KiB page at the default level.
 
-When the buffer is created or reconfigured,
-`iio_dma_buffer_request_update()` appends each block to
-`queue->incoming` starting from block 0.
-Later when the buffer is disabled and re-enabled,
-`iio_dma_buffer_enable()` submits block 0 first, regardless of which
-block was read last. The value in `queue->fileio.next_dequeue`,
-however, is not reset and therefore depends on which buffer
-was read last.
+The next request does not need that. zstd_compress_cctx() resets the
+session and the parameters, and every new frame invalidates the
+previous frame's table entries and entropy state, so a reused context
+produces the same output as a fresh one. zram reuses its CCtx the same
+way, and this driver did too before
+commit f5ad93ffb541 ("crypto: zstd - convert to acomp").
 
-As a result, if userspace disables the buffer while `next_dequeue` is on
-any block other than the first, userspace reads stale data for one
-block-read after the next enable.
+So let's keep the CCtx after a successful one-shot request.
+Decompression builds its DCtx in the same workspace and drops it;
+streaming compression and failed requests drop it as well, to keep
+things simple. The cached pointer is only accessed under the per-CPU
+stream lock.
 
-The fix resets the `next_dequeue` to 0 before the buffer block is
-submitted.
+On a Xeon Platinum 8321HC, which lacks fast short REP STOSB and
+therefore zeroes with a store loop, paging out a 128 MiB memfd of text
+that compresses about 2.5:1 to zswap with MADV_PAGEOUT took 7% less
+CPU time: 2571 ms vs 2763 ms.
 
-Fixes: ee9ec4904695 ("iio: buffer-dma: Get rid of outgoing queue")
-Signed-off-by: Joscha Loos <j.loos@posteo.net>
+Where REP STOSB is fast, the tables are cheap to zero. In a KVM guest
+on an EPYC 9D85, compression gets only about 1.5% faster.
 
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
+ crypto/zstd.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-> So, do I understand correctly that this is the limitation of the certain
-> DMA engine?
-
-No, as far as I understand this is a core IIO DMA buffer issue,
-independent of the hardware underneath.
-
-Changes in v2:
-- Reworded my explanation to hopefully make the problem clearer.
-- Moved the reproduction notes below the --- marker.
-
-Changes in v3:
-- Moved the patch from `iio_dma_buffer_enable()` to
-  `iio_dma_buffer_request_update()`
-- Clarify comment to better reflect why we need the reset of
-  `next_dequeue`
-
-Reproduce:
- 1. Open an IIO buffer, call refill() an odd number of times
-    (e.g. 5), then close the buffer without an even-numbered refill.
- 2. Recreate the IIO buffer. This reinitializes the DMA controller,
-    which starts writing to block 0 again, but queue->fileio.next_dequeue
-    is still 1 from the previous session.
- 3. Read from the buffer: fileio returns block 1 first, which the DMA
-    controller has not yet written for this session -- buffers are
-    effectively swapped.
----
- drivers/iio/buffer/industrialio-buffer-dma.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/iio/buffer/industrialio-buffer-dma.c b/drivers/iio/buffer/industrialio-buffer-dma.c
-index 1daac23087a7..7bfde79540de 100644
---- a/drivers/iio/buffer/industrialio-buffer-dma.c
-+++ b/drivers/iio/buffer/industrialio-buffer-dma.c
-@@ -347,6 +347,12 @@ int iio_dma_buffer_request_update(struct iio_buffer *buffer)
- 	queue->fileio.block_size = size;
- 	queue->fileio.active_block = NULL;
+diff --git a/crypto/zstd.c b/crypto/zstd.c
+index 76bdaca3273305..58d208208761b4 100644
+--- a/crypto/zstd.c
++++ b/crypto/zstd.c
+@@ -48,6 +48,7 @@ static void *zstd_alloc_stream(void)
+ 	if (!ctx)
+ 		return ERR_PTR(-ENOMEM);
  
-+	/*
-+	 * The buffer blocks are inserted in the queue starting at block 0.
-+	 * Reset next_dequeue to 0 to keep them in sync.
-+	 */
-+	queue->fileio.next_dequeue = 0;
++	ctx->cctx = NULL;
+ 	ctx->params = params;
+ 	ctx->wksp_size = wksp_size;
+ 
+@@ -80,9 +81,12 @@ static int zstd_compress_one(struct acomp_req *req, struct zstd_ctx *ctx,
+ {
+ 	size_t out_len;
+ 
+-	ctx->cctx = zstd_init_cctx(ctx->wksp, ctx->wksp_size);
+-	if (!ctx->cctx)
+-		return -EINVAL;
++	/* zstd_compress_cctx() resets the session and parameters per frame. */
++	if (!ctx->cctx) {
++		ctx->cctx = zstd_init_cctx(ctx->wksp, ctx->wksp_size);
++		if (!ctx->cctx)
++			return -EINVAL;
++	}
+ 
+ 	out_len = zstd_compress_cctx(ctx->cctx, dst, req->dlen, src, req->slen,
+ 				     &ctx->params);
+@@ -185,6 +189,10 @@ static int zstd_compress(struct acomp_req *req)
+ 		total_out += (outbuf.pos - pos);
+ 
+ out:
++	/* Reuse only a successful one-shot context under the stream lock. */
++	if (ret || stream_initialized)
++		ctx->cctx = NULL;
 +
- 	scoped_guard(spinlock_irq, &queue->list_lock) {
- 		for (i = 0; i < ARRAY_SIZE(queue->fileio.blocks); i++) {
- 			block = queue->fileio.blocks[i];
+ 	if (ret)
+ 		req->dlen = 0;
+ 	else
+@@ -229,6 +237,9 @@ static int zstd_decompress(struct acomp_req *req)
+ 	s = crypto_acomp_lock_stream_bh(&zstd_streams);
+ 	ctx = s->ctx;
+ 
++	/* Both decompression paths overwrite the compression workspace. */
++	ctx->cctx = NULL;
++
+ 	ret = acomp_walk_virt(&walk, req, true);
+ 	if (ret)
+ 		goto out;
 -- 
-2.54.0
+2.53.1-Meta
 
