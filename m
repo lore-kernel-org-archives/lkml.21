@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541211;
-	b=F3/l6uCRcOr8r4+GM3mMSgTTZOas69eLwuHgRTsJ45B3u80Ve1gkJkTSRY8VJ2+nEFoZ
-	 1HKRlXx8NBLCtcS95kYrdJADEG1y+IbGbGhJApgI+8BrrYAFRGaOzxsFJOnqEl8i5NdO6
-	 HZC+q02D45DMA2SAXCHhm7mAjmMt39GSGZnCV4NkAOjKXTWg1X8utvKKIfDKdz4qfNhed
-	 Ls2ICjbyPY2Uv3d9T7xtXv0FdQIKLD/OEyeS06mDBybSfKauE8LlTI1QcOlsewGI7xW6e
-	 IZRZuarEud6bbegKW8L3iYxjwHqnW4Tp9ODw4FU2WqIUkGxItyFAv/wESX+KO7I+KHA==
+	t=1797541214;
+	b=GHz/i+KdAKSiYREWcHa6CHVNaXrVF9bCmYMkT5LzapLQr+OGQeS/Adnm/0N8XHzDs2e0
+	 fNar//nd5eJH0f82o39BqtuMzyOTwz5sIZRRyjPiZLMd6+7JLjOc45+IyX+cqqU9kV4nK
+	 z5gzAufzkmXVZLkGDsq8EBeErd0azckljyHf0qhoTy7cK9FG6exgSsTWRiPiZyw834f2j
+	 O4p7wFS7noQ8P7WgjpnV7R62jRJkLSWf1z/cafwsl00DnuTwUy/pwVdXFApHK35+7yrWh
+	 E14h65I3LNhVCvHYlHm1Qp9s/M/x1Qw62m87TxzvgBtPyzvXcqlk9CnDTWG2eYYdNow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541214;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nFrBIZJaz1h3geQ/Uil3o1tQsmr2DZr0ELCeED6AubM=;
-	b=yfX+5rxyYzSu8ju0ifx6iYuo3H5iOHJuiezzoFdZ8BUbuprdaKdBSA6FmysLPme4AVol
-	 dmZ+MxhfiwMhNSjaaEnBlaYnYap32p3yeu51rE8AZ1pI5JHRcMeTNcQzIFs6Eerx/HdYI
-	 l6KtEd552X9p33I/Bcb46eo3l/kZl6eJsfSDhoOiiyfk5To6qzCs4cFwmsT8+jHjFDD/1
-	 o7wdA0QIm8kZQ1IfU2KhnDB1m8/rTaJQg7b9T+m5sFQae9sZEioCmnjwJF17rB9G07+fq
-	 DRBcwxaG0erP2+HXZ8snrVj28qPBjnTaOFaX9OI0gM61emw5zgbQbWkgWeBahJdx4Ow==
+	bh=upQFE3CKg2KofmWfm0zxFcWs/fH7t/6cpOJAElrbylo=;
+	b=kRhvTD2d/QMW+oHGYFmYB+ESrLe/CkdpvrmrMI5F6aZ19BWBlW5/QKwtFg57pqxfqu8L
+	 yA5OaPgZfoCvWrF44xhztOF7pZGMCdn0BT1XwI8ydo0mtusK9ZjcA6iUprFq5/Ix9TyMZ
+	 xq1jyLlw9ElLiIH8GEpG9PTeToJH5/8WDucxT0v9LoGFfzpTh2Az5q8IwR1TeRD60d+Bg
+	 VAwB50+WJDlHRxZUsfU9veEbbjsW4fbZwAW7TKQKcJ1y16A/0qrv12IzYpXPHJp4h4dl6
+	 ptddysHk6BZGd7UMv+sLMv8H7nge7FE13d5dmaYMmM9Kmk1P+HUokkPSLkMlhRA2X0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lklo9j5D;
-	arc=none smtp.remote-ip=74.125.224.137
-Received: from mail-yx2-f9.google.com (mail-yx2-f9.google.com [74.125.224.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ADCZ5q9C;
+	arc=none smtp.remote-ip=74.125.224.133
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170CB606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:00:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 170CB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F36606A337
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:00:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3F36606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lklo9j5D
-Received: by mail-yx2-f9.google.com with SMTP id 00721157ae682-8b507dc8215so1837837b3.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:00:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ADCZ5q9C
+Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b7d067fa27so2220397b3.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:00:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541210; x=1798146010; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797541213; x=1798146013; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nFrBIZJaz1h3geQ/Uil3o1tQsmr2DZr0ELCeED6AubM=;
-        b=Lklo9j5D6kzteBhoo2B/ERJSCrYjWdLIQDJagceW1w1uvxALotthvZ6WTRBzSfoeZZ
-         CzALLaUAHNXl3ZFrLiYg0crMygJY2o/OhQaRIpL2/8ZwW38df74xZDKBd1jKumoGKkch
-         tF45nIXPwxYzynkOo0ZfOGBPk/5zM9G2VQR6osrcBnS27zDl9axiB8/5BJ+bhxs19B8d
-         K0YawaOsPGGuAxHCOLf90xcNHPSpOSSGOkUec1RvBFx3vq58mryE7hhtIjTrglWuEJN+
-         n+QO4BXLUJB+gITmLVrcNjafzMqWP5llo2LSZkY+fd1+gPe/OC4JnKcKWmPDd1pV2XIO
-         IqKw==
+        bh=upQFE3CKg2KofmWfm0zxFcWs/fH7t/6cpOJAElrbylo=;
+        b=ADCZ5q9C0vjwKV/jditePyyNVW5Ygnvn9zo0i9Vn8fnCWpsU6sHBCtYfx5OsIhuo7A
+         EFsJ+WUFCVzdwSs+NLjd1Rf7D8Bj+g/o/P5ByCsIC1Ur3AWuom235/KK/YDSWmFocsB2
+         ZGWk19MEIqsmGN6OE9jk/GCQXHe+gZQDQU8+vW8mHZH5nMCuHnvZdFz2lNidm0LkU0mR
+         LszXFHq+/kBNLR2jZF5f5iUOOtSHSZYxd/I/SIdjC5JfGXmqVWTt66wwgWSAYHOQOx9G
+         GODj6nL5+oSr5VQiy3Q4h3dC21vfjNdmHhDsBOWxhuYurCSYY5NCtuOo/fFXksZdrCyK
+         nytA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541210; x=1798146010;
+        d=1e100.net; s=20260707; t=1797541213; x=1798146013;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nFrBIZJaz1h3geQ/Uil3o1tQsmr2DZr0ELCeED6AubM=;
-        b=lQnd/FVgdRHRu/ffLsn2TyDOSPBDdJXHmePbX6ZxxUxjmgF8JM9YEfZQTP9b03ud0O
-         LW9unP4LqHWQNuoP1si907dUmkxIks0snWHB6jOXOZbk5LUG/hPM0QdSditL0E76ow0h
-         4vv2PpBUxiZWxRoKgjLpVmicHd7TTKC3dukEVXeqUnodIFxm7xncFQGhGKjlKoVzaiF8
-         7GFIxlwNnb67Rf4kN/QIFpvtyWXrnl2bKWW917Se3pBPzAyX+abK6WOfpmU3rH8NhscG
-         mr+Ck/31YzlV+oA6chvNvzbvxtOSjD86iv08MPAXjxCwSb2MoXrBOIKMATZdkDF67UCP
-         XU/g==
-X-Forwarded-Encrypted: i=1; AL+hErEl/vpUtbq3ZCvWSzjt2soeBJkCRkOBCD3qbQHCs8wqZ+G5RG7lxYlALzV6HUX2XbO/Sdw3k9zqfgyBXT4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3KqYNB50nGvNCvFcwrkkdzFivqHuMibFZAnc72GmDg+XgHmYs
-	uG/eIAyBj7NDxN6gX0cuuTi13aHZeR+xsOn47cvXTbMPrF0QyWaWzRQ=
-X-Gm-Gg: AZFdTZdWgDVtwfciyMHlY/8qB3EyAvSDXm1LPJeZnPaf7oFYO1B7iNHO7fb3NM9i8aV
-	xEr1iW5YZ+NhsEDfIANQo3Yk1LqmkokS6yO7rItzEu+npem1uQN6QKGjPzEaofHcuwazHAoP+/o
-	KOLLseGvF69Jhg15XCxm+YqelWfMvpwLyb2zZqYEeAQNWuHznbIjOkHOkrlDgd9QQ+uWSY3a2qo
-	5LUsKIEY5Xm2wZa6+5B28uaQrHfXwWgU6iM5MppgZgEL7I2/B7+L+FV6LOeYv0cdYAZLw2ms1/L
-	eUIhamdhLAyO6UVAG21z4B6KNOm/ExMekFa9IfNGpfOAvGu5xyKtVbI/CMZv8RhVZv6c2HqD2D0
-	GNCy7sdntb+o6981U91rbfhnuKqLvxUo8pFMI6OXZwdtmoI4BJ4DHzLQ+q0KIv4odMB0XE79Lsb
-	IdtAvIhv73FLJ7GUYRaBB2sTezV59mo/q0EiefS+7UFbmu/OGnpnZGGoyPNHsl8dY++QJKd32Ra
-	/hzF7iPyGRVEIzWI8MZQOh9DLQcWSkblyStIedaxdFI7Ht1n8/t84horca/DhBMMNiNejMdi7/O
-	LatTRwS4haJngdgumdY28NJ37yz6nZ3vGXxrqUAJXiMmUkp2V53qzc7HQ/VNFSw9YcSoze8sE7x
-	4jWdojHcOQ2R/ImTwDQ==
-X-Received: by 2002:a05:690c:c4e6:b0:8b7:31bd:5d80 with SMTP id 00721157ae682-8b7d89b96c3mr14569657b3.24.1797541210027;
-        Thu, 17 Dec 2026 13:00:10 -0800 (PST)
+        bh=upQFE3CKg2KofmWfm0zxFcWs/fH7t/6cpOJAElrbylo=;
+        b=U4KWm0xQmLbPamtiexrJPBMiBXWED914ArJGUe5jGwrQGlzz0H3mG7Kif/AKUcgX04
+         SHOxUE3Qd8ACgPjzU3t4ycU5taxr7gBkm9rZssR13Ak+ucV0ThPtMB5aim8g6n1c/CwU
+         uVYrYTQ+8ZQTCjNN5FIqdYEwiVSyiqoc0Qje0ntE9/8G/KYSiLvswa+7BLUjm+/dsfrM
+         Lpnk1w9mI8d9txPoHrzufCN/5htD3kzaJU8eDupSaEHtbfVWUteUUcSI0U8p/1w1mBvK
+         fgEoa4FZwp2/8nBMu6TeMWMSR5aa2QCaW2OHiPOIlvHff4Ji3UE6gZijy8bbhxLu/cRF
+         Xgww==
+X-Forwarded-Encrypted: i=1; AL+hErH1SN8X5iikxz3YBw825bcHIz/YgU4PyDHBTpPRbVDyqtoSXbxac2VtTXQ4VGuucx2Zph/SldOXz0CqLgc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAR/Xb54PPuhg1EUWaGmhiFnMPewiM1lGvlIi8PbD4ZaEuAsiT
+	2Fc9B6r1Ns/K4XK0ia0YB3IE1rhJlgIUinA7GknCnArKwGVcQRTXx/I=
+X-Gm-Gg: AZFdTZcT4q92FiA6tdjC4waUqiCfEoBiKUNlpseOQGuxUuY8hfwVmzCEjViHzqFXws4
+	n9rorDTjpBUUcWZRkwyPCqmXu0yGLbNyvuc8GLzVyHoeITGSeodORd27E03XGL1iCMkSQQC/EV+
+	fCeG2RYLXFh+qK2HV/dVRFnjQNbXMY+oqIwHHNAKmll3GlJFMH8PtOowbxgXz5COE+mhSpITo2B
+	qBrGvTQED10kEnqbaOQPr5BFwDW5rhn/WUpinoURolfDyvm2Z7mEWYEgKlvjdxWXPVPG0cszHLQ
+	tB/YrnELDiLyxWLel5LbqfMjoWIgERB+Sx6oY9HXPEiFpP94ItKtx9jPUL4YMzoBfRrdqxsZy2e
+	NIqbNnc864ONE5H6YXqJmr1yOqDE9iBCyKlYI6d8IpmbMMEnDDYb9kvXVZ4qLtqKrRF5mZaIU+b
+	s2Bh0gl92tEP94t8mOdorbK1F79DUVNEl5VyduEV2MaVWjx81428UN6Kfc1jjQw50XRWRC9hDTn
+	iD0xVT4UU6jIr4TrkVd7i204tdBcUJ3s3KWhoRL7ItB00NZfQClP3RecRruQXT2WgGo48jUAU6f
+	vfxGzNS6Jq2e/K0LJUAicFZBfxwzRGOMebIJLJy5OP1ULt1osci6SHhoSI1kSfVDmpNprEnzA0p
+	7XMCvmWQ0StPPinzgoWJqFNkn8ZyR0jrAWnQFMRg=
+X-Received: by 2002:a05:690c:2613:b0:8b4:e36f:4d55 with SMTP id 00721157ae682-8b7d86a7fb7mr15437997b3.4.1797541212727;
+        Thu, 17 Dec 2026 13:00:12 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8430aaasm44253857b3.9.2026.12.17.13.00.07
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8430aaasm44253857b3.9.2026.12.17.13.00.10
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 13:00:09 -0800 (PST)
+        Thu, 17 Dec 2026 13:00:12 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org,
@@ -99,9 +99,9 @@ Cc: damon@lists.linux.dev,
 	kunwu.chan@gmail.com,
 	jic23@kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [RFC PATCH v5 2/6] mm/damon: add hardware-sampled memory access reports
-Date: Thu, 17 Dec 2026 12:59:58 -0800
-Message-ID: <20261217210002.42911-3-ravis.opensrc@gmail.com>
+Subject: [RFC PATCH v5 3/6] mm/damon: add perf physical address sample producer
+Date: Thu, 17 Dec 2026 12:59:59 -0800
+Message-ID: <20261217210002.42911-4-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261217210002.42911-1-ravis.opensrc@gmail.com>
 References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
@@ -116,468 +116,650 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The report queue currently supports user-supplied address ranges with no
-way to tag reports by producer or match hardware-sampled physical byte
-ranges against a whole DAMON region.
+Perf can supply physical addresses for sampled memory accesses directly
+from hardware (such as AMD IBS) or by translating sampled linear
+addresses (such as Intel PEBS).  Add a per-instance perf sample producer
+that batches overflow samples in lock-free per-CPU SPSC rings and drains
+them into damon_submit_report() tagged with a monotonic producer ID.
+Each report carries a page-granular physical range [phys & PAGE_MASK,
+phys & PAGE_MASK + PAGE_SIZE) with report.size = 0 to mark the
+per-sample access width as unknown; consumers overlap-match on the
+range.
 
-Add DAMON_REPORT_TYPE_HW_SAMPLE along with optional producer_id and
-sample metadata (size, cpu, tid, is_write) on struct damon_report.  Add
-damon_report_exist_for_producer() to match optional non-zero producer
-IDs, and wire physical address report_made probes to pass
-filter->report_producer_id and match hw_sample reports against the
-region's physical byte range [r_start, r_end).
+Call perf_prepare_sample() in the overflow handler so derived fields
+(PERF_SAMPLE_PHYS_ADDR, PERF_SAMPLE_DATA_SRC) are populated while
+preserving PMU-supplied values.  Force wakeup_events >= 1 with
+watermark = 0 so Intel PEBS does not qualify for default large-PEBS
+batch drains that bypass the kernel overflow callback.
 
-Zero-initialize new probe filters and user reports, keep existing
-single-address user_report matching unchanged, and add a paddr KUnit
-test covering non-unit addr_unit overlap, producer_id filtering, and
-bidirectional hw_sample/user_report isolation.
+Validate physical-address mode, flags, sample_freq, sample_period, and
+reject interruptless PMUs (PERF_PMU_CAP_NO_INTERRUPT) with -EOPNOTSUPP
+before enabling.  Hold cpus_read_lock() while opening counters, allocate
+rings for all possible CPUs in single_instance mode so PMU migration
+stays lock-free in NMI context, track unmapped overflows via no_ring,
+track live counters via cpus_armed, and roll back all counters if
+any CPU open fails.
 
+Co-developed-by: Akinobu Mita <akinobu.mita@gmail.com>
+Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
 Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 ---
- Documentation/mm/damon/design.rst |   5 ++
- include/linux/damon.h             |  26 +++++++-
- mm/damon/core.c                   |  40 ++++++++++--
- mm/damon/paddr.c                  |  44 ++++++++++---
- mm/damon/sysfs.c                  |   8 ++-
- mm/damon/tests/paddr-kunit.h      | 105 ++++++++++++++++++++++++++++++
- 6 files changed, 211 insertions(+), 17 deletions(-)
+ include/linux/damon.h  |  85 +++++++++
+ mm/damon/Kconfig       |   9 +
+ mm/damon/Makefile      |   1 +
+ mm/damon/perf_source.c | 408 +++++++++++++++++++++++++++++++++++++++++
+ mm/damon/perf_source.h |  50 +++++
+ 5 files changed, 553 insertions(+)
+ create mode 100644 mm/damon/perf_source.c
+ create mode 100644 mm/damon/perf_source.h
 
-diff --git a/Documentation/mm/damon/design.rst b/Documentation/mm/damon/design.rst
-index 7c3fcd094d39..cd8f9808af40 100644
---- a/Documentation/mm/damon/design.rst
-+++ b/Documentation/mm/damon/design.rst
-@@ -468,6 +468,11 @@ Below report types are supported.
-   address range of the memory to report for.  This type of report is not
-   automatically generated and submitted to DAMON.  The user should manually
-   generate and submit each report using the interface.
-+- ``hw_sample``: Hardware-sampled memory access report.  Its range uses
-+  physical byte addresses.  Producers can tag reports with a producer ID
-+  and include access size, CPU, thread ID, and whether the access was a
-+  store.  A physical address probe can match recent overlapping reports,
-+  optionally restricted to a specific producer ID.
- 
- The data attribute probe supports the reports.  The probes can be configured to
- hit for a given memory region if a specific type of valid reports that are
 diff --git a/include/linux/damon.h b/include/linux/damon.h
-index 93adff192b2a..fd439ef2de92 100644
+index fd439ef2de92..9d51a10c60b2 100644
 --- a/include/linux/damon.h
 +++ b/include/linux/damon.h
-@@ -819,10 +819,12 @@ struct damon_intervals_goal {
-  *
-  * @DAMON_REPORT_TYPE_NONE:		Not a real report.
-  * @DAMON_REPORT_TYPE_USER_REPORT:	User-generated report.
-+ * @DAMON_REPORT_TYPE_HW_SAMPLE: Hardware-sampled memory access report.
-  */
- enum damon_report_type {
- 	DAMON_REPORT_TYPE_NONE,
- 	DAMON_REPORT_TYPE_USER_REPORT,
-+	DAMON_REPORT_TYPE_HW_SAMPLE,
+@@ -6,6 +6,7 @@
+ #ifndef _DAMON_H_
+ #define _DAMON_H_
+ 
++#include <linux/errno.h>
+ #include <linux/math64.h>
+ #include <linux/memcontrol.h>
+ #include <linux/mutex.h>
+@@ -500,6 +501,7 @@ struct damos_filter {
  };
  
- /**
-@@ -830,10 +832,20 @@ enum damon_report_type {
-  *
-  * @type:	Type of the report.
-  * @addr_range:	The address range of the memory to report for.
-+ * @size:	Access byte size when known (0 when unknown).
-+ * @producer_id:	Monotonic producer identifier (0 when untagged).
-+ * @cpu:	CPU of the sample (0 when unavailable).
-+ * @tid:	Thread ID of the sample (0 when unavailable).
-+ * @is_write:	True if the sample is known to describe a store.
-  */
- struct damon_report {
- 	enum damon_report_type type;
- 	struct damon_addr_range addr_range;
-+	unsigned long size;
-+	u64 producer_id;
-+	unsigned int cpu;
-+	pid_t tid;
-+	bool is_write;
- /* private: */
- 	/* when this report is generated */
- 	unsigned long jiffies;
-@@ -895,8 +907,10 @@ enum damon_filter_type {
-  * @memcg_id:	Memcg id of the question if @type is DAMON_FILTER_MEMCG.
-  * @range_min:	Minimum value of range arguments.
-  * @range_max:	Maximum value of range arguments.
-- * @report_type:	Type of the report, if @type is
-- *			DAMON_FILTER_TYPE_REPORT_MADE..
-+ * @report_type:		Type of the report, if @type is
-+ *				DAMON_FILTER_TYPE_REPORT_MADE.
-+ * @report_producer_id:		Optional producer identifier to match (0 for
-+ *				any producer).
-  */
- struct damon_filter {
- 	enum damon_filter_type type;
-@@ -908,7 +922,10 @@ struct damon_filter {
- 			unsigned long range_min;
- 			unsigned long range_max;
- 		};
--		enum damon_report_type report_type;
-+		struct {
-+			enum damon_report_type report_type;
-+			u64 report_producer_id;
-+		};
- 	};
- /* private: */
- 	/* Siblings list. */
-@@ -1364,6 +1381,9 @@ int damon_submit_report(struct damon_report *report);
- bool damon_report_exist(enum damon_report_type report_type,
- 		struct damon_addr_range *addr_range,
- 		unsigned long jiffies_old);
-+bool damon_report_exist_for_producer(enum damon_report_type report_type,
-+		struct damon_addr_range *addr_range,
-+		unsigned long jiffies_old, u64 producer_id);
- 
- void damon_report_access(struct damon_access_report *report);
- #ifdef CONFIG_MMU
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 911d7737c7b5..c458b88c1654 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -182,7 +182,7 @@ struct damon_filter *damon_new_filter(enum damon_filter_type type,
- {
- 	struct damon_filter *filter;
- 
--	filter = kmalloc_obj(*filter);
-+	filter = kzalloc_obj(*filter);
- 	if (!filter)
- 		return NULL;
- 	filter->type = type;
-@@ -1934,6 +1934,7 @@ static int damon_commit_filter(struct damon_filter *dst,
- 		break;
- 	case DAMON_FILTER_TYPE_REPORT_MADE:
- 		dst->report_type = src->report_type;
-+		dst->report_producer_id = src->report_producer_id;
- 		break;
- 	default:
- 		break;
-@@ -1980,6 +1981,8 @@ static int damon_commit_filters(struct damon_probe *dst,
- 			break;
- 		case DAMON_FILTER_TYPE_REPORT_MADE:
- 			new_filter->report_type = src_filter->report_type;
-+			new_filter->report_producer_id =
-+				src_filter->report_producer_id;
- 			break;
- 		default:
- 			break;
-@@ -2736,6 +2739,11 @@ int damon_submit_report(struct damon_report *report)
- 	dst_report->type = report->type;
- 	dst_report->addr_range = report->addr_range;
- 	dst_report->jiffies = report->jiffies;
-+	dst_report->size = report->size;
-+	dst_report->producer_id = report->producer_id;
-+	dst_report->cpu = report->cpu;
-+	dst_report->tid = report->tid;
-+	dst_report->is_write = report->is_write;
- 	raw_write_seqcount_end(&dst_report->seq);
- 	atomic_set_release(&queue->tail, (int)next_tail);
- 	/* cmpxchg is known to be faster than xchg */
-@@ -2744,16 +2752,18 @@ int damon_submit_report(struct damon_report *report)
- }
+ struct damon_ctx;
++struct damon_perf_producer;
+ struct damos;
  
  /**
-- * damon_report_exist() - Find if a report of a given condition exists.
-+ * damon_report_exist_for_producer() - Find if a matching report exists.
-  *
-  * @report_type:	Type of the report.
-  * @addr_range:		Address range of the report.
-  * @jiffies_old:	Oldest jiffies to find the report for.
-+ * @producer_id:	Producer ID to match, or 0 for any producer.
-  *
-- * Returns true if the report is found, false otherwise.
-+ * Returns true if a matching report is found, false otherwise.
-  */
--bool damon_report_exist(enum damon_report_type report_type,
--		struct damon_addr_range *addr_range, unsigned long jiffies_old)
-+bool damon_report_exist_for_producer(enum damon_report_type report_type,
-+		struct damon_addr_range *addr_range,
-+		unsigned long jiffies_old, u64 producer_id)
- {
- 	struct damon_report_queue *queue;
- 	unsigned int idx, nr_read, seq;
-@@ -2768,6 +2778,7 @@ bool damon_report_exist(enum damon_report_type report_type,
- 		enum damon_report_type r_type;
- 		struct damon_addr_range r_range;
- 		unsigned long r_jiffies;
-+		u64 r_producer_id;
+@@ -1274,6 +1276,89 @@ static inline unsigned long damon_sz_region(struct damon_region *r)
  
- 		if (idx)
- 			idx--;
-@@ -2779,6 +2790,7 @@ bool damon_report_exist(enum damon_report_type report_type,
- 		r_type = queue->reports[idx].type;
- 		r_range = queue->reports[idx].addr_range;
- 		r_jiffies = queue->reports[idx].jiffies;
-+		r_producer_id = queue->reports[idx].producer_id;
- 		if (read_seqcount_retry(&queue->reports[idx].seq, seq))
- 			continue;
- 
-@@ -2788,6 +2800,8 @@ bool damon_report_exist(enum damon_report_type report_type,
- 			break;
- 		if (r_type != report_type)
- 			continue;
-+		if (producer_id && r_producer_id != producer_id)
-+			continue;
- 		if (addr_range->end <= r_range.start ||
- 				r_range.end <= addr_range->start)
- 			continue;
-@@ -2797,6 +2811,22 @@ bool damon_report_exist(enum damon_report_type report_type,
- 	return found;
- }
+ #ifdef CONFIG_DAMON
  
 +/**
-+ * damon_report_exist() - Find if a report of a given condition exists.
-+ *
-+ * @report_type:	Type of the report.
-+ * @addr_range:		Address range of the report.
-+ * @jiffies_old:	Oldest jiffies to find the report for.
-+ *
-+ * Returns true if the report is found, false otherwise.
++ * struct damon_perf_producer_cfg - perf_event_attr snapshot for a producer.
++ * @type:			perf_event_attr.type.
++ * @config:			perf_event_attr.config.
++ * @config1:			perf_event_attr.config1.
++ * @config2:			perf_event_attr.config2.
++ * @sample_period:		perf_event_attr.sample_period when @freq is 0.
++ * @sample_freq:		perf_event_attr.sample_freq when @freq is 1.
++ * @sample_phys_addr:		Set to 1 to request physical address samples.
++ * @freq:			Select @sample_freq (1) or @sample_period (0).
++ * @precise_ip:			perf_event_attr.precise_ip (0..3).
++ * @wakeup_events:		perf_event_attr.wakeup_events.
++ * @exclude_kernel:		perf_event_attr.exclude_kernel (0 or 1).
++ * @exclude_hv:			perf_event_attr.exclude_hv (0 or 1).
++ * @single_instance:		Open one counter for a system-wide PMU (0 or 1).
 + */
-+bool damon_report_exist(enum damon_report_type report_type,
-+		struct damon_addr_range *addr_range, unsigned long jiffies_old)
++struct damon_perf_producer_cfg {
++	u32 type;
++	u64 config;
++	u64 config1;
++	u64 config2;
++	u64 sample_period;
++	u64 sample_freq;
++	u32 sample_phys_addr;
++	u32 freq;
++	u32 precise_ip;
++	u32 wakeup_events;
++	u32 exclude_kernel;
++	u32 exclude_hv;
++	u32 single_instance;
++};
++
++/**
++ * struct damon_perf_producer_stats - Runtime counters for a perf producer.
++ * @submit_ok:		Reports accepted by damon_submit_report().
++ * @submit_busy:	Reports rejected with -EBUSY.
++ * @submit_inval:	Reports rejected with other errors.
++ * @no_addr:		Overflow samples without a usable physical address.
++ * @no_ring:		Overflow samples on a CPU without an allocated ring.
++ * @ring_dropped:	Samples dropped because a per-CPU ring was full.
++ * @ring_hwm_max:	Peak per-CPU ring occupancy.
++ * @cpus_armed:		Number of live (non-offlined) armed perf counters.
++ */
++struct damon_perf_producer_stats {
++	long submit_ok;
++	long submit_busy;
++	long submit_inval;
++	long no_addr;
++	long no_ring;
++	unsigned long ring_dropped;
++	unsigned long ring_hwm_max;
++	int cpus_armed;
++};
++
++#ifdef CONFIG_DAMON_PERF_SOURCE
++int damon_perf_producer_arm(struct damon_perf_producer **prod,
++			    const struct damon_perf_producer_cfg *cfg,
++			    u64 producer_id);
++void damon_perf_producer_disarm(struct damon_perf_producer **prod);
++void damon_perf_producer_get_stats(struct damon_perf_producer *prod,
++				   struct damon_perf_producer_stats *stats);
++#else
++static inline int
++damon_perf_producer_arm(struct damon_perf_producer **prod,
++			const struct damon_perf_producer_cfg *cfg,
++			u64 producer_id)
 +{
-+	return damon_report_exist_for_producer(report_type, addr_range,
-+					       jiffies_old, 0);
++	return -EOPNOTSUPP;
 +}
 +
- /*
-  * Reset the aggregated monitoring results ('nr_accesses' of each region).
-  */
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index b544665c6cfb..015f5b0d6f3b 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -199,7 +199,8 @@ static void damon_pa_prep_probes(struct damon_ctx *ctx, bool set_samples)
- }
- 
- static bool damon_pa_filter_match(struct damon_filter *filter,
--		struct folio *folio, phys_addr_t pa, struct damon_ctx *ctx)
-+				  struct folio *folio, struct damon_region *r,
-+				  phys_addr_t pa, struct damon_ctx *ctx)
- {
- 	bool matched = false;
- 	struct damon_addr_range addr_range;
-@@ -218,11 +219,37 @@ static bool damon_pa_filter_match(struct damon_filter *filter,
- 			matched = damon_folio_young(folio) == false;
- 		break;
- 	case DAMON_FILTER_TYPE_REPORT_MADE:
--		addr_range.start = damon_pa_core_addr(pa, ctx->addr_unit);
--		addr_range.end = addr_range.start + 1;
--		matched = damon_report_exist(filter->report_type, &addr_range,
-+		if (filter->report_type == DAMON_REPORT_TYPE_HW_SAMPLE) {
-+			if (r) {
-+				phys_addr_t r_start, r_end;
-+
-+				r_start = damon_phys_addr(r->ar.start,
-+							  ctx->addr_unit);
-+				r_end = damon_phys_addr(r->ar.end,
-+							ctx->addr_unit);
-+				if (r_start >= ULONG_MAX)
-+					return !filter->matching;
-+				addr_range.start = r_start;
-+				addr_range.end = min_t(phys_addr_t, r_end,
-+						       ULONG_MAX);
-+				if (addr_range.end <= addr_range.start)
-+					return !filter->matching;
-+			} else {
-+				if (pa >= ULONG_MAX)
-+					return !filter->matching;
-+				addr_range.start = pa;
-+				addr_range.end = addr_range.start + 1;
-+			}
-+		} else {
-+			addr_range.start = damon_pa_core_addr(pa,
-+							      ctx->addr_unit);
-+			addr_range.end = addr_range.start + 1;
-+		}
-+		matched = damon_report_exist_for_producer(filter->report_type,
-+				&addr_range,
- 				jiffies -
--				usecs_to_jiffies(ctx->attrs.sample_interval));
-+				usecs_to_jiffies(ctx->attrs.sample_interval),
-+				filter->report_producer_id);
- 		break;
- 	default:
- 		return damon_ops_filter_match(filter, folio);
-@@ -231,13 +258,14 @@ static bool damon_pa_filter_match(struct damon_filter *filter,
- }
- 
- static bool damon_pa_filter_pass(struct folio *folio, struct damon_probe *p,
--		phys_addr_t pa, struct damon_ctx *ctx)
-+				 struct damon_region *r, phys_addr_t pa,
-+				 struct damon_ctx *ctx)
- {
- 	struct damon_filter *f;
- 	bool pass = true;
- 
- 	damon_for_each_filter(f, p) {
--		if (damon_pa_filter_match(f, folio, pa, ctx)) {
-+		if (damon_pa_filter_match(f, folio, r, pa, ctx)) {
- 			pass = f->allow;
- 			break;
- 		}
-@@ -267,7 +295,7 @@ static unsigned int damon_pa_apply_probes(struct damon_ctx *ctx,
- 					ctx->addr_unit);
- 			folio = damon_get_folio(PHYS_PFN(pa));
- 			damon_for_each_probe(p, ctx) {
--				if (damon_pa_filter_pass(folio, p, pa, ctx))
-+				if (damon_pa_filter_pass(folio, p, r, pa, ctx))
- 					r->probe_hits[i]++;
- 				i++;
- 			}
-diff --git a/mm/damon/sysfs.c b/mm/damon/sysfs.c
-index 0381a19b6dd3..246a01e831fb 100644
---- a/mm/damon/sysfs.c
-+++ b/mm/damon/sysfs.c
-@@ -1191,6 +1191,10 @@ damon_sysfs_report_type_names[] = {
- 		.type = DAMON_REPORT_TYPE_USER_REPORT,
- 		.name = "user_report",
- 	},
-+	{
-+		.type = DAMON_REPORT_TYPE_HW_SAMPLE,
-+		.name = "hw_sample",
-+	},
- };
- 
- static ssize_t filter_report_type_show(struct kobject *kobj,
-@@ -3158,6 +3162,8 @@ static ssize_t report_type_store(struct kobject *kobj,
- 
- 		type_name = &damon_sysfs_report_type_names[i];
- 		if (sysfs_streq(buf, type_name->name)) {
-+			if (type_name->type != DAMON_REPORT_TYPE_USER_REPORT)
-+				break;
- 			producer->report_type = type_name->type;
- 			ret = count;
- 			break;
-@@ -3180,7 +3186,7 @@ static ssize_t producer_state_store(struct kobject *kobj,
- {
- 	struct damon_sysfs_producer *producer = container_of(kobj,
- 			struct damon_sysfs_producer, kobj);
--	struct damon_report report;
-+	struct damon_report report = {};
- 	int err;
- 
- 	if (sysfs_streq(buf, "on")) {
-diff --git a/mm/damon/tests/paddr-kunit.h b/mm/damon/tests/paddr-kunit.h
-index 0f17c819e141..6617f15ab751 100644
---- a/mm/damon/tests/paddr-kunit.h
-+++ b/mm/damon/tests/paddr-kunit.h
-@@ -31,9 +31,114 @@ static void damon_test_pa_addr_over_4g(struct kunit *test)
- #endif
- }
- 
-+static void damon_test_pa_hw_sample_filter(struct kunit *test)
++static inline void
++damon_perf_producer_disarm(struct damon_perf_producer **prod)
 +{
-+	struct damon_ctx *ctx = damon_new_ctx();
-+	struct damon_probe *probe;
-+	struct damon_filter *filter;
-+	struct damon_region hot_r = {
-+		.ar = { .start = SZ_1M / SZ_4K, .end = SZ_2M / SZ_4K },
-+	};
-+	struct damon_region cold_r = {
-+		.ar = { .start = SZ_2M / SZ_4K, .end = SZ_4M / SZ_4K },
-+	};
-+	struct damon_region iso_hw_r = {
-+		.ar = {
-+			.start = SZ_1M + SZ_128K,
-+			.end = SZ_1M + SZ_128K + SZ_4K,
-+		},
-+	};
-+	struct damon_region iso_user_r = {
-+		.ar = { .start = SZ_8M, .end = SZ_8M + SZ_4K },
-+	};
-+	struct damon_report report = {
-+		.type = DAMON_REPORT_TYPE_HW_SAMPLE,
-+		.addr_range = {
-+			.start = SZ_1M + SZ_128K,
-+			.end = SZ_1M + SZ_128K + SZ_4K,
-+		},
-+		.size = SZ_4K,
-+		.producer_id = 7,
-+		.cpu = 1,
-+		.tid = 42,
-+		.is_write = true,
-+	};
-+	struct damon_report user_report = {
-+		.type = DAMON_REPORT_TYPE_USER_REPORT,
-+		.addr_range = { .start = SZ_8M, .end = SZ_8M + SZ_4K },
-+		.producer_id = 9,
-+	};
++}
 +
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	ctx->addr_unit = SZ_4K;
-+	ctx->attrs.sample_interval = 1000000;
++static inline void
++damon_perf_producer_get_stats(struct damon_perf_producer *prod,
++			      struct damon_perf_producer_stats *stats)
++{
++	memset(stats, 0, sizeof(*stats));
++}
++#endif
 +
-+	probe = damon_new_probe();
-+	KUNIT_ASSERT_NOT_NULL(test, probe);
-+	filter = damon_new_filter(DAMON_FILTER_TYPE_REPORT_MADE, true, true);
-+	KUNIT_ASSERT_NOT_NULL(test, filter);
-+	filter->report_type = DAMON_REPORT_TYPE_HW_SAMPLE;
-+	damon_add_filter(probe, filter);
-+	damon_add_probe(ctx, probe);
+ struct damon_prep *damon_new_prep(enum damon_prep_action action);
+ void damon_add_prep(struct damon_probe *p, struct damon_prep *prep);
+ 
+diff --git a/mm/damon/Kconfig b/mm/damon/Kconfig
+index 819cc94accf5..2a9d4c0ede4d 100644
+--- a/mm/damon/Kconfig
++++ b/mm/damon/Kconfig
+@@ -153,4 +153,13 @@ config DAMON_ACMA
+ 	  min/max memory for the system and maximum memory pressure stall time
+ 	  ratio.
+ 
++config DAMON_PERF_SOURCE
++	bool "Perf hardware sample producer"
++	depends on DAMON && PERF_EVENTS
++	help
++	  This builds the perf-based hardware memory access sample producer
++	  for DAMON.  It collects physical memory access samples from
++	  configured perf events and submits them to the DAMON report queue
++	  for use with physical-address monitoring probes.
 +
-+	KUNIT_ASSERT_EQ(test, damon_submit_report(&report), 0);
-+	/* Region overlap matches even when sampling_addr points elsewhere. */
-+	KUNIT_EXPECT_TRUE(test,
-+			  damon_pa_filter_pass(NULL, probe, &hot_r, SZ_1M,
-+					       ctx));
-+	/* Matching producer_id passes; mismatched producer_id is rejected. */
-+	filter->report_producer_id = 7;
-+	KUNIT_EXPECT_TRUE(test,
-+			  damon_pa_filter_pass(NULL, probe, &hot_r, SZ_1M,
-+					       ctx));
-+	filter->report_producer_id = 8;
-+	KUNIT_EXPECT_FALSE(test,
-+			   damon_pa_filter_pass(NULL, probe, &hot_r, SZ_1M,
-+						ctx));
-+	filter->report_producer_id = 0;
-+	/* Unreported region is rejected. */
-+	KUNIT_EXPECT_FALSE(test,
-+			   damon_pa_filter_pass(NULL, probe, &cold_r, SZ_2M,
-+						ctx));
+ endmenu
+diff --git a/mm/damon/Makefile b/mm/damon/Makefile
+index 22494754f41e..1abf6f2a5133 100644
+--- a/mm/damon/Makefile
++++ b/mm/damon/Makefile
+@@ -9,3 +9,4 @@ obj-$(CONFIG_DAMON_RECLAIM)	+= modules-common.o reclaim.o
+ obj-$(CONFIG_DAMON_LRU_SORT)	+= modules-common.o lru_sort.o
+ obj-$(CONFIG_DAMON_STAT)	+= modules-common.o stat.o
+ obj-$(CONFIG_DAMON_ACMA)	+= modules-common.o acma.o
++obj-$(CONFIG_DAMON_PERF_SOURCE)	+= perf_source.o
+diff --git a/mm/damon/perf_source.c b/mm/damon/perf_source.c
+new file mode 100644
+index 000000000000..774d642d7525
+--- /dev/null
++++ b/mm/damon/perf_source.c
+@@ -0,0 +1,408 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Collect physical memory access samples from perf for DAMON. */
++#define pr_fmt(fmt) "damon-perf-source: " fmt
++
++#include <linux/atomic.h>
++#include <linux/cpu.h>
++#include <linux/cpumask.h>
++#include <linux/damon.h>
++#include <linux/err.h>
++#include <linux/kernel.h>
++#include <linux/percpu.h>
++#include <linux/perf_event.h>
++#include <linux/slab.h>
++#include <linux/types.h>
++#include <linux/workqueue.h>
++
++#include "perf_source.h"
++
++static unsigned long dps_sample_addr(const struct perf_sample_data *data)
++{
++	if (!(data->sample_flags & PERF_SAMPLE_PHYS_ADDR) ||
++	    data->phys_addr > ULONG_MAX - PAGE_SIZE)
++		return 0;
++	return data->phys_addr;
++}
++
++static bool dps_sample_is_write(const struct perf_sample_data *data)
++{
++	return (data->sample_flags & PERF_SAMPLE_DATA_SRC) &&
++	       (data->data_src.mem_op & PERF_MEM_OP_STORE);
++}
++
++static void dps_perf_overflow(struct perf_event *event,
++			      struct perf_sample_data *data,
++			      struct pt_regs *regs)
++{
++	struct damon_perf_producer *p = event->overflow_handler_context;
++	struct dps_ring *r;
++	unsigned long phys;
++	unsigned int head, next, tail, used;
++
++	if (!p || !p->rings)
++		return;
 +
 +	/*
-+	 * Pure report-type isolation: use addr_unit == 1 so both hw_sample
-+	 * and user_report look up identical numerical ranges.
++	 * Populate derived sample fields such as PERF_SAMPLE_PHYS_ADDR (for
++	 * PMUs like Intel PEBS that provide linear addresses) and default
++	 * PERF_SAMPLE_DATA_SRC while preserving PMU-supplied values.
 +	 */
-+	ctx->addr_unit = 1;
-+	KUNIT_EXPECT_TRUE(test,
-+			  damon_pa_filter_pass(NULL, probe, &iso_hw_r,
-+					       SZ_1M + SZ_128K, ctx));
-+	filter->report_type = DAMON_REPORT_TYPE_USER_REPORT;
-+	KUNIT_EXPECT_FALSE(test,
-+			   damon_pa_filter_pass(NULL, probe, &iso_hw_r,
-+						SZ_1M + SZ_128K, ctx));
++	perf_prepare_sample(data, event, regs);
 +
-+	KUNIT_ASSERT_EQ(test, damon_submit_report(&user_report), 0);
-+	KUNIT_EXPECT_TRUE(test,
-+			  damon_pa_filter_pass(NULL, probe, &iso_user_r,
-+					       SZ_8M, ctx));
-+	filter->report_producer_id = 9;
-+	KUNIT_EXPECT_TRUE(test,
-+			  damon_pa_filter_pass(NULL, probe, &iso_user_r,
-+					       SZ_8M, ctx));
-+	filter->report_producer_id = 10;
-+	KUNIT_EXPECT_FALSE(test,
-+			   damon_pa_filter_pass(NULL, probe, &iso_user_r,
-+						SZ_8M, ctx));
-+	filter->report_producer_id = 0;
-+	filter->report_type = DAMON_REPORT_TYPE_HW_SAMPLE;
-+	KUNIT_EXPECT_FALSE(test,
-+			   damon_pa_filter_pass(NULL, probe, &iso_user_r,
-+						SZ_8M, ctx));
++	phys = dps_sample_addr(data);
++	if (!phys) {
++		atomic_long_inc(&p->no_addr);
++		return;
++	}
 +
-+	damon_destroy_ctx(ctx);
++	r = p->rings[smp_processor_id()];
++	if (!r) {
++		atomic_long_inc(&p->no_ring);
++		return;
++	}
++	head = r->head;
++	next = (head + 1) % DPS_RING_SIZE;
++	/* Pairs with smp_store_release(&r->tail) in dps_drain_one_cpu(). */
++	tail = smp_load_acquire(&r->tail);
++	if (next == tail) {
++		WRITE_ONCE(r->dropped, r->dropped + 1);
++		return;
++	}
++	r->entries[head].is_write = dps_sample_is_write(data);
++	r->entries[head].phys_addr = phys;
++	r->entries[head].cpu = smp_processor_id();
++	/* Pairs with smp_load_acquire(&r->head) in dps_drain_one_cpu(). */
++	smp_store_release(&r->head, next);
++
++	used = (next - tail) % DPS_RING_SIZE;
++	if (used > r->hwm)
++		WRITE_ONCE(r->hwm, used);
 +}
 +
- static struct kunit_case damon_paddr_test_cases[] = {
- 	KUNIT_CASE(damon_test_pa_core_addr),
- 	KUNIT_CASE(damon_test_pa_addr_over_4g),
-+	KUNIT_CASE(damon_test_pa_hw_sample_filter),
- 	{},
- };
- 
++static unsigned long dps_drain_one_cpu(struct damon_perf_producer *p, int cpu)
++{
++	struct dps_ring *r = p->rings[cpu];
++	unsigned int head, tail;
++	unsigned long drained = 0;
++
++	if (!r)
++		return 0;
++
++	/* Pairs with smp_store_release(&r->head) in dps_perf_overflow(). */
++	head = smp_load_acquire(&r->head);
++	tail = r->tail;
++
++	while (tail != head) {
++		unsigned long start = r->entries[tail].phys_addr & PAGE_MASK;
++		struct damon_report report = {
++			.type = DAMON_REPORT_TYPE_HW_SAMPLE,
++			.size = 0,
++			.producer_id = p->producer_id,
++			.addr_range = {
++				.start = start,
++				.end = start + PAGE_SIZE,
++			},
++			.cpu = r->entries[tail].cpu,
++			.is_write = r->entries[tail].is_write,
++		};
++		int rc = damon_submit_report(&report);
++
++		if (rc == 0)
++			atomic_long_inc(&p->submit_ok);
++		else if (rc == -EBUSY)
++			atomic_long_inc(&p->submit_busy);
++		else
++			atomic_long_inc(&p->submit_inval);
++
++		tail = (tail + 1) % DPS_RING_SIZE;
++		drained++;
++	}
++	/* Pairs with smp_load_acquire(&r->tail) in dps_perf_overflow(). */
++	smp_store_release(&r->tail, tail);
++	return drained;
++}
++
++static void dps_drain_work_fn(struct work_struct *work)
++{
++	struct damon_perf_producer *p =
++		container_of(to_delayed_work(work),
++			     struct damon_perf_producer, drain_work);
++	int cpu;
++
++	for_each_possible_cpu(cpu)
++		dps_drain_one_cpu(p, cpu);
++
++	if (READ_ONCE(p->armed))
++		schedule_delayed_work(&p->drain_work,
++				      msecs_to_jiffies(DPS_DRAIN_INTERVAL_MS));
++}
++
++static void dps_free_rings(struct damon_perf_producer *p)
++{
++	int cpu;
++
++	if (!p->rings)
++		return;
++	for_each_possible_cpu(cpu)
++		kfree(p->rings[cpu]);
++	kfree(p->rings);
++	p->rings = NULL;
++}
++
++static int dps_alloc_rings(struct damon_perf_producer *p)
++{
++	int cpu;
++
++	p->rings = kcalloc(nr_cpu_ids, sizeof(*p->rings), GFP_KERNEL);
++	if (!p->rings)
++		return -ENOMEM;
++
++	/*
++	 * For single_instance PMUs, allocate rings for all possible CPUs so
++	 * PMU context migration across CPUs never hits a NULL ring while
++	 * keeping each ring lock-free single-producer (the single event fires
++	 * on one CPU at a time).  For per-CPU mode, counters and rings cover
++	 * CPUs online at arm time; newly onlined CPUs require disarm/re-arm,
++	 * and any overflow on an unmapped CPU increments no_ring.
++	 */
++	for_each_possible_cpu(cpu) {
++		if (!p->single_instance && !p->events[cpu])
++			continue;
++		p->rings[cpu] = kzalloc_node(sizeof(*p->rings[cpu]),
++					     GFP_KERNEL, cpu_to_node(cpu));
++		if (!p->rings[cpu]) {
++			dps_free_rings(p);
++			return -ENOMEM;
++		}
++	}
++	return 0;
++}
++
++static void dps_release_events(struct damon_perf_producer *p)
++{
++	int cpu;
++
++	if (!p->events)
++		return;
++	for_each_possible_cpu(cpu) {
++		struct perf_event *e = p->events[cpu];
++
++		if (!e)
++			continue;
++		perf_event_disable(e);
++		perf_event_release_kernel(e);
++		p->events[cpu] = NULL;
++	}
++	kfree(p->events);
++	p->events = NULL;
++}
++
++static int dps_validate_cfg(const struct damon_perf_producer_cfg *cfg)
++{
++	if (cfg->sample_phys_addr != 1 || cfg->freq > 1 ||
++	    cfg->precise_ip > 3 || cfg->exclude_kernel > 1 ||
++	    cfg->exclude_hv > 1 || cfg->single_instance > 1)
++		return -EINVAL;
++	if (cfg->freq) {
++		if (!cfg->sample_freq ||
++		    cfg->sample_freq > sysctl_perf_event_sample_rate)
++			return -EINVAL;
++	} else {
++		if (cfg->sample_period < DPS_MIN_SAMPLE_PERIOD ||
++		    (cfg->sample_period & (1ULL << 63)))
++			return -EINVAL;
++	}
++	return 0;
++}
++
++static void dps_init_attr(struct perf_event_attr *attr,
++			  const struct damon_perf_producer_cfg *cfg)
++{
++	memset(attr, 0, sizeof(*attr));
++	attr->size = sizeof(*attr);
++	attr->type = cfg->type;
++	attr->config = cfg->config;
++	attr->config1 = cfg->config1;
++	attr->config2 = cfg->config2;
++	if (cfg->freq) {
++		attr->freq = 1;
++		attr->sample_freq = cfg->sample_freq;
++	} else {
++		attr->sample_period = cfg->sample_period;
++	}
++	attr->sample_type = PERF_SAMPLE_PHYS_ADDR | PERF_SAMPLE_DATA_SRC;
++	attr->precise_ip = cfg->precise_ip;
++	/*
++	 * Ensure wakeup_events >= 1 with watermark = 0 so Intel PEBS does not
++	 * enable PERF_X86_EVENT_LARGE_PEBS and bypass dps_perf_overflow() via
++	 * direct perf_event_output().
++	 */
++	attr->watermark = 0;
++	attr->wakeup_events = cfg->wakeup_events ? : 1;
++	attr->exclude_kernel = cfg->exclude_kernel;
++	attr->exclude_hv = cfg->exclude_hv;
++	attr->disabled = 1;
++}
++
++int damon_perf_producer_arm(struct damon_perf_producer **prod,
++			    const struct damon_perf_producer_cfg *cfg,
++			    u64 producer_id)
++{
++	struct perf_event_attr attr;
++	struct damon_perf_producer *p;
++	int cpu, armed = 0, err = 0;
++
++	if (*prod)
++		return -EBUSY;
++
++	err = dps_validate_cfg(cfg);
++	if (err)
++		return err;
++
++	p = kzalloc_obj(*p, GFP_KERNEL);
++	if (!p)
++		return -ENOMEM;
++
++	p->producer_id = producer_id;
++	p->single_instance = !!cfg->single_instance;
++	INIT_DELAYED_WORK(&p->drain_work, dps_drain_work_fn);
++
++	p->events = kcalloc(nr_cpu_ids, sizeof(*p->events), GFP_KERNEL);
++	if (!p->events) {
++		err = -ENOMEM;
++		goto err_free_p;
++	}
++
++	dps_init_attr(&attr, cfg);
++
++	cpus_read_lock();
++	if (p->single_instance) {
++		struct perf_event *e;
++
++		cpu = cpumask_first(cpu_online_mask);
++		if (cpu >= nr_cpu_ids) {
++			err = -ENODEV;
++		} else {
++			e = perf_event_create_kernel_counter(&attr, cpu, NULL,
++							     dps_perf_overflow,
++							     p);
++			if (IS_ERR(e)) {
++				err = PTR_ERR(e);
++			} else if (e->pmu->capabilities &
++				   PERF_PMU_CAP_NO_INTERRUPT) {
++				perf_event_release_kernel(e);
++				err = -EOPNOTSUPP;
++			} else {
++				p->single_cpu = (e->cpu >= 0 &&
++						 e->cpu < nr_cpu_ids) ?
++						e->cpu : cpu;
++				p->events[p->single_cpu] = e;
++				armed = 1;
++			}
++		}
++	} else {
++		for_each_online_cpu(cpu) {
++			struct perf_event *e;
++
++			e = perf_event_create_kernel_counter(&attr, cpu, NULL,
++							     dps_perf_overflow,
++							     p);
++			if (IS_ERR(e)) {
++				err = PTR_ERR(e);
++				break;
++			}
++			if (e->pmu->capabilities & PERF_PMU_CAP_NO_INTERRUPT) {
++				perf_event_release_kernel(e);
++				err = -EOPNOTSUPP;
++				break;
++			}
++			p->events[cpu] = e;
++			armed++;
++		}
++	}
++	if (!err && armed)
++		err = dps_alloc_rings(p);
++	if (!err && armed) {
++		WRITE_ONCE(p->armed, true);
++		for_each_possible_cpu(cpu) {
++			if (p->events[cpu])
++				perf_event_enable(p->events[cpu]);
++		}
++	}
++	cpus_read_unlock();
++
++	if (err || !armed) {
++		dps_release_events(p);
++		dps_free_rings(p);
++		err = err ? err : -ENODEV;
++		goto err_free_p;
++	}
++
++	schedule_delayed_work(&p->drain_work,
++			      msecs_to_jiffies(DPS_DRAIN_INTERVAL_MS));
++
++	*prod = p;
++	pr_debug("producer %llu armed on %d CPUs (type=%u config=0x%llx)\n",
++		 producer_id, armed, cfg->type, cfg->config);
++	return 0;
++
++err_free_p:
++	kfree(p);
++	return err;
++}
++
++void damon_perf_producer_disarm(struct damon_perf_producer **prod)
++{
++	struct damon_perf_producer *p = *prod;
++	int cpu;
++
++	if (!p)
++		return;
++	*prod = NULL;
++	WRITE_ONCE(p->armed, false);
++	dps_release_events(p);
++	cancel_delayed_work_sync(&p->drain_work);
++	if (p->rings) {
++		for_each_possible_cpu(cpu)
++			dps_drain_one_cpu(p, cpu);
++		dps_free_rings(p);
++	}
++	kfree(p);
++}
++
++void damon_perf_producer_get_stats(struct damon_perf_producer *prod,
++				   struct damon_perf_producer_stats *stats)
++{
++	int cpu;
++
++	memset(stats, 0, sizeof(*stats));
++	if (!prod)
++		return;
++	stats->submit_ok = atomic_long_read(&prod->submit_ok);
++	stats->submit_busy = atomic_long_read(&prod->submit_busy);
++	stats->submit_inval = atomic_long_read(&prod->submit_inval);
++	stats->no_addr = atomic_long_read(&prod->no_addr);
++	stats->no_ring = atomic_long_read(&prod->no_ring);
++	if (prod->events) {
++		for_each_possible_cpu(cpu) {
++			struct perf_event *e = prod->events[cpu];
++
++			if (e && READ_ONCE(e->state) >=
++			    PERF_EVENT_STATE_INACTIVE)
++				stats->cpus_armed++;
++		}
++	}
++	if (!prod->rings)
++		return;
++	for_each_possible_cpu(cpu) {
++		struct dps_ring *r = prod->rings[cpu];
++		unsigned int hwm;
++
++		if (!r)
++			continue;
++		hwm = READ_ONCE(r->hwm);
++		stats->ring_dropped += READ_ONCE(r->dropped);
++		if (hwm > stats->ring_hwm_max)
++			stats->ring_hwm_max = hwm;
++	}
++}
+diff --git a/mm/damon/perf_source.h b/mm/damon/perf_source.h
+new file mode 100644
+index 000000000000..31f50508b191
+--- /dev/null
++++ b/mm/damon/perf_source.h
+@@ -0,0 +1,50 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Internal definitions for the DAMON perf sample producer. */
++#ifndef _DAMON_PERF_SOURCE_H
++#define _DAMON_PERF_SOURCE_H
++
++#include <linux/atomic.h>
++#include <linux/cpumask.h>
++#include <linux/damon.h>
++#include <linux/perf_event.h>
++#include <linux/types.h>
++#include <linux/workqueue.h>
++
++#define DPS_RING_SIZE		4096
++#define DPS_DRAIN_INTERVAL_MS	20
++#define DPS_MIN_SAMPLE_PERIOD	1000ULL
++
++struct dps_ring_entry {
++	phys_addr_t phys_addr;
++	unsigned int cpu;
++	bool is_write;
++};
++
++/*
++ * Per-CPU SPSC ring: NMI overflow is the single producer and drain_work is
++ * the single consumer.  head advances on produce and tail on drain.
++ */
++struct dps_ring {
++	struct dps_ring_entry entries[DPS_RING_SIZE];
++	unsigned int head;
++	unsigned int tail;
++	unsigned int hwm;
++	unsigned long dropped;
++};
++
++struct damon_perf_producer {
++	u64 producer_id;
++	struct perf_event **events;
++	struct dps_ring **rings;
++	struct delayed_work drain_work;
++	bool armed;
++	bool single_instance;
++	int single_cpu;
++	atomic_long_t submit_ok;
++	atomic_long_t submit_busy;
++	atomic_long_t submit_inval;
++	atomic_long_t no_addr;
++	atomic_long_t no_ring;
++};
++
++#endif /* _DAMON_PERF_SOURCE_H */
 -- 
 2.54.0 (Apple Git-157)
 
