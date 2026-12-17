@@ -1,65 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524799;
-	b=qOZlyOLjtnOD0S5q1rophAxJ25lCVgu6HTTFACIW+tgbx5dXxoOYn3cRldhY6UGhZQCQ
-	 TnNyJEsS9lLZeHNcziysIT9MAlg6aB030N9CVcnXnJtMfPlgekJtmB0mha9lMGn5CpIZ7
-	 7YqhhARd/6is7iWDFCiiyLwuPdut4uN+JpHmAjBcFAHCanj4ex50saX9AVJjgMITAgsIJ
-	 g5fBOZrxw1JkXuqPiHRyIeMuBdTtj6CMpGNRczCc3srH16QNuJXt85We2HorT2VpRBkQ7
-	 AC0bfcf5f9T24LINIMjMiTxya75oKnTJuZMdHiqb7ThPH8anm6Wxd8G56R9hKr4qN+A==
+	t=1797524816;
+	b=ESOY8nLiKP0+ll3PF0Qs/qYr9uaBKvgcrB+AoixcVfzKejdoAnHoyQqnxB3SaY3fL5Uj
+	 Xpo/Z8feyRdrM4jUjthhNQxE73yTb5oYhb1AgvrBxkvSADSq2x4ptm6FoQmB0f0dcj+Wt
+	 OdMag+YvkYIDpWpN9p5RVKbm4Ivz6977/h6B8XRRbIsyjHW67NZy/+h6wkgLbXr9EVTrA
+	 AoHVDI/QY6nURIKPCON4oE0s4iIL5f6yAO4GBBbgOzUrOkShtHH3PC2qFMjauutLsYmm7
+	 1HEjxdg9tIzqQOYTqOfFx7JdMs4O5KIMp7mA+np6ixzopx66PmNpP4ORA5hCyDQQOwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524799;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VJzshgiKmYkAC6Gcp+FLFhgIbi02MRAr+Ig8LI9Lbu0=;
-	b=hXm+R6xUtkcC68MzFUkk0g6lFjcDudTmP1NbLdftycvJg7eG3Uahe+f7XDDk6DWXIgWs
-	 zwvUogpMGyxPKdB3NDg2RR1lqqHTyfUydgP7babvqJlNP9u5Ylz7XrlKLQg65KWVbaIa4
-	 NXzO/iyPImlx+JO35pe+kMKSH71BducHrdT81ypkkjU28MC8UaWyKsKyj8XqEgKjXZcrv
-	 8UuxMAg5rYzeeCOfwy9fflm1E782CCpN4xcP/jQ26ekvc4AlimHxxeBlWgcf9aSBlOMEb
-	 ovAXIqLKMr8RZzITlfuVXiuS/WlNgs0/FkaNrxMg21skfmnAh4yKM0scXIkH80HjN5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524816;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=aGU0XJ6cJjzDrdKrOJ6aV98oVFaQX42LXFSND7Ex8y8=;
+	b=40diI0z+s6qoLGfNVaOhewK3yV11zbJ3pHsYAR4Ps0LVS0qtIY/cj+RG2X/Pf5vwIzzv
+	 TL62S6/aJ5kyPHaf3nf8ISWYZu3IEvhHfNb3J36+Q4zAekYT24tthe0895gPN9X0bRtlE
+	 RNJv+O19KYABMA3uVa9rtXJIuDZ3xhtMEwwAmLg8m9f3Oi6w58obQaX/gYaG5j3n4HV6m
+	 78vG039n1lvBRR4dDJTgxHQKCgHU7T/5aKfCvxfz2JRD3ifGmRkenAaV7OTc8lhyX0Jo/
+	 UfFFNbB4QCbZ4TF8JA6rGSSm+pujrQjeHDY75dfjErOJNZ07sEdul6e4IUk8mAYB1LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpELuCDn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.co.uk;
+	spf=pass smtp.mailfrom=amazon.co.uk;
+	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=siloEVLK;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E54606A32C;
-	Thu, 17 Dec 2026 16:26:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BFB606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63BFB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpELuCDn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA341F000E7;
-	Thu, 17 Dec 2026 16:26:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524798;
-	bh=VJzshgiKmYkAC6Gcp+FLFhgIbi02MRAr+Ig8LI9Lbu0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UpELuCDn41Et6a11xv9SmUs9nfbSpNV7RhaEUjfU7ETTqhfM7I7u+h1njU7x7BDmu
-	 tA3WWX970gvxn3b/aNwSaBLMH8kto3kcFGCw00MEwYUo7x6sfVRF9GeVnWW/AFB2QM
-	 CQDr9i+PbrDp82dvfONmi3QNH3VwacFdfKrf/KIVFAd8I2T62tGVhAjBxxIW5ov6ak
-	 j/JvwKT8IXxl0NbUz/D4CVJaYZR8h6HtWJNcGCkTQ/eUVeKQXgiwLsla9rBVsnn6as
-	 093gEPXUcNqfKaCzltLCnYtxoB2NzgQ18XKGpTdD8JRIBxTBWsXfwcuJljyERzlQAM
-	 4tcw8cGcqbsQg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Muzaffer Kadir <muzafferkadir@mainlining.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Eduardo Valentin <edubezval@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/5] thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy calibration
-Date: Thu, 17 Dec 2026 16:25:30 +0000
-Message-ID: <20261217162622.3203486-2-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217162622.3203486-1-lee@kernel.org>
-References: <20261217162622.3203486-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=siloEVLK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
+  s=amazoncorp2; t=1797524816; x=1829060816;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=aGU0XJ6cJjzDrdKrOJ6aV98oVFaQX42LXFSND7Ex8y8=;
+  b=siloEVLKBHfJdqBnaLPVhKXW2zS+Nhlwr42U0vHY7nhCWISzP2NFEugy
+   +aZw1h8kNraj9b5IjmR+wVNjfoYI9smISbSAM6jurmnzPZ+9WQ4FtbEAt
+   wZkpt1GpCO2tfb9Oj6fTZKBYS73Os4cHiUA07O6J1P5LdNliVhNRqBiLf
+   ovngXXJKnITvAGLutI0lSFRGkTeXBvnjcTUNa4Oou5uHK58ZnJY7/NtBZ
+   zdv+CP9SPZceuB62PCkLP9oJiAzHLzsSfcggwsIRa5NkJfKCQO/os4YaL
+   lvOpgDBwE6k8NfnITa1KOjGpGXxCcR+4Bb0owxgYDQqulIMMuFAo1W6yB
+   w==;
+X-CSE-ConnectionGUID: MULwhRDoQcOvb90yPGNIMQ==
+X-CSE-MsgGUID: 23DfF072R4GeUs+TLwhsVw==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37348814"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:26:56 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:21371]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id bf7cbc93-22ac-4eb1-ac8f-dc667ed99484; Thu, 17 Dec 2026 16:26:55 +0000 (UTC)
+X-Farcaster-Flow-ID: bf7cbc93-22ac-4eb1-ac8f-dc667ed99484
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:26:55 +0000
+Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:26:53 +0000
+From: Jasper Wise <jaspwise@amazon.co.uk>
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
+CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
+ Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
+	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 12/14] virtio: do not apply the DMA quirk to a VIRTIO_F_DMB device
+Date: Thu, 17 Dec 2026 16:19:22 +0000
+Message-ID: <20261217161924.1174113-13-jaspwise@amazon.co.uk>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,54 +88,89 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-data_tsens_v1 allows up to 11 sensors via tsens_v1_feat.max_sensors,
-whereas calibrate_v1() passes 10-element stack arrays p1[10] and p2[10]
-and the 10-entry tsens_qcs404_nvmem table to
-tsens_read_calibration_legacy() and compute_intercept_slope().  With 11
-sensors configured, both read past tsens_qcs404_nvmem.sp and overflow
-p1 and p2 on the stack.
+From: Alexander Graf <graf@amazon.com>
 
-Only fall back to legacy calibration when tsens_calibrate_common()
-returns -ENOENT (propagating 0, -EPROBE_DEFER, and other nvmem
-errors), and reject legacy calibration in calibrate_v1() when
-priv->num_sensors exceeds ARRAY_SIZE(p1).
+In preparation to support VIRTIO_F_DMB, read the platform DMA bypass
+quirk from either feature. The data DMA of a device that negotiates DMB
+is routed through the IOMMU in front of the region it owns, so every
+address its driver publishes for the device to read or write has to come
+from virtio_map_ops.
+VIRTIO_F_ACCESS_PLATFORM asks a driver to map as well, through the
+platform's own topology rather than into a region, and
+virtio_has_dma_quirk() looks only at it. What that quirk records is a
+device that bypasses mapping altogether, which neither feature describes.
 
-Fixes: e8c24c6f5d1c ("drivers: thermal: tsens: Add generic support for TSENS v1 IP")
-Closes: https://sashiko.dev/#/bug/linux-cb651f32-9e59-4f52-9175-a61de369ed59
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+virtio_features_ok() demands VIRTIO_F_ACCESS_PLATFORM of a device under
+restricted memory access, so accept VIRTIO_F_DMB there too.
+
+The two features remain independent: neither implies the other, a device
+may offer both, and it may require either or at least one of them. This
+reads one predicate from both where they agree, and makes neither stand
+for the other.
+
+Assisted-by: Kiro:claude-opus-5 checkpatch sparse
+Signed-off-by: Alexander Graf <graf@amazon.com>
+Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
 ---
 
-v2 => v3:
- - Only fall back to legacy calibration when tsens_calibrate_common()
-   returns -ENOENT (propagating 0, -EPROBE_DEFER, and other errors)
- - Rebase onto latest linux-next
+  - Say what the DMA quirk records rather than equating the features
 
-v1 => v2:
- - Rebase onto thermal/linux-next (no functional change)
+---
+ drivers/virtio/virtio.c       | 10 ++++++++--
+ include/linux/virtio_config.h | 13 ++++++++++++-
+ 2 files changed, 20 insertions(+), 3 deletions(-)
 
- drivers/thermal/qcom/tsens-v1.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/thermal/qcom/tsens-v1.c b/drivers/thermal/qcom/tsens-v1.c
-index 7bda8e6087c4..3c92ba5f541a 100644
---- a/drivers/thermal/qcom/tsens-v1.c
-+++ b/drivers/thermal/qcom/tsens-v1.c
-@@ -49,8 +49,11 @@ static int calibrate_v1(struct tsens_priv *priv)
- 	int mode, ret;
+diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
+index 021e842ceac1..e87f2de2ff47 100644
+--- a/drivers/virtio/virtio.c
++++ b/drivers/virtio/virtio.c
+@@ -216,9 +216,15 @@ static int virtio_features_ok(struct virtio_device *dev)
+ 			return -ENODEV;
+ 		}
  
- 	ret = tsens_calibrate_common(priv);
--	if (!ret)
--		return 0;
-+	if (ret != -ENOENT)
-+		return ret;
-+
-+	if (priv->num_sensors > ARRAY_SIZE(p1))
-+		return -EINVAL;
+-		if (!virtio_has_feature(dev, VIRTIO_F_ACCESS_PLATFORM)) {
++		/*
++		 * VIRTIO_F_ACCESS_PLATFORM and VIRTIO_F_DMB both ensure that
++		 * the device does not access guest memory directly, bypassing
++		 * the platform DMA topology.
++		 */
++		if (!virtio_has_feature(dev, VIRTIO_F_ACCESS_PLATFORM) &&
++		    !virtio_has_feature(dev, VIRTIO_F_DMB)) {
+ 			dev_warn(&dev->dev,
+-				 "device must provide VIRTIO_F_ACCESS_PLATFORM\n");
++				 "device must provide VIRTIO_F_ACCESS_PLATFORM or VIRTIO_F_DMB\n");
+ 			return -ENODEV;
+ 		}
+ 	}
+diff --git a/include/linux/virtio_config.h b/include/linux/virtio_config.h
+index 9b6198fdd3f8..ab0aa9a391b5 100644
+--- a/include/linux/virtio_config.h
++++ b/include/linux/virtio_config.h
+@@ -273,8 +273,19 @@ static inline bool virtio_has_dma_quirk(const struct virtio_device *vdev)
+ 	/*
+ 	 * Note the reverse polarity of the quirk feature (compared to most
+ 	 * other features), this is for compatibility with legacy systems.
++	 *
++	 * VIRTIO_F_ACCESS_PLATFORM says that the device is subject to the
++	 * platform DMA topology and the driver maps every address it
++	 * publishes through that topology.  The device performs no direct
++	 * guest memory access, so the quirk does not apply.
++	 *
++	 * VIRTIO_F_DMB says that the device holds the virtqueues and the
++	 * buffers they reference in a region it owns, and routes its data
++	 * DMA through the IOMMU in front of that region.  The driver maps
++	 * through that IOMMU, so the quirk does not apply either.
+ 	 */
+-	return !virtio_has_feature(vdev, VIRTIO_F_ACCESS_PLATFORM);
++	return !(virtio_has_feature(vdev, VIRTIO_F_ACCESS_PLATFORM) ||
++		 virtio_has_feature(vdev, VIRTIO_F_DMB));
+ }
  
- 	qfprom_cdata = (u32 *)qfprom_read(priv->dev, "calib");
- 	if (IS_ERR(qfprom_cdata))
+ static inline
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.50.1
 
