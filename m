@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517192;
-	b=DcWjd1KIe+pQZc3zFo9sMNiAg7lcRaTsryZB+wSa5EaBfxynJIB7x2w14Z5YDejE/YvM
-	 61mc0qQBqLiUIbpW/YmiJL8VDTuhmkz6Xk+gF8WXpLJZZujdU3a0QlAv9vjf33DcBI63Y
-	 X3A8hj4wN874KngvrWKUeuq90C6JNcITxOn7wu1aeeablv7xTQk2+ELmCrip1uQEsFdXY
-	 vqaNCPm0j+i2fEoskuu6Rn72xUkgVgfwn5/QoGDiPizS71CaOV2zh7TTyfO/bkHgWyzqW
-	 P1bVXu3sd/lQUhvJKZkEdOJbtPd/bnvvo0i3eMBP3drO9mx050QymmUU/T4q/OC74Cg==
+	t=1797517253;
+	b=kn7KF+q033F6jAkXxB41ExYsTIv4+lmzDBUkCRpMXje4W+wqfSlqmQEG3ve8Qv3AdKqt
+	 bfp9i3y9Ny/by3j5dMvXoFGr8NkgyWL+mbSH/xqKZZpS1WnG7Vb9DPdDSbuhTYenGDL5V
+	 Xzp85Qz3ANLe6TpEt/D3ROsszs4ZGBDei0M/UCavWPCQzxLZnXqedtlRFQegmbY2O6JAC
+	 Qhl5GNcb7pvEYtkmTZflPMOzi4qMJL4PTwdKprQNJzDGb0YuVRa/kkrUDRURfg0trC4Uc
+	 dD21AgyB80ZGMCMjXqnmRrPJkHtQbxDr+fP0Ak5IciUyDJNGn4ZdU5mhKbmxTdQti0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517192;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=s/InlnDgmX0Mx+QilmvgzKtvJltd3PSUGxjsPMfARtg=;
-	b=Ax5dYV8dVLmUIm5oHWkP4kSDo8tK1AfGO5Us/4xXObl4BSXXPczMXVhz0ryCdUFCZosD
-	 LWM0rFqYbOTopvPXetGOC0fVdazgb6JfducHhtW0xJAMwFQvxscF6KSY+Tk9Nc+jwz5Va
-	 pR7w0tSjWd5xz+zN2KKopMljM8ixbZuApep6GSPVE6cGAsuQ2KEnwQlx0qxvv38mYqm9O
-	 oLY7iruOM/Mk+7C3Feyxh+MfSnMZX5b1/Pkvl38aNfL76GFF7+W35TDSliTVDuJwqXbHZ
-	 OvEJE62xmJig2zftK5np3YPJ2b35LD8g/FPv9zsBVHuKuAXVD8g/IfjwDR0OvVscEYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517253;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=60Xd68XyiTwofTmwe52AEBQb+c7SQ3wn/LKSqIC+Rx8=;
+	b=W0PR6TNF4kIjh5xVV+/ct3jLaGr4fDGTP0ukyUg6sGuWVHZOxLK7pLDSOw8RuAgms7B1
+	 6cLzjrXYz8vCKDN3Q7mmfHTrKVIy/kGP8xmqEZ9kGg8DZ8mTdK4+zFhiVJW01nhyJoyGK
+	 0j6NvREMatqUSte8AQaUIiFwTzSgTOk1vmzxsX10V1Bam7xzOQ2cz277SIXQeW/G4KL5C
+	 BSBEnIILgVxKyuwwnueMl+JUy4whzz1gB3Q1QD6icku8jpp4m3aPHqCgEbywMdYMkWocJ
+	 /M40EIBO+1dnaOwN/gqZx9BYPq9joVGPTCsJH+xD9PIWzGaSbLLVCzOO0M2UGWxg+ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=ZrKOkxyn;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b="YIi7hBx/";
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA8E606A329;
-	Thu, 17 Dec 2026 14:19:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA8E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47838606A31D;
+	Thu, 17 Dec 2026 14:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47838606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=ZrKOkxyn
-Received: from omf13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 26E441202CC;
-	Thu, 17 Dec 2026 14:19:50 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf13.hostedemail.com (Postfix) with ESMTPA id 444A62000E;
-	Thu, 17 Dec 2026 14:19:48 +0000 (UTC)
-Date: Thu, 17 Dec 2026 09:19:47 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Liu Zhenlong <dragonliu2018@gmail.com>, mhiramat@kernel.org,
- mathieu.desnoyers@efficios.com, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing/filter: avoid redundant strlen() in pointer
- string filters
-Message-ID: <20261217091947.7e5aa026@gandalf.local.home>
-In-Reply-To: <20261217105918.08bd82eb@pumpkin>
-References: <20261216073122.72937-1-dragonliu2018@gmail.com>
-	<20261217105918.08bd82eb@pumpkin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=YIi7hBx/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797517249; bh=KvmSZOHXO7eV8UPL1BXvpZkD7yxS4ZvUz7xzviIUiP0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=YIi7hBx/71bESBX6Tpm5AlBkciycR7eX3oSMQbbtqrX5s2lIIXMTEPswMqh8TtKpZ
+	 LytrAKoVFQYb2/xK0al1MLf3bVNNQL9GIPfu8yP5lCRmLfqtCjcU3aD2Ha3fuAARcq
+	 jDeFdYX3Hdc2gekIT6x2PcfJzEy6pHqYe8tlOqlhdtAHkE697o6ID3QAwzWUeL2Z6c
+	 gs/mBxvUd5zgKLEzdQkIqOwWQ7u/EwutbhCeNbN5jQYq/Qo88YppRJttkMTXWeEIUe
+	 ptjtV0aCG5qgb+YP2OGzryfNDWQMv3Ce2e6aUIo60UTf4lBJmxkRD+dUBLbQozEg0B
+	 /9iKTRfoPmV4w==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 0C826623; Thu, 17 Dec 2026 08:20:48 -0600 (CST)
+Date: Thu, 17 Dec 2026 08:20:48 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	linux-security-module@vger.kernel.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] lsm: skip the vm_enough_memory hooks outside
+ OVERCOMMIT_NEVER
+Message-ID: <ayPvwEzBZzxFbqTt@hallyn.com>
+References: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,39 +64,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 444A62000E
-X-Stat-Signature: j8souoooficth9p16xqumauduusqtyzt
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19ccgrqAXVrhTKrspZ7lPlU/LB2yWJjpK0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=s/InlnDgmX0Mx+QilmvgzKtvJltd3PSUGxjsPMfARtg=; b=ZrKOkxynGVsKLtQ/gkTlK5MiCpRR4EsicEIE3+jDGlITzn9rrRz5CPUHGkVLVT0FRBPRIQWGIi0xkcqk9CR+OPkgeGoEa5cXGamTYxFbOyn2M3nqTISo5fi2mf+gf52DLgr3PHsg0PNBK2fp+SJwi62YRqdx+CLJjRrNjc+NWf4=
-X-HE-Tag: 1797517188-507629
-X-HE-Meta: U2FsdGVkX18bm8J1Ufx2ldRpelzkUjB/FKTdvT1Y3/ljRsS70Jr4M/0v8fvd8FRh7kxjrVIofVRprn7u9dxVzXs9lB13uOGFNkgpDQ/twOxfArTg1ZU4+wUbAabcLQ76faakAY4rFoL5HbaomD7V1wJbac/OYmquKTN+gxPKlHkMZTuRJrV8VcheQCKPfR2qwBiranoxz4C7M3llPH1AFOr0vJl/zLHvFnXzMx942v5PI8RK1OUtn9rmATeJaaDg2fUSWbbv6b94vL2pOAqLRONpJV2Yb2XDRcOE2YxXXSAFAtEqqxfZzSwA+XrX7j2OkgLUhxxJUv6PPZzeuwlfWh1Mxyqm5whj
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
 
-On Thu, 17 Dec 2026 10:59:18 +0000
-David Laight <david.laight.linux@gmail.com> wrote:
-
-> On Wed, 16 Dec 2026 15:31:22 +0800
-> Liu Zhenlong <dragonliu2018@gmail.com> wrote:
+On Thu, Dec 17, 2026 at 03:57:10AM -0500, Qiliang Yuan wrote:
+> security_vm_enough_memory_mm() runs the vm_enough_memory hook of every
+> LSM, which commoncap, SELinux and Landlock use to check CAP_SYS_ADMIN,
+> and passes the result to __vm_enough_memory().  The result only decides
+> whether the caller may use the admin reserve, which only
+> vm.overcommit_memory=2 (OVERCOMMIT_NEVER) keeps.
 > 
-> > Pointer string filters (char * fields and .ustring) copy the string into
-> > a per-CPU buffer with strncpy_from_kernel_nofault() or
-> > strncpy_from_user_nofault(), and then call strlen() on the copy to get
-> > the length for the regex matcher.  
+> The default heuristic mode and OVERCOMMIT_ALWAYS still run the
+> capability checks, and shmem charges NORESERVE files such as memfds one
+> page at a time, so allocating 4 GiB of a memfd runs them a million
+> times.  This takes about a tenth of a memfd fallocate().
 > 
-> The comment above the call to filter_pred_fn_call() says the code is
-> protected by either SRCU() or preempt_disable.
+> Run the hooks only with OVERCOMMIT_NEVER.  For the other modes, withhold
+> the reserve in case the mode changes to OVERCOMMIT_NEVER meanwhile.  BPF
+> LSM programs cannot attach to this hook and the checks are not audited,
+> so the cap_capable tracepoint no longer firing for them is the only
+> visible change.
 > 
-> I don't think the former isn't enough to let you use a per-cpu buffer.
+> Allocating 4 GiB of a memfd with fallocate(), or with
+> MADV_POPULATE_WRITE on a mapping of it followed by process exit, on a
+> 32 vCPU VM with the capability and SELinux LSMs and
+> vm.overcommit_memory=0, median of the per-boot medians of 10 runs over
+> 3 boots of each kernel, range of the per-boot medians in parentheses:
+> 
+>   step                before (ms)             after (ms)             change
+>   fallocate()          895.1 (885.5-900.0)     798.4 (786.6-814.0)   -10.8%
+>   populate and exit   2881.8 (2853.6-2973.6)  2687.2 (2660.5-2743.4)  -6.8%
+> 
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Thanks for spotting this. I believe the comment is wrong. Trace event
-callbacks are now called with preemption enabled, but the code that does
-filtering requires preemption disabled as the event it is working on is a
-per-cpu event, and needs to stay in on the CPU while the filter logic is
-happening.
+Acked-by: Serge Hallyn <serge@hallyn.com>
 
-I'll go fix that comment.
-
--- Steve
+> ---
+>  security/security.c | 12 +++++++++++-
+>  1 file changed, 11 insertions(+), 1 deletion(-)
+> 
+> diff --git a/security/security.c b/security/security.c
+> index c50f833d55a6a..20d83458a6619 100644
+> --- a/security/security.c
+> +++ b/security/security.c
+> @@ -30,6 +30,7 @@
+>  #include <linux/overflow.h>
+>  #include <linux/perf_event.h>
+>  #include <linux/fs.h>
+> +#include <linux/mman.h>
+>  #include <net/flow.h>
+>  #include <net/sock.h>
+>  
+> @@ -741,7 +742,8 @@ int security_settime64(const struct timespec64 *ts, const struct timezone *tz)
+>   * Check permissions for allocating a new virtual mapping.  If all LSMs return
+>   * a positive value, __vm_enough_memory() will be called with cap_sys_admin
+>   * set. If at least one LSM returns 0 or negative, __vm_enough_memory() will be
+> - * called with cap_sys_admin cleared.
+> + * called with cap_sys_admin cleared.  The LSMs are only consulted with
+> + * OVERCOMMIT_NEVER, the only mode that uses cap_sys_admin.
+>   *
+>   * Return: Returns 0 if permission is granted by the LSM infrastructure to the
+>   *         caller.
+> @@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages)
+>  	int cap_sys_admin = 1;
+>  	int rc;
+>  
+> +	/*
+> +	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
+> +	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
+> +	 * meanwhile.
+> +	 */
+> +	if (READ_ONCE(sysctl_overcommit_memory) != OVERCOMMIT_NEVER)
+> +		return __vm_enough_memory(mm, pages, 0);
+> +
+>  	/*
+>  	 * The module will respond with 0 if it thinks the __vm_enough_memory()
+>  	 * call should be made with the cap_sys_admin set. If all of the modules
+> 
+> ---
+> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+> change-id: 20261217-feat-lsm-vm-enough-memory-b01be8d27164
+> 
+> Best regards,
+> -- 
+> Qiliang Yuan <qiliang.yuan@linux.dev>
