@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530006;
-	b=Yp99vjXMUQnQAKwmpSz+1tfViMTqUjl5XDMTAfKHnr5laxiBNeAbKgQWxaNJnsa7qEXA
-	 hNWS5ZocwD800G1aCGM4oDGohaqD7cXR/1YawboD2mMjiH6HlhTfmTzfU5yzbsUfzF/KS
-	 K3hpEGQdvU9zjE/AoYoH6nDwYYQ+y8bdTaQ2Qt08QNAS2ANCIBjzXpWT/BLCXOUZanBY+
-	 cwwemBKNU9lx9UI3afh3SVOTR8r2q3i3kxzLGq8QCQ08DSF5SfkAC+l7gphD6Y0sNNtqL
-	 w5JLyh//9Pi/VLKp5H3pIkGKGjxqNxvNuSdyyLA+eCyst13VFSx8FKIAB/q9e70UjoA==
+	t=1797530002;
+	b=03bIzJLrtchahTfXqgO2PATwdQCMgcWPheVMcbO8rijBe+bn8q0cbfUZ3+Y+Fy2SeEI7
+	 N//RlRWKfBKcNpGpfLjuvZ6WnFQ/AgUkErlrGS1kmuaSzkVOhbqr0hMDY6M5r2PpNZfKK
+	 E/DsvDUrizkl0YNw+ciwdnS3BRRo3n0e7gqT4rxzeLraHYW8uS62AH/0S6ZFkX3SbVYHB
+	 t3swcBMNivT+Jujey2MnmK6dZLyf+gVwosC80m5ABQ5WYpN2ec3DyXL8kg8y5ItStzZXX
+	 uvI1r9KYRY0tQDHQuJaDgMz3sWkmKHp1+TF0UXRn7qmNqBXmnOE5NP0j/AmrTY1ZG4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530002;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=MDaWDxLkxcVUZEbmUCxu2++OM/6UMaJ7gPPpcFvTmHY=;
-	b=ouKCNJmlySfUPuqo+sV1uEKZD4o9c8VbpSOa+KWmdank2ahBZkEJjREhqSBt83azVM5W
-	 u15wift8TiNGnKIr9yenhIrs0c0KPYYTKXTHthn2685vBIHvdUNwK3O+uYo7VJCDMGVI7
-	 /ASlH8owrqc5ox+joNv6JvZG5FA6fYp7rn2XDb3CR38SYQJt1gK2evqIwZzrxhhzwuPpX
-	 ZmdNP5xtlRrKosirksDMnVkRysTCyqzUfAnBeheokteaghRLgB5YbjBPDuheukivuH01B
-	 t6Se01o5Nc7GQlOvj+BVZZZwiVMG/SN1pxAzJeHAc9sE1oTG7ttNNIoapP1xhNSpxfw==
+	bh=O/L50QKAh0dQOoS1gYw8rRwEpgl20BYKtAtU8yotLWY=;
+	b=kdV9RsgfhyoV/TPijaNndEKG5N2Ru2wo5lVKkh7JF90GYrMBVVcmENSBvWshAx4SXGsE
+	 cDxkCgY+ukFSWoVsLVJukip8bTM3nkKxuccv28lnMX/iywGHAYk6GPTitWMRuPhlFXqQb
+	 kQOix9dJ2qO4u6xNVk8nHvgYtXE49GPH7ocEXQBxG7sFlEMYVi4TvVIHQa4QQJ1hEXeh4
+	 J4NCiBhZygR9BKPIWmzNzNrtSuSUx2nOuMVkqCNshlpJxRQNb+wipPDvJSlYNiRTCkh16
+	 8nMM/TyTakt53CJrkghCwm2lC73W6fsBgznQdo+RLDPtG4r9M1133CSSMSiOj6wU7yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5qtoRDs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mzcRR2/U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E237606A334;
-	Thu, 17 Dec 2026 17:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC1B606A336;
+	Thu, 17 Dec 2026 17:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5qtoRDs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0F51F000DA;
-	Thu, 17 Dec 2026 17:53:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzcRR2/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDAB1F008B4;
+	Thu, 17 Dec 2026 17:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530006;
-	bh=MDaWDxLkxcVUZEbmUCxu2++OM/6UMaJ7gPPpcFvTmHY=;
+	s=k20260515; t=1797530001;
+	bh=O/L50QKAh0dQOoS1gYw8rRwEpgl20BYKtAtU8yotLWY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=C5qtoRDs/U+/bVlAXDs1TyYNki5unjwJhkk6fXkQM/io7H/hPWAiUhegM394IvwdF
-	 czbxQe3WPkugtLjtDKJ0Mwz92IloGflUCpcVC1abqJq0NK9qD9nI7nyXkiRcH3hXZi
-	 VzpUfZA0X4IuWuQwDVroJ3nb51GYtoc1K7LSB71w6kijmI4A59Zm/ub954FFzWqT1K
-	 qBe8LefH6dPJsrc0xXZ+r5A+autnB7366WYu/lipjJtPcejXb2Kx2DivfgpcsRn2Ww
-	 h0/G8kg9Xo19NrDRaLjgFqiWrEl0G3w8jjnzPm8dzoIfNLSWb/iMX1sMhABHCOskLk
-	 ax3cF3qQlAhkQ==
-Subject: Re: [PATCH net-next v5 06/10] net: stmmac: qcom-ethqos: set initial
- RGMII link clock to lowest speed
+	b=mzcRR2/UM+svFkPzCzQ3B8BsrgBCrV8O0r7LrzeUynSZwQf7PoctaZXfbmHEAWhLi
+	 2NBPLJXimUziFVA8NjXdPVPWSNQMHQ+2u0oUtfZOVvPmvP+HbOlh0gEOWfvliuGKcE
+	 LlmL2ryxjs8QrWG3Df6iqZ7bbz1kGYG5oAI3QQktU4KYaxKHGgJYPYegiLCbCF42vd
+	 zDJ+IoQz8fM3UOckK/9G7AD1nr9Sa18psZljdageNFvXvPHrj2Jt+Yvu5NIKxqamZA
+	 l9N1m2/soUOgC9QWgcLPAv9mWDdeeRHIFB15AebY5qtpqEV16JlN3BNQmiOP9xvva4
+	 AcuVuNFVRWz7g==
+Subject: Re: [PATCH net-next v5 03/10] dt-bindings: net: qcom,ethqos: add
+ qcom,shikra-ethqos compatible
 From: netdev-bot+sashiko@kernel.org
 To: mohd.anwar@oss.qualcomm.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,11 +55,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Date: Thu, 17 Dec 2026 17:53:24 +0000
-Message-ID: <179753000402.3147.6549717750969515177@kernel.org>
-In-Reply-To: <20261214-shikra_ethernet-v5-6-ea0221089a80@oss.qualcomm.com>
-References: <20261214-shikra_ethernet-v5-6-ea0221089a80@oss.qualcomm.com>
-X-sashiko-severity: Medium
+Date: Thu, 17 Dec 2026 17:53:20 +0000
+Message-ID: <179753000010.3147.15977793572439144173@kernel.org>
+In-Reply-To: <20261214-shikra_ethernet-v5-3-ea0221089a80@oss.qualcomm.com>
+References: <20261214-shikra_ethernet-v5-3-ea0221089a80@oss.qualcomm.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -72,120 +72,196 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] After this patch, the first 1G link-up after probe runs the
-  RGMII DLL lock and DDR calibration while link_clk is still at 5 MHz…
+- [Low] The patch makes `operating-points-v2` and `opp-table` valid for
+  every ETHQOS compatible (qcs404, qcs615, sa8775p, qcs8300, sc8280xp,…
+- [Low] The Shikra `then:` branch in
+  Documentation/devicetree/bindings/net/qcom,ethqos.yaml (lines 120-123)…
+- [Low] The binding requires every `qcom,shikra-ethqos` node to have
+  exactly six clocks, including `pcie-tile-axi-noc` (allOf `then:`,…
+- [Low] The `operating-points-v2` description in
+  Documentation/devicetree/bindings/net/qcom,ethqos.yaml (lines 86-89)…
 
 --
 
-net: stmmac: qcom-ethqos: set initial RGMII link clock to lowest speed
+dt-bindings: net: qcom,ethqos: add qcom,shikra-ethqos compatible
 
-At probe, this patch sets the RGMII link clock using SPEED_10 instead of
-SPEED_1000, so the source clock is not left at 250 MHz before a link
-comes up. The commit message says that set_clk_tx_rate raises the rate
-once a link is up, and that DLL locking does not depend on the current
-clock rate.
+This patch adds the qcom,shikra-ethqos compatible to qcom,ethqos.yaml and
+snps,dwmac.yaml. It extends clocks and clock-names to up to six entries
+(axi-noc, pcie-tile-axi-noc) and adds operating-points-v2 and opp-table
+properties. An if/else block then makes Shikra use six clocks, the rgmii
+clock and the operating-points-v2 and power-domains properties.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index d14bfbcabbdff..3c5b0acbb2dd4 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -829,7 +829,7 @@ static int ethqos_hlos_setup(struct qcom_ethqos *ethqos,
->  	if (ret)
->  		return ret;
+> diff --git a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> index ef520f8105773..3dd2bda1af514 100644
+> --- a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> +++ b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+
+[ ... ]
+
+> @@ -81,6 +83,14 @@ properties:
+>        - const: cpu-mac
+>        - const: mac-mem
 >  
-> -	ethqos_set_clk_tx_rate(ethqos, NULL, plat_dat->phy_interface, SPEED_1000);
-> +	ethqos_set_clk_tx_rate(ethqos, NULL, plat_dat->phy_interface, SPEED_10);
+> +  operating-points-v2:
+> +    description: |
+> +      For Shikra, the OPP table specifies the rates for the NOC access
+> +      clocks in "stmmaceth", "axi-noc", "pcie-tile-axi-noc" order.
 
-[Severity: Medium]
-After this change, does the first 1G link-up after probe lock and
-calibrate the RGMII DLL while link_clk is still at 5 MHz instead of
-250 MHz?
+[Severity: Low]
+This description says each OPP gives separate rates for "stmmaceth",
+"axi-noc" and "pcie-tile-axi-noc". Can those three rates ever differ in
+practice?
 
-In stmmac_mac_link_up(), fix_mac_speed() runs before set_clk_tx_rate():
+In drivers/clk/qcom/gcc-shikra.c, gcc_emac0_axi_clk,
+gcc_emac0_axi_sys_noc_clk and gcc_pcie_tile_axi_sys_noc_clk all look like
+branch gates with CLK_SET_RATE_PARENT. All three sit under one RCG,
+gcc_emac0_axi_clk_src, which uses clk_rcg2_shared_ops. The commit message
+also says "The three clocks under the EMAC RCG gate DMA NOC access".
 
-stmmac_mac_link_up() {
-    ...
-	if (priv->plat->fix_mac_speed)
-		priv->plat->fix_mac_speed(priv->plat->bsp_priv, interface,
-					  speed, mode);
-    ...
-	if (priv->plat->set_clk_tx_rate) {
-		ret = priv->plat->set_clk_tx_rate(priv->plat->bsp_priv,
-    ...
-}
+The driver later in the series uses dev_pm_opp_config_clks_simple() in
+drivers/opp/core.c:
 
-For SPEED_1000, ethqos_fix_mac_speed_rgmii() resets the DLL, sets DLL_EN
-and CK_OUT_EN, and polls for lock:
+    for (i = 0; i < opp_table->clk_count; i++) {
+        ret = clk_set_rate(opp_table->clks[i], opp->rates[i]);
 
-		if (read_poll_timeout_atomic(rgmii_readl, val,
-					     val & SDC4_STATUS_DLL_LOCK,
-					     1000, 1000000, true,
-					     ethqos, SDC4_STATUS))
-			dev_err(dev, "Timeout while waiting for DLL lock\n");
-	}
+Each call reprograms the same RCG, so the last value wins.
 
-	if (speed == SPEED_1000)
-		ethqos_dll_configure(ethqos);
+A DTS could list different opp-hz values for each clock. That OPP would
+describe a rate/CX combination the hardware can't reach, and the
+required-opps vote might not match the real NOC clock rate.
 
-ethqos_dll_configure() enables CDR, polls CK_OUT_EN twice and sets
-DDR_CAL_EN. On non-GE3 parts it also hard-codes MCLK_FREQ_CALC to 26.
-With a 19.2 MHz XO, that value corresponds to an mclk of about 125 MHz:
+Should the binding say the per-clock values must be identical, or model
+this as one scaled clock plus gates?
 
-	rgmii_updatel(ethqos, SDCC_DLL_CONFIG2_MCLK_FREQ_CALC,
-		      FIELD_PREP(SDCC_DLL_CONFIG2_MCLK_FREQ_CALC, 26),
-		      SDCC_HC_REG_DLL_CONFIG2);
+> +
+> +  opp-table:
+> +    type: object
+> +
+>    phys: true
+>  
+>    phy-names:
+> @@ -95,6 +105,32 @@ required:
+>    - clock-names
+>    - reg-names
+>  
+> +allOf:
+> +  - $ref: snps,dwmac.yaml#
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,shikra-ethqos
+> +    then:
+> +      properties:
+> +        clocks:
+> +          minItems: 6
+> +        clock-names:
+> +          minItems: 6
 
-The clock only moves to 250 MHz afterwards, in set_clk_tx_rate(). Nothing
-resets, re-locks or recalibrates the DLL after that.
+[Severity: Low]
+With minItems: 6, every qcom,shikra-ethqos node must list
+pcie-tile-axi-noc. Shikra seems to have two EMAC instances.
+drivers/interconnect/qcom/shikra.c has both xm_emac_0 and xm_emac_1.
+gcc-shikra.c also has a separate EMAC1 clock set (gcc_emac1_axi_clk_src,
+gcc_emac1_axi_sys_noc_clk).
 
-Before this patch the probe rate was 250 MHz, so the normal boot to 1G
-path locked the DLL at the rate it then runs at. Only a runtime 10/100 to
-1G change went through the low-clock path.
+The only PCIe-tile NOC clock appears to be fed by EMAC0's RCG:
 
-The commit message says:
+drivers/clk/qcom/gcc-shikra.c:gcc_pcie_tile_axi_sys_noc_clk
+			.name = "gcc_pcie_tile_axi_sys_noc_clk",
+			.parent_hws = (const struct clk_hw*[]) {
+				&gcc_emac0_axi_clk_src.clkr.hw,
+			},
+			.num_parents = 1,
+			.flags = CLK_SET_RATE_PARENT,
 
-    The DLL locking is not affected by the current clock rate. This has
-    been confirmed with actual hardware testing as well as the fact that
-    the existing code performs the DLL lock first before changing the clock
-    rate when the link speed changes.
+EMAC1 has no matching clock. How is an EMAC1 node expected to meet this
+constraint?
 
-The ordering it relies on seems fairly recent. Commit 9192320a65b7 ("net:
-stmmac: qcom-ethqos: convert to set_clk_tx_rate() method") removed
-ethqos_update_link_clk() from ethqos_fix_mac_speed(). Before that commit
-the link clock was set before ethqos_configure() ran the DLL init.
+Suppose an EMAC1 node references GCC_PCIE_TILE_AXI_SYS_NOC_CLK. Later in
+the series, qcom_ethqos_init_noc_clks() gets shikra_noc_clk_names with
+devm_clk_bulk_get(), and dev_pm_opp_config_clks_simple() sets the rates.
+EMAC1's OPP transitions would then reach gcc_emac0_axi_clk_src and change
+the rates of EMAC0's stmmaceth and axi-noc clocks.
 
-Which platforms did the hardware testing cover? The existing RGMII users
-(qcs404 emac_v2_3_0, sm8150 emac_v2_1_0, sc8280xp emac_v3_0_0 and sa8775p
-emac_v4_0_0) all run the full DLL lock sequence. The new QCS615 and
-Shikra entries later in this series set phy_managed_delays. In RGMII_ID
-mode they skip the DLL entirely through ethqos_configure_rgmii_id().
+>From the tree, it isn't clear whether EMAC1's DMA really goes through the
+PCIe tile. Could the binding document this per-instance difference, or
+make pcie-tile-axi-noc depend on the instance?
 
-No later patch in the series appears to change this. SPEED_10 stays the
-probe rate, and fix_mac_speed() still runs before set_clk_tx_rate().
+> +          contains:
+> +            const: rgmii
 
-If a variant's DLL runs from link_clk and cannot lock at 5 MHz, each
-read_poll_timeout_atomic() call could busy-wait for up to 1 s and then
-only log an error. That is up to about 3 s per link-up. The DLL and CDR
-could also end up tuned for the wrong frequency at 1G.
+[Severity: Low]
+This makes the fourth clock rgmii and rules out phyaux. The commit message
+gives the reason:
 
-Would it be safer to set link_clk to the target rate before the DLL init
-in fix_mac_speed(), as the driver did before commit 9192320a65b7? Another
-option would be to re-run the DLL init after the rate change.
+  "Shikra's EMAC supports RGMII only."
 
->  	qcom_ethqos_set_sgmii_loopback(ethqos, true);
->  	ethqos_set_func_clk_en(ethqos);
->
+Does that match the hardware? drivers/clk/qcom/gcc-shikra.c defines SGMII
+PHY RX/TX muxes and branches for both EMACs:
+
+  gcc_emac0_cc_sgmiiphy_rx_clk_src
+  gcc_emac0_cc_sgmiiphy_tx_clk_src
+  gcc_emac1_cc_sgmiiphy_rx_clk_src
+  gcc_emac1_cc_sgmiiphy_tx_clk_src
+
+It also exports GCC_EMAC0_PHY_AUX_CLK and GCC_EMAC1_PHY_AUX_CLK. On
+sa8775p, these clocks back the phyaux SGMII mode.
+
+Some things do fit RGMII-only. There is no Shikra SerDes PHY driver under
+drivers/phy/, and shikra_data in the driver doesn't set
+link_clk_name = "phyaux".
+
+If Shikra really is RGMII-only, should the then branch also disallow phys
+and phy-names? The top-level properties still apply to Shikra:
+
+  phys: true
+
+  phy-names:
+    const: serdes
+
+So a Shikra node that describes a SerDes PHY would still pass dtbs_check.
+qcs404 already follows the same pattern.
+
+> +      required:
+> +        - operating-points-v2
+> +        - power-domains
+> +    else:
+> +      properties:
+> +        clocks:
+> +          maxItems: 4
+> +        clock-names:
+> +          maxItems: 4
+
+[Severity: Low]
+operating-points-v2 and opp-table are added as top-level properties with
+no compatible guard, and this else branch only limits clocks and
+clock-names. Doesn't this make both properties valid for qcs404, qcs615,
+sa8775p, qcs8300, sc8280xp and sm8150 as well?
+
+Before this patch, unevaluatedProperties: false rejected them on every
+ethqos node, because snps,dwmac.yaml doesn't define them.
+
+The operating-points-v2 description starts with "For Shikra, ...". The
+commit message only mentions "Existing compatibles retain their
+four-clock layout".
+
+Should the else branch also set operating-points-v2: false and
+opp-table: false?
+
+> +
+>  unevaluatedProperties: false
+>  
+>  examples:
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-shikra_ethernet-v5-0-ea0221089a80%40oss.qualcomm.com
