@@ -1,119 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797533343;
-	b=3m7Wt9mQBmGbi8p3MqWIl2ekeDekTjW++EEOdY4/0NIeVxORIyNrLMyKSBr6I2/M0k/R
-	 fzsM1YvCwlibzuJ6RvvGhyO9gvY/pn8h7AuVik/46H+GGP7iIo+sVDhPlUWblUfSR6cU1
-	 UidqltKNQcepH9CaxyP/579IBwSCPy3hgByjGQy13SEi0Wi1Tr5kD28jUQk2vLs6mw56k
-	 at/JxkbYWpg105WMDHGe+YNn+W43LvWPubacnxK/m8ZYqFckWG1UEsQyqv8Aw/QNx/yEi
-	 QIjBq4ae7LGLxVF4QrR1Ow9vjJKMnrg9vzePW7qd9q1BplIIwMR/aniMDgyy2g+SUCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=SmIEKqzD4vnnqAzfB8qbvk4fsvkJNkhv1VH+G5wnU1H4Mq9+mB9GU0tnWOJyR7RyUwKS
+	 +2TthBDpfzCZxJF38jhMhICLU1oi6KnuhcHj3t1GNy0TrurwbixK2QldLPs9ptCy6V8RC
+	 zDkETFRF3OjrxUTrU25cmCHyMcKXj0dMgg3HFD7tYtAgFQ48lkKqQQkKIX8oX7ve+QwxB
+	 6KBluXsYDrRL2pNseAGfBLKBI7+Fp1Rq8s4mI2k6m8Hsic3QW8FMpcU2dct+jzCpAmcSG
+	 xE9KzSUWuufCYz5KyW1L1aW7cDEwDaU6afzeLg5g58JBwADNelGjZrTr/U7oLXosSPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797533343;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VhmpdPhyI8W7k+Y4vYmQQSSSLXERRW79UltXvFI0/Kw=;
-	b=Zjr6z4iPKkQQdC6QIgMf9WcgHhcax2MJp9U13egDznC+wmnIapRwiCIHm2bx7aySQe59
-	 M2EEazYNMSmH7oMF7IVocFtTQ04GgAgk+tq94IYgyk8XWb4ZCX4Dr40KArLDvdyYCWm5k
-	 Mn6PspceZLcd7qP/AGcSav2vH06LyE8nW2fjovh8pwfkqMMjEK2sUroOH61gqKGtNgwQ7
-	 VxH+J/sJ5vMrEnT55CqSzykqNR93plJTmk2HNFiBl6BqNaTsMNLsmVX8xgWwDQujWGjj4
-	 NICgDygZWvqXHc/VatAXoCy1ehY/V4QHrmr2V24qt/0XDQBJJzlU044dAT+/AB5tMqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XLDQjV0O;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=McSp1Ubd;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=K6bWIxLrAfKBk5YLlAdC0WwhfQI5uuMtcNOkznOWzBM=;
+	b=ZdGHJXKBRfcaUrenLWS9+nK5PK96DbLcCu7a1KIeiz7RgBYEUKbgtdoDM0dSFTKUjC2s
+	 5zP4zTk1OtahxodYZu0yeQhsDG5vqZKqhBMsbiP3cO2dx1NWmCNRgXNJLJZ/GDwnBK3ch
+	 wb8MAXcHamob6J/y4TrcTjMvXQZR3zjPneixVUjHByax67ZnMYIzgkhj6qmBFufcbKERP
+	 MnwYGWJ0+rQSIPwoQLWv/ChJU3YkmG/U304EiJlcvWyP23ACZW2B90ayNb3O/sLF19bi6
+	 nFmKrRFGdnHbVw6+Tj7p9vW3HhK7CZgbmQClrlTZLdgbsQyUjLlozfmb/tm87FYgUbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bbsLe6Yq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.56
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012056.outbound.protection.outlook.com [40.107.200.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1636460A381C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1636460A381C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE07960A3818;
+	Thu, 17 Dec 2026 18:49:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE07960A3818
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XLDQjV0O;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=McSp1Ubd
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8mxw1169715
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=VhmpdPhyI8W
-	7k+Y4vYmQQSSSLXERRW79UltXvFI0/Kw=; b=XLDQjV0OiS2N7IZFxhe0XH4/04+
-	ldxPKC4He3C/YUd4ynvxvuPLnq7XCI2kxXBEGaLBSEXe6RqvH96tNio2zFckOmNP
-	Cb6ojKSf73y+1G7TThB9SUcua01Sam3MKxb/pv2h7L0AuMDlYrGl6xlkZ6kL2MBk
-	q94OE4YUoMX6kKHbpCheYu/LpciBOvUJOAzuB6Ap+CH8n7f0YqB1ovqrXIxR1W3g
-	3Pi3LAVvvJx/kjnHzWaGIp1lur0v6AMCqAJG5Qky+YsNh2JG6YPjFJQcHguDNrg/
-	yipLd8vKbzoTpeSS1pfevn1Plaiw8jRKiWQ0fcP9+l0+in0DHffHk29TwLg==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdunt1m3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:02 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f55dc6138cso4078655ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:49:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533342; x=1798138142; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VhmpdPhyI8W7k+Y4vYmQQSSSLXERRW79UltXvFI0/Kw=;
-        b=McSp1UbddGk8r9JgT2ErkOhx96O7Pp8uwktLEbZKNXbeCL7keZW9VbT5RA+hc3R+0p
-         87JNX4dh+hSRLIorRn/quJ7HCcxDVB8qGWBoQCj2/yt3P7LT3ECyHmUYYC8qBw7MC4PA
-         Aq8Xrb1wKFOTQ3bwHeNgET7RxB8J4IIQaICvgj2oBceJMnywwZJbqXYKi+gjjlI1FZuH
-         ZeCIDe/EuMp07wE0MVdunJZavxPMF7J4h4W7wWnXJdV8n1BloK0u0n406IzmiRsYqi6J
-         yrOjr91bEsJKw7aeciJDT+dx4YM8yoLiY1HxYlTMFPyegSY+wOMzyNHjKt2vg5DeZ3E+
-         nx/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533342; x=1798138142;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VhmpdPhyI8W7k+Y4vYmQQSSSLXERRW79UltXvFI0/Kw=;
-        b=ySQrGCM+i3IQ8yXgV28KtJNxbHXXwJXssjRIwbomUXp0K/FVz+A+30LDsvbWJ2mKnq
-         1fVpA/Bg9YLt8d0kfKto8ZAtf4c53tIetzzusHcU3+nnRedDGXW/mSNVqjUvl3Ic5VWP
-         TKE+5VUPPPcARg4htHvfljD5Js1mqjAhgIkl3fduPej6uDpGwfHWVLeavvoMkG/Etgil
-         Y/K23GI+5VlqD1nc6Y6cIPOSmgu/DHrBeLrEQojqRznAZ2I3oCx4KbLujo2ovrT9F2Q7
-         DcQpUwKIA98hFitNsF7ftIFTZ5zalLEFC/LiSsOHjUjRMlLkkJjEUnpNRYVwaRIeFpdn
-         nbtA==
-X-Forwarded-Encrypted: i=1; AL+hErGwC37eiDTG53J7PZq8sb7H8O2EoUa+OgtPiRK+astu/HE3zf9XjzwcRk4+BrsXoyHKYWQd8vsJjTgot3I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4vUreLDvWFmSfVp0HB8eYo1Tg5Ft32o0eOy8UCqSac6/3egHO
-	Rg/EeYuVAB/+M9g5IA88FIm/4JtPyfoKVl/wIqz/RuVq6k9tmZMLgey13GIH0uk2rRJyyvdJcIb
-	+iz78Lhl82g6pSi1KEo9rY0SdevI20055IyFmOKtfBCp6G/BJTzWFV5gZnUH6EV0wYJ0=
-X-Gm-Gg: AZFdTZeYZvx77I15MOwVF857KL4krQxHeehBJsI6XfItaXrWwz6833jlrn84hp7PUAG
-	K6CfBEXtqsxsCiX9C33C0A+8DGx5COVB1B2EqpecO7ghTFntuYw9kqpwuxc54NDJ8TaofoSwp8i
-	0lj2RMD3q1UTPmCotueoq+QnTghlnSprnGucjNnE8wltN1gfpVijfzOgclq67/VF5e7fSxilMA0
-	OKv+VWtVfsYJALYff0pbq4cuYk/sZ9J6GgiJouQHIUknuHV1i4dz21m/YNGVW6iASZWpfBRtIwi
-	8YnA5MJKAxq7ks5+9k6ZI/e0M0E6L/voyl5mv5l+z4G3IzKz6LKjiKWYMCAtOZK5/z8BYm+oL5m
-	PlkWRXKqcSRjgdWcDUlxKArXZBQupytKpd3v8JzcIiQpMdmpLZY0ZAt/BigEBfIVK0fKjH1Pi4+
-	O5MBjyVZwO93/d
-X-Received: by 2002:a17:903:2c50:b0:2f1:91d5:dcd3 with SMTP id d9443c01a7336-2f53b49062dmr28179335ad.35.1797533341217;
-        Thu, 17 Dec 2026 10:49:01 -0800 (PST)
-X-Received: by 2002:a17:903:2c50:b0:2f1:91d5:dcd3 with SMTP id d9443c01a7336-2f53b49062dmr28179085ad.35.1797533340520;
-        Thu, 17 Dec 2026 10:49:00 -0800 (PST)
-Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.48.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:48:59 -0800 (PST)
-From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
-To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
-        abelvesa@kernel.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH 19/36] media: qcom: av1e: Add the encode sessions
-Date: Fri, 18 Dec 2026 00:16:07 +0530
-Message-ID: <20261217184700.2460913-20-dipayaan.roy@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
-References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bbsLe6Yq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VKU61QlCrx7RTDX8QzEtfVICv9GCm6yjTC9VEGel/VyWlZsHtsuJP/uYEldNEZm9AQKk6a1kL1n+N8aDqdMSVG+m/2gFRzcB3CyGrErtMngeUjFeGa3WW+1wjEifcDTgHka5EM8fc5Mq/y0Y5CuUzj9UixSleqVUr+bd7/CC7YDWsTatFh9UjSf6reDyDj4NLe2Jgd1dsVr6ZB3VIFKo8oB1LhtRdpl5BWQxQKR5BAMDyzMsj+awDscSccXQeSgfgb9BcMvT3m7/OFjv+pLPmEWUiTy3sDkZKz3NGOM7wQFRzHbO/59/tFaGdK9ZRwy4A3K4FJ/0Cr02RyQ+f5DsWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=K6bWIxLrAfKBk5YLlAdC0WwhfQI5uuMtcNOkznOWzBM=;
+ b=acjSRzfKJGkWF0i1NvbUat0Nu2E9ZYtIk/4LVXtVHKiH+uDBh2+f8JMd8U1hCRqJx+h0OhqkRB2vOCM5redRmRHBaiw0rbUvyKYc+dhPJUo/nnRxm5jwbJ5lN9CDubmkbwjmnPotABzrspfG4YY/M1DKr2unZ/CM9ZTRk+HzNU9jtafImieYAXZf6LmrEw1n9X9OcFCJsryc01VFQnoUIpWEMA18lMLjU72vn1QvhnxEPReQq7ULYnsV7imblydsYLvhRgGg3YxsetzMt+BWIYKjdGb+JYiF7wPkrTf61TeEFKt3pDOGI/CmlhPMas8FSZdN884gYNple2RXsFTseA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=K6bWIxLrAfKBk5YLlAdC0WwhfQI5uuMtcNOkznOWzBM=;
+ b=bbsLe6YqI2SzbIoOngce7vNGPRlv7h6rXkyuSspEC7hWe4+z2tUA6+P2FFyRFAxUMz3XDariRz95hGXrMNeTPTLCPezk15e43SeRSp3ut+Vj3cJ0DFnS/urBDYzZDNvj18g1qsdYcWKTkZMCHpx0a70fL6meJ57SNrQoJJ+g7d1d+vC9Jw+0PMOAd32tuQKsuM7WEQqDUWvPL6FpKpsP8RkZWWqeUktsy2ypDiwWuLGdRwEHBQrfuPKNOy21Eg87sja5RTxjm/n8m+rfmwF2zyCy8pTf+ufUf7k8NC5gp5IIKYFdzrh3s/19UUkU1Gu2w2rTwtKUYYUE9XKorPABZA==
+Received: from BYAPR06CA0023.namprd06.prod.outlook.com (2603:10b6:a03:14b::45)
+ by DM3PR12MB9325.namprd12.prod.outlook.com (2603:10b6:0:46::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 18:48:54 +0000
+Received: from SJ1PEPF000037B5.namprd05.prod.outlook.com
+ (2603:10b6:a03:14b:cafe::e) by BYAPR06CA0023.outlook.office365.com
+ (2603:10b6:a03:14b::45) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Thu, 17
+ Dec 2026 18:48:52 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ SJ1PEPF000037B5.mail.protection.outlook.com (10.167.244.200) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:48:51 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 10:48:28 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 10:48:13 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v8 12/32] gpu: nova-core: gsp: cmdq: gmc: add types for variable-length payloads
+Date: Fri, 18 Dec 2026 00:14:20 +0530
+Message-ID: <27b291c58ba4945d476f277e390989ed08e7f107.1797530386.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
+References: <cover.1797530386.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,881 +127,244 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfXyO5ZjQlI+vD3
- txFd5P4uALHU6pWtiaF5dC+TYZ3GYJB+Z9b/YHbuCAxjIeTZoEvfXLPoVnQ+Be70QvUn+m4+lqM
- Cx9tQ+r3W4FFG/Zlydtji7ZeU1shivY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX8oYIxp+vPfYX
- dxJ+/MxUDJJgT8/lB0hpQAuGG898CwzK9kwnja6qGhoEMeDq+HdOkMKziKwJ/oW3ZhD7pLBbRCG
- ZNu0OgQc97bVWN1v+Po9wSyXyfE1hXayN2L3ilew0INc1dw4u9LyNEGkTDwmxcBUn/SFSJqoRrD
- M+1E9EhzVJwccAfmz+NlZTXvTzfWSVs8bOJbLC1D4PyfMyoQGsaq7gfmGXPxqkaAwLfWdMqQpix
- c+jkzsdt9QyWIaiGyS0FBuemwW2nIeYasKUNb6e4GVXU9JiYfQQoSZ/Z/JfeZ7UerJ2DQVTvFrE
- 0TVIUxP8xQd0Q2Orl0lHm5kyMAug0XRL1QCcdUgriJQuiugOuqtxRsTc2OzEPwK6yZumGBkVPiW
- MrG0AC/sRxJgQAgcfx/tGLN9q2kBEeuaC9yfE2e8IuEBjHwQct1ZZGE9qnz1vFM1D1Tr1slHlES
- Fsd0/3+nPMo6tl46AYw==
-X-Proofpoint-GUID: FTV3zg5awKRBhpkV7RPtHgDKO0oxY3-6
-X-Proofpoint-ORIG-GUID: FTV3zg5awKRBhpkV7RPtHgDKO0oxY3-6
-X-Authority-Analysis: v=2.4 cv=Aq97T+9P c=1 sm=1 tr=0 ts=6b242e9e cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=LhGmFGnaZMVzSTEXFOIA:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 spamscore=0 suspectscore=0 lowpriorityscore=0
- phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B5:EE_|DM3PR12MB9325:EE_
+X-MS-Office365-Filtering-Correlation-Id: 826ded5a-f8d2-4abf-1902-08df5c6e6476
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|23010399003|7416014|376014|56012099006|5023799004|11063799006|3023799007|22082099003|18002099003|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	+yaSbDk4eJngkwpgC/EUci3uDyymHBxghRqEQxL1ujpNUKfnIU9pGGntM5OJn5LQ7W/k9PqYysov06/hFxGm/wWav1Rde908I5GVOXBk7UqyPQFWACm3wDbygChKcunR9gPuYz+2HwmHrnaD5cKhlLosZx//vHJQJFE5/adG0hqlv++b91JGUHQx1vEsVu1Z9sIRG90qDTG7lZNOM+dYPvVTV7nfy7Z8fpPTdWf9aLEg8gDnjQOh3P4eEphOzrTVsc2o2ygzGVtGtxSf3Xlfx3ygM64aqCqSorQ+1uDBvH77J8pJtj6EAsklxUUXZE/m0UuYwrM1oURG05DS6RlMTIvq0ix+rG/hjMNGkmOyexNQ6lvwR6Y00vNGm/JF9fI7ajoAXAlBKLaZteUFuONmY8Y0obVi7dKPQk5gOhhEK2r8oIsR5AQ8ZTfDOqwqGrg6r5eCP9Z9A/LgcFixUlKFwTQFnAxaZGCJV+huBP6HwLoChRNHBycbBo3DQhl7bM+ODNEhZbLKiTU30qcOcGPGtw+XNaoJxZF0n4lPOuv1DwigEoDe8pWw10/qlwB7VDAhMFbQUm49rXhhe25Fd+7W/eSJJL+Q7HPqxxhxOLAWm0Z5f3oaf4iVIJaLBgecvaapZAZ0WszalhBhu8PakX7kJ2StaeLFIumAGuJbNlMI+IdhTqS3gljsiDgeM5LraXzSyxQBMzOplzzeTLmShZn31w==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(7416014)(376014)(56012099006)(5023799004)(11063799006)(3023799007)(22082099003)(18002099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	euYposKEALc+V7ZYKlckNMssdZN1F24D4CkD3qXmvYxp85o4+r+CwqDMSOoERabLzq1slpF71mn46tXSRG6qtRFy2mnQLYnEBN23U5b58YfGEAGsL91MCN8hnY/pvlnqxrlU8y+1V9//jFF1+8/4FKmAn74bhGe3bWoolImPk+eF4KTzp3tpvVPf9l22mR50WBovz0hjq1BDqvyuUCYFB8y9yMS8PhcE8VwUIaKfLtdBb4+J2J4Q3P6NbbWLRa41kD+sPbF4RGfEkFid0nui6mWTY+MSpFLW4sVXvpCmA+rvcrl7MSXcOYSIhMb92TUK+r5X01Q14QTAbSFTERz2RLNs3ZSYtozJH00u1CjMC7EvMmU/QDHMRjvAun+g4jIPRt/cIBZvnbNu6QTDJ85IKxhGGPAeQtpFLpR6uQe3hHFDo4y1ivays2ceeaq5yj4m
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:48:51.1263
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 826ded5a-f8d2-4abf-1902-08df5c6e6476
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037B5.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9325
 
-Each open encoder instance owns one firmware session, identified by a
-session id in the HFI header of every packet. Commands for a session are
-sent as fenced DMA submissions. The firmware answers them on the MsgQ,
-asynchronously to the fence that carried them.
+From: Alexandre Courbot <acourbot@nvidia.com>
 
-Add struct av1e_session and the session list of the core.
-av1e_session_create() allocates a session id from 1 to AV1E_MAX_SESSIONS
-and adds the session to the list, the IRQ thread looks it up there for
-every MsgQ packet.
+Both the `CommandToGsp` and `MessageFromGsp` traits support a
+variable-length payload, described using a `SBufferIter` of two slices
+to represent the fact that the payload might wrap around the message
+queue.
 
-av1e_session_submit() wraps the session packets in a start and a close
-fence, waiting for a free sync table entry first, and rings the
-doorbell. av1e_session_start() opens and starts the firmware session and
-waits for the OPEN response, av1e_session_stop() stops and closes it and
-waits for the CLOSE response and for its fence. A session started before
-the last firmware boot is not known to the firmware anymore and is not
-sent to it, core->boot_id tells the boots apart.
+The type of this slice is rather convoluted, and does not convey its
+purpose, eventually getting in the way of writing clean implementations
+of the traits.
 
-The MsgQ handler moves the session on the OPEN and CLOSE responses. A
-failed command moves it to the error state and reports it through
-av1e_session_ops.
+Define two type aliases, `CommandPayload` and `MessagePayload` that are
+shorter to type and obvious as to their purpose, and use them where
+relevant.
 
-The session configuration follows in the next patch. The V4L2 instance
-that creates, starts, stops and destroys sessions is added three patches
-later.
-
-Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/media/platform/qcom/av1e/av1e_core.c  |   1 +
- drivers/media/platform/qcom/av1e/av1e_core.h  |  13 +
- .../platform/qcom/av1e/av1e_hfi_defines.h     |  14 +
- .../media/platform/qcom/av1e/av1e_hfi_queue.c |  15 +
- .../media/platform/qcom/av1e/av1e_hfi_queue.h |   1 +
- .../platform/qcom/av1e/av1e_hfi_response.c    |  37 +-
- .../platform/qcom/av1e/av1e_hfi_response.h    |   1 +
- drivers/media/platform/qcom/av1e/av1e_probe.c |   5 +
- .../media/platform/qcom/av1e/av1e_session.c   | 441 ++++++++++++++++++
- .../media/platform/qcom/av1e/av1e_session.h   |  54 +++
- 10 files changed, 581 insertions(+), 1 deletion(-)
+ drivers/gpu/nova-core/gsp/cmdq/gmc.rs     | 25 +++++----
+ drivers/gpu/nova-core/gsp/commands/gmc.rs | 62 +++++++++++------------
+ drivers/gpu/nova-core/gsp/load_exec.rs    |  9 ++--
+ 3 files changed, 48 insertions(+), 48 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media/platform/qcom/av1e/av1e_core.c
-index c26244a71e11..bb9a9dbf493f 100644
---- a/drivers/media/platform/qcom/av1e/av1e_core.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_core.c
-@@ -189,6 +189,7 @@ int av1e_core_init(struct av1e_core *core)
+diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
+index 5fa2b8c145b0..2ff5fbc48d77 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
+@@ -42,6 +42,18 @@
+ pub(crate) const GMC_MAX_PAYLOAD_SIZE: usize =
+     GSP_MSG_QUEUE_ELEMENT_SIZE_MAX - size_of::<QueueElementHeader>() - size_of::<GmcApiHeader>();
  
- 	/* SysInit is polled, the interrupt is only needed from here on */
- 	av1e_core_set_irq(core, true);
-+	WRITE_ONCE(core->boot_id, core->boot_id + 1);
- 	core->state = AV1E_CORE_INIT;
++/// Payload of a GMC command.
++///
++/// Since the command queue is circular, the payload may loop onto the start of the queue. Hence it
++/// is presented as a [`SBufferIter`] of potentially two elements.
++pub(crate) type CommandPayload<'a> = SBufferIter<core::array::IntoIter<&'a mut [u8], 2>>;
++
++/// Payload of a GMC message.
++///
++/// Since the message queue is circular, the payload may loop onto the start of the queue. Hence it
++/// is presented as a [`SBufferIter`] of potentially two elements.
++pub(crate) type MessagePayload<'a> = SBufferIter<core::array::IntoIter<&'a [u8], 2>>;
++
+ /// Trait implemented by types representing a GMC command to send to the GSP.
+ ///
+ /// The main purpose of this trait is to provide [`Cmdq`] with the information it needs to send
+@@ -99,10 +111,7 @@ fn variable_payload_len(&self) -> usize {
+     /// unwritten space will lead to an error.
+     ///
+     /// Most commands don't have a variable-length payload, so this does nothing by default.
+-    fn init_variable_payload(
+-        &self,
+-        _dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
+-    ) -> Result {
++    fn init_variable_payload(&self, _dst: &mut CommandPayload<'_>) -> Result {
+         Ok(())
+     }
  
- 	dev_info(core->dev, "AV1E core initialised, HFI host 0x%x engine 0x%x\n",
-diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
-index f868cd3ca57d..e33173ecb829 100644
---- a/drivers/media/platform/qcom/av1e/av1e_core.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_core.h
-@@ -7,8 +7,11 @@
- #define __AV1E_CORE_H__
+@@ -183,18 +192,14 @@ pub(crate) trait MessageFromGsp: Sized {
+     type InitError;
  
- #include <linux/dma-mapping.h>
-+#include <linux/idr.h>
-+#include <linux/list.h>
- #include <linux/mutex.h>
- #include <linux/reset.h>
-+#include <linux/spinlock.h>
- #include <linux/wait.h>
- #include <media/v4l2-device.h>
+     /// Method reading the reply from the payload of the message and returning it.
+-    fn read(
+-        payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>,
+-    ) -> Result<Self, Self::InitError>;
++    fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError>;
+ }
  
-@@ -170,6 +173,8 @@ struct av1e_soc_data {
-  * @lock: serialises core init/deinit.
-  *	CmdQ writes are made under it too.
-  * @state: written under @lock.
-+ * @boot_id: counts the cold boots, under @lock. A session started on an
-+ *	earlier boot is gone from the FW.
-  * @removed: the platform device is gone, under @lock. The core itself lives
-  *	until the last file is closed (@v4l2_dev release), but the hardware
-  *	must not be touched again.
-@@ -178,6 +183,10 @@ struct av1e_soc_data {
-  * @hwl_state: SysInit progress.
-  * @irq_events: AV1E_IRQ_EVT_* bits set by the hard IRQ handler and consumed
-  *	by the IRQ thread.
-+ * @sess_lock: protects @sessions and every session state. Taken by the
-+ *	IRQ thread, which never takes @lock.
-+ * @sessions: sessions that hold a session id.
-+ * @sess_ida: session ids 1..AV1E_MAX_SESSIONS.
-  * @last_fence_id: last fence handed to the FW, under @lock.
-  * @completed_fence_id: last fence the FW wrote to the
-  *	sync buffer. Written by the IRQ thread.
-@@ -213,10 +222,14 @@ struct av1e_core {
- 	struct av1e_codec_caps caps;
- 	struct av1e_vpu_info vpu_info;
- 	unsigned long irq_events;
-+	spinlock_t sess_lock;		/* @sessions, session states */
-+	struct list_head sessions;
-+	struct ida sess_ida;
- 	u32 last_fence_id;
- 	u32 completed_fence_id;
- 	u32 curr_sync_id;
- 	wait_queue_head_t fence_wq;
-+	u32 boot_id;
+ /// Reply type for commands that the GSP answers with a status and no payload.
+ impl MessageFromGsp for () {
+     type InitError = Infallible;
+ 
+-    fn read(
+-        _payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>,
+-    ) -> Result<Self, Self::InitError> {
++    fn read(_payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError> {
+         Ok(())
+     }
+ }
+diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+index 44a51c3ef9e8..927e81b6e624 100644
+--- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -10,38 +10,37 @@
+     time::Delta, //
  };
  
- int av1e_core_init(struct av1e_core *core);
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
-index b867145f94cb..3a18f16ccfbe 100644
---- a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
-@@ -140,12 +140,16 @@
- 
- #define HFI_CMD_START_ACTIVE_FENCE			0x02000010
- #define HFI_CMD_CLOSE_ACTIVE_FENCE			0x02000011
-+#define HFI_MSG_EVENT_NOTIFY_2				0x02000020
- 
- /* HFI_SYNC_BUFFER_* (u32 index into the sync buffer) */
- #define HFI_SYNC_BUFFER_COMPLETED_FENCE_ID		0
- #define HFI_SYNC_BUFFER_ACTIVE_FENCE_ID			1
- #define HFI_SYNC_BUFFER_COMPLETED_SYNC_ID		2
- 
-+#define HFI_SYNC_FLAGS_SET_COMPLETED_FENCE_ID		0x1
-+#define HFI_SYNC_FLAGS_NEED_PREEMPTION			0x2
-+
- /* struct hfi_header */
- struct av1e_hfi_header {
- 	u32 size;
-@@ -198,6 +202,15 @@ struct av1e_hfi_cmd_close_active_fence {
- 	u32 reserved[3];
+-use crate::{
+-    gsp::{
+-        cmdq::{
+-            gmc::{
+-                CommandToGsp,
+-                MessageFromGsp,
+-                GMC_MAX_PAYLOAD_SIZE, //
+-            },
+-            NoReply, //
++use crate::gsp::{
++    cmdq::{
++        gmc::{
++            CommandPayload,
++            CommandToGsp,
++            MessageFromGsp,
++            MessagePayload,
++            GMC_MAX_PAYLOAD_SIZE, //
+         },
++        NoReply, //
++    },
++    commands::{
++        GspStaticInfo,
++        PowerStateLevel, //
++    },
++    fw::{
+         commands::{
+-            GspStaticInfo,
+-            PowerStateLevel, //
+-        },
+-        fw::{
+-            commands::{
+-                GspInitRequest,
+-                GspInitResponseSchema,
+-                GspSuspendFlags, //
+-            },
+-            GmcCommandId, //
++            GspInitRequest,
++            GspInitResponseSchema,
++            GspSuspendFlags, //
+         },
+-        nvkv::{
+-            Decoder,
+-            Encodable,
+-            Encoder,
+-            Schema,
+-            UnknownKeyPolicy, //
+-        },
+-        GspBootContext, //
++        GmcCommandId, //
++    },
++    nvkv::{
++        Decoder,
++        Encodable,
++        Encoder,
++        Schema,
++        UnknownKeyPolicy, //
+     },
+-    sbuffer::SBufferIter, //
++    GspBootContext, //
  };
  
-+/* HFI_EVENT_NOTIFY_DATA */
-+struct av1e_hfi_event_notify {
-+	u32 size;
-+	u32 event_id;
-+	u32 data1;
-+	u32 data2;
-+	u32 reserved[3];
-+};
-+
- /*
-  * A single-packet HFI message: header, packet, then the payload.
-  */
-@@ -209,6 +222,7 @@ struct av1e_hfi_pkt {
- 		struct av1e_hfi_cmd_start_active_fence start_fence;
- 		struct av1e_hfi_cmd_close_active_fence close_fence;
- 		struct av1e_hfi_buffer buffer;
-+		struct av1e_hfi_event_notify event_notify;
- 	};
- };
+ /// The `GSP_INIT` command, which carries the system information and registry keys to GSP-RM.
+@@ -94,10 +93,7 @@ fn variable_payload_len(&self) -> usize {
+         self.payload_bytes().len()
+     }
  
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
-index 5f9c7df3ff3f..e25265e26178 100644
---- a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
-@@ -169,6 +169,21 @@ int av1e_hfi_msgq_read(struct av1e_core *core, void *buf, u32 buf_size, u32 *rea
- 	return av1e_hfi_iface_read(core, AV1E_IFACEQ_MSGQ, buf, buf_size, read_len);
+-    fn init_variable_payload(
+-        &self,
+-        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
+-    ) -> Result {
++    fn init_variable_payload(&self, dst: &mut CommandPayload<'_>) -> Result {
+         dst.write_all(self.payload_bytes())
+     }
  }
+@@ -140,7 +136,7 @@ impl MessageFromGsp for GspStaticInfo {
+     ///   or omits a required key, if GSP-RM reported no framebuffer region, or if the FIFO engine
+     ///   count or indexed entries exceed the supported table capacity.
+     /// - `ENOMEM` if the words, decoded regions, or FIFO engine IDs cannot be allocated.
+-    fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) -> Result<Self> {
++    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
+         let words = payload.flush_into_kvvec::<u64>(GFP_KERNEL)?;
  
-+/* Free bytes in the CmdQ, as av1e_hfi_queue_try_write() counts them */
-+u32 av1e_hfi_cmdq_space(struct av1e_core *core)
-+{
-+	struct av1e_iface_q_info *q = &core->hfi.queue[AV1E_IFACEQ_CMDQ];
-+	u32 read_idx = READ_ONCE(q->qhdr->qheader_read_idx);
-+	u32 write_idx = q->qhdr->qheader_write_idx;
-+
-+	lockdep_assert_held(&core->lock);
-+
-+	if (read_idx >= q->q_size || write_idx >= q->q_size)
-+		return 0;
-+
-+	return write_idx >= read_idx ? q->q_size - (write_idx - read_idx) : read_idx - write_idx;
-+}
-+
- /*
-  * This does not ring the doorbell; callers raise HOST_INT_REQ once after
-  * queueing all packets of a command (e.g. av1e_hfi_send_sys_init()).
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
-index 66d904aec061..fcc926f34b6b 100644
---- a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
-@@ -12,6 +12,7 @@ int av1e_hfi_queues_allocate(struct av1e_core *core);
- void av1e_hfi_queues_init(struct av1e_core *core);
- void av1e_hfi_queues_deallocate(struct av1e_core *core);
- int av1e_hfi_msgq_read(struct av1e_core *core, void *buf, u32 buf_size, u32 *read_len);
-+u32 av1e_hfi_cmdq_space(struct av1e_core *core);
- int av1e_hfi_cmdq_write(struct av1e_core *core, const void *pkt);
+         let decoder = Decoder::new(&words, UnknownKeyPolicy::Ignore);
+diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
+index 71ae3a2b75a5..b5c02e382364 100644
+--- a/drivers/gpu/nova-core/gsp/load_exec.rs
++++ b/drivers/gpu/nova-core/gsp/load_exec.rs
+@@ -12,8 +12,6 @@
+ //!   memory (DMEM) of a falcon, and the DMA engine that loads a binary into them. The DMA engine
+ //!   accesses the framebuffer or system memory through the FBIF (Framebuffer Interface).
  
- #endif
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_response.c b/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
-index c4f0ccf1993a..ff0581fa321e 100644
---- a/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
-@@ -124,6 +124,39 @@ int av1e_hfi_handle_sys_init_resp(struct av1e_core *core)
- 	return err;
- }
+-use core::array;
+-
+ use kernel::{
+     device,
+     dma::DmaAddress,
+@@ -42,7 +40,8 @@
+     gsp::{
+         cmdq::gmc::{
+             GmcMessage,
+-            MessageFromGsp, //
++            MessageFromGsp,
++            MessagePayload, //
+         },
+         fw::GmcCommandId,
+         GspBootContext, //
+@@ -382,7 +381,7 @@ struct HsBinaryParams {
+ impl MessageFromGsp for HsBinaryParams {
+     type InitError = Error;
  
-+/* Drain the MsgQ and dispatch each packet */
-+void av1e_hfi_process_msg_queue(struct av1e_core *core)
-+{
-+	struct av1e_hfi_pkt *pkt = (struct av1e_hfi_pkt *)core->hfi.msg_scratch;
-+	u32 read_len;
-+	int ret;
-+
-+	for (;;) {
-+		ret = av1e_hfi_msgq_read(core, pkt, AV1E_HFI_SCRATCH_SIZE, &read_len);
-+		if (ret == -ENODATA)
-+			break;
-+		if (ret) {
-+			dev_err(core->dev, "MsgQ read failed %d\n", ret);
-+			break;
-+		}
-+
-+		/* A short packet would be parsed with the previous message's fields */
-+		if (pkt->header.size < sizeof(pkt->header) + sizeof(pkt->packet) ||
-+		    pkt->header.size > read_len) {
-+			dev_err_ratelimited(core->dev, "MsgQ: bad packet size %u, read %u\n",
-+					    pkt->header.size, read_len);
-+			continue;
-+		}
-+
-+		/* The host only sends single-packet messages and expects the same back */
-+		if (pkt->header.num_packets != 1)
-+			dev_warn_ratelimited(core->dev, "MsgQ: %u packets, only the first is handled\n",
-+					     pkt->header.num_packets);
-+
-+		av1e_session_process_msg_pkt(core, pkt);
-+	}
-+}
-+
- /*
-  * Read and clear the VPU interrupt, record the event for the IRQ thread.
-  */
-@@ -152,8 +185,10 @@ irqreturn_t av1e_hfi_isr_handler(int irq, void *data)
- 	if (test_and_clear_bit(AV1E_IRQ_EVT_EXCEPTION, &core->irq_events))
- 		av1e_vpu_handle_sfr(core);
+-    fn read(payload: &mut SBufferIter<array::IntoIter<&[u8], 2>>) -> Result<Self> {
++    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
+         let mut params = Self::new_zeroed();
  
--	if (test_and_clear_bit(AV1E_IRQ_EVT_CMD_DONE, &core->irq_events))
-+	if (test_and_clear_bit(AV1E_IRQ_EVT_CMD_DONE, &core->irq_events)) {
- 		av1e_session_process_fence(core);
-+		av1e_hfi_process_msg_queue(core);
-+	}
+         payload.read_exact(params.as_mut_bytes())?;
+@@ -498,7 +497,7 @@ fn fbif_target(&self) -> Result<FalconFbifTarget> {
+ impl MessageFromGsp for GenericBootloaderParams {
+     type InitError = Error;
  
- 	return IRQ_HANDLED;
- }
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_response.h b/drivers/media/platform/qcom/av1e/av1e_hfi_response.h
-index 10dc162c3504..a18db340f408 100644
---- a/drivers/media/platform/qcom/av1e/av1e_hfi_response.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_response.h
-@@ -11,6 +11,7 @@
- struct av1e_core;
+-    fn read(payload: &mut SBufferIter<array::IntoIter<&[u8], 2>>) -> Result<Self> {
++    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
+         let mut params = Self::new_zeroed();
  
- int av1e_hfi_handle_sys_init_resp(struct av1e_core *core);
-+void av1e_hfi_process_msg_queue(struct av1e_core *core);
- irqreturn_t av1e_hfi_isr(int irq, void *data);
- irqreturn_t av1e_hfi_isr_handler(int irq, void *data);
- 
-diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
-index cdde5e1f03a5..ffa714179dd9 100644
---- a/drivers/media/platform/qcom/av1e/av1e_probe.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
-@@ -197,6 +197,7 @@ static void av1e_v4l2_release(struct v4l2_device *v4l2_dev)
- {
- 	struct av1e_core *core = container_of(v4l2_dev, struct av1e_core, v4l2_dev);
- 
-+	ida_destroy(&core->sess_ida);
- 	mutex_destroy(&core->lock);
- 	kfree(core);
- }
-@@ -237,6 +238,9 @@ static int av1e_probe(struct platform_device *pdev)
- 
- 	core->state = AV1E_CORE_DEINIT;
- 	mutex_init(&core->lock);
-+	spin_lock_init(&core->sess_lock);
-+	INIT_LIST_HEAD(&core->sessions);
-+	ida_init(&core->sess_ida);
- 	init_waitqueue_head(&core->fence_wq);
- 
- 	ret = av1e_map_registers(pdev, core);
-@@ -311,6 +315,7 @@ static int av1e_probe(struct platform_device *pdev)
- err_fw_deinit:
- 	av1e_fw_deinit(core);
- err_free:
-+	ida_destroy(&core->sess_ida);
- 	mutex_destroy(&core->lock);
- 	kfree(core);
- 
-diff --git a/drivers/media/platform/qcom/av1e/av1e_session.c b/drivers/media/platform/qcom/av1e/av1e_session.c
-index f48a4be72c2a..d56834effef6 100644
---- a/drivers/media/platform/qcom/av1e/av1e_session.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_session.c
-@@ -8,13 +8,27 @@
-  *
-  * The buffer requirements of the firmware are computed by
-  * av1e_calc_buffer_reqs().
-+ *
-+ * Every command after SysInit is sent as a DMA submission:
-+ *
-+ *   START_ACTIVE_FENCE, <session packets>, CLOSE_ACTIVE_FENCE, doorbell
-+ *
-+ * The FW writes the fence and sync ids to the sync buffer once it has
-+ * consumed the submission and raises the interrupt requested by the close
-+ * fence.
-+ *
-+ * Session responses arrive on the MsgQ, independently of the fences.
-  */
- 
- #include <linux/align.h>
-+#include <linux/interrupt.h>
- #include <linux/string.h>
- 
- #include "av1e_core.h"
-+#include "av1e_hfi_command.h"
-+#include "av1e_hfi_queue.h"
- #include "av1e_session.h"
-+#include "av1e_vpu_common.h"
- 
- /* Session buffer start alignment */
- #define AV1E_BUFFER_START_ALIGN			4096
-@@ -24,6 +38,174 @@
- #define AV1E_NV12_HEIGHT_ALIGN			32
- #define AV1E_NV12_SIZE_ALIGN			128
- 
-+typedef int (*av1e_session_cmd_fn)(struct av1e_session *sess, const void *arg);
-+
-+static void av1e_session_set_state(struct av1e_session *sess, enum av1e_session_state state)
-+{
-+	spin_lock(&sess->core->sess_lock);
-+	sess->state = state;
-+	spin_unlock(&sess->core->sess_lock);
-+
-+	wake_up_all(&sess->state_wq);
-+}
-+
-+static enum av1e_session_state av1e_session_get_state(struct av1e_session *sess)
-+{
-+	enum av1e_session_state state;
-+
-+	spin_lock(&sess->core->sess_lock);
-+	state = sess->state;
-+	spin_unlock(&sess->core->sess_lock);
-+
-+	return state;
-+}
-+
-+static bool av1e_session_fence_done(struct av1e_core *core, u32 fence_id)
-+{
-+	return (s32)(READ_ONCE(core->completed_fence_id) - fence_id) >= 0;
-+}
-+
-+static bool av1e_session_fence_space(struct av1e_core *core)
-+{
-+	return READ_ONCE(core->last_fence_id) - READ_ONCE(core->completed_fence_id) <
-+	       core->hfi.queue_info.max_dma_queue_entries;
-+}
-+
-+/* The FW that @sess was started on is still running */
-+static bool av1e_session_alive(struct av1e_session *sess)
-+{
-+	struct av1e_core *core = sess->core;
-+
-+	return READ_ONCE(core->state) == AV1E_CORE_INIT &&
-+	       READ_ONCE(core->boot_id) == sess->boot_id;
-+}
-+
-+/*
-+ * Wait until the FW has consumed @fence_id. Returns 0 when done, also when the
-+ * core failed or was reset since that FW is not running anymore then.
-+ */
-+static int av1e_session_wait_fence(struct av1e_session *sess, u32 fence_id)
-+{
-+	struct av1e_core *core = sess->core;
-+	long ret;
-+
-+	ret = wait_event_timeout(core->fence_wq,
-+				 !av1e_session_alive(sess) ||
-+				 av1e_session_fence_done(core, fence_id),
-+				 msecs_to_jiffies(AV1E_SESS_TIMEOUT_MS));
-+	if (!ret) {
-+		dev_err(core->dev, "timeout waiting for fence %u, completed %u\n", fence_id,
-+			READ_ONCE(core->completed_fence_id));
-+		return -ETIMEDOUT;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Wrap @fn in start/close fences and ring the doorbell. The sync table has
-+ * max_dma_queue_entries + 1 entries, at most max_dma_queue_entries
-+ * submissions are outstanding.
-+ */
-+static int av1e_session_submit(struct av1e_session *sess, av1e_session_cmd_fn fn,
-+			       const void *arg)
-+{
-+	struct av1e_core *core = sess->core;
-+	u32 max_entries = core->hfi.queue_info.max_dma_queue_entries;
-+	u32 fence_id, sync_id;
-+	long wait;
-+	int ret, ret_close;
-+
-+	/* A file left open after unbind must not wake the device again */
-+	if (!av1e_session_alive(sess))
-+		return -EIO;
-+
-+	mutex_lock(&core->lock);
-+
-+	while (av1e_session_alive(sess) && !av1e_session_fence_space(core)) {
-+		mutex_unlock(&core->lock);
-+		wait = wait_event_timeout(core->fence_wq,
-+					  !av1e_session_alive(sess) ||
-+					  av1e_session_fence_space(core),
-+					  msecs_to_jiffies(AV1E_SESS_TIMEOUT_MS));
-+		mutex_lock(&core->lock);
-+		if (!wait) {
-+			dev_err(core->dev, "session %u: no free fence\n", sess->id);
-+			ret = -ETIMEDOUT;
-+			goto unlock;
-+		}
-+	}
-+
-+	if (!av1e_session_alive(sess)) {
-+		ret = -EIO;
-+		goto unlock;
-+	}
-+
-+	/*
-+	 * Room for a whole submission, so that the close fence cannot fail
-+	 * after the start one. None is larger than AV1E_HFI_MAX_PKT_SIZE_PER_CMD.
-+	 */
-+	if (av1e_hfi_cmdq_space(core) <= AV1E_HFI_MAX_PKT_SIZE_PER_CMD) {
-+		dev_err(core->dev, "session %u: CmdQ full\n", sess->id);
-+		ret = -ENOSPC;
-+		goto unlock;
-+	}
-+
-+	fence_id = core->last_fence_id + 1;
-+	ret = av1e_hfi_send_start_fence(core, fence_id);
-+	if (ret)
-+		goto unlock;
-+
-+	WRITE_ONCE(core->last_fence_id, fence_id);
-+	sess->last_fence_id = fence_id;
-+
-+	ret = fn(sess, arg);
-+
-+	/* Close the submission even if a packet failed, the FW has the start */
-+	sync_id = (core->curr_sync_id + 1) % (max_entries + 1);
-+	ret_close = av1e_hfi_send_close_fence(core, fence_id, sync_id,
-+					      HFI_SYNC_FLAGS_SET_COMPLETED_FENCE_ID);
-+	if (!ret_close) {
-+		core->curr_sync_id = sync_id;
-+		av1e_vpu_host_int_req(core);
-+	}
-+
-+	if (!ret)
-+		ret = ret_close;
-+
-+unlock:
-+	mutex_unlock(&core->lock);
-+
-+	return ret;
-+}
-+
-+static int av1e_sess_send(struct av1e_session *sess, u32 cmd_prop, u32 payload)
-+{
-+	return av1e_hfi_send_cmd_prop(sess->core, cmd_prop, payload, sess->id);
-+}
-+
-+static int av1e_session_cmd_start(struct av1e_session *sess, const void *arg)
-+{
-+	int ret;
-+
-+	ret = av1e_sess_send(sess, HFI_CMD_OPEN, sess->id);
-+	if (ret)
-+		return ret;
-+
-+	return av1e_sess_send(sess, HFI_CMD_START, 0);
-+}
-+
-+static int av1e_session_cmd_stop(struct av1e_session *sess, const void *arg)
-+{
-+	int ret;
-+
-+	ret = av1e_sess_send(sess, HFI_CMD_STOP, 0);
-+	if (ret)
-+		return ret;
-+
-+	return av1e_sess_send(sess, HFI_CMD_CLOSE, 0);
-+}
-+
- /*
-  * Linear NV12 only. Fills @r (input layout) and @bits_size, with no session
-  * so that the format ioctls can use it.
-@@ -59,6 +241,147 @@ int av1e_calc_buffer_reqs(struct av1e_session_prop *p, struct av1e_res_reqs *r,
- 	return 0;
- }
- 
-+void av1e_session_init(struct av1e_core *core, struct av1e_session *sess,
-+		       const struct av1e_session_ops *ops, void *priv)
-+{
-+	memset(sess, 0, sizeof(*sess));
-+	sess->core = core;
-+	sess->ops = ops;
-+	sess->priv = priv;
-+	sess->state = AV1E_SESS_INACTIVE;
-+	INIT_LIST_HEAD(&sess->list);
-+	init_waitqueue_head(&sess->state_wq);
-+}
-+
-+/* Allocate the session id and add the session to core->sessions */
-+int av1e_session_create(struct av1e_session *sess)
-+{
-+	struct av1e_core *core = sess->core;
-+	int id;
-+
-+	id = ida_alloc_range(&core->sess_ida, 1, AV1E_MAX_SESSIONS, GFP_KERNEL);
-+	if (id < 0)
-+		return id == -ENOSPC ? -EBUSY : id;
-+
-+	sess->id = id;
-+
-+	spin_lock(&core->sess_lock);
-+	sess->state = AV1E_SESS_CREATED;
-+	list_add_tail(&sess->list, &core->sessions);
-+	spin_unlock(&core->sess_lock);
-+
-+	return 0;
-+}
-+
-+/* Only after av1e_session_init() */
-+void av1e_session_destroy(struct av1e_session *sess)
-+{
-+	struct av1e_core *core = sess->core;
-+
-+	if (!sess->id)
-+		return;
-+
-+	av1e_session_stop(sess);
-+
-+	spin_lock(&core->sess_lock);
-+	list_del_init(&sess->list);
-+	sess->state = AV1E_SESS_INACTIVE;
-+	spin_unlock(&core->sess_lock);
-+
-+	/* The IRQ thread may still be using the session it looked up */
-+	synchronize_irq(core->irq);
-+
-+	ida_free(&core->sess_ida, sess->id);
-+	sess->id = 0;
-+}
-+
-+static bool av1e_session_state_left(struct av1e_session *sess, enum av1e_session_state state)
-+{
-+	return av1e_session_get_state(sess) != state || !av1e_session_alive(sess);
-+}
-+
-+int av1e_session_start(struct av1e_session *sess)
-+{
-+	struct av1e_core *core = sess->core;
-+	enum av1e_session_state state;
-+	int ret;
-+
-+	state = av1e_session_get_state(sess);
-+	if (state != AV1E_SESS_CREATED) {
-+		dev_err(core->dev, "session %u: start in state %d\n", sess->id, state);
-+		return -EINVAL;
-+	}
-+
-+	/* Before submitting, the OPEN response moves the session on */
-+	sess->boot_id = READ_ONCE(core->boot_id);
-+	av1e_session_set_state(sess, AV1E_SESS_STARTING);
-+
-+	ret = av1e_session_submit(sess, av1e_session_cmd_start, NULL);
-+	if (ret)
-+		goto err_stop;
-+
-+	wait_event_timeout(sess->state_wq, av1e_session_state_left(sess, AV1E_SESS_STARTING),
-+			   msecs_to_jiffies(AV1E_SESS_TIMEOUT_MS));
-+
-+	state = av1e_session_get_state(sess);
-+	if (state != AV1E_SESS_STARTED) {
-+		dev_err(core->dev, "session %u: start failed, state %d\n", sess->id, state);
-+		ret = -EIO;
-+		if (state == AV1E_SESS_STARTING)
-+			ret = -ETIMEDOUT;
-+		goto err_stop;
-+	}
-+
-+	return 0;
-+
-+err_stop:
-+	av1e_session_stop(sess);
-+
-+	return ret;
-+}
-+
-+/*
-+ * Waits for the CLOSE response and for the submission to be consumed, after
-+ * that the FW does not touch any session buffer.
-+ */
-+int av1e_session_stop(struct av1e_session *sess)
-+{
-+	struct av1e_core *core = sess->core;
-+	enum av1e_session_state state;
-+	bool fw_alive;
-+	int ret = 0;
-+
-+	state = av1e_session_get_state(sess);
-+	if (state == AV1E_SESS_INACTIVE || state == AV1E_SESS_CREATED)
-+		return 0;
-+
-+	fw_alive = av1e_session_alive(sess);
-+	if (state != AV1E_SESS_STOPPING && state != AV1E_SESS_STOPPED && fw_alive) {
-+		av1e_session_set_state(sess, AV1E_SESS_STOPPING);
-+
-+		ret = av1e_session_submit(sess, av1e_session_cmd_stop, NULL);
-+		if (!ret) {
-+			/* A session error on the way does not end it, the CLOSE still comes */
-+			wait_event_timeout(sess->state_wq,
-+					   av1e_session_get_state(sess) == AV1E_SESS_STOPPED ||
-+					   !av1e_session_alive(sess),
-+					   msecs_to_jiffies(AV1E_SESS_TIMEOUT_MS));
-+			ret = av1e_session_wait_fence(sess, sess->last_fence_id);
-+		}
-+
-+		state = av1e_session_get_state(sess);
-+		if (state != AV1E_SESS_STOPPED) {
-+			dev_err(core->dev, "session %u: stop failed, state %d\n", sess->id, state);
-+			if (!ret)
-+				ret = -EIO;
-+		}
-+	}
-+
-+	av1e_session_set_state(sess, AV1E_SESS_CREATED);
-+
-+	return ret;
-+}
-+
- /* Fence completion: wake the submitters that wait for space or for a fence */
- void av1e_session_process_fence(struct av1e_core *core)
- {
-@@ -84,3 +407,121 @@ void av1e_session_process_fence(struct av1e_core *core)
- 		wake_up_all(&core->fence_wq);
- 	}
- }
-+
-+/* Called with core->sess_lock held */
-+static void av1e_session_error_locked(struct av1e_session *sess)
-+{
-+	if (sess->state == AV1E_SESS_ERROR)
-+		return;
-+
-+	sess->state = AV1E_SESS_ERROR;
-+	if (sess->ops && sess->ops->error)
-+		sess->ops->error(sess);
-+	wake_up_all(&sess->state_wq);
-+}
-+
-+static void av1e_session_error(struct av1e_session *sess)
-+{
-+	spin_lock(&sess->core->sess_lock);
-+	av1e_session_error_locked(sess);
-+	spin_unlock(&sess->core->sess_lock);
-+}
-+
-+/*
-+ * Move @sess from @from to @to if it is in @from. Returns false if the
-+ * session was in another state.
-+ */
-+static bool av1e_session_transition(struct av1e_session *sess, enum av1e_session_state from,
-+				    enum av1e_session_state to)
-+{
-+	bool ok;
-+
-+	spin_lock(&sess->core->sess_lock);
-+	ok = sess->state == from;
-+	if (ok)
-+		sess->state = to;
-+	spin_unlock(&sess->core->sess_lock);
-+
-+	wake_up_all(&sess->state_wq);
-+
-+	return ok;
-+}
-+
-+/* Handle one MsgQ packet. Runs in the IRQ thread. */
-+void av1e_session_process_msg_pkt(struct av1e_core *core, struct av1e_hfi_pkt *pkt)
-+{
-+	u32 sess_id = pkt->header.session_id;
-+	u32 type = pkt->packet.type;
-+	u32 flags = pkt->packet.flags;
-+	struct av1e_session *sess = NULL, *s;
-+	bool ok, stale;
-+
-+	if (!sess_id || sess_id > AV1E_MAX_SESSIONS) {
-+		dev_err_ratelimited(core->dev, "MsgQ: invalid session %u, type 0x%08x\n",
-+				    sess_id, type);
-+		return;
-+	}
-+
-+	/* The session stays valid until destroy, which waits for this thread */
-+	spin_lock(&core->sess_lock);
-+	list_for_each_entry(s, &core->sessions, list) {
-+		if (s->id == sess_id) {
-+			sess = s;
-+			break;
-+		}
-+	}
-+	spin_unlock(&core->sess_lock);
-+
-+	if (!sess) {
-+		dev_err_ratelimited(core->dev, "MsgQ: session %u not found, type 0x%08x\n",
-+				    sess_id, type);
-+		return;
-+	}
-+
-+	ok = (flags & HFI_FW_FLAGS_SUCCESS) &&
-+	     !(flags & (HFI_FW_FLAGS_SESSION_ERROR | HFI_FW_FLAGS_SYSTEM_ERROR));
-+
-+	dev_dbg(core->dev, "MsgQ: session %u type 0x%08x flags 0x%x\n", sess_id, type, flags);
-+
-+	switch (type) {
-+	case HFI_CMD_OPEN:
-+		if (!ok)
-+			av1e_session_error(sess);
-+		else if (!av1e_session_transition(sess, AV1E_SESS_STARTING, AV1E_SESS_STARTED))
-+			dev_warn(core->dev, "session %u: unexpected open done\n", sess_id);
-+		break;
-+	case HFI_CMD_CLOSE:
-+		if (!ok)
-+			dev_err(core->dev, "session %u: close failed flags 0x%x\n", sess_id, flags);
-+		/*
-+		 * The FW session is gone either way. A late CLOSE of a stop
-+		 * that gave up keeps the state set since then.
-+		 */
-+		spin_lock(&core->sess_lock);
-+		stale = sess->state != AV1E_SESS_STOPPING && sess->state != AV1E_SESS_ERROR;
-+		if (!stale)
-+			sess->state = AV1E_SESS_STOPPED;
-+		spin_unlock(&core->sess_lock);
-+		if (stale)
-+			dev_warn(core->dev, "session %u: unexpected close done\n", sess_id);
-+		wake_up_all(&sess->state_wq);
-+		break;
-+	case HFI_CMD_START:
-+	case HFI_CMD_STOP:
-+		if (!ok) {
-+			dev_err(core->dev, "session %u: cmd 0x%08x failed flags 0x%x\n", sess_id,
-+				type, flags);
-+			if (type != HFI_CMD_STOP)
-+				av1e_session_error(sess);
-+		}
-+		break;
-+	case HFI_MSG_EVENT_NOTIFY_2:
-+		dev_info(core->dev, "session %u: event 0x%x data 0x%x 0x%x\n", sess_id,
-+			 pkt->event_notify.event_id, pkt->event_notify.data1,
-+			 pkt->event_notify.data2);
-+		break;
-+	default:
-+		dev_warn(core->dev, "session %u: unhandled pkt 0x%08x\n", sess_id, type);
-+		break;
-+	}
-+}
-diff --git a/drivers/media/platform/qcom/av1e/av1e_session.h b/drivers/media/platform/qcom/av1e/av1e_session.h
-index f7f733cfd5f0..92d0818610ac 100644
---- a/drivers/media/platform/qcom/av1e/av1e_session.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_session.h
-@@ -6,9 +6,28 @@
- #ifndef __AV1E_SESSION_H__
- #define __AV1E_SESSION_H__
- 
-+#include <linux/list.h>
- #include <linux/types.h>
-+#include <linux/wait.h>
- 
- struct av1e_core;
-+struct av1e_hfi_pkt;
-+struct av1e_session;
-+
-+/* Valid session ids are 1..AV1E_MAX_SESSIONS */
-+#define AV1E_MAX_SESSIONS			31
-+
-+#define AV1E_SESS_TIMEOUT_MS			2000
-+
-+enum av1e_session_state {
-+	AV1E_SESS_INACTIVE,
-+	AV1E_SESS_CREATED,
-+	AV1E_SESS_STARTING,
-+	AV1E_SESS_STARTED,
-+	AV1E_SESS_STOPPING,
-+	AV1E_SESS_STOPPED,
-+	AV1E_SESS_ERROR,
-+};
- 
- /* Input buffer requirements, plane order is Y meta, Y, UV meta, UV */
- struct av1e_res_reqs {
-@@ -22,18 +41,53 @@ struct av1e_session_prop {
- 	u32 input_height;
- };
- 
-+/*
-+ * struct av1e_session_ops - MsgQ events forwarded to the V4L2 instance
-+ *
-+ * @error: session or core error. Runs in the IRQ thread with
-+ *	core->sess_lock held, must not sleep.
-+ */
-+struct av1e_session_ops {
-+	void (*error)(struct av1e_session *sess);
-+};
-+
- /*
-  * struct av1e_session - one FW encode session
-+ *
-+ * @state is written by the submit path and by the MsgQ handler, both under
-+ * core->sess_lock.
-+ * @last_fence_id: fence of the last submission for this session, waited on
-+ *	before buffers the FW may still access are freed.
-+ * @boot_id: core->boot_id the session was started on. After a reset the FW
-+ *	does not know the session, nor its fences.
-  */
- struct av1e_session {
-+	struct av1e_core *core;
-+	const struct av1e_session_ops *ops;
-+	void *priv;
-+	struct list_head list;
-+	u32 id;
-+	enum av1e_session_state state;
-+	wait_queue_head_t state_wq;
-+
- 	struct av1e_session_prop prop;
- 	struct av1e_res_reqs yuv_req;
- 	u32 bits_buff_size;
-+	u32 last_fence_id;
-+	u32 boot_id;
- };
- 
-+void av1e_session_init(struct av1e_core *core, struct av1e_session *sess,
-+		       const struct av1e_session_ops *ops, void *priv);
- int av1e_calc_buffer_reqs(struct av1e_session_prop *p, struct av1e_res_reqs *r,
- 			  u32 *bits_size);
- 
-+int av1e_session_create(struct av1e_session *sess);
-+void av1e_session_destroy(struct av1e_session *sess);
-+int av1e_session_start(struct av1e_session *sess);
-+int av1e_session_stop(struct av1e_session *sess);
-+
-+void av1e_session_process_msg_pkt(struct av1e_core *core, struct av1e_hfi_pkt *pkt);
- void av1e_session_process_fence(struct av1e_core *core);
- 
- #endif
--- 
-2.43.0
-
+         payload.read_exact(params.as_mut_bytes())?;
