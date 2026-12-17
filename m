@@ -1,56 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521079;
-	b=QDY+GsFBa6rHUiFyd2MY+ExrPg6ZJojjWXLapt4OBdnNBqu5Hg1USgHT3wLhFLNzvthv
-	 pj0IChkUB9XyvAMKnnL8KoLPYmtuEMJ/T19QLvrAb7xAfpwILyP9HN0FxTJsl9NRcruuj
-	 GlWIIUs/EEQT5ckcKxQqa2tyzM2EDv8+Zz0KFo7fMnjv2iN/3y8y5hsQgrR+cyRvkFyDo
-	 /w5WTRm8bayWx8Ivqc+SpJX/W34W/JmKZbXJ3rnR9K1kaKTTjWGXgWj/MBcHDlPk/TAdv
-	 b8IAAWNXLrEpz5h6xNHtU8Y1+JnSnalwvJUKFvlF9tPfr5hNktJaP+FfNDwf5eaoK5Q==
+	t=1797521146;
+	b=Ub6OL8hrE0niBDT2LMticCFXIscwhk3WV+ffykjxUACfZsc//IX/pYlRH71h1s73wkYs
+	 4x7zhSAbgXd853+U3qFOuBSJOvZ2ooa+yHl8JhOxH+TM7poQAL/dvftZF3LRDBQp4IRnM
+	 9HtVxSYzz2///Nd6aIlP5RyPfvtoCOFxdffBGdUFcHMN7GXVbGR49DqNK0a3MGlKVVPOX
+	 KnpsQBg2QIM6Ck/3jYrjKBiWzWZecJUa0LRVe78XX1iSc1QG6eL1+lchFufku2VBx7OPN
+	 b5y65kXrKRbOIpmTDMZUUOm9E8hSaSZpgQWGkl8s8Be5kPXqYiwO+wUgV+S/JoX/S9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521079;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=wSiuOGe1A6uKW2Z52fZPPTZAdOiNpoKgJvBRtMaN5CY=;
-	b=c92c2z5gZ4n+7WSxpOkUhjZA6qpst/5t5Y3Ra9nQ8HPsWfqzSvYUgYaeTOjHFM3FBI8O
-	 4AMMQgD2nMb4GR8bobRgN2+9w7mOxiSRSfNxlFW4GAtJYHFsoQFPkg6J3gJ6V+ZpQARNL
-	 TLl/QpPPqEH4MpYJxbEi8xhN6JOt2CT7DvaB7fu6cjjmG9ljUS+OSDpL+EkuX8MZ2iJd6
-	 jmmd1Whkt5oCNInkmGkM4DSSlLHos/WVR6JCGQz1zLw5elcgujv8JEVaexPROUvhOL2l5
-	 HW9JUWtqbglE4kO/uOszuoTn1DB1X2j9+9ZFglIEDAasi4ZErVyKX/TCD+yukBcDr4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521146;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=;
+	b=1JA2LShfqU4p1i/fF/mpWjuj0ruJiFUkOm9+V4BEFJPciXjAEggSgKEw4HjXYsD65bNo
+	 xQJOKTMOmPQRQm3FDispN4RS03IAbQqOnbhfT39RET1WcG5Eb8gmiykV+TEhZtniz/VrZ
+	 h5w+DL3zRFCio6kiIYV3k2a1XETU+AuvuI2YpgwrNV86qQNYndIIvvU11XCHJ4YCej1mK
+	 Yt8pEkU7nV4HZzCAyXWOWmTcJD3zhg5sdSrhPZ0a9a+mUubDwRNnTrO7yBfmvsmxUKWri
+	 cCm5JjCYNvua2/f9thMj3R8H0MMBqveqtLQoDAaYSzE136a1M6tGjSV98FJBEHfBklA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+gdMn8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=D2LbqgXd;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qHCohyan;
+	arc=none smtp.remote-ip=202.12.124.152
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCAC9606A31D;
-	Thu, 17 Dec 2026 15:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF36606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AF36606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+gdMn8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A54841F000DC;
-	Thu, 17 Dec 2026 15:24:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521079;
-	bh=wSiuOGe1A6uKW2Z52fZPPTZAdOiNpoKgJvBRtMaN5CY=;
-	h=Date:From:To:Cc:Subject;
-	b=ED+gdMn8uxfAR5ued1texSqhhTD8SA6A2JCTCB1I7Z0qkyBFjQO+C0ODVUOe+9dZ+
-	 7S4559SSrIHCb+xqpmOmIzezc8nyeQwzg/y4hA1jmug/BvxyQIiTIcRSASuPXb8FHT
-	 hL5oO1RR8u6SxU1Dwke+GW5SC/MN1ho5wbcBpX7TG2PP3qf48j99LSsr1kddZWFRKx
-	 pHmg0RlhJQibCB0m+50qrk5+dYJSp6MNw6WbUUjKVtKsBdr0n9uuLXgB3YSUHhlCpb
-	 6WzHsg7vH7CTBThnWqlK1ELlrOiFTirWTgwks4uKGcqFFIF6qKDvzO+GaHcisD6S1Z
-	 5Hmstn4qGP0Ag==
-Date: Thu, 17 Dec 2026 15:24:34 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Jason Gunthorpe <jgg@nvidia.com>,
-	sathyanarayanan.kuppuswamy@linux.intel.com, yilun.xu@intel.com,
-	sameo@rivosinc.com, aik@amd.com, suzuki.poulose@arm.com,
-	steven.price@arm.com, lukas@wunner.de
-Cc: Arnd Bergmann <arnd@arndb.de>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	soc@lists.linux.dev, Sudeep Holla <sudeep.holla@kernel.org>
-Subject: linux-next: manual merge of the tsm tree with the arm-soc tree
-Message-ID: <ayP-shFDNcbuanvZ@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=D2LbqgXd;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qHCohyan
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id DC7287A0160
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:25:45 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 10:25:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797521145;
+	 x=1797607545; bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=; b=
+	D2LbqgXdPBgxKyw7dLyeA5xNO+5FYgoOzw0iefh+WeXqHr9cjpN/Crxs60Z5ydZU
+	nfzo9AhdXpWv/SAVg0vcGMDFaop1H7gotoAN29c/yWOtgS05K8eyIdcTiCiyDxQo
+	kYvvhqD8ujOgxF2Ub3oby+D0NqwYMijlOfBDR+gfg1CYWYc0wsZQV6BeninkjCpW
+	1pt/ujMc61VtzeyROQr5npe6vKrTE8osEzz4M6iOn03JhrIjSYBl7vpwklY8mcOD
+	e/FCWLcJ3HC5yjIDkOY36sdbgiscnh5oat6S+1+YUYjZ1isvwOjdET/Da1XXqJ2L
+	E5FW7hgepWF89R3/5CjQeQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521145; x=
+	1797607545; bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=; b=q
+	HCohyan7s6cnUpAc1Wx8smSaoD529bKr+uF5mY+pC1FW+SJZ4gRkk+jspXvOgZcx
+	GXxz7C27nPBgtmf0G/xeLs+6pejGt7ZNqRWLONWATtuyh8/BF7Cu2H6pIM54Xe+m
+	bLlWa7etwUI5hI9v2RtG9VKXtgDM/0LhY1QtD4vK5ScPLOE3cH9GwSoSyMygdYPt
+	4NagfRA4wlXbdbsXpJY32SE0m4yiSM4TSXu8Dql9WW66znqzUOWw0C2a28XTUpbb
+	QRZhbPaGr590/rJizr5Jq13OK3QWj6Tq+CjsFvUX+tSjI+HQU2RKAWcgrdjyA8WR
+	GG1qxMM3ltdgRMvbJxgfQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797521145; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:swFld48115SUNtYEIM7kBMIEDpMq4fpyEGFpyeXZHBSlhoZ
+	M0naumVrT1HktYBOGbH/xT0m45c/qajxEEBMkURBPtnz+bRBbC6tRNoWWwu9NQhf
+	oFNYcgvQCMe6rcup7CslbT7AN7vNJP3OAj/IOIZxOp+b1gqQWy5Gg+nw22TTpXpy
+	u7Lb6Y+JiZQPE9518rYfM07v20eW2Vwoc9Z5cve34+3hTM/klLlI0WRNnfRkxg+M
+	PI6GfITa/9OhD99CNn3F/XB1f2dSFoUhw+kosXY90IM9Z/70XKS1SPWlb/5T6p+Z
+	jM0LBEbG4St36OJNJ2uY2vN0+ZhU/heVe7H6l/A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:HNkaE1nwsxZzk4tfqD2OasN9EybBhcin/mykO3EcMvE=:A3LbWc6JyhtrFXdRu6jYH/wMuupYG+OzCEkJDuLX5h0=;
+X-ME-Sender: <xms:-P4ja5jMNjf4IVfNymKnMNN8f6W_ud-MH_WEDIYf6wgp1PD9W9kggQ>
+    <xme:-P4ja577SAb9VO_HnANBUaLHzGVlaG-bbGLJvGMz_PdvJnin6J5HTNB-R0w1bocnC
+    ajOdq3WszDQRJjHtzeb7AdFipzpOF0ceJEFexfTuBuBkB53URYyMtSa>
+X-ME-Received: <xmr:-P4ja0n93kFdi6MWoUu-cN5Tf_Rr9e-1QBtv3auuidn51x8h-XaT4ibT03HT4eGSzTRCEeZwWSJMom3imWsiqqpazf5QGzI0>
+X-ME-Proxy-Cause: dmFkZTEcFL//uldE+VwPBSttl11nZnSsaFA3/YLQQhFCYEK51uaowGNdM/JBLTznFjFtJ6
+    PnY87Z7dBb5srJ1kvVRLXFIoewReQ6vlZ+9HgRh0TTN7JtqKZzZkhL3rspDAmjmv7wCPfF
+    OK/Yb0dGnm4f/VUJgBvl5ipvIJXrNb8z4z7HTazOYeN/kI4wwBJAisNRFWlJmYFDPK1aW1
+    iXmAPkdzIaJcyU133rwnaRCEM9fCZ8Dsl6m84hadL1nO4TDeB96nNVAH37tR8PlmxyDueu
+    HSg+ErPxUkc9aXNfOjol/kHwEjeq24fCnG3W3+kz3z5pztB4tc7immjn8/pTKyXPqGL7ft
+    rHgPiUGjMZYdCO4dvXa05VGI4clF/pZKAsI6rjXgGNu41JZ984QOey1cs2CLtBPACux+8v
+    xln8UmRSPfGJHEBtJH8CTafmKIfrYNS9SnAyOovsBgRoKM9XwAYo3VgENp5pnkowWlDx+b
+    itprupJH3F+jZDvd3veL/DcJcKZIfDBCBwIWgVWzmfUN57wRaOUvl1jfTsve9QiQrJLRlq
+    KU//5LZJ0JC2b8b0PSoLNXFsThwt1NssmW9CnFe9nRSvojFlRbnW+M/DVLjuV87Md/rxn2
+    1YGgh1bI+DwTs8D/FmldhGYY0vPsE45eU8HOU6q0zJYweBidi7B0bMcM+jtg
+X-ME-Proxy: <xmx:-P4jayNYQIR35ZKygezh0ANzI_jbQayQPWvg9rv3LbBJ6UykHUNi9A>
+    <xmx:-P4ja-qxRDRcq4tl687vsSrz_Z7d5LSJHnQavN2hA8Iaw53fZ9nQBQ>
+    <xmx:-P4jazuTK6no7DqnGhvci0bQW1lbngTZPGkaX--F1KSz32hQTST1kg>
+    <xmx:-P4ja67TAhy5bn-p6OGor9UOep_Xa18p2eV16gMy-Hg3ep6g0GTMGg>
+    <xmx:-f4ja42-YpnSu7oDLh7bmv4WDMTgFiw7qkVptoHn38qh3rrBV-f3gSLa>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 10:25:42 -0500 (EST)
+Message-ID: <89957071-eb68-4dff-9846-bcba526267d1@pobox.com>
+Date: Thu, 17 Dec 2026 07:25:40 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,67 +119,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LJmvG7fbjCurgFTv"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145329.350441726@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 12/16/26 6:37 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.69 release.
+> There are 986 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Fri, 18 Dec 2026 14:51:43 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.69-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
---LJmvG7fbjCurgFTv
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+I tested 6.18.68 + stable-queue as of commit
+07859b74e53236b6364d6d210db8794dacc63c49 ("fix up xhci patches in 6.18").
+This includes all of the changes after 6.18.69-rc1, as of this writing.
 
-Hi all,
+Tested on a Lenovo ThinkPad T14 Gen 1, an Apple MacBook Air 2017, and
+an arm64 virtual machine. Working well, no regressions observed.
 
-Today's linux-next merge of the tsm tree got a conflict in:
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-  MAINTAINERS
-
-between commit:
-
-  49c49ca0c4d02 ("firmware: arm: Group interface drivers under arm/")
-
-=66rom the arm-soc tree and commit:
-
-  140cd93e8f205 ("attestation: Move the ARM Realm Token tsm_report driver")
-
-=66rom the tsm tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc MAINTAINERS
-index 4e6eedbc63c2b,e1bffcecea65c..0000000000000
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@@ -4132,8 -4040,7 +4132,7 @@@ T:	git git://git.kernel.org/pub/scm/lin
-  F:	Documentation/ABI/testing/sysfs-firmware-cca
-  F:	Documentation/arch/arm64/
-  F:	arch/arm64/
- -F:	drivers/firmware/arm_rmm/
- +F:	drivers/firmware/arm/rmm/
-- F:	drivers/virt/coco/arm-cca-guest/
-  F:	drivers/virt/coco/pkvm-guest/
-  F:	include/linux/arm-rmi-cmds.h
-  F:	include/linux/arm-rsi-cmds.h
-
---LJmvG7fbjCurgFTv
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj/rEACgkQJNaLcl1U
-h9DIkggAg4YD9mENxDliQIUD5GBRh0qVJanDSkLWAunzp4Gh6W1QChcl46W/1VqV
-9S4NOpDfzgdX7YHUYlBMkecQH3hoBPmLO1GMCD1Wspj/WS8TXh9NGHFAWb+Snph6
-FiAFgZb42M9VkUoczT21pIM71BHcC8IyrjI4MxJ+BAYZS3r6iweJ7w4VrW/8Gp/H
-Lu/f6TBMlcDXNGuppPunw9pALQSloPjhlg0Zoe/J++CCAXHnvaaZUKRCWXXpsXNW
-bWjCuF0HQm3o0/VzvHa1MOe/16NqVwM4sMN1QHUZb0wvkQf1Qu40z2fWWgr2KB4M
-3qYtkFzIvHJWqVB7tNbaBZBFKzv1dA==
-=nCuT
------END PGP SIGNATURE-----
-
---LJmvG7fbjCurgFTv--
+-- 
+-Barry K. Nathan  <barryn@pobox.com>
