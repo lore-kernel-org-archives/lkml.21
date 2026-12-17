@@ -1,137 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514021;
-	b=ySOQx0gtfENX3Lph6FBeSP9g/nQthOqFfl9oEKLgX8VpCP7ql9YIReUbTX7diVRHEOnz
-	 ZrPiP18fyKgq9G2iKJ+pewGzd6I0ILeH1qhj71E4EuVIMX60jYGu6x+wnjGn/gsZ4XRhy
-	 FoWlUix7BYicsjpNeLC4UpGvRoQGacaTJr4YQReFV7g24TRKkBwntAvGaRQCcU0opbMAt
-	 F/YsrRCc0DqUG81GpyiyrOgkL12SN2rmh/+rZuS598Tn8q8qiUf4zAjyDE877LQCLEErl
-	 JUZFGmA66VuxlVXl2OhIeZdEUrxrYyEwaq5BSdrjTXSgPQLkGdUZQLHOQtcWcLGdHPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514021;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=XlzUoupce4w9DCh2CaS3pj8pcWK/hUHArMkkln/ro6E=;
-	b=px7b7Ht5TaXo38o/U0qcKB1sGUQ8CyZ1R+nyhfwMrVz6CxEKIbPoZbldvwR/e8ugTkVS
-	 ip8z6o2QycW/qpS53v7PzH8nyyO0KG5M+2CsoRb0pTMV+i4iASNxCzjOUuTR2aPXh6VMD
-	 Q9Cem6OLidxmrVFnEu7+QUP87YxiztshY5tsd0uVoc3gKhY5b5uaaQXsmzgIHNkTSU80j
-	 IyPmLZ7TIQm7MElBgFuTqNaO2EfWmLqabOVXana5weNOjskIRrO+tE8bvxhq+FSBCgIgO
-	 lqPqegE9hR/v6OgGNfcgZuVL/p8KVDIdbaw8QgY/jlCMuzyncEkifsJooaxtsO4Z0Bg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mBw5aidP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797514029;
+	b=v+8KRMWmV3K2JfUl1P7lzCJxMvoOkGa3BXHOk9CNRRGu6EkPOCQjaKmMdRwECSz2kytv
+	 NVkuTbg3GFtO0V2Lyqj6/rf4odJXOXEJ5h86t0LdmNdaT4ze6nOqmMcfsEjizx0Fgn7lV
+	 N2uqNLgIOU53NreQgApOM1rv8LYGR7pzel0eTTSKCmjIEMHfjYZ4gieN1ntFBuI1JvYc5
+	 KJWNnOSN+FM+tAfBXP/N0N+IWn2TbPa/dbH7EYSFhKAPSGJAJuqgrJxFeZnQHW61XXysQ
+	 irsYQhfcemAEBWmQUBmI+ShCqdRwyWXV9DuFHZ6Rj16v7UnFxFEAsxTHjcAL1U2jtxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514029;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=YHxJL8MOZlCQTXnNecDDj5EiYrzVcoeOyRpLH0qT4e4=;
+	b=Y7dmYEW+pegkENi+CRNYUYyTBvzEE9j3wh54YzEO/u/KqMYBvBtNNUYWTiTAbz0Ti2Me
+	 N1U7V1MttELRKV6EHKCnApS89O6k0HbSWwyM4t+Q5hQ8ygSfoi5igqYPndeFPLs0pmrkc
+	 EdSWZC/EqOfTeXCvTYcj4NqklO703IcqXmiGrAWylWtA038+A7Xz4VhSFulGTMP44CCr7
+	 3YkuWsiv+SZzWMVkRX0gjO9l887VQI9p/J3e0jSjmRvWUkxQrlR1h9OAxRE5qt9AQFS9Z
+	 rPEGkodHr8vElMau/Jy7t+P1HJjafF0x/5NEsY92yYjpuuv7yOOHFagdEtliLvQLpMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d9qYUFUu;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C23606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C23606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E767606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:27:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E767606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mBw5aidP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797514021; x=1829050021;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=XlzUoupce4w9DCh2CaS3pj8pcWK/hUHArMkkln/ro6E=;
-  b=mBw5aidPY7hsoP/G9oIn/odT1KRlWfwBdVOKT0LV5JzIPfv0UVsPQfjV
-   TthGlx3O00fdq2x/U9MGiXxY68pPu/sQPkzFk3RMk22uq/SABjDnEnVEm
-   B+s+WdAfMhUlG2sGkoqsr9RWm0E+Y+2r1GMIwIfVEMcCsHehObiz8xQVG
-   lGU37d2Ejdz+eSv6ZUuIX39gyqQImDMl+JEI4zsKByCK4+mufhvU2nrCL
-   ZWG+yeRFkSy1BTrikV5J7Cxd1tRly4wO4Ph0UpEDpNCp4U9d4ltCsmqjO
-   ku4/FpxzhlASaI7Nea6CqRMAk5nCzyN+pIJ9mW+jr82dKjKdgSdKuZpem
-   Q==;
-X-CSE-ConnectionGUID: VBxnbuZNTOmhW2jLQEUAaQ==
-X-CSE-MsgGUID: uZtcd0rKRhq+Z8WiRTTjWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6679428"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6679428"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 05:27:00 -0800
-X-CSE-ConnectionGUID: u8ORRoJhQqKIoEBTvgkn7A==
-X-CSE-MsgGUID: SOowhWYiSxSwDppb2H7uJg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19669345"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 05:26:59 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 05:26:58 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 05:26:58 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.64) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 05:26:58 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YIgg5YVOUJprQFw02m8xFvzHBTkegVDX9CAx4h4WHUhaE9r1KAIlUjU2cylBNmZ+Tj4Nz7F74TSG8GkO1yOYAABcDOWCVXJwLN3wN71WukLQPtj4br1LeHDd1NSLznIzrtDVnNK+wCkXLxt4N0woHmQPLKGG2/AgPQAPT2NhCUjjXMK/IJj09JIdQmRwTU+Ils+8C37gQI0oLgpJDqIBeTnhzE1Y9c++9OsxrbCyPtY2i4dIyU0gTPaJg5Z/aNz1lqiXmK21C8FVmQW+r65n3gf2mKAas+8cJorF6sozfgYz9ZUgwNyG7l2hBXtgFeMNF1UnH+Vtkd7ZCDV3aP00bA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XlzUoupce4w9DCh2CaS3pj8pcWK/hUHArMkkln/ro6E=;
- b=m7nj4jAkoyHc22ndUIRWcaE5BkWZ2sESkkkVTs8wFu6Hhfpf0Vb3x1FsH82LL7hlEAGM0QxusE1WRmxKV+WTom5i4iZelA91dWzuCwif41D9u7WV0Wb1y4ZOh0jTNGajbPDk+dg8jzIQh9zp9fIakk+mW4ZSRxs4VDqeDjbidtmVhazeHsTDKmiiG+km7jop/1BqxH7glHgHT4z/74ojIQifKfrk1+3qHAf+2Qw8YzyUqKObkY6ypqqfrhImytdnCTogET4em9qFsNfk/AQx7FGWBu9DTmOkVPiKtVGjd3PffG34liFQFp5bHrfzcxsDyEagdyvqOddlMaVjwX9ldw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
- BL3PR11MB6340.namprd11.prod.outlook.com (2603:10b6:208:3b4::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Thu, 17 Dec
- 2026 13:26:53 +0000
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765%6]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 13:26:53 +0000
-Date: Thu, 17 Dec 2026 21:15:57 +0800
-From: Chen Yu <yu.c.chen@intel.com>
-To: Donet Tom <donet.tom@oss.qualcomm.com>
-CC: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>, K Prateek Nayak
-	<kprateek.nayak@amd.com>, Tim Chen <tim.c.chen@linux.intel.com>, Juri Lelli
-	<juri.lelli@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, "Steven
- Rostedt" <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
-	<mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	<linux-kernel@vger.kernel.org>, Hang Zhengyang
-	<hang.zhengyang1010@gmail.com>, Jemmy Wong <jemmywong512@gmail.com>, "Jirka
- Hladky" <jhladky@redhat.com>, Phil Auld <pauld@redhat.com>
-Subject: Re: [PATCH 6/6] sched/cache: Use the RSS as the footprint floor
- until the second NUMA sweep
-Message-ID: <ayPgjS2YoG7ceBfq@chenyu-dev>
-References: <cover.1796981894.git.yu.c.chen@intel.com>
- <81ac6cb001540d7041a471c3820cddbf96cfb4c4.1796981894.git.yu.c.chen@intel.com>
- <797eaddd-1fc2-4948-95db-0625945ff68f@oss.qualcomm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <797eaddd-1fc2-4948-95db-0625945ff68f@oss.qualcomm.com>
-X-ClientProxiedBy: SG2PR02CA0165.apcprd02.prod.outlook.com
- (2603:1096:4:181::15) To DM4PR11MB6020.namprd11.prod.outlook.com
- (2603:10b6:8:61::19)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d9qYUFUu
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id E10771A1AEF;
+	Thu, 17 Dec 2026 13:27:06 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id ABAE9604ED;
+	Thu, 17 Dec 2026 13:27:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 265E1103C110D;
+	Thu, 17 Dec 2026 14:27:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797514025; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=YHxJL8MOZlCQTXnNecDDj5EiYrzVcoeOyRpLH0qT4e4=;
+	b=d9qYUFUuryGK9o2bOVaBUWBKd9OhH5xGLHwJguOiULLVAhENYou/PfdUe/vR+vWlXgOmfA
+	GF4fHuZwS2iLc2xa9Eu6uLEHLbhtgNOw8seGpVkV2mudeUjiN0tO/u6HXzCHBSNbZaul9D
+	r8dIgGBC9qDSsxLKcRm85I+RkD9uFsYbXJ2PfkAaBnD+v7V/lEbJLLbWJvieA9vMPr1UdE
+	A9e2mk8uuqR05HatsTR6SPubA+KEC4SspG0OmJZ8Sxzq0BFqqui0gRQ8iYtJbpFVVuTY9M
+	EzFVOEHVYHNlL8+Mb/6StZpHPHtzB08pOcS7eZzrXihAQmLr7NKWlto+t8Sf5A==
+Date: Thu, 17 Dec 2026 14:27:00 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
+ Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
+ Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v1 4/4] ASoC: audio-iio-aux: Support gain-ranges
+Message-ID: <20261217142700.654b6a47@bootlin.com>
+In-Reply-To: <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
+References: <cover.1797436020.git.chleroy@kernel.org>
+	<c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -141,196 +76,322 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|BL3PR11MB6340:EE_
-X-MS-Office365-Filtering-Correlation-Id: df036e45-4996-453b-42c0-08df5c416a02
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|261021123027099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261009223027099003|4143699003|56012099006|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: xDMvttwFbRqBiojj6CFNNirLoPZKdyYVRb2kodE5joji+hrpPwO/YSMFjcQricijTvwtlx8jM0TsAhNMhR+h+iECfTX9bAVv1Q5+44N+L9LSwSFIHOxoqGvKRlcgcaHBqDd6oNkQuFizmUNimleMeU/OzxEW95XtHoq5yay0H2/QRJZRVVLoVQTHd6C+C5zwkLnZmS2p1N670+SZRF+Qvsi0tKLp7xciCz6JaeKYDEz2U4Ly5JtNrqpflBR2Q5OHn0DAkyQnikwOcLt9F0fVZ9iwR3hmaT+Hy6jqEwNXbTVLVxCqz4AY3lKZi51nnwVhwAPQ+WvYc7PE7FByn/Zr0APj8rqoeaaOzI+EewViUnp0l2WC2tIXT/zBzW/c6A3WBNgGlelzHr4a6g3kka2LVH50XdT6E9c2UyYurDMo4UIxK9WpTujxyh6EdJNN7xO1aRNWR+pAhfV+5CVVw8qcijSgQqCJHLx0Hw/43kWv8bDezTlkxbalZolL3Fc4Oq7eB3klal/0RUiNFDLIXnc/gt+j5n19NoWXFc+LdFk/j+8GlRKnD8AOcGtXKYg0GdEoB/iFmbYAcIXxvybZ1kxCfHeSqT8MsD2B6I8LI54c+4Z8aSRtgDKkz2mGaerMETy8
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(261021123027099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261009223027099003)(4143699003)(56012099006)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?NP0USj+CEu0bBd32ur03FjfVYZb7bjqC/ELlrLDohwqt7DRqfu019JzXjJ9M?=
- =?us-ascii?Q?AmJYpppZQqx6M3BwSRswUdlXcZA4P+qVwUzBO/IPLU8GUMX64CkdTdM222xb?=
- =?us-ascii?Q?7v41/nyvIwHRhGV++S0AKTedz7vkKmCJ6anNZ8lMO9tJnI586fFwWInnX2jE?=
- =?us-ascii?Q?+byL4D96KaOieDTEX/qthb4GBezb3+4kwLvmZYtRpvimNlcmJK/9+Np1+XC6?=
- =?us-ascii?Q?uSgaqoeNodnUNX0Y+ZEnyialhLxFG0e8F9pNzTVOAxmfonPw1RNmbfHNFmyc?=
- =?us-ascii?Q?S4BVp8ElYFx7nAX5MrKDBQIIuTICTNIKTs2qRuiex6DVq/c9ERpwtOX8nCS2?=
- =?us-ascii?Q?AmoClHABUSjuj/Vcx2mMufpseaBCruL2VAIEb7uhtOkk5gtVmkCpe5Zt7qen?=
- =?us-ascii?Q?6cH8J4YHbTnlnlYSAxPLKXX+hE3/SX9VEvkVF7oV60QneVVppvCshVOsbGRi?=
- =?us-ascii?Q?39If1PR1KQbreZYoXoE7vZWHTE9bh65xt1Fsota1d5AZOo3o8EyVGOuekoXU?=
- =?us-ascii?Q?g8QDoXKw0+GR7+SQ8HF1LO6H+CCGuivgXqDe/IfY2qzVYWHFmHDJyMIEFEwA?=
- =?us-ascii?Q?tvJlsK/Y69sLwSXmCkZfRfdsWvG9xWtMoedht11/Xon+phgLZuztd9iflLoD?=
- =?us-ascii?Q?9U3VYUOizNYc4xAOintvBb+AnnCvZcWQ/quWCy4P8UbJZGe94N9Djd8fFhVa?=
- =?us-ascii?Q?+cthiUa5amO+ex2Fx/fOf0WFqLAP62sY9GH0Dr4vLhLCQIr0qJJCNX6NYSOv?=
- =?us-ascii?Q?h6QUI4AlB2+F08FQ4lRAQv6wG5s5XsApSf2sw3f/8Wcq0OQCoWyWQEYDMC2q?=
- =?us-ascii?Q?T2u1drUOe4E2hdshcMtsc8gvSU75YJGOt0YXQ8db4Nocb+7xbRyKHgQGPZ7X?=
- =?us-ascii?Q?es0CyyeLO5tWgR78FY3y5Kr5CdcdjaZGIgaMaOLlKzyxvyMvcu3ePxWD0AAx?=
- =?us-ascii?Q?L43ghOcDhGlg6A0ra0M6WbvMracXi0b6kzGB0YddoZUbXPY6dfuTAav6O2fX?=
- =?us-ascii?Q?/ORBu5G7BbhNkCiEExeqRWpNIMubS9XWFNA7DsS2G6XGgGpsxSSbvNDWscC0?=
- =?us-ascii?Q?vdgLR/3px97HKSsYqcoFLlrcbxfKW1rUt0DIPoE56RgglcLqEJ1anrj744O9?=
- =?us-ascii?Q?OaYMOz6d6+WAA5pl0z16jZA33hRKkCYZmw9e+8rt9GKHlvuhJ/v8zBkLZz9f?=
- =?us-ascii?Q?WZMDLU7WJc9BI+QvpIm6ZO+wVSaZhllLuK5j1R2qR8aiRT2Jou3nSvJe8QXs?=
- =?us-ascii?Q?PPOkqGJcXx2pp6OQzQKX3ne/eeipDfeM3Y1YFjmSOUT7zC5FH2qNC933C+B5?=
- =?us-ascii?Q?xS0WiS+rBFF+OXvHDCX8AVpL0sRXwmyAIzHmz9SFv6qCAdlS0v9gBdtTVQfc?=
- =?us-ascii?Q?AdFa3uycVCZnNmdbFhEPwVms0yigr9vtBGxjg/jE+3KbwacjCSMuwEHfcAvV?=
- =?us-ascii?Q?27PKVL63hVIRjCKPEHxaEDgJZ0cj0z4PbzZn+WvWZ8cwV9hnxBkZVQBsDifL?=
- =?us-ascii?Q?CWXpeVkL3S67yO4PZ10ZMGreYgeoMe6Yu+u282qC8C5RFJpMRaa79rlLIqcu?=
- =?us-ascii?Q?3v4Ita50hX+TnNLlFD51oTYe9MmyQQJj3zIjljq5ao15/etjDKpCZNh0V8S3?=
- =?us-ascii?Q?YQrZ5PnAjeHNQ69eo6bskan8qQbA26XdNcaqOfrH8pgDkUUk8nN4tty/UB24?=
- =?us-ascii?Q?WfRP9AtSjOG7woAC9KGg/79l49UIL/KHzefGh2LdD4vQPNRXs6S5w4Z6w+RQ?=
- =?us-ascii?Q?8IObJ0o8cw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: dGUGt5M35FY2GCVTVzDhvO6XMtzcXaR5ePi4NZ+K/vdkthnr93rcgIuuy3v/4HLWSab8pMtXsM5m1IWebugIxriAQmU2WgHDHyWwNJ9vLQM/vnU8thbhrtyUiNM+1jRJLX2ao6QPossecGQJoWLii/oe0rYoCo/1fl+5OMfvO3HqChRouaigB1K7nKFLZPfaFoUFLai0Dr0ZnHirZd9s97RTyb4K8kpF3BTOk69H5muVcT/AM+Ys+L7yxNVpFnUMKI+NBhRhcXprulE68uIpFfHsm5tXPBgKuY4InYSd1MaVh7tMsZM81al0nHfhr6nYkFvCXPbmssZmKgTudxg3Rw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: df036e45-4996-453b-42c0-08df5c416a02
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 13:26:53.3283
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gug6lwm8OhQyLOpukdcbGoHgCfaMrBsH88EgLzCi+ITeIszoTbdJKEkAoCEM3snTDEeJJ+WX+VSf88tcS2xr6A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR11MB6340
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Donet,
+On Wed, 16 Dec 2026 17:06:10 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-Thanks very much for the review,
-
-On Tue, Dec 15, 2026 at 05:43:05PM +0530, Donet Tom wrote:
+> Allow the gain associated with IIO raw values to be described through
+> the optional gain-ranges property.
 > 
-> Hi Chen Yu
+> Use the shared gain range helpers to parse the mapping and expose
+> controls ordered by increasing gain with dB TLV information. Translate
+> control indices to raw values on writes and map hardware readback to
+> the first matching range in gain order.
 > 
-> > From: Tim Chen <tim.c.chen@linux.intel.com>
-> > 
-> > Problem Statement:
-> > Jirka Hladky reported that NAS MG Class D ran 65% slower with
-> > Cache-Aware Scheduling on a two-socket Sierra Forest system.
-> > 
-> > After saving the hint faults between adjacent VMA sweeps for
-> > each task in commit ("sched/cache: Account hint faults to the
-> > footprint as they arrive"), part of the regression has been
-> > resolved. The remaining issue is that there is still a gap
-> > between the NUMA fault footprint and the actual memory
-> > footprint: NUMA hint faults are only triggered after the scanner
-> > has invalidated the PTEs. For NAS MG Class D, the NUMA-fault-based
-> > footprint only exceeds the LLC size at about 4.4 s. During this
-> > 4.4-second period, NAS MG is confined to one socket and saturates
-> > it(cause negative consequences).
-> > 
-> > Proposal:
-> > Use RSS if the NUMA-fault-based footprint is unavailable, because
-> > RSS reacts much faster to the workload's memory footprint.
-> > 
-> > The condition for checking whether the NUMA-fault-based footprint
-> > is available is mm->numa_scan_seq >= 2. The reason for choosing 2
-> > rather than 1 is that, there is a race window: a time gap exists
-> > between the scanner setting the PTEs to PROT_NONE and the final
-> > NUMA hint fault being triggered. When mm->numa_scan_seq is 1, it
-> > means that NUMA balancing has finished scanning the VMA list and
-> > has set PROT_NONE, but it does not mean that NUMA faults have been
-> > triggered. Choosing 2 ensures that at least one cycle of NUMA faults
-> > has been accumulated.
-> > 
-> > Fixes: 808915f982c2 ("sched/cache: Avoid cache-aware scheduling for memory-heavy processes")
-> > Reported-by: Jirka Hladky <jhladky@redhat.com>
-> > Closes: https://lore.kernel.org/lkml/CAE4VaGAL5FPGUrG76pzf=9pJTaMWa60pbkLv-ZXCFjr5H2JpDg@mail.gmail.com/
-> > Link: https://lore.kernel.org/lkml/CAE4VaGAZavgRWDf=ukaj_EJvOO52hTpAYKPe1JEtUE3E2q0y0w@mail.gmail.com/
-> > Signed-off-by: Tim Chen <tim.c.chen@linux.intel.com>
-> > Co-developed-by: Chen Yu <yu.c.chen@intel.com>
-> > Signed-off-by: Chen Yu <yu.c.chen@intel.com>
-> > ---
-> >   include/linux/sched.h |  1 +
-> >   kernel/sched/fair.c   | 44 ++++++++++++++++++++++++++++++++++++++++---
-> >   2 files changed, 42 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/include/linux/sched.h b/include/linux/sched.h
-> > index 674dd7fe2424..a592b3b4ca3a 100644
-> > --- a/include/linux/sched.h
-> > +++ b/include/linux/sched.h
-> > @@ -2411,6 +2411,7 @@ struct sched_cache_group {
-> >   	unsigned long next_scan;
-> >   	atomic_long_t footprint ____cacheline_aligned_in_smp;
-> >   	atomic_long_t footprint_pending;
-> > +	unsigned long rss;
-> >   	refcount_t refcnt;
-> >   	struct rcu_head rcu;
-> >   	cpumask_var_t visited_cpus;
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index 4428420ba608..3047288661f8 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -1438,6 +1438,33 @@ static inline int get_sched_cache_scale(int mul)
-> >   	return (1 + (tol - 1) * mul);
-> >   }
-> > +#ifdef CONFIG_NUMA_BALANCING
-> > +static unsigned long sched_cache_early_rss(struct task_struct *p)
-> > +{
-> > +	struct mm_struct *mm = p->mm;
-> > +
-> > +	/*
-> > +	 * The RSS is only used until the NUMA balancing footprint can be
-> > +	 * trusted. mm->numa_scan_seq becomes 1 once the first sweep has
-> > +	 * marked all VMAs PROT_NONE, but the hint faults on those pages
-> > +	 * only arrive afterwards. By the time the second sweep completes
-> > +	 * (mm->numa_scan_seq >= 2), the accessed pages have taken a hint
-> > +	 * fault and been counted to the footprint, so the footprint is
-> > +	 * reliable and the RSS is no longer needed.
-> > +	 */
-> > +	if (!mm || READ_ONCE(mm->numa_scan_seq) >= 2)
-> > +		return 0;
-> > +
-> > +	return get_mm_counter(mm, MM_ANONPAGES) +
-> > +		get_mm_counter(mm, MM_SHMEMPAGES);
-> > +}
-> > +#else
-> > +static unsigned long sched_cache_early_rss(struct task_struct *p)
-> > +{
-> > +	return 0;
-> > +}
-> > +#endif
-> > +
-> >   static bool exceed_llc_capacity(struct sched_cache_group *grp, int cpu)
-> >   {
-> >   #ifdef CONFIG_NUMA_BALANCING
-> > @@ -1474,14 +1501,20 @@ static bool exceed_llc_capacity(struct sched_cache_group *grp, int cpu)
-> >   		 * What is compared to the LLC size:
-> >   		 *
-> >   		 *   grp->footprint (H) ------------------>+
-> > -		 *                                         |--> max() --> footprint
-> > -		 *   H / 2 + grp->footprint_pending (W) -->+
-> > +		 *   H / 2 + grp->footprint_pending (W) -->|--> max() --> footprint
-> > +		 *   grp->rss (until the second sweep) --->+
+> Check range endpoints against each channel's raw limits and initialise
+> all channels to the first raw value specified in the property. Reject
+> channel inversion when gain ranges are present, as the mapping already
+> defines the direction.
 > 
+> Preserve existing behaviour when gain-ranges is absent.
 > 
+> This work is based on similar work done on simple-amplifier, see
+> commit 04a1fe8e6582 ("ASoC: dt-bindings: Add support for the GPIOs
+> driven amplifier") and commit d25e00ecd5c5 ("ASoC: simple-amplifier:
+> gpio-audio-amp: Add support for gain-ranges")
 > 
-> I have one doubt. On a system with a single NUMA node and multiple
-> LLCs, NUMA balancing is not active, so exceed_llc_capacity() always
-> returns false. Would this cause the same problem there, where a process
-> with a large working set is aggregated onto one LLC without any capacity
-> check?
->
+> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+> ---
+>  sound/soc/codecs/audio-iio-aux.c | 139 ++++++++++++++++++++++++++++---
+>  1 file changed, 127 insertions(+), 12 deletions(-)
 > 
-> would it make sense to fall back to the process RSS on such
-> systems also?
->
+> diff --git a/sound/soc/codecs/audio-iio-aux.c b/sound/soc/codecs/audio-iio-aux.c
+> index 82dbba56ec61..08339c44f52f 100644
+> --- a/sound/soc/codecs/audio-iio-aux.c
+> +++ b/sound/soc/codecs/audio-iio-aux.c
+> @@ -8,6 +8,7 @@
+>  
+>  #include <linux/cleanup.h>
+>  #include <linux/iio/consumer.h>
+> +#include <linux/limits.h>
+>  #include <linux/minmax.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/slab.h>
+> @@ -16,8 +17,17 @@
+>  #include <sound/soc.h>
+>  #include <sound/tlv.h>
+>  
+> +#include "gain-ranges.h"
+> +
+> +struct audio_iio_aux_ranges {
+> +	struct snd_soc_gain_ranges table;
+> +	unsigned int max;
+> +	int initial_raw;
+> +};
+> +
+>  struct audio_iio_aux_chan {
+>  	struct iio_channel *iio_chan;
+> +	const struct audio_iio_aux_ranges *gain_ranges;
+>  	const char *name;
+>  	int max;
+>  	int min;
+> @@ -26,6 +36,8 @@ struct audio_iio_aux_chan {
+>  
+>  struct audio_iio_aux {
+>  	struct device *dev;
+> +	struct audio_iio_aux_ranges gain_ranges;
+> +	unsigned int *tlv;
+>  	unsigned int num_chans;
+>  	struct audio_iio_aux_chan chans[]  __counted_by(num_chans);
+>  };
+> @@ -37,8 +49,11 @@ static int audio_iio_aux_info_volsw(struct snd_kcontrol *kcontrol,
+>  
+>  	uinfo->count = 1;
+>  	uinfo->value.integer.min = 0;
+> -	uinfo->value.integer.max = chan->max - chan->min;
+> -	uinfo->type = (uinfo->value.integer.max == 1) ?
+> +	if (chan->gain_ranges)
+> +		uinfo->value.integer.max = chan->gain_ranges->max;
+> +	else
+> +		uinfo->value.integer.max = chan->max - chan->min;
+> +	uinfo->type = (!chan->gain_ranges && uinfo->value.integer.max == 1) ?
+>  			SNDRV_CTL_ELEM_TYPE_BOOLEAN : SNDRV_CTL_ELEM_TYPE_INTEGER;
+>  	return 0;
+>  }
+> @@ -57,6 +72,27 @@ static int audio_iio_aux_get_volsw(struct snd_kcontrol *kcontrol,
+>  	if (ret < 0)
+>  		return ret;
+>  
+> +	if (chan->gain_ranges) {
+> +		const struct snd_soc_gain_ranges *ranges = &chan->gain_ranges->table;
+> +		unsigned int index = 0;
+> +		unsigned int i;
+> +
+> +		for (i = 0; i < ranges->nb_ranges; i++) {
+> +			const struct snd_soc_gain_range *range = &ranges->tab_ranges[i];
+> +
+> +			if (val >= min(range->min.io_val, range->max.io_val) &&
+> +			    val <= max(range->min.io_val, range->max.io_val)) {
+> +				ucontrol->value.integer.value[0] = index +
+> +					(range->min.io_val <= range->max.io_val ?
+> +					 val - range->min.io_val :
+> +					 range->min.io_val - val);
+> +				return 0;
+> +			}
+> +			index += range->nb_points;
+> +		}
+> +		return -ERANGE;
+> +	}
+> +
 
-Thanks, you are right that without NUMA balancing there is no footprint,
-and exceed_llc_capacity() does not reject anything. The utilization and
-active-thread checks are expected to prevent CPU over-aggregation, but
-they do not catch a few threads with a large working set.
+Not sure all of this is needed here.
 
-We deliberately do not fall back to RSS permanently. RSS is an upper bound
-of the footprint: it includes cold memory, so workloads with a large RSS but
-a small hot set would be rejected. We have seen this with MySQL, whose buffer
-pool is far larger than the LLC while its hot data fits. Using RSS during the
-first two NUMA sweeps is a short-lived safety net, using it forever would
-over-reject.
+Cache the last value set and just return it here. See simple-amplifier.
 
-But what you mentioned about a single-node system is a scenario we might need
-to deal with. Maybe we could split the NUMA balancing fault-statistics mechanism
-out of the NUMA balancing path for task footprint estimation that cache-aware
-scheduling can use.
+If a cached value cannot be used, create a new function to avoid the loop.
 
-thanks,
-Chenyu
+You already introduced snd_soc_gain_ranges_to_value() returning a value based
+on the range and an index.
+
+Introduce also snd_soc_gain_ranges_to_index() which returns an index based on
+the range and a value.
+
+>  	ucontrol->value.integer.value[0] = val - min;
+>  	if (invert_range)
+>  		ucontrol->value.integer.value[0] = max - ucontrol->value.integer.value[0];
+> @@ -75,15 +111,25 @@ static int audio_iio_aux_put_volsw(struct snd_kcontrol *kcontrol,
+>  	int ret;
+>  	int tmp;
+>  
+> -	val = ucontrol->value.integer.value[0];
+> -	if (val < 0)
+> -		return -EINVAL;
+> -	if (val > max - min)
+> -		return -EINVAL;
+> +	if (chan->gain_ranges) {
+> +		const struct audio_iio_aux_ranges *ranges = chan->gain_ranges;
+> +		long index = ucontrol->value.integer.value[0];
+>  
+> -	val = val + min;
+> -	if (invert_range)
+> -		val = max - val;
+> +		if (index < 0 || index > ranges->max)
+> +			return -EINVAL;
+> +
+> +		val = snd_soc_gain_ranges_to_value(&ranges->table, index);
+> +	} else {
+> +		val = ucontrol->value.integer.value[0];
+> +		if (val < 0)
+> +			return -EINVAL;
+> +		if (val > max - min)
+> +			return -EINVAL;
+> +
+> +		val = val + min;
+> +		if (invert_range)
+> +			val = max - val;
+> +	}
+>  
+>  	ret = iio_read_channel_raw(chan->iio_chan, &tmp);
+>  	if (ret < 0)
+> @@ -100,7 +146,8 @@ static int audio_iio_aux_put_volsw(struct snd_kcontrol *kcontrol,
+>  }
+>  
+>  static int audio_iio_aux_add_controls(struct snd_soc_component *component,
+> -				      struct audio_iio_aux_chan *chan)
+> +				      struct audio_iio_aux_chan *chan,
+> +				      const unsigned int *tlv)
+>  {
+>  	struct snd_kcontrol_new control = {
+>  		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
+> @@ -111,6 +158,12 @@ static int audio_iio_aux_add_controls(struct snd_soc_component *component,
+>  		.private_value = (unsigned long)chan,
+>  	};
+>  
+> +	if (chan->gain_ranges) {
+> +		control.access = SNDRV_CTL_ELEM_ACCESS_TLV_READ |
+> +				 SNDRV_CTL_ELEM_ACCESS_READWRITE;
+> +		control.tlv.p = tlv;
+
+IHMO, we could just set .info(), .get() and .set() function specific to
+gain_ranges (pretty similar to simple-amplifier) to avoid extra complexity
+in existing audio_iio_aux_{info,get,set}_volsw().
+
+Existing functions don't need to handle both raw values and gain ranges
+conversions.
+
+> +	}
+> +
+>  	return snd_soc_add_component_controls(component, &control, 1);
+>  }
+>  
+> @@ -170,6 +223,14 @@ static int audio_iio_aux_component_probe(struct snd_soc_component *component)
+>  	int ret;
+>  	int i;
+>  
+> +	unsigned int *tlv __free(kfree) = NULL;
+> +
+> +	if (iio_aux->gain_ranges.table.nb_ranges) {
+> +		tlv = snd_soc_gain_ranges_alloc_tlv(&iio_aux->gain_ranges.table);
+> +		if (!tlv)
+> +			return -ENOMEM;
+> +	}
+> +
+>  	for (i = 0; i < iio_aux->num_chans; i++) {
+>  		chan = iio_aux->chans + i;
+>  
+> @@ -196,15 +257,33 @@ static int audio_iio_aux_component_probe(struct snd_soc_component *component)
+>  			swap(chan->min, chan->max);
+>  		}
+>  
+> +		if (chan->gain_ranges) {
+> +			unsigned int j;
+> +
+> +			for (j = 0; j < chan->gain_ranges->table.nb_ranges; j++) {
+> +				const struct snd_soc_gain_range *range =
+> +					&chan->gain_ranges->table.tab_ranges[j];
+> +
+> +				if (range->min.io_val < chan->min ||
+> +				    range->min.io_val > chan->max ||
+> +				    range->max.io_val < chan->min ||
+> +				    range->max.io_val > chan->max)
+> +					return dev_err_probe(component->dev, -EINVAL,
+> +							     "chan[%d] %s: gain range outside raw limits\n",
+> +							     i, chan->name);
+
+This check should be already done when the gain ranges table is parsed.
+
+> +			}
+> +		}
+> +
+>  		/* Set initial value */
+>  		ret = iio_write_channel_raw(chan->iio_chan,
+> +					    chan->gain_ranges ? chan->gain_ranges->initial_raw :
+>  					    chan->is_invert_range ? chan->max : chan->min);
+
+I would avoid multiple '?' operators.
+
+>  		if (ret)
+>  			return dev_err_probe(component->dev, ret,
+>  					     "chan[%d] %s: Cannot set initial value\n",
+>  					     i, chan->name);
+>  
+> -		ret = audio_iio_aux_add_controls(component, chan);
+> +		ret = audio_iio_aux_add_controls(component, chan, tlv);
+>  		if (ret)
+>  			return ret;
+>  
+> @@ -217,13 +296,36 @@ static int audio_iio_aux_component_probe(struct snd_soc_component *component)
+>  			str_on_off(chan->is_invert_range));
+>  	}
+>  
+> +	iio_aux->tlv = no_free_ptr(tlv);
+>  	return 0;
+>  }
+>  
+> +static void audio_iio_aux_component_remove(struct snd_soc_component *component)
+> +{
+> +	struct audio_iio_aux *iio_aux = snd_soc_component_get_drvdata(component);
+> +
+> +	kfree(iio_aux->tlv);
+> +}
+> +
+>  static const struct snd_soc_component_driver audio_iio_aux_component_driver = {
+>  	.probe = audio_iio_aux_component_probe,
+> +	.remove = audio_iio_aux_component_remove,
+>  };
+>  
+> +static int audio_iio_aux_parse_gain_ranges(struct device *dev,
+> +					   struct audio_iio_aux_ranges *ranges)
+> +{
+> +	unsigned int initial;
+> +	int ret;
+> +
+> +	ret = snd_soc_gain_ranges_parse(dev, &ranges->table, "gain-ranges",
+> +					INT_MIN, INT_MAX, &ranges->max, &initial);
+
+INT_MIN and INT_MAX should be replace by the IIO channel min and max value.
+
+And gain-ranges should be per IIO channel.
+
+> +	if (ret)
+> +		return ret;
+> +	ranges->initial_raw = snd_soc_gain_ranges_to_value(&ranges->table, initial);
+> +	return 0;
+> +}
+> +
+>  static int audio_iio_aux_probe(struct platform_device *pdev)
+>  {
+>  	struct audio_iio_aux_chan *iio_aux_chan;
+> @@ -274,10 +376,23 @@ static int audio_iio_aux_probe(struct platform_device *pdev)
+>  			return dev_err_probe(dev, ret, "failed to read snd-control-invert-range\n");
+>  	}
+>  
+> +	if (device_property_present(dev, "gain-ranges")) {
+> +		ret = audio_iio_aux_parse_gain_ranges(dev, &iio_aux->gain_ranges);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret, "failed to parse gain-ranges\n");
+> +	}
+> +
+>  	for (i = 0; i < iio_aux->num_chans; i++) {
+>  		iio_aux_chan = iio_aux->chans + i;
+>  		iio_aux_chan->name = names[i];
+>  		iio_aux_chan->is_invert_range = invert_ranges[i];
+> +		if (iio_aux->gain_ranges.table.nb_ranges) {
+> +			if (iio_aux_chan->is_invert_range)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "chan[%d] %s: gain-ranges conflicts with inversion\n",
+> +						     i, iio_aux_chan->name);
+
+This could probably be also expressed at DT binding as well.
+
+> +			iio_aux_chan->gain_ranges = &iio_aux->gain_ranges;
+> +		}
+>  
+>  		iio_aux_chan->iio_chan = devm_iio_channel_get(dev, iio_aux_chan->name);
+>  		if (IS_ERR(iio_aux_chan->iio_chan))
+
+Best regards,
+Hervé
