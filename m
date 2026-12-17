@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797531293;
-	b=znOkGMZGzh74POXQmAapOpt2yvD0NiVGjMhNhgFyzIrPOjEv8OoXd+O+qvtvL0KCemQs
-	 RFkVidBbMUlwb61iQc5bqF0M5glHB6A1ypEptG+kgfK4+zvhPPMyY0kPmSvf5ZLzJ/D2j
-	 Ht04Qy1FxUMtUGvrnM6FxT7Q+Z8i5z3E4Uou1zSaoFYpFQ/wMSXnBwxN76XAqf02MAAuW
-	 Oms/V+RYzdOSrZ0KWFsU/cCH4q39K7g6XyYJzvdBTlqYZzb99e51n/flICxloY7OwKXb6
-	 xHU9QviSVI7cbTZxqt80rqRUGpeX1awvbuD6YmOVAKdX7nfZpF4UFvD6LPeiGRJcyAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531293;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xSUn/DKt6TATVi80MHGSjrf7zijn6V1CKdCILeNJH54=;
-	b=tDIFr3jQrhLqdxWhYQ8Q7mB1DVNod+/JENvR6RDxOrjz6l2bQ3dD5TM6jGtp6xQxeelF
-	 ssOVHUA6Ea6arUl4wAGPGI3NQQViJTNtVu35d5SNg0MFcG17xKTp00/DHhLjoBTduS45r
-	 2kSVHmNzn9U6EVHcLmGKEpAuF5UX+dCuazzA9YfTDlh4dTt1XM49Z/6poTIp6dbG0bHp1
-	 Z99SFXrUw9sVuZzq8GXuWKbeWAueP7BXeTwTdjL99A61g/oerdQAWwuftDfXnPMDKPbdx
-	 FMhGihUwNMscuF/iQV/Cdk+587KvAWHcOQ4C9Q/vsd+o1g4tlQciAwt92brdW/rfunA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9S8EXOi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D4E606A32E;
-	Thu, 17 Dec 2026 18:14:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9S8EXOi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797531292;
-	b=pxKGiQnd3IJZ8VaRt64vONGWjIVtOunBrfc1hiwbj1qoS+QxxYVIuqBBJ7vaqKTvsDjq
-	 IsUpqZuUk4tiL46svQQotjm4cyfXAjzPxpB7R3YJO3wpsVUyAQnJCcXwsqB4NHR4yCLeZ
-	 SMksOyF4jJmG8JLFGELgdHQ2ZyV7W4KtT5OTMc5ZdfaxoeemTqxsoAhmTHBqJImNVaxtu
-	 YT8N7dxutoYZL9H6NCk7Rk9N+le+P1SMyarnxy7Ef14rVIzEhP+Dl0fa2//+fUUZ9ys+L
-	 /54p9iRPJJp3JMYTz5fXu8cTNd9mJyORQeR48upx34bywUM3zy0eiA1uPpUPpJHjhFg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797531292;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xSUn/DKt6TATVi80MHGSjrf7zijn6V1CKdCILeNJH54=;
-	b=krVV03MeJGI3DALKYcokQTcgoZi/006+6/jUNt3sG4cl5nt5qnNYXD0n+Np3igJi/mhc
-	 6FWF/k1ImrU12gWgkPjyxrVofyQirjvyGzXSC9abt1yEkSFHusMGPNQN4QIPKM3O8SWO4
-	 RkIpWowsU2nXKUdk/KNzc940CmO2sEdkekzEpB7EXJp9EBSG4xmO1F0hl6hYtpvwTv7X8
-	 jiyrVx8C2k2x1OansSodBI6g5kcnXwaVQKAhQX2Rby4oPtIbkrBdUkBgNMrKnuo6YzCmy
-	 u0dN9dGytimgkCxuNLM7CrKIV+11fV86s2IgcY9IBwSB/MLFPgY1H34SxCarICnEbOw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797531294;
+	b=iOwc725rlRJsaLvAWHZ7PvNN0P57fgH3iwCwyDSpkkFh7CSmWkxg/6o3F3CK+09E987J
+	 2nc16fA9q7pPu8AJuG9SoNpNYGwLGFjvmPVx8j5ktNm1ann3/xEt0L+mdQXtrmAqHuLIQ
+	 XRjoW20SLcE0NP5Koo/8SkypfklI5r+98b5lxRCZRnXxNvYOIdzNf3I847JRt8mzWGzY1
+	 8fRtThmr55ycHhS8obQxo3Uftevl0LE+ot2wpCSB97kGoAj/lilxH8IZlBt2zyLwJPdj1
+	 6EShMpKf0JihmXRejNgCqRvLMoQ0c/Kyhyv4c0wt7usGgsP3KrmqvbPh2e4ztzJK6oQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531294;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=;
+	b=1k5Yon1XnvIR/qAFDnMYmK4AnMcHlWERiaIAhwcR81FfRYkNOGSgwZsxGWuMx+2TC5v2
+	 Qvk8LfbYFRd2qPNfALxuDCribjyBmvEmFauhrPUKNhfCKwCtIMt8mRkNbTMQnJWENTZv6
+	 tTUzAK5oTiCVaFF5O3kOuLw2NL1uq3c81GcQ1+izfZmHL9K4V0saknNQvvt6y8driILSt
+	 1GF2jKFmCEui2oLDyYIDX45GYtXhPbFNMLyy204uHQn2hUDtS/GaFQrlmOc+AhOdD4KD0
+	 fKgg5rq1JNe+ipyFbduzJdmpP4lFhILcpO2wsF8nbKLLcSPYGf1BFdr7In/QOLCLGwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=koiR6Jfy;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 46DC91F000DC;
-	Thu, 17 Dec 2026 18:14:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531292;
-	bh=xSUn/DKt6TATVi80MHGSjrf7zijn6V1CKdCILeNJH54=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E9S8EXOiLh9pN0RzZOA10pchzPwg/ONYv2WSybYgHw72gWeCTXNIGDbraoY81WaSI
-	 WTp6zS5JuLJbV24kVrp5DYguP3M6yJ6xhjxP7RR1G+fWTDTx5cFwASbR4iadpWT9pe
-	 9e8GRv+U9WK+ZcZvifIHB9eR/r4hH94NoVcNGdRlt/Ga1NFc5RWHQPpZAhGFhiv2b7
-	 cAvkOu/4ypYWDNRqP+3flbYMfKpYxMs66MbD7S8AGS+Hf4RFaiR8iYYhGb+8WfHt5n
-	 6YAWySZySgmsNBIii5gb136nXgH4fskFU7wNUr0l89RdowEFNCDU+YWKdYkaCsZhEB
-	 C/JOci31vjiPA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CCC98411C6;
-	Thu, 17 Dec 2026 18:14:51 +0000 (UTC)
-From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 03:14:52 +0900
-Subject: [PATCH 2/2] memory: pl172: Remove child devices on driver unbind
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11357606A68E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:14:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11357606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=koiR6Jfy
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d6036854so2650052c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:14:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797531293; x=1798136093; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=;
+        b=koiR6JfyigxDnOq+2OJ3+0fg12KdH/2OR1ckOfCvkqXYCt2xOl5hVeWDDmaFRu6Dec
+         gZ3sV8qZafhBCakT4TAncHBg+fTt8WcxX0z2JmcOADwOJJOCkMwMxMQFLdFTWVbSzPVe
+         6axGx17zsJ3gbzIPDYm80xWELKsP01nHtbXrRDYVtbSzz9KqUY2O+faYgWaHTUCQJswt
+         6douKqfriuT2oucCMGrUVZ5hptqqLI7fweRH1wzi9Ir/xCWsdpkigaPBm9K5DFXQ4Qmt
+         q4E0xJ0eqwqBjnLALHvjHL+xNwysxn6N64hEfjmQQ4BfqLCIpspabj4FTeOhX7V2oa2e
+         n+kw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531293; x=1798136093;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=;
+        b=Epy0/9l2k+vYKIjkhpd+JTKGiR+FmsvpdVAkUsdpXFM5viahaUgxVDz0XLCA1K1lhl
+         dnzfd9YFaPty6K+KvreMcTVku/rJVu4U1S4lyGeMMLLkrWYztAhknrgGvxVdhZqtS5Wc
+         6QumatuyjCNFLOBFvvQrrDqDPoKS5gPCkITLoPAQnNbc9qZaT/gqD4UqqmUEEPxuIjbs
+         WoB+IaGrTrRxYjNxwYcF/S142yScPKSVA8OyD/mjlR/eBpfkhAgxvTpbf2OYfizSlqcI
+         QSSDuTVDXxDYpdwy5YPgTbPGkLnM0+dnHzWUb/PWTSjDa8hxHBsd++lNKA0Zb/5jPJjb
+         U/0A==
+X-Forwarded-Encrypted: i=1; AL+hErF3HieXrZzQoW3sSsigrcC0bR2EL1PGru9rUhu6JRSeHJ2Do44QyWKi09Dw9kyy9dCQoeo4ePScq3LI+2g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8VhQgJppmNoJ5upOTGsN6LNcqMXGeDwGg5hmheKYRC+aMyN4o
+	jPyIKCQIBjiHGoWWVX0xmEqgmfblsv7zsuTkb5ZIl5M1Kj/ihCojfws1+dVmI49CT/nfyztD9uk
+	pYAgB/E9whdqD4A==
+X-Received: from dlea1-n2.prod.google.com ([2002:a05:701b:4201:20b0:1b9:56c:17f9])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701a:cb8c:20b0:1b7:78c9:68b6 with SMTP id a92af1059eb24-1bc0acc866amr2410931c88.12.1797531292874;
+ Thu, 17 Dec 2026 10:14:52 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:14:51 GMT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,84 +75,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-memory-remove-children-v1-2-5c248f734472@gmail.com>
-References: <20261218-memory-remove-children-v1-0-5c248f734472@gmail.com>
-In-Reply-To: <20261218-memory-remove-children-v1-0-5c248f734472@gmail.com>
-To: Santosh Shilimkar <ssantosh@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Minase Ray <nemu1.2500.o.o@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797531290; l=1892;
- i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=xG3nQXEFRhNMpFdszFJ5k+cQzM1idAIhPgXovRAlBfU=;
- b=wfP1cbr1pNVrCT9sYfwhR4a+uRRgJqV6esIQvWGI0Mdqny4LJVW9HJZcB4OtJdB7XCkWBe7Yb
- dZW7cw+RqDpAH3Si6bZoPpramQHWlGy75mk3akSKFvXq/OqKpEgWZ7F
-X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
- pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
-X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
- auth_id=1884
-X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Reply-To: nemu1.2500.o.o@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Message-ID: <1797531291.series_1_spi_aspeed.v2.00.elbadrym@google.com>
+Subject: [PATCH v2 0/2] spi: aspeed: Speed up SPI calibration and avoid wiping
+ slower timing
+From: Mo Elbadry <elbadrym@google.com>
+To: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, 
+	"=?UTF-8?Q?C=C3=A9dric_Le_Goater?=" <clg@kaod.org>, Mark Brown <broonie@kernel.org>, 
+	Cooper Huang <cooper_huang@aspeedtech.com>
+Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	linux-spi@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+This series updates spi-aspeed-smc calibration to:
+1. Iterate HCLK dividers from fastest to slowest and stop on the first
+   passing divider, avoiding redundant sweeps and fixing a bug where a
+   failing faster divider clears the timing field already calibrated for
+   a slower divider.
+2. Use a single 16 KiB read pass per grid point during the
+   AST2600/AST2700 2D timing sweep instead of 10 consecutive reads.
 
-The driver creates a device for everything connected to its chip
-selects, but never removes them. After an unbind they stay bound to
-their drivers, although the clocks of the memory controller are released
-and the memory may no longer be accessible.
+Changes in v2:
+- Patch 1: Updated commit message per Cooper Huang's review to accurately
+  describe clearing of the slower divider's timing field across
+  AST2400-AST2700, added Fixes: eeaec1ea05c0, and added Reviewed-by /
+  Tested-by tags.
+- Patch 2: Added Cooper Huang's AST2600/AST2700 EVB calibration timing
+  and grid comparison results, dropped the verify-and-retry loop per his
+  suggestion to keep the change minimal, and added Reviewed-by /
+  Tested-by tags.
 
-Remove the devices first. of_platform_depopulate() cannot be used,
-because the devices come from the chip select subnodes and not from the
-node of the controller.
+Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+compile verification; all code and commit messages were reviewed by the
+author.
 
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message. Tested in User Mode Linux, where
-ARM_AMBA was made selectable for the test, with emulated registers: the
-children are now removed while the clocks are still enabled. Not tested
-on hardware.
+Mo Elbadry (2):
+  spi: aspeed: Iterate HCLK dividers from fastest to slowest during
+    calibration
+  spi: aspeed: Avoid 10x repeated reads per grid point during AST2600 2D
+    sweep
 
-Fixes: 17c50b700c3b ("memory: add ARM PL172 MultiPort Memory Controller driver")
-Cc: stable@vger.kernel.org # v6.12+
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
----
- drivers/memory/pl172.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/spi/spi-aspeed-smc.c | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/memory/pl172.c b/drivers/memory/pl172.c
-index e7490480e..3e8e7f891 100644
---- a/drivers/memory/pl172.c
-+++ b/drivers/memory/pl172.c
-@@ -266,6 +266,16 @@ static int pl172_probe(struct amba_device *adev, const struct amba_id *id)
- 	return 0;
- }
- 
-+static void pl172_remove(struct amba_device *adev)
-+{
-+	/*
-+	 * The devices were created from the chip select subnodes, so
-+	 * of_platform_depopulate() would not find them.
-+	 */
-+	device_for_each_child_reverse(&adev->dev, NULL,
-+				      of_platform_device_destroy);
-+}
-+
- static const struct amba_id pl172_ids[] = {
- 	/*  PrimeCell MPMC PL172, EMC found on NXP LPC18xx and LPC43xx */
- 	{
-@@ -291,6 +301,7 @@ static struct amba_driver pl172_driver = {
- 		.name	= "memory-pl172",
- 	},
- 	.probe		= pl172_probe,
-+	.remove		= pl172_remove,
- 	.id_table	= pl172_ids,
- };
- module_amba_driver(pl172_driver);
 
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
-2.53.0
-
-
+2.98.0.rc2.307.g244b56dba8-goog
