@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524791;
-	b=XtJNwz+MZ42hdTVym3Smvi47iNjvK6vJEOHQcsXtEyHKW4GBnS4JcaEkVEaQFiYCuP8K
-	 YjgrBgs41xalYjhaXVnRBCm7GTPXE4E1gffYnguCTGwqFm6BrNQmauDFA0Dfi7rgakrHe
-	 rZUC8VY5QXLtRmiWezr4r/XyAs01PkIAXvOUFlEp2Qh2XwC9N5wic2bvlO+j6o2F48uL6
-	 Du/nkX5TCEu0M6RoXQQkADbWrn7X4otqcHUl+NubVbxc/AYbLhgmm17nryXIhx0F8WFns
-	 bd402U2w7DQ+Cbq/GN4NVDwyLucDB6Siiax5+0iYkR6qpNamlye90bohbMwP71mEdbA==
+	t=1797524792;
+	b=jvnaNTxUeH8jUfXA+MpsgN6WByYLIKuf99o3dT+6dxV5oVAKpkgE7drNzGlpsDopc960
+	 5YRXNHtTZxZ6yXlwht54BaZiYna7gCWp9Z72YmkvfBMWIifn04HkJDmJZILzR8mIFkmg+
+	 gV4gc/U8WTt2rcSjUN7CCZ/lIRmLie1yceTcS6eMRMTbXN5GbIZOv3DPMbR8u9giegN72
+	 1HuHrkH6/1ML9aTMV3iAdBOzQkUztdT9V3SGi1SEbbXdd4mHyUe2b7aT2wBnTZGMhuKer
+	 yc9WNUXUjQkrugui4miH/8cpLTIW82y8/d3t3huTqIQQpV2FT5a8BQC/vV5ty+Aammg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524791;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BpurdK2zvhQhUcK28Fj+zXzcR0OnNpUvkFJlvQxkkZQ=;
-	b=E4/iqpmE5siyPCGiIRWTFWiVD1TbE8IHZjciKqQSvYVl7ZMzY4JlfwdTtuB4H01I0/TM
-	 g8AGER4kLDLaEp3o7fMJU9zY5QqjzNXc+g5OKbb7xl9gZfqogWakJRWNghxNQPPLg6KCc
-	 jR0dKkf4rcPpgl/lRiFWfiVNbtvbLU5oOGFoZ18Fx2xiKWuMasI0CQofKAHS7EbrJIPE6
-	 k8ALs0Pxb4wodssroLb5boBuxoLfxVs1i3ISLJALJ7bxXIGtJvZtAHblcmQFqGRTN0+hs
-	 CaBpGNNSA/QDToOyWSEK2s0smBqwxjmecDLmXdyanK5QQaA4ls81k28K0Sw+/WCCGfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524792;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=5EqokbOncPFqqk4LOmGhvVCVWP5Nhu4vZf+JYVvOJLY=;
+	b=ChQCa8DBwCnEHEqXqKPUQXQ/CP6MsUioRZIMTVvoz34fWElODuB+uUeiBxJtyq8Bk4Zi
+	 kvU1nTkv8S7xggOklWoU6S74w1XV7ekwzAEk1DBv55rMsACvozff/1Oj+5iDMFvWyQUVg
+	 46FznYNs7RMWf6Gv425ZWy0/9IqcxPz8qaT0r52lD7/BSTaz8Q2q45Ald11JGJzbzlV7D
+	 OTEnCGCYwHJbSP/WJPt2bwZ4ZzVGHDCLsmOxfiN+SU819wmqwX2cticRvJJMCnVRB9+n+
+	 CKeZccDnk9yniG0a9fEsg5jUFiOppEdBYlLNMKAckZw6vD+pXtnirk8B0v3geWGJARA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPFw8h1L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.co.uk;
+	spf=pass smtp.mailfrom=amazon.co.uk;
+	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=Eo2FcByC;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1634B606A31D;
-	Thu, 17 Dec 2026 16:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88443606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:26:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88443606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPFw8h1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8E01F000D9;
-	Thu, 17 Dec 2026 16:26:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524790;
-	bh=BpurdK2zvhQhUcK28Fj+zXzcR0OnNpUvkFJlvQxkkZQ=;
-	h=From:To:Cc:Subject:Date;
-	b=oPFw8h1LuQ9bRlYcGgRjPEuVKrXNCM9DvZzMAFhuX1SxotVledfGsA+O212QKwHEd
-	 MCneiAe0Hp5O86Mh7hQCNQ/f+lUGmY6CcDR+wuwMT9D1ZGeXyQEA5+SDdqp4wgcj4M
-	 5LtR23cFNgWHRoygUrUt5GwHOlcO2iHClS+c6C4Bnwv5bprrN38ip+jcmDI7RVqAeP
-	 NmycZV3gzgoMjFXmKhndhRZrIuvAFEHHszc5E2X45xWkekW29+4uZbS/6EJsCLPud8
-	 7mZPysmHl36J8zPn2opQJO7SuY1L1LLBs/PKadb9AU7pQomXfAgEPbSzYv172Pl/lL
-	 I771qIVyiRrPQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
-	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Eduardo Valentin <edubezval@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	imx@lists.linux.dev,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Lina Iyer <lina.iyer@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Luca Weiss <luca@lucaweiss.eu>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Muzaffer Kadir <muzafferkadir@mainlining.org>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
-	Rajendra Nayak <quic_rjendra@quicinc.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Zhang Rui <rui.zhang@intel.com>
-Subject: [PATCH v3 0/5] thermal: Fix 5 remaining critical and high bugs across thermal drivers
-Date: Thu, 17 Dec 2026 16:25:29 +0000
-Message-ID: <20261217162622.3203486-1-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=Eo2FcByC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
+  s=amazoncorp2; t=1797524791; x=1829060791;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=5EqokbOncPFqqk4LOmGhvVCVWP5Nhu4vZf+JYVvOJLY=;
+  b=Eo2FcByC+cbmdH31l3Hnecq6wvKmFhBvaA/xDfL0bNO561DH+iGplAc/
+   DXhEKDS+TyNSwyYKARD6wQOhr6ENuZQ5YlOyD0nkxMPr4iR+v0P7RtIp6
+   AWUxV++DbjleTwxXfS0XjKNIN30okjznJzFiQD74LTDknX4Uk3SJ7wXLm
+   dp+OG37gjpxXGlQOtF0qrRuQ5lIY+Zc/t5NlDd7tltdr8hjMyjFm3AjRy
+   d6S9wsx7/3vtqgmqoWskRGL5ISgqOqH7Qq1lq1+PWN5M2b6vPkT4f8FTL
+   pwtmQCmwzE8StlHq/3raOAhZrOc7I+BSDv2FQaMdIuvg0NCnQ4v6kPw4W
+   g==;
+X-CSE-ConnectionGUID: SaORdT4iTAK8fmS8MdyU3A==
+X-CSE-MsgGUID: NCU8SjkMRDqoMS+mtzvAiw==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37253420"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:26:29 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:30345]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
+ id 702af95f-d206-48ff-b7b3-67df2d24a05b; Thu, 17 Dec 2026 16:26:29 +0000 (UTC)
+X-Farcaster-Flow-ID: 702af95f-d206-48ff-b7b3-67df2d24a05b
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:26:28 +0000
+Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:26:25 +0000
+From: Jasper Wise <jaspwise@amazon.co.uk>
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
+CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>, David Airlie <airlied@redhat.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>, Dmitry Osipenko
+	<dmitry.osipenko@collabora.com>, Gurchetan Singh
+	<gurchetansingh@chromium.org>, Chia-I Wu <olvaffe@gmail.com>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter
+	<simona@ffwll.ch>, <dri-devel@lists.freedesktop.org>,
+	<virtualization@lists.linux.dev>, Alexander Graf <graf@amazon.com>,
+	<nh-open-source@amazon.com>, Stefan Hajnoczi <stefanha@redhat.com>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 11/14] drm/virtio: decline VIRTIO_F_DMB
+Date: Thu, 17 Dec 2026 16:19:21 +0000
+Message-ID: <20261217161924.1174113-12-jaspwise@amazon.co.uk>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,91 +93,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-These issues were reported by Sashiko.
+A driver that negotiates VIRTIO_F_DMB places every buffer it makes
+available, and all memory a request refers to, inside the Device Memory
+Buffer region the device owns. The backing pages a driver attaches to a
+resource are memory a request refers to, and the specification names them
+as its example of it.
 
-This v3 series covers the five remaining patches after the intel_hfi and
-imx91 pm_runtime_resume_and_get() patches from v2 were applied,
-incorporating review feedback from Niklas Soderlund, Frank Li, and
-Sashiko.
+virtio_gpu_object_shmem_init() describes a resource's backing with an
+ordinary shmem scatter-gather table, which drm_gem_shmem_get_pages_sgt()
+allocates and maps against the PCI device, and it publishes either the
+DMA address or the guest physical address of each entry depending on
+virtio_gpu_use_dma_api(). The entry list itself would reach the device
+inside the region; neither kind of address names a position in it, so a
+device confined to the region cannot read the pages the entries name.
 
-v2 => v3:
- - Rebase onto latest linux-next and drop the two already-applied
-   patches (intel_hfi and imx91 pm_runtime_resume_and_get())
- - qcom/tsens-v1 (patch 1): only fall back to legacy calibration when
-   tsens_calibrate_common() returns -ENOENT, propagating 0,
-   -EPROBE_DEFER, and other nvmem errors
- - rcar (patch 4): disable delayed work via disable_delayed_work_sync()
-   first, then disable hardware interrupts and call devm_free_irq() per
-   Niklas Soderlund
- - imx91 (patch 5): drop redundant pm_runtime calls from
-   imx91_tmu_get_temp() per Frank Li and clarify disabled-zone clock
-   gating in the commit message
+Placing that memory in the region is not a matter of mapping it elsewhere:
+the region is sized for the virtqueues and the buffers, and a resource's
+backing is routinely larger than it.
 
-v1 => v2:
- - Rebase onto thermal/linux-next
- - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size,
-   int3400, tmon)
- - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery
-   and publish hdr with release/acquire semantics
- - Track thermal zone mode in imx91_thermal and return -EAGAIN when
-   disabled
- - Collect Reviewed-by and Tested-by tags
+Decline the feature until virtio-gpu can place that memory in the region.
+A device that offers VIRTIO_F_DMB is then driven as an ordinary one, and a
+device that requires it fails negotiation rather than rendering from memory
+it cannot reach.
 
-Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
-Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
-Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Amit Kucheria <amitk@kernel.org>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Eduardo Valentin <edubezval@gmail.com>
-Cc: Fabio Estevam <festevam@gmail.com>
-Cc: Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: imx@lists.linux.dev
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-Cc: Lina Iyer <lina.iyer@linaro.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-pm@vger.kernel.org
-Cc: linux-renesas-soc@vger.kernel.org
-Cc: Luca Weiss <luca@lucaweiss.eu>
-Cc: Lukasz Luba <lukasz.luba@arm.com>
-Cc: Magnus Damm <magnus.damm@gmail.com>
-Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Cc: Peng Fan <peng.fan@nxp.com>
-Cc: Pengfei Li <pengfei.li_1@nxp.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
-Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
-Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
-Cc: Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Shawn Guo <shawn.guo@linaro.org>
-Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
-Cc: Thara Gopinath <thara.gopinath@gmail.com>
-Cc: Zhang Rui <rui.zhang@intel.com>
+Link: https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwise@amazon.co.uk/
+Assisted-by: ClaudeCode:claude-opus-5 checkpatch sparse
+Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
+---
+ drivers/gpu/drm/virtio/virtgpu_drv.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Lee Jones (5):
-  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
-    calibration
-  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
-  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
-  thermal/drivers/rcar: Disable delayed work and free IRQs on remove
-  thermal/drivers/imx91: Return -EAGAIN when disabled in
-    imx91_tmu_get_temp()
-
- drivers/thermal/imx91_thermal.c        |  7 +++
- drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
- drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
- drivers/thermal/qcom/tsens-v2.c        |  2 +-
- drivers/thermal/qcom/tsens.c           |  2 +-
- drivers/thermal/renesas/rcar_thermal.c | 18 ++++++-
- 6 files changed, 77 insertions(+), 85 deletions(-)
-
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
+index 52c174f9bff7..28c4a2265822 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.c
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+@@ -163,6 +163,20 @@ static void virtio_gpu_config_changed(struct virtio_device *vdev)
+ 	schedule_work(&vgdev->config_changed_work);
+ }
+ 
++static int virtio_gpu_validate(struct virtio_device *vdev)
++{
++	/*
++	 * A resource's backing pages are memory a request refers to, and a
++	 * driver that negotiates VIRTIO_F_DMB places that memory in the
++	 * region the device owns.  virtio_gpu_object_shmem_init() attaches
++	 * ordinary shmem pages instead, so decline the feature rather than
++	 * hand the device addresses it cannot reach.
++	 */
++	__virtio_clear_bit(vdev, VIRTIO_F_DMB);
++
++	return 0;
++}
++
+ static struct virtio_device_id id_table[] = {
+ 	{ VIRTIO_ID_GPU, VIRTIO_DEV_ANY_ID },
+ 	{ 0 },
+@@ -269,6 +283,7 @@ static struct virtio_driver virtio_gpu_driver = {
+ 	.feature_table_size = ARRAY_SIZE(features),
+ 	.driver.name = KBUILD_MODNAME,
+ 	.id_table = id_table,
++	.validate = virtio_gpu_validate,
+ 	.probe = virtio_gpu_probe,
+ 	.remove = virtio_gpu_remove,
+ 	.shutdown = virtio_gpu_shutdown,
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.50.1
 
