@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797510587;
-	b=31i7tlrk3s1ub2UDCdMNO27Tczwem1DbR7bFexXUertEjc8fzC0ELTJ7PS7LyYGE6ViI
-	 kUecfW2IEimRFlCuC5gm7syZuquUZjlLmQ4i06ekV5m1SliCSCTeEmhgabwTVNFe46aVQ
-	 zkcm1ewHEWs3oHThlXMsqeIVg0mhkqMa+jtqwSIAJPMks6ETz0KOahpRGXdL/1RpoSqvK
-	 BTK2V9FXPqcRXGePTxPkHpdtzdrlCNJOdme1KyRgsy4mobj2+IaNOsLIaJFffMVWZODq5
-	 b7cQ/j6Z8GuXuCQYrnxvwhXrkTSC6Rzwrkh337+Wcwb2XAipOD9rI8k95zK0rDllq+w==
+	b=2vm6WPSy6CciujJsVetJWRWgbIosMSlilS9y5xWv6L5LVVL8Pq4rbQ4BaEDTSa17kowa
+	 djSAVL+YuWN20KIYFGN5D+xlZmcjB7iwr1wo1O6DXPkADbkMH6pGkpGq/IjwmBf9gdydD
+	 FsNjSYH8K3mcm0lSuli1yWAZbhAEquKk1r+lsr+smi33tfJ/btnsm0qoV1PLcGaeJf3zQ
+	 1MiU0bVSu9YovH2cG2bI9Mw0dLrAcm+ywl/kKCeoCatpAyP7KT8/DTNEsjpDFGGpPaS21
+	 FTcGaEqrxhp3hRe90Z1e4SoGBdclnT8IPnE0C10rSH5TiDfWhx6woLgCNoZ3ngX/hjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797510587;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=i9ndSicHecyOglJkPAmrRBHumpzPikWXmylGhEo72Xw=;
-	b=SGavhTh4vrWJSf4cuLlVuT/5W5aRev95MhrAq+52CALWwPmIL/SJnbBFo78/9MOVkLbV
-	 28lcwSoO3cnoYuff5QR7CmHd2kJYaqJ2auVCjiCIsL+LM/OW51X84mRuzrF4Ug0SI+raY
-	 gPPlob8FZN4f0w95Q4njNL69UkC3d9OIUHmty+ZiueptTEAIYvtaw3cVkG7hqXkbGtQiK
-	 VbEJTtHzhF2/ajmPlcWktgb45FCxtyBZAg+6R5UFfZ2w5l70S29z/0mbZWGV0JWJcyiCG
-	 4S+bsHb5PrBzcGr32bMxr74dSFeO279NEdiPZjBnj5VSMqyPLm6YXBfavwuLp1/1jYA==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Qn3prWvNRUoyRkKyUCJ+CFncZ7CNf30VB0tFuHI6Sag=;
+	b=QQ7c9kAGT4MabfTP0Q2rIYRhFQott/NW8Sy5O1XnmpIcouq+cRtaG2QciUVXXxZZAB9A
+	 5DoHdVI+AbJp0fKONIaog+pQ3eIzRNy3LJPtNaL6TNIeK/K467quMf3zn8b9pWiTDeOSK
+	 wu3ImpzJ1prQAtrTuHDzN6Dzcaj9qGJ/2abwlQrYnIg+v3v2GCfPSrZkrtVkKGT1OaEv1
+	 Z571FF4Hl6zplKv+YmsAkxH0YhAqGXhz+nTf9ZHxKQqzgeE/xG3UVwL2idICqrL7MfNTR
+	 5J3qyyhbksG/zub2edimfxT252gAL2qp69pbFi98ilw5L6d6G5askYE4lS7pCeDAKmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyTWif6K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6Tjke7X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71A9606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9BF4606A332;
 	Thu, 17 Dec 2026 12:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyTWif6K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A9E1F01566;
-	Thu, 17 Dec 2026 12:29:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6Tjke7X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2581F00936;
+	Thu, 17 Dec 2026 12:29:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797510587;
-	bh=i9ndSicHecyOglJkPAmrRBHumpzPikWXmylGhEo72Xw=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=fyTWif6Km/lxC75/leODzA+gAfeuPDe75V16BTgaKc0z+MfMvF2lqBdQb9IAw7Eyq
-	 0cXZkveWSdsLgsOJSp3SUhTZamZnN4rt/aJz5OqlAfI0+jwAyyBydV9bWG9gDgVg4h
-	 dVwDDTh4ojwotASbzcitJmUg8s1g1jNC/AM7X1Ox3EXXRh+7p7dyWkM36xB2qZgfTP
-	 Ya0xeDNE6kb9ylQ6TJYnit+PJm2I8CI4Ua4vJ4UPUnWiIHEw14qmbQ5SZ6YIPPxJwl
-	 JH2FuK+SjrMoSguKYliFh59o2Kiox7ueAFGC5FjWWYkbIGpKftke+qKVF8r0L118y9
-	 TjTR2QLpW3N7Q==
-Date: Thu, 17 Dec 2026 06:29:46 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	bh=Qn3prWvNRUoyRkKyUCJ+CFncZ7CNf30VB0tFuHI6Sag=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=l6Tjke7XJd8VLGUoxFkmOHmM8vS2rLP0Gc/NCNz2Kye27gykSmlZ7qjU1el9eHKJk
+	 x/VMr2ikeP1US4Fj/O/Umq7RhL1l27/5kfVDBT+obJMdEOyOnqRpoTz0iEq05vr2T/
+	 +99YCTlJxo+q9ZeFV8pCKLb0jGotAflI5fOWqeGz8HsUmbXDiSPU9HFVauw8ij0RYo
+	 qE03KR29AnqkcYgoDi1bKRyNyZiwaiSFCoHHZ+HtU5Zsp0g3VeE8HTNpOPm0r5wG7W
+	 vbgeFyev0bqbzFw/tnB3PcUFTkylYUW9kR4GFtZ7sElJ5Mdd7QJXT2cWhNAEOfcN5b
+	 4VdtkTdd0ceeA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	"Gustavo F. Padovan" <gustavo@padovan.org>,
+	Maxim Krasnyansky <maxk@qualcomm.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/9] Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC connect()
+Date: Thu, 17 Dec 2026 12:27:35 +0000
+Message-ID: <20261217122930.2573814-2-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261217122930.2573814-1-lee@kernel.org>
+References: <20261217122930.2573814-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,73 +64,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Conor Dooley <conor+dt@kernel.org>, 
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Srinivas Kandagatla <srini@kernel.org>, devicetree@vger.kernel.org, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-In-Reply-To: <20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com>
-References: <20261217-nvmem-byte-mask-for-split-macaddr-v8-0-fe594aaa9653@oss.qualcomm.com>
- <20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com>
-Message-Id: <179751037721.2824968.14348740136148532525.robh@kernel.org>
-Subject: Re: [PATCH v8 1/3] dt-bindings: nvmem: layouts: add Qualcomm
- EUI-48 address layout
+Content-Transfer-Encoding: 8bit
 
+When connect() is called on an unbound L2CAP socket with a valid LE PSM
+and LE destination address, chan->psm is still zero and chan->src_type
+is BDADDR_BREDR.  As a result, l2cap_sock_connect() leaves chan->mode at
+its BR/EDR default (such as L2CAP_MODE_ERTM) instead of switching to
+L2CAP_MODE_LE_FLOWCTL.  Because l2cap_ertm_init() is only invoked from
+BR/EDR configuration signalling (which is skipped for LE links), BR/EDR
+ERTM transmit, receive, and teardown paths can subsequently run on the
+LE CoC channel with uninitialised ERTM queues and state.
 
-On Thu, 17 Dec 2026 16:27:20 +0800, Hongmei Xu wrote:
-> Add a device tree binding for the Qualcomm EUI-48 address NVMEM layout
-> driver. The layout handles cells whose physical bytes in QFPROM may not
-> be contiguous. Each cell node specifies the physical span via reg and
-> must carry qcom,byte-mask to select which bytes within that span
-> contribute to the 6-byte output address; selected bytes are compacted
-> in ascending bit-index order. The bits property is incompatible with
-> qcom,byte-mask and must not be set on layout cells.
-> 
-> Plain fixed cells that do not require byte-selection should be placed
-> directly under the NVMEM device node alongside the nvmem-layout node;
-> the NVMEM core handles them independently.
-> 
-> Also add qcom,nord-qfprom to the QFPROM compatible list; this SoC uses
-> the layout and its compatible is referenced in the binding example.
-> 
-> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> ---
->  .../bindings/nvmem/layouts/nvmem-layout.yaml       |   1 +
->  .../bindings/nvmem/layouts/qcom,eui-48-addr.yaml   | 137 +++++++++++++++++++++
->  .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |   1 +
->  3 files changed, 139 insertions(+)
-> 
+Furthermore, l2cap_sock_connect() previously updated chan->mode without
+holding l2cap_chan_lock(chan), and l2cap_chan_connect() checked
+chan->mode before accounting for the LE flow control override (causing
+spurious -EOPNOTSUPP errors when disable_ertm is toggled after socket
+creation).
 
-My bot found errors running 'make dt_binding_check' on your patch:
+Snapshot chan->mode under l2cap_chan_lock(chan) in l2cap_chan_connect(),
+compute the effective LE CoC mode before validating mode support, reject
+concurrent state transitions out of BT_OPEN/BT_BOUND, and write
+L2CAP_MODE_LE_FLOWCTL with WRITE_ONCE() under l2cap_chan_lock(chan)
+once chan->src_type is updated.  Drop the unlocked write from
+l2cap_sock_connect(), take l2cap_chan_lock(chan) in l2cap_sock_listen(),
+and pair lockless readers in l2cap_sock_recvmsg(),
+l2cap_sock_shutdown(), and l2cap_chan_connect() with READ_ONCE().
 
-yamllint warnings/errors:
+Fixes: 3831971355d9 ("Bluetooth: Add LE L2CAP flow control mode")
+Closes: https://sashiko.dev/#/bug/linux-c188a90b-b729-4813-b128-c03848295c1c
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.example.dtb: efuse@784000 (qcom,qfprom): compatible: ["qcom,qfprom"] has less than 2 items
-	from schema $id: http://devicetree.org/schemas/nvmem/qcom,qfprom.yaml
-Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.example.dtb: efuse@784000 (qcom,qfprom): compatible:0: "qcom,qfprom" is not one of "qcom,apq8064-qfprom", "qcom,apq8084-qfprom" or 47 other candidates
-	from schema $id: http://devicetree.org/schemas/nvmem/qcom,qfprom.yaml
+v1 => v2:
+ - Rebase onto latest linux-next (no functional change)
 
-doc reference errors (make refcheckdocs):
+ net/bluetooth/l2cap_core.c | 56 +++++++++++++++++++++++---------------
+ net/bluetooth/l2cap_sock.c | 19 ++++++-------
+ 2 files changed, 42 insertions(+), 33 deletions(-)
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com
-
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index afa44ceee784..e60795d3c272 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -7892,10 +7892,11 @@ int l2cap_chan_connect(struct l2cap_chan *chan, __le16 psm, u16 cid,
+ 	struct hci_dev *hdev;
+ 	bool pending;
+ 	int state;
++	u8 mode;
+ 	int err;
+ 
+ 	BT_DBG("%pMR -> %pMR (type %u) psm 0x%4.4x mode 0x%2.2x", &chan->src,
+-	       dst, dst_type, __le16_to_cpu(psm), chan->mode);
++	       dst, dst_type, __le16_to_cpu(psm), READ_ONCE(chan->mode));
+ 
+ 	hdev = hci_get_route(dst, &chan->src, chan->src_type);
+ 	if (!hdev)
+@@ -7919,35 +7920,40 @@ int l2cap_chan_connect(struct l2cap_chan *chan, __le16 psm, u16 cid,
+ 		goto done;
+ 	}
+ 
+-	switch (chan->mode) {
+-	case L2CAP_MODE_BASIC:
+-		break;
+-	case L2CAP_MODE_LE_FLOWCTL:
+-		break;
+-	case L2CAP_MODE_EXT_FLOWCTL:
+-		if (!enable_ecred) {
+-			err = -EOPNOTSUPP;
+-			goto done;
+-		}
+-		break;
+-	case L2CAP_MODE_ERTM:
+-	case L2CAP_MODE_STREAMING:
+-		if (!disable_ertm)
+-			break;
+-		fallthrough;
+-	default:
+-		err = -EOPNOTSUPP;
+-		goto done;
+-	}
+-
+ 	/* Serialize with BT_SECURITY moving an established channel to and
+ 	 * from BT_CONFIG while a security upgrade is pending.
+ 	 */
+ 	l2cap_chan_lock(chan);
+ 	state = chan->state;
++	mode = chan->mode;
+ 	pending = l2cap_chan_security_pending(chan);
+ 	l2cap_chan_unlock(chan);
+ 
++	if (chan->chan_type == L2CAP_CHAN_CONN_ORIENTED && psm &&
++	    bdaddr_type_is_le(dst_type) && mode != L2CAP_MODE_EXT_FLOWCTL)
++		mode = L2CAP_MODE_LE_FLOWCTL;
++
++	switch (mode) {
++	case L2CAP_MODE_BASIC:
++		break;
++	case L2CAP_MODE_LE_FLOWCTL:
++		break;
++	case L2CAP_MODE_EXT_FLOWCTL:
++		if (!enable_ecred) {
++			err = -EOPNOTSUPP;
++			goto done;
++		}
++		break;
++	case L2CAP_MODE_ERTM:
++	case L2CAP_MODE_STREAMING:
++		if (!disable_ertm)
++			break;
++		fallthrough;
++	default:
++		err = -EOPNOTSUPP;
++		goto done;
++	}
++
+ 	switch (state) {
+ 	case BT_CONNECT:
+ 	case BT_CONNECT2:
+@@ -8046,6 +8052,7 @@ int l2cap_chan_connect(struct l2cap_chan *chan, __le16 psm, u16 cid,
+ 	}
+ 
+ 	if ((cid && __l2cap_get_chan_by_dcid(conn, cid)) || chan->conn ||
++	    (chan->state != BT_OPEN && chan->state != BT_BOUND) ||
+ 	    test_bit(FLAG_DEL, &chan->flags)) {
+ 		hci_conn_drop(hcon);
+ 		err = -EBUSY;
+@@ -8056,6 +8063,11 @@ int l2cap_chan_connect(struct l2cap_chan *chan, __le16 psm, u16 cid,
+ 	bacpy(&chan->src, &hcon->src);
+ 	chan->src_type = bdaddr_src_type(hcon);
+ 
++	if (chan->chan_type == L2CAP_CHAN_CONN_ORIENTED && psm &&
++	    bdaddr_type_is_le(chan->src_type) &&
++	    chan->mode != L2CAP_MODE_EXT_FLOWCTL)
++		WRITE_ONCE(chan->mode, L2CAP_MODE_LE_FLOWCTL);
++
+ 	__l2cap_chan_add(conn, chan);
+ 
+ 	lockdep_assert_held(&chan->conn->lock);
+diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
+index aaa48fe689fb..14c8f4fc88f9 100644
+--- a/net/bluetooth/l2cap_sock.c
++++ b/net/bluetooth/l2cap_sock.c
+@@ -256,13 +256,6 @@ static int l2cap_sock_connect(struct socket *sock, struct sockaddr_unsized *addr
+ 			return -EINVAL;
+ 	}
+ 
+-	/* Use L2CAP_MODE_LE_FLOWCTL (CoC) in case of LE address and
+-	 * L2CAP_MODE_EXT_FLOWCTL (ECRED) has not been set.
+-	 */
+-	if (chan->psm && bdaddr_type_is_le(chan->src_type) &&
+-	    chan->mode != L2CAP_MODE_EXT_FLOWCTL)
+-		chan->mode = L2CAP_MODE_LE_FLOWCTL;
+-
+ 	err = l2cap_chan_connect(chan, la.l2_psm, __le16_to_cpu(la.l2_cid),
+ 				 &la.l2_bdaddr, la.l2_bdaddr_type,
+ 				 READ_ONCE(sk->sk_sndtimeo));
+@@ -287,6 +280,7 @@ static int l2cap_sock_listen(struct socket *sock, int backlog)
+ 
+ 	BT_DBG("sk %p backlog %d", sk, backlog);
+ 
++	l2cap_chan_lock(chan);
+ 	lock_sock(sk);
+ 
+ 	if (sk->sk_state != BT_BOUND) {
+@@ -333,6 +327,7 @@ static int l2cap_sock_listen(struct socket *sock, int backlog)
+ 
+ done:
+ 	release_sock(sk);
++	l2cap_chan_unlock(chan);
+ 	return err;
+ }
+ 
+@@ -1373,6 +1368,7 @@ static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
+ 	struct sock *sk = sock->sk;
+ 	struct l2cap_pinfo *pi = l2cap_pi(sk);
+ 	bool have_conn;
++	u8 mode;
+ 	int err;
+ 
+ 	if (unlikely(flags & MSG_ERRQUEUE))
+@@ -1388,9 +1384,10 @@ static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
+ 	else
+ 		err = bt_sock_recvmsg(sock, msg, len, flags);
+ 
+-	if (pi->chan->mode != L2CAP_MODE_ERTM &&
+-	    pi->chan->mode != L2CAP_MODE_LE_FLOWCTL &&
+-	    pi->chan->mode != L2CAP_MODE_EXT_FLOWCTL)
++	mode = READ_ONCE(pi->chan->mode);
++	if (mode != L2CAP_MODE_ERTM &&
++	    mode != L2CAP_MODE_LE_FLOWCTL &&
++	    mode != L2CAP_MODE_EXT_FLOWCTL)
+ 		return err;
+ 
+ 	/* Returning credits must be serialized with the RX path */
+@@ -1551,7 +1548,7 @@ static int l2cap_sock_shutdown(struct socket *sock, int how)
+ 
+ 	BT_DBG("chan %p state %s", chan, state_to_string(chan->state));
+ 
+-	if (chan->mode == L2CAP_MODE_ERTM &&
++	if (READ_ONCE(chan->mode) == L2CAP_MODE_ERTM &&
+ 	    chan->unacked_frames > 0 &&
+ 	    chan->state == BT_CONNECTED) {
+ 		err = __l2cap_wait_ack(sk, chan);
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
