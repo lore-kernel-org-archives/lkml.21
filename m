@@ -1,53 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518712;
-	b=jGFEy+31DP5HmAMIhTPyf34vA3IShxIaihAFRsTUObo60jVOmg5Gcn2uUeHHM1EOBSev
-	 wCIW7F4OYiLQ1DoZJ1ZVRxANXUa6Q7bH6smU2qFe5wLIjhXXoRI7LDrUwQ5g2TVp+z7wL
-	 IN0Qg2Ei3klS5H+DHxtVE1W8QxFH3toPfyAH8YPs1BVbnebUD2+vAK8xuMM5IhVGegyLb
-	 0jIwqhuiOSxEiskQPpGZ4HX5mSvC+rEU2DNQFL732gJWGf5o7ciV7EOJCkQyDXeljp3Tu
-	 DMF1riLB+/y7HTZnugbDLHA/S4rAZajB/jAOOme2is1DV8+XcGJeBSzxIODlnxfsfUA==
+	t=1797518715;
+	b=Eyi0QUAQ5/OP9uyHA+97iC8MdzkAETdTkoUmcfFdL0NURaTLQjB45KtXGK5r4pjvuiL/
+	 ErHI0spMYDeogB4dyD0I5XjIMgrv4zO/5xZZM43E3UXJaNiDZSSVRYBu8JrY5iyXoQDru
+	 dMFjuUlXAFQ7814kUT0I5Is+Q6FCqJ9uztSWc0s89hMufinueqpwBNdiOLBeHQH+x5sln
+	 fnwUwTnyl8TUIXdrtNkOySvCFElJ1GpQfvkASpnk8kDeUHo47DF/uEBW6PqcPQfhNxdGi
+	 o+iGP2msKPXbNsIyTxYxCt0ZNsmGmYyk4pq+FOcKOcrcBOvpVj5ahxZAjNSfI/gsZZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518712;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=1UX0KsEjXcJEB7GlRYvrOIH/nZ+UcHeX8/eTfHjkUo4=;
-	b=V4eD1VInzy3rd2kxoJqnGwvmSKhJpz0aHsxrIfC7t98+Nz6KYV9t5siq3svvuAiO3dOn
-	 JOGkHb3Rjum18SqclU46rAvBjtGG4PCVFxpSlJhOLqML1G1vGUm4sTWf1CcS1JYdXBBvx
-	 8VG+F/AWcdOaSqeH2EmY8v9oX9HzlrcrLj/zG6kesIft2ysxCWvL9oGIKT3lnh4Aq0cu/
-	 dM2VwlhabjZoAYQ606VGvkfL4YhmuD6yIT0O/IkTIyYPUGzlb0wa+YmvppsZ9lZgSwL/9
-	 DBg+SL6A85vPh+LjaXrhNAniponkeLHaucNnZ0xcdH+xgwpZXWorUoJ3R6ZSZtmrAlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518715;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RhVKTt38SjE/qZFxIk2+l4TkN/rciXqGw0p+ZE76ObA=;
+	b=GUkH/nhFr1TkihAnK2nsR8d6JPi5cX4tKLIQS/VhY9aPkqxs8TtUWCu4k03H42Hn2scj
+	 imOcYJK5QzGCz119vOC7hzQQr9vwPrRQahq0y4kPyrLyZI1t0Hvrq9GEHd8M9oMztjq7Y
+	 FkiY0b0swxxCswb0lF3TbIsJLmdJyzTI4w5qCB+Fxz8kC1nkpQp6+jdMe0zAIRq4cTz3k
+	 HGK06Q2ifNeJZSSiBhH1iCyD3Z1RE4Ej3wUGvfdcXqRG7No5ynqrVizDWuwn5E+jLb3TF
+	 XQNJ3FTtqCRmqaV/Ho/A8Sb1OQtp3nOi3zFnasHxPHjUN8vWp0rp3NUMxJ6Z1fLniJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/loMEYD";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hGNWxlpK;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C612606A329;
-	Thu, 17 Dec 2026 14:45:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/loMEYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D1401F00936;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03537606A332;
 	Thu, 17 Dec 2026 14:45:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518712;
-	bh=1UX0KsEjXcJEB7GlRYvrOIH/nZ+UcHeX8/eTfHjkUo4=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=A/loMEYD5GpHBCZrL2z/gdPkgryEyzsRG0Ve6FJfaL9aDemlYTZm92yERhxj5yh9F
-	 3DcxxxbeQhI4CnIB9cknp8SfpvBkj0+auOxbskMw/WTqig164dXX0nFYGc2OnvIOJ0
-	 5U+e1Zi9WnZ2BvFrKwGL3xtNPWVC5arEBCNFaZpJPdvU2LlVEUrYF3lYhhaxSc60Td
-	 YsavGlCaYbrW/gUgZlz1r+4pG/pkzGXF1uEgCktF3M1jco78a50k0eHiHaRZOeyO1B
-	 /D3TEuhriToVUw6WLPOl8sJ0Nn6wZVuez4NsJRGUqeVMqYAL+ne/ZQgnXRSZ78HnN0
-	 N6B9XR4LpCERg==
-Date: Thu, 17 Dec 2026 15:45:09 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Even Xu <even.xu@intel.com>
-cc: bentiss@kernel.org, srinivas.pandruvada@linux.intel.com, 
-    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] Fix THC Wake-on-Touch Dependency Issue
-In-Reply-To: <20261217023610.1419268-1-even.xu@intel.com>
-Message-ID: <s784nsn2-06pq-8803-104n-s3868073o26o@xreary.bet>
-References: <20261217023610.1419268-1-even.xu@intel.com>
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03537606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hGNWxlpK
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797518703; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=RhVKTt38SjE/qZFxIk2+l4TkN/rciXqGw0p+ZE76ObA=;
+	b=hGNWxlpKNUj6JDhEAAaBg+CVfdUnu33hbu736Fgt4oguJ/KSKPYv5StkYMo5dS+73XvJ+7UT4JxKBQNDWQyekHyr8EH8SJsZuWGTp9bH570q+ioNVzdwyqzkkQraD+AG1YR8Lhy+TIz4Qd+IfuXcTbb5S6orYEwLEJdzoTQlb7c=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R801e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHbphSJ_1797518652;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHbphSJ_1797518652 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 22:45:02 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: seanjc@google.com,
+	pbonzini@redhat.com,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	joro@8bytes.org,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	will@kernel.org,
+	robin.murphy@arm.com
+Cc: x86@kernel.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	iommu@lists.linux.dev,
+	Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Subject: [PATCH 0/2] iommu/amd, KVM: SVM: Recover vCPU wakeups lost on GA log overflow
+Date: Thu, 17 Dec 2026 22:43:42 +0800
+Message-ID: <20261217144344.508071-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,37 +73,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026, Even Xu wrote:
+The AMD IOMMU GA log is a single 512-entry ring shared by all VMs on
+an IOMMU.  On overflow the IOMMU discards new log entries, but it
+always updates the vAPIC backing page IRR, so the pending interrupt
+itself is not lost.  What is lost is the wakeup notification carried
+by the discarded entry: a blocked vCPU is never told to wake up and
+re-evaluate its IRR, and restarting the log does not recover it.
 
-> The THC Wake-on-Touch feature depends on the wake GPIO providing
-> interrupt functionality. In rare cases, the THC driver may be probed
-> before the pinctrl driver is loaded. The wake GPIO lookup then fails,
-> leaving Wake-on-Touch unavailable even after the pinctrl driver becomes
-> available.
-> 
-> This patch set checks the wake GPIO lookup result to distinguish an
-> unavailable GPIO provider from a system with no wake GPIO resource.
-> If the provider is not ready, the driver returns -EPROBE_DEFER so the
-> kernel can retry probing later to let Wake-on-Touch function working
-> properly. In other cases, the driver logs a warning that Wake-on-Touch
-> is unavailable because the GPIO resource could not be found.
-> 
-> Even Xu (2):
->   HID: Intel-thc-hid: Intel-thc: Change thc_wot_config() to return
->     -EPROBE_DEFER
->   HID: Intel-thc-hid: Defer probe until the wake GPIO is ready
-> 
->  .../intel-quicki2c/pci-quicki2c.c             | 10 ++++---
->  .../intel-quickspi/pci-quickspi.c             | 10 ++++---
->  .../intel-thc-hid/intel-thc/intel-thc-wot.c   | 29 +++++++++++++------
->  .../intel-thc-hid/intel-thc/intel-thc-wot.h   |  2 +-
->  4 files changed, 33 insertions(+), 18 deletions(-)
+This series recovers those wakeups:
 
-Applied, thanks.
+  Patch 1 (iommu/amd) adds an overflow notifier so the IOMMU driver
+  can tell KVM that GA log entries were discarded.
 
+  Patch 2 (KVM: SVM) registers a callback that scans all VMs and
+  wakes any vCPU whose in-kernel LAPIC has IRR bits set.  It must be
+  applied after patch 1, which exports the registration symbol.
+
+A related fix, "iommu/amd: Wait for the log to halt before restarting
+it", has been posted separately:
+
+  https://lore.kernel.org/all/20261215131618.3120610-1-guanghuifeng@linux.alibaba.com/
+
+It fixes the log restart itself stalling silently; this series
+compensates for entries already discarded.  The two are complementary
+and apply independently.
+
+Patch 2 touches KVM code and needs an ack from the KVM maintainers.
+
+Guanghui Feng (2):
+  iommu/amd: Notify KVM when the guest APIC log overflows
+  KVM: SVM: Wake vCPUs with pending IRQs when the GA log overflows
+
+ arch/x86/kvm/lapic.c      | 42 +++++++++++++++++++++++++++++++++++++++
+ arch/x86/kvm/lapic.h      |  1 +
+ arch/x86/kvm/svm/avic.c   | 24 ++++++++++++++++++++--
+ drivers/iommu/amd/iommu.c | 31 ++++++++++++++++++++++++++++-
+ include/linux/amd-iommu.h |  4 ++++
+ 5 files changed, 99 insertions(+), 3 deletions(-)
+
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
-Jiri Kosina
-SUSE Labs
+2.43.7
 
