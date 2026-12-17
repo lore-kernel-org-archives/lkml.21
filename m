@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550374;
-	b=4HoWLRsOm890464ZA6ctVhquVqVLdrhuxgPQSQtFxQdEdM2uuaetNYz8ZeOm2cAcQ6Ip
-	 aQraH7Y5i9a/GdWFYffbx6IE7ouhb+Jeo6Dxf0U9j1sBnpay2vaQofTEuEje2JbRzxRLE
-	 S7IG3sqppP+PHg2eMhuiZXBc3x9AnmW9o39utegQAJ99nKDHpb/0kCAsNhMgp4xMZ/quh
-	 8cya9ADYM0p8YmSiDimOifa1o3kfcTog4HwtVHjfE2tJnrwv8wFd7k/Ri9KiuEyuQpIU/
-	 1GdUh3Sit+DcKOksnuTkgFxbRAN1AwDt4Ev7Tp+w+Hb8VnNq/DT2cMudvxL4MDrlMBA==
+	t=1797550375;
+	b=THhnw2e2XAyRmhBffmyyovr9tcSrJsr58XGpfSDEkhf+W8kGiiwtgwnBvH/ixsHhHzno
+	 98rHUWTMihzw4zW9mox8wuAgOpdaH9uGaQ7NEQXF3F1/dYqoTq5wHlJiOcSx5Y9GBPUpw
+	 55vgavTF2FY2bF+Q+xVwy1ZoVE+s/3aqd0ZijJF4k2xWevN47MVtY7Qne2i6p3q3T11df
+	 MacKAi+LTGIofPCnlZbaMeqRvfk5LhZyMdXUimmZoisgPN+0zjXFWsm/V6M5Ell5NFTdY
+	 HxEbEL2wI4ZW89FFHP2kr0M6Mz8SfbE7GgGIyVjyof1DjHw302tOBmckpCDj5dRUI7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550375;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=4hoswmvrn4Cg2r/BuapSOUUdrWqQ9ozViz1Hx2vcPGk=;
-	b=eVfMkUo+5+xJjk0vEdquhvfIaUDU5V4haEyBionRf3aV/mDvSXUHad/VndSEL0x1tLcb
-	 QlCTk1sE0liPaATc5onxvgOxEiMt9uMQbZDdYeQwfY3U6slZPd8xRvYLXhaAMsUVOVFNe
-	 FrTIldrYQp+9Px94Ic0LJAwN9X+s/dB7AWsKjem32Eag6JTc2HAT52vmVZSZOWSo+tSIb
-	 bAJas+OECd6c3S4Xe5ufouwAzGj1scqZ520v9yj8QQjSRqRBWSBZNBNmmm6kFR1cYFFIW
-	 FfgIOJr0z2SvbrZ2nEAcStte5apHyHeZQ0pa9VphNYvVx5dMJq7ISejtXfDcnsjwCtA==
+	bh=+mbdqrryT7LlG8lG0K6yY1g6XF4RqCbuKxTXnB0iEX4=;
+	b=Y4by+UVZ/UQNCLzr4FOrxcMEFiYjsaSAcd5UK7FQqgMAbuOFywSr8dp4NqDwYW988gy7
+	 fKPWitQFnjHI9nHq2ta8d5SUoFfiSWyPeHXyq2ykFO5zwfGdDkMh6WlfTr1HP3b+/Nyih
+	 zuhhWcrtxtnNEEdN7rFGPsT8qREUsa9mExG0NKmvsO/YdQBVbCD9GXkrkX3iajGW1kCt7
+	 2AYqtT6yjpxlyp3pu04MDbmGfyZn8smBgA0mAXTuKGG2rNuwvGqTsYhAal4zeZ/GQTOOq
+	 7GDhHhbkMoLWALjxPvAJMXBwVX0YVKMpfchy61GC+JbF0ql80lxDvATccQs/rZ4kV/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d07ftiHJ;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VAKY9q3j;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5046E60A2604
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:32:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5046E60A2604
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CAAF60A6F7F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:32:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CAAF60A6F7F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d07ftiHJ
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4e937c5bd4fso1169237b6e.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:32:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VAKY9q3j
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8520e83f715so1561610a34.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:32:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550369; x=1798155169; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797550373; x=1798155173; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4hoswmvrn4Cg2r/BuapSOUUdrWqQ9ozViz1Hx2vcPGk=;
-        b=d07ftiHJcWIsXAFR6trxwy2E/7xfiyKs+lsB+cMWOAUJeZ3L3k1JAtCMWKQAWg/gjU
-         QWsQh9KnBMZLS7JtOir9Dr31WJqzRpY/eInkSmOS3A8A8Dqk7PtrV+b3o7UqTRDsxPCA
-         rj9ZJH96uy8cf+EraAIEY4sCcK2WdShfKStpzxonfJHFxohcscvH/NPjglTO80aIYori
-         Hlz9Kyt49Ubi5r3PCR4bTKSSzg2qpIaNkcEmNXupLxM1++WG9MHLKEKHLl7nwf6Cj4lq
-         16mbs0TUPMpYNYBcQKKvcbDYb8dLLXF5XEz1qEjB4GAiQjqjyixM/y5mzn46dk63b756
-         V91w==
+        bh=+mbdqrryT7LlG8lG0K6yY1g6XF4RqCbuKxTXnB0iEX4=;
+        b=VAKY9q3jrpxG63VSun8RMcHgvs+QAJU2CumwN+vlVPjnISGZqXmxc9tD4g9y6iPH1P
+         PYkSfHo/PIBRjIprFFWyCSIidmZsPKhuYkWJ8HfRNcoP3+LXoyM1qA/z+BxYzq291Qt5
+         XBY1NZ6BMPl3TvWDcCzXVO1fTqGxg4Pe4vcs+OBfIMHx+rThKdfZ3ak2ePbNlikcMYGa
+         Pej2aAGSukVFw6Fjy0rsrwJl0uysDjCd7CASY1nhbxXnzxA6FLi4+/enYbfzcUbn9RB1
+         u8ag9SBJHMzP73I0W9eGAzbUeoqoGAocbeT0+3cHcDBoDhyB/wFCDnYepM7hVWrGnTOL
+         F0EA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550369; x=1798155169;
+        d=1e100.net; s=20260707; t=1797550373; x=1798155173;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4hoswmvrn4Cg2r/BuapSOUUdrWqQ9ozViz1Hx2vcPGk=;
-        b=PNGSqoSskJBO8lzGLQ+wSfgZid5BlPFT/fEgT9qaAp+8bLd9ub8X3yp+2ksknJ4TKb
-         logHtEFbjZ2k29Z+q6aEk3UbrIZ4Nzji2TReu6XCxRBs6Ik282CxvnMxfdPK0kHhIPq6
-         CRJ5/kXH2Sse8oKx3kAmMnwillb5p0V1rDAIiO5Yd+h6F/gn4A6X+D6bfcNrx4bh9GYw
-         YDyeV1rQl+v2Dg1BNvmMDnWc01f0qxblAPuDklK668ByWPMcoRptvOAhCWr7p7mkXdUb
-         BgWllfUes+Woddgpa78yd6m0tJzH4tiH3qfcxhaTC4+F3T3O5rUpFT3y2eIhMAq9ihXE
-         P62Q==
-X-Forwarded-Encrypted: i=1; AL+hErHdVLv7bWYfe4l86rTpkQnc8Dyp9ihHROoVRExaoTLutkmcSl1lWiAGsRwN4LUJ9E7xMwQmyrvVwzigciw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERQcZcNatM1k2fUxXelDuuejK9kPadgFKjsCVqHl4CMl8ZCgYc
-	TPXiOJVHLRhZkqBQpguEZ2k8+w1UwQI7CgtyMcMWehYJCTBMV4H3B+4osvBfniOX6SZulTMoPL3
-	dz/7XpenNqQ==
-X-Received: from jajv18-n2.prod.google.com ([2002:a05:6639:412:20b0:624:aad3:78d4])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:151f:b0:580:4e95:e939
- with SMTP id 5614622812f47-58271a1bcaemr2610781b6e.26.1797550368843; Thu, 17
- Dec 2026 15:32:48 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:31:51 -0800
+        bh=+mbdqrryT7LlG8lG0K6yY1g6XF4RqCbuKxTXnB0iEX4=;
+        b=BjkKI8oIEC2XONgTYREU5wBGYvwKznzteKJRxPnYfbJNs70ApNxYYI/ElcC+VZzqaW
+         +DeAiEGzf0Y18SYS8mxHC1LTE5GJymIs+vLCb1bP87l8ia9eM4bJyzUClefEPb7mnVA2
+         Heqo2YIFM3kbVipqc+NYdR9hFtWsookHDvDQl/vuZYrXcX5ByBboqjAFY7ZZYMh+1GdG
+         GAQEKyyQhfRSOARbDYqxBTX3pkZnjxAAvnhpbGibyBbOPmd8gQEhdSpnHbIJEiHuO03A
+         L5Cj5H2iZkhJOTEgEwYlsqiknlC7F/EsL6a+dY7kdWySOHN8/I9lTOXdPI43e0VUg6Ll
+         96gg==
+X-Forwarded-Encrypted: i=1; AL+hErFGt+yrgt66UK5MIp2Sb1lCvNoCIaSkONRKZTmRXwf1rvVBucWBSye/YTBye8zsaL0E0xE19m+ZSZtI8Rw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGOkTu7wrEm0LlcIbCHICxPn8u4d2DGdfsmq10TtR5XQy7DYLK
+	wAzSA3yl+5IbGiXpsbymemPX0ZceEXZfRhB9daP8WKgv7ZMNz7BzlukI0YSCLJDcIfy4Y3kUnJz
+	sLIidSI+KFw==
+X-Received: from jaac17-n2.prod.google.com ([2002:a05:6638:c751:20b0:622:cefb:6bd5])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:179b:b0:580:4f2b:c46b
+ with SMTP id 5614622812f47-5827244afe7mr2715913b6e.65.1797550373040; Thu, 17
+ Dec 2026 15:32:53 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:31:54 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <669265cec6ef1c346e2ba018d7bbdc2d1becd594.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 22/36] bpf, preload, oomd: account for clean file
- cache in threshold policy
+Message-ID: <cecd2073ae585566bf9aca3f1fabc2ab3dbbdcbf.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 25/36] sched/psi: add a tracepoint to psi_avgs_work()
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -105,450 +104,121 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Measuring available memory from NR_FREE_PAGES (global) or raw
-memory.max - memory.current (memcg) alone underestimates headroom on
-cache-warm hosts and triggers unnecessary proactive OOM kills under
-normal file I/O.
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-Credit clean evictable filesystem page cache in base_free_bytes():
-- Global mode (base_cgid == 0 or no capped ancestor):
-  NR_FREE_PAGES + max(0, NR_INACTIVE_FILE + NR_ACTIVE_FILE -
-                         NR_FILE_DIRTY - NR_WRITEBACK)
-  read from vm_zone_stat and vm_node_stat (32/64-bit safe).
-- Scoped memcg mode (finite memory.max on self or ancestor):
-  min across capped ancestors of
-  max(0, limit - max(0, usage - memcg_clean_file_bytes(m)))
-  using bpf_mem_cgroup_page_state(), flushing memcg rstat via
-  bpf_mem_cgroup_flush_stats() in sleepable reclaim_wq_cb() before
-  re-checking headroom.
+Add a bare tracepoint to psi_avgs_work() to allow BPF programs to
+monitor memory pressure.
 
-Summing both active and inactive file LRUs handles MGLRU 2-generation
-collapse while excluding tmpfs/shmem (anon LRUs), dirty/writeback
-pages, and unevictable pages. Add the clean_file_cache_credited
-subtest to test_oomd_threshold.c.
+Add include/trace/events/psi.h to the PSI entry in MAINTAINERS.
 
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Co-developed-by: Ben Gardon <bgardon@google.com>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
 v5 -> v6:
-- New patch crediting clean evictable file page cache in oomd_threshold.
----
- kernel/bpf/preload/oomd/oomd_threshold.bpf.c  | 164 ++++++++++++++--
- .../bpf/prog_tests/test_oomd_threshold.c      | 175 ++++++++++++++++++
- 2 files changed, 319 insertions(+), 20 deletions(-)
+- Re-merged from proactive follow-up series.
 
-diff --git a/kernel/bpf/preload/oomd/oomd_threshold.bpf.c b/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
-index ca9ceddaffe8..8e2c3289a6cd 100644
---- a/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
-+++ b/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
-@@ -2,12 +2,13 @@
- /*
-  * BPF OOMd proactive free memory threshold trigger policy.
-  *
-- * Polls free memory every 1 second in a non-sleepable bpf_timer callback.
-- * When free memory drops below free_mem_target (in bytes), schedules a
-- * sleepable bpf_wq callback to declare a proactive OOM via
-- * bpf_out_of_memory() on the policy's base memcg (or globally when base_cgid
-- * is 0). Victim selection and termination are delegated to the attached
-- * bpf_oom_ops policy (such as oomd_reactive).
-+ * Polls available memory (free memory plus clean evictable file page cache)
-+ * every 1 second in a non-sleepable bpf_timer callback. When available memory
-+ * drops below free_mem_target (in bytes), schedules a sleepable bpf_wq
-+ * callback to flush memcg stats, re-check headroom, and declare a proactive
-+ * OOM via bpf_out_of_memory() on the policy's base memcg (or globally when
-+ * base_cgid is 0). Victim selection and termination are delegated to the
-+ * attached bpf_oom_ops policy (such as oomd_reactive).
-  */
- #include <stdint.h>
- #include "oomd_common.bpf.h"
-@@ -21,7 +22,18 @@ enum zone_stat_item {
- 	NR_FREE_PAGES,
- };
+v3 -> v4:
+- Switched from TRACE_EVENT() to bare DECLARE_TRACE() (psi_avgs_work_tp)
+  so no pointer-only tracefs event ABI is exported.
+- Added include/trace/events/psi.h to the PSI entry in MAINTAINERS.
+
+v3: https://lore.kernel.org/all/20260127024421.494929-14-roman.gushchin@linux.dev/
+---
+ MAINTAINERS                |  1 +
+ include/trace/events/psi.h | 19 +++++++++++++++++++
+ kernel/cgroup/cgroup.c     |  8 +++++++-
+ kernel/sched/psi.c         |  6 ++++++
+ 4 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 include/trace/events/psi.h
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index aed6a3f7f053..99f94a6b1648 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22398,6 +22398,7 @@ M:	Suren Baghdasaryan <surenb@google.com>
+ R:	Peter Zijlstra <peterz@infradead.org>
+ S:	Maintained
+ F:	include/linux/psi*
++F:	include/trace/events/psi.h
+ F:	kernel/sched/psi.c
  
-+enum node_stat_item {
-+	NR_INACTIVE_FILE,
-+	NR_ACTIVE_FILE,
-+	NR_FILE_DIRTY,
-+	NR_WRITEBACK,
-+};
+ PROPELLER BUILD
+diff --git a/include/trace/events/psi.h b/include/trace/events/psi.h
+new file mode 100644
+index 000000000000..838dc95c3401
+--- /dev/null
++++ b/include/trace/events/psi.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM psi
 +
- extern const char vm_zone_stat __ksym __weak;
-+extern const char vm_node_stat __ksym __weak;
++#if !defined(_TRACE_PSI_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_PSI_H
 +
-+unsigned long bpf_mem_cgroup_page_state(struct mem_cgroup *memcg, int idx) __ksym;
-+void bpf_mem_cgroup_flush_stats(struct mem_cgroup *memcg) __ksym;
++#include <linux/tracepoint.h>
++
++struct psi_group;
++
++DECLARE_TRACE(psi_avgs_work,
++	TP_PROTO(struct psi_group *group),
++	TP_ARGS(group));
++
++#endif /* _TRACE_PSI_H */
++
++/* This part must be outside protection */
++#include <trace/define_trace.h>
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index e5f92b92362a..b734af7fae10 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -5768,6 +5768,13 @@ static void css_free_rwork_fn(struct work_struct *work)
+ 		bpf_cgrp_storage_free(cgrp);
  
- /*
-  * Atomic trigger configuration: target free memory in bytes (0 disables
-@@ -127,6 +139,116 @@ static __always_inline int oomd_read_memcg_max(struct mem_cgroup *memcg,
- 	return err;
+ 		if (cgroup_parent(cgrp)) {
++			/*
++			 * Cancel and free PSI before dropping the parent ref so
++			 * psi_avgs_work() cannot observe a freed parent->psi
++			 * via group->parent.
++			 */
++			psi_cgroup_free(cgrp);
++
+ 			/*
+ 			 * We get a ref to the parent, and put the ref when
+ 			 * this cgroup is being freed, so it's guaranteed
+@@ -5776,7 +5783,6 @@ static void css_free_rwork_fn(struct work_struct *work)
+ 			 */
+ 			cgroup_put(cgroup_parent(cgrp));
+ 			kernfs_put(cgrp->kn);
+-			psi_cgroup_free(cgrp);
+ 			kfree(cgrp);
+ 		} else {
+ 			/*
+diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
+index 7c5381423334..d89c40902492 100644
+--- a/kernel/sched/psi.c
++++ b/kernel/sched/psi.c
+@@ -141,6 +141,10 @@
+ #include <linux/psi.h>
+ #include "sched.h"
+ 
++#define CREATE_TRACE_POINTS
++#include <trace/events/psi.h>
++#undef CREATE_TRACE_POINTS
++
+ static int psi_bug __read_mostly;
+ 
+ DEFINE_STATIC_KEY_FALSE(psi_disabled);
+@@ -607,6 +611,8 @@ static void psi_avgs_work(struct work_struct *work)
+ 				group->avg_next_update - now) + 1);
+ 	}
+ 
++	trace_psi_avgs_work_tp(group);
++
+ 	mutex_unlock(&group->avgs_lock);
  }
  
-+static __always_inline int read_vm_stat_pages(const char *arr, __u32 index,
-+					      __u32 long_sz, __s64 *out_pages)
-+{
-+	int err;
-+
-+	if (long_sz == 4) {
-+		__s32 pages32 = 0;
-+
-+		err = bpf_probe_read_kernel(&pages32, sizeof(pages32),
-+					    arr + index * sizeof(pages32));
-+		if (!err)
-+			*out_pages = pages32;
-+	} else {
-+		__s64 pages64 = 0;
-+
-+		err = bpf_probe_read_kernel(&pages64, sizeof(pages64),
-+					    arr + index * sizeof(pages64));
-+		if (!err)
-+			*out_pages = pages64;
-+	}
-+	return err;
-+}
-+
-+static __always_inline __u64 host_node_stat_bytes(__u32 index, __u64 page_size,
-+						  __u32 long_sz)
-+{
-+	__s64 pages = 0;
-+
-+	if (read_vm_stat_pages(&vm_node_stat, index, long_sz, &pages) ||
-+	    pages <= 0)
-+		return 0;
-+	return (__u64)pages * page_size;
-+}
-+
-+/*
-+ * Host-wide clean evictable file page cache in bytes:
-+ *   max(0, NR_INACTIVE_FILE + NR_ACTIVE_FILE - NR_FILE_DIRTY - NR_WRITEBACK)
-+ * Summing both active and inactive file LRUs handles MGLRU 2-generation
-+ * collapse while excluding tmpfs/shmem (anon LRUs) and unevictable pages.
-+ */
-+static __always_inline __u64 host_clean_file_bytes(__u64 page_size,
-+						   __u32 long_sz)
-+{
-+	__u64 file_lru = 0, dirty_wb = 0;
-+
-+	if (!bpf_ksym_exists(&vm_node_stat))
-+		return 0;
-+
-+	if (bpf_core_enum_value_exists(enum node_stat_item, NR_INACTIVE_FILE))
-+		file_lru += host_node_stat_bytes(
-+			bpf_core_enum_value(enum node_stat_item,
-+					    NR_INACTIVE_FILE),
-+			page_size, long_sz);
-+	if (bpf_core_enum_value_exists(enum node_stat_item, NR_ACTIVE_FILE))
-+		file_lru += host_node_stat_bytes(
-+			bpf_core_enum_value(enum node_stat_item,
-+					    NR_ACTIVE_FILE),
-+			page_size, long_sz);
-+	if (bpf_core_enum_value_exists(enum node_stat_item, NR_FILE_DIRTY))
-+		dirty_wb += host_node_stat_bytes(
-+			bpf_core_enum_value(enum node_stat_item, NR_FILE_DIRTY),
-+			page_size, long_sz);
-+	if (bpf_core_enum_value_exists(enum node_stat_item, NR_WRITEBACK))
-+		dirty_wb += host_node_stat_bytes(
-+			bpf_core_enum_value(enum node_stat_item, NR_WRITEBACK),
-+			page_size, long_sz);
-+
-+	return file_lru > dirty_wb ? file_lru - dirty_wb : 0;
-+}
-+
-+static __always_inline __u64 memcg_stat_bytes(struct mem_cgroup *memcg,
-+					      __u32 index, __u32 long_sz)
-+{
-+	__u64 err_sentinel = long_sz == 4 ? (__u64)UINT32_MAX : ~0ULL;
-+	__u64 bytes = bpf_mem_cgroup_page_state(memcg, (int)index);
-+
-+	return bytes == err_sentinel ? 0 : bytes;
-+}
-+
-+static __always_inline __u64 memcg_clean_file_bytes(struct mem_cgroup *memcg,
-+						    __u32 long_sz)
-+{
-+	__u64 file_lru = 0, dirty_wb = 0;
-+
-+	if (bpf_core_enum_value_exists(enum node_stat_item, NR_INACTIVE_FILE))
-+		file_lru += memcg_stat_bytes(
-+			memcg,
-+			bpf_core_enum_value(enum node_stat_item,
-+					    NR_INACTIVE_FILE),
-+			long_sz);
-+	if (bpf_core_enum_value_exists(enum node_stat_item, NR_ACTIVE_FILE))
-+		file_lru += memcg_stat_bytes(
-+			memcg,
-+			bpf_core_enum_value(enum node_stat_item,
-+					    NR_ACTIVE_FILE),
-+			long_sz);
-+	if (bpf_core_enum_value_exists(enum node_stat_item, NR_FILE_DIRTY))
-+		dirty_wb += memcg_stat_bytes(
-+			memcg,
-+			bpf_core_enum_value(enum node_stat_item, NR_FILE_DIRTY),
-+			long_sz);
-+	if (bpf_core_enum_value_exists(enum node_stat_item, NR_WRITEBACK))
-+		dirty_wb += memcg_stat_bytes(
-+			memcg,
-+			bpf_core_enum_value(enum node_stat_item, NR_WRITEBACK),
-+			long_sz);
-+
-+	return file_lru > dirty_wb ? file_lru - dirty_wb : 0;
-+}
-+
- static __always_inline int base_free_bytes(struct mem_cgroup *memcg,
- 					   __u64 *out_free)
- {
-@@ -157,8 +279,12 @@ static __always_inline int base_free_bytes(struct mem_cgroup *memcg,
- 			if (!oomd_read_memcg_max(m, long_sz, &max) &&
- 			    max < pc_max) {
- 				__u64 usage = bpf_mem_cgroup_usage(m);
-+				__u64 clean = memcg_clean_file_bytes(m, long_sz);
-+				__u64 non_reclaimable = usage > clean ?
-+							usage - clean : 0;
- 				__u64 limit = max * page_size;
--				__u64 avail = limit > usage ? limit - usage : 0;
-+				__u64 avail = limit > non_reclaimable ?
-+					      limit - non_reclaimable : 0;
- 
- 				if (!has_limit || avail < min_free) {
- 					min_free = avail;
-@@ -179,22 +305,12 @@ static __always_inline int base_free_bytes(struct mem_cgroup *memcg,
- 		return -ENOENT;
- 
- 	index = bpf_core_enum_value(enum zone_stat_item, NR_FREE_PAGES);
--	if (long_sz == 4) {
--		__s32 pages32 = 0;
--
--		err = bpf_probe_read_kernel(&pages32, sizeof(pages32),
--					    &vm_zone_stat +
--					    index * sizeof(pages32));
--		pages = pages32;
--	} else {
--		err = bpf_probe_read_kernel(&pages, sizeof(pages),
--					    &vm_zone_stat +
--					    index * sizeof(pages));
--	}
-+	err = read_vm_stat_pages(&vm_zone_stat, index, long_sz, &pages);
- 	if (err)
- 		return err;
- 
--	*out_free = pages > 0 ? (__u64)pages * page_size : 0;
-+	*out_free = (pages > 0 ? (__u64)pages * page_size : 0) +
-+		    host_clean_file_bytes(page_size, long_sz);
- 	return 0;
- }
- 
-@@ -216,6 +332,14 @@ static int reclaim_wq_cb(void *map, int *key, void *value)
- 	base = resolve_base_memcg(base_id);
- 	if (base_id && !base)
- 		goto rearm;
-+	if (base) {
-+		struct mem_cgroup *root = bpf_get_root_mem_cgroup();
-+
-+		if (root) {
-+			bpf_mem_cgroup_flush_stats(root);
-+			bpf_put_mem_cgroup(root);
-+		}
-+	}
- 	if (base_free_bytes(base, &free_bytes) || free_bytes >= target) {
- 		if (base)
- 			bpf_put_mem_cgroup(base);
-diff --git a/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
-index af88394cb0ad..b2f8e3457d1e 100644
---- a/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
-+++ b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
-@@ -77,6 +77,37 @@ static unsigned long long read_cg_usage(const char *rel_path)
- 	return strtoull(buf, NULL, 10);
- }
- 
-+static unsigned long long read_cg_stat(const char *rel_path, const char *name)
-+{
-+	char stat_buf[8192] = {};
-+	char needle[64];
-+	char *p;
-+
-+	if (read_cgroup_file(rel_path, "memory.stat", stat_buf,
-+			     sizeof(stat_buf) - 1))
-+		return 0;
-+
-+	snprintf(needle, sizeof(needle), "\n%s ", name);
-+	p = strstr(stat_buf, needle);
-+	if (p)
-+		return strtoull(p + strlen(needle), NULL, 10);
-+
-+	snprintf(needle, sizeof(needle), "%s ", name);
-+	if (!strncmp(stat_buf, needle, strlen(needle)))
-+		return strtoull(stat_buf + strlen(needle), NULL, 10);
-+	return 0;
-+}
-+
-+static unsigned long long read_cg_clean_file(const char *rel_path)
-+{
-+	unsigned long long file_lru = read_cg_stat(rel_path, "inactive_file") +
-+				      read_cg_stat(rel_path, "active_file");
-+	unsigned long long dirty_wb = read_cg_stat(rel_path, "file_dirty") +
-+				      read_cg_stat(rel_path, "file_writeback");
-+
-+	return file_lru > dirty_wb ? file_lru - dirty_wb : 0;
-+}
-+
- static unsigned long long base_free_bytes(void)
- {
- 	unsigned long long usage = read_cg_usage(TEST_BASE_CG);
-@@ -627,6 +658,148 @@ static void test_oom_group_and_reactive_allocation_oom(void)
- 	ctx_cleanup(&ctx);
- }
- 
-+static void test_clean_file_cache_credited(void)
-+{
-+	struct threshold_ctx ctx;
-+	struct holder anon_h;
-+	char cache_path[128], pbuf[32], c;
-+	int cache_fd = -1, stats_fd, cfg_fd;
-+	int start_pipe[2] = { -1, -1 };
-+	int ready_pipe[2] = { -1, -1 };
-+	pid_t parent_pid = getpid();
-+	pid_t cache_pid = -1;
-+	unsigned long long raw_free, clean_file, target;
-+	__u64 base_ticks;
-+
-+	if (ctx_setup(&ctx, false))
-+		return;
-+	holder_init(&anon_h);
-+	stats_fd = bpf_map__fd(ctx.skel->maps.stats);
-+	cfg_fd = bpf_map__fd(ctx.skel->maps.config);
-+
-+	if (spawn_holder(&anon_h, "anon_cg", 32 * MB, 0))
-+		goto out;
-+
-+	snprintf(cache_path, sizeof(cache_path), "%s/cache_cg", TEST_BASE_CG);
-+	cache_fd = create_and_get_cgroup(cache_path);
-+	if (!ASSERT_GE(cache_fd, 0, "create_cache_cg"))
-+		goto out;
-+
-+	if (!ASSERT_OK(pipe(start_pipe), "start_pipe") ||
-+	    !ASSERT_OK(pipe(ready_pipe), "ready_pipe"))
-+		goto out;
-+
-+	cache_pid = fork();
-+	if (!ASSERT_GE(cache_pid, 0, "fork_cache_holder"))
-+		goto out;
-+	if (cache_pid == 0) {
-+		struct stat st;
-+		size_t page_sz = (size_t)getpagesize();
-+		size_t len, off;
-+		void *map = MAP_FAILED;
-+		int fd;
-+
-+		if (prctl(PR_SET_PDEATHSIG, SIGKILL) < 0 ||
-+		    getppid() != parent_pid)
-+			_exit(1);
-+		close(start_pipe[1]);
-+		close(ready_pipe[0]);
-+		if (read(start_pipe[0], &c, 1) != 1)
-+			_exit(1);
-+
-+		fd = open("/proc/self/exe", O_RDONLY);
-+		if (fd >= 0 && !fstat(fd, &st) && st.st_size > 0) {
-+			len = (size_t)st.st_size;
-+			if (len > 16UL * MB)
-+				len = 16UL * MB;
-+			len &= ~(page_sz - 1);
-+			if (len > 0) {
-+				posix_fadvise(fd, 0, len, POSIX_FADV_DONTNEED);
-+				map = mmap(NULL, len, PROT_READ, MAP_PRIVATE,
-+					   fd, 0);
-+				if (map != MAP_FAILED) {
-+					volatile unsigned char *p = map;
-+					unsigned char sum = 0;
-+
-+					for (off = 0; off < len; off += page_sz)
-+						sum += p[off];
-+					asm volatile("" : : "r"(sum) : "memory");
-+				}
-+			}
-+		}
-+		if (write(ready_pipe[1], "r", 1) != 1)
-+			_exit(1);
-+		for (;;)
-+			sleep(1000);
-+	}
-+
-+	close(start_pipe[0]);
-+	start_pipe[0] = -1;
-+	close(ready_pipe[1]);
-+	ready_pipe[1] = -1;
-+
-+	snprintf(pbuf, sizeof(pbuf), "%d", cache_pid);
-+	if (!ASSERT_OK(write_cgroup_file(cache_path, "cgroup.procs", pbuf),
-+		       "place_cache_holder") ||
-+	    !ASSERT_EQ(write(start_pipe[1], "g", 1), 1, "release_cache_holder") ||
-+	    !ASSERT_EQ(read(ready_pipe[0], &c, 1), 1, "wait_cache_holder"))
-+		goto out;
-+
-+	clean_file = read_cg_clean_file(TEST_BASE_CG);
-+	if (clean_file < 4 * MB) {
-+		printf("%s:SKIP: clean file cache unavailable (%llu bytes)\n",
-+		       __func__, clean_file);
-+		test__skip();
-+		goto out;
-+	}
-+
-+	/*
-+	 * Place target strictly between raw (limit - usage) and clean-file
-+	 * credited headroom so raw accounting would trigger an OOM while
-+	 * clean file cache accounting stays above target.
-+	 */
-+	raw_free = base_free_bytes();
-+	target = raw_free + clean_file / 2;
-+	if (!ASSERT_OK(set_threshold_config(cfg_fd, target, ctx.test_base_id),
-+		       "set_clean_cache_target"))
-+		goto out;
-+
-+	base_ticks = read_stat_fd(stats_fd, OOM_THRESHOLD_STAT_TIMER_TICKS);
-+	ASSERT_TRUE(wait_stat_above(stats_fd, OOM_THRESHOLD_STAT_TIMER_TICKS,
-+				    base_ticks + 1),
-+		    "clean_cache_ticks");
-+	ASSERT_EQ(read_stat_fd(stats_fd, OOM_THRESHOLD_STAT_BELOW_THRESHOLD_EVENTS),
-+		  0, "clean_cache_no_below_events");
-+	ASSERT_EQ(read_stat_fd(stats_fd, OOM_THRESHOLD_STAT_RECLAIM_RUNS),
-+		  0, "clean_cache_no_reclaim_runs");
-+	assert_survived(&anon_h, "anon_survived_with_clean_cache");
-+out:
-+	if (cache_pid > 0) {
-+		kill(cache_pid, SIGKILL);
-+		waitpid(cache_pid, NULL, 0);
-+	}
-+	if (start_pipe[0] >= 0)
-+		close(start_pipe[0]);
-+	if (start_pipe[1] >= 0)
-+		close(start_pipe[1]);
-+	if (ready_pipe[0] >= 0)
-+		close(ready_pipe[0]);
-+	if (ready_pipe[1] >= 0)
-+		close(ready_pipe[1]);
-+	if (cache_fd >= 0)
-+		close(cache_fd);
-+	{
-+		int fd = open("/proc/self/exe", O_RDONLY);
-+
-+		if (fd >= 0) {
-+			posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
-+			close(fd);
-+		}
-+	}
-+	holder_cleanup(&anon_h);
-+	ctx_cleanup(&ctx);
-+}
-+
- void serial_test_oomd_threshold(void)
- {
- 	if (test__start_subtest("no_reclaim_above_target"))
-@@ -639,4 +812,6 @@ void serial_test_oomd_threshold(void)
- 		test_pgscan_delta_ranking();
- 	if (test__start_subtest("oom_group_and_reactive_allocation_oom"))
- 		test_oom_group_and_reactive_allocation_oom();
-+	if (test__start_subtest("clean_file_cache_credited"))
-+		test_clean_file_cache_credited();
- }
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
