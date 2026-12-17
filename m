@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486828;
-	b=NmbtMuRV5CPWRYz1AzbcnSBwoKk855enwlpA6K2gdxB3SM/DvXB+iBp+UHDPYfx5nvGD
-	 kyGkMs7iHw7DtE+JaKjd+67v6IVYTCcSuNQKwpuQFa4QYfGo1esKl679wWzMTGg69hWBU
-	 1QyUyeaYtCDoh7o23jCwvjx/Bca+UL2gJrfOYpJpA62Vx9GJer3CE13PWMVUY93rjJwb9
-	 fWcJpUspUvI8xxpI/he9QnDlZqYM3zyQkESsXosDshs2JpT/OjrD4l6Ryj+OWZ3dEv2iS
-	 3jQ0g29IMIZqv+be2bYIUsfSYBqfhOVYhsSjLvLd2Y1x9GSjkUAQPZr0iJm6RoMRmcw==
+	t=1797486837;
+	b=ZL1UfWV/MTzrQT1FB5mXdFGAwt6q9L97YYHKdk2GPn2L+7f+9gEpq35cpKAD68onA973
+	 hkwZ03ork2zrSFH5K/gDsRTOsnWxURG24XLFCFfpV+68oVKIApixd4qYpJcspn4ycLmo7
+	 z6C01fsEW5wpQxdA+GP+uhHzyRUy6sLgfsiu7lNXLrzS8EROSFUb+6WrgjQeNPruG9RGU
+	 MKrPQ/aZsAO4Pf5QQu3Y6iMz8CMA9YVthoWtgsHYfVuHREQHq1sbHOTollD9gXDf+TAzB
+	 eqp59IwzITlskZ2WO0nrM0kmJ6HQAQ7kYMkqbeFBB52AqvRYO20C+3Gefwo7grKtIGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486837;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=X8zSsKaTbWQD39cfL+l+b61DqyUTAeHI1RKxqHYXgJo=;
-	b=1t7r4FNiMfZAWMkjIQlEskOcfEplp2jOocHZYOePsXaxuPwgYmKaiLd0PMee6kbBOyaf
-	 3DMmeY9GaTm0Qsp7aiZRLm4bnoKYylZuHYpRxK6Xr1kBiDfPdgeJEXdiXnDslp0P++Jbu
-	 7XceG60N4CA/JJvGH319HMBxHCDCd/6oRJJx+U93CmcMitjJMUAEDhJqI/YknO3gJXvnt
-	 2Gr49p2Z9ZkaFxg8Ps9weWiRSXh9bS7ZsvU7b6RTHNT/z+82bRCOWCoI8Z8X0Bwxl16ec
-	 ToeYZ/aYRFPj+sdUkRwPOBesAbypjWNsl6d0xiDqrPT/OFn9RuADAWhhUfKInf1lCYQ==
+	bh=MKz+Zyxce3oDLkz4NdkpuSNXJzo56N7VlLg3fI0sZVo=;
+	b=Apnn3+gJlSnVrq0vLdMLCoDGWVbfm4rt1Noq/4jWTQs4/PMZEwedfUoIow8oySpPhfsF
+	 MiNM/GZ8px3kseX95QDSY5XnoZe9Xo6xW7i9nWtpFc2vrOIz5oq0irw7KCwy5NcYaadUp
+	 bC3eZNZX8kyzn2psewvv4IadufWDTpwrCpnOHg9RnCJUZ95RQ6UgJwogNyBQDYIX1lRWk
+	 RfuFyeLaPB9PfHjk7aMlWS/wZXmr0miXywEfDb7jNWTozZu0Ur9lzTxq1czIHtjGYROlJ
+	 hyOi/BAhUS+6sHYsOOhFeKfovSTxpoHovCGwNTmoUV9ylu1Y3JweeH9cdAiJstSgU+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0c3eort;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvT0yjDb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D58C606A322;
-	Thu, 17 Dec 2026 05:53:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEDF606A31D;
+	Thu, 17 Dec 2026 05:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0c3eort
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41C451F01566;
-	Thu, 17 Dec 2026 05:53:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvT0yjDb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E73F1F0156A;
+	Thu, 17 Dec 2026 05:53:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486827;
-	bh=X8zSsKaTbWQD39cfL+l+b61DqyUTAeHI1RKxqHYXgJo=;
+	s=k20260515; t=1797486836;
+	bh=MKz+Zyxce3oDLkz4NdkpuSNXJzo56N7VlLg3fI0sZVo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=i0c3eortrno868YjZ7Gv7m9YfOjgiLhGsbRi3pkQoLuTo3OzP6JBxFUfsq7kWPWBx
-	 LOZ39Z2OoQJcFhsRBTRqV7UKELqqoXTPZi76UlM1vWnyCtaaN1KhlO4Os8wwiVlO52
-	 RGWG8ZjdT0KZziCopVWZfqdKNrV46KTlA41yz9AOepUfOLQDixGGwKFEV9IDllFB7q
-	 1qStWznVPAiNNt9gev5AVuL/CsBZqT7ezTU9JUZOnkdgNLxKIGrP+HpjnL1A6OR0Xq
-	 7QYrjDWlSKyY85246NvmINZS5L/ticMFkWjRRmfhEDB/i9BXAH7H9XEQTCgqWQ7h5t
-	 2k0JOLZ1UU7ng==
+	b=FvT0yjDbq0+C8dCBu5WLVIIR6dcQA/XL4U3RyPvy76BmIdyn6kNX9g575Lp4KZEai
+	 cEN/zPnqUdvwpG3SfmH7YuRRfAKoUrWcK2S6YdJUyogezh9J9uQce2kf7kEfZQYfrf
+	 5mPEb/3iLwCm2nFVMLfxXXQsvxnf6P7vlulYBk594VMHEOmtymvIhDuLlC2V16V9PA
+	 gIy+c41qmDTzNCLcObOa0Fxg+mvkgQ+b5V/FE2K4OoARlLHGVVh65CwCVYUQcy+7qS
+	 oAY1SJeTIiN7yM8JJMNFxz/w9+ffXElQuTqlIOIm2Y9NA8T1+NiTqRHkYk+zpCLX6m
+	 FDr+PP5fP/3PQ==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:52 -0600
-Subject: [PATCH v3 09/14] drm/qxl: report the device type
+Date: Wed, 16 Dec 2026 23:52:54 -0600
+Subject: [PATCH v3 11/14] accel/amdxdna: report the device type
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-9-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-11-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -97,26 +97,27 @@ Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>,
 X-Mailer: b4 0.16.0
 
 Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute reports the device as virtual.
+dev_type sysfs attribute on the accel node reports the NPU as
+integrated.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/qxl/qxl_drv.c | 2 ++
+ drivers/accel/amdxdna/amdxdna_pci_drv.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/qxl/qxl_drv.c b/drivers/gpu/drm/qxl/qxl_drv.c
-index 97df9d3d69573..1efabe9896a14 100644
---- a/drivers/gpu/drm/qxl/qxl_drv.c
-+++ b/drivers/gpu/drm/qxl/qxl_drv.c
-@@ -120,6 +120,8 @@ qxl_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.c b/drivers/accel/amdxdna/amdxdna_pci_drv.c
+index e4688d7c77e10..fed6e883ffa7a 100644
+--- a/drivers/accel/amdxdna/amdxdna_pci_drv.c
++++ b/drivers/accel/amdxdna/amdxdna_pci_drv.c
+@@ -459,6 +459,8 @@ static int amdxdna_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto failed_dev_fini;
+ 	}
  
- 	drm_kms_helper_poll_init(&qdev->ddev);
- 
-+	drm_dev_set_type(&qdev->ddev, DRM_DEV_TYPE_VIRTUAL);
++	drm_dev_set_type(ddev, DRM_DEV_TYPE_INTEGRATED);
 +
- 	/* Complete initialization. */
- 	ret = drm_dev_register(&qdev->ddev, ent->driver_data);
- 	if (ret)
+ 	ret = drm_dev_register(ddev, 0);
+ 	if (ret) {
+ 		XDNA_ERR(xdna, "DRM register failed, ret %d", ret);
 
 -- 
 2.53.0
