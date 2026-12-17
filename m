@@ -1,113 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502097;
-	b=QsxgihIfN+ovIRjwED3gcJYuMbtf7mzXdQwnWUi7/3sHaMWlF30hSZ+uE9/aFKA/nanP
-	 QiNOOOMyBFzPZH4Mtlz5zcXzYbXwBlbYzsHIeQOgpeWr3vqtFJC1nkSu75EOyI9U7A15z
-	 oknbUsFlTyTCAceZHKiRMKKkQW/ZJYmCWekikjvxI3TY6leFjhjyxdIW0Vhe0Uof4uOCw
-	 mi2tdmjw60nRk9YB5tlp+uEmAxYXY05as3Yt0eTuGX69c5i4+ZlmPp5DiYs+arKDNMbbh
-	 X6mRlKQKJN0st+hNAtPTMHB7Pm/yTt6KP2tf52Q9qnpyw720zhwbNzczEhyg5kgYq3Q==
+	t=1797502105;
+	b=1mA1xUVM35jeK1t10AiIJjcxgjc/dN8Abf5BvLge4wouTCZBUGNOXR9ghZDBXVTVBMIx
+	 rpJ5qQPxXJoDPTcrmAfX/C2JgHQwVbmo5Ak+W+DXwgNnIRwWK2b1HTHsMvxuel9+ArNLb
+	 JmiLRKRrpLcTmpg135iKwhQ6dsEajb8lBoRjdtwJXKI2rjGckvtLMxzjqF8X//qPN2I32
+	 UTwSyufsXO5ynMDMQdqaX3KRDFNj4bPWb/nJnhUhSQu92nHMlem0MkqCxbgiWEStxHzUD
+	 EXtYWnFoVViXiEVVzi05g0w9IDRoAJW2WYaDmnxcZEG26CKFRv4JVFq7su7ncQ2yVCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502105;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
-	b=q96VexndzpFdL+O66gInRjGNefjIa3haCQBovwA43QXrY/5Qa84lYzyHhXXLw1Dmq5zd
-	 irOjHr2Z4fQz4iOzMZkVAmV/hJUz9EuY9ImzTzN/1LRrBztGeTdnUbhBg0Hl13FAGn/+6
-	 Pdzc4HPW3zEqSI8YoG4+g0ycb8eKIkPKBfwhnt716QvyN3j+yC+57HSgO7BhgSPDIMyNF
-	 3DE4cFXOMMB1XuleyAKS+Tr+9RTH3pFlXVroRmxU54fWodXDzkNIzNyHh/uQP1PAwBbeB
-	 vrWFWlgEIojgB3wJgEtov0AEosmaIPcTLM/9WzQqHwQz7BmrDKFezv3paoEVCSivONg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=v+qU3Tf39H2UZ4wwQQcgFaaCZj6AUliaqMxlSEsg34I=;
+	b=0wvmNqRYLBbpRjRWKYPTqUVsQ+v+OET4dolWumr8TzPXpc3qEqA/2I8Qj0BRAia7va2A
+	 FyOODdxRXz7an/ocUxd0mg0nNO054Bz7tZzCcVU2HJHUPutkbZLm+vAP9f+Rwn4WDgRsh
+	 RWs0OT9EUFeShq94gpNPl1wD/Sy818yzvGHuxpyzDA41LZW2gHT7huY+Dlmr3yvzSIP9c
+	 0GITevixlfc0XRKbuTCLYDtaFVdqAjHcVLEGlcCq47oInE+rwydyOT/WDaLsGvL5uGeDk
+	 37afr0m7aOaCLia1X6LmUOhgJq2fKyiY1tF/czF/4BUB6s9s/f42XsoQ2kpyxNW5QnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLlYOZ3b;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=OL16p01q;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0E1606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA0E1606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754EA606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754EA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLlYOZ3b
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ec11376809so262888f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:08:16 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=OL16p01q
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f554371927so1397895ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:08:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502095; x=1798106895; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
-        b=dLlYOZ3b6mtkqsXBM5CNXU8CV9W4EfkRq3JZrlxcYvELe3ZojgWQx2vi/r/dFxRSoe
-         4q6f7QuzGdkEU+8c/dzxWDssIM+3r75yhe2FsqegJKJw7B8RUnI3TIW0/Udg+ILmkZzD
-         ulGt57NrAdZm7+stAg3yG5St3OuH4i2f4MTk2Epi1vvIN6MRv3G+1L6w0sQjn0FHA1pw
-         siVLt4wwjWWpvMsiC0NCZjubI+b+R7RTwI2RBDKeVK0FA0pGi4SUnjH1J45vgEWpmeFZ
-         cX/vihYe/K7sCeDQljhaWtGJO/3JHYgykZ93hAn6hwq3ylcplK+uYSfmuZEidijS4Ba1
-         EZbg==
+        d=0x0f.com; s=google; t=1797502104; x=1798106904; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v+qU3Tf39H2UZ4wwQQcgFaaCZj6AUliaqMxlSEsg34I=;
+        b=OL16p01q0HfFdNze1SLJSaNXiOSBZvsfb4359Ea9YSTiBozgZavxiuFlqwcZbuO5nh
+         TBkSNGShdVtheU6H5rps4blY71zunaiS5/rxHqoHNMnVht4rCmFKceVIXEVZw7gycbXl
+         RVSkQvb8eG76oWMOhP6xoyKaE31nP5GL//lE0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502095; x=1798106895;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
-        b=xelDLW6l6iXs9ZoDFOmHQsp0bsZzPkoUgl3187a5yibCOqy6NXNR/sEr/llgR+d2Pm
-         kY0KqLS6ihLuU443aGNuXz/2ibNLDhkQP9JWFiRLHkewYDyKBXxDB1fX1DRDFgsmr1VC
-         IWx6iIkKnoKBnXyA9lWBXvSJhsM97xDYImKafcCsqsYu1CzdK67x+9FOD/6a6PyFvr3N
-         XMKUeKldYGsPZSzWftq5W4j1zhz74baZbIKtrVN/qlweJoRVjya7N9HgEq+RshjlWLz9
-         iCjEBg1b83Ai0DMTpQqko5t7ZabBJWIbxcATzbZG/wSa2f1iM6ca3lnZQWAaf5A1qJV/
-         5Msw==
-X-Forwarded-Encrypted: i=1; AL+hErHcfelj3R+w9/T0D3sFaHvooguXtgYZbhv86G6cyQDowtqT+DKUfByepTgab2om/57p0Cxb9nZDuM0d71o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEml184r7TmsxvX19WRA+o8PfiGBlsZOpLNYs4yPpkjiZo54fgV
-	iKVnGA/+RF2csGFaCq50JyJfkFDT89CjZ+i87HNiatDJIRy+VRD+6pUG
-X-Gm-Gg: AZFdTZfvL76ibvvw7Xq0opuCIU7AcnnWseL8m4PNFAmYEMFo+SM3pfCqfQBQw4eZVV+
-	drcv6vKEI+6aZtkmOfu+Qt5Az5VwKPGoca1Hxt5W1a35abuPTNfodYUF8ed2MDZ96Ti0JVp5dxO
-	Ug/wxAFDDcOzeeXN+1wew9Eg3PDdiW9iM6hfhBkZ83sJkHv0vZfmUr4PDE/NvB/VVsU+i6qpT9M
-	DEHNOrOhlS7uJqRKiPy6llIxwAsVP/T41UNP/qf/3iZ0xvu19uq8ntOW0VUX5R9dqACAgtGVwom
-	scg4AP14xO/ESNqTclUGyp2sNYyjfxu5ZkROA60iIZnGDSSCjaQE/+N/U8UaqSnKBbZnvEGx4t5
-	XoQmqNEMKKuAmPPAG15uZ+OaHCEA1gOcWhxEYYfcYVO9JAuPQxpkWl947zbFJ1vbefvHknnM6hh
-	uHNfaP1NzNmgA80apus9HbXYifl1UW7EJFV4I3QEk0aToFF8m9t2rCNS6he5j5YgDYPNttDfkqA
-	2YVDkRbxBhA8XR4IKcvLetuBLZmuuWuR8194ZDMBG1GAjapwIYcxMgasJ1r2QNZ5i4kaUhgq5ae
-	57y6mMVykmfOwS/d0nJbra+eRE4OM5Ky/jlaq3bvgpG08+XHVWpOlPEqtgw1qpE/FrQKnncw8Sd
-	94R8YuNFrwJw4PmdhFRjYJ9VS78RPKg3mTV/pDzV25p/fUViGbwpHyKG2elJaqJp3HBgnrIGbt2
-	jHAh6wBEn+9VpVAg==
-X-Received: by 2002:adf:e007:0:20b0:4a7:1428:13dd with SMTP id ffacd0b85a97d-4ec1ecd5f7emr1695616f8f.21.1797502094781;
-        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4648sm254441f8f.48.2026.12.17.02.08.13
+        d=1e100.net; s=20260707; t=1797502104; x=1798106904;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v+qU3Tf39H2UZ4wwQQcgFaaCZj6AUliaqMxlSEsg34I=;
+        b=sOvqSYCeD+9GO46ve3bLit1BZV8vaKPmAKVzeOlXtAC14viv62Y6OaJjAxPQRuLphG
+         ZTHe9lT9d3G2+3mOd17S4EXP6R2zhKE24QmnJa87UmAPbWnlqHvfsmv2ZzJIQT5UDvym
+         dzJTHtkW0Az4XCrPVJ+SYk+V4quHc4DY6w8DxlE/c1rKHzJlXy1BnFbxWOgWnfsg972U
+         M0JElhsPW1692I/Fxcy+d5ZxNmh1yMPE0xZ2nHCeNY+vY83nmhZyp+U9d/e7zoxltPoG
+         d22Tjr77YnvsD6+x2flmAK0wO21X3dRTx9ZPnVudBmNcVMetaAeCG5wfWGg5TulzPYx3
+         B/WA==
+X-Gm-Message-State: AB4q+uFHDr/rXghcz8cUF2v2G/G4mADUpX4D7kapqjy9QIyfxs1fo8HY
+	CWB6gQoTUtcjwtzXDHFqyiQTYKXOlBM32ImWCXrv8biYEDpT4imYNJ3GrS+MltGK4YGqeBLaTVz
+	d2Mevy8U=
+X-Gm-Gg: AZFdTZfAUhAxxM1F5wMs5E7FDx/LxT21WaXNZpdIefIoGyOQO4Hyhmbk20i2U92Xdrt
+	Ao8AgcPkFrO0WW7M5OUnwDAkIRfAvVjmqi+I88gKWwDfpBiZIqCkYzw8XbnwvoqFgUC88XiFFjW
+	f5lxeqcV6Op1JFWM/HgUwjypKBaFUbfDc1/B7qYWja1zMd8bz1h7TINmX1UBQj59cgsOtZ5BHuT
+	d67kEqP7REatLTD4/Ht4te4a7EKHCW+hUxXuMIf9lVBLJ35PiadWK8SQgmjbzD6AcBJF/aFbfB2
+	aL60zOOOCCklxBNXH07Cw0D+XIbUDuV4CiEdh679poVj8lvAjbL6ywfvaT/xTBp9PUmxx6aFmoq
+	7ivhxwb/0LeK2bKdAIzaxmY6MtYzowYl1BE4O3HrwPL1C7IOXWC6qFStrnmtqIrUPYXEeraIL/a
+	CCT9xpzNpMLT5S9ulkcl4qykM3lTe+cV7VjKquylvx7ls7YeACM7jYPxDFPYZOHsVJjGGdzMI/m
+	DOotDWXPP67IsmmuEHY9r0IWB9BykmLZ5bjJTy9vzJkSFyk4K5bWAwYQ4zaSRsIaCib4qW9zmly
+	FBxZQFoLq1xn/DEEMJz2gRHrDYFrYA2hqMLgMKpPdBi+M5wvU0aR1zhfC+fpuN5P56GccUsREdq
+	tZIXM9/X50gJOK8k=
+X-Received: by 2002:a17:90b:3911:b0:3b3:b8dc:5e0b with SMTP id 98e67ed59e1d1-3b95e47e418mr2139869a91.14.1797502103609;
+        Thu, 17 Dec 2026 02:08:23 -0800 (PST)
+Received: from shiro (p1780023-ipxg00e01sizuokaden.shizuoka.ocn.ne.jp. [153.207.120.23])
+        by smtp.googlemail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm7815531b3a.22.2026.12.17.02.08.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:08:10 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Richard Cheng <icheng@nvidia.com>
-Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
-	dave.jiang@intel.com, alison.schofield@intel.com,
-	vishal.l.verma@intel.com, djbw@kernel.org,
-	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org, yangxingui@huawei.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
-	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
-	qat-linux@intel.com, dmaengine@vger.kernel.org,
-	linux-media@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
-	linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
-	linux-staging@lists.linux.dev, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
-	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
-	kobak@nvidia.com
-Subject: Re: [PATCH v4 2/7] PCI: Propagate state restoration failures through
- function reset
-Message-ID: <ayO0ilvHXE2GxnY9@stanley.mountain>
-References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-3-icheng@nvidia.com>
+        Thu, 17 Dec 2026 02:08:23 -0800 (PST)
+From: Daniel Palmer <daniel@0x0f.com>
+To: w@1wt.eu,
+	linux@weissschuh.net
+Cc: linux-kernel@vger.kernel.org,
+	Daniel Palmer <daniel@0x0f.com>
+Subject: [PATCH] tools/nolibc: Add a subsection for the crt code
+Date: Thu, 17 Dec 2026 19:08:15 +0900
+Message-ID: <20261217100815.4117519-1-daniel@0x0f.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,25 +92,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-3-icheng@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 05:16:12PM +0800, Richard Cheng wrote:
-> A successful reset does not guarantee successful state restoration.
-> Currently, PCI function reset interfaces return only the reset result
-> and may report success even when state restoration fails.
-> 
-> Return the restoration error if the reset succeeded.
-> Preserve reset error even both operation fail.
+Each arch provides a little bit of entry code in asm to prepare entering
+_start_c() and jumping there.
 
-It's unclear what the motivation is for this.  Is this part of an
-incoming feature or does it fix a bug for users or is it just a
-correctness issue that doesn't have a known effect for runtime?
+Currently the compiler/linker/flags decide where _start_c() ends up in
+the final binary and that might be too far away for the entry code to
+reach it.
 
-I'm all in favour of correctness fixes, but the commit message
-should be a bit more clear.
+On SH _start_c() is no longer reachable once it's >4K away. M68K is less
+bad at >32K away. SH is the most problematic one as it's very easy to get
+_start_c() too far away even in small programs. Other archs might have
+their own limits but I didn't do an exhaustive search.
 
-regards,
-dan carpenter
+Define a subsection in .text for the crt code and put the entry code and
+_start_c() in there so they always end up close to each other unless you
+really try hard with the compiler/linker flags to force them apart.
+
+Suggested-by: Thomas Weissschuh <linux@weissschuh.net>
+Link: https://lore.kernel.org/lkml/20261022100159.525910-1-daniel@0x0f.com/
+Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+---
+
+Sorry for the delay on the follow up for this. I keep going back
+and checking if this is actually right or not and not actually sending it.
+
+This is a little spin on Thomas' idea to put the entry point and
+_start_c() into .text.sorted. From what I can tell we only need
+the "put it in a section" part and not the sorted part.
+
+I don't think this is perfect but it seems good enough for Quake on SH. :)
+
+ tools/include/nolibc/compiler.h | 12 ++++++++++--
+ tools/include/nolibc/crt.h      |  2 +-
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/tools/include/nolibc/compiler.h b/tools/include/nolibc/compiler.h
+index 375c45ce81c8..849d42f40982 100644
+--- a/tools/include/nolibc/compiler.h
++++ b/tools/include/nolibc/compiler.h
+@@ -21,11 +21,19 @@
+ #define __nolibc_aligned(alignment) __attribute__((aligned(alignment)))
+ #define __nolibc_aligned_as(type) __nolibc_aligned(__alignof__(type))
+ 
++/*
++ * This is a special section for entry code so that arch specific entry
++ * is always placed next to _start_c().
++ */
++#define __nolibc_entry_section ".text.nolibc_entry"
++#define __nolibc_entry __attribute__((section(__nolibc_entry_section)))
++
+ #if __nolibc_has_attribute(naked)
+-#  define __nolibc_entrypoint __attribute__((naked))
++#  define __nolibc_entrypoint __attribute__((naked, section(__nolibc_entry_section)))
+ #  define __nolibc_entrypoint_epilogue()
+ #else
+-#  define __nolibc_entrypoint __attribute__((optimize("Os", "omit-frame-pointer")))
++#  define __nolibc_entrypoint __attribute__((optimize("Os", "omit-frame-pointer"), \
++					     section(__nolibc_entry_section)))
+ #  define __nolibc_entrypoint_epilogue() __builtin_unreachable()
+ #endif /* __nolibc_has_attribute(naked) */
+ 
+diff --git a/tools/include/nolibc/crt.h b/tools/include/nolibc/crt.h
+index 714256228914..fd185cd875a8 100644
+--- a/tools/include/nolibc/crt.h
++++ b/tools/include/nolibc/crt.h
+@@ -50,7 +50,7 @@ char *__nolibc_program_invocation_short_name(char *long_name)
+ }
+ #endif /* NOLIBC_IGNORE_ERRNO */
+ 
+-void _start_c(long *sp);
++void _start_c(long *sp) __nolibc_entry;
+ __attribute__((weak,used)) __nolibc_no_sanitize_undefined __nolibc_no_stack_protector
+ void _start_c(long *sp)
+ {
+-- 
+2.55.0
 
