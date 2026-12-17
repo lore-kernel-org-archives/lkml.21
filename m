@@ -1,93 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519021;
-	b=SS9Ky2lfr/Pu/QkRN5GhKP/bdZufw5PLqrQhEs8Xt0VDuAr4KITNa1adkA3k05eW1OO/
-	 hhzYta/yIXgbUEddZAFeUEaEdyz2XeGWbAclZTY93ElB1QSpOpM2VMSdOlIz3InBUZXOW
-	 sBt9Ab9/vunShbDQHe94H5nE/t5NIA+fLGkp0Ghw6gyvLAxN4Gw76eIWFwM0i2m6oswmU
-	 0t+IND4W8DGhr7xMoVtO3aZwdgiDAUaFKu+McrWqZ4M4UnHd1M8Aw3TB/V4LhBbr+I50/
-	 Ei3eOZcqcOUdz8FArtwbgGCdhsUp6SZMme0JjjY076L/wvNndHa1O4VD/72IKotkXjQ==
+	t=1797519068;
+	b=3EP3CK0G9VrEspzCg6FdZQygpRWTK9WCMf3CZopqAS1dvuondZUGU85ei5cIUhzdkX6W
+	 RLVwaBGvLch824mLtvdqBrNyqZ7qmD7GDnGQEgjw9KslHgfPXm8hY/K6Th7oyTgWgZPjQ
+	 Vx+/MHigVVZNPpwOKvSQ2PNu+Ov6UTD00hPN80bkI6Mh0mByXr2t95ipeZRjw72aunrjq
+	 t7nI+cwREDA6coDCB2Y41QtHKRs+sYRWrEzVPo34FYAxUrbl8hhTp/n9kD0lkLQMx+XyJ
+	 8lt0wbWEj0a5sLAltusp9OyMw+3DZWa9efj5pr0MIrSbR4aPN+qzw6eJalDwNTqi/iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519021;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
-	b=orD6DeC88HjD5Gg8g47hpAPkFU0hhU4sQ+obMezYnaZN2DSYEiVAW19+2CtNfistz6jK
-	 V2ahl9OwxUfoFpPKhYrCVqbPLtyyhpYKfeu3ia6S/ymwz6qhLF3M+a6FCxrlNmJ/6H3k7
-	 rL+b6rbZ/M/re01sQyriLI61wiRSKrXx8gh+uSShbC26HwKmDxQ4H9i/SmXK6FUI4++jC
-	 G2nhXtqklVhWCuxTGQOSz8twJGkzfKNl8kEYAHf5K4IY45JsLtwiq+vIC536+NVU8JFvp
-	 IEGg2S+UZP2+6gNZabAm7JLYquQEtA7iIvG6XgojV7zXXvsNm8Zl4yHPlePU3PNdkLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519068;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:Message-ID:
+	 References:X-Pmail-ID:From:To:Cc:Subject:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=Scw1WHCOY8nlH+cdWl4laQrQwMeY1x87sP+GMYRrleo=;
+	b=DguFMid5FMtz5X4/Ak4cc4WaBkmkzztP2MP6cUH4IBQ69VY8xBRnyYBCPo2pgUavL6kQ
+	 LqJWEdOt3+BvCoHdvRqh4qCrkilhMozr4mJuTSuKiOYsAeDfS5oVuLigY9glX51K27mem
+	 XqacRPSm1h4U3n7+Y0+/2sbt6vsmUT17nKnTutsT5kntr7Uj8ZKEUJJT1KiFpOjVbyLTl
+	 nk3vW4qiTBhHvJSym1NFCdttln4YpBgIWK9SWGphPjNlrySjuVAbGMusdjWYni1a4UBqh
+	 ONNpn2/Yr2pD/wGUwUj4i7440TimToxfxIWPjRO6MWRp8CRjUNebCVpehEAYh0WE+Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBATurrb;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=brar.si;
+	spf=pass smtp.mailfrom=rsend.brar.si;
+	dkim=pass header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=NEZD7dck;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=CZtHp8AI;
+	arc=none smtp.remote-ip=23.251.234.52
+Received: from e234-52.smtp-out.ap-northeast-1.amazonses.com (e234-52.smtp-out.ap-northeast-1.amazonses.com [23.251.234.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9AB606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B9AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB627606A31D;
+	Thu, 17 Dec 2026 14:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB627606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=brar.si
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.brar.si
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBATurrb
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a4e434818so1119319eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:50:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797519019; x=1798123819; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
-        b=kBATurrbkEPSEVRNvOk8QzK4O0APg5zsGBQFgVtKc/+c4BZpP/yrVZW+N1sxDGnTlK
-         cYzC2LW2uwGlTVyAu3kntzcLWlR0qBSmaS1EmucnB/NCSxz3jxeTtRULf8gq3hSsbgWR
-         70uOs89kOLSTJAxFvcyaoxTbyzVnjQbZiyEGmJ7UASkcrEjh9QqWVuBbXGKKzVA6vI+n
-         F7Bi/lugrnHV6twsTfTQClQ36sJ4gxgIo/L5YskvRkusxB6REYkkNfOxyMuDECqbJdK1
-         RRFWb+iFJLKpR8chTNwFZA15m9mx4mGTd40b5R+o3EldYrMpfu2owhv6bybuFvJCNEuF
-         PAsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519019; x=1798123819;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
-        b=bIeFoUpPaE3E/OlYL/H7KrajctjBVZgIsXrQOE24cNIhy0zz3W72I2bE3n4iHOM7Rs
-         xhlfwIxiMZGZregqUDwreHF7Y+WJLf7HNpvRr6dItgQNP/cQWJv4n9D9m35IgvfSe7XO
-         ROvA4Mepx+lCmhxj72ulPMV5xd077m8xZTJ/Bk2ciD3C9HAVW9JKcfpVBboOtvaspt8G
-         M3Y11AJa0x1011lHeQRE1vnqp0s/I7lcNLEKgYmxaaRxqeqVqxjt+4avfM0Rp69Q+O1S
-         dul9sb+DvHAufTrfRDZs98v8g1kNI2nlLFY2ziZZS8z97mE4kAja5a/OIlBc3bh2Up80
-         /Vww==
-X-Forwarded-Encrypted: i=1; AL+hErGjlScA1ISlc/Xwoi5ONm6/N715WKP9KCL8PbvzFTCIk29QR7GNbf8ZfOg+e4l9sFYqb+sucB/Q8KBAy8E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+aojl3GP/AOqFlR2f3tjx2mKOaG+NNvQWDmnWteCxd2MejGWJ
-	FOCf0QuFbFYEHNFZBJRAnFHW8hB6JJh4Ae23ktaA0ygMmjD0MzGBSVAZK57cEzPOjcQ=
-X-Gm-Gg: AZFdTZfgJDb4afsVpJmsd8Au1dBV2KNjPo6tTlQKH/rRx/UBNH8zWXf1UbuIVpB6jyy
-	/P7vbtei9AEa45MpPmWqTM35+Pzm7QXCV+teIMNvN71NGAzus9e7Jrq4F8obbBhQ4+9BWhPVV4q
-	7b9VkbByusZGdbfv84zFPIK5LKUe0Xis6s9jz8KOZMSA6/jWdexzjgo5elItqjLObRSI1X4zCPH
-	x3Z6wm0besfiovMjYmWWAGY5gfQk4eyRwXy6LBGegIP0bEY8JBLOiq90A0cHR+Jjpvg+6/RMvpl
-	lwgnphtgil5AePI9pauFlH+HX7iJuDKnGjESvHwuHNvM76c3tRWlT+hRVgQsqEPrfdzVhtGsAM+
-	pOsK5Dk4wtot0nXeeovlHqM7kNejTrxoabDC9HDznVRW4gQHknshI9GsN2krhKQmI2upB1c69/n
-	ItDkBO7vLT97RCgXX1sQd/4QMSVfmcQxF7wimpFbAZWgjya3CVl82g6HYmB3ZAhvcF0F53OZQCN
-	XhuBp+RE7Rq5cmSnYgluo1iO+j7TzaGSKIq8JLCYtu/+J0rs9hABCY9CY4vSllRD4sa8H/bjX9h
-	A8h6dGgP7PFG6oCsBfLmP8AgNmHyXmuITCcFW2Z8et4CNi1FHVcjZzqKBQM=
-X-Received: by 2002:a05:693c:63d2:b0:386:bd8:7abb with SMTP id 5a478bee46e88-38a6590981amr3226303eec.11.1797519019081;
-        Thu, 17 Dec 2026 06:50:19 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ca5a3sm19350746eec.4.2026.12.17.06.50.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:50:18 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] usb: gadget: max3420_udc: do not hold spinlock across kthread_stop()
-Date: Thu, 17 Dec 2026 22:50:11 +0800
-Message-Id: <20261217145011.3934863-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=NEZD7dck;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=CZtHp8AI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=brar.si; t=1797519066;
+	h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=JmyABWfhAfHsS2T5BcZPhrHeORFIX66cAP79QmL2pac=;
+	b=NEZD7dckC8fnjgsilnQBsNTp7EfzHGvxAhT9hsb0b3EU8FcdA81dAQtBqe9nm9A6
+	sZH390tiBixrWrBQqGhGAkhHojWaou1xyCwctcSKWQCIjil+p8Etj3EJ9KiXvDVUWPw
+	8kQl7dXclOFU5MHc38QOtrPxIE2Fhum3cAiWgwNI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797519066;
+	h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=JmyABWfhAfHsS2T5BcZPhrHeORFIX66cAP79QmL2pac=;
+	b=CZtHp8AIL0RqtJvih1Wcsw7D1PdG8WyZ6IONVott7rVxbxU0rir25uY2602j8oox
+	+cwOnmDxPkksgGaPZ5cLt2ldSIgv5g9Dzy27+mAtEipapdY1Gi37J2rk1N0C5R0HjFu
+	THRdvNtoT+WCdyE5KcWNYfJOPMwYzDy8cnwbJlSU=
+In-Reply-To: <179748988753.16237.6395546553084742552.b4-reply@b4>
+Message-ID: <010601a2847c4482-197b80f7-9287-4dbf-9648-33b410b646fe-000000@ap-northeast-1.amazonses.com>
+References: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
+ <20261216-dispcc-sm7250-v2-1-ce189b9695a8@brar.si>
+ <179748988753.16237.6395546553084742552.b4-reply@b4>
+X-Pmail-ID: <1797519065794.2513333d816b@brar.si>
+From: Ishu Brar <patches@brar.si>
+To: krzk@kernel.org
+Cc: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	david@mainlining.org, adrian@travitia.xyz, 
+	taniya.das@oss.qualcomm.com, danila@mainlining.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: clock: qcom,sm7150-dispcc: Add
+ SM7250
+Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 14:51:06 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,53 +77,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.5YL5VvZ+qZ0e19wo5UdMspzrKjMAjMWs/SlfuwHJq77JVCQWpVGwyETo7FaXf+sztO4bYMxF6WHssrYHSY+K7X2T1EZhOskwm44pQQStdKG0Jdj3d5ybzIXFkMTcPBXllY63oWIrFhJN26LFqLzTuHiXuqj9UCHxIuFhxi7IM0GCfceBHtKocmWdFsR9dK9X:1.ap-northeast-1.TOS0vxEE3Ar6ai29fkp2i/jb+l2iigajCGeLfF7S3sk=:AmazonSES
+X-SES-Outgoing: 2026.12.17-23.251.234.52
 
-max3420_remove() holds spin_lock_irqsave(&udc->lock, flags) across
-kthread_stop(udc->thread_task). kthread_stop() sleeps waiting for the
-thread to exit, and max3420_thread() itself acquires udc->lock, causing
-a sleeping-in-atomic bug and a potential deadlock on driver removal:
-
-  BUG: sleeping function called from invalid context at
-  kernel/sched/completion.c:116
-  in_atomic(): 1, irqs_disabled(): 1, non_block: 0
-  preempt_count: 1, expected: 0
-  Call Trace:
-   __might_resched+0x13f/0x250
-   __wait_for_common+0x3f/0x200
-   kthread_stop+0x80/0x220
-   max3420_remove+0x32/0x50 [max3420_udc]
-
-Remove the spinlock around kthread_stop().
-
-Fixes: 48ba02b2e2b1 ("usb: gadget: add udc driver for max3420")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- drivers/usb/gadget/udc/max3420_udc.c | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/drivers/usb/gadget/udc/max3420_udc.c b/drivers/usb/gadget/udc/max3420_udc.c
-index 6dbea43022a7e3..4779d9c74d5510 100644
---- a/drivers/usb/gadget/udc/max3420_udc.c
-+++ b/drivers/usb/gadget/udc/max3420_udc.c
-@@ -1296,15 +1296,10 @@ static int max3420_probe(struct spi_device *spi)
- static void max3420_remove(struct spi_device *spi)
- {
- 	struct max3420_udc *udc = spi_get_drvdata(spi);
--	unsigned long flags;
- 
- 	usb_del_gadget_udc(&udc->gadget);
- 
--	spin_lock_irqsave(&udc->lock, flags);
--
- 	kthread_stop(udc->thread_task);
--
--	spin_unlock_irqrestore(&udc->lock, flags);
- }
- 
- static const struct of_device_id max3420_udc_of_match[] = {
--- 
-2.34.1
+On Thu, 17 Dec 2026 07:44:47 +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-16 21:38 +0530, Ishu Brar wrote:
+>> Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
+>> (Snapdragon 765/765G/768G) to the SM7150 schema. It has the same register
+>> layout, input clocks, power domain and clock, reset and GDSC indices as
+>> SM7150, so the existing header is reused.
+>
+> If it has the same register layout, then the same clocks, no? Why
+> devices are not compatible then? There must be some differences.
+>
+> Best regards,
+> Krzysztof
+>
+> -- 
+> Krzysztof Kozlowski <krzk@kernel.org>
 
 
+Clock, reset and GDSC ids are same, RCG and branch offsets too, but
+PLL is not. SM7150 has Fabia PLL, SM7250 has Lucid PLL, these have
+different register layout and config, so SM7150 driver can not program
+it. PLL also runs at different rate (1035 MHz, not 860 MHz), so MDP and
+rotator frequency tables differ.
+
+"same register layout" in commit message is wrong, Sorry for that. 
+
+Thanks,
+Ishu Brar
