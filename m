@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.70
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797504861;
-	b=tqybaCxibfbA8VsdP8xiIJiZkkKXH7sz807P1z8+nEKhcZbNwYfJdKTIv30WhR/qzlB/
-	 DR/DQOi23Xqt82bIVRgle/Dp/n6QWtV+mVknQAZ1M/y/RXFyXWoaXHRJbo3ov/mdONlIj
-	 BQvxKDfG+F89Ys/mqin1XwjtekrpC5meKoZ9hTue7eUbrVoLW2LrgFNIEnQzb6i+HBfQH
-	 4IXfejchsHnU8H1aqMqAwaiwsn7/dX5j5ll7pH4+o3sVaLsM14Ybelvt6qcuKDQn6sJ3q
-	 ycGruMgV6PXiN3rVX0TDPHBsEeTQ02aiDW8y5OqVzlvgDi01G0QAIV6xS1KwlX4CdPQ==
+	t=1797504922;
+	b=mE2BEdyMrz3xD5z2Oy0+b3TAqewRxffU3xiou07HhbNwD4agO9MfaRH+2Qf6vQNyEitD
+	 CfkeXlZ09l/OdrQXuvSuHermb3NMi4juf5B6bt/Uu4dmC5Xv01mcuKTc0JT6dJCY6gRPW
+	 pMBnm0QdNral54GvXXCn0Ra6Dd5s1pgEkp95MOiuP4KZ7P+7S8IZDm8U6Pdjyvh7bvRN3
+	 ZpcPmCaXTXynogxmSl8FjMIPNhieUb0o0cVQH9nysh/8qCUNXHaY/Pl8WXuG61vSZjVMW
+	 jWqz5tUd8dZ9Z93kP+dv226ZXIWzMhrfcPPNZEqs6O4oYCySmPtAYq7KQQHdyWzaKaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504861;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504922;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MJ0j7oiCuDI0OlU8nSVkDSldjM2EhtGs420iGHT/o/c=;
-	b=CKl6huAnj1A1Xqd9Z5wCGcUWjLVEGyxusgnnYjiSkszP+egc8uqvlMNAw35fwv0I1wrL
-	 plQVIBCPVMCmqynGvVnzu9xukSKq++y3+KmQIGsH61WKGkMDxy8LmBGoTu7edqcdNV+Fn
-	 OGwjY0OFj2EJwObjoXXS27+BgdClS5zR8sFQl+IrUi6LCTdpyGb0SjlIERzZCq+4pl4NU
-	 2UIkWsrXTQOmZKtmvC6GuesuhAi3K1CdVX96W4KbW4MATW1XIRmPIUrkmPMrYLGGKr1e8
-	 xWt5dlhhr4PVcgdlwF906mvokNI0x76024B5iv2nRupyOZbA6P/g7AZT6B847K/SZGA==
+	bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+	b=qiRkRv1EE+IXxoXQnKJjAY2i8DcHrP5zxUbzgVs58xDosOQTeA7BsiCbUxiFzil5L4fo
+	 ilkbuEFlh27ZsKmGVhlDsy+mmDvLy2XnhEumQ5cvt2Um7RhUd6X/r3ltWCCLR7j3UBv3k
+	 DoZIbqLBVoOqWYzvOBUcE/kn3dCZe2NTC0gMyNOR5s9QrsjeppHvk20i6lvTEgPF3HFm9
+	 ztg3Cuq039RvPYMRXTGcyYd2GgOxRnQfBZlqInBRPdeqEHmaRVz2Zk4U9G59Px8TNl+QO
+	 niWb08qytD2Ec1SvpBSizm9KitTf0P4Ex/ZlniRXh/PUP0ja3ocWp7XEGsdQxDTy+dQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gW33N2CW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.70
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011070.outbound.protection.outlook.com [40.107.208.70])
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ta4xe8Zv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.14
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011014.outbound.protection.outlook.com [52.103.66.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD50606A31D;
-	Thu, 17 Dec 2026 10:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD50606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5136F606A31D;
+	Thu, 17 Dec 2026 10:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5136F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gW33N2CW
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ta4xe8Zv
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ENm07fu6MrNC36LjN/wyokcIgz5srNL/VnhgZqU47zPxxH06U6DaWxe85jdmSaNmPQoOXW4rIbeA0fMazc+XOXmkPwOOPv/TdBYJ2IirZbVpUSfsDdk3gH8tzxZvpOQ+Pxk7DNrTqB0JNQH1zAEKfw7Xwrc3HMTfLrpP4RultqLin1G2zFotpgEjeGEETBiJj67XSkyh9OQAHXrgoicdp+k+bYUeh1/0FjE3c65is0/2vANh6ut0BbtfmXDKtTADSLdJiH0wWvzGRu5ERIMUkAnLo6mseBoA5a8kOraMqT7xWCJSc0V6gW0SArefE42eUblmABCD4FIEPzxrQmh/CA==
+ b=QD2jjqhtHQX8cMVn6tfahEbSIqd2fn+LbUbKoxJ0QBZgfmk/g7tTjO/7n+n8Q6QVvqSav7DvM6TfRS5L/CYp5813CxgLOtxrHeAfq+TpoEVX07c0PwWXiQn4eijHMhLXKel4uyPuI4bkWyLHY6s61yyy+Z37TIFyJtZcFyEV4G3yLpCV8lDFp2zDBVVctn+rC22CgzZ2Fl75HNB5yaeBkBwmuG9E0A4M2/dQdY1vbLN3b3Mf+gJWIuAZDt3VosHFCFUJr2DA5NYbFjTh0OTruaQpJqFlrxrQ/Sj/UvXO/q5lnXMedQD9ZrY0nkSyHwdgOu+lEmYIWNN29F5sXukfJg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MJ0j7oiCuDI0OlU8nSVkDSldjM2EhtGs420iGHT/o/c=;
- b=FPmPtvm0uB7BosTFIMSi3Yh9R50o3CV5LRCiJhoGlkFqlPsGlJBaLr4+tXPu7bdQJNwxaudHpEC5epI7DtqyQRrb5Wee1+KwvABjFwU+bQ/YNUzKH32BfEUa3iR9G2fFl1rfKj5nsH7Z4TXwQLKH21OBmyZigy0mgIy2+AS0nXDPhp20qz0UWZCG8CpPSXCoAhRAMUm9ylBxdi6r0Nw2/jBMuNn1UzAM3dVY2LvA0GH8nXQBalvVQMV6NcRpHGDTHH67eW5mSpu7pD+SBMuZGEXq4K26mpXuhchQTQXfPuqex2dxcHj885GCEQljFhMVsX7JeY+VanxjixjQ9E3n9A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+ b=IxO7vXZkKdcemqlg0IX04VSHQTO/LSS2GoLDFm8+e6sZlInYRgDV//WJZg2/IJhzTlGQIXMrO5q/TE19W0JQBuSug5l90GVGMrLJePI9+i9TI0ub7h5kVK1Wb3q6Ry4Cxac0CF8+vp80Q26tHRNvX4ViOFbZg2GkHu110y2cBPdRKQ5cS+dwm9vw+woGIH3QE3Iu9rZYHCVYNyaIma3aqPIsURZ0qFNxwi5S+R1+a4/ZnZLoXB5eY9F8GITrRukzclCAUIdqNQqvwAxhGHOLI48Q57YHZQbshCvkG8PrIF9VJi+LhZndIaDx9Tf+fpPdzk9Ebb2bhs7VIXtT8PwxdQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MJ0j7oiCuDI0OlU8nSVkDSldjM2EhtGs420iGHT/o/c=;
- b=gW33N2CWVOBKTYQC9aAKy8YUuAbizudNVOEWf8db2HNJYcaJlG98Ttrz6APy0leeKq8VYgif9vxeLvkr1ZU82msrX9QkbvD/Rso56bBrtuAFbAmObX6qBOmqcv0XDmt13MTPU/k5QggPMBToPyBo77II2/ZFjtlScGnS05DOOHqO6v1GM4cJ8KRNK92CcNLLu1RuQrcCS8FrNnlBnUtX7fnsyZ/65/zU4pcnfoumClTJ/bXzHyaHj2ggnXlB9P63QTXVEop1WSph8A3gXQDzPbyS5WDGlqC0XNXAc21yDAtFK0QZLmW3b2lb2TIE0/de0ET8Hc/gXkmEf/xPolbh6w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
- by IA1PR12MB8520.namprd12.prod.outlook.com (2603:10b6:208:44d::5) with
+ bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+ b=ta4xe8Zv5eg+n7gKp0FmsO3uLsBORjsTESs9HRVwLrBGbcHv5Pawi3axVqnN5NjCnldm4D5KEoRWEE/hlw+Kyyj6U3DZlMpKhgpHeR1ZOnH0Sl4Sr/deP9uhm8BZFFBBpJCZvlPVdkcSQSKilEwprg3vmYWOZ+NYFFy0HHIsTCQmPB5XFADbrzu7g98QT3otc1t8JONwgA0k8fR6UyPCZZt6v77F+r+26jCYYMa+Yi3p+bz4dsBF8ZSftxnf2yc+d6YUx6cPvpOyaYJFphwT9/TAlCVYz5pYwpVhjzvW5ggsWT127T3S/MOHDiMQafH0CoAxGKoGjJeGEc5e+zJvjA==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OS3PR01MB10280.jpnprd01.prod.outlook.com (2603:1096:604:1e1::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 10:54:17 +0000
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 10:54:17 +0000
-Message-ID: <57814ccb-93d3-457d-993a-66f9d9838a94@nvidia.com>
-Date: Thu, 17 Dec 2026 12:54:12 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V5 5/5] net/mlx5: nodnic: Add health monitoring
-To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, cjubran@nvidia.com, gal@nvidia.com,
- linux-kernel@vger.kernel.org, horms@kernel.org, mbloch@nvidia.com,
- saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com
-References: <20261214094222.264902-6-tariqt@nvidia.com>
- <179741428574.3136.7245570161047477687@kernel.org>
-Content-Language: en-US
-From: Shahar Shitrit <shshitrit@nvidia.com>
-In-Reply-To: <179741428574.3136.7245570161047477687@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TLZP290CA0006.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::16) To BL0PR12MB5505.namprd12.prod.outlook.com
- (2603:10b6:208:1ce::7)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 10:55:15 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 10:55:15 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: =?us-ascii?Q?Re:_[PATCH_net_v2]_vhost=5Fnet:_make_the_XDP_batch?=
+	=?us-ascii?Q?_path_drop_bad_TX_packets_like_sendmsg()?=
+Message-ID:
+ <OS3PR01MB10251111A97DD5EE5707BD336E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <mst@redhat.com>
+Cc: <yanhaishuang@cmss.chinamobile.com>, <jasowangio@gmail.com>, 
+	<eperezma@redhat.com>, <davem@davemloft.net>, 
+	<edumazet@kernel.org>, <kuba@kernel.org>, 
+	<pabeni@redhat.com>, <horms@kernel.org>, 
+	<willemb@google.com>, <wangyunjian@huawei.com>, 
+	<zhaogongyi@bytedance.com>, <kvm@vger.kernel.org>, 
+	<virtualization@lists.linux.dev>, <netdev@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+In-Reply-To: <20261217040410-mutt-send-email-mst@kernel.org>
+References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+	<20261217040410-mutt-send-email-mst@kernel.org>
+Date: Thu, 17 Dec 2026 10:55:10 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TPYP295CA0045.TWNP295.PROD.OUTLOOK.COM (2603:1096:7d0:7::6)
+ To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <69d1d2c7-77e4-4d16-95f9-c3846fcc5c8a@milk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,270 +102,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|IA1PR12MB8520:EE_
-X-MS-Office365-Filtering-Correlation-Id: f937902b-510e-4ad3-222a-08df5c2c1894
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS3PR01MB10280:EE_
+X-MS-Office365-Filtering-Correlation-Id: 46552920-4df0-4a56-eb56-08df5c2c3b7a
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|7416014|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261026140227099003|261021135927099003|261028144727099003|261022075727099003|261026121527099003|261102123227099003|261009223027099003|6133799003|11063799006|4143699003|5023799004|56012099006;
+	BCL:0;ARA:14566002|24021099003|55001999006|15080799012|25010399006|51005399006|4140399003|5072599009|8060799015|6090799003|23021999003|22091999003|24121999003|25031999004|19110799012|1602099012|40105399003|10035399007|440099028|4302099013|3412199025;
 X-Microsoft-Antispam-Message-Info:
-	G4o1CX39aCt5ewVUl7EgAGDL4nSiN08+qQUgPxS0xSYk7mKGdOwGrDXH9fKvJbXpzidNH3Bcyuzqev6vafeGi5SV3giO7HJJy698771ERqV3WYHl3Q3ecOvzgum97aBGcMysKQ0z/TBbG6oFcfEp3vAZWpKZc3P1iGU/9d12Xf30IsoCDMRuhbLafOIaU0IpI0a858GNxsn+GMbbcF3gx3TUqjbE2k+uLh83NC/ygbwMXai2ORAQuiUr9MDj9hJa3Gf0QzNig2UGzQUBCaRkZA+1fPG1oHL4DNjJTVikHHvVzXfZGzyQyli2Z1ZLZ5Njdb2dy3VTD/Rk+r8Hb/8gYG6SDnXDRpcRvLz1KrfUiUAwhrUvH/gdO7lx33h4E4eIQAeKwveVjQPs5Qk9G+iAke1HP0REXHqR5beLWOGPvaUGd4HuNYkGJonEM7+MdcA6WU3mJX6LQI8cJlzzQAI3dofqE4IbebqrQ3nyc7LUhwJPO35xv/D522ruQ0V4lxkbgKLM2S8b2MCnpq5VlK8mBl58G+V4QRQmk7tbko/USwq+bJQJj+4ya36uk7F8Nf8oha63F738IvaFvoLwmrazNiLt7e0l675peckAPqYR6E8JCxbaJEDddJNHQGZRdTk128PK5VdgWA3Y/PGhtZOtrPBGIZPpDnEOouNJlt6SB4E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(7416014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261026140227099003)(261021135927099003)(261028144727099003)(261022075727099003)(261026121527099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(5023799004)(56012099006);DIR:OUT;SFP:1101;
+	=?utf-8?B?Q1lkcGRPeno2d1VxUVNZRzlYbUVnNlYwdHF0cEVxcTRjaVlTT1FRRFVBcER0?=
+ =?utf-8?B?VlF0RlVJRCtpYThnWE5YS3RsNFYxOTVPL2xHaUV5bkRzbHl5M3UvbXk0MC9O?=
+ =?utf-8?B?aG1EcnM2aVBRY01obGMxMCttdUh4dkdXMFJRZDJxS2kwZVRqMXN5UnFJQmZI?=
+ =?utf-8?B?M1JaMVFvN3ZialJzdC8rdDFLRFFtWi9Jam1LNnZ4T0lFRnErczZjaTdla3dn?=
+ =?utf-8?B?Qm1HVDJaQzQxT2xYMmxJNGQ1Vnc4UWtHeHkxOHF4T21SVjBrSFlxS3k0dTJP?=
+ =?utf-8?B?alpQMUQ4aGVibm5PUG1TRUNtQ0NIRFY3QjJuaWxETmR6akt5UkZRditqdHh3?=
+ =?utf-8?B?M2lhcTlSZExUV09IS0hIMXRONWZpS3IydTBQQitGc2E5UzZRV1QwZVowc0ZW?=
+ =?utf-8?B?dGVNZXA3bjVKYUdYQ1FVcXZQUUg1MWV5SHUzN2Y0VjAyRXZEWEcraUR1cXBH?=
+ =?utf-8?B?amZVUXAzVnUvaDJBZ1BsUzhNQTNHUEFpTG4xMEdZOXNZN2htcW1PL3RUOEVx?=
+ =?utf-8?B?RHhTMjBqUUxxeDN3MXJHQ0w0VWliNXVjZlo3RmY1NzZBUm5mS29Ha1pRZUJ6?=
+ =?utf-8?B?OS9vSEh1RmJrbHltZUlFVExDdEU2c0UwcVB3aHpqZ05qV3pxZjAwd3c1elVS?=
+ =?utf-8?B?VmlkRGQyMlZ4clhZL3dzSUpzRDlXWXRybG1oTUE1UUJRS2V0ZGdWSURJQS9x?=
+ =?utf-8?B?UkE1UC96MTVlb0svTHlWMWJGNG1GU0ZLNmRvMFpNNDE4Y1hBZmd1T1l5WW1G?=
+ =?utf-8?B?K3o4RENtRmppaHcrTTVNZmcvWkYzcFF0OUpEa3JXZndrVnF2OVR1WEUxNm93?=
+ =?utf-8?B?d3ZiNlJSd1o4SUhkZUJTM01iSmc5N1p0Z1VoYmhqR0I3b1l1K240NUZzUTV0?=
+ =?utf-8?B?MFlyL0xJNE0xTU1MR2V4RlBzamN0RHozS1pPeGNHMzV6cVhQbnBLYmJyMjVk?=
+ =?utf-8?B?TFdVYWdtaW9yRXRkaE9yUC9iS2pPMS82QkFtSE5mYlVaQUVzTTBrM1krem5j?=
+ =?utf-8?B?eHJUc1RhZlg5bTZtdUFlNkV4U0Mrc2Ixb0JLb1F0WlhqZkUwOSsvb0Y0VGVJ?=
+ =?utf-8?B?SjFpSVRHSHV0bkVXbUsyMWxmME1GcXlpYUdUU0NIR3pHVVN1aW0zeWdFOUpO?=
+ =?utf-8?B?UUlqYXZzR0M0MUtKZGxGay9JMEk4b2tNMlFoYm04NjNPQUFRUE85TEd4bmZI?=
+ =?utf-8?B?REtZejcwUHplQW1WZDNqYUVhbW9vRjdnZEdXb3phQSt6elRQck4rK0FISFdm?=
+ =?utf-8?B?cU9NYXJ0TGVkc2I5ck9RTmdBTXhHWnVYVVc0NUx4cjdxY3ZnZW1hckVhVHNM?=
+ =?utf-8?B?OHBWaUFocHRhZU14K25nVU1ETTJkTy9tZk55cjNtYTJvL1ZmMHJ2Mk9BblNG?=
+ =?utf-8?B?dFVZRUxrMU43SWlWQUp4cVBRWlIzSzJNQ1JBQlZPZUtydHBGR2tKTXkyWnpQ?=
+ =?utf-8?B?c3FPOWtOZmtOdWJlSGJxKzFPK0tQMjNOSTIrV2Rjanh6MnZ2NDhYRHhSUFNp?=
+ =?utf-8?Q?KguRWiIvCCXB6nkv7SekiFuGcxq?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TlljQVptK25wUnhRcXQ4aWNWMGFSTWVqcExwSk1la1QzNWVEbGxYY2Q5anNm?=
- =?utf-8?B?d25aRW1RYXRDQmx6c1JpWVRyNkcydFF4VC8vZnNRSWg4SUovZVY4Q0VtNkYw?=
- =?utf-8?B?NGZ2WGhMWno2QlNyZ3VOTjJueTlXSlh5QkNIMExURjZtSXVPYUI3OWRxaEtE?=
- =?utf-8?B?OWFsVVI3WERsUy9NRStTWmlRM2Z6N0VnSFNpN3ltY3NDY2ZDOE5iVGlVMHk0?=
- =?utf-8?B?cDdXTVhHRHdCNXp4NExwUG0vMWVCRXFscU8yWW00ZW45WlBhbXRxTUlnUjVq?=
- =?utf-8?B?V1FpY2xmWFI0ODJVTG1IeFdXSmh4QjZhS0k1czY5SEd6dk5BM3RRTHZ5OWdP?=
- =?utf-8?B?a2lkdkJkcWcwTncvN1U0NGlrWVlTZUEyK1ZIRkZSMzhvR2VMYmFBd3NUSG1x?=
- =?utf-8?B?MmQ2QTdRR1U5bkR0Z3RCT0tDL0thM1FlRjdEQWkwUzNVWEVXNjZUVWlRb2p2?=
- =?utf-8?B?YlFlZDJyL2Qwc20yeWVVSWJaQXlzUFIyYkdBQlR1SVlialhWOXlFU09QNExl?=
- =?utf-8?B?dW12c2xiYzlDU1NRRGdJU0hRS2w3cFA1RkpxWENyajh2SUc4dVY4bzQ2K25v?=
- =?utf-8?B?ZHc2NjdORHNWbWx4NmEvWGpqN094NzVINi9KM1paMVcxdEVMRjloQlMxQ040?=
- =?utf-8?B?U25OTE10c1d2QmVoY1hBRWl5RXUyQnFibWhrREc0YXlKRytPK04vd2c0V05I?=
- =?utf-8?B?ZGJJemdsdDFMYUNUR3VJeWhxMTd2Z3NiV3FrY2N3dnpFWnVhV0V2cytXU2NQ?=
- =?utf-8?B?K216ZFBmV1lVeVZQRVRyUmFtZTFEdDJaSldvdFp1a1VHNW5CU0l5WFVoTW5v?=
- =?utf-8?B?c2xrdUhaeFBDYlAvc1VubFphSTJSaVZwK3BnSVZiZSt1QmkxejNhTzlSV1dI?=
- =?utf-8?B?NUdsOXlPODRHNEdpSmVZVklsU3ZsR1ZrMUNvTHI2eXhjVVhrRE5rWDJyS0Zm?=
- =?utf-8?B?V3NMM1UxdElFenc3S1hlSTZnbFo3akpabk5xem90Mi9USkF0VUFDbDhsSlpw?=
- =?utf-8?B?ei9IQ1VJZG9LdlVCS3NwUkFTN0FmaEprcG13NFlIeHhaeTBmZ1F2R1k3ZEhD?=
- =?utf-8?B?UmE5RDVEb043NGJtLzJxZjRBSDBuKzVaYmVrSVBTKzlBd3U4UEs0dDI4RWgy?=
- =?utf-8?B?N3hXRjJ6Y0RmZzZ3UnlwL3RuREZKWGxONUtUVjUxN1JlZjVCaEVuV1N4bmJM?=
- =?utf-8?B?UFhGTlFtZWpmV1BpRm0zbW5kb1FTWWw5bmpiblgxM2N3bnFvQm1NMGR0VDRD?=
- =?utf-8?B?RzZka2NqdzdHZ1A5MGhDSlJRSkIrNDBWVkxoV0ZLUTVxRmNYRThIc3JvOXFL?=
- =?utf-8?B?NmFWYm5yQWdPZytWekxvR0dnWmVtZm9sRGM3aDBJc3ZKcmJZNUJvNEs3V1d4?=
- =?utf-8?B?eU9HdjVucDlMZWZHZ1VGZXcrZ0xMNU5CUlpzYlc5dHFDanViblphdkl1MTU3?=
- =?utf-8?B?NVAydFpRQXp3NXRmN1hrSHk5R25XeTVPL1MvYU5Sd3hVenpZTFc0ZlhtV3N2?=
- =?utf-8?B?K3R5dW04OFNsdzF5QldOZ1ZUeXRaMDhrenY0eXU2dk5JRldjVmZxNC8wdmxD?=
- =?utf-8?B?d2ovZmV3cXlUWko2Kzc2QVhVaktialVobEpESmNWMUhKQUdIcnM0MFQrK0l1?=
- =?utf-8?B?RjUvVVV6ZzJLa3JsUlNIMWNiZWowN2lNQ3lsVkw0bmRMaE1GN2d1anRXOHBh?=
- =?utf-8?B?dFhMRmt6WThZS1BsRU1Vc1VHcHQ3eFlkWVNTTndvVG9OUlhUZ3hONjFCL3Nl?=
- =?utf-8?B?N05WaGlndzJiYTNiZi9rNnhPY253S2picDA1WndSV1JGaFN6Z2d5eGRFSytS?=
- =?utf-8?B?dVVLV3lVWTlVMEE4RGZabjk1b05LcXZjVUFYZy92eSsrNVlhUFVTY09PWHFC?=
- =?utf-8?B?NksyR1REM1QvWTlNdnN6UG4zTDlUMWkrckJpbm1OYzc0OE0xN3VzdjR6SzJs?=
- =?utf-8?B?Y0RSaDc2NjBhakJlbGwvOW9aOVVZVVFyZ2pBVzhyeHh6ckJzK2QyWEdPYWxw?=
- =?utf-8?B?eGpPek91dGVGWmVPbENvMktkWFNIY2cvN216L1VnazJmNmNZVS9vRUVWVDc4?=
- =?utf-8?B?MGRjMUs1Z0hRWVQ1dXQxYndJUTJMUEViK1VISzBoVExHUUszbC9JN3BqaWVj?=
- =?utf-8?B?a1lEbjNMS1NDYlhYK3h5dXhseUtsQTVJQ1VDS2FtRU9yQ2NnVnZGSlBqNlE0?=
- =?utf-8?B?SDNQdG5XclNROXJwWjNmdTNoam1sN2x6V2EvSkQ1c0JkVWFpZ0lmVUhqbS9q?=
- =?utf-8?B?U2hjdXkzMlJFYkN4ZGhWUU5iNnVQSnMyZWkvcjh4Y2UxRmdsV2pZVXNBOWlN?=
- =?utf-8?B?dXZMWGovbnpMcFo5WE9zOG1CaHMxZHFRUnRtcjNybFpQZEQxdGpjQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f937902b-510e-4ad3-222a-08df5c2c1894
-X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
+	=?utf-8?B?LzJhS0ErRk52dTBkNU9MWVhvQUxXNkhYT1Z6MXp1Z29XSkFiSzh5dVdEemlr?=
+ =?utf-8?B?QzRibUgwTWFYT0xDeC83aktNa2dpWXNGcnl6T0d2UEwxNElKc0xjZEowNEZq?=
+ =?utf-8?B?cnd2UFRHUU1TNW1JNEcxKzE4NEkvVEIyKzlaUFZMM3hvdng3eUQzams5Y2Uv?=
+ =?utf-8?B?SXJaREU2cENwaTR6T2ZBeUtaT0x2TFY0a0F6WFhaSlEvQ1JyRitVWG8zSlQ3?=
+ =?utf-8?B?QU9YUjg1UXAyNG80L2FsWFowRnAza2lSUDhNYXdUK2wrRWp4STBmK2lFdzd6?=
+ =?utf-8?B?VjVKVzV3MXpFV01hZE5MWkZLamF2V0hTUC90NTlrOHRjKzliSHFwY2t4aDBi?=
+ =?utf-8?B?L2FFanZkd2tGSDJjUmluL2JCZmtPQkpnN01FNXo2VFlYKzREWGVkaW42VGpt?=
+ =?utf-8?B?MzNwTDZ3WktSN0RmN2cvMUVOcy9UQWM0ZmpGODFzb2pseU56MGg4RlE5Vjc2?=
+ =?utf-8?B?QWdNQ2NJMmx6eGE4dExCWGlGekt3MlU2aTFoeEVubDRCWHBMZE9LMEMwUnhJ?=
+ =?utf-8?B?K1BZbHFxd0dBdktQelJwSnBySVhzWlgyWG9HSHNsZkNNdHBFcktjKzZHRzVr?=
+ =?utf-8?B?a1Q5Um0yZlhJZldCTExpeUt3d2VOUnpSK0Zwa29WdGRyWFNOSFFNb3pUM0E0?=
+ =?utf-8?B?YlN6OS9VZW9vNTlqd1g3dkcwajBxNjBSdEdNKzJMNS9qVGljSmUzT3JOU2s1?=
+ =?utf-8?B?OHRhQjFxcmtBS3hZWThsc2htQWc4aEw0WnNBOHN0Y0dnQ2JYdkJab3JCYXdk?=
+ =?utf-8?B?cEozZlNUOXdoeER4ZXcvMnAwSCswL1JjeStpbXNsTjQ1NzdpdktYWFZUMnZl?=
+ =?utf-8?B?bzNidTBUcFR5WW5kbEdOQnpCVXZ0dHVkZTh3UHpNWTJhb1lHZnNPUHFYOU91?=
+ =?utf-8?B?TlJBd0x4enUrOFpTeU94dXZ6SXNpOG9xTnpGdUpHZUR3SHRESHhxblJIZDF5?=
+ =?utf-8?B?K2U5Lzh3ZjBCbWdHSElhNFhrWkhKN2ZtMFZtZGxSYWFZbVdNVUhvcndPSUZ5?=
+ =?utf-8?B?WGVocVZnclJ3VWNoU2tFNzdXRll3SzJJRzI1S3VxTE1mYSsxS0FKbE1CVXhG?=
+ =?utf-8?B?VXE1MlpvYzhMeG90K2RtVy8vbS9acWdWWmUxNStMMkxSODJMdmRjSThLV0pX?=
+ =?utf-8?B?SFdIVVlwN2lLZkFTUElVK2h2NWFVa0gvUlBHaDM5V2hubmVLWThteHRrRlAy?=
+ =?utf-8?B?WTV0ZysvVXRNZmwrN2UvOFFSemZzMTdGZ3ZGWEc2QTVaNklKTUh1dkRML1hN?=
+ =?utf-8?B?SGpKUkxmSHhxMUFNVitrWWFSUlpaMmpHL2xKaTRxb1YvNXBMTjUzTHpVSE93?=
+ =?utf-8?B?OHZBSEZKdGN5VlVXcjZtb2x2R3QzSUkxSnk3cmptMnptazlZeGJVZU1YeXFu?=
+ =?utf-8?B?YmRpRlJaQ1NNQTROSXFYUkVmOW5PWVZ0N21xcVFnWDNIVGdlOUhVcmdIUTh2?=
+ =?utf-8?B?SlN6K3B1YndBSEs0M0dxSWdyemljeXF5UnUrbUlOdWpKNnhqOUV2RGZOaXdX?=
+ =?utf-8?B?ZURxTCtTdGM5WnVVRExwWU1JZjZQMVNlNG8rMksxNDFRa21WdVNiRGk4VGhY?=
+ =?utf-8?B?bm4vU010SDRpYjFEamV6RUFTa2dUSDlvdW53ZXVzYjlKd2dsUnVpTkJya2Vi?=
+ =?utf-8?B?ZllhUGx3NUc3eHA1OCs2YU9odWFSbzBNcjVJSEduVjE4S0t3dkgzUm5sVjZC?=
+ =?utf-8?B?K3o1SkwxcFdnU1FpYTBMV3ZSK2pKakordXVzUnBBRUo3eG10RVpkKzB4T21D?=
+ =?utf-8?B?SHprbFBHL2hCaHJOYjlWdFRERnNkcnZTb25QaTJuYXpndnFwbHhBVjBveGNw?=
+ =?utf-8?B?cEdQUEZsbmdUK2NYLzBZbUQwdWhFaWdiejRTbmduYk1VWENXUW1ZZmxCaHM2?=
+ =?utf-8?Q?5YqwfIdkKcGER?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 46552920-4df0-4a56-eb56-08df5c2c3b7a
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:54:17.2703
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:55:15.8581
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PCrzD7vVhBA3V32t41FYZMAsDoJHnxNkAfCIrpIXpT1RbsmmTnSR43Dt5zmtqnA38erkvXG+ssM0PhsKp8p0SQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8520
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB10280
 
+> On Tue, Dec 08, 2026 at 11:58:38PM -0800, Haishuang Yan wrote:
+> > With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
+> > A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
+> > e.g. one with a bad virtio-net header, is then retried forever and the
+> > TX queue stalls, while on the sendmsg() path tun rejects the same packe=
+t
+> > and vhost drops it.
+> >
+> > Drop it in the batch path too. -ENOMEM still falls back to the single
+> > packet path.
+> >
+> > Found by code review. Tested with a bad packet followed by a good one o=
+n
+> > /dev/vhost-net: the queue stalled before, both packets complete after.
+> >
+> > Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underl=
+ayer sockets")
+>
+>
+> More like dc9c9e72ff3b?
+>
+> > Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+> > Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+> > ---
+> > v2:
+> > - Drop patch 1, the oversized frame is now rejected in tun [1].
+> > - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
+> >   vhost_tx_batch() call before the drop (Sashiko).
+> >
+> > v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@=
+cmss.chinamobile.com/
+> > [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@by=
+tedance.com/
+> >
+> > The issue was found with the help of an AI coding assistant.
+> >
+> >  drivers/vhost/net.c | 9 ++++-----
+> >  1 file changed, 4 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+> > index 4b325e771645..438a0ef11a75 100644
+> > --- a/drivers/vhost/net.c
+> > +++ b/drivers/vhost/net.c
+> > @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net,=
+ struct socket *sock)
+> >  			err =3D vhost_net_build_xdp(nvq, &msg.msg_iter);
+> >  			if (!err) {
+> >  				goto done;
+> > -			} else if (unlikely(err !=3D -ENOSPC)) {
+> > -				vhost_tx_batch(net, nvq, sock, &msg);
+> > -				vhost_discard_vq_desc(vq, 1, ndesc);
+> > -				vhost_net_enable_vq(net, vq);
+> > -				break;
+> > +			} else if (unlikely(err !=3D -ENOSPC && err !=3D -ENOMEM)) {
+> > +				/* Bad packet: drop it, as sendmsg() would. */
+> > +				pr_debug("Fail to build XDP buff: err %d\n", err);
+> > +				goto done;
+> >  			}
+> >
+> >  			if (nvq->batched_xdp) {
+>
+> The only issue is that we have an existing buglet:
+> sendmsg failures are retried but they increment the
+> dropped counter in tun.
+>
+> With this, it will happen more on -ENOMEM.
+>
+What I confused, is that if_link.h comments `rx_dropped` as "received but n=
+ot processed, e.g. due to lack of resources".  -ENOMEM is exactly that.
 
+I=E2=80=99m not sure if this actually counts as a bug, it is indeed a bit v=
+ague.
 
-On 16/12/2026 11:44, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 3
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] When the new health poller finds a fatal condition, it only
->   latches a software flag.
-> - [Low] The stall detector reads a register that the driver's own NODNIC
->   init-segment definition does not describe.
-> - [Low] mlx5_nodnic_print_health_info() in
->   drivers/net/ethernet/mellanox/mlx5/nodnic/health.c dumps six dwords…
-> - [Low] net/mlx5: nodnic: data race on dev->state in
->   mlx5_nodnic_probe_one()
-> 
-> --
-> 
-> net/mlx5: nodnic: Add health monitoring
-> 
-> This adds a timer that polls the firmware health buffer in the NODNIC
-> init segment every couple of seconds. It looks for fatal sensors, health
-> counter stalls and syndrome changes, and logs the health buffer when one
-> is found. On a fatal condition it marks the device as being in an
-> internal error state, and mlx5_nodnic_open_locked() then refuses to open.
-> 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
->> new file mode 100644
->> index 0000000000000..a2038eea9717f
->> --- /dev/null
->> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
->> @@ -0,0 +1,303 @@
-> 
-> [ ... ]
-> 
->> +static void mlx5_nodnic_print_health_info(struct mlx5_nodnic_core_dev *dev)
->> +{
-> 
-> [ ... ]
-> 
->> +	mlx5_nodnic_log(dev, severity,
->> +			"Health issue observed, %s, severity(%d) %s:\n",
->> +			mlx5_nodnic_hsynd_str(synd), severity,
->> +			mlx5_nodnic_loglevel_str(severity));
->> +
->> +	for (i = 0; i < ARRAY_SIZE(h->assert_var); i++)
->> +		mlx5_nodnic_log(dev, severity, "assert_var[%d] 0x%08x\n", i,
->> +				ioread32be(h->assert_var + i));
-> 
-> [Severity: Low]
-> This loop prints six dwords as assert_var[0..5], using the full mlx5
-> struct health_buffer layout. The driver's own NODNIC definition marks the
-> first 0x100 bits of the health buffer as reserved:
-> 
-> drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_ifc.h:
-> struct mlx5_ifc_nodnic_iseg_health_buffer_bits {
-> 	u8 reserved_at_0[0x100];
-> 	u8 assert_existptr[0x20];
-> 	...
-> 
-> Every other field in this dump is at the same offset in both layouts.
-> 
-> Do these bytes hold firmware assert state in NODNIC mode? If they do,
-> should nodnic_ifc.h describe them? If they don't, should the dump skip
-> them so that reserved bytes are not shown as assert_var[]?
-> 
-> [ ... ]
-> 
->> +static void mlx5_nodnic_poll_health(struct timer_list *t)
->> +{
-> 
-> [ ... ]
-> 
->> +	fatal_error = mlx5_nodnic_health_check_fatal_sensors(dev);
->> +
->> +	if (fatal_error && !health->fatal_error) {
->> +		mlx5_nodnic_core_err(dev, "fatal error detected: %s (%u)\n",
->> +				     mlx5_nodnic_fatal_error_str(fatal_error),
->> +				     fatal_error);
->> +		priv->health.fatal_error = fatal_error;
->> +		WRITE_ONCE(dev->state, NODNIC_DEVICE_STATE_INTERNAL_ERROR);
->> +		if (fatal_error != MLX5_NODNIC_SENSOR_PCI_COMM_ERR &&
->> +		    fatal_error != MLX5_NODNIC_SENSOR_PCI_ERR)
->> +			mlx5_nodnic_print_health_info(dev);
->> +		return;
->> +	}
-> 
-> [Severity: Medium]
-> When a fatal sensor trips, this branch sets dev->state to INTERNAL_ERROR
-> and returns without re-arming the timer. Is anything else meant to act on
-> that state?
-> 
-> The only place that reads it seems to be the new check in
-> mlx5_nodnic_open_locked():
-> 
-> 	if (READ_ONCE(dev->state) == NODNIC_DEVICE_STATE_INTERNAL_ERROR) {
-> 		netdev_err(netdev,
-> 			   "Cannot open: device is in a fatal error state\n");
-> 		return -EIO;
-> 	}
-> 
-> Polling starts after register_netdev(), so the interface is usually
-> already open when this fires. In that case:
-> 
-> - the carrier stays on;
-> - the TX queue is not stopped and NAPI stays enabled;
-> - dma_en/network_en and bus mastering stay set, and the ring addresses
->   are still programmed.
-> 
-> The driver has no ndo_tx_timeout. Would traffic just stall without any
-> report?
-
-This series only reports fatal errors and does not recover from them.
-The one behavioral effect is that open fails with -EIO afterwards, so I
-described that in the commit message, including that an already-open
-interface is left as is and the state is permanent until unbind.
-
-> 
-> mlx5_nodnic_close_locked() and
-> mlx5_nodnic_remove_one()->mlx5_nodnic_dev_cleanup() do not check the
-> state either. They still do the VSC disable_port handshake, write
-> nic_interface=DISABLED, and call mlx5_nodnic_wait_fw_init(dev,
-> "teardown"). That call can poll for up to MLX5_NODNIC_FW_INIT_TIMEOUT_MS
-> (120 s). The wait was already there before this patch. Could the new
-> fatal state be used to skip it?
-> 
-> Nothing clears INTERNAL_ERROR once it is set. mlx5_nodnic_core_driver has
-> no .err_handler, there is no recovery work, and
-> mlx5_nodnic_start_health_poll() only runs at probe. After a fatal event,
-> ifdown/ifup keeps returning -EIO until the driver is unbound and rebound.
-> Is that intended?
-> 
-> The commit message only says "mark the device as unhealthy on fatal
-> conditions". Could it also say that ndo_open now fails with -EIO, that an
-> interface which is already open keeps running, and that the state is
-> permanent?
-> 
->> +
->> +	count = ioread32be(health->health_counter);
->> +	if (count == health->prev_counter)
->> +		++health->miss_counter;
->> +	else
->> +		health->miss_counter = 0;
->> +
->> +	health->prev_counter = count;
->> +	if (health->miss_counter == MLX5_NODNIC_MAX_MISSES) {
->> +		mlx5_nodnic_core_err(dev,
->> +				     "device's health compromised - reached miss count\n");
-> 
-> [Severity: Low]
-> This patch adds the first reader of dev->state, the READ_ONCE() check
-> in mlx5_nodnic_open_locked(). The store to dev->state in
-> mlx5_nodnic_probe_one() is still a plain assignment, though, and it
-> only runs after register_netdev() has already published the netdev.
-> 
-> Once register_netdev() returns, userspace or a NETDEV_REGISTER notifier
-> can bring the interface up. mlx5_nodnic_open_locked() then reads
-> dev->state under rtnl_lock, the netdev lock and priv->state_lock. Probe
-> holds none of those when it writes dev->state, so the two accesses are
-> unsynchronized and KCSAN will report a data race here.
-> 
-> In that window dev->state is also still 0 from kzalloc_obj(), which is
-> not a valid enum mlx5_nodnic_device_state value since
-> NODNIC_DEVICE_STATE_UP is 1. Open only compares against
-> NODNIC_DEVICE_STATE_INTERNAL_ERROR, so nothing breaks today. Any
-> later check for NODNIC_DEVICE_STATE_UP would see a registered netdev
-> in an undefined state.
-> 
-> Could the assignment be moved before register_netdev(), so the netdev
-> is never visible without a valid state? If it has to stay here, should
-> it at least be a WRITE_ONCE() to pair with the new READ_ONCE() readers?
-> 
-> [Severity: Low]
-> mlx5_nodnic_start_health_poll() takes this register from the full mlx5
-> init segment layout:
-> 
-> 	health->health_counter = &dev->iseg->health_counter;
-> 
-> In struct mlx5_init_seg (include/linux/mlx5/device.h) that field is at
-> byte offset 0x1010. The NODNIC init segment layout,
-> struct mlx5_ifc_nodnic_iseg_bits in nodnic_ifc.h, ends exactly at byte
-> 0x1010 and does not define a health counter:
-> 
-> 	struct mlx5_ifc_nodnic_iseg_health_buffer_bits health_buffer;
-> 	u8 no_dram_nic_offset[0x20];
-> 	u8 reserved_at_1220[0x6e60];
-> };
-> 
-> Does NODNIC firmware advance this dword? If it does not, miss_counter
-> reaches MLX5_NODNIC_MAX_MISSES about 6-9 seconds after probe on a healthy
-> device, and this error is logged. The counter stall detection described
-> in the commit message would also not work.
-> 
-> [ ... ]
-> 
-
+And, including that fix as well would seem to go beyond the scope of this p=
+atch.
+>
+> How to fix that? Probably a sendmsg flag saying "do not increment
+> on ENOMEM"?
+>
+>
+>
+>
+> > base-commit: d7125270506fc835861b11c289d2202fea9fc777
+> > --
+> > 2.43.0
+> >
+> >
+> >
+>
