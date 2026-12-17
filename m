@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797484696;
-	b=dTiN77XFwqF2ZP3tlA1/XrAwjWMeuKuzmAbdRYDRGBILUXPUV5bcyLmI6BRcS+/c5B4O
-	 ShAA31wvU71ggYBcBygFi6KydxP0toqNXaZwSxsMl6b8ugSnuHRALmuWs1qrc79je7Aoi
-	 X+Kj41gY++Uu3TKrvnNqClm4S/+Eh8xx1HOU+Lhx+YOp+44dINEeplOVj6sW4IjtyCYiV
-	 dS1+tV460DfQJF2rZZ55yPIfsrtENe+iFf5srAyNQMKcJnV2wRh1gyWn/WfrKGSXBZpbw
-	 0CjvF6AqDT5GAdmmjdL4Tr+L5cyOzSs70uGtjUw+DUL68D0S2ks4Yc4B8ex+N3yaJzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484696;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8gviesKU9AEXe8MzITfIphdh8ZOHR/G/UKTV+SxAQ7I=;
-	b=ZAtyu9BpvBfIBDohw+iMrM3LfsSoCmEVfqbOWBm9jp9O8idINQB3WQb56kKX905Ub4ES
-	 cMu+K6uKMshtXRe87JSF/2PHtBdnK0YXpFNrm56g+4j8OnyM5m4sY0m9t2H7UUU7v7Nqz
-	 x769KTzBie6LXI591bSAutx6iEBQYlItVk9vncsDIYZqi007F6P7vwMxMjdhYN/7ZrzGp
-	 Xvw6t7m/JNFJ+9ueH4U8gTZh0Ta7VGeuPw8uciyTc8/ImfkgdR+Kqy5P1P/QZG2LEckoY
-	 6iy0CLqGDjKkFWR9G2s4AOG3vjt7h7mQwIomwk05Y+cnYTOuwwz7K12/W39fj8CTuRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=GRpHhSdw;
-	arc=none smtp.remote-ip=207.54.90.49
-Received: from esa3.hc1455-7.c3s2.iphmx.com (esa3.hc1455-7.c3s2.iphmx.com [207.54.90.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797484964;
+	b=HzZvFMUiMQ33/ufwnHDLaEpIowNt7FHoZdszqUQs4hRCppVJpliwKmaWOcxjEcQMm1lM
+	 njuqVIPpOCH3urZ7WBbR38J7iIYmKCF9LVZK34E4k7vQmr5N8qgCyCJpBietjZRRfM8To
+	 wk49j3Z41AKuhyTzP3n6KSY5ZOerC/S7VqaW46+eL+M2MEd8zPjvmy/Tm1pP488fuDq/K
+	 sBmot4e/yzUCVRlPH2qEXYKE8A/WnZYtY73ummuHJhaCsqRkJlVzDkqvFLSh42Na3/cJ1
+	 aw97Ul1v4MFT+ygke/SiXkBwfBOYbNrx7H+xy1KstqcPdCaLnJdCrBTqP95DRjdlRnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484964;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=YlfrmCssq9PW6cYCHd+83s7ElcP0Lx5yKChWz9h52zU=;
+	b=EW0jlcKnZ0UGW3do0xTJkSCXni3ckmZ0ufZK5ofBlf+TUZ4iZyZBvjMXAwSaueOK1B4R
+	 D10hZVe6QQ2pSM7wWnN0U2MXk6u1q6B0KfbGBPxHtFHjB3hRCNdtm0g7gFG6Lsdv8+1R2
+	 GO+ziSjPVqyL2rV/TOLFHK9WydvLPsP/s2xNRdXAftxW2ejZbZe8e5upPSfB21f0HJ2IH
+	 mjQNwTxpYXhZlNasAz6MlOee3yCju3pylaJOnzUEL5NPTHUeK/h19Pt0Ho1PjbIN8jQrI
+	 E5ZqYfaznacAymvs8hkLHag0DPyoDoA40n4NoeyYkb4C44JNE7N41QAWUVh/tAMPEIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9YqyCEZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E8C606A31D;
-	Thu, 17 Dec 2026 05:18:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01E8C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53D5606A31D;
+	Thu, 17 Dec 2026 05:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=GRpHhSdw
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797484706; x=1829020706;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=vNA+tNaK/XAm6xXtjYi0BEgaIudXbgdu5mF+6gC5TCU=;
-  b=GRpHhSdwf5i/O3NPglF0kLLPLYWcH++iunbPwe9IBfGXeCYwdQbyPD53
-   cyiZb1IaTjrIfFwXWJuAxlXmMG219QZkpr5OODaZ+Y1P5Dj+MqbsiaWfp
-   rWg9KJBiLPWblzzyH1Byi9JeaVNlIKI7lh5heYom0ta84te/7ZeYCcICc
-   uNxYRLUmDC5UKSQ3DFobZf1Q8cSctozm3L0VYYD0BBqX2cF79p2XPIBp9
-   wSmnUzzerWl/Ul9dwdPPZNp43bUyWOv0O1OxYVzucZiu/U4WZYxRUSmIl
-   tAZPD5aLqQSH1rxMYUQXzULdYBGD+BSvqyMbsqX6BFetC+rG8nBOLPvZJ
-   Q==;
-X-CSE-ConnectionGUID: 1wQBY4XCR1aSsfCJ1qcIcg==
-X-CSE-MsgGUID: 1GbwDA+nR/uNejXmph/cHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="265693909"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794841200"; 
-   d="scan'208";a="265693909"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa3.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:18:23 +0900
-Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9YqyCEZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797484964;
+	b=cQeRIlo/Z+CtD9K3gv9htgR5cUY23+zuYSoIVIgcFg8ybjG+LQGWPo8ez964ez3XVYdM
+	 8qKISuh8SKgv5JXYwlpx/bqW68Tr/2XxSAkuPAwsZaACEdMhJWSM9CbY0FEQiidou7Sb9
+	 /MN7ZPEhT7jw2sFQeDMV+aqno2xG231afwXrX2NXHd1Ti9IFnW3xlx/NprTKsAjQss5BD
+	 ba4P0Xn7ISzzG7ACvaEH3L3eXVPwyAHurYpGmDhJmQHKqydqdMHkAW4nqP7snQ3uE+ByH
+	 Bcfpg4sWZUD/Zz5ABvbyl9kJ5y9Es7KzAK9wixyET+1xhUN8IZ3PMj0vnOK4dRJcgJw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797484964;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=YlfrmCssq9PW6cYCHd+83s7ElcP0Lx5yKChWz9h52zU=;
+	b=IAUc4v+Z+Fe/++5iwce5wpetED7A3EKBtsfUggIAwJ0uUGW50w8OZrrzsv039uEh0c96
+	 QpmIgItzZu6eKiA0WqxTd266jYNwYwtvWfdOJon2mG2voUHZKHjDjjshbRVKvKwLobcER
+	 kizKSw91YTg/Gsh22cpTeF185caT27ECW0Su6C8NbEqOEW2DnV6BuNccgeEvXBfKkqaRy
+	 JmoLML3YKg3l/2ZTuBkBwoCJAPjUZ9IQvfpG77qi1ZEGCWTV2EG9Uxo7O6LbkT83Xvso2
+	 OdsmENZVPVTiT7djEQ55J92OxNjNrrHQ6ixpwgmr3E99wYoHBm/QYyJw+jRb9cCFHPQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 1BA55C023D8;
-	Thu, 17 Dec 2026 05:18:13 +0000 (UTC)
-Received: from az2nlsmom2.o.css.fujitsu.com (unknown [10.150.26.200])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id CF2EB1400619;
-	Thu, 17 Dec 2026 05:18:12 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.239.116])
-	by az2nlsmom2.o.css.fujitsu.com (Postfix) with SMTP id 559641800D6D;
-	Thu, 17 Dec 2026 05:18:03 +0000 (UTC)
-Date: Thu, 17 Dec 2026 14:17:58 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
-Message-ID: <ayNvXadIuzzLMNSP@FCCLS0092175.localdomain>
-References: <20261216161749.161009-1-steven.price@arm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B47111F00936;
+	Thu, 17 Dec 2026 05:22:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797484964;
+	bh=YlfrmCssq9PW6cYCHd+83s7ElcP0Lx5yKChWz9h52zU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=V9YqyCEZgCsuHBzfAkiM8JL8VQfhmJc92ccm+nI4OJwfE8kkrn0avyJfWAObBlPCH
+	 X75S9BgExKAn3Q7ynhnJ+qm+ftMn/NYUeiNaj3/VBvXbsMBZNlI3jjHv96iaOYWn8R
+	 vwowwhnWGCd1/UHyQbQ7BQizAQPxydP7nKYaiXdjznoQrWEbL20shjXgdnjTaAxAbi
+	 TRVx2lNu9MGQD34KXskU4zSLYM2DXHti3zPN6oWPbuP14WL3C0LyEOBDSgnez+v7je
+	 n7fM1u8XMZe3PqZO+FyxQWG24raiMxgrWYVIvHGmsQnLJxDBuINIXCqeFFRAPmQt2o
+	 qAUjadwJJZZLQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 12BD954A85;
+	Thu, 17 Dec 2026 05:22:43 +0000 (UTC)
+From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Subject: [PATCH 0/3] pinctrl: mediatek: add MT6835 pin controller
+Date: Thu, 17 Dec 2026 00:20:19 -0500
+Message-Id: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,42 +83,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avIrBtQM4muEi3CxhooE5UIorsnL
+ d/i/wcyJaYMg3gg0cWZz1ChGgFum8NKyEs1aKmt0sriUWzfdhg5uJJ2lGR8p8i3xjioUUzk+f6
+ H4/S+H10GwTdgAAAA
+X-Change-ID: 20261216-mt6835-pinctrl-0e4f51ef344c
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Haipeng Lin <jimmie.lin@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797484962; l=2793;
+ i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=qC9yvxSna3b4rvfvWto9uKn311TSWxa1HN7zuD6TVuw=;
+ b=MBmTjzVtk2LWJZ7jS1fr5rNCR/tA1smYbvRuGA4ZQGQeYA2CR4rbv1bGpl+GaJoxBNDFj460h
+ xBBwjYyzmNqA3QW9sdVR67UdwGGeKEshEmPxJoK44Wf1ZRB57StwdNL
+X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
+ pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
+X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
+ auth_id=1164
+X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
+Reply-To: jimmie.lin@gmail.com
 
-On 12/16 16:17, Steven Price wrote:
-> This series adds the memory management plumbing for CCA, building on the
-> basic RMM support [1]. Thanks to everyone who reviewed and tested the
-> earlier versions. Because of the changes to the teardown paths I
-> haven't kept the Tested-by tags and I'd appreciate it if you could double
-> check everything still works.
-> 
-> The first patch is new and rejects unexpected stage-2 access-flag faults
-> for both pKVM and CCA Realms. The remaining patches introduce internal
-> Realm VM state, prepare Realm stage-2 setup and teardown, and provide
-> RTT mapping and invalidation helpers.  Realm memslots are restricted to
-> the lower half of the IPA space because the protected and shared halves
-> alias each other. The final patch connects the helpers to KVM's stage-2
-> MMU operations.
-> 
-> This is the memory management portion of the larger Realm host series.
-> Realm descriptor creation, REC entry and exit, activation, and the new
-> uAPI follow in the integration stack. This series alone does not enable
-> Realm creation.
-> 
-> The integration branch [2] includes Realm creation, REC entry and exit,
-> and the remaining host support on top of this series. The MM branch [3]
-> contains just this series.
+Hi,
 
-Hi Steve, thanks for updating the series.
+This series adds pin controller support for the MediaTek MT6835
+(Dimensity 6300): devicetree binding, paris-based driver with EINT
+support, and the DTS pinmux macro header.
 
-I tested the v8 integration branch, booted Realm VMs, and ran some
-workloads inside them on our real hardware. I haven't encountered any
-issues so far.
+The minimal MT6835 SoC and Motorola Moto Pad (2026) board series will
+be sent separately and has no build or merge dependency with this one.
+Once both series land the pio node will be added to mt6835.dtsi.
 
-For the series:
-Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+The register field tables, pin descriptions, pinmux macros, and EINT
+mapping are converted from MediaTek's downstream MT6835 driver and
+devicetree in Motorola's kernel-mtk tree [1] using a script [2] and
+reviewed against the vendor sources. Differences from the vendor driver
+are noted in patch 2. As on MT6878, the 20 internal EINTs without
+physical pins (193-212, including EINT 209 for SPMI PMIC interrupts)
+are modeled as virtual GPIOs.
 
-Thanks,
-Kohei
+Patch 3 places mt6835-pinfunc.h next to the MediaTek DTS files,
+following MT6858 and MT6878.
+
+Feature tested on Motorola Moto Pad (2026) (XT2575):
+- On top of a minimal MT6835 series with a pio node: driver
+  probes with 213 GPIOs, debugfs pin state matches the bring-up tree
+  on all GPIO and board-ID pins, and software-triggering EINT 15
+  delivers an interrupt to gpio-keys (hall sensor).
+- In a downstream mainlining tree [3]: used for I2C (charger, fuel
+  gauge, amplifiers, accelerometer), keypad, audio, microSD, and 
+  GPIO/PMIC interrupts including EINT 209. RSEL fields on the I2C
+  pins read back the bootloader-configured values.
+
+An LLM assisted with writing the conversion script and running device
+tests. The generated tables and code were reviewed against the vendor
+sources and verified on hardware.
+
+[1] https://github.com/MotorolaMobilityLLC/kernel-mtk/tree/MMI-W1WEOS36.48-22-3-3-4-9
+[2] https://github.com/jimmielin/xt2575-mainline-linux/blob/main/tools/gen-mt6835-pinctrl.py
+[3] https://github.com/jimmielin/linux/tree/xt2575-mainline
+
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+---
+Haipeng Lin (3):
+      dt-bindings: pinctrl: add MediaTek MT6835 pin controller
+      pinctrl: mediatek: add MT6835 pinctrl driver
+      arm64: dts: mediatek: add MT6835 pinmux macro header
+
+ .../bindings/pinctrl/mediatek,mt6835-pinctrl.yaml  |  199 ++
+ arch/arm64/boot/dts/mediatek/mt6835-pinfunc.h      | 1236 +++++++++++
+ drivers/pinctrl/mediatek/Kconfig                   |   12 +
+ drivers/pinctrl/mediatek/Makefile                  |    1 +
+ drivers/pinctrl/mediatek/pinctrl-mt6835.c          |  943 +++++++++
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt6835.h      | 2135 ++++++++++++++++++++
+ 6 files changed, 4526 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261216-mt6835-pinctrl-0e4f51ef344c
+
+Best regards,
+-- 
+Haipeng Lin <jimmie.lin@gmail.com>
+
+
