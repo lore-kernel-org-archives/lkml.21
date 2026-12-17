@@ -1,79 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507761;
-	b=k7PlS1lW3npm5TOjPSQewB9uJPCg8X4RBtIjJgdglQ7sj967YUdU+ETfI3FVuclUrHFL
-	 3f385UGYv5oY0SyFLOtAAVTTSrdMeXTBBpw/W870cvQkyuU3oMWD+8b/bwPsuKLbkQds9
-	 gY0jS3XVUJpdDJP8TZHEvrUzsYsR1ap/e0BVquwwD58b97e7oJZxzBczPyNRaAWJpDKDX
-	 dk00UdZ+Pkg4B5mkanw1gcneWaQweXKB2JidqrCz6RVs86iu5CNAn2Ydwv1DOfHwTwiym
-	 OngSUflzCD/ZFuxxSZBMHR2JtiCyb1ON9l2afz/jnr4WJPt/XylKxuMJtW/93E0j40w==
+	t=1797507845;
+	b=q4nqwx0P33eNPKL84r5D0zerQrCNfi83cIdrDHaQr4QtG9W26DCnE3If4D20vdCe+byh
+	 pdX4db7joy0oKaW4I4mw3pWzfyb3bXRDWCCJSX3Y+TCZkWh0zr919wt5ONZvtYeO2jcSk
+	 9geU2+SsFwsuDwsV8uNDPXJDAzfoPTRmc69B1mOXyrooHnn2aAFxwMLlpIAwjfkGWiTo2
+	 gwZi2vuYAheHsZOCS2Qny/U9yQT0b12S1SugOI/Njx+QdeqEL2fWFyIg5Q4WydxDxrtdY
+	 9lTVKAWvq/nKaIb/JLspTdE6Dl17o9W9OAz9UKcDmfWSJ0guZzh5Da1G5fvi0C3MLew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507845;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
-	b=N4Qct2vIrsSnuk2pdSgz1dXTYSYy8mQF2edjsFEUsqmv9jTzBRY85Jx+A2bwJgxi5Zpu
-	 YyBZPNb+OFmGFO8L0fonZ7k8qc7rPRwEPPGa/DQcQhUZBkfKaCtE/t6BgKJ7/Khm7+Kjf
-	 Jt7xfGg0ELc8SizeNTxVS6CbWGZV+Ra8dQ0PREuryruzgEB9sxr86tPncJG0/BoFieU+N
-	 hpZaxQ+iRZlsxnh07ytIW1BMJ2LNwdsuHNmx4E2omS4IQmOdLQG97ovcjSkgPDylC/H0d
-	 kh7VfEe399R++EVIDg5NrU0tBVHziprOhowxPNVjH218aoP3eY4vWOaFvY4+Rw4wFjQ==
+	bh=zP7dpl5irFNeuKrQXPS0biMr7c1I1Ndq2YpbRd+xXV8=;
+	b=Ho2JdgKqaLFMRJk2MPDhWtHaiyq35jFdpVJHIe8gAF4RvY+1oM8w3TO9moU8vuHaW8MF
+	 E9lwxTOQ4bBuaedTkRHp2MQylhtCAr32s2gDaGrXHHa6IQpn87gWJ+d7+8X89xlgDJo8k
+	 AVfyb1Nbig2tka/+6w/bZYuyoYv4HHB70KqsC5ovCOJrgzBbB/ECdIBCYSMGpP2v6lEjP
+	 JElSU8BbhuPpUkZezDpIhIqT7LwbJiX2SZ3yIX0aspPX0i6zMQAocPop0ZdIapZQ07n4R
+	 pRd+fNGn1R3liAFlYTVFukOjqcZBsesY8jHo8dsfhbHj5+lKz+feX6ij0jxkq4JC/sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUdrriQG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758F4606A329;
-	Thu, 17 Dec 2026 11:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9141606A338;
+	Thu, 17 Dec 2026 11:44:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46CF51F01565;
-	Thu, 17 Dec 2026 11:42:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUdrriQG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28E91F01564;
+	Thu, 17 Dec 2026 11:44:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507761;
-	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
+	s=k20260515; t=1797507845;
+	bh=zP7dpl5irFNeuKrQXPS0biMr7c1I1Ndq2YpbRd+xXV8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j7xoJAIywwD3lK9xmldJzIhTQAuA38+Q+LzDDIC2qkFH7z8BPY5TwZgC5lVLVT/oO
-	 ckDwOUu63N5FqEPYNLM1Wofx18V4XxsZyDGDV1rpeQTpYj445VtITY/ULg4n+1Mej4
-	 0oRwqDcnzXgtSlD9qDpCcSxwgq+J0DekZ0FDultQodXnGgropLUODZThBDkSWsxao7
-	 IXpELOtZP0Zaw0DW0Q+S1ra85A/AiOr+CoJnRNZ1J2R/Q2dXKvbxbrr+TM4NEHuTqk
-	 7K0sPR+GYZIyhUz4ip+Zz4NzyZapFsYVExwC4e3dFfnd7v8FNNOd1YiADdyoQnfIOg
-	 pi6QDnCC+Pqrg==
-Date: Thu, 17 Dec 2026 13:42:36 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <20261217114236.GR32164@unreal>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
- <2026121705-math-reptilian-ef20@gregkh>
+	b=PUdrriQG/xEXDr51Wgqe13kAH6fj6QRP2HYnva/03XDGewIzBXHdmWlKHEtoC5qS4
+	 C+Srfo+Up4VT4JnMo/Ej0+q/OBEzR3LSaTKtnQxyXfxBwCKhvogNdrTnbrbjCE0NT7
+	 BMZ3jIaLZyARrntcWNZKH5bYMeS5wSFLuSrydGLsB82SD4/lFmai4AS44gZXLMgou7
+	 CDDuRvv9BD48d5znHhwBIlrrU+qaHJGHHFmB5mEq75axotC5pJUOOh12Jn4buXBBZJ
+	 nkSh/UJGqZByPzyoR65G3Eiv9FDSstoUHyTYXj9akJaXRB1jpC+hXdrK05HaBYe9yr
+	 vplSssi5U5yWw==
+Date: Thu, 17 Dec 2026 11:44:00 +0000
+From: Simon Horman <horms@kernel.org>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Golle <daniel@makrotopia.org>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net v2] net: ethernet: mtk_eth_soc: Free netdevs when
+ mtk_add_mac() fails
+Message-ID: <20261217114400.GR192805@horms.kernel.org>
+References: <179696477524.2232737.1081229942572447236@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,51 +67,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2026121705-math-reptilian-ef20@gregkh>
+In-Reply-To: <179696477524.2232737.1081229942572447236@gmail.com>
 
-On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
-> On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > Manual attachment can race normal probing and removal, releasing another
-> > probe's resources. Callers cannot always acquire the device mutex under
-> > subsystem locks.
-> > 
-> > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > attachment, removal and deletion. Trylock it to reject competing
-> > transactions. Supplier-status reads must avoid sysfs lock inversion and
-> > private-state access after registration failure.
-> > 
-> > This compatibility API must not be used in any new code: it prevents use
-> > of the device trust authorization infrastructure. New code must use
-> > device_driver_attach().
+On Fri, Dec 11, 2026 at 04:52:55AM +0000, Alex Guo wrote:
+> mtk_add_mac() allocates a net_device and returns -EPROBE_DEFER from
+> of_get_ethdev_address() without freeing it, unlike its other error exits,
+> which go through the free_netdev label. In addition, mtk_probe() jumps to
+> err_deinit_hw when mtk_add_mac() fails, which is below err_free_dev, so
+> the net_devices of MACs added by earlier loop iterations are never freed.
+> This happens on every probe deferral, for example when the nvmem cell
+> with the MAC address is not ready yet.
 > 
-> I'm loath to add a compat function that will end up being used in
-> places, as we will get new users and we should not have multiple ways of
-> doing the same thing.  Why not just move all existing users of this to
-> device_driver_attach() instead, preventing the need for this at all?
-
-I tried that approach, moving to a generic, common interface, in v1, but
-the maintainers responsible for the code objected.
-
-My proposal to change the input:serio code:
-https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
-And the response:
-https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
-
-My proposal to change the PHY code:
-https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
-And the response:
-https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
-
-I'm not in a position to overrule their decision, but I'm happy to proceed :).
-If you ask me to use a single interface, device_driver_attach(), and
-convert them, I will do so. However, I need to know that someone will merge
-the changes.
-
-Thanks
-
+> Freeing those net_devices is not enough on its own:
 > 
-> thanks,
+> - Each MAC registers a netdevice notifier embedded in its private area,
+>   but only mtk_unreg_dev() unregisters it. The other probe failures that
+>   jump to err_free_dev (IRQ requests, mtk_mdio_init(), which can also
+>   return -EPROBE_DEFER) skip mtk_unreg_dev(), so mtk_free_dev() frees
+>   net_devices whose notifier is still on the netdev chain.
+> - Each MAC has a phylink that points into its net_device and may be
+>   registered as the upstream of an SFP bus, but the driver never calls
+>   phylink_destroy(). Once the net_device is freed, a later SFP event
+>   would write to the freed memory through the stale phylink.
 > 
-> greg k-h
+> Make the -EPROBE_DEFER exit use the free_netdev label, and clear
+> eth->netdev[id] and eth->mac[id] there so that the device is not freed a
+> second time. Move the notifier unregistration from mtk_unreg_dev() into
+> mtk_free_dev() and destroy the phylink there, so that every path that
+> frees the net_devices, including mtk_remove() through mtk_cleanup(),
+> does both first. In mtk_probe(), jump to err_free_dev when mtk_add_mac()
+> fails.
+> 
+> Fixes: 1d6d537dc55d ("net: ethernet: mtk_eth_soc: handle probe deferral")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+> ---
+> 
+>     Changes in v2:
+>     - Destroy each MAC's phylink before freeing its net_device; v1 started
+>       freeing the earlier net_devices while their phylink, possibly bound
+>       to an SFP bus, stayed alive (Sashiko review).
+>     - Unregister the netdevice notifiers in mtk_free_dev(), so the other
+>       probe failures that jump to err_free_dev also drop them (Sashiko
+>       review). mtk_add_mac() failures now jump to err_free_dev instead of
+>       err_unreg_netdev.
+>     - v1: https://lore.kernel.org/r/179665778498.1183099.8246812044237467973@gmail.com
+
+Reviewed-by: Simon Horman <horms@kernel.org>
+
