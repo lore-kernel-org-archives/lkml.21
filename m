@@ -1,61 +1,200 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467058;
-	b=quwBE7FAn4X1Ho1hLEt5KJlJC09n/YCDMQ4HhgBFECfBXq3MRr2dZFDOHXoqk8pf/IQb
-	 zs2TG7/dxK1WV2cKA79MLSv9+GRQ4CeVTpZlFDLsmsfPQrnJd+tP/PZaiYAEpviqZo4rm
-	 Z7SgS/wwwypyjS59sD18wYc5lZiVgz3wImD+Lw9Wz29s3i/x9T+IkqwJF2CHjbOW3+BJS
-	 4rYAduuIZAiK7SADPH5CztnZ83itLwM43EalKCdYvQLbypAeWkmmeMtb00uJMoegxR+OA
-	 DbtVP11OSr+4wEDVI81D4cBDylsSPNrRtO+VqInLXN6jJLor+BaJoBnpsnzZ1f/2UpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467058;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=S3epC8xP8lhjenHE73Jqyfy+9uZhe2SBralqX7BKyrM=;
-	b=qVL8hS36JpcHyFX4Dho+GcBsAAnCx+lgUWbtQXsM5kG6swEwe8S5TVj80w1s5NWubeag
-	 aALtun264AJckM23ZhVOMtmGjqaqZcGarmu/NT+DNm/WcltJXNO0/0+I8wq0RoSXwE38c
-	 BQhtMFxy7mj/E1A2bfMY6i+Kbp89UFcITaRTzs8l8waHCVjrOYzSiu6Lt2HbXjiHqdChe
-	 WF4tTefD6OQBZquBHWShWTfoEoxA8Saw7Z4I+M7Z5MJDi8JWx5dVbb/Epj2X0DFQGrBI+
-	 uWzgjSgyZ5Z2q3Sx7J2JW40OIBVStWUK0C76wsaGdmn7gHs0sd5qZE68+Gke77u0cLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbixjB9g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797467211;
+	b=xWlIWZGbKOnHbGa0lso7Fj/8oQUZ4baKd+/hv52ZbETOW3ACEdQSvu6bk0kUyhCgoH4K
+	 EokJRV2+DXJ13jjbkcjb7IHYSp/52MK07XqWZC8g9U8/hmaV1rcs53uwKHNGUgx818q6I
+	 lyoJzUxA2iuomIJqxxS9sPvT/al9v5HgK9Yu/8NNdrV6no1+SIBNRfCI4vH45EjrdOueh
+	 N3msyiDdjc4lQOtYSL/YkaIsaoZz9ubc3WKh+FGD6kNY7AGSgpkgLFKutc5T/9M/so3uV
+	 9Xcg/V0aOmOUl1JYr0HOOexO2mO3kd7Gt1ufsaHlsDkl9bMlYmBHHqBpjOtcuPJM7ZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467211;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:user-agent:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=+W/fihzkHW+U0mR3BdMphe/jlBbQ46anOhKcaT0U9QM=;
+	b=ANqb/53YnL31eOKZtUiX7px9lswS7vjmYy3MkvmA70nhMOXYKmpmmMG/YUh+NNy25EDR
+	 ETmuF9dbH8Bq9TrK9HOfbv46kCEgD21RBwzai1kVmRnlWOtaB3CiaFUczgQyWLH5YokW6
+	 JFiagkLm1vJNIL3auhpWMADAx9dB7eYfJHid06v9O1lBTSQTiaBwu3o56J8QGr7UeJXIv
+	 HQP5OODNScsDuIKGFNkoWSdaAbKWx4Qzry3YcUHCES70w1VVcoIRWlL3P3HkwL6YzYf5M
+	 0NsM3WhndzHIYO7q2JNq+70sW9UFKwUdarKnfyiwgvCynLeEuRolsL8kbqtLpJS8gZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPp6Cqjv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0001606A31D;
-	Thu, 17 Dec 2026 00:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDDE606A320;
+	Thu, 17 Dec 2026 00:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACDDE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbixjB9g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5F71F01566;
-	Thu, 17 Dec 2026 00:24:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797467057;
-	bh=S3epC8xP8lhjenHE73Jqyfy+9uZhe2SBralqX7BKyrM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kbixjB9gK/YJWuN470FiJO6QO1fV9ZkXkIA/1vDyoAx87RpGqJ5rsMc3GyGoWGMrd
-	 urYZdXyokdXYmnjMe308QS1Qb1nSYBjkUfL9ui/Zyt1BSkaUrHz3ClEg1jzacfHwH6
-	 Vl+Ful2egC++w2OxQbkAZfMED4H+GRlrc+q1HIPsqomzEMHTz043abeur9NEOUkQuQ
-	 21oRpjhp9rnC2EE/i7iqIUWB9jnnZpATyhWhVyJvrJDDE4iWj8CmD0nkTU4Ui3Z6W5
-	 uRVV09LBMMnS6rH6Y0BdZch48MK5lE6CxYu8mv1SYRwiLH/xMdKIKl7mHP4EnenNKq
-	 y8VvVTsNvgthA==
-From: Song Liu <song@kernel.org>
-To: live-patching@vger.kernel.org
-Cc: jpoimboe@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	peterz@infradead.org,
-	dylanbhatch@google.com,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v4 5/5] selftests/livepatch: Test functions with .cold parts
-Date: Wed, 16 Dec 2026 16:23:44 -0800
-Message-ID: <20261217002344.3758609-6-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261217002344.3758609-1-song@kernel.org>
-References: <20261217002344.3758609-1-song@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPp6Cqjv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797467211; x=1829003211;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-id:content-transfer-encoding:
+   mime-version;
+  bh=+W/fihzkHW+U0mR3BdMphe/jlBbQ46anOhKcaT0U9QM=;
+  b=dPp6Cqjv2p3SVTsYXKz/5dmUAmlF07pNxnk1oqVCceCe+bIFc3ZugKPY
+   z92Ov9oOOzaxLpgsH5f1fgaaE8iu2bk5KutX6Gd1+mZeN4AJ+2ksim0gi
+   34nfKvNdnEtjL4BS0StSRXcI/2NbQ4++0z5wNAC2+c7NX9vYWazgUGFsK
+   rLHb7fNBl7IvSNSnR/p5rakUtXXhNXLl60lU8ep7xIgbec+iak118wVTh
+   eHU4R+bbbqgAx0OpOzudXtGMJJ4UQipk6audg7BvSzcwgJy0pWgvI23Rz
+   VSf7PY4088Du4HfENTM8qpkm6HQ+t+BBS8lXGPaYoIvgckpW2YW/Z37qk
+   Q==;
+X-CSE-ConnectionGUID: L6Lovvl2RJ62iaVUvuiXeg==
+X-CSE-MsgGUID: /C/5A+DDSk2cwJMHgQwkAA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="160441"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="160441"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 16:26:50 -0800
+X-CSE-ConnectionGUID: 3c6AEQpgRxWjAkqWTDP0CQ==
+X-CSE-MsgGUID: ZGUDf2lpRpmTD1iFJjMI6Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19149111"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 16:26:50 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 16:26:49 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 16:26:49 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.19) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 16:26:47 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LypGxc8fDraBVhRs4gvUhzaYwe8B3tSWTGRJZwamD1RTjqyFmd65X8RZbq7JVSRlixNCylfxYWlcRxyVGmjaSe1XYCsNE1w2uWo6bQ3I5XFBisVjbcoXAmjLspw/XDq3tIsJpMTMTaKJPYVZW3Ym8/NrYCpVZvMBXXWUpV1PytvRhC0rZYEFyLQgLntqVZ1opBqrmdXbGajWFVYFZvr25VDxlYiAcPnTP6ly6aX8wOYUy9nU/8DorU8Jv/BCV6plhAnXwcldky3u1ZOXO6frLPmwjilz7FsjrdLRvdIvz3FUpA/bUtnK+Q4S6eApMG6WV5pYwCd5XVDARR6tNAEzyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+W/fihzkHW+U0mR3BdMphe/jlBbQ46anOhKcaT0U9QM=;
+ b=G2LuyjEq+O2hBQXfyzA3KdozMIeSgqt0gtvyLugIDk6R5Yiz1lfUBib9+JmIcb5hX2YsXW5eH+QQYGcUYdN9U8vokhBbTlS+ihdoi20L3gnCunWZFtFf+gDYD5PGst0cCCzlgsJVjQng/FuR6M2Kjqcg03S42c26q8R2svkY8A0QGxV51pnqwJworw/r3Ja24jpAAt7RUroXGuX8c/bHQ6bwWynTYwayAMBtXKEcdxFyCkqz2aZ0ASDsb3pAKxYtbHaTqDqNmY9FESQ/guDQ8O39aGkdNUDlCEIupc8Y8d9Ko/CImRo/rpuKRK3vvLrokffdKPNdKieMl6iXfR8BFQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from BY1PR11MB8053.namprd11.prod.outlook.com (2603:10b6:a03:525::18)
+ by MW4PR11MB6763.namprd11.prod.outlook.com (2603:10b6:303:20b::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 17 Dec
+ 2026 00:26:44 +0000
+Received: from BY1PR11MB8053.namprd11.prod.outlook.com
+ ([fe80::a0a8:36ec:3048:e91c]) by BY1PR11MB8053.namprd11.prod.outlook.com
+ ([fe80::a0a8:36ec:3048:e91c%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 00:26:44 +0000
+From: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
+To: "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>, "x86@kernel.org"
+	<x86@kernel.org>
+CC: "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "Li, Xiaoyao"
+	<xiaoyao.li@intel.com>, "Hansen, Dave" <dave.hansen@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>, "Hunter, Adrian"
+	<adrian.hunter@intel.com>, "tony.lindgren@linux.intel.com"
+	<tony.lindgren@linux.intel.com>, "kas@kernel.org" <kas@kernel.org>, "Xu,
+ Yilun" <yilun.xu@intel.com>, "artem.bityutskiy@linux.intel.com"
+	<artem.bityutskiy@linux.intel.com>, "nik.borisov@suse.com"
+	<nik.borisov@suse.com>, "Mehta, Sohil" <sohil.mehta@intel.com>, "Duan,
+ Zhenzhong" <zhenzhong.duan@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
+	"Fang, Peter" <peter.fang@intel.com>, "Maloor, Kishen"
+	<kishen.maloor@intel.com>
+Subject: Re: [PATCH v6 1/6] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
+ a wrapper
+Thread-Topic: [PATCH v6 1/6] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
+ a wrapper
+Thread-Index: AQHdghlbACRvYw1Rr0iLweuPNvhV3LdgdmEA
+Date: Thu, 17 Dec 2026 00:26:44 +0000
+Message-ID: <ad85dbd8f7a503f5ae20b714f2ee0f682045dde8.camel@intel.com>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+	 <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
+In-Reply-To: <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.44.4-0ubuntu2.1 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BY1PR11MB8053:EE_|MW4PR11MB6763:EE_
+x-ms-office365-filtering-correlation-id: 9e227b2f-847e-41fe-c227-08df5bd46de5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|6133799003|261022105027099003|261021121427099003|261022075727099003|261026140227099003|18002099003|22082099003|56012099006|261028144727099003|261102123227099003|10067099003|38070700021;
+x-microsoft-antispam-message-info: yUBOoHR1YGImWzNUhI66F1KEsckKEwXMdk6isTmJ85TAyr/TuC4VpdT7V4hNS1ZcTLZMT/xxtP4QXyAv7OO0ybKr4DeFJp5gRRqOIHQosgtHG4BcG/JklLh+dOXFmXA3XctFy7hwsbG4kt6nLo3GgOKZTgyHSX/QLVZnkv5rE2CReLqG3AGXNHuUyi2M7tYERB4KkrZG4Kk0dl2EjYRjbKWHhyqxO08/qoIMul5Ikxo7vc9JiaHMI9ltP9UA9jH3RIUUj8lhA+EdNg6xbR6VM+S5JoKjwqryDQifxMaIoo7wjw59fnX4/G13TPGS7PeTzDQMk8/k9MSSOQjwlrlitA6sUxtEkoiIkGQbqGl9R1rwFTRWhU3wD3aKdMnxDBsVjw5jvpAD7gk2nW00XjrpAV4r540pcE0k/XLOn0AvTMcx7FL/ClkwZAN00LTkjib0nfYTLl311KL7oAQEzztqb/ydxBS3h4uivQSU1f/FyMEPaxgbQPWp909zMd3YGH/1+npGcj09bD4J7JiHinzvsc6ZKPzCDEGCc54NK9apQyn/M+X5DEdtviEg57VQM4OBjsC3NlFtSscVlPSct9J+c+RuFlBvnTXIQcgJeUbIwLTNiNCBgPUwUyCRz9vPmu4VCd+dA4l6+4U6Eh7xPTcZDM1gD03yueJHkIqeLqaBRhO8G5jae+uZ6f0q/Gdg9euy
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BY1PR11MB8053.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(261022105027099003)(261021121427099003)(261022075727099003)(261026140227099003)(18002099003)(22082099003)(56012099006)(261028144727099003)(261102123227099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?QklRejAwZ1hiTTdpbElZSW5jVm16SlVYcTd5UURsbGEwcWdxNmlCbDNEU1Z1?=
+ =?utf-8?B?VWpncUFqWk1XMTg4MkZsc1J0bWpNZmpXaE4zcElBVCs4T3h2aGpyMlY3RXRR?=
+ =?utf-8?B?ZXZhUUVsTzgvVG9HUm11a0dpZXZlODJsUGpLMVJmZlZ6OEptRDJaTHdIemo5?=
+ =?utf-8?B?TDRUL1FMQ1JIRUc2TDNQODcvSGFZWVRyUm85MFA3cHAyQnptdHZsUkhqVktF?=
+ =?utf-8?B?SjBhb2l3MzRhZzI2RTJaRThaWWxSRnVrM2Z0WWxCM0hHRHh4YjgxdldaQWk3?=
+ =?utf-8?B?UExxeE00cDhWU2NSNVNQRjVFeWRtVU9obWlzR24wWWtZS01hTVVRR0k0TjNT?=
+ =?utf-8?B?N3dkbC9QTS9zVnl6USswYUgxV2JQM0d0UndaUE9ZVUlvOXV3RWZLWEVPa2hi?=
+ =?utf-8?B?RThCckd4c2ljYlhzUDBTd1NEUGtPWGtuQzJqZFR4K3JOMDdDc0xEQWpyb0Nx?=
+ =?utf-8?B?Tk01dkFPVzJPdHlESUNQZWNPR3h6UU0zaitxUFhPNDhRTktHbWZ1dUcwMnZG?=
+ =?utf-8?B?bEhDN3V6Z3czdVc5VlBBNVBvUVV6REQ3bnkwckV5dTVBcXZ6Ulp3dVJrTFp0?=
+ =?utf-8?B?aGVRbmJ1SDAvekhUVmJ4VGE4bU1NY084SXBrRjRmSEZScms0T0R5RmxNMC9l?=
+ =?utf-8?B?dEpyd3BjS1N2Tlp3VXhjeG5VNXJOOXkvd1hSclViY1pnOTRMMDhNcGp0dFRp?=
+ =?utf-8?B?d1J3MnBaRFI2ZzNzK0dYMWt1RGdpQ3ZDSWpqTVR5Kys3NmFpZVppTkFYRWFn?=
+ =?utf-8?B?bS9KcjArOS9DVWhGMzVSQkx3RWFNeFBURnNXTjdPbnZUOWxQTmtSY3N3Ny9Q?=
+ =?utf-8?B?RklrS2NTSmJ2dFJlbXY2eHhpMUxzWXhpc09WYVdmQXR2VC9VUzFWQnJqdCt6?=
+ =?utf-8?B?ZnJ3L1U0MmJQRGRacnJQQWw4STBDWGVDaHl3aVlTZnJtRno3K29nTXg2M2lt?=
+ =?utf-8?B?MVdZYzlYaTY1bmZMZW4zOExIakMrWnJxNy9uc0x5VUJwTDBFMnkwQnIwKzBp?=
+ =?utf-8?B?NXFmMTh5YVNvUUpMRkFxZ0hrWEl2RXBXTnBqMm5nNkE5MzBUalB1c09XV09B?=
+ =?utf-8?B?RHVaVWZRUVp3azBCV0hWR0k0aWpWZXE4eGkvS0dFM2lYbzJ6eDlnSGlWQ001?=
+ =?utf-8?B?STROOCtYcm8wZmRyeDkzdHNZY0g3REJIUW1RbS9DaVkvS1A1UTZHaCtsdGFL?=
+ =?utf-8?B?d1dSU3JiSmg5YUFTQlk1TFZGRHRET0loekFqenZCM05jUkJBWHVpMUFXUmk2?=
+ =?utf-8?B?OEQxQnhoK0UvYnhNT0g2ZjkrSHVuNThITTlCOGZ3NW0zS1l0S2lmb2lrdVI5?=
+ =?utf-8?B?cnV0YVlYTEw0cFNXQWE1WmxRYUVIQTJqa3BqdlY0VmcyT3ozU1piVHBJR0Zj?=
+ =?utf-8?B?d2t6WnlBNWpQOUE5Z1FVVENpdXJCeWR4a2w3QS85Q2FNQlJsemtQUlZic1Ix?=
+ =?utf-8?B?ajRJektka2h2MUFjRmQvL1lBTWVpTUt5ZGVZTkZIR3loUHY0UTZjRXg1aHJ2?=
+ =?utf-8?B?Z2kvTzdvQ2RLWE9vRHpVNjBmcnZIemdtd1VoS2pUNnZqUWZmRkM0R3gxMGxR?=
+ =?utf-8?B?M2tFRVVBMmpvQkJ1NEZNZ2dKWXkyK2YzYXhkbmNxbDFpYWtoejBldGIxZEU1?=
+ =?utf-8?B?SEROOWVzMDQ4Uy85c3dBdFRRZUhpdFdXdC80K3N0RnhKZ1MwbnNENkNBYkN2?=
+ =?utf-8?B?VzZ2SkxtQ2VmU1V2cUtZVVh5OCtlMVJNYnhzbTd2UTBrazliQ2FJUHFTT1I5?=
+ =?utf-8?B?OCs5bk1NcWtKc0MxMGM5ZVFkcnI4M25sZVRsamF0d1VRald0SWxZclhtb1Zl?=
+ =?utf-8?B?TmVndU1DSjVuRHR6WkwzaXV6UU9ldEVESmNsU2M3WEFENlI2Q3lDUXBzdzJS?=
+ =?utf-8?B?Z0RNaXNuTUZmWVpFbnE1Zm91aUpaamRIdVBzTlNNV2ZUdnU2cmFETmNJR2tT?=
+ =?utf-8?B?SUN2WlB5c0o0ZGhhNE0yNjhCQ1YxdzVtV3BLa2pDWjZKMUxiUTFWSlEwVnpP?=
+ =?utf-8?B?R2ZTaWZDVmdTTzdyaStEcVJSNVptZzJxVkw0ZTRHRndrcUZFZFpsWldYcGVw?=
+ =?utf-8?B?cjFMMDFPUHZhZk0zN0ZzelQ4SlVFQW1FS3JBQ1hpazBCd2hLK25JK2h4YkN6?=
+ =?utf-8?B?Y3lKOWl0QzB1akt3WkZJeFZoaVFjaG5XRXFoR3ZYcEt5QUZjV1NtNC9JMU0r?=
+ =?utf-8?B?KzV1b3BIUEpONzZ2bnc2UW03KzYyM0tRd0ZMVlZ0UW9SVjVwL1VOZnErajNk?=
+ =?utf-8?B?QUdQeVRKQWxNMDkyUEMwajZhTSt3MmdidlRJTTdLMGhZZ2RrZEVGckpMZSt5?=
+ =?utf-8?B?b29rdjlaWE9ZdUFxd2VEOStVdkpPbkpYdzBOTmVkbXJ0cFdyQXM3US84bUVZ?=
+ =?utf-8?Q?mJ7BBKiAZmoCb3jo=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <33456DC22223C44EBACB6BB743E452D4@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,725 +204,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: MiUr9a01QryHpE6p0us5RyyEj+WEoF74UfNIM+9Tij03HtPgA30KE13aVbDXNMbV0f5sLqKmTrwnrIwLW5WorC90+0awF28pO8c/2MP58KdqjlyrGGqJavq2Zd/kyVy3sdRPLOpcdcwv2088XU3kkKbUgt8e+xgGckpmYwYTkIjV9ByfAkk1HZP7/u5lr2mIj1gC05/1JGS3F/1hbKMdP9WYMUOrJJ0yq5uNNSeT0Mb2foj21uhMW//GLG0ePeF3to4AJp5lvwsiJtYitOwDvm/iu/f5O3At1NIUpBEYzi0DOxdYzoFdZQDN2eBgrNhnHL6pjB0Q+70BJQamNv/yiQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BY1PR11MB8053.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9e227b2f-847e-41fe-c227-08df5bd46de5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 00:26:44.4758
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: oYWRHW1rrl+Y2VSkqIHKDBcsfSUkQ74uPdqWXPckv8N7HKzIhdWMBkvUTa4ohAhd93mePdPgnRB4+lAZ1QYG2kYfsG3zmCL5ECsXYRTWt/Q=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB6763
+X-OriginatorOrg: intel.com
 
-Add tests for stack_only functions that name the .cold parts of the old
-and the new function.  The livepatch names them in two stack_only
-functions, one with only old code and one with only new code, so that
-both cases are covered:
-
- - A task sleeps in a call made from the .cold part of the function
-   being patched.  The patching transition must wait for it.
-
- - A task sleeps in a call made from the .cold part of the new function,
-   in the livepatch module.  The unpatching transition must wait for it.
-
- - The same, but an atomic replace livepatch replaces the livepatch.
-   Its patching transition must wait for the task.
-
- - The same, but another livepatch patches the function again, without
-   an atomic replace.  Its patching transition must wait for the task.
-
-GCC on x86 moves the paths that call a cold function into a .cold part.
-The kernel's __cold is empty with GCC older than 14 when
-CONFIG_FUNCTION_ALIGNMENT is set, which is always the case on x86_64, so
-the modules use the cold attribute directly on x86.  GCC 8 calls the
-part "<func>.cold.<N>", so it must be GCC 9 or newer.
-
-Clang only splits functions when it has a profile.  As Dylan Hatch
-suggested, the Makefile gives clang a basic block sections list instead,
-which leaves only the entry block in the test functions.  The two
-objects are built without LTO, which would generate the code at link
-time, without the list.  Clang drops the arguments of a static function
-that is always called with the same ones, so the function being patched
-isn't static.
-
-The tests are skipped if the test modules have no .cold part.
-
-The livepatch module refers to the .cold part of its new function with
-a weak reference, so that it builds either way.  Clang's assembler makes
-the target of a weak reference weak, though, and then objtool can't find
-the function the part belongs to.  With the list, clang always splits
-the function, so the module refers to the part directly.  It keeps the
-reference in .init.klp_funcs, which objtool doesn't check for references
-to code without ENDBR, like klp-build does.
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- tools/testing/selftests/livepatch/Makefile    |   1 +
- tools/testing/selftests/livepatch/README      |   3 +
- .../testing/selftests/livepatch/test-cold.sh  | 272 ++++++++++++++++++
- .../selftests/livepatch/test_modules/Makefile |  16 ++
- .../livepatch/test_modules/test_klp_cold.bb   |  10 +
- .../test_modules/test_klp_cold_mod.c          | 102 +++++++
- .../test_modules/test_klp_cold_patch.c        | 129 +++++++++
- .../test_modules/test_klp_cold_patch2.c       |  55 ++++
- 8 files changed, 588 insertions(+)
- create mode 100755 tools/testing/selftests/livepatch/test-cold.sh
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold.bb
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch2.c
-
-diff --git a/tools/testing/selftests/livepatch/Makefile b/tools/testing/selftests/livepatch/Makefile
-index bd3127ec951c..9d6f5b0524c0 100644
---- a/tools/testing/selftests/livepatch/Makefile
-+++ b/tools/testing/selftests/livepatch/Makefile
-@@ -6,6 +6,7 @@ TEST_PROGS_EXTENDED := functions.sh
- TEST_PROGS := \
- 	test-livepatch.sh \
- 	test-callbacks.sh \
-+	test-cold.sh \
- 	test-shadow-vars.sh \
- 	test-state.sh \
- 	test-ftrace.sh \
-diff --git a/tools/testing/selftests/livepatch/README b/tools/testing/selftests/livepatch/README
-index d2035dd64a2b..7dc4148c1267 100644
---- a/tools/testing/selftests/livepatch/README
-+++ b/tools/testing/selftests/livepatch/README
-@@ -15,6 +15,9 @@ Config
- 
- Set CONFIG_LIVEPATCH=y option and it's prerequisites.
- 
-+test-cold.sh needs the test modules to be built with GCC 9 or newer for x86,
-+or with clang, and is skipped otherwise.
-+
- 
- Building the tests
- ------------------
-diff --git a/tools/testing/selftests/livepatch/test-cold.sh b/tools/testing/selftests/livepatch/test-cold.sh
-new file mode 100755
-index 000000000000..91a36965ece2
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test-cold.sh
-@@ -0,0 +1,272 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+
-+. $(dirname $0)/functions.sh
-+
-+MOD_TARGET=test_klp_cold_mod
-+MOD_LIVEPATCH=test_klp_cold_patch
-+MOD_LIVEPATCH2=test_klp_cold_patch2
-+MOD_REPLACE=test_klp_atomic_replace
-+
-+setup_config
-+
-+# Compilers can move the cold blocks of a function into a separate
-+# "<name>.cold" part, which the function enters with a jump, not a call.
-+# A task sleeping in a call made from the .cold part has no return address
-+# inside the function itself.  So the livepatch names the .cold parts of
-+# the old and the new function in a stack_only function, which klp-build
-+# does automatically, and the transition waits for tasks in them.
-+#
-+# On x86, GCC moves the paths that call a cold function into a .cold part.
-+# GCC 8 calls the part "<name>.cold.<N>", so it must be GCC 9 or newer.
-+# Clang only splits functions when it has a profile, so the test modules
-+# give it a basic block sections list instead.
-+
-+for mod in $MOD_TARGET $MOD_LIVEPATCH $MOD_LIVEPATCH2 $MOD_REPLACE; do
-+	[[ -f "test_modules/$mod.ko" ]] ||
-+		die "Can't find \"test_modules/$mod.ko\", try \"make\""
-+done
-+
-+# Look for the exact symbol name.  The livepatch module refers to the .cold
-+# part of its new function by name even when there is none, so check the
-+# target module, which is built the same way.  If the livepatch module has
-+# no .cold part anyway, it fails to load.
-+tr '\0' '\n' < "test_modules/$MOD_TARGET.ko" | grep -qxF "test_klp_cold_func.cold" ||
-+	skip "test functions have no .cold part, this needs GCC 9 or newer on x86, or clang"
-+
-+# release_worker() - let the worker leave the .cold part
-+function release_worker() {
-+	log "% echo 0 > /sys/module/$MOD_TARGET/parameters/block_transition"
-+	echo 0 > "/sys/module/$MOD_TARGET/parameters/block_transition"
-+}
-+
-+# check_transition_blocked(modname) - the transition must wait for the
-+#	worker while it sleeps in a .cold part.  Give the kernel 3 seconds,
-+#	so it retries the transition a few times.
-+#	modname - livepatch in transition
-+function check_transition_blocked() {
-+	local transition="$SYSFS_KLP_DIR/$1/transition"
-+	local i
-+
-+	for i in $(seq 30); do
-+		if [[ "$(cat "$transition" 2>/dev/null)" != "1" ]]; then
-+			release_worker
-+			die "transition finished while a task was sleeping in a .cold part"
-+		fi
-+		sleep .1
-+	done
-+}
-+
-+
-+# A task sleeps in the .cold part of the function being patched:
-+#
-+# - Load the target module.  Its worker calls test_klp_cold_func() and
-+#   sleeps in a call made from test_klp_cold_func.cold.
-+#
-+# - Load the livepatch.  The patching transition waits for the worker.
-+#
-+# - Release the worker, and the transition completes.
-+
-+start_test "patch a function while a task sleeps in its .cold part"
-+
-+load_mod $MOD_TARGET block_transition=Y
-+load_lp_nowait $MOD_LIVEPATCH
-+check_transition_blocked $MOD_LIVEPATCH
-+release_worker
-+loop_until 'grep -q '^0$' $SYSFS_KLP_DIR/$MOD_LIVEPATCH/transition' ||
-+	die "failed to complete transition"
-+disable_lp $MOD_LIVEPATCH
-+unload_lp $MOD_LIVEPATCH
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_TARGET.ko block_transition=Y
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_TARGET: test_klp_cold_wait enter
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+% echo 0 > /sys/module/$MOD_TARGET/parameters/block_transition
-+$MOD_TARGET: test_klp_cold_wait exit
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit"
-+
-+
-+# A task sleeps in the .cold part of the new function, in the livepatch
-+# module:
-+#
-+# - Load the livepatch, then the target module.  The worker calls the
-+#   new function and sleeps in a call made from
-+#   livepatch_test_klp_cold_func.cold.
-+#
-+# - Disable the livepatch.  The unpatching transition waits for the
-+#   worker.  If it didn't, the livepatch module could be removed while
-+#   the worker still has a return address into it.
-+#
-+# - Release the worker, and the transition completes.
-+
-+start_test "unpatch a function while a task sleeps in the new function's .cold part"
-+
-+load_lp $MOD_LIVEPATCH
-+load_mod $MOD_TARGET block_transition=Y
-+log "% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled"
-+echo 0 > "$SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled" || {
-+	release_worker
-+	die "failed to disable livepatch $MOD_LIVEPATCH"
-+}
-+check_transition_blocked $MOD_LIVEPATCH
-+release_worker
-+loop_until '[[ ! -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]' ||
-+	die "failed to disable livepatch $MOD_LIVEPATCH"
-+unload_lp $MOD_LIVEPATCH
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% insmod test_modules/$MOD_TARGET.ko block_transition=Y
-+livepatch: applying patch '$MOD_LIVEPATCH' to loading module '$MOD_TARGET'
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_LIVEPATCH: livepatch_test_klp_cold_wait enter
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+% echo 0 > /sys/module/$MOD_TARGET/parameters/block_transition
-+$MOD_LIVEPATCH: livepatch_test_klp_cold_wait exit
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit"
-+
-+
-+# A task sleeps in the .cold part of the new function of a livepatch,
-+# which an atomic replace livepatch replaces:
-+#
-+# - Load the livepatch, then the target module.  The worker sleeps in a
-+#   call made from livepatch_test_klp_cold_func.cold.
-+#
-+# - Load an atomic replace livepatch, which doesn't patch the target
-+#   module.  Its transition waits for the worker, as the replaced
-+#   livepatch, and its module, go away when it completes.
-+#
-+# - Release the worker, and the transition completes.
-+
-+start_test "replace a livepatch while a task sleeps in its new function's .cold part"
-+
-+load_lp $MOD_LIVEPATCH
-+load_mod $MOD_TARGET block_transition=Y
-+load_lp_nowait $MOD_REPLACE replace=1
-+check_transition_blocked $MOD_REPLACE
-+release_worker
-+loop_until 'grep -q '^0$' $SYSFS_KLP_DIR/$MOD_REPLACE/transition' ||
-+	die "failed to complete transition"
-+loop_until '[[ ! -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]' ||
-+	die "replaced livepatch $MOD_LIVEPATCH wasn't removed"
-+unload_lp $MOD_LIVEPATCH
-+disable_lp $MOD_REPLACE
-+unload_lp $MOD_REPLACE
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% insmod test_modules/$MOD_TARGET.ko block_transition=Y
-+livepatch: applying patch '$MOD_LIVEPATCH' to loading module '$MOD_TARGET'
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_LIVEPATCH: livepatch_test_klp_cold_wait enter
-+% insmod test_modules/$MOD_REPLACE.ko replace=1
-+livepatch: enabling patch '$MOD_REPLACE'
-+livepatch: '$MOD_REPLACE': initializing patching transition
-+livepatch: '$MOD_REPLACE': starting patching transition
-+% echo 0 > /sys/module/$MOD_TARGET/parameters/block_transition
-+$MOD_LIVEPATCH: livepatch_test_klp_cold_wait exit
-+livepatch: '$MOD_REPLACE': completing patching transition
-+livepatch: '$MOD_REPLACE': patching complete
-+% rmmod $MOD_LIVEPATCH
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_REPLACE/enabled
-+livepatch: '$MOD_REPLACE': initializing unpatching transition
-+livepatch: '$MOD_REPLACE': starting unpatching transition
-+livepatch: '$MOD_REPLACE': completing unpatching transition
-+livepatch: '$MOD_REPLACE': unpatching complete
-+% rmmod $MOD_REPLACE
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit"
-+
-+
-+# A task sleeps in the .cold part of the new function of a livepatch, and
-+# another livepatch patches the same function again, without an atomic
-+# replace:
-+#
-+# - Load the livepatch, then the target module.  The worker sleeps in a
-+#   call made from livepatch_test_klp_cold_func.cold.
-+#
-+# - Load the other livepatch.  Its transition waits for the worker, which
-+#   still runs the new function of the first livepatch.
-+#
-+# - Release the worker, and the transition completes.
-+
-+start_test "patch a function again while a task sleeps in its new function's .cold part"
-+
-+load_lp $MOD_LIVEPATCH
-+load_mod $MOD_TARGET block_transition=Y
-+load_lp_nowait $MOD_LIVEPATCH2
-+check_transition_blocked $MOD_LIVEPATCH2
-+release_worker
-+loop_until 'grep -q '^0$' $SYSFS_KLP_DIR/$MOD_LIVEPATCH2/transition' ||
-+	die "failed to complete transition"
-+disable_lp $MOD_LIVEPATCH2
-+unload_lp $MOD_LIVEPATCH2
-+disable_lp $MOD_LIVEPATCH
-+unload_lp $MOD_LIVEPATCH
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% insmod test_modules/$MOD_TARGET.ko block_transition=Y
-+livepatch: applying patch '$MOD_LIVEPATCH' to loading module '$MOD_TARGET'
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_LIVEPATCH: livepatch_test_klp_cold_wait enter
-+% insmod test_modules/$MOD_LIVEPATCH2.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH2'
-+livepatch: '$MOD_LIVEPATCH2': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH2': starting patching transition
-+% echo 0 > /sys/module/$MOD_TARGET/parameters/block_transition
-+$MOD_LIVEPATCH: livepatch_test_klp_cold_wait exit
-+livepatch: '$MOD_LIVEPATCH2': completing patching transition
-+livepatch: '$MOD_LIVEPATCH2': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH2/enabled
-+livepatch: '$MOD_LIVEPATCH2': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH2': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH2': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH2': unpatching complete
-+% rmmod $MOD_LIVEPATCH2
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit"
-+
-+exit 0
-diff --git a/tools/testing/selftests/livepatch/test_modules/Makefile b/tools/testing/selftests/livepatch/test_modules/Makefile
-index 6204332cad2e..6ceef48e7b9d 100644
---- a/tools/testing/selftests/livepatch/test_modules/Makefile
-+++ b/tools/testing/selftests/livepatch/test_modules/Makefile
-@@ -6,6 +6,9 @@ obj-m += test_klp_atomic_replace.o \
- 	test_klp_callbacks_demo.o \
- 	test_klp_callbacks_demo2.o \
- 	test_klp_callbacks_mod.o \
-+	test_klp_cold_mod.o \
-+	test_klp_cold_patch.o \
-+	test_klp_cold_patch2.o \
- 	test_klp_func_stack_only_demo.o \
- 	test_klp_func_stack_only_demo2.o \
- 	test_klp_func_stack_only_mod.o \
-@@ -19,6 +22,19 @@ obj-m += test_klp_atomic_replace.o \
- 	test_klp_state3.o \
- 	test_klp_syscall.o
- 
-+# Clang only splits functions when it has a profile.  Give it a list that
-+# moves all but the entry block of the test functions into a .cold part.
-+# With LTO, the code would be generated at link time, without the list.
-+ifdef CONFIG_CC_IS_CLANG
-+CFLAGS_COLD := $(call cc-option,-fbasic-block-sections=list=$(TESTMODS_DIR)/test_klp_cold.bb)
-+ifneq ($(CFLAGS_COLD),)
-+CFLAGS_test_klp_cold_mod.o += $(CFLAGS_COLD)
-+CFLAGS_test_klp_cold_patch.o += $(CFLAGS_COLD) -DTEST_KLP_COLD_LIST
-+CFLAGS_REMOVE_test_klp_cold_mod.o += $(CC_FLAGS_LTO)
-+CFLAGS_REMOVE_test_klp_cold_patch.o += $(CC_FLAGS_LTO)
-+endif
-+endif
-+
- # Ensure that KDIR exists, otherwise skip the compilation
- modules:
- ifneq ("$(wildcard $(KDIR))", "")
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cold.bb b/tools/testing/selftests/livepatch/test_modules/test_klp_cold.bb
-new file mode 100644
-index 000000000000..fcefacf6405f
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold.bb
-@@ -0,0 +1,10 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Basic block sections list for clang, see the Makefile.  Only the entry
-+# block stays in each function, and clang moves the other blocks into
-+# "<function>.cold".  The list uses the original format, which all clang
-+# versions that support the option read.
-+!test_klp_cold_func
-+!!0
-+!livepatch_test_klp_cold_func
-+!!0
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
-new file mode 100644
-index 000000000000..6063774d7788
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
-@@ -0,0 +1,102 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/workqueue.h>
-+
-+/* load/run-time control from sysfs writer  */
-+static bool block_transition;
-+module_param(block_transition, bool, 0644);
-+MODULE_PARM_DESC(block_transition, "block_transition (default=false)");
-+
-+static void test_klp_cold_work_func(struct work_struct *work);
-+static DECLARE_WORK(work, test_klp_cold_work_func);
-+static DECLARE_COMPLETION(test_klp_cold_started);
-+
-+/*
-+ * The kernel's __cold is empty with GCC older than 14 when functions are
-+ * aligned, which they always are on x86_64, because such GCC drops the
-+ * alignment of cold functions.  That doesn't matter for this test function,
-+ * so use the attribute directly on x86, where GCC splits functions.
-+ */
-+#ifdef CONFIG_X86
-+#define __test_cold	__attribute__((__cold__))
-+#else
-+#define __test_cold	__cold
-+#endif
-+
-+/*
-+ * Because this function is cold, GCC moves the block that calls it out
-+ * of test_klp_cold_func() and into test_klp_cold_func.cold, which
-+ * test_klp_cold_func() enters with a jump.  Clang does the same, as the
-+ * Makefile gives it a basic block sections list.  While the worker sleeps
-+ * here, its return address points into test_klp_cold_func.cold only.
-+ */
-+static noinline __test_cold void test_klp_cold_wait(bool *block,
-+						    struct completion *started)
-+{
-+	pr_info("%s enter\n", __func__);
-+	complete(started);
-+
-+	while (READ_ONCE(*block))
-+		msleep(20);
-+
-+	pr_info("%s exit\n", __func__);
-+}
-+
-+/*
-+ * test_klp_cold_patch replaces this function, so it must keep its name and
-+ * arguments.  __noclone stops GCC from cloning it for the constant
-+ * arguments, which would rename it to test_klp_cold_func.constprop.0.
-+ * Clang would drop the arguments of a static function instead, so it isn't
-+ * static.  "return 1" keeps the call above from becoming a tail call.
-+ */
-+int test_klp_cold_func(bool *block, struct completion *started);
-+noinline __noclone int test_klp_cold_func(bool *block,
-+					  struct completion *started)
-+{
-+	if (READ_ONCE(*block)) {
-+		test_klp_cold_wait(block, started);
-+		return 1;
-+	}
-+
-+	return 0;
-+}
-+
-+static void test_klp_cold_work_func(struct work_struct *work)
-+{
-+	/* Don't leave init waiting if block_transition was cleared already. */
-+	if (!test_klp_cold_func(&block_transition, &test_klp_cold_started))
-+		complete(&test_klp_cold_started);
-+}
-+
-+static int test_klp_cold_mod_init(void)
-+{
-+	pr_info("%s\n", __func__);
-+
-+	if (READ_ONCE(block_transition)) {
-+		schedule_work(&work);
-+		/* Return once the worker is in the .cold part. */
-+		wait_for_completion(&test_klp_cold_started);
-+	}
-+
-+	return 0;
-+}
-+
-+static void test_klp_cold_mod_exit(void)
-+{
-+	WRITE_ONCE(block_transition, false);
-+	flush_work(&work);
-+	pr_info("%s\n", __func__);
-+}
-+
-+module_init(test_klp_cold_mod_init);
-+module_exit(test_klp_cold_mod_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Song Liu <song@kernel.org>");
-+MODULE_DESCRIPTION("Livepatch test: target function with a .cold part");
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
-new file mode 100644
-index 000000000000..49abcc59dc7f
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
-@@ -0,0 +1,129 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/livepatch.h>
-+
-+/* See test_klp_cold_mod.c. */
-+#ifdef CONFIG_X86
-+#define __test_cold	__attribute__((__cold__))
-+#else
-+#define __test_cold	__cold
-+#endif
-+
-+/*
-+ * Same as test_klp_cold_wait() in test_klp_cold_mod, so that the new
-+ * function also has a .cold part, in this module.
-+ */
-+static noinline __test_cold void livepatch_test_klp_cold_wait(bool *block,
-+							      struct completion *started)
-+{
-+	pr_info("%s enter\n", __func__);
-+	complete(started);
-+
-+	while (READ_ONCE(*block))
-+		msleep(20);
-+
-+	pr_info("%s exit\n", __func__);
-+}
-+
-+static noinline __noclone int livepatch_test_klp_cold_func(bool *block,
-+							   struct completion *started)
-+{
-+	if (READ_ONCE(*block)) {
-+		livepatch_test_klp_cold_wait(block, started);
-+		return 1;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * GCC and clang call the .cold part of livepatch_test_klp_cold_func()
-+ * "livepatch_test_klp_cold_func.cold".  objtool needs it to be a local
-+ * symbol to find the function it belongs to.
-+ *
-+ * With the list from the Makefile, clang always splits the function, so
-+ * refer to the part directly.  Otherwise, use a weak reference, which
-+ * resolves to NULL if the compiler didn't split the function.  Unlike
-+ * __weak, weakref leaves the .cold part local with GCC, but not with clang.
-+ */
-+#ifdef TEST_KLP_COLD_LIST
-+extern char livepatch_test_klp_cold_func_cold[]
-+	__asm__("livepatch_test_klp_cold_func.cold");
-+#else
-+static void livepatch_test_klp_cold_func_cold(void)
-+	__attribute__((weakref("livepatch_test_klp_cold_func.cold")));
-+#endif
-+
-+/*
-+ * Nothing calls the .cold part through this pointer, but objtool warns about
-+ * a data reference to code without ENDBR.  It doesn't check .init.klp_funcs,
-+ * where klp-build puts such references, so keep the pointer there until
-+ * test_klp_cold_patch_init() runs.
-+ */
-+static void *livepatch_cold_part __section(".init.klp_funcs") =
-+	livepatch_test_klp_cold_func_cold;
-+
-+static struct klp_func funcs[] = {
-+	{
-+		.old_name = "test_klp_cold_func",
-+		.new_func = livepatch_test_klp_cold_func,
-+	},
-+	/*
-+	 * The stack check can't tell that a .cold part belongs to the function
-+	 * it was split off, so name the parts explicitly.  klp-build puts both
-+	 * in one stack_only function, but either may be missing, as only the
-+	 * old or only the new function may have one.  Test both cases.
-+	 */
-+	{
-+		.old_name = "test_klp_cold_func.cold",
-+		.stack_only = true,
-+	},
-+	{
-+		/* .new_func is set by test_klp_cold_patch_init(). */
-+		.stack_only = true,
-+	},
-+	{},
-+};
-+
-+static struct klp_object objs[] = {
-+	{
-+		.name = "test_klp_cold_mod",
-+		.funcs = funcs,
-+	},
-+	{},
-+};
-+
-+static struct klp_patch patch = {
-+	.mod = THIS_MODULE,
-+	.objs = objs,
-+};
-+
-+static int __init test_klp_cold_patch_init(void)
-+{
-+	/* Don't let the compiler move the reference into .init.text. */
-+	funcs[2].new_func = READ_ONCE(livepatch_cold_part);
-+	if (!funcs[2].new_func) {
-+		pr_err("livepatch_test_klp_cold_func() has no .cold part\n");
-+		return -ENOENT;
-+	}
-+
-+	return klp_enable_patch(&patch);
-+}
-+
-+static void test_klp_cold_patch_exit(void)
-+{
-+}
-+
-+module_init(test_klp_cold_patch_init);
-+module_exit(test_klp_cold_patch_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_INFO(livepatch, "Y");
-+MODULE_AUTHOR("Song Liu <song@kernel.org>");
-+MODULE_DESCRIPTION("Livepatch test: replacement function with a .cold part");
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch2.c b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch2.c
-new file mode 100644
-index 000000000000..8f5102864fda
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch2.c
-@@ -0,0 +1,55 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/completion.h>
-+#include <linux/livepatch.h>
-+
-+/*
-+ * Patches test_klp_cold_func() again, on top of test_klp_cold_patch, without
-+ * an atomic replace.  It's never called in the test.
-+ */
-+static int livepatch2_test_klp_cold_func(bool *block, struct completion *started)
-+{
-+	return 0;
-+}
-+
-+static struct klp_func funcs[] = {
-+	{
-+		.old_name = "test_klp_cold_func",
-+		.new_func = livepatch2_test_klp_cold_func,
-+	},
-+	{},
-+};
-+
-+static struct klp_object objs[] = {
-+	{
-+		.name = "test_klp_cold_mod",
-+		.funcs = funcs,
-+	},
-+	{},
-+};
-+
-+static struct klp_patch patch = {
-+	.mod = THIS_MODULE,
-+	.objs = objs,
-+};
-+
-+static int test_klp_cold_patch2_init(void)
-+{
-+	return klp_enable_patch(&patch);
-+}
-+
-+static void test_klp_cold_patch2_exit(void)
-+{
-+}
-+
-+module_init(test_klp_cold_patch2_init);
-+module_exit(test_klp_cold_patch2_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_INFO(livepatch, "Y");
-+MODULE_AUTHOR("Song Liu <song@kernel.org>");
-+MODULE_DESCRIPTION("Livepatch test: livepatch stacked on test_klp_cold_patch");
--- 
-2.53.1-Meta
-
+T24gV2VkLCAyMDI2LTEyLTAyIGF0IDEyOjQzICswODAwLCBYdSBZaWx1biB3cm90ZToNCj4gVERI
+LlNZUy5DT05GSUcgaXMgY3VycmVudGx5IG5vdCB3cmFwcGVkIGluIGEgU0VBTUNBTEwgd3JhcHBl
+ciBiZWNhdXNlIGl0DQo+IGlzIG5vdCBleHBvc2VkIHRvIGV4dGVybmFsIGNhbGxlcnMgKHN1Y2gg
+YXMgS1ZNKSwgYWxzbyBiZWNhdXNlIHRoZQ0KPiBsZXZlbCBvZiBURFggQUJJIGRldGFpbHMgbmVl
+ZGVkIHRvIHBlcmZvcm0gdGhlIGNhbGwgaXMgbG93IGVub3VnaCB0bw0KPiBmbG93IHdlbGwgd2l0
+aCB0aGUgY2FsbGluZyBjb2RlLg0KDQoiLCBhbHNvIiBiaXQgaXMgd2VpcmQgZ3JhbW1hciB3aXNl
+LiBNYXliZSBqdXN0IGFkZCBhbiAiLCBhbmQgYWxzbyINCg0KPiANCj4gQnV0IGFzIG1vcmUgY29u
+ZmlndXJhdGlvbnMgYXJlIGJlaW5nIGFkZGVkIHRvIHRoaXMgU0VBTUNBTEwgbGVhZiwgbW9yZQ0K
+PiBBQkkgZGV0YWlscyBhcmUgbGVha2VkIGludG8gdGhlIHN1cnJvdW5kaW5nIGNhbGxlciBjb2Rl
+LCB3aGljaCBkZWNyZWFzZXMNCj4gdGhlIHJlYWRhYmlsaXR5IG9mIHRoZSBjYWxsZXIgbG9naWMu
+IFRoZSBmaXJzdCBjYXNlIGlzIHRoYXQgdGhlIER5bmFtaWMNCj4gUEFNVCAoRFBBTVQpIGNoYW5n
+ZSBbMV0gdHdlYWtzIHRoZSBSOCBhcmd1bWVudCBiYXNlZCBvbiB3aGV0aGVyIERQQU1UIGlzDQo+
+IHN1cHBvcnRlZCBieSB0aGUgbG9hZGVkIFREWCBtb2R1bGUuDQo+IA0KPiBBIGZvbGxvdy11cCBj
+YXNlIGNvbWVzIGFzIHRoZSBURFggYXJjaGl0ZWN0dXJlIGhhcyBpbnRyb2R1Y2VkIGEgbmV3DQo+
+IHZhcmlhbnQgb2YgVERILlNZUy5DT05GSUcgYnkgYWRkaW5nIGEgbmV3IGxlYWYgdmVyc2lvbiBm
+b3IgaXQuIFRoZSBob3N0DQo+IG11c3Qgc2VsZWN0IHRoZSB2ZXJzaW9uIHRvIGNhbGwgYmFzZWQg
+b24gd2hhdCBuZXcgZmVhdHVyZXMgYXJlIHN1cHBvcnRlZA0KPiBieSB0aGUgbG9hZGVkIFREWCBt
+b2R1bGUuDQoNCisxIHRvIHlvdXIgbGF0ZXN0IHVwZGF0ZSBvbiB0aGUgY29tbWVudCBmcm9tIFhp
+YW95YW8uDQoNCj4gDQo+IEJlZm9yZSB0aGUgdmVyc2lvbiBzZWxlY3Rpb24gbWFrZXMgdGhlIGNh
+bGxlciBsb2dpYyBldmVuIG1lc3NpZXIsIG1vdmUNCj4gdGhlIHJlZ2lzdGVyIEFCSSBvcGVyYXRp
+b25zIGludG8gYSB3cmFwcGVyLg0KPiANCj4gU2lnbmVkLW9mZi1ieTogWHUgWWlsdW4gPHlpbHVu
+Lnh1QGxpbnV4LmludGVsLmNvbT4NCj4gUmV2aWV3ZWQtYnk6IE5pa29sYXkgQm9yaXNvdiA8bmlr
+LmJvcmlzb3ZAc3VzZS5jb20+DQo+IExpbms6IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC8y
+MDI2MDkwNDIxNTg0MS4zMDMwNzAtMTAtcmljay5wLmVkZ2Vjb21iZUBpbnRlbC5jb20vwqAjIFsx
+XQ0KDQp3aXRoIHRoZSBuaXRzDQoNClJldmlld2VkLWJ5OiBSaWNrIEVkZ2Vjb21iZSA8cmljay5w
+LmVkZ2Vjb21iZUBpbnRlbC5jb20+DQo=
