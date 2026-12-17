@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482963;
-	b=iGjPD74REd6PzUanUNPeARrDQ21d3V0RDeU8n3vG+fA8KRkj2j9t2rb5pCR+toqmzyKF
-	 BMg1wCO8rHbVLTZwJ4bLpjAZlYu00/OrYICLRiY6HAROUPY80Tw6OJsiLnRdlx7BOxUr5
-	 5zid5qhOHSnj+Vpq+RsdHHN11HESz6U7nQAqkmGWOYtaiE8AbKjF5nhkdYhWJxPQyTRAk
-	 T+D7q2K/FPzAJSzYNRbrlY6dsoooAL85n+zazx6JiGTaDcBM/2GO3i8A68a2SRH98O7eI
-	 ICUv39Db+b4YqbBPXY6b1FzT9oed9hnX75dmXPCLeoMVKRmUlX8c+BgBvc4Vx76Cuaw==
+	t=1797482980;
+	b=H8tdY91pEGIsewCbSl5CaIWSsfCAYMWzsVaXA+tjAbVozqG0q4f74Sz3dh2bFEfZcsa4
+	 QXI+H5BgnAp2MXSGuAFWbyHBxRSLQKSQXuvU3PmkgfQDx0RT+9jo+RH2F4hhicbV9/245
+	 IEJ+xZnte1Bg2ukzli/H/HUTxFzoESYAYFM4QvG06I+Eqwc+Qq0TL4Ncn8OzenoA4loke
+	 n9bPceArCpRz7RFDEXGWUz2OOCzGSbIWz8wssEp3JZpFy1DbLWEM2rNjpeQWHM2maY2I0
+	 CBpCokyewMU2IL3abyw7dxv0dtUx6b/iuseOYQSEvb2jVFe9IZQShuqGdmjOPUiXZrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482963;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=b2D3inCYFu6N8SVPKpQNm3iR40kJj9L84iZVO+6wzfQ=;
-	b=fnva1UGl9pudF/7A9YA7NCzd6P/bAVV15euKzSbIsy3uyE6bNwMJIpfwfxV3QsPDO/+h
-	 OBMSSsrPlIq4Wv81KfbtuweJ4qV8oBzcR0qiWHOuFHDByTF36prSX02quaJkGWbT9JnOZ
-	 sZld5ViIQFPOHXEhpa6PN232dLN0Usds2Zn6B+cZZuPURCnG6+64//+f6lg4HiXwKOplG
-	 KPDYiPawdWYm4pJw+kL5Xok53DxwPNsfyN90fug4RI7lHKxxNKUcv+WPGdqWtpfHtWwN6
-	 Tc0zmkPRyV6xcL8bn6H58Ym9wVTWljq03wAqHDQT0MrAbUlhwJ2dUngBs+0I+WBbIkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482980;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qgLXpAObxPY22S1v5cxoFhbJPOZA1rPoZpTqZG8WOXQ=;
+	b=UD/0buKyYADJbImt8iAWXUT0y0lp/8CLVal88w7K8TmzFFRFYpzX/xJ8AJcf1TXG6PcW
+	 JgAS/fTKeHPfocyQPT6ZC19Jtrg99rOJhH6Eklt3WScbKHgj8mUnj0YnJONSH2DqD03zh
+	 uovSAaSUcaBTPsgiaXgHGitJua1z6v1nkOdsmZedTBUzwkfm8fXrHhZhf7Ul53x+tEoCR
+	 oGtq4AjJquGtZjVDx1D5j9CPXeyPEyp1amWPnMePAMpy6sI8NXXi0gsv8YtpFo9aoo0fa
+	 g+lzdDeCkAp3EQjtby8q29h+Issv6ePBorAtbXUY29DAXICbtueWMQIlRYzb8nkvnYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e9ySYkar;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iC83QndF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D97606A31D;
-	Thu, 17 Dec 2026 04:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D97606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43583606A31D;
+	Thu, 17 Dec 2026 04:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e9ySYkar
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797482959; x=1797742159;
-	bh=b2D3inCYFu6N8SVPKpQNm3iR40kJj9L84iZVO+6wzfQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=e9ySYkary7bdstw1XlW7DfJQt5hBAfaZzie1GxjiVeScmQkUpFUgvUicZnfH9ij74
-	 nyXVGUYFalEfMDZlqhsywW7RJxw8/nvjgB2Hm/IWnypXqP7gSoU3/VB5p3EZHbArib
-	 xhxx9j12zF//LZp4Lba1Ejtv3JTaQNpm/dX0uGjse1DgQw8j0M3WrX9WUdLrTq9cN4
-	 dVqFGHOkpPD5nR+ITBkSeS3ARsEHuFZ5Oh0FzdDzBvfKVxAiZ2TJe2abA7c38DlQaf
-	 0HyB3+gLyqglTDDDFy1meyR6bGBmFHf1yus9BAIB8a4wM1ykI6ILMCoW0mSbeJXHjC
-	 p0N04EeiAcZAA==
-Date: Thu, 17 Dec 2026 04:49:10 +0000
-To: =?utf-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Ayman Bagabas <ayman.bagabas@gmail.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, "12313607@mail.sustech.edu.cn" <12313607@mail.sustech.edu.cn>, "cian.ruane1@gmail.com" <cian.ruane1@gmail.com>, "mfthesun@vivaldi.net" <mfthesun@vivaldi.net>, "testname142@gmail.com" <testname142@gmail.com>
-Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: Improve support for the MateBook 16s
-Message-ID: <UwMfSVQXhOLEko8Ac3H996Z_Q3bSyacKpnV-U-oIhayaJX4MJEnH-5OrEYcmY4a-Waj8n5p2YBddGy3HxW-hDltCosukBqUfIMT-ErLpdA4=@protonmail.com>
-In-Reply-To: <CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com>
-References: <20261215232341.2420890-1-christophm30@gmail.com> <FLCrQGPd93LVppABo25eFTNu5FFqV_-zG7eMvr7hO6pgg3G6jmolm02Iq1PJ2Zm9FmNasYuaOS1RUFbDg8eOynNvdEmY86qiu58dwolIQHA=@protonmail.com> <CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 4f35a64f50e8ac3dba95909bbcdabcb4cb7949c0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iC83QndF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BECE1F01564;
+	Thu, 17 Dec 2026 04:49:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797482979;
+	bh=qgLXpAObxPY22S1v5cxoFhbJPOZA1rPoZpTqZG8WOXQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iC83QndFX1tU52Y1AendFnx/HxKn0P8nq3VlQv04xo0rmruT+hPI0sW7lyLfO2wXf
+	 RKm6YNULVSggP5zmbQ+v5RqkKsUhAWBq9nj+7myvxMHtQiJnnWS+ANU9f0FAFtCIiz
+	 89IIk2YhPKpOHxxKG3WhRJFpMGcJkr7EnXLoVIkAsGoAHuSB42A4Qei5Gaafrb6I2Q
+	 dWwYjRpo1GXu5FLZK8prcDNLr99iuVhzjqLpYVb41nWx4GYsDju9lASnQqbEaV6A2G
+	 nCvuOjmQAGIENPEFWspGdtm+qXDRWRZIeJsge9LAfQtL7GYYT3QG32JHkR+4r5Yqsy
+	 RpwNNF2j9Xt2A==
+Date: Wed, 16 Dec 2026 20:49:38 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: Re: [PATCH v7 20/29] perf dso: Reuse resolved binary_type in unwind
+ and intel-pt
+Message-ID: <ayNp4g674DqYt6G0@google.com>
+References: <20261216210357.1287996-1-namhyung@kernel.org>
+ <20261216210357.1287996-21-namhyung@kernel.org>
+ <CAP-5=fVFrrdh_Kas2wUmmVimdFqT9Y1fVfPvjYtDwcuaCFUBsA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,45 +67,51 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fVFrrdh_Kas2wUmmVimdFqT9Y1fVfPvjYtDwcuaCFUBsA@mail.gmail.com>
 
-Hi Christoph,
+On Wed, Dec 16, 2026 at 07:46:50PM -0800, Ian Rogers wrote:
+> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> >
+> > In __libunwind__find_proc_info(), resolve binary_type once via
+> > dso__find_binary_type() and pass it to read_unwind_spec_eh_frame(),
+> > unwind_spec_ehframe(), and read_unwind_spec_debug_frame() instead of
+> > calling dso__find_binary_type() repeatedly.
+> >
+> > In intel_pt_cache_size(), intel_pt_cache_add() runs after map__load()
+> > and dso__find_binary_type() have resolved binary_type, so read
+> > dso__binary_type() directly instead of re-checking
+> > dso__bintype_searched() via dso__find_binary_type().
+> >
+> > Tested-by: Alireza Haghdoost <haghdoost@uber.com>
+> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> > ---
+> >  tools/perf/util/intel-pt.c         |  3 ++-
+> >  tools/perf/util/unwind-libunwind.c | 27 +++++++++++++++++----------
+> >  2 files changed, 19 insertions(+), 11 deletions(-)
+> >
+> > diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+> > index a7da72f79563786f..44ab9eb7e489b960 100644
+> > --- a/tools/perf/util/intel-pt.c
+> > +++ b/tools/perf/util/intel-pt.c
+> > @@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *dso,
+> >  {
+> >         off_t size;
+> >
+> > -       size = dso__data_size(dso, machine, dso__find_binary_type(dso));
+> > +       /* intel_pt_cache_add() runs after map__load() and dso__find_binary_type(). */
+> > +       size = dso__data_size(dso, machine, dso__binary_type(dso));
+> 
+> So we're changing dso__find_binary_type to dso__binary_type, why not
+> just lazily compute the binary type? What happens when there is >1
+> binary type?
 
-Thanks a lot for testing all of it.
+dso__binary_type() is cheaper than dso__find_binary_type() and we know
+it's already computed at this point.
 
-> Sending 0/100 instead of 0/0 in mode 1 would fix the first one here. Do
-> you know if that works on the CREM, too?
-
-It does. At 61% on AC, 0/40 in mode 1 stopped charging and 0/100 in
-mode 1 started it again. v2 is already in review-ilpo-next, so I sent a
-fix on top of it. It writes 0/100 as is and reads the thresholds only
-from \GBTT, which also fixes your second problem:
-
-https://lore.kernel.org/all/20261217-charge-mode-fix-cref-v1-1-a9f322259551=
-@protonmail.com/
-
-Could you test it on the CREF-XX? If it works, you can drop your 1/5.
-Stale thresholds left by an older kernel still show until the next
-write, same as with your 1/5. No need for the full log, your summary
-was enough.
-
-> I can't tell if the FMI-XX and DRA-XX accept 4 bytes.
-
-Denis has confirmed it on the DRA-XX, and it works on the CREM as well:
-with { 0, 0, channel, 0 }, both fans match the raw EC registers, idle
-and under load, with no ACPI errors. That leaves the FMI-XX. I've
-added Nikita Dubrovskih, who maintains honor-fmi, to Cc for that one.
-
-> I'll drop my 4/5. Feel free to add
-> Tested-by: Christoph M=C3=BCllner <christophm30@gmail.com>
-> for the CREF-XX to v5 3/3.
-
-Fuwei posts the series, so the tag can go into the next version. On
-battery the CREF-XX EC refuses every \STUB call, even a no-op one, and
-huawei_wmi_cmd() turns the non-zero status into -ENODEV. Fuwei, could
-you skip the write when the profile doesn't change and return -EBUSY on
-battery, like Christoph's 4/5 did?
+Again, this is specific to *binary* type... sorry for the confusion.
 
 Thanks,
-Eren
+Namhyung
 
