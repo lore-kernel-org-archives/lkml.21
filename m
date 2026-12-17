@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526810;
-	b=oRnvwP2rM6vbZeFHIfh23F5qksdkJ7HwcXoG8GZAkl9txiTMv6cv6Ea1Sk6/d673CqDY
-	 otU/yBUtWrr3XQ3tOcnC/I+CO6opu2otZa1K/XeOXNjKdjeOtFzW681MJtBGWcIpy+E6Z
-	 IQSsO/cKUVfRvBB8wgPZ4esrRqLjEwzm+6IlvyBikBHwKnfvzFDfooD7gxehjYR/Cmxn1
-	 fV7DiH84I6hKeCM+271nn90xsApSIspCBu577WfNbwTQQbuFDGj+nSNugwQZSet7rXZr4
-	 riSdeCYYITROWSz4z7THstLo8vdOQnEviOsbpf87hKN70lcAjeequPywIcugbbG1fdw==
+	t=1797526816;
+	b=Iowc2/upxQoxfyCR/thl2jSHft2Syd3At0rMp6uLrrXvrVgv0YYxIV1v05m/kdAwyEZW
+	 0xx9CjBQXWsrax5sxcYfYF1XP+CPY01psP6LgUWMzdELtjHcDpF/fCApoh6IlSTOSLQLn
+	 sK57K9QsRmqMSyOi7yhHobPNPqkytqArF5GoZACaDw5dZq9qrEVQtHFq+3TOfXGKf8a5L
+	 /iOsemi3FfWpMcnUAaceqlUpsubVuXDGyQCXk0d/RcVMlGQNZW4JLtVU8XcVkdx+9R2Ob
+	 zaZrFH0cD/UYHC8bKwJtl3XoHWTqCqbUlbXux+mD5S4RiX/PS5I9PMLFULqHeuQCm8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526816;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XFcPPQk1CQhAZ+0IFymQn9P9vy+KJVpL25XBVYhgKoA=;
-	b=s8ArvpcXa1oDAobXjH6TNuyaa+ELijT8cLo5JXUN+bT+WiWwSH9CmB6dSKX9abviu+qZ
-	 dnLvTdQMPQrYreegMitVptVZyqzO9yCHGn/kU2W8pUW2H9v000RhiRBuRakEwEnc/kpmU
-	 joCqIDBhpObZPCCvuZbytHxEZO2UuQ04qxP007Gc/EfVyU4/DMi5HnBh22d8WyAnZbSVr
-	 M8cNIkv83+5PtPWttMco2tJ7DSa1rCMfmfPsFxAlErqJvg9p173mCb8ObIE9uRJonRYDn
-	 Ftg8iGUlxSgi/Cp/FydHNWRnDHpBBn3zS+zInHza5lsHVJQTH71NXQk1lkzYZ5xhS7g==
+	bh=sRjQwhZY83HZqc69GKutrYopiw5tLCHxrR0Xgr6+Lak=;
+	b=Ckd5k472klaflwvFHRnbc5dxVtvlJzIPr3p4Sh1HOlqsMZVpBJd/Q2QPjZ7ISHY2laLP
+	 XKTPSxrE//3ABNe0JoYWtFR46PthzLnl84BbTCyToE2G5/p7II9mq12xqabtXwWGAydj5
+	 QdjjdGO0mAP7mbMZRg0AFq0oj+359SahZVAI7m5s6xyVwS8Cs+44DYjtbuGYvzkdwaI3x
+	 KlJ+oA2nLwCOHPFawdDE4P/kYrvV0uKBVBzANpN1O2NiRl2oTuGJDaGVSLu3/nGvotUtK
+	 M/EUz//w2COQSxH4GAlkmf/zEgYEiHXE+n2lkxXCNOZwilPWrk22JrnR2F18jAIfDrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ZVSM1nUW;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=TEt5rfX+;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E283F60A2606
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E283F60A2606
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD3560A6F54
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:00:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD3560A6F54
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ZVSM1nUW
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so8201045e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:00:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=TEt5rfX+
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso822707f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:00:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797526808; x=1798131608; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797526814; x=1798131614; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XFcPPQk1CQhAZ+0IFymQn9P9vy+KJVpL25XBVYhgKoA=;
-        b=ZVSM1nUWpyTh02nUupA3jAPGOdNwOWVmB774R6pIXjglJHWWvv8OziAFCi+n+llz6d
-         JfxXSUEXfa1e03KMOKvL7fcLBK22Bo4cUwj3Bhl8a6h1QsnCMV22FaNdSD/QMXENdZih
-         7rRMZgMFPhIbCqhsgARgX+zd/r4RO6NnBkIL17WNmZIFtGNddzelDxrwbJ32EGYx4zcx
-         olU95cFBysTGinS4q0A6AtEvH5cfPFdONXOCPwBRL8sz5x4/5W/p0lIv4ZB9RucOzO76
-         SZzH2bd/jsJrKEFCFqGu/+jkG7Or3YIetyxV4/sosbUI6sdlQsmiI6vworuTQLaaSqw6
-         Vxfw==
+        bh=sRjQwhZY83HZqc69GKutrYopiw5tLCHxrR0Xgr6+Lak=;
+        b=TEt5rfX+y2cezIdm/gAXyxBmPMmZlaLRq0ZxPnU9rEmofL0Z452jTCA4Va054J8sNu
+         mi0QEwW01CoXNZZZtMM+LYNRrr9lFPb3ZR1IJ1VYjLcnBGXaOrAXrr1hCU20JqdId+kY
+         dpUCkV+sdJa3uKgn9FfOssslS6zcNh/IUe54Rm1mJDqffrZH3nb4Rle0Q+Kw9qf5OJpz
+         TxJKuRLNFWoxzULjRmHuaOb+RHQXPpwyRPKoyclSAfvWf48Fe6AreVFG2YOaNJkBDpCr
+         aNxdKAfFuqu+Xq6Lp2nW51nY7stOU9fjVK5i3emL7dW+cTOo8mCEUJjj64oPYo7A96IE
+         d+Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797526808; x=1798131608;
+        d=1e100.net; s=20260707; t=1797526814; x=1798131614;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XFcPPQk1CQhAZ+0IFymQn9P9vy+KJVpL25XBVYhgKoA=;
-        b=Muuykc8cP7kwbb1SOR5xFReD7jgr6KOwaCcmVB+hRAMnTsIqF/eOBojSyMTMT0DWYn
-         pT+yut5sNYkF606lHnUzLCLyoZo4bDyHpNhPfnm6Ts4mx1lSLpZuF8iUfmXT2GaIlYpC
-         BqS4iF+LiCediBJQWTEmdzx7b7I03EoOCCCwI6VHmVlZ3BIZimgCQx0YGpuZIOT4Ve11
-         HUCbebArQ+uXrpLCyhrpDFN6gs3B07JmPPHhMsM1/No/nHojYFbcfP46q23vSBC7eOM4
-         gexYyUuwzZPWnG/aWbpGcMNpT8F+/5Kp3w2/nxeEkF0jk+sy7xHBwwA9VJWgGDf0KS1O
-         hBFg==
-X-Forwarded-Encrypted: i=1; AL+hErGYmiPHTo1H9FyKovgHhDxiul9glnFnjESaUmdaeqe1RzzP9rpVFIDknt/x7Xg8xCNgjlckaA7WP2Tm4x8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESew0ACweCo6XBE8fUPMxDI74rs6lk5/m8RvBz3zBipS8O3JxN
-	1xKQbKaQjFD5+zkVxhhgdxBoiYcGSZ/hIpKIThFgdB/x+rmOxAcW9St2pLy1PJ+eLsk=
-X-Gm-Gg: AZFdTZdhkQbgjEo1ju5u2fnI9q8K5SXTMUaFm8Grwk8PTSL7addNg/uWKSyi5vH0A2p
-	CAyLnn3zDqLoev3vWB7E3oEZiW+7nFgnT9g7fLaeUSrBxvRV2870WUGcPW8F5WF5ykvpZ1xXHbb
-	k7wfX2xd93t1GtyR4AUbgG/9L4VBUkaq7ouIxvozKTdzTxAyIk0tt/LoHv7fNjZIBYYGVXaeeww
-	iTly9SHm7P4OPWbe9CqMzqEcDha9TM2VGW88XR9jBvkhMG3uH0VlMQwZF/H5UPekGrOyiGICkFQ
-	tuenwUN2jBYRmHvR5ynQjlpegIEQZMCwd8pFna255XTzEFI/TR0At1nq6rVwvcIIJBB4+OZ13bV
-	MJnyU00SMRPM8nWZnGwehSjFGT7GsPnaI5Y/YfnPlH8hSHazSXJecHHsvKCgFDM9hVqYYLAbIHW
-	IMNOolWBzmw68Rq31yrrFnNIwYhH0mHFLm4kvC1TalNNb5Sqs6FMtYvyEYZHMHrXhBEr2omJOTE
-	NzvYafl2QDzO7apZtHtTIJl8rZl75ieKarK0d4ugLk/IR2ZJaHRLm3lZWezYr3nigOfucUY6Z8s
-	L6m+NQCAx43O9UTn+UumtoeentPNCgJK+ZM+D4bJmaaBiQFpcb0/5jgvEEW3C3aG9L24u3cCee2
-	KCkaUXccPJCVbVxV0ih1VTBW4AnAOTGiPjZVs
-X-Received: by 2002:a05:600c:3b8c:b0:4bd:9417:dc50 with SMTP id 5b1f17b1804b1-4bd9e0b49f5mr41350565e9.15.1797526806943;
-        Thu, 17 Dec 2026 09:00:06 -0800 (PST)
+        bh=sRjQwhZY83HZqc69GKutrYopiw5tLCHxrR0Xgr6+Lak=;
+        b=KMAWB3dCmmI/wnDMWaW4UkEFlTPJitlwRz7AfldKE7pvhiPgsf2ICtVdRdrrmNWZeU
+         j0lvnP58Ml5791mLNQi9zfjzvm0We5Dn2dCZw5OtknMGazDGleYchzKp/73+d2WU8Xlt
+         P+DLYasiAOG8PdLoaW03gPeel+PhMuJtOSxfk03MjbQO4XaVLnRjyWOttrhPl6yNmAsu
+         CEBri5dgLkKZOzS0j11O9iYgT4qTvBSQjo4qFt0kNF76mjidYn4m3nPCT+TMXeFgrVYs
+         w9wTkj048uZlLznxNpwhPszBy3okbg/Xkpd3OlcNKxehlj/nL91uOXNoJsMznvq9zVcp
+         SLwA==
+X-Forwarded-Encrypted: i=1; AL+hErFda5spvndCLYXzu53KEzBnRVve/KvvKyKuk1Qxxh+dKIH5MiNxmF8GI0KPZ4WOns1Qd33SF6qSiNbjCIg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJdcRrRiVRhq0UWjkaq9AArioiqGcKBaK3ZivIXfjLGswcrn1B
+	QX7Ivw9lQFJsho5oUDGYgFsWq+tqI33PjZaauNgei0wCStDUGmUbtGABWG0WEXf2cxOy/gYFkBO
+	Sall93zc=
+X-Gm-Gg: AZFdTZeYt95S1Pm/4KPRN0/QzhWX0iCIUpFuyfEic0HEkOKNnPbqyBnGkrhfMt6D4QD
+	ZVExwSNZX/rj6n9wRziRuQvZPH5csxS/7FT0ECMaPvwjiON7/2TZaZJVCQE8GiJJqzd1RhL/o7T
+	kVt5nu9KjbN4JujTXSU75BjSbR/px2rVeSpbg5E/gtErlCxe8rgILlBTPi1HaHLj1fW2Q/wew3N
+	t3Y64ce/a48QsOGWPZJ0B0wocXtGx/OornQQICpUylaZbTLDmL1q8doZLqjMtXqB5Btv/2MX8p7
+	OYGMc3hDvW1H7CwxFyO75MhhPmTzUAKu0t0ARoKK9iIEZuYIgHTtyz0mS1ZkcDTScLoOmGyofCl
+	cs/a9NAA4rGmpjgH4e18fjXsBNXuSSJRvFSOp3i/Wn71hUD0MAUKWYCxSJgryaXayJnLB+b7aqN
+	v9sBA7zeV8EKSwHCXrBJze9hXJKn4xW0NL1ZgEEmMIeSMVd9FDLn8Tw5bYETQzivYh+XWsPLTL2
+	REW8dyOntc0+ge5tFWMrIFHULLIHwbvaTwaO2KMcckLbLpQqDKK2bxGGLGUb8EhWC2ewZGv7r6P
+	sbfV5PhEZ6XKsbN+6zE7InfO+fJwMDeyIE9sA6d/b1X9C2cF2sIo6U++8VX29xOO0gLIpp4RU9t
+	p51dh4JzKhnAqCIDt1NZMbqQrjzEg+QoEKe6DEArdz4dCJeEDPOE=
+X-Received: by 2002:a05:600c:c173:b0:4bc:3a74:5ccf with SMTP id 5b1f17b1804b1-4bd9e0b4a18mr36644375e9.17.1797526813895;
+        Thu, 17 Dec 2026 09:00:13 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm14026552f8f.33.2026.12.17.09.00.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm14026552f8f.33.2026.12.17.09.00.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:00:06 -0800 (PST)
+        Thu, 17 Dec 2026 09:00:13 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -87,9 +88,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 04/43] ceph: don't link the unsafe target of an unregistered request
-Date: Thu, 17 Dec 2026 17:59:16 +0100
-Message-ID: <20261217165956.2732454-5-max.kellermann@ionos.com>
+Subject: [PATCH v4 13/43] ceph: drop cap messages of sessions that were torn down
+Date: Thu, 17 Dec 2026 17:59:25 +0100
+Message-ID: <20261217165956.2732454-14-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217165956.2732454-1-max.kellermann@ionos.com>
 References: <20261217165956.2732454-1-max.kellermann@ionos.com>
@@ -104,68 +105,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-handle_reply() adds a request with an unsafe reply to the session's
-s_unsafe list under mdsc->mutex, but links it to the target inode's
-i_unsafe_iops only after filling the trace.  If the request is
-unregistered in between, __unregister_request() has nothing to unlink
-yet, and the request stays on i_unsafe_iops after it is freed.
+mds_dispatch() checks that the session is registered, but
+ceph_handle_caps() takes s_mutex only after decoding the message and
+looking up the inode.  If ceph_mdsc_close_sessions() tears the session
+down in between, it has already removed the session's caps, and e.g.
+an IMPORT then adds a new cap to the dead session.  The cap does not
+pin the session, which may be freed while the cap still points to it.
+The same happens if the session is rejected meanwhile: handle_session()
+removes its caps, and ceph_mdsc_force_umount() later unregisters the
+rejected session without removing its caps again.
 
-Session cleanup can unregister an unsafe request after handle_reply()
-has added it to s_unsafe but before it acquires s_mutex to fill the
-trace.  This can happen during forced unmount or when an MDS rank is
-removed, and a later patch also cleans up unsafe requests from
-ceph_mdsc_close_sessions().
+Check under s_mutex that the session is still registered and neither
+closed nor rejected, like handle_reply() checks the registration, and
+drop the message otherwise.
 
-Check that the request is still on the session's unsafe list under
-mdsc->mutex before linking it to the target inode.  With that, the
-target item is only linked and unlinked under mdsc->mutex, so let
-__unregister_request() check whether it is linked instead of looking
-at r_target_inode, which handle_reply() may be clearing meanwhile,
-e.g. when wait_requests() unregisters requests after an unmount
-timeout.
-
-Fixes: 68cd5b4b7612 ("ceph: make fsync() wait unsafe requests that created/modified inode")
+Fixes: fcff415c9421 ("ceph: handle CEPH_SESSION_REJECT message")
+Fixes: a68e564adcaa ("ceph: blocklist the kclient when receiving corrupted snap trace")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/mds_client.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ fs/ceph/caps.c       |  6 ++++++
+ fs/ceph/mds_client.c | 19 +++++++++++++++++++
+ fs/ceph/mds_client.h |  2 ++
+ 3 files changed, 27 insertions(+)
 
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 83d98c6d27d5..2302cef28c70 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -4908,6 +4908,12 @@ void ceph_handle_caps(struct ceph_mds_session *session,
+ 
+ 	mutex_lock(&session->s_mutex);
+ 
++	/* the session may have been torn down, closed or rejected */
++	if (!ceph_mdsc_session_alive(mdsc, session)) {
++		doutc(cl, " mds%d session is gone\n", session->s_mds);
++		goto done;
++	}
++
+ 	if (!inode) {
+ 		doutc(cl, " i don't have ino %llx\n", vino.ino);
+ 
 diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 63cfdc9a9846..49df651408d8 100644
+index 09af6e8ed0f9..7bd1af393a0e 100644
 --- a/fs/ceph/mds_client.c
 +++ b/fs/ceph/mds_client.c
-@@ -1376,8 +1376,7 @@ static void __unregister_request(struct ceph_mds_client *mdsc,
- 		list_del_init(&req->r_unsafe_dir_item);
- 		spin_unlock(&ci->i_unsafe_lock);
- 	}
--	if (req->r_target_inode &&
--	    test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
-+	if (!list_empty(&req->r_unsafe_target_item)) {
- 		struct ceph_inode_info *ci = ceph_inode(req->r_target_inode);
- 		spin_lock(&ci->i_unsafe_lock);
- 		list_del_init(&req->r_unsafe_target_item);
-@@ -4376,10 +4375,16 @@ static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
- 		    test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
- 			struct ceph_inode_info *ci =
- 				ceph_inode(req->r_target_inode);
--			spin_lock(&ci->i_unsafe_lock);
--			list_add_tail(&req->r_unsafe_target_item,
--				      &ci->i_unsafe_iops);
--			spin_unlock(&ci->i_unsafe_lock);
-+
-+			/* not if it was unregistered meanwhile */
-+			mutex_lock(&mdsc->mutex);
-+			if (!list_empty(&req->r_unsafe_item)) {
-+				spin_lock(&ci->i_unsafe_lock);
-+				list_add_tail(&req->r_unsafe_target_item,
-+					      &ci->i_unsafe_iops);
-+				spin_unlock(&ci->i_unsafe_lock);
-+			}
-+			mutex_unlock(&mdsc->mutex);
- 		}
+@@ -1099,6 +1099,25 @@ static int __verify_registered_session(struct ceph_mds_client *mdsc,
+ 	return 0;
+ }
  
- 		ceph_unreserve_caps(mdsc, &req->r_caps_reservation);
++/*
++ * Called under s_mutex: whether the session still has its caps.  Its
++ * teardown, CLOSE and REJECT remove them under s_mutex.
++ */
++bool ceph_mdsc_session_alive(struct ceph_mds_client *mdsc,
++			     struct ceph_mds_session *s)
++{
++	bool alive;
++
++	lockdep_assert_held(&s->s_mutex);
++
++	mutex_lock(&mdsc->mutex);
++	alive = __verify_registered_session(mdsc, s) == 0 &&
++		s->s_state != CEPH_MDS_SESSION_CLOSED &&
++		s->s_state != CEPH_MDS_SESSION_REJECTED;
++	mutex_unlock(&mdsc->mutex);
++	return alive;
++}
++
+ /*
+  * create+register a new session for given mds.
+  * called under mdsc->mutex.
+diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
+index ff9ba09f3b59..ca2814c29638 100644
+--- a/fs/ceph/mds_client.h
++++ b/fs/ceph/mds_client.h
+@@ -633,6 +633,8 @@ int ceph_mdsc_wait_for_reset(struct ceph_mds_client *mdsc);
+ 
+ extern int ceph_mdsc_init(struct ceph_fs_client *fsc);
+ extern void ceph_mdsc_close_sessions(struct ceph_mds_client *mdsc);
++extern bool ceph_mdsc_session_alive(struct ceph_mds_client *mdsc,
++				    struct ceph_mds_session *s);
+ extern void ceph_mdsc_force_umount(struct ceph_mds_client *mdsc);
+ extern void ceph_mdsc_destroy(struct ceph_fs_client *fsc);
+ 
 -- 
 2.53.0
 
