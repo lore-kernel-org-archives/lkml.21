@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497257;
-	b=4taxbdFmAZXIlv0Qhr9Rr1ivc0Xd66QxRjQxggVSL6FqYFvMOLczgmlt8iJnmvjs4oft
-	 bmHhHxq60SX4JTaNrJGKk4roG0c96KYg07UQaVexMKAz8OIewleQlpLdzY59DjxzUDrgh
-	 Wa8+Dzlo4hxtc/5b0ARIHOILYOaDTxQAbwgudOFhLFN0mYeTMLeDPyXkZ01jyTk6g+2tr
-	 +7yoJMuXMFWVGZOQKS8rvb1rXYQAlsa/uCSbH6uiXsUDTfMprSzpun9SstMv7aOX2BVjQ
-	 SCsjBGJtMys+atXGdKtcWAaHPeA7SSyeGKZugOqiqMciR/RRJRRX/qWMPkGoeYtnr3Q==
+	t=1797497273;
+	b=D5h9GF73l/JQb482StSkaM8WQwXnbwUmQwyQc+1MEzwGjotvXHfuld2/XJ2DZzGs5Zle
+	 KIW3uij1J/MxyCF08xskwtmkieaKpeiz/Ow5FN9JQPq0SpaxkSjZ+y9yJNi9H3JNuqd13
+	 xTgb2eMPKP864A/KTjqgwLFV9IB01vuTcYT7n2c2kieZGMmXoJV+GVxzCT7/ALqjUXUXv
+	 tkYzwLr/TZ4PgVppDFrEMMQYoFahBGH27eW/DNcLqmGQpbaz/3nqNezrjCBQPDk8gI2iS
+	 Aj20blf/GNWZeaeuy/mRq1SWiH0VgDwlXV95C7Xh/dBsLGyFZ6p9yFTo0f0v2U4OImw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497257;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=uKwV0zLCfy0pShzxL3hkUrLCDMWuqcRTFKhahlkvxa8=;
-	b=pFZAD3LCquucvP1/WCt6L+aqX8r+5uwbCNxc0TqLUjxpT49v4r9iDElH7Ebq8gTt08dL
-	 0dDmyQ3vzqs210wxYphYmh0ZYVkvwwlRYwbykBs7tevYMN0bR3y9wmNaOyl6WCMmkEDEm
-	 RDwVKEoqNVBYKV/ea3FFJe6mu6eisUqO55BGBvVn1H3nxP7SdJxUgkasd4q9bjnqVb9VX
-	 N7+GV0fcJclZPAWRKsZnd8BixmQ2UT/A5u3xbUgM5NRkbIN1oKYRNmgiS9aZLkp5WtfH6
-	 nFKKZnh/owO9mvUAfABrJlb5BquCPkNFrjXF9+6IgLztl8GW0MXfrsJjLLNbsD/t8Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497273;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=MakI1RhT1GFkggwZKeM5N+NrI9hMqHeYiNUbAGaaxcQ=;
+	b=WkPQEcHDModEwc9ydPVpwexqMPNRGVpZI6sSAQaPMNdw3UVylWPW6BghmSjTr0t9UY+g
+	 THk0JElMN8NjO+ZqbgQyJ3iC76mgwE/TJnneXDnQBzcRmRPJA8/Vece+l/yjA7go4NLcI
+	 oJSZoLIJEVxwlXNoECJ1NeXi8aZybv6UHYl3g5/zap1CB/aLDdslwqP11HADgzDZkSV1s
+	 ytbRP0seCaDK9jsP4uevX1L06vbJz/qHFuZOeFjP5ak6Mxc2D+FbBB/mavKbh9LBL+5oV
+	 BuO1lwuR6YCrHWctsFg+Uis35GNwIauJuBWnjv68VNgeYYYjm7ECMrjP8CaqprqD8eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVeoj3Yi;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QHxUA81I;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2C4606A695;
-	Thu, 17 Dec 2026 08:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C2C4606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57E9606A339
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:47:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B57E9606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVeoj3Yi
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3c5806589;
-	Thu, 17 Dec 2026 08:47:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=uKwV0zLCfy0pShzxL3hkUrLCDMWuqcRTFKh
-	ahlkvxa8=; b=nVeoj3YiRUKTrSlibmBMeMBJHabOd1uzDxtyJLV+RbnlrZWxfPU
-	glOW3/TK9aEGY64Sg5B/fSZztbtvXfudwwiTUNn1cUxBvpVahXE7lTNtkgtDPwJF
-	JQr0QsTmUrEeUW6tAqkYmjbdnoyP4IljlZuGjOK40GugFPwrTIuda3RQYEEQUk/w
-	/vDe1HBk4sjVu9XnLz5EA3/JncVyIEW/naHh2A6i/HyEIuUAHRVdWo3yp/D4DYol
-	JzVJ5V+L/K07oHiWFDK6aowfQehGIslcUG/UBO1QKO/GQqvStX2dZSUX/q0crLuT
-	8SGo2ifUL55hxURTK8TY0K/EAb4wAIbJCeQ==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9cv4np-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:47:35 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH8j8Mc305283;
-	Thu, 17 Dec 2026 08:47:32 GMT
-Received: from hu-devc-hyd-u24-a.qualcomm.com (hu-jthomasp-hyd.qualcomm.com [10.147.253.101])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BH8lWt6309592
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:47:32 +0000 (GMT)
-Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4845913)
-	id 25EBA21CB5; Thu, 17 Dec 2026 14:17:32 +0530 (+0530)
-From: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        prostitisgabriel@gmail.com,
-        Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
-Subject: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO completion
-Date: Thu, 17 Dec 2026 14:17:15 +0530
-Message-ID: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QHxUA81I
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e1a621de0aso430806b3a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:47:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797497270; x=1798102070; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MakI1RhT1GFkggwZKeM5N+NrI9hMqHeYiNUbAGaaxcQ=;
+        b=QHxUA81IoDegOh/wBmp7U+WivEApxhZ+MB4Ez9mPUz2GmruoQX+qxptCg53lAlFu0Z
+         H0WMzwICwncCw9jInH1bt/w7AY3w7+BDN3ukP9MeaC7qom2Zs//sN9dE8kFrc9X8iwOp
+         4KPNiBYTOplUBsIi6joiYqep3rikhihg+ikreJt00V7qeTdz+0tFplCXiKfdO/pReGq9
+         /eU7hxhsA0xexHb394m+0A7rvgBd+H3HO1ZoSkyPnSyXXu97gyYGzrlRcaKOOFwHn5EE
+         JK5ADTOlnM+UJiVDnanCAQKG5hvJKVs/TuV4nvKzr4ygDlBfCii+Baw86GZ3MQZbQD9u
+         fvIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797497270; x=1798102070;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MakI1RhT1GFkggwZKeM5N+NrI9hMqHeYiNUbAGaaxcQ=;
+        b=VL9YE3e0JF8hqcK4DzCokirnISA/U9NEpzn6lxVFdgQCjHGNgZh6kxO0epUmsrwxWG
+         6Nj0RnEDWCMAIECIeCGFsECepcn2pW+V7hgjQUZUO71GpHxDb1HOYaX8/azTBClEeq6S
+         +q810pZ48SwTzQmntukPifj70UsaCEiCWcuVDUBWBuqmr8Zc9LHjb852E6l0+DnlP3Ko
+         T/HQzbUM1TN1VGDOyY6AJFSRoWe5uWzNk7YaFD/lNY15F4py3P2kNFrh69B3xh/rpkYk
+         NGndwDOpCHgUCawW6RdJ16fbvZT5Ld5tK870xUcDh1/TrWvPAidbXzrv7dLvFIYNhLne
+         BT0A==
+X-Forwarded-Encrypted: i=1; AL+hErGAwD8t9ImpJUMb5tqvYumdHoU+3bFLfIZTqXgutaNIPQjPT1alG4n7Yw5DIw7D1TJSDsWKiP41IAg7FvA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5ESicaK4fNSUBtsACce8qOojVAPUmiy84KTPDCiURcsWMx39c
+	eUx5S2gNpVWMSE6/WD7oEL1YrDYwOPj5OpfG8fqfqHo9HPA46Z+LyVXKrnXfkIxniR67YCqmtq3
+	udBL15fcfGaAmOA==
+X-Received: from pfbfu15.prod.google.com ([2002:a05:6a00:610f:b0:8a0:ecf:f0fa])
+ (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:5247:b0:3b8:b7c8:a857 with SMTP id 98e67ed59e1d1-3b96fe83523mr848398a91.1.1797497269841;
+ Thu, 17 Dec 2026 00:47:49 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:47:01 +0800
+In-Reply-To: <cover.1797408126.git.powenkao@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,87 +78,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b23a1a7 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=tfFCo6DTah99csKg0gsA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNCBTYWx0ZWRfX7CzU9yAbenLW
- 9sAZdyBnArXGT9KIfkMZHg1TaRZpFevGur0bdUpEgNalu92vnuquw7PtRJI3gimop3F4RFt+uPj
- R3ylb+lz/Ghn8OnNhjDd+OCviXCGSvk=
-X-Proofpoint-ORIG-GUID: 4HmxC7qM800ubn_qo4jAN08UL39PM0FU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNCBTYWx0ZWRfX+yYFzrBiK55/
- Op6BU2c7OzyP0vB6AzxgPduyJyb12/lJwrjKIrkiAUIKdbfmkXk0b3VdpxhGT2SKGVWpOdGNiTz
- QiC8B1lvJiuwH9moKpC7w6f+KrHtILGGGVZGf3YWqv0/XP4Zgg06gpBvgCDyGHhuZrbaheICsr1
- oKir1sxzyr3inHm/oa5I84vce9KD9yYmuJDg/sybVgBC51D2m62oQZYE+KDkamORMLS04SpRkLa
- bCIW/LgDertZquMzcATrV7k5CNSZ3+90eVXeyTeP47712XkqhLpR1+xaW9NZuFIHWy68pSncjkP
- 5F/j3CNqONuVsWAVyBueQa+T3/EakZ/IuQ63mE+dLbfw8z4p7SYtYa7QmXKszoeFgN0hvFLa6IR
- yKKypqWQJAl4B5W/cdAbZ7M9G62zB0n9GWChZ4txadeAoXR7lc/5S2zHaYtBStk7CV58yApNne0
- 3Py6jsMyHTcGpaMTJjw==
-X-Proofpoint-GUID: 4HmxC7qM800ubn_qo4jAN08UL39PM0FU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1011 adultscore=0 priorityscore=1501
- lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170034
+Mime-Version: 1.0
+References: <cover.1797408126.git.powenkao@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <628677859a671cde550a479fdad27e8a99df5801.1797408126.git.powenkao@google.com>
+Subject: [PATCH 1/5] scsi: ufs: core: Cancel flush recheck in PM error recovery
+From: Po-Wen Kao <powenkao@google.com>
+To: linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Brian Kao <powenkao@google.com>, stable@vger.kernel.org, 
+	Peter Wang <peter.wang@mediatek.com>, Can Guo <can.guo@oss.qualcomm.com>, 
+	John Garry <john.garry@linux.dev>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
+	Asutosh Das <quic_asutoshd@quicinc.com>, open list <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-FunctionFS supports asynchronous I/O requests that are completed
-through ffs_user_copy_worker(). For asynchronous reads, the worker
-temporarily accesses the submitting task's memory context to copy
-received USB data into the userspace buffer.
+From: Brian Kao <powenkao@google.com>
 
-The FunctionFS memory-lifetime handling keeps the mm_struct valid
-while asynchronous requests are pending. During completion,
-mmget_not_zero() acquires an active reference to the address
-space, which is subsequently released using mmput() after the
-userspace copy operation.
+When ufshcd_recover_pm_error() activates a suspended device via
+pm_runtime_set_active(), it bypasses __ufshcd_wl_resume(). If the prior
+runtime suspend set b_rpm_dev_flush_capable and scheduled
+rpm_dev_flush_recheck_work, both remain stale:
 
-If mmput() releases the final active reference, it can trigger
-synchronous memory teardown through __mmput(). This teardown
-calls exit_aio(), which may wait for outstanding asynchronous
-I/O operations to complete.
+- A later system suspend does not recompute b_rpm_dev_flush_capable
+  (updated only for UFS_RUNTIME_PM) and skips ufshcd_set_dev_pwr_mode(),
+  leaving the device active.
+- A later clean runtime suspend can clear b_rpm_dev_flush_capable
+  without cancelling the pending work, so __ufshcd_wl_resume() skips
+  cancellation and the work can fire during ufshcd_remove() after
+  hba->ufs_device_wlun is cleared.
 
-If these operations require completion processing on the same
-ordered FunctionFS workqueue, the worker can become blocked
-waiting for work that cannot execute. During USB gadget teardown,
-ffs_func_unbind() waits for the FunctionFS workqueue to drain,
-potentially resulting in a deadlock.
+Clear b_rpm_dev_flush_capable and call cancel_delayed_work() in
+ufshcd_recover_pm_error() when the W-LUN is not suspended, matching
+__ufshcd_wl_resume(). Cancel asynchronously so error handling cannot
+deadlock waiting on a worker blocked in ufshcd_rpm_get_sync().
 
-This condition was observed during USB gadget teardown, where
-ffs_user_copy_worker() was blocked in exit_aio() while
-ffs_func_unbind() was waiting for the workqueue to drain.
-
-Replace mmput() with mmput_async() in ffs_user_copy_worker()
-to defer final memory teardown to a separate kernel workqueue
-context. This allows the FunctionFS worker to continue processing
-AIO completions without synchronously waiting for memory teardown.
-
-Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+Fixes: c72e79c0ad2b ("scsi: ufs: Recover HBA runtime PM error in error handler")
+Cc: stable@vger.kernel.org # v5.10+
+Signed-off-by: Brian Kao <powenkao@google.com>
 ---
- drivers/usb/gadget/function/f_fs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Note: On v7.3+, failed runtime resumes leave runtime_error == 0, so this
+triggers on pre-v7.3 kernels and again once patch 5 lands.
 
-diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index fb485cbaa495..ae429f6479b7 100644
---- a/drivers/usb/gadget/function/f_fs.c
-+++ b/drivers/usb/gadget/function/f_fs.c
-@@ -867,7 +867,7 @@ static void ffs_user_copy_worker(struct work_struct *work)
- 			kthread_use_mm(io_data->mm);
- 			ret = ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
- 			kthread_unuse_mm(io_data->mm);
--			mmput(io_data->mm);
-+			mmput_async(io_data->mm);
- 		} else {
- 			ret = -EFAULT;
- 		}
+ drivers/ufs/core/ufshcd.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index 50476ef31160..ea5454b2eaf6 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -6954,6 +6954,13 @@ static void ufshcd_recover_pm_error(struct ufs_hba *hba)
+ 		resume_sdev_queues = true;
+ 	}
+ 
++	if (!pm_runtime_status_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
++		if (hba->dev_info.b_rpm_dev_flush_capable) {
++			hba->dev_info.b_rpm_dev_flush_capable = false;
++			cancel_delayed_work(&hba->rpm_dev_flush_recheck_work);
++		}
++	}
++
+ 	/*
+ 	 * If wlun device had runtime error, we also need to resume those
+ 	 * consumer scsi devices in case any of them has failed to be
 -- 
-2.43.0
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
