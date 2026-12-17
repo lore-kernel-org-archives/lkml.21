@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797521701;
-	b=ASv2eu7gSTyM1Sum+EFgbpeKUY8dcPpqRapjowE5UV/xEu75cxiG3dOj6eDJBq559EIG
-	 1c/YtNuWXdlct5T7IV+5TDLTPql+QxUWWB0QHkJiXgppLUnMHFXVhdncHTesM+ZM1VrDw
-	 0u6/9zgUedgwE5u+INZfU/R8MRGLgth/V9ZB2K+HDVkZ9TPbfMlRnvzBGxYN9gqiT5iOq
-	 nhcUCA8asQh1iOCzFHga7KPvf00TBPGfEBu04eGjMaLZRhKr8K310n6NPLyXJ1EJPnXly
-	 Y2DbghXDzcGrjyquFWMbIznYhAgYllgtWOGpFXxMFLhEHuKBYppIAaIIS1X5Aaon7Fw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MgevWiSSe/fxxqoHgezHpGi+z6y6mH/ypOGsOpL0hBs=;
-	b=xly/MQZASOTnIA5xLzWv3KxWaGxzwE1Fp3UKdRMRtxVb7SwJsHWQ3yPtp5w8cJVOz7lP
-	 Kd1wylZNdetYo3AvhKdQKpN2sqNdWSJ1ytzgQS6nzZXCDGdB0K/eObgzSMkdReh08qH/Q
-	 fWXQFr+02UHFSmHJvqud5c581cEX5I4AZ/4+UkQQgs2e/d2KqSfzJ6A6s6l4xKoSi3PEn
-	 ix9UPn6xpMS8gEZPngQPbAgbSorr9NJ/KYIBpAuPnsR354sqntXqoEqtVT9DmV8pfvhHZ
-	 5yKQgJ73NcwoJF/AV6ba2Aj+WaeitlM6+af/ZzIIi6DM+PbZuoHQzTfKkCwYNAi05vg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDP6s5gU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797521710;
+	b=EwVgOPDbBZ1WOXt9Wvsh8ahgJVIkkbXUoUdTohpx62JII1oTwREWkQgSLK6/15tjBG4E
+	 St5NXafqSFGba/NvqBwdw3vdjb4nxuKrXkAU+FPkVbY2yBwCfmcBLg3oios4fa6rqa6nL
+	 oj5MCx/xeBKveWWO9wqYIZVh76mQrXHJGCFCj/NjFwkCjF358h4+yk4XNH9bTOhrvPtR0
+	 UjX0ZnGkpx5/iZvwHb/Ewli5pnN//bW8C/vQKa3gxPPV8k6tQJ6ynfLMUKK7+c4y+dp/f
+	 EvD1w2U3V/LPRvC93vpHYaqn1cI8k9anfvJLoRtARWOTEdOjKpph0E/r0jxiejtXt5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521710;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=qkFwwO0jY5HCj8bqYUdIX52wxoPuDr7tnusIbF1i9ZQ=;
+	b=T9z/KYKN3tCGOzjJxqS0ITCSxGaYcIdP6Ex654k9QCcVzzJt6kJCsjn3889q99pAvWCW
+	 E8YrFjyN3EqZsHVTKBihkCXV3/A0WAzxoG8YbPDyWKE9MkMbBx+5/u9ufiUSPZ7AnTYl+
+	 SVNG7D1yVhL+dXGGP6DLtdo9o3wGXk914vejOIX2+4MKE2Vh6rihLU2b6U9v2TZmr+rjL
+	 mFzUqIB8juehCPIUXkwhvEtolXiPz5K0ExF7vPt5UrdLTIMBF6zM52jjKS8o7i3zbAJ3E
+	 oEjzLIv2OfMgoq1+ZlocCt4tWr4ycx67PGIKuqzJdvrxgSOC1qA2yuwAKhPxMSt7qgA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=J1cI79vJ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QgBflZ7x;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C22606A334
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30C22606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1278C606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1278C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDP6s5gU
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b6202bd026so510689c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:35:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797521700; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B79TvEHvixxNNrDgDk/4Cs26jtn/CvuAszyDPU8g2lYBoMr2QfyGP7/9QYeKPnfqWE
-         08SqCQFx5Ta5CEK/+1ZEHe1bfkiNePbACnIo3WMI+MJc3nqIF50QzhIN5dpYldUk0hpR
-         hUMP5kwcAOglHJWvgybQfYLSqRWw/hz0z7ciOZb924QRu5kmUcp1zMxS86KF8MoB3K35
-         q4xZNUSXX7d0awy+m1pJC/cPHuFvrPGpSebuXlejhRR/Q6zELvnwBWwPs7P3ILLnOAeP
-         rNwVNv3SyF9qWmyA1QvUoOHZ/tNO9nBSJ/WajrBv+Kf41e4ZDsr5YUtbSH6EaipZM8wC
-         dWWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=MgevWiSSe/fxxqoHgezHpGi+z6y6mH/ypOGsOpL0hBs=;
-        fh=q6P88Iovm9t8nXfCwq6Bwwd+CpQTmIMDiCj77DllA80=;
-        b=bm5A4x0yL/z87u6PXVqnPu7I9EqEfsD3LvRcog0Lft77fX8sgL6Z/sKbKJBEdyLrX+
-         lapYHOQ1n0HYdFKcKnMb0yp+IQj+MjwZUuWyWqcUqS4fRjmBKjgOBNiSAs+Le6k6/p1t
-         x/WAM/B52TWfrl3iTq6l1Wuh+U1nlFJ6CZdEH4RbkQKUvlT32ao9WnxWvm1hBwjLSeKt
-         8Lc+u8KD2ueNSGtdT5XmI4SAuwglDX57z9Hs76USEQFIH0C1HyUqZ2mi0hCnihELXEhd
-         dUCt9+S/+/tsn2i4AaUBsxjxohiCbrJomGlq5yaQNpMmh52quNHyq3lcxh/ru07rkUla
-         WT8w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797521700; x=1798126500; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MgevWiSSe/fxxqoHgezHpGi+z6y6mH/ypOGsOpL0hBs=;
-        b=CDP6s5gUGXcH9CNADfrjSKaNwlJRyrtfEM7PswelvhR7TZ6HYiAR6MLRUzozCEQMpc
-         eC52kqafo29Q1w51fHj7Hqu3VxRhNwx59xAvblGlgAwHdUsFqiTTsp6GbZhwfuuW/K2a
-         gc5BOCerbfxoCDlXkWCj6L0zMI5ZWLY/rJH/UA8nIToH4yJd2NVFzfZpF6v+DSjrZJqp
-         qBzseDlZDh25vVesPJGonaVJHOegqR0kShuQq3cA8EhIkKoNZmv9nRg8Y/1pXxicL7R7
-         hLZLLYIbXi24u1sGnuj7Aal/T7Vk8HnMuBzAQCluO8+/I9fheoxppqgNl7MoCCw0IMtL
-         0Lfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797521700; x=1798126500;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MgevWiSSe/fxxqoHgezHpGi+z6y6mH/ypOGsOpL0hBs=;
-        b=u60//1um18YiT2Q/ApneDC1WGF3D8Ld8td1QsX+/3EeJf5V42WMtd6ErGmQweWMC5x
-         CXfxY244lWiQo5gm+6QRcEb9nk5+SZSKo3BQ7vNlIyS4NtPMDqX6gT5BobvBVELrOgVe
-         02IVg0AzKXLRBaJbTfSVzoMPvs9Cwl9VIzA+EjNwLDbrNTbdj5uOY0orCs/EcEbUgAC4
-         BBJpOx1qN4GmgFTLRuU6LF9KqJ+xrLF2HC/hMk1XJKJf5xYbUPUFnnueCywnH7OALwrO
-         sVjE0n9k8m6QdEckYE57+E0Nse4aDV8a5Yhd2tEWXcGIUg1/vqyJkW+Iv7G4O7gAsfw4
-         FQrA==
-X-Forwarded-Encrypted: i=1; AL+hErE6z1Jn8RGc5DZrRvpUXLOfrww4xWcfsy0GQefmjVHDIdEUXl+R5t/wHcKuXFpLvK9+8hR1KdzOs9sc+B4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPVhKQxfJuJnkq4R/qzr6m9YA77penPzkaaf9iSFue7xuM1JMw
-	Mkr6Cie0eMunEodNomXPZFBr3tOOM9pYzfuhlRAcob7wnDoK//b/cxefP546POhPod2y8TRRv1D
-	9MM9We7pVUpFtk5B5BmKX8v48m4ZmGTE=
-X-Gm-Gg: AZFdTZfZNZfAQI02ZYScVZP5XjYMh7kt6GQYivt4XELJYOnTTvlOLDUHdf7NWu6h5NL
-	YMZ/QDc0PScFFtJM/itPXK6kaAr721FYIhlUWk4hziv0LVBPfRfOIwkQgD4v55iJbcMzQo00GPc
-	ZDq3o28CGOZ/+UV+kvTRWSuiDZhzv4ltB4O+YW9Jj8SdUHZZ6vPaD3EgKqmVmgiA3kGJ17OBlFE
-	S8OPWzSn/tJbglA6vyGZwU8CYcDx2Qvf89RXNXlPkJycDuB2gide2znBKSqqUCtG/TZQwEM1wCG
-	fRYtiKv4fOATblAD/oIhDUzCH2HkfgfjZAxTo871QmjoCFcPEzagTW/2G2HaL/tpeUkAyKxGHzT
-	Ho64b5ul6QnPmh47pgs8kzQU6JVhP2ZLPkND9r1Deit9oUGIeFCS9i1g79fN/QCb6Wr0pnC0gir
-	C76Pb5GC/+fxqgklomLCpjStM1E+Kub+4LD5tqXA/0isRzPXFcbPnYp3l0oJQen3DznOmEwp0=
-X-Received: by 2002:a05:701b:4518:10b0:1b2:6d4d:9d8a with SMTP id
- a92af1059eb24-1bacae93399mr3490074c88.2.1797521700012; Thu, 17 Dec 2026
- 07:35:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=J1cI79vJ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QgBflZ7x
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 5F545130057B
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:35:09 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:35:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521708;
+	 x=1797525308; bh=qkFwwO0jY5HCj8bqYUdIX52wxoPuDr7tnusIbF1i9ZQ=; b=
+	J1cI79vJRrhaz9qoqeAetepI2SIx7MCrObQHslR2i5LvcqRDcRTnPEGV5INdTS40
+	2dthz7a/MpauqK5m/Bx2SUkozbHYz/C9SA6+BzbaD/oNAsLpgQDcnX8sCF4W2Hmk
+	N2or8keb9VGXed8OFRJewgHjg/E84g8b+Sr6PQB2YO8OVNyidpzttwbWnDjSjgIF
+	+DfSGVKt6brzAQy6fAllSx/JNpA+1NrBu5H4p8lwO/DKMIJdqruxfePFGszBnxTq
+	2rgncsqKsCXMo8VRpKxJaxEaLquD81GynC3/5vsPOlpWB37n7Dg8359AYOzFb+RK
+	V2L/cz9+uScPExYstKH1WA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521708; x=
+	1797525308; bh=qkFwwO0jY5HCj8bqYUdIX52wxoPuDr7tnusIbF1i9ZQ=; b=Q
+	gBflZ7xY6n1wDxe7ro++f/AfscLjpPjA88KN4jEC4MboL+EkF+8P1PRThP73MYWP
+	6mwKjAiqy0TrcjpdPVwycS5KUPUv7/pF4yXQiRzNH/RbOtgN+HZdY8TTlQ67dnI5
+	FA+vzJuEtacZlttiQ6EXalPokabNgMzdgaLGyXVCU4gmTe80Rv2YgvNVKMGLf7hA
+	XL+iErO2riioZzcryjQR65X6afSoi/W1zCKSXIWQYDjEdAju/5iniVXhoevuuICX
+	Xxo4bM275CyayGwizroDgi4s5dKnbqhRZUf/j+QEEyskDfqOXXdTMzmX/kAVlyLg
+	maTtaJnh+Gh5B3V4H50QQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797521708; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:WZX4gduNXHZU3TBdrNWjrDOW0cosVVBVYnbY8ljhdT6qzkm
+	KGFCHaZ6Q103MvpckXwv9ezhn368Vpi9yBAj3xU67mFxVbB87TOyLvLZk6uiT0PO
+	ystXpN79GEFZre6ewfGZ9SWgNVmCRYigKNZ9SBNknEIYTfZYo+miqTVKlpOsqPol
+	dRHzmGCVzVCBCEnIF5CpsWGfyh8adDzwkca8F61Ronin6iSQMFtABjvWFx5zX7nh
+	ZY8DTsDwD7SnwDemht4XGmRQJQSP0/sFklXdJ2tKjbhzyFyYDTkR9jzH1xkYP41I
+	821gFZG4Kndt8I6Lzm4kQU8Y+2G2b9OTx13zVPw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:yb5rlZStiGDalc/vJs9EcgutyHPhePPrIMxQ6feuQtU=:qkFwwO0jY5HCj8bqYUdIX52wxoPuDr7tnusIbF1i9ZQ=;
+X-ME-Sender: <xms:LAEkazrBRUwp6ZjLjDv-wHWAEcxJwKlq-v4WvBMA1pJQXfTb6EEVEQ>
+    <xme:LAEka4c1VG5eaibsazpbgehcJWRAcI9s-8o3LlTQxQiTqGdhdqUAHTHnJfL_FeiPc
+    9e1xHcJwnz7Sy-jKQvs2Hfn-Us65tkdDbH4WBigAPBUTQVEucnYTaFh>
+X-ME-Proxy-Cause: dmFkZTFHXN2mQL6k8UCTduvdq3jGCRiTb4TIdFLH8XVam1mvcuSWlRUVGwbuNYy16XEv9q
+    mVQnm5GxCAUP/nTlXvkAH4zU49T24PBtgoyaSJMH3Oqe/7Gno2PR/PG5MVc5QzzfV87kOo
+    pLoIasua2SHX0K4HucwXcjl/jF0DqeoTgqtM8cGe+QYy2EsiBWNS229peHonWHYfDK7P42
+    mQhVSAz3L/K4q0fx592WJfLDMJiFmDqmKw75XwAJYqRM53q+7rumece24tNmuzWwThoo23
+    9BM9espCaZ+nkVXDhW+roKcYQvENnrjSGEazao6UFIvGe9PoNm8O+QAzS8mUx7sXL8RlTV
+    7XejmG3ykU+8CxQ1p0xjC+pT6jDO8cg1vPxUqm714kDNl04nVBFipPopMt1N3RZwZ3GtYR
+    uIoOvXPhNDacVIQ7HuuyM/v/b4QFk26uNiQp+Q74zDC8+eevEkcZMTaQZ2FZoi9AtSZhzv
+    JwKD9IqTBPwqNc3AyWty4WokHK0Tn2BDO7uOLiY1/Z/vtFbkyL8gzU9YfOnxCJ8Ap3u1tT
+    QfJe+3IXrVAT6nwVTNA2kdCkVaoow3v60jcti6y0coA/8hvwc2ScVJN4V/7fPoP51ikket
+    4yhuopQ/8haX2JwVXPlJmhF+/lTqJe3aRpmpTb9Y3RyHLqEV7z+0wdygtqlw
+X-ME-Proxy: <xmx:LAEka39shlZJ7OpqbaAOTvCElurFz_EmlB0njqubeAt2XQMc0uXoiw>
+    <xmx:LAEka9tpszgo1Fdp_z_wu54jcyHOOjrjYnQv1qRVMRx604-uYkQwAQ>
+    <xmx:LAEka7piof0G6OnQKVZDXmlz_f_kyS48euBnM_DRyXGg3LiKB8bUDg>
+    <xmx:LAEkaxojmiwVxMGeuEaLsWFQnsKullpiSDGf8MtGTvBS7I7FNyR5aw>
+    <xmx:LAEkay7ZEW_Yox9Qm9-t53AZOyIMUZPev8gh_qmvjbHPvR-UHcNXgeQ7>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 0EB70B6006E; Thu, 17 Dec 2026 10:35:08 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,115 +115,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
- <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk> <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
- <20261215-eiern-banken-stark-433308821f35@brauner> <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
- <74F753E6-1169-408F-94FF-6A3C36A6DF5F@linux.dev>
-In-Reply-To: <74F753E6-1169-408F-94FF-6A3C36A6DF5F@linux.dev>
-From: Mateusz Guzik <mjguzik@gmail.com>
-Date: Thu, 17 Dec 2026 16:34:47 +0100
-X-Gm-Features: Aa3M54rg06Jkswx75vnZ9Xt6Cf2ZzY-c3ULOwkqjpCpkJQ0jy3F9_xRIGbNoOLc
-Message-ID: <CAGudoHHpO9N9UyX54sZq0B7qdreOLLm08kwHdPgonBU8x+f8zw@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
- Nested Activity
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>, Jens Axboe <axboe@kernel.dk>, linux-api@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	oleg@redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AUna5roh3h-J
+Date: Thu, 17 Dec 2026 10:34:47 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Nguyen Ngoc Thang" <ngocthang2710.1999@gmail.com>
+Cc: axboe@kernel.dk, "Mike Christie" <michael.christie@oracle.com>,
+ linux-block@vger.kernel.org, nbd@other.debian.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+90895f5bfaa7243c2d20@syzkaller.appspotmail.com
+Message-Id: <1797494557.4fe6f02e0268@bacik.io>
+In-Reply-To: <20261011033739.18434-1-ngocthang2710.1999@gmail.com>
+References: <20261011033739.18434-1-ngocthang2710.1999@gmail.com>
+Subject: Re: [PATCH] nbd: fail requests stuck on a dead socket when timeout is 0
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 5:27=E2=80=AFPM Bradley Morgan <bradley.morgan@linu=
-x.dev> wrote:
->
-> On 16 December 2026 14:48:41 GMT, Mateusz Guzik <mjguzik@gmail.com> wrote=
-:
-> >On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
-> >> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
-> >> > On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote=
-:
-> >> > >So yes, I do think io_uring is the right interface for this, and yo=
-ur
-> >> > >refactoring is certainly useful for the last few io_uring
-> >optimizations.
-> >> > >Not strictly needed, but they do get us further.
-> >>
-> >> I don't think it has to be one or the other. Multishot waitid makes a
-> >> lot of sense for anything that already runs a ring.
-> >>
-> >> So I'm fine with having both. Both can easily sit on top of the same
-> >> code and report the same thing. IOW, the claim/finish split goes in on=
-ce
-> >> and the system call and multishot waitid are just two ways to get at i=
-t.
-> >> That's how sys_waitid() and IORING_OP_WAITID work today.
-> >>
-> >> > Thank you, so so so sooo much for trying my series and deciding
-> >io_uring
-> >> > should be the home, I have one short question tho, what about rusage=
-?
-> >Have
-> >> > you tested/accounted for that? Since it seems you've got a better
-> >rig(s)
-> >> > then me :)
-> >>
-> >> waitid_batch() always collects rusage for every child and there's no w=
-ay
-> >> to turn it off. Rusage needs to be opt-in in both.
-> >>
-> >> For the system call it can just follow the model where the array size =
-is
-> >> determined by userspace and we have a reasonable cap in the kernel.
-> >
-> >I don't know if there are real programs where this helps and I'm not
-> >going to argue otherwise.
-> >
-> >I'm going to argue that the first order of business is removal of read
-> >locking in the waitpid path and whatever further work should build on
-> >top of it. Note this would also help the new machinery. Worst case,
-> >whatever new code must make sure to not get in the way of removing said
-> >lock acquire.
-> >
-> >Everyone's favourite workload of building stuff does have the following
-> >characteristic: first call to waitid & co after fork finds there is
-> >nothing to reap. If the call is blocking, the wakeup finds someone to
-> >reap. This can happen on all CPUs in parallel leading to quite a bit of
-> >contention on tasklist_lock when paired with fork and exit paths.
-> >
-> >The first iteration which typically does not find eligible processes
-> >justifies taking tasklist_lock for reading. Even then, actual reaping
-> >requires a write lock.
-> >
-> >While the fact that the lock is global puts a ceiling in scalability,
-> >the read -> write usage pattern exacerbates the problem.
-> >
-> >I have not seriously looked into this in the Linux kernel and it may be
-> >there is nasty stuff making it complicated.
-> >
-> >However, chances are decent this is solvable with a per-process (not
-> >task!) sequence counter updated on every reaping, reparenting and
-> >whatnot in lists the caller would look at. The fast path should be able
-> >to reliably walk the list and "consider" all threads without resorting
-> >to taking the tasklist_lock at all as long as the counter did not
-> >change.
-> >
-> >This is my $0,03. I am not signing up to doing any work here.
-> >
->
-> I dont think this series gets in the way of that tho. Claim
-> and finish are split out, so a sequence counter fast path
-> would replace how claim finds children, finish stays as is.
-> Batch also takes the read lock once per call instead of once
-> per child, so it cuts acquisitions today rather than adding
-> new ones.
->
-> The empty first call still takes it, same as waitid today.
-> If the counter idea works that path gets fixed for both.
->
-> Is your objection to the syscall itself, or just that the
-> locking work should come first?
->
+On Sun, Oct 11, 2026 at 10:37:39AM +0700, Nguyen Ngoc Thang wrote:
+> Requeue the request when its socket is dead, as is already done when
+> the socket was replaced. The submit path then waits for a reconnect up
+> to dead_conn_timeout and otherwise fails the request with an I/O error.
 
-I explicitly said getting rid of read locking is of known real-world
-benefit and should be done first. While I question whether the
-proposed mechanism is all that useful, I was not protesting it.
+Acked-by: Josef Bacik <josef@bacik.io>
+
+Thanks,
+
+Josef
