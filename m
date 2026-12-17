@@ -1,86 +1,162 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466117;
-	b=Qt28vt9SLQCEir3/xv2J8v/MEFpmCZSbOnWWYskA8N6xJ+vt8pLKfWpRk2mfMWoChhsA
-	 BYxuPBZlrc9ZWWbc+QvjMWtICzrmUtfNhhi2w9zqdjYdZpTxwpOPM4PdNetsTC1EDZ4t+
-	 LaANm/Km9NUCJ801OCckAKSL4JOnaGVWkE7CVGVL9hiZMnbf9SsaHeMPHzw1DNo9yvdrE
-	 d+E2RXaAEl/mEpUvrIYWyFjckSLW82E/CgpOaDjVwZET2UnutVykq6NVqIt9khhJYGPl2
-	 HQRb4/Up8ZlNFIpNsMFKdUp5bRG8wy8cgeJyJ26TBC92ip+552OnM/NtshSiFl2S92w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466117;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=esOY8nYwCBuZ93mchR6vkiGnfJEyRs0LFNnx3r0gWYE=;
-	b=yNvOFlqr/j4iiukIVct8eh5wJsU0Nxk7DsB6hSNb+2HSDIjulAp3j/+04M18bME2yeLY
-	 y+IHDR+UGaIRyraIkuJlwiCJRTwib2lSxDEdcPOI7+YbZujowhRW20dHoqn6ImizY3ZyA
-	 3a/5YZ6VbhJa/Bw5NCpXiesAKKqAHt3L3dmThK1AfyIyQTgDA/7k20SQCsUtTdkQL9Z8d
-	 2PohLnr0RPMWNxzkyPUdMCyyPnpXJ5vBBbCvl168QCb1DoTunYt2inU41oEVc2HFGW7jM
-	 ugGkR7wasB9WcV0bsi7guBtXjWXMfq021sKzSE9DJwTnOmdpZiRNymfiS/M6Fwp0AHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkzXvOES;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.62
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797466118;
+	b=s7SGjsgkEIJe+/0AsruPq0nefZR+QU4fn8bGjGpMLQG16NLPENVebuUowrbZ6AMV/6IH
+	 tBJ7KeDK/j6YDey15g0RLCEpkYrJtkQ2Kb5vTcb0MfYNJiaYWqj6ARx5/pOktmZ9YSqAb
+	 ElJImHEkCOKTxmH6yYaNfSErf3LwlPCOrNOxwewmhguCj6f0IBRWxkl/kd3awA6dalbxP
+	 VkF3XgNJ+gNtwVhjPPMLOgVxdL8dnb8QXKfjKwA5dv4OphJly864KBdEOU46zhjYs9jUV
+	 hC6YcWAMqgKLAT2f281nGEqi2Ma/9+xbNAw0QBy190P7kssytuRj0+Cb+X/N8runlmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466118;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=i/4igVDRmFGEnkccPWlGyEqbTFm3wOGp9iLhIemkJZg=;
+	b=x6f/PMUDfu20lgUvSO472Vk7McyUeq5lN/HEgaXOrb9RqXbiuwqWLROc48yoVotTsLCm
+	 Kp8XIDhaN6F0q8FS2iyQ5swEaTld2HSeQuUpwliql1B9QLIs/3l/mbZsriGpRpNxy8yZW
+	 vD7aJRrcUV24I4g7ZLCk3v2SVInqnSleayW/r53Lkk3oO+ELEXXoPdYetY7xVPvfAwVFM
+	 HOHRQ9FURPsW7HYaj3g9Ft4rkVLcGQF+HwLLGjVmQMyLzJJM7xIrnHsrgQZf/uNf7GZaQ
+	 awbVtQG/22ITKL4qDBm5pOnE0/lYV6tLPijBIzNeUMfVjAAylFQNezh6Q1MfcMEE83g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uQaujvZm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.62
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010062.outbound.protection.outlook.com [52.101.56.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 542C4606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE66606A685;
 	Thu, 17 Dec 2026 00:08:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE66606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkzXvOES
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 35F031F01570;
-	Thu, 17 Dec 2026 00:08:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466116;
-	bh=esOY8nYwCBuZ93mchR6vkiGnfJEyRs0LFNnx3r0gWYE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HkzXvOES4ltctgO0ECDyU5xw3hhhwIMhZOH5kOf3xa8XQXV89u60Vpq3vmdbeBRb4
-	 irVDD+vI9Kc43C5K4uzNVhyksvtrYwQpiMf6V9NKfW41knO0U2UKtGgWF9Q3xBOg0K
-	 Fj7b2NkHxG+ozj2DPxA6kw7qjp2oHiGpr3kOuJDlCUHxBZ6NZhzJWukjwFjXxWt/oN
-	 6NNFnMZmdW3tH/OJcOLV/MZ/GaU3buF1LOZWuOFz5cLZzEgrR+Skl2jpbJ68yH2vF4
-	 0aKljxZ7brRRKX/LoXR4zZwRlYpsOk3NkSTb0+cxVp0vb3Yf32NWxvCiMDwlDcTx81
-	 U+MvpERYlvdQQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v4 07/37] tpm2-sessions: Resolve handle names before building commands
-Date: Thu, 17 Dec 2026 02:07:32 +0200
-Message-ID: <20261217000802.3450604-8-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
-References: <20261217000802.3450604-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uQaujvZm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZA6XRMUcujIIIqLWgh8/5NIVzEAs9PPcllKT0e+iwByaLCFVvETRXMX6XE2qawjtAlfX+2pGQBrv/05qLnRnlz9V+KUGl1EyW7D6OfB5mLjp7HGc2/bG/9Lodwydl9Q6XKmm7zkz1nKGEBXUAkf8cphYwI2J00ns3WMnzE9w+4RlbcMY/u0n96i9+4Kk5xuOxz/ro3fA4izTOgOrIlq7mIvLafH2/XEbOxGsIdQBVfZmZcFHxQW2Zavqo8HSKn7X5b5QZW4jKpFrMwqhrXeKXSalbMTEbEu35rFNWI0OKDxXdKig7xrw+v9zJbev5W8DvuQiZZLyDGyOUypxT4V92g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=i/4igVDRmFGEnkccPWlGyEqbTFm3wOGp9iLhIemkJZg=;
+ b=xcnwLIxjhnxLeELE7JmpCGp0Hognj5gc8eB+tCvgScuQIm1/ZdkM2Nhv1g9YFQftUmJqAkgM2GdEqGoVTJi4UITW/TCZgxdLKYwa/vFVtdO6sQyP4LkfQ94x/P629k2/MuaCnYtZl+olPjxVptYOq7hIAvoxf/WhCSxTapMi48giXlwwQJfW9zKNEnFzi2MsHJfMCDtaIUfHLJftzIAiVI1EBVAqT+ap7F2Ul1uUXx8XcqpRob+IRM9roGXLKEtJCmaY93SF56tNGXMceQ2IxLFQ5Mi225MN7FNYpxLd2oVFIBxNfpaht4cTsZ1L0M2J5it66he6FQFseFEf3vEqKA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=i/4igVDRmFGEnkccPWlGyEqbTFm3wOGp9iLhIemkJZg=;
+ b=uQaujvZm0t1bfXITqYcVkGfF/4MeaxzHviXTtxiHqezeUqB+N8sitmLvaujDMbBfpNunJMMAZvtkmJz3JdKSV/NhbRyECZNJJK7/LdaVogCBUkgem8ITkqprUTbofhwKKN1XWja2eJFJAbhHALP50Y1l6fYZYMqxewu2wlAVbKPiWyOvikvnjc8ttULrNg1R6HzaPccR/HQdsaEr1EPcE7vWaw+pif6tNu3ATca9g85CtM2ysfbAsGU2kDsL0Acdtps/Kz1G9XHzDiVcF/EuPsAHmNYSBwk4oQCvxwu3gvO7J4pmdFTNukbw0kfMvLggdHVyi1x6gqTi4wMPbD7S6A==
+Received: from DS7PR12MB6022.namprd12.prod.outlook.com (2603:10b6:8:86::7) by
+ SJ0PR12MB8116.namprd12.prod.outlook.com (2603:10b6:a03:4ec::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 00:08:34 +0000
+Received: from DS7PR12MB6022.namprd12.prod.outlook.com
+ ([fe80::ed94:5edb:3834:5a3c]) by DS7PR12MB6022.namprd12.prod.outlook.com
+ ([fe80::ed94:5edb:3834:5a3c%4]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 00:08:34 +0000
+From: Thierry Reding <treding@nvidia.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+CC: "patches@lists.linux.dev" <patches@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"torvalds@linux-foundation.org" <torvalds@linux-foundation.org>,
+	"akpm@linux-foundation.org" <akpm@linux-foundation.org>, "linux@roeck-us.net"
+	<linux@roeck-us.net>, "shuah@kernel.org" <shuah@kernel.org>,
+	"patches@kernelci.org" <patches@kernelci.org>, "lkft-triage@lists.linaro.org"
+	<lkft-triage@lists.linaro.org>, "pavel@nabladev.com" <pavel@nabladev.com>,
+	Jon Hunter <jonathanh@nvidia.com>, "f.fainelli@gmail.com"
+	<f.fainelli@gmail.com>, "sudipm.mukherjee@gmail.com"
+	<sudipm.mukherjee@gmail.com>, "rwarsow@gmx.de" <rwarsow@gmx.de>,
+	"conor@kernel.org" <conor@kernel.org>, "hargar@microsoft.com"
+	<hargar@microsoft.com>, "broonie@kernel.org" <broonie@kernel.org>,
+	"achill@achill.org" <achill@achill.org>, "sr@sladewatkins.com"
+	<sr@sladewatkins.com>, "linux-tegra@vger.kernel.org"
+	<linux-tegra@vger.kernel.org>
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+Thread-Topic: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+Thread-Index: AQHdjbrB+JBAzp/+4EWDBZ4FEY00Tw==
+Date: Thu, 17 Dec 2026 00:08:33 +0000
+Message-ID: <radagast-event-10589746-3@nvidia.com>
+References: <20261216145342.712504757@linuxfoundation.org>
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+Accept-Language: en-IE, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS7PR12MB6022:EE_|SJ0PR12MB8116:EE_
+x-ms-office365-filtering-correlation-id: fc379666-7b5b-4f57-2b44-08df5bd1e3e1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|56012099006|11063799006|261009223027099003|38070700021|22082099003|18002099003|261022105027099003|261026140227099003|261028144727099003|10067099003;
+x-microsoft-antispam-message-info:
+ sAQqxLmFYEi+7C0C/5trd5EK/daOt2v13rSXUu4PMHGxxqpV14XkdjjQsJALkzRgaNKzYmf520lveyriYeZ/cRdpZNBJNc791NeTl8A9tmBt7jv1+o32iAoHEj+DDDfDlpquSijG+aasIJH9oMWqQhpX/9c0FfdeTHUqrBm128BAWgOYnUlYnYhV5Ia94VsYkvhWnzhRV4n+reuHM56VKPYJNN7gIZVRO90KKy+uM+Gc2+SGa3YuNYbAtMzAQzqquGWqYWlvqvSjqhuPAJkbQg7QOyeUAY/g6R5w3pPn34wuB9WRgm9Ehonfx5QVhTs0d8gc52V0vlhXfieb0flmWOeNLT+N7UbbKnudPMB0jZ4H7uYdLpv02BGu84iZEcPfJnjMztW3V0P1x7iT7NROJQ2ZulX91RP5CRDUvwiMGneN/BFtoN+7mAC1VPo9q5x1StIZu8tPBPUyG3P+yT97iqZKrLtVk2biIoNAiKIEZQlKlAR70EPDtnaxJV583+8JWIvveNa5+9CxzJIfYfWQBSDME98H6sErZq2JTFZE1O1u+dP7CHyIKl/Wk+KqX9JvmIO3VGxKOcFaAW4TR0lvmxxsldTp+B0SsfnmS2Ozf7Z4rethlOXuhTe8BJoFqH9ErSbM8JzGTHW6n01u9tdiVpWyhtQ1/HLLpvd3XVlF1Btg+AaJKPUrnsr0Xiaf3Kg1UCnkV/Ue9tSwoKKhy1lu3P9JlH/5rGCr2tb/8Js49/k=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB6022.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(56012099006)(11063799006)(261009223027099003)(38070700021)(22082099003)(18002099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?MXV2RGVtL09EcDhOYlpYRk1zUlhsMWJwOFJpZTVPaGErbExScDdBQXRYczF2?=
+ =?utf-8?B?ZHUzUmRoNEcyeWJrNGJoS2x0cVRWR3JGeUp0Q2lYVHh4eC9OUTQwZFI0MkFa?=
+ =?utf-8?B?UE8xS2orZWdrMzhWM1NXZG1sb1pwQ2RKRVZKbTI0V3VPQ2lRWU1VVVhNWFpX?=
+ =?utf-8?B?NVZjVHQ5V1NVZURTajdvVnQzUG5haXBpT2NpOEVmOGQvSkthckFxSk5ybHpj?=
+ =?utf-8?B?QmI3YTExcW8wVTFnRWpBZktDaEU4YXZiZEJGNFl6N3JUN2FvVTNYcUZ0MTcx?=
+ =?utf-8?B?V3QzN0JiUVI2MFJFclA0K3drMWVLNjJnN1R4WDhoUDdTVnp0TjlGUWdDTXJJ?=
+ =?utf-8?B?MFRaMUtBYm0weVNTbTg5S1hFd2VFMWZPakZvVXZyZ0VUb0l3dXlOd0JNN0tU?=
+ =?utf-8?B?UkJCOU4vVnN6U1FsWHVESlorK0xEZm05VFdPMkFYRkthR0lCcThOd1JDT054?=
+ =?utf-8?B?K0QvTk9MQTN6TXBpR01NbjBMM2dTK1RZRmJHa1Jjd2RVNTlaM2xXK05GWGtz?=
+ =?utf-8?B?RnlldHN6NTdieFVxdnQ1RkdJZkhtUE5TWVViRW1DQnN6akpLNTFLMjQ5RXQx?=
+ =?utf-8?B?RTl4MGVpblhwVFlpS3FmWllGcEt2eXJ2cW9qTE9MVG1OWndVY2xZWVQ5NVJX?=
+ =?utf-8?B?VGdHQ2FBN0VPQ1pSNEhXTXpkUDBOaVpoUVZ2OXdwZDdXMFovZmlvN3pLRWpv?=
+ =?utf-8?B?cks5RElZWmJObHRrRHNXTHFLRUlTVXlLV3ZwalFTejU2bzhhbHdEeVZoTXV0?=
+ =?utf-8?B?YzBaNzFacW1DOUZmM29MaC9INHI5aC84Sy9SY3Fxb1lQVU8vd21pNWNaZkp2?=
+ =?utf-8?B?Rk5SOUFXOFFFOUNjQzh3aU1rTmRHRXFkMFhLZVFxL0Y4QndSZElFU2FQMktE?=
+ =?utf-8?B?Wks5M2xjcjRkbEhYWlp1ZFprUW5xNit5eVJWSWtVUE0yRE1BdWhSSFFlOElp?=
+ =?utf-8?B?Tm1QOEo3Q09hclFIc1hUaEhMTFZXT0Fsb3R3SzVQOWhnb3JUbmt2ZFVoMTN6?=
+ =?utf-8?B?aEF3bmtiUWtZNElxbk8wODhFWWR3TitIWXorQjFLa2F2L2FmaEhCakcxbDRT?=
+ =?utf-8?B?VzQ2TG96NGNOcmJrRGJNQjhYblR6bzZHSnlmTmRvR09UdGpOWmpyd1VMVmVB?=
+ =?utf-8?B?dDNSMU5NaFJ6V2wvdWZ3RVdhcVE5OUYxQm9lL09VdFQwZVJldXF1bFp4ZDNN?=
+ =?utf-8?B?NW9Femlxb2FzS2gzL0gvMmhySXRSOVFWSWpqbk5iRjJRSkRWdGQxOHBDZXRK?=
+ =?utf-8?B?RG13dWIwL3VHTHdEWVRsU1dvWFAxVmhLZlhTRER2Y0EyWDFkc3RDR2phbTM0?=
+ =?utf-8?B?VElsejlyQzY3clk5MXh6dGQ4M1RzUVRRdjFZbEkyejJlL2hSTEdUbVcrdVlz?=
+ =?utf-8?B?SU1KUUJRdWc1SkM3QUYrUGhPU3FCN2krOG9PemJvbGIwM084SFc5WFJPYmho?=
+ =?utf-8?B?V1h5dkREWkRoQnQzZEVQaUZKZkY1d1RsNTY4MzlLUlRZVVdaUFFUN2IwcUhS?=
+ =?utf-8?B?VitNR3RyN3loY1FXNDlKNEpyeEEwT1JLaEJwTE0yc0cxNS93bzZlUnNuWVJl?=
+ =?utf-8?B?RG5HZmZhTmhGZDBNNjF4V1JENjRydU1XS1pKTUltNVd3eU1ZbUhoZHFkdXFo?=
+ =?utf-8?B?SUU4VlhlYjd0aS9DdzlLV2l5anVOM2xhVnNsazJ4T1lNNHNmNnYzT2laNDlx?=
+ =?utf-8?B?SlRKajRuS3BTK2dRM2JqWVg0dTAvc0RZaGt6cDBWTlArWUhpM2NjUjFNWkx2?=
+ =?utf-8?B?VTd2bHVhUjdnSDJhZHZwRHFaKzR2dnlkaklHQjFYWVZ2dlM1Z3B1UXBtTmxl?=
+ =?utf-8?B?ckFHZUloM2NTbDRQR2ZWamMybjhiTXZYMmR0aW9NNVZGNmtBZnRDeCtwWTlt?=
+ =?utf-8?B?SEsyMUJ4TmZwRytEUXkyU2hjKzVBbjBEVXlwYTF5WU9QeVl4ZzlXUVh0WjFE?=
+ =?utf-8?B?ZXRobWs2VVVoS0JBMTh1blpLbnhIaWwxT2Z1MVIxNVBLVEFWdm5NekFycCty?=
+ =?utf-8?B?U0hqQTlMMHFUcjBOL0cyK1h0RXh2bUVvN3dpamZYY3J6cmZoR0VTd2h3NWFN?=
+ =?utf-8?B?LzVjeVpmZkFMamU2R2s4a0VzM0Q1QlV2QmE0bW5PUFpmWEZ3NE56QzNIWFlL?=
+ =?utf-8?B?UGlrK1V5OHF6ODI0aGYxN3l5SVdLR2dlZzVmSnJQazRGMGhVQ2wyUTQ3UjVr?=
+ =?utf-8?B?UXgramV0REhpd2J1TkphQ3lCb09jcGVXR01PN3hCT2I3QjREUENFN3VhOE0r?=
+ =?utf-8?B?Z2FXYzJlYm9LZTRvNWNsSE45bzBFSUV2K2pEUXorWDdjKy96Q1p3Q0xmS3FZ?=
+ =?utf-8?Q?MRuNTAdzLr6nxODpWM?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <B9A5813BE828024E9C3C6CE1F68EF6A1@namprd12.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,566 +166,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB6022.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc379666-7b5b-4f57-2b44-08df5bd1e3e1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 00:08:33.8268
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: joFHPmypbwdsmp2Vwmhsgl9O7OP+j06Ot52QwBqFKEddyaxtJTbadWyccwSuIOZ34yRelEgfyH4bQKk/EntUkg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB8116
 
-From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-
-Looking up an object name in tpm_buf_append_name() can interrupt a
-partially built command. Resolve names before starting the session and pass
-them to tpm_buf_append_name() with their lengths.
-
-Move tpm2_read_public() to tpm2-cmd.c and export it for trusted keys. For
-non-object handles, use the big-endian handle itself as the name, e.g. the
-PCR index for TPM2_PCR_Extend. Check the handle count before indexing the
-name arrays in tpm_buf_fill_hmac_session().
-
-Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
----
- drivers/char/tpm/tpm2-cmd.c               |  96 ++++++++++-
- drivers/char/tpm/tpm2-sessions.c          | 188 ++++------------------
- include/linux/tpm.h                       |   5 +-
- security/keys/trusted-keys/trusted_tpm2.c |  46 ++++--
- 4 files changed, 163 insertions(+), 172 deletions(-)
-
-diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-index d58c306f7d93..5f66acc1b3b7 100644
---- a/drivers/char/tpm/tpm2-cmd.c
-+++ b/drivers/char/tpm/tpm2-cmd.c
-@@ -1,6 +1,8 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Copyright (C) 2014, 2015 Intel Corporation
-+ * Copyright (C) 2018 James.Bottomley@HansenPartnership.com
-+ * Copyright (C) 2026 Opinsys Oy
-  *
-  * Authors:
-  * Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
-@@ -15,6 +17,7 @@
- #include "linux/tpm.h"
- #include "tpm.h"
- #include <crypto/hash_info.h>
-+#include <crypto/sha2.h>
- #include <linux/unaligned.h>
- 
- static bool disable_pcr_integrity;
-@@ -194,11 +197,11 @@ int tpm2_pcr_extend(struct tpm_chip *chip, u32 pcr_idx,
- 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_PCR_EXTEND);
- 
- 	if (!disable_pcr_integrity) {
--		rc = tpm_buf_append_name(chip, buf, pcr_idx, NULL);
--		if (rc) {
--			tpm2_end_auth_session(chip);
-+		__be32 pcr_idx_be = cpu_to_be32(pcr_idx);
-+
-+		rc = tpm_buf_append_name(chip, buf, pcr_idx, (u8 *)&pcr_idx_be, sizeof(pcr_idx_be));
-+		if (rc)
- 			return rc;
--		}
- 		tpm_buf_append_hmac_session(chip, buf, 0, NULL, 0);
- 	} else {
- 		tpm_buf_append_handle(buf, pcr_idx);
-@@ -776,3 +779,88 @@ int tpm2_find_cc(struct tpm_chip *chip, u32 cc)
- 
- 	return -1;
- }
-+
-+#ifdef CONFIG_TCG_TPM2_HMAC
-+/*
-+ * Name Size based on TPM algorithm (assumes no hash bigger than 255)
-+ */
-+static int name_size(const u8 *name)
-+{
-+	u16 hash_alg = get_unaligned_be16(name);
-+
-+	switch (hash_alg) {
-+	case TPM_ALG_SHA1:
-+		return SHA1_DIGEST_SIZE + 2;
-+	case TPM_ALG_SHA256:
-+		return SHA256_DIGEST_SIZE + 2;
-+	case TPM_ALG_SHA384:
-+		return SHA384_DIGEST_SIZE + 2;
-+	case TPM_ALG_SHA512:
-+		return SHA512_DIGEST_SIZE + 2;
-+	default:
-+		pr_warn("tpm: unsupported name algorithm: 0x%04x\n", hash_alg);
-+		return -EINVAL;
-+	}
-+}
-+
-+/**
-+ * tpm2_read_public() - Resolve TPM name for a handle
-+ * @chip:	TPM chip to use.
-+ * @handle:	TPM handle.
-+ * @name:	Buffer for returning the name blob. Must have a capacity of at
-+ *		least %TPM2_MAX_NAME_SIZE bytes.
-+ *
-+ * Context: Sleepable context with chip operations held via tpm_try_get_ops().
-+ * Return: Size of the TPM name on success or a negative errno.
-+ */
-+int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
-+{
-+	u32 mso = tpm2_handle_mso(handle);
-+	off_t offset = TPM_HEADER_SIZE;
-+	struct tpm_buf *buf __free(kfree) = NULL;
-+	int rc, name_size_alg;
-+
-+	if (mso != TPM2_MSO_PERSISTENT && mso != TPM2_MSO_VOLATILE &&
-+	    mso != TPM2_MSO_NVRAM) {
-+		put_unaligned_be32(handle, name);
-+		return sizeof(u32);
-+	}
-+
-+	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	tpm_buf_init(buf, TPM_BUFSIZE);
-+	tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_READ_PUBLIC);
-+	tpm_buf_append_u32(buf, handle);
-+
-+	rc = tpm_transmit_cmd(chip, buf, 0, "TPM2_ReadPublic");
-+	if (rc)
-+		return tpm_ret_to_err(rc);
-+
-+	/* Skip TPMT_PUBLIC: */
-+	offset += tpm_buf_read_u16(buf, &offset);
-+
-+	/*
-+	 * Ensure space for the length field of TPM2B_NAME and hashAlg field of
-+	 * TPMT_HA (the extra four bytes).
-+	 */
-+	if (offset + 4 > tpm_buf_length(buf))
-+		return -EIO;
-+
-+	rc = tpm_buf_read_u16(buf, &offset);
-+	name_size_alg = name_size(&buf->data[offset]);
-+	if (name_size_alg < 0)
-+		return name_size_alg;
-+
-+	if (rc != name_size_alg)
-+		return -EIO;
-+
-+	if (offset + rc > tpm_buf_length(buf))
-+		return -EIO;
-+
-+	memcpy(name, &buf->data[offset], rc);
-+	return name_size_alg;
-+}
-+EXPORT_SYMBOL_GPL(tpm2_read_public);
-+#endif /* CONFIG_TCG_TPM2_HMAC */
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 0ac7386e7d42..9a086efd2c3d 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
--
- /*
-  * Copyright (C) 2018 James.Bottomley@HansenPartnership.com
-+ * Copyright (C) 2026 Opinsys Oy
-  *
-  * Cryptographic helper routines for handling TPM2 sessions for
-  * authorization HMAC and request response encryption.
-@@ -136,115 +136,31 @@ struct tpm2_auth {
- 	 * handle, but they are part of the session by name, which
- 	 * we must compute and remember
- 	 */
--	u32 name_h[AUTH_MAX_NAMES];
- 	u8 name[AUTH_MAX_NAMES][2 + SHA512_DIGEST_SIZE];
-+	u16 name_size_tbl[AUTH_MAX_NAMES];
- };
- 
--#ifdef CONFIG_TCG_TPM2_HMAC
--/*
-- * Name Size based on TPM algorithm (assumes no hash bigger than 255)
-- */
--static int name_size(const u8 *name)
--{
--	u16 hash_alg = get_unaligned_be16(name);
--
--	switch (hash_alg) {
--	case TPM_ALG_SHA1:
--		return SHA1_DIGEST_SIZE + 2;
--	case TPM_ALG_SHA256:
--		return SHA256_DIGEST_SIZE + 2;
--	case TPM_ALG_SHA384:
--		return SHA384_DIGEST_SIZE + 2;
--	case TPM_ALG_SHA512:
--		return SHA512_DIGEST_SIZE + 2;
--	default:
--		pr_warn("tpm: unsupported name algorithm: 0x%04x\n", hash_alg);
--		return -EINVAL;
--	}
--}
--
--static int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
--{
--	u32 mso = tpm2_handle_mso(handle);
--	off_t offset = TPM_HEADER_SIZE;
--	struct tpm_buf *buf __free(kfree) = NULL;
--	int rc, name_size_alg;
--
--	if (mso != TPM2_MSO_PERSISTENT && mso != TPM2_MSO_VOLATILE &&
--	    mso != TPM2_MSO_NVRAM) {
--		memcpy(name, &handle, sizeof(u32));
--		return sizeof(u32);
--	}
--
--	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
--	if (!buf)
--		return -ENOMEM;
--
--	tpm_buf_init(buf, TPM_BUFSIZE);
--	tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_READ_PUBLIC);
--	tpm_buf_append_u32(buf, handle);
--
--	rc = tpm_transmit_cmd(chip, buf, 0, "TPM2_ReadPublic");
--	if (rc)
--		return tpm_ret_to_err(rc);
--
--	/* Skip TPMT_PUBLIC: */
--	offset += tpm_buf_read_u16(buf, &offset);
--
--	/*
--	 * Ensure space for the length field of TPM2B_NAME and hashAlg field of
--	 * TPMT_HA (the extra four bytes).
--	 */
--	if (offset + 4 > tpm_buf_length(buf))
--		return -EIO;
--
--	rc = tpm_buf_read_u16(buf, &offset);
--	name_size_alg = name_size(&buf->data[offset]);
--	if (name_size_alg < 0)
--		return name_size_alg;
--
--	if (rc != name_size_alg)
--		return -EIO;
--
--	if (offset + rc > tpm_buf_length(buf))
--		return -EIO;
--
--	memcpy(name, &buf->data[offset], rc);
--	return name_size_alg;
--}
--#endif /* CONFIG_TCG_TPM2_HMAC */
--
- /**
-- * tpm_buf_append_name() - add a handle area to the buffer
-- * @chip: the TPM chip structure
-- * @buf: The buffer to be appended
-- * @handle: The handle to be appended
-- * @name: The name of the handle (may be NULL)
-+ * tpm_buf_append_name() - Append a handle and store TPM name
-+ * @chip:	TPM chip to use.
-+ * @buf:	TPM buffer containing the TPM command in-transit.
-+ * @handle:	TPM handle to be appended.
-+ * @name:	TPM name of the handle.
-+ * @name_size:	Size of the TPM name.
-  *
-  * In order to compute session HMACs, we need to know the names of the
-- * objects pointed to by the handles.  For most objects, this is simply
-- * the actual 4 byte handle or an empty buf (in these cases @name
-- * should be NULL) but for volatile objects, permanent objects and NV
-- * areas, the name is defined as the hash (according to the name
-- * algorithm which should be set to sha256) of the public area to
-- * which the two byte algorithm id has been appended.  For these
-- * objects, the @name pointer should point to this.  If a name is
-- * required but @name is NULL, then TPM2_ReadPublic() will be called
-- * on the handle to obtain the name.
-+ * objects pointed to by the handles. For permanent and PCR handles this is
-+ * the 4-byte big-endian handle; for volatile objects, persistent objects
-+ * and NV areas this is the name resolved with tpm2_read_public().
-  *
-- * As with most tpm_buf operations, success is assumed because failure
-- * will be caused by an incorrect programming model and indicated by a
-- * kernel message.
-- *
-- * Ends the authorization session on failure.
-+ * Return: 0 on success or -EIO for an invalid name or authorization area.
-+ * On failure the authorization session is ended.
-  */
- int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
--			u32 handle, u8 *name)
-+			u32 handle, u8 *name, u16 name_size)
- {
- #ifdef CONFIG_TCG_TPM2_HMAC
--	enum tpm2_mso_type mso = tpm2_handle_mso(handle);
- 	struct tpm2_auth *auth;
--	u16 name_size_alg;
- 	int slot;
- 	int ret;
- #endif
-@@ -263,45 +179,26 @@ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
- 	}
- 	auth = chip->auth;
- 	if (auth->session != tpm_buf_length(buf)) {
--		dev_err(&chip->dev, "session state malformed");
-+		dev_err(&chip->dev, "session state malformed\n");
-+		ret = -EIO;
-+		goto err;
-+	}
-+	if (name_size > TPM2_MAX_NAME_SIZE) {
-+		dev_err(&chip->dev, "name too long: %u\n", name_size);
- 		ret = -EIO;
- 		goto err;
- 	}
- 	tpm_buf_append_u32(buf, handle);
- 	auth->session += 4;
--
--	if (mso == TPM2_MSO_PERSISTENT ||
--	    mso == TPM2_MSO_VOLATILE ||
--	    mso == TPM2_MSO_NVRAM) {
--		if (!name) {
--			ret = tpm2_read_public(chip, handle, auth->name[slot]);
--		} else {
--			ret = name_size(name);
--		}
--
--		if (ret < 0)
--			goto err;
--
--		name_size_alg = ret;
--	} else {
--		if (name) {
--			dev_err(&chip->dev, "handle 0x%08x does not use a name\n",
--				handle);
--			ret = -EIO;
--			goto err;
--		}
--	}
--
--	auth->name_h[slot] = handle;
--	if (name)
--		memcpy(auth->name[slot], name, name_size_alg);
-+	memcpy(auth->name[slot], name, name_size);
-+	auth->name_size_tbl[slot] = name_size;
- #endif
- 	return 0;
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
- err:
- 	tpm2_end_auth_session(chip);
--	return tpm_ret_to_err(ret);
-+	return ret;
- #endif
- }
- EXPORT_SYMBOL_GPL(tpm_buf_append_name);
-@@ -629,22 +526,12 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	attrs = chip->cc_attrs_tbl[i];
- 
- 	handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
--
--	/*
--	 * just check the names, it's easy to make mistakes.  This
--	 * would happen if someone added a handle via
--	 * tpm_buf_append_u32() instead of tpm_buf_append_name()
--	 */
--	for (i = 0; i < handles; i++) {
--		u32 handle = tpm_buf_read_u32(buf, &offset_s);
--
--		if (auth->name_h[i] != handle) {
--			dev_err(&chip->dev, "invalid handle 0x%08x\n", handle);
--			ret = -EIO;
--			goto err;
--		}
-+	if (handles > AUTH_MAX_NAMES) {
-+		ret = -EIO;
-+		goto err;
- 	}
--	/* point offset_s to the start of the sessions */
-+	offset_s += handles * sizeof(u32);
-+
- 	val = tpm_buf_read_u32(buf, &offset_s);
- 	/* point offset_p to the start of the parameters */
- 	offset_p = offset_s + val;
-@@ -705,23 +592,8 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	/* ordinal is already BE */
- 	sha256_update(&sctx, (u8 *)&head->ordinal, sizeof(head->ordinal));
- 	/* add the handle names */
--	for (i = 0; i < handles; i++) {
--		enum tpm2_mso_type mso = tpm2_handle_mso(auth->name_h[i]);
--
--		if (mso == TPM2_MSO_PERSISTENT ||
--		    mso == TPM2_MSO_VOLATILE ||
--		    mso == TPM2_MSO_NVRAM) {
--			ret = name_size(auth->name[i]);
--			if (ret < 0)
--				goto err;
--
--			sha256_update(&sctx, auth->name[i], ret);
--		} else {
--			__be32 h = cpu_to_be32(auth->name_h[i]);
--
--			sha256_update(&sctx, (u8 *)&h, 4);
--		}
--	}
-+	for (i = 0; i < handles; i++)
-+		sha256_update(&sctx, auth->name[i], auth->name_size_tbl[i]);
- 	if (offset_s != tpm_buf_length(buf))
- 		sha256_update(&sctx, &buf->data[offset_s],
- 			      tpm_buf_length(buf) - offset_s);
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index be042af1135d..4721a43eabf2 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -14,6 +14,7 @@
-  * Device driver for TCG/TCPA TPM (trusted platform module).
-  * Specifications at www.trustedcomputinggroup.org
-  */
-+
- #ifndef __LINUX_TPM_H__
- #define __LINUX_TPM_H__
- 
-@@ -307,7 +308,7 @@ static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
- }
- 
- int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
--			u32 handle, u8 *name);
-+			u32 handle, u8 *name, u16 name_size);
- void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 				 u8 attributes, u8 *passphrase,
- 				 int passphraselen);
-@@ -346,4 +347,6 @@ static inline int tpm_buf_check_hmac_response(struct tpm_chip *chip,
- }
- #endif	/* CONFIG_TCG_TPM2_HMAC */
- 
-+int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
-+
- #endif
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 32d90a1f8357..c7e6801025c3 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -2,6 +2,7 @@
- /*
-  * Copyright (C) 2004 IBM Corporation
-  * Copyright (C) 2014 Intel Corporation
-+ * Copyright (C) 2026 Opinsys Oy
-  */
- 
- #include <linux/asn1_encoder.h>
-@@ -211,12 +212,14 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 		      struct trusted_key_options *options)
- {
- 	struct trusted_key_tpm *private = options->private;
--	off_t offset = TPM_HEADER_SIZE;
--	struct tpm_buf *buf __free(kfree) = NULL;
- 	struct tpm_buf *sized __free(kfree) = NULL;
-+	struct tpm_buf *buf __free(kfree) = NULL;
-+	u8 parent_name[TPM2_MAX_NAME_SIZE];
-+	off_t offset = TPM_HEADER_SIZE;
-+	u16 parent_name_size = 0;
- 	int blob_len = 0;
--	int hash;
- 	u32 flags;
-+	int hash;
- 	int rc;
- 
- 	hash = tpm2_find_hash_alg(private->hash);
-@@ -230,6 +233,13 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	if (rc)
- 		return rc;
- 
-+	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
-+		rc = tpm2_read_public(chip, private->keyhandle, parent_name);
-+		if (rc < 0)
-+			goto out_put;
-+		parent_name_size = rc;
-+	}
-+
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
- 		goto out_put;
-@@ -253,7 +263,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 
- 	tpm_buf_init_sized(sized, TPM_BUFSIZE);
- 
--	rc = tpm_buf_append_name(chip, buf, private->keyhandle, NULL);
-+	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name, parent_name_size);
- 	if (rc)
- 		goto out;
- 
-@@ -356,15 +366,17 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 			 struct trusted_key_options *options,
- 			 u32 *blob_handle)
- {
--	u8 *blob_ref __free(kfree) = NULL;
- 	struct trusted_key_tpm *private = options->private;
- 	struct tpm_buf *buf __free(kfree) = NULL;
-+	u8 *decoded_blob __free(kfree) = NULL;
-+	u8 parent_name[TPM2_MAX_NAME_SIZE];
-+	u16 parent_name_size = 0;
- 	unsigned int private_len;
- 	unsigned int public_len;
- 	unsigned int blob_len;
- 	u8 *blob, *pub;
--	int rc;
- 	u32 attrs;
-+	int rc;
- 
- 	rc = tpm2_key_decode(payload, options, &blob, &blob_len);
- 	if (rc) {
-@@ -374,7 +386,7 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 		payload->old_format = 1;
- 	} else {
- 		/* Bind for cleanup: */
--		blob_ref = blob;
-+		decoded_blob = blob;
- 	}
- 
- 	/* new format carries keyhandle but old format doesn't */
-@@ -412,6 +424,13 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	if (blob_len > payload->blob_len)
- 		return -E2BIG;
- 
-+	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
-+		rc = tpm2_read_public(chip, private->keyhandle, parent_name);
-+		if (rc < 0)
-+			return rc;
-+		parent_name_size = rc;
-+	}
-+
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
- 		return rc;
-@@ -425,7 +444,7 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	tpm_buf_init(buf, TPM_BUFSIZE);
- 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
- 
--	rc = tpm_buf_append_name(chip, buf, private->keyhandle, NULL);
-+	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name, parent_name_size);
- 	if (rc)
- 		return rc;
- 
-@@ -471,10 +490,19 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- {
- 	struct trusted_key_tpm *private = options->private;
- 	struct tpm_buf *buf __free(kfree) = NULL;
-+	u8 blob_name[TPM2_MAX_NAME_SIZE];
-+	u16 blob_name_size = 0;
- 	u16 data_len;
- 	u8 *data;
- 	int rc;
- 
-+	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
-+		rc = tpm2_read_public(chip, blob_handle, blob_name);
-+		if (rc < 0)
-+			return rc;
-+		blob_name_size = rc;
-+	}
-+
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
- 		return rc;
-@@ -488,7 +516,7 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	tpm_buf_init(buf, TPM_BUFSIZE);
- 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_UNSEAL);
- 
--	rc = tpm_buf_append_name(chip, buf, blob_handle, NULL);
-+	rc = tpm_buf_append_name(chip, buf, blob_handle, blob_name, blob_name_size);
- 	if (rc)
- 		return rc;
- 
--- 
-2.47.3
-
+T24gV2VkLCAxNiBEZWMgMjAyNiAxNTozNTo0MSArMDEwMCwgR3JlZyBLcm9haC1IYXJ0bWFuIHdy
+b3RlOg0KPiBUaGlzIGlzIHRoZSBzdGFydCBvZiB0aGUgc3RhYmxlIHJldmlldyBjeWNsZSBmb3Ig
+dGhlIDcuMy4xMCByZWxlYXNlLg0KPiBUaGVyZSBhcmUgMTEyNCBwYXRjaGVzIGluIHRoaXMgc2Vy
+aWVzLCBhbGwgd2lsbCBiZSBwb3N0ZWQgYXMgYSByZXNwb25zZQ0KPiB0byB0aGlzIG9uZS4gIElm
+IGFueW9uZSBoYXMgYW55IGlzc3VlcyB3aXRoIHRoZXNlIGJlaW5nIGFwcGxpZWQsIHBsZWFzZQ0K
+PiBsZXQgbWUga25vdy4NCj4NCj4gUmVzcG9uc2VzIHNob3VsZCBiZSBtYWRlIGJ5IEZyaSwgMTgg
+RGVjIDIwMjYgMTQ6NTE6NDEgKzAwMDAuDQo+IEFueXRoaW5nIHJlY2VpdmVkIGFmdGVyIHRoYXQg
+dGltZSBtaWdodCBiZSB0b28gbGF0ZS4NCj4NCj4gVGhlIHdob2xlIHBhdGNoIHNlcmllcyBjYW4g
+YmUgZm91bmQgaW4gb25lIHBhdGNoIGF0Og0KPiAJaHR0cHM6Ly93d3cua2VybmVsLm9yZy9wdWIv
+bGludXgva2VybmVsL3Y3Lngvc3RhYmxlLXJldmlldy9wYXRjaC03LjMuMTAtcmMxLmd6DQo+IG9y
+IGluIHRoZSBnaXQgdHJlZSBhbmQgYnJhbmNoIGF0Og0KPiAJZ2l0Oi8vZ2l0Lmtlcm5lbC5vcmcv
+cHViL3NjbS9saW51eC9rZXJuZWwvZ2l0L3N0YWJsZS9saW51eC1zdGFibGUtcmMuZ2l0IGxpbnV4
+LTcuMy55DQo+IGFuZCB0aGUgZGlmZnN0YXQgY2FuIGJlIGZvdW5kIGJlbG93Lg0KPg0KPiB0aGFu
+a3MsDQo+DQo+IGdyZWcgay1oDQoNClRlc3QgcmVzdWx0cyBmb3IgbGludXgtNy4zLnkgKHN0YWJs
+ZS1yYywgdjcuMy45LTExMjUtZzE2N2UzZTJhMDhkMTc3KQ0KICAgIDExIGJ1aWxkczogMTEgcGFz
+c2VkLCAwIGZhaWxlZA0KICAgIDI4IGJvb3RzOiAyOCBwYXNzZWQsIDAgZmFpbGVkDQogICAgMTg4
+IHRlc3RzOiAxODggcGFzc2VkLCAwIGZhaWxlZA0KDQpMaW51eCB2ZXJzaW9uOiA3LjMuMTAtcmMx
+LWcxNjdlM2UyYTA4ZDENCkJvYXJkcyB0ZXN0ZWQ6IEpldHNvbiBUSzEsIENhcmRodSwgVmVudGFu
+YSwgSmV0c29uIFRYMSwgSmV0c29uIE5hbm8sDQogICAgSmV0c29uIEFHWCBYYXZpZXIsIEpldHNv
+biBUWDIsIEpldHNvbiBYYXZpZXIgTlgsIEpldHNvbiBUWDIgTlgsDQogICAgSmV0c29uIE9yaW4g
+TmFubywgSmV0c29uIEFHWCBPcmluDQoNClRlc3RlZC1ieTogVGhpZXJyeSBSZWRpbmcgPHRyZWRp
+bmdAbnZpZGlhLmNvbT4NCg==
