@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529866;
-	b=GG69FLzF0697jZ/e3PWvgkQDn9Ye7NzbSnBOJ/PXvsv50Lmlt3lrarYEZbwrs5m0OLvm
-	 d2LPTZvJQZmOBkK7dMtW5MbfJF600LV7c5Amy4rA9w9i+jBbmXv/JFhh8q2dx8bhzF5cE
-	 7exKJrIdMlEahlyGd7tStXgxxy+GYW87sAmDBEZi38DSGlc3oAU8a7jTClHZ7vtW9q7/Q
-	 QW5C3AmaVZSia0s4KvdaLgWQoDO0p4N9HTNK403ZCG/8cfRyLKCklLuwdnnyOMl0oF0pu
-	 /7TTjNSicpj0pI4NKY+sk3jqOh9ODjryuTwwx4OnK7eV5UWka+bBlyOxd9Ef6gVfUUw==
+	t=1797529992;
+	b=SR9hA237bVto3uFeXVDq09On6qc6EF6LETtrRU/U+6TgL2GzrQ57X83VieRMZORbwbph
+	 alMYT0khuvO69TKy7mL1lAg9MqLT6FqlqpmczQCFeC5r7AeOb+1YkX6zHNvTE1ijH6KT5
+	 bEu3hC6lQOgtBVF65VcW5NsJaR+uwjgv0qQ6jtqskqtMr77c9CCZJm/RubLxXX+KxKosj
+	 1PsAEjUT+fAObc666NRw08FeZTpoZW1Ce9/QZEPb50ZHHHCXit91pjcuuZKuv8XyIUsMq
+	 6i3EWxxU2KNWB06crmIbQOyMbhZCbXy8gQq1+Wt6yTFxOgnKRuQ7k2ReIAy7j+Sj7lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529866;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
-	b=rXZWJAXxIjV9RGcAy2PPURODWSkWSnmijASQtuYS2qlpe9AZRMpuKbrl55ODr3Ou5IsA
-	 D4Nq6vR8ntXK6aRNyYRvejl5D1trtwWlir9plF5+NBw/QYZEaf5qVMuUvq00hEoKSoJDa
-	 Qzcy09SG0r8mu0EyimUaha+j7j8pj9Max5ft5TP7UNbC+bUxOJqAilUFNDRkoy16IKbMJ
-	 k/eFR9fr0pojtpGq9Ozv44AyvJh197MOZFZCMoMhHZzYDmIG8GjcYMp7IcfIEELNVsK6P
-	 UX/OEFQVkLKP6REe7yJuPQmrVX/F0lX3lyFzdKGYl5L6M+8Nf0AfsQFQusXy41nAJ7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529992;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uYMTKWmJJtyRGqc9wzjfzqEWpSI6Qpb3aNXzdanO0+Y=;
+	b=o/NYfNXvTEUw6j63XRtIzeAqAe1s1Tswcf4p5Gj7SHCOuMvRvnVrOBvnlLF4Eyp3MCv1
+	 wPfJyR3l+8pd00/q1yDxScCAKiyhtHYbrfE7mtPJ8ADnY7vnV2O4X700fEDJPziUwMn+x
+	 /+R1N4IRsVmeTg19t43G+PSAi+o133YaE0ymgWV0bybFe5Nn63diNffApTZHzMJWBGIhp
+	 l+aNQGBO+4iS75Y9lQWu3OJGuOqJT1v96p4b2EjZcpKT5Gj5iOfZGx4OkQCTiK/rdDadE
+	 HQSWKqAmkL/DaxPfmLP/TDCohoPJ6MDhzBdJ6qKOCZ2YA3RR/t9mbs0xkE+hTsSvy2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="amQ6z/3u";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T87N2mTD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC85606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:51:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC85606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65752606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amQ6z/3u
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a32576da88so641764f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:51:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797529863; x=1798134663; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
-        b=amQ6z/3uwO90dnQc3N+Us8KaAdWOgQm3UWfKBV2wXKMH5+LAk4i/N4GGvJwHRaxXqW
-         Db/fHt8bQvDq848AoIHbAhUhAURdaiaCqCdTiS19rpE+BzTNFQchdWHORtJZSJqvENfN
-         zuwLyzTxSEXf2aaVMnPVsVO95ojHTbAtcnl/xj9KfBCRkiXe3q7wEFWQn1G3SbNAe4xB
-         q6zVd0Oc1rizoe1HlaaugvSn4H67exxalVjaCsXvJKljBucHe3xYJGjb1hnYtPDXeP0o
-         KmFG2ekt5Ww/DtZaEgxJCzEA7ijEaftCRWJmopWwuqbUlSZ3vsgDqR5s4jNzF3QoNgE7
-         mX3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529863; x=1798134663;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
-        b=kESgIPNtqaTpoZkiciyG8J1wyO131SQrM/OiuVVmH2O0Nk6pCcNkovEcKiArxO8I2g
-         cfgrzLPIyMmh5oU4syVYFFxrsz7Kw7jUkZq8PCp1k5fNL6MNr+fRsbhQyE3nVtwbQzz5
-         x7ntfZ2gR7snRZtovaoC+fzFxtP2MX0uMN6IBmqamOzWhFWnLpwSuUpzFQVNIYC2xkM2
-         1eGB4sWrgAfdbI5MpyQwI5MWiLIGL84lBln70e4d8ZE4LWT6Rm9apFc74+CgkytFxD1I
-         fMrAJND8OURaAJ9RV2/stTRu9VP1Czb0JB8SbhxfVjVG2x5dC5TxwYwxa2q7GERSh8Hn
-         XXnQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQ/9Ei0ZoootE5SYrBxrH6Shj0kdTHfkF9UIqWWg7nhkgUmwir8Lsr+M2HUKFj0aSXOnmLBj9g4+v4h1Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkB1fRZ07mNzBRC9b0yzGifl467uhPVeEVqJ/CDNj84DZ+tqru
-	WRHE08jIWp4Cl8Zx3BPbJTQbaCOCFlzI8YOl2PSTh22QkipVRyuOiUVk
-X-Gm-Gg: AZFdTZdz+1m2WZDmqigRNM4OzEcWrJph/D8tUuIMP19iqPAEguhNZeQPPN/++zfj+tk
-	rpH5xNbFr65oAsLCn6ytqYEiDkPtv4jUqNV8PwSoipCI7RG135mfJP13hsO+NIFGlAyBtoCdkXK
-	5InQPPtxSDpBAb5ZvQqct5WR9hESmaA6SbGkFNaRpyK+osWtMqczENF++8GksNiOVRKjknCov8N
-	zQ8m8yU3fUNhE4plpQEAZgnxw/kXI5QKxy19kx8vkRu0rdeWJAP2CM405U4yZUNlOgF2eTzFa5I
-	ussD7w8UNQTKVP1LQAraSz6DEILGCgfe139AzMPN/AqoQB9HB4anODqYbmhbPTyxdWKPNriSQKk
-	wtj7ndp1x01wYmoZVIZX0l5Kglwi361btDNpvGQU0x5eKS4eUq2kJ9cx6ID37Xn1i6R6oZHxWGj
-	u0tuxVh5RUJU2NlSaqwTdvCauBxB6WtJbftymXpci22GbsI+beRDrOzDhQAzye0zrGtLdM3JzO0
-	DsIIk6mTxRQOti2eGMpRU4ayKTKOu8BPPNDhD6bAIDzg58cmJAkOIyCIXsc6NDVH0h62gTck0Eo
-	16UfYw3n14/ChscNO8eRn7jFnfnscDM0v8c0dgqrdHAaaovLL6QH92jpN7XFvctkiN5TA3XAxqp
-	U8X7hbrq0nLMpNOxZst353a5UHyPkPNqy4Q==
-X-Received: by 2002:a05:6000:22c6:b0:4a6:e1ed:771 with SMTP id ffacd0b85a97d-4ec1d5ac680mr4479069f8f.34.1797529862751;
-        Thu, 17 Dec 2026 09:51:02 -0800 (PST)
-Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm9621199f8f.3.2026.12.17.09.51.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:51:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:51:00 +0100
-From: Amir Goldstein <amir73il@gmail.com>
-To: Josef Bacik <josef@bacik.io>, Christian Brauner <brauner@kernel.org>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Christoph Hellwig <hch@infradead.org>,
-	Chris Mason <mason@kernel.org>,
-	Chengguang Xu <cgxu519@mykernel.net>,
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
-	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 1/9] ovl: fail syncfs() if an error made upper fs
- read-only
-Message-ID: <ayQhBOP-jIU_fgCz@gmail.com>
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
- <20261211-b4-ovl-containerized-sync-v8-1-38df60ef4bec@bacik.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T87N2mTD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF301F008B4
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:53:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797529992;
+	bh=uYMTKWmJJtyRGqc9wzjfzqEWpSI6Qpb3aNXzdanO0+Y=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=T87N2mTD79E02L7KGbI9RSAOZ0rFJX1Tra5Y4M1A9ghUP4/zlMpHP9ag0ALzQLoAv
+	 4+T0m+PSX+9kkbeIBRpX2HKUU8MBzRPOBwmvfqnli0pxzUNYtxXioZmg7ReVez2JNy
+	 rpd0jl76YXp1K0skOLcZykxjPYAbkScsu8fw07fhtw5Y29J9FhePRTydzVfu+Lztsp
+	 i4jiC/qmwJ6lLjdN+MyAx1F3+rE+aws9LesUo9MEmUXB5wRfYgPqfOwliBlNyTA5pM
+	 Gp0xY+hZvp9K/PtcaQPSBdNRvW6TPEvXMJ04OofancS/aDf4zcI5QtvDJOynqTCZPe
+	 km1L81d26gG/w==
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-716c0217635so1015950eaf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:53:12 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGtiM44DMWiDH5o3tKlCAmUXlsD7ShPfG/wtgvIGir9p6hFxphgLwKYVP12owKn496EH8iSlb0z7lu2Bec=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnrgrk8vG0R1u4BDTGsVZIrCsrr3UJjhuKANrk0yWJQ0R+FNrk
+	sI6cmUbeS0jv9MbBA5lrha+9koCFTujD83qYve8GjwyII7TU11qW7hCXJcRx8OKxHaRaLw8UZes
+	mc5BhABvIT375xCgjgX9clWSWIVy2pM0=
+X-Received: by 2002:a05:6820:3106:b0:725:34f5:39b8 with SMTP id
+ 006d021491bc7-72534f5482cmr1620235eaf.69.1797529991322; Thu, 17 Dec 2026
+ 09:53:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,73 +59,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-1-38df60ef4bec@bacik.io>
+References: <20261217171338.1107500-1-jbt24@mails.tsinghua.edu.cn>
+In-Reply-To: <20261217171338.1107500-1-jbt24@mails.tsinghua.edu.cn>
+From: Eric Dumazet <edumazet@kernel.org>
+Date: Thu, 17 Dec 2026 18:53:00 +0100
+X-Gmail-Original-Message-ID: <CAL4WiioqVj9H4EY=QLwPF-LoCmKJh8+w7FMF_gMsDioM3ZbYyA@mail.gmail.com>
+X-Gm-Features: Aa3M54pgTFyvmSXEgNm01ka0p1WvLZZL0vAPxzzt8IhPqQPLRB74TpzkOfhK-2M
+Message-ID: <CAL4WiioqVj9H4EY=QLwPF-LoCmKJh8+w7FMF_gMsDioM3ZbYyA@mail.gmail.com>
+Subject: Re: [PATCH net] net/sched: sch_fq: avoid signed overflow in band
+ credit refill
+To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 11:13:15AM -0500, Josef Bacik wrote:
-> syncfs() on an overlay returns 0 without writing anything once an error has
-> made the upper filesystem read-only.  With an ext4 upper, dirty data and a
-> write to trigger_fs_error, syncfs() returns:
-> 
->                     on ext4    on the overlay
->     v7.4-rc1        EROFS      EROFS
->     now             EROFS      0
-> 
-> In the generic emergency read-only state, which ext4 uses since commit
-> 0f366307f44b ("ext4: use the generic emergency read-only state"),
-> sync_filesystem() returns 0 instead of calling ->sync_fs().  syncfs() turns
-> that into EROFS, but only checks the superblock that it was called on.
-> 
-> Fix by making the same check on the upper superblock in ovl_sync_fs(),
-> which still lets a read-only remount of the overlay succeed.
-> 
-> Fixes: 0f366307f44b ("ext4: use the generic emergency read-only state")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+Le jeu. 17 d=C3=A9c. 2026 =C3=A0 18:14, Baiting Jiang
+<jbt24@mails.tsinghua.edu.cn> a =C3=A9crit :
+>
+> Commit 29f834aa326e ("net_sched: sch_fq: add 3 bands and WRR
+> scheduling") refills int pband->credit in fq_dequeue() with
+> min(pband->credit + pband->quantum, pband->quantum) using fixed weights,
+> and commit 49e7265fd098 ("net_sched: sch_fq: add TCA_FQ_WEIGHTS
+> attribute") exposes signed 32-bit weights in [FQ_MIN_WEIGHT, INT_MAX].
+> If pband->credit > 0 and the sum exceeds INT_MAX (e.g.
+> weight >=3D 0x40000000, or on the next refill after lowering a weight fro=
+m
+> INT_MAX via fq_change()), the addition wraps negative and min() selects
+> that negative debt instead of pband->quantum, starving the band.
+>
+> Since commit bc21000e99f9 ("net_sched: sch_fq: fix incorrect behavior
+> for small weights") resets retry =3D 0 whenever pband->credit <=3D 0,
+> setting all three weights to 0x40000000 with a low maxrate lets a
+> CAP_NET_ADMIN user (including in a user and network namespace) leave
+> band 0 with slightly less credit than bands 1 and 2 after dequeuing one
+> packet from band 0; once a second packet on that flow is throttled, at
+> least one band refills to <=3D 0 on every pass, so ++retry never exceeds
+> FQ_BANDS and fq_dequeue() loops forever under qdisc_lock with BH
+> disabled.
+>
+> Clamp pband->credit to at most zero before adding pband->quantum:
+> min(pband->credit, 0) + pband->quantum. On refill, non-negative credit
+> resets to pband->quantum without overflowing and negative deficit
+> (<=3D -1) adds pband->quantum <=3D INT_MAX without overflowing, preservin=
+g
+> multi-round deficit repayment for small weights without imposing a new
+> UAPI upper bound on TCA_FQ_WEIGHTS.
+>
+> Found by a formal verification tool under development, reproduced and
+> tested with a local in-kernel ARCH=3Dum KUnit + KASAN test against
+> unmodified net/sched code without error injection (covering band
+> starvation, dynamic weight reduction, small-weight deficit regression,
+> and the two-packet throttled loop, which timed out in UML before the
+> fix); tc-testing selftests were not run.
 
-This is not specific to ext4.
-Both the early return in sync_filesystem() and the EROFS check in
-syncfs(2) come from commit 1e05d7077d1e ("fs: add a generic emergency
-read-only state"), and the overlay misses that EROFS with any upper fs
-that calls sb_set_emergency_ro() (btrfs, ext2, ubifs, ...).
-ext4 is just the one whose own ->sync_fs() used to return EROFS before.
+KUnit mention/use is weird, we prefer tdc, our standard regression
+tool for net/sched,
+as this is pure user space, no kernel changes needed.
 
-So I think it should be:
+I reproduced the hang here, in a VM (virtme-ng), in a network
+namespace:
 
-Fixes: 1e05d7077d1e ("fs: add a generic emergency read-only state")
+ip netns add t
+ip netns exec t ip link add d0 type dummy
+ip netns exec t ip link set d0 up
+ip netns exec t ip addr add 10.10.10.10/24 dev d0
+ip netns exec t tc qdisc add dev d0 root handle 1: fq \
+weights 1073741824 1073741824 1073741824 maxrate 1000
+ip netns exec t ping -c 2 -W 0.01 -i 0.001 -s 1 \
+-I d0 10.10.10.1
 
-Christian,
+On an unpatched kernel the second packet is throttled and fq_dequeue()
+spins in softirq with the qdisc lock held and BH disabled; the VM is
+wedged and never returns from the ping. With your patch the ping
+returns immediately and the box stays alive. A plain qdisc (no fq)
+with the same ping returns in 10ms, so the hang is really the fq
+refill loop.
 
-both commits are only in vfs-7.5.super, so maybe take this as a fix
-for that branch, independent of the rest of the series?
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
 
-Thanks,
-Amir.
+Note to Jamal: I can send later the tdc patch for net-next
 
-> ---
->  fs/overlayfs/super.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-> index 7268391894c29..1a5efb2d07800 100644
-> --- a/fs/overlayfs/super.c
-> +++ b/fs/overlayfs/super.c
-> @@ -286,6 +286,10 @@ static int ovl_sync_fs(struct super_block *sb, int wait)
->  	ret = sync_filesystem(upper_sb);
->  	up_read(&upper_sb->s_umount);
->  
-> +	/* syncfs(2) only checks the superblock of the overlay for this */
-> +	if (!ret && sb_emergency_ro(upper_sb))
-> +		ret = -EROFS;
-> +
+    selftests/tc-testing: add test for sch_fq band credit overflow
 
-Style wise, it would be nice to keep this before up_read()
-for line by line parity with the syncfs() syscall code
-which ovl_sync_fs() mimics.
+    fq_dequeue() refills a band credit with:
 
-Otherwise:
+            pband->credit =3D min(pband->credit + pband->quantum,
+                                pband->quantum);
 
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+    where both fields are int and TCA_FQ_WEIGHTS accepts any weight in
+    [FQ_MIN_WEIGHT, INT_MAX]. With a band weight of 0x40000000 and a band
+    that holds positive credit but has no runnable flow, the addition
+    overflows to a negative value, starving the band. When the three bands
+    are out of phase, the refill loop never terminates and fq_dequeue()
+    spins forever with the qdisc lock held and BH disabled.
 
-Thanks,
-Amir.
+    Add a tdc test that sets the three weights to 0x40000000 with a low
+    maxrate and pushes two packets through a throttled flow, then checks
+    the qdisc is still present. On an unpatched kernel the cpu locks up, so
+    a failure shows up as a tdc command timeout/abort (or a soft-lockup
+    splat with softlockup_panic=3D1) rather than a clean "not ok".
+
+    Tested with virtme-ng: the test passes on a kernel carrying the credit
+    overflow fix, and hangs the VM on an unpatched one.
+
+    Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
+b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
+index 556a1dda104728c14ffe6690c45b6d35aa792729..ef40ae528e30cf61a74775617f7=
+dca8c6f279c43
+100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
+@@ -1168,6 +1168,32 @@
+             "$TC qdisc del dev $DUMMY handle 1: root"
+         ]
+     },
++    {
++        "id": "b1a7",
++        "name": "FQ with maximal band weights does not loop forever
+refilling credit",
++        "category": [
++            "qdisc",
++            "fq"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$IP link set dev $DUMMY up || true",
++            "$IP addr add 10.10.10.10/24 dev $DUMMY || true",
++            "$TC qdisc add dev $DUMMY handle 1: root fq weights
+1073741824 1073741824 1073741824 maxrate 1000",
++            "ping -c 2 -W 0.01 -i 0.001 -s 1 -I $DUMMY 10.10.10.1 >
+/dev/null 2>&1 || true"
++        ],
++        "cmdUnderTest": "ping -c 2 -W 0.01 -i 0.001 -s 1 -I $DUMMY
+10.10.10.1 > /dev/null 2>&1 || true",
++        "expExitCode": "0",
++        "verifyCmd": "$TC qdisc show dev $DUMMY",
++        "matchPattern": "qdisc fq 1: root.*weights 1073741824
+1073741824 1073741824",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY handle 1: root",
++            "$IP addr del 10.10.10.10/24 dev $DUMMY || true"
++        ]
++    },
+     {
+         "id": "7a5f",
+         "name": "Force red to dequeue from its child's gso_skb with qfq le=
+af",
