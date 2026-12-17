@@ -1,107 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.3
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797526469;
-	b=PXYOP7qn+TqvDTK2pRuy++Fn0zKJSyYzwpEXgpdIBomB4LnyMWybBgIkofWmFpl1rBYk
-	 RFI6p2xMxadjLkP0dDmtSncbthiZAEIyw4qnUGij7/9PbNZYDMsfHiWUCmPctNGpS2CSP
-	 cZRMTsG2CAOgrWkD5fD7KWMlGcIgFKdS1xc2DR+fzwmPa+adF9WLU0pAh9roUmMkTO0iq
-	 Nii3uCObvMROK3fD0KVpXi6sBUnEQMSsF3m2Jf2D+IgDTAgVf4eFCjj3jJUFyKHuEOO9A
-	 m2e9w14/n7Ku7aMnyU+F99i3/amnLM0CLa7siRaZdTMV4h91uuuGTOEm0onKBG0KesQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526469;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IYVXmocDeNg1w7B41lCL9E+8/GpF/W39Hb2ppufDmoc=;
-	b=lAHnxR8AR/+KXr810D0XYvjtGNtIOMqaPTj4klYnk+vkvm5Mxnaofv6u4B9mpVL89rZO
-	 KQdnZ6LPBs/XtfQOOcnWBryaZBumY7aPPWb+F62kQYMixWv9ZioPMdZta7E2K6bGcOq0P
-	 ujL9PbIrb4JYDc+vvT+QYTFzCeP4gRLaIisWplKfvkb2HvPZJCsGrLHlruublBWsTAOwK
-	 5WU+uExGmghIOs/tlBe/th2Mr6ADBMfuYQUuSQQ3+QQFzRBU6NlDQWaf8CjMpAHstB+ze
-	 yX7o/Vc63UJ3EYTe7IqWUe67zw4wNXZp80vGPl5oDgiclJoQ8gLQfhTwwvkPTW4lMUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DAbYJdqw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.3
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013003.outbound.protection.outlook.com [40.107.201.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797526502;
+	b=AzUTD1IqR6CiIbxikkkv0oLvnsnSre1Tv8qWUJ6t0vsGTfcgnowsRd0Ja2MQEtS9Svid
+	 SOJCU0gLYVIfd9VhOMx1hvd8/zBJWx02DQCTEum4wWp9QLd0ialiQCg4+YWJeKFiqKeLL
+	 0rQC4DmgoBkZhqZ6+gjoSSnigR/zmmysNckxfu40Plag9xxuyJFVbymiXA/lTlqSHC/cz
+	 JC9h81dy3qcFzCCLNaBwRTHj8uChWxiBivYdIf/U1vey9BKTadF8rPi3yND7qxobJhnEO
+	 kCJYVtNzFX7tSXqP/o8UhP2m86wacyoRFg4z0B/Uh/rw6OY/nPXAZd9mYBxwuDzWDvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526502;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rsSzvXNDs/rpTfgI69EC3I6gZwxFc6nko8IVsRizKkU=;
+	b=lEJtzbCmFGbcsd9lRy6FTG3+jamvNPEWS4PCROqlBHnep8Sx/qJWZTZwQELPWIp5mYWH
+	 2XeCAWxNIUFGpKYQCf2RKDDEIPj3TA6zfiZJl6X8NcHwf6FMZwg/65SexQ0SJ4xzWSemL
+	 ukAhEjog1caZLtvaZqwzJu3OaDol2krhLIzNjcR8aUuA3piV7oPNDuArmhTfUPlHiudhn
+	 xj8vkvQ/V6fgtU+N/RU6W6djspAXDbXVwZl7h7NMTCQlCLnlERsWeybx8R+IYUhfbSpzA
+	 151at0dQLWNJTPGvbzSW8PurDF9NOkHlTwwABdfB4hNzi1AMMu+WJvx/aSJ2US3tDJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="Hm/s3IrC";
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4F7606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:54:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4F7606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15011606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15011606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DAbYJdqw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CMhgdQmmL+p9bFv/KsQApAQKi8hov+EWLFV2zuJR8AlqNaTAx6hKBFvx3Teh9UgPd1W38jtt9qfR93QRVP3UZE7He3ZaeAzYcAlchaxmP7OKjjuZxG+Vlp+EwdjEyB2xOu7Gckey2zTi2yCuIIfhG6DSATo7Kkxa7bD0CjWcjVqLvcqnisGY2ja3Oi22WR7MY02N2JNz9dzAZZhjVoud/kg1yG4AomUEM9i1WWJARBmmB8i3ZYYmVzdyLbw4TQ2X9bZCw6bfIECbxhm1hA/ijsGNzvHN3O+eaPD4g6hoG+UyayLvo+2Rmo1TTDMUtik59whDU4kcn3qfaoBEzYKWTw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IYVXmocDeNg1w7B41lCL9E+8/GpF/W39Hb2ppufDmoc=;
- b=hB07dq0/jhxqCCteXDa8uAEqqmEM9ZYRSBl6hQm2oXgWli9FEKGrLZ7reok3ToKc43WpgVThRgGZ4bf7gj+cxzcBO1HL82KaRQ4p7q7awa5PKQGDdyknLZaeY4MlD0I58G2UKpedgD9ry+rIje+UQfqXNzGeeqnKJDcUZQg9Bo5CiihvnVWxiVuS7U80glsq3Rm2KBEdDz44GSuI307Y04y3WoXqfUlm1bxDWFoPi8j+v+HewBMrLIiECOzmKthgEFAuK3j2oRSMnQ9TzLKCJJiBsgj0wzCdrTi3jRvuzAMtwibmumwF2J08wHgvofP2ln9baFxGdeSOrIgv2IqOUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IYVXmocDeNg1w7B41lCL9E+8/GpF/W39Hb2ppufDmoc=;
- b=DAbYJdqwXU5LikRFav0x4f+yYNvHzV86gKVRlGwVyM2rvB88DZdnsE7751Fx/mlLII8AUItUprPmrvDZr1RSMqWjsWoQlBBjbUukIPnvVHdrLvFIv+7CjF0KuRr6hg/D0av2JbMrinxPPN98RPK/dNUq0PVWIcfHiISfv4x97ozN5iyXCBTQLvafWofPj50LphFWPmdBSQsY3L2XOa2RCOBau1mu1+sPWh63cGW0heHv6PIwDh5VEaG60FIisXA3zxQSjzu+lwr7TfgWW77IQI3i4qJybKziOD8yDuZzq/j9tlhOOK0CMSZ5EdPm1m+lMf+V/vHAr8dFJjmOzzgn/g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by BY5PR12MB4243.namprd12.prod.outlook.com (2603:10b6:a03:20f::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Thu, 17 Dec
- 2026 16:54:25 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
- 16:54:25 +0000
-From: Andrea Righi <arighi@nvidia.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Tejun Heo <tj@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	John Stultz <jstultz@google.com>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Tao Cui <cuitao@kylinos.cn>,
-	Peng Huang <penghuang@google.com>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] selftests/sched_ext: Check that blocked donors are never enqueued unadmitted
-Date: Thu, 17 Dec 2026 17:52:37 +0100
-Message-ID: <20261217165341.2976299-5-arighi@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217165341.2976299-1-arighi@nvidia.com>
-References: <20261217165341.2976299-1-arighi@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF000015D5.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::606) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Hm/s3IrC
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-7255d0d41ccso545723eaf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:55:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797526500; x=1798131300; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rsSzvXNDs/rpTfgI69EC3I6gZwxFc6nko8IVsRizKkU=;
+        b=Hm/s3IrC2Nz/S2reFk2wODwQEp7Kfijbe0fuv2UCgjzj2+Ezu1QQGugcLXPvTUzzrq
+         GEhTIR2IHVunHIsBJcqmOa13IKXczN5HKQ2Y1+iDPgUKW7s8tsk9qfd9XPCP0X51RJub
+         C0lSyVj2c5geMH5gtPekY/P2zt0l8t9UM2SFqSmJzUAxf4k1xn3oauUBLGfBFP37vanf
+         p1C/SsFslqcrCUg6xTOO1DI+fBVZFY4hBm6pLoHjlc8xGDOlDzNRqT+suyNMDFmm+HUI
+         NVxU8lZz3nSOTeTefmC4F0pFFAqysXUaMYA8OI75Zpa9xie0AhLknMjmo8ndeE7JKU0U
+         RmDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526500; x=1798131300;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rsSzvXNDs/rpTfgI69EC3I6gZwxFc6nko8IVsRizKkU=;
+        b=qVn7KCkficlqkpQCMWFoW5GiUM/1E7GWs3JLBr/oA6y6HxjXEDqMRtIepFlvWIex7j
+         /KEJrU4jdpRaJA5Za1+B6MLQiSriFVkIMwYe9iHWBiqcOqCNVljE8BEX9hLntWzirfQ5
+         +CkNzMvIijlas9tjzNVul5MryCEFi1x/YXYhzjuWzvLY4ufXolNzW+PlTU3FyCSisDep
+         Goe0SPHWLuZ+INJ241WSzr50iySo2FMwZTlObKvLahS8e1FqBDrx6mINH7zPiEDFbE3u
+         dpC/GY4HDuhXVDNMuj4L5Jw4QAY5YSImR3ZLqafm5osn1dd5SrKnCn64ce1E8KlqbUFw
+         jyTQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1QXQmit38ZHJ+67/GY8Sf8XhlGEcmbSaUoCpacgCPcd3jIY8484RCwscm0h7oT1gPgXl5OxtcdUmKxPM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYGgOLm1QLxOc9Y5QyhmM5CKUWaly6Aan6hqmclKbmdXYpkwrH
+	M7yyz8Esus/B2hbjT5/rBbDb3hmjaAB4QWo2IuNNsAIputHFQqo7E9EVWtc4WJ+4k3o=
+X-Gm-Gg: AZFdTZdVVV2u+pjPKIKayAX5kBvcs4NXuCQCBtE0TonNkw3To6KPJE4cN2fI0H5NMgO
+	ZmU1vqP/nqsba5GUEzzmqb9YzZ37TftxcLtiIbBwY85mu1tWvZ44V5SMA3rk1LW/Dmz7dydqqzq
+	z3OdBIWvRVy6kKHzwsB2rtVAjxBQSuWJLazO5uLjYiobe23tAuOqV2XHT+nBHAbSTbu/0p14TFO
+	VP02akDdN87+DJEHpObxNdj0U/9zubloTTw763ixkCsyEmPy0m8hYP7rjb57otTICi20inDu9Q/
+	q1/jZPceKoviiRjo28T3FGVEN96iJjUbDTqLzJqi4uH+djiI1LKcBTYPemvfoI+HWDP18M2s7Qr
+	M6hFRRfCOaCPwLLPfU76jrvTj5w4TbG9SvFy34G50ORc4MOw5GQh/zz9ya3VCezFAw6ODDntFaX
+	+pRprmUA5kA5+3sp8uGy7jD/QamV1c6j8dJCKRmDtGhnZiQDXz4N1X1Zo6QyEje9fauIn4aoYL1
+	xMIbyUP8GHOoyHNl9Xx22QQt7DNGl8PzF5zAmLeRZQBc2xdloKgE3kpNSCm6+WO40TYf2t+9Rus
+	h7iaSV3NHqXo90O+QYR2iSHLYujrzFpYfPf9z9UhvdTdO7Op2zKPx6J7ZBy6RkLSE8oUxf/BQxT
+	2XEr/6Nc9Has5bwvPjaEDVX5NkKvBPomd6qYj4ASI6NWRx3ylrmmnDRZSGe/UKh/hkXP5
+X-Received: by 2002:a05:6820:c8c:b0:71b:7bb4:bb70 with SMTP id 006d021491bc7-725e1d8d798mr1665743eaf.68.1797526500043;
+        Thu, 17 Dec 2026 08:55:00 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71df9eb97b4sm8343916eaf.0.2026.12.17.08.54.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 08:54:59 -0800 (PST)
+Message-ID: <07da5c7d-c883-4fc5-aa93-1c40842b3b2c@kernel.dk>
+Date: Thu, 17 Dec 2026 09:54:58 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,141 +93,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|BY5PR12MB4243:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8b8e783d-1978-406f-8f4c-08df5c5e67c7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|261022075727099003|18002099003|22082099003|261028144727099003|10067099003|56012099006|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|6133799003|11063799006|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	N3x212c0laxEwn0Q2KyOurh1LuB6fMdluTzQzl0qf5vgYBBdM1rwJvDF7n6EAW3o6Zx3tStZ+f5fvou12SQaAr/GmmDMpJUCZCkwO3J/VUuvABfLKtAHhH0Q5NoHMOE1dUNuqzYLTCGgZGixJEOEA6F9MvYPt8Mnqutulz96OzadBbNugE7BFudm2+X9KpCZJ63B8uzRkXcaF4QXlIeYQ/xWogT2gTkY4Dw+zePgTlmbE9fUgVGRmYmJ3XJ0lJrm2MAcgKmFqsbZy17ypUuzrVLKeUCnfxJv18rT+/HZrC6r8gmJp1kt9z+rXYIpMbjggDroaBFymkXhKBnIeOF846FnvxX94a5ryIT1r6MxOQOqYGbVRrQ+H2Wr4oMG2klC1+hh/uduc4gH3Cdes0s2vaZiJqtc+nJC368kvz9VsJdFPBl4u3PaOOgsP9Go7MJGxB11REbX0XaQ6LdktqsThn7o1ILo3TXUnA00QUjqc9OIMliq268yn+uwy9vtlT27pc1AeBnxCH4GsaLFKD/n0L8CTdIftZ7qpSzDnB2HcYy9KtyHu6XtEfLNYfLaJtHQzkWwDbCsCvgWsBn47QC0U/EJNC0DO8rVgHkspzZQ3A/7RgnV5o0sZX0Xpn8gps8ca/Th9QG2PQCKhOKogetwsth01DmEVRTYuZxR+bmBE7I=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(261022075727099003)(18002099003)(22082099003)(261028144727099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(6133799003)(11063799006)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rqO1qW19OLCkdGocK6W99EnGRv0ggr7Bq2AAqB/PEFnTS7prrqfp7pNWevxM?=
- =?us-ascii?Q?m8wfqY2pQO1s+BxF8YLqjVMCEGljIWwPjg7Qb9f8m5z7xn1TZP4HF1412jqK?=
- =?us-ascii?Q?v1TxUtNxcFKsW1TS0qxTmIEC0jK6AZu8qw3bYENwfhB1P+h8gJTMhnVHT9rg?=
- =?us-ascii?Q?cdwBlvGPsRNhbwinj27p/khTL3OK78sTdp8OPRPTTOzbdSoNcpcvArjJ8Re7?=
- =?us-ascii?Q?9L0U0XhBfG09AENi4hL5EDMOhGaM0QY7PP2W1c1HuhW2MPWVsM+RKphYr9bk?=
- =?us-ascii?Q?mFbz/yfx+nWp2U6q3KVzJnTRVooHsnOvclKJjI8hdtplkjt9N+W/azXCAfBO?=
- =?us-ascii?Q?6NqwoUZZUxE5jYqZ2S8eQTfRs+xb0rsT+wMg96/a2RmGRW4oRe/cUJlxvoPC?=
- =?us-ascii?Q?+eqcK4jgqyDZyw7IhmVLgKIHCPcH+W6bYCmgxvffTonZirptPP5pGizTNGUI?=
- =?us-ascii?Q?MecWSXD6rD2Sa3ctILZOhSCzfii8JUlz22FT+mXBxCAuC7gtFb36CDz95FYT?=
- =?us-ascii?Q?OeXrx5hlGwcw3Z4xMSYMpx88RA4KQ6/Y6e+dmqFQu1xlg/J8PM0nfLHWw2YB?=
- =?us-ascii?Q?bGYE2LQGiW2qkqKPvHttM7TvDOw98c2vVQh4QeU0sxRd+hBPB0BtrQQUOO1h?=
- =?us-ascii?Q?xHedhrFCvF5D9/SVALgD7JqdAS1nRs2erEVhjmc8cZpDJRPeOR77EICLNcxD?=
- =?us-ascii?Q?XxuyHlQ1kX1Whmw34LNFWlTOxHsp6/ny1eP1itDgtteDxfcQ0hZ8liecDtwr?=
- =?us-ascii?Q?gwtAFRsQha28lbO3IIpm6311h6KsNIgVkJrrK/s77YcLVSMSmOYXjP9eTnoT?=
- =?us-ascii?Q?Y0pCUdX0rA1B81Im38KUtnIlT/ncRaNitZ/cK33ZCMXmwe3rzmN36ggj9d6H?=
- =?us-ascii?Q?qzAlQRhSG1zwgRV3EjZyIZQUK9h9GfPiEbEe4CkojuDdd6xFRyjFmqzry/h4?=
- =?us-ascii?Q?kdQuaw+dUl27UsPf/8WxKjcYMnO6cwySMg6cRyyinRLQTlfm4IDmxtLklU3t?=
- =?us-ascii?Q?5cSUblYvBYrHdUwY3WUKncWsWvhJjhh0VRroVTqNu1EMCzUERS/7v1DoGAJ9?=
- =?us-ascii?Q?rFeLIUkBlIaAAxjPHyM/ATxqNRmLFsHzjG9tKB4OPI5atjUvpdsejdNdsS5h?=
- =?us-ascii?Q?kmFGpXsk7IC4XsRxiNM3frUYit5T/6iDdrBASsa/tIwej9eFVi5E/VUf1Q1i?=
- =?us-ascii?Q?wTxduFNVrK9bVtoqGVvPS40wtF3PIAcp9AM5E4e4gl//qN6ST75WU0dhXQJf?=
- =?us-ascii?Q?pOAoUuJrL3VmRTPoTdM7vzYJJ7EH0WJpYtmSoKfwiy2G9xMsuX6aoz11JNkM?=
- =?us-ascii?Q?FHRv/kNxu3MUAH0EhD39FDWKAY8vFuj9WlvmV1n5ba4iXYgkmKF+CSg5oFZH?=
- =?us-ascii?Q?d/JTUA8m50do86XIh2xJ0/hPklKzRxgGAY0WNc2zGmnrSYHCGSu5Lf6yVNP1?=
- =?us-ascii?Q?r2PustL4FXsPVh1in31vu6OdKBCFApWBdiMrluiWiWXH9sscx6F9mBNsDwU2?=
- =?us-ascii?Q?iKZjY5d3Tro0qrNmFosaSflp0N3UP2cpcgXpRNCGzHRHiUBuRBC+1ThNE0Ww?=
- =?us-ascii?Q?nNGUXNisvU3VX0JdBwvZaS7thoocXC16hDrv8UXaK/2BEg8y5kNDijGFPUTj?=
- =?us-ascii?Q?gofYjNf6AXXGzn/oVLMDZzfe3BxvVG6LDJbjjDWaWDbzwZrUBZ9peyt8Oi7n?=
- =?us-ascii?Q?VEGAF85v2wvIEBMRi1Pqt19b0ka8QOvnqxSeYeNaMAqRdEUwl4tWlAE6BZqY?=
- =?us-ascii?Q?GGb0PeTBYg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b8e783d-1978-406f-8f4c-08df5c5e67c7
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 16:54:25.2677
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Mq73/+TFQDlFZ8jLklYzn8T9RasVGCnXIBeyoGLmAXlRPUoNPytrIOawLeWoyAq0grrN6XEos6bMtOrQfQc6iw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4243
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] fs: shorten I/O that would extend past the maximum
+ file offset
+To: Jan Kara <jack@suse.cz>, Matteo Croce <technoboy85@gmail.com>
+Cc: linux-fsdevel@vger.kernel.org, Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Ding Feng <dingf3ng@gmail.com>,
+ Paul Eggert <eggert@cs.ucla.edu>, Benjamin LaHaise <bcrl@kvack.org>,
+ linux-aio@kvack.org, io-uring@vger.kernel.org,
+ LKML <linux-kernel@vger.kernel.org>
+References: <20261216165236.49641-1-technoboy85@gmail.com>
+ <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-enq_blocked attaches the BPF scheduler while the fair class retains a
-mutex-blocked donor, so the root enable moves the donor into sched_ext
-through switching_to_scx(), the same path taken by every other class
-transition into sched_ext, such as PI deboost or sched_setscheduler().
+On 12/17/26 9:49 AM, Jan Kara wrote:
+> On Wed 16-12-26 17:52:36, Matteo Croce wrote:
+>> rw_verify_area() fails with -EINVAL any read or write where
+>> pos + count would exceed LLONG_MAX, even when pos itself is valid.
+>> Such a request should not fail: a read should return the bytes that
+>> are there up to the maximum offset, or 0 at end of file, and a write
+>> should write what fits and return a short count.
+>>
+>> This breaks ordinary programs that read a file up to an end at or near
+>> LLONG_MAX, even with ordinary buffer sizes. For example, dd fails on
+>> the last block, where it should get a short read, and cat fails where
+>> it should get end of file:
+>>
+>>   $ truncate -s $((2**63 - 1)) hugefile
+>>   $ dd if=hugefile of=/dev/null bs=1M skip=$((2**43 - 2))
+>>   dd: error reading 'hugefile': Invalid argument
+>>   1+0 records in
+>>   1+0 records out
+>>   1048576 bytes (1,0 MB, 1,0 MiB) copied, 0,103536 s, 10,1 MB/s
+>>
+>>   $ (dd bs=1 skip=$((2**63 - 1)) count=0 status=none; cat) < hugefile
+>>   cat: -: Invalid argument
+> 
+> Err, guys, is there a *real* usecase for this? It's hard to imagine some
+> application just for fun accesses a file close to 2^64 boundary, has larger
+> length and expects things to work... I understand that theoretically things
+> should be working like what you write but IMHO it complicates the code for
+> no practical benefit and only opens avenue for bugs where the shortening
+> will surprise some other code in the kernel.
 
-On top of the donor state checks, verify that ops.enqueue() never sees a
-retained donor without SCX_ENQ_BLOCKED during the whole run, including
-the scheduler attachment. A full wakeup enqueue happens before
-is_blocked is cleared, so SCX_ENQ_WAKEUP enqueues are not counted.
+Agree, I feel the same way. If we could fold it in with existing checks
+it'd be a lot better too, if it needs to happen. Also not convinced
+that's the case.
 
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
----
- tools/testing/selftests/sched_ext/enq_blocked.bpf.c |  9 +++++++++
- tools/testing/selftests/sched_ext/enq_blocked.c     | 11 +++++++++--
- 2 files changed, 18 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/sched_ext/enq_blocked.bpf.c b/tools/testing/selftests/sched_ext/enq_blocked.bpf.c
-index 212690bf4e07b..72d562f16b694 100644
---- a/tools/testing/selftests/sched_ext/enq_blocked.bpf.c
-+++ b/tools/testing/selftests/sched_ext/enq_blocked.bpf.c
-@@ -20,6 +20,7 @@ u64 nr_blocked_enqueues_donor_cpu;
- u64 nr_blocked_enqueues_owner_cpu;
- u64 nr_blocked_enqueues_other_cpu;
- u64 nr_blocked_wakeups;
-+u64 nr_unadmitted_enqueues;
- static u64 vtime_now;
- 
- UEI_DEFINE(uei);
-@@ -34,6 +35,14 @@ void BPF_STRUCT_OPS(enq_blocked_enqueue, struct task_struct *p, u64 enq_flags)
- {
- 	u64 vtime = p->scx.dsq_vtime;
- 
-+	/*
-+	 * A retained proxy donor must only be enqueued with SCX_ENQ_BLOCKED. A
-+	 * full wakeup enqueue happens before is_blocked is cleared.
-+	 */
-+	if (p->pid == donor_pid && p->is_blocked &&
-+	    !(enq_flags & (SCX_ENQ_BLOCKED | SCX_ENQ_WAKEUP)))
-+		__sync_fetch_and_add(&nr_unadmitted_enqueues, 1);
-+
- 	if (enq_flags & SCX_ENQ_BLOCKED) {
- 		int cpu = scx_bpf_task_cpu(p);
- 
-diff --git a/tools/testing/selftests/sched_ext/enq_blocked.c b/tools/testing/selftests/sched_ext/enq_blocked.c
-index 54ee5633c5720..ec6ffb9625fb8 100644
---- a/tools/testing/selftests/sched_ext/enq_blocked.c
-+++ b/tools/testing/selftests/sched_ext/enq_blocked.c
-@@ -497,7 +497,7 @@ static enum scx_test_status run_one(bool enq_blocked, bool cross_cpu,
- 	size_t i, nr_contenders, nr_contenders_started = 0;
- 	size_t nr_contenders_joined = 0;
- 	u64 nr_blocked, nr_blocked_donor_cpu, nr_blocked_owner_cpu;
--	u64 nr_blocked_other_cpu, nr_blocked_wakeups;
-+	u64 nr_blocked_other_cpu, nr_blocked_wakeups, nr_unadmitted;
- 	struct enq_blocked_stats stats;
- 
- 	err = select_test_cpus(cross_cpu, &allowed_cpus, &thread_ctx.donor_cpu,
-@@ -815,6 +815,7 @@ static enum scx_test_status run_one(bool enq_blocked, bool cross_cpu,
- 	nr_blocked_owner_cpu = skel->bss->nr_blocked_enqueues_owner_cpu;
- 	nr_blocked_other_cpu = skel->bss->nr_blocked_enqueues_other_cpu;
- 	nr_blocked_wakeups = skel->bss->nr_blocked_wakeups;
-+	nr_unadmitted = skel->bss->nr_unadmitted_enqueues;
- 	result->nr_blocked_enqueues = nr_blocked;
- 	result->nr_blocked_enqueues_donor_cpu = nr_blocked_donor_cpu;
- 	result->nr_blocked_enqueues_owner_cpu = nr_blocked_owner_cpu;
-@@ -830,8 +831,14 @@ static enum scx_test_status run_one(bool enq_blocked, bool cross_cpu,
- 	       (unsigned long long)nr_blocked_other_cpu);
- 	printf("  nr_blocked_wakeups=%llu\n",
- 	       (unsigned long long)nr_blocked_wakeups);
-+	printf("  nr_unadmitted_enqueues=%llu\n",
-+	       (unsigned long long)nr_unadmitted);
- 	if (status == SCX_TEST_PASS) {
--		if (enq_blocked && proxy_enabled && !nr_blocked) {
-+		if (nr_unadmitted) {
-+			SCX_ERR("ops.enqueue() received %llu blocked donors without SCX_ENQ_BLOCKED",
-+				(unsigned long long)nr_unadmitted);
-+			status = SCX_TEST_FAIL;
-+		} else if (enq_blocked && proxy_enabled && !nr_blocked) {
- 			SCX_ERR("ops.enqueue() did not receive the blocked donor");
- 			status = SCX_TEST_FAIL;
- 		} else if ((!enq_blocked || !proxy_enabled) && nr_blocked) {
 -- 
-2.56.1
-
+Jens Axboe
