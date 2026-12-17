@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526232;
-	b=mw/LJIsGidyvWP5KDgBx2+AISXDOPRsChJZfqToLKd3EPCPoB4NynYIDpokNokuXdx/n
-	 v8ZSm5B5Cqz7+/GWsbxCxPh/INHUUsQBdbxB2wySUe+YQwj4I/TLCd0OFkVeFwmajC/S3
-	 w6IaTPlYjPXXTw5Aj1xjRDOKpF++tXf1d/eZmoQWDRNYFgcZNg9N0LElE+nCw9CheY8PQ
-	 9h/fNdXLh8iE/2q6u7yZhuxy+pTX3wuPHVAmbmWlNTAH5hqpHinMe6W296YqddxoWXPlW
-	 cPJNXocVUdg4AzXxRAKZVwLizUdhscVOO3KaRatNzuDy2SdXsQ2+9Unnz4HGUIaXI1w==
+	t=1797526228;
+	b=vqaDIlL2Wetp9yP6SmgC/PDbTleIk8R9ig7QQXSpUVBd7MCc8d4EH+zlWT3qx06kwryL
+	 7SebI/5+oqAYqnNWmcstzEbzDfVNRf8xZHgTlrISWqmhKnEY5rdhp7A27j8WJrwyjlo7g
+	 PAGPet3AzFwob9hVyIdX0KUQjgzBM0Po0OArjnxiYElR0QWOrOCY+Faps/0oDIorReu51
+	 iYgnumj6UV7jUglZfInJKP9CdE1ZDYaGZAvmsRjdc6YujgYBNe51WPhSh4ycEJ8PZKRN5
+	 cql61vLoVwTueoo2ykV97ZWfLMsLy1Ie26TWudZMUrR2y0ZIgxbqhqAvrQ9jrbyKwww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526228;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nNO/95D15SH6grObNGi2uM68pndqs+pHMDQe6xSgYnQ=;
-	b=qt7fGkW0a1hT+NX8Gmq0GY717oH0dCcaGtiXhJykivqm/V1WHUry60IEXp8ojViM3PL8
-	 IgqLOg3PeyO0NfzCmwJZu6NxBNY3Fug0hSDaSscrFriM3jCrQm/HO3r4Ig7ACAH05geNU
-	 pVfj6lL2y0UXSAwyfXTC7Rhq9b4S1+u1baKlusilwnKg5L3dKwMOBg11vdmqG7rGhpzN/
-	 UQ+V5tsMb9N4WmbZ5hlMX/ZkNT5URlSKyQq3NDbyu9qriyBg07aBuj3s8uwZoAApT+C/j
-	 iPpFaQFbKJmd+Yv/czseODioJRnf6tOuzfXzPEoVWlGm0l7yGbrI8KMvTZR0QQUT8YQ==
+	bh=QMT3hIA0YOUuxSC0wYYrBKRxYbzeVilV3Y8XjFL+Y1k=;
+	b=bxTIMUvKCpoy0d3ixyItus7Lv5t6KyalvIkeCffWYKHKfYOQvEn95bMRT8tjkQWBqih/
+	 fBOTVSDn49M8xbFwlVr9zZSWP+dCKEks5AWNUxceuPbx05veDhP/Jg1skUzKb3/8ECcSO
+	 gl3mRZsD5vZ4f28+TFsFgn9b48+MC/wwtuMIpT3w/O6dJ2KZFJDzjNb8G3ggpWaKJhvKJ
+	 WwiF6Lni4/mnSCygJToXbIBH6bJsr9Y1aEYloAK0ABkEfx+Cr997BtKYzs4UV87Rd6swB
+	 fydKhjQS+a6E1+393NsuLPaQ0fMdPq2KR9ZGByUEhmNQMayOscW96fL6IRrAT3SEdwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="cLkTh9Y/";
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UnsTGceZ;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917A4606A69F;
-	Thu, 17 Dec 2026 16:50:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917A4606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C37606A32F;
+	Thu, 17 Dec 2026 16:50:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C37606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cLkTh9Y/
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UnsTGceZ
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3EFF11F36;
-	Thu, 17 Dec 2026 17:47:39 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id DD45D1D0C;
+	Thu, 17 Dec 2026 17:47:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797526060;
-	bh=FC3xYUw+bMgWMTLmkJMIHNxDAKuAlplxDKjnaonbNoM=;
+	s=mail; t=1797526056;
+	bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=cLkTh9Y/AqLTycroN2Ecaqxy8/y2U3dNELSxN/2DBUipyXDmteAsuHM06ophloHuX
-	 ovXO3VtiyK1DvSeIPmwN8bLu+4qxi3gs+xVA2SXBlBjJ3E+kQKr80oTA+6Ovz7NFds
-	 Nq0bp+6U0zghgzHzW4K8grr+U4qQ+LrGiBVOSoGA=
+	b=UnsTGceZyNbGh2tM0Xq6MLvcJnB56CoGniToFRReXDZd+xxMolBsgaaN7ZWTf5kcG
+	 ltHNpqK25PKdOm07eW2QyLkIoBTJAmg7z9UyvzWTxBcpBUCJrcTlvkP+IefaoFyzV/
+	 SDRJcpD2O3v9vOFEZq3fLB8UMeNVKdo0KygpJm70=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 17 Dec 2026 18:49:57 +0200
-Subject: [PATCH v7 09/10] arm64: dts: ti: k3-am62p-j722s-common-main: Add
- support for DSS
+Date: Thu, 17 Dec 2026 18:49:54 +0200
+Subject: [PATCH v7 06/10] drm/tidss: oldi: Use scoped helpers for the OF
+ node references
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-beagley-ai-display-v7-9-cc226a0642d0@ideasonboard.com>
+Message-Id: <20261217-beagley-ai-display-v7-6-cc226a0642d0@ideasonboard.com>
 References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -77,288 +77,173 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9741;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4910;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=9ARa7NqU4+8+sSvQ3V5rMez0lHEvyca7Ajr1a+kXiHY=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLH3o7jiIrURoVE8/tqnpwFGSKjEhbBVUJHQ
- 1Dsz+M8EcKJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxwAKCRD6PaqMvJYe
- 9XgbD/47MNNl7WfymqMP6dJrQEt7vV/xFDD1IPWi6GdXvh3Pj4eT9MnOgnNr+sxRnWTFot6Isng
- HD54f9C6WOqzW8QIGGkP9nbMiKRNByAFpdwSRN8i95UAWgkynTKu4pz6+rU1qdq/DnZphZfX7nn
- vvoMX9mBZ4mosDMJOVoGCN/xv8CAEF2yWmJU0ZcDBMWPx6b8dg6t8gqe2e4++gcfB6Bnek6iwpb
- RCidvgzVqLQHDv7Hbdtl1eYKBIx5nKfOWdVld7nybOSugAjsnJUn16wajzCNUk8+443PH426Hvu
- qiaeO3JjhJ7HrqV99oFKptXd7f70KTsqlm0+g3NEyIEt0ThWPLEmB1vFZhCAYPN1VdUtN91oBwT
- YIAjx3YpMxOoCi9ckZA0jTMQSBcVfsTZXEDLkdjIf8ud8j9Up4F7aECPQ9LgwS51135oPCl4k9U
- UoNfBrUEuSSPcdMua4YhN8pmPx0z+yMIV/PIc8ySVRZnNP6oe2K49MPl7yhct7oJ/cwBO8ytGKt
- ftHfAp82341yFZgVhmt/QLqJ5wJlqT6HlUHZObYuT6DsJnPh4r3zsrKmrHAkGPWG0UCQ7DOjjYD
- zUg1mb8cGaubY94JTGFMFdev0Co3djcrFpsUEiiMBc8EQup0BCjHfbqhfDiXEqwSCEpYy4IqqMP
- a0O2HnhupW5NB3g==
+ bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLGpc2/8ZGHZUQl+p+SDG8xdzUZgZ/+5XwkG
+ JP3Re6tY5OJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxgAKCRD6PaqMvJYe
+ 9SKuD/0ZUX5CCiwooQSzQCPdLvOfdzvDWsMgtD7FkzPXXJ+o5+4rMcXv3TFbWhQTV4lZloxG0P+
+ Pw3khifRk0+9G499TJlYcYb4gpDTY2rue0QeOmxMnntXZFBzPi0zgWUZVFJgy0uYM6rl8cGvNc1
+ 8pm7+I5EJV6wI5bpSTyUuLHKMvKg9tF3fWka1iUyJ7nRMkyoSkAxuE+mbmxJITDwt8sE6FLmpYZ
+ JExuFdaqyPd2RvqNje79WyODZyTuhXzCZEWH0cxV4MWZ+oztaDPUQWnEMxCMvJCmwBvqHerKq0S
+ ot1SfnuEfrn/RKwhqcjt/blFji1tt6qzO/EVq85PiZsU4EVuC8Q41ZdgEHS5bghFNFKgfwejMuv
+ xzps1XTpBIqQ1g/AhQcMocIfvdXLwwcrhy7CPKaTroLgODip+nWUwcR+8tWMXWAu4+pJrBchPmA
+ ty68O520uc7u+WiLR/Q7i98qYAao0EpOQ8mTVgJ1DZnYeUz/U53kqLHtFGRsRg68nmPWfIXMF00
+ t0IQILgQ0P/et1eFlQYn5BhcGWxD1RHGWVRVMwupsgiO0vPJ305vIkx9QTqfX3cSuv9dSFY7Zcb
+ Y6pSAwrKhbITvsDhU+sGCiEOlircxP7CGnuhryVBiUF5ZCkCl8GDfJz9LUzjS7WkgcZmwwQ4buI
+ yteioPx2p5yWbuw==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-From: Jayesh Choudhary <j-choudhary@ti.com>
+The OLDI driver does quite a bit of manual OF node reference handling,
+with all the related error handling gymnastics.
 
-TI's AM62P and J722S SoCs support 2 display subsystems (DSS), DSS0 and
-DSS1, each with two video ports (VP) and two video planes. The outputs
-from the DSS VPs can be routed to two OLDI TXes (OLDI0, OLDI1), a DSI
-TX, or parallel DPI output.
+Use __free(device_node) for the node references, and
+for_each_available_child_of_node_scoped() for the child loop.
 
-DSS0 supports:
-- VP0: OLDI0 in single-link mode or OLDI0 and OLDI1 in dual-link or
-  clone mode.
-- VP1: DPI
+The initial assignment lines do become much uglier to my eye, but I
+think it still pays off.
 
-DSS1 supports:
-- VP0: OLDI1 in single-link mode, or DPI
-- VP1: DPI or DSI
-
-The DSI is only connected to VP1 of DSS1, but OLDI and DPI are shared
-between the DSS instances. Thus only a single VP can output to DPI, and
-a single VP can use an OLDI block. Note that in single-link
-configuration OLDI0 can be used by DSS0, and at the same time OLDI1 can
-be used by DSS1.
-
-Add the necessary nodes to k3-am62p-j722s-common-main.dtsi, including
-DSS0, DSS1, OLDI0, OLDI1, DPHY and DSI.
-
-An important note about OLDIs:
-
-We have two OLDI hardware blocks. Each OLDI has certain configuration
-that has to be done before it can be used. The OLDI blocks get this
-configuration directly from the DSS block, via DSS registers. However,
-as a single OLDI block can be used either with DSS0 or DSS1, the
-source for the configuration changes according to (probably, this is
-unclear) a DSS related clock mux.
-
-So, afaics, when thinking about Linux device hierarchy wrt. control
-busses, OLDI blocks are children of DSS blocks, and they reside in a
-special DSS bus. And the OLDI parent changes according to the mux. As
-far as I know, there is no way we can represent this in the DT.
-
-Thus the solution used here (and in the driver) is that each DSS node
-contains the OLDI nodes that can be used with that DSS. Thus the DSS0
-node has two child nodes, OLDI0 and OLDI1, and the DSS1 node has one
-child node, OLDI1. The OLDI1 nodes thus refer to the same piece of
-hardware, and they cannot be used at the same time. The selection which
-OLDI nodes to use are chosen in the board dts files, so assuming the dts
-files are correct, no resource conflict can happen.
-
-This is not a very nice solution, but the hardware doesn't make it easy
-to have a clean solution, and, most importantly, this works.
-
-Signed-off-by: Aradhya Bhatia <a-bhatia1@ti.com>
-Signed-off-by: Jayesh Choudhary <j-choudhary@ti.com>
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-[tomi.valkeinen: various fixes and improvements]
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- .../boot/dts/ti/k3-am62p-j722s-common-main.dtsi    | 110 +++++++++++++++++++++
- arch/arm64/boot/dts/ti/k3-am62p.dtsi               |  20 ++++
- arch/arm64/boot/dts/ti/k3-j722s.dtsi               |  16 +++
- 3 files changed, 146 insertions(+)
+ drivers/gpu/drm/tidss/tidss_oldi.c | 73 +++++++++++++-------------------------
+ 1 file changed, 25 insertions(+), 48 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-index e93f4ddbb2dd..378459164a91 100644
---- a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-@@ -64,6 +64,11 @@ audio_refclk1: clock-controller@82e4 {
- 			#clock-cells = <0>;
- 		};
+diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
+index f5af745d5de8..9345a10c13d6 100644
+--- a/drivers/gpu/drm/tidss/tidss_oldi.c
++++ b/drivers/gpu/drm/tidss/tidss_oldi.c
+@@ -356,8 +356,6 @@ static const struct drm_bridge_funcs tidss_oldi_bridge_funcs = {
  
-+		dss_oldi_io_ctrl: oldi-io-controller@8600 {
-+			compatible = "ti,am625-dss-oldi-io-ctrl", "syscon";
-+			reg = <0x8600 0x200>;
-+		};
-+
- 		phy_gmii_sel: phy@4044 {
- 			compatible = "ti,am654-phy-gmii-sel";
- 			reg = <0x4044 0x8>;
-@@ -1111,6 +1116,63 @@ dphy0: phy@30110000 {
- 		status = "disabled";
- 	};
+ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
+ {
+-	struct device_node *companion;
+-	struct device_node *port0, *port1;
+ 	u32 companion_reg;
+ 	bool secondary_oldi = false;
+ 	int pixel_order;
+@@ -366,7 +364,8 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
+ 	 * Find if the OLDI is paired with another OLDI for combined OLDI
+ 	 * operation (dual-link or clone).
+ 	 */
+-	companion = of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
++	struct device_node *companion __free(device_node) =
++		of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
+ 	if (!companion)
+ 		/*
+ 		 * The OLDI TX does not have a companion, nor is it a
+@@ -374,16 +373,12 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
+ 		 */
+ 		return OLDI_MODE_SINGLE_LINK;
  
-+	dphy_tx0: phy@301c0000 {
-+		compatible = "ti,j721e-dphy";
-+		reg = <0x0 0x301c0000 0x0 0x1000>;
-+		clocks = <&k3_clks 238 16>, <&k3_clks 238 1>;
-+		clock-names = "psm", "pll_ref";
-+		#phy-cells = <0>;
-+		power-domains = <&k3_pds 238 TI_SCI_PD_EXCLUSIVE>;
-+		assigned-clocks = <&k3_clks 238 1>;
-+		assigned-clock-parents = <&k3_clks 238 2>;
-+		assigned-clock-rates = <25000000>;
-+		status = "disabled";
-+	};
-+
-+	dss0: dss@30200000 {
-+		compatible = "ti,am62p-dss";
-+		reg = <0x00 0x30200000 0x00 0x1000>, /* common */
-+		      <0x00 0x30202000 0x00 0x1000>, /* vidl1 */
-+		      <0x00 0x30206000 0x00 0x1000>, /* vid */
-+		      <0x00 0x30207000 0x00 0x1000>, /* ovr1 */
-+		      <0x00 0x30208000 0x00 0x1000>, /* ovr2 */
-+		      <0x00 0x3020a000 0x00 0x1000>, /* vp1: Used for OLDI */
-+		      <0x00 0x3020b000 0x00 0x1000>, /* vp2: Used as DPI */
-+		      <0x00 0x30201000 0x00 0x1000>; /* common1 */
-+		reg-names = "common", "vidl1", "vid",
-+			    "ovr1", "ovr2", "vp1", "vp2", "common1";
-+		power-domains = <&k3_pds 186 TI_SCI_PD_EXCLUSIVE>;	/* DSS0 */
-+		clocks = <&k3_clks 186 6>,
-+			 <&dss0_vp1_clk>,
-+			 <&k3_clks 186 2>;
-+		clock-names = "fck", "vp1", "vp2";
-+		interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>;
-+		status = "disabled";
-+
-+		oldi-transmitters {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			dss0_oldi0: oldi@0 {
-+				reg = <0>;
-+				clocks = <&k3_clks 186 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 243 TI_SCI_PD_EXCLUSIVE>; /* OLDI0_VD */
-+				status = "disabled";
-+			};
-+
-+			dss0_oldi1: oldi@1 {
-+				reg = <1>;
-+				clocks = <&k3_clks 186 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
-+				status = "disabled";
-+			};
-+		};
-+	};
-+
- 	gpu: gpu@fd80000 {
- 		compatible = "ti,am62p-gpu", "img,img-bxs-4-64", "img,img-rogue";
- 		reg = <0x00 0x0fd80000 0x00 0x80000>;
-@@ -1131,6 +1193,54 @@ vpu: video-codec@30210000 {
- 		sram = <&oc_sram>;
- 	};
+-	if (of_property_read_u32(companion, "reg", &companion_reg)) {
+-		of_node_put(companion);
++	if (of_property_read_u32(companion, "reg", &companion_reg))
+ 		return OLDI_MODE_UNSUPPORTED;
+-	}
  
-+	dss1: dss@30220000 {
-+		compatible = "ti,am62p-dss";
-+		reg = <0x00 0x30220000 0x00 0x1000>, /* common */
-+		      <0x00 0x30222000 0x00 0x1000>, /* vidl1 */
-+		      <0x00 0x30226000 0x00 0x1000>, /* vid */
-+		      <0x00 0x30227000 0x00 0x1000>, /* ovr1 */
-+		      <0x00 0x30228000 0x00 0x1000>, /* ovr2 */
-+		      <0x00 0x3022a000 0x00 0x1000>, /* vp1: Used for DPI/OLDI */
-+		      <0x00 0x3022b000 0x00 0x1000>, /* vp2: Used for DPI/DSI */
-+		      <0x00 0x30221000 0x00 0x1000>; /* common1 */
-+		reg-names = "common", "vidl1", "vid",
-+			    "ovr1", "ovr2", "vp1", "vp2", "common1";
-+		power-domains = <&k3_pds 232 TI_SCI_PD_EXCLUSIVE>;	/* DSS1 */
-+		clocks = <&k3_clks 232 8>,
-+			 <&dss1_vp1_clk>,
-+			 <&k3_clks 232 4>;
-+		clock-names = "fck", "vp1", "vp2";
-+		interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-+		status = "disabled";
-+
-+		oldi-transmitters {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			dss1_oldi1: oldi@1 {
-+				reg = <1>;
-+				clocks = <&k3_clks 232 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
-+				status = "disabled";
-+			};
-+		};
-+	};
-+
-+	dsi0: dsi@30500000 {
-+		compatible = "ti,j721e-dsi";
-+		reg = <0x0 0x30500000 0x0 0x100000>, <0x0 0x30270000 0x0 0x100>;
-+		clocks = <&k3_clks 231 2>, <&k3_clks 231 5>;
-+		clock-names = "dsi_p_clk", "dsi_sys_clk";
-+		power-domains = <&k3_pds 231 TI_SCI_PD_EXCLUSIVE>;
-+		interrupt-parent = <&gic500>;
-+		interrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
-+		phys = <&dphy_tx0>;
-+		phy-names = "dphy";
-+		status = "disabled";
-+	};
-+
- 	hsm: remoteproc@43c00000 {
- 		compatible = "ti,hsm-m4fss";
- 		/* contiguous regions but instantiated separately in HW */
-diff --git a/arch/arm64/boot/dts/ti/k3-am62p.dtsi b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-index 9d6266d6ddb8..08541e615fb6 100644
---- a/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-@@ -89,9 +89,13 @@ cbass_main: bus@f0000 {
- 			 <0x00 0x0fd80000 0x00 0x0fd80000 0x00 0x00080000>, /* GPU */
- 			 <0x00 0x20000000 0x00 0x20000000 0x00 0x0a008000>, /* Third peripheral window */
- 			 <0x00 0x30040000 0x00 0x30040000 0x00 0x00080000>, /* PRUSS-M */
-+			 <0x00 0x301c0000 0x00 0x301c0000 0x00 0x00001000>, /* DPHY-TX */
- 			 <0x00 0x30101000 0x00 0x30101000 0x00 0x00010100>, /* CSI window */
- 			 <0x00 0x30200000 0x00 0x30200000 0x00 0x00010000>, /* DSS */
- 			 <0x00 0x30210000 0x00 0x30210000 0x00 0x00010000>, /* VPU */
-+			 <0x00 0x30220000 0x00 0x30220000 0x00 0x00010000>, /* DSS1 */
-+			 <0x00 0x30270000 0x00 0x30270000 0x00 0x00010000>, /* DSI-base1 */
-+			 <0x00 0x30500000 0x00 0x30500000 0x00 0x00100000>, /* DSI-base2 */
- 			 <0x00 0x31000000 0x00 0x31000000 0x00 0x00050000>, /* USB0 DWC3 Core window */
- 			 <0x00 0x31100000 0x00 0x31100000 0x00 0x00050000>, /* USB1 DWC3 Core window */
- 			 <0x00 0x40900000 0x00 0x40900000 0x00 0x00030000>, /* SA3UL */
-@@ -144,6 +148,22 @@ cbass_wakeup: bus@b00000 {
- 		};
- 	};
+-	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1)) {
++	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1))
+ 		/* Invalid companion OLDI reg value. */
+-		of_node_put(companion);
+ 		return OLDI_MODE_UNSUPPORTED;
+-	}
  
-+	dss0_vp1_clk: clock-divider-oldi-dss0 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 186 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
-+	dss1_vp1_clk: clock-divider-oldi-dss1 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 232 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
- 	#include "k3-am62p-j722s-common-thermal.dtsi"
- };
+ 	*companion_instance = (int)companion_reg;
  
-diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-index ca10c6904b69..dd04accfc518 100644
---- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-@@ -228,6 +228,22 @@ cbass_wakeup: bus@b00000 {
- 		};
- 	};
+@@ -396,12 +391,11 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
+ 	 * OLDI TX ports are connected to. If they are marked as expecting
+ 	 * even pixels and odd pixels, then we need to enable dual-link.
+ 	 */
+-	port0 = of_graph_get_port_by_id(oldi_tx, 1);
+-	port1 = of_graph_get_port_by_id(companion, 1);
++	struct device_node *port0 __free(device_node) =
++		of_graph_get_port_by_id(oldi_tx, 1);
++	struct device_node *port1 __free(device_node) =
++		of_graph_get_port_by_id(companion, 1);
+ 	pixel_order = drm_of_lvds_get_dual_link_pixel_order(port0, port1);
+-	of_node_put(port0);
+-	of_node_put(port1);
+-	of_node_put(companion);
  
-+	dss0_vp1_clk: clock-divider-oldi-dss0 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 186 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
-+	dss1_vp1_clk: clock-divider-oldi-dss1 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 232 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
- 	#include "k3-am62p-j722s-common-thermal.dtsi"
- };
+ 	switch (pixel_order) {
+ 	case -EINVAL:
+@@ -437,26 +431,17 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
  
+ static int get_parent_dss_vp(struct device_node *oldi_tx, u32 *parent_vp)
+ {
+-	struct device_node *ep, *dss_port;
+-	int ret;
++	struct device_node *ep __free(device_node) =
++		of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
++	if (!ep)
++		return -ENODEV;
+ 
+-	ep = of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
+-	if (ep) {
+-		dss_port = of_graph_get_remote_port(ep);
+-		if (!dss_port) {
+-			ret = -ENODEV;
+-			goto err_return_ep_port;
+-		}
+-
+-		ret = of_property_read_u32(dss_port, "reg", parent_vp);
+-
+-		of_node_put(dss_port);
+-err_return_ep_port:
+-		of_node_put(ep);
+-		return ret;
+-	}
++	struct device_node *dss_port __free(device_node) =
++		of_graph_get_remote_port(ep);
++	if (!dss_port)
++		return -ENODEV;
+ 
+-	return -ENODEV;
++	return of_property_read_u32(dss_port, "reg", parent_vp);
+ }
+ 
+ void tidss_oldi_deinit(struct tidss_device *tidss)
+@@ -615,31 +600,23 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 
+ int tidss_oldi_init(struct tidss_device *tidss)
+ {
+-	struct device_node *child;
+-	struct device_node *oldi_parent;
+-	int ret = 0;
++	int ret;
+ 
+ 	tidss->num_oldis = 0;
+ 
+-	oldi_parent = of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
++	struct device_node *oldi_parent __free(device_node) =
++		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
+ 	if (!oldi_parent)
+ 		/* Return gracefully */
+ 		return 0;
+ 
+-	for_each_available_child_of_node(oldi_parent, child) {
++	for_each_available_child_of_node_scoped(oldi_parent, child) {
+ 		ret = tidss_oldi_init_one(tidss, child);
+-		if (ret)
+-			goto err_put_node;
++		if (ret) {
++			tidss_oldi_deinit(tidss);
++			return ret;
++		}
+ 	}
+ 
+-	of_node_put(child);
+-	of_node_put(oldi_parent);
+-
+ 	return 0;
+-
+-err_put_node:
+-	of_node_put(child);
+-	of_node_put(oldi_parent);
+-	tidss_oldi_deinit(tidss);
+-	return ret;
+ }
 
 -- 
 2.53.0
