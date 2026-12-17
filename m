@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478125;
-	b=sBW4uPUHYgAgXV2ZLJnKvhjVR0tQkymwQLx7DzPXVHiSfuvzqLH3gRzYbHhn7uenXtED
-	 ogYQlu94IwJ8VnA8r9eklxymfwTV/uG6/xtDmGgp+2SNNfhIrN2HShtlkDeVXmi0035+w
-	 DZSXZlW6d7WvUNoMyswGWvMhyX8m/Xrmh5OyCWsWEScRX+lR4642MAg5xotvoYvST8xqq
-	 fdfnsF+qgQLxuMeEcFYPBmkHYqsGQg8dHUPYOI61SX5NS6xe/pxLqDrylnPpJJOy20Iy1
-	 bJRXIkf9ltF27rK6nsSFf71uF5KqWDg+0mlKb1ZTtQEku3gudoUXjBhYVmFYPFV0XAg==
+	t=1797478126;
+	b=0YG9yP4bYx0ipo54lV8PeEMJD0QuS4OOTqlVEboU/crtBIpIlYMupkAEeBHeRvGDm2nE
+	 Hy5wf1xPfUlREBtPTk/Um1+TwCbZ6whUlE0y+5yYRXRYM+kn8hWGJcOXjhJo/xYdgOdiJ
+	 8mqYOmxtcjfSFCU2KveDUq1viKFo03O7dsEaJeu8Qw8pwHCjm8rBeblEiMKCffyKi/HOi
+	 TTJJthLCycGMOtV220r2blguz4cJVxu9svHz0T9u6jCcDnwS6jTELUCLXZeFYXXnItLpz
+	 kyywtnoVy/gEPZAiA/WOt0ZS2czhOhS62NJpDO+y4Ebnj6BmlyQ4G/v2z9X5XJVA9LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478126;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=UfYhrZqUZ3EysmaritD5dtJN7G/nJkzJRDFaSuiN9LU=;
-	b=bIpxi1rKeEjhn837LYeh8703eR+Ot2HzRD6cIWFTaDq8fSkAU/mxwYv04WPUq1TxDFug
-	 63fy9SMDFjvmm8jiJ0AZD89GR7wXIwU1P4KWc625zLv9hEGW1/09kl3EgQhQKUXRquXqA
-	 0PcrIFvuXABEU7QOT3fropBmaP2vHFJexLXX2n4uAIaZSYZ2IeMorDfQMg0cRM1wuPmBL
-	 Zy+xk6MXqPn4mBz8cgtD44wLozDJAGfnFuA3lLDeu54ylXdkJOmTzeBjAgX48Bu0gWJi0
-	 9OonMXfGQUedU/eTz0iVrRceOFuLW/bKmekP5WEk0ek+zIr5UKsebMZijGAVXJfwW7w==
+	bh=6ngyWVcGfrn1FoDT8bDzqoY5EkMKNERru6aoCC10S94=;
+	b=tkxDSLDqCtm2NSEn1om1EEA7sUugudODxbDvLxpe1SZopRj/h6SY7/JTCKxW+PQ6kezl
+	 yrD+3HeMsXJCEZFY480tPjsb/OIN1wW3SvzEM5lC1tyDo6+kOuIcFjc+1FrjhOdFrtuu5
+	 tL/Dg65kc0/XWud0xraiRt0sinRL+xUf8LZ6HwQ63xsFUBy2hrdkyhxvv9IqhdoBY6okI
+	 ImlG4X0KFegCMENteVSBhdJa6ujt69dUufJtRgM3ajBg15UTHHZfCJgPozSNeXttEMYEg
+	 +3ZwB0F1xOQy4QRMvw+rjALyVqybOwiIjhziy40tzlTntUlqz55v3gmyp8mkvFdRZ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TfcJv8z4;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oZVsAWS7;
 	arc=none smtp.remote-ip=209.85.210.198
 Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE5A606A322
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE5A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C3A606A333
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C3A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TfcJv8z4
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e6cea06b1fso273928b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:28:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oZVsAWS7
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e1b177df04so229976b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:28:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478123; x=1798082923; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797478125; x=1798082925; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UfYhrZqUZ3EysmaritD5dtJN7G/nJkzJRDFaSuiN9LU=;
-        b=TfcJv8z4m4kb4L5UVs9bnZxq+kCStCkfaM2DH312NxQORy5766w57LAuFmVKbT2glf
-         z/trX+iswy6x24MifZu+vLY/VlBuC8+cuniYNO3AggS+D7q612aSr1TqulAIVQWRZk2G
-         l7v5hAUe6uOR5tg+PDbY9KWjfjxItejJe+ak9tBS3by+rNB7YJKKmCXRG1Pso2+yYKyW
-         2AqRRclQslDv0IpvnjLpwOeOA96jNCNFy3koUdWYQ2uMgaLd8lSoD6WDw+fSAQX+7Gj1
-         uMSsQXTBVDJ44JAh3kLyPXQRwjQvwnXyj4TAxrh06oFO9qfcJJoZNXurTXaReD6TU3jZ
-         Bngg==
+        bh=6ngyWVcGfrn1FoDT8bDzqoY5EkMKNERru6aoCC10S94=;
+        b=oZVsAWS78pKoTMk4lsDTPZaCO+TxUp4FYP71Cv+iwAMu2XVpqYb2MeU3SDewbhi/PQ
+         eTT0S5lHBffkLxbKw7VregFkEk29BNCNUoOb3mnpGlwumwyfoE7JoLKJKUQ5ONqqog3h
+         pwcgBaV+jCP/JTqf/4In/7vhbSDfG54Cr3M788wutToc6A5aEFYaj7nHASqnGQYawqU1
+         FeIPVESzOb4mkaa6iwrecul0AuwVJOM1Wghtu+7O7vMd2gDKWjJ5g0lHhFMr4f17rKT8
+         2NO8K30X/3nkRyZIgDnWNWbCV/o1U5wbjs25IzQIxHqerZrsR81h2GXVhLam8wI28wZ7
+         PtrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478123; x=1798082923;
+        d=1e100.net; s=20260707; t=1797478125; x=1798082925;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UfYhrZqUZ3EysmaritD5dtJN7G/nJkzJRDFaSuiN9LU=;
-        b=RCB7NUDI7L8Trwk5cwntx2WEJv1Qrh2s1Nh3LTe4csbP/sGenZP00hJgmDYf635XI2
-         q6mhr4xOVFIut812MJVtzKNHwl0rT4ZTK7vbtTWmm5YEPMt+d9rQAUCR1H1gj9PnYLD3
-         bZ3weVM6wYmkFr5Cnu00CnvNwA6cZklZJp8DWvalDoHIjfL9HEXyuEOJUOEKvQv8uoCg
-         FwT+ktdpI8KH1GoZUx+9sLh9t70PnGPd+iTRXSlPzliARj1JeCorAEmJu6eZWpx3I8Aq
-         6thTYeMirKfH4g+qcktjMOEdcYwuJvNzRVqqCW/aZfGwV+nno+X/wiqPby9gGM99X8OC
-         MXNg==
-X-Forwarded-Encrypted: i=1; AL+hErHD/pKKICetq1UMYAonf04ToSRgMTYEW8yHHnR5U7OR+WkahYVLex1K83tvQ1ZO1PsjACFhAWbycYSInus=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZ49QnngK14SLX1kkfItHDKcfuh/CIMVtDB3eqojOGMOnbnLnw
-	JnX/Mshv3DFKKO3+QnLtfjFdxG7Qg6vBUTGAnwSB18OrqwO25Iu8/XtVQeSs4UCOY2MgxO0Bgqo
-	NxBI7RLH96GChQYWeRlEqG7YhHg==
-X-Received: from pffj5-n1.prod.google.com ([2002:a05:6a00:c2c5:10b0:89d:3267:4348])
+        bh=6ngyWVcGfrn1FoDT8bDzqoY5EkMKNERru6aoCC10S94=;
+        b=UACTQeiAPiO4Y/h0wZE2nk00hSUQj1StGV2P01dSdFvSNM+RGOK3K0HaYZlQUATfqV
+         HSqDouz/tISVi1aqfhY0+aT8BzMwj5cWNHTij2qwoHBqz87pulBSozmzyaf/zwnHUyFL
+         UWLj5eLOUL7DccKYDk7AtIOBq3T4i36m0zPYyNjONNBxmlxqijnBwLUzpyyRcjD+4fpG
+         xm72G+kVrK+6No1Dr/IqkE692y9sz9nAyCAPeo1tJZ2PPDqbVJKB1rY5Scvi+IPoqbBe
+         hKm0Odb7jnFFSujeVvEgt0C3X8x2RqTL9AhRxbFAGLhdZdF+hjngGF8a+yuod9E+XhmJ
+         0V2w==
+X-Forwarded-Encrypted: i=1; AL+hErGyYUzx0nALvMfJyHhHcp377DvW8Re5xmaBHh0HwUA5MXPJF+3E9mUorwbqsG0GUtyG6Xg1urD6pdF8Nas=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxxyR6PwSo9BupEvolb0ioPFGfDXCvXK5MTLsofVF+/m3GQq/X
+	WGa3MEtnyQDsPzS+96XxxPXN5DxQeytbEOQZ5PvNb2GSft+KC1UALzjvycToI4wMw33XFm11hRm
+	ladB5IHainZ4dTkLyGQijnCzzpA==
+X-Received: from pjyj18.prod.google.com ([2002:a17:90a:e612:b0:3b4:1a46:d2f4])
  (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:3c8e:b0:8e1:ee46:aebb with SMTP id d2e1a72fcca58-8f211328939mr296924b3a.12.1797478123120;
- Wed, 16 Dec 2026 19:28:43 -0800 (PST)
-Date: Thu, 17 Dec 2026 03:28:29 +0000
+ 2002:a17:90b:1dd1:b0:3b9:6a1f:a051 with SMTP id 98e67ed59e1d1-3b9701fa5f0mr300504a91.19.1797478124766;
+ Wed, 16 Dec 2026 19:28:44 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:28:30 +0000
 In-Reply-To: <20261217032833.1541166-1-dylanbhatch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217032833.1541166-1-dylanbhatch@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217032833.1541166-2-dylanbhatch@google.com>
-Subject: [PATCH v3 1/5] livepatch: Check old_func in klp_check_stack_func()
+Message-ID: <20261217032833.1541166-3-dylanbhatch@google.com>
+Subject: [PATCH v3 2/5] livepatch: Synchronize klp_sched_try_switch() with
+ module load/unload
 From: Dylan Hatch <dylanbhatch@google.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
 	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
@@ -97,90 +98,223 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis
 	Jiri Kosina <jikos@kernel.org>, Ian Rogers <irogers@google.com>, live-patching@vger.kernel.org, 
 	linux-pm@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
 	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Dylan Hatch <dylanbhatch@google.com>, Sashiko <sashiko-bot@kernel.org>
+	Dylan Hatch <dylanbhatch@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-During an unpatch or stacked/cumulative-replace transition, a task in
-the previous patch state calling a patched function enters the ftrace
-trampoline (ftrace_caller) and klp_ftrace_handler(). After
-klp_ftrace_handler() selects the previous state's target (func->new_func
-or prev->new_func) and writes it into ftrace_regs via
-ftrace_regs_set_instruction_pointer(), ftrace_test_recursion_unlock()
-re-enables preemption via preempt_enable_notrace().
+__klp_sched_try_switch() runs without klp_mutex and traverses
+klp_transition_patch->obj_list, obj->func_list, and the global non-RCU
+klp_ops list via klp_check_stack() -> klp_check_stack_func() ->
+klp_find_ops().
 
-On preemptible kernels, this can synchronously enter
-preempt_schedule_notrace() -> __schedule(SM_PREEMPT) (or an interrupt
-can trigger preempt_schedule_irq() in ftrace_caller before the return
-address slot is updated). Until ftrace_caller transfers control to the
-redirected target, the stack frame unwound by arch_stack_walk_reliable()
-still holds func->old_func + MCOUNT_INSN_SIZE rather than func->new_func
-or prev->new_func.
+Concurrently, klp_module_coming() and klp_module_going() mutate klp_ops
+and patched object state under klp_mutex alone while a transition is
+active:
+- klp_patch_func() links a newly allocated struct klp_ops onto klp_ops
+  before initializing and populating ops->func_stack, exposing a NULL
+  func_stack.next to lockless klp_find_ops() readers.
+- __klp_unpatch_object() unlinks and frees each function's klp_ops (and
+  sleeps in unregister_ftrace_function()) while obj->patched remains
+  true, causing concurrent or reentrant klp_check_stack_func() calls to
+  observe klp_find_ops() == NULL or traverse freed klp_ops entries.
+- klp_free_object_loaded() clears func->old_func while lockless readers
+  may still be inspecting the object.
 
-Because klp_check_stack_func() only checks stack entries against
-func->new_func (when unpatching) or prev->new_func (when patching over a
-stacked patch), klp_check_stack() misses the pending redirect and
-transitions the task while it is preempted off-CPU (via
-klp_try_switch_task()) or inside __schedule() (via
-klp_sched_try_switch()). When the task resumes, ftrace_caller jumps into
-the old state's function with task->patch_state already switched,
-breaking per-task consistency and allowing klp_complete_transition() and
-module unload to proceed before the task enters func->new_func.
+Fix these races by:
+- Initializing ops->func_stack and linking func->stack_node before
+  adding ops onto klp_ops in klp_patch_func().
+- Adding klp_resched_pause() and klp_resched_resume() helpers that
+  disable klp_sched_try_switch_key and run klp_synchronize_transition()
+  under klp_mutex, and invoking them lazily in klp_module_coming() and
+  klp_cleanup_module_patches_limited() whenever a loading or unloading
+  module matches a patched object during an active transition.
+- Ordering prior patch, object, and klp_ops updates with smp_wmb() in
+  klp_resched_enable() (pairing with smp_rmb() in
+  __klp_sched_try_switch()) so lockless readers on weakly-ordered
+  architectures built with !CONFIG_JUMP_LABEL cannot observe
+  klp_sched_try_switch_key enabled before the mutations are visible.
 
-Fix this by also checking func->old_func in klp_check_stack_func(). An
-unswitched task during unpatching or stacked patching cannot legitimately
-execute inside func->old_func's body, so seeing func->old_func on its
-stack indicates it is still inside ftrace_caller / klp_ftrace_handler()
-and must not be transitioned yet.
+This closes both the pre-existing cross-CPU race and same-task
+reentrancy when __klp_sched_try_switch() is enabled for non-freezable
+schedules and preemptions.
 
-Fixes: d83a7cb375ee ("livepatch: change to a per-task consistency model")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261125041900.3243569-1-dylanbhatch%40google.com?part=1
+Fixes: e3ff7c609f39 ("livepatch,sched: Add livepatch task switching to cond_resched()")
 Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
 ---
- kernel/livepatch/transition.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ kernel/livepatch/core.c       | 15 +++++++++++
+ kernel/livepatch/patch.c      |  3 +--
+ kernel/livepatch/transition.c | 48 +++++++++++++++++++++++++++++++----
+ kernel/livepatch/transition.h |  2 ++
+ 4 files changed, 61 insertions(+), 7 deletions(-)
 
-diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
-index 2351a19ac2a9e..22b2a81df3bd9 100644
---- a/kernel/livepatch/transition.c
-+++ b/kernel/livepatch/transition.c
-@@ -205,6 +205,8 @@ void klp_update_patch_state(struct task_struct *task)
- static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
- 				unsigned int nr_entries)
+diff --git a/kernel/livepatch/core.c b/kernel/livepatch/core.c
+index 517fe427ff92d..5e62bfe50c1a2 100644
+--- a/kernel/livepatch/core.c
++++ b/kernel/livepatch/core.c
+@@ -1252,6 +1252,7 @@ static void klp_cleanup_module_patches_limited(struct module *mod,
  {
-+	unsigned long old_addr = (unsigned long)func->old_func;
-+	unsigned long old_size = func->old_size;
- 	unsigned long func_addr, func_size, address;
- 	struct klp_ops *ops;
- 	int i;
-@@ -225,8 +227,8 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 	struct klp_patch *patch;
+ 	struct klp_object *obj;
++	bool paused = false;
  
- 		if (list_is_singular(&ops->func_stack)) {
- 			/* original function */
--			func_addr = (unsigned long)func->old_func;
--			func_size = func->old_size;
-+			func_addr = old_addr;
-+			func_size = old_size;
- 		} else {
- 			/* previously patched function */
- 			struct klp_func *prev;
-@@ -242,6 +244,16 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 	klp_for_each_patch(patch) {
+ 		if (patch == limit)
+@@ -1261,6 +1262,9 @@ static void klp_cleanup_module_patches_limited(struct module *mod,
+ 			if (!klp_is_module(obj) || strcmp(obj->name, mod->name))
+ 				continue;
  
- 		if (address >= func_addr && address < func_addr + func_size)
- 			return -EAGAIN;
++			if (!paused)
++				paused = klp_resched_pause();
 +
-+		/*
-+		 * A task preempted inside klp_ftrace_handler() or ftrace_caller
-+		 * before the return address slot is updated still has
-+		 * func->old_func on its stack even after
-+		 * ftrace_regs_set_instruction_pointer() redirected it to
-+		 * func->new_func (or prev->new_func).
-+		 */
-+		if (address >= old_addr && address < old_addr + old_size)
-+			return -EAGAIN;
+ 			if (patch != klp_transition_patch)
+ 				klp_pre_unpatch_callback(obj);
+ 
+@@ -1274,6 +1278,9 @@ static void klp_cleanup_module_patches_limited(struct module *mod,
+ 			break;
+ 		}
+ 	}
++
++	if (paused)
++		klp_resched_resume();
+ }
+ 
+ int klp_module_coming(struct module *mod)
+@@ -1281,6 +1288,7 @@ int klp_module_coming(struct module *mod)
+ 	int ret;
+ 	struct klp_patch *patch;
+ 	struct klp_object *obj;
++	bool paused = false;
+ 
+ 	if (WARN_ON(mod->state != MODULE_STATE_COMING))
+ 		return -EINVAL;
+@@ -1303,6 +1311,9 @@ int klp_module_coming(struct module *mod)
+ 			if (!klp_is_module(obj) || strcmp(obj->name, mod->name))
+ 				continue;
+ 
++			if (!paused)
++				paused = klp_resched_pause();
++
+ 			obj->mod = mod;
+ 
+ 			ret = klp_init_object_loaded(patch, obj);
+@@ -1338,6 +1349,8 @@ int klp_module_coming(struct module *mod)
+ 		}
  	}
  
++	if (paused)
++		klp_resched_resume();
+ 	mutex_unlock(&klp_mutex);
+ 
  	return 0;
+@@ -1352,6 +1365,8 @@ int klp_module_coming(struct module *mod)
+ 	mod->klp_alive = false;
+ 	obj->mod = NULL;
+ 	klp_cleanup_module_patches_limited(mod, patch);
++	if (paused)
++		klp_resched_resume();
+ 	mutex_unlock(&klp_mutex);
+ 
+ 	return ret;
+diff --git a/kernel/livepatch/patch.c b/kernel/livepatch/patch.c
+index 3f54a017bbf69..3e9b988934f08 100644
+--- a/kernel/livepatch/patch.c
++++ b/kernel/livepatch/patch.c
+@@ -191,10 +191,9 @@ static int klp_patch_func(struct klp_func *func)
+ 				  FTRACE_OPS_FL_IPMODIFY |
+ 				  FTRACE_OPS_FL_PERMANENT;
+ 
+-		list_add(&ops->node, &klp_ops);
+-
+ 		INIT_LIST_HEAD(&ops->func_stack);
+ 		list_add_rcu(&func->stack_node, &ops->func_stack);
++		list_add(&ops->node, &klp_ops);
+ 
+ 		ret = ftrace_set_filter_ip(&ops->fops, ftrace_loc, 0, 0);
+ 		if (ret) {
+diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
+index 22b2a81df3bd9..0ce6f89ae565f 100644
+--- a/kernel/livepatch/transition.c
++++ b/kernel/livepatch/transition.c
+@@ -34,7 +34,18 @@ static unsigned int klp_signals_cnt;
+ 
+ DEFINE_STATIC_KEY_FALSE(klp_sched_try_switch_key);
+ 
+-#define klp_resched_enable() static_branch_enable(&klp_sched_try_switch_key)
++static void klp_resched_enable(void)
++{
++	/*
++	 * Ensure prior updates to patch/object/func metadata and klp_ops are
++	 * visible before lockless readers observe klp_sched_try_switch_key
++	 * enabled (under !CONFIG_JUMP_LABEL, static_branch_enable() is an
++	 * unordered atomic_set()). Pairs with smp_rmb() in
++	 * __klp_sched_try_switch().
++	 */
++	smp_wmb();
++	static_branch_enable(&klp_sched_try_switch_key);
++}
+ #define klp_resched_disable() static_branch_disable(&klp_sched_try_switch_key)
+ 
+ /*
+@@ -74,6 +85,32 @@ static void klp_synchronize_transition(void)
+ 	schedule_on_each_cpu(klp_sync);
+ }
+ 
++/*
++ * Pause lockless __klp_sched_try_switch() readers while mutating klp_ops or
++ * patched object state under klp_mutex during an active transition.
++ *
++ * Returns true if switching was active and has been paused.
++ */
++bool klp_resched_pause(void)
++{
++	lockdep_assert_held(&klp_mutex);
++
++	if (!static_key_enabled(&klp_sched_try_switch_key))
++		return false;
++
++	klp_resched_disable();
++	klp_synchronize_transition();
++	return true;
++}
++
++void klp_resched_resume(void)
++{
++	lockdep_assert_held(&klp_mutex);
++
++	if (klp_transition_patch)
++		klp_resched_enable();
++}
++
+ /*
+  * The transition to the target patch state is complete.  Clean up the data
+  * structures.
+@@ -382,10 +419,11 @@ void __klp_sched_try_switch(void)
+ 		return;
+ 
+ 	/*
+-	 * Enforce the order of the TIF_PATCH_PENDING read above and the
+-	 * klp_target_state read in klp_try_switch_task().  The corresponding
+-	 * write barriers are in klp_init_transition() and
+-	 * klp_reverse_transition().
++	 * Enforce the order of the klp_sched_try_switch_key and
++	 * TIF_PATCH_PENDING reads above and the klp_target_state,
++	 * klp_transition_patch, and klp_ops reads in klp_try_switch_task().
++	 * The corresponding write barriers are in klp_init_transition(),
++	 * klp_reverse_transition(), and klp_resched_enable().
+ 	 */
+ 	smp_rmb();
+ 
+diff --git a/kernel/livepatch/transition.h b/kernel/livepatch/transition.h
+index 322db16233de1..0ba9aac34b27e 100644
+--- a/kernel/livepatch/transition.h
++++ b/kernel/livepatch/transition.h
+@@ -12,5 +12,7 @@ void klp_start_transition(void);
+ void klp_try_complete_transition(void);
+ void klp_reverse_transition(void);
+ void klp_force_transition(void);
++bool klp_resched_pause(void);
++void klp_resched_resume(void);
+ 
+ #endif /* _LIVEPATCH_TRANSITION_H */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
