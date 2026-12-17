@@ -1,114 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533940;
-	b=vPS5sjNVFOzpPB+bkS18UOk53HTWn9F14mgkxPRmAq4yznxkrvv3Zn9UN4p42YBm5pGD
-	 TW4SL3JVKSwENrYL1o0YKJnkw3OeJsX3EAAlP0zPMAJZR7lA6/lixgm7aNHH9dwMFtdyH
-	 2VBWUUJXXZiQhk+hA+NTUTI3Ka6Xjj5HWMrqSS593GW0Fti86KcGGKUkiKGYytL272+lt
-	 27+AHgKq5iY628WGVwD+pDpWnTI0RxbqEzlHsDlGkUBpUqQuqusD0CFJ8ety/PRvc5gKx
-	 y1hHZ4mgkpTk802+vUMg8ilj+XFl12Hjy4Cq6XjVxkzZdecT2VbIDtXX9/pLlUvLG0g==
+	t=1797533952;
+	b=5hrC4MIj456Ptjob2Ct1bLTIUAgDXQFMxwKBRQYSabrEyVV+l2G1WvoTwkmv4uZHd4Bc
+	 DsUOzT3J5zRikev0gA6K2hgHuM1jJDbJdz53TR/snE/A0JNGFRdDd/w3RdKgkXqh14SAY
+	 5UTKW2fjGEHs30Vp7eLm40m4Jd30YiCqQZEQ0+B+oQcWCs7lneMt2HybEIjrHJ98Gt/f7
+	 mPUv9tXNHzwhzF5J5W1DiHcWxv1/Yx1gLjeTBENhJLQ+U/pSUgNAaFvEIhUtfK9laZjlY
+	 hmyioeRYEt21wceH+Sspybtr7gkKKZRdOuusi0ecGn/d0QzVwBut0h1o/1AGALuo+mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533952;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=SpFBV2twe/B9dpauOgXPEC4ouYoklXCo5X3Fg5rDO6A=;
-	b=dIEBpPqR0/PdJN8HSHbVi3wIn3HbeBTdzUO4wt1nP6UnPF+vQ9BXfms41HfncsQJfBvd
-	 fibnUG5mVaBwBvO7GudKJGENBQ91U4v3tgYUevMeiN95SFWm/mX1D10UtJ6Oa+Sipcw0t
-	 ezRSEy68yIqNuiCUfGlyLCVeSc/Dwo9kLkzqHwR3wRADOhc4/BNwGO9WKH69BEfXfWKv8
-	 b8DAXSJWNHaB0bLScvo6//3n1i+LwmshH7o7d5mLWhMI9Tew7urPVcXnBxGg9lowWN0I5
-	 B3kuQyl/waANuxd4HDt2Nt5rWL2IyDK0YzSic6SL9T43rU7r0+jxVvnsjU7teNeMUyQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=YsTheFGcVML+iOD7tfoaQB4z08926GZaLRFvbq/po48=;
+	b=s61BqLoVwS7RMXDFsJGcacr5/zH10+nl1nz306MMYYZApAvQgtzapdDAJmcKCCpNmQap
+	 bNf6h3YdNAIWFaBKuo9JIYEF0eEJkrwh8dG89PP06bIyrT8rV/dE/GbX5nFr5wT/qbMKs
+	 x4h6RIKYLwn/3jq1UkDhFP8rjvlCZW8duUbnqMGlP7UsqRZX9yI2mroThhEqG6i00h6SG
+	 NCA5NtYnawBpECK5RXLUce0a+0puJBOu9OE2M8cRu9R6GtwSAGsQlVxxLkdp1zjhbFLjV
+	 n1WwWLXgdUq1mXHjGvY0H0ITRkoDcQI4+f2J7V/eEmSufz3nN0n13mUnvHRoc4EU0lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eohYoPgd;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SqlJ14db;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2A0606A6B6
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:58:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2A0606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C55606A336
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:59:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64C55606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eohYoPgd
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so4255ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:58:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SqlJ14db
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9245325b810so10202996d6.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:59:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797533939; x=1798138739; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SpFBV2twe/B9dpauOgXPEC4ouYoklXCo5X3Fg5rDO6A=;
-        b=eohYoPgdkK5NNAMXWwhoCTdLvu3eLXCHZTDmhvYt9oMEZIoaoWmyjN6VOcaSiF5f4e
-         zXtCLtF9nLaNXy9V8PkIGanO3sIgboIqqc39f9wKSQtwYhAbCbAhGxXFOVpyiBjSG5aD
-         viAIxV+xwDnLUXulJPq75BlpJ9hv64upsjkTeZ/tlPQZNdCIJi9X/L3PQtn+MSuAx/ha
-         Iz+hFDDRRpoyMQrGMhIm8bHTWlYyAGvEx8T+sAUungST5TKL5Em6F3IqcY76q9rTxS+0
-         XvjXG5R5vCHU/cACkW0wjzwS5ZZC2w/FntiXi/VouKgfyHzPx+wvTcQ04XYnRUxMnlSh
-         AkOw==
+        d=gourry.net; s=google; t=1797533951; x=1798138751; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YsTheFGcVML+iOD7tfoaQB4z08926GZaLRFvbq/po48=;
+        b=SqlJ14dbhZ/z+Bxhp6l7khC5mB854o8ey3LOmU4kU3PgnpdZ6bkqus+P91RhdTfYD+
+         p5A5h4jQhhn1qe/gBgPfTgx6YPUiXaHEz9xFB6kSUX81sRZM+BeRerv9iLBimV+YtwJC
+         5HxAn3R0Jb5vPwcdH3sP3lAkCPIit4IFjQlhjpauKOzTuw5md6958XbvmoM+vuVewnBI
+         fwwBVd7cBDXM480Ekq82fEl0KospwSqevjeXONOzdfrc0BSO/FWed+0A1wMEX3aTpSwa
+         MYImtDeZ7I7Rhrm3X+vRemdJGk59ZAY1WnCy2oTaWd4GszCW2pbz+XsO9IYTKLY7ElUQ
+         +ASA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533939; x=1798138739;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797533951; x=1798138751;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SpFBV2twe/B9dpauOgXPEC4ouYoklXCo5X3Fg5rDO6A=;
-        b=DMZFL8NMVwFkPchBO2jc1Xo1Vkkya1bvWY+XmuuJwU14aIsIcZE4L0lzUFMctnbGdh
-         QliqnonBAUBVJ5XSrxx7zh+XDlqkDnERMuj+kOx0LmZE2Jph7iOLS/UlaL8rwPKyMoey
-         xz8RSUAnGIlvTu3zd5wmnh/OshML+F50p+ITUYlHgUDrL01KDOCFDJB0bLrrqu8pv8ti
-         /YHdxpZyo2gGQs2ayGE1umauIdSsc3r6e+/5EQsQKGa0g59LSLdfAF3MSFTg17pnUorx
-         c8rz1gSVEkYV7Qxj67lAnGCp8boTZW6XR3t1vsufuhY642YMePJ4YnrNmetqku+SnlUH
-         EV6g==
-X-Forwarded-Encrypted: i=1; AL+hErEcav8u7kL4BxLnVoh0wxI5lneUfX9lurYk+fwlbLcMvN73oo9dEfNzVrc7Fnx6eO/gIApbSzuHwBjORcY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOoOKg5VdroG3dsXYzqoyZc5y7tXYeNB2aNX5ZJ+gHmJJ8toc6
-	QcpNdp3+tmGT4DONVfdD4cx7AikmMAM8nhQfaTKCzqtW4O7MnVf26eZMaTPi/qYSUQ==
-X-Gm-Gg: AZFdTZf/UhBZ92RqRQI+1INyiZxscaxShlAK6C5cVyKP0ut2gaHRpayA8onj6aNcNcC
-	AqNR0GddMd7fXmSAqMilYYmjVxbt3j0EJif+XceObKmeCCSQRwHMdYNAXya1L8Nei8Er+0/YqsB
-	sBTC1iQbazQMY7bciOZh1AttCd/L6bzEEUVKo+jDS6iLu7LdIcLcXwTO87Vn2L0XKa5ohWekh7n
-	uwi+PitWyjH/yUmhR/8ji0zgnKyS9Nbde1ZxbuhXfyDORZcXeGluHwe8zEwUtNrutV4UTzpoYm6
-	+5BFyRQBOOq8hlL9J0j3ldEbNcou6dE7yFxyggYxE2EuapZfeU/UWoqDYMoQWkgRhQl7c/nm89Q
-	juZbWCChRdjNOYF2noPkm+rvtvuuuAhr3fWoxXq0dqPWxf6sU7RYkQjymydiVnvr1wZtKgb4Suj
-	oQnoSjFbgZ+9I34/rXj2l5p4ft/iCsEJRuNuAFun13eL3FnGABMdTLokqJuy3nnFKXAHMJOPQtR
-	VUpZgqvLrkcaLgug4thrXOUSGVPQ6RVxYg7Rw4zUvBp00e0LxVhU50E8z2NxjaZXkzI43XPu32B
-	qkZJNYnUgn+mK1MacnejxN89yA5ceK2rNq68vUQputwoJeEiJDZnzIF/ad0MLi8kpCwVqwYVYga
-	J3xNItOQz7Fte8diG7AIGVXOHi8hdLv1803ryjRekkJFPmWBD3o8rYLMJ92kk74VGFGFkrvYDni
-	u7y6+JDCgEW2hYtSqyU/nveeMqrDILY9zOoukqkLWNYcTxTFca0KeWMU298ebJrGOAOEJyu1rjl
-	bXvBUFLnlV2vkB4PkudWQRmqU5pFJ/T4K71Zxww
-X-Received: by 2002:a17:902:db0a:b0:2e6:1735:f645 with SMTP id d9443c01a7336-2f568b792cbmr81785ad.4.1797533938473;
-        Thu, 17 Dec 2026 10:58:58 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78dfsm17991028a91.5.2026.12.17.10.58.56
+        bh=YsTheFGcVML+iOD7tfoaQB4z08926GZaLRFvbq/po48=;
+        b=yMRJpGYDTupHG+oFbHoH/lJDfx7wFR+Ygw7opyMJctf7iNTC4iJFNqo645mm5+dU7+
+         sg+/SgJUMY0EwGnHPO4dEzNs3hDyIJYh23rRMWKb5dEla6jFLlbCiT+oBgeMZBvDeJyu
+         CFvJqoE16kZyB29duuEDXMCIA4ocaALshkH7sD6w0RqqcyD9AshA9/JBRXCNVOzeXi6P
+         gNMYsRCKeXbuTXw4Dap5i/ySYURWFf5hR7J45TA77r/7+xy+8EbfSCr+AzlBdnb5fBoO
+         hgE3s3+QpLdARi/Z6Go2lAbxFbQ7r0jci4xesiQ/PGHg/F7373aXSkwSoMsk14o1n/K4
+         67Qw==
+X-Forwarded-Encrypted: i=1; AL+hErFG/MNjWY1TbG+pl1ExDra7tJU5kkc4tgfYnVRWRvBntIcEhhqrz0HhO+e26O9lSGfyAwucojeCh6fSz3c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvMLOblEJODlTjzZSuvK6VFKyINvC0uCAHrAyu5Cgi65ViXr8e
+	4PukYLo7yyv1aub22rrVfCH+GGQVzYDOAbBCDl8Kex/ZBp66vclaA5hn4o70ydSTthk=
+X-Gm-Gg: AZFdTZe8uj8aezV/mRnzcpBZTbtRI+e7cTKEaInpDuv22MThhL1B0iOptGVxUJOLGaO
+	7CWwCaEavSt6zX3YVRlL3zOV9uG0sGX1jicXt3dhgbkgNAY605OBwDz3JaWigVGK6Xg5/J8dJdW
+	GBCR3ZsyEGTnJF/oxW4DapG5dJrLoycNAA0engq/aq43ud21MDDOZ3lgf3HFxXaB29xaBPisGgy
+	CGDKdGc+3DcS/i9MVlwlKiB8DywOWP4bM+dR+66FwXA7r7T/WSTgE/wX6BKqwy/sWMhJb8VsyrT
+	Pfrs1v8uMAhlfl4CqMXPQwKG5gsj/rVrWCfunAn5iAIBw6VYxCY0hfC9HCsCcRKprxZJUARgiZ6
+	eC+SQk+KVm81qeAS3cOs10Ii0uXfV5qnyvU2jelitV619x6FDUFNusUrr2ke7WWddJeikCMT7/5
+	UCUiNCKGvtM5BnKIexjMfVmQQ5d/WoOO8/NauNz6fpkbFzCwMcnrqI3JH6imLiK1JOR46NcE6G6
+	tCeu3zzrDnTbwdOyf6/Vh3uQfGbWj9h3/HOroGPzgitzFjn0f2cT7oiphBqKfTiaSNOIL06nSqG
+	04D5I3lMlI3uaUk1i9umw/Qv4Xq1JJ4xnwxNXH/EW36gML3h8Nup4/ZSUKXEL9o7onean/N2xd/
+	k1bsxa6Vl+bhj9eWIauatDyccL9A=
+X-Received: by 2002:ad4:5ce7:0:b0:924:51c9:dbee with SMTP id 6a1803df08f44-924535fe240mr55923776d6.47.1797533951347;
+        Thu, 17 Dec 2026 10:59:11 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d3d17sm51488666d6.11.2026.12.17.10.59.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:58:57 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:58:54 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	Matt Gilbride <mattgilbride@google.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
-Message-ID: <ayQw7rksMt1TIcNl@google.com>
-References: <20261217-binder-batch3-2-functional-v1-20261212-v2-0-3508f53cb975@gmail.com>
- <20261217-binder-batch3-2-functional-v1-20261212-v2-1-3508f53cb975@gmail.com>
+        Thu, 17 Dec 2026 10:59:10 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,35 +89,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-binder-batch3-2-functional-v1-20261212-v2-1-3508f53cb975@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/6] mm/mempolicy: preserve the user mask when
+ rebinding preferred policies
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
+ Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, 
+ Wei Xu <weixugc@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ stable@vger.kernel.org
+In-Reply-To: <20261217124227.500509-11-joshua.hahnjy@gmail.com>
+References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
+ <20261211-mempolicy-fixes-v1-2-25d5529aa0d6@gourry.net>
+ <20261217124227.500509-11-joshua.hahnjy@gmail.com>
+Date: Thu, 17 Dec 2026 13:59:09 -0500
+Message-Id: <179753394975.2329398.4308574667562335915.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Thu, Dec 17, 2026 at 10:20:13AM +0800, Shengqiang Zeng wrote:
-> Rust Binder registers its filesystem as "binder", but sets s_magic to
-> RUST_BINDERFS_SUPER_MAGIC (0x6c6f6f71). The UAPI magic for binderfs is
-> BINDERFS_SUPER_MAGIC (0x6c6f6f70), which the C implementation used.
-> Consequently, statfs() and fstatfs() return an unexpected f_type for a
-> Rust binderfs mount, so userspace checking BINDERFS_SUPER_MAGIC cannot
-> recognize it.
+On 2026-12-17 04:43 -0800, Joshua Hahn wrote:
+> On Fri, Dec 11, 2026 at 11:38:38AM -0500, Gregory Price (Meta) wrote:
+> > After cpuset.mems changes, get_mempolicy() returns the cpuset mask
+> > instead of the application's saved mask for MPOL_PREFERRED and
+> > MPOL_PREFERRED_MANY with MPOL_F_STATIC_NODES or MPOL_F_RELATIVE_NODES.
+> > Rebinding overwrites the union containing that saved mask.
 > 
-> Use BINDERFS_SUPER_MAGIC for s_magic and remove the private definition.
-> The source already includes linux/magic.h.
-> 
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
-> ---
+> Wow, compared to the other fixes this ones seems to be pretty easy to
+> reproduce and also dangerous.
+>
 
-I don't recall the reason for a separate RUST_BINDERFS_SUPER_MAGIC.
-However, you are right that it might be problematic w.r.t. the uapi
-header definition and I agree with your fix too.
+eh, i wouldn't say particularly dangerous.
 
-I was trying to figure out if we would run into any issues by
-backporting this to stable branches where both the C and Rust versions
-of binderfs exist. However, upstream makes these two mutualy exclusive
-anyway so no problems that I can see.
+annoying enough for stable, but it's a pretty narrow bug that just
+causes some unintended imbalances / data outside the assigned set.
 
-LGTM,
+But this already happens with pagecache, so it's kind of just an
+inaccuracy more than anything.
 
-Acked-by: Carlos Llamas <cmllamas@google.com>
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
