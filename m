@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501857;
-	b=dx01rdraY14QWeMN1t9teWnOnmLP9NKeHohhhEVxV5ouoJ6SE5+XP41keZCX4CbsJHij
-	 q9MuPLqm1lWSY+IvdCgqqKAGn8LFhErTfPq3I5/oMvlHgstzg2CZnIy1xaPYmK1IUFHrX
-	 9e+vKASjjtHo5PAO0dUQywmuiPg8eTLmxrqm+7hsN792PMARo+n1/ikrnLN3owh5RuuG+
-	 F0tufR+vvlGF6S5KwtoPJD1+xGbOV4pw3AO53nsKwfgL3h7tUZzqdxvmR/rMP1aMbaXi5
-	 bOeMpdQJulPOycoQHLhQz4ak7x13k5T4o394nCl2ice8PBAkx/1by17j+QdYzANtwSQ==
+	t=1797501863;
+	b=c5X5kn63PS+y7dcB2OcSHj2YBBN4htCfBVwdN4XlHd0FgALD3H67HG51ythChz3gwbkX
+	 i5Olwy/wM7U9jeK/N7bvAZRFthFrT3pRqthmeMQMej2BayfNL3HUQ5u2MHL8u4QYbt56L
+	 fwAr6esbgMfuXX7QDQFJcahAcdgL25z2t2TBG30ZhftnWIjJrmBus3CdEeSNyec103U72
+	 WOBK/gre8qA/16pMQBLjlY7tCfShIq1HJdDoBZW6OPDBjFheCGLYkl21AC+C9QkQ8oONV
+	 l2nMX/OXpePP0rIaNv8iROVlso0ByEr8kXmaLq/gm/ldrdoJidfeuXoXdyarUa4ORvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501863;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
@@ -17,97 +17,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0HQ2GtmNYE0NwhFOiFQVMXFblXqFWP8a6dB7JDxRDaU=;
-	b=G7LTPCRl+Sov206ub0pVWyXJQFMhdPKEpzwLwB7TWxBINadZmXMsAVHfpXQQP74pcaJI
-	 tKTHbPhQZV9gDIsvkQiROsWOp3ok+17Ad+j5FW0vdWPO5AwSqtWfH1Bp5sh0C4sQXrZdj
-	 9hVvmRWAaApqHMmj/7u6G+IGAbuJkivl4Pm07fwyYGmjDIcMocVy/vZOtIAxrLsCEudMn
-	 AK8fvIN3ZUY/CUVIpif+FPYUAILoM2ivK2vZ0lJQdEFefyH0LV5sMYk3/IKtmx8e10fCB
-	 +36zOBQeLvczX07yzobo6Th+wEXNcuRagZXg3AxJloflJnwUQ2Fnpm0WnE5iDpWxlBA==
+	bh=GIsehe29b/ATyli5wGl6bzXolAXUefGdS+tqoIgfwH8=;
+	b=EAeVoWjPFB+4Zvikj186MYdmZfD89f7np9sLyhPv8nBn6Nm927/H5MQf6JMJNn5fvlqP
+	 e05Sk71/zT2I36Bmy4X/hAGLPZp54p8kFVs7q/UdiVqTXl3JD3S7Dh5RBRtwLr4ZZH7DN
+	 UDmtuRN1nC6C5uzW3POlBsAI5020ypm3NSuJmS/6nSUXhKceElx3OHyM/yfFVj6zPvoBC
+	 Ccaxy6Qa7CYPR47TETdCYDsogTEIVG//ZuCITO2vOxYn6QJO2zvXVlG1Zau8bKcNhsNJP
+	 Oi7xdXxImJssV0+iQplmjnisDqeXJjRGaNDBDBPb9PqTwGvF+yVb7gpY2gPAtWZw1bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CvWHWQ+0;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WvvfRIOr;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=diFmxz4T;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jES9wTxj;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD10606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD10606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C6A606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39C6A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CvWHWQ+0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WvvfRIOr
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=diFmxz4T;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jES9wTxj
 Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH9iSDY3859878
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:15 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH9iSDa3859878
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0HQ2GtmNYE0NwhFOiFQVMXFblXqFWP8a6dB7JDxRDaU=; b=CvWHWQ+086Ad/pIl
-	jo49+jf+V6C8qPqBsNoJsOVnuCjrsmMmMLsNVbIs7Oq6oAEtTjgz6aaan4vgHDxX
-	uRcKUcY4d6WjEvCVlxB+NBhAGclN1kI6XMfAX9+ZsnW4JOnuksWmY+oA3+nF0ycX
-	QT8Cw83YIHpbIwrKj3Cs0sORNGf8ysCHe5Yelh6A+R/A9koQhcHYnSbPusaAHZJe
-	wxS36+cJ/3N0OAKf+19gn6D1us0RUsgkFYlUnbk77gcqI4KElxWQ1uN9+p+YYv0R
-	trq+ULqb19JxLJuyzELues48nCA8yKuSRuKZ9LxY6pcXiMtZ93D2I2DAB5syylnX
-	tupZ5g==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdce837t-1
+	GIsehe29b/ATyli5wGl6bzXolAXUefGdS+tqoIgfwH8=; b=diFmxz4THeg95dm6
+	pyFLaoSRltVFg52eTqUz1rznWZXWBJkXC4ae8OLG01FYe7G9dpWKUB6Zb0Fhny92
+	xFjGBaZb3v44tRl/fpJ3Yp0iBCPXVNid5+1QNUYP2jMzFGIQbIDKgizk2TnOkq2m
+	ypyR5mNiR+eYKwLuZkWGkKX1yvY5Glz06Yizi/JoeFay2dOFsmljjXlaupTT9OtU
+	6Vk9lFf+m6BFtD5eiTGT7VkEaKtl87Mvbqp3pywb4t4rTChMXQRdFdaTf9LnZMJn
+	z21rjbVuNA2KbhSNmWuKRbV0VciU2XuzhPP+eLHjiIT4bBLjmuv/RscpXUfsjUER
+	MYWJrA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdce838b-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:14 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1a5506329so7194805ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:04:14 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:21 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f53b32627eso9057845ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:04:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797501854; x=1798106654; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797501860; x=1798106660; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0HQ2GtmNYE0NwhFOiFQVMXFblXqFWP8a6dB7JDxRDaU=;
-        b=WvvfRIOrQtD5WmOpKTbArDY9SbjOesSDKbRK+d373rNXvBUwYmMR1Vd1d3MUjneQQd
-         LrZL16E9kaX/xryha+VLpfgA8wEb5E5bs8+PmMObTdTR3Vy7b29cLmzn86QJuJyMbO6v
-         jg0AnoEfnFK6ngUGA7sX1OuOgyKEQgh6PWVAgww9fZT8NXjMDGCJ5wAkzJ99d+9SVBzz
-         Cz4ntTsmNKC6jyzzl9MVgODSIPCmnsPQXB3qN+s3ILk3ewvZIqchMJL7hF85iXKuDiwf
-         o/dZ2oujpVDaY3dJk76WFaaJc4ucl5AganVNMqtUDcSOlWFu4DvQtQiERMFeZ0qdGm/A
-         Fnnw==
+        bh=GIsehe29b/ATyli5wGl6bzXolAXUefGdS+tqoIgfwH8=;
+        b=jES9wTxjzFcjM2t+q9UkujEPhG21WucViYHHJIGLqbvh6IyFlQ92/9+g7qR5gJS8qZ
+         quTCqbDrU6IdLpZAU/Jfn/cYZQ9SSMEh/aw1aSJ1vhIsewFkaSUKr61UB6TJxqkr8ARq
+         9I59KZ9tzRFkDlnoaJAZ6ESS0LnodfuJfVnba63MYUyVp+EmXyLHYpm65o4DEV2k4xQB
+         SZGYHuq8KVcFLutN4Kkx29bf+FCPnWc6Ld1Gj7GYDl/MbUR3ONAVbDtlDzM5Jhj8t5ns
+         ahi+9chh89C6LD761DpNMXgv2muJ/VwiwwainlHbTnPUN8PEuxOTN1YxwgeyrQeBru1Y
+         s4tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797501854; x=1798106654;
+        d=1e100.net; s=20260707; t=1797501860; x=1798106660;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0HQ2GtmNYE0NwhFOiFQVMXFblXqFWP8a6dB7JDxRDaU=;
-        b=xjLP2h44A3jVM5DPAOrnnpa7FyBPKDSvTLgTO/pdqtNRELMFa4mJoK22kr6ZlI5FcB
-         52Tph+tLn7byjQmPtAxniJnr0wHDpsz4IiOCztwEnQfsNDmF+2O5jCyxtn7eirA/C0we
-         zofHSlqDCoNbJu7uOJhSY+6rVZKHFySCg+1rqls+dqQKhz6JifSYRYvuFBd3bOp4+srz
-         9Ln901RN/phm1GAY2Cg919qfZoYfCR4CfATzBDWZk6dv1OXtmwwWX9slN3m+vUEhsMey
-         oeEV+egNrWbPQTCDQQ/4xtiP4YXc8ExMQ1JZdrZQzrPrgRtF5TG7HJBnwjdxL/9vOAV4
-         Td8w==
-X-Forwarded-Encrypted: i=1; AL+hErEQeNj2tChNKGkMbhQ1oH+HnwlXW94apJe+39kKxNl5ykEQ0b+DGwcKZBgwNUljQfc/DND/La5wfbcH9vs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpci7WxA0EPGmwNZkJnQz9ONKJdwYqey03Q0teF2KdZI0tI7mA
-	8qP4JwQOHajlWXwF1XsvXWaAxCUFsFxsXSgwFOttt+IBYu5nKWUAeI0Rj/E+yD4iEagkQZOWHM3
-	cCuFyAepvEN2A/93rsV9KMxXunfzySWEBvrasZ/T+RruF+p/orDWh3oLqnF3xxAF/Uro=
-X-Gm-Gg: AZFdTZdyT/Pf5tpysh7K6qS4gSSdQPjjg2vLsgMPghIFb027wYSDEpGPqwxzIKTJEUA
-	SfChuaw322C8ayNg41jSCjwgUjgOcL2QpLbDcRcYgelXmU9EZNiJTRUKQ+nMFbSKOrfEZrQTHEM
-	wGPnuguCR0+63mfkWBm+cL5nYTihjHG7sFye1opQxk8f0NE5b1K5NNpvphnNa9G5TxNIupOEfAH
-	m3wGuv2HiDSnPqhZ8/GRJ0UslPZvW8ViHOD4Tl0jONHyaeFku7BLpotFruNUS+k9mDaGn1chp00
-	gk2Sz3aH+/0n0kQSU82dldxsXRWIX35zPZymOdeUtTLE33guZwdAG1K6Euk6QnrJwU0Skc4QRK5
-	CoEMtRdmZIVUftOYmmP+hCSRTmj+Sej73/JD2thiAP8P0GDzUils76aZGFlS5w27p/UDjL2UFYG
-	y2V/m9w1iJY0dGyh73FXkDnxrXvXyABl1WUXAMVmq/7Zu0ZoYJyw==
-X-Received: by 2002:a17:902:fc8f:b0:2f0:446a:dd3 with SMTP id d9443c01a7336-2f548eb836amr10938705ad.37.1797501853729;
-        Thu, 17 Dec 2026 02:04:13 -0800 (PST)
-X-Received: by 2002:a17:902:fc8f:b0:2f0:446a:dd3 with SMTP id d9443c01a7336-2f548eb836amr10938445ad.37.1797501853159;
-        Thu, 17 Dec 2026 02:04:13 -0800 (PST)
+        bh=GIsehe29b/ATyli5wGl6bzXolAXUefGdS+tqoIgfwH8=;
+        b=f0IRhFth9gWsTTw5VM+FfeHPTLwu0V0UBd+X3r8godaZdZwlQNng4E/gbwE6Qhrch8
+         QSdfDm/l463tHFBrXmRBgeWEmxSjYS8Q/NkL80Ve/aSfhdMDRqpBzu7UMaONNIIDZUM4
+         TtlAIDbtIR/3HzGD9GI+BCB+QXY6ZPKEo8WFtFUMwR+HjthWgrGfRUj5hbD0T6gTCuJ0
+         uM2CKltGt6yOQVFz8aApxOZgjx6dY5UMelGXMfhgE5CsRMVLszaeixehwOPLcwMUpQTa
+         LqsXI2ZXwmJUdp5SOqXQRGDQY3CRuYyRcPrxVjTHyFezS6k7BrNw8Ze8r/4OwH7WR2X7
+         h11Q==
+X-Forwarded-Encrypted: i=1; AL+hErHVMj/7AJcrRc2VAWR9DafFSVElK3wIiMHEIRLtQpp4X4CSR/vjCKnBUuKQ1cUjB6eDirxcY1uSMzraSc0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkuOescQksVff03j9xckWwF9TRpiY6OMWN1G7RAvunGdtTTt7j
+	LUKihM8FwZqd4E12sKOhdJlN+WQZQWQpm3HnfxO6qRrOg5PWMcQ/R4LaKUEwi9KS8bP1TfT+O4t
+	UbM7ptXNJnDDBfCX/I2Aq92LyOsd0SU3AAHe5+63zxl1w3hvFde+sgXLmFogWwm7YmfQ=
+X-Gm-Gg: AZFdTZcVBYKaH3XXO4oYFQ9iA6PNQiZRzezWrDNcjxvcEfjO9bqBy/Fl1fxgLC9dowN
+	TSbXQjYPkpG24TMhWpk33Y96UVgior40Yacbanhm5ebhK4bpyeKA9cY2tD3yI9P7F6qgDgoPVes
+	RwXmDfDJXJKozoLqNOV+i+el2+HZxDFtb2VDe/V+VssoqtoHwFVQg0xu0HIjsXns9b9OpWq1G0M
+	oCjqKfwy81rF5m6MgSJnMq/hiEGIc6rLwBaKEmEX/7Iza4m/LD+9MzjljaV8ehlE4hfWKoMI0Op
+	+0sriHalTt6qxKWb0YCd9sQxWrjqQfUC/CyDCU7UmRJpPNlh3bHCVdZoE6B5vv40Vp1tUrc3D8x
+	dELHEsOrOWAOaHmB2LDG0FmZ7j1ogDkfntCSfdCXVmGz+nSZBWmFAPRJwbcDRD9XAEobSOgYT8Y
+	nqfmwXXZSDqrE/yqUSclmWJlesQbX4dPQAN01mPJqwMUPDdF8Gjg==
+X-Received: by 2002:a17:903:3202:b0:2ed:3e3d:f0ea with SMTP id d9443c01a7336-2f548b6eafcmr13252815ad.20.1797501859873;
+        Thu, 17 Dec 2026 02:04:19 -0800 (PST)
+X-Received: by 2002:a17:903:3202:b0:2ed:3e3d:f0ea with SMTP id d9443c01a7336-2f548b6eafcmr13252295ad.20.1797501859305;
+        Thu, 17 Dec 2026 02:04:19 -0800 (PST)
 Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm71826335ad.9.2026.12.17.02.04.06
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm71826335ad.9.2026.12.17.02.04.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:04:12 -0800 (PST)
+        Thu, 17 Dec 2026 02:04:18 -0800 (PST)
 From: Jie Gan <jie.gan@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 18:03:25 +0800
-Subject: [PATCH v27 2/8] coresight: tmc: add create/clean functions for
- etr_buf_list
+Date: Thu, 17 Dec 2026 18:03:26 +0800
+Subject: [PATCH v27 3/8] coresight: tmc: add a function to switch the ETR
+ to a free etr_buf
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-enable-byte-cntr-for-ctcu-v27-2-a74e60dc9011@oss.qualcomm.com>
+Message-Id: <20261217-enable-byte-cntr-for-ctcu-v27-3-a74e60dc9011@oss.qualcomm.com>
 References: <20261217-enable-byte-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com>
 In-Reply-To: <20261217-enable-byte-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
@@ -139,32 +139,32 @@ Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
         linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797501831; l=11459;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797501831; l=5421;
  i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=s4crGCpXF4sf2+elgOQIGdue0hTRhVgIAAghFwd12yU=;
- b=6mzWKQaGveDRROsofb8px8RtUjtIxOnxoff4whSHB96ShRS51k5ickulznS6EI54579Ghc5cs
- z2t4BvtwWUSBmQda6PpXNroigxcQ/R2WLOf4uANuWdyrqg5A+ANzffZ
+ bh=KdXOPcT2ivXRZBRTwfKZObPBqfGraByTfbLAug+mEEs=;
+ b=/MSwxxqVzmWNlg5z+DUkCYU4YPimsugMxnDmt1ETbhApBfmpvWcK3cH6+iX0NXu2qeU8tErl/
+ WCsXXGygBSYAIvsmCv4yaHXRpvVuP89GPXzET+mw655ykMOnhf2WkVk
 X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
  pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b23b39f cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b23b3a5 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=XrOnqjNa2oMXnLqE:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=OORY7ou7Mq13ynqxED8A:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-ORIG-GUID: nbI4FWS243YTnXS6Xjyk_rIu9pNaW3r6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX2S06RY2jhXt4
- 3miSFjbDzUorl5s257DVK4ROMCDlHcAydsa+8Pd+90zNl0X7+n4q2Qa9DRx5yTCp5zalhksyWgN
- cZ31EfT5ImiwkH5Rdq3TTh3ED6bW6nI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX2NpkCJWvqLey
- S5m6SkYfbZpX2/6Zvu3jf67YzPZuJrhtVUO6Md5E3a4HaXPjTVEXOcDMHLrAj7gpoaq3KP4kO2I
- j98bKXpnB6KTaDnvU6PDhsbHh6SYmCFqP+1vcmxCCNqUkXjsGwyg6a5dYmC35nQ8nPvrMpI5orl
- vrixnx1btsFw5fQXS2vMu+7uD6akmKAEiZLRXkt7i0SK1d2MWTXqOtSpPKJKYBHSAOtVxGRxhDl
- dYKBWOsJeTbKAv46ZpYpJncYuAw67qwLO5jQwGqVm18qAV9u+pK9wMREOabvPjipsgLIBpM1Rgq
- mjYxrDGcclmgQO4a7Ij8BbTkslpeK5J88pwWqWq53oLFbBN5JM/qMEFyOX3hzsAU1ChTzZqE3rV
- XGSddH9nCf2tRG1JzVzf/dTFrGCQz5Wsc3CoOYnVQITQG15DGIZfP/n//C0bCKseDGwOhdxrciT
- D0s5ff+04WM95chrncg==
-X-Proofpoint-GUID: nbI4FWS243YTnXS6Xjyk_rIu9pNaW3r6
+ a=EUspDBNiAAAA:8 a=tEQTSB5ESnbNSym9-dkA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-ORIG-GUID: NH6vglrQtTHh0E4snry3oTZMGsO2QzpH
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX5K3YMpXC2u6n
+ yy8IS76/ZFLCHI30or1SXZPkCCgKArj2MzLQP1qagp+4EWkk/UBsRQ+ZKwYWEw004sJHhRWVHMy
+ wvvUGgXEd+0LrO0XK+aTPsB66e1MwSk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfXwmCnnQPBgpaV
+ +xPXakJ8Dgsa/tp0G2AwwiAgHfb+GEfUhcN33/qw/QmbzdbncP9LOWjKHjbqZKn+4z4dVS4yPyc
+ VOxx2Tj5fBvfjAl6NW1/ktXGowu2EQLPGbulegk31VYj8P5HXddwalQuqUt4ilwjARqpLqW4lo7
+ m8fqCwtezgwr+C0rdsJprQ3lI7YvWLjIej+RGnzFT8GVu2jiLotFk/wY3xzlmWt1F7H/1tQiSdP
+ oxx2/ekhlC1Vvjw30WnNOJ1Xs1sKFSKig9xOGoZ1RNHbZkXcwXGpwlbAByU0QRgwFsADEo+RHXZ
+ +ADFF73dAGan1ozC140uUlAt+giiThFVsYL7TG2xkd3vKxgsP1+P4dWpSOK44MMODhj/VHkbdI3
+ QI3uGKRD4QGCHfueoCedXxpbMQJtI8durUe29npfnzbk/qLRytfRSb5+nEKuvHQa6CEWj+d33MQ
+ naggt1p/DHZfy4XWupQ==
+X-Proofpoint-GUID: NH6vglrQtTHh0E4snry3oTZMGsO2QzpH
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
@@ -175,314 +175,145 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612170039
 
-Introduce functions for creating and inserting or removing the
-etr_buf_node to/from the etr_buf_list.
+Add tmc_etr_switch_buf_node() to switch the ETR to a free etr_buf of the
+etr_buf_list without disabling the sink. It returns the node of the
+switched out etr_buf, so its synced data can be read while the ETR keeps
+tracing into the new one.
 
-The byte-cntr functionality requires two etr_buf to receive trace data.
-The active etr_buf collects the trace data from source device, while the
-byte-cntr reading function accesses the deactivated etr_buf after it
-has been filled and synced, transferring data to the userspace.
+Stopping the ETR, swapping the etr_buf and restarting the ETR have to be
+done in one critical section. Otherwise tmc_disable_etr_sink() can run
+in between and leave drvdata->etr_buf out of sync with the hardware.
+Provide the sequence as a TMC helper, so callers don't need to know
+about the locking of the ETR state.
 
-Reviewed-by: Mike Leach <mike.leach@arm.com>
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
- drivers/hwtracing/coresight/coresight-tmc-core.c |   1 +
- drivers/hwtracing/coresight/coresight-tmc-etr.c  | 206 ++++++++++++++++++++++-
- drivers/hwtracing/coresight/coresight-tmc.h      |  20 +++
- 3 files changed, 225 insertions(+), 2 deletions(-)
+ drivers/hwtracing/coresight/coresight-tmc-etr.c | 74 ++++++++++++++++++++++++-
+ drivers/hwtracing/coresight/coresight-tmc.h     |  4 ++
+ 2 files changed, 77 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index 0ef4b817b297..dcb2103bdecb 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -835,6 +835,7 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 		idr_init(&drvdata->idr);
- 		mutex_init(&drvdata->idr_mutex);
- 		dev_list = "tmc_etr";
-+		INIT_LIST_HEAD(&drvdata->etr_buf_list);
- 		break;
- 	case TMC_CONFIG_TYPE_ETF:
- 		desc.groups = coresight_etf_groups;
 diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-index 361a433e6f0c..c32cec14477d 100644
+index c32cec14477d..12384109fbda 100644
 --- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
 +++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-@@ -1268,7 +1268,9 @@ static struct etr_buf *tmc_etr_get_sysfs_buffer(struct coresight_device *csdev)
- 		raw_spin_lock_irqsave(&drvdata->spinlock, flags);
- 	}
+@@ -1224,6 +1224,76 @@ static void __tmc_etr_disable_hw(struct tmc_drvdata *drvdata)
  
--	if (drvdata->reading || coresight_get_mode(csdev) == CS_MODE_PERF) {
-+	/* The sysfs_buf is owned by the etr_buf_list, don't replace it */
-+	if (drvdata->reading || coresight_get_mode(csdev) == CS_MODE_PERF ||
-+	    !list_empty(&drvdata->etr_buf_list)) {
- 		ret = -EBUSY;
- 		goto out;
- 	}
-@@ -1918,6 +1920,205 @@ const struct coresight_ops tmc_etr_cs_ops = {
- 	.panic_ops	= &tmc_etr_sync_ops,
- };
+ }
  
-+/* Free the buffers owned by the nodes of a list, and the array of the nodes */
-+static void tmc_etr_free_buf_nodes(struct list_head *head,
-+				   struct etr_buf_node *nodes)
-+{
-+	struct etr_buf_node *nd, *next;
-+
-+	list_for_each_entry_safe(nd, next, head, link) {
-+		list_del(&nd->link);
-+		/* The buffer is NULL if the node doesn't own one, which is ignored */
-+		tmc_etr_free_sysfs_buf(nd->sysfs_buf);
-+	}
-+	kfree(nodes);
-+}
-+
 +/**
-+ * tmc_clean_etr_buf_list - clean the etr_buf_list.
-+ * @drvdata:	driver data of the TMC device.
++ * tmc_etr_switch_buf_node - switch the ETR to a free buffer of the etr_buf_list.
++ * @drvdata:	drvdata of the TMC device.
 + *
-+ * Remove all nodes from @drvdata->etr_buf_list and free their buffers.
-+ * If a node holds the live sysfs_buf and the sink is enabled in sysfs mode, the
-+ * node is removed but the buffer is not freed; ownership stays with
-+ * drvdata->sysfs_buf.
++ * Stop the ETR, hand over the current buffer for reading, switch to a free
++ * buffer and restart the ETR. All of this is done with @drvdata->spinlock held,
++ * so it can't race with the sink disable path.
 + *
-+ * Locking: must not be called with @drvdata->spinlock held. The spinlock is
-+ * taken internally to serialise the @drvdata->sysfs_buf accesses and the
-+ * removal of the nodes against the ETR sink enable/disable paths and the
-+ * generic sysfs read. There must be only one owner of the list at a time.
-+ * Must be called from process context: buffers are freed with the lock
-+ * released.
++ * Return: the node of the switched out buffer, or NULL if the sink isn't in
++ * sysfs mode or has been shut down, there is no free buffer, or the ETR fails
++ * to restart. The ETR is left untouched in the first two cases. If the ETR
++ * fails to restart, the switched out buffer is kept as the current one.
 + */
-+void tmc_clean_etr_buf_list(struct tmc_drvdata *drvdata)
++struct etr_buf_node *tmc_etr_switch_buf_node(struct tmc_drvdata *drvdata)
 +{
-+	struct etr_buf_node *nd, *next, *nodes;
-+	LIST_HEAD(free_list);
++	struct etr_buf_node *nd, *curr_node = NULL, *picked_node = NULL;
 +	unsigned long flags;
 +
 +	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-+	list_for_each_entry_safe(nd, next, &drvdata->etr_buf_list, link) {
-+		if (nd->sysfs_buf == drvdata->sysfs_buf) {
-+			if (coresight_get_mode(drvdata->csdev) == CS_MODE_SYSFS)
-+				/*
-+				 * The sink is still enabled in sysfs mode. Keep
-+				 * the live buffer owned by drvdata->sysfs_buf
-+				 * and only drop the list's reference to it.
-+				 */
-+				nd->sysfs_buf = NULL;
-+			else
-+				/* Free the buffer below through nd->sysfs_buf */
-+				drvdata->sysfs_buf = NULL;
-+		}
-+		list_move_tail(&nd->link, &free_list);
-+	}
-+	nodes = drvdata->etr_buf_nodes;
-+	drvdata->etr_buf_nodes = NULL;
-+	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-+
-+	/* Free the buffers and the nodes out of the lock */
-+	tmc_etr_free_buf_nodes(&free_list, nodes);
-+}
-+EXPORT_SYMBOL_GPL(tmc_clean_etr_buf_list);
-+
-+/*
-+ * Check whether the live sysfs_buf can be wrapped into the etr_buf_list.
-+ * Must be called with @drvdata->spinlock held.
-+ */
-+static int tmc_etr_check_live_buf(struct tmc_drvdata *drvdata)
-+{
 +	/*
-+	 * The sysfs_buf is in use by a sysfs read session, or the list is owned
-+	 * by another session.
-+	 */
-+	if (drvdata->reading || !list_empty(&drvdata->etr_buf_list))
-+		return -EBUSY;
-+
-+	/*
-+	 * The sink enable path reuses or frees the sysfs_buf of a sink which
-+	 * isn't enabled, so only wrap it while the sink is enabled in sysfs mode.
-+	 * The mode of the buffer may have been changed since the sink was enabled.
++	 * tmc_shutdown() stops the ETR and resets drvdata->etr_buf with the mode
++	 * left as sysfs, don't sync or restart it then.
 +	 */
 +	if (coresight_get_mode(drvdata->csdev) != CS_MODE_SYSFS ||
-+	    !drvdata->sysfs_buf || drvdata->sysfs_buf->mode == ETR_MODE_RESRV ||
-+	    drvdata->sysfs_buf->mode == ETR_MODE_CATU)
-+		return -EINVAL;
++	    drvdata->etr_buf != drvdata->sysfs_buf)
++		goto out;
 +
-+	return 0;
-+}
-+
-+/**
-+ * tmc_create_etr_buf_list - create a list to manage the etr_buf_node.
-+ * @drvdata:	driver data of the TMC device.
-+ * @num_nodes:	number of nodes want to create with the list.
-+ *
-+ * The nodes are allocated at once and the buffers are allocated first, and
-+ * added to the list in one critical section once the state of the sink is
-+ * checked again, so @drvdata is not touched on failure. The live sysfs_buf of
-+ * the sink is wrapped into the first node to preserve the captured trace data,
-+ * and the buffers are allocated with the size of it.
-+ *
-+ * Locking: must not be called with @drvdata->spinlock held. The spinlock is
-+ * taken internally to serialise the @drvdata->sysfs_buf accesses and every
-+ * update of @drvdata->etr_buf_list against the ETR sink enable/disable paths
-+ * and the generic sysfs read. There must be only one owner of the list at a
-+ * time. Must be called from process context: buffers and nodes are allocated
-+ * with the lock released.
-+ *
-+ * Return: 0 upon success, else the error number: -EBUSY if a generic sysfs
-+ * read is in progress or the list exists, -EINVAL if the sink is not enabled
-+ * in sysfs mode, its buffer was replaced or a buffer is of the reserved or the
-+ * CATU buffer mode, or the error of the allocation.
-+ */
-+int tmc_create_etr_buf_list(struct tmc_drvdata *drvdata, int num_nodes)
-+{
-+	struct etr_buf_node *nodes;
-+	struct etr_buf *sysfs_buf;
-+	enum etr_mode etr_mode;
-+	LIST_HEAD(new_list);
-+	unsigned long flags;
-+	size_t size;
-+	int i, ret;
-+
-+	/* We don't need a list if there is only one node */
-+	if (num_nodes < 2)
-+		return -EINVAL;
-+
-+	/*
-+	 * All the etr_buf of the reserved mode are mapped to the same reserved
-+	 * region, and the CATU only translates the etr_buf of the CATU mode it
-+	 * is enabled with when the path is enabled, so neither can be used as
-+	 * separate buffers of the list.
-+	 */
-+	etr_mode = READ_ONCE(drvdata->etr_mode);
-+	if (etr_mode == ETR_MODE_RESRV || etr_mode == ETR_MODE_CATU)
-+		return -EINVAL;
-+
-+	/* Keep the buffers of the list in the size of the live one */
-+	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-+	ret = tmc_etr_check_live_buf(drvdata);
-+	if (!ret)
-+		size = drvdata->sysfs_buf->size;
-+	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-+	if (ret)
-+		return ret;
-+
-+	/* We know the number of the nodes, allocate them at once */
-+	nodes = kzalloc_objs(*nodes, num_nodes, GFP_KERNEL);
-+	if (!nodes)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < num_nodes; i++) {
-+		nodes[i].free = true;
-+		list_add_tail(&nodes[i].link, &new_list);
++	list_for_each_entry(nd, &drvdata->etr_buf_list, link) {
++		if (nd->sysfs_buf == drvdata->sysfs_buf)
++			curr_node = nd;
++		else if (!picked_node && nd->free && !nd->reading)
++			picked_node = nd;
 +	}
 +
-+	/* The first node is for the live sysfs_buf */
-+	for (i = 1; i < num_nodes; i++) {
-+		/* Allocate the buffer with the lock released */
-+		sysfs_buf = tmc_alloc_etr_buf(drvdata, size, 0, cpu_to_node(0), NULL);
-+		if (IS_ERR(sysfs_buf)) {
-+			ret = PTR_ERR(sysfs_buf);
-+			goto err_free;
-+		}
++	if (!curr_node || !picked_node) {
++		curr_node = NULL;
++		goto out;
++	}
 +
-+		nodes[i].sysfs_buf = sysfs_buf;
++	__tmc_etr_disable_hw(drvdata);
++
++	/* The switched out buffer is free again once it has been read */
++	curr_node->free = true;
++	curr_node->pos = 0;
++	curr_node->reading = true;
++	picked_node->free = false;
++	drvdata->sysfs_buf = picked_node->sysfs_buf;
++	drvdata->etr_buf = picked_node->sysfs_buf;
++
++	if (__tmc_etr_enable_hw(drvdata)) {
++		dev_err(&drvdata->csdev->dev, "Failed to restart the ETR\n");
 +		/*
-+		 * The buffer mode may have been changed, or the CATU mode may
-+		 * have been used as a fallback.
++		 * The ETR is not programmed with the picked buffer, and it may
++		 * retain the pointers of the switched out one. Keep using the
++		 * switched out buffer, so a later sync matches the hardware.
 +		 */
-+		if (sysfs_buf->mode == ETR_MODE_RESRV ||
-+		    sysfs_buf->mode == ETR_MODE_CATU) {
-+			ret = -EINVAL;
-+			goto err_free;
-+		}
++		picked_node->free = true;
++		curr_node->free = false;
++		curr_node->reading = false;
++		drvdata->sysfs_buf = curr_node->sysfs_buf;
++		drvdata->etr_buf = curr_node->sysfs_buf;
++		curr_node = NULL;
 +	}
-+
-+	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-+	/* The sink may have been disabled or its buffer replaced meanwhile */
-+	ret = tmc_etr_check_live_buf(drvdata);
-+	if (!ret && drvdata->sysfs_buf->size != size)
-+		ret = -EINVAL;
-+	if (ret)
-+		goto err_unlock;
-+
-+	nodes[0].sysfs_buf = drvdata->sysfs_buf;
-+	nodes[0].free = false;
-+	list_splice_tail_init(&new_list, &drvdata->etr_buf_list);
-+	drvdata->etr_buf_nodes = nodes;
++out:
 +	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
 +
-+	return 0;
-+
-+err_unlock:
-+	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-+err_free:
-+	tmc_etr_free_buf_nodes(&new_list, nodes);
-+
-+	return ret;
++	return curr_node;
 +}
-+EXPORT_SYMBOL_GPL(tmc_create_etr_buf_list);
++EXPORT_SYMBOL_GPL(tmc_etr_switch_buf_node);
 +
- int tmc_read_prepare_etr(struct tmc_drvdata *drvdata)
+ void tmc_etr_disable_hw(struct tmc_drvdata *drvdata)
  {
- 	int ret = 0;
-@@ -1928,7 +2129,8 @@ int tmc_read_prepare_etr(struct tmc_drvdata *drvdata)
- 		return -EINVAL;
- 
- 	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
--	if (drvdata->reading) {
-+	/* The sysfs_buf is owned by the etr_buf_list */
-+	if (drvdata->reading || !list_empty(&drvdata->etr_buf_list)) {
- 		ret = -EBUSY;
- 		goto out;
+ 	__tmc_etr_disable_hw(drvdata);
+@@ -1286,12 +1356,14 @@ static struct etr_buf *tmc_etr_get_sysfs_buffer(struct coresight_device *csdev)
  	}
+ 
+ out:
++	/* byte-cntr switches drvdata->sysfs_buf with the lock held */
++	sysfs_buf = drvdata->sysfs_buf;
+ 	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
+ 
+ 	/* Free memory outside the spinlock if need be */
+ 	if (free_buf)
+ 		tmc_etr_free_sysfs_buf(free_buf);
+-	return ret ? ERR_PTR(ret) : drvdata->sysfs_buf;
++	return ret ? ERR_PTR(ret) : sysfs_buf;
+ }
+ 
+ static int tmc_enable_etr_sink_sysfs(struct coresight_device *csdev)
 diff --git a/drivers/hwtracing/coresight/coresight-tmc.h b/drivers/hwtracing/coresight/coresight-tmc.h
-index 319a354ede9f..ff2dbd85415e 100644
+index ff2dbd85415e..917f88ccc00c 100644
 --- a/drivers/hwtracing/coresight/coresight-tmc.h
 +++ b/drivers/hwtracing/coresight/coresight-tmc.h
-@@ -208,6 +208,20 @@ struct tmc_resrv_buf {
- 	s64		len;
- };
- 
-+/**
-+ * struct etr_buf_node - node of the etr_buf_list
-+ * @sysfs_buf:	Allocated sysfs_buf.
-+ * @free:	Indicates whether the buffer is free to choose.
-+ * @pos:	Offset to the start of the buffer.
-+ * @link:	list_head of the node.
-+ */
-+struct etr_buf_node {
-+	struct etr_buf		*sysfs_buf;
-+	bool			free;
-+	loff_t			pos;
-+	struct list_head	link;
-+};
-+
- /**
-  * struct tmc_drvdata - specifics associated to an TMC component
-  * @atclk:	optional clock for the core parts of the TMC.
-@@ -245,6 +259,8 @@ struct tmc_resrv_buf {
-  *		(after crash) by default.
-  * @crash_mdata: Reserved memory for storing tmc crash metadata.
-  *		 Used by ETR/ETF.
-+ * @etr_buf_list: List that is used to manage allocated etr_buf.
-+ * @etr_buf_nodes: Array of the nodes of @etr_buf_list, allocated at once.
+@@ -212,12 +212,15 @@ struct tmc_resrv_buf {
+  * struct etr_buf_node - node of the etr_buf_list
+  * @sysfs_buf:	Allocated sysfs_buf.
+  * @free:	Indicates whether the buffer is free to choose.
++ * @reading:	Indicates the buffer attached to the node is being read by
++ *		the user.
+  * @pos:	Offset to the start of the buffer.
+  * @link:	list_head of the node.
   */
- struct tmc_drvdata {
- 	struct clk		*atclk;
-@@ -275,6 +291,8 @@ struct tmc_drvdata {
- 	struct etr_buf		*perf_buf;
- 	struct tmc_resrv_buf	resrv_buf;
- 	struct tmc_resrv_buf	crash_mdata;
-+	struct list_head        etr_buf_list;
-+	struct etr_buf_node	*etr_buf_nodes;
+ struct etr_buf_node {
+ 	struct etr_buf		*sysfs_buf;
+ 	bool			free;
++	bool			reading;
+ 	loff_t			pos;
+ 	struct list_head	link;
  };
- 
- struct etr_buf_operations {
-@@ -447,5 +465,7 @@ struct etr_buf *tmc_etr_get_buffer(struct coresight_device *csdev,
- 				   enum cs_mode mode,
- 				   struct coresight_path *path);
+@@ -467,5 +470,6 @@ struct etr_buf *tmc_etr_get_buffer(struct coresight_device *csdev,
  extern const struct attribute_group coresight_etr_group;
-+void tmc_clean_etr_buf_list(struct tmc_drvdata *drvdata);
-+int tmc_create_etr_buf_list(struct tmc_drvdata *drvdata, int num_nodes);
+ void tmc_clean_etr_buf_list(struct tmc_drvdata *drvdata);
+ int tmc_create_etr_buf_list(struct tmc_drvdata *drvdata, int num_nodes);
++struct etr_buf_node *tmc_etr_switch_buf_node(struct tmc_drvdata *drvdata);
  
  #endif
 
