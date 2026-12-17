@@ -1,98 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525477;
-	b=Zn4WJAE5VPSqD+fUGc0sQyZIDtQQLy2F+/IhcJ8fe5lCm/UwLSN+X/nXMsO9veOrCHf6
-	 8p/ISv26XRZ4TJVnigSHekDB/3/Y1vDs3yblpPSDJl/2ozSwmd+p3Np0Vzds7p1oCogiC
-	 wBPWR/eZUqyppywwfgfEO70YGcCH8WsOo3TYrrW5kVzTaxRSv3zgH2Nab6AtfyDe6UMdT
-	 AvFQdolLV64Pa1OxJ2qtAFh5gyaT4kHDaY5i4bo4GIWcBMe0ZWfSO6PMfaemyzNVemvYg
-	 jlpJSB9XRBcjwZyj3HD+SqUSIILIfTJN3hlf/47nr0A/stPLHSKMEky26gzS7IukyWQ==
+	t=1797525530;
+	b=gfCNr0rvatPytGZ45aL1eolhK6tZvvMYpiXa81GI51Xwunr0OsIl2QNqCF+OLecO7X0y
+	 jiyFMlkNQ5a4EztaiMQJCPjOY6cNwSPXHmof3+j7527A102vMpM3V4mmc7g33DA5szdrp
+	 08x3ENLE2JEDCsYKFiKQnXWVQeLkUMP6thXtsaPjBY7xtyO0BYCiQHAB9i92Rbgd0RDXJ
+	 J3Mo/zVNacOaRT4DzWIyK2iMh5p3iexlPZMwmagqZFqTjlf+SXdowQjVt+SPA+qGXO5op
+	 yb3s89bfW89MATLUKjH4sO4isVJ6Go2WO2DeJqjH/Q8xAEOA1jeavHVrq5lEjJHrX7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3HlkMBhhHLuWj+/8C3ZHrDotFku+72Vxef5WXHJ/XQM=;
-	b=5eMsszbKdjqISY9MF3USG5sHyVr6GNsnB4Fa8rQaw+GSMtVInCr/+zlHtx8NfzQiB779
-	 ymwf05F2oZfPu2XGT7XYjlnA64B/HCYiI38WmdLyJ84r8dOLZnWfq+ZjFV1a1Nwgve7A+
-	 XGYf/y8/dSIZ0T5Uc1scGogyCsyXiTGwlq1L9iMriYQvY+S74Hyb06lV12UzyNN13KKRV
-	 xNVh6WDJZgcb0D+lpRQYvVX+TFoUIKLScCrtjarxNgHm86bD4gzGHybwC3F6OgQzCL8gO
-	 4Z7YJ0nYfPgk2nBUm0M5b3xQCCGKga7BkYx4K7WNNhws4qT0qOX4GNfQR5qDM5Y9oBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525530;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=ilFiCWrrWkMSNs+9AyA5P8GrWYD5OAtu4U4NHrTOB5g=;
+	b=lwIXio690HeSNJgUkDKomE2hjypBqCu6sRoJEEwoJ0xt2b0GvZcfYzudYf5xLZShJzcr
+	 URneNMsW050klMrhY7OVs4U8oR8IJakJM/3TqhjLJZamBa7TRxnbPwojmQ3rs8j/uRIe1
+	 Z8uZG84Dqtvox+miAzlAGvvLJIaoZNCSYLVUR5mHxpIWGpTTaoA8xlhCdX+xck3PCC1Ur
+	 fZ+NFMPTZ1LLQQBIaVzTVTkYdP6FGatUytJCs78P1PMM2jedbECJkaIm1lHzco6hBtM9J
+	 mnFDtZTDK1+mxuDMOMkGMKqm40HFygDpPnxPLRntupSTAYTlKEYcAOQRvImKMijVWDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k7AcnYyf;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tkefsri1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E87606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6E87606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ED4606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k7AcnYyf
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1223227c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:37:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797525476; x=1798130276; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3HlkMBhhHLuWj+/8C3ZHrDotFku+72Vxef5WXHJ/XQM=;
-        b=k7AcnYyfRtR7ZZzYxEeD6CpPACTGuRnXCeFDGkz4Nyj18beveBZN+ItByzfZg4PwXA
-         Y2VEUYhC2yxvVzd6/FmVTv8ORxCoSDZ6TgAwpumrdXa+sOL0GASdFHr+ZVF6HGra03x5
-         zAWamqGnNl/Tp/HNMDFAsT4FYeYkVuINcGTXe1ClMf4Xt6lEiVBqq5GmVkLPse3DrtAI
-         3CFZv2LwpPSblYn5IEuF5AkH0lCWnpXisQFagD7mJemr3HwvLXw15t1v7i29ejfn5AhA
-         28hkIrriF7sjsf+0e6KpBw/D/+L/l3h+IRBIyevjoRhq7BQ3YHc/hPnO4VNRWcn6iMxR
-         mCKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797525476; x=1798130276;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3HlkMBhhHLuWj+/8C3ZHrDotFku+72Vxef5WXHJ/XQM=;
-        b=R09A/ThH/ec51J/IBliGmFYPE3Hsx+/0jtOeuB6Rq9JyGwKadV/9ZTMYkbwosIX6M/
-         29vsj1P9hUMduQf+aRXQVM41h1xRJezG+InK0RKP4R55K7VTv72afj04w+fWgaX1A/t/
-         1Etm/qJaZxgpEquqQqNOfgkGjCeC2mYDRyW4gL/l1pt67szYB992wzID5fsAP3WsyI3C
-         HXD7ZtwoPFFUSv29mPNRCIljtKdEYKZn98wzOFHWvVnC/UIs+Rn1EyWZn6Er959UzWMb
-         GQR7XoiYI70uahGAz3cUcseEULp0qsK1/sLWLcM1X04zVNhqIKLWw39je17TgZ/keGdi
-         kBJQ==
-X-Forwarded-Encrypted: i=1; AL+hErErbiFg5afwF1i7aFIAem3nYFrUei1Q7Q4EPI+JyH/VqDIIs9vIlmW1zkEgGwKPd4C+8PJPxfR+zSJb7U4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2ji2xQt8B00CwgBNvFE/u2PP1tSpk3i5vVDQ5QNMeybojPWbk
-	OEkehvtZHlHaJCrIrMVcCcQfxD4gxvzFPrbdpkIh/iSVTZ5S/3/T+ZTC
-X-Gm-Gg: AZFdTZeOxrxZXFDp5gE0PbQt2qoxDRLrNN3v1ahkIbnJV55IU1LDuHrGsVe8OMPhCAW
-	q5SbmmLBOElWtGxJ/zd8MkIMzaECcMW43WneBjFzUtYYkqugWMQxNbGM1vCAb7ZHVQMTv0dHr52
-	JV0NLCJoz+gPhuPpYyJKmr3u5yPLlfWadrg34ej31mhyro9+vXjsAuICpnPUFYk+oYJaDf2ii20
-	YTYgCmgF4gMUiHEstfvRDgzGIU2NDA1EiYXXPwAiXOawDgH55E2rgCxWMifW24C8DT5Fufu4J9P
-	8lrd+/aSb1V7tv4EwX36HZLOqrOyCLTtEAK3tDqqR2mTn0Ow1cM444UTEVF11O9UrcLwWpNeqZ2
-	jwXkYivWo8Hr9DTqcnsN0bD+Mq14AcENSyeq4m4Galob3go73LSK2hFVbWdkpNHb03qHejFLz4a
-	S8GtKSYKM/jeSN2uqNo8CkU1IjCcPW0Wult2QcK/CJjMlOb/axqMHeIYMMXs5kF45RVLhcag/0/
-	/ZtB2KOs3jqGW8NvHAw8VkILFdHT1li8oxK9GLnDKjotZNG1/x8dep4oVVbHc+yehFUsAFHibmr
-	P5lBsZrBqE8BImcz45y1s9bwxOAF9w/i4csm5leU7XCt0bjhlIoHbPrYge4=
-X-Received: by 2002:a05:7300:7247:b0:389:ad60:9c8e with SMTP id 5a478bee46e88-38a725b2caamr3096092eec.9.1797525475248;
-        Thu, 17 Dec 2026 08:37:55 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm18799135c88.2.2026.12.17.08.37.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:37:54 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Ricardo Ribalda <ribalda@chromium.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: Re: [PATCH] media: uvcvideo: Fix lock order inversion in uvc_ctrl_add_event()
-Date: Fri, 18 Dec 2026 00:37:48 +0800
-Message-Id: <20261217163748.3968953-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217162948.GD3225@killaraus.ideasonboard.com>
-References: <20261217153434.3949054-1-xyangxi5@gmail.com> <20261217162948.GD3225@killaraus.ideasonboard.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tkefsri1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09F4A1F000DA;
+	Thu, 17 Dec 2026 16:38:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797525530;
+	bh=ilFiCWrrWkMSNs+9AyA5P8GrWYD5OAtu4U4NHrTOB5g=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=Tkefsri17Hpek+pkKy6z/zrJPsMk/rauIgCF3kS115AGHlUFQdRUquuqxLL6P81jb
+	 uKs70ZRBFCha5m6kototnOGLibRSBvGO9hDe5omtSu8mRbV8StYIcr+xhhqQJtr+TK
+	 RRFDEeYdwEGoiZXydxu/QaYKzc+t9ttHJYT3Gbp0GyLL+tH7xHGZeVe/18ygVrU/OU
+	 CmCbvQmWAIGsnw9w3rqCOOPVpTcJSkpkug6qh9SRW0PHfOwoNgDvhGsstL9Sy36hLH
+	 ROrV4+vfiDv7WQMVX17fPsiNUk/DZ9Vn/huVjKkvheNx3rKG9QXtzkwcpKHWu+EOZg
+	 NIt5KrdMEJbtA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EC3BC380823D;
+	Thu, 17 Dec 2026 16:38:49 +0000 (UTC)
+Subject: Re: [GIT PULL] hardening fixes for v7.4-rc8
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <202612161948.DBE3E95B@keescook>
+References: <202612161948.DBE3E95B@keescook>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <202612161948.DBE3E95B@keescook>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/kees/linux.git tags/hardening-v7.4-rc8
+X-PR-Tracked-Commit-Id: aea729df56c2fde2081a24a7619fbcc541dcb266
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
+Message-Id: <179752552864.544799.6322295833100601248.pr-tracker-bot@kernel.org>
+Date: Thu, 17 Dec 2026 16:38:48 +0000
+To: Kees Cook <kees@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>, Kees Cook <kees@kernel.org>, kernel test robot <lkp@intel.com>, Nathan Chancellor <nathan@kernel.org>, Sasha Levin <sashal@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,31 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 04:29:48PM +0000, Laurent Pinchart wrote:
-> How have you tested this (on real hardware) ?
+The pull request you sent on Wed, 16 Dec 2026 19:51:08 -0800:
 
-Dear Laurent,
+> https://git.kernel.org/pub/scm/linux/kernel/git/kees/linux.git tags/hardening-v7.4-rc8
 
-I have not tested this on physical UVC hardware. I tested it on mainline
-7.4.0-rc7 (with CONFIG_PROVE_LOCKING=y) in QEMU/KVM using the in-tree
-dummy_hcd and raw_gadget drivers to emulate a UVC 1.10 device exposing a
-Processing Unit Brightness control and a status interrupt IN endpoint.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
 
-On the host side, one thread loops VIDIOC_SUBSCRIBE_EVENT (with
-V4L2_EVENT_SUB_FL_SEND_INITIAL), VIDIOC_DQEVENT, and
-VIDIOC_UNSUBSCRIBE_EVENT on V4L2_CID_BRIGHTNESS, while a second thread
-loops VIDIOC_G_EXT_CTRLS and the emulated device streams valid control
-status change interrupt packets (with a 30 ms delay on GET_CUR).
+Thank you!
 
-Before the patch, this triggers the lockdep circular locking warning and
-deadlocks after 5 status events (0 subscribe iterations completed). With
-the patch applied, the same test completes 476 subscribe/unsubscribe
-iterations across 796+ status events in 25 seconds with no lockdep
-warnings and no hang.
-
-Best regards,
-Yangxi
-
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
