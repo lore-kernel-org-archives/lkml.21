@@ -1,68 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489476;
-	b=E30tRcgRPELpBoR0WIVJ+3w/mEyqwVQFoTwL1l+FfohJG8iFpbY0kXE5XoeFVbejUEhK
-	 lcUI5aoPTPF3yfbJfSsSfOBffKtHNmv99UQ0aytnHc4FIDViPGRBvf2fgCqgyBcJ771Fz
-	 hpcbtYei9BpmP+uYAsvHMsu/Quhhwa37Ji51kYokA28+1MX+qkaQYtiMJLp81mDSyqDuz
-	 yX17y4IkrAKgtMRDgasIYF6VZl6RVyux2iRXejt1WXUaModjjJdHh+14uUBry3+LamxHx
-	 pf/oF1PVf93HpRjHdWdG1V0MPAxQYYXNMnr7IJP/wPANfj5khopCajGQEfN6SC9pdFA==
+	t=1797489479;
+	b=3337duVLG+QT2XBdVCV1TNU9hn/cPh3iqAeCFslXGQgXVbDZ63iy5GBMYEnz2Cwu61aA
+	 2KrW9rHKkFtwmizbXVGQ2w8+qTieh5olxNQJDKVC3f3FQ7CnjpRGC09vmH+pxEqHD6xad
+	 25Q/+h8ejZXRD0aqwjso988PmHBnxhf70YQ1HtEzdwWrfoT2tZ0zTkOIn05D844JTHj+2
+	 orvYS4gY55UxD7e8976eeGgPriqnQ1RQ29O4qnm0GHQt8mYA66iLeMm1SWek+4GwsyYPI
+	 V1pov8oREzKejRxrLXU4WXoUJUmGlprpvEdCvYt8nWPcJha39lDn0w9+g/X0+zjdneA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489476;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=enUYWNRNhz6kNcMWqAD0vN8UdcKoMYoMdq1uq72rX3Y=;
-	b=NB39Qku5iAXoP3G/lbp1Slofl6LqDGHdZs5x7GuSs7bQCSLJ3z7WS30dQCg5bGV7PcLO
-	 xhz/L/Ah4QECtloTW95fl5C7spzzCo6S9F8snY8y+6i9qVXzVXxeqdlwn1RZFNcoE6pyr
-	 YEUSODorL7rEww0jvxJ6NaMmY9bZz7JYSL7rnNS0HPSIUy3p+sDIc6iiUZ187pcC5LLgw
-	 xDIBnMy83i7CghRiDfpOexKMPL2DUKT2oDG4Lgmwx3ZmIfC2pGeONG+GAzHRU+Fx7qtnv
-	 9mMaxV48E6TwZxs7PHGzd2n61iW4WOVufIn9Y8Qq7WPWIJdLqd/re50NSXYPx5DZ6rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489479;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=upvmvP+asZebzKz3ErxYRx/Ir/dJjNWxpJivBgWUISw=;
+	b=eofRi7YZQ9wwr/by2Rd6lknmaZAiVG9KGyYDfkJ6B6qvvtQaBzZmxC+4MP05aKVdnpyo
+	 O2W1lLLHiIRxCzSURZac/d8OOEVcCnWm+Cks1zcbKE1tYLOUdEKSHzh4DAFkkLS+2SzIf
+	 g8d95TDyfgic+9NNJtCwCUhmOz/dRHw3QCqydSyAFH2bpcMNPR8EcvwQolG4WL3jSpi+5
+	 bGxbmWK4Qj4Gn3X3EJxtxalUT35dOG0ivk9pwbQjyzCc8hj1WWbjiBxZUgHU9aQha3b4a
+	 6CKBUo9rZp7C5zYI9uvpY6qJuf6WY5DyxH//KSuIcnhQmt6+istpurTZlxvHxywmo3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MXLdqPjs;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hg4GND2M;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NNOYvKVM;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AE7606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AE7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EA8606A326
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6EA8606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MXLdqPjs
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hg4GND2M;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NNOYvKVM
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3bObp1452083
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:37:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	upvmvP+asZebzKz3ErxYRx/Ir/dJjNWxpJivBgWUISw=; b=hg4GND2M4QkoLU7E
+	wLr7rMfB9qsl/4yL6WPlteVi1Vpmoab0s3TeXnsqt5URr9W3HS62IL8b4XpwYMDA
+	4pU+dLtgLZjNIBh2HiLyr9rip9J8UwsFe5/BJ9ZI58aqbWTEXNG9YIz3hDp3YWMF
+	9UExiaq34CYXyETZG1m/IrenXR6yl/CVII1r+oannGFATkkcSfqUDa6ZnMd74Cef
+	ZnmzjYJXa8xHsQ1jTU7xxydGl6TVSjBd4lZfEVSYT3/QMPLkImoZHX6l8/oggEWN
+	iq92wrIsjj+EJULN2o6BDI3M79IPCxP9WzdZz68WfEcq41Xgv3rM+1keQmYcxnfX
+	7gNC3A==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxrbjwa8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:37:57 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b92ffca1d0so395086a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:37:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797489475; x=1829025475;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=enUYWNRNhz6kNcMWqAD0vN8UdcKoMYoMdq1uq72rX3Y=;
-  b=MXLdqPjs9oNcyHOKuPgFNqJZ6MQVPAuP8PBfKPvt7Fc3+MmkVrzRvIjS
-   u2WJE9/xmzFOk6kt9c6pRGA7Dnm/wSv9MxaEqQ1qr3m4xOhFvgznz63W8
-   wscmRJUKxF2KcHvjdfVRLjp7QQPZRX+gmqNt0WzmgU3rS9yuuaRU36w70
-   FxLXVWj55oTROQeN5L/KRoZLacdxvQ0e1r0aWnvzLnQXVW5w9H6lvVqTV
-   /TBmpJNPWI3L3KI3dVLivuwz3aqd3VQ9Murg9qQLdWV3MKXxm+iI+Q2ko
-   T8KCh//Ld9odu2kiI9DoV3iErJCn59pQUTE64TtYDIea9DRayzSRyK3BI
-   A==;
-X-CSE-ConnectionGUID: fJJeulC/TQ6zZHTmyA1OBA==
-X-CSE-MsgGUID: IdyQBh6kQ4SEUhMUWkS8TQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6478812"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6478812"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 22:37:54 -0800
-X-CSE-ConnectionGUID: lw3pEpd4SUq3bbFdmTOwrA==
-X-CSE-MsgGUID: XfV7PEn2Rv+5eOUuRYssIA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17481114"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 22:37:45 -0800
-Message-ID: <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
-Date: Thu, 17 Dec 2026 14:37:43 +0800
+        d=oss.qualcomm.com; s=google; t=1797489477; x=1798094277; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=upvmvP+asZebzKz3ErxYRx/Ir/dJjNWxpJivBgWUISw=;
+        b=NNOYvKVM0fYJF7fGl9PU3xR5U3sCjPXs/g7dziD/N+MJry2hAPZW8dNpp182Ga6VbH
+         nJPWsgvuSrgn2N6f5V1XeQDfiF/1H90Oy6DZjmzi4v+m+Buf5K7t9J0cOfmr9I7NF/g3
+         ZebPQ+Af/HF9IJTr38Lgein25PhNDPEHeL/m6fo1m2zWQYHvFp6W9K/D9X7fDl8MSX6y
+         soI9xJwls/8tEdlP90G021PCYxtJ4HbMwRY8kHXPOGbmceyQRxQ3Nga8GCeu3/65YHXN
+         ViFxoaBPjK5W22jtwb/9dUgd5oYPKP+xCK9MgRSzaWR58B58UK+wfZz2KzeZAwKNsq7h
+         lKKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797489477; x=1798094277;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=upvmvP+asZebzKz3ErxYRx/Ir/dJjNWxpJivBgWUISw=;
+        b=NdVS0CrElWHZcDUOR5dbKl2qwvqXAdVhde+Br6UuzpduRf4EIYBGNndst+/6PYGK4Z
+         BWADFWQ4TG50Q3UeupLywVUb27BnQpoawkpWZ9fz2M5YKuuvhH4MXu9ERfN4R4c6qdaf
+         g8f5Cvx9AfT1wfZHD2Vi9ChkwTH7l3nB6G3a6LHCSV3KnAUCNh+TpiEApBFJ+kvh/dIv
+         twxbFd6d/YzVMMKWKSQ343vXenR8yBpyUY2pHKSOCMRnZ5YdY28x0qfzQhINkLFWnvQQ
+         ABV0LakGWSI2SIKKT1sJ0RhS67n2Kdkh6wWX9Lk6D/SIaovK6e3yOKEAlj7OjUWJ6HCS
+         kGxA==
+X-Forwarded-Encrypted: i=1; AL+hErG0DOhu3+z6T2jujApmRlj9onwT9uQtdmsDeok2MwdrcKAJCNRnCzUASQvDkpPMymGGmEKbtif6rflJISE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtld0k8Mr9F4/PTgjEzZd4lvWIAncbhECpNK6FRA5BbFHHuYO4
+	3pFxOQp60ZomMdrJSyxlF4Io56SYgGXHW2QcunQkvOFGyNeAFf1C0qhiql0zko+PiGXkZmK7txj
+	eCclElPdkv/uGIzwBdLw4QF9UhtVAqZ24DtC5crtMyD5a3ADsp+cMKcYfZLBHGKnFZ+g=
+X-Gm-Gg: AZFdTZfsEPnWkR7Qp3n/eLk91fad6QmO4dH9tpseNfyNzrfU7dBBWcRMWYdjAfN4NPL
+	RuVKxIZY9nPtAUEuGhYsK2i2WMfI1EfGIINRJu+lAZF1lA9y1Gs0aC7vrvsJ98w1ydbjQ3m97jx
+	KKr0+D2Jh5PivrpzwykB2E7eHPHWipKnRofPD9XOXfDmwhTSX/0PDcG1XQ1pJdfYEQXaBt8OWoI
+	TnASVLPNgUjnccr3rf+AzpIN9OQsiW7Ae3HEBQIcDFCxOQkXqGrDb+G7N4VFLKlU2kt2pSwAo8j
+	tLZaVr45vctSz72/AD1woiWq2AsZqIuNRjS2TgRkm3PnQHkr5l/FE/FqItGcNRDaEW4A9zwkglJ
+	8qbaF6xWpeK/kupNwWxZemoDgyKqUnkBlehl7yJGPOnZGjzFVFYJWtKH/Zr3TBb/+VvgLyH2lq3
+	ZJmZtz8RQX9qwSNK7engcbXMXsAaAcIsjBNarV+Xc0MYPBDQuOnSRQ9g==
+X-Received: by 2002:a17:90b:530b:b0:3b3:fe22:2739 with SMTP id 98e67ed59e1d1-3b9702ecdb3mr625320a91.54.1797489476638;
+        Wed, 16 Dec 2026 22:37:56 -0800 (PST)
+X-Received: by 2002:a17:90b:530b:b0:3b3:fe22:2739 with SMTP id 98e67ed59e1d1-3b9702ecdb3mr625299a91.54.1797489476138;
+        Wed, 16 Dec 2026 22:37:56 -0800 (PST)
+Received: from ?IPV6:2405:9800:b661:3f9:b526:2b7c:876d:edc6? ([2405:9800:b661:3f9:b526:2b7c:876d:edc6])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm13901316a91.17.2026.12.16.22.37.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 22:37:55 -0800 (PST)
+Message-ID: <e671314c-10f3-4f91-8cb2-63e509f9addb@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 07:37:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,121 +117,103 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Ning Sun <ning.sun@intel.com>,
- Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
- x86@kernel.org, iommu@lists.linux.dev, tboot-devel@lists.sourceforge.net,
- linux-kernel@vger.kernel.org, Mateusz Mowka <mateusz.mowka@intel.com>,
- Adam Pawlicki <adamx.pawlicki@intel.com>,
- Pawel Randzio <pawel.randzio@intel.com>,
- Ranjan Dutta <ranjan.dutta@intel.com>,
- Periyakaruppan Kumaran Kalaiyappan
- <periyakaruppan.kumaran.kalaiyappan@intel.com>,
- Tian Teck Chong <tian.teck.chong@intel.com>, Lili Li <lili.li@intel.com>,
- Chun Yee Kong <chun.yee.kong@intel.com>,
- Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>,
- Prabu Renganathan <prabu.renganathan@intel.com>,
- Ramanan Ganesan <ramanan.ganesan@intel.com>, Paul Mei <paul.mei@intel.com>,
- Baoli Zhang <baoli.zhang@intel.com>,
- Mirza S S Ilias <mirza.s.s.ilias@intel.com>,
- Rabindra Paikaray <rabindra.paikaray@intel.com>
-Subject: Re: [PATCH v8 2/2] iommu/vt-d: Disable TXT TPRs before enabling
- queued invalidation
-To: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
-References: <20261029134149.3498677-1-michal.camacho.romero@intel.com>
- <c7c6a9e88e0ce6ef0e4bf868b87e1f388b04bc9e.1793357321.git.michal.camacho.romero@linux.intel.com>
- <5c1bbc21-d148-4d56-b540-28ff32d67035@linux.intel.com>
- <20261215102528.672366-1-michal.camacho.romero@linux.intel.com>
+Subject: Re: [PATCH v6 1/3] dt-bindings: soc: qcom: Describe Qualcomm SPEL
+ hardware
+To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Troels Vognbjerg <hekatombe@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261215-qcom_spel_driver_upstream-v6-0-ba9d6842bd2c@oss.qualcomm.com>
+ <20261215-qcom_spel_driver_upstream-v6-1-ba9d6842bd2c@oss.qualcomm.com>
+ <eeb7dc40-d73b-4291-b635-032461832447@kernel.org>
+ <4a844159-3d2e-49be-a834-af210e955d7b@oss.qualcomm.com>
 Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261215102528.672366-1-michal.camacho.romero@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <4a844159-3d2e-49be-a834-af210e955d7b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: n8cLl47lbalzgK_CgkF28K2djqGbJKGo
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyNiBTYWx0ZWRfX6SugA9AugW02
+ yRkn1kmQGGnNu7wnrbEzIpAqcUEQRqSkC2DIywY9dp/SNvIessCwKMn35YYsqCRC4gdvl+dc6xh
+ 9WzdsFfcucTjsHmEB3n5lGet4/lSgVw=
+X-Authority-Analysis: v=2.4 cv=BLgmP1QG c=1 sm=1 tr=0 ts=6b238345 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=XtZBYczjblesILEFfuEA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-ORIG-GUID: n8cLl47lbalzgK_CgkF28K2djqGbJKGo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyNiBTYWx0ZWRfXyv1zMVcV8WFu
+ R3yuK37BGu8hjRz3yVOheA82GCckMkfTteRlmKzwLhlAyCwJd+EKdKiIz75nKb8GQcq5C82vQIm
+ nKAUnfFJZZs2K/mib6rbnatU7kB4UpilgwBJYALtjkDL+WGQs9RrRaEb1QIIoCmhYvEYSpfCBDu
+ syoTlp8ITsuzeSVdbpao+OeZGejvJUmRPw6hvktZHg0wpn4F1aNWjoCVgOvbZcydMVqHfUbd7rq
+ d9Ba5E+JX4ns/Ttr+c70i7I15RWSv/jefyUxsu/LtMEYAkgkKRfa8XRSt2arrvicSKXfpPqCjA8
+ a76u2CnIa/8S9SRZjOcPJ6MVHEQubELvmZUWaILb2akoYKnyuByJrJhLoaLpJcWaZRXJ2QoFbEI
+ E9Di9xPGwyOFMZJUGhQBBpGkHGW/mJ2+AJTd6VuZPTBgff2AnmmjWFQkXNgT9ujrwB+znI0Deox
+ veUVNJ3qb71/b/2AFlA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 lowpriorityscore=0 adultscore=0
+ impostorscore=0 bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170026
 
-On 12/15/2026 6:25 PM, Michal Camacho Romero wrote:
-> Hi Baolu,
+On 16/12/2026 13:32, Daniel Lezcano wrote:
+> 
+> Hi Krzysztof,
+> 
+> On 12/16/26 08:43, Krzysztof Kozlowski wrote:
+>> On 15/12/2026 16:13, Manaf Meethalavalappu Pallikunhi wrote:
+>>> The Qualcomm SPEL (SoC Power and Electrical Limits) is a hardware block
+>>> that provides power monitoring and limiting capabilities for various
+>>> power domains in Qualcomm SoCs.
+>>>
+>>> SPEL enforces power consumption limits to prevent thermal overload,
+>>> maintain system stability, and comply with platform power budgets.
+>>> It provides:
+>>> - Hardware-enforced power capping with configurable power limits
+>>> - Time window controls for power averaging
+>>> - Energy counter monitoring for each power domain
+>>> - Automatic throttling when power limits are exceeded
+>>>
+>>> The hardware supports multiple power domains including system (SYS), SoC,
+>>> CPU clusters, GPU, memory, and peripheral subsystems, each with independent
+>>> energy monitoring. Configurable power limits are currently supported on the
+>>> SYS and SoC domains.
+>>>
+>>> Add a DeviceTree binding to describe the SPEL block on Qualcomm's SoC.
+>>>
+>>> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+>>> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>>> Tested-by: Abel Vesa <abel.vesa@oss.qualcomm.com> # ThinkPad T14s Gen 7
+>>> Tested-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com> # Asus ZenBook A16
+>>
+>> Drop both.
+>>
+>> Please drop the tag, this did not happen.
+> 
+> make ARCH=arm64 -s -j 32 dtbs_check 
+> DT_SCHEMA_FILES=Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
+> 
+> make dt_binding_check 
+> DT_SCHEMA_FILES=Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
+> 
+> They are not applicable for the Tested-by ?
 
-Hi Michal,
+That's a build command, just like running 'make CC=llvm W=1
+allyesconfig'. We do not add tested-by for compiler stuff, which is the
+same here. We credit tested by for people who actually test on hardware.
 
-> 
-> Thank you for reviewing "iommu/vt-d: Disable TXT TPRs before enabling
-> queued invalidation" [1].
-> 
-> I'm aware that memory wouldn't be protected from DMA attacks between the
-> TPR teardown in parse_dmar_table() and the point where intel_iommu_init()
-> enables DMA translation. Unfortunately, this gap can't be closed the way it is
-> for the PMRs. The PMRs never block the IOMMU itself: per the VT-d spec, it can
-> always reach its own remapping structures, even inside a protected region.
-> The TPRs have no such exception and block the IOMMU just like any other device.
-> If the TPRs are still active, the first QI submission in
-> intel_setup_irq_remapping() -> dmar_enable_qi() fails with an Invalidation
-> Queue Error and the boot hangs. We reproduced this on platforms that support
-> only Intel TPRs.
-> 
-> We looked for another way to keep memory protected from that point, until DMA
-> translation is enabled. Our team isn't familiar with the IOMMU driver internal
-> code, so we used an AI coding assistant to analyze the driver and propose a
-> potential solution. It suggested using abort DMA mode. The current VT-d spec
-> (Intel® Virtualization Technology for Directed I/O Architecture Specification
-> Revision 5.20, section 3.4.4) recommends this mode for protecting memory during
-> DMA remapping initialization and the spec names it as the replacement for the
-> PMRs. The v10 2/2 patch below implements the following features:
-> 
-> - dmar_take_over_tpr_protection() function, which puts every DMAR unit into
->    abort DMA mode with DMA remapping enabled and only then disables the TPRs
->    through tboot_disable_tprs(). It is called from parse_dmar_table(), after a
->    successful parse. In this mode the hardware aborts all DMA requests without
->    reading any structure in memory, so no translation tables are needed yet.
-> 
-> - iommu_enable_abort_dma() switches each IOMMU engine into abort DMA mode,
->    following the flow recommended in VT-d spec section 3.4.4. It sets the Root
->    Table Address Register to abort DMA mode (TTM = 11b), applies it with the Set
->    Root Table Pointer command and then enables translation. From that moment the
->    engine aborts every inbound DMA request.
-> 
-> - intel_iommu_init() now installs the real root table, after DMA translation is
->    enabled, which takes the units out of abort DMA mode. If DMA remapping ends
->    up not being used, it disables translation again, so DMA isn't blocked
->    forever.
-> 
-> The handoff requires every IOMMU to support:
->    - abort DMA mode (ECAP.ADMS);
->    - enhanced SRTP (CAP.ESRTPS), so the driver can later leave
->      abort DMA mode without turning translation off
->    - scalable mode (ECAP.SMTS), since only then does the driver use the 256-bit
->      invalidation descriptors that abort DMA mode requires.
-> 
-> The handoff is also not possible when the DMAR table reports RMRRs. Devices
-> that use them may still need DMA to their reserved memory during boot and
-> abort DMA mode would block it.
-> 
-> If the handoff can't be done, dmar_table_init() fails before QI is enabled.
-> A forced TBOOT launch then stops with a panic in intel_iommu_init(), rather
-> than hanging on the first QI submission. With intel_iommu=tboot_noforce, the
-> user has opted for weaker DMA protection, so the TPRs are disabled without the
-> handoff.
-> 
-> Could you please take a look and let me know whether this direction is
-> acceptable for the IOMMU driver? If you'd rather implement the handoff
-> differently on the IOMMU side, I'm glad to keep patch 1/2
-> (x86/tboot: Add support for parsing DTPR table and disabling TPRs) as the
-> TBOOT part, so that the IOMMU driver only needs to call its hooks at
-> the right point.
-> 
-> 
-> [1]https://lore.kernel.org/all/5c1bbc21-d148-4d56- 
-> b540-28ff32d67035@linux.intel.com/
-Overall, this direction looks promising. However, since this would be
-the first time the Intel iommu driver enables abort dma mode, it needs
-careful review of the details - particularly around hardware capability
-checks, cache consistency across mode switches, compatibility with the
-existing boot flow, and even RMRR handling.
-
-Because of that, I'd suggest splitting the Intel iommu changes out of
-this mixed (x86 and iommu) series. That way, we can take the abort dma
-mode support first, and then build the TXT TPR handoff on top of it.
-
-> Thanks,
-> Michal
-
-Thanks,
-baolu
+Best regards,
+Krzysztof
