@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533375;
-	b=KIwzWSGmkXAgXDKaoKg4PsxZ6q+RLNij2kmwythGm71d0Tlq/qiZEi2kZgntk5aEiez4
-	 9fh+joS9Nu3NHgdig2ciAX6V9Kv0xCwQ07zZer+1eW8wUGoVSXaMB67qV+SR8pYO4sfBD
-	 /4Mg2KKc1cxH9Z08kkM0vhU6XAl2+US99xidFamQeaV4JriSsxOZvfGgV/W6tSyCIclnz
-	 eM/O7oyNb0LfC8MSs/PVRe2zwaUDZz+WYT7mvi1zD4bA8pnu2sEwq4h9xzImnAdRftv6I
-	 2W1ze98uG5du6cktk6o+Ht0IhKMXHACXcAghfQnQ/oKpeqoY/mtUR2zwyUqmCn3rGvw==
+	t=1797533364;
+	b=uz7333kteBj20ZDlCa+mpED4IVXv+yE/nJEtUapkVvTb1e5142w2EsA/ma+fgDg5Q+NB
+	 B+jiRy0fCnmFpHXny45WBls4ZjLFUuDFN5zZ1gCYPv0oF8db+4vsca34kw4B64clvc38d
+	 Mt2EyEeGtJ+xORg0XdZWXx/8ZbHwcGNsRcPRZAIxhH73/yz9QpcGM3vX/sPcW5I1xuN+X
+	 BoQ7VseCMM722JMMiJZUGn9Y/s8IsGydg6KH6Yv6LINkAYPxbXQeq6ZSc/11q8mDyFovC
+	 grchlNeeYu33Aw+KhatAzGMLhPo/lPPhA5BXuU3GErEE4LE5Uhut6q8bT9K7TDH8y8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533364;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=JWxlKzq6r4hY82mkCStFBZF2pgOKCpCpV7sZsIxFzRE=;
-	b=E5yHuj6iTfLyyb6Id7/lr9B1BzKYThysyibG1Vfdhofk5WjVWaVimzLCi2B+PgqCiQ2s
-	 4R/R5RgYMAeMxqo4NqUcCYtQG5UBnkm7u2w/Af+VpsEDKmUGtSt1oGLg1fvn7Zgwuk/9C
-	 qtemLeKWVGeuMvQFqVZmLAToR10vgMXTPqoRimXXffH6GG+YfWNV0v3SqpjJEVIEvZ9pS
-	 dguUfqw44DuIMcn5zM9S0bS65DFnpFgeOVwhL1wWYKd1WaSpvO1p0B21L3Oaj7hWNeZpu
-	 BMhtX0nZhei4dtzlKU57sg4CCAj+XBWapDAQjMixuIw+7ucJlrdo3gU6jlj5eftkgjQ==
+	bh=wijqTomqyXdgOi3UYbVaTBWwr99oMc7EMnCeVgtjxO0=;
+	b=ab9dMlcjnU9ebLXoJq/QZOLlOa2k/PF9b0vbDe1sBTWyTU0NKjbFBKjjrqd4Bsw4Z9RD
+	 8W6iyiJDe1O4dgbGd+/zgSGHnjXsfWxofxvcImALN7WdwSl9JNRj4uedGmlnTG8248Pt6
+	 UPTMVmxvG+EUvYYzVMDjJxFA3Pn0fisBQXgoKkdTzQLlyN7GX85f1EnFrIsBfi7gLw90V
+	 ezshjz8+z4CrdYGS6RKyazha3eYGGlcHnT9Kc/kJPsE5pHq2WReSaOrqim14jw8LAW/HW
+	 Dn25N/KrfbLEus2LsXxhVqBPpB5LvWnIj2rWzxJkqjr+JQFMTCxdDxznSXTQBA7dPSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail2.sysu.edu.cn;
 	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=jDuSP1qt;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2NHHVNdF;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03C6560A2611
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03C6560A2611
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BF7606A6B2;
+	Thu, 17 Dec 2026 18:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68BF7606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=jDuSP1qt
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2NHHVNdF
 Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 715573e55;
-	Fri, 18 Dec 2026 02:49:32 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 715571d1b;
+	Fri, 18 Dec 2026 02:49:17 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v2] firmware: imx: scu: validate hdr->size in imx_scu_rx_callback()
-Date: Fri, 18 Dec 2026 02:49:31 +0800
-Message-ID: <20261217184931.27026-1-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH v3 0/4] misc: fastrpc: fix allocation, overflow, overlap, and VMA bounds bugs
+Date: Fri, 18 Dec 2026 02:49:12 +0800
+Message-ID: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -59,263 +60,78 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa285568f4403a1kunmc9333a2f9e2e
+X-HM-Tid: 0aa2855655bb03a1kunm278146ac9e0a
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSk0aVklJQxkZQk9KTB5PH1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSxlKVkkdT0tLSUwfSExOQlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
-	1ISlVKS0tVS1kG
+	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=jDuSP1qtdvUAMeG4QMe3oXZfugV4qbRwG1y08vk6H8YY7/+1jQeToAzDTnUNzzNwnw5OL72jGDkx/nand4J6GhN9ZfO24xldcKtLcIF2/zTLX28WcReef4IGj5xo3bFDcOlDSnQLAVG5bqZh7tu8PTuGBxUv9yhnSQhKJqaW+uY=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=JWxlKzq6r4hY82mkCStFBZF2pgOKCpCpV7sZsIxFzRE=;
+	b=2NHHVNdFKZgWowKcM2xrjr+oVxhq7tGFd2tM5jJVw1/jwuoK5fgXDQLlop4N7JBr0lBLNE0h6TR/wLv6D2LsdcREFf1lk7o2vNb2fI+RkLqU7f+fZgomelyk21/UvfnfzouqvdHMFVQ/Fk2x4+lLRX40NfEvpXVhJks/TaI7EVE=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=wijqTomqyXdgOi3UYbVaTBWwr99oMc7EMnCeVgtjxO0=;
 	h=date:mime-version:subject:message-id:from;
 
-While imx_scu_ipc_write() validates that outbound hdr.size does not
-exceed IMX_SC_RPC_MAX_MSG (8 words), imx_scu_rx_callback() trusts the
-8-bit hdr->size returned by the SCU firmware in fast_ipc mode and copies
-hdr->size 32-bit words into sc_ipc->msg[] without bounds checking.
-Because imx_mu_specific_rx() in drivers/mailbox/imx-mailbox.c permits
-messages up to sizeof(struct imx_sc_rpc_msg_max) / 4 (31 words), a
-malformed SCU response with hdr->size > IMX_SC_RPC_MAX_MSG can write up
-to 31 words (exceeding IMX_SC_RPC_MAX_MSG by up to 23 words) out of
-bounds past sc_ipc->msg[], and hdr->size == 0 still overwrites
-sc_ipc->msg[0] and signals completion.
+This series fixes four input validation and memory safety bugs in
+drivers/misc/fastrpc.c affecting FASTRPC_IOCTL_MMAP,
+FASTRPC_IOCTL_ALLOC_DMA_BUFF, and FASTRPC_IOCTL_INVOKE:
 
-Similarly, in non-fast_ipc mode, rx_size > 4 only emits a warning and
-continues writing sc_ipc->msg[], while rx_size == 0 stalls
-imx_scu_call_rpc() until MAX_RX_TIMEOUT. Furthermore, imx_scu_call_rpc()
-returns -ETIMEDOUT without clearing sc_ipc->msg and shares sc_ipc->msg
-and RX state with imx_scu_rx_callback() without locking, allowing a
-concurrent or late RX callback to dereference a freed caller buffer.
+1. Reject zero-size and PAGE_ALIGN()-overflowing buffer allocations in
+   __fastrpc_buf_alloc(), preventing a deterministic NULL pointer
+   dereference (ZERO_SIZE_PTR) in sg_alloc_append_table_from_pages()
+   on IOMMU-backed devices.
+2. Prevent 64-bit integer overflow in fastrpc_get_buff_overlaps() and
+   fastrpc_get_payload_size(), reject pkt_size < metalen, widen mlen,
+   and fix the silent err=0 return on rlen < mlen, preventing
+   undersized payload allocations and out-of-bounds copies.
+3. Exclude dma-buf-backed ("mapped") arguments from inline overlap
+   offset calculation in fastrpc_get_buff_overlaps(), and bound inline
+   copy spans in fastrpc_get_args() and fastrpc_put_args(), preventing
+   out-of-bounds kernel writes/reads when mapped and inline arguments
+   overlap in user virtual address space.
+4. Validate VMA and bounds for mapped invoke arguments in
+   fastrpc_get_args() (ptr + len - 1 overflow, vma->vm_end bounds,
+   and offset + len <= ctx->maps[i]->size), preventing arbitrary DSP
+   IOVA offsets derived from unrelated VMAs.
 
-Validate hdr->size in both fast_ipc (1..IMX_SC_RPC_MAX_MSG) and
-non-fast_ipc (1..4) modes. On invalid size, record -EPROTO in
-sc_ipc->rx_err, clear sc_ipc->msg, and complete sc_ipc->done immediately
-so imx_scu_call_rpc() fails fast without stalling for 3 seconds. Protect
-sc_ipc->msg, RX state, and completion handoff with a spinlock
-(sc_ipc->rx_lock) initialized before requesting mailbox channels, and
-always clear sc_ipc->msg under rx_lock on error and timeout paths.
+All four patches are rebased onto linux-next (next-20261216), ordered
+to apply cleanly without context conflicts, build cleanly with W=1 on
+both arm64 and arm32 after every patch, and are suitable for stable
+backporting.
 
-Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
-Fixes: f25a066d1a07 ("firmware: imx-scu: Support one TX and one RX")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
-Changes in v2 (addressing Sashiko AI review feedback):
-- Record -EPROTO in sc_ipc->rx_err, clear sc_ipc->msg, and signal
-  sc_ipc->done on invalid rx_size so imx_scu_call_rpc() fails fast
-  instead of stalling for MAX_RX_TIMEOUT (3s) under sc_ipc->lock.
-- Protect sc_ipc->msg, RX state, and completion handoff with a spinlock
-  (sc_ipc->rx_lock) initialized prior to mbox_request_channel_byname(),
-  and clear sc_ipc->msg on timeout/error to prevent dangling stack
-  pointer use-after-free from late or concurrent RX callbacks.
-- Correct the fast_ipc upper bound in the commit message from 255 to
-  31 words (sizeof(struct imx_sc_rpc_msg_max) / 4 in imx_mu_specific_rx()).
-- Add Fixes tag for f25a066d1a07 ("firmware: imx-scu: Support one TX
-  and one RX").
+Changes in v3 (addressing Sashiko AI review feedback and linux-next rebase):
+- Patch 1: rebased onto next-20261216, no functional changes.
+- Patch 2: rebased onto next-20261216 and free ctx->args on
+  fastrpc_get_buff_overlaps() error in fastrpc_context_alloc().
+- Patch 3: use READ_ONCE() on rpra[i].buf.pv and rpra[i].buf.len in
+  fastrpc_put_args() to prevent compiler reloads against DSP-writable
+  DMA memory, exclude the metadata header from buf_start by adding
+  fastrpc_get_meta_size(ctx), bound len by ctx->args[i].length, and
+  skip zero-length inline arguments in fastrpc_get_payload_size().
+- Patch 4: drop the !vma->vm_file check so FASTRPC_MAP_FD_NOMAP users
+  passing sub-buffer offsets via anonymous VMAs are not broken, and use
+  round_down() instead of PAGE_MASK for 32-bit cleanliness.
 
-v1: https://lore.kernel.org/all/20261215155956.95861-1-hujt25@mail2.sysu.edu.cn/
+Changes in v2:
+- Patch 1-2: no changes.
+- Patch 3: fix Fixes tag to cite 25e8dfb83cda ("misc: fastrpc: take into
+  account of overlapping buffers"), and compare rpra[i].buf.pv as u64 in
+  fastrpc_put_args() before casting on 32-bit builds.
+- Patch 4: drop vma->vm_pgoff handling, relax vma->vm_file equality
+  check, and avoid 32-bit PAGE_MASK truncation in pg_start/pg_end.
 
- drivers/firmware/imx/imx-scu.c | 80 +++++++++++++++++++++++++++++-----
- 1 file changed, 68 insertions(+), 12 deletions(-)
+v2: https://lore.kernel.org/linux-arm-msm/20261208132907.25686-1-hujt25@mail2.sysu.edu.cn/
+v1: https://lore.kernel.org/linux-arm-msm/20261208101641.11732-1-hujt25@mail2.sysu.edu.cn/
 
-diff --git a/drivers/firmware/imx/imx-scu.c b/drivers/firmware/imx/imx-scu.c
-index d879565dc..9a3bc41ba 100644
---- a/drivers/firmware/imx/imx-scu.c
-+++ b/drivers/firmware/imx/imx-scu.c
-@@ -19,6 +19,7 @@
- #include <linux/of.h>
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
-+#include <linux/spinlock.h>
- 
- #define SCU_MU_CHAN_NUM		8
- #define MAX_RX_TIMEOUT		(msecs_to_jiffies(3000))
-@@ -37,6 +38,8 @@ struct imx_sc_ipc {
- 	struct imx_sc_chan chans[SCU_MU_CHAN_NUM];
- 	struct device *dev;
- 	struct mutex lock;
-+	/* protects msg, rx_size, count, rx_err, and done handoff */
-+	spinlock_t rx_lock;
- 	struct completion done;
- 	bool fast_ipc;
- 
-@@ -44,6 +47,7 @@ struct imx_sc_ipc {
- 	u32 *msg;
- 	u8 rx_size;
- 	u8 count;
-+	int rx_err;
- };
- 
- /*
-@@ -129,24 +133,41 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
- 	struct imx_sc_chan *sc_chan = container_of(c, struct imx_sc_chan, cl);
- 	struct imx_sc_ipc *sc_ipc = sc_chan->sc_ipc;
- 	struct imx_sc_rpc_msg *hdr;
-+	unsigned long flags;
- 	u32 *data = msg;
- 	int i;
- 
-+	spin_lock_irqsave(&sc_ipc->rx_lock, flags);
-+
- 	if (!sc_ipc->msg) {
-+		spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
- 		dev_warn(sc_ipc->dev, "unexpected rx idx %d 0x%08x, ignore!\n",
--				sc_chan->idx, *data);
-+			 sc_chan->idx, *data);
- 		return;
- 	}
- 
- 	if (sc_ipc->fast_ipc) {
- 		hdr = msg;
- 		sc_ipc->rx_size = hdr->size;
-+		if (!sc_ipc->rx_size || sc_ipc->rx_size > IMX_SC_RPC_MAX_MSG) {
-+			u8 rx_size = sc_ipc->rx_size;
-+
-+			sc_ipc->rx_size = 0;
-+			sc_ipc->rx_err = -EPROTO;
-+			sc_ipc->msg = NULL;
-+			complete(&sc_ipc->done);
-+			spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
-+			dev_warn(sc_ipc->dev, "Invalid rx size %u\n", rx_size);
-+			return;
-+		}
- 		sc_ipc->msg[0] = *data++;
- 
- 		for (i = 1; i < sc_ipc->rx_size; i++)
- 			sc_ipc->msg[i] = *data++;
- 
-+		sc_ipc->msg = NULL;
- 		complete(&sc_ipc->done);
-+		spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
- 
- 		return;
- 	}
-@@ -155,9 +176,17 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
- 		hdr = msg;
- 		sc_ipc->rx_size = hdr->size;
- 		dev_dbg(sc_ipc->dev, "msg rx size %u\n", sc_ipc->rx_size);
--		if (sc_ipc->rx_size > 4)
--			dev_warn(sc_ipc->dev, "RPC does not support receiving over 4 words: %u\n",
--				 sc_ipc->rx_size);
-+		if (!sc_ipc->rx_size || sc_ipc->rx_size > 4) {
-+			u8 rx_size = sc_ipc->rx_size;
-+
-+			sc_ipc->rx_size = 0;
-+			sc_ipc->rx_err = -EPROTO;
-+			sc_ipc->msg = NULL;
-+			complete(&sc_ipc->done);
-+			spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
-+			dev_warn(sc_ipc->dev, "Invalid rx size %u\n", rx_size);
-+			return;
-+		}
- 	}
- 
- 	sc_ipc->msg[sc_chan->idx] = *data;
-@@ -166,8 +195,12 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
- 	dev_dbg(sc_ipc->dev, "mu %u msg %u 0x%x\n", sc_chan->idx,
- 		sc_ipc->count, *data);
- 
--	if ((sc_ipc->rx_size != 0) && (sc_ipc->count == sc_ipc->rx_size))
-+	if (sc_ipc->rx_size != 0 && sc_ipc->count >= sc_ipc->rx_size) {
-+		sc_ipc->msg = NULL;
- 		complete(&sc_ipc->done);
-+	}
-+
-+	spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
- }
- 
- static int imx_scu_ipc_write(struct imx_sc_ipc *sc_ipc, void *msg)
-@@ -217,22 +250,31 @@ static int imx_scu_ipc_write(struct imx_sc_ipc *sc_ipc, void *msg)
-  */
- int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
- {
--	uint8_t saved_svc, saved_func;
-+	u8 saved_svc = 0, saved_func = 0;
- 	struct imx_sc_rpc_msg *hdr;
-+	unsigned long flags;
-+	int rx_err;
- 	int ret;
- 
- 	if (WARN_ON(!sc_ipc || !msg))
- 		return -EINVAL;
- 
- 	mutex_lock(&sc_ipc->lock);
--	reinit_completion(&sc_ipc->done);
- 
-+	spin_lock_irqsave(&sc_ipc->rx_lock, flags);
-+	reinit_completion(&sc_ipc->done);
-+	sc_ipc->count = 0;
-+	sc_ipc->rx_size = 0;
-+	sc_ipc->rx_err = 0;
- 	if (have_resp) {
- 		sc_ipc->msg = msg;
- 		saved_svc = ((struct imx_sc_rpc_msg *)msg)->svc;
- 		saved_func = ((struct imx_sc_rpc_msg *)msg)->func;
-+	} else {
-+		sc_ipc->msg = NULL;
- 	}
--	sc_ipc->count = 0;
-+	spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
-+
- 	ret = imx_scu_ipc_write(sc_ipc, msg);
- 	if (ret < 0) {
- 		dev_err(sc_ipc->dev, "RPC send msg failed: %d\n", ret);
-@@ -243,8 +285,16 @@ int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
- 		if (!wait_for_completion_timeout(&sc_ipc->done,
- 						 MAX_RX_TIMEOUT)) {
- 			dev_err(sc_ipc->dev, "RPC send msg timeout\n");
--			mutex_unlock(&sc_ipc->lock);
--			return -ETIMEDOUT;
-+			ret = -ETIMEDOUT;
-+			goto out_err;
-+		}
-+
-+		spin_lock_irqsave(&sc_ipc->rx_lock, flags);
-+		rx_err = sc_ipc->rx_err;
-+		spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
-+		if (rx_err) {
-+			ret = rx_err;
-+			goto out_err;
- 		}
- 
- 		/* response status is stored in hdr->func field */
-@@ -263,12 +313,16 @@ int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
- 	}
- 
- out:
-+	ret = imx_sc_to_linux_errno(ret);
-+out_err:
-+	spin_lock_irqsave(&sc_ipc->rx_lock, flags);
- 	sc_ipc->msg = NULL;
-+	spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
- 	mutex_unlock(&sc_ipc->lock);
- 
- 	dev_dbg(sc_ipc->dev, "RPC SVC done\n");
- 
--	return imx_sc_to_linux_errno(ret);
-+	return ret;
- }
- EXPORT_SYMBOL(imx_scu_call_rpc);
- 
-@@ -288,6 +342,9 @@ static int imx_scu_probe(struct platform_device *pdev)
- 	if (!sc_ipc)
- 		return -ENOMEM;
- 
-+	sc_ipc->dev = dev;
-+	spin_lock_init(&sc_ipc->rx_lock);
-+
- 	ret = of_parse_phandle_with_args(pdev->dev.of_node, "mboxes",
- 					 "#mbox-cells", 0, &args);
- 	if (ret)
-@@ -342,7 +399,6 @@ static int imx_scu_probe(struct platform_device *pdev)
- 			return ret;
- 	}
- 
--	sc_ipc->dev = dev;
- 	ret = devm_mutex_init(dev, &sc_ipc->lock);
- 	if (ret)
- 		return ret;
+Juntao Hu (4):
+  misc: fastrpc: reject zero-size and PAGE_ALIGN-overflow buffer
+    allocations
+  misc: fastrpc: prevent 64-bit overflow in fastrpc_get_payload_size()
+  misc: fastrpc: exclude mapped buffers from inline overlap calculation
+  misc: fastrpc: validate VMA and bounds for mapped invoke args
+
+ drivers/misc/fastrpc.c | 146 +++++++++++++++++++++++++++++++++--------
+ 1 file changed, 120 insertions(+), 26 deletions(-)
+
 -- 
 2.34.1
 
