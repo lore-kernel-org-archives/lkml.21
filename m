@@ -1,50 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504214;
-	b=is/k7KtWKQ0OuHYk6lNUtjNGqs/O4Ls+CsL0+0fybNkbESx+flZEhdLp7djeyBxCNOlI
-	 IOL75i0v0Qh9zh+cF5ghr4CycI7+rWyRROYw0C1fFSLedwDm8CjpD/9Qa4Xi3Ggmeh8FK
-	 dwee5xFWtMSr/O/SYZhijro5XRSGp06VprCSTY1jwGK/bWq3/JlabtIVKshsVntXqzNXz
-	 J+S5c8hBCcrVwtfXncrgSyrb8whYh15GRnL50XkxEBc0hcIS7YEUWtjLezv1jbpQXKRjj
-	 ykHzwKXOL7RgHx8C+9M7RA/ltUFHCP6E80YEblXYIcMvVh/lilQIjXuJbb2yNkPcyxA==
+	t=1797504250;
+	b=IFcjPJR63Ii8jhnPuZKlgX3XEnRPxsnu5UMtVGv72PTXjiPquOgbAtPyzrnb8udaYTAf
+	 6JgFwNAiFLIaTyBrRePJ6v29fjUvv3GEglISYXTnOl3a/A++Z8uZPsSV+a89IYiwYkesS
+	 4keio3h+MY1qybLOUMeDuqt067yfG2DBXEUFFUTFVcIP/uMKrvBpOB1t5z1wQ/cw79r76
+	 Homn0q+owq13MfPT8Qqws6yAICChuy8TBRvILJW0uPO4qEy4RrsDYFxS2NnaC8PsXZjU5
+	 jpJ7bTRWQFyfDXP6xZKKvrY8NoEfNGH2IdNJzEkph0dCWwBas2BlCcet7n5c9ZBnISg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504214;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OP8bjDzQ0NpBf2S5DilKvgjVTvhCPNeDZ/55Y9SaL4c=;
-	b=m5+K0YDV9ZGkuO6PE5xozpTz01aahZVfuyvjkxco3FA/YKm9ADlTZhk5HXTwdZCxmnVT
-	 A773THvRpDMO5PtAdDfWlBImz1nnN1+f8SvM4QpPl66HJFWbz8dokD8sA+ZRb+kxreckk
-	 HwisQSH6QpG3W/5KvpJV4pHMw93FyPTN1BmZpCTR9BYgVW4wKpUr+RfkQ7ndgayAViMjT
-	 l6TiXiQVqmlqmB3BYXn8UY1jDctz0lkQUWYbpQhvAi4ibOEUFHBrXBWn2ErKTmrM+JPTP
-	 bWQOLfm3doqnwZyhvEwGdrAE1kp5wZ+QlzST+6TwtbsflCOD543zE2sVnDdsxJRhNFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504250;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Bq+Hxp6T9OY4JkiF5CFoBSokqrE+j//h91WW8VG9k1I=;
+	b=TiLVSZlHL/ystHSN1c6OfIbb4vDz1DQTzQFvaYzMEWQGzUnT1Usjziw4JjiA0jAh4S8u
+	 Cpz+y7whPIvWh6H2E73mHreqWQcenUem6fnePD6nILuDMXW3FWiYHONlrGs/f0x7OTDSd
+	 +N0DyNTPuF4GVn+S1BeoWXda3WPg54m2O3/DsHRkhuSsOsrBZTHmyrnBsSblzZw2W0Zl5
+	 axIp1ch0Qdwc9MXcAnO65VD6QoAxOga+qXzsyRhek6gqAOXVN7ZKJsqgxJZA0FOnyjJ33
+	 FAa2ELl4TUW1AO7XkAvFy7GDdugLKvp8+WNtml+C9YvNmqeJSkyegt4e0HATnOkgm3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="I5fC/MiD";
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=BVdlNtsr;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9623606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:43:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9623606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62BD606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:44:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62BD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I5fC/MiD
-Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 905AD269;
-	Thu, 17 Dec 2026 11:40:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797504041;
-	bh=tbUyGRGvOZiXToVWg/r20zOafkw9H8r1RqBtasdMc2k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=I5fC/MiDVtJzduAvcwGpkJj5rJ3QNhDB+0vDANl6NVlh4zYUv2uM7hvtXUYdtA6EQ
-	 Bk0Fw/o38eZeMKYPpQr0X/Klv9s14uq1fIS7Ck5SzEuWsstYk6H3MhwvpijlFyZNGY
-	 uk/5UIhp3ALQlHxtGZTUUAIRMon8A4hMWyl7c1dk=
-Message-ID: <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
-Date: Thu, 17 Dec 2026 12:43:27 +0200
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=BVdlNtsr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797504247;
+	bh=cDSC8ReNOIJwVQyWvCRolpevjvFwg4TDA9q2uLZJDDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=BVdlNtsrLA4eAdZcV8OHGdTMviDdd+ZTBCrvXC/KUc1CZd6Fw8P8nP/tHrzZmYgdo
+	 kYdAxfZiVOYvs90+bMdm5PBRS+dBVJxA6Axero7tSJY5TJFk58+64Ma4H1u7+QyroW
+	 oEmnWSorRAKbdsSTx0UmcDpw5oCnQZtT4V6DB+j0=
+Date: Thu, 17 Dec 2026 11:44:06 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Daniel Palmer <daniel@0x0f.com>
+Cc: w@1wt.eu, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tools/nolibc: Add a subsection for the crt code
+Message-ID: <df76f2bd-dbb8-4932-9374-67cecade2509@message-id.t-8ch.de>
+References: <20261217100815.4117519-1-daniel@0x0f.com>
+ <CAFr9PXkG1-WYtOEYAaWx1kXPxVL1wJfeJ2BOp6Nbkb1d7uqO3A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,133 +56,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
-To: max.oss.09@gmail.com, Max Krummenacher <max.krummenacher@toradex.com>,
- Francesco Dolcini <francesco@dolcini.it>
-Cc: Adrien Grassein <adrien.grassein@gmail.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20250728150059.2642055-1-max.oss.09@gmail.com>
-Content-Language: en-US
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
- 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
-In-Reply-To: <20250728150059.2642055-1-max.oss.09@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAFr9PXkG1-WYtOEYAaWx1kXPxVL1wJfeJ2BOp6Nbkb1d7uqO3A@mail.gmail.com>
 
-Hi,
-
-On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
-> From: Max Krummenacher <max.krummenacher@toradex.com>
+On 2026-12-17 19:33:46+0900, Daniel Palmer wrote:
+> On Thu, 17 Dec 2026 at 19:08, Daniel Palmer <daniel@0x0f.com> wrote:
+> >
+> > Sorry for the delay on the follow up for this. I keep going back
+> > and checking if this is actually right or not and not actually sending it.
+> >
+> > This is a little spin on Thomas' idea to put the entry point and
+> > _start_c() into .text.sorted. From what I can tell we only need
+> > the "put it in a section" part and not the sorted part.
 > 
-> The datasheet of lontium-lt8912b doesn't require blanking during
-> the HFP period. Thus use LP during HFP.
+> sashiko says to do the sorted part :).
+
+I was about to ask the same thing :-)
+
+> https://sashiko.dev/#/patchset/20261217100815.4117519-1-daniel%400x0f.com
+
+Also:
+
+> diff --git a/tools/include/nolibc/compiler.h b/tools/include/nolibc/compiler.h
+> index 375c45ce81c8..849d42f40982 100644
+> --- a/tools/include/nolibc/compiler.h
+> +++ b/tools/include/nolibc/compiler.h
+> @@ -21,11 +21,19 @@
+>  #define __nolibc_aligned(alignment) __attribute__((aligned(alignment)))
+>  #define __nolibc_aligned_as(type) __nolibc_aligned(__alignof__(type))
 > 
-> Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
-> as the DSI host.
+> +/*
+> + * This is a special section for entry code so that arch specific entry
+> + * is always placed next to _start_c().
+> + */
+> +#define __nolibc_entry_section ".text.nolibc_entry"
+> +#define __nolibc_entry __attribute__((section(__nolibc_entry_section)))
 
-I'm a bit curious about this change. I started looking at this, as it 
-broke output with Renesas' DSI (rcar-dsi).
+We don't need both macros. This should be enough for all users:
 
-Studying the issue with a DSI analyzer showed me one issue with 
-rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent 
-EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it 
-when the EoTps are only in the vertical blanking. But when HFP was 
-changed to LP blanking, we get EoTps after every line, and that wasn't 
-ok with lt8912b.
+#define __nolibc_entry_section __attribute__((section(...)))
 
-Adding EoTp support to rcar-dsi helped there. However, I still see blank 
-screens with certain modes, and I can't see what's wrong with the DSI 
-transmission. So a few questions:
-
-Where does the lt8912b datasheet say it supports LP-11 for horizontal 
-blanking?
-
-tc358768 driver doesn't support MIPI_DSI_MODE_VIDEO_NO_HFP, so what is 
-the value of testing with tc358768?
-
-What video modes did you test? The EoTp fix on rcar helped with many 
-modes, but I still see multiple modes failing, which get fixed if I 
-change HFP blanking to blanking packet: 1680x1050@59.88, 
-1280x1024@75.02, 1280x1024@60.02.
-
-A quick look at samsung-dsim hints that it doesn't deal with the case 
-where HFP size is too small for LP-11 blanking. Did you try with short 
-HFPs to validate the functionality?
-
-And last, why was this change made? I feel using LP-11 blanking in 
-horizontal blanking is a bit tricky with DSI. It requires quite exact 
-timing calculations, involving analog HS-LP-HS times that are not at all 
-obvious on most platforms. Does it really help with saving power? How much?
-
-  Tomi
-
-> Signed-off-by: Max Krummenacher <max.krummenacher@toradex.com>
+> diff --git a/tools/include/nolibc/crt.h b/tools/include/nolibc/crt.h
+> index 714256228914..fd185cd875a8 100644
+> --- a/tools/include/nolibc/crt.h
+> +++ b/tools/include/nolibc/crt.h
+> @@ -50,7 +50,7 @@ char *__nolibc_program_invocation_short_name(char *long_name)
+>  }
+>  #endif /* NOLIBC_IGNORE_ERRNO */
 > 
-> ---
-> 
->   drivers/gpu/drm/bridge/lontium-lt8912b.c | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/gpu/drm/bridge/lontium-lt8912b.c b/drivers/gpu/drm/bridge/lontium-lt8912b.c
-> index 3e49d855b364..760d89493276 100644
-> --- a/drivers/gpu/drm/bridge/lontium-lt8912b.c
-> +++ b/drivers/gpu/drm/bridge/lontium-lt8912b.c
-> @@ -494,6 +494,7 @@ static int lt8912_attach_dsi(struct lt8912 *lt)
->   
->   	dsi->mode_flags = MIPI_DSI_MODE_VIDEO |
->   			  MIPI_DSI_MODE_LPM |
-> +			  MIPI_DSI_MODE_VIDEO_NO_HFP |
->   			  MIPI_DSI_MODE_NO_EOT_PACKET;
->   
->   	ret = devm_mipi_dsi_attach(dev, dsi);
+> -void _start_c(long *sp);
+> +void _start_c(long *sp) __nolibc_entry;
+>  __attribute__((weak,used)) __nolibc_no_sanitize_undefined __nolibc_no_stack_protector
+>  void _start_c(long *sp)
+>  {
 
+Can we put the __nolibc_entry on the definition instead of the
+declaration for consistency?
+
+
+ Thomas
