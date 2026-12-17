@@ -1,48 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486850;
-	b=WEtk7/VL0qCkVRTSN35JAM0MvxdzDJUF7XNZyoAiX6TMITfNM02KPuG2kVI2Xzqp1Byh
-	 PM3zU9yFe0jcbTE1rr3ZdqLxTl/ePAkVK2Y4NkiOwGMxgzOtveJVXuhnNpiH59fXWlA3i
-	 2JbLQVVEZIUF5/COVXSvCSHtGzU9D4/7tiyEX3Y6Ip+Ja+OA64Knr2aVshWMLK7FTGA2N
-	 AosFppZ3Hb0LePeLgic1W7LeMQGvIS+/GV66Q4d5WeP209A5vzpCVu5w/VXUDxQ/7jvUW
-	 N7b7DnsrWhQQ5whGB20LDCOlwipDylUvuUcBuWCRzu7yO8GKIpDVQNyH0IB4sf2DTCA==
+	t=1797486952;
+	b=qh0gGcLkCnE9/PgTLguZ3saFsKimmjoxXgdB82qW3p7cge2bExiCBUGcGW90dW1XioBg
+	 rEXW0iiv3nprRaOX+JAuDVtKLGl7pbRsA3CeqQKtZ1YmEXn7Hdiek2ZRLcBj8RcaGmPbV
+	 HMx7qWx896MUarC62r8vjWiMa1NUqrJFRFO/avved2bJ02UNxcCN/90Yz9aDXGnqxnmbo
+	 qwwWx5iq0doVX5TG3cD0WKWza3v2pQRTLHabx99z34cBZeluGxFAJxm4vgwBztku+XlKj
+	 h3MXtg3X1xvZMjKSzunsdxDWYle28zrrCt+zoFmj93Knp9xPo7mxS2Kb+6ki416v7yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486850;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=KBhDQ/tmpDvPBhzryEz66OyzdGhEP5slsxrJoH9Xm18=;
-	b=aXfHLNzUQYhyjJZYhu4buTRuG3maM1fO6Rt5Jwu18CGfqVzGBZcxGgB/4TPMBi/vExsc
-	 nRFaNIuAWKMDEV1voEeK2Fd3c1QY35WnmBUaXNOfMwjos3wD0OsA1RdjhWLsrv2Lt9G6m
-	 A0lj3fNdQ20p+beuoehFXd0Pc3rUO2M/BFHJkGg8kvC1Npeqq9L0jnEOzcsF6OyPIjwZi
-	 w/t7QlrFR1PC/ojQ36ZvAu0YUO+IWyVkFz4jEre1nc7Y+barDqHbBXXbWhiwukOgqpQv7
-	 G/R7MQusTxeTLXxap8UWQs61WckRdHkjExUUNC22EwTv/cT9PtYFjg9IZ1Kc5K92STw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486952;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=6b5NSOlZtHv0uJUNFt8Qxh7LswQ4gQu1KR8en3tjEvE=;
+	b=drDIOxO8FDXF9L4mQYUUvFmw5W10H6lNdRfK1Fzi5NFBXgDifQmXcAMZ3AmCj+ZKFE87
+	 zu8FZPuzkW+yRuMj1qWoMSY9zY/ONtSPyO+gBqczaKZgllA9eL9DHIes195lA+mwcZ7aK
+	 scDPTF7UaMPfRGXsSJiax1zLjmvGXhHSFk5/tnDW4AcbuEvKE/X4O1voMdOmrojQHFpjL
+	 zSF8I/HGY8Eb9MJDrvORSIHfb7lcuGwGcPHdX8NJHELuVYE2FkmYLM89Y18BlOcDGsIxk
+	 DPrtXVG4k/rJSN8JONIHruCOC1KvhyM39kcW78GamUaXJABJkQYHoUPwL0DFf0/u7hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II7Z7290;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=hMYUm+YZ;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E4D606A31D;
-	Thu, 17 Dec 2026 05:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB05F606A31D;
+	Thu, 17 Dec 2026 05:55:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB05F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II7Z7290
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3B61F01567;
-	Thu, 17 Dec 2026 05:54:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486850;
-	bh=KBhDQ/tmpDvPBhzryEz66OyzdGhEP5slsxrJoH9Xm18=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=II7Z7290RstXWtN+zLvTgv3VTG4VuyLVbkDkFj3G5IIeMTE+8u575OGt4+H3rwYZ8
-	 G+noPqdD+metSxAOPZA5FcZ/9uOFunOqwo0YOZ+y7PxA1mcfXKJaBEk7uK/2ZBUgZK
-	 FLdGmNDtRasTnQHDPkYSw/mf6ydVBqyPNMdBezlAb3zc3uL1rq3xRi6iipLRQNwPxZ
-	 NCBmzXjI/OFAB4LmH2vqPk86yp86P46BFTkTHaSGxgO4wnfX6aSRUJfjNKYVvPxys2
-	 1E+QsJfFqs3ZtHyKUPBbPRnm7X6R2TpqwcLYGsGPCcS0Bdbwnv6hax+7MbkOLGyWWi
-	 j7aNF7XnBDc5w==
-From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:57 -0600
-Subject: [PATCH v3 14/14] drm/tyr: report the device type
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=hMYUm+YZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797486848;
+	bh=6b5NSOlZtHv0uJUNFt8Qxh7LswQ4gQu1KR8en3tjEvE=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=hMYUm+YZhOFq2zLTmJNGBun4ZvvLPWJiX+t5kGzz3CKVRn5DiGdl8s+jED3RYZgZp
+	 Ig9n4LItbPTMvgLe64KBMh4JxEAWjaJo5TYJW7xtM6bbNSdtcAszBU3EUcTsjpz6Cw
+	 Pa2JzjMRZ83Y7VrcEVc2eSgGdpRO59O0PvrBCAF4=
+X-QQ-mid: esmtpsz18t1797486842t82fc6437
+X-QQ-Originating-IP: NRqk9hhzGt5pQsQ+YXyuK/C7omadCW6LPoNBvpF0aG0=
+Received: from localhost.localdomain ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 17 Dec 2026 13:53:50 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 11620336392771302258
+EX-QQ-RecipientCnt: 21
+From: Wentao Guan <guanwentao@uniontech.com>
+To: gregkh@linuxfoundation.org
+Cc: achill@achill.org,
+	akpm@linux-foundation.org,
+	broonie@kernel.org,
+	conor@kernel.org,
+	f.fainelli@gmail.com,
+	hargar@microsoft.com,
+	jonathanh@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	linux@roeck-us.net,
+	lkft-triage@lists.linaro.org,
+	patches@kernelci.org,
+	patches@lists.linux.dev,
+	pavel@nabladev.com,
+	rwarsow@gmx.de,
+	shuah@kernel.org,
+	sr@sladewatkins.com,
+	stable@vger.kernel.org,
+	sudipm.mukherjee@gmail.com,
+	torvalds@linux-foundation.org,
+	Wentao Guan <guanwentao@uniontech.com>
+Subject: Re: [PATCH 6.6 000/631] 6.6.166-rc1 review
+Date: Thu, 17 Dec 2026 13:53:43 +0800
+Message-ID: <F1D1C2A68A6C7F4D+20261217055344.3723555-1-guanwentao@uniontech.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,74 +87,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-14-d86f404866f2@kernel.org>
-References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
-In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
- Zack Rusin <zack.rusin@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
- Gurchetan Singh <gurchetansingh@chromium.org>, 
- Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
- Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
- Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
- spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- nova-gpu@lists.linux.dev
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MgQY1K25Ph0mAZkGAUm+zGjgRD6VCAE+ot11ZGSG+Q1b21C5UeQvdnoH
+	ib6UyawuAnl53oBvy7hDiiIDEFYV1uQTPz3yOIOXU8ZONFXMOycdDJwQ5YTfpYxIOOItj19
+	oehBbD4muXtHfpM27x0aSAnLPFCiWqXw7LInUAL5fFSETdmUA1S+lt3oPheRqKn2f1XiETy
+	Q9No6xkMeGi7sTesO4wfOm8pA/aE+uhTxhAX16CxL9kZSbzarnGhRxGtLSEUmH8ClEDqjs5
+	ItpYu9ID7u2NbxwIlXaeFORc6SFLFQ1CFVQz3qxyiHPdBfk/fCqz9M/RlS09rPnzK6JI1qr
+	Wia8tBtNMHEjhg7EIWnuXIPCPqPAwxDUbR+YgCFEMU968R5NbrRVDDhvkXVwj4W3Sz3C0m6
+	fPlmDlgKD5XssM8oXauQVjAcUkIBcD67c2dDbiwa6Kr1LcMgapkiaJnNTsP/x7+TevmXrjU
+	SqsmONE8l91keMEVJkwHbLPTBz/EUlBmRUzQ0j1ZxPoEDXGeKezwENbspjkP/a+VOLmMfYw
+	K8ZVRhevfjUzF3+JH0eBl+AVY3nX57BdS24IYRb4gr2B3D4bCSLyuIlT+3oR3cU1OjraRKS
+	1FJPEDC15HsGXx/o8gHB7WP067DrMXF9oMaHKzUVz3ib9B/zAEeEodDwZKaHGecqAYnWQk5
+	PMYgSDgi1Xm5RyDySK7DoDrAsfTWHjKV4gDl11N2XIGBx23esQt4uo6j/oDR/5xBx7UNo+E
+	G14CqcW6HztN8S1Jt3dz5i+H8mbla89CIR+Ck3PEY3p1N4CSIcsTC+qYRglWmOICjES+nLk
+	7hCY8+IQWcsgN8STUkoCsP+3L53Cf8CHjbcNG2Bb1LNEDUD/jMyDY6/afpLxw01QOzftOqK
+	xViXK2iGuYmZ4RjLvy2LonaP8wh0Qm7atAeuSbmFXs8PntGsqlCiPI+lrYRrl2vksOrL5Rv
+	7OMEt0Tu9M7QGi4JdmmNbksnGW3LynMNqISfLa0//hr78dHMw2s0EAoBNk9EOlTKwqR1WBF
+	fCjBIocVBb3b6OtPI/cT4mTqCxb073rWEtJbrECw==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-Set the DRM device type via UnregisteredDevice::set_type() so that the
-generic dev_type sysfs attribute reports Tyr ARM Mali SoC GPUs as
-integrated.
+Build tested in our x86,arm64,loongarch,riscv config successfully without error.
 
-Signed-off-by: Mario Limonciello <superm1@kernel.org>
----
- drivers/gpu/drm/tyr/driver.rs | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Tested-by: Wentao Guan <guanwentao@uniontech.com>
 
-diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
-index c2b99d67369f5..73428935f7804 100644
---- a/drivers/gpu/drm/tyr/driver.rs
-+++ b/drivers/gpu/drm/tyr/driver.rs
-@@ -148,7 +148,8 @@ fn probe<'bound>(
-             // other threads of execution.
-             unsafe { pdev.dma_set_mask_and_coherent(DmaMask::try_new(pa_bits)?)? };
- 
--            let unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev, Ok(()))?;
-+            let mut unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev, Ok(()))?;
-+            unreg_dev.set_type(drm::DeviceType::Integrated);
- 
-             let mmu = Mmu::new(pdev.as_ref(), iomem.as_arc_borrow(), &gpu_info)?;
- 
+Best Regards
+Wentao Guan
 
--- 
-2.53.0
+Log:
+Linux version 6.6.166-rc1-arm64-desktop-hwe-g1f6a4a8ff926 (guanwentao@uos-PC) (aarch64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #2 SMP PREEMPT Thu Dec 17 01:16:58 CST 2026
+Linux version 6.6.166-rc1-loong64-desktop-hwe-g1f6a4a8ff926 (guanwentao@uos-PC) (loongarch64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #3 SMP PREEMPT Thu Dec 17 01:33:24 CST 2026
+Linux version 6.6.166-rc1-riscv64-desktop-hwe+ (guanwentao@uos-PC) (riscv64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #4 SMP Thu Dec 17 01:50:17 CST 2026
+Linux version 6.6.166-rc1-amd64-desktop-hwe-g1f6a4a8ff926 (guanwentao@uos-PC) (gcc (Deepin 12.3.0-17deepin18) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Dec 17 00:58:47 CST 2026
 
