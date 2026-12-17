@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478808;
-	b=pCkk1YVnWilAKPuy4u1kFyxf8qzHxcvtCFjlXQVMLHMrxSCSFSjaGLs1A3HZN3XlRNLa
-	 RYJ4BRcw6fC1Aaz4g764NsYqlZK0BPGidKuYDbgbKU/H/Vma/fBhSkCn59CjWZMeJbufs
-	 vHcAwRM9BLh1FM5h3QAjrO0Be8Z9N1HB5KkLwVLWLMxCMAqrDU0yOZeBRSS7NLdOOCjit
-	 hLwlSHmWFVJ2IZB2Vc47DBEd8H955NWAlRr/fSwe3K/kaq+qrpDPsQdoMAzYgl0iiL0k0
-	 1YIxJd+JfdBjg82SEE6kT/8JpNmN7WWMJ26u/s0q1JR3drZBoCEp7QVcnskJFUCFeoA==
+	t=1797478836;
+	b=Sep8bG3dKFXYCm3shRinw1tzhkznkLXaXGuj9qw17V94nBocQN5+CsBI9BI2DgQSbREE
+	 jxCsf2FDhq+LRvjN2vvwrykjX26Y1v8oxQzbbcD96RDpWMqufBOkTrv/qdRDRyKyiEmjN
+	 NCOT+gVuKIK+gcYlP9zrvtMlBYoWJ7IEzsx6s8UG/N5VeIlN+IZyknwCZBzt4sQCF5THQ
+	 dYcrDAZgM57/QoTLj7Eurt/TETkXh59upJuuNnY+gWE0Pyu+V5piJ1PXIBNYQVzeG1yH3
+	 f5FpPoM3uuL7a1rThJp/g1Ig2nL8J4H2NQEphYcTLPh9CUgXBmuOzlKwi/Y41znpKzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478808;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=Nn2libGjEEjyHVDf8f1CW9nZ+ENVur2UIjAxV+BrkWE=;
-	b=oGHJvFVYJDO/bNOaFo5FtV7OxxnLX9a+SFd1aA6OejG8CX3KqWxbxJCUOQD7CDyrVmQW
-	 hbdkHeR1UI+l7UDgryKwEahPrR+3hQSU1a6cQV2y1WTQd9XZixh7CaRW8XMy3dYmalTOE
-	 i5xALytX17HloeQAV3huKM4919MnpyoZ3y9UHkfaY8WcgAQ2udTunDT6Va8QnHx/Dq4et
-	 hwckMDXqzYCalCh3n2OL9UhG0hHqTRhqnxDcDM/NmK7OowJs0ye6jNtqK7Fiy3XPIkKoe
-	 J6IQxNs2QQa5IjXJ2230xCJ3bkEJtbc+GwIp3LxBzhgKc7g8i8OHap0pQEarRPvexQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478836;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=a9XHZo3Dtd8LKRPkdiL3yFMcc5Cc84jj2N0AfphJl5o=;
+	b=eLV4u0y04wAHv1JgWQAwCYVaonIq9bpM6cwoz1Obnkjgt/l13oMr5NGfAG6SbUwDEM37
+	 t14vXnjXIgP93htFMYSBXTSmsGmHhF0oSAE0TJQjbQM6DoLH472P2olRCyummRjZCKpZc
+	 L0R0xySAy9bkCQrbKr9atwNZGOrittfswGejlFyQaLURWDAkghZxvGC6gYqNb/g7STmv4
+	 LT5P7V6mxy4GZ3r8YM69+SCShyUWqY5PM18xbesI8PI6BtPw4jJ6wnWnpSihicZYnV5rJ
+	 NH2lNYrWS8v41v2MwgAJtGBOr5VQjkVJqxT52UrhfRXnrLHaKL3LSMhEykcjr1HiPLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIhzP7HF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RCvgqowj;
+	arc=none smtp.remote-ip=91.218.175.225
+Received: from mta0.migadu.com (out-225.mta0.migadu.com [91.218.175.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FF8606A31D;
-	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FAB606A321
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2FAB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIhzP7HF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64C931F00936;
-	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797478807;
-	bh=Nn2libGjEEjyHVDf8f1CW9nZ+ENVur2UIjAxV+BrkWE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=dIhzP7HFL23A6YOUmFo9DRNhzv2kuJAv2WQEnhV0YnZwjTV3VVBYOKAyOa7f3ouZG
-	 1+ZCECKwmOtISS0qad0pZucTFmQX6Q/bkzgkg2MLy+G8IfNonAZIPtffZlPel3JJ4B
-	 PZEovx9RHUO1IzvCf/IOZViCWl8kAzGgNyLIUqb48i6codsoOHbV9jkKPXQ/SfxU6M
-	 eGSUy8S/B+Zs9aHDRaezMR+X7c84mCd9mRb3Rn4zLVLD0gWZrpn3VJhKNVniRLUKeR
-	 GiK1jSBcX7hWNAR4Kjew3FXcO/10lOS2Xl5UMbXCMWhBimyk2YHLaNFXWMhb7Zj2/R
-	 5k7O/K7noVwnw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A173808236;
-	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RCvgqowj
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1SHOp+fEBwENeipm184tPr/r7LaEbqm6cwmsvHkpXsA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797478833; v=1; x=1798083633;
+ b=RCvgqowjVGLKrTghfsSzWdCUcr9vhvZz8MCRs1AKr0PbmGWNg1gzj9wrc5TsSqBkAXwOY/Bl
+ f4xKbhxVDsz6BTwMCDkO2eFqKiTnXCce+LWTaDRRp4La6M+j2i2V/oWtEVMf3R5b4/JdZWxttRQ
+ EoEvGOMushzPIMf/Z4KhpIYk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 00244e4f0bcfec7b;
+	Thu, 17 Dec 2026 03:40:27 +0000
+X-Mizu-Trace-ID: 00244e4f0bcfec7b
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 03:40:18 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: chemical: Add aosong acd10
+Message-ID: <20261217034018.GA2022537@u5ce4748bae3b54.ant.amazon.com>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <aacf4b0bcbf9aa91dc6b7348dead329503052c6b.1796958812.git.akhilesh.patil@linux.dev>
+ <20261213033753.447c4d9d@jic23-hlaptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,56 +70,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v2 0/4] bpf: Add log support for perf link_create
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179747880615.2097651.11653216828302414064.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 03:40:06 +0000
-References: <20261207143634.40150-1-leon.hwang@linux.dev>
-In-Reply-To: <20261207143634.40150-1-leon.hwang@linux.dev>
-To: Leon Hwang <leon.hwang@linux.dev>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- john.fastabend@gmail.com, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, kpsingh@kernel.org, matt@bobrowski.net,
- rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
- shuah@kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213033753.447c4d9d@jic23-hlaptop>
 
-Hello:
-
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
-
-On Mon,  7 Dec 2026 22:36:30 +0800 you wrote:
-> I'm planning to add syscall common attrs support for BPF_LINK_CREATE cmd.
+On Sun, Dec 13, 2026 at 03:37:53AM +0000, Jonathan Cameron wrote:
+> On Fri, 11 Dec 2026 04:12:31 +0000
+> Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
 > 
-> This is the third series for the plan, that adds syscall common attrs
-> support for BPF_LINK_CREATE of perf_event, tracepoint, and kprobe progs.
+> > Add bindings for acd10 CO2 sensor. This sensor has UART serial interface
+> > with 1200 baudrate and can measure CO2 concentrations in the range of 400
+> > to 5000 ppm.
+> > 
+> > Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+> A couple of trivial things.
 > 
-> Changes:
-> v1 -> v2:
-> * Update the selftest of perf_event link_create in patch 4.
-> * Drop the change in kernel/events/core.c in patch 1. (Alexei)
-> * v1: https://lore.kernel.org/bpf/20261202153739.57959-1-leon.hwang@linux.dev/
+> I didn't have anything else to add on the driver patch.
+
+Sure. Fixed in v4 patch.
+
+> > ---
+> >  .../bindings/iio/chemical/aosong,acd10.yaml   | 36 +++++++++++++++++++
+> >  MAINTAINERS                                   |  6 ++++
+> >  2 files changed, 42 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> > 
+> > diff --git a/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> > new file mode 100644
+> > index 000000000000..fd7b762cbb0d
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> > @@ -0,0 +1,36 @@
+> > +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: aosong acd10 carbon dioxide sensor
+> > +
+> > +maintainers:
+> > +  - Akhilesh Patil <akhilesh.patil@linux.dev>
+> > +
+> > +description:
+> > +  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to 5000 ppm.
+> > +  It provides serial interface over UART communication with fixed baud rate of 1200.
 > 
-> [...]
+> This line got a bit long. I think bindings are still wrapping to 80 chars in general.
 
-Here is the summary with links:
-  - [bpf-next,v2,1/4] bpf: Log invalid flags and target fds for perf link_create
-    https://git.kernel.org/bpf/bpf-next/c/63ce7689df07
-  - [bpf-next,v2,2/4] bpf: Add log support for kprobe_multi link_create
-    https://git.kernel.org/bpf/bpf-next/c/9913acf9b188
-  - [bpf-next,v2,3/4] bpf: Add log support for uprobe_multi link_create
-    https://git.kernel.org/bpf/bpf-next/c/1b61ad7cbfba
-  - [bpf-next,v2,4/4] selftests/bpf: Test perf event and multi-probe link creation logs
-    https://git.kernel.org/bpf/bpf-next/c/dcce5f4c89bb
+Fixed.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> 
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index e8f06145fb54..18da72d2064b 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -3743,6 +3743,12 @@ S:	Supported
+> >  W:	http://www.akm.com/
+> >  F:	drivers/iio/magnetometer/ak8974.c
+> >  
+> > +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
+> > +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+> > +L:	linux-iio@vger.kernel.org
+> 
+> Drop the list.  There is a patch under review that drops all of these
+> on basis that scripts will get them from the top level IIO entry anyway.
 
+Sure. Dropped the list.
 
+> 
+> > +S:	Maintained
+> > +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> > +
+> >  AOSONG AGS02MA TVOC SENSOR DRIVER
+> >  M:	Anshul Dalal <anshulusr@gmail.com>
+> >  L:	linux-iio@vger.kernel.org
+> 
