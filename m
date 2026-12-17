@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535104;
-	b=z6sP18rThZ+mZovFX8B1gMgTKijpxP91SbImex64nu9csRg1Wcp1WTM1/CaeZUUZRloC
-	 vGbzsITfNH7zHpWuTYvseTGXbjyxw1V7G4uMkroY9XOIJgsFg51OtEAmsyMM3e5fLcj3M
-	 /gCZoFmThfMcCfIIbEcuSiHzFMlW1qM/ysgGuRyfUvErJk6xh+Cn44ea7L8fbBWisXrng
-	 u0X1WNbkw5KnS7kW4qolwTfErB5Fp6BZnsdDC2kIFQ/aOrAYh3fEU7KXF+IqFNxjglJMr
-	 HtoeIFDNMsUpLPjqsgZxxLx6WwnTJ49GCMmgMfNHt0lD68S5naDeTulYz7eWOZAVTzw==
+	t=1797535210;
+	b=hHvPCGdykW9ROVRyrr9NNSrkkTub2zAyMVs5G+U2U/h5qeJ6UK56pqYWRMqoSDbqYyy9
+	 yYYju1NWXlAGB/Sgyy3I3Bo8h1vtIk5ma97Z37FmCHWrMwM9ZuL0MFMj9NENjeb7Ljg9B
+	 MnKN2tn2jXVQ4A0KFHTIEMBJ0QZH2YeZTMpUoKWGByS3GhXIt2fj+hD4c/UDzkeu1hO19
+	 2HI8h8V6QeUtgdIdvy4pL9sD2LL7W/UAvK8jMKB/uZHaISSGt4rmh9laweK/E8gYEjNq2
+	 YZiKyWmF0QxSqH3eG5AB/9FCTbzp77bCI2zAM1b99neVSAhf0Q0wKwBdsNfwILxU8bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535104;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GcPDTaNR8a2khjbLRkFlZdsv0Y+bcbrlAknkxCNj4iM=;
-	b=ESdX+tPnZ1VtvMJWgNC8P34x4Ir0dVCj7JObSIC0hhorpCrJ2Sh4uAwrwMZzwBkj2I0J
-	 vJURDfu84QQCAntxsELGSvDpxt3bzL4ba/9P1k3fGU+fENrQhzuqwWUWoaK31PbSzcIpu
-	 cKDKqtSHqqnhSb7nCzpDGsBCewjXECFZijXqu7QoFb83OC1k98nCN8dBIOQCmXHDvyFfG
-	 3DDD5JB9YKEuOmX56LwSHQl49NJy2YbLaSSI+7aRCxee1avMhGe/UFDE9wsqe7AIkPQvL
-	 r71vylser3jdEMUIfyhM56YXq5HLDH8RSXtR/Wo3d82OfEpxlcFL8FouHHXefCOEf5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535210;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Nm6kkuGJorgsQrjCbru69xBSpVGbu/692uIinT2+FQk=;
+	b=vuiEHadVRRESV5Bt2PrRnYmaPe41OBhcKkG3EcaIm6pji0bbAKq2woPCfrYF1MSnN0wR
+	 ElVC8alSNgq/D9FD4SgsFSPH4qNTSbr/ZnYfMzihVj2kvuFIRm2DxlDy5PlWNMS70Lwb7
+	 6NWzJn7/357s928M+MJpApTlYSkAp47kNppzRkGJy7QwJfFozvX+HQb12OdI/f8wPqRhT
+	 ChBiCEBdG3B+keF3ibOrNQo/SjYyxLe5jsq8Wg/p2TVR7SumbNLTffAcXk+Le8S8uppzT
+	 Wr3QrvAt9u80FAhCx6o6f4rLFTgCYi/2gvEdaqKKFzKZlR/YQ9qcYD9q5/XRixH4Rvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=h7wnLWdY;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=B1+7uWmg;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RPLG1Cqp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8791606A33B
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8791606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6824E606A33D;
+	Thu, 17 Dec 2026 19:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=h7wnLWdY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=B1+7uWmg
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id CF2EC1380702
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:18:21 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 14:18:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797535094;
-	 x=1797538694; bh=GcPDTaNR8a2khjbLRkFlZdsv0Y+bcbrlAknkxCNj4iM=; b=
-	h7wnLWdYwciYHVbOTuRFhAWK1Cth+s+HMCjGDZp2qMtLRRfjiiIRRSEMrBuNN6ZP
-	RWGhcmz7tZMKv0Vw/384akyJ3m58W7lSti89w+AzuYajrKF9H+/3fxK8HwIuPF8d
-	9nxLlO0THl4+YmRkVQ+0T4ZQ7x4LPCv+mCB8WOHWlB+2KzoKopQ7Ti0XUPOMvLNF
-	w3bcCDjNq5E2ueHe3JTynNa4U5ccJI4cJMayVSqGZr/5fIto0VDkiMemsSe0QSWh
-	vTwQIKP/w+qLke828MposDHR67iTlRNHrjnPys5mFqCEvgJ2hek1nt/rzb+MKjS8
-	EeIrkefHuNCEk7c41bZYyQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797535094; x=
-	1797538694; bh=GcPDTaNR8a2khjbLRkFlZdsv0Y+bcbrlAknkxCNj4iM=; b=B
-	1+7uWmgjkxjxG7v1Je8C3DY67zFecZABaOir7oxCrjvRE+HBqaH0K6MTROd1Lwr/
-	35V8xz3GKnnD8dwfKk1WM/94GC9VR+xHqStI4nJq0ByM6OQ7OuoaOVjB8YuItN9g
-	+kvTUoZ7kMxru7INXWJ/o7NNGMeJbkgmvHv7TSVKDt5U4OCWJ1o7a+r/Lf6ydm1l
-	5sRJyapjzuYdOy932DLkO2wwIoYOkVA8l+j0UObLgnX+qATLSfx/mtNbCdysfwQn
-	fZOn38EzEaPPKyASokt1Yr6tnLTlRn/sFkwjwCZf9uGXW3RPNeT8W6161snF6j9B
-	aCoXJNOCmdj3czKof6W/A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797535094; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:X5FKtuh3nMUPCaJMn8hvUOfNE+Dv2+hw47LglCsAZgi1mjo
-	Ud5/jJqLOFU0rSUw0hlZOnWxnRM9tQjRdF/Bf4LP2JAwC5E1+BoS/7KwQFuKxtij
-	q6LmfsjvOjfWLy+h8P4kLwgyYT2+HZSxETTKNSzlk2Xac9gmkLbkvf4txss34wLK
-	/TQ1WBQExJMg9BU7gVSDO15l87z/RSsX2WBXhraB45NcBgyqPnN3vuq4b+abxyfR
-	lhfhyMiK0O7cU4P1H4CBKTzKeEIosiO6GKLF1FVOncIOiuawOdwSc4bfuRAc5SJP
-	YwZTlHpeElmwaNdE92YeI+8az9+EUjvHl5QKh3Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:NcInxaOyFAfc/SLNFV+6eRffHnXb4E1hRgLGrJ3eAkQ=:UE4wwWrNBNmq8XBh9thwTUCjUCDSFsaaYuZg2jooYD8=;
-X-ME-Sender: <xms:cjUka-o8xaAabaFjQgCNX7fnTK36AOIlmPGr_0_ng8DKM2iCz26wsg>
-    <xme:cjUka3f_-5fw0KMhXQo7wFN5VailREv1U6DjwhtUVolW7lOfmyzw0NT3EioRi1IS1
-    zL2XQbP3dTeGbbZNrzuk1pEqjDfvSJZ5kqThAzxB4OZHTuv2H1C5FM>
-X-ME-Proxy-Cause: dmFkZTFiyuj8OCF1qmFv2NLwv3lS8GCX75dpJRImi8S5lru/1k3+I/7PI86ZBaSfeQBJc3
-    UPQaKfPqbh33guMHMY5jHPnqVQh0RdLpbukfgXG1HUfAJ+YfZxNj1JjvL/4FmGUjkOnvEa
-    X09BJiWUuuuNwkSaYa81IwOhjmzJurhfAqKDweFuzgObkyNSn7XOB+E2fMQiiMBGic2ApZ
-    lFnapHQG39TgPOCpi7aF8b7aju7vTavo1VciExbgdd+hZbiXosHaU0sjKWDV901qbgACoE
-    GkrCg9rV9lzzXfmBlN1WwnuvBqJYmWAATwKaRMHaaW1r2+CV5yxwbBtfzKaD/R2S9LZfUm
-    +qSJOFPdNvMITrKbEr/uQHqSweUoFLU38vZy26uUtYhthY4k1jtM42w6JUnWURWLCiPkWN
-    qFsAmSzDJttPLW1Q/r/B6OB8rJBDIY78VhbFgGdgSmfqHB6p+Dlq0Z5OPbF0nxdrefi1qe
-    aW5n7N4glu5BMANDdQUoaI8B6GfY/O2loi5ab8k9gw30nBkopnQXc5wWOYjktaqA65bAVR
-    +XHiIxuP/nRM8hPc06jARPWdoNZ+HMLR5zavJPcty9V4d2gFhlyx7Mr1HfEIaO/E8mU+sp
-    bKPBa65/VFY2eFUM20/RQDa4ZszDKOuS2k2+amICHidKV/RgMrngpJ7+1GeA
-X-ME-Proxy: <xmx:dDUka0pbNwHiw31NRHpAAcV7SQhG6Ep7olUOMHgy2hfk083loUP-WA>
-    <xmx:dDUka28kUEJQikYKKlD5CU0yPIkVmHwKnMlbn-xxAgdktW0oLDLwbA>
-    <xmx:dDUka63fJM_ykqE9i1cwNo8AFq4V8-moqrAbpPhjYEoWVzq5VxyKwg>
-    <xmx:dDUka5BpadYvSEnp0JkkyzBnpKpqeLYSDbvz48C2l5wy-IVMkbJppQ>
-    <xmx:djUkazDdHznd7ZzGeHgNWfswoLFgZ4ws1nRZ_k9EVYG9QjdUbyApNHNc>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 89C2EF8009C; Thu, 17 Dec 2026 14:18:10 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RPLG1Cqp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4A841F000D9;
+	Thu, 17 Dec 2026 19:20:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797535210;
+	bh=Nm6kkuGJorgsQrjCbru69xBSpVGbu/692uIinT2+FQk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=RPLG1CqpnZvx+Ff1pR3JUGDh8tHbkgPXj0HiTRdDHNtDyg8vQSWAC9JWe5YXhBY9l
+	 tT79Bn9EFXT6vq7YnsSQCvNTfi6kFrOh/P+OEbhf9Nl8bzWBEzase5CM/Xl3DnC6j2
+	 pcPFfQwrMoUsqJQuOBX7JzWxZoM0QCDqiO537n3c=
+Date: Thu, 17 Dec 2026 11:20:09 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qian Xiao <heyheyco@gmail.com>
+Cc: Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, Krystian Kaniewski
+ <krystianmkaniewski@gmail.com>
+Subject: Re: [PATCH v3] xarray: fix index jumping backwards in
+ xas_find_marked()
+Message-Id: <20261217112009.145e83b7afae607c5fd862e7@linux-foundation.org>
+In-Reply-To: <20261217181132.2249852-1-heyheyco@gmail.com>
+References: <20261124213424.2224554-1-heyheyco@gmail.com>
+	<20261126190847.3064508-1-heyheyco@gmail.com>
+	<20261127222110.3755894-1-heyheyco@gmail.com>
+	<20261128191203.6d8a42b8a55809048367f903@linux-foundation.org>
+	<20261129235255.848478-1-heyheyco@gmail.com>
+	<20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
+	<20261217181132.2249852-1-heyheyco@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,135 +63,461 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AlcNyVgdaXXB
-Date: Thu, 17 Dec 2026 20:17:19 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Message-Id: <cc4eedaf-626d-428b-b1c2-ed0922e3488d@app.fastmail.com>
-In-Reply-To: <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
-Subject: Re: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document RZ/T2N support
-Content-Type: text/plain
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-Hi Biju,
+On Thu, 17 Dec 2026 10:11:31 -0800 Qian Xiao <heyheyco@gmail.com> wrote:
 
-On Mon, Dec 7, 2026, at 19:31, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
-> binding.
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-
-Thanks for your patch!
-
-> index 655154534c0f..1db1d1c70229 100644
-> --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> @@ -52,6 +52,7 @@ properties:
->        - renesas,r8a779f0-cpg-mssr # R-Car S4-8
->        - renesas,r8a779g0-cpg-mssr # R-Car V4H
->        - renesas,r8a779h0-cpg-mssr # R-Car V4M
-> +      - renesas,r9a07g076-cpg-mssr # RZ/T2N
->        - renesas,r9a09g077-cpg-mssr # RZ/T2H
->        - renesas,r9a09g087-cpg-mssr # RZ/N2H
+> On Wed, 2 Dec 2026 17:06:44 -0800 Andrew Morton wrote:
+> > I've temporarily turned your patch into a series of three:
+> >
+> > 1: add the test
+> > 2: add your fix
+> > 3: add a (needed) -fix for the Sashiko thing
 > 
-> @@ -75,6 +76,7 @@ properties:
->          - extal     # All
->          - extalr    # Most R-Car Gen3 and RZ/G2
->          - usb_extal # Most R-Car Gen2 and RZ/G1
-> +        - sciextclk # RZ/T2N
+> I noticed the xas_find_marked() series is no longer in mm-unstable. Is
+> it on hold, and would you like me to look into the races flagged in the
+> follow-up review?
 
-Missing "tck"?
+Yeah, sorry.  I split the testcase apart from the fix to make the
+effects of the fix demonstrable in testing.  Then I was poking at the
+(legitimate) Sashiko report.  Then I ran out of time and shelved it for
+later.  It's very low-priority as far as I can tell - no in-tree
+callers are affected by this bug.
 
-> 
->    '#clock-cells':
->      description: |
-> @@ -108,6 +110,21 @@ required:
->    - '#power-domain-cells'
-> 
->  allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: renesas,r9a07g076-cpg-mssr
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        clocks:
-> +          minItems: 2
+I'll append the resulting 2-patch series here.  Please take a look at
+progressing this when you have time.
 
-3
+The xarray.c change is very large for something which nobody presently
+cares about!  So top priority should be getting this change down to a
+more appropriate size.
 
-> +        clock-names:
-> +          items:
-> +            - const: extal
-> +            - const: sciextclk
+Thanks.
 
-Missing "tck".
 
->    - if:
->        properties:
->          compatible:
 
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-> @@ -0,0 +1,24 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> + *
-> + * Copyright (C) 2026 Renesas Electronics Corp.
-> + */
-> +
-> +#ifndef __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
-> +#define __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
 
-..._CPG_MSSR_H__ (also at the end)
 
-> +
-> +#include <dt-bindings/clock/renesas-cpg-mssr.h>
-> +
-> +/* R9A07G076 CPG Core Clocks */
-> +#define R9A07G076_CLK_CA55C0		0
-> +#define R9A07G076_CLK_CA55C1		1
-> +#define R9A07G076_CLK_CA55S		2
-> +#define R9A07G076_CLK_CR52_CPU0		3
-> +#define R9A07G076_CLK_CR52_CPU1		4
+From: Qian Xiao <heyheyco@gmail.com>
+Subject: lib/test_xarray: check marked iteration across multi-index entries
+Date: Fri, 27 Nov 2026 14:21:09 -0800
 
-R9A07G076_CLK_CR52_C0 and R9A07G076_CLK_CR52_C1?
-Cfr. Table 7.2 ("Specifications of clock generation circuit (internal
-clock)").
+Patch series "xarray: fix marked iterator index after multi-index
+entries", v2.
 
-> +#define R9A07G076_CLK_CKIO		5
-> +#define R9A07G076_CLK_PCLKAH		6
-> +#define R9A07G076_CLK_PCLKAM		7
-> +#define R9A07G076_CLK_PCLKAL		8
-> +#define R9A07G076_CLK_PCLKH		9
-> +#define R9A07G076_CLK_PCLKM		10
-> +
-> +#endif /* __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__ */
+A marked XArray lookup can move its index backwards when the search starts
+in a multi-index entry.  A later search can use an offset that no longer
+agrees with the index and return an entry already passed.
 
-Gr{oetje,eeting}s,
+Patch 1 adds Qian Xiao's tests for lookup, splitting, pausing and
+advancing across marked multi-index entries.  Patch 2 adds a userspace
+test which splits an entry in the middle of an xas_find_marked() call.
+Patch 3 is Qian's iterator fix.  It also stops a concurrent sibling store
+from sending an advancing search backwards, and it retries if the entry
+was split during the lookup.
 
-                                                Geert
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+This patch (of 2):
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Add Qian's test cases first. They check the index and returned entry
+when a lookup starts inside a marked multi-index entry, after that
+entry is split, and when the walk is paused or continued. They expose
+the existing index and offset mismatch before the iterator changes.
+
+Link: https://patch.msgid.link/20261127222110.3755894-1-heyheyco@gmail.com
+Signed-off-by: Qian Xiao <heyheyco@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Wilcox <willy@infradead.org>
+
+ lib/test_xarray.c |  165 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 165 insertions(+)
+
+--- a/lib/test_xarray.c~lib-test_xarray-check-marked-iteration-across-multi-index-entries
++++ a/lib/test_xarray.c
+@@ -1348,6 +1348,170 @@ out:
+ #endif
+ }
+ 
++static noinline void check_multi_find_marked_nonleaf(struct xarray *xa)
++{
++#ifdef CONFIG_XARRAY_MULTI
++	unsigned int order = XA_CHUNK_SHIFT + 1;
++	unsigned long next = 1UL << order;
++	unsigned long start = next - 1;
++	XA_STATE(xas, xa, start);
++	XA_STATE_ORDER(split, xa, 0, 0);
++	void *entry;
++	unsigned long i;
++
++	/* Multi-index entry in two slots of a non-leaf node, both marked. */
++	xa_store_order(xa, 0, order, xa_mk_index(0), GFP_KERNEL);
++	xa_set_mark(xa, 0, XA_MARK_0);
++	XA_BUG_ON(xa, xa_store_index(xa, next, GFP_KERNEL) != NULL);
++	xa_set_mark(xa, next, XA_MARK_0);
++
++	rcu_read_lock();
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != xa_mk_index(0));
++	XA_BUG_ON(xa, xas.xa_index != start);
++
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != xa_mk_index(next));
++	XA_BUG_ON(xa, xas.xa_index != next);
++
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != NULL);
++	rcu_read_unlock();
++
++	xa_destroy(xa);
++	XA_BUG_ON(xa, !xa_empty(xa));
++
++	/* Split the multi-index entry after a lookup begins inside it. */
++	xa_store_order(xa, 0, order, xa_mk_index(0), GFP_KERNEL);
++	xa_set_mark(xa, 0, XA_MARK_0);
++	XA_BUG_ON(xa, xa_store_index(xa, next, GFP_KERNEL) != NULL);
++	xa_set_mark(xa, next, XA_MARK_0);
++
++	xas_set(&xas, start);
++	rcu_read_lock();
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != xa_mk_index(0));
++	XA_BUG_ON(xa, xas.xa_index != start);
++	rcu_read_unlock();
++
++	xas_split_alloc(&split, xa_mk_index(0), order, GFP_KERNEL);
++	if (xas_error(&split)) {
++		XA_BUG_ON(xa, true);
++		goto out;
++	}
++	xas_lock(&split);
++	xas_split(&split, xa_mk_index(0), order);
++	for (i = 0; i < next; i++)
++		__xa_store(xa, i, xa_mk_index(i), 0);
++	xas_unlock(&split);
++
++	rcu_read_lock();
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != xa_mk_index(next));
++	XA_BUG_ON(xa, xas.xa_index != next);
++
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != NULL);
++	rcu_read_unlock();
++
++	xa_destroy(xa);
++
++	/* Nothing marked past the index already walked. */
++	xa_store_order(xa, 0, order, xa_mk_index(0), GFP_KERNEL);
++	xa_set_mark(xa, 0, XA_MARK_0);
++	XA_BUG_ON(xa, xa_store_index(xa, next, GFP_KERNEL) != NULL);
++
++	xas_set(&xas, start);
++	rcu_read_lock();
++	entry = xas_load(&xas);
++	XA_BUG_ON(xa, entry != xa_mk_index(0));
++	XA_BUG_ON(xa, xas.xa_index != start);
++	rcu_read_unlock();
++
++	xas_set(&split, 0);
++	xas_split_alloc(&split, xa_mk_index(0), order, GFP_KERNEL);
++	if (xas_error(&split)) {
++		XA_BUG_ON(xa, true);
++		goto out;
++	}
++	xas_lock(&split);
++	xas_split(&split, xa_mk_index(0), order);
++	for (i = 0; i < next; i++)
++		__xa_store(xa, i, xa_mk_index(i), 0);
++	xas_unlock(&split);
++
++	rcu_read_lock();
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != NULL);
++	rcu_read_unlock();
++
++	xa_destroy(xa);
++
++	/* Pausing resumes at the next marked entry, without repeating. */
++	xa_store_order(xa, 0, order, xa_mk_index(0), GFP_KERNEL);
++	xa_set_mark(xa, 0, XA_MARK_0);
++	XA_BUG_ON(xa, xa_store_index(xa, next, GFP_KERNEL) != NULL);
++	xa_set_mark(xa, next, XA_MARK_0);
++	xas_set(&xas, start);
++	rcu_read_lock();
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != xa_mk_index(0));
++	XA_BUG_ON(xa, xas.xa_index != start);
++	xas_pause(&xas);
++	XA_BUG_ON(xa, xas.xa_index != next);
++	entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++	XA_BUG_ON(xa, entry != xa_mk_index(next));
++	XA_BUG_ON(xa, xas.xa_index != next);
++	rcu_read_unlock();
++
++	xa_destroy(xa);
++
++	/*
++	 * A leaf multi-index entry.  The next step must not use a canonical
++	 * slot left behind by the first lookup.
++	 */
++	if (XA_CHUNK_SHIFT > 2) {
++		unsigned int leaf_order = 2;
++		unsigned long leaf_next = 1UL << leaf_order;
++		unsigned long leaf_start = leaf_next - 1;
++
++		xa_store_order(xa, 0, leaf_order, xa_mk_index(0), GFP_KERNEL);
++		xa_set_mark(xa, 0, XA_MARK_0);
++		XA_BUG_ON(xa, xa_store_index(xa, leaf_next, GFP_KERNEL) != NULL);
++		xa_set_mark(xa, leaf_next, XA_MARK_0);
++
++		xas_set(&xas, leaf_start);
++		rcu_read_lock();
++		entry = xas_find_marked(&xas, ULONG_MAX, XA_MARK_0);
++		XA_BUG_ON(xa, entry != xa_mk_index(0));
++		XA_BUG_ON(xa, xas.xa_index != leaf_start);
++		rcu_read_unlock();
++
++		xas_set(&split, 0);
++		xas_split_alloc(&split, xa_mk_index(0), leaf_order, GFP_KERNEL);
++		if (xas_error(&split)) {
++			XA_BUG_ON(xa, true);
++			goto out;
++		}
++		xas_lock(&split);
++		xas_split(&split, xa_mk_index(0), leaf_order);
++		for (i = 0; i < leaf_next; i++)
++			__xa_store(xa, i, xa_mk_index(i), 0);
++		xas_unlock(&split);
++
++		rcu_read_lock();
++		entry = xas_next_marked(&xas, ULONG_MAX, XA_MARK_0);
++		XA_BUG_ON(xa, entry != xa_mk_index(leaf_next));
++		XA_BUG_ON(xa, xas.xa_index != leaf_next);
++		rcu_read_unlock();
++	}
++
++out:
++	xa_destroy(xa);
++	XA_BUG_ON(xa, !xa_empty(xa));
++#endif
++}
++
+ static noinline void check_find_1(struct xarray *xa)
+ {
+ 	unsigned long i, j, k;
+@@ -1472,6 +1636,7 @@ static noinline void check_find(struct x
+ 	check_multi_find_2(xa);
+ 	check_multi_find_3(xa);
+ 	check_multi_find_4(xa);
++	check_multi_find_marked_nonleaf(xa);
+ }
+ 
+ /* See find_swap_entry() in mm/shmem.c */
+_
+
+
+From: Qian Xiao <heyheyco@gmail.com>
+Subject: xarray: fix index jumping backwards in xas_find_marked()
+Date: Fri, 27 Nov 2026 14:21:09 -0800
+
+A page-cache scan starting inside a marked large folio can move its
+index backwards. If that folio is split during the scan,
+filemap_get_folios_tag() can return newly split folios before the
+requested range. Background writeback can spend its finite page
+budget on those folios and leave dirty folios in the requested range
+for a later pass. This can increase dirty-page throttling for writers.
+Folios under writeback cannot be split, and this review has not found
+a case where a data-integrity sync reports success without writing
+the requested dirty data.
+
+xas_find_marked() can move xa_index backwards to the first slot of
+a multi-index entry. After the cursor is walked, xa_offset can
+also disagree with xa_index. If that entry is split, the next search
+can return a marked entry below the index already reached.
+
+Keep xa_index while resolving a sibling. Align xa_offset before
+advancing or pausing, and make xas_next_marked() use the slower path
+when the two disagree. Return XA_RETRY_ENTRY if a changed tree would
+move the index backwards or descend into the wrong node. Have
+xa_find_after() handle the retry before its sibling check.
+
+A marked slot which the search has selected can be replaced with a sibling
+entry by a concurrent multi-index store.  Keep advancing in that case.
+Going back to the entry's first slot would leave xa_offset behind xa_index
+and could return an entry already passed, which xa_find_after() could then
+mistake for a sibling of its starting entry and skip.
+
+An entry can also be split under RCU after xas_find_marked() has read the
+sibling entry in xa_index's slot and before it reads the entry's first
+slot.  The first slot then holds the first of the new, smaller entries.
+That would be returned although xa_index is in one of the others, and the
+next call would skip the entry which is now at xa_index.  Read xa_index's
+slot again before returning, and return XA_RETRY_ENTRY if it no longer
+points to xa_offset.  This needs an smp_rmb(): xas_split() and
+xas_try_split() write xa_index's slot before they write the first slot,
+and we read them in the other order.  No in-tree user is known to be
+affected by this one.  The page cache checks each folio with xas_reload()
+after taking a reference, and the other callers either hold the xa_lock or
+have no multi-index entries.
+
+xas_load() and xas_find() have the same problem with a split, in
+xas_descend().  That is not fixed here.
+
+[akpm@linux-foundation.org: keep advancing after a concurrent sibling store]
+[akpm@linux-foundation.org: retry if the entry was split during the lookup]
+Link: https://lore.kernel.org/b0bf98a720f546f69ae25ce7a9ebf702.3@linux-foundation.org
+Link: https://patch.msgid.link/20261127222110.3755894-1-heyheyco@gmail.com
+Fixes: b803b42823d0 ("xarray: Add XArray iterators")
+Signed-off-by: Qian Xiao <heyheyco@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/sashiko-outbox-239089@kernel.org
+Closes: https://lore.kernel.org/sashiko-outbox-248890@kernel.org
+Cc: Matthew Wilcox <willy@infradead.org>
+Cc: <stable@vger.kernel.org>
+
+ include/linux/xarray.h |    3 +
+ lib/xarray.c           |   64 ++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 59 insertions(+), 8 deletions(-)
+
+--- a/include/linux/xarray.h~xarray-fix-index-jumping-backwards-in-xas_find_marked
++++ a/include/linux/xarray.h
+@@ -1778,7 +1778,8 @@ static inline void *xas_next_marked(stru
+ 	void *entry;
+ 	unsigned int offset;
+ 
+-	if (unlikely(xas_not_node(node) || node->shift))
++	if (unlikely(xas_not_node(node) || node->shift ||
++			xas->xa_offset != (xas->xa_index & XA_CHUNK_MASK)))
+ 		return xas_find_marked(xas, max, mark);
+ 	offset = xas_find_chunk(xas, true, mark);
+ 	xas->xa_offset = offset;
+--- a/lib/xarray.c~xarray-fix-index-jumping-backwards-in-xas_find_marked
++++ a/lib/xarray.c
+@@ -11,6 +11,7 @@
+ #include <linux/list.h>
+ #include <linux/slab.h>
+ #include <linux/xarray.h>
++#include <asm/barrier.h>
+ 
+ #include "radix-tree.h"
+ 
+@@ -1288,6 +1289,9 @@ void xas_pause(struct xa_state *xas)
+ 	if (xas_invalid(xas))
+ 		return;
+ 
++	if (node && xas->xa_offset != get_offset(xas->xa_index, node))
++		xas->xa_offset = get_offset(xas->xa_index, node);
++
+ 	xas->xa_node = XAS_RESTART;
+ 	if (node) {
+ 		unsigned long offset = xas->xa_offset;
+@@ -1450,6 +1454,36 @@ void *xas_find(struct xa_state *xas, uns
+ EXPORT_SYMBOL_GPL(xas_find);
+ 
+ /**
++ * xas_was_split() - Was the entry split while xas_find_marked() looked it up?
++ * @xas: XArray operation state.
++ *
++ * If xa_index is inside a multi-index entry, xas_find_marked() reads the
++ * sibling entry in xa_index's slot, sets xa_offset to the slot which that
++ * points to and reads the entry from there.  Under RCU the entry can be
++ * split between those two reads, and the slot at xa_offset then holds an
++ * entry which no longer includes xa_index.
++ *
++ * So read xa_index's slot again.  xas_split() writes that slot before it
++ * writes the slot at xa_offset and we read them in the other order.  If we
++ * read a new entry at xa_offset then we will see that xa_index's slot has
++ * changed too.
++ *
++ * Return: %true if xa_index's slot no longer points to xa_offset.
++ */
++static bool xas_was_split(const struct xa_state *xas)
++{
++	unsigned int offset = get_offset(xas->xa_index, xas->xa_node);
++
++	if (xas->xa_offset == offset)
++		return false;
++
++	/* Pairs with rcu_assign_pointer() in xas_split() */
++	smp_rmb();
++	return xa_entry(xas->xa, xas->xa_node, offset) !=
++			xa_mk_sibling(xas->xa_offset);
++}
++
++/**
+  * xas_find_marked() - Find the next marked entry in the XArray.
+  * @xas: XArray operation state.
+  * @max: Highest index to return.
+@@ -1500,6 +1534,14 @@ void *xas_find_marked(struct xa_state *x
+ 		xas->xa_offset = xas->xa_index >> xas->xa_node->shift;
+ 	}
+ 
++	if (advance &&
++	    xas->xa_offset != get_offset(xas->xa_index, xas->xa_node)) {
++		if (!xas->xa_node->shift)
++			xas->xa_offset = ((xas->xa_index - 1) & XA_CHUNK_MASK) + 1;
++		else
++			xas->xa_offset = get_offset(xas->xa_index, xas->xa_node);
++	}
++
+ 	while (xas->xa_index <= max) {
+ 		if (unlikely(xas->xa_offset == XA_CHUNK_SIZE)) {
+ 			xas->xa_offset = xas->xa_node->offset + 1;
+@@ -1512,14 +1554,14 @@ void *xas_find_marked(struct xa_state *x
+ 
+ 		if (!advance) {
+ 			entry = xa_entry(xas->xa, xas->xa_node, xas->xa_offset);
+-			if (xa_is_sibling(entry)) {
++			if (xa_is_sibling(entry))
+ 				xas->xa_offset = xa_to_sibling(entry);
+-				xas_move_index(xas, xas->xa_offset);
+-			}
+ 		}
+ 
+ 		offset = xas_find_chunk(xas, advance, mark);
+ 		if (offset > xas->xa_offset) {
++			if (offset <= get_offset(xas->xa_index, xas->xa_node))
++				return XA_RETRY_ENTRY;
+ 			advance = false;
+ 			xas_move_index(xas, offset);
+ 			/* Mind the wrap */
+@@ -1533,10 +1575,17 @@ void *xas_find_marked(struct xa_state *x
+ 		entry = xa_entry(xas->xa, xas->xa_node, xas->xa_offset);
+ 		if (!entry && !(xa_track_free(xas->xa) && mark == XA_FREE_MARK))
+ 			continue;
+-		if (xa_is_sibling(entry))
++		if (xa_is_sibling(entry)) {
++			advance = true;
+ 			continue;
+-		if (!xa_is_node(entry))
++		}
++		if (!xa_is_node(entry)) {
++			if (xas_was_split(xas))
++				return XA_RETRY_ENTRY;
+ 			return entry;
++		}
++		if (xas->xa_offset != get_offset(xas->xa_index, xas->xa_node))
++			return XA_RETRY_ENTRY;
+ 		xas->xa_node = xa_to_node(entry);
+ 		xas_set_offset(xas);
+ 	}
+@@ -2263,12 +2312,13 @@ void *xa_find_after(struct xarray *xa, u
+ 		else
+ 			entry = xas_find(&xas, max);
+ 
++		if (xas_retry(&xas, entry))
++			continue;
+ 		if (xas_invalid(&xas))
+ 			break;
+ 		if (xas_sibling(&xas))
+ 			continue;
+-		if (!xas_retry(&xas, entry))
+-			break;
++		break;
+ 	}
+ 	rcu_read_unlock();
+ 
+_
+
