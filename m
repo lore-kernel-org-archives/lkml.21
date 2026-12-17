@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523041;
-	b=q0XOjuESFnddhB3mO8V/fXPp4dDSXhX2dV38s6kb604wbRBMXT227sUY79H/3upo5t6k
-	 4gbYy9xd55STfqOBnUgYUsRwBNJvrtzPlnmAaYhZeRChrK10s/BG9UnDXPiTKHK8y/nJ/
-	 qIcy05nHYru6d3UOLpwlqbcjsCqqbKEKGn7HNa0gbxJHP/uGUDhvLdriKw8E2XPw66s4/
-	 etO7qeyfuO1tLZZWcqf/ltH3zMfkiaEjzDMzjWDf38jJEtJO2KL7wBbya4kTDGS8lj22M
-	 I6Z7Z93dNGzoqbDHIkASiHOkRAcbKyU4Mf7JHRNEQoPECYkDVAgnuzhAGLyYWHCbKfg==
+	t=1797523087;
+	b=OldFyafG7CbA0dFC3eflL8kVVhs/CPSXIqLWMK3725qQtDxIudOMosYMoGr36J1hiuxx
+	 aXRYqMiPYEu3yGkijoqH9XAheOenzsy+MnaLLz48ATRGJNfyk8I/lgtN7kIL+rE0hQfey
+	 CIChtWzcEOXcc8oXDjXhdFRnChy7T1Sf3DE8IGIQ4URF4VYEOOqnTdg1r4y/hKu0xzc4o
+	 hTl31O2HCTX0vMjK/1xyT7Rl7USkfHT8teUXaw0RYDB4+QAETIfx98tXbNzZ6OSfESkq/
+	 BTZW9thQaYO57HrMQ0f1APkV4PkWdkfJvzuAGS5hV0Tq8Q603n7d9UESD/DBIXdD3wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523041;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=9ekC18WL7xarN6bGzE0hW3O9V2YFc3MkDAgmxFUD1/c=;
-	b=en6MNvBV/vjtXx0TNRZsf/QhfUq3jcP9+AUTSRNk91U9zFc/gFNil3XVEgfFEmYA9nFf
-	 1Fsc7BwuqI3e8FErBHYn1kb/FuJn2lHEdC/6z1rY3FEqIyPkO7mvg6Awc9BqPZR94+4SP
-	 lVUxsaeoO202qKLxRUkxI7xZuY8PqZntv4SOF3Shxk5ozfSKTYfmtdjnKGfAf/Q6ke5uI
-	 s1mjQzP72H2B5xyBUimb4HuOVzi2oHtdmlM+mfHPTkAq2xBLbgEP9Kb1xtNR9skj9R0Bz
-	 8EGsGgGPf0Fd1WZ5EsNF4bOt6Hxt0z/SxSGP+/aEHMKer356/NWDuJl4tIHwDWr+Msw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523087;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FCsWBM7uMwIQ/6VTu0XixeWGTtRlcWS8L7r+8CScrsQ=;
+	b=0vhneJvEv9ReOPQZ6bvewQg5Mzo3IVdAzaXdGRvXkW5h8rZNRNKz+cabolakuxL2KFgB
+	 BZ1ouPM15FITcz7BzgoldOevZlPWnxlspANp6k+IlccTe1ixAefx6cxQHQMdjWveV3KAC
+	 iUPWe14WoYgZaXP22jUMR5ngGeHf7L8lKwNDjPzV3le7/Sg3P15aY+Y7eq67loW/jvyeh
+	 s7HaBNIBikQT1NWa2nnGYrfeY4+cO4saIcHG7AFHznpaAG8LvWg8OZTIjAjkpgoKavF5v
+	 V6SYfVNykwFufaw2d29O4DoP+6l9C3TW4M3FnTJ0y1++VxQhCkFMnHt/rVAitjlBcTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RBuJ7HCg;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XA5DX4GS;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A44606A31D;
-	Thu, 17 Dec 2026 15:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A44606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E5F606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:58:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E5F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RBuJ7HCg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9e
-	kC18WL7xarN6bGzE0hW3O9V2YFc3MkDAgmxFUD1/c=; b=RBuJ7HCgQL6BUrVYtx
-	ni8OJtPBXkm901lexRzxMCABRS9kUFKg4z4tSc+f6IPz1jRyR/BfASi468vxl4GO
-	YxY+QkSA5oJadphgn9henYX7w7tbrIEYJd1MmM+gd6dRU5R97rb5NibC/5Zw7aTr
-	FElHfnkgHr8R9d70qUqcfvRnI=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3__5FBiRrNH2JPA--.435S3;
-	Thu, 17 Dec 2026 23:56:55 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 2/2] mmc: sdhci-dove: check return value of devm_clk_get_enabled()
-Date: Thu, 17 Dec 2026 23:56:52 +0800
-Message-ID: <20261217155652.552816-2-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217155652.552816-1-zihengw03@163.com>
-References: <20261216-division-muck-85748442da43@spud>
- <20261217155652.552816-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XA5DX4GS
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33713e5e6daso1145421eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:58:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797523086; x=1798127886; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FCsWBM7uMwIQ/6VTu0XixeWGTtRlcWS8L7r+8CScrsQ=;
+        b=XA5DX4GSJcVlJmDpSqvHuc3RD5H6M84mCfAZ1uSveKlAwSbzGV6WmiqEFJQmxuEgvD
+         ccUMozJcDqZ5lGgr+dLm4LSK+ax4LpPIJU49CqDZDY0vgwPFipp9aNnuB6EGea5RiLoU
+         nt9U5g/fIWdSL5k9WclkdPyU0AKscSahZrxPciM5ExFvSzZwHq5lAIFNBwC/ASo5Xj2D
+         xTWta3K0KmeVpD4JdaEqW8KB6I26+QM6yrkK9nGPTmFFDUZOOR2iSuDsFIUPSI5skgXF
+         D4lew42WpXv3+daN5LulI9DQKKc1HnTEl8HUL4JGsUG5lU2WaW0BwseKqL8Yp82C+p1p
+         /38Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797523086; x=1798127886;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FCsWBM7uMwIQ/6VTu0XixeWGTtRlcWS8L7r+8CScrsQ=;
+        b=AK0iIVg4oV+7Rktg1xUKdMQmHTaU+PGGCBSeH0vBmispu3f73QyPi1QMT2nT/qld4o
+         19G2ukTTvaUfYzNqkvjF5bG5BCv1I4w2t9gkz2rFqgg75jtDSjRSHtpXcE3IXBekboK5
+         8eFxG4nO/Wo/JgXeqpUiJJR2HzbIsqwaiphi2vsbIYYRU/0fxjRJYMs5y6cQy7rQvCkJ
+         kiGsQA7hK/MtC0kjDMs/58K9HTm2J+Ds1mUnLdqJNXBp7yNe85Gl0VOi6n5qzMIRnS8m
+         P8oqS6QXBthA7QMof2+l6HqAnMAbYwo9enEoQtBbk8rHIdYnjqRzYXzoDf2FNbMUdecU
+         j3QA==
+X-Forwarded-Encrypted: i=1; AL+hErHTw5IXpB+q891H+m/BvMGNVuGQCJyZw1NFd3z2zWoVCrt2o8y5YnNdAbLd4KZXJwxbQGTGJd78EDkzGy8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWyvkUv/iuv4g4mTPxaMw0vCW1WjOa+4O2E/7WTw9wwgbrAN7t
+	NdDjxSOZxVJ3edNlq2QB9HuXMCWLSS2LQIcmsAjF/FeFWTMF1qeqm9Gn3YNzFtXHHBMTlcVnlv3
+	8z8a17A==
+X-Received: from dybmf41.prod.google.com ([2002:a05:7301:929:b0:389:e6cb:b515])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:5408:b0:386:a193:9afa
+ with SMTP id 5a478bee46e88-38a725a4c13mr2751427eec.11.1797523079755; Thu, 17
+ Dec 2026 07:57:59 -0800 (PST)
+Date: Thu, 17 Dec 2026 07:57:51 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,58 +75,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3__5FBiRrNH2JPA--.435S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF47trWkAr1UXrW5KFWfKrg_yoW8Aw4kpa
-	nYvrW5KF10gr40krZrWw17u3WFyw1jgFWagr1rGw1Sv3y3GFyYvrZ3CFWFvF4FvrWkGF4F
-	g3ZxXF1kJFyDZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2UDJUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qh3x2skBkiVUwAA3S
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217155756.3506853-1-surenb@google.com>
+Subject: [PATCH v2 0/5] VMA locking API cleanup
+From: Suren Baghdasaryan <surenb@google.com>
+To: akpm@linux-foundation.org
+Cc: david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org, 
+	shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, rppt@kernel.org, 
+	mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, 
+	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
+	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
+	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, surenb@google.com, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-sdhci_dove_probe() assigns the return value of devm_clk_get_enabled()
-to pltfm_host->clk without checking IS_ERR(). If acquiring the clock
-fails, an ERR_PTR is stored in pltfm_host->clk while probe still
-returns 0.
+Fix a number of quirks in the current VMA locking API which make them hard
+to use and maintain. Consolidate duplicate locking code:
+- Fix asymmetry in vma_start_read() which requires RCU read lock to be
+  held by the caller and might drop it depending on a failure. The new
+  implementation keeps RCU read lock untouched.
+- Disambiguate error codes returned by vma_start_read() by returning an
+  int error code instead of a VMA pointer.
+- Handle !CONFIG_MMU consistently across VMA locking APIs
+  (vma_start_read_locked_nested(), vma_start_read_unlocked(),
+  lock_next_vma(), and vma_end_write_all()).
+- Refactor part of lock_next_vma() into a new trylock_next_vma() function
+  and use it inside bpf_iter_task_vma_find_next().
+- Consolidate VMA locking code between walkers in fs/proc/task_mmu.c and
+  BPF's stack_map_get_build_id_offset_sleepable() by introducing a new
+  struct vma_read_context and vma_read_context_*() APIs.
 
-Because sdhci_dove_driver uses sdhci_pltfm_pmops, sdhci_pltfm_resume()
-later passes pltfm_host->clk directly to clk_prepare_enable(). Unlike
-clk_disable_unprepare(), clk_prepare() and clk_enable() only guard
-against NULL and dereference clk->core on an ERR_PTR.
+Changes since v1 [1]:
+- Added Reviewed-by, Tested-by and Acked-by tags, per Lorenzo Stoakes,
+  Chuanhua Han, David Hildenbrand.
+- Changed vma_start_read(), trylock_next_vma(), and lock_next_vma() to
+  return an int error code instead of an ERR_PTR() VMA pointer, per
+  Lorenzo Stoakes.
+- Added a patch to handle !CONFIG_MMU consistently across VMA locking
+  APIs.
+- Renamed struct vma_read_ctx to struct vma_read_context, added
+  vma_read_context_{init,is_mmap_locked,mmap_lock,lock_next}() helpers,
+  and converted fs/proc/task_mmu.c to use them throughout, per
+  Lorenzo Stoakes.
 
-Since the clock is required by the marvell,dove-sdhci binding, propagate
-PTR_ERR(pltfm_host->clk) when IS_ERR() is true.
+[1] https://lore.kernel.org/all/20261214022125.150073-1-surenb@google.com/
 
-Found by LLM-assisted static analysis.
-Compile-tested on x86_64 with CONFIG_COMPILE_TEST=y; not tested on real
-hardware.
+Applies over mm-unstable.
 
-Fixes: 1ab0d2d79b9a ("mmc: sdhci: enable/disable the clock in sdhci_pltfm_suspend/resume")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v3 -> v4:
-- No changes.
+Suren Baghdasaryan (5):
+  mm/vma: do not drop the RCU read lock in vma_start_read()
+  mm/vma: return distinct error codes from vma_start_read()
+  mm/vma: handle !CONFIG_MMU consistently in VMA locking APIs
+  mm/vma: add trylock_next_vma() for iterating without mmap_lock
+  mm/vma: add struct vma_read_context for VMA lock or mmap_lock readers
 
-v3: https://lore.kernel.org/r/20261216084636.416904-2-zihengw03@163.com
-v2: https://lore.kernel.org/r/20261204093013.1769384-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261204091221.1768503-1-zihengw03@163.com
- drivers/mmc/host/sdhci-dove.c | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/mm/process_addrs.rst |  18 ++-
+ fs/proc/internal.h                 |   8 +-
+ fs/proc/task_mmu.c                 | 144 ++++++-----------
+ include/linux/mmap_lock.h          | 169 ++++++++++++++++++--
+ kernel/bpf/stackmap.c              |  80 ++--------
+ kernel/bpf/task_iter.c             |  57 ++++---
+ mm/mmap_lock.c                     | 244 +++++++++++++++++++++--------
+ 7 files changed, 443 insertions(+), 277 deletions(-)
 
-diff --git a/drivers/mmc/host/sdhci-dove.c b/drivers/mmc/host/sdhci-dove.c
-index dbfaee4a5..39258abde 100644
---- a/drivers/mmc/host/sdhci-dove.c
-+++ b/drivers/mmc/host/sdhci-dove.c
-@@ -76,6 +76,8 @@ static int sdhci_dove_probe(struct platform_device *pdev)
- 
- 	pltfm_host = sdhci_priv(host);
- 	pltfm_host->clk = devm_clk_get_enabled(&pdev->dev, NULL);
-+	if (IS_ERR(pltfm_host->clk))
-+		return PTR_ERR(pltfm_host->clk);
- 
- 	ret = mmc_of_parse(host->mmc);
- 	if (ret)
+
+base-commit: 0e0e2f5d12322892964a2717c1b63ab239d6ec71
 -- 
-2.43.0
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
