@@ -1,61 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498450;
-	b=3ePJZOyJhC2ej6zDN33oFknKKzPrnok8f2twgpxr1SrZwma2TA/Sdyc8mLwBKB+tOMrb
-	 PV+148ynhJgfJDuL+asdyq9eeDLmZwQK3dLA1Q1cI/egQ743v/bsD50ZecAyQlX3uFwCD
-	 D7or4D7hYs9MGe5LvjskS6Nom1ck96CoZYxds7P43QvTRKX/9HpGb4qeug6zPFJRjRRgJ
-	 +gI7iIOkY6JDGakjJZeFFpl4zMmQSe2pO1AJ2sgtNDYJ3n/xqFH5QNPhh2EQLl3E0Cz/k
-	 O5QkgzpHPZmmtCmhAmYx2LkVcmvhyumiYd5y6hcKqQ9XYBb7kdrmdncI4TFoFkZ/Kfg==
+	t=1797498493;
+	b=wgJayBxUKAvVmkNhniRSSQGXtZVSLtMiQp66JugplOnXyG3r4aCnjTHET4CIY93XHQZA
+	 q14YgDJw7XdcwThKAdWNuObGy0AFwlCu7zhWkEXjW1RttvLrXBHx0e8fW3+MWQBHTL5pP
+	 lVencm8aKjX88IQwCsuGOIMyahQ30Dh5lThnoP70fZgUt/0iIpwg+UP3FWD52CdE2crK1
+	 Srm8WQTB5eFVLNc4x+ChjxDie8HCpqSVN4SPuHrHRMK6UjRGBqBrIx+Jttg3zyEYDnW5k
+	 qyL9RGmPxVjQSl0YmNEG5MPEzlXTXH4GGjaBs5ccRW+4tk6B+0pcKuVSf1ArCqbnHJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498450;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JhZiB1622MIwGzb39gDe2UUn4rD4WkKGBuMX2sDGLh4=;
-	b=N0C0n8v/9hGY4F+RndHUMIhdnGc2rn4AXnbFSjeLJZ9nd9vhxV9rhec7aURKeEuyE0dO
-	 iiPAa+l8c3Fw5htHMVjSBRVAbSZUeb9h3U6fMao08cEWlTwZ4pA6lyZEvVOf/5Xo4CGCZ
-	 AKzC5xRqeyGPYwwU7EHw+M6TwhVAtTokK0Ns5C2oA6XweLQD3sj9ZFzk9+Y2i0aUEMZhq
-	 Dmi3C9Eh6UoRFZNuec1H7RVKvkRq1PgAthIrb8Em0by83AjA+XLWjVueamkcd/4fIyfgl
-	 7UJvD2XOcQIHy6SWNFdIjWlfw7gRJp1ufXnCUAs9AumdnCx2D7VGfoelrV9JzW1vRdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498493;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=6fyDugYe0i/AVhIzYL8ln+BKH5LhI0+kxjmbRMEINqQ=;
+	b=CYXrIRwywezjn5ZDoK+nkBbnAJXci0wZI6UuTrSkIcdaHPhQMQ+2wXnpQToeXkdH9ojf
+	 L69T1aqhzZLPREkzxJzdo5uqki0spVNTveVHuGoSLSXoNfysV1TTYlPmr8N+O64OtgMTN
+	 O0BOsceE58ccbSamuCTLQLqrrgvn9dxs7muvcjF5Kv4j7ldlks2Egp9MwtXLH8YjeYzZS
+	 MQnPa4O18+gcBy0bgeUdABh+UAuar7XHpquY7SYUFZv8hKaYyLB1e08py/CmIwGfRSINQ
+	 OK3wJa63rpXStmIN6ZB/SKynGobkquW7SVsOB3OGQEFOQq/qCXMjRU3GtyOQ9XN0FsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAZDtX5q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lyPLGj5T;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fSVtaSiR;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F63606A69F;
-	Thu, 17 Dec 2026 09:07:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6403C606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6403C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAZDtX5q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24EEE1F01567;
-	Thu, 17 Dec 2026 09:07:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797498449;
-	bh=JhZiB1622MIwGzb39gDe2UUn4rD4WkKGBuMX2sDGLh4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EAZDtX5qdGe5PnEz97J34DFgvt1fPygx4CCGpZ/3IVwLrwugaZf12eiD0BccqIfYi
-	 2YGB//zcO4U/SB+W1m3x1KzrIvP3eh3FOAoxtDrAmeH8LF0jrh7Bs/vK5b5XR4dsQF
-	 Tw2YOuadcMW3Bkeidx6nZnbkM5HjZQrgbOi6LIyNm6gCzCG3zIYwuEgIogmrPNotG0
-	 5az5Xi4/64DMDbU+xHfHV2J7fU0g+mov/WDCDUg7uDHj8coX4EO7JVXSPk0ATOo9nT
-	 JOkBiLc/gr8QlX5N8efOUBG4h4CIdzLfZZgL4UgxJQmCixGpHVki7Jlaf0/OWfs6nW
-	 iHgmG1k3tTSWw==
-Subject: Re: [PATCH net-next 3/3] selftests: bonding: add tests to verify
- updelay is honored
-From: netdev-bot+sashiko@kernel.org
-To: hangbin.liu@linux.dev
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, willemb@google.com, pabeni@redhat.com,
- jon.toppins+linux@gmail.com, shuah@kernel.org, jay.vosburgh@canonical.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 09:07:28 +0000
-Message-ID: <179749844869.3147.9591639504927569448@kernel.org>
-In-Reply-To: <20261215-bond_balance_rr-v1-3-9a19f8aedac3@kylinos.cn>
-References: <20261215-bond_balance_rr-v1-3-9a19f8aedac3@kylinos.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lyPLGj5T;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fSVtaSiR
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c2oe4071281
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:08:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=6fyDugYe0i/AVhIzYL8ln+BKH5LhI0+kxjm
+	bRMEINqQ=; b=lyPLGj5TO/mfUMx8eCMct5JxEKgf+AfJ9AKVsozV/l8lh5rC2EK
+	uWDdm9ER7uRwSWAY1p9OmTh+J0MnDTCknPVmbrH0MaKJCFgarIompHFCZZwkWn+X
+	LwRC0j5WUcaqGlSTrX/VeZq5/atQUdE/dylLfXu3UKHQaD9Y5s9MZnkiUbKL5Dwf
+	924QmMVWHjYHXAY/y6Huk4FFV7uaDcExxcIbqg/HqND3mmACBBMB6bUu/IHFY+L1
+	iE+sAuAyexeFv5FO2js9hlq6vMGPX9VNmLoj9ptnos671g1WIgx93rDpfNFn6EyW
+	RhSVHe1mN5G4LNh3mD0LYRAQyqXCLxXxRoQ==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9h47g0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:08:12 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce1dd962a3eso539698a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:08:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797498491; x=1798103291; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6fyDugYe0i/AVhIzYL8ln+BKH5LhI0+kxjmbRMEINqQ=;
+        b=fSVtaSiRlXYYGwn+F83C1PuK6fkxyIVQpvvF2EecrlXO5fG37q/HEcUK7IeD9yjDXl
+         YuFIGfmr6fXguCe2DhIgGZ5TqN9i2TxHxwutiEASOWKH4EPQ7hjxnW2OtazSDwzzY0dD
+         kepNJHldbm8VuxzviIV2fglbG5h44DSzX1uzaNdMQoh9Dv/48i+sgCjgUjN3YjYqJLzv
+         p3NlZbB2XDN53atWP/2wzPjjDQSFTDg3G37DlC0WfiiVUtUAl2Brixeb7ohMGu2uePYI
+         GNSLD7dnLOgO927Y9VS+W2aKzFx+ewftDd/psZhQLDNTWPALaF9L95AMuQAu/NCnjHJy
+         zhKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498491; x=1798103291;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6fyDugYe0i/AVhIzYL8ln+BKH5LhI0+kxjmbRMEINqQ=;
+        b=0h+QIgt85cxCv+qXPvRSMS9Ablmz7Bpt8mzffxFsMCZF55Pc07UhqypABDnzPs+wjK
+         TLmbKGBQZNVUdJ9wAfmvogZYdoqcTomT8fC04HCV9h+WILtubsW1V0p5opLfKV3PcdHF
+         W36+3dUm9oiTr7fF2upOzFB5cEFJgaZs+PPp0iLJblxSUhC7yD3sC16h2zq+bB2n/dbX
+         w0unoc6SYsiikOVfTMBY9OnNF6dhazbsorT8BCdTWDpSRRqFzJnTwswQzsOGajxgT7MA
+         VXP09MhxwFWh8f+Vrgas0UyURWAe6+aX7kQ5/wkXWpx/hzgCPKrwWZDwL08qvOOqCKp6
+         l8wg==
+X-Forwarded-Encrypted: i=1; AL+hErHi/RQZUDx/hq6Dsyl46xsOztvm3+I3Ok/WVBV8SK2BgMQ+ayvQDJnhPHdQcC46ThmDWJwGKGeo8J2ZYag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTtMru6RV2owtHW89k/4IClSyJ4EjTDTfQnFoeYE9n0horXW4n
+	sVo2FlEBOSTnEHLbLH+SOjmWLORsK3sEqMn0+IQb5DoQvsk9Re5ZMhDqAz0+MtLWdwGRaw8dgrk
+	YwZjdlQD7m6hXqDHDa3AAe4E0gUBzRbvJBlZbzFqoAjcFz9FYfDWbHfIhoWvQKsFOMac=
+X-Gm-Gg: AZFdTZc7wJakli0fGWuZQq7W/1RHXqzwfIyAVvca7EQc4vRE220pAsXnCG71DdtmFcm
+	PyX7dG8aMugoCbQzBvYBlrCvNDkMwQhbqdAh5YKbiJ7oHgjMxqJIlAm4mSiwHde2q0c6X95Fnz4
+	+fIMTpt7RRnD/7tJGvT3186Bk13sTKFS3Ju7B53MKAtJGXFYykjC0MkO9dB489juBkO5lxcvoFY
+	b/XWqURBPWu+iiP2KCflfpcxIHtbvq4dYf+C/GucmYda/NejydgT9dwBhQDaEb/pv0N/hNnBXSt
+	YbODGTi15M/nF+vXSQjKIuoVOq0wI3hCj3k5BeZAkgDrFzh1q8ivuppiVspivLatlUCw/zMGgfI
+	7Z3aS0eiKG3ULgKSLK1QvnQPUzsOuO2MVB/MLknib7B9qcgGPlGcEucUu6ctb/qwCBd0Q4P3DeA
+	oEspSWvZYrsoOnnwxMbpYhetSGUB9N+rI0QBPB9fxs1hY0A2NaT086XHGved+blxn5K9+6aL6Tq
+	+rwC4c+0V13dZIt75I5hLIXJAM4TuTR18mL
+X-Received: by 2002:a05:6a20:10f6:b0:414:1abc:6ebc with SMTP id adf61e73a8af0-429e63d40c1mr1445270637.5.1797498491380;
+        Thu, 17 Dec 2026 01:08:11 -0800 (PST)
+X-Received: by 2002:a05:6a20:10f6:b0:414:1abc:6ebc with SMTP id adf61e73a8af0-429e63d40c1mr1445233637.5.1797498490870;
+        Thu, 17 Dec 2026 01:08:10 -0800 (PST)
+Received: from QCOM-oorDxvP0dv.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf69568sm5134872a12.14.2026.12.17.01.08.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:08:10 -0800 (PST)
+From: Shankar C <shankar.c@oss.qualcomm.com>
+To: anup@brainfault.org, tglx@kernel.org, radu@rendec.net, pjw@kernel.org,
+        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+        sunilvl@oss.qualcomm.com
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+        shankar@fw64.net, Shankar C <shankar.c@oss.qualcomm.com>
+Subject: [PATCH v4] irqchip/riscv-imsic: Use the global config for ACPI fwnode lookup
+Date: Thu, 17 Dec 2026 09:07:57 +0000
+Message-ID: <20261217090757.279294-1-shankar.c@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,268 +120,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNiBTYWx0ZWRfXypV/bJgGjRMU
+ edQxnhCWX4C6ATzbDPJg/zoOD8va9yh+yd56YtrYvt2dJWSnOjlXhB3MjMrw0K6A/lc05MCl0CB
+ yDFGGsC6G7dBuMD77Xdb/zFe73Q9AMJeDMsM9fA9My4mdwu94r97WZwx8qJ0ABss0b/vYv38gQR
+ HLc7BvLCm8mebzmeljndxa85RfATQxosv86KI/bEglXqxRQsh7PkgYUOXFpxyFDBhx8PZo3fX2O
+ pGHlKwGD/rEYw45Wio79B2/hExyVr/pqZUJuaoO68txjlhGLTwfvKc5uz75Do4HxyCuaCVwJJH6
+ nxkICnwg9YAG2I0oWO6AvRHWMH/h5nDxuYz2g5NUNB/PpTwr5Hpd6S3NVX8cflh4lInUOzrLJKP
+ 5MTx0/1yNfFZl6HMLxvTyoNRGINBqdNzsJNskDgPi6UZk0zaJLjBE5JHlQLiVGRAqL7rZQbsOeF
+ sb+ZXaWhw3vsnKujzdg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNiBTYWx0ZWRfX/yr8GDD3Sne/
+ b1aG/sJ7mwChXM72PxgSqDFI9oENbqa2V0B6oOekRTDwwg+xvnAZ0bnyLA2jKelG1R3y+INhBMv
+ 9ILkj5DlzYndjrk2voQsxJh9NYhlDik=
+X-Authority-Analysis: v=2.4 cv=Xv5vqlF9 c=1 sm=1 tr=0 ts=6b23a67c cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=W-_n0kkjAAAA:8 a=HYabIgl8u4gll2-zuz4A:9 a=x9snwWr2DeNwDh03kgHS:22
+ a=qeNa2pbTr82C0GpJEZFS:22
+X-Proofpoint-ORIG-GUID: -x0VHRgB4tLPmw0Yh7zkrpduKi4Hnrue
+X-Proofpoint-GUID: -x0VHRgB4tLPmw0Yh7zkrpduKi4Hnrue
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 malwarescore=0
+ adultscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170036
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Use the fwnode exposed by the global configuration in commit
+ff6f8cd2919b ("irqchip/riscv-imsic: Expose the fwnode via the global
+config"). Remove the separate ACPI fwnode pointer to avoid duplicating
+the reference.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+Signed-off-by: Shankar C <shankar.c@oss.qualcomm.com>
+Reviewed-by: Sunil V L <sunilvl@oss.qualcomm.com>
+Reviewed-by: Anup Patel <anup@brainfault.org>
+---
+Changes in v4:
+- Rename the local ACPI MADT IMSIC pointer to acpi_imsic to avoid
+  shadowing the global IMSIC state pointer.
+- Set imsic->global.fwnode to NULL on cleanup.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Changes in v3:
+- Fixed commit message.
 
-- [Medium] selftests: bonding: test_honored_updelay() races with
-  linkwatch in TLB/ALB
-- [Low] The author identity and the DCO sign-off do not match.
-- [Low] recovery-updelay.sh now sources net/lib.sh instead of
-  net/forwarding/lib.sh, and this drops the root-privilege skip check…
-- [Low] The patch widens what recovery-updelay.sh tests but leaves its
-  header comment unchanged, and it renames every test case without…
-- [Low] test_honored_updelay() in lag_lib.sh only checks half of 'updelay
-  is honored'.
+Changes in v2:
+- Store the global configuration pointer locally to avoid calling
+  imsic_get_global_config() twice in imsic_acpi_get_fwnode().
 
---
+ drivers/irqchip/irq-riscv-imsic-early.c | 16 +++++-----------
+ include/linux/irqchip/riscv-imsic.h     |  8 +++++++-
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-selftests: bonding: add tests to verify updelay is honored
-
-This adds test_honored_updelay() to lag_lib.sh. When updelay is greater
-than 2000ms, it checks that a slave stays in GOING_BACK while another
-link is active. It also switches recovery-updelay.sh from
-net/forwarding/lib.sh to net/lib.sh and adds a jq requirement.
-
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-
-[Severity: Low]
-This isn't a bug, but the author is Hangbin Liu <hangbin.liu@linux.dev>,
-while the only Signed-off-by is for liuhangbin@kylinos.cn.
-checkpatch.pl reports this as FROM_SIGN_OFF_MISMATCH.
-
-The other two patches in the series have the same mismatch:
-"bonding: use curr_active_slave for ignore updelay if available" and
-"selftests: bonding: test recovery updelay for all bonding modes".
-
-When the series is resent, could the author address be changed to match,
-or a Signed-off-by for hangbin.liu@linux.dev be added?
-
-> diff --git a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-> index f2e43b6c4c811..71852d5a79166 100644
-> --- a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-> +++ b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-
-[ ... ]
-
-> +test_honored_updelay()
-> +{
-> +	local rc
-> +
-> +	# Test A: 2 ports enslaved at the same time. After a while,
-> +	# one port down (eth1 already down in previous testing), then up,
-> +	# the updelay should be honored
-> +	ip netns exec ${SWITCH} ip link set eth1 up
-> +	sleep 1
-> +	# The link state from DOWN to GOING_BACK
-> +	test_going_back ${CLIENT} eth1
-> +	rc=$?
-> +	check_err $rc "honored updelay A: link eth1 should be GOING_BACK"
-> +
-> +	# Test B: one port enslaved, after 2s, second port enslaved (we set
-> +	# eth1 nomaster and then enslave), updelay should be honored.
-> +	ip netns exec ${CLIENT} ip link set eth1 nomaster
-> +	sleep 2
-> +	ip netns exec ${CLIENT} ip link set eth1 master bond0
-> +	sleep 0.5
-> +	test_going_back ${CLIENT} eth1
-> +	rc=$?
-> +	check_err $rc "honored updelay B.1: link eth1 should be GOING_BACK"
-> +
-> +	ip netns exec ${SWITCH} ip link set eth1 down
-> +	sleep 0.5
-> +	ip netns exec ${SWITCH} ip link set eth1 up
-> +	sleep 1
-> +	test_going_back ${CLIENT} eth1
-> +	rc=$?
-> +	check_err $rc "honored updelay B.2: link eth1 should be GOING_BACK"
-> +}
-
-[Severity: Medium]
-Can Test A race with linkwatch in balance-tlb and balance-alb?
-
-For modes 5 and 6, bond_miimon_inspect() does not look at
-curr_active_slave when it decides ignore_updelay. It takes the else
-branch and uses bond->usable_slaves instead:
-
-drivers/net/bonding/bond_main.c:bond_miimon_inspect() {
-    ...
-	} else {
-		struct bond_up_slave *usable_slaves;
-
-		usable_slaves = rcu_dereference(bond->usable_slaves);
-
-		if (usable_slaves && usable_slaves->count == 0)
-			ignore_updelay = true;
-	}
-    ...
-}
-
-Earlier in test_bond_recovery(), the SWITCH side takes eth1 down
-while eth0 is not yet BOND_LINK_UP. The NETDEV_CHANGE from linkwatch
-goes through bond_slave_netdev_event() and bond_update_slave_arr(),
-which leaves usable_slaves->count at 0. When eth0 is later committed
-to BOND_LINK_UP, bond_alb_handle_link_change() only rebuilds the
-array if bond_is_nondyn_tlb() is true.
-
-tlb_dynamic_lb=1 is the default for balance-tlb and is always set
-for balance-alb. In both modes the count stays at 0, even though
-eth0 is up and the ping succeeds.
-
-Test A then sets SWITCH eth1 up. veth_open() turns the CLIENT eth1
-carrier on synchronously. The NETDEV_CHANGE that would refresh
-usable_slaves only arrives later, from linkwatch_work.
-
-bond_mii_monitor() runs bond_miimon_inspect() under rcu_read_lock()
-without RTNL. A miimon tick that lands in that window sees the
-carrier up with a stale count of 0. It sets ignore_updelay, zeroes
-slave->delay and proposes BOND_LINK_UP rather than BOND_LINK_BACK.
-test_going_back() then fails.
-
-With updelay 5000 and 10000 in modes 5 and 6, Test A can therefore
-fail intermittently. The result depends on whether the miimon tick
-or linkwatch_work runs first.
-
-When linkwatch wins, Test A passes, but it doesn't cover the case its
-comment describes (two ports enslaved at the same time). Checking
-eth1 right after create_bond() would seem to hit the stale count on
-the second miimon tick every time in these modes.
-
-Should the first patch in the series ("bonding: use
-curr_active_slave for ignore updelay if available") also handle the
-stale usable_slaves count? For example, it could use
-curr_active_slave for balance-tlb and balance-alb, or refresh the
-array on link-up when tlb_dynamic_lb is set. Or should Test A be
-restructured so its result doesn't depend on this ordering?
-
-[Severity: Low]
-Does test_honored_updelay() check that updelay is honored, or only that
-eth1 is still in GOING_BACK at one sample point?
-
-Each sub-test reads mii_status once and never waits for eth1 to reach UP.
-In bond_miimon_inspect(), a BOND_LINK_BACK slave counts down slave->delay
-once per miimon tick before it is promoted:
-
-drivers/net/bonding/bond_main.c:bond_miimon_inspect() {
-    ...
-			if (slave->delay <= 0) {
-				bond_propose_link_state(slave, BOND_LINK_UP);
-				commit++;
-				ignore_updelay = false;
-				continue;
-			}
-
-			slave->delay--;
-    ...
-}
-
-The commit message's narrower claim holds: a slave that skips updelay
-entirely would fail these checks.
-
-With updelay 5000 or 10000, though, all three checks still pass in two
-cases:
-
-- a slave that stays in BACK forever;
-- a slave promoted after about 1.5s instead of 5s.
-
-Nothing checks the move to UP before lag_reset_network deletes bond0.
-
-In B.2, eth1 is still in BACK from B.1, with roughly 4.5s of updelay
-left. If the bond never noticed the down/up flap, wouldn't the B.2 check
-still read GOING_BACK and pass?
-
-Could a slowwait/busywait for mii_status == UP within updelay plus a
-margin be added? A check that it is not UP before updelay minus a margin
-would also help.
-
->  test_bond_recovery()
->  {
-> +	local delay="$6"
->  	RET=0
-
-[ ... ]
-
-> @@ -161,6 +203,11 @@ test_bond_recovery()
->  
->  	local rc=$?
->  	check_err $rc "Bond failed to recover"
-> -	log_test "$1 ($2) bond recovery"
-> +
-> +	if [ "$delay" -gt 2000 ]; then
-> +		test_honored_updelay
-> +	fi
-> +
-> +	log_test "$1 ($2) bond recovery updelay $delay"
-
-[Severity: Low]
-This isn't a bug, but this rename changes the name of every test case
-reported for all modes and delays. CI tracking keyed on case names will
-see all the old cases disappear. The new names are an improvement, but
-could the commit message mention the rename?
-
-Also, the header of recovery-updelay.sh still describes only the
-ignore-updelay half of bonding.rst 13.1:
-
-# Regression Test:
-#  When the bond is configured with down/updelay and the link state of
-#  slave members flaps if there are no remaining members up the bond
-#  should immediately select a member to bring up. (from bonding.txt
-#  section 13.1 paragraph 4)
-
-For updelay 5000 and 10000, the script now also runs
-test_honored_updelay(). The header doesn't describe what the
-"honored updelay A/B.1/B.2" failures mean. Could it be updated as well?
-
-> diff --git a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-> index 6b2e2f2ed8896..1858270966c69 100755
-> --- a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-> +++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-> @@ -18,14 +18,12 @@
->  #  +-------------+       +-----------+
->  #     172.20.2.1           172.20.2.2
->  
-> -
-> -REQUIRE_MZ=no
-> -REQUIRE_JQ=no
-> -NUM_NETIFS=0
->  lib_dir=$(dirname "$0")
-> -source "$lib_dir"/../../../net/forwarding/lib.sh
-> +source "$lib_dir"/../../../net/lib.sh
->  source "$lib_dir"/lag_lib.sh
->  
-> +require_command jq
-> +
-
-[Severity: Low]
-Does this switch drop the root-privilege skip? net/forwarding/lib.sh runs
-this check when it is sourced:
-
-tools/testing/selftests/net/forwarding/lib.sh:
-if [[ "$(id -u)" -ne 0 ]]; then
-	echo "SKIP: need root privileges"
-	exit $ksft_skip
-fi
-
-net/lib.sh has no equivalent, and the patch only adds require_command jq.
-
-A non-root run used to end with a clean ksft SKIP. Now the ip netns add
-and ip link add calls in lag_setup_network fail, and the script reports
-test failures instead.
-
-The commit message says "net/lib.sh is enough for lag_lib.sh's recovery
-path". Should a root check be added here, or the change be mentioned?
-
->  cleanup()
->  {
->  	lag_cleanup
-
+diff --git a/drivers/irqchip/irq-riscv-imsic-early.c b/drivers/irqchip/irq-riscv-imsic-early.c
+index 06726a062b75..a6bfe452327f 100644
+--- a/drivers/irqchip/irq-riscv-imsic-early.c
++++ b/drivers/irqchip/irq-riscv-imsic-early.c
+@@ -248,18 +248,11 @@ IRQCHIP_DECLARE(riscv_imsic, "riscv,imsics", imsic_early_dt_init);
+ 
+ #ifdef CONFIG_ACPI
+ 
+-static struct fwnode_handle *imsic_acpi_fwnode;
+-
+-struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev)
+-{
+-	return imsic_acpi_fwnode;
+-}
+-EXPORT_SYMBOL_GPL(imsic_acpi_get_fwnode);
+-
+ static int __init imsic_early_acpi_init(union acpi_subtable_headers *header,
+ 					const unsigned long end)
+ {
+-	struct acpi_madt_imsic *imsic = (struct acpi_madt_imsic *)header;
++	struct fwnode_handle *imsic_acpi_fwnode;
++	struct acpi_madt_imsic *acpi_imsic = (struct acpi_madt_imsic *)header;
+ 	int rc;
+ 
+ 	imsic_acpi_fwnode = irq_domain_alloc_named_fwnode("imsic");
+@@ -269,7 +262,7 @@ static int __init imsic_early_acpi_init(union acpi_subtable_headers *header,
+ 	}
+ 
+ 	/* Setup IMSIC state */
+-	rc = imsic_setup_state(imsic_acpi_fwnode, imsic);
++	rc = imsic_setup_state(imsic_acpi_fwnode, acpi_imsic);
+ 	if (rc) {
+ 		pr_err("%pfwP: failed to setup state (error %d)\n", imsic_acpi_fwnode, rc);
+ 		goto cleanup;
+@@ -299,8 +292,9 @@ static int __init imsic_early_acpi_init(union acpi_subtable_headers *header,
+ 	return 0;
+ 
+ cleanup:
++	if (imsic && imsic->global.fwnode == imsic_acpi_fwnode)
++		imsic->global.fwnode = NULL;
+ 	irq_domain_free_fwnode(imsic_acpi_fwnode);
+-	imsic_acpi_fwnode = NULL;
+ 	return rc;
+ }
+ IRQCHIP_ACPI_DECLARE(riscv_imsic, ACPI_MADT_TYPE_IMSIC, NULL,
+diff --git a/include/linux/irqchip/riscv-imsic.h b/include/linux/irqchip/riscv-imsic.h
+index b7be1aad7774..886f82e52546 100644
+--- a/include/linux/irqchip/riscv-imsic.h
++++ b/include/linux/irqchip/riscv-imsic.h
+@@ -96,7 +96,13 @@ static inline const struct imsic_global_config *imsic_get_global_config(void)
+ 
+ #if IS_ENABLED(CONFIG_ACPI) && IS_ENABLED(CONFIG_RISCV_IMSIC)
+ int imsic_platform_acpi_probe(struct fwnode_handle *fwnode);
+-struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev);
++
++static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev)
++{
++	const struct imsic_global_config *global = imsic_get_global_config();
++
++	return global ? global->fwnode : NULL;
++}
+ #else
+ static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev) { return NULL; }
+ #endif
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-bond_balance_rr-v1-0-9a19f8aedac3%40kylinos.cn
+2.47.3
+
