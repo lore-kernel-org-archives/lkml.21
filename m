@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517391;
-	b=4/GoeEX8AHT+xlplnmy97m6bbFhHv6t7H59HRok8x/kihhNvTXmTWcnee2jqWnRY5W6Y
-	 p9M7CZXFn3N9kot/2AhNc366Vw/DbD7eqARK4skrSakO8cqv8a7wdJ3nDJ9WAdrde/INM
-	 Avyd8YEt0yiV0jKXZymwzWhPRr6lnfKABYmglrZclz3S58smkJRxftsx+S7pMss+uv1Kh
-	 01IWUkEW3rThl4ZJF8suvqsvbMXK4lklWQ4dCGsS8vOtINeIVGSxxKfZs7Pq1Jk5iOv82
-	 MHfZthgtrSNqY43Cuiik9RBCFSU5T4sTLYK1JG9ZGaGfCaiFzfou4NmqwAE+7Otgsvw==
+	t=1797517400;
+	b=S1MZ84nEodpEoZNss9P1VkEJyDLd9cB/vw2OmSFPWD6TTi7kd7ClD569/B7xFuBapJq8
+	 +oaGmSDOzl1EdNocWpUQTJ4kU0s8LH78y/JDwxLNWZ9jgOr+zFg3/LOABP5gx3R7GKi9e
+	 SeJ8V0OQeMLHib6+KqQtFg1qSdjhuswjoVeiZRggeiC/FvpOhO2rIYlhXNR1UoStBAmg1
+	 puUD0U4SWEN0z2VvHiWUW6kANCD5fYZMh0NWcwmHRyEwFJO205+sUX0otm02kEoJNsvEU
+	 O47euTBVLENlTFAJ23t2jybuxFjrKoV55I3tT/rq0uR3m/PFSq+936nMh0pmPn1nehA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517400;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=mhShA8Hxz/vWPegjUT7OqD1M9tJHHZU8Ka3yx4MavCk=;
-	b=PMPOKDwEbxe0cMywNgzq0d00nbekeJZwoJHMU14HIFH9X6qsd5fsxTYzvtZZI2GmvNHh
-	 XH8Zi1zMnTvG2jdh4m+4cYvOb/PggFlRFBw4uKba1QBPu9KZq4vTVGnyHxoxy2X8mW4AE
-	 iIPbSi26ApbIf+rUwUR9jcuz5Dpxb2HDd13qjs8NvnTV5fhdZpQyevHmb7bQPO7HTqiL6
-	 eejmcukSWZW/WTnnPuv+J5JrMEFf/ZuyKnv1NcToYKY9YyuPpxwLH0MJkawcuNDhiL+lO
-	 yVxZSC3Gr0XbFSPIDgDQvo6TH/EbRjT3oy0THLrzFBiYGjD5ZJrFtSbJUi/sRVrYyEw==
+	bh=t67ueyKOErUjGLVGgTtCkNiNop3sHcXkqKWk/MNbDe4=;
+	b=jZOORpCNCaC6sQO4Mwyrec1Gb1Ir80NZYMq5ac4hEb0ixsopfVWN8P7tHLBamAuONHB7
+	 KfxFn4OnttA95YhtFryJ1Yq6TNS3/bwovSQ2P8vTaxQH9V/nL3AchtnkeKAFiM1Qh8Pn7
+	 gCbMEpF/pYehBsHpOucrfu1Sh0/jbsLZru3v47Mt87sWvDyfNTvH4roKYhpKPzCYFtaH0
+	 642F8wIoRXMneQFjtucwoPW+PwrNnqM5k/JknqujwIQVtkAh2DAn++OfXb+mmi8L8S0nY
+	 u7u1POtCTfLVF1jVDAQ9UG2Yx5nGUzRQkfjKJlOc39uDo+pdjOBjD8V7rLJ7ColaQiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F32Lulwp;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dGX6NYmj;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0189606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:23:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0189606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6E2606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA6E2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F32Lulwp
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dGX6NYmj
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 87028C072A5;
-	Thu, 17 Dec 2026 14:23:26 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 53E861A1AFA;
+	Thu, 17 Dec 2026 14:23:18 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EA31C6088F;
-	Thu, 17 Dec 2026 14:23:08 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 18687103C1EC7;
-	Thu, 17 Dec 2026 15:22:56 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 26706604ED;
+	Thu, 17 Dec 2026 14:23:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 384B8103C1249;
+	Thu, 17 Dec 2026 15:23:06 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797517382; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797517392; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=mhShA8Hxz/vWPegjUT7OqD1M9tJHHZU8Ka3yx4MavCk=;
-	b=F32LulwpfLiMVFqQm1UlfqS0uY+qQfm05SUZ6sJdc9BtqE5yX6PwjDabWujW76iJNsU3UM
-	4GJz6a/Rpkjbs9n8jLVLQUUhIBdFuE8ET6D2XdqmFGQOfxfpFcFapYL3xLDApw5Qq+6EFv
-	47PsXmFLq98Lv3a4DI/l2ldwllN/QVcQ/nBeS4vPFc6YVdAY7lFFPjvxHcQtxqBAFbUVPR
-	q377XtpbCIm86przBeRtcorbTSRyECdE0NOwAVR/cyVJJ89zF6vd1iYPhxqqGCVu9wiGuC
-	o86181RWsxBvDlgMC9s4fwm/duBDwh8HAwXGU7sjl/s5QANbAd1sqGesSYUpJQ==
+	bh=t67ueyKOErUjGLVGgTtCkNiNop3sHcXkqKWk/MNbDe4=;
+	b=dGX6NYmj09u/w0XhRR6hNAHcou6a0vzXka8Acqg1SWrI97r0d01kmNnoXJPEbkghveA1wG
+	0Sw00iXLw0WJFbt1eYJaqmDCsjA3qgTqinkuLRp80T4ZM93Q2krIgWFu5Sf7jz75dHIMBa
+	oqmo7/3Zy8zCi58x8CeeoSOIiUy3Z9IL0WnreOOec+xPgOtodvaxon69D07DtyJCOGzdzi
+	Nowimw15M4ovcnSOLkx4PcrdkEMK2cT5oRhkdm/vZsmuAGr5zX6FIyBE4ZYXP1Yi7roPA/
+	rnjcSI28rRVAJ4KXOIAe6mcTml/+drTR09+p9AaefWKmxKfLH5fXRSQbF2W71g==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:32 +0100
-Subject: [PATCH 13/23] drm/bridge: nxp-ptn3460: stop using
+Date: Thu, 17 Dec 2026 15:21:33 +0100
+Subject: [PATCH 14/23] drm/bridge: parade-ps8622: stop using
  devm_drm_of_get_bridge(), handle bridge refcounting
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-13-ef065e26b301@bootlin.com>
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-14-ef065e26b301@bootlin.com>
 References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -103,42 +103,42 @@ because the panel bridge abstraction is now gone.
 
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 ---
- drivers/gpu/drm/bridge/nxp-ptn3460.c | 13 ++++++-------
+ drivers/gpu/drm/bridge/parade-ps8622.c | 13 ++++++-------
  1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/nxp-ptn3460.c b/drivers/gpu/drm/bridge/nxp-ptn3460.c
-index be6a06130ba9..e1a883389eb6 100644
---- a/drivers/gpu/drm/bridge/nxp-ptn3460.c
-+++ b/drivers/gpu/drm/bridge/nxp-ptn3460.c
-@@ -28,7 +28,6 @@ struct ptn3460_bridge {
- 	struct drm_connector connector;
+diff --git a/drivers/gpu/drm/bridge/parade-ps8622.c b/drivers/gpu/drm/bridge/parade-ps8622.c
+index 3a2ec482037d..68ac1e112b7a 100644
+--- a/drivers/gpu/drm/bridge/parade-ps8622.c
++++ b/drivers/gpu/drm/bridge/parade-ps8622.c
+@@ -42,7 +42,6 @@
+ struct ps8622_bridge {
  	struct i2c_client *client;
  	struct drm_bridge bridge;
 -	struct drm_bridge *panel_bridge;
- 	struct gpio_desc *gpio_pd_n;
- 	struct gpio_desc *gpio_rst_n;
- 	u32 edid_emulation;
-@@ -223,7 +222,7 @@ static int ptn3460_bridge_attach(struct drm_bridge *bridge,
- 	int ret;
+ 	struct regulator *v12;
+ 	struct backlight_device *bl;
  
- 	/* Let this driver create connector if requested */
--	ret = drm_bridge_attach(encoder, ptn_bridge->panel_bridge,
-+	ret = drm_bridge_attach(encoder, bridge->next_bridge,
- 				bridge, flags | DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret < 0)
- 		return ret;
-@@ -263,7 +262,7 @@ static int ptn3460_probe(struct i2c_client *client)
+@@ -426,7 +425,7 @@ static int ps8622_attach(struct drm_bridge *bridge,
  {
+ 	struct ps8622_bridge *ps8622 = bridge_to_ps8622(bridge);
+ 
+-	return drm_bridge_attach(ps8622->bridge.encoder, ps8622->panel_bridge,
++	return drm_bridge_attach(ps8622->bridge.encoder, bridge->next_bridge,
+ 				 &ps8622->bridge, flags);
+ }
+ 
+@@ -452,7 +451,7 @@ static int ps8622_probe(struct i2c_client *client)
+ 	const struct i2c_device_id *id = i2c_client_get_device_id(client);
  	struct device *dev = &client->dev;
- 	struct ptn3460_bridge *ptn_bridge;
+ 	struct ps8622_bridge *ps8622;
 -	struct drm_bridge *panel_bridge;
 +	struct drm_bridge *next_bridge;
  	int ret;
  
- 	ptn_bridge = devm_drm_bridge_alloc(dev, struct ptn3460_bridge, bridge,
-@@ -271,11 +270,11 @@ static int ptn3460_probe(struct i2c_client *client)
- 	if (IS_ERR(ptn_bridge))
- 		return PTR_ERR(ptn_bridge);
+ 	ps8622 = devm_drm_bridge_alloc(dev, struct ps8622_bridge, bridge,
+@@ -460,11 +459,11 @@ static int ps8622_probe(struct i2c_client *client)
+ 	if (IS_ERR(ps8622))
+ 		return PTR_ERR(ps8622);
  
 -	panel_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
 -	if (IS_ERR(panel_bridge))
@@ -147,11 +147,11 @@ index be6a06130ba9..e1a883389eb6 100644
 +	if (IS_ERR(next_bridge))
 +		return PTR_ERR(next_bridge);
  
--	ptn_bridge->panel_bridge = panel_bridge;
-+	ptn_bridge->bridge.next_bridge = next_bridge;
- 	ptn_bridge->client = client;
+-	ps8622->panel_bridge = panel_bridge;
++	ps8622->bridge.next_bridge = next_bridge;
+ 	ps8622->client = client;
  
- 	ptn_bridge->gpio_pd_n = devm_gpiod_get(&client->dev, "powerdown",
+ 	ps8622->v12 = devm_regulator_get(dev, "vdd12");
 
 -- 
 2.56.1
