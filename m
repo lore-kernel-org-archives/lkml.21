@@ -1,67 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501473;
-	b=FWfuRgAIwnGQ+jR4HmjA4XBKS55ClVCtLvdxNTJmOER+z4PplpNgrxRsD3HYEWO39f8W
-	 fjLiRkgPZR/WBg2ycYbAarGzmZg6VwYTprnKiIFI8uGNZiS4o5EkbDdc8/TA3q4dQ5Qtt
-	 PLAX8yxEwRK+4lTjGGJaB+ms7Qp/XATzI4d1lyeJVZ3f2ixwY7w/Ug/FWyLSaMLOVWHu6
-	 XhhUFaHDOnGmgN929OuRgtkLyG7i6MgEX0GHZ8MczefLka3c6tqHEpHV79/UaPeLQjhc1
-	 p/a9Lh7OP/a7uSz9E06bL0L+pTfg3rjEQHBlGNoWqe1+HMwah9GKEjsq0mR35y89B0A==
+	t=1797501490;
+	b=Pn+Ya0sAKq2oa2u1ZJe81md3HqPr3Rls3szQH8JIwpxL0LOUlMzOpXfuGFwBQsVufttv
+	 irVb6LdGJLtOtg9D5qcak0AiYMd9AFa8oyaX/oRDTuqz0hfkpw87CR6IRmzVwTid4OexM
+	 OLD6m/J51FnwEpYojnSjHEV7w5+DAlIY1eMKQEyg2SuFb+MSlz+YdgVVNiUNtlbpUgRXQ
+	 CAqoKFoKbO98jhB0nmmutgKAx3qO5SYin8t7tKQUsNInTZZYb0dz95yWIOWoDN+x77hI/
+	 4s1+zieBglGebAgWhDIICwqcfeAbkO5aB3hW/2GIXfb0SzB/MVK7+RQouFXwQAzY6mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501490;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
-	 From:To:X-Mailer:References:In-Reply-To;
-	bh=cBWd99pEOUiI0vhAqbGZkwhcTR1jQYcBGLFy4hm0YX0=;
-	b=S6J53aKTPS1YXmmwZvZTue36X76faIQKTxJMJn2iAZi62HiQnRDpCeNvjcHR9o0h0MJL
-	 EydqfBUFCGlrT9mWmNJxtGxs9JAez+Xp4QWOzG91JULzwuRMaC+AwV9vkKhXPzEmW8m3n
-	 U0LJ1aggnMDOgyqr0ZSY9ipRpzMbNhcd9LgCIGJy39bQjMJx0t5D2eyyi0+TBOuH5Ws/0
-	 wFp4j2kGLGKIODCdLOCnbS/HHuSKleXmASLpu9TQ79OlsN3mmda2ybpKhim5PR6OzPrHc
-	 ZQR01ny6HKhYMrIp8N0mBO7KI7XSAOtLYQPH8c2s4z8l4TJNwZlw6GPs1IuoJksxpLA==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=owKnw823MAJuOa5xEwGSSLsROWebfyoNOWCVvilG0pY=;
+	b=T9GzAFxcq8LVXWO01FCA1XTTcple86e0hQ/YTwHDYvlIhPapVu6nLy/P4tShhS4yIUt2
+	 a6Fv2/3O44PBJcc0wIihAAEK30Zr7JjQWSjNBsiNkthjqpf6d0TF3YxDwFDWYxUgQWllZ
+	 LtnbDhsFlTe7j4/U9niN5E995TMhgtW05jrrtTnbucQPwC1wltyF0uvcS4na146hVj2I1
+	 rzSWNDBMDIUsW3LJL+wfR/LrZ+CXFzWI3weNF/KUeWrBh9haaQx0FvzeOpwXFEyl763bU
+	 XhpuYFrPa8bOoHMVyvL3tQGZHzHRzPnVQlv1mJpOVh5s4I8YWiZt5XeYiOer2MKHnkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HK0qp1+6;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LHWpZruk;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AE4606A31D;
-	Thu, 17 Dec 2026 09:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87AE4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC88606A31D;
+	Thu, 17 Dec 2026 09:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC88606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HK0qp1+6
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LHWpZruk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797501472; x=1829037472;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   subject:cc:from:to:references:in-reply-to;
-  bh=8V+Hau8e4jVgr+MNb/5aHPWR2ZCa7AC3sWiUL+ITuMA=;
-  b=HK0qp1+6HTAbSWeXPBNrdevdm516g4EU5Wok/Z4MM/7X5GDoPAjSNT/U
-   +Ab8qj/T2Pwjh86iqtvrz3RtPvlBFF/Acp84gV5fCoRRqutjyqixP3xgj
-   ARG3sM2xLR2bNnQkmOU8Q7VBBx0ZA05N54foL2GYcuTtOsWTb5rNproGX
-   QNoPlO7kPf82wJY4clrrBvKQWSNao7glu0aOC92DA2ufECV1FQ7522pSB
-   gTr2Z21lq+iOs73IWYvAu6a27JO71fKSM/ejhxGoXrQTle1JwW/4UJe8a
-   +AKJsUqqhBroajCRmEGuIveJtlkp1SZj8+RXJuariGmzbmUc2uI1+wvrk
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797501489; x=1829037489;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bt7EN8VXR1zQK1lUg0auNDTEX5E4nGxPkCsDNN3lkGc=;
+  b=LHWpZrukJ2HqhiZcJoQHXsu36AoxX6xRbtFjqKSIQExHjQJ2Jx2+4dfh
+   bFM6QLxZKwY4NX1HYLat/Ekj+winAt6OaVQIwAQYDUNkVS5jiOi2vFzxQ
+   JuSogljd4FOZleX16TOx1JGfC3cQPwYUcJQuzUp7kghlfBbJS1ZN2oRMu
+   +CbSPAf5EpFdsvuHM5LTK/MTpauiPOx8eo90r3o6j5/a5LVGFjgQt7kPo
+   Eo5xcwkk8MTi49a/oaTJR4AuCF9c41dkX0IliPDOC0zNsp4HXCDIJAuFN
+   jDjCreA+qG5hQiBAF6F683HuLouL8XEnTBiCPM30Z9a3Oc9J4jo1b9m2f
    A==;
-X-CSE-ConnectionGUID: 4Mqv7/mjTRWX3UJjL+MovQ==
-X-CSE-MsgGUID: GjDVzlsDRfqkHv+5pq05oQ==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794898800"; 
-   d="scan'208";a="79085910"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 17 Dec 2026 02:57:51 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 17 Dec 2026 02:57:50 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
- (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 17 Dec 2026 02:57:50 -0700
+X-CSE-ConnectionGUID: s+09xo94SaKceqS6lNbUPg==
+X-CSE-MsgGUID: 31l8+od1SZuDiwIER0ojXA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1377889"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="1377889"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:57:57 -0800
+X-CSE-ConnectionGUID: 5/wiF4/jRjqowJxd/j2SFg==
+X-CSE-MsgGUID: 8ftBmKOmRyqTsVM3jCtMIg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17493528"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa008.jf.intel.com with ESMTP; 17 Dec 2026 01:57:54 -0800
+Date: Thu, 17 Dec 2026 17:44:52 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
+Cc: "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"x86@kernel.org" <x86@kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Hansen, Dave" <dave.hansen@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
+	"Hunter, Adrian" <adrian.hunter@intel.com>,
+	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
+	"kas@kernel.org" <kas@kernel.org>, "Xu, Yilun" <yilun.xu@intel.com>,
+	"artem.bityutskiy@linux.intel.com" <artem.bityutskiy@linux.intel.com>,
+	"nik.borisov@suse.com" <nik.borisov@suse.com>,
+	"Mehta, Sohil" <sohil.mehta@intel.com>,
+	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+	"Gao, Chao" <chao.gao@intel.com>,
+	"Fang, Peter" <peter.fang@intel.com>,
+	"Maloor, Kishen" <kishen.maloor@intel.com>
+Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
+ when DPAMT is on
+Message-ID: <ayOvFD6WGHvsjFMH@yilunxu-OptiPlex-7050>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
+ <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,141 +97,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Thu, 17 Dec 2026 10:57:49 +0100
-Message-ID: <DNMX3B545VJ7.12DGDVAX84HBU@microchip.com>
-Subject: Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x
- switch family
-CC: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
-	<UNGLinuxDriver@microchip.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Richard Cochran
-	<richardcochran@gmail.com>, <mfd@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: Rob Herring <robh@kernel.org>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: aerc 0.21.0
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-3-d0b811aebfbf@microchip.com> <20261215201222.GA2569258-robh@kernel.org>
-In-Reply-To: <20261215201222.GA2569258-robh@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
 
-On Tue Dec 15, 2026 at 9:12 PM CET, Rob Herring wrote:
-> On Fri, Dec 04, 2026 at 01:02:38PM +0100, Jens Emil Schulz =C3=98stergaar=
-d wrote:
->> The LAN9645x switch is controlled externally over SPI the same way as
->> the VSC7512 described by mscc,ocelot.yaml, but the two families share
->> no child devices. Add a schema of its own for the LAN9645x.
->>=20
->> The microchip,lan96455s compatible, the smallest SKU of the family, is
->> the fallback of the compatibles of the other SKUs, as in the switch
->> binding. The children are the microchip,lan96455f-pinctrl pin
->> controller, microchip,lan966x-miim MDIO buses and the switch.
->>=20
->> Signed-off-by: Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaa=
-rd@microchip.com>
->> ---
->> The $ref in this binding is to net/dsa/microchip,lan96455s-switch.yaml,
->> and the MAINTAINERS entry extended here is MICROCHIP LAN9645X ETHERNET
->> SWITCH DRIVER, both added by the LAN9645x DSA series in net-next and
->> expected in v7.5-rc1.
->> ---
->>  .../bindings/mfd/microchip,lan96455s.yaml          | 132 ++++++++++++++=
-+++++++
->>  MAINTAINERS                                        |   1 +
->>  2 files changed, 133 insertions(+)
->>=20
->> diff --git a/Documentation/devicetree/bindings/mfd/microchip,lan96455s.y=
-aml b/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
->> new file mode 100644
->> index 000000000000..82f7c6290004
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
->> @@ -0,0 +1,132 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/mfd/microchip,lan96455s.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Microchip LAN9645x Externally-Controlled Ethernet Switch
->> +
->> +maintainers:
->> +  - Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaard@microch=
-ip.com>
->> +
->> +description: |
->
-> Don't need '|' here.
->
->> +  The LAN9645x is a family of ethernet switch chips without an internal=
- CPU.
->> +  The chips are controlled externally over SPI. Besides the switch, the=
-y
->> +  contain a pin controller and MDIO controllers.
->> +
->> +properties:
->> +  compatible:
->> +    oneOf:
->> +      - const: microchip,lan96455s
->> +      - items:
->> +          - enum:
->> +              - microchip,lan96455f
->> +              - microchip,lan96457f
->> +              - microchip,lan96459f
->> +              - microchip,lan96457s
->> +              - microchip,lan96459s
->> +          - const: microchip,lan96455s
->> +
->> +  reg:
->> +    maxItems: 1
->> +
->> +  "#address-cells":
->> +    const: 1
->> +
->> +  "#size-cells":
->> +    const: 1
->> +
->> +patternProperties:
->> +  "^pinctrl@[0-9a-f]+$":
->> +    type: object
->> +    $ref: /schemas/pinctrl/mscc,ocelot-pinctrl.yaml
->
-> Drop this and add 'additionalProperties: true' here.
->
-> Otherwise, the schema ends up being applied twice.
->
->> +    properties:
->> +      compatible:
->> +        contains:
->> +          const: microchip,lan96455f-pinctrl
->
-> required:
->   - compatible
->
->
->
->> +
->> +  "^mdio@[0-9a-f]+$":
->> +    type: object
->> +    $ref: /schemas/net/mscc,miim.yaml
->> +    properties:
->> +      compatible:
->> +        const: microchip,lan966x-miim
->
-> Same changes in here.
->
->> +
->> +  "^ethernet-switch@[0-9a-f]+$":
->> +    type: object
->> +    $ref: /schemas/net/dsa/microchip,lan96455s-switch.yaml
->> +    unevaluatedProperties: false
->
-> Use the same pattern here too.
+> Change looks good. But there shouldn't really be much needed to explain this
+> patch. I think the only things to know are:
+>  - extension memory needs pamt backing
+>  - Skip supporting the dpamt combo for simplicity
+>  - Not enabling any extensions prevents needing to add any memory for them.
+> 
+> It is sufficient to understand the change I think? How about something like this
+> for a log then:
+> 
+> x86/virt/tdx: Don't enable any add-on feature when DPAMT is on
+> 
+> Like other memory handed to the TDX module at runtime, the TDX module tracks
+> extension memory with the PAMT. This means when Dynamic PAMT (DPAMT) is enabled,
+> the kernel could need to provide DPAMT backing memory to cover the extension
+> memory it gives to the module.
 
-I will apply these changes in the next version.
+I want to keep the 4KB page statement for DPAMT.
 
-Thanks,
-Emil
+> 
+> Simplify the initial implementation of extensions by skipping that DPAMT
+> maintenance work. Just don't enable any TDX extensions when DPAMT is in use,
+> which is currently whenever supported. Rely on that the TDX module will not
+> request any memory for extensions when none are configured and just force the
+> supported list to zero in that case.
+> 
+> Don't worry about bisectability because the extensions can't
+> be enabled yet until some subsequent kernel change enables a feature
+> that uses them.
+> 
+> ---
+> Please consider edits. It was just a quick attempt to cut it down.
+
+Generally good to me, thanks for writing up the log!
+
+Edited a little:
+
+    Like other memory handed to the TDX module at runtime, the TDX module
+    tracks extension memory with the PAMT. Moreover, the TDX module manages
+    this memory as a list of 4KB pages. This means when Dynamic PAMT (DPAMT)
+    is enabled, the kernel needs to provide DPAMT backing memory to cover
+    the extension memory it gives to the module.
+
+    Simplify the initial implementation of extensions by skipping that DPAMT
+    maintenance work. When DPAMT is in use, just don't enable any TDX
+    extensions so that the TDX module will not request any memory of this
+    type, avoiding DPAMT-missing errors. For simplicity, force the supported
+    add-on feature list to zero in that case.
+
+    Don't worry about bisectability...
