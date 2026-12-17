@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476409;
-	b=IjSeXYwRCpHwrX8L6wwY7dFpdjO2mRBAMrAaETCmV6KNhA/gkG0Gvozazoxjbak/eQ28
-	 a0N2ggs7y3PzMURflMspURgSUmrL8T59X3PCoeFC7UARfhGTRwnptjtJke+VdM4hhqSua
-	 U+bxipooC/UBh8Po2lCrJlqLQI2EdYzvnuwbMMdCo1E63cei2BmtU5i4BrNMpuEFCjN49
-	 /pe5VOPx3E4p1QQ3366eBzxODVUreTUjZ3MVUiTEVt9uJRKBnyI8L39/LeTjjDnLPaEdJ
-	 gMNXgDIxf4ZzHIeSTVGwvWTn6ZLEhoia00bFANS5xECbAi12hYLrLVuTY0H6fDAeg9Q==
+	t=1797476411;
+	b=dNSaWV7MP+FyktQZv/l8mHUbRhDF7zAp2wr+p4ZQPnusSNZJUlgRRffnDQrp0wDJhtZu
+	 3bqJPXmFosE3diNVAl3TZcxH6F6p+5XEOW4AoPUJj7j2ugZayVwZTIC/pO7aN+5FTgvo/
+	 PuDIPm6xqlAfI9dNoWrBmU1Iln+LwGmC8T7azG6BqMQ29WLsvTDs/E4XfQYHRBUjVQ41I
+	 xpKDug/MsSzkLm0rwm99JzybshhaPYcUbv032PCz+3VSzNNj1/cDkz8m9uGol7rneBP4h
+	 PptUw/sAVXL1U78Vd2uZslFiSu3lK0Jd5K5+6yT4IX/taxZc3kjFvi1i21TBVJ0VI+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476411;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=PEWz42gTxEZc6vz41ay1a+vWt4HtwXp/TuLsE+Q1ROg=;
-	b=MU92E1mtadCjmUwtk0rolYm7QKRbmy3hL2VSQU26IKqN5RTZl6KVIhLs7C4sKwqdrSvo
-	 RiQqnWAlDkdBwgjZDFlv3f4EhgBysrGH+jHTDG2mgIhku1PhfD5OFs/2GK3y/8KRITDux
-	 y6w1YsfbaKIKFRnlRbjxvOM1bSbLLmRDW4O672UFEDlfKKlBqJ1/m083JK7OFQ0mBUkyO
-	 olAxskAdYUpNZnYsxMM10dHpS1gxg4I02Hshu+7Dj45HwUG4ydkb7plyf7QsWUPpm3EGK
-	 EovP3nI1SEj6vlA6BIG+/v7nqg3nvOG3DvgY7VheIEF5dcQu1VIlCIOgsDZn2UTiZjg==
+	bh=7ePOdwIQNCtDHjQzl6qNm6CelEpKi23hC9WwJtK5ATY=;
+	b=tXTUO60FxwIdDF6UGpUU/R7XDnGmoHHZMVGpnTe+I3N/ZJPHuT8PYuvChK4A1dzm+L2W
+	 V/MoXk0M0zV+1jtpMrZOwl92mpS8YYZI3ZNZntMbNv3NN7JlqoEUyCPHaH3OjZYD83uC8
+	 MWiGqIbt/xslipHspAZkTNKQs7P+lgYtQ0xvT+11/wxXjT0ILTnWWLlwaiPb47h8Ug+Ho
+	 Ujp9ut390DI1R9FI7WConRy1m0yMkEXjilFGo9bISR6ZHLM3RjLafs+oCovT5bERGrETJ
+	 q6+VLL8kk2gUTqM5N53HxxG4Fv68ev4yLXmoJlCjkGw38DiUjDDATwZu4/ULmqbZ37Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qe15zCU6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmfdTTfm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7729606A32F;
-	Thu, 17 Dec 2026 03:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAFB606A327;
+	Thu, 17 Dec 2026 03:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qe15zCU6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6593F1F01566;
-	Thu, 17 Dec 2026 03:00:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmfdTTfm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEB481F01564;
+	Thu, 17 Dec 2026 03:00:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797476409;
-	bh=PEWz42gTxEZc6vz41ay1a+vWt4HtwXp/TuLsE+Q1ROg=;
+	s=k20260515; t=1797476410;
+	bh=7ePOdwIQNCtDHjQzl6qNm6CelEpKi23hC9WwJtK5ATY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Qe15zCU62nb/e7U8DUiTGJ6D37PJHH98JLRN2Shc6NuzQldICEJ4DTfeXjlgBVa5w
-	 Gn1ZNVVa71zP8MWFvOBRfMhIENyetCJjWOEqj0LqztZSmNKWrmTCSVd5M+ZlIq4v6h
-	 VDH8y7fn89S93ZTx60z/qk3hiSSYIyVuBCdsF8qecY14PNdGTZm0Zkg/l8LLw8wKac
-	 y93YynWBeQNPStNtAy0BgfES4cDqbBCvUf7wZOOuSorNDOabhX/LW+x8eC4oY4jyYz
-	 H7FnoMBkVDWuURIOpaM5BlO3n/sd5P7tJlEc4HO68hY+k1HXPL6axZFirRmvuv/5+O
-	 p3A9Gt0vnWobQ==
+	b=mmfdTTfm9aOMDTrX+n8mdQJYOnDPmz/gFBFNe53soyfwV+L6R6ABdc2S8Ct3Z282Y
+	 vWpNl2ScBX5V9QRN3K8J43iTZw6yYatgd8hymCoEc92Et+kZE47VVm8jtJYoaTtNOA
+	 8c8uiq4nrHsD3ul3QbkRmZ1KdEpHjE3oCW1fWQfEQFaS0zsRuA1d4cdKnGWXZ+LI47
+	 kTggc+NbtGtRHAxBOWDJN8FMk662ravsvOi/NKU8+6eKGsT6K/35GdnDiSROmP67pJ
+	 a7VGLTX+KN7baGdBqH5c1dRCpYoNo341sW8FK1xLnGx7EftomtdANe+EBvP+RqmlV/
+	 8/fgprWq7rcoA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 5A05B3808236;
-	Thu, 17 Dec 2026 03:00:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3E183808236;
+	Thu, 17 Dec 2026 03:00:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,47 +54,41 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/4] ipv6: move superseded pcpu dsts to the
- uncached list
+Subject: Re: [PATCH net v2] net: ethernet: ti: davinci_mdio: Fix potential
+ MDIO
+ bus leak on probe failure
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179747640789.2081116.15414046863848170820.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 03:00:07 +0000
-References: <cover.1796977900.git.ralf@mandelbit.com>
-In-Reply-To: <cover.1796977900.git.ralf@mandelbit.com>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
- antonio@mandelbit.com, dahern@nvidia.com, andrea.mayer@uniroma2.it
+ <179747640940.2081116.12738499377859311545.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 03:00:09 +0000
+References: <20261210125219.181745-1-liguangshuo@mail.sdu.edu.cn>
+In-Reply-To: <20261210125219.181745-1-liguangshuo@mail.sdu.edu.cn>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, r-gunasekaran@ti.com,
+ linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org,
+ daniel.machon@microchip.com
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 11 Dec 2026 10:37:40 +0100 you wrote:
-> Hi,
+On Thu, 10 Dec 2026 20:52:19 +0800 you wrote:
+> In manual mode, alloc_mdio_bitbang() allocates the bus and takes a
+> module reference. If of_mdiobus_register() fails, the error path
+> disables runtime PM and returns without freeing the bus. Earlier
+> probe failures after allocation can also leak it.
 > 
-> When rt6_get_pcpu_route finds that the per-CPU dst of a route using a
-> nexthop object is stale, it calls dst_dev_put on it, so the packets of
-> holders that have not checked it again yet are dropped. IPv4 fixed the
-> same problem by putting such routes on the uncached list in commits
-> 5018c59607a5 ("ipv4: fix race condition between route lookup and
-> invalidation") and ae89f2724db1 ("ipv4: route: don't blackhole in-use
-> routes when retiring fnhe routes").
+> Manage the bitbang bus with a cleanup action so probe failure and
+> normal removal both release it.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3,1/4] ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
-    https://git.kernel.org/netdev/net-next/c/e50043972887
-  - [net-next,v3,2/4] ipv6: check nexthop-object dsts under RCU and require their route
-    https://git.kernel.org/netdev/net-next/c/bc499d790618
-  - [net-next,v3,3/4] net: dst: release a bundle's route child after a grace period
-    https://git.kernel.org/netdev/net-next/c/f74c11a5edc9
-  - [net-next,v3,4/4] ipv6: keep a superseded pcpu dst working until its holders notice
-    https://git.kernel.org/netdev/net-next/c/cb691acd0e13
+  - [net,v2] net: ethernet: ti: davinci_mdio: Fix potential MDIO bus leak on probe failure
+    https://git.kernel.org/netdev/net-next/c/df8066d33c9d
 
 You are awesome, thank you!
 -- 
