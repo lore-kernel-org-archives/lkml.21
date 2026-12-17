@@ -1,100 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797527119;
-	b=xSehyyO8Ed+Ab6hLgML8T6KlvOeYd88XNrkc4ywbHP16ZgfSHRXpXQcvB938ENKH+++G
-	 UfiQoZ1mB8N/YX2MaFz4oPalQnA8LjOc6C2m7cqa4snkOB9NXST3miMyDUjMEXGMlHUhE
-	 K6g17qnB99VxgU8dG8RoQUpTi3RUaSD2/vutgWlTMVGgmmVmZF8K6J0fG8lu7L6LLviLM
-	 70cn61pj9WUTbxcGk4w9xATFLLjp/N2odCDXbrQ+6I/l2ubhm+X2s/marAnaBcryxCVKR
-	 YpJCVvKZ+cVbezaUErxvDDSzxysmQsUEdZfd2nnN9xqFvds1HN5yhXFN8dKTEuwKa6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527119;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xbQcT1O5bTsn3OKLBsICjjOSk8bnxOndEpRQtXmlm5c=;
-	b=O+EkZ14s4MzCGqYLoETWyzFlZpM6dQBiu1ioSLKXP6CIbQmRT/PAzre4xlHrwJEEK8sG
-	 hAM0h0/nZnJJ4f/svCYlVm97Trbn73Qa4+q1WvLKkprUg8lOyje0Ub+hu4JJIo59qU8Wa
-	 j0A/bpVOZ8ZrKDILOlXoPr1jFmYrgvU1LFMO+WOlLnZEuiXF0ihE+BW6Xz3ztCIE54NU8
-	 QrHdp1SMtqdXyhWbg3uEDjx7Tiwua07JO0AVfQujRMD7vOB5meNwcmaNDfV0QSo7kcLcQ
-	 c29haYaiXtomRu898/vR3UmAuH6z3tKFxYNbXuD+OOgiyEob0lbJJF7taXotlcK7NIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gh5iyWMm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797527118;
+	b=rOMyM1fpHiJeo614+x5c+mHlKwfW0kumj7whuBWMiep4MGfyn6mKZeRmUhTHPBno4Oyj
+	 K26c4ftu1cgJFc0Yrz3tYg28A7KIcejLD6zmQDGXSMex95XHitIXFiaPR9vWwAvqeXwg6
+	 K8jzf9TDFYMvRY7+mRc9WR71ZZhcVHlmekQEacUkYSEpxyZorpcmN7nJfd0nCR9o0+9an
+	 H3s6M4ibbeO4ODIFGPrpTpfUEj5rwDIuiy0hmwOLCthR/AVuDPqSUMa7kp3kqNIV04e63
+	 ZVXD7sbd5yRi2vtVQrUmMnPldDRi4XxJylqcUNufb49dpYisTIUodx3I1WHEaFqbSHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527118;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ngPbT3OL6vbSmMw7p+6myiEBcTQ9xvMKgUUR4nioS5U=;
+	b=NOXJPB7wCa8j/E1+j/OBOmrCZ98eUaJzXOAbmrml1EX4ByNyVMuSeH7ByOsG9ULNVwS6
+	 pvu5D9NYfJQl6OUNyg1fBz/PalYmgLDnfQ7p2K9LbW5XdehD9lZ97BZyafSjE4teYGZ8i
+	 sWZEwJEFMX+yaY4kempnyHtzdVosBx4nVaHvl4r/+UyRXc6lc0LKieqjiPej0S90zg5Ew
+	 JR6clLRxv33U1kKmDoFeHVhh++u90qZD5cb8hwtqSRS1bKir1Q+72RC3l716HLx5Hdt+r
+	 TNLh/mcuu1WdJ5RhBqLmzAwqkHcMGG5jXDwcAgOwkfhSTnpIxJuBk6R8OEKDmeZMisA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lQeWwi/1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E37A606A33C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E37A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593CB606A337;
+	Thu, 17 Dec 2026 17:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gh5iyWMm
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c516a574bffso186758566b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:05:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797527118; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NowcE+2UPohuP6qlyZZMGgQTNgmlJQCbKMcURT5x2CRHJV0kddQAnclLsAGSL0pV7T
-         Vsf2YecLcem5Lg/NCSw+hnTo5iG+cY+4ygIwup2S0e0HLzawONA27NFoHcOn94jy3B6B
-         btPpsXWmmuzNZM8K/DTXrRu75WZ7SsAcPOTb3o0CIzdiFWcPzxSR+/ZT25MnmkEvm6uo
-         fMCk5nvpG2yXMs0kMTmBFNdia/CwHTtBSNzgUqpHKOGDPLUrN8/7HxIllst41CwoLWOy
-         rW/AlV5TH1D5R8Ndmb+Sgs8/JbJRUin2twnigK0ouNFbVJsDsGsHpoQuxKe39ifTcYpc
-         fbpw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xbQcT1O5bTsn3OKLBsICjjOSk8bnxOndEpRQtXmlm5c=;
-        fh=YctwfmWxrnT7AtS21hJBsUl1kXxAzgfFNXUyevdoGa8=;
-        b=RTF42ypMDzR8G0aqPOBbO/GhmNGhBGa4LKQgoc+pwxB+R2yH0+x18fbBgd2C+0ob6y
-         hI+Q6ONu4LrYwspYWtwfs05g3rCfk45d+UYKItk/6r5DL8UW4BncuKTOEhhMA7va8r17
-         QW6IkqrJ2XAe83gqfgxZwsFi5w+HpM+zDSGezjF16h0NpbGs/s/iOcSkG79IbPLdiX43
-         VrBKpiL5UBYZKHAxzdRLEfIbsIDcyzS9iZrTiiGFTaQeRa5atm66r4lU+XPeJrtJh3Ak
-         gslyQsmPqEI1+fOiXQiR0a9G7wsmU7E3uGqZl5OOuigfL2G2Ui1Whjy6KSy97wHemDcM
-         JEQA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527118; x=1798131918; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xbQcT1O5bTsn3OKLBsICjjOSk8bnxOndEpRQtXmlm5c=;
-        b=Gh5iyWMmkINvi/fWs2dGH9z2UOryfYopDsIPBNgtJQ72KrQ8CB6yUDVvSBJBtanBga
-         lzNgpQ4ugotr6p4bBtyBSlRsBPGp89wXjV3QqKMHhJok+jsnRDJvw5aWZsjUvxGVR3p3
-         VsFGbGj+MXCUYLvbVQiCFTx4Jor9WFOUXNRlnd36dgbSlIPfncOCoXE6N9QeG9MUMcek
-         ucZmhA23HfP2ZZm6QFiYlXoSj1wf2MlDBGPdDXCFVDF3D6Kb4so03tK78TUXPQrxO369
-         HQqzoCB1HnPf3rHp+TTL4yJx9hlylcVYuBEnau26r7hAEv5GegMPZzg/bGhm+nXthIWm
-         LX3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527118; x=1798131918;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xbQcT1O5bTsn3OKLBsICjjOSk8bnxOndEpRQtXmlm5c=;
-        b=s4s6NzdDH3fp446NE/Yn69ZuObO01I3erVEtDhPtu7XL8z7l2VUsBFKbl5vxlXPmHW
-         LpUplXYhgyymycnFKoIWI+l2ITJo/JG+f5GA4QhGdCE/Qr0yrinkzEmq4qS6DVCJ/xWt
-         efozwML5/C05SA6H7kchR5EZSebsGGO+uRsBqiM+4sEnwZZjSzkdBrQj6noF/eiIrv0r
-         +/gbdtZieLZQCIeDbc73+Muf97ka0GtoynlaeKbT9opJYv8W53bcrm6qX1XgTPuLsuvL
-         S9to425ZZuGHzIOGTKrYAIBryG+6/n5JuVbr2tM12LfSEK0phZOhSncTu+Jam4YVrRD0
-         rBwA==
-X-Forwarded-Encrypted: i=1; AL+hErHQrJ/8NxMqw++RH7OofcE3t5M7pK0ndvAvDsllLBJBFxZXDl9aWOZgYODt2v4hGywKLk7HffjvAVbD3TI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvcOmxlPluU+/n065fvzBGALHdVDWwZ9jYgXPvQl3MGjsGbcwZ
-	BJLIPpHsOcDOjR8O0oLhXTDQTO8IeNxPuqlHfRAX//7lkr4VgrXjJqCuPGqD9W27eQpOUdSSvVq
-	BIYNjWa0XNjBZDplvMu2fD8i27keUNPc=
-X-Gm-Gg: AZFdTZdWlfj8JsYufPLRObBy3QYY/JnmzENW/mn2l16KTHHoZAUX10RAgscE7qMaNo3
-	4Va3qb7pn7AzE4yzZzVepinbzo/GUtB2257Mjif2ICUMt5ftlealVYZlsB7bj8V9qx2Hiey8meb
-	OS6tciSiWYwt5dl+DoyTI3etMSnMeou8nWOFLNFzfl3LWkvXJoeVhdc8vi8+01XRO9QBrW0Nv04
-	x4GouD4FiHVHZzZHziIjWVtyJnuPD17iYiaTEaqgOrY/uMjeyML6wKA75LwKhRLObeos+QSctI8
-	Dq8UZBe5mku11yFz8/S9QfdhSa86RNOsWAoyuyQKulgEpIht0wgtKRJmmEXF3VjYk3VVfRAw70F
-	rPzUQNiIs+k3DwY7u2lnovL8N3/IderGqX5IlcTKSOdtbtfnXI9GpPKsp9g==
-X-Received: by 2002:a17:907:3f9a:b0:c52:4f3a:bb15 with SMTP id
- a640c23a62f3a-c56a35bce43mr190464966b.19.1797527117491; Thu, 17 Dec 2026
- 09:05:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQeWwi/1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787241F000D9;
+	Thu, 17 Dec 2026 17:05:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797527118;
+	bh=ngPbT3OL6vbSmMw7p+6myiEBcTQ9xvMKgUUR4nioS5U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lQeWwi/1dz0mjnWi8ZR6OU4LaWlKQ+1WQeuXyV/ahpE4pr4xFHFdWqRr5nthVRy/6
+	 mHo+gjSLIvyLSnh7oxRcu3xhC0xN0nRYdcSwoXeOpTn7Af3EFCEtTS5nyxIwKOXxLa
+	 lZ6+mGB2/Qzm39oTNNphif4WiISkUYXnFRgGXPAsZAiqk9Owf1TTYNcfYKi5cIuWwu
+	 4zaZQXwo7vK/rV4hjMGA2dbN2YCrR63LDlwxTsX3tqrMf9bfX4Uo6EoYGvqgqMEsu6
+	 YbP4Cza7RSXyw/FAsl6+RsKJlhVwEzZbCoH0fpokTIwU4x2VXrIaEN8NZbE0BecbKN
+	 e9XIOyyc+pnBQ==
+Date: Thu, 17 Dec 2026 17:05:12 +0000
+From: Lee Jones <lee@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	"Gustavo F. Padovan" <gustavo@padovan.org>,
+	Andrei Emeltchenko <andrei.emeltchenko@intel.com>,
+	Gustavo Padovan <gustavo.padovan@collabora.co.uk>,
+	Jakub Pawlowski <jpawlowski@google.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
+	linux-bluetooth@vger.kernel.org,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Masatake YAMATO <yamato@redhat.com>,
+	Maxim Krasnyansky <maxk@qualcomm.com>,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+Subject: Re: [PATCH v2 0/9] Bluetooth: Fix L2CAP, SMP, and HCI issues (batch
+ 2)
+Message-ID: <20261217170512.GZ87716@kernel.org>
+References: <20261217122930.2573814-1-lee@kernel.org>
+ <CABBYNZJ5NxUmbLNOcTA9YqqbuYNO6_PTW=A4gNf2R0dRutv1oQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,64 +68,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217113808.16536-1-zakinko@snowrabbit.org>
- <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org> <20261218-acl-reply-jlayton-1@snowrabbit.org>
-In-Reply-To: <20261218-acl-reply-jlayton-1@snowrabbit.org>
-From: Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
-Date: Thu, 17 Dec 2026 18:04:40 +0100
-X-Gm-Features: Aa3M54qUYnHsKp5urXVEdPojQVWoGB_2COVfylXCBZ6r6OcnxbkrxTixb-DNU-Q
-Message-ID: <CALWcw=EWkgPGdg2tAU9Egj=3XP8awv8G6jf-BsfGwUGkX3AUvA@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
-To: Showta Ishizaki <zakinko@snowrabbit.org>
-Cc: Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, cel@kernel.org, 
-	neil@brown.name, okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, 
-	brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, trondmy@kernel.org, 
-	anna@kernel.org, agruenba@redhat.com, bfields@fieldses.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABBYNZJ5NxUmbLNOcTA9YqqbuYNO6_PTW=A4gNf2R0dRutv1oQ@mail.gmail.com>
 
-On Thu, Dec 17, 2026 at 5:41=E2=80=AFPM Showta Ishizaki <zakinko@snowrabbit=
-.org> wrote:
->
-> On Thu, 2026-12-17 at 14:46 +0000, Jeff Layton wrote:
-> > It might be more palatable to do this with export_operations instead of
-> > inode_operations. This mainly be of interest to nfsd anyway.
->
-> Thank you for reading it. For these three patches on their own, I think
-> you are right: nfsd is the only caller, and an export operation would do.
->
-> I went with inode operations because of what I would like to send after
-> this. One part has the VFS present system.nfs4_acl and its dacl and sacl
-> siblings from the same operations, so a local nfs4_getfacl sees what a
-> client sees. The other has setattr_prepare() ask the filesystem, rather
-> than the owner check, whether a chmod or chown is allowed when its ACL
-> says so. AFS-style directory ACLs are the case I have in front of me:
-> there a writer of the directory may chmod a file it does not own. Both
-> need the inode, not the export.
->
-> If you would rather keep it to nfsd until those are worth discussing, I
-> can rework this round around export_operations.
->
-> > Quite a few sashiko comments on this, fwiw. You should probably have a
-> > look.
->
-> Thanks, I am going through them. Some are real, the ACL cache on the
-> client in particular, and I will fix those before the next posting.
->
-> > The main question I have is what your use case is. What are you
-> > planning to do with this?
+On Thu, 17 Dec 2026, Luiz Augusto von Dentz wrote:
+
+> Hi Lee,
+> 
+> On Thu, Dec 17, 2026 at 7:29 AM Lee Jones <lee@kernel.org> wrote:
 > >
-> > Are you reexporting NFS from a 3rd party server with nfsd and want to
-> > pass through native v4 ACLs? Or are you doing this to get access to
-> > native v4 acls with an out-of-tree filesystem like ZFS?
->
-> The second. What I want is ZFS with its native ACLs exported by nfsd,
+> > These issues were reported by Sashiko.
+> >
+> > This v2 series addresses the review findings on the second Bluetooth
+> > batch, rebased onto latest linux-next.
+> >
+> > v1 => v2:
+> >  - Rebase onto latest linux-next
+> >  - hci_conn (patch 4): release params->conn before overwriting it in
+> >    hci_conn_params_set() so a replaced scanning connection reference is
+> >    not leaked
+> >  - hci_debugfs (patch 5): hold hdev->lock around the HCI_UNREGISTER
+> >    check and HCI_QUIRK_NON_PERSISTENT_DIAG handling in
+> >    vendor_diag_write()
+> >  - hci_sync (patch 7): keep routing BIS/PA links through
+> >    hci_disconnect_sync(), fall back to local cleanup for non-BIS/PA
+> >    connections with an unset handle, and disconnect connections that
+> >    acquired a handle while cancelling or rejecting
+> >  - SMP IRK list (patch 8): update existing IRK entries in place under
+> >    irks_lock (mirroring link_keys_lock in commit e428ab70fb33) so
+> >    readers holding hdev->lock across sleeping points cannot observe a
+> >    freed entry, make hci_add_irk() void, and call hci_remove_irk()
+> >    after releasing l2cap_chan_lock
+> >  - SMP LTK list (patch 9): make hci_add_ltk() void, copy immutable LTK
+> >    fields under ltks_lock, remove the newly added LTK on OOM in
+> >    smp_notify_ltk(), unlink active SMP LTKs and run hci_remove_ltk()
+> >    after l2cap_chan_unlock(), return key encryption size by value from
+> >    hci_conn_key_enc_size() under rcu_read_lock(), drop stale
+> >    identity-address duplicates, use kfree_sensitive(), and document the
+> >    locking rules
+> >
+> > Cc: "Gustavo F. Padovan" <gustavo@padovan.org>
+> > Cc: Andrei Emeltchenko <andrei.emeltchenko@intel.com>
+> > Cc: Gustavo Padovan <gustavo.padovan@collabora.co.uk>
+> > Cc: Jakub Pawlowski <jpawlowski@google.com>
+> > Cc: Johan Hedberg <johan.hedberg@intel.com>
+> > Cc: linux-bluetooth@vger.kernel.org
+> > Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+> > Cc: Marcel Holtmann <marcel@holtmann.org>
+> > Cc: Masatake YAMATO <yamato@redhat.com>
+> > Cc: Maxim Krasnyansky <maxk@qualcomm.com>
+> > Cc: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+> >
+> > Lee Jones (9):
+> >   Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC
+> >     connect()
+> >   Bluetooth: L2CAP: Unlink BT_OPEN child sockets during teardown
+> >   Bluetooth: SMP: Protect conn->smp lookup in smp_conn_security()
+> >   Bluetooth: hci_conn: Acquire connection reference when reusing
+> >     scanning conn
+> >   Bluetooth: hci_debugfs: Reject vendor_diag_write() on unregistering
+> >     devices
+> >   Bluetooth: Cache parent socket inode for bt_seq_show()
+> >   Bluetooth: hci_sync: Validate conn by pointer in hci_abort_conn_sync()
+> >   Bluetooth: SMP: Serialise identity_resolving_keys writers with
+> >     irks_lock
+> >   Bluetooth: SMP: Serialise long_term_keys writers with ltks_lock
+> >
+> >  include/net/bluetooth/bluetooth.h |   1 +
+> >  include/net/bluetooth/hci_core.h  |  26 +++-
+> >  include/net/bluetooth/l2cap.h     |   2 +
+> >  net/bluetooth/af_bluetooth.c      |   4 +-
+> >  net/bluetooth/hci_conn.c          |  47 +++++--
+> >  net/bluetooth/hci_core.c          | 138 ++++++++++++++++---
+> >  net/bluetooth/hci_debugfs.c       |  16 ++-
+> >  net/bluetooth/hci_event.c         |  57 ++++----
+> >  net/bluetooth/hci_sync.c          |  48 +++++--
+> >  net/bluetooth/l2cap_core.c        |  57 +++++---
+> >  net/bluetooth/l2cap_sock.c        |  24 ++--
+> >  net/bluetooth/mgmt.c              |   8 ++
+> >  net/bluetooth/smp.c               | 219 ++++++++++++++++++++----------
+> >  13 files changed, 474 insertions(+), 173 deletions(-)
+> >
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
+> 
+> Sashiko flagged more problems:
+> 
+> https://sashiko.dev/#/patchset/20261217122930.2573814-1-lee%40kernel.org
+> 
+> I suggest you to move the clean ones to be in the beginning in next
+> version so we can start merging them since it takes quite a few tries
+> to clean everything with sashiko nowadays.
 
-Please add Linux NTFS here too. NTFS has WinNT ACLs, which are like
-NFSv4/ZFS ACLs, and direct 1:1 ACL access would be preferable. The
-POSIX-draft ACLs to WinNT ACLs API always ruin them.
---=20
-Internationalization&localization dev / =E5=A4=A7=E9=98=AA=E5=A4=A7=E5=AD=
-=A6
-Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
+This is all very frustrating.  Sorry for this.
+
+Sashiko runs clean locally before every submission!
+
+-- 
+Lee Jones
