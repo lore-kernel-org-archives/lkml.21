@@ -1,77 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500479;
-	b=1e19Qt7BySy8kXyIS7OX4EAxKpig2g90/sxpnj0DDLoKHU2axECcTjVsdX17Xi4Lx4j/
-	 g00DcWwji/Y09rOoqSNSUFqn2UOtMAkHv5kcKUikXQbaTEh4YBuK5mNuU8JEKLMHHdqqi
-	 aogg17ystW/ej8vHvTi0OrOtzm3QkB+zO6Mc3V/qztnCDpQ8boap+n10UcZUEp9k9gQzZ
-	 YN60iwZwkw3Ak0bRBgZLPwP8LEdrEsR9kOzynFsh8c5LD6vufyFWX16nxpKXdYRapJrxL
-	 oseeA4JoqiGFBwJ49WK7U4Cju+sgWxfulbJiI2CYufAGR1e4KPPM6cF0mMaFlaGJxAQ==
+	t=1797500483;
+	b=rENv2k2XuRmEnFEoUG5sxrMf/mPDO31y5akuYRIzRTK83pqL4P+2isSpyu9yK4ue7tDN
+	 lwVP5Wkkhu0Z9y97/6r697a1FkhYSyp9zn2Zyt0LO0kGvJicbD4nisO488ZW6nlXZ8i42
+	 itPk7OcWQxiEJOewRiSb1AgXfe9cmgxM2GLXOm/3C1qzVzPIveJM10uudr8x/rzxR03Rz
+	 CoSA7t7MTzPivnewDXcXmNot89sx43fwj4Bq+eqZYU4kIWXAGEmK6rbyUZDf22FBUkT2E
+	 toGbZemNGZ6EzAVy+gqWY1ox1WpMM7uFhpmB3C0EzTEo+iSbtiRQ0U+xQhpMRA9b9TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500479;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=eXzd+qZ0FupPMTG7ViZqcMYnvrUqmaPmqRrDkoQ/M54=;
-	b=Zy2FdhDgkIQZAKp7D6aE04ZY4vlm7GLnmPFgj+vBIkHcJrX43tB+JnUtTt7LzMwrEYwj
-	 IbAAtKS6IlSAPIHzzl3GdUJy1qzcy3qHZoSj1/eH7NVC+sCyx8jQdFZFrsXP3pTTwq5V7
-	 Urbxrvhxbl3i+OgQxTuyMa7hohm1MFF9zXh9YPE3/AX5bCfBcs7F4JtZmkhl/sVk09iH3
-	 eX+5RsyM4rdLRjViu0ed5hsb4+3b/3nzuSuKvJX7msPEvEaUO+QbpIN6sNR7g+nZpY6v6
-	 ckfeN2qgKPn7H2PPXmd+ltJeFE2bRVzvNfzY8HOcw7rh89CcvInUHvAWd8hnxUHzf8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500483;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+lHOzSTWrqdd097kAzaaIlR4wBzkgIXovwV+eBht7mU=;
+	b=TgaXqQGqXl7DkUT7fu5glSE7mcTN8ujZs5DpHVyp9uMB3jx5do29nVhHy7b4hhL78Pvm
+	 kLOK2cRItMY3gtOOotcaNU4DxoYh6agyg1D+b6xlaqqFHL8Cz5TW4RJ0SXyBmGmiaiBei
+	 cafhZeybIs+4RCXxSxPdA/He3AAyzAG5AEQLqU31NmdFL7LFytRftXE+J/qYjUXvigmef
+	 Mr0JQ2OuXEF2h6wjEMIMIAgxdaznE6UXEvbygxCS+YFgUwP+5KXJwB01U0AVnuyr31Lyg
+	 rljcbn2/sissgmOeb/+2ZmDplZAPWjR5/lQ1lqzkY7T3dOX+nJ8c/DhnzYkRdFqpREQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=OX+y5NHO;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=lz7XLWC0;
+	arc=none smtp.remote-ip=109.224.244.106
+Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB22606A32C;
-	Thu, 17 Dec 2026 09:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAB22606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D870606A31D;
+	Thu, 17 Dec 2026 09:41:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D870606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=OX+y5NHO
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jqm4h56nRzKnWc;
-	Thu, 17 Dec 2026 10:41:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797500468;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=eXzd+qZ0FupPMTG7ViZqcMYnvrUqmaPmqRrDkoQ/M54=;
-	b=OX+y5NHOigdS98lhityyVm/oxdMnZhHlHY1XZt0coCJQLBIbIgLIRXv+pTQnZcV/Kcj+L7
-	HjkiHb3IGBwN2775OWwCwVNZ6grAELft4Psxu/CelxOk98PiOyN/4WE3WsYPQbkhx44MnC
-	YqxIr1CieBN4v7/SakehQrKeRSbzWGGTqEuxiVkM995ag46quKfXVSCIyojOgWdgSZ+Up1
-	u0bhRUpu9FPgUuS91y2oK9VT8E1t6Xq5xLcxvp2il8CPS/gUL7v/ejzWTvDRzBQMzRUR8v
-	flpKkpP8RWxaVRPaEzNfKiuqtcsMc7bL0aZ/CfILZd6cgXm+2W2W4Y9iG4r8rA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH ipsec v5] xfrm: advance the route generation when policies are removed
-Date: Thu, 17 Dec 2026 10:40:53 +0100
-Message-ID: <20261217094054.175616-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=lz7XLWC0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1797500479; x=1797759679;
+	bh=+lHOzSTWrqdd097kAzaaIlR4wBzkgIXovwV+eBht7mU=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=lz7XLWC0y8f9E7K14v5GGP//iqkxD3VirK9go4r/2L0q2OazxhFrp83dbSyxeCONn
+	 WsVQ3Nq/U1o5nQ8mqrxFZMEKydlrKXwxqxnqGcyP4O8l0IuSaV6IYbG4R7TApvkFD9
+	 qrxJNfQfwD4u3/cLTXbrwtikjku3XeiIjRZ7z3K2MceOm0jbvOknNHurshm7jHAPYP
+	 JNXL9+XpyBorn+s28UBfROFttYEc/F13g5ouQUkecRYDZ0HiYnGz4IgYF5flPSircM
+	 2+QZhCPJ+KsVp0eqpfeXXP3ROIGWy0PtglmwaT8NMykEumhG8+ONghj9eDcnb1JZjI
+	 LcvPUtuByKbjQ==
+X-Pm-Submission-Id: 4jqm4p6Zzdz2ScNZ
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	NeilBrown <neil@brown.name>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] md/raid1,raid10: fail held writes when the array fails
+Date: Thu, 17 Dec 2026 09:40:46 +0000
+Message-ID: <20261217094046.1397909-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,252 +66,95 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqm4h56nRzKnWc
 
-Inserting a policy advances the route generation, but deleting, flushing
-or expiring one does not. This is problematic because routes cached by
-sockets are checked against that generation, and the following scenario
-can happen:
-- a socket caches a plain route while an allow policy matches its flow;
-- the allow policy is removed;
-- the socket keeps sending in plaintext even though a policy requiring
-  IPsec now matches.
+raid1 and raid10 hold a write that failed on one device until the
+superblock records that device as faulty.
 
-Advance the generation in __xfrm_policy_unlink, so that no removal path
-can miss it. Only global output policies affect cached routes, so skip
-input, forward and socket policies on both insertion and removal.
+If the superblock write then fails on the last working device, the
+error handler sets MD_BROKEN, keeps that device In_sync and requests no
+new superblock update. md_update_sb() clears MD_SB_CHANGE_PENDING, and
+the held write completes with success. No superblock records the failed
+device. After a restart, both devices assemble as in sync with the same
+event count, and the array is dirty. The resync copies the first device
+to the other one. If the write failed on the first device, its old data
+replaces the only new copy, and reads return the old data without an
+error.
 
-For IPv4, advancing the generation is a simple atomic increment done
-inline (ordered after the policy change). For IPv6, it walks the FIB,
-which should not happen under xfrm_policy_lock, repeatedly during a
-flush, or from the policy timer in softirq context. Always defer the
-IPv6 update to a work item instead, and have sleepable callers flush it
-after dropping the lock so routes are invalidated before they return.
-The policy timer cannot sleep, so when a policy expires via its timer,
-IPv6 routes are only invalidated once the work item runs.
+Fail the held writes when MD_BROKEN is set. dm-raid does not reject
+writes when MD_BROKEN is set, so leave it unchanged.
 
-Also, xfrm_policy_insert previously advanced the generation before
-unlinking the policy it replaces, which could still match until then.
-Advance it after the unlink instead.
+Found with FuzzyRAID, a fault injection tester for RAID.
 
-Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+Fixes: 55ce74d4bfe1 ("md/raid1: ensure device failure recorded before write request returns.")
+Fixes: 95af587e95aa ("md/raid10: ensure device failure recorded before write request returns.")
+Cc: stable@vger.kernel.org # v5.19+
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 ---
-This was found while working on a separate issue on IPv6 routing and was
-reproduced in a VM test setup, not in production. The selftest
-reproducing it is posted separately to ipsec-next, as Steffen asked.
+v2: sent on its own, no code change. The commit message now says what
+the restart does. v1 was 1/8 of
+https://lore.kernel.org/linux-raid/20261127003231.1180197-1-mc@raidlab.org/
 
-Changes since v4 https://lore.kernel.org/netdev/cover.1796810617.git.ralf@mandelbit.com/
-- Advance the route generation in __xfrm_policy_unlink, so that no path
-  that removes a policy can miss it, with a kdoc stating that callers
-  that can sleep flush the IPv6 work. (Sabrina, Nicolas)
-- Always leave the IPv6 bump to the work item, also on insert, so that
-  the FIB walk no longer runs under xfrm_policy_lock, and flush the work
-  in process context, including after a hard XFRM_MSG_POLEXPIRE.
-  (Sashiko)
-- Only advance the route generation for output policies, also on
-  insert. (Sashiko)
-- Drop the comment in xfrm_net_pre_exit and rewrite the commit message.
-  (Sabrina)
-- Drop Nicolas's RB tag since the patch changes substantially from v4.
-- Move the selftest to a separate patch for ipsec-next. (Steffen)
+The check runs when the held write is released, after the superblock
+update has finished. If the last device fails later, its superblock
+already records the first failure, and it has the data. So there is no
+window between the check and the failure here.
 
-Changes since v3 https://lore.kernel.org/netdev/cover.1796200887.git.ralf@mandelbit.com/
-- Mention that an IPv6 socket can still send through a route cached
-  under the removed policy until the deferred bump runs, also for a hard
-  XFRM_MSG_POLEXPIRE. (Nicolas)
+Reproduced on md-7.5 in a VM with RAID1 and RAID10 over 2 devices (dm
+on brd). The write of one block fails on one device (on that block, or
+on the whole device), and the superblock writes of the other device
+fail. The array is then stopped, assembled without the errors, and
+resynced. Without this patch, the write completed with success. When
+it had failed on device 0, the block read back the old data (RAID1 and
+RAID10, with and without a bad block log). When it had failed on device
+1, the block read back the new data. With this patch, the write failed
+with EIO in all cases.
 
-Changes since v2 https://lore.kernel.org/netdev/cover.1795797791.git.ralf@mandelbit.com/
-- Leave the IPv6 route generation bump in xfrm_policy_delete, which also
-  runs from the policy timer in softirq context, to a work item, which
-  coalesces the expiries into one FIB walk. (Sashiko, Nicolas)
-- Order the policy unlink before the IPv4 bump. (Sashiko)
-- Drop Nicolas's Reviewed-by, since the delete path changed.
+Prepared with help from an LLM.
 
-Changes since v1 https://lore.kernel.org/netdev/20261126111516.317545-1-ralf@mandelbit.com/
-- Add a selftest. (Nicolas)
-- Cc ipsec@lists.linux.dev.
+ drivers/md/raid1.c  | 8 ++++++++
+ drivers/md/raid10.c | 8 ++++++++
+ 2 files changed, 16 insertions(+)
 
- include/net/netns/xfrm.h |  1 +
- net/xfrm/xfrm_policy.c   | 62 ++++++++++++++++++++++++++++++++++------
- net/xfrm/xfrm_user.c     |  1 +
- 3 files changed, 56 insertions(+), 8 deletions(-)
+diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+index 95f2d78e434e..f249690fa17f 100644
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -2629,6 +2629,14 @@ static void raid1d(struct md_thread *thread)
+ 			list_del(&r1_bio->retry_list);
+ 			idx = sector_to_idx(r1_bio->sector);
+ 			atomic_dec(&conf->nr_queued[idx]);
++			/*
++			 * If the array failed while this write was held, the
++			 * failed copy might not be recorded. Fail the write,
++			 * except for dm-raid.
++			 */
++			if (!mddev_is_dm(mddev) &&
++			    test_bit(MD_BROKEN, &mddev->flags))
++				clear_bit(R1BIO_Uptodate, &r1_bio->state);
+ 			if (test_bit(R1BIO_WriteError, &r1_bio->state))
+ 				close_write(r1_bio);
+ 			raid_end_bio_io(r1_bio);
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 8a3bfd0421d3..da6062d29b31 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -2943,6 +2943,14 @@ static void raid10d(struct md_thread *thread)
+ 						   retry_list);
+ 			list_del(&r10_bio->retry_list);
+ 
++			/*
++			 * If the array failed while this write was held, the
++			 * failed copy might not be recorded. Fail the write,
++			 * except for dm-raid.
++			 */
++			if (!mddev_is_dm(mddev) &&
++			    test_bit(MD_BROKEN, &mddev->flags))
++				clear_bit(R10BIO_Uptodate, &r10_bio->state);
+ 			if (test_bit(R10BIO_WriteError,
+ 				     &r10_bio->state))
+ 				close_write(r10_bio);
 
-diff --git a/include/net/netns/xfrm.h b/include/net/netns/xfrm.h
-index b73983a17e08..56dc62c0c148 100644
---- a/include/net/netns/xfrm.h
-+++ b/include/net/netns/xfrm.h
-@@ -55,6 +55,7 @@ struct netns_xfrm {
- 	struct xfrm_policy_hash	policy_bydst[XFRM_POLICY_MAX];
- 	unsigned int		policy_count[XFRM_POLICY_MAX * 2];
- 	struct work_struct	policy_hash_work;
-+	struct work_struct	policy_genid_ipv6_work;
- 	struct xfrm_policy_hthresh policy_hthresh;
- 	struct list_head	inexact_bins;
- 
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index d2e938d4db9a..74532903336b 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -1569,6 +1569,31 @@ static struct xfrm_policy *xfrm_policy_insert_list(struct hlist_head *chain,
- 	return delpol;
- }
- 
-+static void xfrm_policy_genid_ipv6_work(struct work_struct *work)
-+{
-+	struct net *net = container_of(work, struct net,
-+				       xfrm.policy_genid_ipv6_work);
-+
-+	rt_genid_bump_ipv6(net);
-+}
-+
-+static void xfrm_policy_bump_rt_genid(struct net *net, unsigned short family,
-+				      int dir)
-+{
-+	/* Only output policies decide which routes get cached */
-+	if (dir != XFRM_POLICY_OUT)
-+		return;
-+
-+	if (family == AF_INET) {
-+		/* Order the policy change before the new generation */
-+		smp_mb__before_atomic();
-+		rt_genid_bump_ipv4(net);
-+	} else {
-+		/* Walks the FIB, so leave it to process context */
-+		schedule_work(&net->xfrm.policy_genid_ipv6_work);
-+	}
-+}
-+
- int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
- {
- 	struct net *net = xp_net(policy);
-@@ -1589,16 +1614,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
- 
- 	__xfrm_policy_link(policy, dir);
- 
--	/* After previous checking, family can either be AF_INET or AF_INET6 */
--	if (policy->family == AF_INET)
--		rt_genid_bump_ipv4(net);
--	else
--		rt_genid_bump_ipv6(net);
--
- 	if (delpol) {
- 		xfrm_policy_requeue(delpol, policy);
- 		__xfrm_policy_unlink(delpol, dir);
- 	}
-+
-+	/* Advance the route generation only once the replaced policy is gone */
-+	xfrm_policy_bump_rt_genid(net, policy->family, dir);
- 	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
- 	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
- 	policy->curlft.add_time = ktime_get_real_seconds();
-@@ -1606,6 +1628,7 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
- 	if (!mod_timer(&policy->timer, jiffies + HZ))
- 		xfrm_pol_hold(policy);
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
-+	flush_work(&net->xfrm.policy_genid_ipv6_work);
- 
- 	if (delpol)
- 		xfrm_policy_kill(delpol);
-@@ -1702,8 +1725,10 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
- 		__xfrm_policy_inexact_prune_bin(bin, false);
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
- 
--	if (ret && delete)
-+	if (ret && delete) {
-+		flush_work(&net->xfrm.policy_genid_ipv6_work);
- 		xfrm_policy_kill(ret);
-+	}
- 	return ret;
- }
- EXPORT_SYMBOL(xfrm_policy_bysel_ctx);
-@@ -1742,8 +1767,10 @@ xfrm_policy_byid(struct net *net, const struct xfrm_mark *mark, u32 if_id,
- 	}
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
- 
--	if (ret && delete)
-+	if (ret && delete) {
-+		flush_work(&net->xfrm.policy_genid_ipv6_work);
- 		xfrm_policy_kill(ret);
-+	}
- 	return ret;
- }
- EXPORT_SYMBOL(xfrm_policy_byid);
-@@ -1841,6 +1868,7 @@ int xfrm_policy_flush(struct net *net, u8 type, bool task_valid)
- 		err = -ESRCH;
- out:
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
-+	flush_work(&net->xfrm.policy_genid_ipv6_work);
- 	return err;
- }
- EXPORT_SYMBOL(xfrm_policy_flush);
-@@ -1881,6 +1909,7 @@ int xfrm_dev_policy_flush(struct net *net, struct net_device *dev,
- 		err = -ESRCH;
- out:
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
-+	flush_work(&net->xfrm.policy_genid_ipv6_work);
- 	return err;
- }
- EXPORT_SYMBOL(xfrm_dev_policy_flush);
-@@ -2329,6 +2358,19 @@ static void __xfrm_policy_link(struct xfrm_policy *pol, int dir)
- 	xfrm_pol_hold(pol);
- }
- 
-+/**
-+ * __xfrm_policy_unlink - unlink a policy from the policy lists
-+ * @pol: the policy to unlink
-+ * @dir: its direction, XFRM_POLICY_MAX + dir for socket policies
-+ *
-+ * Unlinking an output policy invalidates the routes cached for its family.
-+ * For IPv6, the invalidation is left to a work item, so callers that can
-+ * sleep must flush net->xfrm.policy_genid_ipv6_work after dropping
-+ * xfrm_policy_lock to have the routes invalidated by the time they return.
-+ *
-+ * Context: Must be called with net->xfrm.xfrm_policy_lock held.
-+ * Return: @pol, or NULL if it was not linked.
-+ */
- static struct xfrm_policy *__xfrm_policy_unlink(struct xfrm_policy *pol,
- 						int dir)
- {
-@@ -2345,6 +2387,7 @@ static struct xfrm_policy *__xfrm_policy_unlink(struct xfrm_policy *pol,
- 
- 	list_del_init(&pol->walk.all);
- 	WRITE_ONCE(net->xfrm.policy_count[dir], net->xfrm.policy_count[dir] - 1);
-+	xfrm_policy_bump_rt_genid(net, pol->family, dir);
- 
- 	return pol;
- }
-@@ -4296,6 +4339,8 @@ static int __net_init xfrm_policy_init(struct net *net)
- 	INIT_LIST_HEAD(&net->xfrm.inexact_bins);
- 	INIT_WORK(&net->xfrm.policy_hash_work, xfrm_hash_resize);
- 	INIT_WORK(&net->xfrm.policy_hthresh.work, xfrm_hash_rebuild);
-+	INIT_WORK(&net->xfrm.policy_genid_ipv6_work,
-+		  xfrm_policy_genid_ipv6_work);
- 	return 0;
- 
- out_bydst:
-@@ -4318,6 +4363,7 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
- 	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
- #endif
- 	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
-+	disable_work_sync(&net->xfrm.policy_genid_ipv6_work);
- }
- 
- static void xfrm_policy_fini(struct net *net)
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 784b2e42a0ed..9ba7bbacb62d 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -3048,6 +3048,7 @@ static int xfrm_add_pol_expire(struct sk_buff *skb, struct nlmsghdr *nlh,
- 	err = 0;
- 	if (up->hard) {
- 		xfrm_policy_delete(xp, p->dir);
-+		flush_work(&net->xfrm.policy_genid_ipv6_work);
- 		xfrm_audit_policy_delete(xp, 1, true);
- 	}
- 	km_policy_expired(xp, p->dir, up->hard, nlh->nlmsg_pid);
-
-base-commit: bc86677763374a47d1722270f7bc5d37d586708a
+base-commit: e6a5c9f5756f762a884d847f8a38ca8dd7ed7ab4
 -- 
-2.56.1
+2.53.0
 
