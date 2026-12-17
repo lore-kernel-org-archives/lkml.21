@@ -1,79 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511177;
-	b=3th7OEbUAV29Tq/T8no/htKwL+R0taOpvDbeaHShfFEDZPLOVYJREJQz3Fb6SXkq7Vsp
-	 7HbhTImSOBd4yRBf7GahydnNTYO+auJxeKN4kzEPLV05MA+SBvc88oVSyOHMZebbIrQu3
-	 ObPozPiQ9p2Y4ug99zPO0qUSX+bu0UWEEkcx1GLJNiFWm9kTHmQBvZeubPclK1suHW26c
-	 szPWKr8SO1QvoQmLjyiAuPuFneYsvKe3skemxq1wKKb+sFTs+20xZwVsd42mn9HqGBE8O
-	 QVJN5FNX7OM+8k+41m1kx3PcafuVl4aVBuY6v7qV6ifrtTaV8L4A6+19dCop2ZlZi8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511177;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DqsPI9ZeScpf4bXPV2zcrU97eL/ozxNi86MZov431JY=;
-	b=RsEgLXq33YrSErIKnRZ8CCRJlIpagGvgL6LLHXeOrPZYCAUm0tUvpvtzV8nQCowaKKPH
-	 6698sJ3jcD4H9j8dc+0eqr7+Pi940zeD2nZlEGAloXGbFvQVbdGMvC/wylkp7Cx7Ldvsg
-	 58QND0Z2a7Rl+wAuzlwa82YRJYwI8dwwKf9j5twAWwEXmy6BRCJHyZfznr8ErMVWLeoVN
-	 3lv+wjP1BNMahd8ZYwIEDk1OVYeWuWxwqYs6/AAhWKYBboBTCN/HsPy2Lp15ciC2DrcUl
-	 VMuLI+QmhHuSqFNYddlLxbxGxaZD8VLn9bl38uof8L0mWRqQvndwVQh5yek4f1SqxSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=lxns+GOg;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EAC8606A33B;
-	Thu, 17 Dec 2026 12:39:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EAC8606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797511220;
+	b=Q7cGZxgij+2fEsOOfasrSDfaoYU6r8ebaUND7Aaxc2uUjD5sjgNOVPYROl9oU/5SScSM
+	 dQjiB4hYHxLhZ4qkZUDf+xYf/lOGxPa6RCnLVz2o0oOTN5u0JCAfmbLdQCkhpaRo2LWXk
+	 +i2XgNJjQD2NJKFCExKgxGzkvkB5qe+GE07OIzgZ88XdCvgmEcGIKK/W48JMszwED6oZo
+	 NeCox9SGG3kbdWsOAqff1eeJcfvUE/7Il7vVFgITtXnfhdcwq0fjrU0ppUKPwPx4W1194
+	 1ZWjthaCbM1QHWnpqNBGLflGNnoilwHl9YZNy3BnisIJmYfxKgDHt0Xbaft+S2VKN9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=v5iRuzlO408Xh7l/OnvEjSSir9IoZt73XeOHcoZrjYU=;
+	b=lQBuD267DcBNDPn52aMH0J2aDQXAR44gYjOvG2Sbi4X2C7ICk71ZjZZkS9IBzl4DHhn/
+	 xO9Xmq3hVyWKKFdg9hQlUwacyPMbJNwcFqMwu/EQU4VYZGhR1mm4dBqabnisulNeb49QJ
+	 TLwaDEPJWiRkPGTAhE+Jtl7kpU95PGyESgCcIjeaHh8jU/ZECInupMjD9jL3fUdtQ6Bi5
+	 gw+POfmh3Yroxj7wuhH+BEGSYHgbG2V8H7ixPi82SQRU6rQM90KShzPuDuIpIScmN99U0
+	 ZGFWFREwK15cdvEjRqadd7JCjX92Qrf+hDRgiYwQeu2v4E9k4Kt9cskepW9iaBUz7pA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2pQ9UBA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF6C606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:40:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF6C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=lxns+GOg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2pQ9UBA
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ca0025c1so129931766b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:40:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797511218; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ex49/Twhyb3EjTcfaSabkNUMl1JUNVIu10rWlpmewbsj3y/mG9Z7KNYGoWyu65NoBE
+         He2fL/EQWD8P45/Y4tWWFNv13k+vSs5JirL3b093H5GYuOxD4ehG2O0AfUStCsGPqJ2h
+         dv4M3TzZj6/n6GpsBbaYhbB3JNVwme66jm7QtTxwtQAET8aftMLlHPLS2ERMOruCHTlB
+         3oPFsWSBEx/7/YQeWnFL8OwQJS9dey0cpIEQinBsHl+S9z/xtfiw9+O4R57bFKUNDerO
+         MaPMA1BWYmdG1kkXQFD9OfTHkepj7l6KZTSnHwf9SJgV1CPOvLxK3Ga4i74hv7h6tXFh
+         2nWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=v5iRuzlO408Xh7l/OnvEjSSir9IoZt73XeOHcoZrjYU=;
+        fh=gM+1MSAAaMu9vQAEEkhOdkGHg9RsqyxhOFvZsr+Pux4=;
+        b=jBiL0Wk1xNt4QigoWbrmHV8RL+M+/y+Xnvuu9EBpPzDQe7wgOs9MU2Df0OA2ChAI4r
+         bUwUUTGsCT727mv+h6EMOJS02gtA//peKUq6xq0sbN8iTohG/C+h2CEwzaOJgZPRCwLc
+         BJgPXubc+M+MLSFaB/q5Q8GFvoWusLmM199FQKyn8SnHribu2Y7GhkUXx0+Qo9V27B3F
+         8c9x1seNo4iDsJipC2+kxvW6RJvA8wji0IuiPVumTV1cGzQHprrMQDmxwFkrNsvyaR95
+         MdzMhhObf/qcACua2GoekenzKbWiquk6seWZWWp2GHifcTMsUlOrDWDG91b2esg9koko
+         XvBA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=lxns+GOgPrjV/ndUS7+HgwvNx5+0hQV/QPpl7aIA1YUrDzYQzDNlL6Ihb1PeY3WeKcKI8lCJriB/k
-	 BWY/YwcBKzUgxbFga98+LWFZvvi8G6mAYI3C21ZQK9YkapklgKWMzNXQQGCPwhjLF/pM0UExBZwgoO
-	 7eOjo5UMgd8NSkGQ=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b23d7f8987-1dc34;
-	Thu, 17 Dec 2026 20:39:25 +0800 (CST)
-X-RM-TRANSID:2ee76b23d7f8987-1dc34
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b23d7eafaa-b5947;
-	Thu, 17 Dec 2026 20:39:25 +0800 (CST)
-X-RM-TRANSID:2ee96b23d7eafaa-b5947
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Zhao Gongyi <zhaogongyi@bytedance.com>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	David Laight <david.laight.linux@gmail.com>
-Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
-Date: Thu, 17 Dec 2026 04:39:02 -0800
-Message-ID: <20261217123907.15186-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217040410-mutt-send-email-mst@kernel.org>
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com> <20261217040410-mutt-send-email-mst@kernel.org>
+        d=gmail.com; s=20260707; t=1797511218; x=1798116018; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v5iRuzlO408Xh7l/OnvEjSSir9IoZt73XeOHcoZrjYU=;
+        b=m2pQ9UBAJnPGdYlfFXafeiv5U6XUR6mczpehekOY0NYqnwkH7gqzXhQ5pLYAFEceDG
+         Rkql1G8kqPueGpHZpGFIJgyzeXfKlixA65t+kBGriJcQQ10z3jWllTedd4LNY5FTah9T
+         YeB0dimmY8Hn+sMiwEOjvJQmuna5V/zt+rGlOP/4WyovvAzIEtzUDbeaXDWUUgXF6olg
+         E2Njwg8gZH1+7BgwJjk6Xbp+9Z9Gs3tBtNZ+tTVVIpyUe6KUO0NsADHI+ELEn+gs6T8D
+         pco+4K9iMK7McZ+JjqsBfB3Bcyh4RDuaGrUtACEzZFvzlh+ChFvNbKhwHIjWKmM9ssxL
+         PHpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797511218; x=1798116018;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v5iRuzlO408Xh7l/OnvEjSSir9IoZt73XeOHcoZrjYU=;
+        b=mQnlafvM2H2FfMrK4app6Pz8xL7p1eU3uFPLKnVJxiWE1yjalCIzHErCTINeBvj2lc
+         0PwhhnhlAxzT99cMmlYVhj0nXiUDgne5bYuA4XJUVGRhAZv15tDEOhkw0wdgXO6ZTYvi
+         m+nT9fDMuKYTwEhXkZI9xkvY/EN4RDwGSzOiRLINeGCMfiqM0tGmGK3BvBfb0iLZBxOL
+         z7UhQxre9gIQxsZLSP/1sVzyN3G8WABqEm7cOv/nG4eKYk+1X9S0i5rnyiGgKQdskMB0
+         2dUGrc/x2gO2QdatnRTojALZLBhCN7X2ZENL7Z+sSv61VJjFjfTAUkSBlEfXHokkqh/F
+         t4JA==
+X-Forwarded-Encrypted: i=1; AL+hErGV6DgXNFMdw+MEE2bwbzHlslwXv2CER6G223/08oLQo2zwGFwyzZR5ATndaBahJkdutBsoK5gIJIuWHFQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFQjQji+2qffacRvmn65/Yxm50rO3VdUHLCEUXchj3Tl9l/dKf
+	7slxLQxayPQLmQa+d6RaC2eaapYdySBGgKmqtQHgJCO7MI5lgF1qhyQWST9UldfTGIAkNbN1XX3
+	BZzAAC3vbCQzZXne+HwcNRQkeXhoSMxc=
+X-Gm-Gg: AZFdTZc+8+9rB70CP9f540sdzU/TcMSiFLdqbSLnfR7iI3kt6MccAOt3kGZR1W1oVzW
+	rWZp7ucMRa0aDcifLZR8jM2k5OC56XMf+7sfP+d4B5HQwnaT/WxFB+VfACwPJYRK+2MivOAxXa9
+	AIVV9nahYwMtDImh0E867LB69eb7YhXE8wL9HkTVydNLqyJUIw/XLeLmlt0pYnDMwYTszCWCiZx
+	ADVp8qLl927aNO7G4BRk5eG4DJNnlioirSj1OKSZcYPJSV1ydo94WhVw4xaD7e23x05wKj++JYA
+	SY0fTXzfwYt/llAdI7EwYEgseYCEBcIo4b3HB99IoHq6cGxPXSQEtEkuO5r5GliqZg9KRNyf/Nk
+	f27spyfffvZwSt9oG7HOqIduco8VtnX6P/T1OgGdlx+BANp2bVVsdRXPesA==
+X-Received: by 2002:a17:907:3f9a:b0:c52:5860:b90a with SMTP id
+ a640c23a62f3a-c56a379be25mr132341066b.49.1797511218088; Thu, 17 Dec 2026
+ 04:40:18 -0800 (PST)
+Received: from 351440826816 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 06:40:17 -0600
+From: German Pacenza <germanp1982@gmail.com>
+In-Reply-To: <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
+References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
+ <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info> <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
+ <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com> <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,34 +110,256 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 06:40:17 -0600
+X-Gm-Features: Aa3M54qW2fgStibbAOURmQBGq-cfrvhLTROHl7wAJuKR_zyTFe2FikxCpphDW3Y
+Message-ID: <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
+Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
+To: Joshua Crofts <crofts@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
+	regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 17, 2026 at 04:24:54AM -0500, Michael S. Tsirkin wrote:
-> > Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
+> Hi German, sorry for the late reply.
 >
-> More like dc9c9e72ff3b?
-
-Yes, that is where the sendmsg() path started to drop such packets and
-the batch path did not follow. As Paolo suggests this goes to net-next,
-so v3 drops the tag and names dc9c9e72ff3b in the changelog.
-
-> The only issue is that we have an existing buglet:
-> sendmsg failures are retried but they increment the
-> dropped counter in tun.
+> Thanks for this. One last check - could you run the following commands on the bad kernel
+> and the reverted kernel?
 >
-> With this, it will happen more on -ENOMEM.
+> grep . /sys/bus/hdaudio/devices/*/power/control /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+> dmesg | grep -iE 'hda|snd|reconfig'
+> cat /sys/module/snd_hda_intel/parameters/power_save
 >
-> How to fix that? Probably a sendmsg flag saying "do not increment
-> on ENOMEM"?
+> Thanks!
 
-I'd rather not touch -ENOMEM here at all. v3 keeps the existing retry
-for -ENOMEM from vhost_net_build_xdp(), so it never reaches sendmsg()
-and the counter is not hit more often than today. Only -EINVAL and
--EFAULT are dropped.
+Sure:
 
-Whether a retried sendmsg() failure should count as rx_dropped is a
-separate question (Jiaming pointed out the if_link.h wording), so I'd
-leave it out of this patch.
+------------------------------------------------------------------------------------------------
+GOOD 7.3.9 (from manjaro)
+
+$ grep . /sys/bus/hdaudio/devices/*/power/control
+/sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+/sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
+/sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:10000
+
+$ sudo dmesg | grep -iE 'hda|snd|reconfig'
+[    3.178226] snd_hda_intel 0000:00:1f.3: enabling device (0000 -> 0002)
+[    3.178450] snd_hda_intel 0000:01:00.1: probe with driver
+snd_hda_intel failed with error -2
+[    3.203436] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
+ready 0x00000000
+[    3.203953] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
+ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
+[    3.203956] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
+(0x0/0x0/0x0/0x0/0x0)
+[    3.203958] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
+(0x1b/0x0/0x0/0x0/0x0)
+[    3.203959] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
+[    3.203960] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
+[    3.203961] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
+[    3.203961] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
+[    3.203962] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
+[    3.203963] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
+[    3.215858] input: HDA Intel PCH Rear Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input7
+[    3.215892] input: HDA Intel PCH Front Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input8
+[    3.215915] input: HDA Intel PCH Line as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input9
+[    3.215940] input: HDA Intel PCH Line Out Front as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input10
+[    3.215965] input: HDA Intel PCH Line Out Surround as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input11
+[    3.215991] input: HDA Intel PCH Line Out CLFE as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input12
+[    3.216015] input: HDA Intel PCH Front Headphone as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input13
+[    3.218030] snd_hda_codec_alc882 hdaudioC0D0: hda-codec: reconfiguring
+[    3.301976] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
+ready 0x00000000
+[    3.302496] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
+ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
+[    3.302500] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
+(0x0/0x0/0x0/0x0/0x0)
+[    3.302502] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
+(0x1b/0x0/0x0/0x0/0x0)
+[    3.302504] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
+[    3.302505] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
+[    3.302506] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
+[    3.302507] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
+[    3.302509] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
+[    3.302510] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
+[    3.314048] input: HDA Intel PCH Rear Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input14
+[    3.314094] input: HDA Intel PCH Front Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input15
+[    3.314136] input: HDA Intel PCH Line as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input16
+[    3.314178] input: HDA Intel PCH Line Out Front as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input17
+[    3.314218] input: HDA Intel PCH Line Out Surround as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input18
+[    3.314259] input: HDA Intel PCH Line Out CLFE as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input19
+[    3.314297] input: HDA Intel PCH Front Headphone as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input20
+
+$ cat /sys/module/snd_hda_intel/parameters/power_save
+
+10
 
 
+------------------------------------------------------------------------------------------------------
+BAD 7.4rc7 (from manjaro)
+
+$ grep . /sys/bus/hdaudio/devices/*/power/control
+/sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+/sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
+grep: /sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:
+Input/output error
+
+
+$ sudo dmesg | grep -iE 'hda|snd|reconfig'
+[    3.063453] snd_hda_intel 0000:00:1f.3: enabling device (0000 -> 0002)
+[    3.063887] snd_hda_intel 0000:01:00.1: probe with driver
+snd_hda_intel failed with error -2
+[    3.084263] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
+ready 0x00000000
+[    3.084762] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
+ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
+[    3.084765] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
+(0x0/0x0/0x0/0x0/0x0)
+[    3.084766] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
+(0x1b/0x0/0x0/0x0/0x0)
+[    3.084768] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
+[    3.084768] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
+[    3.084769] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
+[    3.084770] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
+[    3.084771] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
+[    3.084772] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
+[    3.096805] input: HDA Intel PCH Rear Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input7
+[    3.096832] input: HDA Intel PCH Front Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input8
+[    3.096854] input: HDA Intel PCH Line as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input9
+[    3.096876] input: HDA Intel PCH Line Out Front as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input10
+[    3.096899] input: HDA Intel PCH Line Out Surround as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input11
+[    3.096919] input: HDA Intel PCH Line Out CLFE as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input12
+[    3.097320] input: HDA Intel PCH Front Headphone as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input13
+[    3.098960] snd_hda_codec_alc882 hdaudioC0D0: hda-codec: reconfiguring
+[    3.195400] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
+ready 0x00000000
+[    3.196022] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
+ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
+[    3.196034] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
+(0x0/0x0/0x0/0x0/0x0)
+[    3.196041] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
+(0x1b/0x0/0x0/0x0/0x0)
+[    3.196047] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
+[    3.196051] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
+[    3.196055] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
+[    3.196059] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
+[    3.196064] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
+[    3.196068] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
+[    3.211988] input: HDA Intel PCH Rear Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input14
+[    3.212115] input: HDA Intel PCH Front Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input15
+[    3.212231] input: HDA Intel PCH Line as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input16
+[    3.212357] input: HDA Intel PCH Line Out Front as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input17
+[    3.212490] input: HDA Intel PCH Line Out Surround as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input18
+[    3.212605] input: HDA Intel PCH Line Out CLFE as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input19
+[    3.212710] input: HDA Intel PCH Front Headphone as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input20
+
+
+$ cat /sys/module/snd_hda_intel/parameters/power_save
+
+10
+
+
+--------------------------------------------------------------------------------------------------------
+GOOD 7.4rc7 compiled with reverted commit
+d1706f9da9f40dffe8621cc0ee03b847f41f1d6d:
+
+$ grep . /sys/bus/hdaudio/devices/*/power/control
+/sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+/sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
+/sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:10000
+
+$ dmesg | grep -iE 'hda|snd|reconfig'
+[    3.135687] snd_hda_intel 0000:00:1f.3: enabling device (0000 -> 0002)
+[    3.135938] snd_hda_intel 0000:01:00.1: probe with driver
+snd_hda_intel failed with error -2
+[    3.162402] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
+ready 0x00000000
+[    3.162902] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
+ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
+[    3.162905] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
+(0x0/0x0/0x0/0x0/0x0)
+[    3.162906] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
+(0x1b/0x0/0x0/0x0/0x0)
+[    3.162907] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
+[    3.162908] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
+[    3.162909] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
+[    3.162910] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
+[    3.162911] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
+[    3.162912] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
+[    3.205371] input: HDA Intel PCH Rear Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input7
+[    3.205397] input: HDA Intel PCH Front Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input8
+[    3.205541] input: HDA Intel PCH Line as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input9
+[    3.205593] input: HDA Intel PCH Line Out Front as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input10
+[    3.205643] input: HDA Intel PCH Line Out Surround as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input11
+[    3.205692] input: HDA Intel PCH Line Out CLFE as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input12
+[    3.205739] input: HDA Intel PCH Front Headphone as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input13
+[    3.207965] snd_hda_codec_alc882 hdaudioC0D0: hda-codec: reconfiguring
+[    3.438163] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
+ready 0x00000000
+[    3.439059] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
+ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
+[    3.439061] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
+(0x0/0x0/0x0/0x0/0x0)
+[    3.439062] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
+(0x1b/0x0/0x0/0x0/0x0)
+[    3.439063] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
+[    3.439064] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
+[    3.439064] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
+[    3.439065] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
+[    3.439066] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
+[    3.439067] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
+[    3.453903] input: HDA Intel PCH Rear Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input14
+[    3.453928] input: HDA Intel PCH Front Mic as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input15
+[    3.453949] input: HDA Intel PCH Line as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input16
+[    3.453971] input: HDA Intel PCH Line Out Front as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input17
+[    3.453990] input: HDA Intel PCH Line Out Surround as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input18
+[    3.454010] input: HDA Intel PCH Line Out CLFE as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input19
+[    3.454028] input: HDA Intel PCH Front Headphone as
+/devices/pci0000:00/0000:00:1f.3/sound/card0/input20
+
+$ cat /sys/module/snd_hda_intel/parameters/power_save
+
+10
+
+-- 
+German Pacenza
