@@ -1,74 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486793;
-	b=UH3gf6xkkcOjCC9bXIm7K3rIJqr+x6060WQmJXAkv6ry0HxDCC7FhmY6ciRMjZOCQhlU
-	 KpYAiUDLbAQe0bvRCg4l/PuBv3osj5c0n4nBZXw1DAInqs70JG8Cq9rLbti51iquD1XnE
-	 j4AbhJrMrixTJ/5ikhz25RjrMlI3x559gMVZJt/CA4ggt35r9u1Eyalbcx7FmTxH5081N
-	 zyKRlUZ+gmg8OMxpNje+/s0RvkGWa1JlAQMzrkvrDIlfKkOi/84LQFnv+4eXkPdhBhVN6
-	 RQj0FCxYMzk3aW/esAk6qOyaKsEnd18IodTp9hwWZzVO96s8Jf0LQwjyB3/EttLdDkw==
+	t=1797486791;
+	b=pmwFoR6xCn4yO96Bw3r2eI4Oqoo9ne639IPXbV4pi4fNreeOWu/EStGHTiSC4KO65J90
+	 +CRJKjf0oFqMpDMtZXvrk8ucuh+FC/LGi1mckYqtyRHzxenPgQ3D5dBn5cDGCQrMBWDiK
+	 V0GTUc8IWR1rWU/3ggeqcHBWdomiFKBlOqAFZNzPZkJI4Ql9nH7tflC1TSIioL3XJD5w2
+	 LCriWR8k+NYN80mhJdopScYxehi4SLoxcuZ8ZBAVcPzju4FxJI7iPayCR2Ajw2PJp+Png
+	 vYf2y8PbPcchL1Q2yfDCy14/OPAf55nViSa57fQrOUqEiSZEllik1gc8FqzihZ4LjfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486793;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=W8IU6mNa0CzU9tsMSwxOWjkwUOC37yMgkxf0zpvnIhE=;
-	b=XjQsLt+FVCwa+FLAtE8o3rhvE5I+sPubEER2wXRq5CmqpDRXZ/QxUaSU2hxpcZ6M3K1q
-	 ekU8yy7xaQ0SwDqQ7YNn3y9QBPq8GCatjlf/f4Kuq4L/OkQZ3cjzbBUL2av9XxzxZ3hYg
-	 h+Cr5BSOAElv0TwDwVfpB37acTp7blXvL5+YODt0pglhGfBomhg+7VyGEcVrdnhEiV657
-	 4959Y6v7CeXlGtlkOEWKCxymWjgL1JAQEZJ+21wHNY0WpU1eurSmcF+Rg4Q8F0qqBqEos
-	 NxCD2geIdbF63iP0XnVml9sz09DuuoK1apDYj2kFDr2PNdO3j8emV7+ymKfL5/uOFIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486791;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=1D00G4Tx8agilsLMuva1zoBthKnu3OsAVptzMOaD/pg=;
+	b=j3UM7ua6u1RStDZyJSKl0akW/tD+ZyqFVImj6pxFrkwW07H3AA3/hvQyXNyXhO9w464A
+	 Yuu6Jb77/Az9ZZEh4NT2a0OSCIdOyRe6lXRpGb8jP++uvK5znrlwIzaTF9O8YeR3a/mab
+	 2By2wbhUKdAl5JkcngYq1SJe++OMcxvPlTjjs4cfFFJ9Y7JZjY/YBMw5JhR14Z1xC/kQC
+	 lbRBVWFRF5BbXsdmbAeRV4drpqxXp9vkSRsvHSXmmgrf7Ftt5FbVdS16kE87uUL8exATG
+	 0fP/TUQb/ehM2aIwowDysY0UsmOy9NvJI5PWqtIADn+VjWOFLSoIlQ3Akwkovl30kNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bMrYfq2c;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSymBIaq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F069606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F069606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD326606A320;
+	Thu, 17 Dec 2026 05:53:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bMrYfq2c
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso884239eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:53:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797486792; x=1798091592; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W8IU6mNa0CzU9tsMSwxOWjkwUOC37yMgkxf0zpvnIhE=;
-        b=bMrYfq2cRV1psvmh0393ou3RmAYk2rqYBMvRmSTpLkW/q0HwEkXjb3jlpEmT4sa9wf
-         WbEH63UAkwuimxLPQJu4gAV4Zvpsqj1W/AAsMXb3mhyanrLCMrBuavF0Y8GEH5yoR7N4
-         lp2/7KVj4eFD2E3bXDeTnjx0Fs0ezP6TrSlkOZ2x/hFFc5fAalz6Vgqqqgm6QSRr/+bN
-         Qo/0hiTFbyQV1aFT+F4sfBX3RUStYjl6bRR9DgJfQ46KxDXdlKiMDFhsQKa+DN25zXMp
-         7lXyCElGw8t6kICMbSpyixsfG9yB0iH+VVcqkgHAuuJ/sSeHg/gdNNjRcEfErcT4kX3N
-         UxgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486792; x=1798091592;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=W8IU6mNa0CzU9tsMSwxOWjkwUOC37yMgkxf0zpvnIhE=;
-        b=Lmbb5lFpNEsM6sGuKOzraVA4vEy7oD9rJi+Rf8wuDjH0SIyDohkIsCMW8sqE1dobXr
-         BlO8OFzCh6hiK2G4hDNmXS9Qefk7rkp4IuqAJA9+gwtBtTyctyYTjX99qYFWFH9fh+oi
-         /qvr8HTdGc2wCxRwrevbUgkrqxSfBBD23s+sTrhIVJWCCDri35Q87IayyT9eUWwiV7/A
-         /HRhzr4xNO4hZQcDFJInAQzlekOyAizmigdu89BZalYAuTuWKJK/QISp/iAJinnBZwxd
-         N5+RsLPGsXGoVemQQD8NjPsu4ATPGarOGepsKA//f7CLexVBrGzDuWePES6TDY/XfZ+M
-         gmfw==
-X-Gm-Message-State: AB4q+uFy3Vg4dODNDCp+9nm+hjy7Vwwnt7OkowyiIANeytIv0kVYrNoR
-	4vfsy2MBHqmOd6bdqMZR9ar91mwquWpgjlokdhZnt67eFnF8wywSnrZ+dVwKRCfFCgyPdYR0/5f
-	eNvVbDIuJz2ibMW0LuT8P5zr7pfhxXOt/KLy2/sn2Wc3VRb3XgP2lJbYZkhDAeW/gHvOT5w69Z7
-	A1+svBGASOCHvmtDyxGldZgOhH8Z02VI7FOLA9S6wUe46a01iS0g==
-X-Received: from dybmi45.prod.google.com ([2002:a05:7301:fad:b0:38a:50b2:b3db])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:4347:b0:386:8d2:929b
- with SMTP id 5a478bee46e88-38a72620864mr968864eec.23.1797486791080; Wed, 16
- Dec 2026 21:53:11 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:52:22 -0800
-In-Reply-To: <20261217055226.1748829-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSymBIaq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B07E1F01577;
+	Thu, 17 Dec 2026 05:53:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797486791;
+	bh=1D00G4Tx8agilsLMuva1zoBthKnu3OsAVptzMOaD/pg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=NSymBIaqtXsLx+MeZ2Ukwpt98EcOCz+uB5cG0guUB1ncGbIYiKogotQiPdjgOI1/k
+	 be0hhG3VV7BwGfVB3YIdMG6URDfRQbYQYHyc4rGVcFfztpZ7UgbrQgSU+2TzNqePtk
+	 y4mESlHpatLhBnu0KHjvKe7lMbA+o36HSqF9TsjKDAQM+VYCzs5OXj5fs0s1Gh+TD7
+	 aAe2+gaB3s5lVOxsEp3gEhLZLestWUXo/K+XthbVz5eepH9ZNy32aVpDkl8tHGR+wM
+	 S3RmxjafIlC1boWXEizf+4jGixE9RU5vlfoSxogX7h+OJwANzMFxEUCFDVIl9R/MBH
+	 K27wkuFbgE0Mw==
+From: Mario Limonciello <superm1@kernel.org>
+Date: Wed, 16 Dec 2026 23:52:44 -0600
+Subject: [PATCH v3 01/14] drm/sysfs: add a dev_type attribute
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,882 +51,222 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217055226.1748829-1-irogers@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217055226.1748829-8-irogers@google.com>
-Subject: [RFC PATCH v3 07/11] tools/unwind: Add CFG instruction abstract
- execution oracle to verify_unwind
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com, rostedt@goodmis.org
-Cc: jpoimboe@kernel.org, peterz@infradead.org, mingo@redhat.com, 
-	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, pjw@kernel.org, palmer@dabbelt.com, 
-	hca@linux.ibm.com, gor@linux.ibm.com, linux-s390@vger.kernel.org, 
-	acme@kernel.org, namhyung@kernel.org, linux-perf-users@vger.kernel.org, 
-	llvm@lists.linux.dev, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, 
-	wnliu@google.com, dylanbhatch@google.com, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-amd-staging-drm-next-v3-1-d86f404866f2@kernel.org>
+References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
+In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Zack Rusin <zack.rusin@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ nova-gpu@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-Add UnwindTableView and verifyOracle2Instructions() in
-tools/unwind/verify_insn.cpp (reusing tools/objtool/noreturns.h for
-kernel noreturn callees) and wire EhFrameTableView into
-verify_unwind.cpp, propagating symbolic register and stack state over
-per-function basic-block CFGs across x86_64, arm64, and riscv64 and
-verifying at every reachable instruction that the unwind table recovers
-the caller's exact CFA (including indirect post-dereference addends via
-cfa_deref_off), RA (including AArch64 PAC sign state), and FP.
+Userspace has no generic way to tell whether a DRM or accel device is
+integrated into the host SoC, discrete, or virtual.  A sysfs file can be
+read directly by scripts and udev rules, while an IOCTL needs a program
+to open the device and issue it.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+Add a drm_dev_type enum and drm_dev_set_type() inline helper to
+struct drm_device that drivers can set before registering the device,
+and expose it as a read-only dev_type file on card, render, and accel
+nodes.  It reads "integrated", "discrete", or "virtual".
+
+The file is only present when a driver sets the type, so a driver that
+has not been converted does not report a wrong answer.
+
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- tools/unwind/Makefile          |   7 +-
- tools/unwind/verify_insn.cpp   | 420 +++++++++++++++++++++++++++++++++
- tools/unwind/verify_unwind.cpp | 255 ++++++++++++++++++--
- tools/unwind/verify_unwind.hpp |  40 ++++
- 4 files changed, 699 insertions(+), 23 deletions(-)
- create mode 100644 tools/unwind/verify_insn.cpp
+ Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
+ drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
+ include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
+ 3 files changed, 99 insertions(+)
 
-diff --git a/tools/unwind/Makefile b/tools/unwind/Makefile
-index 5b099444f1d0..551884b5380f 100644
---- a/tools/unwind/Makefile
-+++ b/tools/unwind/Makefile
-@@ -70,7 +70,7 @@ ifeq ($(HOSTCC_NO_CLANG),1)
- endif
- 
- VERIFY_CXXFLAGS := -O2 -g -Wall -Wextra -std=gnu++20 $(LLVM_CXXFLAGS) \
--	-I$(CURDIR) $(TOOLS_INCLUDES) $(CXXFLAGS)
-+	-I$(CURDIR) -I$(srctree)/tools/objtool $(TOOLS_INCLUDES) $(CXXFLAGS)
- VERIFY_LDFLAGS  := $(LLVM_LDFLAGS) $(LDFLAGS)
- 
- KERNEL_CFI_DEPS := $(srctree)/kernel/unwind/dwarf_cfi.c \
-@@ -84,7 +84,8 @@ endif
- 
- VERIFY_OBJS := $(OUTPUT)dwarf_cfi_host.o \
- 		 $(OUTPUT)verify_unwind.o \
--		 $(OUTPUT)verify_insn_arch.o
-+		 $(OUTPUT)verify_insn_arch.o \
-+		 $(OUTPUT)verify_insn.o
- 
- ifeq ($(HAS_LIBLLVM),1)
- all: $(OUTPUT)verify_unwind
-@@ -100,7 +101,7 @@ endif
- $(OUTPUT)dwarf_cfi_host.o: dwarf_cfi_host.c dwarf_cfi_host.h $(KERNEL_CFI_DEPS)
- 	$(QUIET_CC)$(HOSTCC) $(SHIM_CFLAGS) -c $< -o $@
- 
--$(OUTPUT)%.o: %.cpp $(wildcard *.hpp) dwarf_cfi_host.h $(KERNEL_CFI_DEPS)
-+$(OUTPUT)%.o: %.cpp $(wildcard *.hpp) dwarf_cfi_host.h $(KERNEL_CFI_DEPS) $(srctree)/tools/objtool/noreturns.h
- 	$(QUIET_CXX)$(HOSTCXX) $(VERIFY_CXXFLAGS) -c $< -o $@
- 
- $(OUTPUT)verify_unwind: $(VERIFY_OBJS)
-diff --git a/tools/unwind/verify_insn.cpp b/tools/unwind/verify_insn.cpp
-new file mode 100644
-index 000000000000..5595f21c67c9
---- /dev/null
-+++ b/tools/unwind/verify_insn.cpp
-@@ -0,0 +1,420 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Oracle 2: Multi-architecture basic-block CFG abstract execution & soundness
-+ * verification against any UnwindTableView (Minimal DWARF CFI or x86-64 ORC).
-+ */
+diff --git a/Documentation/ABI/testing/sysfs-class-drm b/Documentation/ABI/testing/sysfs-class-drm
+index d23fed5e29a74..22c809a472e6f 100644
+--- a/Documentation/ABI/testing/sysfs-class-drm
++++ b/Documentation/ABI/testing/sysfs-class-drm
+@@ -6,3 +6,14 @@ Description:
+ 		used to display the boot sequence.  If a display connected to
+ 		the device was used to display the boot sequence the file will
+ 		be present and contain "1".
 +
-+#include "verify_insn.hpp"
-+
-+#include <algorithm>
-+#include <cinttypes>
-+#include <cstdio>
-+#include <queue>
-+#include <unordered_map>
-+
-+using namespace llvm;
-+
-+/**
-+ * isKnownNoreturnName() - Check if a symbol name is a non-returning callee
-+ * @Name: ELF symbol name of a direct call target.
-+ *
-+ * Return: true if calls to @Name never return to the fallthrough instruction.
-+ */
-+bool isKnownNoreturnName(StringRef Name)
++What:		/sys/class/drm/.../dev_type
++What:		/sys/class/accel/.../dev_type
++Date:		March 2027
++Contact:	Linux DRI developers <dri-devel@vger.kernel.org>
++Description:
++		This file indicates the locality/kind of the device.  It
++		contains "integrated" (integrated into the host SoC),
++		"discrete" (discrete from the host SoC), or "virtual"
++		(virtual or software-emulated device).  The file is not
++		present if the driver does not report the device type.
+diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
+index 7b16d32b6ff65..4819ad847f8a7 100644
+--- a/drivers/gpu/drm/drm_sysfs.c
++++ b/drivers/gpu/drm/drm_sysfs.c
+@@ -543,8 +543,53 @@ static const struct attribute_group display_attr_group = {
+ 	.is_visible = boot_display_visible,
+ };
+ 
++static ssize_t dev_type_show(struct device *dev, struct device_attribute *attr,
++			     char *buf)
 +{
-+	static const char *const Exact[] = {
-+#define NORETURN(fn) #fn,
-+#include "noreturns.h"
-+#undef NORETURN
-+		"__stack_chk_fail_local",
-+		"__bug",
-+		"abort",
-+		"_exit",
-+		"_Exit",
-+		"exit",
-+		"__assert_fail",
-+		"__assert_perror_fail",
-+		"__cxa_throw",
-+		"__cxa_rethrow",
-+		"__cxa_bad_cast",
-+		"__cxa_bad_typeid",
-+		"_Unwind_Resume",
-+		"_ZSt9terminatev",
-+		"__libc_fatal",
-+		"__chk_fail",
-+		"pthread_exit",
-+		"__longjmp_chk",
-+		"longjmp",
-+		"_longjmp",
-+		"siglongjmp",
-+		"verr",
-+		"verrx",
-+		"err",
-+		"errx",
-+	};
-+	for (const char *s : Exact) {
-+		if (Name == s)
-+			return true;
-+	}
-+	if (Name.starts_with("__throw_"))
-+		return true;
-+	if (Name.starts_with("_ZSt")) {
-+		StringRef rest = Name.drop_front(4);
-+		size_t digits = 0;
++	struct drm_minor *minor = dev_get_drvdata(dev);
 +
-+		while (digits < rest.size() && rest[digits] >= '0' &&
-+		       rest[digits] <= '9')
-+			digits++;
-+		if (digits > 0 && rest.drop_front(digits).starts_with("__throw"))
-+			return true;
-+	}
-+	if (Name.starts_with("_ZN4core9panicking") ||
-+	    Name.starts_with("rust_begin_unwind"))
-+		return true;
-+	return false;
-+}
-+
-+/**
-+ * evalRowAgainstAbs() - Check unwind row against abstract machine state
-+ * @st: Symbolic register/stack state reaching the current instruction PC.
-+ * @row: Unwind row returned by @table at the same PC.
-+ * @AS: Target architecture parameters.
-+ * @table: Unwind table provider (supplies format name).
-+ * @err_kind: Populated with a short category tag on mismatch.
-+ * @err_detail: Populated with diagnostic state details on mismatch.
-+ *
-+ * Return: true if CFA, RA (including AArch64 PAC sign state), and FP all
-+ * recover the exact caller entry state; false on any discrepancy.
-+ */
-+static bool evalRowAgainstAbs(const AbsState &st, const dwarf_cfi_row &row,
-+			      const ArchSpec &AS, const UnwindTableView &table,
-+			      std::string &err_kind, std::string &err_detail)
-+{
-+	SymVal cfa{VK_UNKNOWN, 0};
-+	if (row.cfa_rule == DWARF_CFI_CFA_SP) {
-+		cfa = addSymImm(st.regs[AS.karch.sp_reg], row.cfa_off);
-+	} else if (row.cfa_rule == DWARF_CFI_CFA_FP) {
-+		cfa = addSymImm(st.regs[AS.karch.fp_reg], row.cfa_off);
-+	} else if (row.cfa_rule == DWARF_CFI_CFA_REGISTER && row.cfa_reg < 32) {
-+		cfa = addSymImm(st.regs[row.cfa_reg], row.cfa_off);
-+	} else if (row.cfa_rule == DWARF_CFI_CFA_FP_INDIRECT) {
-+		cfa = addSymImm(
-+			st.load(addSymImm(st.regs[AS.karch.fp_reg],
-+					  row.cfa_off)),
-+			row.cfa_deref_off);
-+	} else if (row.cfa_rule == DWARF_CFI_CFA_SP_INDIRECT) {
-+		cfa = addSymImm(
-+			st.load(addSymImm(st.regs[AS.karch.sp_reg],
-+					  row.cfa_off)),
-+			row.cfa_deref_off);
-+	}
-+
-+	SymVal expected_cfa{VK_ENTRY_SP, AS.entry_cfa_off};
-+	if (cfa != expected_cfa) {
-+		err_kind = (cfa.kind == VK_UNKNOWN) ? "cfa_clobbered_or_opaque"
-+						    : "cfa_offset_mismatch";
-+		char buf[192];
-+		snprintf(buf, sizeof(buf),
-+			 "%s cfa_rule=%u off=%d+%d evaluated to kind=%u off=%" PRId64
-+			 ", expected ENTRY_SP+%d",
-+			 table.name, row.cfa_rule, row.cfa_off,
-+			 row.cfa_deref_off, cfa.kind, cfa.off,
-+			 AS.entry_cfa_off);
-+		err_detail = buf;
-+		return false;
-+	}
-+
-+	if (row.ra_rule != DWARF_CFI_RULE_UNDEFINED) {
-+		SymVal ra{VK_UNKNOWN, 0};
-+		if (row.ra_rule == DWARF_CFI_RULE_SAME) {
-+			if (AS.karch.ra_reg < 32)
-+				ra = st.regs[AS.karch.ra_reg];
-+		} else if (row.ra_rule == DWARF_CFI_RULE_OFFSET) {
-+			ra = st.load(addSymImm(cfa, row.ra_off));
-+		} else if (row.ra_rule == DWARF_CFI_RULE_SP_OFFSET) {
-+			ra = st.load(addSymImm(st.regs[AS.karch.sp_reg],
-+					       row.ra_off));
-+		} else if (row.ra_rule == DWARF_CFI_RULE_REGISTER) {
-+			if (row.ra_reg < 32)
-+				ra = st.regs[row.ra_reg];
-+		}
-+		int64_t exp_signed =
-+			(AS.llvm_arch == Triple::aarch64 && row.ra_signed) ? 1 : 0;
-+		if (ra.kind != VK_CALLER_RA ||
-+		    (AS.llvm_arch == Triple::aarch64 && ra.off != exp_signed)) {
-+			err_kind = "ra_recovery_mismatch";
-+			char buf[192];
-+			snprintf(buf, sizeof(buf),
-+				 "%s ra_rule=%u reg=%u off=%d signed=%d evaluated to kind=%u off=%" PRId64,
-+				 table.name, row.ra_rule, row.ra_reg,
-+				 row.ra_off, (int)row.ra_signed, ra.kind,
-+				 ra.off);
-+			err_detail = buf;
-+			return false;
-+		}
-+	}
-+
-+	if (row.fp_rule != DWARF_CFI_RULE_UNDEFINED) {
-+		SymVal fp{VK_UNKNOWN, 0};
-+		if (row.fp_rule == DWARF_CFI_RULE_SAME)
-+			fp = st.regs[AS.karch.fp_reg];
-+		else if (row.fp_rule == DWARF_CFI_RULE_OFFSET)
-+			fp = st.load(addSymImm(cfa, row.fp_off));
-+		else if (row.fp_rule == DWARF_CFI_RULE_FP_OFFSET)
-+			fp = st.load(addSymImm(st.regs[AS.karch.fp_reg],
-+					       row.fp_off));
-+		else if (row.fp_rule == DWARF_CFI_RULE_SP_OFFSET)
-+			fp = st.load(addSymImm(st.regs[AS.karch.sp_reg],
-+					       row.fp_off));
-+		else if (row.fp_rule == DWARF_CFI_RULE_REGISTER &&
-+			 row.fp_reg < 32)
-+			fp = st.regs[row.fp_reg];
-+		if (fp.kind != VK_CALLER_FP) {
-+			err_kind = "fp_recovery_mismatch";
-+			char buf[192];
-+			snprintf(buf, sizeof(buf),
-+				 "%s fp_rule=%u reg=%u off=%d evaluated to kind=%u off=%" PRId64,
-+				 table.name, row.fp_rule, row.fp_reg,
-+				 row.fp_off, fp.kind, fp.off);
-+			err_detail = buf;
-+			return false;
-+		}
-+	}
-+
-+	return true;
-+}
-+
-+static bool meetAbsState(AbsState &dst, const AbsState &incoming)
-+{
-+	bool changed = false;
-+
-+	for (int r = 0; r < 32; r++) {
-+		if (dst.regs[r] != incoming.regs[r] &&
-+		    dst.regs[r].kind != VK_UNKNOWN) {
-+			dst.regs[r] = {VK_UNKNOWN, 0};
-+			changed = true;
-+		}
-+	}
-+	for (auto it = dst.stack.begin(); it != dst.stack.end(); ) {
-+		auto iit = incoming.stack.find(it->first);
-+		if (iit == incoming.stack.end() || iit->second != it->second) {
-+			it = dst.stack.erase(it);
-+			changed = true;
-+		} else {
-+			++it;
-+		}
-+	}
-+	return changed;
-+}
-+
-+/**
-+ * verifyOracle2Instructions() - Verify unwind rows via CFG symbolic execution
-+ */
-+void verifyOracle2Instructions(
-+	const ArchSpec &AS, const UnwindTableView &table,
-+	const std::vector<ExecSec> &exec_secs,
-+	const std::vector<FuncSym> &func_syms,
-+	const std::unordered_set<uint64_t> &noreturn_addrs,
-+	const MCDisassembler &Disasm, const MCInstrInfo &MCII,
-+	const MCRegisterInfo &MCRI, const MCInstrAnalysis *MIA,
-+	const VerifyOptions &opts, VerifyStats &st)
-+{
-+	st.has_insn_oracle = true;
-+	st.insn_table_name = table.name;
-+
-+	for (const FuncSym &fn : func_syms) {
-+		st.funcs_total++;
-+		uint64_t range_end = 0;
-+		bool is_signal = false;
-+		bool is_mid_frame = false;
-+		if (!table.findFuncRange(fn.addr, fn.size, range_end,
-+					 is_signal, is_mid_frame)) {
-+			if (is_signal)
-+				continue;
-+			if (is_mid_frame)
-+				st.funcs_mid_frame_split++;
-+			else
-+				st.funcs_no_unwind++;
-+			continue;
-+		}
-+
-+		dwarf_cfi_row entry_row{};
-+		if (!table.lookupRow(fn.addr, entry_row)) {
-+			st.funcs_no_unwind++;
-+			continue;
-+		}
-+		if (entry_row.cfa_rule != DWARF_CFI_CFA_SP ||
-+		    entry_row.cfa_off != AS.entry_cfa_off ||
-+		    entry_row.fp_rule != DWARF_CFI_RULE_SAME ||
-+		    (AS.ra_on_entry_stack
-+			 ? (entry_row.ra_rule != DWARF_CFI_RULE_OFFSET ||
-+			    entry_row.ra_off != -8)
-+			 : (entry_row.ra_rule != DWARF_CFI_RULE_SAME))) {
-+			st.funcs_mid_frame_split++;
-+			continue;
-+		}
-+
-+		if (range_end <= fn.addr)
-+			continue;
-+		ArrayRef<uint8_t> code =
-+			findExecBytes(exec_secs, fn.addr, range_end - fn.addr);
-+		if (code.empty())
-+			continue;
-+
-+		st.funcs_verified++;
-+
-+		AbsState init_st;
-+		init_st.regs[AS.karch.sp_reg] = {VK_ENTRY_SP, 0};
-+		init_st.regs[AS.karch.fp_reg] = {VK_CALLER_FP, 0};
-+		if (AS.ra_on_entry_stack)
-+			init_st.store({VK_ENTRY_SP, 0}, {VK_CALLER_RA, 0});
-+		else
-+			init_st.regs[AS.karch.ra_reg] = {VK_CALLER_RA, 0};
-+
-+		std::unordered_map<uint64_t, AbsState> visited;
-+		std::unordered_set<uint64_t> in_worklist;
-+		std::queue<uint64_t> worklist;
-+		visited[fn.addr] = init_st;
-+		worklist.push(fn.addr);
-+		in_worklist.insert(fn.addr);
-+
-+		bool func_ok = true;
-+		unsigned steps = 0;
-+		const unsigned max_steps = 32768;
-+		while (!worklist.empty() && steps < max_steps) {
-+			uint64_t pc = worklist.front();
-+			worklist.pop();
-+			in_worklist.erase(pc);
-+			steps++;
-+
-+			if (pc < fn.addr || pc >= range_end)
-+				continue;
-+
-+			const AbsState &cur = visited.at(pc);
-+
-+			dwarf_cfi_row row{};
-+			if (!table.lookupRow(pc, row)) {
-+				func_ok = false;
-+				char loc_buf[160];
-+				snprintf(loc_buf, sizeof(loc_buf),
-+					 "%s+0x%" PRIx64 " (0x%" PRIx64 ")",
-+					 fn.name.c_str(), pc - fn.addr, pc);
-+				recordIssue(st, opts, "unwind_eval_error",
-+					    loc_buf);
-+				break;
-+			}
-+
-+			st.insns_verified++;
-+			std::string ekind, edetail;
-+			if (!evalRowAgainstAbs(cur, row, AS, table, ekind,
-+					       edetail)) {
-+				func_ok = false;
-+				if (ekind.starts_with("cfa"))
-+					st.insns_cfa_mismatch++;
-+				else if (ekind.starts_with("ra"))
-+					st.insns_ra_mismatch++;
-+				else
-+					st.insns_fp_mismatch++;
-+
-+				char loc_buf[128];
-+				snprintf(loc_buf, sizeof(loc_buf),
-+					 "%s+0x%" PRIx64 " (0x%" PRIx64 "): ",
-+					 fn.name.c_str(), pc - fn.addr, pc);
-+				recordIssue(st, opts, ekind,
-+					    std::string(loc_buf) + edetail);
-+				break;
-+			}
-+
-+			MCInst MI;
-+			uint64_t InsnSize = 0;
-+			ArrayRef<uint8_t> slice = code.slice(pc - fn.addr);
-+			auto DStat = Disasm.getInstruction(MI, InsnSize, slice,
-+							   pc, nulls());
-+			if (DStat == MCDisassembler::Fail || InsnSize == 0) {
-+				func_ok = false;
-+				char loc_buf[160];
-+				snprintf(loc_buf, sizeof(loc_buf),
-+					 "%s+0x%" PRIx64 " (0x%" PRIx64 "): failed to decode instruction",
-+					 fn.name.c_str(), pc - fn.addr, pc);
-+				recordIssue(st, opts, "decode_error", loc_buf);
-+				break;
-+			}
-+
-+			const MCInstrDesc &Desc = MCII.get(MI.getOpcode());
-+			StringRef OpName = MCII.getName(MI.getOpcode());
-+
-+			bool is_ret_or_ind_jump =
-+				Desc.isReturn() || Desc.isIndirectBranch();
-+			bool is_uncond_branch = Desc.isUnconditionalBranch();
-+			bool is_cond_branch = Desc.isConditionalBranch();
-+			bool is_call = Desc.isCall();
-+			if (AS.llvm_arch == Triple::riscv64)
-+				normalizeRiscvControlFlow(MI, OpName, MCRI,
-+							  is_ret_or_ind_jump,
-+							  is_uncond_branch,
-+							  is_call);
-+
-+			if (is_ret_or_ind_jump || Desc.isTrap() ||
-+			    OpName == "UD2" || OpName == "BRK" ||
-+			    OpName == "EBREAK" || OpName == "C_EBREAK" ||
-+			    OpName == "IRET64" || OpName == "SYSRET64" ||
-+			    OpName == "ERET" || OpName == "SRET" ||
-+			    OpName == "MRET")
-+				continue;
-+
-+			uint64_t next_pc = pc + InsnSize;
-+
-+			if (is_call) {
-+				uint64_t CallTarget = 0;
-+				bool has_target = MIA &&
-+						  MIA->evaluateBranch(MI, pc,
-+								      InsnSize,
-+								      CallTarget);
-+				if (has_target &&
-+				    noreturn_addrs.count(CallTarget))
-+					continue;
-+			}
-+
-+			AbsState next_st = cur;
-+			stepInstruction(next_st, MI, OpName, Desc, MCRI, AS,
-+					is_call, next_pc, MIA, pc, InsnSize);
-+
-+			auto enqueue = [&](uint64_t target) {
-+				if (target < fn.addr || target >= range_end)
-+					return;
-+				auto it = visited.find(target);
-+				if (it == visited.end()) {
-+					visited.emplace(target, next_st);
-+					worklist.push(target);
-+					in_worklist.insert(target);
-+				} else if (meetAbsState(it->second, next_st) &&
-+					   in_worklist.insert(target).second) {
-+					worklist.push(target);
-+				}
-+			};
-+
-+			if (is_uncond_branch || is_cond_branch) {
-+				uint64_t BranchTarget = 0;
-+				if (MIA && MIA->evaluateBranch(MI, pc, InsnSize,
-+							       BranchTarget))
-+					enqueue(BranchTarget);
-+				if (is_cond_branch)
-+					enqueue(next_pc);
-+			} else if (!Desc.isBarrier()) {
-+				enqueue(next_pc);
-+			}
-+		}
-+
-+		if (func_ok && !worklist.empty()) {
-+			func_ok = false;
-+			char buf[160];
-+			snprintf(buf, sizeof(buf),
-+				 "%s (0x%" PRIx64 "): reached %u-instruction CFG limit",
-+				 fn.name.c_str(), fn.addr, max_steps);
-+			recordIssue(st, opts, "step_limit", buf);
-+		}
-+
-+		if (func_ok)
-+			st.funcs_clean++;
++	switch (minor->dev->dev_type) {
++	case DRM_DEV_TYPE_INTEGRATED:
++		return sysfs_emit(buf, "integrated\n");
++	case DRM_DEV_TYPE_DISCRETE:
++		return sysfs_emit(buf, "discrete\n");
++	case DRM_DEV_TYPE_VIRTUAL:
++		return sysfs_emit(buf, "virtual\n");
++	default:
++		return -ENODEV;
 +	}
 +}
-diff --git a/tools/unwind/verify_unwind.cpp b/tools/unwind/verify_unwind.cpp
-index cf6d59036dfb..d9edd2d08bf6 100644
---- a/tools/unwind/verify_unwind.cpp
-+++ b/tools/unwind/verify_unwind.cpp
-@@ -15,6 +15,11 @@
- #include "llvm/DebugInfo/DWARF/DWARFDebugFrame.h"
- #include "llvm/DebugInfo/DWARF/LowLevel/DWARFExpression.h"
- #include "llvm/DebugInfo/DWARF/LowLevel/DWARFUnwindTable.h"
-+#include "llvm/MC/MCAsmInfo.h"
-+#include "llvm/MC/MCContext.h"
-+#include "llvm/MC/MCObjectFileInfo.h"
-+#include "llvm/MC/MCTargetOptions.h"
-+#include "llvm/MC/TargetRegistry.h"
- #include "llvm/Object/ELFObjectFile.h"
- #include "llvm/Object/ObjectFile.h"
- #include "llvm/Support/InitLLVM.h"
-@@ -513,6 +518,65 @@ static int verifyOracle1Dwarf(const ObjectFile &Obj, const ArchSpec &AS,
- 	return 0;
- }
- 
-+/**
-+ * struct EhFrameTableView - UnwindTableView backed by kernel/unwind/dwarf_cfi.c
-+ */
-+struct EhFrameTableView : UnwindTableView {
-+	const ArchSpec &AS;
-+	dwarf_cfi_user_hdr parsed_hdr{};
-+	bool hdr_valid = false;
-+	const std::vector<FDERange> &fde_ranges;
++static DEVICE_ATTR_RO(dev_type);
 +
-+	EhFrameTableView(const ArchSpec &as, uint64_t hdr_vma,
-+			 StringRef hdr_bytes,
-+			 const std::vector<FDERange> &ranges)
-+		: AS(as), fde_ranges(ranges)
-+	{
-+		name = "DWARF CFI";
-+		hdr_valid = dwarf_cfi_parse_user_eh_frame_hdr(
-+				    (unsigned long)hdr_vma, hdr_bytes.size(),
-+				    AS.karch.ws, &parsed_hdr) == 0;
-+	}
-+
-+	bool findFuncRange(uint64_t fn_addr, uint64_t fn_size,
-+			   uint64_t &range_end_out, bool &is_signal_out,
-+			   bool &is_mid_frame_out) const override
-+	{
-+		auto it = std::upper_bound(
-+			fde_ranges.begin(), fde_ranges.end(), fn_addr,
-+			[](uint64_t val, const FDERange &r) {
-+				return val < r.start;
-+			});
-+		if (it == fde_ranges.begin())
-+			return false;
-+		--it;
-+		if (fn_addr < it->start || fn_addr >= it->end || !it->supported)
-+			return false;
-+		if (it->signal) {
-+			is_signal_out = true;
-+			return false;
-+		}
-+		if (fn_addr != it->start) {
-+			is_mid_frame_out = true;
-+			return false;
-+		}
-+		range_end_out = (fn_size && fn_size < it->end - fn_addr)
-+					? fn_addr + fn_size
-+					: it->end;
-+		return true;
-+	}
-+
-+	bool lookupRow(uint64_t pc, dwarf_cfi_row &out_row) const override
-+	{
-+		if (!hdr_valid)
-+			return false;
-+		return dwarf_cfi_unwind_user_table(&parsed_hdr,
-+						   (unsigned long)pc,
-+						   /*signal_pc=*/0, &AS.karch,
-+						   &out_row) == 0;
-+	}
++static struct attribute *dev_type_attrs[] = {
++	&dev_attr_dev_type.attr,
++	NULL
 +};
 +
- static int verifyFile(const char *path, const VerifyOptions &opts)
- {
- 	auto BufOrErr = MemoryBuffer::getFile(path);
-@@ -528,7 +592,8 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
- 		return 1;
- 	}
- 	ObjectFile &Obj = *ObjOrErr.get();
--	if (!isa<ELFObjectFileBase>(&Obj)) {
-+	const auto *EObj = dyn_cast<ELFObjectFileBase>(&Obj);
-+	if (!EObj) {
- 		errs() << "Not an ELF object file: " << path << "\n";
- 		return 1;
- 	}
-@@ -552,6 +617,7 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
- 
- 	StringRef eh_bytes, eh_hdr_bytes;
- 	uint64_t eh_vma = 0, eh_hdr_vma = 0;
-+	std::vector<ExecSec> exec_secs;
- 
- 	for (const SectionRef &Sec : Obj.sections()) {
- 		Expected<StringRef> NameOrErr = Sec.getName();
-@@ -575,6 +641,8 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
- 			eh_hdr_bytes = Data;
- 			eh_hdr_vma = Addr;
- 		}
-+		if (Sec.isText() && !Data.empty())
-+			exec_secs.push_back({Name.str(), Addr, Data});
- 	}
- 
- 	if (eh_bytes.empty() || eh_hdr_bytes.empty() ||
-@@ -632,31 +700,178 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
- 		return 1;
- 	}
- 
-+	std::string TargetErr;
-+	const Target *TheTarget =
-+		TargetRegistry::lookupTarget(AS.triple_str, TargetErr);
-+	if (!TheTarget) {
-+		errs() << "lookupTarget failed: " << TargetErr << "\n";
-+		return 1;
-+	}
++static umode_t dev_type_visible(struct kobject *kobj, struct attribute *a,
++				int n)
++{
++	struct drm_minor *minor = dev_get_drvdata(kobj_to_dev(kobj));
 +
-+	MCTargetOptions MCOpts;
-+	std::unique_ptr<MCRegisterInfo> MCRI(
-+		TheTarget->createMCRegInfo(AS.triple_str));
-+	if (!MCRI) {
-+		errs() << "createMCRegInfo failed for " << AS.triple_str << "\n";
-+		return 1;
-+	}
-+	std::unique_ptr<MCAsmInfo> MAI(
-+		TheTarget->createMCAsmInfo(*MCRI, AS.triple_str, MCOpts));
-+	std::unique_ptr<MCSubtargetInfo> STI(
-+		TheTarget->createMCSubtargetInfo(AS.triple_str, "",
-+						 AS.features));
-+	std::unique_ptr<MCInstrInfo> MCII(TheTarget->createMCInstrInfo());
-+	if (!MAI || !STI || !MCII) {
-+		errs() << "LLVM MC initialization failed for " << AS.triple_str
-+		       << "\n";
-+		return 1;
-+	}
-+	std::unique_ptr<MCInstrAnalysis> MIA(
-+		TheTarget->createMCInstrAnalysis(MCII.get()));
-+	MCContext Ctx(Triple(AS.triple_str), MAI.get(), MCRI.get(), STI.get());
-+	std::unique_ptr<MCObjectFileInfo> MOFI(
-+		TheTarget->createMCObjectFileInfo(Ctx, /*PIC=*/false));
-+	if (!MOFI) {
-+		errs() << "createMCObjectFileInfo failed for " << AS.triple_str
-+		       << "\n";
-+		return 1;
-+	}
-+	Ctx.setObjectFileInfo(MOFI.get());
-+	std::unique_ptr<MCDisassembler> Disasm(
-+		TheTarget->createMCDisassembler(*STI, Ctx));
-+	if (!Disasm) {
-+		errs() << "createMCDisassembler failed for " << AS.triple_str
-+		       << "\n";
-+		return 1;
-+	}
++	if (minor->dev->dev_type == DRM_DEV_TYPE_UNKNOWN)
++		return 0;
 +
-+	std::vector<FuncSym> func_syms;
-+	std::unordered_set<uint64_t> noreturn_addrs;
++	return a->mode;
++}
 +
-+	auto collectSyms = [&](symbol_iterator begin, symbol_iterator end) {
-+		for (auto it = begin; it != end; ++it) {
-+			SymbolRef Sym = *it;
-+			auto FlagsOrErr = Sym.getFlags();
-+			if (!FlagsOrErr) {
-+				consumeError(FlagsOrErr.takeError());
-+				continue;
-+			}
-+			if (*FlagsOrErr & SymbolRef::SF_Undefined)
-+				continue;
-+			auto TypeOrErr = Sym.getType();
-+			auto AddrOrErr = Sym.getAddress();
-+			auto NameOrErr = Sym.getName();
-+			if (!TypeOrErr || !AddrOrErr || !NameOrErr) {
-+				if (!TypeOrErr)
-+					consumeError(TypeOrErr.takeError());
-+				if (!AddrOrErr)
-+					consumeError(AddrOrErr.takeError());
-+				if (!NameOrErr)
-+					consumeError(NameOrErr.takeError());
-+				continue;
-+			}
-+			uint64_t addr = *AddrOrErr;
-+			StringRef name = *NameOrErr;
-+			if ((AS.llvm_arch == Triple::aarch64 ||
-+			     AS.llvm_arch == Triple::riscv64) &&
-+			    (name.starts_with("$x") || name.starts_with("$d")))
-+				continue;
-+			if (!name.empty() && isKnownNoreturnName(name))
-+				noreturn_addrs.insert(addr);
-+			if (*TypeOrErr == SymbolRef::ST_Function) {
-+				uint64_t sz = ELFSymbolRef(Sym).getSize();
-+				func_syms.push_back({addr, sz, name.str()});
-+			}
-+		}
-+	};
-+	collectSyms(Obj.symbol_begin(), Obj.symbol_end());
-+	auto DynSyms = EObj->getDynamicSymbolIterators();
-+	collectSyms(DynSyms.begin(), DynSyms.end());
-+	for (const ELFPltEntry &Plt : EObj->getPltEntries(*STI)) {
-+		if (!Plt.Symbol)
-+			continue;
-+		SymbolRef Sym(*Plt.Symbol, EObj);
-+		auto NameOrErr = Sym.getName();
-+		if (!NameOrErr) {
-+			consumeError(NameOrErr.takeError());
-+			continue;
-+		}
-+		if (!NameOrErr->empty() && isKnownNoreturnName(*NameOrErr))
-+			noreturn_addrs.insert(Plt.Address);
-+	}
++static const struct attribute_group dev_type_attr_group = {
++	.attrs = dev_type_attrs,
++	.is_visible = dev_type_visible,
++};
 +
-+	std::sort(func_syms.begin(), func_syms.end(),
-+		  [](const FuncSym &a, const FuncSym &b) {
-+			  return a.addr != b.addr ? a.addr < b.addr
-+						  : a.size > b.size;
-+		  });
-+	func_syms.erase(std::unique(func_syms.begin(), func_syms.end(),
-+				    [](const FuncSym &a, const FuncSym &b) {
-+					    return a.addr == b.addr;
-+				    }),
-+			func_syms.end());
+ static const struct attribute_group *card_dev_groups[] = {
+ 	&display_attr_group,
++	&dev_type_attr_group,
++	NULL
++};
 +
-+	EhFrameTableView eh_view(AS, eh_hdr_vma, eh_hdr_bytes, fde_ranges);
-+	verifyOracle2Instructions(AS, eh_view, exec_secs, func_syms,
-+				  noreturn_addrs, *Disasm, *MCII, *MCRI,
-+				  MIA.get(), opts, st);
-+
- 	bool oracle1_fail = (st.llvm_vs_kernel_mismatches > 0 ||
- 			     st.kmem_vs_user_mismatches > 0);
--
--	if (opts.quiet && !oracle1_fail) {
--		printf("%s: OK (FDEs: %" PRIu64 "/%" PRIu64 ")\n",
--		       path, st.fdes_minimal_supported, st.fdes_total);
-+	bool strict_fail = opts.strict &&
-+			   (st.funcs_clean < st.funcs_verified ||
-+			    st.insns_cfa_mismatch > 0 ||
-+			    st.insns_ra_mismatch > 0 ||
-+			    st.insns_fp_mismatch > 0);
-+
-+	if (opts.quiet && !oracle1_fail && !strict_fail) {
-+		printf("%s: OK (FDEs: %" PRIu64 "/%" PRIu64
-+		       ", %s funcs clean: %" PRIu64 "/%" PRIu64 ")\n",
-+		       path, st.fdes_minimal_supported, st.fdes_total,
-+		       st.insn_table_name, st.funcs_clean, st.funcs_verified);
- 		fflush(stdout);
- 		return 0;
- 	}
++static const struct attribute_group *accel_dev_groups[] = {
++	&dev_type_attr_group,
+ 	NULL
+ };
  
- 	printf("=== %s (%s) ===\n", path, AS.triple_str);
--	printf("  [Oracle 1: LLVM Reference DWARF vs Kernel Minimal DWARF]\n");
--	printf("    FDEs total / Minimal-supported : %" PRIu64 " / %" PRIu64
--	       " (%.2f%%)\n",
--	       st.fdes_total, st.fdes_minimal_supported,
--	       st.fdes_total ? 100.0 * st.fdes_minimal_supported / st.fdes_total
--			     : 0.0);
--	printf("    Transition PCs evaluated       : %" PRIu64 "\n",
--	       st.fde_pc_checks);
--	printf("    LLVM vs Kernel mismatches      : %" PRIu64 "\n",
--	       st.llvm_vs_kernel_mismatches);
--	if (st.kmem_pc_checks > 0)
--		printf("    kmem vs user stream mismatches : %" PRIu64
--		       " (%" PRIu64 " PCs)\n",
--		       st.kmem_vs_user_mismatches, st.kmem_pc_checks);
-+	if (st.has_eh) {
-+		printf("  [Oracle 1: LLVM Reference DWARF vs Kernel Minimal DWARF]\n");
-+		printf("    FDEs total / Minimal-supported : %" PRIu64 " / %" PRIu64
-+		       " (%.2f%%)\n",
-+		       st.fdes_total, st.fdes_minimal_supported,
-+		       st.fdes_total
-+			   ? 100.0 * st.fdes_minimal_supported / st.fdes_total
-+			   : 0.0);
-+		printf("    Transition PCs evaluated       : %" PRIu64 "\n",
-+		       st.fde_pc_checks);
-+		printf("    LLVM vs Kernel mismatches      : %" PRIu64 "\n",
-+		       st.llvm_vs_kernel_mismatches);
-+		if (st.kmem_pc_checks > 0)
-+			printf("    kmem vs user stream mismatches : %" PRIu64
-+			       " (%" PRIu64 " PCs)\n",
-+			       st.kmem_vs_user_mismatches, st.kmem_pc_checks);
-+	}
-+
-+	if (st.has_insn_oracle) {
-+		printf("  [Oracle 2: Machine-Instruction Abstract Execution (%s)]\n",
-+		       st.insn_table_name);
-+		printf("    STT_FUNC total / verified      : %" PRIu64
-+		       " / %" PRIu64 " (no-unwind: %" PRIu64
-+		       ", split/custom-entry: %" PRIu64 ")\n",
-+		       st.funcs_total, st.funcs_verified, st.funcs_no_unwind,
-+		       st.funcs_mid_frame_split);
-+		printf("    Functions 100%% instruction-clean: %" PRIu64
-+		       " / %" PRIu64 " (%.2f%%)\n",
-+		       st.funcs_clean, st.funcs_verified,
-+		       st.funcs_verified
-+			   ? 100.0 * st.funcs_clean / st.funcs_verified
-+			   : 0.0);
-+		printf("    Reachable instructions checked : %" PRIu64
-+		       " (CFA diff: %" PRIu64 ", RA diff: %" PRIu64
-+		       ", FP diff: %" PRIu64 ")\n",
-+		       st.insns_verified, st.insns_cfa_mismatch,
-+		       st.insns_ra_mismatch, st.insns_fp_mismatch);
-+	}
- 	for (const auto &kv : st.mismatch_reasons)
- 		printf("      - %-28s : %" PRIu64 "\n", kv.first.c_str(),
- 		       kv.second);
-@@ -665,7 +880,7 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
- 
- 	printf("\n");
- 	fflush(stdout);
--	return oracle1_fail ? 1 : 0;
-+	return (oracle1_fail || strict_fail) ? 1 : 0;
- }
- 
- static void printUsage(const char *prog)
-diff --git a/tools/unwind/verify_unwind.hpp b/tools/unwind/verify_unwind.hpp
-index 04bf8e914f17..5b45039d36b3 100644
---- a/tools/unwind/verify_unwind.hpp
-+++ b/tools/unwind/verify_unwind.hpp
-@@ -19,6 +19,7 @@
- #include <cstdint>
- #include <map>
- #include <string>
-+#include <unordered_set>
- #include <vector>
- 
- #include "dwarf_cfi_host.h"
-@@ -71,10 +72,38 @@ struct VerifyStats {
- 	uint64_t kmem_vs_user_mismatches = 0;
- 	uint64_t llvm_vs_kernel_mismatches = 0;
- 
-+	// Oracle 2: Instruction Abstract Execution & Clobber Check
-+	bool has_insn_oracle = false;
-+	const char *insn_table_name = "DWARF CFI";
-+	uint64_t funcs_total = 0;
-+	uint64_t funcs_no_unwind = 0;
-+	uint64_t funcs_mid_frame_split = 0;
-+	uint64_t funcs_verified = 0;
-+	uint64_t funcs_clean = 0;
-+	uint64_t insns_verified = 0;
-+	uint64_t insns_cfa_mismatch = 0;
-+	uint64_t insns_ra_mismatch = 0;
-+	uint64_t insns_fp_mismatch = 0;
-+
- 	std::map<std::string, uint64_t> mismatch_reasons;
- 	std::vector<std::string> sample_issues;
+@@ -563,6 +608,7 @@ struct device *drm_sysfs_minor_alloc(struct drm_minor *minor)
+ 	if (minor->type == DRM_MINOR_ACCEL) {
+ 		minor_str = "accel%d";
+ 		accel_set_device_instance_params(kdev, minor->index);
++		kdev->groups = accel_dev_groups;
+ 	} else {
+ 		if (minor->type == DRM_MINOR_RENDER)
+ 			minor_str = "renderD%d";
+diff --git a/include/drm/drm_device.h b/include/drm/drm_device.h
+index 75f030d027ee4..8856195807a5d 100644
+--- a/include/drm/drm_device.h
++++ b/include/drm/drm_device.h
+@@ -67,6 +67,23 @@ enum switch_power_state {
+ 	DRM_SWITCH_POWER_DYNAMIC_OFF = 3,
  };
  
 +/**
-+ * struct UnwindTableView - Format-neutral unwind table interface for Oracle 2
-+ * @name: Human-readable table format name (e.g. "DWARF CFI" or "ORC").
++ * enum drm_dev_type - kind of device a &drm_device drives
 + */
-+struct UnwindTableView {
-+	const char *name = "";
-+
-+	virtual ~UnwindTableView() = default;
-+	virtual bool findFuncRange(uint64_t fn_addr, uint64_t fn_size,
-+				   uint64_t &range_end_out,
-+				   bool &is_signal_out,
-+				   bool &is_mid_frame_out) const = 0;
-+	virtual bool lookupRow(uint64_t pc, dwarf_cfi_row &out_row) const = 0;
++enum drm_dev_type {
++	/** @DRM_DEV_TYPE_UNKNOWN: The driver does not report the device type. */
++	DRM_DEV_TYPE_UNKNOWN = 0,
++	/**
++	 * @DRM_DEV_TYPE_INTEGRATED: An integrated device on the host SoC, for
++	 * example an APU or SoC GPU/accelerator.
++	 */
++	DRM_DEV_TYPE_INTEGRATED,
++	/** @DRM_DEV_TYPE_DISCRETE: A discrete device separate from the host SoC. */
++	DRM_DEV_TYPE_DISCRETE,
++	/** @DRM_DEV_TYPE_VIRTUAL: A virtual or software-emulated device. */
++	DRM_DEV_TYPE_VIRTUAL,
 +};
 +
- struct FDERange {
- 	uint64_t start;
- 	uint64_t end;
-@@ -102,4 +131,15 @@ void recordIssue(VerifyStats &st, const VerifyOptions &opts,
- llvm::ArrayRef<uint8_t> findExecBytes(const std::vector<ExecSec> &exec_secs,
- 				      uint64_t addr, uint64_t len);
+ /**
+  * struct drm_device - DRM device structure
+  *
+@@ -105,6 +122,17 @@ struct drm_device {
+ 	 */
+ 	struct device *dma_dev;
  
-+bool isKnownNoreturnName(llvm::StringRef Name);
++	/**
++	 * @dev_type:
++	 *
++	 * Whether the device is integrated, discrete, or virtual. Drivers that
++	 * know should set this via drm_dev_set_type() before calling
++	 * drm_dev_register(). It is exposed to userspace through the
++	 * "dev_type" sysfs attribute, which is hidden while this is
++	 * %DRM_DEV_TYPE_UNKNOWN.
++	 */
++	enum drm_dev_type dev_type;
 +
-+void verifyOracle2Instructions(
-+	const ArchSpec &AS, const UnwindTableView &table,
-+	const std::vector<ExecSec> &exec_secs,
-+	const std::vector<FuncSym> &func_syms,
-+	const std::unordered_set<uint64_t> &noreturn_addrs,
-+	const llvm::MCDisassembler &Disasm, const llvm::MCInstrInfo &MCII,
-+	const llvm::MCRegisterInfo &MCRI, const llvm::MCInstrAnalysis *MIA,
-+	const VerifyOptions &opts, VerifyStats &st);
+ 	/**
+ 	 * @managed:
+ 	 *
+@@ -404,4 +432,18 @@ static inline struct device *drm_dev_dma_dev(struct drm_device *dev)
+ 	return dev->dev;
+ }
+ 
++/**
++ * drm_dev_set_type - set the device type for a DRM device
++ * @dev: DRM device
++ * @type: device type to report
++ *
++ * Sets the device type reported through the "dev_type" sysfs attribute.
++ * Drivers should call this before drm_dev_register().
++ */
++static inline void drm_dev_set_type(struct drm_device *dev,
++				    enum drm_dev_type type)
++{
++	dev->dev_type = type;
++}
 +
- #endif /* _TOOLS_UNWIND_VERIFY_UNWIND_H */
+ #endif
+
 -- 
-2.98.0.rc1.299.g237ac43ce3-goog
+2.53.0
 
